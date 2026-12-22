@@ -184,7 +184,7 @@ theorem f5_zero : (shifted.replyAny at13 zero).outcome = (shifted.replyAny at13 
 
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
+reason: the one preimage 4 of the private unknown fails guard 2: y ≤ hi (4 ≤ 3) is false
 cuts of the round, beside the outcome: budget cut at stage 0
 -/
 #guard_msgs in
@@ -259,7 +259,7 @@ cuts of the round, beside the outcome: none
 #logic_neg_show shifted.reply (Request.value (shifted.input 0 3) (.ofNat 0)) full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
+reason: the one preimage 4 of the private unknown fails guard 2: y ≤ hi (4 ≤ 3) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -279,7 +279,7 @@ cuts of the round, beside the outcome: none
 #logic_neg_show shifted.reply (Request.value (shifted.input 1 3) (.ofNat 0)) full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
+reason: the one preimage 4 of the private unknown fails guard 2: y ≤ hi (4 ≤ 3) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -299,7 +299,7 @@ cuts of the round, beside the outcome: none
 #logic_neg_show shifted.reply (Request.value (shifted.input 2 2) (.ofNat 0)) full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 4 of the private unknown fails guard 2: 4 - 2 ≤ 0 (the sum is 2) is false
+reason: the one preimage 4 of the private unknown fails guard 2: y ≤ hi (4 ≤ 2) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -420,7 +420,7 @@ info: 'Cleap.Bridge.M3Tests.t3' depends on axioms: [propext, Quot.sound]
 #guard_msgs in
 #print axioms t3
 /--
-info: 'Cleap.Bridge.M3Client.shifted.negSound' depends on axioms: [propext]
+info: 'Cleap.Bridge.M3Client.shifted.negSound' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.M3Client.shifted.negSound

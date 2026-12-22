@@ -154,6 +154,8 @@ migrated=(
   'Cleap/Bridge/M3Client.lean' 'Cleap/Bridge/M3Tests.lean'
   # Step M4 (doc/TASK-M4.md): a result that varies with the public input.
   'Cleap/Bridge/M4Client.lean' 'Cleap/Bridge/M4Tests.lean'
+  # Step M5 (doc/TASK-M5.md): a sum of two private numbers, excluded by a cover of its fibre.
+  'Cleap/Bridge/M5Fibre.lean' 'Cleap/Bridge/M5Client.lean' 'Cleap/Bridge/M5Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

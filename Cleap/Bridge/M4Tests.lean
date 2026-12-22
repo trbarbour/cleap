@@ -79,9 +79,9 @@ theorem t1_status :
 theorem t1_reason :
     outcomeReason (plusLo.reply (v24 1) full).outcome = some (.noPreimage (.below 2)) ∧
     outcomeReason (plusLo.reply (v24 2) full).outcome =
-      some (.preimageFails (Val.ofNat 0) 1 ⟨.le, [(1, some 2), (-1, some 0)], 0⟩) ∧
+      some (.preimageFails (Val.ofNat 0) 1 ⟨.le, [(1, some 2), (-1, some 0)], [2, 0], 0⟩) ∧
     outcomeReason (plusLo.reply (v24 7) full).outcome =
-      some (.preimageFails (Val.ofNat 5) 2 ⟨.le, [(1, some 5), (-1, some 4)], 0⟩) :=
+      some (.preimageFails (Val.ofNat 5) 2 ⟨.le, [(1, some 5), (-1, some 4)], [0, 1], 0⟩) :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- The kinds alone, as the brief asks (never the text). -/
@@ -196,7 +196,7 @@ cuts of the round, beside the outcome: budget cut at stage 0
 #logic_neg_show plusLo.replyAny at24 zero
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 0 of the private unknown fails guard 1: 2 - 0 ≤ 0 (the sum is 2) is false
+reason: the one preimage 0 of the private unknown fails guard 1: lo ≤ y (2 ≤ 0) is false
 cuts of the round, beside the outcome: budget cut at stage 0
 -/
 #guard_msgs in
@@ -288,10 +288,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  freeN,
  parity,
  valueGuard,
- outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ outsideImage,
+ fibreCover]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M4Tests.maxLo.pubs and the opened body Cleap.Bridge.M4Tests.maxLo.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.M4Tests.maxLo.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.M4Tests.maxLo.witness?_complete is not emitted
+witness: Cleap.Bridge.M4Tests.maxLo.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.M4Tests.maxLo.witness?_complete is not emitted
 value rules: [valueGuard,
  outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero, a successor of such, or such plus a public variable; or, with no private unknown, R alone); the body of `Cleap.Bridge.M4Tests.maxLo` has another shape, so they certify no value here
 claims: Cleap.Bridge.M4Tests.maxLo.negSound (negSound), Cleap.Bridge.M4Tests.maxLo.negCoversRules (coversRules), registered against Cleap.Bridge.M4Tests.maxLo.negSpec, about the run Cleap.Bridge.M4Tests.maxLo.negRun; refComplete is not registered (not proved for this table)

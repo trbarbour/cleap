@@ -38,7 +38,7 @@ info: #logic_graph Cleap.Bridge.U3Tests.shiftQ: public input x : N; private bind
 observation: the result, of type N
 shiftQ.graph: the graph, relating each public input to the results it admits
 shiftQ.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
-shiftQ.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); shiftQ.endpoint_mem: there the result x + 1 is one
+shiftQ.exists_iff: at the input x, a result exists at every input (the guards hold at the lower endpoint of the private unknown's interval whatever the input); shiftQ.endpoint_mem: there the result x + 1 is one
 -/
 #guard_msgs in #logic_graph shiftQ public x
 

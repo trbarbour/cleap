@@ -53,7 +53,8 @@ absence library beside the value guard), each with the term of its root in the s
 def libNames : List (String × Term) :=
   libXNames.map (fun (l, c) => (l, Unhygienic.run `(Sum.inl $(mkCIdent c)))) ++
     [("valueGuard", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard)),
-      ("outsideImage", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.outsideImage))]
+      ("outsideImage", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.outsideImage)),
+      ("fibreCover", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.fibreCover))]
 
 /-- The names the command emits for the query `q`. -/
 def tableNames (q : Name) : List Name :=
@@ -115,7 +116,7 @@ def checkerTerm (sup? : Option (Term × Term × Option (Term × Term))) : TermEl
   | none => return (← `(Cleap.Bridge.ValRule.libXVChecker),
       "the extended library's search, directed by the enabled roots in table order (step A4); \
       exact for the table at an input where every enabled root's search is (guardAtom, \
-      guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where \
+      guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where \
       every peeled body has at most two leading atoms, step A5); a reply names the enabled \
       searches not exact at its input")
   | some (f, h, hx?) =>
@@ -213,7 +214,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
         "the extended library's search, directed by the enabled roots in table order (step A4), \
         the supplied certificates tried first at each root and admitted only if they check; exact \
         for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, \
-        guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled \
+        guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled \
         body has at most two leading atoms, step A5); a reply names the enabled searches not exact \
         at its input")
     | none, _ => checkerTerm sup?
@@ -265,10 +266,21 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   -- a message line, as the ruling allows.
   let valueRules := seen.filter (· ∈ ["valueGuard", "outsideImage"])
   let mut valueNote : Option MessageData := none
-  unless valueRules.isEmpty do
+  -- Step M5.3: a sum of two private numbers is read by the fibre reader.
+  let fibreE ← instantiateMVars (← Term.elabTerm
+    (← `(Cleap.Bridge.ValRule.readsFibre ($(id `negQuery)).body)) none)
+  let fibre := (← withTransparency .all (whnf fibreE)).isConstOf ``Bool.true
+  if seen.contains "fibreCover" then
+    unless fibre do
+      valueNote := some m!"value rules: fibreCover reads the line of preimages of a sum of two private \
+        numbers (`let a := free; let b := free; atoms; R`, with R a sum that reads each of a and b \
+        once, beside public variables and a constant); the body of `{q}` has another shape, so it \
+        certifies no value here"
+  unless valueRules.isEmpty || fibre do
     let shape ← instantiateMVars (← Term.elabTerm (← `(Cleap.Bridge.ValRule.readsImage ($(id `negQuery)).body)) none)
     unless (← withTransparency .all (whnf shape)).isConstOf ``Bool.true do
-      valueNote := some m!"value rules: {valueRules} read the result through the image of the \
+      let first := match valueNote with | some n => m!"{n}\n" | none => m!""
+      valueNote := some m!"{first}value rules: {valueRules} read the result through the image of the \
         private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero, \
         a successor of such, or such plus a public variable; or, with no private unknown, R alone); \
         the body of `{q}` has another shape, so they certify no value here"
@@ -321,13 +333,27 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   let env ← getEnv
   let added := (tableNames q ++ (if rc.kind matches .selection then selectionNames q else [])).filter
     env.contains
-  let witLine : MessageData := if lawApplies then
+  let lawTwoE ← instantiateMVars (← Term.elabTerm
+    (← `(Cleap.Bridge.WitnessLaw.appliesTwo ($(id `negQuery)).body)) none)
+  let two := (← withTransparency .all (whnf lawTwoE)).isConstOf ``Bool.true
+  -- Step M5.5 (X9): the readable existence theorem of the same selection, beside the executable
+  -- witness.
+  let exLine : MessageData := if env.contains (q ++ `exists_iff) then
+      m!"; readable, on the same selection: {.ofConstName (q ++ `exists_iff)}, \
+        {.ofConstName (q ++ `endpoint_mem)}" else m!""
+  let witLine : MessageData := if two then
+      m!"witness: {q ++ `witness?}, generated from the source's selection law for two private unknowns \
+        that no guard relates (the result at the lower endpoint of each one's interval, checked), \
+        passed to {q ++ `replyAny} after a supplied one; {q ++ `witness?_complete}: at a total input it \
+        returns nothing exactly when there is no result"
+    else if lawApplies then
       m!"witness: {q ++ `witness?}, generated from the source's selection law (the result at the lower \
         endpoint of the private unknown's interval, checked), passed to {q ++ `replyAny} after a supplied one; \
-        {q ++ `witness?_complete}: at a total input it returns nothing exactly when there is no result"
+        {q ++ `witness?_complete}: at a total input it returns nothing exactly when there is no result{exLine}"
     else
       m!"witness: {q ++ `witness?}, from the source's selection law, which does not apply to this body \
-        (it reads `let y := free; atoms; R` over one private number); generates nothing, so \
+        (it reads `let y := free; atoms; R` over one private number, or over two that no atom \
+        relates); generates nothing, so \
         {q ++ `witness?_complete} is not emitted"
   let recLine : MessageData := match rc.kind with
     | .pair => m!"read from the graph's record: {rc.env}, {rc.real} (the joint readers are not rebuilt)"
@@ -409,6 +435,7 @@ def readRoot (e : Expr) : MetaM (Option (RootX ⊕ ValRoot)) := do
     let x ← withTransparency .all (whnf e.appArg!)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.valueGuard then return some (.inr .valueGuard)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.outsideImage then return some (.inr .outsideImage)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.fibreCover then return some (.inr .fibreCover)
   return none
 
 /-- The depth bound of the readers below: far above any table (eleven roots) or certificate a
@@ -481,18 +508,6 @@ def readCertX : Nat → Expr → MetaM (Option CertX)
       return some (.parity k i d)
     return none
 
-open Cleap.Bridge.AbsCases (CertX) in
-open Cleap.Bridge.ValRule (ValCert) in
-/-- A certificate of the command's library read off a term, by reduction. -/
-def readCert (fuel : Nat) (e : Expr) : MetaM (Option (CertX ⊕ ValCert)) := do
-  let e ← withTransparency .all (whnf e)
-  if e.isAppOfArity ``Sum.inl 3 then return (← readCertX fuel e.appArg!).map .inl
-  if e.isAppOfArity ``Sum.inr 3 then
-    let x ← withTransparency .all (whnf e.appArg!)
-    if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.valueGuard then return some (.inr .valueGuard)
-    if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.outsideImage then return some (.inr .outsideImage)
-  return none
-
 /-- A list read off a term, by reduction, each element by `f`. -/
 def readList {α : Type} (f : Expr → MetaM (Option α)) : Nat → Expr → MetaM (Option (List α))
   | 0, _ => depthExceeded
@@ -503,6 +518,44 @@ def readList {α : Type} (f : Expr → MetaM (Option α)) : Nat → Expr → Met
     let some x ← f e.appFn!.appArg! | return none
     let some xs ← readList f fuel e.appArg! | return none
     return some (x :: xs)
+
+/-- An end of a piece read off a term, by reduction (step M5). -/
+def readEnd (e : Expr) : MetaM (Option Cleap.Bridge.SumFibre.End) := do
+  let e ← withTransparency .all (whnf e)
+  unless e.isAppOfArity ``Cleap.Bridge.SumFibre.End.mk 3 do return none
+  let args := e.getAppArgs
+  let term (p : Expr) : MetaM (Option (Int × Nat)) := do
+    let p ← withTransparency .all (whnf p)
+    unless p.isAppOfArity ``Prod.mk 4 do return none
+    let (some c, some i) := (← readInt p.appFn!.appArg!, ← readNat p.appArg!) | return none
+    return some (c, i)
+  let some cv ← readInt args[0]! | return none
+  let some ts ← readList term readDepth args[1]! | return none
+  let some k ← readInt args[2]! | return none
+  return some ⟨cv, ts, k⟩
+
+/-- A piece of a cover read off a term, by reduction (step M5). -/
+def readPiece (e : Expr) : MetaM (Option Cleap.Bridge.SumFibre.Piece) := do
+  let e ← withTransparency .all (whnf e)
+  unless e.isAppOfArity ``Cleap.Bridge.SumFibre.Piece.mk 3 do return none
+  let args := e.getAppArgs
+  let (some lo, some hi, some g) := (← readEnd args[0]!, ← readEnd args[1]!, ← readNat args[2]!)
+    | return none
+  return some ⟨lo, hi, g⟩
+
+open Cleap.Bridge.AbsCases (CertX) in
+open Cleap.Bridge.ValRule (ValCert) in
+/-- A certificate of the command's library read off a term, by reduction. -/
+def readCert (fuel : Nat) (e : Expr) : MetaM (Option (CertX ⊕ ValCert)) := do
+  let e ← withTransparency .all (whnf e)
+  if e.isAppOfArity ``Sum.inl 3 then return (← readCertX fuel e.appArg!).map .inl
+  if e.isAppOfArity ``Sum.inr 3 then
+    let x ← withTransparency .all (whnf e.appArg!)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.valueGuard then return some (.inr .valueGuard)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.outsideImage then return some (.inr .outsideImage)
+    if x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.fibreCover 1 then
+      return (← readList readPiece readDepth x.appArg!).map fun ps => .inr (.fibreCover ps)
+  return none
 
 /-- A value read off a term, by reduction: its syntax and its text (`valText`). -/
 def readVal : Nat → Expr → MetaM (Option (Term × String))
@@ -536,6 +589,18 @@ def intStx (i : Int) : Term :=
   if 0 ≤ i then Unhygienic.run `(($(Syntax.mkNumLit (toString i.toNat)) : Int))
   else Unhygienic.run `((-$(Syntax.mkNumLit (toString i.natAbs)) : Int))
 
+/-- A natural number as syntax. -/
+def natStx (n : Nat) : Term := Syntax.mkNumLit (toString n)
+
+/-- An end as syntax (step M5). -/
+def endStx (e : Cleap.Bridge.SumFibre.End) : Term :=
+  let ts := e.ts.map fun (c, i) => Unhygienic.run `(($(intStx c), $(natStx i)))
+  Unhygienic.run `(Cleap.Bridge.SumFibre.End.mk $(intStx e.cv) [$(ts.toArray),*] $(intStx e.k))
+
+/-- A piece as syntax (step M5). -/
+def pieceStx (p : Cleap.Bridge.SumFibre.Piece) : Term :=
+  Unhygienic.run `(Cleap.Bridge.SumFibre.Piece.mk $(endStx p.lo) $(endStx p.hi) $(natStx p.guard))
+
 open Cleap.Bridge.AbsCases (CertX) in
 /-- A certificate of the extended library as syntax. -/
 def certStxX : CertX → Term
@@ -567,6 +632,9 @@ def certStx : CertX ⊕ ValCert → Term
       `((Sum.inr Cleap.Bridge.ValRule.ValCert.valueGuard : Cleap.Bridge.ValRule.libXV.Cert))
   | .inr .outsideImage => Unhygienic.run
       `((Sum.inr Cleap.Bridge.ValRule.ValCert.outsideImage : Cleap.Bridge.ValRule.libXV.Cert))
+  | .inr (.fibreCover ps) => Unhygienic.run
+      `((Sum.inr (Cleap.Bridge.ValRule.ValCert.fibreCover [$((ps.map pieceStx).toArray),*]) :
+        Cleap.Bridge.ValRule.libXV.Cert))
 
 open Cleap.Bridge.AbsCases (RootX) in
 open Cleap.Bridge.ValRule (ValRoot) in
@@ -578,6 +646,8 @@ def rootStx : RootX ⊕ ValRoot → Term
       `((Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard : Cleap.Bridge.ValRule.libXV.Root))
   | .inr .outsideImage => Unhygienic.run
       `((Sum.inr Cleap.Bridge.ValRule.ValRoot.outsideImage : Cleap.Bridge.ValRule.libXV.Root))
+  | .inr .fibreCover => Unhygienic.run
+      `((Sum.inr Cleap.Bridge.ValRule.ValRoot.fibreCover : Cleap.Bridge.ValRule.libXV.Root))
 
 open Cleap.Bridge.NegTable (Gaps) in
 open Cleap.Bridge.AbsCases (RootX) in
@@ -694,7 +764,7 @@ def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (Roo
 /-- An atom at an environment read off a term, by reduction: its syntax and its data (M4.1). -/
 def readAtomAt (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValRule.AtomAt)) := do
   let e ← withTransparency .all (whnf e)
-  unless e.isAppOfArity ``Cleap.Bridge.ValRule.AtomAt.mk 3 do return none
+  unless e.isAppOfArity ``Cleap.Bridge.ValRule.AtomAt.mk 4 do return none
   let args := e.getAppArgs
   let r ← withTransparency .all (whnf args[0]!)
   let rel? : Option Cleap.Source.Rel :=
@@ -710,18 +780,54 @@ def readAtomAt (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValRule.AtomAt))
     if o.isAppOfArity ``Option.some 2 then return (← readNat o.appArg!).map fun n => (c, some n)
     return none
   let some ts ← readList readTerm readDepth args[1]! | return none
-  let some k ← readInt args[2]! | return none
+  let some ops ← readList readNat readDepth args[2]! | return none
+  let some k ← readInt args[3]! | return none
   let relT ← match rel with
     | .le => `(Cleap.Source.Rel.le)
     | .eq => `(Cleap.Source.Rel.eq)
   let tsT ← ts.mapM fun (c, o) => match o with
     | some n => `(($(intStx c), some $(Syntax.mkNumLit (toString n))))
     | none => `(($(intStx c), none))
-  return some (← `(Cleap.Bridge.ValRule.AtomAt.mk $relT [$(tsT.toArray),*] $(intStx k)), ⟨rel, ts, k⟩)
+  return some (← `(Cleap.Bridge.ValRule.AtomAt.mk $relT [$(tsT.toArray),*]
+    [$((ops.map natStx).toArray),*] $(intStx k)), ⟨rel, ts, ops, k⟩)
+
+/-- A piece at an environment read off a term, by reduction: its syntax and its data (step M5). -/
+def readPieceAt (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValRule.PieceAt)) := do
+  let e ← withTransparency .all (whnf e)
+  unless e.isAppOfArity ``Cleap.Bridge.ValRule.PieceAt.mk 7 do return none
+  let args := e.getAppArgs
+  let range (p : Expr) : MetaM (Option (Int × Int)) := do
+    let p ← withTransparency .all (whnf p)
+    unless p.isAppOfArity ``Prod.mk 4 do return none
+    let (some a, some b) := (← readInt p.appFn!.appArg!, ← readInt p.appArg!) | return none
+    return some (a, b)
+  let (some lo, some hi, some us) := (← readInt args[0]!, ← readInt args[1]!,
+    ← readList range readDepth args[2]!) | return none
+  let (some loE, some hiE, some g, some (aT, a)) := (← readEnd args[3]!, ← readEnd args[4]!,
+    ← readNat args[5]!, ← readAtomAt args[6]!) | return none
+  let usT ← us.mapM fun (x, y) => `(($(intStx x), $(intStx y)))
+  return some (← `(Cleap.Bridge.ValRule.PieceAt.mk $(intStx lo) $(intStx hi) [$(usT.toArray),*]
+    $(endStx loE) $(endStx hiE) $(natStx g) $aT), ⟨lo, hi, us, loE, hiE, g, a⟩)
+
+/-- **The names of a body's operands, by position** (step M5.5, X8), innermost first: the private
+unknowns, then the public inputs, as the source binds them; from the query's records, `[]` where the
+answer's type names no generated query. -/
+def operandNames (args : Array Expr) : MetaM (List String) := do
+  for x in args do
+    let some n := x.getAppFn.constName? | continue
+    let .str q "negQuery" := n | continue
+    unless (← getEnv).contains (q ++ `pubs) do return []
+    let rs := (← Cleap.Bridge.GraphGen.readPubs q).map (·.pos)
+    let names := (← Cleap.Bridge.GraphGen.leadingUnknowns q).toList.map (·.eraseMacroScopes)
+    let pubs := names.zipIdx.filter fun (_, j) => j ∈ rs
+    let privs := names.zipIdx.filter fun (_, j) => j ∉ rs
+    return (privs.reverse ++ pubs.reverse).map fun (n, _) => toString n
+  return []
 
 /-- The reason of a value exclusion read off a term, by reduction: its syntax and its text, from the
-templates `Cleap.Bridge.ValRule.Reason.render` uses (step M4.1, X2, X3). -/
-def readReason (e : Expr) : MetaM (Option (Term × String)) := do
+templates `Cleap.Bridge.ValRule.Reason.render` uses (step M4.1, X2, X3), with the operands' names
+(step M5.5, X8). -/
+def readReason (names : List String) (e : Expr) : MetaM (Option (Term × String)) := do
   let e ← withTransparency .all (whnf e)
   let some n := e.getAppFn.constName? | return none
   let args := e.getAppArgs
@@ -743,7 +849,12 @@ def readReason (e : Expr) : MetaM (Option (Term × String)) := do
     let some g ← readNat args[2]! | return none
     let some (aT, a) ← readAtomAt args[3]! | return none
     return some (← `(Cleap.Bridge.ValRule.Reason.preimageFails $uT $(Syntax.mkNumLit (toString g)) $aT),
-      Cleap.Bridge.ValRule.textFails uTxt g a.render)
+      Cleap.Bridge.ValRule.textFails uTxt g (a.render names))
+  if n == r ++ `preimagesFail then
+    let (some lo, some hi, some ps) := (← readInt args[0]!, ← readInt args[1]!,
+      ← readList readPieceAt readDepth args[2]!) | return none
+    return some (← `(Cleap.Bridge.ValRule.Reason.preimagesFail $(intStx lo) $(intStx hi)
+      [$((ps.map (·.1)).toArray),*]), Cleap.Bridge.ValRule.textCover names lo hi (ps.map (·.2)))
   return none
 
 /-- `#logic_neg_show e`, for an answer `e`. -/
@@ -791,7 +902,8 @@ inductive ReadStatus where
           let rE ← mkAppM ``Cleap.Bridge.ValRule.outcomeReason
             #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
           let rE ← withTransparency .all (whnf rE)
-          if rE.isAppOfArity ``Option.some 2 then readReason rE.appArg! else pure none
+          if rE.isAppOfArity ``Option.some 2 then
+            readReason (← operandNames ty.getAppArgs) rE.appArg! else pure none
         | _ => pure none
       return (j?, names?, st?, reason?)
     let some j := j? | throwError m!"{showCmd}: the report's round index does not reduce to a numeral"

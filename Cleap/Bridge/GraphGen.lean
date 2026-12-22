@@ -912,6 +912,14 @@ inductive IffForm where
   /-- Two or more private binders, nested existentials in binding order (step G9.1, D1): for each
   binder, its user's name and its numbers' binders (one for a number, two for a pair). -/
   | nested (privs : List (String × List String))
+  /-- Two or more private binders on the number route (step M5.1, X5): the nested form on numbers,
+  `∃ a, ∃ b, P ∧ v = r`. -/
+  | nestedNat (privs : List (String × List String))
+
+/-- Whether the form's statement is about a number `v`, `selGraph … (Val.ofNat v)`. -/
+def IffForm.onNat : IffForm → Bool
+  | .point | .shift _ | .offset _ | .nestedNat _ => true
+  | _ => false
 
 /-- The guards' conjuncts of a body read (the items' atoms, in order), skipping item `skip`. -/
 def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
@@ -1005,7 +1013,8 @@ existential in binding order, `∃ y₁ …, ∃ y₂ …, P ∧ v = r`, a priva
 binder and a private pair two, shared by every projection of it. Each binder is peeled at the source
 level (`sread_free_nat`, `sread_free_pair`), the deterministic body read once (`sread_det`). U3's
 elimination laws are for one private unknown and are not applied here (D1: the nested form is the
-readable theorem). `none` when the body does not start with two private binders. -/
+readable theorem). `none` when the body does not start with two private binders. On the number route
+(step M5.1, X5) the statement is on numbers: `selGraph … (Val.ofNat v) ↔ ∃ a, ∃ b, P ∧ v = r`. -/
 def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
     (env : List SVal) (resTy : Expr) (privNames : List Name) (body : Expr) :
     TermElabM (Option (Except String IffForm)) := do
@@ -1015,6 +1024,9 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   -- Step G10.2: a shared choice takes the nested form even when it is the only private binder.
   unless kinds.length ≥ 2 || kinds.any (·.isChoice) do return none
   if kinds.length > privNames.length then
+    -- The number route passes the names of the leading `free` bindings only (step M5.1).
+    if route == .numbers then
+      return some (.error "a shared choice among several private binders, on the number route")
     return some (.error s!"internal: {kinds.length} private binders, {privNames.length} names")
   let privNames := privNames.take kinds.length
   let mut used := binders.toList.map (·.getId)
@@ -1073,32 +1085,45 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   let (items, res, resV, _) ← match ← readItemsF 100000 envN none restN with
     | .error e => return some (.error e)
     | .ok r => pure r
-  let leafVal : Term → Term → TermElabM Term := fun δ' r =>
-    `(Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $v)
-  let (props, chain) ← chainOf v δc items res leafVal
-  let rhs ← conjT props (← `($v = $(← resV.val)))
+  -- Step M5.1 (X5): on the number route the result is a number, and the statement is about one. A
+  -- shared choice (step G10.2) and a closed request (step G11.1) keep the form on values, which
+  -- `#logic_graph_decide` reads.
+  let onNumbers := !binders.isEmpty && altsL.all (·.isNone)
+  let num? : Option Term := match route, resV, onNumbers with
+    | .numbers, .num t, true => some t
+    | _, _, _ => none
+  let wv : Term ← if num?.isSome then `(Cleap.Source.Val.ofNat $v) else `($v)
+  let leafVal : Term → Term → TermElabM Term := fun δ' r => match num? with
+    | some t => `((Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv).trans
+        (Cleap.Bridge.GraphRead.ofNat_eq_iff $v $t))
+    | none => `(Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv)
+  let (props, chain) ← chainOf wv δc items res leafVal
+  let rhs ← conjT props (← match num? with
+    | some t => `(($v : Nat) = $t)
+    | none => do `($v = $(← resV.val)))
   let restNS ← Lean.Elab.Term.exprToSyntax restN
   -- The proof, innermost first: the deterministic body, then each binder outward.
-  let mut pf ← `((Cleap.Bridge.GraphRead.sread_det $restNS rfl $δc $v).trans $chain)
+  let mut pf ← `((Cleap.Bridge.GraphRead.sread_det $restNS rfl $δc $wv).trans $chain)
   let mut ex := rhs
   for (((_, k, ys), alts), (δi, ri)) in ((privBs.zip altsL).zip (δs.zip rests)).reverse do
     let riS ← Lean.Elab.Term.exprToSyntax ri
     match k, ys, alts with
     | .choiceNat .., [z], some (p, w, h) =>
-      pf ← `((Cleap.Bridge.GraphRead.sread_choice_alts (P := fun $z => $p) $δi $h $w $riS $v).trans
+      pf ← `((Cleap.Bridge.GraphRead.sread_choice_alts (P := fun $z => $p) $δi $h $w $riS $wv).trans
         (exists_congr fun $z => and_congr_right fun _ => $pf))
       ex ← `(∃ $z:ident : Nat, ($p) ∧ $ex)
     | .freePair, [y₁, y₂], _ =>
-      pf ← `((Cleap.Bridge.GraphRead.sread_free_pair $riS $δi $v).trans
+      pf ← `((Cleap.Bridge.GraphRead.sread_free_pair $riS $δi $wv).trans
         (exists_congr fun $y₁ => exists_congr fun $y₂ => $pf))
       ex ← `(∃ $y₁:ident $y₂:ident : Nat, $ex)
     | .freeNat, [y], _ =>
-      pf ← `((Cleap.Bridge.GraphRead.sread_free_nat $riS $δi $v).trans (exists_congr fun $y => $pf))
+      pf ← `((Cleap.Bridge.GraphRead.sread_free_nat $riS $δi $wv).trans (exists_congr fun $y => $pf))
       ex ← `(∃ $y:ident : Nat, $ex)
     | _, _, _ => return some (.error "internal: a private binder's names")
   let resTyS ← Lean.Elab.Term.exprToSyntax resTy
-  let selV ← `(Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v)
-  let mut stmt ← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $ex)
+  let selV ← `(Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $wv)
+  let mut stmt : Term ← (if num?.isSome then `(∀ ($v : Nat), $selV ↔ $ex)
+    else `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $ex))
   for b in binders.reverse do
     stmt ← `(∀ ($b : Nat), $stmt)
   let val ← `(fun $binders* $v => $pf)
@@ -1107,33 +1132,49 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   let giTy ← (·.type) <$> getConstInfo gi
   recordRead q { thm := gi, route := route, stmt := giTy, generated := true }
   Cleap.Meta.Atomic.checkpoint "readRecord"
-  return some (.ok (.nested (privBs.map fun (n, _, ys) =>
-    (toString n, ys.map (toString ·.getId)))))
+  let privs := privBs.map fun (n, _, ys) => (toString n, ys.map (toString ·.getId))
+  return some (.ok (if num?.isSome then .nestedNat privs else .nested privs))
 
-/-- **The selection law's lower endpoint, symbolically** (step M4.2, X5): where every guard that
-mentions the private unknown `y` is a lower bound `L ≤ y` (`y` alone on the right) or an upper bound
-`y ≤ U` (`y` alone on the left), the largest lower bound (`0` without one), and the item index of
-the lower bound when there is exactly one (its conjunct `L ≤ L` is then dropped); `none` otherwise. -/
-def lowerEnd? (y : Name) (items : List Item) : TermElabM (Option (Term × Option Nat)) := do
-  let mut lows : List (Term × Nat) := []
-  for (it, j) in items.zipIdx do
+/-- What a guard says of the private unknown `y`, for the selection law (steps M4.2, M5.5). -/
+inductive GuardSide where
+  /-- `L ≤ y`. -/
+  | lower (l : Term)
+  /-- `y ≤ U`. -/
+  | upper
+  /-- It does not mention `y`. -/
+  | other
+
+/-- **The guards by side** (step M4.2, X5): `none` where one mentions `y` in another way than a lower
+bound `L ≤ y` (`y` alone on the right) or an upper bound `y ≤ U` (`y` alone on the left). -/
+def guardSides (y : Name) (items : List Item) : TermElabM (Option (List GuardSide)) := do
+  let mut out : List GuardSide := []
+  for it in items do
     let .guard _ _ a := it | continue
     let ys := a.ts.filter fun (_, _, t) => mentions t y
-    if ys.isEmpty then continue
+    if ys.isEmpty then
+      out := out ++ [.other]
+      continue
     unless a.le do return none
     let [(_, cv, t)] := ys | return none
     unless t.raw.isIdent && t.raw.getId == y do return none
     let others := a.ts.filter fun (_, _, t) => !mentions t y
     if cv == -1 && others.all (fun (_, c, _) => c > 0) && a.kv ≥ 0 then
       let pos := others.map fun (_, c, t) => (c.toNat, t)
-      lows := lows ++ [(← sumNT pos a.kv.toNat, j)]
+      out := out ++ [.lower (← sumNT pos a.kv.toNat)]
     else if cv == 1 && others.all (fun (_, c, _) => c < 0) && a.kv ≤ 0 then
-      continue
+      out := out ++ [.upper]
     else return none
-  match lows with
-  | [] => return some (Syntax.mkNumLit "0", none)
-  | [(l, j)] => return some (l, some j)
-  | (l, _) :: ls => return some (← ls.foldlM (fun acc (l', _) => `(max $acc $l')) l, none)
+  return some out
+
+/-- The lower bounds among the sides, in order. -/
+def lowerBounds (sides : List GuardSide) : List Term :=
+  sides.filterMap fun | .lower l => some l | _ => none
+
+/-- **The selection law's lower endpoint, symbolically** (step M4.2, X5): the largest lower bound, `0`
+without one. -/
+def lowerEndOf : List Term → TermElabM Term
+  | [] => return Syntax.mkNumLit "0"
+  | l :: ls => ls.foldlM (fun acc l' => `(max $acc $l')) l
 
 /-- **`q.graph_iff`** (U1.4, U2, U3): emitted when the body is in the fragment, with the form it took;
 otherwise the reason. `binders` are the statement's binders over `Nat` (source order), `input` the
@@ -1322,10 +1363,24 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
   -- `q.graph_iff`: a result exists exactly when the guards hold at the endpoint, and the result at the
   -- endpoint is one. The arithmetic between the two readable predicates is decided by `omega`
   -- (Classical-free: hypotheses and atomic goals only).
-  let onNat := match form with | .point | .shift _ | .offset _ => true | _ => false
+  let onNat := form.onNat
   if onNat && binders.size > 0 then
-    if let some (lo, skip) ← lowerEnd? y.getId br.items then
-      if let .ok (ps, .num wT) ← propsAt lo skip then
+    if let some sides ← guardSides y.getId br.items then
+      let lows := lowerBounds sides
+      let lo ← lowerEndOf lows
+      if let .ok (psE, .num wT) ← propsAt lo then
+        -- Step M5.5 (X9): the guards at the endpoint, without the conjuncts that follow from its
+        -- being the largest lower bound: a lower bound says nothing there, and `max k l ≤ U` is
+        -- `k ≤ U ∧ l ≤ U`; without a lower bound the endpoint is `0`, below every `U`.
+        let mut atLow : List (List Term) := []
+        for l in lows do
+          if let .ok (ps, _) ← propsAt l then atLow := atLow ++ [ps]
+        let mut ps : List Term := []
+        for (sd, j) in sides.zipIdx do
+          match sd with
+          | .lower _ => pure ()
+          | .upper => ps := ps ++ atLow.filterMap (·[j]?)
+          | .other => ps := ps ++ (psE[j]?).toList
         let giI := mkCIdent gi
         let rhs ← conjET ps
         let mut stE ← `((∃ $v:ident : Nat, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input
@@ -1517,13 +1572,13 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
             and substituted; the premise {prem} says that the substituted term is a number)"
         | .pairExist y₁ y₂ => s!" (the existential form: the private pair contributes two numbers, \
             {y₁} and {y₂}, shared by every projection of it)"
-        | .nested ps =>
+        | .nested ps | .nestedNat ps =>
           let each := ps.map fun (n, ys) => match ys with
             | [y] => if y == n then y else s!"{n} as {y}"
             | ys => s!"the pair {n} as {", ".intercalate ys}, shared by its projections"
-          s!" (nested existentials in binding order, one per private binder: {", ".intercalate each}; \
-            step G9.1)"
-      let onNat := match form with | .point | .shift _ | .offset _ => true | _ => false
+          s!" ({if form.onNat then "on numbers: " else ""}nested existentials in binding order, one per \
+            private binder: {", ".intercalate each}; step G9.1)"
+      let onNat := form.onNat
       let what := if onNat then "the number" else "the result"
       let line := m!"{MessageData.ofConstName (q ++ `graph_iff)}: {atInput input}{what} {v} \
         is in the graph exactly when {txt.replace "Cleap.Source." ""}{note}"
@@ -1541,8 +1596,8 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
               let w := if w.isAppOfArity ``Cleap.Source.Val.ofNat 1 then w.appArg! else w
               pure (toString (← ppExpr w))
           else pure "?"
-        let when := if ctxt == "True" then "at every input (no guard bounds the private unknown \
-            from above)" else s!"exactly when {ctxt.replace "Cleap.Source." ""} (the selection law: the \
+        let when := if ctxt == "True" then "at every input (the guards hold at the lower endpoint of the \
+            private unknown's interval whatever the input)" else s!"exactly when {ctxt.replace "Cleap.Source." ""} (the selection law: the \
             guards at the lower endpoint of the private unknown's interval)"
         return m!"{line}\n{MessageData.ofConstName ex}: {atInput input}a result exists {when}; \
           {MessageData.ofConstName em}: there the result {wtxt} is one"
@@ -1636,11 +1691,12 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
   let privName := ((← leadingUnknowns q).toList.zipIdx.find? fun (_, j) => j ∉ pos).map
     (·.1.eraseMacroScopes) |>.getD `y
-  -- Step G11.2: a shared choice among the leading bindings takes the nested form (step G10.2), which
-  -- needs every private binding's name; so does a closed request with several private unknowns. The
-  -- number route's forms are otherwise unchanged.
-  let privNames ← if (← leadingChoices q).isEmpty && !pos.isEmpty then pure [] else
-    pure ((← leadingBinders q).toList.zipIdx.filterMap fun (n, j) => if j ∈ pos then none else some n)
+  -- Every private binding's name, in binding order, for the nested form: two or more private unknowns
+  -- (step M5.1), a shared choice among the leading bindings (step G11.2 over G10.2), or a closed
+  -- request. With one private unknown the number route's forms are unchanged.
+  let privs := (← leadingBinders q).toList.zipIdx.filterMap fun (n, j) => if j ∈ pos then none else some n
+  let onePriv := ((← leadingUnknowns q).toList.zipIdx.filter fun (_, j) => j ∉ pos).length < 2
+  let privNames ← if (← leadingChoices q).isEmpty && !pos.isEmpty && onePriv then pure [] else pure privs
   let iffR ← emitGraphIff graphCmd q .numbers xs.toArray input env (← bodyResTy q) privName privNames
   let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) iffR
   -- S3, S4: the report.

@@ -277,10 +277,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  freeN,
  parity,
  valueGuard,
- outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ outsideImage,
+ fibreCover]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.R4Tests.twoPubV.pubs and the opened body Cleap.Bridge.R4Tests.twoPubV.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.R4Tests.twoPubV.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
+witness: Cleap.Bridge.R4Tests.twoPubV.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
 claims: Cleap.Bridge.R4Tests.twoPubV.negSound (negSound), Cleap.Bridge.R4Tests.twoPubV.negCoversRules (coversRules), registered against Cleap.Bridge.R4Tests.twoPubV.negSpec, about the run Cleap.Bridge.R4Tests.twoPubV.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R4Tests.twoPubV.negChecker,
  Cleap.Bridge.R4Tests.twoPubV.negQuery,
@@ -370,7 +371,7 @@ info: 'Cleap.Bridge.ValRule.pre?_sound' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.ValRule.pre?_sound
 /--
-info: 'Cleap.Bridge.ValRule.outImage_excl' depends on axioms: [propext]
+info: 'Cleap.Bridge.ValRule.outImage_excl' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.ValRule.outImage_excl
 /--

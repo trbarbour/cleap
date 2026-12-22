@@ -52,7 +52,7 @@ info: #logic_graph Cleap.Bridge.G5Query.le: 1 public binder(s), in source order 
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G5Query.le`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G5Query.le.opened`, `Cleap.Bridge.G5Query.le.pubsTyped`)
 le.graph_iff: at the input x, the number v is in the graph exactly when x ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)
-le.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); le.endpoint_mem: there the result x is one
+le.exists_iff: at the input x, a result exists at every input (the guards hold at the lower endpoint of the private unknown's interval whatever the input); le.endpoint_mem: there the result x is one
 added: [Cleap.Bridge.G5Query.le.pubs,
  Cleap.Bridge.G5Query.le.sel,
  Cleap.Bridge.G5Query.le.body,

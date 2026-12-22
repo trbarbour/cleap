@@ -232,14 +232,14 @@ cuts of the round, beside the outcome: none
 #logic_neg_show between.replyAny at13 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 0 of the private unknown fails guard 1: 1 - 0 ≤ 0 (the sum is 1) is false
+reason: the one preimage 0 of the private unknown fails guard 1: lo ≤ y (1 ≤ 0) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.reply at13v0 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
+reason: the one preimage 4 of the private unknown fails guard 2: y ≤ hi (4 ≤ 3) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -252,14 +252,14 @@ cuts of the round, beside the outcome: none
 #logic_neg_show between.replyAny at22 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 1 of the private unknown fails guard 1: 2 - 1 ≤ 0 (the sum is 1) is false
+reason: the one preimage 1 of the private unknown fails guard 1: lo ≤ y (2 ≤ 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.reply at22v1 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 3 of the private unknown fails guard 2: 3 - 2 ≤ 0 (the sum is 1) is false
+reason: the one preimage 3 of the private unknown fails guard 2: y ≤ hi (3 ≤ 2) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -323,10 +323,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  freeN,
  parity,
  valueGuard,
- outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ outsideImage,
+ fibreCover]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M2Tests.regS.pubs and the opened body Cleap.Bridge.M2Tests.regS.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result
+witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result; readable, on the same selection: regS.exists_iff, regS.endpoint_mem
 claims: Cleap.Bridge.M2Tests.regS.negSound (negSound), Cleap.Bridge.M2Tests.regS.negCoversRules (coversRules), registered against Cleap.Bridge.M2Tests.regS.negSpec, about the run Cleap.Bridge.M2Tests.regS.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M2Tests.regS.negChecker,
  Cleap.Bridge.M2Tests.regS.negQuery,
@@ -424,7 +425,7 @@ info: 'Cleap.Bridge.M2Tests.t4' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms t4
 /--
-info: 'Cleap.Bridge.M2Client.between.negSound' depends on axioms: [propext]
+info: 'Cleap.Bridge.M2Client.between.negSound' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.M2Client.between.negSound
 /--
