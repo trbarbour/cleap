@@ -1,4 +1,4 @@
-# half: a
+# group: b
 . scripts/checks-lib.sh
 
 # 1. The text check rejects every fixture file.

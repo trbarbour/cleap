@@ -1,0 +1,89 @@
+# I11 K6 (doc/TASK-I11.md): the next change of the queue built early, in shadow, to measure what that would save.
+#
+# scripts/integrate.py --shadow pushes a commit to `shadow/<front>-<next>-<id>`: the front change's head merged into
+# `main`, then the next change's head merged into that. This run builds it, from the stores that those two changes'
+# own runs published (named by run in the commit's message), as a refresh would.
+#
+# NOTHING READS WHAT IT MAKES. It is not a check of any pull request; it saves no cache; its store is published, so
+# that the time of publishing is measured, under a name that no reader asks for, and the admission rule refuses it
+# besides (scripts/store-artifact.py, whose self-test holds this file to that). Whether a refresh may ever restore
+# such a store is Tim's decision (doc/integration/PLAN.md section 8).
+name: Shadow
+
+on:
+  push:
+    branches: ['shadow/**']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  LAKE_ARTIFACT_CACHE: "true"
+  LEAN_ABORT_ON_PANIC: "1"
+
+jobs:
+  shadow-build:
+    name: shadow build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the commit's message and compute the targets
+        id: keys
+        run: |
+          echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+          for who in front next; do
+            run=$(git log -1 --format=%B | sed -n "s/^Shadow-$who-run: \([0-9][0-9]*\)\$/\1/p")
+            test -n "$run"
+            echo "$who=$run" >> "$GITHUB_OUTPUT"
+          done
+          echo "store=$(python3 scripts/store-artifact.py shadow-name --tree "$(git rev-parse 'HEAD^{tree}')")" >> "$GITHUB_OUTPUT"
+          targets=$(python3 scripts/ci-targets.py build)
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
+
+      - name: Download the front change's store
+        uses: actions/download-artifact@v8
+        with:
+          pattern: lakestore-v3-*
+          run-id: ${{ steps.keys.outputs.front }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/front
+
+      - name: Download the next change's own store
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: lakestore-v3-*
+          run-id: ${{ steps.keys.outputs.next }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/next
+
+      - name: Unpack the stores
+        run: |
+          mkdir -p ~/lake-store
+          find "$RUNNER_TEMP/front" -type f -name 'lakestore-v3-*.tar.zst' | grep -q .
+          find "$RUNNER_TEMP/front" "$RUNNER_TEMP/next" -type f -name 'lakestore-v3-*.tar.zst' -print0 2>/dev/null \
+            | xargs -0 -n1 -I{} tar --zstd -xf {} -C ~/lake-store
+
+      - name: Build
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl ${{ steps.keys.outputs.targets }}"
+          test: false
+          lint: false
+          use-github-cache: false
+
+      - name: Prune and pack the store
+        run: |
+          python3 scripts/prune-lake-cache.py "$HOME/lake-store" "$RUNNER_TEMP/lake-live.jsonl"
+          tar --zstd -cf "$RUNNER_TEMP/${{ steps.keys.outputs.store }}" -C ~/lake-store .
+
+      - name: Publish it under a name that nothing reads
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/${{ steps.keys.outputs.store }}
+          archive: false
+          retention-days: 1
+          if-no-files-found: error

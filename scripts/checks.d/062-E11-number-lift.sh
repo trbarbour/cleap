@@ -1,4 +1,4 @@
-# half: b
+# group: b
 . scripts/checks-lib.sh
 
 # E11 T1, T2 (doc/TASK-E11.md D4): the number lift is owned; a runtime-class and a competing

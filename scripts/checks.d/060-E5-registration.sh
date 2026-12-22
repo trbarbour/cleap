@@ -1,4 +1,4 @@
-# half: a
+# group: c
 . scripts/checks-lib.sh
 
 # 6. Step E5 (doc/TASK-E5.md C10): the registration check and the owner scan, from fixtures.

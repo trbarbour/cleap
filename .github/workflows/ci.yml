@@ -79,6 +79,7 @@ jobs:
     timeout-minutes: 90
     outputs:
       store: ${{ steps.keys.outputs.store }}
+      targets: ${{ steps.keys.outputs.targets }}
     steps:
       # Depth 2: the keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
       # of the PR into its base; for main, the merge commit of the PR that just landed).
@@ -126,6 +127,9 @@ jobs:
           fi
           echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
           echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
+          # I11.3: every default target except the late modules, which the audit job builds.
+          targets=$(python3 scripts/ci-targets.py build)
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
 
       - name: Find the store published for the base's tree
         id: published
@@ -197,7 +201,7 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           # CB1: -o records every mapping this build touched (built or fetched): the store's live set.
-          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl"
+          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl ${{ steps.keys.outputs.targets }}"
           test: false
           lint: false
           # CB1: the store steps above and below replace lean-action's cache.
@@ -254,6 +258,11 @@ jobs:
   # CI2: every pair of audit kind and declaration name recorded by a production module is reported checked
   #      by an audit job's own module, and nothing else is (doc/TASK-E4.md H6; doc/TASK-E6.md Q1, Q2);
   #      count-gate bypasses lie in a gate job's environment.
+  # K4 of step I11: this job also builds the modules that the build job leaves out (`LATE` in scripts/ci-targets.py: the
+  #      sampled comparison of the audit's memos, `Cleap.Bridge.AuditEqual`), by the ordinary build of every default
+  #      target. It must have compiled those and nothing else; `lake build --no-build` then fails unless every
+  #      default target is up to date, so the comparison can't be left out unseen. Both come before the audit, whose
+  #      executables load every module.
   audit:
     needs: [changes, build]
     if: needs.changes.outputs.code == 'true'
@@ -265,6 +274,16 @@ jobs:
       - uses: ./.github/actions/restore-build
         with:
           store: ${{ needs.build.outputs.store }}
+          targets: ${{ needs.build.outputs.targets }}
+      - name: Build the late modules
+        run: |
+          set -o pipefail
+          lake build --wfail 2>&1 | tee "$RUNNER_TEMP/late.log" | { grep -v '^✔ \[[0-9]*/[0-9]*\] Fetched' || true; }
+          python3 scripts/ci-targets.py built "$RUNNER_TEMP/late.log"
+      - name: Every default target is built
+        run: |
+          set -o pipefail
+          lake build --no-build --wfail 2>&1 | tail -20
       - name: Audit
         run: lake test
       - name: Check the audit's coverage
@@ -281,6 +300,7 @@ jobs:
       - uses: ./.github/actions/restore-build
         with:
           store: ${{ needs.build.outputs.store }}
+          targets: ${{ needs.build.outputs.targets }}
       # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
       #      E4.2); only the audit's modules write what the audit checked (doc/TASK-E6.md E6.1).
       - name: Check the module inventory and its import rules
@@ -292,7 +312,7 @@ jobs:
       - name: Check the source semantics' dependencies
         run: ./scripts/check-source-deps.sh
 
-  # C4: the checks themselves reject known-bad fixtures, in two halves of about equal length (K3).
+  # C4: the checks themselves reject known-bad fixtures, in three groups of about equal length (K3; I11 K5).
   self-test:
     needs: [changes, build]
     if: needs.changes.outputs.code == 'true'
@@ -301,13 +321,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [a, b]
+        part: [a, b, c]
     steps:
       - uses: actions/checkout@v7
       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
       - uses: ./.github/actions/restore-build
         with:
           store: ${{ needs.build.outputs.store }}
+          targets: ${{ needs.build.outputs.targets }}
+      # I11.3: the audit's executables load every module; the late ones are being built by the audit job.
+      - name: Stand in for the late modules
+        run: python3 scripts/ci-targets.py stand-in
       - name: Self-test the checks (part ${{ matrix.part }})
         run: ./scripts/test-checks.sh ${{ matrix.part }}
 
@@ -334,17 +358,21 @@ jobs:
       - name: Check the trace's citations
         run: ./scripts/check-trace.sh
       # CQ1 (I7): the integration scripts. The published store's admission rule (K6, T4), the queue's decisions
-      #      (K10, K11, T6) and the stage timing's rules (K2), each on simulated or recorded data; and the
-      #      three scripts' types (mypy --strict).
+      #      (K10, K11, T6), the integration record and the queue's order (I11 K1, K3), the stage timing's rules (K2)
+      #      and the split of the targets (I11 K4), each on simulated or recorded data; and the scripts' types
+      #      (mypy --strict).
       - name: Self-test the integration scripts
         run: |
           python3 scripts/store-artifact.py --self-test
+          python3 scripts/integration_record.py --self-test
+          python3 scripts/ci-targets.py --self-test
           python3 scripts/integrate.py --self-test
           python3 scripts/merge-log.py --self-test
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
-          python3 -m mypy --strict scripts/store-artifact.py scripts/integrate.py scripts/merge-log.py
+          python3 -m mypy --strict scripts/store-artifact.py scripts/integration_record.py \
+            scripts/ci-targets.py scripts/integrate.py scripts/merge-log.py
 
   # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if every
   # job above succeeded (a skipped or cancelled job is not green), except that for a docs-only PR (CD1) the
