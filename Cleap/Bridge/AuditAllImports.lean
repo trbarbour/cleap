@@ -301,6 +301,7 @@ import Cleap.Bridge.V23Tests
 import Cleap.Bridge.V24Decide
 import Cleap.Bridge.V24Evidence
 import Cleap.Bridge.V24List
+import Cleap.Bridge.V24Supply
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

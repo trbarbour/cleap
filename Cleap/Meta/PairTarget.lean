@@ -873,17 +873,68 @@ def stepRefS (G : Name) (body p q p' q' : Expr) : MetaM (Expr × Expr) := do
       recursive result:{indentExpr body}"
   return (e, pf)
 
-/-- The supply arguments of the recursive calls `G k lvl s' …` in `e`, one per occurrence. -/
-partial def recCallSupplies (G : Name) (e : Expr) (acc : Array Expr) : Array Expr :=
+/-- **Where a level takes its supply (step V24.1)**: the position among its binders, implicit and
+instance binders counted. -/
+inductive SupplyPlace where
+  /-- The one binder whose type is written `Supply`. -/
+  | at (i : Nat)
+  /-- The level takes no supply: a rigid recursion. -/
+  | none
+  /-- Several binders are supplies: which of them a call's own is, isn't determined. -/
+  | several (is : List Nat)
+  /-- A binder may be a supply that this reader doesn't recognise. -/
+  | unknown (why : String)
+  deriving DecidableEq, Repr
+
+/-- **The supply's place in level `G`, from its type (step V24.1, S1 to S3)**, never from the lifter's
+record. `Supply` abbreviates `Path`, so a binder's type is read as it is written: reduced, no binder
+would be a supply, and every level would look rigid. A binder that is a path only when reduced is
+therefore not taken for "no supply". -/
+def supplyPlace (G : Name) : MetaM SupplyPlace := do
+  let ty := (← getConstInfo G).type
+  let arity := ty.getForallBinderNames.length
+  forallTelescopeReducing ty fun xs _ => do
+    unless xs.size == arity do
+      return .unknown s!"its type has {xs.size} parameters, and {arity} are written"
+    let mut is := #[]
+    for h : i in [:xs.size] do
+      let t := (← inferType xs[i]).consumeMData
+      if t.isConstOf ``KicsLean.Supply then is := is.push i
+      else if ← withNewMCtxDepth <| isDefEq t (mkConst ``KicsLean.Path) then
+        return .unknown s!"parameter {i} is a path that isn't written `Supply`"
+    return match is.toList with
+      | [] => .none
+      | [i] => .at i
+      | is => .several is
+
+/-- The arguments at position `i` of the recursive calls of `G` in `e`, one per occurrence that has as many
+arguments as `G` has binders, `arity`. -/
+partial def recCallArgs (G : Name) (arity i : Nat) (e : Expr) (acc : Array Expr) : Array Expr :=
   match e with
   | .app .. =>
     let args := e.getAppArgs
-    let acc := if e.getAppFn.isConstOf G && args.size ≥ 3 then acc.push args[2]! else acc
-    args.foldl (fun acc a => recCallSupplies G a acc) (recCallSupplies G e.getAppFn acc)
-  | .lam _ t b _ | .forallE _ t b _ => recCallSupplies G b (recCallSupplies G t acc)
-  | .letE _ t v b _ => recCallSupplies G b (recCallSupplies G v (recCallSupplies G t acc))
-  | .mdata _ b | .proj _ _ b => recCallSupplies G b acc
+    let acc := if e.getAppFn.isConstOf G && args.size ≥ arity then
+        match args[i]? with
+        | some a => acc.push a
+        | none => acc
+      else acc
+    args.foldl (fun acc a => recCallArgs G arity i a acc) (recCallArgs G arity i e.getAppFn acc)
+  | .lam _ t b _ | .forallE _ t b _ => recCallArgs G arity i b (recCallArgs G arity i t acc)
+  | .letE _ t v b _ =>
+    recCallArgs G arity i b (recCallArgs G arity i v (recCallArgs G arity i t acc))
+  | .mdata _ b | .proj _ _ b => recCallArgs G arity i b acc
   | _ => acc
+
+/-- **The supplies of the recursive calls of `G` in `e`**, one per occurrence, given where `G` takes its
+supply. Refuses when that place isn't determined (S2). -/
+def recCallSupplies (G : Name) (place : SupplyPlace) (e : Expr) : MetaM (Array Expr) := do
+  match place with
+  | .none => return #[]
+  | .at i => return recCallArgs G (← getConstInfo G).type.getForallBinderNames.length i e #[]
+  | .several is => refuse m!"`{G}` takes supplies at positions {is}: the supply of a recursive call \
+      isn't determined, so two calls at one supply couldn't be told (step V24.1)"
+  | .unknown why => refuse m!"where `{G}` takes its supply isn't understood ({why}): two recursive \
+      calls at one supply couldn't be told (step V24.1)"
 
 /-- Whether a callee calls a function argument at most once per path: a binary choice, a
 `NonDet.choice`, a matcher (one arm), or a lifted type's registered narrowing. -/
@@ -953,8 +1004,11 @@ identities share a supply; else the shared supply, printed. Supply aliases are s
 invocation and are not counted. A call whose digit or base is bound inside the body (a digit
 alias such as `let j := 0`) is refused: the comparison needs every site's position as a literal.
 So is a recursive call outside the positions `recCallFault` allows (a data position, a function
-handed to a modelled consumer, or the whole value of a binding). -/
-def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
+handed to a modelled consumer, or the whole value of a binding).
+
+`place` is where `G` takes its supply. It is `G`'s own (`supplyPlace`) except in tests, which try a
+wrong one (step V24.1, T2). -/
+def sharedRecSupplyAt (place : SupplyPlace) (G : Name) : MetaM (Option MessageData) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
@@ -962,7 +1016,7 @@ def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
     if let some why ← recCallFault G arity (zetaSupplies r) then
       refuse m!"`{G}` has {why}: inlining may copy it, so one occurrence in `{G}.eq_def` would \
         stand for several calls; refused (step V13 G3)"
-    let sups := (recCallSupplies G (zetaSupplies r) #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
+    let sups := (← recCallSupplies G place (zetaSupplies r)).filter (·.isAppOfArity ``Cleap.Supply.site 2)
     let mut seen : Array (Nat × Expr) := #[]
     for e in sups do
       let j := e.appFn!.appArg!
@@ -978,6 +1032,10 @@ def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
         return some m!"site {d} s"
       seen := seen.push (d, base)
     return none
+
+/-- The check with the supply's place read from the level's type (step V24.1). -/
+def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
+  sharedRecSupplyAt (← supplyPlace G) G
 
 /-! ## The record-guided validator, beside the production checks (step V18, doc/TASK-V18.md)
 
@@ -2155,7 +2213,7 @@ def recToRefS (L : Name) : MetaM Name := do
     let some (_, l, r) := b.eq? | refuse m!"`{eqS}` is not an equation"
     -- Z5 (step V12): one syntactic recursive call. Occurrences with one supply are one call (the
     -- equation lemma inlines a `let`); calls at two supplies are refused, naming the limit.
-    let sups := (recCallSupplies G r #[]).foldl (fun acc e => if acc.contains e then acc else acc.push e) #[]
+    let sups := (← recCallSupplies G (← supplyPlace G) r).foldl (fun acc e => if acc.contains e then acc else acc.push e) #[]
     if sups.size ≥ 2 then
       refuse m!"`{G}`'s step makes recursive calls at {sups.size} supplies: \
         `IsRecLS` is generated for one syntactic recursive call (step V12 Z5); a step with two or \

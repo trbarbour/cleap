@@ -101,21 +101,6 @@ def Check.text : Check → String
   | .digits => "literal sites"
   | .validator => "the validator"
 
-/-- The supplies of the recursive calls in a body. The supply's place among the arguments is read from the
-level's type: production's `recCallSupplies` takes the third, which is a number recursion's. -/
-def callSupplies (G : Name) (i : Nat) (e : Expr) : Array Expr :=
-  go e #[]
-where
-  go (e : Expr) (acc : Array Expr) : Array Expr :=
-    match e with
-    | .app f a =>
-      let acc := go a (go f acc)
-      if e.getAppFn.isConstOf G && e.getAppNumArgs == i + 1 then acc.push a else acc
-    | .lam _ t b _ | .forallE _ t b _ => go b (go t acc)
-    | .letE _ t v b _ => go b (go v (go t acc))
-    | .mdata _ b | .proj _ _ b => go b acc
-    | _ => acc
-
 /-- **Every check on level `G`**, with its refusal. None is skipped because another refuses. -/
 def findings (G : Name) : MetaM (List (Check × Option String)) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) |
@@ -125,13 +110,12 @@ def findings (G : Name) : MetaM (List (Check × Option String)) := do
     let r := Cleap.Meta.PairGen.zetaSupplies r
     let arity := (← getConstInfo G).type.getForallBinderNames.length
     let fault ← (← Cleap.Meta.PairGen.recCallFault G arity r).mapM (·.toString)
-    let some i ← forallTelescope (← getConstInfo G).type fun xs _ => do
-        return (← xs.mapM inferType).findIdx? (·.isConstOf ``KicsLean.Supply) |
-      return (fault, none) -- no supply, and no site
+    let sups ← try Cleap.Meta.PairGen.recCallSupplies G (← Cleap.Meta.PairGen.supplyPlace G) r
+      catch ex => return (fault, some (← ex.toMessageData.toString))
     let mut seen : Array (Nat × Expr) := #[]
     let mut sharedAt := none
     let mut loose := none
-    for e in callSupplies G i r do
+    for e in sups do
       unless e.isAppOfArity ``Cleap.Supply.site 2 do continue
       let (j, base) := (e.appFn!.appArg!, e.appArg!)
       let d? ← if j.hasLooseBVars || base.hasLooseBVars then pure none
