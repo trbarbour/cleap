@@ -17,7 +17,7 @@ There was a second cause, which only `max3` showed. To check that two regions ar
 - **`choice2_keys_sides`** gives each side its own region, and the choice their union. The two needn't be disjoint, because only one side is on a path (K3). Each side's premise has that side's decision (K1, K2). It is proved from existing lemmas, so `KicsLean` is unchanged (K4).
 - **When it is tried.** `cleap_keys_shared` tries it in a last attempt, after the attempts it made before, and only for a goal with a choice. Every proof found before is found first and stays the same.
 - **Shared values.** The last attempt first shares each guarded value that is read more than once. Before, only a value handed to a call was shared, so a choice read by a guard and by the result under it had its keys counted twice.
-- **Splitting unions** no longer uses up the depth limit. A split loses nothing, so it is also final: a failed search doesn't try another way.
+- **Splitting unions** no longer uses up the depth limit. It is final only where it loses nothing, that is, where no hypothesis is about regions and none is open. Elsewhere a failed split leaves the other rules to try, as before.
 
 ## 3. Criteria and tests
 

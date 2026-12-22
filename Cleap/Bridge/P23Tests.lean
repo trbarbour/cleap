@@ -11,7 +11,8 @@ A key proof for a program whose choice has a guard inside a side (`Cleap.choice2
 * **T2, T3.** The key proof of `maxF` doesn't check at a program with another guard, nor at `exchanged`,
   whose sides kept each other's guards; the refusal says at which guard the programs differ.
 * **T4.** A shared choice read in both sides, with and without guards of its own; a guard above the
-  choice and one inside it at the same variable; a choice of many guarded sides.
+  choice and one inside it at the same variable; a choice of many guarded sides. A union of regions is
+  split without cost to the search depth, and a hypothesis about the whole union still serves.
 * **T5.** One key with two payloads: refused on one path, by the walk and in fact; accepted on two.
 * **K1, K2.** The rule gives each side its own decision, so a choice read again inside its own side is
   known there.
@@ -126,6 +127,21 @@ run_cmd do
     let q := `Cleap.Bridge.P23Tests ++ q
     unless (← getEnv).contains (q ++ `keyCons) do
       throwError "{q}: {(keysReasonOf (← getEnv) (q ++ `L)).map (·.cause)}"
+
+/-! ### A union is split, unless a hypothesis is about the whole of it -/
+
+/-- Closes the goal by the walk's search over `rules`, or fails. -/
+elab "by_rules " rules:ident : tactic => do
+  let rules ← if rules.getId == `sub then pure Cleap.Meta.MonoTac.subRules else pure Cleap.Meta.MonoTac.disjRules
+  unless ← Cleap.Meta.MonoTac.ruleClose rules 10 (← Elab.Tactic.getMainGoal) do throwError "not closed"
+  Elab.Tactic.setGoals []
+
+example {A B C D : Region} (h : Region.Sub (.union A B) C) :
+    Region.Sub (.union A B) (.union C D) := by by_rules sub
+example {A B C : Region} (h : Region.Sub A C) (h' : Region.Sub B C) :
+    Region.Sub (.union A B) C := by by_rules sub
+example {A B : Region} {n : Nat} {s : Supply} (h : KicsLean.Disj (.union A B) (.under s)) :
+    KicsLean.Disj (.union A B) (.under (n :: s)) := by by_rules disj
 
 /-! ## T5: one key, two payloads -/
 
