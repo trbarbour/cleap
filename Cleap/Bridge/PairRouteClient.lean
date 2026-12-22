@@ -88,7 +88,7 @@ def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
 /--
-info: 146
+info: 147
 -/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
@@ -127,7 +127,8 @@ run_meta do
     throwError "E4: the generator's closure holds modules outside the library list: {extra}"
 
 /--
-info: [Cleap.Bridge.CaseRec,
+info: [Cleap.Bridge.A6Refine,
+ Cleap.Bridge.CaseRec,
  Cleap.Bridge.CaseRecIndexed,
  Cleap.Bridge.CheckedOp,
  Cleap.Bridge.CoverJoint,
