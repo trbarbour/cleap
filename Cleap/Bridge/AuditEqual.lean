@@ -16,7 +16,7 @@ again until a separate workflow does. It imports the audit job, so its roots are
 inventory keeps it out of the job's imports (an importer of a job would form a cycle).
 -/
 
-/-- info: audit check 1: the shared memo equals the reference on one recorded root in 51 in both orders -/
+/-- info: audit check 1: the shared memo equals the reference on one recorded root in 50 in both orders -/
 #guard_msgs in
 set_option maxHeartbeats 200000 in
 #audit_struct_equal_every 50
