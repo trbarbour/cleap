@@ -2168,7 +2168,7 @@ def runSound (q : Name) : TermElabM Report := do
   let st ← setup soundCmd q
   let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
   unless missing.isEmpty do
-    refuseG soundCmd m!"missing {missing}: the query's generated goodness and typing"
+    refuseG soundCmd m!"missing {missing}: the query's generated goodness and typing{← ownerHint q}"
   let logS : RuleLog ← IO.mkRef #[]
   let gen : Gen := { pred := st.hoisted, roots := st.roots, log := logS }
   let natTy := mkConst ``Cleap.Source.Ty.nat
@@ -2318,7 +2318,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
   let missing := ([`R, `good, `typed, `keyCons, `legal, `bbranching].map (q ++ ·)).filter
     (!(← getEnv).contains ·)
   unless missing.isEmpty do
-    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence"
+    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence{← ownerHint q}"
   let (res?, leaf?) ← Cleap.Meta.scheduleFacts sched
   let some hR := res?
     | refuseG coversCmd m!"the schedule `{sched}` has no registered resource growth \

@@ -1,3 +1,4 @@
+import Cleap.Std.Prod
 import Cleap.Bridge.GraphGen
 import Cleap.Bridge.GraphPair
 import Cleap.Bridge.GraphPrivs
@@ -233,7 +234,7 @@ def runSoundPair (q : Name) : TermElabM Report := do
     if (← getEnv).contains n then
       refuseG soundCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
   let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
-  unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence"
+  unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence{← ownerHint q}"
   let jp ← jointPartsFor soundCmd q
   let g ← jp.needGuard
   let id (n : Name) : Ident := mkCIdent (q ++ n)
@@ -278,7 +279,7 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
   let missing := ([`R, `good, `typed, `keyCons, `legal, `bbranching].map (q ++ ·)).filter
     (!(← getEnv).contains ·)
   unless missing.isEmpty do
-    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence"
+    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence{← ownerHint q}"
   let (res?, leaf?) ← Cleap.Meta.scheduleFacts sched
   let some hR := res?
     | refuseG coversCmd m!"the schedule `{sched}` has no registered resource growth \
@@ -652,7 +653,7 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
     if (← getEnv).contains n then
       refuseG soundCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
   let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
-  unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence"
+  unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence{← ownerHint q}"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   -- Step G14.2 (Y4): the program, also for a query without a supply.
   let P ← claimProgram q
@@ -729,7 +730,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
   let missing := ([`R, `good, `typed, `keyCons, `legal, `bbranching].map (q ++ ·)).filter
     (!(← getEnv).contains ·)
   unless missing.isEmpty do
-    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence"
+    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence{← ownerHint q}"
   let (res?, leaf?) ← Cleap.Meta.scheduleFacts sched
   let some hR := res?
     | refuseG coversCmd m!"the schedule `{sched}` has no registered resource growth \

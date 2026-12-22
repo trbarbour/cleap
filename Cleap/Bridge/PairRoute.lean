@@ -1,4 +1,5 @@
-import Cleap.Bridge.PairLetF
+import Cleap.Bridge.PairCompleteF
+import Cleap.Source.Recursion
 import Cleap.Bridge.Encoding
 import Cleap.Bridge.Extract
 import Cleap.Source.Unknowns
