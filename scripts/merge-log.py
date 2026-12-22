@@ -685,6 +685,14 @@ def tree_of(repo: str, commit: str) -> str:
     return str(gh_json(f"repos/{repo}/git/commits/{commit}")["tree"]["sha"])
 
 
+def one_build(jobs: list[dict[str, Any]]) -> tuple[float, int] | None:
+    """The seconds and the job of one whole build: the newest `Build` step that succeeded, never several added up. `jobs`:
+    in the order they ran."""
+    done = [(minutes(need(ts(x["completed_at"]), "step") - need(ts(x["started_at"]), "step")) * 60, int(j["id"]))
+            for j in jobs for x in j["steps"] if x["name"] == "Build" and x["conclusion"] == "success"]
+    return done[-1] if done else None
+
+
 def pair_of(repo: str, pr: int, front: int, commit: str, run: int, attempt: int | None, by_hand: bool,
             merge: str | None) -> Pair | None:
     """What GitHub shows of the early build of `commit` and of the pull request's run that it was meant for; None when
@@ -698,22 +706,19 @@ def pair_of(repo: str, pr: int, front: int, commit: str, run: int, attempt: int 
     early = gh_json(f"repos/{repo}/actions/runs?head_sha={commit}&event=push&per_page=20")["workflow_runs"]
     ended = max((need(ts(e["updated_at"]), "early build") for e in early
                  if e["status"] == "completed" and e["conclusion"] != "cancelled"), default=None)
-    own = [j for e in early for j in gh_pages(f"repos/{repo}/actions/runs/{e['id']}/jobs", "jobs")]
-    steps = [x for j in own for x in j["steps"] if x["name"] == "Build" and x["completed_at"]]
-    build_s = sum(minutes(need(ts(x["completed_at"]), "step") - need(ts(x["started_at"]), "step")) * 60 for x in steps)
+    own = one_build([j for e in sorted(early, key=lambda e: int(e["id"])) for j in gh_pages(f"repos/{repo}/actions/runs/{e['id']}/jobs", "jobs")])
     mains = [] if merge is None else [x for x in gh_json(f"repos/{repo}/actions/runs?head_sha={merge}&event=push&per_page=20")["workflow_runs"]
                                       if x["name"] == CI_WORKFLOW]
     state = "-" if merge is None else main_checks.verdict(a for x in mains for a in main_checks.attempts_of(repo, x))[0]
     began = need(ts(r["run_started_at"]), "run")
-    main_jobs = [j for x in mains for j in gh_pages(f"repos/{repo}/actions/runs/{x['id']}/jobs", "jobs") if j["name"] == BUILD_CHECK]
-    main_s = [minutes(need(ts(x["completed_at"]), "step") - need(ts(x["started_at"]), "step")) * 60 for j in main_jobs[-1:]
-              for x in j["steps"] if x["name"] == "Build" and x["conclusion"] == "success"]
+    main_own = one_build([j for x in sorted(mains, key=lambda x: int(x["id"]))
+                          for j in gh_pages(f"repos/{repo}/actions/runs/{x['id']}/jobs", "jobs") if j["name"] == BUILD_CHECK])
     return Pair(pr, front, by_hand, tree_of(repo, r["head_sha"]) == tree_of(repo, commit), ended,
-                any(e["conclusion"] == "success" for e in early), build_s, sum(runner_minutes_of(repo, e["id"]) for e in early),
-                sum(compiled_by(repo, j["id"]) for j in own), need(ts(build["started_at"]), "build"), need(ts(build["completed_at"]), "build"),
+                any(e["conclusion"] == "success" for e in early), 0.0 if own is None else own[0], sum(runner_minutes_of(repo, e["id"]) for e in early),
+                0 if own is None else compiled_by(repo, own[1]), need(ts(build["started_at"]), "build"), need(ts(build["completed_at"]), "build"),
                 told_by(repo, build["id"]), minutes(need(ts(green["completed_at"]), "verdict") - began) if green and green["completed_at"] else None,
-                state, sum(runner_minutes_of(repo, x["id"]) for x in mains), main_s[0] if main_s else None,
-                compiled_by(repo, main_jobs[-1]["id"]) if main_s else 0)
+                state, sum(runner_minutes_of(repo, x["id"]) for x in mains), None if main_own is None else main_own[0],
+                0 if main_own is None else compiled_by(repo, main_own[1]))
 
 
 def cost_of(repo: str, commit: str) -> float:
@@ -866,6 +871,12 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     # I13 Q8: one clock, against the ordinary builds of the same tree that compiled about as much.
     clock = replace(used, told=early_build.Told("used", fetched, 60, 30, 4, 0, 0, 100.0), main_build_s=600, main_compiled=41)
     assert clock.like == [420, 600] and replace(clock, main_compiled=9).like == [420] and replace(clock, exact=False).like == []
+    # One build is the measure: of two runs of one commit the newest that succeeded, not their sum, nor one that failed.
+    def job(n: int, start: str, end: str, how: str) -> dict[str, Any]:
+        return {"id": n, "steps": [{"name": "Set up job", "conclusion": "success", "started_at": None, "completed_at": None},
+                                   {"name": "Build", "conclusion": how, "started_at": f"2026-12-22T{start}:00Z", "completed_at": f"2026-12-22T{end}:00Z"}]}
+    runs = [job(1, "10:00", "10:09", "success"), job(2, "10:00", "10:07", "success"), job(3, "10:00", "10:20", "failure")]
+    assert one_build(runs) == (420.0, 2) and one_build(runs[2:]) is None
     said = "\n".join(pair_report([clock, used], []))
     assert "(1 pairs): from +5.3 to +8.3 min." in said and "| 100 | 420, 600 | +5.5 |" in said, said
     text = "\n".join(pair_report([red, used, other, replace(late, by_hand=True)], [12.0]))
