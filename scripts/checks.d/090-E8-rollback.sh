@@ -1,4 +1,4 @@
-# half: b
+# group: b
 . scripts/checks-lib.sh
 
 # 9. Step E8 (doc/TASK-E8.md H1, acceptance 1): no generator rolls back by hand. Only the shared

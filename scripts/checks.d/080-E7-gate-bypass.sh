@@ -1,4 +1,4 @@
-# half: b
+# group: a
 . scripts/checks-lib.sh
 
 # 8. Step E7 (doc/TASK-E7.md T2): the ordinary jobs allow no count-gate bypass. The fixture with the

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Stage timing of landed pull requests, from GitHub's API (step I7.1, doc/TASK-I7.md K1, K2).
 
-For each landed pull request it computes: opened; the frozen head (the last commit that is not a
-merge of `main`) and when it was pushed; each CI run (queue, runner start, end, verdict); Codex's
-last receipt; approval (the first moment the frozen head had every check complete and a Codex receipt
-with no finding open); selection (the later of approval and the previous landing); the refresh (the
-first merge of `main` pushed after selection) and its run; merge. Each wait gets one cause from a
-fixed list (K1). Per round it prints the medians and slowest stages, the ready queue's length,
-landings per busy hour, runner minutes per landing (a superseded head's runs apart), the last gate that applied
-(`all green`, the memo comparison, the review) and the time from it to the merge (I10 K3), and the two figures of N3
-(doc/integration/PLAN.md): the median from approval to landing and the share within 45 minutes.
+For each landed pull request it computes: opened; ready (I11 K1), the event that `scripts/integrate.py` wrote in the
+change's integration record, or, marked `(r)`, the same rule (`ready_event` in scripts/integration_record.py) on what
+GitHub shows today; selection (the later of readiness and the previous landing); the refresh (the first merge of `main`
+pushed after selection) and its run; merge. Each wait gets one cause from a fixed list (K1 of step I7); a wait for
+`main`'s run is counted only when the queue recorded one (I11 K2). Per round it prints the medians and slowest stages,
+the ready queue's length, landings per busy hour, runner minutes per landing (a superseded head's runs apart, and of
+these the ones on heads that no review or check refers to), the last gate that applied (`all green`, the memo
+comparison, the review) and the time from it to the merge (I10 K3), the two figures of N3 (doc/integration/PLAN.md),
+the longest wait, the overtakes, and the shadow runs against the refreshes they predicted (I11 K7).
 
 Usage:
     scripts/merge-log.py [--repo OWNER/NAME] [--hold PR:START:END ...] PR [PR ...]
@@ -31,11 +31,13 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final
 
-from integrate import (MEMO_CHECK, REQUIRED_CHECK, REVIEW_KEPT, codex_summary, in_this_repository, memo_paths,
-                       memo_touched, merge_kind)   # one classifier of a refresh, one parser of Codex's state
+import integration_record as record   # the events that integrate.py wrote, and the rule of readiness (I11 K1)
+from integration_record import Receipt
+from integrate import (MEMO_CHECK, REQUIRED_CHECK, REVIEW_KEPT, codex_receipts, frozen_and_after, in_this_repository,
+                       load_record, memo_paths, memo_touched, merge_kind, readiness)   # one reader of each
 
 CAUSES: Final = (
-    "own CI and review",
+    "before readiness",
     "waiting for the front",
     "waiting for main's run",
     "idle before the refresh",
@@ -47,7 +49,6 @@ CAUSES: Final = (
     "held",
 )
 
-CODEX_LOGINS: Final = ("chatgpt-codex-connector[bot]",)
 BUILD_CHECK: Final = "build"
 CI_WORKFLOW: Final = "CI"
 
@@ -147,6 +148,9 @@ class Landing:
     last_gate: tuple[str, datetime] | None   # the last applicable gate and when it passed (I10 K3)
     stages: list[Stage] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    recorded: bool = False          # the readiness is the event that integrate.py wrote, not a reconstruction (K1)
+    unused_minutes: float = 0.0     # of `superseded_minutes`, those on heads that nothing refers to (I11 K2)
+    events: tuple[record.Event, ...] = ()
 
     @property
     def approval_to_landing(self) -> float:
@@ -205,36 +209,6 @@ def all_checks_done(cs: list[Check]) -> datetime | None:
     return max(need(c.completed, c.name) for c in cs)
 
 
-@dataclass(frozen=True)
-class CodexReceipt:
-    at: datetime
-    sha: str
-    clean: bool
-
-
-def codex_receipts(repo: str, number: int) -> list[CodexReceipt]:
-    """Codex's receipts: "Reviewed commit: `sha`", clean ("Didn't find any major issues") or not."""
-    out: list[CodexReceipt] = []
-    for c in gh_pages(f"repos/{repo}/issues/{number}/comments"):
-        if c["user"]["login"] not in CODEX_LOGINS:
-            continue
-        body: str = c["body"]
-        summary = codex_summary(body)
-        if summary is not None:
-            # The newer form (scripts/integrate.py, codex_summary): its time is when it was last edited.
-            out.append(CodexReceipt(need(ts(c["updated_at"]), "comment"), summary[0], summary[1]))
-            continue
-        if "codex-review-receipt" not in body or "Reviewed commit:" not in body:
-            continue
-        sha = body.split("Reviewed commit:", 1)[1].split("`")[1]
-        out.append(CodexReceipt(need(ts(c["created_at"]), "comment"), sha, "Didn't find any major issues" in body))
-    for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
-        if r["user"]["login"] not in CODEX_LOGINS or not r.get("commit_id"):
-            continue
-        out.append(CodexReceipt(need(ts(r["submitted_at"]), "review"), r["commit_id"], False))
-    return sorted(out, key=lambda x: x.at)
-
-
 def last_gate(all_green: datetime | None, memo: datetime | None, review: datetime | None) -> tuple[str, datetime] | None:
     """I10 K3: the gate that passed last among those that applied (None: it did not apply, or never passed)."""
     gates = [(n, t) for n, t in (("all green", all_green), ("memo comparison", memo), ("review", review)) if t is not None]
@@ -245,34 +219,6 @@ def passed_at(cs: list[Check], name: str) -> datetime | None:
     """When the check `name` last passed on a head; None when it did not run there or did not pass."""
     return max((c.completed for c in cs if c.name == name and c.conclusion == "success" and c.completed is not None),
                default=None)
-
-
-def review_gate(receipts: list[CodexReceipt], eligible: list[str], merged: datetime) -> datetime | None:
-    """When the review state that the landing used became clean: the first clean receipt, on a commit whose review
-    counts for the landing head, after the last finding before the merge."""
-    seen = [r for r in receipts if r.at <= merged and any(e.startswith(r.sha) or r.sha.startswith(e) for e in eligible)]
-    since: datetime | None = None
-    for r in sorted(seen, key=lambda r: r.at):
-        since = (since if since is not None else r.at) if r.clean else None
-    return since
-
-
-def overlap(a0: datetime, a1: datetime, b0: datetime, b1: datetime) -> timedelta:
-    lo, hi = max(a0, b0), min(a1, b1)
-    return hi - lo if hi > lo else timedelta(0)
-
-
-def union_length(spans: list[tuple[datetime, datetime]]) -> timedelta:
-    """The length of the union of intervals (overlapping runs of main counted once)."""
-    total, end = timedelta(0), None
-    for a, b in sorted(x for x in spans if x[1] > x[0]):
-        if end is None or a > end:
-            total += b - a
-            end = b
-        elif b > end:
-            total += b - end
-            end = b
-    return total
 
 
 def paint(t0: datetime, t1: datetime, layers: list[tuple[str, list[tuple[datetime, datetime]]]],
@@ -306,22 +252,6 @@ def split_holds(stage: Stage, holds: list[tuple[datetime, datetime]]) -> list[St
     return pieces
 
 
-def main_runs(repo: str, since: datetime, until: datetime) -> list[Run]:
-    """`main`'s push runs that overlap the window."""
-    out: list[Run] = []
-    for r in gh_pages(f"repos/{repo}/actions/runs?branch=main&event=push", key="workflow_runs"):
-        if r["name"] != CI_WORKFLOW:
-            continue
-        q, s, e = ts(r["created_at"]), ts(r["run_started_at"]), ts(r["updated_at"])
-        if q is None or s is None or e is None:
-            continue
-        if e < since:
-            break
-        if q <= until:
-            out.append(Run(r["id"], r["head_sha"], "push", q, s, e, r["conclusion"]))
-    return out
-
-
 @dataclass(frozen=True)
 class Timeline:
     approved: datetime
@@ -333,49 +263,18 @@ class Timeline:
     notes: list[str]
 
 
-def review_clean_from(receipts: list[CodexReceipt], eligible: list[str], start: datetime) -> datetime | None:
-    """The first moment at or after `start` when Codex's review state on the frozen head is clean: replaying
-    its events on the eligible commits (the frozen head and the merges of main after it), a clean receipt makes
-    the state clean and a finding makes it unclean; events on older heads are ignored, whenever they arrive.
-    None if it is never clean from `start` on."""
-    def ok(sha: str) -> bool:
-        return any(e.startswith(sha) or sha.startswith(e[:10]) for e in eligible)
-    relevant = [r for r in sorted(receipts, key=lambda r: r.at) if ok(r.sha)]
-    state_clean, since = False, None
-    for r in relevant:
-        if r.at > start and state_clean:
-            return max(start, since) if since is not None else start
-        if r.clean and not state_clean:
-            state_clean, since = True, r.at
-        elif not r.clean:
-            state_clean, since = False, None
-    return max(start, since) if state_clean and since is not None else None
-
-
-def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str], frozen_pushed: datetime,
-             done_frozen: datetime | None, done_head: datetime | None, receipts: list[CodexReceipt],
-             prev_landing: datetime | None,
+def timeline(opened: datetime, merged: datetime, ready: datetime | None, done_head: datetime | None,
+             receipts: list[Receipt], prev_landing: datetime | None,
              refreshes: list[tuple[str, datetime, str, tuple[datetime, datetime] | None]], lrun: Run | None,
-             mains: list[Run], holds: list[tuple[datetime, datetime]]) -> Timeline:
-    """The pure part: approval, selection, the refresh, and each wait's cause, from what the API gave.
-    `done_frozen`/`done_head`: when every check on the frozen head / the landing head had completed green
-    (None: never). `refreshes`: each merge of main as (sha, pushed, kind, the start and end of
+             main_waits: list[tuple[datetime, datetime]], holds: list[tuple[datetime, datetime]]) -> Timeline:
+    """The pure part: approval, selection, the refresh, and each wait's cause, from what the API and the record gave.
+    `ready`: K1's readiness (None: never, before the merge). `done_head`: when every check on the landing head had
+    completed green (None: never). `main_waits`: when the queue waited for `main`'s run, by its record (K2). `refreshes`: each merge of main as (sha, pushed, kind, the start and end of
     its pull request run), in push order."""
     notes: list[str] = []
-    # Approval: every check on the frozen head complete, and a clean receipt for it (or, when the
-    # frozen head's own review had a finding, the first clean receipt after it).
-    done = done_frozen
-    if done is None:
-        notes.append("the frozen head's checks did not all complete green; approval taken at the landing head")
-        done = done_head
-    start = max(t for t in (done, frozen_pushed) if t is not None)
-    codex_at = review_clean_from(receipts, eligible, start)
-    if codex_at is None:
-        notes.append("no clean Codex review state found; approval from checks alone")
-    approved = max(t for t in (start, codex_at) if t is not None)
-    if approved > merged:
-        notes.append("approval computed after the merge (merged before every check completed); capped")
-        approved = merged
+    if ready is None:
+        notes.append("never ready before its merge by K1's rule; readiness taken as the merge")
+    approved = merged if ready is None else min(ready, merged)
     selected = max(approved, prev_landing) if prev_landing is not None else approved
 
     # The refresh: the first merge of main pushed at or after selection (else the last one).
@@ -389,7 +288,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
     if refresh_pushed is not None and refresh_pushed < selected:
         notes.append(f"refreshed ({kind}) at {hm(refresh_pushed)}, before its selection at {hm(selected)}")
 
-    raw: list[Stage] = [Stage("own CI and review", opened, approved),
+    raw: list[Stage] = [Stage("before readiness", opened, approved),
                         Stage("waiting for the front", approved, selected)]
     t = selected
     after = [r for r in refreshes if r[1] > t]
@@ -399,9 +298,9 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
         prev_run: tuple[datetime, datetime] | None = None
         for sha, pushed, k, run in after:
             if k in REVIEW_KEPT:
-                # On the actual intervals of [t, pushed]: a push run of main going, else the superseded
+                # On the actual intervals of [t, pushed]: the queue waiting for main's run, else the superseded
                 # refresh's own run, else idle (so holds, applied later, cut the right cause).
-                raw.extend(paint(t, pushed, [("waiting for main's run", [(m.queued, m.ended) for m in mains]),
+                raw.extend(paint(t, pushed, [("waiting for main's run", main_waits),
                                              ("refresh run", [prev_run] if prev_run is not None else [])],
                                  "idle before the refresh"))
             else:
@@ -436,7 +335,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
     return Timeline(approved, selected, refresh, refresh_pushed, kind, stages, notes)
 
 
-def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[Run],
+def landing(repo: str, number: int, prev_landing: datetime | None,
             holds: list[tuple[datetime, datetime]]) -> Landing:
     pr = gh_json(f"repos/{repo}/pulls/{number}")
     if not pr.get("merged_at"):
@@ -448,8 +347,6 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     if not own:
         raise RuntimeError(f"PR {number}: no commit of its own")
     frozen = own[-1]["sha"]
-    at = [c["sha"] for c in commits].index(frozen)
-    eligible = [c["sha"] for c in commits[at:]]   # the frozen head and the merges of main after it
     runs_by_sha = {c["sha"]: ci_runs(repo, c["sha"]) for c in commits}
     frozen_runs = runs_by_sha[frozen]
     frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
@@ -480,15 +377,38 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
         brought = gh_json(f"repos/{repo}/compare/{counts[0]}...{head}").get("files", [])
         if memo is None or memo_touched([str(f["filename"]) for f in brought], memo_paths()):
             memo = passed_at(head_checks, MEMO_CHECK)
+    review = record.clean_since(receipts, counts, merged)
     gate = last_gate(passed_at(head_checks, REQUIRED_CHECK) or passed_at(head_checks, BUILD_CHECK), memo,
-                     review_gate(receipts, counts, merged))
-    tl = timeline(opened, merged, frozen, eligible, frozen_pushed, all_checks_done(checks(repo, frozen)), last_check,
-                  receipts, prev_landing, refreshes, lrun, mains, holds)
+                     None if review is None else review.at)
+    # K1: the event that integrate.py wrote; else the same rule on what GitHub shows today, and marked.
+    segment = frozen_and_after(repo, number)
+    _, events = load_record(repo, number)
+    written = record.ready_of(events, segment)
+    ready = written or readiness(repo, number, segment, trusted, until=merged)
+    waits = [(e.at, e.until) for e in events if isinstance(e, record.MainWait)]
+    tl = timeline(opened, merged, None if ready is None else ready.at, last_check, receipts, prev_landing, refreshes,
+                  lrun, waits, holds)
     minutes_on = {sha: sum(runner_minutes_of(repo, r.run_id) for r in rs) for sha, rs in runs_by_sha.items()}
     runner = minutes_on.get(head, 0.0)
+    unused = sum(m for sha, m in minutes_on.items() if sha != head and not record.head_was_used(sha, segment, receipts, events))
     return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, tl.approved, tl.selected,
                    tl.refresh, tl.refresh_pushed, tl.refresh_kind, lrun, last_check, runner,
-                   sum(minutes_on.values()) - runner, gate, tl.stages, tl.notes)
+                   sum(minutes_on.values()) - runner, gate, tl.stages, tl.notes, written is not None, unused, events)
+
+
+@dataclass(frozen=True)
+class Age:
+    """A landing as the order sees it: when it was ready, selected and merged."""
+    pr: int
+    ready: datetime
+    selected: datetime
+    merged: datetime
+
+
+def overtakes(ages: list[Age]) -> dict[int, list[int]]:
+    """For each change, the changes that went before it though it was ready first: `b` overtook `a` when `b` landed
+    first and `a` was older and already ready when `b` was selected (K3; blocks are in the record, not here)."""
+    return {a.pr: [b.pr for b in ages if b.merged < a.merged and a.ready < b.ready and a.ready <= b.selected] for a in ages}
 
 
 def median(xs: list[float]) -> float:
@@ -496,22 +416,33 @@ def median(xs: list[float]) -> float:
 
 
 def report(ls: list[Landing]) -> str:
-    head = ["PR", "opened", "approved", "selected", "refresh", "landed", "approval to landing",
-            "last gate", "last gate to landing", *CAUSES, "runner min", "superseded runs min", "landing run"]
+    over = overtakes([Age(x.number, x.approved, x.selected, x.merged) for x in ls])
+    head = ["PR", "opened", "ready", "selected", "refresh", "landed", "ready to landing", "overtaken by",
+            "last gate", "last gate to landing", *CAUSES, "runner min", "superseded runs min", "of them unused", "landing run"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for x in ls:
         per = {c: sum(s.length for s in x.stages if s.cause == c) for c in CAUSES}
         lr = "-" if x.landing_run is None else f"{x.landing_run.run_id} ({x.landing_run.wall:.0f} min)"
-        lines.append(f"| {x.number} | {hm(x.opened)} | {hm(x.approved)} | {hm(x.selected)} | "
-                     f"{hm(x.refresh_pushed)} ({x.refresh_kind}) | {hm(x.merged)} | {x.approval_to_landing:.0f} | "
+        lines.append(f"| {x.number} | {hm(x.opened)} | {hm(x.approved)}{'' if x.recorded else ' (r)'} | {hm(x.selected)} | "
+                     f"{hm(x.refresh_pushed)} ({x.refresh_kind}) | {hm(x.merged)} | {x.approval_to_landing:.0f} | {' '.join(map(str, over[x.number])) or '-'} | "
                      + ("- | - | " if x.last_gate is None else f"{x.last_gate[0]} | {x.gate_to_landing:.1f} | ")
-                     + " | ".join(f"{per[c]:.0f}" for c in CAUSES) + f" | {x.runner_minutes:.0f} | {x.superseded_minutes:.0f} | {lr} |")
+                     + " | ".join(f"{per[c]:.0f}" for c in CAUSES) + f" | {x.runner_minutes:.0f} | {x.superseded_minutes:.0f} | {x.unused_minutes:.0f} | {lr} |")
     a2l = [x.approval_to_landing for x in ls]
     g2l = [x.gate_to_landing for x in ls if x.last_gate is not None]
     lines.append("")
-    lines.append(f"Landings: {len(ls)}. Approval to landing: median {median(a2l):.1f} min, slowest "
+    lines.append(f"Landings: {len(ls)}. Ready to landing: median {median(a2l):.1f} min, slowest "
                  f"{max(a2l, default=0):.0f}; within 45 minutes: {sum(1 for v in a2l if v <= 45)} of {len(a2l)} "
-                 "(targets N3: median 15, nine in ten within 45).")
+                 "(targets N3: median 15, nine in ten within 45). "
+                 f"Overtakes: {sum(map(len, over.values()))}, most of one change {max(map(len, over.values()), default=0)}.")
+    guessed = [str(x.number) for x in ls if not x.recorded]
+    if guessed:
+        lines.append(f"- (r): readiness reconstructed from GitHub, with no recorded event: {', '.join(guessed)}; for these "
+                     "a wait for main's run is not known and counts as idle")
+    for x in ls:
+        lines.extend(f"- PR {x.number}: overtaken by {e.by}: {e.reason or 'no reason given'}" for e in x.events
+                     if isinstance(e, record.Overtaken))
+        lines.extend(f"- PR {x.number}: blocked {hm(e.at)} by {e.by}" for e in x.events if isinstance(e, record.Blocked))
+        lines.extend(f"- PR {x.number}: unblocked {hm(e.at)}" for e in x.events if isinstance(e, record.Unblocked))
     names = [x.last_gate[0] for x in ls if x.last_gate is not None]
     lines.append(f"- last gate to landing: median {median(g2l):.1f} min, slowest {max(g2l, default=0):.1f}; the last gate was "
                  + ", ".join(f"{n} {names.count(n)} times" for n in sorted(set(names))))
@@ -519,7 +450,7 @@ def report(ls: list[Landing]) -> str:
         vs = [sum(s.length for s in x.stages if s.cause == c) for x in ls]
         if any(vs):
             lines.append(f"- {c}: median {median(vs):.1f} min, slowest {max(vs):.0f}")
-    # The ready queue: changes approved and not landed, sampled at each approval and landing.
+    # The ready queue: changes ready and not landed, sampled at each approval and landing.
     events = sorted([(x.approved, 1) for x in ls] + [(x.merged, -1) for x in ls])
     q, peak, busy = 0, 0, timedelta(0)
     last: datetime | None = None
@@ -534,85 +465,127 @@ def report(ls: list[Landing]) -> str:
                  f"{(len(ls) / hours) if hours > 0 else 0:.2f}")
     lines.append(f"- runner minutes per landing (the jobs' durations): on the landing head, median "
                  f"{median([x.runner_minutes for x in ls]):.0f}; on superseded heads, median "
-                 f"{median([x.superseded_minutes for x in ls]):.0f}, slowest {max((x.superseded_minutes for x in ls), default=0):.0f}")
+                 f"{median([x.superseded_minutes for x in ls]):.0f}, slowest {max((x.superseded_minutes for x in ls), default=0):.0f}; of these on heads "
+                 f"that no review and no check refers to, {sum(x.unused_minutes for x in ls):.0f} in all")
     for x in ls:
         for n in x.notes:
             lines.append(f"- PR {x.number}: {n}")
     return "\n".join(lines)
 
 
+def shadow_saving(refresh_start: datetime, build_end: datetime, shadow_end: datetime | None, exact: bool) -> float:
+    """K7: the minutes that the landing would have been earlier, had its refresh restored the shadow's store: from when
+    the store is there and fetched (a minute, as in the brief's replay) to when the build job ended. 0 when the tree
+    differs or the store came too late."""
+    if not exact or shadow_end is None:
+        return 0.0
+    return max(0.0, minutes(build_end - max(refresh_start, shadow_end)) - 1.0)
+
+
+def shadow_rows(repo: str, ls: list[Landing]) -> list[str]:
+    """K7's table: each change that a shadow run was started for, against the refresh it was meant to predict."""
+    rows: list[str] = []
+    total = 0.0
+    hits = 0
+    for x in ls:
+        for e in x.events:
+            if not isinstance(e, record.Shadow):
+                continue
+            runs = gh_json(f"repos/{repo}/actions/runs?head_sha={e.commit}&per_page=20")["workflow_runs"]
+            done = [r for r in runs if r["status"] == "completed"]
+            ended = max((need(ts(r["updated_at"]), "shadow run") for r in done if r["conclusion"] == "success"), default=None)
+            cost = sum(runner_minutes_of(repo, r["id"]) for r in runs)
+            # Later merges of `main` can only follow a refresh: the shadow predicts the first one after it.
+            after = [r for r in x.events if isinstance(r, record.Refreshed) and r.at >= e.at]
+            if not after:
+                rows.append(f"| {x.number} | {e.front} | - | {hm(ended)} | no refresh | - | - | {cost:.0f} | - |")
+                continue
+            tree = subprocess.run(["git", "rev-parse", f"{after[0].head}^{{tree}}"], capture_output=True, text=True,
+                                  check=True).stdout.strip()
+            exact = tree == e.tree
+            hits += exact
+            built, wall, saving = "-", 0.0, 0.0
+            for r in ci_runs(repo, after[0].head)[-1:]:
+                for j in gh_pages(f"repos/{repo}/actions/runs/{r.run_id}/jobs", "jobs"):
+                    if j["name"] == BUILD_CHECK and j["completed_at"]:
+                        a, b = need(ts(j["started_at"]), "build"), need(ts(j["completed_at"]), "build")
+                        wall, saving = minutes(b - a), shadow_saving(after[0].at, b, ended, exact)
+                        out = subprocess.run(["gh", "api", f"repos/{repo}/actions/jobs/{j['id']}/logs"],
+                                             capture_output=True, text=True, check=False)
+                        built = str(out.stdout.count("] Built ")) if out.returncode == 0 else "?"
+            total += saving
+            rows.append(f"| {x.number} | {e.front} | {'yes' if exact else 'no'} | {hm(ended)} | {hm(after[0].at)} | {built} | "
+                        f"{wall:.1f} | {cost:.0f} | {saving:.1f} |")
+    if not rows:
+        return []
+    return ["", "| change | front | tree as predicted | shadow ended | refresh | jobs the refresh built | its build, min | "
+            "shadow runner min | would have saved, min |", "|" + "---|" * 9, *rows, "",
+            f"Shadow runs: {len(rows)}; the tree was as predicted {hits} times; {total:.1f} minutes in all would have been saved."]
+
+
 def self_test() -> int:
     """K2's rules on recorded data: PR 271 (merged before its memo check completed) and PR 267 (a conflicted
-    refresh after selection), with times from the API as of 21 December."""
+    refresh after selection), with times from the API as of 21 December. Readiness itself is tested in
+    scripts/integration_record.py."""
     def T(hm_: str, day: int = 20) -> datetime:
         return datetime(2026, 12, day, int(hm_[:2]), int(hm_[3:5]), tzinfo=timezone.utc)
-    # 271: frozen head 68b0a41 (21:51) had no run; the landing head's checks completed 00:32 (21st), after
-    # the merge at 23:24; refreshed cleanly at 22:39, landing run 22:39-22:49; previous landing 22:25.
+
+    def causes_of(tl: Timeline) -> dict[str, int]:
+        return {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
+    # 271: never ready before the merge at 23:24; refreshed cleanly at 22:39, landing run 22:39-22:49; previous
+    # landing 22:25.
     lrun = Run(1, "8fd6b7f", "pull_request", T("22:39"), T("22:39"), T("22:49"), "success")
-    tl = timeline(T("21:02"), T("23:24"), "68b0a41", ["68b0a41", "8fd6b7f"], T("21:51"), None, T("00:32", 21),
-                  [CodexReceipt(T("21:04"), "34fff09768", True)], T("22:25"),
+    tl = timeline(T("21:02"), T("23:24"), None, T("00:32", 21), [Receipt(T("21:04"), "34fff09768", True)], T("22:25"),
                   [("de9ff51", T("21:51"), "clean", None), ("8fd6b7f", T("22:39"), "clean", None)], lrun, [], [])
-    assert tl.approved == T("23:24"), tl.approved            # capped: never approved before landing
-    assert any("capped" in n for n in tl.notes) and any("before its selection" in n for n in tl.notes)
-    assert tl.selected == tl.approved
-    # 267: approved 19:10 on the frozen head; its thread resolved a conflict, pushed 19:53; landing run 19:53-20:07.
+    assert tl.approved == tl.selected == T("23:24"), tl.approved            # capped: never ready after its landing
+    assert any("never ready" in n for n in tl.notes) and any("before its selection" in n for n in tl.notes)
+    # 267: ready 19:10; its thread resolved a conflict, pushed 19:53; landing run 19:53-20:07.
     lrun = Run(2, "c", "pull_request", T("19:53"), T("19:53"), T("20:07"), "success")
-    tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
-                  [CodexReceipt(T("19:05"), "f00", True), CodexReceipt(T("19:58"), "c", True)], T("19:00"),
-                  [("c", T("19:53"), "conflict", None)], lrun, [Run(3, "m", "push", T("19:32"), T("19:32"), T("19:46"), "success")], [])
-    causes = {s.cause: round(s.length) for s in tl.stages}
-    assert tl.approved == T("19:10") and causes["conflict resolution"] == 43 and "waiting for main's run" not in causes, causes
-    assert causes["refresh run"] == 14, causes
-    # Review events replayed: clean 10:05, findings 10:10, checks green 10:20, clean 10:40: approved 10:40.
-    rs = [CodexReceipt(T("10:05"), "f00", True), CodexReceipt(T("10:10"), "f00", False),
-          CodexReceipt(T("10:40"), "f00", True)]
-    assert review_clean_from(rs, ["f00"], T("10:20")) == T("10:40")
-    assert review_clean_from(rs[:1], ["f00"], T("10:20")) == T("10:20")
-    assert review_clean_from(rs[:2], ["f00"], T("10:20")) is None
-    # A late clean receipt for an older head counts for nothing: frozen f00 pushed 10:00, old head's clean
-    # receipt 10:05, checks 10:10, f00's clean receipt 10:40: approved 10:40.
-    late = [CodexReceipt(T("10:05"), "e00", True), CodexReceipt(T("10:40"), "f00", True)]
-    assert review_clean_from(late, ["f00"], T("10:10")) == T("10:40")
-    # Two overlapping runs of main count once (selection 10:00, runs 10:00-10:10 twice, refresh 10:20).
+    tl = timeline(T("18:49"), T("20:08"), T("19:10"), T("20:07"),
+                  [Receipt(T("19:05"), "f00", True), Receipt(T("19:58"), "c", True)], T("19:00"),
+                  [("c", T("19:53"), "conflict", None)], lrun, [], [])
+    causes = causes_of(tl)
+    assert tl.approved == T("19:10") and causes["conflict resolution"] == 43 and causes["refresh run"] == 14, causes
+    # K2: the queue waited for main's run from 10:00 to 10:10, by its record; the refresh came at 10:20. With no such
+    # wait recorded, the same time is idle, whatever main's run was doing.
     lr = Run(4, "r", "pull_request", T("10:20"), T("10:20"), T("10:30"), "success")
-    two = [Run(5, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success"),
-           Run(6, "n", "push", T("10:00"), T("10:00"), T("10:10"), "success")]
-    tl = timeline(T("09:00"), T("10:31"), "f00", ["f00", "r"], T("09:30"), T("10:00"), T("10:30"),
-                  [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:20"), "clean", None)], lr, two, [])
-    causes = {s.cause: round(s.length) for s in tl.stages}
-    assert causes["waiting for main's run"] == 10 and causes["idle before the refresh"] == 10, causes
-    assert union_length([(T("10:00"), T("10:10")), (T("10:05"), T("10:20")), (T("10:30"), T("10:40"))]) == timedelta(minutes=30)
-    # Two refreshes after selection: main runs 10:00-10:10, first refresh 10:10 (its run 10:10-10:20), main
+    for waits, main_min, idle in (([(T("10:00"), T("10:10"))], 10, 10), ([], 0, 20)):
+        causes = causes_of(timeline(T("09:00"), T("10:31"), T("10:00"), T("10:30"), [], None,
+                                    [("r", T("10:20"), "clean", None)], lr, waits, []))
+        assert causes.get("waiting for main's run", 0) == main_min and causes["idle before the refresh"] == idle, causes
+        assert causes["before readiness"] == 60, causes
+    # Two refreshes after selection: waited for main 10:00-10:10, first refresh 10:10 (its run 10:10-10:20), main
     # moved; second refresh 10:40, landing run 10:40-10:50, merged 10:51.
     lr2 = Run(7, "r2", "pull_request", T("10:40"), T("10:40"), T("10:50"), "success")
-    tl = timeline(T("09:00"), T("10:51"), "f00", ["f00", "r1", "r2"], T("09:30"), T("10:00"), T("10:50"),
-                  [CodexReceipt(T("09:40"), "f00", True)], None,
-                  [("r1", T("10:10"), "clean", (T("10:10"), T("10:20"))), ("r2", T("10:40"), "clean", None)], lr2,
-                  [Run(8, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success")], [])
-    causes = {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
+    causes = causes_of(timeline(T("09:00"), T("10:51"), T("10:00"), T("10:50"), [], None,
+                                [("r1", T("10:10"), "clean", (T("10:10"), T("10:20"))), ("r2", T("10:40"), "clean", None)],
+                                lr2, [(T("10:00"), T("10:10"))], []))
     assert causes["waiting for main's run"] == 10 and causes["refresh run"] == 20, causes
     assert causes["idle before the refresh"] == 20, causes
-    # A hold over main's run cuts main's run, not idle: selection 10:00, main 10:10-10:20, refresh 10:30,
-    # hold 10:10-10:20: 0 waiting for main, 20 idle, 10 held.
+    # A hold over the wait for main cuts that wait, not idle time: 0 waiting for main, 20 idle, 10 held.
     lr3 = Run(9, "r", "pull_request", T("10:30"), T("10:30"), T("10:40"), "success")
-    tl = timeline(T("09:00"), T("10:41"), "f00", ["f00", "r"], T("09:30"), T("10:00"), T("10:40"),
-                  [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:30"), "clean", None)], lr3,
-                  [Run(10, "m", "push", T("10:10"), T("10:10"), T("10:20"), "success")], [(T("10:10"), T("10:20"))])
-    causes = {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
+    causes = causes_of(timeline(T("09:00"), T("10:41"), T("10:00"), T("10:40"), [], None,
+                                [("r", T("10:30"), "clean", None)], lr3, [(T("10:10"), T("10:20"))], [(T("10:10"), T("10:20"))]))
     assert "waiting for main's run" not in causes and causes["idle before the refresh"] == 20, causes
     assert causes["held"] == 10, causes
     # A hold inside a wait is counted as held.
-    tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
-                  [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])
+    tl = timeline(T("18:49"), T("20:08"), T("19:10"), T("20:07"), [], None, [], None, [], [(T("19:30"), T("19:40"))])
     assert round(sum(s.length for s in tl.stages if s.cause == "held")) == 10
-    # I10 K3: the last applicable gate, by name; one that did not apply is no gate. The review gate is when the state
-    # used became clean: a receipt on a commit that doesn't count, and one before a finding, are not it.
+    # I10 K3: the last applicable gate, by name; one that did not apply is no gate.
     assert last_gate(T("10:00"), T("10:41"), T("09:50")) == ("memo comparison", T("10:41"))
     assert last_gate(T("10:00"), None, T("10:05")) == ("review", T("10:05")) and last_gate(None, None, None) is None
-    assert review_gate(rs, ["f00"], T("11:00")) == T("10:40") and review_gate(rs[:2], ["f00"], T("11:00")) is None
-    assert review_gate(late, ["f00"], T("11:00")) == T("10:40") and review_gate(late, ["f00"], T("10:20")) is None
     assert passed_at([Check(MEMO_CHECK, None, T("10:00"), "failure")], MEMO_CHECK) is None
-    print("merge-log: self-test passed (capped approval, refresh before selection, conflict resolution, holds)")
+    # I11 K2: the burst of 22 December: 299, ready at 04:45, was passed by 296, 298, 300 and 304; a change that wasn't
+    # ready yet when the younger one was selected was not overtaken.
+    ages = [Age(296, T("04:50"), T("04:54"), T("05:10")), Age(298, T("04:53"), T("05:10"), T("05:33")),
+            Age(300, T("05:18"), T("05:33"), T("05:55")), Age(304, T("05:44"), T("05:55"), T("06:10")),
+            Age(299, T("04:45"), T("06:10"), T("06:30"))]
+    assert overtakes(ages) == {296: [], 298: [], 300: [], 304: [], 299: [296, 298, 300, 304]}
+    assert overtakes([Age(1, T("10:05"), T("10:00"), T("10:20")), Age(2, T("10:02"), T("10:20"), T("10:30"))]) == {1: [], 2: []}
+    # I11 K7: the saving is what is left of the build after the store is there and fetched; none for another tree.
+    assert shadow_saving(T("10:00"), T("10:12"), T("09:58"), True) == 11 and shadow_saving(T("10:00"), T("10:12"), T("10:08"), True) == 3
+    assert shadow_saving(T("10:00"), T("10:12"), T("10:20"), True) == 0 and shadow_saving(T("10:00"), T("10:12"), T("09:58"), False) == 0
+    print("merge-log: self-test passed (readiness capped, conflict resolution, recorded waits, holds, overtakes, shadow)")
     return 0
 
 
@@ -644,14 +617,10 @@ def main(argv: list[str]) -> int:
         order = " ".join(str(n) for _, n in sorted(zip(landed, args.prs)))
         print(f"merge-log: the pull requests are not in landing order; that is: {order}", file=sys.stderr)
         return 2
-    first = gh_json(f"repos/{args.repo}/pulls/{args.prs[0]}")
-    last = gh_json(f"repos/{args.repo}/pulls/{args.prs[-1]}")
-    mains = main_runs(args.repo, need(ts(first["created_at"]), "first opened"),
-                      need(ts(last["merged_at"]), "last merged") + timedelta(hours=1))
     ls: list[Landing] = []
     prev: datetime | None = None
     for n in args.prs:
-        x = landing(args.repo, n, prev, mains, holds.get(n, []))
+        x = landing(args.repo, n, prev, holds.get(n, []))
         assert x.selected >= x.approved, n
         assert all(s.end >= s.start for s in x.stages), n
         # K2: a time at the front can't exceed approval to landing.
@@ -659,6 +628,7 @@ def main(argv: list[str]) -> int:
         ls.append(x)
         prev = x.merged
     print(report(ls))
+    print("\n".join(shadow_rows(args.repo, ls)))
     return 0
 
 

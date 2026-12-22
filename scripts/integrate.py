@@ -27,10 +27,21 @@ without GitHub: `--self-test` runs T6 (a change behind `main` lands; a conflict,
 each stop with a reason) and the waits.
 
 Usage:
-    scripts/integrate.py [--repo OWNER/NAME] [--dry-run] [--log FILE] [--poll SECONDS] PR [PR ...]
+    scripts/integrate.py [--repo OWNER/NAME] [--dry-run] [--log FILE] [--poll SECONDS] [--ready] [--shadow]
+                         [--ahead PR:REASON ...] [--blocked PR:BY ...] PR [PR ...]
+    scripts/integrate.py cancel-superseded [--dry-run] PR
     scripts/integrate.py --self-test
     scripts/integrate.py candidate [--repo R] [--read TIP [--land]] [--log FILE] [--poll S] PR_A PR_B
     scripts/integrate.py candidate-history --since DATE --until DATE
+
+The order (step I11, doc/TASK-I11.md K3; the rules are `pick` in scripts/integration_record.py). With `--ready` the
+script lands the oldest ready change of the list first; without it, the list's order is kept. Either way a change that
+goes before an older one that is ready and not blocked overtakes it, which is written in the older one's record; the
+second overtake of one change stops the queue. `--ahead` names a change that others depend on, with the reason;
+`--blocked` one that must wait. When a change becomes ready is written once in a comment of its pull request, its
+integration record (K1), which scripts/merge-log.py reads too. `--shadow` (K6): while the front change's checks run,
+the next change is built on top of it on a branch `shadow/...`; nothing reads that build. `cancel-superseded` (K9)
+cancels the runs on a change's replaced heads that no review and no required check refers to.
 
 `candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
 the candidate locally, checks B1/B2 on it and prints its diff (exit 4); with `--read TIP` it runs the candidate's
@@ -62,6 +73,9 @@ from datetime import datetime, timezone
 from collections.abc import Callable, Iterator
 from typing import Any, Final, Literal
 
+import integration_record as record
+from integration_record import Receipt   # the record of a change, and the pure rules on it (I11 K1 to K3)
+
 CODEX_LOGIN: Final = "chatgpt-codex-connector[bot]"
 REQUIRED_CHECK: Final = "all green"
 
@@ -74,6 +88,7 @@ class Check:
     name: str
     completed: bool
     conclusion: str | None
+    completed_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +127,7 @@ class Regenerate:
 @dataclass(frozen=True)
 class Wait:
     why: str
+    for_main: bool = False      # the wait is for `main`'s own run (I11 K2: counted only then)
     kind: Literal["wait"] = "wait"
 
 
@@ -159,7 +175,8 @@ def decide(o: Obs) -> Action:
             return Stop("conflict with main: its own thread resolves it (a resolved conflict needs a new review)")
         if o.store_published or o.main_run_done or not o.main_change_code:
             return Refresh() if o.mergeable else Regenerate()
-        return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)")
+        return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)",
+                    for_main=True)
     if o.docs_only:
         # The documentation fast path (CHECKS rule 5, CD1): not refreshed when behind, since its Lean jobs are
         # skipped; a clean textual merge is still needed, and then its short run's checks gate it like any other
@@ -220,6 +237,13 @@ def gh_pages(path: str) -> list[Any]:
         page += 1
 
 
+def gh_pages_of(path: str, key: str) -> list[Any]:
+    """The newest hundred items of a list that the API wraps in an object."""
+    data = gh([f"{path}{'&' if '?' in path else '?'}per_page=100"])[key]
+    assert isinstance(data, list)
+    return data
+
+
 def main_sha(repo: str) -> str:
     sha: str = gh([f"repos/{repo}/commits/main", "--jq", "{sha: .sha}"])["sha"]
     return sha
@@ -235,7 +259,8 @@ def checks_on(repo: str, sha: str) -> tuple[Check, ...]:
     page = 1
     while True:
         data = gh([f"repos/{repo}/commits/{sha}/check-runs?per_page=100&page={page}"])["check_runs"]
-        out.extend(Check(c["name"], c["status"] == "completed", c["conclusion"]) for c in data)
+        out.extend(Check(c["name"], c["status"] == "completed", c["conclusion"],
+                         record.parse_time(c["completed_at"]) if c.get("completed_at") else None) for c in data)
         if len(data) < 100:
             return tuple(out)
         page += 1
@@ -462,34 +487,94 @@ def codex_summary(body: str) -> tuple[str, bool] | None:
     return sha, not any_findings
 
 
+def codex_receipts(repo: str, number: int) -> list[Receipt]:
+    """Every verdict of Codex on the change: a receipt ("Reviewed commit: `sha`", clean or not), the state of its
+    summary comment (timed by its last edit), and each review with findings."""
+    out: list[Receipt] = []
+    for c in gh_pages(f"repos/{repo}/issues/{number}/comments"):
+        if c["user"]["login"] != CODEX_LOGIN:
+            continue
+        body: str = c["body"]
+        if "codex-review-receipt" in body:
+            m = RECEIPT_SHA.search(body)
+            out.append(Receipt(record.parse_time(c["created_at"]), None if m is None else m.group(1),
+                               "Didn't find any major issues" in body, c["html_url"]))
+        else:
+            summary = codex_summary(body)
+            if summary is not None:
+                out.append(Receipt(record.parse_time(c["updated_at"]), summary[0], summary[1], c["html_url"]))
+    for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
+        if r["user"]["login"] == CODEX_LOGIN and r.get("submitted_at"):
+            out.append(Receipt(record.parse_time(r["submitted_at"]), r.get("commit_id"), False, r["html_url"]))
+    return sorted(out, key=lambda r: r.at)
+
+
 def codex_state(repo: str, number: int) -> bool | None:
     """Codex's verdict on the frozen head: True when its newest event is a clean receipt naming the frozen head
     or a clean merge after it, False when its newest event is a review with findings, None when it has not
     reviewed the frozen head yet."""
-    eligible = frozen_and_after(repo, number)
-    events: list[tuple[str, bool]] = []
+    events = record.review_events(codex_receipts(repo, number), frozen_and_after(repo, number))
+    return events[-1].clean if events else None
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The change's record (I11 K1): one comment of the integrator's on the pull request.
+
+def load_record(repo: str, number: int) -> tuple[int | None, tuple[record.Event, ...]]:
+    """The record's comment and its events. Only a comment by the repository's owner, as whom the integrator writes,
+    is a record: anyone may comment on a public repository."""
     for c in gh_pages(f"repos/{repo}/issues/{number}/comments"):
-        if c["user"]["login"] == CODEX_LOGIN and "codex-review-receipt" in c["body"]:
-            m = RECEIPT_SHA.search(c["body"])
-            if "Didn't find any major issues" not in c["body"]:
-                events.append((c["created_at"], False))
-            elif m is not None and any(sha.startswith(m.group(1)) for sha in eligible):
-                events.append((c["created_at"], True))
-            # a clean receipt for an older head says nothing about the frozen head: ignored
-        elif c["user"]["login"] == CODEX_LOGIN:
-            summary = codex_summary(c["body"])
-            if summary is not None:
-                sha, clean = summary
-                if not clean:
-                    events.append((c["updated_at"], False))
-                elif any(e.startswith(sha) for e in eligible):
-                    events.append((c["updated_at"], True))
-    for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
-        if r["user"]["login"] == CODEX_LOGIN and r.get("submitted_at"):
-            events.append((r["submitted_at"], False))
-    if not events:
+        if c["author_association"] == "OWNER" and c["body"].startswith(record.MARK):
+            try:
+                events = record.parse(c["body"].replace("\r\n", "\n"))
+            except record.RecordError as e:
+                raise ApiError(f"PR {number}: comment {c['id']}: {e}") from e
+            assert events is not None
+            return int(c["id"]), events
+    return None, ()
+
+
+def save_record(repo: str, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int:
+    """Writes the record; returns its comment. The integrator is its one writer (CLAUDE.md: a single integrator)."""
+    body = f"body={record.render(events)}"
+    if comment is None:
+        return int(gh(["-X", "POST", f"repos/{repo}/issues/{number}/comments", "-f", body])["id"])
+    gh(["-X", "PATCH", f"repos/{repo}/issues/comments/{comment}", "-f", body])
+    return comment
+
+
+def required_passed(checks: tuple[Check, ...], advisory: frozenset[str]) -> datetime | None:
+    """When the last required check on a head passed; None while one is missing, going or red. Before step I7 there was
+    no `all green`, and the one job `build` was the verdict (merge-log.py reads such changes)."""
+    gating = [c for c in checks if c.name not in advisory]
+    present = {c.name for c in checks}
+    if not (REQUIRED_CHECK in present or ("build" in present and "scripts" not in present)):
         return None
-    return max(events, key=lambda e: e[0])[1]
+    times = [c.completed_at for c in gating if c.conclusion in ("success", "skipped", "neutral") and c.completed]
+    known = [t for t in times if t is not None]
+    return max(known) if len(known) == len(gating) else None
+
+
+def undrafted_at(repo: str, number: int) -> datetime | None:
+    """When the change last left draft; None when it never was one."""
+    return max((record.parse_time(e["created_at"]) for e in gh_pages(f"repos/{repo}/issues/{number}/events")
+                if e["event"] == "ready_for_review"), default=None)
+
+
+def readiness(repo: str, number: int, segment: list[str], trusted: bool, until: datetime | None = None) -> record.Ready | None:
+    """K1, from GitHub: when the change became ready, or None. `segment`: `frozen_and_after`; `trusted`: as for
+    `merge_kind`."""
+    tested: list[record.Tested] = []
+    for i, sha in enumerate(segment):
+        checks = checks_on(repo, sha)
+        passed = required_passed(checks, advisory_checks(repo, number, sha, segment[0]))
+        kind: record.Carries = "same head"
+        if i > 0:
+            parents = git("rev-parse", f"{sha}^1", f"{sha}^2").split()
+            kind = "regenerated refresh" if merge_kind(sha, parents, trusted) == "regenerated" else "clean refresh"
+        tested.append(record.Tested(sha, kind, passed, tuple(c.name for c in checks if c.conclusion == "success")))
+    return record.ready_event(tested, codex_receipts(repo, number), datetime.now(timezone.utc),
+                              undrafted_at(repo, number), until)
 
 
 def main_run(repo: str, sha: str) -> tuple[bool, bool]:
@@ -595,10 +680,10 @@ def memo_touched(files: list[str], paths: tuple[str, ...]) -> bool:
     return len(files) >= 300 or any(fnmatch.fnmatchcase(f, p) for f in files for p in paths)
 
 
-def advisory_checks(repo: str, number: int, head: str) -> frozenset[str]:
+def advisory_checks(repo: str, number: int, head: str, frozen: str | None = None) -> frozenset[str]:
     """CM1 (doc/CHECKS.md): the memo-equality check must pass once on the frozen head; after clean refreshes
     that bring no change to its trigger paths it is advisory on the head."""
-    frozen = frozen_head(repo, number)
+    frozen = frozen_head(repo, number) if frozen is None else frozen
     if frozen == head:
         return frozenset()
     passed = any(c.name == MEMO_CHECK and c.completed and c.conclusion == "success" for c in checks_on(repo, frozen))
@@ -645,18 +730,19 @@ def log(path: str | None, entry: dict[str, Any]) -> None:
 Outcome = Literal["landed", "would-act", "stopped"]
 
 
-def integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: float) -> tuple[Outcome, str]:
+def integrate(q: Queue, number: int) -> tuple[Outcome, str]:
     """Land one change. Returns ("landed", merge sha), ("would-act", the decision) in a dry run, or
     ("stopped", reason). API errors become a stop with their message (N6: report, never a traceback)."""
     try:
-        return _integrate(repo, number, dry, logpath, poll)
+        return _integrate(q, number)
     except (ApiError, KeyError, TypeError, subprocess.CalledProcessError) as e:
         why = f"error: {str(e)[:400]}"
-        log(logpath, {"pr": number, "event": "stop", "why": why})
+        log(q.logpath, {"pr": number, "event": "stop", "why": why})
         return "stopped", why
 
 
-def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: float) -> tuple[Outcome, str]:
+def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
+    repo, dry, logpath, poll = q.repo, q.dry, q.logpath, q.poll
     red = backstop_red(repo)
     if red is not None:
         log(logpath, {"pr": number, "event": "stop", "why": red})
@@ -666,11 +752,19 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
     moves = 0
     log(logpath, {"pr": number, "event": "selected", "main": recorded_main, "head": recorded_head})
     selection = recorded_main
+    q.note(number, record.Selected(datetime.now(timezone.utc), recorded_main, recorded_head))
     to_pair = None if dry else selected_change(repo, number, selection, logpath)   # until its pairs are logged
+    main_wait: datetime | None = None   # since when it has waited for `main`'s run
     while True:
         o = observe(repo, number, recorded_main, recorded_head, moves)
         a = decide(o)
         log(logpath, {"pr": number, "event": a.kind, "decision": str(a), "main": o.main_sha, "head": o.head_sha})
+        for_main = isinstance(a, Wait) and a.for_main
+        if for_main and main_wait is None:
+            main_wait = datetime.now(timezone.utc)
+        elif not for_main and main_wait is not None:
+            q.note(number, record.MainWait(main_wait, datetime.now(timezone.utc)))
+            main_wait = None
         if isinstance(a, Stop):
             return "stopped", a.why
         if dry:
@@ -680,6 +774,7 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
                 log_pairs(repo, selection, to_pair, logpath)
                 to_pair = None
             else:
+                q.meanwhile(number, o)
                 time.sleep(poll)
             continue
         if isinstance(a, Retake):
@@ -698,6 +793,7 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
                         return "stopped", (f"the head moved to {new[:10]}, which is not the refresh of "
                                            f"{o.head_sha[:10]} with main {o.main_sha[:10]}")
                     recorded_head = new
+                    q.note(number, record.Refreshed(datetime.now(timezone.utc), o.main_sha, new, "clean"))
                     break
             else:
                 return "stopped", "update-branch did not move the head within five minutes"
@@ -715,6 +811,7 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
                     break
                 time.sleep(5)
             recorded_head = new   # any other head is a stop at the next look
+            q.note(number, record.Refreshed(datetime.now(timezone.utc), o.main_sha, new, "regenerated"))
             continue
         assert isinstance(a, Merge)
         # Recheck both commits just before merging (CLAUDE.md: recheck before merge).
@@ -727,12 +824,256 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
         # recorded main, else main moved between the recheck and the merge, and the landed pair went untested.
         first_parent = gh([f"repos/{repo}/commits/{merge_sha}"])["parents"][0]["sha"]
         log(logpath, {"pr": number, "event": "landed", "merge": merge_sha, "first_parent": first_parent})
+        q.landed(number, merge_sha)
         if to_pair is not None:
             log(logpath, {"pr": number, "event": "pairs", "none": "merged without a wait: no run to share"})
         if first_parent != recorded_main:
             return "stopped", (f"incident (N1): landed as {merge_sha[:10]} on {first_parent[:10]}, "
                                f"not on the tested main {recorded_main[:10]}")
         return "landed", merge_sha
+
+
+@dataclass
+class Seen:
+    """What the queue knows of an open change at a head."""
+    head: str
+    comment: int | None
+    events: tuple[record.Event, ...]
+    segment: tuple[str, ...] = ()              # `frozen_and_after`, once the head's checks were green
+    ready: record.Ready | None = None
+
+
+class Queue:
+    """One run of the integrator: what it may land, and the records it keeps of every open change (I11 K1 to K3).
+    A record is an aid: an error in keeping one is logged and never holds a landing. Only `choose` acts on one."""
+
+    def __init__(self, repo: str, dry: bool = False, logpath: str | None = None, poll: float = 60.0,
+                 ahead: dict[int, str] | None = None, blocked: dict[int, str] | None = None, shadow: bool = False) -> None:
+        self.repo, self.dry, self.logpath, self.poll = repo, dry, logpath, poll
+        self.ahead, self.blocked, self.shadow = ahead or {}, blocked or {}, shadow
+        self.seen: dict[int, Seen] = {}
+        self.shadowed: set[str] = set()        # the front heads a shadow run was considered for
+        self.passes: record.Pick | None = None
+
+    def save(self, number: int, events: tuple[record.Event, ...]) -> None:
+        s = self.seen[number]
+        if events != s.events and not self.dry:
+            s.comment = save_record(self.repo, number, s.comment, events)
+        s.events = events
+
+    def note(self, number: int, *new: record.Event) -> None:
+        """Appends to the change's record."""
+        if self.dry:
+            return
+        try:
+            if number not in self.seen:
+                self.seen[number] = Seen("", *load_record(self.repo, number))
+            self.save(number, (*self.seen[number].events, *new))
+        except OBSERVATION_ERRORS as e:
+            log(self.logpath, {"pr": number, "event": "record", "error": str(e)[:300]})
+
+    def look_at(self, number: int, head: str) -> Seen:
+        """The change's record, with its `Ready` written when the change has just become ready (K1: once)."""
+        s = self.seen.get(number)
+        if s is None or s.head != head:
+            s = self.seen[number] = Seen(head, *load_record(self.repo, number))
+            if s.events:   # a refresh keeps the readiness recorded before it, whatever its own checks do
+                s.segment = tuple(frozen_and_after(self.repo, number))
+                s.ready = record.ready_of(s.events, s.segment)
+        if s.ready is None and required_passed(checks_on(self.repo, head), frozenset({MEMO_CHECK})) is not None:
+            s.segment = tuple(frozen_and_after(self.repo, number))
+            s.ready = readiness(self.repo, number, list(s.segment), trusted=True)   # `look` skips forks
+            if s.ready is not None:
+                log(self.logpath, {"pr": number, "event": "ready", "at": record.stamp(s.ready.at), "head": s.ready.head})
+                self.save(number, (*s.events, s.ready))
+        return s
+
+    def blocker(self, number: int, head: str, main: str, open_prs: set[int]) -> str | None:
+        """What blocks a ready change: what the integrator said (`--blocked`; another change, until it is closed), or a
+        conflict with `main` that its own thread must resolve."""
+        said = self.blocked.get(number)
+        if said is not None and not (said.isdigit() and int(said) not in open_prs):
+            return f"PR {said}" if said.isdigit() else said
+        if ancestor_local(main, head) or not text_merge([head, main]).conflicted or generated_conflict(main, head):
+            return None
+        return "a conflict with main"
+
+    def still_ready(self, number: int, head: str) -> bool:
+        """The record gives the age only. A change whose review has a finding since, or whose head has a red check,
+        is its thread's to mend: it isn't offered, and keeps its age if no edit is needed."""
+        red = [c for c in checks_on(self.repo, head) if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
+        return codex_state(self.repo, number) is True and not [c for c in red if c.name not in advisory_checks(self.repo, number, head)]
+
+    def look(self, verify: bool = False) -> list[record.Waiting]:
+        """Every open change of this repository into `main` that is not a draft, with its age and what blocks it.
+        `verify`: ask again that a change recorded as ready still is (at a selection)."""
+        prs = [p for p in gh_pages(f"repos/{self.repo}/pulls?state=open&base=main")
+               if not p.get("draft") and in_this_repository(self.repo, p)]
+        if prs:
+            git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main",
+                *(f"refs/pull/{p['number']}/head" for p in prs))
+        main = main_sha(self.repo)
+        out: list[record.Waiting] = []
+        for p in prs:
+            n, head = int(p["number"]), str(p["head"]["sha"])
+            try:
+                s = self.look_at(n, head)
+                if s.ready is None or (verify and not self.still_ready(n, head)):
+                    out.append(record.Waiting(n, None))
+                    continue
+                by = self.blocker(n, head, main, {int(x["number"]) for x in prs})
+                noted = record.note_block(s.events, by, datetime.now(timezone.utc))
+                if noted != s.events:
+                    log(self.logpath, {"pr": n, "event": "blocked" if by else "unblocked", "by": by})
+                    self.save(n, noted)
+                out.append(record.Waiting(n, s.ready.at, record.overtakes_of(s.events), by))
+            except OBSERVATION_ERRORS as e:
+                log(self.logpath, {"pr": n, "event": "record", "error": str(e)[:300]})
+                out.append(record.Waiting(n, None))
+        return out
+
+    def choose(self, left: list[int], by_age: bool) -> record.Pick | record.Halt | None:
+        """The next change to land (K3)."""
+        waiting = self.look(verify=True)
+        choice = record.pick(waiting, left, None if by_age else left[0], self.ahead)
+        log(self.logpath, {"event": "order", "ready": [[w.pr, None if w.ready is None else record.stamp(w.ready),
+                                                        w.blocked] for w in waiting], "choice": str(choice)})
+        self.passes = choice if isinstance(choice, record.Pick) else None
+        return choice
+
+    def landed(self, number: int, merge: str) -> None:
+        """Notes the landing in the change's record, and the overtake in the record of each change it went before."""
+        at = datetime.now(timezone.utc)
+        self.note(number, record.Landed(at, merge))
+        if self.passes is not None and self.passes.pr == number:
+            for n in self.passes.passes:
+                log(self.logpath, {"pr": n, "event": "overtaken", "by": number, "reason": self.passes.reason})
+                self.note(n, record.Overtaken(at, number, self.passes.reason))
+
+    def meanwhile(self, front: int, o: Obs) -> None:
+        """While the front change's checks run: record who else becomes ready and, with `--shadow`, start one trial
+        build of the next change on top of the front one (K6). Nothing here can hold or change the landing."""
+        if self.dry:
+            return
+        try:
+            waiting = self.look()
+            if self.shadow and not o.behind and not o.docs_only and o.head_sha not in self.shadowed and \
+                    any(c.name == "build" and c.conclusion == "success" for c in o.checks):
+                ready = sorted((w for w in waiting if w.ready is not None and w.blocked is None and w.pr != front
+                                and not docs_only(self.repo, w.pr)), key=lambda w: (w.ready, w.pr))
+                if ready:
+                    self.shadowed.add(o.head_sha)
+                    e = start_shadow(self.repo, front, o.head_sha, ready[0].pr, self.seen[ready[0].pr].head, o.main_sha)
+                    log(self.logpath, {"pr": ready[0].pr, "event": "shadow", "started": str(e)})
+                    self.note(ready[0].pr, e)
+        except OBSERVATION_ERRORS as e:
+            log(self.logpath, {"pr": front, "event": "meanwhile", "error": str(e)[:300]})
+
+
+def ancestor_local(older: str, newer: str) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", older, newer], capture_output=True, check=False).returncode == 0
+
+
+def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
+    """Land the listed changes: in the order given, or the oldest ready first (`--ready`)."""
+    left = list(prs)
+    try:
+        while left:
+            try:
+                choice = q.choose(left, by_age)
+            except (ApiError, KeyError, TypeError) as e:
+                choice = record.Halt(f"error: {str(e)[:300]}")
+            if choice is None:
+                print(f"integrate: none of {left} is ready and free of a block", file=sys.stderr)
+                return 1
+            if isinstance(choice, record.Halt):
+                log(q.logpath, {"event": "stop", "why": choice.why})
+                print(f"integrate: stopped: {choice.why}", file=sys.stderr)
+                return 1
+            outcome, detail = integrate(q, choice.pr)
+            if outcome == "stopped":
+                print(f"integrate: stopped at PR {choice.pr}: {detail}", file=sys.stderr)
+                return 1
+            if outcome == "would-act":
+                print(f"integrate: dry run, PR {choice.pr}: {detail}")
+                return 3
+            left.remove(choice.pr)
+        return 0
+    finally:
+        if q.shadow and not q.dry:
+            drop_shadows(q.repo, q.logpath)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# I11 K6: the next change built early, in shadow. The run is of .github/workflows/shadow.yml, which a push to
+# `shadow/**` starts. It builds and publishes a store under a name of its own that nothing reads
+# (scripts/store-artifact.py refuses it by name and by its rule); its result is looked at by merge-log.py only.
+
+SHADOW_PREFIX: Final = "shadow/"
+
+
+def newest_ci_run(repo: str, head: str) -> int:
+    runs = gh([f"repos/{repo}/actions/runs?head_sha={head}&event=pull_request&per_page=50"])["workflow_runs"]
+    ids = [int(r["id"]) for r in runs if r["name"] == "CI"]
+    if not ids:
+        raise ApiError(f"no CI run on {head[:10]}")
+    return max(ids)
+
+
+def shadow_commit(main: str, front: int, front_head: str, pr: int, head: str, note: str) -> tuple[str, str]:
+    """The front head merged into `main`, then the next change's head merged into that: (commit, tree). Nothing
+    is checked out or pushed. Raises DoesNotMerge on a conflict."""
+    base = main
+    tree = ""
+    for n, h in ((front, front_head), (pr, head)):
+        merged = text_merge([base, h])
+        if merged.conflicted:
+            raise DoesNotMerge(f"#{n} conflicts in {sorted(merged.conflicted)[:5]}")
+        tree = merged.tree
+        base = git("commit-tree", tree, "-p", base, "-p", h, "-m",
+                   f"Shadow of #{n} (I11 K6): never to be merged\n\n{note}", env=CANDIDATE_IDENTITY)
+    return base, tree
+
+
+def start_shadow(repo: str, front: int, front_head: str, pr: int, head: str, main: str) -> record.Shadow:
+    note = f"Shadow-front-run: {newest_ci_run(repo, front_head)}\nShadow-next-run: {newest_ci_run(repo, head)}"
+    commit, tree = shadow_commit(main, front, front_head, pr, head, note)
+    branch = f"{SHADOW_PREFIX}{front}-{pr}-{commit[:8]}"
+    git("push", "-q", "origin", f"{commit}:refs/heads/{branch}")
+    return record.Shadow(datetime.now(timezone.utc), front, front_head, head, commit, tree, branch)
+
+
+def drop_shadows(repo: str, logpath: str | None) -> None:
+    """Deletes each shadow branch whose run has ended."""
+    try:
+        for line in git("ls-remote", "origin", f"refs/heads/{SHADOW_PREFIX}*").splitlines():
+            sha, ref = line.split("\t")
+            assert ref.startswith(f"refs/heads/{SHADOW_PREFIX}"), ref
+            runs = gh([f"repos/{repo}/actions/runs?head_sha={sha}&per_page=20"])["workflow_runs"]
+            if runs and all(r["status"] == "completed" for r in runs):
+                git("push", "-q", "origin", f":{ref}")
+                log(logpath, {"event": "shadow-dropped", "branch": ref})
+    except OBSERVATION_ERRORS as e:
+        log(logpath, {"event": "shadow-dropped", "error": str(e)[:300]})
+
+
+def cancel_superseded(repo: str, number: int, dry: bool) -> int:
+    """K9: cancels the change's CI runs that are still going on a replaced head to which no review and no required
+    check refers."""
+    pr = gh([f"repos/{repo}/pulls/{number}"])
+    if not in_this_repository(repo, pr):
+        print(f"integrate: PR {number} is a fork's", file=sys.stderr)
+        return 2
+    segment, receipts = frozen_and_after(repo, number), codex_receipts(repo, number)
+    _, events = load_record(repo, number)
+    for r in gh_pages_of(f"repos/{repo}/actions/runs?branch={pr['head']['ref']}&event=pull_request", "workflow_runs"):
+        if r["status"] == "completed" or r["head_sha"] == pr["head"]["sha"]:
+            continue
+        used = record.head_was_used(r["head_sha"], segment, receipts, events)
+        print(f"run {r['id']} ({r['name']}) on {r['head_sha'][:10]}: {'kept, something refers to the head' if used else 'cancelled'}")
+        if not used and not dry:
+            gh(["-X", "POST", f"repos/{repo}/actions/runs/{r['id']}/cancel"])
+    return 0
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1289,9 +1630,77 @@ def self_test() -> int:
     assert isinstance(decide(replace(ready, main_sha="q" * 40, main_moves=MAX_MAIN_MOVES)), Stop)
     # A required check missing (CI not started on the head): wait, never merge.
     assert isinstance(decide(replace(ready, checks=(Check("build", True, "success"),))), Wait)
+    # I11 K2: only the wait for `main`'s run is one. K1: when a head's required checks had passed.
+    d = decide(behind)
+    assert isinstance(d, Wait) and d.for_main
+    d = decide(running)
+    assert isinstance(d, Wait) and not d.for_main
+
+    def at(minute: int) -> datetime:
+        return datetime(2026, 12, 22, 5, minute, tzinfo=timezone.utc)
+    passed = (Check("build", True, "success", at(1)), Check(REQUIRED_CHECK, True, "success", at(9)))
+    assert required_passed(passed, frozenset()) == at(9) and required_passed(passed[:1], frozenset()) == at(1)
+    assert required_passed((passed[0], Check("scripts", True, "success", at(2))), frozenset()) is None   # no verdict yet
+    assert required_passed((), frozenset()) is None
+    memo_going = (*passed, Check(MEMO_CHECK, False, None))
+    assert required_passed(memo_going, frozenset()) is None and required_passed(memo_going, frozenset({MEMO_CHECK})) == at(9)
+    assert required_passed((*passed, Check("audit", True, "failure", at(3))), frozenset()) is None
+    self_test_queue()
     self_test_regenerate()
     print("integrate: self-test passed (T6: behind main lands; conflict, moved head, red run stop)")
     return self_test_candidate()
+
+
+def self_test_queue() -> None:
+    """I11 T2 on the queue itself, with GitHub replaced: who lands in which order, what is written in whose record,
+    and where it stops."""
+    def at(minute: int) -> datetime:
+        return datetime(2026, 12, 22, 5, minute, tzinfo=timezone.utc)
+
+    class Simulated(Queue):
+        def __init__(self, ready: dict[int, datetime | None], **kw: Any) -> None:
+            super().__init__("o/r", logpath=os.devnull, **kw)
+            self.open = ready
+            for n in ready:
+                self.seen[n] = Seen(f"h{n}", n, ())
+
+        def save(self, number: int, events: tuple[record.Event, ...]) -> None:
+            self.seen[number].events = events
+
+        def look(self, verify: bool = False) -> list[record.Waiting]:
+            return [record.Waiting(n, t, record.overtakes_of(self.seen[n].events),
+                                   self.blocked.get(n)) for n, t in self.open.items()]
+
+    def land(q: Simulated, prs: list[int], by_age: bool) -> tuple[int, list[int]]:
+        order: list[int] = []
+
+        def landing(_: Queue, number: int) -> tuple[Outcome, str]:
+            order.append(number)
+            del q.open[number]
+            q.landed(number, "m")
+            return "landed", "m"
+        real = globals()["integrate"]
+        globals()["integrate"] = landing
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                return run_queue(q, prs, by_age), order
+        finally:
+            globals()["integrate"] = real
+    three = {7: at(30), 8: at(10), 9: at(20)}
+    assert land(Simulated(dict(three)), [7, 8, 9], True) == (0, [8, 9, 7])
+    # By hand: 7 overtakes 8 and 9 once, without a reason; 9 would overtake 8 a second time.
+    q = Simulated(dict(three))
+    assert land(q, [7, 9, 8], False) == (1, [7])
+    assert [type(e) for e in q.seen[8].events] == [record.Overtaken] and record.overtakes_of(q.seen[9].events) == 1
+    # One change ahead, with its reason in the record of the one it passed; the rest by age.
+    q = Simulated(dict(three), ahead={9: "7 builds on it"})
+    assert land(q, [7, 8, 9], True) == (0, [9, 8, 7])
+    e = q.seen[8].events[0]
+    assert isinstance(e, record.Overtaken) and (e.by, e.reason) == (9, "7 builds on it")
+    # A blocked change isn't overtaken; one that isn't ready is left, and the run says so.
+    q = Simulated(dict(three), blocked={8: "PR 7"})
+    assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()
+    assert land(Simulated({7: None, 8: at(10)}), [7, 8], True) == (1, [8])
 
 
 STAND_IN: Final = """import pathlib, sys
@@ -1523,6 +1932,13 @@ def main_history(argv: list[str]) -> int:
     return 0
 
 
+def pr_and_text(s: str) -> tuple[int, str]:
+    pr, _, text = s.partition(":")
+    if not pr.isdigit() or not text.strip():
+        raise argparse.ArgumentTypeError(f"not PR:TEXT: {s!r}")
+    return int(pr), text.strip()
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
@@ -1530,11 +1946,23 @@ def main(argv: list[str]) -> int:
         return main_candidate(argv[1:])
     if argv[:1] == ["candidate-history"]:
         return main_history(argv[1:])
+    if argv[:1] == ["cancel-superseded"]:
+        rest = [a for a in argv[1:] if a != "--dry-run"]
+        if len(rest) != 1 or not rest[0].isdigit():
+            print("usage: integrate.py cancel-superseded [--dry-run] PR", file=sys.stderr)
+            return 2
+        return cancel_superseded("trbarbour/cleap", int(rest[0]), "--dry-run" in argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default="trbarbour/cleap")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--log", default=None)
     ap.add_argument("--poll", type=float, default=60.0)
+    ap.add_argument("--ready", action="store_true", help="land the oldest ready change of the list first (I11 K3)")
+    ap.add_argument("--ahead", action="append", default=[], type=pr_and_text, metavar="PR:REASON",
+                    help="a change that others depend on may go before one older change, once")
+    ap.add_argument("--blocked", action="append", default=[], type=pr_and_text, metavar="PR:BY",
+                    help="a change that can't land yet: BY is another change's number (until it is closed) or a text")
+    ap.add_argument("--shadow", action="store_true", help="build the next change early, in shadow (I11 K6)")
     ap.add_argument("prs", nargs="+", type=int)
     try:
         args = ap.parse_args(argv)
@@ -1543,15 +1971,8 @@ def main(argv: list[str]) -> int:
     if len(set(args.prs)) != len(args.prs):
         print("integrate: a change is listed twice", file=sys.stderr)
         return 2
-    for n in args.prs:
-        outcome, detail = integrate(args.repo, n, args.dry_run, args.log, args.poll)
-        if outcome == "stopped":
-            print(f"integrate: stopped at PR {n}: {detail}", file=sys.stderr)
-            return 1
-        if outcome == "would-act":
-            print(f"integrate: dry run, PR {n}: {detail}")
-            return 3
-    return 0
+    return run_queue(Queue(args.repo, args.dry_run, args.log, args.poll, dict(args.ahead), dict(args.blocked),
+                           args.shadow), args.prs, args.ready)
 
 
 if __name__ == "__main__":
