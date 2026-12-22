@@ -33,6 +33,11 @@ theorem exists_fixed {α : Sort u} {P : α → Prop} (u : α) (h : ∀ y, P y �
 
 It uses no axiom. It is all that G13.2 needs from logic; the rest is finding `u` and `h`.
 
+Both parts were then tried on the table's closed `(y, y)`, with its generated `source`, `graph_iff` and nothing changed:
+
+- `SourceLevel.joint_of_noGuard` gives its joint source theorem, with the program at fuel 0 as the term and one line for the absence of atoms (`propext`, `Quot.sound`).
+- With `u` the first field and `h` from the equation of the pairs, membership of a point is decidable: `(1, 1)` is in the graph and `(1, 2)` isn't, both by `decide`.
+
 ## Decisions fixed for this step
 
 | # | Question | Decision |
