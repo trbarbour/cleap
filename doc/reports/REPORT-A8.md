@@ -31,6 +31,8 @@ doc/TASK-A8.md. All four parts are done, in the brief's order. Trace: `doc/trace
 
 **Exactly one call at `n` (Z7).** The brief's words, "whose recursive calls are all at `n`", admit two. The term binds one result, and the step would read it twice. In the program each call makes its own choices, so with a step that chooses, the two differ. The recursion that steps by one has the same restriction for the same reason. It could be lifted for steps that allocate nothing.
 
+**Inside another binding's value.** An unused unknown there is dropped, and the unknowns after it in the same value stay (`inner` in `A8Tests`). Codex found that the pairing refused this shape: the list of the value's roots left out the rest of the value as well.
+
 **The names.** The term is `Tm.rec2`, beside `Tm.add`.
 
 ## 3. Findings

@@ -36,6 +36,11 @@ open Cleap.Std
 @[logic] def mid : N := let x : N := free; let y : N := free; let z : N := free; atom!(z ≤ x) &> z
 /-- Read only by a binding that nothing reads. -/
 @[logic] def chain : N := let x : N := free; let y : N := free; let z : N := .succ y; x
+/-- An unused unknown inside the value of a binding that is read: the value's own unknown stays. -/
+@[logic] def inner : N :=
+  let x : N := (let u : N := free; let y : N := free; .succ y)
+  let z : N := free
+  atom!(z ≤ x) &> x
 /-- Used by a guard only: used (Z4). -/
 @[logic] def guardOnly : N := let x : N := free; let y : N := free; atom!(y ≤ x) &> x
 /-- Used under one arm only: used. -/
@@ -99,6 +104,16 @@ example : mid.ctx [0] = some (.data .nat) ∧ mid.ctx [1] = some (.data .nat) �
 example (n : Nat) : mid.T n = KicsLean.ensure.L n
     (KicsLean.linAtom (Cleap.Supply.site 3 .root) .le
       [(1, .hole (.prog [2])), (-1, .hole (.prog [0]))] 0) (.hole (.prog [2])) := rfl
+
+#guard_msgs (drop info) in
+#logic_pairing inner
+#guard_msgs (drop info) in
+#logic_derive_claims inner
+/-- `u` keeps its root `[0]`; the target reads the holes of `y` at `[1]` and of `z` at `[2]`. -/
+example : inner.ctx [0] = some (.data .nat) := rfl
+example (n : Nat) : inner.T n = KicsLean.ensure.L n
+    (KicsLean.linAtom (Cleap.Supply.site 3 .root) .le
+      [(1, .hole (.prog [2])), (-1, .succ (.hole (.prog [1])))] 0) (.succ (.hole (.prog [1]))) := rfl
 
 /--
 info: #logic_graph Cleap.Bridge.A8Tests.chain: public input x : N; private bindings: free y; deterministic z

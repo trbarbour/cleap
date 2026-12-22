@@ -318,11 +318,11 @@ def rootsUnder (gen : Gen) (src : Expr) (path : Path) : MetaM Expr := do
       if c == ``Cleap.Source.Tm.free || c == ``Cleap.Source.Tm.choice then
         if let some r := gen.roots.get? p then acc := acc.push (← instantiateMVars r)
       -- A `let` whose body is `nzero`, or reads nothing of it, drops its bound term, as `tgt` does:
-      -- the roots there are never assigned and are not part of the target.
+      -- the roots there are never assigned and are not part of the target. Its body's roots are.
       let dropped ← if c == ``Cleap.Source.Tm.let_ then
           isNZero args[4]! <||> bindsUnread gen.roots p args[4]! else pure false
       let kids : List (Nat × Expr) := match c with
-        | ``Cleap.Source.Tm.let_ => if dropped then [] else [(0, args[3]!), (1, args[4]!)]
+        | ``Cleap.Source.Tm.let_ => if dropped then [(1, args[4]!)] else [(0, args[3]!), (1, args[4]!)]
         | ``Cleap.Source.Tm.choice => [(0, args[2]!), (1, args[3]!)]
         | ``Cleap.Source.Tm.succ => [(0, args[1]!)]
         | ``Cleap.Source.Tm.guard => [(1, args[3]!)]
