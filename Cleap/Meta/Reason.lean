@@ -345,6 +345,10 @@ def attemptTyped {ρ : Type} [ConnReason ρ] [ToJson ρ] [FromJson ρ] (label : 
   | .ok () => return none
   | .error e =>
     let detail ← (← addMessageContext e).toString
+    -- Step P20.2 (R5): the source of the binder the reason is about, where one is known. Shown only.
+    let detail := match (MonoTac.binderNote? e).bind (·.render?) with
+      | some n => s!"{n}\n{detail}"
+      | none => detail
     return some (ConnReason.classify e detail (← completed.get) injectedHere)
 
 end Cleap.Meta

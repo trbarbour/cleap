@@ -700,13 +700,11 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
     let e ← mkConstWithFreshMVarLevels c
     MonoTac.candOf .keys e (← inferType e)
   let g ← Tactic.getMainGoal
-  MonoTac.atomDiagRef.set #[]
-  MonoTac.stuckRef.set none
-  MonoTac.walkIntroRef.set 0
+  MonoTac.resetWalk
   unless ← MonoTac.walk .keys lemmas 400 g do
     let c ← MonoTac.takeStuck
     let msg := m!"cleap_keys: no congruence lemma closes the goal{indentExpr (← g.getType)}"
-    throwError (KeysReason.encodeWith (.walk c "") msg)
+    throwError (KeysReason.encodeWith (.walk c "") (← c.note msg))
   Tactic.replaceMainGoal []
 
 @[tactic keysSharedTac] def evalKeysShared : Tactic.Tactic := fun stx => do
@@ -746,7 +744,7 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
         let some b := MonoTac.binderOfIntro? f
           | throwError "a continuation at a fixed frame is a local `{f.eraseMacroScopes}` that carries no identity"
         let msg := m!"{fixedFrameMsg}: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
-        throwError (KeysReason.encodeWith (.fixedFrame b "") msg)
+        throwError (KeysReason.encodeWith (.fixedFrame b "") (← MonoTac.noteBinder b msg))
       throw ex
 
 /-- `KeyS σ K R t`. -/

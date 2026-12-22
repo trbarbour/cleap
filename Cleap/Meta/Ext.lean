@@ -8,6 +8,7 @@ library_module generator
 Metaprogram module (exempt from the text check by name, see `scripts/check-forbidden.sh`).
 
 * `skeletonExt` maps the public name of every logic definition to its skeleton (D6, Q13).
+* `binderOriginExt` records where each parameter of a lifted declaration comes from (step P20).
 * `liftedTypeExt` maps an inductive type to its generated lifted type (D2).
 * `liftedFunExt` maps a source definition (a skeleton or an existing definition) to its lift.
 * `tierExt` records declared tiers (D20).
@@ -168,6 +169,132 @@ def Tier.describe : Tier → String
 
 /-- Declared tiers: function (a skeleton or an existing definition) ↦ tier. -/
 initialize tierExt : MapExt Tier ← registerMapExt `Cleap.Meta.tierExt
+
+/-! ## Where a lifted binder comes from (step P20, doc/TASK-P20.md)
+
+Explanation data (R3): written by the lifter beside each declaration it generates and read only when
+a reason is shown. No generator, classification or pin reads it; erasing it
+(the test option `eraseOrigins` of `Cleap.Meta.Atomic`) changes only what is printed. -/
+
+/-- **A binder of a source definition** (R1, R4): the definition (its public name) and the binder's
+position in the definition's value. The position is the identity; the spelling is shown and never
+compared (`SourceBinder.same`). -/
+structure SourceBinder where
+  decl : Name
+  /-- The position of the `fun` or `let` that binds it in the definition's value. -/
+  pos : SubExpr.Pos
+  /-- The user's spelling; `none` for a binder the user didn't name. -/
+  spelling : Option String
+  /-- Its index among the definition's leading `fun`s, if it is one of them: a parameter. The position
+  doesn't say it by itself (`SubExpr.Pos` gives an argument and a body the same step). -/
+  param? : Option Nat
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- The same source binder: definition and position (R4). -/
+def SourceBinder.same (a b : SourceBinder) : Bool := a.decl == b.decl && a.pos == b.pos
+
+/-- What a binder the generator made up is for (R1). The brief's four roles are `supply`, `fuel`,
+`continuation` and `captured`; the others are the remaining binders the lifter creates. -/
+inductive GenRole where
+  /-- A supply of IDs: a declaration's, or a function value's per application. -/
+  | supply
+  /-- The fuel. -/
+  | fuel
+  /-- A match site's closure for one alternative. -/
+  | continuation
+  /-- An argument bound once, so that it is shared (D27). -/
+  | captured
+  /-- A unit's own recursive calls, one fuel level down (`k` of `u.G`). -/
+  | knot
+  /-- A recursive call on a sibling, suspended by the caller (D3). -/
+  | suspended
+  /-- The value of an expression a `match` inspects. -/
+  | scrutinee
+  /-- A constructor field that no pattern of the source binds. -/
+  | field
+  /-- A parameter added by eta-expansion. -/
+  | eta
+  /-- The `NonDet` instance of a type parameter. -/
+  | inst
+  deriving Inhabited, BEq, Hashable, Repr, ToJson, FromJson
+
+/-- The name of a role, as a reason shows it. -/
+def GenRole.render : GenRole → String
+  | .supply => "supply"
+  | .fuel => "fuel"
+  | .continuation => "continuation"
+  | .captured => "captured value"
+  | .knot => "recursive knot"
+  | .suspended => "suspended call"
+  | .scrutinee => "matched value"
+  | .field => "constructor field"
+  | .eta => "eta parameter"
+  | .inst => "instance"
+
+/-- **The origin of a lifted binder** (R1, R2): one source binder, or a role with its ordinal among
+the binders of that role made while lifting `decl`. -/
+inductive BinderOrigin where
+  | source (b : SourceBinder)
+  | generated (decl : Name) (role : GenRole) (ordinal : Nat)
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- The same origin, spelling aside (R4). -/
+def BinderOrigin.same : BinderOrigin → BinderOrigin → Bool
+  | .source a, .source b => a.same b
+  | .generated d r i, .generated d' r' i' => d == d' && r == r' && i == i'
+  | _, _ => false
+
+/-- **What is known of a lifted binder's origin** (R2, R6): one origin; several candidates, all of
+them given, when source binders were merged into it; or none. One candidate is never picked from
+several. -/
+inductive OriginView where
+  | known (o : BinderOrigin)
+  | ambiguous (candidates : Array BinderOrigin)
+  | missing
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- The view of a set of candidates: distinct ones only (R6). -/
+def OriginView.ofCandidates (os : Array BinderOrigin) : OriginView :=
+  let distinct := os.foldl (init := #[]) fun acc o => if acc.any (·.same o) then acc else acc.push o
+  match distinct with
+  | #[] => .missing
+  | #[o] => .known o
+  | os => .ambiguous os
+
+/-- The candidates of a view. -/
+def OriginView.candidates : OriginView → Array BinderOrigin
+  | .known o => #[o]
+  | .ambiguous os => os
+  | .missing => #[]
+
+/-- A source binder, as a reason shows it (R5). -/
+def SourceBinder.render (b : SourceBinder) : String :=
+  match b.param?, b.spelling with
+  | some _, some n => s!"the parameter `{n}` of `{b.decl}`"
+  | some i, none => s!"parameter {i + 1} (unnamed) of `{b.decl}`"
+  | none, some n => s!"the binder `{n}` inside `{b.decl}`"
+  | none, none => s!"an unnamed binder inside `{b.decl}`"
+
+/-- An origin, as a reason shows it. -/
+def BinderOrigin.render : BinderOrigin → String
+  | .source b => b.render
+  | .generated d r i => s!"generated {r.render} {i} of `{d}`"
+
+/-- **The origins of one lifted declaration**: `params[i]` for its `i`-th parameter (implicit ones
+included), and, for the pilot of P20.3, each `fun` of its body by the name the lifter gave the
+binder, which is unique in one run of the lifter. -/
+structure OriginRecord where
+  params : Array OriginView := #[]
+  lambdas : Array (Name × OriginView) := #[]
+  deriving Inhabited, BEq
+
+/-- The origins of each lifted declaration (`f.L`, `f.G`), kept in the module that declares it and
+looked up there, so importing it costs nothing (R7). -/
+initialize binderOriginExt : MapDeclarationExtension OriginRecord ←
+  mkMapDeclarationExtension `Cleap.Meta.binderOriginExt
+
+/-- The origins recorded for a lifted declaration. -/
+def originsOf? (env : Environment) (d : Name) : Option OriginRecord := binderOriginExt.find? env d
 
 /-- Every generated lifted declaration. -/
 initialize generatedExt : SimplePersistentEnvExtension Name (Array Name) ←
