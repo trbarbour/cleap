@@ -200,8 +200,8 @@ def ProdRefusal.isG3 : ProdRefusal → Bool
   | .other _ => false
 
 /-- **Production's refusal of level `G`, typed**: the two checks of `productionVerdict`, each asked
-for its own answer. `none` when production accepts. -/
-def productionRefusal (G : Name) : MetaM (Option ProdRefusal) := do
+for its own answer, without the exception of step V24.4. `none` when production accepts. -/
+def productionRefusal (G : Name) : MetaM (Option ProdRefusal) := Cleap.Meta.PairGen.withoutG3Exception do
   match ← Cleap.Meta.PairGen.productionVerdict G with
   | .refuse why =>
     let position ← try
