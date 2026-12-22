@@ -82,6 +82,9 @@ def sorted (l : List Entry) : Bool :=
 
 -- Every step-test module is an example module (step P18.3).
 #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)
+-- Step P18 G5: P17's tests are step tests; the older corpus is not.
+#guard stepTestModules.contains `Cleap.Bridge.P17Tests && !stepTestModules.contains `Cleap.Tests.AtomSurface &&
+  !stepTestModules.contains `Cleap.Tests.Sharing
 
 /-! ## The examples' entry files (step I10.3, K5 of doc/TASK-I10.md) -/
 

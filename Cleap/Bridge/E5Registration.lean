@@ -3,7 +3,7 @@ import Cleap.Bridge.B5Tests
 import Cleap.Meta.Body
 import Cleap.Meta.CountGate
 import Cleap.Tests.CapsuleCount
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Meta.PairTarget
 import Cleap.Bridge.RecSupply
 -- Every generator module of the library list, so that `#registration_complete` (run in

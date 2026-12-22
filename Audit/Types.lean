@@ -1,4 +1,4 @@
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Meta.AuditChecks
 
 /-!
@@ -326,7 +326,7 @@ partial def testReach (memo : IO.Ref (NameMap NameSet)) (c : Name) : CoreM NameS
 def publicConstFindings (asLibrary : List Name := []) : CoreM (Array (Name × Name × Name)) := do
   let env ← getEnv
   let memo ← IO.mkRef ({} : NameMap NameSet)
-  let lib := asLibrary.foldl (·.insert ·) Cleap.Meta.Inventory.librarySet
+  let lib := asLibrary.foldl (·.insert ·) (Cleap.Meta.Inventory.librarySetOf env)
   let mut out : Array (Name × Name × Name) := #[]
   for t in generatedProofExt.getState env do
     let some (.thmInfo ci) := env.find? t | continue

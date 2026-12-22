@@ -25,7 +25,7 @@ grep -qF "REMAINDER e5c1Left" <<<"$out" \
 # of the generator modules outside the library list too. A scratch copy of the library's fixtures
 # gets those imports, the one fixture E9Tests holds, and the completeness check at its end.
 e9_complete() {
-  { echo 'import Cleap.Bridge.G4Query'; echo 'import Cleap.Bridge.B8Client'; cat; cat <<'LEAN'
+  { echo 'import Audit.Registration'; echo 'import Cleap.Bridge.G4Query'; echo 'import Cleap.Bridge.B8Client'; cat; cat <<'LEAN'
 
 #registration_check command Cleap.Meta.PairEnvEmit.elabLogicPairShape in
 #logic_pair_shape Cleap.Bridge.P11Query.qa.L
