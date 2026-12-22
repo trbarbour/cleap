@@ -1,4 +1,4 @@
-# half: b
+# group: a
 . scripts/checks-lib.sh
 
 # CB1 (doc/CHECKS.md): the Lake store pruner keeps exactly the live set, each kept mapping agreeing with the

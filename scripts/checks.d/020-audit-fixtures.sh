@@ -1,4 +1,4 @@
-# half: a
+# group: b
 . scripts/checks-lib.sh
 
 # 2. The audit reports exactly the expected violations, and exits 1.

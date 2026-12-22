@@ -1,4 +1,4 @@
-# half: a
+# group: b
 . scripts/checks-lib.sh
 
 # 1c. The import-only compatibility check (S3, doc/TASK-3y.md) rejects modules that differ.

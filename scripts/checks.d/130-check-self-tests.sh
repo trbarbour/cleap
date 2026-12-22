@@ -1,4 +1,4 @@
-# half: b
+# group: c
 . scripts/checks-lib.sh
 
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)

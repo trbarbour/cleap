@@ -49,9 +49,9 @@ partial def betaVarsWith (isCtor : Name → Bool) (e : Expr) : Expr :=
   (betaVarsMerging isCtor e).1
 
 /-- `betaVarsWith`, with the merges it makes (step P20, R6: origins are read before beta reduction):
-each binder it removes by substituting a local for it, as (local, binder's name). -/
-partial def betaVarsMerging (isCtor : Name → Bool) (e : Expr) (merged : Array (FVarId × Name) := #[]) :
-    Expr × Array (FVarId × Name) :=
+each binder it removes, by name, with the local substituted for it if it was one. -/
+partial def betaVarsMerging (isCtor : Name → Bool) (e : Expr)
+    (removed : Array (Name × Option FVarId) := #[]) : Expr × Array (Name × Option FVarId) :=
   match e.getAppFn.consumeMData with
   | .lam n _ b _ =>
     let args := e.getAppArgs
@@ -59,11 +59,11 @@ partial def betaVarsMerging (isCtor : Name → Bool) (e : Expr) (merged : Array 
     | some a =>
       let a' := a.consumeMData
       let atomic := a'.isFVar || a'.isSort || (a'.isConst && (isCtor a'.constName! || a'.constName! == ``Unit.unit))
-      let merged := if let .fvar x := a' then merged.push (x, n) else merged
-      if atomic then betaVarsMerging isCtor (mkAppN (b.instantiate1 a) args[1:]) merged
-      else (e, merged)
-    | none => (e, merged)
-  | _ => (e, merged)
+      if atomic then
+        betaVarsMerging isCtor (mkAppN (b.instantiate1 a) args[1:]) (removed.push (n, a'.fvarId?))
+      else (e, removed)
+    | none => (e, removed)
+  | _ => (e, removed)
 end
 
 /-- One generated function: a group member, a flattened auxiliary or a matcher. -/
@@ -367,6 +367,18 @@ structure LiftState where
   origins : Std.HashMap FVarId BinderOrigin := {}
   /-- The source binders merged into each local by the reduction of matchers (step P20.1). -/
   merged : Std.HashMap FVarId (Array SourceBinder) := {}
+  /-- The alternatives of the source matches met so far (step P21.1), by the tag of the `fun` each
+  starts with. -/
+  altAt : Std.HashMap (Nat × Nat) (SourceMatch × Alternative) := {}
+  /-- The match whose compiled body is being walked, if it is the source's (step P21.1). -/
+  curMatch? : Option SourceMatch := none
+  /-- The alternatives entered on the way to the subterm being walked, outermost first (step P21.1). -/
+  trail : Array (SourceMatch × Alternative) := #[]
+  /-- The source match each case-tree node comes from, by node id (step P21.1). -/
+  nodeMatch : Std.HashMap Nat SourceMatch := {}
+  /-- The alternatives entered on the way to each leaf, by its parent node and constructor (step
+  P21.1). -/
+  leafTrail : Std.HashMap (Nat × Name) (Array (SourceMatch × Alternative)) := {}
   /-- How many binders of each role were made (step P20.1). -/
   roles : Std.HashMap GenRole Nat := {}
   /-- The parameters of each generated declaration, in order (step P20.1). -/
@@ -424,12 +436,85 @@ def newLocal (n : Name) (ty : Expr) (role : GenRole) : LiftM Expr := do
                            origins := s.origins.insert fid origin }
   return .fvar fid
 
+/-- Records that the walk entered the alternative that starts with the `fun` named `n`, if one does
+(step P21.1). -/
+def enterAlt (n : Name) : LiftM Unit := do
+  let (_, some (m, pos)) := readTag n | return
+  if let some a := (← get).altAt[(m, pos.asNat)]? then
+    modify fun s => { s with trail := s.trail.push a }
+
+/-- The pattern `e` of an alternative with variables `xs`, spelled `names` (step P21.1). -/
+partial def patternOf (env : Environment) (xs : Array Expr) (names : Array (Option String)) (e : Expr) :
+    Pattern :=
+  let e := e.consumeMData
+  match e.getAppFn, e.rawNatLit? with
+  | _, some n => #[.lit n]
+  | .const c _, _ =>
+    match env.find? c with
+    | some (.ctorInfo ci) =>
+      let args := e.getAppArgs[ci.numParams:].toArray
+      #[.ctor c args.size] ++ args.flatMap (patternOf env xs names)
+    | _ => match e.nat? with
+      | some n => #[.lit n]
+      | none => #[.other]
+  | .fvar _, _ => match xs.idxOf? e with
+    | some i => #[.var (names[i]?.join)]
+    | none => #[.other]
+  | _, _ => #[.other]
+
+/-- The names of a term's leading `fun`s. -/
+def leadingNames : Expr → List Name
+  | .lam n _ b _ => n :: leadingNames b
+  | .mdata _ e => leadingNames e
+  | _ => []
+
+/-- Registers the alternatives of a matcher application (step P21.1, R1), and gives its match; `none`
+when they don't come from the source. The first `fun` of each alternative carries its position, from
+which the match's follows: the last argument of an application is one step from it, and each argument
+before that one step more. -/
+def registerMatch (m : MatcherApp) : LiftM (Option SourceMatch) := do
+  let env ← getEnv
+  let mut site? : Option (Nat × SubExpr.Pos) := none
+  let mut firsts : Array (Nat × Nat) := #[]
+  for alt in m.alts, i in [0:m.alts.size] do
+    let n :: _ := leadingNames alt | return none
+    let (_, some (member, pos)) := readTag n | return none
+    -- `pos` = the match's position, then into the function part once per later alternative, then in.
+    let steps := pos.toArray
+    let up := m.alts.size - i
+    if steps.size < up || steps.back? != some 1 then return none
+    unless steps[steps.size - up : steps.size - 1].all (· == 0) do return none
+    let site := (member, SubExpr.Pos.ofArray steps[:steps.size - up].toArray)
+    if site?.any (· != site) then return none
+    site? := some site
+    firsts := firsts.push (member, pos.asNat)
+  let some (member, pos) := site? | return none
+  let some (decl, _) := (← get).members[member]? | return none
+  let site : SourceMatch := { decl, pos }
+  -- The patterns: the arguments of the motive in the type of each alternative, read off the
+  -- matcher's own type, where the motive is a variable.
+  let patterns ← inCtx <| forallTelescope (← getConstInfo m.matcherName).type fun ys _ => do
+    ys[m.params.size + 1 + m.discrs.size:].toArray.mapM fun k => do
+      forallTelescope (← inferType k) fun xs r => return (xs, r)
+  unless patterns.size == m.alts.size do return none
+  let mut alts := #[]
+  for (xs, r) in patterns, alt in m.alts, i in [0:m.alts.size] do
+    let names := (leadingNames alt).toArray.map fun n =>
+      let n := untag n
+      if n.hasMacroScopes || n.isAnonymous then none else some n.toString
+    alts := alts.push ({ index := i, patterns := r.getAppArgs.map (patternOf env xs names) } : Alternative)
+  for k in firsts, a in alts do
+    modify fun s => { s with altAt := s.altAt.insert k (site, a) }
+  return some site
+
 /-- `betaVarsWith` on a term of the lifter: the source binders it merges into locals are recorded
 (step P20.1). -/
 def reduceVars (e : Expr) : LiftM Expr := do
   let env ← getEnv
-  let (e, merged) := betaVarsMerging (fun c => env.isConstructor c) e
-  for (x, n) in merged do
+  let (e, removed) := betaVarsMerging (fun c => env.isConstructor c) e
+  for (n, x?) in removed do
+    enterAlt n
+    let some x := x? | continue
     if let some b ← sourceBinder? n then
       modify fun s => { s with merged := s.merged.insert x ((s.merged.getD x #[]).push b) }
   return e
@@ -550,6 +635,12 @@ def mkMutual (ds : Array (TSyntax `command)) : TSyntax `command :=
 
 /-! ## Case trees (D8) -/
 
+/-- Whether a tree decides nothing: a right-hand side, perhaps under `let`s of discriminants. -/
+def CaseTree.isLeaf : CaseTree → Bool
+  | .leaf _ => true
+  | .bindDiscr _ t => t.isLeaf
+  | .node .. => false
+
 mutual
 
 /-- Walks a matcher body (after beta reduction) into a case tree. A right-hand side that is
@@ -572,19 +663,35 @@ partial def walkCases (e : Expr) : LiftM CaseTree := do
       let lvls ← inCtx do
         let ty ← whnf (← inferType major)
         pure ty.getAppFn.constLevels!
+      let id ← freshNodeId
+      -- Step P21.1: a node of a match whose alternatives aren't entered yet decides between them.
+      let st ← get
+      let trail := st.trail
+      if let some site := st.curMatch? then
+        unless trail.any (·.1 == site) do
+          modify fun s => { s with nodeMatch := s.nodeMatch.insert id site }
       let mut branches := #[]
       for (ctor, minor) in iv.ctors.toArray.zip minors do
+        modify fun s => { s with trail }
         let cv ← getConstInfoCtor ctor
         let (fields, body) ← introLambdas minor .field (some cv.numFields)
         unless fields.size == cv.numFields do
           throwError "lift: unexpected minor premise for {ctor}"
         let ctorApp := mkAppN (mkConst ctor lvls) (params ++ fields)
         let body := (← reduceVars (mkAppN body extra)).replaceFVar major ctorApp
-        branches := branches.push (ctor, fields, ← walkCases body)
-      return .node (← freshNodeId) major ind branches
+        let sub ← walkCases body
+        if sub.isLeaf then
+          modify fun s => { s with leafTrail := s.leafTrail.insert (id, ctor) s.trail }
+        branches := branches.push (ctor, fields, sub)
+      modify fun s => { s with trail }
+      return .node id major ind branches
     if let some t ← matcherTree e then return t
     return .leaf e
-  | _ => return .leaf e
+  | f =>
+    -- Step P21.1: an alternative applied to a value the lifter binds (`_` standing for `succ zero`) is a
+    -- redex still, and is entered all the same.
+    if let .lam n .. := f.consumeMData then enterAlt n
+    return .leaf e
 
 /-- The case tree of a matcher application, if `e` is one. Expression discriminants become
 locals recorded in `exprDiscrs`. -/
@@ -603,8 +710,13 @@ partial def matcherTree (e : Expr) : LiftM (Option CaseTree) := do
       let x ← newLocal `d (← inCtx (inferType d)) .scrutinee
       modify fun s => { s with exprDiscrs := s.exprDiscrs.insert x.fvarId! d }
       discrs := discrs.push x
+  -- Step P21.1: the match being walked, and none of the enclosing ones; what was entered so far stays.
+  let { curMatch?, trail, .. } ← get
+  let site? ← registerMatch m
+  modify fun s => { s with curMatch? := site? }
   let body ← reduceVars (v.beta (m.params ++ #[m.motive] ++ discrs ++ m.alts))
   let mut t ← walkCases (mkAppN body m.remaining)
+  modify fun s => { s with curMatch?, trail }
   for d in discrs.reverse do
     if (← get).exprDiscrs.contains d.fvarId! then t := .bindDiscr d t
   return some t

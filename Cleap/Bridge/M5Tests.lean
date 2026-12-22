@@ -51,13 +51,13 @@ def whole : List Piece := [⟨⟨0, [], 0⟩, ⟨1, [], 0⟩, 1⟩]
 
 theorem t1_status :
     (sum2.replyAny (Request.any (sum2.input 2)) full).outcome.status =
-      .hasResult (.ofNat 4) .generated ∧
+      .hasResult (.ofNat 4) (.generated .twoUnknowns) ∧
     (sum2.reply (v2 0) full).outcome.status = .certified (.inr (.fibreCover whole)) .notAsked ∧
     (sum2.reply (v2 1) full).outcome.status = .certified (.inr (.fibreCover whole)) .notAsked ∧
     (sum2.reply (v2 2) full).outcome.status = .certified (.inr (.fibreCover pieces)) .notAsked ∧
     (sum2.reply (v2 3) full).outcome.status = .certified (.inr (.fibreCover pieces)) .notAsked ∧
-    (sum2.reply (v2 4) full).outcome.status = .noRule ∧
-    (sum2.reply (v2 5) full).outcome.status = .noRule :=
+    (sum2.reply (v2 4) full).outcome.status = .hasResult 4 [2, 2] ∧
+    (sum2.reply (v2 5) full).outcome.status = .hasResult 5 [2, 3] :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
    by decide +kernel, by decide +kernel⟩
 
@@ -173,8 +173,8 @@ theorem pieces_ok (lo v : Nat) (h0 : 0 < lo) (h2 : lo ≤ v) (h3 : v < lo + lo) 
   simp only [fib2, alongs2, hn]
   simp only [pieces, gs2, line2, sumFibre, restEnd, ixs, List.map_nil, coverAt, coversFrom, pieceOk,
     entry?, List.all_cons, List.all_nil, Along.failsOn, sameSide, End.eval, End.const, sumIx, hl,
-    Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq]
-  and_intros <;> first | omega | exact .inr trivial | exact .inl (.inr trivial) | trivial
+    Bool.and_eq_true, decide_eq_true_eq]
+  and_intros <;> first | omega | trivial
 
 /-- **T3**: at `lo = v = 10⁶`, the two pieces. (Proved from the symbolic statement: the numeral
 `Val.ofNat (10 ^ 6)` is unary, so deciding on it would cost its size.) -/
@@ -199,9 +199,9 @@ theorem t3_eval :
 theorem t4_none (v : Nat) : ¬ ∃ ps, cover? (ρ1 0) sum2.negQuery.body (.ofNat v) = some ps :=
   fun h => Nat.not_lt_zero v ((h3 0 v).mp h)
 theorem t4_zero : (sum2.replyAny (Request.any (sum2.input 0)) full).outcome.status =
-      .hasResult (.ofNat 0) .generated ∧
+      .hasResult (.ofNat 0) (.generated .twoUnknowns) ∧
     ∀ v < 4, (sum2.reply (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))
-      full).outcome.status = .noRule := by
+      full).outcome.status = .hasResult v [0, v] := by
   decide +kernel
 
 /-- The same with upper bounds: `a ≤ hi`, `b ≤ hi`. -/
@@ -212,7 +212,7 @@ theorem t4_zero : (sum2.replyAny (Request.any (sum2.input 0)) full).outcome.stat
 #guard_msgs (drop info) in
 #logic_graph sum2U public lo hi
 #guard_msgs (drop info) in
-#logic_neg_table sum2U rules [guardAtom, letFree, guardJoint, outsideImage, fibreCover]
+#logic_neg_table sum2U rules [guardAtom, freeN, outsideImage, fibreCover]
 
 def fullU : RunReport sum2U.ctx sum2U.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
@@ -224,22 +224,16 @@ theorem h1U (lo hi v : Nat) (h : lo ≤ hi) :
     ⟨fun h => by obtain ⟨a, b, h⟩ := h; and_intros <;> omega,
      fun h => ⟨max lo (v - hi), v - max lo (v - hi), by and_intros <;> omega⟩⟩
 
-/-- The same query with a table for absence: the rule that opens both unknowns at once. -/
-@[logic] def sum2A : N :=
-  let lo : N := free; let hi : N := free; let a : N := free; let b : N := free
-  atom!(lo ≤ a) &> atom!(a ≤ hi) &> atom!(lo ≤ b) &> atom!(b ≤ hi) &> Cleap.Std.add a b
-#guard_msgs (drop info) in #logic_graph sum2A public lo hi
-#guard_msgs (drop info) in #logic_neg_table sum2A rules [guardAtom, freeN]
-
 /-- **T4**, at `(2, 3)`: 3 excluded below, 4 to 6 not excluded, 7 excluded above. (At `(3, 2)` there
-is no result: `sum2A` below.) -/
+is no result, by `freeN` of the same table: below, step M6.4.) -/
 theorem t4_status :
     (sum2U.replyAny (Request.any (sum2U.input 2 3)) fullU).outcome.status =
-      .hasResult (.ofNat 4) .generated ∧
+      .hasResult (.ofNat 4) (.generated .twoUnknowns) ∧
     (outcomeReason (sum2U.reply (Request.make (sum2U.input 2 3) (.ofNat 3)) fullU).outcome).map
       Reason.kind = some .preimagesFail ∧
     (∀ v < 7, 4 ≤ v → (sum2U.reply (Request.make (sum2U.input 2 3) (.ofNat v)
-      ((isTotal_iff _).mpr (Total.ofNat v))) fullU).outcome.status = .noRule) ∧
+      ((isTotal_iff _).mpr (Total.ofNat v))) fullU).outcome.status =
+        .hasResult v [max 2 (v - 3), v - max 2 (v - 3)]) ∧
     (outcomeReason (sum2U.reply (Request.make (sum2U.input 2 3) (.ofNat 7)) fullU).outcome).map
       Reason.kind = some .preimagesFail := by
   decide +kernel
@@ -258,7 +252,7 @@ info: certified: no result at this input, by the rule freeN (tree free2(multipli
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#logic_neg_show sum2A.replyAny (Request.any (sum2A.input 3 2)) ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+#logic_neg_show sum2U.replyAny (Request.any (sum2U.input 3 2)) fullU
 
 /-! ## X4: three replies, as data -/
 
@@ -354,12 +348,12 @@ example : ¬ ∃ v : Nat, selGraph two2.sel two2.body (.ofNat 3, .ofNat 2, .ofNa
 #guard_msgs (drop info) in #logic_graph rel2 public lo
 #guard_msgs (drop info) in #logic_neg_table rel2 rules [guardAtom, letFree, outsideImage, fibreCover]
 
-/-- No witness is generated; and a value whose exclusion would need the guard `a ≤ b` (coefficient 2
-along the fibre) stays unanswered, never wrongly excluded: 5 = 2 + 3 is a result. -/
+/-- No witness is generated for "any"; a requested value is answered (step M6.3; the guard `a ≤ b` has
+coefficient 2 along the fibre): 5 = 2 + 3 is a result. -/
 theorem x6 :
     WitnessLaw.applies rel2.negQuery.body = false ∧
     (rel2.reply (Request.make (rel2.input 2) (.ofNat 5))
-      ⟨0, Cleap.Bridge.defaultSchedule, 2⟩).outcome.status = .noRule := by
+      ⟨0, Cleap.Bridge.defaultSchedule, 2⟩).outcome.status = .hasResult 5 [2, 3] := by
   decide +kernel
 
 /-! ## X7: the recognised sum and the four readers -/

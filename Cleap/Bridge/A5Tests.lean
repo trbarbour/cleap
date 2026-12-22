@@ -426,7 +426,7 @@ def c6 : Tm [.nat] .nat :=
 /-- The reply of a checker: the status with the listing asked, at the value `0` and at bottom. -/
 def replyOf {a : Ty} (ck : TableChecker libXV) (tbl : Table libXV.Root) (e : Tm [.nat] a) (v : Val a) :
     Status libXV.Cert libXV.Root × Status libXV.Cert libXV.Root × Option libXV.Cert :=
-  (statusAt ck tbl ρ3 e v false true, statusAt ck tbl ρ3 e .bot false true, ck.absent tbl ρ3 e)
+  (ruleStatusAt ck tbl ρ3 e v false true, ruleStatusAt ck tbl ρ3 e .bot false true, ck.absent tbl ρ3 e)
 
 /-- **T6**: the replies with the summary on and off are equal, as data, on every input and table. -/
 theorem t6 :
