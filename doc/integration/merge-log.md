@@ -480,6 +480,59 @@ Reading it:
 - **One slow job, not the queue:** a self-test job of 311 took 15 minutes to download the build's store, against a median of 34 seconds for that step over the last 500 jobs, where the next longest took 114. Nothing is changed for one case.
 - **One append point was left:** M6 and G12 both added to the end of the list in `scripts/check-classical.sh`. G12 moved its lines before its turn came, so no refresh conflicted. A step now adds a file of its own, `scripts/classical-free/<step>.txt`.
 
+### 3.10 The round of step I12 (22 December), from the API
+
+`scripts/merge-log.py 318 320 321 324 323 322 326 327`, with the two early builds made by hand (`--pair`). 318 is step I12 itself, which landed alone. 325 (A8) is not here: it waited for its conflict with 323 to be resolved.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 318 | 14:41 | 15:10 | 15:10 | - (none) | 15:11 | 1 | 1 | - | all green | 1.1 | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 17 | 36 | 19 | 51090352876 (6 min) |
+| 320 | 14:54 | 15:14 | 15:14 | 15:26 (clean) | 15:34 | 20 | 20 | - | all green | 0.5 | 20 | 0 | 0 | 0 | 12 | 0 | 0 | 8 | 0 | 0 | 0 | 22 | 37 | 17 | 51095513382 (8 min) |
+| 321 | 15:01 | 15:35 | 15:35 | 15:36 (clean) | 15:46 | 11 | 11 | - | all green | 0.5 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 23 | 88 | 35 | 51097766545 (10 min) |
+| 324 | 15:29 | 15:57 | 15:57 | 15:47 (clean) | 16:11 | 15 | 15 | - | all green | 0.7 | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 1 | 0 | 34 | 41 | 0 | 51100385924 (24 min) |
+| 323 | 15:25 | 15:39 | 16:11 | 16:12 (clean) | 16:29 | 49 | 49 | 324 | all green | 0.4 | 14 | 0 | 32 | 0 | 1 | 0 | 0 | 16 | 0 | 0 | 0 | 28 | 28 | 0 | 51106149530 (16 min) |
+| 322 | 15:25 | 15:57 | 16:29 | 16:30 (clean) | 16:42 | 45 | 45 | - | all green | 2.4 | 33 | 0 | 32 | 0 | 1 | 0 | 0 | 10 | 0 | 2 | 0 | 23 | 52 | 0 | 51110112700 (10 min) |
+| 326 | 16:31 | 16:41 | 16:42 | 16:43 (clean) | 16:55 | 14 | 14 | - | all green | 0.4 | 10 | 0 | 1 | 0 | 1 | 0 | 0 | 12 | 0 | 0 | 0 | 23 | 42 | 22 | 51113123286 (12 min) |
+| 327 | 16:52 | 17:07 | 17:07 | 17:08 (clean) | 17:20 | 14 | 14 | - | all green | 1.1 | 14 | 0 | 0 | 0 | 2 | 0 | 0 | 11 | 0 | 1 | 0 | 23 | 27 | 0 | 51118837487 (11 min) |
+
+Landings: 8 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 14.2 min, longest 49, within 45 minutes 7 of 8
+- from the latest readiness to landing: median 14.2 min, longest 49, within 45 minutes 7 of 8
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 14.2 min, longest 49, within 45 minutes 7 of 8
+- overtakes: 1, most of one change 1
+- PR 324: registered 15:30 to land after 321
+- PR 324: 321 was closed 15:46
+- PR 323: overtaken by 324: the change near the root, so the others are rebuilt once
+- last gate to landing: median 0.6 min, slowest 2.4; the last gate was all green 8 times
+- before readiness: median 23.7 min, slowest 34
+- waiting for the front: median 0.0 min, slowest 32
+- idle before the refresh: median 0.9 min, slowest 12
+- refresh run: median 10.6 min, slowest 16
+- idle after the last gate: median 0.6 min, slowest 2
+- ready queue: at most 3; busy 1.9 h; landings per busy hour 4.17
+- runner minutes per landing (the jobs' durations): on the landing head, median 23; on superseded heads, median 39, slowest 88; of these on heads that no review and no check refers to, 92 in all
+- PR 324: refreshed (clean) at 15:47, before its selection at 15:57
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | saved, min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 323 | 324 | yes | used | 3 / 529 / 19 / 12 | 199 / 187 / 0 | 9.9 | 16 | 14 | verified, 31 | +0.5 |
+| 322 | 323 | yes | used | 3 / 192 / 10 / 15 | 105 / 55 / 0 | 4.2 | 10 | 10 | verified, 30 | +2.8 |
+| 318, its own tree (by hand) | 318 | yes | used | 3 / - / 5 / 14 | 0 / 0 / 0 | 1.1 | 8 | 1 | -, 0 | +0.3 |
+| 319, disposable (by hand) | 318 | yes | used | 2 / 548 / 14 / 4 | 142 / 141 / 0 | 10.0 | 14 | 10 | -, 0 | +0.0 |
+
+Early builds: 4 with a run to serve, 0 without one. Predicted exactly: 4 of 4. There when wanted: 4 of 4. Used: 4 of 4.
+Saved, signed: +3.7 min in all, for 35 runner minutes of early builds, 0 of them for no run.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 4 so far, no red and no late and no unused one; replays aren't counted.
+
+Reading it:
+
+- **The median, 14 minutes, is within N3; the longest, 49, isn't.** 323 was ready at 15:39 and gave way to 324, the change near the root, so that the others were rebuilt once. 322 was behind both and took 45.
+- **320 lost twelve minutes to GitHub.** An outage of about a minute stopped the queue's script, and it was started again by hand. A read now goes on trying for about five minutes while GitHub says that it is down; a write is still made once.
+- **Both early builds that the queue made were used, and saved 3.3 minutes** (323: 0.5, 322: 2.8) for 24 runner minutes. The first came when the ordinary build had compiled 187 of 199 modules, the second when it had compiled 55 of 105.
+- **What bounds the saving.** An early build starts from the store of the change in front, so it can't begin before that change's build has ended; the next change begins when the front has landed. The head start is therefore the front's remaining checks (4 to 5 minutes here) and the time to land it and refresh the next (about 2), and no saving can be larger.
+- **The first reckoning flattered 323** with 4.2 minutes, because its early build ran on a slower machine than the ordinary one. The ordinary build's own pace now stands for it where that gives less.
+- **No early build came for 326 or 327:** each was the only change in the queue when its turn came.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
