@@ -83,8 +83,10 @@ def runDecide (q : Name) (ins : Array Term) (v : Term) (nm : Name) : TermElabM R
     refuseG decideCmd m!"the private unknown `{z.eraseMacroScopes}` of `{q}` ranges over all numbers \
       (it is not bounded by a shared choice): no finite case split decides the point"
   let lhsS ← Term.exprToSyntax lhs
-  let peel ← `(tactic| (simp only [Cleap.Bridge.GraphRead.exists_choice_iff,
-    Cleap.Bridge.GraphRead.exists_alt_iff]; decide))
+  -- Without a shared choice there is nothing to peel (step G12.1: a closed condition, or no result).
+  let peel ← `(tactic| first
+    | (simp only [Cleap.Bridge.GraphRead.exists_choice_iff, Cleap.Bridge.GraphRead.exists_alt_iff]; decide)
+    | decide)
   -- One case for each way to take one alternative of every shared choice.
   let cases : Nat := (privs.map (·.2.getD 1)).foldl (· * ·) 1
   let two := if privs.all (·.2 == some 2) then "two " else ""
@@ -100,13 +102,15 @@ def runDecide (q : Name) (ins : Array Term) (v : Term) (nm : Name) : TermElabM R
       return false
   if ← tryClaim lhsS (← `(($giS $ins* $v).mpr (by $peel:tactic))) then
     let short := m!"{decideCmd} {q}: {name}: the result is in the graph{at_} \
-        (a witness among the {cases} case(s) of the shared choice(s) {zs}, by `decide`)"
+        ({if zs.isEmpty then m!"its condition holds" else
+          m!"a witness among the {cases} case(s) of the shared choice(s) {zs}"}, by `decide`)"
     return { short, long := m!"{decideCmd} {q}: {name}: member, from `{gi}`: each shared choice's existential \
         peeled into its {two}alternatives (`exists_choice_iff`), the closed condition decided \
         ({cases} case(s), choices {zs})\nadded: {[name]}" }
   if ← tryClaim (← `(¬ $lhsS)) (← `(fun h => absurd (($giS $ins* $v).mp h) (by $peel:tactic))) then
     let short := m!"{decideCmd} {q}: {name}: the result is not in the graph{at_}: \
-        excluded in each of the {cases} case(s) of the shared choice(s) {zs} (by `decide`)"
+        {if zs.isEmpty then m!"its condition does not hold" else
+          m!"excluded in each of the {cases} case(s) of the shared choice(s) {zs}"} (by `decide`)"
     return { short, long := m!"{decideCmd} {q}: {name}: excluded, from `{gi}`: each shared choice's existential \
         peeled into its {two}alternatives (`exists_choice_iff`), the closed condition decided false \
         in every one of the {cases} case(s) (choices {zs})\nadded: {[name]}" }

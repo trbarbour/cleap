@@ -86,7 +86,9 @@ import Cleap.Bridge.E3CompanyV7
 import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
+import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
+import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
@@ -106,6 +108,9 @@ import Cleap.Bridge.FirstPage
 import Cleap.Bridge.G10Choice
 import Cleap.Bridge.G11Closed
 import Cleap.Bridge.G11Tree
+import Cleap.Bridge.G12Same
+import Cleap.Bridge.G12Table
+import Cleap.Bridge.G12Undef
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch

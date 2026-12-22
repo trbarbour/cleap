@@ -154,6 +154,11 @@ migrated=(
   'Cleap/Bridge/M3Client.lean' 'Cleap/Bridge/M3Tests.lean'
   # Step M4 (doc/TASK-M4.md): a result that varies with the public input.
   'Cleap/Bridge/M4Client.lean' 'Cleap/Bridge/M4Tests.lean'
+  # Step G12 (doc/TASK-G12.md): a binding that always fails, the description of the bindings, the claims table.
+  'Cleap/Bridge/G12Agree.lean' 'Cleap/Bridge/G12Bind.lean' 'Cleap/Bridge/G12Bindings.lean'
+  'Cleap/Bridge/G12Claims.lean' 'Cleap/Bridge/G12Read.lean' 'Cleap/Bridge/G12Reason.lean'
+  'Cleap/Bridge/G12Same.lean' 'Cleap/Bridge/G12Table.lean' 'Cleap/Bridge/G12Undef.lean'
+  'Cleap/Bridge/E5Fixtures/ClaimsTable.lean' 'Cleap/Bridge/E5Fixtures/GraphBindings.lean'
   # Step M5 (doc/TASK-M5.md): a sum of two private numbers, excluded by a cover of its fibre.
   'Cleap/Bridge/M5Fibre.lean' 'Cleap/Bridge/M5Client.lean' 'Cleap/Bridge/M5Tests.lean'
   # Step M6 (doc/TASK-M6.md): a requested value answered with a member or an exclusion.

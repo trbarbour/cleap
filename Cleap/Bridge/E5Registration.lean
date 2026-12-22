@@ -26,6 +26,7 @@ import Cleap.Bridge.Printer
 import Cleap.Bridge.ChoiceBind
 import Cleap.Bridge.ChoicePick
 import Cleap.Bridge.GraphDecide
+import Cleap.Bridge.G12Claims
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 

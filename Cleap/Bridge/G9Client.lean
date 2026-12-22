@@ -77,7 +77,7 @@ info: unread.sourceA: the answers of `Cleap.Bridge.G9Client.unread` are exactly 
 #guard_msgs in
 #logic_pair_source unread
 /--
-info: #logic_graph Cleap.Bridge.G9Client.unread: public input p : N × N; private bindings: free y; deterministic z
+info: #logic_graph Cleap.Bridge.G9Client.unread: public input p : N × N; private bindings: free y; always failing z
 observation: the result, of type N × N
 unread.graph: the graph, relating each public input to the results it admits
 unread.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
