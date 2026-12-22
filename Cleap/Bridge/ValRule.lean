@@ -647,12 +647,48 @@ def readsFixed {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
     | none => false
   | _ => false
 
+/-- **The one result of a body whose sum reads no private number** (step M7.3: a side of a choice may be a
+constant), where the value is another number. -/
+def constOut? {Γ : Ctx} (ρ : Env Γ) : {a : Ty} → Tm Γ a → Val a → Option (OutWhy a)
+  | .nat, e, v => match Cleap.Bridge.LeastPoint.equation (Cleap.Bridge.SumFibre.numIx ρ) 0 e, v.num? with
+    | some (cs, k), some n =>
+      if cs.all (fun d => decide (d = 0)) = true ∧ k ≠ n then some (.only (.ofNat k.toNat)) else none
+    | _, _ => none
+  | _, _, _ => none
+
+theorem constOut?_out {Γ : Ctx} {ρ : Env Γ} {a : Ty} {e : Tm Γ a} {v : Val a} {o : OutWhy a}
+    (h : constOut? ρ e v = some o) (hv : Total v) :
+    (Derives ρ e v → False) ∧ ∀ w, Total w → Derives ρ e w → o.Admits w := by
+  cases a with
+  | nat =>
+    simp only [constOut?] at h
+    split at h
+    · rename_i cs k n he hn
+      split at h
+      · rename_i hc
+        cases h
+        have key : ∀ w, Total w → Derives ρ e w → w.num? = some k.toNat ∧ 0 ≤ k := fun w hw hd => by
+          obtain ⟨y, m, -, -, -, hm, hk⟩ := Cleap.Bridge.LeastPoint.equation_sol
+            (Cleap.Bridge.LeastPoint.Under.zero ρ) hw hd he
+          rw [Cleap.Bridge.LeastPoint.dot_allZero hc.1] at hk
+          exact ⟨by rw [hm]; congr 1; omega, by omega⟩
+        refine ⟨fun hd => ?_, fun w hw hd => eq_ofNat_of_num (key w hw hd).1⟩
+        obtain ⟨h1, h2⟩ := key v hv hd
+        rw [hn] at h1; cases h1
+        exact hc.2 (by omega)
+      · cases h
+    · cases h
+  | _ => cases h
+
 /-- The bound a value violates, where there is no preimage. -/
 def fixedOut? {Γ : Ctx} (ρ : Env Γ) : {a : Ty} → Tm Γ a → Val a → Option (OutWhy a)
   | .nat, e, v => match fixedAt? ρ e v with
     | .below l => some (.below l)
     | .offGrid l st => some (.grid l st)
-    | _ => none
+    | .point _ => none
+    | .unreadable => match readTwo ρ e v with
+      | .unreadable => constOut? ρ e v
+      | _ => none
   | _, _, _ => none
 
 theorem fixedAt?_eq {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {r : Cleap.Bridge.SumOne.OneRead}
@@ -664,30 +700,35 @@ theorem fixedAt?_eq {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} 
 
 /-- **The evidence is checked**: the value violates the bound, and every result satisfies it. -/
 theorem fixedOut?_out {Γ : Ctx} {ρ : Env Γ} {a : Ty} {e : Tm Γ a} {v : Val a} {o : OutWhy a}
-    (h : fixedOut? ρ e v = some o) : ¬ o.Admits v ∧ ∀ w, Total w → Derives ρ e w → o.Admits w := by
-  unfold fixedOut? at h
-  split at h
-  · split at h
+    (h : fixedOut? ρ e v = some o) (hv : Total v) :
+    (Derives ρ e v → False) ∧ ∀ w, Total w → Derives ρ e w → o.Admits w := by
+  cases a with
+  | nat =>
+    simp only [fixedOut?] at h
+    split at h
     · rename_i l hr
       cases h
       obtain ⟨h1, h2⟩ := Cleap.Bridge.LeastPoint.fixed?_below
         (Prod.ext rfl (fixedAt?_eq hr (by exact nofun)))
-      refine ⟨fun ⟨k, hk, hn⟩ => ?_, fun w hw hd => ?_⟩
-      · subst hk
-        exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (h1 k (num_ofNat k)) hn)
+      refine ⟨fun hd => ?_, fun w hw hd => ?_⟩
+      · obtain ⟨m, hm, hl⟩ := h2 v hv hd
+        exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (h1 m hm) hl)
       · obtain ⟨m, hm, hl⟩ := h2 w hw hd
         exact ⟨m, eq_ofNat_of_num hm, hl⟩
     · rename_i l st hr
       cases h
       obtain ⟨h1, h2⟩ := Cleap.Bridge.LeastPoint.fixed?_offGrid
         (Prod.ext rfl (fixedAt?_eq hr (by exact nofun)))
-      refine ⟨fun ⟨j, hj⟩ => ?_, fun w hw hd => ?_⟩
-      · subst hj
-        exact h1 _ (num_ofNat _) j rfl
+      refine ⟨fun hd => ?_, fun w hw hd => ?_⟩
+      · obtain ⟨j, hj⟩ := h2 v hv hd
+        exact h1 _ hj j rfl
       · obtain ⟨j, hj⟩ := h2 w hw hd
         exact ⟨j, eq_ofNat_of_num hj⟩
     · cases h
-  · cases h
+    · split at h
+      · exact constOut?_out h hv
+      · cases h
+  | _ => cases h
 
 /-- **The guards clash at the value** (step M7.1), where the readers of one unknown read nothing: the guard
 that can't be met with the fixed number in place, and the numbers reached. -/
@@ -740,7 +781,7 @@ def outImage {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Bool
     match imgU? ρ t v with
     | some r => ImgRes.isOutside (some r)
     | none => (readTwo ρ (.let_ .free t) v).isEmpty || (fixedOut? ρ (.let_ .free t) v).isSome
-  | e, v => ImgRes.isOutside (img? (pubAll ρ) e v)
+  | e, v => ImgRes.isOutside (img? (pubAll ρ) e v) || (constOut? ρ e v).isSome
 
 /-- **A2 of step R4**: a value outside the image is excluded (when total). -/
 theorem outImage_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
@@ -760,9 +801,12 @@ theorem outImage_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a
         | unreadable => rw [hr] at h; cases h
         | line F => rw [hr] at h; cases h
       · obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp h
-        exact (fixedOut?_out ho).1 ((fixedOut?_out ho).2 v hv hd)
-  · obtain ⟨o, ho⟩ := ImgRes.isOutside_iff.mp h
-    exact img?_sound (pubAll_ok ρ) e ho hv hd
+        exact (fixedOut?_out ho hv).1 hd
+  · rcases (Bool.or_eq_true _ _).mp h with h | h
+    · obtain ⟨o, ho⟩ := ImgRes.isOutside_iff.mp h
+      exact img?_sound (pubAll_ok ρ) e ho hv hd
+    · obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp h
+      exact (constOut?_out ho hv).1 hd
 
 /-! ## The reason of a value exclusion, as data (step M4.1, X2, X3)
 
@@ -898,7 +942,7 @@ def reason {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Option Reas
   | e, v =>
     match img? (pubAll ρ) e v with
     | some (.outside o) => some (.noPreimage o)
-    | _ => none
+    | _ => (constOut? ρ e v).map .noPreimage
 
 /-- The text of a coefficient times a value (`?` where the value is not a total number). -/
 def AtomAt.termText (p : Int × Option Nat) : String :=
@@ -1085,6 +1129,9 @@ theorem fixedOut?_unreadable {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v 
       · assumption
       · cases hr
     · cases h
+    · split at h
+      · assumption
+      · cases h
   · cases h
 
 theorem reasonFixed_kinds {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
@@ -1169,8 +1216,8 @@ theorem reason_noPreimage_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v
         · cases chainFail? _ t 1 <;> simp [Reason.kind]
         · simp
   · cases img? (pubAll ρ) e v with
-    | none => simp [ImgRes.isOutside]
-    | some r => cases r <;> simp [ImgRes.isOutside, Reason.kind]
+    | none => cases constOut? ρ e v <;> simp [ImgRes.isOutside, Reason.kind]
+    | some r => cases r <;> cases constOut? ρ e v <;> simp [ImgRes.isOutside, Reason.kind]
 
 /-- **Agreement with `valueGuard`**: a reason "the one preimage fails" is one where that rule applies,
 and `outsideImage` does not. -/
@@ -1200,7 +1247,7 @@ theorem reason_preimageFails {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v 
         | any => simp [hp] at h
   · split at h
     · simp [Reason.kind] at h
-    · simp at h
+    · cases hc : constOut? ρ e v <;> simp [hc, Reason.kind] at h
 
 /-- **Agreement with `valueGuard`, converse**: where the value guard applies and `outsideImage`
 does not, the reason is "the one preimage fails". -/
@@ -1264,7 +1311,9 @@ theorem reason_preimagesFail_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a)
       · exact absurd rfl (hne _ _)
       · rfl
     rw [hc]
-    split <;> simp [Reason.kind]
+    split
+    · simp [Reason.kind]
+    · cases constOut? ρ e v <;> simp [Reason.kind]
 
 /-- **Agreement with `valueClash`** (step M7.1): the reason is that kind exactly when the rule applies. -/
 theorem reason_valueClash_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
@@ -1293,7 +1342,9 @@ theorem reason_valueClash_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v
       · exact absurd rfl (hne _ _)
       · rfl
     rw [hc]
-    split <;> simp [Reason.kind]
+    split
+    · simp [Reason.kind]
+    · cases constOut? ρ e v <;> simp [Reason.kind]
 
 /-- The roots of the value library. -/
 inductive ValRoot where
