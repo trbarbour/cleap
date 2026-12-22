@@ -1,0 +1,3 @@
+# Step M8 (doc/TASK-M8.md): differences and their cycles, a guard that pushes up two private numbers.
+Cleap/Bridge/M8Diff.lean
+Cleap/Bridge/M8Split.lean

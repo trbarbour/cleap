@@ -1,5 +1,6 @@
 import Cleap.Bridge.V23Fixtures
 import Cleap.Bridge.V21Twin
+import Cleap.Bridge.V20G3Class
 
 /-!
 # Cleap.Bridge.V23Tests: the tests of step V23 (T1 to T5)
@@ -11,7 +12,7 @@ namespace Cleap.Bridge.V23Tests
 
 open Lean Meta
 open Lean.Elab.Term (TermElabM)
-open Cleap.Bridge.V23Term Cleap.Bridge.V23Arm Cleap.Bridge.V23Class
+open Cleap.Bridge.V23Term Cleap.Bridge.V23Arm Cleap.Bridge.V24Decide Cleap.Bridge.V23Class
 open KicsLean (ID Supply NonDet)
 
 /-! ## Axioms -/
@@ -492,11 +493,11 @@ def sameSite.G {α : Type} [NonDet α] (k : Supply → V20Filter.Pred α → _ro
   | .guard g c x => NonDet.guard g c (sameSite.G k lvl s p x)
   | .cut => NonDet.cut
 
--- Production's check of the supplies reads the third argument of a call, a number recursion's supply.
--- In a unit with a type parameter that is something else, so production sees no supply there. The
--- validator does, and `findings` takes the place from the type.
+-- Production's check of the supplies finds a call's supply by the level's type (step V24.1), here behind a
+-- type parameter, an instance, a continuation and the fuel. Before that step it read the third argument
+-- and accepted this level.
 /--
-info: (false,
+info: (true,
   [("G3", some "two recursive calls at site 1"), ("literal sites", none), ("the validator", some "no record (no key)")])
 -/
 #guard_msgs in

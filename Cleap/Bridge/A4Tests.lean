@@ -131,10 +131,10 @@ theorem u3 :
   refine ⟨by decide +kernel, by decide +kernel⟩
 
 /-- **T4, generally**: the command's absence search never returns a certificate about one value: from
-the value library, only the clash of the guards (step M7.2), which excludes every value. -/
+the value library, only one whose own scope is *no result* (steps M7.2, M8.1), which excludes every value. -/
 example {Γ : Ctx} {a : Ty} {tbl : Table libXV.Root} {ρ : Env Γ} {e : Tm Γ a} {c : libXV.Cert}
     (h : libXVChecker.absent tbl ρ e = some c) :
-    (∃ c₁, c = .inl c₁) ∨ ∃ g us, c = .inr (.guardsClash g us) :=
+    (∃ c₁, c = .inl c₁) ∨ ∃ c₂ : Cleap.Bridge.ValRule.ValCert, c = .inr c₂ ∧ c₂.scope = .noResult :=
   Cleap.Bridge.ValRule.libXVChecker_absent_inl h
 
 /-- **U2, parity**: a public `x`, two private unknowns, `2 * y = 2 * z + 1`. No linear combination

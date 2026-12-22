@@ -1,0 +1,10 @@
+# Step I14 (doc/TASK-I14.md): the parts of the library of absence rules.
+Cleap/Bridge/AbsCert.lean
+Cleap/Bridge/AbsCheck.lean
+Cleap/Bridge/AbsCheckSound.lean
+Cleap/Bridge/AbsDirected.lean
+Cleap/Bridge/AbsEmbed.lean
+Cleap/Bridge/AbsExact.lean
+Cleap/Bridge/AbsLinear.lean
+Cleap/Bridge/AbsPairs.lean
+Cleap/Bridge/AbsPropose.lean

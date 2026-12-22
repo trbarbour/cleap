@@ -15,9 +15,19 @@ import Cleap.Bridge.A5Tests
 import Cleap.Bridge.A6Tests
 import Cleap.Bridge.A7Tests
 import Cleap.Bridge.A8Tests
+import Cleap.Bridge.A9Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
+import Cleap.Bridge.AbsCert
+import Cleap.Bridge.AbsCheck
+import Cleap.Bridge.AbsCheckSound
+import Cleap.Bridge.AbsDirected
+import Cleap.Bridge.AbsEmbed
+import Cleap.Bridge.AbsExact
 import Cleap.Bridge.AbsLibTests
+import Cleap.Bridge.AbsLinear
+import Cleap.Bridge.AbsPairs
+import Cleap.Bridge.AbsPropose
 import Cleap.Bridge.AbsTests
 import Cleap.Bridge.AllocRec
 import Cleap.Bridge.AtomPaired
@@ -93,6 +103,7 @@ import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
+import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5OwnerScan
@@ -117,6 +128,8 @@ import Cleap.Bridge.G12Undef
 import Cleap.Bridge.G13Graph
 import Cleap.Bridge.G13Points
 import Cleap.Bridge.G13Source
+import Cleap.Bridge.G14NoSupply
+import Cleap.Bridge.G14Pairs
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -167,6 +180,8 @@ import Cleap.Bridge.M7Max
 import Cleap.Bridge.M7MaxTests
 import Cleap.Bridge.M7Member
 import Cleap.Bridge.M7Tests
+import Cleap.Bridge.M8Client
+import Cleap.Bridge.M8Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants
 import Cleap.Bridge.NEG3Complement
@@ -287,6 +302,10 @@ import Cleap.Bridge.V23Rec
 import Cleap.Bridge.V23Source
 import Cleap.Bridge.V23Term
 import Cleap.Bridge.V23Tests
+import Cleap.Bridge.V24Decide
+import Cleap.Bridge.V24Evidence
+import Cleap.Bridge.V24List
+import Cleap.Bridge.V24Supply
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
