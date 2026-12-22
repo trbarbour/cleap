@@ -262,6 +262,11 @@ def ready_of(events: Iterable[Event], segment: Collection[str]) -> Ready | None:
     return next((e for e in reversed(list(events)) if isinstance(e, Ready) and e.head in segment), None)
 
 
+def last_ready(events: Iterable[Event]) -> Ready | None:
+    """The newest `Ready`, in force or not: it names the interval that a new event falls in."""
+    return next((e for e in reversed(list(events)) if isinstance(e, Ready)), None)
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # K3: the order.
 

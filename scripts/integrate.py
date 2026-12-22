@@ -855,6 +855,7 @@ class Queue:
         self.seen: dict[int, Seen] = {}
         self.shadowed: set[str] = set()        # the front heads a shadow run was considered for
         self.passes: record.Pick | None = None
+        self.passed: dict[int, record.Ready | None] = {}   # the readiness, at the selection, of each change passed over
         self.left: list[int] = []              # what this run has yet to land, the front change included
         self.by_age = False
 
@@ -966,16 +967,21 @@ class Queue:
         log(self.logpath, {"event": "order", "ready": [[w.pr, None if w.ready is None else record.stamp(w.ready),
                                                         w.blocked] for w in waiting], "choice": str(choice)})
         self.passes = choice if isinstance(choice, record.Pick) else None
+        self.passed = {} if self.passes is None else {n: record.last_ready(self.seen[n].events) for n in self.passes.passes}
         return choice
 
     def landed(self, number: int, merge: str) -> None:
-        """Notes the landing in the change's record, and the overtake in the record of each change it went before."""
+        """Notes the landing in the change's record, and the overtake in the record of each change it went before. One
+        that became ready anew since the selection wasn't passed over as it now stands: that is only logged."""
         at = datetime.now(timezone.utc)
         self.note(number, record.Landed(at, merge))
         if self.passes is not None and self.passes.pr == number:
             for n in self.passes.passes:
-                log(self.logpath, {"pr": n, "event": "overtaken", "by": number, "reason": self.passes.reason})
-                self.note(n, record.Overtaken(at, number, self.passes.reason))
+                same = record.last_ready(self.seen[n].events) == self.passed[n]
+                log(self.logpath, {"pr": n, "event": "overtaken", "by": number, "reason": self.passes.reason,
+                                   "counted": same})
+                if same:
+                    self.note(n, record.Overtaken(at, number, self.passes.reason))
 
     def after(self, front: int, waiting: list[record.Waiting]) -> int | None:
         """The change that this run would take next if the front one landed now: by its own order, and ready."""
@@ -1741,6 +1747,14 @@ def self_test_queue() -> None:
     assert land(Simulated({7: None, 8: at(10)}), [7, 8], True) == (1, [8])
     q = Simulated(dict(three), blocked={7: "PR 8"})
     assert land(q, [7, 8], False) == (1, [])   # by hand too
+    # A change that became ready anew after the selection starts a new count.
+    q = Simulated(dict(three))
+    q.left = [7, 8]
+    with contextlib.redirect_stdout(io.StringIO()):
+        assert q.choose() == record.Pick(7, (8, 9), None)
+        q.note(8, record.Ready(at(45), at(45), "h", "h", "", at(45), at(45), (), "same head"))
+        q.landed(7, "m")
+    assert len(q.seen[8].events) == 1 and [type(e) for e in q.seen[9].events] == [record.Overtaken]
     # K6: the shadow takes the change that this run would land next: by age, by hand, or the one ahead; never one that
     # wasn't asked for, isn't ready or is blocked.
     q = Simulated(dict(three))

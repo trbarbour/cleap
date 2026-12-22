@@ -475,13 +475,13 @@ def report(ls: list[Landing]) -> str:
     return "\n".join(lines)
 
 
-def shadow_saving(refresh_start: datetime, build_end: datetime, shadow_end: datetime | None, exact: bool) -> float:
+def shadow_saving(build_start: datetime, build_end: datetime, shadow_end: datetime | None, exact: bool) -> float:
     """K7: the minutes that the landing would have been earlier, had its refresh restored the shadow's store: from when
-    the store is there and fetched (a minute, as in the brief's replay) to when the build job ended. 0 when the tree
-    differs or the store came too late."""
+    the build job runs and the store is there and fetched (a minute, as in the brief's replay) to when that job ended.
+    The queue for a runner before it isn't saved. 0 when the tree differs or the store came too late."""
     if not exact or shadow_end is None:
         return 0.0
-    return max(0.0, minutes(build_end - max(refresh_start, shadow_end)) - 1.0)
+    return max(0.0, minutes(build_end - max(build_start, shadow_end)) - 1.0)
 
 
 def shadow_rows(repo: str, ls: list[Landing]) -> list[str]:
@@ -511,7 +511,7 @@ def shadow_rows(repo: str, ls: list[Landing]) -> list[str]:
                 for j in gh_pages(f"repos/{repo}/actions/runs/{r.run_id}/jobs", "jobs"):
                     if j["name"] == BUILD_CHECK and j["completed_at"]:
                         a, b = need(ts(j["started_at"]), "build"), need(ts(j["completed_at"]), "build")
-                        wall, saving = minutes(b - a), shadow_saving(after[0].at, b, ended, exact)
+                        wall, saving = minutes(b - a), shadow_saving(a, b, ended, exact)
                         out = subprocess.run(["gh", "api", f"repos/{repo}/actions/jobs/{j['id']}/logs"],
                                              capture_output=True, text=True, check=False)
                         built = str(out.stdout.count("] Built ")) if out.returncode == 0 else "?"
