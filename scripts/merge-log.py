@@ -418,7 +418,7 @@ def median(xs: list[float]) -> float:
 def report(ls: list[Landing]) -> str:
     # A recorded change: what the queue wrote, which knows of blocks. Else reckoned from the times.
     over = overtakes([Age(x.number, x.approved, x.selected, x.merged) for x in ls])
-    over.update({x.number: [e.by for e in x.events if isinstance(e, record.Overtaken)] for x in ls if x.recorded})
+    over.update({x.number: [e.by for e in record.overtakes_of(x.events)] for x in ls if x.recorded})
     head = ["PR", "opened", "ready", "selected", "refresh", "landed", "ready to landing", "overtaken by",
             "last gate", "last gate to landing", *CAUSES, "runner min", "superseded runs min", "of them unused", "landing run"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -441,8 +441,8 @@ def report(ls: list[Landing]) -> str:
         lines.append(f"- (r): readiness reconstructed from GitHub, with no recorded event: {', '.join(guessed)}; for these "
                      "a wait for main's run is not known and counts as idle")
     for x in ls:
-        lines.extend(f"- PR {x.number}: overtaken by {e.by}: {e.reason or 'no reason given'}" for e in x.events
-                     if isinstance(e, record.Overtaken))
+        lines.extend(f"- PR {x.number}: overtaken by {e.by}: {e.reason or 'no reason given'}"
+                     for e in record.overtakes_of(x.events))
         lines.extend(f"- PR {x.number}: blocked {hm(e.at)} by {e.by}" for e in x.events if isinstance(e, record.Blocked))
         lines.extend(f"- PR {x.number}: unblocked {hm(e.at)}" for e in x.events if isinstance(e, record.Unblocked))
     names = [x.last_gate[0] for x in ls if x.last_gate is not None]

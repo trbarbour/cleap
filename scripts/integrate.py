@@ -855,6 +855,8 @@ class Queue:
         self.seen: dict[int, Seen] = {}
         self.shadowed: set[str] = set()        # the front heads a shadow run was considered for
         self.passes: record.Pick | None = None
+        self.left: list[int] = []              # what this run has yet to land, the front change included
+        self.by_age = False
 
     def write(self, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int | None:
         return comment if self.dry else save_record(self.repo, number, comment, events)
@@ -892,12 +894,15 @@ class Queue:
     def look_at(self, number: int, head: str) -> Seen:
         """The change's record, with its `Ready` written when the change has just become ready (K1: once)."""
         s = self.seen.get(number)
-        if s is None or s.head != head:
+        new_head = s is None or s.head != head
+        if s is None or new_head:
             s = self.load(number, head)
             if s.events:   # a refresh keeps the readiness recorded before it, whatever its own checks do
                 s.segment = tuple(frozen_and_after(self.repo, number))
                 s.ready = record.ready_of(s.events, s.segment)
-        if s.ready is None and required_passed(checks_on(self.repo, head), frozenset({MEMO_CHECK})) is not None:
+        # At the first sight of a head the whole segment is read: an earlier commit of it may have made the change
+        # ready before a refresh whose checks still run. Later only once the head itself is green, to spare the API.
+        if s.ready is None and (new_head or required_passed(checks_on(self.repo, head), frozenset({MEMO_CHECK})) is not None):
             s.segment = tuple(frozen_and_after(self.repo, number))
             s.ready = readiness(self.repo, number, list(s.segment), trusted=True)   # `look` skips forks
             if s.ready is not None:
@@ -925,8 +930,9 @@ class Queue:
     def look(self, verify: bool = False) -> list[record.Waiting]:
         """Every open change of this repository into `main` that is not a draft, with its age and what blocks it.
         `verify`: ask again that a change recorded as ready still is (at a selection)."""
-        prs = [p for p in gh_pages(f"repos/{self.repo}/pulls?state=open&base=main")
-               if not p.get("draft") and in_this_repository(self.repo, p)]
+        every = gh_pages(f"repos/{self.repo}/pulls?state=open")
+        open_prs = {int(p["number"]) for p in every}   # a draft or a fork's can still be what another waits for
+        prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)]
         if prs:
             git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main",
                 *(f"refs/pull/{p['number']}/head" for p in prs))
@@ -939,21 +945,24 @@ class Queue:
                 if s.ready is None or (verify and not self.still_ready(n, head)):
                     out.append(record.Waiting(n, None))
                     continue
-                by = self.blocker(n, head, main, {int(x["number"]) for x in prs})
+                by = self.blocker(n, head, main, open_prs)
                 noted = record.note_block(s.events, by, datetime.now(timezone.utc))
                 if noted != s.events:
                     log(self.logpath, {"pr": n, "event": "blocked" if by else "unblocked", "by": by})
                     self.save(n, noted)
-                out.append(record.Waiting(n, s.ready.at, record.overtakes_of(s.events), by))
+                out.append(record.Waiting(n, s.ready.at, len(record.overtakes_of(s.events)), by))
             except OBSERVATION_ERRORS as e:
                 log(self.logpath, {"pr": n, "event": "record", "error": str(e)[:300]})
                 out.append(record.Waiting(n, None))
         return out
 
-    def choose(self, left: list[int], by_age: bool) -> record.Pick | record.Halt | None:
+    def pick(self, waiting: list[record.Waiting], left: list[int]) -> record.Pick | record.Halt | None:
+        return record.pick(waiting, left, None if self.by_age or not left else left[0], self.ahead)
+
+    def choose(self) -> record.Pick | record.Halt | None:
         """The next change to land (K3)."""
         waiting = self.look(verify=True)
-        choice = record.pick(waiting, left, None if by_age else left[0], self.ahead)
+        choice = self.pick(waiting, self.left)
         log(self.logpath, {"event": "order", "ready": [[w.pr, None if w.ready is None else record.stamp(w.ready),
                                                         w.blocked] for w in waiting], "choice": str(choice)})
         self.passes = choice if isinstance(choice, record.Pick) else None
@@ -968,6 +977,13 @@ class Queue:
                 log(self.logpath, {"pr": n, "event": "overtaken", "by": number, "reason": self.passes.reason})
                 self.note(n, record.Overtaken(at, number, self.passes.reason))
 
+    def after(self, front: int, waiting: list[record.Waiting]) -> int | None:
+        """The change that this run would take next if the front one landed now: by its own order, and ready."""
+        rest = [w for w in waiting if w.pr != front]
+        choice = self.pick(rest, [n for n in self.left if n != front])
+        ready = {w.pr for w in rest if w.ready is not None}
+        return choice.pr if isinstance(choice, record.Pick) and choice.pr in ready else None
+
     def meanwhile(self, front: int, o: Obs) -> None:
         """While the front change's checks run: record who else becomes ready and, with `--shadow`, start one trial
         build of the next change on top of the front one (K6). Nothing here can hold or change the landing."""
@@ -977,13 +993,12 @@ class Queue:
             waiting = self.look()
             if self.shadow and not o.behind and not o.docs_only and o.head_sha not in self.shadowed and \
                     any(c.name == "build" and c.conclusion == "success" for c in o.checks):
-                ready = sorted((w for w in waiting if w.ready is not None and w.blocked is None and w.pr != front
-                                and not docs_only(self.repo, w.pr)), key=lambda w: (w.ready, w.pr))
-                if ready:
+                n = self.after(front, waiting)
+                if n is not None and not docs_only(self.repo, n):
                     self.shadowed.add(o.head_sha)
-                    e = start_shadow(self.repo, front, o.head_sha, ready[0].pr, self.seen[ready[0].pr].head, o.main_sha)
-                    log(self.logpath, {"pr": ready[0].pr, "event": "shadow", "started": str(e)})
-                    self.note(ready[0].pr, e)
+                    e = start_shadow(self.repo, front, o.head_sha, n, self.seen[n].head, o.main_sha)
+                    log(self.logpath, {"pr": n, "event": "shadow", "started": str(e)})
+                    self.note(n, e)
         except OBSERVATION_ERRORS as e:
             log(self.logpath, {"pr": front, "event": "meanwhile", "error": str(e)[:300]})
 
@@ -994,15 +1009,15 @@ def ancestor_local(older: str, newer: str) -> bool:
 
 def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
     """Land the listed changes: in the order given, or the oldest ready first (`--ready`)."""
-    left = list(prs)
+    q.left, q.by_age = list(prs), by_age
     try:
-        while left:
+        while q.left:
             try:
-                choice = q.choose(left, by_age)
+                choice = q.choose()
             except (ApiError, KeyError, TypeError) as e:
                 choice = record.Halt(f"error: {str(e)[:300]}")
             if choice is None:
-                print(f"integrate: none of {left} is ready and free of a block", file=sys.stderr)
+                print(f"integrate: none of {q.left} is ready and free of a block", file=sys.stderr)
                 return 1
             if isinstance(choice, record.Halt):
                 log(q.logpath, {"event": "stop", "why": choice.why})
@@ -1015,7 +1030,7 @@ def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
             if outcome == "would-act":
                 print(f"integrate: dry run, PR {choice.pr}: {detail}")
                 return 3
-            left.remove(choice.pr)
+            q.left.remove(choice.pr)
         return 0
     finally:
         if q.shadow and not q.dry:
@@ -1691,7 +1706,7 @@ def self_test_queue() -> None:
             return comment
 
         def look(self, verify: bool = False) -> list[record.Waiting]:
-            return [record.Waiting(n, t, record.overtakes_of(self.seen[n].events),
+            return [record.Waiting(n, t, len(record.overtakes_of(self.seen[n].events)),
                                    self.blocked.get(n)) for n, t in self.open.items()]
 
     def land(q: Simulated, prs: list[int], by_age: bool) -> tuple[int, list[int]]:
@@ -1714,7 +1729,7 @@ def self_test_queue() -> None:
     # By hand: 7 overtakes 8 and 9 once, without a reason; 9 would overtake 8 a second time.
     q = Simulated(dict(three))
     assert land(q, [7, 9, 8], False) == (1, [7])
-    assert [type(e) for e in q.seen[8].events] == [record.Overtaken] and record.overtakes_of(q.seen[9].events) == 1
+    assert [type(e) for e in q.seen[8].events] == [record.Overtaken] and len(record.overtakes_of(q.seen[9].events)) == 1
     # One change ahead, with its reason in the record of the one it passed; the rest by age.
     q = Simulated(dict(three), ahead={9: "7 builds on it"})
     assert land(q, [7, 8, 9], True) == (0, [9, 8, 7])
@@ -1726,6 +1741,21 @@ def self_test_queue() -> None:
     assert land(Simulated({7: None, 8: at(10)}), [7, 8], True) == (1, [8])
     q = Simulated(dict(three), blocked={7: "PR 8"})
     assert land(q, [7, 8], False) == (1, [])   # by hand too
+    # K6: the shadow takes the change that this run would land next: by age, by hand, or the one ahead; never one that
+    # wasn't asked for, isn't ready or is blocked.
+    q = Simulated(dict(three))
+    q.left, q.by_age = [8, 7], True
+    assert q.after(8, q.look()) == 7   # 9 is older and not of this run
+    q.left = [8, 7, 9]
+    assert q.after(8, q.look()) == 9
+    q.by_age = False
+    assert q.after(8, q.look()) == 7
+    q.by_age, q.ahead = True, {7: "9 builds on it"}
+    assert q.after(8, q.look()) == 7
+    q.ahead, q.blocked = {}, {9: "PR 5"}
+    assert q.after(8, q.look()) == 7
+    q.left, q.by_age = [8], False
+    assert q.after(8, q.look()) is None
     # An event whose write failed is written with the next one, or by the next look at the change.
     q = Simulated(dict(three))
     with contextlib.redirect_stdout(io.StringIO()):

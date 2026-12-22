@@ -52,7 +52,7 @@ Per-file times of six runs: the two after the last rebalancing of the halves (30
 | Three, the review's | 133 | 227 | 244 | 177 | 177 | 246 | 64 |
 | Three, as landed | 132 | 227 | 190 | 171 | 153 | 184 | 94 |
 
-The review's division was made from 303 alone, where `060` and `070` were short beside `050`; in most runs those two together are the longest. The one that landed is the best of all divisions over the six runs, so its figure flatters it a little; the runs after it are in the merge log. A file's own time varies by a factor of two between machines (`070`: 64 to 129 seconds), more than any division can even out.
+The review's division was made from 303 alone, where `060` and `070` were short beside `050`; in most runs those two together are the longest. The one that landed is the best of all divisions over the six runs, so its figure flatters it a little. The first run made with it (51022293447) gives 160 seconds against 244, a fall of 84; its three jobs took 210, 205 and 196 seconds in all. A file's own time varies by a factor of two between machines (`070`: 64 to 129 seconds), more than any division can even out.
 
 What it costs: one more machine for each run, about half a minute of start and restore; the runner minutes of the tests themselves are the same.
 

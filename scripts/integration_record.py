@@ -265,10 +265,10 @@ def ready_of(events: Iterable[Event], segment: Collection[str]) -> Ready | None:
 # ---------------------------------------------------------------------------------------------------------------
 # K3: the order.
 
-def overtakes_of(events: Sequence[Event]) -> int:
-    """How often the change was passed over since it last became ready."""
+def overtakes_of(events: Sequence[Event]) -> tuple[Overtaken, ...]:
+    """The times that the change was passed over since it last became ready."""
     last = max((i for i, e in enumerate(events) if isinstance(e, Ready)), default=-1)
-    return sum(1 for e in events[last + 1:] if isinstance(e, Overtaken))
+    return tuple(e for e in events[last + 1:] if isinstance(e, Overtaken))
 
 
 def block_of(events: Iterable[Event]) -> str | None:
@@ -428,8 +428,8 @@ def self_test() -> int:
     assert noted == (r, Blocked(T("10:02"), "PR 9")) and note_block(noted, "PR 9", T("10:03")) == noted
     ended = note_block(noted, None, T("10:04"))
     assert ended[-1] == Unblocked(T("10:04")) and ready_of(ended, ["a" * 40]) == r and block_of(ended) is None
-    assert overtakes_of((r, Overtaken(T("10:07"), 8, None))) == 1
-    assert overtakes_of((Overtaken(T("09:07"), 8, None), r)) == 0
+    passed = Overtaken(T("10:07"), 8, None)
+    assert overtakes_of((r, passed)) == (passed,) and overtakes_of((r, passed, r)) == ()   # ready anew: a new count
 
     # K9: which replaced heads something still refers to.
     assert head_was_used("a" * 40, [], [ok], []) and head_was_used("e" * 40, ["e" * 40], [], [])
