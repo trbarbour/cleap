@@ -46,7 +46,7 @@ A matcher of three needs fuel 2 where a case needs 1: one level for the number's
 
 ## 6. Not done
 
-- A readable graph for a case on a number: the reason printed is as before.
+- A readable graph for a case on a public or free number: the reason printed is as before. Step G12 reads a case on a shared choice, and with this step's rows that covers both new shapes (`G12Undef.matched`, which G12 had pinned as refused; `A7Tests` `choice3`).
 - An unknown that no part of the program uses is refused by an unproved side condition (`q.ctx ?m = …`), which does not name the shape. It is not a matter of matchers, and is unchanged here.
 
 ## 7. The rebuild set

@@ -152,6 +152,24 @@ theorem h3_covers (n : Nat) (v : Val .nat)
       LateRep threeSkip.ctx defaultSchedule threeSkip.L scalarView σ v :=
   threeSkip.coversAt n v ((threeSkip_graph n v).mpr hv)
 
+/-- Three alternatives on a shared choice: step G12's reader gives a readable graph. -/
+@[logic] def choice3 : N := let x : N := free; let c : N := N.zero <|> N.succ N.zero <|> N.succ (N.succ N.zero);
+  match c with | .zero => N.zero | .succ .zero => x | .succ (.succ _) => N.succ x
+/--
+info: #logic_graph Cleap.Bridge.A7Tests.choice3: public input x : N; private bindings: choice c (2 roots)
+observation: the result, of type N
+choice3.graph: the graph, relating each public input to the results it admits
+choice3.graph_iff: at the input x, the result v is in the graph exactly when ∃ c,
+  (c = 0 ∨ c = 1 ∨ c = 2) ∧
+    (c = 0 ∧ v = Val.ofNat 0 ∨ 1 ≤ c ∧ (c - 1 = 0 ∧ v = Val.ofNat x ∨ 1 ≤ c - 1 ∧ v = Val.ofNat (x + 1))) (nested existentials in binding order, one per private binder: c; step G9.1)
+-/
+#guard_msgs in
+#logic_graph choice3 public x
+#guard_msgs (drop info) in
+#logic_graph_sound choice3
+#guard_msgs (drop info) in
+#logic_graph_covers choice3
+
 /-! The closed route (`#logic_pairing`, both halves at once, then the claims), with the rules each
 row uses and the matcher's reference form. -/
 

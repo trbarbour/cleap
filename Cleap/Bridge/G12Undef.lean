@@ -98,8 +98,7 @@ info: #logic_graph_decide Cleap.Bridge.G12Undef.readsIt: Cleap.Bridge.G12Undef.r
 /-! ## T2: a demand in one branch only
 
 `if c is 0 then 7 else z` is written with a guard on each alternative. The same program as a `match` is
-refused before its graph, by the pairing: a successor branch that ignores its predecessor is outside
-the case table (step V4). `cased` is a `match` whose successor branch reads its predecessor. -/
+paired since step A7 (`matched`, exactly 7). `cased` is a `match` whose successor branch reads its predecessor. -/
 
 @[logic] def branch : N :=
   let c : N := N.zero <|> N.succ N.zero; let z : N := failed
@@ -177,15 +176,32 @@ info: #logic_derive_claims Cleap.Bridge.G12Undef.branch:
 #guard_msgs in
 #logic_derive_claims branch
 
+/-- **T2** as a `match` whose successor branch ignores the predecessor. Refused by the pairing when step
+G12 was written; paired since step A7. -/
 @[logic] def matched : N :=
   let c : N := N.zero <|> N.succ N.zero; let z : N := failed
   match c with | .zero => N.succ (N.succ (N.succ (N.succ (N.succ (N.succ (N.succ N.zero)))))) | .succ _ => z
 
 /--
-error: #logic_pairing: `Cleap.Bridge.G12Undef.matched.M1.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+info: #logic_graph Cleap.Bridge.G12Undef.matched: no public input; private bindings: choice c (1 root); always failing z
+observation: the result, of type N
+matched.graph: the graph, the results the query admits
+matched.graph_iff: the result v is in the graph exactly when ∃ c, (c = 0 ∨ c = 1) ∧ c = 0 ∧ v = Val.ofNat 7 (nested existentials in binding order, one per private binder: c; step G9.1)
 -/
 #guard_msgs in
 #logic_graph matched
+
+/-- Exactly 7: at `c = 1` the selected branch has no result. -/
+theorem matched_seven (v : Val .nat) : selGraph matched.sel matched.body () v ↔ v = .ofNat 7 := by
+  rw [matched.graph_iff]
+  constructor
+  · rintro ⟨_, _, _, h⟩
+    exact h
+  · exact fun h => ⟨0, .inl rfl, rfl, h⟩
+#guard_msgs (drop info) in
+#logic_graph_sound matched
+#guard_msgs (drop info) in
+#logic_graph_covers matched
 
 @[logic] def cased : N :=
   let c : N := N.zero <|> N.succ N.zero; let z : N := (failed : N) <|> failed
