@@ -188,7 +188,7 @@ but the program has
   (KicsLean.NonDet.hole (Supply.idAt 1 KicsLean.Supply.root)).toRef
 the prediction of the source subterm at [1, 1] (a binding introduced by refining the case there)
 read through the variable at [1, 1, 1]
-in the branch `zero` of the match in `Cleap.Bridge.A5Tests.privR` (number 1 of 2 of the match at [1, 1])
+in the branch `zero` of the match on `y` in `Cleap.Bridge.A5Tests.privR` (number 1 of 2 of the match at [1, 1])
 -/
 #guard_msgs in
 #logic_pairing MutR from privR
@@ -209,7 +209,7 @@ but the program has
   (KicsLean.NonDet.hole (Supply.idAt 1 KicsLean.Supply.root)).toRef
 the prediction of the source subterm at [1, 1] (a binding introduced by refining the case there)
 read through the variable at [1, 2, 1, 1]
-in the branch `succ w` of the match in `Cleap.Bridge.A5Tests.privS` (number 2 of 2 of the match at [1, 1])
+in the branch `succ w` of the match on `y` in `Cleap.Bridge.A5Tests.privS` (number 2 of 2 of the match at [1, 1])
 -/
 #guard_msgs in
 #logic_pairing MutS from privS

@@ -180,6 +180,7 @@ import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P19Tests
 import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P21Tests
+import Cleap.Bridge.P22Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
