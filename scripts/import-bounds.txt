@@ -1,0 +1,12 @@
+# Which module may not import which other, directly or not (step I14, doc/TASK-I14.md E3; L26 of doc/DESIGN.md).
+# One prohibition for each line: MODULE | FORBIDDEN | why. Read by scripts/import-bounds.py.
+#
+# The theory of absence and of graphs uses nothing of the lifter. Until step I14 all of it was rebuilt with every
+# change to the lifter, by way of four files that imported more than they used.
+Cleap.Bridge.AbsCases | Cleap.Meta.Lift | the absence theory uses nothing of the lifter
+Cleap.Bridge.AbsRules | Cleap.Meta.Lift | the absence theory uses nothing of the lifter
+Cleap.Bridge.Graph | Cleap.Meta.Lift | the theory of graphs uses nothing of the lifter
+Cleap.Bridge.M5Fibre | Cleap.Meta.Lift | the theory of fibres uses nothing of the lifter
+Cleap.Bridge.NegTable | Cleap.Meta.Lift | the absence theory uses nothing of the lifter
+Cleap.Bridge.ValRule | Cleap.Meta.Lift | the rules for a value use nothing of the lifter
+Cleap.Bridge.WitnessLaw | Cleap.Meta.Lift | the law of witnesses uses nothing of the lifter

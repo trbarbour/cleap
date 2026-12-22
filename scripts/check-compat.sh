@@ -8,9 +8,11 @@ cd "$(dirname "$0")/.."
 with=CleapCompat/With.lean
 without=CleapCompat/Without.lean
 [ "$(head -n 1 "$with")" = "import Cleap" ] || { echo "check-compat: $with must start with 'import Cleap'" >&2; exit 1; }
-if grep -q '^import' "$without"; then
-  echo "check-compat: $without must import nothing" >&2; exit 1
-fi
+# The headers as Lean reads them (step I15, N3): a `module` header or an import of any form is seen.
+for want in "$with|import Cleap" "$without|"; do
+  header=$(python3 scripts/lean_header.py "${want%%|*}") || exit 1
+  [ "$header" = "${want#*|}" ] || { echo "check-compat: ${want%%|*} must import '${want#*|}' alone, and has: $header" >&2; exit 1; }
+done
 if ! diff <(tail -n +2 "$with") <(tail -n +2 "$without") >/dev/null; then
   echo "check-compat: $with and $without differ below their first line" >&2
   diff <(tail -n +2 "$with") <(tail -n +2 "$without") >&2 || true
