@@ -1,7 +1,8 @@
 import Cleap.Bridge.V20Fixtures
 import Cleap.Bridge.V20Adequacy
 import Cleap.Bridge.V20Arrows
-import Cleap.Bridge.V19Tests
+import Cleap.Bridge.V18Fixtures
+import Cleap.Bridge.V18Lams
 
 /-!
 # Cleap.Bridge.V20Tests: the tests of step V20 (T1–T7)

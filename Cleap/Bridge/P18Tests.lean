@@ -1,9 +1,9 @@
+import Cleap.Bridge.P15Tests
 import Cleap.Bridge.P17Tests
 import Cleap.Tests.AtomSurface
 import Cleap.Tests.Shapes
 import Cleap.Tests.Review
 import Cleap.Tests.Evidence
-import Audit.Inventory
 
 /-!
 # Cleap.Bridge.P18Tests: typed reasons for missing keys, every attempt kept (step P18)
@@ -25,7 +25,7 @@ Test module.
   a free region (`bad_fails_free`), at a frame occupying the region (`KeyS.of_occupied_ext`).
 * **G4.** The public obligation of a future-form group is at the fixed frame; only the captured form
   asks a public caller for a hypothesis over future frames.
-* **G5.** The step-test modules (`Audit.Inventory.stepTestModules`) mark their entries as fixtures;
+* **G5.** The step-test modules (`Audit.Inventory.stepTestModules`; here a list of one) mark their entries as fixtures;
   the older corpus's walk failures are not marked.
 * **T5.** `twinOne`, `twinTwo` and the raw term: unchanged (`Cleap.Bridge.P15Tests`, built
   unchanged, and their keys present).
@@ -196,7 +196,8 @@ theorem vacuous_call (σ : Valuation) (lvl : Nat) (x : Cleap.Std.N.L)
 run_cmd do
   let env ← getEnv
   let es := keysInventory env
-  let fixture (m : Name) := Audit.Inventory.stepTestModules.contains m
+  -- This test's own policy: the project's list is checked in `Audit/InventoryTests.lean` (step I14.4).
+  let fixture (m : Name) := m == `Cleap.Bridge.P17Tests
   let modOf (n : Name) := (es.find? (·.name == n)).map (·.module)
   -- P17's three gaps are in a step-test module; the older corpus's walk failures are not.
   for n in [``Cleap.Bridge.P17Tests.lim.L, ``Cleap.Bridge.P17Tests.wrap.L,

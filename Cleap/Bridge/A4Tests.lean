@@ -1,5 +1,8 @@
 import Cleap.Bridge.M2Client
-import Cleap.Bridge.E9Tests
+import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.A4Tests: the tests of step A4 (U1–U6, B1–B3)
