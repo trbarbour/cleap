@@ -1,6 +1,10 @@
-import Cleap.Bridge.V18Tests
+import Cleap.Bridge.V18Fixtures
 import Cleap.Bridge.V18Lams
 import Cleap.Bridge.PairGenTests
+import Cleap.Tests.Admissible
+import Cleap.Tests.Boundaries
+import Cleap.Tests.RegressCore
+import Cleap.Tests.RegressFuns
 
 /-!
 # Cleap.Bridge.V19Tests: records for function values with no name of their own (step V19)
