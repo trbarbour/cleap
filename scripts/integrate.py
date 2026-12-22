@@ -819,6 +819,7 @@ def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
             q.note(number, record.Refreshed(datetime.now(timezone.utc), o.main_sha, new, "regenerated"))
             continue
         assert isinstance(a, Merge)
+        q.settle(number, a.head)
         # Recheck both commits just before merging (CLAUDE.md: recheck before merge).
         o2 = observe(repo, number, recorded_main, recorded_head, moves)
         if decide(o2) != a:
@@ -916,6 +917,14 @@ class Queue:
                 self.save(number, (*s.events, s.ready))
         self.save(number, s.events)   # again, if an earlier write failed
         return s
+
+    def settle(self, number: int, head: str) -> None:
+        """Just before the merge: writes the `Ready` of a change that became ready since the last look at it. After the
+        merge its history can't be read the same way (every commit of it is then on `main`)."""
+        try:
+            self.look_at(number, head)
+        except OBSERVATION_ERRORS as e:
+            log(self.logpath, {"pr": number, "event": "record", "error": str(e)[:300]})
 
     def blocker(self, number: int, head: str, main: str, open_prs: set[int]) -> str | None:
         """What blocks a ready change: what the integrator said (`--blocked`; another change, until it is closed), or a
@@ -1752,6 +1761,21 @@ def self_test_queue() -> None:
     assert land(Simulated({7: None, 8: at(10)}), [7, 8], True) == (1, [8])
     q = Simulated(dict(three), blocked={7: "PR 8"})
     assert land(q, [7, 8], False) == (1, [])   # by hand too
+    # A change that becomes ready between two looks has its `Ready` written before it is merged, and once.
+    q = Simulated({7: None})
+    when = record.Ready(at(45), at(45), "h7", "h7", "", at(45), at(45), (), "same head")
+    names = ("required_passed", "checks_on", "frozen_and_after", "readiness")
+    real = {n: globals()[n] for n in names}
+    globals().update(required_passed=lambda *_: at(45), checks_on=lambda *_: (), frozen_and_after=lambda *_: ["h7"],
+                     readiness=lambda *_, **__: when)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            q.settle(7, "h7")
+            q.settle(7, "h7")
+            q.landed(7, "m")
+    finally:
+        globals().update(real)
+    assert [type(e) for e in q.written[7]] == [record.Ready, record.Landed]
     # A change that became ready anew after the selection starts a new count.
     q = Simulated(dict(three))
     q.left = [7, 8]
