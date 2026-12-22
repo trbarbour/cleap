@@ -306,7 +306,7 @@ theorem x4_replies :
   let h : N := free; let y : N := free; atom!(y ≤ h) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.M5Tests.two2: public inputs k : N, l : N, h : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M5Tests.two2: public inputs k : N, l : N, h : N (in this order); private bindings: free y
 observation: the result, of type N
 two2.graph: the graph, relating each public input to the results it admits
 two2.graph_iff: at the input k, l, h, the number v is in the graph exactly when k ≤ v ∧ l ≤ v ∧ v ≤ h (on numbers: the private unknown is the result, removed by the one-point rule)
@@ -317,7 +317,7 @@ two2.exists_iff: at the input k, l, h, a result exists exactly when k ≤ h ∧ 
 #guard_msgs (drop info) in
 #logic_neg_table two2 rules [guardAtom, letFree, guardJoint, valueGuard, outsideImage]
 /--
-info: #logic_graph Cleap.Bridge.M5Tests.noLow: public input h : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.M5Tests.noLow: public input h : N; private bindings: free y
 observation: the result, of type N
 noLow.graph: the graph, relating each public input to the results it admits
 noLow.graph_iff: at the input h, the number v is in the graph exactly when v ≤ h (on numbers: the private unknown is the result, removed by the one-point rule)
