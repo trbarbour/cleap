@@ -73,8 +73,8 @@ jobs:
           overwrite: true
           if-no-files-found: error
 
-  # Twelve parts: six machines, two processes on each. The reference walks are bound by memory: four processes on one
-  # machine each took three times as long as one alone (REPORT-I10 section 5).
+  # Twelve parts: six machines, two processes on each. The slowest machine decides the time, and one machine can take twice
+  # as long as another for equal parts (REPORT-I10 section 5).
   memo-part:
     needs: memo-build
     runs-on: ubuntu-latest

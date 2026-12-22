@@ -779,7 +779,7 @@ def print_audit_classes() -> None:
     for f in out.stdout.splitlines():
         name = f.rsplit("/", 1)[-1]
         if f.startswith("Audit/") or name.startswith("Audit"):
-            if not f.startswith("Audit/pins/"):
+            if not f.startswith(("Audit/pins/", "Audit/examples/")):   # one data file for each module
                 print(f"integrate: class {excluded_kind(f) or 'data'}: {f}")
 
 
