@@ -2,6 +2,7 @@ import Lean
 import Cleap.Bridge.PairGenRules
 import Cleap.Bridge.A7Case
 import Cleap.Bridge.A7Rules
+import Cleap.Bridge.A8RecTwo
 import Cleap.Bridge.Extract
 import Cleap.Bridge.RecLSLift
 import Cleap.Bridge.Regions
@@ -54,10 +55,15 @@ def refuse {α : Type} (msg : MessageData) : MetaM α :=
 
 /-! ## Source terms -/
 
+/-- A source term in weak head normal form, a recursion that steps by two (`Tm.rec2`, step A8) kept
+whole: it is the one defined term with a rule of its own, which speaks of the direct recursion. -/
+def whnfTm (e : Expr) : MetaM Expr :=
+  whnfHeadPred e fun t => return !t.isAppOf ``Cleap.Source.Tm.rec2
+
 /-- The head constructor of a source term and its arguments (implicits included). The term is
-put in weak head normal form first, so an abbreviation such as `Tm.add` is read through. -/
+put in weak head normal form first, so an abbreviation such as `Tm.add` is read through (`whnfTm`). -/
 def viewTm (e : Expr) : MetaM (Name × Array Expr) := do
-  let e ← whnf e
+  let e ← whnfTm e
   match e.getAppFn.constName? with
   | some c =>
     if c.getPrefix == ``Cleap.Source.Tm then return (c, e.getAppArgs)
@@ -135,7 +141,42 @@ partial def normTm (e : Expr) : MetaM Expr := do
       return mkApp (mkApp p.appFn!.appFn! (← normFst p.appFn!.appArg!)) (← normVar p.appArg!)
     let ty ← whnf (← inferType args[2]!)
     out := out.set! 2 (← mkListLit ty.appArg! ops)
-  return mkAppN (← whnf e).getAppFn out
+  return mkAppN (← whnfTm e).getAppFn out
+
+/-- **The recursion that steps by two, recognised in constructors** (step A8). A term written in
+constructors throughout (a refined one, or a graph's open term) has `Tm.rec2` unfolded; here it is
+folded back, wherever its iteration on pairs is `pStep f` for a step `f`. The result is the same term
+by definition, which the kernel checks where the two are used. -/
+partial def foldRecTwo (e : Expr) : MetaM Expr := do
+  let (c, args) ← viewTm e
+  if c == ``Cleap.Source.Tm.fst then
+    if let some (s, z, o, f) ← recTwo? args.back! then
+      return ← mkAppM ``Cleap.Source.Tm.rec2
+        #[← foldRecTwo s, ← foldRecTwo z, ← foldRecTwo o, ← foldRecTwo f]
+  let mut out := args
+  for i in [0:args.size] do
+    if (← whnfR (← inferType args[i]!)).isAppOf ``Cleap.Source.Tm then
+      out := out.set! i (← foldRecTwo args[i]!)
+  return mkAppN (← whnfTm e).getAppFn out
+where
+  /-- The number, the alternatives at zero and one, and the step, of `recNat s (pair z o) (pStep f)`. -/
+  recTwo? (e : Expr) : MetaM (Option (Expr × Expr × Expr × Expr)) := do
+    let (c, r) ← viewTm e
+    unless c == ``Cleap.Source.Tm.recNat do return none
+    let (cb, b) ← viewTm r[3]!
+    let (cg, g) ← viewTm r[4]!
+    unless cb == ``Cleap.Source.Tm.pair && cg == ``Cleap.Source.Tm.pair do return none
+    let (cl, l) ← viewTm g.back!
+    unless cl == ``Cleap.Source.Tm.let_ do return none
+    let n := b.size
+    let ty ← whnfR (← inferType b[n - 1]!)
+    let back := mkAppN (mkConst ``Cleap.Source.unTwo) ty.getAppArgs
+    let f ← normTm (← mkAppM ``Cleap.Source.Tm.subst #[back, l.back!])
+    unless ← withTransparency .all (isDefEq (← mkAppM ``Cleap.Source.pStep #[f]) r[4]!) do return none
+    return some (r[2]!, b[n - 2]!, b[n - 1]!, f)
+
+/-- The place of each part of a `Tm.rec2` in its definition by constructors, outermost first. -/
+def recTwoParts : List (List Nat) := [[0, 0], [0, 1, 0], [0, 1, 1], [0, 2, 1, 1]]
 
 /-- A list of numerals read off a term, by reduction. -/
 partial def readNatList (e : Expr) : MetaM (Option (List Nat)) := do
@@ -167,17 +208,50 @@ structure Predicted where
 /-- **The term a prediction is made from** (Z1, Z3). -/
 def predictedOf (src : Expr) : MetaM Predicted := do
   unless ← needsRefining src do return { orig := src, term := src, refined := false }
-  return { orig := src, term := ← normTm (← mkAppM ``Cleap.Source.refineAll #[src]), refined := true }
+  return { orig := src, term := ← foldRecTwo (← normTm (← mkAppM ``Cleap.Source.refineAll #[src])), refined := true }
+
+/-- The subterms of a source construct that positions number, from its head and arguments. -/
+def tmKids (c : Name) (args : Array Expr) : Array Expr :=
+  match c with
+  | ``Cleap.Source.Tm.let_ => #[args[3]!, args[4]!]
+  | ``Cleap.Source.Tm.choice | ``Cleap.Source.Tm.guard => #[args[2]!, args[3]!]
+  | ``Cleap.Source.Tm.succ => #[args[1]!]
+  | ``Cleap.Source.Tm.recNat | ``Cleap.Source.Tm.caseNat => #[args[2]!, args[3]!, args[4]!]
+  | ``Cleap.Source.Tm.rec2 => #[args[2]!, args[3]!, args[4]!, args[5]!]
+  | _ => #[]
+
+/-- A position of a term, as the position in its constructors: each part of a `Tm.rec2` is where its
+definition puts it (`recTwoParts`). Outermost first in, innermost first out. -/
+partial def unfoldPath (e : Expr) : List Nat → MetaM Path
+  | [] => return []
+  | i :: p => do
+    let (c, args) ← viewTm e
+    let some k := (tmKids c args)[i]? | return (i :: p).reverse
+    let here := if c == ``Cleap.Source.Tm.rec2 then (recTwoParts[i]?).getD [i] else [i]
+    return (← unfoldPath k p) ++ here.reverse
+
+/-- The converse of `unfoldPath`. A position inside a `Tm.rec2` that is none of its parts is the
+recursion's own. -/
+partial def foldPath (e : Expr) (p : List Nat) : MetaM Path := do
+  let i :: rest := p | return []
+  let (c, args) ← viewTm e
+  if c == ``Cleap.Source.Tm.rec2 then
+    let some i := recTwoParts.findIdx? (·.isPrefixOf p) | return []
+    return (← foldPath (tmKids c args)[i]! (p.drop recTwoParts[i]!.length)) ++ [i]
+  let some k := (tmKids c args)[i]? | return p.reverse
+  return (← foldPath k rest) ++ [i]
 
 /-- **A position of the predicted term, as a position of the source term** (Z5), by
 `Cleap.Source.originOf` (law: `originOf_head`). -/
 def Predicted.originOf (pr : Predicted) (path : Path) : MetaM Cleap.Source.Origin := do
   unless pr.refined do return .at path
+  let path ← unfoldPath pr.term path.reverse
   let r ← withTransparency .all (whnf (← mkAppM ``Cleap.Source.originOf #[pr.orig, toExpr path]))
   unless r.isAppOfArity ``Option.some 2 do
     refuse m!"internal: no position {toString path} in the refined term"
   let o ← withTransparency .all (whnf r.appArg!)
   let some q ← readNatList o.appArg! | refuse m!"internal: a position does not reduce"
+  let q ← foldPath pr.orig q.reverse
   return if o.isAppOf ``Cleap.Source.Origin.introduced then .introduced q else .at q
 
 /-- The subterm of `src` at a path (innermost position first). -/
@@ -185,15 +259,7 @@ def subtermAt (src : Expr) (path : Path) : MetaM (Option Expr) := do
   let mut e := src
   for i in path.reverse do
     let (c, args) ← viewTm e
-    let kids : Array Expr := match c with
-      | ``Cleap.Source.Tm.let_ => #[args[3]!, args[4]!]
-      | ``Cleap.Source.Tm.choice => #[args[2]!, args[3]!]
-      | ``Cleap.Source.Tm.succ => #[args[1]!]
-      | ``Cleap.Source.Tm.guard => #[args[2]!, args[3]!]
-      | ``Cleap.Source.Tm.recNat => #[args[2]!, args[3]!, args[4]!]
-      | ``Cleap.Source.Tm.caseNat => #[args[2]!, args[3]!, args[4]!]
-      | _ => #[]
-    match kids[i]? with
+    match (tmKids c args)[i]? with
     | some k => e := k
     | none => return none
   return some e
@@ -247,6 +313,7 @@ partial def allocRoots (path : Path) (e : Expr) (acc : Roots) : MetaM Roots := d
     | ``Cleap.Source.Tm.succ => pure [(0, args[1]!)]
     | ``Cleap.Source.Tm.guard => pure [(1, args[3]!)]
     | ``Cleap.Source.Tm.recNat => pure [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
+    | ``Cleap.Source.Tm.rec2 => pure [(0, args[2]!), (1, args[3]!), (2, args[4]!), (3, args[5]!)]
     | ``Cleap.Source.Tm.caseNat => pure [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
     | _ => pure []
   let mut acc := acc
@@ -263,7 +330,7 @@ partial def allocRoots (path : Path) (e : Expr) (acc : Roots) : MetaM Roots := d
 /-- Whether a source term uses a recursion. -/
 partial def hasRec (e : Expr) : MetaM Bool := do
   let (c, args) ← viewTm e
-  if c == ``Cleap.Source.Tm.recNat then return true
+  if c == ``Cleap.Source.Tm.recNat || c == ``Cleap.Source.Tm.rec2 then return true
   for a in args do
     if (← inferType a).isAppOf ``Cleap.Source.Tm then
       if ← hasRec a then return true
@@ -393,6 +460,15 @@ partial def tgt (roots : Roots) (marks : Bool) (path : Path) (e : Expr) (τ : Li
         withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
           mkLambdaFVars #[j, p, q] (← tgt roots marks (2 :: path) args[4]! (q :: p :: τ) j)
       pure (mkAppN (mkConst ``Cleap.Bridge.PairRec.recL) #[tz, st, n, ts])
+    | ``Cleap.Source.Tm.rec2 => do
+      let ts ← tgt roots marks (0 :: path) args[2]! τ n
+      let (tz, to, st) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
+        let tz ← mkLambdaFVars #[j] (← tgt roots marks (1 :: path) args[3]! τ j)
+        let to ← mkLambdaFVars #[j] (← tgt roots marks (2 :: path) args[4]! τ j)
+        let st ← withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
+          mkLambdaFVars #[j, p, q] (← tgt roots marks (3 :: path) args[5]! (q :: p :: τ) j)
+        pure (tz, to, st)
+      pure (mkAppN (mkConst ``Cleap.Bridge.A8RecTwo.rec2L) #[tz, to, st, n, mkConst ``false, ts])
     | ``Cleap.Source.Tm.caseNat => do
       if roots.isInner path then
         -- The predecessor is known: the branch it selects (`knownZero`, `knownSucc`).
@@ -561,6 +637,121 @@ def recToRefUnary (L : Name) (thm : Name) : MetaM Name := do
   addGenTheorem thm ty val
   return thm
 
+/-- The level of a generated recursion below a successor, for a recursion whose match inspects the
+predecessor (step A8): `G`'s equation at `succ` calls another generated level of the same function. -/
+def belowSuccessor? (G : Name) : MetaM (Option Name) := do
+  let some eqs ← getEqnsFor? G | return none
+  for eq in eqs do
+    let hit ← forallTelescopeReducing (← inferType (mkConst eq)) fun _ b => do
+      let some (_, l, r) := b.eq? | return none
+      unless l.getAppNumArgs > 0 && l.appArg!.getAppFn.isConstOf ``Cleap.Std.N.L.succ do return none
+      let some A := r.getAppFn.constName? | return none
+      return if A != G && G.getPrefix.isPrefixOf A && A.getString! == "G" then some A else none
+    if hit.isSome then return hit
+  return none
+
+/-- **`f.toRef_rec` for a recursion with three alternatives** (step A8, H3): `(f.L n args).toRef =
+rec2L z' o' st' n false x.toRef`, by `A8RecTwo.IsRec2P.toRef` with every field `rfl`. `G` is the level
+on the number and `A` the one below a successor. With no fixed parameter, the parameter of the
+evidence is `Unit`; with one, it is that number. -/
+def recToRefTwo (L A : Name) (thm : Name) : MetaM Name := do
+  let G := L.getPrefix ++ `G
+  let M := A.getPrefix ++ `L
+  let ar := (← inferType (mkConst G)).getForallArity
+  unless ar == 4 || ar == 5 do
+    refuse m!"`{L}` is a recursion with three alternatives and {ar - 4} fixed parameters: the table \
+      reads one at most (step A8)"
+  let par := ar == 5
+  let P := if par then liftedTy else mkConst ``Unit
+  let natTy := mkConst ``Nat
+  -- The argument order of a fuel level, read off its equation at a successor level.
+  let order (L G : Name) : MetaM (Nat × Nat) := do
+    let some eqL := (← getEqnsFor? L).bind (·[1]?) | refuse m!"`{L}` is not a fuel recursion"
+    forallTelescopeReducing (← inferType (mkConst eqL)) fun _ b => do
+      let some (_, _, r) := b.eq? | refuse m!"`{eqL}` is not an equation"
+      lambdaTelescope r fun xs body => do
+        unless body.isAppOf G && body.getAppNumArgs == ar && xs.size == ar - 3 do
+          refuse m!"`{L}` is not the fuel level of `{G}`"
+        let gargs := body.getAppArgs
+        let some ix := xs.idxOf? gargs[ar - 1]! | refuse m!"`{L}` does not recur on an argument"
+        unless par do return (0, ix)
+        let some ip := xs.idxOf? gargs[3]! | refuse m!"`{L}` changes its parameter in the recursive call"
+        return (ip, ix)
+  -- The adaptors put the parameter first, or ignore the `Unit` standing for none.
+  let level (L G : Name) : MetaM Expr := do
+    let (ip, ix) ← order L G
+    withLocalDeclD `n natTy fun n => withLocalDeclD `b P fun b => withLocalDeclD `x liftedTy fun x => do
+      let args := if !par then #[x] else if ip < ix then #[b, x] else #[x, b]
+      mkLambdaFVars #[n, b, x] (mkAppN (mkConst L) (#[n] ++ args))
+  let Lad ← level L G
+  let Mad ← level M A
+  let cont ← mkArrow P (← mkArrow liftedTy liftedTy)
+  let one (G : Name) : MetaM Expr := do
+    if par then return mkConst G
+    withLocalDeclD `k cont fun k => withLocalDeclD `ka cont fun ka => withLocalDeclD `n natTy fun n =>
+      withLocalDeclD `b P fun b => withLocalDeclD `x liftedTy fun x =>
+        mkLambdaFVars #[k, ka, n, b, x] (mkAppN (mkConst G) #[mkApp k b, mkApp ka b, n, x])
+  let Gad ← one G
+  let Aad ← one A
+  -- An alternative, from the equation at its constructor: a function of the fuel and the parameter.
+  let base (G : Name) : MetaM Expr := do
+    forallTelescopeReducing (← inferType (mkConst (← eqnAt G ``Cleap.Std.N.L.zero))) fun _ b => do
+      let some (_, l, r) := b.eq? | refuse m!"internal: not an equation"
+      let a := l.getAppArgs
+      if r.containsFVar a[0]!.fvarId! || r.containsFVar a[1]!.fvarId! then
+        refuse m!"`{G}`'s alternative at zero uses its continuation"
+      withLocalDeclD `b P fun u => mkLambdaFVars #[a[2]!, if par then a[3]! else u] r
+  let z ← base G
+  let o ← base A
+  let st ← forallTelescopeReducing (← inferType (mkConst (← eqnAt A ``Cleap.Std.N.L.succ))) fun _ b => do
+    let some (_, l, r) := b.eq? | refuse m!"internal: not an equation"
+    let a := l.getAppArgs
+    let p := a[ar - 1]!.appArg!
+    let r' ← kabstract r (mkAppN (mkConst G) (a.set! (ar - 1) p))
+    withLocalDeclD `r liftedTy fun rv => do
+      let r'' := r'.instantiate1 rv
+      if r''.containsFVar a[0]!.fvarId! || r''.containsFVar a[1]!.fvarId! then
+        refuse m!"`{A}`'s step uses its continuation beyond the recursive call:{indentExpr l}"
+      withLocalDeclD `b P fun u => mkLambdaFVars #[a[2]!, if par then a[3]! else u, p, rv] r''
+  -- Their reference forms, and that `toRef` takes one to the other by `rfl`.
+  let toRef (e : Expr) := mkApp (mkConst ``Cleap.Std.N.L.toRef) e
+  let nb (k : Expr → Expr → MetaM Expr) : MetaM Expr :=
+    withLocalDeclD `n natTy fun n => withLocalDeclD `b P fun b => k n b
+  let refBase (e : Expr) : MetaM Expr := nb fun n b => do
+    mkLambdaFVars #[n, b] (← pushRef #[] (← whnfCore (mkApp2 e n b)))
+  let z' ← refBase z
+  let o' ← refBase o
+  let st' ← nb fun n b => withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r =>
+    withLocalDeclD `p' refTy fun p' => withLocalDeclD `q' refTy fun q' => do
+      mkLambdaFVars #[n, b, p', q']
+        (← pushRef #[(p, p'), (r, q')] (← whnfCore (mkAppN st #[n, b, p, r])))
+  let rflAt (what : String) (l r : Expr) : MetaM Expr := do
+    unless ← isDefEq l r do refuse m!"`{L}`'s {what} is not `rfl` in toRef"
+    mkEqRefl l
+  let hz ← nb fun n b => do
+    mkLambdaFVars #[n, b] (← rflAt "alternative at zero" (toRef (mkApp2 z n b)) (mkApp2 z' n b))
+  let ho ← nb fun n b => do
+    mkLambdaFVars #[n, b] (← rflAt "alternative at one" (toRef (mkApp2 o n b)) (mkApp2 o' n b))
+  let hst ← nb fun n b => withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r => do
+    mkLambdaFVars #[n, b, p, r] (← rflAt "step" (toRef (mkAppN st #[n, b, p, r]))
+      (mkAppN st' #[n, b, toRef p, toRef r]))
+  let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.A8RecTwo.IsRec2LP.mk
+    #[some P, some Lad, some Mad, some Gad, some Aad]) m!"`{L}` (fuel levels)"
+  let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.A8RecTwo.IsRec2P.mk
+    #[some P, some Gad, some Aad, some z, some o, some st]) m!"`{G}` (one level)"
+  let core ← mkAppOptM ``Cleap.Bridge.A8RecTwo.IsRec2P.toRef
+    #[some P, some Gad, some Aad, some z, some o, some st, some z', some o', some st', some Lad,
+      some Mad, some hL, some hG, some hz, some ho, some hst]
+  -- The statement in `f.L`'s own argument order, beta-reduced.
+  let (ip, ix) ← order L G
+  let decls := if par then #[(`a, liftedTy), (`b, liftedTy)] else #[(`x, liftedTy)]
+  let (ty, val) ← withLocalDeclD `n natTy fun n => withLocalDeclsDND decls fun xs => do
+    let pf := mkAppN core #[n, if par then xs[ip]! else mkConst ``Unit.unit, xs[ix]!]
+    let ty ← Core.betaReduce (← instantiateMVars (← inferType pf))
+    return (← mkForallFVars (#[n] ++ xs) ty, ← mkLambdaFVars (#[n] ++ xs) pf)
+  addGenTheorem thm ty val
+  return thm
+
 /-- **`f.toRef_rec`**: the reference form of a generated recursion `f.L` with one fixed
 parameter, `(f.L n args).toRef = recL z' st' n x.toRef`, by `IsRecP.toRef` with every field `rfl`.
 Generated once per function. -/
@@ -575,6 +766,8 @@ def recToRef (L : Name) : MetaM Name := do
     refuse m!"`{L}` takes a supply (its step allocates): the table doesn't read a recursion \
       that allocates (step V7 W8, Q25). The premise such a family would need, its support at \
       every fuel (`hts` of `CmpF.caseRec`, `hzs`/`hfs` of `CmpF.recNat`), isn't generated for it"
+  -- Step A8: three alternatives, two mutually recursive levels.
+  if let some A ← belowSuccessor? G then return ← recToRefTwo L A thm
   -- W7: plain unary recursion, `f.G : (N.L → N.L) → Nat → N.L → N.L`.
   if (← inferType (mkConst G)).getForallArity == 3 then
     return ← recToRefUnary L thm
@@ -2239,13 +2432,14 @@ partial def checkUnread (q : Name) (roots : Roots) (path : Path) (e : Expr) : Me
     | ``Cleap.Source.Tm.succ => [(0, args[1]!)]
     | ``Cleap.Source.Tm.guard => [(1, args[3]!)]
     | ``Cleap.Source.Tm.recNat | ``Cleap.Source.Tm.caseNat => [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
+    | ``Cleap.Source.Tm.rec2 => [(0, args[2]!), (1, args[3]!), (2, args[4]!), (3, args[5]!)]
     | _ => []
   for (i, k) in kids do checkUnread q roots (i :: path) k
 
 /-- **The target of a query**: translate, normalize, unify once, emit `q.T` and `q.toRef_eq`. -/
 def emitTarget (q : Name) (src : Expr) : MetaM Target := do
   let pr ← predictedOf src
-  checkUnread q (← allocRoots [] src {}) [] src
+  withoutModifyingMCtx do checkUnread q (← allocRoots [] src {}) [] src
   if pr.refined then
     -- What the table does not serve is refused at its position in the source term.
     let roots₀ ← allocRoots [] src {}

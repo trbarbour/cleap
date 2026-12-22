@@ -645,19 +645,8 @@ error: source%: a `match` on a number that inspects the predecessor of its prede
 -/
 #guard_msgs in
 #logic_pairing four
-/-- A recursion that inspects the predecessor of its argument. -/
-@[logic] def half : N → N
-  | .zero => .zero | .succ .zero => .zero | .succ (.succ w) => .succ (half w)
-@[logic] def halfQ : N := let y : N := free; half y
-/--
-error: source%: the recursion's `match` inspects the predecessor of its recursive parameter (three alternatives or more), which is not in the fragment: a recursion has the alternatives `N.zero` and `p.succ`
-  match x✝ with
-  | N.zero => N.zero
-  | N.zero.succ => N.zero
-  | w.succ.succ => (LogicSkel.Cleap.Bridge.A7Tests.half w).succ
--/
-#guard_msgs in
-#logic_pairing halfQ
+/-! A recursion that inspects the predecessor of its argument was refused here until step A8
+(`Cleap.Bridge.A8Tests`). -/
 
 /-! ## Axioms -/
 

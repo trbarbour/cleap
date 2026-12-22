@@ -1961,8 +1961,9 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let pos := pubs.map (·.pos)
   -- Step G11.1 (Y2): with no public binder nothing is opened.
   let (Q, pf) ← openSel ((pos.getLast?.map (· + 1)).getD 0) src pos 0
-  -- The open term, in constructor form (the renamings of the private binders evaluated).
-  let Qv ← withTransparency .all <| reduce Q
+  -- The open term, in constructor form (the renamings of the private binders evaluated), a
+  -- recursion that steps by two folded back (step A8).
+  let Qv ← foldRecTwo (← withTransparency .all <| reduce Q)
   let natTy := mkConst ``Cleap.Source.Ty.nat
   let ctxN ← mkListLit (mkConst ``Cleap.Source.Ty) (List.replicate pubs.length natTy)
   let tmTy := mkApp2 (mkConst ``Cleap.Source.Tm) ctxN natTy
