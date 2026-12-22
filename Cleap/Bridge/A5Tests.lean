@@ -210,10 +210,10 @@ cuts of the round, beside the outcome: none
 The minimal case: one case split on the private `y`, returning the public input (`pubR`) or the
 private scrutinee (`privR`, `privS`). The lifter reads the scrutinee inside its branch as the
 constructor (`privR.L` passes `fun _ => N.L.zero`, `privS.L` passes `n.succ`), `source%` as the
-variable; so the prediction of `#logic_pairing` differs from the program. Both are right against the
-graph: refining the case preserves its meaning (`Cleap.Source.refineCase_iff`). The limit is
-recorded with a typed reason (`Cleap.Source.PairingLimit.scrutineeInBranch`, found by
-`Cleap.Source.findLimit` before prediction); Fable's ruling (option (a)). -/
+variable; so a prediction from the source term differs from the program. Both are right against the
+graph: refining the case preserves its meaning (`Cleap.Source.refineCase_iff`). The shape has a typed
+name (`Cleap.Source.PairingLimit.scrutineeInBranch`, found by `Cleap.Source.findLimit`). Step A5
+refused it; step A6 predicts it from the refined term. -/
 
 section Z5
 
@@ -238,16 +238,10 @@ not the scrutinee. -/
 #guard_msgs (drop info) in
 #logic_graph shadowR public x
 
-/--
-error: #logic_pairing: the case at [1, 1] inspects a variable that its zero branch reads (`Cleap.Source.PairingLimit.scrutineeInBranch`, step A5 Z5): the lifted program reads the scrutinee there as the constructor, the source term as the variable; the two have one meaning (`Cleap.Source.refineCase_iff`), but the generated pairing has no rule for the refinement
--/
-#guard_msgs in
+-- Refused by step A5 with the typed reason below; served since step A6 (`Cleap/Bridge/A6Tests.lean`).
+#guard_msgs (drop info) in
 #logic_graph privR public x
-
-/--
-error: #logic_pairing: the case at [1, 1] inspects a variable that its successor branch reads (`Cleap.Source.PairingLimit.scrutineeInBranch`, step A5 Z5): the lifted program reads the scrutinee there as the constructor, the source term as the variable; the two have one meaning (`Cleap.Source.refineCase_iff`), but the generated pairing has no rule for the refinement
--/
-#guard_msgs in
+#guard_msgs (drop info) in
 #logic_graph privS public x
 
 /-- **T5, the typed reason**, on the constructor: `privR`'s zero branch and `privS`'s successor
@@ -282,8 +276,7 @@ theorem succBr_zero (n : Nat) (u : Val .nat) :
     exact decide_eq_true (by omega)
 
 /-- **H2, the graph's verdict for `privR`**, at the source level: at a total public input `n`, the
-total results are `0` and `n`. It does not cover the lifted program `privR.L`: no pairing exists for
-it, so the lifted side stays unproved. -/
+total results are `0` and `n`. For the lifted program `privR.L`: `A6Tests.h3_sound`, `h3_covers`. -/
 theorem h2_priv (n : Nat) {v : Val .nat} (hv : Total v) :
     Derives (.cons (Val.ofNat n) .nil) bodyPriv v ↔ v = .nzero ∨ v = Val.ofNat n := by
   constructor

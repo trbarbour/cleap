@@ -1525,7 +1525,7 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let named ← publicPositions q xs
   let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
   let target ← prepare q src
-  let gen : Gen := { src, roots := target.roots, log := ← IO.mkRef #[] }
+  let gen : Gen := { pred := target.pred, roots := target.roots, log := ← IO.mkRef #[] }
   -- S8: each root from allocation data; the translation's, where it fixed one, must agree.
   let mut pubs : List PubBinder := []
   let mut unread : List Name := []
@@ -1617,9 +1617,11 @@ structure Setup where
   src : Expr
   target : Target
   pubs : List PubBinder
-  hoisted : Expr
+  /-- The open term, and the term its proofs are built about (step A6, Z1). -/
+  body : Predicted
+  /-- `body` under its public unknowns, for positions and messages. -/
+  hoisted : Predicted
   roots : Roots
-  body : Expr
 
 /-- The public binders, read off the selection data `q.pubs` (S2: not off a proof). -/
 def readPubs (q : Name) : MetaM (List PubBinder) := do
@@ -1674,11 +1676,14 @@ def setup (cmd q : Name) : MetaM Setup := do
           allocation is {r}"
   let some body := (← getConstInfo (q ++ `body)).value? | throwError "internal: no body"
   let natTy := mkConst ``Cleap.Source.Ty.nat
+  let body ← predictedOf body
   let mut hoisted := body
   for i in (List.range pubs.length).reverse do
     let ctxI ← mkListLit (mkConst ``Cleap.Source.Ty) (List.replicate i natTy)
     let free ← mkAppOptM ``Cleap.Source.Tm.free #[some ctxI, some natTy]
-    hoisted ← mkAppM ``Cleap.Source.Tm.let_ #[free, hoisted]
+    hoisted := { hoisted with
+      orig := ← mkAppM ``Cleap.Source.Tm.let_ #[free, hoisted.orig]
+      term := ← mkAppM ``Cleap.Source.Tm.let_ #[free, hoisted.term] }
   return { src, target, pubs, hoisted, roots := ← hoistRoots target.roots pubs, body }
 
 /-- The bound terms of the public variables, innermost (the last in source order) first. -/
@@ -1711,7 +1716,7 @@ def runSound (q : Name) : TermElabM Report := do
   unless missing.isEmpty do
     refuseG soundCmd m!"missing {missing}: the query's generated goodness and typing"
   let logS : RuleLog ← IO.mkRef #[]
-  let gen : Gen := { src := st.hoisted, roots := st.roots, log := logS }
+  let gen : Gen := { pred := st.hoisted, roots := st.roots, log := logS }
   let natTy := mkConst ``Cleap.Source.Ty.nat
   let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let ctxN ← mkListLit (mkConst ``Cleap.Source.Ty) (List.replicate st.pubs.length natTy)
@@ -1724,7 +1729,7 @@ def runSound (q : Name) : TermElabM Report := do
         envE ← mkAppOptM ``Cleap.Source.Env.cons
           #[none, some natTy, some (mkApp2 (mkConst ``Cleap.Bridge.PVal.pval) σ t), some envE]
       let goalTy ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
-        #[some ctxN, some σ, some envE, some st.body, some (mkApp (mkConst st.target.T) n)]
+        #[some ctxN, some σ, some envE, some st.body.term, some (mkApp (mkConst st.target.T) n)]
       let core ← mkFreshExprMVar (some goalTy)
       emitSnd gen hσ st.bodyPath st.holes n core.mvarId!
       let envPub ← mkAppM ``Cleap.Bridge.PairComplete.envOf
@@ -1733,7 +1738,8 @@ def runSound (q : Name) : TermElabM Report := do
       let stmt ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
         #[some ctxN, some σ, some envPub, some (mkConst (q ++ `body)), some run]
       let val ← mkAppOptM ``Cleap.Bridge.PairGenRules.Snd.of_eq
-        #[none, none, none, none, none, none, some (mkApp (mkConst st.target.toRefEq) n), some core]
+        #[none, none, none, none, none, none, some (mkApp (mkConst st.target.toRefEq) n),
+          some (← st.body.carrySnd core)]
       return (← mkForallFVars #[n, σ, hσ] stmt, ← mkLambdaFVars #[n, σ, hσ] val)
   addGenThm soundCmd (q ++ `sndAt) sndTy sndVal
   let sndRules ← logS.get
@@ -1887,13 +1893,13 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
       pure m!"{q ++ `cmpAt}: reused"
     else
       let logC : RuleLog ← IO.mkRef #[]
-      let genC : Gen := { src := st.hoisted, roots := st.roots, log := logC }
+      let genC : Gen := { pred := st.hoisted, roots := st.roots, log := logC }
       let R₁ ← mkListLit pathTy (st.pubs.map (toExpr ·.root))
       let mut τ₁ := tnil
       for t in st.holes.reverse do
         τ₁ ← mkAppOptM ``Cleap.Bridge.PairComplete.TEnv.cons #[none, some t, some τ₁]
       let core ← mkFreshExprMVar (some (← mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
-          #[some ctxN, some S, some R₁, some τ₁, some st.body, some (mkConst st.target.T)]))
+          #[some ctxN, some S, some R₁, some τ₁, some st.body.term, some (mkConst st.target.T)]))
       emitCmpF genC st.bodyPath core.mvarId!
       let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
         let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
@@ -1904,7 +1910,8 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
           #[some ctxN, some S, some Rpub, some τpub, some (mkConst (q ++ `body)),
             some (← mkLambdaFVars #[n] run)]
       let cmpVal ← mkAppOptM ``Cleap.Bridge.PairGenRules.CmpF.of_eq
-        #[none, none, none, none, none, none, none, some (mkConst st.target.toRefEq), some core]
+        #[none, none, none, none, none, none, none, some (mkConst st.target.toRefEq),
+          some (← st.body.carryCmpF core)]
       addGenThm coversCmd (q ++ `cmpAt) cmpTy cmpVal
       let rs ← logC.get
       pure m!"{q ++ `cmpAt}: {rs.size} rule applications: {histogram rs}"
