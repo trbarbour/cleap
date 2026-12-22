@@ -31,8 +31,9 @@ Usage:
     scripts/store-artifact.py --self-test
 
 `find` prints `found=true|false`, `run=<id>`, `name=<artifact name>` and `reason=<text>` lines, ready
-for `$GITHUB_OUTPUT`, and exits 0; it exits 2 on bad arguments. `find-early` prints the same; an admissible early build
-that is still running is waited for, at most SECONDS: it began first and does the same work. `check-input` exits 1,
+for `$GITHUB_OUTPUT`, and exits 0; it exits 2 on bad arguments. `find-early` prints the same, and `artifact=<id>`; an
+admissible early build that is still running is waited for, at most SECONDS, after a line `waiting=<run>` (its caller,
+scripts/early_build.py, has the ordinary build running meanwhile). `check-input` exits 1,
 saying why, unless the run is a pull request's run of ci.yml on that head, in this repository, whose build job passed. Needs `gh` (GH_TOKEN in Actions).
 """
 from __future__ import annotations
@@ -253,11 +254,12 @@ def lineage_in(repo: str) -> Callable[[str], Lineage | None]:
     return lineage
 
 
-def find_early(repo: str, tree: str, head: str, main: str, wait: float) -> list[str]:
+def find_early(repo: str, tree: str, head: str, main: str, wait: float, say: Callable[[str], None]) -> list[str]:
     name = shadow_name(tree)
     deadline = time.monotonic() + wait
     try:
         lineage, landed, in_change = lineage_in(repo), landed_on(repo, main), landed_on(repo, head)
+        waited: int | None = None
         while True:
             chosen, reasons = choose_early([r for r in early_runs(repo) if r.tree == tree],
                                            lambda r: early_refusal(r, repo, tree, lineage, landed, in_change))
@@ -266,12 +268,18 @@ def find_early(repo: str, tree: str, head: str, main: str, wait: float) -> list[
                 return ["found=false", f"name={name}", f"reason={' '.join(why.split())}"]
             if chosen.status == "completed":
                 arts = gh_json(f"repos/{repo}/actions/runs/{chosen.run_id}/artifacts?per_page=100")["artifacts"]
-                if not any(a["name"] == name and not a["expired"] for a in arts):
+                store = next((a for a in arts if a["name"] == name and not a["expired"]), None)
+                if store is None:
                     return ["found=false", f"name={name}", f"reason=run {chosen.run_id} has no store left"]
-                return ["found=true", f"run={chosen.run_id}", f"name={name}", f"reason=from run {chosen.run_id}"]
-            if time.monotonic() >= deadline:
-                return ["found=false", f"name={name}", f"reason=run {chosen.run_id} still going after {wait:.0f} s"]
-            time.sleep(10)
+                return ["found=true", f"run={chosen.run_id}", f"name={name}", f"artifact={store['id']}",
+                        f"reason=from run {chosen.run_id}"]
+            if chosen.run_id != waited and wait > 0:
+                waited = chosen.run_id
+                say(f"waiting={waited}")
+            while run_of(gh_json(f"repos/{repo}/actions/runs/{chosen.run_id}")).status != "completed":
+                if time.monotonic() >= deadline:
+                    return ["found=false", f"name={name}", f"reason=run {chosen.run_id} still going after {wait:.0f} s"]
+                time.sleep(10)
     except (RuntimeError, KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
         return ["found=false", f"name={name}", f"reason=API error, building without: {' '.join(str(e).split())[:300]}"]
 
@@ -338,11 +346,17 @@ def ci_yml_rules(ci: str, shadow: str) -> None:
     steps = {m.group(1): m.group(0) for m in re.finditer(r"^      - name: (.*)\n(?:(?!      - |  \S).*\n)*", ci, re.M)}
     only_pr = "steps.keys.outputs.ispr == 'true'"
     readers = [n for n, s in steps.items() if "store-artifact.py find" in s]
-    assert readers == ["Find an early build of this very tree", "Find the store published for the base's tree"], readers
+    assert readers == ["Find the store published for the base's tree"], readers
+    readers.insert(0, "Look for an early build of this very tree, beside the ordinary one")
     for n in (*readers, "Restore the PR's own Lake store"):
         cond = re.search(r"^        if: (.*)$", steps[n], re.M)
         assert cond and only_pr in cond.group(1) and "||" not in cond.group(1), f"ci.yml: {n!r} may run for main"
-    assert ci.count("find-early") == 1 and "find-early" in steps[readers[0]]
+    # The early build is looked for by one background command, whose directory only the race reads (I12 L5).
+    assert "find-early" not in ci and ci.count("early_build.py fetch") == 1
+    assert re.search(r"early_build\.py fetch(?:.*\\\n)*.* &$", steps[readers[0]], re.M), "ci.yml waits for an early build"
+    assert ci.count("early_build.py race") == 1 and "early_build.py race" in steps["Build"]
+    order = [ci.index(f"- name: {n}\n") for n in (readers[0], readers[1], "Restore main's Lake store for this base", "Build")]
+    assert order == sorted(order), "the ordinary stores are restored beside the look-up"
     assert "store-artifact.py shadow-name" in shadow and "store-artifact.py name" not in shadow
     assert "actions/cache" not in shadow, "an early build must not write a cache"
     assert shadow.count("store-artifact.py check-input") == 1 and shadow.index("check-input") < shadow.index("download-artifact")
@@ -440,7 +454,7 @@ def main(argv: list[str]) -> int:
     elif args.cmd == "shadow-name":
         print(shadow_name(args.tree))
     elif args.cmd == "find-early":
-        print("\n".join(find_early(args.repo, args.tree, args.head, args.main, args.wait)))
+        print("\n".join(find_early(args.repo, args.tree, args.head, args.main, args.wait, lambda s: print(s, flush=True))))
     else:
         print("\n".join(find(args.repo, args.tree, args.prefix, args.main)))
     return 0

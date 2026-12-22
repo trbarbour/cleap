@@ -14,6 +14,8 @@ events, so the two never compute a time twice. **The record is a clock and never
 - `Selected`, `MainWait`, `Refreshed`, `Landed`: what the queue did, so that a wait for `main`'s run is counted only
   when the queue waited for it (K2).
 - `Blocked`, `Unblocked`, `Overtaken` (K3): what kept a ready change from being next.
+- `Planned`, `PlanEnded` (step I12, L10): the change must wait for another one, noted when the integrator registers it,
+  ready or not; and when that other one was closed. The time spent so is not time in the queue.
 - `Shadow` (K6, K7): a trial build of this change on top of the front one, which decides nothing.
 
 Usage: scripts/integration_record.py --self-test
@@ -92,6 +94,18 @@ class Overtaken:
 
 
 @dataclass(frozen=True)
+class Planned:
+    at: datetime
+    on: int                    # the pull request to wait for
+
+
+@dataclass(frozen=True)
+class PlanEnded:
+    at: datetime               # when that one landed or was closed
+    on: int
+
+
+@dataclass(frozen=True)
 class Shadow:
     at: datetime
     front: int
@@ -102,7 +116,7 @@ class Shadow:
     branch: str
 
 
-Event = Ready | Selected | MainWait | Refreshed | Landed | Blocked | Unblocked | Overtaken | Shadow
+Event = Ready | Selected | MainWait | Refreshed | Landed | Blocked | Unblocked | Overtaken | Planned | PlanEnded | Shadow
 EVENTS: Final[Mapping[str, type[Event]]] = {c.__name__: c for c in typing.get_args(Event)}
 
 
@@ -177,6 +191,10 @@ def render(events: Sequence[Event]) -> str:
             said.append(f"blocked {stamp(e.at)}")
         elif isinstance(e, Unblocked):
             said.append(f"unblocked {stamp(e.at)}")
+        elif isinstance(e, Planned):
+            said.append(f"to wait for {e.on}, planned {stamp(e.at)}")
+        elif isinstance(e, PlanEnded):
+            said.append(f"{e.on} closed {stamp(e.at)}")
         elif isinstance(e, Landed):
             said.append(f"landed {stamp(e.at)}")
     return (f"{MARK}\n{data}\n-->\nIntegration record, kept by `scripts/integrate.py` (`doc/CHECKS.md`, rule 5): "
@@ -292,6 +310,53 @@ def note_block(events: Sequence[Event], blocked: str | None, at: datetime) -> tu
     return (*events, Unblocked(at) if blocked is None else Blocked(at, blocked))
 
 
+def plans_open(events: Iterable[Event]) -> list[int]:
+    """The changes that this one still waits for, by its record."""
+    out: list[int] = []
+    for e in events:
+        if isinstance(e, Planned):
+            out.append(e.on)
+        elif isinstance(e, PlanEnded):
+            out.remove(e.on)
+    return out
+
+
+def note_plans(events: Sequence[Event], planned: Iterable[int], closed: Mapping[int, datetime], at: datetime) -> tuple[Event, ...]:
+    """L10. The record after the integrator said which changes this one waits for (`planned`), and GitHub which of them
+    are closed, and when. Each is noted once; one that is closed already is no wait."""
+    out = list(events)
+    ever = {e.on for e in out if isinstance(e, Planned)}
+    out += [Planned(at, on) for on in dict.fromkeys(planned) if on not in ever and on not in closed]
+    out += [PlanEnded(closed[on], on) for on in plans_open(events) if on in closed]
+    return tuple(out)
+
+
+def first_ready(events: Iterable[Event]) -> Ready | None:
+    """The first `Ready` of the record: an edit since may have made the change ready anew (L11: both clocks)."""
+    return next((e for e in events if isinstance(e, Ready)), None)
+
+
+def plan_spans(events: Iterable[Event], until: datetime) -> list[tuple[datetime, datetime]]:
+    """When the change waited for another one that was planned first: as planned, or (records before step I12, and what
+    the queue saw) as blocked by a pull request."""
+    out: list[tuple[datetime, datetime]] = []
+    since: dict[str, datetime] = {}
+
+    def end(key: str, at: datetime) -> None:
+        if key in since:
+            out.append((since.pop(key), at))
+    for e in events:
+        if isinstance(e, Planned):
+            since.setdefault(f"plan {e.on}", e.at)
+        elif isinstance(e, PlanEnded):
+            end(f"plan {e.on}", e.at)
+        elif isinstance(e, (Blocked, Unblocked)):
+            end("block", e.at)
+            if isinstance(e, Blocked) and re.fullmatch(r"PR \d+", e.by):
+                since["block"] = e.at
+    return out + [(a, until) for a in since.values()]
+
+
 @dataclass(frozen=True)
 class Waiting:
     """An open change as the queue sees it at a selection."""
@@ -394,6 +459,7 @@ def self_test() -> int:
     events: tuple[Event, ...] = (r, Blocked(T("10:05"), "PR 7 --> @x"), Unblocked(T("10:06")), Overtaken(T("10:07"), 8, None),
                                  Selected(T("10:08"), "m", "h"), MainWait(T("10:08"), T("10:09")),
                                  Refreshed(T("10:09"), "m", "h2", "clean"), Landed(T("10:40"), "z"),
+                                 Planned(T("09:50"), 5), PlanEnded(T("10:12"), 5),
                                  Shadow(T("10:20"), 1, "f", "n", "c", "t", "shadow/1-2"))
     assert {type(e) for e in events} == set(typing.get_args(Event)), "the self-test must cover every event"
     body = render(events)
@@ -435,6 +501,17 @@ def self_test() -> int:
     assert ended[-1] == Unblocked(T("10:04")) and ready_of(ended, ["a" * 40]) == r and block_of(ended) is None
     passed = Overtaken(T("10:07"), 8, None)
     assert overtakes_of((r, passed)) == (passed,) and overtakes_of((r, passed, r)) == ()   # ready anew: a new count
+
+    # I12 T-L10: a prerequisite is noted once, before the change is ready too, and ends when the other one was closed.
+    plan = note_plans((), [310], {}, T("09:00"))
+    assert plan == (Planned(T("09:00"), 310),) and note_plans(plan, [310], {}, T("09:05")) == plan
+    done = note_plans((*plan, r), [310], {310: T("10:29")}, T("10:31"))
+    assert done == (*plan, r, PlanEnded(T("10:29"), 310)) and note_plans(done, [310], {310: T("10:29")}, T("10:40")) == done
+    assert note_plans((), [310], {310: T("08:00")}, T("09:00")) == () and first_ready(done) == r
+    assert plan_spans(done, T("11:00")) == [(T("09:00"), T("10:29"))] and plan_spans(plan, T("11:00")) == [(T("09:00"), T("11:00"))]
+    # 309, as recorded on 22 December: blocked by 310; a conflict with main is no prerequisite.
+    assert plan_spans((Blocked(T("09:55"), "PR 310"), Unblocked(T("10:29")), Blocked(T("10:30"), "a conflict with main")),
+                      T("10:41")) == [(T("09:55"), T("10:29"))]
 
     # K9: which replaced heads something still refers to.
     assert head_was_used("a" * 40, [], [ok], []) and head_was_used("e" * 40, ["e" * 40], [], [])

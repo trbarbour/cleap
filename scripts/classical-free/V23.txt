@@ -1,0 +1,9 @@
+# Step V23 (doc/TASK-V23.md): the occurrence term, its evidence and the comparison.
+Cleap/Bridge/V23Term.lean
+Cleap/Bridge/V23Rec.lean
+Cleap/Bridge/V23Arm.lean
+Cleap/Bridge/V23Source.lean
+Cleap/Bridge/V23Lams.lean
+Cleap/Bridge/V23Class.lean
+Cleap/Bridge/V23Fixtures.lean
+Cleap/Bridge/V23Tests.lean

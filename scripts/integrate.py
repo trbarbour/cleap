@@ -4,7 +4,8 @@
 
 The integrator runs it with an ordered list of ready pull requests. For each in turn it:
   1. records `main`;
-  0. stops first if `main`'s newest completed push run is red (K8: an incident, looked at before landing);
+  0. stops first if `main`'s own run is red on any landed commit, not only the newest, unless a resolution is recorded
+     (K8 and step I12, L1 to L4: scripts/main_checks.py); one with no verdict yet is listed with its age;
   2. if the change is behind `main`, waits until the store published for `main`'s tree exists (K7) or, failing
      that, until `main`'s push run for that commit has finished, unless that landing changed no Lean source or
      build file (the old rule), then merges `main` into the
@@ -38,7 +39,8 @@ The order (step I11, doc/TASK-I11.md K3; the rules are `pick` in scripts/integra
 script lands the oldest ready change of the list first; without it, the list's order is kept. Either way a change that
 goes before an older one that is ready and not blocked overtakes it, which is written in the older one's record; the
 second overtake of one change stops the queue. `--ahead` names a change that others depend on, with the reason;
-`--blocked` one that must wait. When a change becomes ready is written once in a comment of its pull request, its
+`--blocked` one that must wait: where that is for another change, it is noted in the record at once, ready or not, and
+its end too (step I12, L10). When a change becomes ready is written once in a comment of its pull request, its
 integration record (K1), which scripts/merge-log.py reads too. `--shadow` (K6): while the front change's checks run,
 the next change is built on top of it on a branch `shadow/...`; that change's own run may take the build (CB3 of doc/CHECKS.md). `cancel-superseded` (K9)
 cancels the runs on a change's replaced heads that no review and no required check refers to.
@@ -74,6 +76,7 @@ from collections.abc import Callable, Iterator
 from typing import Any, Final, Literal
 
 import integration_record as record
+import main_checks   # `main`'s own check of each landed commit (I12 L1 to L4)
 from integration_record import Receipt   # the record of a change, and the pure rules on it (I11 K1 to K3)
 
 CODEX_LOGIN: Final = "chatgpt-codex-connector[bot]"
@@ -104,7 +107,7 @@ class Obs:
     mergeable: bool | None      # GitHub's verdict on merging `main` into the branch (None: still computing)
     store_published: bool       # an admissible store exists for `main`'s tree (K7)
     main_run_done: bool         # `main`'s push run for `main_sha` has finished
-    main_run_failed: bool       # ... and did not succeed, or `main`'s newest finished one didn't (K8: an incident)
+    main_red: str | None        # the landed commits that `main`'s own run failed on, unresolved (K8, L3: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
     docs_only: bool             # the change touches only doc/** and *.md: CI skips its Lean jobs (CD1), no refresh
@@ -166,8 +169,8 @@ def decide(o: Obs) -> Action:
         if o.main_moves >= MAX_MAIN_MOVES:
             return Stop(f"main moved {o.main_moves + 1} times under this change")
         return Retake(o.main_sha)
-    if o.main_run_failed:
-        return Stop(f"incident (K8): main's newest finished push run failed (main is {o.main_sha[:10]}); investigate before the next landing")
+    if o.main_red is not None:
+        return Stop(f"incident (K8): {o.main_red}; investigate before the next landing")
     if o.behind and not o.docs_only:
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
@@ -582,13 +585,11 @@ def readiness(repo: str, number: int, segment: list[str], trusted: bool, until: 
                               undrafted_at(repo, number), until)
 
 
-def main_run(repo: str, sha: str) -> tuple[bool, bool]:
-    """(done, failed) for `main`'s CI push runs on `sha`: done when every one completed; failed when one of
-    those did not succeed."""
+def main_run_done(repo: str, sha: str) -> bool:
+    """Whether every CI push run of `main` on `sha` has completed."""
     runs = gh([f"repos/{repo}/actions/runs?head_sha={sha}&event=push&per_page=20"])["workflow_runs"]
     ci = [r for r in runs if r["name"] == "CI"]
-    done = bool(ci) and all(r["status"] == "completed" for r in ci)
-    return done, done and any(r["conclusion"] != "success" for r in ci)
+    return bool(ci) and all(r["status"] == "completed" for r in ci)
 
 
 DOC_FILE: Final = re.compile(r"(^doc/|\.md$)")
@@ -617,13 +618,20 @@ def main_change_code(repo: str, sha: str) -> bool:
     return any(CODE_FILE.search(f["filename"]) for f in files)
 
 
-def backstop_red(repo: str) -> str | None:
-    """K8: the newest completed CI push run on `main`, when it failed: an incident to look at first."""
-    runs = gh([f"repos/{repo}/actions/runs?branch=main&event=push&status=completed&per_page=20"])["workflow_runs"]
-    ci = [r for r in runs if r["name"] == "CI"]
-    if ci and ci[0]["conclusion"] != "success":
-        return f"main's newest CI push run {ci[0]['id']} on {ci[0]['head_sha'][:10]} is {ci[0]['conclusion']}"
-    return None
+WATCHES: Final[dict[str, main_checks.Watch]] = {}   # one for each repository, so that a poll reads only what is new
+
+
+def main_states(repo: str, landing: int | None = None) -> list[main_checks.Followed]:
+    """L1: the state of each landed commit, by `main`'s own runs. `landing`: a pull request that may bring a resolution."""
+    try:
+        return WATCHES.setdefault(repo, main_checks.Watch(repo)).look(landing)
+    except (RuntimeError, main_checks.ResolutionError) as e:
+        raise ApiError(f"main's own checks: {e}") from e
+
+
+def backstop_red(repo: str, landing: int | None = None) -> str | None:
+    """K8, L3: the landed commits that `main`'s own run failed on, with no later success and no resolution."""
+    return main_checks.red_text(main_states(repo, landing))
 
 
 def store_published(repo: str, sha: str) -> bool:
@@ -705,17 +713,13 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
     head = pr["head"]["sha"]
     m = main_sha(repo)
     behind = not ancestor(repo, m, head)
-    done, failed = main_run(repo, m)
-    # `main`'s run compiles what a landing changed, apart from any early build (CB3), and may outlast the next landing: so
-    # its newest finished run counts too, whichever landing it was for.
-    failed = failed or backstop_red(repo) is not None
     own = in_this_repository(repo, pr)
     if behind and pr.get("mergeable") is False and own:
         git("fetch", "-q", "origin", f"refs/pull/{number}/head", "+refs/heads/main:refs/remotes/origin/main")
     return Obs(pr_open=pr["state"] == "open", main_sha=m, recorded_main=recorded_main, main_moves=moves,
                head_sha=head, recorded_head=recorded_head, behind=behind, mergeable=pr.get("mergeable"),
                store_published=behind and store_published(repo, m),
-               main_run_done=done, main_run_failed=failed,
+               main_run_done=main_run_done(repo, m), main_red=backstop_red(repo, number),
                main_change_code=(not behind) or main_change_code(repo, m),
                checks=checks_on(repo, head), docs_only=docs_only(repo, number),
                advisory=advisory_checks(repo, number, head),
@@ -751,10 +755,19 @@ def integrate(q: Queue, number: int) -> tuple[Outcome, str]:
 
 def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
     repo, dry, logpath, poll = q.repo, q.dry, q.logpath, q.poll
-    red = backstop_red(repo)
+    states = main_states(repo, number)
+    red = main_checks.red_text(states)
     if red is not None:
         log(logpath, {"pr": number, "event": "stop", "why": red})
         return "stopped", f"incident (K8): {red}"
+    waiting = main_checks.pending(states, datetime.now(timezone.utc))
+    settled = main_checks.settled_before(states)
+    log(logpath, {"event": "main", "settled": None if settled is None else settled.commit[:10],
+                  "pending_min": {f.landed.commit[:10]: round(age.total_seconds() / 60) for f, age in waiting}})
+    for f, age in waiting:
+        if age > main_checks.OVERDUE:
+            print(f"integrate: main's own check of {f.landed.commit[:10]} (PR {f.landed.pr}) has no verdict after "
+                  f"{age.total_seconds() / 60:.0f} minutes: look at it", file=sys.stderr)
     recorded_main = main_sha(repo)
     recorded_head: str = gh([f"repos/{repo}/pulls/{number}"])["head"]["sha"]
     moves = 0
@@ -939,6 +952,16 @@ class Queue:
             return None
         return "a conflict with main"
 
+    def plans(self, number: int, open_prs: set[int]) -> None:
+        """L10: notes the change that this one was registered to wait for, and when it was closed."""
+        events, said = self.seen[number].events, self.blocked.get(number, "")
+        planned = [int(said)] if said.isdigit() else []
+        closed = {on: closed_at(self.repo, on) for on in {*planned, *record.plans_open(events)} - open_prs}
+        noted = record.note_plans(events, planned, closed, datetime.now(timezone.utc))
+        if noted != events:
+            log(self.logpath, {"pr": number, "event": "planned", "waits_for": record.plans_open(noted)})
+            self.save(number, noted)
+
     def still_ready(self, number: int, head: str) -> bool:
         """The record gives the age only. A change whose review has a finding since, or whose head has a red check,
         is its thread's to mend: it isn't offered, and keeps its age if no edit is needed."""
@@ -960,6 +983,7 @@ class Queue:
             n, head = int(p["number"]), str(p["head"]["sha"])
             try:
                 s = self.look_at(n, head)
+                self.plans(n, open_prs)
                 if s.ready is None or (verify and not self.still_ready(n, head)):
                     out.append(record.Waiting(n, None))
                     continue
@@ -1025,6 +1049,10 @@ class Queue:
                     self.note(n, e)
         except OBSERVATION_ERRORS as e:
             log(self.logpath, {"pr": front, "event": "meanwhile", "error": str(e)[:300]})
+
+
+def closed_at(repo: str, number: int) -> datetime:
+    return record.parse_time(gh([f"repos/{repo}/pulls/{number}"])["closed_at"])
 
 
 def ancestor_local(older: str, newer: str) -> bool:
@@ -1376,7 +1404,7 @@ def offered_change(repo: str, number: int, recorded_main: str) -> Change:
     git("fetch", "-q", "origin", f"refs/pull/{number}/head")
     o = observe(repo, number, recorded_main, head, 0)
     # Ready alone (B1): the usual decision, with main taken as already merged, would merge it.
-    alone = decide(replace(o, behind=False, docs_only=False, main_sha=recorded_main, main_run_failed=False))
+    alone = decide(replace(o, behind=False, docs_only=False, main_sha=recorded_main, main_red=None))
     return Change(number, head, str(pr["title"]), change_files(recorded_main, head), alone == Merge(head),
                   o.docs_only)
 
@@ -1611,7 +1639,7 @@ def self_test() -> int:
     m, h = "m" * 40, "h" * 40
     green = (Check("build", True, "success"), Check(REQUIRED_CHECK, True, "success"))
     ready = Obs(pr_open=True, main_sha=m, recorded_main=m, main_moves=0, head_sha=h, recorded_head=h,
-                behind=False, mergeable=True, store_published=False, main_run_done=False, main_run_failed=False,
+                behind=False, mergeable=True, store_published=False, main_run_done=False, main_red=None,
                 main_change_code=True, checks=green, docs_only=False, codex_clean=True)
     assert decide(ready) == Merge(h)
     # T6 (1): behind main, no conflict: refresh once the store is published or main's run finished; else wait.
@@ -1650,7 +1678,7 @@ def self_test() -> int:
     assert isinstance(d, Stop) and "Codex" in d.why
     assert isinstance(decide(replace(ready, codex_clean=None)), Wait)
     # K8: main's push run failed: stop, whatever else holds.
-    d = decide(replace(behind, main_run_done=True, main_run_failed=True))
+    d = decide(replace(behind, main_run_done=True, main_red="main's own check failed on x"))
     assert isinstance(d, Stop) and "K8" in d.why, d
     # The documentation fast path (CD1): behind main, no refresh; merges once its short run is green and review is
     # clean; no run yet waits; a red run, a finding or a conflict stops.
@@ -1806,6 +1834,17 @@ def self_test_queue() -> None:
     assert q.after(8, q.look()) == 9
     q.left, q.by_age = [8], False
     assert q.after(8, q.look()) is None
+    # I12 L10: a change is registered to wait for another one: noted before it is ready, and ended when that one closed.
+    q = Simulated({7: None}, blocked={7: "310"})
+    shut = globals()["closed_at"]
+    globals()["closed_at"] = lambda _repo, on: at(29)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            for open_prs in ({7, 310}, {7, 310}, {7}, {7}):
+                q.plans(7, open_prs)
+    finally:
+        globals()["closed_at"] = shut
+    assert [type(e) for e in q.written[7]] == [record.Planned, record.PlanEnded] and q.written[7][1] == record.PlanEnded(at(29), 310)
     # An event whose write failed is written with the next one, or by the next look at the change.
     q = Simulated(dict(three))
     with contextlib.redirect_stdout(io.StringIO()):

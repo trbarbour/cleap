@@ -64,3 +64,18 @@ For `List.zipWith` the calls read are also compared with the validator's occurre
 ## 5. Paths
 
 A path is a sequence of alternatives. Where one choice occurs twice, in `List.zipWith`'s two lists for instance, some paths take two different alternatives of it, and a search never runs those. The obligation is proved on them too. It asks for more than a search needs, and never less.
+
+## 6. With a term written first (step V23)
+
+For `List.filter`'s class, `#logic_occurrences` (`Cleap/Bridge/V23Class.lean`) makes the occurrences from the source as a typed term, writes the arm from it, and compares that with production's (`doc/NOTE-G3-LIFTER.md`). What is proved and what is trusted then moves as follows.
+
+| Before, by a reader | With the term |
+| --- | --- |
+| Two calls written are two in the data; a result and a delayed computation are told apart | By construction of the arm written. That production's arm is the same is compared, as an expression |
+| Adequacy needs a class's digits and contexts | Proved once for every term (`den_congr`, `covers`) |
+| An omission by the reader isn't found by reading twice | The two accounts start at two ends, the source and the unit. An omission is missed only if both omit the same thing |
+| The table of operations is reported and not required (section 4) | It is compared, and a different table withholds the exception |
+
+Still trusted: that the term is the source's meaning; the comparison of the other arms, the matcher and the fuel level with the class's equations (`V21Exact.exactly`); Lean's compilation of the arm, which the kernel checks for its value only; and that compiled code keeps the bindings.
+
+**Two accounts can share an error in what they start from.** The lifter and `sourceTerm` both read Lean's pre-definition of the source. Where Lean has changed that before it is stored, both read the change (`doc/reports/REPORT-V23.md`, finding 2).
