@@ -173,6 +173,7 @@ import Cleap.Bridge.P17Tests
 import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P19Tests
 import Cleap.Bridge.P20Tests
+import Cleap.Bridge.P21Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -249,6 +250,14 @@ import Cleap.Bridge.V21Matcher
 import Cleap.Bridge.V21Occ
 import Cleap.Bridge.V21Read
 import Cleap.Bridge.V21Twin
+import Cleap.Bridge.V22CallRead
+import Cleap.Bridge.V22Calls
+import Cleap.Bridge.V22Class
+import Cleap.Bridge.V22Fixtures
+import Cleap.Bridge.V22Lams
+import Cleap.Bridge.V22Read
+import Cleap.Bridge.V22Twin
+import Cleap.Bridge.V22Zip
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

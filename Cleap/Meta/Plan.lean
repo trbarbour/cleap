@@ -143,9 +143,30 @@ def planUnit (members : Array Member) (u : LUnit) : LiftM (Array LUnit) := do
     out := out ++ (← planNodes members u.name rootFields u.resTy sub)
   return out
 
+/-- The trails (`LiftState.leafTrail`) of the leaves of `t`, itself under constructor `at?.2` of node
+`at?.1` (step P21.1). A leaf without a record has the empty trail. -/
+partial def leafTrails (st : LiftState) (at? : Option (Nat × Name)) :
+    CaseTree → Array (Array (SourceMatch × Alternative))
+  | .leaf _ => #[(at?.bind (st.leafTrail[·]?)).getD #[]]
+  | .bindDiscr _ t => leafTrails st at? t
+  | .node id _ _ bs => bs.flatMap fun (c, _, sub) => leafTrails st (some (id, c)) sub
+
+/-- **What a continuation stands for** (step P21.1): `t` is what it runs, reached under a constructor
+of a node of the source match `site`. The alternatives of `site` met on the way to `t`'s leaves: one,
+or several when nothing has decided between them yet. `none` when a leaf is under no alternative of
+`site`: then nothing is claimed. -/
+def branchOf (st : LiftState) (at? : Option (Nat × Name)) (t : CaseTree) :
+    Option (SourceMatch × Array Alternative) := do
+  let site ← st.nodeMatch[(← at?).1]?
+  let alts ← (leafTrails st at? t).mapM fun trail => (trail.find? (·.1 == site)).map (·.2)
+  let distinct := alts.foldl (init := #[]) fun acc a =>
+    if acc.any (·.index == a.index) then acc else acc.push a
+  return (site, distinct)
+
 /-- Splits a matcher subtree: nodes on `desc` stay; every other subtree becomes a call of a
 new closure local over the path variables it uses. -/
-partial def splitTree (desc : Array Expr) (path : Array Expr) (t : CaseTree) :
+partial def splitTree (desc : Array Expr) (path : Array Expr) (t : CaseTree)
+    (at? : Option (Nat × Name) := none) (ctors : Array Name := #[]) :
     LiftM (CaseTree × Array (Expr × Array Expr × CaseTree)) := do
   match t with
   | .node id y ind branches =>
@@ -153,7 +174,7 @@ partial def splitTree (desc : Array Expr) (path : Array Expr) (t : CaseTree) :
       let mut bs := #[]
       let mut cls := #[]
       for (c, fs, sub) in branches do
-        let (sub', cs) ← splitTree (desc ++ fs) (path ++ fs) sub
+        let (sub', cs) ← splitTree (desc ++ fs) (path ++ fs) sub (some (id, c)) (ctors.push c)
         bs := bs.push (c, fs, sub')
         cls := cls ++ cs
       return (.node id y ind bs, cls)
@@ -170,9 +191,29 @@ where
     let ty ← if vars.isEmpty then inCtx (mkArrow (mkConst ``Unit) resTy)
       else inCtx (mkForallFVars vars resTy)
     let c ← newLocal `c ty .continuation
+    -- Step P21.1: the match and the alternatives it stands for, where they are the source's.
+    let st ← get
+    if let some (site, alts) := branchOf st at? t then
+      if let some (.generated _ _ i) := st.origins[c.fvarId!]? then
+        set { st with origins := st.origins.insert c.fvarId! (.branch site alts ctors false i) }
     modify fun s => { s with closureVars := s.closureVars.insert c.fvarId!
                              closureArity := s.closureArity.insert c.fvarId! (max vars.size 1) }
     let call := if vars.isEmpty then mkApp c (mkConst ``Unit.unit) else mkAppN c vars
     return (.leaf call, #[(c, vars, t)])
+
+/-- `splitTree` on the root of a generated matcher (step P21.1): a continuation whose one alternative
+has another continuation here says so. -/
+def splitMatcher (x : Expr) (t : CaseTree) : LiftM (CaseTree × Array (Expr × Array Expr × CaseTree)) := do
+  let (t', cls) ← splitTree #[x] #[] t
+  let origins := (← get).origins
+  let one? := fun (c : Expr) => match origins[c.fvarId!]? with
+    | some (.branch site #[a] ..) => some (site, a.index)
+    | _ => none
+  for (c, _, _) in cls do
+    let some k := one? c | continue
+    if (cls.filter fun (c', _, _) => one? c' == some k).size > 1 then
+      if let some (.branch site alts path _ i) := origins[c.fvarId!]? then
+        modify fun s => { s with origins := s.origins.insert c.fvarId! (.branch site alts path true i) }
+  return (t', cls)
 
 end Cleap.Meta
