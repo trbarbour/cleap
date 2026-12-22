@@ -13,8 +13,10 @@ The integrator runs it with an ordered list of ready pull requests. For each in 
      token would start no run);
   3. waits for every check on the head of the recorded pair to complete;
   4. rechecks both commits (`main` unchanged, head unchanged), every check green, Codex's last receipt on the
-     change clean (K11: a conflict-free update of the branch keeps the earlier review);
-  5. merges with the head pinned, and logs; then the next.
+     change clean (K11: a conflict-free update of the branch keeps the earlier review). The look is made again when a
+     read in it had to wait for GitHub, or when the head or `main`, read once more at its end, moved (I13 Q1);
+  5. merges with the head pinned, and logs; then the next. A merge request without an answer is not repeated before the
+     pull request shows that nothing was merged (I13 Q3).
 It stops and reports, exit 1, on: a conflict with `main`, a red check, an unresolved Codex finding, a head that
 changed while it worked, a change that is not open, `main` moving under one change more than three times, a
 landed merge whose first parent is not the tested `main` (an incident), or an API error. When `main` moves
@@ -38,7 +40,9 @@ Usage:
 The order (step I11, doc/TASK-I11.md K3; the rules are `pick` in scripts/integration_record.py). With `--ready` the
 script lands the oldest ready change of the list first; without it, the list's order is kept. Either way a change that
 goes before an older one that is ready and not blocked overtakes it, which is written in the older one's record; the
-second overtake of one change stops the queue. `--ahead` names a change that others depend on, with the reason;
+second overtake of one change stops the queue. When it is chosen, the oldest change passed over gets an estimate in its
+record: what is left of its 45 minutes, and when it would land; an overtake that would use them up needs a reason (I13 Q5,
+Q6). `--ahead` names a change that others depend on, with the reason;
 `--blocked` one that must wait: where that is for another change, it is noted in the record at once, ready or not, and
 its end too (step I12, L10). When a change becomes ready is written once in a comment of its pull request, its
 integration record (K1), which scripts/merge-log.py reads too. `--shadow` (K6): while the front change's checks run,
@@ -71,7 +75,7 @@ import tempfile
 import time
 from pathlib import Path
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from collections.abc import Callable, Iterator
 from typing import Any, Final, Literal
 
@@ -222,10 +226,10 @@ def gh(args: list[str]) -> Any:
         out = subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=False)
         if out.returncode == 0:
             return json.loads(out.stdout) if out.stdout.strip() else None
-        pause = None if "-X" in args else main_checks.read_again(attempt, out.stderr)
-        if pause is None:
+        wait = None if "-X" in args else main_checks.read_again(attempt, out.stderr)
+        if wait is None:
             raise ApiError(f"gh api {' '.join(args)}: {out.stderr.strip() or out.stdout.strip()}")
-        time.sleep(pause)
+        main_checks.pause(wait)
         attempt += 1
 
 
@@ -729,6 +733,107 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
                generated_conflict=behind and pr.get("mergeable") is False and own and generated_conflict(m, head))
 
 
+# I13 Q1 to Q3: the last look before a merge, and the merge request.
+# GitHub merges only the head it is told to, but onto whatever `main` is by then. So the look that allows a merge must be
+# fresh, and `send_merge` takes nothing but a `FreshLook`, which can't be made from a stale one. The time between the last
+# reading of `main` and the merge stays, short: one writer is still the rule.
+
+@dataclass(frozen=True)
+class SecondReading:
+    head: str
+    main: str
+
+
+def stale(o: Obs, again: SecondReading, paused: main_checks.Paused) -> str | None:
+    """Why a look that says "merge" may not be used; None when it may."""
+    if paused.times:
+        return f"a read had to wait for GitHub ({paused.times} times)"
+    if again.head != o.recorded_head:
+        return f"the head moved to {again.head[:10]} during the look"
+    if again.main != o.recorded_main:
+        return f"main moved to {again.main[:10]} during the look"
+    return None
+
+
+@dataclass(frozen=True)
+class FreshLook:
+    """A look that allows the merge, in which no read had to pause, and the head and `main` read once more after it."""
+    obs: Obs
+    again: SecondReading
+    paused: main_checks.Paused
+
+    def __post_init__(self) -> None:
+        if decide(self.obs) != Merge(self.obs.recorded_head) or stale(self.obs, self.again, self.paused) is not None:
+            raise ValueError("not a fresh look that allows the merge")
+
+
+@dataclass(frozen=True)
+class ThrownLook:
+    why: str
+    paused: main_checks.Paused
+
+
+def second_reading(repo: str, number: int) -> SecondReading:
+    """The head, then `main`: the last thing read before the write, since the merge request pins the head only."""
+    head: str = gh([f"repos/{repo}/pulls/{number}"])["head"]["sha"]
+    return SecondReading(head, main_sha(repo))
+
+
+def last_look(repo: str, number: int, recorded_main: str, recorded_head: str, moves: int) -> FreshLook | ThrownLook | Action:
+    """A whole new look just before the merge (CLAUDE.md: recheck before merge). An `Action`: it no longer says "merge"."""
+    before = main_checks.paused()
+    o = observe(repo, number, recorded_main, recorded_head, moves)
+    a = decide(o)
+    if not isinstance(a, Merge):
+        return a
+    again = second_reading(repo, number)
+    paused = main_checks.paused().since(before)
+    why = stale(o, again, paused)
+    return FreshLook(o, again, paused) if why is None else ThrownLook(why, paused)
+
+
+@dataclass(frozen=True)
+class Merged:
+    """The change as GitHub shows it merged."""
+    commit: str
+    parents: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Unanswered:
+    """The merge request got no answer, and the change isn't merged as far as GitHub shows."""
+    why: str
+
+
+REFUSED: Final = re.compile(r"HTTP 4\d\d")   # GitHub answered, and didn't merge
+MAX_UNANSWERED: Final = 3
+
+
+def merged_as(repo: str, number: int, sha: str | None = None) -> Merged | None:
+    """How the change was merged; None when it isn't. `sha`: the merge commit, when it is known."""
+    if sha is None:
+        pr = gh([f"repos/{repo}/pulls/{number}"])
+        if not pr.get("merged"):
+            return None
+        sha = str(pr["merge_commit_sha"])
+    return Merged(sha, tuple(str(p["sha"]) for p in gh([f"repos/{repo}/commits/{sha}"])["parents"]))
+
+
+def send_merge(repo: str, number: int, look: FreshLook) -> Merged | Unanswered:
+    """The one place that merges. The request is sent once; whatever goes wrong, the pull request then says what became
+    of it (Q3). A refusal of GitHub's is an ApiError, as before."""
+    try:
+        res = gh(["-X", "PUT", f"repos/{repo}/pulls/{number}/merge", "-f", "merge_method=merge", "-f",
+                  f"sha={look.obs.recorded_head}"])
+    except ApiError as e:
+        merged = merged_as(repo, number)
+        if merged is None and REFUSED.search(str(e)):
+            raise
+        return merged or Unanswered(str(e)[:300])
+    sha = res.get("sha") if isinstance(res, dict) else None
+    return merged_as(repo, number, sha if isinstance(sha, str) else None) or Unanswered("an answer without a commit")
+
+
 def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -778,8 +883,25 @@ def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
     q.note(number, record.Selected(datetime.now(timezone.utc), recorded_main, recorded_head))
     to_pair = None if dry else selected_change(repo, number, selection, logpath)   # until its pairs are logged
     main_wait: datetime | None = None   # since when it has waited for `main`'s run
+    unanswered = 0                      # merge requests without an answer
+
+    def landed_as(merged: Merged) -> tuple[Outcome, str]:
+        # D2 (N1): the head was pinned; the base is checked after the fact: the merge's parents must be the recorded
+        # pair, else main moved between the last reading and the merge, and the landed pair went untested.
+        log(logpath, {"pr": number, "event": "landed", "merge": merged.commit, "first_parent": merged.parents[0]})
+        q.landed(number, merged.commit)
+        if to_pair is not None:
+            log(logpath, {"pr": number, "event": "pairs", "none": "merged without a wait: no run to share"})
+        if merged.parents != (recorded_main, recorded_head):
+            return "stopped", (f"incident (N1): landed as {merged.commit[:10]} with the parents "
+                               f"{[p[:10] for p in merged.parents]}, not the tested {recorded_main[:10]} and {recorded_head[:10]}")
+        return "landed", merged.commit
     while True:
         o = observe(repo, number, recorded_main, recorded_head, moves)
+        if unanswered and not o.pr_open:   # a request that got no answer was carried out after all
+            late = merged_as(repo, number)
+            if late is not None:
+                return landed_as(late)
         a = decide(o)
         log(logpath, {"pr": number, "event": a.kind, "decision": str(a), "main": o.main_sha, "head": o.head_sha})
         for_main = isinstance(a, Wait) and a.for_main
@@ -838,23 +960,22 @@ def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
             continue
         assert isinstance(a, Merge)
         q.settle(number, a.head)
-        # Recheck both commits just before merging (CLAUDE.md: recheck before merge).
-        o2 = observe(repo, number, recorded_main, recorded_head, moves)
-        if decide(o2) != a:
+        look = last_look(repo, number, recorded_main, recorded_head, moves)
+        if isinstance(look, ThrownLook):
+            log(logpath, {"pr": number, "event": "look-thrown", "why": look.why, "paused_s": round(look.paused.seconds)})
+            q.note(number, record.LookThrown(datetime.now(timezone.utc), look.why, round(look.paused.seconds)))
             continue
-        res = gh(["-X", "PUT", f"repos/{repo}/pulls/{number}/merge", "-f", "merge_method=merge", "-f", f"sha={a.head}"])
-        merge_sha: str = res["sha"]
-        # D2 (N1): the head was pinned; the base is checked after the fact: the merge's first parent must be the
-        # recorded main, else main moved between the recheck and the merge, and the landed pair went untested.
-        first_parent = gh([f"repos/{repo}/commits/{merge_sha}"])["parents"][0]["sha"]
-        log(logpath, {"pr": number, "event": "landed", "merge": merge_sha, "first_parent": first_parent})
-        q.landed(number, merge_sha)
-        if to_pair is not None:
-            log(logpath, {"pr": number, "event": "pairs", "none": "merged without a wait: no run to share"})
-        if first_parent != recorded_main:
-            return "stopped", (f"incident (N1): landed as {merge_sha[:10]} on {first_parent[:10]}, "
-                               f"not on the tested main {recorded_main[:10]}")
-        return "landed", merge_sha
+        if not isinstance(look, FreshLook):
+            continue
+        merged = send_merge(repo, number, look)
+        if isinstance(merged, Unanswered):
+            unanswered += 1
+            log(logpath, {"pr": number, "event": "merge-unanswered", "why": merged.why})
+            q.note(number, record.AnswerLost(datetime.now(timezone.utc), "not merged"))
+            if unanswered >= MAX_UNANSWERED:
+                return "stopped", f"{unanswered} merge requests got no answer: {merged.why}"
+            continue
+        return landed_as(merged)
 
 
 @dataclass
@@ -1003,12 +1124,40 @@ class Queue:
     def pick(self, waiting: list[record.Waiting], left: list[int]) -> record.Pick | record.Halt | None:
         return record.pick(waiting, left, None if self.by_age or not left else left[0], self.ahead)
 
+    def orders(self, by: int, this: int) -> Orders:
+        """What the two orders of these changes would cost (Q5)."""
+        git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        return compare_orders(main_sha(self.repo), self.seen[by].head, self.seen[this].head)
+
+    def overtake(self, choice: record.Pick, waiting: list[record.Waiting]) -> record.Halt | None:
+        """I13 Q5, Q6: what the oldest of the changes that `choice` goes before would lose is written in its record;
+        a Halt when that is more than it has and no reason was given."""
+        this = choice.passes[0]
+        ready = next(w.ready for w in waiting if w.pr == this)
+        assert ready is not None, "only a ready change is overtaken"
+        at = datetime.now(timezone.utc)
+        left = record.allowance_left(ready, at)
+        cost = record.OvertakeCost(at, choice.pr, choice.reason, left, None, None, None, None, None)
+        try:
+            o = self.orders(choice.pr, this)
+            cost = replace(cost, lands_in_min=round(o.by_first.minutes + o.this_second.minutes), by_first=o.by_first.modules,
+                           this_second=o.this_second.modules, this_first=o.this_first.modules, by_second=o.by_second.modules)
+        except OBSERVATION_ERRORS as e:
+            log(self.logpath, {"pr": this, "event": "overtake-cost", "error": str(e)[:300]})
+        halt = record.refuse_overtake(this, cost)
+        log(self.logpath, {"pr": this, "event": "overtake-cost", **record.encode(cost), "refused": halt is not None})
+        if halt is None:
+            self.note(this, cost)
+        return halt
+
     def choose(self) -> record.Pick | record.Halt | None:
         """The next change to land (K3)."""
         waiting = self.look(verify=True)
         choice = self.pick(waiting, self.left)
         log(self.logpath, {"event": "order", "ready": [[w.pr, None if w.ready is None else record.stamp(w.ready),
                                                         w.blocked] for w in waiting], "choice": str(choice)})
+        if isinstance(choice, record.Pick) and choice.passes:
+            choice = self.overtake(choice, waiting) or choice
         self.passes = choice if isinstance(choice, record.Pick) else None
         self.passed = {} if self.passes is None else {n: record.last_ready(self.seen[n].events) for n in self.passes.passes}
         return choice
@@ -1051,6 +1200,60 @@ class Queue:
                     self.note(n, e)
         except OBSERVATION_ERRORS as e:
             log(self.logpath, {"pr": front, "event": "meanwhile", "error": str(e)[:300]})
+
+
+# I13 Q5, Q7: the two orders of two changes, estimated. The minutes of a landing run are a straight line through the
+# fifteen landings of 22 December, 09:14 to 17:50 (merge-log.md 3.9 and 3.10; the residual's deviation is 3 minutes),
+# against the modules that its change reaches; between two landings the queue took a minute and a half.
+RUN_MIN: Final = 9.0
+MODULE_MIN: Final = 0.0205
+BETWEEN_MIN: Final = 1.5
+
+
+@dataclass(frozen=True)
+class Step:
+    """One landing in an order: the modules its refresh would build again, and its minutes."""
+    modules: int
+    minutes: float
+
+
+@dataclass(frozen=True)
+class Orders:
+    by_first: Step
+    this_second: Step
+    this_first: Step
+    by_second: Step
+
+
+def reached(rev: str, files: frozenset[str]) -> frozenset[str]:
+    """The modules of `rev` whose build depends on `files`: every one, when the build configuration is among them."""
+    if any(excluded_kind(p) == "toolchain" for p in files):
+        return frozenset(m for p in git("ls-tree", "-r", "--name-only", rev).splitlines() if (m := module_of(p)) is not None)
+    return rebuild_set(rev, files)
+
+
+def next_step(main: str, head: str) -> tuple[Step, str]:
+    """Landing `head` on `main`, and the commit that `main` would then be. What must be built again are the modules that
+    both the change and what landed since it was last tested reach: the rest is in the store of one side or the other."""
+    if ancestor_local(main, head):
+        return Step(0, BETWEEN_MIN), head
+    merged = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", main, head],
+                            capture_output=True, text=True, check=False)   # with .gitattributes: lists are joined
+    if merged.returncode != 0:
+        raise DoesNotMerge(f"{head[:10]} does not merge cleanly into {main[:10]}")
+    new = git("commit-tree", merged.stdout.split()[0], "-p", main, "-p", head, "-m", "An order, estimated: never to be pushed",
+              env=CANDIDATE_IDENTITY)
+    mine = change_files(main, head)
+    if is_docs_only(mine):
+        return Step(0, BETWEEN_MIN), new
+    modules = len(reached(new, mine) & reached(new, change_files(head, main)))
+    return Step(modules, BETWEEN_MIN + RUN_MIN + MODULE_MIN * modules), new
+
+
+def compare_orders(main: str, by: str, this: str) -> Orders:
+    by_first, after_by = next_step(main, by)
+    this_first, after_this = next_step(main, this)
+    return Orders(by_first, next_step(after_by, this)[0], this_first, next_step(after_this, by)[0])
 
 
 def closed_at(repo: str, number: int) -> datetime:
@@ -1734,6 +1937,7 @@ def self_test() -> int:
     assert required_passed(memo_going, frozenset()) is None and required_passed(memo_going, frozenset({MEMO_CHECK})) == at(9)
     assert required_passed((*passed, Check("audit", True, "failure", at(3))), frozenset()) is None
     self_test_queue()
+    self_test_last_look()
     self_test_regenerate()
     print("integrate: self-test passed (T6: behind main lands; conflict, moved head, red run stop)")
     return self_test_candidate()
@@ -1752,6 +1956,7 @@ def self_test_queue() -> None:
             for n in ready:
                 self.seen[n] = Seen(f"h{n}", n, (), ())
             self.down = False
+            self.takes: float | None = 0.0     # the minutes of each landing in either order; None: no estimate
             self.written: dict[int, tuple[record.Event, ...]] = {}
 
         def write(self, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int | None:
@@ -1759,6 +1964,11 @@ def self_test_queue() -> None:
                 raise ApiError("GitHub is down")
             self.written[number] = events
             return comment
+
+        def orders(self, by: int, this: int) -> Orders:
+            if self.takes is None:
+                raise DoesNotMerge("they conflict")
+            return Orders(*(Step(n, self.takes) for n in (1, 2, 3, 4)))
 
         def look(self, verify: bool = False) -> list[record.Waiting]:
             return [record.Waiting(n, t, len(record.overtakes_of(self.seen[n].events)),
@@ -1782,14 +1992,32 @@ def self_test_queue() -> None:
     three = {7: at(30), 8: at(10), 9: at(20)}
     assert land(Simulated(dict(three)), [7, 8, 9], True) == (0, [8, 9, 7])
     # By hand: 7 overtakes 8 and 9 once, without a reason; 9 would overtake 8 a second time.
-    q = Simulated(dict(three))
+    fresh = datetime.now(timezone.utc)
+    late = {7: fresh, 8: fresh - timedelta(minutes=20), 9: fresh - timedelta(minutes=10)}
+    q = Simulated(dict(late))
     assert land(q, [7, 9, 8], False) == (1, [7])
-    assert [type(e) for e in q.seen[8].events] == [record.Overtaken] and len(record.overtakes_of(q.seen[9].events)) == 1
+    assert [type(e) for e in q.seen[8].events] == [record.OvertakeCost, record.Overtaken] and len(record.overtakes_of(q.seen[9].events)) == 1
     # One change ahead, with its reason in the record of the one it passed; the rest by age.
     q = Simulated(dict(three), ahead={9: "7 builds on it"})
     assert land(q, [7, 8, 9], True) == (0, [9, 8, 7])
-    e = q.seen[8].events[0]
+    e = q.seen[8].events[1]
     assert isinstance(e, record.Overtaken) and (e.by, e.reason) == (9, "7 builds on it")
+    # I13 T4: 8 has 25 minutes left. An overtake that would take 26 is refused, and nothing is written; so is one whose
+    # cost can't be told; with a reason both go, and the record of the one overtaken says what was expected.
+    for takes in (13.0, None):
+        q = Simulated(dict(late))
+        q.takes = takes
+        assert land(q, [7, 8], False) == (1, []) and q.seen[8].events == ()
+        q = Simulated(dict(late), ahead={7: "8 builds on it"})
+        q.takes = takes
+        assert land(q, [7, 8], False) == (0, [7, 8])
+        c = q.seen[8].events[0]
+        assert isinstance(c, record.OvertakeCost) and (c.by, c.reason, c.left_min) == (7, "8 builds on it", 25), c
+        assert (c.lands_in_min, c.this_second) == ((26, 2) if takes else (None, None)), c
+    # A change of the build configuration reaches every module (the estimate needs no Lean, only this repository).
+    whole = reached("HEAD", frozenset({"lean-toolchain"}))
+    assert reached("HEAD", frozenset({"doc/CHECKS.md"})) == frozenset() and "KicsLean.Core" in whole, len(whole)
+    assert "KicsLean.Core" in reached("HEAD", frozenset({"KicsLean/Core.lean"})) < whole
     # A blocked change isn't overtaken; one that isn't ready is left, and the run says so.
     q = Simulated(dict(three), blocked={8: "PR 7"})
     assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()
@@ -1812,13 +2040,13 @@ def self_test_queue() -> None:
         globals().update(real)
     assert [type(e) for e in q.written[7]] == [record.Ready, record.Landed]
     # A change that became ready anew after the selection starts a new count.
-    q = Simulated(dict(three))
+    q = Simulated(dict(late))
     q.left = [7, 8]
     with contextlib.redirect_stdout(io.StringIO()):
         assert q.choose() == record.Pick(7, (8, 9), None)
         q.note(8, record.Ready(at(45), at(45), "h", "h", "", at(45), at(45), (), "same head"))
         q.landed(7, "m")
-    assert len(q.seen[8].events) == 1 and [type(e) for e in q.seen[9].events] == [record.Overtaken]
+    assert not record.overtakes_of(q.seen[8].events) and [type(e) for e in q.seen[9].events] == [record.Overtaken]
     # K6: the shadow takes the change that this run would land next: by age, by hand, or the one ahead; never one that
     # wasn't asked for, isn't ready or is blocked.
     q = Simulated(dict(three))
@@ -1856,6 +2084,164 @@ def self_test_queue() -> None:
         q.down = False
         q.note(8, record.Unblocked(at(41)))
     assert q.written[8] == q.seen[8].events and len(q.written[8]) == 2
+
+
+class FakeHub:
+    """One change on a pretended GitHub, on which `_integrate` runs with its real look and its real merge. `during`: what
+    happens while the late reads of a look go on, look by look; `answer`: what becomes of each merge request."""
+
+    def __init__(self, during: list[Callable[[FakeHub], None]], answer: list[Literal["ok", "lost", "lost, merged",
+                 "lost, merges late", "refused"]] | None = None) -> None:
+        self.main, self.head, self.merged = "m" * 40, "h" * 40, False
+        self.during, self.answer = during, answer or []
+        self.parents: list[str] = []
+        self.requests: list[tuple[str, str]] = []     # (main when it was sent, the pinned head)
+        self.late = False
+
+    def merge(self) -> None:
+        self.merged, self.parents = True, [self.main, self.head]
+        self.main = "z" * 40
+
+    def gh(self, args: list[str]) -> Any:
+        path = args[-1] if args[0] != "-X" else args[2]
+        if args[0] == "-X":
+            assert path.endswith("/merge"), args
+            self.requests.append((self.main, args[-1].removeprefix("sha=")))
+            what = self.answer.pop(0) if self.answer else "ok"
+            if what in ("ok", "lost, merged"):
+                self.merge()
+            self.late = what == "lost, merges late"
+            if what == "refused":
+                raise ApiError("gh: Head branch was modified (HTTP 409)")
+            if what != "ok":
+                raise ApiError("gh: HTTP 502")
+            return {"sha": "z" * 40}
+        if args[0].endswith("/commits/main"):
+            return {"sha": self.main}
+        if "/commits/" in args[0]:
+            return {"parents": [{"sha": p} for p in self.parents]}
+        out = {"head": {"sha": self.head}, "state": "closed" if self.merged else "open", "mergeable": True,
+               "merged": self.merged, "merge_commit_sha": "z" * 40}
+        if self.late:       # seen as not merged once more, then merged
+            self.late = False
+            self.merge()
+        return out
+
+    def late_read(self, *_: object) -> bool:
+        if self.during:
+            self.during.pop(0)(self)
+        return True
+
+
+def self_test_last_look() -> None:
+    """I13 T1 to T3, T5."""
+    m, h, new = "m" * 40, "h" * 40, "n" * 40
+    green = (Check("build", True, "success"), Check(REQUIRED_CHECK, True, "success"))
+
+    def quiet(_: FakeHub) -> None: ...
+
+    def pause(_: FakeHub) -> None:
+        main_checks.pause(0)
+
+    def move_main(hub: FakeHub) -> None:
+        hub.main = new
+
+    def move_head(hub: FakeHub) -> None:
+        hub.head = new
+
+    def both(*each: Callable[[FakeHub], None]) -> Callable[[FakeHub], None]:
+        def run(hub: FakeHub) -> None:
+            for f in each:
+                f(hub)
+        return run
+
+    def run(hub: FakeHub, **mutant: Any) -> tuple[Outcome, str, list[record.Event]]:
+        written: list[record.Event] = []
+
+        class Kept(Queue):
+            def note(self, number: int, *es: record.Event) -> None:
+                written.extend(es)
+
+            def settle(self, number: int, head: str) -> None: ...
+
+            def meanwhile(self, front: int, o: Obs) -> None: ...
+        fakes: dict[str, Any] = {
+            "gh": hub.gh, "codex_state": hub.late_read, "main_states": lambda *_: [], "backstop_red": lambda *_: None,
+            "ancestor": lambda _r, older, _n: older == m, "in_this_repository": lambda *_: True, "store_published": lambda *_: False,
+            "main_run_done": lambda *_: False, "main_change_code": lambda *_: True, "checks_on": lambda *_: green,
+            "docs_only": lambda *_: False, "advisory_checks": lambda *_: frozenset(), "selected_change": lambda *_: None, **mutant}
+        real = {n: globals()[n] for n in fakes}
+        globals().update(fakes)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                # A main that moved leaves the change behind it: the queue would wait and refresh. The test ends there.
+                return (*integrate(Kept("o/r", logpath=os.devnull, poll=0), 7), written)
+        except StopTest:
+            return "stopped", "behind the new main", written
+        finally:
+            globals().update(real)
+
+    class StopTest(Exception):
+        pass
+
+    def behind(*_: object) -> bool:
+        raise StopTest
+
+    def lands(hub: FakeHub, **mutant: Any) -> tuple[int, list[record.Event]]:
+        """It must land once, on the pair that was tested; the number of requests, and the notes."""
+        outcome, why, notes = run(hub, **mutant)
+        assert outcome == "landed" and hub.parents == [m, h], (outcome, why)
+        return len(hub.requests), notes
+    n, notes = lands(FakeHub([]))
+    assert n == 1 and [type(e) for e in notes] == [record.Selected, record.Landed], notes
+    # T1: `main`, or the head, moves in the last look (the second one), in a read that pauses and in one that doesn't.
+    for how in (move_main, move_head):
+        for within in (both(pause, how), how):
+            hub = FakeHub([quiet, within])
+            outcome, why, notes = run(hub, store_published=behind)
+            assert outcome == "stopped" and hub.requests == [], (how, why, hub.requests)
+            assert [type(e) for e in notes if isinstance(e, record.LookThrown)] == [record.LookThrown], notes
+    # T2: reads pause and nothing moved: the look is made again, until one is fresh.
+    n, notes = lands(FakeHub([quiet, pause, quiet, both(pause, pause), pause, quiet]))
+    assert n == 1 and len([e for e in notes if isinstance(e, record.LookThrown)]) == 2, notes
+    # T3: no answer, and merged as recorded; not merged, so from the look again; not merged yet, then merged.
+    assert lands(FakeHub([], ["lost, merged"]))[0] == 1
+    n, notes = lands(FakeHub([], ["lost", "ok"]))
+    assert n == 2 and [type(e) for e in notes if isinstance(e, record.AnswerLost)] == [record.AnswerLost]
+    assert lands(FakeHub([], ["lost, merges late"]))[0] == 1, "a request that is carried out late is not sent twice"
+    # ... merged with other parents: an incident.
+    hub = FakeHub([], ["lost, merged"])
+    asked = hub.gh
+
+    def slipped(args: list[str]) -> Any:      # main moves between the second reading and the write
+        if args[0] == "-X":
+            hub.main = new
+        return asked(args)
+    outcome, why, _ = run(hub, gh=slipped)
+    assert outcome == "stopped" and "incident" in why, why
+    # ... never answered: it stops. Refused: it stops at once.
+    hub = FakeHub([], ["lost"] * 9)
+    assert run(hub)[0] == "stopped" and len(hub.requests) == MAX_UNANSWERED
+    hub = FakeHub([], ["refused"])
+    assert run(hub)[0] == "stopped" and len(hub.requests) == 1
+    # T5: without the second reading, a `main` that moves in a read that doesn't pause is merged onto.
+    hub = FakeHub([quiet, move_main])
+    run(hub, store_published=behind, second_reading=lambda *_: SecondReading(h, m))
+    assert hub.requests == [(new, h)], "the mutant must send the request that T1 forbids"
+    # Q2: no fresh look can be made from a stale one, or from one that doesn't say "merge".
+    o = Obs(pr_open=True, main_sha=m, recorded_main=m, main_moves=0, head_sha=h, recorded_head=h, behind=False, mergeable=True,
+            store_published=False, main_run_done=False, main_red=None, main_change_code=True, checks=green, docs_only=False,
+            codex_clean=True)
+    same, none = SecondReading(h, m), main_checks.Paused()
+    FreshLook(o, same, none)
+    for bad in ((o, same, main_checks.Paused(1, 5.0)), (o, SecondReading(h, new), none), (o, SecondReading(new, m), none),
+                (replace(o, codex_clean=None), same, none)):
+        try:
+            FreshLook(*bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"a stale look was accepted: {bad[1:]}")
+    print("integrate: last look self-test passed (I13 T1 to T3, T5)")
 
 
 STAND_IN: Final = """import pathlib, sys
