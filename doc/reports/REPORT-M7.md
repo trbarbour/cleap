@@ -2,7 +2,7 @@
 
 22 December 2026 · brief: `doc/TASK-M7.md` (PR 317) · design: `doc/DESIGN.md` D41, D43 (not edited) · new modules: `Cleap/Bridge/M7One.lean`, `M7Least.lean`, `M7Fixed.lean`, `M7Any.lean`, `M7Alts.lean`, `M7Member.lean` · clients: `M7Client.lean`, `M7Max.lean` · tests: `M7Tests.lean`, `M7MaxTests.lean` · trace: `doc/trace/M7.md`
 
-**Status: M7.1 to M7.4 complete (@@M74@@). H1 to H4 hold; T1 to T7 pass, through the public commands.** M7.1 and M7.2 landed as one change (PR 322), M7.3 and M7.4 as another.
+**Status: M7.1 to M7.4 complete. H1 to H4 hold; T1 to T7 pass, through the public commands.** M7.1 and M7.2 landed as one change (PR 322), M7.3 and M7.4 as another.
 - **Near the root:** nothing changed in `Keys`, `Connect`, `Lift` or `Capability`.
 - **Axioms:** `propext` and `Quot.sound` only, pinned in `M7Tests` and `M7MaxTests`.
 
@@ -43,6 +43,14 @@ reason: each of the 2 alternatives excludes it:
   alternative 1 (left): the value fixes one private unknown, and with it guard 1 fails at a = 5 and b = 0 and above, where the other guards allow nothing smaller
   alternative 2 (right): the value fixes one private unknown, and with it guard 2 fails at a = 0 and b = 5 and above, where the other guards allow nothing smaller
 ```
+
+**M7.4, end to end, with no hand proof (acceptance 1).** `#logic_graph maxF public p q` generates, by step G13.3,
+
+```
+maxF.graph_iff : selGraph maxF.sel maxF.body (p, q) v ↔ ∃ a b, a ≤ p ∧ b ≤ q ∧ (b ≤ a ∧ v = a ∨ a ≤ b ∧ v = b)
+```
+
+(numbers written without `Val.ofNat`), `#logic_neg_table` the replies above. For a reader, `max_iff` in `M7MaxTests` restates it: the results are the `max a b` with `a ≤ p`, `b ≤ q`, which are the numbers up to `max p q`. `replies_graph` shows that the replies speak of the same graph: the certificate puts 5 outside it at (3, 3), and the member's numbers put 5 in it at (3, 9).
 
 ## 2. Findings
 

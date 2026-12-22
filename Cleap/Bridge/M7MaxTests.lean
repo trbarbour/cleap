@@ -15,6 +15,7 @@ and `M7Member`.
 
 open Cleap.Source (Val Total Derives Tm Env Ctx Ty)
 open Cleap.Bridge.NegTable
+open Cleap.Bridge.Graph (selGraph)
 open Cleap.Bridge.Alts
 open Cleap.Bridge.LineMember
 open Cleap.Bridge.M7Max
@@ -62,6 +63,46 @@ theorem t5_three :
         said (max3.reply (ask i 5) run3).outcome.status) = [.is [5, 0, 0], .is [0, 5, 0], .is [0, 0, 5], .not] ∧
     (linesCert? (Inp.env (max3.input 3 3 3)) (.ofNat 5) (lines max3.negQuery.body)).map List.length = some 3 := by
   decide +kernel
+
+/-! ## M7.4: the maximum, its graph and its replies -/
+
+/-- The generated statement of the graph: the numbers a user reads, each side with its own guard. -/
+example : type_of% @maxF.graph_iff = ∀ (p q v : Nat),
+    selGraph maxF.sel maxF.body (Val.ofNat p, Val.ofNat q, ()) (Val.ofNat v) ↔
+      ∃ a : Nat, ∃ b : Nat, a ≤ p ∧ b ≤ q ∧ ((b ≤ a ∧ v = a) ∨ (a ≤ b ∧ v = b)) := rfl
+
+/-- **It is the maximum** of any `a ≤ p` and `b ≤ q`; so the results are the numbers up to `max p q`. -/
+theorem max_iff (p q v : Nat) :
+    (selGraph maxF.sel maxF.body (Val.ofNat p, Val.ofNat q, ()) (Val.ofNat v) ↔
+      ∃ a b, a ≤ p ∧ b ≤ q ∧ v = max a b) ∧
+    (selGraph maxF.sel maxF.body (Val.ofNat p, Val.ofNat q, ()) (Val.ofNat v) ↔ v ≤ max p q) := by
+  have h1 : selGraph maxF.sel maxF.body (Val.ofNat p, Val.ofNat q, ()) (Val.ofNat v) ↔
+      ∃ a b, a ≤ p ∧ b ≤ q ∧ v = max a b := by
+    rw [maxF.graph_iff]
+    constructor
+    · rintro ⟨a, b, ha, hb, h | h⟩
+      · exact ⟨a, b, ha, hb, by rw [h.2, Nat.max_eq_left h.1]⟩
+      · exact ⟨a, b, ha, hb, by rw [h.2, Nat.max_eq_right h.1]⟩
+    · rintro ⟨a, b, ha, hb, rfl⟩
+      rcases Nat.le_total b a with h | h
+      · exact ⟨a, b, ha, hb, .inl ⟨h, Nat.max_eq_left h⟩⟩
+      · exact ⟨a, b, ha, hb, .inr ⟨h, Nat.max_eq_right h⟩⟩
+  refine ⟨h1, h1.trans ⟨?_, fun h => ?_⟩⟩
+  · rintro ⟨a, b, ha, hb, rfl⟩
+    exact Nat.max_le.mpr ⟨Nat.le_trans ha (Nat.le_max_left p q), Nat.le_trans hb (Nat.le_max_right p q)⟩
+  · rcases Nat.le_total q p with hq | hq
+    · rw [Nat.max_eq_left hq] at h; exact ⟨v, 0, h, Nat.zero_le _, (Nat.max_eq_left (Nat.zero_le _)).symm⟩
+    · rw [Nat.max_eq_right hq] at h; exact ⟨0, v, Nat.zero_le _, h, (Nat.max_eq_right (Nat.zero_le _)).symm⟩
+
+/-- **The replies speak of that graph**: the exclusion at `p = q = 3` is a non-member of it, and a member's
+unknowns put the value in it, by the replies' own evidence and not by the graph's statement. -/
+theorem replies_graph :
+    ¬ selGraph maxF.sel maxF.body (Val.ofNat 3, Val.ofNat 3, ()) (Val.ofNat 5) ∧
+    selGraph maxF.sel maxF.body (Val.ofNat 3, Val.ofNat 9, ()) (Val.ofNat 5) := by
+  refine ⟨fun h => t5_excl h.2, Total.ofNat 5, ?_⟩
+  have hm : (source maxF.negQuery.body (maxF.input 3 9) (.ofNat 5)).isSome = true := by decide +kernel
+  obtain ⟨m, -⟩ := Option.isSome_iff_exists.mp hm
+  exact m.reach.derives
 
 /-! ## T6: mutants -/
 
@@ -269,6 +310,12 @@ info: 'Cleap.Bridge.M7MaxTests.t5_three' depends on axioms: [propext, Quot.sound
 /--
 info: 'Cleap.Bridge.M7MaxTests.t6_exchanged' depends on axioms: [propext, Quot.sound]
 -/
+#guard_msgs in
+#print axioms max_iff
+/-- info: x -/
+#guard_msgs in
+#print axioms replies_graph
+/-- info: x -/
 #guard_msgs in
 #print axioms t6_exchanged
 /--
