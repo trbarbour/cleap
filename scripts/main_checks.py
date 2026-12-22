@@ -193,16 +193,38 @@ def read_again(attempt: int, error: str) -> float | None:
     return PAUSES[attempt] if attempt < (len(PAUSES) if OUTAGE.search(error) else 2) else None
 
 
+@dataclass(frozen=True)
+class Paused:
+    """How often reads of GitHub had to be tried again, and for how long, since this process began."""
+    times: int = 0
+    seconds: float = 0.0
+
+    def since(self, before: Paused) -> Paused:
+        return Paused(self.times - before.times, self.seconds - before.seconds)
+
+
+PAUSED: list[Paused] = [Paused()]     # the newest is the last: every reader pauses through `pause`
+
+
+def paused() -> Paused:
+    return PAUSED[-1]
+
+
+def pause(seconds: float) -> None:
+    PAUSED[:] = [Paused(paused().times + 1, paused().seconds + seconds)]
+    time.sleep(seconds)
+
+
 def gh_json(path: str) -> Any:
     attempt = 0
     while True:
         out = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=False)
         if out.returncode == 0:
             return json.loads(out.stdout)
-        pause = read_again(attempt, out.stderr)
-        if pause is None:
+        wait = read_again(attempt, out.stderr)
+        if wait is None:
             raise RuntimeError(f"gh api {path}: {out.stderr.strip()}")
-        time.sleep(pause)
+        pause(wait)
         attempt += 1
 
 

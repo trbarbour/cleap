@@ -68,6 +68,8 @@ class Told:
     built_first: int                # modules compiled by each
     built_second: int
     status: int
+    whole_s: float | None = None    # one clock from the start of the race to the verdict, changing the store included (I13 Q8);
+                                    # None: a log from before step I13
 
 
 def render(t: Told) -> str:
@@ -80,7 +82,7 @@ def parse_line(line: str) -> Told | None:
     if m is None:
         return None
     d: dict[str, Any] = json.loads(m.group(1))
-    if set(d) != {f.name for f in fields(Told)} or set(d["fetch"]) != {f.name for f in fields(Fetch)}:
+    if set(d) | {"whole_s"} != {f.name for f in fields(Told)} or set(d["fetch"]) != {f.name for f in fields(Fetch)}:
         raise ValueError(f"not an early build's line: {line[:200]}")
     return Told(**{**d, "fetch": Fetch(**d["fetch"])})
 
@@ -228,6 +230,10 @@ def stop_fetch(early: Path) -> Fetch:
 
 
 def race(command: list[str], early: Path, store: Path, outputs: Path, poll: float = 0.5) -> Told:
+    began = time.monotonic()
+
+    def whole() -> float:
+        return round(time.monotonic() - began, 1)
     arrived = early / STORE
     first_s, built_first = 0.0, 0
     if not arrived.is_dir():
@@ -241,12 +247,13 @@ def race(command: list[str], early: Path, store: Path, outputs: Path, poll: floa
         status = first.stop() if status is None else first.end()
         first_s, built_first = first.seconds(), first.built
         if status is not None:     # the ordinary build ended, green or red, before anything was changed
+            verdict_s = whole()
             seen = stop_fetch(early)
             outcome: Outcome = "broken" if seen.failed else "none" if seen.run is None and seen.lookup_s is not None else "late"
             if not early.is_dir():
                 outcome = "none"
             shutil.rmtree(early, ignore_errors=True)
-            return Told(outcome, seen, first_s, 0.0, built_first, 0, status)
+            return Told(outcome, seen, first_s, 0.0, built_first, 0, status, verdict_s)
         print(f"The early build's store is complete: the ordinary build was stopped after {first_s:.0f} s", flush=True)
     seen = stop_fetch(early)
     for old in (store, outputs):
@@ -255,9 +262,9 @@ def race(command: list[str], early: Path, store: Path, outputs: Path, poll: floa
     store.parent.mkdir(parents=True, exist_ok=True)
     os.rename(arrived, store)
     second = Build(command, store)
-    status = second.end()
+    status, verdict_s = second.end(), whole()
     shutil.rmtree(early, ignore_errors=True)
-    return Told("used", seen, first_s, second.seconds(), built_first, second.built, status)
+    return Told("used", seen, first_s, second.seconds(), built_first, second.built, status, verdict_s)
 
 
 def summary(t: Told) -> str:
@@ -345,6 +352,10 @@ def self_test() -> int:
             # Never merged: the store is the early build's alone or the ordinary one alone, and so are the outputs.
             assert left == (["whole"] if told.outcome == "used" else ["a", "b", "ordinary"]), left
             assert not (work / "early").exists() and (told.outcome != "used" or not any((work / "out").iterdir()))
+            # Q8: one clock around both builds and the change of store between them.
+            assert told.whole_s is not None and told.whole_s >= round(told.first_s + told.second_s - 0.2, 1), told
+            old = render(told).replace(f', "whole_s": {told.whole_s}', "")     # a log from before step I13
+            assert old != render(told) and parse_line(old) == replace(told, whole_s=None)
             assert parse_line(render(told)) == told == parse_line("2026-12-22T11:00:00.1Z " + render(told))
             return told
         red_green = ((False, 0), (True, 1))

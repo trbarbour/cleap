@@ -10,7 +10,9 @@ the ready queue's length, landings per busy hour, runner minutes per landing (a 
 these the ones on heads that no review or check refers to), the last gate that applied (`all green`, the memo
 comparison, the review) and the time from it to the merge (I10 K3), the two figures of N3 (doc/integration/PLAN.md),
 the longest wait, the overtakes, both clocks, from the first readiness and from the latest (I12 L11), the wait for
-a planned prerequisite apart (L10), and for each early build what it cost and saved, signed, with three rates (I12 L7, L8).
+a planned prerequisite apart (L10), and for each early build what it cost and saved, signed, with three rates (I12 L7, L8),
+beside the ordinary builds of the same tree (I13 Q8). A last table has every landing between the first and the last given
+(I13 Q9): one that conflicted, or landed alone, is in it whether it is in the list or not.
 
 Usage:
     scripts/merge-log.py [--repo OWNER/NAME] [--hold PR:START:END ...] [--pair COMMIT:RUN[:ATTEMPT] ...] PR [PR ...]
@@ -158,6 +160,11 @@ class Landing:
     recorded: bool = False          # the readiness is the event that integrate.py wrote, not a reconstruction (K1)
     unused_minutes: float = 0.0     # of `superseded_minutes`, those on heads that nothing refers to (I11 K2)
     events: tuple[record.Event, ...] = ()
+    mended: bool = False            # a merge of `main` on it was resolved or edited by hand
+
+    @property
+    def open_to_landing(self) -> float:
+        return minutes(self.merged - self.opened)
 
     @property
     def approval_to_landing(self) -> float:
@@ -414,7 +421,7 @@ def landing(repo: str, number: int, prev_landing: datetime | None,
     unused = sum(m for sha, m in minutes_on.items() if sha != head and not record.head_was_used(sha, segment, receipts, events))
     return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, tl.approved, tl.selected,
                    tl.refresh, tl.refresh_pushed, tl.refresh_kind, lrun, last_check, runner,
-                   sum(minutes_on.values()) - runner, gate, tl.stages, tl.notes, written is not None, unused, events)
+                   sum(minutes_on.values()) - runner, gate, tl.stages, tl.notes, written is not None, unused, events, any(k not in REVIEW_KEPT for k in kinds.values()))
 
 
 @dataclass(frozen=True)
@@ -500,6 +507,34 @@ def report(ls: list[Landing]) -> str:
     return "\n".join(lines)
 
 
+def alone(x: Landing, every: list[Landing]) -> bool:
+    """No other change was ready while this one was."""
+    return all(y.number == x.number or y.merged <= x.approved or y.approved >= x.merged for y in every)
+
+
+def every_landing(every: list[Landing], series: list[int]) -> list[str]:
+    """I13 Q9: all landings of the time, beside the series that is compared with earlier rounds."""
+    def what(x: Landing) -> str:
+        said = [t for t, c in (("conflict", x.mended), ("alone", alone(x, every)), ("not in the series", x.number not in series)) if c]
+        return ", ".join(said) or "-"
+    lines = ["", "| every landing | opened | landed | opening to landing | first ready to landing | |", "|" + "---|" * 6]
+    lines += [f"| {x.number} | {hm(x.opened)} | {hm(x.merged)} | {x.open_to_landing:.0f} | {x.first_to_landing:.0f} | {what(x)} |" for x in every]
+    lines.append("")
+    for name, xs in (("Every landing", every), ("The series", [x for x in every if x.number in series])):
+        for clock, vs in (("opening", [x.open_to_landing for x in xs]), ("the first readiness", [x.first_to_landing for x in xs])):
+            lines.append(f"- {name} ({len(xs)}), from {clock} to landing: median {median(vs):.1f} min, longest {max(vs, default=0):.0f}"
+                         + (f", within 45 minutes {sum(v <= 45 for v in vs)} of {len(vs)}" if clock != "opening" else ""))
+    return lines
+
+
+def landed_between(first: str, last: str) -> list[int]:
+    """The pull requests that landed on `main` from the merge `first` to the merge `last`, in order."""
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], capture_output=True, check=True)
+    out = subprocess.run(["git", "log", "--first-parent", "--reverse", "--format=%s", f"{first}^1..{last}"], capture_output=True,
+                         text=True, check=True).stdout
+    return [int(m.group(1)) for m in re.finditer(r"^Merge pull request #(\d+) ", out, re.M)]
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # I12.3: what the early builds cost and saved (L7 to L9).
 
@@ -529,6 +564,17 @@ class Pair:
     verdict_min: float | None = None   # from the run's start to its `all green`
     main_state: str = "-"          # `main`'s own run on the landed commit
     main_minutes: float = 0.0
+    main_build_s: float | None = None  # `main`'s own build of the landed commit, and what it compiled
+    main_compiled: int = 0
+
+    @property
+    def like(self) -> list[float]:
+        """Q8: how long the ordinary builds took that compiled what this one would have: of the very tree, from the caches
+        that hold what landed before (the early build itself; `main`'s own, where it compiled about as much)."""
+        if not self.exact or not self.early_ok or self.early_compiled == 0:
+            return []
+        near = self.main_build_s is not None and abs(self.main_compiled - self.early_compiled) <= 0.1 * self.early_compiled
+        return [self.early_build_s] + ([self.main_build_s] if near and self.main_build_s is not None else [])
 
     @property
     def fate(self) -> Fate:
@@ -598,17 +644,22 @@ def pair_report(pairs: list[Pair], strays: list[float]) -> list[str]:
         rows.append(f"| {p.pr}{' (by hand)' if p.by_hand else ''} | {p.front} | {'yes' if p.exact else 'no'} | {p.fate}{': ' + why if why else ''} | "
                     f"{s(f.lookup_s)} / {s(f.wait_s)} / {s(f.fetch_s)} / {s(f.unpack_s)} | {made} | {minutes(p.end - p.start):.1f} | "
                     f"{s(p.verdict_min)} | {p.early_minutes:.0f} | {p.main_state}, {p.main_minutes:.0f} | "
+                    f"{s(None if p.told is None else p.told.whole_s)} | {', '.join(s(x) for x in p.like) or '-'} | "
                     f"{saving(p):+.1f}{' (r)' if p.told is None else ''} |")
     good = [p for p in pairs if p.exact]
     replayed = [p for p in pairs if p.told is None]
     fates = [p.fate for p in good]
     lines = ["", "| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / "
              "ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | "
-             "saved, min |", "|" + "---|" * 11, *rows, "",
+             "start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |", "|" + "---|" * 13, *rows, "",
              f"Early builds: {len(pairs)} with a run to serve, {len(strays)} without one. Predicted exactly: {len(good)} of {len(pairs)}. "
              f"There when wanted: {sum(p.there for p in good)} of {len(good)}. Used: {fates.count('used')} of {len(good)}.",
-             f"Saved, signed: {sum(map(saving, pairs)):+.1f} min in all, for {sum(p.early_minutes for p in pairs) + sum(strays):.0f} runner minutes "
+             f"Saved, signed, by estimate: {sum(map(saving, pairs)):+.1f} min in all, for {sum(p.early_minutes for p in pairs) + sum(strays):.0f} runner minutes "
              f"of early builds, {sum(strays):.0f} of them for no run."]
+    clocked = [(p.told.whole_s, p.like) for p in good if p.told is not None and p.told.whole_s is not None and p.like]
+    if clocked:
+        lines.append(f"By one clock, against ordinary builds of the same tree on other machines ({len(clocked)} pairs): from "
+                     f"{sum(min(like) - w for w, like in clocked) / 60:+.1f} to {sum(max(like) - w for w, like in clocked) / 60:+.1f} min.")
     if replayed:
         lines.append(f"(r): replayed from the recorded times, as the race would have gone; had the run waited for its early build, "
                      f"{sum(map(saving_if_waited, replayed)):+.1f} min on these instead of {sum(map(saving, replayed)):+.1f}.")
@@ -634,6 +685,14 @@ def tree_of(repo: str, commit: str) -> str:
     return str(gh_json(f"repos/{repo}/git/commits/{commit}")["tree"]["sha"])
 
 
+def one_build(jobs: list[dict[str, Any]]) -> tuple[float, int] | None:
+    """The seconds and the job of one whole build: the newest `Build` step that succeeded, never several added up. `jobs`:
+    in the order they ran."""
+    done = [(minutes(need(ts(x["completed_at"]), "step") - need(ts(x["started_at"]), "step")) * 60, int(j["id"]))
+            for j in jobs for x in j["steps"] if x["name"] == "Build" and x["conclusion"] == "success"]
+    return done[-1] if done else None
+
+
 def pair_of(repo: str, pr: int, front: int, commit: str, run: int, attempt: int | None, by_hand: bool,
             merge: str | None) -> Pair | None:
     """What GitHub shows of the early build of `commit` and of the pull request's run that it was meant for; None when
@@ -647,18 +706,19 @@ def pair_of(repo: str, pr: int, front: int, commit: str, run: int, attempt: int 
     early = gh_json(f"repos/{repo}/actions/runs?head_sha={commit}&event=push&per_page=20")["workflow_runs"]
     ended = max((need(ts(e["updated_at"]), "early build") for e in early
                  if e["status"] == "completed" and e["conclusion"] != "cancelled"), default=None)
-    own = [j for e in early for j in gh_pages(f"repos/{repo}/actions/runs/{e['id']}/jobs", "jobs")]
-    steps = [x for j in own for x in j["steps"] if x["name"] == "Build" and x["completed_at"]]
-    build_s = sum(minutes(need(ts(x["completed_at"]), "step") - need(ts(x["started_at"]), "step")) * 60 for x in steps)
+    own = one_build([j for e in sorted(early, key=lambda e: int(e["id"])) for j in gh_pages(f"repos/{repo}/actions/runs/{e['id']}/jobs", "jobs")])
     mains = [] if merge is None else [x for x in gh_json(f"repos/{repo}/actions/runs?head_sha={merge}&event=push&per_page=20")["workflow_runs"]
                                       if x["name"] == CI_WORKFLOW]
     state = "-" if merge is None else main_checks.verdict(a for x in mains for a in main_checks.attempts_of(repo, x))[0]
     began = need(ts(r["run_started_at"]), "run")
+    main_own = one_build([j for x in sorted(mains, key=lambda x: int(x["id"]))
+                          for j in gh_pages(f"repos/{repo}/actions/runs/{x['id']}/jobs", "jobs") if j["name"] == BUILD_CHECK])
     return Pair(pr, front, by_hand, tree_of(repo, r["head_sha"]) == tree_of(repo, commit), ended,
-                any(e["conclusion"] == "success" for e in early), build_s, sum(runner_minutes_of(repo, e["id"]) for e in early),
-                sum(compiled_by(repo, j["id"]) for j in own), need(ts(build["started_at"]), "build"), need(ts(build["completed_at"]), "build"),
+                any(e["conclusion"] == "success" for e in early), 0.0 if own is None else own[0], sum(runner_minutes_of(repo, e["id"]) for e in early),
+                0 if own is None else compiled_by(repo, own[1]), need(ts(build["started_at"]), "build"), need(ts(build["completed_at"]), "build"),
                 told_by(repo, build["id"]), minutes(need(ts(green["completed_at"]), "verdict") - began) if green and green["completed_at"] else None,
-                state, sum(runner_minutes_of(repo, x["id"]) for x in mains))
+                state, sum(runner_minutes_of(repo, x["id"]) for x in mains), None if main_own is None else main_own[0],
+                0 if main_own is None else compiled_by(repo, main_own[1]))
 
 
 def cost_of(repo: str, commit: str) -> float:
@@ -762,8 +822,20 @@ def self_test() -> int:
     assert overtakes(ages) == {296: [], 298: [], 300: [], 304: [], 299: [296, 298, 300, 304]}
     assert overtakes([Age(1, T("10:05"), T("10:00"), T("10:20")), Age(2, T("10:02"), T("10:20"), T("10:30"))]) == {1: [], 2: []}
     self_test_pairs(T)
+    self_test_every(T)
     print("merge-log: self-test passed (readiness capped, conflict resolution, recorded waits, holds, overtakes, shadow)")
     return 0
+
+
+def self_test_every(T: Callable[[str], datetime]) -> None:
+    """I13 Q9: a conflicted and a lone landing are in the table, and the series beside it is unchanged by them."""
+    def one(n: int, opened: str, ready: str, merged: str, mended: bool = False) -> Landing:
+        return Landing(n, "", T(opened), T(merged), "", T(opened), T(ready), T(ready), None, None, "none", None, None, 0, 0, None, mended=mended)
+    every = [one(1, "10:00", "10:20", "10:30"), one(2, "10:00", "10:25", "10:50"), one(3, "09:00", "11:00", "12:00", True)]
+    text = "\n".join(every_landing(every, [1, 2]))
+    assert "| 3 | 09:00 | 12:00 | 180 | 60 | conflict, alone, not in the series |" in text and "| 1 | 10:00 | 10:30 | 30 | 10 | - |" in text, text
+    assert "Every landing (3), from the first readiness to landing: median 25.0 min, longest 60, within 45 minutes 2 of 3" in text, text
+    assert "The series (2), from opening to landing: median 40.0 min, longest 50" in text, text
 
 
 def self_test_pairs(T: Callable[[str], datetime]) -> None:
@@ -796,6 +868,17 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     assert replace(good, told=slow).fate == "late" and saving(replace(good, told=slow)) == -0.5, "it was being fetched: at most all of it"
     broken = early_build.Told("broken", early_build.Fetch(run=5, lookup_s=3, fetch_s=20, failed=True, why="x"), 300, 0, 9, 0, 0)
     assert replace(good, told=broken).fate == "unused" and saving(replace(good, told=broken)) == -23 / 60
+    # I13 Q8: one clock, against the ordinary builds of the same tree that compiled about as much.
+    clock = replace(used, told=early_build.Told("used", fetched, 60, 30, 4, 0, 0, 100.0), main_build_s=600, main_compiled=41)
+    assert clock.like == [420, 600] and replace(clock, main_compiled=9).like == [420] and replace(clock, exact=False).like == []
+    # One build is the measure: of two runs of one commit the newest that succeeded, not their sum, nor one that failed.
+    def job(n: int, start: str, end: str, how: str) -> dict[str, Any]:
+        return {"id": n, "steps": [{"name": "Set up job", "conclusion": "success", "started_at": None, "completed_at": None},
+                                   {"name": "Build", "conclusion": how, "started_at": f"2026-12-22T{start}:00Z", "completed_at": f"2026-12-22T{end}:00Z"}]}
+    runs = [job(1, "10:00", "10:09", "success"), job(2, "10:00", "10:07", "success"), job(3, "10:00", "10:20", "failure")]
+    assert one_build(runs) == (420.0, 2) and one_build(runs[2:]) is None
+    said = "\n".join(pair_report([clock, used], []))
+    assert "(1 pairs): from +5.3 to +8.3 min." in said and "| 100 | 420, 600 | +5.5 |" in said, said
     text = "\n".join(pair_report([red, used, other, replace(late, by_hand=True)], [12.0]))
     assert "for 48 runner minutes of early builds, 12 of them for no run" in text and "for 7 runner" in "".join(pair_report([], [7.0]))
     assert "Predicted exactly: 3 of 4. There when wanted: 1 of 3. Used: 1 of 3." in text and "1 so far, no red and no late and no unused one;" in text, text
@@ -850,6 +933,11 @@ def main(argv: list[str]) -> int:
         prev = x.merged
     print(report(ls))
     print("\n".join(early_builds(args.repo, ls, args.pair)))
+    known = {x.number: x for x in ls}
+    ends = [str(gh_json(f"repos/{args.repo}/pulls/{n}")["merge_commit_sha"]) for n in (args.prs[0], args.prs[-1])]
+    numbers = landed_between(*ends)
+    assert set(args.prs) <= set(numbers), "a landing that `main` doesn't show"
+    print("\n".join(every_landing([known.get(n) or landing(args.repo, n, None, holds.get(n, [])) for n in numbers], args.prs)))
     return 0
 
 
