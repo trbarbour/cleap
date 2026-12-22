@@ -399,7 +399,7 @@ allocation data. -/
 def hoistRoots (roots : Roots) (pubs : List PubBinder) : MetaM Roots := do
   let pos := pubs.map (·.pos)
   let last := (pos.getLast?).getD 0
-  let mut out : Roots := {}
+  let mut out : Roots := { three := roots.three }
   for (k, v) in roots.toList do
     let k' := match (List.range (last + 1)).find? (fun j => k == unknownPath j) with
       | some j => unknownPath (hoistedPos pos j)
