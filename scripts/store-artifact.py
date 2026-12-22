@@ -15,6 +15,7 @@ and says so.
 Usage:
     scripts/store-artifact.py find --repo OWNER/NAME --tree TREE [--prefix PREFIX] [--main main]
     scripts/store-artifact.py name --tree TREE
+    scripts/store-artifact.py shadow-name --tree TREE      (I11 K6: a store that nothing may read)
     scripts/store-artifact.py --self-test
 
 `find` prints `found=true|false`, `run=<id>`, `name=<artifact name>` and `reason=<text>` lines, ready
@@ -28,6 +29,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from pathlib import Path
 from typing import Any, Final
 
 GOOD_EVENTS: Final = ("pull_request", "push")
@@ -35,10 +37,18 @@ WORKFLOW: Final = ".github/workflows/ci.yml"
 # The store's namespace, as in ci.yml's cache keys (CB1). The tree hash already fixes the toolchain (the file
 # lean-toolchain is in the tree); the runner's OS and architecture are part of the name, as in the cache keys.
 PREFIX: Final = "lakestore-v3-Linux-X64"
+# I11 K6: the shadow runs' workflow and the name of their store. Nothing reads one: no reader asks for the name, and
+# `refusal` admits only runs of ci.yml whose head has landed.
+SHADOW_WORKFLOW: Final = ".github/workflows/shadow.yml"
+SHADOW_PREFIX: Final = "shadowstore-v3-Linux-X64"
 
 
 def artifact_name(tree: str, prefix: str = PREFIX) -> str:
     return f"{prefix}-tree-{tree}.tar.zst"
+
+
+def shadow_name(tree: str) -> str:
+    return f"{SHADOW_PREFIX}-tree-{tree}.tar.zst"
 
 
 @dataclass(frozen=True)
@@ -150,10 +160,21 @@ def self_test() -> int:
         ("a cancelled run", replace(ok, conclusion="cancelled")),
         ("a workflow_dispatch run", replace(ok, event="workflow_dispatch")),
         ("another workflow's run", replace(ok, workflow=".github/workflows/audit-full.yml")),
+        ("a shadow run, whatever landed (I11 T5)", replace(ok, event="push", workflow=SHADOW_WORKFLOW)),
         ("a head that did not land (T4: a closed pull request)", replace(ok, head_sha="b" * 40)),
     ]
     for what, c in cases:
         assert refusal(c, repo, landed) is not None, f"admitted {what}"
+    # I11 T5: a shadow run's store has a name that no reader asks for, and its workflow writes no cache.
+    tree = "c" * 40
+    assert shadow_name(tree) != artifact_name(tree) and not shadow_name(tree).startswith("lakestore")
+    root = Path(__file__).resolve().parent.parent
+    shadow = (root / SHADOW_WORKFLOW).read_text()
+    assert "store-artifact.py shadow-name" in shadow and "store-artifact.py name" not in shadow
+    assert "actions/cache" not in shadow, "a shadow run must not write a cache"
+    for f in [*(root / ".github").rglob("*.yml"), *(root / "scripts").glob("*.py"), *(root / "scripts").glob("*.sh")]:
+        if f.name not in ("shadow.yml", Path(__file__).name):
+            assert SHADOW_PREFIX not in f.read_text() and "shadow-name" not in f.read_text(), f"{f} names a shadow's store"
     # The newest admissible wins; refused newer ones are reported.
     fork_newer = replace(ok, artifact_id=2, created_at="2026-12-21T11:00:00Z", run_id=11, head_repo="mallory/r")
     older = replace(ok, artifact_id=3, created_at="2026-12-21T09:00:00Z", run_id=9)
@@ -185,6 +206,8 @@ def main(argv: list[str]) -> int:
     f.add_argument("--main", default="main")
     nm = sub.add_parser("name")
     nm.add_argument("--tree", required=True)
+    sn = sub.add_parser("shadow-name")
+    sn.add_argument("--tree", required=True)
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
@@ -194,6 +217,8 @@ def main(argv: list[str]) -> int:
         return 2
     if args.cmd == "name":
         print(artifact_name(args.tree))
+    elif args.cmd == "shadow-name":
+        print(shadow_name(args.tree))
     else:
         print("\n".join(find(args.repo, args.tree, args.prefix, args.main)))
     return 0

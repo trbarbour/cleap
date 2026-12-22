@@ -1,4 +1,4 @@
-# half: a
+# group: b
 . scripts/checks-lib.sh
 
 # 5. The audit's inventory (E4.3, C4, C6), against the built environment: a job that misses modules

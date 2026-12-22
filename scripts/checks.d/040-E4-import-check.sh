@@ -1,4 +1,4 @@
-# half: a
+# group: b
 . scripts/checks-lib.sh
 
 # 4. Step E4 (doc/TASK-E4.md C11): the import check on the inventory, end to end, on a scratch copy
