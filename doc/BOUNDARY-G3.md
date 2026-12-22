@@ -2,7 +2,7 @@
 
 22 December 2026 · Step V22.3 (`doc/TASK-V22.md` W4) · For `List.filter` (step V21) and `List.zipWith` (step V22)
 
-Production refuses a unit that hands a function containing a recursive call to a matcher (refusal G3), because one written call could stand for several. Two commands prove, for a unit, what that refusal protects: `#logic_g3_class` (`Cleap/Bridge/V20G3Class.lean`) and `#logic_nested_class` (`Cleap/Bridge/V22Class.lean`). Production still refuses both units. This page says what a change of production would rest on today.
+Production refuses a unit that hands a function containing a recursive call to a matcher (refusal G3), because one written call could stand for several. Two commands prove, for a unit, what that refusal protects: `#logic_g3_class` (`Cleap/Bridge/V20G3Class.lean`) and `#logic_nested_class` (`Cleap/Bridge/V22Class.lean`). Production refuses `List.zipWith`, and `List.filter` too unless `Cleap/Bridge/V24Checker.lean` is imported: there refusal G3, and no other, is withdrawn for a unit of `List.filter`'s class (step V24, `doc/reports/REPORT-V24.md` section 4). Nothing in the library imports it. This page says what a change of production rests on.
 
 ## 1. What the kernel proves
 

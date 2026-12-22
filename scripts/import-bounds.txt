@@ -27,3 +27,10 @@ Audit.Types | Audit.Library | it reads each module's own category (step I9), not
 Audit.Contract | Audit.Library | as above
 Cleap.Bridge.E5Registration | Audit.Library | the fixtures of the generators; the census is E9Tests's
 Cleap.Bridge.P18Tests | Audit.Inventory | it tests the table with a small list of its own
+#
+# Step V24 (doc/TASK-V24.md S6): production may ask the decision for `List.filter`'s class, so it rests on no test.
+Cleap.Bridge.V24Checker | Cleap.Tests.Basic | the decision must not rest on what tests derive
+Cleap.Bridge.V24Checker | Cleap.Bridge.V20Fixtures | the decision must not rest on fixtures
+Cleap.Bridge.V24Checker | Cleap.Bridge.V23Lams | the decision must not rest on the units it is tested on
+Cleap.Bridge.V24Checker | Cleap.Bridge.V20G3Class | the decision must not rest on commands that print about a unit
+Cleap.Bridge.V24Checker | Cleap.Bridge.V23Class | the decision must not rest on commands that print about a unit
