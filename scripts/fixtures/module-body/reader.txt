@@ -1,0 +1,22 @@
+
+open Lean Cleap.Meta in
+meta def say (env : Environment) (n : Name) : String := match bodyOf env n with
+  | .value _ => "value"
+  | .unavailable .defn => "unavailable, declared as a definition"
+  | .unavailable .thm => "unavailable, declared as a theorem"
+  | .unavailable _ => "unavailable, declared otherwise"
+  | .isAxiom => "axiom"
+  | .none => "no body by its kind"
+  | .unknown => "unknown"
+
+open Lean Cleap.Meta in
+run_cmd do
+  let env ← getEnv
+  let lines := [`hidden, `shown, `law, `assumed, `sealed, `T, `T.mk, mkPrivateNameCore `X.Subject `helper].map fun n =>
+    s!"{privateToUserName n}: {say env n}"
+  let whole := match requireBodies env with
+    | .ok _ => "accepted"
+    | .error e => if (e.splitOn "are not available").length == 2 then "refused, bodies not available" else e
+  -- The plain reading that `bodyOf` replaces: three of these aren't axioms.
+  let plain := [`hidden, `shown, `law, `assumed, `sealed].filter fun n => (env.find? n).any (· matches .axiomInfo _)
+  logInfo m!"{"\n".intercalate lines}\na walk over the whole environment: {whole}\nshown as axioms by Lean: {plain}"
