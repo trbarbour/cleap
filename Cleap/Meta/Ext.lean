@@ -170,11 +170,16 @@ def Tier.describe : Tier → String
 /-- Declared tiers: function (a skeleton or an existing definition) ↦ tier. -/
 initialize tierExt : MapExt Tier ← registerMapExt `Cleap.Meta.tierExt
 
-/-! ## Where a lifted binder comes from (step P20, doc/TASK-P20.md)
+/-! ## Where a lifted binder comes from (steps P20 and P21, doc/TASK-P20.md, doc/TASK-P21.md)
 
 Explanation data (R3): written by the lifter beside each declaration it generates and read only when
 a reason is shown. No generator, classification or pin reads it; erasing it
-(the test option `eraseOrigins` of `Cleap.Meta.Atomic`) changes only what is printed. -/
+(the test option `eraseOrigins` of `Cleap.Meta.Atomic`) changes only what is printed.
+
+**Two identities** (step P21, R5). A reason's coordinate (`Cleap.Meta.MonoTac.BinderRef`) identifies a
+binder in the lifted statement. A position here identifies where that binder comes from **in this
+revision of the source only**: an edit that moves the definition's subterms changes it, so it is no
+name to keep across revisions. Spellings identify nothing. -/
 
 /-- **A binder of a source definition** (R1, R4): the definition (its public name) and the binder's
 position in the definition's value. The position is the identity; the spelling is shown and never
@@ -231,17 +236,75 @@ def GenRole.render : GenRole → String
   | .eta => "eta parameter"
   | .inst => "instance"
 
-/-- **The origin of a lifted binder** (R1, R2): one source binder, or a role with its ordinal among
-the binders of that role made while lifting `decl`. -/
+/-- **A `match` of a source definition** (step P21, R1): the definition (its public name) and the
+position in its value of the matcher applied up to its last alternative (what it is applied to after
+that, if anything, doesn't change the position). Valid in one revision, like `SourceBinder.pos`. -/
+structure SourceMatch where
+  decl : Name
+  pos : SubExpr.Pos
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- One part of a pattern (step P21, R1). -/
+inductive PatternPart where
+  /-- A constructor, followed by its `arity` arguments. -/
+  | ctor (name : Name) (arity : Nat)
+  /-- A number literal. -/
+  | lit (n : Nat)
+  /-- A variable by the source's spelling; `none` for `_`. Shown and never compared. -/
+  | var (spelling : Option String)
+  /-- A part that is none of these (an inaccessible term). -/
+  | other
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- **A pattern** as its path of constructors, outermost first (step P21, R1): each constructor is
+followed by the parts of its arguments, left to right, so the arities give the tree back. -/
+abbrev Pattern := Array PatternPart
+
+/-- A pattern as the source writes it: constructors by their short names, an applied one in
+parentheses when it is an argument. Read from the last part to the first; a part takes its arguments
+off the stack of what is already read. -/
+def Pattern.render (p : Pattern) : String :=
+  let stack := p.foldr (init := ([] : List (String × Bool))) fun part stack =>
+    match part with
+    | .ctor n arity =>
+      let args := (stack.take arity).map fun (s, applied) => if applied then s!"({s})" else s
+      (" ".intercalate (n.getString! :: args), arity != 0) :: stack.drop arity
+    | .lit n => (toString n, false) :: stack
+    | .var s => (s.getD "_", false) :: stack
+    | .other => ("_", false) :: stack
+  " ".intercalate (stack.map (·.1))
+
+#guard Pattern.render #[.ctor `N.succ 1, .ctor `N.succ 1, .var (some "w")] == "succ (succ w)"
+#guard Pattern.render #[.ctor `P.mk 2, .ctor `N.succ 1, .var none, .ctor `N.zero 0] == "mk (succ _) zero"
+
+/-- **An alternative of a source match** (step P21, R1): its number, from 0, and one pattern for each
+value matched. The number is the identity. -/
+structure Alternative where
+  index : Nat
+  patterns : Array Pattern
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- An alternative's patterns, as the source writes them. -/
+def Alternative.render (a : Alternative) : String :=
+  ", ".intercalate (a.patterns.toList.map Pattern.render)
+
+/-- **The origin of a lifted binder** (R1, R2): one source binder; a role with its ordinal among
+the binders of that role made while lifting `decl`; or, for a continuation whose match is in the
+source (step P21), that match and the alternatives the continuation stands for: one, or several when
+the compiled match hasn't told them apart yet where the continuation is called (all of them given).
+`path` is the constructors that lead to it in the generated matcher, outermost first, and `split` says
+that its one alternative has other continuations in that matcher (a wildcard, say). -/
 inductive BinderOrigin where
   | source (b : SourceBinder)
   | generated (decl : Name) (role : GenRole) (ordinal : Nat)
+  | branch (site : SourceMatch) (alts : Array Alternative) (path : Array Name) (split : Bool) (ordinal : Nat)
   deriving Inhabited, BEq, ToJson, FromJson
 
 /-- The same origin, spelling aside (R4). -/
 def BinderOrigin.same : BinderOrigin → BinderOrigin → Bool
   | .source a, .source b => a.same b
   | .generated d r i, .generated d' r' i' => d == d' && r == r' && i == i'
+  | .branch s _ _ _ i, .branch s' _ _ _ i' => s == s' && i == i'
   | _, _ => false
 
 /-- **What is known of a lifted binder's origin** (R2, R6): one origin; several candidates, all of
@@ -279,6 +342,13 @@ def SourceBinder.render (b : SourceBinder) : String :=
 def BinderOrigin.render : BinderOrigin → String
   | .source b => b.render
   | .generated d r i => s!"generated {r.render} {i} of `{d}`"
+  | .branch site alts path split i =>
+    let case := " then ".intercalate (path.toList.map fun c => s!"`{c.getString!}`")
+    match alts with
+    | #[a] => s!"the branch `{a.render}` of the match in `{site.decl}`" ++
+        (if split then s!", for {case}" else "")
+    | _ => s!"generated continuation {i} of the match in `{site.decl}`, for {case}, of ambiguous " ++
+        s!"alternative: {" or ".intercalate (alts.toList.map fun a => s!"`{a.render}`")}"
 
 /-- **The origins of one lifted declaration**: `params[i]` for its `i`-th parameter (implicit ones
 included), and, for the pilot of P20.3, each `fun` of its body by the name the lifter gave the

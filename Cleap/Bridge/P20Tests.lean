@@ -92,8 +92,8 @@ run_cmd do
   unless f₁.spelling == some "f" && f₂.spelling == some "f" && !f₁.same f₂ && f₁.param? == some 0 &&
       f₂.param? == some 1 do throwError "T1: shadowing"
   -- Continuations put before a parameter: `b` is still `b`.
-  expectRow ``two.M1.L [s!"generated fuel 1 of `{me}.two`", s!"generated continuation 0 of `{me}.two`",
-    s!"generated continuation 1 of `{me}.two`", s!"the parameter `b` of `{me}.two`"]
+  expectRow ``two.M1.L [s!"generated fuel 1 of `{me}.two`", s!"the branch `succ p, zero` of the match in `{me}.two`",
+    s!"the branch `succ q, succ r` of the match in `{me}.two`", s!"the parameter `b` of `{me}.two`"]
   -- The body's own order of parameters (`plus.G` puts the matched one last).
   expectRow ``plus.G [s!"generated recursive knot 0 of `{me}.plus`", s!"generated fuel 0 of `{me}.plus`",
     s!"the parameter `b` of `{me}.plus`", s!"the parameter `a` of `{me}.plus`"]
@@ -130,8 +130,8 @@ run_cmd do
   expectShown ``P17Tests.rf.L "the parameter `f` of `Cleap.Bridge.P17Tests.rf` (local "
   -- One conjunct of a mutual group's statement.
   expectShown ``ev.L "the parameter `f` of `Cleap.Bridge.P20Tests.ev` (local "
-  -- A binder the lifter made up is called what it is.
-  expectShown ``two.M1.L "generated continuation 0 of `Cleap.Bridge.P20Tests.two` (local "
+  -- A continuation is called by its branch (step P21).
+  expectShown ``two.M1.L "the branch `succ p, zero` of the match in `Cleap.Bridge.P20Tests.two` (local "
 
 /-! ## T4: inside a body -/
 
