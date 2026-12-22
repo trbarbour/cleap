@@ -105,3 +105,30 @@ The error in P4's estimate was to count edits of one file at a time. A boundary 
 
 1. **The trial of two changes is parked.** The queue is short (three at most) and a landing takes about seven minutes, so a pair would save about that, and none has been eligible. No candidate lands, the dry run and its script stay, `CLAUDE.md` needs no amendment, and the log records whether a pair would have been admitted, so that the question can be reopened on evidence. The move to an organization falls away with it. This supersedes point 1 of section 6.
 2. **A refresh that only regenerates generated files keeps the earlier review,** when the integrator's merge differs from a conflict-free one only in the files that `lake exe inventory --write` writes, and running that command again changes nothing. `doc/CHECKS.md` rule 5 says so; `scripts/integrate.py` learns it in step I10.
+
+## 8. After step I10 (22 December)
+
+Figures: `doc/integration/merge-log.md` section 3.8, with its corrected table; `doc/reports/REPORT-I10.md`; `doc/REVIEW-I10-V21-A6-G11-M5-P20-E14.md` section 1, whose replay and self-test figures were recomputed and agree.
+
+**What I10 changed.** No refresh had a conflict (four of twelve before). The memo comparison takes 14 minutes (53 before). From the last gate to the merge, 0.7 minutes.
+
+**What the round showed.** Both targets were missed: a median of 23 minutes, eight of ten within 45, the longest 105. Seven changes became ready between 04:43 and 05:44, and each held the front for 9 to 23 minutes. Section 4 rejected staying serial (option G) for this reason and the trial of two changes was meant as the answer; no pair was ever eligible. So the question is how to serve a burst with one change landing at a time.
+
+| Option | Longest wait | Within 45 min | Cost |
+| --- | ---: | ---: | --- |
+| As it was | 105 | 8 of 10 | |
+| H. Oldest ready first | 60 | 7 of 10 | None |
+| I. Self-tests two minutes shorter | 93 | 9 of 10 | One more machine |
+| J. The next change built while the front one is checked | 90 | 9 of 10 | A build for each landing in a burst |
+| H and J | 42 | 10 of 10 | |
+| H, I and J | 40 | 10 of 10 | |
+
+(The burst replayed with each change's observed service time. The model's assumptions are in `doc/TASK-I11.md`.)
+
+- **H alone counts worse** by the 45 minutes, because it spreads the wait. It is adopted all the same: the old order hid one wait of 105 minutes behind a better count. The longest wait is reported from now on beside N3's two figures.
+- **J is overlap, not batching.** A change lands alone. A front change that fails wastes one build and delays nothing. Every check runs on the actual base; the only thing reused is compiled modules, which Lake finds by the hash of their inputs (CB1). It is not the review's proposal to reuse a verdict on an equal tree, which would need more.
+- What J needs that isn't allowed today: CB2 admits a store only from a run whose head has landed. The proposal is one more case: a run of this repository whose tree is the very tree under test.
+
+**Next** (`doc/TASK-I11.md`): readiness recorded once; H; the sampled memo comparison out of the build's tail (30 to 55 seconds with nothing beside it); three groups; J measured in shadow, with nothing reading its store.
+
+**For Tim to decide, when the shadow's figures are in:** may a refresh restore the store of J's run? Nothing depends on the answer before then.
