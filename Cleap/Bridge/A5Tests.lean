@@ -508,7 +508,7 @@ info: 'Cleap.Bridge.A5Tests.h2_pub' does not depend on any axioms
 #guard_msgs in #print axioms h2_pub
 
 /--
-info: 'Cleap.Bridge.AbsCases.proposeS_eq' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.AbsCases.proposeS_eq' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms proposeS_eq
 
