@@ -78,4 +78,4 @@ For `List.filter`'s class, `#logic_occurrences` (`Cleap/Bridge/V23Class.lean`) m
 
 Still trusted: that the term is the source's meaning; the comparison of the other arms, the matcher and the fuel level with the class's equations (`V21Exact.exactly`); Lean's compilation of the arm, which the kernel checks for its value only; and that compiled code keeps the bindings.
 
-**Two accounts can share an error in what they start from.** The lifter and `sourceTerm` both read Lean's pre-definition of the source. Where Lean has changed that before it is stored, both read the change (`doc/reports/REPORT-V23.md`, finding 2).
+**Two accounts can share an error in what they start from.** The lifter and `sourceTerm` both read Lean's pre-definition of the source. Where Lean has changed that before it is stored, both read the change (`doc/reports/REPORT-V23.md`, finding 2). The one case found is mended in the front end of `@[logic]`, which now compares the body declared with the one written.
