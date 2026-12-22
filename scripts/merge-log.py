@@ -407,7 +407,7 @@ class Age:
 
 def overtakes(ages: list[Age]) -> dict[int, list[int]]:
     """For each change, the changes that went before it though it was ready first: `b` overtook `a` when `b` landed
-    first and `a` was older and already ready when `b` was selected (K3; blocks are in the record, not here)."""
+    first and `a` was older and already ready when `b` was selected. For a change with no record: a block isn't known."""
     return {a.pr: [b.pr for b in ages if b.merged < a.merged and a.ready < b.ready and a.ready <= b.selected] for a in ages}
 
 
@@ -416,7 +416,9 @@ def median(xs: list[float]) -> float:
 
 
 def report(ls: list[Landing]) -> str:
+    # A recorded change: what the queue wrote, which knows of blocks. Else reckoned from the times.
     over = overtakes([Age(x.number, x.approved, x.selected, x.merged) for x in ls])
+    over.update({x.number: [e.by for e in x.events if isinstance(e, record.Overtaken)] for x in ls if x.recorded})
     head = ["PR", "opened", "ready", "selected", "refresh", "landed", "ready to landing", "overtaken by",
             "last gate", "last gate to landing", *CAUSES, "runner min", "superseded runs min", "of them unused", "landing run"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]

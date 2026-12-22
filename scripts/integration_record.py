@@ -313,11 +313,14 @@ def pick(waiting: Sequence[Waiting], allowed: Collection[int], by_hand: int | No
     """K3. The next change: the oldest ready one that is not blocked, unless a change of `ahead` (with the reason: others
     depend on it) is ready, or `by_hand` names it. `allowed`: the changes this run may land. A change that goes before
     an older one that is ready and not blocked overtakes it; one overtake for each change, the second halts the
-    queue. None: nothing to land."""
+    queue, and so does a change named by hand that is blocked. None: nothing to land."""
     age = {w.pr: (w.ready, w.pr) for w in waiting if w.ready is not None and w.blocked is None}
     mine = sorted((p for p in age if p in allowed), key=lambda p: age[p])
     if by_hand is not None:
         chosen = by_hand
+        by = next((w.blocked for w in waiting if w.pr == chosen), None)
+        if by is not None:
+            return Halt(f"PR {chosen} is blocked by {by}")
     else:
         if not mine:
             return None
@@ -417,6 +420,7 @@ def self_test() -> int:
     # A blocked change is passed without being overtaken, and is first again when the block ends.
     held = [replace(ws[0], blocked="PR 9"), *ws[1:]]
     assert pick(held, every, None, {}) == Pick(2, (), None)
+    assert isinstance(pick(held, every, 1, {}), Halt), "a blocked change named by hand must not land"
     assert pick(held, {1}, None, {}) is None and pick([], every, None, {}) is None
     # An older ready change that this run may not land is overtaken all the same.
     assert pick(ws, {2, 3}, None, {}) == Pick(2, (1,), None)

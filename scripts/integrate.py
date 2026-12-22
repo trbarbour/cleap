@@ -839,6 +839,7 @@ class Seen:
     head: str
     comment: int | None
     events: tuple[record.Event, ...]
+    saved: tuple[record.Event, ...]            # what the comment holds: behind `events` after a failed write
     segment: tuple[str, ...] = ()              # `frozen_and_after`, once the head's checks were green
     ready: record.Ready | None = None
 
@@ -855,11 +856,27 @@ class Queue:
         self.shadowed: set[str] = set()        # the front heads a shadow run was considered for
         self.passes: record.Pick | None = None
 
+    def write(self, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int | None:
+        return comment if self.dry else save_record(self.repo, number, comment, events)
+
     def save(self, number: int, events: tuple[record.Event, ...]) -> None:
+        """Takes the events and writes what the comment lacks. A failed write is logged; the next save, or the next look
+        at the change, writes all of it."""
         s = self.seen[number]
-        if events != s.events and not self.dry:
-            s.comment = save_record(self.repo, number, s.comment, events)
         s.events = events
+        if s.events != s.saved:
+            try:
+                s.comment = self.write(number, s.comment, s.events)
+                s.saved = s.events
+            except OBSERVATION_ERRORS as e:
+                log(self.logpath, {"pr": number, "event": "record", "unsaved": str(e)[:300]})
+
+    def load(self, number: int, head: str) -> Seen:
+        """Reads the record from GitHub once: this run is its one writer, and a new comment may be listed late."""
+        s = self.seen.get(number)
+        comment, events, saved = (*load_record(self.repo, number), None) if s is None else (s.comment, s.events, s.saved)
+        self.seen[number] = Seen(head, comment, events, events if saved is None else saved)
+        return self.seen[number]
 
     def note(self, number: int, *new: record.Event) -> None:
         """Appends to the change's record."""
@@ -867,7 +884,7 @@ class Queue:
             return
         try:
             if number not in self.seen:
-                self.seen[number] = Seen("", *load_record(self.repo, number))
+                self.load(number, "")
             self.save(number, (*self.seen[number].events, *new))
         except OBSERVATION_ERRORS as e:
             log(self.logpath, {"pr": number, "event": "record", "error": str(e)[:300]})
@@ -876,9 +893,7 @@ class Queue:
         """The change's record, with its `Ready` written when the change has just become ready (K1: once)."""
         s = self.seen.get(number)
         if s is None or s.head != head:
-            # Read once: this run is the record's one writer, and GitHub may list a new comment late.
-            comment, events = load_record(self.repo, number) if s is None else (s.comment, s.events)
-            s = self.seen[number] = Seen(head, comment, events)
+            s = self.load(number, head)
             if s.events:   # a refresh keeps the readiness recorded before it, whatever its own checks do
                 s.segment = tuple(frozen_and_after(self.repo, number))
                 s.ready = record.ready_of(s.events, s.segment)
@@ -888,6 +903,7 @@ class Queue:
             if s.ready is not None:
                 log(self.logpath, {"pr": number, "event": "ready", "at": record.stamp(s.ready.at), "head": s.ready.head})
                 self.save(number, (*s.events, s.ready))
+        self.save(number, s.events)   # again, if an earlier write failed
         return s
 
     def blocker(self, number: int, head: str, main: str, open_prs: set[int]) -> str | None:
@@ -1664,10 +1680,15 @@ def self_test_queue() -> None:
             super().__init__("o/r", logpath=os.devnull, **kw)
             self.open = ready
             for n in ready:
-                self.seen[n] = Seen(f"h{n}", n, ())
+                self.seen[n] = Seen(f"h{n}", n, (), ())
+            self.down = False
+            self.written: dict[int, tuple[record.Event, ...]] = {}
 
-        def save(self, number: int, events: tuple[record.Event, ...]) -> None:
-            self.seen[number].events = events
+        def write(self, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int | None:
+            if self.down:
+                raise ApiError("GitHub is down")
+            self.written[number] = events
+            return comment
 
         def look(self, verify: bool = False) -> list[record.Waiting]:
             return [record.Waiting(n, t, record.overtakes_of(self.seen[n].events),
@@ -1703,6 +1724,17 @@ def self_test_queue() -> None:
     q = Simulated(dict(three), blocked={8: "PR 7"})
     assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()
     assert land(Simulated({7: None, 8: at(10)}), [7, 8], True) == (1, [8])
+    q = Simulated(dict(three), blocked={7: "PR 8"})
+    assert land(q, [7, 8], False) == (1, [])   # by hand too
+    # An event whose write failed is written with the next one, or by the next look at the change.
+    q = Simulated(dict(three))
+    with contextlib.redirect_stdout(io.StringIO()):
+        q.down = True
+        q.note(8, record.Landed(at(40), "m"))
+        assert q.written == {} and q.seen[8].events == (record.Landed(at(40), "m"),)
+        q.down = False
+        q.note(8, record.Unblocked(at(41)))
+    assert q.written[8] == q.seen[8].events and len(q.written[8]) == 2
 
 
 STAND_IN: Final = """import pathlib, sys
