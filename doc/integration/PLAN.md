@@ -101,7 +101,7 @@ The error in P4's estimate was to count edits of one file at a time. A boundary 
 
 **Next, in order** (`doc/TASK-I10.md`): the two classification gaps; one file for each contribution in the self-tests and the examples, since those shared files cause the conflicts and most refusals of a pair; the memo comparison under 20 minutes. Then the stage before approval, which is now the longest: its parts are measured first.
 
-**For Tim to decide:**
+**Decided by Tim, 21 December:**
 
-1. **Park the trial of two changes?** Recommended. The queue is short (three at most) and a landing takes about seven minutes, so a pair would save about that, and none has been eligible. Parked means: no candidate lands, the dry run and its script stay, `CLAUDE.md` needs no amendment, and the log records whether a pair would have been admitted, so that the question can be reopened on evidence. The move to an organization falls away with it.
-2. **May a refresh that only regenerates generated files keep the earlier review?** Recommended: yes, when the integrator's merge differs from a conflict-free one only in the files that `lake exe inventory --write` writes, and running that command again changes nothing. `doc/CHECKS.md` rule 5 asks for a new review until this is decided.
+1. **The trial of two changes is parked.** The queue is short (three at most) and a landing takes about seven minutes, so a pair would save about that, and none has been eligible. No candidate lands, the dry run and its script stay, `CLAUDE.md` needs no amendment, and the log records whether a pair would have been admitted, so that the question can be reopened on evidence. The move to an organization falls away with it. This supersedes point 1 of section 6.
+2. **A refresh that only regenerates generated files keeps the earlier review,** when the integrator's merge differs from a conflict-free one only in the files that `lake exe inventory --write` writes, and running that command again changes nothing. `doc/CHECKS.md` rule 5 says so; `scripts/integrate.py` learns it in step I10.
