@@ -647,6 +647,18 @@ Cleap.Bridge.V18KeyBase.keyed.G: the validator refuses (`Cleap.Bridge.V18KeyBase
 #record_parallel Cleap.Bridge.V18KeyForge
 
 /--
+info: Cleap.Bridge.V23Lams:
+Cleap.Bridge.V23Lams.inside.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V23Lams.inside.G` has a function containing a recursive call handed to `@Cleap.Bridge.V23Lams.inside.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V23Lams.inside.G.eq_def` would stand for several calls; refused (step V13 G3))
+Cleap.Bridge.V23Lams.listFirst.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V23Lams.listFirst.G` has a function containing a recursive call handed to `@Cleap.Bridge.V23Lams.listFirst.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V23Lams.listFirst.G.eq_def` would stand for several calls; refused (step V13 G3))
+Cleap.Bridge.V23Lams.nested.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V23Lams.nested.G` has a function containing a recursive call handed to `@Cleap.Bridge.V23Lams.nested.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V23Lams.nested.G.eq_def` would stand for several calls; refused (step V13 G3))
+Cleap.Bridge.V23Lams.redex.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V23Lams.redex.G` has a function containing a recursive call handed to `@Cleap.Bridge.V23Lams.redex.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V23Lams.redex.G.eq_def` would stand for several calls; refused (step V13 G3))
+Cleap.Bridge.V23Lams.reject.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V23Lams.reject.G` has a function containing a recursive call handed to `@Cleap.Bridge.V23Lams.reject.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V23Lams.reject.G.eq_def` would stand for several calls; refused (step V13 G3))
+Cleap.Bridge.V23Lams.takeOrStop.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V23Lams.takeOrStop.G` has a function containing a recursive call handed to `@Cleap.Bridge.V23Lams.takeOrStop.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V23Lams.takeOrStop.G.eq_def` would stand for several calls; refused (step V13 G3))
+-/
+#guard_msgs in
+#record_parallel Cleap.Bridge.V23Lams
+
+/--
 info: Cleap.Tests.Admissible:
 Cleap.Tests.Admissible.apps.G: the validator has no record (unknown receiver `head_1`); production accepts
 Cleap.Tests.Admissible.queryChoice.L (no level): the validator refuses (the use at [0] in the unit's body is inside a function value handed to `List.L.cons`, whose calls of it are not modelled)

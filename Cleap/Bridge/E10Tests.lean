@@ -35,16 +35,17 @@ open Cleap.Std (N)
 
 /-! ## T1: an unrelated declaration under the name `q.graph_iff` -/
 
-/-- A result by choice: outside the readable fragment. (Until step M5 this query returned `w`, and
-was outside because of its two private unknowns, which are now read.) -/
+/-- A local binding of a guarded term: outside the readable fragment. (Until step M5 this query returned
+`w`, and was outside because of its two private unknowns; until step G13 it returned `w <|> x`. Both are
+read now.) -/
 @[logic] def relW : N := let x : N := free; let w : N := free; let z : N := free;
-  let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> (w <|> x)
+  let y : N := free; let r : N := (atom!(z = w) &> w); atom!(x + 1 ≤ y) &> atom!(w = x + y) &> r
 
 /--
-info: #logic_graph Cleap.Bridge.E10Tests.relW: public inputs x : N, y : N (in this order); private bindings: free w, z
+info: #logic_graph Cleap.Bridge.E10Tests.relW: public inputs x : N, y : N (in this order); private bindings: free w, z; other r
 observation: the result, of type N
 relW.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.E10Tests.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term
+Cleap.Bridge.E10Tests.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding of something that is not a value of the inputs (a result that is not built from the inputs (`guard`))); the claims stay over the source term
 -/
 #guard_msgs in #logic_graph relW public x y
 
@@ -67,7 +68,7 @@ info: #logic_graph_sound Cleap.Bridge.E10Tests.relW:
 
 /-- The statement a user might prove for `relV` (here, trivially, the graph itself). -/
 @[logic] def relV : N := let x : N := free; let w : N := free; let z : N := free;
-  let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> (w <|> x)
+  let y : N := free; let r : N := (atom!(z = w) &> w); atom!(x + 1 ≤ y) &> atom!(w = x + y) &> r
 
 #guard_msgs (drop info) in #logic_graph relV public x y
 
@@ -85,7 +86,7 @@ info: #logic_graph_sound Cleap.Bridge.E10Tests.relV:
 
 /-- A second query, for the registered case. -/
 @[logic] def relU : N := let x : N := free; let w : N := free; let z : N := free;
-  let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> (w <|> x)
+  let y : N := free; let r : N := (atom!(z = w) &> w); atom!(x + 1 ≤ y) &> atom!(w = x + y) &> r
 
 #guard_msgs (drop info) in #logic_graph relU public x y
 
@@ -163,7 +164,7 @@ error: #logic_graph: `Cleap.Bridge.E10Tests.relN_read2` can't be registered as t
 
 /-- The registration's registration check (D29): it records, and emits nothing. -/
 @[logic] def relR : N := let x : N := free; let w : N := free; let z : N := free;
-  atom!(w = x) &> atom!(z = w) &> (w <|> x)
+  let r : N := (atom!(z = w) &> w); atom!(w = x) &> r
 
 #guard_msgs (drop info) in #logic_graph relR public x
 

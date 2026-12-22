@@ -1,1 +1,12 @@
+Cleap.Std.N.q16PipeLet.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.byTactic.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.even2.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.nested.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.odd2.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.piped.L: internal 1 over future frames; public: fixed; no call site observed uses one
 Cleap.Tests.Q16.rec1.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.twoCalls.L: internal 1 over future frames; public: fixed; a call site uses a proper extension
+Cleap.Tests.Q16.unused.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.viaLet.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.viaRedex.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Q16.withFun.L: internal 3 over future frames; public: future, fixed; a call site uses a proper extension

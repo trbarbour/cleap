@@ -25,7 +25,7 @@ finding 1). A logic definition `P` goes through three steps:
    LogicSkel.P`, every stub to its skeleton, `P.match_1 ↦ LogicSkel.P.match_1`. The matchers
    are re-added under their new names, and the skeletons are declared from the renamed
    pre-definitions by Lean's own `addPreDefinitions`, so they are compiled by structural
-   recursion again.
+   recursion again. Lean must not change a body on the way: see "Redexes over a recursive call".
 3. **Lift.** The skeletons are recorded (D6) and declared tier 1 (D20), and lifted (`Lift`).
    Attributes other than `logic` are applied to the public lifted declaration `P.L`
    (`@[logic, simp]` keeps `simp`), and a doc comment goes to `P.L` too.
@@ -352,6 +352,67 @@ def renameConsts (ren : NameMap Name) (e : Expr) : Expr :=
     | .const n ls => (ren.find? n).map (Expr.const · ls)
     | _ => none
 
+/-! ### Redexes over a recursive call (D27, Q16)
+
+Before it compiles a recursion, Lean's `addPreDefinitions` beta-reduces every redex `(fun x => b) a`
+whose arguments are all applications of the constants being defined (`betaReduceLetRecApps`; it is
+meant for the applications that a `let rec` leaves). In a logic definition that turns one shared call
+into several. An application that the elaborator marked as a recursive call isn't reduced, so an
+ordinary definition keeps its redexes. Three things keep them here:
+
+* `markRecArgs` marks the arguments again before the skeletons are declared, since the pre-definitions
+  that step 1 gives back carry no marks;
+* `lostRedex?` refuses a redex whose argument the elaborator itself left unmarked in step 1 (it does
+  for `k |>.f`): Lean has reduced that one before anything here can read it;
+* `checkDeclared` compares each declared skeleton with the body it was declared from, and refuses any
+  difference, whichever step of Lean's made it. -/
+
+/-- `e` with the arguments of every redex that are applications of one of `names` marked as recursive
+calls, as Lean's elaborator marks them. The marks are erased when the definition is declared. -/
+def markRecArgs (names : Array Name) (ref : Syntax) (e : Expr) : CoreM Expr :=
+  Core.transform e (post := fun e => do
+    if e.isApp && e.getAppFn.isLambda then
+      let mark := fun (a : Expr) =>
+        if a.getAppFn.constName?.any names.contains then mkRecAppWithSyntax a ref else a
+      return .done (mkAppN e.getAppFn (e.getAppArgs.map mark))
+    return .continue)
+
+/-- `e` without what `addPreDefinitions` may change and the lifter doesn't read: metadata, and whether
+a `let` is marked non-dependent. -/
+def withoutMarks (e : Expr) : CoreM Expr :=
+  Core.transform e (post := fun e => return .done <| match e with
+    | .mdata _ b => b
+    | .letE n t v b _ => .letE n t v b false
+    | e => e)
+
+/-- Refuses if Lean declared the skeleton `skel` with another body than `intended`. -/
+def checkDeclared (pub skel : Name) (intended : Expr) : CoreM Unit := do
+  let env ← getEnv
+  let declared? := match Structural.eqnInfoExt.find? env skel with
+    | some info => some info.value
+    | none => (env.find? skel).bind (·.value?)
+  let some declared := declared? | throwError "logic: internal: the skeleton of `{pub}` was not declared"
+  unless (← withoutMarks declared) == (← withoutMarks intended) do
+    throwError "logic: Lean changed the body of `{pub}` while declaring it, which could lose the \
+      sharing of a value (D27). The body written:{indentExpr intended}\nThe body declared:{indentExpr declared}"
+
+/-- A redex of the source whose arguments are all calls of the definitions being elaborated, with none
+of them marked as a recursive call: `addPreDefinitions` has reduced it. Read from the elaborator's
+information trees, which hold every term as it was elaborated. -/
+def lostRedex? (trees : PersistentArray InfoTree) : Option Syntax :=
+  trees.foldl (init := none) fun found? t => t.foldInfo (init := found?) fun ctx info found? =>
+    match info with
+    | .ofTermInfo i =>
+      let e := (Lean.instantiateMVarsCore ctx.mctx i.expr).1
+      let isRec := fun (a : Expr) => match a.getAppFn with
+        | .fvar x => (i.lctx.find? x).any (·.isAuxDecl)
+        | _ => false
+      if e.isApp && e.getAppFn.isLambda && e.getAppArgs.all isRec then
+        -- The innermost syntax with a position: outer terms may elaborate to the same redex.
+        if i.stx.getPos?.isSome then some i.stx else found? <|> some i.stx
+      else found?
+    | _ => found?
+
 /-- Elaborates a logic group (see the module doc). `cmd` is the declaration or `mutual` block
 to elaborate in step 1. -/
 def elabLogicGroupCore (cmd : Syntax) (members : Array LogicMember) : CommandElabM Unit := do
@@ -363,8 +424,14 @@ def elabLogicGroupCore (cmd : Syntax) (members : Array LogicMember) : CommandEla
   let surface := [OpenDecl.explicit `failed ``Logic.failed, OpenDecl.explicit `free ``Logic.free]
   let result? ← withStubs pubs cmd do
     let stubs := (← getEnv)
+    let trees0 := (← getInfoTrees).size
     withScope (fun sc => { sc with openDecls := surface ++ sc.openDecls }) (elabCommand wrapped)
     if Atomic.errorCount (← get).messages > errors0 then return none
+    let trees := (← getInfoTrees).toArray.toSubarray trees0 |>.toArray.toPArray'
+    if let some stx := lostRedex? trees then
+      throwErrorAt stx "logic: Lean reduces this application of a written function to a recursive \
+        call, which would lose the sharing of the call's value (D27). Write the call as `f x`, or bind \
+        it with `let`"
     let env1 ← getEnv
     let mut infos : Array (LogicMember × ConstantInfo × Expr) := #[]
     for m in members do
@@ -423,9 +490,13 @@ def elabLogicGroupCore (cmd : Syntax) (members : Array LogicMember) : CommandEla
          modifiers := { computeKind := .noncomputable }, declName := m.skel, binders := mkNullNode,
          type := renameConsts ren ci.type, value := renameConsts ren v,
          termination := .none } : PreDefinition)
+    let skels := members.map (·.skel)
     liftTermElabM do
-      addPreDefinitions (← getLCtx, ← getLocalInstances) preDefs
-  if Atomic.errorCount (← get).messages > errors0 then return
+      let marked ← preDefs.mapM fun d => return { d with value := ← markRecArgs skels d.ref d.value }
+      addPreDefinitions (← getLCtx, ← getLocalInstances) marked
+    if Atomic.errorCount (← get).messages > errors0 then return
+    for (m, d) in members.zip preDefs do
+      liftCoreM <| withRef m.ref <| checkDeclared m.pub m.skel d.value
   -- Step 3: record, declare tier 1, lift, apply the other attributes to the lifted declaration.
   for m in members do
     modifyEnv fun env => skeletonExt.addEntry env (m.pub, m.skel)
