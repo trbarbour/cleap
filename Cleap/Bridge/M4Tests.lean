@@ -263,7 +263,7 @@ error: source%: the recursive call must be on the predecessor, with the other pa
 info: #logic_graph Cleap.Bridge.M4Tests.maxLo: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 maxLo.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.M4Tests.maxLo.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term
+maxLo.graph_iff: at the input lo, hi, the number v is in the graph exactly when ∃ y, y ≤ hi ∧ (lo ≤ y ∧ v = y ∨ y ≤ lo ∧ v = lo) (on numbers: nested existentials in binding order, one per private binder: y; step G9.1)
 -/
 #guard_msgs in
 #logic_graph maxLo public lo hi

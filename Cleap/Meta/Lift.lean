@@ -255,6 +255,44 @@ structure BodyCtx where
   higher-order parameter (step V16.3). -/
   params : Array FVarId := #[]
 
+/-! ### Marks on calls (step P22.1)
+
+A call that returns a function is written `cleap_call% k (…)` in the lifter's output, so that its place
+in the elaborated body can be found (`placeCalls`). The declarations that stay are elaborated from the
+same syntax with the marks taken out (`unmark`): they are what they were without them. -/
+
+/-- The lifter's mark `k` on a call: the call, annotated. -/
+syntax (name := callMark) "cleap_call% " num ppSpace term : term
+
+/-- The annotation of a marked call. -/
+def callMarkKey : Name := `cleap.call
+
+@[term_elab callMark] def elabCallMark : Term.TermElab := fun stx ty? => do
+  let some k := stx[1].isNatLit? | throwUnsupportedSyntax
+  return mkMData (KVMap.empty.insert callMarkKey (.ofNat k)) (← Term.elabTerm stx[2] ty?)
+
+/-- The mark on a term, if it is a marked call. -/
+def markOf? : Expr → Option Nat
+  | .mdata d _ => match d.find callMarkKey with
+    | some (.ofNat k) => some k
+    | _ => none
+  | _ => none
+
+/-- Marks a call. -/
+def markCall (k : Nat) (call : Term) : Term :=
+  ⟨mkNode ``callMark #[mkAtom "cleap_call% ", Syntax.mkNatLit k, call]⟩
+
+/-- The marks in a command. -/
+def marksIn (c : TSyntax `command) : Array Nat := Id.run do
+  let mut out := #[]
+  for s in c.raw.topDown do
+    if s.isOfKind ``callMark then out := out ++ s[1].isNatLit?.toArray
+  return out
+
+/-- A command without its marks. -/
+def unmark (c : TSyntax `command) : TSyntax `command :=
+  ⟨Id.run <| c.raw.rewriteBottomUpM fun s => pure (if s.isOfKind ``callMark then s[2] else s)⟩
+
 /-- The connection of the generated `Bool.L`, needed by `=:=` and `&>` (TASK-3i I2). -/
 def boolConnection {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] : m Connection := do
   match findIn connectionExt (← getEnv) ``Bool with
@@ -431,8 +469,8 @@ partial def liftExprRef (ctx : BodyCtx) (v : Expr) : LiftM (Term × Option FnRef
   if let some r ← topValue then return (t, some r)
   return (t, ← sourceRef ctx v)
 
-/-- The reference of a local, an application of one, or a lifted function applied past its group
-(step V19.2), from the source alone. -/
+/-- The reference of a local, or of an application of one (step V19.2), from the source alone. A call of
+a lifted function past its group is stamped by `liftConstApp`, which knows the call (step P22.1). -/
 partial def sourceRef (ctx : BodyCtx) (v : Expr) : LiftM (Option FnRefRec) := do
   let fn := v.getAppFn.consumeMData
   let n := v.getAppNumArgs
@@ -443,14 +481,22 @@ partial def sourceRef (ctx : BodyCtx) (v : Expr) : LiftM (Option FnRefRec) := do
     if ctx.params.contains fid then
       return some { base := .param (← localIdent fn).getId.toString, arrow := n }
     return none
-  | .const c _ =>
-    if ctx.group.members.any (·.source == c) then return none
-    let some lf := findIn liftedFunExt (← getEnv) c | return none
-    -- `groupArity` counts the source's leading binders, type parameters included (as the call's
-    -- arguments do)
-    if n < lf.groupArity then return none
-    return some { base := .ret lf.lift, arrow := n - lf.groupArity }
   | _ => return none
+
+/-- Lifts an argument of a lifted function, and returns the function value it is when the validator's
+reader can name it at the call too (step P22.1, R3): a local, an application of one, or a call. Any
+other function (a lambda, an under-applied call) is written in this call and nowhere else, so the call
+identifies it. -/
+partial def liftArgRef (ctx : BodyCtx) (a : Expr) : LiftM (Term × Option FnRefRec) := do
+  let (t, r?) ← liftExprRef ctx a
+  let env ← getEnv
+  let named := match a.consumeMData.getAppFn.consumeMData with
+    | .fvar _ => true
+    | .const c _ => match findIn liftedFunExt env c with
+      | some lf => lf.groupArity ≤ a.consumeMData.getAppNumArgs
+      | none => false
+    | _ => false
+  return (t, if named then r? else none)
 
 /-- The body of `liftExpr`. -/
 partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
@@ -803,16 +849,39 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
           else pure #[]
         `($(mkCIdent lf.lift) $ctx.lvl $sArg* $as*)
     let mut args' : Array Term := #[]
+    -- What each function-valued argument is, by position (step P22.1).
+    let mut refs : Array (Option FnRefRec) := #[]
     for i in [:n] do
-      if mask i then args' := args'.push (← liftExpr ctx args[i]!)
+      if mask i then
+        let (a', r?) ← liftArgRef ctx args[i]!
+        args' := args'.push a'
+        refs := refs.push r?
+      else refs := refs.push none
     let ctxR := lf.lift.getPrefix ++ `ctxR
     if lf.supply && !env.contains ctxR then noCtx s!"a call of `{lf.lift.getPrefix}`, which has no typing context"
     let sArg ← if lf.supply then
         pure #[← siteSupply ctx (if env.contains ctxR then some (.callExt ctxR) else none) (.callLift lf.lift)]
       else pure #[]
     let call ← `($(mkCIdent lf.lift) $ctx.lvl $sArg* $args'*)
-    -- Past its lambda group, the function the lifted function returns (step V19.2, J4).
-    return ← liftValueApp ctx (← `(($call))) args[n:].toArray (some { base := .ret lf.lift, arrow := 0 })
+    -- Past its lambda group, the function the lifted function returns (step V19.2, J4): one of its
+    -- arguments, which keeps its origin, or else this call's (step P22.1, R1 and R3).
+    let returnsFn ← inCtx do
+      let f := mkConst c (ci.levelParams.map fun _ => levelZero)
+      return (← whnf (← inferType (mkAppN f args[:n].toArray))).isForall
+    unless returnsFn do return ← liftValueApp ctx (← `(($call))) args[n:].toArray none
+    let argument? : Option FnBaseRec := do
+      let (_, i, k) ← (← findIn liftSummaryExt env lf.lift.getPrefix).forwards.find?
+        (·.1 == lf.lift.getPrefix)
+      let r ← (← refs[i]?)
+      return .fwd lf.lift (r.arrow + k) r.base
+    let (call, base) ← match argument? with
+      | some b => pure (call, b)
+      | none => do
+        let st ← get
+        if !st.markCalls then pure (call, FnBaseRec.ret lf.lift .unplaced) else
+          set { st with marks := st.marks + 1 }
+          pure (markCall st.marks call, .ret lf.lift (.mark st.marks))
+    return ← liftValueApp ctx (← `(($call))) args[n:].toArray (some { base, arrow := 0 })
   liftRigid ctx c ci args instTy
 
 /-- Tier 2 (J5, TASK-3i I7): a call of a function with no lift is emitted inline as
@@ -1283,6 +1352,44 @@ def emitTypingCtx (sources : Array Name) : LiftM Unit := do
       def $(mkIdent (src ++ `ctx)):ident : KicsLean.TypingCtx := fun $p => $self (List.reverse $p)))
     modify fun st => { st with generated := st.generated ++ #[src ++ `ctxR, src ++ `ctx] }
 
+/-- The longest scrutinee a reason shows whole (step P22.2). -/
+def scrutineeWidth : Nat := 60
+
+/-- The matches of a definition's value with what each inspects (step P22.2, R5), in the source's order:
+a match before those inside it. The positions are `SourceMatch.pos`'s. -/
+partial def matchScrutinees (e : Expr) (pos : SubExpr.Pos) : MetaM (Array (SubExpr.Pos × String)) := do
+  match e with
+  | .mdata _ b => matchScrutinees b pos
+  | .proj _ _ b => matchScrutinees b pos.pushProj
+  | .lam n t b bi => withLocalDecl n bi t fun x => matchScrutinees (b.instantiate1 x) pos.pushBindingBody
+  | .letE n t v b _ => do
+    let out ← matchScrutinees v pos.pushLetValue
+    return out ++ (← withLetDecl n t v fun x => matchScrutinees (b.instantiate1 x) pos.pushLetBody)
+  | .app .. =>
+    let args := e.getAppArgs
+    let up (k : Nat) : SubExpr.Pos := k.fold (init := pos) fun _ _ p => p.pushAppFn
+    let mut out := #[]
+    let mut motive? := none
+    if let some m ← matchMatcherApp? e then
+      motive? := some m.params.size
+      let texts ← m.discrs.mapM fun d => return (← ppExpr d).pretty (width := 1000000)
+      let text := ", ".intercalate texts.toList
+      let text := if text.length ≤ scrutineeWidth then text else text.take scrutineeWidth ++ "…"
+      out := out.push (up m.remaining.size, text)
+    out := out ++ (← matchScrutinees e.getAppFn (up args.size))
+    for h : i in [:args.size] do
+      if motive? == some i then continue
+      out := out ++ (← matchScrutinees args[i] (up (args.size - 1 - i)).pushAppArg)
+    return out
+  | _ => return #[]
+
+/-- What a reason calls each match of a definition's value (step P22.2, R5), by position. -/
+def matchTextsOf (value : Expr) : MetaM (Array (SubExpr.Pos × MatchText)) := do
+  let all ← matchScrutinees value .root
+  return all.mapIdx fun i (pos, scrutinee) =>
+    let same := fun (x : SubExpr.Pos × String) => x.2 == scrutinee
+    (pos, { scrutinee, ordinal := (all.extract 0 i).countP same, total := all.countP same })
+
 /-- Lifts `src` and its mutual group. Returns the recorded entries; the commands are in the
 state. -/
 def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × LiftedFun)) := do
@@ -1300,6 +1407,13 @@ def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × Lift
     let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
     return (publicName env n, (v?.map leadingFuns).getD 0)
   modify fun st => { st with owner := publicName env src, members := sources }
+  -- Step P22.2: what a reason calls each match.
+  if tagged then
+    for n in names do
+      let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
+      if let some v := v? then
+        for (pos, text) in ← matchTextsOf v do
+          modify fun st => { st with matchTexts := st.matchTexts.insert (publicName env n, pos.asNat) text }
   let mut members : Array Member := #[]
   let mut mains : Array LUnit := #[]
   let mut plains : Array (Name × Array Expr × Expr) := #[]
@@ -1400,7 +1514,13 @@ def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × Lift
     modify fun st => { st with curUnit := unitName }
     if needSupply then
       modify fun st => { st with summary := { st.summary with units := st.summary.units.push unitName } }
-    let body' ← liftExpr { ctx with params := vals.map (·.fvarId!) } body
+    let (body', r?) ← liftExprRef { ctx with params := vals.map (·.fvarId!) } body
+    -- A unit that returns one of its parameters (step P22.1, R3).
+    if let some r := (r?.map (·.origin) : Option FnRefRec) then
+      if let .param k := r.base then
+        if let some i ← vals.findIdxM? fun v => return (← localIdent v).getId.toString == k then
+          modify fun st => { st with summary := { st.summary with
+            forwards := st.summary.forwards.push (unitName, st.typeParams.size + i, r.arrow) } }
     let sigTypes := (← inCtx (vals.mapM inferType)).push (← inCtx (inferType body))
     let tps ← typeParamBinders sigTypes
     let used ← typeParamsIn sigTypes
@@ -1450,6 +1570,63 @@ def readingOf (env : Environment) (generated : Array Name) : Reading := Id.run d
         | some (.joint _) | none => return .joint c
   return .binding
 
+/-- **The places of the marked calls in a body** (step P22.1, R1), as step V22 numbers places. `pl` is
+the place of `e`, innermost step first. A `let` or a redex at the head of an application takes the
+other arguments inside, as the readers do. -/
+partial def markedPlaces (pl : List Nat) (e : Expr) (out : Array (Nat × List Nat)) :
+    Array (Nat × List Nat) :=
+  match e with
+  | .mdata _ b => markedPlaces pl b (note e out)
+  | .lam _ _ b _ => markedPlaces (0 :: pl) b out
+  | .proj _ _ b => markedPlaces (0 :: pl) b out
+  | .letE _ _ v b _ => markedPlaces (1 :: pl) b (markedPlaces (0 :: pl) v out)
+  | .app .. =>
+    let (head, args, out) := spine e [] out
+    match head, args with
+    | .lam n t b _, a :: rest => markedPlaces pl (mkAppN (.letE n t a b false) rest.toArray) out
+    | .letE n t v b nd, _ =>
+      markedPlaces pl (.letE n t v (mkAppN b (args.map (·.liftLooseBVars 0 1)).toArray) nd) out
+    | _, _ => args.zipIdx.foldl (init := out) fun out (a, i) => markedPlaces (i :: pl) a out
+  | _ => out
+where
+  note (e : Expr) (out : Array (Nat × List Nat)) : Array (Nat × List Nat) :=
+    match markOf? e with
+    | some k => out.push (k, pl.reverse)
+    | none => out
+  /-- The head and arguments of an application, through annotations: a mark on the way is on a call
+  whose place is the whole application's. -/
+  spine (e : Expr) (args : List Expr) (out : Array (Nat × List Nat)) :
+      Expr × List Expr × Array (Nat × List Nat) :=
+    match e with
+    | .app f a => spine f (a :: args) out
+    | .mdata _ b => spine b args (note e out)
+    | e => (e, args, out)
+
+/-- **Where the marked calls of one generated command are** (step P22.1, R1): the command is
+elaborated once with its marks, their places are read in the bodies it declares, before any
+reduction, and everything is undone. A mark that isn't at one place is left out. -/
+def placeCalls (st : LiftState) (c : TSyntax `command) : CommandElabM (Array (Nat × CallOcc)) := do
+  let s ← get
+  try
+    elabCommand c
+    let env ← getEnv
+    let mut found : Array (Nat × CallOcc) := #[]
+    for (D, params) in st.paramRows do
+      unless env.contains D && !s.env.contains D do continue
+      let places ← liftTermElabM do
+        let some eqn ← getUnfoldEqnFor? D (nonRec := true) | return #[]
+        forallTelescope (← inferType (mkConst eqn)) fun xs b => do
+          let some (_, _, r) := b.eq? | return #[]
+          -- The binders past the unit's own are those of a function its body returns.
+          let r ← mkLambdaFVars (xs.extract params.size xs.size) r
+          return markedPlaces [] (PairGen.zetaSupplies r) #[]
+      found := found ++ places.map fun (k, pl) => (k, .at D pl)
+    return found.filter fun (k, _) => found.countP (·.1 == k) == 1
+  catch e =>
+    if e.isRuntime || e.isInterrupt then throw e
+    return #[]
+  finally set s
+
 /-- Lifts `src` and its group, elaborates the result at the root namespace and records it.
 Returns whether it succeeded; on failure the environment is left as it was. -/
 def liftGroup (src : Name) : CommandElabM Bool := do
@@ -1457,20 +1634,25 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   let erase := Atomic.cleap.test.eraseOrigins.get (← getOptions)
   let (entries, st) ← liftTermElabM do
     let s ← saveState
-    try (liftGroupM src (tagged := !erase)).run {}
+    try (liftGroupM src (tagged := !erase)).run { markCalls := !erase }
     catch e =>
       -- Step P20 (R3): the message of a refusal can show source terms, whose binders are tagged; the
       -- run without tags says it in the user's names, and decides.
       if erase || e.isRuntime || e.isInterrupt then throw e
       s.restore
-      (liftGroupM src (tagged := false)).run {}
+      (liftGroupM src (tagged := false)).run { markCalls := !erase }
   if cleap.showGenerated.get (← getOptions) then
     for c in st.out do
-      logInfo m!"{← liftCoreM <| PrettyPrinter.ppCommand c}"
+      logInfo m!"{← liftCoreM <| PrettyPrinter.ppCommand (unmark c)}"
   -- All or none (doc/TASK-E8.md H1): an error undoes the group; its messages stay, they say why.
   let errors0 := Atomic.errorCount (← get).messages
-  Atomic.atomically <| atRoot do
-    for c in st.out do elabCommand c
+  let named := st.summary.calls.filterMap fun | .mark k => some k | _ => none
+  let placed ← Atomic.atomically <| atRoot do
+    let mut placed : Std.HashMap Nat CallOcc := {}
+    for c in st.out do
+      if (marksIn c).any named.contains then placed := placed.insertMany (← placeCalls st c)
+      elabCommand (unmark c)
+    return placed
   if Atomic.errorCount (← get).messages > errors0 then
     return false
   for e in entries do
@@ -1486,8 +1668,12 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   for e in entries do
     modifyEnv fun env => ctxOriginExt.addEntry env (e.2.lift.getPrefix, origin)
   -- What the lifter knew at each allocation, for `#logic_summary` (step V16.3).
+  -- The calls it names are named by their places (step P22.1).
+  let summary := st.summary.mapCalls fun
+    | .mark k => placed.getD k .unplaced
+    | c => c
   for e in entries do
-    modifyEnv fun env => liftSummaryExt.addEntry env (e.2.lift.getPrefix, st.summary)
+    modifyEnv fun env => liftSummaryExt.addEntry env (e.2.lift.getPrefix, summary)
   -- The key of each unit's record (step V18.3): its body declaration and that body's hash now.
   let mod ← getMainModule
   for u in st.summary.units do

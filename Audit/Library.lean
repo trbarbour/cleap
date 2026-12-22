@@ -240,6 +240,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.G12Claims, "the request `#logic_claims_table`: which kind of query gets which claims (step G12.4)"),
     (`Cleap.Bridge.G12Read, "the readable graph: a binding that always fails, a branch in the body (steps G12.1, G12.2)"),
     (`Cleap.Bridge.G12Reason, "why a query has no readable graph, as a list of reasons (step G12)"),
+    (`Cleap.Bridge.G13Fixed, "a private unknown fixed by a field of the result: the laws (step G13.2)"),
+    (`Cleap.Bridge.G13Solve, "a point of a readable graph decided by the fields that fix its unknowns (step G13.2)"),
     (`Cleap.Bridge.Graph, ""),
     (`Cleap.Bridge.GraphDecide, "the request `#logic_graph_decide`: a point of a graph decided from its readable theorem (step G10.2)"),
     (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),

@@ -89,6 +89,7 @@ import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
+import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.Provider
@@ -112,6 +113,9 @@ import Cleap.Bridge.G11Tree
 import Cleap.Bridge.G12Same
 import Cleap.Bridge.G12Table
 import Cleap.Bridge.G12Undef
+import Cleap.Bridge.G13Graph
+import Cleap.Bridge.G13Points
+import Cleap.Bridge.G13Source
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -183,6 +187,7 @@ import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P19Tests
 import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P21Tests
+import Cleap.Bridge.P22Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -267,6 +272,14 @@ import Cleap.Bridge.V22Lams
 import Cleap.Bridge.V22Read
 import Cleap.Bridge.V22Twin
 import Cleap.Bridge.V22Zip
+import Cleap.Bridge.V23Arm
+import Cleap.Bridge.V23Class
+import Cleap.Bridge.V23Fixtures
+import Cleap.Bridge.V23Lams
+import Cleap.Bridge.V23Rec
+import Cleap.Bridge.V23Source
+import Cleap.Bridge.V23Term
+import Cleap.Bridge.V23Tests
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

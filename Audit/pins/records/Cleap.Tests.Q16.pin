@@ -1,3 +1,17 @@
+Cleap.Std.N.q16PipeLet.G: validated
+Cleap.Tests.Q16.base.L: validated
+Cleap.Tests.Q16.byTactic.G: validated
 Cleap.Tests.Q16.disc1.L: validated
 Cleap.Tests.Q16.disc2.L: validated
+Cleap.Tests.Q16.even2.G: validated
+Cleap.Tests.Q16.nested.G: validated
+Cleap.Tests.Q16.odd2.G: validated
+Cleap.Tests.Q16.onBase.L: validated
+Cleap.Tests.Q16.piped.G: validated
 Cleap.Tests.Q16.rec1.G: validated
+Cleap.Tests.Q16.twoCalls.G: validated
+Cleap.Tests.Q16.unused.G: validated
+Cleap.Tests.Q16.viaLet.G: validated
+Cleap.Tests.Q16.viaRedex.G: validated
+Cleap.Tests.Q16.withFun.G: validated
+Cleap.Tests.Q16.withSucc.L: validated

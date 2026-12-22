@@ -4,7 +4,7 @@ import Cleap.Bridge.GraphGenPair
 # Cleap.Bridge.E11DiamondBase: two queries whose readable theorems are registered downstream (step E11.4)
 
 doc/TASK-E11.md D6, D7, T5, T6. Two queries with a graph and no generated readable theorem (a
-result by choice: outside the readable fragment), and one theorem of the right shape for the second,
+local binding of a guarded term: outside the readable fragment; until step G13 a result by choice), and one theorem of the right shape for the second,
 registered by nobody here. `Cleap.Bridge.E11DiamondA` and `Cleap.Bridge.E11DiamondB` each register a
 different readable theorem for `dq`, and both register `sq_read` for `sq`; `Cleap.Bridge.E11DiamondAB`
 and `Cleap.Bridge.E11DiamondBA` import the two in either order.
@@ -18,13 +18,13 @@ open Cleap.Std (N)
 
 /-- The query of the diamond: two modules register different readable theorems for it. -/
 @[logic] def dq : N := let x : N := free; let w : N := free; let z : N := free;
-  atom!(w = x) &> atom!(z = w) &> (w <|> x)
+  let r : N := (atom!(z = w) &> w); atom!(w = x) &> r
 
 #guard_msgs (drop info) in #logic_graph dq public x
 
 /-- The query of the same-theorem case: two modules register one theorem for it. -/
 @[logic] def sq : N := let x : N := free; let w : N := free; let z : N := free;
-  atom!(w = x) &> atom!(z = w) &> (z <|> x)
+  let r : N := (atom!(z = w) &> z); atom!(w = x) &> r
 
 #guard_msgs (drop info) in #logic_graph sq public x
 
