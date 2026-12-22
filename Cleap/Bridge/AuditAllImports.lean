@@ -143,6 +143,7 @@ import Cleap.Bridge.G9Observe
 import Cleap.Bridge.G9Read
 import Cleap.Bridge.GeneratedEvidenceTests
 import Cleap.Bridge.GuardSupp
+import Cleap.Bridge.I14Tests
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
@@ -328,6 +329,7 @@ import Cleap.Tests.ExactStore
 import Cleap.Tests.Exhibits
 import Cleap.Tests.Fairness
 import Cleap.Tests.Grounding
+import Cleap.Tests.I14Narrow
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine

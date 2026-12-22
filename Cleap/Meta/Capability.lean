@@ -1467,7 +1467,8 @@ def ownerScan : MetaM (Array OwnerFinding) := do
         out := out.push f
   return out.qsort (·.inst.lt ·.inst)
 
-/-- `#logic_owner_scan`: the owner scan of this environment; fails on an instance outside its owner.
+/-- `#logic_owner_scan`: the owner scan of this environment; fails on an instance outside its owner. A failure names
+the instances outside and doesn't say how many others are in scope, which depends on the imports (step I14, E9).
 `#logic_owner_scan all` also lists the owner's own instances. -/
 elab "#logic_owner_scan" all:(&" all")? : command => liftTermElabM do
   let fs ← ownerScan
@@ -1476,9 +1477,12 @@ elab "#logic_owner_scan" all:(&" all")? : command => liftTermElabM do
   let shown := if all.isSome then fs else fs.filter fun f => f.flagged || f.scope matches .local
   let lines := shown.toList.map (·.describe here)
   let nb := (fs.filter (·.bridgeClass)).size
-  let head := s!"owner scan: {fs.size} instances of library classes on owned lifts ({fs.size - nb} runtime, {nb} bridge), {bad.size} outside their owner"
-  if bad.isEmpty then logInfo (String.intercalate "\n" (head :: lines))
-  else throwError (String.intercalate "\n" ((head ++ " (J4 of doc/TASK-E5.md)") :: lines))
+  if bad.isEmpty then
+    let head := s!"owner scan: {fs.size} instances of library classes on owned lifts ({fs.size - nb} runtime, {nb} bridge), 0 outside their owner"
+    logInfo (String.intercalate "\n" (head :: lines))
+  else
+    let head := s!"owner scan: {bad.size} instances of library classes on owned lifts are outside their owner (J4 of doc/TASK-E5.md)"
+    throwError (String.intercalate "\n" (head :: lines))
 
 /-- **Registers coverage or source soundness** (N2–N4 of doc/TASK-B3.md; Z2, Z4, Z7 of
 doc/TASK-B4.md): checks `thm` against the statement of `q`, reads its specification and scope, and
