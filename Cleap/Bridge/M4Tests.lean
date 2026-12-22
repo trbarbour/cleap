@@ -291,10 +291,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage,
  fibreCover,
  valueClash,
- guardsClash]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ guardsClash,
+ alternatives]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash, alternatives; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M4Tests.maxLo.pubs and the opened body Cleap.Bridge.M4Tests.maxLo.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.M4Tests.maxLo.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.M4Tests.maxLo.witness?_complete is not emitted
+witness: Cleap.Bridge.M4Tests.maxLo.witness?, the result of the first alternative whose guards have a least solution, at those private numbers (found by raising them from zero, then checked), passed to Cleap.Bridge.M4Tests.maxLo.replyAny after a supplied one; nothing found says nothing by itself, so Cleap.Bridge.M4Tests.maxLo.witness?_complete is not emitted
 value rules: [valueGuard,
  outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero, a successor of such, or such plus a public variable, or a sum of numbers that reads the unknown; or, with no private unknown, R alone); the body of `Cleap.Bridge.M4Tests.maxLo` has another shape, so they certify no value here
 claims: Cleap.Bridge.M4Tests.maxLo.negSound (negSound), Cleap.Bridge.M4Tests.maxLo.negCoversRules (coversRules), registered against Cleap.Bridge.M4Tests.maxLo.negSpec, about the run Cleap.Bridge.M4Tests.maxLo.negRun; refComplete is not registered (not proved for this table)

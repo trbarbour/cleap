@@ -130,11 +130,11 @@ theorem a1_tableEv {ρ : Valuation} (hρ : oldBounded.dom ρ) (v : Val .nat) :
 theorem a1_status (req : Request bounded.negQuery.body) (areq : AnyRequest bounded.negQuery.body) :
     (bounded.reply req full).outcome.status =
       (reply bounded.negChecker oldBounded bounded.negTable req full
-        (Cleap.Bridge.ValueAnswer.source bounded.negQuery.body)).outcome.status ∧
+        (Cleap.Bridge.LineMember.source bounded.negQuery.body)).outcome.status ∧
     (bounded.replyAny areq full).outcome.status =
       (replyAny bounded.negChecker oldBounded bounded.negTable areq full bounded.witness?).outcome.status :=
   ⟨reply_status_eq _ _ bounded.negQuery oldBounded rfl rfl req full full
-    (Cleap.Bridge.ValueAnswer.source bounded.negQuery.body),
+    (Cleap.Bridge.LineMember.source bounded.negQuery.body),
    replyAny_status_eq _ _ bounded.negQuery oldBounded rfl rfl areq full full bounded.witness?⟩
 
 /-! ## T2: a malformed root, outside the domain -/
@@ -282,8 +282,9 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage,
  fibreCover,
  valueClash,
- guardsClash]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ guardsClash,
+ alternatives]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash, alternatives; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.R4Tests.twoPubV.pubs and the opened body Cleap.Bridge.R4Tests.twoPubV.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.R4Tests.twoPubV.witness?, the result at the least private numbers that satisfy the guards (found by raising them from zero, then checked), passed to Cleap.Bridge.R4Tests.twoPubV.replyAny after a supplied one; nothing found says nothing by itself, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
 claims: Cleap.Bridge.R4Tests.twoPubV.negSound (negSound), Cleap.Bridge.R4Tests.twoPubV.negCoversRules (coversRules), registered against Cleap.Bridge.R4Tests.twoPubV.negSpec, about the run Cleap.Bridge.R4Tests.twoPubV.negRun; refComplete is not registered (not proved for this table)
