@@ -7,7 +7,8 @@ last receipt; approval (the first moment the frozen head had every check complet
 with no finding open); selection (the later of approval and the previous landing); the refresh (the
 first merge of `main` pushed after selection) and its run; merge. Each wait gets one cause from a
 fixed list (K1). Per round it prints the medians and slowest stages, the ready queue's length,
-landings per busy hour, runner minutes per landing, and the two figures of N3
+landings per busy hour, runner minutes per landing (a superseded head's runs apart), the last gate that applied
+(`all green`, the memo comparison, the review) and the time from it to the merge (I10 K3), and the two figures of N3
 (doc/integration/PLAN.md): the median from approval to landing and the share within 45 minutes.
 
 Usage:
@@ -30,7 +31,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final
 
-from integrate import GITHUB_MERGE, codex_summary   # one parser of Codex's summary state (scripts/integrate.py)
+from integrate import (MEMO_CHECK, REQUIRED_CHECK, REVIEW_KEPT, codex_summary, memo_paths, memo_touched,
+                       merge_kind)   # one classifier of a refresh, one parser of Codex's state
 
 CAUSES: Final = (
     "own CI and review",
@@ -140,13 +142,20 @@ class Landing:
     refresh_kind: str
     landing_run: Run | None
     last_check: datetime | None
-    runner_minutes: float
+    runner_minutes: float           # the runs on the landing head
+    superseded_minutes: float       # the runs on every other head of the change (I10 K3: counted apart)
+    last_gate: tuple[str, datetime] | None   # the last applicable gate and when it passed (I10 K3)
     stages: list[Stage] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
     @property
     def approval_to_landing(self) -> float:
         return minutes(self.merged - self.approved)
+
+    @property
+    def gate_to_landing(self) -> float:
+        """From the last applicable gate to the merge; negative when a gate passed only after the merge."""
+        return 0.0 if self.last_gate is None else minutes(self.merged - self.last_gate[1])
 
 
 def is_refresh(commit: dict[str, Any]) -> bool:
@@ -157,26 +166,9 @@ def is_refresh(commit: dict[str, Any]) -> bool:
 
 
 def fetch_pr(number: int) -> None:
-    """Make the pull request's commits available to the local repository (for `refresh_kind`)."""
+    """Make the pull request's commits available to the local repository (for `merge_kind`)."""
     subprocess.run(["git", "fetch", "-q", "origin", f"refs/pull/{number}/head"],
                    capture_output=True, text=True, check=True)
-
-
-def refresh_kind(sha: str, parents: list[str]) -> str:
-    """'clean' when the merge equals git's own conflict-free merge of its parents; 'conflict' when
-    the parents conflict textually; 'edited' when they merge cleanly but the commit's tree differs
-    (doc/CHECKS.md rule 5, TASK-I7 K11: only 'clean' keeps the earlier Codex review)."""
-    assert len(parents) == 2, sha
-    mt = subprocess.run(["git", *GITHUB_MERGE, "merge-tree", "--write-tree", parents[0], parents[1]],
-                        capture_output=True, text=True, check=False)
-    if mt.returncode == 1:
-        return "conflict"
-    if mt.returncode != 0:
-        raise RuntimeError(f"git merge-tree {parents}: {mt.stderr.strip()}")
-    merged_tree = mt.stdout.split("\n", 1)[0].strip()
-    tree = subprocess.run(["git", "rev-parse", f"{sha}^{{tree}}"], capture_output=True, text=True,
-                          check=True).stdout.strip()
-    return "clean" if tree == merged_tree else "edited"
 
 
 def runner_minutes_of(repo: str, run_id: int) -> float:
@@ -241,6 +233,28 @@ def codex_receipts(repo: str, number: int) -> list[CodexReceipt]:
             continue
         out.append(CodexReceipt(need(ts(r["submitted_at"]), "review"), r["commit_id"], False))
     return sorted(out, key=lambda x: x.at)
+
+
+def last_gate(all_green: datetime | None, memo: datetime | None, review: datetime | None) -> tuple[str, datetime] | None:
+    """I10 K3: the gate that passed last among those that applied (None: it did not apply, or never passed)."""
+    gates = [(n, t) for n, t in (("all green", all_green), ("memo comparison", memo), ("review", review)) if t is not None]
+    return max(gates, key=lambda g: g[1]) if gates else None
+
+
+def passed_at(cs: list[Check], name: str) -> datetime | None:
+    """When the check `name` last passed on a head; None when it did not run there or did not pass."""
+    return max((c.completed for c in cs if c.name == name and c.conclusion == "success" and c.completed is not None),
+               default=None)
+
+
+def review_gate(receipts: list[CodexReceipt], eligible: list[str], merged: datetime) -> datetime | None:
+    """When the review state that the landing used became clean: the first clean receipt, on a commit whose review
+    counts for the landing head, after the last finding before the merge."""
+    seen = [r for r in receipts if r.at <= merged and any(e.startswith(r.sha) or r.sha.startswith(e) for e in eligible)]
+    since: datetime | None = None
+    for r in sorted(seen, key=lambda r: r.at):
+        since = (since if since is not None else r.at) if r.clean else None
+    return since
 
 
 def overlap(a0: datetime, a1: datetime, b0: datetime, b1: datetime) -> timedelta:
@@ -384,7 +398,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
             notes.append(f"{len(after)} refreshes after selection (main moved during integration)")
         prev_run: tuple[datetime, datetime] | None = None
         for sha, pushed, k, run in after:
-            if k == "clean":
+            if k in REVIEW_KEPT:
                 # On the actual intervals of [t, pushed]: a push run of main going, else the superseded
                 # refresh's own run, else idle (so holds, applied later, cut the right cause).
                 raw.extend(paint(t, pushed, [("waiting for main's run", [(m.queued, m.ended) for m in mains]),
@@ -403,7 +417,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
         raw.append(Stage("refresh run", max(t, lrun.started), lrun.ended))
         t = lrun.ended
     gate = done_head
-    if kind not in ("clean", "none") and refresh_pushed is not None:
+    if kind != "none" and kind not in REVIEW_KEPT and refresh_pushed is not None:
         # K11: a refresh with a conflict or an edit needs a new clean review.
         again = [r.at for r in receipts if r.clean and r.at >= refresh_pushed]
         if again:
@@ -448,15 +462,32 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
             pushed = rs[0].queued if rs else need(ts(c["commit"]["committer"]["date"]), "commit date")
             prs = [r for r in rs if r.event == "pull_request"]
             span = (prs[-1].started, prs[-1].ended) if prs else None
-            refreshes.append((c["sha"], pushed, refresh_kind(c["sha"], [p["sha"] for p in c["parents"]]), span))
+            refreshes.append((c["sha"], pushed, merge_kind(c["sha"], [p["sha"] for p in c["parents"]]), span))
     landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
     lrun = landing_runs[-1] if landing_runs else None
-    last_check = all_checks_done(checks(repo, head))
+    head_checks = checks(repo, head)
+    last_check = all_checks_done(head_checks)
+    receipts = codex_receipts(repo, number)
+    # The gates that applied (I10 K3). The review's and the memo comparison's are of the last commit that is not a
+    # refresh keeping them (integrate.py: `frozen_and_after`, `advisory_checks`), the comparison's of the landing
+    # head again when a refresh brought a change to its paths.
+    kinds = {sha: k for sha, _, k, _ in refreshes}
+    first = max(i for i, c in enumerate(commits) if kinds.get(c["sha"], "edited") not in REVIEW_KEPT)
+    counts = [c["sha"] for c in commits[first:]]
+    memo = passed_at(checks(repo, counts[0]), MEMO_CHECK)
+    if counts[0] != head:
+        brought = gh_json(f"repos/{repo}/compare/{counts[0]}...{head}").get("files", [])
+        if memo is None or memo_touched([str(f["filename"]) for f in brought], memo_paths()):
+            memo = passed_at(head_checks, MEMO_CHECK)
+    gate = last_gate(passed_at(head_checks, REQUIRED_CHECK) or passed_at(head_checks, BUILD_CHECK), memo,
+                     review_gate(receipts, counts, merged))
     tl = timeline(opened, merged, frozen, eligible, frozen_pushed, all_checks_done(checks(repo, frozen)), last_check,
-                  codex_receipts(repo, number), prev_landing, refreshes, lrun, mains, holds)
-    runner = sum(runner_minutes_of(repo, r.run_id) for rs in runs_by_sha.values() for r in rs)
+                  receipts, prev_landing, refreshes, lrun, mains, holds)
+    minutes_on = {sha: sum(runner_minutes_of(repo, r.run_id) for r in rs) for sha, rs in runs_by_sha.items()}
+    runner = minutes_on.get(head, 0.0)
     return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, tl.approved, tl.selected,
-                   tl.refresh, tl.refresh_pushed, tl.refresh_kind, lrun, last_check, runner, tl.stages, tl.notes)
+                   tl.refresh, tl.refresh_pushed, tl.refresh_kind, lrun, last_check, runner,
+                   sum(minutes_on.values()) - runner, gate, tl.stages, tl.notes)
 
 
 def median(xs: list[float]) -> float:
@@ -465,19 +496,24 @@ def median(xs: list[float]) -> float:
 
 def report(ls: list[Landing]) -> str:
     head = ["PR", "opened", "approved", "selected", "refresh", "landed", "approval to landing",
-            *CAUSES, "runner min", "landing run"]
+            "last gate", "last gate to landing", *CAUSES, "runner min", "superseded runs min", "landing run"]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for x in ls:
         per = {c: sum(s.length for s in x.stages if s.cause == c) for c in CAUSES}
         lr = "-" if x.landing_run is None else f"{x.landing_run.run_id} ({x.landing_run.wall:.0f} min)"
         lines.append(f"| {x.number} | {hm(x.opened)} | {hm(x.approved)} | {hm(x.selected)} | "
                      f"{hm(x.refresh_pushed)} ({x.refresh_kind}) | {hm(x.merged)} | {x.approval_to_landing:.0f} | "
-                     + " | ".join(f"{per[c]:.0f}" for c in CAUSES) + f" | {x.runner_minutes:.0f} | {lr} |")
+                     + ("- | - | " if x.last_gate is None else f"{x.last_gate[0]} | {x.gate_to_landing:.1f} | ")
+                     + " | ".join(f"{per[c]:.0f}" for c in CAUSES) + f" | {x.runner_minutes:.0f} | {x.superseded_minutes:.0f} | {lr} |")
     a2l = [x.approval_to_landing for x in ls]
+    g2l = [x.gate_to_landing for x in ls if x.last_gate is not None]
     lines.append("")
     lines.append(f"Landings: {len(ls)}. Approval to landing: median {median(a2l):.1f} min, slowest "
                  f"{max(a2l, default=0):.0f}; within 45 minutes: {sum(1 for v in a2l if v <= 45)} of {len(a2l)} "
                  "(targets N3: median 15, nine in ten within 45).")
+    names = [x.last_gate[0] for x in ls if x.last_gate is not None]
+    lines.append(f"- last gate to landing: median {median(g2l):.1f} min, slowest {max(g2l, default=0):.1f}; the last gate was "
+                 + ", ".join(f"{n} {names.count(n)} times" for n in sorted(set(names))))
     for c in CAUSES:
         vs = [sum(s.length for s in x.stages if s.cause == c) for x in ls]
         if any(vs):
@@ -495,8 +531,9 @@ def report(ls: list[Landing]) -> str:
     hours = busy.total_seconds() / 3600.0
     lines.append(f"- ready queue: at most {peak}; busy {hours:.1f} h; landings per busy hour "
                  f"{(len(ls) / hours) if hours > 0 else 0:.2f}")
-    lines.append(f"- runner minutes per landing (the jobs' durations, every CI run on the PR's commits): median "
-                 f"{median([x.runner_minutes for x in ls]):.0f}")
+    lines.append(f"- runner minutes per landing (the jobs' durations): on the landing head, median "
+                 f"{median([x.runner_minutes for x in ls]):.0f}; on superseded heads, median "
+                 f"{median([x.superseded_minutes for x in ls]):.0f}, slowest {max((x.superseded_minutes for x in ls), default=0):.0f}")
     for x in ls:
         for n in x.notes:
             lines.append(f"- PR {x.number}: {n}")
@@ -567,6 +604,13 @@ def self_test() -> int:
     tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])
     assert round(sum(s.length for s in tl.stages if s.cause == "held")) == 10
+    # I10 K3: the last applicable gate, by name; one that did not apply is no gate. The review gate is when the state
+    # used became clean: a receipt on a commit that doesn't count, and one before a finding, are not it.
+    assert last_gate(T("10:00"), T("10:41"), T("09:50")) == ("memo comparison", T("10:41"))
+    assert last_gate(T("10:00"), None, T("10:05")) == ("review", T("10:05")) and last_gate(None, None, None) is None
+    assert review_gate(rs, ["f00"], T("11:00")) == T("10:40") and review_gate(rs[:2], ["f00"], T("11:00")) is None
+    assert review_gate(late, ["f00"], T("11:00")) == T("10:40") and review_gate(late, ["f00"], T("10:20")) is None
+    assert passed_at([Check(MEMO_CHECK, None, T("10:00"), "failure")], MEMO_CHECK) is None
     print("merge-log: self-test passed (capped approval, refresh before selection, conflict resolution, holds)")
     return 0
 
@@ -594,6 +638,11 @@ def main(argv: list[str]) -> int:
     holds: dict[int, list[tuple[datetime, datetime]]] = {}
     for pr, a, b in args.hold:
         holds.setdefault(pr, []).append((a, b))
+    landed = [gh_json(f"repos/{args.repo}/pulls/{n}")["merged_at"] or "9" for n in args.prs]
+    if landed != sorted(landed):
+        order = " ".join(str(n) for _, n in sorted(zip(landed, args.prs)))
+        print(f"merge-log: the pull requests are not in landing order; that is: {order}", file=sys.stderr)
+        return 2
     first = gh_json(f"repos/{args.repo}/pulls/{args.prs[0]}")
     last = gh_json(f"repos/{args.repo}/pulls/{args.prs[-1]}")
     mains = main_runs(args.repo, need(ts(first["created_at"]), "first opened"),
