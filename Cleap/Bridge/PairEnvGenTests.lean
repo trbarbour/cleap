@@ -120,7 +120,7 @@ theorem l7_same : Cleap.Bridge.PairEnvGuardTests.guardQ.source =
 /-! ## M1 -/
 
 /--
-error: #logic_pair_source: a pair below a choice (the program chooses before the pair)
+error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
 -/
 #guard_msgs in
 #logic_pair_source choiceQ
@@ -138,7 +138,7 @@ error: #logic_pair_source: a pair cut by fuel: the program is `cut` at fuel 0 an
 #logic_pair_shape Cleap.Bridge.PairOutside.cutP
 
 /--
-error: #logic_pair_source: a pair below a choice (the program chooses before the pair)
+error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
 -/
 #guard_msgs in
 #logic_pair_shape Cleap.Bridge.PairOutside.c4P
