@@ -8,7 +8,7 @@
 - **I11.2:** `integrate.py --ready` lands the oldest ready change first. Each overtake is written in the record of the change it passed; the second one of the same change stops the queue.
 - **I11.3:** `Cleap.Bridge.AuditEqual` is built by the `audit` job. It takes 76 seconds there, beside the self-tests, and no longer ends the build.
 - **I11.4:** the self-tests in three groups. The review's division gained 57 seconds in the median of four runs, short of the minute asked; a division made from six runs gains 94, so that one is in.
-- **I11.5:** the shadow build is written and refused by every reader. Its figures need the round that follows this step (section 5).
+- **I11.5:** the shadow build is written and refused by every reader. In the round that followed, each of four predictions was exact, and three builds would have saved 13 minutes in all (section 5).
 
 No check is dropped, and none decides anything differently.
 
@@ -64,7 +64,22 @@ The files listed before and after are the same 21 (`test-checks.sh --list`, name
 
 **What the past says.** The prediction itself needs no run to test. Over the last sixty landings, 35 were refreshed straight onto the previous code landing. For 26 the predicted tree equals the tree that the refresh tested. The other nine conflicted with the front change, which the script sees before it starts anything. There was no case of a prediction that merged and was wrong.
 
-**K7's table** comes from the round that this step opens: `merge-log.py` prints it from the records. The number of cases so far: none. The recommendation on K8 waits for it.
+**K7's table,** from the round that this step opened (`doc/integration/merge-log.md` section 3.9):
+
+| change | front | tree as predicted | shadow ended | refresh | jobs the refresh built | its build, min | shadow runner min | would have saved, min |
+|---|---|---|---|---|---|---|---|---|
+| 309 | 310 | yes | 10:31 | 10:30 | 32 | 4.8 | 5 | 3.6 |
+| 311 | 309 | yes | 10:45 | 10:42 | 58 | 9.0 | 8 | 5.6 |
+| 312 | 311 | yes | 10:58 | 10:57 | 51 | 5.5 | 5 | 4.1 |
+| 313 | 312 | yes | - | 11:10 | 125 | 6.8 | 9 | 0.0 |
+
+Shadow runs: 4; the tree was as predicted 4 times; 13.3 minutes in all would have been saved.
+
+The fourth case, A7 (313) on G12 (312), has no end time in the table because the shadow build failed, at 11:17:32. The refresh's own build failed at 11:17:43 on the same test, which pinned a refusal that A7 removes. Used as proposed, that shadow would have saved nothing, since a failed build publishes no store.
+
+**Recommendation on K8: yes, as proposed.** The brief asks for ten cases, and there are four. But the count bears on the size of the saving and not on its safety: the store is taken only if its tree is the very tree under test, which is compared each time, and every check still runs. The saving is 4 to 6 minutes of a refresh run of 10 to 14, for 5 to 9 runner minutes, which cost nothing on a public repository.
+
+**The shadow branches are not deleted.** `drop_shadows` tries, but the integrator's access to GitHub refuses to delete a branch (HTTP 403). They are harmless; someone with full access has to remove them.
 
 ## 6. Choices made here
 
@@ -78,4 +93,4 @@ The files listed before and after are the same 21 (`test-checks.sh --list`, name
 
 ## 7. For Tim
 
-Nothing yet. K8 (may a refresh restore a shadow's store?) will be asked with the figures of section 5.
+K8: may a refresh restore the store of a shadow build whose tree is the tree it tests? Recommended: yes (section 5).

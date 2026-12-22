@@ -434,6 +434,52 @@ Reading it:
 - **Possible pairs (I10.6): none of 32 admitted.** In 28 a change touches the audit's code. Two pairs, 296 with 299 and 304 with 299, were refused only because both edit the generated lists, which import every module, so that each change also "depends" on the other. If the trial is reopened, that is the rule to look at first; each would have saved 15 to 20 minutes.
 - 300 counts as approved at its landing, because its last commit that isn't a merge was red and a merge fixed it.
 
+### 3.9 The round of step I11 (22 December), from the API
+
+`scripts/merge-log.py 308 310 309 311 312 313`; readiness is the event of step I11.1, written by the script. 308 is step I11 itself, which landed alone; 310 is P21, the change near the root, put before the others by the plan.
+
+| PR | opened | ready | selected | refresh | landed | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 308 | 09:14 | 10:08 | 10:08 | - (none) | 10:09 | 1 | - | all green | 1.0 | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 18 | 168 | 89 | 51029105088 (6 min) |
+| 310 | 10:01 | 10:22 | 10:22 | 10:11 (clean) | 10:29 | 8 | - | all green | 0.5 | 20 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 27 | 28 | 0 | 51030784171 (18 min) |
+| 309 | 09:45 | 09:55 | 10:29 | 10:30 (clean) | 10:41 | 47 | 308 | all green | 0.8 | 9 | 34 | 0 | 1 | 0 | 0 | 10 | 0 | 1 | 0 | 22 | 17 | 0 | 51034605364 (10 min) |
+| 311 | 10:08 | 10:37 | 10:41 | 10:42 (clean) | 10:57 | 20 | - | all green | 0.5 | 29 | 5 | 0 | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 24 | 36 | 0 | 51036964997 (14 min) |
+| 312 | 10:11 | 10:52 | 10:57 | 10:57 (clean) | 11:09 | 17 | - | all green | 0.7 | 41 | 5 | 0 | 1 | 0 | 0 | 11 | 0 | 1 | 0 | 24 | 67 | 0 | 51039899755 (11 min) |
+| 313 | 10:51 | 11:50 | 11:50 | 11:09 (clean) | 11:52 | 1 | - | all green | 1.2 | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 29 | 36 | 7 | 51046694115 (18 min) |
+
+Landings: 6. Ready to landing: median 12.4 min, slowest 47; within 45 minutes: 5 of 6 (targets N3: median 15, nine in ten within 45). Overtakes: 1, most of one change 1.
+- PR 309: overtaken by 308: no reason given
+- PR 309: blocked 10:10 by PR 310
+- PR 309: unblocked 10:29
+- last gate to landing: median 0.8 min, slowest 1.2; the last gate was all green 6 times
+- before readiness: median 34.7 min, slowest 59
+- waiting for the front: median 2.4 min, slowest 34
+- idle before the refresh: median 0.3 min, slowest 1
+- refresh run: median 8.8 min, slowest 14
+- idle after the last gate: median 0.8 min, slowest 1
+- ready queue: at most 2; busy 1.3 h; landings per busy hour 4.78
+- runner minutes per landing (the jobs' durations): on the landing head, median 24; on superseded heads, median 36, slowest 168; of these on heads that no review and no check refers to, 96 in all
+- PR 310: refreshed (clean) at 10:11, before its selection at 10:22
+- PR 313: refreshed (clean) at 11:09, before its selection at 11:50
+
+| change | front | tree as predicted | shadow ended | refresh | jobs the refresh built | its build, min | shadow runner min | would have saved, min |
+|---|---|---|---|---|---|---|---|---|
+| 309 | 310 | yes | 10:31 | 10:30 | 32 | 4.8 | 5 | 3.6 |
+| 311 | 309 | yes | 10:45 | 10:42 | 58 | 9.0 | 8 | 5.6 |
+| 312 | 311 | yes | 10:58 | 10:57 | 51 | 5.5 | 5 | 4.1 |
+| 313 | 312 | yes | - | 11:10 | 125 | 6.8 | 9 | 0.0 |
+
+Shadow runs: 4; the tree was as predicted 4 times; 13.3 minutes in all would have been saved.
+
+Reading it:
+
+- **The longest wait, 47 minutes, is the plan's doing.** V22 (309) was ready at 09:55, before I11 and P21, which the brief put first. From the moment nothing was set before it, it took 12 minutes.
+- **The others waited 1 to 20 minutes** from readiness to landing, so by the rule the median, 12, is within N3, and five of six are within 45. The next point qualifies this. The queue was never longer than two, so this round doesn't test a burst of seven as the last one was.
+- **Two were ready twice.** Readiness starts again when a change is edited. G12 (312) was first ready at 10:37, and moved five lines at the integrator's request. A7 (313) was first ready at 11:07; its refresh at 11:09 merged as text and failed in the build, because a test of G12 pinned a refusal that A7 removes. From the first readiness they took 32 and 44 minutes, and the round's median would be 26.
+- **What remains is the refresh run,** 10 to 18 minutes from its start, of which 5 to 13 are the build. For 309, 311 and 312, 10 to 14 and 5 to 9; the shadow would have taken away 4 to 6 of those minutes.
+- **One slow job, not the queue:** a self-test job of 311 took 15 minutes to download the build's store, against a median of 34 seconds for that step over the last 500 jobs, where the next longest took 114. Nothing is changed for one case.
+- **One append point was left:** M6 and G12 both added to the end of the list in `scripts/check-classical.sh`. G12 moved its lines before its turn came, so no refresh conflicted. A step now adds a file of its own, `scripts/classical-free/<step>.txt`.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in

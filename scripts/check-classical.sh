@@ -143,8 +143,6 @@ migrated=(
   'Cleap/Bridge/PeanoBridge.lean' 'Cleap/Bridge/PairEnvAtomField.lean' 'Cleap/Bridge/E11Client.lean'
   # Step A3 (doc/TASK-A3.md): one certificate language, the linear checker's limits.
   'Cleap/Bridge/AbsLibTests.lean'
-  # Step A4 (doc/TASK-A4.md): the search directed by the roots, support two.
-  'Cleap/Bridge/A4Tests.lean'
   # Step R3 (doc/TASK-R3.md): a request says which question it asks.
   'Cleap/Bridge/R3Tests.lean' 'Cleap/Bridge/ValRule.lean'
   # Step M2 (doc/TASK-M2.md): two public endpoints and a private witness.
@@ -166,6 +164,13 @@ migrated=(
   'Cleap/Bridge/M6Member.lean' 'Cleap/Bridge/M6Lines.lean' 'Cleap/Bridge/M6Client.lean'
   'Cleap/Bridge/M6Tests.lean'
 )
+
+# A new step's modules go into a file of its own, scripts/classical-free/<step>.txt (a path on each line, then any
+# comment after '#'), so that two steps never edit the same lines; the list above takes no new entry (step I11).
+lists=${CLASSICAL_LISTS:-scripts/classical-free}
+mapfile -t added < <(sed -e 's/[[:space:]]*#.*$//' -e '/^$/d' "$lists"/*.txt)
+[ "${#added[@]}" -gt 0 ] || { echo "check-classical: no module read from $lists" >&2; exit 1; }
+migrated+=("${added[@]}")
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
 
