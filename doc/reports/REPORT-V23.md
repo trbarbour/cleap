@@ -1,6 +1,6 @@
 # Report: step V23 (occurrences written beside the lift, for `List.filter`, in comparison mode)
 
-22 December 2026 · `doc/TASK-V23.md` · V23.1 to V23.5 done, except W11, which waits for step P22. Comparison mode: no production module changed, and production still refuses `List.filter`.
+22 December 2026 · `doc/TASK-V23.md` · V23.1 to V23.5 done; W11 followed once step P22 had landed (section 3). Comparison mode: no production module changed, and production still refuses `List.filter`.
 
 ## Findings
 
@@ -60,6 +60,8 @@ On this branch, from `main` at `c62ed17`, over the units in the import of all mo
 
 No source of this class gives a `delay`: the lifter writes no delayed computation there. That form is tested on terms only.
 
+**The names of calls (W11).** Since step P22 the lifter's record names a returned function by its call, and step V22's reading names it from the body. Over the import of all modules, all 807 bodies with a record were read by both. They name the same 69 sites, and the same function at each. Step P22 made this comparison from the record's side. `Cleap/Bridge/V23Calls.lean` also makes it from the body's, so a call that the record leaves out is found. In a unit of `List.filter`'s class neither names any: its one function is a parameter.
+
 ## 4. What is still trusted, against section 5 of the note
 
 | The note | Now |
@@ -71,7 +73,7 @@ No source of this class gives a `delay`: the lifter writes no delayed computatio
 
 ## 5. Is the switch ready to be proposed?
 
-By the six conditions of the note's section 6: **not yet.** Three things remain.
+By the six conditions of the note's section 6: **not yet.** Two things remain.
 
 | Condition | State |
 | --- | --- |
@@ -82,7 +84,7 @@ By the six conditions of the note's section 6: **not yet.** Three things remain.
 | 5. The regressions stay | Done |
 | 6. Representation first, with S5 on every unit of the class | Done, on 7 units |
 
-The three: the fault of finding 2 mended in the front end; production's check of supplies taken by type (finding 3); and the comparison of call names with the lifter's record (W11), which waits for `doc/TASK-P22.md`.
+The two: the fault of finding 2 mended in the front end, and production's check of supplies taken by type (finding 3).
 
 ## 6. Decisions and readings
 

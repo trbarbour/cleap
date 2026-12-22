@@ -291,6 +291,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V22Twin, "step V22.2: levels that differ from List.zipWith's in one call (T3, T4)"),
     (`Cleap.Bridge.V22Zip, "step V22.2: the obligation of refusal G3 through a nested selection, for List.zipWith's class (H1)"),
     (`Cleap.Bridge.V23Arm, "step V23.3: writing a cons arm from its term, and reading it back (S5)"),
+    (`Cleap.Bridge.V23Calls, "the comparison of a returned function's calls, by record and by reading (V23 W11)"),
     (`Cleap.Bridge.V23Class, "step V23.3: #logic_occurrences, the obligation of G3 from the term, and #occurrence_compare"),
     (`Cleap.Bridge.V23Fixtures, "fixtures of step V23: #logic_occurrences on List.filter and on own units, registration and rollback checks"),
     (`Cleap.Bridge.V23Lams, "step V23.4: units of List.filter's class that bind, discard and exchange (T4)"),
