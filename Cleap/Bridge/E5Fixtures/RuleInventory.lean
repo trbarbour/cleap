@@ -1,6 +1,6 @@
 import Cleap.Bridge.NegTableGen
 import Cleap.Bridge.E8Rollback
-import Audit.Registration
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.E5Fixtures.RuleInventory: registration and rollback fixtures of the inventory commands

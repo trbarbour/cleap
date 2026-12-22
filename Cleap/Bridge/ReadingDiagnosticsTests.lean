@@ -1,4 +1,5 @@
-import Cleap.Bridge.ReadingTests
+import Cleap.Bridge.AtomPairedGenF
+import Cleap.Bridge.OpenPaired
 
 /-!
 # Diagnostics that follow the reading (step B2, B2.1: J1–J4)

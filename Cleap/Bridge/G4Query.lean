@@ -1,7 +1,7 @@
 import Cleap.Bridge.G4Tutorial
 import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.NegReply
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.E8Rollback
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true

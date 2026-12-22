@@ -1,5 +1,5 @@
 import Cleap.Bridge.GraphGenPair
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.E8Rollback
 
 /-!
