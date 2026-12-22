@@ -220,10 +220,10 @@ run_meta do
   let q := `Cleap.Bridge.V7Tests.nestQ
   let some src := (← Lean.getConstInfo `Cleap.Bridge.V7Tests.nestSrc).value? | throwError "no value"
   let target ← Cleap.Meta.PairGen.prepare q src
-  let (s, _) ← Cleap.Meta.PairGen.emitSndHalf q src target
+  let (s, _) ← Cleap.Meta.PairGen.emitSndHalf q target
   Lean.logInfo m!"emitted: {s}"
   try
-    let (c, _) ← Cleap.Meta.PairGen.emitCmpFHalf q src target
+    let (c, _) ← Cleap.Meta.PairGen.emitCmpFHalf q target
     Lean.logInfo m!"emitted: {c}"
   catch e => Lean.logInfo m!"completeness refused: {e.toMessageData}"
 

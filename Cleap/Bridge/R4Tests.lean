@@ -24,10 +24,8 @@ doc/TASK-R4.md; Fable's ruling 1 on R4 (`/mnt/project-files/r4/fable-ruling.md`)
   generated witness 1, labelled generated; `any (3, 1)` certifies absence; a wrong witness (4 at
   `(1, 3)`) cannot be supplied: no such `Witness` exists. A3 is the generated
   `between.witness?_complete`.
-* **R4.5 (S10, A4).** `admCertS`, the search with one summary per chain of leading guards, returns
-  what `admCert?` returns (`AbsRules.admCertS_eq`); step A1's root checker uses `rootCertS?` (the compatibility
-  path; the command's search is step A4's, Fable's ruling 3). T6: models of the atom inspections of
-  both searches on that path, before and after (counts in REPORT-R4).
+* **R4.5 (S10, A4).** One summary per chain of leading guards: the search over the older library that
+  had it was retired in step A6; its tests, on the extended library, are in `Cleap/Bridge/A6Tests.lean`.
 * **R4.6 (S11).** The status keeps one tree per root (`listingOf`, `firstPerRoot_nodup`,
   `firstPerRoot_roots`): the mutant at `(3, 1)`, value 2, lists `letFree` and `outsideImage`.
 * **The successor** (S7): `let y := free; guard (y ≤ 2); succ y` at 0 (outside), 4 (preimage 3, the
@@ -324,48 +322,6 @@ open Cleap.Bridge.M2Client in
 /-- A3, generated: at a total input the source returns nothing exactly when there is no result. -/
 example := @between.witness?_complete
 
-/-! ## R4.5 (S10, A4): one summary per chain; T6, the inspections -/
-
-/-- A4, at every term: the summarised search is the present one. -/
-example {Γ : Cleap.Source.Ctx} {a : Cleap.Source.Ty} (ρ : Env Γ) (e : Cleap.Source.Tm Γ a) :
-    AbsRules.admCertS ρ false e = AbsRules.admCert? ρ e :=
-  AbsRules.admCertS_eq e ρ false (fun h => nomatch h)
-
-/-- The prefix of a chain one scan inspects: up to and including the first false atom. -/
-def scanLen : List Bool → Nat
-  | [] => 0
-  | f :: fs => if f then 1 else 1 + scanLen fs
-
-/-- **A model of `admCert?`'s atom inspections** on a chain of leading atoms (`true`: the atom is
-false): at each guard the head (`guardHead?`), then the whole chain from the head (`jointFalse`),
-then, where every atom holds, the next guard. -/
-def oldInsp : List Bool → Nat
-  | [] => 0
-  | f :: fs => if f then 1 else 1 + scanLen (f :: fs) + (if fs.any id then 0 else oldInsp fs)
-
-/-- **A model of `admCertS`'s**: one scan of the chain; below it, nothing (`known`). -/
-def newInsp (fs : List Bool) : Nat := scanLen fs
-
-/-- One root request (`guardBody`: the subproof search on the chain below the head) and a full
-listing (`guardAtom`, `guardJoint`, `guardBody`), before and after. -/
-def rootOld (fs : List Bool) : Nat := oldInsp fs.tail
-def rootNew (fs : List Bool) : Nat := newInsp fs.tail
-def listOld (fs : List Bool) : Nat := 1 + scanLen fs + rootOld fs
-def listNew (fs : List Bool) : Nat := 1 + scanLen fs + rootNew fs
-
-/-- T6 for five atoms: all true; the first false; the last false. Columns: search before, after;
-one root request before, after; a full listing before, after. -/
-def t6 : List (List Nat) :=
-  [[false, false, false, false, false], [true, false, false, false, false],
-    [false, false, false, false, true]].map fun fs =>
-      [oldInsp fs, newInsp fs, rootOld fs, rootNew fs, listOld fs, listNew fs]
-
-/--
-info: [[20, 5, 14, 4, 20, 10], [1, 1, 14, 4, 16, 6], [6, 5, 5, 4, 11, 10]]
--/
-#guard_msgs in
-#eval t6
-
 /-! ## R4.6 (S11): one tree per root, in the status -/
 
 def m31v2all : Request mutLo.negQuery.body :=
@@ -421,10 +377,6 @@ info: 'Cleap.Bridge.ValRule.outImage_excl' depends on axioms: [propext]
 info: 'Cleap.Bridge.WitnessLaw.witness?_complete' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.WitnessLaw.witness?_complete
-/--
-info: 'Cleap.Bridge.AbsRules.admCertS_eq' depends on axioms: [propext, Quot.sound]
--/
-#guard_msgs in #print axioms Cleap.Bridge.AbsRules.admCertS_eq
 /--
 info: 'Cleap.Bridge.NegTable.firstPerRoot_roots' depends on axioms: [propext]
 -/

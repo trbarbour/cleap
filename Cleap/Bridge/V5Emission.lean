@@ -97,36 +97,42 @@ info: 'Cleap.Bridge.V5Emission.caseScrut.sound' depends on axioms: [propext, Quo
 
 /--
 error: #logic_pairing: the generated program does not match its source term: predicted
-  KicsLean.N.L.hole (KicsLean.ID.prog ?m.1)
+  KicsLean.N.L.hole (KicsLean.ID.prog (Supply.site 1 KicsLean.Supply.root))
 but the program has
-  (KicsLean.NonDet.hole (Supply.idAt 1 KicsLean.Supply.root)).toRef
-the prediction of the source subterm at [0, 0, 1]:
-  Source.Tm.var Source.Var.here
-?m.1 is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
+  (KicsLean.NonDet.hole (Supply.idAt 0 KicsLean.Supply.root)).toRef
+the prediction of the source subterm at [0]:
+  Source.Tm.free
+read through the variable at [1, 0, 1]
+Supply.site 1
+  KicsLean.Supply.root is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Call5.call5M from Cleap.Bridge.LetFuelCall.call5
 
 /--
 error: #logic_pairing: the generated program does not match its source term: predicted
-  KicsLean.N.L.hole (KicsLean.ID.prog ?m.1)
+  KicsLean.N.L.hole (KicsLean.ID.prog (Supply.site 1 KicsLean.Supply.root))
 but the program has
-  (KicsLean.NonDet.hole (Supply.idAt 1 KicsLean.Supply.root)).toRef
-the prediction of the source subterm at [0, 0, 1]:
-  Source.Tm.var Source.Var.here
-?m.1 is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
+  (KicsLean.NonDet.hole (Supply.idAt 0 KicsLean.Supply.root)).toRef
+the prediction of the source subterm at [0]:
+  Source.Tm.free
+read through the variable at [1, 0, 1]
+Supply.site 1
+  KicsLean.Supply.root is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
 #guard_msgs in
 #logic_pairing_snd Cleap.Bridge.S5Call5.call5M from Cleap.Bridge.LetFuelCall.call5
 
 /--
 error: #logic_pairing: the generated program does not match its source term: predicted
-  KicsLean.N.L.hole (KicsLean.ID.prog ?m.1)
+  KicsLean.N.L.hole (KicsLean.ID.prog (Supply.site 1 KicsLean.Supply.root))
 but the program has
-  (KicsLean.NonDet.hole (Supply.idAt 1 KicsLean.Supply.root)).toRef
-the prediction of the source subterm at [0, 0, 1]:
-  Source.Tm.var Source.Var.here
-?m.1 is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
+  (KicsLean.NonDet.hole (Supply.idAt 0 KicsLean.Supply.root)).toRef
+the prediction of the source subterm at [0]:
+  Source.Tm.free
+read through the variable at [1, 0, 1]
+Supply.site 1
+  KicsLean.Supply.root is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
 #guard_msgs in
 #logic_pairing_cmpF Cleap.Bridge.S5Call5.call5M from Cleap.Bridge.LetFuelCall.call5

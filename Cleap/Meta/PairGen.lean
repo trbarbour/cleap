@@ -1,4 +1,5 @@
 import Cleap.Meta.PairTarget
+import Cleap.Bridge.A6Refine
 import Cleap.Bridge.CaseRec
 import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
@@ -287,27 +288,13 @@ end
 
 /-- The roots and supplies the translation assigned. -/
 structure Gen where
-  src : Expr
+  /-- The term the proofs are built about, with the source term it stands for. -/
+  pred : Predicted
   roots : Roots
   log : RuleLog
 
-/-- The subterm of `src` at a path (innermost position first). -/
-def subtermAt (src : Expr) (path : Path) : MetaM (Option Expr) := do
-  let mut e := src
-  for i in path.reverse do
-    let (c, args) ← viewTm e
-    let kids : Array Expr := match c with
-      | ``Cleap.Source.Tm.let_ => #[args[3]!, args[4]!]
-      | ``Cleap.Source.Tm.choice => #[args[2]!, args[3]!]
-      | ``Cleap.Source.Tm.succ => #[args[1]!]
-      | ``Cleap.Source.Tm.guard => #[args[2]!, args[3]!]
-      | ``Cleap.Source.Tm.recNat => #[args[2]!, args[3]!, args[4]!]
-      | ``Cleap.Source.Tm.caseNat => #[args[2]!, args[3]!, args[4]!]
-      | _ => #[]
-    match kids[i]? with
-    | some k => e := k
-    | none => return none
-  return some e
+/-- The term the proofs are built about. -/
+def Gen.src (gen : Gen) : Expr := gen.pred.term
 
 /-- The roots of unknowns and choices allocated in the subterm at `path` (a `let`'s `X`). -/
 def rootsUnder (gen : Gen) (src : Expr) (path : Path) : MetaM Expr := do
@@ -344,7 +331,7 @@ def rootAt (gen : Gen) (path : Path) : MetaM Expr := do
 
 /-- The freshness of the root at `path` (`p ∉ R`, `c ∉ R`): by `decide`; when it fails, the
 message names the two allocations that share the root. -/
-def solveFresh (gen : Gen) (src : Expr) (path : Path) (g : MVarId) : MetaM Unit := g.withContext do
+def solveFresh (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.withContext do
   let ty ← instantiateMVars (← g.getType)
   let ok ← withAtLeastTransparency .default <| whnf (← mkDecide ty)
   if ok.isConstOf ``true then g.assign (← mkDecideProof ty); return
@@ -352,18 +339,15 @@ def solveFresh (gen : Gen) (src : Expr) (path : Path) (g : MVarId) : MetaM Unit 
   let mut other : MessageData := m!"an enclosing allocation"
   for (p, v) in gen.roots.toList do
     if p != path && (← isDefEq (← instantiateMVars v) r) then
-      if let some e ← subtermAt src p then
-        other := m!"the allocation at {toString p}:{indentExpr e}"
-  let here : MessageData := match ← subtermAt src path with
-    | some e => m!"the allocation at {toString path}:{indentExpr e}"
-    | none => m!"the allocation at {toString path}"
+      other := m!"the allocation at {← gen.pred.show p}"
+  let here := m!"the allocation at {← gen.pred.show path}"
   refuse m!"two allocations share one site (root{indentExpr r}): {here}\nand {other}\n\
     (the disjointness goal{indentExpr ty}\nfails)"
 
 /-- Whether the target of `e` under `τ` depends on the fuel. -/
 def fuelFree (gen : Gen) (path : Path) (e : Expr) (τ : List Expr) : MetaM (Option Expr) :=
   withLocalDeclD `j (mkConst ``Nat) fun j => do
-    let t ← instantiateMVars (← tgt gen.roots none path e τ j)
+    let t ← instantiateMVars (← tgt gen.roots false path e τ j)
     return if t.containsFVar j.fvarId! then none else some t
 
 /-- The arguments of a `CmpF`, `Cmp` or `Snd` goal. -/
@@ -390,14 +374,14 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
     emitCmp gen (0 :: path) m (← argGoal gs `he)
   | ``Cleap.Source.Tm.free =>
     let gs ← applyRule log g ``Cleap.Bridge.PairComplete.Cmp.free [(`p, ← rootAt gen path)]
-    solveSide log (← argGoal gs `hS); solveFresh gen gen.src path (← argGoal gs `hp)
+    solveSide log (← argGoal gs `hS); solveFresh gen path (← argGoal gs `hp)
   | ``Cleap.Source.Tm.choice =>
-    let a ← tgt gen.roots none (0 :: path) eargs[2]! τ (mkNatLit m)
-    let b ← tgt gen.roots none (1 :: path) eargs[3]! τ (mkNatLit m)
+    let a ← tgt gen.roots false (0 :: path) eargs[2]! τ (mkNatLit m)
+    let b ← tgt gen.roots false (1 :: path) eargs[3]! τ (mkNatLit m)
     let gs ← applyRule log g ``Cleap.Bridge.PairComplete.Cmp.choice
       [(`c, ← rootAt gen path), (`a, mkLambda `_u .default (mkConst ``Unit) a),
        (`b, mkLambda `_u .default (mkConst ``Unit) b)]
-    solveSide log (← argGoal gs `hS); solveFresh gen gen.src path (← argGoal gs `hc)
+    solveSide log (← argGoal gs `hS); solveFresh gen path (← argGoal gs `hc)
     emitCmp gen (0 :: path) m (← argGoal gs `h₁)
     emitCmp gen (1 :: path) m (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.guard =>
@@ -415,7 +399,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       let gs ← applyRule log g ``Cleap.Bridge.PairRoute.Cmp.letVar [(`x, a₁[2]!)]
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else
-      let t₁ ← tgt gen.roots none (0 :: path) eargs[3]! τ (mkNatLit m)
+      let t₁ ← tgt gen.roots false (0 :: path) eargs[3]! τ (mkNatLit m)
       let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letC
         [(`X, ← rootsUnder gen eargs[3]! (0 :: path)), (`t₁, t₁)]
       emitCmp gen (0 :: path) m (← argGoal gs `h₁)
@@ -431,7 +415,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
     let (_, hf) ← (← argGoal gs `hf).intro1
     emitCmp gen (2 :: path) m hf
   | ``Cleap.Source.Tm.recNat =>
-    refuse m!"a recursion at {toString path} where completeness is at one fuel (inside a case or as a \
+    refuse m!"a recursion at {← gen.pred.at_ path} where completeness is at one fuel (inside a case or as a \
       recursion's scrutinee): V4 has no `CmpF.case`"
   | _ => refuse m!"the source construct `{c}` at {toString path} in `Cmp` position: not in V4's table"
 
@@ -452,12 +436,12 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     emitCmpF gen (0 :: path) (← argGoal gs `h)
   | ``Cleap.Source.Tm.choice =>
     let gs ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-      let a ← mkLambdaFVars #[n] (← tgt gen.roots none (0 :: path) eargs[2]! τ n)
-      let b ← mkLambdaFVars #[n] (← tgt gen.roots none (1 :: path) eargs[3]! τ n)
+      let a ← mkLambdaFVars #[n] (← tgt gen.roots false (0 :: path) eargs[2]! τ n)
+      let b ← mkLambdaFVars #[n] (← tgt gen.roots false (1 :: path) eargs[3]! τ n)
       pure (a, b)
     let gs ← applyRule log g ``Cleap.Bridge.PairRoute.CmpF.choice
       [(`c, ← rootAt gen path), (`A, gs.1), (`B, gs.2)]
-    solveSide log (← argGoal gs `hS); solveFresh gen gen.src path (← argGoal gs `hc)
+    solveSide log (← argGoal gs `hS); solveFresh gen path (← argGoal gs `hc)
     emitCmpF gen (0 :: path) (← argGoal gs `h₁)
     emitCmpF gen (1 :: path) (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.guard =>
@@ -479,9 +463,9 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       emitCmpF gen (1 :: path) (← argGoal gs `h₂)
     | none =>
       let (A, B) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
-        let A ← mkLambdaFVars #[j] (← tgt gen.roots none (0 :: path) e₁ τ j)
+        let A ← mkLambdaFVars #[j] (← tgt gen.roots false (0 :: path) e₁ τ j)
         let B ← withLocalDeclD `x refTy fun x => do
-          mkLambdaFVars #[j, x] (← tgt gen.roots none (1 :: path) eargs[4]! (x :: τ) j)
+          mkLambdaFVars #[j, x] (← tgt gen.roots false (1 :: path) eargs[4]! (x :: τ) j)
         pure (A, B)
       let gs ← applyRule log g ``Cleap.Bridge.PairLetF.CmpF.letF [(`X, X), (`A, A), (`B, B)]
       emitCmpF gen (0 :: path) (← argGoal gs `h₁)
@@ -492,11 +476,11 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
   | ``Cleap.Source.Tm.recNat =>
     let s := eargs[2]!
     let some ts ← fuelFree gen (0 :: path) s τ |
-      refuse m!"a recursion at {toString path} whose scrutinee's target depends on the fuel"
+      refuse m!"a recursion at {← gen.pred.at_ path} whose scrutinee's target depends on the fuel"
     let (tz, st) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
-      let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
+      let tz ← mkLambdaFVars #[j] (← tgt gen.roots false (1 :: path) eargs[3]! τ j)
       let st ← withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
-        mkLambdaFVars #[j, p, q] (← tgt gen.roots none (2 :: path) eargs[4]! (q :: p :: τ) j)
+        mkLambdaFVars #[j, p, q] (← tgt gen.roots false (2 :: path) eargs[4]! (q :: p :: τ) j)
       pure (tz, st)
     let gs ← applyRule log g ``Cleap.Bridge.PairRec.CmpF.recNat
       [(`X, ← rootsUnder gen s (0 :: path)), (`ts, ts), (`tz, tz), (`st, st)]
@@ -515,9 +499,9 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       -- dispatch (step V7, W1) is on whether the scrutinee's family depends on the fuel.
       let s := eargs[2]!
       let (tz, tf) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
-        let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
+        let tz ← mkLambdaFVars #[j] (← tgt gen.roots false (1 :: path) eargs[3]! τ j)
         let tf ← withLocalDeclD `p refTy fun p => do
-          mkLambdaFVars #[j, p] (← tgt gen.roots none (2 :: path) eargs[4]! (p :: τ) j)
+          mkLambdaFVars #[j, p] (← tgt gen.roots false (2 :: path) eargs[4]! (p :: τ) j)
         pure (tz, tf)
       let X ← rootsUnder gen s (0 :: path)
       match ← fuelFree gen (0 :: path) s τ with
@@ -525,13 +509,13 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
         -- Step V7.1 (W1, W2): the scrutinee's family depends on the fuel: stage two,
         -- `CaseRec.CmpF.caseRec`, with each premise generated and named on failure (W3).
         let TS ← withLocalDeclD `j (mkConst ``Nat) fun j => do
-          mkLambdaFVars #[j] (← tgt gen.roots none (0 :: path) s τ j)
+          mkLambdaFVars #[j] (← tgt gen.roots false (0 :: path) s τ j)
         let gs ← applyRule log g ``Cleap.Bridge.CaseRec.CmpF.caseRec
           [(`X, X), (`TS, TS), (`TZ, tz), (`TF, tf)]
         let premise (h : Name) (what : String) (act : MVarId → MetaM Unit) : MetaM Unit := do
           let pg ← argGoal gs h
           try act pg catch ex =>
-            refuse m!"a case at {toString path} whose scrutinee recurs:{indentExpr s}\n\
+            refuse m!"a case at {← gen.pred.at_ path} whose scrutinee recurs:{indentExpr s}\n\
               the premise `{h}` of `CmpF.caseRec` ({what}) can't be discharged: {ex.toMessageData}"
         premise `hs "completeness of the scrutinee's family" (emitCmpF gen (0 :: path))
         premise `hsm "refinement of the scrutinee's family" (solveSide log)
@@ -595,16 +579,16 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
       let gs ← applyRule log g ``Cleap.Bridge.PairLetF.Snd.letDrop []
       emitSnd gen hσ (1 :: path) (mkConst ``KicsLean.N.L.cut :: τ) n (← argGoal gs `h₂)
       return
-    let t₁ ← tgt gen.roots none (0 :: path) eargs[3]! τ n
+    let t₁ ← tgt gen.roots false (0 :: path) eargs[3]! τ n
     let gs ← applyRule log g ``Cleap.Bridge.PairSound.Snd.let_ [(`t₁, t₁)]
     emitSnd gen hσ (0 :: path) τ n (← argGoal gs `h₁)
     emitSnd gen hσ (1 :: path) (t₁ :: τ) n (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.recNat =>
-    let ts ← tgt gen.roots none (0 :: path) eargs[2]! τ n
+    let ts ← tgt gen.roots false (0 :: path) eargs[2]! τ n
     let (tz, st) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
-      let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
+      let tz ← mkLambdaFVars #[j] (← tgt gen.roots false (1 :: path) eargs[3]! τ j)
       let st ← withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
-        mkLambdaFVars #[j, p, q] (← tgt gen.roots none (2 :: path) eargs[4]! (q :: p :: τ) j)
+        mkLambdaFVars #[j, p, q] (← tgt gen.roots false (2 :: path) eargs[4]! (q :: p :: τ) j)
       pure (tz, st)
     let gs ← applyRule log g ``Cleap.Bridge.PairRec.Snd.recNat
       [(`hσ, hσ), (`n, n), (`ts, ts), (`tz, tz), (`st, st)]
@@ -647,45 +631,60 @@ def prepare (q : Name) (src : Expr) : MetaM Target := do
       Boolean result or a pair is outside V4's fragment"
   emitTarget q src
 
+/-- **The assembler's step from the predicted term to the source term** (step A6, Z2): a proof of
+soundness about the refined term, as one about the original; the proof itself when the term was
+not refined. Only this and `carryCmpF` cross the refinement. -/
+def Predicted.carrySnd (pr : Predicted) (h : Expr) : MetaM Expr := do
+  unless pr.refined do return h
+  mkAppOptM ``Cleap.Bridge.A6Refine.Snd.of_refineAll
+    #[none, none, none, some pr.orig, none, some h]
+
+/-- `carrySnd` for completeness. -/
+def Predicted.carryCmpF (pr : Predicted) (h : Expr) : MetaM Expr := do
+  unless pr.refined do return h
+  mkAppOptM ``Cleap.Bridge.A6Refine.CmpF.of_refineAll
+    #[none, none, none, none, some pr.orig, none, some h]
+
 /-- **Completeness**, `q.cmpF : CmpF q.ctx [] .nil (source% q) fun n => (q.L n root).toRef`. -/
-def emitCmpFHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Array Name) := do
+def emitCmpFHalf (q : Name) (target : Target) : MetaM (Name × Array Name) := do
   let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let tnil := mkConst ``Cleap.Bridge.PairComplete.TEnv.nil
   let rnil := mkApp (mkConst ``List.nil [0]) (mkApp (mkConst ``List [0]) (mkConst ``Nat))
   let S := mkConst (q ++ `ctx)
   let logC : RuleLog ← IO.mkRef #[]
-  let gen : Gen := { src, roots := target.roots, log := logC }
+  let gen : Gen := { pred := target.pred, roots := target.roots, log := logC }
   let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
     let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
     mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
-      #[some nilCtx, some S, some rnil, some tnil, some src, some (← mkLambdaFVars #[n] run)]
+      #[some nilCtx, some S, some rnil, some tnil, some target.pred.orig, some (← mkLambdaFVars #[n] run)]
   let core ← mkFreshExprMVar (some (← mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
-      #[some nilCtx, some S, some rnil, some tnil, some src, some (mkConst target.T)]))
+      #[some nilCtx, some S, some rnil, some tnil, some target.pred.term, some (mkConst target.T)]))
   emitCmpF gen [] core.mvarId!
   let cmpVal ← mkAppOptM ``Cleap.Bridge.PairGenRules.CmpF.of_eq
-    #[none, none, none, none, none, none, none, some (mkConst target.toRefEq), some core]
+    #[none, none, none, none, none, none, none, some (mkConst target.toRefEq), some (← target.pred.carryCmpF core)]
   let cmpName := q ++ `cmpF
   addGenTheorem cmpName cmpTy cmpVal
   return (cmpName, ← logC.get)
 
 /-- **Soundness**, `q.snd : ∀ n σ, Coherent σ → Snd σ .nil (source% q) (q.L n root).toRef`. -/
-def emitSndHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Array Name) := do
+def emitSndHalf (q : Name) (target : Target) : MetaM (Name × Array Name) := do
   let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let logS : RuleLog ← IO.mkRef #[]
-  let genS : Gen := { src, roots := target.roots, log := logS }
+  let genS : Gen := { pred := target.pred, roots := target.roots, log := logS }
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
     withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
       let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
       let envNil ← mkAppOptM ``Cleap.Source.Env.nil #[]
       let goalTy ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
-        #[some nilCtx, some σ, some envNil, some src, some (mkApp (mkConst target.T) n)]
+        #[some nilCtx, some σ, some envNil, some target.pred.term, some (mkApp (mkConst target.T) n)]
       let core ← mkFreshExprMVar (some goalTy)
       emitSnd genS hσ [] [] n core.mvarId!
       let stmt ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
-        #[some nilCtx, some σ, some envNil, some src, some run]
+        #[some nilCtx, some σ, some envNil, some target.pred.orig, some run]
       let val ← mkAppOptM ``Cleap.Bridge.PairGenRules.Snd.of_eq
-        #[none, none, none, none, none, none, some (mkApp (mkConst target.toRefEq) n), some core]
+        #[none, none, none, none, none, none, some (mkApp (mkConst target.toRefEq) n),
+          some (← target.pred.carrySnd core)]
       return (← mkForallFVars #[n, σ, hσ] stmt, ← mkLambdaFVars #[n, σ, hσ] val)
   let sndName := q ++ `snd
   addGenTheorem sndName sndTy sndVal
@@ -766,10 +765,10 @@ def runRequest (half : Half) (q : Name) (srcQ : Name) : Elab.TermElabM MessageDa
   let target ← prepare q src
   let mut msg : MessageData := m!""
   if half != .snd then
-    let (c, rs) ← emitCmpFHalf q src target
+    let (c, rs) ← emitCmpFHalf q target
     msg := msg ++ m!"{c}: {rs.size} rule applications: {histogram rs}\n"
   if half != .cmpF then
-    let (c, rs) ← emitSndHalf q src target
+    let (c, rs) ← emitSndHalf q target
     msg := msg ++ m!"{c}: {rs.size} rule applications: {histogram rs}\n"
   return msg ++ m!"reference forms: {target.callees}"
 
