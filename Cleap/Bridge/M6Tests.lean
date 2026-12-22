@@ -151,9 +151,17 @@ cuts of the round, beside the outcome: budget cut at stage 2
 
 /-! ## X3: why a value has no answer -/
 
-/-- A result that reads one unknown twice is not read: the reply says so. -/
+/-- `a + a + b`: both unknowns, one of them twice. (`a + a` alone, `M5Tests.dbl`, is read since step M7.) -/
+@[logic] def twiceOnce : N :=
+  let lo : N := free; let a : N := free; let b : N := free
+  atom!(lo ≤ a) &> atom!(lo ≤ b) &> Cleap.Std.add (Cleap.Std.add a a) b
+#guard_msgs (drop info) in #logic_graph twiceOnce public lo
+#guard_msgs (drop info) in #logic_neg_table twiceOnce rules [guardAtom, letFree, outsideImage, fibreCover]
+def fullT : RunReport twiceOnce.ctx twiceOnce.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/-- A result that reads both unknowns, one of them twice, is not read: the reply says so. -/
 theorem x3 :
-    outcomeUnread (M5Tests.dbl.reply (ask (M5Tests.dbl.input 2) 3) M5Tests.fullD).outcome = some .result ∧
+    outcomeUnread (twiceOnce.reply (ask (twiceOnce.input 2) 5) fullT).outcome = some .result ∧
     unread? (.cons .bot .nil) sum2.negQuery.body (.ofNat 5) = some (.guard 1) ∧
     unread? (ρ1 2) sum2.negQuery.body .bot = some .value ∧
     unread? (ρ1 2) sum2.negQuery.body (.ofNat 5) = none := by
@@ -161,11 +169,11 @@ theorem x3 :
 
 /--
 info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: undecided: the result is not read (a sum of numbers that reads each private unknown once)
+reason: undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#logic_neg_show M5Tests.dbl.reply (ask (M5Tests.dbl.input 2) 3) M5Tests.fullD
+#logic_neg_show twiceOnce.reply (ask (twiceOnce.input 2) 5) fullT
 
 /-! ## T7: the lines of a maximum -/
 

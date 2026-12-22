@@ -319,9 +319,9 @@ nestDetN.graph_iff: at the input x, the result v is in the graph exactly when �
 #guard_msgs in
 #logic_graph nestDetN public x
 
-/-! ## What stays refused, with its reason (Y2) -/
+/-! ## What step G12 refused, and step G13 reads (doc/TASK-G13.md T6, Y9) -/
 
-/-- Each alternative of `w` always fails, through the variable `z`: not recognised by syntax. -/
+/-- Each alternative of `w` always fails, through the variable `z`: recognised through the environment. -/
 @[logic] def throughVar : N :=
   let y : N := N.zero <|> N.succ N.zero; let z : N := failed; let _w : N := z <|> z; y
 
@@ -329,12 +329,12 @@ nestDetN.graph_iff: at the input x, the result v is in the graph exactly when �
 info: #logic_graph Cleap.Bridge.G12Undef.throughVar: no public input; private bindings: choices y, _w (2 roots); always failing z
 observation: the result, of type N
 throughVar.graph: the graph, the results the query admits
-Cleap.Bridge.G12Undef.throughVar.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a shared choice whose alternatives are not numbers of the inputs (step G10.2)); the claims stay over the source term
+throughVar.graph_iff: the result v is in the graph exactly when ∃ y, (y = 0 ∨ y = 1) ∧ v = Val.ofNat y (nested existentials in binding order, one per private binder: y; step G9.1)
 -/
 #guard_msgs in
 #logic_graph throughVar
 
-/-- A choice in the body after free bindings alone: no demand depends on an earlier choice. -/
+/-- A choice in the body after free bindings alone: a disjunction inside their quantifiers. -/
 @[logic] def freeOnly : N :=
   let y : N := free; let w : N := free; y <|> w
 
@@ -342,7 +342,7 @@ Cleap.Bridge.G12Undef.throughVar.graph_iff: not generated: the body is not a gua
 info: #logic_graph Cleap.Bridge.G12Undef.freeOnly: no public input; private bindings: free y, w
 observation: the result, of type N
 freeOnly.graph: the graph, the results the query admits
-Cleap.Bridge.G12Undef.freeOnly.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term
+freeOnly.graph_iff: the result v is in the graph exactly when ∃ y w, v = Val.ofNat y ∨ v = Val.ofNat w (nested existentials in binding order, one per private binder: y, w; step G9.1)
 -/
 #guard_msgs in
 #logic_graph freeOnly

@@ -990,16 +990,22 @@ def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
       if skip != some j then out := out ++ [(← atomProp c δ a).1]
   return out
 
-/-- **A term recognised as always failing** (step G12.1, Y2), by syntax: `failed`, or a choice of two
-recognised terms. The proof that it derives only the undefined value (`Undef`), or `none`. -/
-def undefProofF : Nat → Expr → TermElabM (Option Term)
+/-- **A term recognised as always failing** (step G12.1, Y2), by syntax: `failed`, a variable that is
+bound to such a term (`isBot`, by index: step G13.3, T6), or a choice of two recognised terms. The proof
+that it derives only the undefined value (`Undef`), or `none`. The proof for a variable holds in the
+environment in which the binding was read as the undefined value, and only there. -/
+def undefProofF (isBot : Nat → Bool) : Nat → Expr → TermElabM (Option Term)
   | 0, _ => return none
   | n + 1, e => do
     match ← viewTm? e with
+    | some (``Cleap.Source.Tm.var, a) =>
+      if isBot (← Cleap.Bridge.Printer.varIndex a[2]!) then
+        return some (← `(Cleap.Bridge.GraphRead.undef_var rfl))
+      return none
     | some (``Cleap.Source.Tm.failed, _) => return some (← `(Cleap.Bridge.GraphRead.undef_failed))
     | some (``Cleap.Source.Tm.choice, #[_, _, ea, eb]) =>
-      let some hA := ← undefProofF n ea | return none
-      let some hB := ← undefProofF n eb | return none
+      let some hA := ← undefProofF isBot n ea | return none
+      let some hB := ← undefProofF isBot n eb | return none
       return some (← `(Cleap.Bridge.GraphRead.undef_choice $hA $hB))
     | _ => return none
 
@@ -1037,13 +1043,14 @@ def PrivKind.searched : PrivKind → Bool
 
 /-- The leading private binders of a body (steps G9.1, G10.2, G12.5): every `let` before the first guard
 or the result, by kind, and the term under them. A deterministic binding is passed, not a stop (Y7): a
-binder after it is still a leading one. A walk that runs out of fuel refuses (E10's rule). -/
-def leadingPrivsF : Nat → Expr → TermElabM (Except Refusal (List PrivKind × Expr))
+binder after it is still a leading one. `bots` says which of the bindings passed, innermost first, always
+fail (step G13.3). A walk that runs out of fuel refuses (E10's rule). -/
+def leadingPrivsF (bots : List Bool) : Nat → Expr → TermElabM (Except Refusal (List PrivKind × Expr))
   | 0, _ => return .error (.tooDeep "a body")
   | n + 1, e => do
     let some (``Cleap.Source.Tm.let_, #[_, a, _, bnd, rest]) ← viewTm? e | return .ok ([], e)
     let ty ← whnf a
-    let k : PrivKind ← match ← undefProofF 100000 bnd with
+    let k : PrivKind ← match ← undefProofF (fun i => bots[i]?.getD false) 100000 bnd with
       | some h => pure (.undef h)
       | none => match ← viewTm? bnd with
         | some (``Cleap.Source.Tm.free, _) =>
@@ -1053,9 +1060,20 @@ def leadingPrivsF : Nat → Expr → TermElabM (Except Refusal (List PrivKind ×
         | some (``Cleap.Source.Tm.choice, _) =>
           if ← isNatTy ty then pure (.choiceNat bnd) else pure .other
         | _ => pure .det
-    match ← leadingPrivsF n rest with
+    match ← leadingPrivsF (k.isUndef :: bots) n rest with
     | .ok (ks, r) => return .ok (k :: ks, r)
     | .error err => return .error err
+
+/-- **Whether a body chooses** (step G13.3): a choice or a case on a number under its bindings and
+guards, so that its results are read by branches (`readTreeF`) and not as one chain of guards. -/
+def branchesF : Nat → Expr → MetaM Bool
+  | 0, _ => return false
+  | n + 1, e => do
+    match ← viewTm? e with
+    | some (``Cleap.Source.Tm.let_, #[_, _, _, _, t]) => branchesF n t
+    | some (``Cleap.Source.Tm.guard, #[_, _, _, t]) => branchesF n t
+    | some (``Cleap.Source.Tm.choice, _) | some (``Cleap.Source.Tm.caseNat, _) => return true
+    | _ => return false
 
 /-- Step G10.2: the `DetT` proof of an alternative `succ^k 0` or `succ^k y` (syntax), or `none`. -/
 def altDetProofF : Nat → Expr → TermElabM (Option Term)
@@ -1143,23 +1161,39 @@ register_option logic.graph.mutantUndefined : String := {
   descr := "test-only (doc/TASK-G12.md T2): the readable graph's reader drops a binding that always \
     fails (`drop`), or quantifies over its numbers (`quantify`)" }
 
+/-- Test-only: the mutant of doc/TASK-G13.md T5, which gives each guard its own copy of a private number. -/
+register_option logic.graph.mutantSplitRead : Bool := {
+  defValue := false
+  descr := "test-only (doc/TASK-G13.md T5): the readable graph quantifies a guard's read of a private \
+    number apart from the reads of the rest of its alternative" }
+
+/-- The mutant's statement: in every conjunction whose left side mentions `y`, that side has its own `y`. -/
+def splitReads (y : Ident) : Nat → Term → TermElabM Term
+  | 0, _ => throwError "internal: a statement too deep for the mutant"
+  | n + 1, p => do
+    let s ← p.raw.replaceM fun s => do
+      match s with
+      | `($a ∧ $b) =>
+        if mentions a y.getId then
+          return some (← `((∃ $y:ident : Nat, $a) ∧ $(← splitReads y n b))).raw
+        return none
+      | _ => return none
+    return ⟨s⟩
+
 /-- **The reader of a body with private binders** (steps G9.1, G10.2, G12.1, G12.2, G12.5): the leading
 binders `privs` with their statement binders, then guards, deterministic bindings, cases on a number,
 choices and the result. At every step one rule of `Cleap.Bridge.GraphRead` on `SRead t δ wv`. A private
 number contributes `∃ y`, a private pair `∃ y₁ y₂`, a shared choice `∃ z, (z is an alternative) ∧ …`;
 a deterministic binding and one that always fails contribute no quantifier. `onNat` states the result
-as a number; `branches` allows a case or a choice in the body. The generator allows them when an earlier
-binding is a shared choice or always fails (step G12.2: what a branch demands depends on it), and
-otherwise refuses them as before. -/
-def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term → Term → Ident → (onNat branches : Bool) → Expr →
+as a number. A case or a choice in the body is a disjunction **inside** the quantifiers of the binders
+before it (steps G12.2, G13.3), so within an alternative a guard and the result read one number. -/
+def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term → Term → Ident → (onNat : Bool) → Expr →
     TermElabM (Except Refusal PartRead)
-  | 0, _, _, _, _, _, _, _, _ => return .error (.tooDeep "a body")
-  | n + 1, privs, env, δ, wv, v, onNat, branches, e => do
+  | 0, _, _, _, _, _, _, _ => return .error (.tooDeep "a body")
+  | n + 1, privs, env, δ, wv, v, onNat, e => do
     let syn (e : Expr) : TermElabM Term := Lean.Elab.Term.exprToSyntax e
     let some (k, a) ← viewTm? e | return .error (.notSource "a result")
-    -- Without `branches` a case and a choice are refused as a result (`readResultF`).
-    let branch := k == ``Cleap.Source.Tm.choice || k == ``Cleap.Source.Tm.caseNat
-    match (if branch && !branches then ``Cleap.Source.Tm.var else k) with
+    match k with
     | ``Cleap.Source.Tm.let_ =>
       let bnd := a[3]!
       let t := a[4]!
@@ -1170,11 +1204,11 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
         | "drop" =>
           -- The binding is removed, and a read of it is a read of a default value.
           readTreeF n (privs.drop 1) (.num (Syntax.mkNumLit "0") :: env)
-            (← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num 0) $δ)) wv v onNat branches t
+            (← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num 0) $δ)) wv v onNat t
         | "quantify" =>
           let z := mkIdent `z
           match ← readTreeF n (privs.drop 1) (.num ⟨z.raw⟩ :: env)
-            (← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $z) $δ)) wv v onNat branches t with
+            (← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $z) $δ)) wv v onNat t with
           | .ok { prop := some p, pf } => return .ok {
               prop := some (← `(∃ $z:ident : Nat, False ∧ $p))
               pf := ← `((Cleap.Bridge.GraphRead.sread_free_nat $tS $δ $wv).trans
@@ -1182,7 +1216,7 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
           | r => return r
         | _ =>
           let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons Cleap.Bridge.GraphRead.PD.bot $δ)
-          match ← readTreeF n (privs.drop 1) (.bot :: env) δ' wv v onNat branches t with
+          match ← readTreeF n (privs.drop 1) (.bot :: env) δ' wv v onNat t with
           | .error err => return .error err
           | .ok r => return .ok (← r.after
               (← `(Cleap.Bridge.GraphRead.sread_undef $δ $h $tS $wv)))
@@ -1192,7 +1226,7 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
         | .ok sv =>
           let bS ← syn bnd
           let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.dev $bS $δ) $δ)
-          match ← readTreeF n (privs.drop 1) (sv :: env) δ' wv v onNat branches t with
+          match ← readTreeF n (privs.drop 1) (sv :: env) δ' wv v onNat t with
           | .error err => return .error err
           | .ok r => return .ok (← r.after
               (← `(Cleap.Bridge.GraphRead.sread_let_det $bS $tS rfl $δ $wv)))
@@ -1200,26 +1234,28 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
       | [] =>
         if let some (``Cleap.Source.Tm.free, _) ← viewTm? bnd then
           return .error .unknownAfter
-        match ← undefProofF 100000 bnd with
+        match ← undefProofF (fun i => env[i]? matches some .bot) 100000 bnd with
         | some h => undef h
         | none => det
       | (.undef h, _) :: _ => undef h
       | (.det, _) :: _ => det
       | (.freeNat, [y]) :: rest =>
         let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δ)
-        let r ← match ← readTreeF n rest (.num ⟨y.raw⟩ :: env) δ' wv v onNat branches t with
+        let r ← match ← readTreeF n rest (.num ⟨y.raw⟩ :: env) δ' wv v onNat t with
           | .error err => return .error err
           | .ok r => pure r
         let peel ← `(Cleap.Bridge.GraphRead.sread_free_nat $tS $δ $wv)
         match r.prop with
-        | some p => return .ok { prop := some (← `(∃ $y:ident : Nat, $p)),
-                                 pf := ← `(($peel).trans (exists_congr fun $y => $(r.pf))) }
+        | some p =>
+          let p ← if logic.graph.mutantSplitRead.get (← getOptions) then splitReads y 1000 p else pure p
+          return .ok { prop := some (← `(∃ $y:ident : Nat, $p)),
+                       pf := ← `(($peel).trans (exists_congr fun $y => $(r.pf))) }
         | none => return .ok { prop := none, pf := ← `(($peel).trans
             (Cleap.Bridge.GraphRead.exists_none fun $y => $(r.pf))) }
       | (.freePair, [y₁, y₂]) :: rest =>
         let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.pair
           (Cleap.Bridge.GraphRead.PD.num $y₁) (Cleap.Bridge.GraphRead.PD.num $y₂)) $δ)
-        let r ← match ← readTreeF n rest (.pair (.num ⟨y₁.raw⟩) (.num ⟨y₂.raw⟩) :: env) δ' wv v onNat branches t with
+        let r ← match ← readTreeF n rest (.pair (.num ⟨y₁.raw⟩) (.num ⟨y₂.raw⟩) :: env) δ' wv v onNat t with
           | .error err => return .error err
           | .ok r => pure r
         let peel ← `(Cleap.Bridge.GraphRead.sread_free_pair $tS $δ $wv)
@@ -1236,7 +1272,7 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
           | .ok (none, _) => return .error (.internal "a choice that always fails read as numbers")
           | .ok (some (p, w), h) => pure (p, w, h)
         let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $z) $δ)
-        let r ← match ← readTreeF n rest (.num ⟨z.raw⟩ :: env) δ' wv v onNat branches t with
+        let r ← match ← readTreeF n rest (.num ⟨z.raw⟩ :: env) δ' wv v onNat t with
           | .error err => return .error err
           | .ok r => pure r
         let peel ← `(Cleap.Bridge.GraphRead.sread_choice_alts (P := fun $z => $p) $δ $h $w $tS $wv)
@@ -1254,7 +1290,7 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
       let at_ ← match ← readAtomF 100000 env c with
         | .error err => return .error err
         | .ok at_ => pure at_
-      let r ← match ← readTreeF n [] env δ wv v onNat branches a[3]! with
+      let r ← match ← readTreeF n [] env δ wv v onNat a[3]! with
         | .error err => return .error err
         | .ok r => pure r
       let cS ← syn c
@@ -1266,10 +1302,10 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
           pure (some p, hp)
       return .ok (← (← PartRead.under p hp r).after peel)
     | ``Cleap.Source.Tm.choice =>
-      let l ← match ← readTreeF n [] env δ wv v onNat branches a[2]! with
+      let l ← match ← readTreeF n [] env δ wv v onNat a[2]! with
         | .error err => return .error err
         | .ok r => pure r
-      let r ← match ← readTreeF n [] env δ wv v onNat branches a[3]! with
+      let r ← match ← readTreeF n [] env δ wv v onNat a[3]! with
         | .error err => return .error err
         | .ok r => pure r
       return .ok (← (← l.or r).after
@@ -1282,11 +1318,11 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
       match sv with
       | .num t =>
         let m ← predT t
-        let l ← match ← readTreeF n [] env δ wv v onNat branches a[3]! with
+        let l ← match ← readTreeF n [] env δ wv v onNat a[3]! with
           | .error err => return .error err
           | .ok r => pure r
         let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $m) $δ)
-        let r ← match ← readTreeF n [] (.num m :: env) δ' wv v onNat branches a[4]! with
+        let r ← match ← readTreeF n [] (.num m :: env) δ' wv v onNat a[4]! with
           | .error err => return .error err
           | .ok r => pure r
         let l ← PartRead.under (some (← `(($t : Nat) = 0))) (← `(Iff.rfl)) l
@@ -1298,7 +1334,7 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
       | .suc x =>
         let xS ← x.pd
         let r ← match ← readTreeF n [] (x :: env)
-            (← `(Cleap.Bridge.GraphRead.PEnv.cons $xS $δ)) wv v onNat branches a[4]! with
+            (← `(Cleap.Bridge.GraphRead.PEnv.cons $xS $δ)) wv v onNat a[4]! with
           | .error err => return .error err
           | .ok r => pure r
         return .ok (← r.after
@@ -1325,21 +1361,21 @@ binding order, `∃ y₁ …, ∃ y₂ …, P ∧ v = r`, a private number contr
 private pair two, shared by every projection of it; the body read by `readTreeF`. U3's elimination laws
 are for one private unknown and are not applied here (D1: the nested form is the readable theorem).
 `none` when the body has neither two private binders to quantify nor a shared choice; with
-`undefOnly := some y` (step G12.1), `none` when it has no binding that always fails, and `y` names a
-private unknown. On the number route (step M5.1, X5) the statement is on numbers:
+`single := some y`, `none` when it has neither a binding that always fails (step G12.1) nor a choice or a
+case under its bindings (step G13.3), and `y` names a private unknown. On the number route (step M5.1, X5) the statement is on numbers:
 `selGraph … (Val.ofNat v) ↔ ∃ a, ∃ b, P ∧ v = r`. A body without results is stated `… ↔ False`. -/
 def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
     (env : List SVal) (resTy : Expr) (privNames : List Name) (body : Expr)
-    (undefOnly : Option Name := none) : TermElabM (Option (Except Refusal IffForm)) := do
-  let kinds ← match ← leadingPrivsF 100000 body with
+    (single : Option Name := none) : TermElabM (Option (Except Refusal IffForm)) := do
+  let kinds ← match ← leadingPrivsF [] 100000 body with
     | .ok (ks, _) => pure ks
     | .error err => return some (.error err)
   let searched := kinds.filter (·.searched)
   -- Step G10.2: a shared choice takes the nested form even when it is the only private binder.
-  match undefOnly with
+  match single with
   | none => unless searched.length ≥ 2 || kinds.any (·.isChoice) do return none
-  | some _ => unless kinds.any (·.isUndef) do return none
-  let privNames := match undefOnly with
+  | some _ => unless kinds.any (·.isUndef) || (← branchesF 100000 body) do return none
+  let privNames := match single with
     | some y => if privNames.isEmpty then List.replicate kinds.length y else privNames
     | none => privNames
   if kinds.length > privNames.length then
@@ -1376,8 +1412,7 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   let onNumbers := route == .numbers && !binders.isEmpty && !kinds.any (·.isChoice) &&
     !searched.isEmpty
   let wv : Term ← if onNumbers then `(Cleap.Source.Val.ofNat $v) else `($v)
-  let r ← match ← readTreeF 100000 (privBs.map (·.2)) env δ wv v onNumbers
-      (kinds.any fun k => k.isChoice || k.isUndef) body with
+  let r ← match ← readTreeF 100000 (privBs.map (·.2)) env δ wv v onNumbers body with
     | .error err => return some (.error err)
     | .ok r => pure r
   let ex ← match r.prop with
@@ -1390,7 +1425,9 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   for b in binders.reverse do
     stmt ← `(∀ ($b : Nat), $stmt)
   let val ← `(fun $binders* $v => $(r.pf))
-  match logic.graph.mutantUndefined.get (← getOptions) with
+  let opts ← getOptions
+  let mutant := if logic.graph.mutantSplitRead.get opts then "split" else logic.graph.mutantUndefined.get opts
+  match mutant with
   | "" => addGenClaim cmd (q ++ `graph_iff) stmt val
   | m =>
     try addGenClaim cmd (q ++ `graph_iff) stmt val
@@ -1469,8 +1506,8 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
   let used := binders.toList.map (·.getId)
   -- Step G9.1 (D1): two or more leading private binders, on the routes that pass their names.
   -- Step G10.2: one name is enough when the binder is a shared choice (the nested form decides).
-  let nested (undefOnly : Option Name) :=
-    emitGraphIffNested cmd q route binders input env resTy privNames body undefOnly
+  let nested (single : Option Name) :=
+    emitGraphIffNested cmd q route binders input env resTy privNames body single
   if privNames.length ≥ 1 then
     if let some r ← nested none then return r
   let y : Ident := mkIdent (if used.contains privName then freshName used [privName] else privName)
@@ -1480,7 +1517,8 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
     [`v, `w, `val, `out])
   let br ← match ← readBody env ⟨y.raw⟩ body (⟨y₁.raw⟩, ⟨y₂.raw⟩) with
     | .error e =>
-      -- Step G12.1: a body that demands a binding that always fails has a reading by branches.
+      -- Steps G12.1, G13.3: a body that demands a binding that always fails, or that chooses, has a
+      -- reading by branches.
       if let some r ← nested (some privName) then return r
       return .error e
     | .ok br => pure br

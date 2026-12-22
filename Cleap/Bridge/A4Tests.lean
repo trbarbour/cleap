@@ -130,9 +130,11 @@ theorem u3 :
     (between.replyAny at13 full).outcome.status = .hasResult (.ofNat 1) .generated := by
   refine ⟨by decide +kernel, by decide +kernel⟩
 
-/-- **T4, generally**: the command's absence search never returns a value-rule certificate. -/
+/-- **T4, generally**: the command's absence search never returns a certificate about one value: from
+the value library, only the clash of the guards (step M7.2), which excludes every value. -/
 example {Γ : Ctx} {a : Ty} {tbl : Table libXV.Root} {ρ : Env Γ} {e : Tm Γ a} {c : libXV.Cert}
-    (h : libXVChecker.absent tbl ρ e = some c) : ∃ c₁, c = .inl c₁ :=
+    (h : libXVChecker.absent tbl ρ e = some c) :
+    (∃ c₁, c = .inl c₁) ∨ ∃ g us, c = .inr (.guardsClash g us) :=
   Cleap.Bridge.ValRule.libXVChecker_absent_inl h
 
 /-- **U2, parity**: a public `x`, two private unknowns, `2 * y = 2 * z + 1`. No linear combination
@@ -223,6 +225,7 @@ theorem u5_u2_three :
 /--
 info: unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
 searches of the table not exact at this input: freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result
+reason: no result: guard 3 fails at y = 1 and z = 1 and above, and the other guards allow nothing smaller; the rule guardsClash, which certifies this, is not in the table
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

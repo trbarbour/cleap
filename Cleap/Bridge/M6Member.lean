@@ -29,7 +29,8 @@ open Cleap.Bridge.NEG3Complement (Lin)
 open Cleap.Bridge.NegTable (Reaches Member MemberSource Inp)
 open Cleap.Bridge.SumFibre
 open Cleap.Bridge.WitnessLaw (sumVal sumVal_derives isSum)
-open Cleap.Bridge.ValRule (pre? pre?_sound Pre)
+open Cleap.Bridge.ValRule (pre? pre?_sound Pre fixedAt?)
+open Cleap.Bridge.LeastPoint (leastAt?)
 
 /-! ## The check (X2) -/
 
@@ -140,14 +141,16 @@ theorem propose_ok {Γ : Ctx} {ρ : Env Γ} {n : Nat} {F : Fibre} {gs : List (Op
           have := hle _ (hU b hb) (fun l hl => hLU l b hl hb); omega
 
 /-- **The private unknowns proposed** for a value, outermost binder first. Two private numbers: the
-fibre's map at `propose`. One: the one preimage; or, where the result doesn't read the unknown, the
+fibre's map at `propose`, or, where the result reads one of them, its number and the least other one
+(step M7.1). One: the one preimage; or, where the result doesn't read the unknown, the
 lower endpoint of its guards. None: no unknown. -/
 def candidate? {Γ : Ctx} {c : Ty} (ρ : Env Γ) : Tm Γ c → Val c → Option (List Nat)
   | .let_ (a := .nat) .free (.let_ (a := .nat) .free body), v =>
     match fibre? ρ body v with
     | .line F =>
       some ((F.unknowns ρ (numOf v) (propose F ρ (numOf v) (alongs F ρ body))).map Int.toNat)
-    | _ => none
+    | .empty _ => none
+    | .unreadable => leastAt? ρ (.let_ .free (.let_ .free body)) v
   | .let_ (a := .nat) .free body, v =>
     match pre? ρ body v with
     | some (.point u) => u.num?.map fun n => [n]
@@ -201,7 +204,8 @@ theorem member?_complete {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (Two Γ) c
   have hc : candidate? ρ (.let_ .free (.let_ .free body)) v = some [a, b] := by
     show (match fibre? ρ body v with
       | .line F => some ((F.unknowns ρ (numOf v) (propose F ρ (numOf v) (alongs F ρ body))).map Int.toNat)
-      | _ => none) = _
+      | .empty _ => none
+      | .unreadable => leastAt? ρ (.let_ .free (.let_ .free body)) v) = _
     simp only [hF, hab, List.map_cons, List.map_nil, Int.toNat_natCast]
   have hok : reachOk [a, b] ρ (.let_ .free (.let_ .free body)) v = true := by
     show bodyOk (two ρ (.ofNat a) (.ofNat b)) body v = true
@@ -225,7 +229,7 @@ theorem member?_complete_one {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (.nat 
       rename_i heq _
       cases heq
       unfold pre? at hp
-      rw [Cleap.Bridge.ValRule.img?_let] at hp
+      rw [Cleap.Bridge.ValRule.imgU?_let] at hp
       cases hp
     · rename_i heq _
       cases heq
@@ -370,7 +374,10 @@ that fails, or `none` where all hold. -/
 def unread? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (v : Val c) : Option Unread :=
   if v.num?.isNone then some .value else
   match e with
-  | .let_ (a := .nat) .free (.let_ (a := .nat) .free body) => unreadTwo? ρ body v
+  | .let_ (a := .nat) .free (.let_ (a := .nat) .free body) =>
+    match fixedAt? ρ (.let_ .free (.let_ .free body)) v with
+    | .unreadable => unreadTwo? ρ body v
+    | _ => none
   | .let_ (a := .nat) .free body =>
     match pre? ρ body v with
     | none => some .result
@@ -391,7 +398,7 @@ def outcomeUnread {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : N
 /-- The text of a missing answer. -/
 def Unread.render : Unread → String
   | .value => "undecided: the requested value is not a number, so its preimages are not read"
-  | .result => "undecided: the result is not read (a sum of numbers that reads each private unknown once)"
+  | .result => "undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)"
   | .guard g => s!"undecided: guard {g} has an operand that is not a number at this input"
 
 end Cleap.Bridge.ValueAnswer
