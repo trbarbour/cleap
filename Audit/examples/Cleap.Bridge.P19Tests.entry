@@ -1,0 +1,1 @@
+the tests of step P19 (T1, T2, T4, T6; A1-A4, A6); imports the examples `Cleap.Bridge.P18Tests`, `Cleap.Tests.Capability`, `Cleap.Tests.P19Fixtures` (H3)

@@ -1,0 +1,1 @@
+Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
