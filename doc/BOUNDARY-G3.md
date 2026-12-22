@@ -1,0 +1,66 @@
+# The obligation behind refusal G3: what is proved, and what is trusted
+
+22 December 2026 · Step V22.3 (`doc/TASK-V22.md` W4) · For `List.filter` (step V21) and `List.zipWith` (step V22)
+
+Production refuses a unit that hands a function containing a recursive call to a matcher (refusal G3), because one written call could stand for several. Two commands prove, for a unit, what that refusal protects: `#logic_g3_class` (`Cleap/Bridge/V20G3Class.lean`) and `#logic_nested_class` (`Cleap/Bridge/V22Class.lean`). Production still refuses both units. This page says what a change of production would rest on today.
+
+## 1. What the kernel proves
+
+It proves statements about data it is given: the occurrences `B` of a step, before inlining, with their digits.
+
+| Statement | `List.filter` | `List.zipWith` |
+| --- | --- | --- |
+| On one path, each supply is given to one occurrence | `V21Occ.OnePer` | `V22Zip.OnePer` |
+| Independent calls on one path have disjoint supplies, over the whole recursion | `DCall.disjoint` | `Executed.disjoint` |
+| The recursion depends on its function argument only at the calls listed | `G3Obl.covers` | `ZipObl.covers` |
+| `B`'s meaning, with a table of pure operations, is the unit's `cons` equation | `Erases`, by `rfl` | `Erases`, by `rfl` |
+| The unit's other arms, fuel levels and matcher have the class's values | by `rfl` | by `rfl` |
+
+These hold for every fuel, supply, function argument and list. The axioms are `propext` and `Quot.sound`.
+
+**What the kernel does not prove is that `B` describes the unit.** Erasure is not evidence of it. One call whose result is read twice and two calls at one supply have one equation, so the good data erases to the bad unit (`V21Twin.shared_erases_twice`, `V22Twin.sharedRec_erases_twoRecs`). An equation by `rfl` fixes a value, and never how often something ran.
+
+## 2. What the readers assert
+
+These are metaprograms, trusted for the following.
+
+| Assertion | Reader | Defence |
+| --- | --- | --- |
+| Two calls written in the body are two in `B`, and a bound result and a bound closure are told apart | `V21Read.readBody`, `V22Read.readStep` | Nothing is reduced before it is read. Every mention of the level, the level below, the supply and the function argument is counted against the data (`conserved`), and so is every read of a binding (`bind`) |
+| The other arms, the matcher and the fuel level run what they are given as often as the class says | `V21Exact.exactly` | One unfolding is the class's equation term for term, wherever a call or a function it was given is mentioned |
+| The body read is the one the unit runs | Lean's unfolding equation `G.eq_def`, read before the equation lemmas inline a binding | None here. A body Lean's elaborator changed before it wrote the declaration is read as changed |
+| Compiled code runs what the definition says | none | None here. Merging two equal calls would change no value |
+| A returned function comes from the call named | `V22CallRead.readUnit` | Its uses, with the places forgotten, must be the validator's (`sameUses`) |
+
+For `List.zipWith` the calls read are also compared with the validator's occurrences (`V22Read.agrees`), which another reader produces, and those with the lifter's record. The two readers share helpers (`zetaSupplies`, the unfolding equation), so an error there is common to both.
+
+## 3. What the comparison repeats
+
+`#record_compare` and `#nested_compare` read the unit again when they are asked, and say that the refusal isn't needed only if:
+
+1. the validator accepts, and production's refusal is G3;
+2. the unit reads as a member of the class now, with its arms, matcher and fuel level as written;
+3. the data under the unit's name is that reading;
+4. the theorem consulted is a registered generated proof, and its type is this unit's statement on that data.
+
+**This finds stale or misplaced evidence**: a unit that changed after its theorem, another unit's theorem, data that passes the check and isn't this unit's. **It can't find what the reader omits.** The same reader made the data, and would omit the same thing twice. The defences `conserved`, `bind` and `exactly` were each added because a review found an omission, and no second reading had shown it. That is why production doesn't change on a reading, and why `doc/NOTE-G3-LIFTER.md` proposes that the lifter write the occurrences.
+
+## 4. What is not compared: the table of operations
+
+`B` names pure operations by number, and a separate table gives them (`g3Ops`; `nestedOpsNil`, `nestedOpsCons`). `#record_compare` compares `B` and not the table. `#nested_compare` compares both, and reports a different table without withdrawing the obligation. Test T4 (`Cleap/Bridge/V22Tests.lean`) gives the three cases, on a unit with `List.zipWith`'s occurrences and another operation:
+
+| The table under the unit's name | What happens |
+| --- | --- |
+| The one read | The obligation is proved |
+| Another, with the same meaning | The obligation is proved, and the comparison adds "its operations are not the ones read now" |
+| `List.zipWith`'s, which isn't this unit's meaning | The kernel refuses the erasure. No theorem is made |
+
+**Irrelevant to separation:** what an operation computes; whether it uses, ignores or repeats a result; the order of its arguments. It receives results already computed, so it can't run a call again.
+
+**Relevant, and checked when the table is read:** an operation mentions only the heads and its results. It never mentions the supply, the level, the function argument or a tail (`addOp`), so it makes no call and hands on no supply. A bound closure run inside it is counted as a call at each run. An operation that hands a closed supply to some other function isn't seen by these rules. The validator refuses it, and both commands and both comparisons require the validator's acceptance.
+
+**Before the class is widened:** an operation that receives a delayed computation, or a function that contains one, could run it again. Such a one is refused today. It would need evidence of how often it runs its argument, as a matcher has.
+
+## 5. Paths
+
+A path is a sequence of alternatives. Where one choice occurs twice, in `List.zipWith`'s two lists for instance, some paths take two different alternatives of it, and a search never runs those. The obligation is proved on them too. It asks for more than a search needs, and never less.
