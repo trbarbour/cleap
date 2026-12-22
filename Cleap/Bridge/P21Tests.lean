@@ -77,12 +77,13 @@ def sitesOf (d : Name) : CommandElabM (List SourceMatch) := do
     | _ => none
 
 run_cmd do
-  let at' (f : String) := s!"of the match in `Cleap.Bridge.P21Tests.{f}`"
+  let on (text f : String) := s!"of the match on `{text}` in `Cleap.Bridge.P21Tests.{f}`"
+  let at' (f : String) := on (if f == "pairs" then "f x, f (f x)" else "f x") f
   expectConts ``way2.M1.L [s!"the branch `zero` {at' "way2"}", s!"the branch `succ p` {at' "way2"}"]
   expectConts ``way3.M1.L [s!"the branch `zero` {at' "way3"}", s!"the branch `succ zero` {at' "way3"}",
     s!"the branch `succ (succ w)` {at' "way3"}"]
-  expectConts ``nested.M1.L [s!"the branch `zero` {at' "nested"}", s!"the branch `zero` {at' "nested"}",
-    s!"the branch `succ d` {at' "nested"}"]
+  expectConts ``nested.M1.L [s!"the branch `zero` {at' "nested"}", s!"the branch `zero` {on "c" "nested"}",
+    s!"the branch `succ d` {on "c" "nested"}"]
   expectConts ``wild.M1.L [s!"the branch `_` {at' "wild"}, for `zero`",
     s!"the branch `_` {at' "wild"}, for `succ` then `zero`", s!"the branch `succ (succ w)` {at' "wild"}"]
   expectConts ``pairs.M1.L [s!"generated continuation 0 {at' "pairs"}, for `zero`, of ambiguous " ++
@@ -90,7 +91,7 @@ run_cmd do
   -- Once the second value is decided, nothing is ambiguous.
   expectConts ``pairs.M2.L [s!"the branch `zero, zero` {at' "pairs"}",
     s!"the branch `zero, succ b` {at' "pairs"}"]
-  -- Two matches of one definition are told apart by position, not by the text.
+  -- Two matches of one definition are told apart by position (and, since step P22, in the text).
   let [outer, inner₁, inner₂] ← sitesOf ``nested.M1.L | throwError "T1: nested"
   unless inner₁ == inner₂ && outer != inner₁ do throwError "T1: the matches of nested"
   -- A reason shows the branch, with the coordinate beside it.
@@ -103,7 +104,7 @@ run_cmd do
 def identity : OriginView → String
   | .known (.source b) => s!"source {b.pos}"
   | .known (.generated _ r i) => s!"{r.render} {i}"
-  | .known (.branch site alts path split i) =>
+  | .known (.branch site alts path split i _) =>
     s!"branch {site.pos} {alts.map (·.index)} {path} {split} {i}"
   | .ambiguous os => s!"ambiguous {os.size}"
   | .missing => "missing"
