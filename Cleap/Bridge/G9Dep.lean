@@ -22,8 +22,8 @@ doc/TASK-G9.md C2, C3, C4, T1, T2, T4, T5. Fable's ruling on G9 (2), (3).
   (`Cleap.Bridge.G8Privs.dep`, pinned there). `t5q`, a choice beside a guard, was refused here
   until step G10, which serves it (`Real.choice`, `Tele.choice`): its pins moved to the generated
   claims.
-* **C3, T1** (`c3q`): `let y := free; let z := (y ? succ y); (z, z)`. No generated claim (the pair
-  reader refuses the choice binding by name, pinned); the hand instance of the library rule
+* **C3, T1** (`c3q`): `let y := free; let z := (y ? succ y); (z, z)`. Refused by the pair
+  reader until step G11, which reads a shared choice with no guard (pinned); the hand instance of the library rule
   (`Cleap.Bridge.ChoiceBind.c3_instance`) for the query's own shared term, and T1 at source level.
 * Registration and an injected failure with a retry, on the telescope path.
 -/
@@ -304,9 +304,13 @@ example (n : Nat) : c3q.L n KicsLean.Supply.root =
     let t := Cleap.choice2 (.prog [1]) (fun _ => y) (fun _ => y.succ)
     Prod.L.mk t t := rfl
 
--- The pair reader refuses the choice binding by name (no generated claim for C3; REPORT-G9).
+-- Refused by the pair reader until step G11: a shared choice with no guard is now the joint readers'.
 /--
-error: #logic_pair_source: a shared binding whose term is `choice`, not `free` or `failed`
+info: Cleap.Bridge.G9Dep.c3q.source: one application of `Cleap.Bridge.SourceLevel.env_result_rule` (binding); realisation: binding 1: free, the hole on [0], binding 2: a shared choice of two alternatives, one decision on [1] for every read (`Real.choice`; step G10.1)
+guard: none (nothing is posted or evaluated for it; step G11.1)
+result: keeps the realisation
+registered as `source`
+Cleap.Bridge.G9Dep.c3q.sourceA: the same, stated jointly (the program posts no atom), for `#logic_derive_claims`
 -/
 #guard_msgs in
 #logic_pair_source c3q

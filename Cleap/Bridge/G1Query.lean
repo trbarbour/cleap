@@ -324,11 +324,27 @@ theorem succFree_evidence_sound (v : Val .nat) :
 
 /-! ## Refusals of `#logic_graph` -/
 
+/-- A query whose pairing and claims were not requested, and which has no graph. -/
+@[logic] def g1none : N := let x : N := free; N.succ x
+
 /-- A query whose pairing and claims were not requested. -/
 @[logic] def g1bare : N := let x : N := free; N.succ x
 
+-- No `public` clause: the closed request, every leading unknown private (step G11, Y2 of
+-- doc/TASK-G11.md; before it this was refused).
 /--
-error: #logic_graph: name the public binders: `#logic_graph Cleap.Bridge.G1Query.g1bare public x …`, each one of the leading unknowns [x] (position decides nothing); a request with no public binder is a closed request, which this command does not serve
+info: #logic_graph Cleap.Bridge.G1Query.g1bare: 0 public binder(s), in source order (the order of the public environment):
+private leading unknowns: [x (0)]
+names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.g1bare`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.g1bare.opened`, `Cleap.Bridge.G1Query.g1bare.pubsTyped`)
+g1bare.graph_iff: the number v is in the graph exactly when 1 ≤ v (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
+added: [Cleap.Bridge.G1Query.g1bare.pubs,
+ Cleap.Bridge.G1Query.g1bare.sel,
+ Cleap.Bridge.G1Query.g1bare.body,
+ Cleap.Bridge.G1Query.g1bare.opened,
+ Cleap.Bridge.G1Query.g1bare.graph,
+ Cleap.Bridge.G1Query.g1bare.pubsTyped,
+ Cleap.Bridge.G1Query.g1bare.pubsNodup,
+ Cleap.Bridge.G1Query.g1bare.graph_iff]
 -/
 #guard_msgs in
 #logic_graph g1bare
@@ -340,16 +356,16 @@ error: #logic_graph: `y` is not a leading unknown of `Cleap.Bridge.G1Query.g1bar
 #logic_graph g1bare public y
 
 /--
-error: #logic_graph_sound: missing [Cleap.Bridge.G1Query.g1bare.pubs,
- Cleap.Bridge.G1Query.g1bare.sel,
- Cleap.Bridge.G1Query.g1bare.body,
- Cleap.Bridge.G1Query.g1bare.opened,
- Cleap.Bridge.G1Query.g1bare.graph,
- Cleap.Bridge.G1Query.g1bare.pubsTyped,
- Cleap.Bridge.G1Query.g1bare.pubsNodup]: run `#logic_graph Cleap.Bridge.G1Query.g1bare public x` first
+error: #logic_graph_sound: missing [Cleap.Bridge.G1Query.g1none.pubs,
+ Cleap.Bridge.G1Query.g1none.sel,
+ Cleap.Bridge.G1Query.g1none.body,
+ Cleap.Bridge.G1Query.g1none.opened,
+ Cleap.Bridge.G1Query.g1none.graph,
+ Cleap.Bridge.G1Query.g1none.pubsTyped,
+ Cleap.Bridge.G1Query.g1none.pubsNodup]: run `#logic_graph Cleap.Bridge.G1Query.g1none public x` first
 -/
 #guard_msgs in
-#logic_graph_sound g1bare
+#logic_graph_sound g1none
 
 -- A second request for the same query: nothing is overwritten.
 /--

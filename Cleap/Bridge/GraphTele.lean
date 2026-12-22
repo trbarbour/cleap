@@ -257,14 +257,14 @@ def overTele {Δ Γ : Ctx} (X : Interface) (pub : Nat → Valuation → Env Δ) 
 
 /-- **The realisation of the telescope, keeping E2**: the values of its `free` entries on their
 roots (pairwise distinct, outside the interface), in one merge; everything on the interface's roots
-is `σ₀`'s. -/
-theorem realises_tele {β : Type} {c : Ty} [Faithful β c] {S : KicsLean.TypingCtx} {Δ Γ : Ctx}
-    {X : Interface} {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ)
+is `σ₀`'s. No premise about a guard or a result (step G11.1): the extension depends on the
+telescope alone. -/
+theorem realise_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : Interface}
+    {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ)
     (ht : T.Typed S) (hn : T.roots.Nodup) (hd : ∀ q, q ∈ T.roots → q ∉ X.roots)
-    (ec : Tm Γ .bit) (e : Tm Γ c) :
-    RealisesUpTo (β := β) S (overTele X pub T) (PubExt X (Dom S X) pub)
-      (fun n => T.env (pub n)) ec e := by
-  rintro n₀ σ₀ ρ w h₀ ⟨hcan, ho⟩ _ _
+    (n₀ : Nat) (σ₀ : Valuation) (ρ : Env Γ) (h₀ : OK S σ₀) (ho : overTele X pub T n₀ σ₀ ρ) :
+    ∃ n σ, PubExt X (Dom S X) pub n₀ σ₀ n σ ∧ OK S σ ∧ Env.Le ρ (T.env (pub n) σ) := by
+  obtain ⟨hcan, ho⟩ := ho
   let σ := merge T.roots (KicsLean.Valuation.ofRoots (T.asg ρ (base S))) σ₀
   have hσ : OK S σ := Cleap.Bridge.PairFrame.merge_ok (Cleap.Bridge.PairEnvKit.ok_ofRoots
     (T.asg_typed ht ρ (Cleap.Bridge.PairEnvKit.rootsTyped_base S))) h₀
@@ -276,6 +276,15 @@ theorem realises_tele {β : Type} {c : Ty} [Faithful β c] {S : KicsLean.TypingC
     · exact Cleap.Bridge.PairFrame.merge_left T.roots _ σ₀ (.prog q) hq
   exact ⟨n₀, σ, ⟨hag, PubExt.earlier_of_agree hX hag, hσ, canonOn_invariant X σ₀ σ hag hcan⟩,
     hσ, hle⟩
+
+/-- The realisation, in the form the guarded rule reads (step G9.4; statement unchanged). -/
+theorem realises_tele {β : Type} {c : Ty} [Faithful β c] {S : KicsLean.TypingCtx} {Δ Γ : Ctx}
+    {X : Interface} {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ)
+    (ht : T.Typed S) (hn : T.roots.Nodup) (hd : ∀ q, q ∈ T.roots → q ∉ X.roots)
+    (ec : Tm Γ .bit) (e : Tm Γ c) :
+    RealisesUpTo (β := β) S (overTele X pub T) (PubExt X (Dom S X) pub)
+      (fun n => T.env (pub n)) ec e :=
+  fun n₀ σ₀ ρ _ h₀ ho _ _ => realise_tele hX T ht hn hd n₀ σ₀ ρ h₀ ho
 
 /-! ## C4: soundness and coverage over a telescope -/
 
@@ -289,8 +298,31 @@ variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.A
 
 omit [KicsLean.ApproxOrder α] [KicsLean.LawfulBProbe α] [KicsLean.LegalShape α]
   [KicsLean.LegalProbe α (β := β)] [KicsLean.DemandBound α (β := β)] in
+/-- **Soundness over a telescope, for any body** (step G11.1, Y1): a represented value is in the
+graph of `T.wrap e` at its valuation. There is no guard in the statement: a query without one is
+read by its result alone, and a guarded query is the body `c &> e` (`graphSound_of_readers_tele`). -/
+theorem graphSound_of_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : Interface}
+    {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ) {e : Tm Γ c}
+    {R : Nat → Valuation → β → Prop} {P : Program α}
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hP : ∀ n σ (w : β), OK S σ → (JointSem.semA σ (P n Supply.root) = .value w ↔ R n σ w))
+    (sR : ∀ n σ (w : β), OK S σ → R n σ w → Derives (T.env (pub n) σ) e (Faithful.enc w)) :
+    GraphSound (envQuery X pub hX (T.wrap e)) (CandRep S P scalarView) := by
+  apply graphSound_of_semA hG ht
+  intro n σ b v hc hw hs hv
+  have hσ : OK S σ := ⟨hc, hw⟩
+  have hr := (hP n σ b hσ).mp ((LawfulJoint.semA_eq σ _).symm.trans hs)
+  cases hv
+  refine ⟨Faithful.total b, ?_⟩
+  rw [hX 0 n σ σ (Interface.Agree.refl _ _)]
+  exact (T.derives_wrap_iff _ _ _).mpr ⟨_, T.over_env (pub n) σ, sR n σ b hσ hr⟩
+
+omit [KicsLean.ApproxOrder α] [KicsLean.LawfulBProbe α] [KicsLean.LegalShape α]
+  [KicsLean.LegalProbe α (β := β)] [KicsLean.DemandBound α (β := β)] in
 /-- **C4, soundness over a telescope**: a represented value is in the graph of the open term
-`T.wrap (c &> e)` at its valuation; the `free` entries' values are existential in the graph. -/
+`T.wrap (c &> e)` at its valuation; the `free` entries' values are existential in the graph. The body
+`c &> e` of `graphSound_of_tele`. -/
 theorem graphSound_of_readers_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : Interface}
     {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ)
     {ec : Tm Γ .bit} {e : Tm Γ c}
@@ -300,16 +332,55 @@ theorem graphSound_of_readers_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : I
     (hP : ∀ n σ (w : β), OK S σ → (JointSem.semA σ (P n Supply.root) = .value w ↔ G n σ ∧ R n σ w))
     (sG : ∀ n σ, OK S σ → G n σ → Derives (T.env (pub n) σ) ec .one)
     (sR : ∀ n σ (w : β), OK S σ → R n σ w → Derives (T.env (pub n) σ) e (Faithful.enc w)) :
-    GraphSound (envQuery X pub hX (T.wrap (.guard ec e))) (CandRep S P scalarView) := by
-  apply graphSound_of_semA hG ht
-  intro n σ b v hc hw hs hv
-  have hσ : OK S σ := ⟨hc, hw⟩
-  obtain ⟨hg, hr⟩ := (hP n σ b hσ).mp ((LawfulJoint.semA_eq σ _).symm.trans hs)
-  cases hv
-  refine ⟨Faithful.total b, ?_⟩
-  rw [hX 0 n σ σ (Interface.Agree.refl _ _)]
-  exact (T.derives_wrap_iff _ _ _).mpr ⟨_, T.over_env (pub n) σ,
-    Derives.guard_iff.mpr (.inr ⟨sG n σ hσ hg, sR n σ b hσ hr⟩)⟩
+    GraphSound (envQuery X pub hX (T.wrap (.guard ec e))) (CandRep S P scalarView) :=
+  graphSound_of_tele hX T hG ht hP fun n σ b hσ h =>
+    Derives.guard_iff.mpr (.inr ⟨sG n σ hσ h.1, sR n σ b hσ h.2⟩)
+
+/-- **Coverage over a telescope, for any body** (step G11.1, Y1): at every public assignment of the
+domain, every value of the graph of `T.wrap e` is represented late at a valuation of the domain
+agreeing with it on the interface: the telescope's realisation of the domain's witness
+(`realise_tele`). -/
+theorem graphCovers_of_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : Interface}
+    {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ)
+    {e : Tm Γ c} {R : Nat → Valuation → β → Prop}
+    (sch : ISchedule) (hR : ResourceProgress sch) (hLf : LeafProgress sch) (P : Refining α)
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
+    (hK : ∀ n σ, KeyCons (β := β) σ (P.run n Supply.root))
+    (hL : ∀ n, LegalS S [] (P.run n Supply.root)) {A : Nat}
+    (hA : ∀ n, BBranching S (P.run n Supply.root) A)
+    (hP : ∀ n σ (w : β), OK S σ →
+      (JointSem.semA σ (P.run n Supply.root) = .value w ↔ R n σ w))
+    (hext : ∀ n₀ σ₀ ρ (w : β), OK S σ₀ → overTele X pub T n₀ σ₀ ρ → Derives ρ e (Faithful.enc w) →
+      ∃ n σ, PubExt X (Dom S X) pub n₀ σ₀ n σ ∧ OK S σ ∧ Env.Le ρ (T.env (pub n) σ))
+    (hk : ∀ n σ (w : β), OK S σ → Derives (T.env (pub n) σ) e (Faithful.enc w) → R n σ w) :
+    GraphCovers (Dom S X) (envQuery X pub hX (T.wrap e))
+      (LateRep S sch P.run scalarView) := by
+  rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
+  obtain ⟨b, rfl⟩ := Faithful.onto (β := β) hv
+  have hσ₀ : OK S σ₀ := hadm
+  have hd₀ : Derives (pub 0 σ₀) (T.wrap e) (Faithful.enc b) := hX 0 0 ρ σ₀ hag₀ ▸ hd
+  obtain ⟨ρ', ho, hgd⟩ := (T.derives_wrap_iff _ _ _).mp hd₀
+  obtain ⟨n, σ, hx, hσ, hle⟩ := hext 0 σ₀ ρ' b hσ₀ ⟨hcan, ho⟩ hgd
+  have hr := hk n σ b hσ (hgd.env_mono hle)
+  have hs : JointSem.semA σ (P.run n Supply.root) = .value b := (hP n σ b hσ).mpr hr
+  have hs' : BranchTerm.semA σ (P.run n Supply.root) = .value b :=
+    (LawfulJoint.semA_eq σ _).trans hs
+  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
+    (KicsLean.LegalS.refsLegal (hL n)) hσ.1 hσ.2 hs'
+  have hw : scalarView σ b = some (Faithful.enc b) := rfl
+  refine ⟨σ, hx.dom, hag₀.trans hx.agree, fun slice => ⟨?_, ?_⟩⟩
+  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD (fun _ => hLf)
+    refine ⟨J, fun j hj => ?_⟩
+    obtain ⟨k, hk', hH⟩ := hJ j hj
+    exact ⟨_, hk', ⟨k, rfl⟩, hH, _, hI, hw⟩
+  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht (fun m _ => hA m) hD
+      (fun _ => hLf)
+    refine ⟨J, fun k hk' => ?_⟩
+    rcases hJ k hk' with ⟨j, m', hj, hjk, hm'⟩ | ⟨hx', hc'⟩
+    · exact .inl ⟨j, _, hj, hjk, hm', ⟨m', rfl⟩, hD.1.holds_end, _, hI, hw⟩
+    · obtain ⟨c', hc'', hH, hI', m', hl⟩ := hc' _ hI
+      exact .inr ⟨hx', c', hc'', ⟨m', hl⟩, hH, _, hI', hw⟩
 
 /-- **C4, coverage over a telescope**: at every public assignment of the domain, every value of the
 graph of `T.wrap (c &> e)` is represented late at a valuation of the domain agreeing with it on the
@@ -330,35 +401,45 @@ theorem graphCovers_of_readers_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : 
       (fun n => T.env (pub n)) ec e)
     (hk : Keeps S (fun n => T.env (pub n)) ec e G R) :
     GraphCovers (Dom S X) (envQuery X pub hX (T.wrap (.guard ec e)))
-      (LateRep S sch P.run scalarView) := by
-  rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
-  obtain ⟨b, rfl⟩ := Faithful.onto (β := β) hv
-  have hσ₀ : OK S σ₀ := hadm
-  have hd₀ : Derives (pub 0 σ₀) (T.wrap (.guard ec e)) (Faithful.enc b) := hX 0 0 ρ σ₀ hag₀ ▸ hd
-  obtain ⟨ρ', ho, hgd⟩ := (T.derives_wrap_iff _ _ _).mp hd₀
-  rcases Derives.guard_iff.mp hgd with hbot | ⟨dc, de⟩
-  · exact absurd (hbot ▸ Faithful.total b) (by intro t; cases t)
-  obtain ⟨n, σ, hx, hσ, hg, hr⟩ := env_ext hext hk 0 σ₀ ρ' b hσ₀ ⟨hcan, ho⟩ dc de
-  have hs : JointSem.semA σ (P.run n Supply.root) = .value b := (hP n σ b hσ).mpr ⟨hg, hr⟩
-  have hs' : BranchTerm.semA σ (P.run n Supply.root) = .value b :=
-    (LawfulJoint.semA_eq σ _).trans hs
-  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
-    (KicsLean.LegalS.refsLegal (hL n)) hσ.1 hσ.2 hs'
-  have hw : scalarView σ b = some (Faithful.enc b) := rfl
-  refine ⟨σ, hx.dom, hag₀.trans hx.agree, fun slice => ⟨?_, ?_⟩⟩
-  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD (fun _ => hLf)
-    refine ⟨J, fun j hj => ?_⟩
-    obtain ⟨k, hk', hH⟩ := hJ j hj
-    exact ⟨_, hk', ⟨k, rfl⟩, hH, _, hI, hw⟩
-  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht (fun m _ => hA m) hD
-      (fun _ => hLf)
-    refine ⟨J, fun k hk' => ?_⟩
-    rcases hJ k hk' with ⟨j, m', hj, hjk, hm'⟩ | ⟨hx', hc'⟩
-    · exact .inl ⟨j, _, hj, hjk, hm', ⟨m', rfl⟩, hD.1.holds_end, _, hI, hw⟩
-    · obtain ⟨c', hc'', hH, hI', m', hl⟩ := hc' _ hI
-      exact .inr ⟨hx', c', hc'', ⟨m', hl⟩, hH, _, hI', hw⟩
+      (LateRep S sch P.run scalarView) :=
+  -- A guarded body that derives a total value has derived the guard and the result.
+  have split : ∀ {ρ : Env Γ} {b : β}, Derives ρ (.guard ec e) (Faithful.enc b) →
+      Derives ρ ec .one ∧ Derives ρ e (Faithful.enc b) := fun {_} {b} h =>
+    (Derives.guard_iff.mp h).resolve_left fun hbot =>
+      absurd (hbot ▸ Faithful.total b) (by intro t; cases t)
+  graphCovers_of_tele hX T sch hR hLf P hG ht hK hL hA hP
+    (fun n₀ σ₀ ρ w h₀ ho d => hext n₀ σ₀ ρ w h₀ ho (split d).1 (split d).2)
+    (fun n σ w hσ d => hk n σ w hσ (split d).1 (split d).2)
 
 end ReadersTele
+
+section NoGuard
+
+variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+  [KicsLean.Simulates α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] [LawfulJoint α β]
+
+/-- **The joint meaning of a program without a guard** (step G11.1, Y1): the same term `t` at the
+root at every fuel, with no atom in it, has the value `w` exactly when `t` does. Nothing is
+evaluated besides the result. -/
+theorem semA_noGuard {S : KicsLean.TypingCtx} {P : Program α} {t : α}
+    (h : ∀ n, P n Supply.root = t) (na : BranchTerm.NoAtom t) (n : Nat) (σ : Valuation) (w : β)
+    (_ : OK S σ) :
+    JointSem.semA σ (P n Supply.root) = .value w ↔ KicsLean.Instance σ t w := by
+  rw [h n, ← LawfulJoint.semA_eq, BranchTerm.noAtom_semA σ na]
+  unfold KicsLean.Instance
+  constructor <;> intro h <;> simp_all
+
+/-- **The joint source theorem of a program without a guard** (step G11.1, Y1): with no atom in the
+program its binding and joint meanings are one, so the claims' route (`#logic_derive_claims`) takes
+the same theorem as a query with a guard. -/
+theorem _root_.Cleap.Bridge.SourceLevel.joint_of_noGuard {c : Ty} {S : KicsLean.TypingCtx}
+    {e : Tm [] c} {enc : β → Val c} {P : Program α} {t : α}
+    (h : ∀ n, P n Supply.root = t) (na : BranchTerm.NoAtom t)
+    (hs : Cleap.Bridge.SourceLevel S e enc P) : Cleap.Bridge.SourceLevelA S e enc P :=
+  (Cleap.Bridge.SourceLevel.iff_joint fun n σ => by
+    rw [h n, ← LawfulJoint.semA_eq, BranchTerm.noAtom_semA σ na]).mp hs
+
+end NoGuard
 
 /-! ## G8.3's two binders as an instance (statements unchanged) -/
 
@@ -391,3 +472,23 @@ end Cleap.Bridge.Graph
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphSound_of_readers_tele
 /-- info: 'Cleap.Bridge.Graph.graphCovers_of_readers_tele' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphCovers_of_readers_tele
+/--
+info: 'Cleap.Bridge.Graph.realise_tele' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.Graph.realise_tele
+/--
+info: 'Cleap.Bridge.Graph.graphSound_of_tele' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.Graph.graphSound_of_tele
+/--
+info: 'Cleap.Bridge.Graph.graphCovers_of_tele' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.Graph.graphCovers_of_tele
+/--
+info: 'Cleap.Bridge.Graph.semA_noGuard' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.Graph.semA_noGuard
+/--
+info: 'Cleap.Bridge.SourceLevel.joint_of_noGuard' does not depend on any axioms
+-/
+#guard_msgs in #print axioms Cleap.Bridge.SourceLevel.joint_of_noGuard
