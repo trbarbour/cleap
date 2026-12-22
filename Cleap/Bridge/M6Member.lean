@@ -163,7 +163,7 @@ only lose the answer. -/
 def memberFrom {Γ : Ctx} {c : Ty} (p : Option (List Nat)) (ρ : Env Γ) (e : Tm Γ c) (v : Val c) :
     Option (Member ρ e v) :=
   match p with
-  | some us => if h : reachOk us ρ e v = true then some ⟨us, reachOk_sound h⟩ else none
+  | some us => if h : reachOk us ρ e v = true then some { unknowns := us, reach := reachOk_sound h } else none
   | none => none
 
 /-- **A member of a value's preimages**, proposed and checked. -/
@@ -171,7 +171,7 @@ def member? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (v : Val c) : Option
   memberFrom (candidate? ρ e v) ρ e v
 
 theorem memberFrom_some {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c} {us : List Nat}
-    (h : reachOk us ρ e v = true) : memberFrom (some us) ρ e v = some ⟨us, reachOk_sound h⟩ :=
+    (h : reachOk us ρ e v = true) : memberFrom (some us) ρ e v = some { unknowns := us, reach := reachOk_sound h } :=
   dif_pos h
 
 /-- **H1, soundness**: a member is a derivation of the value. -/
@@ -245,7 +245,8 @@ theorem member?_complete_none {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v
     (hd : Derives ρ e v) : ∃ m, member? ρ e v = some m :=
   ⟨_, by unfold member?; rw [hc]; exact memberFrom_some (us := []) (bodyOk_complete ht hv hd)⟩
 
-/-- **The finder as a source of members**: what the generated `q.reply` passes. -/
+/-- **The finder as a source of members**, for a body without choices (`LineMember.source` is what the
+generated `q.reply` passes, step M7.3). -/
 def source {Γ : Ctx} {c : Ty} (body : Tm Γ c) : MemberSource body :=
   fun input v => member? (Inp.env input) body v
 
