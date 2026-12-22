@@ -122,14 +122,14 @@ info: #logic_graph Cleap.Bridge.U2Tests.onlyPriv: public input x : N; private un
 observation: the result, of type N
 onlyPriv.graph: the graph, relating each public input to the results it admits
 onlyPriv.graph_iff: at the input x, the number v is in the graph exactly when True (on numbers: the private unknown is the result, removed by the one-point rule)
-onlyPriv.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); onlyPriv.endpoint_mem: there the result 0 is one
+onlyPriv.exists_iff: at the input x, a result exists at every input (the guards hold at the lower endpoint of the private unknown's interval whatever the input); onlyPriv.endpoint_mem: there the result 0 is one
 -/
 #guard_msgs in #logic_graph onlyPriv public x
 
 example : type_of% @onlyPriv.graph_iff = ∀ (x v : Nat),
     selGraph onlyPriv.sel onlyPriv.body (Val.ofNat x, ()) (Val.ofNat v) ↔ True := rfl
 
-/-- Two private unknowns: out of scope, refused by name. -/
+/-- Two private unknowns: read since step M5.1, as nested existentials (refused by name before). -/
 @[logic] def twoPriv : N :=
   let x : N := free; let y : N := free; let z : N := free; atom!(x ≤ y + z) &> y
 
@@ -137,7 +137,7 @@ example : type_of% @onlyPriv.graph_iff = ∀ (x v : Nat),
 info: #logic_graph Cleap.Bridge.U2Tests.twoPriv: public input x : N; private unknowns: y, z
 observation: the result, of type N
 twoPriv.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.U2Tests.twoPriv.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (two private unknowns (out of scope: one at most)); the claims stay over the source term
+twoPriv.graph_iff: at the input x, the number v is in the graph exactly when ∃ y z, x ≤ y + z ∧ v = y (on numbers: nested existentials in binding order, one per private binder: y, z; step G9.1)
 -/
 #guard_msgs in #logic_graph twoPriv public x
 
@@ -187,7 +187,7 @@ info: #logic_graph Cleap.Bridge.U2Tests.succPriv: public input x : N; private un
 observation: the result, of type N
 succPriv.graph: the graph, relating each public input to the results it admits
 succPriv.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
-succPriv.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); succPriv.endpoint_mem: there the result x + 1 is one
+succPriv.exists_iff: at the input x, a result exists at every input (the guards hold at the lower endpoint of the private unknown's interval whatever the input); succPriv.endpoint_mem: there the result x + 1 is one
 -/
 #guard_msgs in #logic_graph succPriv public x
 

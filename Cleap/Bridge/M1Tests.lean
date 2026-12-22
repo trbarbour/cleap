@@ -150,7 +150,7 @@ theorem zero_no_answers :
 
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
+reason: the one preimage 4 of the private unknown fails guard 2: y ≤ 3 (4 ≤ 3) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -169,7 +169,7 @@ cuts of the round, beside the outcome: none
 #logic_neg_show bounded.replyAny at4 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
-reason: the one preimage 2 of the private unknown fails guard 1: 3 - 2 ≤ 0 (the sum is 1) is false
+reason: the one preimage 2 of the private unknown fails guard 1: x ≤ y (3 ≤ 2) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -211,7 +211,7 @@ theorem t2 : selGraph bounded.sel bounded.body (.ofNat 2, ()) (.ofNat 3) ∧
 info: #logic_graph Cleap.Bridge.M1Tests.mutZ: public input x : N; private unknowns: y, z
 observation: the result, of type N
 mutZ.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.M1Tests.mutZ.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (two private unknowns (out of scope: one at most)); the claims stay over the source term
+mutZ.graph_iff: at the input x, the number v is in the graph exactly when ∃ y z, x ≤ y ∧ y ≤ 3 ∧ v = z (on numbers: nested existentials in binding order, one per private binder: y, z; step G9.1)
 -/
 #guard_msgs in
 #logic_graph mutZ public x
@@ -326,10 +326,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  freeN,
  parity,
  valueGuard,
- outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ outsideImage,
+ fibreCover]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M1Tests.regB.pubs and the opened body Cleap.Bridge.M1Tests.regB.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result
+witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result; readable, on the same selection: regB.exists_iff, regB.endpoint_mem
 claims: Cleap.Bridge.M1Tests.regB.negSound (negSound), Cleap.Bridge.M1Tests.regB.negCoversRules (coversRules), registered against Cleap.Bridge.M1Tests.regB.negSpec, about the run Cleap.Bridge.M1Tests.regB.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M1Tests.regB.negChecker,
  Cleap.Bridge.M1Tests.regB.negQuery,
@@ -425,7 +426,7 @@ info: 'Cleap.Bridge.M1Tests.f5' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms f5
 /--
-info: 'Cleap.Bridge.M1Client.bounded.negSound' depends on axioms: [propext]
+info: 'Cleap.Bridge.M1Client.bounded.negSound' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.M1Client.bounded.negSound
 /--
