@@ -648,7 +648,7 @@ handed to a function value that neither the lifter nor the reader can name from 
 the conservative route), named by its binder when it is a local. `arityUnverified`: the lifter's
 lambda group of a callee disagrees with the callee's definition, or cannot be read from it.
 `returnNotLambda`: a use is handed past a callee's group, and the callee's body does not return a
-syntactic lambda there (J4: no summary is guessed). `tooManyAlternatives`: more choice
+syntactic lambda, nor a parameter, there (J4: no summary is guessed). `tooManyAlternatives`: more choice
 assignments than the validator enumerates (J3). `unknownSupplyOwner`: a supply handed to a
 chosen function value that is built neither from a scope's supply nor from nothing (a projection
 of a parameter, say), named by the first local it mentions (step V20.0, W2). `returnChainLimit`:
@@ -875,7 +875,10 @@ def retDepth : Nat := 8
 V19.2, Fable's ruling P4).** `lf.groupArity` is lifter state, so it is checked against the lift's
 own definition: after its fuel (and its supply), exactly `groupArity` value binders, then either
 a supply binder (the returned lambda, merged into the telescope) or, through `let`s, a lambda whose
-first binder is a supply. The callee's record must be found by key with its current hash (V18.3):
+first binder is a supply, or one of the group's own binders, a function whose first binder is a
+supply (step V21.5, W9: a returned parameter, whose arrows are the parameter's: the site is handed
+to the caller's argument, at the arrow it would have been handed to directly). A returned binder of
+a type variable is not one: its arrows can't be read here. The callee's record must be found by key with its current hash (V18.3):
 a stale or doubled record is a refusal. `none` when all hold. -/
 partial def retCheck (c : Name) (lf : Cleap.Meta.LiftedFun) (depth : Nat := retDepth) :
     MetaM (Option NoRecordCause) := do
@@ -907,6 +910,12 @@ partial def retCheck (c : Name) (lf : Cleap.Meta.LiftedFun) (depth : Nat := retD
       | .mdata _ e => peeled e
       | .letE n t w lb _ => withLetDecl n t w fun x => peeled (lb.instantiate1 x)
       | b => do
+        if let .fvar x := b then
+          -- a local alias is what it names; a group binder is a returned parameter (V21.5)
+          if let some w ← x.getValue? then return ← peeled w
+          if (rest.extract 0 m).contains b then
+            if let .forallE _ t _ _ ← whnf (← inferType b) then
+              if t.isConstOf ``KicsLean.Supply then return .inl none
         if let .lam _ t lb _ := b then
           unless t.isConstOf ``KicsLean.Supply do return .inl (some (.returnNotLambda c))
           return .inl (if !lf.supply && lb.hasLooseBVar 0 then some .noKey else none)
