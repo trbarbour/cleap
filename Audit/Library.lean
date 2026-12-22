@@ -260,6 +260,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.M7Fixed, "a sum that reads one of several private numbers, which the requested value fixes (step M7.1)"),
     (`Cleap.Bridge.M7Least, "the least solution of guards that push up at most one private number each, or the guard that nothing meets (step M7.2)"),
     (`Cleap.Bridge.M7One, "a sum that reads one private number, any number of times: the value fixes it, or has no preimage (step M7.1)"),
+    (`Cleap.Bridge.M8Diff, "guards that are differences as a graph: their least solution, or a cycle that refutes them (step M8.2)"),
+    (`Cleap.Bridge.M8Split, "a guard that pushes up two private numbers, shared out in every way in turn (step M8.3)"),
     (`Cleap.Bridge.NEG4Absence, ""),
     (`Cleap.Bridge.NoAtomRules, ""),
     (`Cleap.Bridge.PVal, ""),
