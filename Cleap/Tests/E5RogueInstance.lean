@@ -29,7 +29,7 @@ abbrev PairAlias := Prod.L Nat Nat
 instance (priority := low) rogueAlias : KicsLean.NonDet PairAlias := Prod.L.instNonDet
 
 /--
-error: owner scan: 28 instances of library classes on owned lifts (28 runtime, 0 bridge), 3 outside their owner (J4 of doc/TASK-E5.md)
+error: owner scan: 3 instances of library classes on owned lifts are outside their owner (J4 of doc/TASK-E5.md)
 OUTSIDE THE OWNER: `Cleap.Tests.E5RogueInstance.rogueAlias`, a global instance of the runtime class `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Tests.E5RogueInstance`
 OUTSIDE THE OWNER: `Cleap.Tests.E5RogueInstance.rogueNonDet`, a global instance of the runtime class `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Tests.E5RogueInstance`
 OUTSIDE THE OWNER: `Cleap.Tests.E5RogueInstance.rogueScoped`, a scoped (namespace `Cleap.Tests.E5RogueInstance`) instance of the runtime class `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Tests.E5RogueInstance`

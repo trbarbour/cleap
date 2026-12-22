@@ -1,4 +1,4 @@
-import Cleap.Meta.Surface
+import Cleap.Meta.Connect
 library_module generator
 
 /-!

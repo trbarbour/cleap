@@ -537,6 +537,44 @@ Reading it:
 - **The first reckoning flattered 323** with 4.2 minutes, because its early build ran on a slower machine than the ordinary one. The ordinary build's own pace now stands for it where that gives less.
 - **No early build came for 326 or 327:** each was the only change in the queue when its turn came.
 
+### 3.11 Every landing of that round, and the overtake replayed (step I13)
+
+`scripts/merge-log.py 318 320 321 324 323 322 326 327 328`, last table. Section 3.10 left out 325, whose conflict with 323 its thread resolved by hand.
+
+| every landing | opened | landed | opening to landing | first ready to landing | |
+|---|---|---|---|---|---|
+| 318 | 14:41 | 15:11 | 30 | 1 | alone |
+| 320 | 14:54 | 15:34 | 40 | 20 | alone |
+| 321 | 15:01 | 15:46 | 45 | 11 | - |
+| 324 | 15:29 | 16:11 | 42 | 15 | - |
+| 323 | 15:25 | 16:29 | 63 | 49 | - |
+| 322 | 15:25 | 16:42 | 77 | 45 | - |
+| 326 | 16:31 | 16:55 | 24 | 14 | - |
+| 327 | 16:52 | 17:20 | 28 | 14 | alone |
+| 325 | 15:38 | 17:42 | 124 | 81 | conflict, not in the series |
+| 328 | 17:26 | 17:50 | 24 | 15 | - |
+
+- Every landing (10), from opening to landing: median 41.2 min, longest 124
+- Every landing (10), from the first readiness to landing: median 15.1 min, longest 81, within 45 minutes 8 of 10
+- The series (9), from opening to landing: median 40.5 min, longest 77
+- The series (9), from the first readiness to landing: median 14.7 min, longest 49, within 45 minutes 8 of 9
+
+With 325, the round's median is still 15 minutes, but eight of ten were within 45, not seven of eight, and the longest took 81. From opening, half took more than 41.
+
+**What if 324 hadn't gone before 323?** (I13 Q7.) 324 (P22) was put first "so the others are rebuilt once". Replayed from 15:47, when 321 had landed on `main` (`8e5db7d496`), with the heads of that time and `next_step` of `scripts/integrate.py`. **All of it is an estimate,** the order that was taken too: the modules come from the import graph, the minutes from a line through fifteen landings (9 minutes and 0.0205 for each module, 1.5 between two; the residual's deviation is 3 minutes).
+
+| Order | Modules rebuilt | 323 lands | 322 lands | 324 lands |
+| --- | --- | --- | --- | --- |
+| 324, 323, 322 (taken) | 445 + 196 + 101 = 742 | 16:21 | 16:34 | 16:07 |
+| 323, 322, 324 | 191 + 100 + 459 = 750 | 16:01 | 16:14 | 16:34 |
+| 323, 324, 322 | 191 + 453 + 101 = 745 | 16:01 | 16:34 | 16:21 |
+
+What happened: 324 at 16:11, 323 at 16:29, 322 at 16:42, so the estimate is four to eight minutes short.
+
+- **The reason that was given isn't borne out.** The three orders rebuild the same number of modules, within one percent: each change's own modules are rebuilt after its refresh in any order.
+- **The oldest first would have been better for 323,** by about twenty minutes, and every change would still have landed within 45 minutes of its readiness, by the estimate: 323 in 22, 322 in 17, 324 in 37.
+- It doesn't show that a change near the root should never go first: where the others need what it brings, that is a prerequisite, and is registered as one.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
