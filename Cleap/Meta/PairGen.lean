@@ -1519,6 +1519,41 @@ def coverageAbsentLine (q sched : Name) (nm : ClaimNames) (joint? : Option Name)
       (if schedGap then [schedWhy] else [])
   return m!"{nm.covered}: absent ({MessageData.joinSep parts "; "})"
 
+/-- Whether the module that declares `n` imports `m`, directly or not; for a declaration of this file, whether this
+file does. -/
+def declaredWith (env : Environment) (n m : Name) : Bool := Id.run do
+  let names := env.header.moduleNames
+  let some start := Cleap.Meta.moduleOf? env n | return names.contains m
+  let mut seen : NameSet := {}
+  let mut todo := #[start]
+  -- Each module is taken from `todo` once and brings its imports, so this many rounds suffice.
+  for _ in [0:names.size] do
+    let mut next := #[]
+    for x in todo do
+      if x == m then return true
+      if seen.contains x then continue
+      seen := seen.insert x
+      let some i := env.header.moduleNames.idxOf? x | continue
+      next := next ++ (env.header.moduleData[i]!.imports.map (·.module))
+    if next.isEmpty then return false
+    todo := next
+  return false
+
+/-- The public module of the owner of `q`'s result type, where the module that declares `q` doesn't import it (step
+I14, E2 of doc/TASK-I14.md). Evidence for a result of an owned type is made by its owner's generator, when the query is
+declared. Without the owner nothing is made and nothing fails, so a request says which import is missing. -/
+def ownerNotImported? (q : Name) : MetaM (Option Name) := do
+  let lift := q ++ `L
+  let some info := (← getEnv).find? lift | return none
+  let head ← forallTelescopeReducing info.type fun _ res => return (← whnfR res).getAppFn.constName?
+  let some o := Cleap.Meta.liftOwners.find? fun o => some (Cleap.Meta.liftedTypeName o.type) == head | return none
+  return if declaredWith (← getEnv) lift o.publicModule then none else some o.publicModule
+
+/-- The hint that goes with missing evidence: the owner's module to import (`ownerNotImported?`), or nothing. -/
+def ownerHint (q : Name) : MetaM MessageData := do
+  let some m ← ownerNotImported? q | return m!""
+  return m!"; the module `{m}`, whose generator makes this evidence, isn't imported where the query is declared"
+
 /-- **The short report of the claims** (step U1.3, V3 of doc/TASK-U1.md): each claim, emitted with
 the schedule assumptions it took, or missing with the reason, in words; internal lemma names only in
 the long mode (`set_option cleap.messages.long true`). `noJoint`: why the registered source theorem is
@@ -1531,8 +1566,10 @@ def shortClaimsReport (q sched : Name) (joint? : Option Name) (noJoint : Option 
   let route : MessageData := match joint? with
     | some thm => m!" (from its source theorem {decl thm})"
     | none => m!""
+  -- Said once, with the first claim that lacks its evidence.
+  let hint ← Elab.Command.liftTermElabM (ownerHint q)
   let certLine := if cert then m!"certified: {decl nm.certified}"
-    else m!"certified: missing (the query has no generated goodness and typing)"
+    else m!"certified: missing (the query has no generated goodness and typing{hint})"
   let soundLine := if sound then m!"sound: {decl nm.sound}"
     else if !cert then m!"sound: missing (needs certified)"
     else if env.contains nm.sound then m!"sound: missing (its emission failed)"

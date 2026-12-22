@@ -54,7 +54,7 @@ instance rogueHoleN : HoleScalar Cleap.Std.N.L N .nat where
     rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /--
-error: owner scan: 103 instances of library classes on owned lifts (101 runtime, 2 bridge), 2 outside their owner (J4 of doc/TASK-E5.md)
+error: owner scan: 2 instances of library classes on owned lifts are outside their owner (J4 of doc/TASK-E5.md)
 OUTSIDE THE OWNER: `Cleap.Tests.E11RogueNumber.rogueEmbed`, a global instance of the runtime class `KicsLean.Embed` for the owned lift `Cleap.Std.N.L`, from the module `Cleap.Tests.E11RogueNumber`
 OUTSIDE THE OWNER: `Cleap.Tests.E11RogueNumber.rogueHoleN`, a global instance of the bridge class `Cleap.Bridge.PairEnvKit.HoleScalar` for the owned lift `Cleap.Std.N.L`, from the module `Cleap.Tests.E11RogueNumber`
 -/
