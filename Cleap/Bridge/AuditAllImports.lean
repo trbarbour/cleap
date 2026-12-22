@@ -18,7 +18,16 @@ import Cleap.Bridge.A8Tests
 import Cleap.Bridge.A9Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
+import Cleap.Bridge.AbsCert
+import Cleap.Bridge.AbsCheck
+import Cleap.Bridge.AbsCheckSound
+import Cleap.Bridge.AbsDirected
+import Cleap.Bridge.AbsEmbed
+import Cleap.Bridge.AbsExact
 import Cleap.Bridge.AbsLibTests
+import Cleap.Bridge.AbsLinear
+import Cleap.Bridge.AbsPairs
+import Cleap.Bridge.AbsPropose
 import Cleap.Bridge.AbsTests
 import Cleap.Bridge.AllocRec
 import Cleap.Bridge.AtomPaired
