@@ -294,7 +294,9 @@ def timeline(opened: datetime, merged: datetime, ready: datetime | None, done_he
     if ready is None:
         notes.append("never ready before its merge by K1's rule; readiness taken as the merge")
     approved = merged if ready is None else min(ready, merged)
-    selected = max(approved, prev_landing) if prev_landing is not None else approved
+    # A change that waits for a planned prerequisite can't be selected before that one closed (I12 L10).
+    freed = [end for _, end in plans or [] if approved < end < merged]
+    selected = max([approved, *freed, *([prev_landing] if prev_landing is not None else [])])
 
     # The refresh: the first merge of main pushed at or after selection (else the last one).
     refresh: str | None = None
@@ -575,10 +577,11 @@ def saving_if_waited(p: Pair) -> float:
     return minutes(p.end - p.start) - waited - FETCH_MIN
 
 
-def pair_report(pairs: list[Pair], strays: int) -> list[str]:
-    """The table, L8's three rates and L9's count. `strays`: early builds whose change was never refreshed after them."""
+def pair_report(pairs: list[Pair], strays: list[float]) -> list[str]:
+    """The table, L8's three rates and L9's count. `strays`: the runner minutes of each early build that no
+    run came for (its change was not refreshed after it, or that run had no build)."""
     if not pairs:
-        return ["", f"Early builds: none with a run to serve ({strays} without a refresh)."] if strays else []
+        return ["", f"Early builds: none with a run to serve; {len(strays)} without one, for {sum(strays):.0f} runner minutes."] if strays else []
 
     def s(x: float | None) -> str:
         return "-" if x is None else f"{x:.0f}"
@@ -597,9 +600,10 @@ def pair_report(pairs: list[Pair], strays: int) -> list[str]:
     lines = ["", "| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / "
              "ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | "
              "saved, min |", "|" + "---|" * 11, *rows, "",
-             f"Early builds: {len(pairs)} with a run to serve, {strays} without a refresh. Predicted exactly: {len(good)} of {len(pairs)}. "
+             f"Early builds: {len(pairs)} with a run to serve, {len(strays)} without one. Predicted exactly: {len(good)} of {len(pairs)}. "
              f"There when wanted: {sum(p.there for p in good)} of {len(good)}. Used: {fates.count('used')} of {len(good)}.",
-             f"Saved, signed: {sum(map(saving, pairs)):+.1f} min in all, for {sum(p.early_minutes for p in pairs):.0f} runner minutes of early builds."]
+             f"Saved, signed: {sum(map(saving, pairs)):+.1f} min in all, for {sum(p.early_minutes for p in pairs) + sum(strays):.0f} runner minutes "
+             f"of early builds, {sum(strays):.0f} of them for no run."]
     if replayed:
         lines.append(f"(r): replayed from the recorded times, as the race would have gone; had the run waited for its early build, "
                      f"{sum(map(saving_if_waited, replayed)):+.1f} min on these instead of {sum(map(saving, replayed)):+.1f}.")
@@ -652,10 +656,15 @@ def pair_of(repo: str, pr: int, front: int, commit: str, run: int, attempt: int 
                 state, sum(runner_minutes_of(repo, x["id"]) for x in mains))
 
 
+def cost_of(repo: str, commit: str) -> float:
+    runs = gh_json(f"repos/{repo}/actions/runs?head_sha={commit}&event=push&per_page=20")["workflow_runs"]
+    return sum(runner_minutes_of(repo, r["id"]) for r in runs)
+
+
 def early_builds(repo: str, ls: list[Landing], by_hand: list[tuple[str, int, int | None]]) -> list[str]:
     """I12.3's table, for the landings' own early builds and for the pairs made by hand."""
     pairs: list[Pair] = []
-    strays = 0
+    strays: list[float] = []
     for x in ls:
         merge = next((e.merge for e in x.events if isinstance(e, record.Landed)), None)
         for e in x.events:
@@ -666,14 +675,14 @@ def early_builds(repo: str, ls: list[Landing], by_hand: list[tuple[str, int, int
             runs = [r for r in ci_runs(repo, after[0].head) if r.event == "pull_request"] if after else []
             p = pair_of(repo, x.number, e.front, e.commit, runs[-1].run_id, None, False, merge) if runs else None
             if p is None:
-                strays += 1
+                strays.append(cost_of(repo, e.commit))
             else:
                 pairs.append(p)
     for commit, run, attempt in by_hand:
         prs = gh_json(f"repos/{repo}/actions/runs/{run}")["pull_requests"]
         p = pair_of(repo, prs[0]["number"] if prs else 0, 0, commit, run, attempt, True, None)
         if p is None:
-            strays += 1
+            strays.append(cost_of(repo, commit))
         else:
             pairs.append(p)
     return pair_report(pairs, strays)
@@ -728,6 +737,11 @@ def self_test() -> int:
     causes = causes_of(timeline(T("08:00"), T("10:41"), T("09:54"), T("10:40"), [], T("10:29"), [], None, [], [],
                                 [(T("09:00"), T("10:20"))]))
     assert causes["waiting for a prerequisite"] == 26 and causes["waiting for the front"] == 9, causes
+    # Reported alone, or after a landing before the prerequisite's: the wait is the same.
+    for prev in (None, T("09:58")):
+        causes = causes_of(timeline(T("08:00"), T("10:41"), T("09:54"), T("10:40"), [], prev, [], None, [], [],
+                                    [(T("09:00"), T("10:29"))]))
+        assert causes["waiting for a prerequisite"] == 35 and "waiting for the front" not in causes, causes
     # A hold inside a wait is counted as held.
     tl = timeline(T("18:49"), T("20:08"), T("19:10"), T("20:07"), [], None, [], None, [], [(T("19:30"), T("19:40"))])
     assert round(sum(s.length for s in tl.stages if s.cause == "held")) == 10
@@ -775,7 +789,8 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     assert replace(good, told=slow).fate == "late" and saving(replace(good, told=slow)) == -0.5, "it was being fetched: at most all of it"
     broken = early_build.Told("broken", early_build.Fetch(run=5, lookup_s=3, fetch_s=20, failed=True, why="x"), 300, 0, 9, 0, 0)
     assert replace(good, told=broken).fate == "unused" and saving(replace(good, told=broken)) == -23 / 60
-    text = "\n".join(pair_report([red, used, other, replace(late, by_hand=True)], 1))
+    text = "\n".join(pair_report([red, used, other, replace(late, by_hand=True)], [12.0]))
+    assert "for 48 runner minutes of early builds, 12 of them for no run" in text and "for 7 runner" in "".join(pair_report([], [7.0]))
     assert "Predicted exactly: 3 of 4. There when wanted: 1 of 3. Used: 1 of 3." in text and "1 so far, no red and no late and no unused one;" in text, text
     assert "(by hand)" in text and "| -0.1 (r) |" in text and "| +5.5 |" in text, text
 

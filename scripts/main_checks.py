@@ -243,8 +243,8 @@ def resolutions_at(rev: str) -> list[Resolution]:
 
 @dataclass
 class Watch:
-    """The state of `main`'s landings, read again at each `look`. The first look reads every run since `start`; the later
-    ones the newest hundred, which hold any rerun of a recent landing."""
+    """The state of `main`'s landings, read again at each `look`: every run since `start`, since any may have been run
+    again; the earlier attempts only of a run that changed."""
     repo: str
     start: str = START
     runs: dict[int, list[Attempt]] = field(default_factory=dict)
@@ -252,7 +252,7 @@ class Watch:
 
     def read_runs(self) -> None:
         since = self.history[0].at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        page, first = 1, not self.runs
+        page = 1
         while True:
             got = gh_json(f"repos/{self.repo}/actions/workflows/{WORKFLOW}/runs?branch=main&event=push&created=%3E%3D{since}"
                           f"&per_page=100&page={page}")["workflow_runs"]
@@ -260,7 +260,7 @@ class Watch:
                 known = self.runs.get(int(j["id"]), [])
                 if not known or known[-1] != attempt_of(j):
                     self.runs[int(j["id"])] = attempts_of(self.repo, j)
-            if len(got) < 100 or not first:
+            if len(got) < 100:
                 return
             page += 1
 
@@ -338,6 +338,27 @@ def self_test() -> int:
         except ResolutionError:
             continue
         raise AssertionError(f"accepted {name}: {bad!r}")
+    # A rerun of an old landing, on the list's second page, is seen at the next look.
+    calls: list[str] = []
+    listed = [{"id": i, "run_attempt": 1, "head_sha": old if i == 0 else new, "run_started_at": "2026-12-22T11:09:00Z",
+               "status": "completed", "conclusion": "success"} for i in range(100, -1, -1)]
+
+    def github(path: str) -> Any:
+        calls.append(path)
+        page = re.search(r"&page=(\d+)$", path)
+        if page is None:
+            return {**listed[-1], "run_attempt": 1, "conclusion": "success"}
+        return {"workflow_runs": listed[(int(page.group(1)) - 1) * 100:int(page.group(1)) * 100]}
+    real = globals()["gh_json"]
+    globals()["gh_json"] = github
+    try:
+        w = Watch("o/r", history=list(history))
+        w.read_runs()
+        listed[-1].update(run_attempt=2, conclusion="failure", run_started_at="2026-12-22T12:30:00Z")
+        w.read_runs()
+    finally:
+        globals()["gh_json"] = real
+    assert states(*(a for r in w.runs.values() for a in r)) == ["red", "verified"] and len(calls) == 5, calls
     # Documentation: listed only when red. What stops the queue, what is settled, what is late.
     docs = [replace(history[0], code=False), history[1]]
     assert states(green_new, history=docs) == ["verified"] and states(red_old, green_new, history=docs) == ["red", "verified"]

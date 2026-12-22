@@ -96,21 +96,30 @@ def built_fault(log: str, late: tuple[str, ...]) -> str | None:
     return None
 
 
-COMMENT: Final = re.compile(r"/-|-/|--[^\n]*")
+def without_comments(source: str) -> str:
+    """The text outside Lean's comments: block comments nest, and hold line comments as plain text."""
+    out: list[str] = []
+    depth = at = 0
+    while at < len(source):
+        two = source[at:at + 2]
+        if two == "/-" or (two == "-/" and depth > 0):
+            depth += 1 if two == "/-" else -1
+            out.append(" ")
+            at += 2
+        elif depth == 0 and two == "--":
+            end = source.find("\n", at)
+            at = len(source) if end < 0 else end
+        else:
+            out.append(source[at] if depth == 0 else " ")
+            at += 1
+    return "".join(out)
 
 
 def header_imports(source: str) -> list[str]:
     """The import commands of a module as Lean reads them: at its head, outside comments, up to the first other command.
     `IMPORT` finds them by line; the self-test holds the two together."""
-    text, depth, at = "", 0, 0
-    for m in COMMENT.finditer(source):          # nested block comments; a line comment counts outside them only
-        if depth == 0:
-            text += source[at:m.start()] + " "
-        depth += {"/-": 1, "-/": -1}.get(m.group(0), 0)
-        at = m.end()
-    text += source[at:] if depth == 0 else ""
     out: list[str] = []
-    words = text.split()
+    words = without_comments(source).split()
     while words and words[0] in ("module", "prelude"):
         words.pop(0)
     while words:
@@ -201,6 +210,7 @@ def self_test() -> int:
     assert stand_in_source("import A.B\n\n/-! import C -/\n#audit\n") == "import A.B\n"
     head = "/- import Z /- -/ -/\nmodule -- import Y\npublic import A.B\nmeta import all C\n\n/-! import D -/\nimport E\n#audit\nimport F\n"
     assert header_imports(head) == ["public import A.B", "meta import all C", "import E"] and header_imports("def x := 1") == []
+    assert header_imports("/- flags use --wfail here. -/\nimport A -- /- not a block\nimport B\n") == ["import A", "import B"]
     # This tree's own late modules exist and are leaves.
     here = Path(__file__).resolve().parent.parent
     targets = build_targets(here, LATE)
