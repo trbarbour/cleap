@@ -255,6 +255,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V20G3Class, "step V20.2: the command `#logic_g3_class` and the comparison `#record_compare`"),
     (`Cleap.Bridge.V20Tests, "the tests of step V20 (T3-T6)"),
     (`Cleap.Bridge.V21Arrows, "step V21.5: a returned parameter's arrows are the parameter's (W9)"),
+    (`Cleap.Bridge.V21Exact, "step V21.2: a class's equations term for term, so that a call is run once"),
     (`Cleap.Bridge.V21Fixtures, "fixtures of step V21.4: `#logic_matcher_class List.zipWith.M1`, its registration and rollback checks"),
     (`Cleap.Bridge.V21ListCase, "step V21.4: selection and dependence for a matcher on a list (H4)"),
     (`Cleap.Bridge.V21Matcher, "step V21.4: the command `#logic_matcher_class`"),

@@ -147,19 +147,19 @@ def checked (G : Name) : MetaM (Bool × Array Nat) := do
 -- does a delayed call run twice there (`V21Twin.guardClosure_class`): the other arms must be the
 -- class's, term for term.
 /--
-error: the occurrences of `Cleap.Bridge.V21Twin.guardTwice.G` cannot be read: its arm on `List.L.guard i c
-  x` is `have _r := V21Twin.guardTwice.G k lvl s p x;
-KicsLean.NonDet.guard i c
-  (V21Twin.guardTwice.G k lvl s p x)`, not the class's `KicsLean.NonDet.guard i c (V21Twin.guardTwice.G k lvl s p x)`
+error: the occurrences of `Cleap.Bridge.V21Twin.guardTwice.G` cannot be read: `V21Twin.guardTwice.G k n s p
+  (List.L.guard g c x)` is `have _r := V21Twin.guardTwice.G k n s p x;
+KicsLean.NonDet.guard g c
+  (V21Twin.guardTwice.G k n s p x)`, not `KicsLean.NonDet.guard g c (V21Twin.guardTwice.G k n s p x)` as written
 -/
 #guard_msgs in
 #occurrences Cleap.Bridge.V21Twin.guardTwice.G
 
 /--
-error: the occurrences of `Cleap.Bridge.V21Twin.guardClosure.G` cannot be read: its arm on `List.L.guard i c
-  x` is `have run := fun x_1 => V21Twin.guardClosure.G k lvl s p x;
-KicsLean.NonDet.guard i c
-  ((fun r x => r) (run ()) (run ()))`, not the class's `KicsLean.NonDet.guard i c (V21Twin.guardClosure.G k lvl s p x)`
+error: the occurrences of `Cleap.Bridge.V21Twin.guardClosure.G` cannot be read: `V21Twin.guardClosure.G k n s p
+  (List.L.guard g c x)` is `have run := fun x_1 => V21Twin.guardClosure.G k n s p x;
+KicsLean.NonDet.guard g c
+  ((fun r x => r) (run ()) (run ()))`, not `KicsLean.NonDet.guard g c (V21Twin.guardClosure.G k n s p x)` as written
 -/
 #guard_msgs in
 #occurrences Cleap.Bridge.V21Twin.guardClosure.G
@@ -185,6 +185,90 @@ error: the occurrences of `Cleap.Bridge.V21Twin.digitCall.G` cannot be read: its
 -/
 #guard_msgs in
 #occurrences Cleap.Bridge.V21Twin.digitCall.G
+
+-- What the step runs through must run it once. A matcher that runs its continuation twice, and a fuel
+-- level that makes its call twice, have the class's equations (`V21Twin.runsTwice_isG`,
+-- `V21Twin.fuelTwice_isL`): they are read as written.
+/--
+error: the occurrences of `Cleap.Bridge.V21Twin.matcherTwice.G` cannot be read: its matcher `Cleap.Bridge.V21Twin.runsTwice.L` may run a continuation otherwise than once: `V21Twin.runsTwice.G
+  k n c c₁ Bool.L.false` is `have _r := c ();
+c ()`, not `c ()` as written
+-/
+#guard_msgs in
+#occurrences Cleap.Bridge.V21Twin.matcherTwice.G
+
+/--
+info: List.filter: one call
+---
+info: Cleap.Bridge.V21Twin.fuelTwice: `V21Twin.fuelTwice.L (n + 1) s p
+  x` is `have _r := V21Twin.fuelTwice.G (fun s p x => V21Twin.fuelTwice.L n s p x) (n + 1) s p x;
+V21Twin.fuelTwice.G (fun s p x => V21Twin.fuelTwice.L n s p x) (n + 1) s p
+  x`, not `V21Twin.fuelTwice.G (fun s p t => V21Twin.fuelTwice.L n s p t) (n + 1) s p x` as written
+-/
+#guard_msgs in
+#eval show MetaM Unit from do
+  for u in [``List.filter, `Cleap.Bridge.V21Twin.fuelTwice] do
+    logInfo m!"{u}: {(← V21Read.fuelFault u).getD "one call"}"
+
+open KicsLean in
+/-- A matcher on a list that runs its first continuation twice and discards one result. -/
+def listTwice.G {α β : Type} [NonDet α] [NonDet β] (k : _root_.List.L α → β) (lvl : Nat)
+    (c : Unit → β) (c₁ : α → _root_.List.L α → β) : _root_.List.L α → β
+  | .nil => let _r := c (); c ()
+  | .cons h t => c₁ h t
+  | .choice i ars alts => NonDet.choice i ars fun j => listTwice.G k lvl c c₁ (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i k
+  | .guard g cn x => NonDet.guard g cn (listTwice.G k lvl c c₁ x)
+  | .cut => NonDet.cut
+
+open KicsLean in
+/-- Its fuel levels. -/
+def listTwice.L {α β : Type} [NonDet α] [NonDet β] :
+    Nat → (Unit → β) → (α → _root_.List.L α → β) → _root_.List.L α → β
+  | 0 => fun c c₁ x => listTwice.G (fun _ => NonDet.cut) 0 c c₁ x
+  | m + 1 => fun c c₁ x => listTwice.G (fun x => listTwice.L m c c₁ x) (m + 1) c c₁ x
+
+/--
+error: #logic_matcher_class: `Cleap.Bridge.V21Tests.listTwice` is not a matcher on a list: `listTwice.G k n c c₁
+  List.L.nil` is `have _r := c ();
+c ()`, not `c ()` as written
+-/
+#guard_msgs in
+#logic_matcher_class Cleap.Bridge.V21Tests.listTwice
+
+-- Nor may an arm hand what it runs to another function with the class's values.
+open KicsLean in
+/-- `List.L.narrow`, but it runs the level below twice and discards one result. -/
+def narrowTwice {α β : Type} [NonDet α] [NonDet β] (i : ID) (k : _root_.List.L α → β) : β :=
+  let _r := _root_.List.L.narrow i k
+  _root_.List.L.narrow i k
+
+open KicsLean in
+/-- A matcher on a list whose hole arm hands the level below to `narrowTwice`. -/
+def holeTwice.G {α β : Type} [NonDet α] [NonDet β] (k : _root_.List.L α → β) (lvl : Nat)
+    (c : Unit → β) (c₁ : α → _root_.List.L α → β) : _root_.List.L α → β
+  | .nil => c ()
+  | .cons h t => c₁ h t
+  | .choice i ars alts => NonDet.choice i ars fun j => holeTwice.G k lvl c c₁ (alts j)
+  | .fail => NonDet.fail
+  | .hole i => narrowTwice i k
+  | .guard g cn x => NonDet.guard g cn (holeTwice.G k lvl c c₁ x)
+  | .cut => NonDet.cut
+
+open KicsLean in
+/-- Its fuel levels. -/
+def holeTwice.L {α β : Type} [NonDet α] [NonDet β] :
+    Nat → (Unit → β) → (α → _root_.List.L α → β) → _root_.List.L α → β
+  | 0 => fun c c₁ x => holeTwice.G (fun _ => NonDet.cut) 0 c c₁ x
+  | m + 1 => fun c c₁ x => holeTwice.G (fun x => holeTwice.L m c c₁ x) (m + 1) c c₁ x
+
+/--
+error: #logic_matcher_class: `Cleap.Bridge.V21Tests.holeTwice` is not a matcher on a list: `holeTwice.G k n c c₁
+  (List.L.hole i)` is `narrowTwice i k`, not `List.L.narrow i k` as written
+-/
+#guard_msgs in
+#logic_matcher_class Cleap.Bridge.V21Tests.holeTwice
 
 /-! ## T2: what counts as evidence -/
 

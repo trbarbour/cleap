@@ -231,6 +231,7 @@ import Cleap.Bridge.V20Filter
 import Cleap.Bridge.V20Fixtures
 import Cleap.Bridge.V20G3Class
 import Cleap.Bridge.V21Arrows
+import Cleap.Bridge.V21Exact
 import Cleap.Bridge.V21Fixtures
 import Cleap.Bridge.V21ListCase
 import Cleap.Bridge.V21Matcher

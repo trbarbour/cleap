@@ -11,7 +11,9 @@ refusal. Membership is the command succeeding, never a name:
    (the same reading as `validateDecl`: the record by key, the lifter's consumers);
 2. the record has the class's shape: one use at `[a]` delegated to a parameter and two at `[j₁]`,
    `[j₂]` delegated to the level (`shapeOK`, by `decide` below);
-3. its occurrences before inlining are read (`readBody`) and pass the check of the obligation;
+3. its occurrences before inlining are read (`readBody`) and pass the check of the obligation, and
+   its other arms, its matcher and its fuel level are the class's as written (`exactly`): the
+   equations below fix values, not how often a call is made;
 4. the defining equations `IsFilterL u.L u.G`, `IsFilterG u.G u.M1.L a j₁ j₂ C₁ C₂`,
    `IsCaseBoolL u.M1.L u.M1.G`, `IsCaseBoolG u.M1.G` hold, each field by `rfl`, for the contexts
    `C₁`, `C₂` read from the body.
@@ -124,6 +126,10 @@ def g3Class (u : Name) : TermElabM Unit := do
   unless Cleap.Bridge.V20Filter.shapeOK r a j₁ j₂ do
     refuseG3 u m!"its record does not have the class's shape (`shapeOK`)"
   let rd ← readBody (u ++ `G)
+  unless rd.matcher == u ++ `M1 ++ `L do
+    refuseG3 u m!"its step applies the matcher `{rd.matcher}`, not its own"
+  if let some why ← Cleap.Bridge.V21Read.fuelFault u then
+    refuseG3 u m!"its fuel level may make another call than its one: {why}"
   unless rd.body.linear do
     refuseG3 u m!"its occurrences before inlining give one supply to two calls on one path: \
       {repr rd.body}"
@@ -260,7 +266,9 @@ def evidence (u inv obl : Name) : TermElabM (Option String × Option String) := 
     notEvidence? thm ty
   let i ← typed inv (invType u a j₁ j₂)
   let o ← if rd.body.linear then
-      if ← dataIsReading u rd then typed obl (oblType u a j₁ j₂)
+      if rd.matcher != u ++ `M1 ++ `L || (← Cleap.Bridge.V21Read.fuelFault u).isSome then
+        pure (some "its levels are not the class's as written")
+      else if ← dataIsReading u rd then typed obl (oblType u a j₁ j₂)
       else pure (some s!"`{u ++ `g3Body}` is not the occurrences of `{u ++ `G}`")
     else pure (some "its occurrences give one supply to two calls on one path")
   return (i, o)

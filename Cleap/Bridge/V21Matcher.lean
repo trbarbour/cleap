@@ -1,3 +1,4 @@
+import Cleap.Bridge.V21Exact
 import Cleap.Bridge.V21ListCase
 import Cleap.Meta.PairTarget
 
@@ -6,7 +7,7 @@ import Cleap.Meta.PairTarget
 
 doc/TASK-V21.md W8, H4. `#logic_matcher_class M` proves, for the lifted one-level matcher with
 levels `M.L` and `M.G`, that it is a matcher on a list (`IsCaseListL`, `IsCaseListG`, each equation
-by `rfl`), and emits `M.listCase : ∀ …, ListCase M.L`: the continuation it runs on a path is the one
+by `rfl`, and as written: `V21Exact.exactly`, so that it runs a continuation once), and emits `M.listCase : ∀ …, ListCase M.L`: the continuation it runs on a path is the one
 the scrutinee selects there, on the selected head and tail, at most one per path, and its result
 depends on the continuations nowhere else. The binders are the matcher's own. A matcher on another
 type, or with another continuation, is refused, and nothing is emitted: the command runs under
@@ -40,6 +41,8 @@ def matcherClass (u : Name) : TermElabM Unit := do
     let stmt ← try mkAppM ``V21ListCase.ListCase #[Lx]
       catch _ => refuse m!"its levels are not a fuel, a continuation for `nil`, one for `cons` \
         that takes the head and the tail, and a list"
+    for cls in [← mkAppM ``V21ListCase.IsCaseListL #[Lx, Gx], ← mkAppM ``V21ListCase.IsCaseListG #[Gx]] do
+      if let some why ← V21Exact.exactly cls #[L, G] then refuse why
     let l ← exprToSyntax Lx
     let g ← exprToSyntax Gx
     let val ← try elabAt (← `(V21ListCase.listCase_of (M := $l) (G := $g)

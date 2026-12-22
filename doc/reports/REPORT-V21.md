@@ -11,6 +11,8 @@
 
 5. **Counting calls was not enough, and reducing before reading lost some** (Codex on PR 299, three findings). A delayed call written once in the guard arm and run twice passed the count (`guardClosure`). A second call that was the discarded argument of a function under a binding was reduced away before it was read (`redexDropped`). A second call inside a delayed call's `()` argument was skipped (`unitArg`). The reader now reduces nothing before reading it, and checks conservation: every occurrence of the level, the level below, the predicate and the supply in the equation, and every read of a binding, is one in the data (`conserved`, `bind`). The check also refuses a call hidden in a supply's digit (`digitCall`), which no rule looked for.
 
+6. **The functions a step runs through need the same care** (Codex on PR 299, second round). A matcher whose `false` arm is `let _r := c (); c ()` has every equation of V20's class by `rfl`, and runs its continuation twice (`runsTwice`). A fuel level can make its one call twice in the same way (`fuelTwice`). So the class's equations are now also checked as written (`V21Exact.exactly`): one unfolding of the function is the equation's right side term for term, wherever a call or a function it was given is mentioned, with the same functions applied to them. This holds of the arms beside `cons`, the matcher's two levels, the fuel level, and the list matchers of `#logic_matcher_class`. The kernel theorems do not state it: like the reading itself, it is part of what is trusted (W4).
+
 ## 1. Theorems
 
 | # | Statement | Where | Axioms |
@@ -33,6 +35,7 @@
 | T3 | One closure on two exclusive branches: accepted. Twice on one path, at the same argument: refused |
 | T4 | A duplicated result: accepted from one binding, refused from two calls. A discarded one: accepted from one binding and recorded as `0` reads, refused from two calls. A discarded second call in the guard arm, or a delayed one run twice there: refused |
 | reader | `redexDropped`: both calls are in the data, refused by the check. `redexShared`, one call as an argument read twice: one binding, accepted. `unitArg`, `digitCall`: refused by the reader |
+| as written | `matcherTwice` (a matcher that runs its continuation twice), `fuelTwice`, `listTwice`, and `holeTwice` (an arm that calls a function with `narrow`'s values, which runs the level below twice): refused |
 | commands | `#logic_g3_class` records 7 declarations (4 before), `#logic_matcher_class` 1; an injected failure after the work and after the first declaration leaves nothing, and a retry succeeds. `List.filter.M1` is refused as a list matcher and leaves nothing |
 | T5 | Section 4 |
 

@@ -1,3 +1,4 @@
+import Cleap.Bridge.V21Exact
 import Cleap.Bridge.V21Occ
 import Cleap.Meta.PairTarget
 
@@ -15,7 +16,8 @@ or that changes the level, the fuel, the predicate or the tail; a call or a boun
 binder handed to an unknown function (no evidence says how often it runs); a second read of the
 predicate's result; an operation that mentions anything beside the element and results (W6: the
 tail, the supply, the predicate, the fuel). The other arms must be the class's arms term for term
-(`checkArms`).
+(`checkArms`), and so must the matcher's equations, so that it runs the continuation it selects once
+(`checkMatcher`).
 
 **Nothing is lost.** Terms are read as they stand: no reduction runs before a term is read, since it
 could drop or copy a call. What the reader does inline (a supply, a value with no call or result in
@@ -366,50 +368,54 @@ def readStep (sc : Scope) (e : Expr) : Nat → ReadM Body
   let b ← side c
   return .mtch a b (← side c₁)
 
-/-- **The arms beside `cons`**, before inlining, each with its scrutinee. They are the class's arms,
-term for term: a choice and a guard forward one call at the step's own supply, a hole makes one of
-the level below, the others none. The class's equations don't fix this: a second call, bound and
-discarded, or a delayed call run twice, leaves them as they are. Returns the arms. -/
-def checkArms (G : Name) (r : Expr) (xs : Array Expr) (i ars alts cn x : Expr) :
-    MetaM (Array Expr) := do
-  let list ← inferType xs[6]!
-  let con (n : Name) (as : Array Expr) := mkAppN (.app (mkConst n) xs[0]!) as
-  let nd (n : Name) (as : Array Expr) := mkAppOptM n (#[some list, none] ++ as.map some)
-  let call (y : Expr) := mkAppN (mkConst G) #[xs[0]!, xs[1]!, xs[2]!, xs[3]!, xs[4]!, xs[5]!, y]
-  let forward ← withLocalDeclD `j (mkConst ``Nat) fun j => mkLambdaFVars #[j] (call (.app alts j))
-  let below := mkApp2 xs[2]! xs[4]! xs[5]!
-  let arms := #[(con ``_root_.List.L.nil #[], con ``_root_.List.L.nil #[]),
-    (con ``_root_.List.L.choice #[i, ars, alts], ← nd ``KicsLean.NonDet.choice #[i, ars, forward]),
-    (con ``_root_.List.L.fail #[], ← nd ``KicsLean.NonDet.fail #[]),
-    (con ``_root_.List.L.hole #[i], ← mkAppOptM ``_root_.List.L.narrow
-      #[some xs[0]!, some xs[1]!, some list, none, some i, some below]),
-    (con ``_root_.List.L.guard #[i, cn, x], ← nd ``KicsLean.NonDet.guard #[i, cn, call x]),
-    (con ``_root_.List.L.cut #[], ← nd ``KicsLean.NonDet.cut #[])]
-  arms.mapM fun (v, arm) => do
-    let .reduced e ← reduceMatcher? (r.replaceFVar xs[6]! v) |
-      refuse G m!"its body is not a match on the list"
-    unless e == arm do refuse G m!"its arm on `{v}` is `{e}`, not the class's `{arm}`"
-    return e
+/-- **The arms beside `cons`**, before inlining: the class's equations hold term for term (`exactly`),
+so a choice and a guard forward one call at the step's own supply, a hole makes one of the level
+below, and the others make none. The equations alone don't fix this: a second call, bound and
+discarded, or a delayed call run twice, leaves them as they are. -/
+def checkArms (G : Name) (α inst : Expr) : MetaM Unit := do
+  let cls ← mkAppOptM ``Cleap.Bridge.V20Filter.IsFilterG
+    #[some α, some inst, some (mkApp2 (mkConst G) α inst)]
+  if let some why ← V21Exact.exactly cls #[G] [`cons] then refuse G why
 
-/-- **Nothing is lost** between the equation and the data. `r` is the equation's right side, `r'`
-the same with its supplies inlined, `arms` its arms beside `cons`, `e` its `cons` arm, and `body` the
-data read from `e`. -/
-def conserved (G : Name) (xs : Array Expr) (r r' : Expr) (arms : Array Expr) (e : Expr)
-    (body : Body) : MetaM Unit := do
+/-- **The matcher runs a continuation once.** Its equations hold term for term: where the scrutinee
+selects a continuation, the matcher runs it, once, and it runs none elsewhere. By its values alone it
+could run one twice and discard a result. Its name is `M.L`, with the level `M.G`. -/
+def checkMatcher (G M : Name) (α inst : Expr) : MetaM Unit := do
+  let .str m "L" := M | refuse G m!"its matcher `{M}` is not a lifted one"
+  let MG := m ++ `G
+  unless (← getEnv).contains MG do refuse G m!"its matcher `{M}` has no level `{MG}`"
+  let L := mkApp2 (mkConst M) α inst
+  let g := mkApp2 (mkConst MG) α inst
+  let clsL ← try mkAppM ``Cleap.Bridge.V20Filter.IsCaseBoolL #[L, g]
+    catch _ => refuse G m!"its matcher `{M}` is not one on a Boolean with two delayed continuations"
+  let clsG ← mkAppM ``Cleap.Bridge.V20Filter.IsCaseBoolG #[g]
+  for cls in [clsL, clsG] do
+    if let some why ← V21Exact.exactly cls #[M, MG] then
+      refuse G m!"its matcher `{M}` may run a continuation otherwise than once: {why}"
+
+/-- **The fuel level makes one call of the level** `u.G`, and hands it the fuel level below: the
+equations of `u.L` hold term for term. The reason when they don't. -/
+def fuelFault (u : Name) : MetaM (Option MessageData) := do
+  let L := u ++ `L
+  let G := u ++ `G
+  unless (← getEnv).contains L do return some m!"there is no `{L}`"
+  forallBoundedTelescope (← inferType (mkConst L)) (some 2) fun lead _ => do
+    let cls ← mkAppM ``Cleap.Bridge.V20Filter.IsFilterL
+      #[mkAppN (mkConst L) lead, mkAppN (mkConst G) lead]
+    V21Exact.exactly cls #[L, G]
+
+/-- **Nothing is lost** between the step and the data. `e` is the `cons` arm of the equation, `e'` the
+same with its supplies inlined, and `body` the data read from `e'`. -/
+def conserved (G : Name) (xs : Array Expr) (e e' : Expr) (body : Body) : MetaM Unit := do
   let calls := bodyCalls body
   let preds := bodyPreds body
   -- the level, the level below, the predicate, the supply: with the occurrences the data has
   for (y, n) in [(mkConst G, calls), (xs[2]!, calls), (xs[5]!, calls + preds),
       (xs[4]!, calls + preds)] do
-    -- in the step: each is read by a call the data has
-    unless countIn y e == n do
-      refuse G m!"its step mentions `{y}` {countIn y e} times, and the calls read from it {n} times"
-    -- in the match: each is in an arm (not in the scrutinee, say)
-    let inArms := arms.foldl (· + countIn y ·) n
-    unless countIn y r' == inArms do
-      refuse G m!"its body mentions `{y}` {countIn y r'} times, and its arms {inArms} times"
+    unless countIn y e' == n do
+      refuse G m!"its step mentions `{y}` {countIn y e'} times, and the calls read from it {n} times"
     -- inlining the supplies neither dropped nor copied a call
-    unless y == xs[4]! || countIn y r == countIn y r' do
+    unless y == xs[4]! || countIn y e == countIn y e' do
       refuse G m!"a bound supply mentions `{y}`"
 
 /-- **The occurrences of the `cons` step of a level of V20's class, before inlining.** -/
@@ -423,19 +429,17 @@ def readBody (G : Name) : MetaM Reading := withoutModifyingEnv do
     unless β.isAppOfArity ``_root_.List.L 1 && β.appArg! == xs[0]!
         && supTy.isConstOf ``KicsLean.Supply do
       refuse G m!"it isn't a level of V20's class (a supply, a predicate, a list)"
-    let r' := Cleap.Meta.PairGen.zetaSupplies r
-    withLocalDeclD `i (mkConst ``KicsLean.ID) fun i =>
-    withLocalDeclD `ars (mkApp (mkConst ``List [0]) (mkConst ``Nat)) fun ars => do
-    withLocalDeclD `alts (← mkArrow (mkConst ``Nat) β) fun alts =>
-    withLocalDeclD `c (mkConst ``KicsLean.Constraint) fun cn => withLocalDeclD `x β fun x => do
-    let arms ← checkArms G r' xs i ars alts cn x
+    checkArms G xs[0]! xs[1]!
     withLocalDeclD `h xs[0]! fun h => withLocalDeclD `t β fun t => do
       let cons := mkApp3 (mkConst ``_root_.List.L.cons) xs[0]! h t
-      let .reduced e ← reduceMatcher? (r'.replaceFVar xs[6]! cons) | refuse G m!"its body is not a match on the list"
+      let .reduced e₀ ← reduceMatcher? (r.replaceFVar xs[6]! cons) |
+        refuse G m!"its body is not a match on the list"
+      let e := Cleap.Meta.PairGen.zetaSupplies e₀
       let st : Step := ⟨G, xs[0]!, xs[1]!, xs[2]!, xs[3]!, xs[4]!, xs[5]!, h, t, β⟩
       let (body, out) ← ((readStep {} e depthLimit).run st).run {}
-      conserved G xs r r' arms e body
+      conserved G xs e₀ e body
       let some matcher := out.matcher | refuse G m!"its step applies no matcher"
+      checkMatcher G matcher xs[0]! xs[1]!
       let nil := mkApp (mkConst ``_root_.List.L.fail) xs[0]!
       let β1 ← mkArrow β β
       let β2 ← mkArrow β β1

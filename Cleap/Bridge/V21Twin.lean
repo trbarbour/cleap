@@ -268,6 +268,50 @@ def digitCall.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Su
   | .guard g c x => NonDet.guard g c (digitCall.G k lvl s p x)
   | .cut => NonDet.cut
 
+/-- `List.filter`'s matcher, but it runs its first continuation twice and discards one result. -/
+def runsTwice.G {γ : Type} [NonDet γ] (k : _root_.Bool.L → LL γ) (lvl : Nat) (c c₁ : Unit → LL γ) : _root_.Bool.L → LL γ
+  | .false => let _r := c (); c ()
+  | .true => c₁ ()
+  | .choice i ars alts => NonDet.choice i ars fun j => runsTwice.G k lvl c c₁ (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.Bool.L.narrow i k
+  | .guard g cn x => NonDet.guard g cn (runsTwice.G k lvl c c₁ x)
+  | .cut => NonDet.cut
+
+/-- Its fuel levels. -/
+def runsTwice.L {γ : Type} [NonDet γ] : Nat → (Unit → LL γ) → (Unit → LL γ) → _root_.Bool.L → LL γ
+  | 0 => fun c c₁ x => runsTwice.G (fun _ => NonDet.cut) 0 c c₁ x
+  | m + 1 => fun c c₁ x => runsTwice.G (fun x => runsTwice.L m c c₁ x) (m + 1) c c₁ x
+
+/-- `shared` on that matcher: one call written, two run. -/
+def matcherTwice.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
+    LL α → LL α
+  | .nil => .nil
+  | .cons h t =>
+    let d := p (Cleap.Supply.site 0 s) h
+    runsTwice.L lvl
+      (fun _ =>
+        let r := (matcherTwice.G k lvl (Cleap.Supply.site 1 s) p t)
+        glue r r)
+      (fun _ => .cons h (matcherTwice.G k lvl (Cleap.Supply.site 2 s) p t))
+      d
+  | .choice i ars alts => NonDet.choice i ars fun j => matcherTwice.G k lvl s p (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i (k s p)
+  | .guard g c x => NonDet.guard g c (matcherTwice.G k lvl s p x)
+  | .cut => NonDet.cut
+
+/-- A unit whose fuel level makes the level's call twice and discards one result. -/
+def fuelTwice.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) (x : LL α) :
+    LL α := shared.G k lvl s p x
+
+/-- Its fuel levels. -/
+def fuelTwice.L : Nat → Supply → Pred α → LL α → LL α
+  | 0 => fun s p x => fuelTwice.G (fun _ _ _ => NonDet.cut) 0 s p x
+  | m + 1 => fun s p x =>
+    let _r := fuelTwice.G (fun s p x => fuelTwice.L m s p x) (m + 1) s p x
+    fuelTwice.G (fun s p x => fuelTwice.L m s p x) (m + 1) s p x
+
 /-! ## H3: V20's invariant holds of both, the obligation of one -/
 
 theorem filterM_isL : IsCaseBoolL (List.filter.M1.L (α := α)) List.filter.M1.G :=
@@ -308,6 +352,18 @@ theorem guardClosure_class : IsFilterG (guardClosure.G (α := α)) List.filter.M
     (fun _ r => glue r r) _root_.List.L.cons :=
   ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl,
     fun _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+
+/-- The matcher that runs its continuation twice has a matcher's equations, -/
+theorem runsTwice_isL : IsCaseBoolL (runsTwice.L (γ := α)) runsTwice.G :=
+  ⟨fun _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+
+theorem runsTwice_isG : IsCaseBoolG (runsTwice.G (γ := α)) :=
+  ⟨fun _ _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl,
+    fun _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+
+/-- and the fuel level that makes its call twice has a fuel level's. -/
+theorem fuelTwice_isL : IsFilterL (fuelTwice.L (α := α)) fuelTwice.G :=
+  ⟨fun _ _ _ => rfl, fun _ _ _ _ => rfl⟩
 
 /-- The operations of both: `glue`, and `cons` of the element. -/
 def ops (h : α) : Ops (LL α) := .ofLists .fail [] [.cons h] [glue]
