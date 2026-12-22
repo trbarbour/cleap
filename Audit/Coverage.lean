@@ -37,6 +37,9 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
 6b. refuses **competing providers** of a derived lemma in the main environment (step E13.2,
    `Cleap.Meta.Provider.providerConflicts`): a provided name that another module also derived or
    registered fails, naming the modules, read from each module's own entries;
+6c. refuses **a name derived in two modules with no provider** (step E14.1), unless
+   `derivedTwiceExceptions` lists the name with exactly those modules; an entry that names a module
+   other than a test's, or that nothing matches any more, fails too;
 7. compares expected and checked **by pair**, both ways (`coverageDiff`): an expected pair no job
    checked fails, naming it and its module, even when the totals agree (C4, C5); so does a checked
    pair nothing expects. It prints, per kind, the three states (step E7.6): expected, examined and
@@ -326,6 +329,81 @@ def countsLine (expected : Array (AuditKind × Name × Name)) (checked : Array (
   "decl 1 expected / 1 examined / 1 met, proof 0 expected / 0 examined / 0 met, \
    gate 1 expected / 1 examined / 1 met (by the job's pinned output), type 0 expected / 0 examined / 0 met"
 
+/-! ## Names derived twice on purpose (step E14.1, doc/TASK-E14.md S1) -/
+
+/-- **An allowed repetition**: test modules that each derive the same names, because the test is that
+they do. Never a way for production modules to share a lemma: that takes one provider
+(`Cleap.Meta.Provider`). -/
+structure DerivedTwice where
+  /-- The deriving modules, all of them, sorted: at least two. -/
+  modules : List Name
+  /-- The names they derive. -/
+  names : List Name
+  /-- Why one provider would remove what the modules test. -/
+  reason : String
+
+/-- **The exceptions** (S1). Each names its modules and its names; nothing else is allowed. -/
+def derivedTwiceExceptions : List DerivedTwice := [
+  { modules := [`Cleap.Bridge.B7Names, `Cleap.Bridge.B7NamesOne]
+    names := [`Cleap.Bridge.B7Base.b7q.certified, `Cleap.Bridge.B7Base.b7q.sound,
+      `Cleap.Bridge.B7Base.b7q.natOnly,
+      `Cleap.Bridge.B7Base.b7q.covered_at.Cleap.Bridge.B7FastA.fast,
+      `Cleap.Bridge.B7Base.b7q.correct_at.Cleap.Bridge.B7FastA.fast]
+    reason := "step B7 (O1, O2): the claims get the same names whichever schedules are in scope; one imported proof would leave nothing to compare" },
+  { modules := [`Cleap.Bridge.E12NoProvA, `Cleap.Bridge.E12NoProvB]
+    names := [`Cleap.Bridge.E12NoProvBase.thr.toRef_rec]
+    reason := "step E12.1 (T1b): what happens to a derived lemma that no module provides" }]
+
+/-- The names recorded as generated (definitions and proofs) in more than one module, each with its
+modules, sorted. -/
+def derivedTwice (expected : Array (AuditKind × Name × Name)) : List (Name × List Name) := Id.run do
+  let mut homes : NameMap (List Name) := {}
+  for (k, n, m) in expected do
+    if k == .decl || k == .proof then
+      let ms := (homes.find? n).getD []
+      unless ms.contains m do homes := homes.insert n (m :: ms)
+  return homes.toList.filterMap fun (n, ms) =>
+    if ms.length > 1 then some (n, ms.mergeSort (fun a b => !b.lt a)) else none
+
+/-- What is wrong with the names `twice` derived in several modules, given the exceptions: a name no
+exception lists, a name whose modules aren't exactly the listed ones, an entry that names a module
+which isn't a test (`isTest`) or gives fewer than two modules or no reason, and, when the environment
+is the `whole` one, an entry nothing matches. -/
+def derivedTwiceErrors (exceptions : List DerivedTwice) (isTest : Name → Bool) (whole : Bool)
+    (twice : List (Name × List Name)) : List String :=
+  (exceptions.flatMap fun e =>
+    ((e.modules.filter (!isTest ·)).map fun m =>
+      s!"E14: the exception for {e.names} names `{m}`, which is not a test module; a production module imports the provider") ++
+    (if e.modules.length < 2 || e.reason.isEmpty then
+      [s!"E14: the exception for {e.names} needs two modules and a reason"] else []) ++
+    (if whole then (e.names.filter fun n => !twice.any (·.1 == n)).map fun n =>
+      s!"E14: stale exception: `{n}` is no longer derived in two modules" else [])) ++
+  (twice.flatMap fun (n, ms) =>
+    match exceptions.find? (·.names.contains n) with
+    | none => [s!"E14: `{n}` is derived in {ms}; a derived name has one provider, which the others import"]
+    | some e => if e.modules == ms then [] else
+        [s!"E14: `{n}` is derived in {ms}, but the exception lists {e.modules} only; a module that needs it imports one provider"])
+
+-- T1 of doc/TASK-E14.md, on a small list: accepted; a third module; a production module; no
+-- exception; a stale entry, reported on the whole environment only.
+#guard
+  let e : DerivedTwice := { modules := [`A, `B], names := [`n], reason := "r" }
+  let test (m : Name) : Bool := m != `P
+  let run (es : List DerivedTwice) (whole : Bool) (t : List (Name × List Name)) :=
+    (derivedTwiceErrors es test whole t).length
+  run [e] true [(`n, [`A, `B])] == 0 && run [e] true [(`n, [`A, `B, `C])] == 1 &&
+    run [{ e with modules := [`A, `P] }] true [(`n, [`A, `P])] == 1 &&
+    run [] true [(`n, [`A, `B])] == 1 && run [e] true [] == 1 && run [e] false [] == 0
+#guard derivedTwice #[(.decl, `n, `B), (.proof, `n, `A), (.proof, `k, `A), (.proof, `k, `A)] ==
+  [(`n, [`A, `B])]
+-- The real list: a library module put on it is refused.
+#guard
+  let withLibrary := derivedTwiceExceptions.map fun e =>
+    { e with modules := `Cleap.Bridge.AddRefRec :: e.modules }
+  (derivedTwiceErrors withLibrary (exampleModules.map (·.1)).contains false []).length ==
+    derivedTwiceExceptions.length
+#guard derivedTwiceErrors derivedTwiceExceptions (exampleModules.map (·.1)).contains false [] == []
+
 /-- The key proofs per form that succeeded (steps P17.1, P18.3), with how many used a frame
 extension: printed, never pinned. -/
 def keysFormLine (forms : Array (Name × Name × KeysRecord)) : String :=
@@ -561,6 +639,10 @@ def main (args : List String) : IO UInt32 := do
   -- E13.2: a derived lemma has one provider, in the main environment (fixtures are kept out of it).
   for (n, ps, ds) in l.providers do
     errs := errs.push s!"E13: `{n}` has more than one provider: registered in {ps.toList}, derived in {ds.toList}; a module that needs it imports the provider"
+  -- E14.1: a name derived in several modules with no provider needs a listed exception.
+  let twice := (derivedTwice expected).filter fun (n, _) => !l.providers.any (·.1 == n)
+  errs := errs ++ (derivedTwiceErrors derivedTwiceExceptions (exampleModules.map (·.1)).contains
+    (whole := !testConfig) twice).toArray
   -- 7. Expected against checked, by pair, both ways (Q1).
   let gaps := coverageDiff (expected.toList.map fun (k, n, m) => (k.name, n, m))
     (checked.toList.map fun (k, n) => (k.name, n))
