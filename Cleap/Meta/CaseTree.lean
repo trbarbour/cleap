@@ -486,6 +486,9 @@ structure LiftState where
   ownTypeParams : NameMap (Array Expr) := {}
   /-- The binders of the lifted lambdas, by the unit whose body holds them (step P20.3). -/
   lamLocals : Array (Name × FVarId) := #[]
+  /-- What to say in place of Lean's message, if Lean finds that the generated recursion doesn't end
+  (step A10.2). -/
+  recursionNote? : Option MessageData := none
 
 abbrev LiftM := StateRefT LiftState TermElabM
 
@@ -918,14 +921,21 @@ def freeLocals (t : CaseTree) : LiftM (Array Expr) :=
 def freeSuspensions (t : CaseTree) : LiftM (Array Expr) :=
   localsOf t fun st fid => st.suspVars.contains fid
 
-/-! ## A recursive call that takes off fewer successors than its pattern (step A9.1)
+/-! ## A recursive call that takes off fewer constructors than its pattern (steps A9.1, A10.1)
 
 A recursion on `succ (succ n)` that calls itself at `succ n`, as Fibonacci does, is structural in the
-source. Its lift isn't: each level of the generated function takes one constructor off, and the inner
-level has `n` alone as a subterm. The call is found in the case tree, before anything is declared, and
-refused by name (doc/TASK-A9.md F1 to F4). -/
+source, and so is one on `x :: y :: r` that calls itself at `y :: r`. Its lift isn't: each level of the
+generated function takes one constructor off, and the inner level has the innermost part alone as a
+subterm. The call is found in the case tree, before anything is declared, and refused by name
+(doc/TASK-A9.md F1 to F4, doc/TASK-A10.md Z1, Z2).
 
-/-- **A binder of the source, with a number of successors on it**: one way in which the argument of a
+The same walk notes the recursive calls that the generated level can't justify for another reason: at a
+part that a match inside a branch takes off, or at a supported part under another name (step A10.2). Whether
+such a call fails depends on how Lean sees the generated declaration, so a note is only used where Lean has
+refused it: it takes the place of Lean's message about termination, and refuses nothing by itself
+(doc/TASK-A10.md Z6). -/
+
+/-- **A binder of the source, with a number of constructors on it**: one way in which the argument of a
 call can have been written. -/
 structure WrittenArg where
   binder : SourceBinder
@@ -940,104 +950,405 @@ structure ShortCall where
   supported : Array SourceBinder
   /-- The ways to write the argument, the nearest to its value first. -/
   written : Array WrittenArg
-  /-- How many successors the call puts back. -/
+  /-- How many constructors the call puts back. -/
   succs : Nat
+  /-- Whether they are all successors: constructors with no other field. -/
+  successors : Bool
   deriving Inhabited
 
-/-- Whether `c` is a successor: a constructor whose one field has the constructor's own type. -/
-def isSuccessor (env : Environment) (c : Name) : Bool :=
-  match env.find? c with
-  | some (.ctorInfo cv) => cv.numParams == 0 && cv.numFields == 1 && match cv.type with
-    | .forallE _ d _ _ => d.consumeMData.isConstOf cv.induct
-    | _ => false
-  | _ => false
+/-- **A match inside a branch that takes a part off** (step A10.2): it isn't part of the case tree, so
+the generated level doesn't have the part. -/
+structure InnerMatch where
+  /-- The binders of the source that name what is matched. -/
+  on : Array SourceBinder
+  /-- Why writing its pattern in the definition's own could ask for more than the program does; `none` if
+  what is matched is read whenever the branch is, by this match (doc/TASK-A10.md Z4). -/
+  delayed? : Option String
+  /-- Whether each pattern of the match takes off at most what this alternative does, so that the part is
+  the innermost one of the pattern written in one. -/
+  deepest : Bool
+  deriving Inhabited
 
-/-- A value known to be `succs` successors on the local `base`, with the ways it was named on the way. -/
+/-- **A recursive call that the generated level can't justify** (step A10.2), beside the short ones. -/
+inductive CallNote where
+  /-- At a part that a match inside the branch takes off, with `succs` constructors put back. -/
+  | missing (callee : Name) (part : SourceBinder) (succs : Nat) (written : Array WrittenArg) (inner : InnerMatch)
+  /-- At what a match around the call has taken apart: there the generated code has it as a constructor on a
+  part that the level doesn't have, named `part?` in the alternative. -/
+  | refined (callee : Name) (written : Array WrittenArg) (part? : Option SourceBinder)
+  /-- At the supported part under another name, given by `let`. -/
+  | alias (callee : Name) (written : Array WrittenArg) (supported : Array SourceBinder)
+  deriving Inhabited
+
+/-- What the walk finds. -/
+structure CallFindings where
+  short : Array ShortCall := #[]
+  notes : Array CallNote := #[]
+  /-- The calls at the innermost part of a pattern, by the part's binders: they become short when a match
+  on the part is written in the pattern. -/
+  atPart : Array (Name × Array WrittenArg) := #[]
+  /-- The number of parts met in matches inside a branch: each has a name of its own in the walk. -/
+  parts : Nat := 0
+  deriving Inhabited
+
+/-- **The recursive field of a constructor** (step A10.1, Z1), by its place among the fields: the only one
+whose type mentions the type itself, and that type exactly. `none` with several, as in a tree. -/
+def recursiveField? (env : Environment) (c : Name) : Option Nat := do
+  let .ctorInfo cv ← env.find? c | none
+  let .inductInfo iv ← env.find? cv.induct | none
+  let mentions := fun (d : Expr) => (d.find? fun | .const n _ => iv.all.contains n | _ => false).isSome
+  let rec go (skip i : Nat) (found? : Option (Nat × Bool)) : Expr → Option Nat
+    | .forallE _ d b _ =>
+      if skip > 0 then go (skip - 1) i found? b
+      else if mentions d then
+        if found?.isSome then none
+        else go 0 (i + 1) (some (i, d.consumeMData.getAppFn.isConstOf cv.induct)) b
+      else go 0 (i + 1) found? b
+    | _ => match found? with
+      | some (i, true) => some i
+      | _ => none
+  go cv.numParams 0 none cv.type
+
+/-- **A constructor taken off or put back** around its recursive field, with what stands in its other
+fields: locals and constructors on them, without type arguments; `none` for anything else. -/
+structure Layer where
+  ctor : Name
+  others : Array (Option Expr)
+  deriving Inhabited, BEq
+
+/-- Whether two layers are known to be the same constructor on the same other fields (Z2). -/
+def Layer.same (a b : Layer) : Bool := a == b && !a.others.contains none
+
+/-- A value known to be constructors on the local `base`, outermost first, with the ways it was named on
+the way. -/
 structure Peeled where
   base : FVarId
-  succs : Nat
+  layers : Array Layer
   names : Array WrittenArg := #[]
+  /-- Whether the name written is given by a `let` or a pattern to a value that has another. -/
+  renamed : Bool := false
   deriving Inhabited
+
+/-- The variable under the constructors of a pattern, through their recursive fields: its index and the
+number of constructors. -/
+partial def patternPart (env : Environment) : Expr → Option (Nat × Nat)
+  | .mdata _ b => patternPart env b
+  | .bvar i => some (i, 0)
+  | e@(.app ..) => do
+    let .const c _ := e.getAppFn | none
+    let k ← recursiveField? env c
+    let .ctorInfo cv ← env.find? c | none
+    let a ← e.getAppArgs[cv.numParams + k]?
+    let (i, n) ← patternPart env a
+    return (i, n + 1)
+  | _ => none
+
+/-- How many constructors a pattern takes off, through their recursive fields. -/
+partial def patternDepth (env : Environment) : Expr → Nat
+  | .mdata _ b => patternDepth env b
+  | .const .. => 1
+  | e@(.app ..) => Id.run do
+    let .const c _ := e.getAppFn | return 0
+    let some k := recursiveField? env c | return 1
+    let some (.ctorInfo cv) := env.find? c | return 1
+    let some a := e.getAppArgs[cv.numParams + k]? | return 1
+    return patternDepth env a + 1
+  | _ => 0
+
+/-- The patterns of each alternative of a matcher, by its type: the number of binders of the alternative,
+and the patterns over them. -/
+def matcherPatterns (info : Meta.MatcherInfo) (type : Expr) : Array (Nat × Array Expr) :=
+  let rec alts (skip : Nat) (acc : Array (Nat × Array Expr)) : Expr → Array (Nat × Array Expr)
+    | .forallE _ d b _ => if skip > 0 then alts (skip - 1) acc b else alts 0 (acc.push (alt 0 d)) b
+    | _ => acc
+  alts (info.numParams + 1 + info.numDiscrs) #[] type
+where
+  alt (n : Nat) : Expr → Nat × Array Expr
+    | .forallE _ _ b _ => alt (n + 1) b
+    | .mdata _ b => alt n b
+    | e => (n, e.getAppArgs)
 
 /-- The source binders that a local stands for (step P20.1): its own, and those merged into it. -/
 def LiftState.bindersOf (st : LiftState) (x : FVarId) : Array SourceBinder :=
   (match st.origins[x]? with | some (.source b) => #[b] | _ => #[]) ++ st.merged.getD x #[]
 
-/-- The short calls of a unit's case tree. `above`: the chain of variables from the structural argument
-down to each variable a successor's field, the outermost first. The matches that aren't part of the tree
-are not looked into for variables: there the lifter has no level for the inner variable either, so
-a call is not short of one. -/
-partial def shortCalls (members : Array Member) (struct : Expr) (t : CaseTree) : LiftM (Array ShortCall) := do
+/-- The source binder that a tagged name says. -/
+def LiftState.taggedBinder? (st : LiftState) (n : Name) : Option SourceBinder := do
+  let (_, some (m, pos)) := readTag n | none
+  let (decl, _) ← st.members[m]?
+  return { decl, pos, spelling := none, param? := none }
+
+/-- A part that a match inside a branch takes off. -/
+structure InnerPart where
+  binder? : Option SourceBinder
+  inner : InnerMatch
+  /-- How many matches inside the branch are around it. -/
+  nesting : Nat
+  deriving Inhabited
+
+/-- What the walk knows at a term. -/
+structure CallScope where
+  /-- The chain of a variable: the variables from the structural argument down to it, outermost first,
+  each with the constructor that was taken off it. -/
+  above : Std.HashMap FVarId (Array (FVarId × Layer))
+  /-- The values of the bound variables. -/
+  vals : List (Option Peeled) := []
+  /-- The parts taken off by the matches inside the branch that are around the term. -/
+  inner : Std.HashMap FVarId InnerPart := {}
+  /-- What those matches have taken apart, with the name of the part in the alternative. -/
+  opened : List (FVarId × Option SourceBinder) := []
+  /-- How many they are. -/
+  nesting : Nat := 0
+  /-- Why the term may not be read when the branch is; `none` if it is. -/
+  delayed? : Option String := none
+  deriving Inhabited
+
+/-- The recursive calls of a unit's case tree that the generated level can't justify: the short ones, and
+the notes for the others. -/
+partial def callFindings (members : Array Member) (struct : Expr) (t : CaseTree) : LiftM CallFindings := do
   let env ← getEnv
   let st ← get
-  let tree := go env st (({} : Std.HashMap FVarId (Array FVarId)).insert struct.fvarId! #[]) t
-  return (tree.run #[]).2
+  let above : Std.HashMap FVarId (Array (FVarId × Layer)) := {}
+  return ((go env st { above := above.insert struct.fvarId! #[] } t).run {}).2
 where
-  go (env : Environment) (st : LiftState) (above : Std.HashMap FVarId (Array FVarId)) :
-      CaseTree → StateM (Array ShortCall) Unit
-    | .leaf e => visit env st above [] e
+  go (env : Environment) (st : LiftState) (sc : CallScope) : CaseTree → StateM CallFindings Unit
+    | .leaf e => visit env st sc e
     | .bindDiscr x t => do
-      if let some d := st.exprDiscrs[x.fvarId!]? then visit env st above [] d
-      go env st above t
+      if let some d := st.exprDiscrs[x.fvarId!]? then
+        -- What is matched first is read whenever the match is.
+        let delayed? := if firstRead t == some x.fvarId! then none
+          else some "stands among the values of another match"
+        visit env st { sc with delayed? } d
+      go env st sc t
     | .node _ x _ bs => do
       for (c, fs, sub) in bs do
-        let above := match above[x.fvarId!]?, fs with
-          | some up, #[f] => if isSuccessor env c then above.insert f.fvarId! (up.push x.fvarId!) else above
-          | _, _ => above
-        go env st above sub
-  /-- The value of an argument, as successors on a local. `vals`: the values of the bound variables. -/
+        -- In this branch `x` is `c` on its fields, also where it stands beside a recursive field.
+        let known := sc.above.map fun _ up => up.map fun (y, l) =>
+          (y, { l with others := l.others.map (·.map (·.replaceFVar x (mkAppN (.const c []) fs))) })
+        let above := Id.run do
+          let some up := known[x.fvarId!]? | return known
+          let some k := recursiveField? env c | return known
+          let some f := fs[k]? | return known
+          let others := (fs.toList.eraseIdx k).toArray.map some
+          return known.insert f.fvarId! (up.push (x.fvarId!, { ctor := c, others }))
+        go env st { sc with above } sub
+  /-- The first variable that a tree matches. -/
+  firstRead : CaseTree → Option FVarId
+    | .leaf _ => none
+    | .bindDiscr _ t => firstRead t
+    | .node _ x _ _ => x.fvarId?
+  /-- The value of an argument, as constructors on a local. -/
   peel (env : Environment) (vals : List (Option Peeled)) (e : Expr) : Option Peeled :=
     match e with
     | .mdata _ b => peel env vals b
-    | .fvar x => some { base := x, succs := 0 }
+    | .fvar x => some { base := x, layers := #[] }
     | .bvar i => vals[i]?.join
-    | .app (.const c _) a => do
-      guard (isSuccessor env c)
-      let p ← peel env vals a
-      return { p with succs := p.succs + 1
+    | .app .. => do
+      let .const c _ := e.getAppFn | none
+      let k ← recursiveField? env c
+      let .ctorInfo cv ← env.find? c | none
+      let fields := e.getAppArgs.toList.drop cv.numParams
+      let p ← peel env vals (← fields[k]?)
+      let others := (fields.eraseIdx k).toArray.map (built env vals)
+      return { p with layers := #[{ ctor := c, others }] ++ p.layers
                       names := p.names.map fun w => { w with succs := w.succs + 1 } }
+    | _ => none
+  /-- A field's value, if it is locals and constructors on them. -/
+  built (env : Environment) (vals : List (Option Peeled)) (e : Expr) : Option Expr :=
+    match e with
+    | .mdata _ b => built env vals b
+    | .fvar _ => some e
+    | .bvar i => do
+      let p ← vals[i]?.join
+      guard p.layers.isEmpty
+      return .fvar p.base
+    | .const .. | .app .. => do
+      let .const c _ := e.getAppFn | none
+      let .ctorInfo cv ← env.find? c | none
+      let fields ← (e.getAppArgs.toList.drop cv.numParams).mapM (built env vals)
+      return mkAppN (.const c []) fields.toArray
     | _ => none
   /-- The value of a binder named `n` that is bound to `v`. -/
   bindValue (env : Environment) (st : LiftState) (vals : List (Option Peeled)) (n : Name) (v : Expr) :
       Option Peeled := do
     let p ← peel env vals v
-    let (_, some (m, pos)) := readTag n | return p
-    let (decl, _) ← st.members[m]?
-    return { p with names := #[{ binder := { decl, pos, spelling := none, param? := none }, succs := 0 }]
-                      ++ p.names }
-  visit (env : Environment) (st : LiftState) (above : Std.HashMap FVarId (Array FVarId))
-      (vals : List (Option Peeled)) (e : Expr) : StateM (Array ShortCall) Unit := do
+    let p := { p with renamed := true }
+    let some binder := st.taggedBinder? n | return p
+    return { p with names := #[{ binder, succs := 0 }] ++ p.names }
+  /-- The ways to write a peeled value: the names on the way, then those of the locals. -/
+  written (st : LiftState) (up : Array (FVarId × Layer)) (p : Peeled) : Array WrittenArg := Id.run do
+    let chain := up.map (·.1) |>.push p.base
+    let mut out := p.names
+    for i in [0:p.layers.size + 1] do
+      let k := p.layers.size - i
+      if let some x := chain[up.size - k]? then
+        out := out ++ (st.bindersOf x).map fun binder => { binder, succs := p.layers.size - k }
+    return out
+  /-- A recursive call at the argument `a`. -/
+  call (env : Environment) (st : LiftState) (sc : CallScope) (c : Name) (a : Expr) :
+      StateM CallFindings Unit := do
+    let some p := peel env sc.vals a | return
+    if let some part := sc.inner[p.base]? then
+      if let some binder := part.binder? then
+        modify fun s => { s with notes := s.notes.push (.missing c binder p.layers.size p.names part.inner) }
+      return
+    let some up := sc.above[p.base]? | return
+    -- `p.base` is `up.size` constructors below the structural argument.
+    if up.isEmpty then return
+    let k := p.layers.size
+    if k > 0 then
+      unless k < up.size do return
+      -- The constructors put back are the ones taken off, on the same other fields (Z2).
+      unless (p.layers.zip ((up.extract (up.size - k) up.size).map (·.2))).all fun (a, b) => a.same b do return
+      let found : ShortCall := {
+        callee := c, supported := st.bindersOf p.base, written := written st up p, succs := k
+        successors := p.layers.all (·.others.isEmpty) }
+      modify fun s => { s with short := s.short.push found }
+    else
+      let w := written st up p
+      if let some (_, part?) := sc.opened.find? (·.1 == p.base) then
+        modify fun s => { s with notes := s.notes.push (.refined c w part?) }
+      else
+        modify fun s => { s with atPart := s.atPart.push (c, w) }
+        -- At the first level Lean sees through the `let`.
+        if p.renamed && up.size > 1 then
+          modify fun s => { s with notes := s.notes.push (.alias c p.names (st.bindersOf p.base)) }
+  visit (env : Environment) (st : LiftState) (sc : CallScope) (e : Expr) : StateM CallFindings Unit := do
     match e with
     | .app .. =>
       let fn := e.getAppFn
       let args := e.getAppArgs
-      for a in args do visit env st above vals a
+      let under (why : String) : CallScope := { sc with delayed? := sc.delayed? <|> some why }
       match fn.consumeMData with
       | .const c _ =>
-        let some m := members.find? (·.source == c) | return
-        unless args.size ≥ m.numTypeParams + m.arity do return
-        let some p := args[m.numTypeParams + m.structPos]? |>.bind (peel env vals) | return
-        let some up := above[p.base]? | return
-        -- `p.base` is `up.size` successors below the structural argument.
-        unless 0 < p.succs && p.succs < up.size do return
-        let chain := up.push p.base
-        let mut written := p.names
-        for i in [0:p.succs + 1] do
-          let k := p.succs - i
-          if let some x := chain[up.size - k]? then
-            written := written ++ (st.bindersOf x).map fun binder => { binder, succs := p.succs - k }
-        modify (·.push { callee := c, supported := st.bindersOf p.base, written, succs := p.succs })
+        if let some info := Match.Extension.getMatcherInfo? env c then
+          innerMatch env st sc info c args
+        else
+          let shown := (publicName env c).componentsRev.headD c
+          let sc' := if c == ``Logic.choice then under "stands in an alternative of a choice"
+            else if env.isConstructor c then under s!"stands under the constructor `{shown}`"
+            else under s!"stands in an argument of `{shown}`"
+          for a in args do visit env st sc' a
+          let some m := members.find? (·.source == c) | return
+          unless args.size ≥ m.numTypeParams + m.arity do return
+          let some a := args[m.numTypeParams + m.structPos]? | return
+          call env st sc c a
       | .lam n _ b _ =>
+        for a in args do visit env st (under "stands in a value that is bound") a
         -- A redex: its first argument is the value of its binder.
-        visit env st above (args[0]?.bind (bindValue env st vals n) :: vals) b
-      | f => visit env st above vals f
-    | .lam _ t b _ => visit env st above vals t; visit env st above (none :: vals) b
+        visit env st { sc with vals := args[0]?.bind (bindValue env st sc.vals n) :: sc.vals } b
+      | f =>
+        for a in args do visit env st (under "stands in an argument of a function value") a
+        visit env st (under "stands in a function value") f
+    | .lam _ t b _ =>
+      visit env st sc t
+      visit env st { sc with vals := none :: sc.vals, delayed? := sc.delayed? <|> some "stands in a function value" } b
     | .letE n t v b _ =>
-      visit env st above vals t
-      visit env st above vals v
-      visit env st above (bindValue env st vals n v :: vals) b
-    | .mdata _ b | .proj _ _ b => visit env st above vals b
+      visit env st sc t
+      visit env st { sc with delayed? := sc.delayed? <|> some "stands in a value that is bound" } v
+      visit env st { sc with vals := bindValue env st sc.vals n v :: sc.vals } b
+    | .mdata _ b | .proj _ _ b => visit env st sc b
     | _ => return
+  /-- A match that isn't part of the tree. -/
+  innerMatch (env : Environment) (st : LiftState) (sc : CallScope) (info : Meta.MatcherInfo) (c : Name)
+      (args : Array Expr) : StateM CallFindings Unit := do
+    let discrs := args.extract (info.numParams + 1) (info.numParams + 1 + info.numDiscrs)
+    let alts := args.extract (info.numParams + 1 + info.numDiscrs) (info.numParams + 1 + info.numDiscrs + info.numAlts)
+    let several? := if discrs.size > 1 then some "is on several values" else none
+    let among? := several?.map fun _ => "stands among the values of another match"
+    for d in discrs do visit env st { sc with delayed? := sc.delayed? <|> among? } d
+    let patterns := match env.find? c with
+      | some ci => matcherPatterns info ci.type
+      | none => #[]
+    -- What is matched: a part of the structural argument, by itself.
+    let on := discrs.map fun d => (peel env sc.vals d).filter fun p =>
+      p.layers.isEmpty && (sc.inner.contains p.base || (sc.above[p.base]?).any (!·.isEmpty))
+    for alt in alts, (n, ps) in patterns do
+      let mut vals : Array (Option Peeled) := Array.replicate n none
+      let mut inner := sc.inner
+      let mut opened := sc.opened
+      let names := binderNames n alt
+      for p? in on, pat in ps, j in [0:on.size] do
+        let some p := p? | continue
+        let some (i, depth) := patternPart env pat
+          | opened := (p.base, none) :: opened; continue
+        let depths := patterns.map fun (_, qs) => (qs[j]?.map (patternDepth env)).getD 0
+        let at_ := sc.inner[p.base]?
+        let here? := several? <|> sc.delayed? <|>
+          if sc.nesting == (at_.map (·.nesting)).getD 0 then none else some "stands in one alternative of another match"
+        let before? := at_.bind (·.inner.delayed?)
+        let match_ : InnerMatch := {
+          on := match at_ with
+            | some a => a.binder?.toArray
+            | none => st.bindersOf p.base
+          delayed? := before? <|> here?
+          deepest := depth > 0 && depths.all (· ≤ depth) && (at_.map (·.inner.deepest)).getD true }
+        let k := (← get).parts
+        modify fun s => { s with parts := k + 1 }
+        let x : FVarId := ⟨.num `cleap.part k⟩
+        let binder? := (names[n - 1 - i]?).bind st.taggedBinder?
+        opened := (p.base, binder?) :: opened
+        inner := inner.insert x { binder?, inner := match_, nesting := sc.nesting + 1 }
+        vals := vals.set! i (some { base := x, layers := #[]
+                                    names := binder?.toArray.map ({ binder := ·, succs := 0 }) })
+      visit env st { sc with vals := vals.toList ++ sc.vals, inner, opened, nesting := sc.nesting + 1 }
+        (alternativeBody n alt)
+    for a in args.extract (info.numParams + 1 + info.numDiscrs + info.numAlts) args.size do
+      visit env st { sc with delayed? := sc.delayed? <|> some "stands in an argument of a function value" } a
+  /-- The names of the first `n` binders of an alternative. -/
+  binderNames : Nat → Expr → Array Name
+    | n + 1, .lam x _ b _ => #[x] ++ binderNames n b
+    | n, .mdata _ b => binderNames n b
+    | _, _ => #[]
+  /-- An alternative under its `n` binders: one that isn't written with them is applied to them. -/
+  alternativeBody : Nat → Expr → Expr
+    | 0, e => e
+    | n + 1, .lam _ _ b _ => alternativeBody n b
+    | n, .mdata _ b => alternativeBody n b
+    | n + 1, e => alternativeBody n (.app (e.liftLooseBVars 0 1) (.bvar 0))
+
+/-- A pattern as the source writes it, with lists as `[]` and `x :: r` (step A10.1). Read as
+`Pattern.render` reads it; a part comes with how tightly it holds together: 0 for a name, 1 for an
+application, 2 for a list. -/
+def patternText (p : Pattern) : String :=
+  let paren := fun (s : String) (yes : Bool) => if yes then s!"({s})" else s
+  let stack := p.foldr (init := ([] : List (String × Nat))) fun part stack =>
+    match part with
+    | .ctor ``List.nil _ => ("[]", 0) :: stack
+    | .ctor n arity =>
+      match n, stack.take arity with
+      | ``List.cons, [(x, i), (r, _)] => (s!"{paren x (i == 2)} :: {r}", 2) :: stack.drop arity
+      | _, args =>
+        (" ".intercalate (n.getString! :: args.map fun (s, i) => paren s (i != 0)), if arity == 0 then 0 else 1)
+          :: stack.drop arity
+    | .lit n => (toString n, 0) :: stack
+    | .var s => (s.getD "_", 0) :: stack
+    | .other => ("_", 0) :: stack
+  " ".intercalate (stack.map (·.1))
+
+#guard patternText #[.ctor `N.succ 1, .ctor `N.succ 1, .var (some "w")] == "succ (succ w)"
+#guard patternText #[.ctor ``List.cons 2, .ctor `N.succ 1, .var (some "x"), .ctor ``List.cons 2, .var none,
+  .ctor ``List.nil 0] == "succ x :: _ :: []"
+#guard patternText #[.ctor `P.mk 1, .ctor ``List.cons 2, .ctor ``List.nil 0, .var (some "r")] == "mk ([] :: r)"
+
+/-- An alternative's patterns, as `patternText` shows them. -/
+def alternativeText (a : Alternative) : String :=
+  ", ".intercalate (a.patterns.toList.map patternText)
+
+/-- Shows a term that calls the functions `fs`, each by the last part of its public name, as a variable:
+while a group is lifted its functions have internal names. -/
+def ppCalls (fs : Array Name) (e : Expr) : MetaM String := do
+  let env ← getEnv
+  let decls : Array (Name × FVarId × Name) ← fs.mapM fun f => do
+    return ((publicName env f).componentsRev.headD f, ← mkFreshFVarId, f)
+  let mut lctx ← getLCtx
+  for (shown, x, source) in decls do
+    lctx := lctx.mkLocalDecl x shown (← getConstInfo source).type
+  let e := e.replace fun
+    | .const c _ => (decls.find? (·.2.2 == c)).map (.fvar ·.2.1)
+    | _ => none
+  let shown ← withLCtx lctx (← getLocalInstances) <| withOptions (pp.fieldNotation.set · false) (ppExpr e)
+  return shown.pretty (width := 1000000)
 
 /-- What the walk of a source definition knows at a term (step A9.1). -/
 structure WrittenScope where
@@ -1085,11 +1396,11 @@ partial def writtenCalls (members : Array Member) (e : Expr) (pos : SubExpr.Pos)
           if let some (x, k) := (args[m.numTypeParams + m.structPos]?).bind (peeled env) then
             if let some (_, at_, _) := sc.binders.find? (·.1 == x) then
               let shown := mkAppN e.getAppFn args[:m.numTypeParams + m.arity]
-              let call ← withOptions (pp.fieldNotation.set · false) (ppCall env shown)
+              let call ← ppCalls (members.map (·.source)) shown
               let scope ← sc.binders.filterMapM fun (y, p, alt?) => do
                 let n ← y.getUserName
                 return if n.hasMacroScopes || n.isAnonymous then none else some (p, n.toString, alt?)
-              out := out.push { callee := c, arg := (at_, k), call := call.pretty (width := 1000000), scope }
+              out := out.push { callee := c, arg := (at_, k), call, scope }
     -- The argument position of the first alternative, and the alternatives, if this is a match.
     let mut first := 0
     let mut alts : Array Alternative := #[]
@@ -1099,67 +1410,211 @@ partial def writtenCalls (members : Array Member) (e : Expr) (pos : SubExpr.Pos)
     out := out ++ (← writtenCalls members e.getAppFn (up args.size) sc)
     for h : i in [:args.size] do
       let sc := match (if i < first then none else alts[i - first]?) with
-        | some a => { sc with alt? := some a.render }
+        | some a => { sc with alt? := some (alternativeText a) }
         | none => sc
       out := out ++ (← writtenCalls members args[i] (up (args.size - 1 - i)).pushAppArg sc)
     return out
   | _ => return #[]
 where
-  /-- Shows a call. The functions of the group have internal names while the group is lifted: each is
-  shown by the last part of its public name, as a variable. -/
-  ppCall (env : Environment) (e : Expr) : MetaM Format := do
-    let decls : Array (Name × FVarId × Name) ← members.mapM fun m => do
-      return ((publicName env m.source).componentsRev.headD m.source, ← mkFreshFVarId, m.source)
-    let mut lctx ← getLCtx
-    for (shown, x, source) in decls do
-      lctx := lctx.mkLocalDecl x shown (← getConstInfo source).type
-    let e := e.replace fun
-      | .const c _ => (decls.find? (·.2.2 == c)).map (.fvar ·.2.1)
-      | _ => none
-    withLCtx lctx (← getLocalInstances) (ppExpr e)
   peeled (env : Environment) : Expr → Option (FVarId × Nat)
     | .mdata _ b => peeled env b
     | .fvar x => some (x, 0)
-    | .app (.const c _) a => do
-      guard (isSuccessor env c)
-      let (x, k) ← peeled env a
-      return (x, k + 1)
+    | e@(.app ..) => do
+      let .const c _ := e.getAppFn | none
+      let k ← recursiveField? env c
+      let .ctorInfo cv ← env.find? c | none
+      let (x, n) ← peeled env (← e.getAppArgs[cv.numParams + k]?)
+      return (x, n + 1)
     | _ => none
 
 /-- The tag of a refusal that says itself what it refuses in the user's names (step A9.1): `liftGroup`
 doesn't ask the run without tags for its message. -/
 def namedRefusal : Name := `cleap.namedRefusal
 
+/-- The source's call at one of the arguments `written`, in the definition `f`. -/
+def findWritten (f callee : Name) (written : Array WrittenArg) (calls : Array WrittenCall) :
+    Option WrittenCall :=
+  written.findSome? fun w =>
+    if w.binder.decl != f then none
+    else calls.find? fun c => c.callee == callee && c.arg == (w.binder.pos, w.succs)
+
+/-- The first of the binders that is in scope at the call: its name, and the alternative it is bound in. -/
+def WrittenCall.nameOf? (c : WrittenCall) (f : Name) (bs : Array SourceBinder) :
+    Option (String × Option String) :=
+  bs.findSome? fun b => if b.decl == f then (c.scope.find? (·.1 == b.pos)).map (·.2) else none
+
+/-- What a refusal of a call that Lean accepts ends with. -/
+def noJustification (f : Name) : MessageData :=
+  m!"Lean accepts the recursion of `{f}`; the present translation has no justification for a call of \
+    this shape."
+
+/-- The recursive calls in the source of a member. `values`: the source values of the group. -/
+def callsOf (members : Array Member) (values : Array (Name × Expr)) (caller : Name) :
+    MetaM (Array WrittenCall) :=
+  match values.find? (·.1 == caller) with
+  | some (_, v) => writtenCalls members v .root {}
+  | none => return #[]
+
 /-- **The refusal of a short call** (step A9.1, F3): the function, the call as written, the alternative,
-the argument that is supported there, and what is missing. `values`: the source values of the group. -/
+the argument that is supported there, and what is missing. -/
 def shortCallMessage (caller : Name) (members : Array Member) (values : Array (Name × Expr))
     (s : ShortCall) : MetaM MessageData := do
   let env ← getEnv
   let f := publicName env caller
-  let last := m!"Lean accepts the recursion of `{f}`; the present translation has no justification for \
-    a call of this shape."
-  let of? := values.find? (·.1 == caller)
-  let calls ← match of? with
-    | some (_, v) => writtenCalls members v .root {}
-    | none => pure #[]
-  let found? := s.written.findSome? fun w =>
-    if w.binder.decl != f then none
-    else calls.find? fun c => c.callee == s.callee && c.arg == (w.binder.pos, w.succs)
-  let some c := found? | return m!"logic: `{f}` calls `{publicName env s.callee}` on an argument with \
-    fewer successors taken off than its pattern takes off, and only the innermost variable of the \
-    pattern is supported there. {last}"
-  let inScope (p : SubExpr.Pos) := c.scope.find? (·.1 == p)
-  let supported? := s.supported.findSome? fun b => if b.decl == f then inScope b.pos else none
+  let last := noJustification f
+  let kind := if s.successors then "successors" else "constructors"
+  let some c := findWritten f s.callee s.written (← callsOf members values caller)
+    | return m!"logic: `{f}` calls `{publicName env s.callee}` on an argument with fewer {kind} taken \
+        off than its pattern takes off, and only the innermost variable of the pattern is supported \
+        there. {last}"
+  let supported? := c.nameOf? f s.supported
+  let own? := (c.scope.find? (·.1 == c.arg.1)).map (·.2)
   -- The alternative that binds the supported variable, or else the one that binds the argument's.
-  let alt? := ((supported?.map (·.2.2)).getD ((inScope c.arg.1).bind (·.2.2)))
+  let alt? := (supported?.map (·.2)).getD (own?.bind (·.2))
   let place := match alt? with
     | some a => m!" in the alternative `{a}`"
     | none => m!""
-  let supported := match supported?, inScope c.arg.1 with
-    | some (_, n, _), _ => m!"`{n}`"
-    | none, some (_, n, _) => m!"what the patterns of the other alternatives leave of `{n}`"
+  let supported := match supported?, own? with
+    | some (n, _), _ => m!"`{n}`"
+    | none, some (n, _) => m!"what the patterns of the other alternatives leave of `{n}`"
     | none, none => m!"the innermost variable of the pattern"
   return m!"logic: `{f}` makes the recursive call `{c.call}`{place}, where the supported argument is \
     {supported}. {last}"
+
+/-- **The refusal that a note gives** (step A10.2), if the call and the names it speaks of are found in
+the source: the call, the part that the generated level doesn't have, and what the user can write
+instead, where something can be written (doc/TASK-A10.md Z3 to Z5). -/
+def CallNote.message? (caller : Name) (members : Array Member) (values : Array (Name × Expr))
+    (found : CallFindings) (note : CallNote) : MetaM (Option MessageData) := do
+  let f := publicName (← getEnv) caller
+  let calls ← callsOf members values caller
+  let last := noJustification f
+  match note with
+  | .missing callee part succs written inner =>
+    let some c := findWritten f callee written calls | return none
+    let some (n, _) := c.nameOf? f #[part] | return none
+    let some (m, alt?) := c.nameOf? f inner.on | return none
+    let place := match alt? with
+      | some a => m!"the alternative `{a}`"
+      | none => m!"an alternative"
+    let advice := match inner.delayed? with
+      | some why => m!"The match {why}, so it may never read `{m}`; a pattern that takes `{m}` apart would \
+          always read it."
+      | none =>
+        if succs > 0 || !inner.deepest then
+          m!"To take `{m}` apart in the definition's own pattern would not be enough: the call would \
+            still not be at the innermost part."
+        else
+          -- The calls that such a pattern makes short.
+          let short? := found.atPart.findSome? fun (g, w) =>
+            if w.any fun a => inner.on.contains a.binder then findWritten f g w calls else none
+          let but := match short? with
+            | some d => m!" The call `{d.call}` would then be refused, since it would not be at the \
+                innermost part."
+            | none => m!""
+          m!"Take `{m}` apart in the definition's own pattern: `{n}` is supported there.{but}"
+    return m!"logic: `{f}` makes the recursive call `{c.call}`, and `{n}` is taken off `{m}` by a match \
+      inside {place}. The generated level for that alternative doesn't have `{n}`. {last} {advice}"
+  | .refined callee written part? =>
+    let some c := findWritten f callee written calls | return none
+    let some (m, _) := c.nameOf? f (written.map (·.binder)) | return none
+    let missing := match part?.bind (c.nameOf? f #[·]) with
+      | some (n, _) => m!"in terms of `{n}`, and the generated level doesn't have `{n}`"
+      | none => m!"as the pattern of that match, and the generated level doesn't have it in that form"
+    return m!"logic: `{f}` makes the recursive call `{c.call}` inside a match on `{m}` that isn't part of \
+      the definition's own pattern. There the translation has `{m}` {missing}. {last}"
+  | .alias callee written supported =>
+    let some c := findWritten f callee written calls | return none
+    let some (n, _) := c.nameOf? f supported | return none
+    let some (k, _) := c.nameOf? f (written.map (·.binder)) | return none
+    return m!"logic: `{f}` makes the recursive call `{c.call}`, where `{k}` is another name for `{n}`. The \
+      supported argument is `{n}`, and at this depth the present translation knows it only by that name: \
+      write `{n}` in the call."
+
+/-- The refusal for what the walk found besides the short calls, the more certain causes first. -/
+def CallFindings.noteMessage? (found : CallFindings) (caller : Name) (members : Array Member)
+    (values : Array (Name × Expr)) : MetaM (Option MessageData) := do
+  let rank : CallNote → Nat
+    | .missing .. => 0
+    | .refined .. => 1
+    | .alias .. => 2
+  for r in [0, 1, 2] do
+    for note in found.notes do
+      if rank note == r then
+        if let some m ← note.message? caller members values found then return some m
+  return none
+
+/-! ### A call at a value built anew (step A10.1, Z2)
+
+A call at `x :: r` in the alternative `x :: y :: r` is not at a part of the argument. Lean finds that such a
+recursion ends, by the size of the argument, and the definition is refused since it isn't structurally
+recursive. The refusal can say which call is at fault. -/
+
+/-- The parts of a pattern along its recursive fields, outermost first, itself included. -/
+partial def patternParts (env : Environment) (e : Expr) : List Expr :=
+  let e := e.consumeMData
+  e :: ((do
+    let .const c _ := e.getAppFn | none
+    let k ← recursiveField? env c
+    let .ctorInfo cv ← env.find? c | none
+    return patternParts env (← e.getAppArgs[cv.numParams + k]?)).getD [])
+
+/-- The first recursive call in `e` at constructors around a variable of a pattern of its parameter,
+which aren't those of the pattern: the call, the alternative, and the pattern's own part around the
+variable. `fs`: the functions of the group; `params`: the parameters of this one; `at_`: the patterns met
+so far, each with its parameter's place and the alternative's text. -/
+partial def rebuiltCall? (fs : Array Name) (params : Array Expr) (at_ : List (Nat × Expr × String)) (e : Expr) :
+    MetaM (Option (String × String × String)) := do
+  match e with
+  | .mdata _ b | .proj _ _ b => rebuiltCall? fs params at_ b
+  | .lam n t b bi => withLocalDecl n bi t fun x => rebuiltCall? fs params at_ (b.instantiate1 x)
+  | .letE n t v b _ =>
+    if let some r ← rebuiltCall? fs params at_ v then return some r
+    withLetDecl n t v fun x => rebuiltCall? fs params at_ (b.instantiate1 x)
+  | .app .. =>
+    let env ← getEnv
+    let args := e.getAppArgs
+    if let .const c _ := e.getAppFn.consumeMData then
+      if fs.contains c then
+        for a in args, i in [0:args.size] do
+          let parts := patternParts env a
+          unless parts.length > 1 do continue
+          let some x := parts.getLast? | continue
+          for (j, pat, alt) in at_ do
+            unless i == j && x.isFVar do continue
+            let own := patternParts env pat
+            -- As many constructors around the same variable, but not the same ones.
+            unless own.getLast? == some x && own.length > parts.length do continue
+            let some part := own[own.length - parts.length]? | continue
+            unless part == a do return some (← ppCalls fs e, alt, ← ppCalls fs part)
+    if let some m ← matchMatcherApp? e then
+      let shown := (← alternativesOf m).getD #[]
+      let patterns := (← Meta.getMatcherInfo? m.matcherName).map fun info =>
+        return matcherPatterns info (← getConstInfo m.matcherName).type
+      let patterns ← patterns.getD (pure #[])
+      for d in m.discrs do
+        if let some r ← rebuiltCall? fs params at_ d then return some r
+      for alt in m.alts, (n, ps) in patterns, i in [0:m.alts.size] do
+        let r? ← lambdaBoundedTelescope alt n fun ys b => do
+          unless ys.size == n do return none
+          let mut at_ := at_
+          for d in m.discrs, p in ps do
+            if let some j := params.idxOf? d then
+              at_ := (j, p.instantiateRev ys, (shown[i]?.map alternativeText).getD "_") :: at_
+          rebuiltCall? fs params at_ b
+        if r?.isSome then return r?
+      return none
+    for a in args do
+      if let some r ← rebuiltCall? fs params at_ a then return some r
+    rebuiltCall? fs params at_ e.getAppFn
+  | _ => return none
+
+/-- **What a definition that isn't structurally recursive does wrong** (step A10.1, Z2), where that is a
+call at a value built anew. `value`: the source's value, with the functions `fs` by their names. -/
+def rebuiltCallText? (f : Name) (fs : Array Name) (value : Expr) : MetaM (Option MessageData) := do
+  let r? ← lambdaTelescope value fun xs b => rebuiltCall? fs xs [] b
+  return r?.map fun (call, alt, part) =>
+    m!"`{f}` makes the recursive call `{call}` in the alternative `{alt}`: the argument is built anew \
+      there, and isn't the part `{part}` of the pattern"
 
 end Cleap.Meta
