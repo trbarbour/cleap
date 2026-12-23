@@ -625,30 +625,43 @@ the open terms follow by `OpenAt.fixed_iff`. -/
 public binders fixed. -/
 theorem Fixed.rename_iff : ∀ (s : Sel) {Γ Δ : Ctx} {a : Ty} (e : Tm Γ a) {r : Ren Γ Δ}
     {ρ : Env Γ} {ρ' : Env Δ} {us : Sel.PEnv s} {v : Val a}, Cleap.Source.Env.Agree r ρ ρ' →
-    (Fixed s us ρ' (e.rename r) v ↔ Fixed s us ρ e v)
-  | [], _, _, _, e, _, _, _, _, _, h => by
+    (Fixed s us ρ' (e.rename r) v ↔ Fixed s us ρ e v) := by
+  intro s
+  induction s with
+  | nil =>
+    intro _ _ _ e _ _ _ _ _ h
     rw [Fixed.done_iff, Fixed.done_iff]; exact Cleap.Source.Derives.rename_iff e h
-  | ⟨g, t⟩ :: s, _, _, _, e, r, ρ, ρ', us, v, h => by
-    cases e with
-    | let_ e₁ b =>
-      cases e₁ with
-      | free =>
-        cases g with
-        | zero =>
+  | cons p s ih =>
+    obtain ⟨g, t⟩ := p
+    -- The binders in front of the public one, counted by `g`.
+    induction g with
+    | zero =>
+      intro _ _ _ e _ _ _ us _ h
+      cases e with
+      | let_ e₁ b =>
+        cases e₁ with
+        | free =>
           obtain ⟨u, us⟩ := us
           constructor
           · intro hf; cases hf with
-            | pub hb => exact .pub ((Fixed.rename_iff s _ (h.lift u)).mp hb)
+            | pub hb => exact .pub ((ih _ (h.lift u)).mp hb)
           · intro hf; cases hf with
-            | pub hb => exact .pub ((Fixed.rename_iff s _ (h.lift u)).mpr hb)
-        | succ k =>
+            | pub hb => exact .pub ((ih _ (h.lift u)).mpr hb)
+        | _ => constructor <;> intro hf <;> cases hf
+      | _ => constructor <;> intro hf <;> cases hf
+    | succ k ihk =>
+      intro _ _ _ e _ _ _ us _ h
+      cases e with
+      | let_ e₁ b =>
+        cases e₁ with
+        | free =>
           constructor
           · intro hf; cases hf with
-            | priv hb => exact .priv ((Fixed.rename_iff _ b (h.lift _)).mp hb)
+            | priv hb => exact .priv ((ihk b (h.lift _)).mp hb)
           · intro hf; cases hf with
-            | priv hb => exact .priv ((Fixed.rename_iff _ _ (h.lift _)).mpr hb)
+            | priv hb => exact .priv ((ihk _ (h.lift _)).mpr hb)
+        | _ => constructor <;> intro hf <;> cases hf
       | _ => constructor <;> intro hf <;> cases hf
-    | _ => constructor <;> intro hf <;> cases hf
 
 /-- Exchange of two adjacent unknowns of any types preserves derivations. -/
 theorem derives_exch_iff {Γ : Ctx} {a c₁ c₂ : Ty} {b : Tm (c₂ :: c₁ :: Γ) a} {ρ : Env Γ}

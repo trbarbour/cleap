@@ -83,13 +83,14 @@ def inScopeB (Γ : Scope) : ID → Bool
   | .prog _ => true
   | .arg t p => inScopeB Γ p && Γ.any fun e => e.1 == p && decide (t < e.2)
 
-theorem inScopeB_sound (Γ : Scope) : ∀ x, inScopeB Γ x = true → InScope Γ x
-  | .prog _, _ => trivial
-  | .arg t p, h => by
+theorem inScopeB_sound (Γ : Scope) (x : ID) (h : inScopeB Γ x = true) : InScope Γ x := by
+  induction x with
+  | prog _ => trivial
+  | arg t p ih =>
     simp only [inScopeB, Bool.and_eq_true, List.any_eq_true, beq_iff_eq, decide_eq_true_eq] at h
     obtain ⟨hp, ⟨q, a⟩, hm, hq, ht⟩ := h
     cases hq
-    exact ⟨inScopeB_sound Γ _ hp, a, hm, ht⟩
+    exact ⟨ih hp, a, hm, ht⟩
 
 /-- **X4, the walk's diagnostics.** The first reference that no scope justifies and no opening can
 supply (a dead field), otherwise the first reference that is not a number (a wrong type);
