@@ -170,6 +170,34 @@ race_run "$SE"; expect "race: a store of another tree, and a failing test" red -
 [ "$TOLD" = used ] || fail "race: told $TOLD, expected used"
 write_tree
 
+# Step I16: a module of the module system, an object file and an executable. After the prune a build from the store builds
+# nothing at all, and the executable that it restores runs.
+write_tree
+cp "$pkg/lakefile.toml" "$tmp/lakefile.toml"
+cat >> "$pkg/lakefile.toml" <<'EOF'
+
+[leanOptions]
+experimental.module = true
+
+[[lean_exe]]
+name = "tool"
+root = "Tool"
+supportInterpreter = true
+EOF
+sed -i 's/^defaultTargets.*/defaultTargets = ["T", "tool"]/' "$pkg/lakefile.toml"
+printf 'module\npublic def T.C.val : Nat := 3\n' > "$pkg/T/C.lean"
+printf 'import T\ndef main : IO Unit := IO.println (T.A.val + T.C.val)\n' > "$pkg/Tool.lean"
+SX="$tmp/exe"
+ci_run "$SX" green; expect "executable: cold" green -
+ls "$SX"/artifacts/*.o >/dev/null 2>&1 || fail "executable: the pruned store has no object file"
+[ -n "$(ls "$SX/artifacts" | grep -v '\.')" ] || fail "executable: the pruned store has no executable"
+[ -z "$(ls "$SX/artifacts" | grep '\.ltar$')" ] || fail "executable: the pruned store has a packed file"
+ci_run "$SX" green; expect "executable: from the store" green 0
+grep -q 'Built ' "$tmp/out.txt" && fail "executable: something was built again: $(grep 'Built ' "$tmp/out.txt")"
+[ "$("$pkg/.lake/build/bin/tool")" = 4 ] || fail "executable: the restored one does not print 4"
+rm "$pkg/Tool.lean"; cp "$tmp/lakefile.toml" "$pkg/lakefile.toml"
+write_tree
+
 # The hazard behind save-on-green: keep the store after a failed --wfail build, and the warning passes.
 SH="$tmp/hazard"
 write_tree
@@ -180,4 +208,4 @@ ci_run "$SH" always
 [ "$VERDICT" = green ] \
   || fail "Lake no longer passes a stored module that warned (hazard gone): CI's save-on-green rule may be relaxed; update this test"
 
-echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact, a race with an early build: verdicts agree; save-on-green hazard present"
+echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact, a race with an early build, an executable: verdicts agree; save-on-green hazard present"
