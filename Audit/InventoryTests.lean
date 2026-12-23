@@ -140,6 +140,9 @@ def facts : List (Name × List Category) :=
 #guard textFacts `M "import Lean\nlibrary_module generator\n" = ([.generator], [])
 #guard textFacts `K.Core "theorem CleapLibraryModule.K.Core.runtime : True := trivial\n/-! doc -/" =
   ([.runtime], [])
+#guard textFacts `K.Core "module\n\npublic theorem CleapLibraryModule.K.Core.runtime : True := trivial\n" = ([.runtime], [])
+#guard textFacts `K.Core "public theorem CleapLibraryModule.K.Other.runtime : True := trivial" =
+  ([], ["I9: K.Core declares the marker of K.Other, not its own"])
 #guard textFacts `K.Core "theorem CleapLibraryModule.K.Other.runtime : True := trivial" =
   ([], ["I9: K.Core declares the marker of K.Other, not its own"])
 #guard textFacts `M "library_module example" =

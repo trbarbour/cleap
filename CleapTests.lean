@@ -62,6 +62,7 @@ import Cleap.Tests.EmptyLog
 import Cleap.Tests.S5Evidence
 import Cleap.Tests.S5Legal
 import Cleap.Tests.S5Keys
+import Cleap.Tests.I15Client
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds

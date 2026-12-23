@@ -228,4 +228,31 @@ theorem t8_unchecked :
 /-- info: 'Cleap.Tests.Solver.t8_law' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t8_law
 
+/-! ## The group's axioms (pinned)
+
+Moved from the two files themselves: `#print axioms` is refused in a file with a `module` header (step I15.3). -/
+
+/-- info: 'KicsLean.Linear.checkDerive_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkDerive_sound
+
+/-- info: 'KicsLean.Linear.checkClose_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms checkClose_sound
+
+/-- info: 'KicsLean.Linear.checkDerive' does not depend on any axioms -/
+#guard_msgs in #print axioms checkDerive
+
+/-- info: 'KicsLean.Linear.solve_models_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms solve_models_iff
+/-- info: 'KicsLean.Linear.solve_leaves_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms solve_leaves_le
+
+/-- info: 'KicsLean.Linear.project_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms project_iff
+
+/-- info: 'KicsLean.Linear.dropEntailed_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms dropEntailed_iff
+
+/-- info: 'KicsLean.Linear.solve' does not depend on any axioms -/
+#guard_msgs in #print axioms solve
+
 end Cleap.Tests.Solver
