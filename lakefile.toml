@@ -122,3 +122,11 @@ globs = ["Cleap.Source.+"]
 [[lean_lib]]
 name = "CleapBridge"
 globs = ["Cleap.Bridge.+"]
+
+# Step I21.4 (doc/TASK-I21.md R5): the weekly comparison of an export with the compiled modules. No default target: only
+# scripts/second-kernel/second_kernel.py uses it. The reader of the export format comes with Lean, as a library of its own.
+[[lean_exe]]
+name = "export-check"
+srcDir = "scripts/second-kernel"
+root = "ExportCheck"
+moreLinkArgs = ["-lLeanExport"]
