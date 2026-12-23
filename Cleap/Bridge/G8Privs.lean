@@ -136,8 +136,29 @@ set_option linter.unusedVariables false in
 
 example : privChoice 1 (source% dep) = .sequential := by decide
 
+-- Refused until step G16, which reads an atom's operand that a deterministic binding names.
 /--
-error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom operand bound by the deterministic binding 3 is not recognised (step G9.2: the joint route reads such a binding in the result only)
+info: Cleap.Bridge.G8Privs.dep.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G8Privs.dep.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1], binding 3: deterministic, succ of binding 2 (one shared term, `Real.det`; step G9.2)
+guard: an atom over the numbers [field 0, the number on [1], the number on [1] and 1], fields of the pair on [0] (atom_reader_nums, num_field; keeps the realisation; step G16)
+result: keeps the realisation
+registered as `source`
+-/
+#guard_msgs in
+#logic_pair_source dep
+/--
+info: #logic_graph Cleap.Bridge.G8Privs.dep: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+private binder: 2 bindings, as one telescope in binding order: the number hole on [1], a deterministic binding (its one value, `Real.det`) (realised by `realises_tele`: the free values on distinct roots in one merge; step G9)
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Privs.dep.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Privs.dep.envReads`)
+dep.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y + (y + 1) ∧ v = Val.pair (Val.ofNat y) (Val.ofNat (y + 1)) (the existential form: the private unknown is not the result, so it stays quantified)
+added: [Cleap.Bridge.G8Privs.dep.sel,
+ Cleap.Bridge.G8Privs.dep.body,
+ Cleap.Bridge.G8Privs.dep.opened,
+ Cleap.Bridge.G8Privs.dep.iface,
+ Cleap.Bridge.G8Privs.dep.env,
+ Cleap.Bridge.G8Privs.dep.envReads,
+ Cleap.Bridge.G8Privs.dep.graph,
+ Cleap.Bridge.G8Privs.dep.pubTyped,
+ Cleap.Bridge.G8Privs.dep.graph_iff]
 -/
 #guard_msgs in
 #logic_graph dep public p

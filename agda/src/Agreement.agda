@@ -59,7 +59,8 @@ _ : weighᴱ ≡ rec (var here) (sucᵉ (var (there here))) (sucᵉ (sucᵉ (var
 _ = refl
 
 ------------------------------------------------------------------------
--- The statement of CA4, for these programs
+-- The statement of CA4, for these programs, each by computing both bags. Reuse.agda
+-- has the closed programs that are proved without that.
 
 _ : AgreesFor links coin
 _ = agrees-by coinᴱ coinᴸ observeNat (equal refl)
@@ -85,6 +86,19 @@ _ : AgreesFor links sharedOnce
 _ = agrees-by sharedOnceᴱ sharedOnceᴸ observeNat (equal refl)
 _ : AgreesFor links weighed
 _ = agrees-by weighedᴱ weighedᴸ observeNat (equal refl)
+
+_ : AgreesFor links doubleRec
+_ = agrees-by doubleRecᴱ doubleRecᴸ observeNat (equal refl)
+_ : AgreesFor links upToThree
+_ = agrees-by upToThreeᴱ upToThreeᴸ observeNat (equal refl)
+_ : AgreesFor links letFresh
+_ = agrees-by letFreshᴱ letFreshᴸ observeNat (equal refl)
+_ : AgreesFor links sucFailure
+_ = agrees-by sucFailureᴱ sucFailureᴸ observeNat (equal refl)
+_ : AgreesFor links zeroTest
+_ = agrees-by zeroTestᴱ zeroTestᴸ observeNat (equal refl)
+_ : AgreesFor links failedTest
+_ = agrees-by failedTestᴱ failedTestᴸ observeNat (equal refl)
 
 -- The same bag in another order. An equation between the lists would be false.
 source-order : results orderedPairᴱ ≡ (0 , 0) ∷ (1 , 0) ∷ (0 , 1) ∷ (1 , 1) ∷ []

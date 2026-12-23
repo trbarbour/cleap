@@ -35,13 +35,13 @@ namespace Cleap.Bridge.TargetCompare
 
 open Lean Meta Elab Command
 
-/-- The constants a declaration's value uses (a constant without a value: none). -/
+/-- The constants that the value or the proof of `c` uses; none for a constant that has neither by its kind.
+It may stand here for "no body": `frontier` looks only through declarations of this module, or of those named,
+whose bodies are loaded, and stops at every other one. -/
 def usedOf (env : Environment) (c : Name) : Array Name :=
-  match env.find? c with
-  | some ci => match ci.value? (allowOpaque := true) with
-    | some v => v.getUsedConstants
-    | none => #[]
-  | none => #[]
+  match Cleap.Meta.bodyOf env c with
+  | .value v => v.getUsedConstants
+  | _ => #[]
 
 /-- Whether a constant is declared in the current module, or in one of the modules `mods` (the hand
 target's modules, `through …`). -/
@@ -93,13 +93,12 @@ def frontier (env : Environment) (q : Name) (mods : List Name) (roots : Array Na
         lib := lib.insert c
   return (lib, looked)
 
-/-- The value's constants of a theorem (the roots of its frontier). -/
-def proofRoots (env : Environment) (c : Name) : Array Name :=
-  match env.find? c with
-  | some ci => match ci.value? (allowOpaque := true) with
-    | some v => v.getUsedConstants
-    | none => #[]
-  | none => #[]
+/-- The constants of a target's proof (the roots of its frontier). A target without one is refused: its frontier
+would be empty, and two empty ones are equal. -/
+def proofRoots (c : Name) : CoreM (Array Name) := do
+  let some v := Cleap.Meta.valueOrProof? (← getConstInfo c)
+    | throwError "#compare_target: `{c}` has no proof, so there is nothing to compare"
+  return v.getUsedConstants
 
 /-- The axioms a constant depends on, sorted. -/
 def axiomsOf (c : Name) : CoreM (List Name) := do
@@ -133,8 +132,8 @@ def elabCompareTarget : CommandElab := fun stx => do
         `{hand}`:{indentExpr gci.type}\nagainst{indentExpr hci.type}"
   -- 2. The library frontiers.
   let q := queryOf gen
-  let (gLib, gLoc) := frontier env q mods (proofRoots env gen)
-  let (hLib, _) := frontier env q mods (proofRoots env hand)
+  let (gLib, gLoc) := frontier env q mods (← liftCoreM (proofRoots gen))
+  let (hLib, _) := frontier env q mods (← liftCoreM (proofRoots hand))
   let onlyG := gLib.toList.filter (!hLib.contains ·) |>.mergeSort (fun a b => a.toString ≤ b.toString)
   let onlyH := hLib.toList.filter (!gLib.contains ·) |>.mergeSort (fun a b => a.toString ≤ b.toString)
   let frontLine ← if onlyG.isEmpty && onlyH.isEmpty then

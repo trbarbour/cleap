@@ -54,6 +54,15 @@ answersText =
   & numbers "let-x=fresh-coin-in-x+x" 9 letFreshᴸ
   & numbers "bind-x=fresh-coin-in-x+x" 9 boundFreshᴸ
   & line "let-x=coin-in-(fresh-coin,x)" showPair (search 9 [] (observePair (orderedPairᴸ [])))
+  & numbers "again-coin" 9 againAloneᴸ
+  & numbers "other-coin" 9 otherAloneᴸ
+  & line "let-x=coin-in-(x,again-x)" showPair (search 9 [] (observePair (withAgainᴸ [])))
+  & line "let-x=coin-in-(x,other-x)" showPair (search 9 [] (observePair (withOtherᴸ [])))
+  & line "let-x=coin-in-(x,double-x)" showPair (search 9 [] (observePair (withDoubleᴸ [])))
+  & line "let-x=coin-in-(other-x,fresh-other-x)" showPair (search 9 [] (observePair (twoOthersᴸ [])))
+  & numbers "suc-failure" 9 sucFailureᴸ
+  & numbers "isZero-(suc-failure)" 9 zeroTestᴸ
+  & numbers "isZero-failure" 9 failedTestᴸ
   & numbers "coin-without-fuel" 0 coinᴸ
   & numbers "upTo-3-fuel-2" 2 upToThreeᴸ
 
