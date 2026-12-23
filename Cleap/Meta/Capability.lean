@@ -380,7 +380,7 @@ def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
         let read (i βi ai : Expr) (proj : Name) : MetaM Expr :=
           withLocalDeclD `p β fun p => do
             mkLambdaFVars #[p] (mkApp4 (mkConst `Cleap.Bridge.Faithful.enc) βi ai i
-              (mkApp3 (mkConst proj [levelZero, levelZero]) β₁ β₂ p))
+              (mkApp3 (mkConst proj [Level.zero, Level.zero]) β₁ β₂ p))
         let expected := #[← read i₁ β₁ a₁ ``Prod.fst, ← read i₂ β₂ a₂ ``Prod.snd]
         let listed := #[cs.appFn!.appArg!, cs.appArg!]
         for (e, x, what) in listed.zip (expected.zip #["first", "second"]) do
@@ -403,7 +403,7 @@ def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
           else throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
         | _ => throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
       for (e, c) in listed.zip expected do
-        unless ← isDefEq e (mkConst c ((← getConstInfo c).levelParams.map fun _ => levelZero)) do
+        unless ← isDefEq e (mkConst c ((← getConstInfo c).levelParams.map fun _ => Level.zero)) do
           throwError "logic: the faithful encoding{indentExpr inst}\nlists{indentExpr e}\nwhere the reader reads `{c}`: its constructors must be {", ".intercalate (expected.toList.map toString)} in this order (doc/TASK-S3.md, G2)"
 
 /-- The constructor check at a source type, any depth (`checkFaithfulCtorsAt` with ample fuel: a
@@ -450,14 +450,14 @@ conservative classification of the generated group (`Cleap.Meta.readingOf`): `vi
 never recorded. So a message says that the query *may* post an atom through `via`, never that it
 does, and names a callee without a record as such. -/
 def viaText (env : Environment) (via : Name) : String :=
-  let direct := match (env.find? via).bind (·.value?) with
-    | some v => v.getUsedConstants.contains `KicsLean.linAtom
-    | none => false
-  if direct then s!"`{via}` may post an atom"
-  else match findIn readingExt env via.getPrefix with
-    | some (.joint _) => s!"`{via}` may post an atom: its reading is joint"
-    | some .binding => s!"`{via}` may post an atom"
-    | none => s!"`{via}` may post an atom: it is a callee with no recorded reading"
+  match usesOf env via with
+  | .error why => s!"`{via}` may post an atom: {why}"
+  | .ok used =>
+    if used.contains `KicsLean.linAtom then s!"`{via}` may post an atom"
+    else match findIn readingExt env via.getPrefix with
+      | some (.joint _) => s!"`{via}` may post an atom: its reading is joint"
+      | some .binding => s!"`{via}` may post an atom"
+      | none => s!"`{via}` may post an atom: it is a callee with no recorded reading"
 
 /-- The end of a message that refuses `source` for want of evidence (M1 of doc/TASK-B2.md): the
 raw claim `sourceRaw` is a fallback only for a binding query. For a joint query the binding
@@ -719,8 +719,7 @@ def claimEvidence (thm q : Name) : MetaM (Array Name × Array Name) := do
     let n := todo.back
     todo := todo.pop
     let some ci := env.find? n | continue
-    let some v := ci.value? (allowOpaque := true) | continue
-    for c in v.getUsedConstants ++ ci.type.getUsedConstants do
+    for c in (← bodyUses n) ++ ci.type.getUsedConstants do
       if seen.contains c then continue
       seen := seen.insert c
       if isGeneratedDecl env c then
@@ -738,13 +737,13 @@ def claimEvidence (thm q : Name) : MetaM (Array Name × Array Name) := do
 /-- The kind of a claim's evidence (N7). A finite table of rounds never registers (W3). -/
 def evidenceKind (thm : Name) : MetaM String := do
   let env ← getEnv
-  let some v := (env.find? thm).bind (·.value?) | return "a theorem about this query"
+  let some v := (env.find? thm).bind Cleap.Meta.valueOrProof? | return "a theorem about this query"
   let v := v.consumeMData
   let some h := v.getAppFn.consumeMData.constName? | return "a theorem about this query"
   if isLibrary env h && !v.getAppArgs.isEmpty then
     -- Z9: a recognised specialisation is identified by its theorem and its explicit arguments
     -- that are constants (the evidence it is applied to).
-    let ty ← inferType (mkConst h ((← getConstInfo h).levelParams.map fun _ => levelZero))
+    let ty ← inferType (mkConst h ((← getConstInfo h).levelParams.map fun _ => Level.zero))
     let bis ← forallTelescopeReducing ty fun xs _ => xs.mapM fun x => return (← x.fvarId!.getDecl).binderInfo
     let mut named : Array String := #[]
     for (x, bi) in v.getAppArgs.zip bis do
@@ -954,7 +953,7 @@ def evidenceOf (thm q : Name) (c : Capability) (fromStatement : Array Name) :
   for n in fromStatement do ev := push ev n
   if c == .source then
     ev := push ev (q ++ `typed)
-    if let some v := ((← getEnv).find? thm).bind (·.value?) then
+    if let some v := ((← getEnv).find? thm).bind Cleap.Meta.valueOrProof? then
       let v := v.consumeMData
       -- The typing argument `hS`, read by binder name (step E5.4, J10).
       -- A proof by the raw route that the decoder can't read is refused, not skipped.
@@ -1247,7 +1246,7 @@ generation and registration. -/
 
 /-- The six claim instances for the result type `α` of `q`'s program, with the value type. -/
 def claimInstances (α : Expr) : MetaM (Array (Name × Expr)) := do
-  let β ← mkFreshExprMVar (mkSort levelOne)
+  let β ← mkFreshExprMVar (mkSort Level.one)
   let get (c : Name) (args : Array Expr) : MetaM (Name × Expr) := do
     -- The class applied to its explicit arguments, its own instance parameters synthesized.
     let arity ← forallTelescopeReducing (← inferType (← mkConstWithFreshMVarLevels c))
@@ -1281,11 +1280,10 @@ def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
     while !work.isEmpty do
       let n := work.back!
       work := work.pop
-      if let some v := (env.find? n).bind (·.value?) then
-        for c in v.getUsedConstants do
-          if head.isPrefixOf c && !selected.contains c then
-            selected := selected.push c
-            work := work.push c
+      for c in ← bodyUses n do
+        if head.isPrefixOf c && !selected.contains c then
+          selected := selected.push c
+          work := work.push c
   -- The probe of the bound proof (O7): the `BranchTerm` instance of `q.bbranching`'s statement.
   if let some ci := env.find? (q ++ `bbranching) then
     -- Not reducing: `BBranching` itself unfolds to a universal statement.
@@ -2462,7 +2460,7 @@ structure DirectPremises where
 /-- The direct premises of `thm`, when its value is one application of a theorem. -/
 def directPremises? (thm : Name) : MetaM (Option DirectPremises) := do
   let env ← getEnv
-  let some v := (env.find? thm).bind (·.value?) | return none
+  let some v := (env.find? thm).bind Cleap.Meta.valueOrProof? | return none
   let v := v.consumeMData
   let some h := v.getAppFn.consumeMData.constName? | return none
   if v.getAppArgs.isEmpty then return none
@@ -2503,7 +2501,7 @@ where
   | 0, n => return s!"not stated: `{n}` is too many names away from a reference schedule"
   | fuel + 1, n => do
     let some ci := (← getEnv).find? n | return "unknown (no definition)"
-    let some v := ci.value? | return "unknown (no definition)"
+    let some v := Cleap.Meta.valueOrProof? ci | return "unknown (no definition)"
     let v := v.consumeMData
     if v.isAppOfArity ``KicsLean.refSchedule 1 then
       let c := v.appArg!.consumeMData

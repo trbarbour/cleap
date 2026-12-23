@@ -99,11 +99,12 @@ def term (S : Src) : Nat → {Γ : Cx} → Scope Γ → (a : Ty) → Expr → Sr
     if let .lam x ty b _ := e.getAppFn then
       if let #[v] := e.getAppArgs then return ← bound S n sc a x ty v b
       refuse m!"a redex of several arguments: `{e}`"
-    match a with
-    | .bool =>
+    -- In parentheses, a term's match: it refines the result's type by `a`, which the `match` of `do` doesn't.
+    (match a with
+    | .bool => do
       if e == .app S.p S.h then return .ask (← freshSite)
       refuse m!"a Boolean that isn't the predicate on the head: `{e}`"
-    | .list =>
+    | .list => do
       if e == S.call then return .call (← freshSite)
       if let some m ← matchMatcherApp? e then
         unless m.discrs.size == 1 && m.remaining.isEmpty do refuse m!"a match of several values: `{e}`"
@@ -131,7 +132,7 @@ def term (S : Src) : Nat → {Γ : Cx} → Scope Γ → (a : Ty) → Expr → Sr
       | #[x] => modifyGet fun s => (.op1 s.ops.ops1.size x, { s with ops.ops1 := s.ops.ops1.push f })
       | #[x, y] =>
         modifyGet fun s => (.op2 s.ops.ops2.size x y, { s with ops.ops2 := s.ops.ops2.push f })
-      | _ => refuse m!"an operation of {found.size} results (at most two are read): `{e}`"
+      | _ => refuse m!"an operation of {found.size} results (at most two are read): `{e}`")
 
 /-- A binding: its value once, then its body. -/
 def bound (S : Src) : Nat → {Γ : Cx} → Scope Γ → (a : Ty) → Name → Expr → Expr → Expr →

@@ -181,7 +181,7 @@ def Constraint.gate {β : Type} (σ : Valuation) (c : Constraint) (s : Sem β) :
 theorem Constraint.gate_eq_of_holds {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β}
     (h : c.holds σ = true) : c.gate σ s = s := by
   cases c with
-  | bind bs => rw [gate_bind, if_pos h]
+  | bind bs => rw [gate_bind, ite_eq_left h]
   | atom a => cases h
 
 theorem Constraint.gate_value_if {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β} {v : β}
@@ -195,8 +195,8 @@ theorem Constraint.gate_value {β : Type} {σ : Valuation} {c : Constraint} {s :
   cases c with
   | bind bs =>
     cases hh : (Constraint.bind bs).holds σ with
-    | true => rw [gate_bind, hh, if_pos rfl] at h; exact ⟨rfl, h⟩
-    | false => rw [gate_bind, hh, if_neg Bool.false_ne_true] at h; cases h
+    | true => rw [gate_bind, hh, ite_eq_left rfl] at h; exact ⟨rfl, h⟩
+    | false => rw [gate_bind, hh, ite_eq_right Bool.false_ne_true] at h; cases h
   | atom a => cases h
 
 /-- Lifted types with a meaning under valuations (G4): the plain type `β` of their ground
@@ -210,7 +210,7 @@ class Semantics (α : Type) (β : outParam Type) where
 /-- The branch `sem` follows at `choice i ars alts` under `σ` (G4): `k` when
 `σ i = app k args`, `k < ars.length` and `args.length = ars[k]`. -/
 def choose (σ : Valuation) (i : ID) (ars : List Nat) : Option Nat :=
-  if ars[(σ i).index]? = some (σ i).arity then some (σ i).index else none
+  if nth ars (σ i).index = some (σ i).arity then some (σ i).index else none
 
 namespace N.L
 
@@ -388,7 +388,7 @@ inductive N.L.Scoped : Scope → N.L → Prop
   | zero {Γ : Scope} : N.L.Scoped Γ .zero
   | succ {Γ : Scope} {x : N.L} : N.L.Scoped Γ x → N.L.Scoped Γ (.succ x)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → N.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → N.L.Scoped ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → N.L.Scoped ((i, a) :: Γ) (alts k)) →
       N.L.Scoped Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.Scoped Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → N.L.Scoped Γ (.hole i)
@@ -401,7 +401,7 @@ inductive Bool.L.Scoped : Scope → Bool.L → Prop
   | false {Γ : Scope} : Bool.L.Scoped Γ .false
   | true {Γ : Scope} : Bool.L.Scoped Γ .true
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Bool.L.Scoped ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Bool.L.Scoped ((i, a) :: Γ) (alts k)) →
       Bool.L.Scoped Γ (.choice i ars alts)
   | fail {Γ : Scope} : Bool.L.Scoped Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Bool.L.Scoped Γ (.hole i)

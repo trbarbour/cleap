@@ -407,7 +407,7 @@ info: 'Cleap.Bridge.LeastPoint.share_cover' depends on axioms: [propext, Quot.so
 #guard_msgs in
 #print axioms LeastPoint.share_cover
 /--
-info: 'Cleap.Bridge.LeastPoint.search_found' does not depend on any axioms
+info: 'Cleap.Bridge.LeastPoint.search_found' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms LeastPoint.search_found

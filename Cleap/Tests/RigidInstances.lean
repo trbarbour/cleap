@@ -55,7 +55,7 @@ local instance (priority := high) orMul : Mul Bool := ⟨(· || ·)⟩
 end
 
 /-- The same instance, outside its scope, passed explicitly. -/
-def orMul' : Mul Bool := ⟨(· || ·)⟩
+@[instance_reducible] def orMul' : Mul Bool := ⟨(· || ·)⟩
 
 /--
 error: logic: `HMul.hMul` is called rigidly (tier 2), but its instance argument

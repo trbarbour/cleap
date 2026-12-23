@@ -142,7 +142,7 @@ theorem pieces_ok (lo v : Nat) (h0 : 0 < lo) (h2 : lo ≤ v) (h3 : v < lo + lo) 
   simp only [pieces, gs2, line2, sumFibre, restEnd, ixs, List.map_nil, coverAt, coversFrom, pieceOk,
     entry?, List.all_cons, List.all_nil, Along.failsOn, sameSide, End.eval, End.const, sumIx, hl,
     Bool.and_eq_true, decide_eq_true_eq]
-  and_intros <;> first | omega | trivial
+  and_intros <;> first | exact decide_eq_true (by omega) | omega | trivial
 
 /-- **T3**: at `lo = v = 10⁶`, the two pieces. (Proved from the symbolic statement: the numeral
 `Val.ofNat (10 ^ 6)` is unary, so deciding on it would cost its size.) -/

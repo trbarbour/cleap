@@ -494,8 +494,10 @@ instance instBranchTerm : BranchTerm (Prod.L α β) (α' × β') where
   noAtom_semA σ _ h := noAtom_semA σ h
   noAtom_hole _ := .hole
   assume_extends b _ _ _ h := assume_extends b h
-  guard_logged b _ _ x h := by simp [bprobe, h]
-  guard_fresh b _ _ x h := by simp [bprobe, h]
+  guard_logged b g a x h := by
+    show bprobe b (.guard g (.atom a) x) = bprobe b x; simp [bprobe, h]
+  guard_fresh b g a x h := by
+    show bprobe b (.guard g (.atom a) x) = _; simp [bprobe, h]
   semA_guard _ _ _ _ := rfl
 
 /-- The search's semantic classes see the pair's own operations. -/
@@ -644,8 +646,8 @@ theorem bprobe_approx (b : Branch) {t t' : Prod.L α β} (h : Prod.L.Approx t t'
       | none => exact .inr rfl
       | some a' =>
         by_cases he : a' = a
-        · simp only [if_pos he]; exact ih
-        · simp only [if_neg he]; exact .inr trivial
+        · simp only [ite_eq_left he]; exact ih
+        · simp only [ite_eq_right he]; exact .inr trivial
 
 /-- `LawfulBProbe` for pairs. -/
 instance instLawfulBProbe : LawfulBProbe (Prod.L α β) :=

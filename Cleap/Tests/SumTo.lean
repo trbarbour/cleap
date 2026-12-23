@@ -111,7 +111,7 @@ theorem sem_sumTo {k a b : N} (h : Correspondence.addS a b = k) {m : Nat} (hm : 
   have hadd := KicsLean.N.L.add.L_complete (σS_coherent a b) hx hy hneed
   have hu := KicsLean.N.L.unify_complete (σS_coherent a b)
     (Cleap.Supply.site 2 KicsLean.Supply.root) hadd (sem_ofNat _ (N.L.toVal k))
-  rw [if_pos hab] at hu
+  rw [ite_eq_left hab] at hu
   have he : KicsLean.N.L.sem (σS a b) (KicsLean.ensure.L m
       (KicsLean.unify (Cleap.Supply.site 2 KicsLean.Supply.root)
         (KicsLean.add.L m (.hole xId) (.hole yId)) (KicsLean.N.L.ofNat (N.L.toVal k)))
@@ -238,7 +238,7 @@ theorem o4 :
 step R1 audits its own modules here (doc/TASK-R1.md). -/
 
 /--
-info: audit: 181 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 180 none, 1 propext + Quot.sound; 553 generated proofs, structural, executable, profiles: 175 none, 378 propext + Quot.sound
+info: audit: 181 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 181 none; 553 generated proofs, structural, executable, profiles: 175 none, 378 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

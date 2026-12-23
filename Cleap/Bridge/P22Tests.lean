@@ -56,9 +56,9 @@ def agreed (D : Name) : MetaM Nat := do
 /-- `#calls_agree`: the record of every keyed body in scope against the reading of step V22. A
 disagreement is an error; the counts are printed. -/
 elab "#calls_agree" : command => liftTermElabM do
-  let mut sites := 0
-  let mut bodies := 0
-  let mut all := 0
+  let mut sites : Nat := 0
+  let mut bodies : Nat := 0
+  let mut all : Nat := 0
   for (D, _) in (recordKeyExt.getState (← getEnv)).toList do
     let n ← agreed D
     all := all + 1

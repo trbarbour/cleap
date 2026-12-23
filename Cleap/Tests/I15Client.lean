@@ -72,18 +72,13 @@ error: Tactic `unfold` failed to unfold `Lin.add` in
 example (p q : Lin) : (p.add q).const = p.const + q.const := by unfold Lin.add; rfl
 
 /--
-error: Tactic `decide` failed for proposition
-  checkClose [Atom.le { coeffs := [], const := 1 }] [(0, 1)] = true
-because its `Decidable` instance
-  instDecidableEqBool (checkClose [Atom.le { coeffs := [], const := 1 }] [(0, 1)]) true
-did not reduce to `isTrue` or `isFalse`.
+error: Tactic `decide` failed to reduce
+  @decide (checkClose [Atom.le { coeffs := [], const := 1 }] [(0, 1)] = true)
+    (instDecidableEqBool (checkClose [Atom.le { coeffs := [], const := 1 }] [(0, 1)]) true)
+to `true` or `false`.
 
-After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at the `Decidable` instance
-  match checkClose [Atom.le { coeffs := [], const := 1 }] [(0, 1)], true with
-  | false, false => isTrue ⋯
-  | false, true => isFalse ⋯
-  | true, false => isFalse ⋯
-  | true, true => isTrue ⋯
+After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at
+  checkClose [Atom.le { coeffs := [], const := 1 }] [(0, 1)]
 -/
 #guard_msgs in
 example : checkClose [.le ⟨[], 1⟩] [(0, 1)] = true := by decide

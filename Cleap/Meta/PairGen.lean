@@ -909,9 +909,9 @@ def histogram (rules : Array Name) : MessageData := Id.run do
 /-- The `.ctxR` tables a query's typing context reads, transitively. -/
 partial def ctxTables (c : Name) (acc : Array Name) : MetaM (Array Name) := do
   if acc.contains c then return acc
-  let some v := (← getConstInfo c).value? | return acc
+  let used ← bodyUses c
   let mut acc := acc.push c
-  for d in v.getUsedConstants do
+  for d in used do
     if d.getString! == "ctxR" then acc ← ctxTables d acc
   return acc
 

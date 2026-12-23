@@ -124,7 +124,7 @@ theorem leaf_model {solver : List Atom → Verdict} {credit : Nat} {b : Branch} 
     ∃ E m, exactStore S b.map b.clog.cols = some E ∧ Linear.Models (envOf m) (E.atoms ++ b.clog.toAtoms) ∧
       w = b.log.expand b.map m := by
   unfold leafLabel at hlab
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true)] at hlab
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true)] at hlab
   split at hlab
   · cases hlab
   · rename_i E hE
@@ -322,7 +322,7 @@ theorem liveT_canon_value (hD : D.WellScoped) {σ : Valuation} (hc : Coherent σ
       have h1 : t < (σ (D.canon p)).arity := by rw [he]; simp [GTerm.arity, hlen, ht]
       have h2 : t < (σ p).arity := by rw [← ih]; exact h1
       rw [field_of_arity hc h1, field_of_arity hc h2]
-      simp only [ih]
+      simp only [ih] <;> rfl
     | sole hp hd hty ha ht =>
       obtain ⟨ih, ihA⟩ := liveT_canon_value hD hc hw hs hp
       have hl : D.lookup (D.canon p) = none := hd
@@ -330,7 +330,7 @@ theorem liveT_canon_value (hD : D.WellScoped) {σ : Valuation} (hc : Coherent σ
       have h2 : t < (σ p).arity := by rw [ihA _ _ hty ha]; exact ht
       have h1 : t < (σ (D.canon p)).arity := by rw [ih]; exact h2
       rw [field_of_arity hc h1, field_of_arity hc h2]
-      simp only [ih]
+      simp only [ih] <;> rfl
 
 /-- **The store through X5: opening loses no valuation.** A well-typed coherent valuation that holds
 for a branch holds for the branch with a single-constructor ID opened with its one constructor,
@@ -397,7 +397,7 @@ theorem decision_sole {D : DecisionMap} (hC : Compatible S D) {p : ID} {k a' : N
     cases ha
     match k, hfs with
     | 0, hfs =>
-      simp only [TypeCode.ctors, List.getElem?_cons_zero, Option.some.injEq] at hfs
+      simp only [TypeCode.ctors, nth_cons_zero, Option.some.injEq] at hfs
       subst hfs
       simpa using hlen.symm
 
@@ -413,14 +413,14 @@ theorem prepareID_ok_of_solePath {L : AtomLog} : ∀ (x : ID), SolePath S x → 
     simp only [prepareID, h₁]
     cases hd : D₁.decision p with
     | none =>
-      simp only [hty, Option.bind_some, ha, ht, if_true]
+      simp only [hty, Option.bind_some, ha, ht, ite_true]
       exact ⟨_, rfl⟩
     | some d =>
       cases d with
       | ctor k a' =>
         have := decision_sole hV₁.compat hd hty ha
         subst this
-        simp only [ht, if_true]
+        simp only [ht, ite_true]
         exact ⟨_, rfl⟩
       | alias j => exact absurd hd (lookup_canon_ne_alias hV₁.ws p j)
 
@@ -442,7 +442,7 @@ theorem preparePost_ok_of_solePath {b : Branch} (hV : b.Valid S) {a : LinAtom}
   obtain ⟨D', hD'⟩ := prepareRefs_ok_of_solePath a.refs (fun x hx => (h x hx).1) hV0
   have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
     List.all_eq_true.mpr fun x hx => by simp [(h x hx).2]
-  exact ⟨D', by simp only [preparePost, hD', hall, if_true]⟩
+  exact ⟨D', by simp only [preparePost, hD', hall, ite_true]⟩
 
 end Sole
 

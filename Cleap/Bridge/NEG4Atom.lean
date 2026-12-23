@@ -64,7 +64,7 @@ theorem sumRead_of_coeffSum {x : ID} {read : ID → Option Nat} {n : Nat} (hx : 
     unfold coeffSum at h
     by_cases hy : y = x
     · subst hy
-      rw [if_pos rfl] at h
+      rw [ite_eq_left rfl] at h
       cases hts : coeffSum y ts with
       | error e => rw [hts] at h; cases h
       | ok d =>
@@ -72,7 +72,7 @@ theorem sumRead_of_coeffSum {x : ID} {read : ID → Option Nat} {n : Nat} (hx : 
         show (match read y, LinAtom.sumRead read ts with
           | some n, some s => some (c' * n + s) | _, _ => none) = _
         rw [hx, sumRead_of_coeffSum hx hts, Int.add_mul]
-    · rw [if_neg hy] at h; cases h
+    · rw [ite_eq_right hy] at h; cases h
 
 theorem sumRead_none {x : ID} {read : ID → Option Nat} (hx : read x = none) :
     ∀ {ts : List (ID × Int)} {c : Int}, ts ≠ [] → coeffSum x ts = .ok c →
@@ -85,7 +85,7 @@ theorem sumRead_none {x : ID} {read : ID → Option Nat} (hx : read x = none) :
       show (match read y, LinAtom.sumRead read ts with
         | some n, some s => some (c' * n + s) | _, _ => none) = none
       rw [hx]
-    · rw [if_neg hy] at h; cases h
+    · rw [ite_eq_right hy] at h; cases h
 
 theorem coeffSum_nil_ne {x : ID} {ts : List (ID × Int)} {c : Int} (h : coeffSum x ts = .ok c)
     (hc : c ≠ 0) : ts ≠ [] := by
@@ -188,7 +188,7 @@ theorem toLin_ofLin (x : ID) : ∀ {b : Lin} {a : LinAtom}, ofLin x b = some a �
         simp only [toLin, coeffSum]
         show Except.ok (divSingleton 1 (l + 1)) = _
         unfold divSingleton
-        rw [Nat.mod_one, if_pos rfl, Nat.div_one]
+        rw [Nat.mod_one, ite_eq_left rfl, Nat.div_one]
     · cases h
 
 /-! ## Axioms (acceptance 1: no classical axiom in B6) -/

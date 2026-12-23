@@ -40,7 +40,7 @@ pair hole in scope with the pair's type code (P12.5). -/
 inductive LG (S : TypingCtx) : Scope → Prod.L α β → Prop
   | mk {Γ : Scope} {x : α} {y : β} : LegalS S Γ x → LegalS S Γ y → LG S Γ (.mk x y)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Prod.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → LG S ((i, a) :: Γ) (alts k)) → LG S Γ (.choice i ars alts)
+      (∀ k a, nth ars k = some a → LG S ((i, a) :: Γ) (alts k)) → LG S Γ (.choice i ars alts)
   | fail {Γ : Scope} : LG S Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i →
       typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β)) →

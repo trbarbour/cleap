@@ -91,16 +91,16 @@ theorem ends_spec : ∀ {cs : List Int} {i p q : Nat} {x : List Nat}, 0 < i → 
         intro j hj
         unfold numFrom
         by_cases h0 : j = 0
-        · rw [if_pos h0, if_pos h0]
-        · rw [if_neg h0, if_neg h0]
+        · rw [ite_eq_left h0, ite_eq_left h0]
+        · rw [ite_eq_right h0, ite_eq_right h0]
           obtain ⟨m, rfl⟩ : ∃ m, j = i + 1 + m := by
             rcases hj with hj | hj
             · exact absurd hj h0
             · exact ⟨j - (i + 1), (Nat.add_sub_of_le hj.1).symm⟩
           rw [Nat.add_sub_cancel_left, show i + 1 + m - i = m + 1 by omega]; rfl
       have here : numFrom i (x :: xs) i = x := by
-        unfold numFrom; rw [if_neg (by omega), Nat.sub_self]; rfl
-      have zero : numFrom i (x :: xs) 0 = 0 := if_pos rfl
+        unfold numFrom; rw [ite_eq_right (by omega), Nat.sub_self]; rfl
+      have zero : numFrom i (x :: xs) 0 = 0 := ite_eq_left rfl
       rw [shift p' hp, shift q' hq] at hd
       have wide : ∀ j, (j = 0 ∨ i + 1 ≤ j ∧ j < i + 1 + cs.length) → (j = 0 ∨ i ≤ j ∧ j < i + (c :: cs).length) := by
         intro j hj
@@ -282,7 +282,7 @@ theorem edge_le_best {d : List Int} {x : Nat} : ∀ {g : List Edge} {e : Edge}, 
   | f :: g, e, h, hx => by
     unfold best
     cases h with
-    | head => rw [if_pos hx]; omega
+    | head => rw [ite_eq_left hx]; omega
     | tail _ h =>
       have := edge_le_best (d := d) h hx
       split <;> omega
@@ -455,7 +455,7 @@ theorem trace_walk {g : List Edge} {n : Nat} (hg : WF n g) : ∀ {k x : Nat}, x 
     obtain ⟨y, w, h1, h2, h3, h4, h5⟩ := trace_walk hg hsrc rise m (Nat.le_of_succ_le_succ hm)
     refine ⟨y, e.w + w, ?_, h2, ?_, ?_, ?_⟩
     · rw [ht, List.take_succ_cons]
-      simp only [walk?, he, hd, if_true, h1, Option.map_some]
+      simp only [walk?, he, hd, ite_true, h1, Option.map_some]
     · rw [Nat.add_sub_add_right]; omega
     · rw [Nat.add_sub_add_right]; exact h4
     · rw [ht, List.length_cons]; exact Nat.succ_le_succ h5
@@ -607,7 +607,7 @@ theorem state_zero {n : Nat} {gs : List Con} {k : Nat} (hl : ∀ c ∈ gs, c.cs.
     obtain ⟨h2, h3⟩ := hg e he
     unfold Edge.holds at h1 ⊢
     show (if e.src < n + 1 then d e.src - d 0 else 0) + e.w ≤ if e.dst < n + 1 then d e.dst - d 0 else 0
-    rw [if_pos h2, if_pos h3]
+    rw [ite_eq_left h2, ite_eq_left h3]
     have h1 : d e.src + e.w ≤ d e.dst := h1
     omega
   have h0 : ∀ x, 0 ≤ v x := by
@@ -625,7 +625,7 @@ theorem state_zero {n : Nat} {gs : List Con} {k : Nat} (hl : ∀ c ∈ gs, c.cs.
   have h1 := state_le hg hv h0 k (Nat.succ_pos n)
   have h2 : v 0 = 0 := by
     show (if 0 < n + 1 then d 0 - d 0 else 0) = 0
-    rw [if_pos (Nat.succ_pos n), Int.sub_self]
+    rw [ite_eq_left (Nat.succ_pos n), Int.sub_self]
   have h3 := state_nonneg (edges n gs) (k := k) (Nat.succ_pos n)
   omega
 

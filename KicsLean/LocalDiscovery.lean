@@ -357,9 +357,9 @@ theorem witnessed_of_derivation (closer : List Atom → Option Comb) (slice : Na
   obtain ⟨m, hm⟩ := refSolverC_staged closer hρ hr k hk
   refine ⟨b.log.expand b.map m, mem_searchP_of (refSolverC closer r) slice hx ?_, hD.1.holds_end⟩
   unfold leafLabel
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true), hE]
   simp only
-  rw [if_neg (by rw [all_closed_false_of_model hm]; exact Bool.false_ne_true), hm]
+  rw [ite_eq_right (by rw [all_closed_false_of_model hm]; exact Bool.false_ne_true), hm]
 
 end Combined
 

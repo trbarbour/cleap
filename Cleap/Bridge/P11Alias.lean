@@ -276,7 +276,7 @@ theorem m6_semA (σ : Valuation) (n : Nat) (b : N × N) :
     obtain ⟨b₁, b₂⟩ := b
     by_cases ht : qaAtom.truth σ = true
     · by_cases ha : (Constraint.bind bind6).holds σ = true
-      · rw [if_pos ht, if_pos ha, mk2_semA]
+      · rw [ite_eq_left ht, ite_eq_left ha, mk2_semA]
         have he := (bind6_holds σ).mp ha
         constructor
         · rintro ⟨hc, h₁, h₂⟩
@@ -284,11 +284,11 @@ theorem m6_semA (σ : Valuation) (n : Nat) (b : N × N) :
           exact ⟨Nat.add_one_ne_zero n, hc, ht, he, h₁, toVal_inj (Option.some.inj h₂)⟩
         · rintro ⟨-, hc, -, -, h₁, h₂⟩
           exact ⟨hc, h₁, by rw [← he, h₁]; exact congrArg _ (congrArg _ h₂)⟩
-      · rw [if_pos ht, if_neg ha]
+      · rw [ite_eq_left ht, ite_eq_right ha]
         constructor
         · rintro ⟨-, h⟩; cases h
         · rintro ⟨-, -, -, he, -⟩; exact absurd ((bind6_holds σ).mpr he) ha
-    · rw [if_neg ht]
+    · rw [ite_eq_right ht]
       constructor
       · rintro ⟨-, h⟩; cases h
       · rintro ⟨-, -, h, -⟩; exact absurd h ht
@@ -320,7 +320,7 @@ theorem σkj_wellTyped {S : TypingCtx}
     (k j : Nat) : WellTypedValuation S (σkj k j) :=
   wellTyped_ofRootsT fun p s h => by
     obtain ⟨rfl, rfl⟩ := hS h
-    simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
+    simp only [ite_eq_left, matchesTypeCode, Bool.and_eq_true]
     exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **M6's joint answers**: the diagonal `(k, k)`, `k ≥ 1`. -/
@@ -491,9 +491,9 @@ theorem m8_noValue (σ : Valuation) (n : Nat) (b : N × N) :
           rw [← he, hk] at h0
           cases Option.some.inj h0
           exact absurd h1 (by decide)
-        · rw [if_pos ht, if_pos ha, if_neg h8] at h2; cases h2
-      · rw [if_pos ht, if_neg ha] at h2; cases h2
-    · rw [if_neg ht] at h2; cases h2
+        · rw [ite_eq_left ht, ite_eq_left ha, ite_eq_right h8] at h2; cases h2
+      · rw [ite_eq_left ht, ite_eq_right ha] at h2; cases h2
+    · rw [ite_eq_right ht] at h2; cases h2
 
 /-- **G7, the second statement: M8's source soundness**, so nothing spurious is represented: no
 candidate of any round of any schedule represents anything. A plain theorem, not registered: no

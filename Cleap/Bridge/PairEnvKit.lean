@@ -390,7 +390,7 @@ theorem le_env : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.roots.Nodup
     have hb : DerivesB _ ρ := hb'.1
     have hp : g p = gr (α := α) (HoleScalar.top α w) := by
       rw [hg p (show p ∈ p :: r.roots from List.mem_cons_self)]; show upd _ p _ p = _
-      unfold upd; rw [if_pos rfl]
+      unfold upd; rw [ite_eq_left rfl]
     have hnd : p ∉ r.roots ∧ r.roots.Nodup := List.nodup_cons.mp hn
     refine Cleap.Source.Env.Le.cons ?_ (r.le_env hnd.2 ρ hb f g fun q hq => ?_)
     · show w ⊑ valOf (a := a) (Valuation.ofRoots g) (hole (α := α) (.prog p))
@@ -399,7 +399,7 @@ theorem le_env : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.roots.Nodup
     · rw [hg q (show q ∈ p :: r.roots from List.mem_cons_of_mem _ hq)]
       show upd _ p _ q = _
       unfold upd
-      rw [if_neg (fun (e : q = p) => hnd.1 (e ▸ hq))]
+      rw [ite_eq_right (fun (e : q = p) => hnd.1 (e ▸ hq))]
   | _, _, .failed r, hn, .cons w ρ, hb', f, g, hg => by
     have hb : DerivesB _ ρ := hb'.1
     rw [Derives.failed_iff.mp hb'.2]
@@ -638,7 +638,7 @@ theorem FCA.priv {X : Roots} {E : Valuation → Env Γ} {body : Tm (a' :: Γ) a}
     show merge [p] (Valuation.ofRoots f) σ₀ (.prog p) = _
     rw [merge_left [p] _ σ₀ (.prog p) (List.mem_singleton_self p)]
     show upd _ p _ p = _
-    unfold upd; rw [if_pos rfl]
+    unfold upd; rw [ite_eq_left rfl]
   have hle : Env.Le (.cons w (E σ₀)) (extE α' p E σ) := by
     refine Cleap.Source.Env.Le.cons ?_ ?_
     · rw [valOf_hole (α := α') hpv]; exact HoleScalar.le_top w
@@ -772,7 +772,7 @@ end Cleap.Bridge.PairEnvKit
 
 /-- info: 'Cleap.Bridge.PairEnvKit.Real.realise' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.Real.realise
-/-- info: 'Cleap.Bridge.PairEnvKit.FCA.priv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvKit.FCA.priv' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.FCA.priv
 /-- info: 'Cleap.Bridge.PairEnvKit.GC.var_const' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.GC.var_const

@@ -92,9 +92,9 @@ theorem σpq_wellTyped (a b : Nat) : WellTypedValuation ip.ctx (σpq a b) :=
   wellTyped_ofRootsT fun p s h => by
     obtain ⟨hp, rfl⟩ := ip_ctx_data h
     rcases hp with rfl | rfl
-    · simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
+    · simp only [ite_eq_left, matchesTypeCode, Bool.and_eq_true]
       exact ⟨AtomPaired.matchesTypeCode_num 1, AtomPaired.matchesTypeCode_num 0⟩
-    · simp only [if_neg (show ([1] : List Nat) ≠ [0] by decide), if_pos, matchesTypeCode,
+    · simp only [ite_eq_right (show ([1] : List Nat) ≠ [0] by decide), ite_eq_left, matchesTypeCode,
         Bool.and_eq_true]
       exact ⟨AtomPaired.matchesTypeCode_num a, AtomPaired.matchesTypeCode_num b⟩
 

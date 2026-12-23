@@ -378,7 +378,7 @@ info: 'Cleap.Bridge.LeastPoint.refutes_sound' depends on axioms: [propext, Quot.
 #guard_msgs in
 #print axioms LeastPoint.refutes_sound
 /--
-info: 'Cleap.Bridge.LeastPoint.search_found' does not depend on any axioms
+info: 'Cleap.Bridge.LeastPoint.search_found' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms LeastPoint.search_found

@@ -101,13 +101,13 @@ theorem σ₂_admissible : KicsLean.Admissible succFree.ctx σ₂ := by
       · cases ht
         rw [σ₁, Cleap.Bridge.Graph.canonAt_root] at h'
         exact absurd h' (by decide)
-      · simp only [σ₂, hi, ht, if_false]
+      · simp only [σ₂, hi, ht, ite_false]
         exact σ₁_admissible.1 i t h'
   · by_cases hi : i = .arg 1 (.prog [0])
     · subst hi
       have hp : succFree.ctx [0] = some (.data .nat) := succFree.pubTyped
       simp [KicsLean.typeCodeOf, hp, KicsLean.TypeCode.field] at hs
-    · simp only [σ₂, hi, if_false]
+    · simp only [σ₂, hi, ite_false]
       exact σ₁_admissible.2 i s hs
 
 /-- **T1.** The two valuations hold the same numeral at the public root and do not agree on the
@@ -123,7 +123,7 @@ theorem t1_same_answers :
     rw [σ₁, Cleap.Bridge.Graph.canonAt_root, Cleap.Bridge.Graph.gval_numeral]
   refine ⟨h0, fun hag => ?_, Cleap.Bridge.Graph.srcGraph_root h0, ?_⟩
   · have h := hag (.arg 1 (.prog [0])) (List.Mem.head _)
-    simp only [σ₂, if_true] at h
+    simp only [σ₂, ite_true] at h
     revert h
     decide
   · rintro v (h | h)
@@ -401,8 +401,7 @@ error: Unknown identifier `leafQ.cmpAt`
 open Lean in
 /-- The constants among `cs` that the value of `d` uses directly. -/
 def directDeps (d : Name) (cs : List Name) : MetaM (List Name) := do
-  let some v := (← getConstInfo d).value? | throwError "no value"
-  let used := v.getUsedConstants
+  let used ← Cleap.Meta.bodyUses d
   return cs.filter used.contains
 
 open Lean in

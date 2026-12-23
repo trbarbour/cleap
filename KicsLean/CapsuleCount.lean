@@ -106,19 +106,19 @@ def countStep {β : Type} [DecidableEq β] (v : β) (n : Nat) (x : β) : Nat :=
 theorem countStep_rightComm {β : Type} [DecidableEq β] (v : β) : RightComm (countStep v) := by
   intro b x y
   unfold countStep
-  rcases (inferInstance : Decidable (x = v)) with hx | hx <;>
-    rcases (inferInstance : Decidable (y = v)) with hy | hy <;>
-    simp only [hx, hy, if_false, if_true]
+  by_cases hx : x = v <;> by_cases hy : y = v <;>
+    simp only [hx, hy, ite_false, ite_true]
 
 theorem foldl_countStep_ge {β : Type} [DecidableEq β] (v : β) :
     ∀ (l : List β) (b : Nat), b ≤ l.foldl (countStep v) b
   | [], _ => Nat.le_refl _
   | x :: l, b => by
     show b ≤ l.foldl (countStep v) (countStep v b x)
-    rcases (inferInstance : Decidable (x = v)) with hx | hx
-    · have e : countStep v b x = b := if_neg hx
+    rcases Decidable.em (x = v) with hx | hx
+    rotate_left
+    · have e : countStep v b x = b := ite_eq_right hx
       rw [e]; exact foldl_countStep_ge v l b
-    · have e : countStep v b x = b + 1 := if_pos hx
+    · have e : countStep v b x = b + 1 := ite_eq_left hx
       rw [e]; exact Nat.le_trans (Nat.le_succ b) (foldl_countStep_ge v l (b + 1))
 
 theorem foldl_countStep_lt {β : Type} [DecidableEq β] (v : β) :
@@ -126,8 +126,9 @@ theorem foldl_countStep_lt {β : Type} [DecidableEq β] (v : β) :
   | [], b => ⟨fun h => absurd h (Nat.lt_irrefl b), fun h => nomatch h⟩
   | x :: l, b => by
     show b < l.foldl (countStep v) (countStep v b x) ↔ v ∈ x :: l
-    rcases (inferInstance : Decidable (x = v)) with hx | hx
-    · have e : countStep v b x = b := if_neg hx
+    rcases Decidable.em (x = v) with hx | hx
+    rotate_left
+    · have e : countStep v b x = b := ite_eq_right hx
       rw [e, foldl_countStep_lt v l b]
       constructor
       · exact List.mem_cons_of_mem x
@@ -135,7 +136,7 @@ theorem foldl_countStep_lt {β : Type} [DecidableEq β] (v : β) :
         rcases List.mem_cons.mp h with h | h
         · exact absurd h.symm hx
         · exact h
-    · have e : countStep v b x = b + 1 := if_pos hx
+    · have e : countStep v b x = b + 1 := ite_eq_left hx
       rw [e]
       exact ⟨fun _ => hx ▸ List.mem_cons_self,
         fun _ => Nat.lt_of_lt_of_le (Nat.lt_succ_self b) (foldl_countStep_ge v l (b + 1))⟩
@@ -374,10 +375,10 @@ theorem searchRounds_append (P : Program α) (budget : Nat) :
       cases ns with
       | nil =>
         simp only [searchRounds] at he
-        rw [if_neg hn] at he
+        rw [ite_eq_right hn] at he
         exact absurd he hn
       | cons n' ns' =>
-        rw [if_neg hn] at he
+        rw [ite_eq_right hn] at he
         exact searchRounds_append P budget (n' :: ns') rest _ (List.cons_ne_nil _ _) he
 
 /-- A run that finishes at its last round `n` gives the same answers and flags when `n` is
@@ -395,14 +396,14 @@ theorem searchRounds_last (P : Program α) (budget : Nat) {n n' : Nat}
     simp only [List.nil_append, searchRounds, Bool.true_and] at he ⊢
     have hex : (searchAt P n budget).flags.exhaustive = true := by
       split at he <;> exact he
-    rw [hn hex, if_pos hex, if_pos hex]
+    rw [hn hex, ite_eq_left hex, ite_eq_left hex]
     exact ⟨rfl, rfl⟩
   | p :: ps, ys, acc, he => by
     simp only [List.cons_append, searchRounds, Bool.true_and] at he ⊢
     split
     · exact ⟨rfl, rfl⟩
     · rename_i hp
-      rw [if_neg hp] at he
+      rw [ite_eq_right hp] at he
       exact searchRounds_last P budget hn ps ys _ he
 
 theorem log2_mono {k k' : Nat} (hk0 : k ≠ 0) (hk : k ≤ k') : k.log2 ≤ k'.log2 := by
@@ -419,7 +420,7 @@ def powers (k : Nat) : List Nat := (List.range (Nat.log2 k + 1)).map (2 ^ ·)
 theorem rounds_pos {k : Nat} (hk : k ≠ 0) :
     rounds k = if (powers k).contains k then powers k else powers k ++ [k] := by
   unfold rounds powers
-  rw [if_neg hk]
+  rw [ite_eq_right hk]
 
 theorem powers_prefix {k k' : Nat} (hk0 : k ≠ 0) (hk : k ≤ k') :
     ∃ d, powers k' = powers k ++ (List.range d).map (fun i => 2 ^ (k.log2 + 1 + i)) := by
@@ -484,10 +485,10 @@ theorem rounds_extend {k k' : Nat} (hk : k ≤ k') :
           rfl
         have hm : k ≤ 2 ^ (k.log2 + 1) := Nat.le_of_lt Nat.lt_log2_self
         cases hc' : (powers k').contains k' with
-        | true => exact ⟨powers k, _, _, rfl, by rw [if_pos rfl]; exact hd', hm⟩
+        | true => exact ⟨powers k, _, _, rfl, by rw [ite_eq_left rfl]; exact hd', hm⟩
         | false =>
           exact ⟨powers k, _, _, rfl, by
-            rw [if_neg (by simp only [Bool.false_eq_true, not_false_eq_true]), hd',
+            rw [ite_eq_right (by simp only [Bool.false_eq_true, not_false_eq_true]), hd',
               List.append_assoc]; rfl, hm⟩
 
 /-- **The search is stable across fuel**: once a run of the actual schedule is exhaustive at

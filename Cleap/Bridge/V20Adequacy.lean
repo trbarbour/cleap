@@ -147,7 +147,7 @@ theorem empty_not_adequate (s : List Nat) :
   intro h
   have := h (fun _ => .zero) (fun _ _ _ _ => .zero) (fun _ _ _ _ => .fail) (fun _ _ _ _ _ f => f.elim)
   rw [AllocRec.recLS_succ, AllocRec.recLS_succ] at this
-  exact KicsLean.N.L.noConfusion this
+  exact nomatch this
 
 /-- And `Invoked` itself is adequate there, with the invocation the empty relation misses. -/
 example (s : List Nat) : Invoked 0 s (.succ .zero) [] 0 0 s .zero := .here
@@ -278,6 +278,6 @@ theorem emptySel_not_adequate (hL : IsCaseL L G) (hG : IsCaseG G) (n : Nat) :
   intro h
   have := h (fun _ => .zero) (fun _ => .fail) id id (fun _ _ f => f.elim)
   rw [caseL_zero hL hG, caseL_zero hL hG] at this
-  exact N.L.noConfusion this
+  exact nomatch this
 
 end Cleap.Bridge.V20Adequacy

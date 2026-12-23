@@ -5,6 +5,7 @@
 **Status: M9.1 to M9.4 complete. T1 to T7 pass, T3 to T7 through the public commands.**
 - **Near the root:** nothing changed.
 - **Axioms:** `propext` and `Quot.sound` only, pinned in `M9Tests`.
+- **Lean 4.36.0:** the step was written on 4.25.0 and brought over after the port. No proof and no reply changed. `search_found` used no axiom and now uses `propext`, since core's `l[i]?` does, which M8's check of a cycle reads its edges with.
 
 ## 1. What the replies say now
 

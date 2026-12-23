@@ -131,7 +131,7 @@ inductive N.L.Legal (S : TypingCtx) : Scope → N.L → Prop
   | zero {Γ : Scope} : N.L.Legal S Γ .zero
   | succ {Γ : Scope} {x : N.L} : N.L.Legal S Γ x → N.L.Legal S Γ (.succ x)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → N.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → N.L.Legal S ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → N.L.Legal S ((i, a) :: Γ) (alts k)) →
       N.L.Legal S Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.Legal S Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → typeCodeOf S i = some .nat → N.L.Legal S Γ (.hole i)
@@ -161,7 +161,7 @@ inductive Bool.L.Legal (S : TypingCtx) : Scope → Bool.L → Prop
   | false {Γ : Scope} : Bool.L.Legal S Γ .false
   | true {Γ : Scope} : Bool.L.Legal S Γ .true
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Bool.L.Legal S ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Bool.L.Legal S ((i, a) :: Γ) (alts k)) →
       Bool.L.Legal S Γ (.choice i ars alts)
   | fail {Γ : Scope} : Bool.L.Legal S Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → typeCodeOf S i = some .bool →
@@ -194,7 +194,7 @@ class LegalShape (L : Type) [NonDet L] where
   LG : TypingCtx → Scope → L → Prop
   weaken : ∀ {S : TypingCtx} {Γ Γ' : Scope} {t : L}, Scope.Sub Γ Γ' → LG S Γ t → LG S Γ' t
   choice : ∀ {S : TypingCtx} {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → L}, InScope Γ i →
-    (∀ k a, ars[k]? = some a → LG S ((i, a) :: Γ) (alts k)) → LG S Γ (NonDet.choice i ars alts)
+    (∀ k a, nth ars k = some a → LG S ((i, a) :: Γ) (alts k)) → LG S Γ (NonDet.choice i ars alts)
   fail : ∀ {S : TypingCtx} {Γ : Scope}, LG S Γ (NonDet.fail : L)
   cut : ∀ {S : TypingCtx} {Γ : Scope}, LG S Γ (NonDet.cut : L)
   guard : ∀ {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : L}, AtomLegal S Γ a →
@@ -225,7 +225,7 @@ theorem LegalS.fail {S : TypingCtx} {Γ : Scope} : LegalS S Γ (NonDet.fail : R)
 theorem LegalS.cut {S : TypingCtx} {Γ : Scope} : LegalS S Γ (NonDet.cut : R) := LegalShape.cut
 
 theorem LegalS.choice {S : TypingCtx} {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → R}
-    (hi : InScope Γ i) (h : ∀ k a, ars[k]? = some a → LegalS S ((i, a) :: Γ) (alts k)) :
+    (hi : InScope Γ i) (h : ∀ k a, nth ars k = some a → LegalS S ((i, a) :: Γ) (alts k)) :
     LegalS S Γ (NonDet.choice i ars alts) := LegalShape.choice hi h
 
 theorem LegalS.guard {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : R}
@@ -600,7 +600,7 @@ theorem AtomRefs.refsOK {S : TypingCtx} {Γ : Scope} {a : LinAtom} (h : AtomRefs
 /-- A decided choice: the branch the map picks extends the scope with the decision's arity. -/
 theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ)
     {i : ID} {d : Decision} (hd : D.lookup (D.canon i) = some d) {ars : List Nat} {k : Nat}
-    (hk : d.pick ars = some k) : ∃ a, ars[k]? = some a ∧ ScopeIn D ((i, a) :: Γ) := by
+    (hk : d.pick ars = some k) : ∃ a, nth ars k = some a ∧ ScopeIn D ((i, a) :: Γ) := by
   match d, hk with
   | .ctor k' a, hk =>
     simp only [Decision.pick] at hk
@@ -614,7 +614,7 @@ theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ)
     · cases hk
 
 theorem Decision.pick_some {d : Decision} {ars : List Nat} {k : Nat} (h : d.pick ars = some k) :
-    ∃ a, ars[k]? = some a := by
+    ∃ a, nth ars k = some a := by
   match d, h with
   | .ctor k' a, h =>
     simp only [Decision.pick] at h
@@ -782,7 +782,7 @@ theorem AtomLegal.prepare {b : Branch} (hV : b.Valid S) {Γ : Scope} (hΓ : Scop
     (fun x hx => (h.refs x hx).1.imp_left (InScope.reach hΓ)) hV0 (fun _ he => he)
   have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
     List.all_eq_true.mpr fun x hx => by simp [(h.refs x hx).2]
-  have hp : preparePost S b.map a = .ok D' := by simp only [preparePost, hD', hall, if_true]
+  have hp : preparePost S b.map a = .ok D' := by simp only [preparePost, hD', hall, ite_true]
   exact ⟨D', hp, (preparePost_spec (b := ⟨b.map, []⟩) (g := .prog []) hV0 rfl hp).2.1⟩
 
 /-- **Z3, agreement (X3).** An atom whose references are all in a scope the map decides is

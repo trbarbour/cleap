@@ -72,10 +72,10 @@ section SemFacts
 variable {R β : Type} [NonDet R] [Semantics R β] [SemTarget R β]
 
 theorem sem_fail_ne {σ : Valuation} {v : β} : Semantics.sem σ (NonDet.fail : R) ≠ .value v := by
-  rw [SemTarget.sem_fail]; exact fun h => Sem.noConfusion h
+  rw [SemTarget.sem_fail]; nofun
 
 theorem sem_cut_ne {σ : Valuation} {v : β} : Semantics.sem σ (NonDet.cut : R) ≠ .value v := by
-  rw [SemTarget.sem_cut]; exact fun h => Sem.noConfusion h
+  rw [SemTarget.sem_cut]; nofun
 
 /-- A value of a choice comes from the branch `σ` chooses. -/
 theorem sem_choice_value {σ : Valuation} {i : ID} {ars : List Nat} {alts : Nat → R} {v : β}
@@ -84,7 +84,7 @@ theorem sem_choice_value {σ : Valuation} {i : ID} {ars : List Nat} {alts : Nat 
   rw [SemTarget.sem_choice] at h
   split at h
   · exact ⟨_, ‹_›, h⟩
-  · exact Sem.noConfusion h
+  · cases h
 
 /-- A value of a guard: the constraint holds. -/
 theorem sem_guard_value {σ : Valuation} {g : ID} {c : Constraint} {x : R} {v : β}
@@ -96,14 +96,14 @@ theorem sem_guard_value {σ : Valuation} {g : ID} {c : Constraint} {x : R} {v : 
 end SemFacts
 
 theorem choose_some {σ : Valuation} {i : ID} {ars : List Nat} {k : Nat}
-    (h : choose σ i ars = some k) : (σ i).index = k ∧ ars[k]? = some (σ i).arity := by
+    (h : choose σ i ars = some k) : (σ i).index = k ∧ nth ars k = some (σ i).arity := by
   unfold choose at h
   split at h
   · cases h; exact ⟨rfl, ‹_›⟩
   · cases h
 
 theorem choose_of {σ : Valuation} {i : ID} {ars : List Nat} {k : Nat}
-    (hk : (σ i).index = k) (ha : ars[k]? = some (σ i).arity) : choose σ i ars = some k := by
+    (hk : (σ i).index = k) (ha : nth ars k = some (σ i).arity) : choose σ i ars = some k := by
   unfold choose; subst hk; simp [ha]
 
 /-! ## Scope predicates -/
@@ -170,7 +170,7 @@ class ScopeShape (L : Type) [NonDet L] where
     Scope.Sub Γ Γ' → SW Gc Γ t → SW Gc Γ' t
   choice : ∀ {Gc : Scope → Constraint → Prop} {Γ : Scope} {i : ID} {ars : List Nat}
     {alts : Nat → L}, InScope Γ i →
-    (∀ k a, ars[k]? = some a → SW Gc ((i, a) :: Γ) (alts k)) →
+    (∀ k a, nth ars k = some a → SW Gc ((i, a) :: Γ) (alts k)) →
     SW Gc Γ (NonDet.choice i ars alts)
   fail : ∀ {Gc : Scope → Constraint → Prop} {Γ : Scope}, SW Gc Γ (NonDet.fail : L)
   cut : ∀ {Gc : Scope → Constraint → Prop} {Γ : Scope}, SW Gc Γ (NonDet.cut : L)
@@ -184,7 +184,7 @@ inductive N.L.SW (Gc : Scope → Constraint → Prop) : Scope → N.L → Prop
   | zero {Γ : Scope} : N.L.SW Gc Γ .zero
   | succ {Γ : Scope} {x : N.L} : N.L.SW Gc Γ x → N.L.SW Gc Γ (.succ x)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → N.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → N.L.SW Gc ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → N.L.SW Gc ((i, a) :: Γ) (alts k)) →
       N.L.SW Gc Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.SW Gc Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → N.L.SW Gc Γ (.hole i)
@@ -255,7 +255,7 @@ inductive Bool.L.SW (Gc : Scope → Constraint → Prop) : Scope → Bool.L → 
   | false {Γ : Scope} : Bool.L.SW Gc Γ .false
   | true {Γ : Scope} : Bool.L.SW Gc Γ .true
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Bool.L.SW Gc ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Bool.L.SW Gc ((i, a) :: Γ) (alts k)) →
       Bool.L.SW Gc Γ (.choice i ars alts)
   | fail {Γ : Scope} : Bool.L.SW Gc Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Bool.L.SW Gc Γ (.hole i)
@@ -926,24 +926,24 @@ theorem rigid2_embed (f : A → B → C) (n : Nat) (a : A) (b : B) :
 theorem rigidDec_embed_pos {p : A → Prop} [DecidablePred p] (f : (a : A) → p a → C)
     (n : Nat) (a : A) (h : p a) : (rigidDec f n (embed a : AL) : CL) = embed (f a h) := by
   unfold rigidDec
-  rw [KnownLaws.known_embed, dif_pos h]
+  rw [KnownLaws.known_embed, dite_eq_left h]
 
 theorem rigidDec_embed_neg {p : A → Prop} [DecidablePred p] (f : (a : A) → p a → C)
     (n : Nat) (a : A) (h : ¬ p a) : (rigidDec f n (embed a : AL) : CL) = NonDet.fail := by
   unfold rigidDec
-  rw [KnownLaws.known_embed, dif_neg h]
+  rw [KnownLaws.known_embed, dite_eq_right h]
 
 theorem rigidDec2_embed_pos {p : A → B → Prop} [∀ a b, Decidable (p a b)]
     (f : (a : A) → (b : B) → p a b → C) (n : Nat) (a : A) (b : B) (h : p a b) :
     (rigidDec2 f n (embed a : AL) (embed b : BL) : CL) = embed (f a b h) := by
   unfold rigidDec2
-  rw [KnownLaws.known_embed, KnownLaws.known_embed, dif_pos h]
+  rw [KnownLaws.known_embed, KnownLaws.known_embed, dite_eq_left h]
 
 theorem rigidDec2_embed_neg {p : A → B → Prop} [∀ a b, Decidable (p a b)]
     (f : (a : A) → (b : B) → p a b → C) (n : Nat) (a : A) (b : B) (h : ¬ p a b) :
     (rigidDec2 f n (embed a : AL) (embed b : BL) : CL) = NonDet.fail := by
   unfold rigidDec2
-  rw [KnownLaws.known_embed, KnownLaws.known_embed, dif_neg h]
+  rw [KnownLaws.known_embed, KnownLaws.known_embed, dite_eq_right h]
 
 /-! ### A2: monotonicity, argument-monotone -/
 
@@ -998,8 +998,8 @@ theorem rigidDec_sw (hG : GcMono Gc) {p : A → Prop} [DecidablePred p]
     ScopeShape.SW Gc Γ (rigidDec f n x : CL) :=
   KnownLaws.known_sw hG hx fun _ _ a => by
     by_cases h : p a
-    · rw [dif_pos h]; exact EmbedLaws.sw_embed _ _ _
-    · rw [dif_neg h]; exact ScopeShape.fail
+    · rw [dite_eq_left h]; exact EmbedLaws.sw_embed _ _ _
+    · rw [dite_eq_right h]; exact ScopeShape.fail
 
 theorem rigidDec2_sw (hG : GcMono Gc) {p : A → B → Prop} [∀ a b, Decidable (p a b)]
     (f : (a : A) → (b : B) → p a b → C) (n : Nat) {Γ : Scope} {x : AL} {y : BL}
@@ -1008,8 +1008,8 @@ theorem rigidDec2_sw (hG : GcMono Gc) {p : A → B → Prop} [∀ a b, Decidable
   KnownLaws.known_sw hG hx fun _ hs a =>
     KnownLaws.known_sw hG (ScopeShape.weaken hG hs hy) fun _ _ b => by
       by_cases h : p a b
-      · rw [dif_pos h]; exact EmbedLaws.sw_embed _ _ _
-      · rw [dif_neg h]; exact ScopeShape.fail
+      · rw [dite_eq_left h]; exact EmbedLaws.sw_embed _ _ _
+      · rw [dite_eq_right h]; exact ScopeShape.fail
 
 variable [GoodScoped AL] [GoodScoped BL] [GoodScoped CL]
 
@@ -1077,10 +1077,10 @@ theorem rigidDec_sound (hσ : Coherent σ) {p : A → Prop} [DecidablePred p]
     ∃ a, ∃ hp : p a, Semantics.sem σ x = .value a ∧ v = f a hp := by
   obtain ⟨a, ha, h⟩ := KnownLaws.known_sound hσ h
   by_cases hp : p a
-  · rw [dif_pos hp, EmbedLaws.sem_embed] at h
+  · rw [dite_eq_left hp, EmbedLaws.sem_embed] at h
     cases h
     exact ⟨a, hp, ha, rfl⟩
-  · rw [dif_neg hp] at h
+  · rw [dite_eq_right hp] at h
     exact absurd h sem_fail_ne
 
 theorem rigidDec2_sound (hσ : Coherent σ) {p : A → B → Prop} [∀ a b, Decidable (p a b)]
@@ -1091,10 +1091,10 @@ theorem rigidDec2_sound (hσ : Coherent σ) {p : A → B → Prop} [∀ a b, Dec
   obtain ⟨a, ha, h⟩ := KnownLaws.known_sound hσ h
   obtain ⟨b, hb, h⟩ := KnownLaws.known_sound hσ h
   by_cases hp : p a b
-  · rw [dif_pos hp, EmbedLaws.sem_embed] at h
+  · rw [dite_eq_left hp, EmbedLaws.sem_embed] at h
     cases h
     exact ⟨a, b, hp, ha, hb, rfl⟩
-  · rw [dif_neg hp] at h
+  · rw [dite_eq_right hp] at h
     exact absurd h sem_fail_ne
 
 /-! ### A5: completeness under a valuation -/
@@ -1121,8 +1121,8 @@ theorem rigidDec_complete (hσ : Coherent σ) {p : A → Prop} [DecidablePred p]
   unfold rigidDec
   rw [KnownLaws.known_complete hσ ha hn]
   by_cases hp : p a
-  · rw [dif_pos hp, dif_pos hp, EmbedLaws.sem_embed]
-  · rw [dif_neg hp, dif_neg hp, SemTarget.sem_fail]
+  · rw [dite_eq_left hp, dite_eq_left hp, EmbedLaws.sem_embed]
+  · rw [dite_eq_right hp, dite_eq_right hp, SemTarget.sem_fail]
 
 theorem rigidDec2_complete (hσ : Coherent σ) {p : A → B → Prop} [∀ a b, Decidable (p a b)]
     (f : (a : A) → (b : B) → p a b → C) {n : Nat} {x : AL} {y : BL} {a : A} {b : B}
@@ -1133,8 +1133,8 @@ theorem rigidDec2_complete (hσ : Coherent σ) {p : A → B → Prop} [∀ a b, 
   unfold rigidDec2
   rw [KnownLaws.known_complete hσ ha hnx, KnownLaws.known_complete hσ hb hny]
   by_cases hp : p a b
-  · rw [dif_pos hp, dif_pos hp, EmbedLaws.sem_embed]
-  · rw [dif_neg hp, dif_neg hp, SemTarget.sem_fail]
+  · rw [dite_eq_left hp, dite_eq_left hp, EmbedLaws.sem_embed]
+  · rw [dite_eq_right hp, dite_eq_right hp, SemTarget.sem_fail]
 
 /-! ### A6: subset of tier 1, general form
 
@@ -1224,7 +1224,7 @@ theorem first_subsetG {σ : Valuation} (hσ : Coherent σ) {n : Nat}
   | .cons x t, v, h => by
     obtain ⟨a, ha, h⟩ := KnownLaws.known_sound hσ h
     obtain ⟨l, h⟩ := List.L.knownG_weak hσ hkw t h
-    have : (headK (a :: l)) = embed a := dif_pos (List.cons_ne_nil a l)
+    have : (headK (a :: l)) = embed a := dite_eq_left (List.cons_ne_nil a l)
     rw [this, EmbedLaws.sem_embed] at h
     cases h
     exact ha

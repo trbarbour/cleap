@@ -31,7 +31,7 @@ def peakKB : IO (Option Nat) := do
   try
     let s ← IO.FS.readFile "/proc/self/status"
     let line? := (s.splitOn "\n").find? (·.startsWith "VmHWM:")
-    return line?.bind fun l => ((l.drop 6).trim.dropRight 3).trim.toNat?
+    return line?.bind fun l => (((l.drop 6).trimAscii.copy).dropEnd 3).trimAscii.copy.toNat?
   catch _ => return none
 
 /-! ## M1: round growth (Q2) -/

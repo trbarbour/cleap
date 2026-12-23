@@ -39,10 +39,10 @@ class AltShape (L : Type) [NonDet L] where
 
 /-! ## Selection stays below the arity -/
 
-theorem lt_length_of_getElem? : ∀ (l : List Nat) (k a : Nat), l[k]? = some a → k < l.length
+theorem lt_length_of_nth : ∀ (l : List Nat) (k a : Nat), nth l k = some a → k < l.length
   | [], _, _, h => by simp at h
   | _ :: _, 0, _, _ => Nat.succ_pos _
-  | _ :: l, k + 1, a, h => Nat.succ_lt_succ (lt_length_of_getElem? l k a h)
+  | _ :: l, k + 1, a, h => Nat.succ_lt_succ (lt_length_of_nth l k a h)
 
 /-- A decision picks a branch of the choice. -/
 theorem Decision.pick_lt {ars : List Nat} : ∀ {d : Decision} {k : Nat}, d.pick ars = some k →
@@ -50,7 +50,7 @@ theorem Decision.pick_lt {ars : List Nat} : ∀ {d : Decision} {k : Nat}, d.pick
   | .ctor j a, k, h => by
     simp only [Decision.pick] at h
     split at h
-    · cases h; exact lt_length_of_getElem? ars j a (by assumption)
+    · cases h; exact lt_length_of_nth ars j a (by assumption)
     · cases h
   | .alias _, _, h => by simp [Decision.pick] at h
 

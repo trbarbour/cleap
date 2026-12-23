@@ -260,15 +260,15 @@ theorem admCert?_guard_of_jointFalse {Γ : Ctx} {a : Ty} {ρ : Env Γ} {g : Tm �
   simp only [admCert?]
   split
   · rfl
-  · rw [if_pos hj]; rfl
+  · rw [ite_eq_left hj]; rfl
 
 /-- **The search is complete for the admissible certificates** (B6): where one exists, it returns
 one (perhaps another). -/
 theorem admCert?_complete {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a}
     (h : AdmA c ρ e) : (admCert? ρ e).isSome = true := by
   induction h with
-  | guardAtom hf => simp only [admCert?, guardHead?, atomFalse_of hf, if_true]; rfl
-  | guardProjAtom hf => simp only [admCert?, guardHead?, atomFalse_of hf, if_true]; rfl
+  | guardAtom hf => simp only [admCert?, guardHead?, atomFalse_of hf, ite_true]; rfl
+  | guardProjAtom hf => simp only [admCert?, guardHead?, atomFalse_of hf, ite_true]; rfl
   | fail => rfl
   | choice _ _ ih₁ ih₂ =>
     simp only [admCert?]
@@ -286,7 +286,7 @@ theorem admCert?_complete {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm �
       · rfl
       · obtain ⟨c', hc⟩ := Option.isSome_iff_exists.mp ih
         rw [hc]; rfl
-  | letFree hj => simp only [admCert?, absCert?.letFree?, hj, if_true]; rfl
+  | letFree hj => simp only [admCert?, absCert?.letFree?, hj, ite_true]; rfl
   | caseZero hx _ ih =>
     simp only [admCert?, hx]
     obtain ⟨c', hc⟩ := Option.isSome_iff_exists.mp ih
@@ -557,21 +557,21 @@ returns one (B4). -/
 theorem rootCert?_complete {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a}
     (h : AdmA c ρ e) : (rootCert? c.root ρ e).isSome = true := by
   cases h with
-  | guardAtom hf => simp only [rootCert?, guardHead?, atomFalse_of hf, if_true]; rfl
-  | guardProjAtom hf => simp only [rootCert?, guardHead?, atomFalse_of hf, if_true]; rfl
+  | guardAtom hf => simp only [rootCert?, guardHead?, atomFalse_of hf, ite_true]; rfl
+  | guardProjAtom hf => simp only [rootCert?, guardHead?, atomFalse_of hf, ite_true]; rfl
   | fail => rfl
   | choice h₁ h₂ =>
     obtain ⟨c₁, e₁⟩ := Option.isSome_iff_exists.mp (admCert?_complete h₁)
     obtain ⟨c₂, e₂⟩ := Option.isSome_iff_exists.mp (admCert?_complete h₂)
-    simp only [Cert.root, rootCert?, if_true, e₁, e₂]; rfl
+    simp only [Cert.root, rootCert?, ite_true, e₁, e₂]; rfl
   | guardJoint h =>
     have hj := jointFalse_iff.mpr h
     obtain ⟨g, e', rfl⟩ := jointFalse_guard hj
-    simp only [Cert.root, rootCert?, hj, if_true]; rfl
+    simp only [Cert.root, rootCert?, hj, ite_true]; rfl
   | guardBody h =>
     obtain ⟨c', e'⟩ := Option.isSome_iff_exists.mp (admCert?_complete h)
     simp only [Cert.root, rootCert?, e']; rfl
-  | letFree hj => simp only [Cert.root, rootCert?, if_true, absCert?.letFree?, hj]; rfl
+  | letFree hj => simp only [Cert.root, rootCert?, ite_true, absCert?.letFree?, hj]; rfl
   | caseZero hx h =>
     obtain ⟨c', e'⟩ := Option.isSome_iff_exists.mp (admCert?_complete h)
     simp only [Cert.root, rootCert?, hx, e']; rfl
@@ -651,7 +651,7 @@ theorem firstFalse_agree {Γ Δ : Ctx} {r : Cleap.Source.Ren Γ Δ} {ρ : Env Γ
     cases hh : c.holds? ρ with
     | false => rfl
     | true =>
-      simp only [if_true]
+      simp only [ite_true]
       rw [firstFalse_agree fun c' hc' => h c' (by
         show c' ∈ c :: _
         rw [hh]; exact .tail _ hc')]

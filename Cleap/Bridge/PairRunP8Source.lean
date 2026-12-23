@@ -123,7 +123,7 @@ theorem typeCodeOf_ctxP : ∀ (i : ID) (s : TypeCode), typeCodeOf ctxP i = some 
         cases h
         refine ⟨rfl, fun k => ?_⟩
         obtain ⟨m, hm⟩ := hm k
-        show ∃ m', ((σk k i).args[0]?).getD (num 0) = num m'
+        show ∃ m', KicsLean.nthD (σk k i).args 0 (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩

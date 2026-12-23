@@ -22,10 +22,10 @@ theorem toNat_n : ∀ k, toNat (n k) = k
 theorem monus_isSome (a b : Nat) : b ≤ a ↔ (Op2.eval .monus a b).isSome = true := by
   show b ≤ a ↔ (if b ≤ a then some (a - b) else none).isSome = true
   by_cases h : b ≤ a
-  · rw [if_pos h]; exact ⟨fun _ => rfl, fun _ => h⟩
-  · rw [if_neg h]; exact ⟨fun h' => absurd h' h, fun h' => nomatch h'⟩
+  · rw [ite_eq_left h]; exact ⟨fun _ => rfl, fun _ => h⟩
+  · rw [ite_eq_right h]; exact ⟨fun h' => absurd h' h, fun h' => nomatch h'⟩
 
-theorem monus_some {a b : Nat} (h : b ≤ a) : Op2.eval .monus a b = some (a - b) := if_pos h
+theorem monus_some {a b : Nat} (h : b ≤ a) : Op2.eval .monus a b = some (a - b) := ite_eq_left h
 
 instance subP_monus : CheckedOp .monus N.zero N.succ (fun a b => toNat b ≤ toNat a)
     (fun a b h => Cleap.Tests.Precondition.subP a b h) :=

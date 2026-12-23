@@ -209,7 +209,7 @@ theorem dot_setAt : ∀ (cs : List Int) (i a : Nat) (xs : List Nat), cs.length =
     dot cs (setAt i a xs) = dot cs xs + cAt cs i * (if i < xs.length then (a : Int) - at0 xs i else 0)
   | [], i, a, [], _ => by cases i <;> simp [dot, cAt]
   | c :: cs, 0, a, x :: xs, _ => by
-    simp only [setAt, dot, cAt, at0, List.length_cons, Nat.zero_lt_succ, if_true, Int.mul_sub]; omega
+    simp only [setAt, dot, cAt, at0, List.length_cons, Nat.zero_lt_succ, ite_true, Int.mul_sub]; omega
   | c :: cs, i + 1, a, x :: xs, h => by
     simp only [setAt, dot, cAt, at0, List.length_cons, Nat.add_lt_add_iff_right,
       dot_setAt cs i a xs (Nat.succ.inj h)]; omega
@@ -219,8 +219,8 @@ theorem fix_holds_back {i a : Nat} {c : Con} {x : List Nat} (hl : c.cs.length = 
     (h : (c.fix i a).holds x = true) : c.holds (setAt i a x) = true := by
   simp only [Con.holds, Con.fix, decide_eq_true_eq, dot_addAt _ _ _ _ hl, dot_setAt _ _ _ _ hl, hl] at h ⊢
   by_cases hi : i < x.length
-  · simp only [hi, if_true, Int.neg_mul, Int.mul_sub] at h ⊢; omega
-  · simp only [hi, if_false] at h ⊢
+  · simp only [hi, ite_true, Int.neg_mul, Int.mul_sub] at h ⊢; omega
+  · simp only [hi, ite_false] at h ⊢
     rw [cAt_ge (by omega)] at h; omega
 
 theorem single?_lt : ∀ {cs : List Int} {i : Nat} {c : Int}, single? cs = some (i, c) → i < cs.length
@@ -294,7 +294,7 @@ theorem fix_two {c : Con} {i a : Nat} (hl : c.cs.length = 2) (hi : i < 2) :
     match i, hi with
     | 0, _ =>
       simp only [Con.fix, cAt, addAt, oneNeg, nonneg, List.all_nil, Int.add_left_neg]
-      rw [if_neg (Int.lt_irrefl 0)]
+      rw [ite_eq_right (Int.lt_irrefl 0)]
       split <;> rfl
     | 1, _ =>
       simp only [Con.fix, cAt, addAt, oneNeg, nonneg, List.all_cons, List.all_nil, Int.add_left_neg]
@@ -338,7 +338,7 @@ theorem source_complete {Γ : Ctx} {a : Ty} {body : Tm Γ a} (ha : WitnessLaw.ap
     {input : Inp Γ} (hρ : EnvTotal (Inp.env input)) :
     source body input = none ↔ ¬ ∃ v, Total v ∧ Derives (Inp.env input) body v := by
   unfold source
-  rw [if_pos ha]
+  rw [ite_eq_left ha]
   exact WitnessLaw.source_complete ha hρ
 
 /-! ## Why there is no answer (X5) -/

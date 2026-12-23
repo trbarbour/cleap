@@ -119,13 +119,13 @@ def mkEmbed (t : Name) : MetaM Name := do
   let rv ← getConstInfoRec recName
   let name := liftedTypeName t ++ `embed
   -- Levels: the motive's universe first (motives return `Type`), parameters at `Type`.
-  let lvls := rv.levelParams.map fun _ => levelZero
+  let lvls := rv.levelParams.map fun _ => Level.zero
   let lvls := match lvls with
     | [] => []
-    | _ :: rest => if rv.levelParams.length > iv.levelParams.length then levelOne :: rest else lvls
+    | _ :: rest => if rv.levelParams.length > iv.levelParams.length then Level.one :: rest else lvls
   let pnames ← typeParams iv
   let tyDecls (suffix : String) : Array (Name × BinderInfo × (Array Expr → MetaM Expr)) :=
-    pnames.map fun n => (n.appendAfter suffix, BinderInfo.implicit, fun _ => pure (mkSort levelOne))
+    pnames.map fun n => (n.appendAfter suffix, BinderInfo.implicit, fun _ => pure (mkSort Level.one))
   withLocalDecls (tyDecls "") fun αs => do
   withLocalDecls (tyDecls "'") fun βs => do
   let eDecls : Array (Name × BinderInfo × (Array Expr → MetaM Expr)) :=

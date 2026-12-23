@@ -184,7 +184,7 @@ theorem srcLin_ok {Γ : Ctx} (ρ : Env Γ) {c : Atom (.nat :: Γ)} (h : atomOk c
   cases hr : (split ρ c.ts).rest with
   | none => exact ⟨_, rfl⟩
   | some s =>
-    simp only [split_yreads, h.1, if_true, split_coeff]
+    simp only [split_yreads, h.1, ite_true, split_coeff]
     exact boundRelS_ok _ _ h.2
 
 theorem bounds_ok {Γ : Ctx} (ρ : Env Γ) :
@@ -232,7 +232,7 @@ theorem resVal_total {Δ : Ctx} {isPub : (c : Ty) → Var Δ c → Bool} {σ : E
             obtain ⟨a, rfl⟩ := ht.exists_ofNat
             obtain ⟨b, hb⟩ := (envTotal_get x hσ).exists_ofNat
             refine ⟨Val.ofNat (b + a), ?_, Total.ofNat _⟩
-            simp only [resVal, h.1, if_true, hw, Option.bind_some, PairSound.num?_ofNat, hb]
+            simp only [resVal, h.1, ite_true, hw, Option.bind_some, PairSound.num?_ofNat, hb]
           | _ => intro h; simp [pureRes] at h
         | there _ => intro h; simp [pureRes] at h
       | _ => intro h; simp [pureRes] at h
@@ -272,7 +272,7 @@ theorem lawOne_decides {Γ : Ctx} {a : Ty} {ρ : Env Γ} (hρ : EnvTotal ρ) :
         · rename_i hr; rw [hw] at hr; cases hr
         · rename_i w' hr
           rw [hw] at hr; cases hr
-          rw [dif_pos ((isTotal_iff w).mpr ht)]
+          rw [dite_eq_left ((isTotal_iff w).mpr ht)]
           rfl
   · cases h
 

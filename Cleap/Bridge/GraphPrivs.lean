@@ -164,19 +164,19 @@ theorem realPrivs_p₁ (hne : p₁ ≠ p₂) : realPrivs S σ₀ p₁ g₁ p₂ 
   show merge [p₁, p₂] _ σ₀ (.prog p₁) = _
   rw [Cleap.Bridge.PairFrame.merge_left [p₁, p₂] _ σ₀ (.prog p₁) (List.mem_cons_self ..)]
   show upd (upd (base S) p₁ g₁) p₂ g₂ p₁ = _
-  unfold upd; rw [if_neg hne, if_pos rfl]
+  unfold upd; rw [ite_eq_right hne, ite_eq_left rfl]
 
 theorem realPrivs_p₂ : realPrivs S σ₀ p₁ g₁ p₂ g₂ (.prog p₂) = g₂ := by
   show merge [p₁, p₂] _ σ₀ (.prog p₂) = _
   rw [Cleap.Bridge.PairFrame.merge_left [p₁, p₂] _ σ₀ (.prog p₂) (List.mem_cons_of_mem _ (List.mem_singleton_self _))]
   show upd (upd (base S) p₁ g₁) p₂ g₂ p₂ = _
-  unfold upd; rw [if_pos rfl]
+  unfold upd; rw [ite_eq_left rfl]
 
 theorem realPriv_p : realPriv S σ₀ p₁ g₁ (.prog p₁) = g₁ := by
   show merge [p₁] _ σ₀ (.prog p₁) = _
   rw [Cleap.Bridge.PairFrame.merge_left [p₁] _ σ₀ (.prog p₁) (List.mem_singleton_self _)]
   show upd (base S) p₁ g₁ p₁ = _
-  unfold upd; rw [if_pos rfl]
+  unfold upd; rw [ite_eq_left rfl]
 
 /-- Off its roots, the simultaneous valuation is `σ₀`. -/
 theorem realPrivs_agree {L : List (List Nat)} (h : ∀ q, q ∈ L → q ≠ p₁ ∧ q ≠ p₂) :
@@ -372,9 +372,9 @@ end Cleap.Bridge.Graph
 
 /-- info: 'Cleap.Bridge.Graph.derives_two_lets' does not depend on any axioms -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.derives_two_lets
-/-- info: 'Cleap.Bridge.Graph.realises_privs' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.realises_privs' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.realises_privs
-/-- info: 'Cleap.Bridge.Graph.simul_factors' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.simul_factors' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.simul_factors
 /-- info: 'Cleap.Bridge.Graph.graphSound_of_readers_privs' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphSound_of_readers_privs

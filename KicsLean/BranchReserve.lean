@@ -54,7 +54,7 @@ share of at most `slice` keeps nothing. -/
 theorem slice_keeps (hb : b.log.isEmpty = false) (h : s ≤ sl) :
     s - fee (FeePolicy.slice sl) b s = 0 := by
   unfold fee
-  rw [hb, if_neg Bool.false_ne_true]
+  rw [hb, ite_eq_right Bool.false_ne_true]
   show s - min sl s = 0
   rw [Nat.min_eq_right h]
   exact Nat.sub_self s

@@ -227,7 +227,7 @@ theorem asg_off : {e : Tm Γ a} → (A : Alts e) → (ρ : Env Γ) → (w : Val 
   | _, .node p l r, ρ, w, f, q, h => by
     simp only [roots, List.mem_cons, List.mem_append, not_or] at h
     simp only [asg]
-    rw [if_neg h.1]
+    rw [ite_eq_right h.1]
     split
     · exact l.asg_off ρ w f h.2.1
     · exact r.asg_off ρ w f h.2.2
@@ -242,23 +242,23 @@ theorem le_val : {e : Tm Γ a} → (A : Alts e) → A.roots.Nodup → {ρ ρ' : 
     have hn' := List.nodup_cons.mp hn
     have hs := nodup_parts hn'.2
     have hp : σ (.prog p) = .app (if l.reaches ρ w then 0 else 1) [] := by
-      rw [hσ p List.mem_cons_self]; exact if_pos rfl
+      rw [hσ p List.mem_cons_self]; exact ite_eq_left rfl
     have hk : (if l.reaches ρ w then 0 else 1) < 2 := by split <;> decide
     show w ⊑ pick σ p (l.val σ ρ') (r.val σ ρ')
     rw [pick_of_dec hk hp]
     have off : ∀ q, q ∈ l.roots ++ r.roots → σ (.prog q) =
         if l.reaches ρ w then l.asg ρ w f q else r.asg ρ w f q := fun q hq => by
       rw [hσ q (List.mem_cons_of_mem _ hq)]
-      exact if_neg (fun (e : q = p) => hn'.1 (e ▸ hq))
+      exact ite_eq_right (fun (e : q = p) => hn'.1 (e ▸ hq))
     by_cases hb : l.reaches ρ w = true
-    · rw [if_pos hb, if_pos rfl]
+    · rw [ite_eq_left hb, ite_eq_left rfl]
       refine l.le_val hs.1 hl ((l.reaches_iff ρ w).mp hb) f fun q hq => ?_
-      rw [off q (List.mem_append_left _ hq), if_pos hb]
-    · rw [if_neg hb, if_neg (by decide)]
+      rw [off q (List.mem_append_left _ hq), ite_eq_left hb]
+    · rw [ite_eq_right hb, ite_eq_right (by decide)]
       have dr : Derives ρ _ w := (Derives.choice_iff.mp d).resolve_left
         fun dl => hb ((l.reaches_iff ρ w).mpr dl)
       refine r.le_val hs.2.1 hl dr f fun q hq => ?_
-      rw [off q (List.mem_append_right _ hq), if_neg hb]
+      rw [off q (List.mem_append_right _ hq), ite_eq_right hb]
 
 end Alts
 

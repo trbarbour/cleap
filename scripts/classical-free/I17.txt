@@ -1,0 +1,3 @@
+KicsLean/Instances.lean
+KicsLean/Nth.lean
+KicsLean/Printing.lean

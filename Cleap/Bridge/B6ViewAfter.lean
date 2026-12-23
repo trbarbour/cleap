@@ -12,6 +12,8 @@ namespace Cleap.Bridge.B6View
 
 open Cleap.Bridge.B5Tests (oneZeroS oneView)
 
+-- A `def`, so that the request alone fixes the type.
+set_option linter.defProp false in
 /-- The explicit request for the viewed theorem, after. -/
 noncomputable def forAfter := logic_correct_for% oneB6 oneZeroS oneView
 

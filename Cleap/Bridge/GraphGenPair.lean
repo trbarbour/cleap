@@ -690,9 +690,11 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
   let decs ← tupleT (← pubs.mapM jrDec)
   let rws : Array (TSyntax `Lean.Parser.Tactic.rwRule) ← hs.toArray.mapM fun h =>
     `(Lean.Parser.Tactic.rwRule| $h:term)
+  -- `rw` closes the goal by a reflexivity that unfolds nothing, and the tuples' types differ by an
+  -- unfolding (`Sel.PEnv` against a product): on Lean 4.36 the goal can stay, and `rfl` closes it.
   let pf ← `(fun $vars* $σI $vI $(hs.toArray)* hr => Cleap.Bridge.Graph.soundAt_binders $(id `envReads)
       (s := $(id `sel)) $bs (fun _ => rfl) $(id `graphSound) _ $σI $vI
-      (show $decs = _ by rw [$rws,*]) hr)
+      (show $decs = _ by rw [$rws,*] <;> rfl) hr)
   addGenClaim soundCmd (q ++ `soundAt) stmt pf
   -- Step G8.4 (H8): read through the recorded readable theorem, if any (E10's record).
   let some route ← routeOf? q | refuseG soundCmd m!"internal: `{q}` has no recorded route"

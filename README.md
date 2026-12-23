@@ -69,7 +69,7 @@ Start with [`doc/DESIGN.md`](doc/DESIGN.md): the requirements, the decisions wit
 
 ## Building
 
-CLeaP uses Lean core only and has no other dependencies. The toolchain is pinned in `lean-toolchain` (Lean 4.25.0).
+CLeaP uses Lean core only and has no other dependencies. The toolchain is pinned in `lean-toolchain` (Lean 4.36.0).
 
 ```sh
 lake build        # the libraries, tests and tools

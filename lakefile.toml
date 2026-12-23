@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditInventory", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
+defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditLoad", "AuditInventory", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
 testDriver = "audit"
 # CB1 (doc/integration/merge-log.md): when Lake's artifact cache is on (CI sets LAKE_ARTIFACT_CACHE),
 # copy each restored module's outputs into .lake/build, where the audit, inventory and coverage
@@ -13,8 +13,8 @@ restoreAllArtifacts = true
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
-# Step I15.3 (doc/TASK-I15.md): allows files that begin with `module`; it changes nothing in the others.
-experimental.module = true
+# Step I17.3 (doc/TASK-I17.md): matchers name every constructor, as up to 4.25; the generators read them so.
+backward.match.sparseCases = false
 
 [[lean_lib]]
 name = "KicsLean"
@@ -38,6 +38,11 @@ name = "AuditFixtures"
 [[lean_lib]]
 name = "AuditData"
 roots = ["Audit.Exceptions", "Audit.ExceptionData", "Audit.TestSubjects"]
+
+# Step I17: how the audit and coverage programs load the modules (one place for the permission it needs).
+[[lean_lib]]
+name = "AuditLoad"
+roots = ["Audit.Load"]
 
 # Step E4 (doc/TASK-E4.md H1): the module inventory; since step I9 `Audit.Library` holds the library
 # part (before, `Cleap.Meta.Inventory`, under the generators). A leaf of tooling: nothing in the

@@ -1941,7 +1941,7 @@ theorem ValRoot.abs_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : V
     · rename_i hl
       obtain ⟨cs, hcs, rfl⟩ := Option.map_eq_some_iff.mp h
       obtain ⟨h1, h2⟩ := linesGuards?_ok hcs
-      exact ⟨rfl, if_pos h1, fun v => Bool.and_eq_true_iff.mpr ⟨decide_eq_true hl, h2 v⟩⟩
+      exact ⟨rfl, ite_eq_left h1, fun v => Bool.and_eq_true_iff.mpr ⟨decide_eq_true hl, h2 v⟩⟩
     · cases h
   | .valueGuard, h | .outsideImage, h | .fibreCover, h | .valueClash, h => nomatch h
 

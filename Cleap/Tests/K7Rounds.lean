@@ -105,7 +105,7 @@ theorem refute_b3 (s : List Atom → Verdict) (f : Nat) (hf : 0 < f) :
     refute k7.ctx s f b3 = (solve s f Γ7).all Leaf.isClosed := by
   have hs := store_b3
   unfold refute
-  rw [if_neg (by decide), if_neg (by omega)]
+  rw [ite_eq_right (by decide), ite_eq_right (by omega)]
   cases h : exactStore k7.ctx b3.map b3.clog.cols with
   | none => rw [h] at hs; cases hs
   | some E => rw [h] at hs; simp only [Option.map_some, Option.some.injEq] at hs; simp only [hs]
@@ -145,8 +145,8 @@ theorem v_b2 (s : List Atom → Verdict) (x : Nat) (hx : 0 < x) (r : R7) :
   have h0 : ¬ (min 5 x = 0) := by omega
   rw [hf]
   by_cases hr : refute k7.ctx s (min 5 x) b3 = true
-  · simp only [hr, if_true, h0, if_false]; rfl
-  · simp only [hr, if_false, h0, Bool.false_eq_true]; rfl
+  · simp only [hr, ite_true, h0, ite_false]; rfl
+  · simp only [hr, ite_false, h0, Bool.false_eq_true]; rfl
 
 
 theorem pbfs7 (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c) {a a' : Cleap.Std.N.L}
@@ -159,10 +159,10 @@ theorem pbfs7 (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c) {a a' : Cle
   have hx : 0 < c / 2 := by omega
   unfold pbfs
   by_cases hr : refute k7.ctx s (min 5 (c / 2)) b3 = true
-  · simp only [gbfs, v_root, v_plain s _ _ ha, v_b2 s _ hx, hr, if_true, List.reverse_cons,
+  · simp only [gbfs, v_root, v_plain s _ _ ha, v_b2 s _ hx, hr, ite_true, List.reverse_cons,
       List.reverse_nil, List.nil_append, List.cons_append, List.append_nil, Nat.zero_add,
       Nat.reduceAdd]
-  · simp only [gbfs, v_root, v_plain s _ _ ha, v_b2 s _ hx, v_b3 s _ _ ha', hr, if_false,
+  · simp only [gbfs, v_root, v_plain s _ _ ha, v_b2 s _ hx, v_b3 s _ _ ha', hr, ite_false,
       Bool.false_eq_true, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
       List.append_nil, Nat.zero_add, Nat.reduceAdd]
     cases k <;> simp only [gbfs, List.reverse_nil]
@@ -177,7 +177,7 @@ theorem label_b3 (s : List Atom → Verdict) (x : Nat) :
         | none => some .unresolved := by
   have hs := store_b3
   unfold leafLabel
-  rw [if_neg (by decide)]
+  rw [ite_eq_right (by decide)]
   cases h : exactStore k7.ctx b3.map b3.clog.cols with
   | none => rw [h] at hs; cases hs
   | some E => rw [h] at hs; simp only [Option.map_some, Option.some.injEq] at hs; simp only [hs]; rfl
@@ -193,7 +193,7 @@ theorem search7_closed (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c)
   have hr : refute k7.ctx s (min 5 (c / 2)) b3 = true := by
     rw [refute_b3 s _ (by omega)]; exact hs
   refine ⟨a, ?_, ?_⟩ <;>
-    simp only [searchP, pbfs7 s c k hc ha ha', hr, if_true, List.reverse_cons, List.reverse_nil,
+    simp only [searchP, pbfs7 s c k hc ha ha', hr, ite_true, List.reverse_cons, List.reverse_nil,
       List.nil_append, List.filterMap_cons, List.filterMap_nil, label_plain, Option.map_some] <;> rfl
 
 /-- **The round on `k7` when the solver leaves the store at the guard unknown**: not
@@ -209,7 +209,7 @@ theorem search7_unknown (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c)
     rw [refute_b3 s _ (by omega), hu]; rfl
   have hl : ∀ x, leafLabel k7.ctx s x b3 = some .unresolved := fun x => by
     rw [label_b3, hu]; rfl
-  simp only [searchP, pbfs7 s c k hc ha ha', hr, if_false, Bool.false_eq_true, List.reverse_cons,
+  simp only [searchP, pbfs7 s c k hc ha ha', hr, ite_false, Bool.false_eq_true, List.reverse_cons,
     List.reverse_nil, List.nil_append, List.cons_append, List.filterMap_cons, List.filterMap_nil,
     label_plain, hl, Option.map_some]
   exact ⟨rfl, _, List.mem_cons_of_mem _ List.mem_cons_self, rfl⟩
@@ -221,7 +221,7 @@ theorem solve_interval_Γ7 (j f : Nat) (hf : 0 < f) :
     (a := .eq ⟨[1], 1⟩) (b := .le ⟨[-1], 0⟩) (m := 1) (m' := 1) (u := -1) (l := 0)
     rfl rfl rfl rfl (by decide)
   obtain ⟨f, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by omega⟩
-  simp only [solve, solveW, hcl j, hk, if_true]
+  simp only [solve, solveW, hcl j, hk, ite_true]
 
 /-- With no closer, the box step leaves the guard's store unknown at every radius: its bounds
 cross (`lo = 0`, `hi = -1`). -/
@@ -237,7 +237,7 @@ theorem refSolver_Γ7 (j : Nat) : refSolverC (fun _ => none) j Γ7 = .unknown :=
       Bool.or_eq_true, decide_eq_true_eq]
     omega
   simp only [refSolverC, boxStep]
-  exact if_pos (List.any_eq_true.mpr ⟨0, List.mem_range.mpr (by decide), hb⟩)
+  exact ite_eq_left (List.any_eq_true.mpr ⟨0, List.mem_range.mpr (by decide), hb⟩)
 
 theorem two_pow_ge (j : Nat) (hj : 2 ≤ j) : 4 ≤ 2 ^ j := by
   have := Nat.pow_le_pow_right (show 0 < 2 by decide) hj

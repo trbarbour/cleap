@@ -124,8 +124,8 @@ theorem t1_neg (v : Val .nat) : ¬ selGraph rel.sel rel.body (Val.ofNat 1, Val.o
   · exact hv.ne_bot h
   · rcases Cleap.Source.Derives.atom_iff.mp ha with h | ⟨-, s, hs, ht⟩
     · cases h
-    · rw [show Cleap.Source.linVal _ _ = some 1 from rfl] at hs
-      cases hs
+    · have e : some (1 : Int) = some s := hs
+      cases e
       exact absurd ht (by decide)
 
 /-- **T1.** The graph is not symmetric in its two inputs. -/
@@ -368,10 +368,10 @@ order; its graph there is the original's at `(x, y)`. Proved from `Fixed.exch_if
 evaluating either graph. -/
 theorem t4_perm (x y v : Val .nat) :
     selGraph rel2Sw.sel rel2Sw.body (y, x, ()) v ↔ selGraph rel2.sel rel2.body (x, y, ()) v := by
-  rw [Cleap.Bridge.Graph.selGraph_iff_fixed rel2Sw.opened,
-    Cleap.Bridge.Graph.selGraph_iff_fixed rel2.opened]
-  exact and_congr_right fun _ =>
-    Fixed.exch_iff [⟨0, .nat⟩, ⟨0, .nat⟩] (x, y, ()) .nil rel2.body v
+  exact (Cleap.Bridge.Graph.selGraph_iff_fixed rel2Sw.opened _ _).trans <|
+    (and_congr_right fun _ =>
+      Fixed.exch_iff [⟨0, .nat⟩, ⟨0, .nat⟩] (x, y, ()) .nil rel2.body v).trans
+    (Cleap.Bridge.Graph.selGraph_iff_fixed rel2.opened _ _).symm
 
 theorem t4_pos : selGraph rel2.sel rel2.body (Val.ofNat 0, Val.ofNat 1, ()) (Val.ofNat 1) :=
   ⟨Total.ofNat 1, .guard (.atom rfl rfl) (Derives.var (Le.refl _))⟩
@@ -383,8 +383,8 @@ theorem t4_swapped_empty (v : Val .nat) :
   · exact hv.ne_bot h
   · rcases Cleap.Source.Derives.atom_iff.mp ha with h | ⟨-, s, hs, ht⟩
     · cases h
-    · rw [show Cleap.Source.linVal _ _ = some 1 from rfl] at hs
-      cases hs
+    · have e : some (1 : Int) = some s := hs
+      cases e
       exact absurd ht (by decide)
 
 /-- **T4, the graphs differ at `(0, 1)`**: read with the same coordinates, the two queries disagree,

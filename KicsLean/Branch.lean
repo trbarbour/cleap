@@ -608,7 +608,7 @@ theorem sem_semA (σ : Valuation) : ∀ t : N.L, sem σ t ≠ .cut → semA σ t
       simp only [sem, Constraint.gate_bind] at h
       simp only [semA, sem, Constraint.gate_bind]
       cases hb : (Constraint.bind bs).holds σ with
-      | true => rw [hb, if_pos rfl] at h; rw [if_pos rfl, if_pos rfl, ih h]
+      | true => rw [hb, ite_eq_left rfl] at h; rw [ite_eq_left rfl, ite_eq_left rfl, ih h]
       | false => rfl
   | cut => intro h; exact absurd rfl h
 
@@ -945,7 +945,7 @@ theorem sem_semA (σ : Valuation) : ∀ t : Bool.L, sem σ t ≠ .cut → semA �
       simp only [sem, Constraint.gate_bind] at h
       simp only [semA, sem, Constraint.gate_bind]
       cases hb : (Constraint.bind bs).holds σ with
-      | true => rw [hb, if_pos rfl] at h; rw [if_pos rfl, if_pos rfl, ih h]
+      | true => rw [hb, ite_eq_left rfl] at h; rw [ite_eq_left rfl, ite_eq_left rfl, ih h]
       | false => rfl
   | cut => intro h; exact absurd rfl h
 
@@ -1036,8 +1036,10 @@ instance : BranchTerm N.L Nat where
   noAtom_semA σ _ h := N.L.noAtom_semA σ h
   noAtom_hole _ := .hole
   assume_extends b _ _ _ h := N.L.assume_extends b h
-  guard_logged b _ _ x h := by simp [N.L.bprobe, h]
-  guard_fresh b _ _ x h := by simp [N.L.bprobe, h]
+  guard_logged b g a x h := by
+    show N.L.bprobe b (.guard g (.atom a) x) = N.L.bprobe b x; simp [N.L.bprobe, h]
+  guard_fresh b g a x h := by
+    show N.L.bprobe b (.guard g (.atom a) x) = _; simp [N.L.bprobe, h]
   semA_guard _ _ _ _ := rfl
 
 instance : BranchTerm Bool.L Bool where
@@ -1056,8 +1058,10 @@ instance : BranchTerm Bool.L Bool where
   noAtom_semA σ _ h := Bool.L.noAtom_semA σ h
   noAtom_hole _ := .hole
   assume_extends b _ _ _ h := Bool.L.assume_extends b h
-  guard_logged b _ _ x h := by simp [Bool.L.bprobe, h]
-  guard_fresh b _ _ x h := by simp [Bool.L.bprobe, h]
+  guard_logged b g a x h := by
+    show Bool.L.bprobe b (.guard g (.atom a) x) = Bool.L.bprobe b x; simp [Bool.L.bprobe, h]
+  guard_fresh b g a x h := by
+    show Bool.L.bprobe b (.guard g (.atom a) x) = _; simp [Bool.L.bprobe, h]
   semA_guard _ _ _ _ := rfl
 
 /-! ## The closed laws (step P8, G1)

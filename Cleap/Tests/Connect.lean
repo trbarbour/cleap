@@ -137,10 +137,10 @@ theorem sem_hole :
 example : KicsLean.Normalize Tri.L := inferInstance
 
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   KicsLean.Semantics Tri.L Tri
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 -/
 #guard_msgs in
 example : KicsLean.Semantics Tri.L Tri := inferInstance
@@ -149,19 +149,19 @@ example : KicsLean.Semantics Tri.L Tri := inferInstance
 -- scoped to `KicsLean.Unverified` (tests only): nothing resolves them by default.
 
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   KicsLean.Unify (KicsLean.Pair.L KicsLean.N.L KicsLean.N.L)
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 -/
 #guard_msgs in
 example : KicsLean.Unify (KicsLean.Pair.L KicsLean.N.L KicsLean.N.L) := inferInstance
 
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   KicsLean.Unify (KicsLean.List.L KicsLean.N.L)
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 -/
 #guard_msgs in
 example : KicsLean.Unify (KicsLean.List.L KicsLean.N.L) := inferInstance

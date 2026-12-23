@@ -138,11 +138,11 @@ theorem σxy_wellTyped {S : KicsLean.TypingCtx}
   intro p s h
   rw [hS p s h]
   by_cases h0 : p = [0]
-  · rw [if_pos h0]; exact numG_matches a
-  · rw [if_neg h0]
+  · rw [ite_eq_left h0]; exact numG_matches a
+  · rw [ite_eq_right h0]
     by_cases h1 : p = [1]
-    · rw [if_pos h1]; exact numG_matches b
-    · rw [if_neg h1]; rfl
+    · rw [ite_eq_left h1]; exact numG_matches b
+    · rw [ite_eq_right h1]; rfl
 
 theorem t6_ctx_nat : ∀ p s, t6.ctx p = some (.data s) → s = .nat := by
   intro p s h

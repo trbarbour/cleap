@@ -46,9 +46,7 @@ def prodModules : CoreM (List Name × Nat) := do
 -- also its projections `ProdProj` and its legality `ProdLegal`; since step G8.1 the open projections
 -- `fstO`, `sndO` and their rules; the count pins
 -- that none is added downstream).
-/--
-info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 240)
--/
+/-- info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 247) -/
 #guard_msgs in #eval prodModules
 
 /-- The leg's lemma, used in the join at a context of its own. -/

@@ -31,10 +31,10 @@ example : Nat := logic
 
 example : (none <|> some 1 : Option Nat) = some 1 := rfl
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   HOrElse Nat Nat Nat
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 -/
 #guard_msgs in
 example : Nat := (0 <|> 1 : Nat)
@@ -55,7 +55,7 @@ example : three.L 3 = .succ (.succ (.succ .zero)) := by simp
 open Lean in
 #eval show Elab.Command.CommandElabM Unit from do
   let some d ← findDocString? (← getEnv) ``two.L | throwError "no doc string on two.L"
-  unless d.trim == "Two, as a logic definition with `simp`." do throwError "doc string: {d}"
+  unless d.trimAscii.copy == "Two, as a logic definition with `simp`." do throwError "doc string: {d}"
 
 -- No public plain-typed declaration: `coin` is not a constant, only its skeleton and lift are.
 /-- error: Unknown identifier `coin` -/

@@ -203,11 +203,11 @@ def merge (K : Roots) (σ₁ σ₂ : Valuation) : Valuation :=
   fun i => if rootOf i ∈ K then σ₁ i else σ₂ i
 
 theorem merge_left (K : Roots) (σ₁ σ₂ : Valuation) : AgreeRoots K (merge K σ₁ σ₂) σ₁ :=
-  fun _ hi => if_pos hi
+  fun _ hi => ite_eq_left hi
 
 theorem merge_right {K L : Roots} (hd : ∀ p, p ∈ L → p ∉ K) (σ₁ σ₂ : Valuation) :
     AgreeRoots L (merge K σ₁ σ₂) σ₂ :=
-  fun _ hi => if_neg (hd _ hi)
+  fun _ hi => ite_eq_right (hd _ hi)
 
 /-- An argument hole has its parent's root, so the merge never separates a child from its
 parent. -/
@@ -217,12 +217,12 @@ theorem merge_coherent {K : Roots} {σ₁ σ₂ : Valuation} (h₁ : Coherent σ
     Coherent (merge K σ₁ σ₂) := by
   intro i t ht
   by_cases hi : rootOf i ∈ K
-  · have e : merge K σ₁ σ₂ i = σ₁ i := if_pos hi
-    have e' : merge K σ₁ σ₂ (.arg t i) = σ₁ (.arg t i) := if_pos (by rw [rootOf_arg]; exact hi)
+  · have e : merge K σ₁ σ₂ i = σ₁ i := ite_eq_left hi
+    have e' : merge K σ₁ σ₂ (.arg t i) = σ₁ (.arg t i) := ite_eq_left (by rw [rootOf_arg]; exact hi)
     simp only [e] at ht ⊢
     rw [e']; exact h₁ i t ht
-  · have e : merge K σ₁ σ₂ i = σ₂ i := if_neg hi
-    have e' : merge K σ₁ σ₂ (.arg t i) = σ₂ (.arg t i) := if_neg (by rw [rootOf_arg]; exact hi)
+  · have e : merge K σ₁ σ₂ i = σ₂ i := ite_eq_right hi
+    have e' : merge K σ₁ σ₂ (.arg t i) = σ₂ (.arg t i) := ite_eq_right (by rw [rootOf_arg]; exact hi)
     simp only [e] at ht ⊢
     rw [e']; exact h₂ i t ht
 
@@ -249,9 +249,9 @@ theorem merge_val (K : Roots) (r₁ r₂ : List Nat → GTerm) :
   unfold merge
   split
   · rename_i hi
-    exact PairComplete.val_agree _ (by simp only [if_pos hi])
+    exact PairComplete.val_agree _ (by simp only [ite_eq_left hi])
   · rename_i hi
-    exact PairComplete.val_agree _ (by simp only [if_neg hi])
+    exact PairComplete.val_agree _ (by simp only [ite_eq_right hi])
 
 open Cleap.Std (val) in
 /-- Where the two vocabularies meet: root assignments that agree on `K` (`PairComplete.AgreeOn`,
@@ -317,7 +317,7 @@ theorem MergeOn.of_reads {S : TypingCtx} {X : Roots} {A : Nat → α₁} {B : Na
       rcases List.mem_append.mp hk with h | h
       · exact hx i h
       · exact hx i (hov n _ h hi)
-    · exact if_neg hk
+    · exact ite_eq_right hk
   refine ⟨n, σ, hσ, hl.mono fun p hp => List.mem_append_left _ hp, ?_, ?_⟩
   · exact (hA n).instance h₁ hσ (hl.mono (fun p hp => List.mem_append_right _ hp)).symm j₁
   · exact (hB n).instance h₂ hσ hr.symm j₂
@@ -353,11 +353,11 @@ end Cleap.Bridge.PairFrame
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.reads_N
 /-- info: 'Cleap.Bridge.PairFrame.reads_B' does not depend on any axioms -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.reads_B
-/-- info: 'Cleap.Bridge.PairFrame.merge_ok' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairFrame.merge_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.merge_ok
 /-- info: 'Cleap.Bridge.PairFrame.merge_val' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.merge_val
-/-- info: 'Cleap.Bridge.PairFrame.MergeOn.of_reads' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairFrame.MergeOn.of_reads' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.MergeOn.of_reads
-/-- info: 'Cleap.Bridge.PairFrame.glue_of_disjoint' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairFrame.glue_of_disjoint' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.glue_of_disjoint

@@ -128,8 +128,8 @@ theorem firstOk_spec {p : List Int → Bool} :
   | l' :: ls, l, h => by
     unfold firstOk at h
     cases hp : p l' with
-    | true => rw [if_pos hp] at h; cases h; exact hp
-    | false => rw [if_neg (by rw [hp]; exact Bool.false_ne_true)] at h; exact firstOk_spec h
+    | true => rw [ite_eq_left hp] at h; cases h; exact hp
+    | false => rw [ite_eq_right (by rw [hp]; exact Bool.false_ne_true)] at h; exact firstOk_spec h
 
 theorem firstOk_isSome {p : List Int → Bool} :
     ∀ {ls : List (List Int)} {l : List Int}, l ∈ ls → p l = true → (firstOk p ls).isSome
@@ -139,7 +139,7 @@ theorem firstOk_isSome {p : List Int → Bool} :
     cases hp' : p l' with
     | true => rfl
     | false =>
-      rw [if_neg Bool.false_ne_true]
+      rw [ite_eq_right Bool.false_ne_true]
       cases hm with
       | head => rw [hp'] at hp; cases hp
       | tail _ hm => exact firstOk_isSome hm hp
@@ -415,7 +415,7 @@ theorem proposeS_eq {P : Proposer} {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
       cases hh : Atom.holds? ρ ⟨rel, ts, k⟩ with
       | false => rfl
       | true =>
-        simp only [if_true]
+        simp only [ite_true]
         have hany : anyFalse ρ (leadAtoms (.guard (.atom rel ts k) e)) =
             (AbsRules.firstFalse ρ (leadAtoms e)).isSome := by
           rw [anyFalse_eq_firstFalse, firstFalse_guard, hh]

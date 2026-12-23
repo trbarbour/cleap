@@ -39,7 +39,7 @@ def scan : Nat → System.FilePath → Name → IO (Array (Name × System.FilePa
       unless excludedDirs.contains e.fileName do
         out := out ++ (← scan depth e.path (pre.str e.fileName))
     else if e.fileName.endsWith ".lean" && e.fileName != "lakefile.lean" then
-      out := out.push (pre.str (e.fileName.dropRight 5), e.path)
+      out := out.push (pre.str ((e.fileName.dropEnd 5).copy), e.path)
   return out
 
 /-- The examples' entries, from their files (step I10.3), and what is wrong with any file. -/

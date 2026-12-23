@@ -1,4 +1,5 @@
 import Experiments.Meta.Ext
+import Cleap.Meta.Body
 
 /-!
 # Experiments.Meta.Audit: generated declarations are structural and axiom-free
@@ -8,8 +9,8 @@ declaration that a generator recorded in `generatedExt`:
 
 * G1: it is a definition, not `unsafe`, not partial, not `@[implemented_by]`, not `@[extern]`;
 * G2: neither it nor any declaration of this package it depends on uses `WellFounded.fix`,
-  `WellFounded.fixF` or `Lean.Order.fix` (well-founded recursion, `partial_fixpoint`), so the
-  recursion is structural (L3, D3);
+  `WellFounded.fixF`, `WellFounded.Nat.fix` or `Lean.Order.fix` (`Cleap.Meta.nonStructural`:
+  well-founded recursion, `partial_fixpoint`), so the recursion is structural (L3, D3);
 * G3: it depends on no axiom at all (L9; the brief's "no axioms").
 
 Lean's own auxiliaries of a generated declaration (`match_1`, `brecOn` uses) are in the
@@ -19,9 +20,6 @@ package and are covered by G2 and G3 through the dependency walk.
 open Lean Elab Command Meta
 
 namespace Exp.Meta
-
-/-- Constants that mark non-structural recursion. -/
-def nonStructural : List Name := [``WellFounded.fix, ``WellFounded.fixF, `Lean.Order.fix]
 
 /-- Whether `n` was declared by this package (an `Experiments` module or the current one). -/
 def inPackage (env : Environment) (n : Name) : Bool :=
@@ -53,7 +51,7 @@ def auditDecl (n : Name) : CoreM (List String) := do
     seen := seen.insert m
     let some mi := env.find? m | continue
     for c in mi.getUsedConstantsAsSet.toList do
-      if nonStructural.contains c then bad := bad.insert m
+      if Cleap.Meta.nonStructural.contains c then bad := bad.insert m
       if inPackage env c && !seen.contains c then todo := c :: todo
   unless bad.isEmpty do
     out := s!"G2 {n}: well-founded recursion in {bad.toList}" :: out

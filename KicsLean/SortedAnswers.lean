@@ -224,7 +224,7 @@ theorem repairBool_of_decode : ∀ {g : GTerm} {v : Bool}, Bool.L.decode g = som
 
 /-- A legal constructor head survives the repair at a flat type code. -/
 theorem repair_ctorIs {s : TypeCode} (hs : s.Flat) {k a : Nat}
-    (hok : ∃ fs, s.ctors[k]? = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
+    (hok : ∃ fs, nth s.ctors k = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
     (s.repair g).ctorIs k a = true := by
   obtain ⟨as, rfl, rfl⟩ := GTerm.ctorIs_iff.mp h
   obtain ⟨fs, hfs, hlen⟩ := hok
@@ -252,8 +252,8 @@ theorem choose_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID
     (hok : ChoiceOK S i ars) {k : Nat} (h : choose σ i ars = some k) :
     choose (repairV S σ) i ars = some k := by
   unfold choose at h ⊢
-  by_cases hc : ars[(σ i).index]? = some (σ i).arity
-  · rw [if_pos hc] at h
+  by_cases hc : nth ars (σ i).index = some (σ i).arity
+  · rw [ite_eq_left hc] at h
     cases h
     have hct : (σ i).ctorIs (σ i).index (σ i).arity = true := by
       simp [GTerm.ctorIs]
@@ -261,8 +261,8 @@ theorem choose_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID
     obtain ⟨as, he, hlen⟩ := GTerm.ctorIs_iff.mp h'
     rw [he]
     simp only [GTerm.index_app, GTerm.arity_app, hlen]
-    rw [if_pos hc]
-  · rw [if_neg hc] at h; cases h
+    rw [ite_eq_left hc]
+  · rw [ite_eq_right hc] at h; cases h
 
 /-- A binding that fits its IDs holds under the repair when it holds. -/
 theorem holds_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {d : Decision}
@@ -296,11 +296,11 @@ theorem gate_repairV {β : Type} {S : TypingCtx} (hF : FlatCtx S) {σ : Valuatio
   | bind bs =>
     simp only [Constraint.gate] at h ⊢
     by_cases hb : (Constraint.bind bs).holds σ = true
-    · rw [if_pos hb] at h
+    · rw [ite_eq_left hb] at h
       have hb' : (Constraint.bind bs).holds (repairV S σ) = true := satB_repairV hF hc hb
-      rw [if_pos hb']
+      rw [ite_eq_left hb']
       exact hs h
-    · rw [if_neg hb] at h; cases h
+    · rw [ite_eq_right hb] at h; cases h
   | atom _ => cases h
 
 /-! ## Conservation for the reference types -/
@@ -386,7 +386,7 @@ instance : Conserves Bool.L Bool := ⟨fun hF ht h => Bool.L.sem_repair hF _ ht 
 
 /-- **`Conserves` by transport** (a generated type, through its isomorphism with a reference
 type that conserves). The well-typed relation reads the image, so the reference's repair serves. -/
-def Transport.conserves {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
+theorem Transport.conserves {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
     [TermTyping ρ β'] [Conserves ρ β'] (I : RefIso α ρ) (V : ValIso β β')
     (H : RefHom α ρ I.toRefMaps) :
     @Conserves α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
@@ -477,7 +477,7 @@ theorem wellTyped_ofRoots {S : TypingCtx} (hF : FlatCtx S) {r : Path → GTerm}
         | succ t => cases h
         | zero =>
           cases h
-          show matchesTypeCode .nat (((Valuation.ofRoots r i).args[0]?).getD (.app 0 [])) = true
+          show matchesTypeCode .nat (nthD (Valuation.ofRoots r i).args 0 (.app 0 [])) = true
           revert hp
           generalize Valuation.ofRoots r i = g
           intro hp

@@ -129,13 +129,15 @@ theorem a1_tableEv {ρ : Valuation} (hρ : oldBounded.dom ρ) (v : Val .nat) :
       bounded.negQuery.tableEv Cleap.Bridge.ValRule.libXV bounded.negTable ρ v :=
   tableEv_congr bounded.negTable oldBounded bounded.negQuery rfl a1_env hρ v
 
-/-- The same status at every value request and every absence request (A1 (iv)). -/
+/-- The same status at every value request and every absence request (A1 (iv)). The two queries have one body;
+`id` gives the request the second query's type. -/
 theorem a1_status (req : Request bounded.negQuery.body) (areq : AnyRequest bounded.negQuery.body) :
     (bounded.reply req full).outcome.status =
-      (reply bounded.negChecker oldBounded bounded.negTable req full
+      (reply bounded.negChecker oldBounded bounded.negTable (id (α := Request oldBounded.body) req) full
         (Cleap.Bridge.LineMember.source bounded.negQuery.body)).outcome.status ∧
     (bounded.replyAny areq full).outcome.status =
-      (replyAny bounded.negChecker oldBounded bounded.negTable areq full bounded.witness?).outcome.status :=
+      (replyAny bounded.negChecker oldBounded bounded.negTable (id (α := AnyRequest oldBounded.body) areq) full
+        bounded.witness?).outcome.status :=
   ⟨reply_status_eq _ _ bounded.negQuery oldBounded rfl rfl req full full
     (Cleap.Bridge.LineMember.source bounded.negQuery.body),
    replyAny_status_eq _ _ bounded.negQuery oldBounded rfl rfl areq full full bounded.witness?⟩

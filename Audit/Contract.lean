@@ -90,7 +90,7 @@ def contractViolations (c : LiftContract) (insts : List InstFact) (isField : Nam
       let pre := s!"C9 {c.lift}, row `{r.capability}`: the specialisation `{sp.special}` of `{sp.general}`"
       if sp.general == sp.special then
         out := out.push s!"{pre} names one instance twice: an exception needs two distinct providers"
-      if sp.reason.trim.isEmpty then
+      if sp.reason.trimAscii.copy.isEmpty then
         out := out.push s!"{pre} gives no reason"
       if sp.client.isNone then
         out := out.push s!"{pre} has no minimal client (a definition, in a module importing only the providers, whose value instance resolution chose)"
@@ -205,7 +205,7 @@ partial def selectedInstance (e : Expr) : Option Name :=
   let e := e.headBeta
   match e.getAppFn.constName? with
   | some n =>
-    if n == ``inferInstance || n == ``inferInstanceAs || n == ``id then
+    if n == ``inferInstance || n == `inferInstanceAs || n == ``id then
       if e.getAppNumArgs == 0 then none else selectedInstance e.appArg!
     else some n
   | none => none
@@ -274,7 +274,7 @@ def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp 
     let some n := n? | continue
     let some ci := env.find? n
       | out := out.push s!"{pre}: its {role} `{n}` is not declared"; continue
-    match ci.value?.bind selectedInstance with
+    match (Cleap.Meta.valueOrProof? ci).bind selectedInstance with
     | some i =>
       unless i == sp.special do
         out := out.push s!"{pre}: its {role} `{n}` selects `{i}`, not the intended provider `{sp.special}`"

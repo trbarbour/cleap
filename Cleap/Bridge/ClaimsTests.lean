@@ -99,7 +99,7 @@ theorem unknownSched_no_progress : ¬ Cleap.Bridge.SchedProgress unknownSched :=
   intro h
   obtain ⟨J, hJ⟩ := h [] ⟨fun _ => 0, by simp [Linear.Models]⟩
   obtain ⟨m, hm⟩ := hJ J (Nat.le_refl _)
-  simp [unknownSched, Linear.solve, solveW_unknown, List.findSome?, Linear.Leaf.modelOf] at hm
+  simp [unknownSched, Linear.solve, solveW_unknown, Linear.Leaf.modelOf] at hm
 
 /--
 info: Cleap.Bridge.ClaimsTests.w1q:

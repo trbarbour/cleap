@@ -410,9 +410,9 @@ theorem searchRounds_stop (P : Program α) (budget : Nat) :
       · exact ⟨a, List.mem_append_right _ (List.mem_filter.mpr ⟨ha, by simp [h]⟩),
           sameAs_refl _⟩
     by_cases hr : r.flags.exhaustive = true
-    · rw [hstep, if_pos hr]
+    · rw [hstep, ite_eq_left hr]
       exact ⟨n, List.mem_cons_self, hr, hcov, hfr'⟩
-    · rw [hstep, if_neg hr] at hex ⊢
+    · rw [hstep, ite_eq_right hr] at hex ⊢
       cases ns with
       | nil => simp only [searchRounds] at hex; exact absurd hex hr
       | cons n₂ ns₂ =>

@@ -132,7 +132,7 @@ def σkj (k j : Nat) : Valuation :=
 theorem σkj_ok (k j : Nat) : Coherent (σkj k j) ∧ WellTypedValuation qa.ctx (σkj k j) := by
   refine ⟨Valuation.ofRoots_coherent _, wellTyped_ofRootsT fun p s h => ?_⟩
   obtain ⟨rfl, rfl⟩ := qa_ctx_data h
-  simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
+  simp only [ite_eq_left, matchesTypeCode, Bool.and_eq_true]
   exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **The joint answers of the program**: the pairs whose first field is at least one. -/
@@ -317,7 +317,7 @@ theorem i1_first (σ : Valuation) (v : N × N) (hH : qaLeaf.Holds qa.ctx σ)
   cases hd : KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) with
   | none => rw [hd] at hn; cases hn
   | some k =>
-    have : ([.arg 0 (.prog [0])] : List ID)[0]? = some (.arg 0 (.prog [0])) := rfl
+    have : KicsLean.nth ([.arg 0 (.prog [0])] : List ID) 0 = some (.arg 0 (.prog [0])) := rfl
     rw [this, Option.bind_some, hd] at h0
     simp at h0
     rw [hd] at f₀

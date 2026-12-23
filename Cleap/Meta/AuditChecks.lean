@@ -1,4 +1,5 @@
 import Cleap.Meta.Audit
+import Cleap.Meta.Body
 import Cleap.Category
 library_module generator
 
@@ -34,9 +35,6 @@ register_option cleap.audit.totals : Bool := {
   descr := "print the totals of #audit_generated and #audit_types (false: verdict only)"
 }
 
-
-/-- Constants that mark non-structural recursion. -/
-def nonStructural : List Name := [``WellFounded.fix, ``WellFounded.fixF, `Lean.Order.fix]
 
 /-- The constants `e` uses, except the callee of each tier 2 call in it (check 2's boundary,
 read off the term, V2). Shared subterms are visited once. -/

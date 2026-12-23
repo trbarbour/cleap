@@ -208,7 +208,9 @@ def readRun {Γ Δ : Cx} (sc : List (Entry Γ Δ)) (a : Ty) (e : Expr) (i : Nat)
 
 mutual
 
-/-- Reads a term of type `a`. `sc` holds the bound variables, innermost first. -/
+/-- Reads a term of type `a`. `sc` holds the bound variables, innermost first.
+A `match` on `a` stands in parentheses, so that it is a term's: it refines the result's type,
+which the `match` of `do` doesn't. -/
 def readTm (F : Frame) : Nat → {Γ Δ : Cx} → List (Entry Γ Δ) → (a : Ty) → Expr → ReadM (Tm Γ Δ a)
   | 0, _, _, _, _, _ => refuse m!"it nests deeper than {depthLimit} terms (an analysis limit)"
   | n + 1, _, _, sc, a, .letE _ ty v b _ => do
@@ -239,22 +241,22 @@ def readTm (F : Frame) : Nat → {Γ Δ : Cx} → List (Entry Γ Δ) → (a : Ty
       | none => refuse m!"the predicate at a supply that isn't a literal site of the step's: `{e}`"
       | some d =>
         if e == F.ask d then
-          match a with
+          (match a with
           | .bool => return .ask d
-          | .list => refuse m!"the predicate's result in place of a list"
+          | .list => refuse m!"the predicate's result in place of a list")
         else refuse m!"the predicate on something other than the head: `{e}`"
     else if f.isConstOf F.G then
       match args[4]?.bind F.siteOf? with
       | none => refuse m!"a recursive call at a supply that isn't a literal site of the step's: `{e}`"
       | some d =>
         if e == F.call d then
-          match a with
+          (match a with
           | .list => return .call d
-          | .bool => refuse m!"a recursive call in place of a Boolean"
+          | .bool => refuse m!"a recursive call in place of a Boolean")
         else
           refuse m!"a recursive call not the level's, or not at its fuel, predicate and tail: `{e}`"
     else if f.isConstOf F.M then
-      match args, a with
+      (match args, a with
       | #[α, inst, lvl, c₁, c₂, d], .list => do
         unless α == F.α && inst == F.inst && lvl == F.lvl do
           refuse m!"the matcher at another type, instance or fuel: `{e}`"
@@ -266,9 +268,9 @@ def readTm (F : Frame) : Nat → {Γ Δ : Cx} → List (Entry Γ Δ) → (a : Ty
         let e₁ ← readTm F n (.unit :: sc) .list b₁
         return .select d e₁ (← readTm F n (.unit :: sc) .list b₂)
       | _, .list => refuse m!"the matcher without its six arguments: `{e}`"
-      | _, .bool => refuse m!"the matcher in place of a Boolean"
+      | _, .bool => refuse m!"the matcher in place of a Boolean")
     else if F.isForm e then refuse m!"a function applied where it is written: `{e}`"
-    else match a with
+    else (match a with
     | .bool => refuse m!"an operation in place of a Boolean: `{e}`"
     | .list => do
       let (e', found) ← holes F n sc e #[]
@@ -279,7 +281,7 @@ def readTm (F : Frame) : Nat → {Γ Δ : Cx} → List (Entry Γ Δ) → (a : Ty
       | #[] => modifyGet fun T => (.op0 T.ops0.size, { T with ops0 := T.ops0.push f })
       | #[x] => modifyGet fun T => (.op1 T.ops1.size x, { T with ops1 := T.ops1.push f })
       | #[x, y] => modifyGet fun T => (.op2 T.ops2.size x y, { T with ops2 := T.ops2.push f })
-      | _ => refuse m!"an operation of {found.size} results (at most two are read): `{e}`"
+      | _ => refuse m!"an operation of {found.size} results (at most two are read): `{e}`")
 
 /-- The operation around the results in `e`, each replaced by a local, left to right. -/
 def holes (F : Frame) : Nat → {Γ Δ : Cx} → List (Entry Γ Δ) → Expr → Array (Tm Γ Δ .list) →

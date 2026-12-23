@@ -144,7 +144,7 @@ theorem routes_same (σ : KicsLean.Valuation) (x : Nat) (hx : numAt σ [0] = Val
         .cons (Cleap.Bridge.PVal.pval σ (.hole (.prog [0]))) .nil by rw [hx, numAt_pval hx]) v
 
 /--
-info: 'Cleap.Bridge.G12Same.routes_same' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.G12Same.routes_same' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms routes_same

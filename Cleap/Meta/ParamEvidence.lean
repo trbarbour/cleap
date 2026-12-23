@@ -45,12 +45,11 @@ def emitTypingParam (lift : Name) : CommandElabM Unit := do
     record typingOffReason; return
   let env ← getEnv
   let base := lift.getPrefix
-  if let some v := env.find? lift |>.bind (·.value?) then
-    for c in v.getUsedConstants do
-      if (typedExt.getState env).contains c then continue
-      if let some why := (noTypedExt.getState env).find? c then
-        record s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}"; return
-  let lemmas := typedLemmaIdents env ++ typedCallees env lift
+  for c in ← bodyUses lift do
+    if (typedExt.getState env).contains c then continue
+    if let some why := (noTypedExt.getState env).find? c then
+      record s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}"; return
+  let lemmas := typedLemmaIdents env ++ (← typedCallees lift)
   let name := lift ++ `typed
   let why? ← attemptTerm do
     let fc ← mkConstWithLevelParams lift
@@ -69,12 +68,11 @@ def emitAltsParam (lift : Name) : CommandElabM Unit := do
     modifyEnv fun env => noAltsExt.addEntry env (lift, why)
   let env ← getEnv
   let base := lift.getPrefix
-  if let some v := env.find? lift |>.bind (·.value?) then
-    for c in v.getUsedConstants do
-      if (altsExt.getState env).contains c then continue
-      if let some why := (noAltsExt.getState env).find? c then
-        record s!"it calls `{c.replacePrefix base .anonymous}`, which has no bound: {why}"; return
-  let lemmas := altsLemmaIdents env ++ altsCallees env lift
+  for c in ← bodyUses lift do
+    if (altsExt.getState env).contains c then continue
+    if let some why := (noAltsExt.getState env).find? c then
+      record s!"it calls `{c.replacePrefix base .anonymous}`, which has no bound: {why}"; return
+  let lemmas := altsLemmaIdents env ++ (← altsCallees lift)
   let name := lift ++ `aw
   let why? ← attemptTerm do
     let fc ← mkConstWithLevelParams lift

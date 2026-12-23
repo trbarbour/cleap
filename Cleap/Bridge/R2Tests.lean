@@ -161,11 +161,13 @@ def libV : RuleLib where
 instance : DecidableEq libV.Cert := inferInstanceAs (DecidableEq Unit)
 instance : DecidableEq libV.Root := inferInstanceAs (DecidableEq Unit)
 
+/-- Its one root, as a root of the library (its type decides membership in a table). -/
+def rootV : libV.Root := ()
+
 /-- Its checker. -/
 def ckV : TableChecker libV :=
-  .ofCheck (fun tbl ρ e v => if () ∈ tbl.names ∧ guardVar ρ e v = true then some () else none)
+  .ofCheck (fun tbl ρ e v => if rootV ∈ tbl.names ∧ guardVar ρ e v = true then some () else none)
     (fun h => by
-      dsimp only at h
       split at h
       · rename_i hc; cases h; exact hc
       · cases h)
@@ -308,7 +310,7 @@ info: 'Cleap.Bridge.AbsRules.listT_iff' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms listT_iff
 /--
-info: 'Cleap.Bridge.R2Tests.c3' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.R2Tests.c3' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms c3
 /--

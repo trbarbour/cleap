@@ -146,7 +146,7 @@ theorem ofRoots_eq_val (r : List Nat → KicsLean.GTerm) :
     ∀ i, Valuation.ofRoots r i = Cleap.Std.val r i
   | .prog _ => rfl
   | .arg t i => by
-    show ((Valuation.ofRoots r i).args[t]?).getD _ = ((Cleap.Std.val r i).args[t]?).getD _
+    show KicsLean.nthD (Valuation.ofRoots r i).args t _ = KicsLean.nthD (Cleap.Std.val r i).args t _
     rw [ofRoots_eq_val r i]; rfl
 
 theorem canonOn_ofRoots (X : Interface) (r : List Nat → KicsLean.GTerm) :
@@ -367,7 +367,7 @@ theorem realises_priv {β : Type} {c : Ty} [Faithful β c] {S : KicsLean.TypingC
     show Cleap.Bridge.PairFrame.merge [py] (Valuation.ofRoots f) σ₀ (.prog py) = _
     rw [Cleap.Bridge.PairFrame.merge_left [py] _ σ₀ (.prog py) (List.mem_singleton_self py)]
     show Cleap.Bridge.PairEnvKit.upd _ py _ py = _
-    unfold Cleap.Bridge.PairEnvKit.upd; rw [if_pos rfl]
+    unfold Cleap.Bridge.PairEnvKit.upd; rw [ite_eq_left rfl]
   have hle : Env.Le (.cons y (pub n₀ σ₀)) (extE α' py (pub n₀) σ) := by
     refine Cleap.Source.Env.Le.cons ?_ ?_
     · show y ⊑ Cleap.Bridge.PairEnv.valOf σ (HoleScalar.hole (α := α') (.prog py))
@@ -475,7 +475,7 @@ end ReadersPriv
 #guard_msgs in #print axioms graphSound_of_readers
 /-- info: 'Cleap.Bridge.Graph.graphCovers_of_readers' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphCovers_of_readers
-/-- info: 'Cleap.Bridge.Graph.realises_priv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.realises_priv' depends on axioms: [propext] -/
 #guard_msgs in #print axioms realises_priv
 /-- info: 'Cleap.Bridge.Graph.graphSound_of_readers_priv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphSound_of_readers_priv

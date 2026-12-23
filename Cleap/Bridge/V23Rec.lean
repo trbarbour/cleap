@@ -151,7 +151,7 @@ theorem Made.disjoint (he : e.once = true) {n : Nat} {s : Supply} {x : LL α} {Q
       Sep (.run r :: Q) (.run r' :: Q') = false → r ≠ r' →
       Disjoint (w ++ Cleap.Supply.site r.site s) (w' ++ Cleap.Supply.site r'.site s) := by
     intro n s h t r r' Q Q' w w' hr hr' hsep hne
-    rw [Sep, if_neg hne] at hsep
+    rw [Sep, ite_eq_right hne] at hsep
     exact disjoint_sites (site_ne he hr hr' hne hsep) w w' s
   induction i₁ generalizing P₂ with
   | here =>

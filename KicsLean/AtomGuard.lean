@@ -250,10 +250,14 @@ theorem linAtom_semA (σ : Valuation) (s : Supply) (rel : LinRel) (ops : List (I
       | some x => if LinAtom.relHolds rel (x + k0) then .value true else .fail
       | none => .fail := by
     intro ts k0
-    simp only [linAtom.done, Bool.L.semA, LinAtom.truth, LinAtom.truthR, termsVal]
-    cases LinAtom.sumRead (fun x => N.L.decode (σ x)) ts with
-    | none => rfl
-    | some x => rfl
+    have h : ∀ o : Option Int,
+        (if (match o with | some s => LinAtom.relHolds rel (s + k0) | none => false) = true
+          then Sem.value true else Sem.fail) =
+        match o with
+        | some x => if LinAtom.relHolds rel (x + k0) then .value true else .fail
+        | none => .fail := by
+      intro o; cases o <;> rfl
+    exact h _
   have hout := linOps_outcome σ ops [] k (linAtom.done s.id rel)
   have h0 : termsVal σ [] = some 0 := rfl
   unfold linAtom
@@ -276,7 +280,7 @@ theorem linAtom_semA (σ : Valuation) (s : Supply) (rel : LinRel) (ops : List (I
         · cases h
       · rintro ⟨rfl, v', hv', hr⟩
         cases hv'
-        rw [if_pos hr]
+        rw [ite_eq_left hr]
   | none =>
     constructor
     · intro h
@@ -447,7 +451,7 @@ instance : JointSem Bool.L Bool := ⟨Bool.L.semA⟩
     JointSem.semA σ t = Bool.L.semA σ t := rfl
 
 /-- **The joint meaning by transport**: read the image. -/
-def Transport.jointSem {α ρ β β' : Type} [JointSem ρ β'] (toRef : α → ρ) (fwd : β' → β) :
+@[instance_reducible] def Transport.jointSem {α ρ β β' : Type} [JointSem ρ β'] (toRef : α → ρ) (fwd : β' → β) :
     JointSem α β :=
   ⟨fun σ t => (JointSem.semA σ (toRef t)).map fwd⟩
 

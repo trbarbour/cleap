@@ -250,9 +250,9 @@ theorem z7_derivation {σ : Valuation} (hc : Coherent σ) (hw : WellTypedValuati
   · exact derivation_of_guards tN_good tN_typed (by decide) (by decide) hc hw
       (by simp [BranchTerm.semA, N.L.semA, tN, h1])
   · exact derivation_of_guards tAl_good tAl_typed (by decide) (by decide) hc hw
-      (by simp only [BranchTerm.semA, N.L.semA, tAl, t, hb, h1, if_true])
+      (by simp only [BranchTerm.semA, N.L.semA, tAl, t, hb, h1, ite_true])
   · exact derivation_of_guards tAr_good tAr_typed (by decide) (by decide) hc hw
-      (by simp only [BranchTerm.semA, N.L.semA, tAr, t, hb, h1, if_true])
+      (by simp only [BranchTerm.semA, N.L.semA, tAr, t, hb, h1, ite_true])
 
 /-- **Z8, the derivations.** Two projections in one atom, and in two successive atoms. -/
 theorem z8_derivation {σ : Valuation} (hc : Coherent σ) (hw : WellTypedValuation ctx σ) :

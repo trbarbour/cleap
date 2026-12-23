@@ -123,6 +123,9 @@ def parse(text: str) -> Header:
             raise HeaderError(f"text after an import, {line()}")
 
 
+IMPLICIT: Final = [Import("Init", True), Import("Init", True, meta=True)]
+
+
 def lean_reads(files: list[Path]) -> list[Header | None]:
     """What `lean --deps-json` reads in each file; None where it reports an error."""
     if any("\n" in str(f) for f in files):
@@ -136,9 +139,10 @@ def lean_reads(files: list[Path]) -> list[Header | None]:
             out.append(None)
             continue
         imports = [Import(i["module"], i["isExported"], i["isMeta"], i["importAll"]) for i in got["imports"]]
-        # Lean puts `Init` first unless the file says `prelude`; a file may also import it by name.
-        implicit = bool(imports) and imports[0].module == "Init" and imports[0] == Import("Init", True)
-        out.append(Header(got["isModule"], not implicit, tuple(imports[1:] if implicit else imports)))
+        # Lean puts `Init` first unless the file says `prelude`, once plainly and once for `meta`; a file may also
+        # import it by name.
+        implicit = imports[:len(IMPLICIT)] == IMPLICIT
+        out.append(Header(got["isModule"], not implicit, tuple(imports[len(IMPLICIT):] if implicit else imports)))
     if len(out) != len(files):
         raise ValueError(f"lean read {len(out)} of {len(files)} files")
     return out

@@ -84,8 +84,8 @@ info: gained:
     Cleap.Bridge.E5Fixtures.NoSupply.regP.R
     Cleap.Bridge.E5Fixtures.NoSupply.regP.keyCons
   extension entries:
-    Cleap.Meta.generatedProofExt: +2
     Cleap.Meta.declOriginExt: +2
+    Cleap.Meta.generatedProofExt: +2
 -/
 #guard_msgs in
 #e8_dry

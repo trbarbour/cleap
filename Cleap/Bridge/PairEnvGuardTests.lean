@@ -220,7 +220,7 @@ theorem ofRoots_root {f g : List Nat → GTerm} : ∀ (i : ID), f (rootOf i) = g
     Valuation.ofRoots f i = Valuation.ofRoots g i
   | .prog _, h => h
   | .arg t i, h => by
-    show ((Valuation.ofRoots f i).args[t]?).getD _ = ((Valuation.ofRoots g i).args[t]?).getD _
+    show KicsLean.nthD (Valuation.ofRoots f i).args t _ = KicsLean.nthD (Valuation.ofRoots g i).args t _
     rw [ofRoots_root i h]
 
 /-- **L4.** `guard_rule`'s premise refuses the shape: every read set of the fields contains the
@@ -235,7 +235,7 @@ theorem l4_guard_rule_refused (K KQ : Roots) (hK : PairComplete.bsupp K [(.prog 
     have hne : rootOf i ≠ [0] := fun e => h0 (e ▸ hi)
     show upd (upd _ [0] _) [1] _ (rootOf i) = upd (upd _ [0] _) [1] _ (rootOf i)
     unfold upd
-    rw [if_neg hne, if_neg hne]
+    rw [ite_eq_right hne, ite_eq_right hne]
   have e := hQ _ _ (σg_ok _ _) (σg_ok _ _) ha
   have i₀ : Instance (σg .zero .zero) (Prod.L.mk hx hy) ((N.zero, N.zero) : N × N) :=
     (Cleap.Std.ProdJoint.joint_instance _ _ _ _ _).2
@@ -308,17 +308,17 @@ end Cleap.Bridge.PairEnvGuardTests
 
 /-! ## Axioms (pinned; M4) -/
 
-/-- info: 'Cleap.Bridge.PairEnvGuardTests.guardQ_source' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuardTests.guardQ_source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.guardQ_source
-/-- info: 'Cleap.Bridge.PairEnvGuardTests.guardQ_answers' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuardTests.guardQ_answers' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.guardQ_answers
 /-- info: 'Cleap.Bridge.PairEnvGuardTests.three_readers' does not depend on any axioms -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.three_readers
-/-- info: 'Cleap.Bridge.PairEnvGuardTests.l3_none' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuardTests.l3_none' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.l3_none
-/-- info: 'Cleap.Bridge.PairEnvGuardTests.l3_no_merge' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuardTests.l3_no_merge' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.l3_no_merge
-/-- info: 'Cleap.Bridge.PairEnvGuardTests.l4_independent' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuardTests.l4_independent' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.l4_independent
 /-- info: 'Cleap.Bridge.PairEnvGuardTests.l4_guard_rule_refused' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.l4_guard_rule_refused

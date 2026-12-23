@@ -11,12 +11,12 @@ against the general instance would.
 namespace Cleap.Bridge.E8Spec
 
 /-- Resolution's choice at the special head: `special`. -/
-def clientRight : E8C (List Nat) := inferInstance
+@[instance_reducible] def clientRight : E8C (List Nat) := inferInstance
 
 /-- The other provider, selected. -/
-def clientWrong : E8C (List Nat) := general
+@[instance_reducible] def clientWrong : E8C (List Nat) := general
 
 /-- Resolution's choice at the special head of the agreeing pair: `specialD`. -/
-def clientRightD : E8D (List Nat) := inferInstance
+@[instance_reducible] def clientRightD : E8D (List Nat) := inferInstance
 
 end Cleap.Bridge.E8Spec

@@ -3,15 +3,16 @@ R2 partial: AuditFixtures.Bad.loops: declared with `partial def`
 R3 implemented_by: AuditFixtures.Bad.implemented: implemented by AuditFixtures.Bad.implNat
 R4 extern: AuditFixtures.Bad.externFn: declaration is @[extern]
 R5 axiom: AuditFixtures.Bad.myAxiom: package declares an axiom
+R5 axiom: AuditFixtures.Bad.usesNativeDecide._native.native_decide.ax_1_1: package declares an axiom
 R5 axiom: AuditFixtures.Recovered.lost: package declares an axiom
 R6 non-structural: AuditFixtures.Bad.pfix: uses Lean.Order.fix
-R6 non-structural: AuditFixtures.Bad.wf: uses WellFounded.fix
+R6 non-structural: AuditFixtures.Bad.wf: uses WellFounded.Nat.fix
 R7 axioms: AuditFixtures.Bad.myAxiom: depends on [AuditFixtures.Bad.myAxiom]
-R7 axioms: AuditFixtures.Bad.usesNativeDecide._proof_1_1: depends on [Lean.ofReduceBool, Lean.trustCompiler]
-R7 axioms: AuditFixtures.Bad.usesNativeDecide: depends on [Lean.ofReduceBool, Lean.trustCompiler]
+R7 axioms: AuditFixtures.Bad.usesNativeDecide._native.native_decide.ax_1_1: depends on [AuditFixtures.Bad.usesNativeDecide._native.native_decide.ax_1_1]
+R7 axioms: AuditFixtures.Bad.usesNativeDecide: depends on [AuditFixtures.Bad.usesNativeDecide._native.native_decide.ax_1_1]
 R7 axioms: AuditFixtures.Bad.usesSorry: depends on [sorryAx]
 R7 axioms: AuditFixtures.Recovered.lost: depends on [AuditFixtures.Recovered.lost]
 R8 axiom-free: AuditFixtures.AxiomFree.choosy: definition depends on [Classical.choice]
 R9 classical: AuditFixtures.Classical.usesEm: needs Classical.choice through AuditFixtures.Classical.usesEm (via Classical.em), not on the exception list: AuditFixtures.Classical.usesEm → Classical.em → Classical.choose → Classical.indefiniteDescription → Classical.choice
 R9 classical: AuditFixtures.Classical.viaHelper: needs Classical.choice through AuditFixtures.Classical.usesEm (via Classical.em), not on the exception list: AuditFixtures.Classical.viaHelper → AuditFixtures.Classical.usesEm → Classical.em → Classical.choose → Classical.indefiniteDescription → Classical.choice
-audit: 16 violation(s) in 30 declarations
+audit: 17 violation(s) in 29 declarations

@@ -135,8 +135,8 @@ theorem smodel_coherent_sat (hD : D.WellScoped) :
     obtain ⟨x, d⟩ := e
     cases d with
     | alias y =>
-      simp only [Decision.holds, decide_eq_true_eq, smodel]
-      exact sbuild_canon (canon_alias hD he)
+      simp only [Decision.holds, smodel]
+      exact decide_eq_true (sbuild_canon (canon_alias hD he))
     | ctor k a =>
       have hfix := canon_fix hD (hD.keys _ he) (by simp [lookup_of_mem hD.nodup he])
       simp only [Decision.holds, smodel, sbuild, hfix, lookup_of_mem hD.nodup he]
@@ -144,7 +144,7 @@ theorem smodel_coherent_sat (hD : D.WellScoped) :
 
 /-- A term built from a constructor of a type code and arguments of the field type codes has the type code. -/
 theorem matchesTypeCode_of_app {s : TypeCode} {k : Nat} {fs : List TypeCode} {gs : List GTerm}
-    (hfs : s.ctors[k]? = some fs) (hlen : gs.length = fs.length)
+    (hfs : nth s.ctors k = some fs) (hlen : gs.length = fs.length)
     (hargs : ∀ t (ht : t < gs.length) (hf : t < fs.length), matchesTypeCode fs[t] gs[t] = true) :
     matchesTypeCode s (.app k gs) = true := by
   cases s with

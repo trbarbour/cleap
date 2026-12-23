@@ -87,7 +87,7 @@ theorem whole_kept_zero : ∀ (kids : List Branch) (ss : List Nat),
   intro kids ss n hn hne
   obtain ⟨s, -, he⟩ := prune_shareP S solver FeePolicy.whole kids ss n hn
   rw [he]
-  simp only [fee, hne, Bool.false_eq_true, if_false, FeePolicy.whole, Nat.min_self, Nat.sub_self]
+  simp only [fee, hne, Bool.false_eq_true, ite_false, FeePolicy.whole, Nat.min_self, Nat.sub_self]
 
 end Prune
 
@@ -308,11 +308,11 @@ theorem parity_unbounded (N : Nat) : ∃ s, N ≤ FeePolicy.parity.keeps s :=
 #guard_msgs in #print axioms deliveryP
 /-- info: 'KicsLean.backward_sufficient' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms backward_sufficient
-/-- info: 'KicsLean.reqBack_le_forward' depends on axioms: [propext] -/
+/-- info: 'KicsLean.reqBack_le_forward' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms reqBack_le_forward
 /-- info: 'KicsLean.whole_kept_zero' depends on axioms: [propext] -/
 #guard_msgs in #print axioms whole_kept_zero
-/-- info: 'KicsLean.reqBack_le_forward_of_le' depends on axioms: [propext] -/
+/-- info: 'KicsLean.reqBack_le_forward_of_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms reqBack_le_forward_of_le
 /-- info: 'KicsLean.half_not_capped' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms half_not_capped

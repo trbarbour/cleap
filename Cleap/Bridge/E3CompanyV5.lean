@@ -2,6 +2,7 @@ import Cleap.Bridge.E3Isolation
 import Cleap.Tests.Audit
 import Cleap.Tests.CapabilityRecordChecked
 import Cleap.Tests.AuditCycle
+import Cleap.Tests.BodyUses
 import Cleap.Tests.E7Shape
 import Cleap.Tests.E7ShapeInst
 import Cleap.Tests.E7ShapeGen
@@ -227,6 +228,6 @@ end Cleap.Bridge.E3Company.V5Client
 
 end
 
-/-- info: E3 census under Cleap.Bridge.E3Company.V5Client: 107 declarations, as recorded in Cleap.Bridge.E3Isolation.v5 -/
+/-- info: E3 census under Cleap.Bridge.E3Company.V5Client: 105 declarations, as recorded in Cleap.Bridge.E3Isolation.v5 -/
 #guard_msgs in
 #e3_check Cleap.Bridge.E3Isolation.v5 in Cleap.Bridge.E3Company.V5Client

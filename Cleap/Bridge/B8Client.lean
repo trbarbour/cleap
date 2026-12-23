@@ -96,7 +96,7 @@ def reachIn (env : Lean.Environment) (n : Lean.Name) : Array Lean.Name := Id.run
     if seen.contains c then continue
     seen := seen.push c
     let some ci := env.find? c | continue
-    for d in (ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants)).getD #[]) do
+    for d in (ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants)).getD #[]) do
       if pre.isPrefixOf d && !seen.contains d then todo := todo.push d
   return seen
 

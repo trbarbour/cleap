@@ -33,30 +33,32 @@ namespace Cleap.E11PublicConst
 end Cleap.E11PublicConst
 
 /--
-error: public constants: 96 generated statement(s) reach 4 constant(s) in a test namespace (A8 of doc/TASK-E10.md): [Cleap.Tests.Constraints.add.G,
+error: public constants: 144 generated statement(s) reach 6 constant(s) in a test namespace (A8 of doc/TASK-E10.md): [Cleap.Tests.Constraints.add.G,
  Cleap.Tests.Constraints.add.L,
+ Cleap.Tests.Constraints.add.G._f,
  Cleap.Tests.Constraints.add.G.match_1,
+ Cleap.Tests.Constraints.add.L._f,
  Cleap.Tests.Constraints.add.L.match_1]
   Cleap.E11PublicConst.double.L.aw: Cleap.Tests.Constraints.add.G (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.aw: Cleap.Tests.Constraints.add.L (from Cleap.Tests.E11PublicConst)
+  Cleap.E11PublicConst.double.L.aw: Cleap.Tests.Constraints.add.G._f (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.aw: Cleap.Tests.Constraints.add.G.match_1 (from Cleap.Tests.E11PublicConst)
+  Cleap.E11PublicConst.double.L.aw: Cleap.Tests.Constraints.add.L._f (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.aw: Cleap.Tests.Constraints.add.L.match_1 (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.good: Cleap.Tests.Constraints.add.G (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.good: Cleap.Tests.Constraints.add.L (from Cleap.Tests.E11PublicConst)
+  Cleap.E11PublicConst.double.L.good: Cleap.Tests.Constraints.add.G._f (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.good: Cleap.Tests.Constraints.add.G.match_1 (from Cleap.Tests.E11PublicConst)
+  Cleap.E11PublicConst.double.L.good: Cleap.Tests.Constraints.add.L._f (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.good: Cleap.Tests.Constraints.add.L.match_1 (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.keys: Cleap.Tests.Constraints.add.G (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.keys: Cleap.Tests.Constraints.add.L (from Cleap.Tests.E11PublicConst)
+  Cleap.E11PublicConst.double.L.keys: Cleap.Tests.Constraints.add.G._f (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.keys: Cleap.Tests.Constraints.add.G.match_1 (from Cleap.Tests.E11PublicConst)
+  Cleap.E11PublicConst.double.L.keys: Cleap.Tests.Constraints.add.L._f (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.keys: Cleap.Tests.Constraints.add.L.match_1 (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.legal: Cleap.Tests.Constraints.add.G (from Cleap.Tests.E11PublicConst)
   Cleap.E11PublicConst.double.L.legal: Cleap.Tests.Constraints.add.L (from Cleap.Tests.E11PublicConst)
-  Cleap.E11PublicConst.double.L.legal: Cleap.Tests.Constraints.add.G.match_1 (from Cleap.Tests.E11PublicConst)
-  Cleap.E11PublicConst.double.L.legal: Cleap.Tests.Constraints.add.L.match_1 (from Cleap.Tests.E11PublicConst)
-  Cleap.E11PublicConst.double.L.mono: Cleap.Tests.Constraints.add.G (from Cleap.Tests.E11PublicConst)
-  Cleap.E11PublicConst.double.L.mono: Cleap.Tests.Constraints.add.L (from Cleap.Tests.E11PublicConst)
-  Cleap.E11PublicConst.double.L.mono: Cleap.Tests.Constraints.add.G.match_1 (from Cleap.Tests.E11PublicConst)
-  Cleap.E11PublicConst.double.L.mono: Cleap.Tests.Constraints.add.L.match_1 (from Cleap.Tests.E11PublicConst)
 -/
 #guard_msgs in
 #audit_public_consts as library Cleap.Tests.E11PublicConst

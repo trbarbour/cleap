@@ -325,7 +325,7 @@ theorem posts_mem {σ : Valuation} {b : Branch} (hm : Models σ b.map) (hA : b.l
         · rename_i he
           subst he
           have htr : a'.truth σ = true := hA (g', a') (AtomLog.mem_of_lookup hl)
-          simp only [posts, htr, if_true]
+          simp only [posts, htr, ite_true]
           exact List.mem_cons_of_mem _ (ih hΓ h)
         · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
   | cut => intro _ _ _ h; simp [N.L.bprobe] at h
@@ -538,7 +538,7 @@ theorem posts_mem {σ : Valuation} {b : Branch} (hm : Models σ b.map) (hA : b.l
         · rename_i he
           subst he
           have htr : a'.truth σ = Bool.true := hA (g', a') (AtomLog.mem_of_lookup hl)
-          simp only [Bool.L.posts, htr, if_true]
+          simp only [Bool.L.posts, htr, ite_true]
           exact List.mem_cons_of_mem _ (ih hΓ h)
         · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
   | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
@@ -650,7 +650,8 @@ instance : DemandBound Bool.L where
 
 /-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose goodness
 at every scope is the reference's. -/
-def DemandBound.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
+@[instance_reducible] def DemandBound.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
+    [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
     [Simulates ρ β'] [TermTyping ρ β'] [BranchTerm ρ β'] [DemandBound ρ (β := β')]
     (toRef : α → ρ) (ofRef : ρ → α)
     (hb : ∀ (b : Branch) (t : α), BranchProbe.bprobe b t = (BranchProbe.bprobe b (toRef t)).map ofRef)
@@ -949,7 +950,7 @@ theorem N.L.posts_sub_guards (σ : Valuation) : ∀ (t : N.L) {e : ID × LinAtom
     | none => rw [hk] at h; exact nomatch h
     | some k =>
       rw [hk] at h
-      have hlt := lt_length_of_getElem? ars k _ (choose_some hk).2
+      have hlt := lt_length_of_nth ars k _ (choose_some hk).2
       simp only [N.L.guards, List.mem_flatMap]
       exact ⟨k, List.mem_range.2 hlt, N.L.posts_sub_guards σ (alts k) h⟩
   | .fail, _, h => nomatch h

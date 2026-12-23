@@ -81,8 +81,8 @@ theorem getElem?_idxIn : ∀ {U : List ID} {u : ID}, u ∈ U → U[idxIn U u]? =
   | v :: vs, u, h => by
     simp only [idxIn]
     by_cases e : v = u
-    · rw [if_pos e]; simp [e]
-    · rw [if_neg e]
+    · rw [ite_eq_left e]; simp [e]
+    · rw [ite_eq_right e]
       have : u ∈ vs := by
         rcases List.mem_cons.mp h with h | h
         · exact absurd h.symm e
@@ -99,7 +99,7 @@ theorem idxIn_append_nodup : ∀ {vs : List ID} (R : List ID), vs.Nodup → ∀ 
       have hk' : k < vs.length := by simpa using hk
       have hne : v ≠ vs[k] := fun e => hn'.1 (e ▸ List.getElem_mem hk')
       simp only [List.cons_append, idxIn, List.getElem_cons_succ]
-      rw [if_neg hne, idxIn_append_nodup R hn'.2 hk']
+      rw [ite_eq_right hne, idxIn_append_nodup R hn'.2 hk']
 
 /-! ## The store -/
 
@@ -245,7 +245,7 @@ theorem interned_nat (hσ : Coherent σ) (hD : σ ⊨ D) {vars : List ID} (hN : 
 /-- The environment at an interned ID's column is its natural. -/
 theorem envAt_idxIn {U : List ID} {u : ID} (hu : u ∈ U) :
     envAt σ U (idxIn U u) = ((N.L.decode (σ u)).getD 0 : Nat) := by
-  simp only [envAt, getElem?_idxIn hu, Option.bind_some]
+  simp only [envAt, nth_eq, getElem?_idxIn hu, Option.bind_some]
 
 theorem natCast_inj' {a b : Nat} (h : (a : Int) = (b : Int)) : a = b := Int.ofNat.inj h
 
@@ -299,7 +299,7 @@ theorem exactStore_sound (hσ : Coherent σ) (hD : σ ⊨ D) {vars : List ID} (h
   rw [hc, ha]
   refine ⟨models_flatMap.mpr fun u hu =>
     entryAtoms_models hσ hD (interned_nat hσ hD hN) hok.2 (mem_nubID.mp hu), fun k hk => ?_⟩
-  simp only [envAt, interned, List.getElem?_append_left hk]
+  simp only [envAt, nth_eq, interned, List.getElem?_append_left hk]
 
 end Sound
 
@@ -322,10 +322,8 @@ theorem lookupDec_eq : ∀ (D : DecisionMap) (i : ID), lookupDec i D = D.lookup 
     simp only [lookupDec, DecisionMap.lookup, List.lookup]
     by_cases h : j = i
     · subst h; simp
-    · rw [if_neg h]
-      have : (i == j) = false := by
-        show decide (i = j) = false
-        exact decide_eq_false (fun e => h e.symm)
+    · rw [ite_eq_right h]
+      have : (i == j) = false := ID.beq_of_ne fun e => h e.symm
       rw [this]
       try exact lookupDec_eq D i
 
@@ -350,7 +348,7 @@ theorem lookup_arg_undecided {D : DecisionMap} (hD : D.WellScoped) {u : ID} (hn 
 theorem lookup_cons_ne {D : DecisionMap} {u w : ID} {d : Decision} (h : w ≠ u) :
     DecisionMap.lookup ((u, d) :: D) w = D.lookup w := by
   simp only [DecisionMap.lookup, List.lookup]
-  have : (w == u) = false := decide_eq_false h
+  have : (w == u) = false := ID.beq_of_ne h
   rw [this]
 
 /-- **One chain of pins.** At a scoped, undecided ID the chain `numBinds u n` is well-scoped
@@ -579,7 +577,7 @@ theorem pinned_env {D : DecisionMap} (hD : D.WellScoped) {vars : List ID} {E : E
     have hidx : idxIn (interned D vars) vars[k] = k := idxIn_append_nodup _ hnd hk
     have hnn := (Models.cons.mp (hm' _ hvk)).1
     simp only [nonneg, Atom.holds, Lin.eval_sub, Lin.eval_const', Lin.eval_var] at hnn
-    simp only [envAt, List.getElem?_eq_getElem hk, Option.bind_some, hdec _ hvk,
+    simp only [envAt, nth_eq, List.getElem?_eq_getElem hk, Option.bind_some, hdec _ hvk,
       Option.getD_some]
     have e1 : ρ (idxIn (interned D vars) vars[k]) = ρ k := congrArg ρ hidx
     omega

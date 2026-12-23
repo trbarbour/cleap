@@ -1227,7 +1227,7 @@ register_option cleap.test.keysMaxHeartbeats : Nat := {
 /-- Whether a generated proof used a frame extension (`FrameExt.of_ext`, `.trans`, `.comp`; step
 P17.1). -/
 def usedExtension (env : Environment) (n : Name) : Bool :=
-  match env.find? n |>.bind (·.value?) with
+  match env.find? n |>.bind Cleap.Meta.valueOrProof? with
   | some v => (v.find? fun e => e.isConstOf ``KicsLean.FrameExt.of_ext ||
       e.isConstOf ``KicsLean.FrameExt.trans || e.isConstOf ``KicsLean.FrameExt.comp).isSome
   | none => false
@@ -1301,12 +1301,14 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
         -- parameter, at a fixed frame; a lambda capturing a frame value), the reason names it, in
         -- the fixed-parameter class. Only a walk failure: a dependent's reason, a type without key
         -- lemmas, a fault or a limit keeps its own cause (Codex on PR 252).
-        let why := Id.run do
-          let .walk k d := why | return why
-          let some v := env.find? l |>.bind (·.value?) | return why
-          let some c := v.getUsedConstants.find? fun c =>
-              ((keysFormExt.getState env).find? c).any (·.succeeded == some .captured) | return why
-          return .callerOfCaptured c k d
+        let why ← match why with
+          | .walk k d =>
+            let captured := (← bodyUses l).find? fun c =>
+              ((keysFormExt.getState env).find? c).any (·.succeeded == some .captured)
+            pure <| match captured with
+              | some c => .callerOfCaptured c k d
+              | none => why
+          | _ => pure why
         pure { attempts := #[{ form := .fixed, outcome := some why }] }
     | none => do
       let grp := units[0]! ++ `G_keys_all

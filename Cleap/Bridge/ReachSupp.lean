@@ -143,7 +143,7 @@ theorem choose_lt {σ : Valuation} {i : ID} {ars : List Nat} {k : Nat}
     (h : choose σ i ars = some k) : k < ars.length := by
   unfold choose at h
   split at h
-  · cases h; rename_i h; exact (List.getElem?_eq_some_iff.mp h).1
+  · cases h; rename_i h; exact (List.getElem?_eq_some_iff.mp (KicsLean.nth_eq _ _ ▸ h)).1
   · cases h
 
 /-- **L6 (1).** A term with reachable support has the same value under agreeing root
@@ -402,12 +402,12 @@ theorem SuppR.csel {R : List (List Nat)} {σ : Valuation} :
     rw [csel.eq_6] at h
     cases hb : (KicsLean.Constraint.bind bs).holds σ
     · rw [hb] at h; cases h
-    · rw [hb, if_pos rfl] at h; exact SuppR.csel hx h
+    · rw [hb, ite_eq_left rfl] at h; exact SuppR.csel hx h
   | .guard _ (.atom a) _, _, .guard _ hx, h => by
     rw [csel.eq_7] at h
     cases hb : a.truth σ
     · rw [hb] at h; cases h
-    · rw [hb, if_pos rfl] at h; exact SuppR.csel hx h
+    · rw [hb, ite_eq_left rfl] at h; exact SuppR.csel hx h
   | _, _, .cut, h => nomatch h
 
 /-! ## L6 (3): the recursion rule -/

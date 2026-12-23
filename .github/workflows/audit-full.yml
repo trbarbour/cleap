@@ -17,6 +17,7 @@ on:
       - 'scripts/audit-full.lean'
       - 'Cleap/Meta/Audit.lean'
       - 'Cleap/Meta/AuditChecks.lean'
+      - 'lean-toolchain'
 
 permissions:
   contents: read
@@ -41,7 +42,7 @@ jobs:
         id: keys
         run: |
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-          echo "main=lakestore-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-main-" >> "$GITHUB_OUTPUT"
+          echo "main=lakestore-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-main-" >> "$GITHUB_OUTPUT"
 
       - name: Restore main's Lake store
         uses: actions/cache/restore@v5

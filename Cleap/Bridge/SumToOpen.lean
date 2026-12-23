@@ -360,7 +360,7 @@ theorem indepT_rows : (some (some 1, some 2)) ∈ (pairs (KicsLean.searchAt inde
 /-- info: 'Cleap.Bridge.SumToOpen.indep_obs' depends on axioms: [propext] -/
 #guard_msgs in #print axioms indep_obs
 
-/-- info: 'Cleap.Bridge.SumToOpen.indepT_rows' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.SumToOpen.indepT_rows' depends on axioms: [propext] -/
 #guard_msgs in #print axioms indepT_rows
 
 /-- info: 'Cleap.Bridge.SumToOpen.sumToCall_paired_source' depends on axioms: [propext, Quot.sound] -/

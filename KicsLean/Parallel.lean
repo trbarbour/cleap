@@ -86,7 +86,7 @@ theorem subtree_sublist (t : α) : ∀ (n : Nat) (D : DecisionMap),
   | n + 1, D => by
     show List.Sublist (D :: (kids t D).flatMap (subtree t n))
       (D :: (kids t D).flatMap (subtree t (n + 1)))
-    exact (flatMap_sublist _ fun c _ => subtree_sublist t n c).cons₂ D
+    exact (flatMap_sublist _ fun c _ => subtree_sublist t n c).cons_cons D
 
 theorem Full.child {t : α} {n : Nat} {D : DecisionMap} (h : Full t (n + 1) D) :
     ∀ c ∈ kids t D, Full t n c := by
@@ -215,7 +215,7 @@ theorem bfs_trace (t : α) : ∀ (b : Nat) (front back : List DecisionMap) (r : 
     | cons D front =>
       simp only [bfs, visit] at h ⊢
       have := step D front back r h
-      simpa only [List.cons_append] using this
+      simpa only [List.cons_append, kids] using this
     | nil =>
       rw [bfs_nil_front] at h ⊢
       cases hb : back.reverse with
@@ -224,7 +224,7 @@ theorem bfs_trace (t : α) : ∀ (b : Nat) (front back : List DecisionMap) (r : 
         rw [hb] at h
         simp only [bfs, visit] at h ⊢
         have := step D front [] r h
-        simpa only [List.nil_append, List.reverse_nil, List.append_nil] using this
+        simpa only [List.nil_append, List.reverse_nil, List.append_nil, kids] using this
 
 /-! ## Levels from a queue -/
 
@@ -367,7 +367,7 @@ theorem natSum_append (A B : List Nat) : natSum (A ++ B) = natSum A + natSum B :
 /-- **The shares add up to the budget** (for at least one worker). -/
 theorem split_sum (budget k : Nat) (hk : k ≠ 0) : natSum (split budget k) = budget := by
   unfold split
-  rw [if_neg hk, natSum_append, natSum_replicate, natSum_replicate]
+  rw [ite_eq_right hk, natSum_append, natSum_replicate, natSum_replicate]
   have hm := Nat.mod_lt budget (Nat.pos_of_ne_zero hk)
   have hd := Nat.div_add_mod budget k
   rw [Nat.mul_add, Nat.mul_one, Nat.add_assoc, Nat.add_comm (budget % k), ← Nat.add_assoc,

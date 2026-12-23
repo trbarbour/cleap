@@ -110,7 +110,7 @@ theorem z2_label (credit : Nat) (m : List Int) :
     rw [hE] at hs
     simp only [Option.map_some, Option.some.injEq] at hs
     unfold leafLabel at hl
-    rw [if_neg (by decide), hE] at hl
+    rw [ite_eq_right (by decide), hE] at hl
     dsimp only at hl
     split at hl
     · cases hl
@@ -124,7 +124,7 @@ theorem z2_label (credit : Nat) (m : List Int) :
         cases m' with
         | nil => simp at h4
         | cons x xs =>
-          simp only [List.getD_cons_zero] at h4
+          simp only [KicsLean.nthD_cons_zero] at h4
           have := hle x (List.mem_cons_self ..)
           omega
       · cases hl

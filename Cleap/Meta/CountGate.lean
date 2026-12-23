@@ -98,7 +98,7 @@ def reachesFree (env : Environment) (start : Name) : Bool := Id.run do
     todo := todo.pop
     if c == ``Logic.free then return true
     let some ci := env.find? c | continue
-    let uses := ci.value?.map (·.getUsedConstants) |>.getD #[]
+    let uses := (Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[]
     for u in uses do
       if !seen.contains u && !isLeanConst env u then
         seen := seen.insert u
@@ -121,7 +121,7 @@ def checkSource (env : Environment) (q : Name) : Except MessageData GateRecord :
     let shown := publicName env c
     let isAux := skelRoot.isPrefixOf c && (findIn skeletonExt env shown).isNone
     unless isAux || checked.contains shown do checked := checked.push shown
-    let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
+    let uses := ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[])
     if uses.contains ``Logic.free then
       -- An auxiliary (a matcher) is reported as the definition it belongs to.
       let owner := if isAux then publicName env (c.getPrefix) else shown
@@ -164,9 +164,9 @@ def resolveQuery (id : Syntax) : CoreM Name := do
 
 /-- The private constructor of `KicsLean.CountGate`. -/
 def gateCtor : MetaM Name := do
-  let some ctor := getStructureLikeCtor? (← getEnv) ``KicsLean.CountGate
+  let some (.inductInfo { ctors := [ctor], .. }) := (← getEnv).find? ``KicsLean.CountGate
     | throwError "count gate: `KicsLean.CountGate` is not a structure"
-  return ctor.name
+  return ctor
 
 /-- `count_gate q := h` declares `q.countGate` (see the module doc). -/
 syntax (name := countGateCmd) "count_gate " ident (" for " term:max)? " := " term : command
@@ -313,7 +313,7 @@ def gateMisuses (consumers : Array (Name × Nat × Nat)) (ci : ConstantInfo) : M
       | .const c _ => return consumers.any (·.1 == c)
       | _ => return false
   let run (e : Expr) : Bool := (visit 10000 e |>.run' {}).run
-  return run ci.type || (ci.value?.map run |>.getD false)
+  return run ci.type || ((Cleap.Meta.valueOrProof? ci).map run |>.getD false)
 
 /-- **The gate audit** (Fable's review): every declaration outside `KicsLean.CapsuleCount` that
 mentions the gate at all, in its type or value, and is not declared by `count_gate`. Mentions,
@@ -331,7 +331,7 @@ def gateBypasses : MetaM (Array Name) := do
     if let some m := mod? then
       if isLeanModule m || m == home then continue
     if declared.contains n then continue
-    let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
+    let uses := ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[])
     if uses.any isGateConst then out := out.push n
     else if consumers.any (fun (c, _, _) => uses.contains c) then
       if ← gateMisuses consumers ci then out := out.push n

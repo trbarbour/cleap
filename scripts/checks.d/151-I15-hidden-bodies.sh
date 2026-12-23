@@ -11,7 +11,7 @@ mkdir -p "$tmp/.lake/build/lib/lean"
 bodies_case() {  # $1: case, $2: exit code, $3: text the output must contain (standard input: the module)
   local out rc
   cat > "$tmp/M.lean"
-  lean -Dexperimental.module=true --root="$tmp" -o "$tmp/.lake/build/lib/lean/M.olean" "$tmp/M.lean" || fail "I15 $1: the case doesn't compile"
+  lean --root="$tmp" -o "$tmp/.lake/build/lib/lean/M.olean" "$tmp/M.lean" || fail "I15 $1: the case doesn't compile"
   set +e
   out=$(python3 scripts/module_files.py "$tmp" 2>&1)
   rc=$?

@@ -93,19 +93,19 @@ theorem csel_of_pval_zero (σ : Valuation) :
   | .fail, h => nomatch h
   | .hole i, h => by
     have e := gval_nzero h
-    rw [csel.eq_5, e]
+    rw [csel.eq_5, e] <;> rfl
   | .guard _ (.bind bs) x, h => by
     rw [pval.eq_6] at h
     rw [csel.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact csel_of_pval_zero σ h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact csel_of_pval_zero σ h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard _ (.atom a) x, h => by
     rw [pval.eq_7] at h
     rw [csel.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact csel_of_pval_zero σ h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact csel_of_pval_zero σ h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, h => nomatch h
 
 /-- A successor scrutinee selects the successor branch, with a predecessor term of the same
@@ -126,25 +126,25 @@ theorem csel_of_pval_succ {σ : Valuation} (hσ : Coherent σ) :
   | .hole i, _, h => by
     obtain ⟨g, e, rfl⟩ := gval_succ h
     refine ⟨.hole (.arg 0 i), ?_, ?_⟩
-    · rw [csel.eq_5, e]
+    · rw [csel.eq_5, e] <;> rfl
     · show gval (σ (.arg 0 i)) = _
       rw [child_of_succ hσ e]
   | .guard _ (.bind bs) x, _, h => by
     rw [pval.eq_6] at h
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h
+    · rw [ite_eq_left hc] at h
       obtain ⟨p, hp, hu⟩ := csel_of_pval_succ hσ h
       refine ⟨p, ?_, hu⟩
-      rw [csel.eq_6, if_pos hc]; exact hp
-    · rw [if_neg hc] at h; cases h
+      rw [csel.eq_6, ite_eq_left hc]; exact hp
+    · rw [ite_eq_right hc] at h; cases h
   | .guard _ (.atom a) x, _, h => by
     rw [pval.eq_7] at h
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h
+    · rw [ite_eq_left hc] at h
       obtain ⟨p, hp, hu⟩ := csel_of_pval_succ hσ h
       refine ⟨p, ?_, hu⟩
-      rw [csel.eq_7, if_pos hc]; exact hp
-    · rw [if_neg hc] at h; cases h
+      rw [csel.eq_7, ite_eq_left hc]; exact hp
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, _, h => nomatch h
 
 /-! ## The case function by its selected branch -/
@@ -229,14 +229,14 @@ theorem caseL_sel_zero (σ : Valuation) (n : Nat) (tz : KicsLean.N.L) (tf : Kics
     rw [csel.eq_6] at h
     rw [caseL_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact caseL_sel_zero σ n tz tf h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact caseL_sel_zero σ n tz tf h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, h => by
     rw [csel.eq_7] at h
     rw [caseL_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact caseL_sel_zero σ n tz tf h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact caseL_sel_zero σ n tz tf h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, h => nomatch h
 
 /-- **The case reads its selected branch**: the successor branch, at the selected predecessor. -/
@@ -261,14 +261,14 @@ theorem caseL_sel_succ (σ : Valuation) (n : Nat) (tz : KicsLean.N.L) (tf : Kics
     rw [csel.eq_6] at h
     rw [caseL_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact caseL_sel_succ σ n tz tf h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact caseL_sel_succ σ n tz tf h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, _, h => by
     rw [csel.eq_7] at h
     rw [caseL_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact caseL_sel_succ σ n tz tf h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact caseL_sel_succ σ n tz tf h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, _, h => nomatch h
 
 /-! ## Supports: the roots a term reads -/
@@ -283,7 +283,7 @@ theorem val_agree {r r' : List Nat → GTerm} :
     ∀ (i : ID), r (rootOf i) = r' (rootOf i) → val r i = val r' i
   | .prog _, h => h
   | .arg t i, h => by
-    show ((val r i).args[t]?).getD (num 0) = ((val r' i).args[t]?).getD (num 0)
+    show KicsLean.nthD (val r i).args t (num 0) = KicsLean.nthD (val r' i).args t (num 0)
     rw [val_agree i h]
 
 /-- `r` and `r'` agree on the roots `R`. -/
@@ -491,12 +491,12 @@ theorem Supp.csel {R : List (List Nat)} {σ : Valuation} :
     rw [csel.eq_6] at h
     cases hb : (KicsLean.Constraint.bind bs).holds σ
     · rw [hb] at h; cases h
-    · rw [hb, if_pos rfl] at h; exact Supp.csel hx h
+    · rw [hb, ite_eq_left rfl] at h; exact Supp.csel hx h
   | .guard _ (.atom a) _, _, .guard _ hx, h => by
     rw [csel.eq_7] at h
     cases hb : a.truth σ
     · rw [hb] at h; cases h
-    · rw [hb, if_pos rfl] at h; exact Supp.csel hx h
+    · rw [hb, ite_eq_left rfl] at h; exact Supp.csel hx h
   | _, _, .cut, h => nomatch h
 
 /-- One level of the case function keeps supports. -/
@@ -595,7 +595,7 @@ theorem typeCodeOf_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : R
       | zero =>
         cases h
         refine ⟨rfl, ?_⟩
-        show ∃ m', ((val r i).args[0]?).getD (num 0) = num m'
+        show ∃ m', KicsLean.nthD (val r i).args 0 (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩
@@ -612,14 +612,14 @@ theorem wellTyped_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : Ro
 def upd (r : List Nat → GTerm) (c : List Nat) (g : GTerm) : List Nat → GTerm :=
   fun q => if q = c then g else r q
 
-theorem upd_self (r : List Nat → GTerm) (c : List Nat) (g : GTerm) : upd r c g c = g := if_pos rfl
+theorem upd_self (r : List Nat → GTerm) (c : List Nat) (g : GTerm) : upd r c g c = g := ite_eq_left rfl
 
 theorem upd_agree {R : List (List Nat)} {c : List Nat} (hc : c ∉ R) (r : List Nat → GTerm)
     (g : GTerm) : AgreeOn R r (upd r c g) := by
   intro q hq
   have hne : q ≠ c := fun e => hc (e ▸ hq)
   show r q = if q = c then g else r q
-  rw [if_neg hne]
+  rw [ite_eq_right hne]
 
 theorem RootsOK.upd_data {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
     {c : List Nat} (hc : S c = some (.data .nat)) (m : Nat) : RootsOK S (upd r c (num m)) := by
@@ -631,7 +631,7 @@ theorem RootsOK.upd_data {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr :
   · obtain ⟨hs, m', hm⟩ := hr q s hq
     refine ⟨hs, m', ?_⟩
     show (if q = c then num m else r q) = num m'
-    rw [if_neg e]; exact hm
+    rw [ite_eq_right e]; exact hm
 
 theorem RootsOK.upd_branch {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
     {c : List Nat} (hc : S c = some .branch) (g : GTerm) : RootsOK S (upd r c g) := by
@@ -641,7 +641,7 @@ theorem RootsOK.upd_branch {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr
   · obtain ⟨hs, m', hm⟩ := hr q s hq
     refine ⟨hs, m', ?_⟩
     show (if q = c then g else r q) = num m'
-    rw [if_neg e]; exact hm
+    rw [ite_eq_right e]; exact hm
 
 /-! ## Completeness -/
 
@@ -784,7 +784,7 @@ theorem Cmp.atom {rel : Rel} {ts : List (Int × Var Γ .nat)} {k : Int} {e : Tm 
   have hb : btrue (val r') (KicsLean.linAtom s (relOf rel) (opsOf τ ts) k) = true :=
     (btrue_iff _ _).mpr ((KicsLean.linAtom_semA _ s _ _ k true).mpr
       ⟨rfl, s', hl, by rw [← test_relOf]; exact ht⟩)
-  rw [pval_ensureL _ n t (KicsLean.linAtom_holeFree _ _ _ _), if_pos hb]
+  rw [pval_ensureL _ n t (KicsLean.linAtom_holeFree _ _ _ _), ite_eq_left hb]
   exact hle
 
 /-- **Case** at fuel at least 1: the scrutinee's term reads only `X ++ R`, the branches' roots. -/
@@ -843,7 +843,7 @@ theorem paired_of {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Progra
 
 /-! ## Pins -/
 
-/-- info: 'Cleap.Bridge.PairComplete.Cmp.case' does not depend on any axioms -/
+/-- info: 'Cleap.Bridge.PairComplete.Cmp.case' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cmp.case
 
 /-- info: 'Cleap.Bridge.PairComplete.Cmp.atom' depends on axioms: [propext, Quot.sound] -/

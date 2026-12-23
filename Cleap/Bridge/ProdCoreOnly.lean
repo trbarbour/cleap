@@ -18,10 +18,10 @@ open KicsLean
 example : Type := Prod.L N.L N.L
 
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   Semantics (Prod.L N.L N.L) (Nat × Nat)
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 -/
 #guard_msgs in
 /-- Its runtime instances are not. -/

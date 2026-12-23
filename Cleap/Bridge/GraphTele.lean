@@ -191,7 +191,7 @@ theorem le_env : {Γ : Ctx} → (T : Tele Δ Γ) → T.roots.Nodup → {ρ₀ : 
       have hp : σ (.prog p) = HoleScalar.gr (α := α) (HoleScalar.top α y) := by
         rw [hg p List.mem_cons_self]
         show upd _ p _ p = _
-        unfold upd; rw [if_pos rfl]
+        unfold upd; rw [ite_eq_left rfl]
       refine Cleap.Source.Env.Le.cons ?_ (le_env T hnd.2 ho E σ h₀ f fun q hq => ?_)
       · show y ⊑ Cleap.Bridge.PairEnv.valOf (a := a) σ (HoleScalar.hole (α := α) (.prog p))
         rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := α) hp]
@@ -199,7 +199,7 @@ theorem le_env : {Γ : Ctx} → (T : Tele Δ Γ) → T.roots.Nodup → {ρ₀ : 
       · rw [hg q (List.mem_cons_of_mem _ hq)]
         show upd _ p _ q = _
         unfold upd
-        rw [if_neg (fun (e : q = p) => hnd.1 (e ▸ hq))]
+        rw [ite_eq_right (fun (e : q = p) => hnd.1 (e ▸ hq))]
   | _, .det T _ fd hd, hn, _, _, ho, E, σ, h₀, f, hg => by
     cases ho with
     | det ho =>
@@ -442,14 +442,14 @@ end Cleap.Bridge.Graph
 
 /-- info: 'Cleap.Bridge.Graph.Tele.derives_wrap_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.Tele.derives_wrap_iff
-/-- info: 'Cleap.Bridge.Graph.realises_tele' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.realises_tele' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.realises_tele
 /-- info: 'Cleap.Bridge.Graph.graphSound_of_readers_tele' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphSound_of_readers_tele
 /-- info: 'Cleap.Bridge.Graph.graphCovers_of_readers_tele' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphCovers_of_readers_tele
 /--
-info: 'Cleap.Bridge.Graph.realise_tele' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.Graph.realise_tele' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.realise_tele
 /--

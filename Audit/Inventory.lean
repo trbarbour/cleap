@@ -161,12 +161,12 @@ module's name and `.entry`; the text is one line, the reason, with no space arou
 def parseEntryFile (fileName text : String) : Except String Entry := do
   unless fileName.endsWith ".entry" do
     throw s!"I10: {entriesDir}/{fileName} is not named <Module>.entry"
-  let stem := fileName.dropRight ".entry".length
+  let stem := (fileName.dropEnd ".entry".length).copy
   let m := stem.toName
   unless !m.isAnonymous && toString m == stem do
     throw s!"I10: {entriesDir}/{fileName}: `{stem}` is not a module name"
-  let reason := text.dropRightWhile (· == '\n')
-  unless text == reason ++ "\n" && reason.trim == reason && !reason.contains '\n' do
+  let reason := text.dropEndWhile (· == '\n') |>.copy
+  unless text == reason ++ "\n" && reason.trimAscii.copy == reason && !reason.contains '\n' do
     throw s!"I10: {entriesDir}/{fileName} must hold one line, the reason (or an empty line)"
   return (m, reason)
 
@@ -287,16 +287,16 @@ def textFacts (m : Name) (text : String) : List Category × List String := Id.ru
   let mut errs : Array String := #[]
   let markerPre := "theorem " ++ toString Cleap.Meta.Inventory.markerRoot ++ "."
   for line in text.splitOn "\n" do
-    let line := line.trimRight
+    let line := line.trimAsciiEnd.copy
     -- In a file with a `module` header the marker is `public`, so that its importers see it (step I15.3).
-    let line := if line.startsWith ("public " ++ markerPre) then line.drop "public ".length else line
+    let line := if line.startsWith ("public " ++ markerPre) then (line.drop "public ".length).copy else line
     if line.startsWith "library_module " then
-      let w := (line.drop "library_module ".length).trim
+      let w := (line.drop "library_module ".length).trimAscii.copy
       match factCategory? w with
       | some c => cats := cats.push c
       | none => errs := errs.push s!"I9: {m} states `{w}`, which is not a library category"
     else if line.startsWith markerPre then
-      let rest := line.drop markerPre.length
+      let rest := (line.drop markerPre.length).copy
       match rest.splitOn " " with
       | full :: _ =>
         let parts := full.splitOn "."

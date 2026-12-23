@@ -143,7 +143,7 @@ theorem searchIStages_of_round (sch : ISchedule) (P : Program α) :
       c ∈ (roundI S slice sch P j).candidates → c.label = .witnessed w →
       (j, (sch.stage j).fuel, c) ∈ (searchIStages S slice sch false P js acc).witnesses
   | j' :: js, acc, j, c, w, hj, hc, hl => by
-    simp only [searchIStages, Bool.false_and, Bool.false_eq_true, if_false]
+    simp only [searchIStages, Bool.false_and, Bool.false_eq_true, ite_false]
     rcases List.mem_cons.mp hj with rfl | hj
     · exact searchIStages_mono S slice sch false P js _
         (List.mem_append_right _ (mem_witnessedAtI hl hc))
@@ -159,8 +159,8 @@ theorem searchIStages_of_round_stop (sch : ISchedule) (P : Program α) :
   | j' :: js, acc, j, c, w, hj, hc, hl => by
     simp only [searchIStages, Bool.true_and]
     by_cases hx : (roundI S slice sch P j').exhaustive = true
-    · rw [if_pos hx]; exact .inr hx
-    · rw [if_neg hx]
+    · rw [ite_eq_left hx]; exact .inr hx
+    · rw [ite_eq_right hx]
       rcases List.mem_cons.mp hj with rfl | hj
       · exact .inl (searchIStages_mono S slice sch true P js _
           (List.mem_append_right _ (mem_witnessedAtI hl hc)))
@@ -292,7 +292,7 @@ theorem leafLabel_unbuilt (S : TypingCtx) (solver : List Atom → Verdict) (cred
     (hne : b.log.isEmpty = false) (hE : exactStore S b.map b.clog.cols = none) :
     leafLabel S solver credit b = some .unresolved := by
   unfold leafLabel
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true), hE]
 
 /-! ## N3–N5: the run -/
 
@@ -428,7 +428,7 @@ theorem branch_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {
       cases q <;> simp_all [BProbe.lift]
   have hvt := TermTyping.probe_value hV.compat (BranchTerm.erase_typed (S := S) ht) hpe
   unfold leafLabel at hlab
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true)] at hlab
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true)] at hlab
   split at hlab
   · cases hlab
   · rename_i E hE

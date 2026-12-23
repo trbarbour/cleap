@@ -25,9 +25,12 @@ noncomputable def ax : Nat := Classical.choice ⟨0⟩
 /-- A theorem with the permitted axioms (accepted for a generated proof). -/
 theorem okThm (p : Prop) [Decidable p] : p ∨ ¬p := Classical.em p
 
-/-- A theorem resting on an axiom outside the permitted three: `Lean.trustCompiler`, the axiom
-behind compiled evaluation in proofs. -/
-theorem badThm : True := Lean.trustCompiler
+/-- The axiom of the fixtures `badThm` and, in F3, `helper`. -/
+axiom fixtureAx : ∀ k : Nat, k + 0 = k
+
+/-- A theorem resting on an axiom outside the permitted three. (Until Lean 4.36 it was `Lean.trustCompiler`,
+which is gone: compiled evaluation in a proof now declares an axiom of its own each time.) -/
+theorem badThm : 0 + 0 = 0 := fixtureAx 0
 
 /-! ## F1: an axiom-free structural definition passes all three checks at profile none -/
 
@@ -35,15 +38,15 @@ def good : Nat → Nat
   | 0 => 0
   | n + 1 => good n
 
-/-! ## F2: a rigid wrapper around `Nat.gcd`
+/-! ## F2: a rigid wrapper around `Nat.land`
 
 Check 2 passes: the walk stops at the wrapper, called rigidly. Check 3 reports `propext`
-through `Nat.gcd`, with its path. `Nat.gcd`'s well-founded recursion is not the generated
+through `Nat.land`, with its path. `Nat.land`'s well-founded recursion is not the generated
 code's, so check 1 passes. -/
 
-def gcdW (a b : N) : N := n (Nat.gcd (toNat a) (toNat b))
+def landW (a b : N) : N := n (Nat.land (toNat a) (toNat b))
 
-@[logic] def f2 : N := gcdW four six
+@[logic] def f2 : N := landW four six
 
 /-- A user's own function by well-founded recursion, called rigidly: its recursion form does
 not fail check 1 either, since check 1 follows generated code only. -/
@@ -57,8 +60,6 @@ def halveW (a : N) : N := n (halve (toNat a))
 
 The axiom is reached through an indirect helper, and a theorem uses the wrapper. Check 3 fails,
 with the path, before and after an unrelated call to the same wrapper is registered. -/
-
-axiom fixtureAx : ∀ k : Nat, k + 0 = k
 
 /-- The indirect helper: a value with a proof field that rests on the axiom. -/
 def helper (k : Nat) : {m : Nat // m = k} := ⟨k + 0, fixtureAx k⟩
@@ -76,9 +77,9 @@ end CleapAuditSelfTest
 /--
 error: structural CleapAuditSelfTest.wf: well-founded recursion in [CleapAuditSelfTest.wf]
 ---
-error: computation CleapAuditSelfTest.wf: uses propext in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_2 → gt_iff_lt._simp_1 → propext
+error: computation CleapAuditSelfTest.wf: uses propext in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_1 → Lean.Omega.Constraint.addInequality_sat → and_true → propext
 ---
-error: computation CleapAuditSelfTest.wf: uses Quot.sound in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_2 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
+error: computation CleapAuditSelfTest.wf: uses Quot.sound in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_1 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
 -/
 #guard_msgs in
 #audit_decls CleapAuditSelfTest.wf
@@ -92,7 +93,7 @@ error: dependencies CleapAuditSelfTest.ax: Classical.choice is outside profile p
 #audit_decls CleapAuditSelfTest.ax CleapAuditSelfTest.good
 
 /--
-error: dependencies CleapAuditSelfTest.badThm: Lean.trustCompiler is outside profile propext + Quot.sound + Classical.choice: CleapAuditSelfTest.badThm → Lean.trustCompiler
+error: dependencies CleapAuditSelfTest.badThm: CleapAuditSelfTest.fixtureAx is outside profile propext + Quot.sound + Classical.choice: CleapAuditSelfTest.badThm → CleapAuditSelfTest.fixtureAx
 -/
 #guard_msgs in
 #audit_proofs CleapAuditSelfTest.okThm CleapAuditSelfTest.badThm CleapAuditSelfTest.good
@@ -110,16 +111,16 @@ error: dependencies CleapAuditSelfTest.badThm: Lean.trustCompiler is outside pro
 
 /--
 info: CleapAuditSelfTest.f2.L: profile propext + Quot.sound
-  propext: CleapAuditSelfTest.f2.L → CleapAuditSelfTest.gcdW → Nat.gcd → Nat.gcd._unary → _private.Init.Data.Nat.Gcd.0.Nat.gcd._unary._proof_2 → gt_iff_lt._simp_1 → propext
-  rigid callees [CleapAuditSelfTest.gcdW]
+  propext: CleapAuditSelfTest.f2.L → CleapAuditSelfTest.landW → Nat.land → Nat.bitwise → Nat.bitwise._unary → _private.Init.Data.Nat.Bitwise.Basic.0.Nat.bitwise._unary._proof_1 → Nat.bitwise_rec_lemma → Nat.div_lt_self → and_self → propext
+  rigid callees [CleapAuditSelfTest.landW]
 -/
 #guard_msgs in
 #audit_report CleapAuditSelfTest.f2.L
 
 /--
 info: CleapAuditSelfTest.f2'.L: profile propext + Quot.sound
-  propext: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_2 → Int.lt_mul_ediv_self_add → Int.add_lt_add_left → Int.add_le_add_left → Int.add_assoc → eq_self → eq_true → propext
-  Quot.sound: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_2 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
+  propext: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_1 → Int.lt_mul_ediv_self_add → Int.add_lt_add_left → Int.add_le_add_left → Int.add_assoc → eq_self → eq_true → propext
+  Quot.sound: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_1 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
   rigid callees [CleapAuditSelfTest.halveW]
 -/
 #guard_msgs in

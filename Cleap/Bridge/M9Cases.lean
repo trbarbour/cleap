@@ -278,7 +278,7 @@ theorem look_step {gs : List Con} {x : List Nat} {s : Step} {ys : List (List Nat
     rw [next_climb, hs]
   · split at h
     · rename_i p hp; cases h
-      rw [next_cycle, if_pos (Cleap.Bridge.Diff.cycleOf?_ok hp)]
+      rw [next_cycle, ite_eq_left (Cleap.Bridge.Diff.cycleOf?_ok hp)]
     · cases h
   · rename_i y hs
     split at h
@@ -387,7 +387,7 @@ theorem settled_exact {n : Nat} {gs : List Con} (hn : ∀ c ∈ gs, c.cs.length 
     | true =>
       rw [hs] at h
       unfold refute? at h0
-      rw [hs, if_pos rfl] at h0
+      rw [hs, ite_eq_left rfl] at h0
       cases hq : searchFrom n gs with
       | found x =>
         rw [hq] at h

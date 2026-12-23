@@ -107,7 +107,7 @@ inductive Prod.L.SW (Gc : Scope → Constraint → Prop) : Scope → Prod.L α �
   | mk {Γ : Scope} {a : α} {b : β} : ScopeShape.SW Gc Γ a → ScopeShape.SW Gc Γ b →
       Prod.L.SW Gc Γ (Prod.L.mk a b)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Prod.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Prod.L.SW Gc ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Prod.L.SW Gc ((i, a) :: Γ) (alts k)) →
       Prod.L.SW Gc Γ (Prod.L.choice i ars alts)
   | fail {Γ : Scope} : Prod.L.SW Gc Γ Prod.L.fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Prod.L.SW Gc Γ (Prod.L.hole i)
