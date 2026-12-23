@@ -19,18 +19,6 @@ open import Meaning.Demand hiding (join)
 open import Meaning.Answers using (results; results≅)
 
 ------------------------------------------------------------------------
--- Places in the supply
-
-within : (p : List Bool) (s : Supply) (i : ID) → Below (p ++ s) i → Below s i
-within []          s i b = b
-within (false ∷ p) s i b = within p s i (below-left (p ++ s) b)
-within (true ∷ p)  s i b = within p s i (below-right (p ++ s) b)
-
--- Places on two sides of `s` share no identity.
-sides : (p q : List Bool) (s : Supply) → Separate (p ++ left s) (q ++ right s)
-sides p q s i a b = siblings s (within p (left s) i a) (within q (right s) i b)
-
-------------------------------------------------------------------------
 -- One coin
 
 coin-closed : Closed coinᴱ coinᴸ

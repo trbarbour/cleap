@@ -63,6 +63,11 @@ answersText =
   & numbers "suc-failure" 9 sucFailureᴸ
   & numbers "isZero-(suc-failure)" 9 zeroTestᴸ
   & numbers "isZero-failure" 9 failedTestᴸ
+  & numbers "upTo-2" 9 upToTwoᴸ
+  & numbers "upTo-(suc-failure)" 9 upToFailedᴸ
+  & numbers "shared-2" 9 sharedTwiceᴸ
+  & line "let-x=coin-in-(x,upTo-(suc-x))" showPair (search 9 [] (observePair (rankedᴸ [])))
+  & line "let-x=coin-in-(upTo-(suc-x),x)" showPair (search 9 [] (observePair (rankedLastᴸ [])))
   & numbers "coin-without-fuel" 0 coinᴸ
   & numbers "upTo-3-fuel-2" 2 upToThreeᴸ
 

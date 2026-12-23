@@ -1,0 +1,34 @@
+import Lean
+/-! Reviewer's program. `Rest.lean MODULES OUT`: the project constants whose TYPE reaches `Nat.strongRecOn` without entering a
+proof, and those whose BODY does (definitions that compute, or carry data, through it). Proofs are cut at every theorem. -/
+open Lean
+def used (ci : ConstantInfo) : Array Name := ci.type.getUsedConstants ++ match ci with
+  | .defnInfo d => d.value.getUsedConstants | .opaqueInfo o => o.value.getUsedConstants
+  | .inductInfo i => i.ctors.toArray ++ i.all.toArray | .ctorInfo c => #[c.induct]
+  | .recInfo r => r.all.toArray ++ (r.rules.map (·.rhs.getUsedConstants)).toArray.flatten
+  | _ => #[]
+def main (args : List String) : IO UInt32 := do
+  let [mods, out] := args | return 2
+  initSearchPath (← findSysroot)
+  let env ← importModules ((← IO.FS.lines mods).map fun m => { module := m.toName }) {} (loadExts := false)
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  let cs := env.constants.map₁.fold (init := #[]) fun a _ c => a.push c
+  for c in cs do for u in used c do rev := rev.alter u fun | none => some #[c.name] | some a => some (a.push c.name)
+  let h ← IO.FS.Handle.mk out .write
+  for target in [``Nat.strongRecOn, ``WellFounded.fix, ``WellFounded.fixF, ``WellFounded.Nat.fix] do
+    let mut seen : NameSet := ({} : NameSet).insert target
+    let mut q := #[target]
+    while !q.isEmpty do
+      let n := q.back!; q := q.pop
+      for m in rev.getD n #[] do unless seen.contains m do seen := seen.insert m; q := q.push m
+    let mut t := 0; let mut b := 0; let mut core := 0
+    for c in cs do
+      let some i := env.getModuleIdxFor? c.name | continue
+      let ours := !([`Init, `Std, `Lean, `Lake].contains env.header.moduleNames[i.toNat]!.getRoot)
+      let inT := c.type.getUsedConstants.any seen.contains
+      if inT && ours then t := t + 1
+      if inT && !ours then core := core + 1
+      if ours && (inT || seen.contains c.name) then
+        b := b + 1; h.putStrLn s!"{target}\t{if inT then "type" else "body"}\t{c.name}\t{env.header.moduleNames[i.toNat]!}"
+    IO.println s!"{target}: {t} project statements, {core} core statements, {b} project constants by type or body"
+  h.flush; return 0

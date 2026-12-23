@@ -1,0 +1,31 @@
+import Lean
+/-! `Via.lean MODULES NAMES AXIOM LEMMA`: how many of NAMES reach AXIOM, and how many still do when LEMMA is cut out.
+`Nat.strongRecOn` is read with the approved body, by what that body mentions. -/
+open Lean
+def used (n : Name) (ci : ConstantInfo) : Array Name :=
+  let v := if n == ``Nat.strongRecOn then #[``WellFounded.Nat.fix] else match ci with
+    | .defnInfo d => d.value.getUsedConstants | .thmInfo t => t.value.getUsedConstants | .opaqueInfo o => o.value.getUsedConstants
+    | .inductInfo i => i.ctors.toArray ++ i.all.toArray | .ctorInfo c => #[c.induct]
+    | .recInfo r => r.all.toArray ++ (r.rules.map (·.rhs.getUsedConstants)).toArray.flatten | _ => #[]
+  ci.type.getUsedConstants ++ v
+def main (args : List String) : IO UInt32 := do
+  let [mods, names, ax, cut] := args | return 2
+  initSearchPath (← findSysroot)
+  let env ← importModules ((← IO.FS.lines mods).map fun m => { module := m.toName }) {} (loadExts := false)
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  for c in env.constants.map₁.fold (init := #[]) fun a _ c => a.push c do
+    for u in used c.name c do rev := rev.alter u fun | none => some #[c.name] | some a => some (a.push c.name)
+  let ns ← IO.FS.lines names
+  let run (cut : Name) := Id.run do
+    let mut seen : NameSet := {}
+    let mut q := #[ax.toName]
+    while !q.isEmpty do
+      let n := q.back!; q := q.pop
+      if seen.contains n || n == cut then continue
+      seen := seen.insert n; q := q ++ rev.getD n #[]
+    return seen
+  let (a, b) := (run .anonymous, run cut.toName)
+  let strs (s : NameSet) : Std.HashSet String := s.foldl (fun h n => h.insert (toString n)) {}
+  let (a, b) := (strs a, strs b)
+  IO.println s!"{ns.size} names, {(ns.filter a.contains).size} reach {ax}; without {cut}: {ns.filter b.contains}"
+  return 0
