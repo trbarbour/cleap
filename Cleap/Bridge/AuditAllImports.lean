@@ -13,6 +13,7 @@ import Audit.Registration
 import Audit.RegistrationCheck
 import Audit.TestSubjects
 import Audit.Types
+import Cleap.Bridge.A10Tests
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Fixtures
 import Cleap.Bridge.A5Tests
@@ -109,6 +110,7 @@ import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.NoSupply
+import Cleap.Bridge.E5Fixtures.OpenedPair
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5OwnerScan
@@ -135,6 +137,8 @@ import Cleap.Bridge.G13Points
 import Cleap.Bridge.G13Source
 import Cleap.Bridge.G14NoSupply
 import Cleap.Bridge.G14Pairs
+import Cleap.Bridge.G15Numbers
+import Cleap.Bridge.G15Pairs
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -217,6 +221,7 @@ import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P21Tests
 import Cleap.Bridge.P22Tests
 import Cleap.Bridge.P23Tests
+import Cleap.Bridge.P24Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests

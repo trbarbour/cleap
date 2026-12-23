@@ -168,7 +168,8 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
     refuseG graphCmd m!"a public pair is read only as the one shared binding of the query (step G4): \
       `{q}` has {jp.nb} shared binding(s)"
   let root ← allocRoot q j x
-  let pRoot := (← jp.needGuard).root
+  -- Step G15.2: the pair's root by its binding, not by the guard, which may read no pair.
+  let some pRoot := jp.binds[0]?.map (·.root) | refuseG graphCmd m!"internal: no realised binding"
   unless root == pRoot do
     refuseG graphCmd m!"the joint route reads the pair at {pRoot}, but the lifted program allocated \
       `{x}` at {root}"
@@ -261,7 +262,7 @@ def runSoundPair (q : Name) : TermElabM Report := do
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
       input, every result the search represents is in the graph; it holds at every schedule\n  \
       {← declText (q ++ `soundOfGraph)}: the closed soundness, by hiding the input" ++ readLine,
-    long := m!"#logic_graph_sound {q}: a public pair at {g.root}; one application of \
+    long := m!"#logic_graph_sound {q}: a public pair at {jp.binds[0]?.map (·.root) |>.getD []}; one application of \
     `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers\n\
     {q ++ `soundOfGraph}: the closed source soundness, by hiding the input \
     (`sourceSound_of_graphSound_real`)\n\
@@ -330,7 +331,7 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
       input, every result in the graph is represented, assuming the schedule's resource growth and \
       its solver's progress along a leaf\n  \
       {← declText cgName}: the closed coverage, by hiding the input" ++ readLine,
-    long := m!"#logic_graph_covers {q} at {sched}: a public pair at {g.root}; one application of \
+    long := m!"#logic_graph_covers {q} at {sched}: a public pair at {jp.binds[0]?.map (·.root) |>.getD []}; one application of \
     `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation \
     (`Keeps`, M1), from the schedule facts `{hR}` and `{hL}`\n\
     {cgName}: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)\n\
@@ -498,6 +499,12 @@ a shared choice (step G10.1), or three or more. -/
 def useTele (privs : List Cleap.Meta.PairEnvEmit.JRoot) : Bool :=
   privs.any (fun jr => jr.det || jr.choiceTm.isSome) || privs.length ≥ 3
 
+/-- Whether the request takes the telescope route: by its private bindings (`useTele`), or because the
+program opens a pair first (step G15.1: its coverage is stated at some fuel, `graphCovers_of_tele_fuel`). -/
+def _root_.Cleap.Meta.PairEnvEmit.JointParts.teleRoute (jp : Cleap.Meta.PairEnvEmit.JointParts)
+    (privs : List Cleap.Meta.PairEnvEmit.JRoot) : Bool :=
+  !jp.opened.isEmpty || useTele privs
+
 /-- Step G9 (D6): the telescope of the private bindings (`Cleap.Bridge.Graph.Tele`), in binding
 order. -/
 def teleTerm (privs : List Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
@@ -529,7 +536,7 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
       refuseG graphCmd m!"two private binders of `{q}` share the root {r}: the simultaneous \
         extension (steps G8.3, G9.4, G10.1) needs distinct roots"
   let privs : PrivExt :=
-    if useTele privJ then .telescope (privJ.map fun jr =>
+    if jp.teleRoute privJ then .telescope (privJ.map fun jr =>
       if jr.det then "det" else if jr.choiceTm.isSome then "choice" else "free")
     else if jp.nb == m then .none else if jp.nb == m + 1 then .one else .simultaneous
   for ((x, j), jr) in named.zip (jp.binds.toList.take m) do
@@ -610,7 +617,7 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
     else if jr.choiceTm.isSome then
       m!"a shared choice (one decision on {jr.root} for every read, `Tele.choice`; step G10.1)"
     else holeText jr) ", "
-  let privText := if useTele privJ then
+  let privText := if jp.teleRoute privJ then
       m!"{privJ.length} bindings, as one telescope in binding order: {teleText} (realised by \
         `realises_tele`: the free values on distinct roots in one merge; step G9)"
     else match jp.binds[m]?, jp.binds[m + 1]? with
@@ -662,7 +669,7 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
     | none => `(Cleap.Bridge.Graph.graphSound_of_tele $(id `envReads) $(← teleTerm privs) $(id `good)
         $(id `typed) $(jp.hP) $(jp.sR))
     | some g =>
-      if useTele privs then
+      if jp.teleRoute privs then
           `(Cleap.Bridge.Graph.graphSound_of_readers_tele $(id `envReads) $(← teleTerm privs) $(id `good)
             $(id `typed) $(jp.hP) $(g.sG) $(jp.sR))
         else match privs with
@@ -713,7 +720,7 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: {eachInput pubs.isEmpty}\
       every result the search represents is in the graph; it holds at every schedule" ++ readLine ++ closedLine,
     long := m!"#logic_graph_sound {q}: the joint route, {m} public binder(s); one application of \
-    `Cleap.Bridge.Graph.{if jp.guard?.isNone then "graphSound_of_tele" else if useTele privs then "graphSound_of_readers_tele" else match privs.length with | 0 => "graphSound_of_readers" | 1 => "graphSound_of_readers_priv" | _ => "graphSound_of_readers_privs"}` \
+    `Cleap.Bridge.Graph.{if jp.guard?.isNone then "graphSound_of_tele" else if jp.teleRoute privs then "graphSound_of_readers_tele" else match privs.length with | 0 => "graphSound_of_readers" | 1 => "graphSound_of_readers_priv" | _ => "graphSound_of_readers_privs"}` \
     to the joint readers; the user's statement by D2 (`soundAt_binders`)" ++ readLine ++ closedLine ++
     m!"\nadded: {names ++ (read?.map (·.1)).toList}" }
 
@@ -746,7 +753,19 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
   -- Step G14.2 (Y4): the program, also for a query without a supply.
   let P ← claimProgram q
   let schS := mkCIdent sched
-  let gcPf ← match jp.guard? with
+  let gcPf ← if !jp.opened.isEmpty then do
+    -- Step G15.1: the program has its values from fuel 1 on.
+    let T ← teleTerm privs
+    let hk ← match jp.guard? with
+      | none => `(Cleap.Bridge.G15Open.late_result $(jp.hP) $(jp.cR))
+      | some g => `(Cleap.Bridge.G15Open.late_guard (G := fun σ => _) $(jp.hP)
+          $(g.cG) $(jp.cR))
+    `(Cleap.Bridge.Graph.graphCovers_of_tele_fuel $(id `envReads) $T $schS $(mkCIdent hR) $(mkCIdent hL)
+        $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
+        (fun n₀ σ₀ ρ _ h₀ ho _ => Cleap.Bridge.Graph.realise_tele $(id `envReads) $T (by decide)
+          (by decide) (by decide) n₀ σ₀ ρ h₀ ho)
+        $hk)
+  else match jp.guard? with
     -- Step G11.1 (Y1): no guard, for any private bindings (none included).
     | none => do
       let T ← teleTerm privs
@@ -756,7 +775,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
           (by decide) (by decide) n₀ σ₀ ρ h₀ ho)
         $(jp.cR))
     | some g =>
-      if useTele privs then do
+      if jp.teleRoute privs then do
           let T ← teleTerm privs
           `(Cleap.Bridge.Graph.graphCovers_of_readers_tele $(id `envReads) $T $schS $(mkCIdent hR)
             $(mkCIdent hL) $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
@@ -847,8 +866,8 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
       every result in the graph is represented, assuming the schedule's resource growth and \
       its solver's progress along a leaf" ++ readLine ++ closedLine,
     long := m!"#logic_graph_covers {q} at {sched}: the joint route, {m} public binder(s); one \
-    application of `Cleap.Bridge.Graph.{if jp.guard?.isNone then "graphCovers_of_tele" else if useTele privs then "graphCovers_of_readers_tele" else match privs.length with | 0 => "graphCovers_of_readers" | 1 => "graphCovers_of_readers_ext" | _ => "graphCovers_of_readers_ext₂"}` \
-    to the joint readers, which keep the valuation (`Keeps`){if jp.guard?.isNone then ", with the realisation `realise_tele` of the private bindings" else if useTele privs then ", with the telescope extension `realises_tele` (`PubExt`: agreement, earlier observations, the domain at the end)" else match privs.length with
+    application of `Cleap.Bridge.Graph.{if !jp.opened.isEmpty then "graphCovers_of_tele_fuel" else if jp.guard?.isNone then "graphCovers_of_tele" else if jp.teleRoute privs then "graphCovers_of_readers_tele" else match privs.length with | 0 => "graphCovers_of_readers" | 1 => "graphCovers_of_readers_ext" | _ => "graphCovers_of_readers_ext₂"}` \
+    to the joint readers, which keep the valuation (`Keeps`){if !jp.opened.isEmpty then ", with the realisation `realise_tele` of the private bindings and the program's value at fuel 1 (it opens a pair first; step G15.1)" else if jp.guard?.isNone then ", with the realisation `realise_tele` of the private bindings" else if jp.teleRoute privs then ", with the telescope extension `realises_tele` (`PubExt`: agreement, earlier observations, the domain at the end)" else match privs.length with
       | 0 => ""
       | 1 => ", with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end)"
       | _ => ", with the simultaneous extension `realises_privs` (`PubExt`: agreement, earlier observations, the domain at the end)"}, \
