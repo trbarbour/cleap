@@ -1216,7 +1216,7 @@ class Queue:
 RUN_MIN: Final = 9.0
 MODULE_MIN: Final = 0.0205
 BETWEEN_MIN: Final = 1.5
-AGDA_MIN: Final = 4.0   # a run that needs Agda's suite only (CA0): a guess, to be measured on the first such landings
+AGDA_MIN: Final = 2.0   # a run that needs Agda's suite only (CA0): 1.6 min in each of PRs 372, 377 and 378
 
 
 @dataclass(frozen=True)

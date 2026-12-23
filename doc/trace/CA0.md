@@ -20,3 +20,5 @@ Source: `doc/TASK-CA0.md`; `doc/STREAMS.md`. No report. Rules: `doc/CHECKS.md` C
 - A push to `main` that changed Agda only publishes no Lean store. The next Lean change then starts from `main`'s newest cache, which holds the same modules once `main`'s run on the last Lean landing has ended. If that costs builds, the store can be looked for at the newest ancestor with the same Lean files.
 
 **Tried by hand (23 December).** Eighteen faults put into the policy, the verdict, `ci.yml` and the queue, one at a time: a self-test failed each time. Seven faults put into `agda/` (a wrong theorem, a wrong expected error, a fixture that passes, a link, no source, a deleted pin, a wrong hash): the check failed each time.
+
+**After the first landings (23 December).** PRs 372, 377 and 378 changed Agda only: `changes`, `scripts` and `agda` ran, the four Lean jobs were skipped, and each run took 1.6 minutes, which is now the queue's estimate. The first Lean run after them (PR 373) took the store of `main`'s last Lean landing and compiled no module, so the last decision above needs no more work.

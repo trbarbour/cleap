@@ -628,6 +628,18 @@ def saving_if_waited(p: Pair) -> float:
     return minutes(p.end - p.start) - waited - FETCH_MIN
 
 
+def serving(pairs: list[Pair]) -> tuple[Pair, list[Pair]]:
+    """Of the early builds made for one run, the one that counts: the first whose store was to be had, else the first
+    made. The others served no run: their cost counts, a saving or a loss doesn't (359, 23 December: the queue was
+    started again and built the same tree a second time)."""
+    assert pairs, "no early build"
+    def rank(i: int) -> tuple[bool, datetime, int]:
+        ended = pairs[i].early_ended
+        return (not pairs[i].there, ended if ended is not None and pairs[i].there else pairs[i].start, i)
+    first = min(range(len(pairs)), key=rank)
+    return pairs[first], pairs[:first] + pairs[first + 1:]
+
+
 def pair_report(pairs: list[Pair], strays: list[float]) -> list[str]:
     """The table, L8's three rates and L9's count. `strays`: the runner minutes of each early build that no
     run came for (its change was not refreshed after it, or that run had no build)."""
@@ -732,6 +744,7 @@ def early_builds(repo: str, ls: list[Landing], by_hand: list[tuple[str, int, int
     strays: list[float] = []
     for x in ls:
         merge = next((e.merge for e in x.events if isinstance(e, record.Landed)), None)
+        for_run: dict[int, list[Pair]] = {}   # by the run that they were made for
         for e in x.events:
             if not isinstance(e, record.Shadow):
                 continue
@@ -742,7 +755,11 @@ def early_builds(repo: str, ls: list[Landing], by_hand: list[tuple[str, int, int
             if p is None:
                 strays.append(cost_of(repo, e.commit))
             else:
-                pairs.append(p)
+                for_run.setdefault(runs[-1].run_id, []).append(p)
+        for made in for_run.values():
+            p, others = serving(made)
+            pairs.append(p)
+            strays += [o.early_minutes for o in others]
     for commit, run, attempt in by_hand:
         prs = gh_json(f"repos/{repo}/actions/runs/{run}")["pull_requests"]
         p = pair_of(repo, prs[0]["number"] if prs else 0, 0, commit, run, attempt, True, None)
@@ -854,6 +871,10 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     assert saving(replace(good, early_ended=T("11:21"), end=T("11:22"))) == -1, "it arrived with the build's end"
     other = replace(good, exact=False)
     assert saving(other) == saving_if_waited(other) == -LOOKUP_MIN
+    # A run that two early builds were made for counts once: with the one that it could take, the first to be there.
+    second = replace(good, early_ended=T("11:12"), early_minutes=7)
+    assert serving([second, good]) == serving([good, second]) == (good, [second]) and serving([good]) == (good, [])
+    assert serving([red, second]) == (second, [red]) and serving([late, never]) == (late, [never]) and serving([other, late]) == (other, [late])
     # What the job itself told.
     fetched = early_build.Fetch(run=5, lookup_s=3, fetch_s=20, unpack_s=10, mb=300)
     used = replace(good, told=early_build.Told("used", fetched, 60, 30, 4, 0, 0))   # of 40 modules: ten minutes at its own pace
