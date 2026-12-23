@@ -7,6 +7,7 @@
 module Meaning.Demand where
 
 open import Kics.Base
+open import Kics.Bag using (each; one)
 
 ------------------------------------------------------------------------
 -- Partial values: the part of a value that is demanded. `⊥ᵖ` and `none` are the
@@ -52,23 +53,13 @@ joinᵖ (σ ⊗ τ) (pairᵖ a b) (pairᵖ c d) = pairᵖ (joinᵖ σ a c) (join
 partsᴺ : Natᵖ → List Natᵖ
 partsᴺ ⊥ᵖ       = []
 partsᴺ zeroᵖ    = zeroᵖ ∷ []
-partsᴺ (sucᵖ p) = sucᵖ ⊥ᵖ ∷ wrap (partsᴺ p)
-  where
-  wrap : List Natᵖ → List Natᵖ
-  wrap []       = []
-  wrap (q ∷ qs) = sucᵖ q ∷ wrap qs
+partsᴺ (sucᵖ p) = sucᵖ ⊥ᵖ ∷ each (partsᴺ p) λ q → one (sucᵖ q)
 
 parts : (τ : Ty) → Part τ → List (Part τ)
 parts nat     p           = partsᴺ p
 parts (σ ⊗ τ) none        = []
-parts (σ ⊗ τ) (pairᵖ a b) = pairs (nothingOf σ ∷ parts σ a)
-  where
-  row : Part σ → List (Part τ) → List (Pairᵖ (Part σ) (Part τ)) → List (Pairᵖ (Part σ) (Part τ))
-  row x []       rest = rest
-  row x (y ∷ ys) rest = pairᵖ x y ∷ row x ys rest
-  pairs : List (Part σ) → List (Pairᵖ (Part σ) (Part τ))
-  pairs []       = []
-  pairs (x ∷ xs) = row x (nothingOf τ ∷ parts τ b) (pairs xs)
+parts (σ ⊗ τ) (pairᵖ a b) =
+  each (nothingOf σ ∷ parts σ a) λ x → each (nothingOf τ ∷ parts τ b) λ y → one (pairᵖ x y)
 
 ------------------------------------------------------------------------
 -- Expressions. `bindᵉ` and the arguments of `call` are the sharing boundaries.

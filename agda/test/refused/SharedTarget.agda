@@ -12,14 +12,14 @@ open import Kics.Runtime
 open import Kics.Examples
 open import Link.Certify
 
-again : Nat → Nat
-again zero    = 0
-again (suc n) = suc (suc (again n))
+repeated : Nat → Nat
+repeated zero    = 0
+repeated (suc n) = suc (suc (repeated n))
 
 caller : Nat
-caller = again 1
+caller = repeated 1
 
 forged : Registry
-forged = registry (Registry.types links) (fun-link (quote again) (quote twiceᴸ) (quote twiceᴱ) refuse-copies ∷ Registry.functions links)
+forged = registry (Registry.types links) (fun-link (quote repeated) (quote twiceᴸ) (quote twiceᴱ) refuse-copies ∷ Registry.functions links)
 
 unquoteDecl aᴸ aᴱ R = certify forged (quote caller) aᴸ aᴱ R

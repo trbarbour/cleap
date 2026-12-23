@@ -6,6 +6,7 @@ import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.G14Numeral
 import Cleap.Bridge.G15Atom
 import Cleap.Bridge.G15Open
+import Cleap.Bridge.G16Guards
 import Cleap.Bridge.Printer
 import Cleap.Meta.Messages
 library_module bridge
@@ -302,12 +303,34 @@ def extText (m : FMatch) (agree : Bool) : String :=
 
 /-! ## The command -/
 
+/-- **A layer of the program at the root** (step G16, E1): the opening of a pair on a root, or a guard, its
+identity and its constraint, an atom. An opening is `forced` where every alternative of the choice is the one
+program below it, as a number built on a field makes it; a `match` has a failure on the others. -/
+inductive SLayer where
+  | opening (q : List Nat) (forced : Bool)
+  | guard (g C : Expr)
+
+/-- The root of an opening. -/
+def SLayer.opening? : SLayer → Option (List Nat)
+  | .opening q _ => some q
+  | .guard .. => none
+
+/-- The identity and the constraint of a guard. -/
+def SLayer.guard? : SLayer → Option (Expr × Expr)
+  | .opening .. => none
+  | .guard g C => some (g, C)
+
 /-- **What the shape check found** at the root of a program. -/
 structure Shape where
-  /-- The guard's ID and constraint, if any. -/
+  /-- The first guard's ID and constraint, if any. -/
   guard? : Option (Expr × Expr)
-  /-- The result term. -/
+  /-- The result term, below every guard. -/
   result : Expr
+  /-- Step G16 (E1): the layers around the result, outermost first; empty for a guard that is not an atom. -/
+  layers : Array SLayer := #[]
+  /-- Step G16 (E7): the layers at fuel 0, down to the first opening, where a `match` cuts the program there;
+  `none` for a program that is the same at every fuel. -/
+  cut? : Option (Array SLayer) := none
   /-- Step G15.1: the roots of the choices with one alternative above the rest, outermost first, from fuel 1
   on. That each opens an unknown pair is **not** decided here: it needs the source (`jointParts`). -/
   opened : List (List Nat) := []
@@ -316,56 +339,128 @@ structure Shape where
   /-- The program below the choices: the guard, or the result term. -/
   body : Expr
 
-/-- **The choices with one alternative** above a term, outermost first, and the term below them (step G15.1).
-A choice among two or more alternatives stops the search: it is a real one (Y4). -/
-partial def soleChoices (t : Expr) (acc : Array (List Nat) := #[]) : MetaM (Array (List Nat) × Expr) := do
+/-- Whether the program is more than one guard below openings: its key equation then names the layers one by one
+(step G16, E3, E4). -/
+def Shape.isLayered (sp : Shape) : Bool :=
+  let behind := sp.layers.toList.dropWhile (·.opening?.isSome)
+  behind.length > 1 || (sp.cut?.isNone && sp.layers.any (·.opening?.isSome))
+
+/-- **The opening a term starts with** (step G15.1): a choice with one alternative, its root and the term below it.
+A choice among two or more alternatives is a real one (Y4): `none`. -/
+def soleChoice? (t : Expr) : MetaM (Option (List Nat × Bool × Expr)) := do
   let (h, args) ← view t
-  unless h == ``Prod.L.choice || h == ``Cleap.Std.N.L.choice do return (acc, t)
-  let #[i, ars, alts] := args.extract (args.size - 3) args.size | return (acc, t)
+  unless h == ``Prod.L.choice || h == ``Cleap.Std.N.L.choice do return none
+  let #[i, ars, alts] := args.extract (args.size - 3) args.size | return none
   let (lc, largs) ← view ars
-  unless lc == ``List.cons do return (acc, t)
-  let #[_, ar, rest] := largs | return (acc, t)
-  unless (← whnf rest).isAppOf ``List.nil do return (acc, t)
+  unless lc == ``List.cons do return none
+  let #[_, ar, rest] := largs | return none
+  unless (← whnf rest).isAppOf ``List.nil do return none
   let some q ← progRoot i
     | refuseP m!"a choice with one alternative whose identity is not a root:{indentExpr i}"
   unless (← natLit ar) == 2 do
     refuseP m!"a choice with one alternative on {q} that does not have a pair's two fields: it is not the \
       opening of an unknown pair (step G15.1)"
-  soleChoices (← whnf (mkApp alts (mkNatLit 0))) (acc.push q)
+  let other ← whnf (mkApp alts (mkNatLit 1))
+  let failing := other.isAppOf ``Prod.L.fail || other.isAppOf ``Cleap.Std.N.L.fail
+  return some (q, !failing, ← whnf (mkApp alts (mkNatLit 0)))
+
+/-- Whether a constructor is a guard of a pair or of a number. -/
+def isGuardC (h : Name) : Bool := h == ``Prod.L.guard || h == ``Cleap.Std.N.L.guard
+
+/-- **The layers around a program's result** (steps G15.1, G16), outermost first, and the term below them: the
+choices with one alternative and the guards that post an atom, in the order in which the program meets them.
+Anything else stops the search. That each opening is of an unknown pair is not decided here (`Shape.opened`). -/
+partial def layersOf (t : Expr) (acc : Array SLayer := #[]) : MetaM (Array SLayer × Expr) := do
+  if let some (q, forced, u) ← soleChoice? t then return ← layersOf u (acc.push (.opening q forced))
+  let (h, args) ← view t
+  unless isGuardC h do return (acc, t)
+  let #[g, C, b] := args.extract (args.size - 3) args.size | return (acc, t)
+  let C ← whnf C
+  unless C.isAppOf ``KicsLean.Constraint.atom do return (acc, t)
+  layersOf b (acc.push (.guard g C))
+
+/-- The refusal of a `=:=` beside another guard, or below a `match` (step G16, E8). -/
+def refuseUnify {α : Type} (g : Expr) (place : MessageData) : MetaM α := do
+  let some r ← progRoot g | refuseP m!"a `=:=` {place}: the joint route reads atoms there (step G16)"
+  refuseP m!"a `=:=` {place}, the guard on {r}: the joint route reads atoms there, and a `=:=` gives an unknown a \
+    value instead of posting one (step G16)"
+
+/-- The fields of a result that differ between fuel 0 and fuel 1, by their number. -/
+def changedFields (r₀ r₁ : Expr) : MetaM (Array Nat) := do
+  let (_, f0) ← view r₀
+  let (_, f1) ← view r₁
+  let mut which : Array Nat := #[]
+  if f0.size ≥ 2 && f1.size ≥ 2 then
+    for k in [0, 1] do
+      unless ← isDefEq f0[f0.size - 2 + k]! f1[f1.size - 2 + k]! do which := which.push (k + 1)
+  return which
+
+/-- The refusal of a program whose result changes with fuel. In a generated lift fuel is spent only by a recursive
+call, so a field that changes with fuel is a recursive field (a hand-written program can also cut a field by fuel;
+the message says which field, and both readings). -/
+def refuseFuel {α : Type} (which : Array Nat) : MetaM α := do
+  if which.isEmpty then
+    refuseP m!"a pair that changes with fuel (fuel 0 and fuel 1 differ)"
+  else
+    refuseP m!"a pair with a recursive field: field {which.toList} changes with fuel (fuel 0 and \
+      fuel 1 differ)"
 
 /-- **The shape check (W6)** on the program at the root, at fuel 0 and 1: a pair, or a binding
-guard in front of a pair, the same at both; or (step G15.1) either of them below choices with one alternative,
-cut at fuel 0; else a refusal naming the shape. -/
+guard in front of a pair, the same at both; or (steps G15.1, G16) a result below atom guards and openings of pairs,
+the same at both or cut at fuel 0 below its first opening; else a refusal naming the shape. -/
 def checkShape (P : Expr) : MetaM Shape := do
   -- The program at the root, at fuel 0 and 1 (W6).
   let root := Lean.mkConst ``KicsLean.Supply.root
   let t0 ← whnf (mkApp2 P (mkNatLit 0) root)
   let t1 ← whnf (mkApp2 P (mkNatLit 1) root)
-  -- Step G15.1 (Y1): below its openings the program is cut at fuel 0 (a `match` spends fuel), and from
-  -- fuel 1 on it is the guard or the result. The proof checks that for every fuel.
-  let (qs, u) ← soleChoices t1
-  unless qs.isEmpty do
-    let (qs₀, u₀) ← soleChoices t0
-    let (h₀, _) ← view u₀
-    unless !qs₀.isEmpty && (h₀ == ``Prod.L.cut || h₀ == ``Cleap.Std.N.L.cut) do
-      refuseP m!"a program below a choice with one alternative that is not cut there at fuel 0 (`{h₀}`): it \
-        is not a `match` on an unknown pair (step G15.1)"
+  let (ls, u) ← layersOf t1
+  let openings := ls.filterMap (·.opening?)
+  let guards := ls.filterMap (·.guard?)
+  -- Step G16 (E1): two layers or more, or an opening. One guard alone is read below, as before.
+  if !openings.isEmpty || guards.size > 1 then
+    let place : MessageData := match openings.back? with
+      | some q => m!"the opening of the pair on {q}"
+      | none => m!"its guards"
     let (h, a) ← view u
-    let (guard?, result) ← match h with
-      | ``Prod.L.choice | ``Cleap.Std.N.L.choice => refuseP m!"a pair below a choice (the choice \
-          comes before the pair)"
-      | ``Prod.L.fail | ``Cleap.Std.N.L.fail =>
-        refuseP m!"no result is left: the program fails below the opening of the pair on {qs.back?.getD []}"
-      | ``Prod.L.cut | ``Cleap.Std.N.L.cut =>
-        refuseP m!"a program cut by fuel below the opening of the pair on {qs.back?.getD []}"
-      | ``Prod.L.guard | ``Cleap.Std.N.L.guard => do
-        let #[g, C, b] := a.extract (a.size - 3) a.size | refuseP m!"internal: a guard of another form"
-        unless (← whnf C).isAppOf ``KicsLean.Constraint.atom do
-          refuseP m!"a `match` on an unknown pair before a guard that is not an atom (step G15.1: the joint \
-            route reads an atom there)"
-        pure (some (g, C), b)
-      | _ => pure (none, u)
-    return { guard?, result, opened := qs.toList, openedCut := qs₀.toList, body := u }
+    match h with
+    | ``Prod.L.choice | ``Cleap.Std.N.L.choice => refuseP m!"a pair below a choice (the choice \
+        comes before the pair)"
+    | ``Prod.L.fail | ``Cleap.Std.N.L.fail =>
+      refuseP m!"no result is left: the program fails below {place}"
+    | ``Prod.L.cut | ``Cleap.Std.N.L.cut => refuseP m!"a program cut by fuel below {place}"
+    | ``Prod.L.guard | ``Cleap.Std.N.L.guard =>
+      let some g := a[a.size - 3]? | refuseP m!"internal: a guard of another form"
+      refuseUnify g (if guards.isEmpty then m!"below {place}" else m!"behind a guard")
+    | _ => pure ()
+    let (ls₀, u₀) ← layersOf t0
+    let (h₀, _) ← view u₀
+    -- Below its first opening the program is cut at fuel 0 (a `match` spends fuel), and from fuel 1 on it is the
+    -- layers around the result; or it is that at every fuel. The proof checks either for every fuel.
+    let cut? ←
+      if h₀ == ``Prod.L.cut || h₀ == ``Cleap.Std.N.L.cut then
+        unless ls₀.any (·.opening?.isSome) do
+          refuseP m!"a pair cut by fuel: the program is `cut` at fuel 0 below its guards"
+        pure (some ls₀)
+      else
+        unless ← isDefEq t0 t1 do refuseFuel (← changedFields u₀ u)
+        if guards.isEmpty then
+          refuseP m!"a program below a choice with one alternative that is not cut there at fuel 0 (`{h₀}`): it \
+            is not a `match` on an unknown pair (step G15.1)"
+        pure none
+    -- Step G16 (E3): each guard has its own identity.
+    for i in [0:guards.size] do
+      for j in [0:i] do
+        if let (some (g₁, _), some (g₂, _)) := (guards[j]?, guards[i]?) then
+          if ← isDefEq g₁ g₂ then
+            refuseP m!"the guards {j + 1} and {i + 1} of the program have one identity{indentExpr g₁}\neach guard \
+              needs its own (step G16)"
+    let leading := ls.toList.takeWhile (·.opening?.isSome)
+    let mut body := t1
+    for _ in leading do
+      let some (_, _, b) ← soleChoice? body | refuseP m!"internal: an opening that is lost"
+      body := b
+    return { guard? := guards[0]?, result := u, layers := ls, cut?, opened := leading.filterMap (·.opening?),
+             openedCut := ls₀.toList.filterMap (·.opening?), body }
   let (h0, a0) ← view t0
   let (h1, _) ← view t1
   if h0 == ``Prod.L.choice then refuseP m!"a pair below a choice (the choice \
@@ -384,24 +479,16 @@ def checkShape (P : Expr) : MetaM Shape := do
         pure (some (a0[a0.size - 3]!, a0[a0.size - 2]!), a0.back!)
       else refuseP m!"the program at the root is `{h0}`, not a pair or a guarded pair"
     | c => refuseP m!"the program at the root is `{c}`, not a pair or a guarded pair"
+  -- Step G16 (E8): a `=:=` with another guard next to it, either way round.
+  if let some (g, _) := gC? then
+    let (hb, ab) ← view mkT
+    if isGuardC hb then
+      let some gb := ab[ab.size - 3]? | refuseP m!"internal: a guard of another form"
+      refuseUnify (if guards.isEmpty then g else gb) m!"beside another guard"
   unless ← isDefEq t0 t1 do
-    -- Name the field that changes. In a generated lift fuel is spent only by a recursive call, so a
-    -- field that changes with fuel is a recursive field (a hand-written program can also cut a
-    -- field by fuel; the message says which field, and both readings).
     let (h1', a1) ← view t1
-    let mk1 ← if h1' == ``Prod.L.guard then pure a1.back! else pure t1
-    let (_, f0) ← view mkT
-    let (_, f1) ← view mk1
-    let mut which : Array Nat := #[]
-    if f0.size ≥ 2 && f1.size ≥ 2 then
-      for k in [0, 1] do
-        unless ← isDefEq f0[f0.size - 2 + k]! f1[f1.size - 2 + k]! do which := which.push (k + 1)
-    if which.isEmpty then
-      refuseP m!"a pair that changes with fuel (fuel 0 and fuel 1 differ)"
-    else
-      refuseP m!"a pair with a recursive field: field {which.toList} changes with fuel (fuel 0 and \
-        fuel 1 differ)"
-  return { guard? := gC?, result := mkT, body := t0 }
+    refuseFuel (← changedFields mkT (← if h1' == ``Prod.L.guard then pure a1.back! else pure t1))
+  return { guard? := gC?, result := mkT, layers := ls, body := t0 }
 
 /-! ## The joint route (step V11.4): an atom guard on a projection of a free pair
 
@@ -444,6 +531,8 @@ structure JDet where
   succs : Nat
   /-- Step G9 (T2): the binding is `failed` (`DetT.failed`, the value `⊥`); `src` is unused. -/
   failed : Bool := false
+  /-- Step G16 (E6): the binding is `succ^k` of this field (0 or 1) of the pair `src`; the field's origin is kept. -/
+  field : Option Nat := none
   /-- Step G15.1 (Y2): the binding is another name of the pair `src` (a `match` on a pair variable binds
   the pair once more in the source, and opens it in the program); it has the pair's root. -/
   pair : Bool := false
@@ -457,6 +546,10 @@ def pairOwner (dets : Array (Option JDet)) (fuel k : Nat) : Nat :=
     | true, some src => pairOwner dets fuel src
     | _, _ => k
   | _, _ => k
+
+/-- The projection a field's number names, as syntax. -/
+def projStx (f : Nat) : MetaM Term :=
+  if f == 0 then `(Cleap.Bridge.PairEnvAtom.Proj.fst) else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
 
 /-- **An alternative of a recognised shared choice** (steps G10.1, G11.4): `succ^k 0` (`src = none`), or
 `succ^k y` for an earlier number binding `y` (binding number `src`); a failure; or a choice between
@@ -519,6 +612,47 @@ register_option logic.pairSource.mutantSplitChoiceRoot : Bool := {
   descr := "(test mutant) #logic_pair_source gives a second read of a shared choice its own root"
 }
 
+/-- **Test mutant (step G15.1, T2)**: a second name of an unknown pair is given a root of its own, as a
+generator that opens the pair twice would. Off by default; the tests set it to show that the query is then
+refused (one pair, two roots). -/
+register_option logic.pairSource.mutantOpenTwice : Bool := {
+  defValue := false
+  descr := "(test mutant) #logic_pair_source gives a matched pair a second root"
+}
+
+/-- Records the root of the pair that binding `k` names (step G15.1): it is the pair's, whichever name the
+program reads it by, so one pair has one root. -/
+def jsetPair (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet)) (k : Nat) (r : JRoot) :
+    MetaM Unit := do
+  let o := pairOwner dets dets.size k
+  jset sh o r
+  if o != k && logic.pairSource.mutantOpenTwice.get (← getOptions) then
+    jset sh o { r with root := r.root ++ [99] }
+
+/-- **The reader of a named field** (step G16, E6): the field's hole on the pair's root, or the same through the pair's
+sole constructor. Records the root as the pair's. -/
+def jfieldRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet)) (src f : Nat) (t : Expr) :
+    TermElabM (Term × Term) := do
+  let what := m!"a name of field {f} of the pair {pairOwner dets dets.size src + 1}"
+  let (t', opened?) ← match ← soleChoice? t with
+    | some (q, _, u) => pure (u, some q)
+    | none => pure (t, none)
+  let (hc, hargs) ← view t'
+  let some i := hargs.back? | refuseP m!"{what} whose target is not the field's hole:{indentExpr t}"
+  unless hc == ``Cleap.Std.N.L.hole do refuseP m!"{what} whose target is not the field's hole:{indentExpr t}"
+  let (ac, aargs) ← view i
+  let #[idx, r] := aargs | refuseP m!"{what} whose target is not the field's hole:{indentExpr t}"
+  unless ac == ``KicsLean.ID.arg && (← natLit idx) == f do
+    refuseP m!"{what} whose target is not the field's hole:{indentExpr t}"
+  let some p ← progRoot r | refuseP m!"a field of a pair that is not on a root"
+  if let some q := opened? then
+    unless q == p do refuseP m!"{what} whose choice is not on the field's pair:{indentExpr t}"
+  jsetPair sh dets src { root := p, ty := ← pairNTy, isPair := true }
+  let k ← projStx f
+  if opened?.isSome then
+    return (← `(Cleap.Bridge.G16Guards.Reads.fieldO (by decide) $k), ← `(Cleap.Bridge.PairEnvAtom.noAtom_sole_choice _ _))
+  return (← `(Cleap.Bridge.G16Guards.Reads.field (by decide) $k), ← `(KicsLean.BranchTerm.noAtom_hole _))
+
 mutual
 
 /-- **The reader of a number binding's runtime term** (steps G10.1, G11.4): its `Reads` proof and its
@@ -534,6 +668,8 @@ partial def jbindingRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Opt
     let some src := d.src
       | let (r, na, _) ← jaltRead sh dets chs owner (.det none d.succs) t₀
         return (r, na)
+    if let some f := d.field then
+      return ← jaddSuccs d.succs (← jfieldRead sh dets src f (← jdropSuccs owner d.succs t₀))
     return ← jsuccRead sh dets chs owner src d.succs t₀
   let (hc, hcargs) ← view t₀
   unless hc == ``Cleap.Std.N.L.hole do
@@ -697,29 +833,12 @@ register_option logic.pairSource.mutantFailedAsUnknown : Bool := {
   descr := "(test mutant) #logic_pair_source reads a field that fails as an arbitrary number"
 }
 
-/-- **Test mutant (step G15.1, T2)**: a second name of an unknown pair is given a root of its own, as a
-generator that opens the pair twice would. Off by default; the tests set it to show that the query is then
-refused (one pair, two roots). -/
-register_option logic.pairSource.mutantOpenTwice : Bool := {
-  defValue := false
-  descr := "(test mutant) #logic_pair_source gives a matched pair a second root"
-}
-
 /-- **Test mutant (step G15.1, T2)**: the fields of a pair are exchanged in the result and not in the guard.
 Off by default; the tests set it to show that the proof is then refused. -/
 register_option logic.pairSource.mutantSwapResultFields : Bool := {
   defValue := false
   descr := "(test mutant) #logic_pair_source exchanges the fields of a pair in the result only"
 }
-
-/-- Records the root of the pair that binding `k` names (step G15.1): it is the pair's, whichever name the
-program reads it by, so one pair has one root. -/
-def jsetPair (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet)) (k : Nat) (r : JRoot) :
-    MetaM Unit := do
-  let o := pairOwner dets dets.size k
-  jset sh o r
-  if o != k && logic.pairSource.mutantOpenTwice.get (← getOptions) then
-    jset sh o { r with root := r.root ++ [99] }
 
 /-- The result reader: soundness, completeness and no-atom syntax for a source result against its
 target. -/
@@ -750,7 +869,7 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
       let some src := d.src
         | let (r, na) ← jbindingRead sh dets chs k k tgt
           return (← `(Cleap.Bridge.ChoiceBind.FS.reads $r), ← `(Cleap.Bridge.ChoiceBind.FC.reads $r), na)
-      if (dets[src]?.join).isSome then
+      if d.field.isSome || (dets[src]?.join).isSome then
         let (r, na) ← jbindingRead sh dets chs k k tgt
         return (← `(Cleap.Bridge.ChoiceBind.FS.reads $r), ← `(Cleap.Bridge.ChoiceBind.FC.reads $r), na)
       let mut t := tgt
@@ -876,11 +995,12 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     let #[_, _, _, bound, _] := args | refuseP m!"internal: a source `let` of another form"
     let (boundC, _) ← view bound
     if boundC == ``Cleap.Source.Tm.var then
-      refuseP m!"a `match` or a second name in the result, after the guard (step G15.1: the joint route \
-        opens an unknown pair before the guard)"
+      refuseP m!"a `match` or a second name inside a field of the result (steps G15.1, G16: the joint route \
+        reads one before the result)"
     refuseP m!"a private unknown in the result beside an atom guard (the joint route covers \
       shared roots only)"
-  if c == ``Cleap.Source.Tm.guard then refuseP m!"a second guard (the joint route reads one)"
+  if c == ``Cleap.Source.Tm.guard then refuseP m!"a guard inside a field of the \
+    result (the joint route reads the guards before the result)"
   refuseP m!"the construct `{tmName c}` in the result, outside the joint route (var, pair, proj, succ, \
     nzero, failed)"
 
@@ -1040,6 +1160,7 @@ def jdetProof (d : JDet) : MetaM Term := do
   if d.failed then return ← `(Cleap.Bridge.DetBind.DetT.failed)
   let mut t : Term ← `(Cleap.Bridge.DetBind.DetT.nzero)
   if d.src.isSome then t ← `(Cleap.Bridge.DetBind.DetT.var _)
+  if let some f := d.field then t ← `(Cleap.Bridge.G16Guards.DetT.proj $(← projStx f) _)
   for _ in [0:d.succs] do t ← `(Cleap.Bridge.DetBind.DetT.succ $t)
   return t
 
@@ -1062,34 +1183,69 @@ def intLit (e : Expr) : MetaM Int := do
   if c == ``Int.negSucc then return .negSucc (← natLit a)
   refuseP m!"internal: not a literal integer{indentExpr e}"
 
-/-- **What the program knows of a number binding** (step G15.2, Y5): a numeral (`(none, n)`), or the
-unknown of an earlier `free` binding with `n` successors on it (`(some src, n)`); refused by name when it is
-neither. `fuel` bounds the chain. -/
+/-- **The unknown a number binding stands for** (step G16, E6): a `free` number binding, or a field of the pair of
+a `free` pair binding, by the binding that owns the pair. -/
+structure Origin where
+  bind : Nat
+  field : Option Nat
+  deriving BEq
+
+/-- The recogniser of a named field (step G16, E6): `succ^k` of a projection of a variable, the variable (its de
+Bruijn index), the field and `k`. -/
+partial def jfieldOf? (e : Expr) : MetaM (Option (Nat × Nat × Nat)) := do
+  let (c, args) ← view e
+  let some a := args.back? | return none
+  if c == ``Cleap.Source.Tm.succ then
+    return (← jfieldOf? a).map fun (v, f, k) => (v, f, k + 1)
+  unless c == ``Cleap.Source.Tm.fst || c == ``Cleap.Source.Tm.snd do return none
+  let (vc, vargs) ← view a
+  let some v := vargs.back? | return none
+  unless vc == ``Cleap.Source.Tm.var do return none
+  return some (← varIdx v, if c == ``Cleap.Source.Tm.fst then 0 else 1, 0)
+
+/-- **What the program knows of a number binding** (steps G15.2, Y5; G16, E6): a numeral (`(none, n)`), or an
+unknown with `n` successors on it; refused by name when it is neither. `fuel` bounds the chain. -/
 def operandOf (dets : Array (Option JDet)) (chs : Array (Option JChoice)) (k₀ : Nat) :
-    (fuel k : Nat) → MetaM (Option Nat × Nat)
+    (fuel k : Nat) → MetaM (Option Origin × Nat)
   | 0, _ => refuseP m!"internal: a chain of bindings with no end"
   | fuel + 1, k => do
     if (chs[k]?.join).isSome then
       refuseP m!"an atom operand bound by the shared choice {k + 1} is not recognised (step G10.1: \
         the joint route reads a shared choice in the result only)"
     match dets[k]?.join with
-    | none => return (some k, 0)
+    | none => return (some ⟨k, none⟩, 0)
     | some d =>
       if d.failed then
         refuseP m!"no result is left: an atom reads the `failed` binding {k₀ + 1}"
       match d.src with
       | none => return (none, d.succs)
       | some src =>
+        if let some f := d.field then return (some ⟨pairOwner dets dets.size src, some f⟩, d.succs)
         let (o, n) ← operandOf dets chs k₀ fuel src
         return (o, n + d.succs)
 
-/-- **An atom over numbers** (step G15.2, Y5, Y6): no operand is a field of a pair. Each operand is a number
-binding: a numeral, an unknown (public or private), or successors of one (`operandOf`). The program posts the
+/-- **An atom over numbers** (steps G15.2, Y5, Y6; G16.1, G16.3). Each operand is a number
+binding: a numeral, an unknown (public or private, or a field of a pair, by any name), or successors of one
+(`operandOf`). The atom's own projections are bindings in front of it. The program posts the
 unknown ones, in order, and folds the known ones into the constant: both are checked here and again by the
 proof (`G15Atom.atom_reader_nums`). An atom with no unknown is evaluated by that proof, whichever way it
-comes out. The reader mentions no pair, so a pair beside the guard changes nothing. -/
+comes out. A pair beside the guard changes nothing: the reader mentions only the fields that are operands. -/
 def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets : Array (Option JDet))
     (chs : Array (Option JChoice)) (ec g gE CE : Expr) : TermElabM JGuard := do
+  -- Step G16 (E6): the projections the atom reads are bindings of its own, each a named field.
+  let mut g := g
+  let mut binds := binds
+  let mut dets := dets
+  let mut fieldsS : Array Term := #[]
+  repeat
+    let (lc, largs) ← view g
+    unless lc == ``Cleap.Source.Tm.let_ do break
+    let #[_, _, _, b, t] := largs | refuseP m!"internal: a source `let` of another form"
+    let some (v, f, k) ← jfieldOf? b | refuseP m!"internal: an atom's binding that is not a field"
+    dets := dets.push (some { src := some (binds.size - 1 - v), succs := k, field := some f })
+    binds := binds.push b
+    fieldsS := fieldsS.push (← projStx f)
+    g := t
   let nb := binds.size
   let (ac, aargs) ← view g
   unless ac == ``Cleap.Source.Tm.atom do
@@ -1105,8 +1261,9 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
     numbers:{indentExpr atomE}"
   let mut sum : Int := 0
   let mut next := 0
-  -- Per operand binding: the unknown's root, if any, and the number added to it.
-  let mut known : Array (Nat × Option (List Nat) × Nat) := #[]
+  -- Per operand binding: the unknown's root and field, if any, and the number added to it.
+  let mut known : Array (Nat × Option (List Nat × Option Nat) × Nat) := #[]
+  let mut pairs : List (List Nat) := []
   for op in ops do
     let (_, oargs) ← view op
     let #[_, _, cE, xE] := oargs | refuseP m!"internal: an operand of another form"
@@ -1120,9 +1277,22 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
       next := next + 1
       let (_, targs) ← view t
       let #[_, _, i, _] := targs | refuseP m!"internal: a posted term of another form"
-      let some r ← progRoot i | refuseP m!"the posted atom reads a number on an ID that is not a root"
-      jset sh src { root := r, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
-      known := known.push (k, some r, n)
+      match src.field with
+      | none =>
+        let some r ← progRoot i | refuseP m!"the posted atom reads a number on an ID that is not a root"
+        jset sh src.bind { root := r, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
+        known := known.push (k, some (r, none), n)
+      | some f =>
+        let (ic, iargs) ← view i
+        let #[idx, ri] := iargs | refuseP notPosted
+        unless ic == ``KicsLean.ID.arg && (← natLit idx) == f do refuseP notPosted
+        let some r ← progRoot ri | refuseP m!"a posted atom on a field of a pair that is not a root"
+        requireAtomField ``Cleap.Std.N.L f r
+        jset sh src.bind { root := r, ty := ← pairNTy, isPair := true }
+        known := known.push (k, some (r, some f), n)
+        unless pairs.contains r do pairs := pairs ++ [r]
+  if pairs.length > 1 then
+    refuseP m!"an atom on fields of two pairs (the joint route reads one pair per atom)"
   unless next == posted.size && (← intLit kE) == sum + (← intLit constE) do refuseP notPosted
   -- The operand table, by position of the context (innermost first), and the reads: by cases on the
   -- variable, each operand read in the environment by its kind.
@@ -1133,7 +1303,8 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
   let entries : Array Term ← (List.range nb).toArray.mapM fun o => do
     match known.find? (·.1 == nb - 1 - o) with
     | some (_, none, n) => `(some ⟨none, $(numS n)⟩)
-    | some (_, some r, n) => `(some ⟨some $(← rootS r), $(numS n)⟩)
+    | some (_, some (r, none), n) => `(some ⟨some $(← rootS r), $(numS n)⟩)
+    | some (_, some (r, some f), n) => `(some ⟨some (KicsLean.ID.arg $(numS f) $(← rootS r)), $(numS n)⟩)
     | none => `(none)
   let outerS ← `(Cleap.Bridge.G15Atom.operandL [$entries,*])
   let hσI := mkIdent `hσ
@@ -1147,8 +1318,10 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
       let hereT ← match known.find? (·.1 == k) with
         | none => `(tactic| cases $hI:ident)
         | some (_, none, _) => `(tactic| (cases $hI:ident; rfl))
-        | some (_, some _, n) => do
-          let mut pf ← `(Cleap.Bridge.G15Atom.num_hole $hσI (by decide))
+        | some (_, some (_, f?), n) => do
+          let mut pf ← match f? with
+            | none => `(Cleap.Bridge.G15Atom.num_hole $hσI (by decide))
+            | some f => `(Cleap.Bridge.G16Guards.num_field $hσI (by decide) $(← projStx f))
           for _ in [0:n] do pf ← `(Cleap.Bridge.G15Atom.num_succ $pf)
           `(tactic| (cases $hI:ident; exact $pf))
       readsTac ← `(tactic| cases $uI:ident with
@@ -1162,15 +1335,20 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
   let tsS ← exprToSyntax tsE
   let opsS ← exprToSyntax opsE
   let sumS ← exprToSyntax (toExpr sum)
-  let pf ← `(Cleap.Bridge.G15Atom.atom_reader_nums (outer := $outerS) (ts := $tsS) (s := $sumS) (k := $kS)
+  let mut pf ← `(Cleap.Bridge.G15Atom.atom_reader_nums (outer := $outerS) (ts := $tsS) (s := $sumS) (k := $kS)
     (by intro $uI:ident $oI:ident $hI:ident; $readsTac) $opsS rfl rfl $relS)
+  for f in fieldsS.reverse do
+    pf ← `(Cleap.Bridge.G16Guards.name_reader (Cleap.Bridge.G16Guards.DetT.proj $f _) $pf)
   let text := if ops.isEmpty then
       "an atom over constants only, evaluated (atom_reader_nums; keeps the realisation; step G15.2)"
     else
       let parts := known.toList.map fun (_, r?, n) => match r? with
         | none => s!"the numeral {n}"
-        | some r => s!"the number on {r}{if n == 0 then "" else s!" and {n}"}"
-      s!"an atom over the numbers [{", ".intercalate parts}], no field of a pair (atom_reader_nums; keeps the realisation; step G15.2)"
+        | some (r, none) => s!"the number on {r}{if n == 0 then "" else s!" and {n}"}"
+        | some (_, some f) => s!"field {f}{if n == 0 then "" else s!" and {n}"}"
+      match pairs with
+      | [] => s!"an atom over the numbers [{", ".intercalate parts}], no field of a pair (atom_reader_nums; keeps the realisation; step G15.2)"
+      | p :: _ => s!"an atom over the numbers [{", ".intercalate parts}], fields of the pair on {p} (atom_reader_nums, num_field; keeps the realisation; step G16)"
   return {
     ec := ← exprToSyntax ec
     guardR := ← `(fun _ σ => KicsLean.LinAtom.truth σ
@@ -1178,19 +1356,21 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
     sG := ← `(fun _ σ $hσI:ident ht => ($pf).mp ht)
     cG := ← `(fun _ σ $hσI:ident d => ($pf).mpr d)
     gS := ← exprToSyntax gE
-    root := []
+    root := pairs.headD []
     text }
 
-/-- Reads the guard of the body under `binds.size` bindings (see `JGuard`). -/
+/-- Reads a guard of the body under `binds.size` bindings (see `JGuard`); `later` for one behind another. -/
 def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
     (binds : Array Expr) (dets : Array (Option JDet)) (chs : Array (Option JChoice))
-    (ec gE CE : Expr) : TermElabM JGuard := do
+    (ec gE CE : Expr) (later : Bool := false) : TermElabM JGuard := do
   let nb := binds.size
   -- The source guard: `let y₁ := x.k₁; …; let yₘ := x.kₘ; atom r ops d` (V14.2: the projections
   -- the atom reads, bound in order; every operand one of them).
   let mut g := ec
   let mut ks : Array Name := #[]
   let mut xE? : Option (Expr × Nat) := none
+  -- Step G16.3: whether the atom reads the pair by a second name too.
+  let mut named := false
   repeat
     let (lc, largs) ← view g
     if lc != ``Cleap.Source.Tm.let_ then break
@@ -1207,9 +1387,9 @@ def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
     | some (_, i₀) =>
       unless i == i₀ + ks.size do
         if ks.size ≤ i && pairOwner dets nb (nb - 1 - (i - ks.size)) == pairOwner dets nb (nb - 1 - i₀) then
-          refuseP m!"an atom that reads one pair by two names (the pair is matched twice; the joint route \
-            reads the fields of one `match` in an atom)"
-        refuseP m!"an atom on fields of two pairs (the joint route reads one pair per atom)"
+          named := true
+        else
+          refuseP m!"an atom on fields of two pairs (the joint route reads one pair per atom)"
     ks := ks.push pc
     g := largs.back!
   let some (xE, _) := xE? | return ← jguardNums sh binds dets chs ec g gE CE
@@ -1233,13 +1413,13 @@ def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
     if i < ks.size then opReps := opReps.push (kx, some ks[ks.size - 1 - i]!)
     else
       let k := nb - 1 - (i - ks.size)
-      if (dets[k]?.join).isSome then
-        refuseP m!"an atom operand bound by the deterministic binding {k + 1} is not recognised \
-          (step G9.2: the joint route reads such a binding in the result only)"
+      -- Step G16.1: a constant, or a named number, beside a field: the reader of an atom over numbers.
+      if (dets[k]?.join).isSome then named := true
       if (chs[k]?.join).isSome then
         refuseP m!"an atom operand bound by the shared choice {k + 1} is not recognised (step G10.1: \
           the joint route reads a shared choice in the result only)"
       opReps := opReps.push (k, none)
+  if named then return ← jguardNums sh binds dets chs ec ec gE CE
   let hasScalar := opReps.any (·.2.isNone)
   let single := !hasScalar && ks.size == 1 && ops.size == 1 &&
     !(logic.pairSource.mutantDropCancelled.get (← getOptions))
@@ -1348,11 +1528,19 @@ def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
   let readsS ← `((by intro $uI:ident $iI:ident $hI:ident; $readsTac))
   -- Step G8.2 (H4): one guard reader for every operand list, `GSAm`/`GCAm`; the older all-field
   -- readers (`GSA`, `GSAs`) are its corollaries (`Cleap.Bridge.PairEnvAtomMixed`).
-  let gsa ←
+  -- Step G16: behind a binding the environment is not a function applied to the valuation, so a later guard's
+  -- reader is the same theorem at one environment (`fieldsS`, `fieldsC`).
+  let gsa ← if later then
+      `(fun _ σ $hσI:ident ht => Cleap.Bridge.G16Guards.fieldsS (x := $xS) (outer := $outerS) $hσI $hqS rfl
+        $readsS $ksS $opsS rfl $relS $constS ht)
+    else
       `(fun _ σ $hσI:ident ht => Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L)
         (α₂ := Cleap.Std.N.L) (x := $xS) (outer := $outerS) $hσI $hqS rfl $readsS $ksS $opsS rfl
         $relS $constS ht)
-  let gca ←
+  let gca ← if later then
+      `(fun _ σ $hσI:ident d => Cleap.Bridge.G16Guards.fieldsC (x := $xS) (outer := $outerS) $hσI $hqS rfl
+        $readsS $ksS $opsS rfl $relS $constS d)
+    else
       `(fun _ σ $hσI:ident d => Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L)
         (α₂ := Cleap.Std.N.L) (x := $xS) (outer := $outerS) $hσI $hqS rfl $readsS $ksS $opsS rfl
         $relS $constS d)
@@ -1409,6 +1597,100 @@ def unreadHole (q : Name) (i : Nat) : MetaM (List Nat × Name) := do
   | some (_, α) => return (p, α)
   | none => refuse' m!"its type is not one of the table's ({holeTable.map (·.2)}, and a pair of numbers)"
 
+/-- **The recogniser of a deterministic binding** (steps G9.2, G14.1, G15.1, G16): `failed`, a numeral, another
+name of an unknown pair, successors of an earlier number binding, or successors of a field of an unknown pair.
+`none` for a term of another form. It serves the bindings before the guards and those after one. -/
+def jdetOf? (binds : Array Expr) (dets : Array (Option JDet)) (b : Expr) : MetaM (Option JDet) := do
+  let i := binds.size
+  let (bc, _) ← view b
+  -- Step G9 (T2): `let z := failed`, a deterministic binding whose value is `⊥`.
+  if bc == ``Cleap.Source.Tm.failed then return some { src := none, succs := 0, failed := true }
+  -- Whether the binding `v` steps back is an unknown pair, or a name of one.
+  let pairAt (v : Nat) : MetaM Unit := do
+    let some bs := binds[i - 1 - v]? | refuseP m!"internal: a pair binding out of scope"
+    let named := ((dets[i - 1 - v]?.join).map (·.pair)).getD false
+    unless v < i && (named || (← view bs).1 == ``Cleap.Source.Tm.free) do
+      refuseP m!"the shared binding {i + 1} names the pair {i - v}, which is not an unknown (step \
+        G15.1: the joint route reads a second name of a `free` pair only)"
+  if let some (v, f, k) ← jfieldOf? b then
+    -- Step G16 (E6): a named field, the field's origin kept.
+    pairAt v
+    return some { src := some (i - 1 - v), succs := k, field := some f }
+  match ← jaltOf? b with
+  -- Step G14.1 (Y1): a numeral, one constant for every read.
+  | some (none, k) => return some { src := none, succs := k }
+  | some (some v, k) =>
+    let bty ← whnf (← inferType b)
+    if (← whnf bty.appArg!).isAppOf ``Cleap.Source.Ty.pair then
+      -- Step G15.1 (Y2): another name of an unknown pair, from a `match` on it or a `let`.
+      pairAt v
+      return some { src := some (i - 1 - v), succs := 0, pair := true }
+    let j := i - 1 - v
+    let served := (dets[j]?.join).isNone || (numeralOf? dets i j).isSome ||
+      ((dets[j]?.join).map (·.field.isSome)).getD false
+    unless v < i && served do
+      refuseP m!"the shared binding {i + 1} (`{tmName bc}`) is not recognised: the joint route \
+        reads a deterministic binding of an earlier `free` binding, numeral or shared choice only \
+        (steps G9.2, G10, G14.1)"
+    return some { src := some j, succs := k }
+  | none => return none
+
+/-- **Test mutant (step G16, T2)**: the emitter reads the second guard of a query wrongly: `drop` leaves it out,
+`swap` exchanges the atoms of the first two guards and keeps their identities, `sameId` gives it the first one's
+identity. Empty by default; the tests set it to show that the key equation then refuses the query. -/
+register_option logic.pairSource.mutantSecondGuard : String := {
+  defValue := ""
+  descr := "(test mutant) #logic_pair_source misreads the second guard: drop, swap or sameId"
+}
+
+/-- The layers as `mutantSecondGuard` reads them. -/
+def mutateLayers (ls : Array SLayer) : MetaM (Array SLayer) := do
+  let m := logic.pairSource.mutantSecondGuard.get (← getOptions)
+  if m.isEmpty then return ls
+  let at_ := (List.range ls.size).filter fun i => ((ls[i]?).bind (·.guard?)).isSome
+  let (some i, some j) := (at_[0]?, at_[1]?) | return ls
+  let (some (g₁, C₁), some (g₂, C₂)) := ((ls[i]?).bind (·.guard?), (ls[j]?).bind (·.guard?)) | return ls
+  match m with
+  | "drop" => return ls.extract 0 j ++ ls.extract (j + 1) ls.size
+  | "swap" => return (ls.setIfInBounds i (.guard g₁ C₂)).setIfInBounds j (.guard g₂ C₁)
+  | "sameId" => return ls.setIfInBounds j (.guard g₁ C₂)
+  | _ => refuseP m!"the mutant of the second guard is `{m}`, not `drop`, `swap` or `sameId`"
+
+/-- **What stands between the first guard and the result**, in the source's order (step G16): a guard, or a binding
+of a deterministic term, with its proof. -/
+inductive JItem where
+  | guard (g : JGuard)
+  | name (det : Term)
+
+/-- The line of the report on the openings: which pairs, and where in the program (step G16, E4). -/
+def openedText (ls : Array SLayer) (cut : Bool) : MetaM MessageData := do
+  let mut behind := 0
+  let mut places : Array String := #[]
+  for l in ls do
+    match l with
+    | .guard .. => behind := behind + 1
+    | .opening q _ => places := places.push s!"the pair on {q} {if behind == 0 then "before the guards" else s!"behind guard {behind}"}"
+  let qs := (ls.filterMap (·.opening?)).toList
+  if qs.isEmpty then return m!""
+  let what := if ls.toList.dropWhile (·.opening?.isSome) |>.any (·.opening?.isSome) then
+      m!"opened: {", ".intercalate places.toList}, by a choice with one alternative, its constructor"
+    else m!"opened: the pairs on {qs}, each by a choice with one alternative, its constructor"
+  if cut then
+    let by_ := if ls.any (·.guard?.isSome) then "layered_value_cut; step G16" else "opened_value; step G15.1"
+    return m!"{what}; the program is cut at fuel 0 and the same from fuel 1 on ({by_})\n"
+  return m!"{what}; the program is the same at every fuel (step G16)\n"
+
+/-- The lines of the report on the guards: one, or a list in the program's order with each guard's identity. -/
+def guardsText (ls : Array SLayer) (texts : List String) : MetaM MessageData := do
+  match texts with
+  | [] => return m!"guard: none (nothing is posted or evaluated for it; step G11.1)"
+  | [t] => return m!"guard: {t}"
+  | _ =>
+    let gs := (ls.filterMap (·.guard?)).toList
+    let lines ← (texts.zip gs).zipIdx.mapM fun ((t, (g, _)), i) => do
+      return s!"\n  {i + 1}. on {(← progRoot g).getD []}: {t}"
+    return m!"guards: {texts.length}, each with its own identity, taken one at a time (step G16){String.join lines}"
+
 /-- What the joint meaning says of a choice, for a pair result or a number one (step G15.1). -/
 def soleTerm (numResult : Bool) : Term :=
   mkCIdent (if numResult then ``Cleap.Bridge.G15Open.soleN else ``Cleap.Bridge.G15Open.solePair)
@@ -1455,43 +1737,14 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
     else if bc == ``Cleap.Source.Tm.free then
       dets := dets.push none
       chs := chs.push none
-    else if bc == ``Cleap.Source.Tm.failed then
-      -- Step G9 (T2): `let z := failed`, a deterministic binding whose value is `⊥`.
-      dets := dets.push (some { src := none, succs := 0, failed := true })
-      chs := chs.push none
     else
-      match ← jaltOf? b with
-      | some (none, k) =>
-        -- Step G14.1 (Y1): a numeral, one constant for every read.
-        dets := dets.push (some { src := none, succs := k })
-        chs := chs.push none
-      | some (some v, k) =>
-        let i := binds.size
-        -- Step G15.1 (Y2): another name of an unknown pair, from a `match` on it or a `let`.
-        let bty ← whnf (← inferType b)
-        let isPairB := (← whnf bty.appArg!).isAppOf ``Cleap.Source.Ty.pair
-        if isPairB then
-          let some bs := binds[i - 1 - v]? | refuseP m!"internal: a pair binding out of scope"
-          let named := ((dets[i - 1 - v]?.join).map (·.pair)).getD false
-          unless v < i && (named || (← view bs).1 == ``Cleap.Source.Tm.free) do
-            refuseP m!"the shared binding {i + 1} names the pair {i - v}, which is not an unknown (step \
-              G15.1: the joint route reads a second name of a `free` pair only)"
-          dets := dets.push (some { src := some (i - 1 - v), succs := 0, pair := true })
-          chs := chs.push none
-          binds := binds.push b
-          body := args.back!
-          continue
-        unless v < i && ((dets[i - 1 - v]!).isNone || (numeralOf? dets i (i - 1 - v)).isSome) do
-          refuseP m!"the shared binding {i + 1} (`{tmName bc}`) is not recognised: the joint route \
-            reads a deterministic binding of an earlier `free` binding, numeral or shared choice only \
-            (steps G9.2, G10, G14.1)"
-        dets := dets.push (some { src := some (i - 1 - v), succs := k })
-        chs := chs.push none
-      | none =>
-        refuseP m!"the shared binding {binds.size + 1}, whose term is `{tmName bc}`, is not \
-          recognised{beside}: the joint route reads `free` bindings, deterministic \
-          ones of the form `succ^k y` (step G9.2) or `succ^k 0` (step G14.1) and binary choices \
-          (step G10.1)"
+      let some d ← jdetOf? binds dets b
+        | refuseP m!"the shared binding {binds.size + 1}, whose term is `{tmName bc}`, is not \
+            recognised{beside}: the joint route reads `free` bindings, deterministic \
+            ones of the form `succ^k y` (step G9.2) or `succ^k 0` (step G14.1) and binary choices \
+            (step G10.1)"
+      dets := dets.push (some d)
+      chs := chs.push none
     binds := binds.push b
     body := args.back!
   let nb := binds.size
@@ -1511,7 +1764,47 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
     let rl := (r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
     `((by decide : $ctxS [$rl,*] = some (.data .nat)))
   let guard? ← gC?.mapM fun (gE, CE) => jguard sh hq binds dets chs bargs[bargs.size - 2]! gE CE
-  let (fsR, fcR, naR) ← jmatch sh nb hq res TR dets hqN chs
+  -- Step G16 (E1): the guards behind the first one, taken off one at a time, each with its own identity (E3), and
+  -- the bindings between them: another name of a pair (a `match` on it), of a field, or of a number. The bindings
+  -- before the guards keep their numbers, so a root found here is the one found there.
+  let layers ← if gC?.isSome then mutateLayers sp.layers else pure sp.layers
+  let mut later := (sp.layers.filterMap (·.guard?)).toList.drop 1
+  let mut items : Array JItem := #[]
+  let mut inner := res
+  let mut binds' := binds
+  let mut dets' := dets
+  let mut chs' := chs
+  if gC?.isSome then
+    repeat
+      let (c, args) ← view inner
+      if c == ``Cleap.Source.Tm.let_ then
+        let #[_, _, _, b, t] := args | refuseP m!"internal: a source `let` of another form"
+        let (bc, _) ← view b
+        if bc == ``Cleap.Source.Tm.free || bc == ``Cleap.Source.Tm.choice then
+          refuseP m!"a private unknown in the result beside an atom guard (the joint route covers \
+            shared roots only)"
+        let some d ← jdetOf? binds' dets' b
+          | refuseP m!"a binding after a guard whose term is `{tmName bc}`: the joint route reads another name of a \
+              pair, of a field or of a number there (step G16)"
+        binds' := binds'.push b
+        dets' := dets'.push (some d)
+        chs' := chs'.push none
+        items := items.push (.name (← jdetProof d))
+        inner := t
+      else if c == ``Cleap.Source.Tm.guard then
+        let #[_, _, ec, t] := args | refuseP m!"internal: a source guard of another form"
+        let (gE, CE) :: gs := later | do
+          -- A guard whose operand fails is a failure in the program, and not a guard (step G14.3, Y5).
+          let (h, _) ← view T
+          if h == ``Prod.L.fail || h == ``Cleap.Std.N.L.fail then
+            refuseP m!"no result is left: the program fails where its next guard would post"
+          refuseP m!"the source and the program disagree on the guards"
+        later := gs
+        items := items.push (.guard (← jguard sh hq binds' dets' chs' ec gE CE (later := true)))
+        inner := t
+      else break
+    unless later.isEmpty do refuseP m!"the source and the program disagree on the guards"
+  let (fsR, fcR, naR) ← jmatch sh binds'.size hq inner TR dets' hqN chs'
   -- Step G10 (T2): a shared choice the result never reads still consumes its root (Y1): read it
   -- from the binding's value in the lifted program.
   for i in [0:nb] do
@@ -1548,8 +1841,9 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
   for i in [0:nb] do
     if let some jr := s[pairOwner dets nb i]! then
       if jr.isPair && !jr.det then names := names ++ [jr.root]
-  unless sp.opened.isSublist names do
-    refuseP m!"a choice with one alternative on one of {sp.opened} that is not the opening of an unknown \
+  let openings := (sp.layers.filterMap (·.opening?)).toList
+  unless openings.all names.contains do
+    refuseP m!"a choice with one alternative on one of {openings} that is not the opening of an unknown \
       pair of the source (whose pairs, by their bindings, are on {names}): nothing says that its \
       alternative is always taken (step G15.1)"
   let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
@@ -1585,26 +1879,62 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
   let PS ← exprToSyntax P
   -- Step G15.1: the program at every fuel but 0 is the body below its openings; at fuel 0 it is cut.
   let cutS ← `((rfl : $PS 0 KicsLean.Supply.root = Cleap.Bridge.G15Open.openAt $qs₀S KicsLean.NonDet.cut))
-  let resultR ← `(fun _ σ w => KicsLean.Instance σ $TS w)
-  let sR ← `(fun _ σ w hσ i => $fsR σ w hσ i)
-  let cR ← `(fun _ σ w hσ d => $fcR σ w hσ d)
+  let (resultR, sR, cR) ← if items.isEmpty then
+      pure (← `(fun _ σ w => KicsLean.Instance σ $TS w), ← `(fun _ σ w hσ i => $fsR σ w hσ i),
+        ← `(fun _ σ w hσ d => $fcR σ w hσ d))
+    else do
+    -- Step G16 (E1): the readers of what follows the first guard, built from the result outwards.
+    let mut Rel ← `(fun σ w => KicsLean.Instance σ $TS w)
+    let mut s' := fsR
+    let mut c' := fcR
+    for item in items.reverse do
+      match item with
+      | .guard g =>
+        Rel ← `(fun σ w => $(g.guardR) 0 σ ∧ $Rel σ w)
+        s' ← `(Cleap.Bridge.G16Guards.RS.guard (G := $(g.guardR)) $(g.sG) $s')
+        c' ← `(Cleap.Bridge.G16Guards.RC.guard (G := $(g.guardR)) $(g.cG) $c')
+      | .name d =>
+        s' ← `(Cleap.Bridge.G16Guards.RS.name $d $s')
+        c' ← `(Cleap.Bridge.G16Guards.RC.name $d $c')
+    let envR ← `(Cleap.Bridge.PairEnvKit.Real.env $R)
+    pure (← `(fun _ => $Rel), ← `(fun _ => (show Cleap.Bridge.G16Guards.RS $ctxS $envR $resS $Rel from $s')),
+      ← `(fun _ => (show Cleap.Bridge.G16Guards.RC $ctxS $envR $resS $Rel from $c')))
+  let layerS (l : SLayer) : TermElabM Term := do
+    match l with
+    | .opening q forced =>
+      if forced then `(Cleap.Bridge.G16Guards.Layer.forced $(← exprToSyntax (toExpr q)))
+      else `(Cleap.Bridge.G16Guards.Layer.opening $(← exprToSyntax (toExpr q)))
+    | .guard g C =>
+      let some a := (← whnf C).getAppArgs.back? | refuseP m!"internal: a posted atom of another form"
+      `(Cleap.Bridge.G16Guards.Layer.guard $(← exprToSyntax (← Meta.reduce g)) $(← exprToSyntax (← Meta.reduce a)))
+  let layerTs ← layers.mapM layerS
+  let layersS ← `([$layerTs,*])
+  let layerCutTs ← (sp.cut?.getD #[]).mapM layerS
+  let layersCutS ← `([$layerCutTs,*])
+  let layered := sp.isLayered
   let (guard?, hPS, sR, keyText) ← match guard? with
   | some g => do
     let shapeTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-      if opens then
-        let rhs ← withoutErrToSorry do
-          let e ← elabTermEnsuringType (← `(Cleap.Bridge.G15Open.openAt $qsS $(← exprToSyntax sp.body)))
-            (← inferType t0)
-          synthesizeSyntheticMVarsNoPostponing
-          instantiateMVars e
-        mkForallFVars #[n] (← mkEq (mkApp2 P (← mkAppM ``Nat.succ #[n]) root) rhs)
-      else mkForallFVars #[n] (← mkEq (mkApp2 P n root) t0)
+      let term (stx : Term) : TermElabM Expr := withoutErrToSorry do
+        let e ← elabTermEnsuringType stx (← inferType t0)
+        synthesizeSyntheticMVarsNoPostponing
+        instantiateMVars e
+      let fuel ← if sp.cut?.isSome then mkAppM ``Nat.succ #[n] else pure n
+      let rhs ← if layered then term (← `(Cleap.Bridge.G16Guards.below $layersS $TS))
+        else if opens then term (← `(Cleap.Bridge.G15Open.openAt $qsS $(← exprToSyntax sp.body)))
+        else pure t0
+      mkForallFVars #[n] (← mkEq (mkApp2 P fuel root) rhs)
     let shapePf ← try
         withoutErrToSorry do
-          let e ← elabTermEnsuringType (← `(by intro n; cases n <;> rfl)) shapeTy
+          let e ← elabTermEnsuringType (← `(fun n => Nat.casesOn n rfl fun _ => rfl)) shapeTy
           synthesizeSyntheticMVarsNoPostponing
           instantiateMVars e
-      catch ex => refuseP m!"the program is not the same guard at every fuel: {ex.toMessageData}"
+      catch ex =>
+        let m := logic.pairSource.mutantSecondGuard.get (← getOptions)
+        unless m.isEmpty do
+          refuseP m!"the mutant `mutantSecondGuard` ({m}) misreads the second guard, and the key equation of the \
+            program's guards is refused"
+        refuseP m!"the program is not the same guard at every fuel: {ex.toMessageData}"
     let shapeName := q ++ `guard_shape
     if shape then
       addGenTheorem shapeName shapeTy shapePf
@@ -1615,21 +1945,28 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
       unless ← isDefEq ci.type shapeTy do
         refuseP m!"`{shapeName}` does not state the program's guard at every fuel"
     let shapeId := mkCIdent shapeName
-    let valS := mkCIdent (if numResult then ``Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n
-      else ``Cleap.Bridge.PairEnvAtom.guard_atom_value)
-    if opens then
-      let hPS ← `(Cleap.Bridge.G15Open.opened_value $sole (P := $PS) (qs₀ := $qs₀S) (qs := $qsS) (G := $(g.guardR) 0) (R := $resultR 0)
-        $cutS $shapeId (by decide) (by decide) (fun σ w => $valS σ $(g.gS) _ $naR w))
-      -- The guard's reader says that the fuel is not 0 (`opened_value`); soundness drops that part.
+    -- Step G16 (E1): one guard is the list of one; the first guard's condition and the rest are read off the layers.
+    if sp.cut?.isSome then
+      let hPS ← `(Cleap.Bridge.G16Guards.layered_value_cut $sole (P := $PS) (t := $TS) (ls₀ := $layersCutS)
+        (ls := $layersS) (G := $(g.guardR) 0) (R := $resultR 0)
+        rfl $shapeId (by decide) (by decide) $naR (fun _ _ => Iff.rfl))
+      -- The guard's reader says that the fuel is not 0; soundness drops that part.
       let g := { g with
         guardR := ← `(fun n σ => n ≠ 0 ∧ $(g.guardR) 0 σ)
         sG := ← `(fun n σ hσ h => $(g.sG) n σ hσ h.2) }
       pure (some g, hPS, sR, m!"key: {shapeName}; ")
     else
-    let hPS ← `(fun n σ w _ => by
+    -- The one guard of a program without another layer keeps its own lemma: the proofs that hand-written targets are
+    -- compared with (`#compare_target`) stay what they were.
+    let hPS ← if layers.size == 1 then
+        `(fun n σ w _ => by
           show KicsLean.JointSem.semA σ ($(mkCIdent (q ++ `L)) n KicsLean.Supply.root) = _ ↔ _
           rw [$shapeId:ident n]
-          exact $valS σ $(g.gS) _ $naR w)
+          exact $(mkCIdent (if numResult then ``Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n
+            else ``Cleap.Bridge.PairEnvAtom.guard_atom_value)) σ $(g.gS) _ $naR w)
+      else `(Cleap.Bridge.G16Guards.layered_value $sole (P := $PS) (t := $TS)
+        (ls := $layersS) (G := $(g.guardR) 0) (R := $resultR 0)
+        $shapeId (by decide) $naR (fun _ _ => Iff.rfl))
     pure (some g, hPS, sR, m!"key: {shapeName}; ")
   | none =>
     if opens then
@@ -1648,7 +1985,9 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
         if d.pair then s!"binding {i + 1}: another name of the pair {pairOwner dets nb i + 1} (its one root; step G15.1)" else
         if d.failed then s!"binding {i + 1}: `failed`, unread (the value ⊥, `Real.det` with `DetT.failed`; step G9, T2)" else
         match d.src with
-        | some src => s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of binding {src + 1} (one shared term, `Real.det`; step G9.2)"
+        | some src =>
+          if let some f := d.field then s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of field {f} of the pair {pairOwner dets nb src + 1} (one shared term, `Real.det` with `DetT.proj`; step G16)" else
+          s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of binding {src + 1} (one shared term, `Real.det`; step G9.2)"
         | none => s!"binding {i + 1}: the numeral {d.succs}, no unknown (`Real.det`; step G14.1)"
       | _ =>
         if jr.reserved.length > 1 then
@@ -1670,11 +2009,11 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
     binds := jrs
     realPrefix := prefixes
     numResult := numResult
-    opened := sp.opened
+    opened := if sp.cut?.isSome then openings else []
     openedCut := sp.openedCut
     report := m!"{keyText}realisation: {realText}\n\
-      {if opens then m!"opened: the pairs on {sp.opened}, each by a choice with one alternative, its constructor; the program is cut at fuel 0 and the same from fuel 1 on (opened_value; step G15.1)\n" else m!""}\
-      guard: {(guard?.map (·.text)).getD "none (nothing is posted or evaluated for it; step G11.1)"}\n\
+      {← openedText layers sp.cut?.isSome}\
+      {← guardsText layers ((guard?.map (·.text)).toList ++ items.toList.filterMap fun | .guard g => some g.text | .name _ => none)}\n\
       result: keeps the realisation" }
 
 /-- The guard's readers, for a request that needs a guarded query. -/
