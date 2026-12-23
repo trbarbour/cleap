@@ -1,0 +1,45 @@
+import Lean
+/-! Reviewer's program. `Same.lean MODULES COREA TREEA COREB TREEB OUT`: loads the same modules of two trees, each over its
+own core, and compares EVERY constant (core's too, reached or not, unsafe ones too) by `Expr.equal`, which sees binder names and
+binder kinds. Writes a line for each difference. Core is imported whole (`Init`, `Std`, `Lean`). -/
+open Lean
+deriving instance Repr for ReducibilityHints
+deriving instance Repr for QuotKind
+def exprs (ci : ConstantInfo) : List Expr := match ci with
+  | .defnInfo d => [d.value] | .thmInfo t => [t.value] | .opaqueInfo o => [o.value]
+  | .recInfo r => r.rules.map (·.rhs) | _ => []
+def shape : ConstantInfo → String
+  | .defnInfo d => s!"def {repr d.safety} {repr d.hints} {d.all}" | .thmInfo t => s!"thm {t.all}" | .axiomInfo a => s!"axiom {a.isUnsafe}"
+  | .opaqueInfo o => s!"opaque {o.isUnsafe} {o.all}" | .quotInfo q => s!"quot {repr q.kind}"
+  | .inductInfo i => s!"ind {i.ctors} {i.all} {i.numParams} {i.numIndices} {i.numNested} {i.isRec} {i.isReflexive} {i.isUnsafe}"
+  | .ctorInfo c => s!"ctor {c.induct} {c.cidx} {c.numParams} {c.numFields}"
+  | .recInfo r => s!"rec {r.all} {r.numParams} {r.numIndices} {r.numMotives} {r.numMinors} {r.k} {r.rules.map fun x => (x.ctor, x.nfields)}"
+def getEnv' (ms : Array String) (core tree : String) : IO Environment := do
+  searchPathRef.set [tree, core]
+  importModules ((ms.map fun m => { module := m.toName }) ++ #[{ module := `Init }, { module := `Std }, { module := `Lean }]) {} (loadExts := false)
+def main (args : List String) : IO UInt32 := do
+  let [mods, ca, ta, cb, tb, out] := args | return 2
+  let ms ← IO.FS.lines mods
+  let a ← getEnv' ms ca ta
+  let b ← getEnv' ms cb tb
+  let h ← IO.FS.Handle.mk out .write
+  let modOf (e : Environment) (n : Name) := ((e.getModuleIdxFor? n).map fun i => e.header.moduleNames[i.toNat]!).getD .anonymous
+  let mut n := 0; let mut core := 0; let mut d := 0
+  for (nm, x) in a.constants.map₁.fold (init := #[]) fun s k v => s.push (k, v) do
+    n := n + 1
+    let m := modOf a nm
+    let isC := [`Init, `Std, `Lean].contains m.getRoot
+    if isC then core := core + 1
+    let say (w : String) := h.putStrLn s!"{w}\t{nm}\t{m}\t{(shape x).takeWhile (· != ' ')}"
+    match b.constants.map₁[nm]? with
+    | none => say "gone"; d := d + 1
+    | some y =>
+      unless x.levelParams == y.levelParams && Expr.equal x.type y.type do say "type"; d := d + 1
+      unless (exprs x).length == (exprs y).length && ((exprs x).zip (exprs y)).all (fun (p, q) => Expr.equal p q) do say "body"; d := d + 1
+      unless shape x == shape y do h.putStrLn s!"shape\t{nm}\t{m}\t{shape x} / {shape y}"; d := d + 1
+  let mut extra := 0
+  for (nm, y) in b.constants.map₁.fold (init := #[]) fun s k v => s.push (k, v) do
+    unless a.constants.map₁[nm]?.isSome do h.putStrLn s!"new\t{nm}\t{modOf b nm}\t{(shape y).takeWhile (· != ' ')}"; extra := extra + 1
+  h.flush
+  IO.println s!"{n} constants, {core} of core; {d} differences, {extra} only in the second"
+  return 0

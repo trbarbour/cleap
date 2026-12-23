@@ -3053,7 +3053,8 @@ def lamTie (u : Name) (i : Nat) : MetaM Bool := do
   let some j := own.idxOf? i | return false
   let some ci := (← getEnv).find? (u ++ Name.mkSimple s!"lam{i}" ++ `fn) | return false
   let (_, lams) ← readBody (bodyDeclOf (← getEnv) u) rec.consumers
-  return lams[j]?.map (·.value) == ci.value?
+  let (some lam, some v) := (lams[j]?, valueOrProof? ci) | return false
+  return lam.value == v
 
 /-- **`#logic_summary f` (step V16.3)**: the summaries the lifter recorded for `f`'s lift. Returns
 the names it added. -/

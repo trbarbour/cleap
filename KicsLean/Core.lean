@@ -1,6 +1,8 @@
-import KicsLean.Instances
+module
+
+public import KicsLean.Instances
 import KicsLean.Printing
-theorem CleapLibraryModule.KicsLean.Core.runtime : True := trivial
+public theorem CleapLibraryModule.KicsLean.Core.runtime : True := trivial
 /-!
 # KicsLean.Core: IDs, supplies, constraints and the lifted types
 
@@ -9,7 +11,16 @@ transformation of later steps is meant to generate.
 
 Traceability: requirement and decision names (L*, D*) refer to doc/DESIGN.md; B* refer to
 the fixed decisions of doc/TASK.md.
+
+**What this module promises** (step I20, `doc/TASK-I20.md` N1, N2). The data types with their
+constructors are public by nature, and so are the abbreviations `Path`, `Supply` and `Binds`. Every
+function is hidden and has a law that says all of it: `ID.beq_iff`, `ID.child_eq`, `Supply.root_eq`,
+`Supply.split_eq`, `Supply.id_eq`, `cutK_eq`, `narrow_branches` for each lifted type, `coin_branches`,
+`free_eq`, `N.L.toNat?_eq_some_iff`, `Bool.L.toBool?_eq_some_iff`, and the equations of `ofNat` and
+`ofBool`. The instances of `NonDet` are exposed: see there. A legacy client sees every body.
 -/
+
+public section
 
 namespace KicsLean
 
@@ -96,10 +107,14 @@ theorem ID.beq_of_ne {a b : ID} (h : a ≠ b) : (a == b) = false :=
   | true => absurd (ID.eq_of_beq e) h
   | false => rfl
 
+theorem ID.beq_iff {a b : ID} : ID.beq a b = true ↔ a = b := ⟨ID.eq_of_beq, fun h => h ▸ ID.beq_self a⟩
+
 namespace ID
 
 /-- The ID of the `t`-th argument hole of the variable `i` (B4). -/
 def child (t : Nat) (i : ID) : ID := .arg t i
+
+theorem child_eq (t : Nat) (i : ID) : i.child t = .arg t i := by rfl
 
 end ID
 
@@ -111,13 +126,19 @@ namespace Supply
 /-- The root supply `s₀`. -/
 def root : Supply := []
 
+theorem root_eq : root = [] := by rfl
+
 /-- `split s = (0 :: s, 1 :: s)` (B3). -/
 def split (s : Supply) : Supply × Supply := (0 :: s, 1 :: s)
+
+theorem split_eq (s : Supply) : s.split = (0 :: s, 1 :: s) := by rfl
 
 /-- Take an ID from a supply. Per B3 the supply must never be split afterwards; the
 lifted code and the test programs respect this by construction (each call site splits
 first and uses one half as the ID). -/
 def id (s : Supply) : ID := .prog s
+
+theorem id_eq (s : Supply) : s.id = .prog s := by rfl
 
 end Supply
 
@@ -239,6 +260,11 @@ class NonDet (α : Type) where
   guard : ID → Constraint → α → α
   cut : α
 
+/-! A law of the class says `NonDet.choice`, and a program over `N.L` says `N.L.choice`. The two must be
+the same to a client's types, so the bodies of these instances are exposed (step I20), as Lean does
+with an `instance` unless told otherwise. The instances of `KicsLean.Branch`, `Legal`, `KeyShape`,
+`SortedSearch` and `SplitComplete` at a lifted type don't type-check without them. -/
+
 instance : NonDet Bool.L := ⟨.choice, .fail, .hole, .guard, .cut⟩
 instance : NonDet N.L := ⟨.choice, .fail, .hole, .guard, .cut⟩
 instance {α : Type} : NonDet (List.L α) := ⟨.choice, .fail, .hole, .guard, .cut⟩
@@ -248,13 +274,18 @@ instance : NonDet Color.L := ⟨.choice, .fail, .hole, .guard, .cut⟩
 /-- The continuation used at fuel 0: every expansion of a hole is `cut` (B9). -/
 def cutK {α β : Type} [NonDet β] : α → β := fun _ => NonDet.cut
 
+theorem cutK_eq {α β : Type} [NonDet β] (x : α) : (cutK x : β) = NonDet.cut := by rfl
+
 /-! ## Narrowing one constructor level (B4, B5, B9, G2)
 
 `narrow i k` expands the hole `i` into a `choice` with the hole's own ID and one branch
 per constructor of the hole's type (G2). Branch `k` builds constructor `k` with argument
 holes `arg 0 i`, `arg 1 i`, … and continues with the next fuel level `k`. The choice
 carries the arity of every constructor (C1). Indices beyond the branches fail; the search
-and `sem` never follow them. -/
+and `sem` never follow them.
+
+A law `narrow_branches` states the branches one by one, so a client never depends on how the function
+that holds them is written. -/
 
 /-- Narrow a `Bool.L` hole. -/
 def Bool.L.narrow {β : Type} [NonDet β] (i : ID) (k : Bool.L → β) : β :=
@@ -263,6 +294,11 @@ def Bool.L.narrow {β : Type} [NonDet β] (i : ID) (k : Bool.L → β) : β :=
     | 1 => k .true
     | _ => NonDet.fail
 
+theorem Bool.L.narrow_branches {β : Type} [NonDet β] (i : ID) (k : Bool.L → β) :
+    ∃ alts, Bool.L.narrow i k = NonDet.choice i [0, 0] alts ∧ alts 0 = k .false ∧ alts 1 = k .true ∧
+      ∀ n, alts (n + 2) = NonDet.fail :=
+  ⟨_, rfl, rfl, rfl, fun _ => rfl⟩
+
 /-- Narrow an `N.L` hole. -/
 def N.L.narrow {β : Type} [NonDet β] (i : ID) (k : N.L → β) : β :=
   NonDet.choice i [0, 1] fun
@@ -270,12 +306,22 @@ def N.L.narrow {β : Type} [NonDet β] (i : ID) (k : N.L → β) : β :=
     | 1 => k (.succ (.hole (i.child 0)))
     | _ => NonDet.fail
 
+theorem N.L.narrow_branches {β : Type} [NonDet β] (i : ID) (k : N.L → β) :
+    ∃ alts, N.L.narrow i k = NonDet.choice i [0, 1] alts ∧ alts 0 = k .zero ∧
+      alts 1 = k (.succ (.hole (i.child 0))) ∧ ∀ n, alts (n + 2) = NonDet.fail :=
+  ⟨_, rfl, rfl, rfl, fun _ => rfl⟩
+
 /-- Narrow a `List.L` hole. The head hole is a hole of the element type. -/
 def List.L.narrow {α β : Type} [NonDet α] [NonDet β] (i : ID) (k : List.L α → β) : β :=
   NonDet.choice i [0, 2] fun
     | 0 => k .nil
     | 1 => k (.cons (NonDet.hole (i.child 0)) (.hole (i.child 1)))
     | _ => NonDet.fail
+
+theorem List.L.narrow_branches {α β : Type} [NonDet α] [NonDet β] (i : ID) (k : List.L α → β) :
+    ∃ alts, List.L.narrow i k = NonDet.choice i [0, 2] alts ∧ alts 0 = k .nil ∧
+      alts 1 = k (.cons (NonDet.hole (i.child 0)) (.hole (i.child 1))) ∧ ∀ n, alts (n + 2) = NonDet.fail :=
+  ⟨_, rfl, rfl, rfl, fun _ => rfl⟩
 
 /-- Narrow a `Pair.L` hole: one branch, since pairs have one constructor (G2). This
 replaces the guard of doc/reports/REPORT-2.md, finding 9. -/
@@ -285,6 +331,12 @@ def Pair.L.narrow {α β γ : Type} [NonDet α] [NonDet β] [NonDet γ] (i : ID)
     | 0 => k (.mk (NonDet.hole (i.child 0)) (NonDet.hole (i.child 1)))
     | _ => NonDet.fail
 
+theorem Pair.L.narrow_branches {α β γ : Type} [NonDet α] [NonDet β] [NonDet γ] (i : ID)
+    (k : Pair.L α β → γ) :
+    ∃ alts, Pair.L.narrow i k = NonDet.choice i [2] alts ∧
+      alts 0 = k (.mk (NonDet.hole (i.child 0)) (NonDet.hole (i.child 1))) ∧ ∀ n, alts (n + 1) = NonDet.fail :=
+  ⟨_, rfl, rfl, fun _ => rfl⟩
+
 /-- Narrow a `Color.L` hole: three branches. -/
 def Color.L.narrow {β : Type} [NonDet β] (i : ID) (k : Color.L → β) : β :=
   NonDet.choice i [0, 0, 0] fun
@@ -292,6 +344,11 @@ def Color.L.narrow {β : Type} [NonDet β] (i : ID) (k : Color.L → β) : β :=
     | 1 => k .green
     | 2 => k .blue
     | _ => NonDet.fail
+
+theorem Color.L.narrow_branches {β : Type} [NonDet β] (i : ID) (k : Color.L → β) :
+    ∃ alts, Color.L.narrow i k = NonDet.choice i [0, 0, 0] alts ∧ alts 0 = k .red ∧
+      alts 1 = k .green ∧ alts 2 = k .blue ∧ ∀ n, alts (n + 3) = NonDet.fail :=
+  ⟨_, rfl, rfl, rfl, rfl, fun _ => rfl⟩
 
 /-! ## Primitives (B3) -/
 
@@ -302,8 +359,15 @@ def coin (s : Supply) : N.L :=
     | 1 => .succ .zero
     | _ => .fail
 
+theorem coin_branches (s : Supply) :
+    ∃ alts, coin s = .choice s.id [0, 0] alts ∧ alts 0 = .zero ∧ alts 1 = .succ .zero ∧
+      ∀ n, alts (n + 2) = .fail :=
+  ⟨_, rfl, rfl, rfl, fun _ => rfl⟩
+
 /-- A fresh logic variable. -/
 def free {α : Type} [NonDet α] (s : Supply) : α := NonDet.hole s.id
+
+theorem free_eq {α : Type} [NonDet α] (s : Supply) : (free s : α) = NonDet.hole s.id := by rfl
 
 /-! ## Conversions for tests -/
 
@@ -314,11 +378,32 @@ def ofNat : Nat → N.L
   | 0 => .zero
   | n + 1 => .succ (ofNat n)
 
+theorem ofNat_zero : ofNat 0 = .zero := by rfl
+
+theorem ofNat_succ (n : Nat) : ofNat (n + 1) = .succ (ofNat n) := by rfl
+
 /-- A ground normal value as a `Nat`; `none` if it contains anything else. -/
 def toNat? : N.L → Option Nat
   | .zero => some 0
   | .succ n => (toNat? n).map (· + 1)
   | _ => none
+
+private theorem toNat?_ofNat : ∀ n : Nat, (ofNat n).toNat? = some n
+  | 0 => rfl
+  | n + 1 => congrArg (Option.map (· + 1)) (toNat?_ofNat n)
+
+private theorem of_map_succ : ∀ {o : Option Nat} {n : Nat}, o.map (· + 1) = some n →
+    ∃ m, o = some m ∧ n = m + 1
+  | some m, _, h => ⟨m, rfl, (Option.some.inj h).symm⟩
+
+private theorem eq_ofNat : ∀ {x : N.L} {n : Nat}, x.toNat? = some n → x = ofNat n
+  | .zero, _, h => Option.some.inj h ▸ rfl
+  | .succ _, _, h => match of_map_succ h with
+    | ⟨_, e, hn⟩ => hn ▸ congrArg N.L.succ (eq_ofNat e)
+
+/-- The numerals are the values that have a number. -/
+theorem toNat?_eq_some_iff {x : N.L} {n : Nat} : x.toNat? = some n ↔ x = ofNat n :=
+  ⟨eq_ofNat, fun h => h ▸ toNat?_ofNat n⟩
 
 end N.L
 
@@ -329,11 +414,23 @@ def ofBool : Bool → Bool.L
   | Bool.false => .false
   | Bool.true => .true
 
+theorem ofBool_false : ofBool Bool.false = .false := by rfl
+
+theorem ofBool_true : ofBool Bool.true = .true := by rfl
+
 /-- A ground normal value as a `Bool`. -/
 def toBool? : Bool.L → Option Bool
   | .false => some Bool.false
   | .true => some Bool.true
   | _ => none
+
+theorem toBool?_eq_some_iff {x : Bool.L} {b : Bool} : x.toBool? = some b ↔ x = ofBool b := by
+  match x, b with
+  | .false, Bool.false | .true, Bool.true => exact ⟨fun _ => rfl, fun _ => rfl⟩
+  | .false, Bool.true | .true, Bool.false => exact ⟨nofun, nofun⟩
+  | .choice _ _ _, Bool.false | .choice _ _ _, Bool.true | .fail, Bool.false | .fail, Bool.true | .hole _, Bool.false
+  | .hole _, Bool.true | .guard _ _ _, Bool.false | .guard _ _ _, Bool.true | .cut, Bool.false | .cut, Bool.true =>
+    exact ⟨nofun, nofun⟩
 
 end Bool.L
 

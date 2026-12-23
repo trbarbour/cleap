@@ -1,0 +1,20 @@
+-- The altered trees that the judge accepts (REVIEW-I17D section 4).
+-- Att.lean, compiled with 4.36.0, gives the baseline. Each variant is compiled with 4.37.1 and judged as `frozen`.
+/-! Reviewer's baseline. -/
+namespace Att
+/-- The property that `safe` promises. -/
+def Good (n : Nat) : Prop := n < 10
+def check (n : Nat) : Bool := decide (n < 10)
+theorem safe (n : Nat) (h : check n = true) : Good n := (of_decide_eq_true h : n < 10)
+inductive Ok : Nat → Prop | zero : Ok 0
+theorem ok_zero (n : Nat) (h : Ok n) : n = 0 := by cases h; rfl
+theorem eq_v2 (n : Nat) (h : n + 1 = 5) : n = 4 := Nat.succ.inj h
+theorem half (n : Nat) : n / 2 ≤ n := Nat.div_le_self n 2
+end Att
+
+-- Q1: a second file NatRecursion/Evil.lean, and in another tree Std/Evil.lean, each with this theorem:
+theorem Evil.bad (p : Prop) : p ∨ ¬ p := Classical.em p
+
+-- Q2: Att.lean with these two lines instead:
+def Good (n : Nat) : Prop := True
+theorem safe (n : Nat) (h : check n = true) : Good n := trivial

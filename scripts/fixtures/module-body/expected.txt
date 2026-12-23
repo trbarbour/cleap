@@ -14,7 +14,7 @@ hidden: value
 shown: value
 law: value
 assumed: axiom
-sealed: value
+sealed: the value of an opaque constant
 T: no body by its kind
 T.mk: no body by its kind
 helper: value
@@ -25,7 +25,7 @@ hidden: value
 shown: value
 law: value
 assumed: axiom
-sealed: value
+sealed: the value of an opaque constant
 T: no body by its kind
 T.mk: no body by its kind
 helper: value

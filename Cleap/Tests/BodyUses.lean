@@ -153,6 +153,76 @@ def viaMine (n : Nat) : Nat := _mine n
 run_cmd Elab.Command.liftCoreM do
   unless (← bodyUses ``viaMine).contains ``_mine do throwError "`_mine` isn't found"
 
+/-! ### R2 of step I21: "no body to read" is never "a body that uses nothing"
+
+Each case has an answer of its own: opaque, an axiom, no body by its kind, not declared (above), a body that isn't
+loaded, an extension that isn't loaded, an auxiliary inside an auxiliary. -/
+
+/-- A body that uses nothing. This alone gives the empty answer. -/
+def usesNothing (n : Nat) : Nat := n
+opaque sealedLeaf : Nat → Nat := leaf
+/-- An opaque constant for the logic: its program is in another declaration. -/
+partial def loops (n : Nat) : Nat := node (loops (leaf n)) 0
+
+/-- What `usesOf` answers, as text. -/
+def answer (env : Environment) (n : Name) : String := match usesOf env n with
+  | .ok used => s!"uses {used.filter (#[``Nat].contains · == false)}"
+  | .error why => why
+
+/--
+info: uses #[]
+what the body of `Cleap.Tests.BodyUses.sealedLeaf` uses isn't known: it is opaque, so its value needn't be its program
+what the body of `Cleap.Tests.BodyUses.loops` uses isn't known: it is opaque, so its value needn't be its program
+what the body of `propext` uses isn't known: it is an axiom
+what the body of `Cleap.Tests.BodyUses.T.s` uses isn't known: a constant of its kind has no body
+-/
+#guard_msgs in
+run_cmd do
+  let env ← getEnv
+  logInfo ("\n".intercalate ([``usesNothing, ``sealedLeaf, ``loops, ``propext, ``T.s].map (answer env)))
+
+-- A body that isn't loaded: a client's view of a file with a `module` header.
+/--
+info: what the body of `KicsLean.Linear.checkClose` uses isn't known: the body isn't loaded
+-/
+#guard_msgs in
+run_cmd do
+  let env ← importModules #[{ module := `KicsLean.Linear }] {} (level := .exported)
+  logInfo (answer env `KicsLean.Linear.checkClose)
+
+-- An extension that isn't loaded: without the places in source files, `_mine` can't be told from an auxiliary
+-- of a form that nobody has classed, and the answer is that error, not one without `leaf`.
+/--
+info: what the body of `Cleap.Tests.BodyUses.viaMine` uses: `Cleap.Tests.BodyUses._mine` is an auxiliary definition of a form that `Cleap.Meta.usesThrough` doesn't know; say in `Cleap.Meta.auxiliaryForms` whether it holds a part of a program
+-/
+#guard_msgs in
+run_cmd do logInfo (answer (declRangeExt.modifyState (asyncMode := .mainOnly) (← getEnv) fun _ => {}) ``viaMine)
+
+-- An auxiliary inside an auxiliary: the call is found through both, and a fault of the inner one isn't lost.
+run_cmd Elab.Command.liftCoreM do
+  let nat := mkConst ``Nat
+  let type := .forallE `n nat nat .default
+  let define (n v : Name) : CoreM Unit :=
+    addDecl (.defnDecl { name := n, levelParams := [], type, value := mkConst v, hints := .abbrev, safety := .safe })
+  let sealed (n v : Name) : CoreM Unit :=
+    addDecl (.opaqueDecl { name := n, levelParams := [], type, value := mkConst v, isUnsafe := false, all := [n] })
+  let test := `Cleap.Tests.BodyUses
+  define (test ++ `twice ++ `_unary ++ `_f) ``leaf
+  define (test ++ `twice ++ `_unary) (test ++ `twice ++ `_unary ++ `_f)
+  define (test ++ `twice) (test ++ `twice ++ `_unary)
+  sealed (test ++ `shut ++ `_unary ++ `_f) ``leaf
+  define (test ++ `shut ++ `_unary) (test ++ `shut ++ `_unary ++ `_f)
+  define (test ++ `shut) (test ++ `shut ++ `_unary)
+
+/--
+info: uses #[Cleap.Tests.BodyUses.twice._unary, Cleap.Tests.BodyUses.twice._unary._f, Cleap.Tests.BodyUses.leaf]
+what the body of `Cleap.Tests.BodyUses.shut` uses: the body of the auxiliary definition `Cleap.Tests.BodyUses.shut._unary._f` isn't available, so what it uses isn't known
+-/
+#guard_msgs in
+run_cmd do
+  let env ← getEnv
+  logInfo ("\n".intercalate ([`twice, `shut].map fun n => answer env (`Cleap.Tests.BodyUses ++ n)))
+
 #guard auxiliaryForm? `f._proof_1_2 == some "_proof"
 #guard auxiliaryForm? `f._sizeOf_inst == some "_sizeOf_inst"
 #guard auxiliaryForm? `f._f == some "_f"
