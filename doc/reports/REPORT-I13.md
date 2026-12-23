@@ -35,7 +35,7 @@ The tests run the queue's own loop, with GitHub's answers replaced.
 - An answer of GitHub that refuses the merge (HTTP 4xx) stops the queue, as before.
 - The parked landing of two changes together (step I8) keeps its older recheck. It can't be started.
 
-**How often, and how long** (what the brief asks to report): no landing has used this yet. Each look that is thrown away, and each request without an answer, is now an event of the change's record, with its time, so the next round will show it.
+**How often, and how long** (what the brief asks to report): in the thirteen landings after this step's own (22 December, 21:19, to 23 December, 01:05) no look was thrown away and no request went without an answer. Each would be an event of the change's record, with its time.
 
 ## 3. The cost of an overtake (Q5 to Q7, T4)
 
@@ -60,6 +60,10 @@ So the estimate was cautious in both cases. The ordinary builds ran on other mac
 
 `doc/integration/merge-log.md` section 3.11. With 325, which section 3.10 left out, eight of ten landings were within 45 minutes and the longest took 81.
 
-## 6. Proposals
+## 6. The verdict on early builds (step I12, L9)
 
-None for the design.
+`doc/integration/merge-log.md` section 3.12. The queue has now made nine early builds of trees that it predicted exactly. All nine were used: +22.7 minutes by the cautious estimate, for 86 runner minutes. A red, an unused and a late one were made by hand on disposable drafts (344 to 347, closed): none was used, and none cost the change more than 0.1 minutes. So early builds pay, a little, and stay.
+
+## 7. Proposals
+
+None for the design. Tim may delete the branches `shadow/...`, `claude/i12-pair-trial` and `claude/i13-trial-...`; this access can't.
