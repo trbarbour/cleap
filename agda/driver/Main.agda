@@ -8,7 +8,7 @@ module Main where
 open import Kics.Base
 open import Kics.Runtime
 open import Kics.Examples
-open import Kics.Tests using (nat; generated)
+open import Kics.Tests using (natTree; generated; sourceTerms; associations)
 open import Agda.Builtin.IO
 open import Agda.Builtin.String
 
@@ -32,7 +32,7 @@ line name f (outcome xs exhausted) = name & " exhausted" & words f xs & "\n"
 line name f (outcome xs cut)       = name & " cut" & words f xs & "\n"
 
 numbers : String → Nat → (Supply → Natᴸ) → String
-numbers name n f = line name primShowNat (search n [] (nat f))
+numbers name n f = line name primShowNat (search n [] (natTree f))
 
 answersText : String
 answersText =
@@ -49,6 +49,11 @@ answersText =
   & numbers "twice-coin" 9 doubleRecᴸ
   & numbers "upTo-3" 9 upToThreeᴸ
   & numbers "coin+failure" 9 failedSumᴸ
+  & numbers "shared-1" 9 sharedOnceᴸ
+  & numbers "weigh-1-(0?3)" 9 weighedᴸ
+  & numbers "let-x=fresh-coin-in-x+x" 9 letFreshᴸ
+  & numbers "bind-x=fresh-coin-in-x+x" 9 boundFreshᴸ
+  & line "let-x=coin-in-(fresh-coin,x)" showPair (search 9 [] (observePair (orderedPairᴸ [])))
   & numbers "coin-without-fuel" 0 coinᴸ
   & numbers "upTo-3-fuel-2" 2 upToThreeᴸ
 
@@ -57,4 +62,4 @@ all []       = ""
 all (s ∷ ss) = "\n" & s & all ss
 
 main : IO ⊤
-main = putStrLn (answersText & "-- generated" & all generated)
+main = putStrLn (answersText & "-- generated" & all generated & all sourceTerms & "\n" & associations)

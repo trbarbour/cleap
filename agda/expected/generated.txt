@@ -89,3 +89,169 @@ upToThreeᴸ s = upToᴸ (left s) (sucᴸ (sucᴸ (sucᴸ zeroᴸ)))
 failedSumᴸ : ((s : Supply) → Natᴸ)
 failedSumᴸ s = (left s +ᴸ coinᴸ (left (left (right s)))) failᴺ
 
+sharedᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+sharedᴸ s zeroᴸ = coinᴸ (left s)
+sharedᴸ s (sucᴸ n) = shareᴸ (sharedᴸ (left (left s)) n)
+                     (λ x → (left (right s) +ᴸ x) x)
+sharedᴸ s (choiceᴺ i l r) = choiceᴺ i (sharedᴸ s l) (sharedᴸ s r)
+sharedᴸ s failᴺ = failᴺ
+
+sharedOnceᴸ : ((s : Supply) → Natᴸ)
+sharedOnceᴸ s = sharedᴸ (left s) (sucᴸ zeroᴸ)
+
+weighᴸ : ((s : Supply) (n n₁ : Natᴸ) → Natᴸ)
+weighᴸ s a zeroᴸ = sucᴸ a
+weighᴸ s a (sucᴸ n) = sucᴸ
+                      (sucᴸ (weighᴸ (left (left (left s))) a n))
+weighᴸ s x (choiceᴺ i l r) = choiceᴺ i (weighᴸ s x l)
+                             (weighᴸ s x r)
+weighᴸ s x failᴺ = failᴺ
+
+weighedᴸ : ((s : Supply) → Natᴸ)
+weighedᴸ s = weighᴸ (left s) (sucᴸ zeroᴸ)
+             (choiceᴺ (ident (left (right (right s)))) zeroᴸ
+              (sucᴸ (sucᴸ (sucᴸ zeroᴸ))))
+
+letFreshᴸ : ((s : Supply) → Natᴸ)
+letFreshᴸ s = (left s +ᴸ coinᴸ (left (left (right s))))
+              (coinᴸ (left (left (right (right s)))))
+
+boundFreshᴸ : ((s : Supply) → Natᴸ)
+boundFreshᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (λ x → (left (right s) +ᴸ x) x)
+
+orderedPairᴸ : ((s : Supply) → Pairᴸ)
+orderedPairᴸ s = shareᴸ (coinᴸ (left (left s)))
+                 (pairᴸ (coinᴸ (left (left (right s)))))
+
+observeNat : ((n : Natᴸ) → Tree (Val nat))
+observeNat zeroᴸ = ret zero
+observeNat (sucᴸ n) = (observeNat n >>=ᵀ (λ x → ret (suc x)))
+observeNat (choiceᴺ i l r) = choice i (observeNat l) (observeNat r)
+observeNat failᴺ = fail
+
+observePair : ((p : Pairᴸ) → Tree (Val (nat ⊗ nat)))
+observePair (pairᴸ a b) = (observeNat a >>=ᵀ
+                           (λ x → observeNat b >>=ᵀ (λ y → ret (x , y))))
+observePair (choiceᴾ i l r) = choice i (observePair l)
+                              (observePair r)
+observePair failᴾ = fail
+
++ᴱ : Exp (∅ ▸ nat ▸ nat) nat
++ᴱ = rec (var (there here)) (var here) (sucᵉ (var here))
+
+coinᴱ : Exp ∅ nat
+coinᴱ = (zeroᵉ ⁇ᵉ sucᵉ zeroᵉ)
+
+oneᴱ : Exp (∅ ▸ nat) nat
+oneᴱ = sucᵉ zeroᵉ
+
+upToᴱ : Exp (∅ ▸ nat) nat
+upToᴱ = rec (var here) zeroᵉ (sucᵉ (var (there here)) ⁇ᵉ var here)
+
+twiceᴱ : Exp (∅ ▸ nat) nat
+twiceᴱ = rec (var here) zeroᵉ (sucᵉ (sucᵉ (var here)))
+
+doubleᴱ : Exp (∅ ▸ nat) nat
+doubleᴱ = call +ᴱ (ε ▹ var here ▹ var here)
+
+sharedCoinᴱ : Exp ∅ nat
+sharedCoinᴱ = bindᵉ (call coinᴱ ε)
+              (call +ᴱ (ε ▹ var here ▹ var here))
+
+freshCoinsᴱ : Exp ∅ nat
+freshCoinsᴱ = call +ᴱ (ε ▹ call coinᴱ ε ▹ call coinᴱ ε)
+
+sharedByCallᴱ : Exp ∅ nat
+sharedByCallᴱ = call doubleᴱ (ε ▹ call coinᴱ ε)
+
+ignoredCoinᴱ : Exp ∅ nat
+ignoredCoinᴱ = call oneᴱ (ε ▹ call coinᴱ ε)
+
+ignoredFailureᴱ : Exp ∅ nat
+ignoredFailureᴱ = call oneᴱ (ε ▹ failᵉ)
+
+sharedPairᴱ : Exp ∅ (nat ⊗ nat)
+sharedPairᴱ = bindᵉ (call coinᴱ ε) (pairᵉ (var here) (var here))
+
+doubleRecᴱ : Exp ∅ nat
+doubleRecᴱ = call twiceᴱ (ε ▹ call coinᴱ ε)
+
+contractedᴱ : Exp ∅ nat
+contractedᴱ = bindᵉ (call coinᴱ ε) (call doubleᴱ (ε ▹ var here))
+
+upToThreeᴱ : Exp ∅ nat
+upToThreeᴱ = call upToᴱ (ε ▹ sucᵉ (sucᵉ (sucᵉ zeroᵉ)))
+
+differentBindersᴱ : Exp (∅ ▸ nat) nat
+differentBindersᴱ = call +ᴱ
+                    (ε ▹ call upToᴱ (ε ▹ var here) ▹
+                     bindᵉ (sucᵉ zeroᵉ)
+                     (call +ᴱ (ε ▹ call upToᴱ (ε ▹ var here) ▹ var (there here))))
+
+failedSumᴱ : Exp ∅ nat
+failedSumᴱ = call +ᴱ (ε ▹ call coinᴱ ε ▹ failᵉ)
+
+unusedFailureᴱ : Exp ∅ nat
+unusedFailureᴱ = bindᵉ failᵉ (sucᵉ zeroᵉ)
+
+freshPairᴱ : Exp ∅ (nat ⊗ nat)
+freshPairᴱ = pairᵉ (call coinᴱ ε) (call coinᴱ ε)
+
+twoWayPairᴱ : Exp ∅ (nat ⊗ nat)
+twoWayPairᴱ = bindᵉ (zeroᵉ ⁇ᵉ zeroᵉ) (pairᵉ (var here) (var here))
+
+sharedᴱ : Exp (∅ ▸ nat) nat
+sharedᴱ = rec (var here) (call coinᴱ ε)
+          (bindᵉ (var here) (call +ᴱ (ε ▹ var here ▹ var here)))
+
+sharedOnceᴱ : Exp ∅ nat
+sharedOnceᴱ = call sharedᴱ (ε ▹ sucᵉ zeroᵉ)
+
+weighᴱ : Exp (∅ ▸ nat ▸ nat) nat
+weighᴱ = rec (var here) (sucᵉ (var (there here)))
+         (sucᵉ (sucᵉ (var here)))
+
+weighedᴱ : Exp ∅ nat
+weighedᴱ = call weighᴱ
+           (ε ▹ sucᵉ zeroᵉ ▹ (zeroᵉ ⁇ᵉ sucᵉ (sucᵉ (sucᵉ zeroᵉ))))
+
+letFreshᴱ : Exp ∅ nat
+letFreshᴱ = call +ᴱ (ε ▹ call coinᴱ ε ▹ call coinᴱ ε)
+
+boundFreshᴱ : Exp ∅ nat
+boundFreshᴱ = bindᵉ (call coinᴱ ε)
+              (call +ᴱ (ε ▹ var here ▹ var here))
+
+orderedPairᴱ : Exp ∅ (nat ⊗ nat)
+orderedPairᴱ = bindᵉ (call coinᴱ ε)
+               (pairᵉ (call coinᴱ ε) (var here))
+
+_+_ : _+ᴸ_, +ᴱ; certify, copies refused
+coin : coinᴸ, coinᴱ; certify, copies refused
+one : oneᴸ, oneᴱ; certify, copies refused
+upTo : upToᴸ, upToᴱ; certify, copies refused
+twice : twiceᴸ, twiceᴱ; certify, copies refused
+double : doubleᴸ, doubleᴱ; certify, copies refused
+sharedCoin : sharedCoinᴸ, sharedCoinᴱ; certify, copies refused
+freshCoins : freshCoinsᴸ, freshCoinsᴱ; certify, copies refused
+sharedByCall : sharedByCallᴸ, sharedByCallᴱ; certify, copies refused
+ignoredCoin : ignoredCoinᴸ, ignoredCoinᴱ; certify, copies refused
+ignoredFailure : ignoredFailureᴸ, ignoredFailureᴱ; certify, copies refused
+sharedPair : sharedPairᴸ, sharedPairᴱ; certify, copies refused
+doubleRec : doubleRecᴸ, doubleRecᴱ; certify, copies refused
+contracted : contractedᴸ, contractedᴱ; certify, copies refused
+upToThree : upToThreeᴸ, upToThreeᴱ; certify, copies refused
+differentBinders : differentBindersᴸ, differentBindersᴱ; certify, copies refused
+failedSum : failedSumᴸ, failedSumᴱ; certify, copies refused
+unusedFailure : unusedFailureᴸ, unusedFailureᴱ; certify, copies refused
+freshPair : freshPairᴸ, freshPairᴱ; certify, copies refused
+twoWayPair : twoWayPairᴸ, twoWayPairᴱ; certify, copies refused
+shared : sharedᴸ, sharedᴱ; certify, copies refused
+sharedOnce : sharedOnceᴸ, sharedOnceᴱ; certify, copies refused
+weigh : weighᴸ, weighᴱ; certify, copies refused
+weighed : weighedᴸ, weighedᴱ; certify, copies refused
+letFresh : letFreshᴸ, letFreshᴱ; certify, copies refused
+boundFresh : boundFreshᴸ, boundFreshᴱ; certify, copies refused
+orderedPair : orderedPairᴸ, orderedPairᴱ; certify, copies refused
+

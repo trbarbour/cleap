@@ -514,9 +514,10 @@ functionClauses : Name → Definition → Result (List Clause)
 functionClauses f (function cs) = inr cs
 functionClauses f _             = inl (not-a-function f)
 
--- `liftFun Γ f fᴸ`: every lifted function takes a supply first.
-liftFunWith : Copies → Env → Name → Name → TC ⊤
-liftFunWith c Γ f fᴸ =
+-- What lifting `f` to `fᴸ` declares. It is computed apart from declaring it, so
+-- that Link.Certify can compute it again and compare.
+liftedFun : Copies → Env → Name → Name → TC (Type × List Clause)
+liftedFun c Γ f fᴸ =
   getType f >>= λ ty → orRefuse (signature (types Γ) ty) >>= λ where
     (as , r) →
       getDefinition f >>= λ df → orRefuse (functionClauses f df) >>= λ cs →
@@ -524,12 +525,16 @@ liftFunWith c Γ f fᴸ =
       canChoose (clauseCallees cs) >>= λ ns →
       let Γ′ = env (types Γ) ((f , fᴸ) ∷ functions Γ) in
       orRefuse (liftClauses c ns Γ′ f cs) >>= λ csᴸ →
-      declareDef (vArg fᴸ) (arrows (def (quote Supply) [] ∷ map typeOf as) (typeOf r)) >>
-      defineFun fᴸ (csᴸ ++ pushed as r p)
+      returnTC (arrows (def (quote Supply) [] ∷ map typeOf as) (typeOf r) , (csᴸ ++ pushed as r p))
   where
   pushed : List LiftedType → LiftedType → Maybe Nat → List Clause
   pushed as r nothing  = []
   pushed as r (just p) = pushClauses fᴸ as r p
+
+-- `liftFun Γ f fᴸ`: every lifted function takes a supply first.
+liftFunWith : Copies → Env → Name → Name → TC ⊤
+liftFunWith c Γ f fᴸ = liftedFun c Γ f fᴸ >>= λ where
+  (ty , cs) → declareDef (vArg fᴸ) ty >> defineFun fᴸ cs
 
 liftFun : Env → Name → Name → TC ⊤
 liftFun = liftFunWith refuse-copies

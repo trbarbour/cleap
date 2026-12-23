@@ -2,8 +2,8 @@
 
 -- The contract of TASK-CA1 and the three cases of doc/REVIEW-CA0-CA1.md, on the
 -- source side. Nothing here knows of trees, supplies or search. The programs are
--- written by hand. That they are the ones in Kics.Examples is the reader's
--- judgement until CA3 takes them from the declarations.
+-- written by hand and stay so: Agreement compares them with the terms that are
+-- read from the declarations of Kics.Examples.
 module Meaning.Contract where
 
 open import Kics.Base
@@ -114,3 +114,18 @@ failed-sum-ok = refl
 -- So the judgement itself has no derivation: absence in the source.
 failed-sum-absent : (v : Nat) → coin +ᵉ failᵉ yields v → ⊥
 failed-sum-absent v d = from (results≅ (coin +ᵉ failᵉ) v) d
+
+------------------------------------------------------------------------
+-- The variable rule and the enumeration both go through `parts`, so a repeated
+-- entry there would double answers on both sides, and `results≅` would still
+-- hold. Here are the nonempty parts of 2 and of (1 , 1), each once. The general
+-- statement is a task for CA4.
+
+parts-of-number : parts nat (whole nat 2) ≡ sucᵖ ⊥ᵖ ∷ sucᵖ (sucᵖ ⊥ᵖ) ∷ sucᵖ (sucᵖ zeroᵖ) ∷ []
+parts-of-number = refl
+
+parts-of-pair : parts (nat ⊗ nat) (whole (nat ⊗ nat) (1 , 1)) ≡
+    pairᵖ ⊥ᵖ ⊥ᵖ           ∷ pairᵖ ⊥ᵖ (sucᵖ ⊥ᵖ)           ∷ pairᵖ ⊥ᵖ (sucᵖ zeroᵖ)
+  ∷ pairᵖ (sucᵖ ⊥ᵖ) ⊥ᵖ    ∷ pairᵖ (sucᵖ ⊥ᵖ) (sucᵖ ⊥ᵖ)    ∷ pairᵖ (sucᵖ ⊥ᵖ) (sucᵖ zeroᵖ)
+  ∷ pairᵖ (sucᵖ zeroᵖ) ⊥ᵖ ∷ pairᵖ (sucᵖ zeroᵖ) (sucᵖ ⊥ᵖ) ∷ pairᵖ (sucᵖ zeroᵖ) (sucᵖ zeroᵖ) ∷ []
+parts-of-pair = refl
