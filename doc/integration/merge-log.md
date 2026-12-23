@@ -640,6 +640,81 @@ Reading it:
 - **It took four tries to be late.** Three early builds that were started 12 to 28 seconds after the change's own run still ended before it. The loss shown for these three (1.2 to 2.0 minutes) isn't one: the estimate supposes an ordinary build from the same stores, but the run's own stores were those of the trial branch, and it had 67 to 95 modules to compile where the early build had one.
 - **The judgement asked for by L9** (after ten pairs, with a red, a late and an unused one): there are nine from the queue and eight by hand. Early builds save about two and a half minutes for each change that has another in front of it, and cost nothing when they fail. They pay, and stay.
 
+### 3.13 The round of the port to Lean 4.36.0 (23 December), from the API
+
+`scripts/merge-log.py 354 355 356 358 357 360 361 362 359 364 365 363`. 354 is step I16, 355 the preparations for the port, 356 the port itself; 358 is docs only. Before them the design round, PR 353, docs only, landed at 02:58.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 354 | 03:05 | 03:13 | 03:13 | - (none) | 03:14 | 0 | 0 | - | all green | 0.4 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 0 | 51234233986 (8 min) |
+| 355 | 04:16 | 04:54 | 04:54 | - (none) | 04:55 | 1 | 1 | - | memo comparison | 0.9 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 40 | 0 | 0 | 51245463410 (24 min) |
+| 356 | 05:48 | 06:25 | 06:25 | - (none) | 06:31 | 5 | 5 | - | memo comparison | 5.4 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 27 | 13 | 0 | 51262189094 (17 min) |
+| 358 | 06:54 | 06:55 | 06:55 | - (none) | 06:56 | 1 | 1 | - | review | 1.0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 51270430483 (1 min) |
+| 357 | 06:54 | 07:04 | 07:04 | 06:56 (clean) | 07:08 | 3 | 3 | - | all green | 1.1 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | 20 | 20 | 0 | 51270866983 (10 min) |
+| 360 | 07:03 | 07:14 | 07:14 | 07:09 (clean) | 07:19 | 6 | 6 | - | all green | 0.8 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1 | 0 | 19 | 21 | 0 | 51273003795 (10 min) |
+| 361 | 07:05 | 07:13 | 07:19 | 07:21 (clean) | 07:28 | 15 | 15 | - | all green | 0.5 | 8 | 0 | 6 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 15 | 16 | 0 | 51275076222 (7 min) |
+| 362 | 07:06 | 07:19 | 07:28 | 07:29 (clean) | 07:40 | 21 | 21 | - | all green | 0.5 | 12 | 1 | 9 | 0 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 20 | 22 | 0 | 51276432975 (10 min) |
+| 359 | 06:57 | 07:15 | 07:40 | 07:41 (clean) | 07:58 | 43 | 43 | - | all green | 1.0 | 18 | 25 | 0 | 0 | 1 | 0 | 0 | 16 | 0 | 1 | 0 | 26 | 26 | 0 | 51278421946 (16 min) |
+| 364 | 07:27 | 07:41 | 07:58 | 08:00 (clean) | 08:16 | 35 | 35 | - | all green | 0.7 | 14 | 0 | 17 | 0 | 2 | 0 | 0 | 16 | 0 | 1 | 0 | 24 | 23 | 0 | 51281690763 (16 min) |
+| 365 | 07:35 | 07:42 | 08:16 | 08:17 (clean) | 08:25 | 43 | 43 | - | all green | 0.4 | 6 | 0 | 34 | 0 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 16 | 16 | 0 | 51284794930 (7 min) |
+| 363 | 07:10 | 07:45 | 08:25 | 08:25 (clean) | 08:40 | 55 | 55 | - | all green | 0.5 | 35 | 0 | 40 | 0 | 1 | 0 | 0 | 14 | 0 | 0 | 0 | 24 | 54 | 29 | 51286294331 (14 min) |
+
+Landings: 12 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 10.5 min, longest 55, within 45 minutes 11 of 12
+- from the latest readiness to landing: median 10.5 min, longest 55, within 45 minutes 11 of 12
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 10.5 min, longest 55, within 45 minutes 11 of 12
+- overtakes: 0, most of one change 0
+- PR 362: blocked 07:20 by its thread checks it against V25 first
+- PR 362: unblocked 07:20
+- PR 362: registered 07:08 to land after 360
+- PR 362: 360 was closed 07:19
+- PR 359: blocked 07:15 by PR 362
+- PR 359: unblocked 07:40
+- PR 359: registered 07:04 to land after 360
+- PR 359: registered 07:08 to land after 362
+- PR 359: 360 was closed 07:19
+- PR 359: 362 was closed 07:40
+- last gate to landing: median 0.7 min, slowest 5.4; the last gate was all green 9 times, memo comparison 2 times, review 1 times
+- before readiness: median 11.7 min, slowest 38
+- waiting for a prerequisite: median 0.0 min, slowest 25
+- waiting for the front: median 0.0 min, slowest 40
+- idle before the refresh: median 0.3 min, slowest 2
+- refresh run: median 5.9 min, slowest 16
+- idle after the last gate: median 0.7 min, slowest 5
+- ready queue: at most 4; busy 1.6 h; landings per busy hour 7.33
+- runner minutes per landing (the jobs' durations): on the landing head, median 20; on superseded heads, median 18, slowest 54; of these on heads that no review and no check refers to, 29 in all
+- PR 357: refreshed (clean) at 06:56, before its selection at 07:04
+- PR 360: refreshed (clean) at 07:09, before its selection at 07:14
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 361 | 360 | yes | used | 3 / - / 6 / 7 | 14 / 0 / 0 | 2.4 | 7 | 4 | verified, 15 | 87 | 170 | +1.4 |
+| 362 | 361 | yes | used | 2 / 252 / 5 / 9 | 227 / 114 / 0 | 6.4 | 10 | 9 | verified, 24 | 330 | 465 | +2.3 |
+| 359 | 362 | yes | used | 4 / 577 / 23 / 3 | 409 / 389 / 0 | 11.9 | 16 | 13 | verified, 24 | 628 | 755, 583 | -0.8 |
+| 359 | 362 | yes | used | 4 / 577 / 23 / 3 | 409 / 389 / 0 | 11.9 | 16 | 12 | verified, 24 | 628 | 631, 583 | -0.8 |
+| 365 | 364 | yes | used | 5 / - / 37 / 6 | 16 / 0 / 0 | 2.7 | 7 | 4 | pending, 18 | 66 | 189 | +2.1 |
+| 363 | 359 | no | used | 3 / 483 / 8 / 14 | 412 / 310 / 0 | 10.5 | 14 | 9 | pending, 0 | 552 | - | -1.0 |
+| 363 | 365 | yes | used | 3 / 483 / 8 / 14 | 466 / 310 / 0 | 10.5 | 14 | 13 | pending, 0 | 552 | 723 | +2.3 |
+
+Early builds: 7 with a run to serve, 0 without one. Predicted exactly: 6 of 7. There when wanted: 6 of 6. Used: 6 of 6.
+Saved, signed, by estimate: +5.4 min in all, for 64 runner minutes of early builds, 0 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (6 pairs): from +7.0 to +10.7 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 6 so far, no red and no late and no unused one; replays aren't counted.
+
+- Every landing (12), from opening to landing: median 35.8 min, longest 90
+- Every landing (12), from the first readiness to landing: median 10.5 min, longest 55, within 45 minutes 11 of 12
+
+Reading it:
+
+- **The upgrade went in as three changes, each alone:** I16 at 03:14, the preparations at 04:55 and the port at 06:31. No code landed between the last two, so that the baseline and the port differ in the port only. `main`'s own runs on all three are green.
+- **Eleven of twelve landed within 45 minutes of being ready,** with a median of 10.5. The median flatters the round: the first six had nobody in front of them (at most 6 minutes). The other six, which queued, had 39 at the median, against 26 in the round before (3.12).
+- **I18 (363) took 55 minutes, ten over the limit.** Six changes became ready between 07:13 and 07:45, and it was the last of them. In front of it went, among others, A10 (16 minutes in CI), G15 (16) and I19's second part (7). The order was by age, as the rule says, and nothing overtook it. The threads all start when the port lands, so they are all ready together; three long rebuilds in a row are then enough to pass the limit.
+- **The port waited 5 minutes for nothing.** It was ready at 06:25; the queue wasn't running, and started when its thread said that it was ready, at 06:30. The queue is a process in the integrator's session and ends when the session rests.
+- **The queue stopped once by its own rule** (07:59): the list named I18 before G15, which would have put G15 over its 45 minutes. It was started again a minute later in the order of age.
+- **Five changes used an early build** (361, 362, 359, 365, 363), each of a tree predicted exactly. The table has seven rows: the queue was started again while A10 waited, and then built A10's tree a second time; and one build of I18's tree was made for a front that G15 then replaced. Counting each change once, the cautious estimate is +7.3 minutes; the 64 runner minutes include the two that weren't needed. The script counts a repeated early build as a second saving or loss. That is a fault of its sum, not of the queue, and small.
+- **A10's early build lost 0.8 minutes:** the change's own run waited 577 seconds for it. An early build of a change that rebuilds more than half of the tree ends little before the ordinary one.
+- **After the port CI's own checks are shorter.** The audit job took 430 seconds on 4.25.0 (354) and 120 to 175 in the runs looked at after the port. `doc/reports/REPORT-I17.md` section 6 has the comparison made for that purpose.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
