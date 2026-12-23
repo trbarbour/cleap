@@ -367,6 +367,62 @@ def auditImportsModule : Name := `Cleap.Bridge.AuditAllImports
 under `Cleap/Bridge/E5Fixtures/`). -/
 def e5FixturesAggregator : Name := `Cleap.Bridge.E5Fixtures
 
+/-- **The modules that stand above the audit's subjects and aren't audited** (step I19, K1), each with its
+reason. They import everything that the audit job imports, so the job can't import them. Any other module
+that gets there by an import line is a lost subject (`lostSubjects`). An entry here has no generated declaration or
+proof of its own; `lake exe coverage` checks that. -/
+def aboveAudit : List Entry := [
+    (`Cleap.Bridge.AuditEqual, "the audit's memos against the reference walks, over the job's roots"),
+    (`Cleap.Bridge.E4Boundary, "two structural walks over every generated name that the job visits"),
+    (`Cleap.Bridge.P15Inventory, "the programs without keys over everything that the job imports"),
+    (`Cleap.Bridge.V18Tests, "the validator on every supported lift that the job imports")
+  ]
+
+/-- A shortest path of imports from `m` to a module of `targets`, both ends included; empty if there is none. -/
+def importPath (tree : List (Name × List Name)) (targets : NameSet) (m : Name) : List Name := Id.run do
+  let imports : NameMap (List Name) := tree.foldl (fun r (m, is) => r.insert m is) {}
+  let mut seen : NameSet := NameSet.empty.insert m
+  let mut front : List (List Name) := [[m]]
+  -- Each round goes one import further, so there are at most as many as modules.
+  for _ in [:tree.length + 1] do
+    let mut next : List (List Name) := []
+    for p in front do
+      for i in (imports.find? (p.headD .anonymous)).getD [] do
+        if targets.contains i then return (i :: p).reverse
+        unless seen.contains i do
+          seen := seen.insert i
+          next := (i :: p) :: next
+    if next.isEmpty then return []
+    front := next.reverse
+  return []
+
+/-- **Lost subjects** (step I19, K1): `jobs` are the modules that audit and the one that holds their imports,
+`audited` is what that module imports, `subjects` is every module that must be audited, and `above` the modules that
+aren't, each with its reason. A violation for each subject that `audited` doesn't reach, with the path of imports that
+took it out; for each entry of `above` that has no reason, or that no longer stands above the audit. -/
+def lostSubjects (tree : List (Name × List Name)) (jobs : NameSet) (audited subjects : List Name)
+    (above : List Entry) : List String := Id.run do
+  let imports : NameMap (List Name) := tree.foldl (fun r (m, is) => r.insert m is) {}
+  let mut reached : NameSet := {}
+  let mut front := audited
+  for _ in [:tree.length + 1] do
+    let new := front.filter (!reached.contains ·)
+    if new.isEmpty then break
+    reached := new.foldl (·.insert ·) reached
+    front := new.flatMap fun m => (imports.find? m).getD []
+  let mut out : Array String := #[]
+  for m in subjects do
+    if jobs.contains m || reached.contains m || above.any (·.1 == m) then continue
+    let why := match importPath tree jobs m with
+      | [] => "no module that the audit imports reaches it"
+      | p => s!"it imports the audit: {" → ".intercalate (p.map toString)}"
+    out := out.push s!"I19: {m} is not audited: {why} (cut the import, or give a reason in `aboveAudit`)"
+  for (m, r) in above do
+    if r.isEmpty then out := out.push s!"I19: {m} is in `aboveAudit` without a reason"
+    if (importPath tree jobs m).isEmpty then
+      out := out.push s!"I19: {m} is in `aboveAudit` but doesn't import the audit; remove its entry"
+  return out.toList
+
 /-- **What the audit job imports** (replaces `AuditAll`'s hand list): every example module of the
 main environment that is in `tree`, except the audit jobs, the modules that import one or the
 generated imports module (they would form a cycle) and that module itself, sorted and without repeats. `examples` is the list read from the entry files, so this and the examples
@@ -382,6 +438,13 @@ def auditJobImports (examples : List Entry) (tree : List (Name × List Name)) : 
   let inTree : NameSet := tree.foldl (fun s (m, _) => s.insert m) {}
   (examples.map (·.1)).eraseDups.filter (fun m => inTree.contains m && !jobs.contains m &&
     !above.contains m && !skip.contains m) |>.mergeSort (fun a b => a.toString ≤ b.toString)
+
+/-- The lost subjects of a tree, with the project's lists: the subjects are the main environment, whose complement
+is `fixtureModules` and `separateModules`, each entry with its reason. -/
+def lostSubjectsOf (examples : List Entry) (tree : List (Name × List Name)) : List String :=
+  let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m) {}
+  lostSubjects tree (auditJobs.foldl (·.insert ·) (NameSet.empty.insert auditImportsModule))
+    (auditJobImports examples tree) (((inventoryOf examples).map (·.1)).filter (!skip.contains ·)) aboveAudit
 
 /-- What the aggregator imports: every module under `Cleap.Bridge.E5Fixtures`, sorted. -/
 def e5FixtureImports (tree : List (Name × List Name)) : List Name :=

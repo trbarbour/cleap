@@ -167,7 +167,7 @@ info: Cleap.Bridge.V24Supply.hidden.G: refused: #logic_pairing: where `Cleap.Bri
 -/
 #guard_msgs in
 #eval show MetaM _ from do
-  for G in accepted ++ refused do logInfo m!"{G}: {verdictText (← productionVerdict G)}"
+  for G in accepted ++ refused do logInfo m!"{G}: {verdictText (← productionVerdict .ordinary G)}"
 
 /-! ## T2: a wrong place
 
@@ -176,7 +176,7 @@ The check with the place read otherwise. Both mutants accept calls that must be 
 /-- The levels of T1 on which the check, with places read by `read`, doesn't answer as it must. -/
 def wrong (read : Name → MetaM SupplyPlace) : MetaM (List Name) := do
   let ok (G : Name) : MetaM Bool := do
-    try return (← sharedRecSupplyAt (← read G) G).isNone catch _ => return false
+    try return (← sharedRecSupplyAt (pure none) (← read G) G).isNone catch _ => return false
   return (← accepted.filterM fun G => return !(← ok G)) ++ (← refused.filterM ok)
 
 /-- A binder's type is reduced before it is compared with `Supply`. -/
