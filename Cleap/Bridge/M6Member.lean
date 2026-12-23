@@ -30,7 +30,7 @@ open Cleap.Bridge.NegTable (Reaches Member MemberSource Inp)
 open Cleap.Bridge.SumFibre
 open Cleap.Bridge.WitnessLaw (sumVal sumVal_derives isSum)
 open Cleap.Bridge.ValRule (pre? pre?_sound Pre fixedAt?)
-open Cleap.Bridge.LeastPoint (leastAt? leastOf)
+open Cleap.Bridge.LeastPoint (leastAt? leastOf valuePoint?)
 
 /-! ## The check (X2) -/
 
@@ -140,9 +140,16 @@ theorem propose_ok {Γ : Ctx} {ρ : Env Γ} {n : Nat} {F : Fibre} {gs : List (Op
         · obtain ⟨b, hb, hb'⟩ := best?_tight (ρ := ρ) (n := n) (s := -1) (i := 1) hg hU'
           have := hle _ (hU b hb) (fun l hl => hLU l b hl hb); omega
 
+/-- The least numbers for the guards, with the value's number in place where the result reads one private unknown
+(step M7.1); where those fail, the numbers that share out what a guard lacks (step M9.3). -/
+def leastOrShared? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (v : Val c) : Option (List Nat) :=
+  match (leastAt? ρ e v).or (leastOf ρ e) with
+  | some us => if reachOk us ρ e v then some us else some ((valuePoint? ρ e v).getD us)
+  | none => none
+
 /-- **The private unknowns proposed** for a value, outermost binder first. Two private numbers: the
 fibre's map at `propose`, or, where the result reads one of them, its number and the least other one
-(step M7.1). One: the one preimage; or, where the result doesn't read the unknown, the
+(step M7.1; `leastOrShared?`). One: the one preimage; or, where the result doesn't read the unknown, the
 lower endpoint of its guards. Elsewhere, the least numbers for the guards (step M7.3): right where the
 result is a constant, and refused by the check otherwise. None: no unknown. -/
 def candidate? {Γ : Ctx} {c : Ty} (ρ : Env Γ) : Tm Γ c → Val c → Option (List Nat)
@@ -151,7 +158,7 @@ def candidate? {Γ : Ctx} {c : Ty} (ρ : Env Γ) : Tm Γ c → Val c → Option 
     | .line F =>
       some ((F.unknowns ρ (numOf v) (propose F ρ (numOf v) (alongs F ρ body))).map Int.toNat)
     | .empty _ => none
-    | .unreadable => (leastAt? ρ (.let_ .free (.let_ .free body)) v).or (leastOf ρ (.let_ .free (.let_ .free body)))
+    | .unreadable => leastOrShared? ρ (.let_ .free (.let_ .free body)) v
   | .let_ (a := .nat) .free body, v =>
     match pre? ρ body v with
     | some (.point u) => u.num?.map fun n => [n]
@@ -207,8 +214,7 @@ theorem member?_complete {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (Two Γ) c
     show (match fibre? ρ body v with
       | .line F => some ((F.unknowns ρ (numOf v) (propose F ρ (numOf v) (alongs F ρ body))).map Int.toNat)
       | .empty _ => none
-      | .unreadable => (leastAt? ρ (.let_ .free (.let_ .free body)) v).or
-        (leastOf ρ (.let_ .free (.let_ .free body)))) = _
+      | .unreadable => leastOrShared? ρ (.let_ .free (.let_ .free body)) v) = _
     simp only [hF, hab, List.map_cons, List.map_nil, Int.toNat_natCast]
   have hok : reachOk [a, b] ρ (.let_ .free (.let_ .free body)) v = true := by
     show bodyOk (two ρ (.ofNat a) (.ofNat b)) body v = true

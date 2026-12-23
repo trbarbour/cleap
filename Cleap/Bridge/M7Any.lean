@@ -1,7 +1,7 @@
 import Cleap.Bridge.M6Member
 import Cleap.Bridge.M7Fixed
 import Cleap.Bridge.M8Diff
-import Cleap.Bridge.M8Split
+import Cleap.Bridge.M9Cases
 
 /-!
 # Cleap.Bridge.M7Any: any witness, where a guard relates the private numbers (step M7.2)
@@ -18,6 +18,7 @@ each. Where a guard relates them, the least numbers that satisfy the guards are 
 * `source`: the laws of steps R4 and M5 where they apply, else the least numbers; where those fail, the least
   numbers of the guards that are differences (step M8.2), then the shares of a guard that pushes up two (M8.3).
 * `why?` (X5): why a request for any result has no answer.
+* `leftOut?` (step M9.4): a rule that the table leaves out and that would answer, named only after it was run.
 -/
 
 namespace Cleap.Bridge.AnyWitness
@@ -342,26 +343,37 @@ theorem source_complete {Γ : Ctx} {a : Ty} {body : Tm Γ a} (ha : WitnessLaw.ap
 
 /-! ## Why there is no answer (X5) -/
 
-/-- What became of the ways to share out what a guard lacks: the bound on points was reached; each fails a guard;
-or some were left unsettled. -/
-inductive Ways where
-  | spent
-  | allFail
-  | unsettled
-  deriving DecidableEq, Repr
-
-/-- **Why a request for any result has no answer**: the result is not a sum of numbers; the search was
-still climbing; the guards clash or contradict one another round a cycle (step M8.2), and the table lacks the
-rule; or a guard that pushes up two or more private numbers fails at the least numbers for the others, and the
-ways to share out what it lacks (step M8.3) are too many or gave nothing. Guards are numbered from 1. -/
+/-- **Why a request for any result has no answer**: the result is not a sum of numbers; the search was still
+climbing; the guards clash, contradict one another round a cycle (step M8.2), or are refuted by cases (step M9.2),
+and the table lacks the rule; a case was left open where a guard that pushes up two was shared out, with the first
+reason and how many were left (steps M8.3, M9.1); or the numbers found fail at a guard that has an operand which is
+no number at this input. Guards are numbered from 1. -/
 inductive Why where
   | cycle (edges : List Cleap.Bridge.Diff.Edge)
-  | tooWide (guard lacks : Nat) (reached : List Nat)
+  | tree (steps : List Step)
   | result
   | climbing
   | clash (guard : Nat) (reached : List Nat)
-  | pushesUp (guard : Nat) (reached : List Nat) (ways : Ways)
+  | shared (first : Open) (left : Nat)
+  | operand (guard : Nat)
   deriving DecidableEq, Repr
+
+/-- Whether the reason is a refutation, which the table has no rule for. -/
+def Why.refuted : Why → Bool
+  | .cycle _ | .tree _ | .clash _ _ => true
+  | _ => false
+
+/-- The numbers of a case left open. -/
+def openReached : Open → List Nat
+  | .tooWide _ _ _ _ us | .pushesMore _ us | .climbing us => us
+  | .spent => []
+
+/-- A case left open, with its numbers from the outermost binder on, as every message has them. -/
+def outward : Open → Open
+  | .tooWide g l m w us => .tooWide g l m w us.reverse
+  | .pushesMore g us => .pushesMore g us.reverse
+  | .climbing us => .climbing us.reverse
+  | .spent => .spent
 
 /-- The first leading guard that fails at the numbers. -/
 def firstFail? : List Nat → {Γ : Ctx} → {c : Ty} → Env Γ → Tm Γ c → Option Nat
@@ -376,12 +388,11 @@ def why? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Option Why :=
   | .climbing => match Cleap.Bridge.Diff.cycle? ρ e with
     | some p => some (.cycle (Cleap.Bridge.Diff.walkEdges (Cleap.Bridge.Diff.guardEdges ρ e) p.2))
     | none => some .climbing
-  | .least x =>
-    if sumBody e then (firstFail? x.reverse ρ e).map fun g => match shareOf ρ e with
-      | .tooWide g' d y => .tooWide g' d y.reverse
-      | .spent => .pushesUp g x.reverse .spent
-      | .tried false => .pushesUp g x.reverse .allFail
-      | _ => .pushesUp g x.reverse .unsettled
+  | .least _ =>
+    if sumBody e then match shareOf ρ e with
+      | .found y => (firstFail? y.reverse ρ e).map .operand
+      | .refuted ss => some (.tree ss)
+      | .undecided w k => some (.shared (outward w) k)
     else some .result
 
 open Cleap.Bridge.NegTable (OutcomeG AnyExplained AnyRequest NegQuery Table RuleLib TableChecker) in
@@ -392,18 +403,83 @@ def outcomeWhy {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQ
     (_ : OutcomeG q req.input (AnyExplained ck q tbl req)) : Option Why :=
   why? (Inp.env req.input) q.body
 
+/-! ## A rule that is left out (step M9.4) -/
+
+open Cleap.Bridge.AbsCases (RootX pairProposer findAtXS findAtX findAtXS_eq findAtX_sound) in
+open Cleap.Bridge.ValRule (libXV) in
+/-- **A rule outside the table that answers** (D9): it was run on this body at this input, and it gave a certificate.
+Its own budget: at most eight constraints on at most four private numbers. -/
+def leftOut? {Γ : Ctx} {c : Ty} (names : List libXV.Root) (ρ : Env Γ) (e : Tm Γ c) : Option RootX :=
+  let s := system (numIx ρ) 0 e
+  if s.1 ≤ 4 ∧ s.2.length ≤ 8 then
+    [RootX.parity, .freeN].find? fun r => !names.contains (.inl r) && (findAtXS true pairProposer [] r ρ e).isSome
+  else none
+
+open Cleap.Bridge.AbsCases (RootX pairProposer findAtXS findAtXS_eq findAtX_sound checkX) in
+open Cleap.Bridge.ValRule (libXV) in
+/-- **What is named is not in the table, and has a certificate that no value is a result.** -/
+theorem leftOut?_spec {Γ : Ctx} {c : Ty} {names : List libXV.Root} {ρ : Env Γ} {e : Tm Γ c} {r : RootX}
+    (h : leftOut? names ρ e = some r) :
+    names.contains (Sum.inl r : libXV.Root) = false ∧ ∃ k, k.root = r ∧ checkX k ρ e = true := by
+  unfold leftOut? at h
+  dsimp only at h
+  split at h
+  · have h := List.find?_some h
+    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp h
+    obtain ⟨k, hk⟩ := Option.isSome_iff_exists.mp h2
+    rw [findAtXS_eq] at hk
+    exact ⟨by simpa only [Bool.not_eq_true'] using h1, k, findAtX_sound hk⟩
+  · cases h
+
+section LeftOut
+open Cleap.Bridge.NegTable (OutcomeG Explained AnyExplained Request AnyRequest NegQuery Table TableChecker)
+open Cleap.Bridge.ValRule (libXV)
+variable {Γ : Ctx} {a : Ty} {ck : TableChecker libXV} {q : NegQuery Γ a} {tbl : Table libXV.Root}
+
+/-- The rule left out that answers, for a request for any result to the command's library (what `#logic_neg_show`
+reads beside an unanswered reply). -/
+def outcomeAnyLeftOut {req : AnyRequest q.body} (_ : OutcomeG q req.input (AnyExplained ck q tbl req)) :
+    Option Cleap.Bridge.AbsCases.RootX :=
+  leftOut? tbl.names (Inp.env req.input) q.body
+
+/-- The same for a requested value: no result at all, so not this one. -/
+def outcomeLeftOut {req : Request q.body} (_ : OutcomeG q req.input (Explained ck q tbl req)) :
+    Option Cleap.Bridge.AbsCases.RootX :=
+  leftOut? tbl.names (Inp.env req.input) q.body
+
+end LeftOut
+
+/-- The text for a rule left out. -/
+def leftOutText (label : String) : String :=
+  s!"the rule {label}, which is not in the table, finds no result at this input"
+
+/-- The text of a case left open. -/
+def openText (names : List String) : Open → String
+  | .tooWide g d m w us =>
+    s!"guard {g} lacks {d} at {NegTable.numbersText names us}; to share that between two private unknowns, the one tried first is raised by 0 to {m}, which is {w} ways, and at most {wide} are tried"
+  | .pushesMore g us => s!"guard {g} pushes up three or more private unknowns, and fails at {NegTable.numbersText names us}"
+  | .climbing us => s!"still climbing after {fuel} steps, from {NegTable.numbersText names us}"
+  | .spent => s!"the first {points} ways to raise the private unknowns gave no answer"
+
 /-- The text of a missing answer, with the private unknowns' names, outermost first. -/
 def Why.render (names : List String) : Why → String
   | .result => "undecided: no witness is looked for, since the result is not read as a sum of numbers"
   | .climbing => s!"undecided: still climbing after {fuel} steps towards numbers that satisfy the guards"
+  | .operand g => s!"undecided: guard {g} has an operand that is not a number at this input"
   | .clash g us => s!"no result: guard {g} fails at {NegTable.numbersText names us} and above, and the other guards allow nothing smaller; the rule guardsClash, which certifies this, is not in the table"
   | .cycle es => s!"no result: the guards contradict one another: {Cleap.Bridge.Diff.cycleText names.reverse es}; the rule guardsClash, which certifies this, is not in the table"
-  | .tooWide g d us => s!"undecided: guard {g} lacks {d} at {NegTable.numbersText names us}, and the ways to share that between two private unknowns are tried only up to {wide}"
-  | .pushesUp g us w =>
-    let at_ := s!"{NegTable.numbersText names us}, the least numbers for the guards that push up one"
-    match w with
-    | .spent => s!"undecided: guard {g} pushes up two private unknowns and fails at {at_}; the first {points} ways to raise them gave no answer"
-    | .allFail => s!"undecided: guard {g} pushes up two private unknowns and fails at {at_}; each way to raise them fails a guard, which no rule certifies"
-    | .unsettled => s!"undecided: guard {g} pushes up two or more private unknowns and fails at {at_}; the ways to raise them were not all settled (a guard that pushes up three or more is not shared out)"
+  | .tree ss => s!"no result: each way to share out what a guard lacks is refuted ({Cleap.Bridge.ValRule.treeText ss}); the rule guardsClash, which certifies this, is not in the table"
+  | .shared w k => s!"undecided: {openText names w} ({k} {if k = 1 then "case" else "cases"} left open)"
+
+/-- One node of a tree in words, indented by its depth; `names` are those of the private unknowns, outermost first. -/
+def rowText (names : List String) : Row → String
+  | .clash d g us => s!"{pad d}{who g} fails at {NegTable.numbersText names us} and above"
+  | .cycle d es => s!"{pad d}the guards contradict one another: {Cleap.Bridge.Diff.cycleText names.reverse es}"
+  | .split d g l w us => s!"{pad d}{who g} lacks {l} at {NegTable.numbersText names us}, shared between two private unknowns in {w} ways, each refuted:"
+where
+  pad (d : Nat) : String := "".pushn ' ' (2 * d + 2)
+  who : Nat → String
+    | 0 => "the value"
+    | g => s!"guard {g}"
 
 end Cleap.Bridge.AnyWitness

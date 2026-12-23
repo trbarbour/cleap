@@ -261,6 +261,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 /--
 info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
 reason: undecided: still climbing after 200 steps towards numbers that satisfy the guards
+beside the table: the rule parity, which is not in the table, finds no result at this input
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in

@@ -114,26 +114,26 @@ def found (g : List Edge) (n : Nat) : Option (List Edge) := (cycleOf? g n).map f
 /-- **T4, the finder by itself**: a broken upper bound is a cycle through zero, all along the chain; the cycle
 with a tail is found without the tail; a cycle of weight zero is none. -/
 theorem t4_find :
-    (found (guardEdges (Inp.env (chain.input 5 3)) chain.negQuery.body) 4).map (fun es => es.map (·.guard)) =
-      some [5, 1, 2, 3, 4] ∧
-    (found (guardEdges (Inp.env tail.input) tail.negQuery.body) 4).map (fun es => es.map (·.guard)) = some [3, 4] ∧
+    (found (guardEdges (Inp.env (chain.input 5 3)) chain.negQuery.body) 4).map (fun es => es.map (·.origin)) =
+      some ([5, 1, 2, 3, 4].map .guard) ∧
+    (found (guardEdges (Inp.env tail.input) tail.negQuery.body) 4).map (fun es => es.map (·.origin)) = some [.guard 3, .guard 4] ∧
     found (guardEdges (Inp.env (level.input 2)) level.negQuery.body) 2 = none := by
   decide +kernel
 
 /-- A chain of zero weights in the wrong order needs a round for each vertex, and no more: where the brief's
 example is still after four rounds, so is this. -/
 theorem t4_rounds :
-    let g : List Edge := [⟨1, 4, 3, 0⟩, ⟨2, 3, 2, 0⟩, ⟨3, 2, 1, 0⟩, ⟨4, 1, 0, 7⟩]
+    let g : List Edge := [⟨.guard 1, 4, 3, 0⟩, ⟨.guard 2, 3, 2, 0⟩, ⟨.guard 3, 2, 1, 0⟩, ⟨.guard 4, 1, 0, 7⟩]
     (List.range 6).map (fun k => (broken? g (state g 4 k)).isSome) = [true, true, true, true, false, false] := by
   decide +kernel
 
 /-! ## T5: the check of a cycle, and its mutants -/
 
 /-- `a ≥ b`, `b ≥ a + 1`, `b ≥ 3`: the walk 0, 1 closes at `a` with weight one. -/
-def sys : List Edge := [⟨1, 1, 2, 0⟩, ⟨2, 2, 1, 1⟩, ⟨3, 2, 0, 3⟩]
+def sys : List Edge := [⟨.guard 1, 1, 2, 0⟩, ⟨.guard 2, 2, 1, 1⟩, ⟨.guard 3, 2, 0, 3⟩]
 
 /-- `a ≥ b`, `b ≥ a`, `b ≥ 3`: solved by three and three. -/
-def solved : List Edge := [⟨1, 1, 2, 0⟩, ⟨2, 2, 1, 0⟩, ⟨3, 2, 0, 3⟩]
+def solved : List Edge := [⟨.guard 1, 1, 2, 0⟩, ⟨.guard 2, 2, 1, 0⟩, ⟨.guard 3, 2, 0, 3⟩]
 
 theorem solved_has : ∀ e ∈ solved, e.holds fun x => if x = 0 then 0 else 3 := by
   intro e he
@@ -176,25 +176,27 @@ theorem t5_other :
 /-! ## T6: a guard that pushes up two unknowns -/
 
 /-- **T6**: `2 ≤ a + b` with both at most 1 has (1, 1), which raising one unknown by all that is lacking misses;
-`5 ≤ a + b` alone has (5, 0); two such guards need a share each. Where every share fails, where too much is
-lacking, and where three are pushed up, the reply is open: none of these is a refutation. -/
+`5 ≤ a + b` alone has (5, 0); two such guards need a share each. Where every share fails there is no
+result (since step M9, by a tree of cases). Where there are too many ways, and where three are pushed up, the reply is
+open: neither is a refutation. -/
 theorem t6 :
     saidAny (shared.replyAny (Request.any (shared.input 2 1)) runS).outcome.status = .has (some 2) [1, 1] ∧
     saidAny (M7Client.together.replyAny (Request.any (M7Client.together.input 5)) M7Client.runG).outcome.status = .has (some 5) [5, 0] ∧
     saidAny (sharedTwice.replyAny (Request.any (sharedTwice.input 3 2)) runS2).outcome.status =
       .has (some 3) [2, 2, 1] ∧
-    saidAny (shared.replyAny (Request.any (shared.input 5 1)) runS).outcome.status = .open_ ∧
-    outcomeWhy (shared.replyAny (Request.any (shared.input 5 1)) runS).outcome = some (.pushesUp 1 [0, 0] .allFail) ∧
-    outcomeWhy (shared.replyAny (Request.any (shared.input 100 90)) runS).outcome = some (.tooWide 1 100 [0, 0]) ∧
+    saidAny (shared.replyAny (Request.any (shared.input 5 1)) runS).outcome.status = .none ∧
+    outcomeWhy (shared.replyAny (Request.any (shared.input 100 90)) runS).outcome = 
+      some (.shared (.tooWide 1 100 100 101 [0, 0]) 1) ∧
     outcomeWhy (threeUp.replyAny (Request.any (threeUp.input 1)) run3).outcome =
-      some (.pushesUp 1 [0, 0, 0] .unsettled) := by
+      some (.shared (.pushesMore 1 [0, 0, 0]) 1) := by
   decide +kernel
 
-/-- **Every small input of `shared` is right**: a result exactly where `k ≤ 2h`, and it satisfies the guards. -/
+/-- **Every small input of `shared` is right**: a result exactly where `k ≤ 2h`, and it satisfies the guards; else
+"no result" (since step M9). -/
 theorem t6_all : ∀ k < 6, ∀ h < 4,
     (match saidAny (shared.replyAny (Request.any (shared.input k h)) runS).outcome.status with
       | .has (some v) [a, b] => decide (v = a + b ∧ k ≤ a + b ∧ a ≤ h ∧ b ≤ h)
-      | .open_ => decide (2 * h < k)
+      | .none => decide (2 * h < k)
       | _ => false) = true := by
   decide +kernel
 
@@ -274,6 +276,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 /--
 info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
 reason: undecided: still climbing after 200 steps towards numbers that satisfy the guards
+beside the table: the rule parity, which is not in the table, finds no result at this input
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
@@ -310,15 +313,23 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs in
 #logic_neg_show shared.replyAny (Request.any (shared.input 2 1)) runS
 /--
-info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: guard 1 pushes up two private unknowns and fails at a = 0 and b = 0, the least numbers for the guards that push up one; each way to raise them fails a guard, which no rule certifies
+info: certified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 7 nodes, 6 cases refuted); every total output excluded)
+reason: every case is refuted:
+  guard 1 lacks 5 at a = 0 and b = 0, shared between two private unknowns in 6 ways, each refuted:
+    guard 2 fails at a = 5 and b = 0 and above
+    guard 2 fails at a = 4 and b = 1 and above
+    guard 2 fails at a = 3 and b = 2 and above
+    guard 2 fails at a = 2 and b = 3 and above
+    guard 3 fails at a = 1 and b = 4 and above
+    guard 3 fails at a = 0 and b = 5 and above
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
 #logic_neg_show shared.replyAny (Request.any (shared.input 5 1)) runS
 /--
-info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: guard 1 lacks 100 at a = 0 and b = 0, and the ways to share that between two private unknowns are tried only up to 64
+info: unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
+searches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result
+reason: undecided: guard 1 lacks 100 at a = 0 and b = 0; to share that between two private unknowns, the one tried first is raised by 0 to 100, which is 101 ways, and at most 64 are tried (1 case left open)
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
@@ -337,7 +348,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #logic_neg_show M7Client.together.replyAny (Request.any (M7Client.together.input 5)) M7Client.runG
 /--
 info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: guard 1 pushes up two or more private unknowns and fails at a = 0, b = 0 and c = 0, the least numbers for the guards that push up one; the ways to raise them were not all settled (a guard that pushes up three or more is not shared out)
+reason: undecided: guard 1 pushes up three or more private unknowns, and fails at a = 0, b = 0 and c = 0 (1 case left open)
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
@@ -396,7 +407,7 @@ info: 'Cleap.Bridge.LeastPoint.share_cover' depends on axioms: [propext, Quot.so
 #guard_msgs in
 #print axioms LeastPoint.share_cover
 /--
-info: 'Cleap.Bridge.LeastPoint.search_found' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.LeastPoint.search_found' does not depend on any axioms
 -/
 #guard_msgs in
 #print axioms LeastPoint.search_found
@@ -411,10 +422,10 @@ info: 'Cleap.Bridge.ValRule.ValRoot.abs_sound' depends on axioms: [propext, Quot
 #guard_msgs in
 #print axioms ValRule.ValRoot.abs_sound
 /--
-info: 'Cleap.Bridge.ValRule.ValRoot.abs_complete' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.ValRule.ValRoot.abs_exact' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms ValRule.ValRoot.abs_complete
+#print axioms ValRule.ValRoot.abs_exact
 /--
 info: 'Cleap.Bridge.ValRule.libXVChecker_absent_inl' depends on axioms: [propext, Quot.sound]
 -/

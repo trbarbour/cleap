@@ -14,8 +14,8 @@ closed walk of positive weight. Either is small, and checked without repeating t
 * `edges`, `edges_hold`: the graph of a system, with an edge of weight zero from zero to each private number.
 * `walk?`, `cycleOk`, `cycle_refutes`: the certificate, a vertex and the numbers of the edges, each going back
   from where the last one ended. The edges are built from the guards by the check, not by the certificate.
-* `raise`, `states`: synchronous rounds from zero. `point_least`: a state that no edge raises is the least
-  solution.
+* `raise`, `states`: synchronous rounds from zero. `state_le`: every state is below every solution;
+  `point_least`: the point returned is the least solution.
 * `cycleOf?`, `cycleOf?_isSome` (H4): where the state after as many rounds as vertices still breaks an edge,
   the edges that last raised each vertex contain a closed walk of positive weight, and it is found. So the
   number of rounds is no budget: the search ends with a solution or a cycle (`diff_decides`).
@@ -27,10 +27,25 @@ open Cleap.Bridge.LeastPoint (Con Sol dot at0)
 
 /-! ## Edges -/
 
-/-- **An edge** `dst ≥ src + w`, with the number of the guard it comes from (0 for "at least zero"). Vertex 0
-is the number zero, vertex `i + 1` the private number at position `i`, from the innermost binder. -/
+/-- **Where an edge comes from** (step M9, D7, D8), so that a message can tell: a guard, by its number from 1;
+the equation of a requested value; a private number being at least zero; or a lower bound reached before, in one
+case of a refutation by cases. -/
+inductive Origin where
+  | guard (number : Nat)
+  | value
+  | natural
+  | bound
+  deriving DecidableEq, Repr
+
+/-- The origin of a constraint: guards are numbered from 1, and 0 stands for the value's equation. -/
+def Origin.ofCon : Nat → Origin
+  | 0 => .value
+  | g + 1 => .guard (g + 1)
+
+/-- **An edge** `dst ≥ src + w`, with its origin. Vertex 0 is the number zero, vertex `i + 1` the private number
+at position `i`, from the innermost binder. -/
 structure Edge where
-  guard : Nat
+  origin : Origin
   dst : Nat
   src : Nat
   w : Int
@@ -52,7 +67,7 @@ def ends : Nat → List Int → Option (Nat × Nat)
       else none
 
 /-- **The edge of a constraint** `Σ c · x + k ≤ 0`, where it is a difference (D3). -/
-def edge? (c : Con) : Option Edge := (ends 1 c.cs).map fun p => ⟨c.guard, p.2, p.1, c.k⟩
+def edge? (c : Con) : Option Edge := (ends 1 c.cs).map fun p => ⟨.ofCon c.guard, p.2, p.1, c.k⟩
 
 /-- The number at a vertex: zero, or a private number. -/
 def num (x : List Nat) : Nat → Int
@@ -127,7 +142,7 @@ theorem edge?_iff {c : Con} {e : Edge} {x : List Nat} (h : edge? c = some e) (hl
 /-- **The edges of a system** over `n` private numbers: those of the constraints that are differences, then
 "at least zero" for each number. -/
 def edges (n : Nat) (gs : List Con) : List Edge :=
-  gs.filterMap edge? ++ (List.range n).map fun i => ⟨0, i + 1, 0, 0⟩
+  gs.filterMap edge? ++ (List.range n).map fun i => ⟨.natural, i + 1, 0, 0⟩
 
 /-- Every end of an edge is a vertex. -/
 def WF (n : Nat) (g : List Edge) : Prop := ∀ e ∈ g, e.dst < n + 1 ∧ e.src < n + 1
@@ -603,7 +618,7 @@ theorem state_zero {n : Nat} {gs : List Con} {k : Nat} (hl : ∀ c ∈ gs, c.cs.
       cases x with
       | zero => omega
       | succ i =>
-        have h1 : d 0 + 0 ≤ d (i + 1) := h ⟨0, i + 1, 0, 0⟩
+        have h1 : d 0 + 0 ≤ d (i + 1) := h ⟨.natural, i + 1, 0, 0⟩
           (List.mem_append_right _ (List.mem_map.mpr ⟨i, List.mem_range.mpr (by omega), rfl⟩))
         omega
     · exact Int.le_refl _
@@ -655,6 +670,27 @@ theorem system_decides {n : Nat} {gs : List Con} (hl : ∀ c ∈ gs, c.cs.length
     have := hh e he
     unfold Edge.holds at this ⊢
     rw [num_point h0 h1, num_point h0 h2]; exact this
+
+/-- The numbers at the vertices are at least a list below them, position by position. -/
+theorem le_of_num : ∀ {xs ys : List Nat}, xs.length = ys.length → (∀ i, i < xs.length → at0 xs i ≤ at0 ys i) →
+    LeastPoint.LE xs ys
+  | [], [], _, _ => .nil
+  | _ :: _, _ :: _, hl, h =>
+    .cons (h 0 (Nat.zero_lt_succ _)) (le_of_num (Nat.succ.inj hl) fun i hi => h (i + 1) (Nat.succ_lt_succ hi))
+
+/-- **The point returned is the least solution's** (step M9, D10): where no edge is broken, it is below every
+solution of the system, position by position. With `system_decides`, for a system of differences: a cycle, or the
+least solution. -/
+theorem point_least {n : Nat} {gs : List Con} (hl : ∀ c ∈ gs, c.cs.length = n)
+    (hb : broken? (edges n gs) (state (edges n gs) n (n + 1)) = none) {y : List Nat} (hn : y.length = n)
+    (hy : Sol gs y) : LeastPoint.LE (point (edges n gs) n) y := by
+  refine le_of_num ((point_length _ n).trans hn.symm) fun i hi => ?_
+  have hi : i < n := by rwa [point_length] at hi
+  have h1 := num_point (state_zero hl (broken?_none hb)) (Nat.succ_lt_succ hi)
+  have h2 := state_le (edges_wf hl) (edges_hold (n := n) (fun c hc => (hl c hc).trans hn.symm) hy)
+    (fun x => by cases x <;> simp only [num] <;> omega) (n + 1) (Nat.succ_lt_succ hi)
+  rw [← h1] at h2
+  exact Int.ofNat_le.mp h2
 
 /-! ## The guards of a term -/
 
@@ -713,12 +749,19 @@ def Edge.text (names : List String) (e : Edge) : String :=
   | y, x => if e.w = 0 then s!"{n y} ≥ {n x}" else if 0 < e.w then s!"{n y} ≥ {n x} + {e.w}"
       else s!"{n y} + {-e.w} ≥ {n x}"
 
+/-- An edge's origin, for a message. -/
+def Origin.text : Origin → String
+  | .guard g => s!"guard {g}"
+  | .value => "the value"
+  | .natural => "a natural number"
+  | .bound => "reached before"
+
 /-- **A cycle in the words of the guards**: each edge with its guard, and what follows. -/
 def cycleText (names : List String) (es : List Edge) : String :=
-  let one (e : Edge) := s!"{e.text names} ({if e.guard = 0 then "a natural number" else s!"guard {e.guard}"})"
+  let one (e : Edge) := s!"{e.text names} ({e.origin.text})"
   let w := es.foldl (fun s e => s + e.w) 0
   let a := (es.head?.map Edge.dst).getD 0
-  let sum : Edge := ⟨0, a, a, w⟩
+  let sum : Edge := ⟨.natural, a, a, w⟩
   s!"{", ".intercalate (es.map one)}{if es.length < 2 then "" else s!"; together {sum.text names}"}"
 
 end Cleap.Bridge.Diff

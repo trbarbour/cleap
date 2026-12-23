@@ -263,6 +263,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.M7One, "a sum that reads one private number, any number of times: the value fixes it, or has no preimage (step M7.1)"),
     (`Cleap.Bridge.M8Diff, "guards that are differences as a graph: their least solution, or a cycle that refutes them (step M8.2)"),
     (`Cleap.Bridge.M8Split, "a guard that pushes up two private numbers, shared out in every way in turn (step M8.3)"),
+    (`Cleap.Bridge.M9Cases, "a system refuted by a checked tree of cases, or numbers that solve it (step M9)"),
     (`Cleap.Bridge.NEG4Absence, ""),
     (`Cleap.Bridge.NoAtomRules, ""),
     (`Cleap.Bridge.PVal, ""),

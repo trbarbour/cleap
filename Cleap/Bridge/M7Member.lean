@@ -231,7 +231,7 @@ clash, numbered from 1, and why; or the first, where they all do. -/
 def anyWhy? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option (Nat × Cleap.Bridge.AnyWitness.Why) :=
   if 1 < (alts e).length then
     let ws := (lines e).zipIdx.filterMap fun (p, i) => (Cleap.Bridge.AnyWitness.why? ρ p.2).map (i + 1, ·)
-    (ws.find? fun w => match w.2 with | .clash .. | .cycle .. => false | _ => true).or ws.head?
+    (ws.find? fun w => !w.2.refuted).or ws.head?
   else none
 
 /-- The edges of the cycle that certifies "no result" for a term without choices; none where the certificate is
@@ -273,6 +273,22 @@ def outcomeCycles {input : Inp Γ} {E : KicsLean.Valuation → Type} (_ : Outcom
 /-- The cycle among the guards of a term without choices. -/
 def outcomeCycle {input : Inp Γ} {E : KicsLean.Valuation → Type} (_ : OutcomeG q input E) : List Cleap.Bridge.Diff.Edge :=
   cycleOn (Inp.env input) q.body
+
+/-- How many nodes of a tree a message shows. -/
+def shownRows : Nat := 12
+
+open Cleap.Bridge.LeastPoint in
+/-- The first nodes of the tree that refutes the guards of a term without choices (step M9.2). -/
+def outcomeTree {input : Inp Γ} {E : KicsLean.Valuation → Type} (_ : OutcomeG q input E) : List Row :=
+  let s := system (Cleap.Bridge.SumFibre.numIx (Inp.env input)) 0 q.body
+  ((tree? (Inp.env input) q.body).map fun ss => (rows s.2 ss [(0, List.replicate s.1 0)]).take shownRows).getD []
+
+open Cleap.Bridge.LeastPoint in
+/-- The first nodes of the tree that refutes the guards with the requested value's equation (step M9.3). -/
+def outcomeValueTree {req : Request q.body} (_ : OutcomeG q req.input (Explained ck q tbl req)) : List Row :=
+  let s := valueSystem (Inp.env req.input) q.body req.v
+  ((valueTree? (Inp.env req.input) q.body req.v).map fun ss =>
+    (rows s.2 ss [(0, List.replicate s.1 0)]).take shownRows).getD []
 
 /-- The alternative left open, and why (`undecided?`). -/
 def outcomeUndecided {req : Request q.body} (_ : OutcomeG q req.input (Explained ck q tbl req)) :
