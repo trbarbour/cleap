@@ -215,6 +215,7 @@ import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P21Tests
 import Cleap.Bridge.P22Tests
 import Cleap.Bridge.P23Tests
+import Cleap.Bridge.P24Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests

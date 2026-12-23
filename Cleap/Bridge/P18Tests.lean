@@ -199,11 +199,11 @@ run_cmd do
   -- This test's own policy: the project's list is checked in `Audit/InventoryTests.lean` (step I14.4).
   let fixture (m : Name) := m == `Cleap.Bridge.P17Tests
   let modOf (n : Name) := (es.find? (·.name == n)).map (·.module)
-  -- P17's three gaps are in a step-test module; the older corpus's walk failures are not.
+  -- P17's three gaps are in a step-test module; those of the older corpus are not (`freeNP`: a pair with a pair field).
   for n in [``Cleap.Bridge.P17Tests.lim.L, ``Cleap.Bridge.P17Tests.wrap.L,
       ``Cleap.Bridge.P17Tests.useBoth.L] do
     unless (modOf n).any fixture do throwError "G5: {n} is not marked a fixture"
-  for n in [``Cleap.Tests.AtomSurface.twice.L, ``Cleap.Tests.AtomSurface.sharedAtom.L,
+  for n in [``Cleap.Tests.AtomSurface.twice.L, ``Cleap.Tests.AtomSurface.freeNP.L,
       ``Cleap.Tests.Sharing.y9.L] do
     unless (modOf n).any (!fixture ·) do throwError "G5: {n} is marked a fixture"
   let t := keysInventoryTable "P18" es (fixture := fixture)
