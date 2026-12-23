@@ -31,6 +31,10 @@ meaning of the statements: `dot`, `Lin.eval`, `Atom.lin`, `Atom.holds`, `Models`
 `coeffAt`. The rest is implementation, and its laws are the promise: the arithmetic of `Lin`
 (`eval_*`, `coeffAt_*`), certificates and checkers (`*_sound`). They still run. A legacy client
 sees every body, as before.
+
+Step I18 added what the interval closer asks, as laws and not as bodies: `checkClose_iff` with `CombVal` (which
+closures are accepted), `split₁_eq` and `split₂_eq` (the two alternatives as coefficients), `checkModel_iff`, and
+`atomsWithin_iff`; and moved `atomsWithin` and `models_congr` here.
 -/
 
 public section
@@ -55,6 +59,9 @@ def addC : List Int → List Int → List Int
 -- body, to this module's public file, and an edit of the body would rebuild every client (`doc/reports/REPORT-I15.md`
 -- section 2; `scripts/checks.d/151-I15-hidden-bodies.sh`).
 private theorem addC_nil (ds : List Int) : addC [] ds = ds := rfl
+private theorem addC_nil_right : ∀ cs : List Int, addC cs [] = cs
+  | [] => rfl
+  | _ :: _ => rfl
 private theorem addC_cons_nil (c : Int) (cs : List Int) : addC (c :: cs) [] = c :: cs := rfl
 private theorem addC_cons_cons (c d : Int) (cs ds : List Int) :
     addC (c :: cs) (d :: ds) = (c + d) :: addC cs ds := rfl
@@ -327,6 +334,91 @@ theorem checkClose_sound {Γ : List Atom} {c : Comb} (h : checkClose Γ c = true
     rw [Lin.eval_of_isConst h.1] at this
     omega
 
+private theorem dot_zero_env : ∀ cs : List Int, dot cs (fun _ => 0) = 0
+  | [] => rfl
+  | c :: cs => by simp only [dot, Int.mul_zero, Int.zero_add, dot_zero_env cs]
+
+/-- A coefficient list that is zero in every environment is all zeros. -/
+private theorem all_zero_of_dot : ∀ cs : List Int, (∀ ρ, dot cs ρ = 0) → cs.all (· == 0) = true
+  | [], _ => rfl
+  | c :: cs, h => by
+    have h0 : c * 1 + dot cs (fun _ => 0) = 0 := h (fun i => match i with | 0 => 1 | _ + 1 => 0)
+    rw [dot_zero_env, Int.add_zero, Int.mul_one] at h0
+    have hcs : ∀ ρ, dot cs ρ = 0 := fun ρ => by
+      have : c * 0 + dot cs ρ = 0 := h (fun i => match i with | 0 => 0 | i + 1 => ρ i)
+      rwa [Int.mul_zero, Int.zero_add] at this
+    subst h0
+    show ((0 : Int) == 0 && cs.all (· == 0)) = true
+    rw [all_zero_of_dot cs hcs]; rfl
+
+/-- **The value of a combination.** `CombVal Γ c v`: every index of `c` is in the store, every multiplier of an
+inequality is non-negative, and under each environment the combination is worth `v ρ = Σ m · pᵢ`. -/
+inductive CombVal (Γ : List Atom) : Comb → ((Nat → Int) → Int) → Prop
+  | nil : CombVal Γ [] (fun _ => 0)
+  | le {i : Nat} {p : Lin} {m : Int} {c : Comb} {v : (Nat → Int) → Int} : nth Γ i = some (.le p) → 0 ≤ m →
+      CombVal Γ c v → CombVal Γ ((i, m) :: c) (fun ρ => m * p.eval ρ + v ρ)
+  | eq {i : Nat} {p : Lin} {m : Int} {c : Comb} {v : (Nat → Int) → Int} : nth Γ i = some (.eq p) →
+      CombVal Γ c v → CombVal Γ ((i, m) :: c) (fun ρ => m * p.eval ρ + v ρ)
+
+private theorem CombVal.combine {Γ : List Atom} {c : Comb} {v : (Nat → Int) → Int} (h : CombVal Γ c v) :
+    ∃ q, Linear.combine Γ c = some q ∧ ∀ ρ, q.eval ρ = v ρ := by
+  induction h with
+  | nil => exact ⟨_, combine_nil Γ, fun ρ => by simp [Lin.eval, dot]⟩
+  | le hi hm _ ih =>
+    obtain ⟨q, hq, he⟩ := ih
+    refine ⟨_, by rw [combine_cons, hi, hq]; exact ite_eq_left hm, fun ρ => ?_⟩
+    rw [Lin.eval_add, Lin.eval_scale, he]
+  | eq hi _ ih =>
+    obtain ⟨q, hq, he⟩ := ih
+    refine ⟨_, by rw [combine_cons, hi, hq], fun ρ => ?_⟩
+    rw [Lin.eval_add, Lin.eval_scale, he]
+
+private theorem combVal_of_combine {Γ : List Atom} : ∀ (c : Comb) {q : Lin}, combine Γ c = some q →
+    CombVal Γ c (fun ρ => q.eval ρ)
+  | [], q, h => by
+    simp only [combine_nil, Option.some.injEq] at h; subst h
+    have : (fun ρ => Lin.eval ρ ⟨[], 0⟩) = fun _ => 0 := funext fun ρ => by simp [Lin.eval, dot]
+    rw [this]; exact .nil
+  | (i, m) :: c, q, h => by
+    simp only [combine_cons] at h
+    split at h
+    · rename_i p q' hi hc
+      split at h
+      · rename_i hm
+        simp only [Option.some.injEq] at h; subst h
+        simp only [Lin.eval_add, Lin.eval_scale]
+        exact .le hi hm (combVal_of_combine c hc)
+      · cases h
+    · rename_i p q' hi hc
+      simp only [Option.some.injEq] at h; subst h
+      simp only [Lin.eval_add, Lin.eval_scale]
+      exact .eq hi (combVal_of_combine c hc)
+    · cases h
+
+/-- **What the closure checker accepts** (step I18, N3): exactly the combinations that are worth one positive
+number under every environment. `checkClose_sound` says what an accepted one means for the store; this says how to
+make one. -/
+theorem checkClose_iff {Γ : List Atom} {c : Comb} :
+    checkClose Γ c = true ↔ ∃ v k, CombVal Γ c v ∧ 0 < k ∧ ∀ ρ, v ρ = k := by
+  constructor
+  · intro h
+    unfold checkClose at h
+    split at h
+    · cases h
+    · rename_i q hc
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+      exact ⟨_, q.const, combVal_of_combine c hc, h.2, fun ρ => Lin.eval_of_isConst h.1 ρ⟩
+  · intro ⟨v, k, hv, hk, he⟩
+    obtain ⟨q, hq, hqv⟩ := hv.combine
+    have hd : ∀ ρ, dot q.coeffs ρ + q.const = k := fun ρ => (hqv ρ).trans (he ρ)
+    have h0 := hd fun _ => 0
+    rw [dot_zero_env] at h0
+    have hz := all_zero_of_dot q.coeffs fun ρ => by have := hd ρ; omega
+    unfold checkClose
+    rw [hq]
+    simp only [Bool.and_eq_true, decide_eq_true_eq]
+    exact ⟨hz, by omega⟩
+
 /-- **Split.** On variable `x` at `c`: `x - c ≤ 0` or `c + 1 - x ≤ 0`. -/
 def splitAtoms (x : Nat) (c : Int) : Atom × Atom :=
   (.le ((Lin.var x).sub (Lin.const' c)), .le ((Lin.const' (c + 1)).sub (Lin.var x)))
@@ -336,6 +428,22 @@ theorem split_sound (x : Nat) (c : Int) (ρ : Nat → Int) :
     (splitAtoms x c).1.holds ρ ∨ (splitAtoms x c).2.holds ρ := by
   unfold splitAtoms
   simp only [Atom.holds, Lin.eval_sub, Lin.eval_var, Lin.eval_const']
+  omega
+
+/-- The two alternatives as lists of coefficients, for a client that reads bounds off an atom. -/
+theorem split₁_eq (i : Nat) (c : Int) :
+    (splitAtoms i c).1 = .le ⟨List.replicate i 0 ++ [1], -c⟩ := by
+  unfold splitAtoms
+  simp only [Lin.sub_def, Lin.add_def, Lin.scale_def, Lin.var_def, Lin.const'_def, List.map_nil,
+    addC_nil_right, Atom.le.injEq, Lin.mk.injEq, true_and]
+  omega
+
+@[inherit_doc split₁_eq]
+theorem split₂_eq (i : Nat) (c : Int) :
+    (splitAtoms i c).2 = .le ⟨(List.replicate i (0 : Int) ++ [1]).map ((-1 : Int) * ·), c + 1⟩ := by
+  unfold splitAtoms
+  simp only [Lin.sub_def, Lin.add_def, Lin.scale_def, Lin.var_def, Lin.const'_def, addC_nil,
+    Atom.le.injEq, Lin.mk.injEq, true_and]
   omega
 
 /-- The environment of a finite assignment: variable `i` is `m[i]`, missing ones are 0. -/
@@ -351,5 +459,42 @@ theorem checkModel_sound {Γ : List Atom} {m : List Int} (h : checkModel Γ m = 
   unfold checkModel at h
   simp only [List.all_eq_true, decide_eq_true_eq] at h
   exact h a ha
+
+/-- What the checker accepts: exactly the assignments that model the store. -/
+theorem checkModel_iff {Γ : List Atom} {m : List Int} : checkModel Γ m = true ↔ Models (envOf m) Γ :=
+  ⟨checkModel_sound, fun h => List.all_eq_true.mpr fun a ha => decide_eq_true (h a ha)⟩
+
+/-! ## The columns a store mentions
+
+Moved from `KicsLean.ExactStore` (step I18.1): a solver's laws need them, and they say nothing of its stores. -/
+
+/-- Every atom mentions only columns below `n`. -/
+def atomsWithin (n : Nat) (Γ : List Atom) : Bool := Γ.all fun a => decide (a.lin.coeffs.length ≤ n)
+
+theorem atomsWithin_iff {n : Nat} {Γ : List Atom} :
+    atomsWithin n Γ = true ↔ ∀ a ∈ Γ, a.lin.coeffs.length ≤ n := by
+  unfold atomsWithin
+  simp only [List.all_eq_true, decide_eq_true_eq]
+
+theorem dot_congr : ∀ (cs : List Int) {ρ ρ' : Nat → Int}, (∀ k, k < cs.length → ρ k = ρ' k) →
+    dot cs ρ = dot cs ρ'
+  | [], _, _, _ => rfl
+  | c :: cs, ρ, ρ', h => by
+    simp only [dot]
+    rw [h 0 (by simp), dot_congr cs (ρ := fun i => ρ (i + 1)) (ρ' := fun i => ρ' (i + 1))
+      (fun k hk => h (k + 1) (by simp; omega))]
+
+theorem models_congr {n : Nat} {Γ : List Atom} (hw : atomsWithin n Γ = true) {ρ ρ' : Nat → Int}
+    (h : ∀ k, k < n → ρ k = ρ' k) : Models ρ Γ ↔ Models ρ' Γ := by
+  have key : ∀ a ∈ Γ, (a.holds ρ ↔ a.holds ρ') := by
+    intro a ha
+    have hl : a.lin.coeffs.length ≤ n := atomsWithin_iff.mp hw a ha
+    have he : ∀ p : Lin, p.coeffs.length ≤ n → p.eval ρ = p.eval ρ' := fun p hp => by
+      simp only [Lin.eval]
+      rw [dot_congr p.coeffs (fun k hk => h k (by omega))]
+    cases a with
+    | le p => simp only [Atom.holds]; rw [he p hl]
+    | eq p => simp only [Atom.holds]; rw [he p hl]
+  exact ⟨fun hm a ha => (key a ha).mp (hm a ha), fun hm a ha => (key a ha).mpr (hm a ha)⟩
 
 end KicsLean.Linear

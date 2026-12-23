@@ -599,30 +599,6 @@ end Complete
 The query's atoms may mention only the listed columns (W9, `atomsWithin`); then they don't see the
 private columns, and the two directions combine. -/
 
-/-- Every atom mentions only columns below `n`. -/
-def atomsWithin (n : Nat) (Γ : List Atom) : Bool := Γ.all fun a => decide (a.lin.coeffs.length ≤ n)
-
-theorem dot_congr : ∀ (cs : List Int) {ρ ρ' : Nat → Int}, (∀ k, k < cs.length → ρ k = ρ' k) →
-    dot cs ρ = dot cs ρ'
-  | [], _, _, _ => rfl
-  | c :: cs, ρ, ρ', h => by
-    simp only [dot]
-    rw [h 0 (by simp), dot_congr cs (ρ := fun i => ρ (i + 1)) (ρ' := fun i => ρ' (i + 1))
-      (fun k hk => h (k + 1) (by simp; omega))]
-
-theorem models_congr {n : Nat} {Γ : List Atom} (hw : atomsWithin n Γ = true) {ρ ρ' : Nat → Int}
-    (h : ∀ k, k < n → ρ k = ρ' k) : Models ρ Γ ↔ Models ρ' Γ := by
-  have key : ∀ a ∈ Γ, (a.holds ρ ↔ a.holds ρ') := by
-    intro a ha
-    have hl : a.lin.coeffs.length ≤ n := of_decide_eq_true (List.all_eq_true.mp hw a ha)
-    have he : ∀ p : Lin, p.coeffs.length ≤ n → p.eval ρ = p.eval ρ' := fun p hp => by
-      simp only [Lin.eval]
-      rw [dot_congr p.coeffs (fun k hk => h k (by omega))]
-    cases a with
-    | le p => simp only [Atom.holds]; rw [he p hl]
-    | eq p => simp only [Atom.holds]; rw [he p hl]
-  exact ⟨fun hm a ha => (key a ha).mp (hm a ha), fun hm a ha => (key a ha).mpr (hm a ha)⟩
-
 /-- **W6, both directions.** For a well-scoped map whose exact store is built, and atoms over the
 listed columns: the exact store and the atoms have a model iff one coherent valuation satisfies
 the map, reads the listed variables as naturals, and satisfies the atoms. -/
