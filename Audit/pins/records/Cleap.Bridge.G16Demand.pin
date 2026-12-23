@@ -1,0 +1,11 @@
+Cleap.Bridge.G16Demand.contradicts.L: validated
+Cleap.Bridge.G16Demand.eqm.L: validated
+Cleap.Bridge.G16Demand.hidesFailure.L: validated
+Cleap.Bridge.G16Demand.hidesFuel.L: validated
+Cleap.Bridge.G16Demand.inField.L: validated
+Cleap.Bridge.G16Demand.innerFree.L: validated
+Cleap.Bridge.G16Demand.sharedOperand.L: validated
+Cleap.Bridge.G16Demand.showsFuel.L: validated
+Cleap.Bridge.G16Demand.twoPairs.L: validated
+Cleap.Bridge.G16Demand.unifyBetween.L: validated
+Cleap.Bridge.G16Demand.unifyFirst.L: validated

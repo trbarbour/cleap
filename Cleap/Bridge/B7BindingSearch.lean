@@ -1,4 +1,5 @@
 import Cleap.Bridge.Statement
+import Cleap.Meta.Body
 import Cleap.Std.ProdInst
 import Cleap.Std.ProdModel
 import Cleap.Std.ProdStep
@@ -61,7 +62,7 @@ def factsReached (n : Name) : MetaM (List Name) := do
     seen := seen.insert c
     if completesFacts.contains c then found := found.insert c; continue
     let some ci := env.find? c | continue
-    let some v := ci.value? (allowOpaque := true) | continue
+    let some v := Cleap.Meta.valueOrProof? ci | continue
     for d in v.getUsedConstants do
       unless seen.contains d do todo := todo.push d
   return completesFacts.filter found.contains |>.map (·.componentsRev.head!)
