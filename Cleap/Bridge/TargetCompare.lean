@@ -40,7 +40,7 @@ It may stand here for "no body": `frontier` looks only through declarations of t
 whose bodies are loaded, and stops at every other one. -/
 def usedOf (env : Environment) (c : Name) : Array Name :=
   match Cleap.Meta.bodyOf env c with
-  | .value v => v.getUsedConstants
+  | .value v | .sealed v => v.getUsedConstants
   | _ => #[]
 
 /-- Whether a constant is declared in the current module, or in one of the modules `mods` (the hand
