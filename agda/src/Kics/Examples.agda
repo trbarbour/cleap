@@ -25,9 +25,9 @@ double x = x + x
 one : Nat → Nat
 one _ = 1
 
-sharedCoin freshCoins sharedByCall letCoin ignoredCoin ignoredFailure doubleRec : Nat
+sharedCoin freshCoins sharedByCall letCoin ignoredCoin ignoredFailure doubleRec contracted : Nat
 sharedCoin     = bind x ⇐ coin inn (x + x)
-freshCoins     = coin + coin
+freshCoins     = coin + fresh coin
 sharedByCall   = double coin
 letCoin        = let x = coin in x + x
 ignoredCoin    = one coin
@@ -48,8 +48,23 @@ twice (suc n) = suc (suc (twice n))
 
 doubleRec = twice coin
 
+-- Agda contracts the binder away; the generator puts it back.
+contracted = bind x ⇐ coin inn double x
+
+-- Two calls of one shape whose arguments are bound differently: no copy.
+differentBinders : Nat → Nat
+differentBinders n = upTo n + (bind z ⇐ 1 inn (upTo z + n))
+
 upToThree : Nat
 upToThree = upTo 3
+
+-- The three cases of doc/REVIEW-CA0-CA1.md, section 2.
+unusedFailure : Nat
+unusedFailure = bind x ⇐ failure inn 1
+
+freshPair twoWayPair : Pair
+freshPair  = pair coin (fresh coin)
+twoWayPair = bind x ⇐ (0 ⁇ 0) inn pair x x
 
 failedSum : Nat
 failedSum = coin + failure
@@ -76,33 +91,38 @@ pairTᴸ = lifted-type (quote Pair) (quote Pairᴸ) ((quote pair , quote pairᴸ
 types₀ : List LiftedType
 types₀ = natᴸ ∷ pairTᴸ ∷ []
 
-unquoteDecl _+ᴸ_   = liftFun refuse-copies (env types₀ []) (quote _+_) _+ᴸ_
-unquoteDecl coinᴸ  = liftFun refuse-copies (env types₀ []) (quote coin) coinᴸ
-unquoteDecl oneᴸ   = liftFun refuse-copies (env types₀ []) (quote one) oneᴸ
-unquoteDecl upToᴸ  = liftFun refuse-copies (env types₀ []) (quote upTo) upToᴸ
-unquoteDecl twiceᴸ = liftFun refuse-copies (env types₀ []) (quote twice) twiceᴸ
+unquoteDecl _+ᴸ_   = liftFun (env types₀ []) (quote _+_) _+ᴸ_
+unquoteDecl coinᴸ  = liftFun (env types₀ []) (quote coin) coinᴸ
+unquoteDecl oneᴸ   = liftFun (env types₀ []) (quote one) oneᴸ
+unquoteDecl upToᴸ  = liftFun (env types₀ []) (quote upTo) upToᴸ
+unquoteDecl twiceᴸ = liftFun (env types₀ []) (quote twice) twiceᴸ
 
 Γ₁ : Env
 Γ₁ = env types₀
   ( (quote _+_ , quote _+ᴸ_) ∷ (quote coin , quote coinᴸ) ∷ (quote one , quote oneᴸ)
   ∷ (quote upTo , quote upToᴸ) ∷ (quote twice , quote twiceᴸ) ∷ [])
 
-unquoteDecl doubleᴸ = liftFun refuse-copies Γ₁ (quote double) doubleᴸ
+unquoteDecl doubleᴸ = liftFun Γ₁ (quote double) doubleᴸ
 
 Γ₂ : Env
 Γ₂ = env types₀ ((quote double , quote doubleᴸ) ∷ Env.functions Γ₁)
 
-unquoteDecl sharedCoinᴸ     = liftFun refuse-copies Γ₂ (quote sharedCoin) sharedCoinᴸ
-unquoteDecl sharedByCallᴸ   = liftFun refuse-copies Γ₂ (quote sharedByCall) sharedByCallᴸ
-unquoteDecl ignoredCoinᴸ    = liftFun refuse-copies Γ₂ (quote ignoredCoin) ignoredCoinᴸ
-unquoteDecl ignoredFailureᴸ = liftFun refuse-copies Γ₂ (quote ignoredFailure) ignoredFailureᴸ
-unquoteDecl sharedPairᴸ     = liftFun refuse-copies Γ₂ (quote sharedPair) sharedPairᴸ
-unquoteDecl doubleRecᴸ      = liftFun refuse-copies Γ₂ (quote doubleRec) doubleRecᴸ
-unquoteDecl upToThreeᴸ      = liftFun refuse-copies Γ₂ (quote upToThree) upToThreeᴸ
-unquoteDecl failedSumᴸ      = liftFun refuse-copies Γ₂ (quote failedSum) failedSumᴸ
+unquoteDecl sharedCoinᴸ     = liftFun Γ₂ (quote sharedCoin) sharedCoinᴸ
+unquoteDecl sharedByCallᴸ   = liftFun Γ₂ (quote sharedByCall) sharedByCallᴸ
+unquoteDecl ignoredCoinᴸ    = liftFun Γ₂ (quote ignoredCoin) ignoredCoinᴸ
+unquoteDecl ignoredFailureᴸ = liftFun Γ₂ (quote ignoredFailure) ignoredFailureᴸ
+unquoteDecl sharedPairᴸ     = liftFun Γ₂ (quote sharedPair) sharedPairᴸ
+unquoteDecl doubleRecᴸ      = liftFun Γ₂ (quote doubleRec) doubleRecᴸ
+unquoteDecl contractedᴸ     = liftFun Γ₂ (quote contracted) contractedᴸ
+unquoteDecl upToThreeᴸ      = liftFun Γ₂ (quote upToThree) upToThreeᴸ
+unquoteDecl differentBindersᴸ = liftFun Γ₂ (quote differentBinders) differentBindersᴸ
+unquoteDecl failedSumᴸ      = liftFun Γ₂ (quote failedSum) failedSumᴸ
 
--- The writer states that each occurrence is a new evaluation.
-unquoteDecl freshCoinsᴸ     = liftFun accept-copies Γ₂ (quote freshCoins) freshCoinsᴸ
+unquoteDecl freshCoinsᴸ     = liftFun Γ₂ (quote freshCoins) freshCoinsᴸ
+
+unquoteDecl unusedFailureᴸ  = liftFun Γ₂ (quote unusedFailure) unusedFailureᴸ
+unquoteDecl freshPairᴸ      = liftFun Γ₂ (quote freshPair) freshPairᴸ
+unquoteDecl twoWayPairᴸ     = liftFun Γ₂ (quote twoWayPair) twoWayPairᴸ
 
 ------------------------------------------------------------------------
 -- Handwritten observations: a number is demanded to its end, a pair in both

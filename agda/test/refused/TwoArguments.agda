@@ -16,4 +16,4 @@ least zero    (suc n) = zero
 least (suc m) zero    = zero
 least (suc m) (suc n) = suc (least m n)
 
-unquoteDecl leastᴸ = liftFun refuse-copies Γ₂ (quote least) leastᴸ
+unquoteDecl leastᴸ = liftFun Γ₂ (quote least) leastᴸ

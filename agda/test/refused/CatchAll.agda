@@ -14,4 +14,4 @@ isZero : Nat → Nat
 isZero zero = 1
 isZero _    = 0
 
-unquoteDecl isZeroᴸ = liftFun refuse-copies Γ₂ (quote isZero) isZeroᴸ
+unquoteDecl isZeroᴸ = liftFun Γ₂ (quote isZero) isZeroᴸ

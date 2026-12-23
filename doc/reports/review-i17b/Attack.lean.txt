@@ -1,0 +1,51 @@
+-- Reviewer's program (doc/REVIEW-I17B.md); kept as text. The fixtures come first, as a module Fix.lean of their own.
+/- Fix.lean:
+import Conservativity.Fixtures
+namespace Conservativity.Fixtures
+/-- Data by the stock recursion, with no axiom of its own: rebuilt it has none. -/
+noncomputable def silent (n : Nat) : Nat := Nat.lt_wfRel.wf.fix (fun _ _ => 0) n
+/-- A type family by recursion, met in a statement. -/
+theorem overSilent : silent 3 = silent 3 := rfl
+inductive Two | a | b
+def flip : Two → Two | .a => .b | .b => .a
+theorem flip_a : flip .a = .b := rfl
+end Conservativity.Fixtures
+namespace Conservativity.Fixtures
+theorem usesGraph (F : (x : Nat) → ((y : Nat) → y < x → Nat) → Nat) (x : Nat) (a : Acc (· < ·) x) :
+    ∃ c, WellFounded.FixGraph F x c := ⟨_, WellFounded.fixGraph_fixF F x a⟩
+end Conservativity.Fixtures
+-/
+
+import Conservativity.Rebuild
+import Conservativity.Verify
+open Lean Conservativity
+def fx (s : String) : Name := `Conservativity.Fixtures ++ .mkSimple s
+def pol : List Name := [``propext, ``Quot.sound]
+unsafe def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{ module := `Fix }, { module := `Conservativity.Interface }] {} (loadExts := false)
+  let ns := ["arithmetic", "halves", "halves_zero", "silent", "overSilent", "flip_a", "usesGraph"]
+  let .ok s ← Rebuild.rebuild env (ns.toArray.map fx) | throw <| .userError "rebuild"
+  let good := s.order.filterMap s.kenv.find?
+  let roots : List Verify.Root := ns.map fun n => { name := fx n, budget := pol, computation := false, stock := [] }
+  let say (w : String) (c : Array ConstantInfo) (rs := roots) := do
+    let r ← Verify.judge env.find? c rs.toArray
+    IO.println s!"{w}: {if r.violations.isEmpty then "ACCEPTED" else "refused"} {r.violations.toList.map fun v => (v.render.take 110)}"
+  let ed (n : Name) (f : ConstantInfo → ConstantInfo) := good.map fun c => if c.name == n then f c else c
+  let val (e : Expr) : ConstantInfo → ConstantInfo
+    | .defnInfo d => .defnInfo { d with value := e } | .thmInfo t => .thmInfo { t with value := e } | c => c
+  say "control" good
+  say "stock body kept for fixF" (ed `WellFounded.fixF fun _ => (env.find? `WellFounded.fixF).get!)
+  say "stock proof kept for fixGraph_fixF only" (ed `WellFounded.fixGraph_fixF fun _ => (env.find? `WellFounded.fixGraph_fixF).get!)
+  say "a fourth constant swapped (WellFounded.fix eta-expanded)" (ed `WellFounded.fix (val (.mdata {} (((env.find? `WellFounded.fix).bind Verify.bodyOf?).get!))))
+  say "definition body altered, same type (flip := fun x => x)" (ed (fx "flip") (val (.lam `x (.const (fx "Two") []) (.bvar 0) .default)))
+  say "constructors reordered" (ed (fx "Two") fun | .inductInfo i => .inductInfo { i with ctors := i.ctors.reverse } | c => c)
+  say "recursor K flag altered" (ed (fx "Two" ++ `rec) fun | .recInfo r => .recInfo { r with k := true } | c => c)
+  say "theorem turned into an opaque" (ed (fx "flip_a") fun | .thmInfo t => .opaqueInfo { t with isUnsafe := false } | c => c)
+  say "definition marked unsafe, so that replay skips it" (ed (fx "flip") fun | .defnInfo d => .defnInfo { d with safety := .unsafe } | c => c)
+  say "reducibility hints altered" (ed (fx "flip") fun | .defnInfo d => .defnInfo { d with hints := .opaque } | c => c)
+  say "a generated computation over the recursion, stock column right" good [{ name := fx "silent", budget := [], computation := true, stock := [``Classical.choice] }]
+  say "a generated computation over the recursion, stock column wrong (empty)" good [{ name := fx "silent", budget := [], computation := true, stock := [] }]
+  say "a data definition over the recursion, not recorded as generated" good [{ name := fx "silent", budget := [], computation := false, stock := [``Classical.choice] }]
+  let r ← Verify.judge env.find? good roots.toArray
+  IO.println s!"interpreted: {r.interpreted.toList}"
