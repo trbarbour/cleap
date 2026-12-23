@@ -25,7 +25,7 @@ open KicsLean KicsLean.Linear
 def store : List Atom := [.le ⟨[1], 0⟩, .le ⟨[-1], 1⟩]
 
 theorem crossing : Crossing store :=
-  ⟨.le ⟨[1], 0⟩, by simp [store], .le ⟨[-1], 1⟩, by simp [store], 0, 1, 0, 1, 1,
+  ⟨.le ⟨[1], 0⟩, .head _, .le ⟨[-1], 1⟩, .tail _ (.head _), 0, 1, 0, 1, 1,
     upperB_eq_some_iff.mpr (.inl ⟨single_var 0, rfl, rfl⟩),
     lowerB_eq_some_iff.mpr (.inl ⟨by simpa [Atom.lin] using single_neg_var 0, rfl, rfl⟩), by decide⟩
 
