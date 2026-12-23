@@ -345,7 +345,7 @@ theorem positive_x0_never (solver : List Atom → Verdict) (fuel : Nat) :
     have hx : (σ xId).ctorIs 1 1 = true := hD (xId, .ctor 1 1) (by rw [hmap]; simp)
     have h0 := Models.singleton.mp hΓ
     simp only [xZero, Atom.holds, Lin.eval, dot, envAt] at h0
-    have e : ([xId, yId][0]?.bind fun i => KicsLean.N.L.decode (σ i)) =
+    have e : ((KicsLean.nth [xId, yId] 0).bind fun i => KicsLean.N.L.decode (σ i)) =
         KicsLean.N.L.decode (σ xId) := rfl
     rw [e] at h0
     exact decode_succ_ne hx (hN xId (by simp)) (by omega)

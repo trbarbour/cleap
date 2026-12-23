@@ -31,7 +31,7 @@ theorem ofRoots_agree {r r' : List Nat → GTerm} :
     ∀ (i : ID), r (rootOf i) = r' (rootOf i) → Valuation.ofRoots r i = Valuation.ofRoots r' i
   | .prog _, h => h
   | .arg t i, h => by
-    show ((Valuation.ofRoots r i).args[t]?).getD _ = ((Valuation.ofRoots r' i).args[t]?).getD _
+    show KicsLean.nthD (Valuation.ofRoots r i).args t _ = KicsLean.nthD (Valuation.ofRoots r' i).args t _
     rw [ofRoots_agree i h]
 
 /-- Two root assignments that differ only at `q` give valuations that agree on any `K` without

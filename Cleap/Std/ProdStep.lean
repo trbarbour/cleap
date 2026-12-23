@@ -153,7 +153,7 @@ inductive Good : Scope → Prod.L α β → Prop
   | mk {Γ : Scope} {a : α} {b : β} : ScopedComplete.Good Γ a → ScopedComplete.Good Γ b →
       Good Γ (.mk a b)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Prod.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Good ((i, a) :: Γ) (alts k)) → Good Γ (.choice i ars alts)
+      (∀ k a, nth ars k = some a → Good ((i, a) :: Γ) (alts k)) → Good Γ (.choice i ars alts)
   | fail {Γ : Scope} : Good Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Good Γ (.hole i)
   | guard {Γ : Scope} {g : ID} {c : Constraint} {x : Prod.L α β} : GuardOK Γ c → Good Γ x →

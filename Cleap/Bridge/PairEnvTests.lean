@@ -376,7 +376,7 @@ end Cleap.Bridge.PairEnvTests
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvTests.nestQ_source_env
 /-- info: 'Cleap.Bridge.PairEnvTests.c1_four' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvTests.c1_four
-/-- info: 'Cleap.Bridge.PairEnvTests.c2_eight' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvTests.c2_eight' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvTests.c2_eight
 /-- info: 'Cleap.Bridge.PairEnvTests.c3_source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvTests.c3_source

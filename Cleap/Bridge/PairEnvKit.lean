@@ -772,7 +772,7 @@ end Cleap.Bridge.PairEnvKit
 
 /-- info: 'Cleap.Bridge.PairEnvKit.Real.realise' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.Real.realise
-/-- info: 'Cleap.Bridge.PairEnvKit.FCA.priv' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvKit.FCA.priv' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.FCA.priv
 /-- info: 'Cleap.Bridge.PairEnvKit.GC.var_const' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.GC.var_const

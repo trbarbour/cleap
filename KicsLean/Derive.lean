@@ -949,7 +949,7 @@ theorem N.L.posts_sub_guards (σ : Valuation) : ∀ (t : N.L) {e : ID × LinAtom
     | none => rw [hk] at h; exact nomatch h
     | some k =>
       rw [hk] at h
-      have hlt := lt_length_of_getElem? ars k _ (choose_some hk).2
+      have hlt := lt_length_of_nth ars k _ (choose_some hk).2
       simp only [N.L.guards, List.mem_flatMap]
       exact ⟨k, List.mem_range.2 hlt, N.L.posts_sub_guards σ (alts k) h⟩
   | .fail, _, h => nomatch h

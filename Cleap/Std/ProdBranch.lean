@@ -494,8 +494,10 @@ instance instBranchTerm : BranchTerm (Prod.L α β) (α' × β') where
   noAtom_semA σ _ h := noAtom_semA σ h
   noAtom_hole _ := .hole
   assume_extends b _ _ _ h := assume_extends b h
-  guard_logged b _ _ x h := by simp [bprobe, h]
-  guard_fresh b _ _ x h := by simp [bprobe, h]
+  guard_logged b g a x h := by
+    show bprobe b (.guard g (.atom a) x) = bprobe b x; simp [bprobe, h]
+  guard_fresh b g a x h := by
+    show bprobe b (.guard g (.atom a) x) = _; simp [bprobe, h]
   semA_guard _ _ _ _ := rfl
 
 /-- The search's semantic classes see the pair's own operations. -/

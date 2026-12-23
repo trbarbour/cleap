@@ -271,8 +271,8 @@ theorem choose_narrow {σ : Valuation} (hσ : Coherent σ) {i : ID} {q : Nat}
   cases hi : σ i with
   | app k args =>
     rw [hi] at h
-    simp only [GTerm.index_app] at h
-    by_cases hc : [0, 1][k]? = some (GTerm.app k args).arity
+    change (if KicsLean.nth [0, 1] k = some (GTerm.app k args).arity then some k else none) = some q at h
+    by_cases hc : KicsLean.nth [0, 1] k = some (GTerm.app k args).arity
     · rw [if_pos hc] at h
       cases h
       match q, args, hc with

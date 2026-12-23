@@ -205,7 +205,7 @@ partial def selectedInstance (e : Expr) : Option Name :=
   let e := e.headBeta
   match e.getAppFn.constName? with
   | some n =>
-    if n == ``inferInstance || n == ``inferInstanceAs || n == ``id then
+    if n == ``inferInstance || n == `inferInstanceAs || n == ``id then
       if e.getAppNumArgs == 0 then none else selectedInstance e.appArg!
     else some n
   | none => none

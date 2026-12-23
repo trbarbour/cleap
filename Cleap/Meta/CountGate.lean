@@ -164,9 +164,9 @@ def resolveQuery (id : Syntax) : CoreM Name := do
 
 /-- The private constructor of `KicsLean.CountGate`. -/
 def gateCtor : MetaM Name := do
-  let some ctor := getStructureLikeCtor? (← getEnv) ``KicsLean.CountGate
+  let some (.inductInfo { ctors := [ctor], .. }) := (← getEnv).find? ``KicsLean.CountGate
     | throwError "count gate: `KicsLean.CountGate` is not a structure"
-  return ctor.name
+  return ctor
 
 /-- `count_gate q := h` declares `q.countGate` (see the module doc). -/
 syntax (name := countGateCmd) "count_gate " ident (" for " term:max)? " := " term : command

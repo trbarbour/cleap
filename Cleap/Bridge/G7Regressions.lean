@@ -141,7 +141,7 @@ info: 'Cleap.Bridge.G7Regressions.t3' depends on axioms: [propext]
 #guard_msgs in
 #print axioms Cleap.Bridge.G7Regressions.t3
 /--
-info: 'Cleap.Bridge.G7Regressions.i4_le' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.G7Regressions.i4_le' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.G7Regressions.i4_le

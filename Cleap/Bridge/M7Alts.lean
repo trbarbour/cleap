@@ -306,12 +306,12 @@ theorem elim_iff {Γ Δ : Ctx} {a : Ty} {s : Sb Γ Δ} {e : Tm Γ a} :
         induction hh with
         | bot => exact .bot
         | zero h => exact .zero ((ihz hz hs _).mp h)
-        | succ _ hf ih => exact .succ ih (by simpa only [Derives.succ_iff, Derives.var_iff] using hf)
+        | succ _ hf ih => exact .succ ih (by simpa only [Derives.succ_iff, Derives.var_iff, Env.get] using hf)
       · intro hh
         induction hh with
         | bot => exact .bot
         | zero h => exact .zero ((ihz hz hs _).mpr h)
-        | succ _ hf ih => exact .succ ih (by simpa only [Derives.succ_iff, Derives.var_iff] using hf)
+        | succ _ hf ih => exact .succ ih (by simpa only [Derives.succ_iff, Derives.var_iff, Env.get] using hf)
     simp only [Derives.recNat_iff, ihe he hs, hi]
   | case6 =>
     rename_i ih

@@ -40,6 +40,9 @@ exempt=(
   'Cleap/Meta/Surface.lean'
   'Cleap/Meta/Types.lean'
   'Cleap/Meta/Typing.lean'
+  # Step I17: a test that compiles one definition by each forbidden kind of recursion and requires that the
+  # audit refuses it.
+  'Cleap/Tests/BodyUses.lean'
 )
 for f in "${exempt[@]}"; do
   if [ ! -f "$f" ]; then

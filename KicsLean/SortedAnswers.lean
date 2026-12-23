@@ -224,7 +224,7 @@ theorem repairBool_of_decode : ∀ {g : GTerm} {v : Bool}, Bool.L.decode g = som
 
 /-- A legal constructor head survives the repair at a flat type code. -/
 theorem repair_ctorIs {s : TypeCode} (hs : s.Flat) {k a : Nat}
-    (hok : ∃ fs, s.ctors[k]? = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
+    (hok : ∃ fs, nth s.ctors k = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
     (s.repair g).ctorIs k a = true := by
   obtain ⟨as, rfl, rfl⟩ := GTerm.ctorIs_iff.mp h
   obtain ⟨fs, hfs, hlen⟩ := hok
@@ -252,7 +252,7 @@ theorem choose_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID
     (hok : ChoiceOK S i ars) {k : Nat} (h : choose σ i ars = some k) :
     choose (repairV S σ) i ars = some k := by
   unfold choose at h ⊢
-  by_cases hc : ars[(σ i).index]? = some (σ i).arity
+  by_cases hc : nth ars (σ i).index = some (σ i).arity
   · rw [if_pos hc] at h
     cases h
     have hct : (σ i).ctorIs (σ i).index (σ i).arity = true := by
@@ -477,7 +477,7 @@ theorem wellTyped_ofRoots {S : TypingCtx} (hF : FlatCtx S) {r : Path → GTerm}
         | succ t => cases h
         | zero =>
           cases h
-          show matchesTypeCode .nat (((Valuation.ofRoots r i).args[0]?).getD (.app 0 [])) = true
+          show matchesTypeCode .nat (nthD (Valuation.ofRoots r i).args 0 (.app 0 [])) = true
           revert hp
           generalize Valuation.ofRoots r i = g
           intro hp

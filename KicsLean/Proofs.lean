@@ -836,7 +836,7 @@ theorem add_hole (D : DecisionMap) {y : N.L} {w : Nat}
       have h' := ih m' (i.child 0) (Nat.le_of_succ_le_succ hm)
         (by simp only [N.L.probe]; exact N.L.resolve_fuel D _ _ _ hr)
       simp only [add.G] at h'
-      simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, ↓reduceIte, add.L, add.G,
+      simp only [nth_cons_succ, nth_cons_zero, ↓reduceIte, add.L, add.G,
         N.L.probe]
       rw [h']
       rw [N.L.ofNat_succ_add]

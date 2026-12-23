@@ -154,7 +154,7 @@ theorem typeCodeOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.TypeCode), KicsLean
         cases h
         refine ⟨rfl, fun n c => ?_⟩
         obtain ⟨m, hm⟩ := hm n c
-        show ∃ m', ((σT n c i).args[0]?).getD (num 0) = num m'
+        show ∃ m', KicsLean.nthD (σT n c i).args 0 (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩

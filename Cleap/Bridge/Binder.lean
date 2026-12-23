@@ -50,7 +50,7 @@ theorem ofRoots_congr {R : List (List Nat)} {f g : List Nat → GTerm}
   induction i with
   | prog p => exact h p hi
   | arg t i ih =>
-    show ((Valuation.ofRoots f i).args[t]?).getD _ = ((Valuation.ofRoots g i).args[t]?).getD _
+    show KicsLean.nthD (Valuation.ofRoots f i).args t _ = KicsLean.nthD (Valuation.ofRoots g i).args t _
     rw [ih hi]
 
 theorem Interface.agree_mono {R R' : List (List Nat)} (hR : ∀ q ∈ R, q ∈ R') {σ τ : Valuation}

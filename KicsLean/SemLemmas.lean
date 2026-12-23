@@ -114,7 +114,7 @@ theorem addG_complete (hσ : Coherent σ) {M : Nat} {y : N.L} {b : Nat}
     (hk : ∀ t a, sem σ t = .value a → need σ t + 1 ≤ M → sem σ (k t) = .value (a + b)) :
     ∀ (x : N.L) {a : Nat}, sem σ x = .value a → need σ x ≤ M →
       sem σ (add.G y k x) = .value (a + b)
-  | .zero, _, h, _ => by cases h; simpa using hy
+  | .zero, _, h, _ => by cases h; simpa [add.G] using hy
   | .succ x, a, h, hn => by
     simp only [sem] at h
     cases hx : sem σ x with

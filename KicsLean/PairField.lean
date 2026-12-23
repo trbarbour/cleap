@@ -322,7 +322,7 @@ theorem liveT_canon_value (hD : D.WellScoped) {σ : Valuation} (hc : Coherent σ
       have h1 : t < (σ (D.canon p)).arity := by rw [he]; simp [GTerm.arity, hlen, ht]
       have h2 : t < (σ p).arity := by rw [← ih]; exact h1
       rw [field_of_arity hc h1, field_of_arity hc h2]
-      simp only [ih]
+      simp only [ih] <;> rfl
     | sole hp hd hty ha ht =>
       obtain ⟨ih, ihA⟩ := liveT_canon_value hD hc hw hs hp
       have hl : D.lookup (D.canon p) = none := hd
@@ -330,7 +330,7 @@ theorem liveT_canon_value (hD : D.WellScoped) {σ : Valuation} (hc : Coherent σ
       have h2 : t < (σ p).arity := by rw [ihA _ _ hty ha]; exact ht
       have h1 : t < (σ (D.canon p)).arity := by rw [ih]; exact h2
       rw [field_of_arity hc h1, field_of_arity hc h2]
-      simp only [ih]
+      simp only [ih] <;> rfl
 
 /-- **The store through X5: opening loses no valuation.** A well-typed coherent valuation that holds
 for a branch holds for the branch with a single-constructor ID opened with its one constructor,
@@ -397,7 +397,7 @@ theorem decision_sole {D : DecisionMap} (hC : Compatible S D) {p : ID} {k a' : N
     cases ha
     match k, hfs with
     | 0, hfs =>
-      simp only [TypeCode.ctors, List.getElem?_cons_zero, Option.some.injEq] at hfs
+      simp only [TypeCode.ctors, nth_cons_zero, Option.some.injEq] at hfs
       subst hfs
       simpa using hlen.symm
 

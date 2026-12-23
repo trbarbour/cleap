@@ -218,15 +218,14 @@ def legalWalk : ScopeWalk where
 
 /-- The constructs legality declines, with the reason (Fable's ruling): a call of one of them in
 `n`'s value. -/
-def legalDeclined? (env : Environment) (n : Name) : Option LegalDecline := Id.run do
-  let some v := env.find? n |>.bind (·.value?) | return none
-  let used := v.getUsedConstants
+def legalDeclined? (n : Name) : CommandElabM (Option LegalDecline) := do
+  let used ← bodyUses n
   if used.any fun c => c == ``KicsLean.Known.known || c.getPrefix == `KicsLean &&
       (c.toString.startsWith "KicsLean.rigid") then
     return some .rigid
   if used.any (· == ``KicsLean.Embed.embed) then
     return some .embed
-  if !env.contains `Prod.L.LG && used.any fun c => c.getPrefix == `Prod.L then
+  if !(← getEnv).contains `Prod.L.LG && used.any fun c => c.getPrefix == `Prod.L then
     return some .product
   return none
 
@@ -276,7 +275,6 @@ def emitLegality (units : Array Name) (plain : Option Name) (lifts : Array Name)
       modifyEnv fun env => legalRecordExt.addEntry env (p, r)
       if let some why := r.final then
         modifyEnv fun env => noLegalExt.addEntry env (p, ConnReason.message why)
-  let env ← getEnv
   let isQuery ← match plain with
     | some l => isQueryLift l
     | none => pure false
@@ -284,7 +282,7 @@ def emitLegality (units : Array Name) (plain : Option Name) (lifts : Array Name)
   -- A declined construct is decided before any attempt: the attempt that would have run is
   -- recorded with it as its outcome (step P19.2).
   for n in (match plain with | some l => #[l] | none => units.map (· ++ `G)) do
-    if let some c := legalDeclined? env n then commit (.single form (some (.declined c))); return
+    if let some c ← legalDeclined? n then commit (.single form (some (.declined c))); return
   -- The injection label (step P19, T6): `f.L.legal`, or the group's first unit's `u.legal`.
   let label := match plain with | some l => l ++ `legal | none => units[0]! ++ `legal
   let why? : Option LegalReason ← attemptTyped label do

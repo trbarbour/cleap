@@ -1,3 +1,4 @@
+import Cleap.Meta.Body
 import Cleap.Meta.Typing
 import Cleap.PreludeAlts
 library_module generator
@@ -125,11 +126,9 @@ def altsLemmaIdents (env : Environment) : Array Ident := Id.run do
   return out
 
 /-- The bound proofs of the lifted functions that `n`'s value calls. -/
-def altsCallees (env : Environment) (n : Name) (own : Array Name := #[]) : Array Ident :=
-  match env.find? n |>.bind (·.value?) with
-  | none => #[]
-  | some v => v.getUsedConstants.filter (!own.contains ·) |>.filterMap fun c =>
-      (altsExt.getState env).find? c |>.map mkCIdent
+def altsCallees (n : Name) (own : Array Name := #[]) : CommandElabM (Array Ident) := do
+  let bounded := altsExt.getState (← getEnv)
+  return (← bodyUses n).filter (!own.contains ·) |>.filterMap fun c => bounded.find? c |>.map mkCIdent
 
 /-- The bound of a group of match-site units, as `typedGroup` proves typing: (1) the bodies by
 induction on the scrutinee's bound `T.L.AW`; (2) the projections `u.G.aw`; (3) the fuel wrappers
@@ -141,7 +140,7 @@ def altsGroup (units : Array Name) : CommandElabM Unit := do
   let gNames := units.map (· ++ `G)
   let lNames := units.map (· ++ `L)
   let mut callees : Array Ident := #[]
-  for g in gNames do callees := callees ++ altsCallees env g lNames
+  for g in gNames do callees := callees ++ (← altsCallees g lNames)
   let lemmas := altsLemmaIdents env ++ callees
   let awOf : Expr → Expr → MetaM Expr := fun scrTy x => do
     if isBoundedPair env scrTy then
@@ -156,10 +155,9 @@ def altsGroup (units : Array Name) : CommandElabM Unit := do
       whnf (← inferType xs.back!)
   let oneType := scrTys.all (· == scrTys[0]!)
   let batches : Array (Array Nat) ← if oneType then pure #[(List.range m).toArray] else do
+    let calls ← gNames.mapM fun g => bodyUses g
     let callsOf (j : Nat) : Array Nat :=
-      match env.find? gNames[j]! |>.bind (·.value?) with
-      | none => #[]
-      | some v => (List.range m).toArray.filter fun i => i != j && v.getUsedConstants.contains gNames[i]!
+      (List.range m).toArray.filter fun i => i != j && calls[j]!.contains gNames[i]!
     let mut order : Array Nat := #[]
     let mut progress := true
     while progress && order.size < m do
@@ -299,12 +297,11 @@ def emitAlts (lift : Name) : CommandElabM Unit := do
     else
       record s!"result type `{res}` has no bound lemmas"
     return
-  if let some v := env.find? lift |>.bind (·.value?) then
-    for c in v.getUsedConstants do
-      if (altsExt.getState env).contains c then continue
-      if let some why := (noAltsExt.getState env).find? c then
-        record s!"it calls `{c.replacePrefix base .anonymous}`, which has no bound: {why}"; return
-  let lemmas := altsLemmaIdents env ++ altsCallees env lift
+  for c in ← bodyUses lift do
+    if (altsExt.getState env).contains c then continue
+    if let some why := (noAltsExt.getState env).find? c then
+      record s!"it calls `{c.replacePrefix base .anonymous}`, which has no bound: {why}"; return
+  let lemmas := altsLemmaIdents env ++ (← altsCallees lift)
   let alts := base ++ `alts
   let app ← if withSupply then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)
   let unf ← liftUnfold env lift

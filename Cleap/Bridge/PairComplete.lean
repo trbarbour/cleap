@@ -93,7 +93,7 @@ theorem csel_of_pval_zero (σ : Valuation) :
   | .fail, h => nomatch h
   | .hole i, h => by
     have e := gval_nzero h
-    rw [csel.eq_5, e]
+    rw [csel.eq_5, e] <;> rfl
   | .guard _ (.bind bs) x, h => by
     rw [pval.eq_6] at h
     rw [csel.eq_6]
@@ -126,7 +126,7 @@ theorem csel_of_pval_succ {σ : Valuation} (hσ : Coherent σ) :
   | .hole i, _, h => by
     obtain ⟨g, e, rfl⟩ := gval_succ h
     refine ⟨.hole (.arg 0 i), ?_, ?_⟩
-    · rw [csel.eq_5, e]
+    · rw [csel.eq_5, e] <;> rfl
     · show gval (σ (.arg 0 i)) = _
       rw [child_of_succ hσ e]
   | .guard _ (.bind bs) x, _, h => by
@@ -283,7 +283,7 @@ theorem val_agree {r r' : List Nat → GTerm} :
     ∀ (i : ID), r (rootOf i) = r' (rootOf i) → val r i = val r' i
   | .prog _, h => h
   | .arg t i, h => by
-    show ((val r i).args[t]?).getD (num 0) = ((val r' i).args[t]?).getD (num 0)
+    show KicsLean.nthD (val r i).args t (num 0) = KicsLean.nthD (val r' i).args t (num 0)
     rw [val_agree i h]
 
 /-- `r` and `r'` agree on the roots `R`. -/
@@ -595,7 +595,7 @@ theorem typeCodeOf_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : R
       | zero =>
         cases h
         refine ⟨rfl, ?_⟩
-        show ∃ m', ((val r i).args[0]?).getD (num 0) = num m'
+        show ∃ m', KicsLean.nthD (val r i).args 0 (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩

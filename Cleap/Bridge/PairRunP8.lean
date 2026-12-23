@@ -338,7 +338,7 @@ theorem i4_three : ∃ σ : Valuation, cpLeaf.Holds ctxP σ ∧ ModelCert σ cpL
     cases hd : KicsLean.N.L.decode (σ xI) with
     | none => rw [hd] at hs; cases hs
     | some k =>
-      have : ([xI] : List ID)[0]? = some xI := rfl
+      have : KicsLean.nth ([xI] : List ID) 0 = some xI := rfl
       rw [this, Option.bind_some, hd] at h0
       simp at h0
       rw [show k = 3 by omega]

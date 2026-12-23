@@ -317,7 +317,7 @@ theorem i1_first (σ : Valuation) (v : N × N) (hH : qaLeaf.Holds qa.ctx σ)
   cases hd : KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) with
   | none => rw [hd] at hn; cases hn
   | some k =>
-    have : ([.arg 0 (.prog [0])] : List ID)[0]? = some (.arg 0 (.prog [0])) := rfl
+    have : KicsLean.nth ([.arg 0 (.prog [0])] : List ID) 0 = some (.arg 0 (.prog [0])) := rfl
     rw [this, Option.bind_some, hd] at h0
     simp at h0
     rw [hd] at f₀

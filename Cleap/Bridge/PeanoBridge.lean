@@ -113,5 +113,5 @@ end Cleap.Bridge.PairEnvKit
 
 /-! ## Axioms (pinned) -/
 
-/-- info: 'Cleap.Bridge.PairEnvKit.const_n_zero' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvKit.const_n_zero' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.const_n_zero

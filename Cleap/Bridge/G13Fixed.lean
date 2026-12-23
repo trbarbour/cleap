@@ -66,6 +66,6 @@ theorem num_of_eq {x : Val .nat} {t n : Nat} (h : x = Val.ofNat t) (hx : numV? x
 
 /-- An undefined field equals no number. -/
 theorem no_num {x : Val .nat} {t : Nat} (h : x = Val.ofNat t) (hx : numV? x = none) : False :=
-  Option.noConfusion (hx.symm.trans (h ▸ numV?_ofNat t))
+  by rw [h, numV?_ofNat] at hx; cases hx
 
 end Cleap.Bridge.Fixed

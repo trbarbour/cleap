@@ -250,10 +250,14 @@ theorem linAtom_semA (σ : Valuation) (s : Supply) (rel : LinRel) (ops : List (I
       | some x => if LinAtom.relHolds rel (x + k0) then .value true else .fail
       | none => .fail := by
     intro ts k0
-    simp only [linAtom.done, Bool.L.semA, LinAtom.truth, LinAtom.truthR, termsVal]
-    cases LinAtom.sumRead (fun x => N.L.decode (σ x)) ts with
-    | none => rfl
-    | some x => rfl
+    have h : ∀ o : Option Int,
+        (if (match o with | some s => LinAtom.relHolds rel (s + k0) | none => false) = true
+          then Sem.value true else Sem.fail) =
+        match o with
+        | some x => if LinAtom.relHolds rel (x + k0) then .value true else .fail
+        | none => .fail := by
+      intro o; cases o <;> rfl
+    exact h _
   have hout := linOps_outcome σ ops [] k (linAtom.done s.id rel)
   have h0 : termsVal σ [] = some 0 := rfl
   unfold linAtom

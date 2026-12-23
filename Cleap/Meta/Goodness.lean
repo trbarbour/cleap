@@ -1,3 +1,4 @@
+import Cleap.Meta.Body
 import Cleap.Meta.Evidence
 import Cleap.PreludeProofs
 import KicsLean.Capability
@@ -274,13 +275,11 @@ def predStmt (W : ScopeWalk) (env : Environment) (f ty : Expr) : MetaM Expr :=
 one, when a callee has no proof. -/
 def predCallees (W : ScopeWalk) (env : Environment) (n : Name) (own : Array Name := #[]) :
     MetaM (Array Name) := do
-  let some ci := env.find? n | return #[]
-  let some v := ci.value? | return #[]
   let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
   let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
     (findIn noEvidenceExt env c).isSome || (findIn W.ext env c).isSome ||
     (findIn W.noExt env c).isSome
-  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
+  let called := (← bodyUses n).filter fun c => isLift c && !own.contains c
   let mut out := #[]
   for c in called do
     match findIn W.ext env c with

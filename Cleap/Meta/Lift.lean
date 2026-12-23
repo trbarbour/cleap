@@ -1,3 +1,4 @@
+import Cleap.Meta.Body
 import Cleap.Meta.Plan
 import Cleap.Meta.Goodness
 import Cleap.Meta.Typing
@@ -659,11 +660,11 @@ the missing explicit binders of `ty` (the callee's type, already instantiated wi
 arguments), whose innermost body is `mk sₙ args`. Only the `missing` binders the callee's
 first lambda group still needs are abstracted; a function value it returns is left intact, so
 that the sharing set up when the group is applied is kept (D27). -/
-partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr) (missing : Nat)
+partial def partialApp (ctx : BodyCtx) (givens : Array (Expr × Bool)) (ty : Expr) (missing : Nat)
     (mk : Nat → Option Term → Array Term → LiftM Term) : LiftM Term := do
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut args' : Array Term := #[]
-  for (a, explicit) in given do
+  for (a, explicit) in givens do
     unless explicit do continue
     if a.consumeMData.isFVar then
       args' := args'.push (← liftExpr ctx a)
@@ -806,8 +807,8 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let n := cv.numParams + cv.numFields
     if args.size < n then
       -- The lifted constructor takes every field explicitly.
-      let given := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
-      return ← partialApp ctx given instTy (n - args.size) fun _ _ as => do
+      let givens := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
+      return ← partialApp ctx givens instTy (n - args.size) fun _ _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
     let fields' ← args[cv.numParams:n].toArray.mapM fun a => do
       if let some t ← liftResultProj? ctx a then pure t else liftExpr ctx a
@@ -838,10 +839,10 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
       return k)
     let mask := fun (i : Nat) => decide (i ≥ ntp)
     if args.size < n then
-      let given := args.mapIdx fun i a => (a, mask i)
+      let givens := args.mapIdx fun i a => (a, mask i)
       -- The closure built here is a lifted lambda (`partialApp` records it): it hands its own
       -- supply to `lf`, a binder of the value.
-      return ← partialApp ctx given instTy (n - args.size) fun lam s? as => do
+      return ← partialApp ctx givens instTy (n - args.size) fun lam s? as => do
         let sArg : Array Term ← if lf.supply then
             match s? with
             | some s => do noteUse (some lam) none (.callLift lf.lift) none; pure #[s]
@@ -1016,8 +1017,8 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
     return match t.getAppFn.constName? with
       | some n => (findIn connectionExt env n).isSome
       | none => false
-  let given := vals.filter (· < args.size)
-  for i in given do
+  let givens := vals.filter (· < args.size)
+  for i in givens do
     let t ← inCtx (inferType args[i]!)
     unless ← connected t do fail m!"an argument type is not connected to the runtime (J1):{indentExpr t}"
   let restTy ← inCtx <| forallTelescopeReducing instTy fun ys r => do
@@ -1048,8 +1049,8 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
     | _ => `(KicsLean.rigid3 $f $ctx.lvl $as*)
   if args.size < nArgs then
     let explicitPos := fun (i : Nat) => vals.contains i
-    let given := args.mapIdx fun i a => (a, explicitPos i)
-    return ← partialApp ctx given instTy (nb - args.size) fun _ _ as => mk as
+    let givens := args.mapIdx fun i a => (a, explicitPos i)
+    return ← partialApp ctx givens instTy (nb - args.size) fun _ _ as => mk as
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut as : Array Term := #[]
   for i in vals do
@@ -1566,9 +1567,8 @@ posted still makes the reading joint, which only asks for the joint statement. -
 def readingOf (env : Environment) (generated : Array Name) : Reading := Id.run do
   let gen : NameSet := (generatedExt.getState env).foldl (·.insert ·) {}
   for d in generated do
-    let some ci := env.find? d | continue
-    let some v := ci.value? | continue
-    let used := v.getUsedConstants
+    -- Where the uses aren't known, the answer is the safe one: joint, with the cause in `viaText`.
+    let .ok used := usesOf env d | return .joint d
     if used.contains ``KicsLean.linAtom then return .joint d
     for c in used do
       if generated.contains c then continue

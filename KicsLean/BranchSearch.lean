@@ -117,7 +117,7 @@ theorem refusalOf_clash_iff {b : Branch} {p : BProbe α} :
     refusalOf S b p = some .clash ↔ ∃ g a, p = .clash g a := by
   cases p with
   | post g a =>
-    refine iff_of_false (fun h => ?_) (fun ⟨_, _, h⟩ => BProbe.noConfusion h)
+    refine iff_of_false (fun h => ?_) (fun ⟨_, _, h⟩ => nomatch h)
     simp only [refusalOf] at h
     cases hp : preparePost S b.map a with
     | ok _ => rw [hp] at h; cases h
@@ -127,7 +127,7 @@ theorem refusalOf_clash_iff {b : Branch} {p : BProbe α} :
       rcases preparePost_refused hp with ⟨h', _⟩ | ⟨h', _⟩ <;> cases h'
   | clash g a => exact iff_of_true rfl ⟨g, a, rfl⟩
   | _ =>
-    refine iff_of_false (fun h => ?_) (fun ⟨_, _, h⟩ => BProbe.noConfusion h)
+    refine iff_of_false (fun h => ?_) (fun ⟨_, _, h⟩ => nomatch h)
     cases h
 
 /-- **Q4, dead field**: a post whose walk of a reference's path fails (step S9: a field neither
@@ -152,9 +152,9 @@ theorem refusalOf_deadField_iff {b : Branch} {p : BProbe α} :
         rw [hD'] at hr
         cases hr
   | clash _ _ =>
-    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => nomatch h)
   | _ =>
-    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => nomatch h)
 
 /-- **Q4, wrong type**: a post whose walk succeeds, one of whose references is not a number. -/
 theorem refusalOf_wrongType_iff {b : Branch} {p : BProbe α} :
@@ -177,9 +177,9 @@ theorem refusalOf_wrongType_iff {b : Branch} {p : BProbe α} :
         cases hr
       · exact iff_of_true rfl ⟨g, a, ⟨rfl, rfl⟩, ⟨D', hD'⟩, hx⟩
   | clash _ _ =>
-    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => nomatch h)
   | _ =>
-    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => nomatch h)
 
 /-- The key of a probe that posts or clashes. -/
 def keyOf : BProbe α → ID

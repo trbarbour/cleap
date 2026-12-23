@@ -215,7 +215,7 @@ theorem bfs_trace (t : α) : ∀ (b : Nat) (front back : List DecisionMap) (r : 
     | cons D front =>
       simp only [bfs, visit] at h ⊢
       have := step D front back r h
-      simpa only [List.cons_append] using this
+      simpa only [List.cons_append, kids] using this
     | nil =>
       rw [bfs_nil_front] at h ⊢
       cases hb : back.reverse with
@@ -224,7 +224,7 @@ theorem bfs_trace (t : α) : ∀ (b : Nat) (front back : List DecisionMap) (r : 
         rw [hb] at h
         simp only [bfs, visit] at h ⊢
         have := step D front [] r h
-        simpa only [List.nil_append, List.reverse_nil, List.append_nil] using this
+        simpa only [List.nil_append, List.reverse_nil, List.append_nil, kids] using this
 
 /-! ## Levels from a queue -/
 

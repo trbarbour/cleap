@@ -288,7 +288,7 @@ theorem dot_update : ∀ (cs : List Int) (ρ : Nat → Int) (y : Nat) (v : Int),
 
 theorem eval_update (p : Lin) (ρ : Nat → Int) (y : Nat) (v : Int) :
     p.eval (update ρ y v) = p.eval ρ + coeffAt p y * (v - ρ y) := by
-  simp only [Lin.eval, dot_update, coeffAt]; omega
+  simp only [Lin.eval, dot_update, coeffAt, nthD_eq]; omega
 
 /-- Substitute the pivot `p` (coefficient `s = ±1` of `y`) into `q`: `q - (a s) p`, with `a`
 the coefficient of `y` in `q`. -/

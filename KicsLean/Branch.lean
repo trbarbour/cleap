@@ -1036,8 +1036,10 @@ instance : BranchTerm N.L Nat where
   noAtom_semA σ _ h := N.L.noAtom_semA σ h
   noAtom_hole _ := .hole
   assume_extends b _ _ _ h := N.L.assume_extends b h
-  guard_logged b _ _ x h := by simp [N.L.bprobe, h]
-  guard_fresh b _ _ x h := by simp [N.L.bprobe, h]
+  guard_logged b g a x h := by
+    show N.L.bprobe b (.guard g (.atom a) x) = N.L.bprobe b x; simp [N.L.bprobe, h]
+  guard_fresh b g a x h := by
+    show N.L.bprobe b (.guard g (.atom a) x) = _; simp [N.L.bprobe, h]
   semA_guard _ _ _ _ := rfl
 
 instance : BranchTerm Bool.L Bool where
@@ -1056,8 +1058,10 @@ instance : BranchTerm Bool.L Bool where
   noAtom_semA σ _ h := Bool.L.noAtom_semA σ h
   noAtom_hole _ := .hole
   assume_extends b _ _ _ h := Bool.L.assume_extends b h
-  guard_logged b _ _ x h := by simp [Bool.L.bprobe, h]
-  guard_fresh b _ _ x h := by simp [Bool.L.bprobe, h]
+  guard_logged b g a x h := by
+    show Bool.L.bprobe b (.guard g (.atom a) x) = Bool.L.bprobe b x; simp [Bool.L.bprobe, h]
+  guard_fresh b g a x h := by
+    show Bool.L.bprobe b (.guard g (.atom a) x) = _; simp [Bool.L.bprobe, h]
   semA_guard _ _ _ _ := rfl
 
 /-! ## The closed laws (step P8, G1)

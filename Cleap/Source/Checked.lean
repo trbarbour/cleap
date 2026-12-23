@@ -36,7 +36,7 @@ theorem afbf_obs (v : Val .nat) : ¬ Obs afbfT v := by
   subst e
   rcases Derives.checked_iff.mp h with rfl | ⟨_, _, _, _, hy, _⟩
   · exact ht.ne_bot rfl
-  · exact Option.noConfusion hy
+  · cases hy
 
 theorem num_ofNat : ∀ k : Nat, (Val.ofNat k).num? = some k
   | 0 => rfl

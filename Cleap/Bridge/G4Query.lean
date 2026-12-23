@@ -637,7 +637,7 @@ info: 'Cleap.Bridge.G4Query.c5' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms c5
 /--
-info: 'Cleap.Bridge.G4Query.c6_request' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.G4Query.c6_request' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms c6_request
 /--

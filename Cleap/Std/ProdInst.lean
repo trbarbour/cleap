@@ -56,7 +56,7 @@ variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [S
 inductive Good : Scope → Prod.L α β → Prop
   | mk {Γ : Scope} {a : α} {b : β} : Simulates.Good Γ a → Simulates.Good Γ b → Good Γ (.mk a b)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Prod.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Good ((i, a) :: Γ) (alts k)) → Good Γ (.choice i ars alts)
+      (∀ k a, nth ars k = some a → Good ((i, a) :: Γ) (alts k)) → Good Γ (.choice i ars alts)
   | fail {Γ : Scope} : Good Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Good Γ (.hole i)
   | guard {Γ : Scope} {g : ID} {c : Constraint} {x : Prod.L α β} : GuardOK Γ c → Good Γ x →
@@ -68,7 +68,7 @@ inductive Scoped : Scope → Prod.L α β → Prop
   | mk {Γ : Scope} {a : α} {b : β} : Simulates.Scoped Γ a → Simulates.Scoped Γ b →
       Scoped Γ (.mk a b)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Prod.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Scoped ((i, a) :: Γ) (alts k)) → Scoped Γ (.choice i ars alts)
+      (∀ k a, nth ars k = some a → Scoped ((i, a) :: Γ) (alts k)) → Scoped Γ (.choice i ars alts)
   | fail {Γ : Scope} : Scoped Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Scoped Γ (.hole i)
   | guard {Γ : Scope} {g : ID} {c : Constraint} {x : Prod.L α β} : c.Scoped Γ → Scoped Γ x →

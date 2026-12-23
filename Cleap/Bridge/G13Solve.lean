@@ -99,7 +99,7 @@ inductive Reason where
   | notNumber (path : List Nat)
   | condition (p : String) (used : List At)
   | alternative (p : String) (z : Name) (used : List At)
-  | otherField (path : List Nat) (given query : Nat) (used : List At)
+  | otherField (path : List Nat) (known query : Nat) (used : List At)
   | otherResult (used : List At)
   deriving Inhabited, Repr
 
@@ -159,7 +159,7 @@ field, the source's number there, and the proof of their equation (`h : given = 
 `given = t` on numbers). -/
 structure Field where
   path : List Nat
-  given : Expr
+  known : Expr
   term : Expr
   /-- Whether the equation is on numbers. -/
   onNat : Bool
@@ -170,10 +170,10 @@ def fieldsOfF : Nat → (path : List Nat) → (ty V R h : Expr) → MetaM (List 
   | 0, _, _, _, _, _ => tooDeep
   | n + 1, path, ty, V, R, h => do
     if (← whnfR ty).isConstOf ``Nat then
-      return [{ path, given := V, term := R, onNat := true, pf := h }]
+      return [{ path, known := V, term := R, onNat := true, pf := h }]
     let R ← whnfR R
     match R.getAppFnArgs with
-    | (``Val.ofNat, #[t]) => return [{ path, given := V, term := t, onNat := false, pf := h }]
+    | (``Val.ofNat, #[t]) => return [{ path, known := V, term := t, onNat := false, pf := h }]
     | (``Val.pair, #[a, b, x, y]) =>
       let l ← mkAppOptM ``fstV #[some a, some b]
       let r ← mkAppOptM ``sndV #[some a, some b]
@@ -193,8 +193,8 @@ def evalNat? (e : Expr) : MetaM (Option Nat) := do
 
 /-- The number of a given field: `some none` for an undefined one. -/
 def Field.num? (f : Field) : MetaM (Option (Option Nat)) := do
-  if f.onNat then return (← evalNat? f.given).map some
-  let v ← withTransparency .all <| whnf (← mkAppM ``numV? #[f.given])
+  if f.onNat then return (← evalNat? f.known).map some
+  let v ← withTransparency .all <| whnf (← mkAppM ``numV? #[f.known])
   match v.getAppFnArgs with
   | (``Option.none, _) => return some none
   | (``Option.some, #[_, n]) => return (← evalNat? n).map some
@@ -288,13 +288,13 @@ def fixOne (hs : Array Hyp) (fs : Array Found) : MetaM (Found ⊕ List Failure) 
       | some none =>
         fails := fails ++ [{
           why := .notNumber f.path
-          pf := ← mkAppM ``no_num #[f.pf, ← mkEqRefl (← mkAppM ``numV? #[f.given])]
+          pf := ← mkAppM ``no_num #[f.pf, ← mkEqRefl (← mkAppM ``numV? #[f.known])]
           about := some f.term }]
       | some (some n) =>
         let hn ← if f.onNat then pure f.pf
           else mkAppM ``num_of_eq #[f.pf, ← mkExpectedTypeHint
-            (← mkEqRefl (← mkAppM ``numV? #[f.given]))
-            (← mkEq (← mkAppM ``numV? #[f.given]) (← mkAppM ``Option.some #[mkNatLit n]))]
+            (← mkEqRefl (← mkAppM ``numV? #[f.known]))
+            (← mkEq (← mkAppM ``numV? #[f.known]) (← mkAppM ``Option.some #[mkNatLit n]))]
         match ← readEq fs n f.term hn (.field f.path) with
         | .fixes g => if fresh g then return .inl g
         | .fails e => fails := fails ++ [e]

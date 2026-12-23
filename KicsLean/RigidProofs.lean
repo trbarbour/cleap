@@ -72,10 +72,10 @@ section SemFacts
 variable {R β : Type} [NonDet R] [Semantics R β] [SemTarget R β]
 
 theorem sem_fail_ne {σ : Valuation} {v : β} : Semantics.sem σ (NonDet.fail : R) ≠ .value v := by
-  rw [SemTarget.sem_fail]; exact fun h => Sem.noConfusion h
+  rw [SemTarget.sem_fail]; nofun
 
 theorem sem_cut_ne {σ : Valuation} {v : β} : Semantics.sem σ (NonDet.cut : R) ≠ .value v := by
-  rw [SemTarget.sem_cut]; exact fun h => Sem.noConfusion h
+  rw [SemTarget.sem_cut]; nofun
 
 /-- A value of a choice comes from the branch `σ` chooses. -/
 theorem sem_choice_value {σ : Valuation} {i : ID} {ars : List Nat} {alts : Nat → R} {v : β}
@@ -84,7 +84,7 @@ theorem sem_choice_value {σ : Valuation} {i : ID} {ars : List Nat} {alts : Nat 
   rw [SemTarget.sem_choice] at h
   split at h
   · exact ⟨_, ‹_›, h⟩
-  · exact Sem.noConfusion h
+  · cases h
 
 /-- A value of a guard: the constraint holds. -/
 theorem sem_guard_value {σ : Valuation} {g : ID} {c : Constraint} {x : R} {v : β}
@@ -96,14 +96,14 @@ theorem sem_guard_value {σ : Valuation} {g : ID} {c : Constraint} {x : R} {v : 
 end SemFacts
 
 theorem choose_some {σ : Valuation} {i : ID} {ars : List Nat} {k : Nat}
-    (h : choose σ i ars = some k) : (σ i).index = k ∧ ars[k]? = some (σ i).arity := by
+    (h : choose σ i ars = some k) : (σ i).index = k ∧ nth ars k = some (σ i).arity := by
   unfold choose at h
   split at h
   · cases h; exact ⟨rfl, ‹_›⟩
   · cases h
 
 theorem choose_of {σ : Valuation} {i : ID} {ars : List Nat} {k : Nat}
-    (hk : (σ i).index = k) (ha : ars[k]? = some (σ i).arity) : choose σ i ars = some k := by
+    (hk : (σ i).index = k) (ha : nth ars k = some (σ i).arity) : choose σ i ars = some k := by
   unfold choose; subst hk; simp [ha]
 
 /-! ## Scope predicates -/
@@ -170,7 +170,7 @@ class ScopeShape (L : Type) [NonDet L] where
     Scope.Sub Γ Γ' → SW Gc Γ t → SW Gc Γ' t
   choice : ∀ {Gc : Scope → Constraint → Prop} {Γ : Scope} {i : ID} {ars : List Nat}
     {alts : Nat → L}, InScope Γ i →
-    (∀ k a, ars[k]? = some a → SW Gc ((i, a) :: Γ) (alts k)) →
+    (∀ k a, nth ars k = some a → SW Gc ((i, a) :: Γ) (alts k)) →
     SW Gc Γ (NonDet.choice i ars alts)
   fail : ∀ {Gc : Scope → Constraint → Prop} {Γ : Scope}, SW Gc Γ (NonDet.fail : L)
   cut : ∀ {Gc : Scope → Constraint → Prop} {Γ : Scope}, SW Gc Γ (NonDet.cut : L)
@@ -184,7 +184,7 @@ inductive N.L.SW (Gc : Scope → Constraint → Prop) : Scope → N.L → Prop
   | zero {Γ : Scope} : N.L.SW Gc Γ .zero
   | succ {Γ : Scope} {x : N.L} : N.L.SW Gc Γ x → N.L.SW Gc Γ (.succ x)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → N.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → N.L.SW Gc ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → N.L.SW Gc ((i, a) :: Γ) (alts k)) →
       N.L.SW Gc Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.SW Gc Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → N.L.SW Gc Γ (.hole i)
@@ -255,7 +255,7 @@ inductive Bool.L.SW (Gc : Scope → Constraint → Prop) : Scope → Bool.L → 
   | false {Γ : Scope} : Bool.L.SW Gc Γ .false
   | true {Γ : Scope} : Bool.L.SW Gc Γ .true
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Bool.L.SW Gc ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Bool.L.SW Gc ((i, a) :: Γ) (alts k)) →
       Bool.L.SW Gc Γ (.choice i ars alts)
   | fail {Γ : Scope} : Bool.L.SW Gc Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Bool.L.SW Gc Γ (.hole i)

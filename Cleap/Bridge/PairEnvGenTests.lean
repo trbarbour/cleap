@@ -194,11 +194,11 @@ end Cleap.Bridge.PairEnvGenTests
 
 /-- info: 'Cleap.Bridge.PairSourceNest.nestQ.source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairSourceNest.nestQ.source
-/-- info: 'Cleap.Bridge.PairEnvGenTests.shareQ.source' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGenTests.shareQ.source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGenTests.shareQ.source
-/-- info: 'Cleap.Bridge.PairEnvGenTests.failQ.source' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGenTests.failQ.source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGenTests.failQ.source
-/-- info: 'Cleap.Bridge.PairEnvGuardTests.guardQ.source' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuardTests.guardQ.source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuardTests.guardQ.source
 /-- info: 'Cleap.Std.ProdInst.instTypedShape' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdInst.instTypedShape
