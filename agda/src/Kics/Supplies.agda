@@ -8,7 +8,7 @@
 -- that can be demanded TOGETHER have different identities unless they are the
 -- same shared choice, and the choices that come in with the arguments are apart
 -- from the supply of the callee. The first rests on `siblings`. The second is
--- the premise `Apart`, which each caller owes; Kics.Collision shows what happens
+-- the premise `Apart`, which each caller owes; Kics.Counting shows what happens
 -- without it. That the translation keeps it is a question for CA4.
 module Kics.Supplies where
 
