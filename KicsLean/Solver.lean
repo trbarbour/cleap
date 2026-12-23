@@ -1,5 +1,7 @@
-import KicsLean.Linear
-theorem CleapLibraryModule.KicsLean.Solver.runtime : True := trivial
+module
+
+public import KicsLean.Linear
+public theorem CleapLibraryModule.KicsLean.Solver.runtime : True := trivial
 
 /-!
 # KicsLean.Solver: a checked driver, projection, and one optimisation (step C1, C1.2–C1.3)
@@ -22,7 +24,15 @@ Fourier–Motzkin step, which over the integers is not exact.
 **An optimisation** (`dropEntailed`, K14): drop the first atom when the rest derives it. Effect
 precondition: a derivation certificate that `checkDerive` accepts. It preserves `Models`
 (`dropEntailed_iff`); without the precondition it does not (`Cleap/Tests/Solver.lean`).
+
+**What this module promises** (step I15.3, N7), beside its laws: the bodies of `Leaf.store`,
+`Leaf.isClosed`, `Leaf.isUnresolved` and `update`, which state the laws, and of `solveW` and `solve`,
+because the reference solver, the closers and the indexed rounds prove their own laws by the
+driver's equations. `project` and `dropEntailed` are hidden: `project_iff` and `dropEntailed_iff`
+say all that a client needs, and the search for the pivot is private.
 -/
+
+public section
 
 namespace KicsLean.Linear
 
@@ -47,16 +57,16 @@ inductive Leaf where
 namespace Leaf
 
 /-- The store of a leaf that is not closed. -/
-def store : Leaf → Option (List Atom)
+@[expose] def store : Leaf → Option (List Atom)
   | closed => none
   | model _ Γ => some Γ
   | unresolved Γ => some Γ
 
-def isClosed : Leaf → Bool
+@[expose] def isClosed : Leaf → Bool
   | closed => true
   | _ => false
 
-def isUnresolved : Leaf → Bool
+@[expose] def isUnresolved : Leaf → Bool
   | unresolved _ => true
   | _ => false
 
@@ -67,7 +77,7 @@ returns the leaves and the budget left. Every solver call spends one unit of the
 the budget left by the first child of a split is what the second child gets: one account across a
 split, not one per branch. The depth `d` only makes the recursion structural; `solve` starts with
 `d = b`, and since each call lowers both, the depth never runs out first. -/
-def solveW (solver : List Atom → Verdict) : Nat → Nat → List Atom → List Leaf × Nat
+@[expose] def solveW (solver : List Atom → Verdict) : Nat → Nat → List Atom → List Leaf × Nat
   | 0, b, Γ => ([.unresolved Γ], b)
   | _ + 1, 0, Γ => ([.unresolved Γ], 0)
   | d + 1, b + 1, Γ =>
@@ -82,7 +92,7 @@ def solveW (solver : List Atom → Verdict) : Nat → Nat → List Atom → List
     | .unknown => ([.unresolved Γ], b)
 
 /-- **The checked driver** with budget `f`. -/
-def solve (solver : List Atom → Verdict) (f : Nat) (Γ : List Atom) : List Leaf :=
+@[expose] def solve (solver : List Atom → Verdict) (f : Nat) (Γ : List Atom) : List Leaf :=
   (solveW solver f f Γ).1
 
 /-- Every store of a leaf contains the original store. -/
@@ -253,11 +263,8 @@ theorem solve_leaves_le (solver : List Atom → Verdict) (f : Nat) (Γ : List At
 
 /-! ## Projection (K8) -/
 
-/-- The coefficient of variable `y`. -/
-def coeffAt (p : Lin) (y : Nat) : Int := p.coeffs.getD y 0
-
 /-- `ρ` with `y` set to `v`. -/
-def update (ρ : Nat → Int) (y : Nat) (v : Int) : Nat → Int := fun i => if i = y then v else ρ i
+@[expose] def update (ρ : Nat → Int) (y : Nat) (v : Int) : Nat → Int := fun i => if i = y then v else ρ i
 
 theorem dot_update : ∀ (cs : List Int) (ρ : Nat → Int) (y : Nat) (v : Int),
     dot cs (update ρ y v) = dot cs ρ + cs.getD y 0 * (v - ρ y)
@@ -283,41 +290,32 @@ theorem eval_update (p : Lin) (ρ : Nat → Int) (y : Nat) (v : Int) :
     p.eval (update ρ y v) = p.eval ρ + coeffAt p y * (v - ρ y) := by
   simp only [Lin.eval, dot_update, coeffAt]; omega
 
-theorem getD_addC : ∀ (cs ds : List Int) (y : Nat), (addC cs ds).getD y 0 = cs.getD y 0 + ds.getD y 0
-  | [], ds, y => by simp [addC]
-  | c :: cs, [], y => by simp [addC]
-  | c :: cs, d :: ds, 0 => by simp [addC]
-  | c :: cs, d :: ds, y + 1 => by simp only [addC, List.getD_cons_succ]; exact getD_addC cs ds y
-
-theorem getD_map_mul (k : Int) : ∀ (cs : List Int) (y : Nat), (cs.map (k * ·)).getD y 0 = k * cs.getD y 0
-  | [], y => by simp
-  | c :: cs, 0 => by simp
-  | c :: cs, y + 1 => by simp only [List.map_cons, List.getD_cons_succ]; exact getD_map_mul k cs y
-
-theorem coeffAt_sub (p q : Lin) (y : Nat) : coeffAt (p.sub q) y = coeffAt p y - coeffAt q y := by
-  simp only [coeffAt, Lin.sub, Lin.add, Lin.scale, getD_addC, getD_map_mul]; omega
-
-theorem coeffAt_scale (k : Int) (p : Lin) (y : Nat) : coeffAt (p.scale k) y = k * coeffAt p y := by
-  simp only [coeffAt, Lin.scale, getD_map_mul]
-
 /-- Substitute the pivot `p` (coefficient `s = ±1` of `y`) into `q`: `q - (a s) p`, with `a`
 the coefficient of `y` in `q`. -/
-def elimLin (y : Nat) (p : Lin) (s : Int) (q : Lin) : Lin := q.sub (p.scale (coeffAt q y * s))
+private def elimLin (y : Nat) (p : Lin) (s : Int) (q : Lin) : Lin := q.sub (p.scale (coeffAt q y * s))
 
-def elimAtom (y : Nat) (p : Lin) (s : Int) : Atom → Atom
+private def elimAtom (y : Nat) (p : Lin) (s : Int) : Atom → Atom
   | .le q => .le (elimLin y p s q)
   | .eq q => .eq (elimLin y p s q)
 
-theorem coeffAt_elim {y : Nat} {p : Lin} {s : Int} (hp : coeffAt p y = s) (hs : s * s = 1) (q : Lin) :
-    coeffAt (elimLin y p s q) y = 0 := by
-  simp only [elimLin, coeffAt_sub, coeffAt_scale, hp, Int.mul_assoc, hs, Int.mul_one, Int.sub_self]
+-- Private lemmas and no equation lemmas of the hidden definitions, as in `KicsLean.Linear`.
+private theorem elimLin_def (y : Nat) (p : Lin) (s : Int) (q : Lin) :
+    elimLin y p s q = q.sub (p.scale (coeffAt q y * s)) := rfl
+private theorem elimAtom_le (y : Nat) (p : Lin) (s : Int) (q : Lin) :
+    elimAtom y p s (.le q) = .le (elimLin y p s q) := rfl
+private theorem elimAtom_eq (y : Nat) (p : Lin) (s : Int) (q : Lin) :
+    elimAtom y p s (.eq q) = .eq (elimLin y p s q) := rfl
 
-theorem eval_elim (y : Nat) (p : Lin) (s : Int) (q : Lin) (ρ : Nat → Int) :
+private theorem coeffAt_elim {y : Nat} {p : Lin} {s : Int} (hp : coeffAt p y = s) (hs : s * s = 1) (q : Lin) :
+    coeffAt (elimLin y p s q) y = 0 := by
+  simp only [elimLin_def, coeffAt_sub, coeffAt_scale, hp, Int.mul_assoc, hs, Int.mul_one, Int.sub_self]
+
+private theorem eval_elim (y : Nat) (p : Lin) (s : Int) (q : Lin) (ρ : Nat → Int) :
     (elimLin y p s q).eval ρ = q.eval ρ - coeffAt q y * s * p.eval ρ := by
-  simp only [elimLin, Lin.eval_sub, Lin.eval_scale]
+  simp only [elimLin_def, Lin.eval_sub, Lin.eval_scale]
 
 /-- The first equality whose coefficient of `y` is `1` or `-1`, its sign, and the rest. -/
-def pick (y : Nat) : List Atom → Option (Lin × Int × List Atom)
+private def pick (y : Nat) : List Atom → Option (Lin × Int × List Atom)
   | [] => none
   | a :: Γ =>
     match a with
@@ -327,7 +325,12 @@ def pick (y : Nat) : List Atom → Option (Lin × Int × List Atom)
       else (pick y Γ).map fun (p', s, r) => (p', s, a :: r)
     | .le _ => (pick y Γ).map fun (p', s, r) => (p', s, a :: r)
 
-theorem pick_spec (y : Nat) : ∀ (Γ : List Atom) {p : Lin} {s : Int} {r : List Atom},
+private theorem pick_eq (y : Nat) (p : Lin) (Γ : List Atom) : pick y (.eq p :: Γ) =
+    if coeffAt p y = 1 then some (p, 1, Γ)
+    else if coeffAt p y = -1 then some (p, -1, Γ)
+    else (pick y Γ).map fun (p', s, r) => (p', s, .eq p :: r) := rfl
+
+private theorem pick_spec (y : Nat) : ∀ (Γ : List Atom) {p : Lin} {s : Int} {r : List Atom},
     pick y Γ = some (p, s, r) →
       Atom.eq p ∈ Γ ∧ coeffAt p y = s ∧ s * s = 1 ∧ (∀ a ∈ r, a ∈ Γ) ∧ (∀ a ∈ Γ, a = .eq p ∨ a ∈ r)
   | [], _, _, _, h => by cases h
@@ -357,7 +360,7 @@ theorem pick_spec (y : Nat) : ∀ (Γ : List Atom) {p : Lin} {s : Int} {r : List
     cases a with
     | le q => exact tail h
     | eq q =>
-      simp only [pick] at h
+      simp only [pick_eq] at h
       split at h
       · rename_i h1
         simp only [Option.some.injEq, Prod.mk.injEq] at h
@@ -382,19 +385,19 @@ theorem pick_spec (y : Nat) : ∀ (Γ : List Atom) {p : Lin} {s : Int} {r : List
 def project (y : Nat) (Γ : List Atom) : Option (List Atom) :=
   (pick y Γ).map fun (p, s, r) => r.map (elimAtom y p s)
 
-theorem holds_elim_iff {y : Nat} {p : Lin} {s : Int} {ρ : Nat → Int} (hp0 : p.eval ρ = 0) (a : Atom) :
+private theorem holds_elim_iff {y : Nat} {p : Lin} {s : Int} {ρ : Nat → Int} (hp0 : p.eval ρ = 0) (a : Atom) :
     (elimAtom y p s a).holds ρ ↔ a.holds ρ := by
   cases a with
-  | le q => simp only [elimAtom, Atom.holds, eval_elim, hp0, Int.mul_zero, Int.sub_zero]
-  | eq q => simp only [elimAtom, Atom.holds, eval_elim, hp0, Int.mul_zero, Int.sub_zero]
+  | le q => simp only [elimAtom_le, Atom.holds, eval_elim, hp0, Int.mul_zero, Int.sub_zero]
+  | eq q => simp only [elimAtom_eq, Atom.holds, eval_elim, hp0, Int.mul_zero, Int.sub_zero]
 
-theorem holds_update_of_coeff_zero {y : Nat} {ρ : Nat → Int} {v : Int} {a : Atom}
+private theorem holds_update_of_coeff_zero {y : Nat} {ρ : Nat → Int} {v : Int} {a : Atom}
     (h : coeffAt a.lin y = 0) : a.holds (update ρ y v) ↔ a.holds ρ := by
   cases a with
   | le q => simp only [Atom.lin] at h; simp only [Atom.holds, eval_update, h, Int.zero_mul, Int.add_zero]
   | eq q => simp only [Atom.lin] at h; simp only [Atom.holds, eval_update, h, Int.zero_mul, Int.add_zero]
 
-theorem coeffAt_elimAtom {y : Nat} {p : Lin} {s : Int} (hp : coeffAt p y = s) (hs : s * s = 1)
+private theorem coeffAt_elimAtom {y : Nat} {p : Lin} {s : Int} (hp : coeffAt p y = s) (hs : s * s = 1)
     (a : Atom) : coeffAt (elimAtom y p s a).lin y = 0 := by
   cases a <;> exact coeffAt_elim hp hs _
 
@@ -402,7 +405,7 @@ theorem coeffAt_elimAtom {y : Nat} {p : Lin} {s : Int} (hp : coeffAt p y = s) (h
 except at `y` exactly when `ρ` models the projected store, which does not mention `y`. -/
 theorem project_iff {y : Nat} {Γ Γ' : List Atom} (h : project y Γ = some Γ') (ρ : Nat → Int) :
     (∃ v, Models (update ρ y v) Γ) ↔ Models ρ Γ' := by
-  simp only [project] at h
+  unfold project at h
   cases hq : pick y Γ with
   | none => simp [hq] at h
   | some t =>
@@ -437,32 +440,19 @@ def dropEntailed (c : Comb) : List Atom → List Atom
   | a :: Δ => if checkDerive Δ a c then Δ else a :: Δ
   | [] => []
 
+private theorem dropEntailed_cons (c : Comb) (a : Atom) (Δ : List Atom) :
+    dropEntailed c (a :: Δ) = if checkDerive Δ a c then Δ else a :: Δ := rfl
+
 /-- **T8.** The optimisation preserves the model relation. -/
 theorem dropEntailed_iff (c : Comb) (Γ : List Atom) (ρ : Nat → Int) :
     Models ρ (dropEntailed c Γ) ↔ Models ρ Γ := by
   cases Γ with
   | nil => rfl
   | cons a Δ =>
-    simp only [dropEntailed]
+    simp only [dropEntailed_cons]
     split
     · rename_i hc
       exact ⟨fun h => Models.cons.mpr ⟨checkDerive_sound hc h, h⟩, fun h => (Models.cons.mp h).2⟩
     · exact Iff.rfl
-
-/-! ## Axioms (pinned) -/
-
-/-- info: 'KicsLean.Linear.solve_models_iff' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms solve_models_iff
-/-- info: 'KicsLean.Linear.solve_leaves_le' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms solve_leaves_le
-
-/-- info: 'KicsLean.Linear.project_iff' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms project_iff
-
-/-- info: 'KicsLean.Linear.dropEntailed_iff' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms dropEntailed_iff
-
-/-- info: 'KicsLean.Linear.solve' does not depend on any axioms -/
-#guard_msgs in #print axioms solve
 
 end KicsLean.Linear

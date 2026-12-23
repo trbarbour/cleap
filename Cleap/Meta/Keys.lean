@@ -50,6 +50,20 @@ theorem choice2_keys {α : Type} [KicsLean.NonDet α] [KicsLean.KeyShape α] {σ
     | 1, _ => hb ()
     | _ + 2, _ => KicsLean.KeyS.fail
 
+/-- **`<|>` whose sides have guards** (step P23.1): each side with its own region, under its own
+decision (doc/TASK-P23.md K1). The regions needn't be disjoint: only one side is on the σ-path, so
+one key with two payloads on two sides is no fault (K3). -/
+theorem choice2_keys_sides {α : Type} [KicsLean.NonDet α] [KicsLean.KeyShape α]
+    {σ : KicsLean.Valuation} {K : KicsLean.ID → Option KicsLean.LinAtom} {U V : KicsLean.Region}
+    {i : KicsLean.ID} {a b : Unit → α}
+    (ha : ∀ u, KicsLean.choose σ i [0, 0] = some 0 → KicsLean.KeyS σ K U (a u))
+    (hb : ∀ u, KicsLean.choose σ i [0, 0] = some 1 → KicsLean.KeyS σ K V (b u)) :
+    KicsLean.KeyS σ K (KicsLean.Region.union U V) (choice2 i a b) :=
+  KicsLean.KeyS.choice fun
+    | 0, h => KicsLean.KeyS.sub (.inl (.refl U)) (ha () h)
+    | 1, h => KicsLean.KeyS.sub (.inr (.refl V)) (hb () h)
+    | _ + 2, _ => KicsLean.KeyS.fail
+
 end Cleap
 
 namespace Cleap.Meta
@@ -517,6 +531,19 @@ partial def callArgs (heads : Array Name) (frame : Array Expr) (e : Expr) (acc :
   | .mdata _ b => callArgs heads frame b acc
   | _ => acc
 
+/-- The closed subterms of `e` that are applications, outermost first, except inside a value already
+in the frame (step P23.1): where a value read by an atom and by the body it guards is found. -/
+partial def closedApps (frame : Array Expr) (e : Expr) (acc : Array Expr) : Array Expr :=
+  if frame.contains e then acc else
+  match e with
+  | .app .. =>
+    let acc := if e.hasLooseBVars || acc.contains e then acc else acc.push e
+    e.getAppArgs.foldl (init := acc) fun acc a => closedApps frame a acc
+  | .lam _ _ b _ => closedApps frame b acc
+  | .letE _ _ v b _ => closedApps frame b (closedApps frame v acc)
+  | .mdata _ b => closedApps frame b acc
+  | _ => acc
+
 /-- How many times `e` occurs in `t` (as a subterm, counting nested occurrences). -/
 partial def occurrences (e t : Expr) : Nat :=
   if t == e then 1 else
@@ -546,9 +573,10 @@ def rigidHeads : Array Name :=
 /-- **The origins of a goal `KeyS σ K R t`**: the guarded values `t` passes into calls that are
 not in the frame. An origin is read off the term: the lift inlines a `let`, so a value bound
 once appears as one closed subterm, the same term (with the same supply sites) at each of its
-reads (Y3, see `shareGoal`). -/
-def origins (env : Environment) (heads : Array Name) (g : MVarId) (recs : Array Name := #[]) :
-    MetaM (Array Expr) :=
+reads (Y3, see `shareGoal`). With `reads` (step P23.1) the guarded values that `t` reads more than
+once anywhere come first, so that an atom's operand is shared with the body it guards. -/
+def origins (env : Environment) (heads : Array Name) (g : MVarId) (recs : Array Name := #[])
+    (reads : Bool := false) : MetaM (Array Expr) :=
   g.withContext do
     let ty ← whnfR (← instantiateMVars (← g.getType))
     unless ty.isAppOfArity ``KicsLean.KeyS 7 do return #[]
@@ -571,6 +599,9 @@ def origins (env : Environment) (heads : Array Name) (g : MVarId) (recs : Array 
     let cands := if cleap.test.keysRecursiveLast.get (← getOptions) then
         cands.filter (!isRec ·) ++ cands.filter isRec
       else cands.filter isRec ++ cands.filter (!isRec ·)
+    let cands := if reads then
+        (closedApps frame t #[]).filter (fun a => a != t && occurrences a t > 1) ++ cands
+      else cands
     cands.filterM fun a => do
       unless mayPost (heads ++ recs) a do return false
       let aty ← whnf (← inferType a)
@@ -596,10 +627,10 @@ environments is two terms as well (different supplies or arguments), so it is ne
 one origin. The origin comes from the binding, as the inlined term; step V13's sharing identity
 (`G.eq_def`) would name it before inlining, when available. -/
 partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g : MVarId)
-    (recs : Array Name := #[]) : MetaM (List MVarId) := do
+    (recs : Array Name := #[]) (reads : Bool := false) : MetaM (List MVarId) := do
   if fuel == 0 then return [g]
   let (_, g) ← g.intros
-  let os ← origins env heads g recs
+  let os ← origins env heads g recs reads
   let some a := os[0]? | return [g]
   g.withContext do
     let ty ← whnfR (← instantiateMVars (← g.getType))
@@ -642,8 +673,8 @@ partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g :
         let (_, hf') ← (← hf.assert (← mkFreshUserName `hfr) pty pr).intro1
         hf := hf'
       pure hf
-    let hfs ← shareGoal env heads (fuel - 1) hf recs
-    let has ← shareGoal env heads (fuel - 1) ha recs
+    let hfs ← shareGoal env heads (fuel - 1) hf recs reads
+    let has ← shareGoal env heads (fuel - 1) ha recs reads
     return hfs ++ has ++ [hd, hs]
 
 /-- The functions with keys among the walk's lemmas (`f.keys ↦ f`), and the tier 2 combinators
@@ -707,7 +738,8 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
     throwError (KeysReason.encodeWith (.walk c "") (← c.note msg))
   Tactic.replaceMainGoal []
 
-@[tactic keysSharedTac] def evalKeysShared : Tactic.Tactic := fun stx => do
+/-- The first two attempts of `cleap_keys_shared` (step P14). -/
+def keysSharedWalk (stx : Syntax) : Tactic.TacticM Unit := do
   let ls : Array Ident := stx[2].getSepArgs.map (⟨·⟩)
   let recIds : Array Ident :=
     if stx[4].getNumArgs == 0 then #[] else stx[4][2].getSepArgs.map (⟨·⟩)
@@ -746,6 +778,40 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
         let msg := m!"{fixedFrameMsg}: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
         throwError (KeysReason.encodeWith (.fixedFrame b "") (← MonoTac.noteBinder b msg))
       throw ex
+
+/-- **The walk with a region for each side of a choice** (step P23.1): the lemma `choice2_keys` gives
+both sides one region. Where that region is open (the choice is the body of a guard), the first side
+fixes it, and the other side's guards, at sites of their own, are outside it. `choice2_keys_sides`
+gives each side its own. The guarded values read more than once are shared first (`origins`). -/
+def keysSidesWalk (stx : Syntax) : Tactic.TacticM Unit := do
+  let ls : Array Ident := #[mkCIdent ``Cleap.choice2_keys_sides] ++ stx[2].getSepArgs.map (⟨·⟩)
+  let recIds : Array Ident :=
+    if stx[4].getNumArgs == 0 then #[] else stx[4][2].getSepArgs.map (⟨·⟩)
+  let heads := keysHeads (← ls.mapM fun l => realizeGlobalConstNoOverloadWithInfo l)
+  let recs ← recIds.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
+  for g in ← shareGoal (← getEnv) heads 8 (← Tactic.getMainGoal) recs (reads := true) do
+    if ← g.isAssigned then continue
+    Tactic.setGoals [g]
+    keysWalk ls
+  Tactic.setGoals []
+
+/-- The attempts of `cleap_keys_shared`, in order: those of step P14, then the walk with a region
+for each side (step P23.1), only for a goal with a choice. A proof found before step P23 is found
+first and is the same; the error of a goal that no attempt closes is still the first attempt's. A
+fault or a limit met by the last attempt is reported, never hidden. -/
+@[tactic keysSharedTac] def evalKeysShared : Tactic.Tactic := fun stx => do
+  let s ← saveState
+  try keysSharedWalk stx
+  catch ex =>
+    s.restore
+    let ordinary (e : Exception) : Bool :=
+      (ConnReason.classify e.toMessageData "" false false : KeysReason).kind == .ordinary
+    let goal ← instantiateMVars (← (← Tactic.getMainGoal).getType)
+    unless ordinary ex && (goal.find? (·.isConstOf ``Cleap.choice2)).isSome do throw ex
+    try keysSidesWalk stx
+    catch ex' =>
+      s.restore
+      if ordinary ex' then throw ex else throw ex'
 
 /-- `KeyS σ K R t`. -/
 def keysExpr (σ K R t : Expr) : MetaM Expr :=

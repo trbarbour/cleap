@@ -1,8 +1,8 @@
-# Report: step I15 (Lean modules: the experiment checked in, the tools)
+# Report: step I15 (Lean modules: the experiment, the tools, one converted group)
 
 22 December 2026 · Claude for Timothy Barbour · Brief `doc/TASK-I15.md` · Trace `doc/trace/I15.md`
 
-Parts I15.1 and I15.2. Part I15.3, which converts a group of `KicsLean`, lands last in the round, alone.
+Sections 2 to 4 are parts I15.1 and I15.2 (PR 333); section 5 is I15.3, the converted group.
 
 ## 1. Summary
 
@@ -11,6 +11,7 @@ Parts I15.1 and I15.2. Part I15.3, which converts a group of `KicsLean`, lands l
 - The remedy is small: a private lemma that says what `f` is, proved by `rfl` or, for a function without recursion, by `unfold f; rfl`. The laws use that lemma.
 - The Python scripts share one reader of module headers, held to Lean's own parser. An import that it doesn't understand is an error.
 - "The body isn't available" is an answer of its own, and the audit and the coverage check refuse to start without every body.
+- **`KicsLean.Linear` and `KicsLean.Solver` are now modules** (section 5). Thirteen bodies are exposed, each with its reason; the rest are hidden, and a check holds that no hidden one is given away. No file above them had to change. An edit of a hidden body in `Linear` no longer rebuilds `Solver`. **It still rebuilds every legacy client**, so this group alone saves almost nothing: the saving comes only as the clients are converted.
 
 ## 2. The experiment (I15.1)
 
@@ -81,10 +82,49 @@ From a legacy file every body is there. With `import all A` those of `A` are, an
 
 **Where this differs from the brief.** Its table gives A B C for a proof edit with a legacy C, and calls a hidden body's edit A without condition. Both depend on the equation lemma: without it the first is A C, and with it the second is A B C.
 
-## 5. For I15.3 and after
+## 5. The converted group (I15.3)
 
-- **The proposed group is `KicsLean.Linear` and `KicsLean.Solver`**, with no import of ours below them. `Solver` is a client of `Linear`'s laws. The brief asks for a third module below that; the next one, `KicsLean.Constrained`, needs `KicsLean.Accumulated` and most of the runtime converted first. Splitting `Solver` into its functions and their laws would give the third.
-- Both files prove most of their laws by `simp` or `rw` with the names of definitions. **Adding `module` alone would hide the bodies from clients' proofs and stop hardly any rebuild.** For each definition whose body should be free to change, the group needs the private lemma of section 2.
-- The library facts of step I9 are theorems named after the module (`CleapLibraryModule...`). In a module they have to be `public`, and the inventory's text reader must accept that form.
-- The walks of `#audit_generated`, `PairTarget` and the case compiler should call `requireBodies` or use `bodyOf`.
-- **What a generator needs before it can be split into laws and code:** its laws in a module that holds no `meta` definition; its generated definitions free of `simp [f]` proofs beside them, or with a lemma of their own; clients that say `meta import`, and not `public meta import`; and everything it imports converted, which today includes `Cleap/Category.lean`.
+**The group (N6).** `KicsLean.Linear` (the checked rules of linear arithmetic) and `KicsLean.Solver` (the driver, a client of `Linear`'s laws). Nothing of ours is imported below them. The third module, below `Solver`, is a new test, `Cleap/Tests/I15Client.lean`: every present client also imports files that aren't converted, and splitting `Solver` to obtain a third would have been a change for the count's sake.
+
+**What is promised (N7).** The statements of both files, and these bodies. Everything else is hidden from a client that is a module.
+
+| Exposed | Reason |
+| --- | --- |
+| `dot`, `Lin.eval`, `Atom.lin`, `Atom.holds`, `Models`, `envOf` | The meaning of a store. The laws are stated in them, and a client that uses a law has to unfold them to say anything of numbers |
+| `coeffAt`, `update` | The same, for the law of `project` |
+| `Leaf.store`, `Leaf.isClosed`, `Leaf.isUnresolved` | The driver's laws are stated in them |
+| `solveW`, `solve` | `RefSolver`, `IntervalRefine`, `ExtremalCloser`, `IndexedRounds` and the tests prove laws of their own by the driver's equations |
+
+- **Hidden:** the arithmetic of `Lin` (`add`, `scale`, `sub`, `var`, `const'`, `isConst`, `addC`), `combine`, `onlyEqs`, the checkers `checkDerive`, `checkClose`, `checkModel`, `splitAtoms`, and `project` and `dropEntailed`. Each has laws that say what a client needs.
+- **Private:** the search for a pivot and its lemmas (`pick`, `elimLin`, `elimAtom` and six laws), and `Lin.dot_replicate_zero`. Nothing outside used them.
+- **There is no `import all`** in the group or its test.
+- `coeffAt` and its laws moved from `Solver` to `Linear`, with their names, because their proofs need the hidden bodies of `Lin`. Otherwise `Solver` would have needed `import all`.
+- Three legacy files unfold bodies that are now hidden: `IntervalCloser` (`combine`, `checkClose`, `Lin.add`, `Lin.scale`), `RefSolver` (`splitAtoms`, `Lin`'s arithmetic, `addC`) and `AtomTheory` (`Lin`'s arithmetic, `addC`). They compile as before, since a legacy file sees every body. They need laws before they are converted.
+
+**What a client sees (T4).** In `Cleap/Tests/I15Client.lean` five theorems use the laws and the exposed bodies. Six attempts at what is hidden fail, and the pinned messages give the reason: `rfl` ("not unfolded because their definition is not exposed"), `simp only [Lin.add]` ("Expected a definition with an exposed body"), `unfold`, `decide` on a checker, and two private names.
+
+**No hidden body is given away.** `scripts/module_files.py` (check CH2) reads the compiled public file of every converted module and refuses an equation lemma of a hidden or private definition (section 2). It found none in the three files, and its tests make it find one of each kind. The two files needed sixteen private lemmas for this.
+
+**What Lake builds (observed on this tree).** Edits of `Linear` or `Solver`, artifact cache off, in a copy that holds `KicsLean` and the new client. `Constrained` is the smallest legacy client.
+
+| Edit | Built |
+| --- | --- |
+| `Linear`: the hidden body of `Lin.var` | `Linear`, `Constrained` |
+| `Linear`: a new private lemma, which also moves the lines below it | `Linear`, `Constrained` |
+| `Solver`: a new private definition | `Solver`, `Constrained` |
+| `Linear`: the exposed body of `envOf` | `Linear`, `Solver`, `I15Client`, `Constrained` (whose proof then fails, as it should) |
+| `Linear`: a new public theorem | `Linear`, `Solver`, `I15Client`, `Constrained` |
+
+So the private edits stop at the modules and not at a legacy client. No time was measured, and none is claimed.
+
+**The audit, the inventory and the evidence (T5).** The verdicts are those of `main` at 1f11ddf. The audit finds no violation (32427 declarations; before, 32428), with the same two uses of `Classical.choice`, 151 waived findings and 246 library modules. The number of declarations that R9 checks went from 47768 to 47748. The names of the two files, compared before and after, differ only by the private lemmas above and by lemmas that Lean makes itself (equation, matcher and proof lemmas). The inventory has one module more, the test. Coverage prints the same figures line for line (5877 declarations, 21495 proofs, 73 types, 27451 pairs), and all 521 pin files agree without an edit. The new test is one more module among those it reads.
+
+**Missing bodies (N5).** The generators, `#audit_generated`, `PairTarget` and the case compiler are unchanged, against the note in the first version of this section. Two reasons: the brief puts the generators out of its scope, and the case can't arise. They are legacy files, a module can't import a legacy file, and a legacy file is given every body. Check CH2 keeps this true: a file that is a module and reads bodies must import `Cleap.Meta.Body`. The audit and the coverage check, whose verdict covers the whole tree, test it when they run. **The limit:** CH2 sees that the file imports it, not that it uses it well.
+
+**Small things that a conversion needs.** `experimental.module = true` in `lakefile.toml`, for the package. The library marker is `public theorem`, which the inventory's reader now accepts. `#print axioms` is refused in a module, so the group's eight axiom pins moved to `Cleap/Tests/Solver.lean`, unchanged.
+
+## 6. What next
+
+- **The next closed group is `KicsLean.Core`, `KicsLean.Order`, `KicsLean.Lifted` and `KicsLean.Search`** (about 1500 lines), with no import of ours below them. Every other file of the runtime is above it. It has hardly any `simp` or `rw` with a definition's name, but most of its bodies would have to be exposed: the generated programs and their proofs compute with them. So it opens the way for the files above more than it saves itself. `KicsLean.Meaning`, `KicsLean.WellScoped` and `KicsLean.Agreement` come next.
+- **I propose not to convert more before a reason beyond build time, or a measured one, is given.** A conversion pays only when the whole chain from the edited file to its costly clients is converted, and the costly clients are the generated ones.
+- **What a generator needs before it can be split into laws and code:** its laws in a module that holds no `meta` definition; its generated definitions free of `simp [f]` proofs beside them, or with a lemma of their own; clients that say `meta import`, and not `public meta import`; `requireBodies` or `bodyOf` where it reads a body; and everything it imports converted, which today includes `Cleap/Category.lean`.

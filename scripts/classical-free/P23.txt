@@ -1,0 +1,2 @@
+# Step P23 (doc/TASK-P23.md): the tests of keys for a guard in a side of a choice.
+Cleap/Bridge/P23Tests.lean

@@ -213,6 +213,7 @@ import Cleap.Bridge.P19Tests
 import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P21Tests
 import Cleap.Bridge.P22Tests
+import Cleap.Bridge.P23Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -361,6 +362,7 @@ import Cleap.Tests.Exhibits
 import Cleap.Tests.Fairness
 import Cleap.Tests.Grounding
 import Cleap.Tests.I14Narrow
+import Cleap.Tests.I15Client
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
