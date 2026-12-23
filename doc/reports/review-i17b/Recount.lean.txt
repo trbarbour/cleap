@@ -1,0 +1,88 @@
+-- Reviewer's program (doc/REVIEW-I17B.md); kept as text, so that no build or inventory takes it for a module.
+import Lean
+/-! Reviewer's own recount. `Dump.lean MODULES CERT|- OUT`: for every project constant (unsafe and partial ones too),
+its module, safety, kind, axioms, and the constants through which `Classical.choice` is entered. Written without reuse of
+Scope/Rebuild/Verify. With CERT the bodies are the certificate's, and it is compared with the tree strictly. -/
+open Lean
+
+unsafe def go (e : Expr) (s : PtrSet Expr × NameSet) : PtrSet Expr × NameSet :=
+  if s.1.contains e then s else
+  let s := (s.1.insert e, s.2)
+  match e with
+  | .const n _ => (s.1, s.2.insert n)
+  | .app f a => go a (go f s)
+  | .lam _ t b _ | .forallE _ t b _ => go b (go t s)
+  | .letE _ t v b _ => go b (go v (go t s))
+  | .mdata _ b => go b s
+  | .proj n _ b => go b (s.1, s.2.insert n)
+  | .lit (.natVal _) => (s.1, s.2.insert ``Nat)
+  | .lit (.strVal _) => (s.1, s.2.insert ``String.ofList |>.insert ``Char.ofNat)
+  | _ => s
+
+def exprs (ci : ConstantInfo) : List Expr := ci.type :: match ci with
+  | .defnInfo d => [d.value] | .thmInfo t => [t.value] | .opaqueInfo o => [o.value]
+  | .recInfo r => r.rules.map (·.rhs) | _ => []
+
+unsafe def uses (ci : ConstantInfo) : NameSet := Id.run do
+  let mut s : PtrSet Expr × NameSet := (mkPtrSet, {})
+  for e in exprs ci do s := go e s
+  let mut u := s.2
+  match ci with
+  | .inductInfo i => for c in i.ctors ++ i.all do u := u.insert c
+  | .ctorInfo c => u := u.insert c.induct
+  | .recInfo r => for c in r.all do u := u.insert c
+  | _ => pure ()
+  return u
+
+def reach (rev : Std.HashMap Name (Array Name)) (a : Name) : NameSet := Id.run do
+  let mut seen : NameSet := ({} : NameSet).insert a
+  let mut q := #[a]
+  while !q.isEmpty do
+    let n := q.back!; q := q.pop
+    for m in rev.getD n #[] do
+      unless seen.contains m do seen := seen.insert m; q := q.push m
+  return seen
+
+def strictSame (a b : ConstantInfo) : Bool :=
+  a.levelParams == b.levelParams && (exprs a).length == (exprs b).length
+    && ((exprs a).zip (exprs b)).all fun (x, y) => Expr.equal x y
+
+unsafe def main (args : List String) : IO UInt32 := do
+  let [mods, cert, out] := args | return 2
+  initSearchPath (← findSysroot)
+  let ms ← IO.FS.lines mods
+  let env ← importModules (ms.map fun m => { module := m.toName }) {} (loadExts := false)
+  let consts : Array ConstantInfo ← if cert == "-" then
+      pure (env.constants.fold (init := #[]) fun a _ c => a.push c)
+    else pure (← readModuleData cert).1.constants
+  if cert != "-" then
+    let mut d := #[]
+    for c in consts do
+      match env.find? c.name with
+      | none => d := d.push s!"foreign {c.name}"
+      | some t => unless strictSame c t do d := d.push s!"differs {c.name}"
+    IO.println s!"{consts.size} certificate constants; {d.size} not strictly the tree's: {d.toList.take 60}"
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  let mut doors : Array Name := #[]
+  let mut have_ : NameSet := {}
+  for c in consts do
+    have_ := have_.insert c.name
+    for u in (uses c).toList do
+      rev := rev.alter u fun | none => some #[c.name] | some a => some (a.push c.name)
+      if u == ``Classical.choice && c.name != u then doors := doors.push c.name
+  let axs := consts.filterMap fun c => if c matches .axiomInfo _ then some c.name else none
+  let undecl := rev.fold (init := #[]) fun a u by_ => if have_.contains u then a else a.push (u, by_[0]!)
+  IO.println s!"axioms {axs}\nused but not declared: {undecl.size} {undecl.toList.take 10}\ndirect users of choice: {doors}"
+  let rA := axs.map fun a => (a, reach rev a)
+  let rD := doors.map fun a => (a, reach rev a)
+  let h ← IO.FS.Handle.mk out .write
+  for c in consts do
+    let some i := env.getModuleIdxFor? c.name | continue
+    let m := env.header.moduleNames[i.toNat]!
+    if [`Init, `Std, `Lean, `Lake, `Conservativity].contains m.getRoot then continue
+    let k := match c with | .thmInfo _ => "thm" | .axiomInfo _ => "axiom" | .defnInfo _ => "def" | .opaqueInfo _ => "opaque" | _ => "ind"
+    let s := if c.isUnsafe then "unsafe" else if c.isPartial then "partial" else "safe"
+    let f (r : Array (Name × NameSet)) := " ".intercalate ((r.filterMap fun (a, s) => if s.contains c.name then some (toString a) else none).qsort (· < ·)).toList
+    h.putStrLn s!"{c.name}\t{m}\t{s}\t{k}\t{f rA}\t{f rD}"
+  h.flush
+  return 0

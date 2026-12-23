@@ -1,0 +1,18 @@
+-- Reviewer's program (doc/REVIEW-I17B.md); kept as text. Finding 1: the user's part of a name without an axiom.
+import Lean
+open Lean
+def userOf : Name → Name
+  | .anonymous => .anonymous
+  | .str p s => .str (userOf p) s
+  | .num p i => if isPrivatePrefix (.num p i) then .anonymous else .num (userOf p) i
+#print axioms userOf
+#print axioms privateToUserName?
+#eval show CoreM Unit from do
+  let mut k : Nat := 0
+  let mut priv : Nat := 0
+  for (n, _) in (← getEnv).constants.map₁ do
+    k := k + 1
+    if isPrivateName n then priv := priv + 1
+    let v : Name := (privateToUserName? n).getD n
+    unless userOf n == v do throwError "{n}"
+  logInfo m!"{k} names agree, {priv} of them private"
