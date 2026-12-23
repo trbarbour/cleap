@@ -1,0 +1,10 @@
+# The inductive types that `con-ron` declines to judge, one on a line (step I21.4; SK1 in doc/CHECKS.md).
+# Exact: `second_kernel.py` asks `con-ron` for its own list and requires that it is this one, so a new one fails, and one
+# that it has learnt to judge fails too. What depends on them is checked by Lean's own kernel alone; `coverage.tsv` says
+# how much that is, by module, and no root of `roots.txt` may be among it.
+#
+# All three are lifted types whose constructor for a pending choice takes a function into the type (a reflexive type),
+# in a mutual group or nested in a list. The model that `con-ron` builds has no place for the two together. Fixtures of tests only.
+Cleap.Tests.RegressTypes.Ev.L
+Cleap.Tests.RegressTypes.Tree.L
+Cleap.Bridge.E5Registration.Ev.L
