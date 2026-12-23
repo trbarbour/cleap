@@ -4,6 +4,9 @@ coin+coin exhausted 0 1 1 2
 ignore-coin exhausted 1
 ignore-failure exhausted 1
 let-x=coin-in-(x,x) exhausted (0,0) (1,1)
+let-x=failure-in-1 exhausted 1
+(coin,coin) exhausted (0,0) (0,1) (1,0) (1,1)
+let-x=(0?0)-in-(x,x) exhausted (0,0) (0,0)
 double-coin exhausted 0 2
 twice-coin exhausted 0 2
 upTo-3 exhausted 0 1 2 3

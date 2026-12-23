@@ -36,6 +36,11 @@ agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '
 # would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
 grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
+# The source meaning is a second opinion on the runtime only while it doesn't use it (step CA2; L15).
+if used=$(grep -rnE '^ *(open )?import ' src/Meaning | grep -vE 'import (Kics\.(Base|Bag)|Meaning\.[A-Za-z]+)( |$)'); then
+  fail "src/Meaning imports more than Kics.Base, Kics.Bag and itself: $used"
+fi
+
 mapfile -t good < <(agda_files src)
 [ "${#good[@]}" -gt 0 ] || fail "no Agda file under agda/src"
 for f in "${good[@]}"; do

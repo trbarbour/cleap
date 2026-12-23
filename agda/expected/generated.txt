@@ -72,6 +72,17 @@ differentBindersᴸ s n = (left s +ᴸ upToᴸ (left (left (right s))) n)
                              upToᴸ (left (left (right (right (left (right (right s))))))) z)
                             n))
 
+unusedFailureᴸ : ((s : Supply) → Natᴸ)
+unusedFailureᴸ s = shareᴸ failᴺ (λ x → sucᴸ zeroᴸ)
+
+freshPairᴸ : ((s : Supply) → Pairᴸ)
+freshPairᴸ s = pairᴸ (coinᴸ (left (left s)))
+               (coinᴸ (left (left (right s))))
+
+twoWayPairᴸ : ((s : Supply) → Pairᴸ)
+twoWayPairᴸ s = shareᴸ (choiceᴺ (ident (left s)) zeroᴸ zeroᴸ)
+                (λ x → pairᴸ x x)
+
 upToThreeᴸ : ((s : Supply) → Natᴸ)
 upToThreeᴸ s = upToᴸ (left s) (sucᴸ (sucᴸ (sucᴸ zeroᴸ)))
 

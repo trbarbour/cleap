@@ -58,6 +58,14 @@ differentBinders n = upTo n + (bind z ⇐ 1 inn (upTo z + n))
 upToThree : Nat
 upToThree = upTo 3
 
+-- The three cases of doc/REVIEW-CA0-CA1.md, section 2.
+unusedFailure : Nat
+unusedFailure = bind x ⇐ failure inn 1
+
+freshPair twoWayPair : Pair
+freshPair  = pair coin (fresh coin)
+twoWayPair = bind x ⇐ (0 ⁇ 0) inn pair x x
+
 failedSum : Nat
 failedSum = coin + failure
 
@@ -111,6 +119,10 @@ unquoteDecl differentBindersᴸ = liftFun Γ₂ (quote differentBinders) differe
 unquoteDecl failedSumᴸ      = liftFun Γ₂ (quote failedSum) failedSumᴸ
 
 unquoteDecl freshCoinsᴸ     = liftFun Γ₂ (quote freshCoins) freshCoinsᴸ
+
+unquoteDecl unusedFailureᴸ  = liftFun Γ₂ (quote unusedFailure) unusedFailureᴸ
+unquoteDecl freshPairᴸ      = liftFun Γ₂ (quote freshPair) freshPairᴸ
+unquoteDecl twoWayPairᴸ     = liftFun Γ₂ (quote twoWayPair) twoWayPairᴸ
 
 ------------------------------------------------------------------------
 -- Handwritten observations: a number is demanded to its end, a pair in both
