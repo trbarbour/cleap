@@ -1,0 +1,116 @@
+"4.37.1"
+"6be762c4573d467cf3159beda61a8e74cc269a36"
+inductive Acc.{u} : {α : Sort u} → (α → α → Prop) → α → Prop
+number of parameters: 2
+constructors:
+Acc.intro : ∀ {α : Sort u} {r : α → α → Prop} (x : α), (∀ (y : α), r y x → Acc.{u} r y) → Acc.{u} r x
+inductive WellFounded.{u} : {α : Sort u} → (α → α → Prop) → Prop
+number of parameters: 2
+constructors:
+WellFounded.intro : ∀ {α : Sort u} {r : α → α → Prop}, (∀ (a : α), Acc.{u} r a) → WellFounded.{u} r
+@Acc.rec.{u_1,
+    u_2} : {α : Sort u_2} →
+  {r : α → α → Prop} →
+    {motive : (a : α) → Acc.{u_2} r a → Sort u_1} →
+      ((x : α) → (h : ∀ (y : α), r y x → Acc.{u_2} r y) → ((y : α) → (a : r y x) → motive y ⋯) → motive x ⋯) →
+        {a : α} → (t : Acc.{u_2} r a) → motive a t
+@Acc.casesOn.{u_1,
+    u_2} : {α : Sort u_2} →
+  {r : α → α → Prop} →
+    {motive : (a : α) → Acc.{u_2} r a → Sort u_1} →
+      {a : α} → (t : Acc.{u_2} r a) → ((x : α) → (h : ∀ (y : α), r y x → Acc.{u_2} r y) → motive x ⋯) → motive a t
+@WellFounded.fix.{u_1,
+    u_2} : {α : Sort u_1} →
+  {C : α → Sort u_2} →
+    {r : α → α → Prop} → WellFounded.{u_1} r → ((x : α) → ((y : α) → r y x → C y) → C x) → (x : α) → C x
+@WellFounded.fixF.{u_1,
+    u_2} : {α : Sort u_1} →
+  {r : α → α → Prop} → {C : α → Sort u_2} → ((x : α) → ((y : α) → r y x → C y) → C x) → (x : α) → Acc.{u_1} r x → C x
+@WellFounded.fixF_eq.{u_1,
+    u_2} : ∀ {α : Sort u_1} {r : α → α → Prop} {C : α → Sort u_2} (F : (x : α) → ((y : α) → r y x → C y) → C x) (x : α)
+  (acx : Acc.{u_1} r x),
+  Eq.{u_2} (WellFounded.fixF.{u_1, u_2} F x acx) (F x fun y p => WellFounded.fixF.{u_1, u_2} F y ⋯)
+@WellFounded.fix_eq.{u_1,
+    u_2} : ∀ {α : Sort u_1} {C : α → Sort u_2} {r : α → α → Prop} (hwf : WellFounded.{u_1} r)
+  (F : (x : α) → ((y : α) → r y x → C y) → C x) (x : α),
+  Eq.{u_2} (WellFounded.fix.{u_1, u_2} hwf F x) (F x fun y x => WellFounded.fix.{u_1, u_2} hwf F y)
+'WellFounded.fix' depends on axioms: [Classical.choice.{u}]
+'WellFounded.fixF' depends on axioms: [Classical.choice.{u}]
+'WellFounded.fixF_eq' depends on axioms: [Classical.choice.{u}, Quot.sound.{u}]
+'WellFounded.fix_eq' depends on axioms: [Classical.choice.{u}, Quot.sound.{u}]
+'Nat.strongRecOn' depends on axioms: [Classical.choice.{u}]
+'Nat.div_le_self' depends on axioms: [propext, Classical.choice.{u}]
+'t' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'t2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'u' does not depend on any axioms
+structure PSigma.{u, v} {α : Sort u} (β : α → Sort v) : Sort (max (max 1 u) v)
+number of parameters: 2
+fields:
+  PSigma.fst.{u, v} : α
+  PSigma.snd.{u, v} : β (PSigma.fst.{u, v} self)
+constructor:
+  PSigma.mk.{u, v} {α : Sort u} {β : α → Sort v} (fst : α) (snd : β fst) : PSigma.{u, v} β
+@PSigma.rec.{u_1, u_2,
+    u_3} : {α : Sort u_2} →
+  {β : α → Sort u_3} →
+    {motive : PSigma.{u_2, u_3} β → Sort u_1} →
+      ((fst : α) → (snd : β fst) → motive (PSigma.mk.{u_2, u_3} fst snd)) → (t : PSigma.{u_2, u_3} β) → motive t
+@Quot.{u_1} : {α : Sort u_1} → (α → α → Prop) → Sort u_1
+@Quot.mk.{u_1} : {α : Sort u_1} → (r : α → α → Prop) → α → Quot.{u_1} r
+@Quot.lift.{u_1,
+    u_2} : {α : Sort u_1} →
+  {r : α → α → Prop} → {β : Sort u_2} → (f : α → β) → (∀ (a b : α), r a b → Eq.{u_2} (f a) (f b)) → Quot.{u_1} r → β
+@Quot.ind.{u_1} : ∀ {α : Sort u_1} {r : α → α → Prop} {β : Quot.{u_1} r → Prop},
+  (∀ (a : α), β (Quot.mk.{u_1} r a)) → ∀ (q : Quot.{u_1} r), β q
+@Quot.rec.{u_1,
+    u_2} : {α : Sort u_1} →
+  {r : α → α → Prop} →
+    {motive : Quot.{u_1} r → Sort u_2} →
+      (f : (a : α) → motive (Quot.mk.{u_1} r a)) →
+        (∀ (a b : α) (p : r a b), Eq.{u_2} (Eq.ndrec.{u_2, u_1} (f a) ⋯) (f b)) → (q : Quot.{u_1} r) → motive q
+'Quot.rec' depends on axioms: [Quot.sound.{u}]
+@Quot.sound.{u_1} : ∀ {α : Sort u_1} {r : α → α → Prop} {a b : α},
+  r a b → Eq.{u_1} (Quot.mk.{u_1} r a) (Quot.mk.{u_1} r b)
+@propext : ∀ {a b : Prop}, (a ↔ b) → Eq.{1} a b
+@Classical.choice.{u_1} : {α : Sort u_1} → Nonempty.{u_1} α → α
+@Nonempty.rec.{u_1} : ∀ {α : Sort u_1} {motive : Nonempty.{u_1} α → Prop},
+  (∀ (val : α), motive ⋯) → ∀ (t : Nonempty.{u_1} α), motive t
+PProd.{u_1, u_2} : Sort u_1 → Sort u_2 → Sort (max (max 1 u_1) u_2)
+@PUnit.rec.{u_1, u_2} : {motive : PUnit.{u_2} → Sort u_1} → motive PUnit.unit.{u_2} → (t : PUnit.{u_2}) → motive t
+@Subtype.rec.{u_1,
+    u_2} : {α : Sort u_2} →
+  {p : α → Prop} →
+    {motive : Subtype.{u_2} p → Sort u_1} →
+      ((val : α) → (property : p val) → motive (Subtype.mk.{u_2} val property)) → (t : Subtype.{u_2} p) → motive t
+@Subtype.{u_1} : {α : Sort u_1} → (α → Prop) → Sort (max 1 u_1)
+Squash.{u_1} : Sort u_1 → Sort u_1
+@PSum.rec.{u_1, u_2,
+    u_3} : {α : Sort u_2} →
+  {β : Sort u_3} →
+    {motive : PSum.{u_2, u_3} α β → Sort u_1} →
+      ((val : α) → motive (PSum.inl.{u_2, u_3} val)) →
+        ((val : β) → motive (PSum.inr.{u_2, u_3} val)) → (t : PSum.{u_2, u_3} α β) → motive t
+@ULift.rec.{u_1, u_2,
+    u_3} : {α : Type u_3} →
+  {motive : ULift.{u_2, u_3} α → Sort u_1} →
+    ((down : α) → motive (ULift.up.{u_2, u_3} down)) → (t : ULift.{u_2, u_3} α) → motive t
+PLift.{u_1} : Sort u_1 → Type u_1
+False.rec.{u_1} : (motive : False → Sort u_1) → (t : False) → motive t
+@Exists.rec.{u_1} : ∀ {α : Sort u_1} {p : α → Prop} {motive : Exists.{u_1} p → Prop},
+  (∀ (w : α) (h : p w), motive ⋯) → ∀ (t : Exists.{u_1} p), motive t
+@funext.{u_1,
+    u_2} : ∀ {α : Sort u_1} {β : α → Sort u_2} {f g : (x : α) → β x},
+  (∀ (x : α), Eq.{u_2} (f x) (g x)) → Eq.{imax u_1 u_2} f g
+Acc intoData=true k=false isRec=true
+MyAcc intoData=true k=false isRec=true
+Chain intoData=false k=false isRec=true
+Par intoData=true k=false isRec=true
+NonRec intoData=true k=false isRec=false
+Idx intoData=true k=true isRec=false
+AndL intoData=true k=false isRec=false
+Nest intoData=false k=false isRec=true
+AccT intoData=true k=false isRec=true
+Eq intoData=true k=true isRec=false
+And intoData=true k=false isRec=false
+False intoData=true k=false isRec=false
+WellFounded intoData=true k=false isRec=false
