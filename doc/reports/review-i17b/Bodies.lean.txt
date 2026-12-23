@@ -1,0 +1,49 @@
+-- Reviewer's program (doc/REVIEW-I17B.md); kept as text.
+import Lean
+open Lean
+/-! Hash of the body of every project definition, inductive type and constructor, the same function on both versions; numbers of Lean's
+auxiliary names are left out. `Bodies.lean MODULES OUT`. Also the constants its type and body mention outside theorems. -/
+def mix (a b : UInt64) : UInt64 := let x := (a ^^^ b) * 1099511628211; x ^^^ (x >>> 29)
+def ht (s : String) : UInt64 := s.toUTF8.foldl (fun h b => mix h b.toUInt64) 14695981039346656037
+def aux (s : String) : Bool := ["_proof_", "match_", "_simp_", "eq_"].any fun p => p.isPrefixOf s
+def norm : Name → String
+  | .str p s => if aux s then norm p ++ "." ++ String.ofList (s.toList.filter fun c => !c.isDigit) else norm p ++ "." ++ s
+  | .num p i => norm p ++ "." ++ toString i
+  | .anonymous => ""
+def hl : Level → UInt64
+  | .zero => 11 | .succ l => mix 12 (hl l) | .max a b => mix 13 (mix (hl a) (hl b * 31))
+  | .imax a b => mix 14 (mix (hl a) (hl b * 31)) | .param n => mix 15 (ht (toString n)) | .mvar _ => 16
+partial def he (e : Expr) : StateM (Std.HashMap Expr UInt64) UInt64 := do
+  if let some h := (← get)[e]? then return h
+  let h ← match e with
+    | .bvar i => pure (mix 21 i.toUInt64) | .sort l => pure (mix 22 (hl l))
+    | .const n us => pure (us.foldl (fun h l => mix h (hl l)) (mix 23 (ht (norm n))))
+    | .app f a => pure (mix 24 (mix (← he f) ((← he a) * 31)))
+    | .lam _ t b _ => pure (mix 25 (mix (← he t) ((← he b) * 31)))
+    | .forallE _ t b _ => pure (mix 26 (mix (← he t) ((← he b) * 31)))
+    | .letE _ t v b _ => pure (mix (mix 27 (← he t)) (mix (← he v) ((← he b) * 31)))
+    | .lit (.natVal n) => pure (mix 28 (ht (toString n))) | .lit (.strVal s) => pure (mix 29 (ht s))
+    | .mdata _ b => he b
+    | .proj n i b => pure (mix (mix 30 (ht (toString n))) (mix i.toUInt64 ((← he b) * 31)))
+    | _ => pure 31
+  modify (·.insert e h); return h
+unsafe def main (a : List String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  let env ← importModules ((← IO.FS.lines a[0]!).map fun m => { module := m.toName }) {} (loadExts := false)
+  let h ← IO.FS.Handle.mk a[1]! .write
+  let mut st : Std.HashMap Expr UInt64 := {}
+  for ci in env.constants.map₁.fold (init := #[]) (fun a _ c => a.push c) do
+    let some i := env.getModuleIdxFor? ci.name | continue
+    if [`Init, `Std, `Lean, `Lake].contains env.header.moduleNames[i.toNat]!.getRoot then continue
+    if ci.isUnsafe || ci.isPartial then continue
+    let (t, s) := (he ci.type).run st; st := s
+    let vs : List Expr := match ci with | .defnInfo d => [d.value] | .opaqueInfo o => [o.value] | _ => []
+    let mut v : UInt64 := 7
+    let mut used := ci.type.getUsedConstants
+    for e in vs do
+      let (x, s) := (he e).run st; st := s; v := mix v x
+      used := used ++ e.getUsedConstants
+    if let .inductInfo i := ci then used := used ++ i.ctors.toArray
+    let k := match ci with | .thmInfo _ => "thm" | .defnInfo _ => "def" | .opaqueInfo _ => "opaque" | _ => "ind"
+    h.putStrLn s!"{ci.name}\t{env.header.moduleNames[i.toNat]!}\t{k}\t{t}\t{v}\t{" ".intercalate (used.map toString).toList}"
+  h.flush
