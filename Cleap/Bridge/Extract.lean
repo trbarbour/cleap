@@ -28,7 +28,7 @@ types. Terms:
 | constructor 0, constructor 1 | `zero`, `one` |
 | `(a, b)` | `pair a b` |
 | `match s with \| c₀ => t \| c₁ => f`, on `bit` | `caseBit s t f` (alternatives in either order) |
-| `match s with \| (a, b) => body`, where `body` first inspects `a` or `b` | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
+| `match s with \| (a, b) => body`, where `body` first inspects `a` or `b`, or (G15.1) `s` is an unknown | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
 | `(fun x => b) a` | `let_ a b`: a source redex binds its argument once |
 | (G8.1) `p.1`, `p.2` outside an `atom!` operand | `fst p`, `snd p` (lazy: an undefined other field is not observed) |
 | (S3) the constructors of a Peano-shaped type | `nzero`, `succ e` |
@@ -54,7 +54,8 @@ operation (`Cleap.Bridge.CheckedOp`); the reader trusts no callee name.
 A pair match is a `let` of its scrutinee because a `match` evaluates the scrutinee once: the
 two pattern variables must observe one value (call-time choice). A `match` also demands the
 pair, which a source `let` does not; the two agree only when the body inspects a field before
-anything else (`headDemands`), so other pair matches are rejected. Anything else, such as a call
+anything else (`headDemands`), or when the scrutinee is `free` or bound to it (step G15.1: an unknown
+pair always has its constructor, `isUnknown`), so other pair matches are rejected. Anything else, such as a call
 to a definition that is not `@[logic]`, a `fun` or a nested pattern, is an error naming the
 construct.
 
@@ -85,8 +86,9 @@ open Lean Meta Elab Term
 /-- A binder in scope: a real source binder, or a pattern variable of a pair match, which stands
 for a projection of the binder that holds the scrutinee. -/
 inductive Entry where
-  /-- A source binder of type `ty` (an `Expr` of type `Cleap.Source.Ty`). -/
-  | binder (fv : FVarId) (ty : Expr)
+  /-- A source binder of type `ty` (an `Expr` of type `Cleap.Source.Ty`); `unknown` when a `let` binds it to
+  `free` (step G15.1). -/
+  | binder (fv : FVarId) (ty : Expr) (unknown : Bool := false)
   /-- The first (`true`) or second field of the pair bound by the binder `pairFv`. -/
   | proj (fv : FVarId) (first : Bool) (pairFv : FVarId)
 
@@ -97,13 +99,13 @@ abbrev Scope := List Entry
 abbrev ReadM := StateRefT (Array Expr) MetaM
 
 def Entry.fvarId : Entry → FVarId
-  | .binder fv _ => fv
+  | .binder fv .. => fv
   | .proj fv _ _ => fv
 
 /-- The source context `Γ` of a scope: the types of its binders, innermost first. -/
 def ctxExpr : Scope → MetaM Expr
   | [] => mkAppOptM ``List.nil #[some (mkConst ``Cleap.Source.Ty)]
-  | .binder _ ty :: s => do mkAppM ``List.cons #[ty, ← ctxExpr s]
+  | .binder _ ty _ :: s => do mkAppM ``List.cons #[ty, ← ctxExpr s]
   | .proj .. :: s => ctxExpr s
 
 /-- The constructors of a two-constant type, or `none` if the type is not of that shape. -/
@@ -163,7 +165,7 @@ def tyOf (ty : Expr) : MetaM Expr := tyOfAux 64 ty
 /-- The de Bruijn variable of the binder `fv`: an `Expr` of type `Var Γ a`. -/
 def varOf (fv : FVarId) : Scope → MetaM Expr
   | [] => throwError "source%: internal error, a variable is not in scope"
-  | .binder fv' ty :: s => do
+  | .binder fv' ty _ :: s => do
     if fv' == fv then
       mkAppOptM ``Cleap.Source.Var.here #[some (← ctxExpr s), some ty]
     else
@@ -280,6 +282,14 @@ def numMatchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m :
       let f ← mkAppM ``Cleap.Source.Tm.caseNat #[← rec s₁ p, e₁, e₂]
       mkAppM ``Cleap.Source.Tm.caseNat #[ed, ez, f]
 
+/-- Whether `d` is a variable that a `let` binds to `free` (step G15.1). A `match` on such a pair demands
+nothing: an unknown pair always has its constructor, whatever its fields are, so the `match` and the source
+`let` give the same results also where no field is read (`Cleap.Bridge.G15Open.unknown_opens`). -/
+def isUnknown (s : Scope) (d : Expr) : Bool :=
+  d.isFVar && s.any fun
+    | .binder fv _ unknown => unknown && fv == d.fvarId!
+    | .proj .. => false
+
 /-- The source term of a `match` (see the module doc), given the reader for subterms. -/
 def matchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m : MatcherApp) :
     ReadM Expr := do
@@ -305,10 +315,13 @@ def matchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m : Ma
       throwError "source%: only the pattern `(a, b)` is in the fragment for a pair{indentExpr e}"
     let pty ← tyOf dty
     let ed ← rec s d
+    let unknown := isUnknown s d || ed.isAppOf ``Cleap.Source.Tm.free
     return ← withLocalDeclD `p dty fun p => do
       lambdaBoundedTelescope m.alts[0]! 2 fun xs body => do
         unless xs.size == 2 do throwError "source%: unsupported pair alternative"
-        unless ← headDemands (xs.map (·.fvarId!)) 64 body do
+        -- Step G15.1 (Y3): matching an unknown demands nothing of it, so there the condition is not asked.
+        let demands ← headDemands (xs.map (·.fvarId!)) 64 body
+        unless unknown || demands do
           throwError "source%: a pair `match` whose body does not first inspect a field is not in the fragment: the `match` demands the pair, a source `let` would not{indentExpr e}"
         let s' := .proj xs[1]!.fvarId! false p.fvarId! :: .proj xs[0]!.fvarId! true p.fvarId! ::
           .binder p.fvarId! pty :: s
@@ -596,7 +609,7 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
     let ty ← tyOf t
     let ev ← rec' s v
     withLocalDeclD n t fun x => do
-      let eb ← rec' (.binder x.fvarId! ty :: s) (b.instantiate1 x)
+      let eb ← rec' (.binder x.fvarId! ty (ev.isAppOf ``Cleap.Source.Tm.free) :: s) (b.instantiate1 x)
       mkAppM ``Cleap.Source.Tm.let_ #[ev, eb]
   | .fvar fv =>
     match s.find? (·.fvarId == fv) with

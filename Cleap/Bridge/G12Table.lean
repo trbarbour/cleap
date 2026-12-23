@@ -154,15 +154,15 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
 | closed | number | always failing | no guard | yes | yes | yes | yes |
 | closed | number | always failing | guard | yes | yes | yes | yes |
 | closed | pair | none | no guard | yes | yes | yes | yes |
-| closed | pair | none | guard | no (1) | no (1) | no (2) | no (3) |
+| closed | pair | none | guard | yes | yes | yes | yes |
 | closed | pair | free | no guard | yes | yes | yes | yes |
 | closed | pair | free | guard | yes | yes | yes | yes |
 | closed | pair | deterministic | no guard | yes | yes | yes | yes |
 | closed | pair | deterministic | guard | yes | yes | yes | yes |
 | closed | pair | choice | no guard | yes | yes | yes | yes |
-| closed | pair | choice | guard | no (4) | no (4) | no (2) | no (3) |
-| closed | pair | always failing | no guard | no (5) | no (5) | no (2) | no (3) |
-| closed | pair | always failing | guard | no (6) | no (6) | no (2) | no (3) |
+| closed | pair | choice | guard | no (1) | no (1) | no (2) | no (3) |
+| closed | pair | always failing | no guard | no (4) | no (4) | no (2) | no (3) |
+| closed | pair | always failing | guard | no (5) | no (5) | no (2) | no (3) |
 | public | number | none | no guard | yes | yes | yes | yes |
 | public | number | none | guard | yes | yes | yes | yes |
 | public | number | free | no guard | yes | yes | yes | yes |
@@ -183,12 +183,11 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
 | public | pair | choice | guard | yes | yes | yes | yes |
 | public | pair | always failing | no guard | yes | yes | yes | yes |
 | public | pair | always failing | guard | yes | yes | yes | yes |
-(1) a guard over no variable has to be evaluated: the atom reads no binding of the query, and the joint route reads an atom on its bindings only
+(1) a pair below a choice (the choice comes before the pair)
 (2) sound: missing (no source theorem registered as `source`, and no soundness half); covered: missing (no completeness half); correct: missing (needs certified, sound and covered)
 (3) no readable graph
-(4) a pair below a choice (the choice comes before the pair)
-(5) demand on something that fails: a field reads the shared binding 1, which is `failed`, so no pair is a result (a `failed` binding is read only when nothing demands it)
-(6) no pair is left: the program fails before it builds a pair (`Prod.L.fail` at the root)
+(4) demand on something that fails: a field reads the shared binding 1, which is `failed`, so no pair is a result (a `failed` binding is read only when nothing demands it)
+(5) no pair is left: the program fails before it builds a pair (`Prod.L.fail` at the root)
 -/
 #guard_msgs in
 #logic_claims_table

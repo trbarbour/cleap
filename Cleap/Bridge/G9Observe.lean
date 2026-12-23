@@ -17,7 +17,8 @@ claimed for a pair with undefined parts").
   former of the source language inspects a pair's constructor. `fst`/`snd` are lazy (both undefined
   values project to only `⊥`: `fst_bot_iff`, `fst_pairBot_iff`), `=:=` needs a total value,
   `atom`/`checked` read numbers. The one context that would inspect it, a strict pair `match`, is
-  refused by `source%` (pinned in `Cleap/Bridge/P11Surface.lean`, `gSwap`).
+  refused by `source%` on a pair that may fail (pinned in `Cleap/Bridge/ExtractTests.lean`, `ignoresPair`);
+  on an unknown pair, which always has its constructor, it is read (step G15.1).
 * **Not claimed**: that no source context separates the two at a **total** observation. We believe
   it (an induction on `Derives` with a relation swapping `⊥` and `(⊥, ⊥)` at pair positions), but it
   is not proved here; it is a conjecture of REPORT-G9.

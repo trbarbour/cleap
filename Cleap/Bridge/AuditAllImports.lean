@@ -110,6 +110,7 @@ import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.NoSupply
+import Cleap.Bridge.E5Fixtures.OpenedPair
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5OwnerScan
@@ -136,6 +137,8 @@ import Cleap.Bridge.G13Points
 import Cleap.Bridge.G13Source
 import Cleap.Bridge.G14NoSupply
 import Cleap.Bridge.G14Pairs
+import Cleap.Bridge.G15Numbers
+import Cleap.Bridge.G15Pairs
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch

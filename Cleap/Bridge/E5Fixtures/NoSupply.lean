@@ -98,7 +98,7 @@ set_option cleap.test.injectFailureAt "Cleap.Bridge.E5Fixtures.NoSupply.regP.goo
 info: #logic_derive_claims Cleap.Bridge.E5Fixtures.NoSupply.regP (from its source theorem regP.sourceA):
   certified: regP.certified
   sound: regP.sound
-  covered: regP.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: regP.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: regP.correct
 ---
 info: registration: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: recorded 7, types 0, source 0, auxiliaries 0, known 0, remainder 0
