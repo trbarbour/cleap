@@ -141,7 +141,9 @@ Adopt a project policy, with migration tracked in [A1](ADOPTION.md#a1-audit-and-
 | --- | --- |
 | Generated computation and designated core definitions | Retain existing axiom-free and structural checks. Identify any external call boundary explicitly. |
 | CLeaP correctness proofs, generated evidence and verified examples | Permit at most `propext` and `Quot.sound` transitively. Exclude `Classical.choice`. Keep a stricter empty list wherever practical. |
-| External Lean dependencies | Report the complete assumption set. Distinguish classical dependencies, other assumptions and executable availability. Only claim the constructive profile when the full dependency graph qualifies. |
+| External Lean dependencies | Report the complete assumption set. Distinguish classical dependencies, other assumptions and executable availability. Assess each proof graph separately against its budget. |
+
+**L13 distinguishes the result from its provenance.** A stock proof whose dependencies include Choice retains that label. A separately checked constructive proof can establish the same result. For the specific Lean 4.37.1 recursion interface, [I17B](TASK-I17B.md) requires a constructive realisation of its laws, a substitution argument and kernel replay for each affected client. State explicitly when the conclusion itself requires interpretation. Equality of two operators and identical compiled behaviour alone cannot certify that clients respect an interface. Keep the complete stock audit and the stricter rules for computation. No production exception is granted here.
 
 Ban opening `Classical`, the `classical` tactic and direct classical principles in the verified core as a development rule. Check resolved dependencies as the authority. A tactic may import choice without spelling it. Conversely, a constructive proof by contradiction of a negation, or a case split using a concrete decision procedure, is legitimate. Isolate negative audit fixtures. A classical correctness proof can accompany an executable algorithm. That fact cannot certify constructive provenance or executable witness extraction.
 
