@@ -288,6 +288,13 @@ class Demonstration:
         def without(ls: list[str]) -> None:
             del ls[where[lemma]]
 
+        def renamed(ls: list[str]) -> None:
+            """The same proof under the name `«Fixture.half_le»`, which has one component and not two."""
+            new = max(names) + 1
+            ls[where[root]:where[root] + 1] = [
+                json.dumps({"in": new, "str": {"pre": 0, "str": root}}),
+                json.dumps({"thm": {**theorem(root), "name": new, "all": [new]}})]
+
         def case(name: str, change: Callable[[list[str]], None]) -> Row:
             copy = list(lines)
             change(copy)
@@ -296,7 +303,7 @@ class Demonstration:
             return self.verdict(self.source, name, root, stock, file, budget)
 
         rows = [case("another conclusion", conclusion), case("a proof made an axiom", as_axiom),
-                case("a missing dependency", without)]
+                case("a missing dependency", without), case("a name of one component", renamed)]
         text = stock.read_text()
         if self.source.pin.githash not in text:
             raise Broken("the stock export doesn't name its revision")

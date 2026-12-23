@@ -204,9 +204,17 @@ def recursor_arity(path: Path) -> dict[str, int]:
     return out
 
 
+def component(text: str) -> str:
+    """A string component of a name as it is written here. No two names are written alike: a component is quoted
+    if it could be read as several, as a number (`#1`), as a quoted one or as nothing."""
+    if text and not any(c in ".#«»" for c in text):
+        return text
+    return "«" + text.replace("»", "»»") + "»"
+
+
 def read_name(record: Mapping[str, Any], names: dict[int, str]) -> None:
     part = record.get("str") or record["num"]
-    text = str(part["str"]) if "str" in part else f"#{part['i']}"
+    text = component(part["str"]) if "str" in part else f"#{part['i']}"
     prefix = names[part["pre"]]
     names[record["in"]] = f"{prefix}.{text}" if prefix else text
 
