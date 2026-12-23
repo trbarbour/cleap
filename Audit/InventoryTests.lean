@@ -73,12 +73,24 @@ def withEdge : List (Name × List Name) :=
 #guard auditRunViolations [(`M, "modifyEnv (" ++ "auditRun" ++ "Ext.addEntry · (.gate, `g))")] =
   ["E6: M names `" ++ "auditRun" ++ "Ext`; only the audit commands may write what the audit checked ([Audit.Coverage, Audit.Types, Cleap.Meta.AuditChecks, Cleap.Meta.CountGate, Cleap.Meta.Ext])"]
 
+-- Step I19 (K1): lost subjects. `J` audits what `I` imports; `T` imports the audit through `E`, which may stand above it.
+private def i19Tree : List (Name × List Name) :=
+  [(`J, [`I]), (`I, [`S]), (`S, [`L]), (`L, []), (`E, [`J]), (`T, [`E, `L]), (`U, [`L])]
+private def i19Jobs : NameSet := (NameSet.empty.insert `J).insert `I
+#guard lostSubjects i19Tree i19Jobs [`S] [`J, `I, `S, `L, `E] [(`E, "why")] == []
+#guard lostSubjects i19Tree i19Jobs [`S] [`S, `L, `E, `T, `U] [(`E, "why")] ==
+  ["I19: T is not audited: it imports the audit: T → E → J (cut the import, or give a reason in `aboveAudit`)",
+   "I19: U is not audited: no module that the audit imports reaches it (cut the import, or give a reason in `aboveAudit`)"]
+#guard lostSubjects i19Tree i19Jobs [`S, `U] [`S, `L, `E, `T, `U] [(`E, ""), (`T, "why"), (`U, "why")] ==
+  ["I19: E is in `aboveAudit` without a reason",
+   "I19: U is in `aboveAudit` but doesn't import the audit; remove its entry"]
+
 -- The real inventory: each list is sorted, as the format requires.
 def sorted (l : List Entry) : Bool :=
   (l.zip l.tail).all fun ((a, _), (b, _)) => a.toString < b.toString
 
 #guard sorted runtimeModules && sorted sourceModules && sorted generatorModules &&
-  sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules
+  sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules && sorted aboveAudit
 
 -- Every step-test module is an example module (step P18.3).
 #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)
