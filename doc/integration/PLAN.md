@@ -168,3 +168,19 @@ Figures: `doc/integration/merge-log.md` section 3.10; `doc/reports/REPORT-I12.md
 | Early builds | Extend; stop; go on counting | **Go on counting** to ten pairs. A shorter chain shrinks what they can save, and is the better gain |
 
 **The order of this round.** I14's first part and I13 first, in either order. Then V24's first part, A9 and P23, one after another: each rebuilds much, so nothing else is refreshed between them. M8, G14 and the later parts of V24 and I14 as they are ready; if M8 needs `AbsCases.lean`, I14's split goes first. I15's third part is last and alone. Prerequisites are recorded when a change is registered: V24, A9 and P23 after I14's first part; I15's third part after all.
+
+## 11. After steps I13, I14 and I15 (23 December)
+
+Figures: `doc/integration/merge-log.md` sections 3.11 and 3.12; `doc/REVIEW-I13-I14-I15-V24-P23-A9-G14-M8.md` section 2. Every change of the round landed within 45 minutes of being ready, with a median of 19.
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| How to move to the current Lean | In one jump to 4.37.1; every version in turn; stages where a requirement or a gain changes | **Stages:** 4.36.0, then 4.37.1. One jump would mix some hundreds of forced edits with a question about L13. Every version in turn gives eleven cold builds and no more knowledge |
+| What may land during the upgrade | Everything; nothing; what the port doesn’t compare | **Documentation only, from the baseline to the port.** Before the baseline, the preparations that compile on both versions, so that the port is smaller and its comparison plainer |
+| The build store’s new format | In the port; before it | **Before,** on 4.25.0 (step I16). Else CI is red after a build that is green |
+| Which files become modules next | The four files at the bottom of the runtime; the closers, by what they use | **The closers** (step I18). The import lines hide that they need two modules and four small declarations. True import lines come first, and shorten rebuilds by themselves |
+| A subject lost from the audit | Trust the lists; compare them | **Compare,** with an error that names the import (step I19) |
+| The sampled comparison of the memos | Behind the audit; beside it | **Beside,** if its ordered roots are the same |
+| The queue and early builds | Change; keep | **Keep.** An overtake needs a saving for the whole queue. Early builds saved an estimated 23 minutes for 86 of runners in nine uses. Record the time saved at the last check, the work not used and the delays |
+
+**The order of this round.** I16, then I17.1, the baseline, and the port to 4.36.0, with nothing else between the last two. Then V25, P24 and A10 one after another, since each rebuilds much; M9, G15, I18 and I19 as they are ready. A change written on 4.25.0 is built on the new version by its own thread before it asks for its place, and is reviewed again if it had to be edited for it. 4.37.1 comes when Tim has decided, again alone. Prerequisites are recorded when a change is registered: all but I16 and I17.1 after the port.

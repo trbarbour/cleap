@@ -9,4 +9,6 @@
 | Preserve sharing and the declaration boundary | D27, L15 | [Q16](Q16.md) and [V24](../reports/REPORT-V24.md) supply the controls in §3. |
 | Check implementation hiding and invalidation on each side of a boundary | L25, L26 | Repeat [I15](../reports/REPORT-I15.md) and [I14](../reports/REPORT-I14.md) under §§4–5. |
 
+**23 December:** the stages, the preparation on 4.25.0 and the results of a trial on 4.36.0 are in [the brief of step I17](../TASK-I17.md) and in [the round's trace](round-2026-12-23.md).
+
 This is a documentation decision. The compiler upgrade, build measurements and semantic comparisons remain open.
