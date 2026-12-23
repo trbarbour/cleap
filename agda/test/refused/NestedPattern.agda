@@ -15,4 +15,4 @@ half zero          = zero
 half (suc zero)    = zero
 half (suc (suc n)) = suc (half n)
 
-unquoteDecl halfᴸ = liftFun refuse-copies Γ₂ (quote half) halfᴸ
+unquoteDecl halfᴸ = liftFun Γ₂ (quote half) halfᴸ

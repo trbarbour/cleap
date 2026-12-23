@@ -19,9 +19,12 @@ macro
   argument : Term → Term → TC ⊤
   argument t hole = quoteTC t >>= unify hole
 
+twoCoins : Nat
+twoCoins = coin + coin
+
 -- The smallest counterexample. The two programs differ in the source and have
 -- the same definition by the time any reflected program can look.
-let-is-lost : definitionOf letCoin ≡ definitionOf freshCoins
+let-is-lost : definitionOf letCoin ≡ definitionOf twoCoins
 let-is-lost = refl
 
 let-is-lost-in-macros : argument (let x = coin in x + x) ≡ argument (coin + coin)
@@ -34,7 +37,7 @@ beta-is-lost = refl
 
 -- So lifting without the check on copies gives the wrong answers for `letCoin`:
 -- the contract asks for 0 and 2.
-unquoteDecl letCoinᴸ = liftFun accept-copies Γ₂ (quote letCoin) letCoinᴸ
+unquoteDecl letCoinᴸ = liftFunWith accept-copies Γ₂ (quote letCoin) letCoinᴸ
 
 let-goes-wrong : numbers 2 letCoinᴸ ≡ outcome (0 ∷ 1 ∷ 1 ∷ 2 ∷ []) exhausted
 let-goes-wrong = refl

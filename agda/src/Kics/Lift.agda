@@ -46,7 +46,7 @@ explain (not-a-plain-type d)   = strErr "CA1: not a data type without parameters
 explain (arity-mismatch f)     = strErr "CA1: a clause does not take all the arguments in the type of " ∷ nameErr f ∷ []
 explain (unsupported-term t)   = strErr "CA1: this term is not supported: " ∷ strErr t ∷ []
 explain (copied-choice f)      =
-  strErr "CA1: a call that can choose occurs more than once. After elaboration a `let` looks the same as separate evaluations; use `bind` to share it, or `accept-copies` if each occurrence is a new evaluation. The call is to "
+  strErr "CA1: a call that can choose occurs more than once. After elaboration a `let` looks the same as separate evaluations; use `bind` to share it, or `fresh` on an occurrence that is a new evaluation. The call is to "
   ∷ nameErr f ∷ []
 
 Result : Set → Set
@@ -102,6 +102,9 @@ elem n (m ∷ ms) = (n ==ⁿ m) || elem n ms
 _≡ᵇ_ : Nat → Nat → Bool
 _≡ᵇ_ = Agda.Builtin.Nat._==_ where import Agda.Builtin.Nat
 
+_<ᵇ_ : Nat → Nat → Bool
+_<ᵇ_ = Agda.Builtin.Nat._<_ where import Agda.Builtin.Nat
+
 _∸_ : Nat → Nat → Nat
 _∸_ = Agda.Builtin.Nat._-_ where import Agda.Builtin.Nat
 
@@ -132,7 +135,8 @@ record Env : Set where
     functions : List (Name × Name)
 open Env
 
--- How to treat a term that can choose and that occurs more than once.
+-- How to treat a call that can choose and that occurs more than once. Lifting
+-- refuses it; Kics.Sharing accepts it once, to show what would go wrong.
 data Copies : Set where
   refuse-copies accept-copies : Copies
 
@@ -230,6 +234,41 @@ numeral : Name → Name → Nat → Term
 numeral z s zero    = con z []
 numeral z s (suc n) = con s (vArg (numeral z s n) ∷ [])
 
+-- Agda contracts `λ x → f x` to `f`, so the body of a `bind` may come without
+-- its lambda. `raise c` makes room for one variable above the `c` innermost.
+raise     : Nat → Term → Term
+raiseArgs : Nat → List (Arg Term) → List (Arg Term)
+raise c (var x as)        = var (if x <ᵇ c then x else suc x) (raiseArgs c as)
+raise c (con k as)        = con k (raiseArgs c as)
+raise c (def f as)        = def f (raiseArgs c as)
+raise c (lam v (abs x t)) = lam v (abs x (raise (suc c) t))
+raise c t                 = t
+raiseArgs c []             = []
+raiseArgs c (arg i a ∷ as) = arg i (raise c a) ∷ raiseArgs c as
+
+expand : Term → Term
+expand (def f as) = def f (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+expand t          = t
+
+-- Puts the lambda back, everywhere, before anything else looks at the term.
+expandBinds     : Term → Term
+expandBindsArgs : List (Arg Term) → List (Arg Term)
+expandBinds (def f as) with f ==ⁿ quote share | expandBindsArgs as
+... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ [])
+... | true  | a ∷ b ∷ e ∷ arg i t ∷ []         = def f (a ∷ b ∷ e ∷ arg i (lam visible (abs "x" (expand t))) ∷ [])
+... | _     | as′                              = def f as′
+expandBinds (con k as)        = con k (expandBindsArgs as)
+expandBinds (var x as)        = var x (expandBindsArgs as)
+expandBinds (lam v (abs x t)) = lam v (abs x (expandBinds t))
+expandBinds t                 = t
+expandBindsArgs []             = []
+expandBindsArgs (arg i a ∷ as) = arg i (expandBinds a) ∷ expandBindsArgs as
+
+isCall : Term → Bool
+isCall (def _ _) = true
+isCall _         = false
+
 liftTerm : Env → Place → Term → Result Term
 liftArgs : Env → Place → List (Arg Term) → Result (List (Arg Term))
 
@@ -249,6 +288,9 @@ liftTerm Γ p (def f as) with f ==ⁿ quote _⁇_ | f ==ⁿ quote share | f ==�
   inr (def (quote shareᴸ) (vArg eᴸ ∷ vArg (lam visible (abs x bᴸ)) ∷ []))
 ... | false | false | true | [] =
   findType (quote Nat) (types Γ) >>=ʳ λ t → inr (con (failCon t) [])
+... | false | false | false | arg (arg-info hidden _) _ ∷ arg _ a ∷ [] =
+  if (f ==ⁿ quote fresh) && isCall a then liftTerm Γ p a else inl (unsupported-term
+    (if f ==ⁿ quote fresh then "`fresh` on anything but a call" else describe (def f as)))
 ... | false | false | false | _ with assoc f (functions Γ)
 ...   | nothing = inl (not-lifted f)
 ...   | just fᴸ = liftArgs Γ (goRight p) as >>=ʳ λ asᴸ →
@@ -282,28 +324,32 @@ sameArgs [] [] = true
 sameArgs (arg _ a ∷ as) (arg _ b ∷ bs) = sameTerm a b && sameArgs as bs
 sameArgs _ _ = false
 
--- Variables numbered from the outside, so that a copy moved under a binder is
--- still recognised. `n` is the number of variables in scope.
-levels     : Nat → Term → Term
-levelsArgs : Nat → List (Arg Term) → List (Arg Term)
-levels n (var x as)          = var (n ∸ suc x) (levelsArgs n as)
-levels n (con c as)          = con c (levelsArgs n as)
-levels n (def f as)          = def f (levelsArgs n as)
-levels n (lam v (abs x t))   = lam v (abs x (levels (suc n) t))
-levels n t                   = t
-levelsArgs n []              = []
-levelsArgs n (arg i a ∷ as)  = arg i (levels n a) ∷ levelsArgs n as
+-- A candidate copy, comparable wherever it stands. `n` is the number of variables
+-- around the candidate, `d` of those bound inside it. A free variable becomes
+-- its (even) level, a variable bound inside its (odd) index.
+key     : Nat → Nat → Term → Term
+keyArgs : Nat → Nat → List (Arg Term) → List (Arg Term)
+key n d (var x as)        =
+  var (if d ∸ x ≡ᵇ 0 then (let l = n ∸ suc (x ∸ d) in l + l) else suc (x + x)) (keyArgs n d as)
+key n d (con c as)        = con c (keyArgs n d as)
+key n d (def f as)        = def f (keyArgs n d as)
+key n d (lam v (abs x t)) = lam v (abs x (key n (suc d) t))
+key n d t                 = t
+keyArgs n d []             = []
+keyArgs n d (arg i a ∷ as) = arg i (key n d a) ∷ keyArgs n d as
 
--- The calls in a term (already in level form) whose head can choose.
-choosing     : List Name → Term → List Term
-choosingArgs : List Name → List (Arg Term) → List Term
-choosing ns (con c as)        = choosingArgs ns as
-choosing ns (def f as)        =
-  (if elem f ns then def f as ∷ [] else []) ++ᵀ choosingArgs ns as
-choosing ns (lam _ (abs _ t)) = choosing ns t
-choosing ns _                 = []
-choosingArgs ns []             = []
-choosingArgs ns (arg _ a ∷ as) = choosing ns a ++ᵀ choosingArgs ns as
+choosing     : List Name → Nat → Term → List Term
+choosingArgs : List Name → Nat → List (Arg Term) → List Term
+choosing ns n (con c as)        = choosingArgs ns n as
+-- `fresh e` waives the check for this one call `e`, and not for what is inside.
+choosing ns n (def f as) with f ==ⁿ quote fresh | as
+... | true | _ ∷ arg _ (def g bs) ∷ [] = choosingArgs ns n bs
+... | _    | _ =
+  (if elem f ns then key n 0 (def f as) ∷ [] else []) ++ᵀ choosingArgs ns n as
+choosing ns n (lam _ (abs _ t)) = choosing ns (suc n) t
+choosing ns n _                 = []
+choosingArgs ns n []             = []
+choosingArgs ns n (arg _ a ∷ as) = choosing ns n a ++ᵀ choosingArgs ns n as
 
 firstCopy : List Term → Maybe Term
 firstCopy []       = nothing
@@ -315,7 +361,7 @@ firstCopy (t ∷ ts) = if occurs ts then just t else firstCopy ts
 
 noCopies : Copies → List Name → Nat → Term → Result ⊤
 noCopies accept-copies ns n t = inr tt
-noCopies refuse-copies ns n t with firstCopy (choosing ns (levels n t))
+noCopies refuse-copies ns n t with firstCopy (choosing ns n t)
 ... | nothing        = inr tt
 ... | just (def f _) = inl (copied-choice f)
 ... | just t         = inl (unsupported-term (describe t))
@@ -341,7 +387,7 @@ reaches zero    seen todo     = returnTC true
 reaches (suc n) seen []       = returnTC false
 reaches (suc n) seen (f ∷ fs) =
   if f ==ⁿ quote _⁇_ then returnTC true else
-  if elem f seen || (f ==ⁿ quote share) || (f ==ⁿ quote failure) then reaches n seen fs else
+  if elem f seen || (f ==ⁿ quote share) || (f ==ⁿ quote fresh) || (f ==ⁿ quote failure) then reaches n seen fs else
   (getDefinition f >>= λ where
     (function cs) → reaches n (f ∷ seen) (clauseCallees cs ++ fs)
     _             → reaches n seen fs)
@@ -406,8 +452,9 @@ supplyArg = "s" , vArg (def (quote Supply) [])
 
 -- The supply is added in front, so no existing variable is renumbered.
 liftClause : Copies → List Name → Env → Name → Clause → Result Clause
-liftClause c ns Γ f (clause tel ps t) =
-  let n = length tel in
+liftClause c ns Γ f (clause tel ps body) =
+  let n = length tel
+      t = expandBinds body in
   noCopies c ns n t >>=ʳ λ _ →
   liftTel (types Γ) tel >>=ʳ λ telᴸ → liftPats Γ ps >>=ʳ λ psᴸ →
   liftTerm Γ (place n []) t >>=ʳ λ tᴸ →
@@ -467,9 +514,9 @@ functionClauses : Name → Definition → Result (List Clause)
 functionClauses f (function cs) = inr cs
 functionClauses f _             = inl (not-a-function f)
 
--- `liftFun copies Γ f fᴸ`: every lifted function takes a supply first.
-liftFun : Copies → Env → Name → Name → TC ⊤
-liftFun c Γ f fᴸ =
+-- `liftFun Γ f fᴸ`: every lifted function takes a supply first.
+liftFunWith : Copies → Env → Name → Name → TC ⊤
+liftFunWith c Γ f fᴸ =
   getType f >>= λ ty → orRefuse (signature (types Γ) ty) >>= λ where
     (as , r) →
       getDefinition f >>= λ df → orRefuse (functionClauses f df) >>= λ cs →
@@ -483,6 +530,9 @@ liftFun c Γ f fᴸ =
   pushed : List LiftedType → LiftedType → Maybe Nat → List Clause
   pushed as r nothing  = []
   pushed as r (just p) = pushClauses fᴸ as r p
+
+liftFun : Env → Name → Name → TC ⊤
+liftFun = liftFunWith refuse-copies
 
 ------------------------------------------------------------------------
 -- Printing what was generated, from the definition the host accepted

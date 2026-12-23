@@ -13,4 +13,4 @@ open import Kics.Examples
 bad : Nat
 bad = let x = coin in x + x
 
-unquoteDecl badᴸ = liftFun refuse-copies Γ₂ (quote bad) badᴸ
+unquoteDecl badᴸ = liftFun Γ₂ (quote bad) badᴸ

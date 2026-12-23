@@ -74,13 +74,15 @@ The two have different answers by the contract, 0, 2 and 0, 1, 1, 2, and one def
 
 So identity is fixed at the call of a named function or of `share`. No earlier capture point was found within reflection. One would need the text before elaboration, hence a tool outside Agda's type checker.
 
-**What the generator does about it.** By default it refuses a clause in which a call that can choose occurs twice (`LetShared`, `CopyUnderBinder`). This also refuses an honest `coin + coin`, which must be lifted with `accept-copies`: the writer then says that each occurrence is a new evaluation. A `let` used once, or not at all, needs no care.
+**What the generator does about it.** It refuses a clause in which a call that can choose occurs twice (`LetShared`, `CopyUnderBinder`, `CopyWithBinder`). This also refuses an honest `coin + coin`, which must be written `coin + fresh coin`. The mark says that this one occurrence is a new evaluation, and it covers neither a copy beside it nor one inside it. A `let` used once, or not at all, needs no care. The check is a diagnostic. It can't recover what the writer meant.
+
+**Corrected after review** (`doc/REVIEW-CA0-CA1.md`, section 1). The first version of the check missed a copy that contains a `bind` of its own and stands under another binder, and gave 0, 1, 1, 2 for 0, 2 without a word. It numbered the variables inside such a copy by where the copy stood. The review's own example was refused, because Agda contracts `λ y → suc y` to `suc`; the same example with uncontractible binders wasn't. The same step replaced a waiver that covered a whole declaration by `fresh`, and made `bind x ⇐ e inn f x` work, whose binder Agda contracts away.
 
 **Demand** can be read off only where one argument is matched, at depth one. Reflection returns clauses and not the case tree, so with two matched arguments the order of demand isn't visible. Those programs are refused.
 
 ## 5. What is generated, and the contract
 
-`liftData` generates a data type with a choice and a failure added. `liftFun` generates a function with a supply of identities as an extra argument, and pushes choices and failures out of the matched argument. `agda/expected/generated.txt` shows all 17 declarations as Agda prints them. The structurally recursive `_+_`, taken as the builtin declares it, becomes:
+`liftData` generates a data type with a choice and a failure added. `liftFun` generates a function with a supply of identities as an extra argument, and pushes choices and failures out of the matched argument. `agda/expected/generated.txt` shows all 19 declarations as Agda prints them. The structurally recursive `_+_`, taken as the builtin declares it, becomes:
 
 ```agda
 _+ᴸ_ s zeroᴸ m = m
@@ -94,14 +96,14 @@ _+ᴸ_ s failᴺ x = failᴺ
 | `coin` | 0, 1 | generated | yes | yes |
 | `let x = coin in x + x` | 0, 2 | generated, written with `bind` | yes | yes |
 | the same with Agda's `let` | refused; 0, 1, 1, 2 if forced | inspection | yes | no |
-| `coin + coin` | 0, 1, 1, 2 | generated, with `accept-copies` | yes | yes |
+| `coin + coin` | 0, 1, 1, 2 | generated, written `coin + fresh coin` | yes | yes |
 | `(λ _ → 1) coin` | 1 once | generated, with a named function | yes | yes |
 | `(λ _ → 1) failure` | 1 once | generated, with a named function | yes | yes |
 | `let x = coin in (x,x)` | (0,0), (1,1) | generated, written with `bind` | yes | yes |
 
-For every row the runtime (`Kics.Runtime`) and the observation that demands a number to its end, or both fields of a pair, are **handwritten**. Six more examples cover structural recursion, recursion on a choice, a failure and searches with too little fuel. The expected answers are in `agda/expected/answers.txt`, written from the contract and compared as multisets.
+For every row the runtime (`Kics.Runtime`) and the observation that demands a number to its end, or both fields of a pair, are **handwritten**. Seven more examples cover structural recursion, recursion on a choice, a failure and searches with too little fuel. The expected answers are in `agda/expected/answers.txt`, written from the contract and compared as multisets.
 
-**Unsupported inputs** are refused with a reason: nested patterns, two matched arguments, catch-all clauses, function arguments, parameters, calls to functions that weren't lifted. There are 14 refusal fixtures, beside the three of CA0.
+**Unsupported inputs** are refused with a reason: nested patterns, two matched arguments, catch-all clauses, function arguments, parameters, calls to functions that weren't lifted. There are 18 refusal fixtures, beside the three of CA0.
 
 **A fuel cut is not absence.** `run` returns `every`, with a proof that no answer was missed, or `some`. The proof can be made only from an exhausted search. `coin + failure` gives a proof of `NoAnswer`. With no fuel the same request doesn't type-check (`CutIsNotAbsence`). For `coin` with no fuel the list is empty, though 0 is an answer. "Answer" here means a derivation in the generated tree, not in the source.
 
@@ -125,7 +127,7 @@ Equal answers do not make derivations equivalent. `0 ⁇ 0` and `0` have the sam
 
 ## 7. Benefits to Lean
 
-- **A check that doesn't depend on the host.** Refusing repeated calls that can choose catches a lost binding whatever lost it. The Lean generator had such a loss once, when Lean beta-reduced a lambda in a recursive definition (PR 321). Whether the check would have caught that case is a hypothesis; a small experiment could settle it.
+- **A check that doesn't depend on the host.** Refusing repeated calls that can choose catches a lost binding whatever lost it, as long as both copies survive in one clause. The Lean generator had such a loss once, when Lean beta-reduced a lambda in a recursive definition (PR 321). Whether the check would have caught that case is a hypothesis; a small experiment could settle it.
 - **A comparison for the verdict's type.** Here a search that was cut can't be passed off as absence, because the two results have different constructors, and only one holds a proof.
 - Nothing found calls for a change in Lean's foundations.
 

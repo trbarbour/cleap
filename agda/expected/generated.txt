@@ -60,6 +60,18 @@ sharedPairᴸ s = shareᴸ (coinᴸ (left (left s))) (λ x → pairᴸ x x)
 doubleRecᴸ : ((s : Supply) → Natᴸ)
 doubleRecᴸ s = twiceᴸ (left s) (coinᴸ (left (left (right s))))
 
+contractedᴸ : ((s : Supply) → Natᴸ)
+contractedᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (doubleᴸ (left (right s)))
+
+differentBindersᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+differentBindersᴸ s n = (left s +ᴸ upToᴸ (left (left (right s))) n)
+                        (shareᴸ (sucᴸ zeroᴸ)
+                         (λ z →
+                            (left (right (left (right (right s)))) +ᴸ
+                             upToᴸ (left (left (right (right (left (right (right s))))))) z)
+                            n))
+
 upToThreeᴸ : ((s : Supply) → Natᴸ)
 upToThreeᴸ s = upToᴸ (left s) (sucᴸ (sucᴸ (sucᴸ zeroᴸ)))
 

@@ -13,4 +13,4 @@ open import Kics.Examples
 triple : Nat → Nat
 triple n = double n + n
 
-unquoteDecl tripleᴸ = liftFun refuse-copies Γ₁ (quote triple) tripleᴸ
+unquoteDecl tripleᴸ = liftFun Γ₁ (quote triple) tripleᴸ
