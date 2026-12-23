@@ -6,9 +6,9 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: steps [M10](TASK-M10.md), [G16](TASK-G16.md), [A11](TASK-A11.md), [I20](TASK-I20.md) and [C5](TASK-C5.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
+| Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: steps [M10](TASK-M10.md), [G16](TASK-G16.md), [V26](TASK-V26.md), [A11](TASK-A11.md), [I20](TASK-I20.md), [I21](TASK-I21.md) and [C5](TASK-C5.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
 | Cubical Agda | [CA3](TASK-CA3.md), bounded as [the review of CA2](REVIEW-CA2.md) recommends. CA0 to CA2 are done. The work stays under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
-| Foundations and upstream | Study [constructive alternatives](TASK-CONSTRUCTIVE-RECURSION.md) to the new well-founded recursion, in isolation, and have the result reviewed independently. [I17B](reports/REPORT-I17B.md), [its review](REVIEW-I17B.md) and [I17C](reports/REPORT-I17C.md) are done. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
+| Foundations and upstream | Study [constructive alternatives](TASK-CONSTRUCTIVE-RECURSION.md) to the new well-founded recursion, in isolation, and have the result reviewed independently. [The review of the Lean work](REVIEW-LEAN-THROUGH-373.md) specifies its controls. [I17B](reports/REPORT-I17B.md), [its review](REVIEW-I17B.md) and [I17C](reports/REPORT-I17C.md) are done. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
 For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
 
