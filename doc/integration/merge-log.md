@@ -715,6 +715,99 @@ Reading it:
 - **A10's early build lost 0.8 minutes:** the change's own run waited 577 seconds for it. An early build of a change that rebuilds more than half of the tree ends little before the ordinary one.
 - **After the port CI's own checks are shorter.** The audit job took 430 seconds on 4.25.0 (354) and 120 to 175 in the runs looked at after the port. `doc/reports/REPORT-I17.md` section 6 has the comparison made for that purpose.
 
+### 3.14 The round with a second implementation (23 December, evening), from the API
+
+`scripts/merge-log.py 385 387 389 388 386 392 393 395 391 394`. 385 is step V26, 387 M10, 389 A11, 388 C5, 386 and 395 the two parts of I21, 392 G16, 393 CA4A (Agda only), 391 I20, 394 the study of constructive recursion. Before them the design round, PR 382, landed at 19:43 and CA3, PR 384, at 19:46.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 385 | 20:14 | 20:27 | 20:27 | - (none) | 20:27 | 1 | 1 | - | all green | 0.5 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 22 | 0 | 0 | 51428263539 (12 min) |
+| 387 | 20:23 | 20:33 | 20:33 | 20:28 (clean) | 20:39 | 6 | 6 | - | all green | 1.1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1 | 0 | 19 | 20 | 0 | 51430875000 (10 min) |
+| 389 | 20:32 | 20:48 | 20:48 | 20:40 (clean) | 20:57 | 9 | 9 | - | all green | 0.8 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 1 | 0 | 25 | 50 | 0 | 51433220969 (16 min) |
+| 388 | 20:28 | 21:20 | 21:20 | 20:58 (clean) | 21:21 | 1 | 1 | - | all green | 1.1 | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 26 | 59 | 38 | 51437709815 (16 min) |
+| 386 | 20:16 | 21:23 | 21:23 | 21:22 (clean) | 21:45 | 41 | 22 | - | all green | 13.3 | 67 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 13 | 0 | 0 | 21 | 99 | 60 | 51441232870 (9 min) |
+| 392 | 21:17 | 21:29 | 21:45 | 21:46 (clean) | 21:54 | 25 | 25 | - | all green | 0.8 | 12 | 0 | 16 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 17 | 22 | 0 | 51445583667 (7 min) |
+| 393 | 21:26 | 21:30 | 21:54 | 21:55 (clean) | 22:00 | 29 | 29 | - | all green | 0.5 | 5 | 0 | 23 | 0 | 1 | 0 | 0 | 4 | 0 | 0 | 0 | 4 | 5 | 0 | 51447280267 (4 min) |
+| 395 | 21:45 | 22:08 | 22:08 | 22:08 (clean) | 22:23 | 15 | 15 | - | all green | 1.2 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 0 | 1 | 0 | 24 | 61 | 29 | 51449764430 (14 min) |
+| 391 | 21:08 | 22:50 | 22:50 | 22:29 (clean) | 22:52 | 74 | 2 | - | review | 1.5 | 102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 28 | 91 | 29 | 51453502573 (18 min) |
+| 394 | 21:45 | 22:46 | 22:52 | 22:52 (clean) | 23:01 | 15 | 15 | 391 | all green | 1.1 | 61 | 0 | 6 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 18 | 85 | 22 | 51457668204 (7 min) |
+
+Landings: 10 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 15.0 min, longest 74, within 45 minutes 9 of 10
+- from the latest readiness to landing: median 12.2 min, longest 29, within 45 minutes 10 of 10
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 12.2 min, longest 29, within 45 minutes 10 of 10
+- overtakes: 1, most of one change 1
+- PR 391: blocked 21:38 by PR 392
+- PR 391: blocked 21:54 by a conflict with main
+- PR 391: blocked 22:00 by a conflict in CHECKS.md
+- PR 391: unblocked 22:51
+- PR 391: registered 21:22 to land after 392
+- PR 391: 392 was closed 21:54
+- PR 394: overtaken by 391: it is built and on its last review; the other would start its build again
+- PR 394: blocked 22:46 by review findings
+- PR 394: unblocked 22:50
+- last gate to landing: median 1.1 min, slowest 13.3; the last gate was all green 9 times, review 1 times
+- before readiness: median 19.5 min, slowest 102
+- waiting for the front: median 0.0 min, slowest 23
+- idle before the refresh: median 0.0 min, slowest 1
+- refresh run: median 6.1 min, slowest 14
+- a gate other than the build: median 0.0 min, slowest 13
+- idle after the last gate: median 0.9 min, slowest 2
+- ready queue: at most 3; busy 1.4 h; landings per busy hour 7.13
+- runner minutes per landing (the jobs' durations): on the landing head, median 22; on superseded heads, median 54, slowest 99; of these on heads that no review and no check refers to, 178 in all
+- PR 387: refreshed (clean) at 20:28, before its selection at 20:33
+- PR 389: refreshed (clean) at 20:40, before its selection at 20:48
+- PR 388: refreshed (clean) at 20:58, before its selection at 21:20
+- PR 386: refreshed (clean) at 21:22, before its selection at 21:23
+- PR 395: refreshed (clean) at 22:08, before its selection at 22:08
+- PR 391: refreshed (clean) at 22:29, before its selection at 22:50
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 392 | 386 | yes | used | 8 / - / 15 / 17 | 140 / 0 / 0 | 3.1 | 7 | 10 | verified, 21 | 88 | 544, 415 | +7.6 |
+
+Early builds: 1 with a run to serve, 1 without one. Predicted exactly: 1 of 1. There when wanted: 1 of 1. Used: 1 of 1.
+Saved, signed, by estimate: +7.6 min in all, for 18 runner minutes of early builds, 8 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (1 pairs): from +5.4 to +7.6 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 1 so far, no red and no late and no unused one; replays aren't counted.
+
+| every landing | opened | landed | opening to landing | first ready to landing | |
+|---|---|---|---|---|---|
+| 385 | 20:14 | 20:27 | 13 | 1 | alone |
+| 387 | 20:23 | 20:39 | 16 | 6 | - |
+| 390 | 20:32 | 20:40 | 7 | 6 | not in the series |
+| 389 | 20:32 | 20:57 | 25 | 9 | alone |
+| 388 | 20:28 | 21:21 | 53 | 1 | alone |
+| 386 | 20:16 | 21:45 | 89 | 41 | - |
+| 392 | 21:17 | 21:54 | 37 | 25 | - |
+| 393 | 21:26 | 22:00 | 34 | 29 | - |
+| 395 | 21:45 | 22:23 | 38 | 15 | - |
+| 396 | 22:09 | 22:24 | 15 | 13 | not in the series |
+| 391 | 21:08 | 22:52 | 104 | 74 | conflict |
+| 394 | 21:45 | 23:01 | 76 | 15 | - |
+
+- Every landing (12), from opening to landing: median 35.2 min, longest 104
+- Every landing (12), from the first readiness to landing: median 13.8 min, longest 74, within 45 minutes 11 of 12
+- The series (10), from opening to landing: median 37.4 min, longest 104
+- The series (10), from the first readiness to landing: median 15.0 min, longest 74, within 45 minutes 9 of 10
+
+Compiling, beside waiting (section 12 of `PLAN.md` asks for the two apart). The build job on the head that landed, in seconds:
+
+| 385 | 387 | 389 | 388 | 386 | 392 | 393 | 395 | 391 | 394 |
+|---|---|---|---|---|---|---|---|---|---|
+| 457 | 355 | 679 | 725 | 278 | 184 | no Lean build | 579 | 827 | 138 |
+
+Reading it:
+
+- **Nine of ten landed within 45 minutes of being ready,** with a median of 15. The slowest is I20 (391), 74 minutes from its first readiness.
+- **Waiting for the front was small:** 0 at the median, 23 minutes at the longest (393), against 40 in the round before. Only 392, 393 and 394 waited behind another change at all.
+- **Compiling was the larger part.** The build job took 457 seconds at the median of the nine changes with Lean code, and 827 at the longest. The four longest (391, 388, 389, 395) rebuilt 470 to 680 modules each.
+- **What made I20 slow was a planned wait and two conflicts, not the queue.** It was first ready at 21:38, and was registered to land after G16, which landed at 21:54. It then conflicted with `main`, and at 22:00 again in `doc/CHECKS.md`. The merged head needed a full run, with the longest build of the round. The last three minutes went to a review finding that was mistaken: it was answered without an edit, and the queue rightly wants a clean review of the head, so the review was asked for once more.
+- **One overtake, recorded:** I20 went before 394, because it was already built on the current `main`. It cost 394 six minutes.
+- **I21 part 1 (386) waited 13 minutes for one gate,** the comparison of the audit with and without its memo, which a change to those files needs. Its build job took under 5 minutes.
+- **One change used an early build** (392): predicted exactly, there when wanted, 140 modules, 5.4 to 7.6 minutes saved. The queue was started again while 392 waited, and built its tree a second time; that build served no run. The question of L9 was judged in 3.12; this pair agrees with it.
+- **An Agda landing doesn't disturb the Lean store.** The first Lean run after an Agda-only landing (PR 373, after CA1) rebuilt no module. In this round CA4A (393) landed in 6 minutes from its selection, with no Lean job.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
