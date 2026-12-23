@@ -34,3 +34,7 @@ Cleap.Bridge.V24Checker | Cleap.Bridge.V20Fixtures | the decision must not rest 
 Cleap.Bridge.V24Checker | Cleap.Bridge.V23Lams | the decision must not rest on the units it is tested on
 Cleap.Bridge.V24Checker | Cleap.Bridge.V20G3Class | the decision must not rest on commands that print about a unit
 Cleap.Bridge.V24Checker | Cleap.Bridge.V23Class | the decision must not rest on commands that print about a unit
+#
+# Step I18 (doc/TASK-I18.md N2): the solver and its closers use the arithmetic and the driver, and nothing of the
+# search. Until then every edit of the runtime below `SolverProgress` rebuilt them.
+KicsLean.ExtremalCloser | KicsLean.Core | the reference solver and the closers say nothing of the search

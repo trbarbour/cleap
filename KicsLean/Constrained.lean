@@ -325,10 +325,6 @@ structure CResult (α : Type) where
 /-- The answers without labels. -/
 def CResult.plain {α : Type} (r : CResult α) : List (Answer α) := r.answers.map (·.answer)
 
-def Leaf.modelOf : Leaf → Option (List Int)
-  | .model m _ => some m
-  | _ => none
-
 /-- Label a store model: witnessed when the joint checks pass, otherwise a store model. -/
 def labelModel {α : Type} [Normalize α] (vars : List ID) (t : α) (D : DecisionMap) (m : List Int) :
     Label :=

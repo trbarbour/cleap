@@ -177,4 +177,15 @@ theorem d5_open_none : openRows (refSolver 4) =
 /-- info: 'Cleap.Tests.IntervalCloser.d1_never_closed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms d1_never_closed
 
+/-! ## The axioms of the converted files (pinned)
+
+Moved from `KicsLean.IntervalCloser`: `#print axioms` is refused in a file with a `module` header (step I18). -/
+
+/-- info: 'KicsLean.Linear.intervalCloser_closes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.intervalCloser_closes
+/-- info: 'KicsLean.Linear.refSolverC_ne_close' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.refSolverC_ne_close
+/-- info: 'KicsLean.Linear.refSolverC_interval_of_models' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.refSolverC_interval_of_models
+
 end Cleap.Tests.IntervalCloser

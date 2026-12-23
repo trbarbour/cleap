@@ -28,7 +28,8 @@ precondition: a derivation certificate that `checkDerive` accepts. It preserves 
 **What this module promises** (step I15.3, N7), beside its laws: the bodies of `Leaf.store`,
 `Leaf.isClosed`, `Leaf.isUnresolved` and `update`, which state the laws, and of `solveW` and `solve`,
 because the reference solver, the closers and the indexed rounds prove their own laws by the
-driver's equations. `project` and `dropEntailed` are hidden: `project_iff` and `dropEntailed_iff`
+driver's equations. Step I18.1 moved `Leaf.modelOf` and `Progress` here, the meaning of "the driver finds a
+model": both are exposed, since `KicsLean.RefSolver` proves and refutes statements made with them. `project` and `dropEntailed` are hidden: `project_iff` and `dropEntailed_iff`
 say all that a client needs, and the search for the pivot is private.
 -/
 
@@ -69,6 +70,11 @@ namespace Leaf
 @[expose] def isUnresolved : Leaf → Bool
   | unresolved _ => true
   | _ => false
+
+/-- The checked model of a leaf, if it is one. -/
+@[expose] def modelOf : Leaf → Option (List Int)
+  | .model m _ => some m
+  | _ => none
 
 end Leaf
 
@@ -456,3 +462,17 @@ theorem dropEntailed_iff (c : Comb) (Γ : List Atom) (ρ : Nat → Int) :
     · exact Iff.rfl
 
 end KicsLean.Linear
+
+namespace KicsLean
+
+open Linear
+
+/-! ## Progress (moved from `KicsLean.SolverProgress`, step I18.1) -/
+
+/-- **`Progress solver`**: every satisfiable list of atoms gets a checked model from some fuel on
+(C4). -/
+@[expose] def Progress (solver : List Atom → Verdict) : Prop :=
+  ∀ Γ : List Atom, (∃ ρ, Linear.Models ρ Γ) →
+    ∃ f₀, ∀ f, f₀ ≤ f → ∃ m, (solve solver f Γ).findSome? Leaf.modelOf = some m
+
+end KicsLean
