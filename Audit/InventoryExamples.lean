@@ -382,6 +382,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Constraints, ""),
     (`Cleap.Tests.Correspondence, ""),
     (`Cleap.Tests.Cost, ""),
+    (`Cleap.Tests.CountDerivations, "step C5: what a count counts, on broken searches, the five programs of Q22, a probe without the law, and a cut round"),
     (`Cleap.Tests.Counters, ""),
     (`Cleap.Tests.DeliveryPolicy, ""),
     (`Cleap.Tests.Derive, ""),
