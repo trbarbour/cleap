@@ -1,0 +1,2 @@
+# Step P24 (doc/TASK-P24.md): the tests of keys for a guarded value read again.
+Cleap/Bridge/P24Tests.lean
