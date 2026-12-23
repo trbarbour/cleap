@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   # Every pull request runs, docs-only ones included: since 21 December `main` is protected and requires
-  # `all green`, so a docs-only PR must report it too. The job `changes` decides which jobs it needs.
+  # `all green`, so a docs-only PR must report it too. The job `changes` decides which jobs a run needs.
   pull_request:
   workflow_dispatch:
     inputs:
@@ -32,44 +32,43 @@ env:
   LEAN_ABORT_ON_PANIC: "1"
 
 jobs:
-  # CD1: the documentation fast path. A pull request whose merge into its base changes only `doc/**` or
-  #      Markdown files gets the same result from the Lean jobs as its base (no Lean step reads those files;
-  #      Tim, 17 December), so `build`, `audit`, `imports` and `self-test` are skipped for it; `scripts`
-  #      still runs (its trace check reads doc/trace/). A push to main and a manual run always run everything.
-  #      The test is the one of scripts/integrate.py (`docs_only`): every path under doc/ or ending in .md,
-  #      and at least one path.
+  # CA0: which suites this run needs, by the paths that changed: scripts/change_routes.py holds the one policy, and
+  #      scripts/integrate.py and scripts/main_checks.py read it too. A pull request that changes Agda only skips the
+  #      Lean jobs, one that changes Lean only skips Agda's, and one that changes documentation only skips both (CD1;
+  #      Tim, 17 December). `scripts` always runs (its trace check reads doc/trace/). A push to main is routed in the
+  #      same way, but for documentation, where it runs the Lean suite; a manual run runs everything.
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      code: ${{ steps.diff.outputs.code }}
+      lean: ${{ steps.route.outputs.lean }}
+      agda: ${{ steps.route.outputs.agda }}
     steps:
       # For a PR, HEAD is GitHub's test merge and HEAD^1 its base: the diff is what the build would see.
       - uses: actions/checkout@v7
-        if: github.event_name == 'pull_request'
         with:
           fetch-depth: 2
-      - id: diff
+      # A change to the policy or to a workflow needs everything, whatever the changed policy says of itself: hence the
+      # test here, apart from the script.
+      - id: route
         env:
           EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          if [ "$EVENT" != pull_request ]; then echo "code=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # --no-renames: a file renamed into doc/ counts by its old path too.
+          set -o pipefail
           git diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
-          cat "$RUNNER_TEMP/changed.txt"
-          python3 - "$RUNNER_TEMP/changed.txt" >> "$GITHUB_OUTPUT" <<'PY'
-          import re, sys
-          paths = [l for l in open(sys.argv[1]).read().splitlines() if l]
-          docs = bool(paths) and all(re.search(r"(^doc/|\.md$)", p) for p in paths)
-          print("code=" + ("false" if docs else "true"))
-          PY
+          if grep -qE '^"?(\.github/|scripts/change_routes\.py$)' "$RUNNER_TEMP/changed.txt"; then
+            printf 'lean=true\nagda=true\n' | tee -a "$GITHUB_OUTPUT"
+          else
+            python3 scripts/change_routes.py changes --event "$EVENT" --before "$BEFORE" | tee -a "$GITHUB_OUTPUT"
+          fi
 
   # K3 (doc/TASK-I7.md): one job compiles and publishes the build's store; the checks then run side by
   # side, each restoring that store; "all green" is the one required verdict. Each job's verdict is the
   # verdict its steps had in the single job before I7 (doc/CHECKS.md, column "Where").
   build:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.lean == 'true'
     runs-on: ubuntu-latest
     # A near-full rebuild (a PR that changes a low-level module and starts before main's
     # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
@@ -289,7 +288,7 @@ jobs:
   #      executables load every module.
   audit:
     needs: [changes, build]
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.lean == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -315,7 +314,7 @@ jobs:
 
   imports:
     needs: [changes, build]
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.lean == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -339,7 +338,7 @@ jobs:
   # C4: the checks themselves reject known-bad fixtures, in three groups of about equal length (K3; I11 K5).
   self-test:
     needs: [changes, build]
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.lean == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -358,6 +357,22 @@ jobs:
         run: python3 scripts/ci-targets.py stand-in
       - name: Self-test the checks (part ${{ matrix.part }})
         run: ./scripts/test-checks.sh ${{ matrix.part }}
+
+  # CA0: the Agda study, with a toolchain of its own. It reads nothing outside agda/ and shares no cache with Lake; it
+  #      keeps none, since the pinned toolchain comes built from cache.nixos.org.
+  agda:
+    needs: changes
+    if: needs.changes.outputs.agda == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: agda
+      - name: Install Nix
+        run: ./agda/scripts/install-nix.sh
+      - name: Check the study
+        run: ./agda/scripts/check.sh
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:
@@ -387,6 +402,7 @@ jobs:
       #      (mypy --strict).
       - name: Self-test the integration scripts
         run: |
+          python3 scripts/change_routes.py --self-test
           python3 scripts/store-artifact.py --self-test
           python3 scripts/early_build.py --self-test
           python3 scripts/main_checks.py --self-test
@@ -398,35 +414,25 @@ jobs:
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
-          python3 -m mypy --strict scripts/store-artifact.py scripts/early_build.py scripts/main_checks.py scripts/integration_record.py \
+          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_build.py scripts/main_checks.py scripts/integration_record.py \
             scripts/ci-targets.py scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py
 
-  # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if every
-  # job above succeeded (a skipped or cancelled job is not green), except that for a docs-only PR (CD1) the
-  # four Lean jobs must be skipped and `changes` and `scripts` must succeed.
+  # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if `changes` and
+  # `scripts` succeeded, every job of a suite that this run needs succeeded, and every job of the other was skipped:
+  # `refusal` in scripts/change_routes.py. A failed, cancelled or missing job is never green (CA0).
   all-green:
     name: all green
-    needs: [changes, build, audit, imports, self-test, scripts]
+    needs: [changes, build, audit, imports, self-test, agda, scripts]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Every job passed
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+      - name: Every job that was needed passed
         env:
           NEEDS: ${{ toJSON(needs) }}
         run: |
           echo "needs: $NEEDS"
-          python3 - <<'PY'
-          import json, os, sys
-          needs = json.loads(os.environ["NEEDS"])
-          result = {job: v["result"] for job, v in needs.items()}
-          lean = ("build", "audit", "imports", "self-test")
-          always = ("changes", "scripts")
-          if set(result) != set(lean + always):
-              sys.exit(f"unexpected jobs: {sorted(result)}")
-          docs = result["changes"] == "success" and needs["changes"]["outputs"].get("code") == "false"
-          ok = all(result[j] == "success" for j in always) and all(
-              result[j] == ("skipped" if docs else "success") for j in lean)
-          print("documentation only: Lean jobs skipped" if docs else "code: every job required")
-          sys.exit(0 if ok else 1)
-          PY
+          python3 scripts/change_routes.py verdict
