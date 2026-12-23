@@ -54,7 +54,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.AtomPairedGenF, "imports the example `Cleap.Bridge.AtomPairedGen` (H3)"),
     (`Cleap.Bridge.AuditAll, ""),
     (`Cleap.Bridge.AuditAllImports, "generated: the audit job's imports (integration step I4a)"),
-    (`Cleap.Bridge.AuditEqual, "the audit memos against their reference walks, on a sample (doc/trace/AUDIT3.md): imports `Cleap.Bridge.AuditAll` (H3)"),
+    (`Cleap.Bridge.AuditEqual, "the audit memos against their reference walks, on a sample (doc/trace/AUDIT3.md): imports `Cleap.Bridge.AuditAllImports` (H3)"),
     (`Cleap.Bridge.AuditGates, "the count gate's audit job (step E6.1)"),
     (`Cleap.Bridge.Axioms, "a pin of axioms (step E5.3: example import dropped; a pin is a leaf, J7)"),
     (`Cleap.Bridge.AxiomsOpen, "pins axioms of `Cleap.Bridge.OpenPaired`'s theorems (`#print axioms OpenPaired.b1`, …): the import is used by its commands (step E5.3)"),
