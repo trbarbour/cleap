@@ -1,4 +1,5 @@
 import Cleap.Meta.CaseTree
+import Cleap.Meta.LetNames
 library_module generator
 
 /-!
@@ -20,6 +21,9 @@ Each case-tree node below a unit's root is treated by the rule of D3, as the des
 
 Calls hidden in `match` scrutinees count, so `List.unzip` (`match unzip t with …` under the pair
 pattern of the head) is flattened with `unzip t` suspended.
+
+A name that a `let` gives to a variable is that variable here (step A11): `resolveCalls` writes the
+variable in the recursive calls, and all the readers below see what it wrote.
 -/
 
 open Lean Elab Command Meta
@@ -91,6 +95,16 @@ partial def suspendTree (members : Array Member) (isSib : Expr → Expr → Bool
   | .node id x ind bs => return .node id x ind (← bs.mapM fun (c, fs, sub) => do
       return (c, fs, ← suspendTree members isSib sub))
 
+/-- The place of the structural argument in a call of the group member `c`. -/
+def structuralArg? (members : Array Member) (c : Name) : Option Nat :=
+  (members.find? (·.source == c)).map fun m => m.numTypeParams + m.structPos
+
+/-- `resolveCalls` on every leaf of a tree. -/
+partial def resolveLeaves (members : Array Member) : CaseTree → CaseTree
+  | .leaf e => .leaf (resolveCalls (structuralArg? members) e)
+  | .bindDiscr x t => .bindDiscr x (resolveLeaves members t)
+  | .node id x ind bs => .node id x ind (bs.map fun (c, fs, sub) => (c, fs, resolveLeaves members sub))
+
 /-- Plans flattening for the nodes of `t` below a unit's root (D3, see the module doc). -/
 partial def planNodes (members : Array Member) (unitName : Name) (structFields : Array Expr)
     (resTy : Expr) (t : CaseTree) : LiftM (Array LUnit) := do
@@ -101,12 +115,15 @@ partial def planNodes (members : Array Member) (unitName : Name) (structFields :
     let st ← get
     -- Locals bound inside the node: fields and expression discriminants.
     let bound := boundIn t
+    -- Step A11: the readers below, and the auxiliary, have each recursive call about a local itself.
+    let t := resolveLeaves members t
+    let discrs := (discrsBoundIn t).filterMap fun y =>
+      (st.exprDiscrs[y.fvarId!]?).map fun d => (y, resolveCalls (structuralArg? members) d)
     let isBound := fun (e : Expr) => e.hasAnyFVar fun v => bound.contains (.fvar v)
     -- Calls hidden in expression scrutinees count too (`match f t with …`).
     let mut calls := #[]
     for e in leavesOf t do calls := calls ++ recCalls members e
-    for y in discrsBoundIn t do
-      if let some d := st.exprDiscrs[y.fvarId!]? then calls := calls ++ recCalls members d
+    for (_, d) in discrs do calls := calls ++ recCalls members d
     let own := fun ((_, a) : Expr × Expr) => a.isFVar && bound.contains a
     let sibling := fun ((c, _) : Expr × Expr) => !c.hasLooseBVars && !isBound c
     if structFields.contains x && calls.all (fun c => own c || sibling c) then
@@ -116,11 +133,10 @@ partial def planNodes (members : Array Member) (unitName : Name) (structFields :
       let isSib := fun (c : Expr) (a : Expr) => !(a.isFVar && bound.contains a) && sibling (c, a)
       let (t', susp0) ← (suspendTree members isSib t).run #[]
       let mut susp := susp0
-      for y in discrsBoundIn t do
-        if let some d := (← get).exprDiscrs[y.fvarId!]? then
-          let (d', susp') ← (suspendExpr members isSib d).run susp
-          modify fun s => { s with exprDiscrs := s.exprDiscrs.insert y.fvarId! d' }
-          susp := susp'
+      for (y, d) in discrs do
+        let (d', susp') ← (suspendExpr members isSib d).run susp
+        modify fun s => { s with exprDiscrs := s.exprDiscrs.insert y.fvarId! d' }
+        susp := susp'
       -- Suspensions made for an enclosing auxiliary that this node still uses are forwarded
       -- unchanged: they are parameters there, and plain locals here.
       let mine := susp.map (·.1)
