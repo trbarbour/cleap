@@ -15,6 +15,10 @@ on:
         description: "Skip restoring the Lake store (cold build)"
         type: boolean
         default: false
+      layout:
+        description: "Trial I21.5: where the memo comparison is built (audit, build)"
+        type: string
+        default: audit
 
 permissions:
   contents: read
@@ -131,10 +135,11 @@ jobs:
             echo "save=$prefix-main-$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "ispr=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
+          echo "mainbase=$prefix-main-0bd2b0041095f7c20d9cd916d07b6b7d87862ee8" >> "$GITHUB_OUTPUT"   # trial: a fixed start
           echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
           # I11.3: every default target except the late modules, which the audit job builds.
           targets=$(python3 scripts/ci-targets.py build)
+          if [ "${{ inputs.layout }}" = build ]; then targets=""; fi
           echo "targets=$targets" >> "$GITHUB_OUTPUT"
 
       # CB3, raced since step I12 (L5): in the background, look for an early build of this very tree, wait for it, fetch
@@ -270,7 +275,7 @@ jobs:
           if-no-files-found: error
 
       - name: Save the Lake store
-        if: steps.prune.outputs.save == 'true'
+        if: false   # trial: nothing is saved, so both layouts start from the same store
         uses: actions/cache/save@v5
         with:
           path: ~/lake-store
@@ -302,7 +307,7 @@ jobs:
         run: |
           set -o pipefail
           lake build --wfail 2>&1 | tee "$RUNNER_TEMP/late.log" | { grep -v '^✔ \[[0-9]*/[0-9]*\] Fetched' || true; }
-          python3 scripts/ci-targets.py built "$RUNNER_TEMP/late.log"
+          if [ "${{ inputs.layout }}" != build ]; then python3 scripts/ci-targets.py built "$RUNNER_TEMP/late.log"; fi
       - name: Every default target is built
         run: |
           set -o pipefail
@@ -354,6 +359,7 @@ jobs:
           targets: ${{ needs.build.outputs.targets }}
       # I11.3: the audit's executables load every module; the late ones are being built by the audit job.
       - name: Stand in for the late modules
+        if: inputs.layout != 'build'
         run: python3 scripts/ci-targets.py stand-in
       - name: Self-test the checks (part ${{ matrix.part }})
         run: ./scripts/test-checks.sh ${{ matrix.part }}
