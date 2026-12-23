@@ -321,6 +321,9 @@ import Cleap.Bridge.V24Evidence
 import Cleap.Bridge.V24Exception
 import Cleap.Bridge.V24List
 import Cleap.Bridge.V24Supply
+import Cleap.Bridge.V25After
+import Cleap.Bridge.V25Before
+import Cleap.Bridge.V25Without
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

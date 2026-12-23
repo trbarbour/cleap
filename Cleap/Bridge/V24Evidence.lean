@@ -36,14 +36,7 @@ def addGenData (n : Name) (ty val : Expr) : MetaM Unit := do
   if ← Cleap.Meta.Atomic.recordable n then Cleap.Meta.recordGenerated #[n]
   Cleap.Meta.Atomic.checkpoint "decl"
 
-/-- **Whether theorem `thm` is evidence of type `ty`** (W2): it is a registered generated proof,
-and its type is `ty`, not merely its name the expected one. The reason when it is not. -/
-def notEvidence? (thm : Name) (ty : Expr) : MetaM (Option String) := do
-  let some ci := (← getEnv).find? thm | return some s!"there is no `{thm}`"
-  unless ci matches .thmInfo _ do return some s!"`{thm}` is not a theorem"
-  unless (Cleap.Meta.generatedProofExt.getState (← getEnv)).contains thm do
-    return some s!"`{thm}` is not a registered generated proof"
-  unless ci.type == ty do return some s!"`{thm}` has another type than this unit's"
-  return none
+/-- **Whether theorem `thm` is evidence of type `ty`** (W2): production's own check (step V25.3). -/
+abbrev notEvidence? : Name → Expr → MetaM (Option String) := Cleap.Meta.PairGen.evidenceFault?
 
 end Cleap.Bridge.V24Evidence

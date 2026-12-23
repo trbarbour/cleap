@@ -201,8 +201,8 @@ def ProdRefusal.isG3 : ProdRefusal → Bool
 
 /-- **Production's refusal of level `G`, typed**: the two checks of `productionVerdict`, each asked
 for its own answer, without the exception of step V24.4. `none` when production accepts. -/
-def productionRefusal (G : Name) : MetaM (Option ProdRefusal) := Cleap.Meta.PairGen.withoutG3Exception do
-  match ← Cleap.Meta.PairGen.productionVerdict G with
+def productionRefusal (G : Name) : MetaM (Option ProdRefusal) := do
+  match ← Cleap.Meta.PairGen.productionVerdict .ordinary G with
   | .refuse why =>
     let position ← try
         let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | pure none
@@ -213,7 +213,7 @@ def productionRefusal (G : Name) : MetaM (Option ProdRefusal) := Cleap.Meta.Pair
             (·.toString)
       catch _ => pure none
     if let some m := position then return some (.callPosition m)
-    let shared ← try (← Cleap.Meta.PairGen.sharedRecSupply G).mapM (·.toString)
+    let shared ← try pure ((← Cleap.Meta.PairGen.sharedRecSupply .ordinary G).map (·.site))
       catch _ => pure none
     if let some sup := shared then return some (.sharedSupply sup)
     return some (.other why)
