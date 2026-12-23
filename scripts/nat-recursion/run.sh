@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# The study of `Nat.strongRecOn` (doc/TASK-CONSTRUCTIVE-RECURSION.md): from the pinned toolchains to the verdicts.
+#
+#   run.sh small TOOLCHAINS OUT              the proofs, the controls on 4.37.1 and 4.38.0-rc2, what converts (minutes)
+#   run.sh core TOOLCHAINS OUT SECONDS       Lean's library compiled again with the change; goes on where it stopped
+#   run.sh trees TOOLCHAINS OUT              CLeaP on the release and on that library
+#   run.sh judge TOOLCHAINS OUT BASELINE     both arms, and the release as it is, against the 4.36.0 build in BASELINE
+#   run.sh outside TOOLCHAINS OUT            the freed declarations, given to two checkers that aren't Lean's kernel
+#
+# TOOLCHAINS is what `scripts/constructive-replay/setup.sh DIR` makes: the three versions, by SHA-256. BASELINE is a
+# checkout of `scripts/conservativity/revision`, built with its own toolchain. Everything is written to OUT; the
+# checkout and the production build aren't touched. `core` needs `small` before it, `trees` needs `core`, and
+# `judge` needs `trees`, and `outside` needs `judge`. About 9 GB in all.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/../.." && pwd)"
+[ $# -ge 3 ] || { sed -n '2,15p' "$0" | cut -c3-; exit 2; }
+mode="$1"; tcs="$(cd "$2" && pwd)"; mkdir -p "$3"; out="$(cd "$3" && pwd)"
+tc() { case "$1" in changed) echo "$out/toolchain" ;; *) echo "$tcs/lean-$1-linux" ;; esac; }
+with() { local v="$1"; shift; PATH="$(tc "$v")/bin:$PATH" "$@"; }
+revision="$(cat "$here/../conservativity/revision")"
+quiet() { local log="$out/$1.log"; shift; "$@" > "$log" 2>&1 || { grep -A12 '^error' "$log" | head -60; echo "run: failed, see $log" >&2; exit 1; }; }
+
+# The package, copied for a version and built with it.
+package() {
+  local v="$1"; shift
+  mkdir -p "$out/package-$v"
+  cp -r "$here"/{NatRecursion,NatFixtures,*.lean,*.tsv,lakefile.toml,lake-manifest.json} "$out/package-$v/"
+  echo "leanprover/lean4:v${v/changed/4.37.1}" > "$out/package-$v/lean-toolchain"
+  quiet "package-$v" with "$v" lake --dir "$out/package-$v" build "$@"
+}
+bin() { echo "$out/package-$1/.lake/build/bin/$2"; }
+lib() { echo "$out/package-$1/.lake/build/lib/lean"; }
+conversion() {
+  LEAN_PATH="$(lib "$1")" with "$1" lean "$here/NatFixtures/Conversion.lean" | sed "s/^/$1\t/" > "$out/conversion-$1.tsv"
+  diff <(grep -P "^\Q$1\E\t" "$here/conversion.tsv") "$out/conversion-$1.tsv"
+  echo "conversion on $1: as expected"
+}
+
+case "$mode" in
+small)
+  # The baseline has no part in judging, so it builds only what it needs.
+  package 4.36.0 inventory NatFixtures NatFixtures.Reduction NatRecursion.Instance NatRecursion.General
+  package 4.37.1
+  package 4.38.0-rc2
+  mkdir -p "$out/fixtures/NatFixtures"
+  cp "$(lib 4.36.0)"/NatFixtures/Clients.olean "$out/fixtures/NatFixtures/"
+  with 4.36.0 "$(bin 4.36.0 inventory)" "$out/fixtures" "$here/excluded-none.tsv" "$out/fixtures.tsv"
+  grep NatFixtures "$out/fixtures.tsv" | diff "$here/fixtures-4.36.0.tsv" -
+  for v in 4.36.0 4.37.1 4.38.0-rc2; do conversion "$v"; done
+  # On the release a client that computes doesn't build. That it doesn't is the check.
+  for v in 4.37.1 4.38.0-rc2; do
+    if with "$v" lake --dir "$out/package-$v" build NatFixtures.Reduction > "$out/reduction-$v.log" 2>&1; then
+      echo "run: NatFixtures.Reduction builds on the release $v" >&2; exit 1; fi
+    grep -q 'failed to reduce' "$out/reduction-$v.log"
+    echo "== the controls on $v"
+    LEAN_RELEASE="$(tc "$v")/lib/lean" LEAN_PATH="$(lib "$v")" with "$v" "$(bin "$v" controls)" "$here/fixtures-4.36.0.tsv"
+  done ;;
+core)
+  if [ ! -e "$out/toolchain" ]; then
+    # Hard links: `core.py` replaces files and never writes through them, and `patch` makes a new file.
+    cp -al "$(tc 4.37.1)" "$out/toolchain.new"
+    cp --remove-destination "$(tc 4.37.1)/src/lean/Init/WF.lean" "$out/toolchain.new/src/lean/Init/WF.lean"
+    patch -d "$out/toolchain.new" -p1 --fuzz=0 < "$here/core.patch"
+    mv "$out/toolchain.new" "$out/toolchain"
+  fi
+  python3 "$here/core.py" "$out/toolchain" "$out/core.state" "${4:-3000}" Init Std Lean ;;
+trees)
+  for a in release rebuilt; do
+    [ -e "$out/$a" ] && continue
+    mkdir "$out/$a.new"; git -C "$repo" archive "$revision" | tar -x -C "$out/$a.new"
+    if [ $a = release ]; then python3 "$here/../conservativity/candidate.py" make "$out/$a.new" "$out/pins.tsv"
+    else patch -d "$out/$a.new" -s -p1 --fuzz=0 < "$here/port.patch"; fi
+    mv "$out/$a.new" "$out/$a"
+  done
+  modules=(KicsLean bench Cleap CleapTests CleapCompat CleapBridge AuditInventory AuditFixtures audit)
+  quiet release with 4.37.1 lake --dir "$out/release" build "${modules[@]}"
+  quiet rebuilt with changed lake --dir "$out/rebuilt" build "${modules[@]}"
+  quiet rebuilt-rest with changed lake --dir "$out/rebuilt" build
+  package changed NatFixtures NatFixtures.Reduction NatRecursion.Instance
+  conversion changed
+  # The production audit, with production's own limits. One test recurses on a pair of measures on purpose.
+  (cd "$out/rebuilt" && with changed lake exe audit > "$out/audit.log" 2>&1) || true
+  tail -2 "$out/audit.log"
+  if grep '^R\|^T\|^L' "$out/audit.log" | grep -v '^R9 classical: Cleap.Tests.BodyUses.onPair.eq_def:'; then exit 1; fi ;;
+judge)
+  base="$(cd "$4" && pwd)"
+  [ "$(git -C "$base" rev-parse HEAD)" = "$revision" ] && git -C "$base" diff --quiet HEAD ||
+    { echo "run: $base isn't $revision, unchanged" >&2; exit 1; }
+  with 4.36.0 "$(bin 4.36.0 inventory)" "$base/.lake/build/lib/lean" "$here/excluded.tsv" "$out/baseline.tsv"
+  check() { # NAME VERSION TREE MODE
+    LEAN_RELEASE="$(tc 4.37.1)/lib/lean" with "$2" "$(bin 4.37.1 check)" "$out/$3/.lake/build/lib/lean" \
+      "$here/excluded.tsv" "$out/baseline.tsv" "$out/judged-$1" "$4" > "$out/judged-$1.log" 2>&1 || true; }
+  check frozen 4.37.1 release change & check rebuilt changed rebuilt change & wait
+  check stock 4.37.1 release stock
+  # `refused` is right for each: some tools still need choice, and `residue.tsv` names them all.
+  for a in stock frozen rebuilt; do echo "== $a"; cat "$out/judged-$a.log"; done
+  python3 "$here/ledger.py" "$out" "$here" ;;
+outside) python3 "$here/outside.py" "$out" "$(tc 4.37.1)" ;;
+*) echo "run: $mode?" >&2; exit 2 ;;
+esac

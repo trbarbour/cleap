@@ -1,0 +1,75 @@
+== stock (4.37.1)
+724 modules, 103717 roots, 118698 units, 200485 ms
+  939 another statement, compiler-made
+  97 another statement, compiler-made  FAILS
+  131 new, over the policy, compiler-made  FAILS
+  7217 new, within the policy, compiler-made
+  14653 over its budget  FAILS
+  1764 over its budget, compiler-made  FAILS
+  48938 within its budget
+  29978 within its budget, compiler-made
+core: 0 constants that aren't the release's
+kernel: 0 refused, 0 blocked; 7 further proofs of a lemma, 0 of them at fault
+missing: 476, 0 of them not compiler-made
+needing choice: 20074 here, 3431 of the roots in the baseline
+statements: 16163 rest on one of 609 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+refused
+== frozen (4.37.1)
+724 modules, 103717 roots, 118698 units, 207371 ms
+  1036 another statement, compiler-made
+  7348 new, within the policy, compiler-made
+  50 over its budget  FAILS
+  11 over its budget, compiler-made  FAILS
+  63541 within its budget
+  31731 within its budget, compiler-made
+core: 0 constants that aren't the release's
+kernel: 0 refused, 0 blocked; 7 further proofs of a lemma, 0 of them at fault
+missing: 476, 0 of them not compiler-made
+needing choice: 3490 here, 3431 of the roots in the baseline
+statements: 16163 rest on one of 609 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+refused
+== rebuilt (4.37.1)
+724 modules, 103702 roots, 118683 units, 207381 ms
+  1034 another statement, compiler-made
+  1 new, within the policy
+  7352 new, within the policy, compiler-made
+  33 over its budget  FAILS
+  4 over its budget, compiler-made  FAILS
+  63557 within its budget
+  31721 within its budget, compiler-made
+core: 0 constants that aren't the release's
+kernel: 0 refused, 0 blocked; 7 further proofs of a lemma, 0 of them at fault
+missing: 496, 1 of them not compiler-made
+needing choice: 3466 here, 3431 of the roots in the baseline
+statements: 16160 rest on one of 609 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+refused
+== 4.38.0-rc2, 348 modules, release as it is
+348 modules, 45085 roots, 61037 units, 87731 ms
+  277 another statement, compiler-made
+  66 another statement, compiler-made  FAILS
+  85 new, over the policy, compiler-made  FAILS
+  3607 new, within the policy, compiler-made
+  3909 over its budget  FAILS
+  792 over its budget, compiler-made  FAILS
+  22600 within its budget
+  13749 within its budget, compiler-made
+core: 0 constants that aren't the release's
+kernel: 0 refused, 0 blocked; 11 further proofs of a lemma, 0 of them at fault
+missing: 271, 0 of them not compiler-made
+needing choice: 6783 here, 1959 of the roots in the baseline
+statements: 26855 rest on one of 1781 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+refused
+== 4.38.0-rc2, 348 modules, with the change
+348 modules, 45085 roots, 61037 units, 92685 ms
+  343 another statement, compiler-made
+  3692 new, within the policy, compiler-made
+  41 over its budget  FAILS
+  24 over its budget, compiler-made  FAILS
+  26468 within its budget
+  14517 within its budget, compiler-made
+core: 0 constants that aren't the release's
+kernel: 0 refused, 0 blocked; 11 further proofs of a lemma, 0 of them at fault
+missing: 271, 0 of them not compiler-made
+needing choice: 1996 here, 1959 of the roots in the baseline
+statements: 26855 rest on one of 1781 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+refused

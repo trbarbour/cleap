@@ -1,0 +1,23 @@
+name = "nat-recursion"
+defaultTargets = ["NatRecursion", "NatFixtures", "inventory", "check", "controls"]
+
+[[lean_lib]]
+name = "NatRecursion"
+
+[[lean_lib]]
+name = "NatFixtures"
+
+[[lean_exe]]
+name = "inventory"
+root = "InventoryMain"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "check"
+root = "CheckMain"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "controls"
+root = "ControlsMain"
+supportInterpreter = true

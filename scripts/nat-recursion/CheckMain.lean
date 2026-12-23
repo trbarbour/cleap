@@ -1,0 +1,136 @@
+import NatRecursion.Judge
+
+/-!
+`check TREE EXCLUDED BASELINE OUT [stock|change]`: judges the compiled files under TREE.
+
+With `change` (the default) the approved body stands for the one of the release before anything is checked. A tree
+that was compiled over a changed core has it already, and is judged the same way. With `stock` nothing is replaced:
+the control that the release as it is fails, and the measure of what the change costs the kernel.
+
+`LEAN_RELEASE` names the directory of the release's compiled files, with which the core that the tree was compiled
+over is compared. The core of the tree itself is that of the `lean` in PATH.
+
+OUT gets `verdict.tsv`: name, module, kind, outcome, axioms here, axioms in the baseline (`-` without a row there),
+whether compiler-made, whether the statement rests on a definition that isn't the baseline's, and, for one that goes
+over its budget, the way to choice. The other tables are `missing.tsv`, `core.tsv`, `definitions.tsv` and
+`failures.tsv`.
+-/
+
+open Lean NatRecursion
+
+/-- For everything that reaches `a`, the next constant on a shortest way there. -/
+def towards (src : Source) (roots : Array Name) (a : Name) : NameMap Name := Id.run do
+  let (users, _) := graph src roots
+  let mut next : NameMap Name := {}
+  let mut todo := #[a]
+  let mut i := 0
+  while h : i < todo.size do
+    let m := todo[i]
+    i := i + 1
+    for u in (users.getD m #[]).qsort Name.lt do
+      unless next.contains u || u == a do
+        next := next.insert u m
+        todo := todo.push u
+  return next
+
+partial def way (next : NameMap Name) (n : Name) : List Name :=
+  match next.find? n with
+  | some m => n :: way next m
+  | none => [n]
+
+def main (args : List String) : IO UInt32 := do
+  let (args, change) := match args with
+    | [a, b, c, d, "stock"] => ([a, b, c, d], false)
+    | [a, b, c, d, "change"] => ([a, b, c, d], true)
+    | a => (a, true)
+  let [tree, excluded, baseline, out] := args
+    | IO.eprintln "usage: check TREE EXCLUDED BASELINE OUT [stock|change]"; return 2
+  let some release ← IO.getEnv "LEAN_RELEASE" | IO.eprintln "check: LEAN_RELEASE isn't set"; return 2
+  let excluded ← match ← readExcluded excluded with
+    | .ok e => pure e
+    | .error e => IO.eprintln e; return 1
+  let out : System.FilePath := out
+  IO.FS.createDirAll out
+  let modules ← discover tree excluded
+  searchPathRef.set [release]
+  let r ← importModules #[{ module := `Init }, { module := `Std }, { module := `Lean }] {} (loadExts := false)
+  searchPathRef.set [tree, (← findSysroot) / "lib" / "lean"]
+  let t ← load modules
+  let src : Source := t.env.find?
+  let tree' := if change then withChange src else src
+  let mut rows := #[]
+  let mut table : Std.HashMap String Row := {}
+  let mut had : Std.HashSet String := {}
+  for l in ← IO.FS.lines baseline do
+    match Row.parse l with
+    | .error e => IO.eprintln e; return 1
+    | .ok row =>
+      if table.contains row.name then IO.eprintln s!"check: {row.name} is twice in {baseline}"; return 1
+      table := table.insert row.name row
+      had := had.insert row.module
+      unless coreRoots.any fun c => row.module == encode c || row.module.startsWith (encode c ++ " ") do
+        rows := rows.push row
+  let t0 ← IO.monoMsNow
+  let input : Input :=
+    { tree := tree', release := r.find?, isCore := fun n => isCore (moduleOf t.env n), roots := t.roots
+      baseline := table, baselineRows := rows }
+  let report ← judge input
+  let t1 ← IO.monoMsNow
+  -- A module's own proof of a lemma that another module has too.
+  let mut kenv := report.state.kenv
+  let mut others := #[]
+  let mut k := 0
+  for (c, m) in t.copies do
+    k := k + 1
+    let name := .num (.str c.name "other") k
+    let .thmInfo thm := c | others := others.push (c.name, m, "isn't a theorem"); continue
+    match kenv.addDeclCore 0 0 (.thmDecl { thm with name }) none with
+    | .ok e => kenv := e
+    | .error e => others := others.push (c.name, m, (← (e.toMessageData {}).toString).replace "\n" " ")
+  let otherReach := reaching (kenv.find? ·) (Array.ofFn fun (i : Fin t.copies.size) =>
+    .num (.str t.copies[i].1.name "other") (i + 1))
+  for h : i in [0:t.copies.size] do
+    let (c, m) := t.copies[i]
+    let axs := axiomsOf otherReach (.num (.str c.name "other") (i + 1))
+    let budget := ((table[encode c.name]?).map (·.axioms)).getD policy
+    if axs.any fun a => !budget.contains (encode a) then others := others.push (c.name, m, s!"needs {axs}")
+  -- The tables.
+  let next := towards (report.state.kenv.find? ·) (report.judged.map (·.name)) ``Classical.choice
+  let h ← IO.FS.Handle.mk (out / "verdict.tsv") .write
+  let mut counts : Std.TreeMap String Nat := {}
+  for j in report.judged.qsort fun a b => Name.lt a.name b.name do
+    let budget := (j.baseline.map (·.axioms)).getD policy
+    let path := if j.passes || !j.row.axioms.any (!budget.contains ·) then "" else
+      " > ".intercalate ((way next j.name).map toString)
+    h.putStrLn <| "\t".intercalate [j.row.name, j.row.module, j.row.kind, j.outcome.text, ",".intercalate j.row.axioms,
+      (j.baseline.map fun b => ",".intercalate b.axioms).getD "-", if j.auxiliary then "compiler-made" else "",
+      (if j.readOver then "rests on a changed definition" else "") ++
+      (if j.restsOnReplaced then ", the operator" else ""), path]
+    let key := j.outcome.text ++ (if j.auxiliary then ", compiler-made" else "") ++ (if j.passes then "" else "  FAILS")
+    counts := counts.insert key (counts.getD key 0 + 1)
+  h.flush
+  IO.FS.writeFile (out / "missing.tsv") <| String.join <| report.missing.toList.map fun (n, a) =>
+    s!"{n}\t{if a then "compiler-made" else ""}\n"
+  IO.FS.writeFile (out / "definitions.tsv") <| String.join <| report.definitions.toList.map fun n =>
+    s!"{n}\t{moduleOf t.env n}\n"
+  IO.FS.writeFile (out / "core.tsv") <| String.join <| report.core.toList.map fun (n, w) => s!"{n}\t{w}\n"
+  IO.FS.writeFile (out / "failures.tsv") <| String.join <|
+    (report.state.refused.toList.map fun (n, e) => s!"refused\t{n}\t{e.replace "\n" " "}\n") ++
+    (report.state.blocked.toList.map fun (n, w) => s!"blocked\t{n}\t{w}\n") ++
+    (others.toList.map fun (n, m, w) => s!"another proof\t{n}\t{m}: {w}\n")
+  let choice := encode ``Classical.choice
+  let with_ (f : Judged → Bool) := (report.judged.filter f).size
+  let new := with_ fun j => j.row.axioms.contains choice
+  let old := with_ fun j => j.baseline.any (·.axioms.contains choice)
+  IO.println s!"{modules.size} modules, {report.judged.size} roots, {report.state.done.size} units, {t1 - t0} ms"
+  for (what, n) in counts.toList do IO.println s!"  {n} {what}"
+  IO.println s!"core: {report.core.size} constants that aren't the release's"
+  IO.println s!"kernel: {report.state.refused.size} refused, {report.state.blocked.size} blocked; {t.copies.size} \
+    further proofs of a lemma, {others.size} of them at fault"
+  IO.println s!"missing: {report.missing.size}, {(report.missing.filter (!·.2)).size} of them not compiler-made"
+  IO.println s!"needing choice: {new} here, {old} of the roots in the baseline"
+  IO.println s!"statements: {with_ (·.readOver)} rest on one of {report.definitions.size} definitions that aren't the \
+    baseline's, {with_ (·.restsOnReplaced)} on {replaced}"
+  let ok := report.passes && others.isEmpty
+  IO.println (if ok then "accepted" else "refused")
+  return if ok then 0 else 1
