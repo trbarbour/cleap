@@ -1,0 +1,31 @@
+import Cleap.Bridge.NegTable
+/-! The old and the rewritten printer give the same text for every value. Checked over the unchanged CLeaP on 4.36.0. -/
+namespace Reviewer
+open Cleap.Source Cleap.Bridge.NegTable
+def go : {a : Ty} → Val a → (k : Nat) → String
+  | _, .bot, 0 => "⊥"
+  | _, .bot, k + 1 => s!"⊥ + {k + 1}"
+  | _, .zero, _ => "0b"
+  | _, .one, _ => "1b"
+  | _, .pair v w, _ => s!"({go v 0}, {go w 0})"
+  | _, .nzero, k => toString k
+  | _, .succ v, k => go v (k + 1)
+/-- The old printer, `k` successors up. -/
+def old : {a : Ty} → Val a → Nat → String
+  | _, v, 0 => valText v
+  | .nat, v, k + 1 => valText.natText (k + 1) v
+  | _, .zero, _ => "0b"
+  | _, .one, _ => "1b"
+  | _, .bot, k + 1 => s!"⊥ + {k + 1}"
+  | _, .pair v w, _ => s!"({valText v}, {valText w})"
+theorem same {a : Ty} (v : Val a) : ∀ k, old v k = go v k := by
+  induction v with
+  | bot => rename_i a; intro k; cases k <;> cases a <;> simp [old, go, valText, valText.natText]
+  | zero => intro k; cases k <;> simp [old, go, valText]
+  | one => intro k; cases k <;> simp [old, go, valText]
+  | nzero => intro k; cases k <;> simp [old, go, valText, valText.natText]; try rfl
+  | succ v ih => intro k; have := ih (k + 1); cases k <;> simp_all [old, go, valText, valText.natText]
+  | pair v w hv hw => intro k; have := hv 0; have := hw 0; cases k <;> simp_all [old, go, valText]
+theorem valText_eq {a : Ty} (v : Val a) : valText v = go v 0 := same v 0
+#print axioms valText_eq
+end Reviewer
