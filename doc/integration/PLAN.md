@@ -184,3 +184,16 @@ Figures: `doc/integration/merge-log.md` sections 3.11 and 3.12; `doc/REVIEW-I13-
 | The queue and early builds | Change; keep | **Keep.** An overtake needs a saving for the whole queue. Early builds saved an estimated 23 minutes for 86 of runners in nine uses. Record the time saved at the last check, the work not used and the delays |
 
 **The order of this round.** I16, then I17.1, the baseline, and the port to 4.36.0, with nothing else between the last two. Then V25, P24 and A10 one after another, since each rebuilds much; M9, G15, I18 and I19 as they are ready. A change written on 4.25.0 is built on the new version by its own thread before it asks for its place, and is reviewed again if it had to be edited for it. 4.37.1 comes when Tim has decided, again alone. Prerequisites are recorded when a change is registered: all but I16 and I17.1 after the port.
+
+## 12. After the upgrade, and with a second implementation (23 December, evening)
+
+No new step of integration follows from this round. The order of its landings does.
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| What lands one after another | All eight; the changes near the root | **A11, V26's first part, G16, I20's first part,** in this order. A11 is small and changes the lifter, under everything; V26 changes the validator; G16 changes one emitter; I20 changes `Core`, under everything, and is easiest to compare when nothing else moves. The thread that is ready early waits, or goes first if the integrator records the overtake |
+| M10, C5, I21, the study of recursion, CA3 | In that queue; as they are ready | **As they are ready.** They touch no file of the four, nor of each other, but for the reader's file in I21's first part, which waits for a gap |
+| A check across `agda/` and the rest | Allowed; refused; declared | **Declared.** `scripts/change_routes.py` decides which jobs a change needs from its paths. A check that reads across the boundary changes that script in the same pull request. No brief of this round needs one |
+| A second kernel over our files | A required job; a weekly one; none | **Weekly, and required by nothing** (step I21). Measured once, on 4.36.0: exporting `Cleap` with all it imports takes 50 seconds and 835 MB, and `con-ron --verified` accepts its 181,714 declarations in 3 minutes on four cores; for `KicsLean`, 24 seconds and 1 minute, 68,296 declarations. A required check would be a new gate, and Tim's decision |
+| The comparison of the memos | Beside the audit, as now; in the build job | **A trial of matched runs** (I21), measured at the last required check |
+| Where a landing's time goes | One figure; two | **Two.** I18 took 55 minutes from ready to landed, up to 40 of them behind other changes, with nothing wrong in its build. Waiting for the front and compiling are reported apart, and the slowest landings beside the median |
