@@ -1,0 +1,5 @@
+# Step G16 (doc/TASK-G16.md): the rule for several guards, the readers of named fields, and their tests.
+Cleap/Bridge/G16Guards.lean
+Cleap/Bridge/G16Several.lean
+Cleap/Bridge/G16Matches.lean
+Cleap/Bridge/G16Demand.lean
