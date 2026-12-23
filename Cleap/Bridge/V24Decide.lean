@@ -172,18 +172,25 @@ def oblType (u : Subject) : TermElabM Expr := do
       Cleap.Bridge.V23Rec.Obl (@$(i `L) α inst) (@$(i `G) α inst) (@$(mkIdent u.matcher) α inst)
         (@$(i `occOps) α inst) $(i `occTerm)) : Prop))) (mkSort 0)
 
-/-- **The exception for a unit**: `none` when it holds. The decision is taken again, for the unit as it
-is now; its data must be the data under the unit's name; and theorem `thm` must be a registered
-generated proof of this unit's obligation. -/
-def noException? (u : Subject) (thm : Name) : TermElabM (Option MessageData) := do
+/-- **What has to be proved for a unit**; throws why nothing would do. The decision is taken again, for the
+unit as it is now, and its data must be the data under the unit's name. This function is trusted
+(`PairGen.G3Checker.obligation`): a theorem of the type that it gives lifts refusal G3 for the unit. -/
+def obligation (u : Subject) : TermElabM Expr := do
   match ← decideUnit u with
-  | .error w => return some w.message
+  | .error w => throwError w.message
   | .ok f =>
     let is (n : Name) (v : Expr) : MetaM Bool := do
       let some (.defnInfo ci) := (← getEnv).find? (u.unit ++ n) | return false
       return ci.value == v
-    unless ← is `occTerm (quoteTm f.term) do return some m!"`{u.unit ++ `occTerm}` is not its term"
-    unless ← is `occOps f.ops do return some m!"`{u.unit ++ `occOps}` is not its table of operations"
-    return (← notEvidence? thm (← oblType u)).map fun s => m!"{s}"
+    unless ← is `occTerm (quoteTm f.term) do throwError "`{u.unit ++ `occTerm}` is not its term"
+    unless ← is `occOps f.ops do throwError "`{u.unit ++ `occOps}` is not its table of operations"
+    oblType u
+
+/-- **The exception for a unit**: `none` when theorem `thm` is a registered generated proof of the unit's
+obligation. -/
+def noException? (u : Subject) (thm : Name) : TermElabM (Option MessageData) := do
+  try
+    return (← notEvidence? thm (← obligation u)).map fun why => m!"{why}"
+  catch e => return some e.toMessageData
 
 end Cleap.Bridge.V24Decide
