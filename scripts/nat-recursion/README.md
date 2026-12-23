@@ -6,9 +6,12 @@ An experiment on Lean 4.37.1 and 4.38.0-rc2, outside the production build. It re
     ./run.sh small TOOLCHAINS OUT                  # a minute: proofs, controls, what computes
     ./run.sh core TOOLCHAINS OUT 3000              # Lean's library again; can be stopped and gone on with
     ./run.sh trees TOOLCHAINS OUT                  # CLeaP over the release and over that library
-    ./run.sh judge TOOLCHAINS OUT BASELINE         # BASELINE: a 4.36.0 build of ../conservativity/revision
+    ./run.sh judge TOOLCHAINS OUT BASELINE         # BASELINE: a 4.36.0 build of ../conservativity/revision, with
+                                                   # `lake build` and then `lake build AuditFixtures`
+    ./run.sh next TOOLCHAINS OUT                   # 4.38.0-rc2, over what builds there
+    ./run.sh outside TOOLCHAINS OUT                # the freed declarations, for two checkers that aren't Lean's
 
-The judge prints `refused` for all three runs, rightly: some tools and tests still need choice. `ledger.py` decides: over their budget are exactly the names in `evidence/residue.tsv`, gone are exactly those in `evidence/missing.tsv`, and nothing else is wrong.
+The judge prints `refused` for all three runs, rightly: some tools and tests still need choice. `ledger.py` decides: over their budget are exactly the names in `evidence/residue.tsv`, gone are exactly those in `evidence/missing.tsv`, the definitions that differ from 4.36.0 are exactly those in `evidence/definitions.tsv`, by hash, and nothing else is wrong.
 
 | File | |
 | --- | --- |

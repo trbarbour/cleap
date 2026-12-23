@@ -13,7 +13,8 @@ believes no list of what to check: the roots are what the modules declare.
    altered helper nor an altered pair of definitions that agree with each other can pass.
 2. **Kernel.** Each root and all it rests on are checked again from nothing (`replay`).
 3. **Baseline.** No declaration of the baseline may be missing or have another statement, and none may need an axiom
-   that it didn't need there. What the baseline doesn't have may use `propext` and `Quot.sound`.
+   that it didn't need there. What the baseline doesn't have may use `propext` and `Quot.sound`, but no whole module
+   may be new.
 
 Names that the compiler makes, for matchers and equations, move between versions. They are checked like all others,
 and a missing or changed one is counted apart (`auxiliary`). Such a name isn't enough: what has a place in the source,
@@ -135,8 +136,11 @@ structure Report where
   core : Array (Name × String) := #[]
   /-- In the baseline and not in the tree. The names are encoded, and the flag is for compiler-made ones. -/
   missing : Array (String × Bool) := #[]
-  /-- Definitions reached that aren't the baseline's. -/
+  /-- Definitions reached that aren't the baseline's. They don't fail by themselves, since a new version changes many;
+  `ledger.py` compares them, with their hashes, with those that were looked at. -/
   definitions : Array Name := #[]
+  /-- Modules that declare something and of which the baseline says nothing. -/
+  newModules : Array Name := #[]
   state : State
 
 structure Input where
@@ -227,7 +231,10 @@ def judge (i : Input) : IO Report := do
   let have_ : Std.HashSet String := judged.foldl (·.insert ·.row.name) {}
   let missing := i.baselineRows.filterMap fun r =>
     if have_.contains r.name then none else some (r.name, looksMade (decode r.name) && !r.written)
-  return { judged, core := core ++ made, missing, definitions, state }
+  let known : Std.HashSet String := i.baselineRows.foldl (·.insert ·.module) {}
+  let newModules := (i.roots.foldl (fun (s : NameSet) r => s.insert r.2) {}).toArray.filter
+    fun m => !known.contains (encode m)
+  return { judged, newModules, core := core ++ made, missing, definitions, state }
 
 /-- An auxiliary with another statement, or that is gone, is a matter of numbering. It must still pass the rest. -/
 def Judged.passes (j : Judged) : Bool :=
@@ -235,6 +242,7 @@ def Judged.passes (j : Judged) : Bool :=
     policy.contains a || (j.baseline.any (·.axioms.contains a)))
 
 def Report.passes (r : Report) : Bool :=
-  r.core.isEmpty && r.state.failed.isEmpty && r.judged.all (·.passes) && r.missing.all (·.2) && !r.judged.isEmpty
+  r.core.isEmpty && r.state.failed.isEmpty && r.judged.all (·.passes) && r.missing.all (·.2) && r.newModules.isEmpty
+    && !r.judged.isEmpty
 
 end NatRecursion

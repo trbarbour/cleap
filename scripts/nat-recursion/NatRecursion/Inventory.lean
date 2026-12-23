@@ -84,9 +84,13 @@ def load (modules : Array Name) : IO Tree := do
         if a != b then copies := copies.push (c, m)
   return { env, roots, copies }
 
-/-- The modules under `dir`, without the excluded ones and what is below them. -/
+/-- The modules under `dir`, without the excluded ones and what is below them. What is in a module named like one of
+core's or of this study would be taken for theirs, so a tree with one is refused. -/
 def discover (dir : System.FilePath) (excluded : Array Name) : IO (Array Name) := do
-  return (← modulesUnder dir).filter fun m => !excluded.any (·.isPrefixOf m)
+  let all ← modulesUnder dir
+  if let some m := all.find? fun m => isCore m || m.getRoot == ownRoot then
+    throw <| IO.userError s!"{dir}: the module {m} has a name that is reserved for Lean or for this study"
+  return all.filter fun m => !excluded.any (·.isPrefixOf m)
 
 /-! ## Hashes -/
 

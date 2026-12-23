@@ -128,6 +128,10 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
     { name := "a theorem gone from the tree", expected := "half_le is missing"
       input := { on changed with roots := base.roots.filter (·.1 != half.name) }
       holds := fun r => r.missing.any (fun m => m.1 == encode half.name && !m.2) },
+    { name := "a module that the baseline doesn't have", expected := "NatFixtures.New isn't in the baseline"
+      input := { on changed with roots := base.roots.map fun (n, m) =>
+        (n, if n == swap.name then `NatFixtures.New else m) }
+      holds := fun r => r.newModules == #[`NatFixtures.New] },
     { name := "nothing to check", expected := "refused, all missing"
       input := { on changed with roots := #[] }, holds := fun r => !r.passes && !r.missing.isEmpty },
     -- The statement, and what it needed.

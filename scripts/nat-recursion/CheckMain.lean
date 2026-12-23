@@ -110,11 +110,14 @@ def main (args : List String) : IO UInt32 := do
   IO.FS.writeFile (out / "missing.tsv") <| String.join <| report.missing.toList.map fun (n, a) =>
     s!"{n}\t{if a then "compiler-made" else ""}\n"
   IO.FS.writeFile (out / "definitions.tsv") <| String.join <| report.definitions.toList.map fun n =>
-    s!"{n}\t{moduleOf t.env n}\n"
+    match t.env.find? n with
+    | some c => let r := rowOf c (moduleOf t.env n) [] false; s!"{r.name}\t{r.module}\t{r.statement}\t{r.body}\n"
+    | none => s!"{encode n}\t-\t0\t0\n"
   IO.FS.writeFile (out / "core.tsv") <| String.join <| report.core.toList.map fun (n, w) => s!"{n}\t{w}\n"
   IO.FS.writeFile (out / "failures.tsv") <| String.join <|
     (report.state.refused.toList.map fun (n, e) => s!"refused\t{n}\t{e.replace "\n" " "}\n") ++
     (report.state.blocked.toList.map fun (n, w) => s!"blocked\t{n}\t{w}\n") ++
+    (report.newModules.toList.map fun m => s!"not in the baseline\t{m}\n") ++
     (others.toList.map fun (n, m, w) => s!"another proof\t{n}\t{m}: {w}\n")
   let choice := encode ``Classical.choice
   let with_ (f : Judged → Bool) := (report.judged.filter f).size
@@ -126,6 +129,7 @@ def main (args : List String) : IO UInt32 := do
   IO.println s!"kernel: {report.state.refused.size} refused, {report.state.blocked.size} blocked; {t.copies.size} \
     further proofs of a lemma, {others.size} of them at fault"
   IO.println s!"missing: {report.missing.size}, {(report.missing.filter (!·.2)).size} of them not compiler-made"
+  IO.println s!"modules that the baseline doesn't have: {report.newModules.size}"
   IO.println s!"needing choice: {new} here, {old} of the roots in the baseline"
   IO.println s!"statements: {with_ (·.readOver)} rest on one of {report.definitions.size} definitions that aren't the \
     baseline's, {with_ (·.restsOnReplaced)} on {replaced}"

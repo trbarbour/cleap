@@ -6,6 +6,7 @@ fails on the rest:
 
 * a root over its budget must be in HERE/evidence/residue.tsv, in the same arm, and each name there must be found;
 * a declaration of the baseline that is gone must be in HERE/evidence/missing.tsv, unless the compiler made it;
+* the definitions reached that aren't the baseline's, by hash, must be those in HERE/evidence/definitions.tsv;
 * nothing else may be wrong in the two arms with the change: no refusal by the kernel, nothing blocked, no other
   statement, no constant of core that isn't as it should be, no further proof at fault;
 * the release as it is may differ in budgets only.
@@ -13,6 +14,10 @@ fails on the rest:
 OUT/roots.tsv has every root: name, module, kind, the axioms on 4.36.0, on the release, on the frozen proofs with the
 change, and after rebuilding, with the outcome of the last two. OUT/residue.tsv has the roots that go over their budget
 in either arm; the file of the same name in `evidence` gives their owner and role by hand.
+
+`ledger.py --next OUT HERE cut` writes the baseline of the modules that 4.38.0-rc2 built, since not all do, and
+`... compare` decides about its two runs: nothing may be wrong but budgets, and with the change exactly the names in
+HERE/evidence/next.tsv may go over theirs, with the axioms given there.
 
 `ledger.py --self-test` checks on small tables that each fault is reported.
 """
@@ -47,6 +52,8 @@ class Arm(NamedTuple):
     """Without what the compiler made."""
     faults: list[str]
     """The lines of `core.tsv` and `failures.tsv`."""
+    definitions: set[str]
+    """The lines of `definitions.tsv`: name, module, and the hashes of statement and body."""
 
 
 def lines_of(path: Path) -> list[str]:
@@ -76,7 +83,17 @@ def read(directory: Path) -> Arm:
         if made != "compiler-made":
             missing.add(name)
     return Arm(table(directory / "verdict.tsv"), missing,
-               lines_of(directory / "core.tsv") + lines_of(directory / "failures.tsv"))
+               lines_of(directory / "core.tsv") + lines_of(directory / "failures.tsv"),
+               set(lines_of(directory / "definitions.tsv")))
+
+
+def looked_at(path: Path) -> set[tuple[str, str]]:
+    """The committed definitions, each with every arm it is in. The arm comes first in a line."""
+    out = set()
+    for where, *rest in noted(path):
+        for a in ("frozen", "rebuilt") if where == "both" else (where,):
+            out.add(("\t".join(rest), a))
+    return out
 
 
 def axioms(text: str) -> set[str]:
@@ -93,7 +110,8 @@ def is_sound(r: Row) -> bool:
     return r.outcome in (KEPT, NEW) or (r.outcome == CHANGED and r.made and not is_over(r))
 
 
-def wrong(arms: dict[str, Arm], residue: set[tuple[str, str]], missing: set[tuple[str, str]]) -> list[str]:
+def wrong(arms: dict[str, Arm], residue: set[tuple[str, str]], missing: set[tuple[str, str]],
+          definitions: set[tuple[str, str]]) -> list[str]:
     """Everything that isn't as expected."""
     out = []
     for a, arm in arms.items():
@@ -104,6 +122,9 @@ def wrong(arms: dict[str, Arm], residue: set[tuple[str, str]], missing: set[tupl
     gone = {(n, a) for a, arm in arms.items() for n in arm.missing}
     out += [f"{a}: {n} is missing" for n, a in sorted(gone - missing)]
     out += [f"{a}: {n} isn't missing, though evidence/missing.tsv says so" for n, a in sorted(missing - gone)]
+    changed = {(line, a) for a in ("frozen", "rebuilt") for line in arms[a].definitions}
+    out += [f"{a}: a definition that nobody looked at: {d}" for d, a in sorted(changed - definitions)]
+    out += [f"{a}: not a changed definition any more: {d}" for d, a in sorted(definitions - changed)]
     if arms["stock"].rows.keys() != arms["frozen"].rows.keys():
         out.append("the two runs over the release have different roots")
     found = {(n, where) for n, where in over(arms).items()}
@@ -137,11 +158,43 @@ def main(out: Path, here: Path) -> int:
         text += f"{n}\t{row.module}\t{row.kind}\t{w}\t{row.axioms}\t{row.way}\n"
     (out / "residue.tsv").write_text(text, encoding="utf-8")
     faults = wrong(arms, {(r[0], r[1]) for r in noted(here / "evidence/residue.tsv")},
-                   {(r[0], r[1]) for r in noted(here / "evidence/missing.tsv")})
+                   {(r[0], r[1]) for r in noted(here / "evidence/missing.tsv")},
+                   looked_at(here / "evidence/definitions.tsv"))
     for fault in faults:
         print(fault)
     print(f"{len(lines)} roots, {len(where)} over their budget in the frozen proofs or after rebuilding, "
           f"{sum(w == 'both' for w in where.values())} in both; {len(faults)} not as expected")
+    return 1 if faults else 0
+
+
+def next_cut(out: Path) -> int:
+    tree = out / "next/.lake/build/lib/lean"
+    built = {" ".join(f'"{p}"' for p in f.relative_to(tree).with_suffix("").parts) for f in tree.rglob("*.olean")
+             if f.name.count(".") == 1}
+    core = ('"Init"', '"Std"', '"Lean"', '"Lake"')
+    rows = [(line, line.split("\t")[1]) for line in lines_of(out / "baseline.tsv")]
+    kept = [line for line, m in rows if m in built or m.split(" ")[0] in core]
+    (out / "next-baseline.tsv").write_text("\n".join(kept) + "\n", encoding="utf-8")
+    left = sorted({m for _, m in rows if m not in built and m.split(" ")[0] not in core})
+    print(f"{len(left)} modules of the baseline aren't built: " + ", ".join(m.replace('" "', ".") for m in left))
+    return 0
+
+
+def next_compare(out: Path, here: Path) -> int:
+    faults = []
+    for a in ("stock", "frozen"):
+        arm = read(out / f"next-{a}")
+        faults += [f"{a}: {f}" for f in arm.faults] + [f"{a}: {n} is missing" for n in sorted(arm.missing)]
+        faults += [f"{a}: {n}: {r.outcome}" for n, r in sorted(arm.rows.items()) if not (is_over(r) or is_sound(r))]
+        if a == "frozen":
+            found = {(n, r.module, r.axioms) for n, r in arm.rows.items() if is_over(r)}
+            (out / "next.tsv").write_text("".join("\t".join(x) + "\n" for x in sorted(found)), encoding="utf-8")
+            known = {(r[0], r[1], r[2]) for r in noted(here / "evidence/next.tsv")}
+            faults += [f"not in the ledger: {x}" for x in sorted(found - known)]
+            faults += [f"in the ledger and not found: {x}" for x in sorted(known - found)]
+            print(f"{len(arm.rows)} roots, {len(found)} over their budget with the change; {len(faults)} not as expected")
+    for f in faults:
+        print(f)
     return 1 if faults else 0
 
 
@@ -167,6 +220,9 @@ def self_test() -> int:
         ("another core", "stock", "core.tsv", "x\thas another body\n", False),
         ("a theorem gone", "frozen", "missing.tsv", "x\t\n", False),
         ("a compiler-made name gone", "frozen", "missing.tsv", "x\tcompiler-made\n", True),
+        ("a definition that nobody looked at", "rebuilt", "definitions.tsv", "x\tM\t1\t2\n", False),
+        ("a definition changed again", "frozen", "definitions.tsv", "d\tM\t1\t3\n", False),
+        ("a definition that isn't changed any more", "frozen", "definitions.tsv", None, False),
         ("no roots", "rebuilt", "verdict.tsv", None, False),
         ("a residue that is gone", "rebuilt", "missing.tsv", None, False)]
     bad = 0
@@ -179,6 +235,7 @@ def self_test() -> int:
             for a in ARMS:
                 (out / f"judged-{a}").mkdir(parents=True)
                 for f, text in (("verdict.tsv", good), ("core.tsv", ""), ("failures.tsv", ""),
+                                ("definitions.tsv", "d\tM\t1\t2\n"),
                                 ("missing.tsv", "old\t\n" if a == "rebuilt" else "")):
                     more = extra if (a, f) == (arm, file) else ""
                     # The two runs over the release have the same roots, so a new one is in both.
@@ -186,7 +243,8 @@ def self_test() -> int:
                         more = extra
                     (out / f"judged-{a}" / f).write_text("" if more is None else text + more)
             arms = {a: read(out / f"judged-{a}") for a in ARMS}
-            faults = wrong(arms, {("t", "both")}, {("old", "rebuilt")})
+            faults = wrong(arms, {("t", "both")}, {("old", "rebuilt")},
+                           {("d\tM\t1\t2", "frozen"), ("d\tM\t1\t2", "rebuilt")})
             if (not faults) != accepted:
                 bad += 1
                 print(f"ledger: WRONG on {name}: {faults}")
@@ -195,4 +253,9 @@ def self_test() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(self_test() if sys.argv[1:] == ["--self-test"] else main(Path(sys.argv[1]), Path(sys.argv[2])))
+    match sys.argv[1:]:
+        case ["--self-test"]: raise SystemExit(self_test())
+        case ["--next", o, _, "cut"]: raise SystemExit(next_cut(Path(o)))
+        case ["--next", o, h, "compare"]: raise SystemExit(next_compare(Path(o), Path(h)))
+        case [o, h]: raise SystemExit(main(Path(o), Path(h)))
+        case _: raise SystemExit(f"usage: {__doc__}")

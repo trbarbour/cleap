@@ -5,15 +5,17 @@
 #   run.sh core TOOLCHAINS OUT SECONDS       Lean's library compiled again with the change; goes on where it stopped
 #   run.sh trees TOOLCHAINS OUT              CLeaP on the release and on that library
 #   run.sh judge TOOLCHAINS OUT BASELINE     both arms, and the release as it is, against the 4.36.0 build in BASELINE
+#   run.sh next TOOLCHAINS OUT               the frozen proofs of 4.38.0-rc2, what builds there, in its own kernel
 #   run.sh outside TOOLCHAINS OUT            the freed declarations, given to two checkers that aren't Lean's kernel
 #
 # TOOLCHAINS is what `scripts/constructive-replay/setup.sh DIR` makes: the three versions, by SHA-256. BASELINE is a
-# checkout of `scripts/conservativity/revision`, built with its own toolchain. Everything is written to OUT; the
+# checkout of `scripts/conservativity/revision`, built with its own toolchain: `lake build`, and then
+# `lake build AuditFixtures`, which isn't a default target. Everything is written to OUT; the
 # checkout and the production build aren't touched. `core` needs `small` before it, `trees` needs `core`, and
-# `judge` needs `trees`, and `outside` needs `judge`. About 9 GB in all.
+# `judge` needs `trees`, and `outside` and `next` need `judge`. About 9 GB in all.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; repo="$(cd "$here/../.." && pwd)"
-[ $# -ge 3 ] || { sed -n '2,15p' "$0" | cut -c3-; exit 2; }
+[ $# -ge 3 ] || { sed -n '2,17p' "$0" | cut -c3-; exit 2; }
 mode="$1"; tcs="$(cd "$2" && pwd)"; mkdir -p "$3"; out="$(cd "$3" && pwd)"
 tc() { case "$1" in changed) echo "$out/toolchain" ;; *) echo "$tcs/lean-$1-linux" ;; esac; }
 with() { local v="$1"; shift; PATH="$(tc "$v")/bin:$PATH" "$@"; }
@@ -48,6 +50,14 @@ small)
   with 4.36.0 "$(bin 4.36.0 inventory)" "$out/fixtures" "$here/excluded-none.tsv" "$out/fixtures.tsv"
   grep NatFixtures "$out/fixtures.tsv" | diff "$here/fixtures-4.36.0.tsv" -
   for v in 4.36.0 4.37.1 4.38.0-rc2; do conversion "$v"; done
+  # A module that would be taken for one of Lean's or of this study's is refused, and not passed over.
+  for m in Init NatRecursion; do
+    rm -rf "${out:?}/reserved"; mkdir -p "$out/reserved/$m"
+    cp "$(lib 4.37.1)"/NatFixtures/Clients.olean "$out/reserved/$m/Hidden.olean"
+    if with 4.37.1 "$(bin 4.37.1 inventory)" "$out/reserved" "$here/excluded-none.tsv" "$out/reserved.tsv" \
+      > "$out/reserved.log" 2>&1; then echo "run: a module $m.Hidden is passed over" >&2; exit 1; fi
+    grep -q "the module $m.Hidden has a name that is reserved" "$out/reserved.log"
+  done
   # On the release a client that computes doesn't build. That it doesn't is the check.
   for v in 4.37.1 4.38.0-rc2; do
     if with "$v" lake --dir "$out/package-$v" build NatFixtures.Reduction > "$out/reduction-$v.log" 2>&1; then
@@ -102,6 +112,26 @@ judge)
     [ "$(tail -1 "$out/judged-$a.log")" = refused ] || { echo "run: the $a run didn't end as it should" >&2; exit 1; }
   done
   python3 "$here/ledger.py" "$out" "$here" ;;
+next)
+  v=4.38.0-rc2
+  if [ ! -e "$out/next" ]; then
+    mkdir "$out/next.new"; git -C "$repo" archive "$revision" | tar -x -C "$out/next.new"
+    python3 "$here/../conservativity/candidate.py" make "$out/next.new" "$out/next-pins.tsv"
+    echo "leanprover/lean4:v$v" > "$out/next.new/lean-toolchain"; mv "$out/next.new" "$out/next"
+  fi
+  # `Audit.Types` doesn't build there, nor what imports it. Each library is built as far as it goes.
+  for l in KicsLean CleapSource Cleap CleapTests CleapCompat CleapBridge AuditInventory AuditRegistration bench; do
+    with "$v" lake --dir "$out/next" build "$l"; done > "$out/next.log" 2>&1 || true
+  # The files that fail of themselves. Another one is a change that somebody should look at.
+  sed -n 's/^error: \([A-Za-z0-9/]*\)\.lean:.*/\1/p' "$out/next.log" | sort -u | diff "$here/evidence/next-failed.txt" -
+  python3 "$here/ledger.py" --next "$out" "$here" cut
+  for a in stock frozen; do
+    rm -rf "${out:?}/next-$a"
+    LEAN_RELEASE="$(tc "$v")/lib/lean" with "$v" "$(bin "$v" check)" "$out/next/.lake/build/lib/lean" \
+      "$here/excluded.tsv" "$out/next-baseline.tsv" "$out/next-$a" "$a" > "$out/next-$a.log" 2>&1 || true &
+  done; wait
+  for a in stock frozen; do echo "== $a"; cat "$out/next-$a.log"; [ "$(tail -1 "$out/next-$a.log")" = refused ]; done
+  python3 "$here/ledger.py" --next "$out" "$here" compare ;;
 outside) python3 "$here/outside.py" "$out" "$(tc 4.37.1)" ;;
 *) echo "run: $mode?" >&2; exit 2 ;;
 esac
