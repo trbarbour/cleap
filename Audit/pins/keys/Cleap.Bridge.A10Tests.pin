@@ -1,0 +1,5 @@
+Cleap.Bridge.A10Tests.eagerQ.keyCons: inapplicable: a query without a supply
+Cleap.Bridge.A10Tests.lazyQ.keyCons: inapplicable: a query without a supply
+Cleap.Bridge.A10Tests.pairs.A1.L: missing proof: no key lemmas: type `List.L`
+Cleap.Bridge.A10Tests.pairs.L: missing proof: no key lemmas: type `List.L`
+Cleap.Bridge.A10Tests.size.L: missing proof: no key lemmas: type `Cleap.Bridge.A10Tests.Tree.L`

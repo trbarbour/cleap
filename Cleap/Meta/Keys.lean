@@ -570,6 +570,38 @@ def rigidHeads : Array Name :=
   #[``KicsLean.rigid1, ``KicsLean.rigid2, ``KicsLean.rigid3, ``KicsLean.rigidDec,
     ``KicsLean.rigidDec2, ``KicsLean.rigidCond2a, ``KicsLean.rigidCond2b]
 
+/-- The term and the frame of a goal `KeyS σ K R t`: `t`, and the terms the context has in the frame
+(`KeyS σ K ⊥ x`). -/
+def termAndFrame? (g : MVarId) : MetaM (Option (Expr × Array Expr)) := g.withContext do
+  let ty ← whnfR (← instantiateMVars (← g.getType))
+  unless ty.isAppOfArity ``KicsLean.KeyS 7 do return none
+  let mut frame : Array Expr := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let dty ← instantiateMVars d.type
+    if dty.isAppOfArity ``KicsLean.KeyS 7 && dty.getAppArgs[5]!.isConstOf ``KicsLean.Region.bot then
+      frame := frame.push dty.appArg!
+  return some (ty.appArg!, frame)
+
+/-- Whether `a` can be shared by `KeyS.share` and may need it: it may post (`mayPost`), and its type
+has key lemmas. -/
+def canShare (env : Environment) (heads : Array Name) (a : Expr) : MetaM Bool := do
+  unless mayPost heads a do return false
+  let aty ← whnf (← inferType a)
+  return (keysConnection? env aty).isSome || isKeysPair env aty
+
+/-- The closed subterms of `t` that it reads more than once, outermost first (step P23.1). One closed
+subterm is one binding's value, with one set of supply sites (see `shareGoal`). -/
+def readAgain (frame : Array Expr) (t : Expr) : Array Expr :=
+  (closedApps frame t #[]).filter fun a => a != t && occurrences a t > 1
+
+/-- **Whether a goal reads one guarded value more than once** (step P24.1, doc/TASK-P24.md K3): when the
+walk that shares every such value is worth trying. -/
+def readsGuardedAgain (env : Environment) (heads : Array Name) (g : MVarId) : MetaM Bool := do
+  let (_, g) ← g.intros
+  let some (t, frame) ← termAndFrame? g | return false
+  g.withContext do (readAgain frame t).anyM (canShare env heads)
+
 /-- **The origins of a goal `KeyS σ K R t`**: the guarded values `t` passes into calls that are
 not in the frame. An origin is read off the term: the lift inlines a `let`, so a value bound
 once appears as one closed subterm, the same term (with the same supply sites) at each of its
@@ -578,15 +610,7 @@ once anywhere come first, so that an atom's operand is shared with the body it g
 def origins (env : Environment) (heads : Array Name) (g : MVarId) (recs : Array Name := #[])
     (reads : Bool := false) : MetaM (Array Expr) :=
   g.withContext do
-    let ty ← whnfR (← instantiateMVars (← g.getType))
-    unless ty.isAppOfArity ``KicsLean.KeyS 7 do return #[]
-    let t := ty.appArg!
-    let mut frame : Array Expr := #[]
-    for d in ← getLCtx do
-      if d.isImplementationDetail then continue
-      let dty ← instantiateMVars d.type
-      if dty.isAppOfArity ``KicsLean.KeyS 7 && dty.getAppArgs[5]!.isConstOf ``KicsLean.Region.bot then
-        frame := frame.push dty.appArg!
+    let some (t, frame) ← termAndFrame? g | return #[]
     let cands := callArgs heads frame t #[]
     -- Step P15.3: a value read more than once first (the walk shares the first origin at the
     -- top, so a value that also occurs inside another candidate must be shared before it).
@@ -599,13 +623,8 @@ def origins (env : Environment) (heads : Array Name) (g : MVarId) (recs : Array 
     let cands := if cleap.test.keysRecursiveLast.get (← getOptions) then
         cands.filter (!isRec ·) ++ cands.filter isRec
       else cands.filter isRec ++ cands.filter (!isRec ·)
-    let cands := if reads then
-        (closedApps frame t #[]).filter (fun a => a != t && occurrences a t > 1) ++ cands
-      else cands
-    cands.filterM fun a => do
-      unless mayPost (heads ++ recs) a do return false
-      let aty ← whnf (← inferType a)
-      return (keysConnection? env aty).isSome || isKeysPair env aty
+    let cands := if reads then readAgain frame t ++ cands else cands
+    cands.filterM (canShare env (heads ++ recs))
 
 /-- **Y1's rule in the walk** (step P14): shares the first origin `a` of the goal (outermost) by
 `KicsLean.KeyS.share`, then the next ones in the consumer, and the producer's own inside it.
@@ -782,8 +801,10 @@ def keysSharedWalk (stx : Syntax) : Tactic.TacticM Unit := do
 /-- **The walk with a region for each side of a choice** (step P23.1): the lemma `choice2_keys` gives
 both sides one region. Where that region is open (the choice is the body of a guard), the first side
 fixes it, and the other side's guards, at sites of their own, are outside it. `choice2_keys_sides`
-gives each side its own. The guarded values read more than once are shared first (`origins`). -/
+gives each side its own. The guarded values read more than once are shared first (`origins`), which also
+serves a goal without a choice (step P24.1). -/
 def keysSidesWalk (stx : Syntax) : Tactic.TacticM Unit := do
+  Atomic.checkpoint "keysSides"
   let ls : Array Ident := #[mkCIdent ``Cleap.choice2_keys_sides] ++ stx[2].getSepArgs.map (⟨·⟩)
   let recIds : Array Ident :=
     if stx[4].getNumArgs == 0 then #[] else stx[4][2].getSepArgs.map (⟨·⟩)
@@ -795,10 +816,24 @@ def keysSidesWalk (stx : Syntax) : Tactic.TacticM Unit := do
     keysWalk ls
   Tactic.setGoals []
 
+/-- Whether the walk by sides is tried on the main goal: it has a choice (step P23.1), or it reads one
+guarded value more than once (step P24.1). Leaves the state as it was. -/
+def triesSides (stx : Syntax) : Tactic.TacticM Bool := do
+  let g ← Tactic.getMainGoal
+  if ((← instantiateMVars (← g.getType)).find? (·.isConstOf ``Cleap.choice2)).isSome then return true
+  let names (ids : Array Syntax) : Tactic.TacticM (Array Name) :=
+    ids.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
+  let recs ← if stx[4].getNumArgs == 0 then pure #[] else names stx[4][2].getSepArgs
+  let heads := keysHeads (← names stx[2].getSepArgs) ++ recs
+  let s ← saveState
+  try readsGuardedAgain (← getEnv) heads g
+  finally s.restore
+
 /-- The attempts of `cleap_keys_shared`, in order: those of step P14, then the walk with a region
-for each side (step P23.1), only for a goal with a choice. A proof found before step P23 is found
-first and is the same; the error of a goal that no attempt closes is still the first attempt's. A
-fault or a limit met by the last attempt is reported, never hidden. -/
+for each side and every guarded value that is read again shared (`keysSidesWalk`, steps P23.1 and P24.1),
+only for a goal it may serve (`triesSides`). A proof found by the first attempts is found first and is
+the same; the error of a goal that no attempt closes is still the first attempt's. A fault or a limit met
+by the last attempt is reported, never hidden. -/
 @[tactic keysSharedTac] def evalKeysShared : Tactic.Tactic := fun stx => do
   let s ← saveState
   try keysSharedWalk stx
@@ -806,8 +841,8 @@ fault or a limit met by the last attempt is reported, never hidden. -/
     s.restore
     let ordinary (e : Exception) : Bool :=
       (ConnReason.classify e.toMessageData "" false false : KeysReason).kind == .ordinary
-    let goal ← instantiateMVars (← (← Tactic.getMainGoal).getType)
-    unless ordinary ex && (goal.find? (·.isConstOf ``Cleap.choice2)).isSome do throw ex
+    unless ordinary ex do throw ex
+    unless ← triesSides stx do throw ex
     try keysSidesWalk stx
     catch ex' =>
       s.restore
@@ -1436,7 +1471,12 @@ syntax (name := logicKeys) "#logic_keys " ident : command
   let qmsg := match keysExt.getState env |>.find? (q ++ `keyCons) with
     | some t => s!"; key consistency: {t.replacePrefix q shown}"
     | none => match (noKeysExt.getState env).find? (q ++ `keyCons) with
-      | some why => s!"; no key consistency: {why}"
+      -- Step G15.2 (Y7): no key consistency is missing where none is owed.
+      | some why =>
+        if why == KeysReason.noSupply.message then
+          "; key consistency: not needed (the program takes no supply: it has no choice, unknown or atom \
+            whose identity could clash)"
+        else s!"; no key consistency: {why}"
       | none => ""
   logInfo m!"{shown}: {msg}{qmsg}"
 

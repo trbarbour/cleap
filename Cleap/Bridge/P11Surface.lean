@@ -95,14 +95,16 @@ theorem forms_differ :
       guardsBuilt (gD.L 1 Supply.root) = true := by
   decide +kernel
 
-/-! ## The reader's refusal -/
+/-! ## A `match` on an unknown pair whose body inspects no field first: refused by the reader until step G15.1,
+which reads it (an unknown pair always has its constructor) -/
 
 @[logic] def gSwap : N × N := let p : N × N := free; match p with | (a, b) => (b, a)
 
 /--
-error: source%: a pair `match` whose body does not first inspect a field is not in the fragment: the `match` demands the pair, a source `let` would not
-  match p✝ with
-  | (a, b) => (b, a)
+info: Source.Tm.free.let_
+  ((Source.Tm.var Source.Var.here).let_
+    ((Source.Tm.var Source.Var.here).snd.pair
+      (Source.Tm.var Source.Var.here).fst)) : Source.Tm [] (Source.Ty.nat.pair Source.Ty.nat)
 -/
 #guard_msgs in #check source% gSwap
 

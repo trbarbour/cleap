@@ -6,7 +6,8 @@ import Cleap.Bridge.GraphTele
 
 Tests of doc/TASK-G14.md: Y1 to Y3, Y5; T1 to T4, T6. A constant field is an equality with the constant: no
 unknown is introduced for it, and none is in the graph. A shared numeral is one number in every field that reads
-it. An atom over numerals is evaluated. The four pairs that stay refused each name their cause.
+it. An atom over numerals is evaluated. The pairs that stay refused each name their cause (three of step G14's four:
+step G15.2 serves the guard over no variable).
 -/
 
 open Cleap.Std (N)
@@ -57,7 +58,7 @@ diff.graph_iff: the result v is in the graph exactly when v = Source.Val.pair (S
 info: #logic_derive_claims Cleap.Bridge.G14Pairs.same (from its source theorem same.sourceA):
   certified: same.certified
   sound: same.sound
-  covered: same.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: same.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: same.correct
 -/
 #guard_msgs in
@@ -67,7 +68,7 @@ info: #logic_derive_claims Cleap.Bridge.G14Pairs.same (from its source theorem s
 info: #logic_derive_claims Cleap.Bridge.G14Pairs.diff (from its source theorem diff.sourceA):
   certified: diff.certified
   sound: diff.sound
-  covered: diff.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: diff.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: diff.correct
 -/
 #guard_msgs in
@@ -157,7 +158,7 @@ shared.graph_iff: the result v is in the graph exactly when v = Source.Val.pair 
 info: #logic_derive_claims Cleap.Bridge.G14Pairs.shared (from its source theorem shared.sourceA):
   certified: shared.certified
   sound: shared.sound
-  covered: shared.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: shared.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: shared.correct
 -/
 #guard_msgs in
@@ -196,7 +197,7 @@ chain.graph_iff: the result v is in the graph exactly when v = Source.Val.pair (
 info: #logic_derive_claims Cleap.Bridge.G14Pairs.chain (from its source theorem chain.sourceA):
   certified: chain.certified
   sound: chain.sound
-  covered: chain.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: chain.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: chain.correct
 -/
 #guard_msgs in
@@ -215,7 +216,7 @@ info: #logic_derive_claims Cleap.Bridge.G14Pairs.chain (from its source theorem 
 
 /--
 info: Cleap.Bridge.G14Pairs.holds.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G14Pairs.holds.guard_shape; realisation: binding 1: the numeral 1, no unknown (`Real.det`; step G14.1)
-guard: an atom over the numerals [1] only, no unknown (guard_numerals; keeps the realisation; step G14.1)
+guard: an atom over the numbers [the numeral 1], no field of a pair (atom_reader_nums; keeps the realisation; step G15.2)
 result: keeps the realisation
 registered as `source`
 -/
@@ -362,7 +363,7 @@ info: #logic_graph_decide Cleap.Bridge.G14Pairs.half: Cleap.Bridge.G14Pairs.half
 #guard_msgs in
 #logic_graph_decide half [] (.pair (.ofNat 0) (.ofNat 7)) as wrong
 
-/-! ## T6: the four pairs that stay refused, each by its own cause -/
+/-! ## T6: the pairs that stay refused, each by its own cause; and the guard over no variable, served since step G15.2 -/
 
 @[logic] def ground : N × N :=
   Logic.atom (α := N) .le (.nil (Int.negSucc 0)) &> (N.zero, N.succ N.zero)
@@ -377,7 +378,8 @@ info: #logic_graph_decide Cleap.Bridge.G14Pairs.half: Cleap.Bridge.G14Pairs.half
   let _y : N := failed; atom!(_y ≤ 3) &> (_y, _y)
 
 /--
-error: #logic_pair_source: a guard over no variable has to be evaluated: the atom reads no binding of the query, and the joint route reads an atom on its bindings only
+info: ground.sourceA: the answers of `Cleap.Bridge.G14Pairs.ground` are exactly the observations of its source term (joint reading), registered as `source`:
+  atom!(0 ≤ 1) &> (0, 1)
 -/
 #guard_msgs in
 #logic_pair_source ground
@@ -401,7 +403,10 @@ error: #logic_pair_source: no pair is left: the program fails before it builds a
 #logic_pair_source gone
 
 /--
-error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: a guard over no variable has to be evaluated: the atom reads no binding of the query, and the joint route reads an atom on its bindings only
+info: #logic_graph Cleap.Bridge.G14Pairs.ground: no public input; private bindings: none
+observation: the result, of type N × N
+ground.graph: the graph, the results the query admits
+ground.graph_iff: the result v is in the graph exactly when 0 ≤ 1 ∧ v = Source.Val.pair (Source.Val.ofNat 0) (Source.Val.ofNat 1)
 -/
 #guard_msgs in
 #logic_graph ground
@@ -444,8 +449,8 @@ but is expected to have type
   KicsLean.Instance σ✝ (Prod.L.mk L.zero.succ (L.hole (KicsLean.ID.prog [99]))) w✝
 in the application
   (fun x σ w hσ i =>
-      PairEnvKit.FS.pair (ChoiceBind.FS.reads (ChoiceBind.Reads.succ ChoiceBind.Reads.zero fun x_1 => ?m.88))
-        (PairEnvKit.FS.var fun x_1 => ?m.106) σ w hσ i)
+      PairEnvKit.FS.pair (ChoiceBind.FS.reads (ChoiceBind.Reads.succ ChoiceBind.Reads.zero fun x_1 => ?m.90))
+        (PairEnvKit.FS.var fun x_1 => ?m.108) σ w hσ i)
     0 σ✝ w✝ hσ✝ i✝
 -/
 #guard_msgs in
@@ -463,13 +468,14 @@ theorem demandOne_no_pair (n k : Nat) :
     have l := Source.Le.bot_iff.mp (Source.Derives.var_iff.mp d)
     cases k <;> cases l
 
-/-! ## An atom over a numeral and an unknown is another shape, and stays refused -/
+/-! ## An atom over a numeral and an unknown, served since step G15.2 -/
 
 @[logic] def mixed : N × N :=
   let y : N := N.succ N.zero; let z : N := free; atom!(z ≤ y) &> (y, z)
 
 /--
-error: #logic_pair_source: an atom guard whose condition is `atom`, not an atom on a projection
+info: mixed.sourceA: the answers of `Cleap.Bridge.G14Pairs.mixed` are exactly the observations of its source term (joint reading), registered as `source`:
+  let y := 1; let z := free; atom!(z ≤ y) &> (y, z)
 -/
 #guard_msgs in
 #logic_pair_source mixed
@@ -484,10 +490,6 @@ info: 'Cleap.Bridge.G14Numeral.FS.det' depends on axioms: [propext]
 info: 'Cleap.Bridge.G14Numeral.FC.det' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.G14Numeral.FC.det
-/--
-info: 'Cleap.Bridge.G14Numeral.guard_numerals' depends on axioms: [propext, Quot.sound]
--/
-#guard_msgs in #print axioms Cleap.Bridge.G14Numeral.guard_numerals
 /--
 info: 'Cleap.Bridge.G14Pairs.diff.correct' depends on axioms: [propext, Quot.sound]
 -/

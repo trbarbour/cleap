@@ -1,4 +1,5 @@
-import Cleap.Bridge.AuditAll
+import Cleap.Meta.AuditChecks
+import Cleap.Bridge.AuditAllImports
 
 /-!
 # Cleap.Bridge.AuditEqual: the audit's memos against their reference walks, on a sample
@@ -12,8 +13,11 @@ in both orders (doc/trace/AUDIT3.md), which is too slow for every PR's CI. Fable
 fixed heartbeat budget each: check 1 on one root in 50 (about 88,000 on 20 December, after A4), check 2
 on one root in 100 (its reference costs more per root; about 110,000). The full comparison
 is recorded in the trace, and any PR that changes `marksWalk`, `ScopeMemo` or check 1's walk runs it
-again until a separate workflow does. It imports the audit job, so its roots are the job's, and the
-inventory keeps it out of the job's imports (an importer of a job would form a cycle).
+again until a separate workflow does.
+
+It doesn't wait for the audit (step I19.2, K2): it imports what the job imports and not the job, whose verdict it
+doesn't use. Its roots are the job's, name by name and in order, since the job's own module records none (`lake exe
+coverage` fails if it does). It stands above the audit's subjects, with its reason in `Audit.Inventory.aboveAudit`.
 -/
 
 /-- info: audit check 1: the shared memo equals the reference on one recorded root in 50 in both orders -/

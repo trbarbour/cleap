@@ -287,7 +287,10 @@ info: pqNoAt: keys: pqNoAt.L.keys; key consistency: pqNoAt.keyCons
 #guard_msgs in
 #logic_keys pqNoAt
 /--
-error: #logic_pair_source: an atom guard whose condition is `atom`, not an atom on a projection
+info: Cleap.Bridge.G8Tests.pqNoAt.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G8Tests.pqNoAt.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
+guard: an atom over the numbers [the number on [1]], no field of a pair (atom_reader_nums; keeps the realisation; step G15.2)
+result: keeps the realisation
+registered as `source`
 -/
 #guard_msgs in
 #logic_pair_source pqNoAt
