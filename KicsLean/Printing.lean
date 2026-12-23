@@ -1,4 +1,12 @@
-theorem CleapLibraryModule.KicsLean.Printing.runtime : True := trivial
+module
+
+-- The proofs below compare our printers with core's, whose bodies core hides (step I20). Nothing else needs them.
+import all Init.Data.Format.Basic
+-- As above: core's printers of a list and a pair.
+import all Init.Data.Repr
+-- As above: core's printer of an integer.
+import all Init.Data.Int.Repr
+public theorem CleapLibraryModule.KicsLean.Printing.runtime : True := trivial
 /-!
 # KicsLean.Printing: core's printing of lists, pairs and integers, without axioms (step I17)
 
@@ -9,7 +17,11 @@ are given again. Each is **proved equal to core's**, so nothing prints otherwise
 
 They are definitions and not instances: `KicsLean.Core` makes them local instances for the printers it
 derives, and no file that imports it finds them.
+
+**What this module promises** (step I20): the equalities with core's printers, and no body.
 -/
+
+public section
 
 namespace KicsLean.Printing
 
@@ -70,7 +82,8 @@ theorem reprList_eq {α : Type} [Repr α] : (reprList : Repr (List α)) = instRe
   | [] => rfl
   | x :: xs => exact congrArg (fun f => Format.bracket "[" f "]") (join_eq comma (x :: xs))
 
-theorem reprPair_eq {α β : Type} [Repr α] [Repr β] : (reprPair : Repr (α × β)) = (inferInstance : Repr (α × β)) := rfl
+theorem reprPair_eq {α β : Type} [Repr α] [Repr β] :
+    (reprPair : Repr (α × β)) = (inferInstance : Repr (α × β)) := by rfl
 
 theorem reprInt_eq : reprInt = Int.instRepr := by
   refine congrArg Repr.mk (funext fun i => funext fun n => ?_)

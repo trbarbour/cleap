@@ -719,7 +719,8 @@ def claimEvidence (thm q : Name) : MetaM (Array Name × Array Name) := do
     let n := todo.back
     todo := todo.pop
     let some ci := env.find? n | continue
-    for c in (← bodyUses n) ++ ci.type.getUsedConstants do
+    let body ← if bodilessKind env n then pure #[] else bodyUses n
+    for c in body ++ ci.type.getUsedConstants do
       if seen.contains c then continue
       seen := seen.insert c
       if isGeneratedDecl env c then
@@ -1280,6 +1281,7 @@ def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
     while !work.isEmpty do
       let n := work.back!
       work := work.pop
+      if bodilessKind env n then continue
       for c in ← bodyUses n do
         if head.isPrefixOf c && !selected.contains c then
           selected := selected.push c
