@@ -89,6 +89,22 @@ refused() {
 export -f fail refused
 printf '%s\0' "${bad[@]}" | xargs -0 -P "$(nproc)" -I{} bash -c 'refused "$1"' _ {} || fail "a file under agda/test/refused was not refused as expected"
 
+# A fault inside the generator: in `liftArgs`, all arguments of a call get one supply. Replaying the generator accepts
+# every declaration (step CA4A). SharedSupply.agda, refused above, must be accepted now: it proves that the statement for
+# two programs is false. And the first proof in Reuse.agda to be refused must be the one that needs two supplies.
+faulty_generator() {
+  local lift=src/Kics/Lift.agda out
+  mkdir "$tmp/faulty"; cd "$tmp/faulty"
+  cp -r "$here/src" "$here/test" "$here/cleap-agda.agda-lib" .
+  sed -i 's/^\(  liftTerm Γ (goLeft p) a >>=ʳ λ aᴸ → liftArgs Γ \)(goRight p) as/\1p as/' $lift
+  [ "$(diff "$here/$lift" $lift | grep -c '^>')" = 1 ] || fail "the fault was not put into $lift"
+  agda src/Kics/Examples.agda || fail "the faulty generator is refused by its own replay; the test shows nothing"
+  agda test/refused/SharedSupply.agda || fail "the statement isn't refuted for the faulty generator"
+  if out=$(agda src/Reuse.agda 2>&1); then fail "the proofs in Reuse.agda accept the faulty generator"; fi
+  grep -qF 'has type Agrees twoOthersᴱ twoOthersᴸ observePair' <<<"$out" || fail "Reuse.agda is refused, but not for twoOthers: $out"
+  echo "faulty generator: accepted by replay, and refuted by the meaning"
+}
+
 # The answers of each line in increasing order: the contract compares multisets.
 sort_answers() {
   local name status answers
@@ -122,12 +138,13 @@ route() {
   fi
 }
 
-# The routes share nothing, so they run at the same time.
+# These share nothing, so they run at the same time.
+faulty_generator & d=$!
 route cubical-compatible compiles & a=$!
 route erased-cubical compiles & b=$!
 route cubical CubicalCompilationNotSupported & c=$!
 bad_routes=0
-for p in $a $b $c; do wait "$p" || bad_routes=1; done
-[ "$bad_routes" = 0 ] || fail "a route failed"
+for p in $a $b $c $d; do wait "$p" || bad_routes=1; done
+[ "$bad_routes" = 0 ] || fail "a route, or the test with a faulty generator, failed"
 
 echo "agda check: ${#good[@]} files accepted, ${#bad[@]} refused as expected"

@@ -10,8 +10,8 @@ open import Kics.Source
 open import Kics.Lift
 open import Kics.Examples
 
-isZero : Nat → Nat
-isZero zero = 1
-isZero _    = 0
+zeroOrNot : Nat → Nat
+zeroOrNot zero = 1
+zeroOrNot _    = 0
 
-unquoteDecl isZeroᴸ = liftFun Γ₂ (quote isZero) isZeroᴸ
+unquoteDecl zeroOrNotᴸ = liftFun Γ₂ (quote zeroOrNot) zeroOrNotᴸ
