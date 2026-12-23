@@ -14,7 +14,8 @@ each header with Lean's own header parser (`Lean.parseImports'`, as Lake does), 
 conforms, 1 on a violation (each printed), 2 on an unreadable tree. Since step E6.1 it also checks that
 only the modules of `Audit.Inventory.auditRunModules` name the audit's record of what it checked, and
 since step I9 that every module's stated category (`library_module c`, or a marker) matches the list
-(`Audit.Inventory.factViolations`).
+(`Audit.Inventory.factViolations`). Since step I19 it checks that no import line takes a module out of the audit
+(`Audit.Inventory.lostSubjects`).
 
 It depends only on the two inventory modules, so it builds and runs without the rest of the project
 (Fable's ruling on E4, 4). A new top-level directory is scanned too: its modules are unclassified
@@ -99,6 +100,8 @@ def main (args : List String) : IO UInt32 := do
   let errs := errs ++ read.flatMap (·.2.2) ++
     Audit.Inventory.factViolations inventory
       (read.filterMap fun (m, cs, _) => if cs.isEmpty then none else some (m, cs))
+  -- Step I19 (K1): every module that must be audited is reached by the audit job's imports.
+  let errs := errs ++ Audit.Inventory.lostSubjectsOf examples mods.toList
   -- Steps I4a, I10.3: the generated files (`Audit.Inventory.generatedFiles`) are exactly what the entry
   -- files, the inventory and the import graph give. Nothing compiled into this program is read here but
   -- the hand lists, so a program built before an entry was added still writes the right files.
