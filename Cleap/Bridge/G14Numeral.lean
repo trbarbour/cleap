@@ -3,7 +3,7 @@ import Cleap.Bridge.PairEnvAtom
 library_module bridge
 
 /-!
-# Cleap.Bridge.G14Numeral: numerals in a pair's fields, and an atom over numerals (step G14.1)
+# Cleap.Bridge.G14Numeral: numerals in a pair's fields (step G14.1)
 
 doc/TASK-G14.md Y1 to Y3. The readers the joint route of `#logic_pair_source` needs for a constant:
 
@@ -11,15 +11,14 @@ doc/TASK-G14.md Y1 to Y3. The readers the joint route of `#logic_pair_source` ne
   their successors) and whose runtime term reads the same value (`Reads`). The field is that value. No
   unknown is introduced for it (Y1, Y2): the realisation is the one of the query's own bindings, and an empty
   one for a query without any.
-* `guard_numerals`: an atom all of whose operands have a value in the environment, against the atom the
-  lifted program posts, which has no term left: the linear sum of the operands is in its constant. Both
-  hold exactly when the relation holds of that number (Y3).
+
+An atom over numerals (Y3) is a case of the reader of an atom over numbers, `Cleap.Bridge.G15Atom` (step G15.2).
 -/
 
 namespace Cleap.Bridge.G14Numeral
 
 open KicsLean
-open Cleap.Source (Val Ty Tm Derives Env Ctx Var Rel linVal)
+open Cleap.Source (Val Ty Tm Derives Env Ctx)
 open Cleap.Bridge.PairFrame
 open Cleap.Bridge.PairEnvKit
 open Cleap.Bridge.DetBind (DetT)
@@ -40,18 +39,5 @@ theorem FC.det (d : DetT e f) (h : Reads S (fun σ => f (E σ)) t) : FC (β := C
   fun σ u hσ d' => (h σ hσ u).mpr ((d.derives _ _).mp d')
 
 end Field
-
-/-- **An atom over numerals** (Y3): where the operands' sum has the value `s` in the environment and the
-posted atom has no terms and the constant `s + d`, the source atom succeeds exactly when the posted one is
-true, at every valuation. -/
-theorem guard_numerals {Γ : Ctx} {ρ : Env Γ} {ops : List (Int × Var Γ .nat)} {s k d : Int}
-    (hs : linVal ρ ops = some s) (hk : k = s + d) (r : Rel) (σ : Valuation) :
-    (⟨[], k, Cleap.Bridge.PairEnvAtom.relOf r⟩ : LinAtom).truth σ = true ↔
-      Derives ρ (.atom r ops d) .one := by
-  subst hk
-  rw [Derives.atom_one_iff, hs]
-  simp only [LinAtom.truth, LinAtom.truthR, LinAtom.sumRead, Option.some.injEq, exists_eq_left',
-    Cleap.Bridge.PairEnvAtom.relHolds_relOf]
-  rw [Int.zero_add]
 
 end Cleap.Bridge.G14Numeral

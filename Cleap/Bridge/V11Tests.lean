@@ -18,8 +18,8 @@ set_option cleap.messages.long true
   both occurrences: the generated theorem pairs the program with the source, and every represented
   value has its two pairs equal (`t3_diag`). The scratch run with two fresh holes in place of J1
   was not made (stop order; REPORT-V11).
-* **K6**: P11's alias queries open the pair with `match`, a choice at the pair's root: refused, each
-  pinned. P11's hand facts stay their reference.
+* **K6**: P11's alias queries open the pair with `match`, a choice at the pair's root, which
+  step G15.1 reads; each has a second guard and is refused for that, pinned. P11's hand facts stay their reference.
 * **T4** (J7): below.
 * **T5**: V9's queries (`PairEnvGenTests`) keep their pins; V9's rule is now derived from the core.
 
@@ -150,15 +150,15 @@ theorem t3_diag (w : (N × N) × (N × N)) (h : answersA t3.ctx t3.L w) : w.1 = 
   cases h₂; rfl
 
 /--
-error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
+error: #logic_pair_source: a second guard (the joint route reads one)
 -/
 #guard_msgs in #logic_pair_source Cleap.Bridge.P11Alias.m6
 /--
-error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
+error: #logic_pair_source: a second guard (the joint route reads one)
 -/
 #guard_msgs in #logic_pair_source Cleap.Bridge.P11Alias.m7
 /--
-error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
+error: #logic_pair_source: a second guard (the joint route reads one)
 -/
 #guard_msgs in #logic_pair_source Cleap.Bridge.P11Alias.m8
 

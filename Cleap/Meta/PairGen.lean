@@ -1677,7 +1677,10 @@ def shortClaimsReport (q sched : Name) (joint? : Option Name) (noJoint : Option 
     else m!"assuming the schedule's resource growth (the program posts no atom)"
   let lacks ← Elab.Command.liftTermElabM (Cleap.Meta.scheduleLacks sched)
   let lacksWords := lacks.map fun l => (l.splitOn " (").head!
-  let covLine ← if covered then pure m!"covered: {decl nm.covered}, at `{sched}`, {assumes}"
+  -- Step G15.2 (Y7): a query without a supply owes no key consistency, and the claim says so.
+  let noKeys : MessageData := if (← Elab.Command.liftTermElabM (noSupplyResult? q)).isSome then
+      m!"; no key consistency is needed (the program takes no supply)" else m!""
+  let covLine ← if covered then pure m!"covered: {decl nm.covered}, at `{sched}`, {assumes}{noKeys}"
     else do
       let schedGap := cov.res?.isNone || (cov.leaf?.isNone && (joint?.isSome || !cov.noAtomOk))
       let wants := if joint?.isSome then lacksWords

@@ -1436,7 +1436,12 @@ syntax (name := logicKeys) "#logic_keys " ident : command
   let qmsg := match keysExt.getState env |>.find? (q ++ `keyCons) with
     | some t => s!"; key consistency: {t.replacePrefix q shown}"
     | none => match (noKeysExt.getState env).find? (q ++ `keyCons) with
-      | some why => s!"; no key consistency: {why}"
+      -- Step G15.2 (Y7): no key consistency is missing where none is owed.
+      | some why =>
+        if why == KeysReason.noSupply.message then
+          "; key consistency: not needed (the program takes no supply: it has no choice, unknown or atom \
+            whose identity could clash)"
+        else s!"; no key consistency: {why}"
       | none => ""
   logInfo m!"{shown}: {msg}{qmsg}"
 
