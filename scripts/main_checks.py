@@ -43,6 +43,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Final, Literal
 
+import change_routes   # which paths are code (CA0)
+
 State = Literal["verified", "pending", "red", "resolved"]
 
 WORKFLOW: Final = "ci.yml"
@@ -51,7 +53,6 @@ WORKFLOW: Final = "ci.yml"
 START: Final = "060622a9517e7d0d774cca5688344e586394012b"
 OVERDUE: Final = timedelta(hours=1)
 RESOLUTIONS: Final = "doc/integration/red"
-DOC_FILE: Final = re.compile(r"(^doc/|\.md$)")
 FAILED: Final = frozenset({"failure", "timed_out", "startup_failure", "action_required"})
 
 
@@ -269,8 +270,7 @@ def history_of(tip: str, start: str) -> list[Landed]:
         top, *rest = entry.splitlines()
         sha, at, subject = top.split("\t", 2)
         paths = [p for p in rest if p]
-        docs = bool(paths) and all(DOC_FILE.search(p) for p in paths)
-        out.append(Landed(sha, ts(at), pr_of(subject), not docs))
+        out.append(Landed(sha, ts(at), pr_of(subject), change_routes.needs_integration(paths)))
     if not out or out[0].commit != start:
         raise RuntimeError(f"{start[:10]} is not in the first-parent history of {tip[:10]}")
     return out

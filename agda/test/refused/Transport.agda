@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical --guardedness #-}
 
 -- The transported operation does not reduce on variables.
--- refused: != l of type B
+-- expect: UnequalTerms
+-- because: != l of type B
 module Transport where
 
 open import Cubical.Foundations.Prelude

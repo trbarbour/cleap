@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- A copy moved under a binder is still recognised.
--- refused: occurs more than once
+-- expect: GenericDocError
+-- because: a call that can choose occurs more than once
 module CopyUnderBinder where
 
 open import Kics.Base

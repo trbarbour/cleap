@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- A function as an argument.
--- refused: only first-order types
+-- expect: GenericDocError
+-- because: only first-order types
 module HigherOrder where
 
 open import Kics.Base

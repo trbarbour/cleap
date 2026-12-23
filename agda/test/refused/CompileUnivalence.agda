@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --erased-cubical --erasure --guardedness #-}
 
 -- The mode that compiles allows `ua` only where it is erased.
--- refused: DefinitionIsErased
+-- expect: DefinitionIsErased
 module CompileUnivalence where
 
 open import Cubical.Foundations.Prelude

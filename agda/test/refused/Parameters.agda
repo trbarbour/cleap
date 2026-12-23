@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- A data type with a parameter.
--- refused: not a data type without parameters
+-- expect: GenericDocError
+-- because: not a data type without parameters
 module Parameters where
 
 open import Kics.Base

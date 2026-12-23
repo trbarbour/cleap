@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- The host checks positivity of a data type defined by reflection.
--- refused: NotStrictlyPositive
+-- expect: NotStrictlyPositive
 module NotPositive where
 
 open import Kics.Base

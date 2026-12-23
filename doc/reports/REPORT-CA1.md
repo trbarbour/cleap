@@ -2,7 +2,7 @@
 
 23 December 2026 · Claude for Timothy Barbour · Brief `doc/TASK-CA1.md` · Trace `doc/trace/CA1.md` · Sources `agda/`
 
-Run everything with `agda/scripts/check.sh`. It needs only Nix, works on a clean copy, and takes about 25 seconds once the toolchain is installed.
+Run everything with `agda/scripts/check.sh`. It needs only Nix, works on a clean copy, and takes under a minute once the toolchain is installed.
 
 ## 1. Answer
 
@@ -101,7 +101,7 @@ _+ᴸ_ s failᴺ x = failᴺ
 
 For every row the runtime (`Kics.Runtime`) and the observation that demands a number to its end, or both fields of a pair, are **handwritten**. Six more examples cover structural recursion, recursion on a choice, a failure and searches with too little fuel. The expected answers are in `agda/expected/answers.txt`, written from the contract and compared as multisets.
 
-**Unsupported inputs** are refused with a reason: nested patterns, two matched arguments, catch-all clauses, function arguments, parameters, calls to functions that weren't lifted. There are 14 refusal fixtures in all.
+**Unsupported inputs** are refused with a reason: nested patterns, two matched arguments, catch-all clauses, function arguments, parameters, calls to functions that weren't lifted. There are 14 refusal fixtures, beside the three of CA0.
 
 **A fuel cut is not absence.** `run` returns `every`, with a proof that no answer was missed, or `some`. The proof can be made only from an exhausted search. `coin + failure` gives a proof of `NoAnswer`. With no fuel the same request doesn't type-check (`CutIsNotAbsence`). For `coin` with no fuel the list is empty, though 0 is an answer. "Answer" here means a derivation in the generated tree, not in the source.
 

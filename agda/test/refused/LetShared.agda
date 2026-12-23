@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- The binding of a `let` is lost, so its two uses may not be guessed at.
--- refused: occurs more than once
+-- expect: GenericDocError
+-- because: a call that can choose occurs more than once
 module LetShared where
 
 open import Kics.Base

@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- A clause that overlaps another one.
--- refused: a catch-all clause
+-- expect: GenericDocError
+-- because: a catch-all clause
 module CatchAll where
 
 open import Kics.Base

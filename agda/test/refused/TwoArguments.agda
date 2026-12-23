@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- The order in which two matched arguments are demanded is not visible.
--- refused: more than one argument is matched
+-- expect: GenericDocError
+-- because: more than one argument is matched
 module TwoArguments where
 
 open import Kics.Base

@@ -79,6 +79,7 @@ from datetime import datetime, timedelta, timezone
 from collections.abc import Callable, Iterator
 from typing import Any, Final, Literal
 
+import change_routes   # which checks a change needs, by its paths (CA0)
 import integration_record as record
 import main_checks   # `main`'s own check of each landed commit (I12 L1 to L4)
 from integration_record import Receipt   # the record of a change, and the pure rules on it (I11 K1 to K3)
@@ -114,7 +115,7 @@ class Obs:
     main_red: str | None        # the landed commits that `main`'s own run failed on, unresolved (K8, L3: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
-    docs_only: bool             # the change touches only doc/** and *.md: CI skips its Lean jobs (CD1), no refresh
+    docs_only: bool             # the change touches documentation only: CI skips every suite (CD1), no refresh
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
     generated_conflict: bool = False         # not mergeable, but every conflicted file is a generated one (I10 K6)
     advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
@@ -598,17 +599,24 @@ def main_run_done(repo: str, sha: str) -> bool:
     return bool(ci) and all(r["status"] == "completed" for r in ci)
 
 
-DOC_FILE: Final = re.compile(r"(^doc/|\.md$)")
+def changed_paths(repo: str, number: int) -> frozenset[str] | None:
+    """The paths that a change touches, a rename by both; None when the API may not have listed them all (it stops at
+    3000 files)."""
+    files = gh_pages(f"repos/{repo}/pulls/{number}/files")
+    if len(files) >= 3000 or len(files) != gh([f"repos/{repo}/pulls/{number}"])["changed_files"]:
+        return None
+    return frozenset(p for f in files for p in (f["filename"], f.get("previous_filename")) if p)
 
 
 def docs_only(repo: str, number: int) -> bool:
-    """Whether the change touches only doc/** and **/*.md, for which ci.yml skips the Lean jobs (CD1, job `changes`)."""
-    files = gh_pages(f"repos/{repo}/pulls/{number}/files")
-    if len(files) >= 3000:
-        return False   # the API lists at most 3000 files: assume code
-    # A rename counts by both paths: a script renamed into doc/ still changes what CI runs.
-    paths = [p for f in files for p in (f["filename"], f.get("previous_filename")) if p]
-    return bool(files) and all(DOC_FILE.search(p) for p in paths)
+    """Whether the change is documentation only, by the one policy (scripts/change_routes.py, which ci.yml reads too).
+    Any other change is tested on the current `main` before it lands, an Agda one included."""
+    return not change_routes.needs_integration(changed_paths(repo, number))
+
+
+def builds_lean(repo: str, number: int) -> bool:
+    """Whether CI builds the Lean tree for the change, so that there is a store to share (K6)."""
+    return change_routes.suites(changed_paths(repo, number)).lean
 
 
 CODE_FILE: Final = re.compile(r"(\.lean$|^lakefile\.(toml|lean)$|^lake-manifest\.json$|^lean-toolchain$)")
@@ -1193,7 +1201,7 @@ class Queue:
             if self.shadow and not o.behind and not o.docs_only and o.head_sha not in self.shadowed and \
                     any(c.name == "build" and c.conclusion == "success" for c in o.checks):
                 n = self.after(front, waiting)
-                if n is not None and not docs_only(self.repo, n):
+                if n is not None and builds_lean(self.repo, n):
                     self.shadowed.add(o.head_sha)
                     e = start_shadow(self.repo, front, o.head_sha, n, self.seen[n].head, o.main_sha)
                     log(self.logpath, {"pr": n, "event": "shadow", "started": str(e)})
@@ -1208,6 +1216,7 @@ class Queue:
 RUN_MIN: Final = 9.0
 MODULE_MIN: Final = 0.0205
 BETWEEN_MIN: Final = 1.5
+AGDA_MIN: Final = 4.0   # a run that needs Agda's suite only (CA0): a guess, to be measured on the first such landings
 
 
 @dataclass(frozen=True)
@@ -1246,6 +1255,8 @@ def next_step(main: str, head: str) -> tuple[Step, str]:
     mine = change_files(main, head)
     if is_docs_only(mine):
         return Step(0, BETWEEN_MIN), new
+    if not change_routes.suites(mine).lean:
+        return Step(0, BETWEEN_MIN + AGDA_MIN), new
     modules = len(reached(new, mine) & reached(new, change_files(head, main)))
     return Step(modules, BETWEEN_MIN + RUN_MIN + MODULE_MIN * modules), new
 
@@ -1478,6 +1489,8 @@ def admit(a: Change, b: Change, rebuild_a: frozenset[str], rebuild_b: frozenset[
             why.append(f"#{c.pr} is not ready (own CI green and Codex clean on its head)")
         if c.docs_only:
             why.append(f"#{c.pr} is documentation only: its run skips the Lean jobs, so there is no build to share")
+        elif not change_routes.suites(c.files).lean:
+            why.append(f"#{c.pr} changes Agda only: its run skips the Lean jobs, so there is no build to share")
         kinds = sorted({k for k in map(excluded_kind, c.files) if k is not None})
         if kinds:
             why.append(f"#{c.pr} is {' and '.join(kinds)} code")
@@ -1600,7 +1613,7 @@ def change_files(base: str, head: str) -> frozenset[str]:
 
 
 def is_docs_only(files: frozenset[str]) -> bool:
-    return bool(files) and all(DOC_FILE.search(p) for p in files)
+    return not change_routes.needs_integration(files)
 
 
 def offered_change(repo: str, number: int, recorded_main: str) -> Change:
@@ -1840,6 +1853,37 @@ def history(since: str, until: str) -> list[tuple[Change, Change, Admit | Refuse
 # ---------------------------------------------------------------------------------------------------------------
 # Self-test (T6 and the waits).
 
+def test_routing(ready: Obs) -> None:
+    """CA0: the changes that change_routes.py tests its policy on, read as the queue reads them, from the API's list."""
+    real = {n: globals()[n] for n in ("gh", "gh_pages")}
+    listed: list[dict[str, Any]] = []
+    count = 0
+    globals().update(gh=lambda _args: {"changed_files": count}, gh_pages=lambda _path: listed)
+    try:
+        for name, paths, want in change_routes.FIXTURES:
+            if paths is None:
+                continue
+            listed[:] = [{"filename": p, "status": "modified"} for p in paths]
+            count = len(listed)
+            assert docs_only("r", 1) == want.none and builds_lean("r", 1) == want.lean, name
+            # Behind `main`, all but documentation is refreshed: Agda code too, though it needs no Lean build.
+            o = replace(ready, behind=True, store_published=True, docs_only=docs_only("r", 1))
+            assert decide(o) == (Merge(o.head_sha) if want.none else Refresh()), name
+            count += 1   # the API kept a file back
+            assert not docs_only("r", 1) and builds_lean("r", 1), name
+        # A rename counts by both paths.
+        for new, old, want in (("agda/x.txt", "Cleap/x.txt", change_routes.EVERYTHING), ("doc/x.md", "scripts/x.py", change_routes.LEAN),
+                               ("doc/X.md", "agda/X.lagda.md", change_routes.AGDA), ("doc/a.md", "doc/b.md", change_routes.NONE)):
+            listed[:] = [{"filename": new, "previous_filename": old, "status": "renamed"}]
+            count = 1
+            assert docs_only("r", 1) == want.none and builds_lean("r", 1) == want.lean, (new, old)
+        listed[:] = [{"filename": f"doc/{i}.md"} for i in range(3000)]
+        count = 3000
+        assert not docs_only("r", 1) and builds_lean("r", 1)
+    finally:
+        globals().update(real)
+
+
 def self_test() -> int:
     m, h = "m" * 40, "h" * 40
     green = (Check("build", True, "success"), Check(REQUIRED_CHECK, True, "success"))
@@ -1895,6 +1939,7 @@ def self_test() -> int:
     assert isinstance(decide(replace(doc, codex_clean=False)), Stop)
     assert isinstance(decide(replace(doc, mergeable=False)), Stop)
     assert isinstance(decide(replace(doc, codex_clean=None)), Wait)
+    test_routing(ready)
     # CM1: an advisory memo check after a clean refresh neither holds nor stops the landing.
     memo_run = green + (Check(MEMO_CHECK, False, None),)
     assert isinstance(decide(replace(ready, checks=memo_run)), Wait)
@@ -2329,6 +2374,7 @@ def self_test_candidate() -> int:
     assert refused(admit(a, a, small_a, small_a), "twice")
     assert refused(admit(replace(a, ready=False), b, small_a, small_b), "not ready")
     assert refused(admit(a, replace(b, docs_only=True), small_a, small_b), "documentation")
+    assert refused(admit(a, replace(b, files=frozenset({"agda/src/X.agda", "doc/trace/Y.md"})), small_a, small_b), "Agda only")
     for path, kind in ((".github/workflows/ci.yml", "workflow"), ("scripts/test-checks.sh", "workflow"),
                        ("scripts/check-classical.sh", "workflow"), ("scripts/store-artifact.py", "workflow"),
                        ("Audit/ExceptionData.lean", "audit"),

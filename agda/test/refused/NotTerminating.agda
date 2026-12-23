@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- The host checks termination of what is generated.
--- refused: TerminationIssue
+-- expect: TerminationIssue
 module NotTerminating where
 
 open import Kics.Base

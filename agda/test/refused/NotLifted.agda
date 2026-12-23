@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- A call to a function that has no lifted definition.
--- refused: no lifted definition is given
+-- expect: GenericDocError
+-- because: no lifted definition is given
 module NotLifted where
 
 open import Kics.Base

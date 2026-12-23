@@ -1,102 +1,99 @@
 #!/usr/bin/env bash
-# Checks the whole Agda study from a clean copy, with the pinned toolchain.
-# Needs only Nix. Usage: agda/scripts/check.sh
+# The Agda study's whole check (doc/TASK-CA0.md; doc/CHECKS.md, CA0). From a clean checkout, with Nix installed:
 #
-# 1. every module under src/ checks with --safe and with warnings as errors;
-# 2. every module under test/refused/ is refused, for the reason it states;
-# 3. the core is checked, and compiled where the backend allows it, in three
-#    modes from the same text, one option apart;
-# 4. each compiled program prints the expected answers and generated code.
+#     agda/scripts/check.sh
+#
+# It enters the toolchain that agda/toolchain.nix pins and works on a copy, so it leaves nothing in the checkout. It
+# checks every Agda file under agda/src, each with --safe and with warnings as errors; and every file under
+# agda/test/refused must be refused with the error that its line `-- expect:` names and, where it has a line `-- because:`, with that text.
+# Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
+# backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs this and
+# nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-export LANG=C.UTF-8 LC_ALL=C.UTF-8
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
-root=$(cd "$(dirname "$0")/.." && pwd)
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
+  command -v nix-shell >/dev/null || { echo "agda check: needs Nix (https://nixos.org/download)" >&2; exit 1; }
+  exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q' "$here/scripts/check.sh")"
+fi
 
-toolchain=$(nix --extra-experimental-features nix-command build --impure --no-link --print-out-paths --file "$root/toolchain.nix")
-export PATH="$toolchain/bin:$PATH"
-agda --version | head -1
+fail() { echo "agda check: $*" >&2; exit 1; }
 
-fail() { echo "FAILED: $*" >&2; exit 1; }
+# A link could make the check read a file that a change elsewhere in the repository edits.
+links=$(find "$here" -type l)
+[ -z "$links" ] || fail "symbolic links aren't allowed under agda/: $links"
 
-# Checks one module; a warning is an error. `-W error` would say the same, but it
-# makes Agda check the whole cubical library again (one minute).
-check() {
-  agda "$1" > "$2" 2>&1 && ! grep -q 'warning: ' "$2" || { cat "$2"; return 1; }
-}
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cp -r "$here/src" "$here/test" "$here/cleap-agda.agda-lib" "$tmp/"
+cd "$tmp"
+unset AGDA_DIR AGDA_EXEC_OPTIONS       # no settings and no libraries of the user's: the pinned agda brings its own list
+export HOME="$tmp/home"; mkdir "$HOME"
 
-# A clean copy: only sources, never interfaces of an earlier run.
-stage() {
-  mkdir -p "$work/$1"
-  (cd "$root" && cp -r kics.agda-lib src driver test "$work/$1/")
-  find "$work/$1" -name '*.agdai' -delete
-}
+agda --version
+agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '*.lagda.*' \) | LC_ALL=C sort; }
+# The options are the library file's: given on the command line they would hold for the Cubical library too, and Agda
+# would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
+grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
-# Every module says --safe itself, and the driver is the only one that may not.
-while IFS= read -r file; do
-  head -1 "$file" | grep -q -- '--safe' || fail "$file does not ask for --safe"
-done < <(find "$root/src" "$root/test" -name '*.agda')
-
-echo "== src"
-stage base
-cd "$work/base"
-modules=$(find src -name '*.agda' | sort)
-[ -n "$modules" ] || fail "no modules under src"
-for file in $modules; do
-  check "$file" log || fail "$file"
-  echo "ok $file"
+mapfile -t good < <(agda_files src)
+[ "${#good[@]}" -gt 0 ] || fail "no Agda file under agda/src"
+for f in "${good[@]}"; do
+  # The routes below don't use that library file, so each source asks for --safe itself.
+  head -1 "$f" | grep -q -- '--safe' || fail "$f doesn't ask for --safe on its first line"
+  agda "$f" || fail "$f is not accepted"
 done
 
-echo "== refused"
-for file in $(find test/refused -name '*.agda' | sort); do
-  reason=$(sed -n 's/^-- refused: //p' "$file")
-  [ -n "$reason" ] || fail "$file states no reason"
-  if agda "$file" > log 2>&1; then fail "$file was accepted"; fi
-  grep -qF -- "$reason" log || { cat log; fail "$file was refused for another reason"; }
-  echo "ok $file"
+mapfile -t bad < <(agda_files test/refused)
+[ "${#bad[@]}" -gt 0 ] || fail "no Agda file under agda/test/refused"
+for f in "${bad[@]}"; do
+  want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f")
+  [ -n "$want" ] || fail "$f has no line '-- expect: <error>'"
+  if out=$(agda "$f" 2>&1); then fail "$f is accepted; expected $want"; fi
+  grep -qF "[$want]" <<<"$out" || fail "$f is refused, but not with $want: $out"
+  why=$(sed -n 's/^-- because: //p' "$f")
+  grep -qF -- "$why" <<<"$out" || fail "$f is refused, but not because '$why': $out"
 done
 
-sort_answers() { awk '{ printf "%s %s", $1, $2; n = split($0, w, " "); m = 0
-  for (i = 3; i <= n; i++) v[++m] = w[i]
-  for (i = 2; i <= m; i++) { x = v[i]; for (j = i - 1; j > 0 && v[j] > x; j--) v[j+1] = v[j]; v[j+1] = x }
-  for (i = 1; i <= m; i++) printf " %s", v[i]; print "" }'; }
-
-route() {
-  mode=$1
-  echo "== route --$mode"
-  stage "$mode"
-  cd "$work/$mode"
-  rm -r src/Univalence test
-  grep -rl -- '--cubical-compatible' src driver | xargs sed -i "s/--cubical-compatible/--$mode/"
-  for file in $(find src -name '*.agda' | sort); do
-    check "$file" log || fail "$mode: $file"
+# The answers of each line in increasing order: the contract compares multisets.
+sort_answers() {
+  local name status answers
+  while read -r name status answers; do
+    echo "$name $status $(tr ' ' '\n' <<<"$answers" | LC_ALL=C sort | tr '\n' ' ')" | sed 's/ *$//'
   done
-  echo "ok checks and normalises"
-  if agda --compile --compile-dir=out driver/Main.agda > log 2>&1; then
-    [ "$2" = compiles ] || fail "$mode compiled, which REPORT-CA1 says it cannot"
+}
+
+# route <mode> <"compiles", or the error with which the backend refuses>
+route() {
+  local mode=$1 want=$2 f out
+  mkdir "$tmp/route-$mode"; cd "$tmp/route-$mode"
+  cp -r "$here/src" "$here/driver" .
+  rm -r src/Univalence src/Smoke.agda
+  # The driver postulates `putStrLn`, so this library file can't say --safe.
+  printf 'name: route\ninclude: src driver\nflags: -W error\n' > route.agda-lib
+  grep -rl -- '--cubical-compatible' src driver | xargs sed -i "s/--cubical-compatible/--$mode/"
+  while IFS= read -r f; do
+    grep -q -- "--$mode #-}" "$f" || fail "$mode: $f isn't in this mode"
+    out=$(agda "$f" 2>&1) || fail "$mode: $f is not accepted: $out"
+  done < <(agda_files src)
+  if out=$(agda --compile --compile-dir=out driver/Main.agda 2>&1); then
+    [ "$want" = compiles ] || fail "$mode: compiled; expected $want"
     ./out/Main > printed
-    sed '/^-- generated$/,$d' printed | sort_answers | diff "$root/expected/answers.txt" - \
-      || fail "$mode: answers differ"
-    sed '1,/^-- generated$/d' printed | diff "$root/expected/generated.txt" - \
-      || fail "$mode: generated code differs"
-    echo "ok compiled, ran, printed the expected answers and code"
+    sed '/^-- generated$/,$d' printed | sort_answers | diff "$here/expected/answers.txt" - || fail "$mode: other answers"
+    sed '1,/^-- generated$/d' printed | diff "$here/expected/generated.txt" - || fail "$mode: other generated code"
+    echo "route $mode: accepted, compiled, and printed the expected answers and code"
   else
-    [ "$2" = CubicalCompilationNotSupported ] && grep -q "$2" log || { cat log; fail "$mode: compilation"; }
-    echo "ok not compiled: $2"
+    grep -qF "[$want]" <<<"$out" || fail "$mode: not compiled, but not with $want: $out"
+    echo "route $mode: accepted, not compiled as expected ($want)"
   fi
 }
 
 # The routes share nothing, so they run at the same time.
-pids=()
-for r in cubical-compatible:compiles erased-cubical:compiles cubical:CubicalCompilationNotSupported; do
-  (route "${r%%:*}" "${r#*:}") > "$work/${r%%:*}.txt" 2>&1 &
-  pids+=("$!:${r%%:*}")
-done
-bad=
-for p in "${pids[@]}"; do
-  wait "${p%%:*}" || bad="$bad ${p#*:}"
-  cat "$work/${p#*:}.txt"
-done
-[ -z "$bad" ] || fail "routes:$bad"
-echo "all green"
+route cubical-compatible compiles & a=$!
+route erased-cubical compiles & b=$!
+route cubical CubicalCompilationNotSupported & c=$!
+bad_routes=0
+for p in $a $b $c; do wait "$p" || bad_routes=1; done
+[ "$bad_routes" = 0 ] || fail "a route failed"
+
+echo "agda check: ${#good[@]} files accepted, ${#bad[@]} refused as expected"

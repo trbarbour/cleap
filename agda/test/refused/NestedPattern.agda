@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- Nested patterns would need a case tree, which reflection does not give.
--- refused: a nested or literal pattern
+-- expect: GenericDocError
+-- because: a nested or literal pattern
 module NestedPattern where
 
 open import Kics.Base

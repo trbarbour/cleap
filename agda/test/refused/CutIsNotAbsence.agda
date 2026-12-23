@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- No proof of absence comes from a search that ran out of fuel.
--- refused: ⊤ !=<
+-- expect: UnequalTerms
+-- because: ⊤ !=<
 module CutIsNotAbsence where
 
 open import Kics.Base

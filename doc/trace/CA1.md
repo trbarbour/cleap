@@ -15,7 +15,7 @@ Source: `doc/TASK-CA1.md`, `doc/STREAMS.md` (Tim, PR 370). Report `doc/reports/R
 | `Univalence.Selection` | Brief 4 | Agda; `Transport`, `CompileUnivalence`, `CoreImportsCubical` |
 | `scripts/check.sh`, route step | Both routes, the same experiment | One text, one option apart; the expected refusal to compile is itself checked |
 
-The script was tried on three faults put in by hand: a warning in a source file, a wrong expected answer and a fixture made acceptable. It failed on each, for the right reason.
+The script was tried on four faults put in by hand: a warning in a source file, a wrong expected answer, a fixture made acceptable and a fixture with another reason. It failed on each, for the right reason.
 
 ## Decisions, and what was rejected
 
@@ -33,10 +33,12 @@ The script was tried on three faults put in by hand: a warning in a source file,
 
 **Derivations by recursion on the tree** and not as an indexed family, since matching on such families doesn't compute under transport in Cubical Agda.
 
+**The layout is CA0's.** Its pin, library file and check script stay, and the script grew the routes and a line `-- because:` for a fixture whose error name alone says too little.
+
 ## Dead ends
 
 - `_?_` is not a legal name in Agda, hence `_⁇_`.
-- `-W error` makes Agda check the whole cubical library again, which takes a minute. The script looks for warnings in the output instead.
+- `-W error` makes Agda check the whole cubical library again, when given on the command line, which takes a minute. In the library file it doesn't.
 - A refusal that carried a term couldn't always be printed, since the term had left its scope. Refusals carry names and descriptions.
 
 ## Left open
