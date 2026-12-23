@@ -6,9 +6,9 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: steps [M10](TASK-M10.md), [G16](TASK-G16.md), [V26](TASK-V26.md), [A11](TASK-A11.md), [I20](TASK-I20.md), [I21](TASK-I21.md) and [C5](TASK-C5.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
+| Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: steps [I22](TASK-I22.md), [A12](TASK-A12.md), [G17](TASK-G17.md), [M11](TASK-M11.md), [C6](TASK-C6.md) and [V27](TASK-V27.md), and the trial and report left of [I21](TASK-I21.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
 | Cubical Agda | The second bounded step of CA4 is done ([report](reports/REPORT-CA4B.md)), as [the review of CA4A](REVIEW-CA4A.md) sets it out: typed translation rules, recursion included. What follows waits for Tim. CA0 to CA3 are done. The work stays under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
-| Foundations and upstream | Study [constructive alternatives](TASK-CONSTRUCTIVE-RECURSION.md) to the new well-founded recursion, in isolation, and have the result reviewed independently. [The review of the Lean work](REVIEW-LEAN-THROUGH-373.md) specifies its controls. [I17B](reports/REPORT-I17B.md), [its review](REVIEW-I17B.md) and [I17C](reports/REPORT-I17C.md) are done. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
+| Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. Next, [I17E](TASK-I17E.md): what the judge must know before it may decide an upgrade. In isolation, as before. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
 For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
 
@@ -36,7 +36,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Foundations and upstream
 
-The first two items are done; the third exists as an [unsent draft](DRAFT-I17C-UPSTREAM.md). The current assignment is [constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md).
+The first two items are done; the third exists as an [unsent draft](DRAFT-I17C-UPSTREAM.md), which would now lead with the one changed line of step I17D. The current assignment is [step I17E](TASK-I17E.md).
 
 1. Have a reviewer independent of the implementation reproduce the I17B example, inspect the declaration mapping and negative controls, reconcile the claimed coverage with the inventory and identify what was actually rerun. Review the four open findings and proposals P1–P4 separately. Leave production unchanged.
 2. Use the approved I17C brief once available. Separate replay against the earlier constructive foundation from justification in the restricted 4.38 kernel. Produce a standalone example and a deliberate refusal. A reproducible obstruction in 4.38 is worth reporting alongside a 4.37 success.
