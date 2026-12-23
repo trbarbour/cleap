@@ -8,8 +8,9 @@ It gets a tree of compiled files, the release's own core, and what the baseline 
 believes no list of what to check: the roots are what the modules declare.
 
 1. **Core.** Every constant of core that the roots reach must be the release's, type and body. The one exception is
-   the body of `Nat.strongRecOn`, and it must be `approved`, which is written out here. So neither an altered helper
-   nor an altered pair of definitions that agree with each other can pass.
+   the body of `Nat.strongRecOn`, where the `Arm` says which body the files must have: the release's, or `approved`,
+   which is written out here. That is decided on the files as they are, before a body is replaced. So neither an
+   altered helper nor an altered pair of definitions that agree with each other can pass.
 2. **Kernel.** Each root and all it rests on are checked again from nothing (`replay`).
 3. **Baseline.** No declaration of the baseline may be missing or have another statement, and none may need an axiom
    that it didn't need there. What the baseline doesn't have may use `propext` and `Quot.sound`.
@@ -72,12 +73,26 @@ def coreFault (release : Source) (c : ConstantInfo) : Option String :=
   match release c.name with
   | none => some "isn't in the release's core"
   | some r => if sameConstant c r then none
-    else if c.name == replaced then
-      match withChange release replaced with
-      | some r => if sameConstant c r then none else some "has a body that is neither the release's nor the approved one"
-      | none => some "is missing in the release"
     else if c.type != r.type || c.levelParams != r.levelParams then some "has another type than in the release"
     else some "has another body than in the release"
+
+/-- What is judged. -/
+inductive Arm where
+  /-- The release as it is. -/
+  | stock
+  /-- Files compiled over the release, with the approved body put in its place here: the frozen proofs. -/
+  | frozen
+  /-- Files compiled over a core that has the approved body. Nothing is replaced. -/
+  | rebuilt
+  deriving BEq, Repr
+
+/-- What is wrong with the operator under review in the files as they are. -/
+def operatorFault (arm : Arm) (tree release : Source) : Option String :=
+  let expected := if arm == .rebuilt then withChange release else release
+  match tree replaced, expected replaced with
+  | some c, some e => if sameConstant c e then none else
+    some s!"isn't {if arm == .rebuilt then "the approved one" else "the release's"} in the files"
+  | _, _ => some "is missing"
 
 /-! ## The verdict -/
 
@@ -124,7 +139,8 @@ structure Report where
   state : State
 
 structure Input where
-  /-- The tree's constants, core included. -/
+  arm : Arm
+  /-- The tree's constants as the files have them, core included. -/
   tree : Source
   /-- The release's core. -/
   release : Source
@@ -175,10 +191,11 @@ partial def decode (s : String) : Name :=
 
 def judge (i : Input) : IO Report := do
   let names := i.roots.map (·.1)
-  let (_, reached) := graph i.tree names
-  let core := reached.filterMap fun c =>
-    if i.isCore c.name then (coreFault i.release c).map (c.name, ·) else none
-  let state ← replay i.tree names
+  let tree := if i.arm == .frozen then withChange i.tree else i.tree
+  let (_, reached) := graph tree names
+  let core := (operatorFault i.arm i.tree i.release).toArray.map (replaced, ·) ++ reached.filterMap fun c =>
+    if i.isCore c.name && c.name != replaced then (coreFault i.release c).map (c.name, ·) else none
+  let state ← replay tree names
   -- The kernel makes the constructors and recursors itself. The tree's must be those.
   let made := reached.filterMap fun c =>
     if !(c matches .ctorInfo _ || c matches .recInfo _) then none else
@@ -187,15 +204,15 @@ def judge (i : Input) : IO Report := do
     | none => none
   let reach := reaching (state.kenv.find? ·) names
   let refused : NameSet := state.refused.foldl (·.insert ·.1) {}
-  let (definitions, over, under) := readOver i.tree names i.baseline
+  let (definitions, over, under) := readOver tree names i.baseline
   let mut judged := #[]
   for (n, m) in i.roots do
-    let some c := i.tree n | continue
+    let some c := tree n | continue
     let row := rowOf c m (axiomsOf reach n)
     let old := i.baseline[row.name]?
     let budget := (old.map (·.axioms)).getD policy
     let outcome : Outcome :=
-      if refused.contains (unitOf i.tree n) then .refused
+      if refused.contains (unitOf tree n) then .refused
       else if (state.kenv.find? n).isNone then .blocked
       else if old.any (·.statement != row.statement) then .changed
       else if row.axioms.any (!budget.contains ·) then if old.isSome then .gains else .newGains

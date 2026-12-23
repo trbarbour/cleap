@@ -8,7 +8,7 @@ An experiment on Lean 4.37.1 and 4.38.0-rc2, outside the production build. It re
     ./run.sh trees TOOLCHAINS OUT                  # CLeaP over the release and over that library
     ./run.sh judge TOOLCHAINS OUT BASELINE         # BASELINE: a 4.36.0 build of ../conservativity/revision
 
-The judge prints `refused` for all three runs, rightly: some tools and tests still need choice. What must hold is that `ledger.py` finds exactly the names in `evidence/residue.tsv`.
+The judge prints `refused` for all three runs, rightly: some tools and tests still need choice. `ledger.py` decides: over their budget are exactly the names in `evidence/residue.tsv`, gone are exactly those in `evidence/missing.tsv`, and nothing else is wrong.
 
 | File | |
 | --- | --- |

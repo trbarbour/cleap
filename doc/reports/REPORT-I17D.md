@@ -56,7 +56,7 @@ So the change gives back computation on numbers and not the last row. The reason
 
 **The judge believes no list.** It finds the modules on disk, and one may be left out only by name and with a reason (5 are, with the trials in `Experiments`). The approved body is written out in the judge as a term, and compared with the reviewed definition while the judge is compiled. Budgets and statements come from an inventory that 4.36.0 makes of its own build. For every root it records the outcome, the axioms before and after, and the way to choice where one remains.
 
-**It can say no.** 24 controls, on 4.37.1 and again on 4.38.0-rc2, each with one input altered. 19 must be refused, each for its own reason, and 5 must pass. R1 to R5 are the gaps that the review of I17B found in the earlier judge.
+**It can say no.** 27 controls, on 4.37.1 and again on 4.38.0-rc2, each with one input altered. 21 must be refused, each for its own reason, and 6 must pass. R1 to R5 are the gaps that the review of I17B found in the earlier judge.
 
 | Finding or request | Control |
 | --- | --- |
@@ -65,6 +65,7 @@ So the change gives back computation on numbers and not the last row. The reason
 | R3: a changed statement gets a new budget | A weaker theorem under the same name; the baseline's statement altered; a smaller budget in the baseline |
 | R4: stock axioms given as none | They are computed and never read, so there is nothing to alter. The release as it is must fail |
 | R5: an unrecorded computation with choice | A definition of that kind, of which the baseline says nothing |
+| The body that the files have (found by the review of PR 394) | It is read before anything is replaced: the frozen files must have the release's, and the rebuilt ones the approved one. Three controls confuse them |
 | A definition under a statement altered | Reported on the statements that rest on it, and on no other |
 | Two submitted definitions that agree with each other (the review's table) | another body with the same equation; the same with its counterpart altered alike |
 | An altered helper under an unaltered definition | `WellFounded.Nat.eager` with another body of the same meaning |
@@ -120,7 +121,7 @@ For clients that recurse along something else, section 4 shows what worked each 
 
 Checking all of it takes about as long with the change as without: 207 s and 200 s in single runs, which is no measurement of a difference that small. I didn't measure compiling before and after.
 
-`scripts/nat-recursion/run.sh` has five stages: `small` (47 s: proofs, controls, conversions), `core` (10 min on four cores: Lean's library), `trees` (19 min: both copies of CLeaP and the audit), `judge` (8 min) and `outside` (2 min). **I ran all five again from an empty directory**, and every root came out as in the first run. The 4.38.0-rc2 arm isn't a stage: it is the same `check`, compiled by that version, over the copy of CLeaP that REPORT-I17C section 5 describes.
+`scripts/nat-recursion/run.sh` has five stages: `small` (47 s: proofs, controls, conversions), `core` (10 min on four cores: Lean's library), `trees` (19 min: both copies of CLeaP and the audit), `judge` (8 min) and `outside` (2 min). **I ran all five again from an empty directory**, and every root came out as in the first run. `small` and `judge` ran once more after the review of PR 394 tightened the judge and its final comparison, with the same table of roots. The 4.38.0-rc2 arm isn't a stage: it is the same `check`, compiled by that version, over the copy of CLeaP that REPORT-I17C section 5 describes.
 
 | | |
 | --- | --- |

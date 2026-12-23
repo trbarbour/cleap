@@ -1,11 +1,12 @@
 import NatRecursion.Judge
 
 /-!
-`check TREE EXCLUDED BASELINE OUT [stock|change]`: judges the compiled files under TREE.
+`check TREE EXCLUDED BASELINE OUT stock|frozen|rebuilt`: judges the compiled files under TREE.
 
-With `change` (the default) the approved body stands for the one of the release before anything is checked. A tree
-that was compiled over a changed core has it already, and is judged the same way. With `stock` nothing is replaced:
-the control that the release as it is fails, and the measure of what the change costs the kernel.
+`frozen` is for files compiled over the release: their operator must be the release's, and the approved body is put
+in its place before the rest is checked. `rebuilt` is for files compiled over a changed core: nothing is replaced,
+and the operator that the files have must be the approved one. With `stock` nothing is replaced either, and it must
+be the release's: the control that the release as it is fails, and the measure of what the change costs the kernel.
 
 `LEAN_RELEASE` names the directory of the release's compiled files, with which the core that the tree was compiled
 over is compared. The core of the tree itself is that of the `lean` in PATH.
@@ -39,12 +40,10 @@ partial def way (next : NameMap Name) (n : Name) : List Name :=
   | none => [n]
 
 def main (args : List String) : IO UInt32 := do
-  let (args, change) := match args with
-    | [a, b, c, d, "stock"] => ([a, b, c, d], false)
-    | [a, b, c, d, "change"] => ([a, b, c, d], true)
-    | a => (a, true)
-  let [tree, excluded, baseline, out] := args
-    | IO.eprintln "usage: check TREE EXCLUDED BASELINE OUT [stock|change]"; return 2
+  let [tree, excluded, baseline, out, arm] := args
+    | IO.eprintln "usage: check TREE EXCLUDED BASELINE OUT stock|frozen|rebuilt"; return 2
+  let some arm := [("stock", Arm.stock), ("frozen", .frozen), ("rebuilt", .rebuilt)].lookup arm
+    | IO.eprintln s!"check: no arm {arm}"; return 2
   let some release ← IO.getEnv "LEAN_RELEASE" | IO.eprintln "check: LEAN_RELEASE isn't set"; return 2
   let excluded ← match ← readExcluded excluded with
     | .ok e => pure e
@@ -56,8 +55,6 @@ def main (args : List String) : IO UInt32 := do
   let r ← importModules #[{ module := `Init }, { module := `Std }, { module := `Lean }] {} (loadExts := false)
   searchPathRef.set [tree, (← findSysroot) / "lib" / "lean"]
   let t ← load modules
-  let src : Source := t.env.find?
-  let tree' := if change then withChange src else src
   let mut rows := #[]
   let mut table : Std.HashMap String Row := {}
   let mut had : Std.HashSet String := {}
@@ -72,7 +69,7 @@ def main (args : List String) : IO UInt32 := do
         rows := rows.push row
   let t0 ← IO.monoMsNow
   let input : Input :=
-    { tree := tree', release := r.find?, isCore := fun n => isCore (moduleOf t.env n), roots := t.roots
+    { arm, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n), roots := t.roots
       baseline := table, baselineRows := rows }
   let report ← judge input
   let t1 ← IO.monoMsNow

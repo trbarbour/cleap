@@ -38,6 +38,7 @@ conversion() {
 
 case "$mode" in
 small)
+  python3 "$here/ledger.py" --self-test
   # The baseline has no part in judging, so it builds only what it needs.
   package 4.36.0 inventory NatFixtures NatFixtures.Reduction NatRecursion.Instance NatRecursion.General
   package 4.37.1
@@ -80,20 +81,24 @@ trees)
   conversion changed
   # The production audit, with production's own limits. One test recurses on a pair of measures on purpose.
   (cd "$out/rebuilt" && with changed lake exe audit > "$out/audit.log" 2>&1) || true
-  tail -2 "$out/audit.log"
+  grep '^audit: [0-9]* violation(s) in [0-9]* declarations$' "$out/audit.log"
   if grep '^R\|^T\|^L' "$out/audit.log" | grep -v '^R9 classical: Cleap.Tests.BodyUses.onPair.eq_def:'; then exit 1; fi ;;
 judge)
   base="$(cd "$4" && pwd)"
   [ "$(git -C "$base" rev-parse HEAD)" = "$revision" ] && git -C "$base" diff --quiet HEAD ||
     { echo "run: $base isn't $revision, unchanged" >&2; exit 1; }
   with 4.36.0 "$(bin 4.36.0 inventory)" "$base/.lake/build/lib/lean" "$here/excluded.tsv" "$out/baseline.tsv"
-  check() { # NAME VERSION TREE MODE
+  check() { # ARM VERSION TREE
+    rm -rf "${out:?}/judged-$1"
     LEAN_RELEASE="$(tc 4.37.1)/lib/lean" with "$2" "$(bin 4.37.1 check)" "$out/$3/.lake/build/lib/lean" \
-      "$here/excluded.tsv" "$out/baseline.tsv" "$out/judged-$1" "$4" > "$out/judged-$1.log" 2>&1 || true; }
-  check frozen 4.37.1 release change & check rebuilt changed rebuilt change & wait
-  check stock 4.37.1 release stock
-  # `refused` is right for each: some tools still need choice, and `residue.tsv` names them all.
-  for a in stock frozen rebuilt; do echo "== $a"; cat "$out/judged-$a.log"; done
+      "$here/excluded.tsv" "$out/baseline.tsv" "$out/judged-$1" "$1" > "$out/judged-$1.log" 2>&1 || true; }
+  check frozen 4.37.1 release & check rebuilt changed rebuilt & wait
+  check stock 4.37.1 release
+  # `refused` is right for each: some tools still need choice. `ledger.py` decides whether anything else is wrong.
+  for a in stock frozen rebuilt; do
+    echo "== $a"; cat "$out/judged-$a.log"
+    [ "$(tail -1 "$out/judged-$a.log")" = refused ] || { echo "run: the $a run didn't end as it should" >&2; exit 1; }
+  done
   python3 "$here/ledger.py" "$out" "$here" ;;
 outside) python3 "$here/outside.py" "$out" "$(tc 4.37.1)" ;;
 *) echo "run: $mode?" >&2; exit 2 ;;

@@ -38,7 +38,6 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
     | none => .error s!"{n} isn't there"
   let clients (n : String) : Name := .str `NatFixtures n
   let changed := withChange src
-  let some stock := bodyOf? (← get replaced) | throw s!"{replaced} has no body"
   let u := Level.param (← get replaced).levelParams.head!
   -- The same type and equation, and another way to it: one more step of `ind` around the approved body.
   let .lam a motive (.lam b nat (.lam c step _ d) d') d'' := approved u | throw "the approved body has another form"
@@ -56,11 +55,14 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
   let both ← get (clients "both")
   let big ← get (.str (clients "Size") "big")
   let swap ← get (clients "and_swap")
-  let on (s : Source) : Input := { base with tree := s }
+  -- As if these were the files: compiled over a core with the change, over the release, or over it to be changed here.
+  let on (s : Source) : Input := { base with arm := .rebuilt, tree := s }
+  let onStock (s : Source) : Input := { base with arm := .stock, tree := s }
+  let onFrozen (s : Source) : Input := { base with arm := .frozen, tree := s }
   let coreFaultAt (n : Name) (r : Report) := r.core.any (·.1 == n)
   let choice := encode ``Classical.choice
   let row (n : Name) (f : Row → Row) : Input :=
-    { base with tree := changed, baseline := base.baseline.modify (encode n) f }
+    { on changed with baseline := base.baseline.modify (encode n) f }
   let own : Expr := match half.type, bodyOf? half with
     | .forallE n t b _, some v => .lam n t (mkApp2 (.const ``Classical.choice [.zero]) b
         (mkApp2 (.const ``Nonempty.intro [.zero]) b (.app v (.bvar 0)))) .default
@@ -74,8 +76,8 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
     { name := clients "computes", levelParams := [], all := []
       type := mkApp3 (.const ``Eq [1]) (.const ``Nat []) len (mkRawNatLit 2)
       value := mkApp2 (.const ``Eq.refl [1]) (.const ``Nat []) (mkRawNatLit 2) }
-  let computing (s : Source) : Input :=
-    { on (withConstant s computes) with roots := base.roots.push (computes.name, `NatFixtures.Clients) }
+  let computing (i : Input) : Input :=
+    { i with tree := withConstant i.tree computes, roots := base.roots.push (computes.name, `NatFixtures.Clients) }
   -- A definition that computes with choice, of which nothing was said.
   let hidden : ConstantInfo := .defnInfo
     { name := clients "unrecorded", levelParams := [], type := .const ``Nat []
@@ -83,9 +85,11 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
         (mkApp2 (.const ``Nonempty.intro [1]) (.const ``Nat []) (.const ``Nat.zero []))
       hints := .abbrev, safety := .safe }
   return [
-    { name := "the release as it is", input := on src, expected := "half_le is over its budget"
+    { name := "the release as it is", input := onStock src, expected := "half_le is over its budget"
       holds := fun r => outcomeOf r half.name == some .gains && r.core.isEmpty },
     { name := "the change", input := on changed, accepted := true, expected := "accepted", holds := (·.passes) },
+    { name := "the change, put into the release's files here", input := onFrozen src, accepted := true
+      expected := "accepted", holds := (·.passes) },
     { name := "the change, unaffected clients", input := on changed, accepted := true
       expected := "and_swap needs no axiom, both keeps its own use of choice, within its budget"
       holds := fun r => r.judged.any (fun j => j.name == swap.name && j.row.axioms.isEmpty && j.outcome == .kept)
@@ -99,6 +103,13 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
     { name := "the same, and the pair that it is compared with altered alike"
       input := on (withConstant (withBody src replaced detour) pair)
       expected := "core: Nat.strongRecOn has another body", holds := coreFaultAt replaced },
+    { name := "another body in files that the approved one is put into", input := onFrozen (withBody src replaced detour)
+      expected := "core: Nat.strongRecOn isn't the release's in the files", holds := coreFaultAt replaced },
+    { name := "the change, in files said to be the release's", input := onFrozen changed
+      expected := "core: Nat.strongRecOn isn't the release's in the files", holds := coreFaultAt replaced },
+    { name := "the release's files, said to be compiled over the change", input := on src
+      expected := "core: Nat.strongRecOn isn't the approved one in the files, and half_le is over its budget"
+      holds := fun r => coreFaultAt replaced r && outcomeOf r half.name == some .gains },
     { name := "a helper of the change altered, the change itself as approved"
       input := on (withBody changed helper (.lam `n (.const ``Nat []) (.bvar 0) .default))
       expected := "core: WellFounded.Nat.eager has another body", holds := coreFaultAt helper },
@@ -147,10 +158,10 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
       input := on (fun n => if n == clients "step" then none else changed n)
       holds := fun r => outcomeOf r (clients "exists_length") == some .blocked && !r.passes },
     -- The kernel.
-    { name := "a client that computes, over the release", input := computing src
+    { name := "a client that computes, over the release", input := computing (onStock src)
       expected := "computes is refused by the kernel"
       holds := fun r => outcomeOf r computes.name == some .refused },
-    { name := "a client that computes, over the change", input := computing changed, accepted := true
+    { name := "a client that computes, over the change", input := computing (on changed), accepted := true
       expected := "computes is new, within the policy"
       holds := fun r => outcomeOf r computes.name == some .newName },
     { name := "a constructor with another type than the kernel gives it"
@@ -160,10 +171,7 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
       holds := fun r => r.core.any fun f => f.2 == "isn't what the kernel makes" },
     { name := "a proof of something else", expected := "and_swap is refused by the kernel"
       input := on (withBody changed swap.name (.const ``True.intro []))
-      holds := fun r => outcomeOf r swap.name == some .refused },
-    { name := "the release's body where the change is claimed", expected := "half_le is over its budget"
-      input := on (withBody changed replaced stock)
-      holds := fun r => outcomeOf r half.name == some .gains }]
+      holds := fun r => outcomeOf r swap.name == some .refused }]
 
 def main (args : List String) : IO UInt32 := do
   let [baseline] := args | IO.eprintln "usage: controls BASELINE"; return 2
@@ -178,7 +186,7 @@ def main (args : List String) : IO UInt32 := do
     match Row.parse l with
     | .ok row => table := table.insert row.name row; rows := rows.push row
     | .error e => IO.eprintln e; return 1
-  let base : Input := { tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n)
+  let base : Input := { arm := .stock, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n)
                         roots := t.roots, baseline := table, baselineRows := rows }
   match controls t.env.find? base with
   | .error e => IO.eprintln e; return 1
