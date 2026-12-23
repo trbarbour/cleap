@@ -6,9 +6,9 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Continue the existing Lean programme on the production pin, currently 4.36.0. Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
-| Cubical Agda | Begin [CA0](TASK-CA0.md) and [CA1](TASK-CA1.md). Investigate an independent KiCS implementation under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
-| Foundations and upstream | Review [I17B](reports/REPORT-I17B.md) independently and investigate Lean 4.37 onwards under [I17C in PR #368](https://github.com/trbarbour/cleap/pull/368). | Changes to L13 or D29, adoption of a replay checker, external release or contact |
+| Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: steps [M10](TASK-M10.md), [G16](TASK-G16.md), [A11](TASK-A11.md), [I20](TASK-I20.md) and [C5](TASK-C5.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
+| Cubical Agda | [CA3](TASK-CA3.md), bounded as [the review of CA2](REVIEW-CA2.md) recommends. CA0 to CA2 are done. The work stays under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
+| Foundations and upstream | Study [constructive alternatives](TASK-CONSTRUCTIVE-RECURSION.md) to the new well-founded recursion, in isolation, and have the result reviewed independently. [I17B](reports/REPORT-I17B.md), [its review](REVIEW-I17B.md) and [I17C](reports/REPORT-I17C.md) are done. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
 For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
 
@@ -22,7 +22,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## Cubical Agda milestones
 
-CA0 and CA1 are commissioned now. The later steps are a proposed sequence for review against CA1's results.
+CA0, CA1 and CA2 are done, and CA3 is the current step, within its [brief](TASK-CA3.md). CA4 to CA6 are a proposed sequence, for review against CA3's results.
 
 | Step | Question and evidence |
 | --- | --- |
@@ -35,6 +35,8 @@ CA0 and CA1 are commissioned now. The later steps are a proposed sequence for re
 | CA6 | Assess correctness, execution, compile time, proof effort and maintenance cost. Recommend whether to continue and what Lean should learn from the study. |
 
 ## Foundations and upstream
+
+The first two items are done; the third exists as an [unsent draft](DRAFT-I17C-UPSTREAM.md). The current assignment is [constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md).
 
 1. Have a reviewer independent of the implementation reproduce the I17B example, inspect the declaration mapping and negative controls, reconcile the claimed coverage with the inventory and identify what was actually rerun. Review the four open findings and proposals P1–P4 separately. Leave production unchanged.
 2. Use the approved I17C brief once available. Separate replay against the earlier constructive foundation from justification in the restricted 4.38 kernel. Produce a standalone example and a deliberate refusal. A reproducible obstruction in 4.38 is worth reporting alongside a 4.37 success.
