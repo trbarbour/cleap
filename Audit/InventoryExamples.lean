@@ -27,6 +27,7 @@ def exampleModules : List Entry := [
     (`Audit.Types, "tooling: the type audit of step E6.2"),
     (`Bench, ""),
     (`BenchY4, ""),
+    (`Cleap.Bridge.A10Tests, "the tests of step A10 (T1-T4)"),
     (`Cleap.Bridge.A4Tests, "the tests of step A4 (U1-U5, T10)"),
     (`Cleap.Bridge.A5Fixtures, "the private-result programs of step A5, shared by the tests of steps A5 and A6 (step I14.3)"),
     (`Cleap.Bridge.A5Tests, "the tests of step A5 (T1-T4, H1)"),
