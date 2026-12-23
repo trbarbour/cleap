@@ -162,9 +162,10 @@ example : source% tB = .let_ .free (.let_ .free (tA.body.rename Cleap.Bridge.Gra
 at `(x, z)`. Proved from `Fixed.exch_iff`, not by evaluating either graph. -/
 theorem t4_perm (x z : Val .nat) (v : Val (.pair .nat .nat)) :
     selGraph tB.sel tB.body (z, x, ()) v ↔ selGraph tA.sel tA.body (x, z, ()) v := by
-  rw [Cleap.Bridge.Graph.selGraph_iff_fixed tB.opened, Cleap.Bridge.Graph.selGraph_iff_fixed tA.opened]
-  exact and_congr_right fun _ =>
-    Cleap.Bridge.Graph.Fixed.exch_iff [⟨0, .nat⟩, ⟨0, .nat⟩] (x, z, ()) .nil tA.body v
+  exact (Cleap.Bridge.Graph.selGraph_iff_fixed tB.opened _ _).trans <|
+    (and_congr_right fun _ =>
+      Cleap.Bridge.Graph.Fixed.exch_iff [⟨0, .nat⟩, ⟨0, .nat⟩] (x, z, ()) .nil tA.body v).trans
+    (Cleap.Bridge.Graph.selGraph_iff_fixed tA.opened _ _).symm
 
 /-- At `x = 0`, `z = 1`: `0 + 1 ≤ 1`, so `(1, 5)` is in `tA`'s graph, hence covered. -/
 theorem t4_pos : selGraph tA.sel tA.body (Val.ofNat 0, Val.ofNat 1, ()) (.pair (Val.ofNat 1) (Val.ofNat 5)) :=
@@ -186,16 +187,16 @@ theorem t4_swapped_empty (v : Val (.pair .nat .nat)) :
   · exact hv.ne_bot h
   · obtain ⟨u, -, ha⟩ := Derives.let_iff.mp hc
     obtain ⟨s, hs, ht⟩ := Cleap.Source.Derives.atom_one_iff.mp ha
-    simp only [linVal, Env.get] at hs
+    simp only [linVal] at hs
     split at hs
     · rename_i n s' h1 h2
       cases hs
-      have e1 : ((tB.sel.extend (Val.ofNat 0, Val.ofNat 1, ()) Env.nil).get
-          Cleap.Source.Var.here).num? = some 1 := rfl
-      rw [e1] at h1; cases h1
-      have e2 : ((tB.sel.extend (Val.ofNat 0, Val.ofNat 1, ()) Env.nil).get
-          Cleap.Source.Var.here.there).num? = some 0 := rfl
-      rw [e2] at h2
+      -- The first operand is the number `1`, the third the number `0`, by evaluation.
+      have e1 : some 1 = some n := h1
+      cases e1
+      replace h2 : (match u.num?, some ((-1 : Int) * (0 : Nat) + 0) with
+        | some m, some s => some (1 * (m : Int) + s)
+        | _, _ => none) = some s' := h2
       split at h2
       · rename_i m s'' _ hs''
         cases hs''; cases h2

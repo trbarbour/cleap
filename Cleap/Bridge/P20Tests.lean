@@ -207,7 +207,7 @@ def liftOnce (src : Name) (f : Options → Options) : CommandElabM Outcome := do
     let conn {ρ : Type} [ConnReason ρ] [ToJson ρ] (st : NameMap (ConnRecord ConnForm ρ)) : Array String :=
       lifts.map fun l => s!"{l} {((st.find? l).map fun r => outcomes (r.attempts.map (·.outcome))).getD "none"}"
     return {
-      decls := news.filterMap fun d => (env.find? d).map fun ci => (d, ci.type, ci.value?)
+      decls := news.filterMap fun d => (env.find? d).map fun ci => (d, ci.type, Cleap.Meta.valueOrProof? ci)
       proofs := thms.filterMap fun d => (env.find? d).map fun ci => (d, ci.type)
       reasons := conn (monoRecordExt.getState env) ++ conn (goodRecordExt.getState env) ++
         conn (legalRecordExt.getState env) ++ conn (typedRecordExt.getState env) ++
@@ -289,7 +289,7 @@ run_cmd do
       unless r.params.size ≤ arity && r.params.all (· matches .known _) do
         throwError "T5: {d}: {r.params.size} origins, {arity} parameters: {r.params.map showView}"
       -- Every leading `fun` of the value has its row (Lean may eta-reduce the last ones).
-      if let some v := (← getConstInfo d).value? then
+      if let some v := Cleap.Meta.valueOrProof? (← getConstInfo d) then
         unless leadingFuns v ≤ r.params.size do
           throwError "T5: {d}: {r.params.size} origins, {leadingFuns v} binders"
       seen := seen + 1

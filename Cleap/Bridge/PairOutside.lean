@@ -108,7 +108,7 @@ theorem SourceLevel.choice_rule {S : TypingCtx} {c : List Nat} (hc : S c = some 
     have hq : Instance σ' (Q n Supply.root) p := (hQ n).instance ⟨hco, hw⟩ hσ hag.symm hv
     refine ⟨n, σ', hσ.1, hσ.2, ?_⟩
     show Semantics.sem σ' (P n Supply.root) = _
-    rw [hsel n σ' (if_pos (List.mem_singleton_self c))]; exact hq
+    rw [hsel n σ' (ite_eq_left (List.mem_singleton_self c))]; exact hq
   unfold Obs
   rw [Derives.choice_iff]
   constructor
@@ -167,7 +167,7 @@ theorem SourceLevel.guard_rule {S : TypingCtx} {P Q : Program (Prod.L α₁ α�
     show Semantics.sem σ (P n Supply.root) = _
     rw [hP]
     show (Constraint.bind bs).gate σ (Semantics.sem σ (Q n Supply.root)) = _
-    rw [Constraint.gate_bind, if_pos hh']; exact iq
+    rw [Constraint.gate_bind, ite_eq_left hh']; exact iq
   · rintro ⟨n, σ, c, w, hv⟩
     have hv' : (Constraint.bind bs).gate σ (Semantics.sem σ (Q n Supply.root)) = .value p := by
       have := hv; unfold Instance at this

@@ -127,9 +127,7 @@ inductive HasNat where
 
 end Cleap.Tests.RegressTypes
 
-/--
-error: logic: function-typed fields are not supported: ∀ (a : N), Cleap.Tests.RegressTypes.Fn
--/
+/-- error: logic: function-typed fields are not supported: N → Cleap.Tests.RegressTypes.Fn -/
 #guard_msgs in deriving instance Lifted for Cleap.Tests.RegressTypes.Fn
 
 /--

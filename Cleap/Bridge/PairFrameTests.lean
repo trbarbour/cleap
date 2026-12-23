@@ -42,7 +42,7 @@ theorem agree_off {K : Roots} {q : List Nat} (hq : q ∉ K) (g g' : GTerm) (r : 
   intro i hi
   apply ofRoots_agree
   have hne : rootOf i ≠ q := fun e => hq (e ▸ hi)
-  simp only [if_neg hne]
+  simp only [ite_eq_right hne]
 
 /-! ## G1: a field reading one shared bit, returning a constant -/
 
@@ -89,7 +89,7 @@ theorem ok_S5 (b₁ b₂ : Bool) (r : List Nat → GTerm) :
   split at h
   · rename_i hp; cases h; subst hp
     show matchesTypeCode _ (if [0] = [0] then gpair b₁ b₂ else r [0]) = true
-    rw [if_pos rfl]; cases b₁ <;> cases b₂ <;> rfl
+    rw [ite_eq_left rfl]; cases b₁ <;> cases b₂ <;> rfl
   · cases h
 
 /-- The first projection: the root's first argument hole. -/
@@ -190,7 +190,7 @@ theorem c5_source : SourceLevel S5 c5Tm Faithful.enc c5P := by
         show Sem.ofOption (Cleap.Std.ProdJoint.decodePair KicsLean.Bool.L KicsLean.Bool.L _) = _
         show Sem.ofOption (Cleap.Std.ProdJoint.decodePair KicsLean.Bool.L KicsLean.Bool.L
           (if [0] = [0] then gpair (pbits w).1 (pbits w).2 else gpair false false)) = _
-        rw [if_pos rfl]; cases (pbits w).1 <;> cases (pbits w).2 <;> rfl
+        rw [ite_eq_left rfl]; cases (pbits w).1 <;> cases (pbits w).2 <;> rfl
       exact inst_fun iz iz'
     rw [valOf_of_instance iz, e]; exact le_pbits w
   · intro n σ u h i

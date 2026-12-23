@@ -367,7 +367,7 @@ theorem realises_priv {β : Type} {c : Ty} [Faithful β c] {S : KicsLean.TypingC
     show Cleap.Bridge.PairFrame.merge [py] (Valuation.ofRoots f) σ₀ (.prog py) = _
     rw [Cleap.Bridge.PairFrame.merge_left [py] _ σ₀ (.prog py) (List.mem_singleton_self py)]
     show Cleap.Bridge.PairEnvKit.upd _ py _ py = _
-    unfold Cleap.Bridge.PairEnvKit.upd; rw [if_pos rfl]
+    unfold Cleap.Bridge.PairEnvKit.upd; rw [ite_eq_left rfl]
   have hle : Env.Le (.cons y (pub n₀ σ₀)) (extE α' py (pub n₀) σ) := by
     refine Cleap.Source.Env.Le.cons ?_ ?_
     · show y ⊑ Cleap.Bridge.PairEnv.valOf σ (HoleScalar.hole (α := α') (.prog py))

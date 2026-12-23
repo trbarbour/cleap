@@ -128,7 +128,7 @@ theorem rep2_exact : ((sems (rep2.L 3 .root).toRef 6).map (·.1)).eraseDups = [0
 /-! ## Nonstandard comparison instance -/
 
 /-- A reversed order on `N`. -/
-def revLE : LE N := ⟨fun a b => b = a⟩
+@[instance_reducible] def revLE : LE N := ⟨fun a b => b = a⟩
 
 section Reversed
 

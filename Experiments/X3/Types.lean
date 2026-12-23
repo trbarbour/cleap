@@ -168,7 +168,7 @@ inductive HasNat where
 
 end X3
 
-/-- error: logic: function-typed fields are not supported: ∀ (a : X3.N), X3.Fn -/
+/-- error: logic: function-typed fields are not supported: X3.N → X3.Fn -/
 #guard_msgs in
 attribute [logic] X3.Fn
 

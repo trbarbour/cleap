@@ -69,10 +69,10 @@ theorem coinS_of {σ : Valuation} {i : ID} {b : Bit} (h : σ i = .app b.idx []) 
 theorem coinS_σc (b : Bit) (i : ID) : coinS (σc b) i = .value b := coinS_of rfl
 
 theorem coinS_σ2_self (i : ID) (b c : Bit) : coinS (σ2 i b c) i = .value b :=
-  coinS_of (by unfold σ2; rw [if_pos rfl])
+  coinS_of (by unfold σ2; rw [ite_eq_left rfl])
 
 theorem coinS_σ2_other {i j : ID} (h : j ≠ i) (b c : Bit) : coinS (σ2 i b c) j = .value c :=
-  coinS_of (by unfold σ2; rw [if_neg h])
+  coinS_of (by unfold σ2; rw [ite_eq_right h])
 
 /-- `coinS` is a value or a failure, never a cut. -/
 theorem coinS_cases (σ : Valuation) (i : ID) :

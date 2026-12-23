@@ -274,9 +274,7 @@ info: 'Cleap.Bridge.V7Tests.shareHaz_diagonal' depends on axioms: [propext, Quot
 #guard_msgs in
 #print axioms shareHaz_diagonal
 
-/--
-info: 'Cleap.Bridge.V7Tests.shareHaz_answers_two' does not depend on any axioms
--/
+/-- info: 'Cleap.Bridge.V7Tests.shareHaz_answers_two' depends on axioms: [propext] -/
 #guard_msgs in
 #print axioms shareHaz_answers_two
 

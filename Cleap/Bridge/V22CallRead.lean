@@ -49,7 +49,7 @@ supplies in scope, with their scopes; and whether the term runs at most once in 
 unit. -/
 structure Cx where
   scopes : List (FVarId × Option Nat) := []
-  refs : Std.HashMap FVarId (Option Ref × Option String) := {}
+  refs : Lean.PersistentHashMap FVarId (Option Ref × Option String) := {}
   once : Bool := true
 
 abbrev ReadM := StateT Out MetaM
@@ -94,7 +94,7 @@ def go (cx : Cx) (pl : Place) (e : Expr) : Nat → ReadM (Option Ref × Option S
     let isFn (e : Expr) : MetaM Bool := return (← whnf (← inferType e)).isForall
     match e with
     | .mdata _ e => go cx pl e fuel
-    | .fvar x => return (cx.refs[x]?).getD (none, none)
+    | .fvar x => return (cx.refs.find? x).getD (none, none)
     | .letE n t v b _ =>
       let r ← go cx (pl ++ [0]) v fuel
       withLetDecl n t v fun x =>
@@ -138,7 +138,7 @@ def go (cx : Cx) (pl : Place) (e : Expr) : Nat → ReadM (Option Ref × Option S
       let mut base : Option (Option Ref × Option String × Nat) := none
       match head with
       | .fvar x =>
-        if let some (r, c) := cx.refs[x]? then base := some (r, c, 0)
+        if let some (r, c) := cx.refs.find? x then base := some (r, c, 0)
       | .const c _ =>
         if let some lf ← liftedFunOf c then
           if let some g ← groupEnd c lf then

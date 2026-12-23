@@ -63,7 +63,7 @@ theorem pval_narrow {σ : Valuation} (hσ : Coherent σ) (i : ID) (k : KicsLean.
   rcases h : choose σ i [0, 1] with _ | q
   · exact .inl (by rw [e]; exact pval_choice_none σ _ h)
   · rcases choose_narrow hσ h with ⟨rfl, hz⟩ | ⟨rfl, hs⟩
-    · exact .inr (.inl ⟨hz, by rw [e, pval_choice_some σ _ h]⟩)
+    · exact .inr (.inl ⟨hz, by rw [e, pval_choice_some σ _ h]; rfl⟩)
     · exact .inr (.inr ⟨hs, by rw [e, pval_choice_some σ _ h]; rfl⟩)
 
 /-- **The iteration.** Under the hypotheses of `Snd.recNat`, the reference recursion at every
@@ -97,14 +97,14 @@ theorem iter_recL {σ : Valuation} (hσ : Coherent σ) {ρ : Env Γ} {z : Tm Γ 
         show Iter ρ z f (pval σ (.guard g (.bind bs) x)) (pval σ (.guard g (.bind bs) _))
         simp only [pval]
         by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-        · rw [if_pos hb, if_pos hb]; exact ih
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
       | atom a =>
         show Iter ρ z f (pval σ (.guard g (.atom a) x)) (pval σ (.guard g (.atom a) _))
         simp only [pval]
         by_cases hb : a.truth σ
-        · rw [if_pos hb, if_pos hb]; exact ih
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
     | cut => exact .bot
   | succ n ihn =>
     intro x
@@ -129,14 +129,14 @@ theorem iter_recL {σ : Valuation} (hσ : Coherent σ) {ρ : Env Γ} {z : Tm Γ 
         show Iter ρ z f (pval σ (.guard g (.bind bs) x)) (pval σ (.guard g (.bind bs) _))
         simp only [pval]
         by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-        · rw [if_pos hb, if_pos hb]; exact ih
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
       | atom a =>
         show Iter ρ z f (pval σ (.guard g (.atom a) x)) (pval σ (.guard g (.atom a) _))
         simp only [pval]
         by_cases hb : a.truth σ
-        · rw [if_pos hb, if_pos hb]; exact ih
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
     | cut => exact .bot
 
 /-- **V3, soundness of recursion.** -/
@@ -282,14 +282,14 @@ theorem sel_zero (σ : Valuation) (hzm : Refines tz) (m : Nat) :
     rw [csel.eq_6] at h
     rw [recL_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact sel_zero σ hzm m h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact sel_zero σ hzm m h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, h => by
     rw [csel.eq_7] at h
     rw [recL_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact sel_zero σ hzm m h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact sel_zero σ hzm m h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, h => nomatch h
 
 /-- A scrutinee that selects a successor with predecessor `p`: one level up, the recursion
@@ -315,14 +315,14 @@ theorem sel_succ (σ : Valuation) (hzm : Refines tz) (hfm : StepMono st) (m : Na
     rw [csel.eq_6] at h
     rw [recL_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact sel_succ σ hzm hfm m h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact sel_succ σ hzm hfm m h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, _, h => by
     rw [csel.eq_7] at h
     rw [recL_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact sel_succ σ hzm hfm m h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact sel_succ σ hzm hfm m h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, _, h => nomatch h
 
 end Sel

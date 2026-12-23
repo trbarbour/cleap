@@ -39,7 +39,7 @@ theorem onePoint_iff {c k v : Int} (hc : 0 < c) {a : Nat} : onePoint c k v = som
   · intro h
     have h1 : v - k = c * a := by omega
     have h2 : (v - k) / c = a := by rw [h1]; exact Int.mul_ediv_cancel_left _ (Int.ne_of_gt hc)
-    rw [h2, if_pos ⟨Int.natCast_nonneg a, h⟩]; rfl
+    rw [h2, ite_eq_left ⟨Int.natCast_nonneg a, h⟩]; rfl
 
 /-- Linear terms split: the coefficient of the private number, and the public terms. -/
 structure Aff (Γ : Ctx) where
@@ -128,7 +128,7 @@ theorem oneRead?_view {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (.nat :: Γ) 
     split at h
     · rename_i s hs
       split at h
-      · rename_i hc; exact ⟨d, s, n, hd, hn, hs, hc.1, hc.2, if_pos hc⟩
+      · rename_i hc; exact ⟨d, s, n, hd, hn, hs, hc.1, hc.2, ite_eq_left hc⟩
       · exact absurd rfl h
     · exact absurd rfl h
   · exact absurd rfl h

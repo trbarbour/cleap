@@ -121,6 +121,7 @@ def runtimeModules : List Entry := [
     (`KicsLean.ParallelTasks, ""),
     (`KicsLean.Prediction, ""),
     (`KicsLean.Prepare, ""),
+    (`KicsLean.Printing, "core's printing of lists, pairs and integers without axioms (step I17)"),
     (`KicsLean.Products, ""),
     (`KicsLean.Proofs, ""),
     (`KicsLean.RefSolver, ""),

@@ -72,11 +72,11 @@ elab "#keys_at " p:ident q:ident : command => do
   let type := (← getConstInfo (Q ++ `keys)).type
   let decl := Declaration.thmDecl {
     name := `P23.transferred, levelParams := [], type, value := mkConst (P ++ `keys) }
-  match (← getEnv).addDeclCore 0 decl none with
+  match (← getEnv).addDeclCore 0 (USize.ofNat maxRecDepth.defValue) decl none with
   | .ok _ => logInfo m!"the key proof of {p} checks at {q}"
   | .error _ =>
-    let some v := (← getConstInfo P).value? | throwError "{P} has no value"
-    let some v' := (← getConstInfo Q).value? | throwError "{Q} has no value"
+    let some v := Cleap.Meta.valueOrProof? (← getConstInfo P) | throwError "{P} has no value"
+    let some v' := Cleap.Meta.valueOrProof? (← getConstInfo Q) | throwError "{Q} has no value"
     match firstDifference v v' with
     | none => throwError "the key proof of {p} doesn't check at {q}, and no guard differs"
     | some (sides, n) =>

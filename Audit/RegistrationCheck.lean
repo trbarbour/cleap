@@ -83,14 +83,21 @@ predicates decide wherever Lean has one; a suffix clause also requires its paren
    `below` as an inductive of its own and tags neither) of an inductive.
 7½. `compilation`: the smart-unfolding copy (`Lean.Meta.smartUnfoldingSuffix`, `_sunfold`) and the
    compiler's implementation (`Lean.Compiler.isUnsafeRecName?`, `_unsafe_rec`) of a definition; parent:
-   that definition. Neither occurs in a kernel term, so no use condition; Lean derives both from the
-   parent's own equations.
+   that definition. Also Lean's reader of a constructor's tag, `T.ctorIdx._impl` (`isTagReader`: that
+   name with exactly Lean's body); parent: `T.ctorIdx`. None occurs in a kernel term, so no use
+   condition; Lean derives them from the parent's own equations or type.
 8. `internal`: the last component is an internal detail (`Name.isInternalDetail`: `_sunfold`,
    `_proof_<n>`, …), its prefix is a declaration, **and** the type or value of an accounted
    declaration of the invocation uses it; parent: the prefix.
 9. `tactic lemma`: a private theorem of this module whose name, after the private prefix, is one
    internal component (`_simp_<n>`, `_auxLemma`), used by the type or value of an accounted
    declaration; parent: that declaration.
+
+An auxiliary counts when its parent is accounted for. **An equation theorem** (clause 6, and clause 5's
+of a matcher) also counts when its parent was declared before the invocation (step I17): Lean states the
+equations of a definition when something first asks for them, so the command that asks is not always the
+one that made the definition. The equation says nothing new about the parent, and a recorded theorem that
+uses it is audited with its axioms.
 
 Anything else remains. Not covered by the enumeration: term elaborators and tactics of the generator
 (they run inside a command whose check sees what they add) and macros (no generator module defines a
@@ -143,6 +150,25 @@ partial def matcherOwner : Name → Name
   | n@(.str p s) => if isNumbered "match_" s then matcherOwner p else n
   | n => n
 
+/-- **Lean's reader of a constructor's tag** (step I17). For an inductive type `T` with several constructors
+Lean makes `T.ctorIdx`, which is defined by `casesOn`, and from 4.36 at the latest also an unsafe
+`T.ctorIdx._impl := fun … x => getObjTagNat x` that the compiler runs in its place. Nothing in the logic
+can use the second one. This is `true` for that constant only: the name, the type of `T.ctorIdx`, and exactly
+that body. Another unsafe constant beside a generated type is a violation, whatever its name. -/
+def isTagReader (env : Environment) (n : Name) : Bool := Id.run do
+  let .str idx "_impl" := n | return false
+  let .str T "ctorIdx" := idx | return false
+  let some (.inductInfo _) := env.find? T | return false
+  let some (.defnInfo f) := env.find? idx | return false
+  let some (.defnInfo g) := env.find? n | return false
+  unless f.safety matches .safe do return false
+  unless g.type == f.type && g.levelParams == f.levelParams do return false
+  let rec body : Expr → Expr
+    | .lam _ _ b _ => body b
+    | e => e
+  let .app (.app (.const c _) _) (.bvar 0) := body g.value | return false
+  return c == ``getObjTagNat
+
 /-- **The rule (J2)**, clauses 1–8 without clause 8's use condition: the clause that makes `c` an
 auxiliary, with its parent. Clause 8's use condition and clause 9 are checked by `classify`. -/
 def auxKind? (c : Name) : CoreM (Option (AuxKind × Name)) := do
@@ -169,6 +195,7 @@ def auxKind? (c : Name) : CoreM (Option (AuxKind × Name)) := do
   if (s == smartUnfoldingSuffix || (Compiler.isUnsafeRecName? c).isSome) &&
       env.find? p matches some (.defnInfo _) then
     return some (.compilation, p)
+  if isTagReader env c then return some (.compilation, p)
   if Name.isInternalDetail (.str .anonymous s) && env.contains p then return some (.internal, p)
   return none
 
@@ -183,7 +210,7 @@ def isTacticLemma (env : Environment) (c : Name) : Bool :=
 /-- The constants a declaration's type and value use. -/
 def usesOf (env : Environment) (n : Name) : NameSet :=
   match env.find? n with
-  | some ci => (ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])).foldl
+  | some ci => (ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[])).foldl
       (·.insert ·) {}
   | none => {}
 
@@ -232,6 +259,15 @@ def typeCandidates (env : Environment) (lifted : Array Name) : NameSet := Id.run
   return out
 
 /-! ## Sorting what an invocation added -/
+
+/-- Whether an auxiliary of kind `k` and parent `p` is an equation of a declaration older than the
+invocation that added `added`: an equation theorem of `p`, or one of the matcher `p`. -/
+def isLateEquation (env : Environment) (added : NameSet) (k : AuxKind) (p : Name) : Bool :=
+  !added.contains p && env.contains p &&
+    match k with
+    | .equation => true
+    | .matcher => isMatcherCore env p
+    | _ => false
 
 /-- What an invocation added, sorted. -/
 structure Outcome where
@@ -297,7 +333,7 @@ def classify (cap : Capture) (known : List Name) : CoreM Outcome := do
       if admitted.contains c then continue
       match k? with
       | some (k, p) =>
-        if (acc.contains p || acc.contains (userName p)) && (k != .internal || uses.contains c) then
+        if (acc.contains p || acc.contains (userName p) || isLateEquation env addedSet k p) && (k != .internal || uses.contains c) then
           admitted := admitted.insert c (k, p)
           changed := true
       | none =>
@@ -323,7 +359,7 @@ def classify (cap : Capture) (known : List Name) : CoreM Outcome := do
 /-- A tactic lemma as reported: `_simp_<n>` (the module's counter elided). -/
 def tacticLemmaShape (c : Name) : String :=
   match userName c with
-  | .str .anonymous s => s!"private {(s.toList.reverse.dropWhile Char.isDigit).reverse.asString}<n>"
+  | .str .anonymous s => s!"private {String.ofList (s.toList.reverse.dropWhile Char.isDigit).reverse}<n>"
   | n => toString n
 
 /-- The report of an outcome, sorted, one line per name. -/
@@ -520,7 +556,7 @@ elab_rules : command
     let some pc := env.find? plain | throwError "no {plain}"
     unless rn pc.type == sc.type do
       throwError "registration: the skeleton `{skel}` has type{indentExpr sc.type}\nbut the plain definition `{plain}` has{indentExpr pc.type}"
-    unless (pc.value?.map rn) == sc.value? do
+    unless ((Cleap.Meta.valueOrProof? pc).map rn) == Cleap.Meta.valueOrProof? sc do
       throwError "registration: the skeleton `{skel}` and the plain definition `{plain}` have different values"
     logInfo m!"registration: the skeleton `{skel}` equals `{plain}` (type and value)"
 

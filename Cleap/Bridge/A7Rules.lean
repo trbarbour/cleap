@@ -476,15 +476,15 @@ theorem pval_caseV {σ : Valuation} (hσ : Coherent σ) (z : KicsLean.N.L)
         KicsLean.N.L.guard g (.bind bs) (caseV n z F x) := by cases n <;> rfl
     rw [e, pval.eq_6, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc, if_pos hc]; exact pval_caseV hσ z F n x
-    · rw [if_neg hc]; exact .inl rfl
+    · rw [ite_eq_left hc, ite_eq_left hc]; exact pval_caseV hσ z F n x
+    · rw [ite_eq_right hc]; exact .inl rfl
   | n, .guard g (.atom a) x => by
     have e : caseV n z F (.guard g (.atom a) x) =
         KicsLean.N.L.guard g (.atom a) (caseV n z F x) := by cases n <;> rfl
     rw [e, pval.eq_7, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc, if_pos hc]; exact pval_caseV hσ z F n x
-    · rw [if_neg hc]; exact .inl rfl
+    · rw [ite_eq_left hc, ite_eq_left hc]; exact pval_caseV hσ z F n x
+    · rw [ite_eq_right hc]; exact .inl rfl
   | 0, .hole i => by
     refine .inl ?_
     show pval σ (KicsLean.NonDet.choice i [0, 1] _) = _

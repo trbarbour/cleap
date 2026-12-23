@@ -100,14 +100,14 @@ theorem idxIn_getElem : ∀ {U : List ID}, U.Nodup → ∀ (k : Nat) (hk : k < U
     | succ k =>
       have hk' : k < vs.length := by simpa using hk
       have hne : v ≠ vs[k] := fun h => hv (h ▸ List.getElem_mem hk')
-      simp only [idxIn, List.getElem_cons_succ, if_neg hne, idxIn_getElem hn' k hk']
+      simp only [idxIn, List.getElem_cons_succ, ite_eq_right hne, idxIn_getElem hn' k hk']
 
 theorem idxIn_lt : ∀ {U : List ID} {u : ID}, u ∈ U → idxIn U u < U.length
   | v :: vs, u, h => by
     simp only [idxIn]
     by_cases e : v = u
-    · rw [if_pos e]; simp
-    · rw [if_neg e]
+    · rw [ite_eq_left e]; simp
+    · rw [ite_eq_right e]
       have : u ∈ vs := by
         rcases List.mem_cons.mp h with h | h
         · exact absurd h.symm e

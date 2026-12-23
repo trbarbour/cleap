@@ -1659,11 +1659,11 @@ theorem ValRoot.leafFind_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a
   | .valueGuard, h => by
     have h' : valGuard ρ e v = true := h
     show (if valGuard ρ e v then some ValCert.valueGuard else none).isSome = true
-    rw [if_pos h']; rfl
+    rw [ite_eq_left h']; rfl
   | .outsideImage, h => by
     have h' : outImage ρ e v = true := h
     show (if outImage ρ e v then some ValCert.outsideImage else none).isSome = true
-    rw [if_pos h']; rfl
+    rw [ite_eq_left h']; rfl
   | .fibreCover ps, h => by
     obtain ⟨ps', hp⟩ := cover?_of_coverOk h
     show ((cover? ρ e v).map ValCert.fibreCover).isSome = true
@@ -1775,7 +1775,7 @@ theorem ValRoot.find_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v
       exact lineCert?_complete hc
     show (if 1 < (Cleap.Bridge.Alts.lines e).length then
       (linesCert? ρ v (Cleap.Bridge.Alts.lines e)).map ValCert.alternatives else none).isSome = true
-    rw [if_pos (of_decide_eq_true h1), h']; rfl
+    rw [ite_eq_left (of_decide_eq_true h1), h']; rfl
   | _ => cases hl
 
 /-- **The guards' certificates of all lines**, where each has one (step M8.1, D1). -/
@@ -1837,7 +1837,7 @@ theorem ValRoot.abs_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : V
     · rename_i hl
       obtain ⟨cs, hcs, rfl⟩ := Option.map_eq_some_iff.mp h
       obtain ⟨h1, h2⟩ := linesGuards?_ok hcs
-      exact ⟨rfl, if_pos h1, fun v => Bool.and_eq_true_iff.mpr ⟨decide_eq_true hl, h2 v⟩⟩
+      exact ⟨rfl, ite_eq_left h1, fun v => Bool.and_eq_true_iff.mpr ⟨decide_eq_true hl, h2 v⟩⟩
     · cases h
   | .valueGuard, h | .outsideImage, h | .fibreCover, h | .valueClash, h => nomatch h
 
@@ -1858,7 +1858,7 @@ theorem ValRoot.abs_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v 
       exact Option.isSome_iff_exists.mp (guardsCert?_complete (List.all_eq_true.mp hall c hc) hl)
     show (if 1 < (Cleap.Bridge.Alts.lines e).length then
       (linesGuards? ρ (Cleap.Bridge.Alts.lines e)).map ValCert.alternatives else none).isSome = true
-    rw [if_pos (of_decide_eq_true h1), h']; rfl
+    rw [ite_eq_left (of_decide_eq_true h1), h']; rfl
 
 /-- Its checker by root: the root's search; an absence certificate from `guardsClash` and `alternatives`. -/
 def valRootChecker : RootChecker libVal where

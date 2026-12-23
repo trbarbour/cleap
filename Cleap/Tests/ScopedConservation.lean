@@ -26,11 +26,11 @@ theorem Γ_data {pth : Path} {s : TypeCode} (h : Γ pth = some (.data s)) :
     (pth = [0] ∨ pth = [1]) ∧ s = .prod .nat .nat ∨ pth = [2] ∧ s = .nat := by
   unfold Γ at h
   by_cases h01 : pth = [0] ∨ pth = [1]
-  · rw [if_pos h01] at h; cases h; exact .inl ⟨h01, rfl⟩
-  · rw [if_neg h01] at h
+  · rw [ite_eq_left h01] at h; cases h; exact .inl ⟨h01, rfl⟩
+  · rw [ite_eq_right h01] at h
     by_cases h2 : pth = [2]
-    · rw [if_pos h2] at h; cases h; exact .inr ⟨h2, rfl⟩
-    · rw [if_neg h2] at h; cases h
+    · rw [ite_eq_left h2] at h; cases h; exact .inr ⟨h2, rfl⟩
+    · rw [ite_eq_right h2] at h; cases h
 
 theorem Γ_not_flat : ¬ FlatCtx Γ := fun h => h [0] .nat .nat (by decide)
 
@@ -40,14 +40,14 @@ theorem c1_wellTyped : WellTypedValuation Γ τ₁ := by
   apply wellTyped_ofRootsT
   intro pth s h
   rcases Γ_data h with ⟨h01, rfl⟩ | ⟨rfl, rfl⟩
-  · rw [if_pos h01]; rfl
+  · rw [ite_eq_left h01]; rfl
   · rfl
 
 theorem c2c_wellTyped : WellTypedValuation Γ τc := by
   apply wellTyped_ofRootsT
   intro pth s h
   rcases Γ_data h with ⟨h01, rfl⟩ | ⟨rfl, rfl⟩
-  · rw [if_pos h01]; rfl
+  · rw [ite_eq_left h01]; rfl
   · rfl
 
 theorem c3_wellTyped : WellTypedValuation Γ τ₃ := by
@@ -55,7 +55,7 @@ theorem c3_wellTyped : WellTypedValuation Γ τ₃ := by
   intro pth s h
   rcases Γ_data h with ⟨h01, rfl⟩ | ⟨rfl, rfl⟩
   · have h2 : pth ≠ [2] := by rcases h01 with rfl | rfl <;> decide
-    rw [if_neg h2, if_pos h01]; rfl
+    rw [ite_eq_right h2, ite_eq_left h01]; rfl
   · rfl
 
 /-! ## X4 on bindings -/
@@ -155,7 +155,7 @@ theorem second_answers7 : answers Γ second 7 := (second_iff_raw 7).mpr second_r
 #guard_msgs in #print axioms second_typedScoped
 /-- info: 'Cleap.Tests.ScopedConservation.second_iff_raw' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms second_iff_raw
-/-- info: 'Cleap.Tests.ScopedConservation.second_raw7' does not depend on any axioms -/
+/-- info: 'Cleap.Tests.ScopedConservation.second_raw7' depends on axioms: [propext] -/
 #guard_msgs in #print axioms second_raw7
 /-- info: 'Cleap.Tests.ScopedConservation.second_answers7' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms second_answers7

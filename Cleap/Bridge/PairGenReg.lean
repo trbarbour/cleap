@@ -148,7 +148,7 @@ theorem call6U_derives {w : Nat} (h : Derives Env.nil (source% Cleap.Bridge.S5Gu
       injection hs with hs
       subst hs
       cases h0
-      simp only [Cleap.Source.Rel.test, decide_eq_true_eq, Int.ofNat_eq_coe] at ht
+      simp only [Cleap.Source.Rel.test, decide_eq_true_eq, Int.ofNat_eq_natCast] at ht
       omega
     · cases hs
   · exact Val.ofNat_injective ((Cleap.Source.Total.ofNat w).le_eq (Derives.nzero_iff.mp h))

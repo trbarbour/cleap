@@ -550,10 +550,11 @@ theorem OpenAt.fixed_iff {s : Sel} {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (Se
     exact (ih (us := us) (ρ := .cons u ρ)).trans Fixed.pub_iff.symm
   | @priv Γ a c t k s b Q _ ih =>
     intro us ρ v
-    rw [Fixed.priv_iff, Cleap.Source.Derives.let_iff]
+    refine Iff.trans ?_ Fixed.priv_iff.symm
+    rw [Cleap.Source.Derives.let_iff]
     refine exists_congr fun w => ?_
     have hr := Cleap.Source.Derives.rename_iff Q (v := v) (Sel.agree_pull (⟨k, t⟩ :: s) us w ρ)
-    rw [← ih]
+    refine Iff.trans ?_ ih
     exact ⟨fun h => hr.mp h.2, fun h => ⟨Derives.free, hr.mpr h⟩⟩
 
 /-- Every derivation of the query is one with its public binders fixed to some environment. -/
@@ -743,14 +744,15 @@ theorem Fixed.exch_iff : ∀ (s : Sel) {Γ : Ctx} {a c₁ c₂ : Ty} (us : Sel.P
       | priv h =>
         cases h with
         | pub h =>
-          rw [Fixed.done_iff] at h
+          have h := Fixed.done_iff.mp h
           refine .pub (.done ?_)
           rw [Cleap.Source.Derives.let_iff]
           exact ⟨_, Derives.free, (Cleap.Source.Derives.rename_iff b (agree_swap _ _ ρ)).mp h⟩
     · intro h
       cases h with
       | pub h =>
-        rw [Fixed.done_iff, Cleap.Source.Derives.let_iff] at h
+        have h := Fixed.done_iff.mp h
+        rw [Cleap.Source.Derives.let_iff] at h
         obtain ⟨w, -, hw⟩ := h
         exact .priv (.pub (.done ((Cleap.Source.Derives.rename_iff b (agree_swap _ _ ρ)).mpr hw)))
   | ⟨0, t⟩ :: ⟨0, t'⟩ :: s, _, _, _, _, us, ρ, b, v => by
@@ -1113,14 +1115,14 @@ theorem graphCovers_of_cmpAtN_run {S : TypingCtx} {ns : NumSel}
     · obtain ⟨m, hm'⟩ := numeral_of_admissible (hp c hm) hadm
       refine ⟨m, ?_⟩
       show (if c ∈ NumSel.roots ns then ρ (.prog c) else num 0) = num m
-      rw [if_pos hm, hag₀ _ (mem_ifaceN hm), hm']
-    · exact ⟨0, by show (if c ∈ NumSel.roots ns then ρ (.prog c) else num 0) = num 0; rw [if_neg hm]⟩
+      rw [ite_eq_left hm, hag₀ _ (mem_ifaceN hm), hm']
+    · exact ⟨0, by show (if c ∈ NumSel.roots ns then ρ (.prog c) else num 0) = num 0; rw [ite_eq_right hm]⟩
   have hτ : SuppEnv (NumSel.roots ns) (NumSel.holes ns .nil) :=
     NumSel.suppEnv_holes ns (fun _ h => h) trivial
   have hle : Env.Le (envOf ρ (NumSel.holes ns .nil)) (envOf (val r) (NumSel.holes ns .nil)) := by
     have heq := NumSel.envOf_holes_congr (σ := ρ) (τ := val r) ns .nil (fun p hp => by
       show ρ (.prog p) = if p ∈ NumSel.roots ns then ρ (.prog p) else num 0
-      rw [if_pos hp]) rfl
+      rw [ite_eq_left hp]) rfl
     rw [heq]
     exact fun _ _ => Le.refl _
   obtain ⟨n, r', hr', hag', hle'⟩ := hc hτ r _ v hr hle hd
@@ -1149,7 +1151,7 @@ theorem graphCovers_of_cmpAtN_run {S : TypingCtx} {ns : NumSel}
     show σ₀ (.prog _) = r' _
     rw [← hag' _ hm]
     show σ₀ (.prog _) = if _ ∈ NumSel.roots ns then ρ (.prog _) else num 0
-    rw [if_pos hm, hag₀ _ (mem_ifaceN hm)]
+    rw [ite_eq_left hm, hag₀ _ (mem_ifaceN hm)]
   · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD
       (hP n (val r') d br t hD)
     refine ⟨J, fun j hj => ?_⟩
@@ -1434,7 +1436,7 @@ theorem roundCuts_spec {α : Type} {j : Nat} {r : KicsLean.PSearchResult α} {e 
         (e.cause = .budget ∧ r.flags.budgetCut = true)) := by
   unfold roundCuts at h
   cases hn : r.flags.narrowingCut <;> cases hb : r.flags.budgetCut <;>
-    simp only [hn, hb, if_true, if_false, Bool.false_eq_true] at h <;> simp at h <;>
+    simp only [hn, hb, ite_true, ite_false, Bool.false_eq_true] at h <;> simp at h <;>
     (try rcases h with rfl | rfl) <;> (try subst h) <;> simp_all
 
 /-- **B4, a cut establishes no absence.** A round that reports a cut is not exhaustive. Every

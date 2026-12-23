@@ -153,13 +153,13 @@ theorem XSound.add {Γ : List Atom} {T : XTable} {i : Nat} {a : Atom} (h : XSoun
       simp only at hk
       by_cases hkk : k = k₀
       · subst hkk
-        rw [if_pos rfl] at hk
+        rw [ite_eq_left rfl] at hk
         rcases keepU_cases i m₀ u₀ (T.up k) with he | he <;> rw [he] at hk
         · simp only [Option.some.injEq, Prod.mk.injEq] at hk
           obtain ⟨rfl, rfl, rfl⟩ := hk
           exact ⟨a, ha, hu⟩
         · exact h.1 _ _ _ _ hk
-      · rw [if_neg hkk] at hk; exact h.1 _ _ _ _ hk
+      · rw [ite_eq_right hkk] at hk; exact h.1 _ _ _ _ hk
   · simp only [XTable.add, updL] at hk
     cases hl : lowerB a with
     | none => rw [hl] at hk; exact h.2 _ _ _ _ hk
@@ -169,13 +169,13 @@ theorem XSound.add {Γ : List Atom} {T : XTable} {i : Nat} {a : Atom} (h : XSoun
       simp only at hk
       by_cases hkk : k = k₀
       · subst hkk
-        rw [if_pos rfl] at hk
+        rw [ite_eq_left rfl] at hk
         rcases keepL_cases i m₀ l₀ (T.lw k) with he | he <;> rw [he] at hk
         · simp only [Option.some.injEq, Prod.mk.injEq] at hk
           obtain ⟨rfl, rfl, rfl⟩ := hk
           exact ⟨a, ha, hl⟩
         · exact h.2 _ _ _ _ hk
-      · rw [if_neg hkk] at hk; exact h.2 _ _ _ _ hk
+      · rw [ite_eq_right hkk] at hk; exact h.2 _ _ _ _ hk
 
 theorem XTable.cross_sound {Γ : List Atom} {T : XTable} (h : XSound Γ T) {k : Nat} {c : Comb}
     (hc : T.cross k = some c) : Crossing Γ ∧ checkClose Γ c = true := by
@@ -288,7 +288,7 @@ theorem XTable.add_up_of_ne (T : XTable) (i : Nat) (a : Atom) {k : Nat}
     obtain ⟨k₀, m₀, u₀⟩ := p
     by_cases hkk : k = k₀
     · subst hkk; exact absurd hu (h _ _)
-    · simp only [if_neg hkk]
+    · simp only [ite_eq_right hkk]
 
 theorem XTable.add_lw_of_ne (T : XTable) (i : Nat) (a : Atom) {k : Nat}
     (h : ∀ m l, lowerB a ≠ some (k, m, l)) : (T.add i a).lw k = T.lw k := by
@@ -300,7 +300,7 @@ theorem XTable.add_lw_of_ne (T : XTable) (i : Nat) (a : Atom) {k : Nat}
     obtain ⟨k₀, m₀, l₀⟩ := p
     by_cases hkk : k = k₀
     · subst hkk; exact absurd hl (h _ _)
-    · simp only [if_neg hkk]
+    · simp only [ite_eq_right hkk]
 
 /-- The table after the atom is at least as strong as before, on every column. -/
 theorem XTable.add_up_le (T : XTable) (i : Nat) (a : Atom) {k : Nat} {j : Nat} {m₀ u₀ : Int}
@@ -313,8 +313,8 @@ theorem XTable.add_up_le (T : XTable) (i : Nat) (a : Atom) {k : Nat} {j : Nat} {
   | some p =>
     obtain ⟨k₁, m₁, u₁⟩ := p
     by_cases hkk : k = k₁
-    · subst hkk; simp only [if_true]; exact keepU_le_old i m₁ u₁ hx
-    · simp only [if_neg hkk]; exact ⟨j, m₀, u₀, hx, Int.le_refl _⟩
+    · subst hkk; simp only [ite_true]; exact keepU_le_old i m₁ u₁ hx
+    · simp only [ite_eq_right hkk]; exact ⟨j, m₀, u₀, hx, Int.le_refl _⟩
 
 theorem XTable.add_lw_le (T : XTable) (i : Nat) (a : Atom) {k : Nat} {j : Nat} {m₀ l₀ : Int}
     (hx : T.lw k = some (j, m₀, l₀)) :
@@ -326,21 +326,21 @@ theorem XTable.add_lw_le (T : XTable) (i : Nat) (a : Atom) {k : Nat} {j : Nat} {
   | some p =>
     obtain ⟨k₁, m₁, l₁⟩ := p
     by_cases hkk : k = k₁
-    · subst hkk; simp only [if_true]; exact keepL_le_old i m₁ l₁ hx
-    · simp only [if_neg hkk]; exact ⟨j, m₀, l₀, hx, Int.le_refl _⟩
+    · subst hkk; simp only [ite_true]; exact keepL_le_old i m₁ l₁ hx
+    · simp only [ite_eq_right hkk]; exact ⟨j, m₀, l₀, hx, Int.le_refl _⟩
 
 theorem XTable.add_up_self (T : XTable) (i : Nat) {a : Atom} {k : Nat} {m u : Int}
     (hu : upperB a = some (k, m, u)) :
     ∃ i' m' u', (T.add i a).up k = some (i', m', u') ∧ u' ≤ u := by
   show ∃ i' m' u', updU T.up i a k = some (i', m', u') ∧ u' ≤ u
-  simp only [updU, hu, if_true]
+  simp only [updU, hu, ite_true]
   exact keepU_le i m u _
 
 theorem XTable.add_lw_self (T : XTable) (i : Nat) {a : Atom} {k : Nat} {m l : Int}
     (hl : lowerB a = some (k, m, l)) :
     ∃ i' m' l', (T.add i a).lw k = some (i', m', l') ∧ l ≤ l' := by
   show ∃ i' m' l', updL T.lw i a k = some (i', m', l') ∧ l ≤ l'
-  simp only [updL, hl, if_true]
+  simp only [updL, hl, ite_true]
   exact keepL_le i m l _
 
 theorem XTable.cross_of_ne (T T' : XTable) {k : Nat} (hu : T'.up k = T.up k) (hl : T'.lw k = T.lw k) :
@@ -422,7 +422,7 @@ theorem XExt.not_crossing {Γ : List Atom} {T : XTable} (h : XExt Γ T) : ¬ Cro
   obtain ⟨j', ml, l', hL, hl'⟩ := h.2.1 b hb k m' l hl
   have hx := h.2.2 k
   simp only [XTable.cross, hU, hL] at hx
-  rw [if_pos (by omega)] at hx
+  rw [ite_eq_left (by omega)] at hx
   cases hx
 
 /-- The extremal closer proposes on crossing bounds. -/
@@ -480,7 +480,7 @@ theorem solveW_closer_eq {c₁ c₂ : List Atom → Option Comb}
     by_cases hx : ∃ c, c₁ Γ = some c ∧ checkClose Γ c = true
     · obtain ⟨x₁, h₁, hk₁⟩ := hx
       obtain ⟨x₂, h₂, hk₂⟩ := (h Γ).mp ⟨x₁, h₁, hk₁⟩
-      simp only [solveW, refSolverC, h₁, h₂, hk₁, hk₂, if_true]
+      simp only [solveW, refSolverC, h₁, h₂, hk₁, hk₂, ite_true]
     · have hy : ¬ ∃ c, c₂ Γ = some c ∧ checkClose Γ c = true := fun hy => hx ((h Γ).mpr hy)
       have e₁ : refSolverC c₁ r Γ = boxStep r Γ := by
         unfold refSolverC; split
@@ -519,13 +519,13 @@ def RefProgress (C : List Atom → Prop) (solver : List Atom → Verdict) : Prop
 theorem solve_of_close {solver : List Atom → Verdict} {Γ : List Atom} {c : Comb}
     (hs : solver Γ = .close c) (hc : checkClose Γ c = true) :
     ∀ f, 1 ≤ f → solve solver f Γ = [.closed]
-  | f + 1, _ => by simp only [solve, solveW, hs, hc, if_true]
+  | f + 1, _ => by simp only [solve, solveW, hs, hc, ite_true]
 
 /-- On a crossing store the solver with a closer that proposes there closes at once. -/
 theorem refSolverC_close_of {closer : List Atom → Option Comb} {Γ : List Atom} {c : Comb}
     (h : closer Γ = some c) (hc : checkClose Γ c = true) (r : Nat) :
     refSolverC closer r Γ = .close c := by
-  simp only [refSolverC, h, hc, if_true]
+  simp only [refSolverC, h, hc, ite_true]
 
 /-- **A5.** Refutation progress for the crossing class with the extremal closer, at every radius,
 with threshold `1`: one call. -/

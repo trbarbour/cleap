@@ -176,9 +176,6 @@ write_tree
 cp "$pkg/lakefile.toml" "$tmp/lakefile.toml"
 cat >> "$pkg/lakefile.toml" <<'EOF'
 
-[leanOptions]
-experimental.module = true
-
 [[lean_exe]]
 name = "tool"
 root = "Tool"

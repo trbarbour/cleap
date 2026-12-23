@@ -59,7 +59,7 @@ jobs:
       - name: Download the front change's store
         uses: actions/download-artifact@v8
         with:
-          pattern: lakestore-v3-*
+          pattern: lakestore-v4-*
           run-id: ${{ steps.keys.outputs.front }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/front
@@ -68,7 +68,7 @@ jobs:
         uses: actions/download-artifact@v8
         continue-on-error: true
         with:
-          pattern: lakestore-v3-*
+          pattern: lakestore-v4-*
           run-id: ${{ steps.keys.outputs.next }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/next
@@ -76,8 +76,8 @@ jobs:
       - name: Unpack the stores
         run: |
           mkdir -p ~/lake-store
-          find "$RUNNER_TEMP/front" -type f -name 'lakestore-v3-*.tar.zst' | grep -q .
-          find "$RUNNER_TEMP/front" "$RUNNER_TEMP/next" -type f -name 'lakestore-v3-*.tar.zst' -print0 2>/dev/null \
+          find "$RUNNER_TEMP/front" -type f -name 'lakestore-v4-*.tar.zst' | grep -q .
+          find "$RUNNER_TEMP/front" "$RUNNER_TEMP/next" -type f -name 'lakestore-v4-*.tar.zst' -print0 2>/dev/null \
             | xargs -0 -n1 -I{} tar --zstd -xf {} -C ~/lake-store
 
       - name: Build

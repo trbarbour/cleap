@@ -444,8 +444,8 @@ theorem outcome_top {σ : Valuation} {ga gb : Sem GTerm} {r : Sem Bool} (g : ID)
   · simp [hr, hne]
   · rw [hr, List.append_nil, unify_done_sem]
     by_cases hxy : x = y
-    · rw [if_pos ((satB_iff σ new).mpr (hiff.mpr hxy)), if_pos hxy]
-    · rw [if_neg hxy, if_neg]
+    · rw [ite_eq_left ((satB_iff σ new).mpr (hiff.mpr hxy)), ite_eq_left hxy]
+    · rw [ite_eq_right hxy, ite_eq_right]
       intro hs; exact hxy (hiff.mp ((satB_iff σ new).mp hs))
 
 /-- From the outcome facts: the result is `true` exactly when both operands mean the same
@@ -463,7 +463,7 @@ theorem top_true_iff {ga gb : Sem GTerm} {r : Sem Bool}
         have := hv x y ha hb
         by_cases hxy : x = y
         · exact ⟨x, rfl, by rw [hxy]⟩
-        · rw [if_neg hxy, hr] at this; cases this
+        · rw [ite_eq_right hxy, hr] at this; cases this
       | fail => rcases hn (by simp [ha, hb]) with h | ⟨h, _⟩ <;> rw [hr] at h <;> cases h
       | cut => rcases hn (by simp [ha, hb]) with h | ⟨h, _⟩ <;> rw [hr] at h <;> cases h
     | fail => rcases hn (by simp [ha]) with h | ⟨h, _⟩ <;> rw [hr] at h <;> cases h
@@ -540,8 +540,8 @@ theorem unify_sem (hσ : Coherent σ) (s : Supply) (a b : N.L) {x y : Nat}
   rename_i hda _ hdb
   rw [unify_values hσ s a b hga hgb]
   by_cases hxy : x = y
-  · subst hxy; rw [if_pos (decode_inj hda hdb), if_pos rfl]
-  · rw [if_neg hxy, if_neg]
+  · subst hxy; rw [ite_eq_left (decode_inj hda hdb), ite_eq_left rfl]
+  · rw [ite_eq_right hxy, ite_eq_right]
     intro e; subst e; rw [hda] at hdb; cases hdb; exact hxy rfl
 
 /-- The review's warning (§4.2): with an ill-typed valuation, `hole i =:= hole i` succeeds
@@ -742,8 +742,8 @@ theorem unify_sem (s : Supply) (a b : Bool.L) {x y : Bool}
   rename_i hda _ hdb
   rw [unify_values s a b hga hgb]
   by_cases hxy : x = y
-  · subst hxy; rw [if_pos (decode_inj hda hdb), if_pos rfl]
-  · rw [if_neg hxy, if_neg]
+  · subst hxy; rw [ite_eq_left (decode_inj hda hdb), ite_eq_left rfl]
+  · rw [ite_eq_right hxy, ite_eq_right]
     intro e; subst e; rw [hda] at hdb; cases hdb; exact hxy rfl
 
 end Bool.L
@@ -776,12 +776,12 @@ variable {σ : Valuation}
 /-- Self-unification succeeds on any operand with a value, a hole in particular. -/
 theorem unify_self (hσ : Coherent σ) (s : Supply) (a : N.L) {x : GTerm}
     (ha : gsem σ a = .value x) : Bool.L.sem σ (unify s a a) = .value Bool.true := by
-  rw [unify_values hσ s a a ha ha, if_pos rfl]
+  rw [unify_values hσ s a a ha ha, ite_eq_left rfl]
 
 /-- A cycle `x =:= succ x` has no solution under any coherent valuation. -/
 theorem unify_cycle (hσ : Coherent σ) (s : Supply) (i : ID) :
     Bool.L.sem σ (unify s (hole i) (succ (hole i))) = .fail := by
-  rw [unify_values hσ s _ _ rfl rfl, if_neg (GTerm.ne_app_self _ _)]
+  rw [unify_values hσ s _ _ rfl rfl, ite_eq_right (GTerm.ne_app_self _ _)]
 
 /-- Two variables unify exactly when the valuation gives them the same value. -/
 theorem unify_alias (hσ : Coherent σ) (s : Supply) (i j : ID) :

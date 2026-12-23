@@ -213,24 +213,24 @@ theorem pval_ensureG (σ : Valuation) (x : KicsLean.N.L) (k : KicsLean.Bool.L �
           if (KicsLean.Constraint.bind bs).holds σ then btrue σ x' else false := by
         unfold btrue; rw [KicsLean.Bool.L.semA.eq_6]
         by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-        · rw [if_pos hc, if_pos hc]
-        · rw [if_neg hc, if_neg hc]
+        · rw [ite_eq_left hc, ite_eq_left hc]
+        · rw [ite_eq_right hc, ite_eq_right hc]
       rw [e, pval.eq_6]
       by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-      · rw [if_pos hc, if_pos hc, ih]
-      · rw [if_neg hc, if_neg hc]; rfl
+      · rw [ite_eq_left hc, ite_eq_left hc, ih]
+      · rw [ite_eq_right hc, ite_eq_right hc]; rfl
     | atom a =>
       show pval σ (KicsLean.N.L.guard g (.atom a) _) = _
       have e : btrue σ (KicsLean.Bool.L.guard g (.atom a) x') =
           if a.truth σ then btrue σ x' else false := by
         unfold btrue; rw [KicsLean.Bool.L.semA.eq_7]
         by_cases hc : a.truth σ = true
-        · rw [if_pos hc, if_pos hc]
-        · rw [if_neg hc, if_neg hc]
+        · rw [ite_eq_left hc, ite_eq_left hc]
+        · rw [ite_eq_right hc, ite_eq_right hc]
       rw [e, pval.eq_7]
       by_cases hc : a.truth σ = true
-      · rw [if_pos hc, if_pos hc, ih]
-      · rw [if_neg hc, if_neg hc]; rfl
+      · rw [ite_eq_left hc, ite_eq_left hc, ih]
+      · rw [ite_eq_right hc, ite_eq_right hc]; rfl
   | cut => rfl
 
 /-- **A guard over a hole-free condition** reads its body when the condition is true, and
@@ -273,7 +273,7 @@ theorem choose_narrow {σ : Valuation} (hσ : Coherent σ) {i : ID} {q : Nat}
     rw [hi] at h
     change (if KicsLean.nth [0, 1] k = some (GTerm.app k args).arity then some k else none) = some q at h
     by_cases hc : KicsLean.nth [0, 1] k = some (GTerm.app k args).arity
-    · rw [if_pos hc] at h
+    · rw [ite_eq_left hc] at h
       cases h
       match q, args, hc with
       | 0, [], _ => exact .inl ⟨rfl, rfl⟩
@@ -288,7 +288,7 @@ theorem choose_narrow {σ : Valuation} (hσ : Coherent σ) {i : ID} {q : Nat}
       | 1, [], hc => exact absurd hc (fun h => nomatch h)
       | 1, _ :: _ :: _, hc => exact absurd hc (fun h => nomatch h)
       | _ + 2, _, hc => exact absurd hc (fun h => nomatch h)
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_right hc] at h; cases h
 
 /-- **The case function reads a branch**: nothing; or the scrutinee is zero and the result
 the zero branch's; or the scrutinee is the successor of the approximate value of some `p`, and the
@@ -318,15 +318,15 @@ theorem pval_caseL {σ : Valuation} (hσ : Coherent σ) (z : KicsLean.N.L)
         KicsLean.N.L.guard g (.bind bs) (caseL n z f x) := by cases n <;> rfl
     rw [e, pval.eq_6, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc, if_pos hc]; exact pval_caseL hσ z f x n
-    · rw [if_neg hc]; exact .inl rfl
+    · rw [ite_eq_left hc, ite_eq_left hc]; exact pval_caseL hσ z f x n
+    · rw [ite_eq_right hc]; exact .inl rfl
   | .guard g (.atom a) x, n => by
     have e : caseL n z f (.guard g (.atom a) x) =
         KicsLean.N.L.guard g (.atom a) (caseL n z f x) := by cases n <;> rfl
     rw [e, pval.eq_7, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc, if_pos hc]; exact pval_caseL hσ z f x n
-    · rw [if_neg hc]; exact .inl rfl
+    · rw [ite_eq_left hc, ite_eq_left hc]; exact pval_caseL hσ z f x n
+    · rw [ite_eq_right hc]; exact .inl rfl
   | .hole i, 0 => by
     refine .inl ?_
     show pval σ (KicsLean.NonDet.choice i [0, 1] _) = _

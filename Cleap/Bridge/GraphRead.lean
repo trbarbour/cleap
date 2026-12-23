@@ -740,11 +740,11 @@ theorem posN_sub_negN (ps : List (Int × Nat)) (k : Int) :
   show castSum (posL ps) + _ - (castSum (negL ps) + _) = _
   rcases Int.lt_trichotomy k 0 with h | h | h
   · have h' : ¬ (0 < k) := Int.not_lt.mpr (Int.le_of_lt h)
-    simp only [h, h', if_true, if_false]
+    simp only [h, h', ite_true, ite_false]
     rw [toNat_of_pos (Int.neg_pos_of_neg h)]; omega
   · subst h; simp
   · have h' : ¬ (k < 0) := Int.not_lt.mpr (Int.le_of_lt h)
-    simp only [h, h', if_true, if_false]
+    simp only [h, h', ite_true, ite_false]
     rw [toNat_of_pos h]; omega
 
 /-- **An atom `Σ c · x + k ≤ 0` in arithmetic**: `L ≤ R` over `Nat`, `L` the positive terms and `R`

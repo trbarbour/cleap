@@ -263,7 +263,7 @@ theorem qa.graph_iff_hand (k j : Nat) (v : Val (.pair .nat .nat)) :
     obtain ⟨u, hu, ha⟩ := Derives.let_iff.mp hc
     obtain ⟨s, hs, hr⟩ := Derives.atom_one_iff.mp ha
     refine ⟨?_, ht.le_eq (Derives.var_iff.mp he)⟩
-    simp only [linVal, Env.get] at hs
+    simp only [linVal] at hs
     split at hs
     · rename_i n s' hn hs'
       cases hs'; cases hs
@@ -280,7 +280,10 @@ theorem qa.graph_iff_hand (k j : Nat) (v : Val (.pair .nat .nat)) :
     refine ⟨.pair (Total.ofNat k) (Total.ofNat j), .guard ?_ (.var (Le.refl _))⟩
     refine .let_ (.fst (.var (.pair (Le.refl _) .bot)))
       (Derives.atom_one_iff.mpr ⟨_, ?_, (int_le_iff k).mpr hk⟩)
-    simp only [linVal, Env.get, Cleap.Source.Checked.num_ofNat]; rfl
+    show (match (Val.ofNat k).num?, (some 0 : Option Int) with
+      | some n, some s => some (-1 * (n : Int) + s)
+      | _, _ => none) = _
+    rw [Cleap.Source.Checked.num_ofNat]
 
 /-- **U1 G1**: the generated `qa.graph_iff` states the hand theorem, verbatim (`rfl` between the
 types). -/
@@ -328,7 +331,7 @@ def reaches (d target pre : Name) (fuel : Nat := 10000) : MetaM Bool := do
       if seen.contains n then continue
       seen := seen.insert n
       let some ci := env.find? n | continue
-      let used := (ci.value?.map (·.getUsedConstants) |>.getD #[]) ++ ci.type.getUsedConstants
+      let used := ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[]) ++ ci.type.getUsedConstants
       for c in used do
         if pre.isPrefixOf c then todo := c :: todo
   throwError "reaches: out of fuel"

@@ -165,7 +165,7 @@ theorem dot_upd_ge {f : Nat → Int} {j : Nat} {c : Int} {v : Nat → Nat} :
     have hn : n ≠ j := fun he => absurd h (by rw [he]; exact Nat.not_succ_le_self j)
     rw [dot_upd_ge (Nat.le_of_succ_le h)]
     unfold upd
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
 
 theorem dot_upd {f : Nat → Int} {j : Nat} {c : Int} {v : Nat → Nat} :
     ∀ {n : Nat}, j < n → dot n (upd f j c) v = c * v j + dot n f v
@@ -176,11 +176,11 @@ theorem dot_upd {f : Nat → Int} {j : Nat} {c : Int} {v : Nat → Nat} :
     · subst hn
       rw [dot_upd_ge (Nat.le_refl n)]
       unfold upd
-      rw [if_pos rfl, Int.add_mul, Int.add_assoc]
+      rw [ite_eq_left rfl, Int.add_mul, Int.add_assoc]
     · have hj : j < n := Nat.lt_of_le_of_ne (Nat.le_of_lt_succ h) (fun he => hn he.symm)
       rw [dot_upd hj]
       unfold upd
-      rw [if_neg hn, Int.add_left_comm]
+      rw [ite_eq_right hn, Int.add_left_comm]
 
 theorem dot_zero {v : Nat → Nat} : ∀ {n : Nat}, dot n (fun _ => 0) v = 0
   | 0 => rfl
@@ -375,12 +375,12 @@ theorem combineN_le {Γ : Ctx} {n : Nat} {ρ : Env Γ} {δ : Env (natCtx n Γ)} 
       dsimp only at h
       have ih := combineN_le hδ hc (fun d hd => hall d (.tail _ hd))
       by_cases hl : l = 0
-      · rw [if_pos hl] at h; cases h; exact ih
-      · rw [if_neg hl] at h
+      · rw [ite_eq_left hl] at h; cases h; exact ih
+      · rw [ite_eq_right hl] at h
         cases ha : admits c.rel l with
         | false => rw [ha] at h; cases h
         | true =>
-          rw [if_pos ha] at h
+          rw [ite_eq_left ha] at h
           have hh := hall c (.head _)
           unfold Atom.Holds Atom.tm at hh
           obtain ⟨s, hs, ht⟩ := Derives.atom_one_iff.mp hh
@@ -566,7 +566,7 @@ theorem srcLinB_holds {Γ : Ctx} {ρ : Env Γ} {c : Atom (.nat :: Γ)} {b : Lin}
     cases hre : (split ρ c.ts).reads with
     | true =>
       rw [hre] at h
-      have h' : srcLin ρ c = .ok b := by unfold srcLin; rw [hr]; exact (if_pos hre).trans h
+      have h' : srcLin ρ c = .ok b := by unfold srcLin; rw [hr]; exact (ite_eq_left hre).trans h
       obtain ⟨n, hn, hb⟩ := (srcLin_truth h' u).mp hc
       have : numD u = n := by unfold numD; rw [hn]; rfl
       rw [this]; exact hb
@@ -576,7 +576,7 @@ theorem srcLinB_holds {Γ : Ctx} {ρ : Env Γ} {c : Atom (.nat :: Γ)} {b : Lin}
       obtain ⟨s', hs', ht⟩ := Derives.atom_one_iff.mp hc
       rw [split_noread u hre hr] at hs'; cases hs'
       dsimp only at h
-      rw [if_neg Bool.false_ne_true, if_pos ht] at h; cases h
+      rw [ite_eq_right Bool.false_ne_true, ite_eq_left ht] at h; cases h
       exact Nat.zero_le _
 
 /-- The bounds of a list of atoms (`srcLinB`), if every one translates. -/

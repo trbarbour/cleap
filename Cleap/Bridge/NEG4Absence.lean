@@ -252,8 +252,8 @@ applies is the one it names. So it misses no rule, and names no other. -/
 theorem absRule?_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
     (h : AbsRuleN n ρ e) : absRule? ρ e = some n := by
   cases h with
-  | guardAtom hf => simp only [absRule?, atomFalse_of hf, if_true]
-  | guardProjAtom hf => simp only [absRule?, atomFalse_of hf, if_true]
+  | guardAtom hf => simp only [absRule?, atomFalse_of hf, ite_true]
+  | guardProjAtom hf => simp only [absRule?, atomFalse_of hf, ite_true]
 
 /-- At most one rule applies at an input (the two rules' terms have different shapes). -/
 theorem AbsRuleN.unique {n m : AbsName} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a}

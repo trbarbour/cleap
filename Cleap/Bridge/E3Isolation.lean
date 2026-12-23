@@ -16,11 +16,11 @@ step B6) and is the same: REPORT-E3, C3.
 
 namespace Cleap.Bridge.E3Isolation
 
-/-- info: E3 census of Cleap.Bridge.V5Client under Cleap.Bridge.V5Client: 107 declarations -/
+/-- info: E3 census of Cleap.Bridge.V5Client under Cleap.Bridge.V5Client: 105 declarations -/
 #guard_msgs in
 #e3_record v5 for Cleap.Bridge.V5Client in Cleap.Bridge.V5Client
 
-/-- info: E3 census of Cleap.Bridge.V7Client under Cleap.Bridge.V7Client: 209 declarations -/
+/-- info: E3 census of Cleap.Bridge.V7Client under Cleap.Bridge.V7Client: 203 declarations -/
 #guard_msgs in
 #e3_record v7 for Cleap.Bridge.V7Client in Cleap.Bridge.V7Client
 

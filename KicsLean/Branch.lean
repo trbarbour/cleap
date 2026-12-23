@@ -608,7 +608,7 @@ theorem sem_semA (σ : Valuation) : ∀ t : N.L, sem σ t ≠ .cut → semA σ t
       simp only [sem, Constraint.gate_bind] at h
       simp only [semA, sem, Constraint.gate_bind]
       cases hb : (Constraint.bind bs).holds σ with
-      | true => rw [hb, if_pos rfl] at h; rw [if_pos rfl, if_pos rfl, ih h]
+      | true => rw [hb, ite_eq_left rfl] at h; rw [ite_eq_left rfl, ite_eq_left rfl, ih h]
       | false => rfl
   | cut => intro h; exact absurd rfl h
 
@@ -945,7 +945,7 @@ theorem sem_semA (σ : Valuation) : ∀ t : Bool.L, sem σ t ≠ .cut → semA �
       simp only [sem, Constraint.gate_bind] at h
       simp only [semA, sem, Constraint.gate_bind]
       cases hb : (Constraint.bind bs).holds σ with
-      | true => rw [hb, if_pos rfl] at h; rw [if_pos rfl, if_pos rfl, ih h]
+      | true => rw [hb, ite_eq_left rfl] at h; rw [ite_eq_left rfl, ite_eq_left rfl, ih h]
       | false => rfl
   | cut => intro h; exact absurd rfl h
 

@@ -204,7 +204,7 @@ theorem soundAtM : ∀ (k j x : Nat) (σ : Valuation) v,
       CandRep mx.ctx mx.L scalarView σ v →
         selGraph selM bodyM (.pair (Val.ofNat k) (Val.ofNat j), (Val.ofNat x, ())) v :=
   fun _ _ _ σ v hp hx hr => Cleap.Bridge.Graph.soundAt_binders envM_reads bsM envM_binders
-    graphSoundM _ σ v (show (pairAt σ [0], numAt σ [1], ()) = _ by rw [hp, hx]) hr
+    graphSoundM _ σ v (show (pairAt σ [0], numAt σ [1], ()) = _ by rw [hp, hx] <;> rfl) hr
 
 /-- **D3, coverage over the decoded inputs**: every value of the user's graph at `(k, j)` and `x` is
 represented late at a valuation of the domain whose inputs are those. -/

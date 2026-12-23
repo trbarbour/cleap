@@ -83,7 +83,7 @@ theorem k9_not_keyCons (σ : Valuation) : ¬ KeyCons (β := Nat) σ k9 := by
   have := h g1 ⟨[], 0, .le⟩ ⟨[], -1, .le⟩ (by simp [DemandBound.posts, k9, N.L.posts])
     (by
       have h0 : LinAtom.truth σ ⟨[], 0, .le⟩ = true := rfl
-      simp only [DemandBound.posts, k9, N.L.posts, h0, if_true]
+      simp only [DemandBound.posts, k9, N.L.posts, h0, ite_true]
       exact List.mem_cons_of_mem _ List.mem_cons_self)
   exact absurd this (by decide)
 

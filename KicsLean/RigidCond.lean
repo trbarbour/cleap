@@ -63,7 +63,7 @@ theorem rigidCond2a_embed_pos {p : A → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p a → C) (n : Nat) (a : A) (b : B) (h : p a) :
     (rigidCond2a f n (embed a : AL) (embed b : BL) : CL) = embed (f a b h) := by
   unfold rigidCond2a
-  rw [KnownLaws.known_embed, dif_pos h, KnownLaws.known_embed]
+  rw [KnownLaws.known_embed, dite_eq_left h, KnownLaws.known_embed]
 
 omit [NonDet BL] [Embed B BL] [ApproxOrder BL] [Semantics BL B] [ScopeShape BL] [FuelNeed BL]
   [KnownLaws BL B] in
@@ -71,13 +71,13 @@ theorem rigidCond2a_embed_neg {p : A → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p a → C) (n : Nat) (a : A) (y : BL) (h : ¬ p a) :
     (rigidCond2a f n (embed a : AL) y : CL) = NonDet.fail := by
   unfold rigidCond2a
-  rw [KnownLaws.known_embed, dif_neg h]
+  rw [KnownLaws.known_embed, dite_eq_right h]
 
 theorem rigidCond2b_embed_pos {p : B → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p b → C) (n : Nat) (a : A) (b : B) (h : p b) :
     (rigidCond2b f n (embed a : AL) (embed b : BL) : CL) = embed (f a b h) := by
   unfold rigidCond2b
-  rw [KnownLaws.known_embed, dif_pos h, KnownLaws.known_embed]
+  rw [KnownLaws.known_embed, dite_eq_left h, KnownLaws.known_embed]
 
 omit [NonDet AL] [Embed A AL] [ApproxOrder AL] [Semantics AL A] [ScopeShape AL] [FuelNeed AL]
   [KnownLaws AL A] in
@@ -87,7 +87,7 @@ theorem rigidCond2b_embed_neg {p : B → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p b → C) (n : Nat) (x : AL) (b : B) (h : ¬ p b) :
     (rigidCond2b f n x (embed b : BL) : CL) = NonDet.fail := by
   unfold rigidCond2b
-  rw [KnownLaws.known_embed, dif_neg h]
+  rw [KnownLaws.known_embed, dite_eq_right h]
 
 /-! ## A4: soundness -/
 
@@ -102,12 +102,12 @@ theorem rigidCond2a_sound (hσ : Coherent σ) {p : A → Prop} [DecidablePred p]
       v = f a b hp := by
   obtain ⟨a, ha, h⟩ := KnownLaws.known_sound hσ h
   by_cases hp : p a
-  · rw [dif_pos hp] at h
+  · rw [dite_eq_left hp] at h
     obtain ⟨b, hb, h⟩ := KnownLaws.known_sound hσ h
     rw [EmbedLaws.sem_embed] at h
     cases h
     exact ⟨a, b, hp, ha, hb, rfl⟩
-  · rw [dif_neg hp] at h
+  · rw [dite_eq_right hp] at h
     exact absurd h sem_fail_ne
 
 theorem rigidCond2b_sound (hσ : Coherent σ) {p : B → Prop} [DecidablePred p]
@@ -117,12 +117,12 @@ theorem rigidCond2b_sound (hσ : Coherent σ) {p : B → Prop} [DecidablePred p]
       v = f a b hp := by
   obtain ⟨b, hb, h⟩ := KnownLaws.known_sound hσ h
   by_cases hp : p b
-  · rw [dif_pos hp] at h
+  · rw [dite_eq_left hp] at h
     obtain ⟨a, ha, h⟩ := KnownLaws.known_sound hσ h
     rw [EmbedLaws.sem_embed] at h
     cases h
     exact ⟨a, b, hp, ha, hb, rfl⟩
-  · rw [dif_neg hp] at h
+  · rw [dite_eq_right hp] at h
     exact absurd h sem_fail_ne
 
 /-! ## A5: completeness, with the fuel each outcome needs -/
@@ -133,7 +133,7 @@ theorem rigidCond2a_complete_pos (hσ : Coherent σ) {p : A → Prop} [Decidable
     (hnx : FuelNeed.need σ x ≤ n) (hny : FuelNeed.need σ y ≤ n) (hp : p a) :
     Semantics.sem σ (rigidCond2a f n x y : CL) = .value (f a b hp) := by
   unfold rigidCond2a
-  rw [KnownLaws.known_complete hσ ha hnx, dif_pos hp, KnownLaws.known_complete hσ hb hny,
+  rw [KnownLaws.known_complete hσ ha hnx, dite_eq_left hp, KnownLaws.known_complete hσ hb hny,
     EmbedLaws.sem_embed]
 
 omit [NonDet BL] [Embed B BL] [ApproxOrder BL] [Semantics BL B] [ScopeShape BL] [FuelNeed BL]
@@ -144,7 +144,7 @@ theorem rigidCond2a_complete_neg (hσ : Coherent σ) {p : A → Prop} [Decidable
     (ha : Semantics.sem σ x = .value a) (hnx : FuelNeed.need σ x ≤ n) (hp : ¬ p a) :
     Semantics.sem σ (rigidCond2a f n x y : CL) = .fail := by
   unfold rigidCond2a
-  rw [KnownLaws.known_complete hσ ha hnx, dif_neg hp, SemTarget.sem_fail]
+  rw [KnownLaws.known_complete hσ ha hnx, dite_eq_right hp, SemTarget.sem_fail]
 
 theorem rigidCond2b_complete_pos (hσ : Coherent σ) {p : B → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p b → C) {n : Nat} {x : AL} {y : BL} {a : A} {b : B}
@@ -152,7 +152,7 @@ theorem rigidCond2b_complete_pos (hσ : Coherent σ) {p : B → Prop} [Decidable
     (hnx : FuelNeed.need σ x ≤ n) (hny : FuelNeed.need σ y ≤ n) (hp : p b) :
     Semantics.sem σ (rigidCond2b f n x y : CL) = .value (f a b hp) := by
   unfold rigidCond2b
-  rw [KnownLaws.known_complete hσ hb hny, dif_pos hp, KnownLaws.known_complete hσ ha hnx,
+  rw [KnownLaws.known_complete hσ hb hny, dite_eq_left hp, KnownLaws.known_complete hσ ha hnx,
     EmbedLaws.sem_embed]
 
 omit [NonDet AL] [Embed A AL] [ApproxOrder AL] [Semantics AL A] [ScopeShape AL] [FuelNeed AL]
@@ -164,7 +164,7 @@ theorem rigidCond2b_complete_neg (hσ : Coherent σ) {p : B → Prop} [Decidable
     (hb : Semantics.sem σ y = .value b) (hny : FuelNeed.need σ y ≤ n) (hp : ¬ p b) :
     Semantics.sem σ (rigidCond2b f n x y : CL) = .fail := by
   unfold rigidCond2b
-  rw [KnownLaws.known_complete hσ hb hny, dif_neg hp, SemTarget.sem_fail]
+  rw [KnownLaws.known_complete hσ hb hny, dite_eq_right hp, SemTarget.sem_fail]
 
 /-! ## A7: refinement of the strict call -/
 
@@ -205,9 +205,9 @@ theorem rigidCond2a_mono' {p : A → Prop} [DecidablePred p]
     ApproxOrder.le (rigidCond2a f n x y : CL) (rigidCond2a f m x' y') :=
   KnownMono.known_mono hnm hx fun a => by
     by_cases h : p a
-    · rw [dif_pos h, dif_pos h]
+    · rw [dite_eq_left h, dite_eq_left h]
       exact KnownMono.known_mono hnm hy fun _ => ApproxRefl.refl _
-    · rw [dif_neg h, dif_neg h]; exact ApproxRefl.refl _
+    · rw [dite_eq_right h, dite_eq_right h]; exact ApproxRefl.refl _
 
 theorem rigidCond2b_mono' {p : B → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p b → C) {n m : Nat} {x x' : AL} {y y' : BL} (hnm : n ≤ m)
@@ -215,9 +215,9 @@ theorem rigidCond2b_mono' {p : B → Prop} [DecidablePred p]
     ApproxOrder.le (rigidCond2b f n x y : CL) (rigidCond2b f m x' y') :=
   KnownMono.known_mono hnm hy fun b => by
     by_cases h : p b
-    · rw [dif_pos h, dif_pos h]
+    · rw [dite_eq_left h, dite_eq_left h]
       exact KnownMono.known_mono hnm hx fun _ => ApproxRefl.refl _
-    · rw [dif_neg h, dif_neg h]; exact ApproxRefl.refl _
+    · rw [dite_eq_right h, dite_eq_right h]; exact ApproxRefl.refl _
 
 end Mono
 
@@ -234,20 +234,20 @@ theorem rigidCond2a_good' {p : A → Prop} [DecidablePred p]
     (hx : GoodS Γ x) (hy : GoodS Γ y) : GoodS Γ (rigidCond2a f n x y : CL) :=
   KnownSW.known_sw GuardOK.mono hx fun _ hs a => by
     by_cases h : p a
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact KnownSW.known_sw GuardOK.mono (ScopeShape.weaken GuardOK.mono hs hy) fun _ _ _ =>
         EmbedSW.sw_embed _ _ _
-    · rw [dif_neg h]; exact ScopeShape.fail
+    · rw [dite_eq_right h]; exact ScopeShape.fail
 
 theorem rigidCond2b_good' {p : B → Prop} [DecidablePred p]
     (f : (a : A) → (b : B) → p b → C) (n : Nat) {Γ : Scope} {x : AL} {y : BL}
     (hx : GoodS Γ x) (hy : GoodS Γ y) : GoodS Γ (rigidCond2b f n x y : CL) :=
   KnownSW.known_sw GuardOK.mono hy fun _ hs b => by
     by_cases h : p b
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact KnownSW.known_sw GuardOK.mono (ScopeShape.weaken GuardOK.mono hs hx) fun _ _ _ =>
         EmbedSW.sw_embed _ _ _
-    · rw [dif_neg h]; exact ScopeShape.fail
+    · rw [dite_eq_right h]; exact ScopeShape.fail
 
 end Good
 

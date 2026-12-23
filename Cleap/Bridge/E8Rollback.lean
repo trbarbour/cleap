@@ -99,7 +99,7 @@ def exported : CommandElabM Exported := do
     let mut asyncMode := pExt.toEnvExtension.asyncMode
     if asyncMode matches .async _ then asyncMode := .sync
     let st := pExt.getState (asyncMode := asyncMode) env
-    (pExt.name, (pExt.exportEntriesFn env st .private).size)
+    (pExt.name, (pExt.exportEntriesFn env st).private.size)
   return { decls, entries }
 
 /-- What `now` has that `before` hadn't: declarations, and extensions whose entries changed. -/
@@ -177,7 +177,9 @@ syntax (name := e8Rollback) "#e8_rollback " (&"command" <|> "attribute" <|> "der
 extensions (`Cleap.*`), by extension. -/
 def gainsText (before now : Exported) : String :=
   let (decls, exts) := gained before now
-  let exts := exts.filter fun (n, _, _) => (`Cleap).isPrefixOf n
+  -- By name: the order in which the extensions were registered is Lean's own business.
+  let exts := (exts.filter fun (n, _, _) => (`Cleap).isPrefixOf n).mergeSort fun a b =>
+    a.1.toString ≤ b.1.toString
   let ds := if decls.isEmpty then "  declarations: none" else
     "  declarations:\n" ++ "\n".intercalate (decls.map (s!"    {·}"))
   let es := if exts.isEmpty then "  extension entries: none" else

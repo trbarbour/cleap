@@ -63,7 +63,7 @@ def body(name):
     text = '\n'.join(lines).strip('\n')
     return text.replace('Cleap.Bridge.' + name, 'Cleap.Bridge.E3Company.' + name)
 
-counts = {'v5': 107, 'v7': 209}
+counts = {'v5': 105, 'v7': 203}
 ok = True
 for name, rec in CLIENTS:
     out = ['import Cleap.Bridge.E3Isolation'] + ['import ' + m for m in EXAMPLES]

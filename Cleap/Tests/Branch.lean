@@ -144,8 +144,8 @@ theorem b6_typed : TermTyping.Typed (β := Nat) ctx6 b6 := by
     | 0, h => cases h; exact ⟨rfl, rfl⟩
     | 1, h => cases h; exact ⟨rfl, rfl⟩
   · by_cases hk : k = 0
-    · simp only [b6alts, hk, if_true]; exact .guard trivial .zero
-    · simp only [b6alts, hk, if_false]; exact .guard trivial (.succ .zero)
+    · simp only [b6alts, hk, ite_true]; exact .guard trivial .zero
+    · simp only [b6alts, hk, ite_false]; exact .guard trivial (.succ .zero)
 
 /-- A value that reads as the number `n` has the instance `n` only. -/
 theorem instance_toNat {σ : Valuation} :

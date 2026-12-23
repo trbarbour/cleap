@@ -106,8 +106,8 @@ theorem searchStages_prefix (P : Program α) :
   | st :: sts, more, acc, a, ha => by
     simp only [List.cons_append, searchStages] at ha ⊢
     split
-    · rename_i hr; rw [if_pos hr] at ha; exact ha
-    · rename_i hr; rw [if_neg hr] at ha; exact searchStages_prefix P sts more _ a ha
+    · rename_i hr; rw [ite_eq_left hr] at ha; exact ha
+    · rename_i hr; rw [ite_eq_right hr] at ha; exact searchStages_prefix P sts more _ a ha
 
 theorem Refining.searchOver_covers_prefix [ApproxOrder α] [Semantics α β] (P : Refining α)
     (sts more : List Stage) {v : β} (h : Covers (P.searchOver sts) v) :
@@ -157,7 +157,7 @@ theorem searchStages_totalNodes_le (stop : Bool) (P : Program α) :
     have h1 := searchStage_nodes_le P st
     simp only [searchStages]
     split
-    · simp [SearchResult.totalNodes, List.map_append, List.sum_append_nat] at h1 ⊢; omega
+    · simp [SearchResult.totalNodes, List.map_append] at h1 ⊢; omega
     · refine Nat.le_trans (searchStages_totalNodes_le stop P sts _) ?_
       simp only [SearchResult.totalNodes, List.map_append, List.sum_append_nat, List.map_cons,
         List.map_nil, List.sum_cons, List.sum_nil]
@@ -269,9 +269,9 @@ theorem searchStages_stop (P : Program α) :
       · exact ⟨a, List.mem_append_right _ (List.mem_filter.mpr ⟨ha, by simp [h]⟩),
           sameAs_refl _⟩
     by_cases hr : r.flags.exhaustive = true
-    · rw [hstep, if_pos hr]
+    · rw [hstep, ite_eq_left hr]
       exact ⟨st, List.mem_cons_self, hr, hcov, hfr'⟩
-    · rw [hstep, if_neg hr] at hex ⊢
+    · rw [hstep, ite_eq_right hr] at hex ⊢
       cases sts with
       | nil => simp only [searchStages] at hex; exact absurd hex hr
       | cons st₂ sts₂ =>

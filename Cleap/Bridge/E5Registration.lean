@@ -44,14 +44,14 @@ namespace Cleap.Bridge.E5Registration
 inductive Col where | r | g
 
 /--
-info: rollback: deriving `Cleap.Lifted`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 331 declarations
+info: rollback: deriving `Cleap.Lifted`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 310 declarations
 -/
 #guard_msgs in
 #e8_rollback deriving Cleap.Lifted in
 deriving instance Cleap.Lifted for Col
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, source 0, auxiliaries 216, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, source 0, auxiliaries 195, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Col.L.TY_of_typed (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.approx_refl (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.branch (Cleap.Meta.generatedExt)
@@ -255,6 +255,7 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, sour
   auxiliary Cleap.Bridge.E5Registration.Col.L.choice.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Col.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Col.L.choice.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Col.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Col.L.choice?.match_1 (matcher of Cleap.Bridge.E5Registration.Col.L.choice?)
+  auxiliary Cleap.Bridge.E5Registration.Col.L.ctorIdx._impl (compilation of Cleap.Bridge.E5Registration.Col.L.ctorIdx)
   auxiliary Cleap.Bridge.E5Registration.Col.L.cut.elim (recursor of Cleap.Bridge.E5Registration.Col.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Col.L.cut.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Col.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Col.L.embed.eq_1 (equation of Cleap.Bridge.E5Registration.Col.L.embed)
@@ -282,6 +283,7 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, sour
   auxiliary Cleap.Bridge.E5Registration.Col.L.instKeyShape._proof_4 (internal of Cleap.Bridge.E5Registration.Col.L.instKeyShape)
   auxiliary Cleap.Bridge.E5Registration.Col.L.instKeyShape._proof_5 (internal of Cleap.Bridge.E5Registration.Col.L.instKeyShape)
   auxiliary Cleap.Bridge.E5Registration.Col.L.narrow.match_1 (matcher of Cleap.Bridge.E5Registration.Col.L.narrow)
+  auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef._f (internal of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef._sunfold (compilation of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef.eq_1 (equation of Cleap.Bridge.E5Registration.Col.L.ofRef)
@@ -291,13 +293,13 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, sour
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef.eq_5 (equation of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef.eq_6 (equation of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef.eq_7 (equation of Cleap.Bridge.E5Registration.Col.L.ofRef)
-  auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef.eq_def (equation of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofRef.match_1 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofVal.eq_1 (equation of Cleap.Bridge.E5Registration.Col.L.ofVal)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofVal.eq_2 (equation of Cleap.Bridge.E5Registration.Col.L.ofVal)
   auxiliary Cleap.Bridge.E5Registration.Col.L.ofVal.match_1 (matcher of Cleap.Bridge.E5Registration.Col.L.ofVal)
   auxiliary Cleap.Bridge.E5Registration.Col.L.r.elim (recursor of Cleap.Bridge.E5Registration.Col.L.r)
   auxiliary Cleap.Bridge.E5Registration.Col.L.r.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Col.L.r)
+  auxiliary Cleap.Bridge.E5Registration.Col.L.toRef._f (internal of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef._sunfold (compilation of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef.eq_1 (equation of Cleap.Bridge.E5Registration.Col.L.toRef)
@@ -307,7 +309,6 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, sour
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef.eq_5 (equation of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef.eq_6 (equation of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef.eq_7 (equation of Cleap.Bridge.E5Registration.Col.L.toRef)
-  auxiliary Cleap.Bridge.E5Registration.Col.L.toRef.eq_def (equation of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toRef.match_1 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toVal.eq_1 (equation of Cleap.Bridge.E5Registration.Col.L.toVal)
   auxiliary Cleap.Bridge.E5Registration.Col.L.toVal.eq_2 (equation of Cleap.Bridge.E5Registration.Col.L.toVal)
@@ -357,32 +358,10 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, sour
   auxiliary Cleap.Bridge.E5Registration.Col.L.TY.below.hole (constructor of Cleap.Bridge.E5Registration.Col.L.TY.below)
   auxiliary Cleap.Bridge.E5Registration.Col.L.TY.below.r (constructor of Cleap.Bridge.E5Registration.Col.L.TY.below)
   auxiliary Cleap.Bridge.E5Registration.Col.L.TY.below.rec (recursor of Cleap.Bridge.E5Registration.Col.L.TY.below)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.embed.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.Col.L.embed.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.embed.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.Col.L.embed.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.embed.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.embed.match_1)
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.narrow.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.Col.L.narrow.match_1)
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.narrow.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.Col.L.narrow.match_1)
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.narrow.match_1.eq_3 (matcher of Cleap.Bridge.E5Registration.Col.L.narrow.match_1)
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.narrow.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.narrow.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_3 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_4 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_5 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_6 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.eq_7 (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofRef.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.ofRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofVal.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.Col.L.ofVal.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofVal.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.Col.L.ofVal.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.ofVal.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.ofVal.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_3 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_4 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_5 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_6 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_7 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
 -/
 #guard_msgs in
 #registration_check deriving Cleap.Lifted in
@@ -392,7 +371,7 @@ deriving instance Cleap.Lifted for Col
 inductive Tree where | leaf | node (l r : Tree)
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source 0, auxiliaries 61, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source 0, auxiliaries 65, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Tree.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.embed (Cleap.Meta.generatedExt)
@@ -430,8 +409,10 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source
   auxiliary Cleap.Bridge.E5Registration.Tree.L.choice.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Tree.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.choice.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Tree.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.choice?.match_1 (matcher of Cleap.Bridge.E5Registration.Tree.L.choice?)
+  auxiliary Cleap.Bridge.E5Registration.Tree.L.ctorIdx._impl (compilation of Cleap.Bridge.E5Registration.Tree.L.ctorIdx)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.cut.elim (recursor of Cleap.Bridge.E5Registration.Tree.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.cut.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Tree.L.cut)
+  auxiliary Cleap.Bridge.E5Registration.Tree.L.embed._f (internal of Cleap.Bridge.E5Registration.Tree.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.embed._sunfold (compilation of Cleap.Bridge.E5Registration.Tree.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.embed._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Tree.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.embed.match_1 (matcher of Cleap.Bridge.E5Registration.Tree.L.embed)
@@ -454,12 +435,14 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source
   auxiliary Cleap.Bridge.E5Registration.Tree.L.node.injEq (constructor fact of Cleap.Bridge.E5Registration.Tree.L.node)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.node.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Tree.L.node)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.node.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Tree.L.node)
+  auxiliary Cleap.Bridge.E5Registration.Tree.L.probe._f (internal of Cleap.Bridge.E5Registration.Tree.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.probe._sunfold (compilation of Cleap.Bridge.E5Registration.Tree.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.probe._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Tree.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.probe.match_1 (matcher of Cleap.Bridge.E5Registration.Tree.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.probe.match_2 (matcher of Cleap.Bridge.E5Registration.Tree.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.probe.match_3 (matcher of Cleap.Bridge.E5Registration.Tree.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.probe.match_4 (matcher of Cleap.Bridge.E5Registration.Tree.L.probe)
+  auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve._f (internal of Cleap.Bridge.E5Registration.Tree.L.resolve)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve._sunfold (compilation of Cleap.Bridge.E5Registration.Tree.L.resolve)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Tree.L.resolve)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve.match_1 (matcher of Cleap.Bridge.E5Registration.Tree.L.resolve)
@@ -472,7 +455,7 @@ deriving instance Cleap.Lifted for Tree
 inductive Box (α : Type) where | mk (a : α)
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source 0, auxiliaries 51, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source 0, auxiliaries 53, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Box.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.embed (Cleap.Meta.generatedExt)
@@ -509,6 +492,7 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source
   auxiliary Cleap.Bridge.E5Registration.Box.L.choice.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Box.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Box.L.choice.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Box.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Box.L.choice?.match_1 (matcher of Cleap.Bridge.E5Registration.Box.L.choice?)
+  auxiliary Cleap.Bridge.E5Registration.Box.L.ctorIdx._impl (compilation of Cleap.Bridge.E5Registration.Box.L.ctorIdx)
   auxiliary Cleap.Bridge.E5Registration.Box.L.cut.elim (recursor of Cleap.Bridge.E5Registration.Box.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Box.L.cut.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Box.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Box.L.embed.match_1 (matcher of Cleap.Bridge.E5Registration.Box.L.embed)
@@ -530,6 +514,7 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source
   auxiliary Cleap.Bridge.E5Registration.Box.L.mk.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Box.L.mk)
   auxiliary Cleap.Bridge.E5Registration.Box.L.mk.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Box.L.mk)
   auxiliary Cleap.Bridge.E5Registration.Box.L.narrow.match_1 (matcher of Cleap.Bridge.E5Registration.Box.L.narrow)
+  auxiliary Cleap.Bridge.E5Registration.Box.L.probe._f (internal of Cleap.Bridge.E5Registration.Box.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Box.L.probe._sunfold (compilation of Cleap.Bridge.E5Registration.Box.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Box.L.probe._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Box.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Box.L.probe.match_1 (matcher of Cleap.Bridge.E5Registration.Box.L.probe)
@@ -545,7 +530,7 @@ inductive Od where | s (e : Ev)
 end
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 12, types 2, source 0, auxiliaries 99, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 12, types 2, source 0, auxiliaries 103, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Ev.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Ev.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Ev.L.embed (Cleap.Meta.generatedExt)
@@ -605,8 +590,10 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 12, types 2, sourc
   auxiliary Cleap.Bridge.E5Registration.Ev.L.choice.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Ev.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.choice.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Ev.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.choice?.match_1 (matcher of Cleap.Bridge.E5Registration.Ev.L.choice?)
+  auxiliary Cleap.Bridge.E5Registration.Ev.L.ctorIdx._impl (compilation of Cleap.Bridge.E5Registration.Ev.L.ctorIdx)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.cut.elim (recursor of Cleap.Bridge.E5Registration.Ev.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.cut.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Ev.L.cut)
+  auxiliary Cleap.Bridge.E5Registration.Ev.L.embed._f (internal of Cleap.Bridge.E5Registration.Ev.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.embed._sunfold (compilation of Cleap.Bridge.E5Registration.Ev.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.embed._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Ev.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Ev.L.embed.match_1 (matcher of Cleap.Bridge.E5Registration.Ev.L.embed)
@@ -637,8 +624,10 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 12, types 2, sourc
   auxiliary Cleap.Bridge.E5Registration.Od.L.choice.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Od.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Od.L.choice.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Od.L.choice)
   auxiliary Cleap.Bridge.E5Registration.Od.L.choice?.match_1 (matcher of Cleap.Bridge.E5Registration.Od.L.choice?)
+  auxiliary Cleap.Bridge.E5Registration.Od.L.ctorIdx._impl (compilation of Cleap.Bridge.E5Registration.Od.L.ctorIdx)
   auxiliary Cleap.Bridge.E5Registration.Od.L.cut.elim (recursor of Cleap.Bridge.E5Registration.Od.L.cut)
   auxiliary Cleap.Bridge.E5Registration.Od.L.cut.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Od.L.cut)
+  auxiliary Cleap.Bridge.E5Registration.Od.L.embed._f (internal of Cleap.Bridge.E5Registration.Od.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Od.L.embed._sunfold (compilation of Cleap.Bridge.E5Registration.Od.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Od.L.embed._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Od.L.embed)
   auxiliary Cleap.Bridge.E5Registration.Od.L.embed.match_1 (matcher of Cleap.Bridge.E5Registration.Od.L.embed)
@@ -744,7 +733,7 @@ info: registration: the skeleton `LogicSkel.Cleap.Bridge.E5Registration.e5q` equ
 #registration_same_source LogicSkel.Cleap.Bridge.E5Registration.e5q e5qPlain
 
 /--
-info: registration: command `Cleap.Meta.elabLogicDef`: recorded 28, types 0, source 1, auxiliaries 30, known 0, remainder 0
+info: registration: command `Cleap.Meta.elabLogicDef`: recorded 28, types 0, source 1, auxiliaries 19, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5a.G (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5a.G_aw_all (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5a.G_good_all (Cleap.Meta.generatedProofExt)
@@ -774,6 +763,7 @@ info: registration: command `Cleap.Meta.elabLogicDef`: recorded 28, types 0, sou
   recorded Cleap.Bridge.E5Registration.e5a.L.mono (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5a.L.typed (Cleap.Meta.generatedProofExt)
   source LogicSkel.Cleap.Bridge.E5Registration.e5a
+  auxiliary Cleap.Bridge.E5Registration.e5a.G._f (internal of Cleap.Bridge.E5Registration.e5a.G)
   auxiliary Cleap.Bridge.E5Registration.e5a.G._sunfold (compilation of Cleap.Bridge.E5Registration.e5a.G)
   auxiliary Cleap.Bridge.E5Registration.e5a.G._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5a.G)
   auxiliary Cleap.Bridge.E5Registration.e5a.G.eq_1 (equation of Cleap.Bridge.E5Registration.e5a.G)
@@ -783,27 +773,15 @@ info: registration: command `Cleap.Meta.elabLogicDef`: recorded 28, types 0, sou
   auxiliary Cleap.Bridge.E5Registration.e5a.G.eq_5 (equation of Cleap.Bridge.E5Registration.e5a.G)
   auxiliary Cleap.Bridge.E5Registration.e5a.G.eq_6 (equation of Cleap.Bridge.E5Registration.e5a.G)
   auxiliary Cleap.Bridge.E5Registration.e5a.G.eq_7 (equation of Cleap.Bridge.E5Registration.e5a.G)
-  auxiliary Cleap.Bridge.E5Registration.e5a.G.eq_def (equation of Cleap.Bridge.E5Registration.e5a.G)
   auxiliary Cleap.Bridge.E5Registration.e5a.G.match_1 (matcher of Cleap.Bridge.E5Registration.e5a.G)
+  auxiliary Cleap.Bridge.E5Registration.e5a.L._f (internal of Cleap.Bridge.E5Registration.e5a.L)
   auxiliary Cleap.Bridge.E5Registration.e5a.L._sunfold (compilation of Cleap.Bridge.E5Registration.e5a.L)
   auxiliary Cleap.Bridge.E5Registration.e5a.L._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5a.L)
   auxiliary Cleap.Bridge.E5Registration.e5a.L.eq_1 (equation of Cleap.Bridge.E5Registration.e5a.L)
   auxiliary Cleap.Bridge.E5Registration.e5a.L.eq_2 (equation of Cleap.Bridge.E5Registration.e5a.L)
-  auxiliary Cleap.Bridge.E5Registration.e5a.L.eq_def (equation of Cleap.Bridge.E5Registration.e5a.L)
   auxiliary Cleap.Bridge.E5Registration.e5a.L.match_1 (matcher of Cleap.Bridge.E5Registration.e5a.L)
   auxiliary Cleap.Bridge.E5Registration.e5a.ctxR.match_1 (matcher of Cleap.Bridge.E5Registration.e5a.ctxR)
   auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5a.match_1 (matcher of LogicSkel.Cleap.Bridge.E5Registration.e5a)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_3 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_4 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_5 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_6 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_7 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.splitter (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.L.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.e5a.L.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.L.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.e5a.L.match_1)
-  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.L.match_1.splitter (matcher of Cleap.Bridge.E5Registration.e5a.L.match_1)
 -/
 #guard_msgs in
 #registration_check command Cleap.Meta.elabLogicDef in
@@ -817,7 +795,7 @@ info: registration: the skeleton `LogicSkel.Cleap.Bridge.E5Registration.e5a` equ
 #registration_same_source LogicSkel.Cleap.Bridge.E5Registration.e5a e5aPlain
 
 /--
-info: rollback: command `Cleap.Meta.elabLogicMutual`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 79 declarations
+info: rollback: command `Cleap.Meta.elabLogicMutual`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 81 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Meta.elabLogicMutual in
@@ -827,7 +805,7 @@ mutual
 end
 
 /--
-info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, source 2, auxiliaries 33, known 0, remainder 0
+info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, source 2, auxiliaries 35, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5even.G (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5even.G_aw_all (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5even.G_good_all (Cleap.Meta.generatedProofExt)
@@ -875,6 +853,7 @@ info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, 
   source LogicSkel.Cleap.Bridge.E5Registration.e5even
   source LogicSkel.Cleap.Bridge.E5Registration.e5odd
   auxiliary private _simp_<n> (tactic lemma of Cleap.Bridge.E5Registration.e5even.G_good_all)
+  auxiliary Cleap.Bridge.E5Registration.e5even.G._f (internal of Cleap.Bridge.E5Registration.e5even.G)
   auxiliary Cleap.Bridge.E5Registration.e5even.G._sunfold (compilation of Cleap.Bridge.E5Registration.e5even.G)
   auxiliary Cleap.Bridge.E5Registration.e5even.G._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5even.G)
   auxiliary Cleap.Bridge.E5Registration.e5even.G.eq_1 (equation of Cleap.Bridge.E5Registration.e5even.G)
@@ -884,12 +863,12 @@ info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, 
   auxiliary Cleap.Bridge.E5Registration.e5even.G.eq_5 (equation of Cleap.Bridge.E5Registration.e5even.G)
   auxiliary Cleap.Bridge.E5Registration.e5even.G.eq_6 (equation of Cleap.Bridge.E5Registration.e5even.G)
   auxiliary Cleap.Bridge.E5Registration.e5even.G.eq_7 (equation of Cleap.Bridge.E5Registration.e5even.G)
-  auxiliary Cleap.Bridge.E5Registration.e5even.G.eq_def (equation of Cleap.Bridge.E5Registration.e5even.G)
+  auxiliary Cleap.Bridge.E5Registration.e5even.L._f (internal of Cleap.Bridge.E5Registration.e5even.L)
   auxiliary Cleap.Bridge.E5Registration.e5even.L._sunfold (compilation of Cleap.Bridge.E5Registration.e5even.L)
   auxiliary Cleap.Bridge.E5Registration.e5even.L._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5even.L)
   auxiliary Cleap.Bridge.E5Registration.e5even.L.eq_1 (equation of Cleap.Bridge.E5Registration.e5even.L)
   auxiliary Cleap.Bridge.E5Registration.e5even.L.eq_2 (equation of Cleap.Bridge.E5Registration.e5even.L)
-  auxiliary Cleap.Bridge.E5Registration.e5even.L.eq_def (equation of Cleap.Bridge.E5Registration.e5even.L)
+  auxiliary Cleap.Bridge.E5Registration.e5odd.G._f (internal of Cleap.Bridge.E5Registration.e5odd.G)
   auxiliary Cleap.Bridge.E5Registration.e5odd.G._sunfold (compilation of Cleap.Bridge.E5Registration.e5odd.G)
   auxiliary Cleap.Bridge.E5Registration.e5odd.G._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5odd.G)
   auxiliary Cleap.Bridge.E5Registration.e5odd.G.eq_1 (equation of Cleap.Bridge.E5Registration.e5odd.G)
@@ -899,13 +878,14 @@ info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, 
   auxiliary Cleap.Bridge.E5Registration.e5odd.G.eq_5 (equation of Cleap.Bridge.E5Registration.e5odd.G)
   auxiliary Cleap.Bridge.E5Registration.e5odd.G.eq_6 (equation of Cleap.Bridge.E5Registration.e5odd.G)
   auxiliary Cleap.Bridge.E5Registration.e5odd.G.eq_7 (equation of Cleap.Bridge.E5Registration.e5odd.G)
-  auxiliary Cleap.Bridge.E5Registration.e5odd.G.eq_def (equation of Cleap.Bridge.E5Registration.e5odd.G)
+  auxiliary Cleap.Bridge.E5Registration.e5odd.L._f (internal of Cleap.Bridge.E5Registration.e5odd.L)
   auxiliary Cleap.Bridge.E5Registration.e5odd.L._sunfold (compilation of Cleap.Bridge.E5Registration.e5odd.L)
   auxiliary Cleap.Bridge.E5Registration.e5odd.L._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5odd.L)
   auxiliary Cleap.Bridge.E5Registration.e5odd.L.eq_1 (equation of Cleap.Bridge.E5Registration.e5odd.L)
   auxiliary Cleap.Bridge.E5Registration.e5odd.L.eq_2 (equation of Cleap.Bridge.E5Registration.e5odd.L)
-  auxiliary Cleap.Bridge.E5Registration.e5odd.L.eq_def (equation of Cleap.Bridge.E5Registration.e5odd.L)
+  auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5even._f (internal of LogicSkel.Cleap.Bridge.E5Registration.e5even)
   auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5even._sunfold (compilation of LogicSkel.Cleap.Bridge.E5Registration.e5even)
+  auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5odd._f (internal of LogicSkel.Cleap.Bridge.E5Registration.e5odd)
   auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5odd._sunfold (compilation of LogicSkel.Cleap.Bridge.E5Registration.e5odd)
 -/
 #guard_msgs in
@@ -981,6 +961,7 @@ info: registration: attribute `logic_narrowing`: recorded 28, types 0, source 0,
   recorded Cleap.Bridge.E5Registration.e5pred.L.legal (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5pred.L.mono (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5pred.L.typed (Cleap.Meta.generatedProofExt)
+  auxiliary Cleap.Bridge.E5Registration.e5pred.G._f (internal of Cleap.Bridge.E5Registration.e5pred.G)
   auxiliary Cleap.Bridge.E5Registration.e5pred.G._sunfold (compilation of Cleap.Bridge.E5Registration.e5pred.G)
   auxiliary Cleap.Bridge.E5Registration.e5pred.G._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5pred.G)
   auxiliary Cleap.Bridge.E5Registration.e5pred.G.eq_1 (equation of Cleap.Bridge.E5Registration.e5pred.G)
@@ -990,12 +971,11 @@ info: registration: attribute `logic_narrowing`: recorded 28, types 0, source 0,
   auxiliary Cleap.Bridge.E5Registration.e5pred.G.eq_5 (equation of Cleap.Bridge.E5Registration.e5pred.G)
   auxiliary Cleap.Bridge.E5Registration.e5pred.G.eq_6 (equation of Cleap.Bridge.E5Registration.e5pred.G)
   auxiliary Cleap.Bridge.E5Registration.e5pred.G.eq_7 (equation of Cleap.Bridge.E5Registration.e5pred.G)
-  auxiliary Cleap.Bridge.E5Registration.e5pred.G.eq_def (equation of Cleap.Bridge.E5Registration.e5pred.G)
+  auxiliary Cleap.Bridge.E5Registration.e5pred.L._f (internal of Cleap.Bridge.E5Registration.e5pred.L)
   auxiliary Cleap.Bridge.E5Registration.e5pred.L._sunfold (compilation of Cleap.Bridge.E5Registration.e5pred.L)
   auxiliary Cleap.Bridge.E5Registration.e5pred.L._unsafe_rec (compilation of Cleap.Bridge.E5Registration.e5pred.L)
   auxiliary Cleap.Bridge.E5Registration.e5pred.L.eq_1 (equation of Cleap.Bridge.E5Registration.e5pred.L)
   auxiliary Cleap.Bridge.E5Registration.e5pred.L.eq_2 (equation of Cleap.Bridge.E5Registration.e5pred.L)
-  auxiliary Cleap.Bridge.E5Registration.e5pred.L.eq_def (equation of Cleap.Bridge.E5Registration.e5pred.L)
 -/
 #guard_msgs in
 #registration_check attribute logic_narrowing in
@@ -1179,7 +1159,7 @@ result. -/
 -- `#logic_rec_supply` (step V10): its equation with the model is a recorded generated proof.
 -- Step E9 (doc/TASK-E9.md W1, criterion 1): a generator that emits one declaration owes a rollback check too.
 /--
-info: rollback: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 1 declarations
+info: rollback: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
@@ -1188,8 +1168,17 @@ info: rollback: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabR
 /--
 info: Cleap.Bridge.E5Registration.e5addTwo.toRef_recS
 ---
-info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: recorded 1, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: recorded 1, types 0, source 0, auxiliaries 9, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5addTwo.toRef_recS (Cleap.Meta.generatedProofExt)
+  auxiliary Cleap.Bridge.E5Registration.e5addTwo.G.eq_def (equation of Cleap.Bridge.E5Registration.e5addTwo.G)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_1 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_2 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_3 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_4 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_5 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_6 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_7 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+  auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.splitter (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
 -/
 #guard_msgs in
 #registration_check command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
@@ -1602,7 +1591,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 #logic_evidence_census e5q
 
 /--
-info: Cleap.Bridge.E5Registration.e5q: the claim instances select 34 declarations; the bound proof's probe is the search's; no owned lift outside its owner
+info: Cleap.Bridge.E5Registration.e5q: the claim instances select 56 declarations; the bound proof's probe is the search's; no owned lift outside its owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_instances__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

@@ -53,8 +53,8 @@ theorem deep_approx : ∀ (d n m : Nat), n ≤ m → KicsLean.N.L.Approx (deepFr
 def zR : Refining KicsLean.N.L :=
   ⟨fun n _ => zP n, fun _ h => .choice fun k => by
     by_cases hk : k = 0
-    · simp only [zAlts, hk, if_true]; exact deep_approx 0 _ _ h
-    · simp only [zAlts, hk, if_false]; exact KicsLean.N.L.Approx.refl _⟩
+    · simp only [zAlts, hk, ite_true]; exact deep_approx 0 _ _ h
+    · simp only [zAlts, hk, ite_false]; exact KicsLean.N.L.Approx.refl _⟩
 
 /-! ## The common branching bound -/
 
@@ -79,8 +79,8 @@ theorem z_branching (m : Nat) : BBranching ctxZ (zP m) 2 := by
   · split
     · rename_i k _
       by_cases hk : k = 0
-      · simp only [zAlts, hk, if_true]; exact deep_branching b 0 m
-      · simp only [zAlts, hk, if_false, KicsLean.N.L.bprobe]
+      · simp only [zAlts, hk, ite_true]; exact deep_branching b 0 m
+      · simp only [zAlts, hk, ite_false, KicsLean.N.L.bprobe]
         split
         · simp only [bchildren]; split <;> simp
         · split <;> simp [bchildren]
@@ -100,8 +100,8 @@ theorem z_typed : TermTyping.Typed (β := Nat) ctxZ (zP 0) := by
     | 0, h => cases h; exact ⟨rfl, rfl⟩
     | 1, h => cases h; exact ⟨rfl, rfl⟩
   · by_cases hk : k = 0
-    · simp only [zAlts, hk, if_true, deepFrom]; exact .cut
-    · simp only [zAlts, hk, if_false]; exact .guard trivial .zero
+    · simp only [zAlts, hk, ite_true, deepFrom]; exact .cut
+    · simp only [zAlts, hk, ite_false]; exact .guard trivial .zero
 
 def midB : Branch := ⟨[(c6, .ctor 1 0)], []⟩
 def leafB : Branch := ⟨[(c6, .ctor 1 0)], [(g1, atom8)]⟩

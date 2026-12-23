@@ -135,8 +135,8 @@ theorem smodel_coherent_sat (hD : D.WellScoped) :
     obtain ⟨x, d⟩ := e
     cases d with
     | alias y =>
-      simp only [Decision.holds, decide_eq_true_eq, smodel]
-      exact sbuild_canon (canon_alias hD he)
+      simp only [Decision.holds, smodel]
+      exact decide_eq_true (sbuild_canon (canon_alias hD he))
     | ctor k a =>
       have hfix := canon_fix hD (hD.keys _ he) (by simp [lookup_of_mem hD.nodup he])
       simp only [Decision.holds, smodel, sbuild, hfix, lookup_of_mem hD.nodup he]

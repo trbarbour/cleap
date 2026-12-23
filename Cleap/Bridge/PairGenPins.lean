@@ -27,7 +27,7 @@ def isRule (n : Name) : Bool :=
 declarations it calls. -/
 def ruleUses (d : Name) : MetaM (List (Name × Nat) × List Name) := do
   let some ci := (← getEnv).find? d | throwError "unknown {d}"
-  let some v := ci.value? | throwError "{d} has no value"
+  let some v := Cleap.Meta.valueOrProof? ci | throwError "{d} has no value"
   let mut rules : Std.HashMap Name Nat := {}
   let mut helpers : Std.HashSet Name := {}
   let rec go (e : Expr) (m : Std.HashMap Name Nat) (h : Std.HashSet Name) :

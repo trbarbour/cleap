@@ -121,14 +121,14 @@ theorem selS_zero (σ : Valuation) (hzm : Refines tz) (m : Nat) (s : Supply) :
     rw [csel.eq_6] at h
     rw [recLS_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact selS_zero σ hzm m s h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact selS_zero σ hzm m s h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, h => by
     rw [csel.eq_7] at h
     rw [recLS_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact selS_zero σ hzm m s h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact selS_zero σ hzm m s h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, h => nomatch h
 
 theorem selS_succ (σ : Valuation) (hzm : Refines tz) (hfm : StepMonoS st) (m : Nat) (s : Supply) :
@@ -152,14 +152,14 @@ theorem selS_succ (σ : Valuation) (hzm : Refines tz) (hfm : StepMonoS st) (m : 
     rw [csel.eq_6] at h
     rw [recLS_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact selS_succ σ hzm hfm m s h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact selS_succ σ hzm hfm m s h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, _, h => by
     rw [csel.eq_7] at h
     rw [recLS_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact selS_succ σ hzm hfm m s h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact selS_succ σ hzm hfm m s h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, _, h => nomatch h
 
 end Sel
@@ -197,14 +197,14 @@ theorem iter_recLS {σ : Valuation} (hσ : Coherent σ) {ρ : Env Γ} {z : Tm Γ
         show Iter ρ z f (pval σ (.guard g (.bind bs) x)) (pval σ (.guard g (.bind bs) _))
         simp only [pval]
         by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-        · rw [if_pos hb, if_pos hb]; exact ih s
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih s
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
       | atom a =>
         show Iter ρ z f (pval σ (.guard g (.atom a) x)) (pval σ (.guard g (.atom a) _))
         simp only [pval]
         by_cases hb : a.truth σ
-        · rw [if_pos hb, if_pos hb]; exact ih s
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih s
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
     | cut => exact .bot
   | succ n ihn =>
     intro s x
@@ -229,14 +229,14 @@ theorem iter_recLS {σ : Valuation} (hσ : Coherent σ) {ρ : Env Γ} {z : Tm Γ
         show Iter ρ z f (pval σ (.guard g (.bind bs) x)) (pval σ (.guard g (.bind bs) _))
         simp only [pval]
         by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-        · rw [if_pos hb, if_pos hb]; exact ih s
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih s
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
       | atom a =>
         show Iter ρ z f (pval σ (.guard g (.atom a) x)) (pval σ (.guard g (.atom a) _))
         simp only [pval]
         by_cases hb : a.truth σ
-        · rw [if_pos hb, if_pos hb]; exact ih s
-        · rw [if_neg hb, if_neg hb]; exact .bot
+        · rw [ite_eq_left hb, ite_eq_left hb]; exact ih s
+        · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
     | cut => exact .bot
 
 /-- **Soundness of an allocating recursion**, at every fuel and supply. -/
@@ -544,16 +544,16 @@ theorem allocCtx_natOnly : NatOnly allocCtx := by
   intro c s h
   unfold allocCtx at h
   by_cases h0 : c = [0]
-  · rw [if_pos h0] at h; cases h; rfl
-  · rw [if_neg h0] at h
+  · rw [ite_eq_left h0] at h; cases h; rfl
+  · rw [ite_eq_right h0] at h
     by_cases h1 : [1] <:+ c
-    · rw [if_pos h1] at h; cases h
-    · rw [if_neg h1] at h; cases h
+    · rw [ite_eq_left h1] at h; cases h
+    · rw [ite_eq_right h1] at h; cases h
 
 theorem allocCtx_branch {s : Supply} (hs : [1] <:+ s) : allocCtx (1 :: s) = some .branch := by
   have hne : (1 :: s) ≠ [0] := fun e => nomatch e
   unfold allocCtx
-  rw [if_neg hne, if_pos (hs.trans (List.suffix_cons 1 s))]
+  rw [ite_eq_right hne, ite_eq_left (hs.trans (List.suffix_cons 1 s))]
 
 /-- `addC x x` over the variable `x`: `recNat x x ((r + 1) <|> 0)`. -/
 def addCxx : Tm [.nat] .nat :=

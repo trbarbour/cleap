@@ -7,6 +7,7 @@ import Audit.Inventory
 import Audit.InventoryExamples
 import Audit.InventoryTests
 import Audit.Library
+import Audit.Load
 import Audit.OwnerParts
 import Audit.Registration
 import Audit.RegistrationCheck

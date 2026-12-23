@@ -149,7 +149,7 @@ theorem sem_positive (n : N) (m : Nat) :
     rw [KicsLean.N.L.decode_num]; rfl
   have hu := KicsLean.N.L.unify_complete (σP_coherent n) (Cleap.Supply.site 2 KicsLean.Supply.root)
     hx hy
-  rw [if_pos rfl] at hu
+  rw [ite_eq_left rfl] at hu
   have he : KicsLean.N.L.sem (σP n) (KicsLean.ensure.L m
       (KicsLean.unify (Cleap.Supply.site 2 KicsLean.Supply.root) (KicsLean.N.L.hole xId)
         (KicsLean.N.L.succ (.hole yId))) (KicsLean.N.L.hole xId)) =

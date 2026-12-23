@@ -256,7 +256,7 @@ def Pos2 (a : N) : Prop := 0 < toNat a
 instance (a : N) : Decidable (Pos2 a) := Nat.decLt 0 (toNat a)
 
 /-- The nondefault decider: by cases on the number. -/
-def decPos2 (a : N) : Decidable (Pos2 a) :=
+@[instance_reducible] def decPos2 (a : N) : Decidable (Pos2 a) :=
   match h : toNat a with
   | 0 => isFalse (by unfold Pos2; rw [h]; exact Nat.lt_irrefl 0)
   | _ + 1 => isTrue (by unfold Pos2; rw [h]; exact Nat.succ_pos _)
@@ -339,7 +339,7 @@ example : KicsLean.Refining N.L := pFree.R
 -- `mulZero`, generated code would find `instMulNat`, so the runtime would test another
 -- predicate. Refused, like any instance generated code wouldn't find (D31).
 /-- A nondefault `Mul Nat`. -/
-def mulZero : Mul Nat := ⟨fun _ _ => 0⟩
+@[instance_reducible] def mulZero : Mul Nat := ⟨fun _ _ => 0⟩
 
 /-- A precondition that depends on a `Mul Nat` instance. -/
 def CondW [Mul Nat] (a : N) : Prop := toNat a * 1 = toNat a

@@ -121,7 +121,7 @@ theorem allocT_region_typed (m : Nat) {j : ID} {bs : List Nat} (h : Exposes (all
         rw [← hu, List.getLast?_append]; simp
       rw [hd] at this; simp at this
     show Option.map Entry.site (innermost allocRegions _) = _
-    simp only [allocRegions, innermost, if_neg h0, if_pos h1]; rfl
+    simp only [allocRegions, innermost, ite_eq_right h0, ite_eq_left h1]; rfl
 
 theorem allocT_regions (m : Nat) (j : ID) (bs : List Nat) (h : Exposes (allocT m []) j bs) :
     ∃ e ∈ allocRegions, e.suffix <:+ rootOf j := by
@@ -171,18 +171,18 @@ theorem allocCtx_le_regionCtx {c : List Nat} {t : KicsLean.Site} (h : allocCtx c
     regionCtx allocRegions c = some t := by
   unfold allocCtx at h
   by_cases h0 : c = [0]
-  · subst h0; rw [if_pos rfl] at h; cases h; decide
-  · rw [if_neg h0] at h
+  · subst h0; rw [ite_eq_left rfl] at h; cases h; decide
+  · rw [ite_eq_right h0] at h
     by_cases h1 : [1] <:+ c
-    · rw [if_pos h1] at h; cases h
+    · rw [ite_eq_left h1] at h; cases h
       have hn : ¬ [0] <:+ c := by
         rintro ⟨u, hu⟩
         obtain ⟨v, hv⟩ := h1
         have := congrArg List.getLast? (hu.trans hv.symm)
         simp at this
       show Option.map Entry.site (innermost allocRegions _) = _
-      simp only [allocRegions, innermost, if_neg hn, if_pos h1]; rfl
-    · rw [if_neg h1] at h; cases h
+      simp only [allocRegions, innermost, ite_eq_right hn, ite_eq_left h1]; rfl
+    · rw [ite_eq_right h1] at h; cases h
 
 end RegionInstances
 
@@ -208,6 +208,7 @@ theorem choose_prog (r r' : List Nat → GTerm) (c c' : List Nat) (h : r c = r' 
     KicsLean.choose (val r) (.prog c) [0, 0] = KicsLean.choose (val r') (.prog c') [0, 0] := by
   show (if _ then _ else _) = (if _ then _ else _)
   simp only [val, h]
+  rfl
 
 theorem pval_num (σ : Valuation) {k : Nat} (hc : KicsLean.choose σ (.prog b) [0, 0] = some k) :
     pval σ (caseL 1 (swapTZ 1) (swapTF 1) (privT 1)) =
@@ -229,7 +230,7 @@ theorem m1_swap_private_pairs :
     split <;> rfl
   refine ⟨1, r', rootsOK_swap _, ha, ?_⟩
   have hcb : KicsLean.choose (val r') (.prog b) [0, 0] = KicsLean.choose (val r) (.prog a) [0, 0] :=
-    choose_prog r' r b a (by show (if b = b then r a else r b) = r a; rw [if_pos rfl])
+    choose_prog r' r b a (by show (if b = b then r a else r b) = r a; rw [ite_eq_left rfl])
   have hu : ρ.get .here ⊑ pval (val r) (privT 0) := hρ _ .here
   rcases Derives.caseNat_iff.mp hd with rfl | ⟨hs, hz⟩ | ⟨u, hs, hf⟩
   · exact .bot
@@ -642,7 +643,7 @@ passes the check, now with its parents examined. -/
 theorem t2_layout :
     layoutOf addCSites [1] 3 = .ok (layout [1] 3) ∧ (check (layout [1] 3)).toBool = true ∧
       (edgeCheck addCSites [1] 3 (layout [1] 3)).toBool = true :=
-  ⟨by simp only [layoutOf, addCSites, if_pos, layoutOfAux_eq_layout], by decide, by decide⟩
+  ⟨by simp only [layoutOf, addCSites, ite_eq_left, layoutOfAux_eq_layout], by decide, by decide⟩
 
 /-- **T1.** Four refusals, each with its own message: a parent that isn't in the table; an entry
 that is its own parent; a two-cycle; a parent whose region equals the child's. -/

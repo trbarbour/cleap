@@ -49,8 +49,8 @@ theorem sib_typed : TermTyping.Typed (β := Nat) ctx6 sib := by
     | 0, h => cases h; exact ⟨rfl, rfl⟩
     | 1, h => cases h; exact ⟨rfl, rfl⟩
   · by_cases hk : k = 0
-    · simp only [sibAlts, hk, if_true]; exact .cut
-    · simp only [sibAlts, hk, if_false]; exact .guard trivial .zero
+    · simp only [sibAlts, hk, ite_true]; exact .cut
+    · simp only [sibAlts, hk, ite_false]; exact .guard trivial .zero
 
 /-! ## No exhaustive round -/
 
@@ -111,7 +111,7 @@ theorem sib_branching : BBranching ctx6 sib 2 := by
     · rename_i k _
       by_cases hk : k = 0
       · simp [sibAlts, hk, bchildren, KicsLean.N.L.bprobe]
-      · simp only [sibAlts, hk, if_false, KicsLean.N.L.bprobe]
+      · simp only [sibAlts, hk, ite_false, KicsLean.N.L.bprobe]
         split
         · simp only [bchildren]; split <;> simp
         · split <;> simp [bchildren]

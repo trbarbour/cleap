@@ -539,7 +539,7 @@ Interface.mk.injEq: #[propext]
 -/
 #guard_msgs in #eval axiomReport `KicsLean.NegProjection
 /--
-info: Cleap.Tests.NegProjection: 119 declarations; axioms [propext, Quot.sound]
+info: Cleap.Tests.NegProjection: 118 declarations; axioms [propext, Quot.sound]
 c2_inhabited: #[propext]
 h10: #[propext]
 h5_both: #[propext]

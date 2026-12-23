@@ -142,7 +142,7 @@ runs; a call with another instance is refused rather than silently running the d
 instance : HMul N N N := ⟨mulN⟩
 
 /-- Another multiplication: always zero. -/
-def zeroMul : HMul N N N := ⟨fun _ _ => .zero⟩
+@[instance_reducible] def zeroMul : HMul N N N := ⟨fun _ _ => .zero⟩
 
 @[logic] def mulDefault : N := (.succ (.succ .zero) : N) * (.succ (.succ .zero) : N)
 #guard answersAre (mulDefault.L 4) [n 4]

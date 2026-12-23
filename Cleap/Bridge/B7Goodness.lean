@@ -55,7 +55,7 @@ elab "#no_untyped_goodness " ds:ident* : command => do
   for d in ds do
     let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo d
     let ci ← getConstInfo n
-    let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants)).getD #[]
+    let uses := ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants)).getD #[]
     if uses.contains ``KicsLean.Completes.Good then bad := bad.push n
   if bad.isEmpty then logInfo m!"no claim names the untyped goodness ({ds.size} declarations)"
   else logError m!"the untyped goodness is named by {bad}"

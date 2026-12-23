@@ -83,7 +83,7 @@ theorem single_neg_var : ∀ i : Nat,
   | 0 => rfl
   | i + 1 => by
     simp only [List.replicate_succ, List.cons_append, List.map_cons, single]
-    rw [if_pos (by decide)]
+    rw [ite_eq_left (by decide)]
     simp only [single_neg_var i, Option.map_some]
 
 section Bounds
@@ -370,28 +370,28 @@ theorem hi_cons (a : Atom) (j : Nat) : hi r (a :: Γ) j = min (upperOf r j a) (h
 theorem lowerOf_split₁ (j : Nat) : lowerOf r j (splitAtoms i c).1 = -((r : Int) + 1) := by
   rw [split₁_eq]
   simp only [lowerOf, single_var]
-  rw [if_neg (fun h => absurd h.2 (by decide))]
+  rw [ite_eq_right (fun h => absurd h.2 (by decide))]
 
 theorem upperOf_split₁ (j : Nat) :
     upperOf r j (splitAtoms i c).1 = if i = j then c else (r : Int) + 1 := by
   rw [split₁_eq]
   simp only [upperOf, single_var]
   by_cases h : i = j
-  · rw [if_pos (by simp [h]), if_pos h, Int.neg_neg]
-  · rw [if_neg (fun h' => h h'.1), if_neg h]
+  · rw [ite_eq_left (by simp [h]), ite_eq_left h, Int.neg_neg]
+  · rw [ite_eq_right (fun h' => h h'.1), ite_eq_right h]
 
 theorem lowerOf_split₂ (j : Nat) :
     lowerOf r j (splitAtoms i c).2 = if i = j then c + 1 else -((r : Int) + 1) := by
   rw [split₂_eq]
   simp only [lowerOf, single_neg_var]
   by_cases h : i = j
-  · rw [if_pos (by simp [h]), if_pos h]
-  · rw [if_neg (fun h' => h h'.1), if_neg h]
+  · rw [ite_eq_left (by simp [h]), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h h'.1), ite_eq_right h]
 
 theorem upperOf_split₂ (j : Nat) : upperOf r j (splitAtoms i c).2 = (r : Int) + 1 := by
   rw [split₂_eq]
   simp only [upperOf, single_neg_var]
-  rw [if_neg (fun h => absurd h.2 (by decide))]
+  rw [ite_eq_right (fun h => absurd h.2 (by decide))]
 
 theorem lo_split₁ (j : Nat) : lo r ((splitAtoms i c).1 :: Γ) j = lo r Γ j := by
   rw [lo_cons, lowerOf_split₁]
@@ -436,9 +436,9 @@ theorem vol_split (hi' : i < storeWidth Γ) (hlt : lo r Γ i < hi r Γ i) :
     · rename_i h; subst h; omega
     · rfl
   refine ⟨prodTo_split (i := i) ?_ (fun j hj => ?_) (fun j hj => ?_) _ hi', fun hp => ⟨?_, ?_⟩⟩
-  · rw [hl₁, hl₂]; simp only [if_true, len]; omega
-  · rw [hl₁, if_neg (Ne.symm hj)]
-  · rw [hl₂, if_neg (Ne.symm hj)]
+  · rw [hl₁, hl₂]; simp only [ite_true, len]; omega
+  · rw [hl₁, ite_eq_right (Ne.symm hj)]
+  · rw [hl₂, ite_eq_right (Ne.symm hj)]
   · refine prodTo_pos _ fun j hj => ?_
     rw [hl₁]; split
     · exact Nat.one_pos
@@ -504,7 +504,7 @@ theorem ref_explore (closer : List Atom → Option Comb) (r : Nat) :
   | _ + 1, 0, Γ, hv, hb, hd => by exfalso; omega
   | d + 1, b + 1, Γ, hv, hb, hd => by
     rcases refSolverC_cases closer r Γ with ⟨c, hc, hs⟩ | hbox
-    · simp only [solveW, hs, hc, if_true]
+    · simp only [solveW, hs, hc, ite_true]
       exact ⟨by omega, fun ρ hm _ => absurd hm (checkClose_sound hc ρ)⟩
     rcases boxStep_cases r Γ with ⟨hs, i, hi', hbad⟩ | ⟨i, hi', hlt, hs⟩ | ⟨hpt, hs⟩
     all_goals rw [← hbox] at hs
@@ -540,7 +540,7 @@ theorem ref_explore (closer : List Atom → Option Comb) (r : Nat) :
         have h2 := le_hi_of_models r (i := i) (by have := hbox i hi'; omega) Γ hm
         have := hpt i hi'
         omega
-      rw [if_pos (checkModel_point hm hp)]
+      rw [ite_eq_left (checkModel_point hm hp)]
       exact ⟨_, _, List.mem_singleton_self _⟩
 
 theorem findSome?_model : ∀ {ls : List Leaf} {m : List Int} {Δ : List Atom},
@@ -627,7 +627,7 @@ theorem eqStore_unknown (closer : List Atom → Option Comb) (r : Nat) :
     exact absurd hρ (checkClose_sound hc ρ)
   · rw [hs]
     unfold boxStep
-    exact if_pos (List.any_eq_true.mpr ⟨0, List.mem_range.mpr
+    exact ite_eq_left (List.any_eq_true.mpr ⟨0, List.mem_range.mpr
       (show 0 < storeWidth (eqStore ((r : Int) + 1)) from Nat.zero_lt_one), hb⟩)
 
 /-- **H3.** For every radius `r` and every closer, the reference solver fails `Progress`: the

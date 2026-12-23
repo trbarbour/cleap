@@ -58,6 +58,7 @@ def body1 : Tm Γyz .nat := .guard oneLeY (.guard oneLeZ (.guard sumLe1 gen))
 /-- `let y := free; let z := free; 1 ≤ y &> 1 ≤ z &> y + z ≤ 1 &> gen`. -/
 def t1 : Tm [.nat] .nat := .let_ .free (.let_ .free body1)
 
+set_option maxRecDepth 1024 in
 /-- **T1, the evidence**: the multipliers `[1, 1, 1]` check (`(1 - y) + (1 - z) + (y + z - 1) = 1`);
 the proposer of single atoms and pairs finds nothing; Fourier–Motzkin elimination proposes them.
 Every two of the atoms are satisfiable: `(y, z) = (1, 1)`, `(1, 0)`, `(0, 1)`. -/
@@ -130,8 +131,7 @@ theorem t2_no_linear (ls : List Int) : refutes ρ0 [odd] ls = false := by
   | [l] =>
     by_cases hl : l = 0
     · subst hl; rfl
-    · unfold refutes refutesN combineN
-      simp only [combineN, if_neg hl]
+    · simp only [refutes, refutesN, combineN, ite_eq_right hl]
       show (allBelow (fun j => decide (0 ≤ l * (splitN 2 ρ0 odd.ts).row j + 0)) 2 &&
         decide (0 < l * (0 + -1) + 0)) = false
       cases h : decide (0 < l * (0 + -1) + 0) with
@@ -279,6 +279,7 @@ def free3body : Tm (natCtx 3 []) .nat :=
     (.guard (.atom .le [(1, .there .here), (-1, .here)] 0)
       (.guard (.atom .le [(1, .here), (-1, .there (.there .here))] 1) gen))
 
+set_option maxRecDepth 1024 in
 theorem free3 :
     absCertX? (.nil : Env []) (lets 3 free3body) = none ∧
     absCertP? fmProposer (.nil : Env []) (lets 3 free3body) = some (.freeN 3 [1, 1, 1]) := ⟨rfl, rfl⟩

@@ -529,10 +529,10 @@ theorem originFrom_head {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ (k : Known) (p a
       | [] => exact nil _ _ _ _ h
       | 0 :: p => obtain ⟨r, e', he⟩ := h₁ _ p _ q h; exact ⟨0 :: r, step 0 e', e ▸ he⟩
       | 1 :: p =>
-        simp only [originFrom, hr, Bool.false_eq_true, if_false] at h
+        simp only [originFrom, hr, Bool.false_eq_true, ite_false] at h
         obtain ⟨r, e', he⟩ := h₂ _ p _ q h; exact ⟨1 :: r, step 1 e', e ▸ he⟩
       | 2 :: p =>
-        simp only [originFrom, hr, Bool.false_eq_true, if_false] at h
+        simp only [originFrom, hr, Bool.false_eq_true, ite_false] at h
         obtain ⟨r, e', he⟩ := h₃ _ p _ q h; exact ⟨2 :: r, step 2 e', e ▸ he⟩
       | (_ + 3) :: _ => cases h
     · match p with
@@ -542,13 +542,13 @@ theorem originFrom_head {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ (k : Known) (p a
         refine ⟨0 :: r, step 0 e', ?_⟩
         rw [e]; subst hs; exact he
       | 1 :: p =>
-        simp only [originFrom, hr, if_true] at h
+        simp only [originFrom, hr, ite_true] at h
         match p, h with
         | 1 :: p, h =>
           obtain ⟨r, e', he⟩ := h₂ _ p _ q h
           exact ⟨1 :: r, step 1 e', by rw [e]; exact (headAt_rename _ _ p).trans he⟩
       | 2 :: p =>
-        simp only [originFrom, hr, if_true] at h
+        simp only [originFrom, hr, ite_true] at h
         match p, h with
         | 1 :: p, h =>
           obtain ⟨r, e', he⟩ := h₃ _ p _ q h

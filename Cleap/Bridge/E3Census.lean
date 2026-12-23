@@ -40,7 +40,7 @@ def normExpr (ns : Name) (e : Expr) : Expr :=
 /-- The census line of one declaration: its name, the hash of its type, the instances its type and
 value name (sorted), and its axioms (sorted), every name through `norm ns`. -/
 def line (env : Environment) (ns n : Name) (ci : ConstantInfo) : MetaM String := do
-  let refs := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
+  let refs := ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[])
   let insts := (refs.filter (isInstanceCore env ·)).toList.eraseDups.map (norm ns)
     |>.mergeSort (·.toString < ·.toString)
   let axs := (← collectAxioms n).toList.mergeSort (·.toString < ·.toString)

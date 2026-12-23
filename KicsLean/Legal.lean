@@ -782,7 +782,7 @@ theorem AtomLegal.prepare {b : Branch} (hV : b.Valid S) {Γ : Scope} (hΓ : Scop
     (fun x hx => (h.refs x hx).1.imp_left (InScope.reach hΓ)) hV0 (fun _ he => he)
   have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
     List.all_eq_true.mpr fun x hx => by simp [(h.refs x hx).2]
-  have hp : preparePost S b.map a = .ok D' := by simp only [preparePost, hD', hall, if_true]
+  have hp : preparePost S b.map a = .ok D' := by simp only [preparePost, hD', hall, ite_true]
   exact ⟨D', hp, (preparePost_spec (b := ⟨b.map, []⟩) (g := .prog []) hV0 rfl hp).2.1⟩
 
 /-- **Z3, agreement (X3).** An atom whose references are all in a scope the map decides is

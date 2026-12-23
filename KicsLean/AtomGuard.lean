@@ -280,7 +280,7 @@ theorem linAtom_semA (σ : Valuation) (s : Supply) (rel : LinRel) (ops : List (I
         · cases h
       · rintro ⟨rfl, v', hv', hr⟩
         cases hv'
-        rw [if_pos hr]
+        rw [ite_eq_left hr]
   | none =>
     constructor
     · intro h
@@ -451,7 +451,7 @@ instance : JointSem Bool.L Bool := ⟨Bool.L.semA⟩
     JointSem.semA σ t = Bool.L.semA σ t := rfl
 
 /-- **The joint meaning by transport**: read the image. -/
-def Transport.jointSem {α ρ β β' : Type} [JointSem ρ β'] (toRef : α → ρ) (fwd : β' → β) :
+@[instance_reducible] def Transport.jointSem {α ρ β β' : Type} [JointSem ρ β'] (toRef : α → ρ) (fwd : β' → β) :
     JointSem α β :=
   ⟨fun σ t => (JointSem.semA σ (toRef t)).map fwd⟩
 

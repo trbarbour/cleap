@@ -124,7 +124,7 @@ theorem leaf_model {solver : List Atom → Verdict} {credit : Nat} {b : Branch} 
     ∃ E m, exactStore S b.map b.clog.cols = some E ∧ Linear.Models (envOf m) (E.atoms ++ b.clog.toAtoms) ∧
       w = b.log.expand b.map m := by
   unfold leafLabel at hlab
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true)] at hlab
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true)] at hlab
   split at hlab
   · cases hlab
   · rename_i E hE
@@ -413,14 +413,14 @@ theorem prepareID_ok_of_solePath {L : AtomLog} : ∀ (x : ID), SolePath S x → 
     simp only [prepareID, h₁]
     cases hd : D₁.decision p with
     | none =>
-      simp only [hty, Option.bind_some, ha, ht, if_true]
+      simp only [hty, Option.bind_some, ha, ht, ite_true]
       exact ⟨_, rfl⟩
     | some d =>
       cases d with
       | ctor k a' =>
         have := decision_sole hV₁.compat hd hty ha
         subst this
-        simp only [ht, if_true]
+        simp only [ht, ite_true]
         exact ⟨_, rfl⟩
       | alias j => exact absurd hd (lookup_canon_ne_alias hV₁.ws p j)
 
@@ -442,7 +442,7 @@ theorem preparePost_ok_of_solePath {b : Branch} (hV : b.Valid S) {a : LinAtom}
   obtain ⟨D', hD'⟩ := prepareRefs_ok_of_solePath a.refs (fun x hx => (h x hx).1) hV0
   have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
     List.all_eq_true.mpr fun x hx => by simp [(h x hx).2]
-  exact ⟨D', by simp only [preparePost, hD', hall, if_true]⟩
+  exact ⟨D', by simp only [preparePost, hD', hall, ite_true]⟩
 
 end Sole
 

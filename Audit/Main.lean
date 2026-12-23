@@ -41,6 +41,8 @@ import Cleap.Meta.Body
 import Audit.ExceptionData
 import Audit.TestSubjects
 import Audit.Inventory
+import Audit.Load
+import Audit.RegistrationCheck
 
 open Lean
 
@@ -170,8 +172,8 @@ def isTheorem : ConstantInfo → Bool
 def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantInfo)
     (axs : Array Name) : CoreM (List Violation) := do
   let mut vs : List Violation := []
-  -- R1 (L9): nothing unsafe.
-  if ci.isUnsafe then
+  -- R1 (L9): nothing unsafe, but for the reader of a constructor's tag that Lean itself makes (step I17).
+  if ci.isUnsafe && !Registration.isTagReader env n then
     vs := ⟨n, "R1 unsafe", "declaration is unsafe"⟩ :: vs
   -- R2 (L3): nothing partial. Lean 4.25 compiles `partial def f` to an
   -- `opaque f` plus a partial companion `f._unsafe_rec`; it also emits such a
@@ -182,9 +184,10 @@ def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantI
     vs := ⟨n, "R2 partial", "declaration is partial"⟩ :: vs
   if ci matches .opaqueInfo _ && env.contains (n ++ unsafeRecSuffix) then
     vs := ⟨n, "R2 partial", "declared with `partial def`"⟩ :: vs
-  -- R3 (L9): no implemented_by.
+  -- R3 (L9): no implemented_by, but for that reader.
   if let some impl := Compiler.getImplementedBy? env n then
-    vs := ⟨n, "R3 implemented_by", s!"implemented by {impl}"⟩ :: vs
+    unless impl == n.str "_impl" && Registration.isTagReader env impl do
+      vs := ⟨n, "R3 implemented_by", s!"implemented by {impl}"⟩ :: vs
   -- R4 (L9): no @[extern].
   if isExtern env n then
     vs := ⟨n, "R4 extern", "declaration is @[extern]"⟩ :: vs
@@ -488,12 +491,10 @@ def main (args : List String) : IO UInt32 := do
   -- The generators' records (`generatedExt`, `generatedProofExt`) are environment extensions
   -- registered by `initialize` in `Cleap.Meta.Ext`, which this executable imports, so their
   -- imported entries are loaded with `loadExts`.
-  let env ← importModules (mods.map ({ module := · })).toArray {} (loadExts := true)
-  -- Step I15 (N5): the walks below read bodies, and a body that isn't loaded would look like an axiom.
-  -- `importModules` at its default level loads every body, as an import by a legacy file does.
-  if let .error e := Cleap.Meta.requireBodies env then
-    IO.eprintln s!"audit: {e}"
-    return 1
+  -- The walks below read bodies, which `Audit.load` requires.
+  let env ← match ← Audit.load mods.toArray with
+    | .ok env => pure env
+    | .error e => IO.eprintln s!"audit: {e}"; return 1
   let ctx : Core.Context := { fileName := "<audit>", fileMap := default, maxHeartbeats := 0 }
   -- R9: check 3 over the profile modules, against the exception list.
   let scope := Audit.r9Scope cfg env

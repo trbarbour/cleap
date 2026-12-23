@@ -358,7 +358,7 @@ theorem choose_repairT {S : TypingCtx} {σ : Valuation} (hσ : Coherent σ) {i :
   unfold choose
   rw [he]
   simp only [GTerm.index_app, GTerm.arity_app, hlen]
-  rw [if_pos ha]
+  rw [ite_eq_left ha]
 
 /-- The scope a taken branch extends to stays live. -/
 theorem LiveScope.choose {S : TypingCtx} {σ : Valuation} {Γ : Scope} (hΓ : LiveScope S σ Γ) {i : ID}
@@ -377,11 +377,11 @@ theorem gate_repairT {β : Type} {S : TypingCtx} {σ : Valuation} (hσ : Coheren
   | bind bs =>
     simp only [Constraint.gate] at h ⊢
     by_cases hb : (Constraint.bind bs).holds σ = true
-    · rw [if_pos hb] at h
+    · rw [ite_eq_left hb] at h
       have hb' : (Constraint.bind bs).holds (repairT S σ) = true := satB_repairT hσ hΓ hsc hc hb
-      rw [if_pos hb']
+      rw [ite_eq_left hb']
       exact hs h
-    · rw [if_neg hb] at h; cases h
+    · rw [ite_eq_right hb] at h; cases h
   | atom _ => cases h
 
 /-- **Scoped conservation for `N.L`.** A typed term, scoped under a live scope, keeps its binding
@@ -550,7 +550,7 @@ end Generic
 #guard_msgs in #print axioms matchesTypeCode_repairT
 /-- info: 'KicsLean.TypeCode.repairT_app' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TypeCode.repairT_app
-/-- info: 'KicsLean.coherent_repairT' does not depend on any axioms -/
+/-- info: 'KicsLean.coherent_repairT' depends on axioms: [propext] -/
 #guard_msgs in #print axioms coherent_repairT
 /-- info: 'KicsLean.wellTypedValuation_repairT' depends on axioms: [propext] -/
 #guard_msgs in #print axioms wellTypedValuation_repairT

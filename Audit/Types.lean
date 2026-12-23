@@ -18,7 +18,8 @@ directly. For the mutual group of each recorded type (`InductiveVal.all`):
    constant whose clause chain ends at a member or a constructor of the group (`casesOn`, `recOn`,
    `below`, `brecOn` and their parts, `noConfusion`, `noConfusionType`, `injEq`, `ctorIdx`, …);
 4. **safety**: nothing in the group, its constructors, recursors or auxiliaries is `unsafe`, partial,
-   `@[implemented_by]` or `@[extern]`;
+   `@[implemented_by]` or `@[extern]`, but for the one pair that Lean itself makes (`isTagReader`): the
+   constructor index `T.ctorIdx` and the unsafe reader of the tag that the compiler runs for it;
 5. **axioms** (check 3 of the audit, D29): the types, constructors, recursors and auxiliary definitions
    use no axiom (profile `none`); an auxiliary theorem at most `propext` and `Quot.sound`. In the group
    of an inductive predicate (one classification per group, step E7.4), a constant may have the proof
@@ -86,10 +87,10 @@ T4's fixture, a group with one member in `Prop` and one in `Type`, is refused be
 #guard_msgs in
 run_cmd liftCoreM do
   let p : InductiveType :=
-    { name := `Audit.Types.E7P, type := mkSort levelZero,
+    { name := `Audit.Types.E7P, type := mkSort Level.zero,
       ctors := [{ name := `Audit.Types.E7P.mk, type := mkConst `Audit.Types.E7P }] }
   let q : InductiveType :=
-    { name := `Audit.Types.E7Q, type := mkSort levelOne,
+    { name := `Audit.Types.E7Q, type := mkSort Level.one,
       ctors := [{ name := `Audit.Types.E7Q.mk, type := mkConst `Audit.Types.E7Q }] }
   -- The environment is restored: on a kernel error Lean may keep the names as axioms, for recovery.
   let env ← getEnv
@@ -120,6 +121,8 @@ def groupOf (t : Name) : CoreM (Except String GroupFacts) := do
 /-- The safety violations of one constant (G1 for a type's constants). -/
 def safety (env : Environment) (n : Name) : Array String := Id.run do
   let some ci := env.find? n | return #[s!"T4 {n}: not declared"]
+  if isTagReader env n then return #[]
+  if Compiler.getImplementedBy? env n == some (n.str "_impl") && isTagReader env (n.str "_impl") then return #[]
   let mut out : Array String := #[]
   if ci.isUnsafe then out := out.push s!"T4 {n}: unsafe"
   if ci.isPartial then out := out.push s!"T4 {n}: partial"
@@ -203,12 +206,15 @@ def auditTypes (types : Array Name) :
   return (out, groups, tally, dataInPred.qsort (fun a b => a.1.lt b.1), byGroup)
 
 /-- The summary line of a passing type audit. -/
-def summary (types : Array Name) (groups : Array GroupFacts) (tally : Array (Profile × Nat)) : String :=
+def summary (env : Environment) (types : Array Name) (groups : Array GroupFacts) (tally : Array (Profile × Nat)) :
+    String :=
   let ctors := groups.foldl (· + ·.ctors.size) 0
   let recs := groups.foldl (· + ·.recursors.size) 0
   let auxs := groups.foldl (· + ·.auxiliaries.size) 0
+  let tags := groups.foldl (fun k g => k + (g.auxiliaries.filter fun a => isTagReader env a.1).size) 0
+  let but := if tags == 0 then "" else s!" ({tags} constructor indices run by Lean's own tag reader)"
   s!"type audit: {types.size} generated types in {groups.size} groups; {ctors} constructors, \
-    {recs} recursors, {auxs} auxiliaries; every constant safe and total; profiles: {renderTally tally}"
+    {recs} recursors, {auxs} auxiliaries; every constant safe and total{but}; profiles: {renderTally tally}"
 
 /-- The pinned line of M5: the constants of predicate groups that can compute data, with their
 profiles. The ones at profile `none` are counted; the others are named, so that a change of profile
@@ -230,7 +236,7 @@ elab "#audit_types" : command => do
     recordChecked .type types
     recordProfiles .type (byGroup.map fun (n, p) => (n, p.name))
     if cleap.audit.totals.get (← getOptions) then
-      logInfo (summary types groups tally)
+      logInfo (summary (← getEnv) types groups tally)
       logInfo (pinnedData groups dataInPred)
     else
       -- Integration rule I1: verdicts only. The pinned "others: []" becomes an error.
@@ -247,8 +253,41 @@ elab "#audit_type_decls " ids:ident* : command => do
   let (bad, groups, tally, dataInPred, _) ← liftCoreM (auditTypes names)
   for e in bad do logError e
   if bad.isEmpty then
-    logInfo (summary names groups tally)
+    logInfo (summary (← getEnv) names groups tally)
     logInfo (pinnedData groups dataInPred)
+
+-- Step I17 on fixtures: Lean's own tag reader is accepted, and an unsafe constant with the same name but another
+-- body, or another type, is not. The type is declared without Lean's index, so that the names are free.
+set_option genCtorIdx false in
+/-- A type whose constructor index is forged below. -/
+inductive I17Forged where
+  | a
+  | b
+
+run_cmd do
+  let env ← getEnv
+  let T := mkConst ``I17Forged
+  let nat := mkConst ``Nat
+  let idx := ``I17Forged ++ `ctorIdx
+  let impl := idx ++ `_impl
+  let define (n : Name) (ty body : Expr) (safety : DefinitionSafety) : CommandElabM Unit := liftCoreM <|
+    addDecl (.defnDecl { name := n, levelParams := [], type := ty, value := body, hints := .opaque, safety })
+  let index := Expr.forallE `x T nat .default
+  let reads (b : Expr) := Expr.lam `x T b .default
+  let tag := mkApp2 (mkConst ``getObjTagNat [1]) T (.bvar 0)
+  let answers (ty body : Expr) : CommandElabM Bool := do
+    define idx index (reads (mkNatLit 0)) .safe
+    define impl ty body .unsafe
+    let r := isTagReader (← getEnv) impl
+    let refused := !(safety (← getEnv) impl).isEmpty
+    setEnv env
+    if r == refused then throwError "`isTagReader` and `safety` disagree"
+    return r
+  unless ← answers index (reads tag) do throwError "Lean's tag reader isn't recognised"
+  if ← answers index (reads (mkNatLit 0)) then throwError "a constant with another body is taken for the tag reader"
+  if ← answers (.forallE `x T (.forallE `y nat nat .default) .default)
+      (reads (.lam `y nat (mkApp2 (mkConst ``getObjTagNat [1]) T (.bvar 1)) .default)) then
+    throwError "a constant of another type is taken for the tag reader"
 
 -- M5 on a fixture: a predicate with large elimination (one constructor, no fields) has a recursor
 -- `casesOn` and `recOn` into any sort, which can compute data; the audit counts them (and would name

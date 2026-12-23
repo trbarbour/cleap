@@ -115,7 +115,7 @@ theorem CmpF.atom {rel : Cleap.Source.Rel} {ts : List (Int × Var Γ .nat)} {k :
   have hb : btrue (val r') (KicsLean.linAtom s (relOf rel) (opsOf τ ts) k) = true :=
     (btrue_iff _ _).mpr ((KicsLean.linAtom_semA _ s _ _ k true).mpr
       ⟨rfl, s', hl, by rw [← test_relOf]; exact ht⟩)
-  rw [pval_ensureL _ n (T n) (KicsLean.linAtom_holeFree _ _ _ _), if_pos hb]
+  rw [pval_ensureL _ n (T n) (KicsLean.linAtom_holeFree _ _ _ _), ite_eq_left hb]
   exact hle
 
 /-- **Let of a variable**: the bound term is the variable's, which the environment's support

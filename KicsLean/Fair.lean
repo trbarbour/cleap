@@ -74,8 +74,8 @@ theorem searchRounds_eq_searchStages (stop : Bool) (P : Program α) (budget : Na
   | n :: ns, acc => by
     simp only [searchRounds, searchStages, searchStage, List.map_cons]
     by_cases h : (stop && (searchAt P n budget).flags.exhaustive) = true
-    · exact (if_pos h).trans (if_pos h).symm
-    · exact (if_neg h).trans ((searchRounds_eq_searchStages stop P budget ns _).trans (if_neg h).symm)
+    · exact (ite_eq_left h).trans (ite_eq_left h).symm
+    · exact (ite_eq_right h).trans ((searchRounds_eq_searchStages stop P budget ns _).trans (ite_eq_right h).symm)
 
 /-- The coupled schedule (Q18, K2): stage `j ≤ k` has fuel `2 ^ j` and nodes `base * 2 ^ j`. -/
 def fairStages (base k : Nat) : List Stage :=

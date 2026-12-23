@@ -54,7 +54,7 @@ theorem invokes_le (f : Nat) (b : Branch) : invokes S f b ≤ if f = 0 then 0 el
   unfold invokes
   by_cases hf : f = 0
   · simp [hf]
-  · simp only [hf, if_false]
+  · simp only [hf, ite_false]
     split
     · exact Nat.zero_le _
     · split <;> simp

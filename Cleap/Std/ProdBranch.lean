@@ -646,8 +646,8 @@ theorem bprobe_approx (b : Branch) {t t' : Prod.L α β} (h : Prod.L.Approx t t'
       | none => exact .inr rfl
       | some a' =>
         by_cases he : a' = a
-        · simp only [if_pos he]; exact ih
-        · simp only [if_neg he]; exact .inr trivial
+        · simp only [ite_eq_left he]; exact ih
+        · simp only [ite_eq_right he]; exact .inr trivial
 
 /-- `LawfulBProbe` for pairs. -/
 instance instLawfulBProbe : LawfulBProbe (Prod.L α β) :=

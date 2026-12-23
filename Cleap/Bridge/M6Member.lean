@@ -174,7 +174,7 @@ def member? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (v : Val c) : Option
 
 theorem memberFrom_some {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c} {us : List Nat}
     (h : reachOk us ρ e v = true) : memberFrom (some us) ρ e v = some { unknowns := us, reach := reachOk_sound h } :=
-  dif_pos h
+  dite_eq_left h
 
 /-- **H1, soundness**: a member is a derivation of the value. -/
 theorem member?_sound {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c} {m : Member ρ e v}

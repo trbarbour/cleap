@@ -131,9 +131,9 @@ theorem witnessed_of_derivation_solver (solver : List Atom → Verdict) (slice :
   obtain ⟨m, hm⟩ := hs k hk
   refine ⟨b.log.expand b.map m, mem_searchP_of solver slice hx ?_, hD.1.holds_end⟩
   unfold leafLabel
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true), hE]
   simp only
-  rw [if_neg (by rw [all_closed_false_of_model hm]; exact Bool.false_ne_true), hm]
+  rw [ite_eq_right (by rw [all_closed_false_of_model hm]; exact Bool.false_ne_true), hm]
 
 /-- A non-empty log gives a non-empty store. -/
 theorem store_ne_nil {b : Branch} (hne : b.log.isEmpty = false) (E : ExactStore) :
@@ -299,7 +299,7 @@ theorem solveW_wrap (sch : ISchedule) (j : Nat) :
   | d + 1, b + 1, Γ, hΓ => by
     have hs : (wrapS sch).solver j Γ = sch.solver j Γ := by
       simp only [wrapS]
-      rw [if_neg (by cases Γ with | nil => exact absurd rfl hΓ | cons => simp)]
+      rw [ite_eq_right (by cases Γ with | nil => exact absurd rfl hΓ | cons => simp)]
     simp only [solveW, hs]
     split
     · rw [solveW_wrap sch j d b _ (List.cons_ne_nil _ _)]
@@ -325,8 +325,8 @@ theorem not_sched_wrap (sch : ISchedule) : ¬ SchedProgress (wrapS sch) := by
   revert hm
   generalize ((wrapS sch).stage J).credit = f
   cases f with
-  | zero => simp [solve, solveW, List.findSome?, Leaf.modelOf]
-  | succ f => simp [solve, solveW, wrapS, List.findSome?, Leaf.modelOf]
+  | zero => simp [solve, solveW, Leaf.modelOf]
+  | succ f => simp [solve, solveW, wrapS, Leaf.modelOf]
 
 /-- **H1, the pinned instance**: the default schedule, wrapped, has path progress and fails the
 old law. -/

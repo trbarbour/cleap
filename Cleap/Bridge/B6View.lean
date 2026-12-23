@@ -101,6 +101,8 @@ theorem oneB6_defined : Cleap.Bridge.ViewDefined oneB6.ctx oneB6.L oneView := by
 
 /-! ## Before: the requests -/
 
+-- A `def`, so that the request alone fixes the type.
+set_option linter.defProp false in
 /-- The explicit request for the viewed theorem, before. -/
 noncomputable def forBefore := logic_correct_for% oneB6 oneZeroS oneView
 

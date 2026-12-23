@@ -180,8 +180,7 @@ def write_project(dir_: Path, sources: Mapping[str, str]) -> None:
     (dir_ / "X").mkdir(parents=True)
     globs = ", ".join(f'"X.{m}"' for m in sources)
     (dir_ / "lakefile.toml").write_text(
-        f'name = "x"\ndefaultTargets = ["X"]\n[[lean_lib]]\nname = "X"\nglobs = [{globs}]\n'
-        "leanOptions = { experimental.module = true }\n")
+        f'name = "x"\ndefaultTargets = ["X"]\n[[lean_lib]]\nname = "X"\nglobs = [{globs}]\n')
     shutil.copy(ROOT / "lean-toolchain", dir_ / "lean-toolchain")
     for m, text in sources.items():
         (dir_ / "X" / f"{m}.lean").write_text(text)
@@ -269,7 +268,7 @@ def self_test() -> None:
 
 def report(outcomes: list[Outcome], headers: bool) -> None:
     version = subprocess.run(["lean", "--version"], cwd=ROOT, text=True, capture_output=True, check=True).stdout.strip()
-    print(f"{version}\nexperimental.module = true; artifact cache off; every edit is of A; each outcome equals a clean build\n")
+    print(f"{version}\nartifact cache off; every edit is of A; each outcome equals a clean build\n")
     for o in outcomes:
         print(f"{o.trial.base.name:35} | {o.trial.edit:56} | built again: {' '.join(o.built)}")
         print(f"{'':35} |   outputs of A that changed: {', '.join(o.changed_files) or 'none'}")

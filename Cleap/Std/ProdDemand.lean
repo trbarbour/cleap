@@ -236,7 +236,7 @@ theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S)
         · rename_i he
           subst he
           have htr : a'.truth σ = true := hH.atoms (g', a') (AtomLog.mem_of_lookup hl)
-          simp only [posts, htr, if_true]
+          simp only [posts, htr, ite_true]
           exact List.mem_cons_of_mem _ (ih hΓ h)
         · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
   | cut => intro _ _ _ h; simp [bprobe] at h

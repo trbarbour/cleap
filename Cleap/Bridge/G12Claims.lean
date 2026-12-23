@@ -107,14 +107,14 @@ def reasonOf (msgs : List Message) (missing : Bool) : IO String := do
   let mut out : List String := []
   for m in msgs do
     let ls := (← m.data.toString).splitOn "\n"
-    if missing then out := out ++ (ls.filter fun l => (l.splitOn ": missing").length > 1).map (·.trim)
+    if missing then out := out ++ (ls.filter fun l => (l.splitOn ": missing").length > 1).map (·.trimAscii.copy)
     else if m.severity matches .error then out := out ++ (ls.take 1).map cut
   return "; ".intercalate out
 where
   /-- A first line that goes on is marked so. -/
   cut (l : String) : String :=
-    let l := l.trim
-    if l.endsWith ":" || l.endsWith "," then l.dropRight 1 ++ " …" else l
+    let l := l.trimAscii.copy
+    if l.endsWith ":" || l.endsWith "," then (l.dropEnd 1).copy ++ " …" else l
 
 /-- Runs one command and returns its messages, with a thrown error as one; the state stays changed. -/
 def runQuiet (stx : Syntax) : CommandElabM (List Message) := do
@@ -135,7 +135,7 @@ def plain (q : Name) (e : String) : String := Id.run do
   let mut e := e.replace s!"`{q}`" "the query"
   for p in ["#logic_pairing: ", "#logic_pair_source: ", "#logic_graph: ", "#logic_graph_decide: ",
       "the pair's joint readers (as for `#logic_pair_source`) refuse: "] do
-    if e.startsWith p then e := e.drop p.length
+    if e.startsWith p then e := (e.drop p.length).toString
   return e
 
 /-- What the table reads as "generated", under the query's name. -/

@@ -189,24 +189,24 @@ theorem MergeExt3.of_reads {S : TypingCtx} {X : Roots} {C : Nat → Constraint} 
     have g : rootOf i ∉ KG n := fun h => dGX n _ h hi
     have a : rootOf i ∉ KA n := fun h => dAX n _ h hi
     show (if rootOf i ∈ KG n then σ₃ i else if rootOf i ∈ KA n then σ₁ i else σ₂ i) = σ₂ i
-    rw [if_neg g, if_neg a]
+    rw [ite_eq_right g, ite_eq_right a]
   have aG : AgreeRoots (X ++ KG n) σ σ₃ := by
     intro i hi
     rcases List.mem_append.mp hi with h | h
     · rw [onX i h, e₂ i h, e₃ i h]
-    · exact if_pos h
+    · exact ite_eq_left h
   have aA : AgreeRoots (X ++ KA n) σ σ₁ := by
     intro i hi
     rcases List.mem_append.mp hi with h | h
     · rw [onX i h, e₂ i h, e₁ i h]
     · show (if rootOf i ∈ KG n then σ₃ i else if rootOf i ∈ KA n then σ₁ i else σ₂ i) = σ₁ i
-      rw [if_neg (fun g => dGA n _ g h), if_pos h]
+      rw [ite_eq_right (fun g => dGA n _ g h), ite_eq_left h]
   have aB : AgreeRoots (X ++ KB n) σ σ₂ := by
     intro i hi
     rcases List.mem_append.mp hi with h | h
     · exact onX i h
     · show (if rootOf i ∈ KG n then σ₃ i else if rootOf i ∈ KA n then σ₁ i else σ₂ i) = σ₂ i
-      rw [if_neg (fun g => dGB n _ g h), if_neg (fun a => dAB n _ a h)]
+      rw [ite_eq_right (fun g => dGB n _ g h), ite_eq_right (fun a => dAB n _ a h)]
   refine ⟨n, σ, hσ, ?_, (hA n).instance h₁ hσ aA.symm j₁, (hB n).instance h₂ hσ aB.symm j₂⟩
   rw [hG n σ σ₃ hσ h₃ aG]; exact hc'
 

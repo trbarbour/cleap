@@ -188,7 +188,7 @@ theorem decideLine_known {Γ : Ctx} {ρ : Env Γ} {n : Nat} {gs : List (Atom (Tw
         refine List.all_eq_true.mpr fun g hg' => ?_
         obtain ⟨l, hl⟩ := Option.isSome_iff_exists.mp (hs g hg')
         exact atomTrue_iff.mpr ((along_holds hl hu).mpr (hg l (List.mem_map.mpr ⟨g, hg', hl⟩)))
-      rw [if_pos ⟨hm, hall⟩]
+      rw [ite_eq_left ⟨hm, hall⟩]
       exact nofun
 
 /-- **What the decision finds**: a pair of the relation at which the guards hold, or a certificate that

@@ -2,6 +2,7 @@ import KicsLean.Core
 import KicsLean.Instances
 import KicsLean.Lifted
 import KicsLean.Nth
+import KicsLean.Printing
 import KicsLean.Search
 import KicsLean.Order
 import KicsLean.Meaning
