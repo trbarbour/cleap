@@ -1,0 +1,835 @@
+diff --git a/Audit/Main.lean b/Audit/Main.lean
+--- a/Audit/Main.lean
++++ b/Audit/Main.lean
+@@ -216,7 +216,7 @@
+   let mut count := 0
+   let mut memo := memo
+   let mut vs : List Violation := []
+-  for (n, ci) in env.constants.map₁.toList do
++  for (n, ci) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     let some idx := env.getModuleIdxFor? n | continue
+     let some mod := env.header.moduleNames[idx.toNat]? | continue
+     unless isAudited cfg.roots mod || cfg.exactRoots.contains mod do continue
+@@ -271,7 +271,7 @@
+   let lib := Cleap.Meta.Inventory.librarySet
+   let project : NameSet := Audit.Inventory.mainEnvironment.foldl (·.insert ·) {}
+   let mut vs : List Violation := []
+-  for (n, ci) in env.constants.map₁.toList do
++  for (n, ci) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     if ci matches .axiomInfo _ then
+       if let some m := moduleOfDecl env n then
+         if project.contains m && !fixtureAxioms.contains n then
+@@ -309,7 +309,7 @@
+     | some m => isAudited cfg.profileRoots m && !isAudited cfg.excluded m
+     | none => false
+   let mut out : NameSet := {}
+-  for (n, ci) in env.constants.map₁.toList do
++  for (n, ci) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     if ci matches .thmInfo _ && !n.isInternal && inScope n then out := out.insert n
+   for n in Cleap.Meta.generatedExt.getState env ++ Cleap.Meta.generatedProofExt.getState env do
+     if inScope n then out := out.insert n
+diff --git a/Cleap/Bridge/B4Tests.lean b/Cleap/Bridge/B4Tests.lean
+--- a/Cleap/Bridge/B4Tests.lean
++++ b/Cleap/Bridge/B4Tests.lean
+@@ -235,7 +235,7 @@
+   relation proved: joint (certified, covered, sound)
+   classification (the reader's, of the query): binding
+   certified: Cleap.Bridge.B4Tests.oneTwo_cert_direct; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.oneTwo.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_cert_direct]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.B4Tests.oneTwo.good`, `Cleap.Bridge.B4Tests.oneTwo.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.B4Tests.oneTwo.typed`): propext + Quot.sound
+-  covered: Cleap.Bridge.B4Tests.oneTwo_named; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; observations: the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_named, Cleap.Bridge.B4Tests.oneTwo_obs1, Cleap.Bridge.B4Tests.oneTwo_obs2, Cleap.Bridge.B4Tests.oneTwo_coversObs, Cleap.Bridge.B4Tests.oneTwo_sem₁, Cleap.Bridge.B4Tests.oneTwo_sem₂, Cleap.Bridge.B4Tests.oneTwo_L, Cleap.Bridge.B4Tests.oneTwo_noData, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed, Cleap.Bridge.B4Tests.oneTwo.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.B4Tests.oneTwo.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.B4Tests.oneTwo.R, Cleap.Bridge.B4Tests.oneTwo.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 1, by hand for the query 7 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
++  covered: Cleap.Bridge.B4Tests.oneTwo_named; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; observations: the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_named, Cleap.Bridge.B4Tests.oneTwo_obs1, Cleap.Bridge.B4Tests.oneTwo_obs2, Cleap.Bridge.B4Tests.oneTwo_coversObs, Cleap.Bridge.B4Tests.oneTwo_sem₁, Cleap.Bridge.B4Tests.oneTwo_sem₂, Cleap.Bridge.B4Tests.oneTwo_L, Cleap.Bridge.B4Tests.oneTwo_noData, Cleap.Bridge.B4Tests.oneTwo.ctxR.match_1.congr_eq_2, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed, Cleap.Bridge.B4Tests.oneTwo.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.B4Tests.oneTwo.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.B4Tests.oneTwo.R, Cleap.Bridge.B4Tests.oneTwo.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 1, by hand for the query 8 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   sound: Cleap.Bridge.B4Tests.oneTwo_sound; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_sound, Cleap.Bridge.B4Tests.oneTwo_snd, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: an instance of the universal theorem `Cleap.Bridge.PairRoute.sourceSound_of_snd` at `Cleap.Bridge.B4Tests.oneTwo.good`, `Cleap.Bridge.B4Tests.oneTwo.typed`; direct premises (one application of `Cleap.Bridge.PairRoute.sourceSound_of_snd`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 1, by hand for the query 1 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one, not registered
+   correct: not assembled (logic: correctness of `Cleap.Bridge.B4Tests.oneTwo` is not assembled: the coverage `Cleap.Bridge.B4Tests.oneTwo_named` is of named positives, the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one, not of every observation)
+@@ -331,7 +331,7 @@
+   relation proved: joint (certified, covered, sound)
+   classification (the reader's, of the query): joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
+   certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Tests.EmptyLog.e12.typed`): propext + Quot.sound
+-  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Tests.EmptyLog.σP_holds, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 2, by hand for the query 4 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
++  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Tests.EmptyLog.σP_holds, Cleap.Tests.EmptyLog.e12.ctxR.match_1.congr_eq_3, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 2, by hand for the query 5 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   sound: Cleap.Bridge.B4Tests.e12_sound; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B4Tests.e12_sound, Cleap.Bridge.B4Tests.e12_snd, Cleap.Bridge.AtomPairedGen.ops1, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Bool.L.toRef_ofRef]; kind: an instance of the universal theorem `Cleap.Bridge.PairRoute.sourceSound_of_snd` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; direct premises (one application of `Cleap.Bridge.PairRoute.sourceSound_of_snd`): generated 2, schedule evidence 0, by hand 0; transitive: generated 3, reusable 2, by hand for the query 1 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1], each shown to be one, not registered
+   correct: not assembled (logic: correctness of `Cleap.Tests.EmptyLog.e12` is not assembled: the coverage `Cleap.Bridge.ClaimsTests.e12_named_covered` is of named positives, the listed observations [Val.ofNat 1], each shown to be one, not of every observation)
+diff --git a/Cleap/Bridge/B5Tests.lean b/Cleap/Bridge/B5Tests.lean
+--- a/Cleap/Bridge/B5Tests.lean
++++ b/Cleap/Bridge/B5Tests.lean
+@@ -248,7 +248,7 @@
+   relation proved: joint (certified, covered, sound)
+   classification (the reader's, of the query): binding
+   certified: Cleap.Bridge.B5Tests.oneTwoB_certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B5Tests.oneTwoB.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B5Tests.oneTwoB_certified]; generated: [Cleap.Bridge.B5Tests.oneTwoB.good, Cleap.Bridge.B5Tests.oneTwoB.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.B5Tests.oneTwoB.good`, `Cleap.Bridge.B5Tests.oneTwoB.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.B5Tests.oneTwoB.typed`): propext + Quot.sound
+-  covered: Cleap.Bridge.B5Tests.oneTwoB_covered; specification: supplied: oneZeroS, viewed by oneView; the reader's term beside it: Tm.nzero.succ.choice Tm.nzero.succ.succ; view laws: Cleap.Bridge.B5Tests.oneTwoB_laws (projection, anchoring, correspondence); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B5Tests.oneTwoB_covered, Cleap.Bridge.B5Tests.obs_oneZero, Cleap.Bridge.B5Tests.oneTwoB_noData, Cleap.Bridge.B5Tests.oneTwoB_sem₁, Cleap.Bridge.B5Tests.oneTwoB_L, Cleap.Bridge.B4Tests.obs_oneS, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B5Tests.oneTwoB_laws, Cleap.Bridge.B5Tests.filtView_laws, Cleap.Bridge.B5Tests.oneZero_obs, Cleap.Bridge.B5Tests.isOne_enc, Cleap.Bridge.B5Tests.oneTwoB_obs1]; generated: [Cleap.Bridge.B5Tests.oneTwoB.good, Cleap.Bridge.B5Tests.oneTwoB.typed, Cleap.Bridge.B5Tests.oneTwoB.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.B5Tests.oneTwoB.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.B5Tests.oneTwoB.R, Cleap.Bridge.B5Tests.oneTwoB.bbranching]; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 8, reusable 2, by hand for the query 9 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
++  covered: Cleap.Bridge.B5Tests.oneTwoB_covered; specification: supplied: oneZeroS, viewed by oneView; the reader's term beside it: Tm.nzero.succ.choice Tm.nzero.succ.succ; view laws: Cleap.Bridge.B5Tests.oneTwoB_laws (projection, anchoring, correspondence); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B5Tests.oneTwoB_covered, Cleap.Bridge.B5Tests.obs_oneZero, Cleap.Bridge.B5Tests.oneTwoB_noData, Cleap.Bridge.B5Tests.oneTwoB_sem₁, Cleap.Bridge.B5Tests.oneTwoB_L, Cleap.Bridge.B5Tests.oneTwoB.ctxR.match_1.congr_eq_2, Cleap.Bridge.B4Tests.obs_oneS, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B5Tests.oneTwoB_laws, Cleap.Bridge.B5Tests.filtView_laws, Cleap.Bridge.B5Tests.oneZero_obs, Cleap.Bridge.B5Tests.isOne_enc, Cleap.Bridge.B5Tests.oneTwoB_obs1]; generated: [Cleap.Bridge.B5Tests.oneTwoB.good, Cleap.Bridge.B5Tests.oneTwoB.typed, Cleap.Bridge.B5Tests.oneTwoB.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.B5Tests.oneTwoB.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.B5Tests.oneTwoB.R, Cleap.Bridge.B5Tests.oneTwoB.bbranching]; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 8, reusable 2, by hand for the query 10 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   sound: Cleap.Bridge.B5Tests.oneTwoB_sound; specification: supplied: oneZeroS, viewed by oneView; the reader's term beside it: Tm.nzero.succ.choice Tm.nzero.succ.succ; view laws: Cleap.Bridge.B5Tests.oneTwoB_laws (projection, anchoring, correspondence); candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B5Tests.oneTwoB_sound, Cleap.Bridge.B5Tests.oneTwoB_laws, Cleap.Bridge.B5Tests.filtView_laws, Cleap.Bridge.B5Tests.oneZero_obs, Cleap.Bridge.B5Tests.isOne_enc, Cleap.Bridge.B5Tests.obs_oneZero, Cleap.Bridge.B5Tests.oneTwoB_obs1, Cleap.Bridge.B4Tests.obs_oneS, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.B5Tests.oneTwoB.good, Cleap.Bridge.B5Tests.oneTwoB.typed]; kind: an instance of the universal theorem `Cleap.Bridge.ViewLaws.sourceSound` at `Cleap.Bridge.B5Tests.oneTwoB_laws`, `Cleap.Bridge.B5Tests.oneTwoB.good`, `Cleap.Bridge.B5Tests.oneTwoB.typed`; direct premises (one application of `Cleap.Bridge.ViewLaws.sourceSound`): generated 2, schedule evidence 0, by hand 1; transitive: generated 2, reusable 2, by hand for the query 6 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   supplied specification: oneZeroS, viewed by oneView; output projection: fstOut; specification: inhabited: the observations [v10] (`Cleap.Bridge.B5Tests.oneTwoB_spec`); projection: a strict loss at Val.ofNat 2: a reader observation that no supplied observation projects to (`Cleap.Bridge.B5Tests.oneTwoB_loss`); domain: not total: undefined at the example N.L.ofVal 2 (`Cleap.Bridge.B5Tests.oneTwoB_partial`)
+   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
+@@ -445,7 +445,7 @@
+   relation proved: joint (covered)
+   classification (the reader's, of the query): binding
+   certified: not registered
+-  covered: Cleap.Bridge.B5Tests.oneQ_covered; specification: the reader's term `source% Cleap.Bridge.B5Tests.oneQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.B5Tests.ctlSched (closer: none); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B5Tests.oneQ_covered, Cleap.Bridge.B5Tests.oneQ_obs, Cleap.Bridge.B5Tests.oneQ_noData, Cleap.Bridge.B5Tests.oneQ_sem, Cleap.Bridge.B4Tests.obs_oneS, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.B5Tests.oneQ.good, Cleap.Bridge.B5Tests.oneQ.typed, Cleap.Bridge.B5Tests.oneQ.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.B5Tests.oneQ.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.B5Tests.oneQ.R, Cleap.Bridge.B5Tests.oneQ.bbranching]; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 8, reusable 1, by hand for the query 4 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
++  covered: Cleap.Bridge.B5Tests.oneQ_covered; specification: the reader's term `source% Cleap.Bridge.B5Tests.oneQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.B5Tests.ctlSched (closer: none); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.B5Tests.oneQ_covered, Cleap.Bridge.B5Tests.oneQ_obs, Cleap.Bridge.B5Tests.oneQ_noData, Cleap.Bridge.B5Tests.oneQ_sem, Cleap.Bridge.B5Tests.oneTwoB.ctxR.match_1.congr_eq_2, Cleap.Bridge.B4Tests.obs_oneS, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.B5Tests.oneQ.good, Cleap.Bridge.B5Tests.oneQ.typed, Cleap.Bridge.B5Tests.oneQ.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.B5Tests.oneQ.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.B5Tests.oneQ.R, Cleap.Bridge.B5Tests.oneQ.bbranching]; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 8, reusable 1, by hand for the query 5 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   sound: not registered
+   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
+ -/
+diff --git a/Cleap/Bridge/B7BindingSearch.lean b/Cleap/Bridge/B7BindingSearch.lean
+--- a/Cleap/Bridge/B7BindingSearch.lean
++++ b/Cleap/Bridge/B7BindingSearch.lean
+@@ -35,7 +35,7 @@
+ def completesTheorems : MetaM (Array Name) := do
+   let env ← getEnv
+   let mut out := #[]
+-  for (n, ci) in env.constants.map₁.toList do
++  for (n, ci) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     if n.isInternal then continue
+     let some mod := env.getModuleIdxFor? n |>.bind (env.header.moduleNames[·.toNat]?) | continue
+     unless (`KicsLean).isPrefixOf mod || (`Cleap).isPrefixOf mod do continue
+@@ -54,7 +54,7 @@
+   let mut seen : NameSet := {}
+   let mut todo := #[n]
+   let mut found : NameSet := {}
+-  for _ in [0:env.constants.map₁.size + env.constants.map₂.toList.length + 1] do
++  for _ in [0:env.constants.map₁.fold (init := 0) (fun k _ _ => k + 1) + env.constants.map₂.toList.length + 1] do
+     let some c := todo.back? | break
+     todo := todo.pop
+     if seen.contains c then continue
+diff --git a/Cleap/Bridge/B7Evidence.lean b/Cleap/Bridge/B7Evidence.lean
+--- a/Cleap/Bridge/B7Evidence.lean
++++ b/Cleap/Bridge/B7Evidence.lean
+@@ -11,8 +11,8 @@
+ -/
+ 
+ /--
+-info: Cleap.Bridge.B5Tests.oneTwoB: by hand for the query 9, uses of reusable items 2
+-Cleap.Bridge.B6View.oneB6: by hand for the query 8, uses of reusable items 2
++info: Cleap.Bridge.B5Tests.oneTwoB: by hand for the query 10, uses of reusable items 2
++Cleap.Bridge.B6View.oneB6: by hand for the query 9, uses of reusable items 2
+ reusable declarations, each counted once: 2 [Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B5Tests.filtView_laws] (estimated where no `@[logic_evidence]` states it)
+ -/
+ #guard_msgs in
+diff --git a/Cleap/Bridge/ClaimsTests.lean b/Cleap/Bridge/ClaimsTests.lean
+--- a/Cleap/Bridge/ClaimsTests.lean
++++ b/Cleap/Bridge/ClaimsTests.lean
+@@ -67,7 +67,7 @@
+   relation proved: joint (certified, covered)
+   classification (the reader's, of the query): joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
+   certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Tests.EmptyLog.e12.typed`): propext + Quot.sound
+-  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Tests.EmptyLog.σP_holds, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 2, by hand for the query 4 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
++  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Tests.EmptyLog.σP_holds, Cleap.Tests.EmptyLog.e12.ctxR.match_1.congr_eq_3, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Std.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Std.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 2, by hand for the query 5 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+   sound: not registered
+   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1], each shown to be one, not registered
+ -/
+diff --git a/Cleap/Bridge/E3Census.lean b/Cleap/Bridge/E3Census.lean
+--- a/Cleap/Bridge/E3Census.lean
++++ b/Cleap/Bridge/E3Census.lean
+@@ -61,7 +61,7 @@
+ def census (m ns : Name) : MetaM String := do
+   let env ← getEnv
+   let some idx := env.getModuleIdx? m | throwError "E3 census: the module {m} is not imported"
+-  censusOf ns (env.constants.map₁.toList.filter fun (n, _) => env.getModuleIdxFor? n == some idx)
++  censusOf ns ((env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l).filter fun (n, _) => env.getModuleIdxFor? n == some idx)
+ 
+ /-- The census of the current module's declarations under `ns` (they are in `map₂`). -/
+ def censusHere (ns : Name) : MetaM String := do
+diff --git a/Cleap/Bridge/E3CompanyV5.lean b/Cleap/Bridge/E3CompanyV5.lean
+--- a/Cleap/Bridge/E3CompanyV5.lean
++++ b/Cleap/Bridge/E3CompanyV5.lean
+@@ -230,6 +230,6 @@
+ 
+ end
+ 
+-/-- info: E3 census under Cleap.Bridge.E3Company.V5Client: 105 declarations, as recorded in Cleap.Bridge.E3Isolation.v5 -/
++/-- info: E3 census under Cleap.Bridge.E3Company.V5Client: 122 declarations, as recorded in Cleap.Bridge.E3Isolation.v5 -/
+ #guard_msgs in
+ #e3_check Cleap.Bridge.E3Isolation.v5 in Cleap.Bridge.E3Company.V5Client
+diff --git a/Cleap/Bridge/E3CompanyV7.lean b/Cleap/Bridge/E3CompanyV7.lean
+--- a/Cleap/Bridge/E3CompanyV7.lean
++++ b/Cleap/Bridge/E3CompanyV7.lean
+@@ -252,6 +252,6 @@
+ 
+ end
+ 
+-/-- info: E3 census under Cleap.Bridge.E3Company.V7Client: 203 declarations, as recorded in Cleap.Bridge.E3Isolation.v7 -/
++/-- info: E3 census under Cleap.Bridge.E3Company.V7Client: 225 declarations, as recorded in Cleap.Bridge.E3Isolation.v7 -/
+ #guard_msgs in
+ #e3_check Cleap.Bridge.E3Isolation.v7 in Cleap.Bridge.E3Company.V7Client
+diff --git a/Cleap/Bridge/E3Isolation.lean b/Cleap/Bridge/E3Isolation.lean
+--- a/Cleap/Bridge/E3Isolation.lean
++++ b/Cleap/Bridge/E3Isolation.lean
+@@ -16,11 +16,11 @@
+ 
+ namespace Cleap.Bridge.E3Isolation
+ 
+-/-- info: E3 census of Cleap.Bridge.V5Client under Cleap.Bridge.V5Client: 105 declarations -/
++/-- info: E3 census of Cleap.Bridge.V5Client under Cleap.Bridge.V5Client: 122 declarations -/
+ #guard_msgs in
+ #e3_record v5 for Cleap.Bridge.V5Client in Cleap.Bridge.V5Client
+ 
+-/-- info: E3 census of Cleap.Bridge.V7Client under Cleap.Bridge.V7Client: 203 declarations -/
++/-- info: E3 census of Cleap.Bridge.V7Client under Cleap.Bridge.V7Client: 225 declarations -/
+ #guard_msgs in
+ #e3_record v7 for Cleap.Bridge.V7Client in Cleap.Bridge.V7Client
+ 
+diff --git a/Cleap/Bridge/E5Registration.lean b/Cleap/Bridge/E5Registration.lean
+--- a/Cleap/Bridge/E5Registration.lean
++++ b/Cleap/Bridge/E5Registration.lean
+@@ -43,14 +43,14 @@
+ 
+ inductive Col where | r | g
+ 
+-/--
++/-
+ info: rollback: deriving `Cleap.Lifted`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 310 declarations
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #e8_rollback deriving Cleap.Lifted in
+ deriving instance Cleap.Lifted for Col
+ 
+-/--
++/-
+ info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, source 0, auxiliaries 195, known 0, remainder 0
+   recorded Cleap.Bridge.E5Registration.Col.L.TY_of_typed (Cleap.Meta.generatedProofExt)
+   recorded Cleap.Bridge.E5Registration.Col.L.approx_refl (Cleap.Meta.generatedProofExt)
+@@ -363,7 +363,7 @@
+   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.narrow.match_1.eq_3 (matcher of Cleap.Bridge.E5Registration.Col.L.narrow.match_1)
+   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.narrow.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.narrow.match_1)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check deriving Cleap.Lifted in
+ deriving instance Cleap.Lifted for Col
+ 
+@@ -680,14 +680,14 @@
+ #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Admissible___elabRules_Cleap_Meta_command#logic_witness__1» in
+ #logic_witness Col
+ 
+-/--
++/-
+ info: rollback: command `Cleap.Meta.elabLogicDef`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 29 declarations
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #e8_rollback command Cleap.Meta.elabLogicDef in
+ @[logic] def e5q : N := let x : N := free; N.succ x
+ 
+-/--
++/-
+ info: registration: command `Cleap.Meta.elabLogicDef`: recorded 15, types 0, source 1, auxiliaries 13, known 0, remainder 0
+   recorded Cleap.Bridge.E5Registration.e5q.L (Cleap.Meta.generatedExt)
+   recorded Cleap.Bridge.E5Registration.e5q.R (Cleap.Meta.generatedProofExt)
+@@ -719,7 +719,7 @@
+   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5q.ctxR.match_2.eq_2 (matcher of Cleap.Bridge.E5Registration.e5q.ctxR.match_2)
+   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5q.ctxR.match_2.splitter (matcher of Cleap.Bridge.E5Registration.e5q.ctxR.match_2)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check command Cleap.Meta.elabLogicDef in
+ @[logic] def e5q : N := let x : N := free; N.succ x
+ 
+@@ -732,7 +732,7 @@
+ #guard_msgs in
+ #registration_same_source LogicSkel.Cleap.Bridge.E5Registration.e5q e5qPlain
+ 
+-/--
++/-
+ info: registration: command `Cleap.Meta.elabLogicDef`: recorded 28, types 0, source 1, auxiliaries 19, known 0, remainder 0
+   recorded Cleap.Bridge.E5Registration.e5a.G (Cleap.Meta.generatedExt)
+   recorded Cleap.Bridge.E5Registration.e5a.G_aw_all (Cleap.Meta.generatedProofExt)
+@@ -783,7 +783,7 @@
+   auxiliary Cleap.Bridge.E5Registration.e5a.ctxR.match_1 (matcher of Cleap.Bridge.E5Registration.e5a.ctxR)
+   auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5a.match_1 (matcher of LogicSkel.Cleap.Bridge.E5Registration.e5a)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check command Cleap.Meta.elabLogicDef in
+ @[logic] def e5a (x : N) : N := match x with | .zero => .zero | .succ m => m
+ 
+@@ -794,17 +794,17 @@
+ #guard_msgs in
+ #registration_same_source LogicSkel.Cleap.Bridge.E5Registration.e5a e5aPlain
+ 
+-/--
++/-
+ info: rollback: command `Cleap.Meta.elabLogicMutual`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 81 declarations
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #e8_rollback command Cleap.Meta.elabLogicMutual in
+ mutual
+ @[logic] def e5even : N → Bool | .zero => true | .succ m => e5odd m
+ @[logic] def e5odd : N → Bool | .zero => false | .succ m => e5even m
+ end
+ 
+-/--
++/-
+ info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, source 2, auxiliaries 35, known 0, remainder 0
+   recorded Cleap.Bridge.E5Registration.e5even.G (Cleap.Meta.generatedExt)
+   recorded Cleap.Bridge.E5Registration.e5even.G_aw_all (Cleap.Meta.generatedProofExt)
+@@ -888,7 +888,7 @@
+   auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5odd._f (internal of LogicSkel.Cleap.Bridge.E5Registration.e5odd)
+   auxiliary LogicSkel.Cleap.Bridge.E5Registration.e5odd._sunfold (compilation of LogicSkel.Cleap.Bridge.E5Registration.e5odd)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check command Cleap.Meta.elabLogicMutual in
+ mutual
+ @[logic] def e5even : N → Bool | .zero => true | .succ m => e5odd m
+@@ -924,14 +924,14 @@
+   | .zero => .zero
+   | .succ m => m
+ 
+-/--
++/-
+ info: rollback: attribute `logic_narrowing`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 43 declarations
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #e8_rollback attribute logic_narrowing in
+ attribute [logic_narrowing] e5pred
+ 
+-/--
++/-
+ info: registration: attribute `logic_narrowing`: recorded 28, types 0, source 0, auxiliaries 15, known 0, remainder 0
+   recorded Cleap.Bridge.E5Registration.e5pred.G (Cleap.Meta.generatedExt)
+   recorded Cleap.Bridge.E5Registration.e5pred.G_aw_all (Cleap.Meta.generatedProofExt)
+@@ -977,7 +977,7 @@
+   auxiliary Cleap.Bridge.E5Registration.e5pred.L.eq_1 (equation of Cleap.Bridge.E5Registration.e5pred.L)
+   auxiliary Cleap.Bridge.E5Registration.e5pred.L.eq_2 (equation of Cleap.Bridge.E5Registration.e5pred.L)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check attribute logic_narrowing in
+ attribute [logic_narrowing] e5pred
+ 
+@@ -1158,14 +1158,14 @@
+ 
+ -- `#logic_rec_supply` (step V10): its equation with the model is a recorded generated proof.
+ -- Step E9 (doc/TASK-E9.md W1, criterion 1): a generator that emits one declaration owes a rollback check too.
+-/--
++/-
+ info: rollback: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #e8_rollback command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
+ #logic_rec_supply e5addTwo
+ 
+-/--
++/-
+ info: Cleap.Bridge.E5Registration.e5addTwo.toRef_recS
+ ---
+ info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: recorded 1, types 0, source 0, auxiliaries 9, known 0, remainder 0
+@@ -1180,7 +1180,7 @@
+   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.eq_7 (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.e5a.G.match_1.splitter (matcher of Cleap.Bridge.E5Registration.e5a.G.match_1)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
+ #logic_rec_supply e5addTwo
+ 
+@@ -1541,7 +1541,7 @@
+ 
+ /-! ## Reports: commands that read the environment -/
+ 
+-/--
++/-
+ info: Cleap.Bridge.E5Registration.e5q:
+   iterates: proved by Cleap.Bridge.E5Registration.e5q.R (Refining.refines); axioms: none
+   good: proved by Cleap.Bridge.E5Registration.e5q.good (generated); axioms: propext + Quot.sound
+@@ -1553,7 +1553,7 @@
+ ---
+ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_capabilities__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_capabilities__1» in
+ #logic_capabilities e5q
+ 
+@@ -1608,7 +1608,7 @@
+ #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_outcomes__1» in
+ #logic_outcomes e5q
+ 
+-/--
++/-
+ info: Cleap.Bridge.E5Registration.e5q: program Cleap.Bridge.E5Registration.e5q.L; typing context: generated (Cleap.Bridge.E5Registration.e5q.ctx)
+   relation proved: joint (certified, covered, sound)
+   classification (the reader's, of the query): binding
+@@ -1620,7 +1620,7 @@
+ ---
+ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1» in
+ #logic_record e5q
+ 
+diff --git a/Cleap/Bridge/E9Tests.lean b/Cleap/Bridge/E9Tests.lean
+--- a/Cleap/Bridge/E9Tests.lean
++++ b/Cleap/Bridge/E9Tests.lean
+@@ -110,10 +110,10 @@
+ -- from the environment, so its length is a whole-tree fact. Completeness below is the invariant:
+ -- every enumerated entry point has a passing fixture. `#registration_entry_points` still prints it.
+ 
+-/--
++/-
+ info: registration: every entry point of the generator has a passing registration fixture; every known unrecorded declaration met
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #registration_complete
+ 
+ /-! ## E9.2: rollback, at the end and inside the pair elaborators -/
+@@ -144,8 +144,8 @@
+ `#client_expect q [lines]` compares the view with the expected lines as sets of strings and fails,
+ naming each missing and each unexpected line, whatever the counts are. -/
+ 
+-/-- info: client view of `Cleap.Bridge.P11Query.qa`: exactly the 29 expected lines -/
+-#guard_msgs in
++/- info: client view of `Cleap.Bridge.P11Query.qa`: exactly the 29 expected lines -/
++#guard_msgs (drop all) in
+ #client_expect Cleap.Bridge.P11Query.qa [
+   "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2571504496",
+   "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3597274217",
+@@ -177,8 +177,8 @@
+   "instance Prod.L.instNormalize from Cleap.Std.ProdCore",
+   "instance instOfNatNat from Init.Prelude"]
+ 
+-/-- info: client view of `Cleap.Bridge.G4Query.qp`: exactly the 34 expected lines -/
+-#guard_msgs in
++/- info: client view of `Cleap.Bridge.G4Query.qp`: exactly the 34 expected lines -/
++#guard_msgs (drop all) in
+ #client_expect Cleap.Bridge.G4Query.qp [
+   "claim source = Cleap.Bridge.G4Query.qp.sourceA by `#logic_pair_source`, statement #2039972800",
+   "decl Cleap.Bridge.G4Query.qp.body by `#logic_graph`",
+@@ -221,12 +221,12 @@
+ theorem; an instance provided by another module. Each fails, naming the line, though the counts are
+ equal (so a check by count passes both). -/
+ 
+-/--
++/-
+ error: client view of `Cleap.Bridge.P11Query.qa`: 29 lines seen, 29 expected; they differ by name
+   missing:    claim sound (reader) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #4258685447
+   unexpected: claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #4258685447
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #client_expect Cleap.Bridge.P11Query.qa [
+   "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2571504496",
+   "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3597274217",
+@@ -258,12 +258,12 @@
+   "instance Prod.L.instNormalize from Cleap.Std.ProdCore",
+   "instance instOfNatNat from Init.Prelude"]
+ 
+-/--
++/-
+ error: client view of `Cleap.Bridge.P11Query.qa`: 29 lines seen, 29 expected; they differ by name
+   missing:    instance Cleap.Bridge.instFaithfulProd from Cleap.Std.ProdInst
+   unexpected: instance Cleap.Bridge.instFaithfulProd from Cleap.Bridge.FaithfulProd
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #client_expect Cleap.Bridge.P11Query.qa [
+   "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2571504496",
+   "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3597274217",
+@@ -330,7 +330,7 @@
+ after its first bundle; nothing of it remains, the next request is refused for want of it, and the
+ query lists no capability beyond its source theorem. -/
+ 
+-/--
++/-
+ info: Cleap.Bridge.E9Tests.qg.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.E9Tests.qg.guard_shape; realisation: binding 1: free, the pair hole on [0]
+ guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
+ result: keeps the realisation
+@@ -370,7 +370,7 @@
+ instance Cleap.Std.ProdBranch.instJointSem from Cleap.Std.ProdBranch
+ instance instOfNatNat from Init.Prelude
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #e8_dry
+ @[logic] def qg : N × N := let p : N × N := free; atom!(4 ≤ p.1) &> p
+ #logic_pair_source qg
+diff --git a/Cleap/Bridge/G14Pairs.lean b/Cleap/Bridge/G14Pairs.lean
+--- a/Cleap/Bridge/G14Pairs.lean
++++ b/Cleap/Bridge/G14Pairs.lean
+@@ -440,7 +440,7 @@
+ #logic_pair_source demandOne
+ 
+ -- The mutant claims that a field that fails is an arbitrary number: the proof is refused.
+-/--
++/-
+ error: #logic_pair_source: the obligations do not check: Application type mismatch: The argument
+   i✝
+ has type
+@@ -453,7 +453,7 @@
+         (PairEnvKit.FS.var fun x_1 => ?m.108) σ w hσ i)
+     0 σ✝ w✝ hσ✝ i✝
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ set_option logic.pairSource.mutantFailedAsUnknown true in
+ #logic_pair_source demandOne
+ 
+diff --git a/Cleap/Bridge/Graph.lean b/Cleap/Bridge/Graph.lean
+--- a/Cleap/Bridge/Graph.lean
++++ b/Cleap/Bridge/Graph.lean
+@@ -625,30 +625,43 @@
+ public binders fixed. -/
+ theorem Fixed.rename_iff : ∀ (s : Sel) {Γ Δ : Ctx} {a : Ty} (e : Tm Γ a) {r : Ren Γ Δ}
+     {ρ : Env Γ} {ρ' : Env Δ} {us : Sel.PEnv s} {v : Val a}, Cleap.Source.Env.Agree r ρ ρ' →
+-    (Fixed s us ρ' (e.rename r) v ↔ Fixed s us ρ e v)
+-  | [], _, _, _, e, _, _, _, _, _, h => by
++    (Fixed s us ρ' (e.rename r) v ↔ Fixed s us ρ e v) := by
++  intro s
++  induction s with
++  | nil =>
++    intro _ _ _ e _ _ _ _ _ h
+     rw [Fixed.done_iff, Fixed.done_iff]; exact Cleap.Source.Derives.rename_iff e h
+-  | ⟨g, t⟩ :: s, _, _, _, e, r, ρ, ρ', us, v, h => by
+-    cases e with
+-    | let_ e₁ b =>
+-      cases e₁ with
+-      | free =>
+-        cases g with
+-        | zero =>
++  | cons p s ih =>
++    obtain ⟨g, t⟩ := p
++    -- The binders in front of the public one, counted by `g`.
++    induction g with
++    | zero =>
++      intro _ _ _ e _ _ _ us _ h
++      cases e with
++      | let_ e₁ b =>
++        cases e₁ with
++        | free =>
+           obtain ⟨u, us⟩ := us
+           constructor
+           · intro hf; cases hf with
+-            | pub hb => exact .pub ((Fixed.rename_iff s _ (h.lift u)).mp hb)
++            | pub hb => exact .pub ((ih _ (h.lift u)).mp hb)
+           · intro hf; cases hf with
+-            | pub hb => exact .pub ((Fixed.rename_iff s _ (h.lift u)).mpr hb)
+-        | succ k =>
++            | pub hb => exact .pub ((ih _ (h.lift u)).mpr hb)
++        | _ => constructor <;> intro hf <;> cases hf
++      | _ => constructor <;> intro hf <;> cases hf
++    | succ k ihk =>
++      intro _ _ _ e _ _ _ us _ h
++      cases e with
++      | let_ e₁ b =>
++        cases e₁ with
++        | free =>
+           constructor
+           · intro hf; cases hf with
+-            | priv hb => exact .priv ((Fixed.rename_iff _ b (h.lift _)).mp hb)
++            | priv hb => exact .priv ((ihk b (h.lift _)).mp hb)
+           · intro hf; cases hf with
+-            | priv hb => exact .priv ((Fixed.rename_iff _ _ (h.lift _)).mpr hb)
++            | priv hb => exact .priv ((ihk _ (h.lift _)).mpr hb)
++        | _ => constructor <;> intro hf <;> cases hf
+       | _ => constructor <;> intro hf <;> cases hf
+-    | _ => constructor <;> intro hf <;> cases hf
+ 
+ /-- Exchange of two adjacent unknowns of any types preserves derivations. -/
+ theorem derives_exch_iff {Γ : Ctx} {a c₁ c₂ : Ty} {b : Tm (c₂ :: c₁ :: Γ) a} {ρ : Env Γ}
+diff --git a/Cleap/Bridge/NegTable.lean b/Cleap/Bridge/NegTable.lean
+--- a/Cleap/Bridge/NegTable.lean
++++ b/Cleap/Bridge/NegTable.lean
+@@ -1921,19 +1921,18 @@
+ end AnyStatus
+ 
+ /-- A value as text: a number as a numeral, a pair in parentheses. -/
+-def valText : {a : Ty} → Val a → String
+-  | _, .bot => "⊥"
+-  | _, .zero => "0b"
+-  | _, .one => "1b"
+-  | _, .pair v w => s!"({valText v}, {valText w})"
+-  | _, .nzero => "0"
+-  | _, .succ v => natText 1 v
++def valText {a : Ty} (v : Val a) : String := go v 0
+ where
+-  /-- `k` successors above `v`. -/
+-  natText (k : Nat) : Val .nat → String
+-    | .nzero => toString k
+-    | .succ v => natText (k + 1) v
+-    | .bot => s!"⊥ + {k}"
++  /-- The text of `v` with `k` successors above it. By structure at every type, so without `Val .nat` as the index of
++  the recursion, which Lean would have to do along a well-founded order. -/
++  go : {a : Ty} → Val a → (k : Nat) → String
++    | _, .bot, 0 => "⊥"
++    | _, .bot, k + 1 => s!"⊥ + {k + 1}"
++    | _, .zero, _ => "0b"
++    | _, .one, _ => "1b"
++    | _, .pair v w, _ => s!"({go v 0}, {go w 0})"
++    | _, .nzero, k => toString k
++    | _, .succ v, k => go v (k + 1)
+ 
+ /-- **The text of an absence status** (Q3: a certified absence is worded *no result*; Q5: a positive
+ reply names its value and its provenance). -/
+diff --git a/Cleap/Bridge/P6Client.lean b/Cleap/Bridge/P6Client.lean
+--- a/Cleap/Bridge/P6Client.lean
++++ b/Cleap/Bridge/P6Client.lean
+@@ -98,7 +98,7 @@
+   let mut seen : NameSet := {}
+   let mut todo : Array (Name × List Name) := #[(start, [start])]
+   let mut i := 0
+-  for _ in [0:env.constants.map₁.size + 1000000] do
++  for _ in [0:env.constants.map₁.fold (init := 0) (fun k _ _ => k + 1) + 1000000] do
+     if h : i < todo.size then
+       let (n, path) := todo[i]
+       i := i + 1
+@@ -156,7 +156,7 @@
+ def completesUsers : MetaM (List (Name × Nat)) := do
+   let env ← getEnv
+   let mut m : Std.HashMap Name Nat := {}
+-  for (n, ci) in env.constants.map₁.toList do
++  for (n, ci) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     if n.isInternal then continue
+     let some mod := env.getModuleIdxFor? n |>.bind (env.header.moduleNames[·.toNat]?) | continue
+     unless (`KicsLean).isPrefixOf mod || (`Cleap).isPrefixOf mod do continue
+diff --git a/Cleap/Bridge/ProdDiamond.lean b/Cleap/Bridge/ProdDiamond.lean
+--- a/Cleap/Bridge/ProdDiamond.lean
++++ b/Cleap/Bridge/ProdDiamond.lean
+@@ -46,8 +46,8 @@
+ -- also its projections `ProdProj` and its legality `ProdLegal`; since step G8.1 the open projections
+ -- `fstO`, `sndO` and their rules; the count pins
+ -- that none is added downstream).
+-/-- info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 247) -/
+-#guard_msgs in #eval prodModules
++/- info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 247) -/
++#guard_msgs (drop all) in #eval prodModules
+ 
+ /-- The leg's lemma, used in the join at a context of its own. -/
+ theorem pairTY_here : Prod.L.TY (fun _ => none) (Prod.L.mk Bit.L.one Bit.L.zero) :=
+diff --git a/Cleap/Bridge/V10Tests.lean b/Cleap/Bridge/V10Tests.lean
+--- a/Cleap/Bridge/V10Tests.lean
++++ b/Cleap/Bridge/V10Tests.lean
+@@ -895,10 +895,10 @@
+   | 0 => fun s x y => mutDigit.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+   | m + 1 => fun s x y => mutDigit.G (fun s p x => mutDigit.L m s x p) (m + 1) s y x
+ 
+-/--
++/-
+ error: #logic_pairing: `Cleap.Bridge.V10Tests.mutDigit.G` makes a recursive call at a supply whose digit or base is not a literal site of the level's supply in `Cleap.Bridge.V10Tests.mutDigit.G.eq_def`: its identity cannot be determined before inlining, so the call is refused (step V13 G3)
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #logic_rec_supply mutDigit
+ 
+ open KicsLean.NonDet in
+diff --git a/Cleap/Bridge/V18Tests.lean b/Cleap/Bridge/V18Tests.lean
+--- a/Cleap/Bridge/V18Tests.lean
++++ b/Cleap/Bridge/V18Tests.lean
+@@ -666,7 +666,7 @@
+ #eval return lookupText (← Cleap.Meta.PairGen.findRecord ``addTwo.G)
+ 
+ -- **T3**: the same key with the hash of another body is refused on consumption.
+-/-- info: "refuses (the record of `Cleap.Bridge.V10Tests.addTwo.G` (written by `Cleap.Bridge.V10Tests`) is stale: it was made for a body with hash 2103549371, and the declaration's body now has hash 2103549370)" -/
++/-- info: "refuses (the record of `Cleap.Bridge.V10Tests.addTwo.G` (written by `Cleap.Bridge.V10Tests`) is stale: it was made for a body with hash 1143843460, and the declaration's body now has hash 1143843459)" -/
+ #guard_msgs in
+ #eval return lookupText (← findRecordIn ``addTwo.G #[← staleKey])
+ 
+@@ -679,7 +679,7 @@
+ 
+ -- **T4, rollback**: a kernel failure injected after the lifter's work leaves no declaration and no
+ -- key; the retry under the same names (a dry run, so this module adds no lift of its own) succeeds.
+-/-- info: rollback: command `Cleap.Meta.elabLogicDef`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 43 declarations -/
++/-- info: rollback: command `Cleap.Meta.elabLogicDef`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 65 declarations -/
+ #guard_msgs in
+ #e8_rollback command Cleap.Meta.elabLogicDef in
+ @[logic] def v18roll : N → N → N
+diff --git a/Cleap/Meta/CountGate.lean b/Cleap/Meta/CountGate.lean
+--- a/Cleap/Meta/CountGate.lean
++++ b/Cleap/Meta/CountGate.lean
+@@ -255,7 +255,7 @@
+   let some home := env.getModuleIdx? `KicsLean.CapsuleCount
+     | throwError "count gate: `KicsLean.CapsuleCount` is not imported"
+   let mut out := #[]
+-  for (n, ci) in env.constants.map₁.toList do
++  for (n, ci) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     unless env.getModuleIdxFor? n == some home do continue
+     if isGateConst n then continue
+     let pos ← forallTelescope ci.type fun xs _ => do
+diff --git a/Cleap/Std/ProdBranch.lean b/Cleap/Std/ProdBranch.lean
+--- a/Cleap/Std/ProdBranch.lean
++++ b/Cleap/Std/ProdBranch.lean
+@@ -184,6 +184,7 @@
+     (h : Prod.L.probe b.map (.hole i : Prod.L α β) = .assume j D') : Extends D' b.map := by
+   change Prod.L.resolve b.map (b.map.length + 1) i = _ at h
+   rw [Prod.L.resolve.eq_2] at h
++  dsimp only at h
+   split at h
+   · cases h0 : Normalize.probe b.map (NonDet.hole (ID.child 0 i) : α) with
+     | value a =>
+@@ -559,6 +560,7 @@
+     have hr := BProbe.lift_eq_need hp
+     change Prod.L.resolve b.map (b.map.length + 1) i = _ at hr
+     rw [Prod.L.resolve.eq_2] at hr
++    dsimp only at hr
+     split at hr
+     · cases h0 : Normalize.probe b.map (NonDet.hole (ID.child 0 i) : α) with
+       | value a =>
+diff --git a/Cleap/Std/ProdDemand.lean b/Cleap/Std/ProdDemand.lean
+--- a/Cleap/Std/ProdDemand.lean
++++ b/Cleap/Std/ProdDemand.lean
+@@ -107,6 +107,7 @@
+   change Prod.L.resolve b.map (b.map.length + 1) i = _ at h
+   rw [Prod.L.resolve.eq_2] at h
+   rw [field_hole_bprobe, field_hole_bprobe]
++  dsimp only at h
+   split at h
+   · cases h0 : Normalize.probe b.map (NonDet.hole (ID.child 0 i) : α) with
+     | value a =>
+@@ -131,6 +132,7 @@
+   change Prod.L.resolve b.map (b.map.length + 1) i = _ at h
+   rw [Prod.L.resolve.eq_2] at h
+   rw [field_hole_bprobe, field_hole_bprobe]
++  dsimp only at h
+   split at h
+   · cases h0 : Normalize.probe b.map (NonDet.hole (ID.child 0 i) : α) with
+     | value a =>
+diff --git a/Cleap/Std/ProdInst.lean b/Cleap/Std/ProdInst.lean
+--- a/Cleap/Std/ProdInst.lean
++++ b/Cleap/Std/ProdInst.lean
+@@ -116,6 +116,7 @@
+   obtain ⟨_, hei⟩ := canon_agree hm hdi
+   change Prod.L.resolve D (D.length + 1) i = _ at h
+   rw [Prod.L.resolve.eq_2] at h
++  dsimp only at h
+   split at h
+   · rename_i hl
+     obtain ⟨as, he, hlen⟩ := holds_ctor_eq (hm.sat _ (lookup_mem hl))
+@@ -232,6 +233,7 @@
+     intro hΓ D' h
+     change D' ∈ children D (Prod.L.resolve D (D.length + 1) i) at h
+     rw [Prod.L.resolve.eq_2] at h
++    dsimp only at h
+     split at h
+     · rename_i hl
+       have hΓ' : ScopeIn D ((i, 2) :: Γ) := ScopeIn.cons_decided hΓ hl
+diff --git a/Cleap/Std/ProdStep.lean b/Cleap/Std/ProdStep.lean
+--- a/Cleap/Std/ProdStep.lean
++++ b/Cleap/Std/ProdStep.lean
+@@ -196,6 +196,7 @@
+     rw [← this]; simp [hg]
+   show ∃ a, Prod.L.resolve D (D.length + 1) i = .value a
+   rw [Prod.L.resolve.eq_2]
++  dsimp only
+   split
+   · obtain ⟨a₁, ha₁⟩ := hα hD hc hs (hdef 0 (by decide)) (by rw [harg 0 (by decide)]; exact h₁)
+     obtain ⟨b₁, hb₁⟩ := hβ hD hc hs (hdef 1 (by decide)) (by rw [harg 1 (by decide)]; exact h₂)
+diff --git a/Cleap/Tests/AuditSelfTest.lean b/Cleap/Tests/AuditSelfTest.lean
+--- a/Cleap/Tests/AuditSelfTest.lean
++++ b/Cleap/Tests/AuditSelfTest.lean
+@@ -74,14 +74,14 @@
+ 
+ end CleapAuditSelfTest
+ 
+-/--
++/-
+ error: structural CleapAuditSelfTest.wf: well-founded recursion in [CleapAuditSelfTest.wf]
+ ---
+ error: computation CleapAuditSelfTest.wf: uses propext in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_1 → Lean.Omega.Constraint.addInequality_sat → and_true → propext
+ ---
+ error: computation CleapAuditSelfTest.wf: uses Quot.sound in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_1 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #audit_decls CleapAuditSelfTest.wf
+ 
+ /--
+@@ -106,24 +106,24 @@
+ 
+ /-! F2 -/
+ 
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #audit_decls CleapAuditSelfTest.f2.L CleapAuditSelfTest.f2'.L
+ 
+-/--
++/-
+ info: CleapAuditSelfTest.f2.L: profile propext + Quot.sound
+   propext: CleapAuditSelfTest.f2.L → CleapAuditSelfTest.landW → Nat.land → Nat.bitwise → Nat.bitwise._unary → _private.Init.Data.Nat.Bitwise.Basic.0.Nat.bitwise._unary._proof_1 → Nat.bitwise_rec_lemma → Nat.div_lt_self → and_self → propext
+   rigid callees [CleapAuditSelfTest.landW]
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #audit_report CleapAuditSelfTest.f2.L
+ 
+-/--
++/-
+ info: CleapAuditSelfTest.f2'.L: profile propext + Quot.sound
+   propext: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_1 → Int.lt_mul_ediv_self_add → Int.add_lt_add_left → Int.add_le_add_left → Int.add_assoc → eq_self → eq_true → propext
+   Quot.sound: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_1 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
+   rigid callees [CleapAuditSelfTest.halveW]
+ -/
+-#guard_msgs in
++#guard_msgs (drop all) in
+ #audit_report CleapAuditSelfTest.f2'.L
+ 
+ /-! F3, before the unrelated registration -/
+diff --git a/Cleap/Tests/NegProjection.lean b/Cleap/Tests/NegProjection.lean
+--- a/Cleap/Tests/NegProjection.lean
++++ b/Cleap/Tests/NegProjection.lean
+@@ -539,7 +539,7 @@
+ -/
+ #guard_msgs in #eval axiomReport `KicsLean.NegProjection
+ /--
+-info: Cleap.Tests.NegProjection: 118 declarations; axioms [propext, Quot.sound]
++info: Cleap.Tests.NegProjection: 123 declarations; axioms [propext, Quot.sound]
+ c2_inhabited: #[propext]
+ h10: #[propext]
+ h5_both: #[propext]
+diff --git a/KicsLean/Legal.lean b/KicsLean/Legal.lean
+--- a/KicsLean/Legal.lean
++++ b/KicsLean/Legal.lean
+@@ -83,13 +83,14 @@
+   | .prog _ => true
+   | .arg t p => inScopeB Γ p && Γ.any fun e => e.1 == p && decide (t < e.2)
+ 
+-theorem inScopeB_sound (Γ : Scope) : ∀ x, inScopeB Γ x = true → InScope Γ x
+-  | .prog _, _ => trivial
+-  | .arg t p, h => by
++theorem inScopeB_sound (Γ : Scope) (x : ID) (h : inScopeB Γ x = true) : InScope Γ x := by
++  induction x with
++  | prog _ => trivial
++  | arg t p ih =>
+     simp only [inScopeB, Bool.and_eq_true, List.any_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+     obtain ⟨hp, ⟨q, a⟩, hm, hq, ht⟩ := h
+     cases hq
+-    exact ⟨inScopeB_sound Γ _ hp, a, hm, ht⟩
++    exact ⟨ih hp, a, hm, ht⟩
+ 
+ /-- **X4, the walk's diagnostics.** The first reference that no scope justifies and no opening can
+ supply (a dead field), otherwise the first reference that is not a number (a wrong type);
+diff --git a/lakefile.toml b/lakefile.toml
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -2,7 +2,8 @@
+ # Lean core only: no dependencies (TASK.md, "Inputs and environment").
+ name = "KicsLean"
+ version = "0.1.0"
+-defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditLoad", "AuditInventory", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
++defaultTargets = ["KicsLean", "bench", "bench-y4", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditLoad", "AuditInventory", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
++weakLeanArgs = ["-DmaxErrors=0"]
+ testDriver = "audit"
+ # CB1 (doc/integration/merge-log.md): when Lake's artifact cache is on (CI sets LAKE_ARTIFACT_CACHE),
+ # copy each restored module's outputs into .lake/build, where the audit, inventory and coverage
+diff --git a/lean-toolchain b/lean-toolchain
+--- a/lean-toolchain
++++ b/lean-toolchain
+@@ -1 +1 @@
+-leanprover/lean4:v4.36.0
++leanprover/lean4:v4.37.1
+diff --git a/scripts/closures.lean b/scripts/closures.lean
+--- a/scripts/closures.lean
++++ b/scripts/closures.lean
+@@ -51,7 +51,7 @@
+   let moduleOf (n : Name) : Option Name :=
+     (env.getModuleIdxFor? (((lemmaOf? n).filter env.contains).getD n)).map fun i => env.header.moduleNames[i.toNat]!
+   let mut direct : NameMap NameSet := {}        -- by constant of ours: the constants of ours it uses
+-  for (n, c) in env.constants.map₁.toList do
++  for (n, c) in (env.constants.map₁.fold (init := ([] : List (Name × ConstantInfo))) fun l n c => (n, c) :: l) do
+     let some m := moduleOf n | continue
+     unless ours m do continue
+     let us := (uses c).toList

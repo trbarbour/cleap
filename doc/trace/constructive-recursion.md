@@ -9,3 +9,5 @@
 | Keep stock dependencies, checked reconstruction and computation distinct | L9, L13, D29 | [I17B review](../REVIEW-I17B.md). Sections B and C require an explicit target theory and independent negative controls. |
 
 The pin, proof budgets, CI and production audit are unchanged. No new experiment or upstream communication is claimed.
+
+**Result of the assignment (23 December):** [REPORT-I17D](../reports/REPORT-I17D.md) and [its trace](I17D.md). The decision above stands until Tim changes it.
