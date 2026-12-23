@@ -1,0 +1,17 @@
+# What `con-ron` isn't asked to judge, one on a line, as `type NAME` or `axiom NAME` (step I21.4; SK1 in doc/CHECKS.md).
+# What depends on these is judged by Lean's own kernel alone; `coverage.tsv` says how much that is, by module. No root of
+# `roots.txt` may be among it. The list is exact, in both parts.
+
+# Inductive types that `con-ron` declines. `second_kernel.py` asks it for its own list and requires that it is this one, so
+# a new one fails, and one that it has learnt to judge fails too. All three are lifted types in test files whose
+# constructor for a pending choice takes a function into the type, in a mutual group or nested in a list.
+type Cleap.Tests.RegressTypes.Ev.L
+type Cleap.Tests.RegressTypes.Tree.L
+type Cleap.Bridge.E5Registration.Ev.L
+
+# Every axiom of the export but Lean's three, `propext`, `Quot.sound` and `Classical.choice`. `con-ron` declines them, or
+# passes over what uses `sorryAx`. Each is here on purpose, as a fixture of a test of the audit. The audit's own budget is
+# narrower and is checked in every build; this only keeps an axiom from reaching the second kernel unseen.
+axiom sorryAx
+axiom Cleap.Tests.AuditCycle.bad
+axiom Cleap.Bridge.CapabilityRecordTests.lamQ2.typed

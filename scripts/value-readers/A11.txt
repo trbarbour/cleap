@@ -1,0 +1,4 @@
+# Step A11: the lines that read a constant by `value?`, each with its reason. The rule: scripts/value_readers.py.
+
+why: `#same_code` compares and counts definitions alone, and `none` leaves a theorem out: its type is compared just above, and its proof may differ. Nothing is said to use nothing, and no definition compared at all is an error.
+Cleap/Bridge/A11Tests.lean: if let (some v, some w) := (a.value?, b.value?) then

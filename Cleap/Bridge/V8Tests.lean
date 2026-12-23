@@ -185,7 +185,7 @@ open Lean Meta in
 proof doesn't use `CmpF.caseRec`. -/
 def reproveByL1 (src tgt : Name) : MetaM Unit := do
   let info ← getConstInfo src
-  let some v := info.value? (allowOpaque := true) | throwError "{src} has no value"
+  let some v := Cleap.Meta.valueOrProof? info | throwError "{src} has no value"
   unless v.getUsedConstants.contains ``CaseRec.CmpF.caseRec do
     throwError "{src} doesn't apply CmpF.caseRec"
   let v' := v.replace fun e =>

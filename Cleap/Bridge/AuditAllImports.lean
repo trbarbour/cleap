@@ -114,6 +114,7 @@ import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.OpenedPair
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
+import Cleap.Bridge.E5Fixtures.SeveralGuards
 import Cleap.Bridge.E5OwnerScan
 import Cleap.Bridge.E5Registration
 import Cleap.Bridge.E5Roles
@@ -140,6 +141,9 @@ import Cleap.Bridge.G14NoSupply
 import Cleap.Bridge.G14Pairs
 import Cleap.Bridge.G15Numbers
 import Cleap.Bridge.G15Pairs
+import Cleap.Bridge.G16Demand
+import Cleap.Bridge.G16Matches
+import Cleap.Bridge.G16Several
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -366,6 +370,7 @@ import Cleap.Tests.Constrained
 import Cleap.Tests.Constraints
 import Cleap.Tests.Correspondence
 import Cleap.Tests.Cost
+import Cleap.Tests.CountDerivations
 import Cleap.Tests.Counters
 import Cleap.Tests.DeliveryPolicy
 import Cleap.Tests.Derive

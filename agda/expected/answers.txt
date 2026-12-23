@@ -16,5 +16,14 @@ weigh-1-(0?3) exhausted 2 8
 let-x=fresh-coin-in-x+x exhausted 0 1 1 2
 bind-x=fresh-coin-in-x+x exhausted 0 2
 let-x=coin-in-(fresh-coin,x) exhausted (0,0) (0,1) (1,0) (1,1)
+again-coin exhausted 0 1
+other-coin exhausted 0 1
+let-x=coin-in-(x,again-x) exhausted (0,0) (1,1)
+let-x=coin-in-(x,other-x) exhausted (0,0) (0,1) (1,0) (1,1)
+let-x=coin-in-(x,double-x) exhausted (0,0) (1,2)
+let-x=coin-in-(other-x,fresh-other-x) exhausted (0,0) (0,1) (1,0) (1,1)
+suc-failure exhausted
+isZero-(suc-failure) exhausted 0
+isZero-failure exhausted
 coin-without-fuel cut
 upTo-3-fuel-2 cut 2 3

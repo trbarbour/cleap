@@ -362,6 +362,11 @@ against
 #guard_msgs in
 #compare_target t6.graphSound wrong
 
+-- A target without a proof (step I21, R2): it has no frontier, and two empty ones would be equal.
+/-- error: #compare_target: `Nat` has no proof, so there is nothing to compare -/
+#guard_msgs in
+#compare_target Nat Nat
+
 /-! ## Names of the generated binders (Codex on PR 242)
 
 Public binders named like the statements' own binders (`σ`, `v`, `h0`) get primed names in the user's
