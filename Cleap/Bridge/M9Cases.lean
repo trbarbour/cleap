@@ -1,5 +1,5 @@
 import Cleap.Bridge.M8Split
-import Cleap.Bridge.M8Diff
+import Cleap.Bridge.M10Edges
 import Cleap.Bridge.M7Fixed
 import Cleap.Category
 library_module bridge
@@ -18,12 +18,14 @@ certificate.
 * `casesOk_refutes` (D5): a list accepted from zero leaves no solution. Nothing about the search is used.
 * `look`, `search`: the finder. `Shared` is what it says: numbers, a refutation, or open, with the first reason
   and how many cases were left (D3). `search_found`, `search_refuted`: both answers check.
+* `trial`, `searchFrom` (step M10.2): where the finder is left open by a guard with too many ways, some of them are
+  tried for a witness. `searchWith_refuted`: a refutation never comes from there.
 * `settled`: where the finder is exact, so that no certificate exists that it doesn't find.
 -/
 
 namespace Cleap.Bridge.LeastPoint
 
-open Cleap.Bridge.Diff (Edge edges cycleOk cycleOf? cycle_refutes edges_hold num)
+open Cleap.Bridge.Diff (Edge edges cycleOk cycleOf? cycle_refutes edges_hold num lowered lowered_hold)
 
 /-! ## The certificate -/
 
@@ -42,8 +44,10 @@ def boundEdges : Nat → List Nat → List Edge
   | _, [] => []
   | i, x :: xs => ⟨.bound, i + 1, 0, x⟩ :: boundEdges (i + 1) xs
 
-/-- The edges of a system at a point: its differences, and the bounds reached. -/
-def edgesAt (gs : List Con) (x : List Nat) : List Edge := edges x.length gs ++ boundEdges 0 x
+/-- The edges of a system at a point: its differences, the bounds reached, and the other guards with those bounds put for
+the unknowns that aren't at an end (step M10.1). The bounds are the point's own, where this case began: none that the
+climb from it reached, which could rest on the guard itself, and none of another case (doc/TASK-M10.md D7). -/
+def edgesAt (gs : List Con) (x : List Nat) : List Edge := edges x.length gs ++ boundEdges 0 x ++ lowered gs x
 
 /-- The points that share out a constraint at a point. -/
 def splitAt? (gs : List Con) (y : List Nat) (i : Nat) (second : Bool) : Option (List (List Nat)) :=
@@ -116,8 +120,10 @@ theorem Step.next_cover {gs : List Con} {x y : List Nat} (hn : ∀ c ∈ gs, c.c
     · rename_i hc
       refine absurd (fun e he => ?_) (cycle_refutes hc (num y))
       rcases List.mem_append.mp he with he | he
-      · exact edges_hold hn hy e he
-      · exact boundEdges_hold (fun j => by rw [Nat.zero_add]; exact le_at0 hl j) e he
+      · rcases List.mem_append.mp he with he | he
+        · exact edges_hold hn hy e he
+        · exact boundEdges_hold (fun j => by rw [Nat.zero_add]; exact le_at0 hl j) e he
+      · exact lowered_hold hn hy hl (le_length hl) e he
     · cases h
   | .split i second, ys, h => by
     rw [next_split] at h
@@ -228,27 +234,44 @@ def Con.why (c : Con) (y : List Nat) : Open :=
     let a := max p.1.2 p.2.2
     .tooWide c.guard s.toNat (up s a) (ways s a) y
 
+/-- **Which of `n` ways are tried** where they are too many (step M10.2, D4), at most 64: in turn one from the first, one
+from the last, and one of those spread evenly between, where there are any. Only the places are listed, not the ways. -/
+def tries (n : Nat) : List Nat :=
+  if n ≤ wide then List.range n else
+    (List.range 21).flatMap (fun i => [i, n - 1 - i, 21 + i * (n - 43) / 21]) ++ [n - 22]
+
+/-- **The trial of a constraint with too many ways**: the points of those ways, by the unknown that has fewer. Nothing for
+a constraint that can't be shared out at all. -/
+def Con.tries (c : Con) (y : List Nat) : List (List Nat) :=
+  match pairs? c.cs with
+  | none => []
+  | some p =>
+    let s := dot c.cs y + c.k
+    let q := if ways s p.2.2 < ways s p.1.2 then (p.2, p.1) else p
+    (LeastPoint.tries (ways s q.1.2)).map (shareAt s y q)
+
 /-- **What a point is**: numbers that every constraint accepts, a node of the tree with the points it leaves, or a
-case left open. -/
+case left open, with some points above it to try for a witness. Those cover nothing, so nothing is concluded from
+them. -/
 inductive Look where
   | found (x : List Nat)
   | step (s : Step) (next : List (List Nat))
-  | stuck (why : Open)
+  | stuck (why : Open) (trial : List (List Nat))
 
 def look (gs : List Con) (x : List Nat) : Look :=
   match solve (inClass gs) fuel x with
   | .clash _ _ => .step .climb []
   | .climbing => match cycleOf? (edgesAt gs x) x.length with
     | some p => .step (.cycle p.1 p.2) []
-    | none => .stuck (.climbing x)
+    | none => .stuck (.climbing x) []
   | .least y => match fails? y gs 0 with
     | none => .found y
     | some (i, c) =>
       match (pairs? c.cs).bind fun p => order? (dot c.cs y + c.k) p.1.2 p.2.2 with
-      | none => .stuck (c.why y)
+      | none => .stuck (c.why y) (c.tries y)
       | some second => match splitAt? gs y i second with
         | some ys => .step (.split i second) ys
-        | none => .stuck (c.why y)
+        | none => .stuck (c.why y) []
 
 /-- **The search**, the first point first. A case left open doesn't end it (D3). -/
 def search (gs : List Con) : Nat → List (List Nat) → Shared
@@ -257,7 +280,7 @@ def search (gs : List Con) : Nat → List (List Nat) → Shared
   | k + 1, x :: xs => match look gs x with
     | .found y => .found y
     | .step s ys => (search gs k (ys ++ xs)).step s
-    | .stuck w => (search gs k xs).stuck w
+    | .stuck w _ => (search gs k xs).stuck w
 
 theorem look_found {gs : List Con} {x y : List Nat} (h : look gs x = .found y) : Sol gs y := by
   unfold look at h
@@ -320,8 +343,83 @@ theorem search_refuted {gs : List Con} : ∀ {k : Nat} {xs : List (List Nat)} {s
       exact search_refuted hr
     · cases hr : search gs k xs <;> rw [hr] at h <;> cases h
 
-/-- The search over a system of `n` unknowns, from zero. -/
-def searchFrom (n : Nat) (gs : List Con) : Shared := search gs points [List.replicate n 0]
+/-! ### The trial (step M10.2) -/
+
+/-- What a search leaves open: the trial of each constraint with too many ways, and the points it had no budget for. -/
+def leftOpen (gs : List Con) : Nat → List (List Nat) → List (List (List Nat)) × List (List Nat)
+  | _, [] => ([], [])
+  | 0, xs => ([], xs)
+  | k + 1, x :: xs => match look gs x with
+    | .found _ => ([], [])
+    | .step _ ys => leftOpen gs k (ys ++ xs)
+    | .stuck _ ts =>
+      let r := leftOpen gs k xs
+      (if ts.isEmpty then r.1 else ts :: r.1, r.2)
+
+/-- **The trial** (D5, D6): the lists take turns, one point each, with a budget of its own. The cases of a point go in
+front of its own list, and a trial met on the way becomes a list of its own. **It gives numbers or nothing**: nothing
+says only that none were found. -/
+def trial (gs : List Con) : Nat → List (List (List Nat)) → Option (List Nat)
+  | 0, _ | _, [] => none
+  | k + 1, [] :: q => trial gs k q
+  | k + 1, (x :: xs) :: q => match look gs x with
+    | .found y => some y
+    | .step _ ys => trial gs k (q ++ [ys ++ xs])
+    | .stuck _ ts => trial gs k (q ++ [xs, ts])
+
+theorem trial_found {gs : List Con} {k : Nat} {q : List (List (List Nat))} {y : List Nat} :
+    trial gs k q = some y → Sol gs y := by
+  fun_induction trial gs k q with
+  | case1 | case2 => exact nofun
+  | case4 _ _ _ _ _ hx => intro h; cases h; exact look_found hx
+  | case3 _ _ ih | case5 _ _ _ _ _ _ _ ih | case6 _ _ _ _ _ _ _ ih => exact ih
+
+/-- The turns of a trial. -/
+def trials : Nat := 200
+
+/-- **The search over a system of `n` unknowns, from zero**, with its two budgets: `k` points for a witness or a
+refutation; then, only where that is undecided and some constraint had too many ways, `t` turns of the trial. So the
+trial takes nothing from the search, and changes no answer of it. -/
+def searchWith (k t n : Nat) (gs : List Con) : Shared :=
+  match search gs k [List.replicate n 0] with
+  | .undecided w l => match leftOpen gs k [List.replicate n 0] with
+    | ([], _) => .undecided w l
+    | (ws, xs) => match trial gs t (ws ++ [xs]) with
+      | some y => .found y
+      | none => .undecided w l
+  | r => r
+
+theorem searchWith_found {k t n : Nat} {gs : List Con} {y : List Nat} (h : searchWith k t n gs = .found y) :
+    Sol gs y := by
+  unfold searchWith at h
+  split at h
+  · split at h
+    · cases h
+    · split at h
+      · rename_i ht; cases h; exact trial_found ht
+      · cases h
+  · exact search_found h
+
+/-- **A refutation is the search's own** (D5): the trial gives none. -/
+theorem searchWith_refuted {k t n : Nat} {gs : List Con} {ss : List Step} :
+    searchWith k t n gs = .refuted ss ↔ search gs k [List.replicate n 0] = .refuted ss := by
+  unfold searchWith
+  cases search gs k [List.replicate n 0] with
+  | found _ | refuted _ => exact Iff.rfl
+  | undecided w l =>
+    refine ⟨fun h => ?_, nofun⟩
+    dsimp only at h
+    split at h
+    · cases h
+    · split at h <;> cases h
+
+/-- **What the search found without the trial it still finds**, the same numbers. -/
+theorem searchWith_of_found {k t n : Nat} {gs : List Con} {y : List Nat}
+    (h : search gs k [List.replicate n 0] = .found y) : searchWith k t n gs = .found y := by
+  unfold searchWith; rw [h]
+
+/-- The search over a system of `n` unknowns, with the budgets of the library. -/
+def searchFrom (n : Nat) (gs : List Con) : Shared := searchWith points trials n gs
 
 /-- Whether some constraint can be shared out at all. -/
 def shares (gs : List Con) : Bool := gs.any fun c => (pairs? c.cs).isSome
@@ -341,7 +439,7 @@ theorem refute?_ok {n : Nat} {gs : List Con} {ss : List Step} (h : refute? n gs 
   split at h
   · split at h
     · rename_i hs; cases h
-      exact search_refuted hs
+      exact search_refuted (searchWith_refuted.mp hs)
     · cases h
   · cases h
 
@@ -391,7 +489,7 @@ theorem settled_exact {n : Nat} {gs : List Con} (hn : ∀ c ∈ gs, c.cs.length 
       cases hq : searchFrom n gs with
       | found x =>
         rw [hq] at h
-        exact refutes_sound hr (eq_of_beq h) hn (search_found hq)
+        exact refutes_sound hr (eq_of_beq h) hn (searchWith_found hq)
       | undecided _ _ => rw [hq] at h; cases h
       | refuted st =>
         rw [hq] at h h0
@@ -550,7 +648,7 @@ theorem valueTree?_exact {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Va
 first; guard 0 is the value's equation. -/
 inductive Row where
   | clash (depth guard : Nat) (reached : List Nat)
-  | cycle (depth : Nat) (edges : List Edge)
+  | cycle (depth : Nat) (edges : List Edge) (reached : List Nat)
   | split (depth guard lacks ways : Nat) (reached : List Nat)
   deriving DecidableEq, Repr
 
@@ -559,7 +657,7 @@ def rows (gs : List Con) : List Step → List (Nat × List Nat) → List Row
   | s :: ss, (d, x) :: xs =>
     let row : List Row := match s, solve (inClass gs) fuel x with
       | .climb, .clash g y => [.clash d g y.reverse]
-      | .cycle _ is, _ => [.cycle d (Cleap.Bridge.Diff.walkEdges (edgesAt gs x) is)]
+      | .cycle _ is, _ => [.cycle d (Cleap.Bridge.Diff.walkEdges (edgesAt gs x) is) x.reverse]
       | .split i _, .least y => match gs[i]? with
         | some c => [.split d c.guard (dot c.cs y + c.k).toNat (((s.next gs x).getD []).length) y.reverse]
         | none => []
