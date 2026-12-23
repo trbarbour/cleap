@@ -207,6 +207,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M7Tests, "tests of step M7: a repeated private number, and any result under guards that relate the private numbers"),
     (`Cleap.Bridge.M8Client, "the client of step M8: \"no result\" through choices, differences, and a guard that pushes up two private numbers"),
     (`Cleap.Bridge.M8Tests, "step M8: certificates for every side of a choice, cycles of differences, shared pushes, and mutants"),
+    (`Cleap.Bridge.M9Client, "the client of step M9: \"no result\" where every way to share out what a guard lacks is refuted, and a value excluded with its own equation"),
+    (`Cleap.Bridge.M9Tests, "step M9: the search on vectors, mutant trees, replies with a tree or a case left open, and a rule left out"),
     (`Cleap.Bridge.MissingReadingTests, ""),
     (`Cleap.Bridge.Mutants, "imports the example `Cleap.Bridge.Paired` (H3)"),
     (`Cleap.Bridge.NEG3Complement, "the tests of step NEG3 (T1-T7, E2-E5)"),

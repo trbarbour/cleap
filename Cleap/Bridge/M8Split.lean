@@ -11,9 +11,9 @@ bounds. So a witness is looked for on each branch in turn, by step M7's search f
 
 * `pairs?`: the two unknowns that a constraint pushes up, with their coefficients.
 * `share`, `share_cover` (H3): the raised points, and that every solution is above one of them.
-* `search`: the branches, the first tried first, with a bound on how many ways one guard may be shared out
-  (`wide`) and on the number of points (`points`). What it finds is a proposal, checked on every guard where it
-  is used. **That nothing is found refutes nothing** (D8).
+* `shareBy`: the same by the other unknown first; the larger coefficient gives fewer `ways` (step M9).
+
+The search over the raised points, and what it proves where it ends, are in `Cleap/Bridge/M9Cases.lean`.
 -/
 
 namespace Cleap.Bridge.LeastPoint
@@ -112,17 +112,12 @@ theorem pairs?_spec : ∀ {cs : List Int} {i j : Nat} {a b : Int} {xs ys : List 
         c * y + dot cs ys
       omega
 
-/-- **H3, the cover**: where a constraint pushes up two unknowns, every solution above a point is above one of
-the points raised by what the constraint lacks there. -/
-theorem share_cover {c : Con} {p : (Nat × Int) × (Nat × Int)} {xs ys : List Nat} (hp : pairs? c.cs = some p)
-    (hl : LE xs ys) (hn : c.cs.length = xs.length) (hy : c.holds ys = true) :
-    ∃ zs ∈ share (dot c.cs xs + c.k) xs p, LE zs ys := by
-  obtain ⟨⟨i, a⟩, ⟨j, b⟩⟩ := p
-  obtain ⟨ha, hb, hij, h⟩ := pairs?_spec hp hl hn
-  have hy : dot c.cs ys + c.k ≤ 0 := of_decide_eq_true hy
+/-- The cover, for what two unknowns have to make up between them, whichever is raised first. -/
+theorem share_cover_of {s a b : Int} {i j : Nat} {xs ys : List Nat} (ha : 0 < a) (hb : 0 < b) (hij : i ≠ j)
+    (hl : LE xs ys) (h : s ≤ a * ((at0 ys i : Int) - at0 xs i) + b * ((at0 ys j : Int) - at0 xs j)) :
+    ∃ zs ∈ share s xs ((i, a), (j, b)), LE zs ys := by
   have hi := le_at0 hl i
   have hj := le_at0 hl j
-  let s := dot c.cs xs + c.k
   let t := min (at0 ys i - at0 xs i) (up s a)
   refine ⟨_, List.mem_map.mpr ⟨t, List.mem_range.mpr (Nat.lt_succ_of_le (Nat.min_le_right _ _)), rfl⟩, ?_⟩
   refine raiseAt_le (raiseAt_le hl (by
@@ -135,85 +130,44 @@ theorem share_cover {c : Con} {p : (Nat × Int) × (Nat × Int)} {xs ys : List N
     · have ht : (t : Int) = (at0 ys i : Int) - at0 xs i := by
         show ((min (at0 ys i - at0 xs i) (up s a) : Nat) : Int) = _
         rw [Nat.min_eq_left hc]; omega
-      rw [ht]
-      show dot c.cs xs + c.k - _ ≤ _
-      omega
+      rw [ht]; omega
     · have ht : t = up s a := Nat.min_eq_right (Nat.le_of_not_le hc)
       have h1 : s ≤ a * (up s a : Nat) := le_up ha
       have h2 : 0 ≤ b * ((at0 ys j : Int) - at0 xs j) := Int.mul_nonneg (by omega) (by omega)
       rw [ht]; omega
   omega
 
-/-! ## The search -/
+/-- **What a constraint lacks, shared out**: by the first of its two unknowns, or by the second (step M9, D2).
+The points come in the same order either way: from nothing for the first unknown to all of it. -/
+def shareBy (s : Int) (x : List Nat) (second : Bool) (p : (Nat × Int) × (Nat × Int)) : List (List Nat) :=
+  if second then (share s x (p.2, p.1)).reverse else share s x p
 
-/-- The most ways to share out what one guard lacks (D9). -/
+/-- **H3, the cover**: where a constraint pushes up two unknowns, every solution above a point is above one of
+the points raised by what the constraint lacks there, shared out by either of the two. -/
+theorem share_cover {c : Con} {p : (Nat × Int) × (Nat × Int)} {xs ys : List Nat} (second : Bool)
+    (hp : pairs? c.cs = some p) (hl : LE xs ys) (hn : c.cs.length = xs.length) (hy : c.holds ys = true) :
+    ∃ zs ∈ shareBy (dot c.cs xs + c.k) xs second p, LE zs ys := by
+  obtain ⟨⟨i, a⟩, ⟨j, b⟩⟩ := p
+  obtain ⟨ha, hb, hij, h⟩ := pairs?_spec hp hl hn
+  have hy : dot c.cs ys + c.k ≤ 0 := of_decide_eq_true hy
+  unfold shareBy
+  split
+  · obtain ⟨zs, hz, hle⟩ := share_cover_of hb ha hij.symm hl (s := dot c.cs xs + c.k) (by omega)
+    exact ⟨zs, List.mem_reverse.mpr hz, hle⟩
+  · exact share_cover_of ha hb hij hl (by omega)
+
+/-- **How many ways** there are to share out `s` by an unknown with coefficient `a` (step M9, D1): one more than
+the most that this unknown is raised by. -/
+def ways (s a : Int) : Nat := up s a + 1
+
+theorem share_length (s : Int) (x : List Nat) (p : (Nat × Int) × (Nat × Int)) :
+    (share s x p).length = ways s p.1.2 := by
+  unfold share ways; rw [List.length_map, List.length_range]
+
+/-- The most ways to share out what one guard lacks that are tried. -/
 def wide : Nat := 64
 
 /-- The most points tried. -/
 def points : Nat := 100
-
-/-- **How a search over shares ends**: numbers that every constraint accepts; a guard that lacks more than
-`wide` at a point; the number of points used up; or every branch tried, where `left` says whether one was left
-without being settled (a guard that pushes up three or more, or step M7's search still climbing). Only the first
-says anything about the constraints. -/
-inductive Shared where
-  | found (x : List Nat)
-  | tooWide (guard lacks : Nat) (reached : List Nat)
-  | spent
-  | tried (left : Bool)
-  deriving DecidableEq, Repr
-
-/-- The points on the stack, the first tried first: step M7's search from it, then the first constraint that
-fails there, shared out. -/
-def search (gs : List Con) : Nat → Bool → List (List Nat) → Shared
-  | _, left, [] => .tried left
-  | 0, _, _ :: _ => .spent
-  | n + 1, left, x :: xs =>
-    match solve (inClass gs) fuel x with
-    | .clash _ _ => search gs n left xs
-    | .climbing => search gs n true xs
-    | .least y =>
-      match gs.find? fun c => !c.holds y with
-      | none => .found y
-      | some c =>
-        match pairs? c.cs with
-        | none => search gs n true xs
-        | some p =>
-          let s := dot c.cs y + c.k
-          if wide < up s p.1.2 then .tooWide c.guard (up s p.1.2) y
-          else search gs n left (share s y p ++ xs)
-
-/-- **What is found satisfies every constraint.** -/
-theorem search_found {gs : List Con} : ∀ {n : Nat} {left : Bool} {xs : List (List Nat)} {y : List Nat},
-    search gs n left xs = .found y → Sol gs y
-  | n, _, [], _, h => by cases n <;> cases h
-  | 0, _, _ :: _, _, h => nomatch h
-  | n + 1, left, x :: xs, y, h => by
-    unfold search at h
-    split at h
-    · exact search_found h
-    · exact search_found h
-    · split at h
-      · rename_i hf; cases h
-        intro c hc; simpa using List.find?_eq_none.mp hf c hc
-      · split at h
-        · exact search_found h
-        · dsimp only at h
-          split at h
-          · cases h
-          · exact search_found h
-
-open Cleap.Source (Ctx Ty Tm Env) in
-/-- The search for a body, from zero. -/
-def shareOf {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Shared :=
-  let s := system (Cleap.Bridge.SumFibre.numIx ρ) 0 e
-  search s.2 points false [List.replicate s.1 0]
-
-open Cleap.Source (Ctx Ty Tm Env) in
-/-- The numbers found, outermost binder first: a proposal. -/
-def sharedPoint? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Option (List Nat) :=
-  match shareOf ρ e with
-  | .found x => some x.reverse
-  | _ => none
 
 end Cleap.Bridge.LeastPoint
