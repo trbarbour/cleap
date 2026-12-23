@@ -2,6 +2,7 @@ import Cleap.Bridge.NegTable
 import Cleap.Bridge.M5Fibre
 import Cleap.Bridge.M7One
 import Cleap.Bridge.M8Diff
+import Cleap.Bridge.M9Cases
 import Cleap.Bridge.M7Fixed
 import Cleap.Bridge.M7Alts
 import Cleap.Bridge.AbsCases
@@ -37,9 +38,11 @@ Restricted to one private binder at the top; anything else is refused by name in
 * `fixedAt?`, `valueClash` (step M7.1): with several private numbers of which the result reads one, the value
   fixes that one, and the guards clash with it in place.
 * `alternatives` (step M7.3): a term with choices, one certificate for each line of `Alts.lines`.
+* `guardsTree`, `valueTree` (step M9): a guard that pushes up two private numbers is shared out, and each way
+  refuted. Their search has a budget, so the library's search is exact only where `ValRoot.findExact` says.
 * `guardsClash` (step M7.2, X4): the guards have no common solution (`LeastPoint.clash?`). The one rule of
   this library with scope *no result*.
-* `libVal`, `valRootChecker`: the rules as a library with roots `valueGuard`, `outsideImage`,
+* `libVal`, `valRootSearch`: the rules as a library with roots `valueGuard`, `outsideImage`,
   `fibreCover` (scope
   *this value*) and its checker by root (no absence certificate: the scope is not *no result*).
 * `libXV`, `libXVChecker` (step A4): the extended absence library beside it (`RuleLib.sum`), the
@@ -52,7 +55,9 @@ namespace Cleap.Bridge.ValRule
 
 open Cleap.Source (Ctx Ty Tm Var Val Env Total Derives Le)
 open Cleap.Bridge.NEG4Absence (AbsRule atomFalse atomFalse_spec)
-open Cleap.Bridge.NegTable (RuleLib RootChecker TableChecker Scope)
+open Cleap.Bridge.NegTable (RuleLib RootSearch TableChecker Scope)
+open Cleap.Bridge.LeastPoint (Step treeCheck treeCheck_excl tree? tree?_ok tree?_exact treeSettled valueTreeCheck
+  valueTreeCheck_excl valueTree? valueTree?_ok valueTree?_exact valueTreeSettled)
 open Cleap.Bridge.SumFibre (End Fibre FibRead Piece fibre? readTwo readTwo_empty cover? cover?_ok
   cover?_of_coverOk coverOk coverOk_excl)
 
@@ -1366,6 +1371,8 @@ inductive LineCert where
   | valueClash (guard : Nat) (reached : List Nat)
   | guardsClash (guard : Nat) (reached : List Nat)
   | guardsCycle (start : Nat) (edges : List Nat)
+  | guardsTree (steps : List Step)
+  | valueTree (steps : List Step)
   deriving DecidableEq, Repr
 
 /-- The certificates of the value library. The decisions `valGuard` and `outImage` are the whole
@@ -1374,6 +1381,9 @@ last two name the guard that can't be met and the numbers reached, with the valu
 (`valueClash`, step M7.1) or for every value (`guardsClash`, step M7.2, X4). The check computes both again.
 `guardsCycle` (step M8.2, D4) is for every value too: a vertex and the numbers of the edges of a closed walk of
 positive weight among the guards that are differences (`Diff.guardEdges`, which the check builds).
+`guardsTree` (step M9.2) is a tree of cases, as the list of its nodes (`LeastPoint.treeCheck`): a guard that pushes
+up two private numbers is shared out, and each case refuted, for every value. `valueTree` (step M9.3) is one with
+the value's equation beside the guards, so it is about that value only.
 `alternatives` (step M7.3, X10) has one certificate for each alternative of a term with choices, in the
 order of `Alts.lines`, which the check computes from the term. -/
 inductive ValCert where
@@ -1383,6 +1393,8 @@ inductive ValCert where
   | valueClash (guard : Nat) (reached : List Nat)
   | guardsClash (guard : Nat) (reached : List Nat)
   | guardsCycle (start : Nat) (edges : List Nat)
+  | guardsTree (steps : List Step)
+  | valueTree (steps : List Step)
   | alternatives (lines : List LineCert)
   deriving DecidableEq, Repr
 
@@ -1394,6 +1406,8 @@ def LineCert.cert : LineCert → ValCert
   | .valueClash g us => .valueClash g us
   | .guardsClash g us => .guardsClash g us
   | .guardsCycle b is => .guardsCycle b is
+  | .guardsTree ss => .guardsTree ss
+  | .valueTree ss => .valueTree ss
 
 /-- A certificate of the library as a line's. -/
 def ValCert.line? : ValCert → Option LineCert
@@ -1403,19 +1417,22 @@ def ValCert.line? : ValCert → Option LineCert
   | .valueClash g us => some (.valueClash g us)
   | .guardsClash g us => some (.guardsClash g us)
   | .guardsCycle b is => some (.guardsCycle b is)
+  | .guardsTree ss => some (.guardsTree ss)
+  | .valueTree ss => some (.valueTree ss)
   | .alternatives _ => none
 
 theorem ValCert.line?_cert : ∀ {c : ValCert} {l : LineCert}, c.line? = some l → l.cert = c
   | .valueGuard, _, h | .outsideImage, _, h | .fibreCover _, _, h | .valueClash _ _, _, h
-  | .guardsClash _ _, _, h | .guardsCycle _ _, _, h => by cases h; rfl
+  | .guardsClash _ _, _, h | .guardsCycle _ _, _, h
+  | .guardsTree _, _, h | .valueTree _, _, h => by cases h; rfl
 
 /-- A certificate's root. -/
 def ValCert.root : ValCert → ValRoot
   | .valueGuard => .valueGuard
   | .outsideImage => .outsideImage
   | .fibreCover _ => .fibreCover
-  | .valueClash _ _ => .valueClash
-  | .guardsClash _ _ | .guardsCycle _ _ => .guardsClash
+  | .valueClash _ _ | .valueTree _ => .valueClash
+  | .guardsClash _ _ | .guardsCycle _ _ | .guardsTree _ => .guardsClash
   | .alternatives _ => .alternatives
 
 /-- A root's name. -/
@@ -1427,12 +1444,19 @@ def ValRoot.label : ValRoot → String
   | .guardsClash => "guardsClash"
   | .alternatives => "alternatives"
 
+/-- A tree's text: how many nodes it has, and how many of them are leaves, each a case refuted. -/
+def treeText (ss : List Step) : String :=
+  let leaves := (ss.filter fun s => match s with | .split _ _ => false | _ => true).length
+  s!"tree of {ss.length} nodes, {leaves} cases refuted"
+
 /-- A certificate's text: its root, and for a cover the guard of each piece. -/
 def ValCert.leafText : ValCert → String
   | .fibreCover ps => s!"fibreCover({", ".intercalate (ps.map fun p => s!"guard {p.guard}")})"
   | .valueClash g us => s!"valueClash(guard {g}, private numbers at least {", ".intercalate (us.map toString)})"
   | .guardsClash g us => s!"guardsClash(guard {g}, private numbers at least {", ".intercalate (us.map toString)})"
   | .guardsCycle _ is => s!"guardsClash(cycle of {is.length} differences)"
+  | .guardsTree ss => s!"guardsClash({treeText ss})"
+  | .valueTree ss => s!"valueClash({treeText ss})"
   | c => c.root.label
 
 /-- A certificate's text; for alternatives, the text of each line's. -/
@@ -1448,6 +1472,8 @@ def ValCert.leaf {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : V
   | .valueClash g us => Decidable.decide (valClash? ρ e v = some (g, us))
   | .guardsClash g us => Decidable.decide (Cleap.Bridge.LeastPoint.clash? ρ e = some (g, us))
   | .guardsCycle b is => Cleap.Bridge.Diff.cycleCheck ρ e b is
+  | .guardsTree ss => treeCheck ρ e ss
+  | .valueTree ss => valueTreeCheck ρ e v ss
   | .alternatives _ => false
 
 theorem ValCert.leaf_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
@@ -1458,6 +1484,8 @@ theorem ValCert.leaf_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : V
   | .valueClash _ _, h, hv => valClash?_excl (of_decide_eq_true h) hv
   | .guardsClash _ _, h, hv => Cleap.Bridge.LeastPoint.clash?_excl (of_decide_eq_true h) _ hv
   | .guardsCycle _ _, h, hv => Cleap.Bridge.Diff.cycleCheck_excl h _ hv
+  | .guardsTree _, h, hv => treeCheck_excl h _ hv
+  | .valueTree _, h, hv => valueTreeCheck_excl h hv
   | .alternatives _, h, _ => nomatch h
 
 /-- **One certificate for each line** (X10), in order: a list with a line left out, or with one too many, is
@@ -1526,13 +1554,13 @@ theorem ValCert.excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
 
 /-- The certificates of a line that read its guards only: they are about every value. -/
 def LineCert.guards : LineCert → Bool
-  | .guardsClash _ _ | .guardsCycle _ _ => true
+  | .guardsClash _ _ | .guardsCycle _ _ | .guardsTree _ => true
   | _ => false
 
-/-- **The scope of a certificate**: a clash or a cycle of the guards is about every value, and so are
+/-- **The scope of a certificate**: a clash, a cycle or a tree of the guards is about every value, and so are
 alternatives (step M8.1) where each line's certificate is one; the others are about one value. -/
 def ValCert.scope : ValCert → Scope
-  | .guardsClash _ _ | .guardsCycle _ _ => .noResult
+  | .guardsClash _ _ | .guardsCycle _ _ | .guardsTree _ => .noResult
   | .alternatives cs => if cs.all LineCert.guards then .noResult else .valueExcluded
   | _ => .valueExcluded
 
@@ -1540,6 +1568,7 @@ theorem LineCert.guards_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v 
     ∀ {c : LineCert}, c.guards = true → c.cert.leaf ρ e v = true → Cleap.Bridge.AbsRules.Excl ρ e
   | .guardsClash _ _, _, h => Cleap.Bridge.LeastPoint.clash?_excl (of_decide_eq_true h)
   | .guardsCycle _ _, _, h => Cleap.Bridge.Diff.cycleCheck_excl h
+  | .guardsTree _, _, h => treeCheck_excl h
 
 theorem ValCert.scope_alternatives {cs : List LineCert} (h : (ValCert.alternatives cs).scope = .noResult) :
     cs.all LineCert.guards = true := by
@@ -1553,6 +1582,7 @@ theorem ValCert.noResult {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Va
     ∀ {c : ValCert}, c.scope = .noResult → c.decide ρ e v = true → Cleap.Bridge.AbsRules.Excl ρ e
   | .guardsClash _ _, _, h => Cleap.Bridge.LeastPoint.clash?_excl (of_decide_eq_true h)
   | .guardsCycle _ _, _, h => Cleap.Bridge.Diff.cycleCheck_excl h
+  | .guardsTree _, _, h => treeCheck_excl h
   | .alternatives cs, hs, h => by
     have hall := ValCert.scope_alternatives hs
     intro w hw hd
@@ -1590,11 +1620,14 @@ theorem ValCert.scope_answers (c : ValCert) : c.scope ∈ c.root.answers := by
     · exact .head _
   | _ => exact .head _
 
-/-- **The guards' own certificate** for a term without choices: a clash, else a cycle of differences. -/
+/-- **The guards' own certificate** for a term without choices: a clash, else a cycle of differences, else a tree
+of cases. -/
 def guardsCert? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option LineCert :=
   match Cleap.Bridge.LeastPoint.clash? ρ e with
   | some p => some (.guardsClash p.1 p.2)
-  | none => (Cleap.Bridge.Diff.cycle? ρ e).map fun p => .guardsCycle p.1 p.2
+  | none => match Cleap.Bridge.Diff.cycle? ρ e with
+    | some p => some (.guardsCycle p.1 p.2)
+    | none => (tree? ρ e).map .guardsTree
 
 theorem guardsCert?_ok {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : LineCert} (h : guardsCert? ρ e = some c) :
     c.guards = true ∧ c.cert.root = .guardsClash ∧ ∀ v, c.cert.leaf ρ e v = true := by
@@ -1602,26 +1635,44 @@ theorem guardsCert?_ok {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : Line
   split at h
   · rename_i p hp; cases h
     exact ⟨rfl, rfl, fun _ => decide_eq_true hp⟩
-  · obtain ⟨p, hp, rfl⟩ := Option.map_eq_some_iff.mp h
-    exact ⟨rfl, rfl, fun _ => Cleap.Bridge.Diff.cycle?_ok hp⟩
+  · split at h
+    · rename_i p hp; cases h
+      exact ⟨rfl, rfl, fun _ => Cleap.Bridge.Diff.cycle?_ok hp⟩
+    · obtain ⟨ss, hs, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨rfl, rfl, fun _ => tree?_ok hs⟩
 
-theorem guardsCert?_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
-    ∀ {c : LineCert}, c.guards = true → c.cert.leaf ρ e v = true → (guardsCert? ρ e).isSome = true
-  | .guardsClash g us, _, h => by
-    have h' : Cleap.Bridge.LeastPoint.clash? ρ e = some (g, us) := of_decide_eq_true h
-    unfold guardsCert?; rw [h']; rfl
-  | .guardsCycle b is, _, h => by
-    unfold guardsCert?
-    split
-    · rfl
-    · rw [Option.isSome_map]; exact Cleap.Bridge.Diff.cycle?_isSome h
+/-- **Where the guards' search is exact** (step M9, D6): where the search by cases is settled and finds nothing, no
+certificate about every value checks. -/
+theorem guardsCert?_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} (hs : treeSettled ρ e = true)
+    (h0 : guardsCert? ρ e = none) : ∀ {c : LineCert}, c.guards = true → c.cert.leaf ρ e v = false := by
+  unfold guardsCert? at h0
+  split at h0
+  · cases h0
+  · rename_i hc
+    split at h0
+    · cases h0
+    · rename_i hd
+      have ht := Option.map_eq_none_iff.mp h0
+      intro c hg
+      cases c with
+      | guardsClash g us => exact decide_eq_false (by rw [hc]; exact nofun)
+      | guardsCycle b is =>
+        cases hl : Cleap.Bridge.Diff.cycleCheck ρ e b is with
+        | false => exact hl
+        | true =>
+          have := Cleap.Bridge.Diff.cycle?_isSome hl
+          rw [hd] at this; cases this
+      | guardsTree ss => exact tree?_exact hs ht ss
+      | _ => cases hg
 
 /-- The search of a root without alternatives: the decision, or the cover found (`SumFibre.cover?`). -/
 def ValRoot.leafFind {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : ValRoot → Option ValCert
   | .valueGuard => if valGuard ρ e v then some .valueGuard else none
   | .outsideImage => if outImage ρ e v then some .outsideImage else none
   | .fibreCover => (cover? ρ e v).map .fibreCover
-  | .valueClash => (valClash? ρ e v).map fun p => .valueClash p.1 p.2
+  | .valueClash => match valClash? ρ e v with
+    | some p => some (.valueClash p.1 p.2)
+    | none => (valueTree? ρ e v).map .valueTree
   | .guardsClash => (guardsCert? ρ e).map LineCert.cert
   | .alternatives => none
 
@@ -1642,9 +1693,13 @@ theorem ValRoot.leafFind_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {
     obtain ⟨ps, hp, rfl⟩ := Option.map_eq_some_iff.mp h
     exact ⟨rfl, cover?_ok hp⟩
   | .valueClash, c, h => by
-    change (valClash? ρ e v).map (fun p => ValCert.valueClash p.1 p.2) = some c at h
-    obtain ⟨p, hp, rfl⟩ := Option.map_eq_some_iff.mp h
-    exact ⟨rfl, decide_eq_true hp⟩
+    change (match valClash? ρ e v with
+      | some p => some (ValCert.valueClash p.1 p.2)
+      | none => (valueTree? ρ e v).map ValCert.valueTree) = some c at h
+    split at h
+    · rename_i p hp; cases h; exact ⟨rfl, decide_eq_true hp⟩
+    · obtain ⟨ss, hs, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨rfl, valueTree?_ok hs⟩
   | .guardsClash, c, h => by
     change (guardsCert? ρ e).map LineCert.cert = some c at h
     obtain ⟨l, hl, rfl⟩ := Option.map_eq_some_iff.mp h
@@ -1652,33 +1707,56 @@ theorem ValRoot.leafFind_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {
     exact ⟨h1, h2 v⟩
   | .alternatives, _, h => nomatch h
 
-/-- **The search is exact**: where a certificate of a root checks, the root's search finds one (for a
-cover, `SumFibre.cover?_of_coverOk`). -/
-theorem ValRoot.leafFind_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
-    ∀ {c : ValCert}, c.leaf ρ e v = true → (c.root.leafFind ρ e v).isSome = true
-  | .valueGuard, h => by
-    have h' : valGuard ρ e v = true := h
-    show (if valGuard ρ e v then some ValCert.valueGuard else none).isSome = true
-    rw [ite_eq_left h']; rfl
-  | .outsideImage, h => by
-    have h' : outImage ρ e v = true := h
-    show (if outImage ρ e v then some ValCert.outsideImage else none).isSome = true
-    rw [ite_eq_left h']; rfl
-  | .fibreCover ps, h => by
-    obtain ⟨ps', hp⟩ := cover?_of_coverOk h
-    show ((cover? ρ e v).map ValCert.fibreCover).isSome = true
-    rw [hp]; rfl
-  | .valueClash g us, h => by
-    have h' : valClash? ρ e v = some (g, us) := of_decide_eq_true h
-    show ((valClash? ρ e v).map _).isSome = true
-    rw [h']; rfl
-  | .guardsClash g us, h => by
-    show ((guardsCert? ρ e).map LineCert.cert).isSome = true
-    rw [Option.isSome_map]; exact guardsCert?_complete (c := .guardsClash g us) rfl h
-  | .guardsCycle b is, h => by
-    show ((guardsCert? ρ e).map LineCert.cert).isSome = true
-    rw [Option.isSome_map]; exact guardsCert?_complete (c := .guardsCycle b is) rfl h
-  | .alternatives _, h => nomatch h
+/-- **Where a root's search is proved exact**: always, but for the two that share out what a guard lacks, which are
+where that search is settled (step M9, D6). -/
+def ValRoot.leafExact {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : ValRoot → Bool
+  | .valueClash => valueTreeSettled ρ e v
+  | .guardsClash => treeSettled ρ e
+  | _ => true
+
+/-- **The search is exact there**: where it finds nothing, no certificate of the root checks (for a cover,
+`SumFibre.cover?_of_coverOk`). -/
+theorem ValRoot.leafFind_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {r : ValRoot}
+    (hx : r.leafExact ρ e v = true) (h0 : r.leafFind ρ e v = none) :
+    ∀ {c : ValCert}, c.root = r → c.leaf ρ e v = false := by
+  intro c hr
+  subst hr
+  cases c with
+  | valueGuard =>
+    change (if valGuard ρ e v then some ValCert.valueGuard else none) = none at h0
+    split at h0
+    · cases h0
+    · rename_i h; exact Bool.eq_false_iff.mpr h
+  | outsideImage =>
+    change (if outImage ρ e v then some ValCert.outsideImage else none) = none at h0
+    split at h0
+    · cases h0
+    · rename_i h; exact Bool.eq_false_iff.mpr h
+  | fibreCover ps =>
+    have h0 : cover? ρ e v = none := Option.map_eq_none_iff.mp h0
+    cases hc : coverOk ρ e v ps with
+    | false => exact hc
+    | true =>
+      obtain ⟨ps', hp⟩ := cover?_of_coverOk hc
+      rw [h0] at hp; cases hp
+  | valueClash g us =>
+    change (match valClash? ρ e v with
+      | some p => some (ValCert.valueClash p.1 p.2)
+      | none => (valueTree? ρ e v).map ValCert.valueTree) = none at h0
+    split at h0
+    · cases h0
+    · rename_i hc; exact decide_eq_false (by rw [hc]; exact nofun)
+  | valueTree ss =>
+    change (match valClash? ρ e v with
+      | some p => some (ValCert.valueClash p.1 p.2)
+      | none => (valueTree? ρ e v).map ValCert.valueTree) = none at h0
+    split at h0
+    · cases h0
+    · exact valueTree?_exact hx (Option.map_eq_none_iff.mp h0) ss
+  | guardsClash g us => exact guardsCert?_exact (v := v) (c := .guardsClash g us) hx (Option.map_eq_none_iff.mp h0) rfl
+  | guardsCycle b is => exact guardsCert?_exact (v := v) (c := .guardsCycle b is) hx (Option.map_eq_none_iff.mp h0) rfl
+  | guardsTree ss => exact guardsCert?_exact (v := v) (c := .guardsTree ss) hx (Option.map_eq_none_iff.mp h0) rfl
+  | alternatives _ => rfl
 
 /-- The roots that a line's search tries, in order. -/
 def lineRoots : List ValRoot := [.valueGuard, .outsideImage, .fibreCover, .valueClash, .guardsClash]
@@ -1694,16 +1772,24 @@ theorem lineCert?_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val
   rw [ValCert.line?_cert hl]
   exact (ValRoot.leafFind_sound hc).2
 
-theorem lineCert?_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {c : LineCert}
-    (h : c.cert.leaf ρ e v = true) : ∃ c', lineCert? ρ e v = some c' := by
-  obtain ⟨c', hc⟩ := Option.isSome_iff_exists.mp (ValRoot.leafFind_complete h)
-  refine Option.isSome_iff_exists.mp (List.findSome?_isSome_iff.mpr ⟨c.cert.root, ?_, ?_⟩)
-  · cases c <;> simp only [LineCert.cert, ValCert.root, lineRoots, List.mem_cons, true_or, or_true]
-  rw [hc]
-  have hr := (ValRoot.leafFind_sound hc).1
-  cases c' with
-  | alternatives _ => cases c <;> cases hr
-  | _ => rfl
+/-- Where a line's search is exact: where each of its roots' is. -/
+def lineExact {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Bool :=
+  lineRoots.all fun r => r.leafExact ρ e v
+
+theorem lineCert?_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} (hx : lineExact ρ e v = true)
+    (h0 : lineCert? ρ e v = none) (c : LineCert) : c.cert.leaf ρ e v = false := by
+  have hm : c.cert.root ∈ lineRoots := by
+    cases c <;> simp only [LineCert.cert, ValCert.root, lineRoots, List.mem_cons, true_or, or_true]
+  refine ValRoot.leafFind_exact (List.all_eq_true.mp hx _ hm) ?_ rfl
+  have h1 := List.findSome?_eq_none_iff.mp h0 _ hm
+  cases hf : c.cert.root.leafFind ρ e v with
+  | none => rfl
+  | some c' =>
+    rw [hf] at h1
+    have hr := (ValRoot.leafFind_sound hf).1
+    cases c' with
+    | alternatives _ => cases c <;> cases hr
+    | _ => cases h1
 
 /-- **The certificates of all lines**, where each has one. -/
 def linesCert? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (v : Val a) : List (List Bool × Tm Γ a) → Option (List LineCert)
@@ -1733,6 +1819,21 @@ theorem linesCert?_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {v : Val a} :
     obtain ⟨cs, hcs⟩ := linesCert?_complete fun q hq => h q (.tail _ hq)
     exact ⟨c :: cs, by simp only [linesCert?, hc, hcs]⟩
 
+/-- **A line that no certificate excludes**: its search is exact and finds none. -/
+def lineOpen {Γ : Ctx} {a : Ty} (ρ : Env Γ) (v : Val a) (p : List Bool × Tm Γ a) : Bool :=
+  lineExact ρ p.2 v && (lineCert? ρ p.2 v).isNone
+
+theorem linesOk_open {Γ : Ctx} {a : Ty} {ρ : Env Γ} {v : Val a} {ls : List (List Bool × Tm Γ a)}
+    (h : ls.any (lineOpen ρ v) = true) (cs : List LineCert) : linesOk ρ v ls cs = false := by
+  cases hc : linesOk ρ v ls cs with
+  | false => rfl
+  | true =>
+    obtain ⟨p, hp, ho⟩ := List.any_eq_true.mp h
+    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp ho
+    obtain ⟨c, -, hl⟩ := linesOk_mem hc p hp
+    rw [lineCert?_exact h1 (Option.isNone_iff_eq_none.mp h2) c] at hl
+    cases hl
+
 /-- **The search of a root**; for alternatives, one certificate for each line. -/
 def ValRoot.find {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : ValRoot → Option ValCert
   | .alternatives =>
@@ -1759,24 +1860,32 @@ theorem ValRoot.find_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : 
     · cases h
   | _ => exact leaf h
 
-theorem ValRoot.find_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {c : ValCert}
-    (h : c.decide ρ e v = true) : (c.root.find ρ e v).isSome = true := by
-  cases hl : c.line? with
-  | some l =>
-    rw [ValCert.decide_leaf (by rw [hl]; rfl)] at h
-    have h := ValRoot.leafFind_complete h
-    cases c <;> first | exact h | cases hl
-  | none =>
+/-- **Where a root's search is exact at an input** (step M9): where it finds a certificate; else where the search
+without choices is, and for alternatives where one of the lines is open for certain. -/
+def ValRoot.findExact {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) (r : ValRoot) : Bool :=
+  (r.find ρ e v).isSome || match r with
+    | .alternatives => decide ((Cleap.Bridge.Alts.lines e).length ≤ 1) ||
+        (Cleap.Bridge.Alts.lines e).any (lineOpen ρ v)
+    | r => r.leafExact ρ e v
+
+theorem ValRoot.find_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {r : ValRoot}
+    (hx : r.findExact ρ e v = true) (h0 : r.find ρ e v = none) (c : ValCert) (hr : c.root = r) :
+    c.decide ρ e v = false := by
+  have key : ∀ {l : LineCert}, c.line? = some l → r.leafExact ρ e v = true → r.leafFind ρ e v = none →
+      c.decide ρ e v = false := fun hl h1 h2 => by
+    rw [ValCert.decide_leaf (by rw [hl]; rfl)]
+    exact ValRoot.leafFind_exact h1 h2 hr
+  unfold ValRoot.findExact at hx
+  rw [h0] at hx
   cases c with
   | alternatives cs =>
-    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp h
-    obtain ⟨cs', h'⟩ := linesCert?_complete fun p hp => by
-      obtain ⟨c, _, hc⟩ := linesOk_mem h2 p hp
-      exact lineCert?_complete hc
-    show (if 1 < (Cleap.Bridge.Alts.lines e).length then
-      (linesCert? ρ v (Cleap.Bridge.Alts.lines e)).map ValCert.alternatives else none).isSome = true
-    rw [ite_eq_left (of_decide_eq_true h1), h']; rfl
-  | _ => cases hl
+    subst hr
+    show (Decidable.decide (1 < (Cleap.Bridge.Alts.lines e).length) &&
+      linesOk ρ v (Cleap.Bridge.Alts.lines e) cs) = false
+    rcases Bool.or_eq_true_iff.mp (show (Decidable.decide _ || List.any _ _) = true from hx) with h | h
+    · rw [decide_eq_false (Nat.not_lt.mpr (of_decide_eq_true h))]; rfl
+    · rw [linesOk_open h, Bool.and_false]
+  | _ => subst hr; exact key rfl hx h0
 
 /-- **The guards' certificates of all lines**, where each has one (step M8.1, D1). -/
 def linesGuards? {Γ : Ctx} {a : Ty} (ρ : Env Γ) : List (List Bool × Tm Γ a) → Option (List LineCert)
@@ -1800,14 +1909,9 @@ theorem linesGuards?_ok {Γ : Ctx} {a : Ty} {ρ : Env Γ} :
       exact ⟨⟨h1, h3⟩, fun v => ⟨h2 v, h4 v⟩⟩
     · cases h
 
-theorem linesGuards?_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} :
-    ∀ {ls : List (List Bool × Tm Γ a)}, (∀ p ∈ ls, ∃ c, guardsCert? ρ p.2 = some c) →
-      ∃ cs, linesGuards? ρ ls = some cs
-  | [], _ => ⟨[], rfl⟩
-  | p :: ps, h => by
-    obtain ⟨c, hc⟩ := h p (.head _)
-    obtain ⟨cs, hcs⟩ := linesGuards?_complete fun q hq => h q (.tail _ hq)
-    exact ⟨c :: cs, by simp only [linesGuards?, hc, hcs]⟩
+/-- A line whose guards no certificate refutes: their search is settled and finds none. -/
+def guardsOpen {Γ : Ctx} {a : Ty} (ρ : Env Γ) (p : List Bool × Tm Γ a) : Bool :=
+  treeSettled ρ p.2 && (guardsCert? ρ p.2).isNone
 
 /-- **The absence search of a root**: the clash of the guards; for a term with choices, that of each
 alternative (step M8.1). -/
@@ -1819,7 +1923,7 @@ def ValRoot.abs {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : ValRoot → Op
   | _ => none
 
 theorem LineCert.guards_scope : ∀ {c : LineCert}, c.guards = true → c.cert.scope = .noResult
-  | .guardsClash _ _, _ | .guardsCycle _ _, _ => rfl
+  | .guardsClash _ _, _ | .guardsCycle _ _, _ | .guardsTree _, _ => rfl
 
 theorem LineCert.decide_cert {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} (c : LineCert) :
     c.cert.decide ρ e v = c.cert.leaf ρ e v := by cases c <;> rfl
@@ -1841,40 +1945,65 @@ theorem ValRoot.abs_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : V
     · cases h
   | .valueGuard, h | .outsideImage, h | .fibreCover, h | .valueClash, h => nomatch h
 
-/-- **The absence search is exact**: where a certificate of scope *no result* checks, one is found. -/
-theorem ValRoot.abs_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
-    ∀ {c : ValCert}, c.scope = .noResult → c.decide ρ e v = true → (c.root.abs ρ e).isSome = true
-  | .guardsClash g us, _, h => by
-    show ((guardsCert? ρ e).map LineCert.cert).isSome = true
-    rw [Option.isSome_map]; exact guardsCert?_complete (v := v) (c := .guardsClash g us) rfl h
-  | .guardsCycle b is, _, h => by
-    show ((guardsCert? ρ e).map LineCert.cert).isSome = true
-    rw [Option.isSome_map]; exact guardsCert?_complete (v := v) (c := .guardsCycle b is) rfl h
-  | .alternatives cs, hs, h => by
-    have hall : cs.all LineCert.guards = true := ValCert.scope_alternatives hs
-    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp h
-    obtain ⟨cs', h'⟩ := linesGuards?_complete (ρ := ρ) (ls := Cleap.Bridge.Alts.lines e) fun p hp => by
-      obtain ⟨c, hc, hl⟩ := linesOk_mem h2 p hp
-      exact Option.isSome_iff_exists.mp (guardsCert?_complete (List.all_eq_true.mp hall c hc) hl)
-    show (if 1 < (Cleap.Bridge.Alts.lines e).length then
-      (linesGuards? ρ (Cleap.Bridge.Alts.lines e)).map ValCert.alternatives else none).isSome = true
-    rw [ite_eq_left (of_decide_eq_true h1), h']; rfl
+/-- Where the absence search of a root is exact at an input (step M9). -/
+def ValRoot.absExact {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (r : ValRoot) : Bool :=
+  (r.abs ρ e).isSome || match r with
+    | .guardsClash => treeSettled ρ e
+    | .alternatives => decide ((Cleap.Bridge.Alts.lines e).length ≤ 1) ||
+        (Cleap.Bridge.Alts.lines e).any (guardsOpen ρ)
+    | _ => true
 
-/-- Its checker by root: the root's search; an absence certificate from `guardsClash` and `alternatives`. -/
-def valRootChecker : RootChecker libVal where
+/-- **The absence search is exact there**: where it finds nothing, no certificate of scope *no result* checks. -/
+theorem ValRoot.abs_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {r : ValRoot}
+    (hx : r.absExact ρ e = true) (h0 : r.abs ρ e = none) :
+    ∀ c : ValCert, c.root = r → c.scope = .noResult → c.decide ρ e v = false := by
+  intro c hr hs
+  unfold ValRoot.absExact at hx
+  rw [h0] at hx
+  subst hr
+  cases c with
+  | guardsClash g us => exact guardsCert?_exact (v := v) (c := .guardsClash g us) hx (Option.map_eq_none_iff.mp h0) rfl
+  | guardsCycle b is => exact guardsCert?_exact (v := v) (c := .guardsCycle b is) hx (Option.map_eq_none_iff.mp h0) rfl
+  | guardsTree ss => exact guardsCert?_exact (v := v) (c := .guardsTree ss) hx (Option.map_eq_none_iff.mp h0) rfl
+  | alternatives cs =>
+    have hall : cs.all LineCert.guards = true := ValCert.scope_alternatives hs
+    show (Decidable.decide (1 < (Cleap.Bridge.Alts.lines e).length) &&
+      linesOk ρ v (Cleap.Bridge.Alts.lines e) cs) = false
+    rcases Bool.or_eq_true_iff.mp (show (Decidable.decide _ || List.any _ _) = true from hx) with h | h
+    · rw [decide_eq_false (Nat.not_lt.mpr (of_decide_eq_true h))]; rfl
+    · cases hc : linesOk ρ v (Cleap.Bridge.Alts.lines e) cs with
+      | false => rw [Bool.and_false]
+      | true =>
+        obtain ⟨p, hp, ho⟩ := List.any_eq_true.mp h
+        obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.mp ho
+        obtain ⟨c, hm, hl⟩ := linesOk_mem hc p hp
+        rw [guardsCert?_exact h1 (Option.isNone_iff_eq_none.mp h2) (List.all_eq_true.mp hall c hm)] at hl
+        cases hl
+  | _ => cases hs
+
+/-- **Its search by root**: an absence certificate comes from `guardsClash` and `alternatives`. Until step M9 it was
+exact at every input; a guard shared out is searched for within a budget, so now it says where it is. -/
+def valRootSearch : RootSearch libVal where
+  name := "valRootSearch (value library; exact where no guard is shared out, or the shares were settled)"
   find r ρ e v := ValRoot.find ρ e v r
   find_sound h := ValRoot.find_sound h
-  find_complete h := ValRoot.find_complete h
+  findExact r ρ e v := ValRoot.findExact ρ e v r
+  find_exact hx h c hc hadm := by
+    have hadm : c.decide _ _ _ = true := hadm
+    rw [ValRoot.find_exact hx h c hc] at hadm; cases hadm
   abs r ρ e := ValRoot.abs ρ e r
   abs_sound h := ValRoot.abs_sound h
-  abs_complete hs h := ValRoot.abs_complete hs (h .bot)
+  absExact r ρ e := ValRoot.absExact ρ e r
+  abs_exact hx h c hc hs hall := by
+    have hadm : c.decide _ _ .bot = true := hall .bot
+    rw [ValRoot.abs_exact hx h c hc hs] at hadm; cases hadm
 
 /-! ## A4.3, A4.4: the value rules composed with the extended absence library (step A4, T3, T5)
 
 `libXV` is the library of `#logic_neg_table` from step A4 on: the extended absence library (`libX`,
 step A3) beside the value guard. Its checker is the sum of two searches by root: the extended
-library's, directed by the enabled roots and value-free (`AbsCases.rsX`), and the value guard's,
-exact (`valRootChecker`). The absence request reads only the first summand's absence search, so a
+library's, directed by the enabled roots and value-free (`AbsCases.rsX`), and the value library's
+(`valRootSearch`). The absence request reads only the first summand's absence search, so a
 success about one value never answers a request about existence (T4). Step R3's compatibility
 library (`libAV`, `libAVChecker`) was retired in step A5, its tests moved to `Cleap/Bridge/A5Tests.lean` (T4). -/
 
@@ -1893,7 +2022,7 @@ instance : Repr libXV.Cert := inferInstanceAs (Repr (Cleap.Bridge.AbsCases.CertX
 theorem libVal_scope {c : libVal.Cert} (h : libVal.scope c = .noResult) :
     libVal.root c = ValRoot.guardsClash ∨ libVal.root c = ValRoot.alternatives :=
   match c, h with
-  | .guardsClash _ _, _ | .guardsCycle _ _, _ => .inl rfl
+  | .guardsClash _ _, _ | .guardsCycle _ _, _ | .guardsTree _, _ => .inl rfl
   | .alternatives _, _ => .inr rfl
 
 /-! ## A5.1: the published inventory of `libXV` (Z1) -/
@@ -1904,10 +2033,14 @@ def ValRoot.all : List ValRoot := [.valueGuard, .outsideImage, .fibreCover, .val
 theorem ValRoot.mem_all (r : ValRoot) : r ∈ ValRoot.all := by cases r <;> decide
 
 open Cleap.Bridge.NegTable (RuleRow) in
-/-- A row of the value library: exact at every input (`valRootChecker` decides each root). -/
+/-- A row of the value library: exact at every input unless it says otherwise (`ValRoot.findExact`). -/
 def rowV (r : ValRoot) (ctor : Lean.Name) (demand evidence : String) : RuleRow ValRoot :=
   { root := r, ctor, applies := "the output, for one requested value", printed := r.label, demand,
     evidence, exact := Cleap.Bridge.AbsCases.ExactKind.always.text }
+
+/-- Where the rules that share out what a guard lacks are exact (step M9). -/
+def exactShared : String :=
+  "at an input where no guard pushes up two private numbers, or the search by cases ends with an answer"
 
 open Cleap.Bridge.NegTable (RuleRow) in
 /-- **The value rules, by root** (Z1). -/
@@ -1925,19 +2058,27 @@ def rowsVal : ValRoot → List (RuleRow ValRoot)
   | .valueClash => [{ rowV .valueClash ``ValCert.valueClash
       "two or more private numbers first, then guards, then a sum that reads exactly one of them: the value fixes it, and raising the others from zero reaches a guard that nothing can raise (`LeastPoint.clashAt?`)"
       "leaf: with that number every choice of the others fails a guard, so the value is not an output" with
-      printed := "valueClash(guard, numbers)" }]
+      printed := "valueClash(guard, numbers)", exact := exactShared },
+    { rowV .valueClash ``ValCert.valueTree
+      "as for `guardsClash`'s tree, with the result at most and at least the value beside the guards; where the result is one private number, or one and a constant (`LeastPoint.valueTree?`)"
+      "a tree of cases, each a guard shared out or a leaf refuted with the numbers reached; with the value's equation there is no solution, so the value is not an output; other values may be" with
+      printed := "valueClash(tree of n nodes, m cases refuted)", exact := exactShared }]
   | .guardsClash => [{ rowV .guardsClash ``ValCert.guardsClash
       "private numbers first, then guards: raising from zero only what the guards that push up at most one unknown force up reaches a guard that nothing can raise (`LeastPoint.clash?`, in a fixed number of steps)"
       "leaf: every solution has at least the numbers reached, where that guard fails for good, so there is no output" with
-      applies := "the guards together", printed := "guardsClash(guard, numbers)" },
+      applies := "the guards together", printed := "guardsClash(guard, numbers)", exact := exactShared },
     { rowV .guardsClash ``ValCert.guardsCycle
       "private numbers first, then guards: those that are differences (`x + k ≤ y`, `k ≤ y`, `x ≤ k`) contain a closed walk of positive weight, which a search of as many rounds as there are vertices finds wherever they have no solution (`Diff.cycle?`)"
       "leaf: round the cycle a private number, or zero, is at least itself and more, so there is no output" with
-      applies := "the guards together", printed := "guardsClash(cycle of n differences)" }]
+      applies := "the guards together", printed := "guardsClash(cycle of n differences)", exact := exactShared },
+    { rowV .guardsClash ``ValCert.guardsTree
+      "private numbers first, then guards: one that pushes up two unknowns lacks something at the numbers that must be reached; each way to share that between the two (at most 64) is refuted in turn, from the numbers it gives, by a guard that nothing can raise, a cycle, or by sharing out again (`LeastPoint.tree?`, at most 100 numbers tried)"
+      "a tree of cases: the check computes every way itself and asks for a refutation of each, in order; every solution is above one of them, so there is no output" with
+      applies := "the guards together", printed := "guardsClash(tree of n nodes, m cases refuted)", exact := exactShared }]
   | .alternatives => [{ rowV .alternatives ``ValCert.alternatives
       "a term with choices: each of its alternatives (`Alts.lines`: the choices decided along a path, a shared choice once) is a guarded result without choices, and one of the other value rules applies to it; for *no result*, `guardsClash` to each"
       "one certificate for each alternative, in order: no alternative gives the value, so it is not an output; where each is a clash of the guards, there is no output" with
-      printed := "alternatives(certificate, …)" }]
+      printed := "alternatives(certificate, …)", exact := "at an input where it finds a certificate for each alternative, or one alternative has none for certain" }]
 
 open Cleap.Bridge.NegTable (RuleRow) in
 open Cleap.Bridge.AbsCases (RootX rowsX) in
@@ -1963,7 +2104,7 @@ as the second summand. -/
 def rsXV (P : Cleap.Bridge.AbsCases.Proposer) (hints : List Cleap.Bridge.AbsCases.CertX := [])
     (two : Option (PLift (Cleap.Bridge.AbsCases.SupportTwo P)) := none) (share : Bool := true) :
     RootSearch libXV :=
-  (Cleap.Bridge.AbsCases.rsX P hints two share).sum valRootChecker.toSearch
+  (Cleap.Bridge.AbsCases.rsX P hints two share).sum valRootSearch
 
 /-- **The checker of `#logic_neg_table`** (step A4, T5): the sum's search by root, with the proposer
 of pairs; exact at an input where every enabled root's search is (the value guard always; the

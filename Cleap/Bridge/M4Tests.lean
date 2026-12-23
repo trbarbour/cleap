@@ -296,7 +296,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  valueClash,
  guardsClash,
  alternatives]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash, alternatives; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; valueClash, guardsClash and alternatives where no guard is shared out between two unknowns or that search ended, step M9; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M4Tests.maxLo.pubs and the opened body Cleap.Bridge.M4Tests.maxLo.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.M4Tests.maxLo.witness?, the result of the first alternative whose guards have a least solution, at those private numbers (found by raising them from zero, then checked), passed to Cleap.Bridge.M4Tests.maxLo.replyAny after a supplied one; nothing found says nothing by itself, so Cleap.Bridge.M4Tests.maxLo.witness?_complete is not emitted
 value rules: [valueGuard,

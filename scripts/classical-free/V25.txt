@@ -1,0 +1,4 @@
+# Step V25 (doc/TASK-V25.md): who may lift refusal G3.
+Cleap/Bridge/V25After.lean
+Cleap/Bridge/V25Before.lean
+Cleap/Bridge/V25Without.lean
