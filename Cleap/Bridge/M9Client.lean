@@ -39,8 +39,8 @@ namespace Cleap.Bridge.M9Client
 #logic_graph nested public k h
 #logic_neg_table nested rules [guardAtom, letFree, guardsClash]
 
-/-- `1 ≤ a + b`, where `c` and `d` push each other up by `a` and by `b`. In each case one of the two is at least 1, but a
-guard with a sum is no difference, so no cycle is found. -/
+/-- `1 ≤ a + b`, where `c` and `d` push each other up by `a` and by `b`. In each case one of the two is at least 1.
+A guard with a sum is no difference, but with that bound it gives one, which closes a cycle (step M10.1). -/
 @[logic] def chase : N :=
   let a : N := free; let b : N := free; let c : N := free; let d : N := free
   atom!(1 ≤ a + b) &> atom!(c + a ≤ d) &> atom!(d + b ≤ c) &> Cleap.Std.add c d

@@ -1,6 +1,5 @@
 import Cleap.Bridge.M6Member
 import Cleap.Bridge.M7Fixed
-import Cleap.Bridge.M8Diff
 import Cleap.Bridge.M9Cases
 
 /-!
@@ -16,7 +15,8 @@ each. Where a guard relates them, the least numbers that satisfy the guards are 
 * `least_decides` (H2): at a total input, where every guard pushes up at most one private number, the
   result is a sum and the search ends, there is a witness or a clash of the guards.
 * `source`: the laws of steps R4 and M5 where they apply, else the least numbers; where those fail, the least
-  numbers of the guards that are differences (step M8.2), then the shares of a guard that pushes up two (M8.3).
+  numbers of the guards that are differences (step M8.2), then the shares of a guard that pushes up two (M8.3),
+  and a trial of some of them where they are too many (M10.2).
 * `why?` (X5): why a request for any result has no answer.
 * `leftOut?` (step M9.4): a rule that the table leaves out and that would answer, named only after it was run.
 -/
@@ -474,7 +474,7 @@ def Why.render (names : List String) : Why → String
 /-- One node of a tree in words, indented by its depth; `names` are those of the private unknowns, outermost first. -/
 def rowText (names : List String) : Row → String
   | .clash d g us => s!"{pad d}{who g} fails at {NegTable.numbersText names us} and above"
-  | .cycle d es => s!"{pad d}the guards contradict one another: {Cleap.Bridge.Diff.cycleText names.reverse es}"
+  | .cycle d es us => s!"{pad d}from {NegTable.numbersText names us} on, the guards contradict one another: {Cleap.Bridge.Diff.cycleText names.reverse es}"
   | .split d g l w us => s!"{pad d}{who g} lacks {l} at {NegTable.numbersText names us}, shared between two private unknowns in {w} ways, each refuted:"
 where
   pad (d : Nat) : String := "".pushn ' ' (2 * d + 2)

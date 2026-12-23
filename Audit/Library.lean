@@ -261,6 +261,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to an approximant, atoms read as arithmetic (step U1.4)"),
     (`Cleap.Bridge.GraphTele, "the private bindings as one typed telescope: realisation, soundness, coverage (steps G9.2, G9.4)"),
     (`Cleap.Bridge.LinBounds, "unary bounds and their complement, the bound of a linear relation; from the examples of steps NEG3 and NEG4 (step R2.6)"),
+    (`Cleap.Bridge.M10Edges, "a guard that is a difference once lower bounds are known, and the cycles among a term's guards (step M10.1)"),
     (`Cleap.Bridge.M5Fibre, "the recognised sum, the fibre of a sum of two private numbers as data, and its checked covers (step M5)"),
     (`Cleap.Bridge.M7Alts, "a term with choices as a list of terms without: one for each path of decisions, a shared choice decided once (step M7.3)"),
     (`Cleap.Bridge.M7Fixed, "a sum that reads one of several private numbers, which the requested value fixes (step M7.1)"),
