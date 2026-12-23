@@ -34,6 +34,7 @@ doc/TASK-R4.md; Fable's ruling 1 on R4 (`/mnt/project-files/r4/fable-ruling.md`)
 * **The successor** (S7): `let y := free; guard (y ≤ 2); succ y` at 0 (outside), 4 (preimage 3, the
   guard fails), 2 (a result). Value rules where the reader reads nothing certify no value, and the command says so by name
   (Fable's fallback: the refusal tripped step A4's tables).
+* **I17D.** The text of a value (`valText`), at every constructor.
 -/
 
 open Cleap.Std (N)
@@ -345,6 +346,18 @@ cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show mutLo.reply m31v2all run3
+
+/-! ### The text of a value (`valText`, one recursion since step I17D)
+
+Every constructor, an undefined number under successors, and a count that starts again at each side of a pair. -/
+
+#guard valText (.bot : Val .nat) = "⊥"
+#guard valText (.pair .zero .one) = "(0b, 1b)"
+#guard valText .nzero = "0"
+#guard valText (.succ (.succ (.succ .nzero))) = "3"
+#guard valText (.succ .bot) = "⊥ + 1"
+#guard valText (.succ (.succ .bot)) = "⊥ + 2"
+#guard valText (.pair (.succ (.succ .nzero)) (.pair (.succ .bot) .nzero)) = "(2, (⊥ + 1, 0))"
 
 /-! ## Axioms (acceptance 2: no classical axiom) -/
 
