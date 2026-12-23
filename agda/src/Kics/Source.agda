@@ -23,3 +23,9 @@ share e body = body e
 
 infix 0 share
 syntax share e (λ x → b) = bind x ⇐ e inn b
+
+-- Says that this occurrence of a call is an evaluation of its own. A call that
+-- can choose and occurs twice is refused without it, since such a pair may also
+-- come from a `let`.
+fresh : {A : Set} → A → A
+fresh e = e

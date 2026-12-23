@@ -13,4 +13,4 @@ open import Kics.Examples
 bad : Nat → Nat
 bad n = let x = upTo n in x + (bind y ⇐ 1 inn (y + x))
 
-unquoteDecl badᴸ = liftFun refuse-copies Γ₂ (quote bad) badᴸ
+unquoteDecl badᴸ = liftFun Γ₂ (quote bad) badᴸ

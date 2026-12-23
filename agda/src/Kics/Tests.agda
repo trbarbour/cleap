@@ -39,6 +39,9 @@ ignored-failure-ok = refl
 shared-pair-ok : search 1 [] (observePair (sharedPairᴸ [])) ≡ outcome ((0 , 0) ∷ (1 , 1) ∷ []) exhausted
 shared-pair-ok = refl
 
+contracted-ok : numbers 1 contractedᴸ ≡ outcome (0 ∷ 2 ∷ []) exhausted
+contracted-ok = refl
+
 -- Structural recursion.
 recursion-ok : numbers 3 upToThreeᴸ ≡ outcome (3 ∷ 2 ∷ 1 ∷ 0 ∷ []) exhausted
 recursion-ok = refl
@@ -74,4 +77,4 @@ generated : List String
 generated = shown Natᴸ ∷ shown Pairᴸ ∷ shown coinᴸ ∷ shown oneᴸ ∷ shown _+ᴸ_ ∷ shown upToᴸ
   ∷ shown twiceᴸ ∷ shown doubleᴸ ∷ shown sharedCoinᴸ ∷ shown freshCoinsᴸ ∷ shown sharedByCallᴸ
   ∷ shown ignoredCoinᴸ ∷ shown ignoredFailureᴸ ∷ shown sharedPairᴸ ∷ shown doubleRecᴸ
-  ∷ shown upToThreeᴸ ∷ shown failedSumᴸ ∷ []
+  ∷ shown contractedᴸ ∷ shown differentBindersᴸ  ∷ shown upToThreeᴸ ∷ shown failedSumᴸ ∷ []

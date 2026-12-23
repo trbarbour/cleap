@@ -7,7 +7,7 @@ Source: `doc/TASK-CA1.md`, `doc/STREAMS.md` (Tim, PR 370). Report `doc/reports/R
 | `agda/toolchain.nix` | Brief, "Compare two routes": versions pinned, clean environment | `check.sh` enters it and nothing else |
 | `Kics.Source`: `_⁇_`, `failure`, `share`, opaque where the host's equation would be false | L11 | `Kics.Sharing` |
 | `Kics.Lift`: `liftData`, `liftFun`, typed refusals, `shown` | Brief 1; L3, L5, L6, L9 | The host's own checks; `expected/generated.txt`; `test/refused/` |
-| `Copies`, `firstCopy`, `reaches`: refusal of a copied choice | Brief 2; L5 | `LetShared`, `CopyUnderBinder`; `let-goes-wrong` shows the fault it prevents |
+| `Copies`, `firstCopy`, `reaches`: refusal of a copied choice | Brief 2; L5 | `LetShared`, `CopyUnderBinder`, `CopyWithBinder`, `CopyBesideFresh`, `CopyInsideFresh`, `FreshVariable`; accepted: `differentBinders`; `let-goes-wrong` shows the fault it prevents |
 | `Kics.Runtime`: `Derivation`, `search`, `sound`, `complete` | Brief 3; L13 | Agda |
 | `Verdict`, `NoAnswer`, `absence` | Brief 3; L19: a cut never establishes absence | `CutIsNotAbsence`, `failed-sum-absent`, `coin-has-answer` |
 | `Kics.Tests` | Contract, by normalisation | `refl` |
@@ -23,7 +23,7 @@ The script was tried on four faults put in by hand: a warning in a source file, 
 
 **Sharing by a constant.** Agda's `let` was rejected because reflection can't see it; `with` because it names an auxiliary function and drags matching in; a source-text front end because the pilot asks about reflection.
 
-**Refuse copies by default.** Accepting them silently gives wrong answers for `let`. Always treating them as shared gives wrong answers for `coin + coin`. The two can't be told apart, so the writer decides. The test compares variables counted from the outside, so a copy moved under a binder is recognised. Any doubt about whether a call can choose leads to a refusal.
+**Refuse copies by default.** Accepting them silently gives wrong answers for `let`. Always treating them as shared gives wrong answers for `coin + coin`. The two can't be told apart, so the writer decides. The test compares free variables counted from the outside and variables bound inside the copy counted from the inside (corrected after `doc/REVIEW-CA0-CA1.md`), so a copy moved under a binder is recognised. The writer decides at one occurrence, with `fresh`, and not for a whole declaration: a waiver on the declaration would also have covered a binding lost later. Any doubt about whether a call can choose leads to a refusal.
 
 **Lifting is a pure function** from what was read to a refusal or clauses. Only reading, defining and printing act. What was lifted before is an argument and not a hidden table.
 
