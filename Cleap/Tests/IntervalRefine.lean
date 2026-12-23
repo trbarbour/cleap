@@ -165,4 +165,22 @@ theorem s6_radius4 : s6Rows 4 = true := by decide +kernel
 
 theorem s6_radius2 : s6Rows 2 = true := by decide +kernel
 
+/-! ## The axioms of the converted files (pinned)
+
+Moved from `KicsLean.IntervalRefine` and `KicsLean.ExtremalCloser`: `#print axioms` is refused in a file with a `module` header (step I18). -/
+
+/-- info: 'KicsLean.Linear.solveW_interval_refines' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.solveW_interval_refines
+/-- info: 'KicsLean.Linear.boxStep_unknown_of_intervalCloser' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.boxStep_unknown_of_intervalCloser
+/-- info: 'KicsLean.Linear.interval_first_model_index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.interval_first_model_index
+
+/-- info: 'KicsLean.Linear.extremal_iff_interval' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.extremal_iff_interval
+/-- info: 'KicsLean.Linear.solveW_extremal_eq_interval' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.solveW_extremal_eq_interval
+/-- info: 'KicsLean.Linear.refProgress_crossing_extremal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.refProgress_crossing_extremal
+
 end Cleap.Tests.IntervalRefine

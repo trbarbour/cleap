@@ -26,12 +26,6 @@ open Linear
 
 /-! ## Progress -/
 
-/-- **`Progress solver`**: every satisfiable list of atoms gets a checked model from some fuel on
-(C4). -/
-def Progress (solver : List Atom → Verdict) : Prop :=
-  ∀ Γ : List Atom, (∃ ρ, Linear.Models ρ Γ) →
-    ∃ f₀, ∀ f, f₀ ≤ f → ∃ m, (solve solver f Γ).findSome? Leaf.modelOf = some m
-
 theorem all_closed_false_of_model : ∀ {ls : List Leaf} {m : List Int},
     ls.findSome? Leaf.modelOf = some m → ls.all Leaf.isClosed = false
   | [], _, h => nomatch h
