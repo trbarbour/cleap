@@ -312,6 +312,52 @@ theorem graphSound_of_readers_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : I
   graphSound_of_tele hX T hG ht hP fun n σ b hσ h =>
     Derives.guard_iff.mpr (.inr ⟨sG n σ hσ h.1, sR n σ b hσ h.2⟩)
 
+/-- **Coverage over a telescope, from a value at some fuel** (step G15.1): the premise asks of a body that
+derives a total value in the realisation only that the program has it at **some** fuel, so it serves a
+program that spends fuel before it posts (`graphCovers_of_tele` is the case of the same fuel). At every public assignment of the
+domain, every value of the graph of `T.wrap e` is represented late at a valuation of the domain
+agreeing with it on the interface: the telescope's realisation of the domain's witness
+(`realise_tele`). -/
+theorem graphCovers_of_tele_fuel {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : Interface}
+    {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) (T : Tele Δ Γ)
+    {e : Tm Γ c}
+    (sch : ISchedule) (hR : ResourceProgress sch) (hLf : LeafProgress sch) (P : Refining α)
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
+    (hK : ∀ n σ, KeyCons (β := β) σ (P.run n Supply.root))
+    (hL : ∀ n, LegalS S [] (P.run n Supply.root)) {A : Nat}
+    (hA : ∀ n, BBranching S (P.run n Supply.root) A)
+    (hext : ∀ n₀ σ₀ ρ (w : β), OK S σ₀ → overTele X pub T n₀ σ₀ ρ → Derives ρ e (Faithful.enc w) →
+      ∃ n σ, PubExt X (Dom S X) pub n₀ σ₀ n σ ∧ OK S σ ∧ Env.Le ρ (T.env (pub n) σ))
+    (hk : ∀ n σ (w : β), OK S σ → Derives (T.env (pub n) σ) e (Faithful.enc w) →
+      ∃ m, JointSem.semA σ (P.run m Supply.root) = .value w) :
+    GraphCovers (Dom S X) (envQuery X pub hX (T.wrap e))
+      (LateRep S sch P.run scalarView) := by
+  rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
+  obtain ⟨b, rfl⟩ := Faithful.onto (β := β) hv
+  have hσ₀ : OK S σ₀ := hadm
+  have hd₀ : Derives (pub 0 σ₀) (T.wrap e) (Faithful.enc b) := hX 0 0 ρ σ₀ hag₀ ▸ hd
+  obtain ⟨ρ', ho, hgd⟩ := (T.derives_wrap_iff _ _ _).mp hd₀
+  obtain ⟨n₁, σ, hx, hσ, hle⟩ := hext 0 σ₀ ρ' b hσ₀ ⟨hcan, ho⟩ hgd
+  obtain ⟨n, hs⟩ := hk n₁ σ b hσ (hgd.env_mono hle)
+  have hs' : BranchTerm.semA σ (P.run n Supply.root) = .value b :=
+    (LawfulJoint.semA_eq σ _).trans hs
+  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
+    (KicsLean.LegalS.refsLegal (hL n)) hσ.1 hσ.2 hs'
+  have hw : scalarView σ b = some (Faithful.enc b) := rfl
+  refine ⟨σ, hx.dom, hag₀.trans hx.agree, fun slice => ⟨?_, ?_⟩⟩
+  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD (fun _ => hLf)
+    refine ⟨J, fun j hj => ?_⟩
+    obtain ⟨k, hk', hH⟩ := hJ j hj
+    exact ⟨_, hk', ⟨k, rfl⟩, hH, _, hI, hw⟩
+  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht (fun m _ => hA m) hD
+      (fun _ => hLf)
+    refine ⟨J, fun k hk' => ?_⟩
+    rcases hJ k hk' with ⟨j, m', hj, hjk, hm'⟩ | ⟨hx', hc'⟩
+    · exact .inl ⟨j, _, hj, hjk, hm', ⟨m', rfl⟩, hD.1.holds_end, _, hI, hw⟩
+    · obtain ⟨c', hc'', hH, hI', m', hl⟩ := hc' _ hI
+      exact .inr ⟨hx', c', hc'', ⟨m', hl⟩, hH, _, hI', hw⟩
+
 /-- **Coverage over a telescope, for any body** (step G11.1, Y1): at every public assignment of the
 domain, every value of the graph of `T.wrap e` is represented late at a valuation of the domain
 agreeing with it on the interface: the telescope's realisation of the domain's witness
@@ -331,32 +377,9 @@ theorem graphCovers_of_tele {S : KicsLean.TypingCtx} {Δ Γ : Ctx} {X : Interfac
       ∃ n σ, PubExt X (Dom S X) pub n₀ σ₀ n σ ∧ OK S σ ∧ Env.Le ρ (T.env (pub n) σ))
     (hk : ∀ n σ (w : β), OK S σ → Derives (T.env (pub n) σ) e (Faithful.enc w) → R n σ w) :
     GraphCovers (Dom S X) (envQuery X pub hX (T.wrap e))
-      (LateRep S sch P.run scalarView) := by
-  rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
-  obtain ⟨b, rfl⟩ := Faithful.onto (β := β) hv
-  have hσ₀ : OK S σ₀ := hadm
-  have hd₀ : Derives (pub 0 σ₀) (T.wrap e) (Faithful.enc b) := hX 0 0 ρ σ₀ hag₀ ▸ hd
-  obtain ⟨ρ', ho, hgd⟩ := (T.derives_wrap_iff _ _ _).mp hd₀
-  obtain ⟨n, σ, hx, hσ, hle⟩ := hext 0 σ₀ ρ' b hσ₀ ⟨hcan, ho⟩ hgd
-  have hr := hk n σ b hσ (hgd.env_mono hle)
-  have hs : JointSem.semA σ (P.run n Supply.root) = .value b := (hP n σ b hσ).mpr hr
-  have hs' : BranchTerm.semA σ (P.run n Supply.root) = .value b :=
-    (LawfulJoint.semA_eq σ _).trans hs
-  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
-    (KicsLean.LegalS.refsLegal (hL n)) hσ.1 hσ.2 hs'
-  have hw : scalarView σ b = some (Faithful.enc b) := rfl
-  refine ⟨σ, hx.dom, hag₀.trans hx.agree, fun slice => ⟨?_, ?_⟩⟩
-  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD (fun _ => hLf)
-    refine ⟨J, fun j hj => ?_⟩
-    obtain ⟨k, hk', hH⟩ := hJ j hj
-    exact ⟨_, hk', ⟨k, rfl⟩, hH, _, hI, hw⟩
-  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht (fun m _ => hA m) hD
-      (fun _ => hLf)
-    refine ⟨J, fun k hk' => ?_⟩
-    rcases hJ k hk' with ⟨j, m', hj, hjk, hm'⟩ | ⟨hx', hc'⟩
-    · exact .inl ⟨j, _, hj, hjk, hm', ⟨m', rfl⟩, hD.1.holds_end, _, hI, hw⟩
-    · obtain ⟨c', hc'', hH, hI', m', hl⟩ := hc' _ hI
-      exact .inr ⟨hx', c', hc'', ⟨m', hl⟩, hH, _, hI', hw⟩
+      (LateRep S sch P.run scalarView) :=
+  graphCovers_of_tele_fuel hX T sch hR hLf P hG ht hK hL hA hext
+    fun n σ w hσ d => ⟨n, (hP n σ w hσ).mpr (hk n σ w hσ d)⟩
 
 /-- **C4, coverage over a telescope**: at every public assignment of the domain, every value of the
 graph of `T.wrap (c &> e)` is represented late at a valuation of the domain agreeing with it on the

@@ -134,8 +134,24 @@ def leadingUnknowns (q : Name) : MetaM (Array Name) := do
   return out
 
 /-- Step G10.2: the names of all the leading bindings of `q`'s skeleton (`free` or not, e.g. a shared
-choice), outermost first. -/
-def leadingBinders (q : Name) : MetaM (Array Name) := skeletonBinders q
+choice), outermost first. Since step G15.1 a `match` on a pair counts as the binding that the source term
+has for it (another name of the pair), and the names go on in its body, so that they stay in step with the
+source term's bindings. -/
+def leadingBinders (q : Name) : MetaM (Array Name) := do
+  let some v := ((← getEnv).find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+  let mut v := v
+  let mut out := #[]
+  repeat
+    if let .letE n _ _ b _ := v then
+      out := out.push n
+      v := b
+    else
+      let some m ← matchMatcherApp? v | break
+      let (some alt, 1, 1) := (m.alts[0]?, m.alts.size, m.discrs.size) | break
+      let .lam _ _ (.lam _ _ b _) _ := alt | break
+      out := out.push `p
+      v := b
+  return out
 
 /-- The leading `let` bindings of the skeleton whose value is a binary choice `a <|> b` (step G10). -/
 def leadingChoices (q : Name) : MetaM (Array Name) := do
@@ -1374,7 +1390,12 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   let searched := kinds.filter (·.searched)
   -- Step G10.2: a shared choice takes the nested form even when it is the only private binder.
   match single with
-  | none => unless searched.length ≥ 2 || kinds.any (·.isChoice) do return none
+  -- Step G15.2: and so does one unknown after a deterministic binding (`let c := 2; let x := free; …`).
+  | none =>
+    let detFirst := match kinds with
+      | .det :: ks => ks.any (·.searched)
+      | _ => false
+    unless searched.length ≥ 2 || detFirst || kinds.any (·.isChoice) do return none
   | some _ => unless kinds.any (·.isUndef) || (← branchesF 100000 body) do return none
   let privNames := match single with
     | some y => if privNames.isEmpty then List.replicate kinds.length y else privNames

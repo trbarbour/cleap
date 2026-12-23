@@ -1,0 +1,5 @@
+# Step G15 (doc/TASK-G15.md): the opening of an unknown pair, the reader of numbers, and their tests.
+Cleap/Bridge/G15Open.lean
+Cleap/Bridge/G15Atom.lean
+Cleap/Bridge/G15Pairs.lean
+Cleap/Bridge/G15Numbers.lean

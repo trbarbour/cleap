@@ -55,7 +55,7 @@ set_option cleap.messages.long true in
 info: #logic_derive_claims Cleap.Bridge.G14NoSupply.det:
   certified: det.certified
   sound: det.sound
-  covered: det.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: det.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: det.correct
 -/
 #guard_msgs in
@@ -65,7 +65,7 @@ info: #logic_derive_claims Cleap.Bridge.G14NoSupply.det:
 info: #logic_derive_claims Cleap.Bridge.G14NoSupply.none':
   certified: none'.certified
   sound: none'.sound
-  covered: none'.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  covered: none'.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf; no key consistency is needed (the program takes no supply)
   correct: none'.correct
 -/
 #guard_msgs in
