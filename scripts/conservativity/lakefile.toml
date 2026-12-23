@@ -1,0 +1,29 @@
+# Step I17B (doc/TASK-I17B.md): the constructive reading of Lean 4.37.1's well-founded recursion.
+# A package of its own, on its own toolchain: nothing here is part of the production build, whose pin
+# is ../../lean-toolchain. `run.sh` says how it is used.
+name = "Conservativity"
+version = "0.1.0"
+defaultTargets = ["Conservativity", "rebuild", "verify", "controls"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Conservativity"
+globs = ["Conservativity.+"]
+
+# Writes the certificate: the audited proofs, checked over the constructive recursion.
+[[lean_exe]]
+name = "rebuild"
+root = "RebuildMain"
+
+# Judges a certificate. Shares no code with `rebuild`.
+[[lean_exe]]
+name = "verify"
+root = "VerifyMain"
+
+# The required controls of the brief: what must pass, and what must be refused.
+[[lean_exe]]
+name = "controls"
+root = "ControlsMain"
