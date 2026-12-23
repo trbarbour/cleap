@@ -20,7 +20,7 @@ doesn't use. Its roots are the job's, name by name and in order, since the job's
 coverage` fails if it does). It stands above the audit's subjects, with its reason in `Audit.Inventory.aboveAudit`.
 -/
 
-/-- info: audit check 1: the shared memo equals the reference on one recorded root in 51 in both orders -/
+/-- info: audit check 1: the shared memo equals the reference on one recorded root in 50 in both orders -/
 #guard_msgs in
 set_option maxHeartbeats 200000 in
 #audit_struct_equal_every 50
