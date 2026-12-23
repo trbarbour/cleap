@@ -625,6 +625,13 @@ Cleap.Bridge.V23Lams.takeOrStop.G: the validator accepts; production refuses (#l
 #record_parallel Cleap.Bridge.V23Lams
 
 /--
+info: Cleap.Bridge.V26Tests:
+Cleap.Bridge.V26Tests.discard.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V26Tests.discard.G` has a function containing a recursive call handed to `@Cleap.Bridge.V26Tests.discard.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V26Tests.discard.G.eq_def` would stand for several calls; refused (step V13 G3))
+-/
+#guard_msgs in
+#record_parallel Cleap.Bridge.V26Tests
+
+/--
 info: Cleap.Tests.Admissible:
 Cleap.Tests.Admissible.apps.G: the validator has no record (unknown receiver `head_1`); production accepts
 Cleap.Tests.Admissible.queryChoice.L (no level): the validator refuses (the use at [0] in the unit's body is inside a function value handed to `List.L.cons`, whose calls of it are not modelled)

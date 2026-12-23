@@ -49,12 +49,16 @@ def subject? (u : Name) : CoreM (Option Subject) := do
     | return none
   return some ⟨u, src, u ++ `M1 ++ `L⟩
 
+/-- Why a unit's level isn't of the class's form; `none` when it is. -/
+def misfit? (u : Subject) : MetaM (Option String) := do
+  let some ci := (← getEnv).find? u.G | return some s!"there is no level `{u.G}`"
+  if ci.levelParams.isEmpty && (← isDefEq ci.type (mkConst ``LevelTy)) then return none
+  return some s!"`{u.G}` doesn't take a supply, a predicate and a list of one element type to such a list"
+
 /-- **The `cons` arm of a level**, as elaborated and before any compilation of its recursion, with its
 frame. Nothing in the arm is reduced. -/
 def withArm {β : Type} (u : Subject) (k : Frame → Expr → MetaM β) : MetaM β := do
-  let some ci := (← getEnv).find? u.G | throwError "there is no level `{u.G}`"
-  unless ci.levelParams.isEmpty && (← isDefEq ci.type (mkConst ``LevelTy)) do
-    throwError "`{u.G}` doesn't take a supply, a predicate and a list of one element type to such a list"
+  if let some why ← misfit? u then throwError "{why}"
   let some info := Elab.Structural.eqnInfoExt.find? (← getEnv) u.G |
     throwError "`{u.G}` is not a structural recursion"
   lambdaBoundedTelescope info.value 7 fun xs b => do
@@ -165,6 +169,17 @@ def decideUnit (u : Subject) : MetaM (Except Withheld Found) := withoutModifying
 
 /-! ## The exception -/
 
+/-- **The calls of a term with their sites**, in the order in which `Cleap.Bridge.V23Arm.emit` writes them: the
+matcher's arms before what it selects on. The second part says whether a call is the recursion's. -/
+def sites : {Γ Δ : Cx} → {a : Ty} → Tm Γ Δ a → List (Nat × Bool)
+  | _, _, _, .call d => [(d, true)]
+  | _, _, _, .ask d => [(d, false)]
+  | _, _, _, .bind c e | _, _, _, .delay c e => sites c ++ sites e
+  | _, _, _, .select c e₁ e₂ => sites e₁ ++ sites e₂ ++ sites c
+  | _, _, _, .read _ | _, _, _, .run _ | _, _, _, .op0 _ => []
+  | _, _, _, .op1 _ x => sites x
+  | _, _, _, .op2 _ x y => sites x ++ sites y
+
 /-- The type of the obligation for a unit, on its data `u.occTerm`, `u.occOps`. -/
 def oblType (u : Subject) : TermElabM Expr := do
   let i (n : Name) := mkIdent (u.unit ++ n)
@@ -172,10 +187,14 @@ def oblType (u : Subject) : TermElabM Expr := do
       Cleap.Bridge.V23Rec.Obl (@$(i `L) α inst) (@$(i `G) α inst) (@$(mkIdent u.matcher) α inst)
         (@$(i `occOps) α inst) $(i `occTerm)) : Prop))) (mkSort 0)
 
-/-- **What has to be proved for a unit**; throws why nothing would do. The decision is taken again, for the
+/-- An obligation with the data it is about, as `g3_obligation%` hands it over (step V26.1). -/
+def stated (f : Found) (statement : Expr) : MetaM Expr := do
+  mkAppM ``Cleap.Meta.PairGen.G3Stated #[quoteTm f.term, f.ops, toExpr (sites f.term), statement]
+
+/-- **What has to be proved for a unit, and what was read of it**; throws why nothing would do. The decision is taken again, for the
 unit as it is now, and its data must be the data under the unit's name. This function is trusted
 (`PairGen.G3Checker.obligation`): a theorem of the type that it gives lifts refusal G3 for the unit. -/
-def obligation (u : Subject) : TermElabM Expr := do
+def reading (u : Subject) : TermElabM (Found × Expr) := do
   match ← decideUnit u with
   | .error w => throwError w.message
   | .ok f =>
@@ -184,7 +203,10 @@ def obligation (u : Subject) : TermElabM Expr := do
       return ci.value == v
     unless ← is `occTerm (quoteTm f.term) do throwError "`{u.unit ++ `occTerm}` is not its term"
     unless ← is `occOps f.ops do throwError "`{u.unit ++ `occOps}` is not its table of operations"
-    oblType u
+    return (f, ← oblType u)
+
+/-- The statement alone, for the comparison. -/
+def obligation (u : Subject) : TermElabM Expr := return (← reading u).2
 
 /-- **The exception for a unit**: `none` when theorem `thm` is a registered generated proof of the unit's
 obligation. -/
