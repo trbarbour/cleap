@@ -1,0 +1,3 @@
+# Step V26 (doc/TASK-V26.md): the checked result of refusal G3's exception, and two tests for step P24.
+Cleap/Bridge/V26Keys.lean
+Cleap/Bridge/V26Tests.lean

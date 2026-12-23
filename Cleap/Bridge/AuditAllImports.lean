@@ -170,6 +170,8 @@ import Cleap.Bridge.I14Tests
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
+import Cleap.Bridge.M10Client
+import Cleap.Bridge.M10Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
@@ -330,6 +332,8 @@ import Cleap.Bridge.V24Supply
 import Cleap.Bridge.V25After
 import Cleap.Bridge.V25Before
 import Cleap.Bridge.V25Without
+import Cleap.Bridge.V26Keys
+import Cleap.Bridge.V26Tests
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
