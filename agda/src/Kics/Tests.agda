@@ -84,7 +84,8 @@ generated = shown Natᴸ ∷ shown Pairᴸ ∷ shown coinᴸ ∷ shown oneᴸ �
   ∷ shown contractedᴸ ∷ shown differentBindersᴸ ∷ shown unusedFailureᴸ
   ∷ shown freshPairᴸ ∷ shown twoWayPairᴸ  ∷ shown upToThreeᴸ ∷ shown failedSumᴸ
   ∷ shown sharedᴸ ∷ shown sharedOnceᴸ ∷ shown weighᴸ ∷ shown weighedᴸ ∷ shown letFreshᴸ ∷ shown boundFreshᴸ
-  ∷ shown orderedPairᴸ ∷ shown observeNat ∷ shown observePair ∷ []
+  ∷ shown orderedPairᴸ ∷ shown againᴸ ∷ shown otherᴸ ∷ shown againAloneᴸ ∷ shown otherAloneᴸ ∷ shown withAgainᴸ ∷ shown withOtherᴸ
+  ∷ shown withDoubleᴸ ∷ shown twoOthersᴸ ∷ shown isZeroᴸ ∷ shown sucFailureᴸ ∷ shown zeroTestᴸ ∷ shown failedTestᴸ ∷ shown observeNat ∷ shown observePair ∷ []
 
 -- The source terms read from the declarations, and which names belong together.
 sourceTerms : List String
@@ -92,7 +93,9 @@ sourceTerms = shown +ᴱ ∷ shown coinᴱ ∷ shown oneᴱ ∷ shown upToᴱ �
   ∷ shown sharedCoinᴱ ∷ shown freshCoinsᴱ ∷ shown sharedByCallᴱ ∷ shown ignoredCoinᴱ ∷ shown ignoredFailureᴱ ∷ shown sharedPairᴱ
   ∷ shown doubleRecᴱ ∷ shown contractedᴱ ∷ shown upToThreeᴱ ∷ shown differentBindersᴱ ∷ shown failedSumᴱ ∷ shown unusedFailureᴱ
   ∷ shown freshPairᴱ ∷ shown twoWayPairᴱ ∷ shown sharedᴱ ∷ shown sharedOnceᴱ ∷ shown weighᴱ ∷ shown weighedᴱ
-  ∷ shown letFreshᴱ ∷ shown boundFreshᴱ ∷ shown orderedPairᴱ ∷ []
+  ∷ shown letFreshᴱ ∷ shown boundFreshᴱ ∷ shown orderedPairᴱ
+  ∷ shown againᴱ ∷ shown otherᴱ ∷ shown againAloneᴱ ∷ shown otherAloneᴱ ∷ shown withAgainᴱ ∷ shown withOtherᴱ
+  ∷ shown withDoubleᴱ ∷ shown twoOthersᴱ ∷ shown isZeroᴱ ∷ shown sucFailureᴱ ∷ shown zeroTestᴱ ∷ shown failedTestᴱ ∷ []
 
 associations : String
 associations = shownLinks links

@@ -124,6 +124,51 @@ orderedPairᴸ : ((s : Supply) → Pairᴸ)
 orderedPairᴸ s = shareᴸ (coinᴸ (left (left s)))
                  (pairᴸ (coinᴸ (left (left (right s)))))
 
+againᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+againᴸ s x = x
+
+otherᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+otherᴸ s x = coinᴸ (left s)
+
+againAloneᴸ : ((s : Supply) → Natᴸ)
+againAloneᴸ s = againᴸ (left s) (coinᴸ (left (left (right s))))
+
+otherAloneᴸ : ((s : Supply) → Natᴸ)
+otherAloneᴸ s = otherᴸ (left s) (coinᴸ (left (left (right s))))
+
+withAgainᴸ : ((s : Supply) → Pairᴸ)
+withAgainᴸ s = shareᴸ (coinᴸ (left (left s)))
+               (λ x → pairᴸ x (againᴸ (left (left (right (right s)))) x))
+
+withOtherᴸ : ((s : Supply) → Pairᴸ)
+withOtherᴸ s = shareᴸ (coinᴸ (left (left s)))
+               (λ x → pairᴸ x (otherᴸ (left (left (right (right s)))) x))
+
+withDoubleᴸ : ((s : Supply) → Pairᴸ)
+withDoubleᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (λ x → pairᴸ x (doubleᴸ (left (left (right (right s)))) x))
+
+twoOthersᴸ : ((s : Supply) → Pairᴸ)
+twoOthersᴸ s = shareᴸ (coinᴸ (left (left s)))
+               (λ x →
+                  pairᴸ (otherᴸ (left (left (right s))) x)
+                  (otherᴸ (left (left (right (right s)))) x))
+
+isZeroᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+isZeroᴸ s zeroᴸ = sucᴸ zeroᴸ
+isZeroᴸ s (sucᴸ n) = zeroᴸ
+isZeroᴸ s (choiceᴺ i l r) = choiceᴺ i (isZeroᴸ s l) (isZeroᴸ s r)
+isZeroᴸ s failᴺ = failᴺ
+
+sucFailureᴸ : ((s : Supply) → Natᴸ)
+sucFailureᴸ s = sucᴸ failᴺ
+
+zeroTestᴸ : ((s : Supply) → Natᴸ)
+zeroTestᴸ s = isZeroᴸ (left s) (sucᴸ failᴺ)
+
+failedTestᴸ : ((s : Supply) → Natᴸ)
+failedTestᴸ s = isZeroᴸ (left s) failᴺ
+
 observeNat : ((n : Natᴸ) → Tree (Val nat))
 observeNat zeroᴸ = ret zero
 observeNat (sucᴸ n) = (observeNat n >>=ᵀ (λ x → ret (suc x)))
@@ -227,6 +272,46 @@ orderedPairᴱ : Exp ∅ (nat ⊗ nat)
 orderedPairᴱ = bindᵉ (call coinᴱ ε)
                (pairᵉ (call coinᴱ ε) (var here))
 
+againᴱ : Exp (∅ ▸ nat) nat
+againᴱ = var here
+
+otherᴱ : Exp (∅ ▸ nat) nat
+otherᴱ = call coinᴱ ε
+
+againAloneᴱ : Exp ∅ nat
+againAloneᴱ = call againᴱ (ε ▹ call coinᴱ ε)
+
+otherAloneᴱ : Exp ∅ nat
+otherAloneᴱ = call otherᴱ (ε ▹ call coinᴱ ε)
+
+withAgainᴱ : Exp ∅ (nat ⊗ nat)
+withAgainᴱ = bindᵉ (call coinᴱ ε)
+             (pairᵉ (var here) (call againᴱ (ε ▹ var here)))
+
+withOtherᴱ : Exp ∅ (nat ⊗ nat)
+withOtherᴱ = bindᵉ (call coinᴱ ε)
+             (pairᵉ (var here) (call otherᴱ (ε ▹ var here)))
+
+withDoubleᴱ : Exp ∅ (nat ⊗ nat)
+withDoubleᴱ = bindᵉ (call coinᴱ ε)
+              (pairᵉ (var here) (call doubleᴱ (ε ▹ var here)))
+
+twoOthersᴱ : Exp ∅ (nat ⊗ nat)
+twoOthersᴱ = bindᵉ (call coinᴱ ε)
+             (pairᵉ (call otherᴱ (ε ▹ var here)) (call otherᴱ (ε ▹ var here)))
+
+isZeroᴱ : Exp (∅ ▸ nat) nat
+isZeroᴱ = rec (var here) (sucᵉ zeroᵉ) zeroᵉ
+
+sucFailureᴱ : Exp ∅ nat
+sucFailureᴱ = sucᵉ failᵉ
+
+zeroTestᴱ : Exp ∅ nat
+zeroTestᴱ = call isZeroᴱ (ε ▹ sucᵉ failᵉ)
+
+failedTestᴱ : Exp ∅ nat
+failedTestᴱ = call isZeroᴱ (ε ▹ failᵉ)
+
 _+_ : _+ᴸ_, +ᴱ; certify, copies refused
 coin : coinᴸ, coinᴱ; certify, copies refused
 one : oneᴸ, oneᴱ; certify, copies refused
@@ -254,4 +339,16 @@ weighed : weighedᴸ, weighedᴱ; certify, copies refused
 letFresh : letFreshᴸ, letFreshᴱ; certify, copies refused
 boundFresh : boundFreshᴸ, boundFreshᴱ; certify, copies refused
 orderedPair : orderedPairᴸ, orderedPairᴱ; certify, copies refused
+again : againᴸ, againᴱ; certify, copies refused
+other : otherᴸ, otherᴱ; certify, copies refused
+againAlone : againAloneᴸ, againAloneᴱ; certify, copies refused
+otherAlone : otherAloneᴸ, otherAloneᴱ; certify, copies refused
+withAgain : withAgainᴸ, withAgainᴱ; certify, copies refused
+withOther : withOtherᴸ, withOtherᴱ; certify, copies refused
+withDouble : withDoubleᴸ, withDoubleᴱ; certify, copies refused
+twoOthers : twoOthersᴸ, twoOthersᴱ; certify, copies refused
+isZero : isZeroᴸ, isZeroᴱ; certify, copies refused
+sucFailure : sucFailureᴸ, sucFailureᴱ; certify, copies refused
+zeroTest : zeroTestᴸ, zeroTestᴱ; certify, copies refused
+failedTest : failedTestᴸ, failedTestᴱ; certify, copies refused
 

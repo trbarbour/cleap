@@ -98,6 +98,33 @@ boundFresh = bind x ⇐ fresh coin inn (x + x)
 orderedPair : Pair
 orderedPair = bind x ⇐ coin inn pair (fresh coin) x
 
+-- The callers of doc/REVIEW-CA3.md. `again` gives back what it gets, and `other`
+-- makes a choice of its own. On a coin alone the two have the same answers.
+again other : Nat → Nat
+again x = x
+other _ = coin
+
+againAlone otherAlone : Nat
+againAlone  = again coin
+otherAlone = other coin
+
+withAgain withOther withDouble twoOthers : Pair
+withAgain   = bind x ⇐ coin inn pair x (again x)
+withOther  = bind x ⇐ coin inn pair x (other x)
+withDouble = bind x ⇐ coin inn pair x (double x)
+twoOthers  = bind x ⇐ coin inn pair (other x) (fresh (other x))
+
+-- `suc failure` and `failure` have no answers, and a client that looks at the
+-- first constructor alone tells them apart.
+isZero : Nat → Nat
+isZero zero    = 1
+isZero (suc _) = 0
+
+sucFailure zeroTest failedTest : Nat
+sucFailure = suc failure
+zeroTest   = isZero (suc failure)
+failedTest = isZero failure
+
 ------------------------------------------------------------------------
 -- Generated data types and observers
 
@@ -139,10 +166,22 @@ unquoteDecl weighedᴸ weighedᴱ R-weighed = certify R-weigh (quote weighed) we
 unquoteDecl letFreshᴸ letFreshᴱ R-letFresh = certify R-weighed (quote letFresh) letFreshᴸ letFreshᴱ R-letFresh
 unquoteDecl boundFreshᴸ boundFreshᴱ R-boundFresh = certify R-letFresh (quote boundFresh) boundFreshᴸ boundFreshᴱ R-boundFresh
 unquoteDecl orderedPairᴸ orderedPairᴱ R-orderedPair = certify R-boundFresh (quote orderedPair) orderedPairᴸ orderedPairᴱ R-orderedPair
+unquoteDecl againᴸ againᴱ R-again = certify R-orderedPair (quote again) againᴸ againᴱ R-again
+unquoteDecl otherᴸ otherᴱ R-other = certify R-again (quote other) otherᴸ otherᴱ R-other
+unquoteDecl againAloneᴸ againAloneᴱ R-againAlone = certify R-other (quote againAlone) againAloneᴸ againAloneᴱ R-againAlone
+unquoteDecl otherAloneᴸ otherAloneᴱ R-otherAlone = certify R-againAlone (quote otherAlone) otherAloneᴸ otherAloneᴱ R-otherAlone
+unquoteDecl withAgainᴸ withAgainᴱ R-withAgain = certify R-otherAlone (quote withAgain) withAgainᴸ withAgainᴱ R-withAgain
+unquoteDecl withOtherᴸ withOtherᴱ R-withOther = certify R-withAgain (quote withOther) withOtherᴸ withOtherᴱ R-withOther
+unquoteDecl withDoubleᴸ withDoubleᴱ R-withDouble = certify R-withOther (quote withDouble) withDoubleᴸ withDoubleᴱ R-withDouble
+unquoteDecl twoOthersᴸ twoOthersᴱ R-twoOthers = certify R-withDouble (quote twoOthers) twoOthersᴸ twoOthersᴱ R-twoOthers
+unquoteDecl isZeroᴸ isZeroᴱ R-isZero = certify R-twoOthers (quote isZero) isZeroᴸ isZeroᴱ R-isZero
+unquoteDecl sucFailureᴸ sucFailureᴱ R-sucFailure = certify R-isZero (quote sucFailure) sucFailureᴸ sucFailureᴱ R-sucFailure
+unquoteDecl zeroTestᴸ zeroTestᴱ R-zeroTest = certify R-sucFailure (quote zeroTest) zeroTestᴸ zeroTestᴱ R-zeroTest
+unquoteDecl failedTestᴸ failedTestᴱ R-failedTest = certify R-zeroTest (quote failedTest) failedTestᴸ failedTestᴱ R-failedTest
 
 -- All of the above, and the environment of Kics.Lift that belongs to it.
 links : Registry
-links = R-orderedPair
+links = R-failedTest
 
 Γ₂ : Env
 Γ₂ = envOf links
