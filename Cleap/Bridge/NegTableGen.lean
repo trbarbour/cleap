@@ -1069,6 +1069,9 @@ def readOrigin (e : Expr) : MetaM (Option (Term × Cleap.Bridge.Diff.Origin)) :=
   if e.isConstOf (o ++ `value) then return some (← `(Cleap.Bridge.Diff.Origin.value), .value)
   if e.isConstOf (o ++ `natural) then return some (← `(Cleap.Bridge.Diff.Origin.natural), .natural)
   if e.isConstOf (o ++ `bound) then return some (← `(Cleap.Bridge.Diff.Origin.bound), .bound)
+  if e.isAppOfArity (o ++ `lowered) 1 then
+    let some g ← readNat e.appArg! | return none
+    return some (← `(Cleap.Bridge.Diff.Origin.lowered $(natStx g)), .lowered g)
   unless e.isAppOfArity (o ++ `guard) 1 do return none
   let some g ← readNat e.appArg! | return none
   return some (← `(Cleap.Bridge.Diff.Origin.guard $(natStx g)), .guard g)
@@ -1112,9 +1115,9 @@ def readRows (e : Expr) : MetaM (Option (Term × List Row)) := do
     if e.isAppOfArity ``Row.clash 3 then
       let (some d, some g, some us) := (← readNat args[0]!, ← readNat args[1]!, ← readNats args[2]!) | return none
       return some (← `(Cleap.Bridge.LeastPoint.Row.clash $(natStx d) $(natStx g) $(natsStx us)), .clash d g us)
-    if e.isAppOfArity ``Row.cycle 2 then
-      let (some d, some (esT, es)) := (← readNat args[0]!, ← readEdges args[1]!) | return none
-      return some (← `(Cleap.Bridge.LeastPoint.Row.cycle $(natStx d) $esT), .cycle d es)
+    if e.isAppOfArity ``Row.cycle 3 then
+      let (some d, some (esT, es), some us) := (← readNat args[0]!, ← readEdges args[1]!, ← readNats args[2]!) | return none
+      return some (← `(Cleap.Bridge.LeastPoint.Row.cycle $(natStx d) $esT $(natsStx us)), .cycle d es us)
     unless e.isAppOfArity ``Row.split 5 do return none
     let (some d, some g, some l, some w, some us) := (← readNat args[0]!, ← readNat args[1]!, ← readNat args[2]!,
       ← readNat args[3]!, ← readNats args[4]!) | return none

@@ -1,0 +1,1 @@
+step V26, for step P24: a guarded call bound twice shares no key between the two, and a failed attempt at a key proof leaves nothing

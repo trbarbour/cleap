@@ -855,29 +855,6 @@ partial def scrutineesOf : CaseTree → Array Expr
   | .bindDiscr _ t => scrutineesOf t
   | .node _ x _ bs => bs.foldl (fun acc (_, _, t) => acc ++ scrutineesOf t) #[x]
 
-/-- Arguments in structural position of calls to group members in `e`. -/
-partial def recCallArgs (members : Array Member) (e : Expr) : Array Expr :=
-  go e #[]
-where
-  go (e : Expr) (acc : Array Expr) : Array Expr :=
-    match e with
-    | .app .. =>
-      let fn := e.getAppFn
-      let args := e.getAppArgs
-      let acc := args.foldl (fun acc a => go a acc) acc
-      match fn with
-      | .const c _ =>
-        match members.find? (·.source == c) with
-        | some m => match args[m.numTypeParams + m.structPos]? with
-          | some a => acc.push a
-          | none => acc
-        | none => acc
-      | _ => go fn acc
-    | .lam _ t b _ => go b (go t acc)
-    | .letE _ t v b _ => go b (go v (go t acc))
-    | .mdata _ b => go b acc
-    | _ => acc
-
 /-- Expands expression-scrutinee locals in `e`. -/
 def expandDiscrs (e : Expr) : LiftM Expr := do
   let ds := (← get).exprDiscrs
@@ -976,7 +953,8 @@ inductive CallNote where
   /-- At what a match around the call has taken apart: there the generated code has it as a constructor on a
   part that the level doesn't have, named `part?` in the alternative. -/
   | refined (callee : Name) (written : Array WrittenArg) (part? : Option SourceBinder)
-  /-- At the supported part under another name, given by `let`. -/
+  /-- At the supported part under another name, the binder of a function applied to it. The names that a
+  `let` gives are resolved (step A11). -/
   | alias (callee : Name) (written : Array WrittenArg) (supported : Array SourceBinder)
   deriving Inhabited
 
@@ -987,9 +965,14 @@ structure CallFindings where
   /-- The calls at the innermost part of a pattern, by the part's binders: they become short when a match
   on the part is written in the pattern. -/
   atPart : Array (Name × Array WrittenArg) := #[]
+  /-- Whether a call is at something else than constructors on a variable (step A11). -/
+  elsewhere : Bool := false
   /-- The number of parts met in matches inside a branch: each has a name of its own in the walk. -/
   parts : Nat := 0
   deriving Inhabited
+
+/-- Whether a call at a computed value may stand beside one at a part of the pattern (step A11). -/
+def CallFindings.besideComputed (r : CallFindings) : Bool := r.elsewhere && !r.atPart.isEmpty
 
 /-- **The recursive field of a constructor** (step A10.1, Z1), by its place among the fields: the only one
 whose type mentions the type itself, and that type exactly. `none` with several, as in a tree. -/
@@ -1025,7 +1008,8 @@ structure Peeled where
   base : FVarId
   layers : Array Layer
   names : Array WrittenArg := #[]
-  /-- Whether the name written is given by a `let` or a pattern to a value that has another. -/
+  /-- Whether the name written is given to a value that has another by a function applied to it. A name
+  that a `let` gives is the value's own for the translation (`resolveCalls`, step A11). -/
   renamed : Bool := false
   deriving Inhabited
 
@@ -1172,7 +1156,6 @@ where
   bindValue (env : Environment) (st : LiftState) (vals : List (Option Peeled)) (n : Name) (v : Expr) :
       Option Peeled := do
     let p ← peel env vals v
-    let p := { p with renamed := true }
     let some binder := st.taggedBinder? n | return p
     return { p with names := #[{ binder, succs := 0 }] ++ p.names }
   /-- The ways to write a peeled value: the names on the way, then those of the locals. -/
@@ -1187,7 +1170,7 @@ where
   /-- A recursive call at the argument `a`. -/
   call (env : Environment) (st : LiftState) (sc : CallScope) (c : Name) (a : Expr) :
       StateM CallFindings Unit := do
-    let some p := peel env sc.vals a | return
+    let some p := peel env sc.vals a | modify fun s => { s with elsewhere := true }
     if let some part := sc.inner[p.base]? then
       if let some binder := part.binder? then
         modify fun s => { s with notes := s.notes.push (.missing c binder p.layers.size p.names part.inner) }
@@ -1210,7 +1193,7 @@ where
         modify fun s => { s with notes := s.notes.push (.refined c w part?) }
       else
         modify fun s => { s with atPart := s.atPart.push (c, w) }
-        -- At the first level Lean sees through the `let`.
+        -- At the first level Lean sees through the application.
         if p.renamed && up.size > 1 then
           modify fun s => { s with notes := s.notes.push (.alias c p.names (st.bindersOf p.base)) }
   visit (env : Environment) (st : LiftState) (sc : CallScope) (e : Expr) : StateM CallFindings Unit := do
@@ -1236,7 +1219,8 @@ where
       | .lam n _ b _ =>
         for a in args do visit env st (under "stands in a value that is bound") a
         -- A redex: its first argument is the value of its binder.
-        visit env st { sc with vals := args[0]?.bind (bindValue env st sc.vals n) :: sc.vals } b
+        let val? := (args[0]?.bind (bindValue env st sc.vals n)).map ({ · with renamed := true })
+        visit env st { sc with vals := val? :: sc.vals } b
       | f =>
         for a in args do visit env st (under "stands in an argument of a function value") a
         visit env st (under "stands in a function value") f
@@ -1364,15 +1348,18 @@ def WrittenScope.enter (sc : WrittenScope) (x : Expr) (pos : SubExpr.Pos) : Writ
 /-- **A recursive call as the source writes it** (step A9.1, F3). -/
 structure WrittenCall where
   callee : Name
-  /-- The binder in its structural argument, by position, and the successors on it. -/
-  arg : SubExpr.Pos × Nat
+  /-- The binder in its structural argument, by position, and the successors on it; `none` if the argument
+  isn't written so. -/
+  arg? : Option (SubExpr.Pos × Nat)
+  /-- Whether the argument is the value of a function, written in the call or by names that a `let` gives
+  (step A11). -/
+  computed : Bool
   call : String
   /-- The binders in scope: position, name, alternative. -/
   scope : Array (SubExpr.Pos × String × Option String)
   deriving Inhabited
 
-/-- The recursive calls of a source definition's value, in the source's order, whose structural argument
-is a variable or successors on one. The positions are those of `tagBinders`. Used for a message only. -/
+/-- The recursive calls of a source definition's value, in the source's order. The positions are those of `tagBinders`. Used for a message only. -/
 partial def writtenCalls (members : Array Member) (e : Expr) (pos : SubExpr.Pos)
     (sc : WrittenScope) : MetaM (Array WrittenCall) := do
   match e with
@@ -1393,14 +1380,19 @@ partial def writtenCalls (members : Array Member) (e : Expr) (pos : SubExpr.Pos)
     if let .const c _ := e.getAppFn.consumeMData then
       if let some m := members.find? (·.source == c) then
         if args.size ≥ m.numTypeParams + m.arity then
-          if let some (x, k) := (args[m.numTypeParams + m.structPos]?).bind (peeled env) then
-            if let some (_, at_, _) := sc.binders.find? (·.1 == x) then
-              let shown := mkAppN e.getAppFn args[:m.numTypeParams + m.arity]
-              let call ← ppCalls (members.map (·.source)) shown
-              let scope ← sc.binders.filterMapM fun (y, p, alt?) => do
-                let n ← y.getUserName
-                return if n.hasMacroScopes || n.isAnonymous then none else some (p, n.toString, alt?)
-              out := out.push { callee := c, arg := (at_, k), call, scope }
+          let a? := args[m.numTypeParams + m.structPos]?
+          let arg? := do
+            let (x, k) ← a?.bind (peeled env)
+            let (_, at_, _) ← sc.binders.find? (·.1 == x)
+            return (at_, k)
+          let computed ← (a?.map (isComputed env)).getD (return false)
+          if arg?.isSome || computed then
+            let shown := mkAppN e.getAppFn args[:m.numTypeParams + m.arity]
+            let call ← ppCalls (members.map (·.source)) shown
+            let scope ← sc.binders.filterMapM fun (y, p, alt?) => do
+              let n ← y.getUserName
+              return if n.hasMacroScopes || n.isAnonymous then none else some (p, n.toString, alt?)
+            out := out.push { callee := c, arg?, computed, call, scope }
     -- The argument position of the first alternative, and the alternatives, if this is a match.
     let mut first := 0
     let mut alts : Array Alternative := #[]
@@ -1426,6 +1418,14 @@ where
       let (x, n) ← peeled env (← e.getAppArgs[cv.numParams + k]?)
       return (x, n + 1)
     | _ => none
+  isComputed (env : Environment) : Expr → MetaM Bool
+    | .mdata _ b => isComputed env b
+    | .fvar x => do
+      let some v ← x.getValue? | return false
+      isComputed env v
+    | e => return match e.getAppFn.consumeMData with
+      | .const c _ => e.isApp && !env.isConstructor c && (Match.Extension.getMatcherInfo? env c).isNone
+      | _ => false
 
 /-- The tag of a refusal that says itself what it refuses in the user's names (step A9.1): `liftGroup`
 doesn't ask the run without tags for its message. -/
@@ -1436,7 +1436,7 @@ def findWritten (f callee : Name) (written : Array WrittenArg) (calls : Array Wr
     Option WrittenCall :=
   written.findSome? fun w =>
     if w.binder.decl != f then none
-    else calls.find? fun c => c.callee == callee && c.arg == (w.binder.pos, w.succs)
+    else calls.find? fun c => c.callee == callee && c.arg? == some (w.binder.pos, w.succs)
 
 /-- The first of the binders that is in scope at the call: its name, and the alternative it is bound in. -/
 def WrittenCall.nameOf? (c : WrittenCall) (f : Name) (bs : Array SourceBinder) :
@@ -1468,7 +1468,7 @@ def shortCallMessage (caller : Name) (members : Array Member) (values : Array (N
         off than its pattern takes off, and only the innermost variable of the pattern is supported \
         there. {last}"
   let supported? := c.nameOf? f s.supported
-  let own? := (c.scope.find? (·.1 == c.arg.1)).map (·.2)
+  let own? := (c.arg?.bind fun a => c.scope.find? (·.1 == a.1)).map (·.2)
   -- The alternative that binds the supported variable, or else the one that binds the argument's.
   let alt? := (supported?.map (·.2)).getD (own?.bind (·.2))
   let place := match alt? with
@@ -1531,6 +1531,16 @@ def CallNote.message? (caller : Name) (members : Array Member) (values : Array (
       supported argument is `{n}`, and at this depth the present translation knows it only by that name: \
       write `{n}` in the call."
 
+/-- **The refusal of a call at a computed value** (step A11), where the function makes another call at a part
+that the pattern takes off: Lean's message can then speak of that one, which isn't at fault. A computed value
+is never a part of the generated function's argument. -/
+def computedCall? (caller : Name) (members : Array Member) (values : Array (Name × Expr)) :
+    MetaM (Option MessageData) := do
+  let f := publicName (← getEnv) caller
+  let some c := (← callsOf members values caller).find? (·.computed) | return none
+  return m!"logic: `{f}` makes the recursive call `{c.call}`, and its argument is computed: it isn't a part that \
+    the pattern takes off. {noJustification f}"
+
 /-- The refusal for what the walk found besides the short calls, the more certain causes first. -/
 def CallFindings.noteMessage? (found : CallFindings) (caller : Name) (members : Array Member)
     (values : Array (Name × Expr)) : MetaM (Option MessageData) := do
@@ -1539,6 +1549,8 @@ def CallFindings.noteMessage? (found : CallFindings) (caller : Name) (members : 
     | .refined .. => 1
     | .alias .. => 2
   for r in [0, 1, 2] do
+    if r == 2 && found.besideComputed then
+      if let some m ← computedCall? caller members values then return some m
     for note in found.notes do
       if rank note == r then
         if let some m ← note.message? caller members values found then return some m
