@@ -1,0 +1,2 @@
+why: none is a constant without a body, such as an axiom or a constructor; its type is read all the same, and the kernel, not this line, decides who needs a body.
+scripts/body-needs.lean: match c.value? (allowOpaque := true) with
