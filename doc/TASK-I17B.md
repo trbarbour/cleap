@@ -58,3 +58,7 @@ Exercise negative cases in isolated fixtures. Demonstrate that a deliberate muta
 Submit versioned Lean proofs, replay and verification commands, regression fixtures, and a report in `doc/reports/REPORT-I17B.md` with a trace in `doc/trace/I17B.md`. Record hashes, trusted components, per-root stock and reconstructed assumptions, coverage totals, failures, runtime and memory. Include one end-to-end example a reviewer can reproduce from a clean checkout.
 
 Report three verdicts separately — abstract conservativity, reconstruction coverage and production eligibility. Partial reconstruction supports only the named successes. Missing evidence blocks adoption. Preserve [the port checks](TASK-LEAN-4.37.1.md) and propose how CI will reject stale or missing evidence. Leave the production decision to Tim even if every check succeeds.
+
+## Follow-up
+
+[I17C](TASK-I17C.md) investigates the restricted recursor in Lean 4.38 and prepares a [standalone demonstration for maintainers](NOTE-WF-UPSTREAM.md). Its cross-version experiments are separate from the 4.37.1 acceptance criteria above.
