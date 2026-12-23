@@ -143,6 +143,15 @@ example {A B C : Region} (h : Region.Sub A C) (h' : Region.Sub B C) :
 example {A B : Region} {n : Nat} {s : Supply} (h : KicsLean.Disj (.union A B) (.under s)) :
     KicsLean.Disj (.union A B) (.under (n :: s)) := by by_rules disj
 
+-- The walk calls the search from outside the goal's local context: a region that is a variable of the
+-- goal alone is no fault.
+run_meta do
+  let g ← withLocalDeclD `U (mkConst ``KicsLean.Region) fun U => do
+    let bot := mkConst ``KicsLean.Region.bot
+    let goal ← mkFreshExprMVar (← mkAppM ``KicsLean.Disj #[U, ← mkAppM ``KicsLean.Region.union #[bot, bot]])
+    return goal.mvarId!
+  unless ← Cleap.Meta.MonoTac.ruleClose Cleap.Meta.MonoTac.disjRules 14 g do throwError "not closed"
+
 /-! ## T5: one key, two payloads -/
 
 section Clash

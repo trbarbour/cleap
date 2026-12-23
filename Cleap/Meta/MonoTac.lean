@@ -149,7 +149,7 @@ partial def ruleClose (rules : Array Name) (fuel : Nat) (g : MVarId) : MetaM Boo
   -- Step P23.1: the side of the goal that a rule splits when it is a union. The split costs no fuel,
   -- since a choice whose sides have guards has a union for each. It is final only where it loses
   -- nothing: a hypothesis may be about the whole union, and an open region may be fixed by a part.
-  let isUnion (i : Nat) : MetaM Bool := do
+  let isUnion (i : Nat) : MetaM Bool := g.withContext do
     let some a := ty.getAppArgs[i]? | return false
     return (← whnfR (← instantiateMVars a)).isAppOfArity ``KicsLean.Region.union 2
   let final := hyps.isEmpty && !ty.hasExprMVar

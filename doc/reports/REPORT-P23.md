@@ -41,7 +41,7 @@ There was a second cause, which only `max3` showed. To check that two regions ar
 
 `covered` and `coversAt` have the premises they have for every query: that the schedule's resources grow, and that its solver makes progress along a leaf. The checked-in tests make these claims for `maxF`, and `#logic_graph_covers` for all four.
 
-**The comparison.** Step P20's dump of the whole tree (types, values, proofs, and every attempt with its outcome), without `P23Tests`: 103,543 lines on `main`. The only differences are the two new theorems and the records of each of the four programs.
+**The comparison.** Step P20's dump of the whole tree (types, values, proofs, and every attempt with its outcome), without `P23Tests`: 103,543 lines on `main`. The only differences are the two new theorems and the records of each of the four programs. It was repeated at main 518183a, after steps A9, G14 and V24.1 had landed: 108,854 lines, and the same differences only. That second comparison was needed. The first version of the rule had a fault that no program on the earlier `main` showed: the search looked at a region outside the goal's local context, and the exception counted as "not closed". A9's test program `beside` lost its key proof by it, and CI's audit found that. `P23Tests` has a test for it.
 
 ## 4. The time of the walk
 
