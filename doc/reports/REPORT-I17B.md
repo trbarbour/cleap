@@ -99,7 +99,7 @@ The candidate is `main` at 1b95a1cf with `candidate.patch`. It is made to be mea
 | Checker | Lean 4.37.1, `leanprover/lean4:v4.37.1`, x86-64 Linux, the kernel's defaults, no limit on steps |
 | `verdict.tsv`, one line per root | SHA-256 `76fc26bd…0bf18e` |
 | The certificate, 584 MB | SHA-256 `f079a242…cb05f1` |
-| Run | `run.sh full`, 23 December, from a fresh clone |
+| Run | `run.sh full`, 23 December, from a fresh clone, twice, with a build of its own each time. The scope, the graph, the certificate and the verdict came out the same, byte for byte |
 
 Every hash of an input, of the toolchain's programs and of a result is in `scripts/conservativity/evidence/evidence.json`, with the totals. The table with one line per root (axioms on the stock build, rebuilt, and allowed, and whether the statement is the original) is beside it, `verdict.tsv.xz`. The other results are too large for the repository and can be made again.
 
@@ -125,13 +125,13 @@ Every hash of an input, of the toolchain's programs and of a result is in `scrip
 Proposed only; nothing in CI has changed.
 
 1. **No stored evidence.** After the audit job has built the tree, it runs `Scope`, `rebuild` and `verify` on that tree, for about eight minutes and 5 GB. Evidence made in the same run from the same files can't be stale.
-2. **Failing closed.** `all green` requires the verdict's file, for the head's own revision, and a missing root, file or stage is a failure. `candidate.py check` refuses evidence whose revision, toolchain, interface, translator, judge or policy isn't the present one, and its self-test shows this for each.
+2. **Failing closed.** `all green` requires the verdict's file, for the head's own revision, and a missing root, file or stage is a failure. `candidate.py check` refuses evidence unless the revision, the toolchain's programs, the interface, translator, judge and policy, the sources that were built, and every result file are the ones it names. Its self-test shows this for each, and for a result that is missing.
 3. **Budgets are frozen** as a file with name, axioms and statement of each root on 4.36.0 (1.4 MB compressed), since 4.36.0 won't be built any more. A new root gets the policy of L13. A budget changes only by review.
-4. **Another toolchain is refused** until the interface has been reviewed again (`reviewedVersion`). If a later kernel forbids `Acc.rec` into data, the reference no longer type-checks, and the theory T has to be reconsidered.
+4. **Another toolchain is refused** until the interface has been reviewed again (`reviewedVersion`). The reference needs `Acc.rec` into data. A kernel that forbids it refuses the reference, and the theory T has to be reconsidered (P1).
 
 ## 9. What Tim would decide
 
-- **P1. Adoption.** My recommendation: stay on 4.36.0 for now, and accept this as evidence that 4.37.1 is open to us without weakening L13. The cost of moving is section 6, and I know of nothing in 4.37 that our present plans wait for.
+- **P1. Adoption.** My recommendation: stay on 4.36.0 for now, and accept this as evidence that 4.37.1 is open to us without weakening L13. The cost of moving is section 6, and I know of nothing in 4.37 that our present plans wait for. A second reason: according to the draft brief of PR 368, Lean 4.38 restricts exactly the rule that the reference rests on. I haven't checked that. If so, this evidence would carry us to 4.37.1 and not beyond it, and a move should wait until we know the road after it.
 - **P2. If we move:** how the checks that read axioms during compilation get constructive evidence. I would have them ask for the set of axioms *outside the interface*, and leave the verdict to the job of section 8, so that no file is certified without it. That changes what a green file means, so it is a change of design.
 - **P3. Definitions that hold proofs:** whether they are judged by what they compute on the stock build and by the rebuilt form for the proofs inside. It would settle two of the four findings, and the 828 of T5.
 - **P4. A limit for compile-time tools:** none is written down. The other two findings ask for one, or for a statement that there is none.

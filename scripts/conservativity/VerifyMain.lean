@@ -53,6 +53,12 @@ unsafe def main (args : List String) : IO UInt32 := do
       match old[n]? with | some o => if o.statement == r.statement then "4.36.0" else "changed" | none => "new",
       if report.interpreted.contains root.name then "interpreted" else "original"]
   h.flush
+  -- Names that the baseline has and this tree hasn't. Lean numbers its auxiliary lemmas, so there are some; those
+  -- that an audit would look at are named, for a reader to judge.
+  let here := rows.foldl (fun (s : Std.HashSet String) (n, _) => s.insert n) {}
+  let gone := old.toList.filter fun (n, _) => !here.contains n
+  let named := gone.filter fun (_, r) => r.kinds.any fun c => "tcpy".toList.contains c
+  IO.println s!"{gone.length} names of the baseline are gone, of them audited: {named.map (·.1)}"
   for v in report.violations.toList.take 200 do IO.println v.render
   let counts := report.violations.foldl (fun (m : Std.HashMap String Nat) v => m.insert v.kind (m.getD v.kind 0 + 1)) {}
   IO.println s!"{roots.size} roots, {data.constants.size} constants, {report.interpreted.size} statements interpreted; \

@@ -40,15 +40,13 @@ stage "the required controls"
 LEAN_PATH="$here/.lake/build/lib/lean" must controls new "$here/.lake/build/bin/controls"
 
 stage "the candidate: revision $revision on $(sed 's/.*://' "$here/lean-toolchain")"
-# A tree is used again only if it was made from the same revision, patch and script.
-stamp="$(cat "$here/revision" "$here/candidate.patch" "$here/candidate.py" "$here/lean-toolchain" | sha256sum | cut -d' ' -f1)"
-if [ "$(cat "$tree.stamp" 2>/dev/null)" != "$stamp" ]; then
-  [ ! -e "$tree" ] || { echo "run: $tree is there already and isn't this candidate; name another OUT" >&2; exit 1; }
-  mkdir "$tree"
-  git -C "$repo" archive "$revision" | tar -x -C "$tree"
-  must candidate python3 "$here/candidate.py" make "$tree" "$out/pins.tsv"
-  echo "$stamp" > "$tree.stamp"
-fi
+# Made afresh each time. A tree that is there already, with its build, is used again only if its sources are the same.
+fresh="$(mktemp -d)"
+trap 'rm -rf "$fresh"' EXIT
+git -C "$repo" archive "$revision" | tar -x -C "$fresh"
+must candidate python3 "$here/candidate.py" make "$fresh" "$out/pins.tsv"
+[ -e "$tree" ] || cp -r "$fresh" "$tree"
+python3 "$here/candidate.py" same "$fresh" "$tree"
 # The kinds and the list of roots are copied from the audit into `Scope.lean`; they must still be the audit's.
 python3 "$here/candidate.py" copies "$here/Scope.lean" "$tree/Audit/Main.lean"
 
@@ -114,6 +112,8 @@ if [ "$mode" = full ]; then
   judged pins python3 "$here/candidate.py" pins "$out/pins.tsv" "$out/verdict.tsv" "$out"/copies/*/verdict.tsv
   judged relevance in_tree lake env lean --run "$here/Relevance.lean" "$out/stock" "$out/relevance.tsv"
 fi
+# Nothing changed the sources while they were built and judged.
+python3 "$here/candidate.py" same "$fresh" "$tree"
 new python3 "$here/candidate.py" seal "$here" "$repo" "$out" "$mode" "$failed"
 [ "$failed" = 0 ] || { echo "run: not everything passed; see the logs in $out" >&2; exit 1; }
 echo "run: everything passed"

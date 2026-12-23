@@ -6,7 +6,9 @@
     candidate.py copies SCOPE_LEAN AUDIT_MAIN    the definitions copied from the audit are still the audit's
     candidate.py select NAMES SCOPE   the lines of SCOPE with the names of NAMES; each must be there
     candidate.py seal HERE REPO OUT MODE FAILED  write OUT/evidence.json
-    candidate.py check HERE REPO EVIDENCE        refuse evidence made from anything but the present inputs
+    candidate.py check HERE REPO OUT  refuse the evidence in OUT unless the inputs, the toolchain in PATH and the
+                                      results in OUT are the ones it names
+    candidate.py same TREE TREE       the two trees have the same sources
     candidate.py --self-test
 
 `make` does three things, and `run.sh` nothing else to the sources:
@@ -21,8 +23,9 @@
 computation is never cleared by a proof about it.
 
 The evidence names what it was made from by hash: the revision and its tree, the toolchain's programs, and every
-file of this package, which are the interface, the translator, the judge, the policy and the port. If one of them
-changes, `check` refuses the evidence, and only a new run gives another.
+file of this package, which are the interface, the translator, the judge, the policy and the port. It also names
+each result, and the sources that were really built. If one of them changes or is gone, `check` refuses the evidence,
+and only a new run gives another.
 """
 
 from __future__ import annotations
@@ -35,7 +38,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
 
@@ -211,30 +214,72 @@ def totals(verdict: Path) -> dict[str, dict[str, int]]:
     return {k: dict(sorted(v.items())) for k, v in sorted(out.items())}
 
 
+def sources(tree: Path) -> dict[str, str]:
+    """The files of a tree by hash, but for what a build writes."""
+    return {str(name): digest(p) for p in sorted(tree.rglob("*")) if p.is_file()
+            and ".lake" not in (name := p.relative_to(tree)).parts and str(name) != "lake-manifest.json"}
+
+
+def whole(tree: Path) -> str:
+    """One hash for the sources of a tree."""
+    return hashlib.sha256(json.dumps(sources(tree), sort_keys=True).encode()).hexdigest()
+
+
+RESULTS: Final = ("stock/scope.tsv", "stock/graph.tsv", "stock/modules.txt", "baseline/scope.tsv", "certificate.olean",
+               "failures.tsv", "verdict.tsv", "pins.tsv", "copies.tsv", "relevance.tsv", "stock-audit.log")
+
+
 def seal(here: Path, repo: Path, out: Path, mode: str, failed: str) -> None:
-    results = ["stock/scope.tsv", "stock/graph.tsv", "stock/modules.txt", "baseline/scope.tsv", "certificate.olean",
-               "failures.tsv", "verdict.tsv", "pins.tsv", "relevance.tsv", "stock-audit.log"]
     evidence = {"mode": mode, "passed": failed == "0", "inputs": inputs(here, repo), "toolchain": toolchain(),
-                "results": {r: digest(out / r) for r in results if (out / r).exists()},
+                "candidate": whole(out / "candidate"),
+                "results": {r: digest(out / r) for r in RESULTS if (out / r).exists()},
                 "totals": totals(out / "verdict.tsv")}
     (out / "evidence.json").write_text(json.dumps(evidence, indent=1) + "\n", encoding="utf-8")
 
 
+@dataclass(frozen=True)
+class Evidence:
+    mode: str
+    passed: bool
+    inputs: dict[str, str]
+    toolchain: dict[str, str]
+    candidate: str
+    results: dict[str, str]
+
+
 def stale(evidence: dict[str, str], now: dict[str, str]) -> list[str]:
-    """The inputs that differ from those the evidence was made from."""
+    """What differs from the evidence, or is only on one side."""
     return sorted(k for k in evidence.keys() | now.keys() if evidence.get(k) != now.get(k))
 
 
-def check(here: Path, repo: Path, path: Path) -> int:
-    evidence = json.loads(path.read_text(encoding="utf-8"))
-    changed = stale(evidence["inputs"], inputs(here, repo))
-    for c in changed:
-        print(f"stale: {c} isn't what the evidence was made from")
-    if evidence["mode"] != "full":
-        print("the evidence is of the example alone")
-    if not evidence["passed"]:
-        print("the run did not pass")
-    return 1 if changed or evidence["mode"] != "full" or not evidence["passed"] else 0
+def refusals(evidence: Evidence, now: Evidence) -> list[str]:
+    """Why evidence doesn't hold for the present state, whose mode and outcome aren't looked at."""
+    out = [f"{part}: {k} isn't what the evidence names" for part, old, new in (
+        ("input", evidence.inputs, now.inputs), ("toolchain", evidence.toolchain, now.toolchain),
+        ("result", evidence.results, now.results)) for k in stale(old, new)]
+    out += [f"result: {r} is missing from the evidence" for r in RESULTS if r not in evidence.results]
+    if evidence.candidate != now.candidate:
+        out.append("candidate: its sources aren't the ones that were built")
+    if evidence.mode != "full":
+        out.append("the evidence is of the example alone")
+    if not evidence.passed:
+        out.append("the run did not pass")
+    return out
+
+
+def read_evidence(path: Path) -> Evidence:
+    e = json.loads(path.read_text(encoding="utf-8"))
+    return Evidence(e["mode"], e["passed"], e["inputs"], e["toolchain"], e["candidate"], e["results"])
+
+
+def check(here: Path, repo: Path, out: Path) -> int:
+    evidence = read_evidence(out / "evidence.json")
+    now = Evidence("full", True, inputs(here, repo), toolchain(), whole(out / "candidate"),
+                   {r: digest(out / r) for r in RESULTS if (out / r).exists()})
+    wrong = refusals(evidence, now)
+    for w in wrong:
+        print(f"refused: {w}")
+    return 1 if wrong else 0
 
 
 def self_test() -> int:
@@ -278,6 +323,28 @@ def self_test() -> int:
         assert stale(made, {**made, k: "other"}) == [k]
     assert stale(made, {**made, "new.lean": "z"}) == ["new.lean"]
     assert stale({k: v for k, v in made.items() if k != "revision"}, made) == ["revision"]
+    results = {r: "h" for r in RESULTS}
+    good = Evidence("full", True, made, {"bin/lean": "t"}, "c", results)
+    assert refusals(good, good) == []
+    without = {k: v for k, v in results.items() if k != "certificate.olean"}
+    for bad in (replace(good, mode="example"), replace(good, passed=False), replace(good, toolchain={"bin/lean": "u"}),
+                replace(good, candidate="d"), replace(good, inputs={**made, "revision": "2"}),
+                replace(good, results={**results, "verdict.tsv": "i"}), replace(good, results=without)):
+        assert refusals(bad, good), bad
+    # The evidence is the same, and the state isn't: a result deleted or edited, another checker, edited sources.
+    for now in (replace(good, results=without), replace(good, results={**results, "verdict.tsv": "i"}),
+                replace(good, toolchain={}), replace(good, candidate="d")):
+        assert refusals(good, now), now
+    assert refusals(replace(good, results=without), replace(good, results=without))
+    with tempfile.TemporaryDirectory() as tmp:
+        tree = Path(tmp)
+        (tree / "A.lean").write_text("theorem a : True := trivial\n", encoding="utf-8")
+        before = whole(tree)
+        (tree / ".lake").mkdir()
+        (tree / ".lake/x").write_text("built", encoding="utf-8")
+        assert whole(tree) == before
+        (tree / "A.lean").write_text("theorem a : True := trivial\ntheorem b : True := a\n", encoding="utf-8")
+        assert whole(tree) != before
     print("candidate: self-test passed")
     return 0
 
@@ -303,8 +370,13 @@ def main(argv: list[str]) -> int:
         case ["seal", here, repo, out, mode, failed]:
             seal(Path(here), Path(repo), Path(out), mode, failed)
             return 0
-        case ["check", here, repo, evidence]:
-            return check(Path(here), Path(repo), Path(evidence))
+        case ["check", here, repo, out]:
+            return check(Path(here), Path(repo), Path(out))
+        case ["same", fresh, tree]:
+            differ = stale(sources(Path(fresh)), sources(Path(tree)))
+            if differ:
+                raise CandidateError(f"{tree} isn't the candidate any more: {', '.join(differ[:5])}")
+            return 0
         case _:
             print(__doc__, file=sys.stderr)
             return 2

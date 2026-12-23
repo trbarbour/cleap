@@ -14,14 +14,14 @@
   "RebuildMain.lean": "5632205deb968daa9c03a1861865d9c06b5faa6c303fb8dd96ae35eee1728156",
   "Relevance.lean": "2613e61862ccdfff14befbb8e4e63168c83af1361eccda0289280833f449b86f",
   "Scope.lean": "61df6e571d27a0d87a0b7ce7caca74c17851053c8d85b6bf04bf3d9a3733b9a6",
-  "VerifyMain.lean": "62fbf879dac85b4e1f96897bdfa5368a42ae7d5399412d87369f595e4d62bf2d",
+  "VerifyMain.lean": "69c49d1378a64cca4b691b46e2fcaa4ca6b1c9f0c78478ac8380265a33bd06bb",
   "candidate.patch": "d5fbdae5e471a8802ae5c298539d11a41df22bcd20eb9fd43cf23c76d29919e2",
-  "candidate.py": "df9f60557f7c6a10078fbdb7645dab90f359d1f98a512a9e41cb84e096e90d01",
+  "candidate.py": "9cf2dd55c4969041092f57c745cf8d90df65a81bf7150c392a8b6e0e1fe4bc80",
   "example/modules.txt": "4e7df5af13ac6b76ce788efc768118589eaaec350c3521aaf9e6a8f501eceed1",
   "example/scope.tsv": "592804f184d4c9629304f6486f38bcb7da51dc4afebcc4f82eda74f95acfacfa",
   "lakefile.toml": "d5529b1dab993eeb973838455399a633e2b5df4f6515b9ba05163e44b2410c1b",
   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-  "run.sh": "368b4c31c8aaa9ba97be6885077dddf2b2ead89177d29f7b759b47d8fc73b770"
+  "run.sh": "a35a55e4f43bcba6bb4d2646a0e139a69e771a39da6b1536322d351ba0b691c1"
  },
  "toolchain": {
   "version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
@@ -33,6 +33,7 @@
   "lib/lean/libleanshared_2.so": "e6cff642c5c8e2d5e2a04074e26d80ca768b519c9d7d5845f71cbcef02ae7644",
   "lib/lean/libleanshared_3.so": "ed13b646a0ee8ee6e5ad2f4563fd6ee28dc93a7cddb67b1b74747e72a93f4164"
  },
+ "candidate": "e6f46d0f91f83f1470baa54eaab8e02ca59e0d731a6f1ca1ad6cd4152acb8339",
  "results": {
   "stock/scope.tsv": "0a4ca53d06d208475a5c70ae0862fef537109be376307b24a298848f7b9bf951",
   "stock/graph.tsv": "54feb06d66fd4f7054d08cc90552d33db1e453764821bbe99a5869f10677fedc",
@@ -42,8 +43,9 @@
   "failures.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "verdict.tsv": "76fc26bdde54043cabe0f4308042b66f1a8f5128459978d2fd44c3932c0bf18e",
   "pins.tsv": "ec51c93063ca0c407f05db3e61f80b03e6007456bb5ed82a01c3014c7c9df043",
+  "copies.tsv": "26131c440e0c9680070178eb43fcc5a222a00756b8ec8ccef45fb401ce9c78e0",
   "relevance.tsv": "f8034ee1eb0874e9a81239c2bc7fc3006cba6f04713eccbda2f8038deb9b3ab0",
-  "stock-audit.log": "d71e3a63badaa27d32e109119aef57f2913bfc2cd80ae35247999f980621e3d6"
+  "stock-audit.log": "1850f196ad6ecc62f7b6e57cb29fa185def9147af39d46eee8202d7d31624090"
  },
  "totals": {
   "D": {
