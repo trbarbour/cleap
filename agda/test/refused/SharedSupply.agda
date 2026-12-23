@@ -16,6 +16,8 @@ open import Kics.Supplies
 open import Kics.Examples hiding (one)
 open import Link.Statement
 open import Link.Component
+open import Link.Translate using (Region; Tr)
+open import Link.Correct using (closed-correct)
 open import Meaning.Demand hiding (join)
 open import Meaning.Answers using (results; results≅)
 
@@ -29,6 +31,10 @@ no-one (inr (inl e)) = subst (λ { (suc (suc _)) → ⊤ ; _ → ⊥ }) e tt
 
 coins-disagree : AgreesFor links freshCoins → ⊥
 coins-disagree f = no-one (from (snd (runAll (observeNat (freshCoinsᴸ [])))) (to (f 1) (to (results≅ freshCoinsᴱ 1) (inr (inl refl)))))
+
+-- So no translation relates the two, whatever regions it names.
+no-translation : (A : Region) → Tr ∅ nat freshCoinsᴱ (λ _ → freshCoinsᴸ []) A → ⊥
+no-translation A t = coins-disagree (closed-correct freshCoinsᴸ t)
 
 -- The two calls of `other` in one pair choose together.
 off-diagonal : (0 , 1) ∈ ((0 , 0) ∷ (1 , 1) ∷ []) → ⊥

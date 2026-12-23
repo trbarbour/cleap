@@ -9,7 +9,7 @@ open import Kics.Base
 open import Kics.Bag
 open import Kics.Runtime
 open import Kics.Supplies using (Below; own; own-left; own-right; below-left; below-right)
-open import Kics.Examples using (Natᴸ; zeroᴸ; sucᴸ; choiceᴺ; observeNat)
+open import Kics.Types using (Natᴸ; zeroᴸ; sucᴸ; choiceᴺ; observeNat)
 open import Meaning.Demand hiding (join)
 open import Meaning.Answers using (_≟ᴺ_)
 open import Meaning.Approximation

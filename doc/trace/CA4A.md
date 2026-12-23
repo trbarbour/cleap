@@ -5,7 +5,7 @@ Source: `doc/REVIEW-CA3.md`, "How I would divide CA4", parts A and B and the gen
 | Part | Requirement | Verified by |
 | --- | --- | --- |
 | `Meaning.Approximation`: `parts-exact`, `join-least`, `join-left`, `join-right` | A: approximation by structure, each part once, least joint demand; L15 | Agda, for all types and partial values |
-| `Meaning.Decisions`: `demand-below`, `unique-derivation`, `quiet-once` | A: demands within the environment; one derivation for each set of decisions; skipped arguments not compared; L15, L17 | Agda, for the whole source language; `still-two` for `0 ⁇ 0` |
+| `Meaning.Decisions`: `demand-below`, `unique-derivation`, `quiet-once` | A: demands within the environment; at most one derivation for a fixed input and observation, among derivations that agree on the choices demanded by both; skipped arguments not compared; L15, L17 | Agda, for the whole source language; `still-two` for `0 ⁇ 0` |
 | `Meaning.Narrow`: `narrow≅` | B: a component used where more has been evaluated | Agda; used by `caller` |
 | `Link.Runs`: `Reach`, `shared-demand`, `elsewhere`, `observed` | B: requested partial result, any earlier decisions, sharing; L17 | Agda |
 | `Link.Component`: `Component`, `Closed`, `called`, `bound` | B: inherited and own identities apart; composition | `Reuse`; `other-isn't-again` |

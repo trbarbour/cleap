@@ -19,23 +19,23 @@ open import Agda.Builtin.Reflection using (Name; Term; Type; TC; pi; def; agda-s
 Agrees : {τ : Ty} {T : Set} → Exp ∅ τ → (Supply → T) → (T → Tree (Val τ)) → Set
 Agrees e program observe = ∀ v → (e yields v) ≅ Derivation [] (observe (program [])) v
 
+entryOf : Name → List FunLink → TC FunLink
+entryOf f []       = refuse (nameErr f ∷ strErr " has no entry in the registry" ∷ [])
+entryOf f (l ∷ ls) with f ==ⁿ FunLink.source l
+... | true  = Agda.Builtin.Reflection.returnTC l
+... | false = entryOf f ls
+
 -- `AgreesFor R f`: the statement for the declaration `f`, with the source term,
 -- the program and the observer that the registry has for it.
 macro
   AgreesFor : Registry → Name → Term → TC ⊤
   AgreesFor R f hole =
-    check R >> (lookup (Registry.functions R) >>= λ where
+    check R >> (entryOf f (Registry.functions R) >>= λ where
       (fun-link _ fᴸ fᴱ _) → resultType fᴸ >>= λ Tᴸ → observerOf Tᴸ (Registry.types R) >>= λ obs →
         checkType (def (quote Agrees) (vArg (def fᴱ []) ∷ vArg (def fᴸ []) ∷ vArg (def obs []) ∷ []))
                   (agda-sort (Agda.Builtin.Reflection.lit zero)) >>=
         unify hole)
     where
-    lookup : List FunLink → TC FunLink
-    lookup []       = refuse (nameErr f ∷ strErr " has no entry in the registry" ∷ [])
-    lookup (l ∷ ls) with f ==ⁿ FunLink.source l
-    ... | true  = Agda.Builtin.Reflection.returnTC l
-    ... | false = lookup ls
-
     resultType : Name → TC Name
     resultType fᴸ = getType fᴸ >>= λ where
       (pi _ (abs _ (def T []))) → Agda.Builtin.Reflection.returnTC T
