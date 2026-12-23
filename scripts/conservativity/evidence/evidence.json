@@ -1,0 +1,136 @@
+{
+ "mode": "full",
+ "passed": false,
+ "inputs": {
+  "revision": "1b95a1cffed889c0a1677323b91b0809502ce416",
+  "tree": "c17c842f0e90e8263c3571b8323bd486677dd45c",
+  "Conservativity/Fixtures.lean": "420634e9f68330298ea4992baf366ec35e909db02db130fd7ae42439e2ec1c7d",
+  "Conservativity/Interface.lean": "1366d2d00bb2a8a89754fd781092d821585d368c9b37f8fe5f88ae639dccc040",
+  "Conservativity/Rebuild.lean": "6874aa2739c06c2c5a8fbdc1eead29ff77677e80f54f3c8ba34826c4ff8352e1",
+  "Conservativity/Stock.lean": "bef9cabaaebd855f73db29541b8a3ccc858f3868c13ff8ce856a63d665bbc5c0",
+  "Conservativity/Verify.lean": "b792f5932a76b8f12dd3d2fb271976f9f851af55fe339371f5e40c68d90f506a",
+  "ControlsMain.lean": "537d2178e977ec20caa9bb363b0670e712da9f8bdc85f8cb890be6790307d56e",
+  "Copies.lean": "0e91d872136fd684c2099f4559205d605aa19854c8c62a16baa22f1203b08466",
+  "RebuildMain.lean": "5632205deb968daa9c03a1861865d9c06b5faa6c303fb8dd96ae35eee1728156",
+  "Relevance.lean": "2613e61862ccdfff14befbb8e4e63168c83af1361eccda0289280833f449b86f",
+  "Scope.lean": "61df6e571d27a0d87a0b7ce7caca74c17851053c8d85b6bf04bf3d9a3733b9a6",
+  "VerifyMain.lean": "69c49d1378a64cca4b691b46e2fcaa4ca6b1c9f0c78478ac8380265a33bd06bb",
+  "candidate.patch": "d5fbdae5e471a8802ae5c298539d11a41df22bcd20eb9fd43cf23c76d29919e2",
+  "candidate.py": "9cf2dd55c4969041092f57c745cf8d90df65a81bf7150c392a8b6e0e1fe4bc80",
+  "example/modules.txt": "4e7df5af13ac6b76ce788efc768118589eaaec350c3521aaf9e6a8f501eceed1",
+  "example/scope.tsv": "592804f184d4c9629304f6486f38bcb7da51dc4afebcc4f82eda74f95acfacfa",
+  "lakefile.toml": "d5529b1dab993eeb973838455399a633e2b5df4f6515b9ba05163e44b2410c1b",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+  "run.sh": "a35a55e4f43bcba6bb4d2646a0e139a69e771a39da6b1536322d351ba0b691c1"
+ },
+ "toolchain": {
+  "version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "bin/lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "lib/lean/libInit_shared.so": "f2dbc06a2e94152ecd3a327c5a7c5bb5b0cf28a9cb99b14fcc02e1199d83c6dd",
+  "lib/lean/libLake_shared.so": "ab4703efb66cc9961e2feb6a1f5f07f726051b200daaf3ee5fa2cd7cf1f3149c",
+  "lib/lean/libleanshared.so": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e",
+  "lib/lean/libleanshared_1.so": "88b7e9c6d3d17f06fd97ca25c788afd1d9d7230c150f1a1bbdce453ba2b50ac1",
+  "lib/lean/libleanshared_2.so": "e6cff642c5c8e2d5e2a04074e26d80ca768b519c9d7d5845f71cbcef02ae7644",
+  "lib/lean/libleanshared_3.so": "ed13b646a0ee8ee6e5ad2f4563fd6ee28dc93a7cddb67b1b74747e72a93f4164"
+ },
+ "candidate": "e6f46d0f91f83f1470baa54eaab8e02ca59e0d731a6f1ca1ad6cd4152acb8339",
+ "results": {
+  "stock/scope.tsv": "0a4ca53d06d208475a5c70ae0862fef537109be376307b24a298848f7b9bf951",
+  "stock/graph.tsv": "54feb06d66fd4f7054d08cc90552d33db1e453764821bbe99a5869f10677fedc",
+  "stock/modules.txt": "5f31aec7c726cc052df022cb76af366c380f664462a92477f193810e8675f379",
+  "baseline/scope.tsv": "dea66a3ba6cba19a63ad6e16e012a7ae37c81121874141de715bca8243f1d85e",
+  "certificate.olean": "f079a242c43ba9b2892345c404b75b65b42afe499791bde0ae1ea1b36cbb05f1",
+  "failures.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verdict.tsv": "76fc26bdde54043cabe0f4308042b66f1a8f5128459978d2fd44c3932c0bf18e",
+  "pins.tsv": "ec51c93063ca0c407f05db3e61f80b03e6007456bb5ed82a01c3014c7c9df043",
+  "copies.tsv": "26131c440e0c9680070178eb43fcc5a222a00756b8ec8ccef45fb401ce9c78e0",
+  "relevance.tsv": "f8034ee1eb0874e9a81239c2bc7fc3006cba6f04713eccbda2f8038deb9b3ab0",
+  "stock-audit.log": "1850f196ad6ecc62f7b6e57cb29fa185def9147af39d46eee8202d7d31624090"
+ },
+ "totals": {
+  "D": {
+   "budget 4.36.0": 30752,
+   "budget changed": 36,
+   "budget new": 519,
+   "rebuilt needs Classical.choice": 1657,
+   "roots": 31307,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 3082
+  },
+  "Dc": {
+   "budget 4.36.0": 6382,
+   "rebuilt needs Classical.choice": 0,
+   "roots": 6382,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 0
+  },
+  "Dcx": {
+   "budget 4.36.0": 12,
+   "rebuilt needs Classical.choice": 0,
+   "roots": 12,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 2
+  },
+  "Dp": {
+   "budget 4.36.0": 1989,
+   "rebuilt needs Classical.choice": 0,
+   "roots": 1989,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 844
+  },
+  "Dx": {
+   "budget 4.36.0": 6208,
+   "rebuilt needs Classical.choice": 1672,
+   "roots": 6208,
+   "statement interpreted": 3,
+   "stock needs Classical.choice": 1851
+  },
+  "Dy": {
+   "budget 4.36.0": 74,
+   "rebuilt needs Classical.choice": 0,
+   "roots": 74,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 18
+  },
+  "T": {
+   "budget 4.36.0": 7197,
+   "budget changed": 88,
+   "budget new": 2008,
+   "rebuilt needs Classical.choice": 5,
+   "roots": 9293,
+   "statement interpreted": 2,
+   "stock needs Classical.choice": 1526
+  },
+  "Tpx": {
+   "budget 4.36.0": 12,
+   "rebuilt needs Classical.choice": 0,
+   "roots": 12,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 10
+  },
+  "Tt": {
+   "budget 4.36.0": 19359,
+   "budget changed": 889,
+   "budget new": 4815,
+   "rebuilt needs Classical.choice": 2,
+   "roots": 25063,
+   "statement interpreted": 2,
+   "stock needs Classical.choice": 2845
+  },
+  "Ttp": {
+   "budget 4.36.0": 21970,
+   "rebuilt needs Classical.choice": 0,
+   "roots": 21970,
+   "statement interpreted": 0,
+   "stock needs Classical.choice": 9765
+  },
+  "Tx": {
+   "budget 4.36.0": 1280,
+   "budget changed": 22,
+   "rebuilt needs Classical.choice": 90,
+   "roots": 1302,
+   "statement interpreted": 17,
+   "stock needs Classical.choice": 123
+  }
+ }
+}
