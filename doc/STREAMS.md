@@ -10,6 +10,8 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Cubical Agda | Begin [CA0](TASK-CA0.md) and [CA1](TASK-CA1.md). Investigate an independent KiCS implementation under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
 | Foundations and upstream | Review [I17B](reports/REPORT-I17B.md) independently and investigate Lean 4.37 onwards under [I17C in PR #368](https://github.com/trbarbour/cleap/pull/368). | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
+For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
+
 ## How to coordinate
 
 * Give each stream its own discussion, branch and worktree per active task. Start with one Agda investigation at a time. Allow CA1 design work alongside CA0. Land the CI separation before the Agda implementation. Keep caches, lock files and toolchain pins independent.
