@@ -13,7 +13,7 @@ Lean 4.37.1 is the target. A trial found one property of 4.37 that collides with
 | A | 4.36.0 | It has the changes that we want: equations needed only inside proofs aren’t exported. Its `WellFounded.fix` has no axioms. |
 | B | 4.37.1 | From 4.37.0 core defines `WellFounded.fix` with `Classical.choice`, and with it every proof by `omega` depends on choice. L13 forbids that today. |
 
-**Stage B waits for Tim’s decision** on L13 (section “Stage B”). Stage A doesn’t. The versions between aren’t stages: they serve to find the cause of a failure (`doc/TASK-LEAN-4.37.1.md`).
+**Stage B requires [I17B](TASK-I17B.md) and Tim’s approval.** The versions between aren’t stages: they serve to find the cause of a failure (`doc/TASK-LEAN-4.37.1.md`).
 
 Parts, in stop order:
 
@@ -21,11 +21,11 @@ Parts, in stop order:
 - **I17.2** The baseline, on that `main`.
 - **I17.3** The port to 4.36.0.
 - **I17.4** The report with the four comparisons.
-- **I17.5** Stage B, after the decision.
+- **I17.5** Stage B, subject to I17B.
 
 You may edit any file. Only what the port needs: no new language features, no conversion to modules, no tuning.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** The integration rules of `doc/CHECKS.md` and the procedure of `CLAUDE.md` apply. Do not edit `doc/DESIGN.md`.
+For L13 and Stage B, [I17B](TASK-I17B.md) governs. For other issues where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** The integration rules of `doc/CHECKS.md` and the procedure of `CLAUDE.md` apply. Do not edit `doc/DESIGN.md`.
 
 ## What was checked before this brief
 
@@ -75,17 +75,9 @@ Run on 4.25.0, 4.36.0 and 4.37.1:
 | U11 | Green first | Every red run of the port is a cold build of about half an hour. Make it green locally before it is opened. |
 | U12 | Giving up | If a guarantee can’t be kept, the smallest failing example goes into the report, `main` keeps its version, and the design decides. |
 
-## Stage B: the question for Tim, and what each answer means
+## Stage B — constructive reconstruction
 
-Core’s functions defined by `WellFounded.fix` now carry choice, in proofs as well as in programs. `omega` uses one. The definition computes as before, and its equations are the same theorems. The axiom is inside core and not in anything we wrote, but it is a real dependency of our proofs.
-
-| Answer | What this step does |
-| --- | --- |
-| Allow it there only (recommended) | Check 2 gets one named exception: a walk stops at core’s `WellFounded.fix` and `fixF` and records it. Choice by any other route still fails. The exception holds for proofs only: **a computation that reaches it is refused,** by check 1 and by check 2. A test has one proof through `fix` (accepted, recorded) and one with choice beside it (refused). The type and body of the two constants are pinned, so a later change of core reopens the question. |
-| Stay on 4.36 | Stage B isn’t done. The blocking example and the condition for trying again go into `doc/CHECKS.md`, as rule 8 asks. |
-| Allow choice in all proofs | L13 changes, and the exception list becomes a list for computations only. |
-
-Until there is an answer, stage B may be tried on a copy, and nothing of it lands.
+Follow [I17B](TASK-I17B.md). The proposed shortcut of stopping the audit at `WellFounded.fix` or `fixF` is rejected. Show that the interface is conservative and reconstruct the affected proofs. Preserve the full provenance report and every computational restriction. Work on an isolated build until Tim has reviewed the evidence and approved adoption. If blocked, retain 4.36.0 and document the obstruction.
 
 ## Tests
 
