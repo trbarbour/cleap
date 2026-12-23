@@ -1,7 +1,7 @@
 import Cleap.Bridge.NegTable
 import Cleap.Bridge.M5Fibre
 import Cleap.Bridge.M7One
-import Cleap.Bridge.M8Diff
+import Cleap.Bridge.M10Edges
 import Cleap.Bridge.M9Cases
 import Cleap.Bridge.M7Fixed
 import Cleap.Bridge.M7Alts
@@ -2068,11 +2068,11 @@ def rowsVal : ValRoot → List (RuleRow ValRoot)
       "leaf: every solution has at least the numbers reached, where that guard fails for good, so there is no output" with
       applies := "the guards together", printed := "guardsClash(guard, numbers)", exact := exactShared },
     { rowV .guardsClash ``ValCert.guardsCycle
-      "private numbers first, then guards: those that are differences (`x + k ≤ y`, `k ≤ y`, `x ≤ k`) contain a closed walk of positive weight, which a search of as many rounds as there are vertices finds wherever they have no solution (`Diff.cycle?`)"
+      "private numbers first, then guards: those that are differences (`x + k ≤ y`, `k ≤ y`, `x ≤ k`), or become one with zero for their other unknowns (`x + a + k ≤ y`), contain a closed walk of positive weight, which a search of as many rounds as there are vertices finds wherever there is one (`Diff.cycle?`)"
       "leaf: round the cycle a private number, or zero, is at least itself and more, so there is no output" with
       applies := "the guards together", printed := "guardsClash(cycle of n differences)", exact := exactShared },
     { rowV .guardsClash ``ValCert.guardsTree
-      "private numbers first, then guards: one that pushes up two unknowns lacks something at the numbers that must be reached; each way to share that between the two (at most 64) is refuted in turn, from the numbers it gives, by a guard that nothing can raise, a cycle, or by sharing out again (`LeastPoint.tree?`, at most 100 numbers tried)"
+      "private numbers first, then guards: one that pushes up two unknowns lacks something at the numbers that must be reached; each way to share that between the two (at most 64) is refuted in turn, from the numbers it gives, by a guard that nothing can raise, a cycle, or by sharing out again (`LeastPoint.tree?`, at most 100 numbers tried); in a cycle, a guard that is no difference counts with the numbers reached in its case for its other unknowns"
       "a tree of cases: the check computes every way itself and asks for a refutation of each, in order; every solution is above one of them, so there is no output" with
       applies := "the guards together", printed := "guardsClash(tree of n nodes, m cases refuted)", exact := exactShared }]
   | .alternatives => [{ rowV .alternatives ``ValCert.alternatives

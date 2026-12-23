@@ -28,13 +28,15 @@ open Cleap.Bridge.LeastPoint (Con Sol dot at0)
 /-! ## Edges -/
 
 /-- **Where an edge comes from** (step M9, D7, D8), so that a message can tell: a guard, by its number from 1;
-the equation of a requested value; a private number being at least zero; or a lower bound reached before, in one
-case of a refutation by cases. -/
+the equation of a requested value; a private number being at least zero; a lower bound reached before, in one
+case of a refutation by cases; or a guard that is no difference, with the lower bounds put for its other unknowns
+(step M10.1, `Cleap/Bridge/M10Edges.lean`). -/
 inductive Origin where
   | guard (number : Nat)
   | value
   | natural
   | bound
+  | lowered (number : Nat)
   deriving DecidableEq, Repr
 
 /-- The origin of a constraint: guards are numbered from 1, and 0 stands for the value's equation. -/
@@ -692,44 +694,7 @@ theorem point_least {n : Nat} {gs : List Con} (hl : ∀ c ∈ gs, c.cs.length = 
   rw [← h1] at h2
   exact Int.ofNat_le.mp h2
 
-/-! ## The guards of a term -/
-
-open Cleap.Source (Ctx Ty Tm Env Total Derives)
-open Cleap.Bridge.SumFibre (numIx)
-open Cleap.Bridge.LeastPoint (system system_sol system_length Under)
-
-/-- **The edges of a term's guards**, built from the term by the finder and by the check. -/
-def guardEdges {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : List Edge :=
-  let s := system (numIx ρ) 0 e
-  edges s.1 s.2
-
-/-- The check of a cycle among a term's guards. -/
-def cycleCheck {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (b : Nat) (is : List Nat) : Bool :=
-  cycleOk (guardEdges ρ e) b is
-
-/-- A cycle among a term's guards. -/
-def cycle? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Option (Nat × List Nat) :=
-  cycleOf? (guardEdges ρ e) (system (numIx ρ) 0 e).1
-
-/-- **H2**: a cycle of positive weight among the guards excludes every value. The guards that are no
-differences play no part. -/
-theorem cycleCheck_excl {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {b : Nat} {is : List Nat}
-    (h : cycleCheck ρ e b is = true) : Cleap.Bridge.AbsRules.Excl ρ e := by
-  intro v hv hd
-  obtain ⟨y, hl, hy⟩ := system_sol (Under.zero ρ) hv hd
-  exact cycle_refutes h _ (edges_hold (fun g hg => (system_length g hg).trans hl.symm) hy)
-
-theorem cycle?_ok {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {p : Nat × List Nat} (h : cycle? ρ e = some p) :
-    cycleCheck ρ e p.1 p.2 = true := cycleOf?_ok h
-
-theorem cycle?_isSome {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {b : Nat} {is : List Nat}
-    (h : cycleCheck ρ e b is = true) : (cycle? ρ e).isSome = true :=
-  cycleOf?_isSome (edges_wf system_length) h
-
-/-- The least numbers that the guards that are differences allow, outermost binder first: a proposal, checked
-elsewhere. -/
-def diffPoint {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : List Nat :=
-  (point (guardEdges ρ e) (system (numIx ρ) 0 e).1).reverse
+/-! ## A cycle in words -/
 
 /-- The edges of a walk back, for a message. -/
 def walkEdges (g : List Edge) (is : List Nat) : List Edge := is.filterMap (g[·]?)
@@ -755,6 +720,7 @@ def Origin.text : Origin → String
   | .value => "the value"
   | .natural => "a natural number"
   | .bound => "reached before"
+  | .lowered g => s!"guard {g} and the lower bounds"
 
 /-- **A cycle in the words of the guards**: each edge with its guard, and what follows. -/
 def cycleText (names : List String) (es : List Edge) : String :=

@@ -8,13 +8,13 @@ import Cleap.Bridge.V24Supply
 doc/TASK-V24.md T5; doc/TASK-V25.md T3 to T6. Test module. `V24Checker` is imported here, so production's own
 checks grant the exception. The checkers that must not lift the refusal are given as arguments
 (`productionVerdictBy`): each is the real one with another proposal, since the proposal is what isn't trusted.
-What depends on imports is in `Cleap.Bridge.V25Policy`.
+What depends on imports is in `Cleap.Bridge.V25Before`, `V25After` and `V25Without`.
 -/
 
 namespace Cleap.Bridge.V24Exception
 
 open Lean Meta
-open Cleap.Meta.PairGen (Verdict G3Checker G3Policy productionVerdict productionVerdictBy recToRefS)
+open Cleap.Meta.PairGen (Verdict G3Checker G3Policy productionVerdict productionVerdictBy recToRefS sitesOf)
 
 def verdictText : Verdict → String
   | .accept => "accepted"
@@ -186,15 +186,19 @@ info: List.filter.G: refused: #logic_pairing: `List.filter.G` has a function con
 The exception to this refusal is withheld: its obligation says nothing about `List.filter.G`
 -/
 #guard_msgs in
-#eval verdictsBy (return (← G3Policy.checker .withException).map ({ · with obligation := fun _ => return mkConst ``True }))
+#eval verdictsBy (return (← G3Policy.checker .withException).map fun c => { c with
+    obligation := fun G => return { ← c.obligation G with statement := mkConst ``True } })
   [``List.filter.G]
 
 /-! ## The exception answers G3, and nothing else -/
 
-/-- A checker for a level that isn't a lifted unit's: its obligation is any proposition about it, and the
-proof is there. Only a trusted function can do this. -/
+/-- A checker for a level that isn't a lifted unit's: its obligation is any proposition about it, with the level
+itself for data, and the proof is there. Only a trusted function can do this. -/
 def lax (n : Name) : MetaM (Option G3Checker) :=
-  return some { obligation := fun _ => return (← getConstInfo n).type, propose := fun _ => return n }
+  return some {
+    obligation := fun G => return {
+      term := mkConst G, table := mkConst G, sites := ← sitesOf G, statement := (← getConstInfo n).type }
+    propose := fun _ => return n }
 
 -- V25, T5. Another check of the same pass: a level that G3 refuses, and with a site that isn't literal. The
 -- evidence is good, and the site is refused. With good evidence and literal sites, the level passes.

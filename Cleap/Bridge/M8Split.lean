@@ -37,10 +37,14 @@ def raiseAt : Nat → Nat → List Nat → List Nat
   | i + 1, d, x :: xs => x :: raiseAt i d xs
   | _, _, [] => []
 
-/-- The points above `x` that a constraint `s` short of holding leaves: the first unknown raised by `t`, the
-second by what is then missing. -/
+/-- One way to share out what a constraint lacks, `s`: the first unknown raised by `t`, the second by what is then
+missing. -/
+def shareAt (s : Int) (x : List Nat) (p : (Nat × Int) × (Nat × Int)) (t : Nat) : List Nat :=
+  raiseAt p.2.1 (up (s - p.1.2 * t) p.2.2) (raiseAt p.1.1 t x)
+
+/-- The points above `x` that a constraint `s` short of holding leaves. -/
 def share (s : Int) (x : List Nat) (p : (Nat × Int) × (Nat × Int)) : List (List Nat) :=
-  (List.range (up s p.1.2 + 1)).map fun (t : Nat) => raiseAt p.2.1 (up (s - p.1.2 * t) p.2.2) (raiseAt p.1.1 t x)
+  (List.range (up s p.1.2 + 1)).map (shareAt s x p)
 
 theorem le_up {s m : Int} (hm : 0 < m) : s ≤ m * (up s m : Nat) := by
   have h : m * ((-s) / m) ≤ -s := Int.mul_ediv_self_le (by omega)

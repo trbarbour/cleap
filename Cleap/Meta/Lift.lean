@@ -1547,7 +1547,7 @@ def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × Lift
     for mb in members do
       entries := entries.push (mb.source, { source := mb.source, lift := mb.unitName ++ `L,
                                             supply := needSupply, groupArity := mb.groupArity })
-    if found.any fun (_, r) => !r.short.isEmpty || !r.notes.isEmpty then
+    if found.any fun (_, r) => !r.short.isEmpty || !r.notes.isEmpty || r.besideComputed then
       let values ← names.mapM fun n => do
         let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
         return (n, v?.getD (mkConst n))

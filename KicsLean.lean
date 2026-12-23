@@ -105,3 +105,4 @@ import KicsLean.NegProjection
 import KicsLean.Graph
 import KicsLean.Complement
 import KicsLean.NegCertified
+import KicsLean.CountDerivations

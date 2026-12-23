@@ -1,0 +1,2 @@
+# Step C5 (doc/TASK-C5.md): a count is the number of derivations.
+KicsLean/CountDerivations.lean
