@@ -29,7 +29,7 @@ inductive BodyAnswer where
   /-- The body, or the proof. -/
   | value (e : Expr)
   /-- The value of an opaque constant. It shows that the type has an element and is never unfolded, so it needn't
-  be what the constant does: a `partial def` is an opaque constant whose program is somewhere else. -/
+  be what the constant does: a recursion that Lean doesn't check is one, and its program is somewhere else. -/
   | sealed (e : Expr)
   /-- Declared with a body of this kind, which isn't loaded here. Not an axiom, and not known to be clean. -/
   | unavailable (declared : ConstantKind)
