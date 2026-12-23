@@ -12,7 +12,7 @@ library, no build cache, no service.
     ./verify.py      # about a minute, without the network
 
 Needed: Linux on x86-64, `bash`, `curl`, `tar`, `zstd`, Python 3.10 or later (run with 3.13), 11 GB of disk, 4 GB of memory.
-`verify.py` ends with `30 cases, 0 not as expected` and exit code 0. Any unexpected acceptance, any refusal for
+`verify.py` ends with `31 cases, 0 not as expected` and exit code 0. Any unexpected acceptance, any refusal for
 another reason, and any missing result is an error. `--work DIR` keeps all files and the output of each checker.
 
 ## What is done
@@ -57,6 +57,7 @@ reported as "read over" it. The others mean exactly what they say.
 | Another conclusion under the same name | | refused by the judge, though every checker accepts it |
 | A proof replaced by an axiom | | refused by the judge |
 | A missing dependency | | refused by all |
+| The theorem itself left out | | refused by the judge, though every checker accepts the rest |
 | The theorem under the name `«Fixture.half_le»`, of one component | | refused by the judge, though every checker accepts it |
 | Another source revision | | refused by the judge |
 | The stock proof offered as its own replay | | refused by the judge |

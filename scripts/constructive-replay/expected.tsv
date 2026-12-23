@@ -26,6 +26,7 @@ source	case	stock axioms	choice comes from	checkers that accept	verdict	target a
 4.38.0-rc2	another conclusion	Classical.choice, propext	recursion	all	refused	-	-	altered: Fixture.half_le: another statement
 4.38.0-rc2	a proof made an axiom	Classical.choice, propext	recursion	kernel, baseline kernel	refused	-	-	altered: Nat.div_le_self: another kind
 4.38.0-rc2	a missing dependency	Classical.choice, propext	recursion	none	refused	-	-	missing: Nat.div_le_self
+4.38.0-rc2	the theorem left out	Classical.choice, propext	recursion	all	refused	-	-	missing: Fixture.half_le in the target
 4.38.0-rc2	a name of one component	Classical.choice, propext	recursion	all	refused	-	-	foreign: «Fixture.half_le»
 4.38.0-rc2	another source revision	Classical.choice, propext	recursion	all	refused	-	-	pin: source: Lean 4.38.0-rc2 0000000000000000000000000000000000000000, not 4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b
 4.37.1	no replay at all	Classical.choice, propext	recursion	kernel, con-leche, con-ron, baseline kernel	refused	-	-	realisation: WellFounded.fixF: the body isn't the one in Realisation.lean

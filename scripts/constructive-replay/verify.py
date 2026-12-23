@@ -288,6 +288,9 @@ class Demonstration:
         def without(ls: list[str]) -> None:
             del ls[where[lemma]]
 
+        def lost(ls: list[str]) -> None:
+            del ls[where[root]]
+
         def renamed(ls: list[str]) -> None:
             """The same proof under the name `«Fixture.half_le»`, which has one component and not two."""
             new = max(names) + 1
@@ -303,7 +306,8 @@ class Demonstration:
             return self.verdict(self.source, name, root, stock, file, budget)
 
         rows = [case("another conclusion", conclusion), case("a proof made an axiom", as_axiom),
-                case("a missing dependency", without), case("a name of one component", renamed)]
+                case("a missing dependency", without), case("the theorem left out", lost),
+                case("a name of one component", renamed)]
         text = stock.read_text()
         if self.source.pin.githash not in text:
             raise Broken("the stock export doesn't name its revision")

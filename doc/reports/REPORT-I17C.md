@@ -12,7 +12,7 @@ The production pin, the audit, the exception list and the CI requirements are un
 | **Cross-version replay.** Can a proof as Lean 4.38.0-rc2 elaborates it be checked over constructive recursion in the kernel of 4.37.1? | **Yes, for every example that should pass.** It takes two more translations than the brief foresaw, since 4.38 also changed quotients and pairs. One of the four outside programs that check the results objects to the replays that use a pair, `omega`'s among them (section 3) |
 | **Same kernel.** Can Lean 4.38 itself justify the recursion within the budget? | **On `Nat`, yes. In general, open.** One changed definition in core, `Nat.strongRecOn`, frees the arithmetic examples of choice in 4.38's own kernel. I found no realisation of the general `WellFounded.fix`, and there is a reason to expect none (section 4) |
 | **CLeaP sample.** | **8 of 8 declarations, by both routes**, among them hand-written theorems and generated proofs. CLeaP's libraries `KicsLean` and `Cleap` build on 4.38.0-rc2 with the port that I17B made for 4.37.1. This isn't coverage of the project |
-| **Ready for external review?** | **Technically, yes:** 30 cases, all as expected, from a clean directory with fresh downloads. The drafts need Tim's review, and two public threads should be read first (section 7) |
+| **Ready for external review?** | **Technically, yes:** 31 cases, all as expected, from a clean directory with fresh downloads. The drafts need Tim's review, and two public threads should be read first (section 7) |
 
 **The finding that matters most.** Of the 16,640 declarations of ours that gain the axiom on 4.37.1, **16,581 (99.6 %) reach it only through `Nat.strongRecOn`**. Core already has a recursion on `Nat` that uses no axiom. So nearly the whole effect on CLeaP could go away by one small change in Lean, with no replay, no trusted translation and no exception to L13, and in the restricted kernel too. This count follows the graph of dependencies. The replacement was checked by a kernel only for the examples (section 4).
 
@@ -54,7 +54,7 @@ Toolchains: 4.36.0 (611c117b), 4.37.1 (6be762c4), 4.38.0-rc2 (f0762daa), from th
 
 **The objection.** `nanoda` 0.4.31 refuses to project from a structure that may live in `Sort 0`, and the translated recursor of pairs does that. A small structure without any replay shows the same (`MaybeProp.lean`), so it is about that rule and not about recursion. The kernels of 4.36.0 and 4.37.1, `con-leche` and `con-ron` accept it. I report it as an objection and don't count it away. `half_le`, also arithmetic, has none.
 
-**Refused, each for its own reason:** a second use of choice in a retained term, with the path to it; a proof that unfolds the stock `fixF`; another conclusion, which all five checkers accept and only the judge catches; a proof turned into an axiom; a missing dependency; the theorem under the one-component name `«Fixture.half_le»`, which the checkers also accept; another source revision; the stock proof offered as its own replay.
+**Refused, each for its own reason:** a second use of choice in a retained term, with the path to it; a proof that unfolds the stock `fixF`; another conclusion, which all five checkers accept and only the judge catches; a proof turned into an axiom; a missing dependency; the theorem itself left out; the theorem under the one-component name `«Fixture.half_le»`, which the checkers also accept; another source revision; the stock proof offered as its own replay.
 
 ## 4. The restricted kernel by itself
 
@@ -91,11 +91,13 @@ A copy of main with I17B's port, unchanged, on 4.38.0-rc2: `KicsLean` built in 3
 | The CLeaP sample | `scripts/replay_sample.py TREE scripts/conservativity/example/scope.tsv TOOLCHAINS OUT` | `sample.tsv` |
 | Which declaration brings choice | `lake env lean --run scripts/choice_sources.lean OUT SCOPE MODULE ...` | `choice-*.tsv` |
 
-`TREE` is made by `scripts/conservativity/candidate.py make`, with the toolchain file then set to 4.38.0-rc2, and `lake build Cleap`. The demonstration was copied to an empty directory outside the repository, with an empty environment and fresh downloads: setup 1 min 42 s, verification 1 min 6 s, all 29 cases as expected (Python 3.13). The thirtieth, a theorem under a look-alike name, came from the review of the pull request; all 30 pass in the working copy.
+`TREE` is made by `scripts/conservativity/candidate.py make`, with the toolchain file then set to 4.38.0-rc2, and `lake build Cleap`. The demonstration was copied to an empty directory outside the repository, with an empty environment and fresh downloads: setup 1 min 42 s, verification 1 min 6 s, all 29 cases as expected (Python 3.13). Two more controls came from the reviews, a theorem under a look-alike name and a theorem left out; all 31 pass in the working copy.
 
 ## 7. What is conjecture, and what is Tim's to decide
 
-Not shown: that no realisation of the general operator exists in 4.38; that all of CLeaP replays from 4.38; anything about later versions, stable 4.38 included.
+**What the independent review of I17B asks of this step** ([PR 375](https://github.com/trbarbour/cleap/pull/375)). It reran the whole reconstruction with the same result, confirmed that 4.38.0-rc2 refuses the reference, and found that I17B's judge believes the lists it is given. The judge here is another program and has no such list: it takes the theorem's name from the caller, reads the stock axioms and the statement from the stock export itself, and fails if the theorem is absent or altered. Each of these has a control. It doesn't compare 4.38's definitions with 4.36.0's, so "statement unchanged" means unchanged between 4.38 and its replay.
+
+Not shown: that a statement means the same on 4.38 as on 4.36.0, since a definition in it may have changed; that no realisation of the general operator exists in 4.38; that all of CLeaP replays from 4.38; anything about later versions, stable 4.38 included.
 
 **P1 (recommended).** If Tim wants to write to the maintainers, lead with `Nat.strongRecOn`: a small change with a measured effect that fits their restriction. The replay is the second topic, and needs no core change.
 
