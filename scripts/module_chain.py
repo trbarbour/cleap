@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Step I18, T2 (doc/TASK-I18.md): what Lake builds again after one edit of the converted files themselves.
+"""Steps I18 and I20, T2 (doc/TASK-I18.md, doc/TASK-I20.md): what Lake builds again after one edit of the converted files.
 
-It copies the modules on the way from `KicsLean.Linear` to the closers, and two clients,
-to a project of their own (Lake's artifact cache off), builds it, and tries each edit of `EDITS` in a copy. An edit
-of a hidden body must build the edited module and no other, but for `Cleap.Tests.I18Run`, which runs the code, when the
-compiled code changes; one of an exposed body, or of a law's statement, every module that depends on it. The outputs must equal those of a clean build of the edited sources, so a build
-that stopped too early is found.
+It copies the modules on the way from `KicsLean.Linear` to the closers, `KicsLean.Core` with what it imports, and four
+clients, to a project of their own (Lake's artifact cache off), builds it, and tries each edit of `EDITS` in a copy. An
+edit of a hidden body must build the edited module and no other, but for a client that runs the code
+(`Cleap.Tests.I18Run`, `I20Run`), when the compiled code changes; one of an exposed body, or of a law's statement, every
+module that depends on it. The outputs must equal those of a clean build of the edited sources, so a build that stopped
+too early is found.
 
 An edit names a piece of the source. When that text changes, change the edit here too.
 
@@ -27,8 +28,8 @@ from typing import Final
 import lean_header
 
 ROOT: Final = Path(__file__).resolve().parent.parent
-CLIENT: Final = "Cleap.Tests.I18Client"    # uses the laws
-RUNS: Final = "Cleap.Tests.I18Run"         # runs the code
+CLIENTS: Final = ("Cleap.Tests.I18Client", "Cleap.Tests.I20Client")    # use the laws
+RUNS: Final = ("Cleap.Tests.I18Run", "Cleap.Tests.I20Run")             # run the code
 BUILT: Final = re.compile(r"Built ((?:KicsLean|Cleap)\.[\w.]+)")
 
 
@@ -42,7 +43,7 @@ class Edit:
 
 
 NOTHING: Final = "nothing: the compiled code is the same too"
-CODE: Final = "the client that runs the code"
+CODE: Final = "the clients above that run the code"
 ALL: Final = "every module above"
 
 
@@ -59,6 +60,12 @@ EDITS: Final = (
          "  | closed => false\n  | model _ _ => false\n  | unresolved _ => true", ALL),
     Edit("a law's statement", "KicsLean.Linear", "∃ v k, CombVal Γ c v ∧ 0 < k ∧ ∀ ρ, v ρ = k",
          "∃ v k, CombVal Γ c v ∧ 1 ≤ k ∧ ∀ ρ, v ρ = k", ALL),
+    Edit("a private proof", "KicsLean.Core", "  | 0 => rfl\n  | n + 1 => beq_nat n",
+         "  | 0 => Eq.refl _\n  | n + 1 => id (beq_nat n)", NOTHING),
+    Edit("a private implementation", "KicsLean.Core", "def split (s : Supply) : Supply × Supply := (0 :: s, 1 :: s)",
+         "def split (s : Supply) : Supply × Supply := (List.cons 0 s, [1] ++ s)", CODE),
+    Edit("a public law", "KicsLean.Core", "theorem root_eq : root = [] := by rfl",
+         "theorem root_eq : [] = root := by rfl", ALL),
 )
 
 
@@ -137,7 +144,7 @@ def trial(edit: Edit, graph: dict[str, tuple[str, ...]], base: Path, dir_: Path)
     shutil.copytree(base, dir_)
     apply(edit, dir_)
     built = build(dir_)
-    expected = {ALL: above(graph, edit.module), CODE: frozenset({edit.module, RUNS}),
+    expected = {ALL: above(graph, edit.module), CODE: (above(graph, edit.module) & frozenset(RUNS)) | {edit.module},
                 NOTHING: frozenset({edit.module})}[edit.reaches]
     clean = dir_.with_name(dir_.name + "-clean")
     write_project(clean, graph)
@@ -153,7 +160,7 @@ def trial(edit: Edit, graph: dict[str, tuple[str, ...]], base: Path, dir_: Path)
 
 def main() -> int:
     try:
-        graph = closure((CLIENT, RUNS))
+        graph = closure(CLIENTS + RUNS)
         for edit in EDITS:
             if edit.module not in graph:
                 raise ChainError(f"{edit.what}: no client depends on {edit.module}")
