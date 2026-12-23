@@ -6,6 +6,8 @@
 
 **Make Lean 4.37.1 the next toolchain target.** Port the existing tree in a dedicated implementation PR before converting more modules or tuning proof performance. Change the pin and make the compatibility edits needed to preserve the present contracts. Use intermediate releases only to isolate a failure. Keep new language features, wider module conversion and removal of working compatibility lemmas in follow-up PRs.
 
+**Stages (23 December).** A trial found that 4.37 puts the axiom of choice under every proof by `omega`, which L13 forbids. So the work goes first to 4.36.0 and to 4.37.1 after a decision on L13. [Step I17](TASK-I17.md) says how. The comparisons and controls below apply to each stage.
+
 This document commissions the port. The [pin](../lean-toolchain) is still 4.25.0. No result below claims that CLeaP already passes on 4.37.1.
 
 ## Why now
