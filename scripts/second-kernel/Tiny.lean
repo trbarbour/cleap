@@ -33,3 +33,8 @@ end
 
 def given : Pending := Pending.wait (fun _ => Pending.done)
 theorem given_same : Same given given := Same.refl
+
+/-! An axiom that isn't one of Lean's. -/
+
+axiom Assumed : Same T.leaf two
+theorem assumed_two : Same T.leaf two := Assumed

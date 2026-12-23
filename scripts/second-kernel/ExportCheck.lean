@@ -15,10 +15,11 @@ universe parameters, type and body or proof, and for a type its constructors, fo
 * a constant that differs;
 * a constant named in `ROOTS.txt`, one on a line, that isn't there, or that is an axiom: these roots are written by
   hand, so that a wrong list of modules can't pass, and an empty list fails;
-* a name of `DECLINED.txt` that isn't an inductive type of the export, and a root that depends on one;
+* an axiom other than Lean's three (`standardAxioms`) that `DECLINED.txt` doesn't list;
+* an entry of `DECLINED.txt` that isn't of that kind in the export, and a root that depends on one;
 * an export of another version of Lean than this program's.
 
-`DECLINED.txt` lists the inductive types that `con-ron` declines to judge. `LEFTOUT.txt` gets the exported constants that
+`DECLINED.txt` lists the inductive types and axioms that `con-ron` isn't asked to judge, as `type NAME` or `axiom NAME`. `LEFTOUT.txt` gets the exported constants that
 depend on one of them, the type itself included, so that the rest can be given to it. That list needn't be trusted: with
 a name too few the checker meets a constant that isn't there, and refuses.
 
@@ -81,6 +82,21 @@ def difference (a b : ConstantInfo) : Option String :=
         r.ctor == s.ctor && r.nfields == s.nfields && sameExpr r.rhs s.rhs, "rules")]
   | _, _ => some "kind"
 
+/-- An entry of `DECLINED.txt`. -/
+inductive Declined where
+  | type (n : Name)
+  | axiom_ (n : Name)
+
+def Declined.name : Declined → Name
+  | .type n | .axiom_ n => n
+
+/-- Whether the entry says what the export has. -/
+def Declined.fits (found : Std.HashMap Name ConstantInfo) : Declined → Bool
+  | .type n => (found[n]? matches some (.inductInfo _))
+  | .axiom_ n => (found[n]? matches some (.axiomInfo _))
+
+def standardAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
+
 /-- The constants that `a` stands on: those of its type and body, and for a type, a constructor and a recursor those that
 are declared together with it. -/
 def standsOn (a : ConstantInfo) : Array Name :=
@@ -110,18 +126,24 @@ def dependents (found : Std.HashMap Name ConstantInfo) (declined : Array Name) :
   return out
 
 /-- Everything wrong with the exported constants `found`, as a statement about the environment `env`. -/
-def faults (env : Environment) (found : Std.HashMap Name ConstantInfo) (roots declined : Array Name)
-    (left : NameSet) : Array String := Id.run do
+def faults (env : Environment) (found : Std.HashMap Name ConstantInfo) (roots : Array Name)
+    (declined : Array Declined) (left : NameSet) : Array String := Id.run do
   let mut out := #[]
   if roots.isEmpty then out := out.push "no root is required, so nothing would be missed"
   for r in roots do
     match found[r]? with
     | none => out := out.push s!"the required root `{r}` isn't in the export"
     | some (.axiomInfo _) => out := out.push s!"the required root `{r}` is an axiom in the export"
-    | some _ => if left.contains r then out := out.push s!"the required root `{r}` depends on a type that is declined"
-  for n in declined do
-    unless found[n]? matches some (.inductInfo _) do
-      out := out.push s!"`{n}` is listed as declined, and isn't an inductive type of the export"
+    | some _ => if left.contains r then out := out.push s!"the required root `{r}` depends on what is declined"
+  for d in declined do
+    unless d.fits found do
+      let kind := if d matches .type _ then "an inductive type" else "an axiom"
+      out := out.push s!"`{d.name}` is listed as declined, and isn't {kind} of the export"
+  let axioms := declined.filterMap fun d => if let .axiom_ n := d then some n else none
+  for (n, a) in found.toList do
+    if a matches .axiomInfo _ then
+      unless standardAxioms.contains n || axioms.contains n do
+        out := out.push s!"`{n}` is an axiom that isn't listed"
   for (n, a) in env.constants.map₁.toList do
     match found[n]? with
     | none => unless a.isUnsafe || n.isInternal do out := out.push s!"`{n}` is compiled, and isn't in the export"
@@ -152,10 +174,18 @@ def coverage (env : Environment) (found : Std.HashMap Name ConstantInfo) (left :
       out := out.push s!"{m}\t{d.constNames.size}\t{here}\t{kept}\t{bad.size}\t{", ".intercalate (rest.toList.map toString)}"
   return out.push s!"these modules together\t{all}\t{inside}\t{declined}\t{unsafes}\t{all - inside - unsafes}"
 
-/-- The names of a list, one on a line; `#` begins a comment. -/
-def readNames (file : System.FilePath) : IO (Array Name) := do
+/-- The lines of a list; `#` begins a comment. -/
+def readLines (file : System.FilePath) : IO (Array String) := do
   let lines := (← IO.FS.lines file).map (·.trimAscii.toString) |>.filter fun l => !l.isEmpty && !l.startsWith "#"
-  return lines.map (·.toName)
+  return lines
+
+def readRoots (file : System.FilePath) : IO (Array Name) := return (← readLines file).map (·.toName)
+
+def readDeclined (file : System.FilePath) : IO (Array Declined) := do
+  (← readLines file).mapM fun line => match line.splitOn " " with
+    | ["type", n] => return .type n.toName
+    | ["axiom", n] => return .axiom_ n.toName
+    | _ => throw <| .userError s!"{file}: neither `type NAME` nor `axiom NAME`: {line}"
 
 end ExportCheck
 
@@ -172,9 +202,9 @@ def main (args : List String) : IO UInt32 := do
   unless (head.splitOn s!"\"githash\":\"{Lean.githash}\"").length == 2 do
     IO.eprintln s!"export-check: not an export by Lean {Lean.versionString}: {head.trimAscii}"; return 1
   let read ← LeanExport.parseStream (.ofHandle (← IO.FS.Handle.mk file .read))
-  let declined ← readNames declinedFile
-  let left := dependents read.constMap declined
-  let wrong := faults env read.constMap (← readNames rootsFile) declined left
+  let declined ← readDeclined declinedFile
+  let left := dependents read.constMap (declined.map (·.name))
+  let wrong := faults env read.constMap (← readRoots rootsFile) declined left
   IO.FS.writeFile leftFile (String.join (left.toList.map fun n => n.toString (escape := false) ++ "\n"))
   IO.FS.writeFile table ("\n".intercalate (coverage env read.constMap left).toList ++ "\n")
   for w in wrong.extract 0 20 do IO.eprintln s!"export-check: {w}"

@@ -12,9 +12,9 @@ Weekly and by hand (.github/workflows/audit-full.yml), and no required check. It
    compiled modules; it requires the roots of `roots.txt`. Without it the checkers' verdict would be about whatever the
    file holds: all of them accept an empty one.
 3. `con-ron --verified` checks the text. It is **another program**, in another language, with an implementation of the
-   rules of its own. It accepts as many declarations as the text has, or this fails. It declines a few inductive types,
-   which is no verdict; `declined.txt` lists them, and must be the list that `con-ron` itself gives. They and what
-   depends on them are left out of its text, and only the next step judges them.
+   rules of its own. It accepts as many declarations as the text has, or this fails. It declines a few inductive types
+   and any axiom but Lean's three, which is no verdict. `declined.txt` lists them, exactly. They and what depends on
+   them are left out of its text, and only the next step judges them.
 4. `leanchecker --from-export` checks the text with **Lean's own kernel**, from an empty environment. It finds what went
    wrong around the kernel (a forged `.olean`, a declaration added without a check), and shares every fault of the kernel.
 
@@ -91,6 +91,11 @@ def names_in(file: Path) -> frozenset[str]:
     """The names of a list, one on a line; `#` begins a comment."""
     lines = (line.strip() for line in file.read_text(encoding="utf-8").splitlines())
     return frozenset(line for line in lines if line and not line.startswith("#"))
+
+
+def types_in(file: Path) -> frozenset[str]:
+    """The inductive types among what is declined; `export-check` has read the whole list and its axioms."""
+    return frozenset(line.removeprefix("type ") for line in names_in(file) if line.startswith("type "))
 
 
 def without(export: Path, left: frozenset[str], into: Path) -> int:
@@ -179,7 +184,7 @@ def run(modules: Sequence[str], work: Path, lists: Lists) -> list[Step]:
         ("leanexport writes the modules", lambda: write(modules, export)),
         ("export-check: the text is what was compiled, and holds the roots",
          lambda: compare(modules, export, lists, coverage, left)),
-        ("con-ron's own list of what it declines", lambda: census(export, names_in(lists.declined))),
+        ("con-ron's own list of what it declines", lambda: census(export, types_in(lists.declined))),
         ("the text without them", lambda: f"{without(export, names_in(left), rest)} constants left out"),
         ("con-ron, another program", lambda: con_ron(rest)),
         ("leanchecker, Lean's own kernel, on the whole text", lambda: lean_kernel(export))]
@@ -197,7 +202,7 @@ def summary(modules: Sequence[str], steps: Sequence[Step], coverage: Path) -> st
     table = "".join(f"| {s.name} | {s.seconds:.0f} | {s.says} |\n" for s in steps)
     return (f"### A second kernel over `{' '.join(modules)}`\n\n| Step | Seconds | Says |\n| --- | --- | --- |\n{table}\n"
             f"Of the {constants} constants of this repository's modules there, {inside} are in the export; {alone} of them "
-            f"depend on a type that con-ron declines, so only Lean's own kernel judged them. Not in the export: {unsafe} "
+            f"depend on what con-ron declines, so only Lean's own kernel judged them. Not in the export: {unsafe} "
             f"unsafe ones and {unused} auxiliaries of Lean's that nothing exported uses. `coverage.tsv` has them by module.\n")
 
 
@@ -210,13 +215,13 @@ def self_test() -> None:
         roots = work / "roots.txt"
         roots.write_text("# by hand\nswap_node\nT.swap\n", encoding="utf-8")
         declined = work / "declined.txt"
-        declined.write_text("# by hand\nPending\n", encoding="utf-8")
+        declined.write_text("# by hand\ntype Pending\naxiom Assumed\n", encoding="utf-8")
         lists = Lists(roots, declined)
         whole = work / "export.ndjson"
         steps = run(["Tiny"], work, lists)
         assert len(steps) == 6 and "accepted" in summary(["Tiny"], steps, work / "coverage.tsv")
-        assert records(whole) == records(work / "con-ron.ndjson") + 5 == 13
-        assert {"Pending", "Held", "Pending.rec", "given", "given_same"} <= names_in(work / "left-out.txt")
+        assert records(whole) == records(work / "con-ron.ndjson") + 7 == 15
+        assert {"Pending", "Held", "Pending.rec", "given", "given_same", "Assumed", "assumed_two"} <= names_in(work / "left-out.txt")
         # The faults below are put into the text that both kernels judge whole; `rest` is that text for con-ron.
         good = whole.read_text(encoding="utf-8")
         bad = work / "bad.ndjson"
@@ -316,8 +321,12 @@ def self_test() -> None:
         bad.write_text(good, encoding="utf-8")
         none.write_text("given_same\n", encoding="utf-8")
         refused("a root that con-ron doesn't judge", lambda: compared(Lists(none, declined)),
-                "the required root `given_same` depends on a type that is declined")
-        none.write_text("two\n", encoding="utf-8")
+                "the required root `given_same` depends on what is declined")
+        none.write_text("type Pending\n", encoding="utf-8")
+        refused("an axiom that isn't listed", lambda: compared(Lists(roots, none)), "`Assumed` is an axiom that isn't listed")
+        none.write_text("Pending\n", encoding="utf-8")
+        refused("an entry without its kind", lambda: compared(Lists(roots, none)), "neither `type NAME` nor `axiom NAME`")
+        none.write_text("type two\n", encoding="utf-8")
         refused("a definition listed as declined", lambda: compared(Lists(roots, none)), "isn't an inductive type of the export")
         refused("a type in part", lambda: str(without(whole, frozenset({"Pending"}), bad)), "left out in part")
         refused("a name that isn't there", lambda: str(without(whole, frozenset({"nobody"}), bad)), "0 found")
