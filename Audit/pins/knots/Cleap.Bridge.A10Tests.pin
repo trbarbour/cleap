@@ -1,0 +1,12 @@
+Cleap.Bridge.A10Tests.eager.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.eager.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.lazy.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.one.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.oneTwo.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.positive.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.tail'.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.tail'.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.two.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.two.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.under.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.under.L: internal 2 over future frames; public: fixed; no call site observed uses one

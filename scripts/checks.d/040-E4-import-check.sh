@@ -52,4 +52,9 @@ set -e
 # The new module is also unclassified (H2); the check of writers names it regardless.
 grep -qF "E6: Cleap.Bridge.E6Forged names" <<<"$out" \
   || fail "inventory did not name a module that writes the audit's record (E6.1): $out"
+# Step I19 (T1): a test that imports the audit through another test leaves the audit. The check names it and the path.
+# `Cleap.Bridge.V18Tests` stands above the audit itself, with a reason, and passes (the unchanged copy above).
+fresh_scratch
+sed -i '1i import Cleap.Bridge.V18Tests' "$scratch/Cleap/Bridge/V22Tests.lean"
+expect_inventory I19 "I19: Cleap.Bridge.V22Tests is not audited: it imports the audit: Cleap.Bridge.V22Tests → Cleap.Bridge.V18Tests → Cleap.Bridge.AuditAllImports"
 rm -rf "$scratch"

@@ -13,6 +13,7 @@ import Audit.Registration
 import Audit.RegistrationCheck
 import Audit.TestSubjects
 import Audit.Types
+import Cleap.Bridge.A10Tests
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Fixtures
 import Cleap.Bridge.A5Tests
@@ -220,6 +221,7 @@ import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P21Tests
 import Cleap.Bridge.P22Tests
 import Cleap.Bridge.P23Tests
+import Cleap.Bridge.P24Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -324,6 +326,9 @@ import Cleap.Bridge.V24Evidence
 import Cleap.Bridge.V24Exception
 import Cleap.Bridge.V24List
 import Cleap.Bridge.V24Supply
+import Cleap.Bridge.V25After
+import Cleap.Bridge.V25Before
+import Cleap.Bridge.V25Without
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
