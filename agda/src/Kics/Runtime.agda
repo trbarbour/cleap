@@ -225,7 +225,9 @@ exhaustsC nothing      (suc n) δ i l r h | a , b =
 
 ------------------------------------------------------------------------
 -- What a client receives. Only `every` lets it conclude absence or count
--- derivations, and it can be built only with the correspondence.
+-- derivations, and it can be built only with the correspondence. `some` promises
+-- less than `search` gives: its map may send two positions to one derivation, so a
+-- client must not count with it. That `search` never does this is `find-sound`.
 
 data Verdict {A : Set} (t : Tree A) : Set where
   every : (vs : List A) → ({v : A} → v ∈ vs ≅ Derivation [] t v) → Verdict t

@@ -9,8 +9,9 @@ open import Kics.Base
 open import Kics.Source
 open import Kics.Lift
 open import Kics.Examples
+open import Link.Certify
 
 triple : Nat → Nat
 triple n = double n + n
 
-unquoteDecl tripleᴸ = liftFun Γ₁ (quote triple) tripleᴸ
+unquoteDecl tripleᴸ = liftFun (envOf R-twice) (quote triple) tripleᴸ

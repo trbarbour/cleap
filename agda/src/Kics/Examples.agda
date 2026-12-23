@@ -1,14 +1,15 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Ordinary source declarations and what the transformation GENERATES from them.
--- Everything introduced by `unquoteDecl` is generated. The two observations at
--- the end are handwritten.
+-- Ordinary source declarations and what is GENERATED from them: everything
+-- introduced by `unquoteDecl`. `certify` gives a declaration its lifted program
+-- (ᴸ) and its source term (ᴱ), and extends the registry with that association.
 module Kics.Examples where
 
 open import Kics.Base
 open import Kics.Source
 open import Kics.Runtime
 open import Kics.Lift
+open import Link.Certify
 
 ------------------------------------------------------------------------
 -- Source
@@ -69,72 +70,79 @@ twoWayPair = bind x ⇐ (0 ⁇ 0) inn pair x x
 failedSum : Nat
 failedSum = coin + failure
 
+-- The cases of doc/REVIEW-CA2.md. The recursive result is used twice, through a
+-- binding.
+shared : Nat → Nat
+shared zero    = coin
+shared (suc n) = bind x ⇐ shared n inn (x + x)
+
+sharedOnce : Nat
+sharedOnce = shared 1
+
+-- Arguments of one type that are treated differently, so that a wrong order
+-- would show. The second one is matched and the first one stays as it is.
+weigh : Nat → Nat → Nat
+weigh a zero    = suc a
+weigh a (suc n) = suc (suc (weigh a n))
+
+weighed : Nat
+weighed = weigh 1 (0 ⁇ 3)
+
+-- `fresh` belongs to each occurrence that reflection sees. A `let` copies it.
+letFresh boundFresh : Nat
+letFresh   = let x = fresh coin in x + x
+boundFresh = bind x ⇐ fresh coin inn (x + x)
+
+-- The source meaning takes the bound choice first, and the observer the first
+-- field. So the two enumerations differ in order.
+orderedPair : Pair
+orderedPair = bind x ⇐ coin inn pair (fresh coin) x
+
 ------------------------------------------------------------------------
--- Generated data types
+-- Generated data types and observers
 
 unquoteDecl data Natᴸ constructor zeroᴸ sucᴸ choiceᴺ failᴺ =
-  liftData [] (quote Nat) Natᴸ (zeroᴸ ∷ sucᴸ ∷ []) choiceᴺ failᴺ
-
-natᴸ : LiftedType
-natᴸ = lifted-type (quote Nat) (quote Natᴸ)
-  ((quote zero , quote zeroᴸ) ∷ (quote suc , quote sucᴸ) ∷ []) (quote choiceᴺ) (quote failᴺ)
+  liftData (typesOf empty) (quote Nat) Natᴸ (zeroᴸ ∷ sucᴸ ∷ []) choiceᴺ failᴺ
+unquoteDecl observeNat R-Nat = certifyType empty (quote Nat) (quote Natᴸ) observeNat R-Nat
 
 unquoteDecl data Pairᴸ constructor pairᴸ choiceᴾ failᴾ =
-  liftData (natᴸ ∷ []) (quote Pair) Pairᴸ (pairᴸ ∷ []) choiceᴾ failᴾ
-
-pairTᴸ : LiftedType
-pairTᴸ = lifted-type (quote Pair) (quote Pairᴸ) ((quote pair , quote pairᴸ) ∷ []) (quote choiceᴾ) (quote failᴾ)
+  liftData (typesOf R-Nat) (quote Pair) Pairᴸ (pairᴸ ∷ []) choiceᴾ failᴾ
+unquoteDecl observePair R-Pair = certifyType R-Nat (quote Pair) (quote Pairᴸ) observePair R-Pair
 
 ------------------------------------------------------------------------
--- Generated functions
+-- Generated programs and source terms
 
-types₀ : List LiftedType
-types₀ = natᴸ ∷ pairTᴸ ∷ []
+unquoteDecl _+ᴸ_ +ᴱ R-+ = certify R-Pair (quote _+_) _+ᴸ_ +ᴱ R-+
+unquoteDecl coinᴸ coinᴱ R-coin = certify R-+ (quote coin) coinᴸ coinᴱ R-coin
+unquoteDecl oneᴸ oneᴱ R-one = certify R-coin (quote one) oneᴸ oneᴱ R-one
+unquoteDecl upToᴸ upToᴱ R-upTo = certify R-one (quote upTo) upToᴸ upToᴱ R-upTo
+unquoteDecl twiceᴸ twiceᴱ R-twice = certify R-upTo (quote twice) twiceᴸ twiceᴱ R-twice
+unquoteDecl doubleᴸ doubleᴱ R-double = certify R-twice (quote double) doubleᴸ doubleᴱ R-double
+unquoteDecl sharedCoinᴸ sharedCoinᴱ R-sharedCoin = certify R-double (quote sharedCoin) sharedCoinᴸ sharedCoinᴱ R-sharedCoin
+unquoteDecl freshCoinsᴸ freshCoinsᴱ R-freshCoins = certify R-sharedCoin (quote freshCoins) freshCoinsᴸ freshCoinsᴱ R-freshCoins
+unquoteDecl sharedByCallᴸ sharedByCallᴱ R-sharedByCall = certify R-freshCoins (quote sharedByCall) sharedByCallᴸ sharedByCallᴱ R-sharedByCall
+unquoteDecl ignoredCoinᴸ ignoredCoinᴱ R-ignoredCoin = certify R-sharedByCall (quote ignoredCoin) ignoredCoinᴸ ignoredCoinᴱ R-ignoredCoin
+unquoteDecl ignoredFailureᴸ ignoredFailureᴱ R-ignoredFailure = certify R-ignoredCoin (quote ignoredFailure) ignoredFailureᴸ ignoredFailureᴱ R-ignoredFailure
+unquoteDecl sharedPairᴸ sharedPairᴱ R-sharedPair = certify R-ignoredFailure (quote sharedPair) sharedPairᴸ sharedPairᴱ R-sharedPair
+unquoteDecl doubleRecᴸ doubleRecᴱ R-doubleRec = certify R-sharedPair (quote doubleRec) doubleRecᴸ doubleRecᴱ R-doubleRec
+unquoteDecl contractedᴸ contractedᴱ R-contracted = certify R-doubleRec (quote contracted) contractedᴸ contractedᴱ R-contracted
+unquoteDecl upToThreeᴸ upToThreeᴱ R-upToThree = certify R-contracted (quote upToThree) upToThreeᴸ upToThreeᴱ R-upToThree
+unquoteDecl differentBindersᴸ differentBindersᴱ R-differentBinders = certify R-upToThree (quote differentBinders) differentBindersᴸ differentBindersᴱ R-differentBinders
+unquoteDecl failedSumᴸ failedSumᴱ R-failedSum = certify R-differentBinders (quote failedSum) failedSumᴸ failedSumᴱ R-failedSum
+unquoteDecl unusedFailureᴸ unusedFailureᴱ R-unusedFailure = certify R-failedSum (quote unusedFailure) unusedFailureᴸ unusedFailureᴱ R-unusedFailure
+unquoteDecl freshPairᴸ freshPairᴱ R-freshPair = certify R-unusedFailure (quote freshPair) freshPairᴸ freshPairᴱ R-freshPair
+unquoteDecl twoWayPairᴸ twoWayPairᴱ R-twoWayPair = certify R-freshPair (quote twoWayPair) twoWayPairᴸ twoWayPairᴱ R-twoWayPair
+unquoteDecl sharedᴸ sharedᴱ R-shared = certify R-twoWayPair (quote shared) sharedᴸ sharedᴱ R-shared
+unquoteDecl sharedOnceᴸ sharedOnceᴱ R-sharedOnce = certify R-shared (quote sharedOnce) sharedOnceᴸ sharedOnceᴱ R-sharedOnce
+unquoteDecl weighᴸ weighᴱ R-weigh = certify R-sharedOnce (quote weigh) weighᴸ weighᴱ R-weigh
+unquoteDecl weighedᴸ weighedᴱ R-weighed = certify R-weigh (quote weighed) weighedᴸ weighedᴱ R-weighed
+unquoteDecl letFreshᴸ letFreshᴱ R-letFresh = certify R-weighed (quote letFresh) letFreshᴸ letFreshᴱ R-letFresh
+unquoteDecl boundFreshᴸ boundFreshᴱ R-boundFresh = certify R-letFresh (quote boundFresh) boundFreshᴸ boundFreshᴱ R-boundFresh
+unquoteDecl orderedPairᴸ orderedPairᴱ R-orderedPair = certify R-boundFresh (quote orderedPair) orderedPairᴸ orderedPairᴱ R-orderedPair
 
-unquoteDecl _+ᴸ_   = liftFun (env types₀ []) (quote _+_) _+ᴸ_
-unquoteDecl coinᴸ  = liftFun (env types₀ []) (quote coin) coinᴸ
-unquoteDecl oneᴸ   = liftFun (env types₀ []) (quote one) oneᴸ
-unquoteDecl upToᴸ  = liftFun (env types₀ []) (quote upTo) upToᴸ
-unquoteDecl twiceᴸ = liftFun (env types₀ []) (quote twice) twiceᴸ
-
-Γ₁ : Env
-Γ₁ = env types₀
-  ( (quote _+_ , quote _+ᴸ_) ∷ (quote coin , quote coinᴸ) ∷ (quote one , quote oneᴸ)
-  ∷ (quote upTo , quote upToᴸ) ∷ (quote twice , quote twiceᴸ) ∷ [])
-
-unquoteDecl doubleᴸ = liftFun Γ₁ (quote double) doubleᴸ
+-- All of the above, and the environment of Kics.Lift that belongs to it.
+links : Registry
+links = R-orderedPair
 
 Γ₂ : Env
-Γ₂ = env types₀ ((quote double , quote doubleᴸ) ∷ Env.functions Γ₁)
-
-unquoteDecl sharedCoinᴸ     = liftFun Γ₂ (quote sharedCoin) sharedCoinᴸ
-unquoteDecl sharedByCallᴸ   = liftFun Γ₂ (quote sharedByCall) sharedByCallᴸ
-unquoteDecl ignoredCoinᴸ    = liftFun Γ₂ (quote ignoredCoin) ignoredCoinᴸ
-unquoteDecl ignoredFailureᴸ = liftFun Γ₂ (quote ignoredFailure) ignoredFailureᴸ
-unquoteDecl sharedPairᴸ     = liftFun Γ₂ (quote sharedPair) sharedPairᴸ
-unquoteDecl doubleRecᴸ      = liftFun Γ₂ (quote doubleRec) doubleRecᴸ
-unquoteDecl contractedᴸ     = liftFun Γ₂ (quote contracted) contractedᴸ
-unquoteDecl upToThreeᴸ      = liftFun Γ₂ (quote upToThree) upToThreeᴸ
-unquoteDecl differentBindersᴸ = liftFun Γ₂ (quote differentBinders) differentBindersᴸ
-unquoteDecl failedSumᴸ      = liftFun Γ₂ (quote failedSum) failedSumᴸ
-
-unquoteDecl freshCoinsᴸ     = liftFun Γ₂ (quote freshCoins) freshCoinsᴸ
-
-unquoteDecl unusedFailureᴸ  = liftFun Γ₂ (quote unusedFailure) unusedFailureᴸ
-unquoteDecl freshPairᴸ      = liftFun Γ₂ (quote freshPair) freshPairᴸ
-unquoteDecl twoWayPairᴸ     = liftFun Γ₂ (quote twoWayPair) twoWayPairᴸ
-
-------------------------------------------------------------------------
--- Handwritten observations: a number is demanded to its end, a pair in both
--- fields.
-
-observeNat : Natᴸ → Tree Nat
-observeNat zeroᴸ           = ret zero
-observeNat (sucᴸ n)        = mapᵀ suc (observeNat n)
-observeNat (choiceᴺ i l r) = choice i (observeNat l) (observeNat r)
-observeNat failᴺ           = fail
-
-observePair : Pairᴸ → Tree (Nat × Nat)
-observePair (pairᴸ a b)     = observeNat a >>=ᵀ λ x → observeNat b >>=ᵀ λ y → ret (x , y)
-observePair (choiceᴾ i l r) = choice i (observePair l) (observePair r)
-observePair failᴾ           = fail
+Γ₂ = envOf links
