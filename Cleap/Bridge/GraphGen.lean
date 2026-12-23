@@ -138,7 +138,7 @@ choice), outermost first. Since step G15.1 a `match` on a pair counts as the bin
 has for it (another name of the pair), and the names go on in its body, so that they stay in step with the
 source term's bindings. -/
 def leadingBinders (q : Name) : MetaM (Array Name) := do
-  let some v := ((← getEnv).find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+  let some v := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | throwError "`{`LogicSkel ++ q}` has no value"
   let mut v := v
   let mut out := #[]
   repeat
@@ -155,8 +155,7 @@ def leadingBinders (q : Name) : MetaM (Array Name) := do
 
 /-- The leading `let` bindings of the skeleton whose value is a binary choice `a <|> b` (step G10). -/
 def leadingChoices (q : Name) : MetaM (Array Name) := do
-  let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
-  let some v := ci.value? | return #[]
+  let some v := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | throwError "`{`LogicSkel ++ q}` has no value"
   let mut v := v
   let mut out := #[]
   repeat
@@ -181,7 +180,7 @@ choice's roots are the sites the lifter allocated for its binary decisions; a va
 the supply nor the level allocates nothing, so it is deterministic; a choice all of whose alternatives
 fail is a binding that always fails. -/
 def leadingClasses (q : Name) : MetaM (Array LeadBinding) := do
-  let some v := ((← getEnv).find? (q ++ `L)).bind (·.value?) | return #[]
+  let some v := Cleap.Meta.valueOrProof? (← getConstInfo (q ++ `L)) | throwError "`{q ++ `L}` has no value"
   -- `fun lvl s => …`; a program that allocates nothing takes the level alone.
   let (tl, ts, e) ← match v with
     | .lam _ tl (.lam _ ts e _) _ => pure (tl, ts, e)
@@ -269,8 +268,7 @@ def privateText (q : Name) (pubs : List Nat) : MetaM MessageData := do
 
 /-- The leading unknowns of `q`'s skeleton with their types, as the user declared them. -/
 def leadingTyped (q : Name) : MetaM (Array (Name × Expr)) := do
-  let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
-  let some v := ci.value? | return #[]
+  let some v := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | throwError "`{`LogicSkel ++ q}` has no value"
   let mut v := v
   let mut out := #[]
   repeat

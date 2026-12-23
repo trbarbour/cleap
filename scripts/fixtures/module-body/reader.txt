@@ -2,6 +2,7 @@
 open Lean Cleap.Meta in
 meta def say (env : Environment) (n : Name) : String := match bodyOf env n with
   | .value _ => "value"
+  | .sealed _ => "the value of an opaque constant"
   | .unavailable .defn => "unavailable, declared as a definition"
   | .unavailable .thm => "unavailable, declared as a theorem"
   | .unavailable _ => "unavailable, declared otherwise"

@@ -28,6 +28,9 @@ open Lean
 inductive BodyAnswer where
   /-- The body, or the proof. -/
   | value (e : Expr)
+  /-- The value of an opaque constant. It shows that the type has an element and is never unfolded, so it needn't
+  be what the constant does: a `partial def` is an opaque constant whose program is somewhere else. -/
+  | sealed (e : Expr)
   /-- Declared with a body of this kind, which isn't loaded here. Not an axiom, and not known to be clean. -/
   | unavailable (declared : ConstantKind)
   /-- Declared as an axiom. -/
@@ -49,7 +52,7 @@ def bodyOf (env : Environment) (n : Name) : BodyAnswer :=
     | some k => .unavailable k
   | some (.defnInfo d) => .value d.value
   | some (.thmInfo t) => .value t.value
-  | some (.opaqueInfo o) => .value o.value
+  | some (.opaqueInfo o) => .sealed o.value
   | some (.quotInfo _) | some (.inductInfo _) | some (.ctorInfo _) | some (.recInfo _) => .none
 
 /-- The value of a definition or the proof of a theorem; none for an opaque constant, as for an axiom.
@@ -126,15 +129,22 @@ def usesThrough (env : Environment) (v : Expr) : Except String (Array Name) := d
             say in `Cleap.Meta.auxiliaryForms` whether it holds a part of a program"
   return out
 
-/-- The constants that the body of `f` uses, as `usesThrough` reads them. A constant that has no body by its
-kind, or is an axiom, uses none. A constant that isn't there, or whose body isn't loaded, is an error, not
-an empty answer. -/
+/-- The constants that the body of `f` uses, as `usesThrough` reads them. **An empty answer says one thing**: there
+is a body, and it uses nothing. Where there is no body to read, that is an error with its own reason (step I21, R2);
+a walk that meets constants of every kind asks `bodilessKind` or `bodyOf` first, and says what it does with each. -/
 def usesOf (env : Environment) (f : Name) : Except String (Array Name) :=
+  let unknown (why : String) := .error s!"what the body of `{f}` uses isn't known: {why}"
   match bodyOf env f with
   | .value v => (usesThrough env v).mapError fun why => s!"what the body of `{f}` uses: {why}"
-  | .isAxiom | .none => .ok #[]
-  | .unavailable _ => .error s!"what the body of `{f}` uses isn't known: the body isn't loaded"
-  | .unknown => .error s!"what the body of `{f}` uses isn't known: `{f}` isn't declared"
+  | .sealed _ => unknown "it is opaque, so its value needn't be its program"
+  | .isAxiom => unknown "it is an axiom"
+  | .none => unknown "a constant of its kind has no body"
+  | .unavailable _ => unknown "the body isn't loaded"
+  | .unknown => unknown s!"`{f}` isn't declared"
+
+/-- Whether `n` is a type, a constructor, a recursor or a quotient constant: a walk that meets one has no body to go
+through, and goes on. True for these alone, so an axiom, an opaque constant or a missing body still stops it. -/
+def bodilessKind (env : Environment) (n : Name) : Bool := bodyOf env n matches .none
 
 /-- `usesOf` in a monad of the elaborator; its error is the elaborator's. -/
 def bodyUses {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] (f : Name) : m (Array Name) := do
