@@ -199,29 +199,26 @@ info: fail to show termination for
 #guard_msgs in
 #message_heads @[logic] def grow : N → N
   | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => grow (.succ (.succ n))
-/- An inner `match` that isn't the whole of its alternative: the lifter has no level for its variable, and
-`n` itself isn't supported there either. -/
+/-! An inner `match` that isn't the whole of its alternative, and the same shape on lists, kept Lean's message
+at step A9. Since step A10 the lifter says what they lack (`A10Tests`). -/
+
 /--
-info: fail to show termination for
-  Cleap.Bridge.A9Tests.inner.G
+error: logic: `Cleap.Bridge.A9Tests.inner` makes the recursive call `inner n`, and `n` is taken off `m` by a match inside the alternative `succ m`. The generated level for that alternative doesn't have `n`. Lean accepts the recursion of `Cleap.Bridge.A9Tests.inner`; the present translation has no justification for a call of this shape. The match stands under the constructor `succ`, so it may never read `m`; a pattern that takes `m` apart would always read it.
 -/
 #guard_msgs in
-#message_heads @[logic] def inner : N → N
+@[logic] def inner : N → N
   | .zero => .zero | .succ m => .succ (match m with | .zero => .zero | .succ n => inner n)
 /--
-info: fail to show termination for
-  Cleap.Bridge.A9Tests.innerShort.G
+error: logic: `Cleap.Bridge.A9Tests.innerShort` makes the recursive call `innerShort (N.succ n)`, and `n` is taken off `m` by a match inside the alternative `succ m`. The generated level for that alternative doesn't have `n`. Lean accepts the recursion of `Cleap.Bridge.A9Tests.innerShort`; the present translation has no justification for a call of this shape. The match stands under the constructor `succ`, so it may never read `m`; a pattern that takes `m` apart would always read it.
 -/
 #guard_msgs in
-#message_heads @[logic] def innerShort : N → N
+@[logic] def innerShort : N → N
   | .zero => .zero | .succ m => .succ (match m with | .zero => .zero | .succ n => innerShort (.succ n))
-/- The same shape on lists: outside the brief (F2 speaks of successors). -/
 /--
-info: fail to show termination for
-  Cleap.Bridge.A9Tests.adjacent.G
+error: logic: `Cleap.Bridge.A9Tests.adjacent` makes the recursive call `adjacent (y :: r)` in the alternative `x :: y :: r`, where the supported argument is `r`. Lean accepts the recursion of `Cleap.Bridge.A9Tests.adjacent`; the present translation has no justification for a call of this shape.
 -/
 #guard_msgs in
-#message_heads @[logic] def adjacent : List N → N
+@[logic] def adjacent : List N → N
   | [] => .zero | [x] => x | x :: y :: r => adjacent (y :: r)
 /- Another refusal of the lifter in the same definition comes first, as it did. -/
 /--
