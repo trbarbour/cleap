@@ -1005,7 +1005,12 @@ that is being checked. No cell holds it, so nothing that was loaded or run befor
 only if it is a registered generated proof of the obligation on the unit as it is now, by the allowed axioms.
 The obligation's statement is above this module, so the checker gives it too (`G3Checker.obligation`). That
 function is trusted: it has to read the unit again and state what refusal G3 protects. `G3Checker.propose`
-isn't trusted: no answer of it can lift a refusal without such a theorem. -/
+isn't trusted: no answer of it can lift a refusal without such a theorem.
+
+**One checked result (step V26.1).** The checker gives the statement together with the data that it is about:
+the unit's term, its table of operations and its sites. The validator reads the sites itself, compares, and
+returns all of it with the theorem as a `CheckedUnit`. Whoever needs the term or the table takes them from
+there, and never out of the theorem's type. -/
 
 /-- **Whether the exception to refusal G3 is considered (step V25.1, H1).** The comparisons of steps V18, V20
 and V22 are `ordinary`: they ask what the checks say by themselves, and the exception rests on their answers. -/
@@ -1014,7 +1019,31 @@ inductive G3Policy where
   | withException
   deriving DecidableEq, Repr
 
-/-- `g3_obligation% G`: what must be proved of level `G` for refusal G3 to be lifted. -/
+/-- **A call's site as it is written in a level**, for a call that is given a supply of its own. -/
+structure G3Site where
+  /-- The number of the site below the level's supply; `none` where that isn't a literal. -/
+  digit : Option Nat
+  /-- Whether the call is the level's own, and not another function's. -/
+  isRec : Bool
+  deriving DecidableEq, Repr
+
+/-- **An obligation with the data that it is about (step V26, K1, K2)**: the term, the table of operations, and
+the sites of the calls in the term, in the order in which the step is written. As an expression this is how
+`g3_obligation%` hands over all four. It means its statement. -/
+def G3Stated.{u, v} {T : Type u} {O : Type v} (_term : T) (_table : O) (_sites : List (Nat × Bool))
+    (statement : Prop) : Prop := statement
+
+/-- What the checker reads of a level, and states about it. -/
+structure G3Reading where
+  /-- The step's occurrences before inlining, as the class writes them. -/
+  term : Expr
+  /-- The pure operations that the term names by number. -/
+  table : Expr
+  sites : List G3Site
+  /-- What must be proved, about this term and this table. -/
+  statement : Expr
+
+/-- `g3_obligation% G`: what must be proved of level `G` for refusal G3 to be lifted, as a `G3Stated`. -/
 syntax (name := g3Obligation) "g3_obligation% " ident : term
 
 /-- `g3_evidence% G`: the theorem that is to prove it. -/
@@ -1023,8 +1052,8 @@ syntax (name := g3Evidence) "g3_evidence% " ident : term
 /-- **A checker of the exception (step V25.3, H4, H5)**. Each function takes a level, and throws its reason
 where it has nothing to give. -/
 structure G3Checker where
-  /-- **Trusted.** What must be proved of the level, on the unit's data as it is read now. -/
-  obligation : Name → MetaM Expr
+  /-- **Trusted.** What must be proved of the level, with the unit's data as it is read now. -/
+  obligation : Name → MetaM G3Reading
   /-- Not trusted. The theorem that is to prove it. -/
   propose : Name → MetaM Name
 
@@ -1046,6 +1075,16 @@ def g3Elaborator? (kind decl : Name) : MetaM (Option Elab.Term.TermElab) := do
     throwError "`{decl}` is not the one of module `{g3CheckerModule}`"
   return some entry.value
 
+/-- The parts of a `G3Stated`. The sites have to be written out. -/
+def G3Reading.ofStated (e : Expr) : MetaM G3Reading := do
+  let_expr G3Stated _ _ term table sites statement := e | throwError "its obligation isn't given with its data"
+  let some (_, sites) := sites.listLit? | throwError "its obligation's sites aren't written out"
+  let sites ← sites.mapM fun e => do
+    let_expr Prod.mk _ _ d b := e | throwError "its obligation's sites aren't written out"
+    let some d := d.nat? | throwError "its obligation's sites aren't written out"
+    return { digit := some d, isRec := b.isConstOf ``Bool.true : G3Site }
+  return { term, table, sites, statement }
+
 /-- **The checker of a policy (step V25.2, H2)**, from the current environment. `none` where the exception
 isn't considered, and where there is no checker. Lean evaluates the declarations and checks their type, where it
 keeps the elaborators of an environment. -/
@@ -1055,7 +1094,7 @@ def G3Policy.checker : G3Policy → MetaM (Option G3Checker)
     let some obl ← g3Elaborator? ``g3Obligation g3CheckerNames.1 | return none
     let some evid ← g3Elaborator? ``g3Evidence g3CheckerNames.2 | return none
     return some {
-      obligation := fun G => do (obl (← `(g3_obligation% $(mkIdent G))) none).run'
+      obligation := fun G => do G3Reading.ofStated (← (obl (← `(g3_obligation% $(mkIdent G))) none).run')
       propose := fun G => do
         let e ← (evid (← `(g3_evidence% $(mkIdent G))) none).run'
         let some thm := e.constName? | throwError "its evidence is not a theorem's name"
@@ -1083,15 +1122,78 @@ def runApart {α : Type} (x : MetaM α) : MetaM (Except String α) := do
   IO.setNumHeartbeats start
   return r
 
+/-- **The calls of `e` that are given a site of a supply**, in the order in which they are written. `G` is the
+level, `place` where it takes its supply, and `s` its own supply. A site of another supply has no digit. -/
+partial def sitesIn (G : Name) (place : SupplyPlace) (s : Expr) (e : Expr) (acc : Array G3Site := #[]) :
+    MetaM (Array G3Site) :=
+  match e with
+  | .app .. => do
+    let head := e.getAppFn
+    let args := e.getAppArgs
+    let mut acc ← sitesIn G place s head acc
+    for h : i in [:args.size] do
+      let a := args[i]
+      if a.isAppOfArity ``Cleap.Supply.site 2 then
+        let j := a.appFn!.appArg!
+        let digit ← if j.hasLooseBVars || a.appArg! != s then pure none
+          else pure (← whnf j).rawNatLit?
+        acc := acc.push { digit, isRec := head.isConstOf G && place == .at i }
+      acc ← sitesIn G place s a acc
+    return acc
+  | .lam _ t b _ | .forallE _ t b _ => do sitesIn G place s b (← sitesIn G place s t acc)
+  | .letE _ t v b _ => do sitesIn G place s b (← sitesIn G place s v (← sitesIn G place s t acc))
+  | .mdata _ b | .proj _ _ b => sitesIn G place s b acc
+  | _ => return acc
+
+/-- **The sites of level `G`, read here (step V26, K2)**: from its unfolding equation, where a bound call is one
+occurrence. The reader knows no class, and shares nothing with the checker's. -/
+def sitesOf (G : Name) : MetaM (List G3Site) := do
+  let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | throwError "`{G}` has no unfolding equation"
+  let place ← supplyPlace G
+  let .at i := place | throwError "`{G}` has no one supply"
+  forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
+    let some (_, l, r) := b.eq? | throwError "`{eqDef}` is not an equation"
+    let some s := l.getAppArgs[i]? | throwError "`{eqDef}` is not an equation of `{G}`"
+    return (← sitesIn G place s (zetaSupplies r)).toList
+
+/-- Sites as text: the digit, with `r` for a call of the level itself. -/
+def G3Site.line (l : List G3Site) : String :=
+  " ".intercalate (l.map fun x => (x.digit.map toString).getD "?" ++ if x.isRec then "r" else "")
+
+/-- Whether statement `e` mentions data `x`: as it stands, or as the definition of a constant. -/
+def mentionsData (env : Environment) (e x : Expr) : Bool :=
+  (e.find? (· == x)).isSome || e.getUsedConstants.any fun n => match env.find? n with
+    | some (.defnInfo ci) => ci.value == x
+    | _ => false
+
+/-- **A unit that validation has accepted (step V26, K1)**: what was read of it, what was stated on that, and
+the theorem that proves it. The constructor is private, so a value of this type was made by `g3Exception`.
+
+It is good for the environment that it was made in (K3), and nothing in it can show that another one is the
+same: the names could stand for something else there. A rule that emits asks again, where it emits. -/
+structure CheckedUnit where
+  private mk ::
+  /-- The unit's level. -/
+  level : Name
+  /-- The step's occurrences before inlining, as the class writes them. -/
+  term : Expr
+  /-- The pure operations that the term names by number. -/
+  table : Expr
+  /-- The sites of the step's calls as they are written, read by the validator. -/
+  sites : List G3Site
+  /-- What was proved, of this term and this table. -/
+  statement : Expr
+  /-- The theorem of that type. -/
+  thm : Name
+
 /-- What the exception comes to for a level that refusal G3 would refuse. -/
 inductive G3Exception where
   /-- No exception is considered, or no checker is in scope. -/
   | none
   /-- There is a checker, and the refusal stands. -/
   | withheld (why : String)
-  /-- The theorem that lifts the refusal. -/
-  | proved (thm : Name)
-  deriving Repr
+  /-- The unit, with the theorem that lifts the refusal. -/
+  | proved (unit : CheckedUnit)
 
 /-- What a refusal adds; `none` when it is lifted. Without a checker it adds nothing. -/
 def G3Exception.withheld? : G3Exception → Option String
@@ -1100,22 +1202,35 @@ def G3Exception.withheld? : G3Exception → Option String
   | .proved _ => Option.none
 
 /-- **The trusted step (step V25.3)**: whether a checker's proposal lifts refusal G3 for level `G`. The theorem
-is examined in the environment as it was before the checker ran. -/
+is examined in the environment as it was before the checker ran.
+
+Three slips of the trusted `obligation` are caught here (step V26): a statement that says nothing about the level; one
+about other data than was handed over with it; and data without one of the level's sites, or with another. -/
 def g3Exception (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM G3Exception := do
   match ← runApart checker? with
   | .error why => return .withheld why
   | .ok Option.none => return .none
   | .ok (some c) =>
-    let ty ← match ← runApart (c.obligation G) with
+    let r ← match ← runApart (c.obligation G) with
       | .error why => return .withheld why
-      | .ok ty => pure ty
+      | .ok r => pure r
+    let ty := r.statement
     unless ty.getUsedConstants.contains G do return .withheld s!"its obligation says nothing about `{G}`"
+    let env ← getEnv
+    unless mentionsData env ty r.term do return .withheld s!"its obligation says nothing about its term"
+    unless mentionsData env ty r.table do return .withheld s!"its obligation says nothing about its table"
+    let sites ← match ← runApart (sitesOf G) with
+      | .error why => return .withheld why
+      | .ok sites => pure sites
+    unless sites == r.sites do
+      return .withheld s!"its obligation is about the sites {G3Site.line r.sites}, and `{G}` is written with \
+        {G3Site.line sites}"
     match ← runApart (c.propose G) with
     | .error why => return .withheld why
     | .ok thm =>
       match ← evidenceFault? thm ty with
       | some why => return .withheld why
-      | Option.none => return .proved thm
+      | Option.none => return .proved { r with level := G, sites, thm }
 
 /-- Two recursive calls at one supply: the supply as printed, and why there is no exception. -/
 structure SharedSite where
@@ -1174,6 +1289,10 @@ def sharedRecSupplyAt (checker? : MetaM (Option G3Checker)) (place : SupplyPlace
         if let some withheld := e.withheld? then return some { site := s!"site {d} s", withheld }
       seen := seen.push (d, base)
     return none
+
+/-- **The exception for level `G` in the current environment**, for a rule that needs the unit's data. It is
+worked out anew at each call (step V26, K3). -/
+def checkedUnit (G : Name) : MetaM G3Exception := g3Exception G3Policy.withException.checker G
 
 /-- The check with the supply's place read from the level's type (step V24.1), under a policy (step V25.1). -/
 def sharedRecSupply (policy : G3Policy) (G : Name) : MetaM (Option SharedSite) := do

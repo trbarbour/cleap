@@ -58,13 +58,16 @@ def ask {Γ : Ctx} {body : Tm Γ .nat} (i : Inp Γ) (v : Nat) : Request body :=
 /-- `k ≤ i·a + j·b`. -/
 def atLeast (k i j : Int) : List Con := [⟨1, [-i, -j], k⟩]
 
+/-- The search alone, without the trial of step M10. -/
+def alone (n : Nat) (gs : List Con) : Shared := search gs points [List.replicate n 0]
+
 /-- **T1, the limit is on the number of ways**: 63 lacking in units has 64 ways, and an answer; 64 has 65, one more than
 is tried. The three numbers are apart: at `130 ≤ 2a + 2b` the guard lacks 130, the first unknown is raised by at most
 65, and that is 66 ways. -/
 theorem t1_ways :
     searchFrom 2 (atLeast 63 1 1) = .found [0, 63] ∧
-    searchFrom 2 (atLeast 64 1 1) = .undecided (.tooWide 1 64 64 65 [0, 0]) 1 ∧
-    searchFrom 2 (atLeast 130 2 2) = .undecided (.tooWide 1 130 65 66 [0, 0]) 1 := by
+    alone 2 (atLeast 64 1 1) = .undecided (.tooWide 1 64 64 65 [0, 0]) 1 ∧
+    alone 2 (atLeast 130 2 2) = .undecided (.tooWide 1 130 65 66 [0, 0]) 1 := by
   decide +kernel
 
 /-- **T1, the place of a coefficient doesn't matter**: where the first unknown has too many ways and the second few
@@ -88,7 +91,7 @@ theorem t1_pending :
 
 /-- Where the other case has no answer either, the first reason is kept and both are counted. -/
 theorem t1_left :
-    searchFrom 4 [⟨1, [0, 0, -1, -1], 1⟩, ⟨2, [-1, -1, 0, 0], 100⟩] =
+    alone 4 [⟨1, [0, 0, -1, -1], 1⟩, ⟨2, [-1, -1, 0, 0], 100⟩] =
       .undecided (.tooWide 2 100 100 101 [0, 0, 0, 1]) 2 := by
   decide +kernel
 
@@ -183,11 +186,12 @@ theorem t3_excl : ∀ v, Total v → ¬ Derives (Inp.env (part.input 5 1 1)) par
   ValRule.ValCert.noResult (v := .bot) (c := .guardsTree (.split 0 false :: List.replicate 6 .climb)) rfl
     (by decide +kernel)
 
-/-- **T5**: no result, but the search runs out, leaves a case still climbing, or has too many ways: open each time, and
-the reply doesn't claim that its search was exact. -/
+/-- **T5**: no result, but the search runs out, leaves a case still climbing (`c + c + a ≤ d + d` gives no
+difference), or has too many ways: open each time, and the reply doesn't claim that its search was exact. -/
 theorem t5 :
     outcomeWhy (nested.replyAny (Request.any (nested.input 13 12)) runN).outcome = some (.shared .spent 13) ∧
-    outcomeWhy (chase.replyAny (Request.any chase.input) runC).outcome = some (.shared (.climbing [1, 0, 0, 0]) 2) ∧
+    searchFrom 4 [⟨1, [-1, -1, 0, 0], 1⟩, ⟨2, [1, 0, 2, -2], 0⟩, ⟨3, [0, 1, -2, 2], 0⟩] =
+      .undecided (.climbing [0, 1, 0, 0]) 2 ∧
     outcomeWhy (part.replyAny (Request.any (part.input 64 1 1)) runP).outcome =
       some (.shared (.tooWide 1 64 64 65 [0, 0]) 1) ∧
     treeSettled (Inp.env (nested.input 13 12)) nested.negQuery.body = false ∧
@@ -313,9 +317,11 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs in
 #logic_neg_show evens.replyAny (Request.any (evens.input 6)) runE
 /--
-info: unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
-searches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result
-reason: undecided: still climbing after 200 steps, from a = 1, b = 0, c = 0 and d = 0 (2 cases left open)
+info: certified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 3 nodes, 2 cases refuted); every total output excluded)
+reason: every case is refuted:
+  guard 1 lacks 1 at a = 0, b = 0, c = 0 and d = 0, shared between two private unknowns in 2 ways, each refuted:
+    from a = 1, b = 0, c = 0 and d = 0 on, the guards contradict one another: c ≥ d (guard 3 and the lower bounds), d ≥ c + 1 (guard 2 and the lower bounds); together c ≥ c + 1
+    from a = 0, b = 1, c = 0 and d = 0 on, the guards contradict one another: d ≥ c (guard 2 and the lower bounds), c ≥ d + 1 (guard 3 and the lower bounds); together d ≥ d + 1
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in

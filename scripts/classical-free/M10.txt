@@ -1,0 +1,2 @@
+# Step M10 (doc/TASK-M10.md): edges weakened by known bounds, and the trial.
+Cleap/Bridge/M10Edges.lean

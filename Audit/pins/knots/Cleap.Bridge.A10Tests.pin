@@ -8,5 +8,7 @@ Cleap.Bridge.A10Tests.tail'.A1.L: internal 2 over future frames; public: fixed; 
 Cleap.Bridge.A10Tests.tail'.L: internal 2 over future frames; public: fixed; no call site observed uses one
 Cleap.Bridge.A10Tests.two.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
 Cleap.Bridge.A10Tests.two.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.twoTwo.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A10Tests.twoTwo.L: internal 2 over future frames; public: fixed; no call site observed uses one
 Cleap.Bridge.A10Tests.under.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
 Cleap.Bridge.A10Tests.under.L: internal 2 over future frames; public: fixed; no call site observed uses one
