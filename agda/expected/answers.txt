@@ -25,5 +25,10 @@ let-x=coin-in-(other-x,fresh-other-x) exhausted (0,0) (0,1) (1,0) (1,1)
 suc-failure exhausted
 isZero-(suc-failure) exhausted 0
 isZero-failure exhausted
+upTo-2 exhausted 0 1 2
+upTo-(suc-failure) exhausted
+shared-2 exhausted 0 4
+let-x=coin-in-(x,upTo-(suc-x)) exhausted (0,0) (0,1) (1,0) (1,1) (1,2)
+let-x=coin-in-(upTo-(suc-x),x) exhausted (0,0) (0,1) (1,0) (1,1) (2,1)
 coin-without-fuel cut
 upTo-3-fuel-2 cut 2 3

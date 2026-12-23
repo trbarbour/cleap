@@ -1921,19 +1921,18 @@ instance : HasStatus (AnyExplained ck q tbl req) (AnyStatus L.Cert L.Root (Val a
 end AnyStatus
 
 /-- A value as text: a number as a numeral, a pair in parentheses. -/
-def valText : {a : Ty} → Val a → String
-  | _, .bot => "⊥"
-  | _, .zero => "0b"
-  | _, .one => "1b"
-  | _, .pair v w => s!"({valText v}, {valText w})"
-  | _, .nzero => "0"
-  | _, .succ v => natText 1 v
+def valText {a : Ty} (v : Val a) : String := go v 0
 where
-  /-- `k` successors above `v`. -/
-  natText (k : Nat) : Val .nat → String
-    | .nzero => toString k
-    | .succ v => natText (k + 1) v
-    | .bot => s!"⊥ + {k}"
+  /-- The text of `v` with `k` successors above it. By structure at every type, so without `Val .nat` as the index of
+  the recursion, which Lean would have to do along a well-founded order. -/
+  go : {a : Ty} → Val a → (k : Nat) → String
+    | _, .bot, 0 => "⊥"
+    | _, .bot, k + 1 => s!"⊥ + {k + 1}"
+    | _, .zero, _ => "0b"
+    | _, .one, _ => "1b"
+    | _, .pair v w, _ => s!"({go v 0}, {go w 0})"
+    | _, .nzero, k => toString k
+    | _, .succ v, k => go v (k + 1)
 
 /-- **The text of an absence status** (Q3: a certified absence is worded *no result*; Q5: a positive
 reply names its value and its provenance). -/

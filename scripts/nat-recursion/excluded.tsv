@@ -1,0 +1,7 @@
+# Modules that no inventory of a tree reads, each with the reason.
+Audit.Main	declares `main`, as Bench does, and an environment holds one
+Audit.Coverage	declares `main`, as Bench does, and an environment holds one
+Audit.InventoryMain	declares `main`, as Bench does, and an environment holds one
+BenchY4	declares `main`, as Bench does, and an environment holds one
+CleapCompat.Without	declares the names of CleapCompat.With, without the notation under test
+Experiments	early trials, in no audit; they don't build on 4.37.1 (REPORT-I17B section 5)

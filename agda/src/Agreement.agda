@@ -3,7 +3,7 @@
 -- The two sides next to each other. The source term, the program and the
 -- observer come from the registry. The expected terms are those of
 -- Meaning.Contract, written by hand, and the expected answers are written here.
--- These are examples. The theorem for all programs is the task of CA4.
+-- These are examples. What is proved without computing is in Translated.agda.
 module Agreement where
 
 open import Kics.Base
@@ -59,46 +59,8 @@ _ : weighᴱ ≡ rec (var here) (sucᵉ (var (there here))) (sucᵉ (sucᵉ (var
 _ = refl
 
 ------------------------------------------------------------------------
--- The statement of CA4, for these programs, each by computing both bags. Reuse.agda
--- has the closed programs that are proved without that.
-
-_ : AgreesFor links coin
-_ = agrees-by coinᴱ coinᴸ observeNat (equal refl)
-_ : AgreesFor links sharedCoin
-_ = agrees-by sharedCoinᴱ sharedCoinᴸ observeNat (equal refl)
-_ : AgreesFor links freshCoins
-_ = agrees-by freshCoinsᴱ freshCoinsᴸ observeNat (equal refl)
-_ : AgreesFor links ignoredCoin
-_ = agrees-by ignoredCoinᴱ ignoredCoinᴸ observeNat (equal refl)
-_ : AgreesFor links ignoredFailure
-_ = agrees-by ignoredFailureᴱ ignoredFailureᴸ observeNat (equal refl)
-_ : AgreesFor links sharedPair
-_ = agrees-by sharedPairᴱ sharedPairᴸ observePair (equal refl)
-_ : AgreesFor links unusedFailure
-_ = agrees-by unusedFailureᴱ unusedFailureᴸ observeNat (equal refl)
-_ : AgreesFor links freshPair
-_ = agrees-by freshPairᴱ freshPairᴸ observePair (equal refl)
-_ : AgreesFor links twoWayPair
-_ = agrees-by twoWayPairᴱ twoWayPairᴸ observePair (equal refl)
-_ : AgreesFor links failedSum
-_ = agrees-by failedSumᴱ failedSumᴸ observeNat (equal refl)
-_ : AgreesFor links sharedOnce
-_ = agrees-by sharedOnceᴱ sharedOnceᴸ observeNat (equal refl)
-_ : AgreesFor links weighed
-_ = agrees-by weighedᴱ weighedᴸ observeNat (equal refl)
-
-_ : AgreesFor links doubleRec
-_ = agrees-by doubleRecᴱ doubleRecᴸ observeNat (equal refl)
-_ : AgreesFor links upToThree
-_ = agrees-by upToThreeᴱ upToThreeᴸ observeNat (equal refl)
-_ : AgreesFor links letFresh
-_ = agrees-by letFreshᴱ letFreshᴸ observeNat (equal refl)
-_ : AgreesFor links sucFailure
-_ = agrees-by sucFailureᴱ sucFailureᴸ observeNat (equal refl)
-_ : AgreesFor links zeroTest
-_ = agrees-by zeroTestᴱ zeroTestᴸ observeNat (equal refl)
-_ : AgreesFor links failedTest
-_ = agrees-by failedTestᴱ failedTestᴸ observeNat (equal refl)
+-- The finite checks, each of which computes both bags, are in Coverage.agda beside
+-- the other evidence for each declaration. One of them needs this.
 
 -- The same bag in another order. An equation between the lists would be false.
 source-order : results orderedPairᴱ ≡ (0 , 0) ∷ (1 , 0) ∷ (0 , 1) ∷ (1 , 1) ∷ []
@@ -120,8 +82,8 @@ exchange {A} a b c l v = iso turn turn there-and-back there-and-back
   there-and-back (inr (inr (inl p))) = refl
   there-and-back (inr (inr (inr p))) = refl
 
-_ : AgreesFor links orderedPair
-_ = agrees-by orderedPairᴱ orderedPairᴸ observePair (exchange (0 , 0) (1 , 0) (0 , 1) ((1 , 1) ∷ []))
+ordered-pairs : SameBag (results orderedPairᴱ) (pairs orderedPairᴸ)
+ordered-pairs = exchange (0 , 0) (1 , 0) (0 , 1) ((1 , 1) ∷ [])
 
 ------------------------------------------------------------------------
 -- Answers written by hand, for programs that the handwritten terms don't cover
