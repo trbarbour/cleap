@@ -197,3 +197,17 @@ No new step of integration follows from this round. The order of its landings do
 | A second kernel over our files | A required job; a weekly one; none | **Weekly, and required by nothing** (step I21). Measured once, on 4.36.0: exporting `Cleap` with all it imports takes 50 seconds and 835 MB, and `con-ron --verified` accepts its 181,714 declarations in 3 minutes on four cores; for `KicsLean`, 24 seconds and 1 minute, 68,296 declarations. A required check would be a new gate, and Tim's decision |
 | The comparison of the memos | Beside the audit, as now; in the build job | **A trial of matched runs** (I21), measured at the last required check |
 | Where a landing's time goes | One figure; two | **Two.** I18 took 55 minutes from ready to landed, up to 40 of them behind other changes, with nothing wrong in its build. Waiting for the front and compiling are reported apart, and the slowest landings beside the median |
+
+## 13. After the review of everything through step I17D (23 December, night)
+
+Figures: `doc/integration/merge-log.md` section 3.14; `doc/REVIEW-LEAN-THROUGH-399.md` section 5. The queue's wait was nought at the median. What costs time is what a change rebuilds, and files of text that two changes edit.
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| What lands one after another | All; the changes near the root | **I22's first part, A12, C6's first part, G17's first part, I22's third part,** in this order. I22's first part is small, and shortens the rebuilds of those behind it. The thread that is ready early waits, or goes first if the integrator records the overtake |
+| M11, V27, the rest of C6, I22's second part, I17E, the rest of I21 | In that queue; as they are ready | **As they are ready.** V27's third part touches the validator, and waits for a gap |
+| A build made early, when the queue starts again | Built again; found by its tree | **Found by its tree.** The build of 392 was made a second time after a restart, and served nothing. Before an early build starts, its tree's identity is looked up among the finished ones and those that are running, and the same tree isn't built again. The case of 392 is the test. The integrator has written it already (PR 402) |
+| What an edit costs | One figure for a change; three | **Three, measured apart:** a private proof, a public interface, a private body of `Search`. For each the modules reached, and the time to the last required check (I22) |
+| Text that everyone edits | As now; one file for each step | **One file for each step,** as the rules have it. I20 met a conflict in `doc/CHECKS.md`: a new rule there goes in the last commit before review |
+| The stand-in for the comparison of the memos | Delete it now; after the trial | **After the trial** of I21: three matched pairs of runs, at most one minute later at the last required check, and the same planted faults caught in both layouts |
+| The weekly second kernel | Its verdict; its verdict and counts | **Counts too:** roots required, declarations accepted, groups that it declined, and what depends on them |

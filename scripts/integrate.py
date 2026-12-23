@@ -1203,7 +1203,13 @@ class Queue:
                 n = self.after(front, waiting)
                 if n is not None and builds_lean(self.repo, n):
                     self.shadowed.add(o.head_sha)
-                    e = start_shadow(self.repo, front, o.head_sha, n, self.seen[n].head, o.main_sha)
+                    e = plan_shadow(self.repo, front, o.head_sha, n, self.seen[n].head, o.main_sha)
+                    made = same_build(e, [x for x in self.seen[n].events if isinstance(x, record.Shadow)],
+                                      lambda commit: shadow_runs(self.repo, commit))
+                    if made is not None:      # its record already names the build: nothing to note
+                        log(self.logpath, {"pr": n, "event": "shadow", "reused": str(made)})
+                        return
+                    push_shadow(e)
                     log(self.logpath, {"pr": n, "event": "shadow", "started": str(e)})
                     self.note(n, e)
         except OBSERVATION_ERRORS as e:
@@ -1312,6 +1318,7 @@ def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
 # never looks at the build's result.
 
 SHADOW_PREFIX: Final = "shadow/"
+SHADOW_WORKFLOW: Final = ".github/workflows/shadow.yml"
 
 
 def newest_ci_run(repo: str, head: str) -> int:
@@ -1337,12 +1344,53 @@ def shadow_commit(main: str, front: int, front_head: str, pr: int, head: str, no
     return base, tree
 
 
-def start_shadow(repo: str, front: int, front_head: str, pr: int, head: str, main: str) -> record.Shadow:
+def plan_shadow(repo: str, front: int, front_head: str, pr: int, head: str, main: str) -> record.Shadow:
+    """The early build that this moment calls for: its commit is made here, and not pushed."""
     note = f"Shadow-front-run: {newest_ci_run(repo, front_head)}\nShadow-next-run: {newest_ci_run(repo, head)}"
     commit, tree = shadow_commit(main, front, front_head, pr, head, note)
     branch = f"{SHADOW_PREFIX}{front}-{pr}-{commit[:8]}"
-    git("push", "-q", "origin", f"{commit}:refs/heads/{branch}")
     return record.Shadow(datetime.now(timezone.utc), front, front_head, head, commit, tree, branch)
+
+
+def push_shadow(e: record.Shadow) -> None:
+    git("push", "-q", "origin", f"{e.commit}:refs/heads/{e.branch}")
+
+
+@dataclass(frozen=True)
+class ShadowRun:
+    """What GitHub says of one run of shadow.yml."""
+    completed: bool
+    conclusion: str | None
+    store_kept: bool            # it published a store that hasn't expired (asked of a completed run only)
+
+
+SHADOW_STARTS: Final = timedelta(minutes=5)   # GitHub may take this long to show the run of a push
+
+
+def same_build(wanted: record.Shadow, made: list[record.Shadow],
+               runs: Callable[[str], list[ShadowRun]]) -> record.Shadow | None:
+    """The newest early build already made of the very tree wanted, from the same two heads, which the change's run
+    could still use: it is going, or about to, or has a store. After a restart of the queue, the change's record is
+    what remembers it. `runs` is asked only about a build that matches."""
+    for e in sorted(made, key=lambda e: e.at, reverse=True):
+        if (e.tree, e.front_head, e.head) != (wanted.tree, wanted.front_head, wanted.head):
+            continue
+        of = runs(e.commit)
+        if any(not r.completed or (r.conclusion == "success" and r.store_kept) for r in of) or \
+                (not of and wanted.at - e.at < SHADOW_STARTS):
+            return e
+    return None
+
+
+def shadow_runs(repo: str, commit: str) -> list[ShadowRun]:
+    found: list[ShadowRun] = []
+    for r in gh([f"repos/{repo}/actions/runs?head_sha={commit}&event=push&per_page=20"])["workflow_runs"]:
+        if r["path"] != SHADOW_WORKFLOW:
+            continue
+        done = r["status"] == "completed"
+        kept = done and any(not a["expired"] for a in gh([f"repos/{repo}/actions/runs/{r['id']}/artifacts"])["artifacts"])
+        found.append(ShadowRun(done, r["conclusion"], kept))
+    return found
 
 
 def drop_shadows(repo: str, logpath: str | None) -> None:
@@ -1982,6 +2030,7 @@ def self_test() -> int:
     assert required_passed(memo_going, frozenset()) is None and required_passed(memo_going, frozenset({MEMO_CHECK})) == at(9)
     assert required_passed((*passed, Check("audit", True, "failure", at(3))), frozenset()) is None
     self_test_queue()
+    self_test_same_build()
     self_test_last_look()
     self_test_regenerate()
     print("integrate: self-test passed (T6: behind main lands; conflict, moved head, red run stop)")
@@ -2129,6 +2178,61 @@ def self_test_queue() -> None:
         q.down = False
         q.note(8, record.Unblocked(at(41)))
     assert q.written[8] == q.seen[8].events and len(q.written[8]) == 2
+
+
+def self_test_same_build() -> None:
+    """An early build of the same tree is taken again after a restart (PR 392 was built twice on 23 December), each
+    condition broken in turn; and the queue's own step pushes and notes nothing then."""
+    def at(m: int) -> datetime:
+        return datetime(2026, 12, 23, 21, m, tzinfo=timezone.utc)
+    old = record.Shadow(at(30), 386, "f", "h", "c1", "t", "shadow/386-392-c1")
+    want = replace(old, at=at(42), commit="c2", branch="shadow/386-392-c2")
+    going, good = ShadowRun(False, None, False), ShadowRun(True, "success", True)
+    red, emptied = ShadowRun(True, "failure", False), ShadowRun(True, "success", False)
+    asked: list[str] = []
+
+    def one(e: record.Shadow, runs: list[ShadowRun]) -> bool:
+        def of(commit: str) -> list[ShadowRun]:
+            asked.append(commit)
+            return runs
+        return same_build(want, [e], of) == e
+    assert one(old, [going]) and one(old, [good]) and one(old, [red, good])
+    assert not one(old, [red]) and not one(old, [emptied])
+    assert not one(old, []) and one(replace(old, at=at(40)), [])      # just pushed: its run doesn't show yet
+    asked.clear()
+    for other in (replace(old, tree="u"), replace(old, front_head="g"), replace(old, head="i")):
+        assert not one(other, [good])
+    assert asked == []
+    newer = replace(old, at=at(35), commit="c3")
+    assert same_build(want, [old, newer], lambda c: [red] if c == "c3" else [good]) == old
+    assert same_build(want, [old, newer], lambda _: [good]) == newer and same_build(want, [], lambda _: [good]) is None
+
+    # The queue's step, on a restarted queue whose change has the first build on its record.
+    class Restarted(Queue):
+        noted: list[record.Event]
+
+        def look(self, verify: bool = False) -> list[record.Waiting]:
+            return []
+
+        def after(self, front: int, waiting: list[record.Waiting]) -> int | None:
+            return 392
+
+        def note(self, number: int, *new: record.Event) -> None:
+            self.noted.extend(new)
+    obs = Obs(True, "m", "m", 0, "f", "f", False, True, True, True, None, True, (Check("build", True, "success"),), False, None)
+    for runs, pushed in (([going], []), ([red], [want])):
+        q = Restarted("o/r", logpath=os.devnull, shadow=True)
+        q.noted, q.seen[392] = [], Seen("h", 1, (old,), ())
+        sent: list[record.Shadow] = []
+        real = {n: globals()[n] for n in ("builds_lean", "plan_shadow", "push_shadow", "shadow_runs")}
+        globals().update(builds_lean=lambda *_: True, plan_shadow=lambda *_: want, push_shadow=sent.append,
+                         shadow_runs=lambda *_, r=runs: r)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                q.meanwhile(386, obs)
+        finally:
+            globals().update(real)
+        assert sent == pushed and q.noted == pushed, (runs, sent, q.noted)
 
 
 class FakeHub:
