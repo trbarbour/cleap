@@ -350,6 +350,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V25After, "step V25: a client that imports refusal G3's checker after the unit, and the environment from before the import"),
     (`Cleap.Bridge.V25Before, "step V25: a client that imports refusal G3's checker before the unit"),
     (`Cleap.Bridge.V25Without, "step V25: a client that does not import refusal G3's checker"),
+    (`Cleap.Bridge.V26Keys, "step V26, for step P24: a guarded call bound twice shares no key between the two, and a failed attempt at a key proof leaves nothing"),
+    (`Cleap.Bridge.V26Tests, "step V26: the checked result of refusal G3's exception: its parts, one class per unit, valid theorems offered to units of the same name, and mutants of the trusted obligation"),
     (`Cleap.Bridge.V2Regressions, ""),
     (`Cleap.Bridge.V5Client, ""),
     (`Cleap.Bridge.V5Emission, ""),
