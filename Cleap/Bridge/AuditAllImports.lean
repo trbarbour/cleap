@@ -13,6 +13,7 @@ import Audit.Registration
 import Audit.RegistrationCheck
 import Audit.TestSubjects
 import Audit.Types
+import Cleap.Bridge.A10Tests
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Fixtures
 import Cleap.Bridge.A5Tests

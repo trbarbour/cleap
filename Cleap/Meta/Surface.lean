@@ -437,8 +437,12 @@ def elabLogicGroupCore (cmd : Syntax) (members : Array LogicMember) : CommandEla
     let mut infos : Array (LogicMember × ConstantInfo × Expr) := #[]
     for m in members do
       let some ci := env1.find? m.pub | throwError "logic: `{m.pub}` was not declared"
-      if (WF.eqnInfoExt.find? env1 m.pub).isSome then
-        throwErrorAt m.ref "logic: `{m.pub}` is not structurally recursive; a logic definition must be (L3, D3)"
+      if let some info := WF.eqnInfoExt.find? env1 m.pub then
+        -- Step A10.1 (Z2): the call at fault, where it is found.
+        let why? ← try liftTermElabM (rebuiltCallText? m.pub (members.map (·.pub)) info.value)
+          catch e => if e.isRuntime || e.isInterrupt then throw e else pure none
+        throwErrorAt m.ref (m!"logic: `{m.pub}` is not structurally recursive; a logic definition must be \
+          (L3, D3)" ++ (why?.map (m!". " ++ ·)).getD m!"")
       let value ← match Structural.eqnInfoExt.find? env1 m.pub with
         | some info => pure info.value
         | none => match ci.value? with
