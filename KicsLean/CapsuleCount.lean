@@ -1,11 +1,13 @@
 import KicsLean.Capsule
+import KicsLean.CountDerivations
 import KicsLean.Proofs
 theorem CleapLibraryModule.KicsLean.CapsuleCount.runtime : True := trivial
 
 /-!
 # Counted capsules (steps C2b, C2c)
 
-doc/TASK-C2.md (C2b); doc/TASK-C2c.md; doc/REVIEW-D23-25.md question 2 (accepted: counts only for ground inner
+doc/TASK-C2.md (C2b); doc/TASK-C2c.md; doc/TASK-C5.md; doc/REVIEW-D23-25.md question 2 (accepted:
+counts only for ground inner
 computations with no variables); doc/REVIEW-39-53.md §5 (the five-row table, the test oracle);
 doc/DESIGN.md D24, D33, Q22.
 
@@ -21,7 +23,9 @@ reached only through a gate:
   (`#count_gate_audit`, M4). The gate carries `HoleFreeRuns P` (C2b's `VarFree`), necessary but
   not sufficient (`narrow_holeFree`, G1).
 * **What is counted.** A counted capsule holds one entry per answer of the exhaustive inner
-  search, and the search reports each decision path once (D23). For a program without
+  search, and the search reports each decision path once (D23): the count of a value is the
+  number of its derivations (`capsuleCounted_count_derivations`, step C5; the proof is in
+  `KicsLean/CountDerivations.lean`). For a program without
   variables, a decision path is a selection of arms of the choices the value demands. This is
   the reading of REVIEW-39-53 §5 ("distinct demanded choice events and their selected arms,
   shared demands counted once"), checked against its table by the tests.
@@ -355,6 +359,73 @@ theorem capsuleCounted_count [DecidableEq β] {P : Refining α} {g : CountGate P
 
 end Counted
 
+/-! ## What is counted (step C5)
+
+The count of a value is the number of its derivations. The proof is in
+`KicsLean/CountDerivations.lean`; these are its statements for a counted capsule. They take a gate,
+so they are here, where `#count_gate_audit` allows it. -/
+
+section Derivations
+
+variable {α β : Type} [Normalize α] [ApproxOrder α] [Semantics α β] [GroundRead α β]
+  [HoleFree α] [LawfulProbe α] [OpenSteps α] [DecidableEq β]
+
+omit [Normalize α] [ApproxOrder α] [Semantics α β] [GroundRead α β] [HoleFree α]
+  [LawfulProbe α] [OpenSteps α] in
+/-- The step of `CountedBag.count` counts as `List.count` does. -/
+theorem foldl_countStep_eq (v : β) : ∀ (l : List β) (b : Nat),
+    l.foldl (countStep v) b = b + l.count v
+  | [], _ => rfl
+  | x :: l, b => by
+    show l.foldl (countStep v) (countStep v b x) = _
+    rw [foldl_countStep_eq v l]
+    rcases Decidable.em (x = v) with h | h
+    · rw [countStep, ite_eq_left h, h, List.count_cons_self]; omega
+    · rw [countStep, ite_eq_right h, List.count_cons_of_ne h]
+
+omit [DecidableEq β] in
+/-- **The size of a counted capsule is the number of all derivations.** -/
+theorem capsuleCounted_size_derivations {P : Refining α} {g : CountGate P} {k budget : Nat}
+    {B : CountedBag β} (hB : capsuleCounted P g k budget = .decided B) {m : Nat} (hkm : k ≤ m)
+    {l : List (Answer α)} (hl : Enumerates (HasDerivation (P.run m Supply.root)) l) :
+    B.size = l.length := by
+  cases hv : groundAnswers (β := β) P k budget with
+  | none => unfold capsuleCounted at hB; rw [hv] at hB; cases hB
+  | some vs =>
+    rw [← groundAnswers_length_derivations P hkm hv hl]
+    unfold capsuleCounted at hB
+    rw [hv] at hB
+    cases hB
+    exact (foldl_succ_length vs 0).trans (Nat.zero_add _)
+
+/-- **C5.3: a count is the number of derivations.** The count of `v` in a decided counted capsule
+is the length of any list that has each derivation of `v` once, at every fuel `m` from the
+capsule's own on. `derivationsOf P k budget v` is such a list
+(`capsuleCounted_derivationsOf`). -/
+theorem capsuleCounted_count_derivations {P : Refining α} {g : CountGate P} {k budget : Nat}
+    {B : CountedBag β} (hB : capsuleCounted P g k budget = .decided B) {m : Nat} (hkm : k ≤ m)
+    (v : β) {l : List (Answer α)}
+    (hl : Enumerates (DerivationOf (P.run m Supply.root) v) l) : B.count v = l.length := by
+  cases hv : groundAnswers (β := β) P k budget with
+  | none => unfold capsuleCounted at hB; rw [hv] at hB; cases hB
+  | some vs =>
+    rw [capsuleCounted_count hB hv v, foldl_countStep_eq, Nat.zero_add]
+    exact groundAnswers_count_derivations P hkm hv v hl
+
+/-- **C5.3, with the list**: the derivations of `v` that the search reported are all of them, each
+once, and the count is their number. -/
+theorem capsuleCounted_derivationsOf {P : Refining α} {g : CountGate P} {k budget : Nat}
+    {B : CountedBag β} (hB : capsuleCounted P g k budget = .decided B) {m : Nat} (hkm : k ≤ m)
+    (v : β) :
+    Enumerates (DerivationOf (P.run m Supply.root) v) (derivationsOf P k budget v) ∧
+      B.count v = (derivationsOf P k budget v).length := by
+  have hex : (P.search k budget).flags.exhaustive = true :=
+    (capsule_decided (capsuleCounted_decided hB)).1
+  have h := derivationsOf_enumerates P hkm hex v
+  exact ⟨h, capsuleCounted_count_derivations hB hkm v h⟩
+
+end Derivations
+
 /-! ## Stability across fuel -/
 
 section Stable
@@ -552,6 +623,12 @@ end CapsuleStable
 
 /-! ## Axioms (pinned) -/
 
+/-- info: 'KicsLean.capsuleCounted_count_derivations' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms capsuleCounted_count_derivations
+/-- info: 'KicsLean.capsuleCounted_derivationsOf' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms capsuleCounted_derivationsOf
+/-- info: 'KicsLean.capsuleCounted_size_derivations' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms capsuleCounted_size_derivations
 /-- info: 'KicsLean.capsuleCounted_stable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms capsuleCounted_stable
 /-- info: 'KicsLean.CountedBag.count_pos_iff' depends on axioms: [propext, Quot.sound] -/

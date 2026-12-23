@@ -366,6 +366,7 @@ import Cleap.Tests.Constrained
 import Cleap.Tests.Constraints
 import Cleap.Tests.Correspondence
 import Cleap.Tests.Cost
+import Cleap.Tests.CountDerivations
 import Cleap.Tests.Counters
 import Cleap.Tests.DeliveryPolicy
 import Cleap.Tests.Derive
