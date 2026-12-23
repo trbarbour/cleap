@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "version": "4.36.0",
+    "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+  },
+  "target": {
+    "version": "4.37.1",
+    "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "sha256": "dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1"
+  },
+  "source": {
+    "version": "4.38.0-rc2",
+    "githash": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "sha256": "b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a"
+  }
+}

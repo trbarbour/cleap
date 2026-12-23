@@ -1,0 +1,18 @@
+declaration	module	kinds	route	verdict	stock axioms	target axioms	statement	reason	seconds
+Cleap.Std.add.L_typed_all	Cleap.Std.Add	Ttp	target kernel	certified, with an objection	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel	11
+Cleap.Std.add.L_typed_all	Cleap.Std.Add	Ttp	same kernel	certified	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	-	5
+KicsLean.Linear.intervalCloser_closes	KicsLean.IntervalCloser	Tt	target kernel	certified, with an objection	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel	11
+KicsLean.Linear.intervalCloser_closes	KicsLean.IntervalCloser	Tt	same kernel	certified	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	-	5
+Cleap.Std.add.G	Cleap.Std.Add	Dc	target kernel	certified	none	none	unchanged	-	2
+Cleap.Std.add.G	Cleap.Std.Add	Dc	same kernel	certified	none	none	unchanged	-	1
+KicsLean.Linear.upperB_holds	KicsLean.IntervalCloser	Tt	target kernel	certified, with an objection	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel	8
+KicsLean.Linear.upperB_holds	KicsLean.IntervalCloser	Tt	same kernel	certified	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	-	3
+Cleap.Std.add.L	Cleap.Std.Add	Dc	target kernel	certified	none	none	unchanged	-	2
+Cleap.Std.add.L	Cleap.Std.Add	Dc	same kernel	certified	none	none	unchanged	-	1
+Cleap.Std.add.L.typed	Cleap.Std.Add	Ttp	target kernel	certified, with an objection	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel	11
+Cleap.Std.add.L.typed	Cleap.Std.Add	Ttp	same kernel	certified	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	-	6
+Cleap.Std.add.G.typed	Cleap.Std.Add	Ttp	target kernel	certified, with an objection	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel	12
+Cleap.Std.add.G.typed	Cleap.Std.Add	Ttp	same kernel	certified	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	-	5
+Cleap.Std.add.L.legal	Cleap.Std.Add	Ttp	target kernel	certified, with an objection	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel	12
+Cleap.Std.add.L.legal	Cleap.Std.Add	Ttp	same kernel	certified	Classical.choice, Quot.sound, propext	Quot.sound, propext	unchanged	-	5
+# 16 of 16 attempts certified; peak memory of one program 1889 MiB

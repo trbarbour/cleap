@@ -1,0 +1,32 @@
+source	case	stock axioms	choice comes from	checkers that accept	verdict	target axioms	statement	reason
+4.36.0	ToProp	-	-	-	accepted	-	-	-
+4.36.0	ToData	-	-	-	accepted	-	-	-
+4.37.1	ToProp	-	-	-	accepted	-	-	-
+4.37.1	ToData	-	-	-	accepted	-	-	-
+4.38.0-rc2	ToProp	-	-	-	accepted	-	-	-
+4.38.0-rc2	ToData	-	-	-	refused	-	-	Type mismatch C x has type Type v of sort `Type (v + 1)` but is expected to have type Prop of sort `Type`
+4.37.1	and_swap	none	none	all	certified	none	unchanged	-
+4.37.1	succ_le	Classical.choice, Quot.sound, propext	recursion	all	certified	Quot.sound, propext	unchanged	-
+4.37.1	half_le	Classical.choice, propext	recursion	all	certified	propext	unchanged	-
+4.37.1	countdown_succ	Classical.choice, Quot.sound	recursion	all	certified	none	read over WellFounded.fixF	-
+4.37.1	exists_length	Classical.choice	recursion	all	certified	none	unchanged	-
+4.37.1	exists_length_chosen	Classical.choice	recursion and own use	kernel, con-leche, con-ron, baseline kernel	refused	-	-	budget: Classical.choice: Fixture.exists_length_chosen > Classical.choice
+4.37.1	stock_body	Classical.choice	recursion and own use	-	refused	-	-	not replayed: Fixture.stock_body: (kernel) declaration type mismatch
+4.38.0-rc2	and_swap	none	none	all	certified	none	unchanged	-
+4.38.0-rc2	succ_le	Classical.choice, Quot.sound, propext	recursion	kernel, con-leche, con-ron, baseline kernel	certified, with an objection	Quot.sound, propext	unchanged	accepted only by kernel, con-leche, con-ron, baseline kernel
+4.38.0-rc2	half_le	Classical.choice, propext	recursion	all	certified	propext	unchanged	-
+4.38.0-rc2	countdown_succ	Classical.choice, Quot.sound	recursion	all	certified	none	read over WellFounded.fixF	-
+4.38.0-rc2	exists_length	Classical.choice	recursion	all	certified	none	unchanged	-
+4.38.0-rc2	exists_length_chosen	Classical.choice	recursion and own use	kernel, con-leche, con-ron, baseline kernel	refused	-	-	budget: Classical.choice: Fixture.exists_length_chosen > Classical.choice
+4.38.0-rc2	stock_body	Classical.choice	recursion and own use	-	refused	-	-	not replayed: Fixture.stock_body: (kernel) declaration type mismatch
+4.37.1	MaybeProp	-	-	kernel, con-leche, con-ron, baseline kernel	-	-	-	-
+4.38.0-rc2	succ_le, same kernel	Classical.choice, Quot.sound, propext	recursion	all	certified	Quot.sound, propext	unchanged	-
+4.38.0-rc2	half_le, same kernel	Classical.choice, propext	recursion	all	certified	propext	unchanged	-
+4.38.0-rc2	exists_length, same kernel	Classical.choice	recursion	all	refused	-	-	budget: Classical.choice: Fixture.exists_length > Fixture.countdown > WellFounded.fix > WellFounded.fixF > Classical.choice
+4.38.0-rc2	another conclusion	Classical.choice, propext	recursion	all	refused	-	-	altered: Fixture.half_le: another statement
+4.38.0-rc2	a proof made an axiom	Classical.choice, propext	recursion	kernel, baseline kernel	refused	-	-	altered: Nat.div_le_self: another kind
+4.38.0-rc2	a missing dependency	Classical.choice, propext	recursion	none	refused	-	-	missing: Nat.div_le_self
+4.38.0-rc2	the theorem left out	Classical.choice, propext	recursion	all	refused	-	-	missing: Fixture.half_le in the target
+4.38.0-rc2	a name of one component	Classical.choice, propext	recursion	all	refused	-	-	foreign: «Fixture.half_le»
+4.38.0-rc2	another source revision	Classical.choice, propext	recursion	all	refused	-	-	pin: source: Lean 4.38.0-rc2 0000000000000000000000000000000000000000, not 4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b
+4.37.1	no replay at all	Classical.choice, propext	recursion	kernel, con-leche, con-ron, baseline kernel	refused	-	-	realisation: WellFounded.fixF: the body isn't the one in Realisation.lean
