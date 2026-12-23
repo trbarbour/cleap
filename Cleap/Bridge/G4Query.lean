@@ -492,7 +492,8 @@ theorem c5 :
 
 /-- The domain and interface of the query's specifications. -/
 abbrev A := Dom qa.ctx (iface qa.pub)
-abbrev X := iface qa.pub
+/-- Not compiled: Lean 4.36.0's compiler panics on it (step I17), and only proofs use it. -/
+noncomputable abbrev X := iface qa.pub
 
 /-- **C6 (M7).** At `(0, 7)` the checker names NEG4's rule `guardProjAtom`, and the user's graph is
 empty there. -/

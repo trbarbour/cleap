@@ -256,13 +256,15 @@ elab "#audit_type_decls " ids:ident* : command => do
     logInfo (summary (← getEnv) names groups tally)
     logInfo (pinnedData groups dataInPred)
 
--- Step I17 on fixtures: Lean's own tag reader is accepted, and an unsafe constant with the same name but another
--- body, or another type, is not. The type is declared without Lean's index, so that the names are free.
+-- Step I17 on fixtures: Lean's own tag reader is accepted. An unsafe constant with the same name but another
+-- body, or another type, is not; nor is the reader beside a constructor index that isn't the constructor's position,
+-- where the program would compute something else than the logic says. The type is declared without Lean's index, so
+-- that the names are free.
 set_option genCtorIdx false in
 /-- A type whose constructor index is forged below. -/
 inductive I17Forged where
   | a
-  | b
+  | b (n : Nat)
 
 run_cmd do
   let env ← getEnv
@@ -272,22 +274,28 @@ run_cmd do
   let impl := idx ++ `_impl
   let define (n : Name) (ty body : Expr) (safety : DefinitionSafety) : CommandElabM Unit := liftCoreM <|
     addDecl (.defnDecl { name := n, levelParams := [], type := ty, value := body, hints := .opaque, safety })
-  let index := Expr.forallE `x T nat .default
-  let reads (b : Expr) := Expr.lam `x T b .default
+  let type := Expr.forallE `x T nat .default
+  let onT (b : Expr) := Expr.lam `x T b .default
+  let lit (n : Nat) := Expr.lit (.natVal n)
+  let cases (a b : Expr) := onT <| mkAppN (mkConst ``I17Forged.casesOn [1]) #[onT nat, .bvar 0, a, .lam `n nat b .default]
+  let index := cases (lit 0) (lit 1)
   let tag := mkApp2 (mkConst ``getObjTagNat [1]) T (.bvar 0)
-  let answers (ty body : Expr) : CommandElabM Bool := do
-    define idx index (reads (mkNatLit 0)) .safe
+  let answers (index ty body : Expr) : CommandElabM Bool := do
+    define idx type index .safe
     define impl ty body .unsafe
     let r := isTagReader (← getEnv) impl
     let refused := !(safety (← getEnv) impl).isEmpty
     setEnv env
     if r == refused then throwError "`isTagReader` and `safety` disagree"
     return r
-  unless ← answers index (reads tag) do throwError "Lean's tag reader isn't recognised"
-  if ← answers index (reads (mkNatLit 0)) then throwError "a constant with another body is taken for the tag reader"
-  if ← answers (.forallE `x T (.forallE `y nat nat .default) .default)
-      (reads (.lam `y nat (mkApp2 (mkConst ``getObjTagNat [1]) T (.bvar 1)) .default)) then
+  unless ← answers index type (onT tag) do throwError "Lean's tag reader isn't recognised"
+  if ← answers index type (onT (lit 0)) then throwError "a constant with another body is taken for the tag reader"
+  if ← answers index (.forallE `x T (.forallE `y nat nat .default) .default)
+      (onT (.lam `y nat (mkApp2 (mkConst ``getObjTagNat [1]) T (.bvar 1)) .default)) then
     throwError "a constant of another type is taken for the tag reader"
+  for (what, forged) in [("a constant", onT (lit 0)), ("the positions exchanged", cases (lit 1) (lit 0)),
+      ("one position twice", cases (lit 0) (lit 0)), ("a field", cases (lit 0) (.bvar 0))] do
+    if ← answers forged type (onT tag) then throwError "the tag reader is accepted beside an index that is {what}"
 
 -- M5 on a fixture: a predicate with large elimination (one constructor, no fields) has a recursor
 -- `casesOn` and `recOn` into any sort, which can compute data; the audit counts them (and would name

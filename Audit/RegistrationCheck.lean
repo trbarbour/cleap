@@ -150,18 +150,38 @@ partial def matcherOwner : Name → Name
   | n@(.str p s) => if isNumbered "match_" s then matcherOwner p else n
   | n => n
 
+/-- Whether a term is the function that gives the position of a value's constructor in `t`: over the type's
+parameters, its indices and a value `x`, `t.casesOn … x` whose branch for the constructor at position `i` is, below
+one binder for each field, the literal `i`. Exactly the form in which Lean writes `ctorIdx` for a type with several
+constructors. -/
+def isCtorIndex (env : Environment) (t : InductiveVal) (value : Expr) : Bool := Id.run do
+  let before := t.numParams + t.numIndices
+  unless value.getNumHeadLambdas == before + 1 do return false
+  let body := value.getLambdaBody
+  let args := body.getAppArgs
+  -- The parameters, the motive, the indices, the value, the branches.
+  unless body.getAppFn.isConstOf (t.name.str "casesOn") && args.size == before + 2 + t.numCtors do return false
+  unless args[before + 1]! == .bvar 0 do return false
+  for c in t.ctors, i in [0:t.numCtors] do
+    let some (.ctorInfo c) := env.find? c | return false
+    let branch := args[before + 2 + i]!
+    unless branch.getNumHeadLambdas == c.numFields && branch.getLambdaBody == .lit (.natVal i) do return false
+  return true
+
 /-- **Lean's reader of a constructor's tag** (step I17). For an inductive type `T` with several constructors
 Lean makes `T.ctorIdx`, which is defined by `casesOn`, and from 4.36 at the latest also an unsafe
 `T.ctorIdx._impl := fun … x => getObjTagNat x` that the compiler runs in its place. Nothing in the logic
 can use the second one. This is `true` for that constant only: the name, the type of `T.ctorIdx`, and exactly
-that body. Another unsafe constant beside a generated type is a violation, whatever its name. -/
+that body; and only where `T.ctorIdx` is itself the constructor's position (`isCtorIndex`), so that what runs is what
+the logic says. Another unsafe constant beside a generated type is a violation, whatever its name. -/
 def isTagReader (env : Environment) (n : Name) : Bool := Id.run do
   let .str idx "_impl" := n | return false
   let .str T "ctorIdx" := idx | return false
-  let some (.inductInfo _) := env.find? T | return false
+  let some (.inductInfo t) := env.find? T | return false
   let some (.defnInfo f) := env.find? idx | return false
   let some (.defnInfo g) := env.find? n | return false
   unless f.safety matches .safe do return false
+  unless isCtorIndex env t f.value do return false
   unless g.type == f.type && g.levelParams == f.levelParams do return false
   let rec body : Expr → Expr
     | .lam _ _ b _ => body b
