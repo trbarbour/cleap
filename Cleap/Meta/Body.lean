@@ -176,6 +176,4 @@ def requireBodies (env : Environment) : Except String Unit :=
   | ns => .error s!"the bodies of {ns.length} imported constants are not available, e.g. \
       {(ns.toArray.qsort Name.lt).toList.take 3}: read them from a file without a `module` header, or with `import all`"
 
-theorem trial_edit : True := trivial
-
 end Cleap.Meta
