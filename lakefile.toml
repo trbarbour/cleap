@@ -13,6 +13,8 @@ restoreAllArtifacts = true
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
+# Step I15.3 (doc/TASK-I15.md): allows files that begin with `module`; it changes nothing in the others.
+experimental.module = true
 
 [[lean_lib]]
 name = "KicsLean"

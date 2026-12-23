@@ -278,7 +278,7 @@ def factCategory? (w : String) : Option Category :=
   Cleap.Meta.Inventory.libraryCategories.find? (·.keyword == w)
 
 /-- **The facts a module's text states** (L1): each `library_module c` line and each marker theorem
-`theorem CleapLibraryModule.<n>.<c> : True := trivial` at the start of a line, in order, with the
+`theorem CleapLibraryModule.<n>.<c> : True := trivial` (or the same with `public`) at the start of a line, in order, with the
 errors of the reading: a word that is no library category, and a marker that names another module
 than `m`. A fact inside a comment would be read too; Lean reads none there, and T2 compares the two
 readings. -/
@@ -288,6 +288,8 @@ def textFacts (m : Name) (text : String) : List Category × List String := Id.ru
   let markerPre := "theorem " ++ toString Cleap.Meta.Inventory.markerRoot ++ "."
   for line in text.splitOn "\n" do
     let line := line.trimRight
+    -- In a file with a `module` header the marker is `public`, so that its importers see it (step I15.3).
+    let line := if line.startsWith ("public " ++ markerPre) then line.drop "public ".length else line
     if line.startsWith "library_module " then
       let w := (line.drop "library_module ".length).trim
       match factCategory? w with
