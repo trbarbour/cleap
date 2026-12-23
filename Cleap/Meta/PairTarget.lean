@@ -995,29 +995,132 @@ where
     | .mdata _ x | .proj _ _ x => go x
     | _ => return none
 
-/-- **A checker of the exception to refusal G3 (step V24.4, S7)**: for a level, `none` when the obligation
-that G3 protects is proved for it as it is now, or why not. A module that decides on a class installs one
-when it is loaded. Until then there is none, and every refusal stands. -/
-initialize g3CheckerHook : IO.Ref (Option (Name → MetaM (Option MessageData))) ← IO.mkRef none
+/-! ### The exception to refusal G3 (steps V24.4 and V25)
 
-/-- Installs the checker. A second one is an error: one procedure decides. -/
-def installG3Checker (check : Name → MetaM (Option MessageData)) : IO Unit := do
-  if (← g3CheckerHook.get).isSome then throw <| IO.userError "a checker of refusal G3 is installed already"
-  g3CheckerHook.set (some check)
+**Who may lift the refusal.** The policy is an argument of every check (`G3Policy`). With the exception, the
+checker is the two declarations of `g3CheckerNames` in module `g3CheckerModule`, looked up in the environment
+that is being checked. No cell holds it, so nothing that was loaded or run before can matter.
 
-/-- Runs `x` with no exception to refusal G3. The comparisons of steps V18, V20 and V22 ask what the
-checks say by themselves: their answers are the reason for the exception, so they can't rest on it. -/
-def withoutG3Exception {α : Type} (x : MetaM α) : MetaM α := do
-  let check? ← g3CheckerHook.get
-  g3CheckerHook.set none
-  try x finally g3CheckerHook.set check?
+**The checker proposes, and the validator decides.** The checker names a theorem. `evidenceFault?` accepts it
+only if it is a registered generated proof of the obligation on the unit as it is now, by the allowed axioms.
+The obligation's statement is above this module, so the checker gives it too (`G3Checker.obligation`). That
+function is trusted: it has to read the unit again and state what refusal G3 protects. `G3Checker.propose`
+isn't trusted: no answer of it can lift a refusal without such a theorem. -/
 
-/-- **Whether level `G` is excepted from refusal G3**: `none` if it is. Otherwise what a refusal adds: why
-the exception is withheld, or nothing where no checker is loaded. A checker that fails withholds it. -/
-def g3Withheld? (G : Name) : MetaM (Option MessageData) := do
-  let some check ← g3CheckerHook.get | return some m!""
-  let why? ← try withoutModifyingEnv (check G) catch e => pure (some e.toMessageData)
-  return why?.map fun why => m!"\nThe exception to this refusal is withheld: {why}"
+/-- **Whether the exception to refusal G3 is considered (step V25.1, H1).** The comparisons of steps V18, V20
+and V22 are `ordinary`: they ask what the checks say by themselves, and the exception rests on their answers. -/
+inductive G3Policy where
+  | ordinary
+  | withException
+  deriving DecidableEq, Repr
+
+/-- `g3_obligation% G`: what must be proved of level `G` for refusal G3 to be lifted. -/
+syntax (name := g3Obligation) "g3_obligation% " ident : term
+
+/-- `g3_evidence% G`: the theorem that is to prove it. -/
+syntax (name := g3Evidence) "g3_evidence% " ident : term
+
+/-- **A checker of the exception (step V25.3, H4, H5)**. Each function takes a level, and throws its reason
+where it has nothing to give. -/
+structure G3Checker where
+  /-- **Trusted.** What must be proved of the level, on the unit's data as it is read now. -/
+  obligation : Name → MetaM Expr
+  /-- Not trusted. The theorem that is to prove it. -/
+  propose : Name → MetaM Name
+
+/-- The module that holds the checker. -/
+def g3CheckerModule : Name := `Cleap.Bridge.V24Checker
+
+/-- The elaborators that are the checker: of `g3_obligation%`, and of `g3_evidence%`. -/
+def g3CheckerNames : Name × Name :=
+  (`Cleap.Bridge.V24Checker.obligation, `Cleap.Bridge.V24Checker.evidence)
+
+/-- The elaborator `decl` of syntax `kind` in the current environment, `none` where there isn't one. Another
+elaborator of the same syntax is passed over, since a module mustn't have the authority by registering one. For
+the same reason one of this name from any other module, the current file included, is an error. -/
+def g3Elaborator? (kind decl : Name) : MetaM (Option Elab.Term.TermElab) := do
+  let env ← getEnv
+  let some entry := (Elab.Term.termElabAttribute.getEntries env kind).find? (·.declName == decl) | return none
+  let home := (env.getModuleIdxFor? decl).bind (env.header.moduleNames[·]?)
+  unless home == some g3CheckerModule do
+    throwError "`{decl}` is not the one of module `{g3CheckerModule}`"
+  return some entry.value
+
+/-- **The checker of a policy (step V25.2, H2)**, from the current environment. `none` where the exception
+isn't considered, and where there is no checker. Lean evaluates the declarations and checks their type, where it
+keeps the elaborators of an environment. -/
+def G3Policy.checker : G3Policy → MetaM (Option G3Checker)
+  | .ordinary => return none
+  | .withException => do
+    let some obl ← g3Elaborator? ``g3Obligation g3CheckerNames.1 | return none
+    let some evid ← g3Elaborator? ``g3Evidence g3CheckerNames.2 | return none
+    return some {
+      obligation := fun G => do (obl (← `(g3_obligation% $(mkIdent G))) none).run'
+      propose := fun G => do
+        let e ← (evid (← `(g3_evidence% $(mkIdent G))) none).run'
+        let some thm := e.constName? | throwError "its evidence is not a theorem's name"
+        return thm }
+
+/-- **Whether theorem `thm` is evidence of type `ty`**: it is a registered generated proof, its type is `ty`,
+not merely its name the expected one, and its axioms are allowed. The reason when it is not. -/
+def evidenceFault? (thm : Name) (ty : Expr) : MetaM (Option String) := do
+  let some ci := (← getEnv).find? thm | return some s!"there is no `{thm}`"
+  unless ci matches .thmInfo _ do return some s!"`{thm}` is not a theorem"
+  unless (Cleap.Meta.generatedProofExt.getState (← getEnv)).contains thm do
+    return some s!"`{thm}` is not a registered generated proof"
+  unless ci.type == ty do return some s!"`{thm}` has another type than this unit's"
+  let extra := (← collectAxioms thm).toList.filter (!Cleap.Meta.proofAxioms.contains ·)
+  unless extra.isEmpty do return some s!"`{thm}` rests on {extra}"
+  return none
+
+/-- **Runs a function of the checker apart.** It leaves no trace: the state is put back, whatever it did, and
+so is the count of heartbeats, of which it gets the usual number for itself. Its failure is a reason like any
+other, running out of heartbeats included. -/
+def runApart {α : Type} (x : MetaM α) : MetaM (Except String α) := do
+  let start ← IO.getNumHeartbeats
+  let r ← withoutModifyingState <| withCurrHeartbeats <|
+    tryCatchRuntimeEx (.ok <$> x) fun e => return .error (← (← addMessageContextFull e.toMessageData).toString)
+  IO.setNumHeartbeats start
+  return r
+
+/-- What the exception comes to for a level that refusal G3 would refuse. -/
+inductive G3Exception where
+  /-- No exception is considered, or no checker is in scope. -/
+  | none
+  /-- There is a checker, and the refusal stands. -/
+  | withheld (why : String)
+  /-- The theorem that lifts the refusal. -/
+  | proved (thm : Name)
+  deriving Repr
+
+/-- What a refusal adds; `none` when it is lifted. Without a checker it adds nothing. -/
+def G3Exception.withheld? : G3Exception → Option String
+  | .none => some ""
+  | .withheld why => some s!"\nThe exception to this refusal is withheld: {why}"
+  | .proved _ => Option.none
+
+/-- **The trusted step (step V25.3)**: whether a checker's proposal lifts refusal G3 for level `G`. The theorem
+is examined in the environment as it was before the checker ran. -/
+def g3Exception (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM G3Exception := do
+  match ← runApart checker? with
+  | .error why => return .withheld why
+  | .ok Option.none => return .none
+  | .ok (some c) =>
+    let ty ← match ← runApart (c.obligation G) with
+      | .error why => return .withheld why
+      | .ok ty => pure ty
+    unless ty.getUsedConstants.contains G do return .withheld s!"its obligation says nothing about `{G}`"
+    match ← runApart (c.propose G) with
+    | .error why => return .withheld why
+    | .ok thm =>
+      match ← evidenceFault? thm ty with
+      | some why => return .withheld why
+      | Option.none => return .proved thm
+
+/-- Two recursive calls at one supply: the supply as printed, and why there is no exception. -/
+structure SharedSite where
+  site : String
+  withheld : String
 
 /-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
 j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
@@ -1030,19 +1133,25 @@ alias such as `let j := 0`) is refused: the comparison needs every site's positi
 So is a recursive call outside the positions `recCallFault` allows (a data position, a function
 handed to a modelled consumer, or the whole value of a binding).
 
-**The exception (step V24.4).** Both answers of G3 (a call in a position that isn't allowed, two calls at
-one site) are withdrawn for a level that a checker has proved to be safe (`g3Withheld?`). Nothing else is:
-the sites have to be literal all the same.
+**The exception (steps V24.4 and V25).** Both answers of G3 (a call in a position that isn't allowed, two
+calls at one site) are withdrawn for a level whose obligation is proved (`g3Exception`). Nothing else is: the
+sites have to be literal all the same. The checker is `checker?`, looked up at most once, and only for a level
+that G3 would refuse. Production's checks take it from a policy (`sharedRecSupply`); tests may give another.
 
 `place` is where `G` takes its supply. It is `G`'s own (`supplyPlace`) except in tests, which try a
 wrong one (step V24.1, T2). -/
-def sharedRecSupplyAt (place : SupplyPlace) (G : Name) : MetaM (Option MessageData) := do
+def sharedRecSupplyAt (checker? : MetaM (Option G3Checker)) (place : SupplyPlace) (G : Name) :
+    MetaM (Option SharedSite) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
     let arity := (← getConstInfo G).type.getForallBinderNames.length
+    -- what the exception came to, once it has been asked for
+    let mut asked? : Option G3Exception := none
     if let some why ← recCallFault G arity (zetaSupplies r) then
-      if let some withheld ← g3Withheld? G then
+      let e ← g3Exception checker? G
+      asked? := some e
+      if let some withheld := e.withheld? then
         refuse m!"`{G}` has {why}: inlining may copy it, so one occurrence in `{G}.eq_def` would \
           stand for several calls; refused (step V13 G3){withheld}"
     let sups := (← recCallSupplies G place (zetaSupplies r)).filter (·.isAppOfArity ``Cleap.Supply.site 2)
@@ -1058,13 +1167,17 @@ def sharedRecSupplyAt (place : SupplyPlace) (G : Name) : MetaM (Option MessageDa
         not a literal site of the level's supply in `{G}.eq_def`: its identity cannot be determined \
         before inlining, so the call is refused (step V13 G3)"
       if seen.contains (d, base) then
-        if (← g3Withheld? G).isSome then return some m!"site {d} s"
+        let e ← match asked? with
+          | some e => pure e
+          | none => g3Exception checker? G
+        asked? := some e
+        if let some withheld := e.withheld? then return some { site := s!"site {d} s", withheld }
       seen := seen.push (d, base)
     return none
 
-/-- The check with the supply's place read from the level's type (step V24.1). -/
-def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
-  sharedRecSupplyAt (← supplyPlace G) G
+/-- The check with the supply's place read from the level's type (step V24.1), under a policy (step V25.1). -/
+def sharedRecSupply (policy : G3Policy) (G : Name) : MetaM (Option SharedSite) := do
+  sharedRecSupplyAt policy.checker (← supplyPlace G) G
 
 /-! ## The record-guided validator, beside the production checks (step V18, doc/TASK-V18.md)
 
@@ -2133,15 +2246,17 @@ def validateDecl (D : Name) : MetaM Verdict := do
     | .error c => return .noRecord c
     | .ok r => validateBody D r rec.consumers (callsOfRun k.unit rec)
 
-/-- **The production checks' verdict** (`recCallFault` and `sharedRecSupply`) on level `G`. -/
-def productionVerdict (G : Name) : MetaM Verdict := do
+/-- `productionVerdict` with a checker given: for its tests. -/
+def productionVerdictBy (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM Verdict := do
   try
-    match ← sharedRecSupply G with
-    | some sup =>
-      return .refuse (← (m!"two independent recursive calls at one supply `{sup}`\
-        {(← g3Withheld? G).getD m!""}").toString)
+    match ← sharedRecSupplyAt checker? (← supplyPlace G) G with
+    | some s => return .refuse s!"two independent recursive calls at one supply `{s.site}`{s.withheld}"
     | none => return .accept
   catch e => return .refuse (← e.toMessageData.toString)
+
+/-- **The production checks' verdict** (`recCallFault` and `sharedRecSupply`) on level `G`, under a policy. -/
+def productionVerdict (policy : G3Policy) (G : Name) : MetaM Verdict :=
+  productionVerdictBy policy.checker G
 
 /-- **A verdict as one pin line (step V19.1, J1)**: the three outcomes apart; a failure's reason is
 not pinned (it is printed by the tests that need it), a missing record's typed cause is. -/
@@ -2166,7 +2281,7 @@ disagreement is reported with both verdicts, as information; production's verdic
 no record (R4) nothing is said. -/
 def parallelReport (G : Name) : MetaM Unit := do
   let v ← validateDecl G
-  let p ← productionVerdict G
+  let p ← productionVerdict .withException G
   if v.disagrees p then
     logInfo m!"V18 parallel run on `{G}`: the validator {verdictText v}; the production checks \
       {verdictText p}. Production's verdict stands (step V18.2)."
@@ -2253,10 +2368,10 @@ def recToRefS (L : Name) : MetaM Name := do
     -- supply, though the inlined equation reads the same after duplicates are removed.
     -- V18.2: the record-guided validator runs beside the production checks; production stands.
     parallelReport G
-    if let some sup ← sharedRecSupply G then
-      refuse m!"`{G}` makes two independent recursive calls at one supply `{sup}` (two \
+    if let some sup ← sharedRecSupply .withException G then
+      refuse m!"`{G}` makes two independent recursive calls at one supply `{sup.site}` (two \
         occurrences in `{G}.eq_def`, before inlining): a shared call is bound once, independent \
-        calls need their own supplies (step V13 G3){(← g3Withheld? G).getD m!""}"
+        calls need their own supplies (step V13 G3){sup.withheld}"
     let s0 ← mkAppM ``Cleap.Supply.site #[toExpr (0 : Nat), xs[2]!]
     let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, s0, xs[3]!, xs[4]!]
     let r' ← kabstract r rec_
