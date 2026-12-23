@@ -116,7 +116,7 @@ theorem numeral_sound {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap} (hD
 
 /-- The environment of a valuation: variable `k` is the natural value of `vars[k]`. -/
 def envAt (σ : Valuation) (vars : List ID) (k : Nat) : Int :=
-  ((vars[k]?.bind fun i => N.L.decode (σ i)).getD 0 : Nat)
+  (((nth vars k).bind fun i => N.L.decode (σ i)).getD 0 : Nat)
 
 /-- Every variable's ID has a natural value. -/
 def NatAt (σ : Valuation) (vars : List ID) : Prop :=
@@ -153,7 +153,7 @@ theorem models_append {ρ : Nat → Int} {Γ Δ : List Atom} :
 theorem varAtoms_models {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap} (hD : σ ⊨ D)
     (ρ : Nat → Int) :
     ∀ (is : List ID) (k : Nat),
-      (∀ (j : Nat) (i : ID), is[j]? = some i →
+      (∀ (j : Nat) (i : ID), nth is j = some i →
         ∃ n, N.L.decode (σ i) = some n ∧ ρ (k + j) = (n : Int)) →
       Models ρ (varAtoms D k is)
   | [], _, _ => Models.nil ρ
@@ -184,7 +184,7 @@ theorem envAt_models_store {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap
     {vars : List ID} (hN : NatAt σ vars) {Γ : List Atom} (hΓ : Models (envAt σ vars) Γ) :
     Models (envAt σ vars) (storeOf vars Γ D) := by
   refine models_append.mpr ⟨hΓ, varAtoms_models hσ hD _ vars 0 fun j i hj => ?_⟩
-  have hi : i ∈ vars := List.mem_of_getElem? hj
+  have hi : i ∈ vars := mem_of_nth hj
   cases hd : N.L.decode (σ i) with
   | none => have := hN i hi; rw [hd] at this; cases this
   | some n =>
@@ -225,9 +225,9 @@ def lift (D : DecisionMap) (vars : List ID) (m : List Int) : Option DecisionMap 
 beyond the variables. -/
 def fixesAll (D' : DecisionMap) (vars : List ID) (m : List Int) : Bool :=
   decide (m.length ≤ vars.length) &&
-    (List.range vars.length).all fun k => match vars[k]? with
+    (List.range vars.length).all fun k => match nth vars k with
       | some i => match numeral D' D'.length i with
-        | some n => decide ((n : Int) = m.getD k 0)
+        | some n => decide ((n : Int) = nthD m k 0)
         | none => false
       | none => false
 
@@ -250,8 +250,8 @@ theorem lift_spec {D D' : DecisionMap} {vars : List ID} {m : List Int}
       exact ⟨bs, DecisionMap.bindingTestFrom_success bs D D₁ 0 h₁⟩
     · cases h
 
-theorem getD_of_length_le {m : List Int} {k : Nat} (h : m.length ≤ k) : m.getD k 0 = 0 := by
-  simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_none_iff.mpr h, Option.getD_none]
+theorem nthD_of_length_le {m : List Int} {k : Nat} (h : m.length ≤ k) : nthD m k 0 = 0 := by
+  simp only [nthD, nth_eq, List.getElem?_eq_none_iff.mpr h, Option.getD_none]
 
 /-- **A refined map that fixes every variable determines the environment**: under any coherent
 valuation that satisfies it, the environment is the model's. -/
@@ -260,9 +260,9 @@ theorem fixesAll_env {σ : Valuation} (hσ : Coherent σ) {D' : DecisionMap} (hD
     NatAt σ vars ∧ envAt σ vars = envOf m := by
   simp only [fixesAll, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range] at h
   obtain ⟨hlen, hall⟩ := h
-  have key : ∀ k i, vars[k]? = some i → ∃ n, N.L.decode (σ i) = some n ∧ (n : Int) = m.getD k 0 := by
+  have key : ∀ k i, nth vars k = some i → ∃ n, N.L.decode (σ i) = some n ∧ (n : Int) = nthD m k 0 := by
     intro k i hk
-    have hlt : k < vars.length := (List.getElem?_eq_some_iff.mp hk).1
+    have hlt : k < vars.length := (List.getElem?_eq_some_iff.mp (nth_eq vars k ▸ hk)).1
     have := hall k hlt
     rw [hk] at this
     simp only at this
@@ -274,14 +274,15 @@ theorem fixesAll_env {σ : Valuation} (hσ : Coherent σ) {D' : DecisionMap} (hD
   constructor
   · intro i hi
     obtain ⟨k, hk⟩ := List.mem_iff_getElem?.mp hi
+    rw [← nth_eq] at hk
     obtain ⟨n, hn, _⟩ := key k i hk
     rw [hn]; rfl
   · funext k
-    cases hk : vars[k]? with
+    cases hk : nth vars k with
     | none =>
-      have hge : vars.length ≤ k := List.getElem?_eq_none_iff.mp hk
+      have hge : vars.length ≤ k := List.getElem?_eq_none_iff.mp (nth_eq vars k ▸ hk)
       simp only [envAt, hk, Option.bind_none, Option.getD_none, envOf]
-      rw [getD_of_length_le (Nat.le_trans hlen hge)]
+      rw [nthD_of_length_le (Nat.le_trans hlen hge)]
       rfl
     | some i =>
       obtain ⟨n, hn, hm⟩ := key k i hk

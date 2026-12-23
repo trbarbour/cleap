@@ -440,7 +440,7 @@ of the matcher the table reads does not hold
 theorem mutOuter_none : ¬ A7Case.IsThree MutOuter.L MutOuter.A2.L MutOuter.G MutOuter.A2.G := by
   intro h
   have := ((h (fun _ => .zero) (fun _ => .zero) id).inner id id 0).succ .zero
-  exact N.L.noConfusion this
+  exact nomatch this
 
 /-! `succ 0` selects the first continuation. -/
 

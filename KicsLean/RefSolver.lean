@@ -485,7 +485,7 @@ theorem checkModel_point {r : Nat} {Γ : List Atom} {ρ : Nat → Int} (hm : Mod
     checkModel Γ ((List.range (storeWidth Γ)).map (lo r Γ)) = true := by
   have hagree : ∀ k, k < storeWidth Γ → envOf ((List.range (storeWidth Γ)).map (lo r Γ)) k = ρ k :=
     fun k hk => by
-      simp only [envOf, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hk,
+      simp only [envOf, nthD_eq, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hk,
         Option.map_some, Option.getD_some]
       exact hpt k hk
   have := (models_congr (atomsWithin_storeWidth Γ) hagree).mpr hm

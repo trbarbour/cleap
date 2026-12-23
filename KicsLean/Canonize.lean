@@ -277,11 +277,11 @@ theorem expand_cert {D : DecisionMap} (hD : D.WellScoped) {A : AtomLog}
     have hk' : k < (A.colMap D).length := by rw [length_colMap]; exact hk
     have h2 : envOf (A.expand D m) k = envOf m (A.colMap D)[k] := by
       simp only [envOf, expand]
-      rw [List.getD_eq_getElem?_getD, List.getElem?_append_left (by simpa using hk'),
+      rw [nthD_eq, List.getD_eq_getElem?_getD, List.getElem?_append_left (by simpa using hk'),
         List.getElem?_map, List.getElem?_eq_getElem hk']
       rfl
     rw [h2, ← h1]
-    simp only [envAt, hget, List.getElem?_eq_getElem hk, Option.bind_some, hval _ (List.getElem_mem hk)]
+    simp only [envAt, nth_eq, hget, List.getElem?_eq_getElem hk, Option.bind_some, hval _ (List.getElem_mem hk)]
 
 /-- Without aliases the column map is the identity on positions. -/
 theorem colMap_noAlias {D : DecisionMap} (h : D.hasAlias = false) (A : AtomLog) :
@@ -304,7 +304,7 @@ theorem expand_noAlias {D : DecisionMap} (h : D.hasAlias = false) (A : AtomLog) 
   intro k h1 h2
   simp only [List.getElem_map, List.getElem_range, List.getElem_take, envOf]
   simp at h1
-  rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]
+  rw [nthD_eq, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]
   rfl
 
 /-- **I3, the raw order.** Entry `k` of the expansion is the canonical model's entry at the

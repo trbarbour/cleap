@@ -1,3 +1,4 @@
+import Cleap.Meta.Body
 import Cleap.Meta.Goodness
 import Cleap.PreludeTyping
 import KicsLean.SortedAnswers
@@ -177,11 +178,9 @@ def typedLemmaIdents (env : Environment) : Array Ident := Id.run do
   return out
 
 /-- The typing proofs of the lifted functions that `n`'s value calls (stage 2: match sites). -/
-def typedCallees (env : Environment) (n : Name) (own : Array Name := #[]) : Array Ident :=
-  match env.find? n |>.bind (·.value?) with
-  | none => #[]
-  | some v => v.getUsedConstants.filter (!own.contains ·) |>.filterMap fun c =>
-      (typedExt.getState env).find? c |>.map mkCIdent
+def typedCallees (n : Name) (own : Array Name := #[]) : CommandElabM (Array Ident) := do
+  let typed := typedExt.getState (← getEnv)
+  return (← bodyUses n).filter (!own.contains ·) |>.filterMap fun c => typed.find? c |>.map mkCIdent
 
 /-- The connection of a type with typing lemmas (step N2d). -/
 def typedConnection? (env : Environment) (ty : Expr) : Option Connection :=
@@ -268,7 +267,7 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
   let gNames := units.map (· ++ `G)
   let lNames := units.map (· ++ `L)
   let mut callees : Array Ident := #[]
-  for g in gNames do callees := callees ++ typedCallees env g lNames
+  for g in gNames do callees := callees ++ (← typedCallees g lNames)
   let lemmas := typedLemmaIdents env ++ callees
   -- The scrutinee's typing predicate, applied: `T.L.TY Γ x` for a connected type (with the
   -- lemma that gives it from `Typed`), `Prod.L.TY Γ x` for a pair (none needed: it is the
@@ -299,10 +298,9 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
       if env.contains n && !lemmas.any (·.getId == n) then lemmas := lemmas.push (mkCIdent n)
   let oneType := scrTys.all (· == scrTys[0]!)
   let batches : Array (Array Nat) ← if oneType then pure #[(List.range m).toArray] else do
+    let calls ← gNames.mapM fun g => bodyUses g
     let callsOf (j : Nat) : Array Nat :=
-      match env.find? gNames[j]! |>.bind (·.value?) with
-      | none => #[]
-      | some v => (List.range m).toArray.filter fun i => i != j && v.getUsedConstants.contains gNames[i]!
+      (List.range m).toArray.filter fun i => i != j && calls[j]!.contains gNames[i]!
     let mut order : Array Nat := #[]
     let mut progress := true
     while progress && order.size < m do
@@ -478,13 +476,12 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     record (if pairRes then .pairResult else .noTypeCode)
     return
   -- A callee without typing (a match site on a pair, say) is the reason, named.
-  if let some v := env.find? lift |>.bind (·.value?) then
-    for c in v.getUsedConstants do
-      if (typedExt.getState env).contains c then continue
-      if let some why := (noTypedExt.getState env).find? c then
-        record (.callee c s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}")
-        return
-  let lemmas := typedLemmaIdents env ++ typedCallees env lift
+  for c in ← bodyUses lift do
+    if (typedExt.getState env).contains c then continue
+    if let some why := (noTypedExt.getState env).find? c then
+      record (.callee c s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}")
+      return
+  let lemmas := typedLemmaIdents env ++ (← typedCallees lift)
   let typed := base ++ `typed
   let unf ← liftUnfold env lift
   -- The injection label (step P19, T6): `q.L.typed`.

@@ -60,7 +60,7 @@ def field : TypeCode → Nat → Option TypeCode
   | _, _ => none
 
 /-- **Y1, the law.** A field of a constructor has the type code `field` gives. -/
-theorem field_ctors {s : TypeCode} {k : Nat} {fs : List TypeCode} (h : s.ctors[k]? = some fs) {t : Nat}
+theorem field_ctors {s : TypeCode} {k : Nat} {fs : List TypeCode} (h : nth s.ctors k = some fs) {t : Nat}
     (ht : t < fs.length) : s.field t = some fs[t] := by
   cases s with
   | nat =>
@@ -80,7 +80,7 @@ theorem field_ctors {s : TypeCode} {k : Nat} {fs : List TypeCode} (h : s.ctors[k
       | 1, _ => rfl
 
 /-- The constructors of a type code have no field beyond what `field` names. -/
-theorem field_none {s : TypeCode} {k : Nat} {fs : List TypeCode} (h : s.ctors[k]? = some fs) {t : Nat}
+theorem field_none {s : TypeCode} {k : Nat} {fs : List TypeCode} (h : nth s.ctors k = some fs) {t : Nat}
     (hf : s.field t = none) : fs.length ≤ t := by
   apply Nat.le_of_not_lt
   intro ht
@@ -117,7 +117,7 @@ def witnessO : Option TypeCode → GTerm
 /-- A term of a type code has one of the type code's constructors, and its arguments have the field
 type codes. -/
 theorem matchesTypeCode_app {s : TypeCode} {k : Nat} {gs : List GTerm} (h : matchesTypeCode s (.app k gs) = true) :
-    ∃ fs, s.ctors[k]? = some fs ∧ gs.length = fs.length ∧
+    ∃ fs, nth s.ctors k = some fs ∧ gs.length = fs.length ∧
       ∀ t (ht : t < gs.length) (hf : t < fs.length), matchesTypeCode fs[t] gs[t] = true := by
   cases s with
   | nat =>
@@ -176,7 +176,7 @@ instance (Γ : TypingCtx) : DecidablePred (IsBranch Γ) := fun i =>
 of `s` has `a` fields; at a branch site, `a = 0`; anywhere else, nothing fits. -/
 def CtorOK (Γ : TypingCtx) (i : ID) (k a : Nat) : Prop :=
   match typeCodeOf Γ i with
-  | some s => ∃ fs, s.ctors[k]? = some fs ∧ fs.length = a
+  | some s => ∃ fs, nth s.ctors k = some fs ∧ fs.length = a
   | none => IsBranch Γ i ∧ a = 0
 
 /-- An alias fits when it joins two data IDs of one type code (Y3). -/
@@ -197,7 +197,7 @@ def Compatible (Γ : TypingCtx) (D : List (ID × Decision)) : Prop :=
 /-- `CtorOK`, as a function. -/
 def ctorOKB (Γ : TypingCtx) (i : ID) (k a : Nat) : Bool :=
   match typeCodeOf Γ i with
-  | some s => match s.ctors[k]? with
+  | some s => match nth s.ctors k with
     | some fs => fs.length == a
     | none => false
   | none => decide (IsBranch Γ i) && a == 0
@@ -440,17 +440,17 @@ theorem addBinds_compatible : ∀ {D D' : DecisionMap} {bs : Binds}, Compatible 
 data ID offers exactly its type code's constructors; a program choice at a branch site has arities
 0. -/
 def ChoiceOK (Γ : TypingCtx) (i : ID) (ars : List Nat) : Prop :=
-  ∀ k a, ars[k]? = some a → CtorOK Γ i k a
+  ∀ k a, nth ars k = some a → CtorOK Γ i k a
 
 /-- **Z7.** The branch maps of a typed choice at its canonical ID are compatible. -/
 theorem branchMaps_compatible {D : DecisionMap} (hD : Compatible Γ D) {c : ID} :
-    ∀ (ars : List Nat) (k₀ : Nat), (∀ k a, ars[k]? = some a → CtorOK Γ c (k₀ + k) a) →
+    ∀ (ars : List Nat) (k₀ : Nat), (∀ k a, nth ars k = some a → CtorOK Γ c (k₀ + k) a) →
       ∀ D' ∈ branchMaps c D k₀ ars, Compatible Γ D'
   | [], _, _, _, h => by simp [branchMaps] at h
   | a :: ars, k₀, hok, D', h => by
     simp only [branchMaps, List.mem_cons] at h
     rcases h with rfl | h
-    · exact hD.cons (by simpa using hok 0 a rfl)
+    · exact hD.cons (show CtorOK Γ c k₀ a by simpa using hok 0 a rfl)
     · exact branchMaps_compatible hD ars (k₀ + 1)
         (fun k a' h' => by rw [show k₀ + 1 + k = k₀ + (k + 1) by omega]; exact hok (k + 1) a' h')
         D' h

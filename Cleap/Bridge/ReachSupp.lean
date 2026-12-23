@@ -143,7 +143,7 @@ theorem choose_lt {σ : Valuation} {i : ID} {ars : List Nat} {k : Nat}
     (h : choose σ i ars = some k) : k < ars.length := by
   unfold choose at h
   split at h
-  · cases h; rename_i h; exact (List.getElem?_eq_some_iff.mp h).1
+  · cases h; rename_i h; exact (List.getElem?_eq_some_iff.mp (KicsLean.nth_eq _ _ ▸ h)).1
   · cases h
 
 /-- **L6 (1).** A term with reachable support has the same value under agreeing root

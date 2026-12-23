@@ -38,7 +38,7 @@ open KicsLean (GTerm ID)
 /-- A coherent valuation from its values at the roots. -/
 def val (r : List Nat → GTerm) : ID → GTerm
   | .prog p => r p
-  | .arg t i => ((val r i).args[t]?).getD (KicsLean.num 0)
+  | .arg t i => KicsLean.nthD (val r i).args t (KicsLean.num 0)
 
 end Cleap.Std
 
@@ -46,12 +46,12 @@ namespace Cleap.Bridge.AtomPaired
 
 open KicsLean (Coherent)
 open Cleap.Std (val)
-open KicsLean (num)
+open KicsLean (num nthD nth_eq)
 
 theorem coherent_val (r : List Nat → KicsLean.GTerm) : Coherent (val r) := by
   intro i t h
-  show _ = ((val r i).args[t]?).getD (num 0)
-  rw [List.getElem?_eq_getElem]
+  show _ = nthD (val r i).args t (num 0)
+  rw [nthD, nth_eq, List.getElem?_eq_getElem]
   rfl
 
 theorem matchesTypeCode_num : ∀ m, KicsLean.matchesTypeCode .nat (num m) = true

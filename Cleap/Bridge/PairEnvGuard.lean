@@ -337,5 +337,5 @@ end Cleap.Bridge.PairEnvGuard
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuard.SourceLevel.env_guard_rule
 /-- info: 'Cleap.Bridge.PairEnvGuard.env_rule_of_guard' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuard.env_rule_of_guard
-/-- info: 'Cleap.Bridge.PairEnvGuard.MergeExt3.of_reads' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairEnvGuard.MergeExt3.of_reads' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvGuard.MergeExt3.of_reads

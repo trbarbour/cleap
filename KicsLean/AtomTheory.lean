@@ -118,7 +118,7 @@ theorem idxIn_lt : ∀ {U : List ID} {u : ID}, u ∈ U → idxIn U u < U.length
 /-- The environment of a table at an ID's column is the ID's number. -/
 theorem envAt_idx {σ : Valuation} {cols : List ID} {x : ID} (hx : x ∈ cols) {n : Nat}
     (hn : N.L.decode (σ x) = some n) : envAt σ cols (idxIn cols x) = n := by
-  simp [envAt, getElem?_idxIn hx, hn]
+  simp [envAt, nth_eq, getElem?_idxIn hx, hn]
 
 theorem sumRead_some {read : ID → Option Nat} :
     ∀ {ts : List (ID × Int)} {s : Int}, sumRead read ts = some s → ∀ x ∈ ts.map Prod.fst, (read x).isSome

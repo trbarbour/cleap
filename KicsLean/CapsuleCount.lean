@@ -106,8 +106,7 @@ def countStep {β : Type} [DecidableEq β] (v : β) (n : Nat) (x : β) : Nat :=
 theorem countStep_rightComm {β : Type} [DecidableEq β] (v : β) : RightComm (countStep v) := by
   intro b x y
   unfold countStep
-  rcases (inferInstance : Decidable (x = v)) with hx | hx <;>
-    rcases (inferInstance : Decidable (y = v)) with hy | hy <;>
+  by_cases hx : x = v <;> by_cases hy : y = v <;>
     simp only [hx, hy, if_false, if_true]
 
 theorem foldl_countStep_ge {β : Type} [DecidableEq β] (v : β) :
@@ -115,7 +114,8 @@ theorem foldl_countStep_ge {β : Type} [DecidableEq β] (v : β) :
   | [], _ => Nat.le_refl _
   | x :: l, b => by
     show b ≤ l.foldl (countStep v) (countStep v b x)
-    rcases (inferInstance : Decidable (x = v)) with hx | hx
+    rcases Decidable.em (x = v) with hx | hx
+    rotate_left
     · have e : countStep v b x = b := if_neg hx
       rw [e]; exact foldl_countStep_ge v l b
     · have e : countStep v b x = b + 1 := if_pos hx
@@ -126,7 +126,8 @@ theorem foldl_countStep_lt {β : Type} [DecidableEq β] (v : β) :
   | [], b => ⟨fun h => absurd h (Nat.lt_irrefl b), fun h => nomatch h⟩
   | x :: l, b => by
     show b < l.foldl (countStep v) (countStep v b x) ↔ v ∈ x :: l
-    rcases (inferInstance : Decidable (x = v)) with hx | hx
+    rcases Decidable.em (x = v) with hx | hx
+    rotate_left
     · have e : countStep v b x = b := if_neg hx
       rw [e, foldl_countStep_lt v l b]
       constructor

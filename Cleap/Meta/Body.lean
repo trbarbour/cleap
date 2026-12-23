@@ -1,4 +1,5 @@
 import Lean.AddDecl
+import Lean.DeclarationRange
 
 /-!
 # Cleap.Meta.Body: a constant's body, or why there is none (step I15, N5)
@@ -50,6 +51,97 @@ def bodyOf (env : Environment) (n : Name) : BodyAnswer :=
   | some (.thmInfo t) => .value t.value
   | some (.opaqueInfo o) => .value o.value
   | some (.quotInfo _) | some (.inductInfo _) | some (.ctorInfo _) | some (.recInfo _) => .none
+
+/-! ## Which constants a body uses (step I17, U3a)
+
+Lean puts parts of a definition into auxiliary definitions beside it. Which parts depends on the version:
+up to 4.25 the body of a structural recursion stays in the definition, and by 4.36 it is in `f._f`; a
+recursion on a measure is in `f._unary`, a mutual one in `f._mutual`. A reader that takes the constants
+of `f`'s own value sees none of `f`'s calls there, and "calls nothing" is an answer that loses evidence
+without a message. So everything that asks which functions a definition calls asks `usesOf` or `bodyUses`.
+
+A walk that follows *every* constant to its own body needs none of this: it meets the auxiliary as a
+constant. doc/trace/I17.md lists the readers of both kinds. -/
+
+/-- What an auxiliary constant that Lean makes holds, by the last part of its name. -/
+inductive AuxiliaryKind where
+  /-- A part of the definition's program: its uses are the definition's. -/
+  | body
+  /-- A proof, a case split, a size function, a tactic block of a default argument: it can't call what the
+  definition calls, except through arguments that the definition itself names. -/
+  | noCalls
+  deriving DecidableEq, Repr
+
+/-- The auxiliary forms known, on Lean 4.25.0 and 4.36.0. The part of the name after the underscore, with
+its numbers taken off. -/
+def auxiliaryForms : List (String × AuxiliaryKind) :=
+  [("_f", .body), ("_unary", .body), ("_mutual", .body), ("_aux", .body), ("_private", .body),
+   ("_proof", .noCalls), ("_simp", .noCalls), ("_sparseCasesOn", .noCalls), ("_sizeOf", .noCalls),
+   ("_sizeOf_inst", .noCalls), ("_auto", .noCalls), ("_autoParam", .noCalls)]
+
+/-- The form of an auxiliary's name: its last part without numbers (`_proof_1_2` is `_proof`). `none` for a
+name that isn't an auxiliary's: its last part doesn't begin with an underscore. -/
+def auxiliaryForm? : Name → Option String
+  | .str _ s =>
+    if !s.startsWith "_" then none else
+    let kept := (s.splitOn "_").reverse.dropWhile fun part => part.isNat
+    some ("_".intercalate kept.reverse)
+  | _ => none
+
+/-- The constants that the expression `v` uses, those of Lean's auxiliary definitions included, without
+repeats: those that `v` names first, then those of each auxiliary. An auxiliary is in the answer too. **An auxiliary of an unknown
+form is an error**: it may hold calls, and a later version of Lean may make it. A constant whose name only
+looks like one, because its author chose it, has a place in a source file, and is an ordinary constant. -/
+def usesThrough (env : Environment) (v : Expr) : Except String (Array Name) := do
+  let mut seen : NameSet := {}
+  let mut out : Array Name := #[]
+  -- The expressions still to read; the last one is next.
+  let mut todo : Array Expr := #[v]
+  while h : todo.size > 0 do
+    let e := todo.back
+    todo := todo.pop
+    for c in e.getUsedConstants do
+      if seen.contains c then continue
+      seen := seen.insert c
+      out := out.push c
+      let some form := auxiliaryForm? c | continue
+      match auxiliaryForms.lookup form with
+      | some .noCalls => pure ()
+      | some .body =>
+        match bodyOf env c with
+        | .value w => todo := todo.push w
+        | _ => throw s!"the body of the auxiliary definition `{c}` isn't available, so what it uses isn't known"
+      | none =>
+        unless (declRangeExt.find? env c).isSome do
+          throw s!"`{c}` is an auxiliary definition of a form that `Cleap.Meta.usesThrough` doesn't know; \
+            say in `Cleap.Meta.auxiliaryForms` whether it holds a part of a program"
+  return out
+
+/-- The constants that the body of `f` uses, as `usesThrough` reads them. A constant that has no body by its
+kind, or is an axiom, uses none. A constant that isn't there, or whose body isn't loaded, is an error, not
+an empty answer. -/
+def usesOf (env : Environment) (f : Name) : Except String (Array Name) :=
+  match bodyOf env f with
+  | .value v => (usesThrough env v).mapError fun why => s!"what the body of `{f}` uses: {why}"
+  | .isAxiom | .none => .ok #[]
+  | .unavailable _ => .error s!"what the body of `{f}` uses isn't known: the body isn't loaded"
+  | .unknown => .error s!"what the body of `{f}` uses isn't known: `{f}` isn't declared"
+
+/-- `usesOf` in a monad of the elaborator; its error is the elaborator's. -/
+def bodyUses {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] (f : Name) : m (Array Name) := do
+  match usesOf (← getEnv) f with
+  | .ok used => return used
+  | .error why => throwError why
+
+/-! ## Which recursions aren't structural (U3) -/
+
+/-- **The constants that mark a recursion that isn't structural**, by which the audits refuse it (L3, D3).
+This is the one list; `Audit.Main`, `Cleap.Meta.AuditChecks` and `Experiments.Meta.Audit` read it. A list
+of names doesn't show that it is complete: `Cleap/Tests/BodyUses.lean` compiles a definition of each kind
+and requires that the audit refuses it on this version of Lean. (`WellFounded.Nat.fix` is
+what a measure in `Nat` compiles to on 4.36.0; 4.25.0 has no such constant, so its name isn't checked here.) -/
+def nonStructural : List Name :=
+  [``WellFounded.fix, ``WellFounded.fixF, `WellFounded.Nat.fix, ``Lean.Order.fix]
 
 /-- The imported constants whose bodies aren't loaded. Empty for an environment imported by a legacy
 file, or by `importModules` at its default level. -/

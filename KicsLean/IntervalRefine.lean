@@ -187,7 +187,7 @@ theorem crossing_of_pairOf {Γ : List Atom} {i j : Nat} {c : Comb} (h : pairOf �
       obtain ⟨rfl, hlt⟩ := hkl
       obtain ⟨a, ha, hu⟩ := Option.bind_eq_some_iff.mp hU
       obtain ⟨b, hb, hl⟩ := Option.bind_eq_some_iff.mp hL
-      exact ⟨a, List.mem_of_getElem? ha, b, List.mem_of_getElem? hb, k, m, u, m', l, hu, hl, hlt⟩
+      exact ⟨a, mem_of_nth ha, b, mem_of_nth hb, k, m, u, m', l, hu, hl, hlt⟩
     · cases h
   · cases h
 
@@ -211,6 +211,7 @@ theorem intervalCloser_isSome_of_crossing {Γ : List Atom} (h : Crossing Γ) :
   obtain ⟨a, ha, b, hb, k, m, u, m', l, hu, hl, hlt⟩ := h
   obtain ⟨i, hi⟩ := List.mem_iff_getElem?.mp ha
   obtain ⟨j, hj⟩ := List.mem_iff_getElem?.mp hb
+  rw [← nth_eq] at hi hj
   obtain ⟨c, hc, -⟩ := intervalCloser_closes hi hu hj hl hlt
   exact ⟨c, hc⟩
 

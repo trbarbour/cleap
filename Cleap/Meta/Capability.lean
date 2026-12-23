@@ -450,14 +450,14 @@ conservative classification of the generated group (`Cleap.Meta.readingOf`): `vi
 never recorded. So a message says that the query *may* post an atom through `via`, never that it
 does, and names a callee without a record as such. -/
 def viaText (env : Environment) (via : Name) : String :=
-  let direct := match (env.find? via).bind (·.value?) with
-    | some v => v.getUsedConstants.contains `KicsLean.linAtom
-    | none => false
-  if direct then s!"`{via}` may post an atom"
-  else match findIn readingExt env via.getPrefix with
-    | some (.joint _) => s!"`{via}` may post an atom: its reading is joint"
-    | some .binding => s!"`{via}` may post an atom"
-    | none => s!"`{via}` may post an atom: it is a callee with no recorded reading"
+  match usesOf env via with
+  | .error why => s!"`{via}` may post an atom: {why}"
+  | .ok used =>
+    if used.contains `KicsLean.linAtom then s!"`{via}` may post an atom"
+    else match findIn readingExt env via.getPrefix with
+      | some (.joint _) => s!"`{via}` may post an atom: its reading is joint"
+      | some .binding => s!"`{via}` may post an atom"
+      | none => s!"`{via}` may post an atom: it is a callee with no recorded reading"
 
 /-- The end of a message that refuses `source` for want of evidence (M1 of doc/TASK-B2.md): the
 raw claim `sourceRaw` is a fallback only for a binding query. For a joint query the binding
@@ -719,8 +719,7 @@ def claimEvidence (thm q : Name) : MetaM (Array Name × Array Name) := do
     let n := todo.back
     todo := todo.pop
     let some ci := env.find? n | continue
-    let some v := ci.value? (allowOpaque := true) | continue
-    for c in v.getUsedConstants ++ ci.type.getUsedConstants do
+    for c in (← bodyUses n) ++ ci.type.getUsedConstants do
       if seen.contains c then continue
       seen := seen.insert c
       if isGeneratedDecl env c then
@@ -1281,11 +1280,10 @@ def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
     while !work.isEmpty do
       let n := work.back!
       work := work.pop
-      if let some v := (env.find? n).bind (·.value?) then
-        for c in v.getUsedConstants do
-          if head.isPrefixOf c && !selected.contains c then
-            selected := selected.push c
-            work := work.push c
+      for c in ← bodyUses n do
+        if head.isPrefixOf c && !selected.contains c then
+          selected := selected.push c
+          work := work.push c
   -- The probe of the bound proof (O7): the `BranchTerm` instance of `q.bbranching`'s statement.
   if let some ci := env.find? (q ++ `bbranching) then
     -- Not reducing: `BBranching` itself unfolds to a universal statement.

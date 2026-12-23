@@ -353,11 +353,11 @@ end Cleap.Bridge.PairFrame
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.reads_N
 /-- info: 'Cleap.Bridge.PairFrame.reads_B' does not depend on any axioms -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.reads_B
-/-- info: 'Cleap.Bridge.PairFrame.merge_ok' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairFrame.merge_ok' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.merge_ok
 /-- info: 'Cleap.Bridge.PairFrame.merge_val' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.merge_val
-/-- info: 'Cleap.Bridge.PairFrame.MergeOn.of_reads' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairFrame.MergeOn.of_reads' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.MergeOn.of_reads
-/-- info: 'Cleap.Bridge.PairFrame.glue_of_disjoint' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairFrame.glue_of_disjoint' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairFrame.glue_of_disjoint

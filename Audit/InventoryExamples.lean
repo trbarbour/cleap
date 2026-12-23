@@ -358,6 +358,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Audit, ""),
     (`Cleap.Tests.AuditCycle, ""),
     (`Cleap.Tests.Basic, ""),
+    (`Cleap.Tests.BodyUses, "what a body uses, the recursions the audit refuses, `nth` and the instances (step I17)"),
     (`Cleap.Tests.Boundaries, ""),
     (`Cleap.Tests.Branch, ""),
     (`Cleap.Tests.Capability, ""),

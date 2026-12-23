@@ -60,7 +60,7 @@ theorem truth_ge1 {σ : Valuation} {i : ID} :
     (ge1 i).truth σ = true ↔ ∃ n, N.L.decode (σ i) = some n ∧ 1 ≤ n := by
   simp only [LinAtom.truth, LinAtom.truthR, ge1, LinAtom.sumRead]
   cases N.L.decode (σ i) with
-  | none => exact ⟨fun h => Bool.noConfusion h, fun ⟨_, h, _⟩ => Option.noConfusion h⟩
+  | none => exact ⟨fun h => Bool.noConfusion h, fun ⟨_, h, _⟩ => nomatch h⟩
   | some n =>
     simp only [LinAtom.relHolds, decide_eq_true_eq]
     constructor
@@ -71,7 +71,7 @@ theorem truth_le0 {σ : Valuation} {i : ID} :
     (le0 i).truth σ = true ↔ ∃ n, N.L.decode (σ i) = some n ∧ n = 0 := by
   simp only [LinAtom.truth, LinAtom.truthR, le0, LinAtom.sumRead]
   cases N.L.decode (σ i) with
-  | none => exact ⟨fun h => Bool.noConfusion h, fun ⟨_, h, _⟩ => Option.noConfusion h⟩
+  | none => exact ⟨fun h => Bool.noConfusion h, fun ⟨_, h, _⟩ => nomatch h⟩
   | some n =>
     simp only [LinAtom.relHolds, decide_eq_true_eq]
     constructor

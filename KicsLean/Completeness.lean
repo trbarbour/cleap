@@ -52,7 +52,7 @@ inductive N.L.Good : Scope → N.L → Prop
   | zero {Γ : Scope} : N.L.Good Γ .zero
   | succ {Γ : Scope} {x : N.L} : N.L.Good Γ x → N.L.Good Γ (.succ x)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → N.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → N.L.Good ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → N.L.Good ((i, a) :: Γ) (alts k)) →
       N.L.Good Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.Good Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → N.L.Good Γ (.hole i)
@@ -121,14 +121,14 @@ theorem N.L.resolve_complete (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨
     · exact absurd hl (lookup_canon_ne_alias hD i j)
 
 theorem mem_branchMaps {c : ID} {D : DecisionMap} :
-    ∀ (ars : List Nat) (k₀ k a : Nat), ars[k]? = some a →
+    ∀ (ars : List Nat) (k₀ k a : Nat), nth ars k = some a →
       ((c, Decision.ctor (k₀ + k) a) :: D) ∈ branchMaps c D k₀ ars
   | [], _, _, _, h => by simp at h
   | a' :: ars, k₀, 0, a, h => by
-    simp only [List.getElem?_cons_zero, Option.some.injEq] at h
+    simp only [nth_cons_zero, Option.some.injEq] at h
     subst h; simp [branchMaps]
   | a' :: ars, k₀, k + 1, a, h => by
-    simp only [List.getElem?_cons_succ] at h
+    simp only [nth_cons_succ] at h
     have := mem_branchMaps (c := c) (D := D) ars (k₀ + 1) k a h
     rw [show k₀ + 1 + k = k₀ + (k + 1) by omega] at this
     simp only [branchMaps, List.mem_cons]
@@ -355,7 +355,7 @@ inductive Bool.L.Good : Scope → Bool.L → Prop
   | false {Γ : Scope} : Bool.L.Good Γ .false
   | true {Γ : Scope} : Bool.L.Good Γ .true
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Bool.L.Good ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Bool.L.Good ((i, a) :: Γ) (alts k)) →
       Bool.L.Good Γ (.choice i ars alts)
   | fail {Γ : Scope} : Bool.L.Good Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Bool.L.Good Γ (.hole i)

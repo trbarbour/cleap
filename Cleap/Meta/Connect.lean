@@ -211,7 +211,7 @@ def swCommand (L : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `c
   cs := cs ++ #[
     ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
           {ars : List Nat} {alts : Nat → $LT} (hi : KicsLean.InScope Γ i)
-          (h : ∀ k a, ars[k]? = some a → $S $Gc ((i, a) :: Γ) (alts k)) :
+          (h : ∀ k a, KicsLean.nth ars k = some a → $S $Gc ((i, a) :: Γ) (alts k)) :
           $S $Gc Γ ($(c `choice) i ars alts)),
     ← `(Parser.Command.ctor| | $(mkIdent `fail):ident {Γ : KicsLean.Scope} : $S $Gc Γ $(c `fail)),
     ← `(Parser.Command.ctor| | $(mkIdent `hole):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
@@ -648,7 +648,7 @@ def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSynt
   cs := cs ++ #[
     ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
           {ars : List Nat} {alts : Nat → $LT} (hi : KicsLean.InScope Γ i)
-          (h : ∀ k a, ars[k]? = some a → $P $S ((i, a) :: Γ) (alts k)) :
+          (h : ∀ k a, KicsLean.nth ars k = some a → $P $S ((i, a) :: Γ) (alts k)) :
           $P $S Γ ($(c `choice) i ars alts)),
     ← `(Parser.Command.ctor| | $(mkIdent `fail):ident {Γ : KicsLean.Scope} : $P $S Γ $(c `fail)),
     ← `(Parser.Command.ctor| | $(mkIdent `hole):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}

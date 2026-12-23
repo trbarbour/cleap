@@ -1,5 +1,8 @@
 module
 
+public import KicsLean.Instances
+public import KicsLean.Nth
+
 public theorem CleapLibraryModule.KicsLean.Linear.runtime : True := trivial
 /-!
 # KicsLean.Linear: linear integer constraints and their checker laws (step C1, C1.0–C1.1)
@@ -141,7 +144,7 @@ end Lin
 /-! ## The coefficient of a variable (used by the projection, `KicsLean.Solver`) -/
 
 /-- The coefficient of variable `y`. -/
-@[expose] def coeffAt (p : Lin) (y : Nat) : Int := p.coeffs.getD y 0
+@[expose] def coeffAt (p : Lin) (y : Nat) : Int := nthD p.coeffs y 0
 
 theorem getD_addC : ∀ (cs ds : List Int) (y : Nat), (addC cs ds).getD y 0 = cs.getD y 0 + ds.getD y 0
   | [], ds, y => by simp [addC_nil]
@@ -155,10 +158,10 @@ theorem getD_map_mul (k : Int) : ∀ (cs : List Int) (y : Nat), (cs.map (k * ·)
   | c :: cs, y + 1 => by simp only [List.map_cons, List.getD_cons_succ]; exact getD_map_mul k cs y
 
 theorem coeffAt_sub (p q : Lin) (y : Nat) : coeffAt (p.sub q) y = coeffAt p y - coeffAt q y := by
-  simp only [coeffAt, Lin.sub_def, Lin.add_def, Lin.scale_def, getD_addC, getD_map_mul]; omega
+  simp only [coeffAt, Lin.sub_def, Lin.add_def, Lin.scale_def, nthD_eq, getD_addC, getD_map_mul]; omega
 
 theorem coeffAt_scale (k : Int) (p : Lin) (y : Nat) : coeffAt (p.scale k) y = k * coeffAt p y := by
-  simp only [coeffAt, Lin.scale_def, getD_map_mul]
+  simp only [coeffAt, Lin.scale_def, nthD_eq, getD_map_mul]
 
 /-! ## Atoms and the model relation (K1) -/
 
@@ -214,25 +217,25 @@ range and every inequality has a non-negative multiplier. Equalities take any mu
 def combine (Γ : List Atom) : Comb → Option Lin
   | [] => some ⟨[], 0⟩
   | (i, m) :: c =>
-    match Γ[i]?, combine Γ c with
+    match nth Γ i, combine Γ c with
     | some (.le p), some q => if 0 ≤ m then some ((p.scale m).add q) else none
     | some (.eq p), some q => some ((p.scale m).add q)
     | _, _ => none
 
 /-- Whether a combination uses only equalities (then it means `= 0`). -/
 def onlyEqs (Γ : List Atom) (c : Comb) : Bool :=
-  c.all fun (i, _) => match Γ[i]? with
+  c.all fun (i, _) => match nth Γ i with
     | some (.eq _) => true
     | _ => false
 
 private theorem combine_nil (Γ : List Atom) : combine Γ [] = some ⟨[], 0⟩ := rfl
 private theorem combine_cons (Γ : List Atom) (i : Nat) (m : Int) (c : Comb) : combine Γ ((i, m) :: c) =
-    match Γ[i]?, combine Γ c with
+    match nth Γ i, combine Γ c with
     | some (.le p), some q => if 0 ≤ m then some ((p.scale m).add q) else none
     | some (.eq p), some q => some ((p.scale m).add q)
     | _, _ => none := rfl
 private theorem onlyEqs_def (Γ : List Atom) (c : Comb) : onlyEqs Γ c =
-    c.all fun (i, _) => match Γ[i]? with
+    c.all fun (i, _) => match nth Γ i with
       | some (.eq _) => true
       | _ => false := rfl
 
@@ -251,7 +254,7 @@ theorem combine_sound {ρ : Nat → Int} {Γ : List Atom} (hΓ : Models ρ Γ) :
       split at h
       · rename_i hm
         simp only [Option.some.injEq] at h; subst h
-        have hp : p.eval ρ ≤ 0 := hΓ (.le p) (List.mem_of_getElem? hi)
+        have hp : p.eval ρ ≤ 0 := hΓ (.le p) (mem_of_nth hi)
         obtain ⟨hq, _⟩ := combine_sound hΓ c hc
         refine ⟨?_, fun he => ?_⟩
         · rw [Lin.eval_add, Lin.eval_scale]
@@ -261,7 +264,7 @@ theorem combine_sound {ρ : Nat → Int} {Γ : List Atom} (hΓ : Models ρ Γ) :
       · cases h
     · rename_i p q' hi hc
       simp only [Option.some.injEq] at h; subst h
-      have hp : p.eval ρ = 0 := hΓ (.eq p) (List.mem_of_getElem? hi)
+      have hp : p.eval ρ = 0 := hΓ (.eq p) (mem_of_nth hi)
       obtain ⟨hq, hq0⟩ := combine_sound hΓ c hc
       refine ⟨?_, fun he => ?_⟩
       · rw [Lin.eval_add, Lin.eval_scale, hp, Int.mul_zero, Int.zero_add]; exact hq
@@ -336,7 +339,7 @@ theorem split_sound (x : Nat) (c : Int) (ρ : Nat → Int) :
   omega
 
 /-- The environment of a finite assignment: variable `i` is `m[i]`, missing ones are 0. -/
-@[expose] def envOf (m : List Int) : Nat → Int := fun i => m.getD i 0
+@[expose] def envOf (m : List Int) : Nat → Int := fun i => nthD m i 0
 
 /-- **Model checker.** Every atom holds at the assignment. -/
 def checkModel (Γ : List Atom) (m : List Int) : Bool := Γ.all fun a => decide (a.holds (envOf m))

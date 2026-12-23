@@ -1,3 +1,4 @@
+import Cleap.Meta.Body
 import Cleap.Meta.Names
 library_module generator
 
@@ -507,11 +508,11 @@ def elabLogicGroupCore (cmd : Syntax) (members : Array LogicMember) : CommandEla
   -- lifted with an earlier one's group.
   let env1 ← getEnv
   let skels := members.map (·.skel)
+  let uses : NameMap (Array Name) ← members.foldlM (init := {}) fun uses m =>
+    return uses.insert m.skel
+      (((env1.find? m.skel).map (·.type.getUsedConstants)).getD #[] ++ (← bodyUses m.skel))
   let callees := fun (m : LogicMember) =>
-    let used := match env1.find? m.skel with
-      | some ci => ci.type.getUsedConstants ++
-          (ci.value?.map (fun (v : Expr) => v.getUsedConstants) |>.getD #[])
-      | none => #[]
+    let used := (uses.find? m.skel).getD #[]
     members.filter fun c => c.skel != m.skel && used.contains c.skel
   let mut order : Array LogicMember := #[]
   let mut started : NameSet := {}

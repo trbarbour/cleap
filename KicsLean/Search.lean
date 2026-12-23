@@ -1,4 +1,5 @@
 import KicsLean.Lifted
+import KicsLean.Nth
 import KicsLean.Order
 theorem CleapLibraryModule.KicsLean.Search.runtime : True := trivial
 
@@ -195,7 +196,7 @@ theorem checkConstraint_bind_ne_atom (D : DecisionMap) (bs : Binds) :
 branch `k` when `k < ars.length` and `ars[k] = a`; `none` if the decision does not fit
 the choice (fail). -/
 def Decision.pick (ars : List Nat) : Decision → Option Nat
-  | .ctor k a => if ars[k]? = some a then some k else none
+  | .ctor k a => if nth ars k = some a then some k else none
   | .alias _ => none
 
 /-! ## Outcomes (B11) -/

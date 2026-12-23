@@ -396,15 +396,15 @@ end Cleap.Bridge.PairOutside
 
 /-! ## Axioms (pinned; C6) -/
 
-/-- info: 'Cleap.Bridge.PairOutside.SourceLevel.choice_rule' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairOutside.SourceLevel.choice_rule' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairOutside.SourceLevel.choice_rule
-/-- info: 'Cleap.Bridge.PairOutside.SourceLevel.guard_rule' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairOutside.SourceLevel.guard_rule' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairOutside.SourceLevel.guard_rule
 /-- info: 'Cleap.Bridge.PairOutside.SourceLevel.of_shift' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairOutside.SourceLevel.of_shift
 /-- info: 'Cleap.Bridge.PairOutside.cutP_source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairOutside.cutP_source
-/-- info: 'Cleap.Bridge.PairOutside.c4_two' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairOutside.c4_two' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairOutside.c4_two
 /-- info: 'Cleap.Bridge.PairOutside.c4_distributed_refused' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairOutside.c4_distributed_refused

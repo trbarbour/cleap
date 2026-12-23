@@ -337,6 +337,7 @@ import Cleap.Tests.AtomSurface
 import Cleap.Tests.Audit
 import Cleap.Tests.AuditCycle
 import Cleap.Tests.Basic
+import Cleap.Tests.BodyUses
 import Cleap.Tests.Boundaries
 import Cleap.Tests.Branch
 import Cleap.Tests.Capability

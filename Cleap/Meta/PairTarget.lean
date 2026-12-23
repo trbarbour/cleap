@@ -2344,8 +2344,7 @@ def caseShape? (L : Name) : MetaM (Option CaseShape) := do
 /-- The matcher's function of the predecessor (`M.A2`): the one auxiliary level its own level
 calls. -/
 def innerMatcher (M : Name) : MetaM Name := do
-  let some v := (← getConstInfo (M ++ `G)).value? | refuse m!"`{M ++ `G}` has no value"
-  let auxs := v.getUsedConstants.filter fun c => c != M ++ `G && M.isPrefixOf c && c.getString! == "G"
+  let auxs := (← bodyUses (M ++ `G)).filter fun c => c != M ++ `G && M.isPrefixOf c && c.getString! == "G"
   unless auxs.size == 1 do
     refuse m!"`{M ++ `G}` calls {auxs.size} auxiliary levels, where a match of three alternatives has one"
   return auxs[0]!.getPrefix
@@ -2386,12 +2385,10 @@ form per recursive callee and matcher, and the lifted maps through choices, guar
 partial def collectSimp (L : Name) (seen : NameSet) (unfold : Array Name) (lemmas : Array Name) :
     MetaM (NameSet × Array Name × Array Name) := do
   let gen := (Cleap.Meta.generatedExt.getState (← getEnv))
-  let ci ← getConstInfo L
-  let some v := ci.value? | refuse m!"`{L}` has no value"
   let mut seen := seen.insert L
   let mut unfold := unfold.push L
   let mut lemmas := lemmas
-  for c in v.getUsedConstants do
+  for c in ← bodyUses L do
     if seen.contains c || !(c.getString! == "L") || !gen.contains c then continue
     seen := seen.insert c
     if (← getEnv).contains (c.getPrefix ++ `G) then
@@ -2538,8 +2535,7 @@ branch the user wrote. A position of the source term names no matcher of the pro
 used only where `q.L` calls one matcher of `k` continuations. It explains, and decides nothing. -/
 def recordedBranch (q : Name) (k num : Nat) : MetaM (Option String) := do
   let env ← getEnv
-  let some v := (env.find? (q ++ `L)).bind (·.value?) | return none
-  let ms ← v.getUsedConstants.filterM fun c => do
+  let ms ← (← bodyUses (q ++ `L)).filterM fun c => do
     if !(c.getString! == "L" && env.contains (c.getPrefix ++ `G)) then return false
     return match ← caseShape? c with
       | some .two | some .skip => k == 2
@@ -2631,7 +2627,7 @@ partial def unusedUnknowns (q : Name) (seen : NameSet := {}) : MetaM (Array (Nam
       if b.getAppFn.isConstOf ``Logic.free && !body.hasLooseBVar 0 && !t.hasLooseBVars then
         own.modify (·.push (n.eraseMacroScopes, t))
   let mut out ← own.get
-  for c in v.getUsedConstants do
+  for c in ← bodyUses (`LogicSkel ++ q) do
     if (`LogicSkel).isPrefixOf c && !seen.contains c && c != `LogicSkel ++ q then
       out := out ++ (← unusedUnknowns (c.replacePrefix `LogicSkel .anonymous) (seen.insert c))
   return out

@@ -193,7 +193,7 @@ theorem all_zero_of_dot : ∀ cs : List Int, (∀ ρ, dot cs ρ = 0) → cs.all 
     show ((0 : Int) == 0 && cs.all (· == 0)) = true
     rw [all_zero_of_dot cs hcs]; rfl
 
-theorem combine_cons {Γ : List Atom} {i : Nat} {a : Atom} {m : Int} (hi : Γ[i]? = some a)
+theorem combine_cons {Γ : List Atom} {i : Nat} {a : Atom} {m : Int} (hi : nth Γ i = some a)
     (hm : MulOK a m) (c : Comb) :
     combine Γ ((i, m) :: c) = (combine Γ c).map fun q => (a.lin.scale m).add q := by
   cases hc : combine Γ c with
@@ -209,8 +209,8 @@ theorem combine_cons {Γ : List Atom} {i : Nat} {a : Atom} {m : Int} (hi : Γ[i]
 /-- **The interval combination is accepted.** If atom `i` bounds `x_k` above by `u` and atom `j`
 bounds it below by `l > u`, the checker accepts `[(i, m), (j, m')]`. -/
 theorem pair_checkClose {Γ : List Atom} {i j k : Nat} {a b : Atom} {m m' u l : Int}
-    (ha : Γ[i]? = some a) (hu : upperB a = some (k, m, u))
-    (hb : Γ[j]? = some b) (hl : lowerB b = some (k, m', l)) (hlt : u < l) :
+    (ha : nth Γ i = some a) (hu : upperB a = some (k, m, u))
+    (hb : nth Γ j = some b) (hl : lowerB b = some (k, m', l)) (hlt : u < l) :
     checkClose Γ [(i, m), (j, m')] = true := by
   obtain ⟨hmu, hdu, hcu⟩ := upperB_spec hu
   obtain ⟨hml, hdl, hcl⟩ := lowerB_spec hl
@@ -229,7 +229,7 @@ theorem pair_checkClose {Γ : List Atom} {i j k : Nat} {a b : Atom} {m m' u l : 
 /-- The proposal for the pair `(i, j)`: atom `i`'s unit upper bound and atom `j`'s unit lower
 bound on one column, when they cross. -/
 def pairOf (Γ : List Atom) (i j : Nat) : Option Comb :=
-  match Γ[i]?.bind upperB, Γ[j]?.bind lowerB with
+  match (nth Γ i).bind upperB, (nth Γ j).bind lowerB with
   | some (k, m, u), some (k', m', l) => if k = k' ∧ u < l then some [(i, m), (j, m')] else none
   | _, _ => none
 
@@ -282,15 +282,15 @@ theorem refSolverC_interval_of_models (r : Nat) {Γ : List Atom} {ρ : Nat → I
 /-- **J1.** If two atoms of the store bound one column to an empty interval, the interval closer
 proposes a combination that the checker accepts, and the solver closes with it at every radius. -/
 theorem intervalCloser_closes {Γ : List Atom} {i j k : Nat} {a b : Atom} {m m' u l : Int}
-    (ha : Γ[i]? = some a) (hu : upperB a = some (k, m, u))
-    (hb : Γ[j]? = some b) (hl : lowerB b = some (k, m', l)) (hlt : u < l) :
+    (ha : nth Γ i = some a) (hu : upperB a = some (k, m, u))
+    (hb : nth Γ j = some b) (hl : lowerB b = some (k, m', l)) (hlt : u < l) :
     ∃ c, intervalCloser Γ = some c ∧ checkClose Γ c = true ∧
       ∀ r, refSolverC intervalCloser r Γ = .close c := by
   have hp : pairOf Γ i j = some [(i, m), (j, m')] := by
     simp only [pairOf, ha, hb, Option.bind_some, hu, hl, true_and, if_pos hlt]
   have hmem : [(i, m), (j, m')] ∈ intervalCands Γ := by
     simp only [intervalCands, List.mem_flatMap, List.mem_filterMap, List.mem_range]
-    exact ⟨i, (List.getElem?_eq_some_iff.mp ha).1, j, (List.getElem?_eq_some_iff.mp hb).1, hp⟩
+    exact ⟨i, (List.getElem?_eq_some_iff.mp (nth_eq Γ _ ▸ ha)).1, j, (List.getElem?_eq_some_iff.mp (nth_eq Γ _ ▸ hb)).1, hp⟩
   cases hc : intervalCloser Γ with
   | none =>
     simp only [intervalCloser, List.head?_eq_none_iff] at hc

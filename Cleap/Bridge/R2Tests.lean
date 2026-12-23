@@ -308,7 +308,7 @@ info: 'Cleap.Bridge.AbsRules.listT_iff' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms listT_iff
 /--
-info: 'Cleap.Bridge.R2Tests.c3' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.R2Tests.c3' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms c3
 /--

@@ -50,7 +50,7 @@ theorem GoodS.fail {Γ : Scope} : GoodS Γ (NonDet.fail : R) := ScopeShape.fail
 theorem GoodS.cut {Γ : Scope} : GoodS Γ (NonDet.cut : R) := ScopeShape.cut
 
 theorem GoodS.choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → R} (hi : InScope Γ i)
-    (h : ∀ k a, ars[k]? = some a → GoodS ((i, a) :: Γ) (alts k)) :
+    (h : ∀ k a, nth ars k = some a → GoodS ((i, a) :: Γ) (alts k)) :
     GoodS Γ (NonDet.choice i ars alts) := ScopeShape.choice hi h
 
 theorem GoodS.guard {Γ : Scope} {g : ID} {c : Constraint} {x : R} (hc : GuardOK Γ c)

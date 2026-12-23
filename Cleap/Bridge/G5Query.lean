@@ -309,7 +309,7 @@ info: 'Cleap.Bridge.G5Query.t1_different' depends on axioms: [propext, Quot.soun
 #guard_msgs in
 #print axioms Cleap.Bridge.G5Query.t1_different
 /--
-info: 'Cleap.Bridge.G5Query.le_ext' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.G5Query.le_ext' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.G5Query.le_ext
@@ -319,7 +319,7 @@ info: 'Cleap.Bridge.G5Query.t3_mutant_covers' depends on axioms: [propext]
 #guard_msgs in
 #print axioms Cleap.Bridge.G5Query.t3_mutant_covers
 /--
-info: 'Cleap.Bridge.G5Query.t3_real' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.G5Query.t3_real' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.G5Query.t3_real

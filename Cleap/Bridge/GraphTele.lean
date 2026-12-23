@@ -442,14 +442,14 @@ end Cleap.Bridge.Graph
 
 /-- info: 'Cleap.Bridge.Graph.Tele.derives_wrap_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.Tele.derives_wrap_iff
-/-- info: 'Cleap.Bridge.Graph.realises_tele' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.realises_tele' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.realises_tele
 /-- info: 'Cleap.Bridge.Graph.graphSound_of_readers_tele' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphSound_of_readers_tele
 /-- info: 'Cleap.Bridge.Graph.graphCovers_of_readers_tele' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphCovers_of_readers_tele
 /--
-info: 'Cleap.Bridge.Graph.realise_tele' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.Graph.realise_tele' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.realise_tele
 /--

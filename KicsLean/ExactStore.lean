@@ -245,7 +245,7 @@ theorem interned_nat (hσ : Coherent σ) (hD : σ ⊨ D) {vars : List ID} (hN : 
 /-- The environment at an interned ID's column is its natural. -/
 theorem envAt_idxIn {U : List ID} {u : ID} (hu : u ∈ U) :
     envAt σ U (idxIn U u) = ((N.L.decode (σ u)).getD 0 : Nat) := by
-  simp only [envAt, getElem?_idxIn hu, Option.bind_some]
+  simp only [envAt, nth_eq, getElem?_idxIn hu, Option.bind_some]
 
 theorem natCast_inj' {a b : Nat} (h : (a : Int) = (b : Int)) : a = b := Int.ofNat.inj h
 
@@ -299,7 +299,7 @@ theorem exactStore_sound (hσ : Coherent σ) (hD : σ ⊨ D) {vars : List ID} (h
   rw [hc, ha]
   refine ⟨models_flatMap.mpr fun u hu =>
     entryAtoms_models hσ hD (interned_nat hσ hD hN) hok.2 (mem_nubID.mp hu), fun k hk => ?_⟩
-  simp only [envAt, interned, List.getElem?_append_left hk]
+  simp only [envAt, nth_eq, interned, List.getElem?_append_left hk]
 
 end Sound
 
@@ -579,7 +579,7 @@ theorem pinned_env {D : DecisionMap} (hD : D.WellScoped) {vars : List ID} {E : E
     have hidx : idxIn (interned D vars) vars[k] = k := idxIn_append_nodup _ hnd hk
     have hnn := (Models.cons.mp (hm' _ hvk)).1
     simp only [nonneg, Atom.holds, Lin.eval_sub, Lin.eval_const', Lin.eval_var] at hnn
-    simp only [envAt, List.getElem?_eq_getElem hk, Option.bind_some, hdec _ hvk,
+    simp only [envAt, nth_eq, List.getElem?_eq_getElem hk, Option.bind_some, hdec _ hvk,
       Option.getD_some]
     have e1 : ρ (idxIn (interned D vars) vars[k]) = ρ k := congrArg ρ hidx
     omega

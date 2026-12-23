@@ -76,11 +76,11 @@ theorem sread_unused_pair {a : Ty} {t : Tm (.pair .nat .nat :: Γ) a} (h : needs
   ((sread_free_pair t δ v).trans (exists_congr fun _ => exists_congr fun _ =>
     sread_unread h δ _ _ v)).trans (exists_unused_pair n m)
 
-/-- info: 'Cleap.Bridge.A8Unused.let_unneeded_iff' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.A8Unused.let_unneeded_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms let_unneeded_iff
-/-- info: 'Cleap.Bridge.A8Unused.sread_unused_nat' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.A8Unused.sread_unused_nat' depends on axioms: [propext] -/
 #guard_msgs in #print axioms sread_unused_nat
-/-- info: 'Cleap.Bridge.A8Unused.sread_unused_pair' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.A8Unused.sread_unused_pair' depends on axioms: [propext] -/
 #guard_msgs in #print axioms sread_unused_pair
 
 end Cleap.Bridge.A8Unused

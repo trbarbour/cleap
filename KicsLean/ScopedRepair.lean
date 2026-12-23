@@ -98,7 +98,7 @@ theorem TypeCode.repairT_of_matches : ∀ (s : TypeCode) {g : GTerm}, matchesTyp
 
 /-- **The key lemma.** A constructor of the type code keeps its head under the repair, and each
 field is the field's repair at the field's type code. -/
-theorem TypeCode.repairT_app {s : TypeCode} {k : Nat} {fs : List TypeCode} (hk : s.ctors[k]? = some fs)
+theorem TypeCode.repairT_app {s : TypeCode} {k : Nat} {fs : List TypeCode} (hk : nth s.ctors k = some fs)
     {as : List GTerm} (hlen : fs.length = as.length) :
     ∃ rs, s.repairT (.app k as) = .app k rs ∧ rs.length = as.length ∧
       ∀ t (ht : t < as.length) (hf : t < fs.length), rs[t]? = some (fs[t].repairT as[t]) := by
@@ -136,7 +136,7 @@ theorem TypeCode.repairT_app {s : TypeCode} {k : Nat} {fs : List TypeCode} (hk :
 
 /-- A legal constructor head survives the repair. -/
 theorem TypeCode.repairT_ctorIs {s : TypeCode} {k a : Nat}
-    (hok : ∃ fs, s.ctors[k]? = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
+    (hok : ∃ fs, nth s.ctors k = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
     (s.repairT g).ctorIs k a = true := by
   obtain ⟨as, rfl, rfl⟩ := GTerm.ctorIs_iff.mp h
   obtain ⟨fs, hfs, hlen⟩ := hok
@@ -169,7 +169,7 @@ theorem coherent_repairT (S : TypingCtx) (σ : Valuation) : Coherent (repairT S 
 
 /-- A field of a term of a type code has the field's type code (the default where it has none). -/
 theorem matchesTypeCode_child {s0 s : TypeCode} {g : GTerm} (hg : matchesTypeCode s0 g = true) {t : Nat}
-    (hs : s0.field t = some s) : matchesTypeCode s ((g.args[t]?).getD (.app 0 [])) = true := by
+    (hs : s0.field t = some s) : matchesTypeCode s (nthD g.args t (.app 0 [])) = true := by
   cases g with
   | app k gs =>
     obtain ⟨fs, hfs, hlen, hargs⟩ := matchesTypeCode_app hg
@@ -178,9 +178,9 @@ theorem matchesTypeCode_child {s0 s : TypeCode} {g : GTerm} (hg : matchesTypeCod
       have e : fs[t] = s := by
         have := TypeCode.field_ctors hfs hf
         rw [hs] at this; exact (Option.some.inj this).symm
-      rw [GTerm.args_app, List.getElem?_eq_getElem ht, Option.getD_some, ← e]
+      rw [nthD, nth_eq, GTerm.args_app, List.getElem?_eq_getElem ht, Option.getD_some, ← e]
       exact hargs t ht hf
-    · rw [GTerm.args_app, List.getElem?_eq_none (Nat.le_of_not_lt ht), Option.getD_none]
+    · rw [nthD, nth_eq, GTerm.args_app, List.getElem?_eq_none (Nat.le_of_not_lt ht), Option.getD_none]
       have hf : ¬ t < fs.length := hlen ▸ ht
       cases s0 with
       | nat => match t, hs with | 0, hs => cases hs; rfl
@@ -270,7 +270,7 @@ theorem repairT_live {S : TypingCtx} {σ : Valuation} (hσ : Coherent σ) :
   | .prog _, _ => rfl
   | .arg t p, ⟨hp, ht, hok⟩ => by
     have ih := repairT_live hσ hp
-    show ((repairT S σ p).args[t]?).getD (.app 0 []) = _
+    show nthD (repairT S σ p).args t (.app 0 []) = _
     rw [ih]
     unfold CtorOK at hok
     cases hs : typeCodeOf S p with
@@ -290,7 +290,7 @@ theorem repairT_live {S : TypingCtx} {σ : Valuation} (hσ : Coherent σ) :
         have hf : t < fs.length := hlen ▸ ht
         have hc : typeCodeOf S (.arg t p) = some fs[t] := by
           rw [typeCodeOf_arg, hs]; exact TypeCode.field_ctors hfs hf
-        rw [er, GTerm.args_app, hrs t ht hf, Option.getD_some, repairAt_some hc, hchild]
+        rw [er, nthD, nth_eq, GTerm.args_app, hrs t ht hf, Option.getD_some, repairAt_some hc, hchild]
 
 /-- **X3, the repair fixes well-typed valuations** at live IDs. -/
 theorem repairT_fix {S : TypingCtx} {σ : Valuation} (hσ : Coherent σ) (hw : WellTypedValuation S σ)
@@ -363,7 +363,7 @@ theorem choose_repairT {S : TypingCtx} {σ : Valuation} (hσ : Coherent σ) {i :
 /-- The scope a taken branch extends to stays live. -/
 theorem LiveScope.choose {S : TypingCtx} {σ : Valuation} {Γ : Scope} (hΓ : LiveScope S σ Γ) {i : ID}
     {ars : List Nat} (hok : ChoiceOK S i ars) {k a : Nat} (h : choose σ i ars = some k)
-    (ha : ars[k]? = some a) : LiveScope S σ ((i, a) :: Γ) := by
+    (ha : nth ars k = some a) : LiveScope S σ ((i, a) :: Γ) := by
   obtain ⟨hk, ha'⟩ := choose_some h
   have e : (σ i).arity = a := Option.some.inj (ha'.symm.trans ha)
   exact hΓ.cons e (by rw [hk]; exact hok _ _ ha)

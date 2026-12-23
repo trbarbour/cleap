@@ -401,8 +401,7 @@ error: Unknown identifier `leafQ.cmpAt`
 open Lean in
 /-- The constants among `cs` that the value of `d` uses directly. -/
 def directDeps (d : Name) (cs : List Name) : MetaM (List Name) := do
-  let some v := (← getConstInfo d).value? | throwError "no value"
-  let used := v.getUsedConstants
+  let used ← Cleap.Meta.bodyUses d
   return cs.filter used.contains
 
 open Lean in

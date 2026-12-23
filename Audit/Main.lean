@@ -143,12 +143,6 @@ def Config.ofArgs (args : List String) : Except String Config := do
            exactRoots := if r.roots.isEmpty then Cleap.Meta.Inventory.librarySet else {}
            selfTestList := r.selfTestList }
 
-/-- Constants whose direct use marks a definition as non-structural
-(L3 and D3: lifted code is structural; no well-founded recursion and no
-`partial_fixpoint`). -/
-def nonStructuralMarkers : List Name :=
-  [``WellFounded.fix, ``WellFounded.fixF, `Lean.Order.fix]
-
 /-- A rule violation, for reporting. -/
 structure Violation where
   decl : Name
@@ -197,10 +191,11 @@ def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantI
   -- R5 (L9): no axioms declared by the package itself.
   if ci matches .axiomInfo _ then
     vs := ⟨n, "R5 axiom", "package declares an axiom"⟩ :: vs
-  -- R6 (L3, D3): definitions are structural.
+  -- R6 (L3, D3): definitions are structural. Lean's auxiliaries (`f._unary`, `f._f`) are definitions
+  -- of the module too, so each is examined here in its own right.
   if let .defnInfo d := ci then
     let used := d.value.getUsedConstants
-    for m in nonStructuralMarkers do
+    for m in Cleap.Meta.nonStructural do
       if used.contains m then
         vs := ⟨n, "R6 non-structural", s!"uses {m}"⟩ :: vs
   -- R7 (TASK acceptance) and R8 (lifted code is axiom-free). `axs` is check 3's transitive walk,

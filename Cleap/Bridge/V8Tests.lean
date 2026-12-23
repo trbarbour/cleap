@@ -105,7 +105,7 @@ theorem choose_lt_two (σ : Valuation) (k : Nat) (h : KicsLean.choose σ (.prog 
     k < 2 := by
   unfold KicsLean.choose at h
   split at h
-  · cases h; rename_i h; exact (List.getElem?_eq_some_iff.mp h).1
+  · cases h; rename_i h; exact (List.getElem?_eq_some_iff.mp (KicsLean.nth_eq _ _ ▸ h)).1
   · cases h
 
 /-- **M2.** Under every valuation the doubled result is `⊥`, `0 + 0` or `1 + 1`: the decision at

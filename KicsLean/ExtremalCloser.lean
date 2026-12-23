@@ -116,8 +116,8 @@ theorem xVisits_le : ∀ (i : Nat) (T : XTable) (Γ : List Atom), xVisits i T Γ
 
 /-- Every entry of the table is the bound of an atom of `Γ` at the index it names. -/
 def XSound (Γ : List Atom) (T : XTable) : Prop :=
-  (∀ k i m u, T.up k = some (i, m, u) → ∃ a, Γ[i]? = some a ∧ upperB a = some (k, m, u)) ∧
-  (∀ k j m l, T.lw k = some (j, m, l) → ∃ b, Γ[j]? = some b ∧ lowerB b = some (k, m, l))
+  (∀ k i m u, T.up k = some (i, m, u) → ∃ a, nth Γ i = some a ∧ upperB a = some (k, m, u)) ∧
+  (∀ k j m l, T.lw k = some (j, m, l) → ∃ b, nth Γ j = some b ∧ lowerB b = some (k, m, l))
 
 theorem keepU_cases (i : Nat) (m u : Int) (x : XB) :
     keepU i m u x = some (i, m, u) ∨ keepU i m u x = x := by
@@ -142,7 +142,7 @@ theorem keepL_cases (i : Nat) (m l : Int) (x : XB) :
     · exact .inr rfl
 
 theorem XSound.add {Γ : List Atom} {T : XTable} {i : Nat} {a : Atom} (h : XSound Γ T)
-    (ha : Γ[i]? = some a) : XSound Γ (T.add i a) := by
+    (ha : nth Γ i = some a) : XSound Γ (T.add i a) := by
   refine ⟨fun k j m u hk => ?_, fun k j m l hk => ?_⟩
   · simp only [XTable.add, updU] at hk
     cases hu : upperB a with
@@ -188,7 +188,7 @@ theorem XTable.cross_sound {Γ : List Atom} {T : XTable} (h : XSound Γ T) {k : 
       subst hc
       obtain ⟨a, ha, hua⟩ := h.1 _ _ _ _ hu
       obtain ⟨b, hb, hlb⟩ := h.2 _ _ _ _ hl
-      exact ⟨⟨a, List.mem_of_getElem? ha, b, List.mem_of_getElem? hb, k, m, u, m', l, hua, hlb, hlt⟩,
+      exact ⟨⟨a, mem_of_nth ha, b, mem_of_nth hb, k, m, u, m', l, hua, hlb, hlt⟩,
         pair_checkClose ha hua hb hlb hlt⟩
     · cases hc
   · cases hc
@@ -209,7 +209,7 @@ theorem xGo_sound (Γ : List Atom) : ∀ (pre as : List Atom) (T : XTable), Γ =
     XSound Γ T → ∀ c, xGo pre.length T as = some c → Crossing Γ ∧ checkClose Γ c = true
   | _, [], _, _, _, _, h => nomatch h
   | pre, a :: as, T, hΓ, hT, c, h => by
-    have ha : Γ[pre.length]? = some a := by simp [hΓ]
+    have ha : nth Γ pre.length = some a := by simp [nth_eq, hΓ]
     have hT' := hT.add ha
     simp only [xGo] at h
     split at h

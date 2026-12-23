@@ -32,7 +32,7 @@ theorem unify.done_typed {Γ : TypingCtx} (g : ID) : KTyped Γ (unify.done g) :=
 
 /-- A constructor of `nat` fits a number ID. -/
 theorem ctorOK_nat {Γ : TypingCtx} {i : ID} (hs : typeCodeOf Γ i = some .nat) {k a : Nat}
-    (h : TypeCode.nat.ctors[k]? = some [] ∧ a = 0 ∨ TypeCode.nat.ctors[k]? = some [.nat] ∧ a = 1) :
+    (h : nth TypeCode.nat.ctors k = some [] ∧ a = 0 ∨ nth TypeCode.nat.ctors k = some [.nat] ∧ a = 1) :
     BindOK Γ (i, .ctor k a) := by
   show CtorOK Γ i k a
   unfold CtorOK
@@ -43,7 +43,7 @@ theorem ctorOK_nat {Γ : TypingCtx} {i : ID} (hs : typeCodeOf Γ i = some .nat) 
 
 /-- A constructor of `bool` fits a Boolean ID. -/
 theorem ctorOK_bool {Γ : TypingCtx} {i : ID} (hs : typeCodeOf Γ i = some .bool) {k : Nat}
-    (h : TypeCode.bool.ctors[k]? = some []) : BindOK Γ (i, .ctor k 0) := by
+    (h : nth TypeCode.bool.ctors k = some []) : BindOK Γ (i, .ctor k 0) := by
   show CtorOK Γ i k 0
   unfold CtorOK
   rw [hs]
@@ -156,7 +156,7 @@ theorem bindK_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k) :
   | cut => intro _ _ _ _; exact .cut
 
 theorem unifyConst_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k) {c : Nat}
-    (hc : TypeCode.bool.ctors[c]? = some []) :
+    (hc : nth TypeCode.bool.ctors c = some []) :
     ∀ {b : Bool.L}, Bool.L.Typed Γ b → ∀ {bs : Binds}, (∀ x ∈ bs, BindOK Γ x) →
       Bool.L.Typed Γ (unifyConst c b bs k) := by
   intro b hb

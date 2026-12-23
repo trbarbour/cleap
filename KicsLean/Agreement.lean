@@ -366,7 +366,7 @@ theorem holds_ctor_eq {i : ID} {k a : Nat} (h : (Decision.ctor k a).holds σ i =
 /-- The decided branch of a choice is the one `sem` follows. -/
 theorem choose_of_pick (hm : Models σ D) {i : ID} {ars : List Nat} {d : Decision} {k : Nat}
     (hi : Defined σ i) (hl : D.lookup (D.canon i) = some d) (hp : d.pick ars = some k) :
-    choose σ i ars = some k ∧ ∃ a, ars[k]? = some a ∧ (σ i).arity = a := by
+    choose σ i ars = some k ∧ ∃ a, nth ars k = some a ∧ (σ i).arity = a := by
   obtain ⟨_, hei⟩ := canon_agree hm hi
   cases d with
   | alias _ => simp [Decision.pick] at hp

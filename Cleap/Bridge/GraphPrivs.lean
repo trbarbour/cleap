@@ -372,9 +372,9 @@ end Cleap.Bridge.Graph
 
 /-- info: 'Cleap.Bridge.Graph.derives_two_lets' does not depend on any axioms -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.derives_two_lets
-/-- info: 'Cleap.Bridge.Graph.realises_privs' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.realises_privs' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.realises_privs
-/-- info: 'Cleap.Bridge.Graph.simul_factors' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.Graph.simul_factors' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.simul_factors
 /-- info: 'Cleap.Bridge.Graph.graphSound_of_readers_privs' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Graph.graphSound_of_readers_privs

@@ -1,3 +1,4 @@
+import Cleap.Meta.Body
 import Cleap.Meta.Connect
 import KicsLean.RigidCond
 import Cleap.PreludeProofs
@@ -52,17 +53,20 @@ namespace Cleap.Meta
 /-- Splits every conjunction among the hypotheses, also one under `∀` (by `forall_and`), a
 bounded number of times: the induction hypotheses of a group's units come as conjunctions. -/
 elab "cleap_split_ands" : tactic => Tactic.withMainContext do
-  for _ in [0:64] do
+  for i in [0:64] do
     let goal ← Tactic.getMainGoal
     let found ← goal.withContext do
       (← getLCtx).findDeclM? fun d => do
         if d.isImplementationDetail then return none
         let ty ← instantiateMVars d.type
-        if ty.isAppOfArity ``And 2 then return some (d.userName, false)
+        if ty.isAppOfArity ``And 2 then return some (d.fvarId, false)
         if !ty.isForall then return none
         let under ← forallTelescopeReducing ty fun _ b => pure (b.isAppOfArity ``And 2)
-        return if under then some (d.userName, true) else none
-    let some (name, underForall) := found | return
+        return if under then some (d.fvarId, true) else none
+    let some (fv, underForall) := found | return
+    -- By identity and not by name: a hypothesis can be shadowed by one of the same name.
+    let name := Name.mkSimple s!"_cleap_split_{i}"
+    Tactic.replaceMainGoal [← goal.rename fv name]
     if underForall then
       Tactic.evalTactic (← `(tactic| simp only [forall_and] at $(mkIdent name):ident))
     let goal ← Tactic.getMainGoal
@@ -293,14 +297,12 @@ def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := I
 no evidence: the proof would need its monotonicity. -/
 def calledLifts (env : Environment) (n : Name) (own : Array Name := #[]) :
     CommandElabM (Array Name) := do
-  let some ci := env.find? n | return #[]
-  let some v := ci.value? | return #[]
   let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
   -- A match site's `f.Mk.L` is no entry of `liftedFunExt`; it is known by its evidence, or by
   -- the reason it has none (step E1.1).
   let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
     (findIn noEvidenceExt env c).isSome
-  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
+  let called := (← bodyUses n).filter fun c => isLift c && !own.contains c
   for c in called do
     if (findIn monoExt env c).isNone then
       throwError (ConnReason.encodeWith (MonoReason.callee c "") m!"it calls `{c}`, which has no evidence")
@@ -375,10 +377,9 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
       whnf (← inferType xs.back!)
   let oneType := scrTys.all (· == scrTys[0]!)
   let batches : Array (Array Nat) ← if oneType then pure #[(List.range m).toArray] else do
+    let calls ← gNames.mapM fun g => bodyUses g
     let callsOf (j : Nat) : Array Nat :=
-      match env.find? gNames[j]! |>.bind (·.value?) with
-      | none => #[]
-      | some v => (List.range m).toArray.filter fun i => i != j && v.getUsedConstants.contains gNames[i]!
+      (List.range m).toArray.filter fun i => i != j && calls[j]!.contains gNames[i]!
     let mut order : Array Nat := #[]
     let mut progress := true
     while progress && order.size < m do

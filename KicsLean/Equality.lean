@@ -305,7 +305,7 @@ theorem bindK_outcome (hσ : Coherent σ) :
         rcases ih.values _ y' rfl hb with ⟨hne, hr⟩ | ⟨new, hiff, hr⟩
         · refine Or.inl ⟨fun e => hne ?_, hr⟩
           exact ((holds_ctor_one σ hσ i 1 y').mpr e).2
-        · refine Or.inr ⟨new ++ [(i, .ctor 1 1)], ?_, by simpa using hr⟩
+        · refine Or.inr ⟨new ++ [(i, .ctor 1 1)], ?_, by simpa [bindK] using hr⟩
           rw [sat_append, sat_cons, hiff, ← holds_ctor_one σ hσ i 1 y']
           simp only [sat_nil, and_true]
           exact And.comm
@@ -761,12 +761,12 @@ theorem GTerm.ne_app_self (g : GTerm) (k : Nat) : g ≠ .app k [g] := by
 argument hole means the corresponding argument of its parent. -/
 def Valuation.ofRoots (ρ : Path → GTerm) : Valuation
   | .prog p => ρ p
-  | .arg t i => ((Valuation.ofRoots ρ i).args[t]?).getD (.app 0 [])
+  | .arg t i => nthD (Valuation.ofRoots ρ i).args t (.app 0 [])
 
 theorem Valuation.ofRoots_coherent (ρ : Path → GTerm) : Coherent (Valuation.ofRoots ρ) := by
   intro i t h
-  show _ = ((Valuation.ofRoots ρ i).args[t]?).getD _
-  rw [List.getElem?_eq_getElem h]
+  show _ = nthD (Valuation.ofRoots ρ i).args t _
+  rw [nthD, nth_eq, List.getElem?_eq_getElem h]
   rfl
 
 namespace N.L

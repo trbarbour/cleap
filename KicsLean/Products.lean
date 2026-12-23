@@ -107,7 +107,7 @@ inductive Pair.L.Good : Scope → Pair.L α β → Prop
   | mk {Γ : Scope} {a : α} {b : β} : ScopedComplete.Good Γ a → ScopedComplete.Good Γ b →
       Pair.L.Good Γ (.mk a b)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Pair.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Pair.L.Good ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Pair.L.Good ((i, a) :: Γ) (alts k)) →
       Pair.L.Good Γ (.choice i ars alts)
   | fail {Γ : Scope} : Pair.L.Good Γ .fail
   | guard {Γ : Scope} {g : ID} {c : Constraint} {x : Pair.L α β} : GuardOK Γ c →
@@ -119,7 +119,7 @@ inductive Pair.L.Scoped : Scope → Pair.L α β → Prop
   | mk {Γ : Scope} {a : α} {b : β} : ScopedComplete.Scoped Γ a → ScopedComplete.Scoped Γ b →
       Pair.L.Scoped Γ (.mk a b)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Pair.L α β} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Pair.L.Scoped ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Pair.L.Scoped ((i, a) :: Γ) (alts k)) →
       Pair.L.Scoped Γ (.choice i ars alts)
   | fail {Γ : Scope} : Pair.L.Scoped Γ .fail
   | guard {Γ : Scope} {g : ID} {c : Constraint} {x : Pair.L α β} : c.Scoped Γ →

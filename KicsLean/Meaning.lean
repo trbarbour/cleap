@@ -210,7 +210,7 @@ class Semantics (α : Type) (β : outParam Type) where
 /-- The branch `sem` follows at `choice i ars alts` under `σ` (G4): `k` when
 `σ i = app k args`, `k < ars.length` and `args.length = ars[k]`. -/
 def choose (σ : Valuation) (i : ID) (ars : List Nat) : Option Nat :=
-  if ars[(σ i).index]? = some (σ i).arity then some (σ i).index else none
+  if nth ars (σ i).index = some (σ i).arity then some (σ i).index else none
 
 namespace N.L
 
@@ -388,7 +388,7 @@ inductive N.L.Scoped : Scope → N.L → Prop
   | zero {Γ : Scope} : N.L.Scoped Γ .zero
   | succ {Γ : Scope} {x : N.L} : N.L.Scoped Γ x → N.L.Scoped Γ (.succ x)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → N.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → N.L.Scoped ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → N.L.Scoped ((i, a) :: Γ) (alts k)) →
       N.L.Scoped Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.Scoped Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → N.L.Scoped Γ (.hole i)
@@ -401,7 +401,7 @@ inductive Bool.L.Scoped : Scope → Bool.L → Prop
   | false {Γ : Scope} : Bool.L.Scoped Γ .false
   | true {Γ : Scope} : Bool.L.Scoped Γ .true
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : InScope Γ i →
-      (∀ k a, ars[k]? = some a → Bool.L.Scoped ((i, a) :: Γ) (alts k)) →
+      (∀ k a, nth ars k = some a → Bool.L.Scoped ((i, a) :: Γ) (alts k)) →
       Bool.L.Scoped Γ (.choice i ars alts)
   | fail {Γ : Scope} : Bool.L.Scoped Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → Bool.L.Scoped Γ (.hole i)

@@ -254,7 +254,7 @@ theorem swap_case_not_cmpF :
 
 /-! ## Pins -/
 
-/-- info: 'Cleap.Bridge.StableIdentity.swap_case_not_cmpF' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.StableIdentity.swap_case_not_cmpF' depends on axioms: [propext] -/
 #guard_msgs in #print axioms swap_case_not_cmpF
 
 /-- info: 'Cleap.Bridge.StableIdentity.swapT_exposes' depends on axioms: [propext] -/
