@@ -237,6 +237,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.P21Tests, "the tests of step P21 (T1-T3); imports the example `Cleap.Bridge.P20Tests` (H3)"),
     (`Cleap.Bridge.P22Tests, "the tests of step P22 (T1-T5); imports the example `Cleap.Bridge.P21Tests` (H3)"),
     (`Cleap.Bridge.P23Tests, "the tests of step P23 (T1-T5): claims for `maxF`, `exchanged`, `max3` and `maxLo`; imports those examples (H3)"),
+    (`Cleap.Bridge.P24Tests, "the tests of step P24 (T1, T2, T4): keys for one guarded value read again; imports the example `Cleap.Tests.AtomSurface` (H3)"),
     (`Cleap.Bridge.P6Client, ""),
     (`Cleap.Bridge.PairCheckedEx, ""),
     (`Cleap.Bridge.PairEnvGenTests, ""),
