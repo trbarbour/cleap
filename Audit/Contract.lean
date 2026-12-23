@@ -308,7 +308,7 @@ def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp 
         -- An explicit choice is a definition whose value is the intended provider; a preservation
         -- theorem states something about both providers. Anything else is no evidence.
         let tyUses := ci.type.getUsedConstants
-        let valUses := (ci.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[]
+        let valUses := (Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[]
         let choice := !(ci matches .thmInfo _) && valUses.contains sp.special
         let preservation := (ci matches .thmInfo _) && tyUses.contains sp.general && tyUses.contains sp.special
         unless choice || preservation do

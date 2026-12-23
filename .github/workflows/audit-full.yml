@@ -5,6 +5,8 @@
 # roots (the shared walks whole, in both orders, against the reference walks of its own roots); `memo-equal` passes
 # only if every part did and the parts' lists of roots cover every root, each once. The `paths` below are the one
 # list of the gate's paths (I10 K2): scripts/integrate.py reads them from here.
+# SK1 (step I21.4, doc/TASK-I21.md R5): the job `second-kernel`, weekly and by hand only. It has nothing to do with the
+# gate, and doesn't run for a pull request, where a red job would hold the change up.
 name: Audit memo equality
 
 on:
@@ -58,7 +60,7 @@ jobs:
           use-github-cache: false
 
       - name: Build what the audit job loads
-        run: lake build --wfail Cleap.Bridge.AuditAllImports -o "${{ runner.temp }}/lake-live.jsonl"
+        run: lake build --wfail Cleap.Bridge.AuditAllImports export-check -o "${{ runner.temp }}/lake-live.jsonl"
 
       # This run's parts restore exactly this build (the store pruned to it); nothing else reads it.
       - name: Pack the store
@@ -140,3 +142,31 @@ jobs:
         env:
           MEMO_COVER: ${{ runner.temp }}/memo-roots
         run: lake -q env lean scripts/audit-full.lean
+
+  # SK1: the modules that the audit examines, with all they import, written as text, compared with what was compiled, and
+  # checked by a kernel of another make and by Lean's own (scripts/second-kernel/second_kernel.py). First its self-test:
+  # a missing root, an altered declaration and an empty export are refused.
+  second-kernel:
+    needs: memo-build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/restore-build
+        with:
+          store: ${{ needs.memo-build.outputs.store }}
+          targets: Cleap.Bridge.AuditAllImports export-check
+      - name: Self-test
+        run: lake -q env python3 scripts/second-kernel/second_kernel.py --self-test
+      - name: Check the export with a second kernel
+        run: |
+          lake -q env python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" \
+            Cleap.Bridge.AuditAllImports
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: second-kernel-coverage
+          path: ${{ runner.temp }}/second-kernel/coverage.tsv
+          if-no-files-found: ignore

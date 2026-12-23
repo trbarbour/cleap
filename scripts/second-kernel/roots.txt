@@ -1,0 +1,24 @@
+# The constants that the weekly export must hold (step I21.4, doc/TASK-I21.md R5; SK1 in doc/CHECKS.md), one on a line.
+# Written by hand, some for each part, so that a wrong list of modules or an empty export can't pass. Not a list of all
+# that is claimed: `export-check` compares every constant.
+
+# The runtime: the search, the constraints and the closers.
+KicsLean.theoremE
+KicsLean.Refining.search_complete
+KicsLean.searchP_spent_le
+KicsLean.bvisit_eq
+KicsLean.Linear.solve_models_iff
+KicsLean.Linear.checkClose_iff
+KicsLean.Linear.intervalCloser_closes
+
+# A generated program and its evidence.
+Cleap.Std.add.L
+Cleap.Std.add.L.typed
+
+# The bridge: a run's claims, the graph of a query, the checker of absence, and a generated theorem of a query.
+Cleap.Bridge.Correct.of_claims
+Cleap.Bridge.Graph.graphSound_of_readers
+Cleap.Bridge.Graph.graphCovers_of_readers
+Cleap.Bridge.AbsCases.checkX_sound
+Cleap.Bridge.LeastPoint.settled_exact
+Cleap.Bridge.G4Query.qp.sourceA

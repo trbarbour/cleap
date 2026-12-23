@@ -1,0 +1,67 @@
+# Step I21.1 (doc/TASK-I21.md R1): the lines that still read a constant by `value?`, each with its reason.
+# The rule and the format: scripts/value_readers.py. A later step adds a file of its own.
+
+why: `none` is an error or a refusal, on the spot: the constant is a definition that the lifter or a request declared (a skeleton, a lift, a matcher, a source term), and one without a body stops the command.
+Cleap/Bridge/Extract.lean: let some v := ci.value? | throwError "source%: `{c}` has no value, so its call can't be read"
+Cleap/Bridge/Extract.lean: let some v := ci.value? | throwError "source%: `{skel}` has no value"
+Cleap/Bridge/Extract.lean: let some v := ci.value? | throwError "source%: `{skel}` has no value"
+Cleap/Bridge/G12Bindings.lean: let some body := (← getConstInfo (q ++ `body)).value? | refuseG bindingsCmd m!"internal: no body"
+Cleap/Bridge/GraphGen.lean: let some v := ci.value? | throwError "`{skel}` has no value"
+Cleap/Bridge/GraphGen.lean: let some v := (← getConstInfo L).value? | refuseG cmd m!"internal: `{L}` has no value"
+Cleap/Bridge/GraphGen.lean: let some body := (← getConstInfo (q ++ `body)).value? | return .error (.internal "no body")
+Cleap/Bridge/GraphGen.lean: let some v := (← getConstInfo (q ++ `pubs)).value? | throwError "internal: no selection"
+Cleap/Bridge/GraphGen.lean: let some body := (← getConstInfo (q ++ `body)).value? | throwError "internal: no body"
+Cleap/Bridge/Printer.lean: let some v := ci.value? | throwError "#logic_print: `{skel}` has no value"
+Cleap/Meta/CaseTree.lean: let some v := info.value? | throwError "lift: matcher {m.matcherName} has no value"
+Cleap/Meta/Lift.lean: if let some _ := (← getConstInfo src).value? then pure ()
+Cleap/Meta/Lift.lean: | none => match ci.value? with
+Cleap/Meta/PairTarget.lean: let some v := ci.value? | return .error (.refuse s!"the record's declaration `{D}` has no body")
+Cleap/Meta/PairTarget.lean: let some v := (← getConstInfo Tname).value? | refuse m!"`{Tname}` has no value"
+Cleap/Meta/PairTarget.lean: unless (← getConstInfo n).value? == some l.value do
+Cleap/Meta/Surface.lean: | none => (env.find? skel).bind (·.value?)
+Cleap/Meta/Surface.lean: | none => match ci.value? with
+Cleap/Tests/Basic.lean: | none => match env.find? src |>.bind (·.value?) with
+Cleap/Tests/E11ClientAB.lean: let some v := (← Lean.getEnv).find? `Cleap.Tests.E11ClientAB.picked |>.bind (·.value?) | unreachable!
+Cleap/Tests/E11ClientBA.lean: let some v := (← Lean.getEnv).find? `Cleap.Tests.E11ClientBA.picked |>.bind (·.value?) | unreachable!
+Cleap/Bridge/V18KeyForge.lean: let some v := ci.value? | throwError "no body"
+Cleap/Bridge/V5Emission.lean: let some v := ci.value? | throwError "no value"
+Cleap/Bridge/V7Tests.lean: let some src := (← Lean.getConstInfo `Cleap.Bridge.V7Tests.nestSrc).value? | throwError "no value"
+Experiments/Meta/LiftFun.lean: let some v := info.value? | throwError "lift: matcher {m.matcherName} has no value"
+Experiments/Meta/LiftFun.lean: if let some _ := (← getConstInfo src).value? then pure ()
+Experiments/Meta/LiftFun.lean: | none => match ci.value? with
+Experiments/Meta/Testing.lean: let some v := (← getEnv).find? skel |>.bind (·.value?) | throwError "no value for {skel}"
+
+why: the same value is asked for again below, in `liftGroupM`, where `none` is an error; here it only gives names and positions for messages.
+Cleap/Meta/Lift.lean: let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
+Cleap/Meta/Lift.lean: let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
+Cleap/Meta/Lift.lean: let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
+
+why: `none` is the careful answer: the arity isn't verified, the function is named by its call, the unit has no record, the call isn't unfolded in the printed text. None of them says that the body uses nothing.
+Cleap/Meta/PairTarget.lean: let some v := ci.value? | return some (.arityUnverified c)
+Cleap/Meta/PairTarget.lean: let some v := (← getEnv).find? c |>.bind (·.value?) | return none
+Cleap/Meta/Lift.lean: let some v := ci.value? | continue
+Cleap/Bridge/Printer.lean: let some v := ci.value? | return none
+Cleap/Meta/PairEnvEmit.lean: let some v := ci.value? | return none
+
+why: names of unknowns for a message; nothing is decided by them, and a callee that isn't a logic definition has no skeleton to name any.
+Cleap/Meta/PairTarget.lean: let some v := ((← getEnv).find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+Cleap/Meta/PairTarget.lean: let some v := (env.find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+
+why: DEBT: `none` gives the same answer as a query without leading bindings. A lift and a skeleton are definitions with their bodies loaded, so it doesn't happen; part 2 of step I21 makes it an error, with the change of the readers' own file.
+Cleap/Bridge/GraphGen.lean: let some v := ((← getEnv).find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+Cleap/Bridge/GraphGen.lean: let some v := ci.value? | return #[]
+Cleap/Bridge/GraphGen.lean: let some v := ((← getEnv).find? (q ++ `L)).bind (·.value?) | return #[]
+Cleap/Bridge/GraphGen.lean: let some v := ci.value? | return #[]
+
+why: DEBT: two absent values would compare equal. The one on the right is a definition that `addLamFn` made; part 2 of step I21 makes its absence a refusal.
+Cleap/Meta/PairTarget.lean: return lams[j]?.map (·.value) == ci.value?
+
+why: a walk for axioms, which must enter an opaque constant too (`allowOpaque`); the other readers leave those out. The type is walked in either case, and `requireBodies` is the precondition of the programs that walk whole environments.
+Cleap/Meta/AuditChecks.lean: match ci.value? (allowOpaque := true) with
+
+why: a measuring or replaying program with a toolchain or an environment of its own, which doesn't import the reader; it asks for opaque values and proofs too (`allowOpaque`).
+scripts/closures.lean: match c.value? (allowOpaque := true) with
+scripts/public-file.lean: IO.println s!"{kindOf c} {c.name} {mixHash (hash c.type) (hash (c.value? (allowOpaque := true)))}"
+scripts/conservativity/Copies.lean: | _ => c.value? (allowOpaque := true)
+scripts/conservativity/Scope.lean: if let some v := ci.value? (allowOpaque := true) then out := out ++ v.getUsedConstants
+scripts/constructive-replay/lean/Translate.lean: let some body := ci.value? (allowOpaque := true) | throw s!"{r} has no body"

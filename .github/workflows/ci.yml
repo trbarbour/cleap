@@ -415,7 +415,8 @@ jobs:
         run: |
           python3 -m pip install --quiet mypy
           python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_build.py scripts/main_checks.py scripts/integration_record.py \
-            scripts/ci-targets.py scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py
+            scripts/ci-targets.py scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py \
+            scripts/value_readers.py scripts/second-kernel/second_kernel.py
 
   # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if `changes` and
   # `scripts` succeeded, every job of a suite that this run needs succeeded, and every job of the other was skipped:
