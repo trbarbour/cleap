@@ -1539,18 +1539,27 @@ def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × Lift
     entries := entries.push (src, { source := src, lift := unitName ++ `L, supply := needSupply, groupArity })
   else
     -- Step A9.1: found in the trees as the source has them, refused when nothing else is.
-    let short ← mains.findSomeM? fun u => do
-      return (← shortCalls members u.struct u.tree)[0]?.map (u.name, ·)
+    -- Step A10.2: what else the generated level may not justify is noted, for `liftGroup`.
+    let found ← mains.filterMapM fun u => do
+      let some caller := members.find? (·.unitName == u.name) | return none
+      return some (caller.source, ← callFindings members u.struct u.tree)
     genGroup { members, units := mains, closures := #[], supply := needSupply } mains.size
     for mb in members do
       entries := entries.push (mb.source, { source := mb.source, lift := mb.unitName ++ `L,
                                             supply := needSupply, groupArity := mb.groupArity })
-    if let some (unit, call) := short then
-      let some caller := members.find? (·.unitName == unit) | throwError "lift: no member {unit}"
+    if found.any fun (_, r) => !r.short.isEmpty || !r.notes.isEmpty then
       let values ← names.mapM fun n => do
         let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
         return (n, v?.getD (mkConst n))
-      throwError .tagged namedRefusal (← shortCallMessage caller.source members values call)
+      for (caller, r) in found do
+        if let some call := r.short[0]? then
+          throwError .tagged namedRefusal (← shortCallMessage caller members values call)
+      for (caller, r) in found do
+        if (← get).recursionNote?.isNone then
+          -- A note is only a text: a fault in finding it may not stop a program.
+          let note? ← try inCtx (r.noteMessage? caller members values)
+            catch e => if e.isRuntime || e.isInterrupt then throw e else pure none
+          modify fun st => { st with recursionNote? := note? }
   emitTypingCtx (entries.map (·.2.lift.getPrefix))
   return entries
 
@@ -1655,7 +1664,8 @@ def liftGroup (src : Name) : CommandElabM Bool := do
     for c in st.out do
       logInfo m!"{← liftCoreM <| PrettyPrinter.ppCommand (unmark c)}"
   -- All or none (doc/TASK-E8.md H1): an error undoes the group; its messages stay, they say why.
-  let errors0 := Atomic.errorCount (← get).messages
+  let messages0 := (← get).messages
+  let errors0 := Atomic.errorCount messages0
   let named := st.summary.calls.filterMap fun | .mark k => some k | _ => none
   let placed ← Atomic.atomically <| atRoot do
     let mut placed : Std.HashMap Nat CallOcc := {}
@@ -1664,6 +1674,13 @@ def liftGroup (src : Name) : CommandElabM Bool := do
       elabCommand (unmark c)
     return placed
   if Atomic.errorCount (← get).messages > errors0 then
+    -- Step A10.2: where Lean's only complaint is that a generated recursion doesn't end, and the walk
+    -- found the call in the source, the user is told of the call.
+    if let some note := st.recursionNote? then
+      let new := (← get).messages.toList.drop messages0.toList.length |>.filter (·.severity == .error)
+      if ← new.allM fun m => return (← m.data.toString).startsWith "fail to show termination for" then
+        modify ({ · with messages := messages0 })
+        throwError note
     return false
   for e in entries do
     modifyEnv fun env => liftedFunExt.addEntry env e
