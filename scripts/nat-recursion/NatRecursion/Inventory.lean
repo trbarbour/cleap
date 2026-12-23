@@ -59,6 +59,11 @@ def safe (c : ConstantInfo) : Bool := !(c.isUnsafe || c.isPartial)
 def moduleOf (env : Environment) (n : Name) : Name :=
   ((env.getModuleIdxFor? n).bind fun i => env.header.moduleNames[i.toNat]?).getD .anonymous
 
+/-- Whether the source has a place where `n` is declared. What the compiler makes beside a declaration, a matcher or
+an equation, has none; what somebody wrote has one, whatever its name looks like. -/
+def isWritten (env : Environment) (n : Name) : Bool :=
+  [OLeanLevel.exported, .server, .private].any fun level => (declRangeExt.find? (level := level) env n).isSome
+
 def bodyOf? : ConstantInfo → Option Expr
   | .defnInfo d => some d.value
   | .thmInfo t => some t.value
@@ -186,19 +191,23 @@ structure Row where
   axioms : List String
   statement : UInt64
   body : UInt64
+  /-- `isWritten`. -/
+  written : Bool
   deriving Inhabited
 
 def Row.text (r : Row) : String :=
-  "\t".intercalate [r.name, r.module, r.kind, ",".intercalate r.axioms, toString r.statement, toString r.body]
+  "\t".intercalate [r.name, r.module, r.kind, ",".intercalate r.axioms, toString r.statement, toString r.body,
+    if r.written then "written" else ""]
 
 def Row.parse (l : String) : Except String Row := do
-  let [name, module, kind, axs, s, b] := l.splitOn "\t" | throw s!"not a line of an inventory: {l}"
+  let [name, module, kind, axs, s, b, w] := l.splitOn "\t" | throw s!"not a line of an inventory: {l}"
   let (some s, some b) := (s.toNat?, b.toNat?) | throw s!"not a line of an inventory: {l}"
+  unless w.isEmpty || w == "written" do throw s!"not a line of an inventory: {l}"
   return { name, module, kind, axioms := if axs.isEmpty then [] else axs.splitOn ",", statement := s.toUInt64
-           body := b.toUInt64 }
+           body := b.toUInt64, written := !w.isEmpty }
 
-def rowOf (c : ConstantInfo) (module : Name) (axioms : List Name) : Row :=
+def rowOf (c : ConstantInfo) (module : Name) (axioms : List Name) (written : Bool) : Row :=
   { name := encode c.name, module := encode module, kind := kindOf c, axioms := axioms.map encode
-    statement := hashOf c.levelParams c.type, body := ((bodyOf? c).map (hashOf c.levelParams)).getD 0 }
+    statement := hashOf c.levelParams c.type, body := ((bodyOf? c).map (hashOf c.levelParams)).getD 0, written }
 
 end NatRecursion

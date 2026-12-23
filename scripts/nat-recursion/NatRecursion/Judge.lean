@@ -16,7 +16,8 @@ believes no list of what to check: the roots are what the modules declare.
    that it didn't need there. What the baseline doesn't have may use `propext` and `Quot.sound`.
 
 Names that the compiler makes, for matchers and equations, move between versions. They are checked like all others,
-and a missing or changed one is counted apart (`auxiliary`).
+and a missing or changed one is counted apart (`auxiliary`). Such a name isn't enough: what has a place in the source,
+here or in the baseline, was written by somebody and is excused from nothing.
 -/
 
 open Lean
@@ -96,8 +97,8 @@ def operatorFault (arm : Arm) (tree release : Source) : Option String :=
 
 /-! ## The verdict -/
 
-/-- Compiler-made: the last component, or one before it, is of a kind that Lean numbers or reserves. -/
-def isAuxiliary (n : Name) : Bool :=
+/-- The last component, or one before it, is of a kind that Lean numbers or reserves. Somebody may write one too. -/
+def looksMade (n : Name) : Bool :=
   let made (s : String) := s.startsWith "_" || ["match_", "eq_", "congr_eq_", "proof_"].any fun p =>
     s.startsWith p && (s.drop p.length).toString.any Char.isDigit
   let parts := n.components.filterMap fun | .str _ s => some s | _ => none
@@ -145,6 +146,8 @@ structure Input where
   /-- The release's core. -/
   release : Source
   isCore : Name → Bool
+  /-- Has a place in the source (`isWritten`). -/
+  written : Name → Bool
   roots : Array (Name × Name)
   baseline : Std.HashMap String Row
   /-- Which modules are in question: a baseline row of another module isn't missed. -/
@@ -165,7 +168,7 @@ def readOver (src : Source) (names : Array Name) (baseline : Std.HashMap String 
     match baseline[encode c.name]? with
     | none => none
     | some b =>
-      let r := rowOf c .anonymous []
+      let r := rowOf c .anonymous [] false
       if r.body != b.body || r.statement != b.statement then some c.name else none
   (changed, dependents users changed, dependents users #[replaced])
 
@@ -208,7 +211,7 @@ def judge (i : Input) : IO Report := do
   let mut judged := #[]
   for (n, m) in i.roots do
     let some c := tree n | continue
-    let row := rowOf c m (axiomsOf reach n)
+    let row := rowOf c m (axiomsOf reach n) (i.written n)
     let old := i.baseline[row.name]?
     let budget := (old.map (·.axioms)).getD policy
     let outcome : Outcome :=
@@ -217,12 +220,13 @@ def judge (i : Input) : IO Report := do
       else if old.any (·.statement != row.statement) then .changed
       else if row.axioms.any (!budget.contains ·) then if old.isSome then .gains else .newGains
       else if old.isSome then .kept else .newName
-    judged := judged.push { name := n, module := m, auxiliary := isAuxiliary n, outcome, row, baseline := old
+    judged := judged.push { name := n, module := m, outcome, row, baseline := old
+                            auxiliary := looksMade n && !row.written && !old.any (·.written)
                             readOver := c.type.getUsedConstants.any over.contains
                             restsOnReplaced := c.type.getUsedConstants.any under.contains }
   let have_ : Std.HashSet String := judged.foldl (·.insert ·.row.name) {}
   let missing := i.baselineRows.filterMap fun r =>
-    if have_.contains r.name then none else some (r.name, isAuxiliary (decode r.name))
+    if have_.contains r.name then none else some (r.name, looksMade (decode r.name) && !r.written)
   return { judged, core := core ++ made, missing, definitions, state }
 
 /-- An auxiliary with another statement, or that is gone, is a matter of numbering. It must still pass the rest. -/

@@ -69,7 +69,8 @@ def main (args : List String) : IO UInt32 := do
         rows := rows.push row
   let t0 ← IO.monoMsNow
   let input : Input :=
-    { arm, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n), roots := t.roots
+    { arm, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n)
+      written := isWritten t.env, roots := t.roots
       baseline := table, baselineRows := rows }
   let report ← judge input
   let t1 ← IO.monoMsNow

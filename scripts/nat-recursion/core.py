@@ -3,7 +3,8 @@
     core.py TOOLCHAIN STATE LIMIT PACKAGE ...
 
 A file is compiled when it, or something it imports, isn't in STATE yet. STATE lists what is done, so the program can
-be stopped and started again. LIMIT is in seconds. The compiled files are replaced, never written through, since a
+be stopped and started again. LIMIT is in seconds; with 0 it only says whether all is done. The exit code is 0 if all
+is, 1 if a file failed, and 3 if the time ran out first. The compiled files are replaced, never written through, since a
 toolchain made with hard links shares them.
 """
 import sys, re, subprocess, time, os, concurrent.futures as cf
@@ -69,3 +70,5 @@ with cf.ThreadPoolExecutor(4) as pool, open(state, "a") as log:
                 left[u].discard(m)
                 if not left[u]: ready.append(u)
 print(f"{len(done)} of {len(files)} done, {len(failed)} failed, {time.time() - start:.0f} s")
+if failed: sys.exit(1)
+if len(done & files.keys()) != len(files): sys.exit(3)

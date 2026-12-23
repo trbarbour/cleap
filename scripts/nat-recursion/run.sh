@@ -66,6 +66,7 @@ core)
   fi
   python3 "$here/core.py" "$out/toolchain" "$out/core.state" "${4:-3000}" Init Std Lean ;;
 trees)
+  python3 "$here/core.py" "$out/toolchain" "$out/core.state" 0 Init Std Lean  # stops here unless all of it is there
   for a in release rebuilt; do
     [ -e "$out/$a" ] && continue
     mkdir "$out/$a.new"; git -C "$repo" archive "$revision" | tar -x -C "$out/$a.new"
@@ -81,8 +82,9 @@ trees)
   conversion changed
   # The production audit, with production's own limits. One test recurses on a pair of measures on purpose.
   (cd "$out/rebuilt" && with changed lake exe audit > "$out/audit.log" 2>&1) || true
-  grep '^audit: [0-9]* violation(s) in [0-9]* declarations$' "$out/audit.log"
-  if grep '^R\|^T\|^L' "$out/audit.log" | grep -v '^R9 classical: Cleap.Tests.BodyUses.onPair.eq_def:'; then exit 1; fi ;;
+  # Every violation that it counts must be one of that test's, of which there are three.
+  grep '^audit: 3 violation(s) in [0-9]* declarations$' "$out/audit.log"
+  [ "$(grep -c '^R9 classical: Cleap.Tests.BodyUses.onPair.eq_def: ' "$out/audit.log")" = 3 ] ;;
 judge)
   base="$(cd "$4" && pwd)"
   [ "$(git -C "$base" rev-parse HEAD)" = "$revision" ] && git -C "$base" diff --quiet HEAD ||

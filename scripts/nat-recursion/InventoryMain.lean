@@ -19,7 +19,8 @@ def main (args : List String) : IO UInt32 := do
     let (_, found) := graph t.env.find? names
     for c in found.qsort (fun a b => Name.lt a.name b.name) do
       if safe c && (mine.contains c.name || isCore (moduleOf t.env c.name)) then
-        (h.putStrLn (rowOf c (moduleOf t.env c.name) (axiomsOf reach c.name)).text : IO _)
+        (h.putStrLn (rowOf c (moduleOf t.env c.name) (axiomsOf reach c.name)
+          (isWritten t.env c.name)).text : IO _)
     (h.flush : IO _)
     IO.println s!"{modules.size} modules read, {names.size} constants, {t.copies.size} further proofs"
   match ← go.run with

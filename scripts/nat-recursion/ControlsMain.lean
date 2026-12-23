@@ -138,6 +138,17 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
     { name := "the baseline's statement altered", expected := "half_le has another statement"
       input := row half.name fun r => { r with statement := r.statement + 1 }
       holds := fun r => outcomeOf r half.name == some .changed },
+    { name := "a written theorem with a name like the compiler's, its statement altered"
+      expected := "_own has another statement"
+      input := row (clients "_own") fun r => { r with statement := r.statement + 1 }
+      holds := fun r => outcomeOf r (clients "_own") == some .changed },
+    { name := "the same theorem gone from the tree", expected := "_own is missing"
+      input := { on changed with roots := base.roots.filter (·.1 != clients "_own") }
+      holds := fun r => r.missing.contains (encode (clients "_own"), false) },
+    { name := "the compiler's own matcher with another statement", accepted := true
+      expected := "accepted, as a matter of numbering"
+      input := row (.str (clients "step") "match_1") fun r => { r with statement := r.statement + 1 }
+      holds := fun r => outcomeOf r (.str (clients "step") "match_1") == some .changed },
     { name := "a smaller budget in the baseline", expected := "half_le is over its budget"
       input := row half.name fun r => { r with axioms := [] }
       holds := fun r => outcomeOf r half.name == some .gains },
@@ -187,6 +198,7 @@ def main (args : List String) : IO UInt32 := do
     | .ok row => table := table.insert row.name row; rows := rows.push row
     | .error e => IO.eprintln e; return 1
   let base : Input := { arm := .stock, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n)
+                        written := isWritten t.env
                         roots := t.roots, baseline := table, baselineRows := rows }
   match controls t.env.find? base with
   | .error e => IO.eprintln e; return 1

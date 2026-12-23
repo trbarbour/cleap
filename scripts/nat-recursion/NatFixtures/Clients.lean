@@ -30,6 +30,9 @@ theorem both (p : Nat → Prop) (h : ∃ n, p n) : ∃ n, p n ∧ n / 2 ≤ n :=
 
 inductive Size | small | big (n : Nat)
 
+/-- Written here, though the compiler gives such names to its own. -/
+theorem _own (n : Nat) : n + 0 = n := rfl
+
 /-! ## A client of the operator itself, with a motive that depends on the number -/
 
 def step (n : Nat) (ih : ∀ m, m < n → { l : List Nat // l.length = m }) : { l : List Nat // l.length = n } :=
