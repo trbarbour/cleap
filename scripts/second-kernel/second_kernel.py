@@ -39,7 +39,7 @@ HERE: Final = Path(__file__).resolve().parent
 TREE: Final = HERE.parent.parent
 CHECK: Final = TREE / ".lake" / "build" / "bin" / "export-check"
 ACCEPTED: Final = re.compile(r"^con-ron: accepted (\d+) declarations \(--verified\)$", re.M)
-# One record of the text is one declaration sent to a kernel; the quotient's four constants are one.
+# One record of the text is one declaration sent to a kernel, but for the quotient (`records`).
 DECLINED: Final = re.compile(r"^con-ron: inmodel declined (\S+): (.*)$", re.M)
 CENSUS: Final = re.compile(r"^con-ron: inmodel census: \d+ modelled, (\d+) declined ", re.M)
 NAME: Final = re.compile(rb'^\{"in":(\d+),"(?:str|num)":\{(?:"i":(\d+),)?"pre":(\d+)(?:,"str":("(?:[^"\\]|\\.)*"))?\}\}$')
@@ -83,7 +83,8 @@ def ran(command: Sequence[str], out: Path | None = None, exits: int = 0, **setti
             done = subprocess.run(command, stdout=f, stderr=subprocess.PIPE, text=True, check=False, env=env)
     said = ((done.stdout or "") + done.stderr).strip()
     if done.returncode != exits:
-        raise Failed(f"{Path(command[0]).name}: exit {done.returncode}\n{said[-3000:]}")
+        brief = "\n".join(line if len(line) <= 400 else line[:400] + " ..." for line in said.splitlines()[:40])
+        raise Failed(f"{Path(command[0]).name}: exit {done.returncode}\n{brief}")
     return said
 
 
@@ -129,15 +130,21 @@ def without(export: Path, left: frozenset[str], into: Path) -> int:
 
 
 def records(export: Path) -> int:
-    """The declarations of an export."""
+    """The declarations of an export, as `con-ron` counts them: the quotient's four constants and `Quot.sound`, whose
+    statement it compares with its own, are one."""
     n, quot = 0, False
+    quot_name = sound_name = b""
     with export.open("rb") as f:
         for line in f:
+            if line.endswith(b',"str":{"pre":0,"str":"Quot"}}\n'):
+                quot_name = line[6:line.index(b",")]
+            elif quot_name and line.endswith(b',"str":{"pre":' + quot_name + b',"str":"sound"}}\n'):
+                sound_name = line[6:line.index(b",")]
             if (m := RECORD.match(line)) is None:
                 continue
             if m.group(1) == b"quot":
                 quot = True
-            else:
+            elif not (m.group(1) == b"axiom" and sound_name and b'"name":' + sound_name + b"," in line):
                 n += 1
     return n + quot
 
@@ -335,6 +342,13 @@ def self_test() -> None:
         # Another version of Lean.
         alter('"githash":"', '"githash":"0')
         refused("another Lean", compared, "not an export by Lean")
+        # The quotient: con-ron counts its axiom with it, and refuses another statement under that name.
+        ran([tool("leanexport"), "Init.Core", "--", "Quot.sound"], whole)
+        assert records(whole) == 2 and "accepted 2" in con_ron(whole)
+        good = whole.read_text(encoding="utf-8")
+        [(line, kept)] = re.findall(r'^(\{"axiom":.*"type":(\d+).*\})$', good, re.M)
+        alter(line, line.replace(f'"type":{kept}', f'"type":{int(kept) - 1}'))
+        refused("another statement of Quot.sound", lambda: con_ron(bad), "quotient soundness axiom mismatch")
     print("second_kernel: self-test passed")
 
 
