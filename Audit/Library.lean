@@ -80,6 +80,7 @@ def runtimeModules : List Entry := [
     (`KicsLean.Constrained, ""),
     (`KicsLean.Core, ""),
     (`KicsLean.Cost, ""),
+    (`KicsLean.CountDerivations, "a count is the number of derivations (step C5)"),
     (`KicsLean.Counters, ""),
     (`KicsLean.DeliveryPolicy, ""),
     (`KicsLean.DepthFirst, ""),
