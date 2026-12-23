@@ -139,4 +139,15 @@ theorem y2_b2_open :
 /-- info: 'Cleap.Tests.SolverProgress.not_progress' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms not_progress
 
+/-! ## The axioms of the converted files (pinned)
+
+Moved from `KicsLean.RefSolver`: `#print axioms` is refused in a file with a `module` header (step I18). -/
+
+/-- info: 'KicsLean.Linear.refSolver_staged' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.refSolver_staged
+/-- info: 'KicsLean.Linear.refSolverC_staged' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.refSolverC_staged
+/-- info: 'KicsLean.Linear.refSolverC_not_progress' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.Linear.refSolverC_not_progress
+
 end Cleap.Tests.SolverProgress

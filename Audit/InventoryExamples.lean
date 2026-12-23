@@ -396,6 +396,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Grounding, ""),
     (`Cleap.Tests.I14Narrow, "step I14 E2: a pair query declared without the owner's public module"),
     (`Cleap.Tests.I15Client, ""),
+    (`Cleap.Tests.I18Client, ""),
+    (`Cleap.Tests.I18Run, ""),
     (`Cleap.Tests.IndexedRounds, ""),
     (`Cleap.Tests.IntervalCloser, ""),
     (`Cleap.Tests.IntervalRefine, ""),

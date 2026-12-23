@@ -375,6 +375,8 @@ import Cleap.Tests.Fairness
 import Cleap.Tests.Grounding
 import Cleap.Tests.I14Narrow
 import Cleap.Tests.I15Client
+import Cleap.Tests.I18Client
+import Cleap.Tests.I18Run
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine

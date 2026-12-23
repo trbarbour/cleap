@@ -26,22 +26,32 @@ def statesBodyOf? (n : Name) : Option Name :=
   | .str f s => if s == "eq_def" || s == "eq_unfold" || (s.startsWith "eq_" && (s.drop 3).isNat) then some f else none
   | _ => none
 
-/-- The hidden definitions whose bodies the file states all the same (step I15.3): an equation lemma of a constant
-that the file shows as an axiom, or doesn't show, as it doesn't a private one. -/
-def leaks (data : ModuleData) : Array Name :=
-  let shown : NameSet := data.constants.foldl (init := {}) fun s c => if c matches .axiomInfo _ then s else s.insert c.name
+/-- The constants that a file shows with their bodies, or that have none by their kind. -/
+def shownIn (data : ModuleData) : Array Name :=
+  data.constants.filterMap fun c => if c matches .axiomInfo _ then none else some c.name
+
+/-- The equation lemmas of `data` that give away a hidden body (step I15.3): of a constant that is not in `shown`.
+`shown` is what all the files read show, and what Lean's own `Init` does: a client may state the body of another
+module's **exposed** definition, by the same kind of lemma (step I18). -/
+def leaks (shown : Name → Bool) (data : ModuleData) : Array Name :=
   data.constants.filterMap fun c => do
     let f ← statesBodyOf? c.name
-    guard (!shown.contains f && !shown.contains (privateToUserName f))
+    guard (!shown f && !shown (privateToUserName f))
     return c.name
 
 def main (args : List String) : IO UInt32 := do
   if let "--leaks" :: files := args then
-    let mut found := false
+    initSearchPath (← findSysroot)
+    let core ← importModules #[{ module := `Init }] {} (loadExts := false)
+    let mut read : Array (String × ModuleData) := #[]
     for file in files do
       let (data, _) ← readModuleData file
       unless data.isModule do IO.eprintln s!"{file}: not compiled from a file with a `module` header"; return 2
-      for n in leaks data do
+      read := read.push (file, data)
+    let ours : NameSet := read.foldl (fun s (_, data) => (shownIn data).foldl (·.insert ·) s) {}
+    let mut found := false
+    for (file, data) in read do
+      for n in leaks (fun f => ours.contains f || core.contains f) data do
         found := true
         IO.println s!"{file}: {n}"
     return if found then 1 else 0

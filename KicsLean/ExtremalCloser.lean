@@ -1,5 +1,8 @@
-import KicsLean.IntervalRefine
-theorem CleapLibraryModule.KicsLean.ExtremalCloser.runtime : True := trivial
+module
+
+public import KicsLean.IntervalRefine
+
+public theorem CleapLibraryModule.KicsLean.ExtremalCloser.runtime : True := trivial
 
 /-!
 # KicsLean.ExtremalCloser: the extremal closer, and refutation progress (step K4, parts K4.2, K4.3)
@@ -28,7 +31,11 @@ doc/TASK-K4.md L6, L7, A4, A5; doc/DESIGN.md D40.
 `n²` pairs before taking the head (Lean is strict), each with two list lookups, so it reads
 `n²(n + 1)` list cells. The extremal closer reads each atom once (`xVisits ≤ n`); its table is a
 function, so a lookup costs one comparison per earlier update of the table.
+
+**What this module promises** (step I18, N3): its laws, and no body. No module unfolds one.
 -/
+
+public section
 
 namespace KicsLean.Linear
 
@@ -104,13 +111,25 @@ def xVisits : Nat → XTable → List Atom → Nat
     | some _ => 1
     | none => 1 + xVisits (i + 1) (T.add i a) as
 
+private theorem xGo_cons (i : Nat) (T : XTable) (a : Atom) (as : List Atom) : xGo i T (a :: as) =
+    match (T.add i a).check a with
+    | some c => some c
+    | none => xGo (i + 1) (T.add i a) as := rfl
+
+private theorem xVisits_cons (i : Nat) (T : XTable) (a : Atom) (as : List Atom) : xVisits i T (a :: as) =
+    match (T.add i a).check a with
+    | some _ => 1
+    | none => 1 + xVisits (i + 1) (T.add i a) as := rfl
+
 theorem xVisits_le : ∀ (i : Nat) (T : XTable) (Γ : List Atom), xVisits i T Γ ≤ Γ.length
   | _, _, [] => Nat.le_refl 0
   | i, T, a :: as => by
-    simp only [xVisits, List.length_cons]
+    simp only [xVisits_cons, List.length_cons]
     split
     · omega
-    · have := xVisits_le (i + 1) (T.add i a) as; omega
+    · have := xVisits_le (i + 1) (T.add i a) as
+      show 1 + xVisits (i + 1) (T.add i a) as ≤ as.length + 1
+      omega
 
 /-! ## Soundness of the table: every entry is an atom's bound -/
 
@@ -125,7 +144,7 @@ theorem keepU_cases (i : Nat) (m u : Int) (x : XB) :
   | none => exact .inl rfl
   | some p =>
     obtain ⟨j, m₀, u₀⟩ := p
-    simp only [keepU]
+    dsimp only [keepU]
     split
     · exact .inl rfl
     · exact .inr rfl
@@ -136,7 +155,7 @@ theorem keepL_cases (i : Nat) (m l : Int) (x : XB) :
   | none => exact .inl rfl
   | some p =>
     obtain ⟨j, m₀, l₀⟩ := p
-    simp only [keepL]
+    dsimp only [keepL]
     split
     · exact .inl rfl
     · exact .inr rfl
@@ -144,7 +163,7 @@ theorem keepL_cases (i : Nat) (m l : Int) (x : XB) :
 theorem XSound.add {Γ : List Atom} {T : XTable} {i : Nat} {a : Atom} (h : XSound Γ T)
     (ha : nth Γ i = some a) : XSound Γ (T.add i a) := by
   refine ⟨fun k j m u hk => ?_, fun k j m l hk => ?_⟩
-  · simp only [XTable.add, updU] at hk
+  · dsimp only [XTable.add, updU] at hk
     cases hu : upperB a with
     | none => rw [hu] at hk; exact h.1 _ _ _ _ hk
     | some p =>
@@ -160,7 +179,7 @@ theorem XSound.add {Γ : List Atom} {T : XTable} {i : Nat} {a : Atom} (h : XSoun
           exact ⟨a, ha, hu⟩
         · exact h.1 _ _ _ _ hk
       · rw [ite_eq_right hkk] at hk; exact h.1 _ _ _ _ hk
-  · simp only [XTable.add, updL] at hk
+  · dsimp only [XTable.add, updL] at hk
     cases hl : lowerB a with
     | none => rw [hl] at hk; exact h.2 _ _ _ _ hk
     | some p =>
@@ -211,7 +230,7 @@ theorem xGo_sound (Γ : List Atom) : ∀ (pre as : List Atom) (T : XTable), Γ =
   | pre, a :: as, T, hΓ, hT, c, h => by
     have ha : nth Γ pre.length = some a := by simp [nth_eq, hΓ]
     have hT' := hT.add ha
-    simp only [xGo] at h
+    simp only [xGo_cons] at h
     split at h
     · rename_i c' hc'
       simp only [Option.some.injEq] at h
@@ -245,7 +264,7 @@ theorem keepU_le (i : Nat) (m u : Int) (x : XB) :
   | none => exact ⟨i, m, u, rfl, Int.le_refl u⟩
   | some p =>
     obtain ⟨j, m₀, u₀⟩ := p
-    simp only [keepU]
+    dsimp only [keepU]
     split
     · exact ⟨i, m, u, rfl, Int.le_refl u⟩
     · exact ⟨j, m₀, u₀, rfl, by omega⟩
@@ -253,7 +272,7 @@ theorem keepU_le (i : Nat) (m u : Int) (x : XB) :
 theorem keepU_le_old (i : Nat) (m u : Int) {x : XB} {j : Nat} {m₀ u₀ : Int}
     (hx : x = some (j, m₀, u₀)) : ∃ i' m' u', keepU i m u x = some (i', m', u') ∧ u' ≤ u₀ := by
   subst hx
-  simp only [keepU]
+  dsimp only [keepU]
   split
   · exact ⟨i, m, u, rfl, by omega⟩
   · exact ⟨j, m₀, u₀, rfl, Int.le_refl _⟩
@@ -264,7 +283,7 @@ theorem keepL_le (i : Nat) (m l : Int) (x : XB) :
   | none => exact ⟨i, m, l, rfl, Int.le_refl l⟩
   | some p =>
     obtain ⟨j, m₀, l₀⟩ := p
-    simp only [keepL]
+    dsimp only [keepL]
     split
     · exact ⟨i, m, l, rfl, Int.le_refl l⟩
     · exact ⟨j, m₀, l₀, rfl, by omega⟩
@@ -272,7 +291,7 @@ theorem keepL_le (i : Nat) (m l : Int) (x : XB) :
 theorem keepL_le_old (i : Nat) (m l : Int) {x : XB} {j : Nat} {m₀ l₀ : Int}
     (hx : x = some (j, m₀, l₀)) : ∃ i' m' l', keepL i m l x = some (i', m', l') ∧ l₀ ≤ l' := by
   subst hx
-  simp only [keepL]
+  dsimp only [keepL]
   split
   · exact ⟨i, m, l, rfl, by omega⟩
   · exact ⟨j, m₀, l₀, rfl, Int.le_refl _⟩
@@ -333,19 +352,22 @@ theorem XTable.add_up_self (T : XTable) (i : Nat) {a : Atom} {k : Nat} {m u : In
     (hu : upperB a = some (k, m, u)) :
     ∃ i' m' u', (T.add i a).up k = some (i', m', u') ∧ u' ≤ u := by
   show ∃ i' m' u', updU T.up i a k = some (i', m', u') ∧ u' ≤ u
-  simp only [updU, hu, ite_true]
+  dsimp only [updU]
+  simp only [hu, ite_true]
   exact keepU_le i m u _
 
 theorem XTable.add_lw_self (T : XTable) (i : Nat) {a : Atom} {k : Nat} {m l : Int}
     (hl : lowerB a = some (k, m, l)) :
     ∃ i' m' l', (T.add i a).lw k = some (i', m', l') ∧ l ≤ l' := by
   show ∃ i' m' l', updL T.lw i a k = some (i', m', l') ∧ l ≤ l'
-  simp only [updL, hl, ite_true]
+  dsimp only [updL]
+  simp only [hl, ite_true]
   exact keepL_le i m l _
 
 theorem XTable.cross_of_ne (T T' : XTable) {k : Nat} (hu : T'.up k = T.up k) (hl : T'.lw k = T.lw k) :
     T'.cross k = T.cross k := by
-  simp only [XTable.cross, hu, hl]
+  dsimp only [XTable.cross]
+  simp only [hu, hl]
 
 theorem XExt.add {pre : List Atom} {T : XTable} (h : XExt pre T) (i : Nat) (a : Atom)
     (hc : (T.add i a).check a = none) : XExt (pre ++ [a]) (T.add i a) := by
@@ -408,7 +430,7 @@ theorem xGo_none : ∀ (as pre : List Atom) (T : XTable), XExt pre T → ∀ i,
     xGo i T as = none → ∃ T', XExt (pre ++ as) T'
   | [], pre, T, h, _, _ => ⟨T, by rw [List.append_nil]; exact h⟩
   | a :: as, pre, T, h, i, hg => by
-    simp only [xGo] at hg
+    simp only [xGo_cons] at hg
     split at hg
     · cases hg
     · rename_i hc
@@ -421,7 +443,8 @@ theorem XExt.not_crossing {Γ : List Atom} {T : XTable} (h : XExt Γ T) : ¬ Cro
   obtain ⟨i', mu, u', hU, hu'⟩ := h.1 a ha k m u hu
   obtain ⟨j', ml, l', hL, hl'⟩ := h.2.1 b hb k m' l hl
   have hx := h.2.2 k
-  simp only [XTable.cross, hU, hL] at hx
+  dsimp only [XTable.cross] at hx
+  simp only [hU, hL] at hx
   rw [ite_eq_left (by omega)] at hx
   cases hx
 
@@ -480,20 +503,10 @@ theorem solveW_closer_eq {c₁ c₂ : List Atom → Option Comb}
     by_cases hx : ∃ c, c₁ Γ = some c ∧ checkClose Γ c = true
     · obtain ⟨x₁, h₁, hk₁⟩ := hx
       obtain ⟨x₂, h₂, hk₂⟩ := (h Γ).mp ⟨x₁, h₁, hk₁⟩
-      simp only [solveW, refSolverC, h₁, h₂, hk₁, hk₂, ite_true]
+      simp only [solveW, refSolverC_close_of h₁ hk₁, refSolverC_close_of h₂ hk₂, hk₁, hk₂, ite_true]
     · have hy : ¬ ∃ c, c₂ Γ = some c ∧ checkClose Γ c = true := fun hy => hx ((h Γ).mpr hy)
-      have e₁ : refSolverC c₁ r Γ = boxStep r Γ := by
-        unfold refSolverC; split
-        · rename_i c hc; split
-          · rename_i hk; exact absurd ⟨c, hc, hk⟩ hx
-          · rfl
-        · rfl
-      have e₂ : refSolverC c₂ r Γ = boxStep r Γ := by
-        unfold refSolverC; split
-        · rename_i c hc; split
-          · rename_i hk; exact absurd ⟨c, hc, hk⟩ hy
-          · rfl
-        · rfl
+      have e₁ : refSolverC c₁ r Γ = boxStep r Γ := refSolverC_boxStep_of (fun c hc hk => hx ⟨c, hc, hk⟩) r
+      have e₂ : refSolverC c₂ r Γ = boxStep r Γ := refSolverC_boxStep_of (fun c hc hk => hy ⟨c, hc, hk⟩) r
       simp only [solveW, e₁, e₂, ih]
 
 /-- **Equal runs.** The extremal and the pairwise closer give equal `solveW` results. -/
@@ -521,12 +534,6 @@ theorem solve_of_close {solver : List Atom → Verdict} {Γ : List Atom} {c : Co
     ∀ f, 1 ≤ f → solve solver f Γ = [.closed]
   | f + 1, _ => by simp only [solve, solveW, hs, hc, ite_true]
 
-/-- On a crossing store the solver with a closer that proposes there closes at once. -/
-theorem refSolverC_close_of {closer : List Atom → Option Comb} {Γ : List Atom} {c : Comb}
-    (h : closer Γ = some c) (hc : checkClose Γ c = true) (r : Nat) :
-    refSolverC closer r Γ = .close c := by
-  simp only [refSolverC, h, hc, ite_true]
-
 /-- **A5.** Refutation progress for the crossing class with the extremal closer, at every radius,
 with threshold `1`: one call. -/
 theorem refProgress_crossing_extremal (r : Nat) :
@@ -550,14 +557,5 @@ theorem refProgress_crossing_interval (r : Nat) :
 crossing store is crossing too. -/
 theorem crossing_cons {Γ : List Atom} (h : Crossing Γ) (a : Atom) : Crossing (a :: Γ) :=
   h.mono fun _ hb => List.mem_cons_of_mem _ hb
-
-/-! ## Pins -/
-
-/-- info: 'KicsLean.Linear.extremal_iff_interval' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms extremal_iff_interval
-/-- info: 'KicsLean.Linear.solveW_extremal_eq_interval' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms solveW_extremal_eq_interval
-/-- info: 'KicsLean.Linear.refProgress_crossing_extremal' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms refProgress_crossing_extremal
 
 end KicsLean.Linear

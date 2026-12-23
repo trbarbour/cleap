@@ -1,4 +1,5 @@
 import KicsLean.RefSolver
+import KicsLean.SolverProgress
 import KicsLean.FairDiscovery
 theorem CleapLibraryModule.KicsLean.LocalDiscovery.runtime : True := trivial
 

@@ -1,5 +1,8 @@
-import KicsLean.SolverProgress
-theorem CleapLibraryModule.KicsLean.RefSolver.runtime : True := trivial
+module
+
+public import KicsLean.Solver
+
+public theorem CleapLibraryModule.KicsLean.RefSolver.runtime : True := trivial
 
 /-!
 # KicsLean.RefSolver: a reference solver with staged progress (step K2, part A1)
@@ -38,7 +41,15 @@ module gives a reference solver that does make progress, with its effort taken a
 
 Soundness is inherited from the driver (`solve_models_iff`, `solve_model_sound`), as for every
 solver: nothing here is trusted.
+
+**What this module promises** (step I18, `doc/TASK-I18.md` N3; `doc/DESIGN.md` L25). It is a Lean `module` and exposes
+no body. A client that is one too has the laws: what the solver answers (`refSolverC_close_of`,
+`refSolverC_boxStep_of`, `refSolverC_cases`, `refSolver_eq`, `boxStep_cases`, `boxStep_unknown_of_lt`), what a bound is
+(`lo_cons`, `hi_cons`, `lowerOf_*`, `upperOf_*`), what `single` reads (`single_dot`, `single_lt`, `single_var`,
+`single_neg_var`) and what the width is (`storeWidth_cons`, `length_le_storeWidth`). A legacy client sees every body.
 -/
+
+public section
 
 namespace KicsLean.Linear
 
@@ -54,11 +65,26 @@ def single : List Int → Option (Nat × Int)
     if c = 0 then (single cs).map fun p => (p.1 + 1, p.2)
     else if cs.all (· == 0) then some (0, c) else none
 
+private theorem single_cons (c : Int) (cs : List Int) : single (c :: cs) =
+    if c = 0 then (single cs).map fun p => (p.1 + 1, p.2)
+    else if cs.all (· == 0) then some (0, c) else none := rfl
+
+theorem storeWidth_cons (a : Atom) (Γ : List Atom) :
+    storeWidth (a :: Γ) = max a.lin.coeffs.length (storeWidth Γ) := by rfl
+
+theorem length_le_storeWidth : ∀ {Γ : List Atom} {a : Atom}, a ∈ Γ →
+    a.lin.coeffs.length ≤ storeWidth Γ
+  | _ :: Γ, a, h => by
+    rw [storeWidth_cons]
+    rcases List.mem_cons.mp h with rfl | h
+    · exact Nat.le_max_left _ _
+    · exact Nat.le_trans (length_le_storeWidth h) (Nat.le_max_right _ _)
+
 theorem single_dot : ∀ (cs : List Int) {i : Nat} {c : Int}, single cs = some (i, c) →
     ∀ ρ : Nat → Int, dot cs ρ = c * ρ i
   | [], _, _, h, _ => nomatch h
   | c₀ :: cs, i, c, h, ρ => by
-    simp only [single] at h
+    simp only [single_cons] at h
     split at h
     · rename_i h0
       obtain ⟨⟨j, c'⟩, hj, he⟩ := Option.map_eq_some_iff.mp h
@@ -73,16 +99,32 @@ theorem single_dot : ∀ (cs : List Int) {i : Nat} {c : Int}, single cs = some (
         simp only [dot, dot_of_all_zero cs _ hz, Int.add_zero]
       · cases h
 
+theorem single_lt : ∀ (cs : List Int) {k : Nat} {c : Int}, single cs = some (k, c) → k < cs.length
+  | [], _, _, h => nomatch h
+  | c₀ :: cs, k, c, h => by
+    simp only [single_cons] at h
+    split at h
+    · obtain ⟨⟨j, c'⟩, hj, he⟩ := Option.map_eq_some_iff.mp h
+      simp only [Prod.mk.injEq] at he
+      obtain ⟨rfl, rfl⟩ := he
+      have := single_lt cs hj
+      simp only [List.length_cons]; omega
+    · split at h
+      · simp only [Option.some.injEq, Prod.mk.injEq] at h
+        obtain ⟨rfl, rfl⟩ := h
+        simp only [List.length_cons]; omega
+      · cases h
+
 theorem single_var : ∀ i : Nat, single (List.replicate i 0 ++ [1]) = some (i, 1)
   | 0 => rfl
   | i + 1 => by
-    simp [List.replicate_succ, single, single_var i]
+    simp [List.replicate_succ, single_cons, single_var i]
 
 theorem single_neg_var : ∀ i : Nat,
     single ((List.replicate i (0 : Int) ++ [1]).map ((-1 : Int) * ·)) = some (i, -1)
   | 0 => rfl
   | i + 1 => by
-    simp only [List.replicate_succ, List.cons_append, List.map_cons, single]
+    simp only [List.replicate_succ, List.cons_append, List.map_cons, single_cons]
     rw [ite_eq_left (by decide)]
     simp only [single_neg_var i, Option.map_some]
 
@@ -116,22 +158,25 @@ def lo (Γ : List Atom) (i : Nat) : Int := Γ.foldr (fun a acc => max (lowerOf r
 /-- The store's upper bound for column `i`, clipped above at `r+1`. -/
 def hi (Γ : List Atom) (i : Nat) : Int := Γ.foldr (fun a acc => min (upperOf r i a) acc) ((r : Int) + 1)
 
+theorem lo_cons (Γ : List Atom) (a : Atom) (j : Nat) : lo r (a :: Γ) j = max (lowerOf r j a) (lo r Γ j) := by rfl
+theorem hi_cons (Γ : List Atom) (a : Atom) (j : Nat) : hi r (a :: Γ) j = min (upperOf r j a) (hi r Γ j) := by rfl
+
 theorem lo_ge : ∀ (Γ : List Atom) (i : Nat), -((r : Int) + 1) ≤ lo r Γ i
   | [], _ => Int.le_refl _
   | a :: Γ, i => by
-    simp only [lo, List.foldr_cons]
+    rw [lo_cons]
     exact Int.le_trans (lo_ge Γ i) (Int.le_max_right _ _)
 
 theorem hi_le : ∀ (Γ : List Atom) (i : Nat), hi r Γ i ≤ (r : Int) + 1
   | [], _ => Int.le_refl _
   | a :: Γ, i => by
-    simp only [hi, List.foldr_cons]
+    rw [hi_cons]
     exact Int.le_trans (Int.min_le_right _ _) (hi_le Γ i)
 
 theorem lowerOf_le {ρ : Nat → Int} {i : Nat} (hi' : -((r : Int) + 1) ≤ ρ i) :
     ∀ a : Atom, a.holds ρ → lowerOf r i a ≤ ρ i
   | .le p, h => by
-    simp only [lowerOf]
+    dsimp only [lowerOf]
     split
     · rename_i j c hs
       split
@@ -143,7 +188,7 @@ theorem lowerOf_le {ρ : Nat → Int} {i : Nat} (hi' : -((r : Int) + 1) ≤ ρ i
       · exact hi'
     · exact hi'
   | .eq p, h => by
-    simp only [lowerOf]
+    dsimp only [lowerOf]
     split
     · rename_i j c hs
       have := single_dot _ hs ρ
@@ -158,7 +203,7 @@ theorem lowerOf_le {ρ : Nat → Int} {i : Nat} (hi' : -((r : Int) + 1) ≤ ρ i
 theorem le_upperOf {ρ : Nat → Int} {i : Nat} (hi' : ρ i ≤ (r : Int) + 1) :
     ∀ a : Atom, a.holds ρ → ρ i ≤ upperOf r i a
   | .le p, h => by
-    simp only [upperOf]
+    dsimp only [upperOf]
     split
     · rename_i j c hs
       split
@@ -170,7 +215,7 @@ theorem le_upperOf {ρ : Nat → Int} {i : Nat} (hi' : ρ i ≤ (r : Int) + 1) :
       · exact hi'
     · exact hi'
   | .eq p, h => by
-    simp only [upperOf]
+    dsimp only [upperOf]
     split
     · rename_i j c hs
       have := single_dot _ hs ρ
@@ -187,7 +232,7 @@ theorem lo_le_of_models {ρ : Nat → Int} {i : Nat} (hi' : -((r : Int) + 1) ≤
     ∀ Γ : List Atom, Models ρ Γ → lo r Γ i ≤ ρ i
   | [], _ => hi'
   | a :: Γ, h => by
-    simp only [lo, List.foldr_cons]
+    rw [lo_cons]
     have h' := Models.cons.mp h
     exact Int.max_le.mpr ⟨lowerOf_le r hi' a h'.1, lo_le_of_models hi' Γ h'.2⟩
 
@@ -195,9 +240,48 @@ theorem le_hi_of_models {ρ : Nat → Int} {i : Nat} (hi' : ρ i ≤ (r : Int) +
     ∀ Γ : List Atom, Models ρ Γ → ρ i ≤ hi r Γ i
   | [], _ => hi'
   | a :: Γ, h => by
-    simp only [hi, List.foldr_cons]
+    rw [hi_cons]
     have h' := Models.cons.mp h
     exact Int.le_min.mpr ⟨le_upperOf r hi' a h'.1, le_hi_of_models hi' Γ h'.2⟩
+
+theorem hi_le_upperOf (k : Nat) : ∀ {Γ : List Atom} {a : Atom}, a ∈ Γ →
+    hi r Γ k ≤ upperOf r k a
+  | _ :: Γ, a, h => by
+    rw [hi_cons]
+    rcases List.mem_cons.mp h with rfl | h
+    · exact Int.min_le_left _ _
+    · exact Int.le_trans (Int.min_le_right _ _) (hi_le_upperOf k h)
+
+theorem lowerOf_le_lo (k : Nat) : ∀ {Γ : List Atom} {a : Atom}, a ∈ Γ →
+    lowerOf r k a ≤ lo r Γ k
+  | _ :: Γ, a, h => by
+    rw [lo_cons]
+    rcases List.mem_cons.mp h with rfl | h
+    · exact Int.le_max_left _ _
+    · exact Int.le_trans (lowerOf_le_lo k h) (Int.le_max_right _ _)
+
+/-! What an atom with one coefficient `1` or `-1` states for that column. -/
+
+theorem upperOf_of_single_one {a : Atom} {k : Nat} (h : single a.lin.coeffs = some (k, 1)) :
+    upperOf r k a = -a.lin.const := by
+  cases a <;> (dsimp only [Atom.lin] at h ⊢; dsimp only [upperOf]; simp only [h, and_self, ite_true])
+
+theorem lowerOf_of_single_neg_one {a : Atom} {k : Nat} (h : single a.lin.coeffs = some (k, -1)) :
+    lowerOf r k a = a.lin.const := by
+  cases a with
+  | le p => dsimp only [Atom.lin] at h ⊢; dsimp only [lowerOf]; simp only [h, and_self, ite_true]
+  | eq p =>
+    dsimp only [Atom.lin] at h ⊢; dsimp only [lowerOf]; simp only [h, true_and]
+    rw [ite_eq_right (by decide), ite_eq_left trivial]
+
+theorem upperOf_eq_of_single_neg_one {p : Lin} {k : Nat} (h : single p.coeffs = some (k, -1)) :
+    upperOf r k (.eq p) = p.const := by
+  dsimp only [upperOf]; simp only [h, true_and]
+  rw [ite_eq_right (by decide), ite_eq_left trivial]
+
+theorem lowerOf_eq_of_single_one {p : Lin} {k : Nat} (h : single p.coeffs = some (k, 1)) :
+    lowerOf r k (.eq p) = -p.const := by
+  dsimp only [lowerOf]; simp only [h, and_self, ite_true]
 
 end Bounds
 
@@ -225,6 +309,25 @@ def refSolverC (closer : List Atom → Option Comb) (r : Nat) (Γ : List Atom) :
 
 /-- **The reference solver** with radius `r`: the box enumeration alone. -/
 def refSolver (r : Nat) : List Atom → Verdict := refSolverC (fun _ => none) r
+
+theorem refSolver_eq (r : Nat) (Γ : List Atom) : refSolver r Γ = boxStep r Γ := by rfl
+
+/-- The solver closes with what its closer proposes, if the checker accepts it. -/
+theorem refSolverC_close_of {closer : List Atom → Option Comb} {Γ : List Atom} {c : Comb}
+    (h : closer Γ = some c) (hc : checkClose Γ c = true) (r : Nat) :
+    refSolverC closer r Γ = .close c := by
+  dsimp only [refSolverC]
+  simp only [h, hc, ite_true]
+
+/-- With no accepted proposal the solver takes the box step. -/
+theorem refSolverC_boxStep_of {closer : List Atom → Option Comb} {Γ : List Atom}
+    (h : ∀ c, closer Γ = some c → checkClose Γ c ≠ true) (r : Nat) :
+    refSolverC closer r Γ = boxStep r Γ := by
+  unfold refSolverC
+  split
+  · rename_i c hc
+    exact ite_eq_right (h c hc)
+  · rfl
 
 theorem refSolverC_cases (closer : List Atom → Option Comb) (r : Nat) (Γ : List Atom) :
     (∃ c, checkClose Γ c = true ∧ refSolverC closer r Γ = .close c) ∨
@@ -264,8 +367,19 @@ theorem boxStep_cases (r : Nat) (Γ : List Atom) :
         cases hb : badCol r Γ i
         · rfl
         · exact absurd (List.any_eq_true.mpr ⟨i, List.mem_range.mpr hi', hb⟩) h
-      simp only [badCol, Bool.or_eq_false_iff, decide_eq_false_iff_not] at h2
+      dsimp only [badCol] at h2
+      simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at h2
       omega
+
+/-- A column whose bounds cross makes the box step answer unknown. -/
+theorem boxStep_unknown_of_lt {r : Nat} {Γ : List Atom} {i : Nat} (hi' : i < storeWidth Γ)
+    (h : hi r Γ i < lo r Γ i) : boxStep r Γ = .unknown := by
+  have hbad : badCol r Γ i = true := by
+    dsimp only [badCol]
+    simp only [Bool.or_eq_true, decide_eq_true_eq]
+    exact .inl (.inl h)
+  unfold boxStep
+  exact ite_eq_left (List.any_eq_true.mpr ⟨i, List.mem_range.mpr hi', hbad⟩)
 
 /-! ## Cells of the clipped box -/
 
@@ -274,10 +388,12 @@ def prodTo (f : Nat → Nat) : Nat → Nat
   | 0 => 1
   | n + 1 => prodTo f n * f n
 
+private theorem prodTo_succ (f : Nat → Nat) (n : Nat) : prodTo f (n + 1) = prodTo f n * f n := rfl
+
 theorem prodTo_congr {f g : Nat → Nat} : ∀ n, (∀ i < n, f i = g i) → prodTo f n = prodTo g n
   | 0, _ => rfl
   | n + 1, h => by
-    simp only [prodTo]
+    simp only [prodTo_succ]
     rw [prodTo_congr n (fun i hi => h i (by omega)), h n (by omega)]
 
 theorem prodTo_split {f f₁ f₂ : Nat → Nat} {i : Nat} (hs : f₁ i + f₂ i = f i)
@@ -285,7 +401,7 @@ theorem prodTo_split {f f₁ f₂ : Nat → Nat} {i : Nat} (hs : f₁ i + f₂ i
     ∀ n, i < n → prodTo f₁ n + prodTo f₂ n = prodTo f n
   | 0, h => absurd h (Nat.not_lt_zero _)
   | n + 1, h => by
-    simp only [prodTo]
+    simp only [prodTo_succ]
     by_cases hn : i = n
     · subst hn
       rw [prodTo_congr i (g := f) (fun j hj => h₁ j (by omega)),
@@ -300,7 +416,7 @@ theorem prodTo_pos {f : Nat → Nat} : ∀ n, (∀ i < n, 0 < f i) → 0 < prodT
 theorem prodTo_zero {f : Nat → Nat} {j : Nat} : ∀ {n}, j < n → f j = 0 → prodTo f n = 0
   | 0, h, _ => absurd h (Nat.not_lt_zero _)
   | n + 1, h, h0 => by
-    simp only [prodTo]
+    simp only [prodTo_succ]
     by_cases hn : j = n
     · subst hn; rw [h0, Nat.mul_zero]
     · rw [prodTo_zero (n := n) (by omega) h0, Nat.zero_mul]
@@ -308,7 +424,7 @@ theorem prodTo_zero {f : Nat → Nat} {j : Nat} : ∀ {n}, j < n → f j = 0 →
 theorem prodTo_le_pow {f : Nat → Nat} {k : Nat} : ∀ n, (∀ i < n, f i ≤ k) → prodTo f n ≤ k ^ n
   | 0, _ => Nat.le_refl _
   | n + 1, h => by
-    simp only [prodTo, Nat.pow_succ]
+    simp only [prodTo_succ, Nat.pow_succ]
     exact Nat.mul_le_mul (prodTo_le_pow n (fun i hi => h i (by omega))) (h n (by omega))
 
 /-- The number of values left for column `i`. -/
@@ -323,29 +439,13 @@ def refFuel (r : Nat) (Γ : List Atom) : Nat := 2 * (2 * r + 3) ^ storeWidth Γ
 theorem vol_le (r : Nat) (Γ : List Atom) : vol r Γ ≤ (2 * r + 3) ^ storeWidth Γ :=
   prodTo_le_pow _ fun i _ => by
     have := lo_ge r Γ i; have := hi_le r Γ i
-    simp only [len]; omega
+    dsimp only [len]; omega
 
 /-! ## A split divides the cells -/
 
-theorem addC_nil_right : ∀ cs : List Int, addC cs [] = cs
-  | [] => rfl
-  | _ :: _ => rfl
-
-theorem split₁_eq (i : Nat) (c : Int) :
-    (splitAtoms i c).1 = .le ⟨List.replicate i 0 ++ [1], -c⟩ := by
-  simp only [splitAtoms, Lin.sub, Lin.add, Lin.scale, Lin.var, Lin.const', List.map_nil,
-    addC_nil_right, Atom.le.injEq, Lin.mk.injEq, true_and]
-  omega
-
-theorem split₂_eq (i : Nat) (c : Int) :
-    (splitAtoms i c).2 = .le ⟨(List.replicate i (0 : Int) ++ [1]).map ((-1 : Int) * ·), c + 1⟩ := by
-  simp only [splitAtoms, Lin.sub, Lin.add, Lin.scale, Lin.var, Lin.const', addC,
-    Atom.le.injEq, Lin.mk.injEq, true_and]
-  omega
-
 theorem storeWidth_cons_le {a : Atom} {Γ : List Atom} (h : a.lin.coeffs.length ≤ storeWidth Γ) :
     storeWidth (a :: Γ) = storeWidth Γ := by
-  simp only [storeWidth, List.foldr_cons]
+  rw [storeWidth_cons]
   exact Nat.max_eq_right h
 
 theorem storeWidth_split₁ {i : Nat} {Γ : List Atom} (hi' : i < storeWidth Γ) (c : Int) :
@@ -364,18 +464,15 @@ section Split
 
 variable (r : Nat) (Γ : List Atom) (i : Nat) (c : Int)
 
-theorem lo_cons (a : Atom) (j : Nat) : lo r (a :: Γ) j = max (lowerOf r j a) (lo r Γ j) := rfl
-theorem hi_cons (a : Atom) (j : Nat) : hi r (a :: Γ) j = min (upperOf r j a) (hi r Γ j) := rfl
-
 theorem lowerOf_split₁ (j : Nat) : lowerOf r j (splitAtoms i c).1 = -((r : Int) + 1) := by
   rw [split₁_eq]
-  simp only [lowerOf, single_var]
+  dsimp only [lowerOf]; simp only [single_var]
   rw [ite_eq_right (fun h => absurd h.2 (by decide))]
 
 theorem upperOf_split₁ (j : Nat) :
     upperOf r j (splitAtoms i c).1 = if i = j then c else (r : Int) + 1 := by
   rw [split₁_eq]
-  simp only [upperOf, single_var]
+  dsimp only [upperOf]; simp only [single_var]
   by_cases h : i = j
   · rw [ite_eq_left (by simp [h]), ite_eq_left h, Int.neg_neg]
   · rw [ite_eq_right (fun h' => h h'.1), ite_eq_right h]
@@ -383,14 +480,14 @@ theorem upperOf_split₁ (j : Nat) :
 theorem lowerOf_split₂ (j : Nat) :
     lowerOf r j (splitAtoms i c).2 = if i = j then c + 1 else -((r : Int) + 1) := by
   rw [split₂_eq]
-  simp only [lowerOf, single_neg_var]
+  dsimp only [lowerOf]; simp only [single_neg_var]
   by_cases h : i = j
   · rw [ite_eq_left (by simp [h]), ite_eq_left h]
   · rw [ite_eq_right (fun h' => h h'.1), ite_eq_right h]
 
 theorem upperOf_split₂ (j : Nat) : upperOf r j (splitAtoms i c).2 = (r : Int) + 1 := by
   rw [split₂_eq]
-  simp only [upperOf, single_neg_var]
+  dsimp only [upperOf]; simp only [single_neg_var]
   rw [ite_eq_right (fun h => absurd h.2 (by decide))]
 
 theorem lo_split₁ (j : Nat) : lo r ((splitAtoms i c).1 :: Γ) j = lo r Γ j := by
@@ -422,21 +519,21 @@ theorem vol_split (hi' : i < storeWidth Γ) (hlt : lo r Γ i < hi r Γ i) :
       vol r Γ ∧
     (0 < vol r Γ → 0 < vol r ((splitAtoms i (lo r Γ i)).1 :: Γ) ∧
       0 < vol r ((splitAtoms i (lo r Γ i)).2 :: Γ)) := by
-  simp only [vol, storeWidth_split₁ hi', storeWidth_split₂ hi']
+  dsimp only [vol]; simp only [storeWidth_split₁ hi', storeWidth_split₂ hi']
   have hl₁ : ∀ j, len r ((splitAtoms i (lo r Γ i)).1 :: Γ) j =
       if i = j then 1 else len r Γ j := fun j => by
-    simp only [len, lo_split₁, hi_split₁]
+    dsimp only [len]; simp only [lo_split₁, hi_split₁]
     split
     · rename_i h; subst h; omega
     · rfl
   have hl₂ : ∀ j, len r ((splitAtoms i (lo r Γ i)).2 :: Γ) j =
       if i = j then (hi r Γ i - lo r Γ i).toNat else len r Γ j := fun j => by
-    simp only [len, lo_split₂, hi_split₂]
+    dsimp only [len]; simp only [lo_split₂, hi_split₂]
     split
     · rename_i h; subst h; omega
     · rfl
   refine ⟨prodTo_split (i := i) ?_ (fun j hj => ?_) (fun j hj => ?_) _ hi', fun hp => ⟨?_, ?_⟩⟩
-  · rw [hl₁, hl₂]; simp only [ite_true, len]; omega
+  · rw [hl₁, hl₂]; dsimp only [len]; simp only [ite_true]; omega
   · rw [hl₁, ite_eq_right (Ne.symm hj)]
   · rw [hl₂, ite_eq_right (Ne.symm hj)]
   · refine prodTo_pos _ fun j hj => ?_
@@ -470,14 +567,8 @@ theorem solveW_le (solver : List Atom → Verdict) :
     · exact Nat.le_succ b
 
 /-- Every atom of a store mentions only columns below its width. -/
-theorem atomsWithin_storeWidth : ∀ Γ : List Atom, atomsWithin (storeWidth Γ) Γ = true
-  | [] => rfl
-  | a :: Γ => by
-    have ih := atomsWithin_storeWidth Γ
-    simp only [atomsWithin, List.all_cons, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true]
-      at ih ⊢
-    simp only [storeWidth, List.foldr_cons] at ih ⊢
-    exact ⟨Nat.le_max_left _ _, fun b hb => Nat.le_trans (ih b hb) (Nat.le_max_right _ _)⟩
+theorem atomsWithin_storeWidth (Γ : List Atom) : atomsWithin (storeWidth Γ) Γ = true :=
+  atomsWithin_iff.mpr fun _ ha => length_le_storeWidth ha
 
 /-- The point a model in the box pins, as a list, models the store. -/
 theorem checkModel_point {r : Nat} {Γ : List Atom} {ρ : Nat → Int} (hm : Models ρ Γ)
@@ -488,8 +579,7 @@ theorem checkModel_point {r : Nat} {Γ : List Atom} {ρ : Nat → Int} (hm : Mod
       simp only [envOf, nthD_eq, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hk,
         Option.map_some, Option.getD_some]
       exact hpt k hk
-  have := (models_congr (atomsWithin_storeWidth Γ) hagree).mpr hm
-  exact List.all_eq_true.mpr fun a ha => decide_eq_true (this a ha)
+  exact checkModel_iff.mpr ((models_congr (atomsWithin_storeWidth Γ) hagree).mpr hm)
 
 /-- **Exploration.** On a store whose clipped box has `V ≥ 1` cells, a budget of `2V - 1` calls
 is enough: the driver gives back at least the rest, and if a model lies in `[-r, r]` on every
@@ -514,7 +604,8 @@ theorem ref_explore (closer : List Atom → Option Comb) (r : Nat) :
       have h1 := lo_le_of_models r (i := i) (by have := hbox i hi'; omega) Γ hm
       have h2 := le_hi_of_models r (i := i) (by have := hbox i hi'; omega) Γ hm
       have := hbox i hi'
-      simp only [badCol, Bool.or_eq_true, decide_eq_true_eq] at hbad
+      dsimp only [badCol] at hbad
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at hbad
       omega
     · obtain ⟨hsum, hpos⟩ := vol_split r Γ i hi' hlt
       obtain ⟨hp₁, hp₂⟩ := hpos hv
@@ -569,9 +660,9 @@ theorem refSolverC_staged (closer : List Atom → Option Comb) {r : Nat} {Γ : L
   have hv : 0 < vol r Γ := prodTo_pos _ fun i hi' => by
     have h1 := lo_le_of_models r (i := i) (by have := hb i hi'; omega) Γ hm
     have h2 := le_hi_of_models r (i := i) (by have := hb i hi'; omega) Γ hm
-    simp only [len]; omega
+    dsimp only [len]; omega
   have := vol_le r Γ
-  simp only [refFuel] at hf
+  dsimp only [refFuel] at hf
   obtain ⟨m, Δ, hl⟩ := (ref_explore closer r f f Γ hv (by omega) (Nat.le_refl f)).2 ρ hm hb
   exact findSome?_model hl
 
@@ -606,13 +697,14 @@ theorem solve_of_unknown {solver : List Atom → Verdict} {Γ : List Atom} (h : 
 def eqStore (n : Int) : List Atom := [.eq ⟨[1], -n⟩]
 
 theorem eqStore_lo (r : Nat) : lo r (eqStore ((r : Int) + 1)) 0 = (r : Int) + 1 := by
-  simp [lo, eqStore, lowerOf, single]
+  show max (-(-((r : Int) + 1))) (-((r : Int) + 1)) = _
   omega
 
 /-- The store `x = r + 1` is satisfiable. -/
 theorem eqStore_sat (r : Nat) : ∃ ρ, Models ρ (eqStore ((r : Int) + 1)) :=
   ⟨fun _ => (r : Int) + 1, fun a ha => by
-    simp only [eqStore, List.mem_singleton] at ha
+    dsimp only [eqStore] at ha
+    simp only [List.mem_singleton] at ha
     subst ha
     simp only [Atom.holds, Lin.eval, dot]
     omega⟩
@@ -620,7 +712,8 @@ theorem eqStore_sat (r : Nat) : ∃ ρ, Models ρ (eqStore ((r : Int) + 1)) :=
 theorem eqStore_unknown (closer : List Atom → Option Comb) (r : Nat) :
     refSolverC closer r (eqStore ((r : Int) + 1)) = .unknown := by
   have hb : badCol r (eqStore ((r : Int) + 1)) 0 = true := by
-    simp only [badCol, eqStore_lo, Bool.or_eq_true, decide_eq_true_eq]
+    dsimp only [badCol]
+    simp only [eqStore_lo, Bool.or_eq_true, decide_eq_true_eq]
     omega
   rcases refSolverC_cases closer r (eqStore ((r : Int) + 1)) with ⟨c, hc, -⟩ | hs
   · obtain ⟨ρ, hρ⟩ := eqStore_sat r
@@ -642,15 +735,5 @@ theorem refSolverC_not_progress (closer : List Atom → Option Comb) (r : Nat) :
 
 theorem refSolver_not_progress (r : Nat) : ¬ Progress (refSolver r) :=
   refSolverC_not_progress _ r
-
-/-! ## Pins -/
-
-
-/-- info: 'KicsLean.Linear.refSolver_staged' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms refSolver_staged
-/-- info: 'KicsLean.Linear.refSolverC_staged' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms refSolverC_staged
-/-- info: 'KicsLean.Linear.refSolverC_not_progress' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms refSolverC_not_progress
 
 end KicsLean.Linear
