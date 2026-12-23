@@ -42,6 +42,9 @@ answersText =
   & numbers "ignore-coin" 9 ignoredCoinᴸ
   & numbers "ignore-failure" 9 ignoredFailureᴸ
   & line "let-x=coin-in-(x,x)" showPair (search 9 [] (observePair (sharedPairᴸ [])))
+  & numbers "let-x=failure-in-1" 9 unusedFailureᴸ
+  & line "(coin,coin)" showPair (search 9 [] (observePair (freshPairᴸ [])))
+  & line "let-x=(0?0)-in-(x,x)" showPair (search 9 [] (observePair (twoWayPairᴸ [])))
   & numbers "double-coin" 9 sharedByCallᴸ
   & numbers "twice-coin" 9 doubleRecᴸ
   & numbers "upTo-3" 9 upToThreeᴸ

@@ -77,4 +77,5 @@ generated : List String
 generated = shown Natᴸ ∷ shown Pairᴸ ∷ shown coinᴸ ∷ shown oneᴸ ∷ shown _+ᴸ_ ∷ shown upToᴸ
   ∷ shown twiceᴸ ∷ shown doubleᴸ ∷ shown sharedCoinᴸ ∷ shown freshCoinsᴸ ∷ shown sharedByCallᴸ
   ∷ shown ignoredCoinᴸ ∷ shown ignoredFailureᴸ ∷ shown sharedPairᴸ ∷ shown doubleRecᴸ
-  ∷ shown contractedᴸ ∷ shown differentBindersᴸ  ∷ shown upToThreeᴸ ∷ shown failedSumᴸ ∷ []
+  ∷ shown contractedᴸ ∷ shown differentBindersᴸ ∷ shown unusedFailureᴸ
+  ∷ shown freshPairᴸ ∷ shown twoWayPairᴸ  ∷ shown upToThreeᴸ ∷ shown failedSumᴸ ∷ []
