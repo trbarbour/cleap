@@ -125,7 +125,7 @@ info: #logic_graph_decide Cleap.Bridge.G15Pairs.kept: Cleap.Bridge.G15Pairs.kept
 
 /--
 info: Cleap.Bridge.G15Pairs.told.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G15Pairs.told.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: another name of the pair 1 (its one root; step G15.1)
-opened: the pairs on [[0]], each by a choice with one alternative, its constructor; the program is cut at fuel 0 and the same from fuel 1 on (opened_value; step G15.1)
+opened: the pairs on [[0]], each by a choice with one alternative, its constructor; the program is cut at fuel 0 and the same from fuel 1 on (layered_value_cut; step G16)
 guard: an atom of 2 terms on fields 0, 1 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
@@ -685,21 +685,24 @@ info: #logic_derive_claims Cleap.Bridge.G15Pairs.crossed (from its source theore
 example : Graph.selGraph crossed.sel crossed.body () (.pair (.ofNat 4) (.ofNat 0)) :=
   (crossed.graph_iff _).mpr ⟨4, 9, 3, 0, by decide, rfl⟩
 
--- What stays refused, by name: an atom over two pairs, one pair read by two names in an atom, a match after the guard.
+-- What stays refused, by name: an atom over two pairs.
 /--
 error: #logic_pair_source: an atom on fields of two pairs (the joint route reads one pair per atom)
 -/
 #guard_msgs in
 #logic_pair_source acrossTwo
 
+-- Refused until step G16: one pair read by two names in an atom, and a match after the guard.
 /--
-error: #logic_pair_source: an atom that reads one pair by two names (the pair is matched twice; the joint route reads the fields of one `match` in an atom)
+info: twice.sourceA: the answers of `Cleap.Bridge.G15Pairs.twice` are exactly the observations of its source term (joint reading), registered as `source`:
+  let p := free; match p with | (a, n) => match p with | (n_1, b) => atom!(a ≤ b) &> (b, a)
 -/
 #guard_msgs in
 #logic_pair_source twice
 
 /--
-error: #logic_pair_source: a `match` or a second name in the result, after the guard (step G15.1: the joint route opens an unknown pair before the guard)
+info: after.sourceA: the answers of `Cleap.Bridge.G15Pairs.after` are exactly the observations of its source term (joint reading), registered as `source`:
+  let p := free; let q := free; match p with | (a, b) => atom!(a ≤ b) &> (match q with | (c, d) => (c, d))
 -/
 #guard_msgs in
 #logic_pair_source after
