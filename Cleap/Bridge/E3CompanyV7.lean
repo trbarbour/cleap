@@ -250,6 +250,6 @@ end Cleap.Bridge.E3Company.V7Client
 
 end
 
-/-- info: E3 census under Cleap.Bridge.E3Company.V7Client: 209 declarations, as recorded in Cleap.Bridge.E3Isolation.v7 -/
+/-- info: E3 census under Cleap.Bridge.E3Company.V7Client: 203 declarations, as recorded in Cleap.Bridge.E3Isolation.v7 -/
 #guard_msgs in
 #e3_check Cleap.Bridge.E3Isolation.v7 in Cleap.Bridge.E3Company.V7Client

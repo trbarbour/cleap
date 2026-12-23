@@ -18,9 +18,9 @@ namespace Cleap.Bridge.E8Spec
 open Lean Meta Elab Command Audit.Contract Cleap.Std.Contract
 
 /-- The test under the combined imports: resolution here, with the audit and everything above. -/
-def combined : E8C (List Nat) := inferInstance
+@[instance_reducible] def combined : E8C (List Nat) := inferInstance
 
-def combinedD : E8D (List Nat) := inferInstance
+@[instance_reducible] def combinedD : E8D (List Nat) := inferInstance
 
 /-- A fixture contract of one row with the fixture's providers. -/
 def contractOf (sp : Specialisation) : LiftContract :=

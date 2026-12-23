@@ -411,7 +411,7 @@ the numbers of matchers dropped. -/
 def dropDigits (t : String) : String :=
   match t.splitOn "match_" with
   | [] => t
-  | p :: ps => ps.foldl (fun acc q => acc ++ "match_n" ++ String.mk (q.toList.dropWhile Char.isDigit)) p
+  | p :: ps => ps.foldl (fun acc q => acc ++ "match_n" ++ String.ofList (q.toList.dropWhile Char.isDigit)) p
 
 open Lean Elab Term Meta in
 /--

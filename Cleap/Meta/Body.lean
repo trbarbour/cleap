@@ -52,6 +52,15 @@ def bodyOf (env : Environment) (n : Name) : BodyAnswer :=
   | some (.opaqueInfo o) => .value o.value
   | some (.quotInfo _) | some (.inductInfo _) | some (.ctorInfo _) | some (.recInfo _) => .none
 
+/-- The value of a definition or the proof of a theorem; none for an opaque constant, as for an axiom.
+**Use this and not `ConstantInfo.value?`** where the constant may be a theorem: from Lean 4.36 at the latest
+that one answers `none` for a theorem, and a walk that takes `none` for "names nothing" then passes over
+every proof. -/
+def valueOrProof? : ConstantInfo → Option Expr
+  | .defnInfo d => some d.value
+  | .thmInfo t => some t.value
+  | _ => Option.none
+
 /-! ## Which constants a body uses (step I17, U3a)
 
 Lean puts parts of a definition into auxiliary definitions beside it. Which parts depends on the version:

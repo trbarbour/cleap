@@ -92,7 +92,7 @@ theorem innermost_isSome {c : List Nat} :
     have ih := @innermost_isSome c es
     unfold innermost
     by_cases h : e.suffix <:+ c
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       constructor
       · intro _; exact ⟨e, List.mem_cons_self, h⟩
       · intro _
@@ -100,7 +100,7 @@ theorem innermost_isSome {c : List Nat} :
         · rfl
         · show (if _ then _ else _ : Option Entry).isSome
           split <;> rfl
-    · rw [if_neg h, ih]
+    · rw [ite_eq_right h, ih]
       constructor
       · rintro ⟨e', he', h'⟩; exact ⟨e', List.mem_cons_of_mem _ he', h'⟩
       · rintro ⟨e', he', h'⟩
@@ -132,7 +132,7 @@ theorem innermost_spec {c : List Nat} :
   | e₀ :: es, e, h => by
     unfold innermost at h
     by_cases h₀ : e₀.suffix <:+ c
-    · rw [if_pos h₀] at h
+    · rw [ite_eq_left h₀] at h
       rcases hi : innermost es c with _ | e₁
       · rw [hi] at h; cases h
         refine ⟨List.mem_cons_self, h₀, fun e' he' hc => ?_⟩
@@ -153,7 +153,7 @@ theorem innermost_spec {c : List Nat} :
           rcases List.mem_cons.mp he' with rfl | he'
           · exact Nat.le_refl _
           · exact Nat.le_trans (h₃ e' he' hc) (Nat.le_of_not_lt hl)
-    · rw [if_neg h₀] at h
+    · rw [ite_eq_right h₀] at h
       obtain ⟨h₁, h₂, h₃⟩ := innermost_spec h
       refine ⟨List.mem_cons_of_mem _ h₁, h₂, fun e' he' hc => ?_⟩
       rcases List.mem_cons.mp he' with rfl | he'
@@ -817,8 +817,8 @@ def Apart (u v : Use) : Prop :=
 theorem apart_of_pairFault {u v : Use} (h : pairFault u v = none) : Apart u v := by
   intro hne hi hi'
   unfold pairFault at h
-  rw [if_neg hne, hi, hi'] at h
-  simp only [Bool.false_eq_true, if_false] at h
+  rw [ite_eq_right hne, hi, hi'] at h
+  simp only [Bool.false_eq_true, ite_false] at h
   split at h
   · split at h <;> cases h
   · rename_i hm; simpa using hm
@@ -1251,7 +1251,7 @@ theorem pairOK_ident {u v : Use} (h : PairOK u v) (he : u.ident = v.ident) : u =
   have key : ∀ {a b : Use}, pairFault a b = none → a.ident = b.ident → a = b := by
     intro a b hf hab
     unfold pairFault at hf
-    rw [if_pos hab] at hf
+    rw [ite_eq_left hab] at hf
     split at hf
     · rename_i hpk
       cases a; cases b
@@ -1271,13 +1271,13 @@ theorem pairOK_nest {u v : Use} (h : PairOK u v) (hi : inside u v = true) : v.pa
     · exact absurd (Nat.lt_trans (inside_len hi) (inside_len h')) (Nat.lt_irrefl _)
   rcases h with h | h
   · unfold pairFault at h
-    rw [if_neg hne, if_pos hi] at h
+    rw [ite_eq_right hne, ite_eq_left hi] at h
     split at h
     · rename_i hs; exact of_decide_eq_true hs
     · cases h
   · unfold pairFault at h
-    rw [if_neg (Ne.symm hne), hvu, if_pos hi] at h
-    simp only [Bool.false_eq_true, if_false] at h
+    rw [ite_eq_right (Ne.symm hne), hvu, ite_eq_left hi] at h
+    simp only [Bool.false_eq_true, ite_false] at h
     split at h
     · rename_i hs; exact of_decide_eq_true hs
     · cases h
@@ -1462,10 +1462,10 @@ theorem pos_inj : ∀ {l : List Use} {a b : Use}, a ∈ l → b ∈ l → pos l 
     by_cases hxa : x = a
     · by_cases hxb : x = b
       · exact hxa.symm.trans hxb
-      · rw [if_pos hxa, if_neg hxb] at h; cases h
+      · rw [ite_eq_left hxa, ite_eq_right hxb] at h; cases h
     · by_cases hxb : x = b
-      · rw [if_neg hxa, if_pos hxb] at h; cases h
-      · rw [if_neg hxa, if_neg hxb] at h
+      · rw [ite_eq_right hxa, ite_eq_left hxb] at h; cases h
+      · rw [ite_eq_right hxa, ite_eq_right hxb] at h
         have ha' : a ∈ r := (List.mem_cons.mp ha).resolve_left (Ne.symm hxa)
         have hb' : b ∈ r := (List.mem_cons.mp hb).resolve_left (Ne.symm hxb)
         exact pos_inj ha' hb' (Nat.succ.inj h)
@@ -1576,12 +1576,12 @@ theorem holderSpec {sum : Summary} (hok : AllOK sum) : ∀ (n : Nat) (u : Use), 
         have := hmax w hw huw; have := inside_len hwv; omega
       by_cases hov : owns sum v = true
       · right
-        refine ⟨v, hvm, hov, hiv, by rw [hpo, if_pos hov], hap.symm, fun w hw _ huw => ?_⟩
+        refine ⟨v, hvm, hov, hiv, by rw [hpo, ite_eq_left hov], hap.symm, fun w hw _ huw => ?_⟩
         rcases nested_containers (hok v hvm w hw) hiv huw with h | h | h
         · exact .inl h.symm
         · exact .inr h
         · exact (notOut w hw h huw).elim
-      · have hpo' : pOwner sum u = pOwner sum v := by rw [hpo, if_neg hov]
+      · have hpo' : pOwner sum u = pOwner sum v := by rw [hpo, ite_eq_right hov]
         have hvp : v.path = anchorPath sum v := by
           unfold owns at hov; simpa using hov
         have hlen : v.ident.length ≤ n := by have := inside_len hiv; omega
@@ -1777,9 +1777,11 @@ theorem parentFault_ownTable {sum : Summary} (hok : AllOK sum) (s : List Nat) :
     unfold parentFaultOf
     simp only [ownEntry] at hchain ⊢
     rw [hany]
-    simp only [Bool.not_true, Bool.false_eq_true, if_false]
-    rw [if_neg (by simpa using hne), hchain, hstrict]
-    simp
+    simp only [Bool.not_true, Bool.false_eq_true, ite_false]
+    refine (ite_eq_right ?_).trans ((ite_eq_right ?_).trans (ite_eq_right ?_))
+    · simpa using hne
+    · rw [hchain]; exact Bool.false_ne_true
+    · rw [hstrict]; exact Bool.false_ne_true
 
 theorem reaches_succ {es : List Entry} {o : Entry} : ∀ {k : Nat} {e : Entry},
     reaches es o k e = true → reaches es o (k + 1) e = true
@@ -1810,8 +1812,8 @@ theorem filter_length_le {α : Type} {p q : α → Bool} : ∀ {l : List α},
     have ih := filter_length_le (l := r) fun y hy => h y (.tail _ hy)
     simp only [List.filter_cons]
     by_cases hp : p x = true
-    · rw [if_pos hp, if_pos (h x List.mem_cons_self hp)]; simp only [List.length_cons]; omega
-    · rw [if_neg hp]
+    · rw [ite_eq_left hp, ite_eq_left (h x List.mem_cons_self hp)]; simp only [List.length_cons]; omega
+    · rw [ite_eq_right hp]
       split <;> (try simp only [List.length_cons]) <;> omega
 
 theorem filter_length_lt {α : Type} {p q : α → Bool} : ∀ {l : List α},
@@ -1822,11 +1824,11 @@ theorem filter_length_lt {α : Type} {p q : α → Bool} : ∀ {l : List α},
     have hle := filter_length_le (l := r) fun z hz => h z (.tail _ hz)
     simp only [List.filter_cons]
     rcases List.mem_cons.mp hy with rfl | hy
-    · rw [if_neg (by simp [hp]), if_pos hq]; simp only [List.length_cons]; omega
+    · rw [ite_eq_right (by simp [hp]), ite_eq_left hq]; simp only [List.length_cons]; omega
     · have ih := filter_length_lt (l := r) (fun z hz => h z (.tail _ hz)) ⟨y, hy, hq, hp⟩
       by_cases hpx : p x = true
-      · rw [if_pos hpx, if_pos (h x List.mem_cons_self hpx)]; simp only [List.length_cons]; omega
-      · rw [if_neg hpx]
+      · rw [ite_eq_left hpx, ite_eq_left (h x List.mem_cons_self hpx)]; simp only [List.length_cons]; omega
+      · rw [ite_eq_right hpx]
         split <;> (try simp only [List.length_cons]) <;> omega
 
 /-- The owning delegations holding `u`. -/
@@ -1850,9 +1852,8 @@ theorem reaches_holder {sum : Summary} (hok : AllOK sum) (s : List Nat) :
         · rw [hno w hw how] at hiw; cases hiw
       subst hc
       unfold reaches
-      simp only [ownEntry, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq,
-        decide_eq_true_eq]
-      exact ⟨callerEntry s, mem_ownTable.mpr (.inl rfl), ⟨h0.symm, List.suffix_append _ _⟩,
+      simp only [ownEntry, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq]
+      exact ⟨callerEntry s, mem_ownTable.mpr (.inl rfl), ⟨h0.symm, decide_eq_true (List.suffix_append _ _)⟩,
         .inl rfl⟩
     · exfalso
       have : 0 < holders sum u := by
@@ -1862,18 +1863,17 @@ theorem reaches_holder {sum : Summary} (hok : AllOK sum) (s : List Nat) :
   | succ n ih =>
     intro u hu hou hn outer hout
     unfold reaches
-    simp only [ownEntry, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq,
-      decide_eq_true_eq]
+    simp only [ownEntry, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq]
     rcases holderSpec' hok u with ⟨h0, -, hno⟩ | ⟨v', hv'm, hov', hiv', hpo, -, hinn⟩
     · have hc : outer = callerEntry s := by
         rcases hout with h | ⟨w, hw, how, hiw, -⟩
         · exact h
         · rw [hno w hw how] at hiw; cases hiw
       subst hc
-      exact ⟨callerEntry s, mem_ownTable.mpr (.inl rfl), ⟨h0.symm, List.suffix_append _ _⟩,
+      exact ⟨callerEntry s, mem_ownTable.mpr (.inl rfl), ⟨h0.symm, decide_eq_true (List.suffix_append _ _)⟩,
         .inl rfl⟩
     · refine ⟨ownEntry sum s v', mem_ownTable.mpr (.inr ⟨v', hv'm, hov', rfl⟩),
-        ⟨hpo.symm, suffix_append_cancel.mpr (pairOK_nest (hok u hu v' hv'm) hiv')⟩, ?_⟩
+        ⟨hpo.symm, decide_eq_true (suffix_append_cancel.mpr (pairOK_nest (hok u hu v' hv'm) hiv'))⟩, ?_⟩
       by_cases heq : ownEntry sum s v' = outer
       · exact .inl heq
       · right
@@ -1990,7 +1990,7 @@ Unique owners, sound parent links, and no two owners claiming one site undelegat
 theorem ownTable_check {sum : Summary} (hok : AllOK sum) (hn : sum.Nodup) (s : List Nat) :
     check (ownTable sum s) = .ok () := by
   unfold check
-  rw [if_pos (owners_nodup hn s), parentFault_ownTable hok s]
+  rw [ite_eq_left (owners_nodup hn s), parentFault_ownTable hok s]
   simp only
   rw [firstClash_of_compatible (nodup_of_map (owners_nodup hn s))
     fun a ha b hb hab => compatible_ownTable hok s ha hb hab]
@@ -2123,7 +2123,7 @@ theorem instantiateV_ok {b : Bindings} {sum out : Summary} (h : instantiateV b s
     (b.fns.map (·.1)).Nodup ∧ (b.params.map (·.1)).Nodup ∧ isRaw sum = true ∧
       instantiate b.env sum = .ok out := by
   unfold instantiateV at h
-  simp only [bind, Except.bind, pure, Except.pure] at h
+  simp only [bind, Except.bind] at h
   by_cases h1 : (b.fns.map (·.1)).Nodup
   · by_cases h2 : (b.params.map (·.1)).Nodup
     · simp only [h1, h2, ↓reduceIte] at h
@@ -3419,7 +3419,7 @@ theorem ConsistentOn.pairFault_none (hc : ConsistentOn ρ a) {u v : Use} (hu : u
   simp only [renameUse]
   by_cases c₁ : u.ident = v.ident <;> by_cases c₂ : inside u v = true <;>
     by_cases c₃ : inside v u = true <;> by_cases c₄ : meets u.path v.path = true <;>
-    by_cases c₅ : u.path = v.path <;> simp [c₁, c₂, c₃, c₄, c₅]
+    by_cases c₅ : u.path = v.path <;> simp [c₁, c₂, c₃, c₄, c₅] <;> exact decide_eq_true_iff
 
 theorem ConsistentOn.allOK (hc : ConsistentOn ρ a) (hok : AllOK a) : AllOK (a.map (renameUse ρ)) := by
   intro u' hu' v' hv'

@@ -209,7 +209,7 @@ theorem anySource_complete {Γ : Ctx} {a : Ty} {body : Tm Γ a} (hn : ¬ 1 < (al
     (ha : Cleap.Bridge.WitnessLaw.applies body = true) {input : Inp Γ} (hρ : EnvTotal (Inp.env input)) :
     anySource body input = none ↔ ¬ ∃ v, Total v ∧ Derives (Inp.env input) body v := by
   unfold anySource
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
   exact Cleap.Bridge.AnyWitness.source_complete ha hρ
 
 /-! ## Why there is no answer -/

@@ -77,12 +77,12 @@ info: gained:
     _private.Cleap.Bridge.E8Tests.0.Cleap.Bridge.E5Registration.e5q.ctxR.match_2.eq_2
     _private.Cleap.Bridge.E8Tests.0.Cleap.Bridge.E5Registration.e5q.ctxR.match_2.splitter
   extension entries:
-    Cleap.Meta.registrationExt: +2
-    Cleap.Meta.generatedProofExt: +3
-    Cleap.Meta.declOriginExt: +3
     Cleap.Meta.capabilityExt: +2
-    Cleap.Meta.regOriginExt: +2
     Cleap.Meta.claimExt: +2
+    Cleap.Meta.declOriginExt: +3
+    Cleap.Meta.generatedProofExt: +3
+    Cleap.Meta.regOriginExt: +2
+    Cleap.Meta.registrationExt: +2
 -/
 #guard_msgs in
 #e8_dry
@@ -106,12 +106,12 @@ info: gained:
     Cleap.Bridge.E5Registration.e5s.certified
     Cleap.Bridge.E5Registration.e5s.sound
   extension entries:
-    Cleap.Meta.registrationExt: +2
-    Cleap.Meta.generatedProofExt: +2
-    Cleap.Meta.declOriginExt: +2
     Cleap.Meta.capabilityExt: +2
-    Cleap.Meta.regOriginExt: +2
     Cleap.Meta.claimExt: +2
+    Cleap.Meta.declOriginExt: +2
+    Cleap.Meta.generatedProofExt: +2
+    Cleap.Meta.regOriginExt: +2
+    Cleap.Meta.registrationExt: +2
 -/
 #guard_msgs in
 #e8_dry
@@ -142,12 +142,12 @@ info: gained:
     _private.Cleap.Bridge.E8Tests.0.Cleap.Bridge.E5Registration.e5q.ctxR.match_2.eq_2
     _private.Cleap.Bridge.E8Tests.0.Cleap.Bridge.E5Registration.e5q.ctxR.match_2.splitter
   extension entries:
-    Cleap.Meta.registrationExt: +3
-    Cleap.Meta.generatedProofExt: +5
-    Cleap.Meta.declOriginExt: +5
     Cleap.Meta.capabilityExt: +3
-    Cleap.Meta.regOriginExt: +3
     Cleap.Meta.claimExt: +3
+    Cleap.Meta.declOriginExt: +5
+    Cleap.Meta.generatedProofExt: +5
+    Cleap.Meta.regOriginExt: +3
+    Cleap.Meta.registrationExt: +3
 -/
 #guard_msgs in
 #e8_dry
@@ -174,12 +174,12 @@ info: gained:
     Cleap.Bridge.P11Query.qa.certified
     Cleap.Bridge.P11Query.qa.sound
   extension entries:
-    Cleap.Meta.registrationExt: +2
-    Cleap.Meta.generatedProofExt: +2
-    Cleap.Meta.declOriginExt: +2
     Cleap.Meta.capabilityExt: +2
-    Cleap.Meta.regOriginExt: +2
     Cleap.Meta.claimExt: +2
+    Cleap.Meta.declOriginExt: +2
+    Cleap.Meta.generatedProofExt: +2
+    Cleap.Meta.regOriginExt: +2
+    Cleap.Meta.registrationExt: +2
 -/
 #guard_msgs in
 #e8_dry

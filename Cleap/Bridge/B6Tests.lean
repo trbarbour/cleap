@@ -210,7 +210,7 @@ info: sound kept: true; certified kept: true; covered added: true; correct added
 #guard_msgs in
 run_cmd do
   let env₀ ← getEnv
-  let v (env : Environment) (n : Name) : Option Expr := (env.find? (`Cleap.Bridge.B6Tests.b6s ++ n)).bind (·.value?)
+  let v (env : Environment) (n : Name) : Option Expr := (env.find? (`Cleap.Bridge.B6Tests.b6s ++ n)).bind Cleap.Meta.valueOrProof?
   elabCommand (← `(#logic_pairing_cmpF $(mkIdent `Cleap.Bridge.B6Tests.b6s)))
   elabCommand (← `(#logic_derive_claims $(mkIdent `Cleap.Bridge.B6Tests.b6s)))
   let env₁ ← getEnv
@@ -331,7 +331,7 @@ info: same type: true; correct uses: [Cleap.Bridge.B6Tests.b6r.ctx,
 run_meta do
   let c ← getConstInfo `Cleap.Bridge.B6Tests.b6r.correct
   let a ← assembleCorrect `Cleap.Bridge.B6Tests.b6r none .reader
-  logInfo m!"same type: {← isDefEq c.type a.type}; correct uses: {c.value!.getUsedConstants.filter (·.getPrefix == `Cleap.Bridge.B6Tests.b6r)}; record uses: {a.proof.getUsedConstants.filter fun n => n.getPrefix == `Cleap.Bridge.B6Tests.b6r || n == ``b6r_covered'}"
+  logInfo m!"same type: {← isDefEq c.type a.type}; correct uses: {((Cleap.Meta.valueOrProof? c).map (·.getUsedConstants)).getD #[] |>.filter (·.getPrefix == `Cleap.Bridge.B6Tests.b6r)}; record uses: {a.proof.getUsedConstants.filter fun n => n.getPrefix == `Cleap.Bridge.B6Tests.b6r || n == ``b6r_covered'}"
 
 /--
 info: Cleap.Bridge.B6Tests.b6r: program Cleap.Bridge.B6Tests.b6r.L; typing context: generated (Cleap.Bridge.B6Tests.b6r.ctx)
@@ -469,7 +469,7 @@ theorem unknownSched_no_leaf : ¬ Cleap.Bridge.LeafProgress Cleap.Bridge.ClaimsT
   obtain ⟨J, hJ⟩ := h 1 0 0 _ (by decide) (by simp) Cleap.Bridge.trivial_store
   obtain ⟨m, hm⟩ := hJ J (Nat.le_refl _) _ (Nat.le_refl _)
   simp [Cleap.Bridge.ClaimsTests.unknownSched, KicsLean.Linear.solve, KicsLean.solveW_unknown,
-    List.findSome?, KicsLean.Linear.Leaf.modelOf] at hm
+    KicsLean.Linear.Leaf.modelOf] at hm
 
 @[logic] def b6n : N := let x : N := free; N.succ x
 

@@ -76,8 +76,8 @@ theorem searchStages_reach (P : Program α) {st : Stage} :
           sameAs_refl _⟩
     rw [hstep]
     by_cases hr : r.flags.exhaustive = true
-    · rw [if_pos hr]; exact Or.inr hr
-    · rw [if_neg hr]
+    · rw [ite_eq_left hr]; exact Or.inr hr
+    · rw [ite_eq_right hr]
       rcases List.mem_cons.mp hst with rfl | hst
       · left
         intro a ha

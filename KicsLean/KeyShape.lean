@@ -175,7 +175,7 @@ instance : KeyShape Bool.L where
   posts_hole _ _ := rfl
 
 /-- **Transport** to a lifted type whose constructors `toRef` maps to the reference's. -/
-def KeyShape.ofRef {α ρ : Type} [NonDet α] [NonDet ρ] [KeyShape ρ] (toRef : α → ρ)
+@[instance_reducible] def KeyShape.ofRef {α ρ : Type} [NonDet α] [NonDet ρ] [KeyShape ρ] (toRef : α → ρ)
     (hc : ∀ i ars alts, toRef (NonDet.choice i ars alts) = NonDet.choice i ars (fun k => toRef (alts k)))
     (hg : ∀ g c x, toRef (NonDet.guard g c x) = NonDet.guard g c (toRef x))
     (hf : toRef NonDet.fail = NonDet.fail) (hu : toRef NonDet.cut = NonDet.cut)
@@ -273,9 +273,9 @@ theorem KeyS.guard_known' {U : Region} {g : ID} {a : LinAtom} {x : L} (hg : K g 
   cases ht : a.truth σ with
   | false =>
     refine ⟨fun e he => ?_, fun g' b b' hb hb' hu => ?_⟩
-    · simp only [Bool.false_eq_true, if_false, List.mem_cons, List.not_mem_nil, or_false] at he
+    · simp only [Bool.false_eq_true, ite_false, List.mem_cons, List.not_mem_nil, or_false] at he
       subst he; exact .inl hg
-    · simp only [Bool.false_eq_true, if_false, List.mem_cons, List.not_mem_nil, or_false] at hb hb'
+    · simp only [Bool.false_eq_true, ite_false, List.mem_cons, List.not_mem_nil, or_false] at hb hb'
       cases hb; cases hb'; rfl
   | true =>
   have hx := (h ht).run hK
@@ -310,7 +310,7 @@ theorem KeyS.guard_fresh {U : Region} {g : ID} {a : LinAtom} {x : L}
   have hK' : ∀ h, U h → frameSet K g a h = none := by
     intro h hu
     have hne : h ≠ g := fun he => hd.run g rfl (he ▸ hu)
-    simp only [frameSet, if_neg hne]
+    simp only [frameSet, ite_eq_right hne]
     exact hK h (.inr hu)
   have hx := h.run hK'
   have mem : ∀ e, e ∈ (if a.truth σ then KeyShape.posts σ x else []) → e ∈ KeyShape.posts σ x := by
@@ -1254,7 +1254,7 @@ theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
 /-- info: 'KicsLean.KeyS.keyCons' does not depend on any axioms -/
 #guard_msgs in #print axioms KeyS.keyCons
 
-/-- info: 'KicsLean.linAtom_keys' depends on axioms: [propext] -/
+/-- info: 'KicsLean.linAtom_keys' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms linAtom_keys
 
 /-- info: 'KicsLean.KeyS.bind' depends on axioms: [propext] -/

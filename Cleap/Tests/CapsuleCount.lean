@@ -399,7 +399,7 @@ def ctxBranch : TypingCtx := fun p => if p = site0 then some .branch else none
 /-- **G2: the invariant holds for a typed program without data sites**, and gives the old
 condition. -/
 theorem zeroOrZero_provenance : Provenance ctxBranch zeroOrZero := fun _ =>
-  .choice (show ctxBranch site0 = some .branch from if_pos rfl) fun j => by
+  .choice (show ctxBranch site0 = some .branch from ite_eq_left rfl) fun j => by
     rcases j with _ | _ | j <;> first | exact .zero | exact .fail
 
 example : HoleFreeRuns zeroOrZero := zeroOrZero_provenance.holeFree
@@ -430,7 +430,7 @@ theorem boolZeroShape_not_provenance : ¬ Provenance ctxData boolZeroShape := by
 satisfies the invariant. The invariant is only as good as the link between the context and the
 source, which is why it waits for P1: the generator, not the author, must produce `Γ`. -/
 theorem boolZeroShape_mislabelled : Provenance ctxBranch boolZeroShape := fun _ =>
-  .choice (show ctxBranch site0 = some .branch from if_pos rfl) fun j => by
+  .choice (show ctxBranch site0 = some .branch from ite_eq_left rfl) fun j => by
     rcases j with _ | _ | j <;> first | exact .zero | exact .fail
 
 end Provenance

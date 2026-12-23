@@ -62,8 +62,8 @@ theorem rigidDec_good' {p : A → Prop} [DecidablePred p] (f : (a : A) → p a �
     {Γ : Scope} {x : AL} (hx : GoodS Γ x) : GoodS Γ (rigidDec f n x : CL) :=
   KnownSW.known_sw GuardOK.mono hx fun _ _ a => by
     by_cases h : p a
-    · rw [dif_pos h]; exact EmbedSW.sw_embed _ _ _
-    · rw [dif_neg h]; exact ScopeShape.fail
+    · rw [dite_eq_left h]; exact EmbedSW.sw_embed _ _ _
+    · rw [dite_eq_right h]; exact ScopeShape.fail
 
 theorem rigidDec2_good' {p : A → B → Prop} [∀ a b, Decidable (p a b)]
     (f : (a : A) → (b : B) → p a b → C) (n : Nat) {Γ : Scope} {x : AL} {y : BL}
@@ -71,8 +71,8 @@ theorem rigidDec2_good' {p : A → B → Prop} [∀ a b, Decidable (p a b)]
   KnownSW.known_sw GuardOK.mono hx fun _ hs a =>
     KnownSW.known_sw GuardOK.mono (ScopeShape.weaken GuardOK.mono hs hy) fun _ _ b => by
       by_cases h : p a b
-      · rw [dif_pos h]; exact EmbedSW.sw_embed _ _ _
-      · rw [dif_neg h]; exact ScopeShape.fail
+      · rw [dite_eq_left h]; exact EmbedSW.sw_embed _ _ _
+      · rw [dite_eq_right h]; exact ScopeShape.fail
 
 end Rigid
 

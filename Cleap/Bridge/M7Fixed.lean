@@ -119,7 +119,7 @@ theorem fixed?_view {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c}
     split at h
     · rename_i i a hs
       split at h
-      · rename_i hc; exact ⟨cs, k, n, i, a, he, hn, hs, hc.1, hc.2, if_pos hc⟩
+      · rename_i hc; exact ⟨cs, k, n, i, a, he, hn, hs, hc.1, hc.2, ite_eq_left hc⟩
       · exact absurd rfl h
     · exact absurd rfl h
   · exact absurd rfl h

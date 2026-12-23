@@ -142,7 +142,7 @@ theorem closed_not_determines {A : Valuation → Prop} {X : Interface} {bit : Va
   obtain ⟨ρ₀, hA₀, hb₀⟩ := h0
   obtain ⟨ρ₁, hA₁, hb₁⟩ := h1
   refine ⟨fun v => ?_, fun h => ?_⟩
-  · simp only [closed, bitQuery, Bool.false_eq_true, if_false, if_true]
+  · simp only [closed, bitQuery, Bool.false_eq_true, ite_false, ite_true]
     constructor
     · rintro ⟨ρ, hA, rfl⟩
       cases hb : bit ρ

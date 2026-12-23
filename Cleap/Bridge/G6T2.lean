@@ -174,7 +174,7 @@ def bsA : Binders [⟨0, .nat⟩] := (holeB Cleap.Std.N.L [0], ())
 theorem soundAtA (x : Nat) (σ : Valuation) (v : Val (.pair .nat .nat)) (hx : numAt σ [0] = Val.ofNat x)
     (hr : CandRep nq.ctx nq.L scalarView σ v) : selGraph [⟨0, .nat⟩] bodyA (Val.ofNat x, ()) v :=
   Cleap.Bridge.Graph.soundAt_binders pubX_reads bsA (fun _ => rfl) graphSoundA _ σ v
-    (show (numAt σ [0], ()) = _ by rw [hx]) hr
+    (show (numAt σ [0], ()) = _ by rw [hx] <;> rfl) hr
 
 /-- **T2 (a), coverage**: every value of the user's graph at `x` is represented late at a valuation
 of the domain whose number is `x`. -/

@@ -338,7 +338,7 @@ KicsLean.EvidenceOn.mk.injEq: #[propext]
 #guard_msgs in #eval axiomReport `KicsLean.Negation
 
 /--
-info: Cleap.Tests.Negation: 86 declarations; axioms [propext, Quot.sound]
+info: Cleap.Tests.Negation: 85 declarations; axioms [propext, Quot.sound]
 bird2_not_sound_all: #[propext]
 coin: #[propext]
 emptiness_without_completeness: #[propext]

@@ -220,15 +220,15 @@ theorem prune_calls_le : ∀ (kids : List Branch) (ss : List Nat),
       cases h : b.log.isEmpty
       · show _ ≤ 1
         by_cases e : fee slice b s = 0
-        · rw [if_pos e]; exact Nat.zero_le _
-        · rw [if_neg e]; exact Nat.le_refl _
-      · have e : fee slice b s = 0 := by unfold fee; rw [if_pos h]
-        rw [if_pos e]; exact Nat.zero_le _
+        · rw [ite_eq_left e]; exact Nat.zero_le _
+        · rw [ite_eq_right e]; exact Nat.le_refl _
+      · have e : fee slice b s = 0 := by unfold fee; rw [ite_eq_left h]
+        rw [ite_eq_left e]; exact Nat.zero_le _
     rw [hc]
     unfold prune
     by_cases hr : refute S solver (fee slice b s) b = true
-    · rw [if_pos hr]; have := Nat.add_le_add ih hf; show _ + _ ≤ _; omega
-    · rw [if_neg hr]; have := Nat.add_le_add ih hf; show _ + _ ≤ _; omega
+    · rw [ite_eq_left hr]; have := Nat.add_le_add ih hf; show _ + _ ≤ _; omega
+    · rw [ite_eq_right hr]; have := Nat.add_le_add ih hf; show _ + _ ≤ _; omega
 
 variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (t : α)
 

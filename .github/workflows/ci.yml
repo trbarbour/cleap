@@ -108,7 +108,8 @@ jobs:
       #      of an early build is built a second time, apart from it. No landing waits for that run, and the queue
       #      stops if it fails.
       #      Cache keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
-      #      The namespace is versioned (lakestore-v3): change it when the acceptance policy changes. v3
+      #      The namespace is versioned (lakestore-v4): change it when the acceptance policy or the format changes. v4
+      #      (step I17) starts cold: Lake's outputs have a new format since Lean 4.36. v3
       #      (C2b: a panic fails the build) starts cold like v2, so no stored module predates the policy. v2
       #      starts cold, with no seed from older caches (doc/TASK-I6.md C1): when no store is found,
       #      the build is cold.
@@ -116,7 +117,7 @@ jobs:
         id: keys
         run: |
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-          prefix="lakestore-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
+          prefix="lakestore-v4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
           base=$(git rev-parse HEAD^1)
           # CB2: the published store's name: scripts/store-artifact.py holds its namespace (one source).
           test "${{ runner.os }}-${{ runner.arch }}" = Linux-X64

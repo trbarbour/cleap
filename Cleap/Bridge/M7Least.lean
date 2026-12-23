@@ -82,7 +82,7 @@ theorem lift_le : ∀ {cs : List Int} {xs ys : List Nat} {k s : Int}, oneNeg cs 
     unfold lift
     split at h1
     · rename_i hc
-      rw [if_pos hc]
+      rw [ite_eq_left hc]
       refine ⟨_, rfl, .cons ?_ hl⟩
       have h2 := dot_mono h1 hl
       have h3 : s ≤ (-c) * ((y : Int) - x) := by
@@ -90,7 +90,7 @@ theorem lift_le : ∀ {cs : List Int} {xs ys : List Nat} {k s : Int}, oneNeg cs 
       have := up_le (by omega) (by omega) h3
       omega
     · rename_i hc
-      rw [if_neg hc]
+      rw [ite_eq_right hc]
       have h2 : c * (x : Int) ≤ c * y := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
       obtain ⟨xs', e, hle⟩ := lift_le (k := k + c * x) (s := s) h1 hl (by omega) hs (by omega)
       exact ⟨x :: xs', by rw [e]; rfl, .cons hxy hle⟩
@@ -201,7 +201,7 @@ theorem dot_addAt : ∀ (i : Nat) (c : Int) (ds : List Int) (xs : List Nat), ds.
   | 0, _, [], [], _ => by simp [addAt, dot]
   | _ + 1, _, [], [], _ => by simp [addAt, dot]
   | 0, c, d :: ds, x :: xs, _ => by
-    simp only [addAt, dot, at0, Int.add_mul, List.length_cons, Nat.zero_lt_succ, if_true]; omega
+    simp only [addAt, dot, at0, Int.add_mul, List.length_cons, Nat.zero_lt_succ, ite_true]; omega
   | i + 1, c, d :: ds, x :: xs, h => by
     have ih := dot_addAt i c ds xs (Nat.succ.inj h)
     simp only [addAt, dot, ih, at0, List.length_cons, Nat.add_lt_add_iff_right]; omega

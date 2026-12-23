@@ -181,7 +181,7 @@ def Constraint.gate {β : Type} (σ : Valuation) (c : Constraint) (s : Sem β) :
 theorem Constraint.gate_eq_of_holds {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β}
     (h : c.holds σ = true) : c.gate σ s = s := by
   cases c with
-  | bind bs => rw [gate_bind, if_pos h]
+  | bind bs => rw [gate_bind, ite_eq_left h]
   | atom a => cases h
 
 theorem Constraint.gate_value_if {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β} {v : β}
@@ -195,8 +195,8 @@ theorem Constraint.gate_value {β : Type} {σ : Valuation} {c : Constraint} {s :
   cases c with
   | bind bs =>
     cases hh : (Constraint.bind bs).holds σ with
-    | true => rw [gate_bind, hh, if_pos rfl] at h; exact ⟨rfl, h⟩
-    | false => rw [gate_bind, hh, if_neg Bool.false_ne_true] at h; cases h
+    | true => rw [gate_bind, hh, ite_eq_left rfl] at h; exact ⟨rfl, h⟩
+    | false => rw [gate_bind, hh, ite_eq_right Bool.false_ne_true] at h; cases h
   | atom a => cases h
 
 /-- Lifted types with a meaning under valuations (G4): the plain type `β` of their ground

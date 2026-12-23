@@ -91,8 +91,8 @@ theorem Snd.guard {σ : Valuation} {ρ : Env Γ} {c : Tm Γ .bit} {e : Tm Γ .na
   unfold Snd
   rw [pval_ensureL σ n t hb]
   by_cases h : btrue σ b = true
-  · rw [if_pos h]; exact .guard (hc h) he
-  · rw [if_neg h]; exact .bot
+  · rw [ite_eq_left h]; exact .guard (hc h) he
+  · rw [ite_eq_right h]; exact .bot
 
 /-! ## Atoms -/
 

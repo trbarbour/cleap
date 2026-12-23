@@ -729,7 +729,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
       | none => match ci.value? with
         | some v => pure (ci.levelParams, v, none)
         | none => throwError "lift: `{n}` has no definition"
-    let value := value.instantiateLevelParams lparams (lparams.map fun _ => levelZero)
+    let value := value.instantiateLevelParams lparams (lparams.map fun _ => Level.zero)
     let value ← inCtx (etaExpand value)
     let (xs, body) ← introLambdas value
     let body := body.headBeta

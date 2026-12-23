@@ -111,7 +111,7 @@ def identity : OriginView → String
 
 run_cmd do
   let env ← getEnv
-  let mut texts := 0
+  let mut texts : Nat := 0
   for (d, d') in [(``way3.M1.L, ``way3r.M1.L), (``way3.L, ``way3r.L)] do
     let r := (← rowOf d).params
     let r' := (← rowOf d').params

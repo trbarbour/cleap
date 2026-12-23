@@ -431,8 +431,8 @@ theorem fibre?_view {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (Two Γ) c} {v 
       rw [hs] at h
       simp only at h ⊢
       by_cases hc : (aff d.ts).ca = 1 ∧ (aff d.ts).cb = 1
-      · exact ⟨d, s, rfl, hs, hc.1, hc.2, by rw [if_pos hc]⟩
-      · rw [if_neg hc] at h; exact absurd rfl h
+      · exact ⟨d, s, rfl, hs, hc.1, hc.2, by rw [ite_eq_left hc]⟩
+      · rw [ite_eq_right hc] at h; exact absurd rfl h
 
 /-- Every preimage of a value under a recognised sum: two numbers with the right sum. -/
 theorem preimage_sum {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (Two Γ) c} {v : Val c}
@@ -850,7 +850,7 @@ theorem Along.fails_why {g : Along} {t : Int}
   have upp : ∀ U, g.upper ρ n = some U → ¬ t ≤ U.eval ρ n →
       (∃ U, g.upper ρ n = some U ∧ U.eval ρ n < t) := fun U hU hn => ⟨U, hU, by omega⟩
   rcases Int.lt_trichotomy g.c 0 with hc | hc | hc
-  · have hL : ∃ L, g.lower ρ n = some L := by unfold Along.lower; rw [if_pos hc]; exact ⟨_, rfl⟩
+  · have hL : ∃ L, g.lower ρ n = some L := by unfold Along.lower; rw [ite_eq_left hc]; exact ⟨_, rfl⟩
     obtain ⟨L, hL⟩ := hL
     have hs : ∀ t, L.eval ρ n ≤ t ↔ g.c * t + g.r.eval ρ n ≤ 0 := by
       rcases Along.lower_spec hL with h' | h'
@@ -867,7 +867,7 @@ theorem Along.fails_why {g : Along} {t : Int}
       by_cases hp : g.c * t + g.r.eval ρ n ≤ 0
       · have hU : ∃ U, g.upper ρ n = some U := by
           unfold Along.upper
-          rw [if_neg (by omega), if_pos ⟨hr, hc⟩]; exact ⟨_, rfl⟩
+          rw [ite_eq_right (by omega), ite_eq_left ⟨hr, hc⟩]; exact ⟨_, rfl⟩
         obtain ⟨U, hU⟩ := hU
         refine .inr (.inr (upp U hU ?_))
         rcases Along.upper_spec hU with h' | h'
@@ -877,7 +877,7 @@ theorem Along.fails_why {g : Along} {t : Int}
   · refine .inl ?_
     rw [hc, Int.zero_mul, Int.zero_add] at h
     simp [Along.flat, hc, h]
-  · have hU : ∃ U, g.upper ρ n = some U := by unfold Along.upper; rw [if_pos hc]; exact ⟨_, rfl⟩
+  · have hU : ∃ U, g.upper ρ n = some U := by unfold Along.upper; rw [ite_eq_left hc]; exact ⟨_, rfl⟩
     obtain ⟨U, hU⟩ := hU
     have hs : ∀ t, t ≤ U.eval ρ n ↔ g.c * t + g.r.eval ρ n ≤ 0 := by
       rcases Along.upper_spec hU with h' | h'
@@ -894,7 +894,7 @@ theorem Along.fails_why {g : Along} {t : Int}
       by_cases hp : g.c * t + g.r.eval ρ n ≤ 0
       · have hL : ∃ L, g.lower ρ n = some L := by
           unfold Along.lower
-          rw [if_neg (by omega), if_pos ⟨hr, hc⟩]; exact ⟨_, rfl⟩
+          rw [ite_eq_right (by omega), ite_eq_left ⟨hr, hc⟩]; exact ⟨_, rfl⟩
         obtain ⟨L, hL⟩ := hL
         refine .inr (.inl (low L hL ?_))
         rcases Along.lower_spec hL with h' | h'
@@ -1078,7 +1078,7 @@ theorem coverAt?_complete {F : Fibre} {gs : List (Option Along)}
         by_cases hlo : F.lo.eval ρ n ≤ l.2.eval ρ n
         · rcases why _ ⟨hlo, hL⟩ with ⟨l', h, hlt⟩ | ⟨u, h, hlt⟩
           · rw [hl] at h; cases h; exact absurd hlt (by omega)
-          · simp only [h, hlt, if_true]; exact ⟨_, rfl⟩
+          · simp only [h, hlt, ite_true]; exact ⟨_, rfl⟩
         · rcases why _ ⟨Int.le_refl _, hne⟩ with ⟨l', h, hlt⟩ | ⟨u, h, hlt⟩
           · rw [hl] at h; cases h; exact absurd hlt (by omega)
           · have := hU u h; exact absurd hlt (by omega)

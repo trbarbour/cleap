@@ -90,13 +90,13 @@ def setDec (p : List Nat) (k : Nat) (σ : Valuation) : Valuation :=
   fun j => if j = .prog p then .app k [] else σ j
 
 theorem setDec_at (p : List Nat) (k : Nat) (σ : Valuation) : setDec p k σ (.prog p) = .app k [] :=
-  if_pos rfl
+  ite_eq_left rfl
 
 theorem agreeOff_setDec (p : List Nat) (k : Nat) (σ : Valuation) :
     AgreeOff [p] (setDec p k σ) σ := by
   intro j hj
   unfold setDec
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro rfl
   exact hj (List.mem_singleton.mpr rfl)
 
@@ -108,8 +108,8 @@ theorem ok_setDec {S : TypingCtx} {p : List Nat} (hS : S p = none) (k : Nat) {σ
     · subst hj
       simp only [setDec_at, KicsLean.GTerm.arity, KicsLean.GTerm.args, List.length_nil] at ht
       exact absurd ht (Nat.not_lt_zero _)
-    · have e₁ : setDec p k σ j = σ j := if_neg hj
-      have e₂ : setDec p k σ (.arg t j) = σ (.arg t j) := if_neg (fun e => by cases e)
+    · have e₁ : setDec p k σ j = σ j := ite_eq_right hj
+      have e₂ : setDec p k σ (.arg t j) = σ (.arg t j) := ite_eq_right (fun e => by cases e)
       have ht' : t < (σ j).arity := e₁ ▸ ht
       rw [e₂, ← h.1 j t ht']
       congr 1
@@ -117,7 +117,7 @@ theorem ok_setDec {S : TypingCtx} {p : List Nat} (hS : S p = none) (k : Nat) {σ
   · by_cases hj : j = .prog p
     · subst hj
       simp [KicsLean.typeCodeOf, hS] at hc
-    · have e₁ : setDec p k σ j = σ j := if_neg hj
+    · have e₁ : setDec p k σ j = σ j := ite_eq_right hj
       rw [e₁]
       exact h.2 j c hc
 
@@ -179,14 +179,14 @@ theorem choiceT_succ {S : TypingCtx} {Γ : Ctx} {E : Valuation → Env Γ} {x : 
   complete σ₀ w h₀ d := by
     rcases Derives.choice_iff.mp d with hv | hv
     · refine ⟨setDec p 0 σ₀, ok_setDec hS 0 h₀, agreeOff_setDec p 0 σ₀, ?_⟩
-      rw [valOf_choice2_side (by decide) (setDec_at p 0 σ₀), if_pos rfl,
+      rw [valOf_choice2_side (by decide) (setDec_at p 0 σ₀), ite_eq_left rfl,
         hyR _ _ (agreeOff_setDec p 0 σ₀), ← hx σ₀]
       exact Derives.var_iff.mp hv
     · rcases Derives.succ_iff.mp hv with rfl | ⟨w', rfl, hw'⟩
       · exact ⟨σ₀, h₀, AgreeOff.refl _ _, .bot⟩
       · have hσ := ok_setDec hS 1 h₀
         refine ⟨setDec p 1 σ₀, hσ, agreeOff_setDec p 1 σ₀, ?_⟩
-        rw [valOf_choice2_side (by decide) (setDec_at p 1 σ₀), if_neg (by decide)]
+        rw [valOf_choice2_side (by decide) (setDec_at p 1 σ₀), ite_eq_right (by decide)]
         obtain ⟨u, hu⟩ := hy _ hσ
         rw [valOf_of_instance (DetTrack.instance_succ hu)]
         have e : valOf (a := .nat) σ₀ y = Faithful.enc u := by

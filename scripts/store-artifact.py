@@ -3,7 +3,7 @@
 doc/TASK-I7.md K5, K6, K7; doc/CHECKS.md CB2).
 
 A green build job uploads its pruned Lake store as one artifact named by the hash of the tree it built,
-`lakestore-v3-Linux-X64-tree-<tree>.tar.zst` (K5). A later run asks for the artifact of a tree (a pull request run:
+`lakestore-v4-Linux-X64-tree-<tree>.tar.zst` (K5). A later run asks for the artifact of a tree (a pull request run:
 its base's tree; `main`'s run: its own tree) and restores it only when the producing run
   - is a run of ci.yml, in this repository, on a head in this repository (the repository is public: a run on a fork's
     pull request runs here too, with the fork's workflow file, and could upload any name),
@@ -53,11 +53,11 @@ GOOD_EVENTS: Final = ("pull_request", "push")
 WORKFLOW: Final = ".github/workflows/ci.yml"
 # The store's namespace, as in ci.yml's cache keys (CB1). The tree hash already fixes the toolchain (the file
 # lean-toolchain is in the tree); the runner's OS and architecture are part of the name, as in the cache keys.
-PREFIX: Final = "lakestore-v3-Linux-X64"
+PREFIX: Final = "lakestore-v4-Linux-X64"
 # I11 K6: the shadow runs' workflow and the name of their store. `refusal` never admits one, whatever its name; only
 # `early_refusal` does, for a pull request's run.
 SHADOW_WORKFLOW: Final = ".github/workflows/shadow.yml"
-SHADOW_PREFIX: Final = "shadowstore-v3-Linux-X64"
+SHADOW_PREFIX: Final = "shadowstore-v4-Linux-X64"
 
 
 def artifact_name(tree: str, prefix: str = PREFIX) -> str:

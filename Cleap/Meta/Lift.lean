@@ -867,7 +867,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     -- Past its lambda group, the function the lifted function returns (step V19.2, J4): one of its
     -- arguments, which keeps its origin, or else this call's (step P22.1, R1 and R3).
     let returnsFn ← inCtx do
-      let f := mkConst c (ci.levelParams.map fun _ => levelZero)
+      let f := mkConst c (ci.levelParams.map fun _ => Level.zero)
       return (← whnf (← inferType (mkAppN f args[:n].toArray))).isForall
     unless returnsFn do return ← liftValueApp ctx (← `(($call))) args[n:].toArray none
     let argument? : Option FnBaseRec := do
@@ -1375,7 +1375,7 @@ partial def matchScrutinees (e : Expr) (pos : SubExpr.Pos) : MetaM (Array (SubEx
       motive? := some m.params.size
       let texts ← m.discrs.mapM fun d => return (← ppExpr d).pretty (width := 1000000)
       let text := ", ".intercalate texts.toList
-      let text := if text.length ≤ scrutineeWidth then text else text.take scrutineeWidth ++ "…"
+      let text := if text.length ≤ scrutineeWidth then text else (text.take scrutineeWidth).copy ++ "…"
       out := out.push (up m.remaining.size, text)
     out := out ++ (← matchScrutinees e.getAppFn (up args.size))
     for h : i in [:args.size] do
@@ -1427,7 +1427,7 @@ def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × Lift
       | none => match ci.value? with
         | some v => pure (ci.levelParams, v, none)
         | none => throwError "logic: `{n}` has no definition"
-    let value := value.instantiateLevelParams lparams (lparams.map fun _ => levelZero)
+    let value := value.instantiateLevelParams lparams (lparams.map fun _ => Level.zero)
     -- Step P20.1: each source binder carries its position until `newLocal` records it.
     let value := if tagged then tagBinders ((names.idxOf? n).getD 0) value else value
     let (xs, body) ← introLambdas value .eta

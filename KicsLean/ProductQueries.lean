@@ -138,11 +138,11 @@ theorem sem_guarded (σ : Valuation) (bs : Binds) (i j : ID) (m : Nat) (s : Supp
   simp only [Pair.L.sem, Constraint.gate_bind]
   show (if satB σ bs = true then _ else _) = _ ↔ _
   by_cases hb : satB σ bs = true
-  · rw [if_pos hb, ← satB_iff]
+  · rw [ite_eq_left hb, ← satB_iff]
     simp only [hb, true_and, Semantics.sem, N.L.sem]
     cases h1 : N.L.decode (σ i) <;> cases h2 : N.L.decode (σ j) <;>
       simp [Sem.ofOption, Sem.seq2, Sem.map, Prod.ext_iff, eq_comm]
-  · rw [if_neg hb, ← satB_iff]
+  · rw [ite_eq_right hb, ← satB_iff]
     simp [hb]
 
 /-- `x =:= succ y` under a coherent valuation: `σ x = succ (σ y)`. -/

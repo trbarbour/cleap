@@ -104,21 +104,21 @@ theorem knownG_ok {σ : Valuation} (hσ : Coherent σ)
         pval σ (.guard g (.bind bs) (KicsLean.N.L.knownG k x κ)) := rfl
     rw [e, pval.eq_6]
     by_cases hb : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       rcases knownG_ok hσ hk x κ with h | ⟨a, ha, h⟩
       · exact .inl h
-      · exact .inr ⟨a, by rw [pval.eq_6, if_pos hb]; exact ha, h⟩
-    · rw [if_neg hb]; exact .inl rfl
+      · exact .inr ⟨a, by rw [pval.eq_6, ite_eq_left hb]; exact ha, h⟩
+    · rw [ite_eq_right hb]; exact .inl rfl
   | .guard g (.atom at') x, κ => by
     have e : pval σ (KicsLean.N.L.knownG k (.guard g (.atom at') x) κ) =
         pval σ (.guard g (.atom at') (KicsLean.N.L.knownG k x κ)) := rfl
     rw [e, pval.eq_7]
     by_cases hb : at'.truth σ = true
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       rcases knownG_ok hσ hk x κ with h | ⟨a, ha, h⟩
       · exact .inl h
-      · exact .inr ⟨a, by rw [pval.eq_7, if_pos hb]; exact ha, h⟩
-    · rw [if_neg hb]; exact .inl rfl
+      · exact .inr ⟨a, by rw [pval.eq_7, ite_eq_left hb]; exact ha, h⟩
+    · rw [ite_eq_right hb]; exact .inl rfl
   | .cut, _ => .inl rfl
 
 /-- **`known` is sound**: it gives nothing, or its continuation at the term's number. -/
@@ -168,17 +168,17 @@ theorem known_val {σ : Valuation} (hσ : Coherent σ) :
   | .guard g (.bind bs) x, a, h => by
     rw [pval.eq_6] at h
     by_cases hb : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hb] at h
+    · rw [ite_eq_left hb] at h
       obtain ⟨m₀, hm⟩ := known_val hσ x a h
-      exact ⟨m₀, fun m hm' κ => by rw [known_guard, pval.eq_6, if_pos hb]; exact hm m hm' κ⟩
-    · rw [if_neg hb] at h; exact absurd h (bot_ne_ofNat a)
+      exact ⟨m₀, fun m hm' κ => by rw [known_guard, pval.eq_6, ite_eq_left hb]; exact hm m hm' κ⟩
+    · rw [ite_eq_right hb] at h; exact absurd h (bot_ne_ofNat a)
   | .guard g (.atom at') x, a, h => by
     rw [pval.eq_7] at h
     by_cases hb : at'.truth σ = true
-    · rw [if_pos hb] at h
+    · rw [ite_eq_left hb] at h
       obtain ⟨m₀, hm⟩ := known_val hσ x a h
-      exact ⟨m₀, fun m hm' κ => by rw [known_guard, pval.eq_7, if_pos hb]; exact hm m hm' κ⟩
-    · rw [if_neg hb] at h; exact absurd h (bot_ne_ofNat a)
+      exact ⟨m₀, fun m hm' κ => by rw [known_guard, pval.eq_7, ite_eq_left hb]; exact hm m hm' κ⟩
+    · rw [ite_eq_right hb] at h; exact absurd h (bot_ne_ofNat a)
   | .cut, a, h => absurd h (bot_ne_ofNat a)
 
 /-! ## The rules -/

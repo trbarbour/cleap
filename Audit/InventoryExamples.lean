@@ -18,6 +18,7 @@ def exampleModules : List Entry := [
     (`Audit.InventoryMain, ""),
     (`Audit.InventoryTests, "tooling leaf"),
     (`Audit.Library, "the library part of the inventory, a tooling leaf since step I9"),
+    (`Audit.Load, "tooling: how the audit and coverage programs load the modules (step I17)"),
     (`Audit.Main, "tooling leaf"),
     (`Audit.OwnerParts, "tooling: the owners' bridge parts against the library list (steps I9, I14.4)"),
     (`Audit.Registration, "tooling: the registration check of step E5.1"),

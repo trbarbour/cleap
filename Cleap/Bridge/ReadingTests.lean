@@ -52,7 +52,7 @@ theorem gq_no_obs (v : Val .nat) : ¬ Obs (source% gq) v := by
   · exact absurd h ht.ne_bot
   · obtain ⟨s, hs, hr⟩ := Derives.atom_one_iff.mp ha
     obtain ⟨n, _, rfl⟩ := (AtomPaired.lin1 u s).mp hs
-    simp only [Rel.test, decide_eq_true_eq, Int.ofNat_eq_coe, Int.natCast_one] at hr; omega
+    simp only [Rel.test, decide_eq_true_eq, Int.ofNat_eq_natCast, Int.natCast_one] at hr; omega
 theorem gq_binding : SourceLevel gq.ctx (source% gq) Faithful.enc gq.L := fun b =>
   ⟨fun h => absurd h (gq_no_obs _), fun h => absurd h (gq_no_binding b)⟩
 /-- info: 'Cleap.Bridge.ReadingTests.gq_binding' depends on axioms: [propext, Quot.sound] -/

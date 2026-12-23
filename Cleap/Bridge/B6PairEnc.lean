@@ -16,8 +16,7 @@ open Cleap.Bridge
 
 /-- The swapped encoding: `(x, y)` as the source pair `(y, x)`. Its laws come from the generic
 instance at the swapped pair. -/
-@[instance high]
-def swapped : Faithful (Bool × Bool) (.pair .bit .bit) where
+@[instance_reducible, instance high] def swapped : Faithful (Bool × Bool) (.pair .bit .bit) where
   enc p := Faithful.enc (p.2, p.1)
   injective {x y} h := by
     have h' := instFaithfulProd.injective h

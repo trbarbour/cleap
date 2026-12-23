@@ -282,7 +282,7 @@ def Predicted.show (pr : Predicted) (path : Path) : MetaM MessageData := do
 metavariables of the roots and supplies, and which nested cases the program reads in one match. -/
 structure Roots where
   /-- The root of an unknown or a choice, the supply of an atom. -/
-  map : Std.HashMap Path Expr := {}
+  map : Lean.PersistentHashMap Path Expr := {}
   /-- **The matches of three alternatives** (step A7, Z3): the position of a case the lifter merged
   with the case on its predecessor, and the position of that one. The source has two cases either
   way; the program has one matcher of three continuations, or two matchers. -/
@@ -291,7 +291,7 @@ structure Roots where
 
 namespace Roots
 /-- The metavariable at a position. -/
-def get? (r : Roots) (p : Path) : Option Expr := r.map.get? p
+def get? (r : Roots) (p : Path) : Option Expr := r.map.find? p
 /-- With the metavariable `e` at `p`. -/
 def insert (r : Roots) (p : Path) (e : Expr) : Roots := { r with map := r.map.insert p e }
 /-- The positions and their metavariables. -/

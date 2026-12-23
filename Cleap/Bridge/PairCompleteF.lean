@@ -54,13 +54,13 @@ theorem pval_mono (σ : Valuation) {t t' : KicsLean.N.L} (h : KicsLean.N.L.Appro
     | bind bs =>
       simp only [pval]
       by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-      · rw [if_pos hb, if_pos hb]; exact ih
-      · rw [if_neg hb, if_neg hb]; exact .bot
+      · rw [ite_eq_left hb, ite_eq_left hb]; exact ih
+      · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
     | atom a =>
       simp only [pval]
       by_cases hb : a.truth σ
-      · rw [if_pos hb, if_pos hb]; exact ih
-      · rw [if_neg hb, if_neg hb]; exact .bot
+      · rw [ite_eq_left hb, ite_eq_left hb]; exact ih
+      · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
 
 /-- A family of terms that refines with fuel. -/
 def Refines (T : Nat → KicsLean.N.L) : Prop := ∀ {n m : Nat}, n ≤ m → KicsLean.N.L.Approx (T n) (T m)

@@ -313,7 +313,7 @@ theorem prepareID_of_reach {D : DecisionMap} : ∀ {x : ID}, D.Reach [] x → pr
   | .prog _, _ => rfl
   | .arg t p, ⟨hp, h⟩ => by
     rcases h with ⟨k, a, hd, ht⟩ | ⟨a, hm, _⟩
-    · simp only [prepareID, prepareID_of_reach hp, hd, ht, if_true]
+    · simp only [prepareID, prepareID_of_reach hp, hd, ht, ite_true]
     · cases hm
 
 theorem prepareRefs_of_reach {D : DecisionMap} : ∀ {xs : List ID}, (∀ x ∈ xs, D.Reach [] x) →
@@ -329,7 +329,7 @@ theorem preparePost_of_refsOK {D : DecisionMap} {a : LinAtom} (h : a.refsOK S D 
   have hs := LinAtom.refsOK_spec h
   have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
     List.all_eq_true.mpr fun x hx => by simp [(hs x hx).2]
-  simp only [preparePost, prepareRefs_of_reach fun x hx => (hs x hx).1, hall, if_true]
+  simp only [preparePost, prepareRefs_of_reach fun x hx => (hs x hx).1, hall, ite_true]
 
 /-- The laws of one reference's walk, on a valid branch with any log. -/
 theorem prepareID_spec {L : AtomLog} : ∀ (x : ID) {D D' : DecisionMap},
@@ -421,7 +421,7 @@ theorem preparePost_spec {b : Branch} (hV : b.Valid S) {g : ID} (hl : b.log.look
     cases hall : a.refs.all (fun x => typeCodeOf S x == some .nat) with
     | false => rw [hall] at h; cases h
     | true =>
-      simp only [hall, if_true, Prep.ok.injEq] at h
+      simp only [hall, ite_true, Prep.ok.injEq] at h
       subst h
       obtain ⟨hV', hx, hl', hH, hR⟩ := prepareRefs_spec (L := b.log) a.refs hV h₁
       have hok : a.refsOK S D₁ = true := LinAtom.refsOK_of fun x hx' =>
@@ -442,8 +442,8 @@ theorem preparePost_ok_refs {D D' : DecisionMap} {a : LinAtom} (h : preparePost 
   | ok D₁ =>
     rw [h₁] at h
     cases hall : a.refs.all (fun x => typeCodeOf S x == some .nat) with
-    | false => simp only [hall, Bool.false_eq_true, if_false] at h; cases h
-    | true => simp only [hall, if_true, Prep.ok.injEq] at h; rw [h]
+    | false => simp only [hall, Bool.false_eq_true, ite_false] at h; cases h
+    | true => simp only [hall, ite_true, Prep.ok.injEq] at h; rw [h]
 
 theorem preparePost_ok_types {D D' : DecisionMap} {a : LinAtom} (h : preparePost S D a = .ok D') :
     ∀ x ∈ a.refs, typeCodeOf S x = some .nat := by
@@ -453,7 +453,7 @@ theorem preparePost_ok_types {D D' : DecisionMap} {a : LinAtom} (h : preparePost
   | ok D₁ =>
     rw [h₁] at h
     cases hall : a.refs.all (fun x => typeCodeOf S x == some .nat) with
-    | false => simp only [hall, Bool.false_eq_true, if_false] at h; cases h
+    | false => simp only [hall, Bool.false_eq_true, ite_false] at h; cases h
     | true => intro x hx; simpa using List.all_eq_true.mp hall x hx
 
 /-- A post is refused by the walk exactly when it is a dead field, and by the type check exactly
@@ -473,7 +473,7 @@ theorem preparePost_refused {D : DecisionMap} {a : LinAtom} {r : RefusalReason}
     cases hall : a.refs.all (fun x => typeCodeOf S x == some .nat) with
     | true => simp [hall] at h
     | false =>
-      simp only [hall, Bool.false_eq_true, if_false, Prep.refused.injEq] at h
+      simp only [hall, Bool.false_eq_true, ite_false, Prep.refused.injEq] at h
       subst h
       refine .inr ⟨rfl, D', rfl, ?_⟩
       obtain ⟨x, hx, hn⟩ := exists_of_all_false hall

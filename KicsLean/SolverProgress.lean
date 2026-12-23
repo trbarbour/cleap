@@ -65,9 +65,9 @@ theorem leafLabel_witnessed {solver : List Atom → Verdict} (hP : Progress solv
   obtain ⟨m, hm⟩ := hf k hk
   refine ⟨b.log.expand b.map m, ?_⟩
   unfold leafLabel
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true), hE]
   simp only
-  rw [if_neg (by rw [all_closed_false_of_model hm]; exact Bool.false_ne_true), hm]
+  rw [ite_eq_right (by rw [all_closed_false_of_model hm]; exact Bool.false_ne_true), hm]
 
 section Round
 
@@ -126,7 +126,7 @@ theorem solveW_unknown : ∀ (d b : Nat) (Γ : List Atom),
 theorem leafLabel_unknown {k : Nat} {b : Branch} (hne : b.log.isEmpty = false) :
     leafLabel S unknownSolver k b = some .unresolved := by
   unfold leafLabel
-  rw [if_neg (by rw [hne]; exact Bool.false_ne_true)]
+  rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true)]
   cases exactStore S b.map b.clog.cols with
   | none => rfl
   | some E =>
@@ -153,7 +153,7 @@ theorem unknown_empty_log {t : α} {credit budget : Nat} {c : Candidate α}
     (he : c.answer.branch.log.isEmpty = true) : c.label = .witnessed [] := by
   obtain ⟨k, -, hl⟩ := mem_searchP hc
   unfold leafLabel at hl
-  rw [if_pos he] at hl
+  rw [ite_eq_left he] at hl
   exact (Option.some.inj hl).symm
 
 end Unknown

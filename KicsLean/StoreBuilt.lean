@@ -148,8 +148,8 @@ theorem rmOne_length {x : ID} : ∀ {K : List ID}, x ∈ K → (rmOne x K).lengt
   | y :: ys, h => by
     simp only [rmOne]
     by_cases e : y = x
-    · rw [if_pos e]; rfl
-    · rw [if_neg e]
+    · rw [ite_eq_left e]; rfl
+    · rw [ite_eq_right e]
       have : x ∈ ys := by
         rcases List.mem_cons.mp h with h | h
         · exact absurd h.symm e
@@ -161,11 +161,11 @@ theorem mem_rmOne {x y : ID} (hne : y ≠ x) : ∀ {K : List ID}, y ∈ K → y 
   | z :: zs, h => by
     simp only [rmOne]
     by_cases e : z = x
-    · rw [if_pos e]
+    · rw [ite_eq_left e]
       rcases List.mem_cons.mp h with h | h
       · exact absurd (h.trans e) hne
       · exact h
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       rcases List.mem_cons.mp h with h | h
       · rw [h]; exact List.mem_cons_self ..
       · exact List.mem_cons_of_mem _ (mem_rmOne hne h)
@@ -355,7 +355,7 @@ theorem exactStore_of_scoped {b : Branch} (hV : b.ScopedValid S) :
       · rfl
       · exact hnext _ (by simp [nextOf, hl])
       · exact hnext _ (by simp [nextOf, hl])
-  exact ⟨_, by unfold exactStore; rw [if_pos hok]⟩
+  exact ⟨_, by unfold exactStore; rw [ite_eq_left hok]⟩
 
 /-- **E3, the store theorem** (T2). For a valid branch, the exact store of its canonized log's
 columns is built (step S7: the canonized log is in raw scope, `Branch.Valid.canonize`). It is about
@@ -446,7 +446,7 @@ theorem witnessed_of_derivation_empty (solver : List Atom → Verdict) (slice : 
   obtain ⟨k, _, hx, _, _⟩ := local_discovery S solver slice t hA hD credit hb
   refine ⟨mem_searchP_of solver slice hx ?_, hD.1.holds_end⟩
   unfold leafLabel
-  rw [if_pos he]
+  rw [ite_eq_left he]
 
 /-- **T11, the run** (E12's statement for a plain alternative): from the stage where the fuel
 reaches the derivation's and the node budget its width, every round has the leaf witnessed by the
@@ -543,7 +543,7 @@ theorem witnessed_empty_model {solver : List Atom → Verdict} {credit : Nat} {b
     {m : List Int} (hlab : leafLabel S solver credit b = some (.witnessed m))
     (he : b.log.isEmpty = true) : m = [] := by
   unfold leafLabel at hlab
-  rw [if_pos he] at hlab
+  rw [ite_eq_left he] at hlab
   cases hlab; rfl
 
 /-- **E13.** Every entry `(j, n, c)` of the witness stream of a good, typed program, labelled

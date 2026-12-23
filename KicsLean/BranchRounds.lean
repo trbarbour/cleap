@@ -67,8 +67,8 @@ theorem N.L.bprobe_approx (b : Branch) {t t' : N.L} (h : N.L.Approx t t') :
       | none => exact .inr rfl
       | some a' =>
         by_cases he : a' = a
-        · simp only [if_pos he]; exact ih
-        · simp only [if_neg he]; exact .inr trivial
+        · simp only [ite_eq_left he]; exact ih
+        · simp only [ite_eq_right he]; exact .inr trivial
 
 theorem Bool.L.bprobe_approx (b : Branch) {t t' : Bool.L} (h : Bool.L.Approx t t') :
     Bool.L.bprobe b t = .cut ∨ Bool.L.bprobe b t' = Bool.L.bprobe b t := by
@@ -99,8 +99,8 @@ theorem Bool.L.bprobe_approx (b : Branch) {t t' : Bool.L} (h : Bool.L.Approx t t
       | none => exact .inr rfl
       | some a' =>
         by_cases he : a' = a
-        · simp only [if_pos he]; exact ih
-        · simp only [if_neg he]; exact .inr trivial
+        · simp only [ite_eq_left he]; exact ih
+        · simp only [ite_eq_right he]; exact .inr trivial
 
 instance : LawfulBProbe N.L := ⟨fun b _ _ h => N.L.bprobe_approx b h⟩
 instance : LawfulBProbe Bool.L := ⟨fun b _ _ h => Bool.L.bprobe_approx b h⟩
@@ -299,10 +299,10 @@ theorem searchPStages_first (P : Program α) (st : PStage) (post : List PStage)
       (searchPStages S solver slice true P (pre ++ st :: post) acc).last =
         roundP S solver slice P st
   | [], acc, _ => by
-    simp only [List.nil_append, searchPStages, Bool.true_and, hst, if_true]
+    simp only [List.nil_append, searchPStages, Bool.true_and, hst, ite_true]
   | st' :: pre, acc, h => by
     simp only [List.cons_append, searchPStages, Bool.true_and]
-    rw [if_neg (by rw [h st' (List.mem_cons_self ..)]; exact Bool.false_ne_true)]
+    rw [ite_eq_right (by rw [h st' (List.mem_cons_self ..)]; exact Bool.false_ne_true)]
     exact searchPStages_first P st post hst pre _ (fun s hs => h s (List.mem_cons_of_mem _ hs))
 
 omit [NonDet α] [Normalize α] in

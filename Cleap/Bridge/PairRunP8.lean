@@ -262,7 +262,7 @@ theorem cp_semA (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N) :
       exact ⟨k, hk, h1, rfl⟩
     · cases h
   · rintro ⟨k, hk, h1, rfl⟩
-    rw [if_pos (ge1_truth_of hk h1)]
+    rw [ite_eq_left (ge1_truth_of hk h1)]
     exact (diag_semA σ _).mpr ⟨k, hk, rfl⟩
 
 /-! ## G5: the stream -/
@@ -413,7 +413,7 @@ theorem unify_semA {z : ID} (hz : z = xI ∨ z = yI) (σ : Valuation) (v : Cleap
   simp only [Cleap.Std.ProdBranch.semA, Constraint.holds, satB, List.all_cons, List.all_nil,
     Decision.holds, Bool.and_true, decide_eq_true_eq]
   by_cases he : σ xI = σ yI
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     have hz' : KicsLean.N.L.decode (σ z) = KicsLean.N.L.decode (σ xI) := by
       rcases hz with rfl | rfl
       · rfl
@@ -429,9 +429,9 @@ theorem unify_semA {z : ID} (hz : z = xI ∨ z = yI) (σ : Valuation) (v : Cleap
         exact ⟨he, a, ha, h1, rfl⟩
       · cases h
     · rintro ⟨-, k, hk, h1, rfl⟩
-      rw [if_pos (ge1_truth_of (hz'.trans hk) h1)]
+      rw [ite_eq_left (ge1_truth_of (hz'.trans hk) h1)]
       exact (xy_semA σ _).mpr ⟨k, k, hk, by rw [← he]; exact hk, rfl⟩
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     constructor
     · intro h; cases h
     · intro h; exact absurd h.1 he

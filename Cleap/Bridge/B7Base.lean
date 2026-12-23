@@ -61,7 +61,7 @@ theorem unknownDoubled_no_leaf : ¬ Cleap.Bridge.LeafProgress unknownDoubled := 
   intro h
   obtain ⟨J, hJ⟩ := h 1 0 0 _ (by decide) (by simp) Cleap.Bridge.trivial_store
   obtain ⟨m, hm⟩ := hJ J (Nat.le_refl _) _ (Nat.le_refl _)
-  simp [unknownDoubled, KicsLean.Linear.solve, KicsLean.solveW_unknown, List.findSome?,
+  simp [unknownDoubled, KicsLean.Linear.solve, KicsLean.solveW_unknown,
     KicsLean.Linear.Leaf.modelOf] at hm
 
 /-- **H3, pinned**: domination in credit (and in fuel and nodes) does not carry leaf progress; the

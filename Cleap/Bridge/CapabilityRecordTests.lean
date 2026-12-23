@@ -183,7 +183,7 @@ theorem chosenLaws : BitLaws := by
   exact ⟨enc_injective⟩
 
 /-- A constructive builder: its encoding is `enc`, its injectivity the helper's. -/
-def mkFaithful [h : BitLaws] : Faithful Bit .bit where
+@[instance_reducible] def mkFaithful [h : BitLaws] : Faithful Bit .bit where
   enc := enc
   injective := h.inj
   onto h := let ⟨b, hb⟩ := total_enc h; ⟨b, hb.symm⟩

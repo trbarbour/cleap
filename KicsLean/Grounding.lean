@@ -150,15 +150,13 @@ theorem chain_hasAlias (i : ID) : ∀ m, (chain i m).hasAlias = false
 theorem lookup_cons_ne {a b : ID} {d : Decision} (D : DecisionMap) (h : a ≠ b) :
     DecisionMap.lookup ((b, d) :: D) a = DecisionMap.lookup D a := by
   simp only [DecisionMap.lookup, List.lookup]
-  have : (a == b) = false := by
-    show decide (a = b) = false
-    exact decide_eq_false h
+  have : (a == b) = false := ID.beq_of_ne h
   rw [this]
 
 theorem lookup_cons_eq (a : ID) (d : Decision) (D : DecisionMap) :
     DecisionMap.lookup ((a, d) :: D) a = some d := by
   simp only [DecisionMap.lookup, List.lookup]
-  have : (a == a) = true := decide_eq_true rfl
+  have : (a == a) = true := ID.beq_self a
   rw [this]
 
 theorem chain_lookup_lt (i : ID) : ∀ (m j : Nat), j < m →

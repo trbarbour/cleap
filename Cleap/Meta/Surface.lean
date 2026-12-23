@@ -341,7 +341,7 @@ partial def newConstants (env0 env1 : Environment) (skip : NameSet) (roots : Arr
     match env1.find? n with
     | none => (seen, out)
     | some ci =>
-      let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
+      let uses := ci.type.getUsedConstants ++ ((Cleap.Meta.valueOrProof? ci).map (·.getUsedConstants) |>.getD #[])
       let (seen, out) := uses.foldl (fun st m => visit m st) (seen, out)
       (seen, out.push n)
   let uses := roots.foldl (fun acc e => acc ++ e.getUsedConstants) #[]

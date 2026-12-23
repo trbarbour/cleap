@@ -484,7 +484,7 @@ theorem prune_keep : ∀ (kids : List Branch) (ss : List Nat), kids.length ≤ s
   | b₀ :: bs, s :: ss, hl, b, hb, hr => by
     simp only [prune]
     rcases List.mem_cons.mp hb with rfl | hb
-    · rw [if_neg (by rw [hr]; exact Bool.false_ne_true)]
+    · rw [ite_eq_right (by rw [hr]; exact Bool.false_ne_true)]
       exact ⟨_, List.mem_cons_self ..⟩
     · obtain ⟨c, hc⟩ := prune_keep bs ss (Nat.le_of_succ_le_succ hl) b hb hr
       split
@@ -517,7 +517,7 @@ theorem prune_empty : ∀ (kids : List Branch) (ss : List Nat), (∀ b ∈ kids,
     have hb : b.log = [] := he b (List.mem_cons_self ..)
     have hfee : fee slice b s = 0 := by simp [fee, hb]
     have href : refute S solver 0 b = false := by simp [refute, hb]
-    simp only [prune, hfee, href, Bool.false_eq_true, if_false, if_true, List.map_cons]
+    simp only [prune, hfee, href, Bool.false_eq_true, ite_false, ite_true, List.map_cons]
     exact ⟨by rw [ih.1], by rw [ih.2.1], by rw [ih.2.2]⟩
 
 theorem natSum_split_le (c k : Nat) : natSum (split c k) ≤ c := by
@@ -888,7 +888,7 @@ theorem searchP_noAtom {t : α} (hN : BranchTerm.NoAtom t) (credit budget : Nat)
       | cons x l ih =>
         rw [List.filterMap_cons, List.map_cons,
           ih (fun y hy => hl y (List.mem_cons_of_mem _ hy))]
-        rw [leafLabel, if_pos (by rw [hl x (List.mem_cons_self ..)]; rfl)]; rfl
+        rw [leafLabel, ite_eq_left (by rw [hl x (List.mem_cons_self ..)]; rfl)]; rfl
     exact this _ (fun x hx => hL x (List.mem_reverse.mp hx))
   have hfuel : ∀ l : List (BAnswer α × Nat), (∀ x ∈ l, x.1.branch.log = []) →
       natSum (l.map leafFuel) = 0 ∧ natSum (l.map leafCall) = 0 := by

@@ -666,7 +666,7 @@ def lookupText (r : Except Verdict (Cleap.Meta.RecordKey × Cleap.Meta.LiftSumma
 #eval return lookupText (← Cleap.Meta.PairGen.findRecord ``addTwo.G)
 
 -- **T3**: the same key with the hash of another body is refused on consumption.
-/-- info: "refuses (the record of `Cleap.Bridge.V10Tests.addTwo.G` (written by `Cleap.Bridge.V10Tests`) is stale: it was made for a body with hash 1753251902, and the declaration's body now has hash 1753251901)" -/
+/-- info: "refuses (the record of `Cleap.Bridge.V10Tests.addTwo.G` (written by `Cleap.Bridge.V10Tests`) is stale: it was made for a body with hash 2103549371, and the declaration's body now has hash 2103549370)" -/
 #guard_msgs in
 #eval return lookupText (← findRecordIn ``addTwo.G #[← staleKey])
 
@@ -679,7 +679,7 @@ def lookupText (r : Except Verdict (Cleap.Meta.RecordKey × Cleap.Meta.LiftSumma
 
 -- **T4, rollback**: a kernel failure injected after the lifter's work leaves no declaration and no
 -- key; the retry under the same names (a dry run, so this module adds no lift of its own) succeeds.
-/-- info: rollback: command `Cleap.Meta.elabLogicDef`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 52 declarations -/
+/-- info: rollback: command `Cleap.Meta.elabLogicDef`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 43 declarations -/
 #guard_msgs in
 #e8_rollback command Cleap.Meta.elabLogicDef in
 @[logic] def v18roll : N → N → N

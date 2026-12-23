@@ -240,11 +240,11 @@ def numB (p : List Nat) : Binder .nat where
   dec_set f u hu := by
     show gval (Cleap.Bridge.PairEnvKit.upd f p (num (PairComplete.totN u)) p) = u
     unfold Cleap.Bridge.PairEnvKit.upd
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact (hu.le_eq (PairComplete.le_totN u)).symm
   frame f u q hq := by
     show (if q = p then _ else f q) = f q
-    rw [if_neg (fun e => hq (by rw [e]; exact List.mem_singleton_self p))]
+    rw [ite_eq_right (fun e => hq (by rw [e]; exact List.mem_singleton_self p))]
 
 /-- The binders of a number selection. -/
 def NumSel.binders : (ns : NumSel) → Binders (NumSel.sel ns)
@@ -403,12 +403,12 @@ def holeB (p : List Nat) : Binder a where
         (HoleScalar.gr (α := α) (HoleScalar.top α u))) (.prog p) =
         HoleScalar.gr (α := α) (HoleScalar.top α u) := by
       show Cleap.Bridge.PairEnvKit.upd f p _ p = _
-      unfold Cleap.Bridge.PairEnvKit.upd; rw [if_pos rfl]
+      unfold Cleap.Bridge.PairEnvKit.upd; rw [ite_eq_left rfl]
     exact (Cleap.Bridge.PairEnvKit.valOf_hole (α := α) hv).trans
       (hu.le_eq (HoleScalar.le_top (α := α) u)).symm
   frame f u q hq := by
     show (if q = p then _ else f q) = f q
-    rw [if_neg (fun e => hq (by rw [e]; exact List.mem_singleton_self p))]
+    rw [ite_eq_right (fun e => hq (by rw [e]; exact List.mem_singleton_self p))]
 
 /-- **B10 of step R2 for a hole binder**: at an admissible valuation where the root is typed, the
 root holds the ground term of a value (`HoleScalar.gr_onto`), and the hole decodes to its encoding,

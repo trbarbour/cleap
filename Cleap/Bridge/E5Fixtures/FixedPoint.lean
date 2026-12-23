@@ -43,12 +43,12 @@ info: gained:
   declarations:
     Cleap.Bridge.E5Fixtures.FixedPoint.regS.certified
   extension entries:
-    Cleap.Meta.registrationExt: +1
-    Cleap.Meta.generatedProofExt: +1
-    Cleap.Meta.declOriginExt: +1
     Cleap.Meta.capabilityExt: +1
-    Cleap.Meta.regOriginExt: +1
     Cleap.Meta.claimExt: +1
+    Cleap.Meta.declOriginExt: +1
+    Cleap.Meta.generatedProofExt: +1
+    Cleap.Meta.regOriginExt: +1
+    Cleap.Meta.registrationExt: +1
 -/
 #guard_msgs in
 #e8_dry

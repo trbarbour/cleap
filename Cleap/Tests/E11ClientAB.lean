@@ -16,7 +16,7 @@ namespace Cleap.Tests.E11ClientAB
 
 /-- The `HoleScalar` instance on `N.L` that instance resolution picks in this client: the competing one
 here, the owner's in `Cleap.Tests.E11ClientBA` (the other import order). -/
-def picked : Cleap.Bridge.PairEnvKit.HoleScalar Cleap.Std.N.L Cleap.Std.N .nat := inferInstance
+@[instance_reducible] def picked : Cleap.Bridge.PairEnvKit.HoleScalar Cleap.Std.N.L Cleap.Std.N .nat := inferInstance
 
 /-- info: Cleap.Tests.E11RogueNumber.rogueHoleN -/
 #guard_msgs in

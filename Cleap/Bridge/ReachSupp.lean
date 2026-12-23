@@ -402,12 +402,12 @@ theorem SuppR.csel {R : List (List Nat)} {σ : Valuation} :
     rw [csel.eq_6] at h
     cases hb : (KicsLean.Constraint.bind bs).holds σ
     · rw [hb] at h; cases h
-    · rw [hb, if_pos rfl] at h; exact SuppR.csel hx h
+    · rw [hb, ite_eq_left rfl] at h; exact SuppR.csel hx h
   | .guard _ (.atom a) _, _, .guard _ hx, h => by
     rw [csel.eq_7] at h
     cases hb : a.truth σ
     · rw [hb] at h; cases h
-    · rw [hb, if_pos rfl] at h; exact SuppR.csel hx h
+    · rw [hb, ite_eq_left rfl] at h; exact SuppR.csel hx h
   | _, _, .cut, h => nomatch h
 
 /-! ## L6 (3): the recursion rule -/

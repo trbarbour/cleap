@@ -42,15 +42,15 @@ theorem pval_ofNat (σ : Valuation) : ∀ k, pval σ (KicsLean.N.L.ofNat k) = Va
 theorem monusK_res : ChkRes .monus monusK := by
   intro σ a b
   by_cases h : b ≤ a
-  · have e : Op2.eval .monus a b = some (a - b) := if_pos h
+  · have e : Op2.eval .monus a b = some (a - b) := ite_eq_left h
     refine ⟨fun h' => (by rw [e] at h'; cases h'), fun k hk => ?_⟩
     rw [e] at hk; cases hk
     show pval σ (if b ≤ a then _ else _) = _
-    rw [if_pos h, pval_ofNat]
-  · have e : Op2.eval .monus a b = none := if_neg h
+    rw [ite_eq_left h, pval_ofNat]
+  · have e : Op2.eval .monus a b = none := ite_eq_right h
     refine ⟨fun _ => ?_, fun k hk => (by rw [e] at hk; cases hk)⟩
     show pval σ (if b ≤ a then _ else _) = _
-    rw [if_neg h]; rfl
+    rw [ite_eq_right h]; rfl
 
 /-- `2 − 1`: the generated program is the checked conditional in the callee's order. -/
 theorem twoMinusOne_chk (m : Nat) :

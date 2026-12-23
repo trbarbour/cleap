@@ -23,10 +23,10 @@ inductive N where
 #check (some 0 <|> none : Option Nat)
 
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   HOrElse Nat Nat Nat
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ---
 info: 0 <|> 1 : Nat
 -/
@@ -40,16 +40,12 @@ equal. The same site is (so `coin = coin` holds of a skeleton: no proof from a s
 trusted, doc/DESIGN.md "Elaboration"). -/
 
 /--
-error: Tactic `decide` failed for proposition
-  (Logic.choice 1 0 fun x => 1) = 0
-because its `Decidable` instance
-  instDecidableEqNat (Logic.choice 1 0 fun x => 1) 0
-did not reduce to `isTrue` or `isFalse`.
+error: Tactic `decide` failed to reduce
+  @decide ((Logic.choice 1 0 fun x => 1) = 0) (instDecidableEqNat (Logic.choice 1 0 fun x => 1) 0)
+to `true` or `false`.
 
-After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
-  match h : (Logic.choice 1 0 fun x => 1).beq 0 with
-  | true => isTrue ⋯
-  | false => isFalse ⋯
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at
+  (Logic.choice 1 0 fun x => 1).beq 0
 -/
 #guard_msgs in
 example : Logic.choice 1 (0 : Nat) (fun _ => 1) = 0 := by decide
@@ -104,10 +100,10 @@ example : Logic.choice 1 (0 : Nat) (fun _ => 1) = Logic.choice 1 0 (fun _ => 1) 
 
 -- `failed` at an empty type is not expressible (a stated restriction, D6).
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   Nonempty Empty
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Adding the command `deriving instance Nonempty for Empty` may allow Lean to derive the missing instance.
 -/
 #guard_msgs in
 @[logic] def nothingAtEmpty : Empty := failed
@@ -115,8 +111,12 @@ Hint: Additional diagnostic information may be available using the `set_option d
 -- No plain-typed `coin` exists (D6).
 /--
 error: Unknown identifier `coin`
+
+Note: It is not possible to treat `coin` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
 ---
 error: Unknown identifier `coin`
+
+Note: It is not possible to treat `coin` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
 -/
 #guard_msgs in
 example : coin = coin := rfl
@@ -138,10 +138,10 @@ end SurfaceElab
 section
 open SurfaceElab
 /--
-error: failed to synthesize
+error: failed to synthesize instance of type class
   HOrElse Nat Nat Nat
 
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ---
 info: 0 <|> 1 : Nat
 -/

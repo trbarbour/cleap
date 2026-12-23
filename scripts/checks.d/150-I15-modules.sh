@@ -17,7 +17,7 @@ fx=scripts/fixtures/module-body
 mkdir "$tmp/X"
 cp lean-toolchain "$tmp/"
 cp "$fx/Subject.lean" "$tmp/X/"
-printf 'name = "x"\n[[lean_lib]]\nname = "X"\nglobs = ["X.+"]\nleanOptions = { experimental.module = true }\n' > "$tmp/lakefile.toml"
+printf 'name = "x"\n[[lean_lib]]\nname = "X"\nglobs = ["X.+"]\n' > "$tmp/lakefile.toml"
 [ "$(python3 scripts/lean_header.py Cleap/Meta/Body.lean)" = $'import Lean.AddDecl\nimport Lean.DeclarationRange' ] || fail "Cleap/Meta/Body.lean has another header (I15 T3)"
 { printf 'module\npublic import Lean.AddDecl\npublic import Lean.DeclarationRange\npublic section\n'; sed '/^import Lean\.\(AddDecl\|DeclarationRange\)$/d' Cleap/Meta/Body.lean; } > "$tmp/X/Body.lean"
 { printf 'module\npublic import X.Subject\nmeta import X.Body\npublic meta import Lean\n'; cat "$fx/reader.txt"; } > "$tmp/X/InModule.lean"
@@ -28,6 +28,6 @@ printf 'name = "x"\n[[lean_lib]]\nname = "X"\nglobs = ["X.+"]\nleanOptions = { e
   || { cat "$tmp/build.txt" >&2; fail "the readers of I15 T3 don't build"; }
 for m in InModule WithAll Legacy; do
   echo "== $m"
-  (cd "$tmp" && env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean -Dexperimental.module=true "X/$m.lean") | sed "s/^X[^ ]* info: //"
+  (cd "$tmp" && env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean "X/$m.lean") | sed "s/^X[^ ]* info: //"
 done > "$tmp/read.txt"
 diff -u "$fx/expected.txt" "$tmp/read.txt" || fail "a body is read otherwise than expected (I15 T3)"

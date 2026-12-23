@@ -16,7 +16,7 @@ info: audit: 48 generated declarations, structural, axiom-free up to tier 2 call
 #audit_generated
 
 /--
-info: type audit: 13 generated types in 13 groups; 92 constructors, 13 recursors, 244 auxiliaries; every constant safe and total; profiles: 259 none, 103 propext + Quot.sound
+info: type audit: 13 generated types in 13 groups; 92 constructors, 13 recursors, 247 auxiliaries; every constant safe and total (3 constructor indices run by Lean's own tag reader); profiles: 262 none, 103 propext + Quot.sound
 ---
 info: type audit: 10 groups of inductive predicates; 0 of their constants can compute data, 0 at profile none; others: []
 -/

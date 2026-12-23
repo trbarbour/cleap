@@ -199,8 +199,8 @@ theorem boundOf_holds : ∀ {c k : Int} {b : Lin}, boundOf c k = .ok b →
     show (Int.negSucc m * n + Int.negSucc j ≤ 0) ↔ 0 ≤ n
     refine ⟨fun _ => Nat.zero_le n, fun _ => ?_⟩
     rw [Int.negSucc_eq, Int.negSucc_eq, Int.neg_mul]
-    exact Int.add_nonpos (Int.neg_nonpos_of_nonneg (Int.mul_nonneg (Int.ofNat_zero_le _)
-      (Int.ofNat_zero_le _))) (Int.neg_nonpos_of_nonneg (Int.ofNat_zero_le _))
+    exact Int.add_nonpos (Int.neg_nonpos_of_nonneg (Int.mul_nonneg (Int.natCast_nonneg _)
+      (Int.natCast_nonneg _))) (Int.neg_nonpos_of_nonneg (Int.natCast_nonneg _))
 
 theorem ofNat_eq {a b : Nat} : Int.ofNat a = Int.ofNat b ↔ a = b :=
   ⟨Int.ofNat.inj, congrArg _⟩
@@ -257,7 +257,7 @@ theorem boundEq_holds : ∀ {c k : Int} {b : Lin}, boundEq c k = .ok b →
     refine ⟨fun h => ?_, False.elim⟩
     rw [Int.negSucc_eq, Int.negSucc_eq, Int.neg_mul, ← Int.sub_eq_add_neg, Int.sub_eq_zero] at h
     have h₁ : -(((m : Int) + 1) * n) ≤ 0 :=
-      Int.neg_nonpos_of_nonneg (Int.mul_nonneg (Int.ofNat_zero_le _) (Int.ofNat_zero_le _))
+      Int.neg_nonpos_of_nonneg (Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _))
     rw [h] at h₁
     exact absurd h₁ (Int.not_le.mpr (Int.ofNat_succ_pos j))
 

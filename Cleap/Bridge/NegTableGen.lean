@@ -451,11 +451,17 @@ def kernelDecides (stmt : Term) : Command.CommandElabM Bool :=
           let t ← Term.elabType stmt
           Term.synthesizeSyntheticMVarsNoPostponing
           instantiateMVars t
-        let v ← Term.withoutErrToSorry do
-          let v ← Term.elabTermEnsuringType (← `(by decide +kernel)) ty
-          Term.synthesizeSyntheticMVarsNoPostponing
-          instantiateMVars v
-        return !(v.hasSyntheticSorry || v.hasMVar)
+        if ty.hasSyntheticSorry || ty.hasMVar then return false
+        -- An equation is decided by its type's instance. Asking for `Decidable (a = b)` itself makes
+        -- Lean 4.36 compare the types of `a` and `b` without unfolding, and a certificate's type is
+        -- `L.Cert` in the one and the sum it stands for in the other.
+        -- A list of tuples needs a larger instance than Lean's default size (128) allows on that way.
+        let inst ← withOptions (synthInstance.maxSize.set · 1024) do match ty.eq? with
+          | some (T, a, b) => pure <| mkApp2 (← synthInstance (← mkAppM ``DecidableEq #[T])) a b
+          | none => synthInstance (← mkAppM ``Decidable #[ty])
+        let v := mkApp3 (.const ``of_decide_eq_true []) ty inst (← mkEqRefl (.const ``true []))
+        addDecl (.thmDecl { name := `_kernelDecides, levelParams := [], type := ty, value := v })
+        return true
     catch _ => return false
 
 open Cleap.Bridge.AbsCases (RootX) in

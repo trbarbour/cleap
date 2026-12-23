@@ -16,7 +16,7 @@ open Lean Compiler LCNF
 /-- Prints the base-phase LCNF of a declaration, or says there is none. -/
 def showBase (n : Name) : CoreM Unit := do
   match ← getDeclAt? n .base with
-  | some d => logInfo m!"{← ppDecl' d}"
+  | some d => logInfo m!"{← ppDecl' d .base}"
   | none => logInfo m!"{n}: no base-phase declaration"
 
 /--

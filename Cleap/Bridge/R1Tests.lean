@@ -122,13 +122,16 @@ cuts of the round, beside the outcome: none
 
 /-! ## T6: a sound incomplete checker -/
 
+/-- The rule's root, as a root of the library (its type decides membership in a table). -/
+def atomRoot : libX.Root := RootX.guardAtom
+
 /-- A table checker that knows only the rule on number variables (over the extended library since
 step A5). -/
 def onlyAtom {Γ : Ctx} {a : Ty} (tbl : Table libX.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
     Option libX.Cert :=
   match absRule? ρ e with
   | some .guardAtom =>
-    if RootX.guardAtom ∈ tbl.names then some CertX.guardAtom else none
+    if atomRoot ∈ tbl.names then some CertX.guardAtom else none
   | _ => none
 
 /-- It is sound, by root. -/

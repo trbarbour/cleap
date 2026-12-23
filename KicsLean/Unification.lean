@@ -156,8 +156,8 @@ theorem model_spec (hD : D.WellScoped) : Coherent D.model ∧ (D.model ⊨ D) :=
     obtain ⟨x, d⟩ := e
     cases d with
     | alias y =>
-      simp only [Decision.holds, decide_eq_true_eq, model]
-      exact build_canon (canon_alias hD he)
+      simp only [Decision.holds, model]
+      exact decide_eq_true (build_canon (canon_alias hD he))
     | ctor k a =>
       have hfix := canon_fix hD (hD.keys _ he) (by simp [lookup_of_mem hD.nodup he])
       simp only [Decision.holds, model, build, hfix, lookup_of_mem hD.nodup he]
@@ -219,7 +219,7 @@ theorem occursF_of_dep (hD : D.WellScoped) {r : ID → Nat} (hr : IsRank D r) {c
     have hl := lookup_of_mem hD.nodup hm
     have hfix := canon_fix hD (hD.keys _ hm) (by simp [hl])
     have hne : x ≠ c := by rintro rfl; rw [hl] at hcl; cases hcl
-    rw [occursF_succ, hfix, if_neg hne, hl]
+    rw [occursF_succ, hfix, ite_eq_right hne, hl]
     exact anyBelow_of ht (ih f' (by omega))
 
 /-- If the occurs check finds `c` in `j`, then `σ c` is `σ`'s term at `canon j` or a proper
@@ -233,7 +233,7 @@ theorem occursF_subterm (hD : D.WellScoped) {r : ID → Nat} (hr : IsRank D r)
     rw [occursF_succ] at h
     by_cases hcj : D.canon j = c
     · exact .inl hcj
-    · rw [if_neg hcj] at h
+    · rw [ite_eq_right hcj] at h
       split at h
       · rename_i k a hl
         obtain ⟨t, ht, hocc⟩ := anyBelow_true h
@@ -369,8 +369,8 @@ theorem occursF_antitone (c : ID) : ∀ {f g : Nat}, f ≤ g → ∀ j : ID,
   | f + 1, g + 1, h, j, hg => by
     rw [occursF_succ] at hg ⊢
     by_cases hcj : D.canon j = c
-    · rw [if_pos hcj]
-    · rw [if_neg hcj] at hg ⊢
+    · rw [ite_eq_left hcj]
+    · rw [ite_eq_right hcj] at hg ⊢
       split at hg
       · obtain ⟨t, ht, hp⟩ := anyBelow_true hg
         exact anyBelow_of ht (occursF_antitone c (Nat.le_of_succ_le_succ h) _ hp)
@@ -410,8 +410,8 @@ theorem wellScoped_add_alias (hD : D.WellScoped) {x y : ID} (hx : D.ScopedIn x)
     show D.occursF x (D.length + 1) i = true
     rw [occursF_succ, hfix]
     by_cases hix : i = x
-    · rw [if_pos hix]
-    · rw [if_neg hix, hl]
+    · rw [ite_eq_left hix]
+    · rw [ite_eq_right hix, hl]
       exact anyBelow_of ht (occursF_antitone x (Nat.le_succ _) _ hgt)
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp only [List.map_cons, List.nodup_cons]; exact ⟨not_mem_keys hxl, hD.nodup⟩
@@ -577,7 +577,7 @@ theorem step_alias (hD : D.WellScoped) {i j : ID} (hi : D.Reach [] i) (hj : D.Re
     rw [Reach.canon_eq hD hc hs hi, Reach.canon_eq hD hc hs hj]
   have hdef : D.addBind (i, .alias j) = D.addAliasF (D.length + 1) i j := rfl
   by_cases hcc : D.canon i = D.canon j
-  · have hadd : D.addBind (i, .alias j) = some D := by rw [hdef, addAliasF_succ, if_pos hcc]
+  · have hadd : D.addBind (i, .alias j) = some D := by rw [hdef, addAliasF_succ, ite_eq_left hcc]
     refine ⟨fun D' h => ?_, fun D' h σ hc => ?_, fun _ _ _ _ => ⟨_, hadd⟩⟩
     · rw [hadd] at h; cases h; exact hD
     · rw [hadd] at h; cases h
@@ -592,12 +592,12 @@ theorem step_alias (hD : D.WellScoped) {i j : ID} (hi : D.Reach [] i) (hj : D.Re
         D.addBind (i, .alias j) = res → StepSpec D (i, .alias j) := by
     intro x y hx hxl hy hyl hxy hiff res hres hadd
     by_cases hocc : D.occurs x y = true
-    · rw [hres, if_pos hocc] at hadd
+    · rw [hres, ite_eq_left hocc] at hadd
       refine ⟨(fun D' h => by rw [hadd] at h; cases h), (fun D' h => by rw [hadd] at h; cases h),
         fun σ hc hs hh => ?_⟩
       simp only [Decision.holds, decide_eq_true_eq] at hh
       exact absurd ((hiff σ hc hs).mpr hh) (occurs_no_model hD hy hyl hxy hocc hc hs)
-    · rw [hres, if_neg hocc] at hadd
+    · rw [hres, ite_eq_right hocc] at hadd
       refine ⟨fun D' h => ?_, fun D' h σ hc => ?_, fun _ _ _ _ => ⟨_, hadd⟩⟩
       · rw [hadd] at h; cases h
         exact wellScoped_add_alias hD hx hxl hy (by simpa using hocc)
@@ -609,11 +609,11 @@ theorem step_alias (hD : D.WellScoped) {i j : ID} (hi : D.Reach [] i) (hj : D.Re
         · rintro ⟨h2, h1⟩; exact ⟨(hiff σ hc h2).mpr h1, h2⟩
   rcases hl1 : D.lookup (D.canon i) with _ | ⟨k, a⟩ | x
   · exact undecided hci hl1 hcj hnj hcc (heqv) _ rfl
-      (by rw [hdef, addAliasF_succ, if_neg hcc, hl1]; cases D.lookup (D.canon j) <;> rfl)
+      (by rw [hdef, addAliasF_succ, ite_eq_right hcc, hl1])
   · rcases hl2 : D.lookup (D.canon j) with _ | ⟨k', a'⟩ | y
     · exact undecided hcj hl2 hci hni (Ne.symm hcc)
         (fun σ hc hs => by rw [eq_comm]; exact heqv σ hc hs) _ rfl
-        (by rw [hdef, addAliasF_succ, if_neg hcc, hl1, hl2])
+        (by rw [hdef, addAliasF_succ, ite_eq_right hcc, hl1, hl2])
     · exact absurd ⟨hcc, ⟨k, a, hl1⟩, ⟨k', a', hl2⟩⟩ hnm
     · exact absurd hl2 (hnj y)
   · exact absurd hl1 (hni x)
@@ -871,20 +871,21 @@ theorem aliasSpec : ∀ (f : Nat) (D : DecisionMap) (A : List ID) (i j : ID), D.
         refine ⟨h1.1.symm.trans (he ▸ h2.1), h1.2.symm.trans (he ▸ h2.2), fun t ht => ?_⟩
         rw [← hc _ t (by omega), ← hc _ t (by rw [← he]; omega)]
         simp only [he]
+        rfl
       · rintro ⟨rfl, rfl, hargs⟩
         exact hc.eq_of_args (h1.1.trans h2.1.symm) (h1.2.trans h2.2.symm)
           (fun t ht => hargs t (by omega))
     have hred : D.addAliasF (f + 1) i j = if k = k' ∧ a = a' then
         aliasArgs (addAliasF f) (D.canon i) (D.canon j) (List.range a) D else none := by
-      rw [addAliasF_succ, if_neg hcc, hl, hl']
+      rw [addAliasF_succ, ite_eq_right hcc, hl, hl']
     by_cases hka : k = k' ∧ a = a'
     rotate_left
-    · rw [if_neg hka] at hred
+    · rw [ite_eq_right hka] at hred
       refine ⟨fun D' h => (by rw [hred] at h; cases h), fun D' h => (by rw [hred] at h; cases h),
         fun σ hc hs hij => ?_⟩
       obtain ⟨h1, h2, _⟩ := (hterm σ hc hs).mp hij
       exact absurd ⟨h1, h2⟩ hka
-    rw [if_pos hka] at hred
+    rw [ite_eq_left hka] at hred
     obtain ⟨rfl, rfl⟩ := hka
     -- the recursive calls satisfy the specification on every map the loop reaches
     have hrec : ∀ Dc : DecisionMap, Dc.WellScoped → AliasOnly Dc D → ∀ t, t ∈ List.range a →

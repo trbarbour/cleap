@@ -55,7 +55,7 @@ variable [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β'] [TermTyping �
   (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps)
 
 /-- **`TermTyping` by transport.** A term is typed when its image is. -/
-def termTyping : @TermTyping α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
+@[instance_reducible] def termTyping : @TermTyping α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
   @TermTyping.mk α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd)
     (TermTyping.typeCode ρ)
     (fun S t => TermTyping.Typed S (I.toRef t))
@@ -89,7 +89,7 @@ theorem Sem.ofOption_map {γ δ : Type} (f : γ → δ) (o : Option γ) :
 
 /-- **`Simulates` by transport (step P6).** Goodness and scoping at a scope are those of the
 image; every law is the reference's, read through `toRef`. -/
-def simulates : @Simulates α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
+@[instance_reducible] def simulates : @Simulates α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
   @Simulates.mk α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd)
     (fun Γ t => Simulates.Good Γ (I.toRef t))
     (fun Γ t => Simulates.Scoped Γ (I.toRef t))
@@ -130,7 +130,7 @@ variable [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β'] [Simulates ρ
   (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps)
 
 /-- **`BranchTerm` by transport.** Probe, erase, realise and read the image. -/
-def branchTerm :
+@[instance_reducible] def branchTerm :
     @BranchTerm α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (simulates I V H)
       (termTyping I V H) :=
   @BranchTerm.mk α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (simulates I V H)

@@ -169,14 +169,14 @@ theorem z6_alias {σ : Valuation} (hc : Coherent σ) (hw : WellTypedValuation ct
     ∃ d b a, JDerivation ctx tAl σ d b a ∧ Instance σ a 0 :=
   derivation_of_semA_legal tAl_good tAl_typed (N.L.keyCons_of_guards (by decide))
     (LegalS.refsLegal tAl_legal) hc hw
-    (by simp only [BranchTerm.semA, N.L.semA, tAl, t, hb, h1, if_true])
+    (by simp only [BranchTerm.semA, N.L.semA, tAl, t, hb, h1, ite_true])
 
 theorem z6_alias' {σ : Valuation} (hc : Coherent σ) (hw : WellTypedValuation ctx σ)
     (hb : (Constraint.bind [(r, .alias p)]).holds σ = true) (h1 : (ge1 p0).truth σ = true) :
     ∃ d b a, JDerivation ctx tAr σ d b a ∧ Instance σ a 0 :=
   derivation_of_semA_legal tAr_good tAr_typed (N.L.keyCons_of_guards (by decide))
     (LegalS.refsLegal tAr_legal) hc hw
-    (by simp only [BranchTerm.semA, N.L.semA, tAr, t, hb, h1, if_true])
+    (by simp only [BranchTerm.semA, N.L.semA, tAr, t, hb, h1, ite_true])
 
 /-! ## Z5 (I7): the mixed atom below a match on `n`, built through the lift by hand -/
 

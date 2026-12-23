@@ -1227,7 +1227,7 @@ register_option cleap.test.keysMaxHeartbeats : Nat := {
 /-- Whether a generated proof used a frame extension (`FrameExt.of_ext`, `.trans`, `.comp`; step
 P17.1). -/
 def usedExtension (env : Environment) (n : Name) : Bool :=
-  match env.find? n |>.bind (·.value?) with
+  match env.find? n |>.bind Cleap.Meta.valueOrProof? with
   | some v => (v.find? fun e => e.isConstOf ``KicsLean.FrameExt.of_ext ||
       e.isConstOf ``KicsLean.FrameExt.trans || e.isConstOf ``KicsLean.FrameExt.comp).isSome
   | none => false

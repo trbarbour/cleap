@@ -84,7 +84,7 @@ theorem i2_ctx_data {p : List Nat} {s : TypeCode} (h : i2.ctx p = some (.data s)
 theorem σkj_wellTyped_i2 (k j : Nat) : WellTypedValuation i2.ctx (σkj k j) :=
   wellTyped_ofRootsT fun p s h => by
     obtain ⟨rfl, rfl⟩ := i2_ctx_data h
-    simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
+    simp only [ite_eq_left, matchesTypeCode, Bool.and_eq_true]
     exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **I2, the named witness**: round 1 of the default schedule has a candidate for which the
@@ -128,9 +128,9 @@ theorem σ3_ok (a b : Nat) : Coherent (σ3 a b) ∧ WellTypedValuation i3.ctx (�
   refine ⟨Valuation.ofRoots_coherent _, wellTyped_ofRootsT fun p s h => ?_⟩
   obtain ⟨hp, rfl⟩ := i3_ctx_data h
   rcases hp with rfl | rfl
-  · simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
+  · simp only [ite_eq_left, matchesTypeCode, Bool.and_eq_true]
     exact ⟨AtomPaired.matchesTypeCode_num 1, AtomPaired.matchesTypeCode_num 0⟩
-  · simp only [if_neg (show ([1] : List Nat) ≠ [0] by decide), if_pos, matchesTypeCode,
+  · simp only [ite_eq_right (show ([1] : List Nat) ≠ [0] by decide), ite_eq_left, matchesTypeCode,
       Bool.and_eq_true]
     exact ⟨AtomPaired.matchesTypeCode_num a, AtomPaired.matchesTypeCode_num b⟩
 
@@ -172,7 +172,7 @@ theorem i3_answersA (b : N × N) : answersA i3.ctx i3.L b := by
   have ht : qaAtom.truth σ = true := (qaAtom_truth _).mpr ⟨1, KicsLean.N.L.decode_num 1, Nat.le_refl 1⟩
   show (if qaAtom.truth σ = true then BranchTerm.semA σ (NonDet.hole (.prog [1]) :
     Prod.L Cleap.Std.N.L Cleap.Std.N.L) else Sem.fail) = _
-  rw [if_pos ht]
+  rw [ite_eq_left ht]
   refine (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, ?_, ?_⟩
   · show (KicsLean.N.L.decode (num _)).map Cleap.Std.N.L.ofVal = _
     rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]

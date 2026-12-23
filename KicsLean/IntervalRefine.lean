@@ -64,7 +64,7 @@ theorem upperOf_of_upperB (r : Nat) {a : Atom} {k : Nat} {m u : Int}
         simp only [Option.some.injEq, Prod.mk.injEq] at h
         obtain ⟨rfl, rfl, rfl⟩ := h
         subst hc
-        exact ⟨by simp only [upperOf, hs, and_self, if_true], single_lt _ hs⟩
+        exact ⟨by simp only [upperOf, hs, and_self, ite_true], single_lt _ hs⟩
       · cases h
     · cases h
   | eq p =>
@@ -76,7 +76,7 @@ theorem upperOf_of_upperB (r : Nat) {a : Atom} {k : Nat} {m u : Int}
         simp only [Option.some.injEq, Prod.mk.injEq] at h
         obtain ⟨rfl, rfl, rfl⟩ := h
         subst hc
-        exact ⟨by simp only [upperOf, hs, and_self, if_true], single_lt _ hs⟩
+        exact ⟨by simp only [upperOf, hs, and_self, ite_true], single_lt _ hs⟩
       · split at h
         · rename_i hc1 hc
           simp only [Option.some.injEq, Prod.mk.injEq] at h
@@ -84,7 +84,7 @@ theorem upperOf_of_upperB (r : Nat) {a : Atom} {k : Nat} {m u : Int}
           subst hc
           refine ⟨?_, single_lt _ hs⟩
           simp only [upperOf, hs, true_and]
-          rw [if_neg (by decide), if_pos trivial]
+          rw [ite_eq_right (by decide), ite_eq_left trivial]
         · cases h
     · cases h
 
@@ -101,7 +101,7 @@ theorem lowerOf_of_lowerB (r : Nat) {a : Atom} {k : Nat} {m l : Int}
         simp only [Option.some.injEq, Prod.mk.injEq] at h
         obtain ⟨rfl, rfl, rfl⟩ := h
         subst hc
-        exact ⟨by simp only [lowerOf, hs, and_self, if_true], single_lt _ hs⟩
+        exact ⟨by simp only [lowerOf, hs, and_self, ite_true], single_lt _ hs⟩
       · cases h
     · cases h
   | eq p =>
@@ -115,13 +115,13 @@ theorem lowerOf_of_lowerB (r : Nat) {a : Atom} {k : Nat} {m l : Int}
         subst hc
         refine ⟨?_, single_lt _ hs⟩
         simp only [lowerOf, hs, true_and]
-        rw [if_neg (by decide), if_pos trivial]
+        rw [ite_eq_right (by decide), ite_eq_left trivial]
       · split at h
         · rename_i hc1 hc
           simp only [Option.some.injEq, Prod.mk.injEq] at h
           obtain ⟨rfl, rfl, rfl⟩ := h
           subst hc
-          simp only [lowerOf, hs, and_self, if_true]
+          simp only [lowerOf, hs, and_self, ite_true]
           exact ⟨trivial, single_lt _ hs⟩
         · cases h
     · cases h
@@ -174,7 +174,7 @@ theorem boxStep_unknown_of_crossing {Γ : List Atom} (h : Crossing Γ) (r : Nat)
     simp only [badCol, Bool.or_eq_true, decide_eq_true_eq]
     exact .inl (.inl (by omega))
   unfold boxStep
-  exact if_pos (List.any_eq_true.mpr
+  exact ite_eq_left (List.any_eq_true.mpr
     ⟨k, List.mem_range.mpr (Nat.lt_of_lt_of_le hk (length_le_storeWidth ha)), hbad⟩)
 
 theorem crossing_of_pairOf {Γ : List Atom} {i j : Nat} {c : Comb} (h : pairOf Γ i j = some c) :
@@ -282,7 +282,7 @@ theorem solveW_refines {sL sR : List Atom → Verdict} (h : StepRef sL sR) :
         · show Refines (_ ++ _) (_ ++ (solveW sR d (solveW sR d b _).2 _).1)
           rw [e₁]; exact r₁.append r₂
       all_goals exact ⟨rfl, Refines.refl _⟩
-    · simp only [solveW, hu, hcl, hc, if_true]
+    · simp only [solveW, hu, hcl, hc, ite_true]
       exact ⟨by trivial, .cons (.inr ⟨Γ, rfl, rfl⟩) .nil⟩
 
 /-- A closer whose every accepted proposal comes with crossing bounds refines the box step. -/

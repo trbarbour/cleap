@@ -35,7 +35,7 @@ theorem encW_eq : encW = Cleap.Bridge.encProd := by unfold encW; rfl
 /-- A faithful encoding of pairs of numbers with the same field reads as the registered one, whose
 encoding is `encW`: lawful, and equal to the registered one as a function, but not definitionally
 at the default transparency. -/
-def faithfulW : Faithful (N × N) (.pair .nat .nat) where
+@[instance_reducible] def faithfulW : Faithful (N × N) (.pair .nat .nat) where
   enc := encW
   injective h := Cleap.Bridge.encProd_injective (by rw [encW_eq] at h; exact h)
   onto h := by rw [encW_eq]; exact Cleap.Bridge.encProd_onto h

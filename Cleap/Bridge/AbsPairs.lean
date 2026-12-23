@@ -80,9 +80,9 @@ theorem lt_of_ne_not_pos {l : Int} (hl : l ≠ 0) (hp : ¬ 0 < l) : l < 0 :=
 theorem sgn_nonneg {l x : Int} (hl : l ≠ 0) (h : 0 ≤ l * x) : 0 ≤ sgn l * x := by
   unfold sgn
   by_cases hp : 0 < l
-  · rw [if_pos hp, Int.one_mul]
+  · rw [ite_eq_left hp, Int.one_mul]
     exact Int.le_of_mul_le_mul_left (by rw [Int.mul_zero]; exact h) hp
-  · rw [if_neg hp, Int.neg_one_mul]
+  · rw [ite_eq_right hp, Int.neg_one_mul]
     have hn : 0 < -l := Int.neg_pos_of_neg (lt_of_ne_not_pos hl hp)
     apply Int.neg_nonneg_of_nonpos
     apply Int.le_of_mul_le_mul_left (a := -l) _ hn
@@ -92,9 +92,9 @@ theorem sgn_nonneg {l x : Int} (hl : l ≠ 0) (h : 0 ≤ l * x) : 0 ≤ sgn l * 
 theorem sgn_pos {l x : Int} (hl : l ≠ 0) (h : 0 < l * x) : 0 < sgn l * x := by
   unfold sgn
   by_cases hp : 0 < l
-  · rw [if_pos hp, Int.one_mul]
+  · rw [ite_eq_left hp, Int.one_mul]
     exact Int.lt_of_mul_lt_mul_left (by rw [Int.mul_zero]; exact h) (Int.le_of_lt hp)
-  · rw [if_neg hp, Int.neg_one_mul]
+  · rw [ite_eq_right hp, Int.neg_one_mul]
     have hn : 0 < -l := Int.neg_pos_of_neg (lt_of_ne_not_pos hl hp)
     apply Int.neg_pos_of_neg
     apply Int.lt_of_mul_lt_mul_left (a := -l) _ (Int.le_of_lt hn)
@@ -108,7 +108,7 @@ theorem admits_sgn {rel : Rel} {l : Int} (hl : l ≠ 0) (h : admits rel l = true
   | le =>
     have h0 : 0 ≤ l := of_decide_eq_true h
     have hp : 0 < l := Int.lt_iff_le_and_ne.mpr ⟨h0, fun he => hl he.symm⟩
-    unfold sgn; rw [if_pos hp]; rfl
+    unfold sgn; rw [ite_eq_left hp]; rfl
 
 /-- **A refutation supported on one atom has a unit multiplier**: the atom alone, with the sign of
 its multiplier. -/
@@ -120,17 +120,17 @@ theorem refutesN_head_sgn {Γ : Ctx} {n : Nat} {ρ : Env Γ} {c : Atom (natCtx n
   rw [combineN_zeros cs] at h ⊢
   dsimp only at h ⊢
   by_cases hl : l = 0
-  · rw [if_pos hl] at h
+  · rw [ite_eq_left hl] at h
     simp only [Int.lt_irrefl, decide_false, Bool.and_false] at h
     cases h
   · have hs : sgn l ≠ 0 := by unfold sgn; split <;> decide
-    rw [if_neg hl] at h
-    rw [if_neg hs]
+    rw [ite_eq_right hl] at h
+    rw [ite_eq_right hs]
     cases ha : admits c.rel l with
     | false => rw [ha] at h; cases h
     | true =>
-      rw [if_pos ha] at h
-      rw [if_pos (admits_sgn hl ha)]
+      rw [ite_eq_left ha] at h
+      rw [ite_eq_left (admits_sgn hl ha)]
       cases hr : (splitN n ρ c.ts).rest with
       | none => rw [hr] at h; cases h
       | some r =>
@@ -237,7 +237,7 @@ theorem ratioMax_none {a b : Nat → Int} : ∀ {n : Nat}, ratioMax a b n = none
     | none =>
       rw [hr] at h; dsimp only at h
       by_cases han : a n < 0
-      · rw [if_pos han] at h; cases h
+      · rw [ite_eq_left han] at h; cases h
       · cases Nat.lt_or_ge t n with
         | inl hl => exact ratioMax_none hr t hl
         | inr hg =>
@@ -257,19 +257,19 @@ theorem ratioMax_some {a b : Nat → Int} :
       rw [hr] at h; dsimp only at h
       have hn := ratioMax_none hr
       by_cases han : a n < 0
-      · rw [if_pos han] at h; cases h
+      · rw [ite_eq_left han] at h; cases h
         refine ⟨Nat.lt_succ_self _, han, fun t ht hat => ?_⟩
         cases Nat.lt_or_ge t n with
         | inl hl => have := hn t hl; omega
         | inr hg =>
           have : t = n := Nat.le_antisymm (Nat.le_of_lt_succ ht) hg
           subst this; exact Int.le_refl _
-      · rw [if_neg han] at h; cases h
+      · rw [ite_eq_right han] at h; cases h
     | some k' =>
       rw [hr] at h; dsimp only at h
       obtain ⟨hk', hak', hmax⟩ := ratioMax_some hb' hr
       by_cases hc : a n < 0 ∧ (-a k') * b n < (-a n) * b k'
-      · rw [if_pos hc] at h; cases h
+      · rw [ite_eq_left hc] at h; cases h
         refine ⟨Nat.lt_succ_self _, hc.1, fun t ht hat => ?_⟩
         cases Nat.lt_or_ge t n with
         | inl hl =>
@@ -278,7 +278,7 @@ theorem ratioMax_some {a b : Nat → Int} :
         | inr hg =>
           have : t = n := Nat.le_antisymm (Nat.le_of_lt_succ ht) hg
           subst this; exact Int.le_refl _
-      · rw [if_neg hc] at h; cases h
+      · rw [ite_eq_right hc] at h; cases h
         refine ⟨Nat.lt_succ_of_lt hk', hak', fun t ht hat => ?_⟩
         cases Nat.lt_or_ge t n with
         | inl hl => exact hmax t hl hat
@@ -409,14 +409,14 @@ theorem combineN_cons_ne {Γ : Ctx} {n : Nat} {ρ : Env Γ} {c : Atom (natCtx n 
   | some p =>
     obtain ⟨A', K'⟩ := p
     dsimp only
-    rw [if_neg hx]
+    rw [ite_eq_right hx]
     cases ha : admits c.rel x with
     | false =>
       constructor
       · intro h; cases h
       · rintro ⟨_, _, _, -, h, -⟩; cases h
     | true =>
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       cases hr : (splitN n ρ c.ts).rest with
       | none =>
         constructor
@@ -514,23 +514,23 @@ theorem refutesN_pair_iff {Γ : Ctx} {n : Nat} {ρ : Env Γ} {x y : Int} (hx : x
 theorem ite_succ_eq {α : Type} (k j : Nat) (a b : α) :
     (if k + 1 = j + 1 then a else b) = (if k = j then a else b) := by
   by_cases h : k = j
-  · rw [if_pos h, if_pos (congrArg (· + 1) h)]
-  · rw [if_neg h, if_neg (fun e => h (Nat.succ.inj e))]
+  · rw [ite_eq_left h, ite_eq_left (congrArg (· + 1) h)]
+  · rw [ite_eq_right h, ite_eq_right (fun e => h (Nat.succ.inj e))]
 
 /-- `unit` as a map over the positions. -/
 theorem unit_eq_map : ∀ (m j : Nat) (y : Int),
     unit m j y = (List.range m).map fun k => if k = j then y else 0
   | 0, _, _ => rfl
   | m + 1, 0, y => by
-    rw [List.range_succ_eq_map, List.map_cons, List.map_map, if_pos rfl]
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map, ite_eq_left rfl]
     show y :: List.replicate m 0 = _
     congr 1
     have e : List.map ((fun k => if k = 0 then y else 0) ∘ Nat.succ) (List.range m) =
         List.map (fun _ => (0 : Int)) (List.range m) :=
-      List.map_congr_left fun k _ => if_neg (t := y) (Nat.succ_ne_zero k)
+      List.map_congr_left fun k _ => ite_eq_right (t := y) (Nat.succ_ne_zero k)
     rw [e, List.map_const', List.length_range]
   | m + 1, j + 1, y => by
-    rw [List.range_succ_eq_map, List.map_cons, List.map_map, if_neg (Nat.zero_ne_add_one j)]
+    rw [List.range_succ_eq_map, List.map_cons, List.map_map, ite_eq_right (Nat.zero_ne_add_one j)]
     show 0 :: unit m j y = _
     rw [unit_eq_map m j y]
     congr 1
@@ -538,17 +538,17 @@ theorem unit_eq_map : ∀ (m j : Nat) (y : Int),
 
 theorem vecAt_zero_succ (m j : Nat) (x y : Int) : vecAt (m + 1) 0 (j + 1) x y = x :: unit m j y := by
   unfold vecAt
-  rw [List.range_succ_eq_map, List.map_cons, List.map_map, if_pos rfl, unit_eq_map]
+  rw [List.range_succ_eq_map, List.map_cons, List.map_map, ite_eq_left rfl, unit_eq_map]
   congr 1
   exact List.map_congr_left fun k _ => by
     show (if k + 1 = 0 then x else if k + 1 = j + 1 then y else 0) = _
-    rw [if_neg (Nat.succ_ne_zero k), ite_succ_eq]
+    rw [ite_eq_right (Nat.succ_ne_zero k), ite_succ_eq]
 
 theorem vecAt_succ (m i j : Nat) (x y : Int) :
     vecAt (m + 1) (i + 1) (j + 1) x y = 0 :: vecAt m i j x y := by
   unfold vecAt
-  rw [List.range_succ_eq_map, List.map_cons, List.map_map, if_neg (Nat.zero_ne_add_one i),
-    if_neg (Nat.zero_ne_add_one j)]
+  rw [List.range_succ_eq_map, List.map_cons, List.map_map, ite_eq_right (Nat.zero_ne_add_one i),
+    ite_eq_right (Nat.zero_ne_add_one j)]
   congr 1
   exact List.map_congr_left fun k _ => by
     show (if k + 1 = i + 1 then x else if k + 1 = j + 1 then y else 0) = _
@@ -559,9 +559,9 @@ theorem countP_zero_all {p : Int → Bool} : ∀ {ls : List Int}, ls.countP p = 
   | l :: ls, h, b, hb => by
     rw [List.countP_cons] at h
     cases hp : p l with
-    | true => rw [if_pos hp] at h; omega
+    | true => rw [ite_eq_left hp] at h; omega
     | false =>
-      rw [if_neg (by rw [hp]; exact Bool.false_ne_true), Nat.add_zero] at h
+      rw [ite_eq_right (by rw [hp]; exact Bool.false_ne_true), Nat.add_zero] at h
       cases hb with
       | head => exact hp
       | tail _ hb => exact countP_zero_all h b hb
@@ -574,13 +574,13 @@ theorem support_one : ∀ {ls : List Int}, ls.countP (· != 0) ≤ 1 →
     rw [List.countP_cons] at h
     by_cases hl : l = 0
     · subst hl
-      simp only [bne_self_eq_false, Bool.false_eq_true, if_false, Nat.add_zero] at h
+      simp only [bne_self_eq_false, Bool.false_eq_true, ite_false, Nat.add_zero] at h
       rcases support_one h with e | ⟨j, y, hj, hy, e⟩
       · exact .inl (by rw [List.length_cons, List.replicate_succ, ← e])
       · exact .inr ⟨j + 1, y, Nat.succ_lt_succ hj, hy, by
           rw [List.length_cons]; show _ = 0 :: unit ls.length j y; rw [← e]⟩
     · have hp : (l != 0) = true := bne_iff_ne.mpr hl
-      rw [if_pos hp] at h
+      rw [ite_eq_left hp] at h
       have h0 : ls.countP (· != 0) = 0 := by omega
       have e : ls = List.replicate ls.length 0 := by
         apply List.eq_replicate_iff.mpr
@@ -599,7 +599,7 @@ theorem support_two : ∀ {ls : List Int}, ls.countP (· != 0) ≤ 2 →
     rw [List.countP_cons] at h
     by_cases hl : l = 0
     · subst hl
-      simp only [bne_self_eq_false, Bool.false_eq_true, if_false, Nat.add_zero] at h
+      simp only [bne_self_eq_false, Bool.false_eq_true, ite_false, Nat.add_zero] at h
       rcases support_two h with e | ⟨j, y, e⟩ | ⟨i, j, x, y, hij, hj, hx, hy, e⟩
       · exact .inl (by rw [List.length_cons, List.replicate_succ, ← e])
       · exact .inr (.inl ⟨j + 1, y, by
@@ -607,7 +607,7 @@ theorem support_two : ∀ {ls : List Int}, ls.countP (· != 0) ≤ 2 →
       · exact .inr (.inr ⟨i + 1, j + 1, x, y, Nat.succ_lt_succ hij, Nat.succ_lt_succ hj, hx, hy, by
           rw [List.length_cons, vecAt_succ, ← e]⟩)
     · have hp : (l != 0) = true := bne_iff_ne.mpr hl
-      rw [if_pos hp] at h
+      rw [ite_eq_left hp] at h
       rcases support_one (by omega : ls.countP (· != 0) ≤ 1) with e | ⟨j, y, hj, hy, e⟩
       · exact .inr (.inl ⟨0, l, by
           rw [List.length_cons]; show _ = l :: List.replicate ls.length 0; rw [← e]⟩)
@@ -618,8 +618,8 @@ theorem support_two : ∀ {ls : List Int}, ls.countP (· != 0) ≤ 2 →
 theorem mul_eq_natAbs_sgn (x u : Int) : x * u = (x.natAbs : Int) * (sgn x * u) := by
   unfold sgn
   by_cases hp : 0 < x
-  · rw [if_pos hp, Int.one_mul, Int.natAbs_of_nonneg (Int.le_of_lt hp)]
-  · rw [if_neg hp, Int.neg_one_mul, Int.ofNat_natAbs_of_nonpos (by omega), Int.neg_mul_neg]
+  · rw [ite_eq_left hp, Int.one_mul, Int.natAbs_of_nonneg (Int.le_of_lt hp)]
+  · rw [ite_eq_right hp, Int.neg_one_mul, Int.ofNat_natAbs_of_nonpos (by omega), Int.neg_mul_neg]
 
 theorem natAbs_sgn_mul {x : Int} (u : Int) : (sgn x * u).natAbs = u.natAbs := by
   rw [Int.natAbs_mul]; unfold sgn; split <;> simp
@@ -639,7 +639,7 @@ theorem admits_sgn_mul {rel : Rel} {x v : Int} (hx : x ≠ 0) (ha : admits rel x
   | le =>
     have h0 : 0 ≤ x := of_decide_eq_true ha
     have hp : 0 < x := by omega
-    unfold sgn; rw [if_pos hp, Int.one_mul]; exact decide_eq_true hv
+    unfold sgn; rw [ite_eq_left hp, Int.one_mul]; exact decide_eq_true hv
 
 theorem rowsOf_coeffs {Γ : Ctx} {n : Nat} {ρ : Env Γ} {cs : List (Atom (natCtx n Γ))} {j : Nat}
     {d : Atom (natCtx n Γ)} (hd : cs[j]? = some d) (dflt : Row) :
@@ -755,7 +755,7 @@ theorem findRefutN_support2 {Γ : Ctx} {n : Nat} {ρ : Env Γ} {cs : List (Atom 
       apply List.mem_append_right
       refine List.mem_flatMap.mpr ⟨i, List.mem_range.mpr (Nat.lt_trans hij hj), ?_⟩
       refine List.mem_flatMap.mpr ⟨j, List.mem_range.mpr hj, ?_⟩
-      rw [if_pos hij]
+      rw [ite_eq_left hij]
       refine List.mem_flatMap.mpr ⟨v, .tail _ hv, ?_⟩
       refine List.mem_flatMap.mpr ⟨w, .tail _ hw, ?_⟩
       unfold sgn

@@ -183,7 +183,7 @@ def embedCommands (group : List Name) : TermElabM (Array (TSyntax `command) × A
   let iv ← getConstInfoInduct group[0]!
   let pnames ← typeParams iv
   -- Parameters as fvars (Type), shared by all units.
-  let decls := pnames.map fun n => (n, BinderInfo.implicit, fun (_ : Array Expr) => pure (mkSort levelOne))
+  let decls := pnames.map fun n => (n, BinderInfo.implicit, fun (_ : Array Expr) => pure (mkSort Level.one))
   withLocalDecls decls fun αs => do
     let ps : Array (Expr × Ident × Ident) := (αs.zip pnames).map fun (a, n) =>
       (a, mkIdent n, mkIdent (Name.mkSimple s!"e_{n}"))
@@ -191,11 +191,11 @@ def embedCommands (group : List Name) : TermElabM (Array (TSyntax `command) × A
     let pIds : Array (Expr × Ident) := ps.map fun (a, n, _) => (a, n)
     let lIds : Array (Expr × Ident) := ps.map fun (a, n, _) => (a, mkIdent (n.getId.appendAfter "'"))
     let initUnits ← group.toArray.mapM fun g => do
-      return ({ name := liftedTypeName g ++ `embed, ty := mkAppN (mkConst g [levelZero]) αs } : EmbedUnit)
+      return ({ name := liftedTypeName g ++ `embed, ty := mkAppN (mkConst g [Level.zero]) αs } : EmbedUnit)
     -- Level parameters: lifted at `Type`, so universe levels are set to zero.
     let initUnits ← initUnits.mapM fun u => do
       let gv ← getConstInfoInduct u.ty.getAppFn.constName!
-      let lv := gv.levelParams.map fun _ => levelZero
+      let lv := gv.levelParams.map fun _ => Level.zero
       return { u with ty := mkAppN (mkConst gv.name lv) αs }
     let run : StateRefT EmbedState MetaM (Array (TSyntax `command) × Array Name) := do
       modify fun s => { s with units := initUnits }

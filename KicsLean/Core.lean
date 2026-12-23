@@ -1,4 +1,5 @@
 import KicsLean.Instances
+import KicsLean.Printing
 theorem CleapLibraryModule.KicsLean.Core.runtime : True := trivial
 /-!
 # KicsLean.Core: IDs, supplies, constraints and the lifted types
@@ -11,6 +12,11 @@ the fixed decisions of doc/TASK.md.
 -/
 
 namespace KicsLean
+
+-- The printers derived below use these and not core's, which have axioms on Lean 4.36.0 (step I17, L13).
+-- Equal to core's, and local to this file.
+attribute [local instance 2000] Printing.reprAtoms Printing.reprInt
+attribute [local instance high] Printing.reprList Printing.reprPair
 
 /-! ## Paths, IDs and supplies (B2, B3, B4; D11) -/
 
@@ -31,10 +37,64 @@ inductive ID where
   | arg (t : Nat) (i : ID)
   deriving DecidableEq, Repr, Inhabited, Hashable
 
-instance : BEq ID := ⟨fun a b => decide (a = b)⟩
+/-- Equality of IDs as a Boolean function by recursion on the ID. Decision maps compare with it and not with
+`decide (a = b)`: a derived decision carries a proof, and on Lean 4.36.0 the kernel's time and memory for a
+closed run then grow tenfold with each argument hole of a chain (step I17, `t4_large` in
+`Cleap/Tests/ExactStore.lean`). -/
+def ID.beq : ID → ID → Bool
+  | .prog p, .prog q => pathBeq p q
+  | .arg t i, .arg u j => Nat.beq t u && ID.beq i j
+  | .prog _, .arg _ _ => false
+  | .arg _ _, .prog _ => false
+where
+  /-- Equality of the paths of program sites. -/
+  pathBeq : Path → Path → Bool
+  | [], [] => true
+  | m :: p, n :: q => Nat.beq m n && pathBeq p q
+  | [], _ :: _ => false
+  | _ :: _, [] => false
+
+/-- Both halves of a conjunction, without axioms (core's `Bool.and_eq_true` uses `propext`). -/
+private theorem both : ∀ {a b : Bool}, (a && b) = true → a = true ∧ b = true
+  | true, true, _ => ⟨rfl, rfl⟩
+  | true, false, h => nomatch h
+  | false, _, h => nomatch h
+
+private theorem ID.eq_of_pathBeq : ∀ {p q : Path}, ID.beq.pathBeq p q = true → p = q
+  | [], [], _ => rfl
+  | m :: _, _ :: _, h => match Nat.eq_of_beq_eq_true (both h).1 with
+    | rfl => congrArg (m :: ·) (ID.eq_of_pathBeq (both h).2)
+  | [], _ :: _, h => nomatch h
+  | _ :: _, [], h => nomatch h
+
+theorem ID.eq_of_beq : ∀ {a b : ID}, ID.beq a b = true → a = b
+  | .prog _, .prog _, h => congrArg ID.prog (ID.eq_of_pathBeq h)
+  | .arg t _, .arg _ _, h => match Nat.eq_of_beq_eq_true (both h).1 with
+    | rfl => congrArg (ID.arg t) (ID.eq_of_beq (both h).2)
+  | .prog _, .arg _ _, h => nomatch h
+  | .arg _ _, .prog _, h => nomatch h
+
+private theorem beq_nat : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => beq_nat n
+
+private theorem ID.pathBeq_self : ∀ p : Path, ID.beq.pathBeq p p = true
+  | [] => rfl
+  | m :: p => by show (Nat.beq m m && ID.beq.pathBeq p p) = true; rw [beq_nat, ID.pathBeq_self p]; rfl
+
+theorem ID.beq_self : ∀ a : ID, ID.beq a a = true
+  | .prog p => ID.pathBeq_self p
+  | .arg t i => by show (Nat.beq t t && ID.beq i i) = true; rw [beq_nat, ID.beq_self i]; rfl
+
+instance : BEq ID := ⟨ID.beq⟩
 instance : LawfulBEq ID where
-  eq_of_beq h := of_decide_eq_true h
-  rfl := decide_eq_true rfl
+  eq_of_beq := ID.eq_of_beq
+  rfl := ID.beq_self _
+
+theorem ID.beq_of_ne {a b : ID} (h : a ≠ b) : (a == b) = false :=
+  match e : a == b with
+  | true => absurd (ID.eq_of_beq e) h
+  | false => rfl
 
 namespace ID
 

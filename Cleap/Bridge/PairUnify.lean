@@ -53,8 +53,8 @@ theorem bindK_holeFree (hk : ∀ bs, HoleFree (k bs)) :
   | .hole j, i, bs => by
     unfold KicsLean.N.L.bindK
     by_cases h : i = j
-    · rw [if_pos h]; exact hk _
-    · rw [if_neg h]; exact hk _
+    · rw [ite_eq_left h]; exact hk _
+    · rw [ite_eq_right h]; exact hk _
   | .choice _ _ alts, i, bs => .choice fun q => bindK_holeFree hk (alts q) i bs
   | .fail, _, _ => .fail
   | .guard _ _ x, i, bs => .guard (bindK_holeFree hk x i bs)
@@ -106,8 +106,8 @@ theorem bindK_noAtom (hk : ∀ bs, NoAtom (k bs)) {b : KicsLean.N.L} (hb : KicsL
     intro i bs
     unfold KicsLean.N.L.bindK
     by_cases h : i = j
-    · rw [if_pos h]; exact hk _
-    · rw [if_neg h]; exact hk _
+    · rw [ite_eq_left h]; exact hk _
+    · rw [ite_eq_right h]; exact hk _
   | choice _ ih => intro i bs; exact .choice fun q => ih q i bs
   | fail => intro _ _; exact .fail
   | guard _ ih => intro i bs; exact .guard (ih i bs)
@@ -203,8 +203,8 @@ theorem NatHoles.decOK {σ : Valuation} : ∀ {t : KicsLean.N.L}, NatHoles σ t 
     | bind bs =>
       rw [KicsLean.Constraint.gate_bind] at h'
       by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-      · rw [if_pos hc] at h'; exact hx.decOK g h'
-      · rw [if_neg hc] at h'; cases h'
+      · rw [ite_eq_left hc] at h'; exact hx.decOK g h'
+      · rw [ite_eq_right hc] at h'; cases h'
     | atom a => rw [KicsLean.Constraint.gate_atom] at h'; cases h'
 
 /-- A hole typed `nat` in the context holds a number under a well-typed valuation. -/
@@ -326,7 +326,7 @@ theorem Cmp.unify {e₁ e₂ e : Tm Γ .nat} {n : Nat} {s : KicsLean.Supply} {ta
   have hpb₃ : pval (val r₃) tb = Val.ofNat m' := by
     rw [← pval_agree ha₃ (hsb hτ)]; exact hpb
   rw [pval_ensureL _ n t (unify_holeFree s ta tb),
-    if_pos (btrue_unify (AtomPaired.coherent_val r₃) s hna hnb hpa₃ hpb₃)]
+    ite_eq_left (btrue_unify (AtomPaired.coherent_val r₃) s hna hnb hpa₃ hpb₃)]
   exact hle₃
 
 /-- **`CmpF.unify`.** `Cmp.unify` with the body's fuel chosen after the derivation; the
@@ -355,7 +355,7 @@ theorem CmpF.unify {e₁ e₂ e : Tm Γ .nat} {n : Nat} {s : KicsLean.Supply} {t
   have hpb₃ : pval (val r₃) tb = Val.ofNat m' := by
     rw [← pval_agree ha₃ (hsb hτ)]; exact hpb
   rw [pval_ensureL _ n (T k) (unify_holeFree s ta tb),
-    if_pos (btrue_unify (AtomPaired.coherent_val r₃) s hna hnb hpa₃ hpb₃)]
+    ite_eq_left (btrue_unify (AtomPaired.coherent_val r₃) s hna hnb hpa₃ hpb₃)]
   exact hle₃
 
 /-- **`CmpF.unifyL`.** The bind guard with a left operand whose term depends on the fuel (a
@@ -384,7 +384,7 @@ theorem CmpF.unifyL {e₁ e₂ e : Tm Γ .nat} {s : KicsLean.Supply} {TA : Nat �
   have hpb₃ : pval (val r₃) tb = Val.ofNat m' := by
     rw [← pval_agree ha₃ (hsb hτ)]; exact hpb
   rw [pval_ensureL _ k t (unify_holeFree s (TA k) tb),
-    if_pos (btrue_unify (AtomPaired.coherent_val r₃) s (hna k) hnb hpa₃ hpb₃)]
+    ite_eq_left (btrue_unify (AtomPaired.coherent_val r₃) s (hna k) hnb hpa₃ hpb₃)]
   exact hle₃
 
 /-! ## Soundness at the top, relativised to well-typed valuations -/

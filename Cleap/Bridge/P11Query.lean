@@ -132,7 +132,7 @@ def σkj (k j : Nat) : Valuation :=
 theorem σkj_ok (k j : Nat) : Coherent (σkj k j) ∧ WellTypedValuation qa.ctx (σkj k j) := by
   refine ⟨Valuation.ofRoots_coherent _, wellTyped_ofRootsT fun p s h => ?_⟩
   obtain ⟨rfl, rfl⟩ := qa_ctx_data h
-  simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
+  simp only [ite_eq_left, matchesTypeCode, Bool.and_eq_true]
   exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **The joint answers of the program**: the pairs whose first field is at least one. -/

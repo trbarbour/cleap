@@ -113,6 +113,17 @@ run_cmd Elab.Command.liftCoreM do
   for (f, own) in [(``mutualA, ``leaf), (``mutualB, ``node), (``measureA, ``leaf), (``measureB, ``node)] do
     unless (← calls f).contains own do throwError "`bodyUses {f}` doesn't find `{own}`"
 
+/-! ### A theorem's proof is there
+
+`ConstantInfo.value?` answers `none` for a theorem on 4.36.0, and gave the proof on 4.25.0. -/
+
+theorem leafSame (n : Nat) : leaf n = leaf n := (fun m => Eq.refl (leaf m)) n
+
+run_cmd Elab.Command.liftCoreM do
+  let some ci := (← getEnv).find? ``leafSame | throwError "no `leafSame`"
+  let some proof := valueOrProof? ci | throwError "`valueOrProof?` gives no proof for a theorem"
+  unless proof.getUsedConstants.contains ``leaf do throwError "the proof doesn't name `leaf`"
+
 /-! ### Where the answer isn't known, there is none -/
 
 -- An auxiliary of a form that no version of Lean makes, with a call inside, and a definition that uses it.
@@ -182,7 +193,8 @@ run_cmd Elab.Command.liftCoreM do
 -- The instances that Lean's search finds are ours, and none depends on choice.
 run_cmd Elab.Command.liftTermElabM do
   for (goal, ours) in [(← `(BEq Int), ``KicsLean.instBEqInt), (← `(LawfulBEq Int), ``KicsLean.instLawfulBEqInt),
-      (← `(LawfulBEq Nat), ``KicsLean.instLawfulBEqNat),
+      (← `(LawfulBEq Nat), ``KicsLean.instLawfulBEqNat), (← `(BEq String), ``KicsLean.instBEqString),
+      (← `(LawfulBEq String), ``KicsLean.instLawfulBEqString),
       (← `(Std.IsLinearOrder Int), ``KicsLean.instIsLinearOrderInt),
       (← `(Std.IsPreorder Int), ``KicsLean.instIsPreorderInt)] do
     let found ← Meta.synthInstance (← Elab.Term.elabType goal)

@@ -73,20 +73,20 @@ theorem Sem.map_eq_value {γ δ : Type} {f : γ → δ} {s : Sem γ} {d : δ}
 /-! ## The instances -/
 
 /-- `Normalize` by transport: probe the reference term and map back. -/
-def normalize [Normalize ρ] (I : RefMaps α ρ) : Normalize α :=
+@[instance_reducible] def normalize [Normalize ρ] (I : RefMaps α ρ) : Normalize α :=
   ⟨fun D t => (Normalize.probe D (I.toRef t)).map I.ofRef⟩
 
 /-- `Semantics` by transport: decode and evaluate through the reference, then map the
 ground value with `fwd` (`ValIso.fwd`). -/
-def semantics [Semantics ρ β'] (I : RefMaps α ρ) (fwd : β' → β) : Semantics α β :=
+@[instance_reducible] def semantics [Semantics ρ β'] (I : RefMaps α ρ) (fwd : β' → β) : Semantics α β :=
   ⟨fun g => (Semantics.decode ρ g).map fwd, fun σ t => (Semantics.sem σ (I.toRef t)).map fwd⟩
 
 /-- `ApproxOrder` by transport. -/
-def approxOrder [ApproxOrder ρ] (I : RefMaps α ρ) : ApproxOrder α :=
+@[instance_reducible] def approxOrder [ApproxOrder ρ] (I : RefMaps α ρ) : ApproxOrder α :=
   ⟨fun a b => ApproxOrder.le (I.toRef a) (I.toRef b)⟩
 
 /-- `Unify` by transport: unify the reference terms. -/
-def unify [Unify ρ] (I : RefMaps α ρ) : Unify α :=
+@[instance_reducible] def unify [Unify ρ] (I : RefMaps α ρ) : Unify α :=
   ⟨fun i b bs k => Unify.bindK i (I.toRef b) bs k,
    fun a b bs k => Unify.unifyK (I.toRef a) (I.toRef b) bs k⟩
 
@@ -118,14 +118,14 @@ theorem eval_value {D : DecisionMap} {t a : α}
   simp only [eval, probe_value I hp, Probe.toOutcome]
 
 /-- `Agrees` by transport. -/
-def agrees [Agrees ρ β'] : @Agrees α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
+@[instance_reducible] def agrees [Agrees ρ β'] : @Agrees α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
   @Agrees.mk α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (fun t => Agrees.Scoped (I.toRef t))
     fun hD hc hs ht he => by
       show (Semantics.sem _ (I.toRef _)).map V.fwd = (Semantics.sem _ (I.toRef _)).map V.fwd
       rw [Agrees.agree hD hc hs ht (eval_value I he)]
 
 /-- `Completes` by transport. -/
-def completes [Agrees ρ β'] [Completes ρ β'] :
+@[instance_reducible] def completes [Agrees ρ β'] [Completes ρ β'] :
     @Completes α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (agrees I V) :=
   @Completes.mk α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (agrees I V)
     (fun t => Completes.Good (I.toRef t))

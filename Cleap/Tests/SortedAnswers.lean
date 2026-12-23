@@ -347,7 +347,7 @@ and the narrowing choice offers two constants. -/
 theorem m4 : ¬ TermTyping.Typed ctxNat (flipFree.L 1 Supply.root) := by
   intro h
   have h' := Coin.L.TY_of_typed h
-  simp only [flipFree.L, flipC.L, flipC.G] at h'
+  simp only [flipFree.L, flipC.L] at h'
   cases h' with
   | choice hc _ =>
     obtain ⟨fs, hfs, hlen⟩ := hc 1 0 rfl
@@ -388,11 +388,11 @@ theorem t11_product : ¬ Compatible SortCounterexample.Γx SortCounterexample.D 
 /-! ## Axioms -/
 
 /--
-info: audit: 212 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 211 none, 1 propext + Quot.sound; 709 generated proofs, structural, executable, profiles: 232 none, 477 propext + Quot.sound
+info: audit: 212 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 212 none; 709 generated proofs, structural, executable, profiles: 232 none, 477 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
-/-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/
+/-- info: 'Cleap.Tests.SortedAnswers.t1' depends on axioms: [propext] -/
 #guard_msgs in #print axioms t1
 /-- info: 'Cleap.Tests.SortedAnswers.t2' does not depend on any axioms -/
 #guard_msgs in #print axioms t2

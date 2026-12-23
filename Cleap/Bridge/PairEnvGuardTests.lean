@@ -235,7 +235,7 @@ theorem l4_guard_rule_refused (K KQ : Roots) (hK : PairComplete.bsupp K [(.prog 
     have hne : rootOf i ≠ [0] := fun e => h0 (e ▸ hi)
     show upd (upd _ [0] _) [1] _ (rootOf i) = upd (upd _ [0] _) [1] _ (rootOf i)
     unfold upd
-    rw [if_neg hne, if_neg hne]
+    rw [ite_eq_right hne, ite_eq_right hne]
   have e := hQ _ _ (σg_ok _ _) (σg_ok _ _) ha
   have i₀ : Instance (σg .zero .zero) (Prod.L.mk hx hy) ((N.zero, N.zero) : N × N) :=
     (Cleap.Std.ProdJoint.joint_instance _ _ _ _ _).2

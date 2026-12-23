@@ -271,7 +271,7 @@ theorem dot_update : ∀ (cs : List Int) (ρ : Nat → Int) (y : Nat) (v : Int),
   | [], _, _, _ => by simp [dot]
   | c :: cs, ρ, 0, v => by
     have : (fun i => update ρ 0 v (i + 1)) = fun i => ρ (i + 1) := by
-      funext i; exact if_neg (Nat.succ_ne_zero i)
+      funext i; exact ite_eq_right (Nat.succ_ne_zero i)
     simp only [dot]
     rw [this]
     simp only [update, ite_true, List.getD_cons_zero, Int.mul_sub]
@@ -282,7 +282,7 @@ theorem dot_update : ∀ (cs : List Int) (ρ : Nat → Int) (y : Nat) (v : Int),
     simp only [dot]
     rw [this, dot_update cs _ y v]
     simp only [List.getD_cons_succ]
-    have h0 : update ρ (y + 1) v 0 = ρ 0 := if_neg (Nat.succ_ne_zero y).symm
+    have h0 : update ρ (y + 1) v 0 = ρ 0 := ite_eq_right (Nat.succ_ne_zero y).symm
     rw [h0]
     omega
 

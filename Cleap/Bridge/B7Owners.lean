@@ -21,7 +21,9 @@ open Cleap.Std (N)
 
 namespace Cleap.Bridge.B7Owners
 
-/-- info: Cleap.Bridge.B7Base.b7q: the claim instances select 34 declarations; the bound proof's probe is the search's; no owned lift outside its owner -/
+/--
+info: Cleap.Bridge.B7Base.b7q: the claim instances select 56 declarations; the bound proof's probe is the search's; no owned lift outside its owner
+-/
 #guard_msgs in
 #logic_instances Cleap.Bridge.B7Base.b7q
 
@@ -31,7 +33,7 @@ namespace Cleap.Bridge.B7Owners
 def b7fake.L : Nat → KicsLean.Supply → N.L := Cleap.Bridge.B7Base.b7q.L
 
 /-- Another `BranchTerm` declaration for the numbers, with the same fields. -/
-def otherTerm : KicsLean.BranchTerm N.L N := { (inferInstance : KicsLean.BranchTerm N.L N) with }
+@[instance_reducible] def otherTerm : KicsLean.BranchTerm N.L N := { (inferInstance : KicsLean.BranchTerm N.L N) with }
 
 /-- A bound proved for the other probe. -/
 theorem b7fake.bbranching : ∀ n, @KicsLean.BBranching N.L N _ _ _ _ _ otherTerm

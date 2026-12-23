@@ -124,14 +124,14 @@ theorem iter2_rec2G {σ : Valuation} (hσ : Coherent σ) {ρ : Env Γ} {z o : Tm
       show Iter2 ρ z o f (upVal b (pval σ (.guard g (.bind bs) x))) (pval σ (.guard g (.bind bs) _))
       simp only [pval]
       by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-      · rw [if_pos hb, if_pos hb]; exact ih b
-      · rw [if_neg hb, if_neg hb]; exact .bot
+      · rw [ite_eq_left hb, ite_eq_left hb]; exact ih b
+      · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
     | atom a =>
       show Iter2 ρ z o f (upVal b (pval σ (.guard g (.atom a) x))) (pval σ (.guard g (.atom a) _))
       simp only [pval]
       by_cases hb : a.truth σ
-      · rw [if_pos hb, if_pos hb]; exact ih b
-      · rw [if_neg hb, if_neg hb]; exact .bot
+      · rw [ite_eq_left hb, ite_eq_left hb]; exact ih b
+      · rw [ite_eq_right hb, ite_eq_right hb]; exact .bot
   | cut => intro b; exact .bot
 
 /-- **The iteration, sound**, at every fuel, in both states. -/
@@ -308,14 +308,14 @@ theorem sel2 (σ : Valuation) (hzm : Refines tz) (hom : Refines to) (hfm : StepM
     rw [csel.eq_6] at h
     rw [rec2L_guard, pval.eq_6]
     by_cases hc : (KicsLean.Constraint.bind bs).holds σ = true
-    · rw [if_pos hc] at h ⊢; exact sel2 σ hzm hom hfm m b h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact sel2 σ hzm hom hfm m b h
+    · rw [ite_eq_right hc] at h; cases h
   | .guard g (.atom a) x, _, h => by
     rw [csel.eq_7] at h
     rw [rec2L_guard, pval.eq_7]
     by_cases hc : a.truth σ = true
-    · rw [if_pos hc] at h ⊢; exact sel2 σ hzm hom hfm m b h
-    · rw [if_neg hc] at h; cases h
+    · rw [ite_eq_left hc] at h ⊢; exact sel2 σ hzm hom hfm m b h
+    · rw [ite_eq_right hc] at h; cases h
   | .cut, _, h => nomatch h
 
 /-- **A step by two.** A term that selects `succ p`, with `p` selecting `y`: two levels of fuel up,

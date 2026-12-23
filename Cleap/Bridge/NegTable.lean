@@ -351,7 +351,7 @@ def TableChecker.ofCheck {L : RuleLib}
   list_sound hc := h (Option.mem_toList.mp hc)
   listExact _ _ _ _ := false
   list_exact hx := absurd hx Bool.false_ne_true
-  coherent h := by simp only [h, Option.toList_none]
+  coherent h := congrArg Option.toList h
   absent := abs.absent
   absent_sound := abs.absent_sound
   absentExact := abs.absentExact
@@ -378,7 +378,7 @@ def TableChecker.ofExact {L : RuleLib}
   list_sound hc := h (Option.mem_toList.mp hc)
   listExact _ _ _ _ := false
   list_exact hx := absurd hx Bool.false_ne_true
-  coherent h := by simp only [h, Option.toList_none]
+  coherent h := congrArg Option.toList h
   absent := abs.absent
   absent_sound := abs.absent_sound
   absentExact := abs.absentExact
@@ -571,10 +571,10 @@ theorem gaps_iff {R : Type} {p : R → Bool} (l : List R) : l.all p = true ↔ l
     cases hx : p x with
     | true =>
       simp only [List.all_cons, hx, Bool.true_and, List.filter_cons, Bool.not_true,
-        Bool.false_eq_true, if_false]
+        Bool.false_eq_true, ite_false]
       exact ih
     | false =>
-      simp only [List.all_cons, hx, Bool.false_and, List.filter_cons, Bool.not_false, if_true,
+      simp only [List.all_cons, hx, Bool.false_and, List.filter_cons, Bool.not_false, ite_true,
         Bool.false_eq_true, reduceCtorEq]
 
 /-- **The table checker of a search by root** (T1, T8): the first enabled root, in table order,
@@ -821,7 +821,7 @@ def TableChecker.liftInl {L₁ L₂ : RuleLib} (ck : TableChecker L₁) : TableC
     exact ⟨Table.mem_inlPart.mp (ck.sound hc).1, (ck.sound hc).2⟩
   listExact _ _ _ _ := false
   list_exact hx := absurd hx Bool.false_ne_true
-  coherent h := by simp only [h, Option.toList_none]
+  coherent h := congrArg Option.toList h
   absent tbl ρ e := (ck.absent tbl.inlPart ρ e).map .inl
   absent_sound {_ _ tbl ρ e c} h := by
     obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
@@ -1393,7 +1393,7 @@ theorem listing_exact (ha : req.listAll = true)
     r ∈ (listing ck q tbl req).map L.root ↔
       r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (Inp.env req.input) q.body req.v := by
   unfold listing
-  rw [if_pos ha]
+  rw [ite_eq_left ha]
   exact ck.list_exact hx
 
 /-- **The reply at a valuation whose input is the request's** (P7, P8; step R2, B8): certified where
@@ -1597,8 +1597,8 @@ theorem firstPerRoot_nodup {C R : Type} [DecidableEq R] (root : C → R) :
   | c :: cs, seen => by
     unfold firstPerRoot
     by_cases h : root c ∈ seen
-    · simp only [h, if_true]; exact firstPerRoot_nodup root cs seen
-    · simp only [h, if_false]
+    · simp only [h, ite_true]; exact firstPerRoot_nodup root cs seen
+    · simp only [h, ite_false]
       obtain ⟨hn, hs⟩ := firstPerRoot_nodup root cs (root c :: seen)
       refine ⟨List.nodup_cons.mpr ⟨fun hm => ?_, hn⟩, fun d hd => ?_⟩
       · obtain ⟨d, hd, hdr⟩ := List.mem_map.mp hm
@@ -1615,13 +1615,13 @@ theorem firstPerRoot_roots {C R : Type} [DecidableEq R] (root : C → R) :
   | c :: cs, seen, r => by
     unfold firstPerRoot
     by_cases h : root c ∈ seen
-    · simp only [h, if_true, firstPerRoot_roots root cs seen r, List.map_cons, List.mem_cons]
+    · simp only [h, ite_true, firstPerRoot_roots root cs seen r, List.map_cons, List.mem_cons]
       constructor
       · rintro ⟨h1, h2⟩; exact ⟨.inr h1, h2⟩
       · rintro ⟨h1 | h1, h2⟩
         · subst h1; exact absurd h h2
         · exact ⟨h1, h2⟩
-    · simp only [h, if_false, List.map_cons, List.mem_cons, firstPerRoot_roots root cs _ r]
+    · simp only [h, ite_false, List.map_cons, List.mem_cons, firstPerRoot_roots root cs _ r]
       constructor
       · rintro (h1 | ⟨h1, h2⟩)
         · subst h1; exact ⟨.inl rfl, h⟩
@@ -2030,7 +2030,7 @@ theorem replyRules_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L
   · rename_i hc
     simp only [hc]
     split
-    · split <;> rename_i hd <;> simp only [if_true, hd, Option.isSome] <;> rfl
+    · split <;> rename_i hd <;> simp only [ite_true, hd, Option.isSome] <;> rfl
     · split <;> rename_i hd <;> simp only [hd, Option.isSome] <;> rfl
 
 /-- The status of a value reply, from the member's unknowns if there is one and the rest as in

@@ -146,13 +146,13 @@ theorem csel_approx (σ : Valuation) {t t' : KicsLean.N.L} (h : Approx t t') :
     | bind bs =>
       rw [csel.eq_6] at h ⊢
       by_cases hb : (KicsLean.Constraint.bind bs).holds σ
-      · rw [if_pos hb] at h ⊢; exact ih h
-      · rw [if_neg hb] at h; cases h
+      · rw [ite_eq_left hb] at h ⊢; exact ih h
+      · rw [ite_eq_right hb] at h; cases h
     | atom a =>
       rw [csel.eq_7] at h ⊢
       by_cases hb : a.truth σ
-      · rw [if_pos hb] at h ⊢; exact ih h
-      · rw [if_neg hb] at h; cases h
+      · rw [ite_eq_left hb] at h ⊢; exact ih h
+      · rw [ite_eq_right hb] at h; cases h
 
 theorem csel_approx_zero (σ : Valuation) {t t' : KicsLean.N.L} (h : Approx t t')
     (hs : csel σ t = some none) : csel σ t' = some none := by
@@ -233,7 +233,7 @@ theorem CmpF.caseF_of_caseRec (X : List (List Nat)) {s z : Tm Γ .nat} {f : Tm (
 /-- info: 'Cleap.Bridge.CaseRec.caseL_mono_all' does not depend on any axioms -/
 #guard_msgs in #print axioms caseL_mono_all
 
-/-- info: 'Cleap.Bridge.CaseRec.CmpF.caseF' does not depend on any axioms -/
+/-- info: 'Cleap.Bridge.CaseRec.CmpF.caseF' depends on axioms: [propext] -/
 #guard_msgs in #print axioms CmpF.caseF
 
 /-- info: 'Cleap.Bridge.CaseRec.csel_approx' does not depend on any axioms -/

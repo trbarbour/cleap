@@ -153,7 +153,7 @@ theorem call6U_semA {n w : Nat} {σ : Valuation}
           simp only [KicsLean.LinAtom.relHolds, decide_eq_true_eq] at ht
           omega
         · cases hs'
-    rw [if_neg (by rw [hb]; decide)] at hp
+    rw [ite_eq_right (by rw [hb]; decide)] at hp
     exact absurd hp.symm (LetFuelCall.ofNat_ne_bot)
   · exact Cleap.Source.Val.ofNat_injective hp.symm
   · exact absurd hp.symm LetFuelCall.ofNat_ne_bot

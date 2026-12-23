@@ -203,7 +203,7 @@ theorem combine_cons {Γ : List Atom} {i : Nat} {a : Atom} {m : Int} (hi : nth �
     cases a with
     | le p =>
       simp only [MulOK] at hm
-      simp only [combine, hi, hc, if_pos hm, Option.map_some, Atom.lin]
+      simp only [combine, hi, hc, ite_eq_left hm, Option.map_some, Atom.lin]
     | eq p => simp only [combine, hi, hc, Option.map_some, Atom.lin]
 
 /-- **The interval combination is accepted.** If atom `i` bounds `x_k` above by `u` and atom `j`
@@ -287,7 +287,7 @@ theorem intervalCloser_closes {Γ : List Atom} {i j k : Nat} {a b : Atom} {m m' 
     ∃ c, intervalCloser Γ = some c ∧ checkClose Γ c = true ∧
       ∀ r, refSolverC intervalCloser r Γ = .close c := by
   have hp : pairOf Γ i j = some [(i, m), (j, m')] := by
-    simp only [pairOf, ha, hb, Option.bind_some, hu, hl, true_and, if_pos hlt]
+    simp only [pairOf, ha, hb, Option.bind_some, hu, hl, true_and, ite_eq_left hlt]
   have hmem : [(i, m), (j, m')] ∈ intervalCands Γ := by
     simp only [intervalCands, List.mem_flatMap, List.mem_filterMap, List.mem_range]
     exact ⟨i, (List.getElem?_eq_some_iff.mp (nth_eq Γ _ ▸ ha)).1, j, (List.getElem?_eq_some_iff.mp (nth_eq Γ _ ▸ hb)).1, hp⟩
@@ -297,7 +297,7 @@ theorem intervalCloser_closes {Γ : List Atom} {i j k : Nat} {a b : Atom} {m m' 
     rw [hc] at hmem; cases hmem
   | some c =>
     have hk := intervalCloser_checkClose hc
-    exact ⟨c, rfl, hk, fun r => by simp only [refSolverC, hc, hk, if_true]⟩
+    exact ⟨c, rfl, hk, fun r => by simp only [refSolverC, hc, hk, ite_true]⟩
 
 /-- **J2.** On a store with a model, the solver never answers `close`, for every closer and every
 radius: an accepted closure would refute the model (`checkClose_sound`), and the box step never
