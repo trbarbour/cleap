@@ -311,23 +311,13 @@ end
   | .zero => .zero | .succ n => let k := n; let j := k; .succ (oneTwo j)
 #guard answersAre (one.L 8 (arg 3)) [n 3]
 #guard answersAre (oneTwo.L 8 (arg 3)) [n 3]
-/- Two patterns deep, with one name and with two: refused, as before, and the message says what to write. -/
-/--
-error: logic: `Cleap.Bridge.A10Tests.two` makes the recursive call `two k`, where `k` is another name for `n`. The supported argument is `n`, and at this depth the present translation knows it only by that name: write `n` in the call.
--/
-#guard_msgs in
+/-- Two patterns deep, with one name and with two: accepted since step A11 (`A11Tests`). -/
 @[logic] def two : N → N
   | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => let k := n; .succ (two k)
-/--
-error: logic: `Cleap.Bridge.A10Tests.twoTwo` makes the recursive call `twoTwo j`, where `j` is another name for `n`. The supported argument is `n`, and at this depth the present translation knows it only by that name: write `n` in the call.
--/
-#guard_msgs in
 @[logic] def twoTwo : N → N
   | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => let k := n; let j := k; .succ (twoTwo j)
-/-- As the message says to write it. -/
-@[logic] def two : N → N
-  | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => .succ (two n)
 #guard answersAre (two.L 8 (arg 5)) [n 2]
+#guard answersAre (twoTwo.L 8 (arg 5)) [n 2]
 /- A name for a part that isn't supported: refused as without the name. -/
 /--
 error: logic: `Cleap.Bridge.A10Tests.short` makes the recursive call `short (N.succ k)` in the alternative `succ (succ n)`, where the supported argument is `n`. Lean accepts the recursion of `Cleap.Bridge.A10Tests.short`; the present translation has no justification for a call of this shape.

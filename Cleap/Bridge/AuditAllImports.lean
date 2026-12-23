@@ -14,6 +14,7 @@ import Audit.RegistrationCheck
 import Audit.TestSubjects
 import Audit.Types
 import Cleap.Bridge.A10Tests
+import Cleap.Bridge.A11Tests
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Fixtures
 import Cleap.Bridge.A5Tests
@@ -365,6 +366,7 @@ import Cleap.Tests.Constrained
 import Cleap.Tests.Constraints
 import Cleap.Tests.Correspondence
 import Cleap.Tests.Cost
+import Cleap.Tests.CountDerivations
 import Cleap.Tests.Counters
 import Cleap.Tests.DeliveryPolicy
 import Cleap.Tests.Derive

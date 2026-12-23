@@ -4,6 +4,7 @@ import Cleap.Source.Syntax
 import Cleap.Placeholders
 import Cleap.Bridge.CheckedOp
 import Cleap.Meta.Ext
+import Cleap.Meta.LetNames
 library_module bridge
 
 /-!
@@ -396,7 +397,8 @@ def recTwoOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (c : Name) (m : M
     throwError "source%: the alternative `{succ zero}` of a recursion reads the recursive parameter{indentExpr eo}"
   let some (kt, at') ← altWith m (m.discrs.map fun d => if d == ps[k]! then succ (succ n) else d)
     | throwError "source%: the recursion's `match` inspects its recursive parameter below `{succ (succ n)}` (four alternatives or more), which is not in the fragment: a recursion has the alternatives `{zero}` and `{succ n}`, or `{zero}`, `{succ zero}` and `{succ (succ n)}`{indentExpr body}"
-  let et := m.alts[kt]!.beta at'
+  -- A name that a `let` gives to `n` is `n` in the call, as for the lifter (step A11).
+  let et := Cleap.Meta.resolveCalls (if · == c then some k else none) (m.alts[kt]!.beta at')
   if et.containsFVar ps[k]!.fvarId! then
     throwError "source%: the alternative `{succ (succ n)}` of a recursion reads the recursive parameter{indentExpr et}"
   unless (callsOf c eo).isEmpty do
@@ -476,7 +478,7 @@ def recCallOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : 
           if d == ps[k]! then mkApp (Lean.mkConst cs) (Lean.mkConst cz) else d) then
         return ← recTwoOf rec s c m args ps k cz cs cty tz (m.alts[ko]!.beta ao) body
       throwError "source%: the recursion's `match` must decide on its recursive parameter alone (a fixed parameter is matched){indentExpr body}"
-  let es := m.alts[ks]!.beta as
+  let es := Cleap.Meta.resolveCalls (if · == c then some k else none) (m.alts[ks]!.beta as)
   if es.containsFVar ps[k]!.fvarId! then
     throwError "source%: the successor alternative of a recursion reads the recursive parameter{indentExpr es}"
   let calls := callsOf c es
