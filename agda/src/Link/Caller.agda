@@ -12,7 +12,7 @@ open import Kics.Base
 open import Kics.Bag
 open import Kics.Runtime
 open import Kics.Supplies using (Below)
-open import Kics.Examples using (Natᴸ; Pairᴸ; pairᴸ; observeNat; observePair)
+open import Kics.Types using (Natᴸ; Pairᴸ; pairᴸ; observeNat; observePair)
 open import Meaning.Demand hiding (join)
 open import Meaning.Answers using (firstOr; secondOr)
 open import Meaning.Approximation

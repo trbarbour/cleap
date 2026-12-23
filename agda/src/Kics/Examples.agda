@@ -10,12 +10,10 @@ open import Kics.Source
 open import Kics.Runtime
 open import Kics.Lift
 open import Link.Certify
+open import Kics.Types public
 
 ------------------------------------------------------------------------
 -- Source
-
-data Pair : Set where
-  pair : Nat → Nat → Pair
 
 coin : Nat
 coin = 0 ⁇ 1
@@ -125,16 +123,17 @@ sucFailure = suc failure
 zeroTest   = isZero (suc failure)
 failedTest = isZero failure
 
-------------------------------------------------------------------------
--- Generated data types and observers
+-- The callers of doc/REVIEW-CA4A.md: a recursion that chooses at each step, on an
+-- argument that fails, and on one whose choices the caller may have decided. In
+-- `rankedLast` the recursion is asked before anything else.
+upToTwo upToFailed sharedTwice : Nat
+upToTwo     = upTo 2
+upToFailed  = upTo (suc failure)
+sharedTwice = shared 2
 
-unquoteDecl data Natᴸ constructor zeroᴸ sucᴸ choiceᴺ failᴺ =
-  liftData (typesOf empty) (quote Nat) Natᴸ (zeroᴸ ∷ sucᴸ ∷ []) choiceᴺ failᴺ
-unquoteDecl observeNat R-Nat = certifyType empty (quote Nat) (quote Natᴸ) observeNat R-Nat
-
-unquoteDecl data Pairᴸ constructor pairᴸ choiceᴾ failᴾ =
-  liftData (typesOf R-Nat) (quote Pair) Pairᴸ (pairᴸ ∷ []) choiceᴾ failᴾ
-unquoteDecl observePair R-Pair = certifyType R-Nat (quote Pair) (quote Pairᴸ) observePair R-Pair
+ranked rankedLast : Pair
+ranked     = bind x ⇐ coin inn pair x (upTo (suc x))
+rankedLast = bind x ⇐ coin inn pair (upTo (suc x)) x
 
 ------------------------------------------------------------------------
 -- Generated programs and source terms
@@ -178,10 +177,15 @@ unquoteDecl isZeroᴸ isZeroᴱ R-isZero = certify R-twoOthers (quote isZero) is
 unquoteDecl sucFailureᴸ sucFailureᴱ R-sucFailure = certify R-isZero (quote sucFailure) sucFailureᴸ sucFailureᴱ R-sucFailure
 unquoteDecl zeroTestᴸ zeroTestᴱ R-zeroTest = certify R-sucFailure (quote zeroTest) zeroTestᴸ zeroTestᴱ R-zeroTest
 unquoteDecl failedTestᴸ failedTestᴱ R-failedTest = certify R-zeroTest (quote failedTest) failedTestᴸ failedTestᴱ R-failedTest
+unquoteDecl upToTwoᴸ upToTwoᴱ R-upToTwo = certify R-failedTest (quote upToTwo) upToTwoᴸ upToTwoᴱ R-upToTwo
+unquoteDecl upToFailedᴸ upToFailedᴱ R-upToFailed = certify R-upToTwo (quote upToFailed) upToFailedᴸ upToFailedᴱ R-upToFailed
+unquoteDecl sharedTwiceᴸ sharedTwiceᴱ R-sharedTwice = certify R-upToFailed (quote sharedTwice) sharedTwiceᴸ sharedTwiceᴱ R-sharedTwice
+unquoteDecl rankedᴸ rankedᴱ R-ranked = certify R-sharedTwice (quote ranked) rankedᴸ rankedᴱ R-ranked
+unquoteDecl rankedLastᴸ rankedLastᴱ R-rankedLast = certify R-ranked (quote rankedLast) rankedLastᴸ rankedLastᴱ R-rankedLast
 
 -- All of the above, and the environment of Kics.Lift that belongs to it.
 links : Registry
-links = R-failedTest
+links = R-rankedLast
 
 Γ₂ : Env
 Γ₂ = envOf links

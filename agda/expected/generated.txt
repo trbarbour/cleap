@@ -169,6 +169,23 @@ zeroTestᴸ s = isZeroᴸ (left s) (sucᴸ failᴺ)
 failedTestᴸ : ((s : Supply) → Natᴸ)
 failedTestᴸ s = isZeroᴸ (left s) failᴺ
 
+upToTwoᴸ : ((s : Supply) → Natᴸ)
+upToTwoᴸ s = upToᴸ (left s) (sucᴸ (sucᴸ zeroᴸ))
+
+upToFailedᴸ : ((s : Supply) → Natᴸ)
+upToFailedᴸ s = upToᴸ (left s) (sucᴸ failᴺ)
+
+sharedTwiceᴸ : ((s : Supply) → Natᴸ)
+sharedTwiceᴸ s = sharedᴸ (left s) (sucᴸ (sucᴸ zeroᴸ))
+
+rankedᴸ : ((s : Supply) → Pairᴸ)
+rankedᴸ s = shareᴸ (coinᴸ (left (left s)))
+            (λ x → pairᴸ x (upToᴸ (left (left (right (right s)))) (sucᴸ x)))
+
+rankedLastᴸ : ((s : Supply) → Pairᴸ)
+rankedLastᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (λ x → pairᴸ (upToᴸ (left (left (right s))) (sucᴸ x)) x)
+
 observeNat : ((n : Natᴸ) → Tree (Val nat))
 observeNat zeroᴸ = ret zero
 observeNat (sucᴸ n) = (observeNat n >>=ᵀ (λ x → ret (suc x)))
@@ -312,6 +329,23 @@ zeroTestᴱ = call isZeroᴱ (ε ▹ sucᵉ failᵉ)
 failedTestᴱ : Exp ∅ nat
 failedTestᴱ = call isZeroᴱ (ε ▹ failᵉ)
 
+upToTwoᴱ : Exp ∅ nat
+upToTwoᴱ = call upToᴱ (ε ▹ sucᵉ (sucᵉ zeroᵉ))
+
+upToFailedᴱ : Exp ∅ nat
+upToFailedᴱ = call upToᴱ (ε ▹ sucᵉ failᵉ)
+
+sharedTwiceᴱ : Exp ∅ nat
+sharedTwiceᴱ = call sharedᴱ (ε ▹ sucᵉ (sucᵉ zeroᵉ))
+
+rankedᴱ : Exp ∅ (nat ⊗ nat)
+rankedᴱ = bindᵉ (call coinᴱ ε)
+          (pairᵉ (var here) (call upToᴱ (ε ▹ sucᵉ (var here))))
+
+rankedLastᴱ : Exp ∅ (nat ⊗ nat)
+rankedLastᴱ = bindᵉ (call coinᴱ ε)
+              (pairᵉ (call upToᴱ (ε ▹ sucᵉ (var here))) (var here))
+
 _+_ : _+ᴸ_, +ᴱ; certify, copies refused
 coin : coinᴸ, coinᴱ; certify, copies refused
 one : oneᴸ, oneᴱ; certify, copies refused
@@ -351,4 +385,9 @@ isZero : isZeroᴸ, isZeroᴱ; certify, copies refused
 sucFailure : sucFailureᴸ, sucFailureᴱ; certify, copies refused
 zeroTest : zeroTestᴸ, zeroTestᴱ; certify, copies refused
 failedTest : failedTestᴸ, failedTestᴱ; certify, copies refused
+upToTwo : upToTwoᴸ, upToTwoᴱ; certify, copies refused
+upToFailed : upToFailedᴸ, upToFailedᴱ; certify, copies refused
+sharedTwice : sharedTwiceᴸ, sharedTwiceᴱ; certify, copies refused
+ranked : rankedᴸ, rankedᴱ; certify, copies refused
+rankedLast : rankedLastᴸ, rankedLastᴱ; certify, copies refused
 

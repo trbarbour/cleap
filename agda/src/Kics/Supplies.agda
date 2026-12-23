@@ -97,6 +97,18 @@ own-right : (s : Supply) → Below (right s) (ident s) → ⊥
 own-right s (p , e) = proper p true s e
 
 ------------------------------------------------------------------------
+-- Places further inside a supply
+
+within : (p : List Bool) (s : Supply) (i : ID) → Below (p ++ s) i → Below s i
+within []          s i b = b
+within (false ∷ p) s i b = within p s i (below-left (p ++ s) b)
+within (true ∷ p)  s i b = within p s i (below-right (p ++ s) b)
+
+-- Places on two sides of `s` share no identity.
+sides : (p q : List Bool) (s : Supply) (i : ID) → Below (p ++ left s) i → Below (q ++ right s) i → ⊥
+sides p q s i a b = siblings s (within p (left s) i a) (within q (right s) i b)
+
+------------------------------------------------------------------------
 -- The premise on what comes in with the arguments
 
 infix 4 _occurs-in_
