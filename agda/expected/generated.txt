@@ -1,0 +1,68 @@
+data Natᴸ : Set₀ where
+  zeroᴸ : Natᴸ
+  sucᴸ : ((n : Natᴸ) → Natᴸ)
+  choiceᴺ : ((i : ID) (n n₁ : Natᴸ) → Natᴸ)
+  failᴺ : Natᴸ
+
+data Pairᴸ : Set₀ where
+  pairᴸ : ((n n₁ : Natᴸ) → Pairᴸ)
+  choiceᴾ : ((i : ID) (p p₁ : Pairᴸ) → Pairᴸ)
+  failᴾ : Pairᴸ
+
+coinᴸ : ((s : Supply) → Natᴸ)
+coinᴸ s = choiceᴺ (ident s) zeroᴸ (sucᴸ zeroᴸ)
+
+oneᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+oneᴸ s x = sucᴸ zeroᴸ
+
+_+ᴸ_ : ((s : Supply) (n n₁ : Natᴸ) → Natᴸ)
+_+ᴸ_ s zeroᴸ m = m
+_+ᴸ_ s (sucᴸ n) m = sucᴸ ((left (left s) +ᴸ n) m)
+_+ᴸ_ s (choiceᴺ i l r) x = choiceᴺ i ((s +ᴸ l) x) ((s +ᴸ r) x)
+_+ᴸ_ s failᴺ x = failᴺ
+
+upToᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+upToᴸ s zeroᴸ = zeroᴸ
+upToᴸ s (sucᴸ n) = choiceᴺ (ident s) (sucᴸ n)
+                   (upToᴸ (left (right s)) n)
+upToᴸ s (choiceᴺ i l r) = choiceᴺ i (upToᴸ s l) (upToᴸ s r)
+upToᴸ s failᴺ = failᴺ
+
+twiceᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+twiceᴸ s zeroᴸ = zeroᴸ
+twiceᴸ s (sucᴸ n) = sucᴸ (sucᴸ (twiceᴸ (left (left (left s))) n))
+twiceᴸ s (choiceᴺ i l r) = choiceᴺ i (twiceᴸ s l) (twiceᴸ s r)
+twiceᴸ s failᴺ = failᴺ
+
+doubleᴸ : ((s : Supply) (n : Natᴸ) → Natᴸ)
+doubleᴸ s x = (left s +ᴸ x) x
+
+sharedCoinᴸ : ((s : Supply) → Natᴸ)
+sharedCoinᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (λ x → (left (right s) +ᴸ x) x)
+
+freshCoinsᴸ : ((s : Supply) → Natᴸ)
+freshCoinsᴸ s = (left s +ᴸ coinᴸ (left (left (right s))))
+                (coinᴸ (left (left (right (right s)))))
+
+sharedByCallᴸ : ((s : Supply) → Natᴸ)
+sharedByCallᴸ s = doubleᴸ (left s) (coinᴸ (left (left (right s))))
+
+ignoredCoinᴸ : ((s : Supply) → Natᴸ)
+ignoredCoinᴸ s = oneᴸ (left s) (coinᴸ (left (left (right s))))
+
+ignoredFailureᴸ : ((s : Supply) → Natᴸ)
+ignoredFailureᴸ s = oneᴸ (left s) failᴺ
+
+sharedPairᴸ : ((s : Supply) → Pairᴸ)
+sharedPairᴸ s = shareᴸ (coinᴸ (left (left s))) (λ x → pairᴸ x x)
+
+doubleRecᴸ : ((s : Supply) → Natᴸ)
+doubleRecᴸ s = twiceᴸ (left s) (coinᴸ (left (left (right s))))
+
+upToThreeᴸ : ((s : Supply) → Natᴸ)
+upToThreeᴸ s = upToᴸ (left s) (sucᴸ (sucᴸ (sucᴸ zeroᴸ)))
+
+failedSumᴸ : ((s : Supply) → Natᴸ)
+failedSumᴸ s = (left s +ᴸ coinᴸ (left (left (right s)))) failᴺ
+
