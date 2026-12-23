@@ -19,6 +19,10 @@ on:
         description: "Trial I21.5: where the memo comparison is built (audit, build)"
         type: string
         default: audit
+      omit:
+        description: "Trial I21.5, a fault: the job that should build the comparison leaves it out"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -139,7 +143,7 @@ jobs:
           echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
           # I11.3: every default target except the late modules, which the audit job builds.
           targets=$(python3 scripts/ci-targets.py build)
-          if [ "${{ inputs.layout }}" = build ]; then targets=""; fi
+          if [ "${{ inputs.layout }}" = build ] && [ "${{ inputs.omit }}" != true ]; then targets=""; fi
           echo "targets=$targets" >> "$GITHUB_OUTPUT"
 
       # CB3, raced since step I12 (L5): in the background, look for an early build of this very tree, wait for it, fetch
@@ -304,6 +308,7 @@ jobs:
           store: ${{ needs.build.outputs.store }}
           targets: ${{ needs.build.outputs.targets }}
       - name: Build the late modules
+        if: inputs.omit != true
         run: |
           set -o pipefail
           lake build --wfail 2>&1 | tee "$RUNNER_TEMP/late.log" | { grep -v '^✔ \[[0-9]*/[0-9]*\] Fetched' || true; }

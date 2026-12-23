@@ -651,6 +651,4 @@ info: 'Cleap.Bridge.G4Query.c7' depends on axioms: [propext, Quot.sound]
 
 end
 
-theorem trial_edit : True := trivial
-
 end Cleap.Bridge.G4Query
