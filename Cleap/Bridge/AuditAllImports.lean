@@ -414,6 +414,7 @@ import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
+import Cleap.Tests.I24Registration
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine

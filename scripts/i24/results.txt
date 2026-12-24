@@ -1,0 +1,995 @@
+right 1
+  lift.front: cold 8.3 (6.0–9.1) ms, warm 5.4 (4.6–7.2) ms [3, 12 runs]
+  lift.write: cold 4.5 (3.3–8.1) ms, warm 0.81 (0.67–0.98) ms [3, 12 runs]
+  lift.declare: cold 19.7 (13.2–22.3) ms, warm 15.8 (13.4–19.2) ms [3, 12 runs]
+  lift.record: cold 0.87 (0.61–1.0) ms, warm 0.37 (0.29–0.50) ms [3, 12 runs]
+  lift.mono: cold 14.4 (11.7–17.6) ms, warm 10.9 (8.3–13.1) ms [3, 12 runs]
+  lift.good: cold 12.9 (12.0–16.8) ms, warm 11.7 (9.5–15.0) ms [3, 12 runs]
+  lift.typed: cold 56.0 (53.6–72.3) ms, warm 57.7 (50.3–78.0) ms [3, 12 runs]
+  lift.alts: cold 11.0 (10.5–15.3) ms, warm 11.4 (8.9–13.5) ms [3, 12 runs]
+  lift.legal: cold 7.7 (7.7–11.1) ms, warm 9.0 (6.5–10.1) ms [3, 12 runs]
+  lift.keys: cold 13.3 (13.2–19.6) ms, warm 12.7 (10.1–15.5) ms [3, 12 runs]
+  lift.command: cold 135 (132–165) ms, warm 147 (115–162) ms [3, 12 runs]
+  follows.command: cold 19.5 (15.4–20.6) ms, warm 13.6 (11.8–15.9) ms [3, 12 runs]
+  follows.read: cold 2.0 (1.7–2.3) ms, warm 1.9 (1.6–2.6) ms [3, 12 runs]
+  follows.compare: cold 2.0 (1.9–2.4) ms, warm 2.0 (1.8–3.0) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.03–0.05) ms, warm 0.03 (0.02–0.05) ms [3, 12 runs]
+  follows.meta-first.all: cold 6.9 (6.5–8.6) ms, warm 7.0 (6.0–9.6) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.06 (0.06–0.10) ms, warm 0.04 (0.03–0.07) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 3.9 (3.6–4.7) ms, warm 3.9 (3.5–5.6) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.24 (0.22–0.36) ms, warm 0.23 (0.19–0.33) ms [3, 12 runs]
+  follows.meta-first.add: cold 2.3 (2.2–3.0) ms, warm 2.5 (2.0–3.4) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.24 (0.21–0.24) ms, warm 0.16 (0.13–0.21) ms [3, 12 runs]
+  follows.kernel-first.all: cold 2.5 (2.3–3.3) ms, warm 2.6 (2.1–3.1) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.05 (0.04–0.05) ms, warm 0.04 (0.03–0.07) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 2.4 (2.2–3.1) ms, warm 2.5 (2.0–3.0) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.05 (0.05–0.07) ms, warm 0.04 (0.03–0.06) ms [3, 12 runs]
+  follows.kernel: cold 2.1 (2.1–2.9) ms, warm 2.2 (1.9–2.7) ms [3, 12 runs]
+  program.tree: 31
+  program.distinct: 28
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 83
+  evidence.mono.distinct: 64
+  evidence.good.tree: 145
+  evidence.good.distinct: 71
+  evidence.typed.tree: 117
+  evidence.typed.distinct: 77
+  evidence.alts.tree: 107
+  evidence.alts.distinct: 57
+  evidence.legal.tree: 173
+  evidence.legal.distinct: 72
+  evidence.keys.tree: 97
+  evidence.keys.distinct: 73
+
+right 2
+  lift.front: cold 7.8 (7.3–9.1) ms, warm 6.2 (5.1–8.5) ms [3, 12 runs]
+  lift.write: cold 4.0 (3.3–4.5) ms, warm 0.79 (0.68–1.2) ms [3, 12 runs]
+  lift.declare: cold 18.5 (16.4–21.3) ms, warm 17.2 (15.5–23.9) ms [3, 12 runs]
+  lift.record: cold 0.77 (0.63–0.86) ms, warm 0.39 (0.29–0.62) ms [3, 12 runs]
+  lift.mono: cold 13.8 (12.9–16.3) ms, warm 10.3 (9.2–14.8) ms [3, 12 runs]
+  lift.good: cold 12.9 (12.8–13.7) ms, warm 11.6 (9.9–16.8) ms [3, 12 runs]
+  lift.typed: cold 74.1 (71.2–101) ms, warm 75.2 (68.0–103) ms [3, 12 runs]
+  lift.alts: cold 10.7 (10.4–15.2) ms, warm 9.6 (8.9–15.3) ms [3, 12 runs]
+  lift.legal: cold 11.3 (8.6–12.6) ms, warm 7.7 (7.2–11.1) ms [3, 12 runs]
+  lift.keys: cold 18.4 (13.5–20.0) ms, warm 11.8 (10.5–17.9) ms [3, 12 runs]
+  lift.command: cold 164 (145–201) ms, warm 179 (141–212) ms [3, 12 runs]
+  follows.command: cold 22.6 (21.4–27.3) ms, warm 20.5 (16.8–24.3) ms [3, 12 runs]
+  follows.read: cold 2.3 (2.3–3.3) ms, warm 2.3 (2.1–2.9) ms [3, 12 runs]
+  follows.compare: cold 3.0 (2.9–4.1) ms, warm 2.9 (2.7–3.5) ms [3, 12 runs]
+  follows.statement: cold 0.05 (0.04–0.05) ms, warm 0.02 (0.02–0.06) ms [3, 12 runs]
+  follows.meta-first.all: cold 9.9 (9.2–12.9) ms, warm 9.1 (8.3–11.3) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.08 (0.06–0.11) ms, warm 0.04 (0.03–0.07) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 5.7 (5.3–7.6) ms, warm 5.4 (5.0–7.1) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.31 (0.27–0.35) ms, warm 0.23 (0.20–0.31) ms [3, 12 runs]
+  follows.meta-first.add: cold 3.4 (3.1–4.4) ms, warm 3.1 (2.9–3.6) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.23 (0.21–0.27) ms, warm 0.17 (0.14–0.20) ms [3, 12 runs]
+  follows.kernel-first.all: cold 3.6 (3.2–4.5) ms, warm 3.2 (3.0–3.6) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.05 (0.04–0.09) ms, warm 0.04 (0.03–0.06) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 3.4 (3.1–4.3) ms, warm 3.1 (3.0–3.5) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.07 (0.04–0.07) ms, warm 0.04 (0.03–0.05) ms [3, 12 runs]
+  follows.kernel: cold 3.0 (3.0–3.0) ms, warm 2.9 (2.8–3.3) ms [3, 12 runs]
+  program.tree: 57
+  program.distinct: 39
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 181
+  evidence.mono.distinct: 85
+  evidence.good.tree: 365
+  evidence.good.distinct: 105
+  evidence.typed.tree: 231
+  evidence.typed.distinct: 103
+  evidence.alts.tree: 201
+  evidence.alts.distinct: 76
+  evidence.legal.tree: 409
+  evidence.legal.distinct: 99
+  evidence.keys.tree: 175
+  evidence.keys.distinct: 101
+
+right 4
+  lift.front: cold 11.7 (8.6–24.8) ms, warm 7.1 (6.4–9.6) ms [3, 12 runs]
+  lift.write: cold 4.9 (3.4–25.7) ms, warm 0.89 (0.80–1.1) ms [3, 12 runs]
+  lift.declare: cold 30.9 (22.6–32.1) ms, warm 21.0 (20.1–27.0) ms [3, 12 runs]
+  lift.record: cold 0.97 (0.74–1.9) ms, warm 0.37 (0.32–0.46) ms [3, 12 runs]
+  lift.mono: cold 21.1 (13.5–57.6) ms, warm 11.8 (10.3–15.1) ms [3, 12 runs]
+  lift.good: cold 21.0 (14.0–21.4) ms, warm 12.9 (11.8–18.7) ms [3, 12 runs]
+  lift.typed: cold 150 (123–183) ms, warm 126 (117–170) ms [3, 12 runs]
+  lift.alts: cold 11.8 (11.4–12.3) ms, warm 11.5 (10.0–16.3) ms [3, 12 runs]
+  lift.legal: cold 10.5 (10.4–18.1) ms, warm 9.2 (8.8–14.2) ms [3, 12 runs]
+  lift.keys: cold 15.7 (14.8–19.7) ms, warm 13.7 (12.6–20.5) ms [3, 12 runs]
+  lift.command: cold 219 (218–243) ms, warm 221 (201–284) ms [3, 12 runs]
+  follows.command: cold 28.4 (28.4–46.1) ms, warm 25.4 (24.7–31.6) ms [3, 12 runs]
+  follows.read: cold 2.8 (2.7–2.8) ms, warm 2.8 (2.5–4.3) ms [3, 12 runs]
+  follows.compare: cold 4.7 (4.4–5.7) ms, warm 4.6 (4.3–6.3) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.04–0.05) ms, warm 0.03 (0.02–0.05) ms [3, 12 runs]
+  follows.meta-first.all: cold 14.0 (13.8–20.4) ms, warm 14.2 (13.0–26.0) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.09 (0.07–0.25) ms, warm 0.05 (0.04–0.06) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 8.3 (8.2–10.1) ms, warm 8.7 (8.0–18.2) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.27 (0.23–0.34) ms, warm 0.24 (0.20–0.39) ms [3, 12 runs]
+  follows.meta-first.add: cold 5.1 (4.7–6.9) ms, warm 5.0 (4.6–7.0) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.25 (0.23–0.36) ms, warm 0.20 (0.16–0.26) ms [3, 12 runs]
+  follows.kernel-first.all: cold 4.9 (4.6–6.7) ms, warm 5.0 (4.7–7.4) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.04 (0.04–0.06) ms, warm 0.04 (0.04–0.07) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 4.8 (4.5–6.5) ms, warm 4.9 (4.6–7.3) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.05 (0.04–0.08) ms, warm 0.05 (0.04–0.08) ms [3, 12 runs]
+  follows.kernel: cold 4.6 (4.5–4.6) ms, warm 4.7 (4.5–6.9) ms [3, 12 runs]
+  program.tree: 109
+  program.distinct: 61
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 533
+  evidence.mono.distinct: 121
+  evidence.good.tree: 1111
+  evidence.good.distinct: 182
+  evidence.typed.tree: 537
+  evidence.typed.distinct: 149
+  evidence.alts.tree: 467
+  evidence.alts.distinct: 104
+  evidence.legal.tree: 1187
+  evidence.legal.distinct: 147
+  evidence.keys.tree: 409
+  evidence.keys.distinct: 151
+
+right 8
+  lift.front: cold 11.6 (11.3–16.1) ms, warm 9.7 (8.7–14.7) ms [3, 12 runs]
+  lift.write: cold 3.8 (3.8–5.3) ms, warm 1.1 (1.0–1.7) ms [3, 12 runs]
+  lift.declare: cold 31.8 (31.7–34.1) ms, warm 30.4 (28.8–48.2) ms [3, 12 runs]
+  lift.record: cold 0.73 (0.70–0.78) ms, warm 0.39 (0.31–0.57) ms [3, 12 runs]
+  lift.mono: cold 16.2 (15.9–16.5) ms, warm 14.2 (12.8–21.7) ms [3, 12 runs]
+  lift.good: cold 18.5 (17.6–18.6) ms, warm 16.3 (15.2–25.3) ms [3, 12 runs]
+  lift.typed: cold 283 (282–338) ms, warm 309 (264–423) ms [3, 12 runs]
+  lift.alts: cold 15.2 (13.7–21.7) ms, warm 13.7 (12.4–20.0) ms [3, 12 runs]
+  lift.legal: cold 13.5 (12.3–20.8) ms, warm 12.4 (11.4–19.3) ms [3, 12 runs]
+  lift.keys: cold 18.1 (17.1–26.5) ms, warm 16.0 (14.5–24.5) ms [3, 12 runs]
+  lift.command: cold 411 (378–575) ms, warm 399 (376–563) ms [3, 12 runs]
+  follows.command: cold 44.4 (44.0–48.8) ms, warm 42.5 (40.5–64.1) ms [3, 12 runs]
+  follows.read: cold 4.1 (3.7–4.2) ms, warm 3.9 (3.5–6.9) ms [3, 12 runs]
+  follows.compare: cold 8.8 (7.9–9.4) ms, warm 8.2 (7.4–12.7) ms [3, 12 runs]
+  follows.statement: cold 0.07 (0.04–0.08) ms, warm 0.03 (0.02–0.04) ms [3, 12 runs]
+  follows.meta-first.all: cold 24.0 (23.9–28.3) ms, warm 24.5 (23.0–35.6) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.08 (0.06–0.09) ms, warm 0.05 (0.05–0.07) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 14.8 (14.6–17.6) ms, warm 15.5 (14.4–22.8) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.27 (0.25–0.31) ms, warm 0.25 (0.23–0.36) ms [3, 12 runs]
+  follows.meta-first.add: cold 8.6 (8.4–9.8) ms, warm 8.4 (8.1–11.9) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.33 (0.31–0.40) ms, warm 0.26 (0.24–0.45) ms [3, 12 runs]
+  follows.kernel-first.all: cold 8.5 (8.0–9.5) ms, warm 8.4 (8.0–14.9) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.04 (0.04–0.05) ms, warm 0.05 (0.04–0.09) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 8.4 (7.9–9.4) ms, warm 8.2 (7.9–14.6) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.06 (0.05–0.07) ms, warm 0.06 (0.05–0.10) ms [3, 12 runs]
+  follows.kernel: cold 8.2 (8.1–9.0) ms, warm 8.0 (7.6–13.7) ms [3, 12 runs]
+  program.tree: 213
+  program.distinct: 105
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 1861
+  evidence.mono.distinct: 197
+  evidence.good.tree: 3827
+  evidence.good.distinct: 396
+  evidence.typed.tree: 1461
+  evidence.typed.distinct: 241
+  evidence.alts.tree: 1311
+  evidence.alts.distinct: 168
+  evidence.legal.tree: 3967
+  evidence.legal.distinct: 243
+  evidence.keys.tree: 1189
+  evidence.keys.distinct: 251
+
+right 16
+  lift.front: cold 16.1 (15.7–24.6) ms, warm 16.5 (14.0–22.9) ms [3, 12 runs]
+  lift.write: cold 4.6 (4.1–6.3) ms, warm 1.6 (1.5–2.4) ms [3, 12 runs]
+  lift.declare: cold 48.6 (48.1–79.4) ms, warm 52.9 (47.4–76.9) ms [3, 12 runs]
+  lift.record: cold 0.75 (0.71–1.00) ms, warm 0.51 (0.42–0.66) ms [3, 12 runs]
+  lift.mono: cold 22.1 (21.7–35.9) ms, warm 21.1 (18.6–31.5) ms [3, 12 runs]
+  lift.good: cold 24.2 (23.9–39.3) ms, warm 24.7 (22.4–37.6) ms [3, 12 runs]
+  lift.typed: cold 928 (897–1222) ms, warm 992 (910–1478) ms [3, 12 runs]
+  lift.alts: cold 18.1 (17.8–21.4) ms, warm 18.4 (16.5–28.0) ms [3, 12 runs]
+  lift.legal: cold 18.8 (18.3–24.8) ms, warm 19.9 (17.9–29.9) ms [3, 12 runs]
+  lift.keys: cold 22.1 (22.0–32.8) ms, warm 21.8 (20.2–34.6) ms [3, 12 runs]
+  lift.command: cold 1164 (1154–1742) ms, warm 1187 (1091–1617) ms [3, 12 runs]
+  follows.command: cold 83.0 (81.4–110) ms, warm 82.6 (77.5–109) ms [3, 12 runs]
+  follows.read: cold 5.7 (5.5–7.2) ms, warm 5.8 (5.3–9.1) ms [3, 12 runs]
+  follows.compare: cold 16.3 (16.1–25.5) ms, warm 15.6 (15.1–23.6) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.04–0.09) ms, warm 0.03 (0.03–0.05) ms [3, 12 runs]
+  follows.meta-first.all: cold 48.5 (46.3–68.5) ms, warm 46.8 (45.8–69.3) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.10 (0.08–0.15) ms, warm 0.06 (0.06–0.09) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 30.5 (28.1–41.4) ms, warm 29.4 (27.6–42.8) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.32 (0.32–0.45) ms, warm 0.32 (0.29–0.48) ms [3, 12 runs]
+  follows.meta-first.add: cold 16.9 (16.9–25.3) ms, warm 17.4 (16.3–25.3) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.61 (0.57–1.0) ms, warm 0.65 (0.55–0.91) ms [3, 12 runs]
+  follows.kernel-first.all: cold 17.4 (16.5–23.5) ms, warm 16.8 (16.1–24.1) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.08 (0.05–0.08) ms, warm 0.05 (0.05–0.09) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 17.2 (16.3–23.3) ms, warm 16.7 (16.0–23.9) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.07 (0.07–0.09) ms, warm 0.08 (0.07–0.11) ms [3, 12 runs]
+  follows.kernel: cold 15.7 (15.7–21.8) ms, warm 15.9 (15.2–23.2) ms [3, 12 runs]
+  program.tree: 421
+  program.distinct: 193
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 7013
+  evidence.mono.distinct: 349
+  evidence.good.tree: 14155
+  evidence.good.distinct: 1064
+  evidence.typed.tree: 4557
+  evidence.typed.distinct: 425
+  evidence.alts.tree: 4247
+  evidence.alts.distinct: 296
+  evidence.legal.tree: 14423
+  evidence.legal.distinct: 435
+  evidence.keys.tree: 3997
+  evidence.keys.distinct: 451
+
+right 32
+  lift.front: cold 30.9 (28.9–59.8) ms, warm 38.5 (25.9–49.0) ms [3, 12 runs]
+  lift.write: cold 5.3 (5.1–9.1) ms, warm 3.6 (2.8–4.9) ms [3, 12 runs]
+  lift.declare: cold 107 (101–138) ms, warm 125 (94.7–159) ms [3, 12 runs]
+  lift.record: cold 0.97 (0.88–1.3) ms, warm 0.71 (0.55–0.81) ms [3, 12 runs]
+  lift.mono: cold 47.4 (39.0–55.0) ms, warm 44.8 (34.0–57.7) ms [3, 12 runs]
+  lift.good: cold 58.6 (42.4–61.8) ms, warm 52.7 (41.9–72.2) ms [3, 12 runs]
+  lift.typed: cold 4807 (4350–5875) ms, warm 5108 (4346–6415) ms [3, 12 runs]
+  lift.alts: cold 48.5 (28.2–50.9) ms, warm 30.8 (26.5–46.9) ms [3, 12 runs]
+  lift.legal: cold 38.6 (33.3–55.9) ms, warm 39.6 (33.4–55.3) ms [3, 12 runs]
+  lift.keys: cold 60.3 (38.8–64.1) ms, warm 44.1 (34.6–60.1) ms [3, 12 runs]
+  lift.command: cold 5025 (4893–7456) ms, warm 5654 (4811–7222) ms [3, 12 runs]
+  follows.command: cold 172 (170–173) ms, warm 166 (159–198) ms [3, 12 runs]
+  follows.read: cold 10.5 (8.9–10.8) ms, warm 9.8 (9.3–12.8) ms [3, 12 runs]
+  follows.compare: cold 34.2 (31.8–35.1) ms, warm 33.4 (31.9–52.3) ms [3, 12 runs]
+  follows.statement: cold 0.05 (0.05–0.06) ms, warm 0.04 (0.03–0.05) ms [3, 12 runs]
+  follows.meta-first.all: cold 93.7 (90.1–94.3) ms, warm 95.1 (88.0–149) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.08 (0.08–0.08) ms, warm 0.07 (0.06–0.14) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 57.5 (55.4–59.8) ms, warm 58.0 (54.7–90.9) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.44 (0.39–0.47) ms, warm 0.40 (0.36–0.59) ms [3, 12 runs]
+  follows.meta-first.add: cold 32.8 (32.4–34.2) ms, warm 35.7 (31.4–55.3) ms [3, 12 runs]
+  follows.meta-first.record: cold 1.4 (1.3–1.4) ms, warm 1.3 (0.96–1.8) ms [3, 12 runs]
+  follows.kernel-first.all: cold 36.9 (33.2–38.9) ms, warm 35.7 (32.6–53.5) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.06 (0.05–0.08) ms, warm 0.06 (0.06–0.08) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 36.7 (33.0–38.7) ms, warm 35.6 (32.4–53.3) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.08 (0.07–0.10) ms, warm 0.08 (0.07–0.14) ms [3, 12 runs]
+  follows.kernel: cold 34.1 (31.8–42.9) ms, warm 33.9 (30.8–45.9) ms [3, 12 runs]
+  program.tree: 837
+  program.distinct: 369
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 27301
+  evidence.mono.distinct: 653
+  evidence.good.tree: 54395
+  evidence.good.distinct: 3360
+  evidence.typed.tree: 15741
+  evidence.typed.distinct: 793
+  evidence.alts.tree: 15111
+  evidence.alts.distinct: 552
+  evidence.legal.tree: 54919
+  evidence.legal.distinct: 819
+  evidence.keys.tree: 14605
+  evidence.keys.distinct: 851
+
+full 1
+  lift.front: cold 7.2 (6.0–7.9) ms, warm 4.7 (4.4–6.9) ms [3, 12 runs]
+  lift.write: cold 3.2 (3.2–3.4) ms, warm 0.66 (0.63–0.92) ms [3, 12 runs]
+  lift.declare: cold 13.8 (13.1–14.7) ms, warm 13.6 (12.2–19.3) ms [3, 12 runs]
+  lift.record: cold 0.65 (0.61–0.81) ms, warm 0.36 (0.31–0.57) ms [3, 12 runs]
+  lift.mono: cold 12.7 (11.6–12.9) ms, warm 8.9 (8.2–13.5) ms [3, 12 runs]
+  lift.good: cold 11.7 (11.5–13.0) ms, warm 9.8 (9.2–14.9) ms [3, 12 runs]
+  lift.typed: cold 63.4 (52.8–66.3) ms, warm 55.8 (46.7–67.7) ms [3, 12 runs]
+  lift.alts: cold 14.2 (9.9–17.3) ms, warm 8.9 (8.4–13.0) ms [3, 12 runs]
+  lift.legal: cold 10.5 (8.0–17.0) ms, warm 6.5 (6.1–9.7) ms [3, 12 runs]
+  lift.keys: cold 17.7 (13.4–21.0) ms, warm 10.6 (9.8–15.5) ms [3, 12 runs]
+  lift.command: cold 141 (126–145) ms, warm 124 (108–169) ms [3, 12 runs]
+  follows.command: cold 14.6 (14.2–14.8) ms, warm 11.2 (10.8–11.9) ms [3, 12 runs]
+  follows.read: cold 1.7 (1.6–1.8) ms, warm 1.7 (1.5–2.2) ms [3, 12 runs]
+  follows.compare: cold 1.9 (1.7–2.0) ms, warm 1.6 (1.5–2.1) ms [3, 12 runs]
+  follows.statement: cold 0.03 (0.03–0.04) ms, warm 0.02 (0.02–0.03) ms [3, 12 runs]
+  follows.meta-first.all: cold 6.0 (5.7–6.2) ms, warm 5.7 (5.3–7.2) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.05 (0.05–0.05) ms, warm 0.04 (0.03–0.07) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 3.4 (3.2–3.6) ms, warm 3.4 (3.1–4.4) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.26 (0.23–0.27) ms, warm 0.21 (0.19–0.23) ms [3, 12 runs]
+  follows.meta-first.add: cold 1.9 (1.9–2.0) ms, warm 1.9 (1.8–2.3) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.16 (0.15–0.18) ms, warm 0.13 (0.11–0.16) ms [3, 12 runs]
+  follows.kernel-first.all: cold 2.0 (1.9–2.0) ms, warm 1.9 (1.8–2.5) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.03 (0.03–0.04) ms, warm 0.03 (0.03–0.04) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 1.9 (1.8–1.9) ms, warm 1.8 (1.8–2.4) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.03 (0.03–0.05) ms, warm 0.03 (0.03–0.07) ms [3, 12 runs]
+  follows.kernel: cold 1.6 (1.6–1.7) ms, warm 1.7 (1.7–2.3) ms [3, 12 runs]
+  program.tree: 31
+  program.distinct: 26
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 83
+  evidence.mono.distinct: 60
+  evidence.good.tree: 145
+  evidence.good.distinct: 66
+  evidence.typed.tree: 117
+  evidence.typed.distinct: 72
+  evidence.alts.tree: 107
+  evidence.alts.distinct: 52
+  evidence.legal.tree: 173
+  evidence.legal.distinct: 66
+  evidence.keys.tree: 97
+  evidence.keys.distinct: 66
+
+full 2
+  lift.front: cold 8.3 (8.2–22.8) ms, warm 6.1 (5.7–8.6) ms [3, 12 runs]
+  lift.write: cold 6.6 (3.4–25.1) ms, warm 0.80 (0.74–1.3) ms [3, 12 runs]
+  lift.declare: cold 26.7 (20.0–27.2) ms, warm 18.6 (17.1–25.6) ms [3, 12 runs]
+  lift.record: cold 0.72 (0.66–1.8) ms, warm 0.35 (0.29–0.39) ms [3, 12 runs]
+  lift.mono: cold 18.4 (16.3–53.5) ms, warm 10.3 (9.8–15.0) ms [3, 12 runs]
+  lift.good: cold 16.8 (13.4–21.0) ms, warm 11.6 (11.3–16.0) ms [3, 12 runs]
+  lift.typed: cold 111 (93.1–114) ms, warm 98.4 (87.2–117) ms [3, 12 runs]
+  lift.alts: cold 11.2 (10.8–12.1) ms, warm 10.7 (9.6–14.4) ms [3, 12 runs]
+  lift.legal: cold 9.8 (9.4–17.1) ms, warm 8.3 (7.6–11.9) ms [3, 12 runs]
+  lift.keys: cold 16.7 (14.3–23.5) ms, warm 12.2 (11.0–17.3) ms [3, 12 runs]
+  lift.command: cold 174 (174–204) ms, warm 182 (165–224) ms [3, 12 runs]
+  follows.command: cold 31.3 (24.6–32.9) ms, warm 21.5 (21.3–22.6) ms [3, 12 runs]
+  follows.read: cold 2.7 (2.6–2.8) ms, warm 2.8 (2.6–4.1) ms [3, 12 runs]
+  follows.compare: cold 3.8 (3.7–3.8) ms, warm 3.8 (3.6–5.2) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.04–0.05) ms, warm 0.03 (0.02–0.03) ms [3, 12 runs]
+  follows.meta-first.all: cold 12.2 (11.9–17.5) ms, warm 11.5 (11.2–16.7) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.10 (0.07–0.11) ms, warm 0.04 (0.04–0.07) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 7.3 (7.1–10.0) ms, warm 7.0 (6.8–10.3) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.25 (0.24–0.40) ms, warm 0.23 (0.21–0.35) ms [3, 12 runs]
+  follows.meta-first.add: cold 4.1 (4.1–5.9) ms, warm 4.0 (3.9–5.7) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.24 (0.22–0.29) ms, warm 0.18 (0.16–0.24) ms [3, 12 runs]
+  follows.kernel-first.all: cold 4.2 (4.0–6.1) ms, warm 4.2 (4.0–5.8) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.04 (0.04–0.06) ms, warm 0.04 (0.03–0.06) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 4.0 (3.9–5.9) ms, warm 4.1 (3.8–5.6) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.05 (0.04–0.07) ms, warm 0.05 (0.04–0.07) ms [3, 12 runs]
+  follows.kernel: cold 3.8 (3.7–5.4) ms, warm 3.8 (3.7–5.5) ms [3, 12 runs]
+  program.tree: 83
+  program.distinct: 49
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 279
+  evidence.mono.distinct: 103
+  evidence.good.tree: 585
+  evidence.good.distinct: 125
+  evidence.typed.tree: 345
+  evidence.typed.distinct: 126
+  evidence.alts.tree: 295
+  evidence.alts.distinct: 88
+  evidence.legal.tree: 645
+  evidence.legal.distinct: 118
+  evidence.keys.tree: 253
+  evidence.keys.distinct: 113
+
+full 3
+  lift.front: cold 13.4 (9.9–14.9) ms, warm 9.0 (8.2–12.5) ms [3, 12 runs]
+  lift.write: cold 4.9 (3.8–5.4) ms, warm 1.0 (0.92–1.5) ms [3, 12 runs]
+  lift.declare: cold 36.7 (28.4–43.4) ms, warm 28.3 (27.1–40.4) ms [3, 12 runs]
+  lift.record: cold 0.79 (0.69–0.96) ms, warm 0.38 (0.33–0.72) ms [3, 12 runs]
+  lift.mono: cold 16.0 (15.6–24.2) ms, warm 12.7 (12.3–18.8) ms [3, 12 runs]
+  lift.good: cold 16.2 (16.1–24.5) ms, warm 14.6 (14.2–21.5) ms [3, 12 runs]
+  lift.typed: cold 242 (229–265) ms, warm 240 (222–298) ms [3, 12 runs]
+  lift.alts: cold 14.0 (13.0–16.0) ms, warm 12.7 (11.4–18.0) ms [3, 12 runs]
+  lift.legal: cold 12.2 (12.1–12.7) ms, warm 12.1 (10.7–16.5) ms [3, 12 runs]
+  lift.keys: cold 17.9 (16.8–23.6) ms, warm 14.5 (13.6–21.5) ms [3, 12 runs]
+  lift.command: cold 341 (334–414) ms, warm 358 (329–400) ms [3, 12 runs]
+  follows.command: cold 41.8 (39.4–42.9) ms, warm 37.5 (36.8–54.2) ms [3, 12 runs]
+  follows.read: cold 3.5 (3.5–3.6) ms, warm 3.6 (3.5–4.7) ms [3, 12 runs]
+  follows.compare: cold 7.0 (7.0–7.2) ms, warm 7.0 (6.7–7.5) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.04–0.04) ms, warm 0.03 (0.02–0.03) ms [3, 12 runs]
+  follows.meta-first.all: cold 21.4 (20.8–21.9) ms, warm 21.3 (20.7–22.7) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.07 (0.06–0.08) ms, warm 0.05 (0.04–0.08) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 13.1 (12.9–13.3) ms, warm 13.2 (12.8–14.2) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.27 (0.25–0.28) ms, warm 0.25 (0.22–0.30) ms [3, 12 runs]
+  follows.meta-first.add: cold 7.4 (7.2–7.8) ms, warm 7.5 (7.0–8.1) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.28 (0.25–0.31) ms, warm 0.23 (0.22–0.27) ms [3, 12 runs]
+  follows.kernel-first.all: cold 7.6 (7.3–7.8) ms, warm 7.5 (7.1–7.6) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.04 (0.04–0.05) ms, warm 0.04 (0.04–0.07) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 7.5 (7.1–7.6) ms, warm 7.3 (6.9–7.5) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.05 (0.05–0.08) ms, warm 0.06 (0.05–0.07) ms [3, 12 runs]
+  follows.kernel: cold 7.1 (7.0–7.2) ms, warm 7.2 (6.9–7.4) ms [3, 12 runs]
+  program.tree: 187
+  program.distinct: 90
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 879
+  evidence.mono.distinct: 175
+  evidence.good.tree: 1873
+  evidence.good.distinct: 235
+  evidence.typed.tree: 905
+  evidence.typed.distinct: 218
+  evidence.alts.tree: 775
+  evidence.alts.distinct: 152
+  evidence.legal.tree: 1997
+  evidence.legal.distinct: 208
+  evidence.keys.tree: 669
+  evidence.keys.distinct: 182
+
+full 4
+  lift.front: cold 16.0 (15.7–22.4) ms, warm 15.7 (13.3–22.3) ms [3, 12 runs]
+  lift.write: cold 4.3 (3.9–6.4) ms, warm 1.5 (1.5–3.0) ms [3, 12 runs]
+  lift.declare: cold 52.7 (49.4–71.4) ms, warm 49.8 (47.2–69.4) ms [3, 12 runs]
+  lift.record: cold 0.74 (0.73–1.0) ms, warm 0.47 (0.41–0.61) ms [3, 12 runs]
+  lift.mono: cold 22.4 (22.1–31.7) ms, warm 18.9 (17.6–25.5) ms [3, 12 runs]
+  lift.good: cold 23.4 (22.6–34.5) ms, warm 23.2 (20.4–34.8) ms [3, 12 runs]
+  lift.typed: cold 856 (853–901) ms, warm 900 (811–1039) ms [3, 12 runs]
+  lift.alts: cold 19.9 (17.7–25.4) ms, warm 16.7 (15.2–23.1) ms [3, 12 runs]
+  lift.legal: cold 19.3 (18.7–20.4) ms, warm 16.9 (15.9–26.7) ms [3, 12 runs]
+  lift.keys: cold 22.2 (22.1–24.0) ms, warm 20.3 (18.6–28.9) ms [3, 12 runs]
+  lift.command: cold 1065 (985–1214) ms, warm 1099 (980–1409) ms [3, 12 runs]
+  follows.command: cold 78.2 (74.9–101) ms, warm 74.4 (73.0–83.0) ms [3, 12 runs]
+  follows.read: cold 5.9 (5.6–8.3) ms, warm 8.2 (5.5–8.8) ms [3, 12 runs]
+  follows.compare: cold 16.8 (15.3–23.3) ms, warm 22.1 (14.4–23.3) ms [3, 12 runs]
+  follows.statement: cold 0.09 (0.05–0.10) ms, warm 0.05 (0.03–0.08) ms [3, 12 runs]
+  follows.meta-first.all: cold 67.3 (43.5–67.8) ms, warm 64.5 (42.9–69.6) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.10 (0.08–0.10) ms, warm 0.08 (0.06–0.11) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 40.5 (26.7–41.3) ms, warm 40.2 (26.1–43.5) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.40 (0.28–0.42) ms, warm 0.40 (0.24–0.46) ms [3, 12 runs]
+  follows.meta-first.add: cold 24.4 (15.8–25.7) ms, warm 22.0 (15.2–25.0) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.81 (0.53–0.90) ms, warm 0.72 (0.49–0.85) ms [3, 12 runs]
+  follows.kernel-first.all: cold 22.9 (15.5–24.1) ms, warm 22.2 (14.8–24.4) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.07 (0.05–0.08) ms, warm 0.07 (0.05–0.11) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 22.7 (15.3–23.9) ms, warm 21.9 (14.6–24.2) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.09 (0.09–0.09) ms, warm 0.10 (0.07–0.14) ms [3, 12 runs]
+  follows.kernel: cold 21.4 (15.1–22.7) ms, warm 21.8 (14.4–23.5) ms [3, 12 runs]
+  program.tree: 395
+  program.distinct: 171
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 2495
+  evidence.mono.distinct: 319
+  evidence.good.tree: 5265
+  evidence.good.distinct: 459
+  evidence.typed.tree: 2233
+  evidence.typed.distinct: 402
+  evidence.alts.tree: 1943
+  evidence.alts.distinct: 280
+  evidence.legal.tree: 5517
+  evidence.legal.distinct: 388
+  evidence.keys.tree: 1709
+  evidence.keys.distinct: 315
+
+full 5
+  lift.front: cold 25.3 (24.9–40.1) ms, warm 25.6 (23.8–39.5) ms [3, 12 runs]
+  lift.write: cold 4.9 (4.8–8.0) ms, warm 2.5 (2.4–4.1) ms [3, 12 runs]
+  lift.declare: cold 86.6 (86.5–152) ms, warm 98.1 (84.3–152) ms [3, 12 runs]
+  lift.record: cold 0.83 (0.76–1.6) ms, warm 0.61 (0.48–0.84) ms [3, 12 runs]
+  lift.mono: cold 30.6 (30.2–50.8) ms, warm 32.3 (26.3–49.0) ms [3, 12 runs]
+  lift.good: cold 42.3 (34.7–57.0) ms, warm 37.1 (32.7–58.6) ms [3, 12 runs]
+  lift.typed: cold 4115 (3788–5637) ms, warm 4193 (3954–5793) ms [3, 12 runs]
+  lift.alts: cold 27.4 (26.1–28.2) ms, warm 25.1 (23.1–41.5) ms [3, 12 runs]
+  lift.legal: cold 35.2 (28.8–43.7) ms, warm 31.1 (28.4–49.4) ms [3, 12 runs]
+  lift.keys: cold 41.5 (32.2–49.0) ms, warm 32.8 (29.0–54.1) ms [3, 12 runs]
+  lift.command: cold 4381 (4324–4760) ms, warm 4957 (4332–5951) ms [3, 12 runs]
+  follows.command: cold 186 (158–224) ms, warm 171 (150–216) ms [3, 12 runs]
+  follows.read: cold 9.4 (9.0–10.0) ms, warm 9.3 (8.7–10.6) ms [3, 12 runs]
+  follows.compare: cold 32.6 (32.5–34.3) ms, warm 31.6 (30.1–33.6) ms [3, 12 runs]
+  follows.statement: cold 0.05 (0.05–0.06) ms, warm 0.04 (0.04–0.09) ms [3, 12 runs]
+  follows.meta-first.all: cold 90.0 (85.8–90.2) ms, warm 90.5 (86.9–123) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.08 (0.08–0.08) ms, warm 0.07 (0.06–0.09) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 53.9 (51.8–55.0) ms, warm 56.6 (53.5–71.1) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.34 (0.33–0.40) ms, warm 0.32 (0.28–0.44) ms [3, 12 runs]
+  follows.meta-first.add: cold 33.1 (32.2–34.6) ms, warm 32.9 (31.4–50.1) ms [3, 12 runs]
+  follows.meta-first.record: cold 1.1 (1.1–1.3) ms, warm 1.3 (1.1–1.5) ms [3, 12 runs]
+  follows.kernel-first.all: cold 33.2 (31.5–35.3) ms, warm 32.8 (31.0–50.1) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.06 (0.06–0.06) ms, warm 0.07 (0.06–0.10) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 33.0 (31.3–35.1) ms, warm 32.6 (30.9–49.8) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.10 (0.08–0.10) ms, warm 0.08 (0.08–0.14) ms [3, 12 runs]
+  follows.kernel: cold 31.3 (30.5–31.4) ms, warm 32.6 (30.3–48.6) ms [3, 12 runs]
+  program.tree: 811
+  program.distinct: 332
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 6559
+  evidence.mono.distinct: 608
+  evidence.good.tree: 13681
+  evidence.good.distinct: 911
+  evidence.typed.tree: 5305
+  evidence.typed.distinct: 770
+  evidence.alts.tree: 4695
+  evidence.alts.distinct: 536
+  evidence.legal.tree: 14189
+  evidence.legal.distinct: 748
+  evidence.keys.tree: 4205
+  evidence.keys.distinct: 576
+
+full 6
+  lift.front: cold 63.0 (48.9–70.5) ms, warm 57.5 (46.4–73.2) ms [3, 6 runs]
+  lift.write: cold 24.5 (6.7–27.2) ms, warm 4.9 (4.1–7.8) ms [3, 6 runs]
+  lift.declare: cold 186 (174–240) ms, warm 214 (204–320) ms [3, 6 runs]
+  lift.record: cold 2.1 (1.0–2.4) ms, warm 0.96 (0.78–1.2) ms [3, 6 runs]
+  lift.mono: cold 97.2 (50.9–112) ms, warm 58.8 (56.4–64.8) ms [3, 6 runs]
+  lift.good: cold 66.4 (63.7–72.3) ms, warm 70.7 (65.0–79.4) ms [3, 6 runs]
+  lift.typed: cold 13405 (10612–13512) ms, warm 13253 (11334–15517) ms [3, 6 runs]
+  lift.alts: cold 63.5 (45.9–64.4) ms, warm 56.9 (43.9–73.8) ms [3, 6 runs]
+  lift.legal: cold 90.5 (62.4–93.1) ms, warm 74.8 (56.4–92.9) ms [3, 6 runs]
+  lift.keys: cold 74.6 (59.7–85.9) ms, warm 72.1 (59.6–80.7) ms [3, 6 runs]
+  lift.command: cold 12196 (10934–13842) ms, warm 12648 (10685–15084) ms [3, 6 runs]
+  follows.command: cold 358 (305–415) ms, warm 338 (286–364) ms [3, 6 runs]
+  follows.read: cold 16.4 (16.2–16.9) ms, warm 17.6 (15.6–24.8) ms [3, 6 runs]
+  follows.compare: cold 65.6 (60.9–70.4) ms, warm 62.1 (56.0–94.1) ms [3, 6 runs]
+  follows.statement: cold 0.06 (0.06–0.09) ms, warm 0.04 (0.04–0.05) ms [3, 6 runs]
+  follows.meta-first.all: cold 204 (179–217) ms, warm 194 (169–245) ms [3, 6 runs]
+  follows.meta-first.prepare: cold 0.10 (0.09–0.13) ms, warm 0.09 (0.07–0.10) ms [3, 6 runs]
+  follows.meta-first.meta-check: cold 128 (112–129) ms, warm 122 (102–149) ms [3, 6 runs]
+  follows.meta-first.meta-statement: cold 0.38 (0.33–0.54) ms, warm 0.37 (0.29–0.46) ms [3, 6 runs]
+  follows.meta-first.add: cold 71.9 (63.9–84.5) ms, warm 71.5 (65.2–93.1) ms [3, 6 runs]
+  follows.meta-first.record: cold 2.4 (1.8–2.5) ms, warm 2.1 (1.9–2.6) ms [3, 6 runs]
+  follows.kernel-first.all: cold 66.5 (54.9–87.9) ms, warm 65.4 (58.0–86.3) ms [3, 6 runs]
+  follows.kernel-first.prepare: cold 0.07 (0.05–0.09) ms, warm 0.06 (0.06–0.14) ms [3, 6 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 6 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 6 runs]
+  follows.kernel-first.add: cold 66.3 (54.7–87.7) ms, warm 65.1 (57.8–86.0) ms [3, 6 runs]
+  follows.kernel-first.record: cold 0.08 (0.08–0.10) ms, warm 0.10 (0.08–0.10) ms [3, 6 runs]
+  follows.kernel: cold 62.5 (57.1–90.4) ms, warm 65.6 (58.6–85.2) ms [3, 6 runs]
+  program.tree: 1643
+  program.distinct: 653
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 16351
+  evidence.mono.distinct: 1185
+  evidence.good.tree: 33777
+  evidence.good.distinct: 1819
+  evidence.typed.tree: 12281
+  evidence.typed.distinct: 1506
+  evidence.alts.tree: 11031
+  evidence.alts.distinct: 1048
+  evidence.legal.tree: 34797
+  evidence.legal.distinct: 1468
+  evidence.keys.tree: 10029
+  evidence.keys.distinct: 1093
+
+share 1
+  lift.front: cold 8.4 (6.9–8.6) ms, warm 6.3 (4.6–7.8) ms [3, 12 runs]
+  lift.write: cold 10.0 (5.0–11.0) ms, warm 0.94 (0.73–1.5) ms [3, 12 runs]
+  lift.declare: cold 16.8 (14.3–19.2) ms, warm 17.2 (13.0–26.3) ms [3, 12 runs]
+  lift.record: cold 0.60 (0.55–0.88) ms, warm 0.41 (0.29–0.70) ms [3, 12 runs]
+  lift.mono: cold 12.6 (12.2–15.8) ms, warm 10.6 (8.6–14.6) ms [3, 12 runs]
+  lift.good: cold 12.2 (11.6–13.1) ms, warm 10.6 (9.2–15.3) ms [3, 12 runs]
+  lift.typed: cold 62.4 (60.3–77.4) ms, warm 56.5 (51.3–75.5) ms [3, 12 runs]
+  lift.alts: cold 13.6 (13.0–14.1) ms, warm 10.3 (8.7–13.0) ms [3, 12 runs]
+  lift.legal: cold 9.9 (7.9–10.8) ms, warm 7.1 (6.3–9.8) ms [3, 12 runs]
+  lift.keys: cold 15.5 (12.7–17.9) ms, warm 11.1 (9.8–15.0) ms [3, 12 runs]
+  lift.command: cold 133 (127–153) ms, warm 143 (120–162) ms [3, 12 runs]
+  follows.command: cold 28.6 (20.0–29.0) ms, warm 18.1 (17.1–25.0) ms [3, 12 runs]
+  follows.read: cold 2.3 (2.2–3.2) ms, warm 2.2 (2.2–3.3) ms [3, 12 runs]
+  follows.compare: cold 3.3 (3.2–4.5) ms, warm 3.2 (3.1–4.5) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.04–0.05) ms, warm 0.03 (0.02–0.04) ms [3, 12 runs]
+  follows.meta-first.all: cold 9.4 (9.2–13.1) ms, warm 9.2 (8.9–13.2) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.08 (0.06–0.09) ms, warm 0.04 (0.04–0.07) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 5.2 (5.1–7.5) ms, warm 5.2 (5.0–7.7) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.23 (0.22–0.35) ms, warm 0.22 (0.20–0.35) ms [3, 12 runs]
+  follows.meta-first.add: cold 3.5 (3.4–4.7) ms, warm 3.5 (3.4–4.9) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.22 (0.21–0.36) ms, warm 0.18 (0.15–0.28) ms [3, 12 runs]
+  follows.kernel-first.all: cold 3.5 (3.4–4.9) ms, warm 3.7 (3.4–5.0) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.04 (0.04–0.06) ms, warm 0.04 (0.03–0.06) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 3.4 (3.3–4.7) ms, warm 3.5 (3.3–4.9) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.04 (0.04–0.07) ms, warm 0.05 (0.03–0.08) ms [3, 12 runs]
+  follows.kernel: cold 3.2 (3.2–4.3) ms, warm 3.3 (3.2–4.6) ms [3, 12 runs]
+  program.tree: 34
+  program.distinct: 29
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 83
+  evidence.mono.distinct: 64
+  evidence.good.tree: 145
+  evidence.good.distinct: 71
+  evidence.typed.tree: 117
+  evidence.typed.distinct: 77
+  evidence.alts.tree: 107
+  evidence.alts.distinct: 57
+  evidence.legal.tree: 173
+  evidence.legal.distinct: 72
+  evidence.keys.tree: 97
+  evidence.keys.distinct: 73
+
+share 2
+  lift.front: cold 9.7 (7.9–10.4) ms, warm 6.0 (5.1–8.0) ms [3, 12 runs]
+  lift.write: cold 5.3 (3.7–5.3) ms, warm 1.0 (0.86–2.0) ms [3, 12 runs]
+  lift.declare: cold 22.7 (20.3–23.1) ms, warm 16.5 (15.5–24.3) ms [3, 12 runs]
+  lift.record: cold 0.80 (0.61–0.85) ms, warm 0.36 (0.30–0.46) ms [3, 12 runs]
+  lift.mono: cold 18.8 (13.6–19.3) ms, warm 11.0 (9.5–15.2) ms [3, 12 runs]
+  lift.good: cold 18.5 (13.1–19.2) ms, warm 11.9 (10.8–16.9) ms [3, 12 runs]
+  lift.typed: cold 95.1 (94.6–98.7) ms, warm 81.2 (73.1–100) ms [3, 12 runs]
+  lift.alts: cold 13.6 (13.0–16.6) ms, warm 11.4 (9.7–14.0) ms [3, 12 runs]
+  lift.legal: cold 10.8 (9.2–13.5) ms, warm 9.1 (7.6–12.2) ms [3, 12 runs]
+  lift.keys: cold 15.6 (14.5–20.7) ms, warm 14.2 (11.1–16.7) ms [3, 12 runs]
+  lift.command: cold 183 (167–188) ms, warm 186 (161–209) ms [3, 12 runs]
+  follows.command: cold 36.2 (34.2–42.1) ms, warm 31.4 (30.8–37.7) ms [3, 12 runs]
+  follows.read: cold 3.4 (3.2–4.4) ms, warm 3.3 (3.2–5.5) ms [3, 12 runs]
+  follows.compare: cold 6.4 (6.2–8.9) ms, warm 6.2 (5.9–9.1) ms [3, 12 runs]
+  follows.statement: cold 0.04 (0.04–0.07) ms, warm 0.03 (0.02–0.04) ms [3, 12 runs]
+  follows.meta-first.all: cold 18.3 (17.7–19.4) ms, warm 18.3 (17.4–27.5) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.07 (0.07–0.14) ms, warm 0.05 (0.05–0.08) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 11.0 (10.5–12.2) ms, warm 11.1 (10.2–16.8) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.26 (0.26–0.28) ms, warm 0.25 (0.22–0.40) ms [3, 12 runs]
+  follows.meta-first.add: cold 6.4 (6.3–6.6) ms, warm 6.9 (6.3–10.0) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.29 (0.25–0.30) ms, warm 0.23 (0.22–0.41) ms [3, 12 runs]
+  follows.kernel-first.all: cold 6.5 (6.5–6.5) ms, warm 6.7 (6.3–9.8) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.04 (0.04–0.05) ms, warm 0.04 (0.04–0.09) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 6.3 (6.3–6.4) ms, warm 6.6 (6.2–9.6) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.06 (0.05–0.06) ms, warm 0.06 (0.06–0.09) ms [3, 12 runs]
+  follows.kernel: cold 6.2 (6.0–6.2) ms, warm 6.5 (6.1–11.1) ms [3, 12 runs]
+  program.tree: 63
+  program.distinct: 41
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 279
+  evidence.mono.distinct: 85
+  evidence.good.tree: 585
+  evidence.good.distinct: 103
+  evidence.typed.tree: 345
+  evidence.typed.distinct: 103
+  evidence.alts.tree: 295
+  evidence.alts.distinct: 76
+  evidence.legal.tree: 645
+  evidence.legal.distinct: 97
+  evidence.keys.tree: 253
+  evidence.keys.distinct: 97
+
+share 4
+  lift.front: cold 8.2 (8.0–12.0) ms, warm 7.2 (6.4–10.7) ms [3, 12 runs]
+  lift.write: cold 4.1 (3.9–5.8) ms, warm 1.1 (0.99–1.5) ms [3, 12 runs]
+  lift.declare: cold 21.5 (20.8–32.2) ms, warm 22.0 (20.8–31.9) ms [3, 12 runs]
+  lift.record: cold 0.67 (0.62–0.97) ms, warm 0.40 (0.33–0.50) ms [3, 12 runs]
+  lift.mono: cold 19.7 (19.5–30.2) ms, warm 17.4 (15.3–26.7) ms [3, 12 runs]
+  lift.good: cold 21.4 (21.2–31.9) ms, warm 20.3 (17.9–31.8) ms [3, 12 runs]
+  lift.typed: cold 152 (142–201) ms, warm 151 (134–197) ms [3, 12 runs]
+  lift.alts: cold 17.5 (16.0–25.5) ms, warm 16.5 (14.3–24.6) ms [3, 12 runs]
+  lift.legal: cold 16.3 (15.8–21.7) ms, warm 18.5 (13.8–23.6) ms [3, 12 runs]
+  lift.keys: cold 23.0 (20.0–31.4) ms, warm 21.5 (17.0–29.9) ms [3, 12 runs]
+  lift.command: cold 316 (275–384) ms, warm 311 (270–397) ms [3, 12 runs]
+  follows.command: cold 82.8 (78.8–99.1) ms, warm 81.5 (75.6–116) ms [3, 12 runs]
+  follows.read: cold 5.1 (5.0–5.2) ms, warm 5.2 (4.8–8.3) ms [3, 12 runs]
+  follows.compare: cold 13.4 (12.4–13.7) ms, warm 12.6 (11.8–18.4) ms [3, 12 runs]
+  follows.statement: cold 0.06 (0.05–0.06) ms, warm 0.04 (0.03–0.06) ms [3, 12 runs]
+  follows.meta-first.all: cold 55.9 (54.1–56.4) ms, warm 57.9 (50.9–83.6) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.08 (0.07–0.08) ms, warm 0.06 (0.05–0.09) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 41.9 (40.6–42.2) ms, warm 43.1 (37.6–62.7) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.38 (0.28–0.44) ms, warm 0.29 (0.26–0.47) ms [3, 12 runs]
+  follows.meta-first.add: cold 12.9 (12.5–13.2) ms, warm 14.0 (12.5–19.8) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.40 (0.39–0.44) ms, warm 0.41 (0.35–0.52) ms [3, 12 runs]
+  follows.kernel-first.all: cold 13.3 (12.7–13.7) ms, warm 13.6 (12.3–19.1) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.05 (0.05–0.06) ms, warm 0.05 (0.05–0.14) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 13.1 (12.6–13.5) ms, warm 13.5 (12.1–18.9) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.07 (0.07–0.08) ms, warm 0.08 (0.07–0.12) ms [3, 12 runs]
+  follows.kernel: cold 12.9 (11.9–13.9) ms, warm 12.5 (12.0–18.5) ms [3, 12 runs]
+  program.tree: 121
+  program.distinct: 63
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 2495
+  evidence.mono.distinct: 121
+  evidence.good.tree: 5265
+  evidence.good.distinct: 176
+  evidence.typed.tree: 2233
+  evidence.typed.distinct: 149
+  evidence.alts.tree: 1943
+  evidence.alts.distinct: 104
+  evidence.legal.tree: 5517
+  evidence.legal.distinct: 141
+  evidence.keys.tree: 1709
+  evidence.keys.distinct: 139
+
+share 6
+  lift.front: cold 9.8 (9.3–10.2) ms, warm 12.0 (8.4–13.6) ms [3, 12 runs]
+  lift.write: cold 4.2 (4.2–4.5) ms, warm 1.7 (1.2–1.8) ms [3, 12 runs]
+  lift.declare: cold 29.1 (27.0–30.2) ms, warm 38.1 (26.0–41.9) ms [3, 12 runs]
+  lift.record: cold 0.83 (0.69–0.87) ms, warm 0.46 (0.35–0.54) ms [3, 12 runs]
+  lift.mono: cold 63.7 (43.8–69.6) ms, warm 63.4 (41.2–72.9) ms [3, 12 runs]
+  lift.good: cold 78.8 (51.4–81.8) ms, warm 75.5 (50.4–90.4) ms [3, 12 runs]
+  lift.typed: cold 398 (359–404) ms, warm 407 (318–452) ms [3, 12 runs]
+  lift.alts: cold 43.6 (41.9–61.0) ms, warm 48.6 (36.9–68.0) ms [3, 12 runs]
+  lift.legal: cold 48.6 (43.9–70.9) ms, warm 50.4 (43.6–77.4) ms [3, 12 runs]
+  lift.keys: cold 73.3 (52.1–79.4) ms, warm 62.3 (47.8–83.1) ms [3, 12 runs]
+  lift.command: cold 642 (627–658) ms, warm 647 (572–807) ms [3, 12 runs]
+  follows.command: cold 206 (198–226) ms, warm 202 (197–288) ms [3, 12 runs]
+  follows.read: cold 7.5 (7.3–10.7) ms, warm 7.3 (6.5–11.6) ms [3, 12 runs]
+  follows.compare: cold 19.1 (18.9–27.4) ms, warm 18.8 (16.9–27.8) ms [3, 12 runs]
+  follows.statement: cold 0.05 (0.05–0.06) ms, warm 0.03 (0.03–0.05) ms [3, 12 runs]
+  follows.meta-first.all: cold 174 (164–241) ms, warm 177 (159–259) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.10 (0.07–0.11) ms, warm 0.06 (0.06–0.09) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 154 (144–209) ms, warm 158 (140–229) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.37 (0.31–0.59) ms, warm 0.31 (0.27–0.45) ms [3, 12 runs]
+  follows.meta-first.add: cold 18.5 (18.3–29.5) ms, warm 20.2 (17.5–28.5) ms [3, 12 runs]
+  follows.meta-first.record: cold 0.55 (0.54–0.98) ms, warm 0.49 (0.45–0.73) ms [3, 12 runs]
+  follows.kernel-first.all: cold 18.1 (18.0–29.6) ms, warm 19.9 (17.3–28.1) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.06 (0.05–0.08) ms, warm 0.05 (0.05–0.11) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 18.0 (17.8–29.3) ms, warm 19.8 (17.2–27.9) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.07 (0.07–0.15) ms, warm 0.08 (0.07–0.10) ms [3, 12 runs]
+  follows.kernel: cold 21.8 (17.7–27.7) ms, warm 18.5 (17.2–27.6) ms [3, 12 runs]
+  program.tree: 179
+  program.distinct: 85
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 16351
+  evidence.mono.distinct: 159
+  evidence.good.tree: 33777
+  evidence.good.distinct: 269
+  evidence.typed.tree: 12281
+  evidence.typed.distinct: 195
+  evidence.alts.tree: 11031
+  evidence.alts.distinct: 136
+  evidence.legal.tree: 34797
+  evidence.legal.distinct: 185
+  evidence.keys.tree: 10029
+  evidence.keys.distinct: 181
+
+share 8
+  lift.front: cold 13.0 (12.0–14.7) ms, warm 10.1 (9.3–15.9) ms [3, 12 runs]
+  lift.write: cold 4.1 (4.0–5.9) ms, warm 1.5 (1.3–2.0) ms [3, 12 runs]
+  lift.declare: cold 30.8 (30.1–44.7) ms, warm 32.3 (29.1–48.5) ms [3, 12 runs]
+  lift.record: cold 0.70 (0.67–0.85) ms, warm 0.45 (0.38–0.60) ms [3, 12 runs]
+  lift.mono: cold 148 (142–165) ms, warm 159 (140–251) ms [3, 12 runs]
+  lift.good: cold 209 (195–239) ms, warm 201 (180–319) ms [3, 12 runs]
+  lift.typed: cold 934 (828–1028) ms, warm 923 (863–1330) ms [3, 12 runs]
+  lift.alts: cold 130 (129–235) ms, warm 137 (121–218) ms [3, 12 runs]
+  lift.legal: cold 172 (152–283) ms, warm 171 (152–260) ms [3, 12 runs]
+  lift.keys: cold 207 (172–301) ms, warm 179 (165–272) ms [3, 12 runs]
+  lift.command: cold 1855 (1786–2304) ms, warm 1842 (1678–2642) ms [3, 12 runs]
+  follows.command: cold 701 (608–776) ms, warm 703 (602–968) ms [3, 12 runs]
+  follows.read: cold 13.3 (13.0–13.5) ms, warm 12.8 (8.3–14.4) ms [3, 12 runs]
+  follows.compare: cold 36.6 (31.8–36.7) ms, warm 35.4 (24.1–36.5) ms [3, 12 runs]
+  follows.statement: cold 0.07 (0.05–0.08) ms, warm 0.05 (0.04–0.08) ms [3, 12 runs]
+  follows.meta-first.all: cold 891 (637–898) ms, warm 688 (602–900) ms [3, 12 runs]
+  follows.meta-first.prepare: cold 0.11 (0.08–0.11) ms, warm 0.08 (0.06–0.15) ms [3, 12 runs]
+  follows.meta-first.meta-check: cold 851 (600–859) ms, warm 661 (575–861) ms [3, 12 runs]
+  follows.meta-first.meta-statement: cold 0.51 (0.48–0.53) ms, warm 0.38 (0.30–0.50) ms [3, 12 runs]
+  follows.meta-first.add: cold 36.6 (34.4–37.0) ms, warm 27.3 (23.5–39.8) ms [3, 12 runs]
+  follows.meta-first.record: cold 1.6 (1.5–1.6) ms, warm 1.3 (1.00–1.5) ms [3, 12 runs]
+  follows.kernel-first.all: cold 36.5 (36.1–36.7) ms, warm 25.2 (23.3–36.7) ms [3, 12 runs]
+  follows.kernel-first.prepare: cold 0.08 (0.07–0.09) ms, warm 0.07 (0.05–0.08) ms [3, 12 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  follows.kernel-first.add: cold 36.2 (35.9–36.5) ms, warm 25.0 (23.2–36.4) ms [3, 12 runs]
+  follows.kernel-first.record: cold 0.10 (0.10–0.11) ms, warm 0.09 (0.07–0.15) ms [3, 12 runs]
+  follows.kernel: cold 36.0 (35.9–36.3) ms, warm 27.8 (23.6–39.4) ms [3, 12 runs]
+  program.tree: 237
+  program.distinct: 107
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 91743
+  evidence.mono.distinct: 197
+  evidence.good.tree: 186993
+  evidence.good.distinct: 382
+  evidence.typed.tree: 62457
+  evidence.typed.distinct: 241
+  evidence.alts.tree: 57367
+  evidence.alts.distinct: 168
+  evidence.legal.tree: 191085
+  evidence.legal.distinct: 229
+  evidence.keys.tree: 53293
+  evidence.keys.distinct: 223
+
+share 10
+  lift.front: cold 17.5 (16.5–24.9) ms, warm 14.1 (11.3–27.6) ms [3, 6 runs]
+  lift.write: cold 6.6 (6.0–7.5) ms, warm 2.0 (1.7–2.5) ms [3, 6 runs]
+  lift.declare: cold 48.7 (48.7–59.2) ms, warm 44.1 (41.1–58.9) ms [3, 6 runs]
+  lift.record: cold 0.87 (0.86–1.0) ms, warm 0.55 (0.50–0.60) ms [3, 6 runs]
+  lift.mono: cold 789 (613–1058) ms, warm 756 (653–903) ms [3, 6 runs]
+  lift.good: cold 1013 (1005–1315) ms, warm 930 (801–1147) ms [3, 6 runs]
+  lift.typed: cold 3924 (3195–4801) ms, warm 3352 (2897–3867) ms [3, 6 runs]
+  lift.alts: cold 674 (503–684) ms, warm 583 (566–702) ms [3, 6 runs]
+  lift.legal: cold 803 (666–866) ms, warm 782 (689–927) ms [3, 6 runs]
+  lift.keys: cold 877 (709–997) ms, warm 869 (821–1256) ms [3, 6 runs]
+  lift.command: cold 8202 (7810–9472) ms, warm 7605 (6491–9072) ms [3, 6 runs]
+  follows.command: cold 2611 (2589–2624) ms, warm 2768 (2635–3318) ms [3, 6 runs]
+  follows.read: cold 10.6 (10.5–10.8) ms, warm 11.5 (10.4–19.0) ms [3, 6 runs]
+  follows.compare: cold 30.3 (30.2–31.4) ms, warm 30.9 (29.8–51.2) ms [3, 6 runs]
+  follows.statement: cold 0.06 (0.05–0.09) ms, warm 0.04 (0.04–0.05) ms [3, 6 runs]
+  follows.meta-first.all: cold 2587 (2564–2886) ms, warm 2721 (2369–2911) ms [3, 6 runs]
+  follows.meta-first.prepare: cold 0.08 (0.08–0.09) ms, warm 0.07 (0.07–0.13) ms [3, 6 runs]
+  follows.meta-first.meta-check: cold 2549 (2530–2852) ms, warm 2685 (2330–2876) ms [3, 6 runs]
+  follows.meta-first.meta-statement: cold 0.38 (0.38–0.43) ms, warm 0.40 (0.35–0.50) ms [3, 6 runs]
+  follows.meta-first.add: cold 30.3 (30.1–33.2) ms, warm 32.6 (31.2–46.2) ms [3, 6 runs]
+  follows.meta-first.record: cold 3.0 (3.0–3.2) ms, warm 3.4 (3.2–3.9) ms [3, 6 runs]
+  follows.kernel-first.all: cold 29.7 (29.4–29.9) ms, warm 34.4 (29.4–53.8) ms [3, 6 runs]
+  follows.kernel-first.prepare: cold 0.06 (0.06–0.06) ms, warm 0.07 (0.06–0.08) ms [3, 6 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 6 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 6 runs]
+  follows.kernel-first.add: cold 29.5 (29.2–29.7) ms, warm 34.1 (29.3–53.6) ms [3, 6 runs]
+  follows.kernel-first.record: cold 0.09 (0.08–0.09) ms, warm 0.09 (0.07–0.26) ms [3, 6 runs]
+  follows.kernel: cold 30.3 (29.9–31.4) ms, warm 36.7 (31.3–51.8) ms [3, 6 runs]
+  program.tree: 295
+  program.distinct: 129
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 473183
+  evidence.mono.distinct: 235
+  evidence.good.tree: 956529
+  evidence.good.distinct: 515
+  evidence.typed.tree: 303097
+  evidence.typed.distinct: 287
+  evidence.alts.tree: 282647
+  evidence.alts.distinct: 200
+  evidence.legal.tree: 972909
+  evidence.legal.distinct: 273
+  evidence.keys.tree: 266285
+  evidence.keys.distinct: 265
+
+share 12
+  lift.front: cold 29.7 (20.0–36.0) ms, warm 18.3 (13.9–21.6) ms [3, 3 runs]
+  lift.write: cold 7.7 (6.9–30.5) ms, warm 2.5 (2.0–2.8) ms [3, 3 runs]
+  lift.declare: cold 56.9 (53.0–59.2) ms, warm 56.2 (42.1–63.5) ms [3, 3 runs]
+  lift.record: cold 0.89 (0.73–1.0) ms, warm 0.46 (0.46–0.68) ms [3, 3 runs]
+  lift.mono: cold 3695 (3145–4204) ms, warm 2731 (2665–2879) ms [3, 3 runs]
+  lift.good: cold 3987 (3610–5857) ms, warm 3454 (3326–3522) ms [3, 3 runs]
+  lift.typed: cold 15576 (14582–16432) ms, warm 12658 (12079–13959) ms [3, 3 runs]
+  lift.alts: cold 2981 (2350–3349) ms, warm 2481 (2299–3119) ms [3, 3 runs]
+  lift.legal: cold 3733 (3465–4509) ms, warm 3747 (3236–4927) ms [3, 3 runs]
+  lift.keys: cold 5858 (4553–6055) ms, warm 4267 (3945–5544) ms [3, 3 runs]
+  lift.command: cold 31019 (30600–31103) ms, warm 37769 (33792–38213) ms [3, 3 runs]
+  follows.command: cold 9887 (9335–10107) ms, warm 10319 (10111–11151) ms [3, 3 runs]
+  follows.read: cold 12.3 (11.9–20.6) ms, warm 12.1 (11.7–12.9) ms [3, 3 runs]
+  follows.compare: cold 39.0 (38.7–59.2) ms, warm 37.0 (36.9–38.4) ms [3, 3 runs]
+  follows.statement: cold 0.07 (0.05–0.08) ms, warm 0.04 (0.04–0.05) ms [3, 3 runs]
+  follows.meta-first.all: cold 10950 (10539–12024) ms, warm 11061 (9497–11369) ms [3, 3 runs]
+  follows.meta-first.prepare: cold 0.11 (0.09–0.12) ms, warm 0.07 (0.06–0.11) ms [3, 3 runs]
+  follows.meta-first.meta-check: cold 10902 (10488–11974) ms, warm 11009 (9444–11313) ms [3, 3 runs]
+  follows.meta-first.meta-statement: cold 0.43 (0.41–0.44) ms, warm 0.43 (0.41–0.46) ms [3, 3 runs]
+  follows.meta-first.add: cold 37.3 (35.6–38.6) ms, warm 39.8 (39.1–42.9) ms [3, 3 runs]
+  follows.meta-first.record: cold 11.1 (10.8–11.1) ms, warm 12.3 (11.9–12.7) ms [3, 3 runs]
+  follows.kernel-first.all: cold 37.3 (36.4–37.3) ms, warm 38.9 (38.7–40.7) ms [3, 3 runs]
+  follows.kernel-first.prepare: cold 0.07 (0.07–0.09) ms, warm 0.07 (0.07–0.11) ms [3, 3 runs]
+  follows.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 3 runs]
+  follows.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 3 runs]
+  follows.kernel-first.add: cold 37.0 (36.2–37.0) ms, warm 38.7 (38.5–40.5) ms [3, 3 runs]
+  follows.kernel-first.record: cold 0.09 (0.08–0.10) ms, warm 0.09 (0.09–0.10) ms [3, 3 runs]
+  follows.kernel: cold 36.3 (34.5–36.3) ms, warm 42.0 (35.7–44.5) ms [3, 3 runs]
+  program.tree: 353
+  program.distinct: 151
+  statement.tree: 23
+  statement.distinct: 21
+  proof.tree: 27
+  proof.distinct: 20
+  evidence.mono.tree: 2318431
+  evidence.mono.distinct: 273
+  evidence.good.tree: 4661361
+  evidence.good.distinct: 668
+  evidence.typed.tree: 1425401
+  evidence.typed.distinct: 333
+  evidence.alts.tree: 1343511
+  evidence.alts.distinct: 232
+  evidence.legal.tree: 4726893
+  evidence.legal.distinct: 317
+  evidence.keys.tree: 1277997
+  evidence.keys.distinct: 307
+
+numeral 1
+  lift.command: cold 306 (285–405) ms, warm 264 (217–340) ms [3, 12 runs]
+  graph.command: cold 288 (287–315) ms, warm 242 (209–344) ms [3, 12 runs]
+  graph.meta-first.all: cold 62.3 (61.2–75.6) ms, warm 60.2 (52.0–77.9) ms [3, 12 runs]
+  graph.meta-first.prepare: cold 0.54 (0.35–0.54) ms, warm 0.39 (0.26–0.43) ms [3, 12 runs]
+  graph.meta-first.meta-check: cold 44.3 (41.6–52.5) ms, warm 43.6 (34.4–59.3) ms [3, 12 runs]
+  graph.meta-first.meta-statement: cold 0.77 (0.67–0.95) ms, warm 0.80 (0.58–0.96) ms [3, 12 runs]
+  graph.meta-first.add: cold 15.6 (15.3–19.7) ms, warm 15.8 (13.7–19.4) ms [3, 12 runs]
+  graph.meta-first.record: cold 1.5 (1.3–1.7) ms, warm 1.1 (0.86–1.5) ms [3, 12 runs]
+  graph.kernel-first.all: cold 20.5 (16.2–20.7) ms, warm 15.0 (13.9–20.5) ms [3, 12 runs]
+  graph.kernel-first.prepare: cold 0.38 (0.37–0.42) ms, warm 0.32 (0.26–0.40) ms [3, 12 runs]
+  graph.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.add: cold 19.9 (15.7–20.2) ms, warm 14.6 (13.5–20.0) ms [3, 12 runs]
+  graph.kernel-first.record: cold 0.08 (0.06–0.08) ms, warm 0.06 (0.06–0.08) ms [3, 12 runs]
+  graph.kernel: cold 18.7 (13.8–20.6) ms, warm 14.6 (13.1–19.2) ms [3, 12 runs]
+  statement.tree: 99
+  statement.distinct: 58
+  proof.tree: 9989
+  proof.distinct: 476
+
+numeral 3
+  lift.command: cold 301 (256–442) ms, warm 257 (211–304) ms [3, 12 runs]
+  graph.command: cold 485 (454–603) ms, warm 450 (384–607) ms [3, 12 runs]
+  graph.meta-first.all: cold 128 (122–173) ms, warm 126 (114–179) ms [3, 12 runs]
+  graph.meta-first.prepare: cold 0.41 (0.39–0.42) ms, warm 0.30 (0.26–0.45) ms [3, 12 runs]
+  graph.meta-first.meta-check: cold 108 (100–144) ms, warm 107 (95.0–149) ms [3, 12 runs]
+  graph.meta-first.meta-statement: cold 1.1 (0.91–1.2) ms, warm 0.71 (0.64–1.1) ms [3, 12 runs]
+  graph.meta-first.add: cold 18.4 (17.1–25.6) ms, warm 18.3 (16.8–26.9) ms [3, 12 runs]
+  graph.meta-first.record: cold 1.3 (1.1–1.6) ms, warm 1.2 (0.92–1.7) ms [3, 12 runs]
+  graph.kernel-first.all: cold 17.7 (17.5–25.5) ms, warm 18.1 (16.7–27.9) ms [3, 12 runs]
+  graph.kernel-first.prepare: cold 0.28 (0.27–0.43) ms, warm 0.35 (0.26–0.45) ms [3, 12 runs]
+  graph.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.add: cold 17.4 (17.1–25.0) ms, warm 17.7 (16.3–27.3) ms [3, 12 runs]
+  graph.kernel-first.record: cold 0.06 (0.06–0.08) ms, warm 0.07 (0.06–0.09) ms [3, 12 runs]
+  graph.kernel: cold 17.7 (16.2–25.7) ms, warm 17.4 (15.8–25.0) ms [3, 12 runs]
+  statement.tree: 99
+  statement.distinct: 62
+  proof.tree: 10781
+  proof.distinct: 482
+
+numeral 5
+  lift.command: cold 313 (234–321) ms, warm 252 (216–297) ms [3, 12 runs]
+  graph.command: cold 1123 (1090–1496) ms, warm 1313 (1138–1690) ms [3, 12 runs]
+  graph.meta-first.all: cold 443 (385–555) ms, warm 531 (413–585) ms [3, 12 runs]
+  graph.meta-first.prepare: cold 0.46 (0.36–0.51) ms, warm 0.41 (0.29–0.50) ms [3, 12 runs]
+  graph.meta-first.meta-check: cold 411 (361–522) ms, warm 503 (380–550) ms [3, 12 runs]
+  graph.meta-first.meta-statement: cold 0.99 (0.80–1.1) ms, warm 0.99 (0.62–1.1) ms [3, 12 runs]
+  graph.meta-first.add: cold 28.0 (22.1–30.3) ms, warm 29.8 (20.6–31.9) ms [3, 12 runs]
+  graph.meta-first.record: cold 1.7 (1.1–1.8) ms, warm 1.5 (1.2–2.0) ms [3, 12 runs]
+  graph.kernel-first.all: cold 29.6 (24.4–30.8) ms, warm 30.6 (26.3–36.6) ms [3, 12 runs]
+  graph.kernel-first.prepare: cold 0.39 (0.28–0.46) ms, warm 0.43 (0.36–0.48) ms [3, 12 runs]
+  graph.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.add: cold 29.1 (24.0–30.2) ms, warm 30.0 (25.8–36.0) ms [3, 12 runs]
+  graph.kernel-first.record: cold 0.09 (0.06–0.09) ms, warm 0.08 (0.07–0.12) ms [3, 12 runs]
+  graph.kernel: cold 27.4 (23.8–29.3) ms, warm 28.7 (21.7–34.4) ms [3, 12 runs]
+  statement.tree: 99
+  statement.distinct: 62
+  proof.tree: 11573
+  proof.distinct: 484
+
+numeral 7
+  lift.command: cold 264 (239–308) ms, warm 269 (219–301) ms [3, 12 runs]
+  graph.command: cold 5320 (3797–5540) ms, warm 5263 (3857–6040) ms [3, 12 runs]
+  graph.meta-first.all: cold 1944 (1593–1968) ms, warm 1656 (1305–1996) ms [3, 12 runs]
+  graph.meta-first.prepare: cold 0.52 (0.47–0.52) ms, warm 0.38 (0.27–0.46) ms [3, 12 runs]
+  graph.meta-first.meta-check: cold 1909 (1566–1930) ms, warm 1628 (1278–1958) ms [3, 12 runs]
+  graph.meta-first.meta-statement: cold 0.90 (0.70–1.00) ms, warm 0.78 (0.61–0.99) ms [3, 12 runs]
+  graph.meta-first.add: cold 31.4 (24.0–34.7) ms, warm 27.3 (24.0–34.8) ms [3, 12 runs]
+  graph.meta-first.record: cold 1.7 (1.2–1.7) ms, warm 1.3 (1.1–2.2) ms [3, 12 runs]
+  graph.kernel-first.all: cold 32.3 (24.1–34.7) ms, warm 26.0 (23.1–35.7) ms [3, 12 runs]
+  graph.kernel-first.prepare: cold 0.38 (0.28–0.44) ms, warm 0.33 (0.27–0.45) ms [3, 12 runs]
+  graph.kernel-first.meta-check: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.meta-statement: cold 0.00 (0.00–0.00) ms, warm 0.00 (0.00–0.00) ms [3, 12 runs]
+  graph.kernel-first.add: cold 31.8 (23.7–34.2) ms, warm 25.6 (22.7–35.2) ms [3, 12 runs]
+  graph.kernel-first.record: cold 0.08 (0.08–0.08) ms, warm 0.08 (0.06–0.13) ms [3, 12 runs]
+  graph.kernel: cold 30.6 (24.2–34.1) ms, warm 24.7 (22.1–34.3) ms [3, 12 runs]
+  statement.tree: 99
+  statement.distinct: 62
+  proof.tree: 12365
+  proof.distinct: 486
