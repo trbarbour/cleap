@@ -1,0 +1,7 @@
+# Step C6 (doc/TASK-C6.md): from the choices that a source demands to the count.
+Cleap/Source/Trace.lean
+Cleap/Bridge/TraceTranslation.lean
+Cleap/Bridge/TraceWalk.lean
+Cleap/Bridge/TraceSim.lean
+Cleap/Bridge/TraceCount.lean
+Cleap/Bridge/TraceValues.lean

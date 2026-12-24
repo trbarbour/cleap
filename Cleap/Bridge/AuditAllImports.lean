@@ -448,6 +448,7 @@ import Cleap.Tests.SortedAnswers
 import Cleap.Tests.StoreBuilt
 import Cleap.Tests.SumTo
 import Cleap.Tests.Surface
+import Cleap.Tests.TraceCount
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
