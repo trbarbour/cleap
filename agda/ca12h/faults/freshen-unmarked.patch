@@ -1,0 +1,26 @@
+The same without the marks.
+--- a/src/Kics/Lift.agda
++++ b/src/Kics/Lift.agda
+@@ -251,10 +251,22 @@
+ expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+ expand t          = t
+ 
++-- FAULT: a `bind` of a definition without arguments puts it in the place of each use.
++put     : Nat → Term → Term → Term
++putArgs : Nat → Term → List (Arg Term) → List (Arg Term)
++put d e (var x as)        = if x ≡ᵇ d then e else var (if x <ᵇ d then x else x ∸ 1) (putArgs d e as)
++put d e (con k as)        = con k (putArgs d e as)
++put d e (def f as)        = def f (putArgs d e as)
++put d e (lam v (abs x t)) = lam v (abs x (put (suc d) e t))
++put d e t                 = t
++putArgs d e []             = []
++putArgs d e (arg i a ∷ as) = arg i (put d e a) ∷ putArgs d e as
++
+ -- Puts the lambda back, everywhere, before anything else looks at the term.
+ expandBinds     : Term → Term
+ expandBindsArgs : List (Arg Term) → List (Arg Term)
+ expandBinds (def f as) with f ==ⁿ quote share | expandBindsArgs as
++... | true  | a ∷ b ∷ arg _ (def g []) ∷ arg i (lam v (abs x t)) ∷ [] = put 0 (def g []) t
+ ... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ [])
+ ... | true  | a ∷ b ∷ e ∷ arg i t ∷ []         = def f (a ∷ b ∷ e ∷ arg i (lam visible (abs "x" (expand t))) ∷ [])
+ ... | _     | as′                              = def f as′

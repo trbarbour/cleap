@@ -1,0 +1,4 @@
+# Step I28 (doc/TASK-LEAN-PARALLEL-478.md): the rule for `NatOnly`, the trial that writes its proofs, and the controls.
+Cleap/Bridge/I28NatOnly.lean
+Cleap/Bridge/I28Trial.lean
+Cleap/Tests/I28NatOnly.lean
