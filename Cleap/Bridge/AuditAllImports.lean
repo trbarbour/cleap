@@ -286,6 +286,8 @@ import Cleap.Bridge.R1Tests
 import Cleap.Bridge.R2Tests
 import Cleap.Bridge.R3Tests
 import Cleap.Bridge.R4Tests
+import Cleap.Bridge.REP10Branch
+import Cleap.Bridge.REP10Exact
 import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
@@ -452,6 +454,7 @@ import Cleap.Tests.ProdP4
 import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
+import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
