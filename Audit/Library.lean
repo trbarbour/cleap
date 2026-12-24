@@ -318,6 +318,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP5Walk, "demands of single bits of a lifted value, and when two values give a client the same (step REP5)"),
     (`Cleap.Bridge.REP6Follows, "the command `#logic_follows_match`: a query with one `match` on a pair, against a supplied term (step REP6)"),
     (`Cleap.Bridge.REP6Match, "a generated `match` on a known pair of bits stands for a projection of the source (step REP6)"),
+    (`Cleap.Bridge.REP7Read, "the command `#logic_written`: a reader of written logic definitions, for tests (step REP7)"),
+    (`Cleap.Bridge.REP7Text, "from written declarations to a source term, with the place of each choice (step REP7)"),
     (`Cleap.Bridge.ReachSupp, ""),
     (`Cleap.Bridge.RecLSLift, ""),
     (`Cleap.Bridge.RecSupply, ""),
