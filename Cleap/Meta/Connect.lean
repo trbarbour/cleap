@@ -1240,8 +1240,8 @@ structure LiftOwner where
   /-- Projections the lift reads in an `atom!` operand as the owner's structural projections of
   an unopened value (step P11.0, Fable's ruling 1): `(Prod.fst, Prod.L.fstP)`. -/
   projections : List (Name × Name) := []
-  /-- Projections the lift reads **in a result position**, of a variable bound directly to
-  `free`, as the owner's open projections (step G8.1, Fable's ruling on G8):
+  /-- Projections the lift reads **wherever a value stands**, as the owner's open projections (steps G8.1,
+  G17.1; Fable's ruling on G8):
   `(Prod.fst, Prod.L.fstO)`. An open projection narrows the sole constructor and returns the
   field hole inside the choice, so it is good in every scope where its argument is; the structural
   `fstP` of `projections` is not (P11's ruling 1). The two lists are never rewritten into each
@@ -1316,7 +1316,7 @@ def prodTableLemmas : List Name :=
   [`Prod.L.TY.mk, `Prod.L.TY.choice, `Prod.L.TY.fail, `Prod.L.TY.hole, `Prod.L.TY.guard,
    `Prod.L.TY.cut, `Prod.L.narrow_typed, `Prod.L.hole_TY,
    -- The open projections in a result (step G8.1).
-   `Prod.L.fstO_hole_typed, `Prod.L.sndO_hole_typed]
+   `Prod.L.fstO_hole_typed, `Prod.L.sndO_hole_typed, `Prod.L.fstO_typed, `Prod.L.sndO_typed]
 
 /-- The deriving handler of `Lifted`: generates the lifted types of each named type's mutual
 group, once per group (`Cleap.Meta.Types`), then connects those with a reference shape. -/

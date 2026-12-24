@@ -289,7 +289,7 @@ def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := I
     mkCIdent ``KicsLean.linAtom_le, mkCIdent ``KicsLean.OpsLe.nil, mkCIdent ``KicsLean.OpsLe.cons,
     mkCIdent ``Nat.succ_le_succ, mkCIdent ``Nat.zero_le, mkCIdent ``Nat.le_refl]
   -- The product owner's order (step P3.1).
-  for n in [`Prod.L.mk_le, `Prod.L.narrow_mono, `Prod.L.le_refl] do
+  for n in [`Prod.L.mk_le, `Prod.L.narrow_mono, `Prod.L.le_refl, `Prod.L.fstO_mono, `Prod.L.sndO_mono] do
     if env.contains n then out := out.push (mkCIdent n)
   return out
 
