@@ -1,0 +1,50 @@
+exhausted 301
+COST %time %alloc
+d_sameID_76 93.8 0.0
+du__'62''62''61''7488'__46 2.7 67.8
+d_observeNat_18 1.8 20.2
+d_upTo'7480'_162 0.0 2.3
+du_searchC_220 0.0 1.7
+lqc 300 300: sameID is entered 8999900 times
+lqc 300 300: decided is entered 45150 times
+lqc 300 300: search is entered 601 times
+lqc 300 300: searchC is entered 300 times
+exhausted 601
+COST %time %alloc
+d_sameID_76 98.7 0.0
+d_observeNat_18 0.4 76.0
+du__'62''62''61''7488'__46 0.3 18.4
+d_upTo'7480'_162 0.0 1.2
+lqc 600 600: sameID is entered 71999800 times
+lqc 600 600: decided is entered 180300 times
+lqc 600 600: search is entered 1201 times
+lqc 600 600: searchC is entered 600 times
+cut 300
+COST %time %alloc
+d_sameID_76 94.3 0.0
+d_observeNat_18 2.9 70.4
+d_decided_86 1.9 0.0
+du__'62''62''61''7488'__46 1.0 24.9
+lqc 600 300: sameID is entered 9090200 times
+lqc 600 300: decided is entered 45451 times
+lqc 600 300: search is entered 601 times
+lqc 600 300: searchC is entered 301 times
+360000 exhausted 601
+COST %time %alloc
+d_sameID_76 94.8 0.0
+du_length_128 2.5 57.9
+integerAdd 1.2 38.7
+lmc 600 600: sameID is entered 37333200 times
+lmc 600 600: decided is entered 180300 times
+lmc 600 600: search is entered 1201 times
+lmc 600 600: searchC is entered 600 times
+exhausted 601 180300
+COST %time %alloc
+d_sameID_76 97.2 0.0
+d_observeNat_18 0.9 55.2
+du__'62''62''61''7488'__46 0.6 13.4
+integerAdd 0.4 27.3
+lqv 600 600: sameID is entered 71999800 times
+lqv 600 600: decided is entered 180300 times
+lqv 600 600: search is entered 1201 times
+lqv 600 600: searchC is entered 600 times
