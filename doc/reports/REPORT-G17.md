@@ -31,6 +31,7 @@
 
 - `P11Surface.gOut` and `gUnify` were refused and are lifted now. `gNonVar` is refused in new words, which say what to write.
 - `A9Tests.twoFaults` used a refused projection as its first fault. It uses one inside an atom now.
+- Five older modules (`GuardSupp`, `P23Tests`, `P24Tests`, `U2Tests`, `V10Tests`) have two to four generated proofs more in their pins, and lost none. The monotonicity walk now applies lemmas that it couldn't apply before (`applyWalk`).
 - The number of the owner's constants in `ProdDiamond` is 255. It was 247.
 
 No program that was lifted before changed its code, and no recorded graph changed.
