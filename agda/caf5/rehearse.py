@@ -4,6 +4,7 @@
     python3 agda/caf5/rehearse.py placement      where CA11F's Program may lie, and what the inventory lacks; seconds, one use of Nix
     python3 agda/caf5/rehearse.py cases          changed copies of the migrated study, and one right copy for each kind of change
     python3 agda/caf5/rehearse.py history        which commit a change is compared with, on made-up histories
+    python3 agda/caf5/rehearse.py policy         the patched CI policy refuses a weakened workflow; seconds
     python3 agda/caf5/rehearse.py full           the migrated study: the compiled program, the whole audit, CAF2 and the study's check
 
 `--from REVISION` starts from another revision of this repository than the baseline. Nothing in the checkout changes, and
@@ -315,6 +316,33 @@ def history(revision: str, d: Path, tally: Tally) -> None:
 
 # ---------------------------------------------------------------------------------------------------------------------
 
+def policy(revision: str, d: Path, tally: Tally) -> None:
+    """The patched self-test of scripts/change_routes.py must refuse a workflow that is weakened."""
+    at = clone(d / "patched", revision)
+    migrate(at, "activate")
+    ci = at / ".github/workflows/ci.yml"
+    text = ci.read_text()
+    agda = text.index("\n  agda:\n")
+
+    def accepted() -> bool:
+        return subprocess.run([sys.executable, "scripts/change_routes.py", "--self-test"], cwd=at, capture_output=True).returncode == 0
+
+    tally(accepted(), "the patched policy passes its self-test")
+    for what, old, new in (("the matrix without `roots`", "routes, roots]", "routes]"),
+                           ("a push compared with HEAD^1 again", "            base=$BEFORE\n", ""),
+                           ("the event's earlier commit not given", "          BEFORE: ${{ github.event.before }}\n", ""),
+                           ("the base not passed on", "          CLEAP_AGDA_BASE=$base ./agda", "          ./agda"),
+                           ("another commit checked out than the test merge", "          fetch-depth: 2\n", "          fetch-depth: 2\n          ref: main\n"),
+                           ("a checkout without the first parent", "          fetch-depth: 2\n", ""),
+                           ("a step that can be skipped", "        env:\n          EVENT", "        if: github.event_name == 'push'\n        env:\n          EVENT")):
+        if text.count(old, agda) != 1:
+            sys.exit(f"{what}: {old!r} is there {text.count(old, agda)} times")
+        ci.write_text(text[:agda] + text[agda:].replace(old, new))
+        tally(not accepted(), f"refused: {what}")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+
 def full(revision: str, d: Path, tally: Tally) -> None:
     at = clone(d / "study", revision)
     migrate(at, "move", "inventory")
@@ -328,7 +356,7 @@ def full(revision: str, d: Path, tally: Tally) -> None:
         tally(done.returncode == 0, f"{what}: exit {done.returncode}\n" + "\n".join("          " + l for l in (done.stdout + done.stderr).splitlines()[-12:]))
 
 
-PARTS: Final = {"placement": placement, "cases": cases, "history": history, "full": full}
+PARTS: Final = {"placement": placement, "cases": cases, "history": history, "policy": policy, "full": full}
 
 
 def main() -> int:
