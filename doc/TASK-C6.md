@@ -42,6 +42,27 @@ So a theorem about whole programs that speaks of results, of numbers, or of alte
 | K9 | Forgetting | A separate theorem: the values that have a trace are the values of the present source semantics of the same term, if it has one, or of the evaluator without its log |
 | K10 | The proof's shape | The choice between a simulation in lockstep and the way of CA4B (fix the decisions, compare what each side reads, regions of identities) is open. The second needs no order of demands and proved recursion too. Try it first, on `let` and pairs, and record why if it isn't kept |
 
+## Added on 24 December, after two reviews
+
+From [the review of the Lean work](REVIEW-LEAN-THROUGH-413.md) (C6) and [the review of the Agda conclusion](REVIEW-CA5-CA6.md) (section 4). C6.1 and C6.2 were written before this; what it asks of them is a test each, and may come with C6.3.
+
+| # | Question | Decision |
+| --- | --- | --- |
+| K11 | What is related, beside the values | A **partial** map of decisions, to the events so far. Agreement of the results under every total assignment is too weak. Where a choice is demanded for the first time, both sides grow by the same alternative, at a cell and an identity that are new. Where a shared cell is read again, neither grows. Where named code runs again, the identity is new and the place is the same. The relation between live cells and identities stays one to one when the environment grows |
+| K12 | At the end | The trace is used up exactly, and the map has no choice that wasn't demanded. Else a choice in a field that nobody reads multiplies the count |
+| K13 | Fixed decisions, and the order | K10 has fixed decisions tried first. They show which choices both sides read, whatever the order. They don't show K7's **next** event, and K3 makes the place in the list the identity: two independent choices that are read in opposite orders agree on every lookup, and their first places differ. So for the observer of K5 a second lemma says that a replay consumes the recorded alternatives in order. If that needs a simulation by steps, it stands beside the first lemma, or the proof changes over to it there. A result up to a permutation only is stated as such and isn't called K7 |
+| K14 | The law and its instance | K1 already ties `OpenSteps` to the `Normalize` instance that clients get. A law for another normalizer is well typed. So a client with a competing instance of its own either gets the owner's pair of the two or is refused; it can still search |
+| K15 | Budgets | A correspondence of derivations doesn't promise the same fuel on both sides. At fuel 0 our search finds the pair of a failure and a slow choice exhausted, and the same pair exchanged cut; at fuel 1 both are exhausted, and neither has an answer (run on 4.36.0). So statements about `count` keep their premise that the capsule is decided |
+
+| Id | Further test |
+| --- | --- |
+| T7 | A pair of two choices of which only the first projection is read; two choices read in both orders, where the places tell the orders apart |
+| T8 | The two pairs of K15, at fuel 0 and at fuel 1, as a test that stays. It is run again before any change of the order of search |
+| T9 | A client in another file with a normalizer of its own and only the owner's law (K14) |
+| T10 | A fault planted in the translation that a replay by the same translation accepts, and the relation of K11 refuses. The first place that doesn't match is named |
+
+The order stays: this correspondence comes before any wider source language, and agreement with the generator on examples stays a question of its own.
+
 ## Tests
 
 | Id | Test |

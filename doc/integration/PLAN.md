@@ -211,3 +211,15 @@ Figures: `doc/integration/merge-log.md` section 3.14; `doc/REVIEW-LEAN-THROUGH-3
 | Text that everyone edits | As now; one file for each step | **One file for each step,** as the rules have it. I20 met a conflict in `doc/CHECKS.md`: a new rule there goes in the last commit before review |
 | The stand-in for the comparison of the memos | Delete it now; after the trial | **After the trial** of I21: three matched pairs of runs, at most one minute later at the last required check, and the same planted faults caught in both layouts |
 | The weekly second kernel | Its verdict; its verdict and counts | **Counts too:** roots required, declarations accepted, groups that it declined, and what depends on them |
+
+## 14. After steps I21 and I22's first part (24 December)
+
+Figures: `doc/reports/REPORT-I21.md` sections 5 and 7, `doc/reports/REPORT-I22.md` section 2, and `doc/REVIEW-LEAN-THROUGH-413.md`.
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| What lands one after another | All; the changes near the root | **C6's first part, G17's first part, I22's later parts, C6's second part, G17's second part,** as they are ready. The combined test of A12 and G17 comes with G17's second part or after it |
+| M12, V28, I23, the rest of C6 | In that queue; as they are ready | **As they are ready.** V28 touches the validator and I23 the audit's checks, and each waits for a gap |
+| The place of the comparison of the memos | The build job; the audit job | **The build job,** as step I21 left it. In nine builds since, it ended 24 to 38 seconds before the audit |
+| By what figure two layouts are compared | The clock; seconds of work | **Both,** with the number of common modules and the wait for other jobs. The clock says whether people wait less, and the work whether the change is to blame. A rule names its figure beforehand (I23) |
+| Dividing `Search` for shorter rebuilds | Divide; leave | **Leave.** 640 of the 646 modules above it would still be above the search. What shortens a rebuild is that the files above are modules too, and until then no figure improves. Whether to go on there is decided when I22 has measured its three edits |
