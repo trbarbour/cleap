@@ -12,12 +12,14 @@ about the other, and nothing has to be argued.
 Where it isn't by conversion, a theorem may say so (`Laws.lean`), of the baseline's own text. The library has few such
 definitions, and an equality of constants can be used in every statement.
 
-A baseline definition is made of the baseline's own parts. A part that the candidate has unchanged, or that was found
-convertible, stands for itself. Another definition is declared in the same way first. A theorem that is gone is
+A baseline definition is made of the baseline's own parts. A part stands for itself if it has the same text and so do,
+in turn, all the parts that it is made of, or if it was found convertible. The same text alone isn't enough: it may name
+something that has changed. Another definition is declared in the same way first. A theorem that is gone is
 declared as an axiom: only its type matters to conversion, and nothing here is a proof of a claim.
 
-A type, a constructor or a recursor has no copy, since a copy would be another type. It stands for itself if all that
-isn't a term is the same and the terms convert, and otherwise what mentions it isn't comparable. A recursor into
+Types have no copy, since a copy would be another type. The types defined together, with their constructors and
+recursors, stand for themselves if for each of them all that isn't a term is the same and the terms convert, and
+otherwise what mentions one of them isn't comparable. A recursor into
 propositions alone is a proof, so its rules say nothing that a statement could depend on.
 -/
 
@@ -106,7 +108,8 @@ where
   find : CompareM (Except Blame Name) := do
     let here := (← get).kenv.find? n
     let some old := records[n]? | return fail "it has no record"
-    if here.any fun c => old.same (recordOf c) then return .ok n
+    if ["type", "constructor", "recursor"].contains old.kind then return ← group
+    if here.any (fun c => old.same (recordOf c)) && (← kept old []).isNone then return .ok n
     match old.kind, old.terms with
     | "definition", [type, value] =>
       let type ← match ← translate records type with | .ok e => pure e | .error b => return .error b
@@ -146,14 +149,47 @@ where
       if (movedSorts old (recordOf c)).isSome then
         modify fun s => { s with verdicts := s.verdicts.insert n .moved }
         return .ok n
-      if !(← unit old (recordOf c)) then
-        -- What belongs to a changed type is laid to the type.
-        return match c with
-        | .ctorInfo k => .error ⟨k.induct, "a constructor is changed"⟩
-        | .recInfo r => .error ⟨r.getMajorInduct, "the recursor is changed"⟩
-        | _ => fail s!"the {kind} is changed"
-      modify fun s => { s with verdicts := s.verdicts.insert n .convertible }
-      return .ok n
+      if let some b ← kept old [] then return .error b
+      return fail s!"the {kind} is changed"
+  /-- The first part of a declaration that doesn't stand for itself, if there is one. -/
+  kept (old : Record) (but : List Name) : CompareM (Option Blame) := do
+    for e in old.terms do
+      for m in e.getUsedConstants do
+        if but.contains m then continue
+        match ← standIn records m with
+        | .error b => return some b
+        | .ok m' => if m' != m then return some ⟨m, "it is made of something that is changed"⟩
+    return none
+  /-- All that is defined together with `n`. -/
+  group : CompareM (Except Blame Name) := do
+    let some first := (groupOf (records[·]?) n).head? | return fail "its type has no record"
+    let types := groupOf (records[·]?) first
+    let recursors := types.flatMap fun t =>
+      mkRecName t :: (List.range 32).map fun i => .str t s!"rec_{i + 1}"
+    let members := types ++ recursors.filter records.contains
+    -- They mention one another, so all stand for themselves until one is found that doesn't.
+    modify fun s => { s with standsFor := members.foldl (fun m k => m.insert k (.ok k)) s.standsFor }
+    let kenv := (← get).kenv
+    let mut blame : Option Blame := none
+    for m in members do
+      let some old := records[m]? | blame := some ⟨first, s!"{m} has no record"⟩; break
+      let some c := kenv.find? m | blame := some ⟨first, s!"{m} is gone"⟩; break
+      let new := recordOf c
+      if old.same new && (← kept old members).isNone then continue
+      if (movedSorts old new).isSome then
+        modify fun s => { s with verdicts := s.verdicts.insert m .moved }
+      else if ← unit old new then
+        modify fun s => { s with verdicts := s.verdicts.insert m .convertible }
+      else
+        blame := some <| ← match old.same new, ← kept old members with
+          | true, some b => pure b
+          | _, _ => pure ⟨first, s!"the {old.kind} {m} is changed"⟩
+        break
+    let some b := blame | return .ok n
+    modify fun s => { s with
+      standsFor := members.foldl (fun m k => m.insert k (.error b)) s.standsFor
+      verdicts := members.foldl (fun m k => m.erase k) s.verdicts }
+    return .error b
   /-- A type, a constructor or a recursor, compared part by part. -/
   unit (old new : Record) : CompareM Bool := do
     unless old.kind == new.kind && old.levels == new.levels do return false
@@ -171,8 +207,6 @@ where
       return old.numbers.take 4 == new.numbers.take 4 &&
         (old.names.isPrefixOf new.names || new.names.isPrefixOf old.names)
     unless old.numbers == new.numbers && old.names == new.names && as.length == bs.length do return false
-    -- A rule may mention its own recursor, which here is the one in question.
-    modify fun s => { s with standsFor := s.standsFor.insert n (.ok n) }
     (as.zip bs).allM fun (a, b) => agree a b
 
 /-- The baseline's term, about the stand-ins. -/

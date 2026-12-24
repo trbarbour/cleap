@@ -14,8 +14,8 @@ over is compared. The core of the tree itself is that of the `lean` in PATH.
 OUT gets `verdict.tsv`: name, module, kind, outcome, axioms here, axioms in the baseline (`-` without a row there),
 whether compiler-made, whether the statement rests on a definition whose text isn't the baseline's (`changed`) or that
 is neither convertible nor proved equal to it (`another`), and, for one that goes
-over its budget, the way to choice. The other tables are `missing.tsv`, `core.tsv`, `definitions.tsv` and
-`failures.tsv`.
+over its budget, the way to choice. `claims.txt` names the claims among those marked `another`. The other tables are
+`missing.tsv`, `core.tsv`, `definitions.tsv` and `failures.tsv`.
 -/
 
 open Lean NatRecursion
@@ -136,6 +136,9 @@ def main (args : List String) : IO UInt32 := do
     (report.state.blocked.toList.map fun (n, w) => s!"blocked\t{n}\t{w}\n") ++
     (report.newModules.toList.map fun m => s!"not in the baseline\t{m}\n") ++
     (others.toList.map fun (n, m, w) => s!"another proof\t{n}\t{m}: {w}\n")
+  let claims := (report.judged.filter fun j =>
+    j.meansOther && (t.env.find? j.name).any (isClaim t.env.find? j.row.written)).qsort fun a b => Name.lt a.name b.name
+  IO.FS.writeFile (out / "claims.txt") <| String.join <| claims.toList.map (·.row.name ++ "\n")
   let choice := encode ``Classical.choice
   let with_ (f : Judged → Bool) := (report.judged.filter f).size
   let new := with_ fun j => j.row.axioms.contains choice
@@ -153,7 +156,7 @@ def main (args : List String) : IO UInt32 := do
   let verdicts (f : Verdict → Bool) := (report.definitions.filter (f ·.verdict)).size
   IO.println s!"of these definitions {verdicts (· == .convertible)} are convertible to the baseline's, \
     {verdicts (· matches .equal _)} are proved equal; {with_ (·.meansOther)} statements rest on another one, \
-    {with_ fun j => j.meansOther && ((t.env.find? j.name).any (isClaim t.env.find? j.row.written ·))} of them claims"
+    {claims.size} of them claims"
   let ok := report.passes && others.isEmpty
   IO.println (if ok then "accepted" else "refused")
   return if ok then 0 else 1

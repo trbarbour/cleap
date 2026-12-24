@@ -190,7 +190,7 @@ def controls (src : Source) (base : Input) (plain : Report) : Except String (Lis
       holds := fun r => is r ``List.utf8Encode (.equal `NatRecursion.utf8Encode)
         && (marks r (clients "push_eq")).any (·.1)
         -- What is left: the operator itself has another body too, and on 4.38.0-rc2 there is `PProd`.
-        && (r.definitions.filter (!·.verdict.keeps)).all (fun d => [replaced, ``PProd].contains d.cause)
+        && (r.definitions.filter (!·.verdict.keeps)).all (fun d => [replaced, ``PProd].contains d.name)
         && (r.definitions.any (·.name == ``PProd) ||
           (r.judged.filter (·.meansOther)).map (·.name) == #[clients "countdown_length"]) },
     { name := "the same without the law", accepted := true, expected := "push_eq is marked"
@@ -227,8 +227,10 @@ def controls (src : Source) (base : Input) (plain : Report) : Except String (Lis
       input := record (clients "Both") fun r =>
         let without : Level := .max (.param (.num `u 0)) (.param (.num `u 1))
         { r with terms := r.terms.map (·.replaceLevel fun | .max _ _ => some without | _ => none) }
-      holds := fun r => is r (clients "Both") .moved && r.definitions.any (fun d => d.name == clients "Both" && d.claims == 1)
+      holds := fun r => is r (clients "Both") .moved && r.definitions.any (fun d => d.name == clients "Both" && d.claims == 2)
         && (marks r (clients "twice_proof")).any (·.2)
+        -- `First` reaches it only by a constructor of the type that it is defined together with.
+        && (marks r (clients "first_refl")).any (·.2)
         && marks r (clients "twice_data") == (marks plain (clients "twice_data")).map fun (_, other) => (true, other) },
     { name := "two statements with one fingerprint", expected := "half_le has another statement"
       input := record half.name fun r => { r with terms := [.const ``True []] }

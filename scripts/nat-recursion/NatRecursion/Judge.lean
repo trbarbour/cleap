@@ -132,12 +132,13 @@ structure Judged where
   restsOnReplaced : Bool
 
 /-- A theorem that somebody wrote or that one of our commands made, and none of those that Lean adds to a declaration of
-its own accord: parts of proofs, equations, and the three laws of each constructor. -/
+its own accord: parts of proofs, equations, the three laws of each constructor, and the equation of a type's recursion. -/
 def isClaim (src : Source) (written : Bool) (c : ConstantInfo) : Bool :=
-  let ofConstructor := match c.name with
+  let ofType := match c.name with
+    | .str (.str _ r) "eq" => r.startsWith "brecOn"
     | .str k s => ["inj", "injEq", "sizeOf_spec"].contains s && (src k matches some (.ctorInfo _))
     | _ => false
-  c matches .thmInfo _ && (written || !(looksMade c.name || ofConstructor))
+  c matches .thmInfo _ && (written || !(looksMade c.name || ofType))
 
 /-- A definition or type that a root reaches and that isn't the baseline's. -/
 structure Definition where

@@ -1,4 +1,6 @@
 "NatFixtures" "Both"	"NatFixtures" "Clients"	type		10474970702762490681	16855595139487348392	written
+"NatFixtures" "First"	"NatFixtures" "Clients"	type		17970418072061417	5881014948692704452	written
+"NatFixtures" "Second"	"NatFixtures" "Clients"	type		17970418072061417	9782360426393702954	written
 "NatFixtures" "Size"	"NatFixtures" "Clients"	type		17970418072061417	7731373071624784899	written
 "NatFixtures" "Token"	"NatFixtures" "Clients"	type		17970418072061417	6678233891817709982	written
 "NatFixtures" "Twice"	"NatFixtures" "Clients"	definition		2427394689926998617	18254291071142512786	written
@@ -9,6 +11,7 @@
 "NatFixtures" "countdown"	"NatFixtures" "Clients"	definition		10778133475874193627	1065541668170997747	written
 "NatFixtures" "countdown_length"	"NatFixtures" "Clients"	theorem		644438485341614742	0	written
 "NatFixtures" "exists_length"	"NatFixtures" "Clients"	theorem		5786642354910901201	0	written
+"NatFixtures" "first_refl"	"NatFixtures" "Clients"	theorem		18422969734885281021	0	written
 "NatFixtures" "half_le"	"NatFixtures" "Clients"	theorem	"propext"	9620530744644480835	0	written
 "NatFixtures" "idToken"	"NatFixtures" "Clients"	theorem		11106438269897923609	0	written
 "NatFixtures" "len_append"	"NatFixtures" "Clients"	theorem		2707700943113332278	0	written
@@ -29,6 +32,31 @@
 "NatFixtures" "Both" "rec"	"NatFixtures" "Clients"	recursor		17134881987358919610	11322562676110826285	
 "NatFixtures" "Both" "recOn"	"NatFixtures" "Clients"	definition		11113581426082618508	5575018118120097158	
 "NatFixtures" "Both" "right"	"NatFixtures" "Clients"	definition		3513093247459862404	9184459239870246227	written
+"NatFixtures" "First" "_sizeOf_1"	"NatFixtures" "Clients"	definition		1950967941291812352	9664573826937949726	
+"NatFixtures" "First" "_sizeOf_2"	"NatFixtures" "Clients"	definition		1932081231356305132	12638294920922413344	
+"NatFixtures" "First" "_sizeOf_inst"	"NatFixtures" "Clients"	definition		13933207077683891680	8624678705073636422	
+"NatFixtures" "First" "below"	"NatFixtures" "Clients"	definition		16891374782746101236	7293882177835234858	
+"NatFixtures" "First" "brecOn"	"NatFixtures" "Clients"	definition		18383955082540936856	8208067991345980183	
+"NatFixtures" "First" "casesOn"	"NatFixtures" "Clients"	definition		2218105900796959705	8894314889749378253	
+"NatFixtures" "First" "ctorIdx"	"NatFixtures" "Clients"	definition		1950967941291812352	4140411012738809996	
+"NatFixtures" "First" "noConfusion"	"NatFixtures" "Clients"	definition		11467176849173125559	12064612956491542477	
+"NatFixtures" "First" "noConfusionType"	"NatFixtures" "Clients"	definition		6378194897591242722	14463804182994654737	
+"NatFixtures" "First" "of"	"NatFixtures" "Clients"	constructor		11445932371934484215	11197065701558449026	written
+"NatFixtures" "First" "rec"	"NatFixtures" "Clients"	recursor		11682998199165967369	7587816588752056943	
+"NatFixtures" "First" "recOn"	"NatFixtures" "Clients"	definition		14892487667450195448	1562701853742825059	
+"NatFixtures" "Second" "_sizeOf_inst"	"NatFixtures" "Clients"	definition		11200460820240377126	17625336128573994486	
+"NatFixtures" "Second" "below"	"NatFixtures" "Clients"	definition		13731181608131727658	15225702407994476135	
+"NatFixtures" "Second" "brecOn"	"NatFixtures" "Clients"	definition		5754777593795531071	12599145843819644354	
+"NatFixtures" "Second" "casesOn"	"NatFixtures" "Clients"	definition		10232885946312547608	8625288163626059675	
+"NatFixtures" "Second" "ctorElim"	"NatFixtures" "Clients"	definition		4918215379987900908	8051338232069503007	
+"NatFixtures" "Second" "ctorElimType"	"NatFixtures" "Clients"	definition		11483352970005317827	5806195362837935156	
+"NatFixtures" "Second" "ctorIdx"	"NatFixtures" "Clients"	definition		1932081231356305132	9124776281329964809	
+"NatFixtures" "Second" "noConfusion"	"NatFixtures" "Clients"	definition		8186675998580391497	11859669620114580074	
+"NatFixtures" "Second" "noConfusionType"	"NatFixtures" "Clients"	definition		10929411308679459265	15973730814878410286	
+"NatFixtures" "Second" "none"	"NatFixtures" "Clients"	constructor		15071162694152835543	5605774441599449317	written
+"NatFixtures" "Second" "of"	"NatFixtures" "Clients"	constructor		16613504372611455737	17633182183186895091	written
+"NatFixtures" "Second" "rec"	"NatFixtures" "Clients"	recursor		12142904714399211180	11764875018205848498	
+"NatFixtures" "Second" "recOn"	"NatFixtures" "Clients"	definition		17816306268476353785	16744576301298295819	
 "NatFixtures" "Size" "_sizeOf_1"	"NatFixtures" "Clients"	definition		297771775100721258	13868346300489226735	
 "NatFixtures" "Size" "_sizeOf_inst"	"NatFixtures" "Clients"	definition		15343141300612393794	10425358688586476971	
 "NatFixtures" "Size" "big"	"NatFixtures" "Clients"	constructor		13198314088141613457	4512573408499416652	written
@@ -62,6 +90,21 @@
 "NatFixtures" "Both" "mk" "injEq"	"NatFixtures" "Clients"	theorem	"propext"	16727484451000782771	0	
 "NatFixtures" "Both" "mk" "noConfusion"	"NatFixtures" "Clients"	definition		12651017908701271665	2101883061964780057	
 "NatFixtures" "Both" "mk" "sizeOf_spec"	"NatFixtures" "Clients"	theorem		16715720278137522697	0	
+"NatFixtures" "First" "brecOn" "eq"	"NatFixtures" "Clients"	theorem		490413135143375801	0	
+"NatFixtures" "First" "brecOn" "go"	"NatFixtures" "Clients"	definition		3545350660625070345	11713256586777352886	
+"NatFixtures" "First" "of" "inj"	"NatFixtures" "Clients"	theorem		10502672717236435283	0	
+"NatFixtures" "First" "of" "injEq"	"NatFixtures" "Clients"	theorem	"propext"	17942411119131618402	0	
+"NatFixtures" "First" "of" "noConfusion"	"NatFixtures" "Clients"	definition		4901277590965081073	13774804268541334640	
+"NatFixtures" "First" "of" "sizeOf_spec"	"NatFixtures" "Clients"	theorem		5875873266946352451	0	
+"NatFixtures" "Second" "brecOn" "eq"	"NatFixtures" "Clients"	theorem		7057522808219405967	0	
+"NatFixtures" "Second" "brecOn" "go"	"NatFixtures" "Clients"	definition		2322148671978951662	16023033608442163551	
+"NatFixtures" "Second" "none" "elim"	"NatFixtures" "Clients"	definition		3538346409659222962	10822194583070976522	
+"NatFixtures" "Second" "none" "sizeOf_spec"	"NatFixtures" "Clients"	theorem		10048877654237501655	0	
+"NatFixtures" "Second" "of" "elim"	"NatFixtures" "Clients"	definition		16455565824542582022	18192813842792461217	
+"NatFixtures" "Second" "of" "inj"	"NatFixtures" "Clients"	theorem		17320802035220092623	0	
+"NatFixtures" "Second" "of" "injEq"	"NatFixtures" "Clients"	theorem	"propext"	7231930571906954356	0	
+"NatFixtures" "Second" "of" "noConfusion"	"NatFixtures" "Clients"	definition		7097676335044509146	10451231207000968609	
+"NatFixtures" "Second" "of" "sizeOf_spec"	"NatFixtures" "Clients"	theorem		4835540611860867220	0	
 "NatFixtures" "Size" "big" "elim"	"NatFixtures" "Clients"	definition		18379773220024283924	3020593549007531231	
 "NatFixtures" "Size" "big" "inj"	"NatFixtures" "Clients"	theorem		7765335100783929628	0	
 "NatFixtures" "Size" "big" "injEq"	"NatFixtures" "Clients"	theorem	"propext"	2314766423968313720	0	

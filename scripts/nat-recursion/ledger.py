@@ -14,7 +14,9 @@ fails on the rest:
   somebody wrote or that a command of ours made;
 * nothing else may be wrong in the two arms with the change: no refusal by the kernel, nothing blocked, no other
   statement, no constant of core that isn't as it should be, no further proof at fault;
-* the release as it is may differ in budgets only.
+* the release as it is may differ in budgets only;
+* the summary that each run printed must be the one in HERE/evidence/counts.txt but for the time, and its totals must be
+  those of the run's own tables.
 
 OUT/roots.tsv has every root: name, module, kind, the axioms on 4.36.0, on the release, on the frozen proofs with the
 change, and after rebuilding, with the outcome of the last two. OUT/residue.tsv has the roots that go over their budget
@@ -23,7 +25,8 @@ in either arm; the file of the same name in `evidence` gives their owner and rol
 `ledger.py --next OUT HERE cut` writes the baseline of the modules that 4.38.0-rc2 built, since not all do, and
 `... compare` decides about its two runs: nothing may be wrong but budgets, and with the change exactly the names in
 HERE/evidence/next.tsv may go over theirs, with the axioms given there. The changed definitions that a claim reaches, and
-that aren't shown to be the same, must be those in HERE/evidence/next-open.tsv: the work that a port would have to do.
+that aren't shown to be the same, must be those in HERE/evidence/next-open.tsv, and the claims those in
+HERE/evidence/next-claims.txt: the work that a port would have to do.
 
 `ledger.py --self-test` checks on small tables that each fault is reported.
 """
@@ -31,8 +34,10 @@ that aren't shown to be the same, must be those in HERE/evidence/next-open.tsv: 
 from __future__ import annotations
 
 import lzma
+import re
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
 
@@ -113,6 +118,31 @@ def unreviewed(definitions: set[str], reviewed: set[tuple[str, str]]) -> list[st
             for name, verdict, cause, claims in open_claims(definitions) if (name, cause) not in reviewed]
 
 
+def without_time(summary: str) -> str:
+    return re.sub(r", \d+ ms$", "", summary, flags=re.MULTILINE)
+
+
+def summary_faults(title: str, summary: str, arm: Arm, recorded: str) -> list[str]:
+    """Whether what a run printed is on record under `title`, and agrees with the run's own tables."""
+    out = []
+    sections = dict(re.findall(r"^== (.*)\n((?:(?!== ).*\n)*)", recorded, flags=re.MULTILINE))
+    if without_time(summary) != without_time(sections.get(title, "")):
+        out.append(f"{title}: evidence/counts.txt has another summary")
+    counts: Counter[str] = Counter()
+    for r in arm.rows.values():
+        counts[r.outcome + (", compiler-made" if r.made else "") + ("" if is_sound(r) else "  FAILS")] += 1
+    printed = {what: int(n) for n, what in re.findall(r"^  (\d+) (.*)$", summary, flags=re.MULTILINE)}
+    if printed != counts:
+        out.append(f"{title}: the outcomes printed aren't those of the table")
+    verdicts = [line.split("\t")[3] for line in arm.definitions]
+    for what in (f" {len(arm.rows)} roots,", f" one of {len(verdicts)} definitions ",
+                 f" {verdicts.count('convertible')} are convertible ",
+                 f" {sum(v.startswith('equal by ') for v in verdicts)} are proved equal;"):
+        if what not in summary:
+            out.append(f"{title}: by the tables it should say:{what}")
+    return out
+
+
 def looked_at(path: Path) -> set[tuple[str, str]]:
     """The committed definitions, each with every arm it is in. The arm comes first in a line."""
     out = set()
@@ -191,6 +221,9 @@ def main(out: Path, here: Path) -> int:
                    looked_at(here / "evidence/definitions.tsv"),
                    lzma.decompress((here / "evidence/definitions.records.xz").read_bytes()),
                    {(r[0], r[1]) for r in noted(here / "evidence/reviewed.tsv")})
+    for a, arm in arms.items():
+        faults += summary_faults(f"{a} (4.37.1)", (out / f"judged-{a}.log").read_text(encoding="utf-8"), arm,
+                                 (here / "evidence/counts.txt").read_text(encoding="utf-8"))
     for fault in faults:
         print(fault)
     print(f"{len(lines)} roots, {len(where)} over their budget in the frozen proofs or after rebuilding, "
@@ -217,7 +250,15 @@ def next_compare(out: Path, here: Path) -> int:
         arm = read(out / f"next-{a}")
         faults += [f"{a}: {f}" for f in arm.faults] + [f"{a}: {n} is missing" for n in sorted(arm.missing)]
         faults += [f"{a}: {n}: {r.outcome}" for n, r in sorted(arm.rows.items()) if not (is_over(r) or is_sound(r))]
+        log = (out / f"next-{a}.log").read_text(encoding="utf-8")
+        title = "4.38.0-rc2, 707 modules, " + ("release as it is" if a == "stock" else "with the change")
+        faults += summary_faults(title, log, arm, (here / "evidence/counts.txt").read_text(encoding="utf-8"))
         if a == "frozen":
+            claims = lines_of(out / "next-frozen/claims.txt")
+            if claims != lines_of(here / "evidence/next-claims.txt"):
+                faults.append("the claims that are open aren't those in evidence/next-claims.txt")
+            if f", {len(claims)} of them claims\n" not in log:
+                faults.append(f"{len(claims)} claims are named, and the summary has another number")
             found = {(n, r.module, r.axioms) for n, r in arm.rows.items() if is_over(r)}
             (out / "next.tsv").write_text("".join("\t".join(x) + "\n" for x in sorted(found)), encoding="utf-8")
             known = {(r[0], r[1], r[2]) for r in noted(here / "evidence/next.tsv")}
@@ -294,7 +335,18 @@ def self_test() -> int:
             if (not faults) != accepted:
                 bad += 1
                 print(f"ledger: WRONG on {name}: {faults}")
-    print(f"ledger: {len(cases) + 5} cases, {bad} wrong")
+    one = Arm({"a": Row("M", "theorem", KEPT, "", "", False, "")}, set(), [], {known}, b"")
+    text = ("1 modules, 1 roots, 1 units, {} ms\n  1 within its budget\nstatements: 1 rest on one of 1 definitions that\n"
+            "of these definitions 1 are convertible to the baseline's, 0 are proved equal; 0 statements\n")
+    record = f"== before\nx\n== run\n{text.format(5)}== after\ny\n"
+    summaries = [("run", text, one, True), ("run", text.replace("0 statements", "3 statements"), one, False),
+                 ("other", text, one, False), ("run", text, one._replace(definitions=set()), False),
+                 ("run", text, one._replace(rows={}), False)]
+    for title, printed, tables, right in summaries:
+        if (not summary_faults(title, printed.format(7), tables, record)) != right:
+            bad += 1
+            print(f"ledger: WRONG on the summary {title}: {printed}")
+    print(f"ledger: {len(cases) + 5 + len(summaries)} cases, {bad} wrong")
     return 1 if bad else 0
 
 

@@ -24,4 +24,4 @@ The judge prints `refused` for all three runs, rightly: some tools and tests sti
 | `succ.patch` | for the judge itself: a trial of a second change, in `Nat.succ_ne_zero`, on 4.38.0-rc2 |
 | `excluded.tsv` | modules that the judge doesn't read, with reasons |
 | `fixtures-4.36.0.tsv`, `conversion.tsv` | expected results of `small` |
-| `evidence/` | the results of the runs in the reports. `definitions.records.xz` has both versions of each changed definition; `reviewed.tsv` would have the reason for each one that isn't the same and is reached by a written theorem, and is empty. `next-open.tsv` lists what is open on 4.38.0-rc2 |
+| `evidence/` | the results of the runs in the reports. `definitions.records.xz` has both versions of each changed definition; `reviewed.tsv` would have the reason for each one that isn't the same and is reached by a written theorem, and is empty. `next-open.tsv` lists what is open on 4.38.0-rc2, `next-claims.txt` the theorems, and `counts.txt` what each run printed |

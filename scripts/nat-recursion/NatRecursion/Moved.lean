@@ -77,8 +77,8 @@ partial def Needing.of (g : Needing) (old : Bool) (n : Name) : NeedM (List Need)
   modify (·.insert (old, n) [])
   let some r := g.record old n | return []
   let own := (g.moved.find? n).toList.map fun (a, b) => (n, a, b)
-  -- A type is one unit with its constructors, which mention it at its own levels.
-  let family := if r.kind == "type" then r.names else []
+  -- The types of a group and their constructors are one unit. They mention one another at their own levels.
+  let family := if r.kind == "type" then groupOf (g.record old) n else []
   let terms := r.terms ++ family.flatMap fun k => if k == n then [] else ((g.record old k).map (·.terms)).getD []
   let uses := (usesIn terms).filter fun (m, _) => m != n && !family.contains m
   let theirs ← needsOf (fun m => (g.record old m).map (·.levels)) (g.of old) uses

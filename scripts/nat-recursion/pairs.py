@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 OLD, NEW = "4.36.0", "4.37.1"
 ID = "theorem claim (x : Token) : x = x := rfl"
 OTHER = "rests on another definition"
+CHANGED = "rests on a changed definition"
 
 
 class Case(NamedTuple):
@@ -43,9 +44,22 @@ CASES = {
     "a predicate that says less": Case(
         "def Good (n : Nat) : Prop := n < 10", "def Good (_ : Nat) : Prop := True",
         "theorem claim : ∃ n, Good n := ⟨3, by unfold Good; decide⟩", OTHER),
+    "a change that the new text goes round": Case(
+        "def seed := 1\ndef same := seed\ndef Good (n : Nat) : Prop := n = same",
+        "def seed := 2\ndef same := seed\ndef Good (n : Nat) : Prop := n = 2",
+        "theorem claim : ∃ n, Good n := ⟨_, rfl⟩", OTHER),
+    # The review after PR 401: the old body names a helper whose own text is the same, over one that has changed.
+    "a dependency that disappears": Case(
+        "def leaf : Bool := false\ndef middle : Bool := leaf\ndef p : Bool := middle",
+        "def leaf : Bool := true\ndef middle : Bool := leaf\ndef p : Bool := true",
+        "theorem claim : p = p := rfl", OTHER),
+    "a dependency that disappears and was the same": Case(
+        "def leaf : Bool := false\ndef middle : Bool := leaf\ndef p : Bool := middle",
+        "def leaf : Bool := false\ndef middle : Bool := leaf\ndef p : Bool := false",
+        "theorem claim : p = p := rfl", CHANGED),
     "the same predicate in other words": Case(
         "def Good (n : Nat) : Prop := n < 10", "def Good (n : Nat) : Prop := Nat.succ n ≤ 5 + 5",
-        "theorem claim : ∃ n, Good n := ⟨3, by unfold Good; decide⟩", "rests on a changed definition"),
+        "theorem claim : ∃ n, Good n := ⟨3, by unfold Good; decide⟩", CHANGED),
 }
 
 

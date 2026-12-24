@@ -62,6 +62,18 @@ def recordOf (c : ConstantInfo) : Record :=
       names := r.all ++ r.rules.map (·.ctor), terms := base.terms ++ r.rules.map fun u => term u.rhs }
   | _ => base
 
+/-- The types that are defined together with `n`, a type or one of its constructors or recursors, and all their
+constructors. -/
+def groupOf (records : Name → Option Record) (n : Name) : List Name :=
+  let first := match records n with
+    | some r => if r.kind == "constructor" || r.kind == "recursor" then r.names.head? else some n
+    | none => none
+  match first.bind records with
+  | some r => if r.kind != "type" then [] else
+    let types := r.names.take (r.numbers.getD 2 1)
+    types ++ types.flatMap fun t => ((records t).map (·.names.drop types.length)).getD []
+  | none => []
+
 /-- One number for a record. The statement has one of its own in a `Row`, so this is about the rest. -/
 def Record.hash (r : Record) : UInt64 :=
   if r.terms.length ≤ 1 && r.names.isEmpty && r.numbers.isEmpty then 0 else

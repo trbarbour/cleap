@@ -42,6 +42,12 @@ structure Both.{u, v} (α : Sort u) (β : Sort v) : Sort (max 1 u v) where
 
 def Twice.{u} (α : Sort u) := Both.{u, u} α α
 
+mutual
+inductive First | of (s : Second)
+inductive Second | none | of (f : First) (p : Both True True)
+end
+
+theorem first_refl (x : First) : x = x := rfl
 theorem twice_data (x : Twice Nat) : x = x := rfl
 theorem twice_proof (x : Twice True) : x = x := rfl
 

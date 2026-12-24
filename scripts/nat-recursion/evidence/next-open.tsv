@@ -1,6 +1,4 @@
 # definition reached by claims and not shown to be the same on 4.38.0-rc2	the change that it is laid to	claims
-"Lean" "Literal"	"Lean" "Literal"	5
-"Lean" "Literal" "rec"	"Lean" "Literal"	5
 "List" "get?Internal" "match_1"	"List" "get?Internal" "match_1"	561
 "Ordering" "isLE" "match_1"	"Ordering" "isLE" "match_1"	1
 "Ordering" "isLT" "match_1"	"Ordering" "isLT" "match_1"	1
