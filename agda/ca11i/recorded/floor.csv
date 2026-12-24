@@ -1,0 +1,127 @@
+start,ballast MiB,ballast then,program,launcher peak KiB,own peak KiB,process peak KiB,predicted KiB,exact
+fork,0,free,"child, 0 MiB",1900,1720,1676,1720,at most
+fork,0,free,"child, 20 MiB",1900,22200,22164,22200,yes
+fork,0,free,"child, 100 MiB",1904,104124,104028,104124,yes
+fork,0,free,"MainSearchPlain, empty request",1904,5404,5404,5404,yes
+fork,0,free,"MainSearchPlain, u 1500 1500",1900,63460,63460,63460,yes
+fork,0,free,"MainSearchCertified, empty request",1916,5328,5328,5328,yes
+fork,0,free,"MainSearchCertified, u 1500 1500",1904,63784,63784,63784,yes
+fork,0,free,"MainSearchWithEvidence, empty request",1904,5616,5616,5616,yes
+fork,0,free,"MainSearchWithEvidence, u 1500 1500",1904,63584,63584,63584,yes
+fork,40,keep,"child, 0 MiB",42860,1716,41412,42860,at most
+fork,40,keep,"child, 20 MiB",42860,22200,41412,42860,at most
+fork,40,keep,"child, 100 MiB",42864,104116,104080,104116,yes
+fork,40,keep,"MainSearchPlain, empty request",42860,5404,41412,42860,at most
+fork,40,keep,"MainSearchPlain, u 1500 1500",42860,63460,63588,63460,yes
+fork,40,keep,"MainSearchCertified, empty request",42864,5328,41412,42864,at most
+fork,40,keep,"MainSearchCertified, u 1500 1500",42876,63784,64036,63784,yes
+fork,40,keep,"MainSearchWithEvidence, empty request",42864,5616,41412,42864,at most
+fork,40,keep,"MainSearchWithEvidence, u 1500 1500",42860,63584,63708,63584,yes
+fork,40,free,"child, 0 MiB",42396,1716,1676,1716,at most
+fork,40,free,"child, 20 MiB",42524,22204,22232,22204,at most
+fork,40,free,"child, 100 MiB",42520,104120,104084,104120,yes
+fork,40,free,"MainSearchPlain, empty request",42512,5404,5444,5404,at most
+fork,40,free,"MainSearchPlain, u 1500 1500",42584,63460,63584,63460,yes
+fork,40,free,"MainSearchCertified, empty request",42520,5328,5456,5328,at most
+fork,40,free,"MainSearchCertified, u 1500 1500",42588,63784,63864,63784,yes
+fork,40,free,"MainSearchWithEvidence, empty request",42520,5616,5388,5616,at most
+fork,40,free,"MainSearchWithEvidence, u 1500 1500",42516,63584,63388,63584,yes
+fork,100,keep,"child, 0 MiB",104300,1716,102852,104300,at most
+fork,100,keep,"child, 20 MiB",104316,22204,102852,104316,at most
+fork,100,keep,"child, 100 MiB",104316,104120,104084,104316,at most
+fork,100,keep,"MainSearchPlain, empty request",104304,5404,102852,104304,at most
+fork,100,keep,"MainSearchPlain, u 1500 1500",104304,63460,102852,104304,at most
+fork,100,keep,"MainSearchCertified, empty request",104300,5328,102852,104300,at most
+fork,100,keep,"MainSearchCertified, u 1500 1500",104300,63784,102852,104300,at most
+fork,100,keep,"MainSearchWithEvidence, empty request",104316,5616,102852,104316,at most
+fork,100,keep,"MainSearchWithEvidence, u 1500 1500",104304,63584,102852,104304,at most
+fork,100,free,"child, 0 MiB",103960,1720,1676,1720,at most
+fork,100,free,"child, 20 MiB",103960,22204,22168,22204,at most
+fork,100,free,"child, 100 MiB",103964,104120,104084,104120,yes
+fork,100,free,"MainSearchPlain, empty request",103964,5404,5492,5404,at most
+fork,100,free,"MainSearchPlain, u 1500 1500",103960,63460,63760,63460,at most
+fork,100,free,"MainSearchCertified, empty request",104028,5328,5332,5328,at most
+fork,100,free,"MainSearchCertified, u 1500 1500",103964,63784,63792,63784,at most
+fork,100,free,"MainSearchWithEvidence, empty request",103964,5616,5560,5616,at most
+fork,100,free,"MainSearchWithEvidence, u 1500 1500",103960,63584,63788,63584,at most
+fork,200,keep,"child, 0 MiB",206704,1716,205252,206704,at most
+fork,200,keep,"child, 20 MiB",206704,22216,205252,206704,at most
+fork,200,keep,"child, 100 MiB",206704,104124,205252,206704,at most
+fork,200,keep,"MainSearchPlain, empty request",206700,5404,205252,206700,at most
+fork,200,keep,"MainSearchPlain, u 1500 1500",206704,63460,205252,206704,at most
+fork,200,keep,"MainSearchCertified, empty request",206700,5328,205252,206700,at most
+fork,200,keep,"MainSearchCertified, u 1500 1500",206700,63784,205252,206700,at most
+fork,200,keep,"MainSearchWithEvidence, empty request",206704,5616,205252,206704,at most
+fork,200,keep,"MainSearchWithEvidence, u 1500 1500",206704,63584,205252,206704,at most
+fork,200,free,"child, 0 MiB",206364,1716,1676,1716,at most
+fork,200,free,"child, 20 MiB",206356,22200,22164,22200,at most
+fork,200,free,"child, 100 MiB",206364,104120,104084,104120,at most
+fork,200,free,"MainSearchPlain, empty request",206364,5404,5324,5404,at most
+fork,200,free,"MainSearchPlain, u 1500 1500",206364,63460,63748,63460,at most
+fork,200,free,"MainSearchCertified, empty request",206360,5328,5380,5328,at most
+fork,200,free,"MainSearchCertified, u 1500 1500",206360,63784,63688,63784,at most
+fork,200,free,"MainSearchWithEvidence, empty request",206364,5616,5568,5616,at most
+fork,200,free,"MainSearchWithEvidence, u 1500 1500",206360,63584,63680,63584,at most
+spawn,0,free,"child, 0 MiB",1904,1716,1732,1904,at most
+spawn,0,free,"child, 20 MiB",1916,22200,22164,22200,yes
+spawn,0,free,"child, 100 MiB",1900,104120,104076,104120,yes
+spawn,0,free,"MainSearchPlain, empty request",1900,5404,5368,5404,yes
+spawn,0,free,"MainSearchPlain, u 1500 1500",1900,63460,63852,63460,yes
+spawn,0,free,"MainSearchCertified, empty request",1904,5328,5380,5328,yes
+spawn,0,free,"MainSearchCertified, u 1500 1500",1904,63784,63804,63784,yes
+spawn,0,free,"MainSearchWithEvidence, empty request",1900,5616,5456,5616,yes
+spawn,0,free,"MainSearchWithEvidence, u 1500 1500",1904,63584,63620,63584,yes
+spawn,40,keep,"child, 0 MiB",42864,1716,42588,42864,at most
+spawn,40,keep,"child, 20 MiB",42860,22200,42700,42860,at most
+spawn,40,keep,"child, 100 MiB",42860,104136,104148,104136,yes
+spawn,40,keep,"MainSearchPlain, empty request",42856,5404,42696,42856,at most
+spawn,40,keep,"MainSearchPlain, u 1500 1500",42860,63460,63572,63460,yes
+spawn,40,keep,"MainSearchCertified, empty request",42864,5328,42704,42864,at most
+spawn,40,keep,"MainSearchCertified, u 1500 1500",42860,63784,63940,63784,yes
+spawn,40,keep,"MainSearchWithEvidence, empty request",42864,5616,42704,42864,at most
+spawn,40,keep,"MainSearchWithEvidence, u 1500 1500",42876,63584,63600,63584,yes
+spawn,40,free,"child, 0 MiB",42524,1716,42524,42524,at most
+spawn,40,free,"child, 20 MiB",42524,22204,42524,42524,at most
+spawn,40,free,"child, 100 MiB",42524,104120,104084,104120,yes
+spawn,40,free,"MainSearchPlain, empty request",42524,5404,42524,42524,at most
+spawn,40,free,"MainSearchPlain, u 1500 1500",42524,63460,63692,63460,yes
+spawn,40,free,"MainSearchCertified, empty request",42524,5328,42524,42524,at most
+spawn,40,free,"MainSearchCertified, u 1500 1500",42516,63784,63852,63784,yes
+spawn,40,free,"MainSearchWithEvidence, empty request",42520,5616,42520,42520,at most
+spawn,40,free,"MainSearchWithEvidence, u 1500 1500",42520,63584,63604,63584,yes
+spawn,100,keep,"child, 0 MiB",104300,1716,104140,104300,at most
+spawn,100,keep,"child, 20 MiB",104300,22204,104140,104300,at most
+spawn,100,keep,"child, 100 MiB",104304,104132,104144,104304,at most
+spawn,100,keep,"MainSearchPlain, empty request",104304,5404,104144,104304,at most
+spawn,100,keep,"MainSearchPlain, u 1500 1500",104304,63460,104144,104304,at most
+spawn,100,keep,"MainSearchCertified, empty request",104316,5328,104140,104316,at most
+spawn,100,keep,"MainSearchCertified, u 1500 1500",104296,63784,104136,104296,at most
+spawn,100,keep,"MainSearchWithEvidence, empty request",104300,5616,104024,104300,at most
+spawn,100,keep,"MainSearchWithEvidence, u 1500 1500",104300,63584,104140,104300,at most
+spawn,100,free,"child, 0 MiB",103964,1716,103964,103964,at most
+spawn,100,free,"child, 20 MiB",103960,22200,103960,103960,at most
+spawn,100,free,"child, 100 MiB",103956,104116,104080,104116,yes
+spawn,100,free,"MainSearchPlain, empty request",104028,5404,104028,104028,at most
+spawn,100,free,"MainSearchPlain, u 1500 1500",103960,63460,103960,103960,at most
+spawn,100,free,"MainSearchCertified, empty request",103960,5328,103960,103960,at most
+spawn,100,free,"MainSearchCertified, u 1500 1500",103964,63784,103964,103964,at most
+spawn,100,free,"MainSearchWithEvidence, empty request",104024,5616,104024,104024,at most
+spawn,100,free,"MainSearchWithEvidence, u 1500 1500",103956,63584,103956,103956,at most
+spawn,200,keep,"child, 0 MiB",206712,1716,206536,206712,at most
+spawn,200,keep,"child, 20 MiB",206700,22200,206540,206700,at most
+spawn,200,keep,"child, 100 MiB",206704,104120,206544,206704,at most
+spawn,200,keep,"MainSearchPlain, empty request",206704,5404,206544,206704,at most
+spawn,200,keep,"MainSearchPlain, u 1500 1500",206700,63460,206540,206700,at most
+spawn,200,keep,"MainSearchCertified, empty request",206700,5328,206540,206700,at most
+spawn,200,keep,"MainSearchCertified, u 1500 1500",206704,63784,206492,206704,at most
+spawn,200,keep,"MainSearchWithEvidence, empty request",206700,5616,206540,206700,at most
+spawn,200,keep,"MainSearchWithEvidence, u 1500 1500",206700,63584,206232,206700,at most
+spawn,200,free,"child, 0 MiB",206364,1716,206364,206364,at most
+spawn,200,free,"child, 20 MiB",206364,22200,206364,206364,at most
+spawn,200,free,"child, 100 MiB",206360,104120,206360,206360,at most
+spawn,200,free,"MainSearchPlain, empty request",206356,5404,206356,206356,at most
+spawn,200,free,"MainSearchPlain, u 1500 1500",206360,63460,206360,206360,at most
+spawn,200,free,"MainSearchCertified, empty request",206360,5328,206360,206360,at most
+spawn,200,free,"MainSearchCertified, u 1500 1500",206360,63784,206360,206360,at most
+spawn,200,free,"MainSearchWithEvidence, empty request",206360,5616,206360,206360,at most
+spawn,200,free,"MainSearchWithEvidence, u 1500 1500",206360,63584,206360,206360,at most

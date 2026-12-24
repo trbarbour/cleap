@@ -1,0 +1,9 @@
+clients/CA11C/Agreement.agda
+clients/CA11C/Compressed.agda
+clients/CA11C/Controls.agda
+clients/CA11C/Count.agda
+clients/CA11C/Deep.agda
+clients/CA11C/Joined.agda
+clients/CA11C/Size.agda
+clients/CA11C/Store.agda
+clients/CA11C/Workloads.agda
