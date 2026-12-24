@@ -255,6 +255,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.G15Atom, "the reader of an atom over numbers, with no field of a pair in it (step G15.2)"),
     (`Cleap.Bridge.G15Open, "the rule for a match on an unknown pair, read as one opening (step G15.1)"),
     (`Cleap.Bridge.G16Guards, "the rule that takes the guards and openings of a program one at a time, and the readers of named fields (step G16)"),
+    (`Cleap.Bridge.G17Proj, "a projection of a pair means the match that returns the field (step G17)"),
     (`Cleap.Bridge.Graph, ""),
     (`Cleap.Bridge.GraphDecide, "the request `#logic_graph_decide`: a point of a graph decided from its readable theorem (step G10.2)"),
     (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),

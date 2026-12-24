@@ -514,9 +514,6 @@ partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
     let x ← newLocal n t .captured
     if let some r := r? then
       modify fun st => { st with fnRefs := st.fnRefs.insert x.fvarId! r }
-    -- Step G8.1: a local bound directly to `free` may be projected in a result.
-    if v.consumeMData.isAppOf ``Logic.free then
-      modify fun st => { st with freeVars := st.freeVars.insert x.fvarId! }
     let (b', rb?) ← liftExprRef ctx (b.instantiate1 x)
     -- A value whose body is a named function value is that value (step V19.2): re-stamped, so
     -- the binding around this `let` sees it; a bare local in the body is resolved through
@@ -529,7 +526,9 @@ partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
     let fn := e.getAppFn.consumeMData
     let args := e.getAppArgs
     match fn with
-    | .const c _ => liftConstApp ctx c args
+    | .const c _ =>
+      if let some t ← liftResultProj? ctx c args then return t
+      liftConstApp ctx c args
     | .lam .. => liftRedex ctx fn args
     | .fvar fid =>
       if (← get).closureVars.contains fid then
@@ -573,8 +572,8 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
 /-- An operand of `atom!` (step P11.0, Fable's ruling 1): a projection `Prod.fst x` or `Prod.snd x`
 of a local variable `x` of an owned type is read as the owner's structural projection of the
 unopened value (`LiftOwner.projections`, e.g. `Prod.L.fstP`), the field hole at `.arg k i` for a
-hole `i`, which the search opens at the post. Anywhere else a projection keeps today's refusal
-(a rigid call on a type not connected to the runtime). -/
+hole `i`, which the search opens at the post. Anywhere else a projection opens the pair
+(`liftResultProj?`). -/
 partial def liftAtomOperand (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   let e' := e.consumeMData
   if let .const c _ := e'.getAppFn.consumeMData then
@@ -586,24 +585,26 @@ partial def liftAtomOperand (ctx : BodyCtx) (e : Expr) : LiftM Term := do
           if (← getEnv).contains proj then
             let x' ← liftExpr ctx args[2]!
             return ← `($(mkCIdent proj) $x')
+    -- Step G17.1 (E5): an operand is never opened by its projection, so only a variable has one here.
+    if liftOwners.any (fun o => o.projections.any (·.1 == c)) then
+      throwError m!"logic: an `atom!` operand is `{c}` of an expression: bind the pair with `let` first, and use the projection of its name (steps P11, G17)"
   liftExpr ctx e
 
-/-- A field of a constructor in a result (step G8.1, Fable's ruling on G8): a projection
-`Prod.fst x` or `Prod.snd x` of a variable `x` bound directly to `free` is read as the owner's
-open projection (`LiftOwner.resultProjections`, e.g. `Prod.L.fstO`), which narrows the sole
-constructor and demands no field. `none` for anything else; a projection anywhere else keeps
-P11's refusal verbatim (`liftRigid`). -/
-partial def liftResultProj? (ctx : BodyCtx) (e : Expr) : LiftM (Option Term) := do
-  let e' := e.consumeMData
-  let .const c _ := e'.getAppFn.consumeMData | return none
-  let args := e'.getAppArgs
-  unless args.size == 3 do return none
-  let .fvar fid := args[2]!.consumeMData | return none
-  unless (← get).freeVars.contains fid do return none
+/-- **A projection where a value stands** (step G17.1; step G8.1 for a variable bound to `free`): `Prod.fst x`
+and `Prod.snd x` are read as the owner's open projections (`LiftOwner.resultProjections`, e.g. `Prod.L.fstO`). An
+open projection means what `match x with | (a, _) => a` means at that place (`Cleap.Bridge.G17Proj`): it demands the
+pair up to its constructor and no field, and every projection of one variable reads the same choices.
+A projection of an expression binds the expression first (E4), so it is computed once. `none` for anything else. -/
+partial def liftResultProj? (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM (Option Term) := do
   let some o := liftOwners.find? (fun o => o.resultProjections.any (·.1 == c)) | return none
   let some (_, proj) := o.resultProjections.find? (·.1 == c) | return none
   unless (← getEnv).contains proj do return none
-  return some (← `($(mkCIdent proj) $(← liftExpr ctx args[2]!)))
+  let #[_, _, p] := args | return none
+  if p.consumeMData.isFVar then return some (← `($(mkCIdent proj) $(← liftExpr ctx p)))
+  let v ← liftExpr ctx p
+  let x ← newLocal `pair (← inCtx (inferType p)) .captured
+  let b ← `($(mkCIdent proj) $(← localIdent x))
+  return some (← `((let $(← localIdent x) : $(← liftTy (← inCtx (inferType p))) := $v; $b)))
 
 /-- Applies a lifted function value to arguments, one supply per arrow (D27). `ref?` is the
 value's reference when the lifter can name it (step V19.2): the `j`-th argument's supply goes to
@@ -811,7 +812,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
       return ← partialApp ctx givens instTy (n - args.size) fun _ _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
     let fields' ← args[cv.numParams:n].toArray.mapM fun a => do
-      if let some t ← liftResultProj? ctx a then pure t else liftExpr ctx a
+      liftExpr ctx a
     let r : Term ← if fields'.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fields'*)
     return r
   -- Calls inside the group.
@@ -921,10 +922,9 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   if findIn tierExt env c == some .narrowing then noLiftError c
   if c == ``OfNat.ofNat then
     throwError "logic: numeric literals are not supported yet (they need native numbers, D9)"
-  -- Step P11 (Fable's rulings 1 and 2): an owner's projection lifts only as an `atom!` operand of
-  -- a variable (`liftAtomOperand`); anywhere else it is refused by name.
+  -- What `liftAtomOperand` and `liftResultProj?` leave: a projection that is not applied to one pair.
   if liftOwners.any (fun o => o.projections.any (·.1 == c)) then
-    throwError m!"logic: `{c}` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere"
+    throwError m!"logic: `{c}` is lifted only when it is applied to a pair and its result is not applied further; open the pair with `match`"
   let fail {α : Type} (why : MessageData) : LiftM α :=
     throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"
   let shape : Except MessageData (Nat × Array Nat × Array Nat × Option Nat) ←

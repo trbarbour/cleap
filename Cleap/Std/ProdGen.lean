@@ -167,6 +167,82 @@ theorem sndO_hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region}
     KeyS σ K U (Prod.L.sndO (NonDet.hole i : Prod.L α β)) :=
   KeyS.choice fun _ _ => KeyS.hole
 
+/-! ### An open projection of any pair (step G17.1)
+
+On the path a valuation takes, a projection posts some of what its pair posts, so it is key-consistent where the pair
+is; and several projections of **one** pair are together, since they post nothing that the pair doesn't. -/
+
+theorem posts_fstO (σ : Valuation) : ∀ p : Prod.L α β, ∀ e ∈ KeyShape.posts σ (Prod.L.fstO p), e ∈ kposts σ p
+  | .mk _ _, _, h => List.mem_append.mpr (.inl h)
+  | .choice i ars alts, e, h => by
+    rw [Prod.L.fstO, KeyShape.posts_choice] at h
+    cases hc : choose σ i ars with
+    | none => simp [hc] at h
+    | some k => simp only [hc] at h; simp only [kposts, hc]; exact posts_fstO σ (alts k) e h
+  | .guard _ (.bind _) x, e, h => by
+    rw [Prod.L.fstO, KeyShape.posts_bind] at h; exact posts_fstO σ x e h
+  | .guard g (.atom a) x, e, h => by
+    rw [Prod.L.fstO, KeyShape.posts_atom] at h
+    rcases List.mem_cons.mp h with rfl | h
+    · exact List.mem_cons_self
+    · refine List.mem_cons_of_mem _ ?_
+      by_cases ha : a.truth σ = true
+      · rw [ite_eq_left ha] at h ⊢; exact posts_fstO σ x e h
+      · rw [ite_eq_right ha] at h; cases h
+  | .fail, _, h => by rw [Prod.L.fstO, KeyShape.posts_fail] at h; cases h
+  | .cut, _, h => by rw [Prod.L.fstO, KeyShape.posts_cut] at h; cases h
+  | .hole i, _, h => by
+    rw [Prod.L.fstO, KeyShape.posts_choice] at h
+    split at h
+    · rw [KeyShape.posts_hole] at h; cases h
+    · cases h
+
+theorem posts_sndO (σ : Valuation) : ∀ p : Prod.L α β, ∀ e ∈ KeyShape.posts σ (Prod.L.sndO p), e ∈ kposts σ p
+  | .mk _ _, _, h => List.mem_append.mpr (.inr h)
+  | .choice i ars alts, e, h => by
+    rw [Prod.L.sndO, KeyShape.posts_choice] at h
+    cases hc : choose σ i ars with
+    | none => simp [hc] at h
+    | some k => simp only [hc] at h; simp only [kposts, hc]; exact posts_sndO σ (alts k) e h
+  | .guard _ (.bind _) x, e, h => by
+    rw [Prod.L.sndO, KeyShape.posts_bind] at h; exact posts_sndO σ x e h
+  | .guard g (.atom a) x, e, h => by
+    rw [Prod.L.sndO, KeyShape.posts_atom] at h
+    rcases List.mem_cons.mp h with rfl | h
+    · exact List.mem_cons_self
+    · refine List.mem_cons_of_mem _ ?_
+      by_cases ha : a.truth σ = true
+      · rw [ite_eq_left ha] at h ⊢; exact posts_sndO σ x e h
+      · rw [ite_eq_right ha] at h; cases h
+  | .fail, _, h => by rw [Prod.L.sndO, KeyShape.posts_fail] at h; cases h
+  | .cut, _, h => by rw [Prod.L.sndO, KeyShape.posts_cut] at h; cases h
+  | .hole i, _, h => by
+    rw [Prod.L.sndO, KeyShape.posts_choice] at h
+    split at h
+    · rw [KeyShape.posts_hole] at h; cases h
+    · cases h
+
+/-- What posts only what a key-consistent term posts is key-consistent. -/
+theorem keys_of_posts {L L' : Type} [NonDet L] [KeyShape L] [NonDet L'] [KeyShape L'] {σ : Valuation}
+    {K : ID → Option LinAtom} {U : Region} {t : L} {p : L'} (hs : ∀ e ∈ KeyShape.posts σ t, e ∈ KeyShape.posts σ p)
+    (h : KeyS σ K U p) : KeyS σ K U t :=
+  ⟨fun hK => ⟨fun e he => (h.run hK).1 e (hs e he), fun g a a' ha ha' hu => (h.run hK).2 g a a' (hs _ ha) (hs _ ha') hu⟩⟩
+
+variable {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {p : Prod.L α β}
+
+/-- **The open projection of a key-consistent pair.** -/
+theorem fstO_keys (h : KeyS σ K U p) : KeyS σ K U (Prod.L.fstO p) := keys_of_posts (posts_fstO σ p) h
+
+theorem sndO_keys (h : KeyS σ K U p) : KeyS σ K U (Prod.L.sndO p) := keys_of_posts (posts_sndO σ p) h
+
+/-- **The pair with its fields exchanged**: both fields post what the one pair posts, under the same keys. -/
+theorem mk_swap_keys (h : KeyS σ K U p) : KeyS σ K U (Prod.L.mk (Prod.L.sndO p) (Prod.L.fstO p) : Prod.L β α) :=
+  keys_of_posts (fun e he => (List.mem_append.mp he).elim (posts_sndO σ p e) (posts_fstO σ p e)) h
+
+/-- The pair built again from its two projections. -/
+theorem mk_again_keys (h : KeyS σ K U p) : KeyS σ K U (Prod.L.mk (Prod.L.fstO p) (Prod.L.sndO p) : Prod.L α β) :=
+  keys_of_posts (fun e he => (List.mem_append.mp he).elim (posts_fstO σ p e) (posts_sndO σ p e)) h
+
 /-! ### A matched pair (step P12.3, N5, R3)
 
 `match p with | (a, b) => …` over a pair lifts to a match-site unit whose cases are the pair's
