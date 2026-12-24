@@ -21,7 +21,7 @@ Source: `doc/TASK-CA0.md`; `doc/STREAMS.md`. No report. Rules: `doc/CHECKS.md` C
 
 **Tried by hand (23 December).** Eighteen faults put into the policy, the verdict, `ci.yml` and the queue, one at a time: a self-test failed each time. Seven faults put into `agda/` (a wrong theorem, a wrong expected error, a fixture that passes, a link, no source, a deleted pin, a wrong hash): the check failed each time.
 
-**After the first landings (23 December).** PRs 372, 377 and 378 changed Agda only: `changes`, `scripts` and `agda` ran, the four Lean jobs were skipped, and each run took 1.6 minutes, which is now the queue's estimate. The first Lean run after them (PR 373) took the store of `main`'s last Lean landing and compiled no module, so the last decision above needs no more work.
+**After the first landings (23 December).** PRs 372, 377 and 378 changed Agda only: `changes`, `scripts` and `agda` ran, the four Lean jobs were skipped, and each run took 1.6 minutes, which became the queue's estimate (since 24 December 7.5 minutes, `doc/integration/merge-log.md` 3.17: the study has grown). The first Lean run after them (PR 373) took the store of `main`'s last Lean landing and compiled no module, so the last decision above needs no more work.
 
 **In parts (24 December).** With steps CA7 to CA8 the check grew from 7 to 15 minutes, and the queue waits for it at every landing of an Agda change. It is now five parts, which CI runs at the same time; the commands and the verdict are the same (`all green` still needs the whole job `agda`). The part `modules` takes the longest.
 
