@@ -263,6 +263,40 @@ def test_tool_stops(w: World) -> None:
         assert r.verdict.kind == "PERSON", (p, r.verdict)
 
 
+def test_source_beside_source(w: World) -> None:
+    """Both sides add a definition with one name at one place of a source file. No tool would see the double, so it is no JOIN."""
+    p = "Cleap/Bridge/V5Client.lean"
+    a, b = (w.commit(BASELINE, {p: w.read(p) + f"\ndef i29Same : Nat := {n}\n"}) for n in (1, 2))
+    for text_only in (True, False):
+        r = w.look(a, b, text_only=text_only)
+        assert r.facts.conflicted >= {p} and r.verdict.kind == "PERSON" and not r.facts.additive, r.verdict
+
+
+def test_elan(w: World) -> None:
+    """Lean installed by elan: the toolchain is found in the caller's elan home, and elan's own programs, which would download
+    a missing one, are never started."""
+    toolchain = w.read("lean-toolchain").strip()
+    head = w.commit(BASELINE, {"doc/g.md": "g\n"})
+    prefix = subprocess.run(["lean", "--print-prefix"], cwd="/", capture_output=True, text=True, check=True).stdout.strip()
+    with tempfile.TemporaryDirectory() as d:
+        proxies, kept = Path(d, "elan/bin"), Path(d, "elan/toolchains")
+        proxies.mkdir(parents=True)
+        kept.mkdir()
+        for tool in ("elan", "lean", "lake"):
+            (proxies / tool).write_text(f"#!/bin/sh\ntouch {d}/started\nexit 1\n")
+            (proxies / tool).chmod(0o755)
+        path = os.pathsep.join([str(proxies), *(q for q in os.environ["PATH"].split(os.pathsep) if not Path(q, "lean").exists())])
+
+        def ask() -> subprocess.CompletedProcess[str]:
+            return subprocess.run([sys.executable, pf.__file__, "--repo", w.path, "--cache", f"{d}/cache", BASELINE, head],
+                                  env={**os.environ, "PATH": path, "ELAN_HOME": f"{d}/elan"}, capture_output=True, text=True, check=False)
+        r = ask()
+        assert r.returncode == 2 and "downloads nothing" in r.stdout, (r.stdout, r.stderr)
+        (kept / toolchain.replace("/", "--").replace(":", "---")).symlink_to(prefix)
+        r = ask()
+        assert r.returncode == 0 and r.stdout.startswith("CLEAN") and not Path(d, "started").exists(), (r.stdout, r.stderr)
+
+
 def test_line_endings(w: World) -> None:
     """The inventory compares bytes, so a list with another line ending is written again, and that is an edit of every line."""
     r = w.look(BASELINE, w.commit(BASELINE, {EXAMPLES: w.read(EXAMPLES).replace("\n", "\r\n")}))
@@ -292,7 +326,7 @@ def test_person(w: World) -> None:
     first = w.read(f).splitlines()[0]
     a, b = (w.commit(BASELINE, {f: w.read(f).replace(first, first + x, 1)}) for x in (" -- a", " -- b"))
     r = w.look(a, b)
-    assert r.verdict.kind == "PERSON" and r.facts.left == {f} and says(r, f"conflict in {f}, an edit")
+    assert r.verdict.kind == "PERSON" and r.facts.left == {f} and says(r, f"conflict in {f}, where no tool can check a join")
     gone = w.commit(BASELINE, {"Cleap/Bridge/A10Tests.lean": None, "Audit/examples/Cleap.Bridge.A10Tests.entry": None})
     edited = w.commit(BASELINE, {"Cleap/Bridge/A10Tests.lean": w.read("Cleap/Bridge/A10Tests.lean") + "-- x\n"})
     assert w.look(gone, edited).verdict.kind == "PERSON"
@@ -333,7 +367,7 @@ def test_unavailable(w: World) -> None:
         other = git(f"{d}/c", "commit-tree", f"{BASELINE}^{{tree}}", "-p", BASELINE, "-m", "other")
         unavailable(lambda: pf.preflight(f"{d}/c", other, head, cache=w.cache), "git")
         # The programs by which Lean is found, one at a time.
-        for name, text, want in (("none", None, "no `lean`"), ("other", "#!/bin/sh\necho 'Lean (version 4.25.0, x)'\n", "4.25.0")):
+        for name, text, want in (("none", None, "no `lean` and `lake`"), ("other", "#!/bin/sh\necho 'Lean (version 4.25.0, x)'\n", "4.25.0")):
             b = Path(d, name)
             b.mkdir()
             for tool in ("git", "python3"):
@@ -341,7 +375,7 @@ def test_unavailable(w: World) -> None:
             for tool, script in ((t, text) for t in ("lean", "lake") if text is not None):
                 (b / tool).write_text(script)
                 (b / tool).chmod(0o755)
-            r = subprocess.run([sys.executable, pf.__file__, "--json", "--repo", w.path, BASELINE, head], env={**os.environ, "PATH": f"{b}"}, capture_output=True, text=True, check=False)
+            r = subprocess.run([sys.executable, pf.__file__, "--json", "--repo", w.path, BASELINE, head], env={**os.environ, "PATH": f"{b}", "ELAN_HOME": f"{d}/no-elan"}, capture_output=True, text=True, check=False)
             said = json.loads(r.stdout)
             assert r.returncode == 2 and said["verdict"]["kind"] == "UNKNOWN" and want in said["verdict"]["why"][0], (r.stdout, r.stderr)
 
@@ -418,7 +452,7 @@ def test_written_files(w: World) -> None:
 
 
 ALL: Final[tuple[Callable[[World], None], ...]] = (
-    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted, test_headers, test_tool_stops, test_line_endings, test_fault,
+    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted, test_headers, test_tool_stops, test_source_beside_source, test_elan, test_line_endings, test_fault,
     test_unrelated, test_person, test_known_misses, test_unavailable, test_cache_path, test_no_bytecode, test_replay_judges, test_written_files)
 ALONE: Final = (test_base_moves, test_repeat)       # these replace a function, or watch the whole clone
 

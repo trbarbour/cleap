@@ -20,7 +20,7 @@ Offline only. The queue, CI, the checks and every existing script are unchanged.
 `scripts/i29/preflight.py BASE HEAD`:
 
 1. Merges the two as GitHub does, without attributes.
-2. If a file conflicts, makes a trial that keeps the lines of both sides, but only in generated files and in files where both sides only add lines.
+2. If a file conflicts, makes a trial that keeps the lines of both sides, but only in generated files and in the three hand-written lists that the tools check (`Audit/Library.lean`, `Audit/Inventory.lean`, `CleapTests.lean`), where both sides only add lines.
 3. Unpacks the merged tree into a scratch directory and asks **that tree's own tools**: `lake exe inventory` and `scripts/gen-e3-company.py --check`. It also looks for a module that `CleapTests.lean` imports twice.
 4. Lets the tools write there, asks again, and reports.
 
@@ -81,9 +81,11 @@ The conflicting owner came out too: 443 for 446, 460 for 462, 460 and 462 for 46
 | A header that can't be read, in a hand list, an inventory list or a company module | `test_headers` | PERSON; REWRITE if a tool can still make the file | **no** |
 | A file that a tool reads is deleted, so that the tool stops | `test_tool_stops` | PERSON | **no** |
 | A list committed with other line endings | `test_line_endings` | REWRITE | **no** |
+| Both sides add a definition at one place of a source file | `test_source_beside_source` | PERSON, since no tool checks such a join | yes |
 | An Agda or a document change | `test_unrelated` | CLEAN | - |
 | An edit on both sides; changed and deleted; a list that no longer compiles | `test_person` | PERSON | the first two |
 | A commit or its files missing, a head that has landed, no Lean, another Lean | `test_unavailable` | UNKNOWN | - |
+| Lean installed by elan; elan without that toolchain | `test_elan` | found without starting elan; UNKNOWN, and nothing is downloaded | - |
 | `BASE` moves during the run | `test_base_moves` | UNKNOWN | - |
 | Run three times | `test_repeat` | The same bytes, the clone untouched | - |
 
@@ -127,7 +129,7 @@ Whoever adopts this should decide who runs point 1: each thread would need to kn
 
 | Command | Result |
 | --- | --- |
-| `scripts/i29/test_preflight.py` | 24 tests pass, about 90 seconds |
+| `scripts/i29/test_preflight.py` | 26 tests pass, about 100 seconds |
 | `scripts/i29/replay.py` | every frozen case as expected: conflicts, files and answer, about 75 seconds |
 | `MYPYPATH=scripts:scripts/i29 python3 -m mypy --strict scripts/i29/*.py` | no errors |
 | `scripts/check-trace.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh` | pass |

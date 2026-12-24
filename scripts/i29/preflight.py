@@ -54,6 +54,8 @@ E3: Final = frozenset({"Cleap/Bridge/E3CompanyV5.lean", "Cleap/Bridge/E3CompanyV
 E3_TOOL: Final = "scripts/gen-e3-company.py"
 # What the inventory program may write, for the textual check, which can't ask it. A test holds this to the program's own list.
 INVENTORY_WRITES: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAllImports.lean", "Cleap/Bridge/E5Fixtures.lean"})
+# The hand-written lists that the tools check. Only here can a trial that keeps both sides show anything.
+HAND_LISTS: Final = frozenset({"Audit/Inventory.lean", "Audit/Library.lean", "CleapTests.lean"})
 # Read from the base when the program is built: the program says that it reads its examples from the entry files and never from here.
 COMPILED_LIST: Final = "Audit/InventoryExamples.lean"
 BUILD_FILES: Final = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
@@ -93,7 +95,7 @@ class Tools:
 @dataclass(frozen=True)
 class Facts:
     conflicted: frozenset[str]         # in GitHub's merge
-    additive: frozenset[str]           # of these, where both sides only add lines
+    additive: frozenset[str]           # of these, the hand-written lists where both sides only add lines
     left: frozenset[str]               # still conflicted when the lines of both sides are kept
     tools: Tools | str | None          # a string: why they couldn't be asked; None: not asked (--text)
 
@@ -106,11 +108,11 @@ class Verdict:
 
 
 def judge(f: Facts) -> Verdict:
-    assert f.additive <= f.conflicted and f.left <= f.conflicted
+    assert f.additive <= f.conflicted & HAND_LISTS and f.left <= f.conflicted
     inventory = f.tools.inventory_writes if isinstance(f.tools, Tools) else INVENTORY_WRITES
     written = inventory | E3
     hand = f.conflicted - written
-    why = [f"conflict in {p}" + ("" if p in written else ", where both sides only add" if p in f.additive else ", an edit") for p in sorted(f.conflicted)]
+    why = [f"conflict in {p}" + ("" if p in written else ", where both sides only add" if p in f.additive else ", an edit" if p in HAND_LISTS else ", where no tool can check a join") for p in sorted(f.conflicted)]
     if isinstance(f.tools, Tools):
         why += list(f.tools.before)
     if hand - f.additive or f.left:
@@ -242,13 +244,31 @@ def closure(repo: Repo, tree: str, base: str) -> dict[str, str]:
     return out
 
 
-def lake(tree: str, *args: str) -> subprocess.CompletedProcess[str]:
-    if shutil.which("lake") is None:
-        raise Unavailable("no `lake` on the PATH: the lists weren't generated")
+def lean_env(tree: str) -> dict[str, str]:
+    """The environment of `lean` and `lake` for the tree's toolchain. Elan's own `lean` finds its toolchains through the caller's
+    HOME and downloads what is missing, so it is never run: an installed toolchain is looked up where elan keeps it."""
+    name = Path(tree, "lean-toolchain").read_text().strip()
+    env = {**quiet_env(tree), "LAKE_NO_CACHE": "1"}
+    home = Path(os.environ.get("ELAN_HOME") or Path.home() / ".elan")
+    installed = home / "toolchains" / name.replace("/", "--").replace(":", "---") / "bin"
+    if (installed / "lean").exists():
+        env["PATH"] = f"{installed}{os.pathsep}{env['PATH']}"
+    found = shutil.which("lean", path=env["PATH"])
+    if found is None or shutil.which("lake", path=env["PATH"]) is None:
+        raise Unavailable(f"no `lean` and `lake` for {name} on the PATH: the lists weren't generated")
+    if Path(found).with_name("elan").exists():
+        raise Unavailable(f"elan has no {name} installed, and this check downloads nothing: the lists weren't generated")
+    said = in_time(["lean", "--version"], tree, env)
+    if f"version {name.rsplit(':v', 1)[-1]}," not in said.stdout:
+        raise Unavailable(f"{name} isn't here: {(said.stdout or said.stderr).strip()[:120]}")
+    return env
+
+
+def in_time(command: list[str], tree: str, env: Mapping[str, str]) -> subprocess.CompletedProcess[str]:
     try:
-        return subprocess.run(["lake", *args], cwd=tree, env={**quiet_env(tree), "LAKE_NO_CACHE": "1"}, capture_output=True, text=True, check=False, timeout=LIMIT_S)
-    except subprocess.TimeoutExpired as e:
-        raise Unavailable(f"lake {args[0]} took more than {LIMIT_S} s") from e
+        return subprocess.run(command, cwd=tree, env=env, capture_output=True, text=True, check=False, timeout=LIMIT_S)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise Unavailable(f"{command[0]}: {e}") from e
 
 
 class Broken(Exception):
@@ -276,11 +296,7 @@ def build(repo: Repo, tree: str, base: str, named: Mapping[str, str], kept: str,
     with tempfile.TemporaryDirectory(prefix="i29-build-", dir=repo.scratch) as d:
         repo.extract(tree, d, *named)
         Path(d, COMPILED_LIST).write_text(repo.text(base, COMPILED_LIST))
-        version = subprocess.run(["lean", "--version"], cwd=d, env=quiet_env(d), capture_output=True, text=True, check=False) if shutil.which("lean") else None
-        want = Path(d, "lean-toolchain").read_text().strip().rsplit(":v", 1)[-1]
-        if version is None or f"version {want}," not in version.stdout:
-            raise Unavailable(f"Lean {want} isn't here: {'no `lean` on the PATH' if version is None else (version.stdout or version.stderr).strip()[:120]}")
-        r = lake(d, "build", "inventory")
+        r = in_time(["lake", "build", "inventory"], d, lean_env(d))
         if r.returncode != 0:
             said = [l for l in (r.stdout + r.stderr).splitlines() if "error" in l]
             if tree != base:
@@ -295,10 +311,7 @@ def build(repo: Repo, tree: str, base: str, named: Mapping[str, str], kept: str,
 
 
 def run_tool(tree: str, *command: str) -> tuple[int, tuple[str, ...]]:
-    try:
-        r = subprocess.run(command, cwd=tree, env=quiet_env(tree), capture_output=True, text=True, check=False, timeout=LIMIT_S)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        raise Unavailable(f"{command[0]}: {e}") from e
+    r = in_time([*command], tree, quiet_env(tree))
     return r.returncode, tuple((r.stdout + r.stderr).replace(tree + "/scripts/../", "").replace(tree + "/", "").splitlines())
 
 
@@ -394,7 +407,7 @@ def preflight(path: str, base_ref: str, head_ref: str, *, text_only: bool = Fals
             raise Unavailable(f"{head[:10]} is in the base already: a stale head, nothing to refresh")
         tree, conflicted = repo.merge(base, head)
         ours, theirs = repo.changed(since, head), repo.changed(since, base)
-        additive = frozenset(p for p in conflicted if p in ours and p in theirs and ours[p][1] == theirs[p][1] == 0)
+        additive = frozenset(p for p in conflicted & HAND_LISTS if p in ours and p in theirs and ours[p][1] == theirs[p][1] == 0)
         left: frozenset[str] = frozenset()
         written = INVENTORY_WRITES | E3
         if conflicted:

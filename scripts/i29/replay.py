@@ -33,7 +33,7 @@ CASES: Final = Path(__file__).with_name("cases.json")
 BASELINE: Final = "b3d205366e05fb6bdd29e8cdbfbea76871676dc2"
 SECTIONS: Final = ("3.16", "3.17")
 DAY: Final = "2026-12-24T"
-LISTS: Final = pf.INVENTORY_WRITES | pf.E3 | {"Audit/Library.lean", "Audit/Inventory.lean", "CleapTests.lean"}
+LISTS: Final = pf.INVENTORY_WRITES | pf.E3 | pf.HAND_LISTS
 
 
 @dataclass(frozen=True)
