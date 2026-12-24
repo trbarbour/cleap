@@ -154,8 +154,8 @@ def walkF : Nat → List String → Expr → Expr → MetaM (Option Stop)
       walkF fuel ("the second field" :: path) ts[k - 1]! us[k - 1]!
     else if ct == ``_root_.Bool.L.choice || ct == ``Prod.L.choice then
       let k := ts.size
-      unless (← isDefEq ts[k - 3]! us[k - 3]!) && (← isDefEq ts[k - 2]! us[k - 2]!) do
-        return some (.mismatch path t u)
+      for i in [k - 3, k - 2] do
+        unless ← isDefEq ts[i]! us[i]! do return some (.mismatch path t u)
       for j in [0, 1] do
         let j' := mkNatLit j
         if let some s ← walkF fuel (s!"alternative {j}" :: path) (mkApp ts[k - 1]! j').headBeta

@@ -111,7 +111,7 @@ Lean 4.36.0, four cores, 24 December, on `68e2d39` plus this step.
 | `lake test` | passed: 36,608 declarations, no violations; the two uses of `Classical.choice` are those already on the exception list |
 | `lake exe coverage --repin`, then `lake exe coverage` | 5 new pin files, none changed; then passed: 35,840 pairs in 750 modules, 590 pin files agree |
 | `lake exe inventory` | passed: 811 modules, no excepted edge |
-| `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh` | passed |
+| `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh` | passed on the committed files. Three of them read `git ls-files`, so my first run, before the commit, didn't see the new files; CI then found a guard in `REP2Follows.lean` that `check-guard-order.sh` refuses. I rewrote it, and built that module and its three clients again |
 | `python3 scripts/gen-e3-company.py --check` | passed |
 | `scripts/test-checks.sh a`, `c` | passed (11 and 7 files) |
 | `scripts/test-checks.sh b` | the first nine files passed; the last, `153-I21-value-readers.sh`, objected to a line of `scripts/rep2/measure.lean`, and passed once I had changed it |
