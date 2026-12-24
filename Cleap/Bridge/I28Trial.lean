@@ -260,12 +260,13 @@ def examine (ctx : Name) (known : List (Name × Expr) := []) : MetaM Finding := 
 
 /-- `∀ p, okSite (T p) = true` for one table: what a later context can use as `known`. -/
 def proveTable (T : Name) (known : List (Name × Expr) := []) : MetaM (Option (Expr × Expr)) := do
+  let ty := .forallE `p pathTy (mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool)
+    (mkApp (mkConst ``okSite) (.app (mkConst T) (.bvar 0))) (mkConst ``true)) .default
+  if let some pf := known.lookup T then return some (ty, pf)
   let ((found, reads), left?) ← ((readAll known maxDepth T []).run.run #[]).run none
   let (.ok (), none) := (found, left?) | return none
   let names := reads.toList.map (mkConst ·.table)
   let closed ← closedProof known reads.toList
-  let ty := .forallE `p pathTy (mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool)
-    (mkApp (mkConst ``okSite) (.app (mkConst T) (.bvar 0))) (mkConst ``true)) .default
   let pf := .lam `p pathTy (mkAppN (mkConst ``Closed.all) #[tablesTerm names, closed, .bvar 0, mkConst T,
     ← memOf T names]) .default
   return some (ty, pf)

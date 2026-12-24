@@ -44,10 +44,14 @@ def read(path: str) -> List[Line]:
     return lines
 
 
+def is_family(case: str) -> bool:
+    """Whether a case is a family with a size, listed in CASES or not. Any other case is a context of `library`."""
+    family, _, size = case.partition(" ")
+    return family in ("sites", "calls", "chain") and size.isdigit()
+
+
 def run(path: str, cases: List[str], processes: int, timeout: int) -> None:
-    seen = {(line.case, line.process) for line in read(path)}
-    if any(line.case not in CASES for line in read(path)):
-        seen |= {("library", line.process) for line in read(path) if line.case not in CASES}
+    seen = {(line.case if is_family(line.case) else "library", line.process) for line in read(path)}
     for process in range(processes):
         for case in cases:
             if (case, process) in seen:
@@ -100,10 +104,12 @@ COLUMNS: List[Tuple[str, str, float, int]] = [
 
 
 def show(path: str) -> None:
-    values = collect(read(path))
+    lines = [line for line in read(path) if is_family(line.case)]
+    values = collect(lines)
+    others = sorted({line.case for line in lines} - set(CASES))
     print("| case | proof | outcome | " + " | ".join(c[0] for c in COLUMNS) + " |")
     print("| --- " * (3 + len(COLUMNS)) + "|")
-    for case in CASES:
+    for case in CASES + others:
         for side in ("old", "trial"):
             outcomes = sorted(set(values.get((case, side, "outcome"), [])))
             if outcomes:
@@ -112,7 +118,7 @@ def show(path: str) -> None:
 
 
 def library(path: str) -> None:
-    lines = [line for line in read(path) if line.case not in CASES and line.process == 0]
+    lines = [line for line in read(path) if not is_family(line.case) and line.process == 0]
     values = collect(lines)
     cases = sorted({line.case for line in lines})
     without = [c for c in cases if (c, "both", "outcome") in values]

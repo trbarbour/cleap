@@ -345,6 +345,10 @@ def reuse : MetaM MessageData := do
   let some (ty, pf) ← proveTable ``pay.ctxR | throwError "pay.ctxR has no theorem"
   Cleap.Meta.PairGen.addGenTheorem `payOk ty pf
   let known := [(``pay.ctxR, mkConst `payOk)]
+  -- Asked again for the same table, or for its context, the known theorem is the answer.
+  let some (_, again) ← proveTable ``pay.ctxR known | throwError "pay.ctxR has no theorem the second time"
+  unless again.isConstOf `payOk do throwError "pay.ctxR is proved again"
+  let .proved _ ← answer ``pay.ctx `payCtxOk known | throwError "pay.ctx isn't proved from its table's theorem"
   let a ← answer ``twice.ctx `twiceOk known
   let some (.thmInfo t) := (← getEnv).find? `twiceOk | throwError "no theorem"
   let used := t.value.getUsedConstants.filter (·.getString! == "ctxR")
