@@ -10,6 +10,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1. Live-memory statements in the reports of CA10D, CA10F and CA10J | REPORT-CA11I, section 5; REPORT-CA11B, section 5 | `agda/ca11i/recorded/sampling.txt` |
 | 1. Frequent collections are frequent: `-F0.01` in `ca10c/measure.py` and `ca10f/run.py`, whose options `ca10j`, `ca11f` and `ca11h` use | REPORT-CA11I, section 6 | |
 | 2. The answer interface stands apart: `Kics.Outcome` holds the status and the outcome, and `CA9C.Lists` the scores of lists. `Kics.Runtime` and `CA9C.Observers` hand the names on | `agda/ca11a/proposed.patch`, as it stands | `check.sh`, with new `agda/expected/interface-imports.txt`; `ca11d/run.py`, whose requests `x i` and `y i` show labels; the scripts of CA10A, CA10B, CA10E and CA11E |
+| 3. The inventory of audited modules covers all that has landed: 109 lines for the steps CA11A to CA11H and for change 2 | `agda/caf3/gate.py propose`; the classes are those that each step's report gives | `gate.py check --base origin/main`, with the audit |
+| 3. CA11F's program is `CA11F.Program`, under `clients/`, since the audit looks for safe modules there | `agda/caf5/migrate.py move` of step CAF5, at `08727da` | `ca11f/resume.py check` and `support`; two controls below |
 
 ## Decisions, and what was rejected
 
@@ -24,6 +26,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **CA10C's engine `listed` still uses the runtime's `join`**, and so do the programs of CA10B, CA10D and CA10F. Their reports speak of the runtime of their day, and CA10C's profile names its functions. If the runtime's `join` ever changes, repeat their measurements at `fcaae8ca`. This change leaves the runtime alone.
 
 **Trials that have done their work are replayed at a commit that still has the text they change.** `ca11b/demand.py trial` and `ca11i/run.sh proposed` apply patches that change 1 has now applied, so on this tree they stop and say so. Their recorded runs are on `c524fd6a` (REPORT-CA11B, section 9) and on CA11I's base `fed8504`. `ca10j/joint.py trial` needs the runtime's `join` as it was on CA10J's base `fcaae8ca`, and change 1 leaves that alone.
+
+**The class of a module is what its step says, and not what it would pass.** `gate.py propose` calls each safe module core. Fourteen are support by their own reports, and most of these would pass as core too. They read requests, print or count for a measurement. As support they can't come to be under a proof.
 
 ## What was run
 
@@ -42,3 +46,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 2 | `ca11d/run.py` | 765 runs |
 | 2 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. CA11E's `closure.txt` has four lines more, one `Kics.Outcome` for each root |
 | 2 | `caf2/run.sh roots` on the moved modules, those of CA10A and CA11A that changed, and CA11D's six core modules | Exit 0, 18 roots |
+| 3 | `gate.py check --base origin/main` | Passed: 128 core roots, 16 support roots, 198 modules reached. `Agda.Builtin.Strict` is used by `CA10F.Program` and `CA11F.Program` alone |
+| 3 | Control: `Program` back in `ca11f/`, with its line | Refused: "an audited module lies under src/ or clients/" |
+| 3 | Control: `CA11F.Meaning` imports `CA11F.Program` | Refused: "is core and imports CA11F.Program, which is executable support" |
+| 3 | `ca11f/resume.py check`, `support` | 1,612 runs; the same imports as before the move, with `CA11B.Strict` from change 1 |
