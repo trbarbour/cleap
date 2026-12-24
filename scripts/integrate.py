@@ -1321,7 +1321,7 @@ def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
 # ---------------------------------------------------------------------------------------------------------------
 # I11 K6: the next change built early, in shadow. The run is of .github/workflows/shadow.yml, which a push to
 # `shadow/**` starts. It publishes a store under a name of its own. The next change's own run restores it when the tree
-# it tests is the very tree built early (CB3; the rule is `early_refusal` in scripts/store-artifact.py). The queue itself
+# it tests is the very tree built early, or differs from it in documentation only (CB3; the rule is `early_refusal` in scripts/store-artifact.py). The queue itself
 # never looks at the build's result.
 
 SHADOW_PREFIX: Final = "shadow/"
