@@ -26,7 +26,7 @@ Source: [CA13F](../TASK-AGDA-PARALLEL-502.md#ca13f), started on Tim's word of 24
 
 The classes are those of [ARCHITECTURE.md](../ARCHITECTURE.md#agda-audit-classes-and-strictness).
 
-**Verified core**, all twelve modules under `agda/clients/CA13F/`: `Spec`, `Wrong`, `Reference`, `Look`, `Requests`, `Elaborated`, `Reified`, `Lifted`, `Meaning`, `Observed`, `Binders`, `Mistaken`. Each has the header `--safe --cubical-compatible` and is checked with `-W error`. ROOTS
+**Verified core**, all twelve modules under `agda/clients/CA13F/`: `Spec`, `Wrong`, `Reference`, `Look`, `Requests`, `Elaborated`, `Reified`, `Lifted`, `Meaning`, `Observed`, `Binders`, `Mistaken`. Each has the header `--safe --cubical-compatible` and is checked with `-W error`. `agda/caf2/run.sh roots` accepts all twelve together (exit 0, 4 minutes). They reach 55 project modules, and of Agda's own `Bool Char Equality Float Int List Maybe Nat Reflection Sigma String Unit Word` and `Agda.Primitive`, all on the core's list. None is excluded.
 
 **Executable support:** none. Nothing is compiled and nothing is timed.
 

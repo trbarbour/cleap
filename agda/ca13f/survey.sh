@@ -7,7 +7,7 @@
 # client and refusal of the study except this step's own, what scripts/check.sh asks: is it accepted, or refused with
 # its own error and reason? It doesn't stop at the first that isn't, as check.sh does. <file> gets one line for each
 # file whose verdict is no longer the right one, with the place and the text of the error; the last line counts them.
-# Nothing is written into the checkout. About 15 minutes for a fault that nothing notices early.
+# Nothing is written into the checkout. About 25 minutes on one processor.
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 [ $# = 2 ] || { echo "usage: survey.sh <fault> <file>" >&2; exit 2; }
