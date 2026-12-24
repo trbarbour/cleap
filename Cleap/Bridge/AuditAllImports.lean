@@ -176,6 +176,8 @@ import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.M10Client
 import Cleap.Bridge.M10Tests
+import Cleap.Bridge.M11Client
+import Cleap.Bridge.M11Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
