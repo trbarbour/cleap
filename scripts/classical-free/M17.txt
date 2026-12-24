@@ -1,0 +1,2 @@
+# Step M17 (doc/TASK-LEAN-AFTER-476.md): the table, then sums of the guards, then sums with the value's equation, and its proofs.
+Cleap/Bridge/M17Both.lean

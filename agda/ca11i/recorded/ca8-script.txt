@@ -1,0 +1,27 @@
+check: plain client                                          26.92 s (26.92 to 26.92)    1587 MB
+check: core proof and consumer                              113.63 s (113.63 to 113.63)    2221 MB
+check: certified client in the core                         118.16 s (118.16 to 118.16)    2044 MB
+check: separate proof                                       111.53 s (111.53 to 111.53)    1940 MB
+check: client with evidence                                 105.23 s (105.23 to 105.23)    2021 MB
+generate Haskell: MainSearchPlain                             1.49 s (1.49 to 1.49)     206 MB
+GHC and linking: MainSearchPlain                              7.01 s (7.01 to 7.01)     255 MB
+MainSearchPlain: 39 modules, 1105821 bytes of Haskell, 2068184 bytes of program
+  Agda.Builtin.Bool Agda.Builtin.Char Agda.Builtin.Equality Agda.Builtin.Float Agda.Builtin.IO Agda.Builtin.Int Agda.Builtin.List Agda.Builtin.Maybe Agda.Builtin.Nat Agda.Builtin.Reflection Agda.Builtin.Sigma Agda.Builtin.String Agda.Builtin.Unit Agda.Builtin.Word Agda.Primitive Asking Interact Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Certify Link.Follow Link.Read Link.Reify Link.States MainSearchPlain Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Search.Programs SearchPlain
+run u 2 2: MainSearchPlain                                    0.00 s (0.00 to 0.00)      16 MB
+run u 600 600: MainSearchPlain                                0.30 s (0.29 to 0.41)      16 MB
+run u 1500 1500: MainSearchPlain                              5.56 s (5.11 to 5.87)      62 MB
+generate Haskell: MainSearchCertified                         3.58 s (3.58 to 3.58)     289 MB
+GHC and linking: MainSearchCertified                         11.90 s (11.90 to 11.90)     290 MB
+MainSearchCertified: 55 modules, 1961553 bytes of Haskell, 2696216 bytes of program
+  Agda.Builtin.Bool Agda.Builtin.Char Agda.Builtin.Equality Agda.Builtin.Float Agda.Builtin.IO Agda.Builtin.Int Agda.Builtin.List Agda.Builtin.Maybe Agda.Builtin.Nat Agda.Builtin.Reflection Agda.Builtin.Sigma Agda.Builtin.String Agda.Builtin.Unit Agda.Builtin.Word Agda.Primitive Asking Interact Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate MainSearchCertified Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo SearchCertified Translated
+run u 2 2: MainSearchCertified                                0.00 s (0.00 to 0.00)      16 MB
+run u 600 600: MainSearchCertified                            0.30 s (0.30 to 0.30)      16 MB
+run u 1500 1500: MainSearchCertified                          4.54 s (4.50 to 4.55)      63 MB
+generate Haskell: MainSearchWithEvidence                      5.62 s (5.62 to 5.62)     466 MB
+GHC and linking: MainSearchWithEvidence                      13.19 s (13.19 to 13.19)     434 MB
+MainSearchWithEvidence: 63 modules, 2008837 bytes of Haskell, 2072600 bytes of program
+  Agda.Builtin.Bool Agda.Builtin.Char Agda.Builtin.Cubical.Equiv Agda.Builtin.Cubical.HCompU Agda.Builtin.Cubical.Path Agda.Builtin.Cubical.Sub Agda.Builtin.Equality Agda.Builtin.Float Agda.Builtin.FromNat Agda.Builtin.FromNeg Agda.Builtin.IO Agda.Builtin.Int Agda.Builtin.List Agda.Builtin.Maybe Agda.Builtin.Nat Agda.Builtin.Reflection Agda.Builtin.Sigma Agda.Builtin.String Agda.Builtin.Unit Agda.Builtin.Word Agda.Primitive.Cubical Agda.Primitive Asking Interact Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate MainSearchWithEvidence Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo SearchWithEvidence Translated Univalence.Searched
+run u 2 2: MainSearchWithEvidence                             0.00 s (0.00 to 0.00)      16 MB
+run u 600 600: MainSearchWithEvidence                         0.31 s (0.31 to 0.31)      16 MB
+run u 1500 1500: MainSearchWithEvidence                       4.81 s (4.55 to 6.23)      62 MB
+launcher's own peak at the end: 16716 KiB

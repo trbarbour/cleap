@@ -1,0 +1,44 @@
+a request that is refused: 11.9 MiB resident, which bounds from below what can be seen
+request | join | way | resident MiB, default flags | live MB, sampled | collections in that run
+uv 600 600 | strict | two inserts | 16.1 | 4.48 | 150
+uv 600 600 | strict | one path | 17.5 | 4.48 | 237
+uv 600 600 | strict | both at once | 18.0 | 4.48 | 270
+uv 600 600 | waiting | two inserts | 11.9 | 0.22 | 562
+uv 600 600 | waiting | one path | 11.9 | 0.26 | 777
+uv 600 600 | waiting | both at once | 11.9 | 0.30 | 652
+tv 128 129 | strict | two inserts | 27.1 | 10.58 | 282
+tv 128 129 | strict | one path | 26.7 | 10.59 | 385
+tv 128 129 | strict | both at once | 27.0 | 10.60 | 326
+tv 128 129 | waiting | two inserts | 13.1 | 2.48 | 871
+tv 128 129 | waiting | one path | 13.1 | 2.48 | 1183
+tv 128 129 | waiting | both at once | 13.2 | 2.48 | 1004
+dv 100000 3 | strict | two inserts | 28.7 | 11.23 | 97
+dv 100000 3 | strict | one path | 53.3 | 17.59 | 255
+dv 100000 3 | strict | both at once | 60.2 | 24.00 | 364
+dv 100000 3 | waiting | two inserts | 28.7 | 11.23 | 97
+dv 100000 3 | waiting | one path | 53.3 | 17.59 | 255
+dv 100000 3 | waiting | both at once | 60.0 | 24.00 | 364
+xv 10000 200 | strict | two inserts | 11.8 | 0.11 | 10
+xv 10000 200 | strict | one path | 11.9 | 0.11 | 11
+xv 10000 200 | strict | both at once | 11.8 | 0.11 | 11
+xv 10000 200 | waiting | two inserts | 11.9 | 0.13 | 11
+xv 10000 200 | waiting | one path | 11.8 | 0.12 | 12
+xv 10000 200 | waiting | both at once | 11.8 | 0.12 | 12
+hv 10000 1 | strict | two inserts | 12.0 | 1.13 | 31
+hv 10000 1 | strict | one path | 14.4 | 1.71 | 1723
+hv 10000 1 | strict | both at once | 15.2 | 2.03 | 2718
+hv 10000 1 | waiting | two inserts | 12.1 | 1.13 | 31
+hv 10000 1 | waiting | one path | 14.4 | 1.71 | 1723
+hv 10000 1 | waiting | both at once | 15.2 | 2.03 | 2718
+wv 1000 65 | strict | two inserts | 18.9 | 7.25 | 73
+wv 1000 65 | strict | one path | 15.1 | 4.30 | 134
+wv 1000 65 | strict | both at once | 17.0 | 4.35 | 121
+wv 1000 65 | waiting | two inserts | 19.2 | 7.30 | 73
+wv 1000 65 | waiting | one path | 14.6 | 4.31 | 138
+wv 1000 65 | waiting | both at once | 16.0 | 4.35 | 122
+wv 10000 65 | strict | two inserts | 126.1 | 69.38 | 117
+wv 10000 65 | strict | one path | 82.1 | 42.13 | 615
+wv 10000 65 | strict | both at once | 87.1 | 42.46 | 951
+wv 10000 65 | waiting | two inserts | 129.0 | 71.92 | 118
+wv 10000 65 | waiting | one path | 70.0 | 42.14 | 615
+wv 10000 65 | waiting | both at once | 74.1 | 42.50 | 945

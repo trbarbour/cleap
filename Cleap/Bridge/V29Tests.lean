@@ -1,4 +1,5 @@
 import Cleap.Bridge.V28Tests
+import Cleap.Bridge.V29Write
 
 /-!
 # Cleap.Bridge.V29Tests: the rest of a unit, with the class's own checks switched off (step V29.3)
@@ -47,7 +48,7 @@ def decide (c : Checks) (u : Subject) : MetaM Found := withoutModifyingEnv do
 /-- Production's checker for a unit, with these checks. -/
 def checker (c : Checks) (u : Subject) : G3Checker where
   obligation _ := do G3Reading.ofStated (← V24Decide.stated (← decide c u) (← (oblType u).run'))
-  write _ := V29Write.write u
+  write _ := V31Write.write u
   propose _ := return u.unit ++ `occObl
 
 /-- The first line of the answer for the unit `same`. -/
