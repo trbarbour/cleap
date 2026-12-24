@@ -53,6 +53,11 @@ class Change:
     blocked: str | None = None         # the integrator's `--blocked`, or a conflict
     authorised: bool = True            # Tim's standing word covers it, and no hold is on it
     rebuilds: frozenset[str] | None = frozenset()   # modules that Lake rebuilds for it, on the graph of the pair's tree
+    same_change: frozenset[str] = frozenset()       # earlier commits that differ from the head by clean refreshes alone
+                                                    # (integrate.frozen_and_after): their review is the head's
+
+    def reviewed(self) -> bool:
+        return self.review is not None and self.review.clean and self.review.commit in self.same_change | {self.head}
 
 
 @dataclass(frozen=True)
@@ -65,9 +70,10 @@ class Rules:
 TODAY: Final = Rules(own_scripts=False)       # B2 of step I8 as it stands, but for its refusal of every Agda change
 PROPOSED: Final = Rules(own_scripts=True)     # needs Tim's decision
 
-# What decides how the Agda check judges: its scripts, pin and accepted answers, files at the root of agda/, and a library file in
-# a directory that it copies. A study's own library file, beside its own runs in agda/<code>/, is none of these.
-AGDA_CHECK: Final = re.compile(r"^agda/(scripts/|expected/|newer/|[^/]*$|(src|clients|test|driver)/(.*/)?[^/]*\.agda-lib$)")
+# What decides how the Agda check judges: its scripts, pin and accepted answers, files at the root of agda/, and whatever isn't an
+# Agda module in a directory that it copies (library files; the clients' accepted answers, clients/expected.txt and search.txt).
+# A study's own files, beside its own runs in agda/<code>/, are none of these.
+AGDA_CHECK: Final = re.compile(r"^agda/(scripts/|expected/|newer/|[^/]*$|(src|clients|test|driver)/(.*/)?[^/]*(?<!\.agda)$)")
 OWN_DIRECTORY: Final = re.compile(r"^(scripts/[^/]+/)")
 
 
@@ -77,7 +83,7 @@ def excluded(path: str, own: frozenset[str], rules: Rules) -> str | None:
     if kind in ("shared", "unknown"):
         return f"{kind} path"
     if AGDA_CHECK.match(path):
-        return "Agda check, pin or library file"
+        return "Agda check, pin, library file or accepted answers"
     m = OWN_DIRECTORY.match(path)
     if rules.own_scripts and m is not None and m.group(1) in own:
         return None
@@ -102,8 +108,10 @@ def eligible(a: Change, b: Change, *, base_red: str | None, front: int, overtake
              conflicted: frozenset[str] = frozenset(), own: frozenset[str] = frozenset(), rules: Rules = TODAY,
              tried: Iterable["Binding"] = ()) -> Eligible | Refused:
     """Every reason that applies. `front`: the change whose turn it is. `overtaken`: the changes that the other one would
-    pass and that were passed once already. `conflicted`: paths that git can't merge in the pair's tree."""
+    pass and that were passed once already. `conflicted`: paths that git can't merge in the pair's tree. `tried`: the
+    candidates that were dropped; a head that was in one is tested alone (B7), with any partner refused."""
     why: list[str] = []
+    dropped = tuple(tried)
     streams = {change_routes.suites(c.files) for c in (a, b)}
     if streams != {change_routes.LEAN, change_routes.AGDA}:
         why.append("not one Lean and one Agda change")
@@ -114,8 +122,10 @@ def eligible(a: Change, b: Change, *, base_red: str | None, front: int, overtake
     if overtaken:
         why.append(f"a second overtake of {', '.join(f'#{n}' for n in sorted(overtaken))}")
     for c in (a, b):
-        if c.review is None or not c.review.clean:
-            why.append(f"#{c.pr}: no clean review")
+        if not c.reviewed():
+            why.append(f"#{c.pr}: no clean review of its head")
+        if any(c.head in (t.lean.head, t.agda.head) for t in dropped):
+            why.append(f"#{c.pr}: was in a pair that was dropped, so it is tested alone")
         if not c.own_checks_green:
             why.append(f"#{c.pr}: its own checks aren't green")
         if c.draft or not c.authorised:
@@ -137,8 +147,6 @@ def eligible(a: Change, b: Change, *, base_red: str | None, front: int, overtake
             why.append(f"#{d.pr} touches {sorted(str(m) for m in hit)[0]}, which depends on #{c.pr}")
     if conflicted:
         why.append(f"a conflict in {sorted(conflicted)[0]}")
-    if any({t.lean.head, t.agda.head} == {a.head, b.head} for t in tried):
-        why.append("this very pair was tried already")
     if why:
         return Refused(tuple(why))
     lean, agda = (a, b) if change_routes.suites(a.files) == change_routes.LEAN else (b, a)
@@ -242,8 +250,8 @@ def bind(base: str, pair: Eligible, tip: str, cwd: str | None = None) -> Binding
     changed = integrate.tree_diff(base, tip, cwd=cwd)
     assert changed == pair.lean.files | pair.agda.files, "the tip changes other paths than the two changes"
     assert change_routes.suites_for("pull_request", changed) == change_routes.EVERYTHING, "a suite would be left out"
-    parts = [Part(c.pr, c.head, c.review) for c in (pair.lean, pair.agda) if c.review is not None and c.review.clean]
-    assert len(parts) == 2, "a change without a clean review"
+    parts = [Part(c.pr, c.head, c.review) for c in (pair.lean, pair.agda) if c.review is not None and c.reviewed()]
+    assert len(parts) == 2, "a change without a clean review of its head"
     return Binding(base, parts[0], parts[1], tip, integrate.git("rev-parse", f"{tip}^{{tree}}", cwd=cwd),
                    required_checks(integrate.git("show", f"{tip}:{CI}", cwd=cwd)))
 
@@ -360,40 +368,46 @@ Outcome = Literal["landed", "apart", "stopped"]
 
 @dataclass
 class Journal:
-    """Written before an effect, and read at a restart. `end` is final: an ended candidate is never taken up again."""
+    """Written before an effect, and read at a restart. `end` is final: an ended candidate is never taken up again.
+    `cleared`: its branch is gone too, or is left for a person to see. Until then a restart withdraws it again."""
     binding: Binding | None = None
     end: tuple[Outcome, str] | None = None
+    cleared: bool = True
     ended: list[Binding] = field(default_factory=list)
 
     def begin(self, b: Binding) -> None:
-        assert self.binding is None or self.end is not None, "one candidate at a time"
+        assert self.binding is None or (self.end is not None and self.cleared), "one candidate at a time"
         assert b not in self.ended, "an ended candidate"
-        self.binding, self.end = b, None
+        self.binding, self.end, self.cleared = b, None, False
 
-    def close(self, outcome: Outcome, why: str) -> None:
+    def close(self, outcome: Outcome, why: str, *, cleared: bool = False) -> None:
+        """The final decision, before the withdrawal: a crash between the two must not lose it."""
         assert self.binding is not None and self.end is None
         self.ended.append(self.binding)
-        self.end = (outcome, why)
+        self.end, self.cleared = (outcome, why), cleared
 
 
 def advance(hub: Hub, j: Journal) -> tuple[Outcome, str] | None:
-    """One step; None: call again later. Any prefix of it may have happened before: whether the candidate has landed is
+    """One step; None: call again later. The end is decided and written down in one step, and given by the next, which
+    withdraws the candidate; so only what the journal holds is ever carried out. Any prefix of it may have happened before: whether the candidate has landed is
     read from `main` itself, first, so a lost answer or a second delivery does nothing twice."""
     b = j.binding
     assert b is not None, "no candidate"
     if j.end is not None:
+        if not j.cleared:
+            hub.withdraw(b)
+            j.cleared = True
         return j.end
     done = hub.landing_of(b.tip)
     if done is not None:
         commit, parents, tree = done
         if parents != (b.base, b.tip) or tree != b.tree:
-            j.close("stopped", f"incident: landed as {commit[:10]} on a main that wasn't tested")
+            j.close("stopped", f"incident: landed as {commit[:10]} on a main that wasn't tested", cleared=True)
         elif not (hub.merged(b.lean.pr) and hub.merged(b.agda.pr)):
             return None     # the host hasn't marked both yet
         else:
-            hub.withdraw(b)
             j.close("landed", commit)
-        return j.end
+        return None
     act = decide(b, hub.look(b))
     if isinstance(act, Land):
         assert act.binding == b
@@ -401,6 +415,5 @@ def advance(hub: Hub, j: Journal) -> tuple[Outcome, str] | None:
     elif isinstance(act, Wait):
         hub.publish(b)
     else:
-        hub.withdraw(b)
         j.close("apart" if isinstance(act, Apart) else "stopped", act.why)
-    return j.end
+    return None

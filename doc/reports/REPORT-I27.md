@@ -21,14 +21,14 @@ Offline only. The live queue, CI, the routing and the integration rules are unch
 | Condition | From |
 | --- | --- |
 | One change needs the Lean suite only, the other the Agda suite only | `scripts/change_routes.py` |
-| Each has its own green run, a clean review of its head and authorisation; no draft, no hold, nothing that blocks it | B1 of step I8 |
+| Each has its own green run, a clean review of its head (or of a commit from which only clean refreshes lead to it, as in the queue) and authorisation; no draft, no hold, nothing that blocks it | B1 of step I8 |
 | `main` isn't red | K8 |
 | One of the two is the change whose turn it is, and nobody waits for a partner | B1; the order of step I11 |
 | The other doesn't pass a change that was passed once already | K3 of step I11 |
 | No common path, documents included; no conflict with `main` or with each other, not even in a generated list | B2; the brief |
 | No workflow, routing, queue, toolchain or audit file; not near the root (250 modules); not the memo comparison's paths | B2, `scripts/integrate.py`; CM1 |
-| **New:** not the Agda check's scripts, pin, accepted answers or shared library files | B2 knows no Agda classes |
-| The two weren't tried as a pair before | B7 |
+| **New:** not the Agda check's scripts, pin, accepted answers (`agda/expected/`, and the clients' `expected.txt` and `search.txt`) or shared library files | B2 knows no Agda classes |
+| Neither was in a pair that was dropped: such a change is tested alone | B7 |
 
 Dependence between the streams needs no graph. No Lean job reads `agda/`, the Agda job checks out nothing else, and the policy's self-test holds the workflow to that. The Lean change's rebuild set is still computed on the pair's tree.
 
@@ -69,6 +69,7 @@ Two facts about today's protection, for whoever builds this: it doesn't require 
 | Only an unchanged, fully checked candidate succeeds | `test_decision`: all 3,888 combinations of the conditions | It lands in exactly one |
 | Conflict | `test_conflict`, `test_eligibility` | No candidate; the reason names the file |
 | Partial failure | `test_failure`: one suite red, cancelled or skipped | Dropped for good, even if the check turns green later |
+| Restart while a candidate is being dropped | `test_abandoned`: a crash just before or after the withdrawal, then everything green | The decision was written down first, so the candidate isn't published or landed again |
 | Independent checks afterwards, no verdict transferred | `test_failure`: the queue's real `decide` is asked about each change | It asks for a run of its own on the current `main` |
 | Duplicate delivery and restart | `test_lands`, `test_movement` | One merge, whatever is repeated |
 | `main` moves during the merge request itself | `test_interval` | **Not prevented.** It lands untested, is reported as an incident, never as a success, and stops the queue |
@@ -120,16 +121,16 @@ At other times only one stream had a change that was ready: the round ended with
 
 What isn't recorded is when a thread told the integrator that its change was ready; the log has only the integrator's hold and its end. The four lines about holds, times and slips cover that. The saving stays between 5.0 and 6.5 minutes.
 
-**Red pairs.** A red pair costs its whole run, and then both changes are tested alone. Every pattern of red and green pairs was replayed (44 of them).
+**Red pairs.** A red pair costs its whole run, and then each of its changes is tested alone, with no other partner either. Every pattern of red and green pairs was replayed (8 of them, with at most three pairs).
 
 | Chance that a pair is red | Mean wait | Chance that the round is slower than serial | Runner minutes |
 | ---: | ---: | ---: | ---: |
 | 0% | 47.7 | 0% | 356 |
-| 5% | 48.7 | 10% | 362 |
-| 10% | 49.9 | 20% | 369 |
-| 25% | 54.4 | 47% | 394 |
-| 50% | 66.3 | 81% | 452 |
-| 100% | 126.4 | 100% | 716 |
+| 5% | 49.0 | 10% | 362 |
+| 10% | 50.3 | 19% | 368 |
+| 25% | 54.5 | 44% | 386 |
+| 50% | 61.8 | 75% | 415 |
+| 100% | 77.0 | 100% | 475 |
 
 For scale: since 23 December 16:00, 2 of the 68 runs that followed an ordinary refresh were red. A pair holds two changes, so 5 to 10 percent is a reasonable guess. It is a guess: no pair has ever run.
 
@@ -154,8 +155,8 @@ It would also need code: `admit`, `land_candidate` and the record of a landing i
 
 | Command | Result |
 | --- | --- |
-| `scripts/i27/test_pair.py` | 12 tests pass |
-| `scripts/i27/replay.py`, `scripts/i27/replay.py census` | the figures above, in about 90 and 25 seconds, without network, in a full clone |
+| `scripts/i27/test_pair.py` | 13 tests pass |
+| `scripts/i27/replay.py`, `scripts/i27/replay.py census` | the figures above, in about 40 and 25 seconds, without network, in a full clone |
 | `MYPYPATH=scripts:scripts/i27 python3 -m mypy --strict scripts/i27/*.py` | no errors |
 | `scripts/check-trace.sh`, `check-forbidden.sh`, `check-guard-order.sh` | pass |
 

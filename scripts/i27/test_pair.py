@@ -211,7 +211,7 @@ def settle(hub: FakeHub, j: Journal, events: dict[int, Callable[[FakeHub], None]
         except Crash:
             hub.crash_at = None
         invariant(hub, j)
-        if j.end is not None and k >= max(events, default=0):
+        if j.end is not None and j.cleared and k >= max(events, default=0):
             return
 
 
@@ -219,7 +219,7 @@ def invariant(hub: FakeHub, j: Journal) -> None:
     """`main` holds neither change or both, and what it holds of them is one merge."""
     in_main = {n for n in (LEAN_PR, AGDA_PR) if n in hub.is_merged}
     assert in_main in (set(), {LEAN_PR, AGDA_PR}), "one change landed without the other"
-    assert hub.merges <= 1 and hub.opened <= 2
+    assert hub.merges <= 1 and hub.opened <= 1
     if j.end is not None and j.end[0] == "landed":
         done = hub.landing_of(hub.w.binding.tip)
         assert done is not None and done[1] == (hub.w.base, hub.w.binding.tip) and done[2] == hub.w.binding.tree
@@ -246,9 +246,16 @@ def test_eligibility(w: World) -> None:
     refused("it is the turn of #7", front=7)
     refused("a second overtake of #8", overtaken=frozenset({8}))
     refused("a conflict in", conflicted=frozenset({"doc/D.md"}))
-    refused("tried already", tried=(w.binding,))
+    # After a dropped candidate each change is tested alone (B7): no partner, the old one or another.
+    refused(f"#{LEAN_PR}: was in a pair that was dropped", tried=(w.binding,))
+    refused(f"#{LEAN_PR}: was in a pair that was dropped", b=replace(w.agda, pr=9, head="f" * 40, review=Review("f" * 40, True, "")), tried=(w.binding,))
+    refused(f"#{AGDA_PR}: was in a pair that was dropped", a=replace(w.lean, pr=9, head="f" * 40, review=Review("f" * 40, True, "")), tried=(w.binding,))
     refused("no clean review", a=replace(w.lean, review=None))
     refused("no clean review", b=replace(w.agda, review=Review(w.agda.head, False, "")))
+    # A clean review of another commit is none, unless only clean refreshes lie between.
+    older = replace(w.lean, review=Review("e" * 40, True, ""))
+    refused("no clean review", a=older)
+    assert isinstance(pair.eligible(replace(older, same_change=frozenset({"e" * 40})), w.agda, base_red=None, front=1), pair.Eligible)
     refused("own checks aren't green", b=replace(w.agda, own_checks_green=False))
     refused("on hold", a=replace(w.lean, authorised=False))
     refused("a draft", a=replace(w.lean, draft=True))
@@ -261,9 +268,11 @@ def test_eligibility(w: World) -> None:
                        ("scripts/fixtures/x.json", "data of the checks"), ("lean-toolchain", "toolchain"), ("lakefile.toml", "toolchain"),
                        ("Audit/Library.lean", "audit"), ("Cleap/Meta/AuditChecks.lean", "audit")):
         refused(want, a=files(w.lean, path))
-    for path in ("agda/scripts/check.sh", "agda/toolchain.nix", "agda/cleap-agda.agda-lib", "agda/clients/X/x.agda-lib", "agda/expected/a.txt"):
+    for path in ("agda/scripts/check.sh", "agda/toolchain.nix", "agda/cleap-agda.agda-lib", "agda/clients/X/x.agda-lib", "agda/expected/a.txt",
+                 "agda/clients/expected.txt", "agda/clients/search.txt", "agda/clients/main/table.txt"):
         refused("Agda check", b=files(w.agda, path))
-    assert isinstance(pair.eligible(w.lean, files(w.agda, "agda/x9/x9.agda-lib"), base_red=None, front=1), pair.Eligible)
+    for path in ("agda/x9/x9.agda-lib", "agda/x9/expected.txt", "agda/clients/X/M.agda", "agda/test/refused/X/M.agda"):
+        assert isinstance(pair.eligible(w.lean, files(w.agda, path), base_red=None, front=1), pair.Eligible), path
     # The proposed rule: a directory of the change's own, and only that.
     mine = files(w.lean, "scripts/x/measure.py")
     assert isinstance(pair.eligible(mine, w.agda, base_red=None, front=1, rules=pair.PROPOSED, own=frozenset({"scripts/x/"})), pair.Eligible)
@@ -307,6 +316,7 @@ def test_binding(w: World) -> None:
     extra = commit(w.path, w.binding.tip, {"Cleap/E.lean": "e\n"})
     refused(git(w.path, "commit-tree", f"{extra}^{{tree}}", "-p", f"{w.binding.tip}^1", "-p", w.agda.head, "-m", "x"))   # an edit
     refused(w.binding.tip, pair.Eligible(replace(w.lean, review=None), w.agda))
+    refused(w.binding.tip, pair.Eligible(w.lean, replace(w.agda, review=Review("e" * 40, True, ""))))
 
 
 def test_both_suites(w: World) -> None:
@@ -470,6 +480,46 @@ def test_interval(w: World) -> None:
     assert j.end is not None and j.end[0] == "stopped" and "incident" in j.end[1], j.end
 
 
+def test_abandoned(w: World) -> None:
+    """A crash just before or after the withdrawal, and then every check green on a second attempt, or the finding gone,
+    before the restart: the journal holds the decision, so the candidate is neither published nor landed again."""
+    def second_attempt(h: FakeHub) -> None:
+        h.checks = tuple(replace(c, conclusion="success", attempt=2) for c in h.checks)
+    def finding(h: FakeHub) -> None:
+        h.ci()
+        h.finding = True
+
+    def resolved(h: FakeHub) -> None:
+        h.finding = False
+
+    def red(h: FakeHub) -> None:
+        h.ci({"build": "failure"})
+    for crash in (2, 3):        # the second effect is the withdrawal
+        for spoil, mend in ((red, second_attempt), (finding, resolved)):
+            hub, j = hub_of(w), journal_of(w)
+            assert pair.advance(hub, j) is None and hub.branch == w.binding.tip
+            spoil(hub)
+            hub.crash_at = crash
+            assert pair.advance(hub, j) is None and j.end is not None and j.end[0] == "apart" and not j.cleared
+            try:
+                pair.advance(hub, j)
+            except Crash:
+                hub.crash_at = None
+            else:
+                raise SystemError("no crash")
+            assert (hub.branch is None) == (crash == 3)
+            try:
+                j.begin(replace(w.binding, tip="f" * 40))
+            except AssertionError:
+                pass
+            else:
+                raise SystemError("another candidate was begun before this one was withdrawn")
+            mend(hub)
+            for _ in range(3):
+                assert pair.advance(hub, j) == j.end
+            assert j.cleared and hub.branch is None and hub.opened == 1 and not hub.merges and hub.main == w.base
+
+
 def test_failure(w: World) -> None:
     """A red candidate is dropped for good, and each change needs a run of its own again."""
     for bad in ({"build": "failure"}, {"agda (modules)": "failure"}, {"audit": "cancelled"}, {"self-test (a)": "skipped"}):
@@ -499,7 +549,7 @@ def test_failure(w: World) -> None:
 
 TESTS: Final[tuple[Callable[[World], None], ...]] = (
     test_eligibility, test_own_directories, test_conflict, test_binding, test_both_suites, test_required_checks, test_decision,
-    test_evidence, test_lands, test_movement, test_interval, test_failure)
+    test_evidence, test_lands, test_movement, test_interval, test_abandoned, test_failure)
 
 
 def main() -> int:

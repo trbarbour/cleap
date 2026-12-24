@@ -3,7 +3,7 @@
 
 Reads round-3.17.json beside it and the commits of a full clone. No network. Prints Markdown. Usage:
 
-    scripts/i27/replay.py            the replay, about a minute and a half
+    scripts/i27/replay.py            the replay, under a minute
     scripts/i27/replay.py census     which landings since the Agda stream began could have been in a pair
 
 The replay keeps what was recorded of each change: when it could be chosen, how long its own suite took, and what the queue
@@ -183,14 +183,14 @@ AHEAD: Final = 471     # the integrator put it first, with a reason (the Agda ch
 
 
 def replay(items: list[Item], base: str, sc: Scenario, fails: Callable[[int], bool] = lambda k: False) -> Result:
-    """`fails(k)`: whether the k-th pair is red. A pair that fails costs its whole run and lands nothing; then the front
-    change, and later the other, is tested alone."""
+    """`fails(k)`: whether the k-th pair is red. A pair that fails costs its whole run and lands nothing; then each of its
+    two changes is tested alone, with no other partner either (B7; `tried` of pair.eligible)."""
     waiting = {i.pr: i for i in items}
     landed: dict[int, float] = {}
     passes: dict[int, int] = dict.fromkeys(waiting, 0)
     services: list[tuple[int, ...]] = []
     refusals: list[tuple[int, int, tuple[str, ...]]] = []
-    tried: set[frozenset[int]] = set()
+    alone: set[int] = set()      # the changes of the pairs that failed
     now, main, runner, attempts = 0.0, base, 0.0, 0
     other_files: list[int] = []
 
@@ -206,8 +206,8 @@ def replay(items: list[Item], base: str, sc: Scenario, fails: Callable[[int], bo
         choice = max(now + LOOK, min(map(available, waiting.values())))
         ready = sorted((i for i in waiting.values() if available(i) <= choice), key=age)
         front, partner = ready[0], None
-        others = [i for i in ready if i.stream != front.stream and frozenset({i.pr, front.pr}) not in tried]
-        if sc.pairs and not front.direct and others:
+        others = [i for i in ready if i.stream != front.stream and i.pr not in alone]
+        if sc.pairs and not front.direct and front.pr not in alone and others:
             partner = others[0]
             twice = frozenset(i.pr for i in ready[1:ready.index(partner)] if passes[i.pr] and not sc.second_overtake)
             why = may_pair(main, front, partner, twice, sc.rules) if sc.rules is not None else ()
@@ -221,7 +221,7 @@ def replay(items: list[Item], base: str, sc: Scenario, fails: Callable[[int], bo
             now += sc.overhead + sc.contention
             attempts += 1
             if fails(attempts - 1):
-                tried.add(frozenset(i.pr for i in group))
+                alone.update(i.pr for i in group)
                 services.append((-front.pr, -partner.pr))
                 continue
         now += max(i.after for i in group)
@@ -234,6 +234,8 @@ def replay(items: list[Item], base: str, sc: Scenario, fails: Callable[[int], bo
             del waiting[i.pr]
         other_files += [i.pr for i in group if suite_files(main, i.stream) != suite_files(i.merge, i.stream)]
         services.append(tuple(i.pr for i in group))
+    for n in alone:
+        assert sum(n in map(abs, s) for s in services) == 2, f"#{n}: not one failed pair and then one run of its own"
     return Result(landed, tuple(services), tuple(refusals), runner, tuple(other_files), integrate.git("rev-parse", f"{main}^{{tree}}", cwd=ROOT))
 
 
