@@ -440,6 +440,9 @@ import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
+import Cleap.Tests.REP5Calibration
+import Cleap.Tests.REP5Independent
+import Cleap.Tests.REP5Regressions
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes
