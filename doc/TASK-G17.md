@@ -55,6 +55,15 @@ So G17.1 is narrower than the report suggests: the open projections exist, and o
 | T7 | An unknown behind a guard that is part of the result. Its mutant in front of the guard: the report says which statement tells the two apart |
 | T8 | The scan of step G14 again: what is served now, and no graph lost |
 
+**Added on 24 December,** after [the review of the Lean work](REVIEW-LEAN-THROUGH-413.md). T9 to T11 belong to G17.2, and T12 follows when G17.1 and A12 are both on `main`, with the owner of this step.
+
+| Id | Test |
+| --- | --- |
+| T9 | `let q := free; (q.2, q.1)` in the plain route, with its source theorem (D1 of the report). A choice between two pairs keeps its fields together, and a choice in a field that nobody reads isn't demanded |
+| T10 | A guard that fails, before a fresh unknown: the unknown is never demanded. A guard that holds and an unknown that is used twice behind it: one identity, in scope behind the guard only. Shown on the layered program (E7) |
+| T11 | `IsField` holds from fuel 1 on. At fuel 0 an unknown pair can cut the `match` and not the projection, and the `match` lists one more alternative, which fails. So a statement of equal results names its fuel, and none of equal programs is drawn from an equal graph |
+| T12 | An applied `fun` whose body binds the same name again inside, with a projection in an argument that isn't recursed on. Its supply, the identities of its choices and its graph are those of the program with the variable written. `(id n) \|> fun k => f k` stays refused |
+
 ## Acceptance criteria
 
 1. No program that is lifted now changes its code.
