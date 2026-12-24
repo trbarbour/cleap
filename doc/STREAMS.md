@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. [Start eleven independent assignments](#lean-after-476) following the [review through #474](REVIEW-LEAN-THROUGH-474.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [Start CA11A–I and CAF3 in parallel](#agda-after-ca10j). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
+| Cubical Agda (CA) | [Start CA11A–I, CAF3 and CAF4 in parallel](#agda-after-ca10j). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -72,7 +72,7 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 
 ## Agda after CA10J
 
-[CA10J](reports/REPORT-CA10J.md) closes the previous round. Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [common brief](TASK-AGDA-AFTER-474.md#common-brief). Start all ten from main containing #474. One owner per row, separate worktrees and PRs. If capacity is limited give CAF3, B, H, A and F first access. Run timing sessions separately on a shared host. No thread waits for a sibling.
+[CA10J](reports/REPORT-CA10J.md) closes the previous round. Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [common brief](TASK-AGDA-AFTER-474.md#common-brief). Start the ten CA11/CAF3 assignments from main containing #474. Start [CAF4](TASK-CAF4.md) independently under its own brief. One owner per row, separate worktrees and PRs. If capacity is limited give CAF3, B, H, A and F first access. Run timing sessions separately on a shared host. No thread waits for a sibling.
 
 | Brief | Assignment |
 | --- | --- |
@@ -86,8 +86,9 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 | [CA11H](TASK-AGDA-AFTER-474.md#ca11h) | A bounded change-making query |
 | [CA11I](TASK-AGDA-AFTER-474.md#ca11i) | Repair the memory comparison |
 | [CAF3](TASK-AGDA-AFTER-474.md#caf3) | Prepare a complete proof-root gate |
+| [CAF4](TASK-CAF4.md) | Verify the #6990 example and prepare unsent upstream drafts. Tim decides contact. |
 
-Use the single integration queue. Keep shared changes on disposable copies for this round. The coordinator owns the [subsequent joint review](TASK-AGDA-AFTER-474.md#joint-review-after-landing). These tasks do not depend on Lean or restart CU.
+Use the single integration queue. Keep shared changes on disposable copies for this round. The coordinator owns the [subsequent joint review](TASK-AGDA-AFTER-474.md#joint-review-after-landing). CAF4 does not gate that review. These tasks do not depend on Lean or restart CU implementation.
 
 ## Agda after the joint review
 

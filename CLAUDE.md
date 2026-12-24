@@ -15,6 +15,9 @@ Follow the [briefs](doc/TASK-AGDA-AFTER-474.md). Use separate worktrees,
 branches and PRs. Coordinate benchmark slots. No new Agda task waits for
 another. Keep primary proofs in the compatible core and trial shared changes
 on disposable copies. Join the results after individual review.
+Start [CAF4](doc/TASK-CAF4.md) alongside them in its own worktree. Arrange
+independent replay of the Agda #6990 example. Keep upstream drafts unsent.
+CAF4 does not gate the CA11 review.
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
 Keep experimental toolchains out of the production build. Tim decides changes
