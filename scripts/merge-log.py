@@ -40,6 +40,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Final, Literal
 
 import build_work     # the seconds of work in a build job's log, and the speed of its machine (I23 Y5)
+import early_docs     # how a run says that an early build's tree differs in documents
 import early_build    # what a build job says of an early build (I12 L7)
 import main_checks    # `main`'s own run on a landed commit (I12 L1)
 import integration_record as record   # the events that integrate.py wrote, and the rule of readiness (I11 K1)
@@ -572,10 +573,15 @@ class Pair:
     early_runs: frozenset[int] = frozenset()   # the workflow runs that built it early
 
     @property
+    def fits(self) -> bool:
+        """The run could take it: it is of the very tree, or the job said that only documents differ (CB3)."""
+        return self.exact or (self.told is not None and early_docs.DOCUMENTATION_ONLY in self.told.fetch.why)
+
+    @property
     def like(self) -> list[float]:
         """Q8: how long the ordinary builds took that compiled what this one would have: of the very tree, from the caches
         that hold what landed before (the early build itself; `main`'s own, where it compiled about as much)."""
-        if not self.exact or not self.early_ok or self.early_compiled == 0:
+        if not self.fits or not self.early_ok or self.early_compiled == 0:
             return []
         near = self.main_build_s is not None and abs(self.main_compiled - self.early_compiled) <= 0.1 * self.early_compiled
         return [self.early_build_s] + ([self.main_build_s] if near and self.main_build_s is not None else [])
@@ -594,7 +600,7 @@ class Pair:
     @property
     def there(self) -> bool:
         """L8: a finished store was to be had while the run could still use it."""
-        return self.exact and self.early_ok and self.early_ended is not None and self.early_ended < self.end
+        return self.fits and self.early_ok and self.early_ended is not None and self.early_ended < self.end
 
 
 def saving(p: Pair) -> float:
@@ -659,18 +665,18 @@ def pair_report(pairs: list[Pair], strays: list[float]) -> list[str]:
         f = early_build.Fetch() if p.told is None else p.told.fetch
         why = "" if p.told is None or p.told.outcome == "used" else p.told.fetch.why
         made = (f"{p.early_compiled}" + ("" if p.told is None else f" / {p.told.built_first} / {p.told.built_second}"))
-        rows.append(f"| {p.pr}{' (by hand)' if p.by_hand else ''} | {p.front} | {'yes' if p.exact else 'no'} | {p.fate}{': ' + why if why else ''} | "
+        rows.append(f"| {p.pr}{' (by hand)' if p.by_hand else ''} | {p.front} | {'yes' if p.exact else 'but for documents' if p.fits else 'no'} | {p.fate}{': ' + why if why else ''} | "
                     f"{s(f.lookup_s)} / {s(f.wait_s)} / {s(f.fetch_s)} / {s(f.unpack_s)} | {made} | {minutes(p.end - p.start):.1f} | "
                     f"{s(p.verdict_min)} | {p.early_minutes:.0f} | {p.main_state}, {p.main_minutes:.0f} | "
                     f"{s(None if p.told is None else p.told.whole_s)} | {', '.join(s(x) for x in p.like) or '-'} | "
                     f"{saving(p):+.1f}{' (r)' if p.told is None else ''} |")
-    good = [p for p in pairs if p.exact]
+    good = [p for p in pairs if p.fits]
     replayed = [p for p in pairs if p.told is None]
     fates = [p.fate for p in good]
     lines = ["", "| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / "
              "ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | "
              "start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |", "|" + "---|" * 13, *rows, "",
-             f"Early builds: {len(pairs)} with a run to serve, {len(strays)} without one. Predicted exactly: {len(good)} of {len(pairs)}. "
+             f"Early builds: {len(pairs)} with a run to serve, {len(strays)} without one. Predicted exactly: {sum(p.exact for p in pairs)} of {len(pairs)}, and but for documents {sum(not p.exact for p in good)}. "
              f"There when wanted: {sum(p.there for p in good)} of {len(good)}. Used: {fates.count('used')} of {len(good)}.",
              f"Saved, signed, by estimate: {sum(map(saving, pairs)):+.1f} min in all, for {sum(p.early_minutes for p in pairs) + sum(strays):.0f} runner minutes "
              f"of early builds, {sum(strays):.0f} of them for no run."]
@@ -939,6 +945,12 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     # I13 Q8: one clock, against the ordinary builds of the same tree that compiled about as much.
     clock = replace(used, told=early_build.Told("used", fetched, 60, 30, 4, 0, 0, 100.0), main_build_s=600, main_compiled=41)
     assert clock.like == [420, 600] and replace(clock, main_compiled=9).like == [420] and replace(clock, exact=False).like == []
+    # An early build taken though documents had landed in between (CB3, 24 December) is one that could be used, and was.
+    papers = replace(clock, exact=False, told=replace(clock.told, fetch=replace(fetched, why=early_docs.DOCUMENTATION_ONLY))
+                     if clock.told is not None else None)
+    assert papers.fits and papers.there and papers.fate == "used" and papers.like == clock.like and saving(papers) == saving(clock)
+    said = "\n".join(pair_report([papers, other], []))
+    assert "| but for documents | used |" in said and "exactly: 0 of 2, and but for documents 1. There when wanted: 1 of 1. Used: 1 of 1." in said, said
     # One build is the measure: of two runs of one commit the newest that succeeded, not their sum, nor one that failed.
     def job(n: int, start: str, end: str, how: str) -> dict[str, Any]:
         return {"id": n, "steps": [{"name": "Set up job", "conclusion": "success", "started_at": None, "completed_at": None},
@@ -949,7 +961,7 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     assert "(1 pairs): from +5.3 to +8.3 min." in said and "| 100 | 420, 600 | +5.5 |" in said, said
     text = "\n".join(pair_report([red, used, other, replace(late, by_hand=True)], [12.0]))
     assert "for 48 runner minutes of early builds, 12 of them for no run" in text and "for 7 runner" in "".join(pair_report([], [7.0]))
-    assert "Predicted exactly: 3 of 4. There when wanted: 1 of 3. Used: 1 of 3." in text and "1 so far, no red and no late and no unused one;" in text, text
+    assert "Predicted exactly: 3 of 4, and but for documents 0. There when wanted: 1 of 3. Used: 1 of 3." in text and "1 so far, no red and no late and no unused one;" in text, text
     assert "(by hand)" in text and "| -0.1 (r) |" in text and "| +5.5 |" in text, text
 
 
