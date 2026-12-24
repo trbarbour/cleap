@@ -50,6 +50,8 @@ import Cleap.Tests.I18Client
 import Cleap.Tests.I18Run
 import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
+import Cleap.Tests.I22Client
+import Cleap.Tests.I22Run
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds

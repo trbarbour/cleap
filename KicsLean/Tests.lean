@@ -1,5 +1,6 @@
 import KicsLean.Proofs
 import KicsLean.Completeness
+import KicsLean.SearchExamples
 
 /-!
 # KicsLean.Tests: regression tests T1–T8 (doc/TASK.md)

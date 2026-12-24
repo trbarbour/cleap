@@ -13,7 +13,7 @@ Robinson's algorithm with an occurs check, written for clarity rather than speed
 theorem U here as `UnifySpec`, over maps built by `addBind` from the empty map
 (`Built`). Both were wrong and are removed in step 2c (doc/TASK-2c.md): such maps can be
 ill-scoped, and the statement did not require coherent valuations. What remains of them
-is `built_admits_ill_scoped` below, which records why.
+is `built_admits_ill_scoped` (in `SearchExamples.lean` since step I22), which records why.
 -/
 
 namespace KicsLean.Reference
@@ -134,32 +134,6 @@ def canonicalNames (ts : List Term) : List Term :=
   let vs := (Term.varsList ts).eraseDups
   let σ : Subst := vs.zipIdx.map fun (v, n) => (v, .var (.prog [n]))
   Term.substList σ ts
-
-/-! ## Why `Built` and `UnifySpec` were removed (step 2c)
-
-Step 2b quantified theorem U over maps built by `addBind` from the empty map. That admits
-maps no lifted program builds, because `addBind` accepts bindings in any order: below,
-`addBinds` accepts a sequence that decides `arg 0 x` before `x`, aliases `x` to `y` and
-then decides `y` as 2. The result says that `x`'s argument is zero while `x = y = 2`, so no
-coherent valuation satisfies it, and `wellScoped` rejects it. Theorem U is now stated over
-well-scoped maps and bindings (`Unification.lean`). -/
-
-/-- The variables of the example. -/
-def exX : ID := .prog [7]
-/-- The variables of the example. -/
-def exY : ID := .prog [8]
-
-/-- An ill-scoped binding sequence that `addBinds` accepts. -/
-def illScopedBinds : Binds :=
-  [(.arg 0 exX, .ctor 0 0), (exX, .alias exY), (exY, .ctor 1 1), (.arg 0 exY, .ctor 1 1),
-    (.arg 0 (.arg 0 exY), .ctor 0 0)]
-
-/-- `Built` admitted an unsatisfiable map: `addBinds` from the empty map accepts the
-sequence, and `wellScoped` rejects the result. -/
-theorem built_admits_ill_scoped :
-    ∃ D : DecisionMap, DecisionMap.addBinds [] illScopedBinds = some D ∧
-      DecisionMap.wellScoped D = false :=
-  ⟨_, rfl, by decide⟩
 
 /-- The bindings `a =:= b` collects, for plain terms: `none` if it fails at once. -/
 def bindsOf (a b : N.L) : Option Binds :=
