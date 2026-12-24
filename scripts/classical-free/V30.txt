@@ -1,0 +1,4 @@
+# Step V30 (doc/TASK-LEAN-AFTER-451.md): the premises of refusal G3's exception, tested stage by stage.
+Cleap/Bridge/V30Equations.lean
+Cleap/Bridge/V30Runs.lean
+Cleap/Bridge/V30Tests.lean
