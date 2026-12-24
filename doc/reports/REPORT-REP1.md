@@ -81,4 +81,19 @@ The two source terms and their places; that `Cleap.Source.Trace` runs a program 
 
 ## 9. Commands and outcomes
 
-CHECKS_HERE
+Lean 4.36.0, four cores, 24 December. The build and the checks ran on `102c358` plus this step. `main` has since gained `ddf1ee4`, which changes no Lean file; the self-tests ran on the merge.
+
+| Command | Outcome |
+| --- | --- |
+| `lake build --wfail` | passed, 1822 jobs, no warning |
+| `lake build --no-build --wfail` | passed |
+| `lake test` | passed: 36,377 declarations, no violations; the two uses of `Classical.choice` are those already on the exception list |
+| `lake exe coverage` | passed: 35,705 pairs in 745 modules, 585 pin files agree. This step adds no pin file |
+| `lake exe inventory` | passed: 806 modules, no excepted edge |
+| `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh` | passed |
+| `python3 scripts/gen-e3-company.py --check` | passed |
+| `scripts/test-checks.sh a`, `c` | passed (11 and 7 files) |
+| `scripts/test-checks.sh b` | stopped at `141-CB1-store.sh`, because the machine had no `zstd`. With it installed, that file and the last one, `153-I21-value-readers.sh`, passed; the first eight had passed |
+| `python3 scripts/change_routes.py --self-test`, and the same for `store-artifact.py` and `early_build.py` | passed; the last one only once `zstd` was installed |
+
+Left to CI: the self-tests of the other integration scripts and `mypy`. This step doesn't change those scripts.
