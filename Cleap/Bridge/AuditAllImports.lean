@@ -217,6 +217,9 @@ import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M20Client
 import Cleap.Bridge.M20Linear
 import Cleap.Bridge.M20Tests
+import Cleap.Bridge.M21Client
+import Cleap.Bridge.M21Point
+import Cleap.Bridge.M21Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
