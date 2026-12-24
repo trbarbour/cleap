@@ -6,32 +6,34 @@ All figures are on Lean 4.36.0.
 
 ## 1. Summary
 
-- **Both parts are done.** The build's last step takes 25 seconds less: 62 instead of 87, on one machine.
+- **Both parts are done, but for one decision of the brief (Y3).** The build's last step takes 26 to 39 seconds less: on average 64 instead of 99, on one machine.
 - **No verdict, profile or message changed.** The records of all 36,324 names and types that the audit judges are the same, byte for byte.
-- **One gap is closed.** A constant that isn't declared, met on the way, passed check 3 without a word. It is now a fault that names it. No such constant exists in the tree.
+- **One gap is open.** A constant that isn't declared, met on the way, passes check 3 without a word, as before. Y3 asks for a fault. That is a new reason to refuse, so it is left out here and waits for your decision (section 5).
 - **Landings.** `scripts/merge-log.py` now shows the seconds of work and the speed of the machine beside the clock. In the last round, the machines of the five landings that can be compared differed in speed by a factor of up to 1.55.
-- **For you to decide:** nothing.
+- **For you to decide:** whether the audit gets that new fault. It changes no verdict of today.
 
 ## 2. Check 3 computes a path only for a violation (I23.1)
 
-For each name, `groundsOf` computes the set of axioms that it rests on, and the verdict and the profile are functions of that set. `pathTo` is asked only about an axiom that is going to be reported. The audit of the generated types (`Audit/Types.lean`) had the same loop and got the same change.
+For each name, `axiomsOf` computes the set of axioms that it rests on, and the verdict and the profile are functions of that set. `pathTo` is asked only about an axiom that is going to be reported. The audit of the generated types (`Audit/Types.lean`) had the same loop and got the same change.
 
 **The time,** with only `Cleap.Bridge.AuditAll` built again, alternating, on one machine with 4 cores and nothing else running:
 
-| | First | Second | Mean |
-| --- | --- | --- | --- |
-| Before | 89.5 s | 85.2 s | 87.4 s |
-| After | 64.3 s | 59.6 s | 61.9 s |
+| | First | Second | Third | Fourth | Mean |
+| --- | --- | --- | --- | --- | --- |
+| Before | 104.6 s | 102.0 s | 90.9 s | 97.8 s | 98.8 s |
+| After | 65.2 s | 64.0 s | 65.1 s | 61.5 s | 63.9 s |
+| Saved | 39.4 s | 38.0 s | 25.8 s | 36.3 s | 34.9 s |
 
-That is more than the estimate of 20 seconds. The likely reasons are that more names are audited now and that the estimate left out the generated types; I didn't measure them apart.
+The brief asks for four runs. These are eight, because an earlier trial of four, of the version with the fault of section 5, had given 87 and 62 s. The machine's speed isn't steady, so the saving is a range and not a figure to the second. It is more than the estimate of 20 seconds in every pair. Why it is more, I didn't measure.
 
 **The tests.**
 
 | Id | Result |
 | --- | --- |
 | T1 | `Cleap/Tests/AuditSelfTest/Grounds.lean` keeps the text of check 3 as it was. For ten names, as proofs and as definitions, in both orders, the messages and profiles are equal, 19 messages in each order. Among the ten are two paths to one axiom, an axiom behind a sealed body, one behind a private body, and two axioms |
-| T2 | A proof that names an undeclared constant fails, itself and through another proof. Before, the same proof had no message and the profile `none`. A theorem whose body isn't loaded is taken for an axiom of its own name, so it fails, and no path is asked for before that verdict |
-| T3 | The profiles of 6,992 definitions, 26,717 proofs and 2,615 constants of generated types, before and after: the same file. The axiom sets of the new walk equal those of `axiomsOf` for all 33,709 names, in both orders, and no name is undeclared. CM1 and the comparison of the memos run with the pull request |
+| T2, a missing body | A theorem whose body isn't loaded is taken for an axiom of its own name. So it is outside the profile before anybody asks for a path, and `requireBodies` refuses the whole environment |
+| T2, an undeclared constant | Not done: it goes with Y3 |
+| T3 | The profiles of 6,992 definitions, 26,717 proofs and 2,615 constants of generated types, before and after: the same file. A separate walk over the 33,709 recorded names met no undeclared constant. CM1 and the comparison of the memos run with the pull request |
 | T4 | The table above |
 
 **A theorem instead of a test.** Check 3 first compared the profile with a ceiling and then looked for axioms outside the allowed ones. `Profile.ofAxioms_le` proves that these are one condition, so only the second is left.
@@ -70,10 +72,16 @@ By its raw seconds 395 did more work than 385. At one speed it did less.
 
 ## 4. Where this differs from the brief
 
-- **Y1 names `axiomsOf`.** The verdict uses a second walk of the same kind, `groundsOf`, with a memo of its own. `axiomsOf` answers "no axioms" for an undeclared name. To make it tell them apart would mean editing `Cleap/Meta/Audit.lean`, which the generators import, and nearly everything would be built again. `#audit_cycles` now also compares the two walks.
+- **Y3 is not carried out,** nor its half of T2. See section 5.
 - **The number of names.** The brief says 30,142, from an earlier profile. Now 33,709 names are recorded, and 2,615 constants of types.
 - **A file of its own.** The reading of logs is in `scripts/build_work.py` and not in `merge-log.py`, so that a pair of jobs can be compared by itself.
 
-## 5. Checks
+## 5. Left for your decision: an undeclared constant
+
+`axiomsOf` answers "no axioms" for a name that isn't declared. So a proof that names one, itself or through another proof, gets no message from check 3 and the profile `none`. In an environment made by imports it doesn't happen, because Lean's kernel refuses such a proof. It needs an environment made by hand.
+
+The fault that Y3 asks for is written and tested. It names the constant, gives the proof the profile `beyond`, and changes no verdict of the tree. It is a rule of the audit all the same, so it gets a pull request of its own if you want it.
+
+## 6. Checks
 
 The whole build with `--wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the text checks and the scripts' self-tests pass. `mypy --strict` accepts both scripts. The time in CI is in the pull request.
