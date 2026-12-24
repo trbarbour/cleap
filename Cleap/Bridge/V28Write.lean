@@ -16,9 +16,8 @@ either, which the class's own check has: `Cleap.Bridge.V28Tests` compares the tw
 namespace Cleap.Bridge.V28Write
 
 open Lean Meta Elab Term
-open Cleap.Bridge.V24Decide (Subject)
 open Cleap.Bridge.V24Evidence (elabClosed)
-open Cleap.Meta.PairGen (G3Function G3Written)
+open Cleap.Meta.PairGen (G3Function)
 
 /-- **The arms of a matcher on a Boolean with two delayed lists. Trusted** (U1). `M` is its fuel level and `G` its
 level, both by name alone. A choice and a guard go on with the level, a hole goes to the level below, and a value
@@ -33,7 +32,7 @@ def matcherArms (M G : Name) : TermElabM (List G3Function) := do
   let fuel (c : Name) (body : Term) : TermElabM (Name × Expr) := return (c, ← elabClosed (← `(
     fun (γ : Type) (_ : KicsLean.NonDet γ) (_ : Nat) => $body)) (← mkFreshExprMVar none))
   return [
-    { name := G, arms := [
+    { name := G, on := 6, arms := [
       ← level ``Bool.L.false (← arm (← `(c ()))),
       ← level ``Bool.L.true (← arm (← `(c₁ ()))),
       ← level ``Bool.L.choice (← `(fun (i : KicsLean.ID) (ars : List Nat) (alts : Nat → _root_.Bool.L) =>
@@ -43,16 +42,10 @@ def matcherArms (M G : Name) : TermElabM (List G3Function) := do
       ← level ``Bool.L.guard (← `(fun (g : KicsLean.ID) (cn : KicsLean.Constraint) (x : _root_.Bool.L) =>
         $(← arm (← `(KicsLean.NonDet.guard g cn ($G' k n c c₁ x)))))),
       ← level ``Bool.L.cut (← arm (← `(KicsLean.NonDet.cut)))] },
-    { name := M, arms := [
+    { name := M, on := 2, arms := [
       ← fuel ``Nat.zero (← `(fun (c c₁ : Unit → _root_.List.L γ) (x : _root_.Bool.L) =>
         $G' (fun _ => KicsLean.NonDet.cut) 0 c c₁ x)),
       ← fuel ``Nat.succ (← `(fun (m : Nat) (c c₁ : Unit → _root_.List.L γ) (x : _root_.Bool.L) =>
         $G' (fun t => $M' m c c₁ t) (m + 1) c c₁ x))] }]
-
-/-- **What the class writes for a unit. Trusted**: the arm of its step for this term and this table, and its
-matcher. -/
-def write (u : Subject) (term table : Expr) : MetaM G3Written := do
-  let .str m "L" := u.matcher | throwError "the matcher `{u.matcher}` is not a lifted one"
-  return { arm := ← V27Write.write u term table, functions := ← (matcherArms u.matcher (m ++ `G)).run' }
 
 end Cleap.Bridge.V28Write

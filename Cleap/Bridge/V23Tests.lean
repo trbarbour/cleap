@@ -455,6 +455,12 @@ def both.G {α : Type} [NonDet α] (j : Nat) (k : Supply → _root_.List.L α �
   | .guard g c x => NonDet.guard g c (both.G j k lvl s p x)
   | .cut => NonDet.cut
 
+/-- Its fuel function. -/
+def both.L {α : Type} [NonDet α] (j : Nat) :
+    Nat → Supply → V20Filter.Pred α → _root_.List.L α → _root_.List.L α
+  | 0 => fun s p x => both.G j (fun _ _ => NonDet.cut) 0 s p x
+  | n + 1 => fun s p x => both.G j (fun s t => both.L j n s p t) (n + 1) s p x
+
 /-- Every check's verdict on a level, and the outcome without the exception and with it. -/
 def outcomes (G : Name) : MetaM (List (String × Bool) × List (Option String)) := do
   let fs ← findings G
@@ -492,6 +498,11 @@ def sameSite.G {α : Type} [NonDet α] (k : Supply → V20Filter.Pred α → _ro
   | .hole i => _root_.List.L.narrow i (k s p)
   | .guard g c x => NonDet.guard g c (sameSite.G k lvl s p x)
   | .cut => NonDet.cut
+
+/-- Its fuel function. -/
+def sameSite.L {α : Type} [NonDet α] : Nat → Supply → V20Filter.Pred α → _root_.List.L α → _root_.List.L α
+  | 0 => fun s p x => sameSite.G (fun _ _ _ => NonDet.cut) 0 s p x
+  | n + 1 => fun s p x => sameSite.G (fun s p t => sameSite.L n s p t) (n + 1) s p x
 
 -- Production's check of the supplies finds a call's supply by the level's type (step V24.1), here behind a
 -- type parameter, an instance, a continuation and the fuel. Before that step it read the third argument

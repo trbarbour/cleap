@@ -1,0 +1,6 @@
+# Step REP2 (doc/TASK-REP2.md): a generated query against a supplied source term.
+Cleap/Bridge/REP2Alike.lean
+Cleap/Bridge/REP2Follows.lean
+Cleap/Bridge/E5Fixtures/Follows.lean
+Cleap/Tests/REP2Labels.lean
+Cleap/Tests/REP2Follows.lean

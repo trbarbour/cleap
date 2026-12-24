@@ -110,6 +110,7 @@ import Cleap.Bridge.E5Fixtures.BehindGuard
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.FixedPoint
+import Cleap.Bridge.E5Fixtures.Follows
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.NoSupply
@@ -186,6 +187,9 @@ import Cleap.Bridge.M11Client
 import Cleap.Bridge.M11Tests
 import Cleap.Bridge.M12Client
 import Cleap.Bridge.M12Tests
+import Cleap.Bridge.M13Client
+import Cleap.Bridge.M13Sum
+import Cleap.Bridge.M13Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
@@ -353,6 +357,8 @@ import Cleap.Bridge.V27Tests
 import Cleap.Bridge.V27Write
 import Cleap.Bridge.V28Tests
 import Cleap.Bridge.V28Write
+import Cleap.Bridge.V29Tests
+import Cleap.Bridge.V29Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
@@ -430,6 +436,10 @@ import Cleap.Tests.ProdP4
 import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
+import Cleap.Tests.REP2Follows
+import Cleap.Tests.REP2Labels
+import Cleap.Tests.REP3Boundary
+import Cleap.Tests.REP3Projection
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes
