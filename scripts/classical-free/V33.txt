@@ -1,0 +1,4 @@
+# Step V33 (doc/REVIEW-LEAN-DURING-478.md section 1): both repairs of refusal G3's exception in production.
+Cleap/Bridge/V33Before.lean
+Cleap/Bridge/V33Statement.lean
+Cleap/Bridge/V33Tests.lean
