@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. [Review through #451](REVIEW-LEAN-THROUGH-451.md). [Nine parallel assignments](#lean-work-after-rep1) are ready. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [Start CA10A–G and CAF2 concurrently](#agda-after-the-joint-review). Keep primary claims in the compatible core. Full and erased Cubical evidence remains provisional. | Whether to retain the smaller certificate or change store, pin or host |
+| Cubical Agda (CA) | [Start CA11A–I and CAF3 in parallel](#agda-after-ca10j). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -50,11 +50,30 @@ Leave the production interfaces fixed. Compare experiments after landing. On the
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
 
+## Agda after CA10J
+
+[CA10J](reports/REPORT-CA10J.md) closes the previous round. Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [common brief](TASK-AGDA-AFTER-474.md#common-brief). Start all ten from main containing #474. One owner per row, separate worktrees and PRs. If capacity is limited give CAF3, B, H, A and F first access. Run timing sessions separately on a shared host. No thread waits for a sibling.
+
+| Brief | Assignment |
+| --- | --- |
+| [CA11A](TASK-AGDA-AFTER-474.md#ca11a) | Isolate the answer interface |
+| [CA11B](TASK-AGDA-AFTER-474.md#ca11b) | Measure demand with a stable reference |
+| [CA11C](TASK-AGDA-AFTER-474.md#ca11c) | Compress long decision paths |
+| [CA11D](TASK-AGDA-AFTER-474.md#ca11d) | Make store and scheduler changes commute |
+| [CA11E](TASK-AGDA-AFTER-474.md#ca11e) | Price individual occurrences |
+| [CA11F](TASK-AGDA-AFTER-474.md#ca11f) | Resume a bounded search |
+| [CA11G](TASK-AGDA-AFTER-474.md#ca11g) | Link a generated match to dependent bind |
+| [CA11H](TASK-AGDA-AFTER-474.md#ca11h) | A bounded change-making query |
+| [CA11I](TASK-AGDA-AFTER-474.md#ca11i) | Repair the memory comparison |
+| [CAF3](TASK-AGDA-AFTER-474.md#caf3) | Prepare a complete proof-root gate |
+
+Use the single integration queue. Keep shared changes on disposable copies for this round. The coordinator owns the [subsequent joint review](TASK-AGDA-AFTER-474.md#joint-review-after-landing). These tasks do not depend on Lean or restart CU.
+
 ## Agda after the joint review
 
 **All eight have landed, and the joint step is [reported](reports/REPORT-CA10J.md).** Its section 7 has four decisions for Tim. The plan below is kept as the record of how they were run.
 
-Start **all eight** from main containing #451. Read the [independent assessment](REVIEW-AGDA-THROUGH-451.md). Each thread can develop, submit and land independently. Use separate worktrees, branches and owners. If slots are scarce start A, B, C, D and CAF2 first. Schedule the remaining work as capacity allows. Do not wait for another new branch or import its work.
+The following instructions applied to the completed round. See the [previous assessment](REVIEW-AGDA-THROUGH-451.md).
 
 | Brief | Independent deliverable |
 | --- | --- |
@@ -115,7 +134,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Next investigations
 
-[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim authorised five parallel investigations. They are done and [reviewed together](REVIEW-CA8-CAF1.md). The Cubical evidence is provisional, since [CAF1](reports/REPORT-CAF1.md) reproduced the foundational issues on the pin. The next round trials a core-only search interface and checks the assurance evidence. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
+[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim authorised five parallel investigations. They are done and [reviewed together](REVIEW-CA8-CAF1.md). The Cubical evidence is provisional, since [CAF1](reports/REPORT-CAF1.md) reproduced the foundational issues on the pin. CA10 tested the core interface and CAF2 audited its foundations. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
 
 ### CA — Could we develop CLeaP for production on Agda?
 
@@ -128,6 +147,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | [CA9C](TASK-CA9C.md) | [Reported](reports/REPORT-CA9C.md). Ways to compute a pair are the compatible pairs of ways to compute its sides. In general this is no pullback. |
 | [CAF1](TASK-CAF1.md) | [Reported](reports/REPORT-CAF1.md). All four issues are real on the pin, and no available Agda is free of them. The core isn't exposed. |
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
+| CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
 
 The decision depends on whether the verified implementation can serve real programs at acceptable cost. A separate proof layer may suffice. Record what a client loses if it cannot import a theorem. A general compiler for full Cubical Agda is no prerequisite.
