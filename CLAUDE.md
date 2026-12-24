@@ -11,13 +11,15 @@ under the [dispatch plan](doc/STREAMS.md#lean-work-alongside-501).
 Use their fixed landed baseline. No pending branch is a prerequisite.
 Coordinate timing and submissions across streams. I27, I29 and I30 are offline only.
 The new tasks change neither production nor the integration procedure.
-Keep [CA11, CAF3 and CAF4](doc/STREAMS.md#agda-after-ca10j) with their
-existing owners, including CI fixes and review. Keep upstream drafts unsent.
-Fill free slots from the [Agda dispatch plan](doc/STREAMS.md#independent-agda-work-during-ci).
-Use the [fixed #488 baseline and ownership rules](doc/TASK-AGDA-AFTER-488.md#start-now).
-No task relies on pending work. Keep core proofs compatible, trial shared
-changes on disposable copies and reserve timing slots across both hosts.
-The coordinator owns the later comparisons and inventory reconciliation.
+Keep CA11, CA12 and foundations PRs, CI fixes and review with their owners.
+Keep upstream drafts unsent. Dispatch unclaimed CA13A–I and CAF5 concurrently
+from the [Agda plan](doc/STREAMS.md#agda-work-from-the-landed-ca11-baseline).
+Use the [fixed #500 baseline and ownership rules](doc/TASK-AGDA-PARALLEL-502.md#start-now).
+No dependencies on pending work or siblings. Keep proofs compatible, trial
+shared changes on disposable copies and reserve exclusive timing slots per
+host across streams. Work locally while CI drains. The coordinator controls
+the submission queue, refreshes, later comparisons and inventory reconciliation.
+
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
 Keep experimental toolchains out of the production build. Tim decides changes
