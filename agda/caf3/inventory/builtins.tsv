@@ -1,0 +1,17 @@
+# Agda's own modules that audited modules may import (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Those for core are
+# the list of ../../caf2/src/Roots.hs, and the gate holds the two together. A new one needs a review.
+builtin	Agda.Builtin.Bool	core
+builtin	Agda.Builtin.Char	core
+builtin	Agda.Builtin.Equality	core
+builtin	Agda.Builtin.Float	core
+builtin	Agda.Builtin.Int	core
+builtin	Agda.Builtin.List	core
+builtin	Agda.Builtin.Maybe	core
+builtin	Agda.Builtin.Nat	core
+builtin	Agda.Builtin.Reflection	core
+builtin	Agda.Builtin.Sigma	core
+builtin	Agda.Builtin.String	core
+builtin	Agda.Builtin.Unit	core
+builtin	Agda.Builtin.Word	core
+builtin	Agda.Primitive	core
+builtin	Agda.Builtin.Strict	support	control of evaluation in clients, formatting and measurement
