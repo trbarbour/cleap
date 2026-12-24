@@ -1,0 +1,7 @@
+# Step CAF2. ../gate.py explains the kinds.
+adverse	caf2/claims/ClaimExplicit.agda	--safe --erased-cubical --erasure	the value that a program of caf1/ is expected to print
+adverse	caf2/claims/ClaimI6990.agda	--safe --erased-cubical --erasure	the value that a program of caf1/ is expected to print
+adverse	caf2/claims/ClaimI8974Glue.agda	--safe --erased-cubical --erasure	the value that a program of caf1/ is expected to print
+adverse	caf2/claims/ClaimI8974HComp.agda	--safe --erased-cubical --erasure	the value that a program of caf1/ is expected to print
+adverse	caf2/claims/ClaimI9031.agda	--safe --erased-cubical --erasure	the value that a program of caf1/ is expected to print
+adverse	caf2/claims/ClaimI9032.agda	--safe --erased-cubical --erasure	the value that a program of caf1/ is expected to print

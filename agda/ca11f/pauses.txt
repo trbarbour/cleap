@@ -1,0 +1,22 @@
+# Step CA11F: requests and what is printed, written by hand (doc/reports/REPORT-CA11F.md).
+# <engine><member><demand> <n> <fuel> <quota> | <what is printed>. The demand t prints for each slice the answers that it
+# adds, then `paused` or the status, then how many items are pending.
+mut 0 0 1 | 0 exhausted 0
+mut 1 0 1 | cut 0
+mut 1 1 1 | paused 2; 1 paused 1; 0 exhausted 0
+mut 1 1 2 | 1 paused 1; 0 exhausted 0
+mut 1 1 3 | 1 0 exhausted 0
+mut 1 1 99 | 1 0 exhausted 0
+mut 2 1 1 | paused 2; 2 paused 1; cut 0
+mtt 1 2 1 | paused 2; paused 2; paused 3; (1,1) paused 2; (1,0) paused 1; paused 1; (0,0) exhausted 0
+mtt 1 1 3 | paused 1; (0,0) cut 0
+met 2 2 1 | paused 2; paused 1; paused 2; paused 1; exhausted 0
+met 2 1 2 | paused 1; cut 0
+mbt 2 2 2 | paused 3; 0 1 paused 1; 2 exhausted 0
+mbt 2 1 2 | paused 1; 2 cut 0
+me1 5 5 1 | none
+mb1 5 5 1 | 0
+mbp 5 5 1 | 11 6
+mup 5 5 1 | 11 2
+mut 1 1 0 | not a request
+sut 1 1 1 | not a request

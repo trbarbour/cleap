@@ -1,0 +1,6 @@
+u 200 0 200: GHC sees 79202 calls of meet; the count is 39800 + 39402 = 79202. common: 0 calls; 0 bits and 0 splits
+t 16 0 17: GHC sees 5760 calls of meet; the count is 4024 + 1792 = 5816. common: 188 calls; 102 bits and 150 splits
+c 8 1000 8: GHC sees 26124 calls of meet; the count is 14070 + 12054 = 26124. common: 0 calls; 0 bits and 0 splits
+p 4 1000 5: GHC sees 18108 calls of meet; the count is 12064 + 6044 = 18108. common: 16 calls; 8 bits and 8 splits
+f 8 1000 8: GHC sees 13049 calls of meet; the count is 7028 + 6021 = 13049. common: 1006 calls; 1000 bits and 6 splits
+o 8 1000 8: GHC sees 26124 calls of meet; the count is 14070 + 12054 = 26124. common: 0 calls; 0 bits and 0 splits

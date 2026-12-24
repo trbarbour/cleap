@@ -1,0 +1,2 @@
+# Step M22 (doc/TASK-LEAN-PARALLEL-478.md): the elimination that chooses its unknowns, and its proofs.
+Cleap/Bridge/M22Pivot.lean
