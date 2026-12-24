@@ -1,0 +1,9 @@
+generate Haskell: MainSearchPlain                             1.53 s (1.53 to 1.53)  process peak 230.7 MiB
+GHC and linking: MainSearchPlain                              5.94 s (5.94 to 5.94)  process peak 255.5 MiB
+MainSearchPlain: 39 modules, 1105821 bytes of Haskell, 2068184 bytes of program
+run u 2 2: MainSearchPlain                                    0.00 s (0.00 to 0.00)  process peak at most 15.5 MiB
+run u 600 600: MainSearchPlain                                0.30 s (0.29 to 0.30)  process peak at most 15.5 MiB
+run u 1500 1500: MainSearchPlain                              4.39 s (4.37 to 4.40)  process peak 62.3 MiB
+run u 2 2: MainSearchPlain: runtime held 6.3 MB at its peak; 0.08 MB allocated in all
+run u 600 600: MainSearchPlain: runtime held 11.5 MB at its peak; 13.39 MB allocated in all
+run u 1500 1500: MainSearchPlain: runtime held 60.8 MB at its peak; 122.24 MB allocated in all
