@@ -459,6 +459,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Q16, ""),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
+    (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
+    (`Cleap.Tests.REP3Projection, "step REP3: generated projections against the traces of a source, with their places, counts and controls"),
     (`Cleap.Tests.RegressCore, ""),
     (`Cleap.Tests.RegressFuns, ""),
     (`Cleap.Tests.RegressTypes, ""),
