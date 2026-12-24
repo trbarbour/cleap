@@ -1,0 +1,4 @@
+# Step REP4 (doc/TASK-REP4.md): the store model, its controls, and the decision map as a store.
+Cleap/Bridge/REP4Store.lean
+Cleap/Tests/REP4Store.lean
+Cleap/Tests/REP4Map.lean

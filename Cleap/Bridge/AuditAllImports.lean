@@ -285,6 +285,7 @@ import Cleap.Bridge.R1Tests
 import Cleap.Bridge.R2Tests
 import Cleap.Bridge.R3Tests
 import Cleap.Bridge.R4Tests
+import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
 import Cleap.Bridge.ReadingTests
@@ -453,6 +454,8 @@ import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
+import Cleap.Tests.REP4Map
+import Cleap.Tests.REP4Store
 import Cleap.Tests.REP6Match
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
