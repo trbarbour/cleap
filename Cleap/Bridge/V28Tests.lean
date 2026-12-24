@@ -16,8 +16,8 @@ namespace Cleap.Bridge.V28Tests
 
 open Lean Meta Elab
 open Cleap.Bridge.V26Tests (same bound0 sameUnit declare original carry exceptionText)
-open Cleap.Meta.PairGen (G3Checker G3Function G3Policy G3Reading G3Written asWritten functionArms g3Exception handedTo
-  sitesOf writtenArm)
+open Cleap.Meta.PairGen (G3Checker G3Function G3Policy G3Reading G3Written asWritten fuelOf functionArms g3Exception
+  handedTo sitesOf writtenArm)
 
 /-- One place of the unit's text: the command that it is in, what is there, and what is put there. -/
 structure Change where
@@ -33,11 +33,15 @@ def Change.apply (c : Change) : MetaM (List String) := do
   unless (text.splitOn c.old).length == 2 do throwError "`{c.old}` is not in one place"
   return cmds.set c.command (text.replace c.old c.new)
 
-/-- What a level and some functions are, as if it had been written: with it the comparison finds nothing. -/
+/-- What a unit and some functions are, as if they had been written: with it the comparison finds nothing. -/
 def asItIs (G : Name) (functions : List Name) : MetaM G3Written := return {
   arm := ← writtenArm G fun xs ys arm => mkLambdaFVars (xs ++ ys) arm
-  functions := ← functions.mapM fun f => return {
-    name := f, arms := (← functionArms f fun xs c ys arm => return (c, ← mkLambdaFVars (xs ++ ys) arm)).toList } }
+  functions := ← (functions ++ [G, ← fuelOf G]).mapM fun f => do
+    let (on, arms) ← functionArms f fun xs c ys arm => return (c, ← mkLambdaFVars (xs ++ ys) arm)
+    -- the arm with calls is given by itself
+    return {
+      name := f, on
+      arms := arms.toList.filter fun (_, arm) => !arm.getUsedConstants.contains ``Cleap.Supply.site } }
 
 /-- What was read of the unchanged unit, and its evidence. -/
 def unchanged : MetaM (G3Reading × List Declaration) := withoutModifyingEnv do
@@ -57,7 +61,7 @@ def attack (changes : List Change) : MetaM Unit := do
       let kernel ← carry `same ds
       let checker : G3Checker := {
         obligation := fun G => return { r with sites := ← sitesOf G }
-        write := fun _ => V28Write.write sameUnit
+        write := fun _ => V29Write.write sameUnit
         propose := fun _ => return `same.occObl }
       let line (c : G3Checker) : MetaM String :=
         return ((exceptionText (← g3Exception (return some c) `same.G)).takeWhile (· != '\n')).toString
@@ -78,7 +82,7 @@ def attack (changes : List Change) : MetaM Unit := do
     V26Tests.proveUnit sameUnit
     logInfo (exceptionText (← g3Exception (return some {
       obligation := fun _ => return r
-      write := fun _ => V28Write.write sameUnit
+      write := fun _ => V29Write.write sameUnit
       propose := fun _ => return `same.occObl }) `same.G))
 
 /-! ## T1, T2: the matcher's level -/
@@ -261,18 +265,28 @@ info: 0
 one of them as an expression. The written arms are these right sides. So a matcher that the comparison accepts is
 one that the check accepts. -/
 
-/-- Compares each written arm of `f` with the equation of class `S` for its constructor. `args` puts an equation's
-variables in the order of the arm's. -/
-def sameText (S : Expr) (f : G3Function) (args : Array Expr → Array Expr) : MetaM Bool := do
+/-- An expression without the types of what its functions bind: the class's check doesn't compare them. -/
+def untyped : Expr → Expr
+  | .lam n _ b i => .lam n (mkSort 0) (untyped b) i
+  | .app f a => .app (untyped f) (untyped a)
+  | .letE n t v b d => .letE n t (untyped v) (untyped b) d
+  | e => e
+
+/-- Compares each written arm of `f` with the equation of class `S` for its constructor, but for the equations in
+`skip`. `args` puts an equation's variables in the order of the arm's. -/
+def sameText (S : Expr) (f : G3Function) (args : Array Expr → Array Expr) (skip : List Name := []) :
+    MetaM Bool := do
   let some info := getStructureInfo? (← getEnv) S.getAppFn.constName! | return false
   let ctor ← getConstInfo (getStructureCtor (← getEnv) S.getAppFn.constName!).name
-  unless info.fieldNames.size == f.arms.length do return false
-  forallTelescope (← instantiateForall ctor.type S.getAppArgs) fun fields _ => do
+  unless info.fieldNames.size == f.arms.length + skip.length do return false
+  forallTelescope (← instantiateForall ctor.type S.getAppArgs) fun xs _ => do
+    let fields := xs.extract (xs.size - info.fieldNames.size) xs.size
     (info.fieldNames.zip fields).allM fun (n, x) => do
+      if skip.contains n then return true
       let some (_, arm) := f.arms.find? fun (c, _) => c.getString! == n.toString (escape := false) | return false
       forallTelescope (← inferType x) fun ys b => do
         let some (_, _, r) := b.eq? | return false
-        return asWritten (arm.beta (args ys)) == asWritten (← Core.betaReduce r)
+        return untyped (asWritten (arm.beta (args ys))) == untyped (asWritten (← Core.betaReduce r))
 
 /-- info: (true, true) -/
 #guard_msgs in
