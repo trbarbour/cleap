@@ -29,6 +29,8 @@ import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
+import Cleap.Tests.REP7Read
+import Cleap.Tests.REP7Refused
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition

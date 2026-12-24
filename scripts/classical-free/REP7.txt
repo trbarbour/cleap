@@ -1,0 +1,6 @@
+# Step REP7 (doc/TASK-LEAN-AFTER-451.md): the source term of a generated query, read from its text.
+Cleap/Bridge/REP7Text.lean
+Cleap/Bridge/REP7Read.lean
+Cleap/Bridge/E5Fixtures/REP7Written.lean
+Cleap/Tests/REP7Read.lean
+Cleap/Tests/REP7Refused.lean

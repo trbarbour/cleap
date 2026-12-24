@@ -117,6 +117,7 @@ import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.OpenedPair
 import Cleap.Bridge.E5Fixtures.Projections
 import Cleap.Bridge.E5Fixtures.Provider
+import Cleap.Bridge.E5Fixtures.REP7Written
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5Fixtures.SeveralGuards
 import Cleap.Bridge.E5OwnerScan
@@ -440,6 +441,8 @@ import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
+import Cleap.Tests.REP7Read
+import Cleap.Tests.REP7Refused
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes

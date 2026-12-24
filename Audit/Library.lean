@@ -311,6 +311,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),
+    (`Cleap.Bridge.REP7Read, "the command `#logic_written`: a reader of written logic definitions, for tests (step REP7)"),
+    (`Cleap.Bridge.REP7Text, "from written declarations to a source term, with the place of each choice (step REP7)"),
     (`Cleap.Bridge.ReachSupp, ""),
     (`Cleap.Bridge.RecLSLift, ""),
     (`Cleap.Bridge.RecSupply, ""),

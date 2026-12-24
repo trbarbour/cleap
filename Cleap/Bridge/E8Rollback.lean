@@ -53,7 +53,9 @@ def multiDeclarationGenerators : List (String × Name × String) := [
     "`u.summary`, `u.origins`, `u.lam<i>.summary`, `u.lam<i>.origins` per unit"),
   -- Step R1 (doc/TASK-R1.md P11): the declared rule table of a query.
   ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable,
-    "`q.negChecker` … `q.reply`, the table's specification, rules, run, two registered claims")]
+    "`q.negChecker` … `q.reply`, the table's specification, rules, run, two registered claims"),
+  ("command", `Cleap.Bridge.REP7Read.elabLogicWritten,
+    "the logic definitions of a block, and `q.written`, their text (step REP7)")]
 
 /-- **E9: the generators that emit one declaration** (W1 and criterion 1 of doc/TASK-E9.md: every
 command that emits a declaration owes a rollback test as well as a registration test), by entry point,
