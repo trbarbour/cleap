@@ -1,0 +1,7 @@
+clients/CA11F/Machine.agda
+clients/CA11F/Meaning.agda
+clients/CA11F/Work.agda
+clients/CA11F/Labelled.agda
+clients/CA11F/Session.agda
+clients/CA11F/Controls.agda
+clients/CA11F/Linked.agda
