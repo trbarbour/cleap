@@ -10,8 +10,8 @@ doc/reports/REPORT-P11.md F1.
 
 * **Form A**, the query (`Cleap.Bridge.P11Query.qa`): lifts, reads (`qa_reads`), and its
   context, typing, goodness, bound, order, key consistency and legality are generated.
-* **The projection is an atom operand only**: outside an `atom!` operand, as a `=:=` operand, and
-  of a term that is not a variable, `Prod.fst` and `Prod.snd` are refused by the lifter.
+* **A projection** is lifted wherever a value may stand (since step G17.1; before it, as an atom operand only). As
+  an `atom!` operand it is the projection of a variable.
 * **A projection of a pair that is a choice at run time** lifts, but its goodness is not generated:
   `OpsGoodS` has a case for the projection of a hole only.
 * **Forms B, C and D are different programs**: B and C open the pair with `match`, which narrows it
@@ -31,22 +31,17 @@ open KicsLean Cleap.Bridge
 open Cleap.Std (N)
 open Cleap.Std.N
 
-/-! ## The projection outside an atom operand -/
+/-! ## The projection outside an atom operand
 
-/--
-error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere
--/
-#guard_msgs in
+Refused until step G17.1, which lifts a projection wherever a value may stand (`Cleap.Bridge.G17Tests`). In an atom the
+operand is still the projection of a name. -/
+
 @[logic] def gOut : N := let p : N × N := free; p.1
 
-/--
-error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere
--/
-#guard_msgs in
 @[logic] def gUnify : N × N := let p : N × N := free; (p.1 =:= p.2) &> p
 
 /--
-error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere
+error: logic: an `atom!` operand is `Prod.fst` of an expression: bind the pair with `let` first, and use the projection of its name (steps P11, G17)
 -/
 #guard_msgs in
 @[logic] def gNonVar : N × N := atom!(1 ≤ (free : N × N).1) &> (free : N × N)
