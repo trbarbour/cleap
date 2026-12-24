@@ -1226,8 +1226,9 @@ def readLines (names : List String) (cs : List LineCert) (e : Expr) : MetaM (Opt
 
 /-- **The recursion depth of the command's own evaluation** (step M6.4, X6). Reading a status by
 reduction goes one level deeper for each step of a rule's search, so a search over four guards passes
-Lean's default (512) though it takes no longer. A larger depth set by the client is kept. -/
-def showDepth : Nat := 4096
+Lean's default (512) though it takes no longer. It goes deeper for each case left open too: 1,801 cases need between
+7,000 and 8,000 (step M12, `gap` of `M12Client`). A larger depth set by the client is kept. -/
+def showDepth : Nat := 16384
 
 /-- `#logic_neg_show e`, for an answer `e`. It evaluates the answer by reduction with a recursion depth of
 at least `showDepth`, for itself only: no limit is changed for the client's other commands. -/
