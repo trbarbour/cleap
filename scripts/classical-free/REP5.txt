@@ -1,0 +1,9 @@
+# Step REP5 (doc/TASK-REP5.md): which observations suffice for the clients of a small source language.
+Cleap/Bridge/REP5Basis.lean
+Cleap/Bridge/REP5Client.lean
+Cleap/Bridge/REP5Consumer.lean
+Cleap/Bridge/REP5Suffices.lean
+Cleap/Bridge/REP5Walk.lean
+Cleap/Tests/REP5Calibration.lean
+Cleap/Tests/REP5Independent.lean
+Cleap/Tests/REP5Regressions.lean
