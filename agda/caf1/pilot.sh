@@ -64,7 +64,16 @@ mkdir "$tmp/faulty"; cp -r src test cleap-agda.agda-lib "$tmp/faulty"; (cd "$tmp
   for f in src/Kics/Examples test/refused/SharedSupply src/Reuse; do
     if out=$(agda $f.agda 2>&1); then echo "faulty generator: accepted $f"; else echo "faulty generator: refused $f ($(error_of <<<"$out"))"; fi
   done)
-took "mutation"
+
+# Step CA8's fault: a call gets the supply of its whole clause. Only the clients that ask for a proof may refuse it.
+mkdir "$tmp/collision"; cp -r src clients test cleap-agda.agda-lib "$tmp/collision"; (cd "$tmp/collision"
+  sed -i -e 's/^goLeft goRight under : Place → Place$/whole : Place → Place\nwhole (place k _) = place k []\n&/' \
+    -e 's/^\( *inr (def fᴸ (vArg (supplyTerm (\)goLeft p)/\1whole p)/' src/Kics/Lift.agda
+  if cmp -s src/Kics/Lift.agda "$copy/src/Kics/Lift.agda"; then echo "the second fault was not put in"; fi
+  for f in test/refused/RecursiveCollision clients/SearchPlain clients/SearchCertified clients/SearchWithEvidence; do
+    if out=$(agda $f.agda 2>&1); then echo "second fault: accepted $f"; else echo "second fault: refused $f ($(error_of <<<"$out"))"; fi
+  done)
+took "mutations"
 
 for mode in cubical-compatible erased-cubical; do
   r=$tmp/route-$mode; mkdir "$r"; cp -r "$pilot/src" "$pilot/driver" "$r"; (cd "$r"
@@ -81,11 +90,27 @@ done
 took "routes, compiled and run"
 
 cd clients
+# answered <program> <table>: does it answer each input as expected? In step CA8's table the status and the bag of answers
+# are apart, as in check.sh.
+answered() {
+  local input status answer out
+  if [ -n "$2" ]; then
+    while IFS='|' read -r input status answer; do
+      read -r input <<<"$input"; read -r status <<<"$status"; read -r answer <<<"$answer" || true
+      out=$(printf '%s\n' "$input" | "$1") || return 1
+      [ "${out%% *}" = "$status" ] || return 1
+      out=$(tr ' ' '\n' <<<"$out" | tail -n +2 | LC_ALL=C sort | tr '\n' ' '); [ "${out% }" = "$answer" ] || return 1
+    done < "$2"
+  else
+    while read -r input answer; do out=$(printf '%s\n' "$input" | "$1") || return 1; [ "$out" = " $answer" ] || return 1; done < expected.txt
+  fi
+}
 for f in main/Main*.agda; do
-  name=$(basename "$f" .agda); want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f")
+  name=$(basename "$f" .agda); want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f"); table=$(sed -n 's/^-- table: //p' "$f")
   if out=$(agda --compile --compile-dir="../$name" "$f" 2>&1); then
-    bad=0; while read -r input answer; do [ "$(printf '%s\n' "$input" | "../$name/$name")" = " $answer" ] || bad=1; done < expected.txt
-    if [ -n "$want" ]; then echo "client $name: COMPILED, expected $want"; elif [ $bad = 0 ]; then echo "client $name: compiled, the expected answers"; else echo "client $name: OTHER ANSWERS"; fi
+    if [ -n "$want" ]; then echo "client $name: COMPILED, expected $want"
+    elif answered "../$name/$name" "$table"; then echo "client $name: compiled, the expected answers"
+    else echo "client $name: OTHER ANSWERS"; fi
   else
     got=$(error_of <<<"$out"); if [ "$got" = "$want" ]; then echo "client $name: not compiled, as expected ($want)"; else echo "client $name: NOT COMPILED ($got)"; fi
   fi

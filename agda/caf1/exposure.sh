@@ -27,7 +27,12 @@ library_flags=$(sed -n 's/^flags: *//p' "$CUBICAL"/*.agda-lib)
 echo "The library's flags: $library_flags"
 for root in src/Interface/Choice clients/Plain src/Link/Correct src/Link/Component src/Translated \
             src/Univalence/Choice src/Univalence/ByTransport src/Univalence/Occurrences src/Univalence/Compare clients/PlainProof \
-            src/Univalence/Verified clients/WithEvidence; do
+            src/Univalence/Verified clients/WithEvidence \
+            src/Search/Consumer clients/SearchPlain clients/SearchCertified src/Univalence/Enumeration clients/SearchProof \
+            src/Univalence/Searched clients/SearchWithEvidence \
+            clients/CA9A/Naturals clients/CA9A/Products clients/CA9A/Labels clients/CA9A/Canonical clients/CA9A/Structured \
+            clients/CA9B/Examples clients/CA9B/Controls clients/CA9B/ScriptProof clients/CA9B/Quotient \
+            clients/CA9C/Universal clients/CA9C/Bridge clients/CA9C/Partial clients/CA9C/Cases clients/CA9C/Observers; do
   closure "$root.agda" > "$tmp/modules"
   echo; echo "$root: $(wc -l < "$tmp/modules") modules"
   while read -r m; do f=$(source_of "$m"); echo "$(mode_of "$f")"; done < "$tmp/modules" | sort | uniq -c | sed 's/^ */  /'

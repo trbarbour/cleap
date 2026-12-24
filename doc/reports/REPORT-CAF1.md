@@ -1,6 +1,6 @@
 # Report: step CAF1 (which Cubical results CLeaP can rely on)
 
-24 December 2026 · Claude for Timothy Barbour · Brief [TASK-CAF1](../TASK-CAF1.md) · Trace [`doc/trace/CAF1.md`](../trace/CAF1.md) · Base `68e2d39` · Everything run is under [`agda/caf1/`](../../agda/caf1/)
+24 December 2026 · Claude for Timothy Barbour · Brief [TASK-CAF1](../TASK-CAF1.md) · Trace [`doc/trace/CAF1.md`](../trace/CAF1.md) · Base `3d9e090`, with CA8, CA9A, CA9B and CA9C · Everything run is under [`agda/caf1/`](../../agda/caf1/)
 
 ## 1. Answer
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Compatible core: runtime, generator, translation proofs | **No exposure found** | It can't import the primitives of the first three defects, even indirectly, and it doesn't use erasure, which the fourth needs |
 | Full Cubical proofs | **Provisional** | Contradictions are available through the library's ordinary names. We found none in use |
-| Client with erased theorems (`WithEvidence`) | **Its answers stand on the core. Its erased theorems are provisional** | An erased contradiction can become a false proof at run time (section 3) |
+| Clients with erased theorems (`WithEvidence`, `SearchWithEvidence`) | **Their answers stand on the core. Their erased theorems are provisional** | An erased contradiction can become a false proof at run time (section 3) |
 
 - **No current result of the pilot is shown to be wrong.**
 - **A wrong executable answer is reproduced**, in a program made for the purpose: proved `false`, prints `true`, in the client's own mode. The pilot's rule that warnings are errors refuses it.
@@ -94,11 +94,11 @@ The checker itself doesn't finish computing the first Boolean, because it doesn'
 
 | Root | Modules | Reaches Glue and `primFaceForall` | Classification |
 | --- | --- | --- | --- |
-| `Interface.Choice`, `clients/Plain`, `Link.Correct`, `Link.Component`, `Translated` | 11 to 42, all in the compatible mode or builtin | No | **Unavailable** |
-| `Univalence.Choice`, `ByTransport`, `Occurrences`, `Compare`, `clients/PlainProof` | 160 to 182 | Yes, through `Cubical.Core.Glue` and `Agda.Builtin.Cubical.HCompU` | Glue is **exercised** by every `ua`. The defects are **reachable, not observed** |
-| `Univalence.Verified`, `clients/WithEvidence` | 161, 163 | Yes, in erased code | The same, and issue 6990 is **available**, held off by `-W error` |
+| `Interface.Choice`, `clients/Plain`, `Link.Correct`, `Link.Component`, `Translated`; CA8's `Search.Consumer`, `SearchPlain`, `SearchCertified`; CA9A's `Naturals`, `Products`, `Labels`, `Canonical`; CA9B's `Examples`, `Controls`, `ScriptProof`; all of CA9C | 11 to 56, all in the compatible mode or builtin | No | **Unavailable** |
+| `Univalence.Choice`, `ByTransport`, `Occurrences`, `Compare`, `Enumeration`, `clients/PlainProof`, `SearchProof`, `CA9A/Structured`, `CA9B/Quotient` | 160 to 194 | Yes, through `Cubical.Core.Glue` and `Agda.Builtin.Cubical.HCompU` | Glue is **exercised** by every `ua`. The defects are **reachable, not observed** |
+| `Univalence.Verified`, `Searched`, `clients/WithEvidence`, `SearchWithEvidence` | 161 to 194 | Yes, in erased code | The same, and issue 6990 is **available**, held off by `-W error` |
 
-No claim of the pilot is **demonstrated to be invalid**. After the fixes of 9032, 9031 and 8974 all 60 files are still accepted (section 4), so none of them depends on those three defects *in the form in which the fixes close them*. That isn't a proof that Cubical Agda is sound.
+No claim of the pilot is **demonstrated to be invalid**. After the fixes of 9032, 9031 and 8974 all 98 files are still accepted (section 4), so none of them depends on those three defects *in the form in which the fixes close them*. That isn't a proof that Cubical Agda is sound.
 
 **Which guards work.** Each line was tried on a disposable copy of the pilot.
 
@@ -135,29 +135,29 @@ The candidate is `master` with both open pull requests, and the Cubical library 
 
 | Tests of the pilot | Pin | 2.9.0 | Candidate |
 | --- | --- | --- | --- |
-| Accepted files | 60 of 60 | 60 of 60 | 60 of 60 |
-| Files that must be refused | 55 refused | 55 refused | 55 refused |
-| … of them with other words or another error name | 0 | 34 | 34, the same ones |
-| Fault in the generator | found | found | found |
+| Accepted files | 98 of 98 | 98 of 98 | 98 of 98 |
+| Files that must be refused | 78 refused | 78 refused | 78 refused |
+| … of them with other words or another error name | 0 | 52 | 52, the same ones |
+| Two faults in the generator (CA4A, CA8) | found | found | found |
 | Compiled routes: answers and generated code | as expected | as expected | as expected |
 | Compiled clients | as expected | as expected | as expected |
-| Seconds: library, proofs, refusals, mutation | 113, 265, 31, 173 | 62, 111, 21, 69 | 61, 109, 21, 68 |
+| Seconds: library, proofs, refusals, mutations | 111, 350, 41, 304 | 64, 152, 40, 149 | 59, 152, 43, 147 |
 
-The times are single runs with other work on the machine, and the pin's run had the most of it. In an earlier run of all three at once the pin took about twice as long as the other two. So the newer versions aren't slower, and we claim no more.
+The times are single runs, all three at once on one machine. The pin took about twice as long as the other two in most groups. So the newer versions aren't slower, and we claim no more.
 
 **The changed diagnostics all come with 2.9.0, and none with a fix.**
 
 - 27 refusals by our generator are now called `UserError` instead of `GenericDocError`. The reason that each file names is still in the message.
-- `CutIsNotAbsence` and `RowMissing` are now `UnequalTypes`, since Agda separates types from terms. `CutIsNotAbsence` also words its message differently.
-- `OpenObservation`, `RowRelabelled`, `Transport`, `WrongOperation` and `WrongTheorem` keep `UnequalTerms`. The message now says "The terms … and … are not equal" where it had `!=`.
+- 6 are now `UnequalTypes` and not `UnequalTerms`, since Agda separates types from terms. All but `RowMissing` also word the message differently.
+- 19 keep `UnequalTerms`. The message now says "The terms … and … are not equal" where it had `!=`.
 
-A move would mean editing those 34 expectations. **We withhold a recommendation to move**: two of the fixes aren't merged, issue 6990 is open, and the whole library wasn't checked.
+A move would mean editing those 52 expectations. **We withhold a recommendation to move**: two of the fixes aren't merged, issue 6990 is open, and the whole library wasn't checked.
 
 ## 5. Recommendations
 
 **Current research.**
 
-1. Continue CA8 and CA9 on the present pin. Prove every primary claim in the core, and label Cubical theorems provisional.
+1. Stay on the present pin. Prove every primary claim in the core, as CA8 and CA9 do, and label Cubical theorems provisional.
 2. Keep `-W error` in every mode with `--erasure`. It is the only guard we have against issue 6990. Never switch off `UnsupportedIndexedMatch`.
 3. Describe the search for primitive names in `check.sh` as hygiene. It doesn't exclude the defects.
 4. Don't let a run-time value or proof come from an erased contradiction: a client's *run-time* laws should come from the core.
@@ -182,6 +182,7 @@ A move would mean editing those 34 expectations. **We withhold a recommendation 
 - The six upstream versions are built with GHC 9.12.5 and without upstream's `-Werror`. The five that only serve comparison are built without optimisation.
 - These probes find known defects. A compiler that passes `judge` isn't thereby sound.
 - Only the GHC backend was run.
+- `run.sh pilot` repeats the accepted and refused files, both faults, the routes and the clients. It leaves out `check.sh`'s searches of import lists and of generated Haskell, and the separate programs in `agda/ca9a` and `agda/ca9b`.
 
 ## 7. How to repeat it
 
@@ -193,4 +194,4 @@ A move would mean editing those 34 expectations. **We withhold a recommendation 
 | `agda/caf1/run.sh pilot <compiler>` | Section 4 |
 | `agda/scripts/check.sh` | The ordinary check of the pilot, which none of this touches |
 
-The first use builds six versions of Agda, about an hour on four cores. `observe` then takes two minutes, the others three to twelve. All sources are pinned by hash in `agda/caf1/toolchain.nix`.
+The first use builds six versions of Agda, about an hour on four cores. `observe` then takes two minutes, the others three to eighteen. All sources are pinned by hash in `agda/caf1/toolchain.nix`.

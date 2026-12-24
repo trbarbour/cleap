@@ -1,16 +1,34 @@
 Agda version 2.9.0
-seconds: the library and the largest proofs: 62
-accepted: 60 of 60 files
-seconds: the other accepted files: 111
+seconds: the library and the largest proofs: 64
+accepted: 98 of 98 files
+seconds: the other accepted files: 152
 library: accepted 22 modules that use Glue
-seconds: the library's uses of Glue: 57
+seconds: the library's uses of Glue: 52
+      1 refused with UnequalTerms, in other words: test/refused/AgreementOfAnother.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9A/CachedUnique.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9A/CrossedLabels.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9A/LostCarry.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9A/RedundantZero.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9A/SwappedFields.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9B/AppendingIsLawful.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9B/QuotientWithoutSet.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9B/RawInverse.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9C/CountAsSet.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9C/HiddenConflict.agda
+      1 refused with UnequalTerms, in other words: test/refused/CA9C/ListingAsBag.agda
       1 refused with UnequalTerms, in other words: test/refused/OpenObservation.agda
+      1 refused with UnequalTerms, in other words: test/refused/RecursiveCollision.agda
       1 refused with UnequalTerms, in other words: test/refused/RowRelabelled.agda
+      1 refused with UnequalTerms, in other words: test/refused/SwappedListing.agda
       1 refused with UnequalTerms, in other words: test/refused/Transport.agda
       1 refused with UnequalTerms, in other words: test/refused/WrongOperation.agda
       1 refused with UnequalTerms, in other words: test/refused/WrongTheorem.agda
       1 refused, for UnequalTypes and not UnequalTerms, with the same reason: test/refused/RowMissing.agda
+      1 refused, for UnequalTypes and not UnequalTerms: test/refused/CA9B/ClientSeesState.agda
+      1 refused, for UnequalTypes and not UnequalTerms: test/refused/CA9C/OppositeFits.agda
       1 refused, for UnequalTypes and not UnequalTerms: test/refused/CutIsNotAbsence.agda
+      1 refused, for UnequalTypes and not UnequalTerms: test/refused/ExactFromCut.agda
+      1 refused, for UnequalTypes and not UnequalTerms: test/refused/ExactUnasked.agda
       1 refused, for UserError and not GenericDocError, with the same reason: test/refused/Accumulator.agda
       1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CatchAll.agda
       1 refused, for UserError and not GenericDocError, with the same reason: test/refused/ChangedBody.agda
@@ -38,19 +56,26 @@ seconds: the library's uses of Glue: 57
       1 refused, for UserError and not GenericDocError, with the same reason: test/refused/WrongMeaning.agda
       1 refused, for UserError and not GenericDocError, with the same reason: test/refused/WrongObserver.agda
       1 refused, for UserError and not GenericDocError, with the same reason: test/refused/WrongTarget.agda
-     21 same
-seconds: refusals: 21
+     26 same
+seconds: refusals: 40
 faulty generator: accepted src/Kics/Examples
 faulty generator: accepted test/refused/SharedSupply
 faulty generator: refused src/Reuse (UnequalTerms)
-seconds: mutation: 69
+second fault: accepted test/refused/RecursiveCollision
+second fault: accepted clients/SearchPlain
+second fault: refused clients/SearchCertified (UnequalTerms)
+second fault: refused clients/SearchWithEvidence (UnequalTerms)
+seconds: mutations: 149
 route cubical-compatible: the expected answers
 route cubical-compatible: the expected generated code
 route erased-cubical: the expected answers
 route erased-cubical: the expected generated code
-seconds: routes, compiled and run: 56
+seconds: routes, compiled and run: 65
 client MainFull: not compiled, as expected (CubicalCompilationNotSupported)
 client MainFullTransport: not compiled, as expected (CubicalCompilationNotSupported)
 client MainPlain: compiled, the expected answers
+client MainSearchCertified: compiled, the expected answers
+client MainSearchPlain: compiled, the expected answers
+client MainSearchWithEvidence: compiled, the expected answers
 client MainWithEvidence: compiled, the expected answers
-seconds: clients, compiled and run: 6
+seconds: clients, compiled and run: 45

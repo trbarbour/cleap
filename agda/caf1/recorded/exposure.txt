@@ -4,8 +4,8 @@ src/Interface/Choice: 11 modules
   11 compatible
   no primitive of issues 9032, 9031 or 8974 in reach by name
 
-clients/Plain: 15 modules
-  15 compatible
+clients/Plain: 16 modules
+  16 compatible
   no primitive of issues 9032, 9031 or 8974 in reach by name
 
 src/Link/Correct: 39 modules
@@ -56,8 +56,8 @@ src/Univalence/Compare: 179 modules
   prim^glueU is named in Agda.Builtin.Cubical.HCompU
   primGlue is named in Cubical.Core.Glue
 
-clients/PlainProof: 163 modules
-  21 compatible
+clients/PlainProof: 164 modules
+  22 compatible
   5 erased
   137 full
   primGlue is named in Agda.Builtin.Cubical.Glue
@@ -75,8 +75,8 @@ src/Univalence/Verified: 161 modules
   prim^glueU is named in Agda.Builtin.Cubical.HCompU
   primGlue is named in Cubical.Core.Glue
 
-clients/WithEvidence: 163 modules
-  20 compatible
+clients/WithEvidence: 164 modules
+  21 compatible
   5 erased
   2 erased+erasure
   136 full
@@ -84,6 +84,122 @@ clients/WithEvidence: 163 modules
   primFaceForall is named in Agda.Builtin.Cubical.HCompU
   prim^glueU is named in Agda.Builtin.Cubical.HCompU
   primGlue is named in Cubical.Core.Glue
+
+src/Search/Consumer: 49 modules
+  49 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/SearchPlain: 34 modules
+  34 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/SearchCertified: 50 modules
+  50 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+src/Univalence/Enumeration: 184 modules
+  43 compatible
+  5 erased
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/SearchProof: 194 modules
+  52 compatible
+  5 erased
+  137 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+src/Univalence/Searched: 192 modules
+  50 compatible
+  5 erased
+  1 erased+erasure
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/SearchWithEvidence: 194 modules
+  51 compatible
+  5 erased
+  2 erased+erasure
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/CA9A/Naturals: 12 modules
+  12 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9A/Products: 12 modules
+  12 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9A/Labels: 13 modules
+  13 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9A/Canonical: 11 modules
+  11 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9A/Structured: 172 modules
+  22 compatible
+  5 erased
+  145 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/CA9B/Examples: 16 modules
+  16 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9B/Controls: 17 modules
+  17 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9B/ScriptProof: 19 modules
+  19 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9B/Quotient: 170 modules
+  25 compatible
+  5 erased
+  140 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/CA9C/Universal: 20 modules
+  20 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9C/Bridge: 51 modules
+  51 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9C/Partial: 18 modules
+  18 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9C/Cases: 56 modules
+  56 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/CA9C/Observers: 20 modules
+  20 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
 
 Guards, on copies with a false module added
   an empty type inhabited through the library's Glue (9031): accepted

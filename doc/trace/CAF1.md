@@ -1,6 +1,6 @@
 # Step CAF1: which Cubical results CLeaP can rely on (24 December)
 
-Source: `doc/TASK-CAF1.md`, assigned by Tim through PR 436. Report `doc/reports/REPORT-CAF1.md`. Base `68e2d39`. Everything is under `agda/caf1/`. The pilot, its check, the pin, the library and CI are unchanged, and nothing was sent outside the project.
+Source: `doc/TASK-CAF1.md`, assigned by Tim through PR 436. Report `doc/reports/REPORT-CAF1.md`. Base `3d9e090`: the pilot's measurements were repeated after CA8 to CA9C landed. Everything is under `agda/caf1/`. The pilot, its check, the pin, the library and CI are unchanged, and nothing was sent outside the project.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |
