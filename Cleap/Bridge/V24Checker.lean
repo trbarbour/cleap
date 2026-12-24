@@ -1,5 +1,5 @@
 import Cleap.Bridge.V27Runs
-import Cleap.Bridge.V27Write
+import Cleap.Bridge.V28Write
 
 /-!
 # Cleap.Bridge.V24Checker: the exception to refusal G3 for `List.filter`'s class, where this is imported (steps V24.4, V25)
@@ -16,7 +16,8 @@ it, and nothing here checks that.
 **A class comes with its lemma** (step V27.2, doc/TASK-V27.md H3, H7): what its obligation says of runs is what
 the evaluator of `Cleap.Bridge.V27Runs` does. The lemma is part of the class's `says`, and a class whose
 statement isn't an instance of that obligation is refused. And
-it comes with the writer of its arm (step V27.3), which production applies to the term handed over.
+it comes with the writer of its arm (step V27.3), which production applies to the term handed over, and of its
+matcher (step V28).
 
 `List.filter`'s class is the only one. Its obligation is `V24Decide.reading`: it decides on the unit again each
 time, and states the obligation on the unit's own term and table. `evidence` is the theorem that
@@ -46,8 +47,8 @@ structure UnitClass where
   misfit? : V24Decide.Subject → MetaM (Option String)
   /-- **Trusted.** What must be proved of a unit of the class, as a `PairGen.G3Stated`. -/
   stated : V24Decide.Subject → TermElabM Expr
-  /-- **Trusted.** The arm of a unit for a term and a table. -/
-  write : V24Decide.Subject → (term table : Expr) → MetaM Expr
+  /-- **Trusted.** The arm of a unit for a term and a table, and the functions that it hands calls to. -/
+  write : V24Decide.Subject → (term table : Expr) → MetaM Cleap.Meta.PairGen.G3Written
 
 /-- `List.filter`'s class: a recursion on a list with a predicate, decided by the term made from its source. -/
 def filterClass : UnitClass where
@@ -57,7 +58,7 @@ def filterClass : UnitClass where
   stated u := do
     let (f, statement) ← V24Decide.reading u
     V24Decide.stated f statement
-  write := V27Write.write
+  write := V28Write.write
 
 /-- The supported classes. -/
 def classes : List UnitClass := [filterClass]
@@ -103,12 +104,12 @@ def subjectOf (G : Name) : TermElabM V24Decide.Subject := do
   let u ← subjectOf stx[1].getId
   dispatch classes u (·.obligation u)
 
-/-- **The arm of a level for a term and a table.** Trusted. -/
+/-- **The arm of a level for a term and a table, and the functions under it.** Trusted. -/
 @[term_elab Cleap.Meta.PairGen.g3Written] def written : TermElab := fun stx _ => do
   let term ← instantiateMVars (← elabTerm stx[2] none)
   let table ← instantiateMVars (← elabTerm stx[3] none)
   let u ← subjectOf stx[1].getId
-  dispatch classes u (·.write u term table)
+  dispatch classes u fun c => do (← c.write u term table).toText
 
 /-- The theorem that is to prove it. Not trusted. -/
 @[term_elab Cleap.Meta.PairGen.g3Evidence] def evidence : TermElab := fun stx _ =>

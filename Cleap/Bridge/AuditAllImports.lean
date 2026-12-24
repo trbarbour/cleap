@@ -346,6 +346,8 @@ import Cleap.Bridge.V26Tests
 import Cleap.Bridge.V27Runs
 import Cleap.Bridge.V27Tests
 import Cleap.Bridge.V27Write
+import Cleap.Bridge.V28Tests
+import Cleap.Bridge.V28Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

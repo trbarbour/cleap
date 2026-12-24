@@ -109,7 +109,7 @@ def concealing (op : Expr → MetaM Expr) (e : Tm [] [] .list) : MetaM G3Checker
   Cleap.Meta.recordGeneratedProofs #[thm]
   return {
     obligation := fun G => return { term, table, sites := ← sitesOf G, statement := ty }
-    write := fun _ => V27Write.write u
+    write := fun _ => V28Write.write u
     propose := fun _ => return thm }
 
 /-- `fun r => glue r r`, or `fun r => r`. -/
