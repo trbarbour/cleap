@@ -1,0 +1,56 @@
+Agda version 2.9.0
+seconds: the library and the largest proofs: 62
+accepted: 60 of 60 files
+seconds: the other accepted files: 111
+library: accepted 22 modules that use Glue
+seconds: the library's uses of Glue: 57
+      1 refused with UnequalTerms, in other words: test/refused/OpenObservation.agda
+      1 refused with UnequalTerms, in other words: test/refused/RowRelabelled.agda
+      1 refused with UnequalTerms, in other words: test/refused/Transport.agda
+      1 refused with UnequalTerms, in other words: test/refused/WrongOperation.agda
+      1 refused with UnequalTerms, in other words: test/refused/WrongTheorem.agda
+      1 refused, for UnequalTypes and not UnequalTerms, with the same reason: test/refused/RowMissing.agda
+      1 refused, for UnequalTypes and not UnequalTerms: test/refused/CutIsNotAbsence.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/Accumulator.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CatchAll.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/ChangedBody.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CopiesAccepted.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CopyBesideFresh.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CopyCertified.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CopyInsideFresh.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CopyUnderBinder.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/CopyWithBinder.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/DeriveUnknownCall.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/FreshVariable.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/HigherOrder.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/IndependentCalls.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/LetShared.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/MatchOnPair.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/MissingEntry.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/NestedPattern.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/NotLifted.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/Parameters.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/SecondEntry.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/SharedTarget.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/SwappedRecursion.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/TwoArguments.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/TypeWithTwo.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/WrongMeaning.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/WrongObserver.agda
+      1 refused, for UserError and not GenericDocError, with the same reason: test/refused/WrongTarget.agda
+     21 same
+seconds: refusals: 21
+faulty generator: accepted src/Kics/Examples
+faulty generator: accepted test/refused/SharedSupply
+faulty generator: refused src/Reuse (UnequalTerms)
+seconds: mutation: 69
+route cubical-compatible: the expected answers
+route cubical-compatible: the expected generated code
+route erased-cubical: the expected answers
+route erased-cubical: the expected generated code
+seconds: routes, compiled and run: 56
+client MainFull: not compiled, as expected (CubicalCompilationNotSupported)
+client MainFullTransport: not compiled, as expected (CubicalCompilationNotSupported)
+client MainPlain: compiled, the expected answers
+client MainWithEvidence: compiled, the expected answers
+seconds: clients, compiled and run: 6

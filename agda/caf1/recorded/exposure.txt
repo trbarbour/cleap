@@ -1,0 +1,99 @@
+The library's flags: --safe --cubical --no-import-sorts -WnoUnsupportedIndexedMatch --guardedness
+
+src/Interface/Choice: 11 modules
+  11 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+clients/Plain: 15 modules
+  15 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+src/Link/Correct: 39 modules
+  39 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+src/Link/Component: 33 modules
+  33 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+src/Translated: 42 modules
+  42 compatible
+  no primitive of issues 9032, 9031 or 8974 in reach by name
+
+src/Univalence/Choice: 160 modules
+  19 compatible
+  5 erased
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+src/Univalence/ByTransport: 177 modules
+  36 compatible
+  5 erased
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+src/Univalence/Occurrences: 182 modules
+  36 compatible
+  5 erased
+  141 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+src/Univalence/Compare: 179 modules
+  36 compatible
+  5 erased
+  138 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/PlainProof: 163 modules
+  21 compatible
+  5 erased
+  137 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+src/Univalence/Verified: 161 modules
+  19 compatible
+  5 erased
+  1 erased+erasure
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+clients/WithEvidence: 163 modules
+  20 compatible
+  5 erased
+  2 erased+erasure
+  136 full
+  primGlue is named in Agda.Builtin.Cubical.Glue
+  primFaceForall is named in Agda.Builtin.Cubical.HCompU
+  prim^glueU is named in Agda.Builtin.Cubical.HCompU
+  primGlue is named in Cubical.Core.Glue
+
+Guards, on copies with a false module added
+  an empty type inhabited through the library's Glue (9031): accepted
+  a client with a run-time proof of what the core refutes: accepted
+  the pilot's search for names: not noticed
+  the step at fault of issue 6990, with the pilot's -W error: refused, UnsupportedIndexedMatch
+  a core module that imports the false client: refused, InfectiveImport
+  a core module that imports the primitives of Glue: refused, InfectiveImport
+  issue 6990's step hidden in a --without-K module, imported from the erased mode: refused, CoInfectiveImport
+
+The term for a transport in a Glue type that names no primitive:
+  it has primFaceForall
+  and its negation

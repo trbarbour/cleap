@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Called by `run.sh pilot <compiler>`: the tests of agda/scripts/check.sh under another compiler. Unlike that script, it
+# goes on after a failure, and reports each verdict and the seconds that each group took. The pilot's files, the options
+# and the expected answers are the pilot's own; only the library is changed, as said below.
+set -euo pipefail
+real=$1; pilot=$here/..
+"$real" --version | head -1
+cp -r "$CUBICAL" "$tmp/cubical"; chmod -R u+w "$tmp/cubical"
+version=$("$real" --numeric-version)
+if [[ $version != 2.8.* ]]; then
+  # Agda 2.9.0 dropped the fixities of three primitives; this is the library's own fix, its commit c2d05f79 (step CA7).
+  sed -i -E 's/(primIMin +to )_∧_/\1infixr 20 _∧_/; s/(primIMax +to )_∨_/\1infixr 20 _∨_/; s/(primINeg +to )~_/\1infix 30 ~_/' \
+    "$tmp/cubical/Cubical/Core/Primitives.agda"
+fi
+if ! grep -q "ℓ'" "$("$real" --print-agda-data-dir)/lib/prim/Agda/Builtin/Cubical/Glue.agda"; then
+  # Pull request 9033 leaves one universe level in the Glue primitives.
+  echo "library change for one level: agda/caf1/one-level.patch"
+  patch -s -p1 -d "$tmp/cubical" < "$here/one-level.patch"
+fi
+mkdir "$tmp/bin"; echo "$tmp/cubical/cubical.agda-lib" > "$tmp/libraries"
+printf '#!%s\nexec %q --library-file=%q "$@"\n' "$(command -v bash)" "$real" "$tmp/libraries" > "$tmp/bin/agda"; chmod +x "$tmp/bin/agda"
+export PATH=$tmp/bin:$PATH
+copy=$tmp/copy; mkdir "$copy"; cp -r "$pilot/src" "$pilot/clients" "$pilot/test" "$pilot/cleap-agda.agda-lib" "$copy"; cd "$copy"
+# The name of the error, or of a warning that counts as one where there is no other.
+error_of() {
+  awk 'match($0, /error: \[[A-Za-z.]+\]/) && !e { e=substr($0, RSTART+8, RLENGTH-9) }
+       match($0, /warning: -W\[no\][A-Za-z.]+/) && !w { w="warning " substr($0, RSTART+15, RLENGTH-15) }
+       END { print e ? e : w }'
+}
+export -f error_of
+start=$SECONDS; took() { echo "seconds: $1: $((SECONDS - start))"; start=$SECONDS; }
+
+agda src/Univalence/Occurrences.agda > /dev/null 2>&1 || true; agda src/Univalence/Compare.agda > /dev/null 2>&1 || true
+took "the library and the largest proofs"
+good=0; files=$(find src clients -name '*.agda' -not -path 'clients/main/*' | LC_ALL=C sort)
+for f in $files; do if out=$(agda "$f" 2>&1); then good=$((good + 1)); else echo "NOT ACCEPTED $f: $(error_of <<<"$out")"; fi; done
+echo "accepted: $good of $(wc -w <<<"$files") files"; took "the other accepted files"
+
+# The library's modules that use Glue by any of its names, against a stricter rule for it. Its experiments and its indexes of
+# papers are left out.
+(cd "$tmp/cubical"; { echo '{-# OPTIONS --safe --cubical #-}'; echo 'module UsesOfGlue where'
+  grep -rlwE 'Glue|unglue|primGlue' Cubical --include='*.agda' | grep -vE '^Cubical/(Experiments|Papers)/|/CP2|/BrunerieExperiments' | LC_ALL=C sort |
+    sed 's/\.agda$//; s#/#.#g; s/^/import /'; } > UsesOfGlue.agda
+  if out=$(agda UsesOfGlue.agda 2>&1); then echo "library: accepted $(grep -c '^import' UsesOfGlue.agda) modules that use Glue"; else echo "library: NOT ACCEPTED: $(error_of <<<"$out")"; fi)
+took "the library's uses of Glue"
+
+refusal() {
+  local f=$1 want why out
+  want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f"); why=$(sed -n 's/^-- because: //p' "$f")
+  if out=$(agda "$f" 2>&1); then echo "ACCEPTED, should be refused: $f"
+  elif ! grep -qF "[$want]" <<<"$out"; then echo "refused, for $(error_of <<<"$out") and not $want$(if grep -qF -- "$why" <<<"$out"; then echo ", with the same reason"; fi): $f"
+  elif ! grep -qF -- "$why" <<<"$out"; then echo "refused with $want, in other words: $f"
+  else echo same; fi
+}
+export -f refusal
+find test/refused -name '*.agda' -print0 | sort -z | xargs -0 -P "$(nproc)" -I{} bash -c 'refusal "$1"' _ {} | sort | uniq -c
+took "refusals"
+
+mkdir "$tmp/faulty"; cp -r src test cleap-agda.agda-lib "$tmp/faulty"; (cd "$tmp/faulty"
+  sed -i 's/^\(  liftTerm Γ (goLeft p) a >>=ʳ λ aᴸ → liftArgs Γ \)(goRight p) as/\1p as/' src/Kics/Lift.agda
+  if cmp -s src/Kics/Lift.agda "$copy/src/Kics/Lift.agda"; then echo "the fault was not put in"; fi
+  for f in src/Kics/Examples test/refused/SharedSupply src/Reuse; do
+    if out=$(agda $f.agda 2>&1); then echo "faulty generator: accepted $f"; else echo "faulty generator: refused $f ($(error_of <<<"$out"))"; fi
+  done)
+took "mutation"
+
+for mode in cubical-compatible erased-cubical; do
+  r=$tmp/route-$mode; mkdir "$r"; cp -r "$pilot/src" "$pilot/driver" "$r"; (cd "$r"
+    rm -r src/Univalence src/Smoke.agda; printf 'name: route\ninclude: src driver\nflags: -W error\n' > route.agda-lib
+    grep -rl -- '--cubical-compatible' src driver | xargs sed -i "s/--cubical-compatible/--$mode/"
+    if ! out=$(agda --compile --compile-dir=out driver/Main.agda 2>&1); then echo "route $mode: NOT COMPILED: $(error_of <<<"$out")"; exit; fi
+    ./out/Main > printed
+    sed '/^-- generated$/,$d' printed | while read -r name status answers; do
+      echo "$name $status $(tr ' ' '\n' <<<"$answers" | LC_ALL=C sort | tr '\n' ' ')" | sed 's/ *$//'; done > answers
+    sed '1,/^-- generated$/d' printed > generated
+    if cmp -s answers "$pilot/expected/answers.txt"; then echo "route $mode: the expected answers"; else echo "route $mode: OTHER ANSWERS"; diff "$pilot/expected/answers.txt" answers | head -5; fi
+    if cmp -s generated "$pilot/expected/generated.txt"; then echo "route $mode: the expected generated code"; else echo "route $mode: other generated code"; diff "$pilot/expected/generated.txt" generated | head -5; fi)
+done
+took "routes, compiled and run"
+
+cd clients
+for f in main/Main*.agda; do
+  name=$(basename "$f" .agda); want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f")
+  if out=$(agda --compile --compile-dir="../$name" "$f" 2>&1); then
+    bad=0; while read -r input answer; do [ "$(printf '%s\n' "$input" | "../$name/$name")" = " $answer" ] || bad=1; done < expected.txt
+    if [ -n "$want" ]; then echo "client $name: COMPILED, expected $want"; elif [ $bad = 0 ]; then echo "client $name: compiled, the expected answers"; else echo "client $name: OTHER ANSWERS"; fi
+  else
+    got=$(error_of <<<"$out"); if [ "$got" = "$want" ]; then echo "client $name: not compiled, as expected ($want)"; else echo "client $name: NOT COMPILED ($got)"; fi
+  fi
+done
+took "clients, compiled and run"

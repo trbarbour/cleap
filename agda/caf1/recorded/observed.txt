@@ -1,0 +1,1152 @@
+pin compatible FaceDistinct InfectiveImport Prelude.agda:8
+pin compatible FaceEqualDropped InfectiveImport Prelude.agda:8
+pin compatible FaceEqualKept InfectiveImport Prelude.agda:8
+pin compatible IntervalNotBoolean InfectiveImport Prelude.agda:8
+pin compatible I9032 InfectiveImport Prelude.agda:8
+pin compatible GlueSmall InfectiveImport Prelude.agda:8
+pin compatible I9031 InfectiveImport Prelude.agda:8
+pin compatible LiftedGlue InfectiveImport Prelude.agda:8
+pin compatible SameLevelGlue InfectiveImport Prelude.agda:8
+pin compatible I8974Glue InfectiveImport Prelude.agda:8
+pin compatible I8974HComp InfectiveImport Prelude.agda:8
+pin compatible GlueAgree InfectiveImport Prelude.agda:8
+pin compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+pin compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+pin compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+pin compatible,erasure FaceDistinct InfectiveImport Prelude.agda:8
+pin compatible,erasure FaceEqualDropped InfectiveImport Prelude.agda:8
+pin compatible,erasure FaceEqualKept InfectiveImport Prelude.agda:8
+pin compatible,erasure IntervalNotBoolean InfectiveImport Prelude.agda:8
+pin compatible,erasure I9032 InfectiveImport Prelude.agda:8
+pin compatible,erasure GlueSmall InfectiveImport Prelude.agda:8
+pin compatible,erasure I9031 InfectiveImport Prelude.agda:8
+pin compatible,erasure LiftedGlue InfectiveImport Prelude.agda:8
+pin compatible,erasure SameLevelGlue InfectiveImport Prelude.agda:8
+pin compatible,erasure I8974Glue InfectiveImport Prelude.agda:8
+pin compatible,erasure I8974HComp InfectiveImport Prelude.agda:8
+pin compatible,erasure GlueAgree InfectiveImport Prelude.agda:8
+pin compatible,erasure ErasedMatch accepted
+pin compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+pin compatible,erasure ErasedMatchInErased accepted
+pin withoutK,erasure FaceDistinct InfectiveImport Prelude.agda:8
+pin withoutK,erasure FaceEqualDropped InfectiveImport Prelude.agda:8
+pin withoutK,erasure FaceEqualKept InfectiveImport Prelude.agda:8
+pin withoutK,erasure IntervalNotBoolean InfectiveImport Prelude.agda:8
+pin withoutK,erasure I9032 InfectiveImport Prelude.agda:8
+pin withoutK,erasure GlueSmall InfectiveImport Prelude.agda:8
+pin withoutK,erasure I9031 InfectiveImport Prelude.agda:8
+pin withoutK,erasure LiftedGlue InfectiveImport Prelude.agda:8
+pin withoutK,erasure SameLevelGlue InfectiveImport Prelude.agda:8
+pin withoutK,erasure I8974Glue InfectiveImport Prelude.agda:8
+pin withoutK,erasure I8974HComp InfectiveImport Prelude.agda:8
+pin withoutK,erasure GlueAgree InfectiveImport Prelude.agda:8
+pin withoutK,erasure ErasedMatch accepted
+pin withoutK,erasure ErasedIndex accepted
+pin withoutK,erasure ErasedMatchInErased accepted
+pin erased FaceDistinct accepted
+pin erased FaceEqualDropped accepted
+pin erased FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+pin erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+pin erased I9032 accepted
+pin erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+pin erased I9031 CubicalNotErasure GlueSmall.agda:10
+pin erased LiftedGlue CubicalNotErasure Univalence.agda:35
+pin erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+pin erased I8974Glue CubicalNotErasure Univalence.agda:35
+pin erased I8974HComp CubicalNotErasure Univalence.agda:35
+pin erased GlueAgree CubicalNotErasure Univalence.agda:35
+pin erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+pin erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+pin erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+pin erased,erasure FaceDistinct accepted
+pin erased,erasure FaceEqualDropped accepted
+pin erased,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+pin erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+pin erased,erasure I9032 accepted
+pin erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+pin erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+pin erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+pin erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+pin erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+pin erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+pin erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+pin erased,erasure ErasedMatch accepted
+pin erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+pin erased,erasure ErasedMatchInErased accepted
+pin full FaceDistinct accepted
+pin full FaceEqualDropped accepted
+pin full FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+pin full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+pin full I9032 accepted
+pin full GlueSmall accepted
+pin full I9031 accepted
+pin full LiftedGlue accepted
+pin full SameLevelGlue accepted
+pin full I8974Glue accepted
+pin full I8974HComp accepted
+pin full GlueAgree accepted
+pin full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+pin full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+pin full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+pin full,erasure FaceDistinct accepted
+pin full,erasure FaceEqualDropped accepted
+pin full,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+pin full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+pin full,erasure I9032 accepted
+pin full,erasure GlueSmall accepted
+pin full,erasure I9031 accepted
+pin full,erasure LiftedGlue accepted
+pin full,erasure SameLevelGlue accepted
+pin full,erasure I8974Glue accepted
+pin full,erasure I8974HComp accepted
+pin full,erasure GlueAgree accepted
+pin full,erasure ErasedMatch accepted
+pin full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+pin full,erasure ErasedMatchInErased accepted
+pin noglue FaceDistinct OptionError FaceDistinct.agda:1
+pin noglue FaceEqualDropped OptionError FaceEqualDropped.agda:1
+pin noglue FaceEqualKept OptionError FaceEqualKept.agda:1
+pin noglue IntervalNotBoolean OptionError IntervalNotBoolean.agda:1
+pin noglue I9032 OptionError I9032.agda:1
+pin noglue GlueSmall OptionError GlueSmall.agda:1
+pin noglue I9031 OptionError I9031.agda:1
+pin noglue LiftedGlue OptionError LiftedGlue.agda:1
+pin noglue SameLevelGlue OptionError SameLevelGlue.agda:1
+pin noglue I8974Glue OptionError I8974Glue.agda:1
+pin noglue I8974HComp OptionError I8974HComp.agda:1
+pin noglue GlueAgree OptionError GlueAgree.agda:1
+pin noglue ErasedMatch OptionError ErasedMatch.agda:1
+pin noglue ErasedIndex OptionError ErasedIndex.agda:1
+pin noglue ErasedMatchInErased OptionError ErasedMatchInErased.agda:1
+pin noglue,erasure FaceDistinct OptionError FaceDistinct.agda:1
+pin noglue,erasure FaceEqualDropped OptionError FaceEqualDropped.agda:1
+pin noglue,erasure FaceEqualKept OptionError FaceEqualKept.agda:1
+pin noglue,erasure IntervalNotBoolean OptionError IntervalNotBoolean.agda:1
+pin noglue,erasure I9032 OptionError I9032.agda:1
+pin noglue,erasure GlueSmall OptionError GlueSmall.agda:1
+pin noglue,erasure I9031 OptionError I9031.agda:1
+pin noglue,erasure LiftedGlue OptionError LiftedGlue.agda:1
+pin noglue,erasure SameLevelGlue OptionError SameLevelGlue.agda:1
+pin noglue,erasure I8974Glue OptionError I8974Glue.agda:1
+pin noglue,erasure I8974HComp OptionError I8974HComp.agda:1
+pin noglue,erasure GlueAgree OptionError GlueAgree.agda:1
+pin noglue,erasure ErasedMatch OptionError ErasedMatch.agda:1
+pin noglue,erasure ErasedIndex OptionError ErasedIndex.agda:1
+pin noglue,erasure ErasedMatchInErased OptionError ErasedMatchInErased.agda:1
+pin as-written From9032 accepted
+pin as-written From9031 accepted
+pin as-written From8974Glue accepted
+pin as-written From8974HComp accepted
+pin as-written I6990Proof accepted
+pin as-written Explicit accepted
+pin as-written MainI9032 proved false, prints true
+pin as-written MainI6990 proved false, prints true
+pin as-written MainExplicit proved false, prints false
+v290 compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+v290 compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+v290 compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+v290 compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+v290 compatible I9032 CoInfectiveImport Prelude.agda:6
+v290 compatible GlueSmall CoInfectiveImport Prelude.agda:6
+v290 compatible I9031 CoInfectiveImport Prelude.agda:6
+v290 compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+v290 compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+v290 compatible I8974Glue CoInfectiveImport Prelude.agda:6
+v290 compatible I8974HComp CoInfectiveImport Prelude.agda:6
+v290 compatible GlueAgree CoInfectiveImport Prelude.agda:6
+v290 compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+v290 compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+v290 compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+v290 compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+v290 compatible,erasure ErasedMatch accepted
+v290 compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+v290 compatible,erasure ErasedMatchInErased accepted
+v290 withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+v290 withoutK,erasure ErasedMatch accepted
+v290 withoutK,erasure ErasedIndex accepted
+v290 withoutK,erasure ErasedMatchInErased accepted
+v290 erased FaceDistinct accepted
+v290 erased FaceEqualDropped accepted
+v290 erased FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+v290 erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+v290 erased I9032 accepted
+v290 erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+v290 erased I9031 CubicalNotErasure GlueSmall.agda:10
+v290 erased LiftedGlue CubicalNotErasure Univalence.agda:35
+v290 erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+v290 erased I8974Glue CubicalNotErasure Univalence.agda:35
+v290 erased I8974HComp CubicalNotErasure Univalence.agda:35
+v290 erased GlueAgree CubicalNotErasure Univalence.agda:35
+v290 erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+v290 erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+v290 erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+v290 erased,erasure FaceDistinct accepted
+v290 erased,erasure FaceEqualDropped accepted
+v290 erased,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+v290 erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+v290 erased,erasure I9032 accepted
+v290 erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+v290 erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+v290 erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+v290 erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+v290 erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+v290 erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+v290 erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+v290 erased,erasure ErasedMatch accepted
+v290 erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+v290 erased,erasure ErasedMatchInErased accepted
+v290 full FaceDistinct accepted
+v290 full FaceEqualDropped accepted
+v290 full FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+v290 full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+v290 full I9032 accepted
+v290 full GlueSmall accepted
+v290 full I9031 accepted
+v290 full LiftedGlue accepted
+v290 full SameLevelGlue accepted
+v290 full I8974Glue accepted
+v290 full I8974HComp accepted
+v290 full GlueAgree accepted
+v290 full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+v290 full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+v290 full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+v290 full,erasure FaceDistinct accepted
+v290 full,erasure FaceEqualDropped accepted
+v290 full,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+v290 full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+v290 full,erasure I9032 accepted
+v290 full,erasure GlueSmall accepted
+v290 full,erasure I9031 accepted
+v290 full,erasure LiftedGlue accepted
+v290 full,erasure SameLevelGlue accepted
+v290 full,erasure I8974Glue accepted
+v290 full,erasure I8974HComp accepted
+v290 full,erasure GlueAgree accepted
+v290 full,erasure ErasedMatch accepted
+v290 full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+v290 full,erasure ErasedMatchInErased accepted
+v290 noglue FaceDistinct accepted
+v290 noglue FaceEqualDropped accepted
+v290 noglue FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+v290 noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+v290 noglue I9032 accepted
+v290 noglue GlueSmall InfectiveImport GlueSmall.agda:7
+v290 noglue I9031 InfectiveImport GlueSmall.agda:7
+v290 noglue LiftedGlue InfectiveImport Univalence.agda:6
+v290 noglue SameLevelGlue InfectiveImport Univalence.agda:6
+v290 noglue I8974Glue InfectiveImport Univalence.agda:6
+v290 noglue I8974HComp InfectiveImport Univalence.agda:6
+v290 noglue GlueAgree InfectiveImport Univalence.agda:6
+v290 noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+v290 noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+v290 noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+v290 noglue,erasure FaceDistinct accepted
+v290 noglue,erasure FaceEqualDropped accepted
+v290 noglue,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+v290 noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+v290 noglue,erasure I9032 accepted
+v290 noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+v290 noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+v290 noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+v290 noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+v290 noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+v290 noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+v290 noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+v290 noglue,erasure ErasedMatch accepted
+v290 noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+v290 noglue,erasure ErasedMatchInErased accepted
+v290 as-written From9032 accepted
+v290 as-written From9031 accepted
+v290 as-written From8974Glue accepted
+v290 as-written From8974HComp accepted
+v290 as-written I6990Proof accepted
+v290 as-written Explicit accepted
+v290 as-written MainI9032 proved false, prints true
+v290 as-written MainI6990 proved false, prints true
+v290 as-written MainExplicit proved false, prints false
+before8974 compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+before8974 compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+before8974 compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+before8974 compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+before8974 compatible I9032 CoInfectiveImport Prelude.agda:6
+before8974 compatible GlueSmall CoInfectiveImport Prelude.agda:6
+before8974 compatible I9031 CoInfectiveImport Prelude.agda:6
+before8974 compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+before8974 compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+before8974 compatible I8974Glue CoInfectiveImport Prelude.agda:6
+before8974 compatible I8974HComp CoInfectiveImport Prelude.agda:6
+before8974 compatible GlueAgree CoInfectiveImport Prelude.agda:6
+before8974 compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+before8974 compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+before8974 compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+before8974 compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+before8974 compatible,erasure ErasedMatch accepted
+before8974 compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+before8974 compatible,erasure ErasedMatchInErased accepted
+before8974 withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+before8974 withoutK,erasure ErasedMatch accepted
+before8974 withoutK,erasure ErasedIndex accepted
+before8974 withoutK,erasure ErasedMatchInErased accepted
+before8974 erased FaceDistinct accepted
+before8974 erased FaceEqualDropped accepted
+before8974 erased FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+before8974 erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+before8974 erased I9032 accepted
+before8974 erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+before8974 erased I9031 CubicalNotErasure GlueSmall.agda:10
+before8974 erased LiftedGlue CubicalNotErasure Univalence.agda:35
+before8974 erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+before8974 erased I8974Glue CubicalNotErasure Univalence.agda:35
+before8974 erased I8974HComp CubicalNotErasure Univalence.agda:35
+before8974 erased GlueAgree CubicalNotErasure Univalence.agda:35
+before8974 erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+before8974 erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+before8974 erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+before8974 erased,erasure FaceDistinct accepted
+before8974 erased,erasure FaceEqualDropped accepted
+before8974 erased,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+before8974 erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+before8974 erased,erasure I9032 accepted
+before8974 erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+before8974 erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+before8974 erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+before8974 erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+before8974 erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+before8974 erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+before8974 erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+before8974 erased,erasure ErasedMatch accepted
+before8974 erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+before8974 erased,erasure ErasedMatchInErased accepted
+before8974 full FaceDistinct accepted
+before8974 full FaceEqualDropped accepted
+before8974 full FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+before8974 full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+before8974 full I9032 accepted
+before8974 full GlueSmall accepted
+before8974 full I9031 accepted
+before8974 full LiftedGlue accepted
+before8974 full SameLevelGlue accepted
+before8974 full I8974Glue accepted
+before8974 full I8974HComp accepted
+before8974 full GlueAgree accepted
+before8974 full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+before8974 full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+before8974 full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+before8974 full,erasure FaceDistinct accepted
+before8974 full,erasure FaceEqualDropped accepted
+before8974 full,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+before8974 full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+before8974 full,erasure I9032 accepted
+before8974 full,erasure GlueSmall accepted
+before8974 full,erasure I9031 accepted
+before8974 full,erasure LiftedGlue accepted
+before8974 full,erasure SameLevelGlue accepted
+before8974 full,erasure I8974Glue accepted
+before8974 full,erasure I8974HComp accepted
+before8974 full,erasure GlueAgree accepted
+before8974 full,erasure ErasedMatch accepted
+before8974 full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+before8974 full,erasure ErasedMatchInErased accepted
+before8974 noglue FaceDistinct accepted
+before8974 noglue FaceEqualDropped accepted
+before8974 noglue FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+before8974 noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+before8974 noglue I9032 accepted
+before8974 noglue GlueSmall InfectiveImport GlueSmall.agda:7
+before8974 noglue I9031 InfectiveImport GlueSmall.agda:7
+before8974 noglue LiftedGlue InfectiveImport Univalence.agda:6
+before8974 noglue SameLevelGlue InfectiveImport Univalence.agda:6
+before8974 noglue I8974Glue InfectiveImport Univalence.agda:6
+before8974 noglue I8974HComp InfectiveImport Univalence.agda:6
+before8974 noglue GlueAgree InfectiveImport Univalence.agda:6
+before8974 noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+before8974 noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+before8974 noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+before8974 noglue,erasure FaceDistinct accepted
+before8974 noglue,erasure FaceEqualDropped accepted
+before8974 noglue,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+before8974 noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+before8974 noglue,erasure I9032 accepted
+before8974 noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+before8974 noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+before8974 noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+before8974 noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+before8974 noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+before8974 noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+before8974 noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+before8974 noglue,erasure ErasedMatch accepted
+before8974 noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+before8974 noglue,erasure ErasedMatchInErased accepted
+before8974 as-written From9032 accepted
+before8974 as-written From9031 accepted
+before8974 as-written From8974Glue accepted
+before8974 as-written From8974HComp accepted
+before8974 as-written I6990Proof accepted
+before8974 as-written Explicit accepted
+before8974 as-written MainI9032 proved false, prints true
+before8974 as-written MainI6990 proved false, prints true
+before8974 as-written MainExplicit proved false, prints false
+fix8974 compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+fix8974 compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix8974 compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix8974 compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix8974 compatible I9032 CoInfectiveImport Prelude.agda:6
+fix8974 compatible GlueSmall CoInfectiveImport Prelude.agda:6
+fix8974 compatible I9031 CoInfectiveImport Prelude.agda:6
+fix8974 compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+fix8974 compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix8974 compatible I8974Glue CoInfectiveImport Prelude.agda:6
+fix8974 compatible I8974HComp CoInfectiveImport Prelude.agda:6
+fix8974 compatible GlueAgree CoInfectiveImport Prelude.agda:6
+fix8974 compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix8974 compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix8974 compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix8974 compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+fix8974 compatible,erasure ErasedMatch accepted
+fix8974 compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix8974 compatible,erasure ErasedMatchInErased accepted
+fix8974 withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+fix8974 withoutK,erasure ErasedMatch accepted
+fix8974 withoutK,erasure ErasedIndex accepted
+fix8974 withoutK,erasure ErasedMatchInErased accepted
+fix8974 erased FaceDistinct accepted
+fix8974 erased FaceEqualDropped accepted
+fix8974 erased FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix8974 erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix8974 erased I9032 accepted
+fix8974 erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+fix8974 erased I9031 CubicalNotErasure GlueSmall.agda:10
+fix8974 erased LiftedGlue CubicalNotErasure Univalence.agda:35
+fix8974 erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+fix8974 erased I8974Glue CubicalNotErasure Univalence.agda:35
+fix8974 erased I8974HComp CubicalNotErasure Univalence.agda:35
+fix8974 erased GlueAgree CubicalNotErasure Univalence.agda:35
+fix8974 erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix8974 erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix8974 erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix8974 erased,erasure FaceDistinct accepted
+fix8974 erased,erasure FaceEqualDropped accepted
+fix8974 erased,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix8974 erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix8974 erased,erasure I9032 accepted
+fix8974 erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+fix8974 erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+fix8974 erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+fix8974 erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+fix8974 erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+fix8974 erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+fix8974 erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+fix8974 erased,erasure ErasedMatch accepted
+fix8974 erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix8974 erased,erasure ErasedMatchInErased accepted
+fix8974 full FaceDistinct accepted
+fix8974 full FaceEqualDropped accepted
+fix8974 full FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix8974 full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix8974 full I9032 accepted
+fix8974 full GlueSmall accepted
+fix8974 full I9031 accepted
+fix8974 full LiftedGlue accepted
+fix8974 full SameLevelGlue accepted
+fix8974 full I8974Glue UnequalTerms I8974Glue.agda:15
+fix8974 full I8974HComp UnequalTerms I8974HComp.agda:21
+fix8974 full GlueAgree accepted
+fix8974 full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix8974 full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix8974 full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix8974 full,erasure FaceDistinct accepted
+fix8974 full,erasure FaceEqualDropped accepted
+fix8974 full,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix8974 full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix8974 full,erasure I9032 accepted
+fix8974 full,erasure GlueSmall accepted
+fix8974 full,erasure I9031 accepted
+fix8974 full,erasure LiftedGlue accepted
+fix8974 full,erasure SameLevelGlue accepted
+fix8974 full,erasure I8974Glue UnequalTerms I8974Glue.agda:15
+fix8974 full,erasure I8974HComp UnequalTerms I8974HComp.agda:21
+fix8974 full,erasure GlueAgree accepted
+fix8974 full,erasure ErasedMatch accepted
+fix8974 full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix8974 full,erasure ErasedMatchInErased accepted
+fix8974 noglue FaceDistinct accepted
+fix8974 noglue FaceEqualDropped accepted
+fix8974 noglue FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix8974 noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix8974 noglue I9032 accepted
+fix8974 noglue GlueSmall InfectiveImport GlueSmall.agda:7
+fix8974 noglue I9031 InfectiveImport GlueSmall.agda:7
+fix8974 noglue LiftedGlue InfectiveImport Univalence.agda:6
+fix8974 noglue SameLevelGlue InfectiveImport Univalence.agda:6
+fix8974 noglue I8974Glue InfectiveImport Univalence.agda:6
+fix8974 noglue I8974HComp InfectiveImport Univalence.agda:6
+fix8974 noglue GlueAgree InfectiveImport Univalence.agda:6
+fix8974 noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix8974 noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix8974 noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix8974 noglue,erasure FaceDistinct accepted
+fix8974 noglue,erasure FaceEqualDropped accepted
+fix8974 noglue,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix8974 noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix8974 noglue,erasure I9032 accepted
+fix8974 noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+fix8974 noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+fix8974 noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+fix8974 noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+fix8974 noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+fix8974 noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+fix8974 noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+fix8974 noglue,erasure ErasedMatch accepted
+fix8974 noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix8974 noglue,erasure ErasedMatchInErased accepted
+fix8974 as-written From9032 accepted
+fix8974 as-written From9031 accepted
+fix8974 as-written From8974Glue UnequalTerms I8974Glue.agda:15
+fix8974 as-written From8974HComp UnequalTerms I8974HComp.agda:21
+fix8974 as-written I6990Proof accepted
+fix8974 as-written Explicit accepted
+fix8974 as-written MainI9032 proved false, prints true
+fix8974 as-written MainI6990 proved false, prints true
+fix8974 as-written MainExplicit proved false, prints false
+master compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+master compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+master compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+master compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+master compatible I9032 CoInfectiveImport Prelude.agda:6
+master compatible GlueSmall CoInfectiveImport Prelude.agda:6
+master compatible I9031 CoInfectiveImport Prelude.agda:6
+master compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+master compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+master compatible I8974Glue CoInfectiveImport Prelude.agda:6
+master compatible I8974HComp CoInfectiveImport Prelude.agda:6
+master compatible GlueAgree CoInfectiveImport Prelude.agda:6
+master compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+master compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+master compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+master compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+master compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+master compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+master compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+master compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+master compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+master compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+master compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+master compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+master compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+master compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+master compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+master compatible,erasure ErasedMatch accepted
+master compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+master compatible,erasure ErasedMatchInErased accepted
+master withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+master withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+master withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+master withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+master withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+master withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+master withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+master withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+master withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+master withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+master withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+master withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+master withoutK,erasure ErasedMatch accepted
+master withoutK,erasure ErasedIndex accepted
+master withoutK,erasure ErasedMatchInErased accepted
+master erased FaceDistinct accepted
+master erased FaceEqualDropped accepted
+master erased FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+master erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+master erased I9032 accepted
+master erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+master erased I9031 CubicalNotErasure GlueSmall.agda:10
+master erased LiftedGlue CubicalNotErasure Univalence.agda:35
+master erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+master erased I8974Glue CubicalNotErasure Univalence.agda:35
+master erased I8974HComp CubicalNotErasure Univalence.agda:35
+master erased GlueAgree CubicalNotErasure Univalence.agda:35
+master erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+master erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+master erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+master erased,erasure FaceDistinct accepted
+master erased,erasure FaceEqualDropped accepted
+master erased,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+master erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+master erased,erasure I9032 accepted
+master erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+master erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+master erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+master erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+master erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+master erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+master erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+master erased,erasure ErasedMatch accepted
+master erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+master erased,erasure ErasedMatchInErased accepted
+master full FaceDistinct accepted
+master full FaceEqualDropped accepted
+master full FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+master full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+master full I9032 accepted
+master full GlueSmall accepted
+master full I9031 accepted
+master full LiftedGlue accepted
+master full SameLevelGlue accepted
+master full I8974Glue UnequalTerms I8974Glue.agda:15
+master full I8974HComp UnequalTerms I8974HComp.agda:21
+master full GlueAgree accepted
+master full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+master full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+master full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+master full,erasure FaceDistinct accepted
+master full,erasure FaceEqualDropped accepted
+master full,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+master full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+master full,erasure I9032 accepted
+master full,erasure GlueSmall accepted
+master full,erasure I9031 accepted
+master full,erasure LiftedGlue accepted
+master full,erasure SameLevelGlue accepted
+master full,erasure I8974Glue UnequalTerms I8974Glue.agda:15
+master full,erasure I8974HComp UnequalTerms I8974HComp.agda:21
+master full,erasure GlueAgree accepted
+master full,erasure ErasedMatch accepted
+master full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+master full,erasure ErasedMatchInErased accepted
+master noglue FaceDistinct accepted
+master noglue FaceEqualDropped accepted
+master noglue FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+master noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+master noglue I9032 accepted
+master noglue GlueSmall InfectiveImport GlueSmall.agda:7
+master noglue I9031 InfectiveImport GlueSmall.agda:7
+master noglue LiftedGlue InfectiveImport Univalence.agda:6
+master noglue SameLevelGlue InfectiveImport Univalence.agda:6
+master noglue I8974Glue InfectiveImport Univalence.agda:6
+master noglue I8974HComp InfectiveImport Univalence.agda:6
+master noglue GlueAgree InfectiveImport Univalence.agda:6
+master noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+master noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+master noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+master noglue,erasure FaceDistinct accepted
+master noglue,erasure FaceEqualDropped accepted
+master noglue,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+master noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+master noglue,erasure I9032 accepted
+master noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+master noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+master noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+master noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+master noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+master noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+master noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+master noglue,erasure ErasedMatch accepted
+master noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+master noglue,erasure ErasedMatchInErased accepted
+master as-written From9032 accepted
+master as-written From9031 accepted
+master as-written From8974Glue UnequalTerms I8974Glue.agda:15
+master as-written From8974HComp UnequalTerms I8974HComp.agda:21
+master as-written I6990Proof accepted
+master as-written Explicit accepted
+master as-written MainI9032 proved false, prints true
+master as-written MainI6990 proved false, prints true
+master as-written MainExplicit proved false, prints false
+fix9031 compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+fix9031 compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix9031 compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix9031 compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix9031 compatible I9032 CoInfectiveImport Prelude.agda:6
+fix9031 compatible GlueSmall CoInfectiveImport Prelude.agda:6
+fix9031 compatible I9031 CoInfectiveImport Prelude.agda:6
+fix9031 compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+fix9031 compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix9031 compatible I8974Glue CoInfectiveImport Prelude.agda:6
+fix9031 compatible I8974HComp CoInfectiveImport Prelude.agda:6
+fix9031 compatible GlueAgree CoInfectiveImport Prelude.agda:6
+fix9031 compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9031 compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9031 compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9031 compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+fix9031 compatible,erasure ErasedMatch accepted
+fix9031 compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9031 compatible,erasure ErasedMatchInErased accepted
+fix9031 withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+fix9031 withoutK,erasure ErasedMatch accepted
+fix9031 withoutK,erasure ErasedIndex accepted
+fix9031 withoutK,erasure ErasedMatchInErased accepted
+fix9031 erased FaceDistinct accepted
+fix9031 erased FaceEqualDropped accepted
+fix9031 erased FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix9031 erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9031 erased I9032 accepted
+fix9031 erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+fix9031 erased I9031 CubicalNotErasure GlueSmall.agda:10
+fix9031 erased LiftedGlue CubicalNotErasure Univalence.agda:35
+fix9031 erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+fix9031 erased I8974Glue CubicalNotErasure Univalence.agda:35
+fix9031 erased I8974HComp CubicalNotErasure Univalence.agda:35
+fix9031 erased GlueAgree CubicalNotErasure Univalence.agda:35
+fix9031 erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9031 erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9031 erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9031 erased,erasure FaceDistinct accepted
+fix9031 erased,erasure FaceEqualDropped accepted
+fix9031 erased,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix9031 erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9031 erased,erasure I9032 accepted
+fix9031 erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+fix9031 erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+fix9031 erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+fix9031 erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+fix9031 erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+fix9031 erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+fix9031 erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+fix9031 erased,erasure ErasedMatch accepted
+fix9031 erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9031 erased,erasure ErasedMatchInErased accepted
+fix9031 full FaceDistinct accepted
+fix9031 full FaceEqualDropped accepted
+fix9031 full FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix9031 full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9031 full I9032 accepted
+fix9031 full GlueSmall UnequalTypes GlueSmall.agda:10
+fix9031 full I9031 UnequalTypes GlueSmall.agda:10
+fix9031 full LiftedGlue accepted
+fix9031 full SameLevelGlue accepted
+fix9031 full I8974Glue UnequalTerms I8974Glue.agda:15
+fix9031 full I8974HComp UnequalTerms I8974HComp.agda:21
+fix9031 full GlueAgree accepted
+fix9031 full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9031 full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9031 full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9031 full,erasure FaceDistinct accepted
+fix9031 full,erasure FaceEqualDropped accepted
+fix9031 full,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix9031 full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9031 full,erasure I9032 accepted
+fix9031 full,erasure GlueSmall UnequalTypes GlueSmall.agda:10
+fix9031 full,erasure I9031 UnequalTypes GlueSmall.agda:10
+fix9031 full,erasure LiftedGlue accepted
+fix9031 full,erasure SameLevelGlue accepted
+fix9031 full,erasure I8974Glue UnequalTerms I8974Glue.agda:15
+fix9031 full,erasure I8974HComp UnequalTerms I8974HComp.agda:21
+fix9031 full,erasure GlueAgree accepted
+fix9031 full,erasure ErasedMatch accepted
+fix9031 full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9031 full,erasure ErasedMatchInErased accepted
+fix9031 noglue FaceDistinct accepted
+fix9031 noglue FaceEqualDropped accepted
+fix9031 noglue FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix9031 noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9031 noglue I9032 accepted
+fix9031 noglue GlueSmall InfectiveImport GlueSmall.agda:7
+fix9031 noglue I9031 InfectiveImport GlueSmall.agda:7
+fix9031 noglue LiftedGlue InfectiveImport Univalence.agda:6
+fix9031 noglue SameLevelGlue InfectiveImport Univalence.agda:6
+fix9031 noglue I8974Glue InfectiveImport Univalence.agda:6
+fix9031 noglue I8974HComp InfectiveImport Univalence.agda:6
+fix9031 noglue GlueAgree InfectiveImport Univalence.agda:6
+fix9031 noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9031 noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9031 noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9031 noglue,erasure FaceDistinct accepted
+fix9031 noglue,erasure FaceEqualDropped accepted
+fix9031 noglue,erasure FaceEqualKept UnequalTerms FaceEqualKept.agda:10
+fix9031 noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9031 noglue,erasure I9032 accepted
+fix9031 noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+fix9031 noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+fix9031 noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+fix9031 noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+fix9031 noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+fix9031 noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+fix9031 noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+fix9031 noglue,erasure ErasedMatch accepted
+fix9031 noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9031 noglue,erasure ErasedMatchInErased accepted
+fix9031 as-written From9032 accepted
+fix9031 as-written From9031 UnequalTypes GlueSmall.agda:10
+fix9031 as-written From8974Glue UnequalTerms I8974Glue.agda:15
+fix9031 as-written From8974HComp UnequalTerms I8974HComp.agda:21
+fix9031 as-written I6990Proof accepted
+fix9031 as-written Explicit accepted
+fix9031 as-written MainI9032 proved false, prints true
+fix9031 as-written MainI6990 proved false, prints true
+fix9031 as-written MainExplicit proved false, prints false
+fix9032 compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+fix9032 compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix9032 compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix9032 compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix9032 compatible I9032 CoInfectiveImport Prelude.agda:6
+fix9032 compatible GlueSmall CoInfectiveImport Prelude.agda:6
+fix9032 compatible I9031 CoInfectiveImport Prelude.agda:6
+fix9032 compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+fix9032 compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix9032 compatible I8974Glue CoInfectiveImport Prelude.agda:6
+fix9032 compatible I8974HComp CoInfectiveImport Prelude.agda:6
+fix9032 compatible GlueAgree CoInfectiveImport Prelude.agda:6
+fix9032 compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9032 compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9032 compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9032 compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+fix9032 compatible,erasure ErasedMatch accepted
+fix9032 compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9032 compatible,erasure ErasedMatchInErased accepted
+fix9032 withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+fix9032 withoutK,erasure ErasedMatch accepted
+fix9032 withoutK,erasure ErasedIndex accepted
+fix9032 withoutK,erasure ErasedMatchInErased accepted
+fix9032 erased FaceDistinct accepted
+fix9032 erased FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+fix9032 erased FaceEqualKept accepted
+fix9032 erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9032 erased I9032 UnequalTerms I9032.agda:21
+fix9032 erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+fix9032 erased I9031 CubicalNotErasure GlueSmall.agda:10
+fix9032 erased LiftedGlue CubicalNotErasure Univalence.agda:35
+fix9032 erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+fix9032 erased I8974Glue CubicalNotErasure Univalence.agda:35
+fix9032 erased I8974HComp CubicalNotErasure Univalence.agda:35
+fix9032 erased GlueAgree CubicalNotErasure Univalence.agda:35
+fix9032 erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9032 erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9032 erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9032 erased,erasure FaceDistinct accepted
+fix9032 erased,erasure FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+fix9032 erased,erasure FaceEqualKept accepted
+fix9032 erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9032 erased,erasure I9032 UnequalTerms I9032.agda:21
+fix9032 erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+fix9032 erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+fix9032 erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+fix9032 erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+fix9032 erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+fix9032 erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+fix9032 erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+fix9032 erased,erasure ErasedMatch accepted
+fix9032 erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9032 erased,erasure ErasedMatchInErased accepted
+fix9032 full FaceDistinct accepted
+fix9032 full FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+fix9032 full FaceEqualKept accepted
+fix9032 full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9032 full I9032 UnequalTerms I9032.agda:21
+fix9032 full GlueSmall accepted
+fix9032 full I9031 accepted
+fix9032 full LiftedGlue accepted
+fix9032 full SameLevelGlue accepted
+fix9032 full I8974Glue UnequalTerms I8974Glue.agda:15
+fix9032 full I8974HComp UnequalTerms I8974HComp.agda:21
+fix9032 full GlueAgree accepted
+fix9032 full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9032 full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9032 full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9032 full,erasure FaceDistinct accepted
+fix9032 full,erasure FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+fix9032 full,erasure FaceEqualKept accepted
+fix9032 full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9032 full,erasure I9032 UnequalTerms I9032.agda:21
+fix9032 full,erasure GlueSmall accepted
+fix9032 full,erasure I9031 accepted
+fix9032 full,erasure LiftedGlue accepted
+fix9032 full,erasure SameLevelGlue accepted
+fix9032 full,erasure I8974Glue UnequalTerms I8974Glue.agda:15
+fix9032 full,erasure I8974HComp UnequalTerms I8974HComp.agda:21
+fix9032 full,erasure GlueAgree accepted
+fix9032 full,erasure ErasedMatch accepted
+fix9032 full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9032 full,erasure ErasedMatchInErased accepted
+fix9032 noglue FaceDistinct accepted
+fix9032 noglue FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+fix9032 noglue FaceEqualKept accepted
+fix9032 noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9032 noglue I9032 UnequalTerms I9032.agda:21
+fix9032 noglue GlueSmall InfectiveImport GlueSmall.agda:7
+fix9032 noglue I9031 InfectiveImport GlueSmall.agda:7
+fix9032 noglue LiftedGlue InfectiveImport Univalence.agda:6
+fix9032 noglue SameLevelGlue InfectiveImport Univalence.agda:6
+fix9032 noglue I8974Glue InfectiveImport Univalence.agda:6
+fix9032 noglue I8974HComp InfectiveImport Univalence.agda:6
+fix9032 noglue GlueAgree InfectiveImport Univalence.agda:6
+fix9032 noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+fix9032 noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+fix9032 noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+fix9032 noglue,erasure FaceDistinct accepted
+fix9032 noglue,erasure FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+fix9032 noglue,erasure FaceEqualKept accepted
+fix9032 noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+fix9032 noglue,erasure I9032 UnequalTerms I9032.agda:21
+fix9032 noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+fix9032 noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+fix9032 noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+fix9032 noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+fix9032 noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+fix9032 noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+fix9032 noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+fix9032 noglue,erasure ErasedMatch accepted
+fix9032 noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+fix9032 noglue,erasure ErasedMatchInErased accepted
+fix9032 as-written From9032 UnequalTerms I9032.agda:21
+fix9032 as-written From9031 accepted
+fix9032 as-written From8974Glue UnequalTerms I8974Glue.agda:15
+fix9032 as-written From8974HComp UnequalTerms I8974HComp.agda:21
+fix9032 as-written I6990Proof accepted
+fix9032 as-written Explicit accepted
+fix9032 as-written MainI9032 not compiled: UnequalTerms
+fix9032 as-written MainI6990 proved false, prints true
+fix9032 as-written MainExplicit proved false, prints false
+allFixes compatible FaceDistinct CoInfectiveImport Prelude.agda:6
+allFixes compatible FaceEqualDropped CoInfectiveImport Prelude.agda:6
+allFixes compatible FaceEqualKept CoInfectiveImport Prelude.agda:6
+allFixes compatible IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+allFixes compatible I9032 CoInfectiveImport Prelude.agda:6
+allFixes compatible GlueSmall CoInfectiveImport Prelude.agda:6
+allFixes compatible I9031 CoInfectiveImport Prelude.agda:6
+allFixes compatible LiftedGlue CoInfectiveImport Prelude.agda:6
+allFixes compatible SameLevelGlue CoInfectiveImport Prelude.agda:6
+allFixes compatible I8974Glue CoInfectiveImport Prelude.agda:6
+allFixes compatible I8974HComp CoInfectiveImport Prelude.agda:6
+allFixes compatible GlueAgree CoInfectiveImport Prelude.agda:6
+allFixes compatible ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+allFixes compatible ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+allFixes compatible ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+allFixes compatible,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure I9032 CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure I9031 CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+allFixes compatible,erasure ErasedMatch accepted
+allFixes compatible,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+allFixes compatible,erasure ErasedMatchInErased accepted
+allFixes withoutK,erasure FaceDistinct CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure FaceEqualDropped CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure FaceEqualKept CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure IntervalNotBoolean CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure I9032 CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure GlueSmall CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure I9031 CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure LiftedGlue CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure SameLevelGlue CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure I8974Glue CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure I8974HComp CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure GlueAgree CoInfectiveImport Prelude.agda:6
+allFixes withoutK,erasure ErasedMatch accepted
+allFixes withoutK,erasure ErasedIndex accepted
+allFixes withoutK,erasure ErasedMatchInErased accepted
+allFixes erased FaceDistinct accepted
+allFixes erased FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+allFixes erased FaceEqualKept accepted
+allFixes erased IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+allFixes erased I9032 UnequalTerms I9032.agda:21
+allFixes erased GlueSmall CubicalNotErasure GlueSmall.agda:10
+allFixes erased I9031 CubicalNotErasure GlueSmall.agda:10
+allFixes erased LiftedGlue CubicalNotErasure Univalence.agda:35
+allFixes erased SameLevelGlue CubicalNotErasure Univalence.agda:35
+allFixes erased I8974Glue CubicalNotErasure Univalence.agda:35
+allFixes erased I8974HComp CubicalNotErasure Univalence.agda:35
+allFixes erased GlueAgree CubicalNotErasure Univalence.agda:35
+allFixes erased ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+allFixes erased ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+allFixes erased ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+allFixes erased,erasure FaceDistinct accepted
+allFixes erased,erasure FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+allFixes erased,erasure FaceEqualKept accepted
+allFixes erased,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+allFixes erased,erasure I9032 UnequalTerms I9032.agda:21
+allFixes erased,erasure GlueSmall DefinitionIsErased GlueSmall.agda:10
+allFixes erased,erasure I9031 DefinitionIsErased GlueSmall.agda:10
+allFixes erased,erasure LiftedGlue DefinitionIsErased Univalence.agda:35
+allFixes erased,erasure SameLevelGlue DefinitionIsErased Univalence.agda:35
+allFixes erased,erasure I8974Glue DefinitionIsErased Univalence.agda:35
+allFixes erased,erasure I8974HComp DefinitionIsErased Univalence.agda:35
+allFixes erased,erasure GlueAgree DefinitionIsErased Univalence.agda:35
+allFixes erased,erasure ErasedMatch accepted
+allFixes erased,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+allFixes erased,erasure ErasedMatchInErased accepted
+allFixes full FaceDistinct accepted
+allFixes full FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+allFixes full FaceEqualKept accepted
+allFixes full IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+allFixes full I9032 UnequalTerms I9032.agda:21
+allFixes full GlueSmall UnequalTypes GlueSmall.agda:10
+allFixes full I9031 UnequalTypes GlueSmall.agda:10
+allFixes full LiftedGlue accepted
+allFixes full SameLevelGlue accepted
+allFixes full I8974Glue UnequalTerms I8974Glue.agda:15
+allFixes full I8974HComp UnequalTerms I8974HComp.agda:21
+allFixes full GlueAgree accepted
+allFixes full ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+allFixes full ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+allFixes full ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+allFixes full,erasure FaceDistinct accepted
+allFixes full,erasure FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+allFixes full,erasure FaceEqualKept accepted
+allFixes full,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+allFixes full,erasure I9032 UnequalTerms I9032.agda:21
+allFixes full,erasure GlueSmall UnequalTypes GlueSmall.agda:10
+allFixes full,erasure I9031 UnequalTypes GlueSmall.agda:10
+allFixes full,erasure LiftedGlue accepted
+allFixes full,erasure SameLevelGlue accepted
+allFixes full,erasure I8974Glue UnequalTerms I8974Glue.agda:15
+allFixes full,erasure I8974HComp UnequalTerms I8974HComp.agda:21
+allFixes full,erasure GlueAgree accepted
+allFixes full,erasure ErasedMatch accepted
+allFixes full,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+allFixes full,erasure ErasedMatchInErased accepted
+allFixes noglue FaceDistinct accepted
+allFixes noglue FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+allFixes noglue FaceEqualKept accepted
+allFixes noglue IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+allFixes noglue I9032 UnequalTerms I9032.agda:21
+allFixes noglue GlueSmall InfectiveImport GlueSmall.agda:7
+allFixes noglue I9031 InfectiveImport GlueSmall.agda:7
+allFixes noglue LiftedGlue InfectiveImport Univalence.agda:6
+allFixes noglue SameLevelGlue InfectiveImport Univalence.agda:6
+allFixes noglue I8974Glue InfectiveImport Univalence.agda:6
+allFixes noglue I8974HComp InfectiveImport Univalence.agda:6
+allFixes noglue GlueAgree InfectiveImport Univalence.agda:6
+allFixes noglue ErasedMatch AttributeKindNotEnabled ErasedMatch.agda:10
+allFixes noglue ErasedIndex AttributeKindNotEnabled ErasedIndex.agda:9
+allFixes noglue ErasedMatchInErased AttributeKindNotEnabled ErasedMatchInErased.agda:11
+allFixes noglue,erasure FaceDistinct accepted
+allFixes noglue,erasure FaceEqualDropped UnequalTerms FaceEqualDropped.agda:10
+allFixes noglue,erasure FaceEqualKept accepted
+allFixes noglue,erasure IntervalNotBoolean UnequalTerms IntervalNotBoolean.agda:9
+allFixes noglue,erasure I9032 UnequalTerms I9032.agda:21
+allFixes noglue,erasure GlueSmall InfectiveImport GlueSmall.agda:7
+allFixes noglue,erasure I9031 InfectiveImport GlueSmall.agda:7
+allFixes noglue,erasure LiftedGlue InfectiveImport Univalence.agda:6
+allFixes noglue,erasure SameLevelGlue InfectiveImport Univalence.agda:6
+allFixes noglue,erasure I8974Glue InfectiveImport Univalence.agda:6
+allFixes noglue,erasure I8974HComp InfectiveImport Univalence.agda:6
+allFixes noglue,erasure GlueAgree InfectiveImport Univalence.agda:6
+allFixes noglue,erasure ErasedMatch accepted
+allFixes noglue,erasure ErasedIndex UnusableAtModality ErasedIndex.agda:13
+allFixes noglue,erasure ErasedMatchInErased accepted
+allFixes as-written From9032 UnequalTerms I9032.agda:21
+allFixes as-written From9031 UnequalTypes GlueSmall.agda:10
+allFixes as-written From8974Glue UnequalTerms I8974Glue.agda:15
+allFixes as-written From8974HComp UnequalTerms I8974HComp.agda:21
+allFixes as-written I6990Proof accepted
+allFixes as-written Explicit accepted
+allFixes as-written MainI9032 not compiled: UnequalTerms
+allFixes as-written MainI6990 proved false, prints true
+allFixes as-written MainExplicit proved false, prints false
