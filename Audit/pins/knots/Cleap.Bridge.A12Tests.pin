@@ -1,0 +1,53 @@
+Cleap.Bridge.A12Tests.acc.A1.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.A12Tests.acc.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.A12Tests.accN.A1.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.A12Tests.accN.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.A12Tests.apart.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.apart.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.beside.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.beside.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.between.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.between.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.betweenN.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.betweenN.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.both.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.both.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.bothN.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.bothN.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.direct.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.direct.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inArg.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inArg.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inArgN.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inArgN.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inLet.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inLet.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inLetN.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inLetN.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inner.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.inner.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.innerN.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.innerN.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.letIn.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.letIn.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.letInN.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.letInN.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.one.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.outer.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.outer.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.outerN.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.outerN.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.piped.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.piped.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.second.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.second.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.secondN.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.secondN.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.secondName.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.secondName.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.secondNameN.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.secondNameN.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.shared.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.shared.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.sharedN.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A12Tests.sharedN.L: internal 2 over future frames; public: fixed; no call site observed uses one
