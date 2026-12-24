@@ -10,6 +10,7 @@ CA10B.Reader CA10B.Provider
 CA10B.Reader CA10B.Reader
 CA10B.Reader Kics.Bag
 CA10B.Reader Kics.Base
+CA10B.Reader Kics.Outcome
 CA10B.Reader Kics.Runtime
 CA10B.Mirror Agda.Builtin.Bool
 CA10B.Mirror Agda.Builtin.Equality
@@ -24,6 +25,7 @@ CA10B.Mirror CA10B.Provider
 CA10B.Mirror CA10B.Reader
 CA10B.Mirror Kics.Bag
 CA10B.Mirror Kics.Base
+CA10B.Mirror Kics.Outcome
 CA10B.Mirror Kics.Runtime
 CA10B.Lazy Agda.Builtin.Bool
 CA10B.Lazy Agda.Builtin.Equality
@@ -37,6 +39,7 @@ CA10B.Lazy CA10B.Lazy
 CA10B.Lazy CA10B.Provider
 CA10B.Lazy Kics.Bag
 CA10B.Lazy Kics.Base
+CA10B.Lazy Kics.Outcome
 CA10B.Lazy Kics.Runtime
 CA10B.Link Agda.Builtin.Bool
 CA10B.Link Agda.Builtin.Char
@@ -59,6 +62,7 @@ CA10B.Link CA10B.Reader
 CA10B.Link Kics.Bag
 CA10B.Link Kics.Base
 CA10B.Link Kics.Lift
+CA10B.Link Kics.Outcome
 CA10B.Link Kics.Runtime
 CA10B.Link Kics.Source
 CA10B.Link Kics.Supplies
@@ -106,6 +110,7 @@ CA10B.Examples Kics.Bag
 CA10B.Examples Kics.Base
 CA10B.Examples Kics.Examples
 CA10B.Examples Kics.Lift
+CA10B.Examples Kics.Outcome
 CA10B.Examples Kics.Runtime
 CA10B.Examples Kics.Source
 CA10B.Examples Kics.Supplies
@@ -160,6 +165,7 @@ CA10B.Controls Kics.Bag
 CA10B.Controls Kics.Base
 CA10B.Controls Kics.Examples
 CA10B.Controls Kics.Lift
+CA10B.Controls Kics.Outcome
 CA10B.Controls Kics.Runtime
 CA10B.Controls Kics.Source
 CA10B.Controls Kics.Supplies

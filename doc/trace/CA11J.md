@@ -9,8 +9,13 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1. CA8's report and `agda/scripts/measure.py` say what their memory figures are | `agda/ca11i/proposed/` | The two patches applied as they stand |
 | 1. Live-memory statements in the reports of CA10D, CA10F and CA10J | REPORT-CA11I, section 5; REPORT-CA11B, section 5 | `agda/ca11i/recorded/sampling.txt` |
 | 1. Frequent collections are frequent: `-F0.01` in `ca10c/measure.py` and `ca10f/run.py`, whose options `ca10j`, `ca11f` and `ca11h` use | REPORT-CA11I, section 6 | |
+| 2. The answer interface stands apart: `Kics.Outcome` holds the status and the outcome, and `CA9C.Lists` the scores of lists. `Kics.Runtime` and `CA9C.Observers` hand the names on | `agda/ca11a/proposed.patch`, as it stands | `check.sh`, with new `agda/expected/interface-imports.txt`; `ca11d/run.py`, whose requests `x i` and `y i` show labels; the scripts of CA10A, CA10B, CA10E and CA11E |
 
 ## Decisions, and what was rejected
+
+**The separation is checked from now on.** `check.sh modules` asks Agda what `CA11A.Report`, a client without a provider, reaches, and compares that with a record. A search planted in `CA9C.Lists`, far below the client, must be noticed. An import that is allowed must not be. The record itself may not name a search.
+
+**`ca11a/split.py` compares the study before the patch with the study after it**, so it is replayed at `3f7ca768`, and stops on later trees. The same holds for CA10A's trial extraction and its `extracted.txt`, which the patch removes: they are at `3f7ca768` too.
 
 **Old figures stay in the reports, beside the corrections.** They were measured as described. A reader who follows a link to them should find both.
 
@@ -32,3 +37,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1 | `ca11c/run.py check` | 7,579 runs, 61 counts |
 | 1 | `ca11f/resume.py check` | 19 requests written by hand and 1,593 others |
 | 1 | `ca11j/frozen.py` | Ten strict engines allocate the same with either `join`. The two that use the runtime's fall from 20.76 and 73.03 MB to 0.14. On the tree before this change it fails, and names the eight engines of CA10J, CA11C, CA11F and CA11H |
+| 2 | `check.sh`, all seven parts, on change 1's first part with the patch | Passed |
+| 2 | `check.sh modules`, with the check of the interface | Passed: 65 sources |
+| 2 | `ca11d/run.py` | 765 runs |
+| 2 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. CA11E's `closure.txt` has four lines more, one `Kics.Outcome` for each root |
+| 2 | `caf2/run.sh roots` on the moved modules, those of CA10A and CA11A that changed, and CA11D's six core modules | Exit 0, 18 roots |
