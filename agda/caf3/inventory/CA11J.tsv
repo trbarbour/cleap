@@ -2,6 +2,7 @@
 driver	ca11j/Main.agda	--cubical-compatible	CA11J.Program as a program
 library	ca11j/ca11j.agda-lib	name: cleap-agda-ca11j; include: ../src ../clients .; depend: cubical; flags: -W error
 core-root	clients/CA11J/Certified.agda	--safe --cubical-compatible
+core-root	clients/CA11J/Compressed.agda	--safe --cubical-compatible
 core-root	clients/CA11J/Engines.agda	--safe --cubical-compatible
 support-root	clients/CA11J/Program.agda	--safe --cubical-compatible	reads a request and prints with the engine that it names; what ca11j/engines.py runs
 refused	test/refused/CA11J/OtherOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
