@@ -15,6 +15,8 @@ import Cleap.Bridge.BagObserve
 import Cleap.Bridge.TraceGenerated
 -- The same for step REP3.
 import Cleap.Bridge.REP3Demand
+-- The same for step REP5.
+import Cleap.Bridge.REP5Basis
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
