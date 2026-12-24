@@ -26,9 +26,9 @@ Source: `doc/TASK-CA8.md` (PR 433), and Tim's "Add it to CA8" of 24 December for
 | Agda issue | Kind | Evidence it touches | Status here |
 | --- | --- | --- | --- |
 | [9032](https://github.com/agda/agda/issues/9032) | Consistency, `primFaceForall` | `Univalence.*`, `SearchProof`, erased obligations | Reproduced on 2.8.0.2 in full and erased Cubical (CA7); refused in the core's mode |
-| [9031](https://github.com/agda/agda/issues/9031) | Consistency, `primGlue` at two levels | The same | Reported only |
-| [6990](https://github.com/agda/agda/issues/6990) | Erasure and execution, a match on erased equality | `SearchWithEvidence`, `WithEvidence` as programs | Reported only. No code of ours that runs matches on an erased argument |
-| [8974](https://github.com/agda/agda/issues/8974) | Consistency, fixed after 2.9.0 | `Univalence.*` | Reported only |
+| [9031](https://github.com/agda/agda/issues/9031) | Consistency, `primGlue` at two levels | The same | Not reproduced in CA8; CAF1 reports it on 2.8.0.2 and 2.9.0 |
+| [6990](https://github.com/agda/agda/issues/6990) | Erasure and execution, a match on erased equality | `SearchWithEvidence`, `WithEvidence` as programs | Not reproduced in CA8; CAF1 reports a wrong printed answer on 2.8.0.2 and 2.9.0, in this mode. Agda warns, and our check makes warnings errors. No code of ours that runs matches on an erased argument |
+| [8974](https://github.com/agda/agda/issues/8974) | Consistency, fixed after 2.9.0 | `Univalence.*` | Not reproduced in CA8; CAF1 reports it on 2.8.0.2 and 2.9.0 |
 
 None of them is known to be used by our proofs, and that isn't evidence of soundness.
 

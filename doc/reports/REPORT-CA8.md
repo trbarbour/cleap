@@ -13,7 +13,7 @@
 | Plain client, proof beside it | No | Nothing | **Works.** The smallest program |
 | Certified client in the core | Yes | Nothing | **Works. Recommended** where a client needs the evidence |
 | Separate univalent proof | No | Cubical Agda, for that proof alone | **Works.** Keep for study |
-| Erased interface with univalence | Yes | Cubical Agda, and erasure for the program | **Works.** A program 0.6 MB smaller, and no stronger guarantee |
+| Erased interface with univalence | Yes | Cubical Agda, and erasure for the program | **Works on our tests; its assurance is provisional** (section 7). A program 0.6 MB smaller, and no stronger guarantee |
 
 The univalent theorem says that a transported listing returns what the explicit maps select. A client that has the explicit maps has the conclusion already. The proof that connects the two is short, and it saved none of the other proofs.
 
@@ -117,7 +117,13 @@ The core proof with its consumer is checked in 124.6 s, and the separate univale
 
 **The core stands alone.** `expected/core-imports.txt` records the 49 modules that `Search.Consumer` reaches. Each of ours has exactly the options `--safe --cubical-compatible`. `check.sh` compares the list, and tests itself with two planted imports far below the proof: `Agda.Builtin.IO`, which Agda accepts and the list doesn't, and `Univalence.Bridge`, which Agda refuses (`InfectiveImport`). The route `cubical-compatible` checks the same files in a copy that has neither `src/Univalence` nor the Cubical library.
 
-**The Cubical results are provisional**, and none of the core's depend on them. Agda issue 9032 gives an element of an empty type in both Cubical modes on our pin, and is refused in the core's. Issues 9031, 6990 and 8974 are only reported here. The trace lists what each could affect. That our tests pass says nothing about them.
+**The Cubical results are provisional**, and none of the core's depend on them. Agda issue 9032 gives an element of an empty type in both Cubical modes on our pin, and is refused in the core's. We didn't reproduce issues 9031, 6990 and 8974 in this step. The trace lists what each could affect. That our tests pass says nothing about them.
+
+**What this means for the erased client.** CAF1, which runs beside this step, reports early that all four reproduce on our pin. Its case of issue 6990 matters most here: in `--safe --erased-cubical --erasure`, the mode of `SearchWithEvidence`, a small program has an erased proof that its Boolean is `false`, and prints `true` when compiled. So in that mode neither an erased proof nor agreement between proof and program can be taken for granted. The result about the client is narrower:
+
+- **The certificate itself is proved in the core**, for the same `result` that the client runs. This doesn't rest on the mode.
+- **That the client's type can't be satisfied without a real certificate** does rest on the mode. An erased contradiction would satisfy it.
+- **The step at fault in issue 6990 is refused in our modules.** By CAF1's report Agda warns of it (`UnsupportedIndexedMatch`), and `check.sh` makes warnings errors. The client also generates no Cubical code, and our code that runs matches on no erased argument. This rules out the known case, and doesn't show that the mode is sound.
 
 **Trusted, and not proved:** Agda's checker, its GHC backend, GHC, the one postulated input and output function, the parsing of requests in `Asking.agda`, and the shell comparison. The evidence is used when a program is checked. It leaves nothing that could be replayed after a run.
 
