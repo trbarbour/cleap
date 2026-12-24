@@ -1,0 +1,81 @@
+Step CA11B, a proposal, first of two: CA10J's strict searches become CA11B's reference. No behaviour changes.
+Under agda/: patch -p1 < ca11b/1-freeze.patch
+--- a/clients/CA10J/Agreement.agda
++++ b/clients/CA10J/Agreement.agda
+@@ -12,13 +12,14 @@
+ open import CA10A.Answers using (Answers)
+ open import CA10C.Postponed using (same-search)
+ open import CA10D.Trie
+-open import CA10D.Agreement using (_≃_; start; left-successor; right-successor; same-outcome)
++open import CA10D.Agreement using (_≃_; start; left-successor; right-successor)
+ open import CA10E.Fuel using (stable)
+ import CA10F.Workload as W
+ open import CA10F.Closed using (expected; closed)
+ open import CA10J.Linked
+ open import CA10J.RightFirst using (left-first)
+ open import CA10J.Searches
++open import CA11B.Reference using (strict-same; strictᵗ-same)
+ 
+ private
+   both-sides : {A : Set} {a b c d : Outcome A} → a ≡ b → c ≡ d → join a c ≡ join b d
+@@ -36,9 +37,9 @@
+ waitsC nothing      (suc n) s i l r = both-sides (waits n (left-successor s i) l) (waits n (right-successor s i) r)
+ 
+ one-outcome : {A : Set} (s : Store) (j : Join) (n : Nat) (t : Tree A) → searchBy s j n t ≡ search n [] t
+-one-outcome list strict  n t = refl
++one-outcome list strict  n t = strict-same n [] t
+ one-outcome list waiting n t = same-search n [] t
+-one-outcome trie strict  n t = same-outcome n t
++one-outcome trie strict  n t = strictᵗ-same n start t
+ one-outcome trie waiting n t = waits n start t
+ 
+ -- A client's certificate names no search, so it is carried along as it is.
+--- a/clients/CA10J/Program.agda
++++ b/clients/CA10J/Program.agda
+@@ -3,7 +3,7 @@
+ -- Step CA10J, the measured program, as a function from a request to what is printed.
+ -- A request is `<store><join><member><demand> <n> <fuel>`:
+ --
+---   store   l the runtime's list   t the trie           join   s strict (the runtime's)   w waiting
++--   store   l the list   t the trie           join   s strict (CA11B's reference)   w waiting
+ --   member  t f s i u  CA10F's family, built by the generator    m its mapped first field
+ --           d  CA10J.Late: three choices after n calls, so with very long identities
+ --           g  CA10C's chain with the words of `upTo n`, laid out in memory as the query lays them out
+--- a/clients/CA10J/Searches.agda
++++ b/clients/CA10J/Searches.agda
+@@ -1,8 +1,8 @@
+ {-# OPTIONS --safe --cubical-compatible #-}
+ 
+ -- Step CA10J, the part that runs: the four searches that differ in their store and in
+--- their `join`, behind one name. Three are other steps' own: the runtime's `search`,
+--- CA10C's `postponed` and CA10D's `searchᵗ`. The fourth puts the last two together.
++-- their `join`, behind one name. The strict ones are CA11B's reference, which doesn't
++-- change with the runtime. `postponed` is CA10C's, and the fourth puts CA10D's trie to it.
+ -- No proof is here.
+ module CA10J.Searches where
+ 
+@@ -10,6 +10,7 @@
+ open import Kics.Runtime
+ open import CA10C.Postponed using (postpone; postponed)
+ open import CA10D.Trie
++import CA11B.Strict as Reference
+ 
+ waitingFrom  : {A : Set} → Nat → Trie Bool → Tree A → Outcome A
+ waitingFromC : {A : Set} → Maybe Bool → Nat → Trie Bool → ID → Tree A → Tree A → Outcome A
+@@ -25,13 +26,13 @@
+ data Store : Set where
+   list trie : Store
+ 
+--- `strict` is the runtime's `join`: compiled, it finishes both sides before it gives
++-- `strict` is CA11B's `strictly`: compiled, it finishes both sides before it gives
+ -- anything. `waiting` takes the sides apart only when they are asked for.
+ data Join : Set where
+   strict waiting : Join
+ 
+ searchBy : {A : Set} → Store → Join → Nat → Tree A → Outcome A
+-searchBy list strict  n t = search n [] t
++searchBy list strict  n t = Reference.strict n [] t
+ searchBy list waiting n t = postponed n [] t
+-searchBy trie strict  n t = searchᵗ n t
++searchBy trie strict  n t = Reference.strictᵗ n leaf t
+ searchBy trie waiting n t = waitingFrom n leaf t

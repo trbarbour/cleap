@@ -110,7 +110,7 @@ def concealing (op : Expr → MetaM Expr) (e : Tm [] [] .list) : MetaM G3Checker
   Cleap.Meta.recordGeneratedProofs #[thm]
   return {
     obligation := fun G => return { term, table, sites := ← sitesOf G, statement := ty }
-    write := fun _ => V29Write.write u
+    write := fun _ => V31Write.write u
     propose := fun _ => return thm }
 
 /-- `fun r => glue r r`, or `fun r => r`. -/
@@ -144,6 +144,7 @@ example : V24Checker.UnitClass where
   name := "a class without its lemma"
   misfit? := V24Decide.misfit?
   stated := V24Checker.filterClass.stated
+  target := V24Checker.filterClass.target
   write := V24Checker.filterClass.write
 
 /-- error: Fields missing: `runs` -/

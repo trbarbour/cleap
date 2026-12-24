@@ -1,0 +1,12 @@
+# Step CA10D. ../gate.py explains the kinds.
+driver	ca10d/Main.agda	--cubical-compatible	step CA10D as a program
+core-root	clients/CA10D/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA10D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA10D/Reader.agda	--safe --cubical-compatible
+core-root	clients/CA10D/Store.agda	--safe --cubical-compatible
+core-root	clients/CA10D/Trie.agda	--safe --cubical-compatible
+core-root	clients/CA10D/Workloads.agda	--safe --cubical-compatible
+refused	test/refused/CA10D/ConflictingAppend.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10D/CrossedSuccessor.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10D/DroppedDescendants.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10D/LeakingSibling.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
