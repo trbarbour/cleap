@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. Keep [#478](#lean-after-476) with its owners. Dispatch [ten independent tasks](#independent-lean-work-during-ci) into free slots. See the [interim review](REVIEW-LEAN-DURING-478.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. Keep #478 and #501 with their owners. [Fill spare slots](#lean-work-alongside-501) after reading the [review](REVIEW-LEAN-DURING-501.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | Keep [CA11 and foundations](#agda-after-ca10j) with their owners. [Dispatch nine independent assignments](#independent-agda-work-during-ci). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -23,9 +23,28 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Lean work alongside #501
+
+Read the [review through #525](REVIEW-LEAN-DURING-501.md) and [common brief](TASK-LEAN-PARALLEL-501.md#common-brief). All ten tasks can start independently on the specified main revision. Check existing owners first. Give M23, M24, REP17 and I30 first access if capacity is limited. Keep existing CI fixes with their PR owners and #524 with the validator owner. Coordinate timing sessions, submissions and the single integration queue across streams.
+
+| Brief | Question | Ownership |
+| --- | --- | --- |
+| [M23](TASK-LEAN-PARALLEL-501.md#m23) | Checked integer rounding after combinations | Local proof checker and replay |
+| [M24](TASK-LEAN-PARALLEL-501.md#m24) | Stop when an ordinary sum already refutes the rows | Existing multiplier format |
+| [M25](TASK-LEAN-PARALLEL-501.md#m25) | Certify the bounds behind a finite search | Bounded boxes and their limits |
+| [REP16](TASK-LEAN-PARALLEL-501.md#rep16) | Remove redundant nested constructor tests | Source observer basis |
+| [REP17](TASK-LEAN-PARALLEL-501.md#rep17) | Follow a generated constructor-only match | Single fifth observer |
+| [REP18](TASK-LEAN-PARALLEL-501.md#rep18) | Distinguish open pieces using their environment | One shared free bit |
+| [REP19](TASK-LEAN-PARALLEL-501.md#rep19) | Compare bounded log solving after reordering | Operational solver observations |
+| [V34](TASK-LEAN-PARALLEL-501.md#v34) | Check stability across importing environments | Read-only validation study |
+| [I30](TASK-LEAN-PARALLEL-501.md#i30) | Find tests missed by aggregate imports | Offline reachability inventory |
+| [I31](TASK-LEAN-PARALLEL-501.md#i31) | Measure the cost of repeated site reads | Isolated flatness proofs |
+
+Follow the [delivery rules](#delivery-for-each-lean-assignment) and [handoff](TASK-LEAN-PARALLEL-501.md#integration-handoff). No production, CI or public contract changes are assigned here.
+
 ## Independent Lean work during CI
 
-Read the [interim review](REVIEW-LEAN-DURING-478.md) and [common brief](TASK-LEAN-PARALLEL-478.md#start-now). All ten rows can start from the specified landed revision. Check owners first. Prioritise V32, REP12, M20, M21 and I29 when capacity is limited. Keep the #478 owners on their own CI fixes. Avoid shared-file changes beyond required additive registration. Coordinate pushes with the integrator and benchmark slots with Agda. Follow the [delivery rules](#delivery-for-each-lean-assignment).
+Read the [interim review](REVIEW-LEAN-DURING-478.md) and [common brief](TASK-LEAN-PARALLEL-478.md#start-now). Each of these ten rows has a PR. Retain the existing owners and check current status before resuming. Do not restart completed work. Keep the #478 owners on their own CI fixes. Avoid shared-file changes beyond required additive registration. Coordinate pushes with the integrator and benchmark slots with Agda. Follow the [delivery rules](#delivery-for-each-lean-assignment).
 
 | Brief | Question | Ownership |
 | --- | --- | --- |
