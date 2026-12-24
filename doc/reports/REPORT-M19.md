@@ -4,9 +4,9 @@
 
 **Yes, for "there is no result" and for "this value is no result". No, for what `#logic_neg_show` says today.** Its status names the certificate that the table returns, and that is a statement about the search. So the present command keeps its replay. An experimental command beside it, `#logic_neg_confirm`, proves the exclusion from the certificate alone and says that it claims no more.
 
-**The kernel's part falls from seconds to 11 to 35 ms** on every success measured, and the time no longer depends on how the certificate was found. For A:1813 it falls from 61 s to 35 ms.
+**The kernel's part falls from as much as a minute to 11 to 41 ms** on every success measured, and the time no longer depends on how the certificate was found. For A:1813 it falls from 55 s to 32 ms.
 
-**A correction on the way: `REPORT-M14` gives too small a cost for the replay.** Its figures are for the search of the rule `freeN` alone. A reply runs the whole table. For A:1813 that is 61 s, where the rule alone takes 2.6 s (section 4).
+**A correction on the way: `REPORT-M14` gives too small a cost for the replay.** Its figures are for the search of the rule `freeN` alone. A reply runs the whole table. For A:1813 that is 55 s, where the rule alone takes 2.2 s (section 4).
 
 Nothing in production is changed: neither the generator, the search, the tables, `addGenTheorem` nor any existing pin. Whether to adopt the command is Tim's decision (section 6).
 
@@ -39,7 +39,7 @@ The command reads the *type* of the answer it is given. The type names the table
 | Scope | the certificate's own, `libXV.scope`; it must be "no result" for a request about every value |
 | **From outside, untrusted** | the evidence: a certificate, or multipliers with the value's equation (step M15) |
 
-Without `by`, the finder of step M14 proposes the evidence. It runs as compiled code on numbers that `Meta` reads from the request. A wrong proposal fails the check like any other. No proof uses native evaluation.
+Without `by`, the finder of step M14 proposes the evidence. It runs as an ordinary program, outside the kernel, on numbers that `Meta` reads from the request. A wrong proposal fails the check like any other. No proof uses native evaluation.
 
 **Still trusted:** Lean's kernel with `propext` and `Quot.sound`; and that `q.negQuery.body` is the query as written, which the generator's graph and `negSound` establish, as for `#logic_neg_show`.
 
@@ -64,49 +64,51 @@ Without `by`, the finder of step M14 proposes the evidence. It runs as compiled 
 
 **A failure leaves nothing.** The fixture injects a kernel failure after the command's work and one after its theorem. Each leaves no declaration and no entry, and the retry under the same name adds two: the theorem, which is recorded as a generated proof, and Lean's auxiliary lemma with the computation. A refused certificate leaves nothing either.
 
-**Two kinds of certificate are checked by a small search of their own.** `valueClash g us` and `guardsClash g us` are defined by what one fixed step of raising returns, so checking them runs that step. It isn't the table's search, and it cost 23 ms for `both`.
+**Two kinds of certificate are checked by a small search of their own.** `valueClash g us` and `guardsClash g us` are defined by what one fixed step of raising returns, so checking them runs that step. It isn't the table's search, and it cost 24 ms for `both`.
 
 ## 4. Search replay against the check
 
 Medians of three runs, in ms, one process at a time on 4 cores. The systems are those of `scripts/m14`, with the search of the table and then the finder of step M14. The others are queries of the library.
 
-| Request | Whole search, kernel | Rule `freeN` alone, kernel | Certificate, kernel | Its rows read by `Meta` | Finder, compiled |
+| Request | Whole search, kernel | Rule `freeN` alone, kernel | Certificate, kernel | Its rows read by `Meta` | Finder, interpreted |
 | --- | --- | --- | --- | --- | --- |
-| A:1813 | 60,951 | 2,646 | **35** | 106 | 0.008 |
-| E:7495 | 4,826 | 2,719 | **33** | 123 | 0.006 |
-| E:5951 | 16,209 | 9,735 | **34** | 170 | 0.007 |
-| E:1362, whose table finds another certificate first | 2,584 | 4,656 | **29** | 169 | 0.014 |
-| `gapSum` | 1,793 | 37 | **21** | 37 | 0.039 |
-| `equation` | 513 | 443 | **20** | 27 | 0.006 |
-| `both` | 241 | 248 | **17** | 22 | 0.004 |
-| `round3` | 2,972 | 617 | **19** | 36 | 0.004 |
-| `summed` | 22 | 21 | **11** | 14 | 0.004 |
-| **Misses:** A:64 | 1,422 | 837 | nothing to check | 82 | 0.005 |
-| E:3786 | 16,730 | 8,965 | nothing to check | 199 | 0.056 |
-| `control` | 209 | 2,229 | no sum | 42 | 0.006 |
+| A:1813 | 55,110 | 2,172 | **32** | 105 | 10.0 |
+| E:7495 | 4,458 | 2,348 | **28** | 99 | 7.5 |
+| E:5951 | 13,578 | 8,931 | **41** | 192 | 18.6 |
+| E:1362, whose table finds another certificate first | 1,949 | 4,021 | **36** | 116 | 8.9 |
+| `gapSum` | 1,779 | 38 | **21** | 36 | 0.5 |
+| `equation` | 513 | 455 | **20** | 26 | 1.9 |
+| `both` | 237 | 240 | **17** | 20 | 0.8 |
+| `round3` | 3,450 | 626 | **25** | 36 | 1.8 |
+| `summed` | 22 | 23 | **11** | 14 | 0.3 |
+| **Misses:** A:64 | 1,507 | 813 | nothing to check | 80 | 2.8 |
+| E:3786 | 14,168 | 7,855 | nothing to check | 203 | 23.5 |
+| `control` | 220 | 2,149 | no sum | 40 | 7.3 |
+
+The finder runs in Lean's interpreter here, as it does for a user. The elimination of `REPORT-M14` is natively compiled, so its times are smaller.
 
 **The present command** reads the status with `Meta` and then replays the search in the kernel. Its own certificate, checked alone:
 
 | Query | `Meta` reads the status | Kernel confirms the status | Kernel checks that certificate alone |
 | --- | --- | --- | --- |
-| `gapSum` | 2,183 | 1,860 | 22 |
-| `equation` | 777 | 654 | 23 |
-| `both` | 348 | 283 | 23 |
-| `control` | 338 | 345 | 50 |
-| `summed` | 60 | 45 | 11 |
-| `round3` | 3,838, unanswered | – | – (the sum: 19) |
-| `pinned` at 1 | 4,730, unanswered | – | – (the sum with the equation: 34) |
+| `gapSum` | 2,110 | 1,814 | 22 |
+| `equation` | 752 | 652 | 25 |
+| `both` | 338 | 281 | 24 |
+| `control` | 349 | 355 | 48 |
+| `summed` | 60 | 41 | 10 |
+| `round3` | 3,775, unanswered | – | – (the sum: 25) |
+| `pinned` at 1 | 4,348, unanswered | – | – (the sum with the equation: 34) |
 
 - **A miss gains nothing and proves nothing.** Only the replay can show that the table has no certificate. The finder's miss costs little, but it is no statement about the request.
-- **A certificate that is refused** costs 9 to 23 ms in the kernel.
+- **A certificate that is refused** costs 9 to 22 ms in the kernel.
 - **The gain is smallest where the first rule succeeds at once**: a factor of two for `summed`.
 
 ## 5. Size and registration
 
 | | A:1813 | E:5951 | `gapSum` | `pinned` at 1 |
 | --- | --- | --- | --- | --- |
-| Before the kernel: `Meta.check` and the comparison of the statement (ms) | 1.1 | 0.8 | 0.5 | 0.4 |
-| The same with the computation inside the theorem | 52.6 | 49.1 | 41.6 | not measured |
+| Before the kernel: `Meta.check` and the comparison of the statement (ms) | 1.2 | 0.9 | 0.4 | 0.3 |
+| The same with the computation inside the theorem | 49.8 | 62.3 | 39.3 | not measured |
 | Nodes of the lemma and the theorem, without sharing | 644 | 982 | 90 | 120 |
 | The same with sharing | 428 | 639 | 75 | 96 |
 | Nodes for the replay of the whole search, without and with sharing | 1,315 and 453 | 1,991 and 662 | 3,271 and 208 | not measured |
@@ -153,6 +155,6 @@ round3.found : AbsentBy round3.negTable round3.input.env round3.negQuery.body (.
 | External calculation | the finder's proposals; each is checked again |
 | Measured on one machine | sections 4 and 5: 12 requests and one value, chosen and not sampled |
 
-**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail`; `lake test`; `lake exe coverage --repin`, then `lake exe coverage`; `lake exe inventory --write`, then `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`. The measurement: `scripts/m19/run.sh DIR 3`, nine minutes. The new pins are those of the new modules; no existing pin changed. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`, and the self-tests and type check of the integration scripts, none of which this step touches.
+**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail`; `lake test`; `lake exe coverage --repin`, then `lake exe coverage`; `lake exe inventory --write`, then `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`. The measurement: `scripts/m19/run.sh DIR 3`, eight minutes. The new pins are those of the new modules; no existing pin changed. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`, and the self-tests and type check of the integration scripts, none of which this step touches.
 
 **Open:** adoption (section 6). The costs of a large sample, since the 12 requests here were chosen.

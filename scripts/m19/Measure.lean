@@ -88,6 +88,15 @@ def timed {α : Type} (x : MetaM α) : MetaM (α × Nat) := do
   let t1 ← IO.monoNanosNow
   return (a, (t1 - t0) / 1000)
 
+/-- The time of a pure computation. The thunk is forced between the two readings of the clock, as in `scripts/m14`. -/
+@[noinline] def timedPure {α : Type} (f : Unit → α) : MetaM (α × Nat) := do
+  let t0 ← IO.monoNanosNow
+  let a ← force f
+  let t1 ← IO.monoNanosNow
+  return (a, (t1 - t0) / 1000)
+where
+  @[noinline] force {α : Type} (f : Unit → α) : IO α := pure (f ())
+
 structure Cost where
   register : Nat := 0
   kernel : Nat := 0
@@ -118,9 +127,9 @@ def decided (n : Name) (P : Expr) : MetaM Cost := do
   let inst ← synthInstance (mkApp (mkConst ``Decidable) P)
   kernel n P (mkApp3 (mkConst ``of_decide_eq_true) P inst (← mkEqRefl (mkConst ``Bool.true)))
 
-/-- What the search returns, by compiled code. It is only what the kernel is asked to confirm. -/
-unsafe def compiledImpl (e : Expr) : MetaM (Option libXV.Cert) := do evalExpr (Option libXV.Cert) (← inferType e) e
-@[implemented_by compiledImpl] opaque compiled (e : Expr) : MetaM (Option libXV.Cert)
+/-- What the search returns, by evaluation outside the kernel. It is only what the kernel is asked to confirm. -/
+unsafe def evaluatedImpl (e : Expr) : MetaM (Option libXV.Cert) := do evalExpr (Option libXV.Cert) (← inferType e) e
+@[implemented_by evaluatedImpl] opaque evaluated (e : Expr) : MetaM (Option libXV.Cert)
 
 def measure (i : Nat) (c : Case) : TermElabM Unit := do
   let name (s : String) : Name := .mkSimple s!"case{i}{s}"
@@ -129,15 +138,12 @@ def measure (i : Nat) (c : Case) : TermElabM Unit := do
   let rowsE ← elab' s!"Cleap.Bridge.M19Cert.guardRows {c.ρ} {c.body}"
   let (rows?, read) ← timed (Cleap.Bridge.M19Confirm.readRows rowsE)
   let some (n, rows) := rows? | throwError "{c.name}: no rows"
-  let (vector?, propose) ← timed do
-    match (answer (elimSharp Cleap.Bridge.M19Confirm.advised) n rows).vector with
-    | some ls => pure (some ls)
-    | none => pure none
-  -- replay of the search, with the finder of step M14 behind the table. What to expect comes from compiled code; `#eval` can't run a
+  let (vector?, propose) ← timedPure fun _ => (answer (elimSharp Cleap.Bridge.M19Confirm.advised) n rows).vector
+  -- replay of the search, with the finder of step M14 behind the table. What to expect comes from evaluation; `#eval` can't run a
   -- generated query, so there the kernel is asked first
   let found ← elab' s!"M19Measure.searching.absent {request}"
   let known ← if c.reply?.isSome then ofExceptKernelException (Lean.Kernel.whnf (← getEnv) {} found) else do
-    let t ← match ← compiled found with
+    let t ← match ← evaluated found with
       | some x => `(some $(Cleap.Bridge.NegTableGen.certStx x))
       | none => `(none)
     let e ← Term.elabTermEnsuringType t (← inferType found)
@@ -194,7 +200,7 @@ def measureValue : TermElabM Unit := do
   let request := s!"{q}.negTable {q}.input.env {q}.negQuery.body (.ofNat 1)"
   let (rows?, read) ← timed (Cleap.Bridge.M19Confirm.readRows (← elab' s!"Cleap.Bridge.M19Cert.valueRows {q}.input.env {q}.negQuery.body (.ofNat 1)"))
   let some (n, rows) := rows? | throwError "no rows"
-  let (some ls, propose) ← timed (pure (answer (elimSharp Cleap.Bridge.M19Confirm.advised) n rows).vector) | throwError "no sum"
+  let (some ls, propose) ← timedPure (fun _ => (answer (elimSharp Cleap.Bridge.M19Confirm.advised) n rows).vector) | throwError "no sum"
   let lemma ← kernel `valueL (← elab' s!"Cleap.Bridge.M19Cert.confirm {request} (.sum {ls}) = true") (← mkEqRefl (mkConst ``Bool.true))
   let thm ← register `valueT (← elab' s!"Cleap.Bridge.M19Cert.ExcludedBy {request} (.sum {ls})")
     (← elab' s!"Cleap.Bridge.M19Cert.ExcludedBy.of valueL (Cleap.Source.Total.ofNat 1)")

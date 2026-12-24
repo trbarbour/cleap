@@ -332,7 +332,7 @@ end AnyAnswers
 
 /-! ## The rows that a proposer reads
 
-A proposer gets numbers, never the term, and it runs as compiled code. What it returns is evidence like any other. -/
+A proposer gets numbers, never the term, and it runs as an ordinary program, outside the kernel. What it returns is evidence like any other. -/
 
 /-- The private numbers at the head of the term, and the rows of the guards after them: what `freeN` adds up. -/
 def guardRows {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option (Nat × List Cleap.Bridge.AbsCases.Row) :=

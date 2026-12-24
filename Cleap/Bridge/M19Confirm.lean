@@ -18,7 +18,7 @@ type is read, which names the table, the query and the request.
 
 **What comes from where.** The enabled rules, the input, the term, the value and its totality are the request's. The kernel builds the rows from
 them, so the evidence brings no dimension, order or sign that isn't compared. Without `by`, the evidence comes from the finder of step M14, which
-runs as compiled code on the rows; it is checked like any other. Nothing found says nothing.
+runs as an ordinary program on the rows, outside the kernel; it is checked like any other. Nothing found says nothing.
 
 **Registration.** The computation is a lemma of its own, which the kernel checks once (as `decide +kernel` does). The theorem goes through
 `addGenTheorem`, which is unchanged. `#logic_neg_show` and `#logic_neg_table` are unchanged too.
