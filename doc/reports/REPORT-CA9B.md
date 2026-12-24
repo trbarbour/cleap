@@ -131,3 +131,5 @@ agda/scripts/check.sh        # the study's check: modules and refusals of this s
 agda/ca9b/check.sh           # compile and run the stores, 20 seconds
 agda/ca9b/check.sh costs     # the same, and the table of section 5
 ```
+
+Both were run on `7189df8c`, whose Agda files are those of this PR, with Agda 2.8.0.2, cubical 0.9 and GHC 9.12.4. The study's check accepts 74 files and confirms 61 refusals, in 11.7 minutes on four cores with other work beside it. Of these, 14 and 6 are this step's. All earlier routes, clients and the faulty generator behave as before.
