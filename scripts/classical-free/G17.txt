@@ -1,0 +1,3 @@
+# Step G17 (doc/TASK-G17.md): the meaning of a projection, and its tests.
+Cleap/Bridge/G17Proj.lean
+Cleap/Bridge/G17Tests.lean
