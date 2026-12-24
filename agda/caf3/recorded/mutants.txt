@@ -31,7 +31,7 @@ ok      exit 1  a warning switched off, with its line and a reason
 ok      exit 0  twin: the right options over several lines
 ok      exit 2  a header in a Cubical mode
             FINDING  src/Kics/Bag.agda has other options than its line: '--safe --cubical', not '--safe --cubical-compatible'
-            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: Agda doesn't accept the roots: /tmp/nix-shell-24244-2729877369/tmp.nQIZZIuBjn/audit/study/clients/CA9A/Canonical.agda:11.1-50: error: [InfectiveImport] Importing module Kics.Bag using the --cubical/--erased-cubical flag from a module which does not. when scope checking the declaration open import Kics.Bag using (_≅_; iso; sym; trans)
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: Agda doesn't accept the roots: /tmp/nix-shell-16416-3818584593/tmp.ZK8NS8LMP4/audit/study/clients/CA9A/Canonical.agda:11.1-50: error: [InfectiveImport] Importing module Kics.Bag using the --cubical/--erased-cubical flag from a module which does not. when scope checking the declaration open import Kics.Bag using (_≅_; iso; sym; trans)
 ok      exit 1  the study's library file made lenient
             FINDING  cleap-agda.agda-lib has other options than its line: 'name: cleap-agda; include: src clients test/refused; depend: cubical; flags: --safe -W warn', not 'name: cleap-agda; include: src clients test/refused; depend: cubical; flags: --safe -W error'
             FINDING  Interface.Choice treats warnings otherwise: , _warn2Error = False} [CA9A.Labels -> Interface.Choice]
@@ -46,7 +46,7 @@ ok      exit 1  the clients' library file made lenient, with its line and a reas
             FINDING  CA9A.Labels treats warnings otherwise: , _warn2Error = False} [CA9A.Labels]
 ok      exit 0  twin: a library file laid out otherwise
 ok      exit 2  a module in two places
-            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: Agda doesn't accept the roots: /tmp/nix-shell-25230-3080430058/tmp.o52tmcuhi7/audit/study/clients/CA9A/Canonical.agda:11.1-50: error: [AmbiguousTopLevelModuleName] Ambiguous module name. The module name Kics.Bag could refer to any of the following files: /tmp/nix-shell-25230-3080430058/tmp.o52tmcuhi7/audit/study/src/Kics/Bag.agda /tmp/nix-shell-25230-3080430058/tmp.o52tmcuhi7/audit/study/clients/Kics/Bag.agda when scope checking the declaration open import Kics.Bag using (_≅_; iso; sym; trans)
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: Agda doesn't accept the roots: /tmp/nix-shell-17390-3662765763/tmp.PO3VvmZGWK/audit/study/clients/CA9A/Canonical.agda:11.1-50: error: [AmbiguousTopLevelModuleName] Ambiguous module name. The module name Kics.Bag could refer to any of the following files: /tmp/nix-shell-17390-3662765763/tmp.PO3VvmZGWK/audit/study/src/Kics/Bag.agda /tmp/nix-shell-17390-3662765763/tmp.PO3VvmZGWK/audit/study/clients/Kics/Bag.agda when scope checking the declaration open import Kics.Bag using (_≅_; iso; sym; trans)
 ok      exit 0  twin: a module of the same last name
 ok      exit 2  an interface is missing
             NO VERDICT  the audit: the collector of evidence ended with exit code 2: Agda failed while an interface was read
