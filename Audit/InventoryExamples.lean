@@ -224,6 +224,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M18Tests, "step M18: retries, supplied checkers and one more kind of certificate on tiny queries, with the replies they allow"),
     (`Cleap.Bridge.M1Client, "the client of step M1: one bounded private query through the public commands"),
     (`Cleap.Bridge.M1Tests, "the tests of step M1 (F1-F5, T1-T5, registration, rollback, client view)"),
+    (`Cleap.Bridge.M22Pivot, "an experiment that no rule uses: an elimination that removes the unknown whose step leaves the fewest rows, and a second attempt where the first one stops (step M22)"),
+    (`Cleap.Bridge.M22Tests, "step M22: ties, exact limits, rows of one sign, a choice that misleads, a second attempt, and generated systems that show them"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
