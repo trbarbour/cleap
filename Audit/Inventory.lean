@@ -38,6 +38,7 @@ def fixtureModules : List Entry := [
     (`AuditFixtures.ClassicalText, ""),
     (`AuditFixtures.Recovered, ""),
     (`Cleap.Tests.AuditSelfTest, ""),
+    (`Cleap.Tests.AuditSelfTest.Grounds, "check 3's grounds and messages, on axioms of its own (step I23.1, T1, T2)"),
     (`Cleap.Tests.E10PublicConst, "a generated statement that reaches a test constant (step E10.5, T6); a fixture since step I5, so the generated audit imports leave it out"),
     (`Cleap.Tests.E10RogueBridge, "a bridge-class instance on an owned lift outside its bridge part (step E10.4, T5); a fixture since step I5, so the generated audit imports leave it out"),
     (`Cleap.Tests.E11ClientAB, "a client of the number owner's bridge part and a competing instance, owner first (step E11.2, T2)"),
