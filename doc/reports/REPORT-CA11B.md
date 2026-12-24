@@ -159,7 +159,7 @@ Following the [audit classes](../ARCHITECTURE.md#agda-audit-classes-and-strictne
 | Class | Modules | Checked by |
 | --- | --- | --- |
 | Verified core | `Strict`, `Engines`, `Reference`, `Agreement`, `Work`, `Trees`, `Controls` | `caf2/run.sh roots`: exit 0 |
-| Executable support | `Demands`. It imports the core's `Engines`, `Trees`, `Work`, `CA10F.Workload`, `Kics.Base`, `Kics.Runtime` and `Meaning.Demand`, the client module `Asking`, and the builtins for characters, numbers and strings. **It doesn't use `Agda.Builtin.Strict`** | `check.sh`, and read by hand. It also passed CAF2's core check in an earlier run |
+| Executable support | `Demands`. It imports the core's `Engines`, `Trees`, `Work`, `CA10F.Workload`, `Kics.Base`, `Kics.Runtime` and `Meaning.Demand`, the client module `Asking`, and the builtins for characters, numbers and strings. **It doesn't use `Agda.Builtin.Strict`** | `check.sh`, and read by hand. Given to CAF2's core check, it passes that too |
 | Neither | The drivers `Main` and `Marked`, for their postulates of input, output and the note | Compiled and run |
 
 No core module imports `Demands`. The proofs rest on Agda's core mode and assume nothing. **That a compiled program enters what the model counts is observed, not proved.** It also trusts Agda's backend, GHC, and the notes, which use `unsafePerformIO`.
@@ -189,7 +189,7 @@ Run on 24 December, on the base `fed85041` with these files:
 | --- | --- |
 | `check.sh`, all seven parts | Passed, on the real tree and on the copy with both patches |
 | `caf2/run.sh roots`, the seven core modules | Exit 0. On the copy also with CA10J's 68 roots: exit 0 |
-| `demand.py check` (as the first step of `measure`) | 8,280 runs, 384 cases of the model |
+| `demand.py check` | 8,280 runs, 384 cases of the model |
 | `demand.py trial` | Passed; [`trial.txt`](../../agda/ca11b/recorded/trial.txt), with these modules on the base `c524fd6a`, whose Agda sources are the same |
 
 I ran the parts of `check.sh` separately. In a first round four checks ran at once, and the machine stopped some compilers for lack of memory. That gave no verdict, so I ran every part that had been stopped again. CI runs `check.sh` alone.
