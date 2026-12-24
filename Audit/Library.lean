@@ -187,7 +187,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.Goodness, ""),
     (`Cleap.Meta.Keys, ""),
     (`Cleap.Meta.Legal, ""),
-    (`Cleap.Meta.LetNames, "the variable that a `let` gives another name (step A11)"),
+    (`Cleap.Meta.LetNames, "the variable that a `let` or an applied `fun` gives another name (steps A11, A12)"),
     (`Cleap.Meta.Lift, ""),
     (`Cleap.Meta.Messages, "the option of the short and the long message mode (step U1.3)"),
     (`Cleap.Meta.MonoTac, ""),

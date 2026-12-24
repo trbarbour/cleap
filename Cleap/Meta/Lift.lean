@@ -135,7 +135,8 @@ def idTerms (xs : Array Ident) : Array Term := xs.map fun x => ⟨x.raw⟩
 /-! ## Analysis -/
 
 /-- Whether an expression might use a supply site: a placeholder, a lifted function that takes
-a supply, an application of a function value (D11, D27), or a call of a known function with
+a supply, an application of a function value (D11, D27) other than a `fun` whose binders only give
+variables other names (`onlyRenames`, step A12), or a call of a known function with
 more arguments than its first lambda group takes, since the extra ones apply the function value
 it returns. `arities` gives the group arity of the members of the group being lifted, which are
 not recorded yet. An over-approximation. -/
@@ -162,6 +163,8 @@ def needsSupplyExpr (env : Environment) (arities : NameMap Nat) (closures : FVar
                 else if c == ``Logic.atom then some 3
                 else none
         arity?.any (sub.getAppNumArgs > ·)
+      -- `reduceVars` writes the variables in the body, which this search meets by itself (step A12).
+      | .lam .. => !onlyRenames sub
       | _ => true
     | _ => false).isSome
 
