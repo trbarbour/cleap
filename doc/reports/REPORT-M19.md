@@ -1,6 +1,6 @@
 # Report: step M19 (a "no result" confirmed without repeating the search)
 
-24 December 2026 · brief: `doc/TASK-LEAN-AFTER-476.md`, M19 · base: main c524fd6 · theory: `Cleap/Bridge/M19Cert.lean` · command: `M19Confirm.lean` · clients: `M19Client.lean` · tests: `Cleap/Tests/M19Tests.lean`, `Cleap/Bridge/E5Fixtures/Confirm.lean` · measurement: `scripts/m19` · trace: `doc/trace/M19.md`
+24 December 2026 · brief: `doc/TASK-LEAN-AFTER-476.md`, M19 · base: main c524fd6, brought up to 79a7bbc · theory: `Cleap/Bridge/M19Cert.lean` · command: `M19Confirm.lean` · clients: `M19Client.lean` · tests: `Cleap/Tests/M19Tests.lean`, `Cleap/Bridge/E5Fixtures/Confirm.lean` · measurement: `scripts/m19` · trace: `doc/trace/M19.md`
 
 **Yes, for "there is no result" and for "this value is no result". No, for what `#logic_neg_show` says today.** Its status names the certificate that the table returns, and that is a statement about the search. So the present command keeps its replay. An experimental command beside it, `#logic_neg_confirm`, proves the exclusion from the certificate alone and says that it claims no more.
 

@@ -202,11 +202,11 @@ import Cleap.Bridge.M15Tests
 import Cleap.Bridge.M16Client
 import Cleap.Bridge.M16Root
 import Cleap.Bridge.M16Tests
+import Cleap.Bridge.M18Reply
+import Cleap.Bridge.M18Tests
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M19Client
 import Cleap.Bridge.M19Confirm
-import Cleap.Bridge.M18Reply
-import Cleap.Bridge.M18Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
