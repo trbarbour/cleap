@@ -3,9 +3,9 @@ import Cleap.Meta.AuditChecks
 /-!
 # Check 3 finds a path only for a violation (step I23.1; T1 and T2 of doc/TASK-I23.md)
 
-The verdict comes from the set of axioms, and a path is asked for only where one is reported. Two things follow, and
-both are checked here: the messages are those that the check gave before (`before`, its old text), and a body that
-isn't loaded fails although nobody asks for a path.
+The verdict comes from `groundsOf`, and a path is asked for only where an axiom is reported. Two things follow, and
+both are checked here: the messages are those that the check gave before (`before`, its old text), and what can't be
+judged fails although nobody asks for a path.
 
 The axioms are fixtures of this module, which the audit doesn't load.
 -/
@@ -58,7 +58,7 @@ def before (env : Environment) (n : Name) (proof : Bool) : List String × Profil
 /-- What the audit says now, of check 3, on `ns` in one run. -/
 def now (ns : Array Name) (proof : Bool) : Elab.Command.CommandElabM (Array (List String × Profile)) := do
   let generated : NameSet := ns.foldl (·.insert ·) {}
-  runAudit <| ns.mapM fun n => do
+  runAudit <| StateRefT'.run' (s := ({} : GroundsMemo)) <| ns.mapM fun n => do
     let ((said, p), _) ← (auditDecl n proof generated {}).run {}
     return (said.filter (·.startsWith "dependencies "), p)
 
@@ -91,7 +91,47 @@ error: dependencies Cleap.Tests.AuditSelfTest.Grounds.twoAxioms: Cleap.Tests.Aud
 #guard_msgs in
 #audit_proofs twoPaths behindOpaque behindPrivate twoAxioms clean byChoice
 
-/-! ## T2: a missing body fails, although no path is asked for -/
+/-! ## T2: what can't be judged fails, although no path is asked for -/
+
+/-- Runs `act` in an environment where the theorem `n` has the proof `value`, which no kernel has seen. -/
+def withUnchecked (n : Name) (value : Expr) (act : Elab.Command.CommandElabM Unit) : Elab.Command.CommandElabM Unit := do
+  let env ← getEnv
+  let decl := .thmDecl { name := n, levelParams := [], type := mkConst ``True, value }
+  match env.addDeclCore 0 0 decl none (doCheck := false) with
+  | .error _ => throwError "`{n}` wasn't added"
+  | .ok env' =>
+    setEnv env'
+    act
+    setEnv env
+
+/--
+error: dependencies lost: reaches nowhere, which is not declared
+---
+error: dependencies reachesLost: reaches nowhere, which is not declared
+---
+info: before: [], profile none
+-/
+#guard_msgs in
+run_cmd do
+  withUnchecked `lost (mkConst `nowhere) do
+    withUnchecked `reachesLost (mkConst `lost) do
+      let _ ← runAudit (auditNames #[`lost, `reachesLost, ``clean] (proof := true))
+      let env ← getEnv
+      let (said, profile) := before env `reachesLost true
+      logInfo m!"before: {said}, profile {profile.name}"
+
+-- The same with an axiom outside the profile beside it: each has its message, and only the axiom has a path.
+/--
+error: dependencies lostToo: reaches elsewhere, which is not declared
+---
+error: dependencies lostToo: reaches nowhere, which is not declared
+---
+error: dependencies lostToo: Cleap.Tests.AuditSelfTest.Grounds.one is outside profile propext + Quot.sound + Classical.choice: lostToo → Cleap.Tests.AuditSelfTest.Grounds.aLong → Cleap.Tests.AuditSelfTest.Grounds.one
+-/
+#guard_msgs in
+run_cmd do
+  withUnchecked `lostToo (mkApp2 (mkConst `nowhere) (mkConst ``aLong) (mkConst `elsewhere)) do
+    let _ ← runAudit (auditNames #[`lostToo] (proof := true))
 
 /-- A body that isn't loaded. Lean's own library consists of modules, and imported as a module imports it, a theorem
 comes without its proof. The audit then takes it for an axiom of its own name, as before, so it fails; and
@@ -101,15 +141,14 @@ def unloaded : IO (Environment × Environment) := do
   return (← read .exported, ← read .private)
 
 /--
-info: without bodies: axioms [and_comm], within the profile: false, environment accepted: false
-with them: axioms [], within the profile: true, environment accepted: true
+info: without bodies: { axioms := #[`and_comm], undeclared := #[] }, accepted: false
+with them: { axioms := #[], undeclared := #[] }, accepted: true
 -/
 #guard_msgs in
 run_cmd do
   let (part, whole) ← unloaded
-  let say (env : Environment) : String :=
-    let axs := ((axiomsOf env ``and_comm).run {}).1
-    s!"axioms {axs.toList}, within the profile: {(Profile.ofAxioms axs).le .classical}, environment accepted: {(requireBodies env).isOk}"
-  logInfo m!"without bodies: {say part}\nwith them: {say whole}"
+  let say (env : Environment) := repr ((groundsOf env ``and_comm).run {}).1
+  let ok (env : Environment) := (requireBodies env).isOk
+  logInfo m!"without bodies: {say part}, accepted: {ok part}\nwith them: {say whole}, accepted: {ok whole}"
 
 end Cleap.Tests.AuditSelfTest.Grounds
