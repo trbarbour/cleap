@@ -8,7 +8,7 @@
 
 Three conditions come with it:
 
-1. **What runs must be defined in the core's mode.** A function from a full Cubical module can't run, even when it uses nothing Cubical.
+1. **What runs can't come from a full Cubical module.** A function from one can't run, even when it uses nothing Cubical. It must be defined in the core, as our maps are, or in the erased mode, as the client's own program is.
 2. **Theorems never reach run time.** They can't decide what the program does. Only explicit maps can.
 3. **A client in the core's own mode can't import such an interface.** It gets the operation, and laws stated with builtin equality.
 
@@ -91,7 +91,7 @@ On 2.8.0.2 this mode is not available.
 
 ## 6. For CA8
 
-**A cost to expect.** Agda compiles every module in the core's mode that a program reaches, even when it is reached only through a proof. We gave the plain client an unused import of `Univalence.ByLibrary`, and 1.1 MB of Haskell was generated, including the source meaning and the generator. The large translation proofs of CA4B would be compiled too. Two remedies to try: put proofs into full Cubical modules, for which no code is generated, or keep the theorem in a module apart.
+**A cost to expect.** Agda compiles every module in the core's mode that a program reaches, even when it is reached only through a proof. We added an unused `import Univalence.ByLibrary` to `MainWithEvidence`, which is compiled with `--erased-cubical --erasure`. The generated Haskell grew from 0.13 MB in 32 modules to 1.18 MB in 50, including the source meaning and the generator. A clean build took 37 seconds and not 7. No code is generated for `Univalence.ByLibrary` itself, which is a full Cubical module, but the modules in the core's mode that it imports are all compiled. So moving a proof into a full Cubical module saves only that module. The large translation proofs of CA4B are in the core's mode, and would be compiled too. The remedy that remains is to keep the theorem in a module apart. CA8 should measure the list of generated modules.
 
 **Proposed acceptance test.** One compiled program in the erased mode reads a number `n`, runs the bounded search on the generated `upTo`, and returns its answers with an erased certificate.
 
@@ -99,6 +99,8 @@ On 2.8.0.2 this mode is not available.
 2. The client uses it for an obligation of its own, for instance that the number of answers for a value is the number of source derivations. A search that was cut must be unable to produce it.
 3. With the generator that reuses its parent's identity, the program without the certificate still compiles and loses an answer. The one with the certificate is refused at the certificate.
 4. The report states build time, the size of the generated code, and which proofs had to stay in a module apart.
+
+The [independent review](../REVIEW-CA7-CU0.md), section 4, sharpens this test, and we agree with its changes. It separates the translation, which holds for every run, from the completeness of the search, which needs exhaustion. It also corrects item 3: the fault that `check.sh` injects reuses a supply across sibling arguments, and can't show in `upTo`, which has one argument. CA8 needs a fault that gives two successive recursive choices the same identity.
 
 If the certificate can't be imported at acceptable cost, the separate route still guarantees that a theorem holds of the exact function that was compiled. What a client loses is the ability to require that theorem by its types.
 
@@ -114,4 +116,4 @@ The whole check passes from a clean copy on four cores in 8.9 minutes, as long a
 
 ## 8. Decision for Tim
 
-**May CA8 go ahead in the erased mode, on the present pin, with the test of section 6?** We recommend yes. Moving to Agda 2.9.0 gains nothing for it now, and would mean patching the library.
+**May CA8 go ahead in the erased mode, on the present pin, with the test of section 6 as the review sharpens it?** We recommend yes. Moving to Agda 2.9.0 gains nothing for it now, and would mean patching the library.
