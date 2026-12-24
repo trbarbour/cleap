@@ -9,7 +9,9 @@ function. They are made from two names and the class's types, and nothing here l
 They aren't made from the equations of `V20Filter.IsFilterG` and `IsFilterL` either, which the class's own checks
 have: `Cleap.Bridge.V29Tests` compares the texts.
 
-`write` is all that the class writes. The validator compares each part with the unit (`PairGen.writtenFault?`).
+`write` is all that the class wrote until step V33. Production has the templates of `Cleap.Bridge.V31Templates` since,
+and this elaborates its text in the scope of its caller. It is kept for the tests, as a second text and for what a
+scope can do to it.
 -/
 
 namespace Cleap.Bridge.V29Write
@@ -19,7 +21,7 @@ open Cleap.Bridge.V24Decide (Subject)
 open Cleap.Bridge.V24Evidence (elabClosed)
 open Cleap.Meta.PairGen (G3Function G3Written)
 
-/-- **The arms of a level beside `cons`. Trusted.** `G` is the level, by name alone. A choice and a guard go on with
+/-- **The arms of a level beside `cons`.** `G` is the level, by name alone. A choice and a guard go on with
 the level at the same supply, a hole goes to the level below at that supply, and the others run nothing. -/
 def levelArms (G : Name) : TermElabM G3Function := do
   let G' := mkIdent G
@@ -40,7 +42,7 @@ def levelArms (G : Name) : TermElabM G3Function := do
       $(← arm (← `(KicsLean.NonDet.guard g cn ($G' k n s p x)))))),
     ← level ``List.L.cut (← arm (← `(KicsLean.NonDet.cut)))] }
 
-/-- **The arms of a unit's fuel function. Trusted.** `L` is the function and `G` the unit's level, by name alone, and
+/-- **The arms of a unit's fuel function.** `L` is the function and `G` the unit's level, by name alone, and
 by the type that `L` is declared with: a predicate's type can be written in more than one way. It calls the level
 once, at its own fuel, and hands it the fuel function one below, or nothing but a cut at 0. -/
 def fuelArms (L G : Name) : TermElabM G3Function := do
@@ -55,7 +57,7 @@ def fuelArms (L G : Name) : TermElabM G3Function := do
         return { name := L, on := 2, arms := [
           (``Nat.zero, ← mkLambdaFVars #[α, inst, n] zero), (``Nat.succ, ← mkLambdaFVars #[α, inst, n, m] succ)] }
 
-/-- **What the class writes for a unit. Trusted**: the arm of its step for this term and this table, its matcher,
+/-- **What the class wrote for a unit**: the arm of its step for this term and this table, its matcher,
 its level's other arms, and its fuel function. -/
 def write (u : Subject) (term table : Expr) : MetaM G3Written := do
   let .str m "L" := u.matcher | throwError "the matcher `{u.matcher}` is not a lifted one"

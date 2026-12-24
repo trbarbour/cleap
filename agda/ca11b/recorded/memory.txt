@@ -1,0 +1,21 @@
+full | search | status, then rendering | values, then status | all answers, never the status   (peak live MB)
+13 | list, strict | 1.97 | 2.00 | 1.94
+13 | list, waiting | 2.49 | 3.37 | 0.04
+13 | trie, strict | 1.86 | 2.19 | 1.78
+13 | trie, waiting | 2.45 | 4.07 | 0.04
+14 | list, strict | 4.41 | 4.40 | 4.37
+14 | list, waiting | 4.98 | 8.54 | 0.07
+14 | trie, strict | 3.45 | 4.47 | 3.46
+14 | trie, waiting | 4.80 | 9.56 | 0.08
+15 | list, strict | 6.74 | 8.59 | 6.75
+15 | list, waiting | 9.76 | 15.37 | 0.07
+15 | trie, strict | 8.67 | 8.69 | 8.64
+15 | trie, waiting | 9.73 | 16.19 | 0.08
+16 | list, strict | 15.07 | 16.03 | 15.05
+16 | list, waiting | 18.87 | 39.49 | 0.07
+16 | trie, strict | 16.39 | 16.40 | 16.36
+16 | trie, waiting | 19.75 | 38.96 | 0.08
+17 | list, strict | 34.55 | 34.37 | 34.34
+17 | list, waiting | 38.09 | 67.47 | 0.07
+17 | trie, strict | 31.02 | 32.26 | 31.00
+17 | trie, waiting | 39.23 | 68.13 | 0.08
