@@ -293,6 +293,7 @@ import Cleap.Bridge.R3Tests
 import Cleap.Bridge.R4Tests
 import Cleap.Bridge.REP10Branch
 import Cleap.Bridge.REP10Exact
+import Cleap.Bridge.REP13Rename
 import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
@@ -468,6 +469,7 @@ import Cleap.Tests.Q16
 import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP11Queries
 import Cleap.Tests.REP11Witnesses
+import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP15Cond
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
