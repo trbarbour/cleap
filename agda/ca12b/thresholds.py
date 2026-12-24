@@ -205,9 +205,6 @@ def main() -> None:
         shutil.copytree(HERE / "src" / "Kics", root / "src" / "Kics")
         for step in ("CA10B", "CA10E", "CA11E", "CA12B"):
             shutil.copytree(HERE / "clients" / step, root / "clients" / step)
-        for extra in ("Link", "Meaning", "Search"):
-            if (HERE / "src" / extra).exists():
-                shutil.copytree(HERE / "src" / extra, root / "src" / extra)
         (root / "made").mkdir()
         (root / "ca12b.agda-lib").write_text("name: ca12b\ninclude: src clients made\nflags: --safe -W error\n")
         said = agda(root, "Compared", "".join(made))
