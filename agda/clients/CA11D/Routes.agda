@@ -22,6 +22,7 @@ open import Kics.Base
 open import Kics.Runtime
 open import Meaning.Demand using (Val)
 open import Asking using (number; last; showOutcome; _&_)
+open import CA10A.Answers using (Answers)
 open import CA10A.Consumer
 open import CA10A.Served using (showPlaces)
 open import CA10J.Linked
