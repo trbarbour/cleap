@@ -1,4 +1,5 @@
 import Cleap.Meta.Connect
+import KicsLean.CountDerivations
 library_module generator
 
 /-!
@@ -12,3 +13,7 @@ there.
 -/
 
 deriving instance Lifted for Bool
+
+/-- **The bits' law for counts** (step C6.1, doc/TASK-C6.md K1), that of the reference bits, for the
+`Normalize` instance that the derivation made. -/
+instance Bool.L.instOpenSteps : KicsLean.OpenSteps Bool.L := KicsLean.Transport.openSteps Bool.L.refMaps
