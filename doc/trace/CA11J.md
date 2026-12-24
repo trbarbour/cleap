@@ -55,6 +55,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 2 | `ca11d/run.py` | 765 runs |
 | 2 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. CA11E's `closure.txt` has four lines more, one `Kics.Outcome` for each root |
 | 2 | `caf2/run.sh roots` on the moved modules, those of CA10A and CA11A that changed, and CA11D's six core modules | Exit 0, 18 roots |
+| 2, merged with main | `ca12a/layers.py record` | Six lines more in its `closure.txt`, `Kics.Outcome` for each root. Codex found this on #553 |
 | 3 | `gate.py check --base origin/main` | Passed: 128 core roots, 16 support roots, 198 modules reached. `Agda.Builtin.Strict` is used by `CA10F.Program` and `CA11F.Program` alone |
 | 3 | Control: `Program` back in `ca11f/`, with its line | Refused: "an audited module lies under src/ or clients/" |
 | 3 | Control: `CA11F.Meaning` imports `CA11F.Program` | Refused: "is core and imports CA11F.Program, which is executable support" |
