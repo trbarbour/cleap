@@ -78,13 +78,14 @@ The conflicting owner came out too: 443 for 446, 460 for 462, 460 and 462 for 46
 | One module listed twice, in two places | `test_duplicates` | PERSON | **no** |
 | A company module deleted | `test_deleted` | REWRITE | **no** |
 | One of the inventory's own lists deleted, which it won't make from nothing | `test_deleted` | PERSON | **no** |
+| A header that can't be read, in a hand list or a generated one | `test_headers` | PERSON, REWRITE | **no** |
 | An Agda or a document change | `test_unrelated` | CLEAN | - |
 | An edit on both sides; changed and deleted; a list that no longer compiles | `test_person` | PERSON | the first two |
 | A commit or its files missing, a head that has landed, no Lean, another Lean | `test_unavailable` | UNKNOWN | - |
 | `BASE` moves during the run | `test_base_moves` | UNKNOWN | - |
 | Run three times | `test_repeat` | The same bytes, the clone untouched | - |
 
-`test_judge` also tries 1,280 combinations of the facts: CLEAN is given only when nothing is wrong. Four faults put into the preflight on purpose (objects written to the clone, a moved base ignored, an edit taken for an addition, the company tool not run) each made a test fail. So did undoing each of the five repairs that came out of the review of this change: a cache named by a relative path, a deleted company module, imports counted by the look of a line, Python's compiled files written to the checkout, and a replay that passed with a wrong answer.
+`test_judge` also tries 1,280 combinations of the facts: CLEAN is given only when nothing is wrong. Four faults put into the preflight on purpose (objects written to the clone, a moved base ignored, an edit taken for an addition, the company tool not run) each made a test fail. So did undoing each of the first five repairs that came out of the review of this change: a cache named by a relative path, a deleted company module, imports counted by the look of a line, Python's compiled files written to the checkout, and a replay that passed with a wrong answer.
 
 **Why the text was enough in the history.** The generated lists are sorted. If both sides are sorted and only add lines, two additions at one place conflict, and two at different places stay in order. What is left is a fault that the head has by itself (a file not written again, an entry left out), a duplicate in two places of a hand-written list, and the import graph. The first kind belongs on the author's machine. The other two didn't occur in these rounds. This is an argument about git's merge, not a proof.
 
@@ -124,7 +125,7 @@ Whoever adopts this should decide who runs point 1: each thread would need to kn
 
 | Command | Result |
 | --- | --- |
-| `scripts/i29/test_preflight.py` | 20 tests pass, about 90 seconds |
+| `scripts/i29/test_preflight.py` | 22 tests pass, about 90 seconds |
 | `scripts/i29/replay.py` | every frozen case as expected: conflicts, files and answer, about 75 seconds |
 | `MYPYPATH=scripts:scripts/i29 python3 -m mypy --strict scripts/i29/*.py` | no errors |
 | `scripts/check-trace.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh` | pass |

@@ -241,6 +241,25 @@ def test_deleted(w: World) -> None:
         assert r.verdict.kind == "PERSON" and says(r, "has no file"), (p, r.verdict)
 
 
+def test_headers(w: World) -> None:
+    """A header that can't be read, in each kind of file whose header is read: a verdict, never a crash."""
+    for p, kind, text in ((HAND, "PERSON", f"{HAND} has a header that can't be read once merged"), (TESTS_ROOT, "PERSON", "header"), (EXAMPLES, "REWRITE", "Audit")):
+        r = w.look(BASELINE, w.commit(BASELINE, {p: "import\n" + w.read(p)}))
+        assert r.verdict.kind == kind and says(r, text), (p, r.verdict)
+    # The same fault in the base already: nothing is said of the change.
+    base = w.commit(BASELINE, {HAND: "import\n" + w.read(HAND)})
+    r = w.look(base, w.commit(base, {"doc/e.md": "e\n"}))
+    assert r.verdict.kind == "UNKNOWN" and says(r, "the base's own"), r.verdict
+
+
+def test_fault(w: World) -> None:
+    """A fault of the preflight itself isn't an answer about the change: exit 2."""
+    head = w.commit(BASELINE, {"doc/f.md": "f\n"})
+    code = f"import sys; sys.path.insert(0, {str(Path(pf.__file__).parent)!r}); import preflight as p; p.judge = lambda f: 1 // 0; sys.exit(p.main())"
+    r = subprocess.run([sys.executable, "-B", "-c", code, "--text", "--json", "--repo", w.path, BASELINE, head], capture_output=True, text=True, check=False)
+    assert r.returncode == 2 and json.loads(r.stdout)["verdict"]["kind"] == "UNKNOWN", (r.stdout, r.stderr)
+
+
 def test_unrelated(w: World) -> None:
     a = w.commit(BASELINE, {"agda/src/I29.agda": "module I29 where\n", "doc/I29.md": "x\n"})
     b = w.commit(BASELINE, example("I29Un"), write=True)
@@ -380,7 +399,7 @@ def test_written_files(w: World) -> None:
 
 
 ALL: Final[tuple[Callable[[World], None], ...]] = (
-    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted,
+    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted, test_headers, test_fault,
     test_unrelated, test_person, test_known_misses, test_unavailable, test_cache_path, test_no_bytecode, test_replay_judges, test_written_files)
 ALONE: Final = (test_base_moves, test_repeat)       # these replace a function, or watch the whole clone
 

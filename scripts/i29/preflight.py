@@ -17,7 +17,7 @@ of the merged tree, without the caller's credentials, so use it for branches of 
     exit 1    REWRITE   the tools repair everything
               JOIN      hand-written lists conflict, both sides only add, and a trial that keeps both sides passes
               PERSON    anything else: somebody must look
-    exit 2    UNKNOWN   an input was unavailable (a commit, Lean), or `BASE` moved meanwhile. Not a mismatch, and not clean
+    exit 2    UNKNOWN   an input was unavailable (a commit, Lean), `BASE` moved meanwhile, or this program failed. Not a mismatch, and not clean
 
 doc/reports/REPORT-I29.md says what was measured and what this misses.
 """
@@ -37,6 +37,7 @@ import tarfile
 import tempfile
 import threading
 import time
+import traceback
 from collections import Counter
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
@@ -212,14 +213,14 @@ class Repo:
             t.extractall(to, filter="data")
 
     def text(self, tree: str, path: str) -> str:
-        return self.run("show", f"{tree}:{path}").stdout.decode()
+        return self.run("show", f"{tree}:{path}").stdout.decode(errors="replace")
 
 
 # ---------------------------------------------------------------------------------------------------------------
 # The tools of the merged tree.
 
-def closure(repo: Repo, tree: str) -> dict[str, str]:
-    """The modules of the project that the inventory program is made of: path → blob."""
+def closure(repo: Repo, tree: str, base: str) -> dict[str, str]:
+    """The modules of the project that the inventory program is made of: path → blob. The compiled list is the base's."""
     files = repo.files(tree)
     out: dict[str, str] = {}
     todo = ["Audit/InventoryMain.lean"]
@@ -230,7 +231,14 @@ def closure(repo: Repo, tree: str) -> dict[str, str]:
         if p not in files:
             raise Unavailable(f"the tree has no {p}")
         out[p] = files[p]
-        todo += [q for m in lean_header.parse(repo.text(tree, p)).modules() if (q := m.replace(".", "/") + ".lean") in files]
+        try:
+            header = lean_header.parse(repo.text(base if p == COMPILED_LIST else tree, p))
+        except lean_header.HeaderError as e:
+            if tree == base:
+                raise Unavailable(f"the base's own {p} has a header that can't be read: {e}") from e
+            closure(repo, base, base)            # raises Unavailable if the fault isn't the merge's
+            raise Broken(f"{p} has a header that can't be read once merged: {e}") from e
+        todo += [q for m in header.modules() if (q := m.replace(".", "/") + ".lean") in files]
     return out
 
 
@@ -253,7 +261,7 @@ BUILDING: Final = threading.RLock()      # so that preflights side by side don't
 def program(repo: Repo, tree: str, base: str, cache: str) -> str:
     """The merged tree's own `inventory`, since its hand lists are compiled into it. Built apart from the tree, with the
     generated list of the base in place of the merged one, which may not even parse."""
-    parts, texts = closure(repo, tree), repo.files(tree)
+    parts, texts = closure(repo, tree, base), repo.files(tree)
     named = {p: b for p, b in parts.items() if p != COMPILED_LIST} | {p: texts[p] for p in BUILD_FILES if p in texts}
     key = hashlib.sha256(json.dumps(sorted(named.items())).encode()).hexdigest()[:24]
     cache = os.path.abspath(cache)       # the program is run from another directory
@@ -309,7 +317,7 @@ def complaints(tree: str, exe: str) -> tuple[str, ...]:
         else:
             raise Unavailable(f"{name}: exit {code}: {last[:300]}")
     try:
-        listed = lean_header.parse(Path(tree, "CleapTests.lean").read_text()).modules()       # no tool looks for a module imported twice
+        listed = lean_header.parse(Path(tree, "CleapTests.lean").read_text(errors="replace")).modules()       # no tool looks for a module imported twice
     except lean_header.HeaderError:
         assert out, "the company check reads this header too"
         listed = []
@@ -323,7 +331,7 @@ def blob_of(text: str) -> str:
 
 
 def snapshot(tree: str) -> dict[str, str]:
-    return {str(p.relative_to(tree)): p.read_text() for p in Path(tree).rglob("*.lean")}
+    return {str(p.relative_to(tree)): p.read_text(errors="replace") for p in Path(tree).rglob("*.lean")}
 
 
 def ask_tools(repo: Repo, tree: str, base: str, cache: str) -> Tools:
@@ -452,6 +460,11 @@ def main() -> int:
             r = preflight(o.repo, o.base, o.head, text_only=o.text, cache=o.cache)
     except Unavailable as e:
         print(json.dumps({"verdict": {"kind": "UNKNOWN", "why": [str(e)]}}) if o.json else f"UNKNOWN: {e}")
+        return EXIT["UNKNOWN"]
+    except Exception as e:      # Python's own exit for it is 1, which says here that something needs a repair
+        traceback.print_exc()
+        said = f"a fault of this program: {type(e).__name__}: {e}"
+        print(json.dumps({"verdict": {"kind": "UNKNOWN", "why": [said]}}) if o.json else f"UNKNOWN: {said}")
         return EXIT["UNKNOWN"]
     print(json.dumps(plain(r), indent=1) if o.json else render(r))
     return EXIT[r.verdict.kind]
