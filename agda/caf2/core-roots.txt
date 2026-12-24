@@ -1,0 +1,15 @@
+src/Search/Consumer.agda
+clients/CA9A/Canonical.agda
+clients/CA9A/Labels.agda
+clients/CA9A/Naturals.agda
+clients/CA9A/Products.agda
+clients/CA9B/Controls.agda
+clients/CA9B/Examples.agda
+clients/CA9B/ScriptProof.agda
+clients/CA9C/Bridge.agda
+clients/CA9C/Cases.agda
+clients/CA9C/Observers.agda
+clients/CA9C/Partial.agda
+clients/CA9C/Universal.agda
+clients/SearchCertified.agda
+clients/SearchPlain.agda
