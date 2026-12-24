@@ -72,4 +72,3 @@ What is certain already is the reason why no figure can be better yet. Lake buil
   - Lean's own auxiliaries differ, as after any new proof: matchers, equation lemmas and `simp` lemmas. One of them, the equation `N.L.bindK.eq_def` that Lean makes in `PairUnify`, names a matcher that has another name now.
 - **T4:** `Cleap/Tests/I22Client.lean` proves by the laws alone and is refused a hidden body, for each of the three files, with the message pinned. `Cleap/Tests/I22Run.lean` runs the code. `scripts/module_chain.py` makes five more edits: a hidden body or a proof of any of the three files rebuilds its own module and at most the client that runs the code, a public law everything above it.
 - **N5:** the full build of all clients, `lake test`, coverage and inventory pass. No file above the three needed a new proof.
-
