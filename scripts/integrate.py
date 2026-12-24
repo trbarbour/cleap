@@ -986,6 +986,13 @@ def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
         return landed_as(merged)
 
 
+Blocker = int | str     # what holds a change: another change, until it is closed, or a remark, until the queue starts again
+
+
+def blocker_text(by: Blocker) -> str:
+    return f"PR {by}" if isinstance(by, int) else by
+
+
 @dataclass
 class Seen:
     """What the queue knows of an open change at a head."""
@@ -1002,7 +1009,7 @@ class Queue:
     A record is an aid: an error in keeping one is logged and never holds a landing. Only `choose` acts on one."""
 
     def __init__(self, repo: str, dry: bool = False, logpath: str | None = None, poll: float = 60.0,
-                 ahead: dict[int, str] | None = None, blocked: dict[int, str] | None = None, shadow: bool = False) -> None:
+                 ahead: dict[int, str] | None = None, blocked: dict[int, Blocker] | None = None, shadow: bool = False) -> None:
         self.repo, self.dry, self.logpath, self.poll = repo, dry, logpath, poll
         self.ahead, self.blocked, self.shadow = ahead or {}, blocked or {}, shadow
         self.seen: dict[int, Seen] = {}
@@ -1077,16 +1084,16 @@ class Queue:
         """What blocks a ready change: what the integrator said (`--blocked`; another change, until it is closed), or a
         conflict with `main` that its own thread must resolve."""
         said = self.blocked.get(number)
-        if said is not None and not (said.isdigit() and int(said) not in open_prs):
-            return f"PR {said}" if said.isdigit() else said
+        if said is not None and not (isinstance(said, int) and said not in open_prs):
+            return blocker_text(said)
         if ancestor_local(main, head) or not text_merge([head, main]).conflicted or generated_conflict(main, head):
             return None
         return "a conflict with main"
 
     def plans(self, number: int, open_prs: set[int]) -> None:
         """L10: notes the change that this one was registered to wait for, and when it was closed."""
-        events, said = self.seen[number].events, self.blocked.get(number, "")
-        planned = [int(said)] if said.isdigit() else []
+        events, said = self.seen[number].events, self.blocked.get(number)
+        planned = [said] if isinstance(said, int) else []
         closed = {on: closed_at(self.repo, on) for on in {*planned, *record.plans_open(events)} - open_prs}
         noted = record.note_plans(events, planned, closed, datetime.now(timezone.utc))
         if noted != events:
@@ -2066,7 +2073,8 @@ def self_test_queue() -> None:
 
         def look(self, verify: bool = False) -> list[record.Waiting]:
             return [record.Waiting(n, t, len(record.overtakes_of(self.seen[n].events)),
-                                   self.blocked.get(n)) for n, t in self.open.items()]
+                                   blocker_text(self.blocked[n]) if n in self.blocked else None)
+                    for n, t in self.open.items()]
 
     def land(q: Simulated, prs: list[int], by_age: bool) -> tuple[int, list[int]]:
         order: list[int] = []
@@ -2113,10 +2121,10 @@ def self_test_queue() -> None:
     assert reached("HEAD", frozenset({"doc/CHECKS.md"})) == frozenset() and "KicsLean.Core" in whole, len(whole)
     assert "KicsLean.Core" in reached("HEAD", frozenset({"KicsLean/Core.lean"})) < whole
     # A blocked change isn't overtaken; one that isn't ready is left, and the run says so.
-    q = Simulated(dict(three), blocked={8: "PR 7"})
+    q = Simulated(dict(three), blocked={8: 7})
     assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()
     assert land(Simulated({7: None, 8: at(10)}), [7, 8], True) == (1, [8])
-    q = Simulated(dict(three), blocked={7: "PR 8"})
+    q = Simulated(dict(three), blocked={7: 8})
     assert land(q, [7, 8], False) == (1, [])   # by hand too
     # A change that becomes ready between two looks has its `Ready` written before it is merged, and once.
     q = Simulated({7: None})
@@ -2152,14 +2160,14 @@ def self_test_queue() -> None:
     assert q.after(8, q.look()) == 7
     q.by_age, q.ahead = True, {7: "9 builds on it"}
     assert q.after(8, q.look()) == 7
-    q.ahead, q.blocked = {}, {9: "PR 5"}
+    q.ahead, q.blocked = {}, {9: 5}
     assert q.after(8, q.look()) == 7
-    q.blocked = {9: "PR 8"}
+    q.blocked = {9: 8}
     assert q.after(8, q.look()) == 9
     q.left, q.by_age = [8], False
     assert q.after(8, q.look()) is None
     # I12 L10: a change is registered to wait for another one: noted before it is ready, and ended when that one closed.
-    q = Simulated({7: None}, blocked={7: "310"})
+    q = Simulated({7: None}, blocked={7: 310})
     shut = globals()["closed_at"]
     globals()["closed_at"] = lambda _repo, on: at(29)
     try:
@@ -2169,6 +2177,23 @@ def self_test_queue() -> None:
     finally:
         globals()["closed_at"] = shut
     assert [type(e) for e in q.written[7]] == [record.Planned, record.PlanEnded] and q.written[7][1] == record.PlanEnded(at(29), 310)
+    # What `--blocked` says: a change however it is written, else a remark; and only a change's hold ends by itself.
+    assert [pr_and_blocker(f"408:{t}") for t in ("409", "PR 409", "pr #409", "#409", " PR409 ")] == [(408, 409)] * 5
+    assert pr_and_blocker("408:PR 409 is red") == (408, "PR 409 is red") and pr_and_blocker("8:in CI") == (8, "in CI")
+    for wrong in ("408", "408:", "x:409", "408:PR 408"):
+        try:
+            pr_and_blocker(wrong)
+        except argparse.ArgumentTypeError:
+            continue
+        raise AssertionError(wrong)
+    plain = Queue("o/r", logpath=os.devnull, blocked=dict(map(pr_and_blocker, ("408:PR 409", "407:in CI"))))
+    assert plain.blocker(408, "h", "m", {408, 409}) == "PR 409" and plain.blocker(407, "h", "m", {407}) == "in CI"
+    real_git = {n: globals()[n] for n in ("ancestor_local",)}
+    globals().update(ancestor_local=lambda *_: True)
+    try:
+        assert plain.blocker(408, "h", "m", {408}) is None and plain.blocker(407, "h", "m", {407}) == "in CI"
+    finally:
+        globals().update(real_git)
     # An event whose write failed is written with the next one, or by the next look at the change.
     q = Simulated(dict(three))
     with contextlib.redirect_stdout(io.StringIO()):
@@ -2632,6 +2657,18 @@ def pr_and_text(s: str) -> tuple[int, str]:
     return int(pr), text.strip()
 
 
+def pr_and_blocker(s: str) -> tuple[int, Blocker]:
+    """`PR:BY`. A text that is nothing but another change's number, however it is written, is that change: read as a
+    remark, it would hold this one for good (PR 408 was held after 409 had landed, 24 December)."""
+    pr, text = pr_and_text(s)
+    m = re.fullmatch(r"(?:PR\s*)?#?(\d+)", text, re.IGNORECASE)
+    if m is None:
+        return pr, text
+    if int(m.group(1)) == pr:
+        raise argparse.ArgumentTypeError(f"a change can't wait for itself: {s!r}")
+    return pr, int(m.group(1))
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
@@ -2653,7 +2690,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--ready", action="store_true", help="land the oldest ready change of the list first (I11 K3)")
     ap.add_argument("--ahead", action="append", default=[], type=pr_and_text, metavar="PR:REASON",
                     help="a change that others depend on may go before one older change, once")
-    ap.add_argument("--blocked", action="append", default=[], type=pr_and_text, metavar="PR:BY",
+    ap.add_argument("--blocked", action="append", default=[], type=pr_and_blocker, metavar="PR:BY",
                     help="a change that can't land yet: BY is another change's number (until it is closed) or a text")
     ap.add_argument("--shadow", action="store_true", help="build the next change early, in shadow (I11 K6)")
     ap.add_argument("prs", nargs="+", type=int)
