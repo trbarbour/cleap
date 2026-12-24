@@ -89,6 +89,8 @@ import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
 import Cleap.Tests.I24Registration
+import Cleap.Tests.I25Binding
+import Cleap.Tests.I25Walk
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
