@@ -4,7 +4,8 @@ Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
-[CA7](doc/TASK-CA7.md) and [CU0](doc/TASK-CU0.md) can proceed in parallel.
+[CA8](doc/TASK-CA8.md) follows CA7. The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
+settles the CU1 overlap. No separate CU implementation is assigned.
 Keep experimental toolchains out of the production build. Tim decides changes
 to foundational guarantees, production adoption and external communication.
 Use the single integration queue below across all streams.
