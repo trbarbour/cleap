@@ -16,6 +16,7 @@ open import Agda.Builtin.Char using (Char)
 open import Agda.Builtin.String
 open import CA10C.Count
 open import CA10C.Chains
+open import CA10C.Postponed using (postponed)
 
 data Source : Set where
   query                    : Source      -- the generated query
@@ -23,10 +24,11 @@ data Source : Set where
   prefixes halves scatter  : Source      -- each word by itself
 
 data Demand : Set where
-  status-only spine values rendered : Demand
+  status-only first-only spine values rendered : Demand
 
 data Engine : Set where
   listed        : Engine      -- the baseline: `search` with its list
+  later         : Engine      -- the baseline with CA10C.Postponed's join
   without-store : Engine      -- the same tree without lookups
   enumerated    : Engine      -- no tree
   numerals      : Engine      -- the query's left answers, observed one after another
@@ -55,6 +57,11 @@ name cut       = "cut"
 
 show : Demand → Outcome Nat → String
 show status-only o = name (status o) & "\n"
+show first-only  o = first (answers o) & "\n"
+  where
+  first : List Nat → String
+  first []      = "none"
+  first (v ∷ _) = primShowNat v
 show spine       o = name (status o) & " " & primShowNat (length (answers o)) & "\n"
 show values      o = name (status o) & " " & primShowNat (length (answers o)) & " " & primShowNat (sum (answers o)) & "\n"
 show rendered    o = showOutcome nat o
@@ -78,6 +85,8 @@ onFamily f is = primShowNat (sizes is) & " " & f is
 perform : Engine → Source → Demand → Nat → Nat → String
 perform listed        query d n f = show d (search f [] (tree (up-to n)))
 perform listed        s     d n f = onFamily (λ is → show d (search f [] (chain is))) (words s n)
+perform later         query d n f = show d (postponed f [] (tree (up-to n)))
+perform later         s     d n f = onFamily (λ is → show d (postponed f [] (chain is))) (words s n)
 perform without-store query d n f = show d (unlooked f (tree (up-to n)))
 perform without-store s     d n f = onFamily (λ is → show d (unlooked f (chain is))) (words s n)
 perform enumerated    s     d n f = show d (countdown f n)
@@ -88,6 +97,7 @@ perform identifiers   s     d n f = onFamily (λ _ → "\n") (words s n)
 
 engine : Char → Maybe Engine
 engine 'l' = just listed
+engine 'z' = just later
 engine 'u' = just without-store
 engine 'e' = just enumerated
 engine 'n' = just numerals
@@ -107,6 +117,7 @@ source _   = nothing
 
 demand : Char → Maybe Demand
 demand 't' = just status-only
+demand 'f' = just first-only
 demand 'c' = just spine
 demand 'v' = just values
 demand 'r' = just rendered

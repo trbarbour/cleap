@@ -123,7 +123,8 @@ length-word p (suc d) = cong (λ l → suc (suc l)) (length-word p d)
 
 nested-along : (p : Steps) (d n : Nat) → nested p d (word p d) n ≡ along (word p) d n
 nested-along p d zero    = refl
-nested-along p d (suc n) = cong (word p d ∷_) (nested-along p (suc d) n)
+nested-along p d (suc n) =
+  cong (word p d ∷_) (trans (nested-step (p d) p (suc d) (word p d) n) (nested-along p (suc d) n))
 
 -- Whatever the bits are.
 nested-outcome : (p : Steps) (f n : Nat) → search f [] (chain (nested p 0 (false ∷ []) n)) ≡ countdown f n

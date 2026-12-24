@@ -22,3 +22,9 @@ The first run (`agda/ca10c/recorded/first.csv`, program of commit `5096822`) set
 7. `m`, with 25% of the calls at 1500, 33% at 1200, 38% at 900 and 52% at 600, takes that part of the time of `g`.
 8. `r`, with 0.2% of the calls at 1500, takes less than 2% of the time of `g`. It should take more than its calls alone suggest, since a call that ends a comparison also fetches the next binding.
 9. Separate words cost no more than shared ones while they fit in the processor's second-level cache (2 MB, which is reached at about 290 words), and more beyond.
+
+### The third set, committed after the second run and before the third
+
+6 failed in the second run (`recorded/second.csv`): `g` took 1.7 times as long as the query at 900 and 1500, with equal counts. `nested` had taken the two bits by `fst` and `snd`. So each cell held a computation, and a finished one is read through another pointer until the garbage collector removes it. `nested` now writes finished bits, as the generated program does. In three trial runs at 900, `g` took 1.0 to 1.5 s and the query 1.3 to 1.5 s. The third run tests 6 to 9 again, as they stand. The runs of the first set stay in the record.
+
+10. With a join that waits, the first answer of `upTo 1500` takes no measurable time, and asking for the status or all values takes what it takes now. (CA10B reported while the second run was going that the runtime's join finishes the search first. The three trials above also included the first answer, at up to 4 ms.)

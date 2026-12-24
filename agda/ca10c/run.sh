@@ -5,6 +5,8 @@
 #     agda/ca10c/run.sh check                  builds the program; compares answers and counts with those of counts.py
 #     agda/ca10c/run.sh closure                what each checked module reaches, and with which options
 #     agda/ca10c/run.sh measure <n> <raw.csv>  the check, then n interleaved samples (about 1.5 minutes each)
+#     agda/ca10c/run.sh later <n> <raw.csv>    the check, then n samples of the first answer, with the runtime's join and
+#                                              with one that waits (CA10C.Postponed)
 #     agda/ca10c/run.sh profile                calls and time of each function of the uninstrumented search, counted by GHC
 #
 # It enters the study's pinned toolchain, takes Python 3 from the machine, and works on a copy. Run nothing else on the machine while it measures.
@@ -31,19 +33,19 @@ compiled() {
 }
 
 case $mode in
-  check|measure)
+  check|measure|later)
     compiled out ca10c/Main.agda -rtsopts
     python3 ca10c/counts.py > /dev/null
     python3 ca10c/measure.py check out
     [ ! -e out/MAlonzo/Code/CA10C/Formula.hs ] && [ ! -e out/MAlonzo/Code/CA10C/Projection.hs ] && [ ! -e out/MAlonzo/Code/Cubical ] \
       || fail "a proof is compiled into the program"
-    [ "$mode" = measure ] || exit 0
+    [ "$mode" != check ] || exit 0
     # The client of step CA8, unchanged, beside ours.
     compiled plain clients/main/MainSearchPlain.agda -rtsopts
     cp plain/MainSearchPlain out/
     echo "# $(date -u +%FT%TZ), $(sed -n 's/^model name.*: //p' /proc/cpuinfo | head -1), $(nproc) cores, $(agda --version | head -1)"
-    grep -h '^Calling' log | sed 's/^Calling: /# /; s|/[^ ]*/||g'
-    python3 ca10c/measure.py measure out "$2" "$raw"
+    sed -n 's/^Calling: /# /p' log | sed 's|/[^ ]*/||g'
+    python3 ca10c/measure.py "$mode" out "$2" "$raw"
     ;;
   closure)
     for f in clients/CA10C/*.agda; do

@@ -27,7 +27,8 @@ numeral (suc n) rewrite numeral n = refl
 
 nested-length : (p : Steps) (d : Nat) (i : ID) (n : Nat) → length (nested p d i n) ≡ n
 nested-length p d i zero    = refl
-nested-length p d i (suc n) = cong suc (nested-length p (suc d) (fst (p d) ∷ snd (p d) ∷ i) n)
+nested-length p d i (suc n) =
+  cong suc (trans (cong length (nested-step (p d) p (suc d) i n)) (nested-length p (suc d) (fst (p d) ∷ snd (p d) ∷ i) n))
 
 generated-chain : (d : Nat) (s : Supply) (n : Nat) → observeNat (upToᴸ s (numᴸ n)) ≡ chain (nested always d s n)
 generated-chain d s zero    = refl

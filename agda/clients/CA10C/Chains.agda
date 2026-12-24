@@ -45,9 +45,24 @@ prefix (suc d) = false ∷ true ∷ prefix d
 Steps : Set
 Steps = Nat → Bool × Bool
 
-nested : Steps → Nat → ID → Nat → List ID
+-- The four cases let the compiled program put a finished cell in memory for each bit,
+-- as the generated one does. Taking the bits by `fst` and `snd` left a computation to be
+-- done in each place, and the same comparisons took 1.7 times as long (REPORT-CA10C).
+nested  : Steps → Nat → ID → Nat → List ID
+nestedC : Bool × Bool → Steps → Nat → ID → Nat → List ID
 nested p d i zero    = []
-nested p d i (suc n) = i ∷ nested p (suc d) (fst (p d) ∷ snd (p d) ∷ i) n
+nested p d i (suc n) = i ∷ nestedC (p d) p (suc d) i n
+nestedC (false , false) p d i n = nested p d (false ∷ false ∷ i) n
+nestedC (false , true)  p d i n = nested p d (false ∷ true ∷ i) n
+nestedC (true , false)  p d i n = nested p d (true ∷ false ∷ i) n
+nestedC (true , true)   p d i n = nested p d (true ∷ true ∷ i) n
+
+nested-step : (b : Bool × Bool) (p : Steps) (d : Nat) (i : ID) (n : Nat)
+            → nestedC b p d i n ≡ nested p d (fst b ∷ snd b ∷ i) n
+nested-step (false , false) p d i n = refl
+nested-step (false , true)  p d i n = refl
+nested-step (true , false)  p d i n = refl
+nested-step (true , true)   p d i n = refl
 
 word : Steps → Nat → ID
 word p zero    = false ∷ []

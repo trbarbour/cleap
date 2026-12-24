@@ -35,7 +35,8 @@ class Run(NamedTuple):
     collector: float
     allocated: int      # bytes, over the whole run
     live: int           # bytes, the most found live at a major collection; few happen in a timed run, see `residency`
-    resident: int       # bytes, the operating system's peak
+    held: int           # bytes, the most that the program's runtime held. The operating system's peak isn't used: it
+                        # counts this script too, whose copy the program starts as
 
 
 def expected(request: str) -> str:
@@ -44,11 +45,13 @@ def expected(request: str) -> str:
     status = "cut" if engine != "n" and fuel < n else "exhausted"
     answers = list(range(n, n - fuel, -1)) if status == "cut" else list(range(n, -1, -1))
     cells = sum(len(FAMILIES[source](d)) for d in range(n))
-    front = f"{cells} " if engine == "i" or (source != "q" and engine in "luc") else ""
+    front = f"{cells} " if engine == "i" or (source != "q" and engine in "lzuc") else ""
     if engine == "i":
         return front + "\n"
     if engine == "c":
         return front + " ".join(map(str, count(source, n, fuel))) + f" {status} {len(answers)} {sum(answers)}\n"
+    if demand == "f":
+        return front + (f"{answers[0]}\n" if answers else "none\n")
     shown = {"t": "", "c": f" {len(answers)}", "v": f" {len(answers)} {sum(answers)}", "r": "".join(f" {a}" for a in answers)}
     return front + status + shown[demand] + "\n"
 
@@ -73,7 +76,7 @@ def run(program: Path, request: str, want: str, *flags: str) -> Run | None:
             sys.exit(f"{program.name}: {request}: {out.read_text()[:200]!r}; expected {want[:200]!r}")
         rts = dict(re.findall(r'\("([^"]+)", "([^"]*)"\)', report.read_text()))
         return Run(program.name, request, elapsed, usage.ru_utime + usage.ru_stime, float(rts["mut_cpu_seconds"]),
-                   float(rts["GC_cpu_seconds"]), int(rts["allocated_bytes"]), int(rts["max_live_bytes"]), usage.ru_maxrss * 1024)
+                   float(rts["GC_cpu_seconds"]), int(rts["allocated_bytes"]), int(rts["max_live_bytes"]), int(rts["max_mem_in_use_bytes"]))
 
 
 def check(program: Path) -> None:
@@ -81,9 +84,9 @@ def check(program: Path) -> None:
     done = 0
     for n in (0, 1, 2, 3, 7, 40):
         for fuel in sorted({0, 1, n // 2, max(n - 1, 0), n, 2 * n + 1}):
-            for engine, sources in (("l", "qgmrphs"), ("u", "qgmrphs"), ("c", "qgmrphs"), ("e", "q"), ("n", "q"), ("i", "gmrphs")):
+            for engine, sources in (("l", "qgmrphs"), ("z", "qgmrphs"), ("u", "qgmrphs"), ("c", "qgmrphs"), ("e", "q"), ("n", "q"), ("i", "gmrphs")):
                 for source in sources:
-                    for demand in "v" if engine in "ci" else "tcvr":
+                    for demand in "v" if engine in "ci" else "tfcvr":
                         request = f"{engine}{source}{demand} {n} {fuel}"
                         if run(program, request, expected(request)) is None:
                             sys.exit(f"{request} doesn't end well")
@@ -117,7 +120,7 @@ def show(samples: dict[tuple[str, str], list[Run]]) -> None:
         print(f"{program:15} {request:13} elapsed {statistics.median(r.elapsed for r in runs):7.3f}  cpu {statistics.median(cpu):7.3f}"
               f" ({min(cpu):.3f} to {max(cpu):.3f})  collector {statistics.median(r.collector for r in runs):6.3f}"
               f"  allocated {statistics.median(r.allocated for r in runs) / 1e6:9.1f} MB"
-              f"  resident {max(r.resident for r in runs) / 1e6:6.1f} MB")
+              f"  held {max(r.held for r in runs) / 1e6:6.1f} MB")
 
 
 def residency(program: Path, requests: list[str]) -> None:
@@ -137,6 +140,14 @@ def predict(first: dict[tuple[str, str], list[Run]]) -> float:
     return (median(first, CALIBRATION[0]) - median(first, CALIBRATION[1])) / (c.bits + c.ends)
 
 
+def later(program: Path, rounds: int, table: "csv.writer") -> None:
+    """The first answer, the status and all values, with the runtime's join and with the one that waits."""
+    requests = [f"{engine}q{demand} {n} {fuel}" for n, fuel in ((600, 600), (1500, 1500), (1500, 750))
+                for demand in "ftv" for engine in "lz"]
+    show(sample([(program, r) for r in requests], rounds, table))
+    residency(program, requests)
+
+
 def main() -> None:
     programs = Path(sys.argv[2])
     main_program, plain = programs / "Main", programs / "MainSearchPlain"
@@ -149,6 +160,9 @@ def main() -> None:
         table.writerow(["round", *Run._fields])
         for program, request in ((main_program, "lqv 900 900"), (plain, "u 900 900")):      # warm-up, not recorded
             run(program, request, expected("lqv 900 900" if program is main_program else "lqr 900 900"))
+        if sys.argv[1] == "later":
+            later(main_program, rounds, table)
+            return
 
         print("# calibration")
         first = sample([(main_program, r) for r in CALIBRATION], rounds, table)
