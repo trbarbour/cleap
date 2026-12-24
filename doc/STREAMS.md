@@ -6,16 +6,16 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: the later parts of [C6](TASK-C6.md), [G17](TASK-G17.md) and [I22](TASK-I22.md), then [M12](TASK-M12.md), [V28](TASK-V28.md) and [I23](TASK-I23.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
-| Cubical Agda (CA) | Assess Agda as a potential production host. Start [CA7](TASK-CA7.md) with the checked pilot under `agda/`. | Which executable configuration to develop, changes of pin and any future host adoption |
-| Compilation of univalent transport (CU) | Start [CU0](TASK-CU0.md), a research and design assessment of executable transport and the difficulties of compiling full Cubical Agda. | Scope of a prototype, any compiler changes and contact with maintainers |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [C6](reports/REPORT-C6.md), [G17](reports/REPORT-G17.md), [I22](reports/REPORT-I22.md), [V28](reports/REPORT-V28.md) and [I23](reports/REPORT-I23.md) have landed. Follow [M12](TASK-M12.md) and the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot). Q22 still needs evidence for generated queries. | Changes to the public contract, production pin or audit guarantees |
+| Cubical Agda (CA) | Use [CA7](TASK-CA7.md) and the checked pilot under `agda/` to assess Agda as a potential production host. | Which executable configuration to develop, changes of pin and any future host adoption |
+| Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) recommends explicit verified maps. Review that proposal before assigning a prototype. | Scope of a prototype, any compiler changes and contact with maintainers |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
 For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
 
 ## How to coordinate
 
-* Give each stream its own discussion, branch and worktree per active task. CA7 owns Agda changes while CU0 reads the sources and writes its own report. Neither waits for the other. Keep caches, lock files and toolchain pins independent.
+* Give each stream its own discussion, branch and worktree per active task. Keep the CA implementation and CU experiments independent of the Lean build. Keep caches, lock files and toolchain pins independent.
 * Record each assignment's owner, base revision, files in scope, dependencies and expected evidence in its brief or PR. Name one owner for overlapping changes, especially workflows, integration scripts and shared specifications. Resolve conflicts before assigning concurrent edits.
 * Use the repository for handoffs. Link the brief, PR, exact revision, report, tests, unresolved decisions and relevant counterexamples. Distinguish proposed work from merged decisions. Keep reports under `doc/reports/` and decision traces under `doc/trace/`. Each thread must be able to resume from those links.
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
@@ -37,7 +37,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Next investigations
 
-[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Only CA7 and CU0 are assigned here. Later steps are recommendations for review. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
+[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. The initial assignments were CA7 and CU0. CU0 has reported. Later steps are recommendations for review. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
 
 ### CA — Could we develop CLeaP for production on Agda?
 
@@ -55,7 +55,7 @@ The decision depends on whether the verified implementation can serve real progr
 
 | Step | Evidence for the next decision |
 | --- | --- |
-| [CU0](TASK-CU0.md) | Explain the compiler boundary, assess existing work and propose the smallest decisive experiment. |
+| [CU0](TASK-CU0.md) | [Assessment complete](reports/REPORT-CU0.md). The proposed first client uses explicit maps. |
 | CU1 | Compile forward and inverse maps. Prove agreement with transport along the chosen equivalence and its reverse on variable inputs. |
 | CU2 | Test named structural relationships, inference, ambiguity and agreement of composed conversions. Share CA9's counterexamples. |
 | CU3 | Derive executable operations on compound types, including a dependent example. Check laws and costs against hand-written code. |
