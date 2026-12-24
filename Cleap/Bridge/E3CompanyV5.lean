@@ -33,6 +33,7 @@ import Cleap.Tests.REP6Match
 import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
+import Cleap.Tests.REP18Open
 import Cleap.Tests.REP5Calibration
 import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions
