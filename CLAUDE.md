@@ -5,9 +5,13 @@ assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
 Start the [nine Lean assignments](doc/TASK-LEAN-AFTER-451.md) in parallel
-under the [ownership plan](doc/STREAMS.md#lean-work-after-rep1). The five
-Agda assignments have [landed and been reviewed](doc/REVIEW-CA8-CAF1.md).
-Follow STREAMS for any subsequent assignments.
+under the [ownership plan](doc/STREAMS.md#lean-work-after-rep1).
+CA8, CA9A–C and CAF1 have landed and been reviewed. Start CA10A, CA10B,
+CA10C, CA10D, CA10E, CA10F, CA10G and CAF2 concurrently under the
+[assignment and ownership plan](doc/STREAMS.md#agda-after-the-joint-review).
+Use one worktree, branch and PR per assignment. None waits for another.
+Keep shared files stable. Coordinate benchmark slots and join the results
+after review. Keep all primary proofs in the compatible core.
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
 Keep experimental toolchains out of the production build. Tim decides changes

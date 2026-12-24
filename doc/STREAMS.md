@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. [Review through #451](REVIEW-LEAN-THROUGH-451.md). [Nine parallel assignments](#lean-work-after-rep1) are ready. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | CA8, CA9A, CA9B, CA9C and CAF1 are [reported](#five-parallel-agda-assignments) and [reviewed together](REVIEW-CA8-CAF1.md). Nothing is assigned now. Prove every primary claim in the compatible core. Theorems that need a Cubical mode are provisional. | Whether certified search uses the certificate in the core ([review §8](REVIEW-CA8-CAF1.md#8-decision-for-tim)), whether CA10 is commissioned, and any change of pin or host |
+| Cubical Agda (CA) | [Start CA10A–G and CAF2 concurrently](#agda-after-the-joint-review). Keep primary claims in the compatible core. Full and erased Cubical evidence remains provisional. | Whether to retain the smaller certificate or change store, pin or host |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -50,11 +50,36 @@ Leave the production interfaces fixed. Compare experiments after landing. On the
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
 
+## Agda after the joint review
+
+Start **all eight** from main containing #451. Read the [independent assessment](REVIEW-AGDA-THROUGH-451.md). Each thread can develop, submit and land independently. Use separate worktrees, branches and owners. If slots are scarce start A, B, C, D and CAF2 first. Schedule the remaining work as capacity allows. Do not wait for another new branch or import its work.
+
+| Brief | Independent deliverable |
+| --- | --- |
+| [CA10A](TASK-CA10A.md) | A small certificate for answer occurrences. Use CA8 and the source evaluator. |
+| [CA10B](TASK-CA10B.md) | An independently justified right-first search. Export the reader for later adaptation. |
+| [CA10C](TASK-CA10C.md) | Account for the baseline search cost. Check the comparison model and isolate rendering. |
+| [CA10D](TASK-CA10D.md) | A persistent decision trie. Prove ordered agreement even at cuts. |
+| [CA10E](TASK-CA10E.md) | Progress across fuel budgets. Preserve labelled positions as fuel increases. |
+| [CA10F](TASK-CA10F.md) | A source-linked workload with sharing. Use the baseline store and export the workload. |
+| [CA10G](TASK-CA10G.md) | Compatible occurrences for dependent sequencing. Test the limits of the pairing theorem. |
+| [CAF2](TASK-CAF2.md) | Check the evidence for each Agda root. Keep the diagnostic matrix isolated. |
+
+**Ownership.** For each CA10 letter use only `agda/clients/<code>/` (module prefix matching the full uppercase task code), `agda/test/refused/<code>/` and an isolated `agda/<lowercase-code>/` for scripts, benchmarks and I/O drivers. CAF2 owns only `agda/caf2/` under Agda. Each author also owns `doc/reports/REPORT-<code>.md` and `doc/trace/<code>.md`. Propose shared changes in the report. Leave existing pilot files, indexes, generator, CI and pins to the coordinator. No symlinks.
+
+**Checks for each PR.** Run [agda/scripts/check.sh](../agda/scripts/check.sh) from a clean tree with the existing pin. Follow [CA8 §4](TASK-CA8.md#4-foundational-safeguards). Start new checked modules with `{-# OPTIONS --safe --cubical-compatible #-}`. Keep warnings fatal. Give each refusal its own `-- expect:` diagnostic, `-- because:` where needed, and an accepted twin. Exclude postulates, unsafe overrides, replacement code and unchecked termination from proofs. Keep I/O separate. Add no new erased or full Cubical theorem clients. CAF2's isolated probes are deliberately outside the verified roots.
+
+For every new primary root inspect a fresh Agda `--dependency-graph` and effective modes through the closure. Record external assumptions and distinguish builtins from project imports. Do this directly without waiting for CAF2. The pilot checks Search.Consumer's closure. Run isolated programs separately on clean copies and record commands and results. Escalate and qualify any affected claim immediately while unrelated work proceeds.
+
+**Common measurements for C, D and F.** Preserve the CA8 list baseline. For up-to use n = 0, 1, 100, 300, 600, 900, 1200, 1500 with fuel n, plus selected zero, intermediate and excessive budgets. F uses its own size series and includes up-to 600 for calibration. Validate ordered answers and status before timing. Include a mode forcing every value (report status, count and sum of numeric components) alongside full rendering. A checksum alone cannot validate order or multiplicity. Record inputs, flags, revisions, machine, warm-up, at least five interleaved samples for timed comparisons, median and range, elapsed and CPU time, allocation and maximum residency. Separate build, startup, parsing and output where possible. Set and report resource limits and censored runs. Avoid competing benchmark runs on one machine. Repeat paired comparisons on the same host before drawing conclusions across reports.
+
+**Handoff.** One PR per thread with base, tested revision, files, exact replay, results, failure cases, proof maintenance cost and open premises. Use the single integration queue. After individual reviews the coordinator should join A and B on their common source, check the completed bag and a label-sensitive client, and apply E only where its hypotheses hold. Run F with D against the original, using C's controls. Recheck the combined roots with CAF2. Record the joint result, including any unresolved adapter or performance gap, and consider G separately for reuse. Bring interface, store, host and foundational decisions to Tim. No production adoption, external contact or new CU work follows automatically.
+
 ## Five parallel Agda assignments
 
 **All five have landed** ([CA8](reports/REPORT-CA8.md), [CA9A](reports/REPORT-CA9A.md), [CA9B](reports/REPORT-CA9B.md), [CA9C](reports/REPORT-CA9C.md), [CAF1](reports/REPORT-CAF1.md)), and the [joint review](REVIEW-CA8-CAF1.md) accepts them. The plan below is kept as the record of how they were run, and of who wrote which paths.
 
-Start all five threads from landed CA7 or later on main, each in its own worktree and branch with one implementation PR and its own report and trace. CA8 continues. Its advice for CA9 is input to the joint review. No thread needs another thread's unmerged code, results or permission to start, submit or land through the queue.
+The following instructions applied to the previous round only.
 
 | Owner | Write scope in addition to its own report and trace |
 | --- | --- |
@@ -88,7 +113,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Next investigations
 
-[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim authorised five parallel investigations. They are done and [reviewed together](REVIEW-CA8-CAF1.md). The Cubical evidence is provisional, since [CAF1](reports/REPORT-CAF1.md) reproduced the foundational issues on the pin. Later milestones remain proposals. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
+[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim authorised five parallel investigations. They are done and [reviewed together](REVIEW-CA8-CAF1.md). The Cubical evidence is provisional, since [CAF1](reports/REPORT-CAF1.md) reproduced the foundational issues on the pin. The next round trials a core-only search interface and checks the assurance evidence. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
 
 ### CA — Could we develop CLeaP for production on Agda?
 
@@ -100,7 +125,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | [CA9B](TASK-CA9B.md) | [Reported](reports/REPORT-CA9B.md). Three laws about lookup make stores interchangeable for every client. Use the relation. Agreement key by key isn't enough for constraints. |
 | [CA9C](TASK-CA9C.md) | [Reported](reports/REPORT-CA9C.md). Ways to compute a pair are the compatible pairs of ways to compute its sides. In general this is no pullback. |
 | [CAF1](TASK-CAF1.md) | [Reported](reports/REPORT-CAF1.md). All four issues are real on the pin, and no available Agda is free of them. The core isn't exposed. |
-| CA10 | Not commissioned. The [joint review](REVIEW-CA8-CAF1.md#7-recommended-next-steps) recommends a step in the core only, if Agda stays a candidate host. Measure realistic search, sharing, allocation, residency, time and proof maintenance against explicit baselines. Compare equivalent workloads and results, including cuts. |
+| CA10 | [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
 
 The decision depends on whether the verified implementation can serve real programs at acceptable cost. A separate proof layer may suffice. Record what a client loses if it cannot import a theorem. A general compiler for full Cubical Agda is no prerequisite.
