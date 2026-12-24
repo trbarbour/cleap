@@ -1,0 +1,49 @@
+ok      the recorded evidence gives the recorded verdicts
+ok      a record is missing, each of 222
+ok      a record is there twice, each of 222
+ok      the log stops early, after each of its lines
+ok      the log stops within its last line
+ok      the log is empty
+ok      a compiler was asked for, and nothing is recorded
+ok      a compiler wasn't asked for
+ok      a compiler is named twice
+ok      a case is unknown
+ok      another error, in turn at 104 places
+ok      the right error at another line, in turn at 10 places
+ok      the right error, and a second one, in turn at 14 places
+ok      a crash, in turn at 182 places
+ok      a kill by a signal, after the right output, in turn at 182 places
+ok      empty output, in turn at 182 places
+ok      no attempt, and no failure before it, in turn at 168 places
+ok      an attempt after a failure, in turn at 40 places
+ok      the other Boolean, in turn at 18 places
+ok      an unknown Cubical mode, in turn at 49 places
+ok      a known mode, but not the module's, in turn at 49 places
+ok      a module without --safe, in turn at 49 places
+ok      a module that isn't expected, in turn at 49 places
+ok      a module's line is missing, in turn at 243 places
+ok      a module's line is there twice, in turn at 243 places
+ok      a module of another case, in turn at 48 places
+ok      the other policy for warnings, in turn at 52 places
+ok      a warning was given, in turn at 52 places
+ok      the pilot as it is
+ok      an indirect import of an allowed module
+ok      an indirect import of a forbidden module that Agda accepts
+ok      an indirect import of Glue
+ok      an indirect import of the Cubical library
+ok      a module below that switches off a warning
+ok      a module below with another option that Agda accepts
+ok      a module below with --erasure
+ok      a module that isn't there
+ok      a module in two places
+ok      a library file without -W error
+ok      no root
+ok      a root that isn't there
+ok      a root twice
+ok      a root outside the pilot
+ok      a whole graph is read
+ok      a graph that is cut anywhere
+ok      an edge to a module without a name
+ok      two modules of one name
+ok      an unknown line of the graph
+ok      an unknown line of Agda's trace
