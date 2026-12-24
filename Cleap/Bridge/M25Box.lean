@@ -253,8 +253,8 @@ def each (f : Nat → Nat → Outcome × Nat) : Nat → Nat → Nat → Outcome 
     | (.found y, w') => (.found (t :: y), w')
     | (.spent, w') => (.spent, w')
 
-/-- **The search**: the first unknown from 0 up to its side, and for each number the others. One unit of work is one partial list looked at,
-the empty one among them. With `cut`, a partial list is left as soon as some row fails for everything below it; without, only
+/-- **The search**: the first unknown from 0 up to its side, and for each number the others. One unit of work is one beginning of a list looked at,
+the empty one among them. With `cut`, a beginning is left as soon as some row fails for everything below it; without, only
 complete lists are tested. -/
 def scan (cut : Bool) : List Nat → List Row → Nat → Outcome × Nat
   | _, _, 0 => (.spent, 0)
@@ -372,7 +372,7 @@ def volume : List Nat → Nat
   | [] => 1
   | u :: us => (u + 1) * volume us
 
-/-- The partial lists of the box, the complete ones among them: the work of a search without cuts that finds nothing. -/
+/-- The beginnings of the lists in the box, the complete lists among them: the work of a search without cuts that finds nothing. -/
 def full : List Nat → Nat
   | [] => 1
   | u :: us => 1 + (u + 1) * full us
