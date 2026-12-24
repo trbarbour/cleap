@@ -57,6 +57,8 @@ import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions
 import Cleap.Tests.REP7Read
 import Cleap.Tests.REP7Refused
+import Cleap.Tests.REP11Queries
+import Cleap.Tests.REP11Witnesses
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition

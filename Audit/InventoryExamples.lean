@@ -473,6 +473,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.ProdP5, ""),
     (`Cleap.Tests.Prune, ""),
     (`Cleap.Tests.Q16, ""),
+    (`Cleap.Tests.REP11Queries, "step REP11: REP5's four tests as generated queries for the diagonal pairs, a scrutinee allocated twice, complete and cut rounds"),
+    (`Cleap.Tests.REP11Witnesses, "step REP11: REP5's independent witnesses as generated programs, with places supplied by hand, and exchanged places"),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
     (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
