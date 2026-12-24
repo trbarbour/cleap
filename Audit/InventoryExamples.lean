@@ -501,6 +501,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP7Refused, "step REP7: what the reader of written definitions refuses, and its limits"),
     (`Cleap.Tests.REP8Read, "step REP8: a written `match` with its places fixed by hand, and the proof that the generated query follows it"),
     (`Cleap.Tests.REP8Refused, "step REP8: how a request about a written `match` fails, in four kinds"),
+    (`Cleap.Tests.REP9Independent, "step REP9: for each of the five tests of a pair of bits, two programs that only it tells apart, and a lost prefix"),
+    (`Cleap.Tests.REP9Sequences, "step REP9: which sequences of demands tell which programs apart, repeated demands and a branching client"),
     (`Cleap.Tests.RegressCore, ""),
     (`Cleap.Tests.RegressFuns, ""),
     (`Cleap.Tests.RegressTypes, ""),

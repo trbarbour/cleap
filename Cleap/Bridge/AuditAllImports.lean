@@ -480,6 +480,8 @@ import Cleap.Tests.REP7Read
 import Cleap.Tests.REP7Refused
 import Cleap.Tests.REP8Read
 import Cleap.Tests.REP8Refused
+import Cleap.Tests.REP9Independent
+import Cleap.Tests.REP9Sequences
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes
