@@ -1,0 +1,188 @@
+emitted: CA11B.Strict.strictly is strict; du_strictly_6: <1!P(ML,ML)><1!P(ML,ML)>
+emitted: CA10C.Postponed.postpone is waiting; du_postpone_6: <LP(ML,ML)><LP(ML,ML)>
+emitted: Kics.Runtime.join is strict; du_join_204: <1!P(ML,ML)><1!P(ML,ML)>
+work: 8280 runs printed what was expected and forced it in the order that was expected; the runtime's own join was taken to be strict
+model: 384 requests cost in CA11B.Work what they cost in the account
+machine: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 processors, Linux 6.18.44-fc-v5705
+limits: 60 s, heap 4g; one warm-up, then 7 rounds, each in the other direction than the one before
+tree | demand | search | elapsed ms: median (range) | cpu ms: median (range) | allocated MB | held MB | peak live MB, an untimed run
+cut left 17, fuel 18 | status | list, strict | 84.3 (72.0-99.1) | 83.5 (71.2-98.8) | 69.32 | 31.5 | 15.08
+cut left 17, fuel 18 | status | list, waiting | 4.9 (3.9-5.1) | 4.4 (3.3-4.7) | 0.12 | 6.3 | 0.07
+cut left 17, fuel 18 | status | trie, strict | 66.5 (60.5-75.7) | 66.3 (59.3-75.5) | 93.60 | 38.8 | 15.52
+cut left 17, fuel 18 | status | trie, waiting | 4.2 (4.1-5.1) | 3.9 (3.4-4.8) | 0.13 | 6.3 | 0.07
+cut left 17, fuel 18 | first 1 | list, strict | 80.8 (72.5-103.6) | 80.4 (72.0-101.1) | 69.33 | 31.5 | 15.04
+cut left 17, fuel 18 | first 1 | list, waiting | 4.6 (4.1-4.9) | 4.4 (3.7-4.5) | 0.13 | 6.3 | 0.07
+cut left 17, fuel 18 | first 1 | trie, strict | 67.9 (65.1-86.0) | 67.6 (64.4-85.5) | 93.60 | 38.8 | 15.28
+cut left 17, fuel 18 | first 1 | trie, waiting | 4.6 (4.0-5.0) | 4.4 (3.6-4.6) | 0.15 | 6.3 | 0.07
+cut left 17, fuel 18 | values, then status | list, strict | 162.3 (141.2-209.7) | 160.1 (140.7-210.0) | 146.39 | 53.5 | 16.04
+cut left 17, fuel 18 | values, then status | list, waiting | 185.2 (153.9-219.3) | 185.2 (153.9-219.5) | 162.13 | 68.2 | 36.74
+cut left 17, fuel 18 | values, then status | trie, strict | 155.0 (123.7-188.4) | 155.0 (123.2-188.6) | 170.67 | 51.4 | 15.88
+cut left 17, fuel 18 | values, then status | trie, waiting | 155.9 (129.7-198.9) | 155.5 (129.4-198.7) | 186.40 | 60.8 | 36.82
+cut left 17, fuel 18 | status, then rendering | list, strict | 211.4 (193.4-256.3) | 211.5 (192.7-256.0) | 481.98 | 40.9 | 15.07
+cut left 17, fuel 18 | status, then rendering | list, waiting | 156.7 (123.5-170.8) | 156.3 (123.2-170.2) | 497.71 | 7.3 | 0.07
+cut left 17, fuel 18 | status, then rendering | trie, strict | 186.2 (158.9-244.4) | 186.5 (157.1-242.9) | 506.25 | 46.1 | 15.90
+cut left 17, fuel 18 | status, then rendering | trie, waiting | 138.1 (99.8-147.8) | 137.4 (99.7-146.6) | 521.98 | 7.3 | 0.08
+cut right 17, fuel 18 | status | list, strict | 86.6 (76.9-97.4) | 86.1 (76.0-97.2) | 69.32 | 31.5 | 15.07
+cut right 17, fuel 18 | status | list, waiting | 50.1 (46.9-65.2) | 49.8 (46.5-64.8) | 81.91 | 8.4 | 0.07
+cut right 17, fuel 18 | status | trie, strict | 72.4 (60.1-88.4) | 72.4 (59.7-87.9) | 93.60 | 38.8 | 16.34
+cut right 17, fuel 18 | status | trie, waiting | 31.4 (28.3-45.6) | 31.1 (28.3-45.6) | 106.18 | 8.4 | 0.08
+cut right 17, fuel 18 | first 1 | list, strict | 92.0 (78.8-103.9) | 91.3 (78.2-103.5) | 69.33 | 31.5 | 15.05
+cut right 17, fuel 18 | first 1 | list, waiting | 4.6 (4.1-7.2) | 4.3 (3.5-4.6) | 0.12 | 6.3 | 0.07
+cut right 17, fuel 18 | first 1 | trie, strict | 66.8 (59.6-90.3) | 66.9 (59.2-90.3) | 93.60 | 38.8 | 16.33
+cut right 17, fuel 18 | first 1 | trie, waiting | 4.6 (4.0-5.5) | 4.1 (3.4-5.1) | 0.13 | 6.3 | 0.07
+cut right 17, fuel 18 | values, then status | list, strict | 160.7 (143.7-195.3) | 160.7 (143.2-195.3) | 153.73 | 53.5 | 15.80
+cut right 17, fuel 18 | values, then status | list, waiting | 187.7 (174.8-232.4) | 187.8 (174.4-232.2) | 169.47 | 70.3 | 44.22
+cut right 17, fuel 18 | values, then status | trie, strict | 139.0 (127.4-178.4) | 138.5 (126.9-178.6) | 178.01 | 50.3 | 16.34
+cut right 17, fuel 18 | values, then status | trie, waiting | 166.2 (141.1-205.2) | 162.8 (140.7-204.8) | 193.74 | 66.1 | 32.06
+cut right 17, fuel 18 | status, then rendering | list, strict | 201.8 (183.5-249.5) | 201.3 (183.1-249.5) | 489.32 | 40.9 | 15.08
+cut right 17, fuel 18 | status, then rendering | list, waiting | 239.3 (207.7-251.0) | 236.6 (207.6-251.2) | 505.05 | 51.4 | 18.95
+cut right 17, fuel 18 | status, then rendering | trie, strict | 208.2 (169.8-273.3) | 208.0 (169.3-273.1) | 513.59 | 46.1 | 16.35
+cut right 17, fuel 18 | status, then rendering | trie, waiting | 234.0 (179.6-272.4) | 234.1 (179.3-272.7) | 529.32 | 58.7 | 19.74
+early 17, fuel 18 | status | list, strict | 86.9 (76.3-106.3) | 86.7 (75.5-105.8) | 69.32 | 31.5 | 15.08
+early 17, fuel 18 | status | list, waiting | 51.2 (46.7-53.1) | 51.0 (46.7-52.6) | 81.90 | 8.4 | 0.07
+early 17, fuel 18 | status | trie, strict | 75.9 (57.9-99.9) | 75.8 (57.5-99.7) | 93.58 | 38.8 | 16.33
+early 17, fuel 18 | status | trie, waiting | 33.3 (27.9-40.3) | 33.0 (27.5-39.9) | 106.17 | 8.4 | 0.08
+early 17, fuel 18 | first 1 | list, strict | 86.3 (73.7-102.6) | 86.1 (73.6-102.3) | 69.32 | 31.5 | 15.05
+early 17, fuel 18 | first 1 | list, waiting | 4.1 (3.5-4.7) | 3.6 (3.3-4.6) | 0.08 | 6.3 | 0.05
+early 17, fuel 18 | first 1 | trie, strict | 69.9 (60.6-93.6) | 69.8 (60.0-93.3) | 93.59 | 38.8 | 16.30
+early 17, fuel 18 | first 1 | trie, waiting | 4.2 (3.4-4.9) | 4.0 (3.3-4.4) | 0.08 | 6.3 | 0.05
+early 17, fuel 18 | values, then status | list, strict | 175.3 (141.7-191.6) | 172.1 (141.8-191.3) | 146.39 | 53.5 | 16.04
+early 17, fuel 18 | values, then status | list, waiting | 205.3 (169.0-231.8) | 203.4 (168.3-232.1) | 162.12 | 68.2 | 39.23
+early 17, fuel 18 | values, then status | trie, strict | 152.3 (134.2-203.4) | 152.4 (131.6-196.1) | 170.66 | 51.4 | 16.63
+early 17, fuel 18 | values, then status | trie, waiting | 166.0 (138.5-190.7) | 166.0 (138.6-189.9) | 186.39 | 60.8 | 39.47
+early 17, fuel 18 | status, then rendering | list, strict | 206.0 (176.0-235.9) | 203.1 (175.3-235.9) | 481.97 | 40.9 | 15.08
+early 17, fuel 18 | status, then rendering | list, waiting | 207.5 (187.9-260.8) | 207.8 (187.2-260.6) | 497.70 | 51.4 | 18.91
+early 17, fuel 18 | status, then rendering | trie, strict | 183.5 (156.1-295.2) | 183.4 (155.7-295.2) | 506.24 | 46.1 | 16.63
+early 17, fuel 18 | status, then rendering | trie, waiting | 215.7 (165.8-281.9) | 213.9 (165.3-281.9) | 521.97 | 57.7 | 19.81
+late 17, fuel 18 | status | list, strict | 63.2 (57.2-83.8) | 62.8 (57.1-81.5) | 52.54 | 19.9 | 7.68
+late 17, fuel 18 | status | list, waiting | 48.4 (43.5-64.6) | 47.8 (43.3-64.5) | 65.12 | 7.3 | 0.07
+late 17, fuel 18 | status | trie, strict | 44.3 (38.3-60.9) | 44.1 (37.8-60.4) | 76.81 | 24.1 | 7.46
+late 17, fuel 18 | status | trie, waiting | 27.1 (24.5-33.9) | 26.8 (23.9-33.5) | 89.39 | 7.3 | 0.08
+late 17, fuel 18 | first 1 | list, strict | 62.3 (59.2-68.3) | 61.6 (58.9-67.4) | 52.54 | 19.9 | 7.59
+late 17, fuel 18 | first 1 | list, waiting | 49.6 (44.9-59.8) | 48.8 (44.3-59.1) | 68.27 | 7.3 | 0.05
+late 17, fuel 18 | first 1 | trie, strict | 43.6 (39.9-50.8) | 43.6 (39.8-50.3) | 76.81 | 24.1 | 7.59
+late 17, fuel 18 | first 1 | trie, waiting | 26.6 (24.5-36.7) | 26.3 (24.4-35.6) | 92.54 | 7.3 | 0.05
+late 17, fuel 18 | values, then status | list, strict | 65.8 (59.4-82.9) | 65.3 (58.8-82.8) | 52.54 | 19.9 | 7.64
+late 17, fuel 18 | values, then status | list, waiting | 68.7 (63.4-87.1) | 68.4 (63.3-87.0) | 68.27 | 16.8 | 6.81
+late 17, fuel 18 | values, then status | trie, strict | 53.8 (43.2-73.5) | 53.4 (42.4-73.3) | 76.81 | 24.1 | 7.53
+late 17, fuel 18 | values, then status | trie, waiting | 55.4 (45.8-63.0) | 54.8 (45.7-62.7) | 92.54 | 19.9 | 6.95
+no answer 17, fuel 18 | status | list, strict | 123.1 (111.2-127.0) | 123.1 (111.1-126.5) | 104.97 | 31.5 | 13.21
+no answer 17, fuel 18 | status | list, waiting | 85.9 (82.3-102.2) | 85.6 (81.9-102.0) | 130.13 | 7.3 | 0.07
+no answer 17, fuel 18 | status | trie, strict | 79.2 (70.8-97.9) | 78.9 (70.7-97.9) | 153.50 | 36.7 | 16.47
+no answer 17, fuel 18 | status | trie, waiting | 47.6 (43.4-55.2) | 47.0 (43.1-54.1) | 178.67 | 7.3 | 0.08
+no answer 17, fuel 18 | first 1 | list, strict | 150.1 (112.8-157.4) | 149.4 (112.5-157.3) | 104.97 | 31.5 | 12.93
+no answer 17, fuel 18 | first 1 | list, waiting | 92.2 (85.9-112.1) | 90.8 (85.4-112.0) | 136.42 | 7.3 | 0.05
+no answer 17, fuel 18 | first 1 | trie, strict | 94.1 (75.4-100.3) | 89.9 (75.0-100.3) | 153.50 | 36.7 | 16.25
+no answer 17, fuel 18 | first 1 | trie, waiting | 53.3 (44.5-63.2) | 53.3 (44.2-63.1) | 184.96 | 7.3 | 0.05
+no answer 17, fuel 18 | values, then status | list, strict | 151.0 (116.6-166.4) | 150.7 (116.3-166.7) | 104.97 | 31.5 | 13.26
+no answer 17, fuel 18 | values, then status | list, waiting | 139.4 (126.6-184.1) | 139.2 (126.7-184.0) | 136.43 | 36.7 | 14.38
+no answer 17, fuel 18 | values, then status | trie, strict | 90.1 (73.4-110.2) | 89.5 (73.2-110.1) | 153.50 | 36.7 | 16.42
+no answer 17, fuel 18 | values, then status | trie, waiting | 87.9 (75.2-118.1) | 87.9 (75.0-117.7) | 184.96 | 28.3 | 14.36
+full 17, fuel 18 | status | list, strict | 207.3 (170.8-246.9) | 206.2 (170.8-246.7) | 138.52 | 82.8 | 23.85
+full 17, fuel 18 | status | list, waiting | 97.8 (90.7-123.5) | 97.6 (90.6-123.7) | 163.69 | 8.4 | 0.07
+full 17, fuel 18 | status | trie, strict | 150.5 (123.7-166.2) | 150.2 (123.4-166.2) | 187.06 | 61.9 | 31.05
+full 17, fuel 18 | status | trie, waiting | 54.6 (48.5-64.6) | 53.7 (48.1-64.7) | 212.22 | 8.4 | 0.08
+full 17, fuel 18 | first 1 | list, strict | 195.5 (171.5-222.9) | 195.5 (171.1-223.0) | 138.53 | 82.8 | 23.75
+full 17, fuel 18 | first 1 | list, waiting | 4.6 (3.4-5.7) | 4.3 (3.2-4.8) | 0.12 | 6.3 | 0.07
+full 17, fuel 18 | first 1 | trie, strict | 125.6 (109.9-139.1) | 125.8 (109.5-138.3) | 187.06 | 61.9 | 31.03
+full 17, fuel 18 | first 1 | trie, waiting | 4.6 (4.0-4.9) | 4.3 (3.6-4.6) | 0.13 | 6.3 | 0.07
+full 17, fuel 18 | values, then status | list, strict | 338.5 (294.0-382.3) | 339.0 (294.3-382.5) | 300.00 | 103.8 | 34.37
+full 17, fuel 18 | values, then status | list, waiting | 386.0 (324.5-451.8) | 384.6 (324.5-452.3) | 331.46 | 126.9 | 67.52
+full 17, fuel 18 | values, then status | trie, strict | 294.9 (245.8-333.6) | 293.1 (245.6-333.9) | 348.54 | 98.6 | 32.28
+full 17, fuel 18 | values, then status | trie, waiting | 334.5 (277.9-420.0) | 332.4 (277.9-419.5) | 380.00 | 120.6 | 68.13
+full 17, fuel 18 | status, then rendering | list, strict | 435.4 (383.4-488.9) | 436.0 (383.0-488.1) | 960.49 | 94.4 | 34.55
+full 17, fuel 18 | status, then rendering | list, waiting | 429.8 (363.1-490.6) | 428.6 (363.0-483.0) | 991.95 | 98.6 | 38.09
+full 17, fuel 18 | status, then rendering | trie, strict | 386.4 (317.5-430.3) | 386.3 (317.2-430.6) | 1009.03 | 81.8 | 31.02
+full 17, fuel 18 | status, then rendering | trie, waiting | 411.4 (344.0-621.7) | 411.2 (343.5-622.9) | 1040.49 | 105.9 | 39.23
+early 17, fuel 18 | first 1000 | list, strict | 88.0 (77.5-108.3) | 87.5 (77.2-107.9) | 72.74 | 31.5 | 15.05
+early 17, fuel 18 | first 1000 | list, waiting | 6.5 (5.8-7.8) | 6.0 (5.2-6.5) | 4.18 | 6.3 | 0.07
+early 17, fuel 18 | first 1000 | trie, strict | 71.9 (60.9-77.9) | 70.9 (60.3-76.8) | 97.00 | 38.8 | 16.29
+early 17, fuel 18 | first 1000 | trie, waiting | 6.4 (5.2-7.8) | 5.7 (5.0-7.4) | 4.37 | 6.3 | 0.08
+full 16, fuel 17 | first 65536 | list, strict | 144.7 (119.7-178.3) | 144.2 (119.4-177.8) | 274.83 | 40.9 | 15.05
+full 16, fuel 17 | first 65536 | list, waiting | 68.0 (62.0-107.2) | 67.9 (60.9-106.7) | 248.10 | 7.3 | 0.07
+full 16, fuel 17 | first 65536 | trie, strict | 137.3 (109.3-159.2) | 136.2 (108.9-159.1) | 299.01 | 45.1 | 16.36
+full 16, fuel 17 | first 65536 | trie, waiting | 58.0 (52.8-83.6) | 57.8 (52.3-83.2) | 260.18 | 7.3 | 0.08
+triangle 128, fuel 129 | status | list, strict | 331.3 (275.2-354.4) | 331.3 (275.1-354.8) | 20.75 | 17.8 | 10.38
+triangle 128, fuel 129 | status | list, waiting | 306.5 (280.1-371.7) | 306.6 (280.1-372.3) | 21.56 | 15.7 | 6.97
+triangle 128, fuel 129 | status | trie, strict | 48.2 (38.8-64.3) | 48.1 (38.5-64.0) | 73.02 | 24.1 | 8.97
+triangle 128, fuel 129 | status | trie, waiting | 36.3 (28.8-45.0) | 35.7 (28.4-44.9) | 73.82 | 15.7 | 8.06
+triangle 128, fuel 129 | first 1 | list, strict | 310.1 (276.1-355.9) | 309.6 (276.0-353.3) | 20.76 | 17.8 | 10.42
+triangle 128, fuel 129 | first 1 | list, waiting | 4.7 (3.9-5.4) | 4.4 (3.3-5.1) | 0.14 | 6.3 | 0.07
+triangle 128, fuel 129 | first 1 | trie, strict | 47.6 (41.5-72.6) | 47.2 (40.6-69.7) | 73.03 | 24.1 | 8.94
+triangle 128, fuel 129 | first 1 | trie, waiting | 4.7 (4.0-7.1) | 4.2 (3.5-5.1) | 0.14 | 6.3 | 0.07
+triangle 128, fuel 129 | values, then status | list, strict | 318.1 (302.0-402.0) | 317.7 (300.3-402.4) | 28.48 | 22.0 | 10.46
+triangle 128, fuel 129 | values, then status | list, waiting | 289.7 (277.5-389.1) | 289.5 (277.4-389.1) | 29.49 | 10.5 | 2.11
+triangle 128, fuel 129 | values, then status | trie, strict | 64.8 (51.2-114.9) | 64.3 (50.9-114.5) | 80.75 | 24.1 | 8.99
+triangle 128, fuel 129 | values, then status | trie, waiting | 35.4 (26.3-50.6) | 35.0 (25.7-50.2) | 81.75 | 10.5 | 2.39
+triangle 128, fuel 129 | status, then rendering | list, strict | 374.0 (322.9-409.2) | 374.2 (322.8-409.6) | 51.47 | 23.1 | 10.39
+triangle 128, fuel 129 | status, then rendering | list, waiting | 317.0 (295.8-423.2) | 317.0 (296.5-423.7) | 52.47 | 24.1 | 9.87
+triangle 128, fuel 129 | status, then rendering | trie, strict | 68.3 (60.3-92.7) | 68.3 (60.2-92.4) | 103.73 | 24.1 | 8.97
+triangle 128, fuel 129 | status, then rendering | trie, waiting | 71.5 (61.3-88.7) | 69.2 (60.6-88.7) | 104.74 | 26.2 | 9.67
+triangle 128, fuel 64 | status | list, strict | 35.1 (32.4-42.0) | 35.0 (31.9-41.7) | 8.86 | 12.6 | 2.72
+triangle 128, fuel 64 | status | list, waiting | 5.3 (4.1-5.7) | 5.1 (4.0-5.6) | 0.41 | 6.3 | 0.19
+triangle 128, fuel 64 | status | trie, strict | 19.3 (14.6-31.7) | 18.9 (14.1-31.2) | 15.64 | 12.6 | 3.30
+triangle 128, fuel 64 | status | trie, waiting | 4.7 (3.9-5.9) | 4.2 (3.6-5.8) | 0.70 | 6.3 | 0.20
+triangle 128, fuel 64 | first 1 | list, strict | 36.7 (32.3-44.8) | 36.0 (31.7-44.4) | 8.86 | 12.6 | 2.70
+triangle 128, fuel 64 | first 1 | list, waiting | 5.0 (4.1-5.5) | 4.4 (3.6-5.0) | 0.14 | 6.3 | 0.07
+triangle 128, fuel 64 | first 1 | trie, strict | 16.7 (14.7-22.0) | 16.3 (14.4-21.7) | 15.65 | 12.6 | 3.24
+triangle 128, fuel 64 | first 1 | trie, waiting | 4.9 (4.0-5.2) | 4.4 (3.6-4.8) | 0.14 | 6.3 | 0.07
+triangle 128, fuel 64 | values, then status | list, strict | 44.9 (37.5-48.3) | 44.4 (37.0-48.0) | 12.20 | 12.6 | 2.96
+triangle 128, fuel 64 | values, then status | list, waiting | 31.9 (26.0-34.6) | 31.3 (25.8-34.1) | 12.45 | 6.3 | 0.65
+triangle 128, fuel 64 | values, then status | trie, strict | 26.8 (19.9-36.8) | 26.6 (19.3-36.1) | 18.99 | 12.6 | 3.30
+triangle 128, fuel 64 | values, then status | trie, waiting | 11.7 (9.3-13.8) | 11.0 (9.1-13.7) | 19.24 | 6.3 | 0.65
+triangle 128, fuel 64 | status, then rendering | list, strict | 46.9 (39.6-60.4) | 46.7 (39.3-60.1) | 17.85 | 13.6 | 3.89
+triangle 128, fuel 64 | status, then rendering | list, waiting | 26.5 (25.9-37.0) | 26.2 (25.5-36.7) | 18.10 | 6.3 | 0.30
+triangle 128, fuel 64 | status, then rendering | trie, strict | 23.6 (20.7-34.9) | 23.4 (20.5-34.8) | 24.64 | 13.6 | 3.68
+triangle 128, fuel 64 | status, then rendering | trie, waiting | 12.6 (9.9-14.0) | 12.4 (9.5-13.7) | 24.89 | 6.3 | 0.31
+upTo 1500, fuel 1500 | status | list, strict | 5508.7 (4905.3-6503.6) | 5513.6 (4881.1-6510.3) | 47.13 | 33.6 | 26.80
+upTo 1500, fuel 1500 | status | list, waiting | 4929.2 (4760.1-6106.3) | 4928.3 (4756.9-6114.8) | 46.07 | 6.3 | 0.22
+upTo 1500, fuel 1500 | status | trie, strict | 93.8 (85.4-155.6) | 93.8 (84.7-155.6) | 208.93 | 50.3 | 26.84
+upTo 1500, fuel 1500 | status | trie, waiting | 37.5 (33.3-44.3) | 36.8 (32.7-44.0) | 207.86 | 6.3 | 0.28
+upTo 1500, fuel 1500 | first 1 | list, strict | 4946.6 (4816.4-5639.1) | 4947.5 (4823.3-5643.1) | 47.19 | 33.6 | 27.13
+upTo 1500, fuel 1500 | first 1 | list, waiting | 4.1 (4.0-5.2) | 3.9 (3.6-4.8) | 0.31 | 6.3 | 0.08
+upTo 1500, fuel 1500 | first 1 | trie, strict | 128.5 (82.9-136.6) | 128.3 (82.6-136.2) | 208.99 | 50.3 | 27.13
+upTo 1500, fuel 1500 | first 1 | trie, waiting | 4.5 (3.9-5.2) | 4.0 (3.6-5.2) | 0.31 | 6.3 | 0.08
+upTo 1500, fuel 1500 | values, then status | list, strict | 5441.2 (4898.8-5699.0) | 5433.1 (4900.5-5709.4) | 87.95 | 60.8 | 27.20
+upTo 1500, fuel 1500 | values, then status | list, waiting | 4869.7 (4728.9-5116.4) | 4876.7 (4726.3-5105.7) | 86.88 | 8.4 | 0.41
+upTo 1500, fuel 1500 | values, then status | trie, strict | 160.2 (142.6-212.3) | 159.5 (142.2-212.0) | 249.74 | 54.5 | 27.20
+upTo 1500, fuel 1500 | values, then status | trie, waiting | 47.5 (42.1-65.3) | 45.7 (41.9-61.1) | 248.68 | 7.3 | 0.47
+upTo 1500, fuel 1500 | status, then rendering | list, strict | 5574.8 (5212.0-5727.1) | 5581.0 (5217.7-5718.6) | 91.33 | 60.8 | 27.13
+upTo 1500, fuel 1500 | status, then rendering | list, waiting | 4963.5 (4855.7-5639.1) | 4950.7 (4861.9-5633.3) | 90.30 | 58.7 | 27.16
+upTo 1500, fuel 1500 | status, then rendering | trie, strict | 191.9 (147.8-236.8) | 191.6 (148.0-234.5) | 253.13 | 53.5 | 27.13
+upTo 1500, fuel 1500 | status, then rendering | trie, waiting | 200.3 (159.0-299.8) | 199.9 (158.9-299.7) | 252.09 | 59.8 | 27.16
+upTo 1500, fuel 750 | status | list, strict | 658.3 (604.4-854.0) | 657.5 (605.1-846.2) | 34.31 | 33.6 | 9.99
+upTo 1500, fuel 750 | status | list, waiting | 664.9 (592.7-721.0) | 648.5 (591.6-719.6) | 34.38 | 6.3 | 0.17
+upTo 1500, fuel 750 | status | trie, strict | 48.9 (43.1-72.8) | 48.8 (42.9-72.7) | 74.81 | 28.3 | 16.92
+upTo 1500, fuel 750 | status | trie, waiting | 15.8 (15.2-26.2) | 15.8 (14.7-25.4) | 74.89 | 6.3 | 0.20
+upTo 1500, fuel 750 | first 1 | list, strict | 649.3 (603.4-785.3) | 649.0 (604.3-786.1) | 34.37 | 33.6 | 9.99
+upTo 1500, fuel 750 | first 1 | list, waiting | 4.2 (4.0-6.1) | 3.9 (3.6-5.7) | 0.31 | 6.3 | 0.08
+upTo 1500, fuel 750 | first 1 | trie, strict | 47.2 (43.2-84.4) | 47.2 (43.0-84.4) | 74.87 | 28.3 | 16.90
+upTo 1500, fuel 750 | first 1 | trie, waiting | 4.6 (4.0-7.7) | 4.0 (3.5-7.2) | 0.31 | 6.3 | 0.08
+upTo 1500, fuel 750 | values, then status | list, strict | 785.3 (707.5-908.2) | 782.7 (706.7-910.5) | 70.50 | 45.1 | 20.31
+upTo 1500, fuel 750 | values, then status | list, waiting | 627.1 (591.0-847.5) | 623.7 (591.2-849.0) | 70.59 | 8.4 | 0.26
+upTo 1500, fuel 750 | values, then status | trie, strict | 116.5 (105.7-157.7) | 116.1 (105.3-157.2) | 111.01 | 46.1 | 20.31
+upTo 1500, fuel 750 | values, then status | trie, waiting | 24.9 (23.2-29.5) | 24.7 (22.8-27.8) | 111.10 | 7.3 | 0.29
+upTo 1500, fuel 750 | status, then rendering | list, strict | 788.1 (686.7-938.5) | 786.1 (687.4-940.5) | 72.22 | 45.1 | 20.28
+upTo 1500, fuel 750 | status, then rendering | list, waiting | 766.3 (707.3-855.6) | 761.5 (706.1-857.2) | 72.31 | 45.1 | 20.32
+upTo 1500, fuel 750 | status, then rendering | trie, strict | 133.3 (110.4-198.9) | 132.2 (110.1-199.4) | 112.73 | 46.1 | 20.28
+upTo 1500, fuel 750 | status, then rendering | trie, waiting | 114.5 (105.1-162.7) | 114.2 (104.9-162.3) | 112.82 | 44.0 | 20.32
+cut left 17, fuel 18 | values, then status | list, the runtime's | 164.2 (144.6-207.2) | 164.0 (144.0-207.2) | 146.39 | 53.5 | -
+cut left 17, fuel 18 | values, then status | trie, the runtime's | 144.4 (116.9-170.9) | 144.0 (116.4-170.6) | 170.67 | 51.4 | -
+cut right 17, fuel 18 | values, then status | list, the runtime's | 175.4 (150.2-195.6) | 175.3 (149.6-194.0) | 153.73 | 53.5 | -
+cut right 17, fuel 18 | values, then status | trie, the runtime's | 144.2 (132.1-168.1) | 144.1 (130.9-165.7) | 178.01 | 50.3 | -
+early 17, fuel 18 | values, then status | list, the runtime's | 176.7 (135.6-232.8) | 176.6 (135.8-233.1) | 146.39 | 53.5 | -
+early 17, fuel 18 | values, then status | trie, the runtime's | 138.6 (116.9-158.4) | 138.7 (116.7-158.3) | 170.66 | 51.4 | -
+late 17, fuel 18 | values, then status | list, the runtime's | 71.4 (57.5-85.0) | 69.7 (57.5-84.4) | 52.54 | 19.9 | -
+late 17, fuel 18 | values, then status | trie, the runtime's | 53.1 (40.7-67.3) | 52.9 (40.1-66.9) | 76.81 | 24.1 | -
+no answer 17, fuel 18 | values, then status | list, the runtime's | 144.5 (114.2-164.8) | 144.6 (114.0-164.9) | 104.97 | 31.5 | -
+no answer 17, fuel 18 | values, then status | trie, the runtime's | 97.5 (73.1-105.6) | 97.0 (72.8-105.1) | 153.50 | 36.7 | -
+full 17, fuel 18 | values, then status | list, the runtime's | 350.7 (292.8-418.5) | 350.9 (292.4-418.9) | 300.00 | 103.8 | -
+full 17, fuel 18 | values, then status | trie, the runtime's | 311.4 (244.3-347.5) | 311.6 (244.4-348.0) | 348.54 | 98.6 | -
+triangle 128, fuel 129 | values, then status | list, the runtime's | 335.6 (313.1-427.8) | 335.9 (313.1-427.1) | 28.48 | 22.0 | -
+triangle 128, fuel 129 | values, then status | trie, the runtime's | 65.0 (51.7-121.0) | 64.5 (51.2-120.5) | 80.75 | 24.1 | -
+triangle 128, fuel 64 | values, then status | list, the runtime's | 44.0 (37.2-51.2) | 43.6 (36.6-50.7) | 12.20 | 12.6 | -
+triangle 128, fuel 64 | values, then status | trie, the runtime's | 26.7 (18.7-32.6) | 26.4 (18.4-32.4) | 18.99 | 12.6 | -
+upTo 1500, fuel 1500 | values, then status | list, the runtime's | 5317.3 (5170.1-6377.7) | 5323.4 (5167.3-6390.3) | 87.95 | 60.8 | -
+upTo 1500, fuel 1500 | values, then status | trie, the runtime's | 165.8 (144.7-235.4) | 165.4 (144.6-235.0) | 249.74 | 54.5 | -
+upTo 1500, fuel 750 | values, then status | list, the runtime's | 784.2 (689.3-935.0) | 784.8 (690.2-936.4) | 70.50 | 45.1 | -
+upTo 1500, fuel 750 | values, then status | trie, the runtime's | 123.7 (102.4-156.9) | 122.6 (102.4-156.7) | 111.01 | 46.1 | -
