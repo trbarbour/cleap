@@ -7,6 +7,7 @@ import Cleap.Bridge.G14Numeral
 import Cleap.Bridge.G15Atom
 import Cleap.Bridge.G15Open
 import Cleap.Bridge.G16Guards
+import Cleap.Bridge.G17Unknown
 import Cleap.Bridge.Printer
 import Cleap.Meta.Messages
 library_module bridge
@@ -305,19 +306,22 @@ def extText (m : FMatch) (agree : Bool) : String :=
 
 /-- **A layer of the program at the root** (step G16, E1): the opening of a pair on a root, or a guard, its
 identity and its constraint, an atom. An opening is `forced` where every alternative of the choice is the one
-program below it, as a number built on a field makes it; a `match` has a failure on the others. -/
+program below it, as a number built on a field makes it; a `match` has a failure on the others. An `unknown` (step
+G17.2) is a place where the source binds one, on its root: the program runs nothing there, so `layersOf` doesn't see
+it, and `jointParts` puts it in from the source. -/
 inductive SLayer where
   | opening (q : List Nat) (forced : Bool)
   | guard (g C : Expr)
+  | unknown (q : List Nat)
 
 /-- The root of an opening. -/
 def SLayer.opening? : SLayer → Option (List Nat)
   | .opening q _ => some q
-  | .guard .. => none
+  | .guard .. | .unknown _ => none
 
 /-- The identity and the constraint of a guard. -/
 def SLayer.guard? : SLayer → Option (Expr × Expr)
-  | .opening .. => none
+  | .opening .. | .unknown _ => none
   | .guard g C => some (g, C)
 
 /-- **What the shape check found** at the root of a program. -/
@@ -405,6 +409,15 @@ def refuseFuel {α : Type} (which : Array Nat) : MetaM α := do
     refuseP m!"a pair with a recursive field: field {which.toList} changes with fuel (fuel 0 and \
       fuel 1 differ)"
 
+/-- Whether a term is the projection of an unknown pair (`Prod.L.fstO`, `Prod.L.sndO` of its hole). -/
+def isFieldRead (t : Expr) : MetaM Bool := do
+  let some (q, true, u) ← (try soleChoice? t catch _ => pure none) | return false
+  let (h, args) ← view u
+  unless h == ``Cleap.Std.N.L.hole do return false
+  let (ac, aargs) ← view args.back!
+  unless ac == ``KicsLean.ID.arg do return false
+  return (← progRoot aargs.back!) == some q
+
 /-- **The shape check (W6)** on the program at the root, at fuel 0 and 1: a pair, or a binding
 guard in front of a pair, the same at both; or (steps G15.1, G16) a result below atom guards and openings of pairs,
 the same at both or cut at fuel 0 below its first opening; else a refusal naming the shape. -/
@@ -413,6 +426,11 @@ def checkShape (P : Expr) : MetaM Shape := do
   let root := Lean.mkConst ``KicsLean.Supply.root
   let t0 ← whnf (mkApp2 P (mkNatLit 0) root)
   let t1 ← whnf (mkApp2 P (mkNatLit 1) root)
+  -- Step G17 (T5): a result that is a field of an unknown pair, by a projection, is the result's own reader's, and not
+  -- an opening: the choice stands at every fuel, and its one alternative is the field on the pair's own root.
+  if ← isFieldRead t0 then
+    unless ← isDefEq t0 t1 do refuseFuel #[]
+    return { guard? := none, result := t0, body := t0 }
   let (ls, u) ← layersOf t1
   let openings := ls.filterMap (·.opening?)
   let guards := ls.filterMap (·.guard?)
@@ -823,6 +841,15 @@ partial def jnumRead (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (dets : Arr
     if ((dets[k]?.join).map (·.failed)).getD false then refuseFailing k
     let (r, na) ← jbindingRead sh dets chs k k tgt
     return (← `(Cleap.Bridge.DetBind.DetT.var _), r, na)
+  -- Step G17 (T5): a projection of an unknown pair.
+  if c == ``Cleap.Source.Tm.fst || c == ``Cleap.Source.Tm.snd then
+    let some x := args.back? | refuseP m!"internal: a projection without an argument"
+    let (vc, vargs) ← view x
+    let some v := vargs.back? | refuseP m!"internal: a source term without an argument"
+    unless vc == ``Cleap.Source.Tm.var do refuseP m!"a projection of `{tmName vc}`, not of a pair variable"
+    let f := if c == ``Cleap.Source.Tm.fst then 0 else 1
+    let (r, na) ← jfieldRead sh dets (nb - 1 - (← varIdx v)) f tgt
+    return (← `(Cleap.Bridge.G16Guards.DetT.proj $(← projStx f) _), r, na)
   refuseP m!"the construct `{tmName c}` under a successor in a field: the joint route reads the successor \
     of a numeral or of a number variable (step G14.1)"
 
@@ -1064,6 +1091,15 @@ structure JGuard where
   /-- The pair's root. -/
   root : List Nat
   text : String
+  /-- The atom that the guard posts (step G17.2): `guardR` says that it is true. -/
+  atom : Term
+
+/-- **What a query with an unknown behind a guard needs besides** (step G17.2): the roots in scope in front of the first
+guard. `JointParts.cR` is then an `RCX` over them, and doesn't keep the valuation. -/
+structure JScope where
+  roots : Term
+  /-- `RCX S roots E e R` for what follows the first guard. -/
+  reader : Term
 
 /-- **The joint route's parts** (step G4; Fable's ruling 1f: share the builder, not declarations):
 everything `env_rule2` takes, as syntax, with the fixed `source` statement and the lines of the
@@ -1098,6 +1134,10 @@ structure JointParts where
   and at fuel 0. Where there are any, `hP`'s right side says `n ≠ 0` first: the program is cut at fuel 0. -/
   opened : List (List Nat) := []
   openedCut : List (List Nat) := []
+  /-- Step G17.2: for a query that binds an unknown behind a guard. -/
+  scope? : Option JScope := none
+  /-- The first fuel at which the program has its values: 1 where a `match` cuts it at fuel 0. -/
+  start : Nat := 0
   report : MessageData
 
 /-- Step G10.1 (Y7): the recogniser of a shared choice's alternatives and (steps G9.2, G14.1) of
@@ -1357,7 +1397,8 @@ def jguardNums (sh : IO.Ref (Array (Option JRoot))) (binds : Array Expr) (dets :
     cG := ← `(fun _ σ $hσI:ident d => ($pf).mpr d)
     gS := ← exprToSyntax gE
     root := pairs.headD []
-    text }
+    text
+    atom := ← `((⟨$tsS, $kS, Cleap.Bridge.PairEnvAtom.relOf $relS⟩ : KicsLean.LinAtom)) }
 
 /-- Reads a guard of the body under `binds.size` bindings (see `JGuard`); `later` for one behind another. -/
 def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
@@ -1559,7 +1600,8 @@ def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
         s!"an atom of {ops.size} terms ({readText}; fields of the pair on {p}) (GSAm, GCAm; keeps the realisation)"
       else
       s!"an atom of {ops.size} terms on fields {readText} of the pair on {p} (GSAm, GCAm; keeps the realisation)"
-  return { ec := ecS, guardR := guardMeaning, sG := gsa, cG := gca, gS, root := p, text := guardText }
+  return { ec := ecS, guardR := guardMeaning, sG := gsa, cG := gca, gS, root := p, text := guardText
+           atom := ← `((⟨$tsS, $constS, Cleap.Bridge.PairEnvAtom.relOf $relS⟩ : KicsLean.LinAtom)) }
 
 /-- Step G10 (T2): the value of the `i`-th binding of `q`'s lifted program at fuel `0` and the
 root supply, read from its `have` chain (`none` if there is no such binding). -/
@@ -1572,6 +1614,22 @@ def liftedBinding? (q : Name) (i : Nat) : MetaM (Option Expr) := do
     match e with
     | .letE _ _ val b _ => vals := vals.push val; e := b.instantiate1 val
     | .mdata _ b => e := b
+    | _ => break
+  return vals[i]?
+
+/-- **The hole of an unread unknown behind a guard** (step G17.2): the bindings of the lifted program at fuel `0` and the
+root supply, those inside its guards too, in their order; the `i`-th. -/
+def innerBinding? (q : Name) (i : Nat) : MetaM (Option Expr) := do
+  let some ci := (← getEnv).find? (q ++ `L) | return none
+  let some v := ci.value? | return none
+  let mut e ← instantiateLambda v #[mkNatLit 0, mkConst ``KicsLean.Supply.root]
+  let mut vals : Array Expr := #[]
+  repeat
+    match e with
+    | .letE _ _ val b _ => vals := vals.push val; e := b.instantiate1 val
+    | .mdata _ b => e := b
+    | .app _ a => e := a
+    | .lam _ _ b _ => if b.hasLooseBVars then break else e := b
     | _ => break
   return vals[i]?
 
@@ -1660,7 +1718,9 @@ def mutateLayers (ls : Array SLayer) : MetaM (Array SLayer) := do
 of a deterministic term, with its proof. -/
 inductive JItem where
   | guard (g : JGuard)
-  | name (det : Term)
+  | name (bound det : Term)
+  /-- Step G17.2: the binding of an unknown, by its number. -/
+  | unknown (k : Nat)
 
 /-- The line of the report on the openings: which pairs, and where in the program (step G16, E4). -/
 def openedText (ls : Array SLayer) (cut : Bool) : MetaM MessageData := do
@@ -1669,6 +1729,7 @@ def openedText (ls : Array SLayer) (cut : Bool) : MetaM MessageData := do
   for l in ls do
     match l with
     | .guard .. => behind := behind + 1
+    | .unknown _ => pure ()
     | .opening q _ => places := places.push s!"the pair on {q} {if behind == 0 then "before the guards" else s!"behind guard {behind}"}"
   let qs := (ls.filterMap (·.opening?)).toList
   if qs.isEmpty then return m!""
@@ -1679,6 +1740,12 @@ def openedText (ls : Array SLayer) (cut : Bool) : MetaM MessageData := do
     let by_ := if ls.any (·.guard?.isSome) then "layered_value_cut; step G16" else "opened_value; step G15.1"
     return m!"{what}; the program is cut at fuel 0 and the same from fuel 1 on ({by_})\n"
   return m!"{what}; the program is the same at every fuel (step G16)\n"
+
+/-- The lines of the report on the unknowns behind a guard (step G17.2): each root, and the guards that it stands
+behind. -/
+def unknownText (at_ : Array (Nat × List Nat)) : String :=
+  String.join (at_.toList.map fun (n, r) =>
+    s!"unknown: on {r}, bound behind guard {n}; fresh there, and read by no guard in front (step G17.2)\n")
 
 /-- The lines of the report on the guards: one, or a list in the program's order with each guard's identity. -/
 def guardsText (ls : Array SLayer) (texts : List String) : MetaM MessageData := do
@@ -1767,7 +1834,7 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
   -- Step G16 (E1): the guards behind the first one, taken off one at a time, each with its own identity (E3), and
   -- the bindings between them: another name of a pair (a `match` on it), of a field, or of a number. The bindings
   -- before the guards keep their numbers, so a root found here is the one found there.
-  let layers ← if gC?.isSome then mutateLayers sp.layers else pure sp.layers
+  let mut layers ← if gC?.isSome then mutateLayers sp.layers else pure sp.layers
   let mut later := (sp.layers.filterMap (·.guard?)).toList.drop 1
   let mut items : Array JItem := #[]
   let mut inner := res
@@ -1780,16 +1847,25 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
       if c == ``Cleap.Source.Tm.let_ then
         let #[_, _, _, b, t] := args | refuseP m!"internal: a source `let` of another form"
         let (bc, _) ← view b
-        if bc == ``Cleap.Source.Tm.free || bc == ``Cleap.Source.Tm.choice then
-          refuseP m!"a private unknown in the result beside an atom guard (the joint route covers \
-            shared roots only)"
+        if bc == ``Cleap.Source.Tm.choice then
+          refuseP m!"a shared choice bound behind a guard: the joint route reads names and unknowns there (steps \
+            G16, G17)"
+        sh.modify (·.push none)
+        if bc == ``Cleap.Source.Tm.free then
+          -- Step G17.2 (E6): an unknown bound here, behind the guards read so far.
+          items := items.push (.unknown binds'.size)
+          binds' := binds'.push b
+          dets' := dets'.push none
+          chs' := chs'.push none
+          inner := t
+          continue
         let some d ← jdetOf? binds' dets' b
           | refuseP m!"a binding after a guard whose term is `{tmName bc}`: the joint route reads another name of a \
               pair, of a field or of a number there (step G16)"
         binds' := binds'.push b
         dets' := dets'.push (some d)
         chs' := chs'.push none
-        items := items.push (.name (← jdetProof d))
+        items := items.push (.name (← exprToSyntax b) (← jdetProof d))
         inner := t
       else if c == ``Cleap.Source.Tm.guard then
         let #[_, _, ec, t] := args | refuseP m!"internal: a source guard of another form"
@@ -1818,6 +1894,24 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
     if (← sh.get)[i]!.isNone && (dets[i]?.join).isNone then
       let (p, α) ← unreadHole q i
       jset sh i { root := p, ty := ← holeTyStx α, isPair := α == ``Prod.L.hole }
+  -- Step G17.2 (E6): each unknown behind a guard has a root, its own.
+  let mut innerJ : Array (Nat × JRoot) := #[]
+  for item in items do
+    let .unknown k := item | continue
+    if ((← sh.get)[k]?.join).isNone then
+      let unread : MetaM (List Nat × Name) := do
+        let what := m!"the unknown bound behind a guard as binding {k + 1} is never used"
+        let some v ← innerBinding? q k | refuseP m!"{what}, and the lifted program has no binding for it"
+        let (h, args) ← view v
+        let some i := args.back? | refuseP m!"{what}, and its value in the program is not a hole"
+        let some p ← progRoot i | refuseP m!"{what}, and its value in the program is not a hole on a root"
+        if h == ``Prod.L.hole then return (p, h)
+        let some (_, α) := holeTable.find? (·.1 == h) | refuseP m!"{what}, and its type is not one of the table's"
+        return (p, α)
+      let (p, α) ← unread
+      jset sh k { root := p, ty := ← holeTyStx α, isPair := α == ``Prod.L.hole }
+    let some jr := (← sh.get)[k]?.join | refuseP m!"internal: an unknown behind a guard without a root"
+    innerJ := innerJ.push (k, jr)
   -- Step G9.2: a deterministic binding has no root (a read of it fixed its source's root above).
   for i in [0:nb] do
     if (dets[i]?.join).isSome then
@@ -1841,11 +1935,29 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
   for i in [0:nb] do
     if let some jr := s[pairOwner dets nb i]! then
       if jr.isPair && !jr.det then names := names ++ [jr.root]
+  names := names ++ (innerJ.toList.filter (·.2.isPair)).map (·.2.root)
   let openings := (sp.layers.filterMap (·.opening?)).toList
   unless openings.all names.contains do
     refuseP m!"a choice with one alternative on one of {openings} that is not the opening of an unknown \
       pair of the source (whose pairs, by their bindings, are on {names}): nothing says that its \
       alternative is always taken (step G15.1)"
+  -- Step G17.2 (E8): the unknowns behind a guard, in the list of layers, after the guard that they stand behind.
+  let mut behind := 1
+  let mut at_ : Array (Nat × List Nat) := #[]
+  for item in items do
+    match item with
+    | .guard _ => behind := behind + 1
+    | .name .. => pure ()
+    | .unknown k => if let some (_, jr) := innerJ.find? (·.1 == k) then at_ := at_.push (behind, jr.root)
+  if !at_.isEmpty then
+    let mut ls : Array SLayer := #[]
+    let mut n := 0
+    for l in layers do
+      ls := ls.push l
+      if l.guard?.isSome then
+        n := n + 1
+        for (m, r) in at_ do if m == n then ls := ls.push (.unknown r)
+    layers := ls
   let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
   let mut R ← `(Cleap.Bridge.PairEnvKit.Real.nil)
   let mut jrs : Array JRoot := #[]
@@ -1879,9 +1991,16 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
   let PS ← exprToSyntax P
   -- Step G15.1: the program at every fuel but 0 is the body below its openings; at fuel 0 it is cut.
   let cutS ← `((rfl : $PS 0 KicsLean.Supply.root = Cleap.Bridge.G15Open.openAt $qs₀S KicsLean.NonDet.cut))
-  let (resultR, sR, cR) ← if items.isEmpty then
+  let rootsS (rs : List (List Nat)) : TermElabM Term := do
+    let ts : Array Term ← rs.toArray.mapM fun r => exprToSyntax (toExpr r)
+    `([$ts,*])
+  let mut frontRoots : List (List Nat) := []
+  for i in [0:nb] do
+    if let some jr := s[i]! then
+      unless jr.det do frontRoots := frontRoots ++ (if jr.choiceTm.isSome then jr.reserved else [jr.root])
+  let (resultR, sR, cR, scope?) ← if items.isEmpty then
       pure (← `(fun _ σ w => KicsLean.Instance σ $TS w), ← `(fun _ σ w hσ i => $fsR σ w hσ i),
-        ← `(fun _ σ w hσ d => $fcR σ w hσ d))
+        ← `(fun _ σ w hσ d => $fcR σ w hσ d), none)
     else do
     -- Step G16 (E1): the readers of what follows the first guard, built from the result outwards.
     let mut Rel ← `(fun σ w => KicsLean.Instance σ $TS w)
@@ -1893,17 +2012,54 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
         Rel ← `(fun σ w => $(g.guardR) 0 σ ∧ $Rel σ w)
         s' ← `(Cleap.Bridge.G16Guards.RS.guard (G := $(g.guardR)) $(g.sG) $s')
         c' ← `(Cleap.Bridge.G16Guards.RC.guard (G := $(g.guardR)) $(g.cG) $c')
-      | .name d =>
+      | .name _ d =>
         s' ← `(Cleap.Bridge.G16Guards.RS.name $d $s')
         c' ← `(Cleap.Bridge.G16Guards.RC.name $d $c')
+      | .unknown k =>
+        let some (_, jr) := innerJ.find? (·.1 == k) | refuseP m!"internal: an unknown behind a guard without a root"
+        s' ← `(Cleap.Bridge.G17Unknown.RS.unknown (α' := $(jr.ty)) $(← exprToSyntax (toExpr jr.root)) $s')
     let envR ← `(Cleap.Bridge.PairEnvKit.Real.env $R)
-    pure (← `(fun _ => $Rel), ← `(fun _ => (show Cleap.Bridge.G16Guards.RS $ctxS $envR $resS $Rel from $s')),
-      ← `(fun _ => (show Cleap.Bridge.G16Guards.RC $ctxS $envR $resS $Rel from $c')))
+    let sR ← `(fun _ => (show Cleap.Bridge.G16Guards.RS $ctxS $envR $resS $Rel from $s'))
+    if innerJ.isEmpty then
+      pure (← `(fun _ => $Rel), sR, ← `(fun _ => (show Cleap.Bridge.G16Guards.RC $ctxS $envR $resS $Rel from $c')), none)
+    else do
+    -- Step G17.2 (E6): the completeness readers keep the roots in scope. Each unknown's root is fresh for the roots in
+    -- front of it, and each guard reads roots in scope only; `decide` checks both, and the refusals here name them.
+    let mut X := frontRoots
+    let mut hE ← `(Cleap.Bridge.PairEnvKit.env_reads (X := $(← rootsS X)) $R (by decide))
+    let mut steps : Array (Term → TermElabM Term) := #[]
+    for item in items do
+      match item with
+      | .guard g =>
+        let atS := g.atom
+        steps := steps.push fun c => `(Cleap.Bridge.G17Unknown.RCX.guard (G := $(g.guardR))
+          (Cleap.Bridge.G17Unknown.GReads.atom $atS (by decide)) $(g.cG) $c)
+      | .name b d =>
+        steps := steps.push fun c => `(Cleap.Bridge.G17Unknown.RCX.name $d $c)
+        hE ← `(Cleap.Bridge.G17Unknown.EReads.name (b := $b) $d $hE)
+      | .unknown k =>
+        let some (_, jr) := innerJ.find? (·.1 == k) | refuseP m!"internal: an unknown behind a guard without a root"
+        if X.contains jr.root then
+          refuseP m!"the unknown bound behind a guard as binding {k + 1} is on the root {jr.root}, which is in scope \
+            in front of it: its identity has to be fresh (step G17.2)"
+        let pS ← exprToSyntax (toExpr jr.root)
+        let hE₀ := hE
+        steps := steps.push fun c => `(Cleap.Bridge.G17Unknown.RCX.unknown (α' := $(jr.ty)) $pS $hE₀ (by decide)
+          (by decide) $c)
+        X := jr.root :: X
+        hE ← `(Cleap.Bridge.G17Unknown.EReads.unknown (α' := $(jr.ty)) (p := $pS)
+          (Cleap.Bridge.G17Unknown.EReads.mono (fun _ h => List.mem_cons_of_mem _ h) $hE) (List.mem_cons_self))
+    let mut c ← `(Cleap.Bridge.G17Unknown.RCX.of_keep $fcR)
+    for f in steps.reverse do c ← f c
+    let X₀ ← rootsS frontRoots
+    let reader ← `((show Cleap.Bridge.G17Unknown.RCX $ctxS $X₀ $envR $resS $Rel from $c))
+    pure (← `(fun _ => $Rel), sR, ← `(fun _ => $reader), some ({ roots := X₀, reader } : JScope))
   let layerS (l : SLayer) : TermElabM Term := do
     match l with
     | .opening q forced =>
       if forced then `(Cleap.Bridge.G16Guards.Layer.forced $(← exprToSyntax (toExpr q)))
       else `(Cleap.Bridge.G16Guards.Layer.opening $(← exprToSyntax (toExpr q)))
+    | .unknown q => `(Cleap.Bridge.G16Guards.Layer.unknown $(← exprToSyntax (toExpr q)))
     | .guard g C =>
       let some a := (← whnf C).getAppArgs.back? | refuseP m!"internal: a posted atom of another form"
       `(Cleap.Bridge.G16Guards.Layer.guard $(← exprToSyntax (← Meta.reduce g)) $(← exprToSyntax (← Meta.reduce a)))
@@ -1911,7 +2067,8 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
   let layersS ← `([$layerTs,*])
   let layerCutTs ← (sp.cut?.getD #[]).mapM layerS
   let layersCutS ← `([$layerCutTs,*])
-  let layered := sp.isLayered
+  -- The program's own layers decide it, so that a mutant that drops one is held against the key equation too.
+  let layered := sp.isLayered || { sp with layers }.isLayered
   let (guard?, hPS, sR, keyText) ← match guard? with
   | some g => do
     let shapeTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
@@ -2011,16 +2168,38 @@ def jointParts (q : Name) (P : Expr) (sp : Shape) (shape : Bool) :
     numResult := numResult
     opened := if sp.cut?.isSome then openings else []
     openedCut := sp.openedCut
+    scope?
+    start := if sp.cut?.isSome then 1 else 0
     report := m!"{keyText}realisation: {realText}\n\
       {← openedText layers sp.cut?.isSome}\
-      {← guardsText layers ((guard?.map (·.text)).toList ++ items.toList.filterMap fun | .guard g => some g.text | .name _ => none)}\n\
-      result: keeps the realisation" }
+      {← guardsText layers ((guard?.map (·.text)).toList ++ items.toList.filterMap fun | .guard g => some g.text | _ => none)}\n\
+      {unknownText at_}\
+      result: {if at_.isEmpty then "keeps the realisation" else "keeps the roots in scope in front of the guards (RCX; step G17.2)"}" }
 
 /-- The guard's readers, for a request that needs a guarded query. -/
 def JointParts.needGuard (jp : JointParts) : MetaM JGuard :=
   match jp.guard? with
   | some g => pure g
   | none => refuseP m!"internal: a query without a guard where one is read"
+
+/-- The premises that a rule for a query with an unknown behind a guard shares (step G17.2): that the first guard reads
+the roots in scope only, that it is the program's from the first fuel on, and its completeness. -/
+def JointParts.scopedArgs (jp : JointParts) (g : JGuard) (sc : JScope) : TermElabM (Term × Term × Term) := do
+  return (← `(Cleap.Bridge.G17Unknown.GReads.atom (X := $(sc.roots)) $(g.atom) (by decide)),
+    ← if jp.start == 0 then `(fun _ h => h) else `(fun _ h => ⟨Nat.one_ne_zero, h⟩), g.cG)
+
+/-- The completeness that `env_rule2` asks for, of such a query. -/
+def JointParts.completesScoped (jp : JointParts) (g : JGuard) (sc : JScope) : TermElabM Term := do
+  let (hr, hk, cG) ← jp.scopedArgs g sc
+  `(Cleap.Bridge.G17Unknown.completes_scoped (G := fun _ σ => KicsLean.LinAtom.truth σ $(g.atom) = true)
+    $(Syntax.mkNumLit (toString jp.start)) $hr $hk $cG $(sc.reader))
+
+/-- What coverage asks for, of such a query: what the body derives, the program has at a valuation that agrees on the
+roots in scope. -/
+def JointParts.lateScoped (jp : JointParts) (g : JGuard) (sc : JScope) : TermElabM Term := do
+  let (hr, hk, cG) ← jp.scopedArgs g sc
+  `(fun _ σ w hσ d => Cleap.Bridge.G17Unknown.late_scoped (G := fun _ σ => KicsLean.LinAtom.truth σ $(g.atom) = true)
+    $(Syntax.mkNumLit (toString jp.start)) $(jp.hP) $hr $hk $cG $(sc.reader) σ w hσ d)
 
 /-- **`#logic_pair_source`, the joint route**: `q.sourceA` as one application of `env_rule2`; without a
 guard (step G11.1), `q.source` as one application of `env_result_rule`, whose premises mention
@@ -2035,7 +2214,8 @@ def emitJoint (q : Name) (P : Expr) (sp : Shape) : TermElabM MessageData := do
   let (val, name, rule, reading) ← match jp.guard?, opens with
     | some g, _ => pure (← `(Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2 $(jp.bs) $(g.ec) $(jp.res)
         $(jp.env) $(g.guardR) $(jp.resultR) $(jp.hP) $(jp.hbs) $(jp.hbc) $(g.sG) $(jp.sR)
-        $(← if opens then `(Cleap.Bridge.G15Open.completes_opened (G := fun σ => _)
+        $(← if let some sc := jp.scope? then jp.completesScoped g sc
+            else if opens then `(Cleap.Bridge.G15Open.completes_opened (G := fun σ => _)
               (fun σ hσ d => $(g.cG) 0 σ hσ d) (fun σ w hσ d => $(jp.cR) 0 σ w hσ d))
             else `(Cleap.Bridge.PairEnvJoint.Completes.of_keep $(g.cG) $(jp.cR)))),
         q ++ `sourceA, ``Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2, "joint")
@@ -2127,6 +2307,10 @@ partial def hasSuccField (src : Expr) : MetaM Bool := do
   unless c == ``Cleap.Source.Tm.pair do return false
   return (← go body).getD false
 
+/-- Whether a source term reads a field of a pair by a projection. -/
+def hasProjection (src : Expr) : Bool :=
+  (src.find? fun e => e.isConstOf ``Cleap.Source.Tm.fst || e.isConstOf ``Cleap.Source.Tm.snd).isSome
+
 /-- The emitted proof and the lines of the report. -/
 def emit (q : Name) : TermElabM MessageData := do
   let some P ← Cleap.Meta.programOf q
@@ -2143,7 +2327,8 @@ def emit (q : Name) : TermElabM MessageData := do
   -- Step G11.1: without a guard, a shared choice or a deterministic binding is the joint readers'.
   if gC?.isNone then
     -- Step G14.1 (Y1): so is a field built by a successor.
-    if (← hasTeleBinding src) || (← hasSuccField src) then return ← emitJoint q P sp
+    -- Step G17 (T5): and so is a projection.
+    if (← hasTeleBinding src) || (← hasSuccField src) || hasProjection src then return ← emitJoint q P sp
   -- The shared bindings, outermost first.
   let mut body := src
   let mut binds : Array Expr := #[]
