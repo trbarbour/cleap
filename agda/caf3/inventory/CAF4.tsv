@@ -1,0 +1,13 @@
+# Step CAF4. ../gate.py explains the kinds.
+adverse	caf4/example/Control.agda	--safe --erased-cubical --erasure	the example for Agda issue 6990, or its control
+adverse	caf4/example/Flipped.agda	--safe --erased-cubical --erasure	the example for Agda issue 6990, or its control
+driver	caf4/example/Main.agda	--erased-cubical --erasure	output or an entry point of the example for Agda issue 6990
+driver	caf4/example/MainControl.agda	--erased-cubical --erasure	output or an entry point of the example for Agda issue 6990
+driver	caf4/example/MainFalse.agda	--erased-cubical --erasure	output or an entry point of the example for Agda issue 6990
+driver	caf4/example/MainTrue.agda	--erased-cubical --erasure	output or an entry point of the example for Agda issue 6990
+driver	caf4/example/Print.agda	--erased-cubical --erasure	output or an entry point of the example for Agda issue 6990
+adverse	caf4/example/Swap.agda	--safe --erased-cubical --erasure	the example for Agda issue 6990, or its control
+adverse	caf4/example/Unbox.agda	--safe --cubical-compatible --erasure	the example for Agda issue 6990, or its control
+adverse	caf4/upstream-tests/Fail/Issue6990-without-K.agda	--safe --without-K --erasure	a test of Agda itself for issue 6990, not of the study
+adverse	caf4/upstream-tests/Fail/Issue6990.agda	--safe --cubical-compatible --erasure	a test of Agda itself for issue 6990, not of the study
+adverse	caf4/upstream-tests/Succeed/Issue6990.agda	--safe --cubical-compatible --erasure	a test of Agda itself for issue 6990, not of the study

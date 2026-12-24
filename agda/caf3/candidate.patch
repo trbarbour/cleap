@@ -1,0 +1,97 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 1c70320..2156a6c 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -353,14 +353,18 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        part: [modules, studies1, studies2, clients, generator, collision, routes]
++        part: [modules, studies1, studies2, clients, generator, collision, routes, roots]
+     steps:
++      # CAF3: part `roots` compares the inventory of the study with that of HEAD^1, which for a pull request is its base.
+       - uses: actions/checkout@v7
+         with:
+           sparse-checkout: agda
++          fetch-depth: 2
+       - name: Install Nix
+         run: ./agda/scripts/install-nix.sh
+       - name: Check the study (${{ matrix.part }})
++        env:
++          CLEAP_AGDA_BASE: HEAD^1
+         run: ./agda/scripts/check.sh ${{ matrix.part }}
+ 
+   # Checks that read only the sources: they need no build, so they start at once.
+diff --git a/agda/scripts/check.sh b/agda/scripts/check.sh
+index 852ee97..14b3851 100755
+--- a/agda/scripts/check.sh
++++ b/agda/scripts/check.sh
+@@ -14,10 +14,26 @@
+ # on a machine of its own, those that its matrix lists (they must be PARTS: scripts/change_routes.py), and
+ # nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
+ set -euo pipefail
+-PARTS=(modules studies1 studies2 clients generator collision routes)
++PARTS=(modules studies1 studies2 clients generator collision routes roots)
+ here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+ 
++# Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
++# CAF3; doc/ARCHITECTURE.md, "Agda audit classes and strictness"). It has a toolchain of its own, so it runs before the
++# study's is entered. CLEAP_AGDA_BASE is the commit that the inventory is compared with; CI gives it, and without it the gate
++# says that it compared nothing. It ends with 1 if a rule is broken, and with 2 if there is no verdict.
++roots() {
++  command -v python3 >/dev/null || { echo "agda check: no verdict on the roots: part roots needs python3" >&2; return 2; }
++  python3 "$here/caf3/gate.py" check ${CLEAP_AGDA_BASE:+--base "$CLEAP_AGDA_BASE"}
++}
++
+ if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
++  [ $# -gt 0 ] || set -- "${PARTS[@]}"
++  others=()
++  for part; do
++    if [ "$part" = roots ]; then roots || exit; else others+=("$part"); fi
++  done
++  [ "${#others[@]}" -gt 0 ] || exit 0
++  set -- "${others[@]}"
+   command -v nix-shell >/dev/null || { echo "agda check: needs Nix (https://nixos.org/download)" >&2; exit 1; }
+   exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/scripts/check.sh" "$@")"
+ fi
+@@ -29,6 +45,7 @@ for part; do
+   case " ${PARTS[*]} " in *" $part "*) ;; *) fail "no part '$part'; the parts are: ${PARTS[*]}";; esac
+ done
+ asked=" $* "
++case $asked in *" roots "*) fail "part roots can't run inside the study's toolchain; leave that first";; esac
+ wants() { case $asked in *" $1 "*) ;; *) return 1;; esac; }
+ 
+ # A link could make the check read a file that a change elsewhere in the repository edits.
+diff --git a/scripts/change_routes.py b/scripts/change_routes.py
+index 62c6d0b..bc210ed 100644
+--- a/scripts/change_routes.py
++++ b/scripts/change_routes.py
+@@ -183,6 +183,8 @@ FIXTURES: Final[tuple[tuple[str, tuple[str, ...] | None, Suites], ...]] = (
+     ("an Agda test", ("agda/test/refused/Postulate.agda",), AGDA),
+     ("the Agda pin", ("agda/toolchain.nix",), AGDA),
+     ("the Agda check", ("agda/scripts/check.sh",), AGDA),
++    ("the inventory of the Agda study", ("agda/caf3/inventory/CA11A.tsv", "doc/trace/CA11A.md"), AGDA),
++    ("an Agda module moved into documentation", ("agda/src/X.agda", "doc/X.md"), AGDA),
+     ("a deleted Agda pin beside documentation", ("agda/toolchain.nix", "doc/trace/CA1.md"), AGDA),
+     ("a literate Agda source in Markdown", ("agda/src/Coin.lagda.md",), AGDA),
+     ("Markdown that may be test data", ("agda/test/expected.md",), AGDA),
+@@ -320,7 +322,9 @@ def agda_parts(ci: str, check: str) -> tuple[str, ...]:
+ def test_agda_parts(ci: str, check: str) -> None:
+     parts = agda_parts(ci, check)
+     last = parts[-1]
++    assert "roots" in parts, "no part audits the roots"
+     for what, bad_ci, bad_check in (
++            ("the audit of the roots isn't run", ci.replace(", roots]", "]"), check),
+             ("a part that CI doesn't run", ci.replace(f", {last}]", "]"), check),
+             ("a part that CI alone knows", ci, check.replace(f" {last})\n", ")\n", 1)),
+             ("a part without its function", ci, check.replace(f"\n{last}() {{\n", "\nother() {\n"))):
+@@ -354,6 +358,9 @@ def test_workflow(ci: str) -> None:
+     agda = job_text(ci, "agda")
+     assert not re.search(r"lake|lean|actions/cache|(?<!agda/)scripts/", agda, re.I) and "agda/scripts/check.sh ${{ matrix.part }}\n" in agda + "\n"
+     assert "exclude:" not in agda and "continue-on-error" not in agda
++    # No step can be skipped, and part `roots` sees the commit before and compares with it.
++    assert not re.search(r"^ {6,}(- )?if:", agda, re.M)
++    assert re.search(r"^          fetch-depth: 2$", agda, re.M) and re.search(r"^          CLEAP_AGDA_BASE: HEAD\^1$", agda, re.M)
+     for job in LEAN_JOBS + ("scripts",):
+         assert "agda" not in job_text(ci, job).lower(), f"{job} mentions Agda"
+ 
