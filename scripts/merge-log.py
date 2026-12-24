@@ -12,7 +12,8 @@ comparison, the review) and the time from it to the merge (I10 K3), the two figu
 the longest wait, the overtakes, both clocks, from the first readiness and from the latest (I12 L11), the wait for
 a planned prerequisite apart (L10), and for each early build what it cost and saved, signed, with three rates (I12 L7, L8),
 beside the ordinary builds of the same tree (I13 Q8). A last table has every landing between the first and the last given
-(I13 Q9): one that conflicted, or landed alone, is in it whether it is in the list or not.
+(I13 Q9): one that conflicted, or landed alone, is in it whether it is in the list or not. Before it, for each landing's
+own build, the seconds of work and the speed of its machine beside the clock (I23 Y5, Y6; scripts/build_work.py).
 
 Usage:
     scripts/merge-log.py [--repo OWNER/NAME] [--hold PR:START:END ...] [--pair COMMIT:RUN[:ATTEMPT] ...] PR [PR ...]
@@ -27,6 +28,7 @@ classify each refresh with `git merge-tree`). Prints Markdown on stdout. Exit 2 
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import statistics
 import re
@@ -37,6 +39,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final, Literal
 
+import build_work     # the seconds of work in a build job's log, and the speed of its machine (I23 Y5)
 import early_build    # what a build job says of an early build (I12 L7)
 import main_checks    # `main`'s own run on a landed commit (I12 L1)
 import integration_record as record   # the events that integrate.py wrote, and the rule of readiness (I11 K1)
@@ -687,13 +690,11 @@ def pair_report(pairs: list[Pair], strays: list[float]) -> list[str]:
 
 def told_by(repo: str, job: int) -> early_build.Told | None:
     """The job's own line (its log is gone after a while: None then too)."""
-    out = subprocess.run(["gh", "api", f"repos/{repo}/actions/jobs/{job}/logs"], capture_output=True, text=True, check=False)
-    return next((t for t in map(early_build.parse_line, out.stdout.splitlines()) if t is not None), None)
+    return next((t for t in map(early_build.parse_line, build_work.log_of(repo, job).splitlines()) if t is not None), None)
 
 
 def compiled_by(repo: str, job: int) -> int:
-    out = subprocess.run(["gh", "api", f"repos/{repo}/actions/jobs/{job}/logs"], capture_output=True, text=True, check=False)
-    return out.stdout.count("] Built ")
+    return build_work.log_of(repo, job).count("] Built ")
 
 
 def tree_of(repo: str, commit: str) -> str:
@@ -773,6 +774,29 @@ def early_builds(repo: str, ls: list[Landing], by_hand: list[tuple[str, int, int
     return pair_report(pairs, strays)
 
 
+def build_of(label: str, began: datetime, jobs: list[dict[str, Any]], log: Callable[[int], str]) -> build_work.Build:
+    """I23 Y5: what the jobs of a landing's run show of its build. `began`: the start of the run. A build that was skipped,
+    as for a change of documents only, has no figures of its own; a log that is gone leaves the clock's."""
+    by_name = {str(j["name"]): j for j in jobs if j["completed_at"] and j["conclusion"] != "skipped"}
+    build, green = by_name.get(BUILD_CHECK), by_name.get(REQUIRED_CHECK)
+    verdict = None if green is None else need(ts(green["completed_at"]), "verdict")
+    from_start = None if verdict is None else (verdict - began).total_seconds()
+    if build is None:
+        return build_work.Build(label, from_start, None, None, None, None)
+    start, end = need(ts(build["started_at"]), "build"), need(ts(build["completed_at"]), "build")
+    step = one_build([build])
+    text = log(int(build["id"]))
+    return build_work.Build(label, from_start, (start - began).total_seconds(), None if step is None else step[0],
+                            None if verdict is None else (verdict - end).total_seconds(), build_work.parse(text) if text else None)
+
+
+def work_report(repo: str, ls: list[Landing]) -> list[str]:
+    return build_work.table([
+        build_of(str(x.number), x.landing_run.started, gh_pages(f"repos/{repo}/actions/runs/{x.landing_run.run_id}/jobs", "jobs"),
+                 functools.partial(build_work.log_of, repo))
+        for x in ls if x.landing_run is not None])
+
+
 def self_test() -> int:
     """K2's rules on recorded data: PR 271 (merged before its memo check completed) and PR 267 (a conflicted
     refresh after selection), with times from the API as of 21 December. Readiness itself is tested in
@@ -843,7 +867,8 @@ def self_test() -> int:
     assert overtakes([Age(1, T("10:05"), T("10:00"), T("10:20")), Age(2, T("10:02"), T("10:20"), T("10:30"))]) == {1: [], 2: []}
     self_test_pairs(T)
     self_test_every(T)
-    print("merge-log: self-test passed (readiness capped, conflict resolution, recorded waits, holds, overtakes, shadow)")
+    self_test_work(T)
+    print("merge-log: self-test passed (readiness capped, conflict resolution, recorded waits, holds, overtakes, shadow, work)")
     return 0
 
 
@@ -856,6 +881,22 @@ def self_test_every(T: Callable[[str], datetime]) -> None:
     assert "| 3 | 09:00 | 12:00 | 180 | 60 | conflict, alone, not in the series |" in text and "| 1 | 10:00 | 10:30 | 30 | 10 | - |" in text, text
     assert "Every landing (3), from the first readiness to landing: median 25.0 min, longest 60, within 45 minutes 2 of 3" in text, text
     assert "The series (2), from opening to landing: median 40.0 min, longest 50" in text, text
+
+
+def self_test_work(T: Callable[[str], datetime]) -> None:
+    """I23 Y5: the clock's figures come from the run's jobs, the work from the build job's log."""
+    def job(n: int, name: str, start: str, end: str, how: str = "success") -> dict[str, Any]:
+        a, b = f"2026-12-20T{start}:00Z", f"2026-12-20T{end}:00Z"
+        return {"id": n, "name": name, "conclusion": how, "started_at": a, "completed_at": b,
+                "steps": [{"name": "Build", "conclusion": how, "started_at": a, "completed_at": b}]}
+    log = "2026-12-20T10:09:00.1234567Z ✔ [1/2] Built A (90s)"
+    green = job(3, REQUIRED_CHECK, "10:14", "10:15")
+    got = build_of("7", T("10:00"), [job(1, BUILD_CHECK, "10:02", "10:10"), green], {1: log}.__getitem__)
+    assert (got.verdict_s, got.before_s, got.step_s, got.after_s) == (900, 120, 480, 300) and got.work is not None and got.work.seconds == 90, got
+    gone = build_of("7", T("10:00"), [job(1, BUILD_CHECK, "10:02", "10:10"), green], lambda _: "")
+    assert gone.work is None and gone.step_s == 480
+    docs = build_of("7", T("10:00"), [job(1, BUILD_CHECK, "10:02", "10:02", "skipped"), green], lambda _: log)
+    assert docs.work is None and docs.before_s is None and docs.verdict_s == 900
 
 
 def self_test_pairs(T: Callable[[str], datetime]) -> None:
@@ -960,6 +1001,7 @@ def main(argv: list[str]) -> int:
         prev = x.merged
     print(report(ls))
     print("\n".join(early_builds(args.repo, ls, args.pair)))
+    print("\n".join(work_report(args.repo, ls)))
     known = {x.number: x for x in ls}
     ends = [str(gh_json(f"repos/{args.repo}/pulls/{n}")["merge_commit_sha"]) for n in (args.prs[0], args.prs[-1])]
     numbers = landed_between(*ends)
