@@ -15,14 +15,15 @@ Theorems of step 2 (doc/TASK.md):
 4. Fuel monotonicity: `add_mono`, `double_mono`, and also `not_mono`, `half_mono`,
    `isZeroSum_mono`, `ensure_mono`, `unify_mono`, and a whole program (`T4`-shaped,
    `guardedDouble_mono`).
-5. Not proved: as stated it is false for open answers (`theorem5_counterexample`).
+5. Not proved: as stated it is false for open answers (`theorem5_counterexample`,
+   in `SearchExamples.lean` since step I22).
 
 Step 2b (doc/TASK-2.md):
 
 * E, search side: `Refining.searchAt_stable` (a round without `narrowingCut` is repeated
   exactly by every later round) and `Refining.search_eq` (the early stop, C5, reports the
   same answers and flags as running every round).
-* E over decision maps is false (`theoremE_arbitrary_map_counterexample`); step 2c states
+* E over decision maps is false (`theoremE_arbitrary_map_counterexample`, there too); step 2c states
   and proves E over valuations in `Completeness.lean`.
 * A: `add_adequate`, `not_adequate`.
 * Monotonicity of the continuation-passing `=:=`: `unify_mono`.
@@ -962,57 +963,5 @@ theorem not_adequate (D : DecisionMap) {x : Bool.L} {b : Bool}
   · left; rw [eval_value_iff]; show Bool.L.probe D _ = _; rw [← he]; exact hv
 
 end Adequacy
-
-/-! ## 5. Exhaustiveness: the brief's statement does not hold with open answers
-
-Theorem 5 of the brief reads: if `searchAt n P` returns `exhaustive`, then every `v` with
-`eval D (P n s₀) = value v` for some `D` is among the answers. With open answers (B12)
-this is false: the program `free` is searched exhaustively and reports the open hole
-`_`, but a map that decides the hole evaluates it to `0`, which is not reported. The
-statement needs "is an instance of some answer" (see doc/reports/REPORT.md). -/
-
-/-- The program `free`. -/
-def freeProgram : Program N.L := fun _ s => free s
-
-/-- The ground value of an outcome, if any. -/
-def Outcome.toNat? : Outcome N.L → Option Nat
-  | .value v => v.toNat?
-  | _ => none
-
-/-- Counterexample to theorem 5 as stated: the round is exhaustive, its only answer is
-the open hole (no ground value), and yet some map evaluates the program to `0`. -/
-theorem theorem5_counterexample :
-    (searchAt freeProgram 3 10).flags = Flags.none ∧
-    (searchAt freeProgram 3 10).answers.map (fun a => a.value.toNat?) = [none] ∧
-    Outcome.toNat? (eval [(.prog [], .ctor 0 0)] (freeProgram 3 Supply.root)) = some 0 := by
-  decide
-
-end KicsLean
-
-namespace KicsLean
-
-/-! ## E′. Theorem E over decision maps is false
-
-Theorem E as briefed quantifies over every decision map `D`. That is false: a map is just
-a list, and a list can hold a cyclic binding that no `addBind` would ever produce, under
-which `x =:= succ x` holds. The program `let x := free; guard (x =:= succ x); 1` is
-searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. Step 2c
-(doc/TASK-2c.md, G6) therefore defines `answersRaw` over coherent valuations, under which
-`x =:= succ x` has no solution; theorem E is stated and proved in `Completeness.lean`. -/
-
-/-- `let x := free; guard (x =:= succ x); 1`. -/
-def cyclicGuard : Program N.L := fun n s =>
-  let (s₁, s₂) := Supply.split s
-  let x : N.L := free s₁
-  ensure.L n (unify s₂ x (.succ x)) (N.L.ofNat 1)
-
-/-- Counterexample to theorem E over arbitrary maps: every round is exhaustive with no
-answer, but a cyclic map (`x ↦ succ _`, `arg 0 x ↦ alias x`) evaluates the program to `1`. -/
-theorem theoremE_arbitrary_map_counterexample :
-    (searchAt cyclicGuard 3 10).flags = Flags.none ∧
-    (searchAt cyclicGuard 3 10).answers.length = 0 ∧
-    Outcome.toNat? (eval [(.arg 0 (.prog [0]), .alias (.prog [0])), (.prog [0], .ctor 1 1)]
-      (cyclicGuard 3 Supply.root)) = some 1 := by
-  decide
 
 end KicsLean

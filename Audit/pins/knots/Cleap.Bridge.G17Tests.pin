@@ -1,0 +1,4 @@
+Cleap.Bridge.G17Tests.firstM.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.G17Tests.slow.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.G17Tests.swapM.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.G17Tests.turn.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one

@@ -64,7 +64,8 @@ the choice: the decision `(i, 2)` brings the field into scope, and no field is d
 the hole case of `narrow i fstP` with the dead alternatives dropped (`fstO_hole_narrow` relates
 them). The arity list `[2]` is the product's `TypeCode.sole` (`fstO_arity_sole`).
 
-The lift reads `Prod.fst x` in a result position, `x` bound directly to `free`, as `fstO x`
+The lift reads `Prod.fst x` as `fstO x` wherever a value stands (step G17.1; step G8.1 had it for `x` bound
+directly to `free`)
 (`Cleap.Meta.LiftOwner.resultProjections`); in an `atom!` operand it keeps `fstP`. The two are
 never rewritten into each other.
 
@@ -123,9 +124,9 @@ end Prod.L
 
 /-! ## The walkers' rules for an open projection of a hole (step G8.1)
 
-One rule per walk, stated at a hole (the only argument the lift gives an open projection: a
-variable bound directly to `free`). The goodness rule is also stated for every good pair
-(`fstO_good`): the open projection is good wherever its argument is, which `fstP` is not. -/
+One rule per walk, stated at a hole (a variable bound directly to `free`); the rules for every pair are
+below (step G17.1). The goodness rule for every good pair (`fstO_good`): the open projection is good
+wherever its argument is, which `fstP` is not. -/
 
 namespace Prod.L
 
@@ -237,5 +238,83 @@ theorem sndO_hole_typed {Γ : TypingCtx} {i : ID}
     exact TermTyping.hole_typed (by rw [typeCodeOf_arg, hi]; rfl)
 
 end Typed
+
+/-! ## The open projection of any pair (step G17.1)
+
+The lift applies an open projection to every pair variable, so each walk has the compositional rule: the projection has
+what its argument has. The rules at a hole stay in front of these in the walks. -/
+
+section Compositional
+
+variable {α β : Type}
+
+theorem fstO_mono [NonDet α] [ApproxOrder α] [ApproxRefl α] [MonoTarget α] [ApproxOrder β] {p p' : Prod.L α β}
+    (h : ApproxOrder.le p p') : ApproxOrder.le (fstO p) (fstO p') := by
+  change Prod.L.Approx p p' at h
+  induction h with
+  | cut _ => exact MonoTarget.cut_le _
+  | mk ha _ => exact ha
+  | choice _ ih => exact MonoTarget.choice_le ih
+  | fail => exact MonoTarget.fail_le
+  | hole _ => exact ApproxRefl.refl _
+  | guard _ ih => exact MonoTarget.guard_le ih
+
+theorem sndO_mono [NonDet β] [ApproxOrder β] [ApproxRefl β] [MonoTarget β] [ApproxOrder α] {p p' : Prod.L α β}
+    (h : ApproxOrder.le p p') : ApproxOrder.le (sndO p) (sndO p') := by
+  change Prod.L.Approx p p' at h
+  induction h with
+  | cut _ => exact MonoTarget.cut_le _
+  | mk _ hb => exact hb
+  | choice _ ih => exact MonoTarget.choice_le ih
+  | fail => exact MonoTarget.fail_le
+  | hole _ => exact ApproxRefl.refl _
+  | guard _ ih => exact MonoTarget.guard_le ih
+
+theorem fstO_aw [NonDet α] [NonDet β] [AltShape α] [AltShape β] {A : Nat} (hA : 2 ≤ A) {p : Prod.L α β}
+    (h : AltShape.AW A p) : AltShape.AW A (fstO p) := by
+  change Prod.L.AW A p at h
+  induction h with
+  | mk ha _ => exact ha
+  | choice hl _ ih => exact AltShape.choice hl ih
+  | fail => exact AltShape.fail
+  | hole => exact fstO_hole_aw hA
+  | guard _ ih => exact AltShape.guard ih
+  | cut => exact AltShape.cut
+
+theorem sndO_aw [NonDet α] [NonDet β] [AltShape α] [AltShape β] {A : Nat} (hA : 2 ≤ A) {p : Prod.L α β}
+    (h : AltShape.AW A p) : AltShape.AW A (sndO p) := by
+  change Prod.L.AW A p at h
+  induction h with
+  | mk _ hb => exact hb
+  | choice hl _ ih => exact AltShape.choice hl ih
+  | fail => exact AltShape.fail
+  | hole => exact sndO_hole_aw hA
+  | guard _ ih => exact AltShape.guard ih
+  | cut => exact AltShape.cut
+
+variable {α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [TermTyping α α'] [NonDet β] [Normalize β]
+  [Semantics β β'] [TermTyping β β']
+
+theorem fstO_typed [TypedShape α α'] {Γ : TypingCtx} {p : Prod.L α β} (h : Prod.L.TY Γ p) :
+    TermTyping.Typed Γ (fstO p) := by
+  induction h with
+  | mk ha _ => exact ha
+  | choice hc _ ih => exact TypedShape.choice_typed hc ih
+  | fail => exact TypedShape.fail_typed
+  | hole hi => exact fstO_hole_typed hi
+  | guard hc _ ih => exact TypedShape.guard_typed hc ih
+  | cut => exact TypedShape.cut_typed
+
+theorem sndO_typed [TypedShape β β'] {Γ : TypingCtx} {p : Prod.L α β} (h : Prod.L.TY Γ p) :
+    TermTyping.Typed Γ (sndO p) := by
+  induction h with
+  | mk _ hb => exact hb
+  | choice hc _ ih => exact TypedShape.choice_typed hc ih
+  | fail => exact TypedShape.fail_typed
+  | hole hi => exact sndO_hole_typed hi
+  | guard hc _ ih => exact TypedShape.guard_typed hc ih
+  | cut => exact TypedShape.cut_typed
+
+end Compositional
 
 end Prod.L
