@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [REP1](reports/REPORT-REP1.md) is complete. [Start REP2, REP3, M13 and V29 in parallel](#lean-work-after-rep1). REP4 and REP5 are later investigations. See the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) and [solver and validator review](REVIEW-LEAN-THROUGH-430.md). | Changes to the public contract, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [Review through #451](REVIEW-LEAN-THROUGH-451.md). [Nine parallel assignments](#lean-work-after-rep1) are ready. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | CA8, CA9A, CA9B, CA9C and CAF1 are [reported](#five-parallel-agda-assignments) and [reviewed together](REVIEW-CA8-CAF1.md). Nothing is assigned now. Prove every primary claim in the compatible core. Theorems that need a Cubical mode are provisional. | Whether certified search uses the certificate in the core ([review §8](REVIEW-CA8-CAF1.md#8-decision-for-tim)), whether CA10 is commissioned, and any change of pin or host |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -25,18 +25,23 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## Lean work after REP1
 
-These six [Claude Code](../CLAUDE.md) briefs share [the reviewed base at a851fdc](https://github.com/trbarbour/cleap/tree/a851fdc6fc56d67c51fc76ff587a15d3cfaa34fe), including [REP1](reports/REPORT-REP1.md) and [its review](REVIEW-LEAN-THROUGH-434.md). The first four are ready to start together. Match any work already in progress to its row before starting another thread. Give each active row one owner and its own branch and worktree based on current main. Record the actual starting commit and any relevant differences from the reviewed base.
+The #437 assignments have landed and are [reviewed](REVIEW-LEAN-THROUGH-451.md). See [REP2](reports/REPORT-REP2.md), [REP3](reports/REPORT-REP3.md), [M13](reports/REPORT-M13.md) and [V29](reports/REPORT-V29.md). Keep the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) in scope.
 
-| Assignment | Independent work and ownership | Handoff |
+Start the [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) concurrently from current main. Match existing work to its row first. If slots are scarce, prioritise REP6, M15, M14 and V30. No cross-branch imports or waiting for another report. Use one worktree per owner and record the starting commit.
+
+| Assignment | Ownership | Handoff |
 | --- | --- | --- |
-| [REP2](TASK-REP2.md) | Proof-producing checks for supplied match-free terms. Own the command and REP2 proofs and fixtures. | List supported shapes and claims that still depend on a supplied term. |
-| [REP3](TASK-REP3.md) | Projection demand. Own REP3 model proofs and generated controls. Work directly against REP1. | Give REP2 a proved consumer rule or a counterexample before adding matches to the command. |
-| [M13](TASK-M13.md) | Measure guard sums with existing rules first. Own the solver experiment and any isolated case-checker prototype. | Report incremental wins, checking costs and branch-scope evidence before proposing a change of defaults. |
-| [V29](TASK-V29.md) | Validate the remaining unit arms and fuel function. Own the G3 validator, writers and controls. | Review the new trust table before extending the exception. |
-| Later · [REP4](TASK-REP4.md) | Redundant store representations and a theorem for clients. | Compare lookup simulation with normalisation. No production store change. |
-| Later · [REP5](TASK-REP5.md) | After REP3, study a complete family of observations for a specified context grammar. | Return a theorem for the precise grammar and examples of its limits. |
+| [REP4](TASK-LEAN-AFTER-451.md#rep4) | Store simulation and canonical forms | [Full brief](TASK-REP4.md) and CA9B comparison |
+| [REP5](TASK-LEAN-AFTER-451.md#rep5) | Context grammar and observation basis | [Full brief](TASK-REP5.md) with REP3 controls |
+| [REP6](TASK-LEAN-AFTER-451.md#rep6) | Generated known-pair matcher proofs | Experimental command and all-level tests |
+| [REP7](TASK-LEAN-AFTER-451.md#rep7) | Independent written-source reader | Binding and label controls |
+| [M14](TASK-LEAN-AFTER-451.md#m14) | Bounded elimination after checked pairs | Support-two proof, costs and certificate preservation |
+| [M15](TASK-LEAN-AFTER-451.md#m15) | Requested-value root sums | Request-specific exclusion and replay |
+| [M16](TASK-LEAN-AFTER-451.md#m16) | Raised root bounds | Marginal gains without splits |
+| [V30](TASK-LEAN-AFTER-451.md#v30) | Filter class types and coverage | Equation comparison and remaining trust |
+| [I24](TASK-LEAN-AFTER-451.md#i24) | Proof registration cost | Phase timings and isolated prototype |
 
-REP4 and REP5 are briefs for a subsequent round. The coordinator assigns them separately. Neither blocks the current four or CA8. REP2 and REP3 share examples by specification and use separate local fixtures. Leave C6 and REP1 interfaces fixed during their first implementations. Reconcile any duplicated helper after both reports. A delay in one thread need not delay another.
+Leave the production interfaces fixed. Compare experiments after landing. On the selected combined tree the integrator runs `lake exe inventory --write` where inventories overlap, inspects the diff against intended additions and verifies inventory even on a clean merge. Follow the existing queue rules.
 
 ### Delivery for each Lean assignment
 
