@@ -390,6 +390,9 @@ import Cleap.Bridge.V31Texts
 import Cleap.Bridge.V31Write
 import Cleap.Bridge.V32Inspect
 import Cleap.Bridge.V32Spine
+import Cleap.Bridge.V33Before
+import Cleap.Bridge.V33Statement
+import Cleap.Bridge.V33Tests
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client

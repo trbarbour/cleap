@@ -129,7 +129,7 @@ def sameUnit : Subject := ⟨`same, ``List.filter, `same.M1.L⟩
 def checker (u : Subject) : MetaM (Option G3Checker) := return some {
   obligation := fun _ => do
     G3Reading.ofStated (← (V24Checker.dispatch V24Checker.classes u (·.obligation u)).run')
-  write := fun _ => V29Write.write u
+  write := fun _ => V31Write.write u
   propose := fun _ => return u.unit ++ `occObl }
 
 /-- The unit's data and theorems, as `#logic_occurrences` makes them. -/
@@ -305,7 +305,7 @@ def mutant (e : Tm [] [] .list) (mutate : (honest onE : G3Reading) → G3Reading
     let thm := dropper ++ `occObl
     if let some why ← evidenceFault? thm r.statement then throwError "the mutant isn't proved: {why}"
     let c : G3Checker := {
-      obligation := fun _ => return r, write := fun _ => V29Write.write u, propose := fun _ => return thm }
+      obligation := fun _ => return r, write := fun _ => V31Write.write u, propose := fun _ => return thm }
     -- without the two arms, where it prints them
     let first := (exceptionText (← g3Exception (return some c) u.G)).takeWhile (· != '\n')
     logInfo m!"the mutant: {first}\n\
