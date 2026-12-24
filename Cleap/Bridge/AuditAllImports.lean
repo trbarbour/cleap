@@ -109,6 +109,7 @@ import Cleap.Bridge.E5Fixtures
 import Cleap.Bridge.E5Fixtures.BehindGuard
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
+import Cleap.Bridge.E5Fixtures.Confirm
 import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.Follows
 import Cleap.Bridge.E5Fixtures.FollowsMatch
@@ -208,6 +209,9 @@ import Cleap.Bridge.M17Both
 import Cleap.Bridge.M17Tests
 import Cleap.Bridge.M18Reply
 import Cleap.Bridge.M18Tests
+import Cleap.Bridge.M19Cert
+import Cleap.Bridge.M19Client
+import Cleap.Bridge.M19Confirm
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
@@ -393,6 +397,9 @@ import Cleap.Bridge.V31Templates
 import Cleap.Bridge.V31Tests
 import Cleap.Bridge.V31Texts
 import Cleap.Bridge.V31Write
+import Cleap.Bridge.V33Before
+import Cleap.Bridge.V33Statement
+import Cleap.Bridge.V33Tests
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client
@@ -456,6 +463,7 @@ import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
 import Cleap.Tests.LocalDiscovery
+import Cleap.Tests.M19Tests
 import Cleap.Tests.Milestone
 import Cleap.Tests.Names
 import Cleap.Tests.NamesDefs

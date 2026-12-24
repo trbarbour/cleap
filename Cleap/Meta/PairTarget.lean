@@ -1024,8 +1024,14 @@ the arms of these functions too, and the validator compares every one with the f
 is handed something that may run a call.
 
 **And the rest of the unit (step V29).** The level's other arms and its fuel function are compared like that too.
-The validator asks for both by the unit's name (`requiredFault?`), whatever the writer offers. So nothing that a
-unit runs is left to the checker's own decision. -/
+The validator asks for both by the unit's name (`requiredFault?`), whatever the writer offers.
+
+**What these comparisons rest on (steps V30 to V33).** Two texts that agree show nothing about their meaning if both
+were elaborated in the scope of the module that asks: an instance, a macro or a coercion there changes both alike, and
+can change which unit the obligation is about. So a checker has to make its statement and its text from templates that
+were elaborated once, in a module of its own, and to name every instance. The checker in `g3CheckerModule` does. Its
+own checks of the unit's types, instances and arms are kept beside the comparison. Still trusted are the templates,
+the statement, Lean's unfolding equations and conversion, and the readers here and in the checker. -/
 
 /-- **Whether the exception to refusal G3 is considered (step V25.1, H1).** The comparisons of steps V18, V20
 and V22 are `ordinary`: they ask what the checks say by themselves, and the exception rests on their answers. -/
