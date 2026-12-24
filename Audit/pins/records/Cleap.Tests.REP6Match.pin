@@ -1,0 +1,14 @@
+Cleap.Tests.REP6Match.capturing.L: validated
+Cleap.Tests.REP6Match.fstIn.L: validated
+Cleap.Tests.REP6Match.fstOut.L: validated
+Cleap.Tests.REP6Match.inside.L: validated
+Cleap.Tests.REP6Match.nested.L: validated
+Cleap.Tests.REP6Match.ofPair.L: validated
+Cleap.Tests.REP6Match.openSnd.L: validated
+Cleap.Tests.REP6Match.seenOut.L: validated
+Cleap.Tests.REP6Match.sharedFst.L: validated
+Cleap.Tests.REP6Match.sharedResult.L: validated
+Cleap.Tests.REP6Match.sndIn.L: validated
+Cleap.Tests.REP6Match.sndOut.L: validated
+Cleap.Tests.REP6Match.swapped.L: validated
+Cleap.Tests.REP6Match.wholeIn.L: validated
