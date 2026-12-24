@@ -491,6 +491,7 @@ import Cleap.Tests.Q16
 import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP11Queries
 import Cleap.Tests.REP11Witnesses
+import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP15Cond
