@@ -2,9 +2,11 @@
 
 24 December 2026 · `doc/TASK-LEAN-PARALLEL-478.md`, V32 · All four items done. Started from the common baseline b3d205366e05fb6bdd29e8cdbfbea76871676dc2. Nothing trusted is changed, and nothing here rests on #487.
 
+**Every answer of production in sections 1 to 8 is the baseline's.** Step V33 ([`REPORT-V33.md`](REPORT-V33.md)) has since repaired the checker. Section 9 says which answers changed. The tests record today's.
+
 **For the four admitted units, yes.** Each theorem's statement is, name for name, the one that a client would write down from the unit's names. This can be read off the statement without elaborating, unfolding or searching for anything.
 
-**The current checker can still take a theorem about another unit.** A macro in the asking module redirects the obligation to `List.filter`, and hides the asked unit's five names in arguments that aren't used. Production then accepts `List.filter`'s theorem for a lifted unit with exchanged arms, for which the kernel would reject it. The inspector answers `unknown` for all five parts. No unit of the tree is affected, and the accepted unit runs as it should: only its evidence is about another. The [review](../REVIEW-LEAN-DURING-478.md) lists this kind of failure in its section 1. This is an independent reproduction on landed code, with a unit that isn't convertible to the other.
+**The baseline's checker can take a theorem about another unit, and step V33 has closed this.** A macro in the asking module redirects the obligation to `List.filter`, and hides the asked unit's five names in arguments that aren't used. Production then accepts `List.filter`'s theorem for a lifted unit with exchanged arms, for which the kernel would reject it. The inspector answers `unknown` for all five parts. No unit of the tree is affected, and the accepted unit runs as it should: only its evidence is about another. The [review](../REVIEW-LEAN-DURING-478.md) lists this kind of failure in its section 1. This is an independent reproduction on landed code, with a unit that isn't convertible to the other.
 
 **Names aren't enough either.** The inspector says `named` for a unit whose matcher runs a call twice, and for a theorem of a stale module. Section 5 says which claims need more than the statement.
 
@@ -50,7 +52,7 @@ The reading is checked too: `writeStmt_readStmt` says that it loses nothing but 
 
 ## 3. The tests
 
-Each row is pinned in `Cleap/Tests/V32Attacks.lean`, the two views and `scripts/v32/stale.sh`. "Kernel" says whether the kernel takes the theorem for the expected statement. "Production" is the trusted step at the baseline.
+Each row is pinned in `Cleap/Tests/V32Attacks.lean`, the two views and `scripts/v32/stale.sh`. "Kernel" says whether the kernel takes the theorem for the expected statement. "Production" is the trusted step at the baseline; section 9 has the rows that differ today.
 
 | Case | Inspector | Kernel | Production |
 | --- | --- | --- | --- |
@@ -122,7 +124,7 @@ These are findings for the comparison with V31's final change. Nothing here make
 
 ## 8. Checks
 
-On Lean 4.36.0, 24 December, on the baseline with this step's files.
+On Lean 4.36.0, 24 December, on the baseline with this step's files. Section 9 has the checks after step V33.
 
 | Command | Outcome |
 | --- | --- |
@@ -135,3 +137,20 @@ On Lean 4.36.0, 24 December, on the baseline with this step's files.
 | `scripts/v32/stale.sh` | 3 rounds as expected, 10 s |
 
 No command is added and no declaration is generated, so there is nothing to test for rollback. The self-tests of the checks are left to CI.
+
+## 9. After step V33
+
+Step V33 makes the obligation from the unit's five names, as section 6 item 1 suggests, and names the instance for lists where the matcher is compared. I ran this step's tests again on its sources. **The inspector's answers are all as they were. Production's changed in four rows of section 3, and now agree with the inspector's in each.**
+
+| Case | Inspector | Production, baseline | Production, now |
+| --- | --- | --- | --- |
+| A macro on `Obl`, the right names in unused arguments (for the twin, and for the unit with exchanged arms) | unknown, five parts | **proved** | withheld |
+| The same macro in scope, and the honest theorem | named | withheld | proved |
+| An importing module with an instance for lists that runs as KicsLean's does (all four units) | named | withheld | proved |
+| An importing module with a macro that puts `id` before `Obl` (all four units) | named | withheld | proved |
+
+- For the unit with exchanged arms, the theorem is declared at the statement that production elaborated at the baseline, which `V33Before.oblType` keeps. The test also asks what production states today with the macro in scope, and the inspector says `named`.
+- **The refusals that rest on bodies stand**: the matcher that runs its first arm twice, the newer instance in the unit's own text, and the stale import with exchanged arms are still `named` by the inspector and withheld by production. So section 5 is unchanged.
+- To see the baseline's answers again, run the tests at 67a004c0, this step's first commit.
+
+**Checks**, on main 299a090b with step V33 (PR 524 at 6e4038f6) and this step's files: `lake build --wfail` (1,966 jobs), `lake test` (38,795 declarations, no violations), `lake exe coverage` (617 pin files agree, none of them changed), `lake exe inventory` (878 modules), the scripts listed in section 8, `units.lean` (four units admitted, all named) and `stale.sh` (3 rounds as expected) all passed.

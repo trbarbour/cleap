@@ -1,5 +1,6 @@
 import Cleap.Bridge.V30Tests
 import Cleap.Bridge.V32Inspect
+import Cleap.Bridge.V33Before
 
 /-!
 # Cleap.Tests.V32Attacks: what a statement names, and what production says of it (step V32.3)
@@ -11,9 +12,10 @@ whatever the others said:
 * **names**: `V32Inspect.inspect`, on the client's manifest of `same`;
 * **mentions**: whether the five names of the manifest are somewhere in the statement. Nobody should rely on this;
 * **converts**: whether the kernel takes the theorem for the expected statement. This unfolds the units' functions;
-* **production**: the trusted step of refusal G3's exception on the unit, as it is at b3d20536.
+* **production**: the trusted step of refusal G3's exception on the unit, as it is now, with the repairs of step V33.
 
-Where names and production part, the pin says so, and doc/reports/REPORT-V32.md section 4 says why.
+The step was done at b3d20536, before those repairs. Where production's answer was another there, the text above the
+test says so. doc/reports/REPORT-V32.md has those answers in sections 3 and 4, and what changed in section 9.
 -/
 
 namespace Cleap.Tests.V32Attacks
@@ -358,10 +360,11 @@ but it is expected to have type
 
 /-! ### What is in scope where production asks
 
-A macro of the asking module's own, on the name of the obligation. Production elaborates the obligation there, so it
-wants the macro's statement, and takes a theorem about `List.filter` for `same`. The five names are in it, in
-arguments that aren't used. The kernel's theorem is true, and both units run as they should: what is wrong is only
-which unit the evidence is about. -/
+A macro of the asking module's own, on the name of the obligation. At b3d20536 production elaborated the obligation
+there. So it wanted the macro's statement: it took a theorem about `List.filter` for `same`, and refused the honest one.
+The five names are in the macro's statement, in arguments that aren't used. Since step V33 production makes the
+statement from the names, so the macro has no say, and both answers are the other way round. The inspector's are as
+they were. -/
 
 /-- The obligation of any unit, said of `List.filter`. -/
 def redirect : String := "macro_rules
@@ -377,13 +380,13 @@ info: a macro on the obligation
   names: unknown: fuel function, level, matcher, table, term
   mentions all five: true
   converts: true
-  production: proved, sites 0 1r 2r
+  production: withheld: `same.occObl` has another type than this unit's
 ---
 info: the same macro, and the honest statement
   names: named
   mentions all five: true
   converts: true
-  production: withheld: `same.occObl` has another type than this unit's
+  production: proved, sites 0 1r 2r
 -/
 #guard_msgs in
 #eval show MetaM Unit from do
@@ -392,7 +395,8 @@ info: the same macro, and the honest statement
     [redirect]
 
 -- The same with a unit that isn't `List.filter`'s twin: its arms are exchanged, and it is the lifter's own. The kernel
--- wouldn't take the theorem for it. Production does, for the unit and its data are right, and the five names are there.
+-- wouldn't take the theorem for it. Production did at b3d20536, for the unit and its data are right, and the five names
+-- are there. The statement is the one that production elaborated then, which `V33Before.oblType` keeps.
 /--
 info: its own theorem
   names: named
@@ -404,7 +408,7 @@ info: List.filter's theorem, by the macro
   names: unknown: fuel function, level, matcher, table, term
   mentions all five: true
   converts: false
-  production: proved, sites 0 1r 2r
+  production: withheld: `same.occObl` has another type than this unit's
 -/
 #guard_msgs in
 #eval show MetaM Unit from do
@@ -422,10 +426,13 @@ info: List.filter's theorem, by the macro
     withOptions (Elab.async.set · false) do
       (ds.take 3).forM fun d => (addDecl d : CoreM Unit)
       declare [redirect]
-      addDecl (thm (mkConst ``List.filter.occObl) (← (V24Decide.oblType u).run'))
+      -- what production states now is the honest statement, with the macro in scope
+      unless V32Inspect.compare clients mine (← (V24Decide.oblType u).run') == .named do
+        throwError "production states another obligation"
+      addDecl (thm (mkConst ``List.filter.occObl) (← (V33Before.oblType u).run'))
     Cleap.Meta.recordGeneratedProofs #[mine.thm]
     -- the lookup of the real checker says the same, and not only the one of the tests
-    unless (← checkedUnit mine.level) matches .proved _ do throwError "production's own answer is another"
+    unless (← checkedUnit mine.level) matches .withheld _ do throwError "production's own answer is another"
     logInfo m!"List.filter's theorem, by the macro\n{← answers u}"
 
 /-! ### Units that a statement can't tell from the honest one

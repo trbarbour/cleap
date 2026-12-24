@@ -7,7 +7,8 @@ import Cleap.Bridge.V32Inspect
 
 doc/TASK-LEAN-PARALLEL-478.md, V32 item 3. The imports are those of `Cleap.Tests.V32ViewPlain`. What this module adds
 is local to a section: nothing of it reaches a module that imports this one. Neither changes the four theorems or
-their units, and the names that they are about are the same. Production answers otherwise.
+their units, and the names that they are about are the same. At b3d20536 production withheld all four units in both
+sections. Since step V33 it takes nothing from this scope, and its answers are those of the other module.
 -/
 
 namespace Cleap.Tests.V32ViewLocal
@@ -38,19 +39,19 @@ local instance again {α : Type} : KicsLean.NonDet (_root_.List.L α) where
 /--
 info: List.filter
   names: named
-  production: withheld: outside the class: the occurrences of `List.filter.G` cannot be read: its matcher `List.filter.M1.L` may run a continuation otherwise than once: `List.filter.M1.G
+  production: proved, by List.filter.occObl
 ---
 info: Cleap.Bridge.V23Lams.reject
   names: named
-  production: withheld: outside the class: the occurrences of `Cleap.Bridge.V23Lams.reject.G` cannot be read: its matcher `Cleap.Bridge.V23Lams.reject.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V23Lams.reject.M1.G
+  production: proved, by Cleap.Bridge.V23Lams.reject.occObl
 ---
 info: Cleap.Bridge.V23Lams.inside
   names: named
-  production: withheld: outside the class: the occurrences of `Cleap.Bridge.V23Lams.inside.G` cannot be read: its matcher `Cleap.Bridge.V23Lams.inside.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V23Lams.inside.M1.G
+  production: proved, by Cleap.Bridge.V23Lams.inside.occObl
 ---
 info: Cleap.Bridge.V23Lams.redex
   names: named
-  production: withheld: outside the class: the occurrences of `Cleap.Bridge.V23Lams.redex.G` cannot be read: its matcher `Cleap.Bridge.V23Lams.redex.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V23Lams.redex.M1.G
+  production: proved, by Cleap.Bridge.V23Lams.redex.occObl
 -/
 #guard_msgs in
 #eval view
@@ -68,19 +69,19 @@ local macro_rules
 /--
 info: List.filter
   names: named
-  production: withheld: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+  production: proved, by List.filter.occObl
 ---
 info: Cleap.Bridge.V23Lams.reject
   names: named
-  production: withheld: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+  production: proved, by Cleap.Bridge.V23Lams.reject.occObl
 ---
 info: Cleap.Bridge.V23Lams.inside
   names: named
-  production: withheld: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+  production: proved, by Cleap.Bridge.V23Lams.inside.occObl
 ---
 info: Cleap.Bridge.V23Lams.redex
   names: named
-  production: withheld: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+  production: proved, by Cleap.Bridge.V23Lams.redex.occObl
 -/
 #guard_msgs in
 #eval view
