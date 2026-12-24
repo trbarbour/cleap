@@ -1,6 +1,6 @@
 # Which change of representation is correct?
 
-24 December 2026 UTC · Architectural recommendation for [CA9 and CU2](STREAMS.md) · [Architecture §3](ARCHITECTURE.md#3-decide-what-equality-a-client-can-observe)
+24 December 2026 UTC · Lean design guidance and architectural recommendation for [CA9 and CU2](STREAMS.md) · [Architecture §3](ARCHITECTURE.md#3-decide-what-equality-a-client-can-observe)
 
 **Investigate structured univalence as a way to specify interchangeable implementations.** The test is whether a client theorem survives a change of representation and a plausible wrong implementation fails for an intelligible reason. Try this first on choice observations and then on a store with redundant representations. Keep both hosts free to express the same contract differently.
 
@@ -39,6 +39,51 @@ For example, for $f : J \to I$ and a family $D$ on $I$, reindexing gives $D(f(j)
 This set interpretation illustrates dependency. HoTT also retains paths between terms and paths between paths. In a univalent universe, the canonical map from identity of types to equivalence is itself an equivalence. For a suitable notion of structure the **Structure Identity Principle** (SIP) extends the comparison to structured objects and structure-preserving equivalences. Establish that the proposed structure satisfies the principle. It gives no preference among several valid automorphisms.
 
 A universal property gives uniqueness up to the unique isomorphism respecting the specified cone in an ordinary category. For a proposed default conversion, ask separately whether the type of admissible conversions is contractible, or whether all admissible conversions at least agree on the chosen observations. Merely having an inverse does not settle either question.
+
+## Canonical maps in Lean
+
+The following arguments use functions and equations under [L21](DESIGN.md). They are design arguments. The cited C6 inverse laws already exist in Lean. The general constructions below do not introduce a library or an instance search procedure.
+
+### A product determines its comparison map
+
+Fix types `A` and `B`. A representation `P` has projections `p₁ : P → A` and `p₂ : P → B`. For every `X`, `f : X → A` and `g : X → B`, supply a function `pairP f g : X → P` and prove three laws pointwise.
+
+1. Its first projection is `f`.
+2. Its second projection is `g`.
+3. Every `h : X → P` with those projections agrees with `pairP f g` on every input.
+
+In Lean, one can implement the first two laws by the constructor equations and the third by reconstruction of a value from its fields. Conversely, take `X = P` with the two projections. Uniqueness gives reconstruction because the identity also has those projections. This is the sense in which the type-theoretic introduction, computation and uniqueness rules express a universal property.
+
+For a second representation `Q` satisfying the same specification, define `cPQ = pairQ p₁ p₂`. The reverse comparison uses `pairP q₁ q₂`. To review a new route, check these equations.
+
+| Candidates with the same domain and codomain | Projections of both | Conclusion by uniqueness in the destination |
+| --- | --- | --- |
+| `cQP ∘ cPQ` and `id` on `P` | `p₁`, `p₂` | First round trip |
+| `cPQ ∘ cQP` and `id` on `Q` | `q₁`, `q₂` | Second round trip |
+| `cQR ∘ cPQ` and `cPR` | `p₁`, `p₂` | Direct and composite conversions agree |
+| `pairP f g ∘ u` and `pairP (f ∘ u) (g ∘ u)` | `f ∘ u`, `g ∘ u` | Changing the input context commutes with pairing |
+
+This uniqueness concerns maps preserving the **named** projections. When `A = B`, swapping the fields is invertible and fails the first law on unequal fields. If the representation includes a cache ignored by both projections, two raw outputs may satisfy the same equations. Restrict to a canonical invariant or conclude just equality on observations. For lifted pairs [G17](reports/REPORT-G17.md) establishes particular valuation laws. Applying the table to computations would additionally require a suitable pairing operation and uniqueness at the claimed observation. Rebuilding a pair from two independently evaluated projections can destroy correlation. Test a single choice between `(0,0)` and `(1,1)` and reject either mixed answer.
+
+### A concrete uniqueness argument from C6
+
+Fix a closed term `e`, value `v`, level and C6 translation. Let `T` be its valid alternative lists for `v`, and `D` the corresponding target derivations. [TraceCount](../Cleap/Bridge/TraceCount.lean) supplies `read = toTrace : D → T` and `build = toDerivation : T → D`. Fixing the reader is essential.
+
+Suppose another implementation `f : T → D` satisfies `read (f t) = t` for every valid trace. Then
+
+```text
+f t = build (read (f t)) = build t
+```
+
+The first equality uses `toDerivation_toTrace` backwards. The second uses the proposed implementation's law. Existence follows from `toTrace_toDerivation`. Thus a section of this reader exists and is unique. More generally every `u : X → T` factors uniquely through `read` by `build ∘ u`. This is a consequence of the inverse laws for this fixed reader. Choosing another reader could permute occurrences of the same value.
+
+The proof compares maps into the **same** target fibre. A different generator may attach those alternatives to different source places. Check `events_places` against the independently specified places and relate the two target fibres before applying the argument. The C6 mutant with eight equal results and eight matching alternative lists explains why this qualification matters.
+
+### Forgetting information has a different universal property
+
+Take finite lists of answers and identify lists with the same members, as in D24's `MemSet`. A function on lists descends to this quotient exactly when it takes equal values on every related pair. Its factor on the quotient is unique because every class has a representative. In Lean use the quotient eliminator with the respectfulness proof, then quotient induction for uniqueness. No function selecting representatives is required.
+
+[The Lean implementation](../KicsLean/Capsule.lean) uses `Quotient.lift` for membership and proves `MemSet.observe_dup` for every observer. Length fails on `[x]` and `[x,x]`. Length does descend through the finer permutation quotient used for bags. Forgetting a bag to a membership set is therefore well defined, and the multiplicity of a member cannot be recovered through that map in general. Apply the same test to a store before promising a canonical representation change. Lookup factors through lookup equality. Raw list length fails on a shadowed binding. To identify the quotient with a particular table type, also show that every valid table is realised and that equal observations determine the table.
 
 ## Proposed investigation
 
