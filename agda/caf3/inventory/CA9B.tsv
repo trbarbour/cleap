@@ -1,0 +1,24 @@
+# Step CA9B. ../gate.py explains the kinds.
+driver	ca9b/Main.agda	--cubical-compatible	the stores of step CA9B as a program
+driver	ca9b/MainQuotient.agda	--cubical --guardedness	control: a client on the quotient, compiled in the full Cubical mode
+library	ca9b/ca9b.agda-lib	name: cleap-agda-ca9b; include: ../src ../clients .; depend: cubical; flags: -W error
+core	clients/CA9B/Clients.agda	--safe --cubical-compatible
+core	clients/CA9B/Contract.agda	--safe --cubical-compatible
+core-root	clients/CA9B/Controls.agda	--safe --cubical-compatible
+core	clients/CA9B/Enumerations.agda	--safe --cubical-compatible
+core-root	clients/CA9B/Examples.agda	--safe --cubical-compatible
+core-root	clients/CA9B/Histories.agda	--safe --cubical-compatible
+core-root	clients/CA9B/Joint.agda	--safe --cubical-compatible
+core	clients/CA9B/Keys.agda	--safe --cubical-compatible
+core	clients/CA9B/Laws.agda	--safe --cubical-compatible
+core	clients/CA9B/Normal.agda	--safe --cubical-compatible
+provisional	clients/CA9B/Quotient.agda	--safe --cubical --guardedness	CA9B: stores as a quotient
+core	clients/CA9B/Script.agda	--safe --cubical-compatible
+core-root	clients/CA9B/ScriptProof.agda	--safe --cubical-compatible
+core	clients/CA9B/Stores.agda	--safe --cubical-compatible
+refused	test/refused/CA9B/AppendingIsLawful.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9B/ClientSeesState.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9B/LengthOfQuotient.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9B/QuotientWithoutSet.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9B/RawInverse.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9B/RunsQuotient.agda	--safe --cubical-compatible --guardedness	Agda must refuse it: InfectiveImport

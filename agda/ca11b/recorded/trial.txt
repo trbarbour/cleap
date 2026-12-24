@@ -1,0 +1,14 @@
+emitted: CA11B.Strict.strictly is strict; du_strictly_6: <1!P(ML,ML)><1!P(ML,ML)>
+emitted: CA10C.Postponed.postpone is waiting; du_postpone_6: <LP(ML,ML)><LP(ML,ML)>
+emitted: Kics.Runtime.join is strict; du_join_204: <1!P(ML,ML)><1!P(ML,ML)>
+1-freeze.patch: 144 modules in the core's mode are accepted
+emitted: CA11B.Strict.strictly is strict; du_strictly_6: <1!P(ML,ML)><1!P(ML,ML)>
+emitted: CA10C.Postponed.postpone is waiting; du_postpone_6: <LP(ML,ML)><LP(ML,ML)>
+emitted: Kics.Runtime.join is strict; du_join_204: <1!P(ML,ML)><1!P(ML,ML)>
+work: 8064 runs printed what was expected and forced it in the order that was expected; the runtime's own join was taken to be strict
+2-join.patch: 144 modules in the core's mode are accepted
+emitted: CA11B.Strict.strictly is strict; du_strictly_6: <1!P(ML,ML)><1!P(ML,ML)>
+emitted: CA10C.Postponed.postpone is waiting; du_postpone_6: <LP(ML,ML)><LP(ML,ML)>
+emitted: Kics.Runtime.join is waiting; du_join_204: <LP(ML,ML)><LP(ML,ML)>
+work: 8064 runs printed what was expected and forced it in the order that was expected; the runtime's own join was taken to be waiting
+trial: the runtime's join waits now, and the reference is as strict as before

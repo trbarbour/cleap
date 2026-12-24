@@ -1,0 +1,15 @@
+# Step CA10F. ../gate.py explains the kinds.
+driver	ca10f/Main.agda	--cubical-compatible	CA10F.Program as a program
+library	ca10f/ca10f.agda-lib	name: cleap-agda-ca10f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA10F/Closed.agda	--safe --cubical-compatible
+core-root	clients/CA10F/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA10F/Linked.agda	--safe --cubical-compatible
+support-root	clients/CA10F/Program.agda	--safe --cubical-compatible	forces the count and the sum while it consumes the answers; what ca10f/run.py measures
+core-root	clients/CA10F/Projected.agda	--safe --cubical-compatible
+core-root	clients/CA10F/Ranked.agda	--safe --cubical-compatible
+core-root	clients/CA10F/Workload.agda	--safe --cubical-compatible
+refused	test/refused/CA10F/AbsentFromCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10F/MappedIsLazy.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10F/PairFromTwoRuns.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10F/SharedByLoose.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10F/UnmarkedDraw.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError

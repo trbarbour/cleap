@@ -1,4 +1,4 @@
-# group: c
+# group: a
 . scripts/checks-lib.sh
 
 # Step I15.3 (doc/TASK-I15.md N5, N7): what the tree's files with a `module` header hide stays hidden, and the check

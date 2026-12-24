@@ -1,0 +1,202 @@
+phase,program,request,round,elapsed s,cpu s,process peak KiB,process peak is,launcher peak KiB,runtime held bytes,allocated bytes,live bytes,major collections
+check,MainSearchPlain,-,1,24.577446,24.605287,1458668,exact,1900,,,,
+generate Haskell,MainSearchPlain,-,1,1.536888,1.532190,235332,exact,1904,,,,
+GHC and linking,MainSearchPlain,-,1,5.978454,5.761949,261380,exact,1904,,,,
+check,MainSearchCertified,-,1,96.839399,96.919742,2071880,exact,1900,,,,
+generate Haskell,MainSearchCertified,-,1,3.200938,3.199229,296252,exact,1900,,,,
+GHC and linking,MainSearchCertified,-,1,10.327958,10.118305,296060,exact,1900,,,,
+check,MainSearchWithEvidence,-,1,94.922933,94.992506,2067556,exact,1904,,,,
+generate Haskell,MainSearchWithEvidence,-,1,5.266950,5.265708,466828,exact,1900,,,,
+GHC and linking,MainSearchWithEvidence,-,1,12.128609,11.928245,434676,exact,1904,,,,
+as shipped,MainSearchCertified,(empty),1,0.002494,0.002505,5412,exact,1904,,,,
+ordinary,MainSearchCertified,(empty),1,0.002495,0.002482,5516,exact,1904,6291456,73576,53240,1
+frequent collections,MainSearchCertified,(empty),1,0.002510,0.002490,5384,exact,1896,2097152,73576,53240,1
+as shipped,MainSearchWithEvidence,(empty),1,0.002424,0.002404,5544,exact,1900,,,,
+ordinary,MainSearchWithEvidence,(empty),1,0.002517,0.002571,5380,exact,1904,6291456,73576,53240,1
+frequent collections,MainSearchWithEvidence,(empty),1,0.002492,0.002496,5332,exact,1900,2097152,73576,53240,1
+as shipped,MainSearchPlain,(empty),1,0.002561,0.002526,5396,exact,1904,,,,
+ordinary,MainSearchPlain,(empty),1,0.002585,0.002562,5344,exact,1904,6291456,73576,53240,1
+frequent collections,MainSearchPlain,(empty),1,0.002574,0.002543,5376,exact,1916,2097152,73576,53240,1
+as shipped,MainSearchCertified,u 2 2,1,0.002560,0.002530,5568,exact,1916,,,,
+ordinary,MainSearchCertified,u 2 2,1,0.002552,0.002534,5664,exact,1900,6291456,76752,53240,1
+frequent collections,MainSearchCertified,u 2 2,1,0.002518,0.002526,5672,exact,1904,2097152,76752,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,1,0.002549,0.002534,5480,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 2 2,1,0.002527,0.002520,5500,exact,1916,6291456,76656,53240,1
+frequent collections,MainSearchWithEvidence,u 2 2,1,0.002494,0.002475,5432,exact,1900,2097152,76656,53240,1
+as shipped,MainSearchPlain,u 2 2,1,0.002507,0.002526,5476,exact,1900,,,,
+ordinary,MainSearchPlain,u 2 2,1,0.002536,0.002532,5552,exact,1900,6291456,76656,53240,1
+frequent collections,MainSearchPlain,u 2 2,1,0.002541,0.002507,5564,exact,1904,2097152,76656,53240,1
+as shipped,MainSearchCertified,u 600 600,1,0.297614,0.297790,15616,exact,1904,,,,
+ordinary,MainSearchCertified,u 600 600,1,0.293436,0.293638,15456,exact,1904,11534336,13387800,53240,1
+frequent collections,MainSearchCertified,u 600 600,1,0.418414,0.418680,14648,exact,1900,10485760,13389624,4434712,212
+as shipped,MainSearchWithEvidence,u 600 600,1,0.289770,0.289825,15664,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 600 600,1,0.291728,0.291904,15536,exact,1904,11534336,13387704,53240,1
+frequent collections,MainSearchWithEvidence,u 600 600,1,0.411756,0.412242,14436,exact,1900,10485760,13389528,4434696,212
+as shipped,MainSearchPlain,u 600 600,1,0.292382,0.292056,15548,exact,1904,,,,
+ordinary,MainSearchPlain,u 600 600,1,0.292898,0.293153,15572,exact,1896,11534336,13387704,53240,1
+frequent collections,MainSearchPlain,u 600 600,1,0.439218,0.439509,14352,exact,1900,10485760,13389528,4434696,212
+as shipped,MainSearchCertified,u 1500 1500,1,4.545263,4.547798,63948,exact,1904,,,,
+ordinary,MainSearchCertified,u 1500 1500,1,4.484578,4.487756,63964,exact,1904,60817408,122243712,22542976,4
+frequent collections,MainSearchCertified,u 1500 1500,1,9.949598,9.962181,59760,exact,1900,57671680,122243712,27150232,1327
+as shipped,MainSearchWithEvidence,u 1500 1500,1,4.320843,4.325172,63788,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 1500 1500,1,4.337021,4.338360,63864,exact,1904,60817408,122243616,22542976,4
+frequent collections,MainSearchWithEvidence,u 1500 1500,1,10.019159,10.023237,59756,exact,1904,57671680,122243616,27155848,1327
+as shipped,MainSearchPlain,u 1500 1500,1,4.383600,4.385284,63736,exact,1904,,,,
+ordinary,MainSearchPlain,u 1500 1500,1,4.339687,4.343224,63816,exact,1904,60817408,122243616,22542976,4
+frequent collections,MainSearchPlain,u 1500 1500,1,9.631232,9.638175,59804,exact,1904,57671680,122243616,27155848,1327
+frequent collections,MainSearchCertified,u 1500 1500,2,9.784393,9.793778,59936,exact,1904,57671680,122243712,27150232,1327
+ordinary,MainSearchCertified,u 1500 1500,2,4.550205,4.555446,63904,exact,1904,60817408,122243712,22542976,4
+as shipped,MainSearchCertified,u 1500 1500,2,4.463498,4.466012,63892,exact,1904,,,,
+frequent collections,MainSearchPlain,u 1500 1500,2,9.573806,9.589836,59676,exact,1916,57671680,122243616,27155848,1327
+ordinary,MainSearchPlain,u 1500 1500,2,4.268436,4.273746,63748,exact,1904,60817408,122243616,22542976,4
+as shipped,MainSearchPlain,u 1500 1500,2,4.297648,4.301955,63768,exact,1900,,,,
+frequent collections,MainSearchWithEvidence,u 1500 1500,2,9.607335,9.613363,59856,exact,1900,57671680,122243616,27155848,1327
+ordinary,MainSearchWithEvidence,u 1500 1500,2,4.311376,4.317390,63820,exact,1900,60817408,122243616,22542976,4
+as shipped,MainSearchWithEvidence,u 1500 1500,2,4.322063,4.326607,63912,exact,1900,,,,
+frequent collections,MainSearchCertified,u 600 600,2,0.418479,0.418945,14480,exact,1904,10485760,13389624,4434632,212
+ordinary,MainSearchCertified,u 600 600,2,0.293773,0.294055,15704,exact,1900,11534336,13387800,53240,1
+as shipped,MainSearchCertified,u 600 600,2,0.295149,0.295381,15704,exact,1916,,,,
+frequent collections,MainSearchPlain,u 600 600,2,0.412120,0.412310,14384,exact,1900,10485760,13389528,4434696,212
+ordinary,MainSearchPlain,u 600 600,2,0.292852,0.293042,15644,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchPlain,u 600 600,2,0.292247,0.292533,15388,exact,1916,,,,
+frequent collections,MainSearchWithEvidence,u 600 600,2,0.403536,0.403929,14308,exact,1916,10485760,13389528,4434696,212
+ordinary,MainSearchWithEvidence,u 600 600,2,0.284736,0.284811,15508,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchWithEvidence,u 600 600,2,0.286807,0.287007,15504,exact,1900,,,,
+frequent collections,MainSearchCertified,u 2 2,2,0.003068,0.003031,5668,exact,1904,2097152,76752,53240,1
+ordinary,MainSearchCertified,u 2 2,2,0.002701,0.002674,5572,exact,1904,6291456,76752,53240,1
+as shipped,MainSearchCertified,u 2 2,2,0.002826,0.002859,5544,exact,1904,,,,
+frequent collections,MainSearchPlain,u 2 2,2,0.002697,0.002667,5488,exact,1904,2097152,76656,53240,1
+ordinary,MainSearchPlain,u 2 2,2,0.002599,0.002599,5644,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchPlain,u 2 2,2,0.002572,0.002498,5600,exact,1900,,,,
+frequent collections,MainSearchWithEvidence,u 2 2,2,0.002658,0.002613,5544,exact,1916,2097152,76656,53240,1
+ordinary,MainSearchWithEvidence,u 2 2,2,0.002551,0.002510,5560,exact,1904,6291456,76656,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,2,0.002553,0.002469,5528,exact,1900,,,,
+frequent collections,MainSearchCertified,(empty),2,0.002460,0.002438,5564,exact,1904,2097152,73576,53240,1
+ordinary,MainSearchCertified,(empty),2,0.002547,0.002530,5516,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchCertified,(empty),2,0.002498,0.002478,5332,exact,1900,,,,
+frequent collections,MainSearchPlain,(empty),2,0.002447,0.002433,5360,exact,1900,2097152,73576,53240,1
+ordinary,MainSearchPlain,(empty),2,0.002423,0.002415,5604,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchPlain,(empty),2,0.002520,0.002509,5452,exact,1900,,,,
+frequent collections,MainSearchWithEvidence,(empty),2,0.002392,0.002374,5336,exact,1904,2097152,73576,53240,1
+ordinary,MainSearchWithEvidence,(empty),2,0.002441,0.002407,5456,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchWithEvidence,(empty),2,0.002590,0.002582,5548,exact,1900,,,,
+as shipped,MainSearchPlain,(empty),3,0.002439,0.002430,5440,exact,1904,,,,
+ordinary,MainSearchPlain,(empty),3,0.002585,0.002585,5396,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchCertified,(empty),3,0.002509,0.002500,5412,exact,1900,,,,
+ordinary,MainSearchCertified,(empty),3,0.002501,0.002480,5344,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchWithEvidence,(empty),3,0.002404,0.002401,5424,exact,1900,,,,
+ordinary,MainSearchWithEvidence,(empty),3,0.002466,0.002507,5344,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchPlain,u 2 2,3,0.002400,0.002379,5448,exact,1900,,,,
+ordinary,MainSearchPlain,u 2 2,3,0.002532,0.002508,5544,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchCertified,u 2 2,3,0.002569,0.002517,5592,exact,1900,,,,
+ordinary,MainSearchCertified,u 2 2,3,0.002490,0.002478,5604,exact,1900,6291456,76752,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,3,0.002565,0.002508,5480,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 2 2,3,0.003187,0.003381,5504,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchPlain,u 600 600,3,0.288513,0.288563,15544,exact,1904,,,,
+ordinary,MainSearchPlain,u 600 600,3,0.291148,0.291488,15536,exact,1904,11534336,13387704,53240,1
+as shipped,MainSearchCertified,u 600 600,3,0.290633,0.290839,15544,exact,1912,,,,
+ordinary,MainSearchCertified,u 600 600,3,0.299225,0.299376,15532,exact,1900,11534336,13387800,53240,1
+as shipped,MainSearchWithEvidence,u 600 600,3,0.285680,0.285878,15500,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 600 600,3,0.285730,0.285968,15488,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchPlain,u 1500 1500,3,4.273424,4.277129,63768,exact,1900,,,,
+ordinary,MainSearchPlain,u 1500 1500,3,4.262048,4.265899,63732,exact,1900,60817408,122243616,22542976,4
+as shipped,MainSearchCertified,u 1500 1500,3,4.488197,4.492034,63948,exact,1904,,,,
+ordinary,MainSearchCertified,u 1500 1500,3,4.484649,4.488960,63884,exact,1900,60817408,122243712,22542976,4
+as shipped,MainSearchWithEvidence,u 1500 1500,3,4.571823,4.575274,63708,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 1500 1500,3,4.317374,4.320080,63764,exact,1900,60817408,122243616,22542976,4
+ordinary,MainSearchPlain,u 1500 1500,4,4.354036,4.358837,63684,exact,1916,60817408,122243616,22542976,4
+as shipped,MainSearchPlain,u 1500 1500,4,4.341383,4.345630,63780,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 1500 1500,4,4.317797,4.321136,63892,exact,1904,60817408,122243616,22542976,4
+as shipped,MainSearchWithEvidence,u 1500 1500,4,4.346721,4.342732,63704,exact,1896,,,,
+ordinary,MainSearchCertified,u 1500 1500,4,4.564142,4.567140,63892,exact,1916,60817408,122243712,22542976,4
+as shipped,MainSearchCertified,u 1500 1500,4,4.485685,4.489463,63888,exact,1904,,,,
+ordinary,MainSearchPlain,u 600 600,4,0.374780,0.374877,15664,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchPlain,u 600 600,4,0.293101,0.293246,15524,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 600 600,4,0.288942,0.289104,15468,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchWithEvidence,u 600 600,4,0.286563,0.286721,15468,exact,1900,,,,
+ordinary,MainSearchCertified,u 600 600,4,0.298327,0.298430,15388,exact,1900,11534336,13387800,53240,1
+as shipped,MainSearchCertified,u 600 600,4,0.296277,0.296337,15424,exact,1904,,,,
+ordinary,MainSearchPlain,u 2 2,4,0.003194,0.003200,5640,exact,1904,6291456,76656,53240,1
+as shipped,MainSearchPlain,u 2 2,4,0.002894,0.002901,5556,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 2 2,4,0.002969,0.002746,5468,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,4,0.002693,0.002672,5700,exact,1904,,,,
+ordinary,MainSearchCertified,u 2 2,4,0.002776,0.002732,5656,exact,1900,6291456,76752,53240,1
+as shipped,MainSearchCertified,u 2 2,4,0.002670,0.002648,5532,exact,1900,,,,
+ordinary,MainSearchPlain,(empty),4,0.002825,0.002781,5348,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchPlain,(empty),4,0.002724,0.002693,5392,exact,1900,,,,
+ordinary,MainSearchWithEvidence,(empty),4,0.002808,0.002871,5416,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchWithEvidence,(empty),4,0.002634,0.002628,5404,exact,1900,,,,
+ordinary,MainSearchCertified,(empty),4,0.002764,0.002752,5428,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchCertified,(empty),4,0.002847,0.002824,5332,exact,1900,,,,
+as shipped,MainSearchWithEvidence,(empty),5,0.002555,0.002537,5492,exact,1904,,,,
+ordinary,MainSearchWithEvidence,(empty),5,0.002864,0.002844,5364,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchPlain,(empty),5,0.002700,0.002726,5392,exact,1916,,,,
+ordinary,MainSearchPlain,(empty),5,0.003062,0.003014,5392,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchCertified,(empty),5,0.002604,0.002613,5456,exact,1904,,,,
+ordinary,MainSearchCertified,(empty),5,0.002956,0.002887,5392,exact,1896,6291456,73576,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,5,0.002578,0.002607,5484,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 2 2,5,0.002633,0.002624,5520,exact,1896,6291456,76656,53240,1
+as shipped,MainSearchPlain,u 2 2,5,0.002751,0.002735,5476,exact,1900,,,,
+ordinary,MainSearchPlain,u 2 2,5,0.002698,0.002699,5544,exact,1904,6291456,76656,53240,1
+as shipped,MainSearchCertified,u 2 2,5,0.002834,0.002760,5572,exact,1900,,,,
+ordinary,MainSearchCertified,u 2 2,5,0.003666,0.003629,5624,exact,1916,6291456,76752,53240,1
+as shipped,MainSearchWithEvidence,u 600 600,5,0.298623,0.297969,15448,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 600 600,5,0.293833,0.293244,15468,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchPlain,u 600 600,5,0.294824,0.294483,15552,exact,1904,,,,
+ordinary,MainSearchPlain,u 600 600,5,0.294985,0.295250,15512,exact,1904,11534336,13387704,53240,1
+as shipped,MainSearchCertified,u 600 600,5,0.296133,0.296251,15600,exact,1900,,,,
+ordinary,MainSearchCertified,u 600 600,5,0.299465,0.299499,15420,exact,1900,11534336,13387800,53240,1
+as shipped,MainSearchWithEvidence,u 1500 1500,5,4.327852,4.329314,63716,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 1500 1500,5,4.334914,4.341022,63744,exact,1904,60817408,122243616,22542976,4
+as shipped,MainSearchPlain,u 1500 1500,5,4.274370,4.278774,63776,exact,1904,,,,
+ordinary,MainSearchPlain,u 1500 1500,5,4.268321,4.271256,63792,exact,1916,60817408,122243616,22542976,4
+as shipped,MainSearchCertified,u 1500 1500,5,4.516565,4.518525,64108,exact,1904,,,,
+ordinary,MainSearchCertified,u 1500 1500,5,4.481026,4.485302,64032,exact,1900,60817408,122243712,22542976,4
+ordinary,MainSearchWithEvidence,u 1500 1500,6,4.322622,4.325149,63744,exact,1900,60817408,122243616,22542976,4
+as shipped,MainSearchWithEvidence,u 1500 1500,6,4.329970,4.335235,63736,exact,1900,,,,
+ordinary,MainSearchCertified,u 1500 1500,6,4.457308,4.462087,63920,exact,1900,60817408,122243712,22542976,4
+as shipped,MainSearchCertified,u 1500 1500,6,4.516062,4.519573,64000,exact,1916,,,,
+ordinary,MainSearchPlain,u 1500 1500,6,4.285328,4.288418,63736,exact,1904,60817408,122243616,22542976,4
+as shipped,MainSearchPlain,u 1500 1500,6,4.361898,4.365916,63788,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 600 600,6,0.289092,0.289414,15544,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchWithEvidence,u 600 600,6,0.288389,0.288658,15688,exact,1900,,,,
+ordinary,MainSearchCertified,u 600 600,6,0.294679,0.294931,15420,exact,1904,11534336,13387800,53240,1
+as shipped,MainSearchCertified,u 600 600,6,0.299084,0.299402,15392,exact,1900,,,,
+ordinary,MainSearchPlain,u 600 600,6,0.295833,0.296036,15540,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchPlain,u 600 600,6,0.294889,0.295068,15496,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 2 2,6,0.003197,0.003185,5568,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,6,0.002888,0.002865,5592,exact,1900,,,,
+ordinary,MainSearchCertified,u 2 2,6,0.002869,0.002831,5604,exact,1904,6291456,76752,53240,1
+as shipped,MainSearchCertified,u 2 2,6,0.002696,0.002637,5776,exact,1900,,,,
+ordinary,MainSearchPlain,u 2 2,6,0.002691,0.002643,5540,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchPlain,u 2 2,6,0.002662,0.002691,5644,exact,1900,,,,
+ordinary,MainSearchWithEvidence,(empty),6,0.002642,0.002635,5412,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchWithEvidence,(empty),6,0.002590,0.002585,5396,exact,1900,,,,
+ordinary,MainSearchCertified,(empty),6,0.002604,0.002611,5300,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchCertified,(empty),6,0.002690,0.002816,5380,exact,1900,,,,
+ordinary,MainSearchPlain,(empty),6,0.002637,0.002660,5380,exact,1904,6291456,73576,53240,1
+as shipped,MainSearchPlain,(empty),6,0.002577,0.002573,5432,exact,1904,,,,
+as shipped,MainSearchCertified,(empty),7,0.002684,0.002629,5324,exact,1904,,,,
+ordinary,MainSearchCertified,(empty),7,0.002664,0.002627,5348,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchWithEvidence,(empty),7,0.002676,0.002704,5368,exact,1904,,,,
+ordinary,MainSearchWithEvidence,(empty),7,0.002692,0.002652,5396,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchPlain,(empty),7,0.002615,0.002578,5436,exact,1900,,,,
+ordinary,MainSearchPlain,(empty),7,0.002779,0.002841,5476,exact,1900,6291456,73576,53240,1
+as shipped,MainSearchCertified,u 2 2,7,0.002597,0.002559,5744,exact,1900,,,,
+ordinary,MainSearchCertified,u 2 2,7,0.002655,0.002643,5676,exact,1904,6291456,76752,53240,1
+as shipped,MainSearchWithEvidence,u 2 2,7,0.002640,0.002601,5528,exact,1904,,,,
+ordinary,MainSearchWithEvidence,u 2 2,7,0.002619,0.002633,5648,exact,1900,6291456,76656,53240,1
+as shipped,MainSearchPlain,u 2 2,7,0.002658,0.002571,5484,exact,1900,,,,
+ordinary,MainSearchPlain,u 2 2,7,0.002751,0.002758,5532,exact,1904,6291456,76656,53240,1
+as shipped,MainSearchCertified,u 600 600,7,0.293475,0.293655,15508,exact,1900,,,,
+ordinary,MainSearchCertified,u 600 600,7,0.292647,0.292897,15528,exact,1900,11534336,13387800,53240,1
+as shipped,MainSearchWithEvidence,u 600 600,7,0.288124,0.288242,15500,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 600 600,7,0.290013,0.290160,15596,exact,1904,11534336,13387704,53240,1
+as shipped,MainSearchPlain,u 600 600,7,0.296038,0.296300,15568,exact,1900,,,,
+ordinary,MainSearchPlain,u 600 600,7,0.292641,0.292679,15568,exact,1900,11534336,13387704,53240,1
+as shipped,MainSearchCertified,u 1500 1500,7,4.492431,4.496670,63984,exact,1900,,,,
+ordinary,MainSearchCertified,u 1500 1500,7,4.482106,4.487683,63888,exact,1904,60817408,122243712,22542976,4
+as shipped,MainSearchWithEvidence,u 1500 1500,7,4.329223,4.331471,63760,exact,1900,,,,
+ordinary,MainSearchWithEvidence,u 1500 1500,7,4.266835,4.272023,63828,exact,1912,60817408,122243616,22542976,4
+as shipped,MainSearchPlain,u 1500 1500,7,4.302916,4.308239,63712,exact,1904,,,,
+ordinary,MainSearchPlain,u 1500 1500,7,4.358376,4.361166,63768,exact,1904,60817408,122243616,22542976,4
