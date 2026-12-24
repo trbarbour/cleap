@@ -1,4 +1,4 @@
-import NatRecursion.Replay
+import NatRecursion.Transitions
 import NatRecursion.Candidate
 
 /-!
@@ -13,7 +13,8 @@ believes no list of what to check: the roots are what the modules declare.
    altered helper nor an altered pair of definitions that agree with each other can pass.
 2. **Kernel.** Each root and all it rests on are checked again from nothing (`replay`).
 3. **Baseline.** No declaration of the baseline may be missing or have another statement, and none may need an axiom
-   that it didn't need there. What the baseline doesn't have may use `propext` and `Quot.sound`.
+   that it didn't need there. What the baseline doesn't have may use `propext` and `Quot.sound`, but no whole module
+   may be new.
 
 Names that the compiler makes, for matchers and equations, move between versions. They are checked like all others,
 and a missing or changed one is counted apart (`auxiliary`). Such a name isn't enough: what has a place in the source,
@@ -70,10 +71,10 @@ def sameConstant (a b : ConstantInfo) : Bool :=
 
 /-- What is wrong with a constant of core, if anything. Not every constant of the tree need be in core: `none` for
 the release means that the tree has it from elsewhere. -/
-def coreFault (release : Source) (c : ConstantInfo) : Option String :=
+def coreFault (release : Source) (further : NameMap (List ConstantInfo)) (c : ConstantInfo) : Option String :=
   match release c.name with
   | none => some "isn't in the release's core"
-  | some r => if sameConstant c r then none
+  | some r => if sameConstant c r || ((further.find? c.name).getD []).any (sameConstant c) then none
     else if c.type != r.type || c.levelParams != r.levelParams then some "has another type than in the release"
     else some "has another body than in the release"
 
@@ -123,10 +124,31 @@ structure Judged where
   outcome : Outcome
   row : Row
   baseline : Option Row
-  /-- Its statement is the same text, and rests on a definition that isn't the baseline's. -/
+  /-- Its statement is the same text, and rests on a definition or type that isn't the baseline's. -/
   readOver : Bool
+  /-- The same, and on one that is neither convertible nor proved equal to the baseline's. -/
+  meansOther : Bool
   /-- Its statement rests on the operator under review, through definitions. -/
   restsOnReplaced : Bool
+
+/-- A theorem that somebody wrote or that one of our commands made, and none of those that Lean adds to a declaration of
+its own accord: parts of proofs, equations, the three laws of each constructor, and the equation of a type's recursion. -/
+def isClaim (src : Source) (written : Bool) (c : ConstantInfo) : Bool :=
+  let ofType := match c.name with
+    | .str (.str _ r) "eq" => r.startsWith "brecOn"
+    | .str k s => ["inj", "injEq", "sizeOf_spec"].contains s && (src k matches some (.ctorInfo _))
+    | _ => false
+  c matches .thmInfo _ && (written || !(looksMade c.name || ofType))
+
+/-- A definition or type that a root reaches and that isn't the baseline's. -/
+structure Definition where
+  name : Name
+  verdict : Verdict
+  /-- The change that this one is laid to; its own name if there is no other. -/
+  cause : Name
+  /-- How many of the roots have a statement that reaches it, and how many of these are claims (`isClaim`). -/
+  statements : Nat
+  claims : Nat
 
 structure Report where
   judged : Array Judged := #[]
@@ -135,8 +157,11 @@ structure Report where
   core : Array (Name × String) := #[]
   /-- In the baseline and not in the tree. The names are encoded, and the flag is for compiler-made ones. -/
   missing : Array (String × Bool) := #[]
-  /-- Definitions reached that aren't the baseline's. -/
-  definitions : Array Name := #[]
+  /-- Definitions reached that aren't the baseline's. They don't fail by themselves, since a new version changes many;
+  `ledger.py` compares them, with their hashes, with those that were looked at. -/
+  definitions : Array Definition := #[]
+  /-- Modules that declare something and of which the baseline says nothing. -/
+  newModules : Array Name := #[]
   state : State
 
 structure Input where
@@ -149,28 +174,49 @@ structure Input where
   /-- Has a place in the source (`isWritten`). -/
   written : Name → Bool
   roots : Array (Name × Name)
+  /-- Further proofs in the release of a lemma that it has. -/
+  further : NameMap (List ConstantInfo) := {}
   baseline : Std.HashMap String Row
   /-- Which modules are in question: a baseline row of another module isn't missed. -/
   baselineRows : Array Row
+  /-- The baseline's declarations themselves. A row only speeds up the search for a difference. -/
+  records : Std.HashMap Name Record
+  /-- For a definition of core, a theorem that it is equal to the baseline's; and where these theorems are. -/
+  laws : NameMap Name := {}
+  lawSource : Source := fun _ => none
 
 /-- What a statement means depends on the types and definitions it reaches, and on no proof. -/
 def meaning (src : Source) : Source := fun n => (src n).map fun
   | .thmInfo t => .axiomInfo { t with isUnsafe := false }
   | c => c
 
-/-- The definitions and types reached whose body or type isn't the baseline's, all whose meaning rests
-on one, and all whose meaning rests on the operator under review. -/
-def readOver (src : Source) (names : Array Name) (baseline : Std.HashMap String Row) :
-    Array Name × NameSet × NameSet :=
-  let (users, found) := graph (meaning src) names
-  let changed := found.filterMap fun c =>
+/-- The definitions and types reached that aren't the baseline's. A type is one unit: a change in any part of it, a
+constructor or a rule of its recursor, is a change of all of it (J3). What the baseline doesn't have can only be
+reached through something that is changed itself. -/
+def changedOf (found : Array ConstantInfo) (records : Std.HashMap Name Record) : Array Name :=
+  found.filterMap fun c =>
     if c matches .axiomInfo _ then none else
-    match baseline[encode c.name]? with
-    | none => none
-    | some b =>
-      let r := rowOf c .anonymous [] false
-      if r.body != b.body || r.statement != b.statement then some c.name else none
-  (changed, dependents users changed, dependents users #[replaced])
+    (records[c.name]?).bind fun b => if b.same (recordOf c) then none else some c.name
+
+/-- Everything that the baseline's versions of `changed` are made of. -/
+def partsOf (records : Std.HashMap Name Record) (changed : Array Name) : Array Name := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo := changed
+  let mut i := 0
+  while h : i < todo.size do
+    for e in ((records[todo[i]]?).map (·.terms)).getD [] do
+      for n in e.getUsedConstants do
+        unless seen.contains n do
+          seen := seen.insert n
+          todo := todo.push n
+    i := i + 1
+  return todo
+
+/-- Whether two declarations state the same. The statement of a theorem is all that its record has. -/
+def sameStatement (a b : Record) : Bool := a.levels == b.levels && a.terms.head? == b.terms.head?
+
+/-- What `Laws.lean` proves. -/
+def lawsOf : NameMap Name := ({} : NameMap Name).insert ``List.utf8Encode `NatRecursion.utf8Encode
 
 def policy : List String := [``propext, ``Quot.sound].map encode
 
@@ -197,7 +243,7 @@ def judge (i : Input) : IO Report := do
   let tree := if i.arm == .frozen then withChange i.tree else i.tree
   let (_, reached) := graph tree names
   let core := (operatorFault i.arm i.tree i.release).toArray.map (replaced, ·) ++ reached.filterMap fun c =>
-    if i.isCore c.name && c.name != replaced then (coreFault i.release c).map (c.name, ·) else none
+    if i.isCore c.name && c.name != replaced then (coreFault i.release i.further c).map (c.name, ·) else none
   let state ← replay tree names
   -- The kernel makes the constructors and recursors itself. The tree's must be those.
   let made := reached.filterMap fun c =>
@@ -207,27 +253,71 @@ def judge (i : Input) : IO Report := do
     | none => none
   let reach := reaching (state.kenv.find? ·) names
   let refused : NameSet := state.refused.foldl (·.insert ·.1) {}
-  let (definitions, over, under) := readOver tree names i.baseline
+  let (users, found) := graph (meaning tree) names
+  let changed := changedOf found i.records
+  -- The laws are checked like the roots, on the constants of the tree where it has them. One with an axiom that a
+  -- root couldn't have isn't used.
+  let withLaws : Source := fun n => (tree n).or (i.lawSource n)
+  let proved ← i.laws.foldlM (fun s _ law => visit withLaws (unitOf withLaws law) s) state
+  let lawAxioms := reaching (proved.kenv.find? ·) (i.laws.toList.map (·.2)).toArray
+  let laws := i.laws.foldl (fun (m : NameMap Name) n law =>
+    if proved.done.contains law && (axiomsOf lawAxioms law).all fun a => policy.contains (encode a) then m.insert n law
+    else m) {}
+  -- An old definition may be made of constants that no root uses any more, and that the release still has.
+  let all : Source := fun n => (withLaws n).or (i.release n)
+  let parts ← (partsOf i.records changed).foldlM (fun s n => visit all (unitOf all n) s) proved
+  let verdicts ← compare parts.kenv i.records laws changed
+  let statements := i.roots.filterMap fun (n, _) => (tree n).map fun c =>
+    (n, isClaim tree (i.written n) c, c.type.getUsedConstants)
+  -- What each statement needs of its levels, where a type has moved to another universe.
+  let changedSet : NameSet := changed.foldl (·.insert ·) {}
+  let moved := changed.foldl (fun (m : NameMap (Level × Level)) n =>
+    match (i.records[n]?, tree n) with
+    | (some old, some new) => match movedSorts old (recordOf new) with | some s => m.insert n s | none => m
+    | _ => m) {}
+  let needing : Needing :=
+    { record := fun old n => if old then i.records[n]? else (tree n).map recordOf, changed := changedSet, moved }
+  let needsOfRoot : NeedM (NameMap (List Name)) := i.roots.foldlM (init := {}) fun m (n, _) => do
+    let some c := tree n | return m
+    let r := recordOf c
+    let needs ← needsOf (fun k => (needing.record false k).map (·.levels)) (needing.of false) (usesIn (r.terms.take 1))
+    return if needs.isEmpty then m else m.insert n (needs.map (·.1)).eraseDups
+  let needs : NameMap (List Name) := if moved.isEmpty then {} else (needsOfRoot.run {}).1
+  let definitions := changed.map fun name =>
+    let (verdict, cause) := verdicts.getD name (.incomparable "not looked at", name)
+    let on := dependents users #[name]
+    let resting := statements.filter fun (_, _, uses) => uses.any on.contains
+    -- For a type in another universe, only the claims that use it where that matters.
+    let resting' := if verdict == .moved then resting.filter fun (n, _) => ((needs.find? n).getD []).contains name else resting
+    { name, verdict, cause, statements := resting.size, claims := (resting'.filter (·.2.1)).size : Definition }
+  let over := dependents users changed
+  let other := dependents users (definitions.filterMap fun d => if d.verdict.keeps || d.verdict == .moved then none else some d.name)
+  let under := dependents users #[replaced]
   let mut judged := #[]
   for (n, m) in i.roots do
     let some c := tree n | continue
-    let row := rowOf c m (axiomsOf reach n) (i.written n)
+    let record := recordOf c
+    let row := rowOf c record.hash m (axiomsOf reach n) (i.written n)
     let old := i.baseline[row.name]?
     let budget := (old.map (·.axioms)).getD policy
     let outcome : Outcome :=
       if refused.contains (unitOf tree n) then .refused
       else if (state.kenv.find? n).isNone then .blocked
-      else if old.any (·.statement != row.statement) then .changed
+      else if old.isSome && !(i.records[n]?).any (sameStatement record) then .changed
       else if row.axioms.any (!budget.contains ·) then if old.isSome then .gains else .newGains
       else if old.isSome then .kept else .newName
     judged := judged.push { name := n, module := m, outcome, row, baseline := old
                             auxiliary := looksMade n && !row.written && !old.any (·.written)
                             readOver := c.type.getUsedConstants.any over.contains
+                            meansOther := c.type.getUsedConstants.any other.contains || needs.contains n
                             restsOnReplaced := c.type.getUsedConstants.any under.contains }
   let have_ : Std.HashSet String := judged.foldl (·.insert ·.row.name) {}
   let missing := i.baselineRows.filterMap fun r =>
     if have_.contains r.name then none else some (r.name, looksMade (decode r.name) && !r.written)
-  return { judged, core := core ++ made, missing, definitions, state }
+  let known : Std.HashSet String := i.baselineRows.foldl (·.insert ·.module) {}
+  let newModules := (i.roots.foldl (fun (s : NameSet) r => s.insert r.2) {}).toArray.filter
+    fun m => !known.contains (encode m)
+  return { judged, newModules, core := core ++ made, missing, definitions, state }
 
 /-- An auxiliary with another statement, or that is gone, is a matter of numbering. It must still pass the rest. -/
 def Judged.passes (j : Judged) : Bool :=
@@ -235,6 +325,7 @@ def Judged.passes (j : Judged) : Bool :=
     policy.contains a || (j.baseline.any (·.axioms.contains a)))
 
 def Report.passes (r : Report) : Bool :=
-  r.core.isEmpty && r.state.failed.isEmpty && r.judged.all (·.passes) && r.missing.all (·.2) && !r.judged.isEmpty
+  r.core.isEmpty && r.state.failed.isEmpty && r.judged.all (·.passes) && r.missing.all (·.2) && r.newModules.isEmpty
+    && !r.judged.isEmpty
 
 end NatRecursion

@@ -524,6 +524,19 @@ def introsCarried (g : MVarId) (note : Bool) : MetaM MVarId := do
     g ← g.rename x (walkName k)
   return g
 
+/-- Applies a lemma to a goal of the walk. A monotonicity goal below a constructor names the type's own order
+(`N.L.Approx a b`), and a lemma about every order (`ApproxOrder.le`) can't find the type there; where the lemma doesn't
+apply, the goal is restated with the class, which is the same proposition (step G17.1). -/
+def applyWalk (m : Mode) (g : MVarId) (ty e : Expr) : MetaM (List MVarId) := do
+  let cfg : ApplyConfig := { synthAssignedInstances := true, allowSynthFailures := false }
+  unless m == .mono && !ty.isAppOf ``KicsLean.ApproxOrder.le && ty.getAppNumArgs == 2 do return ← g.apply e cfg
+  let s ← saveState
+  try g.apply e cfg
+  catch _ =>
+    s.restore
+    let g' ← g.withContext do g.change (← mkAppM ``KicsLean.ApproxOrder.le #[ty.appFn!.appArg!, ty.appArg!])
+    g'.apply e cfg
+
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
   if fuel == 0 then return false
@@ -583,7 +596,7 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   for c in matching ++ fallback do
     let s ← saveState
     try
-      let subgoals ← g.apply c.term { synthAssignedInstances := true, allowSynthFailures := false }
+      let subgoals ← applyWalk m g ty c.term
       let mut ok := true
       for sg in subgoals do
         unless ← walk m lemmas (fuel - 1) sg do ok := false; break

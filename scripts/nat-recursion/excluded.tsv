@@ -5,3 +5,5 @@ Audit.InventoryMain	declares `main`, as Bench does, and an environment holds one
 BenchY4	declares `main`, as Bench does, and an environment holds one
 CleapCompat.Without	declares the names of CleapCompat.With, without the notation under test
 Experiments	early trials, in no audit; they don't build on 4.37.1 (REPORT-I17B section 5)
+AuditFixtures.ClassicalComments	text for the check of the sources; no target compiles it
+AuditFixtures.ClassicalText	text for the check of the sources; no target compiles it

@@ -1,0 +1,4 @@
+Cleap.Bridge.G17Tests.besideFailure.keyCons: inapplicable: a query without a supply
+Cleap.Bridge.G17Tests.leftFails.keyCons: inapplicable: a query without a supply
+Cleap.Bridge.G17Tests.nested.L: missing proof: no key lemmas: a pair with a pair field
+Cleap.Bridge.G17Tests.rightFails.keyCons: inapplicable: a query without a supply

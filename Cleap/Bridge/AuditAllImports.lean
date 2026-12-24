@@ -113,6 +113,7 @@ import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.OpenedPair
+import Cleap.Bridge.E5Fixtures.Projections
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5Fixtures.SeveralGuards
@@ -145,6 +146,7 @@ import Cleap.Bridge.G15Pairs
 import Cleap.Bridge.G16Demand
 import Cleap.Bridge.G16Matches
 import Cleap.Bridge.G16Several
+import Cleap.Bridge.G17Tests
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
