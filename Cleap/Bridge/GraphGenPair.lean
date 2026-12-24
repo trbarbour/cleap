@@ -303,10 +303,17 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
       (← `(KicsLean.Graph.GraphCovers
         (Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub))) $(id `graph)
         (Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView)))
-      (← `(Cleap.Bridge.Graph.graphCovers_of_readers $(id `envReads) $schS $(mkCIdent hR) $(mkCIdent hL)
-        $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
-        $(jp.hP)
-        $(g.sG) $(jp.sR) (Cleap.Bridge.PairEnvJoint.Keeps.of $(g.cG) $(jp.cR))))
+      (← if let some sc := jp.scope? then do
+          let T : Term ← `(Cleap.Bridge.Graph.Tele.nil)
+          `(Cleap.Bridge.Graph.graphCovers_of_tele_scoped $(id `envReads) $T $schS $(mkCIdent hR) $(mkCIdent hL)
+            $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
+            (fun n₀ σ₀ ρ _ h₀ ho _ => Cleap.Bridge.Graph.realise_tele $(id `envReads) $T (by decide)
+              (by decide) (by decide) n₀ σ₀ ρ h₀ ho)
+            (Y := $(sc.roots)) (by decide) $(← jp.lateScoped g sc))
+        else `(Cleap.Bridge.Graph.graphCovers_of_readers $(id `envReads) $schS $(mkCIdent hR) $(mkCIdent hL)
+          $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
+          $(jp.hP)
+          $(g.sG) $(jp.sR) (Cleap.Bridge.PairEnvJoint.Keeps.of $(g.cG) $(jp.cR))))
   catch
     | .error ref msg => throw (.error ref
         m!"{coversCmd}: the coverage of `{q}` from the joint readers (`{gcName}`) failed:{indentD msg}")
@@ -753,7 +760,16 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
   -- Step G14.2 (Y4): the program, also for a query without a supply.
   let P ← claimProgram q
   let schS := mkCIdent sched
-  let gcPf ← if !jp.opened.isEmpty then do
+  let gcPf ← if let (some sc, some g) := (jp.scope?, jp.guard?) then do
+    -- Step G17.2: an unknown behind a guard gets the source's value on its own root, so the roots in scope are kept
+    -- and not the valuation.
+    let T ← teleTerm privs
+    `(Cleap.Bridge.Graph.graphCovers_of_tele_scoped $(id `envReads) $T $schS $(mkCIdent hR) $(mkCIdent hL)
+        $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
+        (fun n₀ σ₀ ρ _ h₀ ho _ => Cleap.Bridge.Graph.realise_tele $(id `envReads) $T (by decide)
+          (by decide) (by decide) n₀ σ₀ ρ h₀ ho)
+        (Y := $(sc.roots)) (by decide) $(← jp.lateScoped g sc))
+  else if !jp.opened.isEmpty then do
     -- Step G15.1: the program has its values from fuel 1 on.
     let T ← teleTerm privs
     let hk ← match jp.guard? with

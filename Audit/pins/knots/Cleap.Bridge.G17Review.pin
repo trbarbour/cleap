@@ -1,0 +1,12 @@
+Cleap.Bridge.G17Review.level.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.G17Review.level.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.G17Review.levelN.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.G17Review.levelN.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.G17Review.turn.A1.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.turn.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.turnN.A1.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.turnN.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.under.A1.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.under.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.underN.A1.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
+Cleap.Bridge.G17Review.underN.L: internal 2 over future frames; public: fixed, fixed; a call site uses a proper extension
