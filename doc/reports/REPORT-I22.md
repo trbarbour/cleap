@@ -56,8 +56,20 @@ An example that runs a search in the kernel needs the bodies of `Search`. Such e
 
 ## 5. What an edit rebuilds (T1)
 
-T1_TABLE
+*Being measured: a private proof, a public law and a private body of `Search`, before and after, each from a real rebuild. The table comes with this pull request's last commit, before it lands.*
+
+What is certain already is the reason why no figure can be better yet. Lake builds a module again when a file that it read has changed. A client without a `module` header reads the private part of every module that it imports, so an edit of a hidden body still reaches it.
 
 ## 6. Tests
 
-T3_TEXT
+- **T2:** two lines in `scripts/import-bounds.txt`. The control puts the import back into `Meaning`, and the check names both files.
+- **T3, part 1:** 105,229 constants of 746 modules compared with main by name, module, type and axioms. One moved, `KicsLean.Program`; none is lost or new, and nothing else differs.
+- **T3, parts 2 and 3,** against the same main:
+  - No constant that a person wrote has another type, and none has other axioms.
+  - Lost is `CleapLibraryModule.KicsLean.SortCounterexample.runtime`, the marker of a library module, since the file is an example now.
+  - Moved are the examples of section 3, and `Sem.map_value`, `map_fail` and `map_cut` from `Equality` to `Meaning`.
+  - New are the laws, `Passes`, the test clients, and ten private lemmas of `Equality`.
+  - Lean's own auxiliaries differ, as after any new proof: matchers, equation lemmas and `simp` lemmas. One of them, the equation `N.L.bindK.eq_def` that Lean makes in `PairUnify`, names a matcher that has another name now.
+- **T4:** `Cleap/Tests/I22Client.lean` proves by the laws alone and is refused a hidden body, for each of the three files, with the message pinned. `Cleap/Tests/I22Run.lean` runs the code. `scripts/module_chain.py` makes five more edits: a hidden body or a proof of any of the three files rebuilds its own module and at most the client that runs the code, a public law everything above it.
+- **N5:** the full build of all clients, `lake test`, coverage and inventory pass. No file above the three needed a new proof.
+
