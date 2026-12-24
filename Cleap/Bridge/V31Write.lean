@@ -1,13 +1,12 @@
-import Cleap.Bridge.V24Checker
-import Cleap.Bridge.V31Templates
+import Cleap.Bridge.V27Write
 
 /-!
 # Cleap.Bridge.V31Write: a unit written from the templates (step V31, item 2)
 
 doc/TASK-LEAN-AFTER-476.md, V31. `write` gives what `V29Write.write` gives, and elaborates nothing: it takes the
 values of the definitions of `Cleap.Bridge.V31Templates` and puts constants, types and numbers in the places of their
-parameters. So nothing that is in scope where it runs can change what a form of the class means. Test-only:
-production has the writer of step V29.
+parameters. So nothing that is in scope where it runs can change what a form of the class means. **Trusted**: it is the
+writer of the filter class since step V33 (`V24Checker.filterClass`).
 
 **What it is given.** The names of the unit's functions. The spelling of the types that the unit's two functions
 declare for a supply, a predicate and a list (`Spelling`): these stand at binders of the fuel function's arms, and
@@ -20,28 +19,8 @@ namespace Cleap.Bridge.V31Write
 open Lean Meta
 open Cleap.Bridge.V23Term
 open Cleap.Bridge.V24Decide (Subject)
+open Cleap.Bridge.V33Statement (template fill)
 open Cleap.Meta.PairGen (G3Function G3Written asWritten)
-
-/-- The module whose definitions are the templates. -/
-def home : Name := `Cleap.Bridge.V31Templates
-
-/-- The templates' module by name; its namespace is the same. -/
-def named (n : Name) : Name := home ++ n
-
-/-- **The value of a template**: of a definition of that module and of no other, without universe parameters. -/
-def template (n : Name) : MetaM Expr := do
-  let env ← getEnv
-  let some (.defnInfo ci) := env.find? n | throwError "there is no template `{n}`"
-  unless (env.getModuleIdxFor? n).bind (env.header.moduleNames[·]?) == some home do
-    throwError "`{n}` is not a definition of `{home}`"
-  unless ci.levelParams.isEmpty do throwError "the template `{n}` has universe parameters"
-  return ci.value
-
-/-- A template at its first parameters. There are at least so many. -/
-def fill (n : Name) (args : Array Expr) : MetaM Expr := do
-  let e ← template n
-  unless args.size ≤ e.getNumHeadLambdas do throwError "`{n}` has fewer parameters than {args.size}"
-  return e.beta args
 
 /-! ## The spelling of types -/
 
@@ -99,7 +78,7 @@ structure Names where
   M : Name
   MG : Name
 
-/-- The names of a unit's functions, as `V29Write.write` derives them. -/
+/-- The names of a unit's functions, as the lifter names them. -/
 def namesOf (u : Subject) : MetaM Names := do
   let .str m "L" := u.matcher | throwError "the matcher `{u.matcher}` is not a lifted one"
   return { L := u.unit ++ `L, G := u.G, M := u.matcher, MG := m ++ `G }
@@ -227,7 +206,7 @@ def writeArm (N : Names) (term table : Expr) : MetaM Expr := do
       throwError "the table handed over has an operation that doesn't use each of its results once"
     mkLambdaFVars P.xs (← arm P T 0 .nil .nil e)
 
-/-- **The unit, written from the templates.** -/
+/-- **The unit, written from the templates. Trusted.** -/
 def write (u : Subject) (term table : Expr) : MetaM G3Written := do
   let N ← namesOf u
   return { arm := ← writeArm N term table
