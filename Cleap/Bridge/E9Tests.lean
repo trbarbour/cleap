@@ -8,6 +8,8 @@ import Cleap.Bridge.G6Tests
 import Cleap.Bridge.R1Tests
 import Cleap.Bridge.E5Fixtures
 import Cleap.Bridge.E10Tests
+-- A bridge without entry points (step C6), for the check that every bridge module is seen here (J3).
+import Cleap.Bridge.TraceValues
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
