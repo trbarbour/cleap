@@ -242,11 +242,10 @@ def build(base: str, lean: Change, agda: Change, cwd: str | None = None) -> str 
 
 
 def bind(base: str, pair: Eligible, tip: str, cwd: str | None = None) -> Binding:
-    """Refuses, by an assertion, a tip that isn't exactly the base and the two heads, or a tree whose run would leave a
-    suite out."""
-    first = integrate.git("rev-parse", f"{tip}^1", cwd=cwd)
-    parents = integrate.git("rev-parse", f"{first}^1", f"{first}^2", f"{tip}^2", cwd=cwd).split()
-    assert parents == [base, pair.lean.head, pair.agda.head], "the tip has other parents"
+    """Refuses, by an assertion, a tip that isn't exactly git's own merge of the base and the two heads, or a tree whose run
+    would leave a suite out. `build` gives one commit for the same inputs, so making it again compares every content,
+    parent and message, those of the merge in between included."""
+    assert tip == build(base, pair.lean, pair.agda, cwd=cwd), "the tip isn't the merge of the base and the two heads"
     changed = integrate.tree_diff(base, tip, cwd=cwd)
     assert changed == pair.lean.files | pair.agda.files, "the tip changes other paths than the two changes"
     assert change_routes.suites_for("pull_request", changed) == change_routes.EVERYTHING, "a suite would be left out"

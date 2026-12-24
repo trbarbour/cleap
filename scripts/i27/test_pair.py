@@ -315,6 +315,14 @@ def test_binding(w: World) -> None:
     refused(str(pair.build(w.base, w.agda, w.lean, cwd=w.path)))     # the other order
     extra = commit(w.path, w.binding.tip, {"Cleap/E.lean": "e\n"})
     refused(git(w.path, "commit-tree", f"{extra}^{{tree}}", "-p", f"{w.binding.tip}^1", "-p", w.agda.head, "-m", "x"))   # an edit
+    # An edit of a path that a change touches anyway, in the last merge or in the one before it.
+    first = git(w.path, "rev-parse", f"{w.binding.tip}^1")
+
+    def edited(merge: str, second: str, onto: str) -> str:
+        tree = git(w.path, "rev-parse", commit(w.path, merge, {"Cleap/L.lean": "edited\n"}) + "^{tree}")
+        return git(w.path, "commit-tree", tree, "-p", onto, "-p", second, "-m", "x")
+    refused(edited(w.binding.tip, w.agda.head, first))
+    refused(git(w.path, "commit-tree", w.binding.tree, "-p", edited(first, w.lean.head, w.base), "-p", w.agda.head, "-m", "x"))
     refused(w.binding.tip, pair.Eligible(replace(w.lean, review=None), w.agda))
     refused(w.binding.tip, pair.Eligible(w.lean, replace(w.agda, review=Review("e" * 40, True, ""))))
 
