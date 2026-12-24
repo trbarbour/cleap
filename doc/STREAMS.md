@@ -36,7 +36,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Foundations and upstream
 
-The first two items are done; the third exists as an [unsent draft](DRAFT-I17C-UPSTREAM.md), which would now lead with the one changed line of step I17D. [Step I17E](reports/REPORT-I17E.md) is done, and there is no current assignment.
+The first two items are done; the third exists as an [unsent draft](DRAFT-I17C-UPSTREAM.md), which would now lead with the one changed line of step I17D. [Step I17E](reports/REPORT-I17E.md) is done, and there is no current assignment. What its judge does is where a comparison of versions starts: what there is to judge comes from the sources; declarations are compared whole; a text that is the same counts as the same only if all that it is made of is; and each open case is listed by name. Its result holds for the revision that it was run on, and a port repeats it.
 
 1. Have a reviewer independent of the implementation reproduce the I17B example, inspect the declaration mapping and negative controls, reconcile the claimed coverage with the inventory and identify what was actually rerun. Review the four open findings and proposals P1–P4 separately. Leave production unchanged.
 2. Use the approved I17C brief once available. Separate replay against the earlier constructive foundation from justification in the restricted 4.38 kernel. Produce a standalone example and a deliberate refusal. A reproducible obstruction in 4.38 is worth reporting alongside a 4.37 success.
