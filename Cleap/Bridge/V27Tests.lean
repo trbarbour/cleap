@@ -102,14 +102,15 @@ def concealing (op : Expr → MetaM Expr) (e : Tm [] [] .list) : MetaM G3Checker
       let two := V23Arm.OpTab.mk #[] #[← op α] #[← etaExpand (mkApp (mkConst ``V21Twin.glue) α)]
       mkLambdaFVars #[α, xs[1]!, h] (F.quoteOps two)
   let refl (e : Expr) : MetaM Expr := mkEqRefl e
-  let pf ← mkAppM ``And.intro #[← refl term, ← mkAppM ``And.intro #[← refl table, ← refl (mkConst u.G)]]
+  let pf ← mkAppM ``And.intro #[← refl term, ← mkAppM ``And.intro #[← refl table,
+    ← mkAppM ``And.intro #[← refl (mkConst u.G), ← refl (mkConst (u.unit ++ `L))]]]
   let thm := `Cleap.Bridge.V27Tests.hidden
   let ty ← inferType pf
   addDecl (.thmDecl { name := thm, levelParams := [], type := ty, value := pf })
   Cleap.Meta.recordGeneratedProofs #[thm]
   return {
     obligation := fun G => return { term, table, sites := ← sitesOf G, statement := ty }
-    write := fun _ => V28Write.write u
+    write := fun _ => V29Write.write u
     propose := fun _ => return thm }
 
 /-- `fun r => glue r r`, or `fun r => r`. -/

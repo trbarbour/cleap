@@ -1,0 +1,3 @@
+# Step V29 (doc/TASK-V29.md): the rest of a unit of refusal G3's exception, written and compared.
+Cleap/Bridge/V29Tests.lean
+Cleap/Bridge/V29Write.lean
