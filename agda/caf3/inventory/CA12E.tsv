@@ -1,0 +1,16 @@
+# Step CA12E: derived translations of matches whose step chooses nothing.
+core-root	clients/CA12E/Compare.agda	--safe --cubical-compatible
+core-root	clients/CA12E/Derived.agda	--safe --cubical-compatible
+core-root	clients/CA12E/Meaning.agda	--safe --cubical-compatible
+core-root	clients/CA12E/Neighbours.agda	--safe --cubical-compatible
+core-root	clients/CA12E/Produce.agda	--safe --cubical-compatible
+core-root	clients/CA12E/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA12E/Quiet.agda	--safe --cubical-compatible
+refused	test/refused/CA12E/AlteredStep.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/ChoiceInStep.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/IndirectChoice.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/MovingArgument.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/OrdinaryCertificate.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/StrayCall.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/ThreeArguments.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12E/WrongPredecessor.agda	--safe --cubical-compatible	(the reason)

@@ -15,6 +15,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 3. CA11F's program is `CA11F.Program`, under `clients/`, since the audit looks for safe modules there | `agda/caf5/migrate.py move` of step CAF5, at `08727da` | `ca11f/resume.py check` and `support`; two controls below |
 | 4. The waiting `join` can be chosen: `CA11J.Engines` names an engine by store and `join`, and `reference` is the list with the strict `join` | Tim's decision on REPORT-CA10J, section 7; `doc/REVIEW-AGDA-DURING-502.md`, section 3 | `CA11J.Certified`: one result, one certificate and a map that keeps derivations, for all engines; `test/refused/CA11J/OtherOccurrence`; `ca11j/engines.py` |
 | 5. CA11C's store with compressed paths can be chosen too. The plain trie stays for comparison | Tim's choice of 24 December | The theorems of `CA11J.Certified` for it; `CA11J.Compressed`; `ca11j/engines.py` |
+| 6. One rule for a call with any number of arguments: `Link.Spine`, which `Link.Derive` uses for every call | REPORT-CA12F, section 8 | `Coverage`, whose translations are all derived with it; CA12F's `Cases`, `Faults`, `arity.py` |
+| 6. The shared examples have a call with three arguments (`slots`, `slotted`) and a binding inside a binding that reads the outer or the inner variable (`outerOfTwo`, `innerOfTwo`), and bindings of plain parameters (`rebound`), each with a source term written by hand in `Agreement` | REPORT-CA12F, section 8; REPORT-CA12H, section 8; CA13F (#549) | `ca12f/faults.sh`, `ca12h/replay.sh faults`: faults that the library's evidence accepted are refused there |
 
 ## Decisions, and what was rejected
 
@@ -37,6 +39,14 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **The types can't say which `join` waits.** All are equal by `refl`. `ca11j/engines.py` compares what is allocated until the first answer with what the whole run's status needs.
 
 **The compressed store has a reader of its own.** The certificate in `CA11J.Certified` is carried along an equation of outcomes, so it says nothing of how this search went. `CA11J.Compressed` reads a position by the walk that the search itself made, with its own store at each choice, and proves that both readers agree. The squares of CA11D (more fuel, the other order) follow for it. The proof is that of `CA11D.Operational` with the other store. I didn't make one proof for both: the two searches are separate recursive functions, so a common one would take each of their equations as a premise.
+
+**The rule for calls is a module of its own.** CA12F proposed to put it into `Link.Places`. It needs the arithmetic of positions, which no reader of the other rules needs. `Link.Places` keeps its rules for none, one and two arguments: handwritten translations use them, and `Link.Spine` proves that they are its first three cases.
+
+**The core proof reaches one module more.** `Search.Consumer` reaches the examples' translations, and so `Link.Spine`. It is in the verified core, and `agda/expected/core-imports.txt` names it.
+
+**CA12F's macro and its refusal are gone.** `derive-any` was a copy of `derive` with the new case, and `LibraryArity` recorded that `derive` stopped at two arguments. `CA12F.Spine` hands the library's names on.
+
+**CA12E's quiet rules stay where they are.** On a copy, a call of `slots` whose arguments are calls of `less`, `weigh` and `below`, with the translations that CA12E derives, is proved by `derive`. The other way round, a step that calls a function of three arguments, CA12E's producer still refuses, since it has its own case for arguments. That belongs to adopting the quiet rules, which its report proposes as a change of its own.
 
 **The class of a module is what its step says, and not what it would pass.** `gate.py propose` calls each safe module core. Fourteen are support by their own reports, and most of these would pass as core too. They read requests, print or count for a measurement. As support they can't come to be under a proof.
 
@@ -65,3 +75,10 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 4 | `ca11j/engines.py` | 1,229 runs on five names for four engines. First answer of `triangle 128`: 20.76 MB (list) and 73.02 (trie) when strict, 0.13 when waiting |
 | 5 | `ca11j/engines.py` | 1,719 runs on seven names for six engines. First answer of `triangle 128` with compressed paths: 76.27 MB when strict, 0.13 when waiting |
 | 5 | `check.sh`, all seven parts; `gate.py check`; `ca11j/frozen.py` | All passed. The probe covers 14 strict engines, which are as strict as before |
+| 6 | `Coverage`, `Agreement` and CA12F's modules, on change 5 merged with CA12E, CA12F and CA12H | Accepted |
+| 6 | `ca12f/faults.sh` | Both faults accepted by replay, refused in `Coverage` at `slotted` |
+| 6 | `ca12f/arity.py` | The counts of its formula at arities 1 to 16, with the library's `derive` |
+| 6 | CA13F's fault `inlined` (at `21aac6d5`) on a copy | Accepted by replay, refused in `Agreement` at `rebound`. The whole check of #500 accepted it |
+| 6 | `ca12h/replay.sh` | All four faults as recorded: both shifted uses are accepted by replay and refused in `Agreement` |
+| 6 | `check.sh`, all seven parts, in four runs | Passed |
+| 6 | `gate.py check`, with lines for CA12E, CA12F, CA12H and `Link.Spine` | Passed: 153 core roots, 17 support roots, 224 modules reached |

@@ -186,6 +186,27 @@ rankedLastᴸ : ((s : Supply) → Pairᴸ)
 rankedLastᴸ s = shareᴸ (coinᴸ (left (left s)))
                 (λ x → pairᴸ (upToᴸ (left (left (right s))) (sucᴸ x)) x)
 
+slotsᴸ : ((s : Supply) (n n₁ n₂ : Natᴸ) → Pairᴸ)
+slotsᴸ s a b c = pairᴸ a
+                 ((left (left (right s)) +ᴸ b)
+                  (twiceᴸ (left (left (right (right (left (right s)))))) c))
+
+slottedᴸ : ((s : Supply) → Pairᴸ)
+slottedᴸ s = slotsᴸ (left s) (coinᴸ (left (left (right s))))
+             (coinᴸ (left (left (right (right s)))))
+             (coinᴸ (left (left (right (right (right s))))))
+
+outerOfTwoᴸ : ((s : Supply) → Natᴸ)
+outerOfTwoᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (λ x → shareᴸ (coinᴸ (left (left (right s)))) (λ y → x))
+
+innerOfTwoᴸ : ((s : Supply) → Natᴸ)
+innerOfTwoᴸ s = shareᴸ (coinᴸ (left (left s)))
+                (λ x → shareᴸ (coinᴸ (left (left (right s)))) (λ y → y))
+
+reboundᴸ : ((s : Supply) (n n₁ : Natᴸ) → Pairᴸ)
+reboundᴸ s b c = shareᴸ b (λ x → shareᴸ c (λ y → pairᴸ y x))
+
 observeNat : ((n : Natᴸ) → Tree (Val nat))
 observeNat zeroᴸ = ret zero
 observeNat (sucᴸ n) = (observeNat n >>=ᵀ (λ x → ret (suc x)))
@@ -346,6 +367,26 @@ rankedLastᴱ : Exp ∅ (nat ⊗ nat)
 rankedLastᴱ = bindᵉ (call coinᴱ ε)
               (pairᵉ (call upToᴱ (ε ▹ sucᵉ (var here))) (var here))
 
+slotsᴱ : Exp (∅ ▸ nat ▸ nat ▸ nat) (nat ⊗ nat)
+slotsᴱ = pairᵉ (var (there (there here)))
+         (call +ᴱ (ε ▹ var (there here) ▹ call twiceᴱ (ε ▹ var here)))
+
+slottedᴱ : Exp ∅ (nat ⊗ nat)
+slottedᴱ = call slotsᴱ
+           (ε ▹ call coinᴱ ε ▹ call coinᴱ ε ▹ call coinᴱ ε)
+
+outerOfTwoᴱ : Exp ∅ nat
+outerOfTwoᴱ = bindᵉ (call coinᴱ ε)
+              (bindᵉ (call coinᴱ ε) (var (there here)))
+
+innerOfTwoᴱ : Exp ∅ nat
+innerOfTwoᴱ = bindᵉ (call coinᴱ ε)
+              (bindᵉ (call coinᴱ ε) (var here))
+
+reboundᴱ : Exp (∅ ▸ nat ▸ nat) (nat ⊗ nat)
+reboundᴱ = bindᵉ (var (there here))
+           (bindᵉ (var (there here)) (pairᵉ (var here) (var (there here))))
+
 _+_ : _+ᴸ_, +ᴱ; certify, copies refused
 coin : coinᴸ, coinᴱ; certify, copies refused
 one : oneᴸ, oneᴱ; certify, copies refused
@@ -390,4 +431,9 @@ upToFailed : upToFailedᴸ, upToFailedᴱ; certify, copies refused
 sharedTwice : sharedTwiceᴸ, sharedTwiceᴱ; certify, copies refused
 ranked : rankedᴸ, rankedᴱ; certify, copies refused
 rankedLast : rankedLastᴸ, rankedLastᴱ; certify, copies refused
+slots : slotsᴸ, slotsᴱ; certify, copies refused
+slotted : slottedᴸ, slottedᴱ; certify, copies refused
+outerOfTwo : outerOfTwoᴸ, outerOfTwoᴱ; certify, copies refused
+innerOfTwo : innerOfTwoᴸ, innerOfTwoᴱ; certify, copies refused
+rebound : reboundᴸ, reboundᴱ; certify, copies refused
 
