@@ -463,6 +463,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.StoreBuilt, ""),
     (`Cleap.Tests.SumTo, ""),
     (`Cleap.Tests.Surface, ""),
+    (`Cleap.Tests.TraceCount, "step C6: counts from a source's choices, the two errors that make up for each other, and the translation against the generator"),
     (`Cleap.Tests.Witness, ""),
     (`CleapCompat.With, ""),
     (`CleapCompat.Without, ""),
