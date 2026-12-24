@@ -311,6 +311,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP11Four, "REP5's four tests as four generated queries, and when they decide every source client (step REP11)"),
     (`Cleap.Bridge.REP11Rounds, "what a complete round and a cut round show of a generated query (step REP11)"),
     (`Cleap.Bridge.REP11See, "what a client sees of a generated query at a list of alternatives, against the outcome of its source (step REP11)"),
+    (`Cleap.Bridge.REP12Moved, "following a source term up to a fixed relation between site numbers (step REP12)"),
+    (`Cleap.Bridge.REP12Sites, "the relation between two numberings of one program, computed before any answer (step REP12)"),
     (`Cleap.Bridge.REP14Insert, "a program in the place of a use of its name runs as the named code does, at any depth (step REP14)"),
     (`Cleap.Bridge.REP14Subst, "renaming and substitution for the language of step C6, without capture (step REP14)"),
     (`Cleap.Bridge.REP15Cond, "a generated `match` on a bit as a consumer of its condition, and the translation with it (step REP15)"),

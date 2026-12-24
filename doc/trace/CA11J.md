@@ -14,7 +14,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 3. The inventory of audited modules covers all that has landed: 109 lines for the steps CA11A to CA11H and for change 2 | `agda/caf3/gate.py propose`; the classes are those that each step's report gives | `gate.py check --base origin/main`, with the audit |
 | 3. CA11F's program is `CA11F.Program`, under `clients/`, since the audit looks for safe modules there | `agda/caf5/migrate.py move` of step CAF5, at `08727da` | `ca11f/resume.py check` and `support`; two controls below |
 | 4. The waiting `join` can be chosen: `CA11J.Engines` names an engine by store and `join`, and `reference` is the list with the strict `join` | Tim's decision on REPORT-CA10J, section 7; `doc/REVIEW-AGDA-DURING-502.md`, section 3 | `CA11J.Certified`: one result, one certificate and a map that keeps derivations, for all engines; `test/refused/CA11J/OtherOccurrence`; `ca11j/engines.py` |
-| 5. CA11C's store with compressed paths can be chosen too. The plain trie stays for comparison | Tim's choice of 24 December | The theorems of `CA11J.Certified` for it; `CA11J.Compressed`; `ca11j/engines.py` |
+| 5. CA11C's store with compressed paths can be chosen too. The plain trie stays for comparison | Tim's choice of 24 December | The theorems of `CA11J.Certified` for it; `CA11J.Compressed`; `CA11J.Controls`; `ca11j/engines.py` |
 | 6. One rule for a call with any number of arguments: `Link.Spine`, which `Link.Derive` uses for every call | REPORT-CA12F, section 8 | `Coverage`, whose translations are all derived with it; CA12F's `Cases`, `Faults`, `arity.py` |
 | 6. The shared examples have a call with three arguments (`slots`, `slotted`) and a binding inside a binding that reads the outer or the inner variable (`outerOfTwo`, `innerOfTwo`), and bindings of plain parameters (`rebound`), each with a source term written by hand in `Agreement` | REPORT-CA12F, section 8; REPORT-CA12H, section 8; CA13F (#549) | `ca12f/faults.sh`, `ca12h/replay.sh faults`: faults that the library's evidence accepted are refused there |
 
@@ -75,6 +75,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 3 | `ca11f/resume.py check`, `support` | 1,612 runs; the same imports as before the move, with `CA11B.Strict` from change 1 |
 | 4 | `ca11j/engines.py` | 1,229 runs on five names for four engines. First answer of `triangle 128`: 20.76 MB (list) and 73.02 (trie) when strict, 0.13 when waiting |
 | 5 | `ca11j/engines.py` | 1,719 runs on seven names for six engines. First answer of `triangle 128` with compressed paths: 76.27 MB when strict, 0.13 when waiting |
+| 5, after [the review through #553](../REVIEW-AGDA-THROUGH-553.md), section 2 | `CA11J.Controls`: to the list and back, on a cut run that has found answers twice, with either `join` | Accepted. With the wrong copy named, Agda refuses it: UnequalTerms |
 | 5 | `check.sh`, all seven parts; `gate.py check`; `ca11j/frozen.py` | All passed. The probe covers 14 strict engines, which are as strict as before |
 | 6 | `Coverage`, `Agreement` and CA12F's modules, on change 5 merged with CA12E, CA12F and CA12H | Accepted |
 | 6 | `ca12f/faults.sh` | Both faults accepted by replay, refused in `Coverage` at `slotted` |
