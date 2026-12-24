@@ -10,6 +10,7 @@ open import Agda.Primitive.Cubical using (primTransp; i0)
 open import Interact
 open import Interface.Choice
 open import Reading
+open import Plain using (returnAll)
 
 funExt : {A B : Set} {f g : A → B} → (∀ x → f x ≡ g x) → f ≡ g
 funExt h i x = h x i
@@ -29,4 +30,4 @@ convertAll by-straight ss = map straightTo (along (λ _ → List Side) ss)
 convertAll by-crossed  ss = map crossedTo ss
 
 main : IO ⊤
-main = interact (run convertAll)
+main = interact (run convertAll returnAll)

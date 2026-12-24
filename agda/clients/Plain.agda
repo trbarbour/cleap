@@ -14,8 +14,12 @@ convertAll : Route → List Side → List Code
 convertAll by-straight = map straightTo
 convertAll by-crossed  = map crossedTo
 
+returnAll : Route → List Code → List Side
+returnAll by-straight = map straightFrom
+returnAll by-crossed  = map crossedFrom
+
 program : String → String
-program = run convertAll
+program = run convertAll returnAll
 
 -- An obligation of the client's own, discharged with the core's branch law.
 same-picks : {B : Set} (l r : B) (ss : List Side)

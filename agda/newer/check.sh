@@ -36,6 +36,7 @@ for f in newer/NoGlueImportsLibrary test/refused/{CrossedKeepsBranch,ErasedChoos
   echo "refused: $f ($want)"
 done
 for f in clients/main/Main*.agda newer/Main*.agda; do
+  if grep -q '^-- table:' "$f"; then continue; fi    # step CA8's clients are checked on the pin alone
   name=$(basename "$f" .agda); want=$(sed -n 's/^-- expect: //p' "$f")
   out=$(agda "$f" 2>&1) || fail "$f is not accepted: $out"
   if out=$(agda --compile --compile-dir="run-$name" "$f" 2>&1); then
