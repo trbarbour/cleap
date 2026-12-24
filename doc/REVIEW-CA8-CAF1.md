@@ -135,6 +135,8 @@ Contact with the Agda maintainers stays Tim's decision. Nothing was sent.
 
 ## 8. Decision for Tim
 
+**Decided on 24 December: the core certificate.** The question as it was put:
+
 **Shall certified search in Agda use a certificate in the plain core, with univalence only in separate proof modules?** I recommend yes, with `Answers` of section 3 as what clients see and CA8's `Certificate` as how a provider proves it.
 
 | Choice | Gain | Cost |

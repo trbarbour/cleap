@@ -120,7 +120,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | Step | Evidence for the next decision |
 | --- | --- |
 | [CA7](TASK-CA7.md) | [Interface experiment](reports/REPORT-CA7.md). A compiled client uses explicit maps and imports an erased theorem. CA8 builds on this result. |
-| [CA8](TASK-CA8.md) | [Reported](reports/REPORT-CA8.md). One certificate in the core covers generated `upTo` at every number, fuel and value, and a compiled client can demand it without univalence. Its interface awaits Tim's decision. |
+| [CA8](TASK-CA8.md) | [Reported](reports/REPORT-CA8.md). One certificate in the core covers generated `upTo` at every number, fuel and value, and a compiled client can demand it without univalence. Tim chose the core certificate as its interface on 24 December, with univalence only in separate proof modules. |
 | [CA9A](TASK-CA9A.md) | [Reported](reports/REPORT-CA9A.md). Uniqueness for the named observations forces the conversion and its laws, in the core. A local pattern to copy, and no framework. |
 | [CA9B](TASK-CA9B.md) | [Reported](reports/REPORT-CA9B.md). Three laws about lookup make stores interchangeable for every client. Use the relation. Agreement key by key isn't enough for constraints. |
 | [CA9C](TASK-CA9C.md) | [Reported](reports/REPORT-CA9C.md). Ways to compute a pair are the compatible pairs of ways to compute its sides. In general this is no pullback. |
