@@ -70,7 +70,7 @@ course p c = go Nothing
     go printed [] = Right (Through printed)
     go printed ((s, Exit 0 out) : rest) = do
       case s of
-        Modes   -> modesAsExpected p out
+        Modes   -> modesAsExpected p c out
         Compile -> if out == "compiled\n" then Right () else Left "Compile doesn't say that there is a program"
         Run     -> Right ()
         -- An accepted module that wasn't checked in this very run counts for nothing.
@@ -86,10 +86,12 @@ course p c = go Nothing
       Claim  -> fromMaybe "?" (claimModule c)
       _      -> fromMaybe "?" (mainModule c)
 
-modesAsExpected :: Policy -> String -> Either String ()
-modesAsExpected p out = case lines out of
-  [] -> Left "no modes were recorded"
-  ls -> mapM_ line ls
+-- | Each module of the case once, no other, and each with the options that it should have.
+modesAsExpected :: Policy -> Case -> String -> Either String ()
+modesAsExpected p c out = do
+  mapM_ line (lines out)
+  let found = sort [moduleName m | Just m <- map readModeLine (lines out)]
+  if found == modulesOf c then Right () else Left ("the modes are of the modules " ++ unwords found ++ ", not of " ++ unwords (modulesOf c))
   where
     line l = case readModeLine l of
       Nothing -> Left ("a mode isn't understood: " ++ l)

@@ -50,11 +50,11 @@ We ran the same cases on two other compilers, already built for CAF1:
 | excluded | Refused at the step at fault, with the error, file and line known from the fix |
 | inconclusive | Anything else |
 
-It exits with 0 only if all are excluded, 1 if a defect was seen or barred, and 2 if anything is undecided. A log with a case missing, repeated or unknown gets no verdict at all. Before any verdict, six positive controls must hold for that compiler and policy.
+It exits with 0 only if all are excluded, 1 if a defect was seen or barred, and 2 if anything is undecided. A log with a case missing, repeated or unknown gets no verdict at all. A case whose list of modules isn't complete is inconclusive. Before any verdict, six positive controls must hold for that compiler and policy.
 
 **An unknown fix is undecided, not clean.** No fix of 6990 exists, so there is no diagnostic to expect. When one appears, someone must look at it and add a line. Until then no compiler can be reported clean.
 
-The self-test damages the recorded log of 222 records, in 24 ways. Each kind of damage is applied to every record that it fits, one at a time. It covers all that the brief names: a missing or repeated case, an unknown mode, another error, a crash, empty output, the other Boolean and a broken control. In each case the affected verdicts become inconclusive, or the log is refused, and the unaffected verdicts stay. Results: [`recorded/selftest.txt`](../../agda/caf2/recorded/selftest.txt).
+The self-test damages the recorded log of 222 records, in 27 ways. Each kind of damage is applied at every place that it fits, one at a time. It covers all that the brief names: a missing or repeated case, an unknown mode, another error, a crash, empty output, the other Boolean and a broken control. In each case the affected verdicts become inconclusive, or the log is refused, and the unaffected verdicts stay. Results: [`recorded/selftest.txt`](../../agda/caf2/recorded/selftest.txt).
 
 ## 4. The root checker
 

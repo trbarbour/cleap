@@ -8,21 +8,24 @@ ok      a compiler was asked for, and nothing is recorded
 ok      a compiler wasn't asked for
 ok      a compiler is named twice
 ok      a case is unknown
-ok      another error, in turn at 104 records
-ok      the right error at another line, in turn at 10 records
-ok      the right error, and a second one, in turn at 14 records
-ok      a crash, in turn at 182 records
-ok      a kill by a signal, after the right output, in turn at 182 records
-ok      empty output, in turn at 182 records
-ok      no attempt, and no failure before it, in turn at 168 records
-ok      an attempt after a failure, in turn at 40 records
-ok      the other Boolean, in turn at 18 records
-ok      an unknown Cubical mode, in turn at 49 records
-ok      a known mode, but not the module's, in turn at 49 records
-ok      a module without --safe, in turn at 49 records
-ok      a module that isn't expected, in turn at 49 records
-ok      the other policy for warnings, in turn at 52 records
-ok      a warning was given, in turn at 52 records
+ok      another error, in turn at 104 places
+ok      the right error at another line, in turn at 10 places
+ok      the right error, and a second one, in turn at 14 places
+ok      a crash, in turn at 182 places
+ok      a kill by a signal, after the right output, in turn at 182 places
+ok      empty output, in turn at 182 places
+ok      no attempt, and no failure before it, in turn at 168 places
+ok      an attempt after a failure, in turn at 40 places
+ok      the other Boolean, in turn at 18 places
+ok      an unknown Cubical mode, in turn at 49 places
+ok      a known mode, but not the module's, in turn at 49 places
+ok      a module without --safe, in turn at 49 places
+ok      a module that isn't expected, in turn at 49 places
+ok      a module's line is missing, in turn at 243 places
+ok      a module's line is there twice, in turn at 243 places
+ok      a module of another case, in turn at 48 places
+ok      the other policy for warnings, in turn at 52 places
+ok      a warning was given, in turn at 52 places
 ok      the pilot as it is
 ok      an indirect import of an allowed module
 ok      an indirect import of a forbidden module that Agda accepts

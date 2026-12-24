@@ -89,6 +89,21 @@ stagesOf c = filter wanted every
 inventory :: [(Policy, Case, Stage)]
 inventory = [(p, c, s) | p <- every, c <- cases, s <- stagesOf c]
 
+-- | Every module of the fixtures that a case rests on, so that a list of modes with one of them missing isn't believed.
+modulesOf :: Case -> [String]
+modulesOf c = sort $ [sourceModule c] ++ [m | Just m <- [claimModule c]] ++ concat [[m, "Print"] | Just m <- [mainModule c]] ++ case c of
+  Bad I6990                -> ["ErasedMatch", "I6990", "Prelude", "Univalence"]
+  Bad I9032                -> ["Consequence", "I9032", "Prelude"]
+  Bad I9031                -> ["Consequence", "GlueSmall", "I9031", "Prelude"]
+  Bad I8974Glue            -> ["Consequence", "Contractible", "I8974Glue", "Prelude", "Univalence"]
+  Bad I8974HComp           -> ["Consequence", "Contractible", "I8974HComp", "Prelude", "Univalence"]
+  Good Explicit            -> ["Prelude", "Univalence"]
+  Good FaceDistinct        -> ["Prelude"]
+  Good SameLevelGlue       -> ["Prelude", "Univalence"]
+  Good LiftedGlue          -> ["Prelude", "Univalence"]
+  Good GlueAgree           -> ["Contractible", "Prelude", "Univalence"]
+  Good ErasedMatchInErased -> []
+
 -- | Safety, mode and erasure of the modules of all cases. A log that says otherwise isn't believed.
 expectedMode :: String -> Maybe (Bool, Mode, Bool)
 expectedMode m

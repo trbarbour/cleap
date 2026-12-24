@@ -37,9 +37,11 @@ classifierTests evidence verdicts = case (readLog evidence, classify evidence) o
           | (f, g) <- zip findings after ] && length after == length findings
       touched r f = on f == compiler r && under f == policy r && (case case_ r of Bad d -> d == about f; Good _ -> True)
       each :: String -> (Int -> Record -> Maybe String) -> Test
-      each name change = expect (name ++ ", in turn at " ++ show (length tried) ++ " records")
+      each name change = eachOf name (\ n r -> maybe [] pure (change n r))
+      eachOf :: String -> (Int -> Record -> [String]) -> Test
+      eachOf name change = expect (name ++ ", in turn at " ++ show (length tried) ++ " places")
           (not (null tried) && null bad) ("not noticed at " ++ unlines (map describe (take 5 bad)))
-        where tried = [(n, r, text) | (n, r) <- zip [0 ..] records, Just text <- [change n r]]
+        where tried = [(n, r, text) | (n, r) <- zip [0 ..] records, text <- change n r]
               bad = [r | (_, r, text) <- tried, not (onlyItsOwn r text)]
       describe r = unwords [compiler r, show (policy r), caseName (case_ r), show (stage r)]
       -- One result is changed, and what comes after it is made to fit a failure there.
@@ -55,6 +57,7 @@ classifierTests evidence verdicts = case (readLog evidence, classify evidence) o
       exit' r = case result r of Exit e _ -> e; _ -> 0
       altered old new n r | reached r, old `isInfixOf` output' r = with' n r (replaceAll old new (output' r)) | otherwise = Nothing
       with' n r o = Just (relog (put n (const [r { result = Exit (exit' r) o }])))
+      with'' n r ls = relog (put n (const [r { result = Exit (exit' r) (unlines ls) }]))
       without n = refused (classify (relog (put n (const []))))
     in
     [ expect "the recorded evidence gives the recorded verdicts" (unlines (map showFinding findings) == verdicts) "it gives others"
@@ -80,6 +83,10 @@ classifierTests evidence verdicts = case (readLog evidence, classify evidence) o
     , each "a known mode, but not the module's" $ altered " Full False " " Erased False "
     , each "a module without --safe" $ altered "Prelude True" "Prelude False"
     , each "a module that isn't expected" $ altered "Prelude True" "Postlude True"
+    , eachOf "a module's line is missing" $ \ n r -> [with'' n r (take k ls ++ drop (k + 1) ls) | stage r == Modes, reached r, let ls = lines (output' r), k <- [0 .. length ls - 1]]
+    , eachOf "a module's line is there twice" $ \ n r -> [with'' n r (l : ls) | stage r == Modes, reached r, let ls = lines (output' r), l <- ls]
+    , each "a module of another case" $ \ n r -> if stage r == Modes && reached r && not ("GlueSmall " `isInfixOf` output' r)
+        then Just (with'' n r (("GlueSmall True Full False " ++ unwords [show (policy r == Strict), show (policy r == Strict)] ++ " []") : lines (output' r))) else Nothing
     , each "the other policy for warnings" $ \ n r -> if stage r == Modes then case policy r of
         Strict     -> altered " True True []" " False False []" n r
         Diagnostic -> altered " False False []" " True True []" n r else Nothing
