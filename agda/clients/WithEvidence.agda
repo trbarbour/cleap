@@ -11,6 +11,7 @@ open import Cubical.Data.Equality using (eqToPath)
 open import Agda.Builtin.List
 open import Agda.Builtin.String using (String)
 
+import Kics.Bag as K
 open import Interface.Choice
 open import Univalence.Bridge using (asEquiv)
 open import Univalence.Verified
@@ -42,5 +43,26 @@ conversion : Route → List Side → List Code
 conversion by-straight ss = codes (convertAll ss)
 conversion by-crossed  ss = map X.convert ss
 
+-- Step CA8: the way back, which the input chooses too. Each answer comes with the
+-- theorem that this route's inverse is transport backwards along its own path.
+record Returned (c : Side K.≅ Code) (ds : List Code) : Set₁ where
+  constructor returned
+  field
+    sides          : List Side
+    @0 transported : transport (λ i → List (ua (asEquiv c) (~ i))) ds ≡ sides
+open Returned public
+
+returnAll : {@0 c : Side K.≅ Code} → Verified c → (ds : List Code) → Returned c ds
+returnAll {c} v ds = returned (map (back v) ds) (moves ds)
+  where
+  open Verified
+  @0 moves : ∀ ds → transport (λ i → List (ua (asEquiv c) (~ i))) ds ≡ map (back v) ds
+  moves []       = refl
+  moves (d ∷ ds) = cong₂ _∷_ (is-back v d) (moves ds)
+
+return-by : Route → List Code → List Side
+return-by by-straight ds = sides (returnAll straight-verified ds)
+return-by by-crossed  ds = sides (returnAll crossed-verified ds)
+
 program : String → String
-program = run conversion
+program = run conversion return-by

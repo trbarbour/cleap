@@ -93,7 +93,8 @@ jobs:
       #      tests (#guard, #guard_msgs) are part of a module's build, so a fetched module is not retested.
       #      Sources, a union in one directory (same name, same bytes):
       #        0. CB3 (I11 K8; Tim, 22 December), a PR's run only: the store of an early build (shadow.yml) of the
-      #           very tree under test, by the rule of scripts/store-artifact.py. It is raced against the ordinary
+      #           very tree under test, or of one that differs in documentation only (Tim, 24 December), by the
+      #           rule of scripts/store-artifact.py. It is raced against the ordinary
       #           build, which starts from the others at once; it holds the whole build and is never merged with
       #           them (step I12, L5).
       #        1. CB2 (I7.3, K5-K7), a PR's run only: the store published for its base's tree, as an artifact of
@@ -133,17 +134,17 @@ jobs:
           echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
           echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
 
-      # CB3, raced since step I12 (L5): in the background, look for an early build of this very tree, wait for it, fetch
+      # CB3, raced since step I12 (L5): in the background, look for an early build of this change, wait for it, fetch
       # its store and unpack it in a directory of its own. The steps below go on as if there were none; the build
       # step takes the store if it is complete before the ordinary build ends (scripts/early_build.py).
-      - name: Look for an early build of this very tree, beside the ordinary one
+      - name: Look for an early build of this change, beside the ordinary one
         if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           nohup python3 scripts/early_build.py fetch --repo "${{ github.repository }}" \
             --tree "$(git rev-parse 'HEAD^{tree}')" --head "${{ github.event.pull_request.head.sha }}" \
-            --dir ~/early > "$RUNNER_TEMP/early.log" 2>&1 < /dev/null &
+            --pr "${{ github.event.pull_request.number }}" --dir ~/early > "$RUNNER_TEMP/early.log" 2>&1 < /dev/null &
 
       - name: Find the store published for the base's tree
         id: published
@@ -342,20 +343,25 @@ jobs:
         run: ./scripts/test-checks.sh ${{ matrix.part }}
 
   # CA0: the Agda study, with a toolchain of its own. It reads nothing outside agda/ and shares no cache with Lake; it
-  #      keeps none, since the pinned toolchain comes built from cache.nixos.org.
+  #      keeps none, since the pinned toolchain comes built from cache.nixos.org. Its parts share no result, so each has a
+  #      machine of its own; the policy's self-test holds this list to the script's.
   agda:
     needs: changes
     if: needs.changes.outputs.agda == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [modules, clients, generator, collision, routes]
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: agda
       - name: Install Nix
         run: ./agda/scripts/install-nix.sh
-      - name: Check the study
-        run: ./agda/scripts/check.sh
+      - name: Check the study (${{ matrix.part }})
+        run: ./agda/scripts/check.sh ${{ matrix.part }}
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:
@@ -387,6 +393,7 @@ jobs:
         run: |
           python3 scripts/change_routes.py --self-test
           python3 scripts/store-artifact.py --self-test
+          python3 scripts/early_docs.py --self-test
           python3 scripts/early_build.py --self-test
           python3 scripts/build_work.py --self-test
           python3 scripts/main_checks.py --self-test
@@ -397,7 +404,7 @@ jobs:
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
-          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_build.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
+          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/early_build.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
             scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py \
             scripts/value_readers.py scripts/second-kernel/second_kernel.py
 

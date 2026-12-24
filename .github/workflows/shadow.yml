@@ -5,7 +5,8 @@
 # own runs published (named by run in the commit's message), as a refresh would.
 #
 # It is not a check of any pull request, and it saves no cache. Its store has a name of its own and one reader (Tim, 22
-# December; CB3 of doc/CHECKS.md): the next change's own run, when the tree it tests is the very tree built here, the
+# December; CB3 of doc/CHECKS.md): the next change's own run, when the tree it tests is the very tree built here
+# or differs from it in documentation only, the
 # front change has landed, and all of that is read from GitHub's record of this run and its commit
 # (scripts/store-artifact.py, `early_refusal`; its self-test holds this file to the rule).
 name: Shadow
