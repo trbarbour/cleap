@@ -1,0 +1,163 @@
+check: 1508 runs printed what was expected
+# 2026-12-24T09:42:16Z, Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, Agda version 2.8.0.2
+# ghc -O -o MainSearchPlain -Werror -rtsopts -iplain -main-is MAlonzo.Code.MainSearchPlain MainSearchPlain.hs --make -fwarn-incomplete-patterns
+# calibration
+Main            lpv 600 600   elapsed   1.262  cpu   1.261 (1.192 to 1.273)  collector  0.013  allocated      25.0 MB  resident   19.1 MB
+Main            upv 600 600   elapsed   0.031  cpu   0.031 (0.022 to 0.032)  collector  0.016  allocated      24.9 MB  resident   19.0 MB
+Main            lpv 900 900   elapsed   5.171  cpu   5.175 (4.582 to 5.611)  collector  0.037  allocated      55.7 MB  resident   35.8 MB
+Main            upv 900 900   elapsed   0.051  cpu   0.050 (0.047 to 0.069)  collector  0.032  allocated      55.6 MB  resident   35.9 MB
+# prediction, before the runs below: -4792.81 ns for a binding and 29.12 ns for a bit
+lookups of p at 600: 1.230 s
+lookups of p at 900: 5.125 s
+lookups of p at 1200: 13.303 s
+lookups of p at 1500: 27.337 s
+lookups of h at 600: 0.182 s
+lookups of h at 900: 1.587 s
+lookups of h at 1200: 4.917 s
+lookups of h at 1500: 10.958 s
+lookups of s at 600: -0.856 s
+lookups of s at 900: -1.927 s
+lookups of s at 1200: -3.427 s
+lookups of s at 1500: -5.356 s
+lookups of q at 600: 1.230 s
+lookups of q at 900: 5.125 s
+lookups of q at 1200: 13.303 s
+lookups of q at 1500: 27.337 s
+# measurements
+Main            lqt 0 0       elapsed   0.006  cpu   0.005 (0.004 to 0.007)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqc 0 0       elapsed   0.005  cpu   0.005 (0.004 to 0.005)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqv 0 0       elapsed   0.006  cpu   0.006 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqr 0 0       elapsed   0.006  cpu   0.005 (0.004 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqt 1 1       elapsed   0.006  cpu   0.005 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqc 1 1       elapsed   0.006  cpu   0.006 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqv 1 1       elapsed   0.006  cpu   0.005 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqr 1 1       elapsed   0.006  cpu   0.006 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqt 100 100   elapsed   0.008  cpu   0.007 (0.006 to 0.008)  collector  0.000  allocated       0.4 MB  resident   13.7 MB
+Main            lqc 100 100   elapsed   0.008  cpu   0.007 (0.006 to 0.008)  collector  0.000  allocated       0.4 MB  resident   13.7 MB
+Main            lqv 100 100   elapsed   0.009  cpu   0.008 (0.007 to 0.009)  collector  0.000  allocated       0.5 MB  resident   13.7 MB
+Main            lqr 100 100   elapsed   0.008  cpu   0.008 (0.007 to 0.009)  collector  0.000  allocated       0.5 MB  resident   13.7 MB
+Main            lqt 300 300   elapsed   0.062  cpu   0.062 (0.048 to 0.068)  collector  0.000  allocated       2.1 MB  resident   13.7 MB
+Main            lqc 300 300   elapsed   0.049  cpu   0.048 (0.044 to 0.064)  collector  0.000  allocated       2.1 MB  resident   13.7 MB
+Main            lqv 300 300   elapsed   0.052  cpu   0.050 (0.044 to 0.053)  collector  0.000  allocated       2.8 MB  resident   13.7 MB
+Main            lqr 300 300   elapsed   0.054  cpu   0.053 (0.050 to 0.064)  collector  0.000  allocated       3.3 MB  resident   13.7 MB
+Main            lqt 600 600   elapsed   0.433  cpu   0.424 (0.355 to 0.496)  collector  0.005  allocated       7.6 MB  resident   13.7 MB
+Main            lqc 600 600   elapsed   0.379  cpu   0.379 (0.345 to 0.506)  collector  0.005  allocated       7.7 MB  resident   13.7 MB
+Main            lqv 600 600   elapsed   0.380  cpu   0.378 (0.333 to 0.474)  collector  0.009  allocated      10.6 MB  resident   15.9 MB
+Main            lqr 600 600   elapsed   0.375  cpu   0.372 (0.359 to 0.433)  collector  0.008  allocated      13.4 MB  resident   15.8 MB
+Main            lqt 900 900   elapsed   1.193  cpu   1.195 (1.134 to 1.227)  collector  0.017  allocated      16.8 MB  resident   22.5 MB
+Main            lqc 900 900   elapsed   1.200  cpu   1.198 (1.180 to 1.371)  collector  0.020  allocated      16.9 MB  resident   23.4 MB
+Main            lqv 900 900   elapsed   1.268  cpu   1.251 (1.120 to 1.395)  collector  0.023  allocated      28.3 MB  resident   25.3 MB
+Main            lqr 900 900   elapsed   1.289  cpu   1.290 (1.233 to 1.297)  collector  0.035  allocated      45.3 MB  resident   31.0 MB
+Main            lqt 1200 1200 elapsed   2.920  cpu   2.913 (2.774 to 2.964)  collector  0.052  allocated      29.6 MB  resident   42.8 MB
+Main            lqc 1200 1200 elapsed   2.871  cpu   2.875 (2.769 to 3.449)  collector  0.054  allocated      29.6 MB  resident   42.8 MB
+Main            lqv 1200 1200 elapsed   3.429  cpu   3.431 (2.852 to 3.812)  collector  0.073  allocated      62.5 MB  resident   43.2 MB
+Main            lqr 1200 1200 elapsed   2.935  cpu   2.931 (2.673 to 3.019)  collector  0.071  allocated      70.1 MB  resident   45.5 MB
+Main            lqt 1500 1500 elapsed   5.671  cpu   5.680 (5.611 to 7.144)  collector  0.054  allocated      47.1 MB  resident   38.0 MB
+Main            lqc 1500 1500 elapsed   5.755  cpu   5.751 (5.136 to 10.042)  collector  0.051  allocated      47.2 MB  resident   38.0 MB
+Main            lqv 1500 1500 elapsed   6.138  cpu   6.140 (5.855 to 6.662)  collector  0.109  allocated     102.9 MB  resident   67.4 MB
+Main            lqr 1500 1500 elapsed   6.219  cpu   6.223 (5.598 to 7.376)  collector  0.132  allocated     122.2 MB  resident   65.2 MB
+Main            uqv 0 0       elapsed   0.006  cpu   0.005 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            eqv 0 0       elapsed   0.006  cpu   0.005 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            nqv 0 0       elapsed   0.006  cpu   0.005 (0.004 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            uqv 1 1       elapsed   0.006  cpu   0.005 (0.005 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            eqv 1 1       elapsed   0.006  cpu   0.006 (0.004 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            nqv 1 1       elapsed   0.006  cpu   0.005 (0.004 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            uqv 100 100   elapsed   0.006  cpu   0.006 (0.005 to 0.006)  collector  0.000  allocated       0.4 MB  resident   13.7 MB
+Main            eqv 100 100   elapsed   0.005  cpu   0.005 (0.004 to 0.006)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            nqv 100 100   elapsed   0.006  cpu   0.005 (0.004 to 0.006)  collector  0.000  allocated       0.4 MB  resident   13.7 MB
+Main            uqv 300 300   elapsed   0.008  cpu   0.007 (0.006 to 0.008)  collector  0.000  allocated       2.8 MB  resident   13.7 MB
+Main            eqv 300 300   elapsed   0.006  cpu   0.005 (0.004 to 0.006)  collector  0.000  allocated       0.2 MB  resident   13.7 MB
+Main            nqv 300 300   elapsed   0.007  cpu   0.006 (0.005 to 0.008)  collector  0.000  allocated       2.7 MB  resident   13.7 MB
+Main            uqv 600 600   elapsed   0.017  cpu   0.017 (0.015 to 0.022)  collector  0.006  allocated      10.5 MB  resident   15.8 MB
+Main            eqv 600 600   elapsed   0.006  cpu   0.006 (0.005 to 0.006)  collector  0.000  allocated       0.2 MB  resident   13.7 MB
+Main            nqv 600 600   elapsed   0.010  cpu   0.009 (0.007 to 0.012)  collector  0.000  allocated      10.3 MB  resident   13.7 MB
+Main            uqv 900 900   elapsed   0.055  cpu   0.054 (0.039 to 0.070)  collector  0.025  allocated      28.2 MB  resident   25.3 MB
+Main            eqv 900 900   elapsed   0.007  cpu   0.006 (0.005 to 0.007)  collector  0.000  allocated       0.3 MB  resident   13.7 MB
+Main            nqv 900 900   elapsed   0.013  cpu   0.012 (0.012 to 0.016)  collector  0.000  allocated      27.9 MB  resident   13.7 MB
+Main            uqv 1200 1200 elapsed   0.091  cpu   0.091 (0.083 to 0.129)  collector  0.046  allocated      62.4 MB  resident   41.2 MB
+Main            eqv 1200 1200 elapsed   0.007  cpu   0.006 (0.005 to 0.006)  collector  0.000  allocated       0.4 MB  resident   13.7 MB
+Main            nqv 1200 1200 elapsed   0.028  cpu   0.027 (0.018 to 0.032)  collector  0.001  allocated      62.0 MB  resident   13.7 MB
+Main            uqv 1500 1500 elapsed   0.150  cpu   0.149 (0.144 to 0.210)  collector  0.083  allocated     102.8 MB  resident   67.3 MB
+Main            eqv 1500 1500 elapsed   0.006  cpu   0.005 (0.005 to 0.006)  collector  0.000  allocated       0.4 MB  resident   13.7 MB
+Main            nqv 1500 1500 elapsed   0.031  cpu   0.031 (0.029 to 0.039)  collector  0.001  allocated     101.1 MB  resident   13.7 MB
+Main            lqv 600 0     elapsed   0.007  cpu   0.006 (0.005 to 0.007)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqv 600 300   elapsed   0.058  cpu   0.058 (0.055 to 0.084)  collector  0.003  allocated       7.9 MB  resident   13.7 MB
+Main            lqv 600 1200  elapsed   0.390  cpu   0.389 (0.349 to 0.506)  collector  0.008  allocated      10.6 MB  resident   15.8 MB
+Main            lqv 1500 0    elapsed   0.007  cpu   0.006 (0.006 to 0.007)  collector  0.000  allocated       0.1 MB  resident   13.7 MB
+Main            lqv 1500 750  elapsed   0.811  cpu   0.803 (0.769 to 0.873)  collector  0.067  allocated      72.4 MB  resident   44.2 MB
+Main            lqv 1500 3000 elapsed   6.168  cpu   6.160 (5.657 to 6.770)  collector  0.105  allocated     102.9 MB  resident   67.3 MB
+Main            lpv 600 600   elapsed   1.350  cpu   1.352 (1.211 to 1.426)  collector  0.015  allocated      25.0 MB  resident   19.0 MB
+Main            upv 600 600   elapsed   0.026  cpu   0.025 (0.021 to 0.029)  collector  0.012  allocated      24.9 MB  resident   19.0 MB
+Main            ipv 600 600   elapsed   0.013  cpu   0.012 (0.011 to 0.015)  collector  0.002  allocated      21.8 MB  resident   13.7 MB
+Main            lhv 600 600   elapsed   0.517  cpu   0.509 (0.454 to 0.889)  collector  0.024  allocated      33.6 MB  resident   27.3 MB
+Main            uhv 600 600   elapsed   0.029  cpu   0.028 (0.020 to 0.036)  collector  0.012  allocated      33.6 MB  resident   18.4 MB
+Main            ihv 600 600   elapsed   0.015  cpu   0.014 (0.013 to 0.018)  collector  0.002  allocated      30.5 MB  resident   13.7 MB
+Main            lsv 600 600   elapsed   0.080  cpu   0.080 (0.059 to 0.090)  collector  0.043  allocated     100.5 MB  resident   41.2 MB
+Main            usv 600 600   elapsed   0.049  cpu   0.048 (0.045 to 0.076)  collector  0.033  allocated      58.0 MB  resident   41.0 MB
+Main            isv 600 600   elapsed   0.026  cpu   0.025 (0.021 to 0.030)  collector  0.008  allocated      54.9 MB  resident   13.7 MB
+Main            lpv 900 900   elapsed   5.451  cpu   5.444 (4.379 to 6.449)  collector  0.034  allocated      55.7 MB  resident   35.8 MB
+Main            upv 900 900   elapsed   0.068  cpu   0.067 (0.040 to 0.071)  collector  0.042  allocated      55.6 MB  resident   35.9 MB
+Main            ipv 900 900   elapsed   0.028  cpu   0.027 (0.017 to 0.028)  collector  0.007  allocated      48.8 MB  resident   13.7 MB
+Main            lhv 900 900   elapsed   1.729  cpu   1.722 (1.688 to 1.966)  collector  0.049  allocated      75.2 MB  resident   49.2 MB
+Main            uhv 900 900   elapsed   0.068  cpu   0.067 (0.061 to 0.099)  collector  0.044  allocated      75.1 MB  resident   49.2 MB
+Main            ihv 900 900   elapsed   0.031  cpu   0.030 (0.022 to 0.038)  collector  0.008  allocated      68.3 MB  resident   13.7 MB
+Main            lsv 900 900   elapsed   0.156  cpu   0.155 (0.130 to 0.199)  collector  0.098  allocated     231.7 MB  resident   76.9 MB
+Main            usv 900 900   elapsed   0.107  cpu   0.106 (0.100 to 0.113)  collector  0.079  allocated     130.2 MB  resident   76.7 MB
+Main            isv 900 900   elapsed   0.050  cpu   0.049 (0.031 to 0.058)  collector  0.018  allocated     123.4 MB  resident   13.7 MB
+Main            lpv 1200 1200 elapsed  17.646  cpu  17.682 (14.115 to 19.804)  collector  0.071  allocated     104.9 MB  resident   66.4 MB
+Main            upv 1200 1200 elapsed   0.111  cpu   0.106 (0.096 to 0.158)  collector  0.071  allocated     104.8 MB  resident   66.3 MB
+Main            ipv 1200 1200 elapsed   0.037  cpu   0.037 (0.029 to 0.049)  collector  0.011  allocated      92.8 MB  resident   13.7 MB
+Main            lhv 1200 1200 elapsed   5.457  cpu   5.445 (4.634 to 5.666)  collector  0.053  allocated     139.5 MB  resident   50.6 MB
+Main            uhv 1200 1200 elapsed   0.100  cpu   0.099 (0.087 to 0.148)  collector  0.059  allocated     139.4 MB  resident   50.5 MB
+Main            ihv 1200 1200 elapsed   0.042  cpu   0.042 (0.037 to 0.063)  collector  0.011  allocated     127.4 MB  resident   13.7 MB
+Main            lsv 1200 1200 elapsed   0.253  cpu   0.251 (0.248 to 0.289)  collector  0.156  allocated     432.9 MB  resident  133.4 MB
+Main            usv 1200 1200 elapsed   0.225  cpu   0.221 (0.184 to 0.267)  collector  0.177  allocated     237.3 MB  resident  133.4 MB
+Main            isv 1200 1200 elapsed   0.097  cpu   0.096 (0.058 to 0.100)  collector  0.039  allocated     225.3 MB  resident   13.7 MB
+Main            lpv 1500 1500 elapsed  32.510  cpu  32.563 (27.936 to 36.284)  collector  0.094  allocated     170.0 MB  resident   67.4 MB
+Main            upv 1500 1500 elapsed   0.137  cpu   0.133 (0.112 to 0.158)  collector  0.085  allocated     169.9 MB  resident   67.3 MB
+Main            ipv 1500 1500 elapsed   0.050  cpu   0.048 (0.041 to 0.071)  collector  0.014  allocated     151.3 MB  resident   13.7 MB
+Main            lhv 1500 1500 elapsed  17.211  cpu  17.159 (13.357 to 19.952)  collector  0.111  allocated     224.0 MB  resident   94.6 MB
+Main            uhv 1500 1500 elapsed   0.174  cpu   0.173 (0.158 to 0.211)  collector  0.111  allocated     223.9 MB  resident   94.6 MB
+Main            ihv 1500 1500 elapsed   0.078  cpu   0.077 (0.059 to 0.096)  collector  0.021  allocated     205.3 MB  resident   13.7 MB
+Main            lsv 1500 1500 elapsed   0.509  cpu   0.500 (0.460 to 0.656)  collector  0.329  allocated     678.7 MB  resident  263.5 MB
+Main            usv 1500 1500 elapsed   0.385  cpu   0.384 (0.370 to 0.468)  collector  0.311  allocated     381.8 MB  resident  263.4 MB
+Main            isv 1500 1500 elapsed   0.092  cpu   0.091 (0.082 to 0.136)  collector  0.034  allocated     363.2 MB  resident   13.7 MB
+MainSearchPlain u 600 600     elapsed   0.423  cpu   0.423 (0.347 to 0.503)  collector  0.009  allocated      13.4 MB  resident   15.7 MB
+MainSearchPlain u 1500 1500   elapsed   5.457  cpu   5.457 (5.190 to 5.670)  collector  0.115  allocated     122.2 MB  resident   65.1 MB
+# residency
+live lqv 600 600      2.78 MB
+live uqv 600 600      2.77 MB
+live eqv 600 600      0.10 MB
+live nqv 600 600      0.09 MB
+live lqv 1500 1500   26.80 MB
+live uqv 1500 1500   27.16 MB
+live eqv 1500 1500    0.14 MB
+live nqv 1500 1500    0.17 MB
+live lpv 1500 1500   52.90 MB
+live upv 1500 1500   52.90 MB
+live ipv 1500 1500    0.18 MB
+live lhv 1500 1500   46.26 MB
+live uhv 1500 1500   46.26 MB
+live ihv 1500 1500    0.18 MB
+live lsv 1500 1500  162.08 MB
+live usv 1500 1500  162.08 MB
+live isv 1500 1500    0.25 MB
+live lqv 1500 750    20.28 MB
+live lqr 1500 1500   27.12 MB
+# lookups: measured (with lookups less without) against predicted
+p 600: measured 1.327 s, predicted 1.230 s, ratio 1.08
+p 900: measured 5.378 s, predicted 5.125 s, ratio 1.05
+p 1200: measured 17.576 s, predicted 13.303 s, ratio 1.32
+p 1500: measured 32.430 s, predicted 27.337 s, ratio 1.19
+h 600: measured 0.481 s, predicted 0.182 s, ratio 2.65
+h 900: measured 1.655 s, predicted 1.587 s, ratio 1.04
+h 1200: measured 5.347 s, predicted 4.917 s, ratio 1.09
+h 1500: measured 16.986 s, predicted 10.958 s, ratio 1.55
+s 600: measured 0.032 s, predicted -0.856 s, ratio -0.04
+s 900: measured 0.049 s, predicted -1.927 s, ratio -0.03
+s 1200: measured 0.030 s, predicted -3.427 s, ratio -0.01
+s 1500: measured 0.116 s, predicted -5.356 s, ratio -0.02
+q 600: measured 0.361 s, predicted 1.230 s, ratio 0.29
+q 900: measured 1.197 s, predicted 5.125 s, ratio 0.23
+q 1200: measured 3.341 s, predicted 13.303 s, ratio 0.25
+q 1500: measured 5.991 s, predicted 27.337 s, ratio 0.22
