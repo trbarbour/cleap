@@ -24,7 +24,13 @@ unset AGDA_DIR AGDA_EXEC_OPTIONS
 export HOME="$tmp/home"; mkdir "$HOME"
 export here tmp
 
-agda_of() { if [[ $1 = */* ]]; then echo "$1"; else echo "$COMPILERS/$1/bin/agda"; fi; }
+# The compiler's absolute path, since the probes run in other directories.
+agda_of() {
+  local agda
+  if [[ $1 = */* ]]; then agda=$(realpath -ms -- "$1"); else agda=$COMPILERS/$1/bin/agda; fi
+  [ -x "$agda" ] || fail "no compiler at $agda"
+  echo "$agda"
+}
 
 # probe <agda> <directory> <module>: "accepted", or the error's name and the file and line where it is
 probe() {
@@ -33,7 +39,7 @@ probe() {
   sed -nE 's#^(.*/)?([A-Za-z0-9]+\.agda):([0-9]+)[.,].*error: \[([A-Za-z.]+)\].*#\4 \2:\3#p' <<<"$out" | head -1 | grep . \
     || echo "failed: $(tr '\n' ' ' <<<"$out" | cut -c1-200)"
 }
-export -f probe agda_of
+export -f probe
 
 declare -A mode_options=(
   [compatible]="--cubical-compatible" [compatible,erasure]="--cubical-compatible --erasure" [withoutK,erasure]="--without-K --erasure"

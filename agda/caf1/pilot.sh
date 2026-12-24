@@ -28,6 +28,8 @@ error_of() {
        END { print e ? e : w }'
 }
 export -f error_of
+# The first differences. `diff` fails when it finds some, which must not end the run.
+differences() { { diff "$1" "$2" || true; } | sed -n 1,5p; }
 start=$SECONDS; took() { echo "seconds: $1: $((SECONDS - start))"; start=$SECONDS; }
 
 agda src/Univalence/Occurrences.agda > /dev/null 2>&1 || true; agda src/Univalence/Compare.agda > /dev/null 2>&1 || true
@@ -69,12 +71,12 @@ for mode in cubical-compatible erased-cubical; do
     rm -r src/Univalence src/Smoke.agda; printf 'name: route\ninclude: src driver\nflags: -W error\n' > route.agda-lib
     grep -rl -- '--cubical-compatible' src driver | xargs sed -i "s/--cubical-compatible/--$mode/"
     if ! out=$(agda --compile --compile-dir=out driver/Main.agda 2>&1); then echo "route $mode: NOT COMPILED: $(error_of <<<"$out")"; exit; fi
-    ./out/Main > printed
+    if ! ./out/Main > printed; then echo "route $mode: FAILED WHEN RUN"; exit; fi
     sed '/^-- generated$/,$d' printed | while read -r name status answers; do
       echo "$name $status $(tr ' ' '\n' <<<"$answers" | LC_ALL=C sort | tr '\n' ' ')" | sed 's/ *$//'; done > answers
     sed '1,/^-- generated$/d' printed > generated
-    if cmp -s answers "$pilot/expected/answers.txt"; then echo "route $mode: the expected answers"; else echo "route $mode: OTHER ANSWERS"; diff "$pilot/expected/answers.txt" answers | head -5; fi
-    if cmp -s generated "$pilot/expected/generated.txt"; then echo "route $mode: the expected generated code"; else echo "route $mode: other generated code"; diff "$pilot/expected/generated.txt" generated | head -5; fi)
+    if cmp -s answers "$pilot/expected/answers.txt"; then echo "route $mode: the expected answers"; else echo "route $mode: OTHER ANSWERS"; differences "$pilot/expected/answers.txt" answers; fi
+    if cmp -s generated "$pilot/expected/generated.txt"; then echo "route $mode: the expected generated code"; else echo "route $mode: other generated code"; differences "$pilot/expected/generated.txt" generated; fi)
 done
 took "routes, compiled and run"
 
