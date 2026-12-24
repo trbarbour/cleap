@@ -1,0 +1,15 @@
+# Step REP4 (doc/TASK-REP4.md): what the store representations cost, outside the build. Run `lake build` at the top first, then `lake build && .lake/build/bin/rep4` here (ten seconds).
+name = "REP4Measure"
+defaultTargets = ["rep4"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "rep4"
+root = "Measure"
