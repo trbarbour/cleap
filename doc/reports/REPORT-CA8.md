@@ -103,14 +103,25 @@ Medians of three runs, with the range in brackets; seven runs of each program. F
 | Program | 2.07 MB | 2.70 MB | 2.07 MB |
 | `upTo 600`, fuel 600 | 0.35 s | 0.36 s | 0.36 s |
 | `upTo 1500`, fuel 1500 | 5.1 s (4.8 to 5.3) | 5.5 s (5.2 to 5.8) | 5.4 s (5.3 to 6.0) |
-| Peak memory of that run | 62 MB | 62 MB | 62 MB |
+| Peak resident memory of that run, as recorded then | 62 MB | 62 MB | 62 MB |
+
+**Correction (step CA11I, [REPORT-CA11I](REPORT-CA11I.md)).** The way in which the script read memory was not safe. For a program started as the script does it, Linux never reports less than the script's own peak so far. The last row stands all the same. Measured again on 24 December 2026 from a launcher of 2 MiB, on an Intel Xeon at 2.30 GHz, medians of seven runs:
+
+| `upTo 1500`, fuel 1500, measured again | Plain | Certified, core | Erased interface |
+| --- | --- | --- | --- |
+| Process: peak resident memory | 62.3 MiB | 62.4 MiB | 62.3 MiB |
+| GHC's runtime: most memory held | 60.8 MB | 60.8 MB | 60.8 MB |
+| Heap: allocated in all | 122.2 MB | 122.2 MB | 122.2 MB |
+| Heap: most data live at once, in separate runs | 27.2 MB | 27.2 MB | 27.2 MB |
+
+The older memory rows count in MiB (1024 × 1024 bytes), though they say MB. The peaks of checking and of `upTo 1500` are far above the script's own, which was about 16 MiB when we ran it again, so they are the programs'. What the script prints for `u 2 2` and `u 600 600` is its own peak. This report never used those two.
 
 The core proof with its consumer is checked in 124.6 s, and the separate univalent proof in 123.9 s, each from clean and each including the core's proof. So the univalent part adds nothing that we can measure.
 
 - **The cost is the proof's, not univalence's.** Checking the evidence takes four times as long as checking the program. Both clients that ask for it pay the same.
 - **Erasure doesn't keep the proof out of the build.** All the core modules of the proof are generated and compiled in the erased client too, among them `Translated`, `Link.Correct` and `Link.Finds`. No code is generated for the full Cubical modules.
 - **Erasure does keep it out of the program, by its size.** The erased client's program is as small as the plain one. The certified client's is 0.63 MB larger. We take the reason to be that its unused field still refers to those modules, and didn't inspect the programs.
-- **Running costs the same**, within the variation.
+- **Running costs the same**, within the variation, in time and in each of the four amounts of memory above.
 - **The plain client isn't minimal either.** It already contains the generator and, through `Link.Read`, some modules of the source meaning. Moving the lifted types and observers into a module of their own might avoid the second. We haven't tried it.
 
 ## 7. Trust
