@@ -4,10 +4,11 @@ Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
-Start the [eleven Lean and integration assignments](doc/TASK-LEAN-AFTER-476.md)
-in parallel under the [ownership plan](doc/STREAMS.md#lean-after-476).
-They can run alongside the Agda work. Check existing owners first and
-coordinate timing runs across both streams. I27 is an offline study only.
+Keep the [#478 assignments](doc/STREAMS.md#lean-after-476) with their owners.
+Fill free slots from the [ten independent Lean briefs](doc/TASK-LEAN-PARALLEL-478.md)
+under the [dispatch plan](doc/STREAMS.md#independent-lean-work-during-ci).
+Use the specified landed baseline. No dependencies on pending heads.
+Coordinate benchmark slots across streams. I27 and I29 are offline only.
 Keep production and the integration procedure below unchanged.
 CA10A–G, CAF2 and CA10J have landed. Start CA11A through CA11I and CAF3
 concurrently under the [Agda plan](doc/STREAMS.md#agda-after-ca10j).

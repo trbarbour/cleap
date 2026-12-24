@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [Start eleven independent assignments](#lean-after-476) following the [review through #474](REVIEW-LEAN-THROUGH-474.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. Keep [#478](#lean-after-476) with its owners. Dispatch [ten independent tasks](#independent-lean-work-during-ci) into free slots. See the [interim review](REVIEW-LEAN-DURING-478.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | [Start CA11A–I, CAF3 and CAF4 in parallel](#agda-after-ca10j). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -23,9 +23,28 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Independent Lean work during CI
+
+Read the [interim review](REVIEW-LEAN-DURING-478.md) and [common brief](TASK-LEAN-PARALLEL-478.md#start-now). All ten rows can start from the specified landed revision. Check owners first. Prioritise V32, REP12, M20, M21 and I29 when capacity is limited. Keep the #478 owners on their own CI fixes. Avoid shared-file changes beyond required additive registration. Coordinate pushes with the integrator and benchmark slots with Agda. Follow the [delivery rules](#delivery-for-each-lean-assignment).
+
+| Brief | Question | Ownership |
+| --- | --- | --- |
+| [V32](TASK-LEAN-PARALLEL-478.md#v32) | Independently check which unit an obligation names | Read-only theorem inspection |
+| [REP12](TASK-LEAN-PARALLEL-478.md#rep12) | Relate site numbering across choice-free calls | Supply correspondence |
+| [REP13](TASK-LEAN-PARALLEL-478.md#rep13) | Rename private branch roots safely | Names and freshness |
+| [REP14](TASK-LEAN-PARALLEL-478.md#rep14) | Test substitution of code under local bindings | C6 source semantics |
+| [REP15](TASK-LEAN-PARALLEL-478.md#rep15) | Prove a generated Boolean conditional | One hand-checked consumer |
+| [M20](TASK-LEAN-PARALLEL-478.md#m20) | Read linear requested results such as sums | Equation extraction |
+| [M21](TASK-LEAN-PARALLEL-478.md#m21) | Recover and check positive witnesses | Derivations on fixed inputs |
+| [M22](TASK-LEAN-PARALLEL-478.md#m22) | Compare bounded elimination orders | Pivot policy and certificate replay |
+| [I28](TASK-LEAN-PARALLEL-478.md#i28) | Prove NatOnly without a large case split | Local typing proof |
+| [I29](TASK-LEAN-PARALLEL-478.md#i29) | Detect list conflicts before a CI refresh | Offline merge preflight |
+
+[Compare after landing](TASK-LEAN-PARALLEL-478.md#after-the-reports). No pending result is an input, no production decision is delegated and I29 has no live queue role.
+
 ## Lean after #476
 
-Start [all eleven assignments](TASK-LEAN-AFTER-476.md#common-brief) independently of one another and the [Agda assignments](#agda-after-ca10j). Match existing work first. If capacity is limited, prioritise V31, M17, M18, REP8 and I25 within Lean. One owner, worktree, branch and PR per row. Reserve separate benchmark slots across both streams. Follow the [delivery rules](#delivery-for-each-lean-assignment).
+The [eleven original assignments](TASK-LEAN-AFTER-476.md#common-brief) are under way or landed. Check current owners and PRs before resuming any row. Do not restart completed work. If capacity is limited, prioritise V31, M17, M18, REP8 and I25 within Lean. One owner, worktree, branch and PR per row. Reserve separate benchmark slots across both streams. Follow the [delivery rules](#delivery-for-each-lean-assignment).
 
 | Brief | Assignment | Evidence |
 | --- | --- | --- |
