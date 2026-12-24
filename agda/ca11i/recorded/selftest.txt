@@ -1,0 +1,1 @@
+selftest: 8 ways to end, 4 damaged inputs, and the two kinds of peak are told apart

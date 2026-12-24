@@ -1,0 +1,2 @@
+a split forgets the common bits: 10 of 212 requests are answered wrongly, the first is 'tr 2 0 2'
+a key inside a label is taken for its node: 10 of 212 requests are answered wrongly, the first is 'pr 2 0 2'
