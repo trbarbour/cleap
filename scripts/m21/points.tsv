@@ -1,0 +1,59 @@
+A:1158	0	open	found	63	[0, 13, 32, 2]	700
+A:3044	0	open	found	15	[0, 12, 0, 4]	271
+A:3044	3	open	found	63	[3, 42, 0, 16]	3885
+A:4196	0	open	found	15	[0, 10, 3, 0]	19
+A:4196	3	open	found	31	[3, 19, 6, 0]	47
+A:4365	0	open	found	31	[0, 5, 21, 23]	293
+A:7126	0	open	found	15	[0, 7, 10, 5]	120
+A:7126	3	open	found	31	[3, 16, 19, 8]	431
+A:7447	3	open	found	7	[3, 4, 5, 0]	18
+A:8533	0	open	missed	255	-	16
+A:9648	0	open	missed	255	-	65
+A:9777	0	open	found	7	[0, 6, 4, 0]	46
+A:9777	3	open	found	15	[3, 9, 4, 0]	137
+A:10830	0	open	missed	255	-	34
+A:11524	0	open	found	7	[0, 6, 4, 2]	25
+A:11524	3	open	found	15	[3, 12, 7, 2]	130
+A:11989	3	open	found	3	[3, 1, 1, 2]	9
+A:12374	0	open	missed	255	-	25
+A:13147	0	open	found	31	[0, 9, 11, 28]	249
+A:13147	3	open	found	31	[3, 9, 2, 16]	310
+A:13592	0	open	found	15	[0, 10, 14, 0]	95
+A:13592	3	open	found	15	[3, 4, 11, 0]	86
+A:13863	3	result	found	7	[3, 7, 7, 1]	42
+A:13958	0	open	missed	255	-	1503
+A:14355	3	open	found	31	[3, 8, 21, 18]	371
+A:14530	3	open	found	3	[3, 3, 1, 0]	5
+A:15036	3	open	missed	255	-	14659
+A:16517	3	open	found	7	[3, 3, 7, 0]	12
+A:17001	0	open	found	3	[0, 0, 2, 2]	5
+A:17055	3	open	found	15	[3, 4, 0, 12]	22
+A:17159	0	result	found	15	[0, 8, 3, 0]	22
+A:17159	3	result	found	7	[3, 5, 3, 0]	19
+A:17932	3	open	found	7	[3, 3, 5, 1]	13
+A:17996	0	open	missed	255	-	1528
+A:18330	3	open	found	15	[3, 3, 14, 2]	38
+A:18624	0	open	missed	255	-	65256
+A:18771	0	open	missed	255	-	295
+A:18771	3	cycle	missed	255	-	234
+A:19208	0	result	found	7	[0, 3, 4, 5]	34
+A:19208	3	result	found	15	[3, 6, 11, 10]	121
+A:19660	0	open	found	31	[0, 17, 0, 13]	443
+A:19660	3	open	found	31	[3, 23, 0, 19]	435
+A:19888	0	result	found	7	[0, 4, 2, 3]	13
+B:3038	3	result	found	7	[3, 1, 4, 1]	12
+B:6062	3	open	found	7	[3, 4, 2, 7]	6
+B:8319	3	open	found	31	[3, 16, 11, 0]	423
+B:15519	0	open	found	15	[0, 9, 5, 6]	145
+B:17923	3	result	found	15	[3, 9, 0, 14]	65
+C:1810	0	open	found	63	[0, 34, 0, 36]	378
+C:2521	0	open	found	255	[0, 156, 245, 0]	1209
+C:2521	3	open	found	255	[3, 153, 245, 0]	1209
+C:2943	0	open	found	63	[0, 12, 48, 41]	12
+C:3594	0	open	found	31	[0, 22, 20, 2]	80
+C:4679	3	open	missed	255	-	23322
+C:6628	0	result	found	31	[0, 21, 16, 0]	105
+C:6628	3	result	found	31	[3, 18, 13, 0]	90
+C:8995	0	result	found	31	[0, 3, 31, 0]	4
+C:9488	0	open	found	255	[0, 170, 7, 254]	11112
+C:9488	3	open	found	255	[3, 167, 2, 255]	10568
