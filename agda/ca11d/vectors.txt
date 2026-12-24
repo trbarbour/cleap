@@ -1,0 +1,20 @@
+# Step CA11D: written by hand. <request> | the printed lines. See agda/clients/CA11D/Routes.agda for the requests.
+# Cut sources and a finished target. (1,0) and (0,0) are each listed twice there; the client says which one was found.
+o i 1 2 1 | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 3 0
+n i 1 2 1 | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 3 0
+s i 1 2 1 | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 3 0
+b i 1 2 1 | cut (0,0) (1,0) | exhausted (1,1) (1,0) (1,0) (0,1) (0,0) (0,0) | at 5 2
+o t 2 2 1 | cut (2,2) (0,0) | exhausted (0,0) (1,0) (1,1) (2,0) (2,1) (2,2) | at 5 0
+# The pair of zeros: equal lists, and the front of the one is the back of the other.
+o z 0 1 0 | exhausted (0,0) (0,0) | exhausted (0,0) (0,0) | at 1 0
+b z 0 1 0 | exhausted (0,0) (0,0) | exhausted (0,0) (0,0) | at 1 0
+# The client can't use a cut target. The square can, and its two ways end at one place.
+o u 3 1 1 | cut 3 | cut 2 3 | no places: the second is cut
+q u 3 1 1 | cut 3 | cut 2 3 | at 1 | at 1
+q i 1 2 0 | cut (1,0) (0,0) | cut (0,0) (1,0) | at 1 0 | at 1 0
+q i 1 2 1 | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 3 0 | at 3 0
+# One label changed: the lists are the same, and one place differs. For the zeros both have to change.
+y i | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 3 0
+x i | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 4 0
+y z | exhausted (0,0) (0,0) | exhausted (0,0) (0,0) | at 1 0
+x z | exhausted (0,0) (0,0) | exhausted (0,0) (0,0) | at 0 1
