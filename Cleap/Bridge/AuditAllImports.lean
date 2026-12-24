@@ -444,5 +444,7 @@ import KicsLean.ProductQueries
 import KicsLean.ReferenceMilestone
 import KicsLean.RigidTests
 import KicsLean.S9Matrix
+import KicsLean.SearchExamples
+import KicsLean.SortCounterexample
 import KicsLean.SortedTests
 import KicsLean.Tests

@@ -141,7 +141,6 @@ def runtimeModules : List Entry := [
     (`KicsLean.SemLemmas, ""),
     (`KicsLean.Solver, ""),
     (`KicsLean.SolverProgress, ""),
-    (`KicsLean.SortCounterexample, ""),
     (`KicsLean.SortedAnswers, ""),
     (`KicsLean.SortedGeneric, ""),
     (`KicsLean.SortedModel, ""),
