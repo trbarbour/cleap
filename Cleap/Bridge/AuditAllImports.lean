@@ -205,6 +205,9 @@ import Cleap.Bridge.M18Reply
 import Cleap.Bridge.M18Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
+import Cleap.Bridge.M21Client
+import Cleap.Bridge.M21Point
+import Cleap.Bridge.M21Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
