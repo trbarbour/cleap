@@ -1,0 +1,2 @@
+# Step M18 (doc/TASK-LEAN-AFTER-476.md): what a second search may claim, a model that no rule uses, and its proofs.
+Cleap/Bridge/M18Reply.lean
