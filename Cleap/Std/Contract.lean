@@ -148,7 +148,11 @@ def prod : LiftContract where
       operations := [`KicsLean.JointSem.semA, `KicsLean.LawfulJoint.semA_eq]
       fieldHyps := prodBase
       facts := [`Cleap.Std.ProdJoint.sem, `Cleap.Std.ProdJoint.JointInstance,
-        `Cleap.Std.ProdJoint.joint_instance, `Cleap.Std.ProdProjSem.hole_semA_iff] }
+        `Cleap.Std.ProdJoint.joint_instance, `Cleap.Std.ProdProjSem.hole_semA_iff] },
+    -- Step C6.1 (doc/TASK-C6.md K1): what a counted capsule asks of the type, and nothing else does.
+    { capability := "counting", classes := [`KicsLean.OpenSteps],
+      operations := [`KicsLean.OpenSteps.probe_open],
+      fieldHyps := [`KicsLean.NonDet, `KicsLean.Normalize, `KicsLean.OpenSteps] }
   ]
 
 /-- **The lifted bits' contract** (Q5): the generated instances of `deriving Lifted` and their
@@ -180,7 +184,10 @@ def bool : LiftContract where
         `KicsLean.EmbedPosts] },
     { capability := "legality", classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe,
         `KicsLean.LegalHole] },
-    { capability := "joint meaning", classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint] }
+    { capability := "joint meaning", classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint] },
+    -- Step C6.1 (doc/TASK-C6.md K1): what a counted capsule asks of the type, and nothing else does.
+    { capability := "counting", classes := [`KicsLean.OpenSteps],
+      operations := [`KicsLean.OpenSteps.probe_open] }
   ]
 
 /-- **The lifted numbers' contract** (step E11.1, doc/TASK-E11.md D1): the instances `deriving Lifted`
@@ -218,7 +225,10 @@ def nat : LiftContract where
     -- D3: the count gate's hole freedom, adopted from `Cleap.Tests.CapsuleCount`.
     { capability := "hole freedom", classes := [`KicsLean.HoleFree],
       operations := [`KicsLean.HoleFree.holeFree],
-      facts := [`Cleap.Std.N.L.NoVar, `Cleap.Std.N.L.NoVar.not_hole, `Cleap.Std.N.L.NoVar.not_guard] }
+      facts := [`Cleap.Std.N.L.NoVar, `Cleap.Std.N.L.NoVar.not_hole, `Cleap.Std.N.L.NoVar.not_guard] },
+    -- Step C6.1 (doc/TASK-C6.md K1): what a counted capsule asks of the type, and nothing else does.
+    { capability := "counting", classes := [`KicsLean.OpenSteps],
+      operations := [`KicsLean.OpenSteps.probe_open] }
   ]
 
 /-- The contracts of every owned lift (`Cleap.Meta.liftOwners`, step P2.1, E3, E11), by name. -/

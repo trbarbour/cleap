@@ -26,6 +26,9 @@ is private to `KicsLean/CapsuleCount.lean`. This module is the only other place 
   whose source contains `free`, and no declaration. `count_gate q for P := h` gates a bundle
   `P` assembled outside the generator, such as one for a query whose lift takes no supply, and
   only when `P.run` is definitionally the program of `q` (`Cleap.Meta.programOf`).
+  The lifted type of the result must have the law for counts, `KicsLean.OpenSteps`, for the
+  `Normalize` instance that resolution finds (step C6.1); without it the query is refused by a message
+  that names the row of the owners' contract, and nothing but counts is refused.
 * **`#count_gate q`** reports the gate as a capability row: *checked by the generator*, not
   proved (M4). `#logic_capabilities` (`Cleap/Meta/Capability.lean`) is outside this step's files.
 * **`#count_gate_audit`** records the gates it checked (`auditRunExt`, step E6.1) and lists every declaration of the package whose value or type mentions
@@ -168,6 +171,16 @@ def gateCtor : MetaM Name := do
     | throwError "count gate: `KicsLean.CountGate` is not a structure"
   return ctor
 
+/-- The law for counts of a lifted type (step C6.1, doc/TASK-C6.md K1), at the `Normalize` instance
+that resolution finds. Refused by a message that names the row `counting` of the owners' contract. -/
+def requireOpenSteps (q : Name) (lift : Expr) : MetaM Unit := do
+  if (← synthInstance? (← mkAppOptM ``KicsLean.OpenSteps #[lift, none])).isSome then return
+  throwError m!"count gate: `{q}` is refused: its result type `{lift}` has no instance of \
+    `KicsLean.OpenSteps`, the law of the row `counting` in the owners' contract \
+    (Cleap/Std/Contract.lean). Without it a search may report one path twice. The owner of a type \
+    `T` that is connected to a reference type provides it by \
+    `instance : KicsLean.OpenSteps T.L := KicsLean.Transport.openSteps T.L.refMaps`"
+
 /-- `count_gate q := h` declares `q.countGate` (see the module doc). -/
 syntax (name := countGateCmd) "count_gate " ident (" for " term:max)? " := " term : command
 
@@ -208,13 +221,20 @@ def elabCountGate : CommandElab := fun stx => Atomic.atomically do
         let c := Lean.mkConst rName (ci.levelParams.map Level.param)
         pure (ci.levelParams, ci.type, fun xs => mkAppN c xs)
     let ctor ← gateCtor
-    let (hType, gType, progFn) ← forallTelescope pType fun xs _ => do
+    let (hType, gType, progFn) ← forallTelescope pType fun xs body => do
       let P := mkP xs
+      let some lift := (← whnfR body).getAppArgs[0]?
+        | throwErrorAt stx[1] "count gate: `{q}` has no lifted result type"
+      requireOpenSteps q lift
       let hT ← mkAppM ``KicsLean.HoleFreeRuns #[P]
       let gT ← mkAppM ``KicsLean.CountGate #[P]
       return (← mkForallFVars xs hT, ← mkForallFVars xs gT, ← mkLambdaFVars xs P)
     let mkVal := fun (h : Expr) => forallTelescope hType fun ys _ => do
-      mkLambdaFVars ys (← mkAppM ctor #[mkAppN h ys])
+      -- `CountGate.mk`'s last field, the law for counts, is found by resolution.
+      let mk ← mkAppOptM ctor #[none, none, none, none, mkP ys, mkAppN h ys]
+      let .forallE _ law _ _ ← whnfR (← inferType mk)
+        | throwError "count gate: `{ctor}` has no field for the law of counts"
+      mkLambdaFVars ys (mkApp mk (← synthInstance law))
     let h ← elabTermEnsuringType hStx hType
     synthesizeSyntheticMVarsNoPostponing
     let h ← instantiateMVars h

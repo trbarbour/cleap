@@ -1,3 +1,4 @@
+import Cleap.Std.Prod
 import Cleap.Tests.CapsuleCount
 import KicsLean.CountDerivations
 
@@ -21,10 +22,6 @@ open KicsLean (Answer CountedCapsule CountedBag DecisionMap DerivationOf Differ 
   HasDerivation ID Normalize OpenSteps Probe Result Supply capsuleCounted groundAnswers searchAt)
 
 attribute [local instance] Cleap.Tests.Capsule.instGroundReadLN
-
-/-- The generated numbers have a lawful probe, that of the reference numbers. Local: the instances
-of an owned lift are its owner's (D42). -/
-local instance : OpenSteps N.L := KicsLean.Transport.openSteps N.L.refMaps
 
 /-! ## T1: two broken searches -/
 
@@ -208,7 +205,44 @@ theorem t4_not_all :
   have := h.length_eq (KicsLean.searchAt_enumerates two.run 4 10 (by decide +kernel))
   exact absurd this (by decide +kernel)
 
+/-! ## Step C6.1: the law is the owner's, and a gate asks for it
+
+doc/TASK-C6.md K1, T5. `Cleap/Std/` provides `OpenSteps` for the numbers, the bits and the product.
+A client's own type has it by one line. Without it a count is refused, and nothing else is. -/
+
+/-- The owners' law reaches a nested pair, for the `Normalize` instance that a search of it uses. -/
+theorem c6_nested (P : KicsLean.Program (Prod.L N.L (Prod.L Bool.L N.L))) (n budget : Nat)
+    (h : (searchAt P n budget).flags.budgetCut = false) :
+    Enumerates (HasDerivation (P n Supply.root)) (searchAt P n budget).answers :=
+  KicsLean.searchAt_enumerates P n budget h
+
+/-- A client's type, lifted and connected, with no row for counting. -/
+inductive Flag where
+  | up | down
+  deriving Repr, DecidableEq, Lifted
+
+@[logic] def flags : Flag := (Flag.up <|> Flag.up)
+
+/-- Its search and its lifted answers need no law. -/
+example : (flags.R.search 4).answers.length = 2 := by decide +kernel
+
+/--
+error: count gate: `Cleap.Tests.CountDerivations.flags` is refused: its result type `Flag.L` has no instance of `KicsLean.OpenSteps`, the law of the row `counting` in the owners' contract (Cleap/Std/Contract.lean). Without it a search may report one path twice. The owner of a type `T` that is connected to a reference type provides it by `instance : KicsLean.OpenSteps T.L := KicsLean.Transport.openSteps T.L.refMaps`
+-/
+#guard_msgs in
+count_gate flags := fun _ => .up
+
+-- The forgetful type has no row, and can't have one (`t3_fails`).
+/--
+error: count gate: `Cleap.Tests.CountDerivations.flags` is refused: its result type `Forgetful` has no instance of `KicsLean.OpenSteps`, the law of the row `counting` in the owners' contract (Cleap/Std/Contract.lean). Without it a search may report one path twice. The owner of a type `T` that is connected to a reference type provides it by `instance : KicsLean.OpenSteps T.L := KicsLean.Transport.openSteps T.L.refMaps`
+-/
+#guard_msgs in
+run_meta Cleap.Meta.requireOpenSteps `Cleap.Tests.CountDerivations.flags (Lean.mkConst ``Forgetful)
+
 /-! ## Axioms (pinned) -/
+
+/-- info: 'Cleap.Tests.CountDerivations.c6_nested' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms c6_nested
 
 /-- info: 'Cleap.Tests.CountDerivations.t2_two' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t2_two
