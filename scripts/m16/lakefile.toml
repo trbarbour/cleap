@@ -1,0 +1,15 @@
+# Step M16 (doc/TASK-M16.md): the measurement of raised root bounds, outside the build. `run.sh` says how to use it.
+name = "M16Measure"
+defaultTargets = ["m16"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m16"
+root = "Measure"

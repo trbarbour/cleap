@@ -316,6 +316,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP5Consumer, "the consumers with one hole, with and without the constructor test, and their basis (step REP5)"),
     (`Cleap.Bridge.REP5Suffices, "agreement under the tests is agreement under every client, shared or run at each use (step REP5)"),
     (`Cleap.Bridge.REP5Walk, "demands of single bits of a lifted value, and when two values give a client the same (step REP5)"),
+    (`Cleap.Bridge.REP6Follows, "the command `#logic_follows_match`: a query with one `match` on a pair, against a supplied term (step REP6)"),
+    (`Cleap.Bridge.REP6Match, "a generated `match` on a known pair of bits stands for a projection of the source (step REP6)"),
     (`Cleap.Bridge.ReachSupp, ""),
     (`Cleap.Bridge.RecLSLift, ""),
     (`Cleap.Bridge.RecSupply, ""),
