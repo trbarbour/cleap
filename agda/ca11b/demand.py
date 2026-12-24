@@ -3,11 +3,14 @@
 (doc/reports/REPORT-CA11B.md). Run by hand; the study's check covers agda/clients/CA11B and agda/test/refused/CA11B only.
 
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11b/demand.py check'            the emitted code, the answers and the
-                                                                forced work, against an account that shares no code; a minute
+                                                                forced work, against an account that shares no code; 2 minutes
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11b/demand.py work'             the table of forced work
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11b/demand.py trial'            the runtime's own `join` made to wait, on
-                                                                a copy: the reference must stay strict; 3 minutes
-    nix-shell agda/toolchain.nix --run 'python3 agda/ca11b/demand.py measure <samples> <raw.csv>'   the check, then the clock
+                                                                a copy: the reference must stay strict; 4 minutes and more
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca11b/demand.py memory'           live memory as the tree grows, with the
+                                                                status asked first, last and never; a minute
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca11b/demand.py measure <samples> <raw.csv>'   the check, then the clock,
+                                                                for about 15 minutes with 7 samples
 
 Needs `agda` of the study's pin on the PATH, and works on a copy. Run nothing else on the machine while it measures. How a
 program is run and limited is step CA10F's own (agda/ca10f/run.py).
@@ -422,6 +425,22 @@ def measure(program: Path, samples: int, raw: Path) -> None:
               f"{statistics.median(s.allocated for s in some):.2f} | {max(s.held for s in some):.1f} | {f'{seen.live:.2f}' if seen else '-'}", flush=True)
 
 
+def memory(program: Path) -> None:
+    """Peak live memory on `full`, whose number of choices doubles from row to row."""
+    asked_for = {"status, then rendering": "p", "values, then status": "v", "all answers, never the status": "f"}
+    print("full | search | " + " | ".join(asked_for) + "   (peak live MB)")
+    for d in range(13, 18):
+        for engine, name in ENGINES.items():
+            seen: list[str] = []
+            for demand in asked_for.values():
+                q = Request(demand, 2 ** (d + 1) + 1 if demand == "f" else 0, "F", d, d + 1)     # more than there are
+                sample = f.run(program, f"{engine} {q.text()}", f.OFTEN)
+                if sample is None or sample.output != printed(q):
+                    fail(f"'{engine} {q.text()}' was stopped, or prints something else")
+                seen.append(f"{sample.live:.2f}")
+            print(f"{d} | {name} | " + " | ".join(seen), flush=True)
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # The trial of the change
 
@@ -464,12 +483,12 @@ def trial(root: Path) -> None:
 
 def main() -> None:
     match sys.argv[1:]:
-        case ["check"] | ["work"] | ["trial"]:
+        case ["check"] | ["work"] | ["trial"] | ["memory"]:
             samples, raw = 0, Path()
         case ["measure", number, file] if number.isdigit() and int(number) >= 5:
             samples, raw = int(number), Path(file).resolve()
         case _:
-            fail("give `check`, `work`, `trial`, or `measure` with <samples, at least 5> <raw.csv>")
+            fail("give `check`, `work`, `trial`, `memory`, or `measure` with <samples, at least 5> <raw.csv>")
     if sys.argv[1] == "work":
         table(asked())
         return
@@ -478,6 +497,9 @@ def main() -> None:
         copy(root)
         if sys.argv[1] == "trial":
             trial(root)
+            return
+        if sys.argv[1] == "memory":
+            memory(build(root, "Main", "out"))
             return
         program = build(root, "Marked", "marked", *SIGNATURES)
         runtime = emitted(program)
