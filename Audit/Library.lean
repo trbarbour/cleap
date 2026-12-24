@@ -308,6 +308,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.PathRun, ""),
     (`Cleap.Bridge.PeanoBridge, "the number owner's bridge part: its instances of bridge classes on `N.L` (step E11.2)"),
     (`Cleap.Bridge.Printer, "the printer of source terms with the skeleton's names (step U1.2); no theorem reads its output"),
+    (`Cleap.Bridge.REP17Constructor, "a generated `match` that uses neither field, as step REP9's constructor test, with a supplied table of places (step REP17)"),
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),

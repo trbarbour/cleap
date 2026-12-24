@@ -490,6 +490,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Prune, ""),
     (`Cleap.Tests.Q16, ""),
     (`Cleap.Tests.REP10Branch, "step REP10: pairs of branches with their logs, side by side in the real search"),
+    (`Cleap.Tests.REP17Constructor, "step REP17: generated `match`es that return a constant, with a choice in the pair or in a field, an unknown pair, wrong tables, and programs with the same value and other demands"),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
     (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
