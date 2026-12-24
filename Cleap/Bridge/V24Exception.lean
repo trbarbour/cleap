@@ -14,7 +14,7 @@ What depends on imports is in `Cleap.Bridge.V25Before`, `V25After` and `V25Witho
 namespace Cleap.Bridge.V24Exception
 
 open Lean Meta
-open Cleap.Meta.PairGen (Verdict G3Checker G3Policy productionVerdict productionVerdictBy recToRefS sitesOf)
+open Cleap.Meta.PairGen (Verdict G3Checker G3Policy productionVerdict productionVerdictBy recToRefS sitesOf writtenArm)
 
 def verdictText : Verdict → String
   | .accept => "accepted"
@@ -198,6 +198,8 @@ def lax (n : Name) : MetaM (Option G3Checker) :=
   return some {
     obligation := fun G => return {
       term := mkConst G, table := mkConst G, sites := ← sitesOf G, statement := (← getConstInfo n).type }
+    -- its arm as it is: whatever term is handed over, nothing is found
+    write := fun G _ _ => writtenArm G fun xs ys arm => mkLambdaFVars (xs ++ ys) arm
     propose := fun _ => return n }
 
 -- V25, T5. Another check of the same pass: a level that G3 refuses, and with a site that isn't literal. The

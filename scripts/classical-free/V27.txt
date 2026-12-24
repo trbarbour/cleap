@@ -1,0 +1,4 @@
+# Step V27 (doc/TASK-V27.md): what a unit runs, and how often; the writer of refusal G3's exception.
+Cleap/Bridge/V27Runs.lean
+Cleap/Bridge/V27Tests.lean
+Cleap/Bridge/V27Write.lean
