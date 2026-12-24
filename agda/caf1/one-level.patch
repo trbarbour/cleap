@@ -1,0 +1,65 @@
+--- a/Cubical/Core/Glue.agda
++++ b/Cubical/Core/Glue.agda
+@@ -43,12 +43,12 @@
+ 
+ -- Uncurry Glue to make it more pleasant to use
+ Glue : (A : Type ℓ) {φ : I}
+-       → (Te : Partial φ (Σ[ T ∈ Type ℓ' ] T ≃ A))
+-       → Type ℓ'
++       → (Te : Partial φ (Σ[ T ∈ Type ℓ ] T ≃ A))
++       → Type ℓ
+ Glue A Te = primGlue A (λ x → Te x .fst) (λ x → Te x .snd)
+ 
+ -- Make the φ argument of prim^unglue explicit
+-unglue : {A : Type ℓ} (φ : I) {T : Partial φ (Type ℓ')}
++unglue : {A : Type ℓ} (φ : I) {T : Partial φ (Type ℓ)}
+          {e : PartialP φ (λ o → T o ≃ A)} → primGlue A T e → A
+ unglue φ = prim^unglue {φ = φ}
+ 
+@@ -61,15 +61,15 @@
+ -- Cyril Cohen, Thierry Coquand, Simon Huber, Anders Mörtberg
+ private
+ 
+-  module GluePrims (A : Type ℓ) {φ : I} (Te : Partial φ (Σ[ T ∈ Type ℓ' ] T ≃ A)) where
+-    T : Partial φ (Type ℓ')
++  module GluePrims (A : Type ℓ) {φ : I} (Te : Partial φ (Σ[ T ∈ Type ℓ ] T ≃ A)) where
++    T : Partial φ (Type ℓ)
+     T φ1 = Te φ1 .fst
+     e : PartialP φ (λ φ → T φ ≃ A)
+     e φ1 = Te φ1 .snd
+ 
+     -- Glue can be seen as a subtype of Type that, at φ, is definitionally equal to the left type
+     -- of the given equivalences.
+-    Glue-S : Type ℓ' [ φ ↦ T ]
++    Glue-S : Type ℓ [ φ ↦ T ]
+     Glue-S = inS (Glue A Te)
+ 
+     -- Which means partial elements of T are partial elements of Glue
+@@ -108,15 +108,15 @@
+       → A [ φ ↦ trans-e (coeG→T b) ]
+     unglue-S b = inS (unglue φ b)
+ 
+-  module GlueTransp (A : I → Type ℓ) (Te : (i : I) → Partial (i ∨ ~ i) (Σ[ T ∈ Type ℓ' ] T ≃ A i)) where
++  module GlueTransp (A : I → Type ℓ) (Te : (i : I) → Partial (i ∨ ~ i) (Σ[ T ∈ Type ℓ ] T ≃ A i)) where
+     A0 A1 : Type ℓ
+     A0 = A i0
+     A1 = A i1
+-    T : (i : I) → Partial (i ∨ ~ i) (Type ℓ')
++    T : (i : I) → Partial (i ∨ ~ i) (Type ℓ)
+     T i φ = Te i φ .fst
+     e : (i : I) → PartialP (i ∨ ~ i) (λ φ → T i φ ≃ A i)
+     e i φ = Te i φ .snd
+-    T0 T1 : Type ℓ'
++    T0 T1 : Type ℓ
+     T0 = T i0 1=1
+     T1 = T i1 1=1
+     e0 : T0 ≃ A0
+@@ -128,7 +128,7 @@
+     transportA = transp (λ i → A i) i0
+ 
+     -- copied over from Foundations/Equiv for readability, can't directly import due to cyclic dependency
+-    invEq : ∀ {X : Type ℓ'} {ℓ''} {Y : Type ℓ''} (w : X ≃ Y) → Y → X
++    invEq : ∀ {X : Type ℓ} {ℓ''} {Y : Type ℓ''} (w : X ≃ Y) → Y → X
+     invEq w y = w .snd .equiv-proof y .fst .fst
+ 
+     -- transport in Glue reduces to transport in A + the application of the equivalences in forward and backward

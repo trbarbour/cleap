@@ -1,0 +1,29 @@
+Agda version 2.8.0.2
+seconds: the library and the largest proofs: 111
+accepted: 98 of 98 files
+seconds: the other accepted files: 350
+library: accepted 22 modules that use Glue
+seconds: the library's uses of Glue: 92
+     78 same
+seconds: refusals: 41
+faulty generator: accepted src/Kics/Examples
+faulty generator: accepted test/refused/SharedSupply
+faulty generator: refused src/Reuse (UnequalTerms)
+second fault: accepted test/refused/RecursiveCollision
+second fault: accepted clients/SearchPlain
+second fault: refused clients/SearchCertified (UnequalTerms)
+second fault: refused clients/SearchWithEvidence (UnequalTerms)
+seconds: mutations: 304
+route cubical-compatible: the expected answers
+route cubical-compatible: the expected generated code
+route erased-cubical: the expected answers
+route erased-cubical: the expected generated code
+seconds: routes, compiled and run: 86
+client MainFull: not compiled, as expected (CubicalCompilationNotSupported)
+client MainFullTransport: not compiled, as expected (CubicalCompilationNotSupported)
+client MainPlain: compiled, the expected answers
+client MainSearchCertified: compiled, the expected answers
+client MainSearchPlain: compiled, the expected answers
+client MainSearchWithEvidence: compiled, the expected answers
+client MainWithEvidence: compiled, the expected answers
+seconds: clients, compiled and run: 49
