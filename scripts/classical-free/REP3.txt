@@ -1,0 +1,4 @@
+# Step REP3 (doc/TASK-REP3.md): what a projection needs to know about a pair, the boundary example and the generated clients.
+Cleap/Bridge/REP3Demand.lean
+Cleap/Tests/REP3Boundary.lean
+Cleap/Tests/REP3Projection.lean
