@@ -1,6 +1,6 @@
 import Cleap.Bridge.M8Split
 import Cleap.Bridge.M11Edges
-import Cleap.Bridge.M11Trial
+import Cleap.Bridge.M12Trial
 import Cleap.Bridge.M7Fixed
 import Cleap.Category
 library_module bridge
@@ -20,8 +20,10 @@ certificate.
 * `look`, `search`: the finder. `Shared` is what it says: numbers, a refutation, or open, with the first reason
   and how many cases were left (D3). `search_found`, `search_refuted`: both answers check.
 * `trial`, `searchWith`, `searchMore` (steps M10.2, M11.2): where the finder is left open by a guard with too many ways,
-  or by one that pushes up three unknowns or more, some points are tried for a witness. `searchMore_refuted`: a refutation
-  never comes from there.
+  or by one that pushes up three unknowns or more, some points are tried for a witness.
+* `searchLast` (step M12): where that is undecided too, each point that the search had no budget for takes its turn
+  (`trialEach`), then shares within the unknowns' bounds are tried (`trialWithin`). `searchLast_refuted`: a refutation
+  never comes from any trial.
 * `settled`: where the finder is exact, so that no certificate exists that it doesn't find.
 -/
 
@@ -238,28 +240,27 @@ def Con.why (c : Con) (y : List Nat) : Open :=
     .tooWide c.guard s.toNat (up s a) (ways s a) y
 
 /-- **What a point is**: numbers that every constraint accepts, a node of the tree with the points it leaves, or a
-case left open, with some points above it to try for a witness: `two` where a guard that pushes up two has too many
-ways (step M10.2), `many` where one pushes up three or more (step M11.2). Those cover nothing, so nothing is concluded
-from them. -/
+case left open, with the constraint that stopped it and the numbers reached there, where a trial has something to share
+out. -/
 inductive Look where
   | found (x : List Nat)
   | step (s : Step) (next : List (List Nat))
-  | stuck (why : Open) (two many : List (List Nat))
+  | stuck (why : Open) (stop : Option (Con × List Nat))
 
 def look (gs : List Con) (x : List Nat) : Look :=
   match solve (inClass gs) fuel x with
   | .clash _ _ => .step .climb []
   | .climbing => match cycleIn? (edgesFirst gs x) (extra gs x) x.length with
     | some p => .step (.cycle p.1 p.2) []
-    | none => .stuck (.climbing x) [] []
+    | none => .stuck (.climbing x) none
   | .least y => match fails? y gs 0 with
     | none => .found y
     | some (i, c) =>
       match (pairs? c.cs).bind fun p => order? (dot c.cs y + c.k) p.1.2 p.2.2 with
-      | none => .stuck (c.why y) (c.tries y) (c.many y)
+      | none => .stuck (c.why y) (some (c, y))
       | some second => match splitAt? gs y i second with
         | some ys => .step (.split i second) ys
-        | none => .stuck (c.why y) [] []
+        | none => .stuck (c.why y) none
 
 /-- **The search**, the first point first. A case left open doesn't end it (D3). -/
 def search (gs : List Con) : Nat → List (List Nat) → Shared
@@ -268,7 +269,7 @@ def search (gs : List Con) : Nat → List (List Nat) → Shared
   | k + 1, x :: xs => match look gs x with
     | .found y => .found y
     | .step s ys => (search gs k (ys ++ xs)).step s
-    | .stuck w _ _ => (search gs k xs).stuck w
+    | .stuck w _ => (search gs k xs).stuck w
 
 theorem look_found {gs : List Con} {x y : List Nat} (h : look gs x = .found y) : Sol gs y := by
   unfold look at h
@@ -331,41 +332,66 @@ theorem search_refuted {gs : List Con} : ∀ {k : Nat} {xs : List (List Nat)} {s
       exact search_refuted hr
     · cases hr : search gs k xs <;> rw [hr] at h <;> cases h
 
-/-! ### The trials (steps M10.2 and M11.2) -/
+/-! ### The trials (steps M10.2, M11.2 and M12) -/
 
-/-- What a trial takes from a case left open: the ways of a guard that pushes up two, and with `more` the raises of one
-that pushes up three or more. -/
-def pick (more : Bool) (two many : List (List Nat)) : List (List Nat) := if more then two ++ many else two
+/-- **What a trial proposes** for a constraint that stopped a case, at the numbers reached there. The points cover nothing,
+so nothing is concluded from them. -/
+abbrev Propose : Type := Con → List Nat → List (List Nat)
+
+/-- The proposals of the second trial: the ways of a guard that pushes up two, the raises of one that pushes up more. -/
+def Con.both : Propose := fun c y => c.tries y ++ c.many y
+
+/-- The proposals at a case left open. -/
+def Propose.at_ (ps : Propose) : Option (Con × List Nat) → List (List Nat)
+  | some (c, y) => ps c y
+  | none => []
 
 /-- What a search leaves open: the trial of each constraint that has one, and the points it had no budget for. -/
-def leftOpen (gs : List Con) (more : Bool) : Nat → List (List Nat) → List (List (List Nat)) × List (List Nat)
+def leftOpen (gs : List Con) (ps : Propose) : Nat → List (List Nat) → List (List (List Nat)) × List (List Nat)
   | _, [] => ([], [])
   | 0, xs => ([], xs)
   | k + 1, x :: xs => match look gs x with
     | .found _ => ([], [])
-    | .step _ ys => leftOpen gs more k (ys ++ xs)
-    | .stuck _ two many =>
-      let r := leftOpen gs more k xs
-      let ts := pick more two many
+    | .step _ ys => leftOpen gs ps k (ys ++ xs)
+    | .stuck _ stop =>
+      let r := leftOpen gs ps k xs
+      let ts := ps.at_ stop
       (if ts.isEmpty then r.1 else ts :: r.1, r.2)
+
+/-- **The first list of a queue**, which is a front and the lists added since, the last one first. So a list is added in one
+step, however many are waiting: a queue that is one list costs each turn a step for every list in it (step M12, O6). -/
+def pop {α : Type} : List α → List α → Option (α × List α × List α)
+  | l :: q, b => some (l, q, b)
+  | [], b => match b.reverse with
+    | [] => none
+    | l :: q => some (l, q, [])
 
 /-- **The trial** (M10, D5, D6): the lists take turns, one point each, with a budget of its own. The cases of a point go in
 front of its own list, and a trial met on the way becomes a list of its own. **It gives numbers or nothing**: nothing
 says only that none were found. -/
-def trial (gs : List Con) (more : Bool) : Nat → List (List (List Nat)) → Option (List Nat)
-  | 0, _ | _, [] => none
-  | k + 1, [] :: q => trial gs more k q
-  | k + 1, (x :: xs) :: q => match look gs x with
-    | .found y => some y
-    | .step _ ys => trial gs more k (q ++ [ys ++ xs])
-    | .stuck _ two many => trial gs more k (q ++ [xs, pick more two many])
+def trial (gs : List Con) (ps : Propose) : Nat → List (List (List Nat)) → (added : List (List (List Nat)) := []) →
+    Option (List Nat)
+  | 0, _, _ => none
+  | k + 1, q, b => match pop q b with
+    | none => none
+    | some ([], q, b) => trial gs ps k q b
+    | some (x :: xs, q, b) => match look gs x with
+      | .found y => some y
+      | .step _ ys => trial gs ps k q ((ys ++ xs) :: b)
+      | .stuck _ stop => trial gs ps k q (ps.at_ stop :: xs :: b)
 
-theorem trial_found {gs : List Con} {more : Bool} {k : Nat} {q : List (List (List Nat))} {y : List Nat} :
-    trial gs more k q = some y → Sol gs y := by
-  fun_induction trial gs more k q with
-  | case1 | case2 => exact nofun
-  | case4 _ _ _ _ _ hx => intro h; cases h; exact look_found hx
-  | case3 _ _ ih | case5 _ _ _ _ _ _ _ ih | case6 _ _ _ _ _ _ _ _ ih => exact ih
+theorem trial_found {gs : List Con} {ps : Propose} : ∀ {k : Nat} {q b : List (List (List Nat))} {y : List Nat},
+    trial gs ps k q b = some y → Sol gs y
+  | 0, _, _, _, h => nomatch h
+  | k + 1, q, b, y, h => by
+    unfold trial at h
+    split at h
+    · cases h
+    · exact trial_found h
+    · split at h
+      · rename_i hx; cases h; exact look_found hx
+      · exact trial_found h
+      · exact trial_found h
 
 /-- The turns of a trial, of either. -/
 def trials : Nat := 200
@@ -375,9 +401,9 @@ refutation; then, only where that is undecided and some constraint had too many 
 trial takes nothing from the search, and changes no answer of it. -/
 def searchWith (k t n : Nat) (gs : List Con) : Shared :=
   match search gs k [List.replicate n 0] with
-  | .undecided w l => match leftOpen gs false k [List.replicate n 0] with
+  | .undecided w l => match leftOpen gs Con.tries k [List.replicate n 0] with
     | ([], _) => .undecided w l
-    | (ws, xs) => match trial gs false t (ws ++ [xs]) with
+    | (ws, xs) => match trial gs Con.tries t (ws ++ [xs]) with
       | some y => .found y
       | none => .undecided w l
   | r => r
@@ -417,8 +443,8 @@ that step M10 gives. -/
 def searchMore (k t m n : Nat) (gs : List Con) : Shared :=
   match searchWith k t n gs with
   | .undecided w l => if gs.any Con.pushesMany then
-      let r := leftOpen gs true k [List.replicate n 0]
-      match trial gs true m (r.1 ++ [r.2]) with
+      let r := leftOpen gs Con.both k [List.replicate n 0]
+      match trial gs Con.both m (r.1 ++ [r.2]) with
       | some y => .found y
       | none => .undecided w l
     else .undecided w l
@@ -455,8 +481,83 @@ theorem searchMore_of_found {k t m n : Nat} {gs : List Con} {y : List Nat} (h : 
     searchMore k t m n gs = .found y := by
   unfold searchMore; rw [h]
 
+/-- What a further trial says, where a search ended undecided. It isn't run otherwise. -/
+def Shared.orTrial (r : Shared) (t : Unit → Option (List Nat)) : Shared :=
+  match r with
+  | .undecided w l => match t () with
+    | some y => .found y
+    | none => .undecided w l
+  | r => r
+
+theorem Shared.orTrial_found {r : Shared} {t : Unit → Option (List Nat)} {y : List Nat} (h : r.orTrial t = .found y) :
+    r = .found y ∨ t () = some y := by
+  cases r with
+  | undecided w l =>
+    unfold orTrial at h
+    dsimp only at h
+    split at h
+    · rename_i ht; cases h; exact .inr ht
+    · cases h
+  | _ => exact .inl h
+
+theorem Shared.orTrial_refuted {r : Shared} {t : Unit → Option (List Nat)} {ss : List Step} :
+    r.orTrial t = .refuted ss ↔ r = .refuted ss := by
+  cases r with
+  | undecided w l =>
+    refine ⟨fun h => ?_, nofun⟩
+    unfold orTrial at h
+    dsimp only at h
+    split at h <;> cases h
+  | _ => exact Iff.rfl
+
+/-- **Each point that the search had no budget for, as a list of its own** (step M12.1), so that a long first case doesn't
+take the turns of the others. The lists of the earlier trials aren't among them: those were tried. One turn takes one
+list, so lists after the first `m` would never have one. -/
+def trialEach (k m n : Nat) (gs : List Con) : Option (List Nat) :=
+  trial gs Con.both m (((leftOpen gs Con.both k [List.replicate n 0]).2.take m).map ([·]))
+
+/-- **From zero, with shares within the bounds of the single unknowns** (step M12.2), where the search met a guard that can
+be shared out so. -/
+def trialWithin (k m n : Nat) (gs : List Con) : Option (List Nat) :=
+  match (leftOpen gs (Con.within gs) k [List.replicate n 0]).1 with
+  | [] => none
+  | _ => trial gs (Con.within gs) m [[List.replicate n 0]]
+
+theorem trialEach_found {k m n : Nat} {gs : List Con} {y : List Nat} (h : trialEach k m n gs = some y) : Sol gs y :=
+  trial_found h
+
+theorem trialWithin_found {k m n : Nat} {gs : List Con} {y : List Nat} (h : trialWithin k m n gs = some y) :
+    Sol gs y := by
+  unfold trialWithin at h
+  split at h
+  · cases h
+  · exact trial_found h
+
+/-- **The search with its last two trials** (step M12), each with a budget of its own, `e` and `b` turns, and each only
+where all before it is undecided. So they change no answer that step M11 gives. -/
+def searchLast (k t m e b n : Nat) (gs : List Con) : Shared :=
+  ((searchMore k t m n gs).orTrial fun _ => trialEach k e n gs).orTrial fun _ => trialWithin k b n gs
+
+theorem searchLast_found {k t m e b n : Nat} {gs : List Con} {y : List Nat} (h : searchLast k t m e b n gs = .found y) :
+    Sol gs y := by
+  rcases Shared.orTrial_found h with h | h
+  · rcases Shared.orTrial_found h with h | h
+    · exact searchMore_found h
+    · exact trialEach_found h
+  · exact trialWithin_found h
+
+/-- **A refutation is the search's own** (M12, O3): no trial gives one, whatever its budget. -/
+theorem searchLast_refuted {k t m e b n : Nat} {gs : List Con} {ss : List Step} :
+    searchLast k t m e b n gs = .refuted ss ↔ search gs k [List.replicate n 0] = .refuted ss :=
+  (Shared.orTrial_refuted.trans Shared.orTrial_refuted).trans searchMore_refuted
+
+/-- **What step M11 found is still found**, the same numbers. -/
+theorem searchLast_of_found {k t m e b n : Nat} {gs : List Con} {y : List Nat} (h : searchMore k t m n gs = .found y) :
+    searchLast k t m e b n gs = .found y := by
+  unfold searchLast; rw [h]; rfl
+
 /-- The search over a system of `n` unknowns, with the budgets of the library. -/
-def searchFrom (n : Nat) (gs : List Con) : Shared := searchMore points trials trials n gs
+def searchFrom (n : Nat) (gs : List Con) : Shared := searchLast points trials trials trials trials n gs
 
 /-- Whether some constraint can be shared out at all. -/
 def shares (gs : List Con) : Bool := gs.any fun c => (pairs? c.cs).isSome
@@ -476,7 +577,7 @@ theorem refute?_ok {n : Nat} {gs : List Con} {ss : List Step} (h : refute? n gs 
   split at h
   · split at h
     · rename_i hs; cases h
-      exact search_refuted (searchMore_refuted.mp hs)
+      exact search_refuted (searchLast_refuted.mp hs)
     · cases h
   · cases h
 
@@ -526,7 +627,7 @@ theorem settled_exact {n : Nat} {gs : List Con} (hn : ∀ c ∈ gs, c.cs.length 
       cases hq : searchFrom n gs with
       | found x =>
         rw [hq] at h
-        exact refutes_sound hr (eq_of_beq h) hn (searchMore_found hq)
+        exact refutes_sound hr (eq_of_beq h) hn (searchLast_found hq)
       | undecided _ _ => rw [hq] at h; cases h
       | refuted st =>
         rw [hq] at h h0

@@ -44,10 +44,12 @@ theorem t1_trial :
   decide +kernel
 
 /-- **T3**: eleven witnesses between two ways that are tried; one witness, `(50, 50)`, beside one that is tried; and no
-witness. The reason is the number of ways each time, and nothing is refuted. -/
+witness. The trial of this step leaves each undecided for the number of ways, and nothing is refuted. The first two are
+found by the shares within the bounds (step M12). -/
 theorem t3 :
-    searchFrom 2 (share2 1000 505 505) = .undecided (.tooWide 1 1000 1000 1001 [0, 0]) 1 ∧
-    searchFrom 2 (share2 100 50 50) = .undecided (.tooWide 1 100 100 101 [0, 0]) 1 ∧
+    searchWith points trials 2 (share2 1000 505 505) = .undecided (.tooWide 1 1000 1000 1001 [0, 0]) 1 ∧
+    searchWith points trials 2 (share2 100 50 50) = .undecided (.tooWide 1 100 100 101 [0, 0]) 1 ∧
+    searchFrom 2 (share2 1000 505 505) = .found [495, 505] ∧ searchFrom 2 (share2 100 50 50) = .found [50, 50] ∧
     searchFrom 2 (share2 100 10 10) = .undecided (.tooWide 1 100 100 101 [0, 0]) 1 ∧
     Sol (share2 100 50 50) [50, 50] := by
   unfold Sol; decide +kernel
@@ -155,7 +157,7 @@ def isNo {C R V : Type} : AnyStatus C R V → Bool
 /-- **T5, through the callers**: at the two inputs that stay open no rule has a certificate, the library's search doesn't
 count as exact for the rule `guardsClash`, and the reply is no "no". -/
 theorem t5_callers :
-    [part.input 1000 505 505, part.input 100 10 10].all (fun i =>
+    [part.input 1000 499 499, part.input 100 10 10].all (fun i =>
       let ρ := Inp.env i
       let e := part.negQuery.body
       (tree? ρ e).isNone && !treeSettled ρ e && !Cleap.Bridge.ValRule.ValRoot.absExact ρ e .guardsClash &&
@@ -196,7 +198,7 @@ reason: undecided: guard 1 lacks 1000 at a = 0 and b = 0; to share that between 
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#logic_neg_show part.replyAny (Request.any (part.input 1000 505 505)) runP
+#logic_neg_show part.replyAny (Request.any (part.input 1000 499 499)) runP
 /--
 info: unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
 searches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result
