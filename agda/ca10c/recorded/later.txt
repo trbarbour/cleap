@@ -1,0 +1,39 @@
+check: 3337 runs printed what was expected
+# 2026-12-24T10:27:12Z, Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, Agda version 2.8.0.2
+# ghc -O -o MainSearchPlain -Werror -rtsopts -iplain -main-is MAlonzo.Code.MainSearchPlain MainSearchPlain.hs --make -fwarn-incomplete-patterns
+Main            lqf 600 600   elapsed   0.391  cpu   0.379 (0.311 to 0.440)  collector  0.004  allocated       7.6 MB  held    8.4 MB
+Main            zqf 600 600   elapsed   0.006  cpu   0.005 (0.005 to 0.007)  collector  0.000  allocated       0.2 MB  held    6.3 MB
+Main            lqt 600 600   elapsed   0.353  cpu   0.352 (0.300 to 0.483)  collector  0.004  allocated       7.6 MB  held    8.4 MB
+Main            zqt 600 600   elapsed   0.339  cpu   0.338 (0.296 to 0.497)  collector  0.000  allocated       7.7 MB  held    6.3 MB
+Main            lqv 600 600   elapsed   0.417  cpu   0.416 (0.353 to 0.500)  collector  0.009  allocated      10.6 MB  held   11.5 MB
+Main            zqv 600 600   elapsed   0.394  cpu   0.394 (0.355 to 0.533)  collector  0.010  allocated      10.6 MB  held   11.5 MB
+Main            lqf 1500 1500 elapsed   5.303  cpu   5.306 (5.057 to 6.507)  collector  0.050  allocated      47.2 MB  held   33.6 MB
+Main            zqf 1500 1500 elapsed   0.006  cpu   0.005 (0.004 to 0.007)  collector  0.000  allocated       0.3 MB  held    6.3 MB
+Main            lqt 1500 1500 elapsed   5.293  cpu   5.301 (4.955 to 6.261)  collector  0.055  allocated      47.1 MB  held   33.6 MB
+Main            zqt 1500 1500 elapsed   4.974  cpu   4.982 (4.700 to 5.733)  collector  0.001  allocated      46.1 MB  held    6.3 MB
+Main            lqv 1500 1500 elapsed   5.230  cpu   5.237 (5.043 to 5.689)  collector  0.093  allocated     102.9 MB  held   62.9 MB
+Main            zqv 1500 1500 elapsed   5.269  cpu   5.277 (4.909 to 6.893)  collector  0.094  allocated     101.9 MB  held   58.7 MB
+Main            lqf 1500 750  elapsed   0.694  cpu   0.694 (0.668 to 0.997)  collector  0.043  allocated      34.4 MB  held   33.6 MB
+Main            zqf 1500 750  elapsed   0.006  cpu   0.005 (0.005 to 0.007)  collector  0.000  allocated       0.3 MB  held    6.3 MB
+Main            lqt 1500 750  elapsed   0.686  cpu   0.684 (0.607 to 0.987)  collector  0.040  allocated      34.3 MB  held   33.6 MB
+Main            zqt 1500 750  elapsed   0.638  cpu   0.638 (0.625 to 0.672)  collector  0.001  allocated      34.4 MB  held    6.3 MB
+Main            lqv 1500 750  elapsed   0.740  cpu   0.739 (0.692 to 1.112)  collector  0.054  allocated      72.4 MB  held   39.8 MB
+Main            zqv 1500 750  elapsed   0.830  cpu   0.831 (0.732 to 0.983)  collector  0.083  allocated      72.5 MB  held   43.0 MB
+live lqf 600 600      2.78 MB
+live zqf 600 600      0.09 MB
+live lqt 600 600      2.78 MB
+live zqt 600 600      0.12 MB
+live lqv 600 600      2.78 MB
+live zqv 600 600      2.73 MB
+live lqf 1500 1500   26.80 MB
+live zqf 1500 1500    0.11 MB
+live lqt 1500 1500   26.80 MB
+live zqt 1500 1500    0.22 MB
+live lqv 1500 1500   26.80 MB
+live zqv 1500 1500   25.78 MB
+live lqf 1500 750    10.57 MB
+live zqf 1500 750     0.11 MB
+live lqt 1500 750    10.02 MB
+live zqt 1500 750     0.17 MB
+live lqv 1500 750    20.30 MB
+live zqv 1500 750    20.38 MB
