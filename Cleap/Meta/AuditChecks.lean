@@ -248,11 +248,78 @@ def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
   modify fun (sm, sc) => (sm, { sc with violations := memo })
   return bad
 
+/-! ## Check 3: a set for the verdict, a path for the message (step I23, Y1 to Y3)
+
+The verdict on `n` is a function of what `n` rests on: `groundsOf`, which is computed for every name audited. A
+path says where to look and decides nothing. So `pathTo` is asked only about an axiom that is reported. Until step I23
+`axiomReport` found a path to every axiom of every name, 20 of the audit's 82 seconds, and none was read when it passed. -/
+
+/-- What a constant rests on, through every constant that it uses: the axioms, and the names that nothing declares.
+Both are sorted by name. The second is empty in an environment made by imports alone. -/
+structure Grounds where
+  axioms : Array Name
+  undeclared : Array Name
+  deriving BEq, Repr, Inhabited
+
+/-- The memo of `groundsOf`. A type of its own: its walk also marks names that aren't declared, so its results can't
+be read by `axiomsOf`, nor the other way round. -/
+structure GroundsMemo where
+  walk : AxiomMemo := {}
+  deriving Inhabited
+
+/-- The grounds of `n`. The walk is that of `axiomsOf`, but for a name that isn't declared: `axiomsOf` takes it for one
+that rests on nothing, and here it is marked, so that no caller can pass over it. -/
+def groundsOf (env : Environment) (n : Name) : StateM GroundsMemo Grounds := fun memo =>
+  let ((marked, _), walk) := Id.run <| (marksWalk (m := Id) (fun c => some <| match env.find? c with
+    | some ci => (ci.getUsedConstantsAsSet.toList.toArray, ci matches .axiomInfo _)
+    | none => (#[], true)) n).run memo.walk
+  let (axioms, undeclared) := marked.partition env.contains
+  ({ axioms, undeclared }, { walk })
+
+/-- Its profile. What rests on an undeclared name has none of the permitted ones. -/
+def Grounds.profile (g : Grounds) : Profile :=
+  if g.undeclared.isEmpty then .ofAxioms g.axioms else .beyond
+
+/-- At most `propext` and `Quot.sound` is at most the three permitted axioms. -/
+theorem all_permitted_of_proof {axs : Array Name} (h : axs.all proofAxioms.contains = true) :
+    axs.all permittedAxioms.contains = true := by
+  rw [Array.all_eq_true] at h ⊢
+  intro i hi
+  have := h i hi
+  simp only [proofAxioms, permittedAxioms, List.contains_eq_mem, List.mem_cons, List.not_mem_nil, or_false,
+    decide_eq_true_eq] at this ⊢
+  rcases this with h | h <;> simp [h]
+
+/-- A profile is within a ceiling exactly when each axiom is among those that the ceiling allows. So check 3's loop
+over the axioms that aren't allowed needs no test of the profile beside it, and the two can't disagree. -/
+theorem Profile.ofAxioms_le (axs : Array Name) :
+    ((ofAxioms axs).le .none = axs.isEmpty) ∧ ((ofAxioms axs).le .proof = axs.all proofAxioms.contains) ∧
+      ((ofAxioms axs).le .classical = axs.all permittedAxioms.contains) := by
+  unfold ofAxioms
+  cases e : axs.isEmpty
+  · cases p : axs.all proofAxioms.contains
+    · cases axs.all permittedAxioms.contains <;> exact ⟨rfl, rfl, rfl⟩
+    · rw [all_permitted_of_proof p]; exact ⟨rfl, rfl, rfl⟩
+  · obtain rfl : axs = #[] := by simpa using e
+    exact ⟨rfl, by simp [le, rank], by simp [le, rank]⟩
+
+/-- The fault of each undeclared name that `n` reaches. -/
+def Grounds.undeclaredFaults (g : Grounds) (kind : String) (n : Name) : Array String :=
+  g.undeclared.map fun c => s!"{kind} {n}: reaches {c}, which is not declared"
+
+/-- The axioms of `g` that aren't among `allowed`, each with a path from `n`: for a message, and only then. -/
+def Grounds.outside (g : Grounds) (env : Environment) (n : Name) (allowed : List Name) :
+    StateM AxiomMemo (Array (Name × List Name)) :=
+  (g.axioms.filter (!allowed.contains ·)).mapM fun ax => return (ax, ← pathTo env n ax)
+
+/-- An audit run: beside `AuditState`, the memo of check 3's verdicts. -/
+abbrev RunM := StateRefT GroundsMemo AuditM
+
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
 def auditDecl (n : Name) (proof : Bool) (generated : NameSet) (lib : NameSet)
     (key : UInt64 := scopeKey generated lib) :
-    StateT ScopeMemo AuditM (List String × Profile) := do
+    StateT ScopeMemo RunM (List String × Profile) := do
   let env ← getEnv
   let some ci := env.find? n | return ([s!"{n}: not declared"], .beyond)
   let mut out : Array String := #[]
@@ -299,19 +366,17 @@ def auditDecl (n : Name) (proof : Bool) (generated : NameSet) (lib : NameSet)
             let p := ((paths.find? (·.1 == ax)).map (·.2)).getD [ax]
             out := out.push s!"computation {n}: uses {ax} in a proof or type (logical): {renderPath p}"
   -- Check 3.
-  let rep ← runAxioms (axiomReport env n)
-  let prof := Profile.ofAxioms (rep.map (·.1))
-  let ceiling : Profile := if proof then .classical else .proof
-  unless prof.le ceiling do
-    for (ax, p) in rep do
-      let allowed := if proof then permittedAxioms else proofAxioms
-      unless allowed.contains ax do
-        out := out.push s!"dependencies {n}: {ax} is outside profile {ceiling.name}: {renderPath p}"
-  return (out.toList, prof)
+  let (g, grounds) := (groundsOf env n).run (← getThe GroundsMemo)
+  set grounds
+  let (ceiling, allowed) := if proof then (Profile.classical, permittedAxioms) else (.proof, proofAxioms)
+  out := out ++ g.undeclaredFaults "dependencies" n
+  for (ax, p) in ← runAxioms (g.outside env n allowed) do
+    out := out.push s!"dependencies {n}: {ax} is outside profile {ceiling.name}: {renderPath p}"
+  return (out.toList, g.profile)
 
 /-- As `auditNames`, with each name's profile (for the per-module pins, integration step I2). -/
 def auditNamesProfiles (names : Array Name) (proof : Bool := false) :
-    AuditM (Nat × Array (Profile × Nat) × Array (Name × Profile)) := do
+    RunM (Nat × Array (Profile × Nat) × Array (Name × Profile)) := do
   let env ← getEnv
   let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++
     names).foldl (·.insert ·) {}
@@ -336,7 +401,7 @@ def auditNamesProfiles (names : Array Name) (proof : Bool := false) :
 of declarations at each profile. -/
 def auditNames (names : Array Name) (proof : Bool := false) :
     AuditM (Nat × Array (Profile × Nat)) := do
-  let (count, tally, _) ← auditNamesProfiles names proof
+  let (count, tally, _) ← (auditNamesProfiles names proof).run' {}
   return (count, tally)
 
 def renderTally (t : Array (Profile × Nat)) : String :=
@@ -349,7 +414,7 @@ elab "#audit_generated" : command => do
   let names := generatedExt.getState (← getEnv)
   if names.isEmpty then throwError "audit: no generated declarations recorded"
   let proofs := generatedProofExt.getState (← getEnv)
-  let ((bad, t, ps), (badP, tP, psP)) ← runAudit do
+  let ((bad, t, ps), (badP, tP, psP)) ← runAudit <| StateRefT'.run' (s := ({} : GroundsMemo)) do
     return (← auditNamesProfiles names, ← auditNamesProfiles proofs (proof := true))
   if bad + badP == 0 then
     -- What this run checked, for the coverage check (step E6.1): only after every check passed.
@@ -532,16 +597,18 @@ def inductiveGroups (env : Environment) (names : Array Name) : Array Name := Id.
             for c in mi.ctors do unless out.contains c do out := out.push c
   return out
 
-/-- The constants of `names` whose axioms, walked in order with one shared memo, differ from a
-fresh walk's; checked in the given order and reversed (Q1). -/
+/-- The constants of `names` whose grounds (`groundsOf`, from which check 3 judges), walked in order with one shared
+memo, differ from a fresh walk's, or whose axioms there aren't those of `axiomsOf`; checked in the given order and
+reversed (Q1). -/
 def cycleMismatches (env : Environment) (names : Array Name) : Array Name := Id.run do
-  let fresh := names.map fun n => ((axiomsOf env n).run {}).1
-  let shared (ns : Array Name) : Array (Array Name) := ((ns.mapM (axiomsOf env)).run {}).1
+  let fresh := names.map fun n => ((groundsOf env n).run {}).1
+  let shared (ns : Array Name) : Array Grounds := ((ns.mapM (groundsOf env)).run {}).1
+  let axioms := ((names.mapM (axiomsOf env)).run {}).1
   let fwd := shared names
   let bwd := (shared names.reverse).reverse
   let mut bad : Array Name := #[]
   for i in [0:names.size] do
-    if fwd[i]! != fresh[i]! || bwd[i]! != fresh[i]! then bad := bad.push names[i]!
+    if fwd[i]! != fresh[i]! || bwd[i]! != fresh[i]! || axioms[i]! != fresh[i]!.axioms then bad := bad.push names[i]!
   return bad
 
 /-- `#audit_cycles`: Q1 over the inductive groups of the generated declarations. -/

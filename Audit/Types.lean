@@ -178,7 +178,7 @@ def auditTypes (types : Array Name) :
     { g with auxiliaries := a.qsort (fun x y => x.1.lt y.1) }
   -- Safety and axioms.
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
-  let mut memo : AxiomMemo := {}
+  let mut memo : GroundsMemo := {}
   let mut dataInPred : Array (Name × Profile) := #[]
   -- Each constant's profile under its group's first member, for the per-module pins (step I2).
   let mut byGroup : Array (Name × Profile) := #[]
@@ -186,9 +186,10 @@ def auditTypes (types : Array Name) :
     let core := g.members ++ g.ctors ++ g.recursors
     for n in core ++ g.auxiliaries.map (·.1) do
       out := out ++ safety env n
-      let (rep, memo') := (axiomReport env n).run memo
+      let (grounds, memo') := (groundsOf env n).run memo
       memo := memo'
-      let prof := Profile.ofAxioms (rep.map (·.1))
+      out := out ++ grounds.undeclaredFaults "T5" n
+      let prof := grounds.profile
       tally := tally.map fun (q, k) => if q == prof then (q, k + 1) else (q, k)
       byGroup := byGroup.push (g.members[0]!, prof)
       -- A theorem may use the proof axioms. So may, in the group of an inductive predicate, a proof
@@ -199,10 +200,10 @@ def auditTypes (types : Array Name) :
       -- A constant of a predicate group that can compute data: its profile is pinned (M5).
       if g.predicate && !isThm && !proofish then dataInPred := dataInPred.push (n, prof)
       let ceiling : Profile := if isThm || g.predicate then .proof else .none
-      unless prof.le ceiling do
-        for (ax, p) in rep do
-          unless (isThm || g.predicate) && proofAxioms.contains ax do
-            out := out.push s!"T5 {n}: uses {ax}, outside profile {ceiling.name}: {renderPath p}"
+      -- A path only for an axiom that is reported (step I23, Y2), so the memo of the paths starts empty.
+      let allowed := if isThm || g.predicate then proofAxioms else []
+      for (ax, p) in ((grounds.outside env n allowed).run {}).1 do
+        out := out.push s!"T5 {n}: uses {ax}, outside profile {ceiling.name}: {renderPath p}"
   return (out, groups, tally, dataInPred.qsort (fun a b => a.1.lt b.1), byGroup)
 
 /-- The summary line of a passing type audit. -/
