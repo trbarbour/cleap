@@ -1,0 +1,15 @@
+# Step M13 (doc/TASK-M13.md): the measurement of sums of guards, outside the build. `run.sh` says how to use it.
+name = "M13Measure"
+defaultTargets = ["m13"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m13"
+root = "Measure"

@@ -187,6 +187,9 @@ import Cleap.Bridge.M11Client
 import Cleap.Bridge.M11Tests
 import Cleap.Bridge.M12Client
 import Cleap.Bridge.M12Tests
+import Cleap.Bridge.M13Client
+import Cleap.Bridge.M13Sum
+import Cleap.Bridge.M13Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
@@ -354,6 +357,8 @@ import Cleap.Bridge.V27Tests
 import Cleap.Bridge.V27Write
 import Cleap.Bridge.V28Tests
 import Cleap.Bridge.V28Write
+import Cleap.Bridge.V29Tests
+import Cleap.Bridge.V29Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

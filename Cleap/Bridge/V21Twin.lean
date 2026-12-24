@@ -66,6 +66,11 @@ def twice.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply
   | .guard g c x => NonDet.guard g c (twice.G k lvl s p x)
   | .cut => NonDet.cut
 
+/-- The twin's fuel function, as the lifter writes one. -/
+def twice.L : Nat → Supply → Pred α → LL α → LL α
+  | 0 => fun s p x => twice.G (fun _ _ _ => NonDet.cut) 0 s p x
+  | n + 1 => fun s p x => twice.G (fun s p t => twice.L n s p t) (n + 1) s p x
+
 /-- **Its sharing counterpart**: one call, whose result is read twice. -/
 def shared.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
     LL α → LL α
