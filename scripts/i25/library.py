@@ -2,7 +2,7 @@
 
     python3 scripts/i25/library.py /tmp/i25-library [--generators MODULE ...] [--commands COMMAND ...] [--off]
 
-The repository isn't changed. In the copy, the trial of `Cleap/Tests/I25Walk.lean` becomes a part of
+The repository isn't changed. A copy that exists is refreshed whole, except for its `.lake`. In the copy, the trial of `Cleap/Tests/I25Walk.lean` becomes a part of
 `Cleap/Meta/Names.lean`, which every module with a `@[logic] def` imports, and is switched on everywhere. No module is
 added, so the tests that pin lists of modules still hold. Each walk over a binding writes a line to `-walks.tsv` beside the
 copy: module, proof, whether the walk closed the goal, lemmas, copies, and the goal. The output of the commands
@@ -23,6 +23,8 @@ import subprocess
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+# The file by which a copy is known as one.
+MARK = ".i25-copy"
 
 
 def replaced(text: str, old: str, new: str) -> str:
@@ -70,6 +72,27 @@ def trial(log: pathlib.Path, generators: list[str]) -> str:
     return f"\nsection I25Trial\n{text}\nend I25Trial\n"
 
 
+def refresh(copy: pathlib.Path) -> None:
+    """Makes `copy` the repository as it is now. Of an earlier copy only `.lake` stays, so that a build can reuse what has
+    not changed; a directory that this script didn't make is refused."""
+    if copy.exists():
+        if not (copy / MARK).is_file():
+            raise SystemExit(f"{copy} exists and is no copy made by this script")
+        for entry in copy.iterdir():
+            if entry.name in (".lake", MARK):
+                continue
+            if entry.is_dir() and not entry.is_symlink():
+                shutil.rmtree(entry)
+            else:
+                entry.unlink()
+        ignored = shutil.ignore_patterns(".git", ".lake")
+    else:
+        copy.mkdir(parents=True)
+        (copy / MARK).touch()
+        ignored = shutil.ignore_patterns(".git")
+    shutil.copytree(ROOT, copy, symlinks=True, ignore=ignored, dirs_exist_ok=True)
+
+
 def module_seconds(output: str) -> float:
     """The sum of the times that Lake prints beside each job, such as `(1.5s)`, `(971ms)`."""
     found = re.findall(r"Built .*\((?:(\d+)m)?([\d.]+)(ms|s)?\)$", output, flags=re.MULTILINE)
@@ -88,12 +111,7 @@ def main() -> None:
         raise SystemExit("the copy must be outside the repository")
     walks = copy.with_name(copy.name + "-walks.tsv")
     output = copy.with_name(copy.name + "-output.txt")
-    if copy.exists():
-        for name in ("Cleap", "Audit"):
-            shutil.rmtree(copy / name)
-            shutil.copytree(ROOT / name, copy / name)
-    else:
-        shutil.copytree(ROOT, copy, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+    refresh(copy)
     # The step's own modules would declare the trial a second time.
     for own in ("I25Walk", "I25Binding"):
         (copy / f"Cleap/Tests/{own}.lean").unlink()
