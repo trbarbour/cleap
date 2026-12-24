@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. [C6](reports/REPORT-C6.md), [G17](reports/REPORT-G17.md), [I22](reports/REPORT-I22.md), [V28](reports/REPORT-V28.md), [I23](reports/REPORT-I23.md) and [M12](reports/REPORT-M12.md) have landed. [REP1](TASK-REP1.md) applies the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) to two generated queries under Q22 and to forgetting multiplicity. See the [Lean review](REVIEW-LEAN-THROUGH-430.md) for the remaining proposals. | Changes to the public contract, production pin or audit guarantees |
-| Cubical Agda (CA) | Use [CA7](TASK-CA7.md) and the checked pilot under `agda/` to assess Agda as a potential production host. | Which executable configuration to develop, changes of pin and any future host adoption |
+| Cubical Agda (CA) | Assess Agda as a potential production host. [CA7](TASK-CA7.md) is done with the checked pilot under `agda/` ([report](reports/REPORT-CA7.md)): a compiled client can use an operation together with an erased theorem by univalence. CA8 waits for Tim. | Which executable configuration to develop, changes of pin and any future host adoption |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) recommends explicit verified maps. Review that proposal before assigning a prototype. | Scope of a prototype, any compiler changes and contact with maintainers |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -37,7 +37,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Next investigations
 
-[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. The initial assignments were CA7 and CU0. CU0 has reported. Later steps are recommendations for review. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
+[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. The initial assignments were CA7 and CU0. Both have reported. Later steps are recommendations for review. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
 
 ### CA — Could we develop CLeaP for production on Agda?
 
