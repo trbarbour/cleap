@@ -1,0 +1,4 @@
+# Step G17.2 (doc/TASK-G17.md): the reader that looks for an unknown bound behind a guard.
+
+why: `none` stops nothing silently: the reader answers "no such binding", and the route that asked reports its own refusal by name.
+Cleap/Meta/PairEnvEmit.lean: let some v := ci.value? | return none

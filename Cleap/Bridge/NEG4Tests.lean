@@ -252,7 +252,7 @@ info: #logic_graph Cleap.Bridge.NEG4Tests.guarded: 1 public binder(s), in source
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.NEG4Tests.guarded`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.NEG4Tests.guarded.opened`, `Cleap.Bridge.NEG4Tests.guarded.pubsTyped`)
-Cleap.Bridge.NEG4Tests.guarded.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a private unknown after a guard or a local binding); the claims stay over the source term
+guarded.graph_iff: at the input x, the result v is in the graph exactly when 1 ≤ x ∧ ∃ y, v = Val.ofNat y
 added: [Cleap.Bridge.NEG4Tests.guarded.pubs,
  Cleap.Bridge.NEG4Tests.guarded.sel,
  Cleap.Bridge.NEG4Tests.guarded.body,
@@ -261,7 +261,8 @@ added: [Cleap.Bridge.NEG4Tests.guarded.pubs,
  Cleap.Bridge.NEG4Tests.guarded.pubsTyped,
  Cleap.Bridge.NEG4Tests.guarded.pubsNodup,
  Cleap.Bridge.NEG4Tests.guarded.pub,
- Cleap.Bridge.NEG4Tests.guarded.pubTyped]
+ Cleap.Bridge.NEG4Tests.guarded.pubTyped,
+ Cleap.Bridge.NEG4Tests.guarded.graph_iff]
 -/
 #guard_msgs in
 #logic_graph guarded public x
