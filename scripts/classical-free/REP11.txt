@@ -1,0 +1,6 @@
+# Step REP11 (doc/TASK-LEAN-AFTER-476.md): which of REP5's four tests a generated client observes.
+Cleap/Bridge/REP11Four.lean
+Cleap/Bridge/REP11Rounds.lean
+Cleap/Bridge/REP11See.lean
+Cleap/Tests/REP11Queries.lean
+Cleap/Tests/REP11Witnesses.lean
