@@ -343,20 +343,25 @@ jobs:
         run: ./scripts/test-checks.sh ${{ matrix.part }}
 
   # CA0: the Agda study, with a toolchain of its own. It reads nothing outside agda/ and shares no cache with Lake; it
-  #      keeps none, since the pinned toolchain comes built from cache.nixos.org.
+  #      keeps none, since the pinned toolchain comes built from cache.nixos.org. Its parts share no result, so each has a
+  #      machine of its own; the policy's self-test holds this list to the script's.
   agda:
     needs: changes
     if: needs.changes.outputs.agda == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [modules, clients, generator, collision, routes]
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: agda
       - name: Install Nix
         run: ./agda/scripts/install-nix.sh
-      - name: Check the study
-        run: ./agda/scripts/check.sh
+      - name: Check the study (${{ matrix.part }})
+        run: ./agda/scripts/check.sh ${{ matrix.part }}
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:

@@ -305,6 +305,33 @@ def job_text(workflow: str, job: str) -> str:
     return "\n".join(l for l in m.group(1).splitlines() if not l.strip().startswith("#"))
 
 
+def agda_parts(ci: str, check: str) -> tuple[str, ...]:
+    """The parts of the Agda study's check: CI must run each of them, and each must be a function of the script."""
+    declared = re.findall(r"^PARTS=\((.*)\)$", check, re.M)
+    listed = re.findall(r"^        part: \[(.*)\]$", job_text(ci, "agda"), re.M)
+    assert len(declared) == 1 and len(listed) == 1, (declared, listed)
+    parts, run = tuple(declared[0].split()), tuple(listed[0].split(", "))
+    assert parts and len(set(parts)) == len(parts) and run == parts, f"check.sh has the parts {parts}, CI runs {run}"
+    for part in parts:
+        assert re.search(rf"^{re.escape(part)}\(\) \{{$", check, re.M), f"check.sh: no function {part}"
+    return parts
+
+
+def test_agda_parts(ci: str, check: str) -> None:
+    parts = agda_parts(ci, check)
+    last = parts[-1]
+    for what, bad_ci, bad_check in (
+            ("a part that CI doesn't run", ci.replace(f", {last}]", "]"), check),
+            ("a part that CI alone knows", ci, check.replace(f" {last})\n", ")\n", 1)),
+            ("a part without its function", ci, check.replace(f"\n{last}() {{\n", "\nother() {\n"))):
+        assert (bad_ci, bad_check) != (ci, check), what
+        try:
+            agda_parts(bad_ci, bad_check)
+        except AssertionError:
+            continue
+        raise AssertionError(f"not noticed: {what}")
+
+
 def test_workflow(ci: str) -> None:
     """ci.yml is held to the policy: which job runs for which suite, what the verdict waits for, what Agda's job reads."""
     assert job_names(ci) == frozenset(ALWAYS + LEAN_JOBS + AGDA_JOBS + ("all-green",)), sorted(job_names(ci))
@@ -325,7 +352,8 @@ def test_workflow(ci: str) -> None:
     assert needs is not None and frozenset(needs.group(1).split(", ")) == frozenset(ALWAYS + LEAN_JOBS + AGDA_JOBS)
     assert re.search(r"^    if: always\(\)$", verdict, re.M) and "change_routes.py verdict" in verdict
     agda = job_text(ci, "agda")
-    assert not re.search(r"lake|lean|actions/cache|(?<!agda/)scripts/", agda, re.I) and "agda/scripts/check.sh" in agda
+    assert not re.search(r"lake|lean|actions/cache|(?<!agda/)scripts/", agda, re.I) and "agda/scripts/check.sh ${{ matrix.part }}\n" in agda + "\n"
+    assert "exclude:" not in agda and "continue-on-error" not in agda
     for job in LEAN_JOBS + ("scripts",):
         assert "agda" not in job_text(ci, job).lower(), f"{job} mentions Agda"
 
@@ -341,7 +369,9 @@ def self_test() -> int:
     test_verdict()
     test_git()
     root = Path(__file__).resolve().parent.parent
-    test_workflow((root / ".github/workflows/ci.yml").read_text())
+    ci = (root / ".github/workflows/ci.yml").read_text()
+    test_workflow(ci)
+    test_agda_parts(ci, (root / "agda/scripts/check.sh").read_text())
     tracked = [p for p in git("ls-files", "-z", cwd=str(root)).split("\0") if p]
     unknown = {p for p in tracked if kind_of(p) == "unknown"}
     assert unknown <= UNOWNED, f"no kind for {sorted(unknown - UNOWNED)[:5]}: see UNOWNED"
