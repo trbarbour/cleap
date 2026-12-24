@@ -8,7 +8,8 @@
 -- order, `f` prints status, number and sum, which forces every answer, and `c`
 -- prints the counts of CA10D.Workloads. tree: `u` is `upTo a`; `b` is `bushy a` in a
 -- call that is `b` deep; `r` is `reread a b`; `s` searches `bushy a` from `b`
--- different first numbers, one search after another, and only takes mode `f`.
+-- different first numbers, one search after another. Its mode `a` prints status and
+-- answers of each search in turn, and it has no mode `c`.
 module Main where
 
 open import Kics.Base
@@ -66,12 +67,36 @@ many d a zero    fuel p t = forced p t
 many d a (suc b) fuel p t with searchWith d fuel (bushy a b [])
 ... | outcome vs q = many d a b fuel (both q p) (both-totals t (total 0 0 vs))
 
+-- The pieces in order, with a space between two. It joins neighbours in rounds: joining
+-- one piece at a time would copy the text once for each piece. `n` bounds the rounds.
+neighbours : List String → List String
+neighbours (x ∷ y ∷ xs) = (x & " " & y) ∷ neighbours xs
+neighbours xs           = xs
+
+joined : Nat → List String → String
+joined _       []       = ""
+joined _       (x ∷ []) = x
+joined zero    (x ∷ xs) = x & " " & joined zero xs
+joined (suc n) xs       = joined n (neighbours xs)
+
+shown : List Nat → List String
+shown []       = []
+shown (n ∷ ns) = primShowNat n ∷ shown ns
+
+each : Kind → Nat → Nat → Nat → List String
+each d a zero    fuel = []
+each d a (suc b) fuel = one (searchWith d fuel (bushy a b [])) ∷ each d a b fuel
+  where
+  one : Outcome Nat → String
+  one (outcome vs p) = joined 64 (ended p ∷ shown vs)
+
 counted : Steps → String
 counted (steps a b c d e) =
   "lookups " & primShowNat a & " bindings " & primShowNat b & " calls " & primShowNat c & " visited " & primShowNat d & " copied " & primShowNat e & "\n"
 
 respond : Maybe Kind → Char → Char → List Nat → String
 respond (just d) 'f' 's' (a ∷ b ∷ fuel ∷ []) = many d a b fuel exhausted (0 , 0)
+respond (just d) 'a' 's' (a ∷ b ∷ fuel ∷ []) = joined 64 (each d a b fuel) & "\n"
 respond (just d) m   w   (a ∷ b ∷ fuel ∷ []) with grow w a b | m
 ... | just t | 'a' = printed (searchWith d fuel t)
   where

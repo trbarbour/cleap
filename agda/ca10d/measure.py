@@ -3,9 +3,10 @@
     measure.py <program> <samples>
 
 Every request goes to both stores in each round, and the store that goes first alternates. One round before the first
-isn't counted. Answers are validated first: status and answers in order must be equal byte for byte. Time and processor
-time are the whole process's; allocation, peak live memory and collector time are GHC's own report (`+RTS -t`). Peak live memory is
-what the collector saw at its major collections. A run is stopped at LIMIT seconds or HEAP of heap, and then listed as stopped.
+isn't counted. Answers are validated first, for every request: status and answers in order must be equal byte for byte.
+What the timed runs print must be equal too. Time and processor time are the whole process's; allocation, peak live
+memory and collector time are GHC's own report (`+RTS -t`). Peak live memory is what the collector saw at its major
+collections. A run is stopped at LIMIT seconds or HEAP of heap, and then listed as stopped.
 """
 import os
 import re
@@ -63,20 +64,24 @@ def main() -> None:
     if samples < 1:
         sys.exit("at least one sample")
     requests = [f"f {r}" for r in FORCED] + [f"a {r}" for r in FULL]
+    validated = 0
     for r in FORCED:
-        if r.startswith("s"):       # its answers are only summed
-            continue
         one, two = run(program, f"l a {r}"), run(program, f"t a {r}")
         if one is None or two is None:
             print(f"not validated, stopped: {r}")
         elif one.printed != two.printed:
             sys.exit(f"the stores differ on '{r}'")
-    print("validated: equal status and equal answers in order", flush=True)
+        else:
+            validated += 1
+    print(f"validated: equal status and equal answers in order on {validated} of {len(FORCED)} requests", flush=True)
+    outputs: dict[str, str] = {}
     runs: dict[tuple[str, str], list[Run | None]] = {(s, r): [] for r in requests for s in "lt"}
     for turn in range(samples + 1):
         for r in requests:
             for store in ("lt" if turn % 2 else "tl"):
                 sample = run(program, f"{store} {r}")
+                if sample is not None and outputs.setdefault(r, sample.printed) != sample.printed:
+                    sys.exit(f"two runs of '{r}' differ")
                 if turn > 0:
                     runs[store, r].append(sample)
     print("request | store | elapsed s: median (range) | cpu s: median (range) | collector s | allocated MB | peak live MB")

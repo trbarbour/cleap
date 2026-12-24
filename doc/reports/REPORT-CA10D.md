@@ -70,7 +70,7 @@ Refused, each with an accepted twin: `LeakingSibling`, `DroppedDescendants`, `Co
 
 The formulas for the trie are read off the definitions and checked at 9 and 600. They aren't proved. Half of the copies are for left sides that look nothing up, and a lazy program never makes those.
 
-**Measured**, with `agda/ca10d/run.sh measure 5`: Intel Xeon at 2.10 GHz, four cores, nothing else running. Five samples of each request on each store, interleaved, after one round that isn't counted. The limits were 60 seconds and 4 GB, and no run reached them. Before timing, the script compared status and answers in order between the stores, except on the row "2 choices", where only status, number and sum are printed. Elapsed seconds are median (range). Processor time was the same within a hundredth of a second, or 0.02 on the longest run.
+**Measured**, with `agda/ca10d/run.sh measure 5`: Intel Xeon at 2.10 GHz, four cores, nothing else running. Five samples of each request on each store, interleaved, after one round that isn't counted. The limits were 60 seconds and 4 GB, and no run reached them. The first version of the script compared status and answers in order between the stores, but not for the four requests that make many small searches (the row "2 choices" is one). Codex found this in review. The script now compares them too, search by search, and stops if two timed runs of a request print different things. Both stores agree on all 21 requests. The figures below are from the run before that change, which leaves the measured code alone; a run after it, with one sample, gave the same allocation and the same picture. Elapsed seconds are median (range). Processor time was the same within a hundredth of a second, or 0.02 on the longest run.
 
 | Request | List | Trie | Allocated, MB | Peak live, MB |
 | --- | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ A change of `search` needs the same change in `searchFrom` and `agrees`. A new c
 
 ```text
 agda/scripts/check.sh             # the study's check: modules and refusals of this step included
-agda/ca10d/run.sh                 # compile the driver, 34 runs against expected.txt, one minute
+agda/ca10d/run.sh                 # compile the driver, 38 runs against expected.txt, one minute
 agda/ca10d/run.sh measure 5       # the same, then section 5, four minutes; needs python3
 ```
 
