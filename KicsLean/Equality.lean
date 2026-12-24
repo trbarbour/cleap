@@ -1,7 +1,8 @@
-import KicsLean.Lifted
-import KicsLean.Meaning
-import KicsLean.Nth
-theorem CleapLibraryModule.KicsLean.Equality.runtime : True := trivial
+module
+
+public import KicsLean.Lifted
+public import KicsLean.Meaning
+public theorem CleapLibraryModule.KicsLean.Equality.runtime : True := trivial
 
 /-!
 # KicsLean.Equality: `=:=` decides equality of its operands (REVIEW-3Y-2D-T2 §4.2)
@@ -41,7 +42,14 @@ every ID the ill-typed term `app 1 []` (coherent, since every arity is 0), `x =:
 succeeds while `sem σ x` fails to decode (`N.L.selfUnify_illTyped`). So "success under a
 coherent valuation implies both operands decode" is false; the untyped theorems state what
 holds without decoding.
+
+**What this module promises** (step I22.3, `doc/TASK-I22.md` N3, N4). The theorems above are the laws of `=:=`, whose
+functions `KicsLean.Lifted` hides. Exposed are the meanings that state them: `gsem` at both types, and
+`Valuation.ofRoots`. `Sem.isValue` and `Sem.decodeWith` are hidden and have their equations. This file is itself a client
+of `KicsLean.Lifted` and `KicsLean.Meaning` that uses both by their laws alone.
 -/
+
+public section
 
 namespace KicsLean
 
@@ -54,19 +62,31 @@ def isValue {β : Type} : Sem β → Bool
   | value _ => Bool.true
   | _ => Bool.false
 
-@[simp] theorem isValue_value {β : Type} (v : β) : (value v).isValue = Bool.true := rfl
-@[simp] theorem isValue_fail {β : Type} : (fail : Sem β).isValue = Bool.false := rfl
-@[simp] theorem isValue_cut {β : Type} : (cut : Sem β).isValue = Bool.false := rfl
+@[simp] theorem isValue_value {β : Type} (v : β) : (value v).isValue = Bool.true := by rfl
+@[simp] theorem isValue_fail {β : Type} : (fail : Sem β).isValue = Bool.false := by rfl
+@[simp] theorem isValue_cut {β : Type} : (cut : Sem β).isValue = Bool.false := by rfl
 
-@[simp] theorem map_value {β γ : Type} (f : β → γ) (v : β) : (value v).map f = value (f v) := rfl
-@[simp] theorem map_fail {β γ : Type} (f : β → γ) : (fail : Sem β).map f = fail := rfl
-@[simp] theorem map_cut {β γ : Type} (f : β → γ) : (cut : Sem β).map f = cut := rfl
+attribute [simp] map_value map_fail map_cut
 
 /-- Decode a ground result. -/
 def decodeWith {β : Type} (dec : GTerm → Option β) : Sem GTerm → Sem β
   | value g => ofOption (dec g)
   | fail => fail
   | cut => cut
+
+theorem decodeWith_value {β : Type} (dec : GTerm → Option β) (g : GTerm) :
+    (value g).decodeWith dec = ofOption (dec g) := by rfl
+theorem decodeWith_fail {β : Type} (dec : GTerm → Option β) : fail.decodeWith dec = fail := by rfl
+theorem decodeWith_cut {β : Type} (dec : GTerm → Option β) : cut.decodeWith dec = cut := by rfl
+
+theorem decodeWith_eq_value_iff {β : Type} {dec : GTerm → Option β} {s : Sem GTerm} {v : β} :
+    s.decodeWith dec = value v ↔ ∃ g, s = value g ∧ dec g = some v := by
+  cases s with
+  | value g =>
+    rw [decodeWith_value, ofOption_eq_value_iff]
+    exact ⟨fun h => ⟨g, rfl, h⟩, fun ⟨_, e, h⟩ => by cases e; exact h⟩
+  | fail => rw [decodeWith_fail]; exact ⟨fun h => (nomatch h), fun ⟨_, e, _⟩ => (nomatch e)⟩
+  | cut => rw [decodeWith_cut]; exact ⟨fun h => (nomatch h), fun ⟨_, e, _⟩ => (nomatch e)⟩
 
 end Sem
 
@@ -90,33 +110,32 @@ theorem sat_reverse (σ : Valuation) (bs : Binds) : (σ ⊨ bs.reverse) ↔ (σ 
 
 theorem holds_ctor_zero (σ : Valuation) (i : ID) (k : Nat) :
     (Decision.ctor k 0).holds σ i = true ↔ σ i = .app k [] := by
-  simp only [Decision.holds, GTerm.ctorIs_iff, List.length_eq_zero_iff]
+  simp only [Decision.holds_ctor_iff, List.length_eq_zero_iff]
   constructor
   · rintro ⟨_, h, rfl⟩; exact h
   · intro h; exact ⟨[], h, rfl⟩
 
 theorem holds_alias (σ : Valuation) (i j : ID) :
-    (Decision.alias j).holds σ i = true ↔ σ i = σ j := by
-  simp [Decision.holds]
+    (Decision.alias j).holds σ i = true ↔ σ i = σ j := Decision.holds_alias_iff
 
 /-- Coherence for a unary constructor: `σ i = app k [y]` exactly when `σ i` has
 constructor `k` with one argument and `σ (child 0 i) = y`. -/
 theorem holds_ctor_one (σ : Valuation) (hσ : Coherent σ) (i : ID) (k : Nat) (y : GTerm) :
     ((Decision.ctor k 1).holds σ i = true ∧ σ (i.child 0) = y) ↔ σ i = .app k [y] := by
-  simp only [Decision.holds, GTerm.ctorIs_iff]
+  simp only [Decision.holds_ctor_iff]
   constructor
   · rintro ⟨⟨as, hi, hlen⟩, hy⟩
     match as, hlen with
     | [a], _ =>
       have h := hσ i 0 (by rw [hi]; simp)
       simp only [hi, GTerm.args_app] at h
-      rw [hi, ← hy, ID.child, ← h]
+      rw [hi, ← hy, ID.child_eq, ← h]
       rfl
   · intro hi
     refine ⟨⟨[y], hi, rfl⟩, ?_⟩
     have h := hσ i 0 (by rw [hi]; simp)
     simp only [hi, GTerm.args_app] at h
-    rw [ID.child, ← h]
+    rw [ID.child_eq, ← h]
     rfl
 
 /-! ## The outcome of a unifier call -/
@@ -183,9 +202,8 @@ theorem map_app (k : Nat) {bs' : Binds} {cont' : Binds → Sem Bool}
     (h : UnifyOutcome σ ga gb r bs' cont') (hcont : ∀ new, cont' (new ++ bs') = cont (new ++ bs)) :
     UnifyOutcome σ (ga.map fun g => .app k [g]) (gb.map fun g => .app k [g]) r bs cont where
   values x y hx hy := by
-    cases ha : ga <;> rw [ha] at hx <;> cases hx
-    cases hb : gb <;> rw [hb] at hy <;> cases hy
-    rename_i x' y'
+    obtain ⟨x', ha, rfl⟩ := Sem.map_eq_value_iff.mp hx
+    obtain ⟨y', hb, rfl⟩ := Sem.map_eq_value_iff.mp hy
     rcases h.values x' y' ha hb with ⟨hne, hr⟩ | ⟨new, hiff, hr⟩
     · exact Or.inl ⟨fun e => hne (by cases e; rfl), hr⟩
     · refine Or.inr ⟨new, ?_, hr.trans (hcont new)⟩
@@ -200,8 +218,8 @@ theorem map_app (k : Nat) {bs' : Binds} {cont' : Binds → Sem Bool}
     · exact Or.inl hr
     · refine Or.inr ⟨hr, ?_⟩
       rcases hc with hc | hc
-      · exact Or.inl (by rw [hc]; rfl)
-      · exact Or.inr (by rw [hc]; rfl)
+      · exact Or.inl (by rw [hc, Sem.map_cut])
+      · exact Or.inr (by rw [hc, Sem.map_cut])
 
 end UnifyOutcome
 
@@ -210,7 +228,7 @@ end UnifyOutcome
 namespace N.L
 
 /-- The untyped meaning of a term under `σ`: a ground term, not decoded. -/
-def gsem (σ : Valuation) : N.L → Sem GTerm
+@[expose] def gsem (σ : Valuation) : N.L → Sem GTerm
   | .zero => .value (.app 0 [])
   | .succ x => (gsem σ x).map fun g => .app 1 [g]
   | .choice i ars alts => match choose σ i ars with
@@ -223,27 +241,30 @@ def gsem (σ : Valuation) : N.L → Sem GTerm
 
 /-- `sem` is `gsem` followed by decoding. -/
 theorem sem_eq_gsem (σ : Valuation) : ∀ t : N.L, sem σ t = (gsem σ t).decodeWith decode
-  | .zero => rfl
+  | .zero => (Sem.ofOption_some 0).symm
   | .succ x => by
     simp only [sem, gsem, sem_eq_gsem σ x]
-    cases gsem σ x <;> simp [Sem.decodeWith, Sem.map, decode, Sem.ofOption] <;>
-      rename_i g <;> cases decode g <;> rfl
+    cases gsem σ x <;>
+      simp only [Sem.decodeWith_value, Sem.decodeWith_fail, Sem.decodeWith_cut, Sem.map_value, Sem.map_fail, Sem.map_cut]
+    rename_i g
+    simp only [decode]
+    cases decode g <;> simp [Sem.ofOption_some, Sem.ofOption_none]
   | .choice i ars alts => by
     simp only [sem, gsem]
     cases choose σ i ars with
     | some k => exact sem_eq_gsem σ (alts k)
-    | none => rfl
-  | .fail => rfl
-  | .hole i => rfl
+    | none => exact (Sem.decodeWith_fail _).symm
+  | .fail => (Sem.decodeWith_fail _).symm
+  | .hole _ => (Sem.decodeWith_value ..).symm
   | .guard _ c x => by
     cases c with
     | bind bs₀ =>
-      simp only [sem, gsem, Constraint.gate]
+      simp only [sem, gsem, Constraint.gate_bind]
       split
       · exact sem_eq_gsem σ x
-      · rfl
-    | atom _ => rfl
-  | .cut => rfl
+      · exact (Sem.decodeWith_fail _).symm
+    | atom _ => simp only [sem, gsem, Constraint.gate_atom, Sem.decodeWith_cut]
+  | .cut => (Sem.decodeWith_cut _).symm
 
 /-- Decoding is injective. -/
 theorem decode_inj : ∀ {g g' : GTerm} {v : Nat}, decode g = some v → decode g' = some v → g = g'
@@ -288,6 +309,37 @@ theorem outcome_choice_right {ga : Sem GTerm} {i : ID} {ars : List Nat} {alts : 
   | some q => exact ih q
   | none => exact .of_fail_right rfl rfl
 
+/-- The four cases that every unifier function shares. For an `f` that lets lifting's constructors through (`Passes`),
+the outcome for a `choice`, `guard`, `fail` or `cut` follows from the outcomes for the operands below it. -/
+private theorem passes_choice {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : N.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) {i : ID} {ars : List Nat} {alts : Nat → N.L}
+    (ih : ∀ q, UnifyOutcome σ ga (gsem σ (alts q)) (Bool.L.sem σ (f (alts q))) bs cont) :
+    UnifyOutcome σ ga (gsem σ (.choice i ars alts)) (Bool.L.sem σ (f (.choice i ars alts))) bs cont :=
+  (congrArg (Bool.L.sem σ) (hf.choice i ars alts)) ▸ outcome_choice_right (alts := id) f alts ih
+
+private theorem passes_guard {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : N.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) {g : ID} {c : Constraint} {x : N.L}
+    (ih : UnifyOutcome σ ga (gsem σ x) (Bool.L.sem σ (f x)) bs cont) :
+    UnifyOutcome σ ga (gsem σ (.guard g c x)) (Bool.L.sem σ (f (.guard g c x))) bs cont := by
+  rw [show f (.guard g c x) = .guard g c (f x) from hf.guard g c x]
+  cases c with
+  | bind bs₀ =>
+    simp only [gsem, Bool.L.sem, Constraint.gate_bind]
+    split
+    · exact ih
+    · exact .of_fail_right rfl rfl
+  | atom _ => exact .of_cut_right (Constraint.gate_atom ..) (Constraint.gate_atom ..)
+
+private theorem passes_fail {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : N.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) :
+    UnifyOutcome σ ga (gsem σ N.L.fail) (Bool.L.sem σ (f .fail)) bs cont :=
+  .of_fail_right (congrArg (Bool.L.sem σ) hf.fail) rfl
+
+private theorem passes_cut {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : N.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) :
+    UnifyOutcome σ ga (gsem σ N.L.cut) (Bool.L.sem σ (f .cut)) bs cont :=
+  .of_cut_right (congrArg (Bool.L.sem σ) hf.cut) rfl
+
 /-- `bindK i b`: the hole `i` against `b`. -/
 theorem bindK_outcome (hσ : Coherent σ) :
     ∀ (b : N.L) (i : ID) (bs : Binds) (k : UnifyK),
@@ -295,78 +347,70 @@ theorem bindK_outcome (hσ : Coherent σ) :
         (fun bs' => Bool.L.sem σ (k bs'))
   | .zero, i, bs, k =>
     .of_cont _ _ rfl rfl [(i, .ctor 0 0)]
-      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil]) rfl
+      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil]) (congrArg (Bool.L.sem σ) (bindK_zero ..))
   | .succ b, i, bs, k => by
     have ih := bindK_outcome hσ b (i.child 0) ((i, .ctor 1 1) :: bs) k
     refine ⟨fun x y hx hy => ?_, fun hn => ?_⟩
     · cases hx
       cases hb : gsem σ b with
       | value y' =>
-        have hy' : y = .app 1 [y'] := by simp only [gsem, hb] at hy; cases hy; rfl
+        have hy' : y = .app 1 [y'] := by simp only [gsem, hb, Sem.map_value] at hy; cases hy; rfl
         subst hy'
         rcases ih.values _ y' rfl hb with ⟨hne, hr⟩ | ⟨new, hiff, hr⟩
-        · refine Or.inl ⟨fun e => hne ?_, hr⟩
+        · refine Or.inl ⟨fun e => hne ?_, (congrArg (Bool.L.sem σ) (bindK_succ ..)).trans hr⟩
           exact ((holds_ctor_one σ hσ i 1 y').mpr e).2
-        · refine Or.inr ⟨new ++ [(i, .ctor 1 1)], ?_, by simpa [bindK] using hr⟩
+        · refine Or.inr ⟨new ++ [(i, .ctor 1 1)], ?_, by simpa [bindK_succ] using hr⟩
           rw [sat_append, sat_cons, hiff, ← holds_ctor_one σ hσ i 1 y']
           simp only [sat_nil, and_true]
           exact And.comm
-      | fail => simp only [gsem, hb] at hy; cases hy
-      | cut => simp only [gsem, hb] at hy; cases hy
+      | fail => rw [gsem, hb, Sem.map_fail] at hy; cases hy
+      | cut => rw [gsem, hb, Sem.map_cut] at hy; cases hy
     · have hn' : ((Sem.value (σ (i.child 0))).isValue && (gsem σ b).isValue) = Bool.false := by
         simp only [gsem] at hn; cases h : gsem σ b <;> simp_all
       rcases ih.noValue hn' with hr | ⟨hr, hc⟩
-      · exact Or.inl hr
-      · refine Or.inr ⟨hr, Or.inr ?_⟩
+      · exact Or.inl ((congrArg (Bool.L.sem σ) (bindK_succ ..)).trans hr)
+      · refine Or.inr ⟨(congrArg (Bool.L.sem σ) (bindK_succ ..)).trans hr, Or.inr ?_⟩
         rcases hc with hc | hc
         · cases hc
-        · simp only [gsem, hc]; rfl
+        · simp only [gsem, hc, Sem.map_cut]
   | .hole j, i, bs, k => by
     by_cases h : i = j
     · subst h
-      exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [bindK])
+      exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by
+        rw [show bindK i (.hole i) bs k = _ from (bindK_passes bs k i).hole i, ite_eq_left rfl]; rfl)
     · exact .of_cont _ _ rfl rfl [(i, .alias j)]
-        (by rw [sat_cons, holds_alias]; simp [sat_nil]) (by simp [bindK, h])
-  | .choice j ars alts, i, bs, k =>
-    outcome_choice_right (alts := id) (fun b => bindK i b bs k) alts
-      fun q => bindK_outcome hσ (alts q) i bs k
-  | .fail, _, _, _ => .of_fail_right rfl rfl
-  | .guard g c x, i, bs, k => by
-    cases c with
-    | bind bs₀ =>
-      simp only [bindK, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact bindK_outcome hσ x i bs k
-      · exact .of_fail_right rfl rfl
-    | atom _ => exact .of_cut_right rfl rfl
-  | .cut, _, _, _ => .of_cut_right rfl rfl
+        (by rw [sat_cons, holds_alias]; simp [sat_nil]) (by
+          rw [show bindK i (.hole j) bs k = _ from (bindK_passes bs k i).hole j, ite_eq_right h]; rfl)
+  | .choice _ _ alts, i, bs, k =>
+    passes_choice (bindK_passes bs k i) fun q => bindK_outcome hσ (alts q) i bs k
+  | .guard _ _ x, i, bs, k =>
+    passes_guard (bindK_passes bs k i) (bindK_outcome hσ x i bs k)
+  | .fail, i, bs, k =>
+    passes_fail (bindK_passes bs k i)
+  | .cut, i, bs, k =>
+    passes_cut (bindK_passes bs k i)
 
 /-- `unifyZero b`: `zero` against `b`. -/
 theorem unifyZero_outcome :
     ∀ (b : N.L) (bs : Binds) (k : UnifyK),
       UnifyOutcome σ (.value (.app 0 [])) (gsem σ b) (Bool.L.sem σ (unifyZero b bs k)) bs
         (fun bs' => Bool.L.sem σ (k bs'))
-  | .zero, bs, k => .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [unifyZero])
-  | .succ b, _, _ => .of_clash rfl fun x y hx hy => by
-      cases hx; simp only [gsem] at hy
-      cases h : gsem σ b <;> rw [h] at hy <;> cases hy
+  | .zero, bs, k => .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (congrArg (Bool.L.sem σ) (unifyZero_zero ..))
+  | .succ b, _, _ => .of_clash (congrArg (Bool.L.sem σ) (unifyZero_succ ..)) fun x y hx hy => by
+      cases hx; obtain ⟨_, _, rfl⟩ := Sem.map_eq_value_iff.mp hy
       intro e; cases e
   | .hole j, bs, k =>
     .of_cont _ _ rfl rfl [(j, .ctor 0 0)]
-      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil, eq_comm]) rfl
-  | .choice j ars alts, bs, k =>
-    outcome_choice_right (alts := id) (fun b => unifyZero b bs k) alts
-      fun q => unifyZero_outcome (alts q) bs k
-  | .fail, _, _ => .of_fail_right rfl rfl
-  | .guard g c x, bs, k => by
-    cases c with
-    | bind bs₀ =>
-      simp only [unifyZero, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact unifyZero_outcome x bs k
-      · exact .of_fail_right rfl rfl
-    | atom _ => exact .of_cut_right rfl rfl
-  | .cut, _, _ => .of_cut_right rfl rfl
+      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil, eq_comm])
+      (congrArg (Bool.L.sem σ) ((unifyZero_passes bs k).hole j))
+  | .choice _ _ alts, bs, k =>
+    passes_choice (unifyZero_passes bs k) fun q => unifyZero_outcome (alts q) bs k
+  | .guard _ _ x, bs, k =>
+    passes_guard (unifyZero_passes bs k) (unifyZero_outcome x bs k)
+  | .fail, bs, k =>
+    passes_fail (unifyZero_passes bs k)
+  | .cut, bs, k =>
+    passes_cut (unifyZero_passes bs k)
 
 /-- `unifySucc rec a b`: `succ a` against `b`, given the outcome of `rec` on `a`. -/
 theorem unifySucc_outcome (hσ : Coherent σ) (rec : N.L → Binds → UnifyK → Bool.L) (a : N.L)
@@ -376,49 +420,41 @@ theorem unifySucc_outcome (hσ : Coherent σ) (rec : N.L → Binds → UnifyK �
     ∀ (b : N.L) (bs : Binds) (k : UnifyK),
       UnifyOutcome σ (gsem σ (.succ a)) (gsem σ b) (Bool.L.sem σ (unifySucc rec a b bs k)) bs
         (fun bs' => Bool.L.sem σ (k bs'))
-  | .zero, _, _ => .of_clash rfl fun x y hx hy => by
-      cases hy; simp only [gsem] at hx
-      cases h : gsem σ a <;> rw [h] at hx <;> cases hx
+  | .zero, _, _ => .of_clash (congrArg (Bool.L.sem σ) (unifySucc_zero ..)) fun x y hx hy => by
+      cases hy; obtain ⟨_, _, rfl⟩ := Sem.map_eq_value_iff.mp hx
       intro e; cases e
-  | .succ b, bs, k => (hrec b bs k).map_app 1 fun _ => rfl
-  | .hole j, bs, k => (bindK_outcome hσ (.succ a) j bs k).symm
-  | .choice j ars alts, bs, k =>
-    outcome_choice_right (alts := id) (fun b => unifySucc rec a b bs k) alts
-      fun q => unifySucc_outcome hσ rec a hrec (alts q) bs k
-  | .fail, _, _ => .of_fail_right rfl rfl
-  | .guard g c x, bs, k => by
-    cases c with
-    | bind bs₀ =>
-      simp only [unifySucc, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact unifySucc_outcome hσ rec a hrec x bs k
-      · exact .of_fail_right rfl rfl
-    | atom _ => exact .of_cut_right rfl rfl
-  | .cut, _, _ => .of_cut_right rfl rfl
+  | .succ b, bs, k => by
+    rw [unifySucc_succ]; exact (hrec b bs k).map_app 1 fun _ => rfl
+  | .hole j, bs, k => by
+    rw [show unifySucc rec a (.hole j) bs k = _ from (unifySucc_passes bs k rec a).hole j]
+    exact (bindK_outcome hσ (.succ a) j bs k).symm
+  | .choice _ _ alts, bs, k =>
+    passes_choice (unifySucc_passes bs k rec a) fun q => unifySucc_outcome hσ rec a hrec (alts q) bs k
+  | .guard _ _ x, bs, k =>
+    passes_guard (unifySucc_passes bs k rec a) (unifySucc_outcome hσ rec a hrec x bs k)
+  | .fail, bs, k =>
+    passes_fail (unifySucc_passes bs k rec a)
+  | .cut, bs, k =>
+    passes_cut (unifySucc_passes bs k rec a)
 
 /-- `unifyK a b`: the main lemma, by structural induction on `a`. -/
 theorem unifyK_outcome (hσ : Coherent σ) :
     ∀ (a b : N.L) (bs : Binds) (k : UnifyK),
       UnifyOutcome σ (gsem σ a) (gsem σ b) (Bool.L.sem σ (unifyK a b bs k)) bs
         (fun bs' => Bool.L.sem σ (k bs'))
-  | .zero, b, bs, k => unifyZero_outcome b bs k
-  | .succ a, b, bs, k => unifySucc_outcome hσ (unifyK a) a (unifyK_outcome hσ a) b bs k
-  | .hole i, b, bs, k => bindK_outcome hσ b i bs k
-  | .choice i ars alts, b, bs, k => by
-    simp only [unifyK, gsem, Bool.L.sem]
-    cases choose σ i ars with
-    | some q => exact unifyK_outcome hσ (alts q) b bs k
-    | none => exact .of_fail_left rfl rfl
-  | .fail, _, _, _ => .of_fail_left rfl rfl
-  | .guard g c a, b, bs, k => by
-    cases c with
-    | bind bs₀ =>
-      simp only [unifyK, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact unifyK_outcome hσ a b bs k
-      · exact .of_fail_left rfl rfl
-    | atom _ => exact .of_cut_left rfl rfl
-  | .cut, _, _, _ => .of_cut_left rfl rfl
+  | .zero, b, bs, k => unifyK_zero bs k b ▸ unifyZero_outcome b bs k
+  | .succ a, b, bs, k => by
+    rw [unifyK_succ]; exact unifySucc_outcome hσ (unifyK a) a (unifyK_outcome hσ a) b bs k
+  | .hole i, b, bs, k => by
+    rw [show unifyK (.hole i) b bs k = _ from (unifyK_passes bs k b).hole i]; exact bindK_outcome hσ b i bs k
+  | .choice _ _ alts, b, bs, k =>
+    (passes_choice (unifyK_passes bs k b) fun q => (unifyK_outcome hσ (alts q) b bs k).symm).symm
+  | .guard _ _ a, b, bs, k =>
+    (passes_guard (unifyK_passes bs k b) (unifyK_outcome hσ a b bs k).symm).symm
+  | .fail, b, bs, k =>
+    (passes_fail (unifyK_passes bs k b)).symm
+  | .cut, b, bs, k =>
+    (passes_cut (unifyK_passes bs k b)).symm
 
 end N.L
 
@@ -428,13 +464,14 @@ end N.L
 theorem unify_done_sem (σ : Valuation) (g : ID) (bs : Binds) :
     Bool.L.sem σ (unify.done g bs) = if satB σ bs then .value Bool.true else .fail := by
   cases bs with
-  | nil => rfl
+  | nil => rw [ite_eq_left ((satB_iff σ []).mpr (sat_nil σ)), unify.done_nil]; rfl
   | cons b bs =>
-    have : satB σ (b :: bs).reverse = satB σ (b :: bs) := by
-      cases h₁ : satB σ (b :: bs).reverse <;> cases h₂ : satB σ (b :: bs) <;> try rfl
-      · exact absurd ((satB_iff _ _).mpr ((sat_reverse σ _).mpr ((satB_iff _ _).mp h₂))) (fun h => by rw [h₁] at h; cases h)
-      · exact absurd ((satB_iff _ _).mpr ((sat_reverse σ _).mp ((satB_iff _ _).mp h₁))) (fun h => by rw [h₂] at h; cases h)
-    simp only [unify.done, Bool.L.sem, Constraint.gate, Constraint.holds, this]
+    have hiff : (Constraint.bind (b :: bs).reverse).holds σ = true ↔ satB σ (b :: bs) = true :=
+      Constraint.holds_bind_iff.trans ((sat_reverse σ _).trans (satB_iff σ _).symm)
+    simp only [unify.done_cons, Bool.L.sem, Constraint.gate_bind]
+    by_cases h : satB σ (b :: bs) = true
+    · rw [ite_eq_left h, ite_eq_left (hiff.mpr h)]
+    · rw [ite_eq_right h, ite_eq_right fun h' => h (hiff.mp h')]
 
 /-- Consequences of an outcome for the top-level call. -/
 theorem outcome_top {σ : Valuation} {ga gb : Sem GTerm} {r : Sem Bool} (g : ID)
@@ -503,29 +540,38 @@ namespace N.L
 
 variable {σ : Valuation}
 
+/-- What `unifyK_outcome` says of the call `unify s a b`. -/
+private theorem unify_outcome (hσ : Coherent σ) (s : Supply) (a b : N.L) :
+    (∀ x y, gsem σ a = .value x → gsem σ b = .value y →
+      Bool.L.sem σ (unify s a b) = if x = y then .value Bool.true else .fail) ∧
+    (((gsem σ a).isValue && (gsem σ b).isValue) = Bool.false →
+      Bool.L.sem σ (unify s a b) = .fail ∨
+      (Bool.L.sem σ (unify s a b) = .cut ∧ (gsem σ a = .cut ∨ gsem σ b = .cut))) :=
+  unify_eq s a b ▸ outcome_top s.id (unifyK_outcome hσ a b [] (unify.done s.id))
+
 /-- **Operand equality (untyped).** If both operands mean ground terms, `a =:= b` means
 `true` when they are equal and fails otherwise. -/
 theorem unify_values (hσ : Coherent σ) (s : Supply) (a b : N.L) {x y : GTerm}
     (ha : gsem σ a = .value x) (hb : gsem σ b = .value y) :
     Bool.L.sem σ (unify s a b) = if x = y then .value Bool.true else .fail :=
-  (outcome_top s.id (unifyK_outcome hσ a b [] (unify.done s.id))).1 x y ha hb
+  (unify_outcome hσ s a b).1 x y ha hb
 
 /-- `a =:= b` means `true` exactly when both operands mean the same ground term. -/
 theorem unify_true_iff (hσ : Coherent σ) (s : Supply) (a b : N.L) :
     Bool.L.sem σ (unify s a b) = .value Bool.true ↔ ∃ x, gsem σ a = .value x ∧ gsem σ b = .value x :=
-  let h := outcome_top s.id (unifyK_outcome hσ a b [] (unify.done s.id))
+  let h := unify_outcome hσ s a b
   top_true_iff h.1 h.2
 
 /-- `a =:= b` never means `false`: a mismatch fails. -/
 theorem unify_ne_false (hσ : Coherent σ) (s : Supply) (a b : N.L) :
     Bool.L.sem σ (unify s a b) ≠ .value Bool.false :=
-  let h := outcome_top s.id (unifyK_outcome hσ a b [] (unify.done s.id))
+  let h := unify_outcome hσ s a b
   top_ne_false h.1 h.2
 
 /-- A cut result comes from a cut operand: `=:=` needs no fuel of its own (B8). -/
 theorem unify_cut (hσ : Coherent σ) (s : Supply) (a b : N.L) :
     Bool.L.sem σ (unify s a b) = .cut → gsem σ a = .cut ∨ gsem σ b = .cut :=
-  let h := outcome_top s.id (unifyK_outcome hσ a b [] (unify.done s.id))
+  let h := unify_outcome hσ s a b
   top_cut h.1 h.2
 
 /-- **Operand equality (typed), REVIEW-3Y-2D-T2 §4.2.** If both operands evaluate to
@@ -534,12 +580,8 @@ theorem unify_sem (hσ : Coherent σ) (s : Supply) (a b : N.L) {x y : Nat}
     (ha : sem σ a = .value x) (hb : sem σ b = .value y) :
     Bool.L.sem σ (unify s a b) = if x = y then .value Bool.true else .fail := by
   rw [sem_eq_gsem] at ha hb
-  cases hga : gsem σ a <;> rw [hga] at ha <;> simp [Sem.decodeWith, Sem.ofOption] at ha
-  cases hgb : gsem σ b <;> rw [hgb] at hb <;> simp [Sem.decodeWith, Sem.ofOption] at hb
-  rename_i ga gb
-  split at ha <;> cases ha
-  split at hb <;> cases hb
-  rename_i hda _ hdb
+  obtain ⟨ga, hga, hda⟩ := Sem.decodeWith_eq_value_iff.mp ha
+  obtain ⟨gb, hgb, hdb⟩ := Sem.decodeWith_eq_value_iff.mp hb
   rw [unify_values hσ s a b hga hgb]
   by_cases hxy : x = y
   · subst hxy; rw [ite_eq_left (decode_inj hda hdb), ite_eq_left rfl]
@@ -552,8 +594,8 @@ theorem selfUnify_illTyped (s : Supply) (i : ID) :
     let σ : Valuation := fun _ => .app 1 []
     Coherent σ ∧ Bool.L.sem σ (unify s (hole i) (hole i)) = .value Bool.true ∧
       sem σ (hole i) = .fail := by
-  refine ⟨fun _ t h => absurd h (by simp [GTerm.arity]), ?_, rfl⟩
-  simp [unify, Unify.unifyK, unifyK, bindK, unify.done, Bool.L.sem]
+  have hσ : Coherent (fun _ => .app 1 []) := fun _ t h => absurd h (by simp [GTerm.arity])
+  exact ⟨hσ, (unify_values hσ s _ _ rfl rfl).trans (ite_eq_left rfl), Sem.ofOption_none⟩
 
 end N.L
 
@@ -562,7 +604,7 @@ end N.L
 namespace Bool.L
 
 /-- The untyped meaning of a term under `σ`. -/
-def gsem (σ : Valuation) : Bool.L → Sem GTerm
+@[expose] def gsem (σ : Valuation) : Bool.L → Sem GTerm
   | .false => .value (.app 0 [])
   | .true => .value (.app 1 [])
   | .choice i ars alts => match choose σ i ars with
@@ -575,24 +617,24 @@ def gsem (σ : Valuation) : Bool.L → Sem GTerm
 
 /-- `sem` is `gsem` followed by decoding. -/
 theorem sem_eq_gsem (σ : Valuation) : ∀ t : Bool.L, sem σ t = (gsem σ t).decodeWith decode
-  | .false => rfl
-  | .true => rfl
+  | .false => (Sem.ofOption_some Bool.false).symm
+  | .true => (Sem.ofOption_some Bool.true).symm
   | .choice i ars alts => by
     simp only [sem, gsem]
     cases choose σ i ars with
     | some k => exact sem_eq_gsem σ (alts k)
-    | none => rfl
-  | .fail => rfl
-  | .hole i => rfl
+    | none => exact (Sem.decodeWith_fail _).symm
+  | .fail => (Sem.decodeWith_fail _).symm
+  | .hole _ => (Sem.decodeWith_value ..).symm
   | .guard _ c x => by
     cases c with
     | bind bs₀ =>
-      simp only [sem, gsem, Constraint.gate]
+      simp only [sem, gsem, Constraint.gate_bind]
       split
       · exact sem_eq_gsem σ x
-      · rfl
-    | atom _ => rfl
-  | .cut => rfl
+      · exact (Sem.decodeWith_fail _).symm
+    | atom _ => simp only [sem, gsem, Constraint.gate_atom, Sem.decodeWith_cut]
+  | .cut => (Sem.decodeWith_cut _).symm
 
 /-- Decoding is injective. -/
 theorem decode_inj {g g' : GTerm} {v : Bool} (h : decode g = some v) (h' : decode g' = some v) :
@@ -624,6 +666,37 @@ theorem outcome_choice_right {ga : Sem GTerm} {i : ID} {ars : List Nat}
   | some q => exact ih q
   | none => exact .of_fail_right rfl rfl
 
+/-- The four cases that every unifier function shares. For an `f` that lets lifting's constructors through (`Passes`),
+the outcome for a `choice`, `guard`, `fail` or `cut` follows from the outcomes for the operands below it. -/
+private theorem passes_choice {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : Bool.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) {i : ID} {ars : List Nat} {alts : Nat → Bool.L}
+    (ih : ∀ q, UnifyOutcome σ ga (gsem σ (alts q)) (Bool.L.sem σ (f (alts q))) bs cont) :
+    UnifyOutcome σ ga (gsem σ (.choice i ars alts)) (Bool.L.sem σ (f (.choice i ars alts))) bs cont :=
+  (congrArg (Bool.L.sem σ) (hf.choice i ars alts)) ▸ outcome_choice_right f alts ih
+
+private theorem passes_guard {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : Bool.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) {g : ID} {c : Constraint} {x : Bool.L}
+    (ih : UnifyOutcome σ ga (gsem σ x) (Bool.L.sem σ (f x)) bs cont) :
+    UnifyOutcome σ ga (gsem σ (.guard g c x)) (Bool.L.sem σ (f (.guard g c x))) bs cont := by
+  rw [show f (.guard g c x) = .guard g c (f x) from hf.guard g c x]
+  cases c with
+  | bind bs₀ =>
+    simp only [gsem, Bool.L.sem, Constraint.gate_bind]
+    split
+    · exact ih
+    · exact .of_fail_right rfl rfl
+  | atom _ => exact .of_cut_right (Constraint.gate_atom ..) (Constraint.gate_atom ..)
+
+private theorem passes_fail {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : Bool.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) :
+    UnifyOutcome σ ga (gsem σ Bool.L.fail) (Bool.L.sem σ (f .fail)) bs cont :=
+  .of_fail_right (congrArg (Bool.L.sem σ) hf.fail) rfl
+
+private theorem passes_cut {ga : Sem GTerm} {bs : Binds} {cont : Binds → Sem Bool} {f : Bool.L → Bool.L}
+    {h : ID → Bool.L} (hf : Passes f h) :
+    UnifyOutcome σ ga (gsem σ Bool.L.cut) (Bool.L.sem σ (f .cut)) bs cont :=
+  .of_cut_right (congrArg (Bool.L.sem σ) hf.cut) rfl
+
 /-- `bindK i b`: the hole `i` against `b`. -/
 theorem bindK_outcome :
     ∀ (b : Bool.L) (i : ID) (bs : Binds) (k : UnifyK),
@@ -631,28 +704,26 @@ theorem bindK_outcome :
         (fun bs' => Bool.L.sem σ (k bs'))
   | .false, i, bs, k =>
     .of_cont _ _ rfl rfl [(i, .ctor 0 0)]
-      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil]) rfl
+      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil]) (congrArg (Bool.L.sem σ) (bindK_false ..))
   | .true, i, bs, k =>
     .of_cont _ _ rfl rfl [(i, .ctor 1 0)]
-      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil]) rfl
+      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil]) (congrArg (Bool.L.sem σ) (bindK_true ..))
   | .hole j, i, bs, k => by
     by_cases h : i = j
     · subst h
-      exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [bindK])
+      exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by
+        rw [show bindK i (.hole i) bs k = _ from (bindK_passes bs k i).hole i, ite_eq_left rfl]; rfl)
     · exact .of_cont _ _ rfl rfl [(i, .alias j)]
-        (by rw [sat_cons, holds_alias]; simp [sat_nil]) (by simp [bindK, h])
-  | .choice j ars alts, i, bs, k =>
-    outcome_choice_right (fun b => bindK i b bs k) alts fun q => bindK_outcome (alts q) i bs k
-  | .fail, _, _, _ => .of_fail_right rfl rfl
-  | .guard g c x, i, bs, k => by
-    cases c with
-    | bind bs₀ =>
-      simp only [bindK, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact bindK_outcome x i bs k
-      · exact .of_fail_right rfl rfl
-    | atom _ => exact .of_cut_right rfl rfl
-  | .cut, _, _, _ => .of_cut_right rfl rfl
+        (by rw [sat_cons, holds_alias]; simp [sat_nil]) (by
+          rw [show bindK i (.hole j) bs k = _ from (bindK_passes bs k i).hole j, ite_eq_right h]; rfl)
+  | .choice _ _ alts, i, bs, k =>
+    passes_choice (bindK_passes bs k i) fun q => bindK_outcome (alts q) i bs k
+  | .guard _ _ x, i, bs, k =>
+    passes_guard (bindK_passes bs k i) (bindK_outcome x i bs k)
+  | .fail, i, bs, k =>
+    passes_fail (bindK_passes bs k i)
+  | .cut, i, bs, k =>
+    passes_cut (bindK_passes bs k i)
 
 /-- `unifyConst c b`: the constant with constructor index `c` against `b`. -/
 theorem unifyConst_outcome (c : Nat) :
@@ -661,75 +732,74 @@ theorem unifyConst_outcome (c : Nat) :
         (fun bs' => Bool.L.sem σ (k bs'))
   | .false, bs, k => by
     by_cases h : c = 0
-    · subst h; exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [unifyConst])
-    · exact .of_clash (by simp [unifyConst, h, Bool.L.sem]) fun x y hx hy => by
+    · subst h; exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [unifyConst_false])
+    · exact .of_clash (by simp [unifyConst_false, h, Bool.L.sem]) fun x y hx hy => by
         cases hx; cases hy; intro e; cases e; exact h rfl
   | .true, bs, k => by
     by_cases h : c = 1
-    · subst h; exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [unifyConst])
-    · exact .of_clash (by simp [unifyConst, h, Bool.L.sem]) fun x y hx hy => by
+    · subst h; exact .of_cont _ _ rfl rfl [] (by simp [sat_nil]) (by simp [unifyConst_true])
+    · exact .of_clash (by simp [unifyConst_true, h, Bool.L.sem]) fun x y hx hy => by
         cases hx; cases hy; intro e; cases e; exact h rfl
   | .hole j, bs, k =>
     .of_cont _ _ rfl rfl [(j, .ctor c 0)]
-      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil, eq_comm]) rfl
-  | .choice j ars alts, bs, k =>
-    outcome_choice_right (fun b => unifyConst c b bs k) alts
-      fun q => unifyConst_outcome c (alts q) bs k
-  | .fail, _, _ => .of_fail_right rfl rfl
-  | .guard g d x, bs, k => by
-    cases d with
-    | bind bs₀ =>
-      simp only [unifyConst, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact unifyConst_outcome c x bs k
-      · exact .of_fail_right rfl rfl
-    | atom _ => exact .of_cut_right rfl rfl
-  | .cut, _, _ => .of_cut_right rfl rfl
+      (by rw [sat_cons, holds_ctor_zero]; simp [sat_nil, eq_comm])
+      (congrArg (Bool.L.sem σ) ((unifyConst_passes bs k c).hole j))
+  | .choice _ _ alts, bs, k =>
+    passes_choice (unifyConst_passes bs k c) fun q => unifyConst_outcome c (alts q) bs k
+  | .guard _ _ x, bs, k =>
+    passes_guard (unifyConst_passes bs k c) (unifyConst_outcome c x bs k)
+  | .fail, bs, k =>
+    passes_fail (unifyConst_passes bs k c)
+  | .cut, bs, k =>
+    passes_cut (unifyConst_passes bs k c)
 
 /-- `unifyK a b`: the main lemma. -/
 theorem unifyK_outcome :
     ∀ (a b : Bool.L) (bs : Binds) (k : UnifyK),
       UnifyOutcome σ (gsem σ a) (gsem σ b) (Bool.L.sem σ (unifyK a b bs k)) bs
         (fun bs' => Bool.L.sem σ (k bs'))
-  | .false, b, bs, k => unifyConst_outcome 0 b bs k
-  | .true, b, bs, k => unifyConst_outcome 1 b bs k
-  | .hole i, b, bs, k => bindK_outcome b i bs k
-  | .choice i ars alts, b, bs, k => by
-    simp only [unifyK, gsem, Bool.L.sem]
-    cases choose σ i ars with
-    | some q => exact unifyK_outcome (alts q) b bs k
-    | none => exact .of_fail_left rfl rfl
-  | .fail, _, _, _ => .of_fail_left rfl rfl
-  | .guard g c a, b, bs, k => by
-    cases c with
-    | bind bs₀ =>
-      simp only [unifyK, gsem, Bool.L.sem, Constraint.gate]
-      split
-      · exact unifyK_outcome a b bs k
-      · exact .of_fail_left rfl rfl
-    | atom _ => exact .of_cut_left rfl rfl
-  | .cut, _, _, _ => .of_cut_left rfl rfl
+  | .false, b, bs, k => unifyK_false bs k b ▸ unifyConst_outcome 0 b bs k
+  | .true, b, bs, k => unifyK_true bs k b ▸ unifyConst_outcome 1 b bs k
+  | .hole i, b, bs, k => by
+    rw [show unifyK (.hole i) b bs k = _ from (unifyK_passes bs k b).hole i]; exact bindK_outcome b i bs k
+  | .choice _ _ alts, b, bs, k =>
+    (passes_choice (unifyK_passes bs k b) fun q => (unifyK_outcome (alts q) b bs k).symm).symm
+  | .guard _ _ a, b, bs, k =>
+    (passes_guard (unifyK_passes bs k b) (unifyK_outcome a b bs k).symm).symm
+  | .fail, b, bs, k =>
+    (passes_fail (unifyK_passes bs k b)).symm
+  | .cut, b, bs, k =>
+    (passes_cut (unifyK_passes bs k b)).symm
+
+/-- What `unifyK_outcome` says of the call `unify s a b`. -/
+private theorem unify_outcome (s : Supply) (a b : Bool.L) :
+    (∀ x y, gsem σ a = .value x → gsem σ b = .value y →
+      Bool.L.sem σ (unify s a b) = if x = y then .value Bool.true else .fail) ∧
+    (((gsem σ a).isValue && (gsem σ b).isValue) = Bool.false →
+      Bool.L.sem σ (unify s a b) = .fail ∨
+      (Bool.L.sem σ (unify s a b) = .cut ∧ (gsem σ a = .cut ∨ gsem σ b = .cut))) :=
+  unify_eq s a b ▸ outcome_top s.id (unifyK_outcome a b [] (unify.done s.id))
 
 /-- **Operand equality (untyped)** for Booleans. Coherence is not needed: Boolean
 constructors have no arguments. -/
 theorem unify_values (s : Supply) (a b : Bool.L) {x y : GTerm}
     (ha : gsem σ a = .value x) (hb : gsem σ b = .value y) :
     Bool.L.sem σ (unify s a b) = if x = y then .value Bool.true else .fail :=
-  (outcome_top s.id (unifyK_outcome a b [] (unify.done s.id))).1 x y ha hb
+  (unify_outcome s a b).1 x y ha hb
 
 theorem unify_true_iff (s : Supply) (a b : Bool.L) :
     Bool.L.sem σ (unify s a b) = .value Bool.true ↔ ∃ x, gsem σ a = .value x ∧ gsem σ b = .value x :=
-  let h := outcome_top s.id (unifyK_outcome (σ := σ) a b [] (unify.done s.id))
+  let h := unify_outcome (σ := σ) s a b
   top_true_iff h.1 h.2
 
 theorem unify_ne_false (s : Supply) (a b : Bool.L) :
     Bool.L.sem σ (unify s a b) ≠ .value Bool.false :=
-  let h := outcome_top s.id (unifyK_outcome (σ := σ) a b [] (unify.done s.id))
+  let h := unify_outcome (σ := σ) s a b
   top_ne_false h.1 h.2
 
 theorem unify_cut (s : Supply) (a b : Bool.L) :
     Bool.L.sem σ (unify s a b) = .cut → gsem σ a = .cut ∨ gsem σ b = .cut :=
-  let h := outcome_top s.id (unifyK_outcome (σ := σ) a b [] (unify.done s.id))
+  let h := unify_outcome (σ := σ) s a b
   top_cut h.1 h.2
 
 /-- **Operand equality (typed)** for Booleans. -/
@@ -737,11 +807,8 @@ theorem unify_sem (s : Supply) (a b : Bool.L) {x y : Bool}
     (ha : sem σ a = .value x) (hb : sem σ b = .value y) :
     Bool.L.sem σ (unify s a b) = if x = y then .value Bool.true else .fail := by
   rw [sem_eq_gsem] at ha hb
-  cases hga : gsem σ a <;> rw [hga] at ha <;> simp [Sem.decodeWith, Sem.ofOption] at ha
-  cases hgb : gsem σ b <;> rw [hgb] at hb <;> simp [Sem.decodeWith, Sem.ofOption] at hb
-  split at ha <;> cases ha
-  split at hb <;> cases hb
-  rename_i hda _ hdb
+  obtain ⟨ga, hga, hda⟩ := Sem.decodeWith_eq_value_iff.mp ha
+  obtain ⟨gb, hgb, hdb⟩ := Sem.decodeWith_eq_value_iff.mp hb
   rw [unify_values s a b hga hgb]
   by_cases hxy : x = y
   · subst hxy; rw [ite_eq_left (decode_inj hda hdb), ite_eq_left rfl]
@@ -761,7 +828,7 @@ theorem GTerm.ne_app_self (g : GTerm) (k : Nat) : g ≠ .app k [g] := by
 
 /-- A valuation built from values of the root variables, coherent by construction: an
 argument hole means the corresponding argument of its parent. -/
-def Valuation.ofRoots (ρ : Path → GTerm) : Valuation
+@[expose] def Valuation.ofRoots (ρ : Path → GTerm) : Valuation
   | .prog p => ρ p
   | .arg t i => nthD (Valuation.ofRoots ρ i).args t (.app 0 [])
 
@@ -783,7 +850,7 @@ theorem unify_self (hσ : Coherent σ) (s : Supply) (a : N.L) {x : GTerm}
 /-- A cycle `x =:= succ x` has no solution under any coherent valuation. -/
 theorem unify_cycle (hσ : Coherent σ) (s : Supply) (i : ID) :
     Bool.L.sem σ (unify s (hole i) (succ (hole i))) = .fail := by
-  rw [unify_values hσ s _ _ rfl rfl, ite_eq_right (GTerm.ne_app_self _ _)]
+  rw [unify_values hσ s (hole i) (succ (hole i)) rfl (Sem.map_value ..), ite_eq_right (GTerm.ne_app_self _ _)]
 
 /-- Two variables unify exactly when the valuation gives them the same value. -/
 theorem unify_alias (hσ : Coherent σ) (s : Supply) (i j : ID) :

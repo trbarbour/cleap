@@ -410,6 +410,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.I18Run, ""),
     (`Cleap.Tests.I20Client, ""),
     (`Cleap.Tests.I20Run, ""),
+    (`Cleap.Tests.I22Client, ""),
+    (`Cleap.Tests.I22Run, ""),
     (`Cleap.Tests.IndexedRounds, ""),
     (`Cleap.Tests.IntervalCloser, ""),
     (`Cleap.Tests.IntervalRefine, ""),
