@@ -49,6 +49,7 @@ import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
+import Cleap.Tests.REP6Match
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.Parallel
