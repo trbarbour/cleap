@@ -513,6 +513,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP11Queries, "step REP11: REP5's four tests as generated queries for the diagonal pairs, a scrutinee allocated twice, complete and cut rounds"),
     (`Cleap.Tests.REP11Witnesses, "step REP11: REP5's independent witnesses as generated programs, with places supplied by hand, and exchanged places"),
     (`Cleap.Tests.REP13Rename, "step REP13: private roots exchanged in the branch only, in the branch and the term, and in a whole queue"),
+    (`Cleap.Tests.REP14Cases, "step REP14: inserted programs computed: uses, shadowing, places, sharing as a counterexample, shifted identities"),
     (`Cleap.Tests.REP15Cond, "step REP15: generated conditionals against source terms, with exchanged arms, a strict one, a shared condition, and a function under another name"),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
