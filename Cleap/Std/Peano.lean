@@ -45,6 +45,10 @@ inductive N.L.NoVar : N.L → Prop
 /-- The canonical hole-freedom of number terms. -/
 instance N.L.instHoleFree : KicsLean.HoleFree N.L := ⟨N.L.NoVar⟩
 
+/-- **The numbers' law for counts** (step C6.1, doc/TASK-C6.md K1), that of the reference numbers, for
+the `Normalize` instance that the derivation made. -/
+instance N.L.instOpenSteps : KicsLean.OpenSteps N.L := KicsLean.Transport.openSteps N.L.refMaps
+
 /-- The predicate's law: a hole is not hole-free. -/
 theorem N.L.NoVar.not_hole (i : KicsLean.ID) : ¬ N.L.NoVar (.hole i) := nofun
 
