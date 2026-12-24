@@ -1,12 +1,12 @@
 # REP4 — Representation independence for a store with shadowed bindings
 
-24 December 2026 · Claude Code, Lean · Subsequent investigation, unassigned · [Common instructions and base](STREAMS.md#lean-work-after-rep1) · [Integration checks](CHECKS.md)
+24 December 2026 · Claude Code, Lean · [Ready in parallel](TASK-LEAN-AFTER-451.md#rep4) · [Common instructions and base](STREAMS.md#lean-work-after-rep1) · [Integration checks](CHECKS.md)
 
 ## Question and boundary
 
-When can a client change the representation of its store without changing its behaviour? Give a constructive Lean answer for two small executable stores and exhibit the first operation that breaks it. This is the redundant-representation study in [the representation note](NOTE-REPRESENTATION.md#proposed-investigation) and [the Yoneda note](NOTE-YONEDA.md#a-store-with-shadowed-bindings). It is a later investigation, independent of REP5. Begin when assigned after the first round. Reuse its evidence where relevant.
+When can a client change the representation of its store without changing its behaviour? Give a constructive Lean answer for two small executable stores and exhibit the first operation that breaks it. This is the redundant-representation study in [the representation note](NOTE-REPRESENTATION.md#proposed-investigation) and [the Yoneda note](NOTE-YONEDA.md#a-store-with-shadowed-bindings). Work independently of REP5. Compare with the [CA9B result](reports/REPORT-CA9B.md).
 
-Own new `Cleap/Bridge/REP4*.lean` and `Cleap/Tests/REP4*.lean`. Keep this model separate from the runtime. Do not replace `DecisionMap`, infer the semantics of aliasing or add a new typeclass. No Agda dependency. Coordinate only the examples with any later CA9 study.
+Own new `Cleap/Bridge/REP4*.lean` and `Cleap/Tests/REP4*.lean`. Keep this model separate from the runtime. Do not replace `DecisionMap`, infer the semantics of aliasing or add a new typeclass. No Agda dependency. Use the existing CA9B examples as controls.
 
 ## Part 1. Determine the map by observations
 
