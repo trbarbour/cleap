@@ -248,6 +248,40 @@ def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
   modify fun (sm, sc) => (sm, { sc with violations := memo })
   return bad
 
+/-! ## Check 3: a set for the verdict, a path for the message (step I23, Y1, Y2)
+
+The verdict on `n` is a function of the axioms that it rests on: `axiomsOf`, which is computed for every name audited.
+A path says where to look and decides nothing. So `pathTo` is asked only about an axiom that is reported. Until step
+I23 `axiomReport` found a path to every axiom of every name, and none was read when the audit passed. -/
+
+/-- At most `propext` and `Quot.sound` is at most the three permitted axioms. -/
+theorem all_permitted_of_proof {axs : Array Name} (h : axs.all proofAxioms.contains = true) :
+    axs.all permittedAxioms.contains = true := by
+  rw [Array.all_eq_true] at h ⊢
+  intro i hi
+  have := h i hi
+  simp only [proofAxioms, permittedAxioms, List.contains_eq_mem, List.mem_cons, List.not_mem_nil, or_false,
+    decide_eq_true_eq] at this ⊢
+  rcases this with h | h <;> simp [h]
+
+/-- A profile is within a ceiling exactly when each axiom is among those that the ceiling allows. So check 3's loop
+over the axioms that aren't allowed needs no test of the profile beside it, and the two can't disagree. -/
+theorem Profile.ofAxioms_le (axs : Array Name) :
+    ((ofAxioms axs).le .none = axs.isEmpty) ∧ ((ofAxioms axs).le .proof = axs.all proofAxioms.contains) ∧
+      ((ofAxioms axs).le .classical = axs.all permittedAxioms.contains) := by
+  unfold ofAxioms
+  cases e : axs.isEmpty
+  · cases p : axs.all proofAxioms.contains
+    · cases axs.all permittedAxioms.contains <;> exact ⟨rfl, rfl, rfl⟩
+    · rw [all_permitted_of_proof p]; exact ⟨rfl, rfl, rfl⟩
+  · obtain rfl : axs = #[] := by simpa using e
+    exact ⟨rfl, by simp [le, rank], by simp [le, rank]⟩
+
+/-- The axioms among `axs` that aren't in `allowed`, each with a path from `n`: for a message, and only then. -/
+def axiomPathsOutside (env : Environment) (n : Name) (axs : Array Name) (allowed : List Name) :
+    StateM AxiomMemo (Array (Name × List Name)) :=
+  (axs.filter (!allowed.contains ·)).mapM fun ax => return (ax, ← pathTo env n ax)
+
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
 def auditDecl (n : Name) (proof : Bool) (generated : NameSet) (lib : NameSet)
@@ -299,15 +333,11 @@ def auditDecl (n : Name) (proof : Bool) (generated : NameSet) (lib : NameSet)
             let p := ((paths.find? (·.1 == ax)).map (·.2)).getD [ax]
             out := out.push s!"computation {n}: uses {ax} in a proof or type (logical): {renderPath p}"
   -- Check 3.
-  let rep ← runAxioms (axiomReport env n)
-  let prof := Profile.ofAxioms (rep.map (·.1))
-  let ceiling : Profile := if proof then .classical else .proof
-  unless prof.le ceiling do
-    for (ax, p) in rep do
-      let allowed := if proof then permittedAxioms else proofAxioms
-      unless allowed.contains ax do
-        out := out.push s!"dependencies {n}: {ax} is outside profile {ceiling.name}: {renderPath p}"
-  return (out.toList, prof)
+  let axs ← runAxioms (axiomsOf env n)
+  let (ceiling, allowed) := if proof then (Profile.classical, permittedAxioms) else (.proof, proofAxioms)
+  for (ax, p) in ← runAxioms (axiomPathsOutside env n axs allowed) do
+    out := out.push s!"dependencies {n}: {ax} is outside profile {ceiling.name}: {renderPath p}"
+  return (out.toList, .ofAxioms axs)
 
 /-- As `auditNames`, with each name's profile (for the per-module pins, integration step I2). -/
 def auditNamesProfiles (names : Array Name) (proof : Bool := false) :

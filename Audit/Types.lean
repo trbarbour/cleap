@@ -186,9 +186,9 @@ def auditTypes (types : Array Name) :
     let core := g.members ++ g.ctors ++ g.recursors
     for n in core ++ g.auxiliaries.map (·.1) do
       out := out ++ safety env n
-      let (rep, memo') := (axiomReport env n).run memo
+      let (axs, memo') := (axiomsOf env n).run memo
       memo := memo'
-      let prof := Profile.ofAxioms (rep.map (·.1))
+      let prof := Profile.ofAxioms axs
       tally := tally.map fun (q, k) => if q == prof then (q, k + 1) else (q, k)
       byGroup := byGroup.push (g.members[0]!, prof)
       -- A theorem may use the proof axioms. So may, in the group of an inductive predicate, a proof
@@ -199,10 +199,12 @@ def auditTypes (types : Array Name) :
       -- A constant of a predicate group that can compute data: its profile is pinned (M5).
       if g.predicate && !isThm && !proofish then dataInPred := dataInPred.push (n, prof)
       let ceiling : Profile := if isThm || g.predicate then .proof else .none
-      unless prof.le ceiling do
-        for (ax, p) in rep do
-          unless (isThm || g.predicate) && proofAxioms.contains ax do
-            out := out.push s!"T5 {n}: uses {ax}, outside profile {ceiling.name}: {renderPath p}"
+      -- A path only for an axiom that is reported (step I23, Y2).
+      let allowed := if isThm || g.predicate then proofAxioms else []
+      let (reported, memo') := (axiomPathsOutside env n axs allowed).run memo
+      memo := memo'
+      for (ax, p) in reported do
+        out := out.push s!"T5 {n}: uses {ax}, outside profile {ceiling.name}: {renderPath p}"
   return (out, groups, tally, dataInPred.qsort (fun a b => a.1.lt b.1), byGroup)
 
 /-- The summary line of a passing type audit. -/

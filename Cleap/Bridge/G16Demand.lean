@@ -220,7 +220,8 @@ error: #logic_pair_source: an atom on fields of two pairs (the joint route reads
 #guard_msgs in #logic_pair_source twoPairs
 
 /--
-error: #logic_pair_source: a private unknown in the result beside an atom guard (the joint route covers shared roots only)
+info: innerFree.sourceA: the answers of `Cleap.Bridge.G16Demand.innerFree` are exactly the observations of its source term (joint reading), registered as `source`:
+  let p := free; atom!(1 ≤ p.1) &> (let y := free; atom!(y ≤ p.2) &> (y, y))
 -/
 #guard_msgs in #logic_pair_source innerFree
 
