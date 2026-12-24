@@ -3,10 +3,10 @@
 # caught. See doc/CHECKS.md.
 #
 # One file for each section or step (step I10.3, doc/TASK-I10.md K4): scripts/checks.d/<number>-<name>.sh, run in
-# sorted order, each in a process of its own. Its first line states its group, `# group: a`, `b` or `c`; its second
+# sorted order, each in a process of its own. Its first line states its group, `# group: a`, `b`, `c` or `d`; its second
 # sources scripts/checks-lib.sh. To add a test, add a file: two changes that each add one never conflict.
 #
-# Usage: scripts/test-checks.sh [all|a|b|c]     run every file, or one group (CI runs the groups as parallel jobs)
+# Usage: scripts/test-checks.sh [all|a|b|c|d]   run every file, or one group (CI runs the groups as parallel jobs)
 #        scripts/test-checks.sh --list [DIR]    only check the directory; print each file with its group
 # A file with no group, an unknown group, or a name that isn't <number>-<name>.sh fails before anything runs. The
 # groups share no state; each assumes the default targets are built. Keep them of about equal length.
@@ -21,8 +21,8 @@ list_checks() {
   shopt -s nullglob dotglob
   for f in "$1"/*; do
     [[ -f $f && $(basename "$f") =~ ^[0-9]{3}-[A-Za-z0-9-]+\.sh$ ]] || fail "$f is not named <three digits>-<name>.sh"
-    group=$(sed -n '1s/^# group: \([abc]\)$/\1/p' "$f")
-    [ -n "$group" ] || fail "$f does not state its group on its first line (\`# group: a\`, \`b\` or \`c\`)"
+    group=$(sed -n '1s/^# group: \([abcd]\)$/\1/p' "$f")
+    [ -n "$group" ] || fail "$f does not state its group on its first line (\`# group: a\`, \`b\`, \`c\` or \`d\`)"
     [ "$(sed -n 2p "$f")" = ". scripts/checks-lib.sh" ] || fail "$f does not source scripts/checks-lib.sh on its second line"
     echo "$group $f"
     n=$((n + 1))
@@ -32,9 +32,9 @@ list_checks() {
 
 part=${1:-all}
 case "$part" in
-  all|a|b|c) ;;
+  all|a|b|c|d) ;;
   --list) list_checks "${2:-scripts/checks.d}"; exit 0 ;;
-  *) echo "usage: test-checks.sh [all|a|b|c|--list [DIR]]" >&2; exit 2 ;;
+  *) echo "usage: test-checks.sh [all|a|b|c|d|--list [DIR]]" >&2; exit 2 ;;
 esac
 
 listing=$(list_checks scripts/checks.d)   # a failure here stops the script
