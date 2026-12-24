@@ -1,0 +1,12 @@
+# Step CA11B's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness").
+# Verified core, for agda/caf2/run.sh roots:
+clients/CA11B/Agreement.agda
+clients/CA11B/Controls.agda
+clients/CA11B/Engines.agda
+clients/CA11B/Reference.agda
+clients/CA11B/Strict.agda
+clients/CA11B/Trees.agda
+clients/CA11B/Work.agda
+# Executable support, which no module above imports. It doesn't use Agda.Builtin.Strict.
+#support clients/CA11B/Demands.agda
+# In neither class, for their postulates of input and output: ca11b/Main.agda, ca11b/Marked.agda

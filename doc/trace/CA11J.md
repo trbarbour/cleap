@@ -1,0 +1,36 @@
+# Step CA11J: the shared Agda changes, one at a time (24 December)
+
+Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REVIEW-AGDA-THROUGH-488.md`, sections 1, 3 and 4 with "Dispatch". Tim agreed to the four proposals of REPORT-CA10J section 7 on 24 December. He also chose CA11C's compressed trie as the second store, with the list and today's strict `join` kept as the reference. One owner makes the changes, each in a PR of its own, and the checks are repeated after each.
+
+| Change | Taken from | Checked by |
+| --- | --- | --- |
+| 1. The strict control is frozen: CA10J's strict searches are CA11B's copy, which doesn't change with the runtime | `agda/ca11b/1-freeze.patch` | `check.sh`; `ca10j/joint.py check`; `ca11b/demand.py check` |
+| 1. The strict engines of CA11C (compressed paths) and CA11F use CA11B's `join` and search too, and no longer the runtime's | `doc/REVIEW-AGDA-DURING-502.md`, section 3 | `agda/ca11j/frozen.py`; `ca11c/run.py check`; `ca11f/resume.py check` |
+| 1. CA8's report and `agda/scripts/measure.py` say what their memory figures are | `agda/ca11i/proposed/` | The two patches applied as they stand |
+| 1. Live-memory statements in the reports of CA10D, CA10F and CA10J | REPORT-CA11I, section 5; REPORT-CA11B, section 5 | `agda/ca11i/recorded/sampling.txt` |
+| 1. Frequent collections are frequent: `-F0.01` in `ca10c/measure.py` and `ca10f/run.py`, whose options `ca10j`, `ca11f` and `ca11h` use | REPORT-CA11I, section 6 | |
+| 1. The strict engines of CA12I use CA11B's `join` and search as well. That step landed on main after this change was first checked, and didn't compile beside it | The refresh with main at `dbe22815`: `CA12I.Agreement` equated its strict engine with CA10J's through the runtime's | Agda; `ca12i/run.py check`; `ca11j/frozen.py` |
+
+## Decisions, and what was rejected
+
+**Old figures stay in the reports, beside the corrections.** They were measured as described. A reader who follows a link to them should find both.
+
+**What stays strict is measured, not read off.** All the joins are equal by `refl` and print the same. `agda/ca11j/frozen.py` compiles CA10J's, CA11B's, CA11C's, CA11F's and CA11H's programs with the runtime's `join` as it is and with one that waits, and compares what they allocate until the first answer.
+
+**CA10C's engine `listed` still uses the runtime's `join`**, and so do the programs of CA10B, CA10D and CA10F. Their reports speak of the runtime of their day, and CA10C's profile names its functions. If the runtime's `join` ever changes, repeat their measurements at `fcaae8ca`. This change leaves the runtime alone.
+
+**Trials that have done their work are replayed at a commit that still has the text they change.** `ca11b/demand.py trial` and `ca11i/run.sh proposed` apply patches that change 1 has now applied, so on this tree they stop and say so. Their recorded runs are on `c524fd6a` (REPORT-CA11B, section 9) and on CA11I's base `fed8504`. `ca10j/joint.py trial` needs the runtime's `join` as it was on CA10J's base `fcaae8ca`, and change 1 leaves that alone.
+
+## What was run
+
+| Change | Command | Result |
+| --- | --- | --- |
+| 1, before it | `ca11b/demand.py trial` | Passed on `07b11079` merged with `fc30442` |
+| 1 | `check.sh studies1 studies2` | Passed: 117 files of clients and refusals in the second part |
+| 1 | `ca10j/joint.py check` | 3,024 runs, 12 counts of steps |
+| 1 | `ca11b/demand.py check` | 8,280 runs, 384 cases of the model |
+| 1 | `caf2/run.sh roots` on the core-mode modules of CA10J (without `Program`) and CA11B, and on CA11C's nine | Exit 0 |
+| 1, merged with main at `dbe22815` | `ca12i/run.py check`; `ca11j/frozen.py` on CA11B and CA12I | 5,919 runs. CA12I's three strict engines allocate 73.02, 102.43 and 85.31 MB with either `join` of the runtime |
+| 1 | `ca11c/run.py check` | 7,579 runs, 61 counts |
+| 1 | `ca11f/resume.py check` | 19 requests written by hand and 1,593 others |
+| 1 | `ca11j/frozen.py` | Ten strict engines allocate the same with either `join`. The two that use the runtime's fall from 20.76 and 73.03 MB to 0.14. On the tree before this change it fails, and names the eight engines of CA10J, CA11C, CA11F and CA11H |
