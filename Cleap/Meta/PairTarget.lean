@@ -1015,7 +1015,13 @@ there, and never out of the theorem's type.
 **The arm, compared here (step V27.3).** Beside the term the checker gives a writer: what the level's arm is for a
 term and a table. The validator applies it to the ones handed over, and compares the result with the arm in the
 level's unfolding equation, before any reduction (`writtenArm`). So a term that leaves a call out, or says of
-one that it never runs, is found whatever the checker's own decision made of it. -/
+one that it never runs, is found whatever the checker's own decision made of it.
+
+**And what the arm hands its calls to (step V28).** An arm may delay a call and hand it to a function of the unit,
+such as a matcher. That function can run it twice and discard a result, and no value shows it. So the writer gives
+the arms of these functions too, and the validator compares every one with the function's unfolding equation
+(`functionFault?`). Which functions have to be there is the validator's own reading (`unwritten?`): every one that
+is handed something that may run a call. -/
 
 /-- **Whether the exception to refusal G3 is considered (step V25.1, H1).** The comparisons of steps V18, V20
 and V22 are `ordinary`: they ask what the checks say by themselves, and the exception rests on their answers. -/
@@ -1051,8 +1057,53 @@ structure G3Reading where
 /-- `g3_obligation% G`: what must be proved of level `G` for refusal G3 to be lifted, as a `G3Stated`. -/
 syntax (name := g3Obligation) "g3_obligation% " ident : term
 
+/-- **A function that a level's arm hands calls to, as the checker writes it (step V28, U1)**: for each constructor
+of what the function matches on, the arm: a closed function of the equation's variables and of the constructor's
+arguments. -/
+structure G3Function where
+  name : Name
+  arms : List (Name × Expr)
+  deriving Inhabited
+
+/-- What the checker writes for a level: the arm with calls in it, a closed function of the level's arguments and
+of what the arm binds, and the functions that it goes through. -/
+structure G3Written where
+  arm : Expr
+  functions : List G3Function
+  deriving Inhabited
+
+/-- `G3Written` as an expression, which is how `g3_written%` hands it over: the level's arm, and the rest. -/
+def G3Text.{u, v} {A : Sort u} {B : Sort v} (_arm : A) (_functions : B) : Unit := ()
+
+/-- One arm of one function, and the rest; `()` is the end. The function and the constructor are constants, without
+arguments. -/
+def G3TextArm.{u, v, w, x} {F : Sort u} {C : Sort v} {A : Sort w} {B : Sort x} (_function : F) (_constructor : C)
+    (_arm : A) (_rest : B) : Unit := ()
+
+/-- What a checker writes, as an expression. -/
+def G3Written.toText (w : G3Written) : MetaM Expr := do
+  let rest ← (w.functions.flatMap fun f => f.arms.map (f.name, ·)).foldrM (init := mkConst ``Unit.unit)
+    fun (f, c, arm) rest => do
+      mkAppM ``G3TextArm #[← mkConstWithLevelParams f, ← mkConstWithLevelParams c, arm, rest]
+  mkAppM ``G3Text #[w.arm, rest]
+
+/-- The arms of a `G3TextArm`, each with its function and its constructor. -/
+partial def G3Written.armsOf (e : Expr) (acc : Array (Name × Name × Expr) := #[]) :
+    MetaM (Array (Name × Name × Expr)) := do
+  if e.isConstOf ``Unit.unit then return acc
+  let_expr G3TextArm _ _ _ _ f c arm rest := e | throwError "what it writes for a function isn't given in its parts"
+  let (some f, some c) := (f.constName?, c.constName?) | throwError "it writes an arm of no function"
+  armsOf rest (acc.push (f, c, arm))
+
+/-- The parts of a `G3Text`. -/
+def G3Written.ofText (e : Expr) : MetaM G3Written := do
+  let_expr G3Text _ _ arm rest := e | throwError "what it writes for the level isn't given in its parts"
+  let arms := (← armsOf rest).toList
+  return { arm, functions := (arms.map (·.1)).eraseDups.map fun f => {
+    name := f, arms := arms.filterMap fun (g, c, arm) => if g == f then some (c, arm) else none } }
+
 /-- `g3_written% G term table`: the arm of level `G` with calls in it, as the checker writes it from a term and a
-table: a closed function of the level's arguments and of what the arm binds (step V27.3). -/
+table (step V27.3), with the functions that it hands calls to (step V28): a `G3Text`. -/
 syntax (name := g3Written) "g3_written% " ident ppSpace term:max ppSpace term:max : term
 
 /-- `g3_evidence% G`: the theorem that is to prove it. -/
@@ -1063,8 +1114,9 @@ where it has nothing to give. -/
 structure G3Checker where
   /-- **Trusted.** What must be proved of the level, with the unit's data as it is read now. -/
   obligation : Name → MetaM G3Reading
-  /-- **Trusted.** The arm that a level has for a term and a table, from these alone. -/
-  write : Name → (term table : Expr) → MetaM Expr
+  /-- **Trusted.** The arm that a level has for a term and a table, from these alone, and the functions that the
+  arm hands calls to, from their names and types. -/
+  write : Name → (term table : Expr) → MetaM G3Written
   /-- Not trusted. The theorem that is to prove it. -/
   propose : Name → MetaM Name
 
@@ -1110,7 +1162,8 @@ def G3Policy.checker : G3Policy → MetaM (Option G3Checker)
       write := fun G term table => (do
         let term ← Elab.Term.exprToSyntax term
         let table ← Elab.Term.exprToSyntax table
-        instantiateMVars (← wr (← `(g3_written% $(mkIdent G) $term $table)) none) : Elab.TermElabM Expr).run'
+        G3Written.ofText (← instantiateMVars (← wr (← `(g3_written% $(mkIdent G) $term $table)) none)) :
+          Elab.TermElabM G3Written).run'
       propose := fun G => do
         let e ← (evid (← `(g3_evidence% $(mkIdent G))) none).run'
         let some thm := e.constName? | throwError "its evidence is not a theorem's name"
@@ -1207,6 +1260,95 @@ def armFault? (G : Name) (written : Expr) : MetaM (Option String) :=
     return some s!"the arm written from its term is not the one in `{G}`.\n\
       Written: {← text w}\nIn the level: {← text arm}"
 
+/-- **The arms of function `F`, read here (step V28, U3)**: its unfolding equation is one match on one of its
+variables, and nothing outside it. For each alternative, `k` gets the equation's variables, the alternative's
+constructor and that one's arguments, and the arm. An alternative that isn't for one constructor with any
+arguments is a reason to withhold. -/
+def functionArms {β : Type} (F : Name) (k : Array Expr → Name → Array Expr → Expr → MetaM β) :
+    MetaM (Array β) := do
+  let some eqDef ← getUnfoldEqnFor? F (nonRec := true) | throwError "`{F}` has no unfolding equation"
+  forallTelescope (← inferType (← mkConstWithLevelParams eqDef)) fun xs b => do
+    let some (_, _, r) := b.eq? | throwError "`{eqDef}` is not an equation"
+    let some m ← matchMatcherApp? r.consumeMData | throwError "`{F}` is not written as one match"
+    unless m.remaining.isEmpty && m.discrs.size == 1 && m.discrs.all xs.contains do
+      throwError "`{F}` is not one match on one of its variables, and nothing else"
+    unless ← m.params.allM fun p => return xs.contains p || (← isType p) do
+      throwError "`{F}` computes something outside its arms"
+    -- the motive as a variable: an alternative's type is then the motive at its pattern
+    let head := mkAppN (mkConst m.matcherName m.matcherLevels.toList) m.params
+    forallBoundedTelescope (← inferType head) (some 1) fun motive ty => do
+      let mut alts ← instantiateForall ty m.discrs
+      let mut found := #[]
+      for alt in m.alts do
+        let .forallE _ altTy rest _ := alts | throwError "`{F}` has an alternative of no type"
+        alts := rest
+        found := found.push (← forallTelescope altTy fun ys res => do
+          let #[pat] := res.getAppArgs | throwError "`{F}` has an alternative without a pattern"
+          unless motive.contains res.getAppFn do throwError "`{F}` has an alternative without a pattern"
+          let some (c, args) ← constructorApp'? pat | throwError "`{F}` has an alternative for no constructor: {pat}"
+          let fields := args.extract c.numParams args.size
+          -- an alternative that binds nothing takes a unit
+          unless fields.all ys.contains && fields.toList.eraseDups.length == fields.size &&
+              (ys.size == fields.size || (fields.isEmpty && ys.size == 1)) do
+            throwError "`{F}` has an alternative for some of a constructor's values: {pat}"
+          k xs c.name fields (asWritten (alt.beta ys)))
+      return found
+
+/-- **Whether function `f` is the one that was written for it (step V28, U2 and U3)**: every arm is the written one,
+as in `armFault?`, and there is none missing and none too many. The reason when it isn't. -/
+def functionFault? (f : G3Function) : MetaM (Option String) := do
+  let text (e : Expr) : MetaM String := do (← addMessageContextFull m!"{e}").toString
+  let read ← functionArms f.name fun xs c ys arm => do
+    let [written] := f.arms.filter (·.1 == c) |
+      return (c, some s!"`{f.name}` has an arm for `{c}`, and {(f.arms.filter (·.1 == c)).length} are written")
+    let w := asWritten (written.2.beta (xs ++ ys))
+    if w == arm then return (c, none)
+    return (c, some s!"the arm written for `{c}` is not the one in `{f.name}`.\n\
+      Written: {← text w}\nIn the function: {← text arm}")
+  if let some why := read.findSome? (·.2) then return some why
+  for (c, _) in f.arms do
+    unless (read.filter (·.1 == c)).size == 1 do
+      return some s!"an arm is written for `{c}`, and `{f.name}` has {(read.filter (·.1 == c)).size}"
+  return none
+
+/-- **What `e` hands something to that may run a call (step V28)**: the head of each application with a function
+for an argument that mentions a site, or a variable that is a function. The heads that `known` holds, and those
+whose calls of what they are handed are modelled (`modelledConsumer`), are left out. -/
+partial def handedTo (known : Expr → Bool) (e : Expr) (acc : Array Expr := #[]) : MetaM (Array Expr) := do
+  let isFn (x : Expr) : MetaM Bool := return (← whnf (← inferType x)).isForall
+  match e with
+  | .app .. => do
+    let head := e.getAppFn
+    let args := e.getAppArgs
+    let delayed ← args.anyM fun a => do
+      unless ← isFn a do return false
+      if (a.find? (·.isConstOf ``Cleap.Supply.site)).isSome then return true
+      (collectFVars {} a).fvarIds.anyM fun x => isFn (.fvar x)
+    let acc := if delayed && !known head && !(← modelledConsumer head) then acc.push head else acc
+    args.foldlM (init := ← handedTo known head acc) fun acc a => handedTo known a acc
+  | .lam n t b i => withLocalDecl n i t fun x => handedTo known (b.instantiate1 x) acc
+  | .letE n t v b _ => do
+    let acc ← handedTo known v acc
+    withLocalDeclD n t fun x => handedTo known (b.instantiate1 x) acc
+  | .mdata _ b | .proj _ _ b => handedTo known b acc
+  | _ => return acc
+
+/-- **A function that would have to be written and isn't (step V28)**: one that the level's arm, or an arm of a
+written function, hands something that may run a call. The reason when there is one. -/
+def unwritten? (G : Name) (w : G3Written) : MetaM (Option String) := do
+  let known (e : Expr) : Bool := e.isConstOf G || w.functions.any (e.isConstOf ·.name)
+  for (what, arm) in (G, w.arm) :: w.functions.flatMap fun f => f.arms.map fun (_, arm) => (f.name, arm) do
+    if let some head := (← handedTo known arm)[0]? then
+      return some s!"`{what}` hands a function that may run a call to `{← ppExpr head}`, which is not written"
+  return none
+
+/-- **Whether level `G`, and every function that it hands calls to, is what was written.** The reason when one
+isn't. -/
+def writtenFault? (G : Name) (w : G3Written) : MetaM (Option String) := do
+  if let some why ← armFault? G w.arm then return some why
+  if let some why ← unwritten? G w then return some why
+  w.functions.findSomeM? functionFault?
+
 /-- Sites as text: the digit, with `r` for a call of the level itself. -/
 def G3Site.line (l : List G3Site) : String :=
   " ".intercalate (l.map fun x => (x.digit.map toString).getD "?" ++ if x.isRec then "r" else "")
@@ -1257,7 +1399,8 @@ is examined in the environment as it was before the checker ran.
 
 Four slips of the trusted `obligation` are caught here (steps V26 and V27): a statement that says nothing about the
 level; one about other data than was handed over with it; data without one of the level's sites, or with
-another; and a term that isn't the level's arm, by the arm that `write` gives for it. -/
+another; and a term that isn't the level's arm, by the arm that `write` gives for it. And so is a function under the
+arm that runs what it is handed otherwise than `write` says, or that `write` leaves out (step V28). -/
 def g3Exception (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM G3Exception := do
   match ← runApart checker? with
   | .error why => return .withheld why
@@ -1277,7 +1420,7 @@ def g3Exception (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM G3Excep
     unless sites == r.sites do
       return .withheld s!"its obligation is about the sites {G3Site.line r.sites}, and `{G}` is written with \
         {G3Site.line sites}"
-    match ← runApart (do armFault? G (← c.write G r.term r.table)) with
+    match ← runApart (do writtenFault? G (← c.write G r.term r.table)) with
       | .error why => return .withheld why
       | .ok (some why) => return .withheld why
       | .ok Option.none => pure ()

@@ -106,6 +106,7 @@ import Cleap.Bridge.E3CompanyV7
 import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
+import Cleap.Bridge.E5Fixtures.BehindGuard
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.FixedPoint
@@ -113,6 +114,7 @@ import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.OpenedPair
+import Cleap.Bridge.E5Fixtures.Projections
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5Fixtures.SeveralGuards
@@ -145,6 +147,9 @@ import Cleap.Bridge.G15Pairs
 import Cleap.Bridge.G16Demand
 import Cleap.Bridge.G16Matches
 import Cleap.Bridge.G16Several
+import Cleap.Bridge.G17Behind
+import Cleap.Bridge.G17Review
+import Cleap.Bridge.G17Tests
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -344,6 +349,8 @@ import Cleap.Bridge.V26Tests
 import Cleap.Bridge.V27Runs
 import Cleap.Bridge.V27Tests
 import Cleap.Bridge.V27Write
+import Cleap.Bridge.V28Tests
+import Cleap.Bridge.V28Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
@@ -395,6 +402,8 @@ import Cleap.Tests.I18Client
 import Cleap.Tests.I18Run
 import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
+import Cleap.Tests.I22Client
+import Cleap.Tests.I22Run
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
@@ -442,6 +451,7 @@ import Cleap.Tests.SortedAnswers
 import Cleap.Tests.StoreBuilt
 import Cleap.Tests.SumTo
 import Cleap.Tests.Surface
+import Cleap.Tests.TraceCount
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
@@ -450,5 +460,7 @@ import KicsLean.ProductQueries
 import KicsLean.ReferenceMilestone
 import KicsLean.RigidTests
 import KicsLean.S9Matrix
+import KicsLean.SearchExamples
+import KicsLean.SortCounterexample
 import KicsLean.SortedTests
 import KicsLean.Tests

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Steps I18 and I20, T2 (doc/TASK-I18.md, doc/TASK-I20.md): what Lake builds again after one edit of the converted files.
+"""What Lake builds again after one edit of the converted files (TASK-I18 T2, TASK-I20 T2, TASK-I22 T4).
 
-It copies the modules on the way from `KicsLean.Linear` to the closers, `KicsLean.Core` with what it imports, and four
-clients, to a project of their own (Lake's artifact cache off), builds it, and tries each edit of `EDITS` in a copy. An
-edit of a hidden body must build the edited module and no other, but for a client that runs the code
-(`Cleap.Tests.I18Run`, `I20Run`), when the compiled code changes; one of an exposed body, or of a law's statement, every
-module that depends on it. The outputs must equal those of a clean build of the edited sources, so a build that stopped
-too early is found.
+It copies the modules on the way from `KicsLean.Linear` to the closers, those from `KicsLean.Core` to
+`KicsLean.Equality` with what they import, and six clients, to a project of their own (Lake's artifact cache off),
+builds it, and tries each edit of `EDITS` in a copy. An edit of a hidden body must build the edited module and no other,
+but for a client that runs the code (`Cleap.Tests.I18Run`, `I20Run`, `I22Run`), when the compiled code changes; one of an
+exposed body, or of a law's statement, every module that depends on it. The outputs must equal those of a clean build of
+the edited sources, so a build that stopped too early is found.
 
 An edit names a piece of the source. When that text changes, change the edit here too.
 
-Usage: scripts/module_chain.py      (about half a minute)
+Usage: scripts/module_chain.py      (about a minute)
 Exit: 0 as expected; 1 not; 2 the project or an edit can't be used
 """
 import hashlib
@@ -28,8 +28,8 @@ from typing import Final
 import lean_header
 
 ROOT: Final = Path(__file__).resolve().parent.parent
-CLIENTS: Final = ("Cleap.Tests.I18Client", "Cleap.Tests.I20Client")    # use the laws
-RUNS: Final = ("Cleap.Tests.I18Run", "Cleap.Tests.I20Run")             # run the code
+CLIENTS: Final = ("Cleap.Tests.I18Client", "Cleap.Tests.I20Client", "Cleap.Tests.I22Client")    # use the laws
+RUNS: Final = ("Cleap.Tests.I18Run", "Cleap.Tests.I20Run", "Cleap.Tests.I22Run")             # run the code
 BUILT: Final = re.compile(r"Built ((?:KicsLean|Cleap)\.[\w.]+)")
 
 
@@ -66,6 +66,16 @@ EDITS: Final = (
          "def split (s : Supply) : Supply × Supply := (List.cons 0 s, [1] ++ s)", CODE),
     Edit("a public law", "KicsLean.Core", "theorem root_eq : root = [] := by rfl",
          "theorem root_eq : [] = root := by rfl", ALL),
+    Edit("a hidden body of the unifier", "KicsLean.Lifted", "  | bs => .guard g (.bind bs.reverse) .true",
+         "  | bs => .guard g (.bind (bs.reverseAux [])) .true", CODE),
+    Edit("a hidden body of the meaning", "KicsLean.Meaning", "= some (σ i).arity then some (σ i).index else none",
+         "= some (σ i).args.length then some (σ i).index else none", CODE),
+    Edit("a public theorem's proof", "KicsLean.Meaning", "  | bind bs => exact h\n  | atom a => cases h",
+         "  | bind bs => exact id h\n  | atom a => cases h", NOTHING),
+    Edit("a private lemma's proof", "KicsLean.Equality", "outcome_top s.id (unifyK_outcome hσ a b",
+         "outcome_top s.id (unifyK_outcome (id hσ) a b", NOTHING),
+    Edit("a public law of the meaning", "KicsLean.Meaning", "{β : Type} (v : β) : ofOption (some v) = value v",
+         "{β : Type} (w : β) : ofOption (some w) = value w", ALL),
 )
 
 

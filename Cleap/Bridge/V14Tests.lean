@@ -23,8 +23,8 @@ set_option cleap.messages.long true
 * **T4** (R4): an atom on a field whose type has no arithmetic is refused by name, by the surface
   (an operand of type `Bool`) and by the emitter's own check (`requireAtomField` on `Bit.L`).
 * **T5**: V11's tests are unchanged (`Cleap.Bridge.V11Tests`).
-* **R7**: a pair of pairs on one root, a private unknown beside the guard, and an atom on fields of
-  two pairs stay refused, each pinned; the alias queries stay pinned in `V11Tests`.
+* **R7**: a private unknown beside the guard is served since step G17.2. A pair of pairs on one root and an atom on
+  fields of two pairs stay refused, each pinned; the alias queries stay pinned in `V11Tests`.
 -/
 
 namespace Cleap.Bridge.V14Tests
@@ -309,13 +309,17 @@ error: #logic_pair_source: a pair variable that is not a pair of numbers (the jo
 -/
 #guard_msgs in #logic_pair_source k1
 
-/-- A private unknown beside the guard. -/
+/-- A private unknown beside the guard, served since step G17.2. -/
 @[logic] def k2 : N × N :=
   let p : N × N := free
   atom!(1 ≤ p.1) &> (let z : N × N := free; z)
 
 /--
-error: #logic_pair_source: a private unknown in the result beside an atom guard (the joint route covers shared roots only)
+info: Cleap.Bridge.V14Tests.k2.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V14Tests.k2.guard_shape; realisation: binding 1: free, the pair hole on [0]
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
+unknown: on [2], bound behind guard 1; fresh there, and read by no guard in front (step G17.2)
+result: keeps the roots in scope in front of the guards (RCX; step G17.2)
+registered as `source`
 -/
 #guard_msgs in #logic_pair_source k2
 
