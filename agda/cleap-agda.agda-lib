@@ -1,4 +1,4 @@
 name: cleap-agda
-include: src test/refused
+include: src clients test/refused
 depend: cubical
 flags: --safe -W error

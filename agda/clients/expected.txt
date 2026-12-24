@@ -1,0 +1,7 @@
+sL c0:left
+sR c1:right
+xL c1:right
+xR c0:left
+sLRRL c0:left c1:right c1:right c0:left
+xLRRL c1:right c0:left c0:left c1:right
+q not an input

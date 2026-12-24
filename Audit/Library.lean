@@ -269,6 +269,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.M10Edges, "a guard that is a difference once lower bounds are known (step M10.1)"),
     (`Cleap.Bridge.M11Edges, "edges from a guard divided by its common factor, and from the bounds after a few rounds; the cycles among a term's guards (step M11)"),
     (`Cleap.Bridge.M11Trial, "which raised points are tried for a witness; nothing is concluded from them (steps M10.2, M11.2)"),
+    (`Cleap.Bridge.M12Trial, "shares of what a guard lacks within the upper bounds of the single unknowns; nothing is concluded from them (step M12.2)"),
     (`Cleap.Bridge.M5Fibre, "the recognised sum, the fibre of a sum of two private numbers as data, and its checked covers (step M5)"),
     (`Cleap.Bridge.M7Alts, "a term with choices as a list of terms without: one for each path of decisions, a shared choice decided once (step M7.3)"),
     (`Cleap.Bridge.M7Fixed, "a sum that reads one of several private numbers, which the requested value fixes (step M7.1)"),

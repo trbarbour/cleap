@@ -6,6 +6,7 @@
 # It enters the toolchain that agda/toolchain.nix pins and works on a copy, so it leaves nothing in the checkout. It
 # checks every Agda file under agda/src, each with --safe and with warnings as errors; and every file under
 # agda/test/refused must be refused with the error that its line `-- expect:` names and, where it has a line `-- because:`, with that text.
+# Step CA7 adds the clients: programs that import an interface with Cubical theorems, compiled where the backend allows it.
 # Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
 # backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs this and
 # nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
@@ -25,7 +26,7 @@ links=$(find "$here" -type l)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp -r "$here/src" "$here/test" "$here/cleap-agda.agda-lib" "$tmp/"
+cp -r "$here/src" "$here/clients" "$here/test" "$here/cleap-agda.agda-lib" "$tmp/"
 cd "$tmp"
 unset AGDA_DIR AGDA_EXEC_OPTIONS       # no settings and no libraries of the user's: the pinned agda brings its own list
 export HOME="$tmp/home"; mkdir "$HOME"
@@ -66,13 +67,19 @@ if way=$(independent "$tmp/indirect"); then fail "an indirect import of Kics.Sou
 grep -q 'Kics\.Bag -> Kics\.Source$' <<<"$way" || fail "an indirect import is refused, but not by its path: $way"
 rm -r "$tmp/indirect"
 
-mapfile -t good < <(agda_files src)
+# The clients' own modules are held to the same rules; their drivers, in clients/main, need the backend and come below.
+mapfile -t good < <(agda_files src; agda_files clients | grep -v '^clients/main/')
 [ "${#good[@]}" -gt 0 ] || fail "no Agda file under agda/src"
 for f in "${good[@]}"; do
   # The routes below don't use that library file, so each source asks for --safe itself.
   head -1 "$f" | grep -q -- '--safe' || fail "$f doesn't ask for --safe on its first line"
   agda "$f" || fail "$f is not accepted"
 done
+
+# `--safe` doesn't exclude every inconsistency of the Cubical modes: with `primFaceForall`, or `primGlue` at two levels, an
+# empty type has been given an element (Agda issues 9032 and 9031). The core's mode can't reach these primitives. The other
+# modules must not name them; the Cubical library names the second in Cubical.Core.Glue alone, and never uses the first.
+if grep -rnE 'primFaceForall|primGlue' src clients; then fail "a primitive with a known inconsistency is named"; fi
 
 mapfile -t bad < <(agda_files test/refused)
 [ "${#bad[@]}" -gt 0 ] || fail "no Agda file under agda/test/refused"
@@ -138,13 +145,51 @@ route() {
   fi
 }
 
+# Step CA7: what can a separately compiled program use of a Cubical interface? Each driver in clients/main is accepted
+# in the mode that it names itself, and then compiled and run on each input of clients/expected.txt, or refused by the
+# backend with the error of its line `-- expect:`. No text is substituted here, unlike in the routes above.
+clients() {
+  local f name want out input answer code
+  mkdir "$tmp/clients-run"; cd "$tmp/clients-run"
+  cp -r "$here/src" "$here/clients" .
+  cd clients
+  while IFS= read -r f; do
+    name=$(basename "$f" .agda)
+    [ "$name" != Interact ] || continue
+    want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f")
+    out=$(agda "$f" 2>&1) || fail "clients: $f is not accepted: $out"
+    if out=$(agda --compile --compile-dir="../$name" "$f" 2>&1); then
+      [ -z "$want" ] || fail "clients: $f is compiled; expected $want"
+      # One run of the same program for each input, which it reads from its standard input.
+      while read -r input answer; do
+        out=$(printf '%s\n' "$input" | "../$name/$name") || fail "clients: $name fails on $input"
+        [ "$out" = " $answer" ] || fail "clients: $name answers '$out' to $input; expected ' $answer'"
+      done < expected.txt
+      echo "client $name: accepted, compiled, and answered as expected"
+    else
+      [ -n "$want" ] && grep -qF "[$want]" <<<"$out" || fail "clients: $f is not compiled: $out"
+      echo "client $name: accepted, not compiled as expected ($want)"
+    fi
+  done < <(agda_files main)
+  # What is left of the theorems in the generated Haskell: the answer keeps its codes alone, the map is the core's, and
+  # no module of the proofs or of the Cubical library is generated.
+  code=../MainWithEvidence/MAlonzo/Code
+  grep -A1 '^newtype T_Converted_' $code/WithEvidence.hs | grep -q '= C_converted_[0-9]* \[MAlonzo.Code.Interface.Choice.T_Code_[0-9]*\]$' \
+    || fail "clients: the compiled answer holds more than its codes"
+  grep -q 'C_verified_[0-9]* MAlonzo.Code.Interface.Choice.d_straightTo_' $code/Univalence/Verified.hs \
+    || fail "clients: the compiled map isn't the one of Interface.Choice"
+  [ ! -e $code/Cubical ] && [ ! -e $code/Univalence/Choice.hs ] && [ ! -e $code/Univalence/Bridge.hs ] \
+    || fail "clients: a module of proofs is compiled"
+}
+
 # These share nothing, so they run at the same time.
+clients & e=$!
 faulty_generator & d=$!
 route cubical-compatible compiles & a=$!
 route erased-cubical compiles & b=$!
 route cubical CubicalCompilationNotSupported & c=$!
 bad_routes=0
-for p in $a $b $c $d; do wait "$p" || bad_routes=1; done
-[ "$bad_routes" = 0 ] || fail "a route, or the test with a faulty generator, failed"
+for p in $a $b $c $d $e; do wait "$p" || bad_routes=1; done
+[ "$bad_routes" = 0 ] || fail "a route, a client, or the test with a faulty generator failed"
 
 echo "agda check: ${#good[@]} files accepted, ${#bad[@]} refused as expected"
