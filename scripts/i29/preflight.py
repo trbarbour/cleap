@@ -44,6 +44,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal
 
+sys.dont_write_bytecode = True      # the checkout that this runs from is somebody's worktree too
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import integrate       # noqa: E402
 import lean_header     # noqa: E402
@@ -255,6 +256,7 @@ def program(repo: Repo, tree: str, base: str, cache: str) -> str:
     parts, texts = closure(repo, tree), repo.files(tree)
     named = {p: b for p, b in parts.items() if p != COMPILED_LIST} | {p: texts[p] for p in BUILD_FILES if p in texts}
     key = hashlib.sha256(json.dumps(sorted(named.items())).encode()).hexdigest()[:24]
+    cache = os.path.abspath(cache)       # the program is run from another directory
     kept = os.path.join(cache, f"inventory-{key}")
     with BUILDING:
         if not os.path.exists(kept):
@@ -306,8 +308,12 @@ def complaints(tree: str, exe: str) -> tuple[str, ...]:
             out.append(f"{name}: a header can't be read: {last}")
         else:
             raise Unavailable(f"{name}: exit {code}: {last[:300]}")
-    src = Path(tree, "CleapTests.lean").read_text()       # no tool looks for a module imported twice
-    twice = sorted(m for m, n in Counter(re.findall(r"^import (\S+)", src, re.M)).items() if n > 1)
+    try:
+        listed = lean_header.parse(Path(tree, "CleapTests.lean").read_text()).modules()       # no tool looks for a module imported twice
+    except lean_header.HeaderError:
+        assert out, "the company check reads this header too"
+        listed = []
+    twice = sorted(m for m, n in Counter(listed).items() if n > 1)
     return (*out, *(f"CleapTests.lean imports {m} twice" for m in twice))
 
 
@@ -329,15 +335,15 @@ def ask_tools(repo: Repo, tree: str, base: str, cache: str) -> Tools:
         if not before:
             return Tools((), (), (), frozenset(listed))      # each tool checks for equality with what it would write
         old = snapshot(d)
-        run_tool(d, exe, "--write", ".")            # its exit says again what `after` will say
-        # The company modules last: they are made from hand-written lists alone.
+        # The company modules first: they are made from hand-written files alone, and the inventory lists them only if they exist.
         run_tool(d, sys.executable, E3_TOOL)
+        run_tool(d, exe, "--write", ".")            # its exit says again what `after` will say
         new, after = snapshot(d), complaints(d, exe)
-    assert old.keys() == new.keys(), "a tool made or removed a module"
+    assert old.keys() <= new.keys(), "a tool removed a module"
     edits = []
-    for p in sorted(old):
-        if old[p] != new[p]:
-            a, b = Counter(old[p].splitlines()), Counter(new[p].splitlines())
+    for p in sorted(new):
+        if old.get(p) != new[p]:                    # a generated module that the merge lacks is all additions
+            a, b = Counter(old.get(p, "").splitlines()), Counter(new[p].splitlines())
             edits.append(Edit(p, (b - a).total(), (a - b).total(), a == b, blob_of(new[p])))
     writes = frozenset(listed)
     assert {e.path for e in edits} <= writes | E3, "a tool wrote another file"
@@ -371,7 +377,7 @@ class Report:
         if self.verdict.kind == "CLEAN":
             return (merge,)
         return (merge, "# in a scratch clone, on the head:", f"git checkout -q --detach {self.head} && git merge --no-ff {self.base}",
-                "lake exe inventory --write && python3 scripts/gen-e3-company.py", "lake exe inventory && python3 scripts/gen-e3-company.py --check")
+                "python3 scripts/gen-e3-company.py && lake exe inventory --write", "lake exe inventory && python3 scripts/gen-e3-company.py --check")
 
 
 def preflight(path: str, base_ref: str, head_ref: str, *, text_only: bool = False, cache: str | None = None) -> Report:

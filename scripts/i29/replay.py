@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Final
 
+sys.dont_write_bytecode = True      # before the first import from this checkout
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import preflight as pf    # noqa: E402
 
@@ -122,7 +123,28 @@ def kind(s: Seen) -> str:
 
 
 def conflicts(s: Seen) -> frozenset[str]:
+    if kind(s) == "UNKNOWN":
+        raise pf.Unavailable(str(s.report))       # else a missing commit would read as "no conflict"
     return s.report.facts.conflicted if isinstance(s.report, pf.Report) else frozenset()
+
+
+def expected(r: Refresh) -> pf.Kind:
+    """The right answer, from what somebody did in the merge commit."""
+    repaired = (r.conflicted | r.otherwise) & LISTS
+    hand = repaired - pf.INVENTORY_WRITES - pf.E3
+    if r.conflicted - LISTS or hand - r.conflicted:
+        return "PERSON"
+    return "JOIN" if hand else "REWRITE" if repaired else "CLEAN"
+
+
+def wrong(r: Refresh, s: Seen) -> tuple[str, ...]:
+    """How the preflight's answer differs from the frozen case: () when it doesn't."""
+    if not isinstance(s.report, pf.Report):
+        return (f"no answer: {s.report}",)
+    found, truth = (s.report.facts.conflicted | edits(s)) & LISTS, (r.conflicted | r.otherwise) & LISTS
+    return (*((f"the conflicts are {short(s.report.facts.conflicted)}",) if s.report.facts.conflicted != r.conflicted else ()),
+            *((f"the files to repair are {short(found)}",) if found != truth else ()),
+            *((f"{kind(s)} for {expected(r)}",) if kind(s) != expected(r) else ()))
 
 
 def lines(repo: pf.Repo, r: Refresh, a: pf.Affected) -> list[str]:
@@ -144,7 +166,6 @@ def local(repo: pf.Repo, r: Refresh, cache: str) -> tuple[frozenset[str], frozen
 
 def report(repo: pf.Repo, cache: str) -> bool:
     refreshes, landings = load()
-    good = True
     with ThreadPoolExecutor(4) as pool:
         full = list(pool.map(lambda r: look(r.main, r.head, cache), refreshes))
         merged = list(pool.map(lambda r: local(repo, r, cache) if r.conflicted else (frozenset(), frozenset()), refreshes))
@@ -155,12 +176,8 @@ def report(repo: pf.Repo, cache: str) -> bool:
     for r, f, (_, silent) in zip(refreshes, full, merged):
         if not isinstance(f.report, pf.Report):
             print(f"| {r.pr} | {r.commit[:10]} | {short(r.conflicted)} | - | {f.report} | - |")
-            good = False
             continue
         rep = f.report
-        good &= rep.facts.conflicted == r.conflicted
-        truth, found = (r.conflicted | r.otherwise) & LISTS, (rep.facts.conflicted | edits(f)) & LISTS
-        good &= truth == found
         if not r.conflicted and not r.otherwise and kind(f) == "CLEAN":
             quiet.append(r)
             continue
@@ -170,6 +187,8 @@ def report(repo: pf.Repo, cache: str) -> bool:
         print(f"| {r.pr} | {r.commit[:10]} | {short(r.conflicted)} | {short(silent)} | {kind(f)} | {len(same)} of {len(rep.affected)}"
               f"{'; the same lines in another order: ' + short(moved) if moved else ''}{'; other lines: ' + short(rest) if (rest := {a.path for a in rep.affected} - same - moved) else ''} |")
     print(f"\n{len(quiet)} refreshes were clean, needed no repair and got CLEAN: " + ", ".join(f"{r.pr}" + ("" if r.lean else " (Agda or documents)") for r in quiet) + ".")
+    failures = [f"{r.pr} at {r.commit[:10]}: {w}" for r, f in zip(refreshes, full) for w in wrong(r, f)]
+    failures += [f"{r.pr} at {r.commit[:10]}, text alone: other conflicts" for r, t in zip(refreshes, text) if conflicts(t) != r.conflicted]
     alarms = [r.pr for r, f in zip(refreshes, full) if kind(f) != "CLEAN" and not (r.conflicted | r.otherwise)]
     missed = [r.pr for r, f in zip(refreshes, full) if kind(f) == "CLEAN" and (r.conflicted | r.otherwise) & LISTS]
     other = {r.pr: sorted(r.otherwise - LISTS - r.conflicted) for r in refreshes if r.otherwise - LISTS - r.conflicted}
@@ -197,7 +216,8 @@ def report(repo: pf.Repo, cache: str) -> bool:
     print("| Lean change | First ready | Against main then | Against the changes ready before it and not landed | At the front | Seen at readiness |\n|---|---|---|---|---|---|")
     with ThreadPoolExecutor(4) as pool:
         print("\n".join(pool.map(when, lean)))
-    return good
+    print("\nOtherwise than frozen: " + ("; ".join(failures) or "none") + ".")
+    return not failures
 
 
 def order(repo: pf.Repo) -> list[str]:

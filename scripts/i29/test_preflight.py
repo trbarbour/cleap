@@ -11,6 +11,7 @@ import itertools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,8 +23,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final
 
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import preflight as pf    # noqa: E402
+import replay    # noqa: E402
 from preflight import Edit, Facts, Report, Tools, Unavailable, judge    # noqa: E402
 
 ROOT: Final = Path(__file__).resolve().parents[2]
@@ -218,6 +221,24 @@ def test_duplicates(w: World) -> None:
     c, d = (tests_change(w, "I29Te", l) for l in (lines[2], lines[-3]))
     r = w.look(c, d)
     assert TESTS_ROOT not in r.facts.conflicted and r.verdict.kind == "PERSON" and says(r, "CleapTests.lean imports Cleap.Tests.I29Te twice"), r.verdict
+    # Lean's reading of the header counts, not the look of a line.
+    root = w.read(TESTS_ROOT)
+    spaced = w.look(BASELINE, w.commit(BASELINE, {TESTS_ROOT: after(root, lines[2], lines[2].replace("import ", "import  "))}, write=True))
+    assert spaced.verdict.kind == "PERSON" and says(spaced, "twice"), spaced.verdict
+    comment = w.look(BASELINE, w.commit(BASELINE, {TESTS_ROOT: f"/-\n{lines[2]}\n-/\n{root}"}, write=True))
+    assert comment.verdict.kind == "CLEAN", comment.verdict
+
+
+def test_deleted(w: World) -> None:
+    """A change deletes a generated module. The company's tool makes its module again, and the inventory's lists keep it. The
+    inventory refuses to make its own from nothing, so those are a person's."""
+    r = w.look(BASELINE, w.commit(BASELINE, {V5: None}))
+    e = edits(r)
+    assert r.verdict.kind == "REWRITE" and e.keys() == {V5} and e[V5].added > 0 == e[V5].removed, r.verdict
+    assert trials(r) == {V5: git(w.path, "rev-parse", f"{BASELINE}:{V5}")}
+    for p in (AUDIT, EXAMPLES):
+        r = w.look(BASELINE, w.commit(BASELINE, {p: None}))
+        assert r.verdict.kind == "PERSON" and says(r, "has no file"), (p, r.verdict)
 
 
 def test_unrelated(w: World) -> None:
@@ -317,6 +338,41 @@ def test_repeat(w: World) -> None:
         assert not {k for k in env if "TOKEN" in k or "SSH" in k or "PROXY" in k.upper()}
 
 
+def test_cache_path(w: World) -> None:
+    """A cache named relative to the caller's directory, though the program runs in another."""
+    head, cache = w.commit(BASELINE, {"doc/d.md": "d\n"}), Path(w.cache).absolute()
+    r = subprocess.run([sys.executable, pf.__file__, "--repo", w.path, "--cache", cache.name, BASELINE, head], cwd=cache.parent, capture_output=True, text=True, check=False)
+    assert r.returncode == 0 and r.stdout.startswith("CLEAN"), (r.stdout, r.stderr)
+
+
+def test_no_bytecode(_: World) -> None:
+    """Starting either script leaves the checkout that it stands in as it was."""
+    with tempfile.TemporaryDirectory() as d:
+        shutil.copytree(ROOT / "scripts", f"{d}/scripts", ignore=shutil.ignore_patterns("__pycache__"))
+        def names() -> set[Path]:
+            return set(Path(d).rglob("*"))
+        old, env = names(), {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
+        for script in ("preflight.py", "replay.py"):
+            subprocess.run([sys.executable, f"{d}/scripts/i29/{script}", "--help"], env=env, check=True, capture_output=True)
+        assert names() == old, names() - old
+
+
+def test_replay_judges(_: World) -> None:
+    """A replay fails on a wrong answer, also when the files are right."""
+    none: frozenset[str] = frozenset()
+
+    def seen(conflicted: frozenset[str], tools: Tools) -> replay.Seen:
+        f = Facts(conflicted, conflicted & {LIBRARY}, none, tools)
+        return replay.Seen(Report("b", "h", "s", f, judge(f), ()), 0.0)
+    ok, stuck = Tools((), (), (), pf.INVENTORY_WRITES), Tools(("bad",), (), ("bad",), pf.INVENTORY_WRITES)
+    for conflicted, want in ((none, "CLEAN"), (frozenset({EXAMPLES}), "REWRITE"), (frozenset({EXAMPLES, LIBRARY}), "JOIN")):
+        r = replay.Refresh(1, "c", "h", "m", conflicted, none, True)
+        assert replay.expected(r) == want and not replay.wrong(r, seen(conflicted, ok)), want
+        assert replay.wrong(r, seen(conflicted, stuck)) == (f"PERSON for {want}",)
+        assert replay.wrong(r, replay.Seen("no such commit", 0.0)) and replay.wrong(r, seen(frozenset({V5}), ok))
+    unavailable(lambda: replay.conflicts(replay.Seen("no such commit", 0.0)), "no such commit")
+
+
 def test_written_files(w: World) -> None:
     """The names that --text goes by are those that the program of the tree lists."""
     r = w.look(BASELINE, w.commit(BASELINE, {"doc/c.md": "c\n"}))
@@ -324,8 +380,8 @@ def test_written_files(w: World) -> None:
 
 
 ALL: Final[tuple[Callable[[World], None], ...]] = (
-    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates,
-    test_unrelated, test_person, test_known_misses, test_unavailable, test_written_files)
+    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted,
+    test_unrelated, test_person, test_known_misses, test_unavailable, test_cache_path, test_no_bytecode, test_replay_judges, test_written_files)
 ALONE: Final = (test_base_moves, test_repeat)       # these replace a function, or watch the whole clone
 
 
