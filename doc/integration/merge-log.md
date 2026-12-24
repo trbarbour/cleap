@@ -808,6 +808,174 @@ Reading it:
 - **One change used an early build** (392): predicted exactly, there when wanted, 140 modules, 5.4 to 7.6 minutes saved. The queue was started again while 392 waited, and built its tree a second time; that build served no run. The question of L9 was judged in 3.12; this pair agrees with it.
 - **An Agda landing doesn't disturb the Lean store.** The first Lean run after an Agda-only landing (PR 373, after CA1) rebuilt no module. In this round CA4A (393) landed in 6 minutes from its selection, with no Lean job.
 
+### 3.15 The rounds of PRs 404 and 418 (24 December, night), from the API
+
+`scripts/merge-log.py 405 410 406 412 411 415 409 413 408 418 407 417 424 420 419 421 422 427`. 405 is the last part of step I21; 406 V27; 412 M11; 411, 417 and 424 I22; 409 A12; 413 I17E; 408 and 419 C6; 407 and 421 G17; 420 V28; 422 I23; 410, 415 and 427 the Agda and compilation streams (CA5, CA6, CU0); 418 the second design round. Before them, on 23 December, PR 402 landed at 23:48 and the first design round, PR 404, at 23:49. 414, 416 and 423 are reviews and plans that Tim merged. M12 (426) and CA7 (425) land after this log.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 405 | 00:08 | 00:19 | 00:19 | 23:53 (clean) | 00:21 | 2 | 2 | - | all green | 2.5 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 26 | 230 | 230 | 51470119730 (11 min) |
+| 410 | 00:30 | 00:38 | 00:38 | 00:30 (clean) | 00:40 | 2 | 2 | - | all green | 2.3 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 8 | 0 | 0 | 51473585020 (8 min) |
+| 406 | 00:20 | 00:43 | 00:43 | 00:45 (clean) | 00:52 | 9 | 9 | - | all green | 1.0 | 23 | 0 | 0 | 0 | 2 | 0 | 0 | 6 | 0 | 1 | 0 | 16 | 45 | 0 | 51475954408 (6 min) |
+| 412 | 00:40 | 00:53 | 00:53 | 00:55 (clean) | 01:05 | 13 | 13 | - | all green | 0.9 | 12 | 0 | 0 | 0 | 2 | 0 | 0 | 10 | 0 | 1 | 0 | 21 | 21 | 0 | 51477542831 (10 min) |
+| 411 | 00:32 | 00:54 | 01:05 | 01:07 (clean) | 01:26 | 32 | 32 | - | all green | 0.6 | 22 | 0 | 11 | 0 | 1 | 0 | 0 | 19 | 0 | 1 | 0 | 26 | 53 | 0 | 51479864028 (15 min) |
+| 415 | 01:08 | 01:09 | 01:26 | - (none) | 01:28 | 18 | 18 | - | review | 18.4 | 1 | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | 0 | 51479631862 (1 min) |
+| 409 | 00:28 | 00:50 | 01:28 | 01:30 (clean) | 01:54 | 65 | 65 | 415 | all green | 0.8 | 21 | 37 | 1 | 0 | 2 | 0 | 0 | 24 | 0 | 1 | 0 | 32 | 64 | 0 | 51483220777 (22 min) |
+| 413 | 00:43 | 01:27 | 01:54 | 01:55 (clean) | 02:03 | 37 | 37 | - | all green | 0.7 | 44 | 0 | 28 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 17 | 33 | 0 | 51486793241 (7 min) |
+| 408 | 00:26 | 00:46 | 02:03 | 02:04 (clean) | 02:22 | 96 | 96 | 413 | all green | 0.6 | 20 | 74 | 4 | 0 | 1 | 0 | 0 | 17 | 0 | 1 | 0 | 25 | 30 | 0 | 51488136196 (17 min) |
+| 418 | 02:12 | 02:15 | 02:22 | - (none) | 02:24 | 10 | 9 | - | review | 8.8 | 3 | 4 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 | 1 | 0 | 51489590123 (1 min) |
+| 407 | 00:25 | 00:48 | 02:24 | 02:24 (clean) | 02:46 | 119 | 119 | 418 | all green | 0.6 | 23 | 94 | 2 | 0 | 1 | 0 | 0 | 21 | 0 | 1 | 0 | 31 | 86 | 0 | 51491207362 (21 min) |
+| 417 | 01:32 | 02:21 | 02:47 | 02:47 (clean) | 03:02 | 41 | 41 | - | all green | 0.8 | 49 | 26 | 0 | 0 | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 23 | 60 | 32 | 51494626732 (14 min) |
+| 424 | 03:14 | 03:14 | 03:14 | - (none) | 03:17 | 3 | 3 | - | review | 2.6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 0 | 51498518173 (1 min) |
+| 420 | 02:39 | 02:55 | 03:17 | 03:18 (clean) | 03:27 | 32 | 32 | 424 | all green | 0.7 | 15 | 0 | 22 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 18 | 66 | 0 | 51499155448 (8 min) |
+| 419 | 02:32 | 03:00 | 03:27 | 03:28 (clean) | 03:36 | 36 | 36 | 424 | all green | 0.5 | 29 | 0 | 26 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 18 | 63 | 0 | 51500619494 (8 min) |
+| 421 | 02:47 | 03:00 | 03:37 | 03:38 (clean) | 03:46 | 47 | 47 | - | all green | 0.9 | 13 | 37 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 18 | 23 | 0 | 51502082386 (8 min) |
+| 422 | 02:52 | 03:31 | 03:46 | 03:47 (clean) | 04:06 | 34 | 34 | - | all green | 7.8 | 39 | 0 | 15 | 0 | 1 | 0 | 0 | 11 | 0 | 8 | 0 | 30 | 59 | 28 | 51503457360 (11 min) |
+| 427 | 03:54 | 03:55 | 04:06 | - (none) | 04:08 | 13 | 13 | - | review | 13.0 | 1 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 0 | 51504444903 (1 min) |
+
+Landings: 18 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 31.9 min, longest 119, within 45 minutes 14 of 18
+- from the latest readiness to landing: median 31.9 min, longest 119, within 45 minutes 14 of 18
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 16.8 min, longest 37, within 45 minutes 18 of 18
+- overtakes: 5, most of one change 1
+- PR 409: overtaken by 415: documentation, lands in a minute without a run
+- PR 409: blocked 00:50 by PR 411
+- PR 409: unblocked 01:27
+- PR 409: registered 00:39 to land after 411
+- PR 409: 411 was closed 01:26
+- PR 413: blocked 01:28 by its thread repairs it after a review
+- PR 413: unblocked 01:29
+- PR 408: overtaken by 413: it is built, and lands in five minutes
+- PR 408: blocked 00:47 by PR 409
+- PR 408: unblocked 02:00
+- PR 408: registered 00:39 to land after 409
+- PR 408: 409 was closed 01:54
+- PR 418: blocked 02:18 by PR 408
+- PR 418: unblocked 02:22
+- PR 418: registered 02:18 to land after 408
+- PR 418: 408 was closed 02:22
+- PR 407: overtaken by 418: documentation, lands in a minute without a run
+- PR 407: blocked 00:49 by PR 408
+- PR 407: unblocked 02:22
+- PR 407: registered 00:39 to land after 408
+- PR 407: 408 was closed 02:22
+- PR 417: blocked 02:22 by PR 407
+- PR 417: unblocked 02:47
+- PR 417: registered 02:00 to land after 407
+- PR 417: 407 was closed 02:46
+- PR 420: overtaken by 424: documentation, lands in a minute without a run
+- PR 419: overtaken by 424: documentation, lands in a minute without a run
+- PR 421: blocked 03:02 by PR 419
+- PR 421: unblocked 03:37
+- PR 421: registered 02:59 to land after 419
+- PR 421: 419 was closed 03:36
+- PR 422: blocked 03:32 by its thread splits it
+- PR 422: unblocked 03:37
+- PR 427: blocked 03:59 by PR 422
+- PR 427: unblocked 04:06
+- PR 427: registered 03:59 to land after 422
+- PR 427: 422 was closed 04:06
+- last gate to landing: median 0.9 min, slowest 18.4; the last gate was all green 14 times, review 4 times
+- before readiness: median 17.7 min, slowest 49
+- waiting for a prerequisite: median 0.0 min, slowest 94
+- waiting for the front: median 2.4 min, slowest 28
+- idle before the refresh: median 0.9 min, slowest 2
+- refresh run: median 8.1 min, slowest 24
+- idle after the last gate: median 0.9 min, slowest 8
+- ready queue: at most 5; busy 3.5 h; landings per busy hour 5.14
+- runner minutes per landing (the jobs' durations): on the landing head, median 18; on superseded heads, median 39, slowest 230; of these on heads that no review and no check refers to, 291 in all
+- PR 405: refreshed (clean) at 23:53, before its selection at 00:19
+- PR 410: refreshed (clean) at 00:30, before its selection at 00:38
+- PR 411: 2 refreshes after selection (main moved during integration)
+- PR 409: 2 refreshes after selection (main moved during integration)
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 411 | 412 | yes | used | 6 / 247 / 17 / 8 | 265 / 131 / 0 | 6.4 | 10 | 10 | verified, 31 | 297 | 515 | +2.5 |
+| 409 | 411 | no | unused: none for this tree | 1 / - / - / - | 488 / 694 / 0 | 19.0 | 23 | 18 | verified, 30 | 1090 | - | -0.0 |
+| 408 | 413 | yes | used | 5 / 621 / 6 / 7 | 588 / 569 / 0 | 12.1 | 17 | 13 | verified, 33 | 668 | 694, 1067 | -0.8 |
+| 407 | 408 | no | unused: none for this tree | 1 / - / - / - | 566 / 612 / 0 | 16.0 | 21 | 14 | verified, 27 | 914 | - | -0.0 |
+| 417 | 407 | yes | used | 3 / 396 / 6 / 10 | 604 / 326 / 0 | 8.9 | 14 | 12 | verified, 28 | 482 | 692 | +3.5 |
+| 419 | 420 | yes | used | 3 / - / 10 / 19 | 34 / 0 / 0 | 2.5 | 8 | 4 | verified, 18 | 73 | 177, 193 | +1.8 |
+| 421 | 419 | yes | used | 3 / 34 / 5 / 17 | 153 / 0 / 0 | 2.5 | 8 | 7 | verified, 27 | 87 | 376, 611 | +4.9 |
+| 422 | 421 | yes | used | 3 / - / 10 / 6 | 56 / 0 / 0 | 2.7 | 11 | 4 | verified, 29 | 77 | 209 | +2.2 |
+
+Early builds: 8 with a run to serve, 2 without one. Predicted exactly: 6 of 8. There when wanted: 6 of 6. Used: 6 of 6.
+Saved, signed, by estimate: +14.1 min in all, for 105 runner minutes of early builds, 23 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (6 pairs): from +16.3 to +26.7 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 6 so far, no red and no late and no unused one; replays aren't counted.
+
+| work of the landing's build | run's start to the last required check, s | before the build job, s | `Build` step, s | after the build job, s | modules compiled | seconds of work | modules in common with 409 | speed factor | work at that machine's speed, s |
+|---|---|---|---|---|---|---|---|---|---|
+| 405 | 646 | 19 | 98 | 487 | 1 | 32 | 1 | - | - |
+| 410 | 474 | - | - | - | - | - | - | - | - |
+| 406 | 378 | 17 | 58 | 251 | 0 | 0 | 0 | - | - |
+| 412 | 574 | 17 | 218 | 267 | 59 | 430 | 59 | - | - |
+| 411 | 923 | 46 | 532 | 280 | 273 | 1593 | 273 | 0.79 | 2014 |
+| 415 | 41 | - | - | - | - | - | - | - | - |
+| 409 | 1326 | 18 | 998 | 242 | 694 | 3184 | 694 | 1.00 | 3184 |
+| 413 | 440 | 34 | 65 | 245 | 0 | 0 | 0 | - | - |
+| 408 | 1004 | 27 | 668 | 250 | 569 | 2049 | 569 | 0.74 | 2776 |
+| 418 | 59 | - | - | - | - | - | - | - | - |
+| 407 | 1283 | 33 | 914 | 289 | 612 | 2962 | 596 | 0.96 | 3096 |
+| 417 | 822 | 17 | 482 | 269 | 326 | 1210 | 324 | 1.17 | 1032 |
+| 424 | 40 | - | - | - | - | - | - | - | - |
+| 420 | 497 | 20 | 86 | 328 | 0 | 0 | 0 | - | - |
+| 419 | 498 | 19 | 72 | 329 | 0 | 0 | 0 | - | - |
+| 421 | 470 | 18 | 87 | 303 | 0 | 0 | 0 | - | - |
+| 422 | 636 | 19 | 77 | 456 | 0 | 0 | 0 | - | - |
+| 427 | 51 | - | - | - | - | - | - | - | - |
+
+The speed factor is the ratio of the seconds that the modules in common with 409 took, above 1 for a slower machine; none is given for fewer than 100. Whether people wait less is read from the clock at the last required check; whether a change is to blame, from the seconds of work (I23 Y5, Y6).
+
+| every landing | opened | landed | opening to landing | first ready to landing | |
+|---|---|---|---|---|---|
+| 405 | 00:08 | 00:21 | 13 | 2 | alone |
+| 410 | 00:30 | 00:40 | 10 | 2 | alone |
+| 406 | 00:20 | 00:52 | 32 | 9 | - |
+| 412 | 00:40 | 01:05 | 25 | 13 | - |
+| 414 | 01:08 | 01:09 | 1 | 0 | not in the series |
+| 411 | 00:32 | 01:26 | 54 | 32 | - |
+| 415 | 01:08 | 01:28 | 19 | 18 | - |
+| 416 | 01:29 | 01:31 | 1 | 0 | not in the series |
+| 409 | 00:28 | 01:54 | 86 | 65 | - |
+| 413 | 00:43 | 02:03 | 81 | 37 | - |
+| 408 | 00:26 | 02:22 | 116 | 96 | - |
+| 418 | 02:12 | 02:24 | 12 | 10 | - |
+| 407 | 00:25 | 02:46 | 141 | 119 | - |
+| 417 | 01:32 | 03:02 | 90 | 41 | - |
+| 423 | 03:12 | 03:14 | 1 | 0 | not in the series |
+| 424 | 03:14 | 03:17 | 3 | 3 | - |
+| 420 | 02:39 | 03:27 | 47 | 32 | - |
+| 419 | 02:32 | 03:36 | 65 | 36 | - |
+| 421 | 02:47 | 03:46 | 59 | 47 | - |
+| 422 | 02:52 | 04:06 | 74 | 34 | - |
+| 427 | 03:54 | 04:08 | 14 | 13 | - |
+
+- Every landing (21), from opening to landing: median 32.2 min, longest 141
+- Every landing (21), from the first readiness to landing: median 18.4 min, longest 119, within 45 minutes 17 of 21
+- The series (18), from opening to landing: median 50.6 min, longest 141
+- The series (18), from the first readiness to landing: median 31.9 min, longest 119, within 45 minutes 14 of 18
+
+The build job on the head that landed, in seconds:
+
+| 405 | 406 | 412 | 411 | 409 | 413 | 408 | 407 | 417 | 420 | 419 | 421 | 422 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 110 | 290 | 597 | 1066 | 161 | 727 | 961 | 536 | 149 | 150 | 149 | 161 |
+
+Reading it:
+
+- **Four of eighteen missed the 45 minutes, all of them held on purpose behind another change:** G17 part 1 (407) took 119 minutes, C6 part 1 (408) 96, A12 (409) 65 and G17 part 2 (421) 47. The plan let the changes near the root land one after another, and the first four (411, 409, 408, 407) were ready within ten minutes of each other. With the planned waits left out, all eighteen are within 37 minutes. So the order costs what it was expected to cost, and only fewer or shorter rebuilds near the root make it cheaper.
+- **Compiling, not the queue.** Waiting for the front was 2.4 minutes at the median. The five changes near the root (411, 409, 408, 407, 417) have 536 to 1,066 seconds of build each, together 65 minutes of a busy time of 3.5 hours. The other eight took 110 to 290.
+- **The slow builds are work, not slow machines.** By the table of step I23, A12 and G17 part 1 did 3,184 and 2,962 seconds of work on machines of about the same speed. C6 part 1 looks cheaper by the clock than it is: its machine was a quarter faster.
+- **Eight changes had an early build; six used it,** each with its tree predicted exactly, for 14.1 minutes saved by the cautious estimate, and 16 to 27 by one clock.
+- **Documentation spoiled the other two, the two longest builds.** An early build counts only for the very tree that it was made of. Between A12's early build and its run landed 415 and 416, and between G17 part 1's and its run 418: documents only. Each compiled again what had been compiled (694 modules, of which 488 early; 612, of which 566). 415 and 418 were the integrator's doing: they were put between two changes, which is right for the change being tested and wrong for the early build behind it.
+- **A document that lands while a change is being tested costs a second run.** 411 and 409 lost two to three minutes to 414 and 416. V28 (420) was about to land when 423 did, and began again: 12 minutes.
+- **One hold didn't end.** The queue was told that 408 waits for "PR 409", and read this as a remark, not as the number of a change. After 409 had landed it passed 408 over and took 413 (I17E). That cost 408 nine minutes and its early build. Repaired with this log: a change is recognised however its number is written, a hold on a change ends when it closes, and a self-test has this case.
+- **PR 402 was used:** the queue was started again several times, and no early build was made twice for one tree. The two that served no run are those of the point above.
+
+Proposed for the next design round, since it touches a safeguard that Tim set (CB3): let an early build count also when the tree under test differs from it in documentation only, by the one policy in `scripts/change_routes.py`. No Lean module reads a document, and `main`'s own run compiles every landed module again. It would have served 409 and 407. The same argument could spare a tested change its second run after a document lands; there the next change's store must be thought through first, since it is found by the landed tree.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
