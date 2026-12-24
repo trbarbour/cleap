@@ -220,6 +220,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M16Client, "the client of step M16: a system that fractions satisfy and that raising from zero decides"),
     (`Cleap.Bridge.M16Root, "an experiment that no rule uses: one sum of guards read above the bounds that raising reaches from zero, and what no multipliers can do (step M16)"),
     (`Cleap.Bridge.M16Tests, "step M16: rounding up at the root, bounds that the check computes, and the generated systems that it decides"),
+    (`Cleap.Bridge.M17Both, "an experiment that no command uses: the old answers first, then a sum of the guards, then a sum with the equation of the requested value (step M17)"),
+    (`Cleap.Bridge.M17Tests, "step M17: the combined path with rules off, in two orders, at its limits, on a request with a result and on three generated systems"),
     (`Cleap.Bridge.M18Reply, "a model that no rule uses: which claims about misses and listings a second search may repeat, over one language of certificates and over a larger one (step M18)"),
     (`Cleap.Bridge.M18Tests, "step M18: retries, supplied checkers and one more kind of certificate on tiny queries, with the replies they allow"),
     (`Cleap.Bridge.M1Client, "the client of step M1: one bounded private query through the public commands"),
