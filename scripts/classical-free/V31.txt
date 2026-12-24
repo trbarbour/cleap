@@ -1,0 +1,7 @@
+# Step V31 (doc/TASK-LEAN-AFTER-476.md): direct obligations and fixed templates for refusal G3's exception.
+Cleap/Bridge/V31Check.lean
+Cleap/Bridge/V31Runs.lean
+Cleap/Bridge/V31Templates.lean
+Cleap/Bridge/V31Tests.lean
+Cleap/Bridge/V31Texts.lean
+Cleap/Bridge/V31Write.lean
