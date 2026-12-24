@@ -1,0 +1,12 @@
+ok      the patched policy passes its self-test
+ok      refused: the matrix without the part
+ok      refused: the check without the part
+ok      refused: both without the part
+ok      refused: a step that can be skipped
+ok      refused: a part excluded from the matrix
+ok      refused: a failure that is overlooked
+ok      refused: a checkout without the base
+ok      refused: no base to compare with
+ok      a change to the study: agda=true lean=false; green only if the job ends with success, and not if it is missing
+ok      a change to the inventory: agda=true lean=false; green only if the job ends with success, and not if it is missing
+ok      a change to documents alone: agda=false lean=false; green only if the job ends with skipped, and not if it is missing

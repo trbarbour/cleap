@@ -11,6 +11,8 @@ run whose result is discarded. So the class writes the matcher, as it writes the
 `matcherArms` makes the arms from the names of the matcher's two functions and from the class's types. It doesn't
 look at what the names stand for. It isn't made from the equations of `V20Filter.IsCaseBoolG` and `IsCaseBoolL`
 either, which the class's own check has: `Cleap.Bridge.V28Tests` compares the two texts.
+
+Production writes the matcher from templates since step V33 (`Cleap.Bridge.V31Write`). This is kept for the tests.
 -/
 
 namespace Cleap.Bridge.V28Write
@@ -19,7 +21,7 @@ open Lean Meta Elab Term
 open Cleap.Bridge.V24Evidence (elabClosed)
 open Cleap.Meta.PairGen (G3Function)
 
-/-- **The arms of a matcher on a Boolean with two delayed lists. Trusted** (U1). `M` is its fuel level and `G` its
+/-- **The arms of a matcher on a Boolean with two delayed lists** (U1). `M` is its fuel level and `G` its
 level, both by name alone. A choice and a guard go on with the level, a hole goes to the level below, and a value
 runs its own continuation, once. -/
 def matcherArms (M G : Name) : TermElabM (List G3Function) := do

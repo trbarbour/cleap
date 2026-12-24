@@ -1,0 +1,973 @@
+diff --git a/agda/ca10a/closures.txt b/agda/ca10a/closures.txt
+index 213ef85..560adc6 100644
+--- a/agda/ca10a/closures.txt
++++ b/agda/ca10a/closures.txt
+@@ -1,9 +1,9 @@
+-CA10A.Answers: CA10A.Answers Kics.Bag Kics.Base Kics.Runtime Meaning.Demand
+-CA10A.Provider: CA10A.Answers CA10A.Provider Kics.Bag Kics.Base Kics.Runtime Meaning.Demand
+-CA10A.Consumer: CA10A.Answers CA10A.Consumer Kics.Bag Kics.Base Kics.Runtime Meaning.Demand
+-CA10A.Scores: CA10A.Answers CA10A.Scores CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Runtime Kics.Supplies Link.Follow Link.States Meaning.Answers Meaning.Approximation Meaning.Demand
+-CA10A.FromSource: CA10A.Answers CA10A.FromSource CA10A.Provider Kics.Bag Kics.Base Kics.Runtime Meaning.Answers Meaning.Demand
+-CA10A.FromSearch: CA10A.Answers CA10A.FromSearch CA10A.Provider Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
+-CA10A.Examples: CA10A.Answers CA10A.Examples CA10A.FromSearch CA10A.FromSource CA10A.Provider CA10A.Scores CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
+-CA10A.Controls: CA10A.Answers CA10A.Controls CA10A.FromSearch CA10A.FromSource CA10A.Provider CA10A.Scores CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
+-CA10A.Served: Asking CA10A.Answers CA10A.Consumer CA10A.Controls CA10A.FromSearch CA10A.FromSource CA10A.Provider CA10A.Scores CA10A.Served CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
++CA10A.Answers: CA10A.Answers Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
++CA10A.Provider: CA10A.Answers CA10A.Provider Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
++CA10A.Consumer: CA10A.Answers CA10A.Consumer Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
++CA10A.Scores: CA10A.Answers CA10A.Scores CA9C.Lists Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
++CA10A.FromSource: CA10A.Answers CA10A.FromSource CA10A.Provider Kics.Bag Kics.Base Kics.Outcome Kics.Runtime Meaning.Answers Meaning.Demand
++CA10A.FromSearch: CA10A.Answers CA10A.FromSearch CA10A.Provider Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Outcome Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
++CA10A.Examples: CA10A.Answers CA10A.Examples CA10A.FromSearch CA10A.FromSource CA10A.Provider CA10A.Scores CA9C.Lists CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Outcome Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
++CA10A.Controls: CA10A.Answers CA10A.Controls CA10A.FromSearch CA10A.FromSource CA10A.Provider CA10A.Scores CA9C.Lists CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Outcome Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
++CA10A.Served: Asking CA10A.Answers CA10A.Consumer CA10A.Controls CA10A.FromSearch CA10A.FromSource CA10A.Provider CA10A.Scores CA10A.Served CA9C.Lists CA9C.Observers CA9C.Pairs CA9C.Partial Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Outcome Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Alike Link.Certify Link.Correct Link.Covers Link.Decided Link.Derive Link.Finds Link.Follow Link.OneWay Link.Places Link.Read Link.Reify Link.Statement Link.States Link.Translate Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Meaning.Narrow Search.Certificate Search.Positions Search.Programs Search.Sources Search.UpTo Translated
+diff --git a/agda/ca10a/extracted.txt b/agda/ca10a/extracted.txt
+deleted file mode 100644
+index 17cdda6..0000000
+--- a/agda/ca10a/extracted.txt
++++ /dev/null
+@@ -1,4 +0,0 @@
+-CA10A.Answers: CA10A.Answers Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
+-CA10A.Provider: CA10A.Answers CA10A.Provider Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
+-CA10A.Consumer: CA10A.Answers CA10A.Consumer Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
+-CA10A.Scores: CA10A.Answers CA10A.Scores CA9C.Lists Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
+diff --git a/agda/ca10a/generated.txt b/agda/ca10a/generated.txt
+index 5d992ea..0d903f3 100644
+--- a/agda/ca10a/generated.txt
++++ b/agda/ca10a/generated.txt
+@@ -2,5 +2,5 @@ CA10A.Answers
+ CA10A.Consumer
+ Kics.Bag
+ Kics.Base
+-Kics.Runtime
++Kics.Outcome
+ Meaning.Demand
+diff --git a/agda/ca10a/run.sh b/agda/ca10a/run.sh
+index 4e63e33..30814f7 100755
+--- a/agda/ca10a/run.sh
++++ b/agda/ca10a/run.sh
+@@ -6,9 +6,7 @@
+ # It enters the pinned toolchain and works on a copy.
+ #   1. For each module of clients/CA10A, a fresh dependency graph: the project's modules that it reaches must be those
+ #      in closures.txt, each with the core's options and no others.
+-#   2. The same after a trial extraction, on a second copy: the three definitions of Kics.Runtime that `Answers` needs
+-#      go to a module of their own, and so does the part of CA9C.Observers about lists. This isn't proposed as a change here; the report says what it would buy.
+-#   3. The program is compiled. Its answers must be those in expected.txt, which was written by hand, and the
++#   2. The program is compiled. Its answers must be those in expected.txt, which was written by hand, and the
+ #      modules generated for the consumer alone must be those in generated.txt.
+ set -euo pipefail
+ here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+@@ -36,28 +34,8 @@ reached() {
+   echo "$1:" $(cat "$1.reached")
+ }
+ 
+-mkdir "$tmp/plain" "$tmp/extracted"
++mkdir "$tmp/plain"
+ cp -r "$here/src" "$here/clients" "$here/ca10a" "$here/cleap-agda.agda-lib" "$tmp/plain/"
+-cp -r "$here/src" "$here/clients" "$here/cleap-agda.agda-lib" "$tmp/extracted/"
+-
+-extraction() {
+-  cd "$tmp/extracted"
+-  runtime=src/Kics/Runtime.agda
+-  { echo "$core"; printf 'module Kics.Outcome where\nopen import Kics.Base\n\n'
+-    sed -n -e '/^data Status/,/^$/p' -e '/^record Outcome/,/^$/p' -e '/^Exhausted :/,/^$/p' $runtime; } > src/Kics/Outcome.agda
+-  sed -i -e '/^data Status/,/^$/d' -e '/^record Outcome/,/^$/d' -e '/^Exhausted :/,/^$/d' -e 's/^open import Kics\.Bag$/&\nopen import Kics.Outcome public/' $runtime
+-  sed -i 's/^open import Kics\.Runtime/open import Kics.Outcome/' clients/CA10A/{Answers,Provider,Consumer,Scores}.agda
+-  # And the part of CA9C.Observers that is about lists alone, for the client that scores.
+-  observers=clients/CA9C/Observers.agda
+-  { echo "$core"; printf 'module CA9C.Lists where\nopen import Kics.Base\nopen import Kics.Bag\nTrue : Bool → Set\nTrue true = ⊤\nTrue false = ⊥\n\n'
+-    sed -n '/^record Monoid/,/^-- As sets/p' $observers | sed '$d'; } > clients/CA9C/Lists.agda
+-  sed -i 's/^open import CA9C\.Observers/open import CA9C.Lists/' clients/CA10A/Scores.agda
+-  for m in Answers Provider Consumer Scores; do reached "CA10A.$m"; done > "$tmp/extracted.txt"
+-  diff "$here/ca10a/extracted.txt" "$tmp/extracted.txt" || fail "the modules reached after the extraction aren't those of extracted.txt"
+-  reached CA10A.FromSearch > /dev/null || fail "the search's adapter isn't accepted after the extraction"
+-  echo "ca10a: after the trial extraction Answers, Provider, Consumer and Scores reach no search, and the search's adapter is still accepted"
+-}
+-extraction & trial=$!     # a process of its own, so its directory and its failure are too
+ 
+ cd "$tmp/plain"
+ for m in Answers Provider Consumer Scores FromSource FromSearch Examples Controls Served; do reached "CA10A.$m"; done > "$tmp/closures.txt"
+@@ -79,4 +57,3 @@ done < expected.txt
+ echo "ca10a: compiled, and $(wc -l < expected.txt) answers as expected"
+ echo "ca10a: generated for the whole program: $(generated out | wc -l) modules of the project"
+ [ -z "$(generated out | grep -E '^(Cubical|Univalence)')" ] || fail "a Cubical module is compiled"
+-wait "$trial" || fail "the trial extraction failed"
+diff --git a/agda/ca10b/imports.txt b/agda/ca10b/imports.txt
+index b8e0a93..d04ed6b 100644
+--- a/agda/ca10b/imports.txt
++++ b/agda/ca10b/imports.txt
+@@ -10,6 +10,7 @@ CA10B.Reader CA10B.Provider
+ CA10B.Reader CA10B.Reader
+ CA10B.Reader Kics.Bag
+ CA10B.Reader Kics.Base
++CA10B.Reader Kics.Outcome
+ CA10B.Reader Kics.Runtime
+ CA10B.Mirror Agda.Builtin.Bool
+ CA10B.Mirror Agda.Builtin.Equality
+@@ -24,6 +25,7 @@ CA10B.Mirror CA10B.Provider
+ CA10B.Mirror CA10B.Reader
+ CA10B.Mirror Kics.Bag
+ CA10B.Mirror Kics.Base
++CA10B.Mirror Kics.Outcome
+ CA10B.Mirror Kics.Runtime
+ CA10B.Lazy Agda.Builtin.Bool
+ CA10B.Lazy Agda.Builtin.Equality
+@@ -37,6 +39,7 @@ CA10B.Lazy CA10B.Lazy
+ CA10B.Lazy CA10B.Provider
+ CA10B.Lazy Kics.Bag
+ CA10B.Lazy Kics.Base
++CA10B.Lazy Kics.Outcome
+ CA10B.Lazy Kics.Runtime
+ CA10B.Link Agda.Builtin.Bool
+ CA10B.Link Agda.Builtin.Char
+@@ -59,6 +62,7 @@ CA10B.Link CA10B.Reader
+ CA10B.Link Kics.Bag
+ CA10B.Link Kics.Base
+ CA10B.Link Kics.Lift
++CA10B.Link Kics.Outcome
+ CA10B.Link Kics.Runtime
+ CA10B.Link Kics.Source
+ CA10B.Link Kics.Supplies
+@@ -106,6 +110,7 @@ CA10B.Examples Kics.Bag
+ CA10B.Examples Kics.Base
+ CA10B.Examples Kics.Examples
+ CA10B.Examples Kics.Lift
++CA10B.Examples Kics.Outcome
+ CA10B.Examples Kics.Runtime
+ CA10B.Examples Kics.Source
+ CA10B.Examples Kics.Supplies
+@@ -160,6 +165,7 @@ CA10B.Controls Kics.Bag
+ CA10B.Controls Kics.Base
+ CA10B.Controls Kics.Examples
+ CA10B.Controls Kics.Lift
++CA10B.Controls Kics.Outcome
+ CA10B.Controls Kics.Runtime
+ CA10B.Controls Kics.Source
+ CA10B.Controls Kics.Supplies
+diff --git a/agda/ca10e/closure.txt b/agda/ca10e/closure.txt
+index 9cb344e..da9acc4 100644
+--- a/agda/ca10e/closure.txt
++++ b/agda/ca10e/closure.txt
+@@ -9,6 +9,7 @@ Budgets Agda.Primitive
+ Budgets CA10E.Budgets
+ Budgets Kics.Bag
+ Budgets Kics.Base
++Budgets Kics.Outcome
+ Budgets Kics.Runtime
+ Fuel Agda.Builtin.Bool
+ Fuel Agda.Builtin.Equality
+@@ -22,6 +23,7 @@ Fuel CA10E.Budgets
+ Fuel CA10E.Fuel
+ Fuel Kics.Bag
+ Fuel Kics.Base
++Fuel Kics.Outcome
+ Fuel Kics.Runtime
+ Controls Agda.Builtin.Bool
+ Controls Agda.Builtin.Equality
+@@ -36,6 +38,7 @@ Controls CA10E.Controls
+ Controls CA10E.Fuel
+ Controls Kics.Bag
+ Controls Kics.Base
++Controls Kics.Outcome
+ Controls Kics.Runtime
+ Source Agda.Builtin.Bool
+ Source Agda.Builtin.Char
+@@ -58,6 +61,7 @@ Source Kics.Bag
+ Source Kics.Base
+ Source Kics.Examples
+ Source Kics.Lift
++Source Kics.Outcome
+ Source Kics.Runtime
+ Source Kics.Source
+ Source Kics.Supplies
+diff --git a/agda/clients/CA10A/Answers.agda b/agda/clients/CA10A/Answers.agda
+index 6729a19..77603f2 100644
+--- a/agda/clients/CA10A/Answers.agda
++++ b/agda/clients/CA10A/Answers.agda
+@@ -12,7 +12,7 @@ module CA10A.Answers where
+ 
+ open import Kics.Base
+ open import Kics.Bag
+-open import Kics.Runtime using (Outcome; answers; status; Exhausted)
++open import Kics.Outcome using (Outcome; answers; status; Exhausted)
+ open import Meaning.Demand using (Ty; Exp; ∅; Val; _yields_)
+ 
+ record Answers {τ : Ty} (e : Exp ∅ τ) (r : Outcome (Val τ)) : Set where
+diff --git a/agda/clients/CA10A/Consumer.agda b/agda/clients/CA10A/Consumer.agda
+index 46f083c..40fe027 100644
+--- a/agda/clients/CA10A/Consumer.agda
++++ b/agda/clients/CA10A/Consumer.agda
+@@ -7,7 +7,7 @@
+ module CA10A.Consumer where
+ 
+ open import Kics.Base
+-open import Kics.Runtime using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
++open import Kics.Outcome using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
+ open import Meaning.Demand using (Ty; Exp; ∅; Val)
+ open import CA10A.Answers
+ 
+diff --git a/agda/clients/CA10A/Provider.agda b/agda/clients/CA10A/Provider.agda
+index 8f6bfa5..b7b93d2 100644
+--- a/agda/clients/CA10A/Provider.agda
++++ b/agda/clients/CA10A/Provider.agda
+@@ -7,7 +7,7 @@ module CA10A.Provider where
+ 
+ open import Kics.Base
+ open import Kics.Bag
+-open import Kics.Runtime using (Outcome; answers; status; Exhausted)
++open import Kics.Outcome using (Outcome; answers; status; Exhausted)
+ open import Meaning.Demand using (Ty; Exp; ∅; Val; _yields_)
+ open import CA10A.Answers
+ 
+diff --git a/agda/clients/CA10A/Scores.agda b/agda/clients/CA10A/Scores.agda
+index d3bd712..645e791 100644
+--- a/agda/clients/CA10A/Scores.agda
++++ b/agda/clients/CA10A/Scores.agda
+@@ -5,9 +5,9 @@
+ module CA10A.Scores where
+ 
+ open import Kics.Base
+-open import Kics.Runtime using (Outcome; answers; status; Exhausted)
++open import Kics.Outcome using (Outcome; answers; status; Exhausted)
+ open import Meaning.Demand using (Ty; Exp; ∅; Val)
+-open import CA9C.Observers using (Monoid; Commutative; fold; bag-score; from-positions; _∼[_]_)
++open import CA9C.Lists using (Monoid; Commutative; fold; bag-score; from-positions; _∼[_]_)
+ open import CA10A.Answers
+ 
+ module _ {τ : Ty} {e : Exp ∅ τ} {r s : Outcome (Val τ)} (a : Answers {τ} e r) (b : Answers {τ} e s)
+diff --git a/agda/clients/CA11A/Consumer.agda b/agda/clients/CA11A/Consumer.agda
+index 482b5cf..1ab92e1 100644
+--- a/agda/clients/CA11A/Consumer.agda
++++ b/agda/clients/CA11A/Consumer.agda
+@@ -8,9 +8,9 @@ module CA11A.Consumer where
+ 
+ open import Kics.Base
+ open import Kics.Bag
+-open import Kics.Runtime using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
++open import Kics.Outcome using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
+ open import Meaning.Demand using (Ty; nat; _⊗_; Exp; ∅; Val; _yields_)
+-open import CA9C.Observers using (fold; adding; adding-comm)
++open import CA9C.Lists using (fold; adding; adding-comm)
+ open import CA10A.Answers
+ open import CA10A.Consumer
+ open import CA10A.Scores using (one-score)
+diff --git a/agda/clients/CA11A/Empty.agda b/agda/clients/CA11A/Empty.agda
+index 03a8d9c..cac77d7 100644
+--- a/agda/clients/CA11A/Empty.agda
++++ b/agda/clients/CA11A/Empty.agda
+@@ -5,7 +5,7 @@
+ module CA11A.Empty where
+ 
+ open import Kics.Base
+-open import Kics.Runtime using (outcome; cut)
++open import Kics.Outcome using (outcome; cut)
+ open import Meaning.Demand
+ open import CA10A.Answers
+ open import CA10A.Consumer
+diff --git a/agda/clients/CA11A/Report.agda b/agda/clients/CA11A/Report.agda
+index cd85a72..75c666c 100644
+--- a/agda/clients/CA11A/Report.agda
++++ b/agda/clients/CA11A/Report.agda
+@@ -7,7 +7,7 @@
+ module CA11A.Report where
+ 
+ open import Kics.Base
+-open import Kics.Runtime using (Outcome; outcome; exhausted; cut)
++open import Kics.Outcome using (Outcome; outcome; exhausted; cut)
+ open import Meaning.Demand using (Ty; nat; _⊗_; Exp; ∅; Val)
+ open import CA10A.Consumer
+ open import CA11A.Consumer
+diff --git a/agda/clients/CA9C/Lists.agda b/agda/clients/CA9C/Lists.agda
+new file mode 100644
+index 0000000..7aa6a78
+--- /dev/null
++++ b/agda/clients/CA9C/Lists.agda
+@@ -0,0 +1,274 @@
++{-# OPTIONS --safe --cubical-compatible #-}
++
++-- What an observer of a list of answers can forget (step CA9C, section 4). A score in
++-- a monoid is a fold of the list. Two relations on lists say what else may be
++-- forgotten: the order, and then also how often. No quotient type is needed. No tree
++-- and no search is imported; CA9C.Observers says what this means for finished searches.
++module CA9C.Lists where
++
++open import Kics.Base
++open import Kics.Bag
++
++-- A test's result as a type, with one witness or none.
++True : Bool → Set
++True true  = ⊤
++True false = ⊥
++
++record Monoid (M : Set) : Set where
++  constructor monoid
++  infixr 6 _·_
++  field
++    unit  : M
++    _·_   : M → M → M
++    assoc : (x y z : M) → (x · y) · z ≡ x · (y · z)
++    unitˡ : (x : M) → unit · x ≡ x
++    unitʳ : (x : M) → x · unit ≡ x
++
++Commutative Idempotent : {M : Set} → Monoid M → Set
++Commutative {M} m = (x y : M) → Monoid._·_ m x y ≡ Monoid._·_ m y x
++Idempotent  {M} m = (x : M) → Monoid._·_ m x x ≡ x
++
++------------------------------------------------------------------------
++-- Lists: scores of single answers extend in one way to a score that respects the
++-- empty list and concatenation
++
++module _ {A M : Set} (m : Monoid M) (f : A → M) where
++  open Monoid m
++
++  fold : List A → M
++  fold []       = unit
++  fold (x ∷ xs) = f x · fold xs
++
++  fold-one : (x : A) → fold (one x) ≡ f x
++  fold-one x = unitʳ (f x)
++
++  fold-++ : (xs ys : List A) → fold (xs ++ ys) ≡ fold xs · fold ys
++  fold-++ []       ys = sym (unitˡ (fold ys))
++  fold-++ (x ∷ xs) ys = trans (cong (f x ·_) (fold-++ xs ys)) (sym (assoc (f x) (fold xs) (fold ys)))
++
++  fold-unique : (h : List A → M) → h [] ≡ unit → ((x : A) → h (one x) ≡ f x) → ((xs ys : List A) → h (xs ++ ys) ≡ h xs · h ys)
++              → (xs : List A) → h xs ≡ fold xs
++  fold-unique h e s c []       = e
++  fold-unique h e s c (x ∷ xs) = trans (c (one x) xs) (trans (cong (_· h xs) (s x)) (cong (f x ·_) (fold-unique h e s c xs)))
++
++------------------------------------------------------------------------
++-- `xs ∼[ false ] ys`: the same bag. `xs ∼[ true ] ys`: a repeated answer may also be
++-- dropped or added, so the same finite set.
++
++infix 4 _∼[_]_
++data _∼[_]_ {A : Set} : List A → Bool → List A → Set where
++  same  : ∀ {d xs} → xs ∼[ d ] xs
++  skip  : ∀ {d x xs ys} → xs ∼[ d ] ys → (x ∷ xs) ∼[ d ] (x ∷ ys)
++  swap  : ∀ {d x y xs} → (x ∷ y ∷ xs) ∼[ d ] (y ∷ x ∷ xs)
++  drop  : ∀ {d x xs} → True d → (x ∷ x ∷ xs) ∼[ d ] (x ∷ xs)
++  back  : ∀ {d xs ys} → xs ∼[ d ] ys → ys ∼[ d ] xs
++  _then_ : ∀ {d xs ys zs} → xs ∼[ d ] ys → ys ∼[ d ] zs → xs ∼[ d ] zs
++
++-- A bag has a set.
++as-set : {A : Set} {xs ys : List A} → xs ∼[ false ] ys → xs ∼[ true ] ys
++as-set same       = same
++as-set (skip p)   = skip (as-set p)
++as-set swap       = swap
++as-set (drop ())
++as-set (back p)   = back (as-set p)
++as-set (p then q) = as-set p then as-set q
++
++module _ {A M : Set} (m : Monoid M) (f : A → M) (comm : Commutative m) where
++  open Monoid m
++
++  -- Commutativity for the order, and idempotence only where answers may be dropped.
++  fold-respects : {d : Bool} → (True d → Idempotent m) → {xs ys : List A} → xs ∼[ d ] ys → fold m f xs ≡ fold m f ys
++  fold-respects idem same = refl
++  fold-respects idem (skip {x = x} p) = cong (f x ·_) (fold-respects idem p)
++  fold-respects idem (swap {x = x} {y} {xs}) =
++    trans (sym (assoc (f x) (f y) (fold m f xs))) (trans (cong (_· fold m f xs) (comm (f x) (f y))) (assoc (f y) (f x) (fold m f xs)))
++  fold-respects idem (drop {x = x} {xs} t) = trans (sym (assoc (f x) (f x) (fold m f xs))) (cong (_· fold m f xs) (idem t (f x)))
++  fold-respects idem (back p) = sym (fold-respects idem p)
++  fold-respects idem (p then q) = trans (fold-respects idem p) (fold-respects idem q)
++
++  bag-score : {xs ys : List A} → xs ∼[ false ] ys → fold m f xs ≡ fold m f ys
++  bag-score = fold-respects λ ()
++
++  set-score : Idempotent m → {xs ys : List A} → xs ∼[ true ] ys → fold m f xs ≡ fold m f ys
++  set-score idem = fold-respects λ _ → idem
++
++------------------------------------------------------------------------
++-- The bag relation is what CA2 to CA4 mean by a correspondence of answers: for every
++-- value, its positions on both sides are in one-to-one correspondence. Neither way
++-- needs a test of equality.
++
++private
++  exchange : {A B C : Set} → A ⊎ (B ⊎ C) ≅ B ⊎ (A ⊎ C)
++  exchange = iso over over (λ { (inl a) → refl ; (inr (inl b)) → refl ; (inr (inr c)) → refl })
++                           (λ { (inl a) → refl ; (inr (inl b)) → refl ; (inr (inr c)) → refl })
++    where
++    over : {A B C : Set} → A ⊎ (B ⊎ C) → B ⊎ (A ⊎ C)
++    over (inl a)       = inr (inl a)
++    over (inr (inl b)) = inl b
++    over (inr (inr c)) = inr (inr c)
++
++  turned : {A B : Set} → A ≅ B → B ≅ A
++  turned f = iso (from f) (to f) (to-from f) (from-to f)
++
++  inl≢inr : {A B C : Set} {a : A} {b : B} → _≡_ {A = A ⊎ B} (inl a) (inr b) → C
++  inl≢inr e = ⊥-elim (subst (λ { (inl _) → ⊤ ; (inr _) → ⊥ }) e tt)
++
++  inr-injective : {A B : Set} {b c : B} → _≡_ {A = A ⊎ B} (inr b) (inr c) → b ≡ c
++  inr-injective {b = b} = cong λ { (inl _) → b ; (inr x) → x }
++
++positions≅ : {A : Set} {xs ys : List A} → xs ∼[ false ] ys → (v : A) → v ∈ xs ≅ v ∈ ys
++positions≅ same       v = id≅
++positions≅ (skip p)   v = id≅ ⊎≅ positions≅ p v
++positions≅ swap       v = exchange
++positions≅ (drop ())
++positions≅ (back p)   v = turned (positions≅ p v)
++positions≅ (p then q) v = positions≅ p v ∘≅ positions≅ q v
++
++private
++  -- An answer can be brought to the front, and its position goes with it.
++  bring : {A : Set} {x : A} (ys : List A) (m : x ∈ ys) → Σ (List A) λ r → Σ (ys ∼[ false ] (x ∷ r)) λ p → to (positions≅ p x) m ≡ inl refl
++  bring (y ∷ ys) (inl refl) = ys , same , refl
++  bring (y ∷ ys) (inr m) with bring ys m
++  ... | r , p , e = y ∷ r , (skip p then swap) , cong (λ z → to exchange (inr z)) e
++
++  -- Two bags without their common front.
++  module Rest {A : Set} {x : A} {B C : A → Set} (g : (v : A) → (x ≡ v) ⊎ B v ≅ (x ≡ v) ⊎ C v) (h : to (g x) (inl refl) ≡ inl refl) where
++    front : {v : A} (e : x ≡ v) → to (g v) (inl e) ≡ inl e
++    front refl = h
++    front′ : {v : A} (e : x ≡ v) → from (g v) (inl e) ≡ inl e
++    front′ {v} e = trans (cong (from (g v)) (sym (front e))) (from-to (g v) (inl e))
++
++    down : (v : A) (b : B v) → Σ (C v) λ c → to (g v) (inr b) ≡ inr c
++    down v b = go (to (g v) (inr b)) refl
++      where
++      go : (s : (x ≡ v) ⊎ C v) → to (g v) (inr b) ≡ s → Σ (C v) λ c → to (g v) (inr b) ≡ inr c
++      go (inr c) e = c , e
++      go (inl p) e = inl≢inr (trans (sym (front′ p)) (trans (cong (from (g v)) (sym e)) (from-to (g v) (inr b))))
++    up : (v : A) (c : C v) → Σ (B v) λ b → from (g v) (inr c) ≡ inr b
++    up v c = go (from (g v) (inr c)) refl
++      where
++      go : (s : (x ≡ v) ⊎ B v) → from (g v) (inr c) ≡ s → Σ (B v) λ b → from (g v) (inr c) ≡ inr b
++      go (inr b) e = b , e
++      go (inl p) e = inl≢inr (trans (sym (front p)) (trans (cong (to (g v)) (sym e)) (to-from (g v) (inr c))))
++
++    rest≅ : (v : A) → B v ≅ C v
++    rest≅ v = iso (λ b → fst (down v b)) (λ c → fst (up v c))
++      (λ b → let c , e = down v b ; b′ , e′ = up v c in inr-injective (trans (sym e′) (trans (cong (from (g v)) (sym e)) (from-to (g v) (inr b)))))
++      (λ c → let b , e = up v c ; c′ , e′ = down v b in inr-injective (trans (sym e′) (trans (cong (to (g v)) (sym e)) (to-from (g v) (inr c)))))
++
++from-positions : {A : Set} (xs ys : List A) → ((v : A) → v ∈ xs ≅ v ∈ ys) → xs ∼[ false ] ys
++from-positions []       []       f = same
++from-positions []       (y ∷ ys) f = ⊥-elim (from (f y) (inl refl))
++from-positions (x ∷ xs) ys       f with bring ys (to (f x) (inl refl))
++... | r , p , e = skip (from-positions xs r (Rest.rest≅ (λ v → f v ∘≅ positions≅ p v) e)) then back p
++
++-- As sets: the same values occur. Their positions no longer correspond.
++members : {A : Set} {d : Bool} {xs ys : List A} → xs ∼[ d ] ys → (v : A) → (v ∈ xs → v ∈ ys) × (v ∈ ys → v ∈ xs)
++members same       v = (λ m → m) , (λ m → m)
++members (skip p)   v = (λ { (inl e) → inl e ; (inr m) → inr (fst (members p v) m) }) , (λ { (inl e) → inl e ; (inr m) → inr (snd (members p v) m) })
++members swap       v = to exchange , to exchange
++members (drop _)   v = (λ { (inl e) → inl e ; (inr m) → m }) , inr
++members (back p)   v = snd (members p v) , fst (members p v)
++members (p then q) v = (λ m → fst (members q v) (fst (members p v) m)) , (λ m → snd (members p v) (snd (members q v) m))
++
++------------------------------------------------------------------------
++-- Three observers
++
++listing : {A : Set} → Monoid (List A)
++listing = monoid [] _++_ assoc (λ _ → refl) unitʳ
++  where
++  assoc : {A : Set} (x y z : List A) → ((x ++ y) ++ z) ≡ (x ++ (y ++ z))
++  assoc []      y z = refl
++  assoc (a ∷ x) y z = cong (a ∷_) (assoc x y z)
++  unitʳ : {A : Set} (x : List A) → (x ++ []) ≡ x
++  unitʳ []      = refl
++  unitʳ (a ∷ x) = cong (a ∷_) (unitʳ x)
++
++private
++  +-assoc : (x y z : Nat) → (x + y) + z ≡ x + (y + z)
++  +-assoc zero    y z = refl
++  +-assoc (suc x) y z = cong suc (+-assoc x y z)
++  +-zero : (x : Nat) → x + 0 ≡ x
++  +-zero zero    = refl
++  +-zero (suc x) = cong suc (+-zero x)
++  +-suc : (x y : Nat) → x + suc y ≡ suc (x + y)
++  +-suc zero    y = refl
++  +-suc (suc x) y = cong suc (+-suc x y)
++
++adding : Monoid Nat
++adding = monoid 0 _+_ +-assoc (λ _ → refl) +-zero
++
++adding-comm : Commutative adding
++adding-comm zero    y = sym (+-zero y)
++adding-comm (suc x) y = trans (cong suc (adding-comm x y)) (sym (+-suc y x))
++
++either : Monoid Bool
++either = monoid false _||_ (λ { true _ _ → refl ; false _ _ → refl }) (λ _ → refl) (λ { true → refl ; false → refl })
++
++either-comm : Commutative either
++either-comm true  true  = refl
++either-comm true  false = refl
++either-comm false true  = refl
++either-comm false false = refl
++
++either-idem : Idempotent either
++either-idem true  = refl
++either-idem false = refl
++
++-- `how-many` and `any-at-all` ask nothing of the answers. To ask for ONE value takes
++-- a test of equality, and only there is `Discrete` needed.
++in-order : {A : Set} → List A → List A
++in-order = fold listing one
++how-many : {A : Set} → List A → Nat
++how-many = fold adding λ _ → 1
++any-at-all : {A : Set} → List A → Bool
++any-at-all = fold either λ _ → true
++
++is : {A : Set} → Discrete A → A → A → Bool
++is _≟_ v w with v ≟ w
++... | yes _ = true
++... | no _  = false
++holds-value : {A : Set} → Discrete A → A → List A → Bool
++holds-value d v = fold either (is d v)
++
++-- Two lists in another order: only the listing sees it.
++_ : in-order (0 ∷ 1 ∷ []) ≡ 0 ∷ 1 ∷ []
++_ = refl
++_ : in-order (1 ∷ 0 ∷ []) ≡ 1 ∷ 0 ∷ []
++_ = refl
++reordered : (0 ∷ 1 ∷ []) ∼[ false ] (1 ∷ 0 ∷ [])
++reordered = swap
++_ : how-many (0 ∷ 1 ∷ []) ≡ how-many (1 ∷ 0 ∷ [])
++_ = bag-score adding (λ _ → 1) adding-comm reordered
++
++-- One answer twice: the count sees that, and membership doesn't.
++_ : how-many (0 ∷ 0 ∷ []) ≡ 2
++_ = refl
++_ : how-many (0 ∷ []) ≡ 1
++_ = refl
++repeated : (0 ∷ 0 ∷ []) ∼[ true ] (0 ∷ [])
++repeated = drop tt
++_ : holds-value _≟_ 0 (0 ∷ 0 ∷ []) ≡ holds-value _≟_ 0 (0 ∷ [])
++_ = set-score either (is _≟_ 0) either-comm either-idem repeated
++
++-- The last one lost: membership sees it, and mere success doesn't if there are others.
++_ : holds-value _≟_ 0 (0 ∷ 1 ∷ []) ≡ true
++_ = refl
++_ : holds-value _≟_ 0 (1 ∷ []) ≡ false
++_ = refl
++_ : any-at-all (0 ∷ 1 ∷ []) ≡ any-at-all (1 ∷ [])
++_ = refl
++
++------------------------------------------------------------------------
++-- Nothing brings back what was forgotten. A map that can't tell reordered lists
++-- apart gives one list for both, and one that can't tell a repetition gives one bag.
++
++no-order : (r : List Nat → List Nat) → ({xs ys : List Nat} → xs ∼[ false ] ys → r xs ≡ r ys) → ((xs : List Nat) → r xs ≡ xs) → ⊥
++no-order r respects undo = subst (λ { (zero ∷ _) → ⊤ ; _ → ⊥ }) (trans (sym (undo (0 ∷ 1 ∷ []))) (trans (respects reordered) (undo (1 ∷ 0 ∷ [])))) tt
++
++no-multiplicity : (r : List Nat → List Nat) → ({xs ys : List Nat} → xs ∼[ true ] ys → r xs ≡ r ys) → ((xs : List Nat) → r xs ∼[ false ] xs) → ⊥
++no-multiplicity r respects undo = subst (λ { (suc (suc _)) → ⊤ ; _ → ⊥ })
++  (trans (sym (count (undo (0 ∷ 0 ∷ [])))) (trans (cong how-many (respects repeated)) (count (undo (0 ∷ []))))) tt
++  where
++  count : {xs ys : List Nat} → xs ∼[ false ] ys → how-many xs ≡ how-many ys
++  count = bag-score adding (λ _ → 1) adding-comm
+diff --git a/agda/clients/CA9C/Observers.agda b/agda/clients/CA9C/Observers.agda
+index 4a44e2e..e1e703d 100644
+--- a/agda/clients/CA9C/Observers.agda
++++ b/agda/clients/CA9C/Observers.agda
+@@ -1,8 +1,7 @@
+ {-# OPTIONS --safe --cubical-compatible #-}
+ 
+--- What an observer of a finished search can forget (step CA9C, section 4). A score in
+--- a monoid is a fold of the list of answers. Two relations on lists say what else may
+--- be forgotten: the order, and then also how often. No quotient type is needed.
++-- What an observer of a finished search can forget (step CA9C, section 4). What
++-- concerns lists alone is in CA9C.Lists, which this module hands on.
+ module CA9C.Observers where
+ 
+ open import Kics.Base
+@@ -12,166 +11,13 @@ open import Link.Follow
+ open import Meaning.Approximation using (Prop)
+ open import Meaning.Demand using (Ty; Exp; ∅; Val)
+ open import Meaning.Answers using (results; results≅)
+-open import CA9C.Partial using (True)
++open import CA9C.Lists public
+ open import CA9C.Pairs
+ 
+-record Monoid (M : Set) : Set where
+-  constructor monoid
+-  infixr 6 _·_
+-  field
+-    unit  : M
+-    _·_   : M → M → M
+-    assoc : (x y z : M) → (x · y) · z ≡ x · (y · z)
+-    unitˡ : (x : M) → unit · x ≡ x
+-    unitʳ : (x : M) → x · unit ≡ x
+-
+-Commutative Idempotent : {M : Set} → Monoid M → Set
+-Commutative {M} m = (x y : M) → Monoid._·_ m x y ≡ Monoid._·_ m y x
+-Idempotent  {M} m = (x : M) → Monoid._·_ m x x ≡ x
+-
+-------------------------------------------------------------------------
+--- Lists: scores of single answers extend in one way to a score that respects the
+--- empty list and concatenation
+-
+-module _ {A M : Set} (m : Monoid M) (f : A → M) where
+-  open Monoid m
+-
+-  fold : List A → M
+-  fold []       = unit
+-  fold (x ∷ xs) = f x · fold xs
+-
+-  fold-one : (x : A) → fold (one x) ≡ f x
+-  fold-one x = unitʳ (f x)
+-
+-  fold-++ : (xs ys : List A) → fold (xs ++ ys) ≡ fold xs · fold ys
+-  fold-++ []       ys = sym (unitˡ (fold ys))
+-  fold-++ (x ∷ xs) ys = trans (cong (f x ·_) (fold-++ xs ys)) (sym (assoc (f x) (fold xs) (fold ys)))
+-
+-  fold-unique : (h : List A → M) → h [] ≡ unit → ((x : A) → h (one x) ≡ f x) → ((xs ys : List A) → h (xs ++ ys) ≡ h xs · h ys)
+-              → (xs : List A) → h xs ≡ fold xs
+-  fold-unique h e s c []       = e
+-  fold-unique h e s c (x ∷ xs) = trans (c (one x) xs) (trans (cong (_· h xs) (s x)) (cong (f x ·_) (fold-unique h e s c xs)))
+-
+-------------------------------------------------------------------------
+--- `xs ∼[ false ] ys`: the same bag. `xs ∼[ true ] ys`: a repeated answer may also be
+--- dropped or added, so the same finite set.
+-
+-infix 4 _∼[_]_
+-data _∼[_]_ {A : Set} : List A → Bool → List A → Set where
+-  same  : ∀ {d xs} → xs ∼[ d ] xs
+-  skip  : ∀ {d x xs ys} → xs ∼[ d ] ys → (x ∷ xs) ∼[ d ] (x ∷ ys)
+-  swap  : ∀ {d x y xs} → (x ∷ y ∷ xs) ∼[ d ] (y ∷ x ∷ xs)
+-  drop  : ∀ {d x xs} → True d → (x ∷ x ∷ xs) ∼[ d ] (x ∷ xs)
+-  back  : ∀ {d xs ys} → xs ∼[ d ] ys → ys ∼[ d ] xs
+-  _then_ : ∀ {d xs ys zs} → xs ∼[ d ] ys → ys ∼[ d ] zs → xs ∼[ d ] zs
+-
+--- A bag has a set.
+-as-set : {A : Set} {xs ys : List A} → xs ∼[ false ] ys → xs ∼[ true ] ys
+-as-set same       = same
+-as-set (skip p)   = skip (as-set p)
+-as-set swap       = swap
+-as-set (drop ())
+-as-set (back p)   = back (as-set p)
+-as-set (p then q) = as-set p then as-set q
+-
+-module _ {A M : Set} (m : Monoid M) (f : A → M) (comm : Commutative m) where
+-  open Monoid m
+-
+-  -- Commutativity for the order, and idempotence only where answers may be dropped.
+-  fold-respects : {d : Bool} → (True d → Idempotent m) → {xs ys : List A} → xs ∼[ d ] ys → fold m f xs ≡ fold m f ys
+-  fold-respects idem same = refl
+-  fold-respects idem (skip {x = x} p) = cong (f x ·_) (fold-respects idem p)
+-  fold-respects idem (swap {x = x} {y} {xs}) =
+-    trans (sym (assoc (f x) (f y) (fold m f xs))) (trans (cong (_· fold m f xs) (comm (f x) (f y))) (assoc (f y) (f x) (fold m f xs)))
+-  fold-respects idem (drop {x = x} {xs} t) = trans (sym (assoc (f x) (f x) (fold m f xs))) (cong (_· fold m f xs) (idem t (f x)))
+-  fold-respects idem (back p) = sym (fold-respects idem p)
+-  fold-respects idem (p then q) = trans (fold-respects idem p) (fold-respects idem q)
+-
+-  bag-score : {xs ys : List A} → xs ∼[ false ] ys → fold m f xs ≡ fold m f ys
+-  bag-score = fold-respects λ ()
+-
+-  set-score : Idempotent m → {xs ys : List A} → xs ∼[ true ] ys → fold m f xs ≡ fold m f ys
+-  set-score idem = fold-respects λ _ → idem
+-
+-------------------------------------------------------------------------
+--- The bag relation is what CA2 to CA4 mean by a correspondence of answers: for every
+--- value, its positions on both sides are in one-to-one correspondence. Neither way
+--- needs a test of equality.
+-
+ private
+-  exchange : {A B C : Set} → A ⊎ (B ⊎ C) ≅ B ⊎ (A ⊎ C)
+-  exchange = iso over over (λ { (inl a) → refl ; (inr (inl b)) → refl ; (inr (inr c)) → refl })
+-                           (λ { (inl a) → refl ; (inr (inl b)) → refl ; (inr (inr c)) → refl })
+-    where
+-    over : {A B C : Set} → A ⊎ (B ⊎ C) → B ⊎ (A ⊎ C)
+-    over (inl a)       = inr (inl a)
+-    over (inr (inl b)) = inl b
+-    over (inr (inr c)) = inr (inr c)
+-
+   turned : {A B : Set} → A ≅ B → B ≅ A
+   turned f = iso (from f) (to f) (to-from f) (from-to f)
+ 
+-  inl≢inr : {A B C : Set} {a : A} {b : B} → _≡_ {A = A ⊎ B} (inl a) (inr b) → C
+-  inl≢inr e = ⊥-elim (subst (λ { (inl _) → ⊤ ; (inr _) → ⊥ }) e tt)
+-
+-  inr-injective : {A B : Set} {b c : B} → _≡_ {A = A ⊎ B} (inr b) (inr c) → b ≡ c
+-  inr-injective {b = b} = cong λ { (inl _) → b ; (inr x) → x }
+-
+-positions≅ : {A : Set} {xs ys : List A} → xs ∼[ false ] ys → (v : A) → v ∈ xs ≅ v ∈ ys
+-positions≅ same       v = id≅
+-positions≅ (skip p)   v = id≅ ⊎≅ positions≅ p v
+-positions≅ swap       v = exchange
+-positions≅ (drop ())
+-positions≅ (back p)   v = turned (positions≅ p v)
+-positions≅ (p then q) v = positions≅ p v ∘≅ positions≅ q v
+-
+-private
+-  -- An answer can be brought to the front, and its position goes with it.
+-  bring : {A : Set} {x : A} (ys : List A) (m : x ∈ ys) → Σ (List A) λ r → Σ (ys ∼[ false ] (x ∷ r)) λ p → to (positions≅ p x) m ≡ inl refl
+-  bring (y ∷ ys) (inl refl) = ys , same , refl
+-  bring (y ∷ ys) (inr m) with bring ys m
+-  ... | r , p , e = y ∷ r , (skip p then swap) , cong (λ z → to exchange (inr z)) e
+-
+-  -- Two bags without their common front.
+-  module Rest {A : Set} {x : A} {B C : A → Set} (g : (v : A) → (x ≡ v) ⊎ B v ≅ (x ≡ v) ⊎ C v) (h : to (g x) (inl refl) ≡ inl refl) where
+-    front : {v : A} (e : x ≡ v) → to (g v) (inl e) ≡ inl e
+-    front refl = h
+-    front′ : {v : A} (e : x ≡ v) → from (g v) (inl e) ≡ inl e
+-    front′ {v} e = trans (cong (from (g v)) (sym (front e))) (from-to (g v) (inl e))
+-
+-    down : (v : A) (b : B v) → Σ (C v) λ c → to (g v) (inr b) ≡ inr c
+-    down v b = go (to (g v) (inr b)) refl
+-      where
+-      go : (s : (x ≡ v) ⊎ C v) → to (g v) (inr b) ≡ s → Σ (C v) λ c → to (g v) (inr b) ≡ inr c
+-      go (inr c) e = c , e
+-      go (inl p) e = inl≢inr (trans (sym (front′ p)) (trans (cong (from (g v)) (sym e)) (from-to (g v) (inr b))))
+-    up : (v : A) (c : C v) → Σ (B v) λ b → from (g v) (inr c) ≡ inr b
+-    up v c = go (from (g v) (inr c)) refl
+-      where
+-      go : (s : (x ≡ v) ⊎ B v) → from (g v) (inr c) ≡ s → Σ (B v) λ b → from (g v) (inr c) ≡ inr b
+-      go (inr b) e = b , e
+-      go (inl p) e = inl≢inr (trans (sym (front p)) (trans (cong (to (g v)) (sym e)) (to-from (g v) (inr c))))
+-
+-    rest≅ : (v : A) → B v ≅ C v
+-    rest≅ v = iso (λ b → fst (down v b)) (λ c → fst (up v c))
+-      (λ b → let c , e = down v b ; b′ , e′ = up v c in inr-injective (trans (sym e′) (trans (cong (from (g v)) (sym e)) (from-to (g v) (inr b)))))
+-      (λ c → let b , e = up v c ; c′ , e′ = down v b in inr-injective (trans (sym e′) (trans (cong (to (g v)) (sym e)) (to-from (g v) (inr c)))))
+-
+-from-positions : {A : Set} (xs ys : List A) → ((v : A) → v ∈ xs ≅ v ∈ ys) → xs ∼[ false ] ys
+-from-positions []       []       f = same
+-from-positions []       (y ∷ ys) f = ⊥-elim (from (f y) (inl refl))
+-from-positions (x ∷ xs) ys       f with bring ys (to (f x) (inl refl))
+-... | r , p , e = skip (from-positions xs r (Rest.rest≅ (λ v → f v ∘≅ positions≅ p v) e)) then back p
+-
+--- As sets: the same values occur. Their positions no longer correspond.
+-members : {A : Set} {d : Bool} {xs ys : List A} → xs ∼[ d ] ys → (v : A) → (v ∈ xs → v ∈ ys) × (v ∈ ys → v ∈ xs)
+-members same       v = (λ m → m) , (λ m → m)
+-members (skip p)   v = (λ { (inl e) → inl e ; (inr m) → inr (fst (members p v) m) }) , (λ { (inl e) → inl e ; (inr m) → inr (snd (members p v) m) })
+-members swap       v = to exchange , to exchange
+-members (drop _)   v = (λ { (inl e) → inl e ; (inr m) → m }) , inr
+-members (back p)   v = snd (members p v) , fst (members p v)
+-members (p then q) v = fst (members q v) ∘ fst (members p v) , snd (members p v) ∘ snd (members q v)
+-
+ ------------------------------------------------------------------------
+ -- Finished searches. Their answers are exact, so corresponding derivations give the
+ -- same bag, and no commutative score can tell the two apart.
+@@ -193,105 +39,3 @@ order-forgotten uᴬ uᴮ t u m comm f = bag-score m f comm (same-bag (both-of t
+ source-score : {τ : Ty} {M : Set} (e : Exp ∅ τ) (t : Tree (Val τ)) → ((v : Val τ) → Meaning.Demand._yields_ e v ≅ Derivation [] t v)
+              → (m : Monoid M) → Commutative m → (f : Val τ → M) → fold m f (results e) ≡ fold m f (all-answers t)
+ source-score e t agrees m comm f = bag-score m f comm (from-positions _ _ λ v → results≅ e v ∘≅ agrees v ∘≅ turned (snd (runAll t)))
+-
+-------------------------------------------------------------------------
+--- Three observers
+-
+-listing : {A : Set} → Monoid (List A)
+-listing = monoid [] _++_ assoc (λ _ → refl) unitʳ
+-  where
+-  assoc : {A : Set} (x y z : List A) → ((x ++ y) ++ z) ≡ (x ++ (y ++ z))
+-  assoc []      y z = refl
+-  assoc (a ∷ x) y z = cong (a ∷_) (assoc x y z)
+-  unitʳ : {A : Set} (x : List A) → (x ++ []) ≡ x
+-  unitʳ []      = refl
+-  unitʳ (a ∷ x) = cong (a ∷_) (unitʳ x)
+-
+-private
+-  +-assoc : (x y z : Nat) → (x + y) + z ≡ x + (y + z)
+-  +-assoc zero    y z = refl
+-  +-assoc (suc x) y z = cong suc (+-assoc x y z)
+-  +-zero : (x : Nat) → x + 0 ≡ x
+-  +-zero zero    = refl
+-  +-zero (suc x) = cong suc (+-zero x)
+-  +-suc : (x y : Nat) → x + suc y ≡ suc (x + y)
+-  +-suc zero    y = refl
+-  +-suc (suc x) y = cong suc (+-suc x y)
+-
+-adding : Monoid Nat
+-adding = monoid 0 _+_ +-assoc (λ _ → refl) +-zero
+-
+-adding-comm : Commutative adding
+-adding-comm zero    y = sym (+-zero y)
+-adding-comm (suc x) y = trans (cong suc (adding-comm x y)) (sym (+-suc y x))
+-
+-either : Monoid Bool
+-either = monoid false _||_ (λ { true _ _ → refl ; false _ _ → refl }) (λ _ → refl) (λ { true → refl ; false → refl })
+-
+-either-comm : Commutative either
+-either-comm true  true  = refl
+-either-comm true  false = refl
+-either-comm false true  = refl
+-either-comm false false = refl
+-
+-either-idem : Idempotent either
+-either-idem true  = refl
+-either-idem false = refl
+-
+--- `how-many` and `any-at-all` ask nothing of the answers. To ask for ONE value takes
+--- a test of equality, and only there is `Discrete` needed.
+-in-order : {A : Set} → List A → List A
+-in-order = fold listing one
+-how-many : {A : Set} → List A → Nat
+-how-many = fold adding λ _ → 1
+-any-at-all : {A : Set} → List A → Bool
+-any-at-all = fold either λ _ → true
+-
+-is : {A : Set} → Discrete A → A → A → Bool
+-is _≟_ v w with v ≟ w
+-... | yes _ = true
+-... | no _  = false
+-holds-value : {A : Set} → Discrete A → A → List A → Bool
+-holds-value d v = fold either (is d v)
+-
+--- Two lists in another order: only the listing sees it.
+-_ : in-order (0 ∷ 1 ∷ []) ≡ 0 ∷ 1 ∷ []
+-_ = refl
+-_ : in-order (1 ∷ 0 ∷ []) ≡ 1 ∷ 0 ∷ []
+-_ = refl
+-reordered : (0 ∷ 1 ∷ []) ∼[ false ] (1 ∷ 0 ∷ [])
+-reordered = swap
+-_ : how-many (0 ∷ 1 ∷ []) ≡ how-many (1 ∷ 0 ∷ [])
+-_ = bag-score adding (λ _ → 1) adding-comm reordered
+-
+--- One answer twice: the count sees that, and membership doesn't.
+-_ : how-many (0 ∷ 0 ∷ []) ≡ 2
+-_ = refl
+-_ : how-many (0 ∷ []) ≡ 1
+-_ = refl
+-repeated : (0 ∷ 0 ∷ []) ∼[ true ] (0 ∷ [])
+-repeated = drop tt
+-_ : holds-value _≟_ 0 (0 ∷ 0 ∷ []) ≡ holds-value _≟_ 0 (0 ∷ [])
+-_ = set-score either (is _≟_ 0) either-comm either-idem repeated
+-
+--- The last one lost: membership sees it, and mere success doesn't if there are others.
+-_ : holds-value _≟_ 0 (0 ∷ 1 ∷ []) ≡ true
+-_ = refl
+-_ : holds-value _≟_ 0 (1 ∷ []) ≡ false
+-_ = refl
+-_ : any-at-all (0 ∷ 1 ∷ []) ≡ any-at-all (1 ∷ [])
+-_ = refl
+-
+-------------------------------------------------------------------------
+--- Nothing brings back what was forgotten. A map that can't tell reordered lists
+--- apart gives one list for both, and one that can't tell a repetition gives one bag.
+-
+-no-order : (r : List Nat → List Nat) → ({xs ys : List Nat} → xs ∼[ false ] ys → r xs ≡ r ys) → ((xs : List Nat) → r xs ≡ xs) → ⊥
+-no-order r respects undo = subst (λ { (zero ∷ _) → ⊤ ; _ → ⊥ }) (trans (sym (undo (0 ∷ 1 ∷ []))) (trans (respects reordered) (undo (1 ∷ 0 ∷ [])))) tt
+-
+-no-multiplicity : (r : List Nat → List Nat) → ({xs ys : List Nat} → xs ∼[ true ] ys → r xs ≡ r ys) → ((xs : List Nat) → r xs ∼[ false ] xs) → ⊥
+-no-multiplicity r respects undo = subst (λ { (suc (suc _)) → ⊤ ; _ → ⊥ })
+-  (trans (sym (count (undo (0 ∷ 0 ∷ [])))) (trans (cong how-many (respects repeated)) (count (undo (0 ∷ []))))) tt
+-  where
+-  count : {xs ys : List Nat} → xs ∼[ false ] ys → how-many xs ≡ how-many ys
+-  count = bag-score adding (λ _ → 1) adding-comm
+diff --git a/agda/clients/CA9C/Partial.agda b/agda/clients/CA9C/Partial.agda
+index 217d373..14f1797 100644
+--- a/agda/clients/CA9C/Partial.agda
++++ b/agda/clients/CA9C/Partial.agda
+@@ -12,6 +12,7 @@ open import Kics.Runtime using (ID; Decisions; decided; sameID)
+ open import Link.States
+ open import Link.Follow using (_≈_; into-both)
+ open import Meaning.Approximation using (Prop)
++open import CA9C.Lists public using (True)
+ 
+ ------------------------------------------------------------------------
+ -- The order is `Into`: `ω` keeps what `δ` has decided. Up to `_≈_` it is a partial
+@@ -46,10 +47,6 @@ agree-sym a i b c e f = sym (a i c b f e)
+ 
+ -- `Agree` is a type of functions, and the core can't prove that it has at most one
+ -- element. So pairs carry the result of a test, which has one witness or none.
+-True : Bool → Set
+-True true  = ⊤
+-True false = ⊥
+-
+ true-prop : (b : Bool) → Prop (True b)
+ true-prop true  _ _ = refl
+ true-prop false ()
+diff --git a/agda/expected/core-imports.txt b/agda/expected/core-imports.txt
+index 9caca88..4be0154 100644
+--- a/agda/expected/core-imports.txt
++++ b/agda/expected/core-imports.txt
+@@ -16,6 +16,7 @@ Kics.Bag
+ Kics.Base
+ Kics.Examples
+ Kics.Lift
++Kics.Outcome
+ Kics.Runtime
+ Kics.Source
+ Kics.Supplies
+diff --git a/agda/scripts/check.sh b/agda/scripts/check.sh
+index 852ee97..7f86082 100755
+--- a/agda/scripts/check.sh
++++ b/agda/scripts/check.sh
+@@ -338,8 +338,8 @@ clients() {
+   # The same for the search: the certificate is gone from both records, and what is found comes from Search.Programs. The
+   # core's proofs are compiled with this client (REPORT-CA8), and must not be with the plain one.
+   code=../MainSearchWithEvidence/MAlonzo/Code
+-  grep -A1 '^newtype T_Searched_' $code/Univalence/Searched.hs | grep -q '= C_searched_[0-9]* MAlonzo.Code.Kics.Runtime.T_Outcome_[0-9]*$' \
+-    && grep -A1 '^newtype T_Answer_' $code/SearchWithEvidence.hs | grep -q '= C_answer_[0-9]* MAlonzo.Code.Kics.Runtime.T_Outcome_[0-9]*$' \
++  grep -A1 '^newtype T_Searched_' $code/Univalence/Searched.hs | grep -q '= C_searched_[0-9]* MAlonzo.Code.Kics.Outcome.T_Outcome_[0-9]*$' \
++    && grep -A1 '^newtype T_Answer_' $code/SearchWithEvidence.hs | grep -q '= C_answer_[0-9]* MAlonzo.Code.Kics.Outcome.T_Outcome_[0-9]*$' \
+     || fail "clients: the compiled search holds more than its result"
+   grep -A6 '^d_run_' $code/Univalence/Searched.hs | grep -q 'MAlonzo.Code.Search.Programs.d_result_' || fail "clients: the search that runs isn't that of Search.Programs"
+   [ ! -e $code/Cubical ] && [ ! -e $code/Univalence/Enumeration.hs ] && [ ! -e $code/Univalence/Bridge.hs ] || fail "clients: a Cubical proof is compiled"
+diff --git a/agda/src/Kics/Outcome.agda b/agda/src/Kics/Outcome.agda
+new file mode 100644
+index 0000000..521e1d1
+--- /dev/null
++++ b/agda/src/Kics/Outcome.agda
+@@ -0,0 +1,23 @@
++{-# OPTIONS --safe --cubical-compatible #-}
++
++-- What a search returns, apart from any search: the answers, and whether it was cut.
++-- A client reads this. Kics.Runtime, which searches, hands these names on.
++module Kics.Outcome where
++
++open import Kics.Base
++
++data Status : Set where
++  exhausted cut : Status
++
++record Outcome (A : Set) : Set where
++  constructor outcome
++  field
++    answers : List A
++    status  : Status
++open Outcome public
++
++-- Defined by recursion rather than as an equation: matching on `cut ≡ exhausted`
++-- would not compute under transport in Cubical Agda.
++Exhausted : Status → Set
++Exhausted exhausted = ⊤
++Exhausted cut       = ⊥
+diff --git a/agda/src/Kics/Runtime.agda b/agda/src/Kics/Runtime.agda
+index cdd7e6d..99f324f 100644
+--- a/agda/src/Kics/Runtime.agda
++++ b/agda/src/Kics/Runtime.agda
+@@ -6,6 +6,7 @@ module Kics.Runtime where
+ 
+ open import Kics.Base
+ open import Kics.Bag
++open import Kics.Outcome public
+ 
+ -- A supply is a path. A choice made at supply `s` is identified by `s`, and the
+ -- computations inside it are given `left s` and `right s`.
+@@ -68,20 +69,10 @@ DerivationC (just true)  δ i l r v = Derivation δ r v
+ DerivationC nothing      δ i l r v =
+   Derivation ((i , false) ∷ δ) l v ⊎ Derivation ((i , true) ∷ δ) r v
+ 
+-data Status : Set where
+-  exhausted cut : Status
+-
+ both : Status → Status → Status
+ both exhausted q = q
+ both cut       _ = cut
+ 
+-record Outcome (A : Set) : Set where
+-  constructor outcome
+-  field
+-    answers : List A
+-    status  : Status
+-open Outcome public
+-
+ join : {A : Set} → Outcome A → Outcome A → Outcome A
+ join (outcome xs p) (outcome ys q) = outcome (xs ++ ys) (both p q)
+ 
+@@ -98,12 +89,6 @@ searchC nothing      zero    δ i l r = outcome [] cut
+ searchC nothing      (suc n) δ i l r =
+   join (search n ((i , false) ∷ δ) l) (search n ((i , true) ∷ δ) r)
+ 
+--- Defined by recursion rather than as an equation: matching on `cut ≡ exhausted`
+--- would not compute under transport in Cubical Agda.
+-Exhausted : Status → Set
+-Exhausted exhausted = ⊤
+-Exhausted cut       = ⊥
+-
+ both-exhausted : (p q : Status) → Exhausted (both p q) → Exhausted p × Exhausted q
+ both-exhausted exhausted exhausted e = tt , tt
+ 
