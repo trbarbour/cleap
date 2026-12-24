@@ -4,7 +4,7 @@
 #
 #     agda/ca10c/run.sh check                  builds the program; compares answers and counts with those of counts.py
 #     agda/ca10c/run.sh closure                what each checked module reaches, and with which options
-#     agda/ca10c/run.sh measure <n> <raw.csv>  the check, then n interleaved samples (about 1.5 minutes each)
+#     agda/ca10c/run.sh measure <n> <raw.csv>  the check, then n interleaved samples (about a minute and a half each)
 #     agda/ca10c/run.sh later <n> <raw.csv>    the check, then n samples of the first answer, with the runtime's join and
 #                                              with one that waits (CA10C.Postponed)
 #     agda/ca10c/run.sh profile                calls and time of each function of the uninstrumented search, counted by GHC
@@ -66,7 +66,7 @@ case $mode in
     compiled out ca10c/Main.agda -rtsopts -prof -fprof-auto-top
     for request in "lqc 300 300" "lqc 600 600" "lqc 600 300" "lmc 600 600" "lqv 600 600"; do
       (cd out && ./Main +RTS -p -RTS <<<"$request")
-      awk '/^COST CENTRE/ { if (table++) exit } table && NF { print $1, $(NF - 1), $NF }' out/Main.prof | head -6
+      awk '/^COST CENTRE/ { if (table++) exit } table && NF > 3 { print $1, $(NF - 1), $NF }' out/Main.prof | head -6
       # Entries, summed over the places in the call tree.
       for f in sameID decided search searchC; do
         awk -v f="$f" -v r="$request" '$2 == "MAlonzo.Code.Kics.Runtime" && $1 ~ "^du?_" f "_[0-9]+$" { for (i = 3; i <= NF; i++) if ($i ~ /^[0-9]+$/) { if (++k[NR] == 2) n += $i } }
