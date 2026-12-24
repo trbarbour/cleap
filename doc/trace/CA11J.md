@@ -12,6 +12,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 2. The answer interface stands apart: `Kics.Outcome` holds the status and the outcome, and `CA9C.Lists` the scores of lists. `Kics.Runtime` and `CA9C.Observers` hand the names on | `agda/ca11a/proposed.patch`, as it stands | `check.sh`, with new `agda/expected/interface-imports.txt`; `ca11d/run.py`, whose requests `x i` and `y i` show labels; the scripts of CA10A, CA10B, CA10E and CA11E |
 | 3. The inventory of audited modules covers all that has landed: 109 lines for the steps CA11A to CA11H and for change 2 | `agda/caf3/gate.py propose`; the classes are those that each step's report gives | `gate.py check --base origin/main`, with the audit |
 | 3. CA11F's program is `CA11F.Program`, under `clients/`, since the audit looks for safe modules there | `agda/caf5/migrate.py move` of step CAF5, at `08727da` | `ca11f/resume.py check` and `support`; two controls below |
+| 4. The waiting `join` can be chosen: `CA11J.Engines` names an engine by store and `join`, and `reference` is the list with the strict `join` | Tim's decision on REPORT-CA10J, section 7; `doc/REVIEW-AGDA-DURING-502.md`, section 3 | `CA11J.Certified`: one result, one certificate and a map that keeps derivations, for all engines; `test/refused/CA11J/OtherOccurrence`; `ca11j/engines.py` |
 
 ## Decisions, and what was rejected
 
@@ -26,6 +27,12 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **CA10C's engine `listed` still uses the runtime's `join`**, and so do the programs of CA10B, CA10D and CA10F. Their reports speak of the runtime of their day, and CA10C's profile names its functions. If the runtime's `join` ever changes, repeat their measurements at `fcaae8ca`. This change leaves the runtime alone.
 
 **Trials that have done their work are replayed at a commit that still has the text they change.** `ca11b/demand.py trial` and `ca11i/run.sh proposed` apply patches that change 1 has now applied, so on this tree they stop and say so. Their recorded runs are on `c524fd6a` (REPORT-CA11B, section 9) and on CA11I's base `fed8504`. `ca10j/joint.py trial` needs the runtime's `join` as it was on CA10J's base `fcaae8ca`, and change 1 leaves that alone.
+
+**The runtime's `join` stays as it is.** `agda/ca11b/2-join.patch` would make it wait for everyone. The review asks to defer that until Tim has accepted the memory that it can take (REPORT-CA11B: 67 MB against 34 on a full binary tree, when all answers are read before the status). A choice by name gives a client the early first answer now, and nothing changes for the others. To roll back, a client names `reference`, or the step's directory is removed.
+
+**An engine is a value, and not a parameter of the library.** A client can then choose at run time, and one theorem covers all choices. `Search.Programs` doesn't take an engine, so CA8's clients keep the search that they had.
+
+**The types can't say which `join` waits.** All are equal by `refl`. `ca11j/engines.py` compares what is allocated until the first answer with what the whole run's status needs.
 
 **The class of a module is what its step says, and not what it would pass.** `gate.py propose` calls each safe module core. Fourteen are support by their own reports, and most of these would pass as core too. They read requests, print or count for a measurement. As support they can't come to be under a proof.
 
@@ -50,3 +57,4 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 3 | Control: `Program` back in `ca11f/`, with its line | Refused: "an audited module lies under src/ or clients/" |
 | 3 | Control: `CA11F.Meaning` imports `CA11F.Program` | Refused: "is core and imports CA11F.Program, which is executable support" |
 | 3 | `ca11f/resume.py check`, `support` | 1,612 runs; the same imports as before the move, with `CA11B.Strict` from change 1 |
+| 4 | `ca11j/engines.py` | 1,229 runs on five names for four engines. First answer of `triangle 128`: 20.76 MB (list) and 73.02 (trie) when strict, 0.13 when waiting |
