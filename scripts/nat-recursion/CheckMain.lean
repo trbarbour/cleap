@@ -1,7 +1,7 @@
 import NatRecursion.Judge
 
 /-!
-`check TREE EXCLUDED BASELINE OUT stock|frozen|rebuilt`: judges the compiled files under TREE.
+`check TREE EXCLUDED BASELINE RECORDS OUT stock|frozen|rebuilt`: judges the compiled files under TREE.
 
 `frozen` is for files compiled over the release: their operator must be the release's, and the approved body is put
 in its place before the rest is checked. `rebuilt` is for files compiled over a changed core: nothing is replaced,
@@ -12,9 +12,10 @@ be the release's: the control that the release as it is fails, and the measure o
 over is compared. The core of the tree itself is that of the `lean` in PATH.
 
 OUT gets `verdict.tsv`: name, module, kind, outcome, axioms here, axioms in the baseline (`-` without a row there),
-whether compiler-made, whether the statement rests on a definition that isn't the baseline's, and, for one that goes
-over its budget, the way to choice. The other tables are `missing.tsv`, `core.tsv`, `definitions.tsv` and
-`failures.tsv`.
+whether compiler-made, whether the statement rests on a definition whose text isn't the baseline's (`changed`) or that
+is neither convertible nor proved equal to it (`another`), and, for one that goes
+over its budget, the way to choice. `claims.txt` names the claims among those marked `another`. The other tables are
+`missing.tsv`, `core.tsv`, `definitions.tsv` and `failures.tsv`.
 -/
 
 open Lean NatRecursion
@@ -40,8 +41,8 @@ partial def way (next : NameMap Name) (n : Name) : List Name :=
   | none => [n]
 
 def main (args : List String) : IO UInt32 := do
-  let [tree, excluded, baseline, out, arm] := args
-    | IO.eprintln "usage: check TREE EXCLUDED BASELINE OUT stock|frozen|rebuilt"; return 2
+  let [tree, excluded, baseline, records, out, arm] := args
+    | IO.eprintln "usage: check TREE EXCLUDED BASELINE RECORDS OUT stock|frozen|rebuilt"; return 2
   let some arm := [("stock", Arm.stock), ("frozen", .frozen), ("rebuilt", .rebuilt)].lookup arm
     | IO.eprintln s!"check: no arm {arm}"; return 2
   let some release ← IO.getEnv "LEAN_RELEASE" | IO.eprintln "check: LEAN_RELEASE isn't set"; return 2
@@ -67,11 +68,19 @@ def main (args : List String) : IO UInt32 := do
       had := had.insert row.module
       unless coreRoots.any fun c => row.module == encode c || row.module.startsWith (encode c ++ " ") do
         rows := rows.push row
+  let records ← readRecords records
+  let recorded : Std.HashSet String := records.fold (fun s n _ => s.insert (encode n)) {}
+  for row in table.valuesArray do
+    unless recorded.contains row.name do IO.eprintln s!"check: {row.name} has no record"; return 1
+  -- The laws are beside this program, compiled over the release.
+  searchPathRef.set [(← IO.appDir) / ".." / "lib" / "lean", release]
+  let l ← importModules #[{ module := `NatRecursion.Laws }] {} (loadExts := false)
   let t0 ← IO.monoMsNow
   let input : Input :=
     { arm, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n)
-      written := isWritten t.env, roots := t.roots
-      baseline := table, baselineRows := rows }
+      written := isWritten t.env, roots := t.roots, further := furtherOfCore r
+      baseline := table, baselineRows := rows, records
+      laws := lawsOf, lawSource := l.find? }
   let report ← judge input
   let t1 ← IO.monoMsNow
   -- A module's own proof of a lemma that another module has too.
@@ -102,20 +111,34 @@ def main (args : List String) : IO UInt32 := do
       " > ".intercalate ((way next j.name).map toString)
     h.putStrLn <| "\t".intercalate [j.row.name, j.row.module, j.row.kind, j.outcome.text, ",".intercalate j.row.axioms,
       (j.baseline.map fun b => ",".intercalate b.axioms).getD "-", if j.auxiliary then "compiler-made" else "",
-      (if j.readOver then "rests on a changed definition" else "") ++
+      (if j.meansOther then "rests on another definition" else if j.readOver then "rests on a changed definition" else "") ++
       (if j.restsOnReplaced then ", the operator" else ""), path]
     let key := j.outcome.text ++ (if j.auxiliary then ", compiler-made" else "") ++ (if j.passes then "" else "  FAILS")
     counts := counts.insert key (counts.getD key 0 + 1)
   h.flush
   IO.FS.writeFile (out / "missing.tsv") <| String.join <| report.missing.toList.map fun (n, a) =>
     s!"{n}\t{if a then "compiler-made" else ""}\n"
-  IO.FS.writeFile (out / "definitions.tsv") <| String.join <| report.definitions.toList.map fun n =>
-    s!"{n}\t{moduleOf t.env n}\n"
+  let definitions := report.definitions.qsort fun a b => Name.lt a.name b.name
+  IO.FS.writeFile (out / "definitions.tsv") <| String.join <| definitions.toList.map fun d =>
+    "\t".intercalate [encode d.name, encode (moduleOf t.env d.name), ((t.env.find? d.name).map kindOf).getD "-",
+      d.verdict.text, encode d.cause, toString d.statements, toString d.claims] ++ "\n"
+  -- Both versions of each, whole: the baseline's under the name that the comparison gives it.
+  let w ← IO.FS.Handle.mk (out / "definitions.records") .write
+  let both : WriterM Unit := do
+    for d in definitions do
+      if let some old := records[d.name]? then writeRecord (oldName d.name) old
+      if let some new := t.env.find? d.name then writeRecord d.name (recordOf new)
+  discard <| both.run { out := w }
+  w.flush
   IO.FS.writeFile (out / "core.tsv") <| String.join <| report.core.toList.map fun (n, w) => s!"{n}\t{w}\n"
   IO.FS.writeFile (out / "failures.tsv") <| String.join <|
     (report.state.refused.toList.map fun (n, e) => s!"refused\t{n}\t{e.replace "\n" " "}\n") ++
     (report.state.blocked.toList.map fun (n, w) => s!"blocked\t{n}\t{w}\n") ++
+    (report.newModules.toList.map fun m => s!"not in the baseline\t{m}\n") ++
     (others.toList.map fun (n, m, w) => s!"another proof\t{n}\t{m}: {w}\n")
+  let claims := (report.judged.filter fun j =>
+    j.meansOther && (t.env.find? j.name).any (isClaim t.env.find? j.row.written)).qsort fun a b => Name.lt a.name b.name
+  IO.FS.writeFile (out / "claims.txt") <| String.join <| claims.toList.map (·.row.name ++ "\n")
   let choice := encode ``Classical.choice
   let with_ (f : Judged → Bool) := (report.judged.filter f).size
   let new := with_ fun j => j.row.axioms.contains choice
@@ -126,9 +149,14 @@ def main (args : List String) : IO UInt32 := do
   IO.println s!"kernel: {report.state.refused.size} refused, {report.state.blocked.size} blocked; {t.copies.size} \
     further proofs of a lemma, {others.size} of them at fault"
   IO.println s!"missing: {report.missing.size}, {(report.missing.filter (!·.2)).size} of them not compiler-made"
+  IO.println s!"modules that the baseline doesn't have: {report.newModules.size}"
   IO.println s!"needing choice: {new} here, {old} of the roots in the baseline"
   IO.println s!"statements: {with_ (·.readOver)} rest on one of {report.definitions.size} definitions that aren't the \
     baseline's, {with_ (·.restsOnReplaced)} on {replaced}"
+  let verdicts (f : Verdict → Bool) := (report.definitions.filter (f ·.verdict)).size
+  IO.println s!"of these definitions {verdicts (· == .convertible)} are convertible to the baseline's, \
+    {verdicts (· matches .equal _)} are proved equal; {with_ (·.meansOther)} statements rest on another one, \
+    {claims.size} of them claims"
   let ok := report.passes && others.isEmpty
   IO.println (if ok then "accepted" else "refused")
   return if ok then 0 else 1

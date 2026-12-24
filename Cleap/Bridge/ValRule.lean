@@ -1380,7 +1380,7 @@ proof of the first two; the third carries its cover (step M5, X3), checked by `S
 last two name the guard that can't be met and the numbers reached, with the value's number in place
 (`valueClash`, step M7.1) or for every value (`guardsClash`, step M7.2, X4). The check computes both again.
 `guardsCycle` (step M8.2, D4) is for every value too: a vertex and the numbers of the edges of a closed walk of
-positive weight among the guards that are differences (`Diff.guardEdges`, which the check builds).
+positive weight among the guards that are differences, or become one (`Diff.guardEdges`, which the check builds).
 `guardsTree` (step M9.2) is a tree of cases, as the list of its nodes (`LeastPoint.treeCheck`): a guard that pushes
 up two private numbers is shared out, and each case refuted, for every value. `valueTree` (step M9.3) is one with
 the value's equation beside the guards, so it is about that value only.
@@ -2068,11 +2068,11 @@ def rowsVal : ValRoot → List (RuleRow ValRoot)
       "leaf: every solution has at least the numbers reached, where that guard fails for good, so there is no output" with
       applies := "the guards together", printed := "guardsClash(guard, numbers)", exact := exactShared },
     { rowV .guardsClash ``ValCert.guardsCycle
-      "private numbers first, then guards: those that are differences (`x + k ≤ y`, `k ≤ y`, `x ≤ k`), or become one with zero for their other unknowns (`x + a + k ≤ y`), contain a closed walk of positive weight, which a search of as many rounds as there are vertices finds wherever there is one (`Diff.cycle?`)"
+      "private numbers first, then guards: those that are differences (`x + k ≤ y`, `k ≤ y`, `x ≤ k`), or become one when they are divided by the common factor of their coefficients (`2x + 2k ≤ 2y`), or with lower bounds for their other unknowns (`x + a + k ≤ y`), which are zero or what four rounds of raising give, contain a closed walk of positive weight, which a search of as many rounds as there are vertices finds wherever there is one (`Diff.cycle?`)"
       "leaf: round the cycle a private number, or zero, is at least itself and more, so there is no output" with
       applies := "the guards together", printed := "guardsClash(cycle of n differences)", exact := exactShared },
     { rowV .guardsClash ``ValCert.guardsTree
-      "private numbers first, then guards: one that pushes up two unknowns lacks something at the numbers that must be reached; each way to share that between the two (at most 64) is refuted in turn, from the numbers it gives, by a guard that nothing can raise, a cycle, or by sharing out again (`LeastPoint.tree?`, at most 100 numbers tried); in a cycle, a guard that is no difference counts with the numbers reached in its case for its other unknowns"
+      "private numbers first, then guards: one that pushes up two unknowns lacks something at the numbers that must be reached; each way to share that between the two (at most 64) is refuted in turn, from the numbers it gives, by a guard that nothing can raise, a cycle, or by sharing out again (`LeastPoint.tree?`, at most 100 numbers tried); in a cycle, a guard that is no difference counts divided, and with the numbers reached in its case, or four rounds later, for its other unknowns"
       "a tree of cases: the check computes every way itself and asks for a refutation of each, in order; every solution is above one of them, so there is no output" with
       applies := "the guards together", printed := "guardsClash(tree of n nodes, m cases refuted)", exact := exactShared }]
   | .alternatives => [{ rowV .alternatives ``ValCert.alternatives

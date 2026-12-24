@@ -38,5 +38,10 @@ Cleap.Bridge.V24Checker | Cleap.Bridge.V23Class | the decision must not rest on 
 # Step I18 (doc/TASK-I18.md N2): the solver and its closers use the arithmetic and the driver, and nothing of the
 # search. Until then every edit of the runtime below `SolverProgress` rebuilt them.
 KicsLean.ExtremalCloser | KicsLean.Core | the reference solver and the closers say nothing of the search
+#
+# Step I22 (doc/TASK-I22.md T2): the meaning of a program and the equality of answers say nothing of a search. Until
+# then `Meaning` imported all of `Search` for the abbreviation `Program`, and every edit of the search rebuilt both.
+KicsLean.Meaning | KicsLean.Search | the meaning of a program says nothing of a search
+KicsLean.Equality | KicsLean.Search | the equality of answers says nothing of a search
 # Step V25 (doc/TASK-V25.md T1): the client without the checker doesn't have it by way of another module.
 Cleap.Bridge.V25Without | Cleap.Bridge.V24Checker | it shows the refusal of a client without the checker

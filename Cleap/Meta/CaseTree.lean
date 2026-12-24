@@ -946,16 +946,14 @@ structure InnerMatch where
   deepest : Bool
   deriving Inhabited
 
-/-- **A recursive call that the generated level can't justify** (step A10.2), beside the short ones. -/
+/-- **A recursive call that the generated level can't justify** (step A10.2), beside the short ones. A call
+under another name for the supported part isn't one: `resolveCalls` writes the part there (A11, A12). -/
 inductive CallNote where
   /-- At a part that a match inside the branch takes off, with `succs` constructors put back. -/
   | missing (callee : Name) (part : SourceBinder) (succs : Nat) (written : Array WrittenArg) (inner : InnerMatch)
   /-- At what a match around the call has taken apart: there the generated code has it as a constructor on a
   part that the level doesn't have, named `part?` in the alternative. -/
   | refined (callee : Name) (written : Array WrittenArg) (part? : Option SourceBinder)
-  /-- At the supported part under another name, the binder of a function applied to it. The names that a
-  `let` gives are resolved (step A11). -/
-  | alias (callee : Name) (written : Array WrittenArg) (supported : Array SourceBinder)
   deriving Inhabited
 
 /-- What the walk finds. -/
@@ -1008,9 +1006,6 @@ structure Peeled where
   base : FVarId
   layers : Array Layer
   names : Array WrittenArg := #[]
-  /-- Whether the name written is given to a value that has another by a function applied to it. A name
-  that a `let` gives is the value's own for the translation (`resolveCalls`, step A11). -/
-  renamed : Bool := false
   deriving Inhabited
 
 /-- The variable under the constructors of a pattern, through their recursive fields: its index and the
@@ -1193,9 +1188,6 @@ where
         modify fun s => { s with notes := s.notes.push (.refined c w part?) }
       else
         modify fun s => { s with atPart := s.atPart.push (c, w) }
-        -- At the first level Lean sees through the application.
-        if p.renamed && up.size > 1 then
-          modify fun s => { s with notes := s.notes.push (.alias c p.names (st.bindersOf p.base)) }
   visit (env : Environment) (st : LiftState) (sc : CallScope) (e : Expr) : StateM CallFindings Unit := do
     match e with
     | .app .. =>
@@ -1219,7 +1211,7 @@ where
       | .lam n _ b _ =>
         for a in args do visit env st (under "stands in a value that is bound") a
         -- A redex: its first argument is the value of its binder.
-        let val? := (args[0]?.bind (bindValue env st sc.vals n)).map ({ · with renamed := true })
+        let val? := args[0]?.bind (bindValue env st sc.vals n)
         visit env st { sc with vals := val? :: sc.vals } b
       | f =>
         for a in args do visit env st (under "stands in an argument of a function value") a
@@ -1523,13 +1515,6 @@ def CallNote.message? (caller : Name) (members : Array Member) (values : Array (
       | none => m!"as the pattern of that match, and the generated level doesn't have it in that form"
     return m!"logic: `{f}` makes the recursive call `{c.call}` inside a match on `{m}` that isn't part of \
       the definition's own pattern. There the translation has `{m}` {missing}. {last}"
-  | .alias callee written supported =>
-    let some c := findWritten f callee written calls | return none
-    let some (n, _) := c.nameOf? f supported | return none
-    let some (k, _) := c.nameOf? f (written.map (·.binder)) | return none
-    return m!"logic: `{f}` makes the recursive call `{c.call}`, where `{k}` is another name for `{n}`. The \
-      supported argument is `{n}`, and at this depth the present translation knows it only by that name: \
-      write `{n}` in the call."
 
 /-- **The refusal of a call at a computed value** (step A11), where the function makes another call at a part
 that the pattern takes off: Lean's message can then speak of that one, which isn't at fault. A computed value
@@ -1547,14 +1532,11 @@ def CallFindings.noteMessage? (found : CallFindings) (caller : Name) (members : 
   let rank : CallNote → Nat
     | .missing .. => 0
     | .refined .. => 1
-    | .alias .. => 2
-  for r in [0, 1, 2] do
-    if r == 2 && found.besideComputed then
-      if let some m ← computedCall? caller members values then return some m
+  for r in [0, 1] do
     for note in found.notes do
       if rank note == r then
         if let some m ← note.message? caller members values found then return some m
-  return none
+  if found.besideComputed then computedCall? caller members values else return none
 
 /-! ### A call at a value built anew (step A10.1, Z2)
 

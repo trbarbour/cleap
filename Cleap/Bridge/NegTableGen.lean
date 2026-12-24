@@ -1072,6 +1072,14 @@ def readOrigin (e : Expr) : MetaM (Option (Term × Cleap.Bridge.Diff.Origin)) :=
   if e.isAppOfArity (o ++ `lowered) 1 then
     let some g ← readNat e.appArg! | return none
     return some (← `(Cleap.Bridge.Diff.Origin.lowered $(natStx g)), .lowered g)
+  if e.isAppOfArity (o ++ `divided) 2 then
+    let #[g, f] := e.getAppArgs | return none
+    let (some g, some f) := (← readNat g, ← readNat f) | return none
+    return some (← `(Cleap.Bridge.Diff.Origin.divided $(natStx g) $(natStx f)), .divided g f)
+  if e.isAppOfArity (o ++ `reached) 3 then
+    let #[g, f, k] := e.getAppArgs | return none
+    let (some g, some f, some k) := (← readNat g, ← readNat f, ← readNat k) | return none
+    return some (← `(Cleap.Bridge.Diff.Origin.reached $(natStx g) $(natStx f) $(natStx k)), .reached g f k)
   unless e.isAppOfArity (o ++ `guard) 1 do return none
   let some g ← readNat e.appArg! | return none
   return some (← `(Cleap.Bridge.Diff.Origin.guard $(natStx g)), .guard g)

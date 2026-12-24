@@ -1,0 +1,2 @@
+# Step A12 (doc/TASK-A12.md): the binder of an applied `fun` for the variable of the pattern.
+Cleap/Bridge/A12Tests.lean

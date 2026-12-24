@@ -12,7 +12,7 @@ The production pin, the audit, the exception list and the CI requirements are un
 | --- | --- |
 | **The proofs as Lean 4.37.1 made them**, with that one body replaced | **None refused.** 103,717 declarations and all they rest on, checked again from nothing. 20,074 need choice on the release, 3,490 with the change. The predicted 16,581 all pass, and so do 3 more in modules that the older inventory didn't read |
 | **Everything compiled again**, first Lean's library and then CLeaP | **It builds, with production's axiom limits in place.** No limit was raised. The production audit finds one test function, which recurses in the general way on purpose |
-| **Lean 4.38.0-rc2, in its own restricted kernel** | **None refused**, over the 348 modules that I had built there (45,085 declarations). 6,783 need choice on the release, 1,996 with the change |
+| **Lean 4.38.0-rc2, in its own restricted kernel** | **None refused**, over the 704 of 724 modules that build there (103,210 declarations). 18,354 need choice on the release, 3,439 with the change |
 | **What still needs choice and didn't on 4.36.0** | 59 declarations. Two theorems and one printer were ours to rewrite, which settles 24. **35 are left, all tools and tests**, through three library functions and one test (section 4) |
 | **Does the change alter what our theorems say?** | **No.** No statement of ours rests on `Nat.strongRecOn`, not even through definitions. The new operator is also proved equal to the present one of 4.36.0, without choice |
 
@@ -56,7 +56,7 @@ So the change gives back computation on numbers and not the last row. The reason
 
 **The judge believes no list.** It finds the modules on disk, and one may be left out only by name and with a reason (5 are, with the trials in `Experiments`). The approved body is written out in the judge as a term, and compared with the reviewed definition while the judge is compiled. Budgets and statements come from an inventory that 4.36.0 makes of its own build. For every root it records the outcome, the axioms before and after, and the way to choice where one remains.
 
-**It can say no.** 30 controls, on 4.37.1 and again on 4.38.0-rc2, each with one input altered. 23 must be refused, each for its own reason, and 7 must pass. R1 to R5 are the gaps that the review of I17B found in the earlier judge.
+**It can say no.** 31 controls, on 4.37.1 and again on 4.38.0-rc2, each with one input altered. 24 must be refused, each for its own reason, and 7 must pass. R1 to R5 are the gaps that the review of I17B found in the earlier judge.
 
 | Finding or request | Control |
 | --- | --- |
@@ -67,14 +67,15 @@ So the change gives back computation on numbers and not the last row. The reason
 | R5: an unrecorded computation with choice | A definition of that kind, of which the baseline says nothing |
 | The body that the files have (found by the review of PR 394) | It is read before anything is replaced: the frozen files must have the release's, and the rebuilt ones the approved one. Three controls confuse them |
 | A name like the compiler's, written by somebody (the same review) | Only what has no place in the source, here and in the baseline, counts as numbering. A written theorem `_own` with another statement, and gone; the compiler's own matcher with another statement passes |
-| A definition under a statement altered | Reported on the statements that rest on it, and on no other |
+| A definition under a statement altered | Reported on the statements that rest on it, and on no other. The 609 that differ from 4.36.0 are in `evidence/definitions.tsv` by hash, and any other or further change fails (found by [the independent review](../REVIEW-I17D.md)) |
+| A module that the baseline lacks, or with a reserved name (the same review) | A module `NatFixtures.New`; compiled files `Init/Hidden` and `NatRecursion/Hidden`. All are refused |
 | Two submitted definitions that agree with each other (the review's table) | another body with the same equation; the same with its counterpart altered alike |
 | An altered helper under an unaltered definition | `WellFounded.Nat.eager` with another body of the same meaning |
 | A second way to choice; a hidden body | choice beside the change; a proof turned into an axiom; the body under review hidden; a missing dependency |
 | Reduction | a client that computes: refused over the release, accepted over the change |
 | What the kernel makes itself | a constructor with another type |
 
-**Statements over changed definitions.** Between 4.36.0 and 4.37.1, 609 definitions that CLeaP reaches changed their text, most of them in Lean's own libraries, and 16,163 of our statements rest on one. That is a fact about the upgrade and not about this change. Each statement is the same text. Whether each of those definitions means the same was not studied.
+**Statements over changed definitions.** Between 4.36.0 and 4.37.1, 609 definitions that CLeaP reaches changed their text, most of them in Lean's own libraries, and 16,163 of our statements rest on one. That is a fact about the upgrade and not about this change. Each statement is the same text. Whether each of those definitions means the same was not studied in this step; [step I17E](REPORT-I17E.md) did, and found that every written theorem says what it said on 4.37.1.
 
 **Names that the compiler makes** (`match_1`, `eq_2`) move between versions: 476 have gone and 1,036 stand for something else. They are checked like all others. No declaration that a person wrote is missing or altered in the frozen arm.
 
@@ -100,11 +101,11 @@ So the change gives back computation on numbers and not the last row. The reason
 
 ## 5. On Lean 4.38.0-rc2
 
-The same judge, compiled by 4.38 and using its kernel, over the changed body. The kernel refused nothing. Of the 37 that still gain choice, the causes are those of section 4.
+The same judge, compiled by 4.38 and using its kernel, over the changed body. The kernel refused nothing. 59 gain choice and keep it, the same names as in the frozen proofs of 4.37.1.
 
-**A second small cause appears there.** 26 declarations gain `propext`, all through one lemma, `Nat.succ_ne_zero`, which core now proves with it. That is a matter of our stricter budgets and not of L13.
+**A second small cause appears there.** 53 declarations gain `propext`: two are `userName` and `isGateConst` again, and 51 get it through one lemma, `Nat.succ_ne_zero`, which core now proves with it. That is a matter of our stricter budgets and not of L13.
 
-348 modules were judged because a build stops at `Audit.Types` (REPORT-I17C section 5), so this is no statement about all of CLeaP on 4.38.
+I had first judged 348 modules, because a build of everything stops at `Audit.Types`. The independent review built each library as far as it goes and got 704, and `run.sh next` now does the same. Left out are `Audit.Types`, `V23Tests` (the text of a message), what imports them, and `AuditFixtures`. The frozen proofs were judged; 4.38's own library wasn't compiled with the change.
 
 ## 6. The general operator stays open
 
@@ -122,14 +123,14 @@ For clients that recurse along something else, section 4 shows what worked each 
 
 Checking all of it takes about as long with the change as without: 207 s and 200 s in single runs, which is no measurement of a difference that small. I didn't measure compiling before and after.
 
-`scripts/nat-recursion/run.sh` has five stages: `small` (47 s: proofs, controls, conversions), `core` (10 min on four cores: Lean's library), `trees` (19 min: both copies of CLeaP and the audit), `judge` (8 min) and `outside` (2 min). **I ran all five again from an empty directory**, and every root came out as in the first run. `small`, `judge` and the 4.38.0-rc2 arm ran again after the review of PR 394 tightened the judge and its final comparison, with the same verdict for every root. The 4.38.0-rc2 arm isn't a stage: it is the same `check`, compiled by that version, over the copy of CLeaP that REPORT-I17C section 5 describes.
+`scripts/nat-recursion/run.sh` has six stages: `small` (47 s: proofs, controls, conversions), `core` (10 min on four cores: Lean's library), `trees` (19 min: both copies of CLeaP and the audit), `judge` (8 min) `next` (the arm on 4.38.0-rc2) and `outside` (2 min). **I ran the other five again from an empty directory**, and every root came out as in the first run. `small` and `judge` ran again each time that a review tightened the judge or its final comparison, with the same verdict for every root.
 
 | | |
 | --- | --- |
 | Toolchains | 4.36.0 (611c117b), 4.37.1 (6be762c4), 4.38.0-rc2 (f0762daa), by SHA-256 in `scripts/constructive-replay/pins.json` |
 | Sources | revision 1b95a1cf, as in I17B; the Lean files of main up to f37bca7b are the same |
 | The change to Lean | `core.patch`: that body, and the block with `WellFounded.Nat.fix` moved above it |
-| The port of CLeaP | `port.patch`: I17B's edits for 4.37.1 without any of its raised limits, the three rewrites, and test messages that name compiler-made lemmas or count declarations. 26 message checks are switched off as in I17B, mostly in the registration tests, since 4.37.1 makes other auxiliary lemmas |
+| The port of CLeaP | `port.patch`: I17B's edits for 4.37.1 without any of its raised limits, the three rewrites, and test messages that name compiler-made lemmas or count declarations. 22 message checks are switched off as in I17B, mostly in the registration tests, since 4.37.1 makes other auxiliary lemmas |
 | Results | `evidence/`: the counts, the residue, and every root with its axioms in each run |
 
 **What is trusted:** Lean's kernel (4.37.1's and 4.38.0-rc2's), the loader of compiled files, and the judge's two walks over the graph.
