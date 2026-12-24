@@ -1,0 +1,61 @@
+# Intel(R) Xeon(R) Processor @ 2.30GHz, 4 processors, Linux 6.18.44-fc-v5705, pages of 4096 bytes; Python 3.14.10; Agda version 2.8.0.2
+# KiB = 1024 bytes, as the kernel counts; MiB = 1024 KiB; MB = 1000000 bytes
+
+## Building: once each, one at a time. `process` is the largest of agda, GHC and what they start
+program | step | elapsed s | process peak MiB
+MainSearchPlain | check | 24.6 | 1424.5 (1424.5-1424.5)
+MainSearchPlain | generate Haskell | 1.5 | 229.8 (229.8-229.8)
+MainSearchPlain | GHC and linking | 6.0 | 255.3 (255.3-255.3)
+MainSearchCertified | check | 96.8 | 2023.3 (2023.3-2023.3)
+MainSearchCertified | generate Haskell | 3.2 | 289.3 (289.3-289.3)
+MainSearchCertified | GHC and linking | 10.3 | 289.1 (289.1-289.1)
+MainSearchWithEvidence | check | 94.9 | 2019.1 (2019.1-2019.1)
+MainSearchWithEvidence | generate Haskell | 5.3 | 455.9 (455.9-455.9)
+MainSearchWithEvidence | GHC and linking | 12.1 | 424.5 (424.5-424.5)
+censored as it should be, with a limit of a heap of 10 MB: exit code 251
+censored as it should be, with a limit of a second: stopped by the time limit
+
+## Runs, as shipped: median (range) of 7. The program as CA8 linked it, which takes no question for the runtime
+program | request | elapsed s | process peak MiB | runtime held MB | allocated MB | live seen MB | major collections
+MainSearchPlain | (empty) | 0.003 (0.002-0.003) | 5.3 (5.3-5.3) | - | - | - | -
+MainSearchCertified | (empty) | 0.003 (0.002-0.003) | 5.3 (5.2-5.3) | - | - | - | -
+MainSearchWithEvidence | (empty) | 0.003 (0.002-0.003) | 5.3 (5.2-5.4) | - | - | - | -
+MainSearchPlain | u 2 2 | 0.003 (0.002-0.003) | 5.4 (5.3-5.5) | - | - | - | -
+MainSearchCertified | u 2 2 | 0.003 (0.003-0.003) | 5.4 (5.4-5.6) | - | - | - | -
+MainSearchWithEvidence | u 2 2 | 0.003 (0.003-0.003) | 5.4 (5.4-5.6) | - | - | - | -
+MainSearchPlain | u 600 600 | 0.293 (0.289-0.296) | 15.2 (15.0-15.2) | - | - | - | -
+MainSearchCertified | u 600 600 | 0.296 (0.291-0.299) | 15.2 (15.0-15.3) | - | - | - | -
+MainSearchWithEvidence | u 600 600 | 0.288 (0.286-0.299) | 15.1 (15.1-15.3) | - | - | - | -
+MainSearchPlain | u 1500 1500 | 4.303 (4.273-4.384) | 62.3 (62.2-62.3) | - | - | - | -
+MainSearchCertified | u 1500 1500 | 4.492 (4.463-4.545) | 62.4 (62.4-62.6) | - | - | - | -
+MainSearchWithEvidence | u 1500 1500 | 4.329 (4.321-4.572) | 62.2 (62.2-62.4) | - | - | - | -
+
+## Runs, ordinary: median (range) of 7. Options -M4g. `live seen` is a lower bound
+program | request | elapsed s | process peak MiB | runtime held MB | allocated MB | live seen MB | major collections
+MainSearchPlain | (empty) | 0.003 (0.002-0.003) | 5.3 (5.2-5.5) | 6.3 (6.3-6.3) | 0.074 (0.074-0.074) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchCertified | (empty) | 0.003 (0.002-0.003) | 5.3 (5.2-5.4) | 6.3 (6.3-6.3) | 0.074 (0.074-0.074) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchWithEvidence | (empty) | 0.003 (0.002-0.003) | 5.3 (5.2-5.3) | 6.3 (6.3-6.3) | 0.074 (0.074-0.074) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchPlain | u 2 2 | 0.003 (0.003-0.003) | 5.4 (5.4-5.5) | 6.3 (6.3-6.3) | 0.077 (0.077-0.077) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchCertified | u 2 2 | 0.003 (0.002-0.004) | 5.5 (5.4-5.5) | 6.3 (6.3-6.3) | 0.077 (0.077-0.077) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchWithEvidence | u 2 2 | 0.003 (0.003-0.003) | 5.4 (5.3-5.5) | 6.3 (6.3-6.3) | 0.077 (0.077-0.077) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchPlain | u 600 600 | 0.293 (0.291-0.375) | 15.2 (15.1-15.3) | 11.5 (11.5-11.5) | 13.388 (13.388-13.388) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchCertified | u 600 600 | 0.295 (0.293-0.299) | 15.1 (15.0-15.3) | 11.5 (11.5-11.5) | 13.388 (13.388-13.388) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchWithEvidence | u 600 600 | 0.289 (0.285-0.294) | 15.1 (15.1-15.2) | 11.5 (11.5-11.5) | 13.388 (13.388-13.388) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchPlain | u 1500 1500 | 4.285 (4.262-4.358) | 62.3 (62.2-62.3) | 60.8 (60.8-60.8) | 122.244 (122.244-122.244) | 22.543 (22.543-22.543) | 4 (4-4)
+MainSearchCertified | u 1500 1500 | 4.485 (4.457-4.564) | 62.4 (62.4-62.5) | 60.8 (60.8-60.8) | 122.244 (122.244-122.244) | 22.543 (22.543-22.543) | 4 (4-4)
+MainSearchWithEvidence | u 1500 1500 | 4.318 (4.267-4.337) | 62.3 (62.2-62.4) | 60.8 (60.8-60.8) | 122.244 (122.244-122.244) | 22.543 (22.543-22.543) | 4 (4-4)
+
+## Runs, frequent collections: median (range) of 2. Options -M4g -G1 -A64k -F0.01. For `live` alone: nothing else here is that of an ordinary run
+program | request | elapsed s | process peak MiB | runtime held MB | allocated MB | live seen MB | major collections
+MainSearchPlain | (empty) | 0.003 (0.002-0.003) | 5.2 (5.2-5.2) | 2.1 (2.1-2.1) | 0.074 (0.074-0.074) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchCertified | (empty) | 0.002 (0.002-0.003) | 5.3 (5.3-5.4) | 2.1 (2.1-2.1) | 0.074 (0.074-0.074) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchWithEvidence | (empty) | 0.002 (0.002-0.002) | 5.2 (5.2-5.2) | 2.1 (2.1-2.1) | 0.074 (0.074-0.074) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchPlain | u 2 2 | 0.003 (0.003-0.003) | 5.4 (5.4-5.4) | 2.1 (2.1-2.1) | 0.077 (0.077-0.077) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchCertified | u 2 2 | 0.003 (0.003-0.003) | 5.5 (5.5-5.5) | 2.1 (2.1-2.1) | 0.077 (0.077-0.077) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchWithEvidence | u 2 2 | 0.003 (0.002-0.003) | 5.4 (5.3-5.4) | 2.1 (2.1-2.1) | 0.077 (0.077-0.077) | 0.053 (0.053-0.053) | 1 (1-1)
+MainSearchPlain | u 600 600 | 0.426 (0.412-0.439) | 14.0 (14.0-14.0) | 10.5 (10.5-10.5) | 13.390 (13.390-13.390) | 4.435 (4.435-4.435) | 212 (212-212)
+MainSearchCertified | u 600 600 | 0.418 (0.418-0.418) | 14.2 (14.1-14.3) | 10.5 (10.5-10.5) | 13.390 (13.390-13.390) | 4.435 (4.435-4.435) | 212 (212-212)
+MainSearchWithEvidence | u 600 600 | 0.408 (0.404-0.412) | 14.0 (14.0-14.1) | 10.5 (10.5-10.5) | 13.390 (13.390-13.390) | 4.435 (4.435-4.435) | 212 (212-212)
+MainSearchPlain | u 1500 1500 | 9.603 (9.574-9.631) | 58.3 (58.3-58.4) | 57.7 (57.7-57.7) | 122.244 (122.244-122.244) | 27.156 (27.156-27.156) | 1327 (1327-1327)
+MainSearchCertified | u 1500 1500 | 9.867 (9.784-9.950) | 58.4 (58.4-58.5) | 57.7 (57.7-57.7) | 122.244 (122.244-122.244) | 27.150 (27.150-27.150) | 1327 (1327-1327)
+MainSearchWithEvidence | u 1500 1500 | 9.813 (9.607-10.019) | 58.4 (58.4-58.5) | 57.7 (57.7-57.7) | 122.244 (122.244-122.244) | 27.156 (27.156-27.156) | 1327 (1327-1327)
