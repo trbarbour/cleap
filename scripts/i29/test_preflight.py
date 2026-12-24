@@ -246,10 +246,29 @@ def test_headers(w: World) -> None:
     for p, kind, text in ((HAND, "PERSON", f"{HAND} has a header that can't be read once merged"), (TESTS_ROOT, "PERSON", "header"), (EXAMPLES, "REWRITE", "Audit")):
         r = w.look(BASELINE, w.commit(BASELINE, {p: "import\n" + w.read(p)}))
         assert r.verdict.kind == kind and says(r, text), (p, r.verdict)
+    # A company module is made again whatever stands in it; the inventory stops at a header that it can't read, so its own file isn't.
+    for p, kind in ((V5, "REWRITE"), (AUDIT, "PERSON")):
+        r = w.look(BASELINE, w.commit(BASELINE, {p: "/- never closed\n" + w.read(p)}))
+        assert r.verdict.kind == kind and says(r, "inventory: cannot read the header"), (p, r.verdict)
     # The same fault in the base already: nothing is said of the change.
     base = w.commit(BASELINE, {HAND: "import\n" + w.read(HAND)})
     r = w.look(base, w.commit(base, {"doc/e.md": "e\n"}))
     assert r.verdict.kind == "UNKNOWN" and says(r, "the base's own"), r.verdict
+
+
+def test_tool_stops(w: World) -> None:
+    """A tool that stops with an exception because of the tree: a person's, and no missing input."""
+    for p in (TESTS_ROOT, HAND, "Audit/InventoryMain.lean", "Cleap/Bridge/V5Client.lean"):
+        r = w.look(BASELINE, w.commit(BASELINE, {p: None}))
+        assert r.verdict.kind == "PERSON", (p, r.verdict)
+
+
+def test_line_endings(w: World) -> None:
+    """The inventory compares bytes, so a list with another line ending is written again, and that is an edit of every line."""
+    r = w.look(BASELINE, w.commit(BASELINE, {EXAMPLES: w.read(EXAMPLES).replace("\n", "\r\n")}))
+    e = edits(r)
+    assert r.verdict.kind == "REWRITE" and e.keys() == {EXAMPLES} and e[EXAMPLES].added == e[EXAMPLES].removed > 0 and not e[EXAMPLES].order_only, r
+    assert trials(r) == {EXAMPLES: git(w.path, "rev-parse", f"{BASELINE}:{EXAMPLES}")}
 
 
 def test_fault(w: World) -> None:
@@ -399,7 +418,7 @@ def test_written_files(w: World) -> None:
 
 
 ALL: Final[tuple[Callable[[World], None], ...]] = (
-    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted, test_headers, test_fault,
+    test_judge, test_orders, test_apart, test_company, test_company_forgotten, test_company_client, test_import_graph, test_omitted, test_duplicates, test_deleted, test_headers, test_tool_stops, test_line_endings, test_fault,
     test_unrelated, test_person, test_known_misses, test_unavailable, test_cache_path, test_no_bytecode, test_replay_judges, test_written_files)
 ALONE: Final = (test_base_moves, test_repeat)       # these replace a function, or watch the whole clone
 

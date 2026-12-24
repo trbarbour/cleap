@@ -229,7 +229,7 @@ def closure(repo: Repo, tree: str, base: str) -> dict[str, str]:
         if p in out:
             continue
         if p not in files:
-            raise Unavailable(f"the tree has no {p}")
+            raise (Unavailable if tree == base else Broken)(f"the tree has no {p}")
         out[p] = files[p]
         try:
             header = lean_header.parse(repo.text(base if p == COMPILED_LIST else tree, p))
@@ -299,7 +299,7 @@ def run_tool(tree: str, *command: str) -> tuple[int, tuple[str, ...]]:
         r = subprocess.run(command, cwd=tree, env=quiet_env(tree), capture_output=True, text=True, check=False, timeout=LIMIT_S)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise Unavailable(f"{command[0]}: {e}") from e
-    return r.returncode, tuple((r.stdout + r.stderr).replace(tree + "/scripts/../", "").splitlines())
+    return r.returncode, tuple((r.stdout + r.stderr).replace(tree + "/scripts/../", "").replace(tree + "/", "").splitlines())
 
 
 def complaints(tree: str, exe: str) -> tuple[str, ...]:
@@ -309,29 +309,26 @@ def complaints(tree: str, exe: str) -> tuple[str, ...]:
         code, said = run_tool(tree, *command)
         if code == 0:
             continue
-        mine = [l for l in said if l.startswith(name + ":")]
-        if code == 1 and mine:
-            out += mine
-        elif "HeaderError" in (last := said[-1] if said else ""):
-            out.append(f"{name}: a header can't be read: {last}")
-        else:
-            raise Unavailable(f"{name}: exit {code}: {last[:300]}")
+        # Both tools are pure functions of the tree. So one that ran and failed, in words or by an exception, speaks of the tree.
+        if code not in (1, 2) or not said:
+            raise Unavailable(f"{name}: exit {code}: {said[-1][:300] if said else 'no output'}")
+        out += [l for l in said if l.startswith(name + ":")] or [f"{name}: stopped: {said[-1][:300]}"]
     try:
         listed = lean_header.parse(Path(tree, "CleapTests.lean").read_text(errors="replace")).modules()       # no tool looks for a module imported twice
-    except lean_header.HeaderError:
-        assert out, "the company check reads this header too"
+    except (lean_header.HeaderError, FileNotFoundError):
+        assert out, "the company check reads this file too"
         listed = []
     twice = sorted(m for m, n in Counter(listed).items() if n > 1)
     return (*out, *(f"CleapTests.lean imports {m} twice" for m in twice))
 
 
-def blob_of(text: str) -> str:
-    data = text.encode()
+def blob_of(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def snapshot(tree: str) -> dict[str, str]:
-    return {str(p.relative_to(tree)): p.read_text(errors="replace") for p in Path(tree).rglob("*.lean")}
+def snapshot(tree: str) -> dict[str, bytes]:
+    """Bytes, since the inventory compares them: a line's ending is part of it."""
+    return {str(p.relative_to(tree)): p.read_bytes() for p in Path(tree).rglob("*.lean")}
 
 
 def ask_tools(repo: Repo, tree: str, base: str, cache: str) -> Tools:
@@ -351,7 +348,7 @@ def ask_tools(repo: Repo, tree: str, base: str, cache: str) -> Tools:
     edits = []
     for p in sorted(new):
         if old.get(p) != new[p]:                    # a generated module that the merge lacks is all additions
-            a, b = Counter(old.get(p, "").splitlines()), Counter(new[p].splitlines())
+            a, b = Counter(old.get(p, b"").splitlines(True)), Counter(new[p].splitlines(True))
             edits.append(Edit(p, (b - a).total(), (a - b).total(), a == b, blob_of(new[p])))
     writes = frozenset(listed)
     assert {e.path for e in edits} <= writes | E3, "a tool wrote another file"

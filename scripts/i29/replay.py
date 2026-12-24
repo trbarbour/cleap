@@ -151,7 +151,7 @@ def lines(repo: pf.Repo, r: Refresh, a: pf.Affected) -> list[str]:
     """The lines of the trial's file, sorted. Where the tools changed nothing after the trial's merge it is the merge's."""
     tree, _ = repo.merge(r.main, r.head, r.conflicted)
     text = repo.text(tree, a.path)
-    return sorted(text.splitlines()) if pf.blob_of(text) == a.trial else []
+    return sorted(text.splitlines()) if pf.blob_of(text.encode()) == a.trial else []
 
 
 def local(repo: pf.Repo, r: Refresh, cache: str) -> tuple[frozenset[str], frozenset[str]]:
