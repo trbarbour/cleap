@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The Agda study's whole check (doc/TASK-CA0.md; doc/CHECKS.md, CA0). From a clean checkout, with Nix installed:
 #
-#     agda/scripts/check.sh
+#     agda/scripts/check.sh               the whole check
+#     agda/scripts/check.sh <part>...     these parts of it; no part needs what another one leaves
 #
 # It enters the toolchain that agda/toolchain.nix pins and works on a copy, so it leaves nothing in the checkout. It
 # checks every Agda file under agda/src, each with --safe and with warnings as errors; and every file under
@@ -9,17 +10,26 @@
 # Step CA7 adds the clients: programs that import an interface with Cubical theorems, compiled where the backend allows it.
 # Step CA8 adds a compiled search with its certificate: the core proof's imports are those in agda/expected/core-imports.txt.
 # Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
-# backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs this and
+# backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs each part
+# on a machine of its own, those that its matrix lists (they must be PARTS: scripts/change_routes.py), and
 # nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
+PARTS=(modules clients generator collision routes)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
   command -v nix-shell >/dev/null || { echo "agda check: needs Nix (https://nixos.org/download)" >&2; exit 1; }
-  exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q' "$here/scripts/check.sh")"
+  exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/scripts/check.sh" "$@")"
 fi
 
 fail() { echo "agda check: $*" >&2; exit 1; }
+
+[ $# -gt 0 ] || set -- "${PARTS[@]}"
+for part; do
+  case " ${PARTS[*]} " in *" $part "*) ;; *) fail "no part '$part'; the parts are: ${PARTS[*]}";; esac
+done
+asked=" $* "
+wants() { case $asked in *" $1 "*) ;; *) return 1;; esac; }
 
 # A link could make the check read a file that a change elsewhere in the repository edits.
 links=$(find "$here" -type l)
@@ -38,95 +48,99 @@ agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '
 # would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
 grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
-# The source meaning is a second opinion on the runtime only while it doesn't use it, directly or through another module
-# (steps CA2 and CA3; L15). Agda itself says what a file imports, however far away. independent <root>: prints the path
-# from a module under <root>/src/Meaning to one that isn't allowed, and fails; or accepts all of them.
-independent() (
-  cd "$1"
-  while IFS= read -r f; do
-    agda --dependency-graph=graph.dot "$f" >/dev/null || { echo "$f is not accepted"; exit 1; }
-    awk '
-      match($0, /^ *m[0-9]+\[label="/)  { id=$1; sub(/\[.*/, "", id); n=$0; sub(/^[^"]*"/, "", n); sub(/".*/, "", n); name[id]=n; nodes++; next }
-      / -> /                           { to=$3; sub(/;.*/, "", to); edges[$1]=edges[$1] " " to; into[to]=1 }
-      END {
-        if (!nodes) { print "no modules in the graph"; exit 1 }
-        for (id in name) if (!(id in into)) { queue[++last]=id; path[id]=name[id] }
-        while (first < last) {
-          id=queue[++first]
-          if (name[id] !~ /^(Meaning\.[A-Za-z]+|Kics\.(Base|Bag)|Agda\.Primitive|Agda\.Builtin\.(Bool|Equality|List|Maybe|Nat|Sigma|Unit))$/) { print path[id]; exit 1 }
-          k=split(edges[id], next_ids, " ")
-          for (j=1; j<=k; j++) if (!(next_ids[j] in path)) { path[next_ids[j]]=path[id] " -> " name[next_ids[j]]; queue[++last]=next_ids[j] }
-        }
-      }' graph.dot || exit 1
-  done < <(agda_files src/Meaning)
-)
-way=$(independent "$tmp") || fail "src/Meaning reaches more than Kics.Base, Kics.Bag and itself: $way"
-# The same check on a copy in which Kics.Bag, which is allowed, imports a module that isn't.
-mkdir "$tmp/indirect"; cp -r src cleap-agda.agda-lib "$tmp/indirect/"
-sed -i 's/^open import Kics\.Base$/&\nimport Kics.Source/' "$tmp/indirect/src/Kics/Bag.agda"
-if way=$(independent "$tmp/indirect"); then fail "an indirect import of Kics.Source into src/Meaning isn't noticed"; fi
-grep -q 'Kics\.Bag -> Kics\.Source$' <<<"$way" || fail "an indirect import is refused, but not by its path: $way"
-rm -r "$tmp/indirect"
+# Part `modules`: every module and client is accepted, and what must be refused is.
+modules() {
+  # The source meaning is a second opinion on the runtime only while it doesn't use it, directly or through another module
+  # (steps CA2 and CA3; L15). Agda itself says what a file imports, however far away. independent <root>: prints the path
+  # from a module under <root>/src/Meaning to one that isn't allowed, and fails; or accepts all of them.
+  independent() (
+    cd "$1"
+    while IFS= read -r f; do
+      agda --dependency-graph=graph.dot "$f" >/dev/null || { echo "$f is not accepted"; exit 1; }
+      awk '
+        match($0, /^ *m[0-9]+\[label="/)  { id=$1; sub(/\[.*/, "", id); n=$0; sub(/^[^"]*"/, "", n); sub(/".*/, "", n); name[id]=n; nodes++; next }
+        / -> /                           { to=$3; sub(/;.*/, "", to); edges[$1]=edges[$1] " " to; into[to]=1 }
+        END {
+          if (!nodes) { print "no modules in the graph"; exit 1 }
+          for (id in name) if (!(id in into)) { queue[++last]=id; path[id]=name[id] }
+          while (first < last) {
+            id=queue[++first]
+            if (name[id] !~ /^(Meaning\.[A-Za-z]+|Kics\.(Base|Bag)|Agda\.Primitive|Agda\.Builtin\.(Bool|Equality|List|Maybe|Nat|Sigma|Unit))$/) { print path[id]; exit 1 }
+            k=split(edges[id], next_ids, " ")
+            for (j=1; j<=k; j++) if (!(next_ids[j] in path)) { path[next_ids[j]]=path[id] " -> " name[next_ids[j]]; queue[++last]=next_ids[j] }
+          }
+        }' graph.dot || exit 1
+    done < <(agda_files src/Meaning)
+  )
+  way=$(independent "$tmp") || fail "src/Meaning reaches more than Kics.Base, Kics.Bag and itself: $way"
+  # The same check on a copy in which Kics.Bag, which is allowed, imports a module that isn't.
+  mkdir "$tmp/indirect"; cp -r src cleap-agda.agda-lib "$tmp/indirect/"
+  sed -i 's/^open import Kics\.Base$/&\nimport Kics.Source/' "$tmp/indirect/src/Kics/Bag.agda"
+  if way=$(independent "$tmp/indirect"); then fail "an indirect import of Kics.Source into src/Meaning isn't noticed"; fi
+  grep -q 'Kics\.Bag -> Kics\.Source$' <<<"$way" || fail "an indirect import is refused, but not by its path: $way"
+  rm -r "$tmp/indirect"
 
-# The clients' own modules are held to the same rules; their drivers, in clients/main, need the backend and come below.
-mapfile -t good < <(agda_files src; agda_files clients | grep -v '^clients/main/')
-[ "${#good[@]}" -gt 0 ] || fail "no Agda file under agda/src"
-for f in "${good[@]}"; do
-  # The routes below don't use that library file, so each source asks for --safe itself.
-  head -1 "$f" | grep -q -- '--safe' || fail "$f doesn't ask for --safe on its first line"
-  agda "$f" || fail "$f is not accepted"
-done
+  # The clients' own modules are held to the same rules; their drivers, in clients/main, need the backend and come below.
+  mapfile -t good < <(agda_files src; agda_files clients | grep -v '^clients/main/')
+  [ "${#good[@]}" -gt 0 ] || fail "no Agda file under agda/src"
+  for f in "${good[@]}"; do
+    # The routes below don't use that library file, so each source asks for --safe itself.
+    head -1 "$f" | grep -q -- '--safe' || fail "$f doesn't ask for --safe on its first line"
+    agda "$f" || fail "$f is not accepted"
+  done
 
-# `--safe` doesn't exclude every inconsistency of the Cubical modes: with `primFaceForall`, or `primGlue` at two levels, an
-# empty type has been given an element (Agda issues 9032 and 9031). The core's mode can't reach these primitives. The other
-# modules must not name them; the Cubical library names the second in Cubical.Core.Glue alone, and never uses the first.
-if grep -rnE 'primFaceForall|primGlue' src clients; then fail "a primitive with a known inconsistency is named"; fi
+  # `--safe` doesn't exclude every inconsistency of the Cubical modes: with `primFaceForall`, or `primGlue` at two levels, an
+  # empty type has been given an element (Agda issues 9032 and 9031). The core's mode can't reach these primitives. The other
+  # modules must not name them; the Cubical library names the second in Cubical.Core.Glue alone, and never uses the first.
+  if grep -rnE 'primFaceForall|primGlue' src clients; then fail "a primitive with a known inconsistency is named"; fi
 
-# Step CA8: the certificate of a search rests on the core alone. Agda says which modules Search.Consumer reaches, however
-# far away; they must be the recorded ones, and each of ours must ask for the core's options and no others. (That it is
-# accepted with src/Univalence and the Cubical library out of reach is shown by the route cubical-compatible below.)
-core_imports() (
-  cd "$1"
-  agda --dependency-graph=core.dot src/Search/Consumer.agda || exit 1
-  sed -n 's/^ *m[0-9]*\[label="\([^"]*\)".*/\1/p' core.dot | LC_ALL=C sort > core.txt
-  while IFS= read -r m; do
-    f=src/${m//.//}.agda
-    case $m in Agda.*) continue;; esac
-    [ "$(grep 'OPTIONS' "$f")" = '{-# OPTIONS --safe --cubical-compatible #-}' ] || { echo "$f has other options"; exit 1; }
-  done < core.txt
-  diff "$here/expected/core-imports.txt" core.txt
-)
-out=$(core_imports "$tmp") || fail "the core proof doesn't have the imports of expected/core-imports.txt: $out"
-# Two forbidden dependencies, put into a module far below: one that Agda itself accepts, and one that it refuses.
-mkdir "$tmp/reach"; cp -r _build src cleap-agda.agda-lib "$tmp/reach/"
-positions=$tmp/reach/src/Search/Positions.agda
-sed -i 's/^open import Kics\.Bag$/&\nimport Agda.Builtin.IO/' "$positions"
-if out=$(core_imports "$tmp/reach"); then fail "an indirect import into the core proof isn't noticed"; fi
-grep -qx '> Agda.Builtin.IO' <<<"$out" || fail "an indirect import is refused, but not for itself: $out"
-sed -i 's/^import Agda\.Builtin\.IO$/import Univalence.Bridge/' "$positions"
-if out=$(core_imports "$tmp/reach"); then fail "the core proof may reach a Cubical module"; fi
-grep -qF '[InfectiveImport]' <<<"$out" || fail "a Cubical module below the core proof is refused, but not as such: $out"
-rm -r "$tmp/reach"
+  # Step CA8: the certificate of a search rests on the core alone. Agda says which modules Search.Consumer reaches, however
+  # far away; they must be the recorded ones, and each of ours must ask for the core's options and no others. (That it is
+  # accepted with src/Univalence and the Cubical library out of reach is shown by the route cubical-compatible below.)
+  core_imports() (
+    cd "$1"
+    agda --dependency-graph=core.dot src/Search/Consumer.agda || exit 1
+    sed -n 's/^ *m[0-9]*\[label="\([^"]*\)".*/\1/p' core.dot | LC_ALL=C sort > core.txt
+    while IFS= read -r m; do
+      f=src/${m//.//}.agda
+      case $m in Agda.*) continue;; esac
+      [ "$(grep 'OPTIONS' "$f")" = '{-# OPTIONS --safe --cubical-compatible #-}' ] || { echo "$f has other options"; exit 1; }
+    done < core.txt
+    diff "$here/expected/core-imports.txt" core.txt
+  )
+  out=$(core_imports "$tmp") || fail "the core proof doesn't have the imports of expected/core-imports.txt: $out"
+  # Two forbidden dependencies, put into a module far below: one that Agda itself accepts, and one that it refuses.
+  mkdir "$tmp/reach"; cp -r _build src cleap-agda.agda-lib "$tmp/reach/"
+  positions=$tmp/reach/src/Search/Positions.agda
+  sed -i 's/^open import Kics\.Bag$/&\nimport Agda.Builtin.IO/' "$positions"
+  if out=$(core_imports "$tmp/reach"); then fail "an indirect import into the core proof isn't noticed"; fi
+  grep -qx '> Agda.Builtin.IO' <<<"$out" || fail "an indirect import is refused, but not for itself: $out"
+  sed -i 's/^import Agda\.Builtin\.IO$/import Univalence.Bridge/' "$positions"
+  if out=$(core_imports "$tmp/reach"); then fail "the core proof may reach a Cubical module"; fi
+  grep -qF '[InfectiveImport]' <<<"$out" || fail "a Cubical module below the core proof is refused, but not as such: $out"
+  rm -r "$tmp/reach"
 
-mapfile -t bad < <(agda_files test/refused)
-[ "${#bad[@]}" -gt 0 ] || fail "no Agda file under agda/test/refused"
-refused() {
-  local f=$1 want why out
-  want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f")
-  [ -n "$want" ] || fail "$f has no line '-- expect: <error>'"
-  if out=$(agda "$f" 2>&1); then fail "$f is accepted; expected $want"; fi
-  grep -qF "[$want]" <<<"$out" || fail "$f is refused, but not with $want: $out"
-  why=$(sed -n 's/^-- because: //p' "$f")
-  grep -qF -- "$why" <<<"$out" || fail "$f is refused, but not because '$why': $out"
+  mapfile -t bad < <(agda_files test/refused)
+  [ "${#bad[@]}" -gt 0 ] || fail "no Agda file under agda/test/refused"
+  refused() {
+    local f=$1 want why out
+    want=$(sed -n 's/^-- expect: \([A-Za-z.]*\)$/\1/p' "$f")
+    [ -n "$want" ] || fail "$f has no line '-- expect: <error>'"
+    if out=$(agda "$f" 2>&1); then fail "$f is accepted; expected $want"; fi
+    grep -qF "[$want]" <<<"$out" || fail "$f is refused, but not with $want: $out"
+    why=$(sed -n 's/^-- because: //p' "$f")
+    grep -qF -- "$why" <<<"$out" || fail "$f is refused, but not because '$why': $out"
+  }
+  # They share only modules that are already checked, so a few run at a time.
+  export -f fail refused
+  printf '%s\0' "${bad[@]}" | xargs -0 -P "$(nproc)" -I{} bash -c 'refused "$1"' _ {} || fail "a file under agda/test/refused was not refused as expected"
+  echo "modules: ${#good[@]} files accepted, ${#bad[@]} refused as expected"
 }
-# They share only modules that are already checked, so a few run at a time.
-export -f fail refused
-printf '%s\0' "${bad[@]}" | xargs -0 -P "$(nproc)" -I{} bash -c 'refused "$1"' _ {} || fail "a file under agda/test/refused was not refused as expected"
 
 # A fault inside the generator: in `liftArgs`, all arguments of a call get one supply. Replaying the generator accepts
 # every declaration (step CA4A). SharedSupply.agda, refused above, must be accepted now: it proves that the statement for
 # two programs is false. And the first proof in Reuse.agda to be refused must be the one that needs two supplies.
-faulty_generator() {
+generator() {
   local lift=src/Kics/Lift.agda out
   mkdir "$tmp/faulty"; cd "$tmp/faulty"
   cp -r "$here/src" "$here/test" "$here/cleap-agda.agda-lib" .
@@ -144,7 +158,7 @@ faulty_generator() {
 # lost an answer. RecursiveCollision.agda, refused above, must be accepted: the source yields what is lost. And the clients
 # that ask for the evidence must be refused at the translation of `upTo`, those of `_+_`, `coin` and `double` before it
 # being accepted.
-recursive_collision() {
+collision() {
   local lift=src/Kics/Lift.agda out client want
   mkdir "$tmp/collision"; cd "$tmp/collision"
   cp -r "$here/src" "$here/clients" "$here/test" "$here/cleap-agda.agda-lib" .
@@ -257,14 +271,24 @@ clients() {
     || fail "clients: the plain search is compiled with proofs"
 }
 
-# These share nothing, so they run at the same time.
-clients & e=$!
-{ faulty_generator; recursive_collision; } & d=$!
-route cubical-compatible compiles & a=$!
-route erased-cubical compiles & b=$!
-route cubical CubicalCompilationNotSupported & c=$!
-bad_routes=0
-for p in $a $b $c $d $e; do wait "$p" || bad_routes=1; done
-[ "$bad_routes" = 0 ] || fail "a route, a client, or a test with a faulty generator failed"
+routes() {
+  local a b c p bad=0
+  route cubical-compatible compiles & a=$!
+  route erased-cubical compiles & b=$!
+  route cubical CubicalCompilationNotSupported & c=$!
+  for p in "$a" "$b" "$c"; do wait "$p" || bad=1; done
+  [ "$bad" = 0 ] || fail "a route failed"
+}
 
-echo "agda check: ${#good[@]} files accepted, ${#bad[@]} refused as expected"
+# `modules` comes first and by itself: a fault in a module is then reported by its own name. The others run at the same
+# time. Each runs as a command of its own, since bash doesn't stop at a failure inside a function that `||` follows.
+if wants modules; then modules; fi
+running=()
+for part in "${PARTS[@]}"; do
+  if [ "$part" != modules ] && wants "$part"; then "$part" & running+=("$!"); fi
+done
+failed=0
+for p in ${running[@]+"${running[@]}"}; do wait "$p" || failed=1; done
+[ "$failed" = 0 ] || fail "one of the parts${asked}failed"
+
+echo "agda check:${asked}passed"

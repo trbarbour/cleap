@@ -15,8 +15,8 @@ Source: `doc/TASK-CA8.md` (PR 433), and Tim's "Add it to CA8" of 24 December for
 | §3 Table | `clients/search.txt`, and `Search.Consumer` by `refl` | `clients` in `check.sh`; status and bag compared apart |
 | §3 Multiplicity | `two-zeros`, `two-occurrences`, `wrong-listing` | `test/refused/SwappedListing`; `z 1` in the table |
 | §3 Missing or misattached agreement | `test/refused/AgreementMissing`, `AgreementOfAnother` | Refused, each beside an accepted twin and the operation |
-| §3 Recursive collision | `recursive_collision` in `check.sh`, `test/refused/RecursiveCollision` | Compiled plain mutant prints `exhausted 2 0`; evidence refused at `upToᵗ` |
-| §3 Existing mutation | `faulty_generator`, unchanged | `check.sh` |
+| §3 Recursive collision | `collision` in `check.sh`, `test/refused/RecursiveCollision` | Compiled plain mutant prints `exhausted 2 0`; evidence refused at `upToᵗ` |
+| §3 Existing mutation | `generator`, unchanged | `check.sh` |
 | §4 Core apart, its imports recorded, a forbidden dependency caught | `expected/core-imports.txt`, `core_imports` in `check.sh`; the route `cubical-compatible` | Two planted imports, one accepted by Agda and one refused by it |
 | §5 Costs | `agda/scripts/measure.py`, by hand | Report, section 6 |
 | CU1: the input chooses the equivalence, in both directions | `Reading`, `Plain`, `WithEvidence` (`returnAll`) of CA7 | Seven more rows of `clients/expected.txt` |
