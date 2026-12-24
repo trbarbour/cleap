@@ -54,14 +54,17 @@ def instances : Nat → Expr → MetaM (List Txt)
     | .mdata _ e => instances n e
     | _ => return []
 
-/-- **What `V21Exact.sameRuns` leaves to convertibility**, on expressions: the pairs of `V30Runs.needs`, with their
-binders opened, so that Lean can be asked. `none` where it refuses by itself. -/
-def pairs (watch : Array Expr) : Nat → (a b : Expr) → MetaM (Option (List (Expr × Expr)))
-  | 0, _, _ => return none
-  | n + 1, a, b => do
+/-- **What `V21Exact.sameRuns` leaves to convertibility**, found on expressions: the pairs of `V30Runs.needs`, each as
+text with Lean's answer. `under` are the binders that were opened on the way: Lean is asked with them in scope, and
+in the text they are bound again. `none` where the walk refuses by itself. -/
+def pairs (watch : Array Expr) : Nat → (under : Array Expr) → (a b : Expr) →
+    MetaM (Option (List ((Txt × Txt) × Bool)))
+  | 0, _, _, _ => return none
+  | n + 1, under, a, b => do
     let (a, b) := (a.consumeMData, b.consumeMData)
     if a == b then return some []
-    if !V21Exact.mentionsAny watch a && !V21Exact.mentionsAny watch b then return some [(a, b)]
+    if !V21Exact.mentionsAny watch a && !V21Exact.mentionsAny watch b then
+      return some [((txt (a.abstract under), txt (b.abstract under)), ← isDefEq a b)]
     match a, b with
     | .app .., .app .. =>
       let f := a.getAppFn
@@ -71,10 +74,11 @@ def pairs (watch : Array Expr) : Nat → (a b : Expr) → MetaM (Option (List (E
         if (← isClass? (← inferType x)).isSome then
           unless x == y do return none
         else
-          let some l ← pairs watch n x y | return none
+          let some l ← pairs watch n under x y | return none
           all := all ++ l
       return some all
-    | .lam x t c _, .lam _ _ d _ => withLocalDeclD x t fun x => pairs watch n (c.instantiate1 x) (d.instantiate1 x)
+    | .lam x t c _, .lam _ _ d _ =>
+      withLocalDeclD x t fun x => pairs watch n (under.push x) (c.instantiate1 x) (d.instantiate1 x)
     | _, _ => return none
 
 /-! ## The equations -/
@@ -176,17 +180,16 @@ def Relation.text : Relation → String
   | .other b => s!"another text, which the old check {if b then "accepts" else "refuses"}"
 
 /-- **Whether the old check accepts arm `a` for `b`, and how many pairs it leaves to Lean.** It is asked itself, and so
-is its model, on the same two. An error where they part: the model and the walk over expressions list as many pairs,
-and `sameRuns` accepts exactly if Lean converts every one (`V30Runs.accepts_iff`). -/
+is its model, on the same two. An error where they part: the model has to ask for the very pairs that the walk over
+expressions finds, in their order, and with Lean's answers to these it has to accept exactly if `sameRuns` does. -/
 def Row.oldCheck (r : Row) (a b : Expr) : MetaM (Bool × Option Nat) := do
   let real ← V21Exact.sameRuns r.watch limit a b
-  let left ← pairs r.watch limit a b
-  let model := needs (← r.asks a b) limit (txt a) (txt b)
-  unless left.map (·.length) == model.map (·.length) do throwError "the model asks for other pairs"
-  let conv ← match left with
-    | some l => l.allM fun (a, b) => isDefEq a b
-    | none => pure false
-  unless conv == real do throwError "the model answers otherwise than the old check"
+  let left ← pairs r.watch limit #[] a b
+  let asks ← r.asks a b
+  let model := needs asks limit (txt a) (txt b)
+  unless left.map (·.map (·.1)) == model do throwError "the model asks for other pairs"
+  let conv (x y : Txt) : Bool := (left.getD []).any fun (p, yes) => p == (x, y) && yes
+  unless accepts asks conv limit (txt a) (txt b) == real do throwError "the model answers otherwise than the old check"
   return (real, left.map (·.length))
 
 /-- The relation of a row. -/

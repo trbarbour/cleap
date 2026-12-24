@@ -743,6 +743,24 @@ what the class writes: how many of its eight arms the old check refuses. -/
     declare (← edited [] es)
     return (← unitRows sameUnit fun r => return (← r.oldCheck r.old r.right).1).count false
 
+-- A pair under a binder, which mentions what is bound there: Lean is asked with the variable in scope, and the
+-- model's pair is the same one with the variable bound.
+/--
+info: true, some ([true]), true
+---
+info: true, some ([false]), false
+-/
+#guard_msgs in
+#eval show Term.TermElabM Unit from do
+  let watch := #[mkConst ``Nat.succ]
+  let [a, b, c] ← [← `(fun x : Nat => Nat.succ (id x)), ← `(fun x : Nat => Nat.succ x), ← `(fun x : Nat => Nat.succ 0)].mapM
+    (V24Evidence.elabClosed · (← inferType (mkConst ``Nat.succ))) | throwError "three terms"
+  let asks : V30Runs.Asks := ⟨(watch.map txt).contains, fun _ => false⟩
+  for b in [b, c] do
+    let left ← pairs watch limit #[] a b
+    logInfo m!"{left.map (·.map (·.1)) == V30Runs.needs asks limit (txt a) (txt b)}, {left.map (·.map (·.2))}, {
+      ← V21Exact.sameRuns watch limit a b}"
+
 /-! ## The axioms of the model's theorems -/
 
 /-- info: 'Cleap.Bridge.V30Runs.accepts_iff' depends on axioms: [propext] -/

@@ -92,7 +92,7 @@ Given 1, the types in the arm for `Nat.zero` convert. Given 2, the written arms 
 | Part of the argument | Kind |
 | --- | --- |
 | What the walk asks, what suffices for it, and that names don't matter | Proved, for the model (`propext` at most) |
-| The model answers as `sameRuns` does | Tested on the eight arms of the four units, three spellings, eight altered units and one with another instance |
+| The model asks Lean about the same pairs as `sameRuns`, and answers as it does | Tested on the eight arms of the four units, three spellings, eight altered units and one with another instance |
 | The written text and the equations differ only in the types of binders | Tested on every admitted unit |
 | The writer gives one text up to names | Tested on every admitted unit |
 | The kernel's typing of a direct obligation fixes the functions' types | An argument, not a proof in Lean |
