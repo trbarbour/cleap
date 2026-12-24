@@ -86,7 +86,7 @@ They take an argument and use `match`, so the reader refuses them. Their distinc
 
 ## 7. Findings
 
-- **An existing gap in the registration check.** `#registration_check` on a plain `@[logic] def c : Bool := false <|> true` reports `c.ctxR._sparseCasesOn_1.else_eq` as a declaration that nothing accounts for. My command has nothing to do with it: the same happens without it. The registration fixture of this step therefore uses a block without a choice. The rollback fixture has one. I changed no audit rule.
+- **`lake env lean FILE` isn't the build.** It leaves out the options of `lakefile.toml`, `backward.match.sparseCases = false` among them. With it `#registration_check` reports a lemma of Lean's (`_sparseCasesOn_1.else_eq`) on any `@[logic]` definition with a choice. In `lake build` nothing is left over, and the fixture is checked there.
 - **REP2's report still says that the labels are "taken as given"** when the term is a recovered one. That is right for that command, which can't know where its term came from.
 
 ## 8. Design choices that could have gone otherwise
@@ -99,8 +99,19 @@ They take an argument and use `match`, so the reader refuses them. Their distinc
 
 ## 9. Proposals
 
-None for production. If the reader is extended, `match` on a known pair comes first, once REP6's result is reviewed; the text language would need patterns, and C6 has the projections. The gap of section 7 needs a clause in the audit's rule, which is a change to a trusted check.
+None for production. If the reader is extended, `match` on a known pair comes first, once REP6's result is reviewed; the text language would need patterns, and C6 has the projections.
 
 ## 10. Commands and outcomes
 
-@@OUT@@
+Lean 4.36.0, four cores, 24 December, on `e9da3fd` plus this step.
+
+| Command | Outcome |
+| --- | --- |
+| `lake build --wfail` | passed, 1858 jobs, no warning |
+| `lake test` | passed: 37,399 declarations, no violations; the two uses of `Classical.choice` are those already on the exception list |
+| `lake exe coverage --repin`, then `lake exe coverage` | 6 new pin files, none changed; then passed: 36,699 pairs in 763 modules |
+| `lake exe inventory` | passed: 824 modules, no excepted edge |
+| `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `python3 scripts/value_readers.py`, `python3 scripts/gen-e3-company.py --check` | passed |
+| `scripts/test-checks.sh a` | passed |
+
+Left to CI: groups `b` and `c` of `scripts/test-checks.sh`, the integration scripts' self-tests and `mypy`. This step doesn't change those scripts.
