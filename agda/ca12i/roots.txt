@@ -1,0 +1,8 @@
+# Step CA12I: the core roots, for agda/caf2/run.sh roots. CA12I/Program is executable support: it reaches
+# Agda.Builtin.Strict through CA10F/Program and holds no proof. Paths under agda/.
+clients/CA12I/Agreement.agda
+clients/CA12I/Controls.agda
+clients/CA12I/Count.agda
+clients/CA12I/Descent.agda
+clients/CA12I/Equations.agda
+clients/CA12I/Workloads.agda
