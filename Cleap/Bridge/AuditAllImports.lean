@@ -346,6 +346,8 @@ import Cleap.Bridge.V26Tests
 import Cleap.Bridge.V27Runs
 import Cleap.Bridge.V27Tests
 import Cleap.Bridge.V27Write
+import Cleap.Bridge.V28Tests
+import Cleap.Bridge.V28Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
@@ -446,6 +448,7 @@ import Cleap.Tests.SortedAnswers
 import Cleap.Tests.StoreBuilt
 import Cleap.Tests.SumTo
 import Cleap.Tests.Surface
+import Cleap.Tests.TraceCount
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests

@@ -2,7 +2,7 @@
 
 24 December 2026 · Claude for Timothy Barbour · Brief `doc/TASK-I22.md` · Trace `doc/trace/I22.md`
 
-Part I22.1 landed first, as PR 411. Parts I22.2 and I22.3 share one pull request: both touch files near the root, so together they cost one rebuild for everyone and not two.
+Part I22.1 landed first, as PR 411. Parts I22.2 and I22.3 landed together, as PR 417: both touch files near the root, so together they cost one rebuild for everyone and not two.
 
 ## 1. Summary
 
@@ -51,14 +51,25 @@ An example that runs a search in the kernel needs the bodies of `Search`. Such e
 | `Equality` | `gsem` at both types, `Valuation.ofRoots` | `Sem.isValue`, `Sem.decodeWith` |
 
 - **`Passes` says once what every lifted function does with a choice, a failure, a hole, a guard and a cut.** It is a structure of five equations, so a law for a new lift is one line for each data constructor and one `Passes`. With it the four cases that every lemma on the unifier repeated are proved once.
-- **`import all` was tried for `Equality` and dropped.** With it, `simp` left 55 equations of hidden functions in the compiled public file, so an edit of a body would have rebuilt every client. `scripts/module_files.py` found them. The unifier's functions at numbers and Booleans have laws instead. At lists and pairs they have none, since nothing is proved about them.
+- **`import all` was tried for `Equality` and dropped.** With it, `simp` left 52 equations of hidden functions in the compiled public file, so an edit of a body would have rebuilt every client. `scripts/module_files.py` found them. The unifier's functions at numbers and Booleans have laws instead. At lists and pairs they have none, since nothing is proved about them.
 - **A cost of hiding:** `decide` on the equality of ground terms doesn't run in a client that is a module. No such client exists yet.
 
 ## 5. What an edit rebuilds (T1)
 
-*Being measured: a private proof, a public law and a private body of `Search`, before and after, each from a real rebuild. The table comes with this pull request's last commit, before it lands.*
+Each edit was made in a fresh copy of a fully built tree, on four cores with one build at a time. The first figure is what Lake built again. The second is the time of `lake build` and `lake test` together. All nine runs passed.
 
-What is certain already is the reason why no figure can be better yet. Lake builds a module again when a file that it read has changed. A client without a `module` header reads the private part of every module that it imports, so an edit of a hidden body still reaches it.
+| Edit | Before | After part 1 | After parts 2 and 3 |
+| --- | --- | --- | --- |
+| Private body in `Search` (`Flags.cut`) | 660 modules, 12 min 53 s | 655 modules, 12 min 01 s | 656 modules, 10 min 52 s |
+| Proof in `Meaning` (`Constraint.gate_value_if`) | 655 modules, 10 min 27 s | 655 modules, 12 min 18 s | 655 modules, 9 min 13 s |
+| Public law in `Meaning` (a hypothesis of the same theorem renamed) | 655 modules, 12 min 39 s | 655 modules, 13 min 09 s | 658 modules, 9 min 54 s |
+
+- **An edit of `Search` builds five modules fewer after part 1,** as the import lines said. After part 2 it is one more again, the new file `SearchExamples`.
+- **A new proof in `Meaning` no longer builds `Equality`.** That is the first module of the road that an edit passes by. The two test clients pass it by too. The total is the same, 655, because the new file `SearchExamples` took `Equality`'s place.
+- **A changed law builds everything above it,** as it must.
+- **I claim no saving of time.** Each run was made once, and runs that build the same modules differ by up to a third. The last column is the fastest in every row, but its runs were made one after another in one batch, and what was built doesn't explain the difference: `Equality` takes about a second.
+
+**Why no figure can be better yet.** Lake builds a module again when a file that it read has changed. A client without a `module` header reads the private part of every module that it imports, so an edit of a hidden body still reaches it. Such an edit passes by a file only when that file is a module, and so is every file between. The next one on the road is `WellScoped`.
 
 ## 6. Tests
 
