@@ -1,0 +1,635 @@
+# in which arm	name	module	kind	what the comparison says	the change that it is laid to	statements that reach it	claims among them
+both	"Array" "anyM" "loop"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "anyM" "loop"	1	1
+both	"Array" "binSearchAux" "_unary"	"Init" "Data" "Array" "BinSearch"	definition	convertible	"Array" "binSearchAux" "_unary"	0	0
+both	"Array" "eraseIdx" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "eraseIdx" "_unary"	0	0
+both	"Array" "mapM" "map" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "mapM" "map" "_unary"	2262	0
+both	"Array" "reverse" "loop" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "reverse" "loop" "_unary"	0	0
+both	"Array" "zipWithMAux" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "zipWithMAux" "_unary"	0	0
+both	"Audit" "Inventory" "exampleModules"	"Audit" "InventoryExamples"	definition	convertible	"Audit" "Inventory" "exampleModules"	0	0
+both	"Audit" "Inventory" "parseEntryFile"	"Audit" "Inventory"	definition	incomparable: the limit is reached	"Audit" "Inventory" "parseEntryFile"	0	0
+both	"Audit" "Registration" "localConstants"	"Audit" "RegistrationCheck"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Audit" "Types" "auditTypes"	"Audit" "Types"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Audit" "Types" "groupOf"	"Audit" "Types"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Audit" "Types" "proofLike"	"Audit" "Types"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"BaseIO" "toEIO"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"ByteArray" "validateUTF8" "go" "_unary"	"Init" "Data" "String" "Basic"	definition	convertible	"ByteArray" "validateUTF8" "go" "_unary"	0	0
+both	"Cleap" "Bridge" "A6Tests" "predictsFrom"	"Cleap" "Bridge" "A6Tests"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "AllocRec" "deep_length" "_f"	"Cleap" "Bridge" "RecSupply"	definition	convertible	"Cleap" "Bridge" "AllocRec" "deep_length" "_f"	0	0
+both	"Cleap" "Bridge" "Alts" "linSb_val" "_f"	"Cleap" "Bridge" "M7Alts"	definition	convertible	"Cleap" "Bridge" "Alts" "linSb_val" "_f"	0	0
+both	"Cleap" "Bridge" "AnyWitness" "dot_setAt" "_f"	"Cleap" "Bridge" "M7Any"	definition	convertible	"Cleap" "Bridge" "AnyWitness" "dot_setAt" "_f"	0	0
+both	"Cleap" "Bridge" "B6Tests" "fingerprint"	"Cleap" "Bridge" "B6Tests"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Cleap" "Bridge" "B7BindingSearch" "completesTheorems"	"Cleap" "Bridge" "B7BindingSearch"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "B7BindingSearch" "factsReached"	"Cleap" "Bridge" "B7BindingSearch"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "B8Bypass" "_aux_Cleap_Bridge_B8Bypass___elabRules_Cleap_Bridge_B8Bypass_command#unchanged__1"	"Cleap" "Bridge" "B8Bypass"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Cleap" "Bridge" "ChoicePick" "Alts" "asg_off" "_f"	"Cleap" "Bridge" "ChoicePick"	definition	convertible	"Cleap" "Bridge" "ChoicePick" "Alts" "asg_off" "_f"	0	0
+both	"Cleap" "Bridge" "ChoicePick" "Alts" "demanded_sub" "_f"	"Cleap" "Bridge" "ChoicePick"	definition	convertible	"Cleap" "Bridge" "ChoicePick" "Alts" "demanded_sub" "_f"	0	0
+both	"Cleap" "Bridge" "Diff" "trace_walk" "_f"	"Cleap" "Bridge" "M8Diff"	definition	convertible	"Cleap" "Bridge" "Diff" "trace_walk" "_f"	0	0
+both	"Cleap" "Bridge" "Diff" "walk_le" "_f"	"Cleap" "Bridge" "M8Diff"	definition	convertible	"Cleap" "Bridge" "Diff" "walk_le" "_f"	0	0
+both	"Cleap" "Bridge" "E3Census" "census"	"Cleap" "Bridge" "E3Census"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "E3Census" "censusHere"	"Cleap" "Bridge" "E3Census"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "E3Isolation" "v5"	"Cleap" "Bridge" "E3Isolation"	definition	different	"Cleap" "Bridge" "E3Isolation" "v5"	0	0
+both	"Cleap" "Bridge" "E3Isolation" "v7"	"Cleap" "Bridge" "E3Isolation"	definition	different	"Cleap" "Bridge" "E3Isolation" "v7"	0	0
+both	"Cleap" "Bridge" "E8Rollback" "exported"	"Cleap" "Bridge" "E8Rollback"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Cleap" "Bridge" "Extract" "checkedOf"	"Cleap" "Bridge" "Extract"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "G15Atom" "linVal_eq_postedNums" "_f"	"Cleap" "Bridge" "G15Atom"	definition	convertible	"Cleap" "Bridge" "G15Atom" "linVal_eq_postedNums" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "dot_addAt" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "dot_addAt" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "dot_mono" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "dot_mono" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "lift_le" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "lift_le" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "sumIx_split" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "sumIx_split" "_f"	0	0
+both	"Cleap" "Bridge" "NEG3Complement" "Lin" "meetAll_holds" "_f"	"Cleap" "Bridge" "AbsRules"	definition	convertible	"Cleap" "Bridge" "NEG3Complement" "Lin" "meetAll_holds" "_f"	0	0
+both	"Cleap" "Bridge" "NegTable" "firstPerRoot_roots" "_f"	"Cleap" "Bridge" "NegTable"	definition	convertible	"Cleap" "Bridge" "NegTable" "firstPerRoot_roots" "_f"	0	0
+both	"Cleap" "Bridge" "NegTable" "isTotal_iff" "_f"	"Cleap" "Bridge" "NegTable"	definition	convertible	"Cleap" "Bridge" "NegTable" "isTotal_iff" "_f"	0	0
+rebuilt	"Cleap" "Bridge" "NegTable" "valText"	"Cleap" "Bridge" "NegTable"	definition	different	"Cleap" "Bridge" "NegTable" "valText"	0	0
+frozen	"Cleap" "Bridge" "NegTable" "valText" "natText" "_unary"	"Cleap" "Bridge" "NegTable"	definition	different	"Cleap" "Bridge" "NegTable" "valText" "natText" "_unary"	2	0
+both	"Cleap" "Bridge" "P6Client" "completesUsers"	"Cleap" "Bridge" "P6Client"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "P6Client" "reachPath"	"Cleap" "Bridge" "P6Client"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Cleap" "Bridge" "PVal" "pval_caseL" "_f"	"Cleap" "Bridge" "PVal"	definition	convertible	"Cleap" "Bridge" "PVal" "pval_caseL" "_f"	0	0
+both	"Cleap" "Bridge" "PVal" "pval_iff" "_f"	"Cleap" "Bridge" "PVal"	definition	convertible	"Cleap" "Bridge" "PVal" "pval_iff" "_f"	0	0
+both	"Cleap" "Bridge" "ProdDiamond" "prodModules"	"Cleap" "Bridge" "ProdDiamond"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "Regions" "choices_assign_nil" "_f"	"Cleap" "Bridge" "Regions"	definition	convertible	"Cleap" "Bridge" "Regions" "choices_assign_nil" "_f"	0	0
+both	"Cleap" "Bridge" "SumFibre" "aff_linVal" "_f"	"Cleap" "Bridge" "M5Fibre"	definition	convertible	"Cleap" "Bridge" "SumFibre" "aff_linVal" "_f"	0	0
+both	"Cleap" "Bridge" "SumFibre" "coversFrom_spec" "_f"	"Cleap" "Bridge" "M5Fibre"	definition	convertible	"Cleap" "Bridge" "SumFibre" "coversFrom_spec" "_f"	0	0
+both	"Cleap" "Bridge" "SumOne" "aff_linVal" "_f"	"Cleap" "Bridge" "M7One"	definition	convertible	"Cleap" "Bridge" "SumOne" "aff_linVal" "_f"	0	0
+both	"Cleap" "Bridge" "V21Read" "addCtx"	"Cleap" "Bridge" "V21Read"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "V21Read" "addOp"	"Cleap" "Bridge" "V21Read"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "V22Read" "addOp"	"Cleap" "Bridge" "V22Read"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "V22Read" "readStep"	"Cleap" "Bridge" "V22Read"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "V24Exception" "spawn"	"Cleap" "Bridge" "V24Exception"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Bridge" "WitnessLaw" "split_coeff" "_f"	"Cleap" "Bridge" "WitnessLaw"	definition	convertible	"Cleap" "Bridge" "WitnessLaw" "split_coeff" "_f"	0	0
+both	"Cleap" "Bridge" "WitnessLaw" "split_yreads" "_f"	"Cleap" "Bridge" "WitnessLaw"	definition	convertible	"Cleap" "Bridge" "WitnessLaw" "split_yreads" "_f"	0	0
+both	"Cleap" "Meta" "Inventory" "bridgeModules"	"Audit" "Library"	definition	convertible	"Cleap" "Meta" "Inventory" "bridgeModules"	0	0
+both	"Cleap" "Meta" "Inventory" "generatorModules"	"Audit" "Library"	definition	convertible	"Cleap" "Meta" "Inventory" "generatorModules"	0	0
+both	"Cleap" "Meta" "Inventory" "runtimeModules"	"Audit" "Library"	definition	convertible	"Cleap" "Meta" "Inventory" "runtimeModules"	0	0
+both	"Cleap" "Meta" "PairGen" "G3Policy" "checker"	"Cleap" "Meta" "PairTarget"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "PairGen" "closeLam"	"Cleap" "Meta" "PairTarget"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "PairGen" "normalForm"	"Cleap" "Meta" "PairTarget"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "PairGen" "stepRefS"	"Cleap" "Meta" "PairTarget"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "Provider" "firstConsumer?"	"Cleap" "Meta" "Provider"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Cleap" "Meta" "argAW" "go" "_unary"	"Cleap" "Meta" "Alts"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	4	0
+both	"Cleap" "Meta" "argPred" "go" "_unary"	"Cleap" "Meta" "Goodness"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	4	0
+both	"Cleap" "Meta" "argTyped" "go" "_unary"	"Cleap" "Meta" "Typing"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	4	0
+both	"Cleap" "Meta" "cleanName"	"Cleap" "Meta" "Types"	definition	incomparable: the limit is reached	"Cleap" "Meta" "cleanName"	0	0
+both	"Cleap" "Meta" "gateBypasses"	"Cleap" "Meta" "CountGate"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "gateConsumers"	"Cleap" "Meta" "CountGate"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "hiddenBodies"	"Cleap" "Meta" "Body"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Cleap" "Meta" "instancesWithScope"	"Cleap" "Meta" "Capability"	definition	incomparable: the constructor Lean.Meta.Instances.mk is changed	"Lean" "Meta" "Instances"	0	0
+both	"Cleap" "Meta" "localsOf"	"Cleap" "Meta" "CaseTree"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Cleap" "Meta" "preconditionOf" "go" "_f"	"Cleap" "Meta" "Lift"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "preconditionOf" "go" "_sunfold"	"Cleap" "Meta" "Lift"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Meta" "withAWHyps" "go" "_unary"	"Cleap" "Meta" "Alts"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	2	0
+both	"Cleap" "Meta" "withKeysHyps" "go" "_unary"	"Cleap" "Meta" "Keys"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	2	0
+both	"Cleap" "Meta" "withKeysHypsExt" "go" "_unary"	"Cleap" "Meta" "Keys"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	2	0
+both	"Cleap" "Meta" "withPredHyps" "go" "_unary"	"Cleap" "Meta" "Goodness"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	2	0
+both	"Cleap" "Meta" "withTypedHyps" "go" "_unary"	"Cleap" "Meta" "Typing"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	2	0
+both	"Cleap" "Tests" "BodyUses" "measureA" "_mutual"	"Cleap" "Tests" "BodyUses"	definition	different	"Cleap" "Tests" "BodyUses" "measureA" "_mutual"	3	0
+both	"Cleap" "Tests" "BodyUses" "onPair" "_unary"	"Cleap" "Tests" "BodyUses"	definition	different	"Cleap" "Tests" "BodyUses" "onPair" "_unary"	2	0
+both	"Cleap" "Tests" "E7Shape" "prodShapeInstances"	"Cleap" "Tests" "E7Shape"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Cleap" "Tests" "Negation" "Check" "declsOf"	"Cleap" "Tests" "Negation"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"EIO" "adapt"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"EIO" "toBaseIO"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	16	0
+both	"EST"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	1963	0
+both	"EST" "Out" "casesOn"	"Init" "System" "ST"	definition	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	22	0
+both	"EST" "Out" "error"	"Init" "System" "ST"	constructor	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	1963	0
+both	"EST" "Out" "ok"	"Init" "System" "ST"	constructor	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	1963	0
+both	"EST" "Out" "rec"	"Init" "System" "ST"	recursor	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	1963	0
+both	"EST" "bind"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	22	0
+both	"EST" "pure"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	22	0
+both	"EST" "throw"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"EST" "tryCatch"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"IO" "instMonadLiftSTRealWorldBaseIO"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"IO" "instMonadLiftSTRealWorldBaseIO" "match_1"	"Init" "System" "IO"	definition	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	17	0
+both	"IO" "setStderr"	"Init" "System" "IO"	opaque	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"IO" "setStdin"	"Init" "System" "IO"	opaque	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"IO" "setStdout"	"Init" "System" "IO"	opaque	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"KicsLean" "Bool" "L" "knownG_complete" "_f"	"KicsLean" "RigidProofs"	definition	convertible	"KicsLean" "Bool" "L" "knownG_complete" "_f"	0	0
+both	"KicsLean" "Bool" "L" "probe_congr" "_f"	"KicsLean" "Accumulated"	definition	convertible	"KicsLean" "Bool" "L" "probe_congr" "_f"	0	0
+both	"KicsLean" "Bool" "L" "unifyConst_outcome" "_f"	"KicsLean" "Equality"	definition	convertible	"KicsLean" "Bool" "L" "unifyConst_outcome" "_f"	0	0
+both	"KicsLean" "DecisionMap" "anyBelow_true" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "anyBelow_true" "_f"	0	0
+both	"KicsLean" "DecisionMap" "bindingTestFrom_inconsistent" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "bindingTestFrom_inconsistent" "_f"	0	0
+both	"KicsLean" "DecisionMap" "build_stable" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "build_stable" "_f"	0	0
+both	"KicsLean" "DecisionMap" "occursF_stable" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "occursF_stable" "_f"	0	0
+both	"KicsLean" "DecisionMap" "reachB_sound" "_f"	"KicsLean" "WellScoped"	definition	convertible	"KicsLean" "DecisionMap" "reachB_sound" "_f"	0	0
+both	"KicsLean" "DecisionMap" "scopedInB_sound" "_f"	"KicsLean" "WellScoped"	definition	convertible	"KicsLean" "DecisionMap" "scopedInB_sound" "_f"	0	0
+both	"KicsLean" "ID" "depth_it" "_f"	"KicsLean" "Grounding"	definition	convertible	"KicsLean" "ID" "depth_it" "_f"	0	0
+both	"KicsLean" "IVal" "decode_spec" "_f"	"KicsLean" "SortedModel"	definition	convertible	"KicsLean" "IVal" "decode_spec" "_f"	0	0
+both	"KicsLean" "LinAtom" "length_addC_le" "_f"	"KicsLean" "AtomTheory"	definition	convertible	"KicsLean" "LinAtom" "length_addC_le" "_f"	0	0
+both	"KicsLean" "LinAtom" "linOf_width" "_f"	"KicsLean" "AtomTheory"	definition	convertible	"KicsLean" "LinAtom" "linOf_width" "_f"	0	0
+both	"KicsLean" "LinAtom" "sumRead_some" "_f"	"KicsLean" "AtomTheory"	definition	convertible	"KicsLean" "LinAtom" "sumRead_some" "_f"	0	0
+both	"KicsLean" "Linear" "addBinds_chain" "_f"	"KicsLean" "ExactStore"	definition	convertible	"KicsLean" "Linear" "addBinds_chain" "_f"	0	0
+both	"KicsLean" "Linear" "chain_nat" "_f"	"KicsLean" "ExactStore"	definition	convertible	"KicsLean" "Linear" "chain_nat" "_f"	0	0
+both	"KicsLean" "Linear" "chain_scoped" "_f"	"KicsLean" "ExactStore"	definition	convertible	"KicsLean" "Linear" "chain_scoped" "_f"	0	0
+both	"KicsLean" "Linear" "combine_sound" "_f"	"KicsLean" "Linear"	definition	convertible	"KicsLean" "Linear" "combine_sound" "_f"	0	0
+both	"KicsLean" "Linear" "dot_addC" "_f"	"KicsLean" "Linear"	definition	convertible	"KicsLean" "Linear" "dot_addC" "_f"	0	0
+both	"KicsLean" "Linear" "mem_chainF" "_f"	"KicsLean" "StoreBuilt"	definition	convertible	"KicsLean" "Linear" "mem_chainF" "_f"	0	0
+both	"KicsLean" "Linear" "numeral_sound" "_f"	"KicsLean" "Constrained"	definition	convertible	"KicsLean" "Linear" "numeral_sound" "_f"	0	0
+both	"KicsLean" "Linear" "solveW_extends" "_f"	"KicsLean" "Solver"	definition	convertible	"KicsLean" "Linear" "solveW_extends" "_f"	0	0
+both	"KicsLean" "Linear" "solveW_leaves_le" "_f"	"KicsLean" "Solver"	definition	convertible	"KicsLean" "Linear" "solveW_leaves_le" "_f"	0	0
+both	"KicsLean" "Linear" "solveW_model_sound" "_f"	"KicsLean" "Solver"	definition	convertible	"KicsLean" "Linear" "solveW_model_sound" "_f"	0	0
+both	"KicsLean" "N" "L" "decode_inj" "_f"	"KicsLean" "Equality"	definition	convertible	"KicsLean" "N" "L" "decode_inj" "_f"	0	0
+both	"KicsLean" "N" "L" "posts_sub_guards" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "N" "L" "posts_sub_guards" "_f"	0	0
+both	"KicsLean" "N" "L" "posts_sub_guards" "match_1_16"	"KicsLean" "Derive"	definition	different	"KicsLean" "N" "L" "posts_sub_guards" "match_1_16"	0	0
+both	"KicsLean" "N" "L" "probe_congr" "_f"	"KicsLean" "Accumulated"	definition	convertible	"KicsLean" "N" "L" "probe_congr" "_f"	0	0
+both	"KicsLean" "N" "L" "resolve_agree" "_f"	"KicsLean" "Agreement"	definition	convertible	"KicsLean" "N" "L" "resolve_agree" "_f"	0	0
+both	"KicsLean" "N" "L" "unifyZero_outcome" "_f"	"KicsLean" "Equality"	definition	convertible	"KicsLean" "N" "L" "unifyZero_outcome" "_f"	0	0
+both	"KicsLean" "Tests" "Milestone" "sem_of_toNat" "_f"	"KicsLean" "ReferenceMilestone"	definition	convertible	"KicsLean" "Tests" "Milestone" "sem_of_toNat" "_f"	0	0
+both	"KicsLean" "TypeCode" "field_ctors" "match_1_10"	"KicsLean" "Sorts"	definition	different	"KicsLean" "TypeCode" "field_ctors" "match_1_10"	0	0
+both	"KicsLean" "TypeCode" "field_ctors" "match_1_6"	"KicsLean" "Sorts"	definition	different	"KicsLean" "TypeCode" "field_ctors" "match_1_6"	0	0
+both	"KicsLean" "TypeCode" "field_ctors" "match_1_8"	"KicsLean" "Sorts"	definition	different	"KicsLean" "TypeCode" "field_ctors" "match_1_8"	0	0
+both	"KicsLean" "addAliasF_same" "_f"	"KicsLean" "Agreement"	definition	convertible	"KicsLean" "addAliasF_same" "_f"	0	0
+both	"KicsLean" "addT_fst" "_f"	"KicsLean" "Cost"	definition	convertible	"KicsLean" "addT_fst" "_f"	0	0
+both	"KicsLean" "bfs_front" "_f"	"KicsLean" "Levels"	definition	convertible	"KicsLean" "bfs_front" "_f"	0	0
+both	"KicsLean" "bfs_levels_state" "_f"	"KicsLean" "Levels"	definition	convertible	"KicsLean" "bfs_levels_state" "_f"	0	0
+both	"KicsLean" "branchMaps_compatible" "_f"	"KicsLean" "Sorts"	definition	convertible	"KicsLean" "branchMaps_compatible" "_f"	0	0
+both	"KicsLean" "branchMaps_wellScoped" "_f"	"KicsLean" "Completeness"	definition	convertible	"KicsLean" "branchMaps_wellScoped" "_f"	0	0
+both	"KicsLean" "chain_lookup_ge" "_f"	"KicsLean" "Grounding"	definition	convertible	"KicsLean" "chain_lookup_ge" "_f"	0	0
+both	"KicsLean" "chain_lookup_lt" "_f"	"KicsLean" "Grounding"	definition	convertible	"KicsLean" "chain_lookup_lt" "_f"	0	0
+both	"KicsLean" "depth_lt" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "depth_lt" "_f"	0	0
+both	"KicsLean" "flatten_cut" "_f"	"KicsLean" "ParallelTasks"	definition	convertible	"KicsLean" "flatten_cut" "_f"	0	0
+both	"KicsLean" "gbfs_front" "_f"	"KicsLean" "LocalDiscovery"	definition	convertible	"KicsLean" "gbfs_front" "_f"	0	0
+both	"KicsLean" "gbfs_levels_state" "_f"	"KicsLean" "LocalDiscovery"	definition	convertible	"KicsLean" "gbfs_levels_state" "_f"	0	0
+both	"KicsLean" "glevel_weight" "_f"	"KicsLean" "BranchPar"	definition	convertible	"KicsLean" "glevel_weight" "_f"	0	0
+both	"KicsLean" "glevels_length_le" "_f"	"KicsLean" "LocalDiscovery"	definition	convertible	"KicsLean" "glevels_length_le" "_f"	0	0
+both	"KicsLean" "linOps_outcome" "_f"	"KicsLean" "AtomGuard"	definition	convertible	"KicsLean" "linOps_outcome" "_f"	0	0
+both	"KicsLean" "mem_branchMaps" "_f"	"KicsLean" "Completeness"	definition	convertible	"KicsLean" "mem_branchMaps" "_f"	0	0
+both	"KicsLean" "posF_arg" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "posF_arg" "_f"	0	0
+both	"KicsLean" "posF_succ_sub" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "posF_succ_sub" "_f"	0	0
+both	"KicsLean" "prefixUpTo_some" "_f"	"KicsLean" "Parallel"	definition	convertible	"KicsLean" "prefixUpTo_some" "_f"	0	0
+both	"KicsLean" "prepareRefs_spec" "_f"	"KicsLean" "Prepare"	definition	convertible	"KicsLean" "prepareRefs_spec" "_f"	0	0
+both	"KicsLean" "pruneInv_le" "_f"	"KicsLean" "Counters"	definition	convertible	"KicsLean" "pruneInv_le" "_f"	0	0
+both	"KicsLean" "prune_weight" "_f"	"KicsLean" "BranchPrune"	definition	convertible	"KicsLean" "prune_weight" "_f"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_10"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_10"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_12"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_12"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_14"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_14"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_16"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_16"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_18"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_18"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_20"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_20"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_22"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_22"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_24"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_24"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_8"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_8"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_10"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_10"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_12"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_12"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_14"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_14"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_16"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_16"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_18"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_18"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_20"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_20"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_22"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_22"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_24"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_24"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_4"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_4"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_6"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_6"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_8"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_8"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_10"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_10"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_12"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_12"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_14"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_14"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_16"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_16"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_18"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_18"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_20"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_20"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_22"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_22"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_24"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_24"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_4"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_4"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_6"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_6"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_8"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_8"	0	0
+both	"KicsLean" "sbuild_stable" "_f"	"KicsLean" "SortedModel"	definition	convertible	"KicsLean" "sbuild_stable" "_f"	0	0
+both	"KicsLean" "sbuild_wellTyped" "_f"	"KicsLean" "SortedModel"	definition	convertible	"KicsLean" "sbuild_wellTyped" "_f"	0	0
+both	"KicsLean" "searchIStages_const" "_f"	"KicsLean" "IndexedRounds"	definition	convertible	"KicsLean" "searchIStages_const" "_f"	0	0
+both	"KicsLean" "searchIStages_last" "_f"	"KicsLean" "IndexedRounds"	definition	convertible	"KicsLean" "searchIStages_last" "_f"	0	0
+both	"KicsLean" "searchIStages_witness" "_f"	"KicsLean" "IndexedRounds"	definition	convertible	"KicsLean" "searchIStages_witness" "_f"	0	0
+both	"KicsLean" "searchPStages_first" "_f"	"KicsLean" "BranchRounds"	definition	convertible	"KicsLean" "searchPStages_first" "_f"	0	0
+both	"KicsLean" "searchPStages_last" "_f"	"KicsLean" "BranchRounds"	definition	convertible	"KicsLean" "searchPStages_last" "_f"	0	0
+both	"KicsLean" "searchPStages_spent_le" "_f"	"KicsLean" "BranchRounds"	definition	convertible	"KicsLean" "searchPStages_spent_le" "_f"	0	0
+both	"KicsLean" "searchRounds_append" "_f"	"KicsLean" "CapsuleCount"	definition	convertible	"KicsLean" "searchRounds_append" "_f"	0	0
+both	"KicsLean" "searchRounds_eq_searchStages" "_f"	"KicsLean" "Fair"	definition	convertible	"KicsLean" "searchRounds_eq_searchStages" "_f"	0	0
+both	"KicsLean" "searchRounds_last" "_f"	"KicsLean" "CapsuleCount"	definition	convertible	"KicsLean" "searchRounds_last" "_f"	0	0
+both	"KicsLean" "visited_levels" "_f"	"KicsLean" "Parallel"	definition	convertible	"KicsLean" "visited_levels" "_f"	0	0
+both	"KicsLean" "width_succ" "_f"	"KicsLean" "Levels"	definition	convertible	"KicsLean" "width_succ" "_f"	0	0
+both	"Lean" "CollectFVars" "State"	"Lean" "Util" "CollectFVars"	type	incomparable: the type Lean.CollectFVars.State is changed	"Lean" "CollectFVars" "State"	0	0
+both	"Lean" "CollectFVars" "State" "rec"	"Lean" "Util" "CollectFVars"	recursor	incomparable: the type Lean.CollectFVars.State is changed	"Lean" "CollectFVars" "State"	0	0
+both	"Lean" "CollectFVars" "instInhabitedState"	"Lean" "Util" "CollectFVars"	definition	incomparable: the type Lean.CollectFVars.State is changed	"Lean" "CollectFVars" "State"	0	0
+both	"Lean" "CollectMVars" "State"	"Lean" "Util" "CollectMVars"	type	incomparable: the type Lean.CollectMVars.State is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "CollectMVars" "State" "rec"	"Lean" "Util" "CollectMVars"	recursor	incomparable: the type Lean.CollectMVars.State is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "CollectMVars" "State" "result"	"Lean" "Util" "CollectMVars"	definition	incomparable: the type Lean.CollectMVars.State is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "ConstMap"	"Lean" "ConstMap"	type	different	"Lean" "ConstMap"	2101	0
+both	"Lean" "Core" "Context" "isRecordingDeps"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	17	0
+both	"Lean" "Core" "Context" "mk"	"Lean" "CoreM"	constructor	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	1223	0
+both	"Lean" "Core" "Context" "rec"	"Lean" "CoreM"	recursor	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	1223	0
+both	"Lean" "Core" "Context" "setOptions"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "CoreM" "toIO"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "instMonadOptionsCoreM" "checkedOptions"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	17	0
+both	"Lean" "Core" "instMonadRecDepthCoreM"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "instMonadRefCoreM"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	17	0
+both	"Lean" "Core" "instMonadWithOptionsCoreM" "reportViolation"	"Lean" "CoreM"	definition	convertible	"Lean" "Core" "instMonadWithOptionsCoreM" "reportViolation"	0	0
+both	"Lean" "Core" "withFreshMacroScope"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	17	0
+both	"Lean" "Core" "withOptionsUnrestricted"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "wrapAsync"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Doc" "DocM" "exec"	"Lean" "Elab" "DocString"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Doc" "Parser" "BlockCtxt" "forDocString"	"Lean" "DocString" "Parser"	definition	different	"Lean" "Doc" "Parser" "BlockCtxt" "forDocString"	0	0
+both	"Lean" "Doc" "Parser" "documentKinds"	"Lean" "DocString" "Parser"	definition	convertible	"Lean" "Doc" "Parser" "documentKinds"	0	0
+both	"Lean" "Doc" "instMonadLiftTermElabMDocM" "_private_1"	"Lean" "Elab" "DocString"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Attribute" "mk"	"Lean" "Elab" "Attributes"	constructor	incomparable: the constructor Lean.Elab.Attribute.mk is changed	"Lean" "Elab" "Attribute"	275	0
+both	"Lean" "Elab" "Attribute" "rec"	"Lean" "Elab" "Attributes"	recursor	incomparable: the constructor Lean.Elab.Attribute.mk is changed	"Lean" "Elab" "Attribute"	275	0
+both	"Lean" "Elab" "Command" "Context" "mk"	"Lean" "Elab" "Command"	constructor	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	316	0
+both	"Lean" "Elab" "Command" "Context" "rec"	"Lean" "Elab" "Command"	recursor	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	316	0
+both	"Lean" "Elab" "Command" "elabCommandTopLevel"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Command" "instMonadRefCommandElabM"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Command" "liftTermElabM"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Command" "mkMetaContext"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Elab" "Command" "withFreshMacroScope"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Command" "withInitQuotContext"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Command" "wrapAsync"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Eqns" "deltaLHS"	"Lean" "Elab" "PreDefinition" "EqnsUtils"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Elab" "Mutual" "addPreDefsFromUnary"	"Lean" "Elab" "PreDefinition" "Mutual"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Structural" "addSmartUnfoldingDef"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Structural" "addSmartUnfoldingDefAux"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Elab" "Structural" "registerEqnsInfo"	"Lean" "Elab" "PreDefinition" "Structural" "Eqns"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Elab" "Structural" "structuralRecursion"	"Lean" "Elab" "PreDefinition" "Structural" "Main"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Tactic" "run"	"Lean" "Elab" "Tactic" "Basic"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "Context" "fixedTermElabs"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "Context" "mk"	"Lean" "Elab" "Term" "TermElabM"	constructor	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	274	0
+both	"Lean" "Elab" "Term" "Context" "rec"	"Lean" "Elab" "Term" "TermElabM"	recursor	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	274	0
+both	"Lean" "Elab" "Term" "SavedContext" "mk"	"Lean" "Elab" "Term" "TermElabM"	constructor	incomparable: the constructor Lean.Elab.Term.SavedContext.mk is changed	"Lean" "Elab" "Term" "SavedContext"	274	0
+both	"Lean" "Elab" "Term" "SavedContext" "rec"	"Lean" "Elab" "Term" "TermElabM"	recursor	incomparable: the constructor Lean.Elab.Term.SavedContext.mk is changed	"Lean" "Elab" "Term" "SavedContext"	274	0
+both	"Lean" "Elab" "Term" "State" "mk"	"Lean" "Elab" "Term" "TermElabM"	constructor	incomparable: the constructor Lean.Elab.Term.State.mk is changed	"Lean" "Elab" "Term" "State"	274	0
+both	"Lean" "Elab" "Term" "State" "rec"	"Lean" "Elab" "Term" "TermElabM"	recursor	incomparable: the constructor Lean.Elab.Term.State.mk is changed	"Lean" "Elab" "Term" "State"	274	0
+both	"Lean" "Elab" "Term" "TermElabM" "run"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "TermElabM" "run'"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "forEachExprWithExposedLevelMVars"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "instMonadMacroAdapterTermElabM"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "registerSyntheticMVar"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "setElabConfig"	"Lean" "Elab" "Config"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Elab" "Term" "withDeclName"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "withoutErrToSorryImp"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "WF" "GuessLex" "evalRecCall"	"Lean" "Elab" "PreDefinition" "WF" "GuessLex"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Elab" "WF" "mkFix"	"Lean" "Elab" "PreDefinition" "WF" "Fix"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "WF" "solveDecreasingGoals"	"Lean" "Elab" "PreDefinition" "WF" "Fix"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Elab" "elabAttr"	"Lean" "Elab" "Attributes"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Environment" "PromiseCheckedResult" "commitChecked"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Environment" "addDeclCore"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Environment" "containsOnBranch"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Environment" "enableRealizationsForConst"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Environment" "find?"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Environment" "findAsync?"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	12	0
+both	"Lean" "Environment" "findConstVal?"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	10	0
+both	"Lean" "Environment" "getModuleIdxFor?"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	12	0
+both	"Lean" "Environment" "hasUnsafe"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Environment" "realizeConst"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Environment" "setSynthCache"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	0	0
+both	"Lean" "Environment" "synthCache"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	0	0
+both	"Lean" "Expr" "Data" "hash"	"Lean" "Expr"	definition	different	"Lean" "Expr" "Data" "hash"	1157	0
+both	"Lean" "Expr" "appArg!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "appArg!"	8	0
+both	"Lean" "Expr" "appFn!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "appFn!"	8	0
+both	"Lean" "Expr" "bindingBody!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "bindingBody!"	0	0
+both	"Lean" "Expr" "bindingDomain!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "bindingDomain!"	0	0
+both	"Lean" "Expr" "bindingName!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "bindingName!"	0	0
+both	"Lean" "Expr" "constLevels!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "constLevels!"	0	0
+both	"Lean" "Expr" "constName!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "constName!"	0	0
+both	"Lean" "Expr" "data" "_f"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "fvarId!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "fvarId!"	16	0
+both	"Lean" "Expr" "getRevArg!" "_f"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "getRevArg!" "_f"	16	0
+both	"Lean" "Expr" "hash"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "instantiateLevelParams"	"Lean" "Util" "InstantiateLevelParams"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	10	0
+both	"Lean" "Expr" "mdataExpr!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "mdataExpr!"	0	0
+both	"Lean" "Expr" "mkData"	"Lean" "Expr"	opaque	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "mkDataForBinder"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "mkDataForLet"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "mvarId!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "mvarId!"	12	0
+both	"Lean" "Expr" "projExpr!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "projExpr!"	0	0
+both	"Lean" "Expr" "projIdx!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "projIdx!"	0	0
+both	"Lean" "Expr" "sortLevel!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "sortLevel!"	0	0
+both	"Lean" "Expr" "toCtorIfLit"	"Lean" "Meta" "WHNF"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Expr" "updateApp!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateApp!"	0	0
+both	"Lean" "Expr" "updateConst!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateConst!"	0	0
+both	"Lean" "Expr" "updateForall!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateForall!"	0	0
+both	"Lean" "Expr" "updateForallE!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateForallE!"	0	0
+both	"Lean" "Expr" "updateLambda!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLambda!"	0	0
+both	"Lean" "Expr" "updateLambdaE!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLambdaE!"	0	0
+both	"Lean" "Expr" "updateLet!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLet!"	0	0
+both	"Lean" "Expr" "updateLetE!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLetE!"	0	0
+both	"Lean" "Expr" "updateMData!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateMData!"	0	0
+both	"Lean" "Expr" "updateProj!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateProj!"	0	0
+both	"Lean" "Expr" "updateSort!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateSort!"	0	0
+both	"Lean" "Json" "Parser" "any"	"Lean" "Data" "Json" "Parser"	definition	incomparable: the opaque is changed	"Lean" "Json" "Parser" "anyCore"	0	0
+both	"Lean" "Json" "Parser" "anyCore"	"Lean" "Data" "Json" "Parser"	opaque	incomparable: the opaque is changed	"Lean" "Json" "Parser" "anyCore"	0	0
+both	"Lean" "Kernel" "Environment" "_sizeOf_1"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	12	0
+both	"Lean" "Kernel" "Environment" "enableDiag"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Kernel" "Environment" "find?"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Kernel" "Environment" "rec"	"Lean" "Environment"	recursor	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	2101	0
+both	"Lean" "Kernel" "Environment" "resetDiag"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Kernel" "Environment" "setDiagnostics"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Literal" "hash"	"Lean" "Expr"	definition	different	"Lean" "Literal" "hash"	1158	0
+both	"Lean" "MVarId" "assign"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MVarId" "clear"	"Lean" "Meta" "Tactic" "Clear"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "MapDeclarationExtension" "contains"	"Lean" "EnvExtension"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "MapDeclarationExtension" "find?"	"Lean" "EnvExtension"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "MapDeclarationExtension" "insert"	"Lean" "EnvExtension"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "MessageData" "ofConst"	"Lean" "PrettyPrinter"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "pack"	"Lean" "Meta" "ArgsPacker"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "packType"	"Lean" "Meta" "ArgsPacker"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "uncurryND"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "uncurryWithType"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "unpack"	"Lean" "Meta" "ArgsPacker"	opaque	different	"Lean" "Meta" "ArgsPacker" "Mutual" "unpack"	0	0
+both	"Lean" "Meta" "ArgsPacker" "curryProj"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "pack"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "ArgsPacker" "unpack"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the limit is reached	"Lean" "Meta" "ArgsPacker" "unpack"	0	0
+both	"Lean" "Meta" "Cache" "casesOn"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Meta.Cache.mk is changed	"Lean" "Meta" "Cache"	0	0
+both	"Lean" "Meta" "Cache" "mk"	"Lean" "Meta" "Basic"	constructor	incomparable: the constructor Lean.Meta.Cache.mk is changed	"Lean" "Meta" "Cache"	1152	0
+both	"Lean" "Meta" "Cache" "rec"	"Lean" "Meta" "Basic"	recursor	incomparable: the constructor Lean.Meta.Cache.mk is changed	"Lean" "Meta" "Cache"	1152	0
+both	"Lean" "Meta" "Config" "mk"	"Lean" "Meta" "Basic"	constructor	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	1152	0
+both	"Lean" "Meta" "Config" "rec"	"Lean" "Meta" "Basic"	recursor	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	1152	0
+both	"Lean" "Meta" "ConfigWithKey" "setTransparency"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "ConfigWithKey" "withCanUnfoldAtMatcherPred"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "DiscrTree" "Trie"	"Lean" "Meta" "DiscrTree" "Types"	type	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "casesOn"	"Lean" "Meta" "DiscrTree" "Types"	definition	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "nodeValues"	"Lean" "Meta" "DiscrTree" "Util"	definition	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec_1"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec_2"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec_3"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "getMatchLiberal"	"Lean" "Meta" "DiscrTree" "Main"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "DiscrTree" "getUnify"	"Lean" "Meta" "DiscrTree" "Main"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "DiscrTree" "insertKeyValue"	"Lean" "Meta" "DiscrTree" "Basic"	definition	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "InferTypeCache"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1152	0
+both	"Lean" "Meta" "Instances" "instanceNames"	"Lean" "Meta" "Instances"	definition	incomparable: the constructor Lean.Meta.Instances.mk is changed	"Lean" "Meta" "Instances"	0	0
+both	"Lean" "Meta" "Instances" "mk"	"Lean" "Meta" "Instances"	constructor	incomparable: the constructor Lean.Meta.Instances.mk is changed	"Lean" "Meta" "Instances"	1	0
+both	"Lean" "Meta" "Instances" "rec"	"Lean" "Meta" "Instances"	recursor	incomparable: the constructor Lean.Meta.Instances.mk is changed	"Lean" "Meta" "Instances"	1	0
+both	"Lean" "Meta" "MetaM" "run"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "MetaM" "run'"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "SavedState" "restore"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "dvdCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "leCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpDvd?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpEq?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpExpr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpLe?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Nat" "ToLinear" "toLinearCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Nat" "simpCnstrPos?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Simp"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Nat" "simpExpr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Simp"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "Simprocs" "add"	"Lean" "Meta" "Tactic" "Simp" "Simproc"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "dischargeEqnThmHypothesis?"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "dischargeRfl"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "sevalGround"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "simpGround"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "simpMatch"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "Simp" "simpMatchCore"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "SimpTheorems" "lemmaNames"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the constructor Lean.Meta.SimpTheorems.mk is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "SimpTheorems" "mk"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	constructor	incomparable: the constructor Lean.Meta.SimpTheorems.mk is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "SimpTheorems" "rec"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	recursor	incomparable: the constructor Lean.Meta.SimpTheorems.mk is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "SynthInstance" "Instance" "mk"	"Lean" "Meta" "SynthInstance"	constructor	incomparable: the constructor Lean.Meta.SynthInstance.Instance.mk is changed	"Lean" "Meta" "SynthInstance" "Instance"	0	0
+both	"Lean" "Meta" "SynthInstance" "Instance" "rec"	"Lean" "Meta" "SynthInstance"	recursor	incomparable: the constructor Lean.Meta.SynthInstance.Instance.mk is changed	"Lean" "Meta" "SynthInstance" "Instance"	0	0
+both	"Lean" "Meta" "SynthInstance" "mkGeneratorNode?"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "SynthInstanceCache"	"Lean" "Meta" "Basic"	type	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1152	0
+both	"Lean" "Meta" "SynthInstanceCache" "rollBack"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	0	0
+both	"Lean" "Meta" "getFinValue?"	"Lean" "Meta" "LitValues"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "getMVars"	"Lean" "Meta" "CollectMVars"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "getStructuralRecArgPos?"	"Lean" "Meta" "WHNF"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "inferType"	"Lean" "Meta" "Basic"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	14	0
+both	"Lean" "Meta" "instInhabitedConfigWithKey" "_private_1"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "instInhabitedInstances" "default"	"Lean" "Meta" "Instances"	definition	incomparable: the constructor Lean.Meta.Instances.mk is changed	"Lean" "Meta" "Instances"	0	0
+both	"Lean" "Meta" "instInhabitedSimpTheorems" "default"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the constructor Lean.Meta.SimpTheorems.mk is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "instMonadEnvMetaM"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	17	0
+both	"Lean" "Meta" "isInstanceCore"	"Lean" "Meta" "Instances"	definition	incomparable: the constructor Lean.Meta.Instances.mk is changed	"Lean" "Meta" "Instances"	0	0
+both	"Lean" "Meta" "isPropFormerType"	"Lean" "Meta" "InferType"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "isPropQuick"	"Lean" "Meta" "InferType"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "kabstract"	"Lean" "Meta" "KAbstract"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "modifyDefEqPermCache"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	0	0
+both	"Lean" "Meta" "modifyDefEqTransientCache"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	0	0
+both	"Lean" "Meta" "realizeConst"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "realizeValue"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "simpGlobalConfig"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "synthInstanceCore?"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "whnf"	"Lean" "Meta" "Basic"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	14	0
+both	"Lean" "Meta" "withAssignableSyntheticOpaque"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "withErasedFVars"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "withFreshCache"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "withInferTypeConfig"	"Lean" "Meta" "InferType"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Meta" "withoutProofIrrelevance"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "MetavarContext" "_sizeOf_1"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	14	0
+both	"Lean" "MetavarContext" "addExprMVarDecl"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MetavarContext" "addLevelMVarDecl"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	10	0
+both	"Lean" "MetavarContext" "getDecl"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	12	0
+both	"Lean" "MetavarContext" "incDepth"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	10	0
+both	"Lean" "MetavarContext" "mk"	"Lean" "MetavarContext"	constructor	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	1828	0
+both	"Lean" "MetavarContext" "rec"	"Lean" "MetavarContext"	recursor	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	1828	0
+both	"Lean" "MetavarContext" "setMVarKind"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MetavarContext" "setMVarType"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MetavarContext" "setMVarUserName"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "ModuleData" "_sizeOf_1"	"Lean" "Environment"	definition	incomparable: the constructor Lean.ModuleData.mk is changed	"Lean" "ModuleData"	12	0
+both	"Lean" "ModuleData" "mk"	"Lean" "Environment"	constructor	incomparable: the constructor Lean.ModuleData.mk is changed	"Lean" "ModuleData"	2101	0
+both	"Lean" "ModuleData" "rec"	"Lean" "Environment"	recursor	incomparable: the constructor Lean.ModuleData.mk is changed	"Lean" "ModuleData"	2101	0
+both	"Lean" "Name" "hasNum" "_f"	"Init" "Meta" "Defs"	definition	convertible	"Lean" "Name" "hasNum" "_f"	0	0
+both	"Lean" "Name" "reprPrec" "_f"	"Init" "Meta" "Defs"	definition	convertible	"Lean" "Name" "reprPrec" "_f"	0	0
+both	"Lean" "PPContext" "runCoreM"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "PPContext" "runMetaM"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "ParametricAttribute" "getParamFromExt?"	"Lean" "Attributes"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Parser" "ParserExtension" "OLeanEntry" "parser"	"Lean" "Parser" "Extension"	constructor	incomparable: the constructor Lean.Parser.ParserExtension.OLeanEntry.parser is changed	"Lean" "Parser" "ParserExtension" "OLeanEntry"	0	0
+both	"Lean" "Parser" "ParserExtension" "OLeanEntry" "rec"	"Lean" "Parser" "Extension"	recursor	incomparable: the constructor Lean.Parser.ParserExtension.OLeanEntry.parser is changed	"Lean" "Parser" "ParserExtension" "OLeanEntry"	0	0
+both	"Lean" "Parser" "ParserExtension" "State" "mk"	"Lean" "Parser" "Extension"	constructor	incomparable: the constructor Lean.Parser.ParserExtension.State.mk is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "Parser" "ParserExtension" "State" "rec"	"Lean" "Parser" "Extension"	recursor	incomparable: the constructor Lean.Parser.ParserExtension.State.mk is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "Parser" "ParserExtension" "instInhabitedState" "default"	"Lean" "Parser" "Extension"	definition	incomparable: the constructor Lean.Parser.ParserExtension.State.mk is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "Parser" "categoryParserFnImpl"	"Lean" "Parser" "Extension"	definition	incomparable: the constructor Lean.Parser.ParserExtension.State.mk is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "PrettyPrinter" "Formatter" "Context" "mk"	"Lean" "PrettyPrinter" "Formatter"	constructor	incomparable: the constructor Lean.PrettyPrinter.Formatter.Context.mk is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	2	0
+both	"Lean" "PrettyPrinter" "Formatter" "Context" "rec"	"Lean" "PrettyPrinter" "Formatter"	recursor	incomparable: the constructor Lean.PrettyPrinter.Formatter.Context.mk is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	2	0
+both	"Lean" "PrettyPrinter" "Formatter" "categoryFormatterCore"	"Lean" "PrettyPrinter" "Formatter"	definition	incomparable: the constructor Lean.PrettyPrinter.Formatter.Context.mk is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	0	0
+both	"Lean" "PrettyPrinter" "Formatter" "pushToken"	"Lean" "PrettyPrinter" "Formatter"	definition	incomparable: the constructor Lean.PrettyPrinter.Formatter.Context.mk is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	0	0
+both	"Lean" "PrettyPrinter" "delabCore"	"Lean" "PrettyPrinter" "Delaborator" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "PrettyPrinter" "format"	"Lean" "PrettyPrinter" "Formatter"	definition	incomparable: the constructor Lean.PrettyPrinter.Formatter.Context.mk is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	0	0
+both	"Lean" "RecordedDeps" "mk"	"Lean" "CoreM"	constructor	incomparable: the constructor Lean.RecordedDeps.mk is changed	"Lean" "RecordedDeps"	1223	0
+both	"Lean" "RecordedDeps" "rec"	"Lean" "CoreM"	recursor	incomparable: the constructor Lean.RecordedDeps.mk is changed	"Lean" "RecordedDeps"	1223	0
+both	"Lean" "ResolveName" "resolveNamespaceUsingScope?" "_f"	"Lean" "ResolveName"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "entryDecl?"	"Lean" "ScopedEnvExtension"	definition	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "logWrites"	"Lean" "ScopedEnvExtension"	definition	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "mk"	"Lean" "ScopedEnvExtension"	constructor	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "rec"	"Lean" "ScopedEnvExtension"	recursor	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "trackGen"	"Lean" "ScopedEnvExtension"	definition	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "getState"	"Lean" "ScopedEnvExtension"	definition	convertible	"Lean" "ScopedEnvExtension" "getState"	0	0
+both	"Lean" "ScopedEnvExtension" "instInhabitedDescr"	"Lean" "ScopedEnvExtension"	definition	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "TagAttribute" "hasTag"	"Lean" "Attributes"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "TagDeclarationExtension" "isTagged"	"Lean" "EnvExtension"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "TagDeclarationExtension" "tag"	"Lean" "EnvExtension"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "addMessageContextPartial"	"Lean" "Message"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	17	0
+both	"Lean" "ensureNonAmbiguous"	"Lean" "ResolveName"	definition	convertible	"Lean" "ensureNonAmbiguous"	0	0
+both	"Lean" "finalizeImport"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "getReducibilityStatusCore"	"Lean" "ReducibilityAttrs"	definition	incomparable: the constructor Lean.ScopedEnvExtension.Descr.mk is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "instInhabitedMetavarContext"	"Lean" "MetavarContext"	definition	incomparable: the constructor Lean.MetavarContext.mk is changed	"Lean" "MetavarContext"	16	0
+both	"Lean" "instInhabitedModuleData" "default"	"Lean" "Environment"	definition	incomparable: the constructor Lean.ModuleData.mk is changed	"Lean" "ModuleData"	0	0
+both	"Lean" "isPrivateName" "_f"	"Lean" "PrivateName"	definition	different	"Lean" "isPrivateName" "_f"	10	0
+both	"Lean" "mkPrivateNameCore"	"Lean" "PrivateName"	definition	different	"Lean" "mkPrivateNameCore"	0	0
+both	"Lean" "mkUnknownIdentifierMessageCore"	"Lean" "Exception"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	10	0
+both	"Lean" "parseVersoDocString"	"Lean" "DocString" "Add"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "privatePrefix?"	"Lean" "PrivateName"	definition	different	"Lean" "privatePrefix?"	0	0
+both	"Lean" "privateToUserName"	"Lean" "PrivateName"	definition	different	"Lean" "privateToUserName"	0	0
+both	"Lean" "privateToUserName?"	"Lean" "PrivateName"	definition	different	"Lean" "privateToUserName?"	0	0
+both	"Lean" "resolveLocalName"	"Lean" "ResolveName"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "setDefHeightOverride"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "throwAlreadyImported"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "validateDefEqAttr"	"Lean" "DefEqAttrib"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "versoDocString"	"Lean" "DocString" "Add"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "warnIfUsesSorry"	"Lean" "AddDecl"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"List" "merge" "_unary"	"Init" "Data" "List" "Sort" "Basic"	definition	different	"List" "merge" "_unary"	0	0
+both	"List" "mergeSort" "_unary"	"Init" "Data" "List" "Sort" "Basic"	definition	different	"List" "mergeSort" "_unary"	0	0
+frozen	"List" "utf8Encode"	"Init" "Prelude"	definition	equal by NatRecursion.utf8Encode	"List" "utf8Encode"	16153	2243
+rebuilt	"List" "utf8Encode"	"Init" "Prelude"	definition	equal by NatRecursion.utf8Encode	"List" "utf8Encode"	16150	2243
+both	"Nat" "bitwise" "_unary"	"Init" "Data" "Nat" "Bitwise" "Basic"	definition	convertible	"Nat" "bitwise" "_unary"	4121	681
+both	"ST"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	1785	0
+both	"ST" "Out" "casesOn"	"Init" "System" "ST"	definition	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	17	0
+both	"ST" "Out" "mk"	"Init" "System" "ST"	constructor	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	1785	0
+both	"ST" "Out" "rec"	"Init" "System" "ST"	recursor	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	1785	0
+both	"ST" "bind"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"ST" "pure"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"Std" "DTreeMap" "Internal" "Impl" "link" "_unary"	"Std" "Data" "DTreeMap" "Internal" "Operations"	definition	convertible	"Std" "DTreeMap" "Internal" "Impl" "link" "_unary"	2290	0
+both	"Std" "DTreeMap" "Internal" "Impl" "link2" "_unary"	"Std" "Data" "DTreeMap" "Internal" "Operations"	definition	convertible	"Std" "DTreeMap" "Internal" "Impl" "link2" "_unary"	2290	0
+both	"Std" "DTreeMap" "Internal" "Impl" "minKey?"	"Std" "Data" "DTreeMap" "Internal" "Queries"	definition	different	"Std" "DTreeMap" "Internal" "Impl" "minKey?"	0	0
+both	"String" "Slice" "Pattern" "BackwardSliceSearcher" "endsWith"	"Init" "Data" "String" "Pattern" "String"	definition	different	"String" "Slice" "Pattern" "BackwardSliceSearcher" "endsWith"	0	0
+both	"String" "Slice" "Pattern" "ForwardSliceSearcher" "startsWith"	"Init" "Data" "String" "Pattern" "String"	definition	different	"String" "Slice" "Pattern" "ForwardSliceSearcher" "startsWith"	14	0
+both	"String" "Slice" "Pattern" "Internal" "memcmpSlice"	"Init" "Data" "String" "Pattern" "Memcmp"	definition	different	"String" "Slice" "Pattern" "Internal" "memcmpSlice"	14	0
+both	"String" "Slice" "Pattern" "Internal" "memcmpStr"	"Init" "Data" "String" "Pattern" "Memcmp"	definition	different	"String" "Slice" "Pattern" "Internal" "memcmpStr"	14	0
+both	"String" "Slice" "Pos" "get!"	"Init" "Data" "String" "Basic"	definition	incomparable: the limit is reached	"String" "Slice" "Pos" "get!"	0	0
+both	"String" "Slice" "Pos" "next!"	"Init" "Data" "String" "Basic"	definition	incomparable: the limit is reached	"String" "Slice" "Pos" "next!"	0	0
+both	"String" "Slice" "Pos" "revSkipWhile" "_unary"	"Init" "Data" "String" "Slice" "Pattern"	definition	different	"String" "Slice" "Pos" "revSkipWhile" "_unary"	0	0
+both	"String" "Slice" "Pos" "skipWhile" "_unary"	"Init" "Data" "String" "Slice" "Pattern"	definition	different	"String" "Slice" "Pos" "skipWhile" "_unary"	12	0
+both	"String" "Slice" "beq"	"Init" "Data" "String" "Slice" "Basic"	definition	different	"String" "Slice" "beq"	0	0
+both	"String" "Slice" "contains"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "contains"	12	0
+both	"String" "Slice" "find?"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "find?"	0	0
+both	"String" "Slice" "pos!"	"Init" "Data" "String" "Basic"	definition	incomparable: the limit is reached	"String" "Slice" "pos!"	14	0
+both	"String" "Slice" "posGE" "_unary"	"Init" "Data" "String" "FindPos"	definition	convertible	"String" "Slice" "posGE" "_unary"	0	0
+both	"String" "Slice" "replace"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "replace"	0	0
+both	"String" "Slice" "revFind?"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "revFind?"	0	0
+both	"String" "Slice" "slice!"	"Init" "Data" "String" "Basic"	definition	convertible	"String" "Slice" "slice!"	0	0
+both	"String" "Slice" "toNat!"	"Init" "Data" "String" "Slice" "Numeric"	definition	different	"String" "Slice" "toNat!"	0	0
+both	"String" "push"	"Init" "Data" "String" "Bootstrap"	definition	convertible	"String" "push"	1230	404
+both	"String" "splitOnAux" "_unary"	"Init" "Data" "String" "Legacy"	definition	different	"String" "splitOnAux" "_unary"	0	0
+both	"String" "toList"	"Init" "Data" "String" "Basic"	definition	different	"String" "toList"	17	0
+both	"Substring" "Raw" "takeRightWhileAux"	"Init" "Data" "String" "Substring"	definition	different	"Substring" "Raw" "takeRightWhileAux"	0	0
+both	"Substring" "Raw" "takeWhileAux"	"Init" "Data" "String" "Substring"	definition	different	"Substring" "Raw" "takeWhileAux"	0	0
+both	"Substring" "Raw" "toName"	"Init" "Meta" "Defs"	definition	different	"Substring" "Raw" "toName"	0	0
+frozen	"WellFounded" "fixF"	"Init" "WF"	definition	different	"WellFounded" "fixF"	24	0
+rebuilt	"WellFounded" "fixF"	"Init" "WF"	definition	different	"WellFounded" "fixF"	22	0
+both	"_private" "Cleap" "Bridge" "GraphGenPair" 0 "Cleap" "Bridge" "GraphGenPair" "initFn" "_@" "Cleap" "Bridge" "GraphGenPair" 417010557 "_hygCtx" "_hyg" 2	"Cleap" "Bridge" "GraphGenPair"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 3049686963 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 4039741316 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 439624484 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 833436074 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Cleap" "Meta" "NegClaim" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "NegClaim" 4029303678 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "NegClaim"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qpartition" "loop" "_unary"	"Init" "Data" "Array" "QSort" "Basic"	definition	convertible	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qpartition" "loop" "_unary"	3	0
+both	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qsort" "sort" "_unary"	"Init" "Data" "Array" "QSort" "Basic"	definition	different	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qsort" "sort" "_unary"	3	0
+both	"_private" "Init" "Data" "Nat" "Power2" "Basic" 0 "Nat" "nextPowerOfTwo" "go" "_unary"	"Init" "Data" "Nat" "Power2" "Basic"	definition	convertible	"_private" "Init" "Data" "Nat" "Power2" "Basic" 0 "Nat" "nextPowerOfTwo" "go" "_unary"	2262	0
+both	"_private" "Init" "Data" "Range" "Basic" 0 "Std" "Legacy" "Range" "forIn'" "loop" "_unary"	"Init" "Data" "Range" "Basic"	definition	convertible	"_private" "Init" "Data" "Range" "Basic" 0 "Std" "Legacy" "Range" "forIn'" "loop" "_unary"	0	0
+both	"_private" "Init" "Data" "String" "Extra" 0 "String" "crlfToLf" "go" "_unary"	"Init" "Data" "String" "Extra"	definition	different	"_private" "Init" "Data" "String" "Extra" 0 "String" "crlfToLf" "go" "_unary"	0	0
+both	"_private" "Init" "Data" "String" "Extra" 0 "String" "findLeadingSpacesSize" "consumeSpaces" "_mutual"	"Init" "Data" "String" "Extra"	definition	different	"_private" "Init" "Data" "String" "Extra" 0 "String" "findLeadingSpacesSize" "consumeSpaces" "_mutual"	0	0
+both	"_private" "Init" "Data" "String" "Extra" 0 "String" "removeNumLeadingSpaces" "consumeSpaces" "_mutual"	"Init" "Data" "String" "Extra"	definition	different	"_private" "Init" "Data" "String" "Extra" 0 "String" "removeNumLeadingSpaces" "consumeSpaces" "_mutual"	0	0
+both	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "computeDistance" "_unary"	"Init" "Data" "String" "Pattern" "String"	definition	convertible	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "computeDistance" "_unary"	0	0
+both	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "go" "_unary"	"Init" "Data" "String" "Pattern" "String"	definition	convertible	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "go" "_unary"	0	0
+both	"_private" "Init" "Data" "Vector" "Basic" 0 "Vector" "mapM" "go" "_unary"	"Init" "Data" "Vector" "Basic"	definition	convertible	"_private" "Init" "Data" "Vector" "Basic" 0 "Vector" "mapM" "go" "_unary"	0	0
+both	"_private" "Init" "System" "IO" 0 "BaseIO" "toEIO" "match_1"	"Init" "System" "IO"	definition	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	17	0
+both	"_private" "Init" "System" "IO" 0 "EIO" "toBaseIO" "match_1"	"Init" "System" "IO"	definition	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	17	0
+both	"_private" "Init" "System" "ST" 0 "EST" "bind" "match_1"	"Init" "System" "ST"	definition	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	22	0
+both	"_private" "Init" "System" "ST" 0 "ST" "bind" "match_1"	"Init" "System" "ST"	definition	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	17	0
+both	"_private" "Init" "System" "ST" 0 "runST" "match_1"	"Init" "System" "ST"	definition	incomparable: the constructor ST.Out.mk is changed	"ST" "Out"	16	0
+both	"_private" "Lean" "AddDecl" 0 "Lean" "Environment" "addDeclAux"	"Lean" "AddDecl"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "Core" "withConsistentCtx"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "Core" "withCurrHeartbeatsImp"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "compileDecls" "doCompile"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "recordOptionAccess"	"Lean" "CoreM"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Data" "RArray" 0 "Lean" "RArray" "ofFn" "go" "_unary"	"Lean" "Data" "RArray"	definition	different	"_private" "Lean" "Data" "RArray" 0 "Lean" "RArray" "ofFn" "go" "_unary"	0	0
+both	"_private" "Lean" "DocString" "Add" 0 "Lean" "execVersoBlocks"	"Lean" "DocString" "Add"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"_private" "Lean" "Elab" "Command" 0 "Lean" "Elab" "Command" "mkTermContext"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"_private" "Lean" "Elab" "Command" 0 "Lean" "Elab" "Command" "runCore"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "Command" 0 "Lean" "liftCommandElabMCore"	"Lean" "Elab" "Command"	definition	incomparable: the constructor Lean.Elab.Command.Context.mk is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"_private" "Lean" "Elab" "DocString" 0 "Lean" "Doc" "DocM" "exec" "buildContext"	"Lean" "Elab" "DocString"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "EqnsUtils" 0 "Lean" "Elab" "Eqns" "deltaLHS" "match_1"	"Lean" "Elab" "PreDefinition" "EqnsUtils"	definition	different	"_private" "Lean" "Elab" "PreDefinition" "EqnsUtils" 0 "Lean" "Elab" "Eqns" "deltaLHS" "match_1"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Main" 0 "Lean" "Elab" "getMVarsAtPreDef"	"Lean" "Elab" "PreDefinition" "Main"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "MkInhabitant" 0 "Lean" "Elab" "withInhabitedInstances" "go" "_unary"	"Lean" "Elab" "PreDefinition" "MkInhabitant"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "FindRecArg" 0 "Lean" "Elab" "Structural" "allCombinations" "go" "_unary"	"Lean" "Elab" "PreDefinition" "Structural" "FindRecArg"	definition	convertible	"_private" "Lean" "Elab" "PreDefinition" "Structural" "FindRecArg" 0 "Lean" "Elab" "Structural" "allCombinations" "go" "_unary"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "IndPred" 0 "Lean" "Elab" "Structural" "withFunTypes" "go" "_unary"	"Lean" "Elab" "PreDefinition" "Structural" "IndPred"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "Main" 0 "Lean" "Elab" "Structural" "elimMutualRecursion"	"Lean" "Elab" "PreDefinition" "Structural" "Main"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "TerminationMeasure" 0 "Lean" "Elab" "TerminationMeasure" "delab" "go" "_unary"	"Lean" "Elab" "PreDefinition" "TerminationMeasure"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Elab" "SyntheticMVars" 0 "Lean" "Elab" "Term" "withSynthesizeImp"	"Lean" "Elab" "SyntheticMVars"	definition	incomparable: the constructor Lean.Elab.Term.Context.mk is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the constructor Lean.Elab.Attribute.mk is changed	"Lean" "Elab" "Attribute"	0	0
+both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_1"	"Lean" "Elab" "Term" "TermElabM"	definition	different	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_1"	0	0
+both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_3"	"Lean" "Elab" "Term" "TermElabM"	definition	different	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_3"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "AsyncConsts" "add"	"Lean" "Environment"	definition	incomparable: the limit is reached	"_private" "Lean" "Environment" 0 "Lean" "AsyncConsts" "add"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "modifyStateCore"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "panicUnloggedWrite"	"Lean" "Environment"	definition	incomparable: the limit is reached	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "panicUnloggedWrite"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "mk"	"Lean" "Environment"	constructor	incomparable: the constructor _private.Lean.Environment.0.Lean.Environment.RealizeConstResult.mk is changed	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "rec"	"Lean" "Environment"	recursor	incomparable: the constructor _private.Lean.Environment.0.Lean.Environment.RealizeConstResult.mk is changed	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "replayKernel"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Environment.RealizeConstResult.mk is changed	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	12	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "instTypeNameRealizeConstKey"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"_private" "Lean" "Environment" 0 "Lean" "Environment" "inst" "_@" "Lean" "Environment" 2952203382 "_hygCtx" "_hyg" 53	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "instTypeNameRealizeConstResult"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Environment.RealizeConstResult.mk is changed	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "mkFallbackConstInfo"	"Lean" "Environment"	definition	incomparable: the limit is reached	"_private" "Lean" "Environment" 0 "Lean" "Environment" "mkFallbackConstInfo"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel" "unsafe_impl_2"	"Lean" "Environment"	opaque	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Kernel" "Environment" "add"	"Lean" "Environment"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Kernel" "Environment" "mk"	"Lean" "Environment"	constructor	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	2101	0
+both	"_private" "Lean" "Environment" 0 "Lean" "setImportedIREntries" "unsafe_impl_2"	"Lean" "Environment"	opaque	incomparable: the constructor Lean.ModuleData.mk is changed	"Lean" "ModuleData"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo"	"Lean" "Environment"	definition	different	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo" "isPropCheap"	"Lean" "Environment"	definition	different	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo" "isPropCheap"	0	0
+both	"_private" "Lean" "Expr" 0 "Lean" "Expr" "appArg" "match_1"	"Lean" "Expr"	definition	convertible	"_private" "Lean" "Expr" 0 "Lean" "Expr" "appArg" "match_1"	0	0
+both	"_private" "Lean" "Expr" 0 "Lean" "Expr" "getAppArgsN" "loop" "_f"	"Lean" "Expr"	definition	incomparable: the limit is reached	"_private" "Lean" "Expr" 0 "Lean" "Expr" "getAppArgsN" "loop" "_f"	0	0
+both	"_private" "Lean" "Expr" 0 "Lean" "mkAppRangeAux" "_unary"	"Lean" "Expr"	definition	convertible	"_private" "Lean" "Expr" 0 "Lean" "mkAppRangeAux" "_unary"	0	0
+both	"_private" "Lean" "Message" 0 "Lean" "Kernel" "Exception" "mkCtx"	"Lean" "Message"	definition	incomparable: the constructor _private.Lean.Environment.0.Lean.Kernel.Environment.mk is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "casesOn"	"Lean" "Meta" "ArgsPacker"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain" "go"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain" "go" "_unary"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "unpackType"	"Lean" "Meta" "ArgsPacker"	opaque	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "setSynthCache" "unsafe_impl_2"	"Lean" "Meta" "Basic"	opaque	incomparable: _private.Lean.Meta.Basic.0.Lean.Meta.PersistentSynthInstanceCache is gone	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "PersistentSynthInstanceCache"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "synthCache" "unsafe_impl_2"	"Lean" "Meta" "Basic"	opaque	incomparable: _private.Lean.Meta.Basic.0.Lean.Meta.PersistentSynthInstanceCache is gone	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "PersistentSynthInstanceCache"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "Config" "toKey"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "SynthInstanceCache" "rollBack" "match_1"	"Lean" "Meta" "Basic"	definition	different	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "SynthInstanceCache" "rollBack" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "approxDefEqImp"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "modifyInferTypeCache" "match_1"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Meta.Cache.mk is changed	"Lean" "Meta" "Cache"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "realizeConst" "realizeAndReport"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "realizeValue" "realizeAndReport"	"Lean" "Meta" "Basic"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "createNodes"	"Lean" "Meta" "DiscrTree" "Basic"	definition	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "insertAux"	"Lean" "Meta" "DiscrTree" "Basic"	definition	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchCore"	"Lean" "Meta" "DiscrTree" "Main"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchLoop"	"Lean" "Meta" "DiscrTree" "Main"	definition	incomparable: the type Lean.Meta.DiscrTree.Trie is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core"	"Lean" "Meta" "Eqns"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getUnfoldEqnFor?" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getUnfoldEqnFor?" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "mkSimpleEqThm" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "mkSimpleEqThm" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "shouldGenerateEqnThms" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "shouldGenerateEqnThms" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "withEqnOptions" "match_3"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "withEqnOptions" "match_3"	0	0
+both	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "checkFunInfoCache"	"Lean" "Meta" "FunInfo"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "instTypeNameFunInfoEnvCacheKey"	"Lean" "Meta" "FunInfo"	definition	incomparable: the opaque is gone	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "inst" "_@" "Lean" "Meta" "FunInfo" 117766202 "_hygCtx" "_hyg" 65	0	0
+both	"_private" "Lean" "Meta" "KAbstract" 0 "Lean" "Meta" "kabstract" "visit"	"Lean" "Meta" "KAbstract"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "KAbstract" 0 "Lean" "Meta" "kabstract" "visit" "_f"	"Lean" "Meta" "KAbstract"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State" "mk"	"Lean" "Meta" "SynthInstance"	constructor	incomparable: the constructor _private.Lean.Meta.SynthInstance.0.Lean.Meta.SynthNorm.State.mk is changed	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State" "rec"	"Lean" "Meta" "SynthInstance"	recursor	incomparable: the constructor _private.Lean.Meta.SynthInstance.0.Lean.Meta.SynthNorm.State.mk is changed	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.RecordedDeps.mk is changed	"Lean" "RecordedDeps"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult" "match_1"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult" "match_1"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "checkMayHaveSideEffects"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "findCachedResult?"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "panicCacheHitDiffers"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "preprocess"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "preprocessOutParam"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceConfig"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.Meta.Config.mk is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_10"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_10"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_12"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_12"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_8"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_8"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "validEnvDeps"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.RecordedDeps.mk is changed	"Lean" "RecordedDeps"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "RecordedDeps" "mergeInto"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the constructor Lean.RecordedDeps.mk is changed	"Lean" "RecordedDeps"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Rewrite" 0 "Lean" "Meta" "Simp" "simpMatch" "match_1"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	different	"_private" "Lean" "Meta" "Tactic" "Simp" "Rewrite" 0 "Lean" "Meta" "Simp" "simpMatch" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "SimpTheorems" "addSimpTheorem" "updateLemmaNames"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	different	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "SimpTheorems" "addSimpTheorem" "updateLemmaNames"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "eraseIfExists"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the constructor Lean.Meta.SimpTheorems.mk is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "mkSimpTheoremCore"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Simproc" 0 "Lean" "Meta" "Simp" "Simprocs" "add" "match_1"	"Lean" "Meta" "Tactic" "Simp" "Simproc"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "mkIndexConfig"	"Lean" "Meta" "Tactic" "Simp" "Types"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "mkMetaConfig"	"Lean" "Meta" "Tactic" "Simp" "Types"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "withSimpContext"	"Lean" "Meta" "Tactic" "Simp" "Types"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "reduceRec"	"Lean" "Meta" "WHNF"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "toCtorWhenK"	"Lean" "Meta" "WHNF"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "toCtorWhenStructure"	"Lean" "Meta" "WHNF"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "unfoldDefault"	"Lean" "Meta" "WHNF"	definition	incomparable: the constructor Lean.Core.Context.mk is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "isPrivateName" "match_1"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "isPrivateName" "match_1"	10	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux"	0	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "_f"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "_f"	0	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "match_1"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "match_1"	0	0
+both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop"	"Lean" "ResolveName"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop" "_f"	"Lean" "ResolveName"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "match_1"	"Lean" "ResolveName"	definition	different	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "match_1"	0	0
+both	"_private" "Std" "Internal" "Parsec" "String" 0 "Std" "Internal" "Parsec" "String" "skipWs"	"Std" "Internal" "Parsec" "String"	definition	different	"_private" "Std" "Internal" "Parsec" "String" 0 "Std" "Internal" "Parsec" "String" "skipWs"	0	0
+both	"instInhabitedEIO" "_aux_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	18	0
+both	"instMonadFinallyEIO" "_aux_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	10	0
+both	"instMonadFinallyEST" "match_1"	"Init" "System" "ST"	definition	incomparable: the constructor EST.Out.ok is changed	"EST" "Out"	10	0
+both	"runST"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	16	0

@@ -1,5 +1,5 @@
 == stock (4.37.1)
-724 modules, 103717 roots, 118698 units, 173111 ms
+724 modules, 103717 roots, 118698 units, 333990 ms
   939 another statement, compiler-made
   97 another statement, compiler-made  FAILS
   131 new, over the policy, compiler-made  FAILS
@@ -11,11 +11,13 @@
 core: 0 constants that aren't the release's
 kernel: 0 refused, 0 blocked; 7 further proofs of a lemma, 0 of them at fault
 missing: 476, 0 of them not compiler-made
+modules that the baseline doesn't have: 0
 needing choice: 20074 here, 3431 of the roots in the baseline
-statements: 16163 rest on one of 609 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+statements: 16163 rest on one of 631 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+of these definitions 137 are convertible to the baseline's, 1 are proved equal; 2199 statements rest on another one, 0 of them claims
 refused
 == frozen (4.37.1)
-724 modules, 103717 roots, 118698 units, 181662 ms
+724 modules, 103717 roots, 118698 units, 330683 ms
   1036 another statement, compiler-made
   7348 new, within the policy, compiler-made
   50 over its budget  FAILS
@@ -25,11 +27,13 @@ refused
 core: 0 constants that aren't the release's
 kernel: 0 refused, 0 blocked; 7 further proofs of a lemma, 0 of them at fault
 missing: 476, 0 of them not compiler-made
+modules that the baseline doesn't have: 0
 needing choice: 3490 here, 3431 of the roots in the baseline
-statements: 16163 rest on one of 609 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+statements: 16163 rest on one of 631 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+of these definitions 137 are convertible to the baseline's, 1 are proved equal; 2199 statements rest on another one, 0 of them claims
 refused
 == rebuilt (4.37.1)
-724 modules, 103702 roots, 118683 units, 180285 ms
+724 modules, 103702 roots, 118683 units, 332212 ms
   1034 another statement, compiler-made
   1 new, within the policy
   7352 new, within the policy, compiler-made
@@ -40,36 +44,56 @@ refused
 core: 0 constants that aren't the release's
 kernel: 0 refused, 0 blocked; 7 further proofs of a lemma, 0 of them at fault
 missing: 496, 1 of them not compiler-made
+modules that the baseline doesn't have: 0
 needing choice: 3466 here, 3431 of the roots in the baseline
-statements: 16160 rest on one of 609 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+statements: 16160 rest on one of 631 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+of these definitions 137 are convertible to the baseline's, 1 are proved equal; 2197 statements rest on another one, 0 of them claims
 refused
-== 4.38.0-rc2, 348 modules, release as it is
-348 modules, 45085 roots, 61037 units, 71609 ms
-  277 another statement, compiler-made
-  66 another statement, compiler-made  FAILS
-  85 new, over the policy, compiler-made  FAILS
-  3607 new, within the policy, compiler-made
-  3909 over its budget  FAILS
-  792 over its budget, compiler-made  FAILS
-  22758 within its budget
-  13591 within its budget, compiler-made
+== 4.38.0-rc2, 707 modules, release as it is
+707 modules, 103221 roots, 118392 units, 257104 ms
+  942 another statement, compiler-made
+  113 another statement, compiler-made  FAILS
+  133 new, over the policy, compiler-made  FAILS
+  7277 new, within the policy, compiler-made
+  13262 over its budget  FAILS
+  1519 over its budget, compiler-made  FAILS
+  50346 within its budget
+  29629 within its budget, compiler-made
 core: 0 constants that aren't the release's
 kernel: 0 refused, 0 blocked; 11 further proofs of a lemma, 0 of them at fault
-missing: 271, 0 of them not compiler-made
-needing choice: 6783 here, 1959 of the roots in the baseline
-statements: 26855 rest on one of 1781 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+missing: 378, 0 of them not compiler-made
+modules that the baseline doesn't have: 0
+needing choice: 18357 here, 3383 of the roots in the baseline
+statements: 69438 rest on one of 2282 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+of these definitions 1189 are convertible to the baseline's, 1 are proved equal; 6361 statements rest on another one, 727 of them claims
 refused
-== 4.38.0-rc2, 348 modules, with the change
-348 modules, 45085 roots, 61037 units, 71605 ms
-  343 another statement, compiler-made
-  3692 new, within the policy, compiler-made
-  41 over its budget  FAILS
-  24 over its budget, compiler-made  FAILS
-  26626 within its budget
-  14359 within its budget, compiler-made
+== 4.38.0-rc2, 707 modules, with the change
+707 modules, 103221 roots, 118392 units, 268728 ms
+  1055 another statement, compiler-made
+  7410 new, within the policy, compiler-made
+  66 over its budget  FAILS
+  46 over its budget, compiler-made  FAILS
+  63542 within its budget
+  31102 within its budget, compiler-made
 core: 0 constants that aren't the release's
 kernel: 0 refused, 0 blocked; 11 further proofs of a lemma, 0 of them at fault
-missing: 271, 0 of them not compiler-made
-needing choice: 1996 here, 1959 of the roots in the baseline
-statements: 26855 rest on one of 1781 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+missing: 378, 0 of them not compiler-made
+modules that the baseline doesn't have: 0
+needing choice: 3442 here, 3383 of the roots in the baseline
+statements: 69438 rest on one of 2282 definitions that aren't the baseline's, 0 on Nat.strongRecOn
+of these definitions 1189 are convertible to the baseline's, 1 are proved equal; 6361 statements rest on another one, 727 of them claims
+refused
+== 4.38.0-rc2, 707 modules, with the change and that of succ.patch (an earlier state of the comparison of definitions)
+707 modules, 103221 roots, 118392 units, 344363 ms
+  1055 another statement, compiler-made
+  7410 new, within the policy, compiler-made
+  50 over its budget  FAILS
+  11 over its budget, compiler-made  FAILS
+  63558 within its budget
+  31137 within its budget, compiler-made
+core: 1 constants that aren't the release's
+kernel: 0 refused, 0 blocked; 11 further proofs of a lemma, 0 of them at fault
+missing: 378, 0 of them not compiler-made
+modules that the baseline doesn't have: 0
+needing choice: 3442 here, 3383 of the roots in the baseline
 refused
