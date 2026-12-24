@@ -18,7 +18,7 @@ about the branch, restated over the search's definitions:
   within `D.length + 1` steps and is never an aliased key (the invariant is `WellScoped.acyclic`;
   the search keeps every map well-scoped). `canon_typeCode`: it keeps the type code.
   `canon_value` (in `KicsLean.Canonize`): it keeps the value of a **reachable** ID, and
-  `canon_value_dead` shows that the premise is needed.
+  `canon_value_dead` (in `SearchExamples.lean`) shows that the premise is needed.
 * **S6.2, admission (X2, R2).** `refsOK_reads`: under every valuation that holds for a valid
   branch, each reference of an admitted atom is defined, has its representative's value and decodes
   as a number. Agreement on maps without aliases (X5) is `LinAtom.refsOK_eq_scoped`,
@@ -50,25 +50,6 @@ theorem canon_ends (hD : D.WellScoped) (i : ID) :
 theorem canon_typeCode {S : TypingCtx} (hC : Compatible S D) (i : ID) :
     typeCodeOf S (D.canon i) = typeCodeOf S i :=
   typeCodeOf_canon hC i
-
-/-- **R1, the premise is needed.** For a dead field the value law fails: with `y` aliased to `x` and
-`x` decided to zero, the representative of `y.0` is `x.0`, and a coherent valuation satisfying the map
-may give the two (phantom) fields different values. -/
-theorem canon_value_dead : ∃ (D : DecisionMap) (σ : Valuation) (i : ID),
-    D.WellScoped ∧ Coherent σ ∧ (σ ⊨ D) ∧ σ (D.canon i) ≠ σ i := by
-  let x : ID := .prog [0]
-  let y : ID := .prog [1]
-  let D : DecisionMap := [(y, .alias x), (x, .ctor 0 0)]
-  let σ : Valuation := fun i => if i = .arg 0 y then .app 1 [] else .app 0 []
-  refine ⟨D, σ, .arg 0 y, wellScoped_sound (by decide), ?_, ?_, ?_⟩
-  · intro i t h
-    by_cases hi : i = .arg 0 y <;> simp [σ, hi, GTerm.arity] at h
-  · intro e he
-    simp only [D, List.mem_cons, List.not_mem_nil, or_false] at he
-    rcases he with rfl | rfl <;> decide
-  · have hc : D.canon (.arg 0 y) = .arg 0 x := by decide
-    rw [hc]
-    simp [σ, x, y]
 
 end Canon
 
@@ -205,8 +186,6 @@ theorem exactStoreA_noAlias {S : TypingCtx} {D : DecisionMap} (h : D.hasAlias = 
 #guard_msgs in #print axioms LinAtom.refsOK
 /-- info: 'KicsLean.canon_ends' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms canon_ends
-/-- info: 'KicsLean.canon_value_dead' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms canon_value_dead
 /-- info: 'KicsLean.refsOK_reads' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms refsOK_reads
 /-- info: 'KicsLean.Branch.valid_iff_scoped' depends on axioms: [propext, Quot.sound] -/

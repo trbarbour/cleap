@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Updated 22 December for L25 and L26 · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 24 December 2026 UTC for representation guidance · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -90,6 +90,16 @@ If D24 retains ordered bags, define a canonical source order independent of work
 Lean identifies proofs of the same proposition by definitional proof irrelevance. Since equality lives in `Prop`, uniqueness of identity proofs follows for Lean equality. Proof erasure also affects execution. These are distinct design questions. In homotopy type theory, univalence relates identity of types in a universe to equivalence of those types. It neither equates all equivalent programs by reduction nor selects the right observations for a language. Even within HoTT, sets have unique identity proofs.
 
 The useful architectural lesson is to say **which structure an equivalence preserves**. A bijection between carriers can exchange the meanings of two constructors. A correct connection must preserve constructor tags, field positions, demand, narrowing and the relevant observations. Record these laws in Lean structures with explicit maps or relations. Neither a new foundational axiom nor a change of proof assistant is needed for that work.
+
+### Changing a representation
+
+For review, start with a client that can tell a good conversion from a bad one. Name its observations and the operations that must preserve them. Check the following principles in the [structured univalence and representation independence investigation](NOTE-REPRESENTATION.md) before proposing any new common interface.
+
+* **Specify the relationship at the level the client sees.** Give inverse maps for a reversible conversion, a relation and preservation laws for redundant representations, or a directed guarantee for information loss. State which inputs satisfy the invariant.
+* **Make the choice of map accountable.** Name the structure and the law that excludes an unintended permutation. If several conversions qualify, make the choice explicit or show that the permitted routes agree for this client. Check identity and composition.
+* **Verify the code that runs.** Connect the actual executable operation to the specification on arbitrary valid inputs. Budget, demand and cost need their own evidence. A path between representations alone supplies none of those guarantees.
+
+These are review questions under §3. The investigation leaves the public contract, foundational requirements and choice of host unchanged.
 
 ## 4. Design representations around the hard operations
 

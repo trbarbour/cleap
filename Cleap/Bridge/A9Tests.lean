@@ -222,11 +222,11 @@ error: logic: `Cleap.Bridge.A9Tests.adjacent` makes the recursive call `adjacent
   | [] => .zero | [x] => x | x :: y :: r => adjacent (y :: r)
 /- Another refusal of the lifter in the same definition comes first, as it did. -/
 /--
-error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere
+error: logic: an `atom!` operand is `Prod.fst` of an expression: bind the pair with `let` first, and use the projection of its name (steps P11, G17)
 -/
 #guard_msgs in
 @[logic] def twoFaults : N → N
-  | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => (N.zero, twoFaults (.succ n)).1
+  | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => atom!((N.zero, twoFaults (.succ n)).1 ≤ 1) &> N.zero
 
 /-! ## T4: why the general forms stay closed (F5) -/
 

@@ -140,6 +140,32 @@ theorem sndO_hole_lg [LegalHole β (β := β')] {S : TypingCtx} {Γ : Scope} {i 
     exact LegalHole.hole (β := β') ⟨InScope.cons _ hi, 2, List.mem_cons_self, by decide⟩
       (typeCodeOf_snd hc)
 
+/-- **The open projection of a legal pair** (step G17.1). -/
+theorem fstO_lg [LegalHole α (β := α')] {S : TypingCtx} {Γ : Scope} {p : Prod.L α β} (h : LegalS S Γ p) :
+    LegalS S Γ (fstO p) := by
+  change LG S Γ p at h
+  induction h with
+  | mk hx _ => exact hx
+  | choice hi _ ih => exact LegalShape.choice hi ih
+  | fail => exact LegalShape.fail
+  | hole hi hc => exact fstO_hole_lg hi hc
+  | guard ha _ ih => exact LegalShape.guard ha ih
+  | bind _ ih => exact LegalShape.bind ih
+  | cut => exact LegalShape.cut
+
+/-- The second open projection of a legal pair. -/
+theorem sndO_lg [LegalHole β (β := β')] {S : TypingCtx} {Γ : Scope} {p : Prod.L α β} (h : LegalS S Γ p) :
+    LegalS S Γ (sndO p) := by
+  change LG S Γ p at h
+  induction h with
+  | mk _ hy => exact hy
+  | choice hi _ ih => exact LegalShape.choice hi ih
+  | fail => exact LegalShape.fail
+  | hole hi hc => exact sndO_hole_lg hi hc
+  | guard ha _ ih => exact LegalShape.guard ha ih
+  | bind _ ih => exact LegalShape.bind ih
+  | cut => exact LegalShape.cut
+
 end Prod.L
 
 namespace Cleap.Std.ProdLegal

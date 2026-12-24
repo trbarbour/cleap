@@ -460,7 +460,10 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
   if env.contains `Cleap.Std.ProdGen.hole_keys then
     out := out.push (mkCIdent `Cleap.Std.ProdGen.hole_keys)
   -- The open projections in a result (step G8.1).
-  for n in [`Cleap.Std.ProdGen.fstO_hole_keys, `Cleap.Std.ProdGen.sndO_hole_keys] do
+  -- Any pair's (step G17.1), and two projections of one pair, which share its keys (tried after `mk_keys`).
+  for n in [`Cleap.Std.ProdGen.fstO_hole_keys, `Cleap.Std.ProdGen.sndO_hole_keys,
+      `Cleap.Std.ProdGen.mk_swap_keys, `Cleap.Std.ProdGen.mk_again_keys,
+      `Cleap.Std.ProdGen.fstO_keys, `Cleap.Std.ProdGen.sndO_keys] do
     if env.contains n then out := out.push (mkCIdent n)
   -- A matched pair (step P12.3, N5): narrowing an unopened pair, by the owner's lemma.
   if env.contains `Cleap.Std.ProdGen.narrow_keys then
