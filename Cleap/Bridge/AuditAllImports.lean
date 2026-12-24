@@ -340,6 +340,9 @@ import Cleap.Bridge.V25Before
 import Cleap.Bridge.V25Without
 import Cleap.Bridge.V26Keys
 import Cleap.Bridge.V26Tests
+import Cleap.Bridge.V27Runs
+import Cleap.Bridge.V27Tests
+import Cleap.Bridge.V27Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
