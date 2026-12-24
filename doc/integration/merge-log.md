@@ -976,6 +976,120 @@ Reading it:
 
 Proposed for the next design round, since it touches a safeguard that Tim set (CB3): let an early build count also when the tree under test differs from it in documentation only, by the one policy in `scripts/change_routes.py`. No Lean module reads a document, and `main`'s own run compiles every landed module again. It would have served 409 and 407. The same argument could spare a tested change its second run after a document lands; there the next change's store must be thought through first, since it is found by the landed tree.
 
+### 3.16 The round of PRs 436 and 437 (24 December, early morning), from the API
+
+`scripts/merge-log.py 434 438 439 441 440 442 449 444 443 445 447 446 448`. 434 is REP1, 443 REP2, 446 REP3, 447 M13 and 445 V29 (the Lean stream); 441, 440, 442 and 444 are CA9B, CA8, CA9A and CA9C, and 448 is CAF1 (the Cubical Agda stream); 438 and 439 are the integrator's measurement and rule for early builds, and 449 its division of the Agda check. 436 and 437 are the plans, which Tim merged.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 434 | 05:31 | 05:41 | 05:41 | 05:19 (clean) | 05:42 | 1 | 1 | - | all green | 1.5 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 0 | 51518445219 (9 min) |
+| 438 | 06:22 | 06:28 | 06:28 | 06:21 (clean) | 06:29 | 0 | 0 | - | all green | 0.5 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 51525911579 (7 min) |
+| 439 | 06:29 | 06:41 | 06:41 | - (none) | 06:42 | 1 | 1 | - | all green | 1.2 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 29 | 0 | 0 | 51527045021 (12 min) |
+| 441 | 06:35 | 06:51 | 06:51 | 06:54 (clean) | 07:04 | 13 | 13 | - | all green | 1.8 | 16 | 0 | 0 | 0 | 3 | 0 | 0 | 9 | 0 | 2 | 0 | 9 | 19 | 11 | 51530787337 (9 min) |
+| 440 | 06:29 | 06:43 | 07:04 | 07:05 (clean) | 07:21 | 38 | 38 | 441 | all green | 0.5 | 13 | 0 | 21 | 0 | 1 | 0 | 0 | 16 | 0 | 0 | 0 | 16 | 23 | 11 | 51532588309 (16 min) |
+| 442 | 06:40 | 06:51 | 07:21 | 07:23 (clean) | 07:39 | 48 | 48 | - | all green | 0.9 | 11 | 0 | 30 | 0 | 1 | 0 | 0 | 16 | 0 | 1 | 0 | 16 | 11 | 0 | 51535336453 (16 min) |
+| 449 | 07:30 | 07:38 | 07:39 | 07:41 (clean) | 07:48 | 11 | 11 | - | all green | 0.6 | 8 | 0 | 2 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 35 | 35 | 0 | 51538198092 (7 min) |
+| 444 | 06:45 | 06:57 | 07:48 | 07:49 (clean) | 07:57 | 60 | 60 | 449 | all green | 0.7 | 11 | 0 | 52 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 19 | 11 | 0 | 51539477067 (7 min) |
+| 443 | 06:41 | 06:58 | 07:57 | 07:58 (clean) | 08:08 | 70 | 70 | 449 | all green | 0.6 | 17 | 0 | 59 | 0 | 1 | 0 | 0 | 10 | 0 | 1 | 0 | 21 | 44 | 20 | 51540745175 (10 min) |
+| 445 | 06:46 | 07:05 | 08:08 | 08:09 (clean) | 08:22 | 78 | 78 | 449 | all green | 1.0 | 19 | 0 | 63 | 0 | 1 | 0 | 0 | 12 | 0 | 1 | 0 | 22 | 29 | 0 | 51542582902 (12 min) |
+| 447 | 07:24 | 07:33 | 08:22 | 08:23 (clean) | 08:32 | 59 | 59 | 449 | all green | 0.8 | 9 | 0 | 50 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 17 | 20 | 0 | 51544921893 (8 min) |
+| 446 | 06:53 | 08:17 | 08:32 | 08:33 (clean) | 08:41 | 100 | 23 | - | all green | 0.8 | 84 | 1 | 14 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 17 | 37 | 0 | 51546483973 (7 min) |
+| 448 | 07:25 | 08:23 | 08:41 | 08:42 (clean) | 08:49 | 51 | 26 | - | all green | 0.5 | 58 | 0 | 17 | 0 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 19 | 51 | 0 | 51547935325 (7 min) |
+
+Landings: 13 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 47.9 min, longest 100, within 45 minutes 6 of 13
+- from the latest readiness to landing: median 26.0 min, longest 78, within 45 minutes 8 of 13
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 26.0 min, longest 78, within 45 minutes 8 of 13
+- overtakes: 5, most of one change 1
+- PR 440: overtaken by 441: its check is almost done
+- PR 440: blocked 06:52 by its thread hasn't said it is ready
+- PR 440: unblocked 07:01
+- PR 442: blocked 06:52 by its thread hasn't said it is ready
+- PR 442: unblocked 06:53
+- PR 444: overtaken by 449: it halves the Agda check that 444 waits for
+- PR 443: overtaken by 449: it halves the Agda check that 444 waits for
+- PR 445: overtaken by 449: it halves the Agda check that 444 waits for
+- PR 447: overtaken by 449: it halves the Agda check that 444 waits for
+- PR 446: blocked 07:40 by PR 443
+- PR 446: unblocked 08:18
+- PR 446: registered 07:40 to land after 443
+- PR 446: 443 was closed 08:08
+- PR 448: blocked 07:59 by its thread hasn't said that it is ready
+- PR 448: unblocked 08:24
+- last gate to landing: median 0.8 min, slowest 1.8; the last gate was all green 13 times
+- before readiness: median 11.7 min, slowest 84
+- waiting for a prerequisite: median 0.0 min, slowest 1
+- waiting for the front: median 17.5 min, slowest 63
+- idle before the refresh: median 1.0 min, slowest 3
+- refresh run: median 7.2 min, slowest 16
+- idle after the last gate: median 0.8 min, slowest 2
+- ready queue: at most 6; busy 2.2 h; landings per busy hour 6.03
+- runner minutes per landing (the jobs' durations): on the landing head, median 19; on superseded heads, median 20, slowest 51; of these on heads that no review and no check refers to, 43 in all
+- PR 434: refreshed (clean) at 05:19, before its selection at 05:41
+- PR 438: refreshed (clean) at 06:21, before its selection at 06:28
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 447 | 445 | yes | used | 4 / - / 15 / 5 | 19 / 0 / 0 | 2.8 | 8 | 4 | verified, 30 | 96 | 190 | +1.6 |
+| 446 | 447 | yes | used | 3 / - / 23 / 6 | 24 / 0 / 0 | 2.5 | 7 | 4 | verified, 20 | 94 | 171 | +1.3 |
+
+Early builds: 2 with a run to serve, 0 without one. Predicted exactly: 2 of 2, and but for documents 0. There when wanted: 2 of 2. Used: 2 of 2.
+Saved, signed, by estimate: +2.9 min in all, for 8 runner minutes of early builds, 0 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (2 pairs): from +2.9 to +2.9 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 2 so far, no red and no late and no unused one; replays aren't counted.
+
+| work of the landing's build | run's start to the last required check, s | before the build job, s | `Build` step, s | after the build job, s | modules compiled | seconds of work | modules in common with 445 | speed factor | work at that machine's speed, s |
+|---|---|---|---|---|---|---|---|---|---|
+| 434 | 553 | 20 | 179 | 296 | 34 | 222 | 24 | - | - |
+| 438 | 394 | 18 | 72 | 260 | 0 | 0 | 0 | - | - |
+| 439 | 701 | 17 | 73 | 555 | 0 | 0 | 0 | - | - |
+| 441 | 524 | - | - | - | - | - | - | - | - |
+| 440 | 934 | - | - | - | - | - | - | - | - |
+| 442 | 937 | - | - | - | - | - | - | - | - |
+| 449 | 401 | 17 | 54 | 279 | 0 | 0 | 0 | - | - |
+| 444 | 395 | - | - | - | - | - | - | - | - |
+| 443 | 575 | 27 | 120 | 370 | 17 | 140 | 17 | - | - |
+| 445 | 746 | 19 | 305 | 338 | 94 | 789 | 94 | - | - |
+| 447 | 452 | 20 | 97 | 267 | 0 | 0 | 0 | - | - |
+| 446 | 426 | 18 | 93 | 257 | 0 | 0 | 0 | - | - |
+| 448 | 430 | - | - | - | - | - | - | - | - |
+
+The speed factor is the ratio of the seconds that the modules in common with 445 took, above 1 for a slower machine; none is given for fewer than 100. Whether people wait less is read from the clock at the last required check; whether a change is to blame, from the seconds of work (I23 Y5, Y6).
+
+| every landing | opened | landed | opening to landing | first ready to landing | |
+|---|---|---|---|---|---|
+| 434 | 05:31 | 05:42 | 11 | 1 | alone |
+| 436 | 06:14 | 06:15 | 1 | 0 | alone, not in the series |
+| 438 | 06:22 | 06:29 | 7 | 0 | alone |
+| 439 | 06:29 | 06:42 | 13 | 1 | alone |
+| 441 | 06:35 | 07:04 | 30 | 13 | - |
+| 440 | 06:29 | 07:21 | 52 | 38 | - |
+| 442 | 06:40 | 07:39 | 59 | 48 | - |
+| 449 | 07:30 | 07:48 | 18 | 11 | - |
+| 444 | 06:45 | 07:57 | 71 | 60 | - |
+| 443 | 06:41 | 08:08 | 87 | 70 | - |
+| 445 | 06:46 | 08:22 | 97 | 78 | - |
+| 447 | 07:24 | 08:32 | 68 | 59 | - |
+| 446 | 06:53 | 08:41 | 108 | 100 | - |
+| 448 | 07:25 | 08:49 | 84 | 51 | - |
+
+- Every landing (14), from opening to landing: median 55.6 min, longest 108
+- Every landing (14), from the first readiness to landing: median 43.2 min, longest 100, within 45 minutes 7 of 14
+- The series (13), from opening to landing: median 59.2 min, longest 108
+- The series (13), from the first readiness to landing: median 47.9 min, longest 100, within 45 minutes 6 of 13
+
+Reading it:
+
+- **Seven of thirteen missed the 45 minutes, and the cause was the queue itself.** Seven changes became ready between 06:43 and 07:05. They are tested one after another, each on the `main` that holds the one before, so the last had to wait for all the others. Waiting for the front was 17.5 minutes at the median and 63 at most; in the round before it was 2.4. Compiling was not the cause: no landing but V29 (445) compiled more than 34 modules in its last run.
+- **The Agda check had become the slowest test in the queue.** It took 7 minutes at 04:51, 8 at 06:54, 11 at 07:05 and 15 on the heads of CA8 and CA9A that landed. Those two held the front for 35 minutes. Each new step added modules or clients to one script, which ran most of its parts on one machine. PR 449 gives each of the five parts a machine of its own: 6 minutes for the same commands, on CA9C and CAF1. From then on six changes landed in 61 minutes.
+- **449 overtook four ready changes on purpose** and held each back by 9 minutes. It took about 9 minutes off each of the two Agda changes behind it, so the four Lean and Agda changes that waited gained little; the gain is for later rounds.
+- **REP3 shows 100 minutes from its first readiness and 23 from its last.** It conflicted with REP2 in four lists that both extend. The integrator joined them, as `doc/STREAMS.md` provides, while REP2 was being tested, and Codex reviewed the joined head.
+- **A merge without a conflict can still be wrong in a generated list.** In that merge git put REP3's lines before REP2's in `Audit/InventoryExamples.lean` and `Cleap/Bridge/AuditAllImports.lean`, and reported nothing; these lists are sorted. `lake exe inventory --write` repaired both. It takes seconds, so it was then run ahead of time on the merges with V29 and M13 also, which were right.
+- **Early builds: 2 of 2 used, predicted exactly.** None served a run "but for documents" (PR 439), since no document landed between a change and its early build. The rule waits for its first live use.
+- **One Agda change was tested again though `main` had changed in Lean only** (448, 7 minutes; the other four followed an Agda landing or a change to the check itself).
+
+For the next design round, as a question and not a proposal: could an Agda change whose check passed on the same `agda/`, the same workflow and the same policy land without a second run? It would have saved 7 minutes here. It uses an old verdict for a new tree, which no rule allows today, so it is Tim's to decide. A second question is the queue's own limit. With seven changes ready at once and 9 to 10 minutes for each, the last waits an hour, whatever the build costs; testing two at a time (pairs, `doc/CHECKS.md` CQ1) was refused here, since the Lean changes extend the same generated lists and touch audit code, and a Lean and an Agda change share no build.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
