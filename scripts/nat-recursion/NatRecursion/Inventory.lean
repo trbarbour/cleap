@@ -84,6 +84,16 @@ def load (modules : Array Name) : IO Tree := do
         if a != b then copies := copies.push (c, m)
   return { env, roots, copies }
 
+/-- The further proofs that core's own modules have of a lemma. Which of them an environment shows depends on what was
+imported, so a tree may show another one than the whole release does. -/
+def furtherOfCore (env : Environment) : NameMap (List ConstantInfo) := Id.run do
+  let mut out : NameMap (List ConstantInfo) := {}
+  for m in env.header.moduleNames, d in env.header.moduleData do
+    unless isCore m do continue
+    for c in d.constants do
+      if moduleOf env c.name != m && c matches .thmInfo _ then out := out.insert c.name (c :: (out.find? c.name).getD [])
+  return out
+
 /-- The modules under `dir`, without the excluded ones and what is below them. What is in a module named like one of
 core's or of this study would be taken for theirs, so a tree with one is refused. -/
 def discover (dir : System.FilePath) (excluded : Array Name) : IO (Array Name) := do
@@ -133,10 +143,10 @@ def hashOf (ps : List Name) (e : Expr) : UInt64 := ((hashTerm ps e).run {}).1
 
 abbrev Source := Name → Option ConstantInfo
 
-/-- What a constant mentions. A type and its constructors count as one. -/
+/-- What a constant mentions. A type, its constructors and its recursor count as one. -/
 def mentions (ci : ConstantInfo) : Array Name :=
   ci.type.getUsedConstants ++ ((bodyOf? ci).map (·.getUsedConstants)).getD #[] ++ match ci with
-    | .inductInfo i => (i.ctors ++ i.all).toArray
+    | .inductInfo i => (i.ctors ++ i.all).toArray ++ i.all.toArray.map mkRecName
     | .ctorInfo c => #[c.induct]
     | .recInfo r => r.all.toArray ++ r.rules.toArray.flatMap (·.rhs.getUsedConstants)
     | _ => #[]
@@ -187,7 +197,8 @@ def kindOf : ConstantInfo → String
   | .thmInfo _ => "theorem" | .defnInfo _ => "definition" | .opaqueInfo _ => "opaque" | .axiomInfo _ => "axiom"
   | .inductInfo _ => "type" | .ctorInfo _ => "constructor" | .recInfo _ => "recursor" | .quotInfo _ => "quotient"
 
-/-- One line of an inventory. `body` is 0 where there is none. -/
+/-- One line of an inventory. `body` is for all that a statement can depend on beside the type; 0 where that is nothing,
+as for a theorem. -/
 structure Row where
   name : String
   module : String
@@ -210,8 +221,9 @@ def Row.parse (l : String) : Except String Row := do
   return { name, module, kind, axioms := if axs.isEmpty then [] else axs.splitOn ",", statement := s.toUInt64
            body := b.toUInt64, written := !w.isEmpty }
 
-def rowOf (c : ConstantInfo) (module : Name) (axioms : List Name) (written : Bool) : Row :=
+/-- `rest`: the hash of what isn't the statement, `Record.hash`, or 0. -/
+def rowOf (c : ConstantInfo) (rest : UInt64) (module : Name) (axioms : List Name) (written : Bool) : Row :=
   { name := encode c.name, module := encode module, kind := kindOf c, axioms := axioms.map encode
-    statement := hashOf c.levelParams c.type, body := ((bodyOf? c).map (hashOf c.levelParams)).getD 0, written }
+    statement := hashOf c.levelParams c.type, body := rest, written }
 
 end NatRecursion

@@ -6,7 +6,12 @@ fails on the rest:
 
 * a root over its budget must be in HERE/evidence/residue.tsv, in the same arm, and each name there must be found;
 * a declaration of the baseline that is gone must be in HERE/evidence/missing.tsv, unless the compiler made it;
-* the definitions reached that aren't the baseline's, by hash, must be those in HERE/evidence/definitions.tsv;
+* the definitions reached that aren't the baseline's must be those in HERE/evidence/definitions.tsv, with both versions
+  as in HERE/evidence/definitions.records.xz (the frozen arm's and then the rebuilt one's), so another change under a
+  name that was looked at is a new one;
+* where one is neither convertible to the baseline's nor proved equal to it, no claim may have a
+  statement that reaches it, unless HERE/evidence/reviewed.tsv says why it still says what it said. A claim is a theorem that
+  somebody wrote or that a command of ours made;
 * nothing else may be wrong in the two arms with the change: no refusal by the kernel, nothing blocked, no other
   statement, no constant of core that isn't as it should be, no further proof at fault;
 * the release as it is may differ in budgets only.
@@ -17,13 +22,15 @@ in either arm; the file of the same name in `evidence` gives their owner and rol
 
 `ledger.py --next OUT HERE cut` writes the baseline of the modules that 4.38.0-rc2 built, since not all do, and
 `... compare` decides about its two runs: nothing may be wrong but budgets, and with the change exactly the names in
-HERE/evidence/next.tsv may go over theirs, with the axioms given there.
+HERE/evidence/next.tsv may go over theirs, with the axioms given there. The changed definitions that a claim reaches, and
+that aren't shown to be the same, must be those in HERE/evidence/next-open.tsv: the work that a port would have to do.
 
 `ledger.py --self-test` checks on small tables that each fault is reported.
 """
 
 from __future__ import annotations
 
+import lzma
 import sys
 import tempfile
 from pathlib import Path
@@ -53,7 +60,9 @@ class Arm(NamedTuple):
     faults: list[str]
     """The lines of `core.tsv` and `failures.tsv`."""
     definitions: set[str]
-    """The lines of `definitions.tsv`: name, module, and the hashes of statement and body."""
+    """The lines of `definitions.tsv`: name, module, kind, verdict, cause, and how many statements and claims reach it."""
+    versions: bytes
+    """`definitions.records`, which has both versions of each."""
 
 
 def lines_of(path: Path) -> list[str]:
@@ -84,7 +93,24 @@ def read(directory: Path) -> Arm:
             missing.add(name)
     return Arm(table(directory / "verdict.tsv"), missing,
                lines_of(directory / "core.tsv") + lines_of(directory / "failures.tsv"),
-               set(lines_of(directory / "definitions.tsv")))
+               set(lines_of(directory / "definitions.tsv")),
+               (directory / "definitions.records").read_bytes())
+
+
+def open_claims(definitions: set[str]) -> list[tuple[str, str, str, str]]:
+    """Definitions that say something else, or may, and are reached by claims: name, verdict, cause, number of claims."""
+    out = []
+    for line in sorted(definitions):
+        name, _module, _kind, verdict, cause, _statements, claims = line.split("\t")
+        if not (verdict == "convertible" or verdict.startswith("equal by ")) and claims != "0":
+            out.append((name, verdict, cause, claims))
+    return out
+
+
+def unreviewed(definitions: set[str], reviewed: set[tuple[str, str]]) -> list[str]:
+    """Definitions that say something else, or may, under a claim, without a line in `reviewed.tsv`."""
+    return [f"{claims} claims rest on {name}, which is {verdict} (cause: {cause})"
+            for name, verdict, cause, claims in open_claims(definitions) if (name, cause) not in reviewed]
 
 
 def looked_at(path: Path) -> set[tuple[str, str]]:
@@ -111,7 +137,7 @@ def is_sound(r: Row) -> bool:
 
 
 def wrong(arms: dict[str, Arm], residue: set[tuple[str, str]], missing: set[tuple[str, str]],
-          definitions: set[tuple[str, str]]) -> list[str]:
+          definitions: set[tuple[str, str]], recorded: bytes, reviewed: set[tuple[str, str]]) -> list[str]:
     """Everything that isn't as expected."""
     out = []
     for a, arm in arms.items():
@@ -125,6 +151,9 @@ def wrong(arms: dict[str, Arm], residue: set[tuple[str, str]], missing: set[tupl
     changed = {(line, a) for a in ("frozen", "rebuilt") for line in arms[a].definitions}
     out += [f"{a}: a definition that nobody looked at: {d}" for d, a in sorted(changed - definitions)]
     out += [f"{a}: not a changed definition any more: {d}" for d, a in sorted(definitions - changed)]
+    if arms["frozen"].versions + arms["rebuilt"].versions != recorded:
+        out.append("the versions of the changed definitions aren't those on record")
+    out += [f"{a}: {u}" for a in ("frozen", "rebuilt") for u in unreviewed(arms[a].definitions, reviewed)]
     if arms["stock"].rows.keys() != arms["frozen"].rows.keys():
         out.append("the two runs over the release have different roots")
     found = {(n, where) for n, where in over(arms).items()}
@@ -159,7 +188,9 @@ def main(out: Path, here: Path) -> int:
     (out / "residue.tsv").write_text(text, encoding="utf-8")
     faults = wrong(arms, {(r[0], r[1]) for r in noted(here / "evidence/residue.tsv")},
                    {(r[0], r[1]) for r in noted(here / "evidence/missing.tsv")},
-                   looked_at(here / "evidence/definitions.tsv"))
+                   looked_at(here / "evidence/definitions.tsv"),
+                   lzma.decompress((here / "evidence/definitions.records.xz").read_bytes()),
+                   {(r[0], r[1]) for r in noted(here / "evidence/reviewed.tsv")})
     for fault in faults:
         print(fault)
     print(f"{len(lines)} roots, {len(where)} over their budget in the frozen proofs or after rebuilding, "
@@ -192,6 +223,11 @@ def next_compare(out: Path, here: Path) -> int:
             known = {(r[0], r[1], r[2]) for r in noted(here / "evidence/next.tsv")}
             faults += [f"not in the ledger: {x}" for x in sorted(found - known)]
             faults += [f"in the ledger and not found: {x}" for x in sorted(known - found)]
+            still = {(n, c, k) for n, _verdict, c, k in open_claims(arm.definitions)}
+            (out / "next-open.tsv").write_text("".join("\t".join(x) + "\n" for x in sorted(still)), encoding="utf-8")
+            listed = {(r[0], r[1], r[2]) for r in noted(here / "evidence/next-open.tsv")}
+            faults += [f"claims over a change that isn't on record: {x}" for x in sorted(still - listed)]
+            faults += [f"on record as open and not found: {x}" for x in sorted(listed - still)]
             print(f"{len(arm.rows)} roots, {len(found)} over their budget with the change; {len(faults)} not as expected")
     for f in faults:
         print(f)
@@ -220,12 +256,22 @@ def self_test() -> int:
         ("another core", "stock", "core.tsv", "x\thas another body\n", False),
         ("a theorem gone", "frozen", "missing.tsv", "x\t\n", False),
         ("a compiler-made name gone", "frozen", "missing.tsv", "x\tcompiler-made\n", True),
-        ("a definition that nobody looked at", "rebuilt", "definitions.tsv", "x\tM\t1\t2\n", False),
-        ("a definition changed again", "frozen", "definitions.tsv", "d\tM\t1\t3\n", False),
+        ("a definition that nobody looked at", "rebuilt", "definitions.tsv", "x\tM\tdefinition\tconvertible\tx\t1\t0\n", False),
+        ("a definition changed again", "frozen", "definitions.tsv", "d\tM\tdefinition\tdifferent\td\t1\t0\n", False),
+        ("another change under a name on record", "frozen", "definitions.records", "D 1\n", False),
         ("a definition that isn't changed any more", "frozen", "definitions.tsv", None, False),
         ("no roots", "rebuilt", "verdict.tsv", None, False),
         ("a residue that is gone", "rebuilt", "missing.tsv", None, False)]
+    known = "d\tM\tdefinition\tconvertible\td\t1\t1"
     bad = 0
+    # A verdict, how many claims rest on it, whether it was reviewed, and whether that is right.
+    for verdict, claims, reviewed, right in [("different", 1, False, False), ("different", 1, True, True),
+                                               ("incomparable: the type is changed", 2, False, False),
+                                               ("different", 0, False, True), ("equal by l", 3, False, True)]:
+        line = f"d\tM\tdefinition\t{verdict}\tc\t9\t{claims}"
+        if (not unreviewed({line}, {("d", "c")} if reviewed else set())) != right:
+            bad += 1
+            print(f"ledger: WRONG on {line}, reviewed: {reviewed}")
     for name, arm, file, extra, accepted in cases:
         with tempfile.TemporaryDirectory() as d:
             out, here = Path(d, "out"), Path(d, "here")
@@ -235,7 +281,7 @@ def self_test() -> int:
             for a in ARMS:
                 (out / f"judged-{a}").mkdir(parents=True)
                 for f, text in (("verdict.tsv", good), ("core.tsv", ""), ("failures.tsv", ""),
-                                ("definitions.tsv", "d\tM\t1\t2\n"),
+                                ("definitions.tsv", known + "\n"), ("definitions.records", "D 0\n"),
                                 ("missing.tsv", "old\t\n" if a == "rebuilt" else "")):
                     more = extra if (a, f) == (arm, file) else ""
                     # The two runs over the release have the same roots, so a new one is in both.
@@ -244,11 +290,11 @@ def self_test() -> int:
                     (out / f"judged-{a}" / f).write_text("" if more is None else text + more)
             arms = {a: read(out / f"judged-{a}") for a in ARMS}
             faults = wrong(arms, {("t", "both")}, {("old", "rebuilt")},
-                           {("d\tM\t1\t2", "frozen"), ("d\tM\t1\t2", "rebuilt")})
+                           {(known, "frozen"), (known, "rebuilt")}, b"D 0\nD 0\n", set())
             if (not faults) != accepted:
                 bad += 1
                 print(f"ledger: WRONG on {name}: {faults}")
-    print(f"ledger: {len(cases)} cases, {bad} wrong")
+    print(f"ledger: {len(cases) + 5} cases, {bad} wrong")
     return 1 if bad else 0
 
 

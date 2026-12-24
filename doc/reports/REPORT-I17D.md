@@ -75,7 +75,7 @@ So the change gives back computation on numbers and not the last row. The reason
 | Reduction | a client that computes: refused over the release, accepted over the change |
 | What the kernel makes itself | a constructor with another type |
 
-**Statements over changed definitions.** Between 4.36.0 and 4.37.1, 609 definitions that CLeaP reaches changed their text, most of them in Lean's own libraries, and 16,163 of our statements rest on one. That is a fact about the upgrade and not about this change. Each statement is the same text. Whether each of those definitions means the same was not studied.
+**Statements over changed definitions.** Between 4.36.0 and 4.37.1, 609 definitions that CLeaP reaches changed their text, most of them in Lean's own libraries, and 16,163 of our statements rest on one. That is a fact about the upgrade and not about this change. Each statement is the same text. Whether each of those definitions means the same was not studied in this step; [step I17E](REPORT-I17E.md) did, and found that every written theorem says what it said on 4.37.1.
 
 **Names that the compiler makes** (`match_1`, `eq_2`) move between versions: 476 have gone and 1,036 stand for something else. They are checked like all others. No declaration that a person wrote is missing or altered in the frozen arm.
 

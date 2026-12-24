@@ -3,7 +3,7 @@ import NatRecursion.Judge
 /-!
 # The controls of the judge
 
-`controls BASELINE` judges `NatFixtures`, first as it is and then with one input altered at a time. Each altered input
+`controls BASELINE RECORDS` judges `NatFixtures`, first as it is and then with one input altered at a time. Each altered input
 must be refused, and for the reason given here: a refusal for another reason is a failure of the control. The exit
 code is 0 if all came out as expected.
 
@@ -32,7 +32,9 @@ def withConstant (src : Source) (c : ConstantInfo) : Source := fun m => if m == 
 
 def outcomeOf (r : Report) (n : Name) : Option Outcome := (r.judged.find? (·.name == n)).map (·.outcome)
 
-def controls (src : Source) (base : Input) : Except String (List Control) := do
+/-- `plain` is the report on the change with nothing altered. On 4.38.0-rc2 it marks most statements already, since
+`PProd` is in another universe there. -/
+def controls (src : Source) (base : Input) (plain : Report) : Except String (List Control) := do
   let get (n : Name) : Except String ConstantInfo := match src n with
     | some c => .ok c
     | none => .error s!"{n} isn't there"
@@ -63,6 +65,21 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
   let choice := encode ``Classical.choice
   let row (n : Name) (f : Row → Row) : Input :=
     { on changed with baseline := base.baseline.modify (encode n) f }
+  let record (n : Name) (f : Record → Record) : Input := { on changed with records := base.records.modify n f }
+  let token := clients "Token"
+  let one := token.str "one"
+  let two := token.str "two"
+  let marked (r : Report) (n : Name) (thm : Name) :=
+    r.definitions.any (fun d => d.name == n && !d.verdict.keeps) && r.judged.any fun j => j.name == thm && j.meansOther
+  let is (r : Report) (n : Name) (v : Verdict) := r.definitions.any fun d => d.name == n && d.verdict == v
+  -- Whether a statement rests on a changed definition, and on one that says something else.
+  let marks (r : Report) (n : Name) := (r.judged.find? (·.name == n)).map fun j => (j.readOver, j.meansOther)
+  -- The law's own statement, by choice from its proof.
+  let byChoice : Source := fun n => match base.lawSource n with
+    | some (.thmInfo t) =>
+      let value := mkApp2 (.const ``Classical.choice [.zero]) t.type (mkApp2 (.const ``Nonempty.intro [.zero]) t.type t.value)
+      some (.thmInfo (if n == `NatRecursion.utf8Encode then { t with value } else t))
+    | c => c
   let own : Expr := match half.type, bodyOf? half with
     | .forallE n t b _, some v => .lam n t (mkApp2 (.const ``Classical.choice [.zero]) b
         (mkApp2 (.const ``Nonempty.intro [.zero]) b (.app v (.bvar 0)))) .default
@@ -140,28 +157,85 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
         { name := half.name, levelParams := [], type := .const ``True [], value := .const ``True.intro [], all := [] }))
       holds := fun r => outcomeOf r half.name == some .changed },
     { name := "the baseline's statement altered", expected := "half_le has another statement"
-      input := row half.name fun r => { r with statement := r.statement + 1 }
+      input := record half.name fun r => { r with terms := [.sort .zero] }
       holds := fun r => outcomeOf r half.name == some .changed },
     { name := "a written theorem with a name like the compiler's, its statement altered"
       expected := "_own has another statement"
-      input := row (clients "_own") fun r => { r with statement := r.statement + 1 }
+      input := record (clients "_own") fun r => { r with terms := [.sort .zero] }
       holds := fun r => outcomeOf r (clients "_own") == some .changed },
     { name := "the same theorem gone from the tree", expected := "_own is missing"
       input := { on changed with roots := base.roots.filter (·.1 != clients "_own") }
       holds := fun r => r.missing.contains (encode (clients "_own"), false) },
     { name := "the compiler's own matcher with another statement", accepted := true
       expected := "accepted, as a matter of numbering"
-      input := row (.str (clients "step") "match_1") fun r => { r with statement := r.statement + 1 }
+      input := record (.str (clients "step") "match_1") fun r => { r with terms := r.terms.set 0 (.sort .zero) }
       holds := fun r => outcomeOf r (.str (clients "step") "match_1") == some .changed },
     { name := "a smaller budget in the baseline", expected := "half_le is over its budget"
       input := row half.name fun r => { r with axioms := [] }
       holds := fun r => outcomeOf r half.name == some .gains },
     { name := "a definition under a statement altered", accepted := true
       expected := "step_zero is marked as resting on a changed definition, and exists_length isn't"
+      input := record (clients "step") fun r => { r with terms := r.terms.set 1 (.sort .zero) }
+      holds := fun r => marked r (clients "step") (clients "step_zero")
+        && marks r (clients "exists_length") == marks plain (clients "exists_length") },
+    { name := "a definition with another text that is the same function", accepted := true
+      expected := "step is convertible to the baseline's, and step_zero says what it said"
+      input := record (clients "step") fun r =>
+        { r with terms := r.terms.modify 1 (Expr.app (.lam `f r.terms.head! (.bvar 0) .default)) }
+      holds := fun r => is r (clients "step") .convertible
+        && marks r (clients "step_zero") == ((marks plain (clients "step_zero")).map fun (_, other) => (true, other)) },
+    { name := "a definition of core proved equal to the baseline's", accepted := true
+      expected := "List.utf8Encode is equal by its law, and push_eq says what it said"
+      input := on changed
+      holds := fun r => is r ``List.utf8Encode (.equal `NatRecursion.utf8Encode)
+        && (marks r (clients "push_eq")).any (·.1)
+        -- What is left: the operator itself has another body too, and on 4.38.0-rc2 there is `PProd`.
+        && (r.definitions.filter (!·.verdict.keeps)).all (fun d => [replaced, ``PProd].contains d.cause)
+        && (r.definitions.any (·.name == ``PProd) ||
+          (r.judged.filter (·.meansOther)).map (·.name) == #[clients "countdown_length"]) },
+    { name := "the same without the law", accepted := true, expected := "push_eq is marked"
+      input := { on changed with laws := {} }, holds := (marked · ``List.utf8Encode (clients "push_eq")) },
+    { name := "a law about something else", accepted := true, expected := "push_eq is marked"
+      input := { on changed with laws := ({} : NameMap Name).insert ``List.utf8Encode half.name }
+      holds := (marked · ``List.utf8Encode (clients "push_eq")) },
+    { name := "a law that needs choice", accepted := true, expected := "push_eq is marked"
+      input := { on changed with lawSource := byChoice }
+      holds := (marked · ``List.utf8Encode (clients "push_eq")) },
+    -- Types. Each is one unit, and the statement's own text says nothing of the change.
+    { name := "a type that had one constructor and has two", accepted := true, expected := "idToken is marked"
       input := { on changed with
-        baseline := base.baseline.modify (encode (clients "step")) fun r => { r with body := r.body + 1 } }
-      holds := fun r => r.definitions.contains (clients "step") && r.judged.all fun j =>
-        (j.name != clients "step_zero" || j.readOver) && (j.name != clients "exists_length" || !j.readOver) },
+        baseline := base.baseline.erase (encode two), baselineRows := base.baselineRows.filter (·.name != encode two)
+        records := (base.records.modify token fun r => { r with names := r.names.erase two }).erase two }
+      holds := (marked · token (clients "idToken")) },
+    { name := "a type whose constructors were in another order", accepted := true, expected := "idToken is marked"
+      input := record token fun r => { r with names := [token, two, one] }
+      holds := (marked · token (clients "idToken")) },
+    { name := "a type in a group with another one", accepted := true, expected := "idToken is marked"
+      input := record token fun r => { r with numbers := r.numbers.set 2 2, names := token :: r.names }
+      holds := (marked · token (clients "idToken")) },
+    { name := "a type with another index", accepted := true, expected := "idToken is marked"
+      input := record token fun r => { r with numbers := r.numbers.set 1 1 }
+      holds := (marked · token (clients "idToken")) },
+    { name := "a constructor with another type", expected := "it has another statement, and idToken is marked"
+      input := record one fun r => { r with terms := [.sort .zero] }
+      holds := fun r => outcomeOf r one == some .changed && marked r one (clients "idToken") },
+    { name := "a rule of the recursor that was another", accepted := true, expected := "idToken is marked"
+      input := record (token.str "rec") fun r => { r with terms := r.terms.set 1 (.sort .zero) }
+      holds := (marked · (token.str "rec") (clients "idToken")) },
+    { name := "a type that was in another universe"
+      expected := "it matters at proofs and not at data, though both statements reach the type"
+      input := record (clients "Both") fun r =>
+        let without : Level := .max (.param (.num `u 0)) (.param (.num `u 1))
+        { r with terms := r.terms.map (·.replaceLevel fun | .max _ _ => some without | _ => none) }
+      holds := fun r => is r (clients "Both") .moved && r.definitions.any (fun d => d.name == clients "Both" && d.claims == 1)
+        && (marks r (clients "twice_proof")).any (·.2)
+        && marks r (clients "twice_data") == (marks plain (clients "twice_data")).map fun (_, other) => (true, other) },
+    { name := "two statements with one fingerprint", expected := "half_le has another statement"
+      input := record half.name fun r => { r with terms := [.const ``True []] }
+      holds := fun r => outcomeOf r half.name == some .changed },
+    { name := "a statement that the baseline has no record of", expected := "half_le has another statement"
+      input := { on changed with records := base.records.erase half.name }
+      holds := fun r => outcomeOf r half.name == some .changed },
     -- Choice beside the change.
     { name := "choice of its own beside the change", expected := "half_le is over its budget"
       input := on (withBody changed half.name own)
@@ -189,12 +263,13 @@ def controls (src : Source) (base : Input) : Except String (List Control) := do
       holds := fun r => outcomeOf r swap.name == some .refused }]
 
 def main (args : List String) : IO UInt32 := do
-  let [baseline] := args | IO.eprintln "usage: controls BASELINE"; return 2
+  let [baseline, records] := args | IO.eprintln "usage: controls BASELINE RECORDS"; return 2
   let some dir ← IO.getEnv "LEAN_RELEASE" | IO.eprintln "controls: LEAN_RELEASE isn't set"; return 2
   searchPathRef.set [dir]
   let r ← importModules #[{ module := `Init }, { module := `Std }, { module := `Lean }] {} (loadExts := false)
   initSearchPath (← findSysroot)
   let t ← load #[`NatFixtures.Clients]
+  let l ← importModules #[{ module := `NatRecursion.Laws }] {} (loadExts := false)
   let mut table : Std.HashMap String Row := {}
   let mut rows := #[]
   for l in ← IO.FS.lines baseline do
@@ -203,8 +278,10 @@ def main (args : List String) : IO UInt32 := do
     | .error e => IO.eprintln e; return 1
   let base : Input := { arm := .stock, tree := t.env.find?, release := r.find?, isCore := fun n => isCore (moduleOf t.env n)
                         written := isWritten t.env
-                        roots := t.roots, baseline := table, baselineRows := rows }
-  match controls t.env.find? base with
+                        roots := t.roots, further := furtherOfCore r, baseline := table, baselineRows := rows
+                        records := ← readRecords records, laws := lawsOf, lawSource := l.find? }
+  let plain ← judge { base with arm := .rebuilt, tree := withChange t.env.find? }
+  match controls t.env.find? base plain with
   | .error e => IO.eprintln e; return 1
   | .ok cs =>
     let mut bad := 0

@@ -40,31 +40,33 @@ conversion() {
 
 case "$mode" in
 small)
-  python3 "$here/ledger.py" --self-test
+  python3 "$here/ledger.py" --self-test; python3 "$here/expected.py" --self-test
   # The baseline has no part in judging, so it builds only what it needs.
   package 4.36.0 inventory NatFixtures NatFixtures.Reduction NatRecursion.Instance NatRecursion.General
   package 4.37.1
   package 4.38.0-rc2
   mkdir -p "$out/fixtures/NatFixtures"
   cp "$(lib 4.36.0)"/NatFixtures/Clients.olean "$out/fixtures/NatFixtures/"
-  with 4.36.0 "$(bin 4.36.0 inventory)" "$out/fixtures" "$here/excluded-none.tsv" "$out/fixtures.tsv"
+  with 4.36.0 "$(bin 4.36.0 inventory)" "$out/fixtures" "$here/excluded-none.tsv" "$out/fixtures.tsv" "$out/fixtures.records"
   grep NatFixtures "$out/fixtures.tsv" | diff "$here/fixtures-4.36.0.tsv" -
   for v in 4.36.0 4.37.1 4.38.0-rc2; do conversion "$v"; done
   # A module that would be taken for one of Lean's or of this study's is refused, and not passed over.
   for m in Init NatRecursion; do
     rm -rf "${out:?}/reserved"; mkdir -p "$out/reserved/$m"
     cp "$(lib 4.37.1)"/NatFixtures/Clients.olean "$out/reserved/$m/Hidden.olean"
-    if with 4.37.1 "$(bin 4.37.1 inventory)" "$out/reserved" "$here/excluded-none.tsv" "$out/reserved.tsv" \
-      > "$out/reserved.log" 2>&1; then echo "run: a module $m.Hidden is passed over" >&2; exit 1; fi
+    if with 4.37.1 "$(bin 4.37.1 inventory)" "$out/reserved" "$here/excluded-none.tsv" \
+      "$out/reserved.tsv" "$out/reserved.records" > "$out/reserved.log" 2>&1; then echo "run: a module $m.Hidden is passed over" >&2; exit 1; fi
     grep -q "the module $m.Hidden has a name that is reserved" "$out/reserved.log"
   done
+  python3 "$here/pairs.py" "$tcs" "$out"
   # On the release a client that computes doesn't build. That it doesn't is the check.
   for v in 4.37.1 4.38.0-rc2; do
     if with "$v" lake --dir "$out/package-$v" build NatFixtures.Reduction > "$out/reduction-$v.log" 2>&1; then
       echo "run: NatFixtures.Reduction builds on the release $v" >&2; exit 1; fi
     grep -q 'failed to reduce' "$out/reduction-$v.log"
     echo "== the controls on $v"
-    LEAN_RELEASE="$(tc "$v")/lib/lean" LEAN_PATH="$(lib "$v")" with "$v" "$(bin "$v" controls)" "$here/fixtures-4.36.0.tsv"
+    LEAN_RELEASE="$(tc "$v")/lib/lean" LEAN_PATH="$(lib "$v")" with "$v" "$(bin "$v" controls)" \
+      "$here/fixtures-4.36.0.tsv" "$out/fixtures.records"
   done ;;
 core)
   if [ ! -e "$out/toolchain" ]; then
@@ -99,11 +101,15 @@ judge)
   base="$(cd "$4" && pwd)"
   [ "$(git -C "$base" rev-parse HEAD)" = "$revision" ] && git -C "$base" diff --quiet HEAD ||
     { echo "run: $base isn't $revision, unchanged" >&2; exit 1; }
-  with 4.36.0 "$(bin 4.36.0 inventory)" "$base/.lake/build/lib/lean" "$here/excluded.tsv" "$out/baseline.tsv"
+  # What there is to judge comes from the targets and the sources, on each side, and not from what was compiled.
+  for t in "$base" "$out/release" "$out/rebuilt"; do
+    python3 "$here/expected.py" "$t" "$t/.lake/build/lib/lean" "$here/excluded.tsv"; done
+  with 4.36.0 "$(bin 4.36.0 inventory)" "$base/.lake/build/lib/lean" "$here/excluded.tsv" \
+    "$out/baseline.tsv" "$out/baseline.records"
   check() { # ARM VERSION TREE
     rm -rf "${out:?}/judged-$1"
     LEAN_RELEASE="$(tc 4.37.1)/lib/lean" with "$2" "$(bin 4.37.1 check)" "$out/$3/.lake/build/lib/lean" \
-      "$here/excluded.tsv" "$out/baseline.tsv" "$out/judged-$1" "$1" > "$out/judged-$1.log" 2>&1 || true; }
+      "$here/excluded.tsv" "$out/baseline.tsv" "$out/baseline.records" "$out/judged-$1" "$1" > "$out/judged-$1.log" 2>&1 || true; }
   check frozen 4.37.1 release & check rebuilt changed rebuilt & wait
   check stock 4.37.1 release
   # `refused` is right for each: some tools still need choice. `ledger.py` decides whether anything else is wrong.
@@ -120,15 +126,16 @@ next)
     echo "leanprover/lean4:v$v" > "$out/next.new/lean-toolchain"; mv "$out/next.new" "$out/next"
   fi
   # `Audit.Types` doesn't build there, nor what imports it. Each library is built as far as it goes.
-  for l in KicsLean CleapSource Cleap CleapTests CleapCompat CleapBridge AuditInventory AuditRegistration bench; do
+  for l in KicsLean CleapSource Cleap CleapTests CleapCompat CleapBridge AuditInventory AuditRegistration AuditFixtures bench; do
     with "$v" lake --dir "$out/next" build "$l"; done > "$out/next.log" 2>&1 || true
   # The files that fail of themselves. Another one is a change that somebody should look at.
   sed -n 's/^error: \([A-Za-z0-9/]*\)\.lean:.*/\1/p' "$out/next.log" | sort -u | diff "$here/evidence/next-failed.txt" -
+  python3 "$here/expected.py" "$out/next" "$out/next/.lake/build/lib/lean" "$here/excluded.tsv" "$here/evidence/next-absent.tsv"
   python3 "$here/ledger.py" --next "$out" "$here" cut
   for a in stock frozen; do
     rm -rf "${out:?}/next-$a"
     LEAN_RELEASE="$(tc "$v")/lib/lean" with "$v" "$(bin "$v" check)" "$out/next/.lake/build/lib/lean" \
-      "$here/excluded.tsv" "$out/next-baseline.tsv" "$out/next-$a" "$a" > "$out/next-$a.log" 2>&1 || true &
+      "$here/excluded.tsv" "$out/next-baseline.tsv" "$out/baseline.records" "$out/next-$a" "$a" > "$out/next-$a.log" 2>&1 || true &
   done; wait
   for a in stock frozen; do echo "== $a"; cat "$out/next-$a.log"; [ "$(tail -1 "$out/next-$a.log")" = refused ]; done
   python3 "$here/ledger.py" --next "$out" "$here" compare ;;

@@ -1,613 +1,635 @@
-# in which arm	name	module	hash of the statement on 4.37.1	hash of the body
-both	"Audit" "Inventory" "exampleModules"	"Audit" "InventoryExamples"	12924700902245974093	3671628241236184339
-both	"Audit" "Inventory" "parseEntryFile"	"Audit" "Inventory"	4822712554331059973	3630862601406139359
-both	"Audit" "Registration" "localConstants"	"Audit" "RegistrationCheck"	9756917935306469528	10502107068258038454
-both	"Audit" "Types" "auditTypes"	"Audit" "Types"	13132585072472363140	9986823844379459412
-both	"Audit" "Types" "groupOf"	"Audit" "Types"	9507228069135364496	18264500121336941875
-both	"Audit" "Types" "proofLike"	"Audit" "Types"	2530340157863786155	17101170930402345599
-both	"Cleap" "Bridge" "A6Tests" "predictsFrom"	"Cleap" "Bridge" "A6Tests"	2503214135272212102	5509087029378450526
-both	"Cleap" "Bridge" "AllocRec" "deep_length" "_f"	"Cleap" "Bridge" "RecSupply"	3909357558897634064	18433252271846951253
-both	"Cleap" "Bridge" "Alts" "linSb_val" "_f"	"Cleap" "Bridge" "M7Alts"	7746173635277592231	3707237626739799172
-both	"Cleap" "Bridge" "AnyWitness" "dot_setAt" "_f"	"Cleap" "Bridge" "M7Any"	1345643765576937753	2699499179871022179
-both	"Cleap" "Bridge" "B6Tests" "fingerprint"	"Cleap" "Bridge" "B6Tests"	13527568371881950592	402669670940310837
-both	"Cleap" "Bridge" "B7BindingSearch" "completesTheorems"	"Cleap" "Bridge" "B7BindingSearch"	4630610714556372320	16237336303313552512
-both	"Cleap" "Bridge" "B7BindingSearch" "factsReached"	"Cleap" "Bridge" "B7BindingSearch"	6585485973220320794	8457815883922413729
-both	"Cleap" "Bridge" "B8Bypass" "_aux_Cleap_Bridge_B8Bypass___elabRules_Cleap_Bridge_B8Bypass_command#unchanged__1"	"Cleap" "Bridge" "B8Bypass"	16715505360539580646	9047309702502667963
-both	"Cleap" "Bridge" "ChoicePick" "Alts" "asg_off" "_f"	"Cleap" "Bridge" "ChoicePick"	8372236876343423094	11659606376741442980
-both	"Cleap" "Bridge" "ChoicePick" "Alts" "demanded_sub" "_f"	"Cleap" "Bridge" "ChoicePick"	9678311613935217073	6114543017116891061
-both	"Cleap" "Bridge" "Diff" "trace_walk" "_f"	"Cleap" "Bridge" "M8Diff"	10556663884415298429	7438508289672349981
-both	"Cleap" "Bridge" "Diff" "walk_le" "_f"	"Cleap" "Bridge" "M8Diff"	14505102156758321365	5950681061989317390
-both	"Cleap" "Bridge" "E3Census" "census"	"Cleap" "Bridge" "E3Census"	4338050385597637859	12867313687297982300
-both	"Cleap" "Bridge" "E3Census" "censusHere"	"Cleap" "Bridge" "E3Census"	7522297070658355701	4269201094245625457
-frozen	"Cleap" "Bridge" "E3Isolation" "v5"	"Cleap" "Bridge" "E3Isolation"	11219718070951943064	10304359858303603027
-rebuilt	"Cleap" "Bridge" "E3Isolation" "v5"	"Cleap" "Bridge" "E3Isolation"	11219718070951943064	9325439883106204335
-rebuilt	"Cleap" "Bridge" "E3Isolation" "v7"	"Cleap" "Bridge" "E3Isolation"	11219718070951943064	12887132104426503501
-frozen	"Cleap" "Bridge" "E3Isolation" "v7"	"Cleap" "Bridge" "E3Isolation"	11219718070951943064	18307743969245521796
-both	"Cleap" "Bridge" "E8Rollback" "exported"	"Cleap" "Bridge" "E8Rollback"	1905652408081848598	5136586845079295434
-both	"Cleap" "Bridge" "Extract" "checkedOf"	"Cleap" "Bridge" "Extract"	11712552781369660137	9986827044385805837
-both	"Cleap" "Bridge" "G15Atom" "linVal_eq_postedNums" "_f"	"Cleap" "Bridge" "G15Atom"	9075297536262610682	16920476547150417476
-both	"Cleap" "Bridge" "LeastPoint" "dot_addAt" "_f"	"Cleap" "Bridge" "M7Least"	2955857942487922887	110804824697340941
-both	"Cleap" "Bridge" "LeastPoint" "dot_mono" "_f"	"Cleap" "Bridge" "M7Least"	7136462700639638585	16821956796227109483
-both	"Cleap" "Bridge" "LeastPoint" "lift_le" "_f"	"Cleap" "Bridge" "M7Least"	7278679264708319503	11063403660994920125
-both	"Cleap" "Bridge" "LeastPoint" "sumIx_split" "_f"	"Cleap" "Bridge" "M7Least"	7144911083051350983	5649631953756107937
-both	"Cleap" "Bridge" "NEG3Complement" "Lin" "meetAll_holds" "_f"	"Cleap" "Bridge" "AbsRules"	2494203246319219838	5660437394264868642
-both	"Cleap" "Bridge" "NegTable" "firstPerRoot_roots" "_f"	"Cleap" "Bridge" "NegTable"	16824679507621536307	15262579542331297812
-both	"Cleap" "Bridge" "NegTable" "isTotal_iff" "_f"	"Cleap" "Bridge" "NegTable"	693851118850304216	12991425413144236345
-rebuilt	"Cleap" "Bridge" "NegTable" "valText"	"Cleap" "Bridge" "NegTable"	17856833097094859707	6913434964247540933
-frozen	"Cleap" "Bridge" "NegTable" "valText" "natText" "_unary"	"Cleap" "Bridge" "NegTable"	9703169526092067027	1105337411242933067
-both	"Cleap" "Bridge" "P6Client" "completesUsers"	"Cleap" "Bridge" "P6Client"	1629254166468143301	15491952912423768451
-both	"Cleap" "Bridge" "P6Client" "reachPath"	"Cleap" "Bridge" "P6Client"	14172697408478183191	2828945227730561569
-both	"Cleap" "Bridge" "PVal" "pval_caseL" "_f"	"Cleap" "Bridge" "PVal"	14578511541235100562	4491136988987394318
-both	"Cleap" "Bridge" "PVal" "pval_iff" "_f"	"Cleap" "Bridge" "PVal"	2605355830007108794	10893307714300875639
-both	"Cleap" "Bridge" "ProdDiamond" "prodModules"	"Cleap" "Bridge" "ProdDiamond"	15584865799088312487	16750211940394232581
-both	"Cleap" "Bridge" "Regions" "choices_assign_nil" "_f"	"Cleap" "Bridge" "Regions"	14072841708117098759	1397015657081711796
-both	"Cleap" "Bridge" "SumFibre" "aff_linVal" "_f"	"Cleap" "Bridge" "M5Fibre"	7523492844198472220	17891012102905158062
-both	"Cleap" "Bridge" "SumFibre" "coversFrom_spec" "_f"	"Cleap" "Bridge" "M5Fibre"	13407027883210936561	14381977037792101554
-both	"Cleap" "Bridge" "SumOne" "aff_linVal" "_f"	"Cleap" "Bridge" "M7One"	5064692038140811866	17491061440508727645
-both	"Cleap" "Bridge" "V21Read" "addCtx"	"Cleap" "Bridge" "V21Read"	3354006275875373056	14082518160075700623
-both	"Cleap" "Bridge" "V21Read" "addOp"	"Cleap" "Bridge" "V21Read"	489441733140995964	17914546983367069236
-both	"Cleap" "Bridge" "V22Read" "addOp"	"Cleap" "Bridge" "V22Read"	17068032357654522017	13274081236017712679
-both	"Cleap" "Bridge" "V22Read" "readStep"	"Cleap" "Bridge" "V22Read"	12608197830659840542	5394080092424197309
-both	"Cleap" "Bridge" "V24Exception" "spawn"	"Cleap" "Bridge" "V24Exception"	4755475655873256989	6136501119288478305
-both	"Cleap" "Bridge" "WitnessLaw" "split_coeff" "_f"	"Cleap" "Bridge" "WitnessLaw"	5331046906445167124	2859809153204699435
-both	"Cleap" "Bridge" "WitnessLaw" "split_yreads" "_f"	"Cleap" "Bridge" "WitnessLaw"	17278835634659331378	10090644782750636186
-both	"Cleap" "Meta" "Inventory" "bridgeModules"	"Audit" "Library"	12924700902245974093	13213944547156364798
-both	"Cleap" "Meta" "Inventory" "generatorModules"	"Audit" "Library"	12924700902245974093	322838977109824064
-both	"Cleap" "Meta" "Inventory" "runtimeModules"	"Audit" "Library"	12924700902245974093	11725219365670130797
-both	"Cleap" "Meta" "PairGen" "G3Policy" "checker"	"Cleap" "Meta" "PairTarget"	8815749742595111426	13804353804275574103
-both	"Cleap" "Meta" "PairGen" "closeLam"	"Cleap" "Meta" "PairTarget"	364304538802453368	14041118704093528610
-both	"Cleap" "Meta" "PairGen" "normalForm"	"Cleap" "Meta" "PairTarget"	6995202851832134172	3859254847304824323
-both	"Cleap" "Meta" "PairGen" "stepRefS"	"Cleap" "Meta" "PairTarget"	7495028764581370106	9942898649377161782
-both	"Cleap" "Meta" "Provider" "firstConsumer?"	"Cleap" "Meta" "Provider"	16767654370528231694	12358479986374972854
-both	"Cleap" "Meta" "argAW" "go" "_unary"	"Cleap" "Meta" "Alts"	14073994911709559155	5761886485878607827
-both	"Cleap" "Meta" "argPred" "go" "_unary"	"Cleap" "Meta" "Goodness"	11354098438036044565	15765903930019761327
-both	"Cleap" "Meta" "argTyped" "go" "_unary"	"Cleap" "Meta" "Typing"	1898944322851923218	7606717263428483874
-both	"Cleap" "Meta" "cleanName"	"Cleap" "Meta" "Types"	8907868235984748848	6621976056390984723
-both	"Cleap" "Meta" "gateBypasses"	"Cleap" "Meta" "CountGate"	4630610714556372320	15171400372735802969
-both	"Cleap" "Meta" "gateConsumers"	"Cleap" "Meta" "CountGate"	5652536536895828	7879753285753921263
-both	"Cleap" "Meta" "hiddenBodies"	"Cleap" "Meta" "Body"	9304674608127510377	14440551120335264536
-both	"Cleap" "Meta" "instancesWithScope"	"Cleap" "Meta" "Capability"	15103031242398355518	3965710222925406856
-both	"Cleap" "Meta" "localsOf"	"Cleap" "Meta" "CaseTree"	15630000262730889304	3336398175476796884
-both	"Cleap" "Meta" "preconditionOf" "go" "_f"	"Cleap" "Meta" "Lift"	1976862916699195849	15789074462182834035
-both	"Cleap" "Meta" "preconditionOf" "go" "_sunfold"	"Cleap" "Meta" "Lift"	896359463270073316	2974539936894490634
-both	"Cleap" "Meta" "withAWHyps" "go" "_unary"	"Cleap" "Meta" "Alts"	9240634067056228870	17009573747277210802
-both	"Cleap" "Meta" "withKeysHyps" "go" "_unary"	"Cleap" "Meta" "Keys"	9625156232743249400	4932096212669108371
-both	"Cleap" "Meta" "withKeysHypsExt" "go" "_unary"	"Cleap" "Meta" "Keys"	5466200115694144621	5430319456554744759
-both	"Cleap" "Meta" "withPredHyps" "go" "_unary"	"Cleap" "Meta" "Goodness"	682409848229600767	18195435794894722101
-both	"Cleap" "Meta" "withTypedHyps" "go" "_unary"	"Cleap" "Meta" "Typing"	3332508899534516748	8267986882102284200
-both	"Cleap" "Tests" "BodyUses" "measureA" "_mutual"	"Cleap" "Tests" "BodyUses"	14540707640682543122	6755627429648147112
-both	"Cleap" "Tests" "BodyUses" "onPair" "_unary"	"Cleap" "Tests" "BodyUses"	5417105321908200220	18035518737635239497
-both	"Cleap" "Tests" "E7Shape" "prodShapeInstances"	"Cleap" "Tests" "E7Shape"	412441743471083751	16167538850173740350
-both	"Cleap" "Tests" "Negation" "Check" "declsOf"	"Cleap" "Tests" "Negation"	14265472084902657204	12502599285631793289
-both	"KicsLean" "Bool" "L" "knownG_complete" "_f"	"KicsLean" "RigidProofs"	15629333714974663492	18313224459644223088
-both	"KicsLean" "Bool" "L" "probe_congr" "_f"	"KicsLean" "Accumulated"	15843180476073262731	13862992943839543296
-both	"KicsLean" "Bool" "L" "unifyConst_outcome" "_f"	"KicsLean" "Equality"	14888349681313598607	7105489377104139718
-both	"KicsLean" "DecisionMap" "anyBelow_true" "_f"	"KicsLean" "Unification"	9833860580511997286	8867760311430382901
-both	"KicsLean" "DecisionMap" "bindingTestFrom_inconsistent" "_f"	"KicsLean" "Unification"	11411344911245440352	16681287205293821190
-both	"KicsLean" "DecisionMap" "build_stable" "_f"	"KicsLean" "Unification"	16485945777096146338	3085722732627558125
-both	"KicsLean" "DecisionMap" "occursF_stable" "_f"	"KicsLean" "Unification"	4404512871033305113	11747792208330640704
-both	"KicsLean" "DecisionMap" "reachB_sound" "_f"	"KicsLean" "WellScoped"	6107193106295584232	16927347411472211439
-both	"KicsLean" "DecisionMap" "scopedInB_sound" "_f"	"KicsLean" "WellScoped"	11266306654354437006	11397217674696195137
-both	"KicsLean" "ID" "depth_it" "_f"	"KicsLean" "Grounding"	6420206701923478413	10725554728332966882
-both	"KicsLean" "IVal" "decode_spec" "_f"	"KicsLean" "SortedModel"	10647509188548597171	12486629634194503
-both	"KicsLean" "LinAtom" "length_addC_le" "_f"	"KicsLean" "AtomTheory"	9951632916653655353	13247264588762797252
-both	"KicsLean" "LinAtom" "linOf_width" "_f"	"KicsLean" "AtomTheory"	14098067078572074238	5044747475023353711
-both	"KicsLean" "LinAtom" "sumRead_some" "_f"	"KicsLean" "AtomTheory"	3965552572295782770	5839356242282117441
-both	"KicsLean" "Linear" "addBinds_chain" "_f"	"KicsLean" "ExactStore"	14594692225447694675	5585569483445598794
-both	"KicsLean" "Linear" "chain_nat" "_f"	"KicsLean" "ExactStore"	8785501280440932272	11655644814349275813
-both	"KicsLean" "Linear" "chain_scoped" "_f"	"KicsLean" "ExactStore"	6220784953477752260	16749123847542609733
-both	"KicsLean" "Linear" "combine_sound" "_f"	"KicsLean" "Linear"	1218348738707156527	6832560278551565527
-both	"KicsLean" "Linear" "dot_addC" "_f"	"KicsLean" "Linear"	155238410734818681	16701247838112412472
-both	"KicsLean" "Linear" "mem_chainF" "_f"	"KicsLean" "StoreBuilt"	13726647017465324598	14873870296514031756
-both	"KicsLean" "Linear" "numeral_sound" "_f"	"KicsLean" "Constrained"	16559863896088845672	10501991899395825027
-both	"KicsLean" "Linear" "solveW_extends" "_f"	"KicsLean" "Solver"	5873737415714737759	902708552762169209
-both	"KicsLean" "Linear" "solveW_leaves_le" "_f"	"KicsLean" "Solver"	6461057704225360597	7541494567256700356
-both	"KicsLean" "Linear" "solveW_model_sound" "_f"	"KicsLean" "Solver"	10067341261456470772	4363624281978381264
-both	"KicsLean" "N" "L" "decode_inj" "_f"	"KicsLean" "Equality"	18279710592835875916	14317263858662327310
-both	"KicsLean" "N" "L" "posts_sub_guards" "_f"	"KicsLean" "Derive"	15870311666830076699	14942311914541420383
-both	"KicsLean" "N" "L" "posts_sub_guards" "match_1_16"	"KicsLean" "Derive"	14981295647955233531	7281775009234470689
-both	"KicsLean" "N" "L" "probe_congr" "_f"	"KicsLean" "Accumulated"	9746529678807945334	12100274688634514552
-both	"KicsLean" "N" "L" "resolve_agree" "_f"	"KicsLean" "Agreement"	362520787191148916	5480710515997366358
-both	"KicsLean" "N" "L" "unifyZero_outcome" "_f"	"KicsLean" "Equality"	8158488237637507861	3970169110138365279
-both	"KicsLean" "Tests" "Milestone" "sem_of_toNat" "_f"	"KicsLean" "ReferenceMilestone"	13246895688569976526	17944575887449978159
-both	"KicsLean" "TypeCode" "field_ctors" "match_1_10"	"KicsLean" "Sorts"	3584157147357134414	13548095461910340059
-both	"KicsLean" "TypeCode" "field_ctors" "match_1_6"	"KicsLean" "Sorts"	2466606318776864650	1331354492411256063
-both	"KicsLean" "TypeCode" "field_ctors" "match_1_8"	"KicsLean" "Sorts"	3862526521178163125	1436154936731108240
-both	"KicsLean" "addAliasF_same" "_f"	"KicsLean" "Agreement"	7076782707890920765	13516749407444576868
-both	"KicsLean" "addT_fst" "_f"	"KicsLean" "Cost"	18199777805802911774	7247517442405893508
-both	"KicsLean" "bfs_front" "_f"	"KicsLean" "Levels"	14963912220741407944	2954392488906558030
-both	"KicsLean" "bfs_levels_state" "_f"	"KicsLean" "Levels"	1947739842668510824	16163054511717490358
-both	"KicsLean" "branchMaps_compatible" "_f"	"KicsLean" "Sorts"	6132637706064744560	13081615596702392604
-both	"KicsLean" "branchMaps_wellScoped" "_f"	"KicsLean" "Completeness"	1787020985027915595	3785731464657345621
-both	"KicsLean" "chain_lookup_ge" "_f"	"KicsLean" "Grounding"	3695477531786185545	7793918479810069825
-both	"KicsLean" "chain_lookup_lt" "_f"	"KicsLean" "Grounding"	4670770658685182691	2854622823925663614
-both	"KicsLean" "depth_lt" "_f"	"KicsLean" "Derive"	7504509001793086284	890797192800543199
-both	"KicsLean" "flatten_cut" "_f"	"KicsLean" "ParallelTasks"	3470596673495692111	18277865322248878137
-both	"KicsLean" "gbfs_front" "_f"	"KicsLean" "LocalDiscovery"	17754384319273490680	14369931927782150378
-both	"KicsLean" "gbfs_levels_state" "_f"	"KicsLean" "LocalDiscovery"	2407818438828238262	17700219606451554925
-both	"KicsLean" "glevel_weight" "_f"	"KicsLean" "BranchPar"	4985903843405676252	8855992785975031448
-both	"KicsLean" "glevels_length_le" "_f"	"KicsLean" "LocalDiscovery"	17474065515287685054	15562707627806936466
-both	"KicsLean" "linOps_outcome" "_f"	"KicsLean" "AtomGuard"	12304638155882640859	15454558055517477836
-both	"KicsLean" "mem_branchMaps" "_f"	"KicsLean" "Completeness"	7602470721568545466	17431072252111258353
-both	"KicsLean" "posF_arg" "_f"	"KicsLean" "Derive"	3243089887393844982	11233901792257518435
-both	"KicsLean" "posF_succ_sub" "_f"	"KicsLean" "Derive"	9883909958073817080	5800602978570374949
-both	"KicsLean" "prefixUpTo_some" "_f"	"KicsLean" "Parallel"	16574185221293068939	6444461960423620072
-both	"KicsLean" "prepareRefs_spec" "_f"	"KicsLean" "Prepare"	14298447177131390734	4012802308974820676
-both	"KicsLean" "pruneInv_le" "_f"	"KicsLean" "Counters"	17291102919587687526	2681186931543669671
-both	"KicsLean" "prune_weight" "_f"	"KicsLean" "BranchPrune"	14243865165471193727	9835113888442987800
-both	"KicsLean" "refusalOf_clash_iff" "match_1_10"	"KicsLean" "BranchSearch"	12088747632869027649	5088679687345632369
-both	"KicsLean" "refusalOf_clash_iff" "match_1_12"	"KicsLean" "BranchSearch"	9625577364896425800	5459153701729841721
-both	"KicsLean" "refusalOf_clash_iff" "match_1_14"	"KicsLean" "BranchSearch"	4993703612570403995	3599543683363996721
-both	"KicsLean" "refusalOf_clash_iff" "match_1_16"	"KicsLean" "BranchSearch"	6704625111503565566	4527244056683171351
-both	"KicsLean" "refusalOf_clash_iff" "match_1_18"	"KicsLean" "BranchSearch"	9092829956162760244	17029681603009560855
-both	"KicsLean" "refusalOf_clash_iff" "match_1_20"	"KicsLean" "BranchSearch"	15045365440747489536	2131548570579836931
-both	"KicsLean" "refusalOf_clash_iff" "match_1_22"	"KicsLean" "BranchSearch"	6034759953128654175	17837305347248428851
-both	"KicsLean" "refusalOf_clash_iff" "match_1_24"	"KicsLean" "BranchSearch"	18108408604210874868	1123434116820622068
-both	"KicsLean" "refusalOf_clash_iff" "match_1_8"	"KicsLean" "BranchSearch"	6595113782990964917	10788271278296672878
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_10"	"KicsLean" "BranchSearch"	604791619460641830	14356027886690022294
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_12"	"KicsLean" "BranchSearch"	6484957664460036655	14726293009562053380
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_14"	"KicsLean" "BranchSearch"	8566337845852113079	11059383309433293216
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_16"	"KicsLean" "BranchSearch"	8114067739464800046	13935802321469604495
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_18"	"KicsLean" "BranchSearch"	10520676521393707083	3248176876665241526
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_20"	"KicsLean" "BranchSearch"	6778083759883110021	3403805327293014529
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_22"	"KicsLean" "BranchSearch"	14958062157937038653	2629162429973855148
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_24"	"KicsLean" "BranchSearch"	10878938243771080383	11625207960576412013
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_4"	"KicsLean" "BranchSearch"	1872660354905054313	9644795683809168459
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_6"	"KicsLean" "BranchSearch"	4053058459521153733	7900956900434514827
-both	"KicsLean" "refusalOf_deadField_iff" "match_1_8"	"KicsLean" "BranchSearch"	12048309609344264332	13326837027162214467
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_10"	"KicsLean" "BranchSearch"	604791619460641830	14356027886690022294
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_12"	"KicsLean" "BranchSearch"	2340686561849057284	6468719093116961871
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_14"	"KicsLean" "BranchSearch"	8566337845852113079	11059383309433293216
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_16"	"KicsLean" "BranchSearch"	10328082882497360463	18406153111789173544
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_18"	"KicsLean" "BranchSearch"	10520676521393707083	3248176876665241526
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_20"	"KicsLean" "BranchSearch"	4034792501738676735	2860250326592010224
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_22"	"KicsLean" "BranchSearch"	14958062157937038653	2629162429973855148
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_24"	"KicsLean" "BranchSearch"	7136102751071172896	5565182592350809697
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_4"	"KicsLean" "BranchSearch"	12996403191114459132	15489087700208372778
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_6"	"KicsLean" "BranchSearch"	4053058459521153733	7900956900434514827
-both	"KicsLean" "refusalOf_wrongType_iff" "match_1_8"	"KicsLean" "BranchSearch"	10434599391467674516	10376125015019804
-both	"KicsLean" "sbuild_stable" "_f"	"KicsLean" "SortedModel"	8396500483971982385	10506849303293878128
-both	"KicsLean" "sbuild_wellTyped" "_f"	"KicsLean" "SortedModel"	2760240809919147524	16723752952659383028
-both	"KicsLean" "searchIStages_const" "_f"	"KicsLean" "IndexedRounds"	7743998016992626235	7541995651188178757
-both	"KicsLean" "searchIStages_last" "_f"	"KicsLean" "IndexedRounds"	3262778238662026286	12497920146140783513
-both	"KicsLean" "searchIStages_witness" "_f"	"KicsLean" "IndexedRounds"	11402171598895539643	6111352579568096254
-both	"KicsLean" "searchPStages_first" "_f"	"KicsLean" "BranchRounds"	5530665756527801058	9362542963551554075
-both	"KicsLean" "searchPStages_last" "_f"	"KicsLean" "BranchRounds"	12989328293996649890	18296579703608140823
-both	"KicsLean" "searchPStages_spent_le" "_f"	"KicsLean" "BranchRounds"	9431866734480468289	13975876824332226746
-both	"KicsLean" "searchRounds_append" "_f"	"KicsLean" "CapsuleCount"	13397587451769589731	8018660787625670584
-both	"KicsLean" "searchRounds_eq_searchStages" "_f"	"KicsLean" "Fair"	12758784964589937297	13804451331367742807
-both	"KicsLean" "searchRounds_last" "_f"	"KicsLean" "CapsuleCount"	3824777479475855701	8919117045958765639
-both	"KicsLean" "visited_levels" "_f"	"KicsLean" "Parallel"	1139445429103028880	13501987263117299970
-both	"KicsLean" "width_succ" "_f"	"KicsLean" "Levels"	16340333791227551105	14929017154336175509
-both	"_private" "Cleap" "Bridge" "GraphGenPair" 0 "Cleap" "Bridge" "GraphGenPair" "initFn" "_@" "Cleap" "Bridge" "GraphGenPair" 417010557 "_hygCtx" "_hyg" 2	"Cleap" "Bridge" "GraphGenPair"	6141654930935244285	966707276749290095
-both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 3049686963 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	6141654930935244285	2182075872105398148
-both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 4039741316 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	6141654930935244285	12561652766298535165
-both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 439624484 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	6141654930935244285	1110347250565806004
-both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 833436074 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	6141654930935244285	13750371184277911134
-both	"_private" "Cleap" "Meta" "NegClaim" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "NegClaim" 4029303678 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "NegClaim"	6141654930935244285	14661343733128229380
-both	"Array" "anyM" "loop"	"Init" "Data" "Array" "Basic"	16821311608256172629	13451577130483260380
-both	"Array" "binSearchAux" "_unary"	"Init" "Data" "Array" "BinSearch"	15781785850096544801	10441506843413303473
-both	"Array" "eraseIdx" "_unary"	"Init" "Data" "Array" "Basic"	16787142969106820837	6523940095045506111
-both	"Array" "mapM" "map" "_unary"	"Init" "Data" "Array" "Basic"	9414752815842117846	4265838441102450553
-both	"Array" "reverse" "loop" "_unary"	"Init" "Data" "Array" "Basic"	15604183461611163885	742368612160589592
-both	"Array" "zipWithMAux" "_unary"	"Init" "Data" "Array" "Basic"	17417129834134712557	13014431173875743041
-both	"BaseIO" "toEIO"	"Init" "System" "IO"	10817304457848409950	14997216220711534980
-both	"ByteArray" "validateUTF8" "go" "_unary"	"Init" "Data" "String" "Basic"	2849786452338301034	3539338990568387963
-both	"EIO" "adapt"	"Init" "System" "IO"	8366343504097987073	12204006165283119410
-both	"EIO" "toBaseIO"	"Init" "System" "IO"	1113432056591948092	10319889797598158701
-both	"EST"	"Init" "System" "ST"	11366335321112791292	4956325061855283730
-both	"EST" "Out" "casesOn"	"Init" "System" "ST"	949592550978737323	42131479012808455
-both	"EST" "Out" "error"	"Init" "System" "ST"	7304160164772668755	0
-both	"EST" "Out" "ok"	"Init" "System" "ST"	5626508803561485297	0
-both	"EST" "Out" "rec"	"Init" "System" "ST"	2709556406376738424	0
-both	"EST" "bind"	"Init" "System" "ST"	17323239530467189146	3542792230000677288
-both	"EST" "pure"	"Init" "System" "ST"	16033525128294468249	13576431738768904010
-both	"EST" "throw"	"Init" "System" "ST"	3187179003909457082	12469623208984792007
-both	"EST" "tryCatch"	"Init" "System" "ST"	3848550656322921915	1526304464045965247
-both	"IO" "instMonadLiftSTRealWorldBaseIO"	"Init" "System" "IO"	3863468604188474623	3544122345918450433
-both	"IO" "instMonadLiftSTRealWorldBaseIO" "match_1"	"Init" "System" "IO"	7623215010865703866	12121875715530221755
-both	"IO" "setStderr"	"Init" "System" "IO"	98557304634234305	5147400309989748858
-both	"IO" "setStdin"	"Init" "System" "IO"	98557304634234305	5147400309989748858
-both	"IO" "setStdout"	"Init" "System" "IO"	98557304634234305	5147400309989748858
-both	"Lean" "CollectFVars" "instInhabitedState"	"Lean" "Util" "CollectFVars"	439613842301011966	8283527982816793213
-both	"Lean" "CollectMVars" "State" "result"	"Lean" "Util" "CollectMVars"	2092637140233905682	18382570073878882604
-both	"Lean" "ConstMap"	"Lean" "ConstMap"	17970418072061417	0
-both	"Lean" "Core" "Context" "isRecordingDeps"	"Lean" "CoreM"	8008628774564760290	8052042478658261814
-both	"Lean" "Core" "Context" "mk"	"Lean" "CoreM"	13580747799369134887	0
-both	"Lean" "Core" "Context" "setOptions"	"Lean" "CoreM"	2218593628635458955	14864243935889684690
-both	"Lean" "Core" "CoreM" "toIO"	"Lean" "CoreM"	16048244210004109818	1643588122873335597
-both	"Lean" "Core" "instMonadOptionsCoreM" "checkedOptions"	"Lean" "CoreM"	6482002932937278283	6830147205775160244
-both	"Lean" "Core" "instMonadRecDepthCoreM"	"Lean" "CoreM"	15953457700692292913	12237260198422136651
-both	"Lean" "Core" "instMonadRefCoreM"	"Lean" "CoreM"	17031850406209349216	16576866143316586436
-both	"Lean" "Core" "instMonadWithOptionsCoreM" "reportViolation"	"Lean" "CoreM"	2915874913411533018	7587430897349005286
-both	"Lean" "Core" "withFreshMacroScope"	"Lean" "CoreM"	10206388707242991437	14162793631599456926
-both	"Lean" "Core" "withOptionsUnrestricted"	"Lean" "CoreM"	12071255685366952660	4723004028750051864
-both	"Lean" "Core" "wrapAsync"	"Lean" "CoreM"	6586482485947289717	2591009825666979737
-both	"Lean" "Doc" "DocM" "exec"	"Lean" "Elab" "DocString"	17297926507595719634	2863933701423604467
-both	"Lean" "Doc" "Parser" "BlockCtxt" "forDocString"	"Lean" "DocString" "Parser"	2346606928356693597	8893177484017306586
-both	"Lean" "Doc" "Parser" "documentKinds"	"Lean" "DocString" "Parser"	13570698055342039393	12360789387007307952
-both	"Lean" "Doc" "instMonadLiftTermElabMDocM" "_private_1"	"Lean" "Elab" "DocString"	12269805552649754734	8676256933639659339
-both	"Lean" "Elab" "Attribute" "mk"	"Lean" "Elab" "Attributes"	15892520198337000907	0
-both	"Lean" "Elab" "Command" "Context" "mk"	"Lean" "Elab" "Command"	9455367216701496642	0
-both	"Lean" "Elab" "Command" "elabCommandTopLevel"	"Lean" "Elab" "Command"	17922630970821971747	16927167932213492311
-both	"Lean" "Elab" "Command" "instMonadRefCommandElabM"	"Lean" "Elab" "Command"	11716799179105176554	18229087420923923688
-both	"Lean" "Elab" "Command" "liftTermElabM"	"Lean" "Elab" "Command"	16258685119350629304	11169372462976752739
-both	"Lean" "Elab" "Command" "mkMetaContext"	"Lean" "Elab" "Command"	3553383565232278086	7578740314506427686
-both	"Lean" "Elab" "Command" "withFreshMacroScope"	"Lean" "Elab" "Command"	13549639441942918439	15418432904972117
-both	"Lean" "Elab" "Command" "withInitQuotContext"	"Lean" "Elab" "Command"	1518407296037742216	11638698710538762572
-both	"Lean" "Elab" "Command" "wrapAsync"	"Lean" "Elab" "Command"	17143957194694254765	8151610935930609704
-both	"Lean" "Elab" "Eqns" "deltaLHS"	"Lean" "Elab" "PreDefinition" "EqnsUtils"	9237503168800604581	1254813606197141930
-both	"Lean" "Elab" "Mutual" "addPreDefsFromUnary"	"Lean" "Elab" "PreDefinition" "Mutual"	17063663409225460483	4183927021924580403
-both	"Lean" "Elab" "Structural" "addSmartUnfoldingDef"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	13442129663539912041	13288730404082799943
-both	"Lean" "Elab" "Structural" "addSmartUnfoldingDefAux"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	1230845001545219362	17447490760958130162
-both	"Lean" "Elab" "Structural" "registerEqnsInfo"	"Lean" "Elab" "PreDefinition" "Structural" "Eqns"	7194991905039511457	8731392955171878090
-both	"Lean" "Elab" "Structural" "structuralRecursion"	"Lean" "Elab" "PreDefinition" "Structural" "Main"	5661051914992036410	15981537426478584487
-both	"Lean" "Elab" "Tactic" "run"	"Lean" "Elab" "Tactic" "Basic"	1462634458985240982	16923985389473441205
-both	"Lean" "Elab" "Term" "Context" "fixedTermElabs"	"Lean" "Elab" "Term" "TermElabM"	3344630765960647393	11820422329127001523
-both	"Lean" "Elab" "Term" "Context" "mk"	"Lean" "Elab" "Term" "TermElabM"	18335564897344578473	0
-both	"Lean" "Elab" "Term" "SavedContext" "mk"	"Lean" "Elab" "Term" "TermElabM"	8147025379061817378	0
-both	"Lean" "Elab" "Term" "State" "mk"	"Lean" "Elab" "Term" "TermElabM"	13875439235641103129	0
-both	"Lean" "Elab" "Term" "TermElabM" "run"	"Lean" "Elab" "Term" "TermElabM"	13659511836512409833	4491100784664142997
-both	"Lean" "Elab" "Term" "TermElabM" "run'"	"Lean" "Elab" "Term" "TermElabM"	15642942941814936551	872575766336754681
-both	"Lean" "Elab" "Term" "forEachExprWithExposedLevelMVars"	"Lean" "Elab" "Term" "TermElabM"	16335754145165604303	3196689959183292818
-both	"Lean" "Elab" "Term" "instMonadMacroAdapterTermElabM"	"Lean" "Elab" "Term" "TermElabM"	8915930175911480490	15999855725055640099
-both	"Lean" "Elab" "Term" "registerSyntheticMVar"	"Lean" "Elab" "Term" "TermElabM"	14027549480079681094	885033423239271291
-both	"Lean" "Elab" "Term" "setElabConfig"	"Lean" "Elab" "Config"	17583311450650262096	14122652166772008201
-both	"Lean" "Elab" "Term" "withDeclName"	"Lean" "Elab" "Term" "TermElabM"	2956340112834608822	11291352964553783782
-both	"Lean" "Elab" "Term" "withoutErrToSorryImp"	"Lean" "Elab" "Term" "TermElabM"	16460161030063508309	5673135683646807219
-both	"Lean" "Elab" "WF" "GuessLex" "evalRecCall"	"Lean" "Elab" "PreDefinition" "WF" "GuessLex"	6539719147615980900	13469637157240771865
-both	"Lean" "Elab" "WF" "mkFix"	"Lean" "Elab" "PreDefinition" "WF" "Fix"	671357662297703439	14779164551231141049
-both	"Lean" "Elab" "WF" "solveDecreasingGoals"	"Lean" "Elab" "PreDefinition" "WF" "Fix"	2311883779241116366	14535854503054423887
-both	"Lean" "Elab" "elabAttr"	"Lean" "Elab" "Attributes"	16405830400950462678	10125286709427184214
-both	"Lean" "Environment" "PromiseCheckedResult" "commitChecked"	"Lean" "Environment"	13282194400184981207	14357462651506711482
-both	"Lean" "Environment" "addDeclCore"	"Lean" "Environment"	9627961294723361426	10975365460303064258
-both	"Lean" "Environment" "containsOnBranch"	"Lean" "Environment"	18175162905795725067	7675427720270899794
-both	"Lean" "Environment" "enableRealizationsForConst"	"Lean" "Environment"	5981479285939192457	13824486429016734902
-both	"Lean" "Environment" "find?"	"Lean" "Environment"	6899525469946095745	338723161673705704
-both	"Lean" "Environment" "findAsync?"	"Lean" "Environment"	10726945312293066410	8838646268389393022
-both	"Lean" "Environment" "findConstVal?"	"Lean" "Environment"	14228459860827682270	13380022820872376300
-both	"Lean" "Environment" "getModuleIdxFor?"	"Lean" "Environment"	5513479336742204225	5138008965641004519
-both	"Lean" "Environment" "hasUnsafe"	"Lean" "Environment"	15081579232154638308	1411205146631765585
-both	"Lean" "Environment" "realizeConst"	"Lean" "Environment"	9716732769728146722	13648997836156702415
-both	"Lean" "Environment" "setSynthCache"	"Lean" "Meta" "Basic"	5861228375671086013	13355924685716639815
-both	"Lean" "Environment" "synthCache"	"Lean" "Meta" "Basic"	11160359456633552528	9490707595527317804
-both	"Lean" "Expr" "Data" "hash"	"Lean" "Expr"	14917743918640992371	4969304745364474181
-both	"Lean" "Expr" "appArg!"	"Lean" "Expr"	1879819791880621747	2919964789845275277
-both	"Lean" "Expr" "appFn!"	"Lean" "Expr"	1879819791880621747	7649118444571994346
-both	"Lean" "Expr" "bindingBody!"	"Lean" "Expr"	1879819791880621747	2549592209913804175
-both	"Lean" "Expr" "bindingDomain!"	"Lean" "Expr"	1879819791880621747	10609753300001516558
-both	"Lean" "Expr" "bindingName!"	"Lean" "Expr"	11232357125054729354	2565400445906798787
-both	"Lean" "Expr" "constLevels!"	"Lean" "Expr"	630449671986706315	8680274014176046705
-both	"Lean" "Expr" "constName!"	"Lean" "Expr"	11232357125054729354	508389004833978868
-both	"Lean" "Expr" "data" "_f"	"Lean" "Expr"	12838122169977604086	17787970971197383525
-both	"Lean" "Expr" "fvarId!"	"Lean" "Expr"	304905637172092019	1668810103986835602
-both	"Lean" "Expr" "getRevArg!" "_f"	"Lean" "Expr"	17670238746989210418	6356673626596913720
-both	"Lean" "Expr" "hash"	"Lean" "Expr"	10489772203494469676	16577680359223092287
-both	"Lean" "Expr" "instantiateLevelParams"	"Lean" "Util" "InstantiateLevelParams"	615603298083614083	16525144330809982394
-both	"Lean" "Expr" "mdataExpr!"	"Lean" "Expr"	1879819791880621747	17291294419549541607
-both	"Lean" "Expr" "mkData"	"Lean" "Expr"	14201705624968366640	516114732118749050
-both	"Lean" "Expr" "mkDataForBinder"	"Lean" "Expr"	4548315532148288798	1854145713027640276
-both	"Lean" "Expr" "mkDataForLet"	"Lean" "Expr"	4548315532148288798	1854145713027640276
-both	"Lean" "Expr" "mvarId!"	"Lean" "Expr"	6731951719456686228	13513871620316587455
-both	"Lean" "Expr" "projExpr!"	"Lean" "Expr"	1879819791880621747	3312175058715700000
-both	"Lean" "Expr" "projIdx!"	"Lean" "Expr"	5255673225040205418	4061029288108395720
-both	"Lean" "Expr" "sortLevel!"	"Lean" "Expr"	13846319837573986535	4311449106440774110
-both	"Lean" "Expr" "toCtorIfLit"	"Lean" "Meta" "WHNF"	6847218418507290927	7849794561753721022
-both	"Lean" "Expr" "updateApp!"	"Lean" "Expr"	7856418987197591229	2565832733349587721
-both	"Lean" "Expr" "updateConst!"	"Lean" "Expr"	11161976905668732732	12565848710962269151
-both	"Lean" "Expr" "updateForall!"	"Lean" "Expr"	7454331593465583012	6531848117523778453
-both	"Lean" "Expr" "updateForallE!"	"Lean" "Expr"	7856418987197591229	695058233726835892
-both	"Lean" "Expr" "updateLambda!"	"Lean" "Expr"	7454331593465583012	11514147976710668282
-both	"Lean" "Expr" "updateLambdaE!"	"Lean" "Expr"	7856418987197591229	1175080648399485240
-both	"Lean" "Expr" "updateLet!"	"Lean" "Expr"	9124211963909696240	13578013959741123654
-both	"Lean" "Expr" "updateLetE!"	"Lean" "Expr"	6348921381255288418	2943827405614493082
-both	"Lean" "Expr" "updateMData!"	"Lean" "Expr"	6930287119016269329	3372841936017799854
-both	"Lean" "Expr" "updateProj!"	"Lean" "Expr"	6930287119016269329	1317418911245594676
-both	"Lean" "Expr" "updateSort!"	"Lean" "Expr"	776634554873511080	18212932890018944635
-both	"Lean" "Json" "Parser" "any"	"Lean" "Data" "Json" "Parser"	6335381023921997503	3094229519840132036
-both	"Lean" "Json" "Parser" "anyCore"	"Lean" "Data" "Json" "Parser"	3568210909951518053	4284494601071969882
-both	"Lean" "Kernel" "Environment" "_sizeOf_1"	"Lean" "Environment"	224531983894251118	6175635719673661338
-both	"Lean" "Kernel" "Environment" "enableDiag"	"Lean" "Environment"	17372019057299725911	15962016244335440160
-both	"Lean" "Kernel" "Environment" "find?"	"Lean" "Environment"	3898326914140266263	426782563430408638
-both	"Lean" "Kernel" "Environment" "rec"	"Lean" "Environment"	10254095551967699942	0
-both	"Lean" "Kernel" "Environment" "resetDiag"	"Lean" "Environment"	17887271566474920046	5938382309789602034
-both	"Lean" "Kernel" "Environment" "setDiagnostics"	"Lean" "Environment"	11470483381878467713	9389179113708157380
-both	"Lean" "Literal" "hash"	"Lean" "Expr"	12567771901308861021	12292072647150470208
-both	"Lean" "MVarId" "assign"	"Lean" "MetavarContext"	1922678468629528134	13028362963253846674
-both	"Lean" "MVarId" "clear"	"Lean" "Meta" "Tactic" "Clear"	14865620771192821509	3437513895699887294
-both	"Lean" "MapDeclarationExtension" "contains"	"Lean" "EnvExtension"	10047175815926551455	7199008974640188394
-both	"Lean" "MapDeclarationExtension" "find?"	"Lean" "EnvExtension"	2128358457797477414	17695854370521779748
-both	"Lean" "MapDeclarationExtension" "insert"	"Lean" "EnvExtension"	9976830565464194201	2706582598579429426
-both	"Lean" "MessageData" "ofConst"	"Lean" "PrettyPrinter"	16257604752502062176	8646942437727223805
-both	"Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain"	"Lean" "Meta" "ArgsPacker"	1857399701193247919	16549812223236570885
-both	"Lean" "Meta" "ArgsPacker" "Mutual" "pack"	"Lean" "Meta" "ArgsPacker"	17440471495027237995	12133481187808457006
-both	"Lean" "Meta" "ArgsPacker" "Mutual" "packType"	"Lean" "Meta" "ArgsPacker"	6472964466518260683	12709875113431748872
-both	"Lean" "Meta" "ArgsPacker" "Mutual" "uncurryND"	"Lean" "Meta" "ArgsPacker"	6472964466518260683	14509459450903328612
-both	"Lean" "Meta" "ArgsPacker" "Mutual" "uncurryWithType"	"Lean" "Meta" "ArgsPacker"	14878684021052423824	17225114173518561031
-both	"Lean" "Meta" "ArgsPacker" "Mutual" "unpack"	"Lean" "Meta" "ArgsPacker"	7275058024030425264	15558346909319705404
-both	"Lean" "Meta" "ArgsPacker" "curryProj"	"Lean" "Meta" "ArgsPacker"	7060937528026662951	5529776045655491048
-both	"Lean" "Meta" "ArgsPacker" "pack"	"Lean" "Meta" "ArgsPacker"	18323982275825253908	17930895582078467883
-both	"Lean" "Meta" "ArgsPacker" "unpack"	"Lean" "Meta" "ArgsPacker"	14532930948817327315	7322478875726897513
-both	"Lean" "Meta" "Cache" "casesOn"	"Lean" "Meta" "Basic"	15938629261703890360	8089090346751538744
-both	"Lean" "Meta" "Cache" "mk"	"Lean" "Meta" "Basic"	9509051295777048572	0
-both	"Lean" "Meta" "Cache" "rec"	"Lean" "Meta" "Basic"	9606847536668935613	0
-both	"Lean" "Meta" "Config" "mk"	"Lean" "Meta" "Basic"	2572720011873805097	0
-both	"Lean" "Meta" "ConfigWithKey" "setTransparency"	"Lean" "Meta" "Basic"	12221024643610184271	1720699569685783824
-both	"Lean" "Meta" "ConfigWithKey" "withCanUnfoldAtMatcherPred"	"Lean" "Meta" "Basic"	9876344190123510199	12211753199069207963
-both	"Lean" "Meta" "DiscrTree" "Trie" "casesOn"	"Lean" "Meta" "DiscrTree" "Types"	7915419322009055718	12337436459665080572
-both	"Lean" "Meta" "DiscrTree" "Trie" "nodeValues"	"Lean" "Meta" "DiscrTree" "Util"	7413505405885854159	9609844775539166732
-both	"Lean" "Meta" "DiscrTree" "Trie" "rec"	"Lean" "Meta" "DiscrTree" "Types"	12051384351647449786	0
-both	"Lean" "Meta" "DiscrTree" "Trie" "rec_1"	"Lean" "Meta" "DiscrTree" "Types"	18096040350139540512	0
-both	"Lean" "Meta" "DiscrTree" "Trie" "rec_2"	"Lean" "Meta" "DiscrTree" "Types"	8053548450245266198	0
-both	"Lean" "Meta" "DiscrTree" "Trie" "rec_3"	"Lean" "Meta" "DiscrTree" "Types"	10442074066854337761	0
-both	"Lean" "Meta" "DiscrTree" "getMatchLiberal"	"Lean" "Meta" "DiscrTree" "Main"	1020991965108081287	8155680873241211646
-both	"Lean" "Meta" "DiscrTree" "getUnify"	"Lean" "Meta" "DiscrTree" "Main"	1795291093531399491	2604367258652797482
-both	"Lean" "Meta" "DiscrTree" "insertKeyValue"	"Lean" "Meta" "DiscrTree" "Basic"	15616810393165920522	3185020433336223136
-both	"Lean" "Meta" "InferTypeCache"	"Lean" "Meta" "Basic"	17970418072061417	3612393583354220406
-both	"Lean" "Meta" "Instances" "instanceNames"	"Lean" "Meta" "Instances"	7515808916919720118	2041146961841786520
-both	"Lean" "Meta" "Instances" "mk"	"Lean" "Meta" "Instances"	302199293303340579	0
-both	"Lean" "Meta" "MetaM" "run"	"Lean" "Meta" "Basic"	2661647998957570131	5304684606068610617
-both	"Lean" "Meta" "MetaM" "run'"	"Lean" "Meta" "Basic"	16484252532125585137	16632987389796823312
-both	"Lean" "Meta" "SavedState" "restore"	"Lean" "Meta" "Basic"	9093804683289538468	14606881603948708979
-both	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "dvdCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Basic"	3095608056290653163	7519221593358163776
-both	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "leCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Basic"	11239692969312519361	10621095844239731845
-both	"Lean" "Meta" "Simp" "Arith" "Int" "simpDvd?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	7097926592687424500	13167656917790499344
-both	"Lean" "Meta" "Simp" "Arith" "Int" "simpEq?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	7097926592687424500	17386218310952383127
-both	"Lean" "Meta" "Simp" "Arith" "Int" "simpExpr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	7097926592687424500	15946274293359805363
-both	"Lean" "Meta" "Simp" "Arith" "Int" "simpLe?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	13508059803392722194	13662565882758842139
-both	"Lean" "Meta" "Simp" "Arith" "Nat" "ToLinear" "toLinearCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Basic"	13353755481129855537	17524898151878714642
-both	"Lean" "Meta" "Simp" "Arith" "Nat" "simpCnstrPos?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Simp"	7097926592687424500	478564011576082800
-both	"Lean" "Meta" "Simp" "Arith" "Nat" "simpExpr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Simp"	7097926592687424500	1744637299464463992
-both	"Lean" "Meta" "Simp" "Simprocs" "add"	"Lean" "Meta" "Tactic" "Simp" "Simproc"	12743194565063945469	13578303409845718057
-both	"Lean" "Meta" "Simp" "dischargeEqnThmHypothesis?"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	12758881853599707746	14905666045373927539
-both	"Lean" "Meta" "Simp" "dischargeRfl"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	1412907383094815377	184338557774478947
-both	"Lean" "Meta" "Simp" "sevalGround"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	4564157387267510444	629621770657722880
-both	"Lean" "Meta" "Simp" "simpGround"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	4564157387267510444	6345974385482063698
-both	"Lean" "Meta" "Simp" "simpMatch"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	4564157387267510444	11262966800560219190
-both	"Lean" "Meta" "Simp" "simpMatchCore"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	17396556628747145683	9418152354237834664
-both	"Lean" "Meta" "SimpTheorems" "lemmaNames"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	14342524589784616531	7358710783456851468
-both	"Lean" "Meta" "SimpTheorems" "mk"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	14126433923219740295	0
-both	"Lean" "Meta" "SynthInstance" "Instance" "mk"	"Lean" "Meta" "SynthInstance"	1452589408713802188	0
-both	"Lean" "Meta" "SynthInstance" "mkGeneratorNode?"	"Lean" "Meta" "SynthInstance"	11799626800556343736	14519096507253571778
-both	"Lean" "Meta" "SynthInstanceCache"	"Lean" "Meta" "Basic"	17970418072061417	0
-both	"Lean" "Meta" "SynthInstanceCache" "rollBack"	"Lean" "Meta" "Basic"	13755916542149519274	10792607476289895466
-both	"Lean" "Meta" "getFinValue?"	"Lean" "Meta" "LitValues"	4385396004190925036	665843145458449797
-both	"Lean" "Meta" "getMVars"	"Lean" "Meta" "CollectMVars"	12159737783404982783	5050573509879427917
-both	"Lean" "Meta" "getStructuralRecArgPos?"	"Lean" "Meta" "WHNF"	6524618361992379831	9072773805364974292
-both	"Lean" "Meta" "inferType"	"Lean" "Meta" "Basic"	6847218418507290927	14770722582404022240
-both	"Lean" "Meta" "instInhabitedConfigWithKey" "_private_1"	"Lean" "Meta" "Basic"	4074025741681096341	11820307636245503946
-both	"Lean" "Meta" "instInhabitedInstances" "default"	"Lean" "Meta" "Instances"	12369487425862497778	7661764705061911602
-both	"Lean" "Meta" "instInhabitedSimpTheorems" "default"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	17933352477909167787	4726986827176208227
-both	"Lean" "Meta" "instMonadEnvMetaM"	"Lean" "Meta" "Basic"	16743091473633243616	3646331682005386846
-both	"Lean" "Meta" "isInstanceCore"	"Lean" "Meta" "Instances"	18175162905795725067	16192287486257804380
-both	"Lean" "Meta" "isPropFormerType"	"Lean" "Meta" "InferType"	3321225663810813270	13072574850582295829
-both	"Lean" "Meta" "isPropQuick"	"Lean" "Meta" "InferType"	3128857428952626363	11553501923030858070
-both	"Lean" "Meta" "kabstract"	"Lean" "Meta" "KAbstract"	15621710064332979371	13247084847934348102
-both	"Lean" "Meta" "modifyDefEqPermCache"	"Lean" "Meta" "Basic"	12224253231247332214	1002529558191452533
-both	"Lean" "Meta" "modifyDefEqTransientCache"	"Lean" "Meta" "Basic"	12224253231247332214	1790722853626238459
-both	"Lean" "Meta" "realizeConst"	"Lean" "Meta" "Basic"	1272484407888839700	13918432471847074639
-both	"Lean" "Meta" "realizeValue"	"Lean" "Meta" "Basic"	1567387371243385129	17344646995683310127
-both	"Lean" "Meta" "simpGlobalConfig"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	4074025741681096341	6918242870411323547
-both	"Lean" "Meta" "synthInstanceCore?"	"Lean" "Meta" "SynthInstance"	13053677985716269297	7995234174920873034
-both	"Lean" "Meta" "whnf"	"Lean" "Meta" "Basic"	6847218418507290927	14770722582404022240
-both	"Lean" "Meta" "withAssignableSyntheticOpaque"	"Lean" "Meta" "Basic"	3719491720730530047	14981268591241695442
-both	"Lean" "Meta" "withErasedFVars"	"Lean" "Meta" "Basic"	12321343806898271983	11249702470257951238
-both	"Lean" "Meta" "withFreshCache"	"Lean" "Meta" "Basic"	3719491720730530047	14843347953815480948
-both	"Lean" "Meta" "withInferTypeConfig"	"Lean" "Meta" "InferType"	1770135557734831926	5915001584024509361
-both	"Lean" "Meta" "withoutProofIrrelevance"	"Lean" "Meta" "Basic"	3719491720730530047	7783536872122916429
-both	"Lean" "MetavarContext" "_sizeOf_1"	"Lean" "MetavarContext"	13136421893653212398	7475332009948687774
-both	"Lean" "MetavarContext" "addExprMVarDecl"	"Lean" "MetavarContext"	59441066024542006	3150593175634072060
-both	"Lean" "MetavarContext" "addLevelMVarDecl"	"Lean" "MetavarContext"	14795808362423795404	5829208714102773597
-both	"Lean" "MetavarContext" "getDecl"	"Lean" "MetavarContext"	4883650815264302118	5999369211891154267
-both	"Lean" "MetavarContext" "incDepth"	"Lean" "MetavarContext"	15800256160972166671	17148971102122395406
-both	"Lean" "MetavarContext" "mk"	"Lean" "MetavarContext"	3553040668748716272	0
-both	"Lean" "MetavarContext" "rec"	"Lean" "MetavarContext"	7028806915916184015	0
-both	"Lean" "MetavarContext" "setMVarKind"	"Lean" "MetavarContext"	1552894957879768276	552182127853065861
-both	"Lean" "MetavarContext" "setMVarType"	"Lean" "MetavarContext"	3105451621215643869	17470270325623304400
-both	"Lean" "MetavarContext" "setMVarUserName"	"Lean" "MetavarContext"	14910602952391342279	10916509044702673850
-both	"Lean" "ModuleData" "_sizeOf_1"	"Lean" "Environment"	16637986318087986720	18428690289551492959
-both	"Lean" "ModuleData" "mk"	"Lean" "Environment"	9104144802067437752	0
-both	"Lean" "ModuleData" "rec"	"Lean" "Environment"	5574520089918687022	0
-both	"Lean" "Name" "hasNum" "_f"	"Init" "Meta" "Defs"	2836045558288924335	2280628520486777162
-both	"Lean" "Name" "reprPrec" "_f"	"Init" "Meta" "Defs"	10071013576422288599	13656151654160979440
-both	"Lean" "PPContext" "runCoreM"	"Lean" "Meta" "Basic"	14961876815193868613	5349297628016313336
-both	"Lean" "PPContext" "runMetaM"	"Lean" "Meta" "Basic"	497719326078394885	2273503943052176260
-both	"Lean" "ParametricAttribute" "getParamFromExt?"	"Lean" "Attributes"	9211443931340979712	13731766564925490064
-both	"Lean" "Parser" "ParserExtension" "OLeanEntry" "parser"	"Lean" "Parser" "Extension"	5567750145741253491	0
-both	"Lean" "Parser" "ParserExtension" "State" "mk"	"Lean" "Parser" "Extension"	18310204467339220116	0
-both	"Lean" "Parser" "ParserExtension" "instInhabitedState" "default"	"Lean" "Parser" "Extension"	15982420678936756295	8795969802023545341
-both	"Lean" "Parser" "categoryParserFnImpl"	"Lean" "Parser" "Extension"	17530395053244814594	12428810064152379504
-both	"Lean" "PrettyPrinter" "Formatter" "Context" "mk"	"Lean" "PrettyPrinter" "Formatter"	1235814760028989003	0
-both	"Lean" "PrettyPrinter" "Formatter" "categoryFormatterCore"	"Lean" "PrettyPrinter" "Formatter"	7722868560279354542	10337349463237144628
-both	"Lean" "PrettyPrinter" "Formatter" "pushToken"	"Lean" "PrettyPrinter" "Formatter"	4855849886847245368	11511580579493971552
-both	"Lean" "PrettyPrinter" "delabCore"	"Lean" "PrettyPrinter" "Delaborator" "Basic"	5302581342563942980	8968902221030368796
-both	"Lean" "PrettyPrinter" "format"	"Lean" "PrettyPrinter" "Formatter"	15396372012267496195	13712175977839452768
-both	"Lean" "RecordedDeps" "mk"	"Lean" "CoreM"	2378373771188496227	0
-both	"Lean" "ResolveName" "resolveNamespaceUsingScope?" "_f"	"Lean" "ResolveName"	14764501684015361680	9389775805974637471
-both	"Lean" "ScopedEnvExtension" "Descr" "entryDecl?"	"Lean" "ScopedEnvExtension"	215824715446921696	17411482021494636940
-both	"Lean" "ScopedEnvExtension" "Descr" "logWrites"	"Lean" "ScopedEnvExtension"	16655790053944758981	5928684731953595785
-both	"Lean" "ScopedEnvExtension" "Descr" "mk"	"Lean" "ScopedEnvExtension"	13853080434507117134	0
-both	"Lean" "ScopedEnvExtension" "Descr" "trackGen"	"Lean" "ScopedEnvExtension"	16655790053944758981	6625957637417749685
-both	"Lean" "ScopedEnvExtension" "getState"	"Lean" "ScopedEnvExtension"	6241233592508368119	9185399273505866955
-both	"Lean" "ScopedEnvExtension" "instInhabitedDescr"	"Lean" "ScopedEnvExtension"	7350352654340816006	9529434457891340636
-both	"Lean" "TagAttribute" "hasTag"	"Lean" "Attributes"	1214427378365406159	1177158862499505345
-both	"Lean" "TagDeclarationExtension" "isTagged"	"Lean" "EnvExtension"	1163423383916449060	13454492604408934552
-both	"Lean" "TagDeclarationExtension" "tag"	"Lean" "EnvExtension"	7130748608800677993	10472929536961483462
-both	"Lean" "addMessageContextPartial"	"Lean" "Message"	15016780093314641770	10420457047216416027
-both	"Lean" "ensureNonAmbiguous"	"Lean" "ResolveName"	6282270498545067035	15500534411227832618
-both	"Lean" "finalizeImport"	"Lean" "Environment"	6461866040459421582	14073712282748344119
-both	"Lean" "getReducibilityStatusCore"	"Lean" "ReducibilityAttrs"	8358187530115502251	17960102533232228657
-both	"Lean" "instInhabitedMetavarContext"	"Lean" "MetavarContext"	13008063016647719958	13048428144484882315
-both	"Lean" "instInhabitedModuleData" "default"	"Lean" "Environment"	15429370992387645657	5004677310946293229
-both	"Lean" "isPrivateName" "_f"	"Lean" "PrivateName"	2836045558288924335	3574948529914478156
-both	"Lean" "mkPrivateNameCore"	"Lean" "PrivateName"	8811746288806913570	12190171955326610315
-both	"Lean" "mkUnknownIdentifierMessageCore"	"Lean" "Exception"	4447357295074444647	16427386959043402431
-both	"Lean" "parseVersoDocString"	"Lean" "DocString" "Add"	2837806777027247606	8868480703144737758
-both	"Lean" "privatePrefix?"	"Lean" "PrivateName"	5530257852701008058	11024062511493455787
-both	"Lean" "privateToUserName"	"Lean" "PrivateName"	1233354944263786602	17197873518468816512
-both	"Lean" "privateToUserName?"	"Lean" "PrivateName"	5530257852701008058	14638149850672644241
-both	"Lean" "resolveLocalName"	"Lean" "ResolveName"	17861481937741526248	5560557439004141489
-both	"Lean" "setDefHeightOverride"	"Lean" "Environment"	16999980715472069327	10237727996092833490
-both	"Lean" "throwAlreadyImported"	"Lean" "Environment"	13051675720014804506	18130836789314218284
-both	"Lean" "validateDefEqAttr"	"Lean" "DefEqAttrib"	728673663234602168	1173103124731800635
-both	"Lean" "versoDocString"	"Lean" "DocString" "Add"	16679067588290231058	711706358439208477
-both	"Lean" "warnIfUsesSorry"	"Lean" "AddDecl"	6517614480935076370	14857146474248874179
-both	"List" "merge" "_unary"	"Init" "Data" "List" "Sort" "Basic"	8406520371372147185	17885383566927825566
-both	"List" "mergeSort" "_unary"	"Init" "Data" "List" "Sort" "Basic"	12631457690101480181	2830959072750785759
-both	"List" "utf8Encode"	"Init" "Prelude"	15642020110657151167	6570512349020913459
-both	"Nat" "bitwise" "_unary"	"Init" "Data" "Nat" "Bitwise" "Basic"	15480561245959846504	6701669597420070442
-both	"ST"	"Init" "System" "ST"	2357387898233632223	12125678723147531410
-both	"ST" "Out" "casesOn"	"Init" "System" "ST"	18192165959020048731	17550578613087046008
-both	"ST" "Out" "mk"	"Init" "System" "ST"	6547415036922624128	0
-both	"ST" "Out" "rec"	"Init" "System" "ST"	8237451969653125248	0
-both	"ST" "bind"	"Init" "System" "ST"	11026905487980825915	309021983565590580
-both	"ST" "pure"	"Init" "System" "ST"	15702830436833689980	11676616575215530580
-both	"Std" "DTreeMap" "Internal" "Impl" "link" "_unary"	"Std" "Data" "DTreeMap" "Internal" "Operations"	17144567905681615336	16726567975823683332
-both	"Std" "DTreeMap" "Internal" "Impl" "link2" "_unary"	"Std" "Data" "DTreeMap" "Internal" "Operations"	16859181577793712814	8695186340589360677
-both	"Std" "DTreeMap" "Internal" "Impl" "minKey?"	"Std" "Data" "DTreeMap" "Internal" "Queries"	9044974541811328143	4661127083853781232
-both	"String" "Slice" "Pattern" "BackwardSliceSearcher" "endsWith"	"Init" "Data" "String" "Pattern" "String"	16104407420915423444	9984443293179346430
-both	"String" "Slice" "Pattern" "ForwardSliceSearcher" "startsWith"	"Init" "Data" "String" "Pattern" "String"	16104407420915423444	11841526434421663640
-both	"String" "Slice" "Pattern" "Internal" "memcmpSlice"	"Init" "Data" "String" "Pattern" "Memcmp"	7632193954664968455	14538054671183053526
-both	"String" "Slice" "Pattern" "Internal" "memcmpStr"	"Init" "Data" "String" "Pattern" "Memcmp"	2655314380640582296	15899558460132720958
-both	"String" "Slice" "Pos" "get!"	"Init" "Data" "String" "Basic"	14806564411661196308	15004528419509018138
-both	"String" "Slice" "Pos" "next!"	"Init" "Data" "String" "Basic"	16017190980121245275	9079382585860265889
-both	"String" "Slice" "Pos" "revSkipWhile" "_unary"	"Init" "Data" "String" "Slice" "Pattern"	9593223840972343321	10417238751508090732
-both	"String" "Slice" "Pos" "skipWhile" "_unary"	"Init" "Data" "String" "Slice" "Pattern"	13676080529394684531	8637977700570887613
-both	"String" "Slice" "beq"	"Init" "Data" "String" "Slice" "Basic"	16104407420915423444	11510853216949715088
-both	"String" "Slice" "contains"	"Init" "Data" "String" "Slice" "Pattern"	15296296938878559411	14334811055697472624
-both	"String" "Slice" "find?"	"Init" "Data" "String" "Slice" "Pattern"	13327403416851129150	15407608711758723492
-both	"String" "Slice" "pos!"	"Init" "Data" "String" "Basic"	9839542970433181060	14135536127787444259
-both	"String" "Slice" "posGE" "_unary"	"Init" "Data" "String" "FindPos"	15425969678494056364	8771261978062988054
-both	"String" "Slice" "replace"	"Init" "Data" "String" "Slice" "Pattern"	9642527672364656166	15679967243802521863
-both	"String" "Slice" "revFind?"	"Init" "Data" "String" "Slice" "Pattern"	4353604742152753876	3390211668375723126
-both	"String" "Slice" "slice!"	"Init" "Data" "String" "Basic"	15165957368865531894	4644504423616631515
-both	"String" "Slice" "toNat!"	"Init" "Data" "String" "Slice" "Numeric"	15690581092000732812	12069485267766262968
-both	"String" "push"	"Init" "Data" "String" "Bootstrap"	15796257443380727275	3521122388815481338
-both	"String" "splitOnAux" "_unary"	"Init" "Data" "String" "Legacy"	13679982929068903308	2072987312908231382
-both	"String" "toList"	"Init" "Data" "String" "Basic"	18331324532906924995	12830315411445327722
-both	"Substring" "Raw" "takeRightWhileAux"	"Init" "Data" "String" "Substring"	13999564761460209499	13798285400442182051
-both	"Substring" "Raw" "takeWhileAux"	"Init" "Data" "String" "Substring"	13999564761460209499	9370074991635400797
-both	"Substring" "Raw" "toName"	"Init" "Meta" "Defs"	16315424974292970667	17546185489142261143
-both	"WellFounded" "fixF"	"Init" "WF"	3310592723899869007	16583787326423882197
-both	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qpartition" "loop" "_unary"	"Init" "Data" "Array" "QSort" "Basic"	4098484243783326590	10813270057173943127
-both	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qsort" "sort" "_unary"	"Init" "Data" "Array" "QSort" "Basic"	16499359522803000540	3546062741547361390
-both	"_private" "Init" "Data" "Nat" "Power2" "Basic" 0 "Nat" "nextPowerOfTwo" "go" "_unary"	"Init" "Data" "Nat" "Power2" "Basic"	4367326666396670337	10962498463160290044
-both	"_private" "Init" "Data" "Range" "Basic" 0 "Std" "Legacy" "Range" "forIn'" "loop" "_unary"	"Init" "Data" "Range" "Basic"	11584079951781362001	7857779392206940291
-both	"_private" "Init" "Data" "String" "Extra" 0 "String" "crlfToLf" "go" "_unary"	"Init" "Data" "String" "Extra"	16200823914512923095	11800102521018622790
-both	"_private" "Init" "Data" "String" "Extra" 0 "String" "findLeadingSpacesSize" "consumeSpaces" "_mutual"	"Init" "Data" "String" "Extra"	6417825706260701572	3293398865464988647
-both	"_private" "Init" "Data" "String" "Extra" 0 "String" "removeNumLeadingSpaces" "consumeSpaces" "_mutual"	"Init" "Data" "String" "Extra"	13517298527062570368	1350229404585458896
-both	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "computeDistance" "_unary"	"Init" "Data" "String" "Pattern" "String"	8139550904714689332	8335735683751639467
-both	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "go" "_unary"	"Init" "Data" "String" "Pattern" "String"	12077069989796496351	15048905273578796897
-both	"_private" "Init" "Data" "Vector" "Basic" 0 "Vector" "mapM" "go" "_unary"	"Init" "Data" "Vector" "Basic"	1155856548838555269	8687425107055269645
-both	"_private" "Init" "System" "IO" 0 "BaseIO" "toEIO" "match_1"	"Init" "System" "IO"	7623215010865703866	12121875715530221755
-both	"_private" "Init" "System" "IO" 0 "EIO" "toBaseIO" "match_1"	"Init" "System" "IO"	14425422814743933023	15044606394967591891
-both	"_private" "Init" "System" "ST" 0 "EST" "bind" "match_1"	"Init" "System" "ST"	949592550978737323	2841881665924814318
-both	"_private" "Init" "System" "ST" 0 "ST" "bind" "match_1"	"Init" "System" "ST"	18192165959020048731	7837388751942933669
-both	"_private" "Init" "System" "ST" 0 "runST" "match_1"	"Init" "System" "ST"	11372536673232582192	16953559252694848380
-both	"_private" "Lean" "AddDecl" 0 "Lean" "Environment" "addDeclAux"	"Lean" "AddDecl"	6501784089610795201	2996411930390774472
-both	"_private" "Lean" "CoreM" 0 "Lean" "Core" "withConsistentCtx"	"Lean" "CoreM"	10206388707242991437	8156302589724365334
-both	"_private" "Lean" "CoreM" 0 "Lean" "Core" "withCurrHeartbeatsImp"	"Lean" "CoreM"	10206388707242991437	3995680266452921029
-both	"_private" "Lean" "CoreM" 0 "Lean" "compileDecls" "doCompile"	"Lean" "CoreM"	11267968830114356747	11159899680647803704
-both	"_private" "Lean" "CoreM" 0 "Lean" "recordOptionAccess"	"Lean" "CoreM"	3535660500714901879	8199391206908955274
-both	"_private" "Lean" "Data" "RArray" 0 "Lean" "RArray" "ofFn" "go" "_unary"	"Lean" "Data" "RArray"	9405793189735307179	1369286301196435335
-both	"_private" "Lean" "DocString" "Add" 0 "Lean" "execVersoBlocks"	"Lean" "DocString" "Add"	13457591159400922548	6977765178855493329
-both	"_private" "Lean" "Elab" "Command" 0 "Lean" "Elab" "Command" "mkTermContext"	"Lean" "Elab" "Command"	4896185769946267021	7068231737584071514
-both	"_private" "Lean" "Elab" "Command" 0 "Lean" "Elab" "Command" "runCore"	"Lean" "Elab" "Command"	928333611911807683	1589986344605163816
-both	"_private" "Lean" "Elab" "Command" 0 "Lean" "liftCommandElabMCore"	"Lean" "Elab" "Command"	14732590838961513838	3809614144386432738
-both	"_private" "Lean" "Elab" "DocString" 0 "Lean" "Doc" "DocM" "exec" "buildContext"	"Lean" "Elab" "DocString"	4294472559729058202	17242826812884754329
-both	"_private" "Lean" "Elab" "PreDefinition" "EqnsUtils" 0 "Lean" "Elab" "Eqns" "deltaLHS" "match_1"	"Lean" "Elab" "PreDefinition" "EqnsUtils"	206929473188946032	6905343407787431346
-both	"_private" "Lean" "Elab" "PreDefinition" "Main" 0 "Lean" "Elab" "getMVarsAtPreDef"	"Lean" "Elab" "PreDefinition" "Main"	9075960252837446403	17247013424897148367
-both	"_private" "Lean" "Elab" "PreDefinition" "MkInhabitant" 0 "Lean" "Elab" "withInhabitedInstances" "go" "_unary"	"Lean" "Elab" "PreDefinition" "MkInhabitant"	17607618761662653648	1598821268910801593
-both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "FindRecArg" 0 "Lean" "Elab" "Structural" "allCombinations" "go" "_unary"	"Lean" "Elab" "PreDefinition" "Structural" "FindRecArg"	4397638231554926590	10414878990855545201
-both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "IndPred" 0 "Lean" "Elab" "Structural" "withFunTypes" "go" "_unary"	"Lean" "Elab" "PreDefinition" "Structural" "IndPred"	17607618761662653648	16074519454074553631
-both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "Main" 0 "Lean" "Elab" "Structural" "elimMutualRecursion"	"Lean" "Elab" "PreDefinition" "Structural" "Main"	9637546709918304950	16901216767485593366
-both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	14318653868894967191	15366895084834987927
-both	"_private" "Lean" "Elab" "PreDefinition" "TerminationMeasure" 0 "Lean" "Elab" "TerminationMeasure" "delab" "go" "_unary"	"Lean" "Elab" "PreDefinition" "TerminationMeasure"	12257135567200146599	11217356641044758004
-both	"_private" "Lean" "Elab" "SyntheticMVars" 0 "Lean" "Elab" "Term" "withSynthesizeImp"	"Lean" "Elab" "SyntheticMVars"	10861481447676496631	5488000977508921599
-both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore"	"Lean" "Elab" "Term" "TermElabM"	5381564586312608827	18269023071701667967
-both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_1"	"Lean" "Elab" "Term" "TermElabM"	2841473654571482348	8209147251043403899
-both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_3"	"Lean" "Elab" "Term" "TermElabM"	11200612912857387323	2937368805053232711
-both	"_private" "Lean" "Environment" 0 "Lean" "AsyncConsts" "add"	"Lean" "Environment"	13606631895007354505	16904859105606957642
-both	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "modifyStateCore"	"Lean" "Environment"	15287475439699692512	3785661705275174268
-both	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "panicUnloggedWrite"	"Lean" "Environment"	286313707586250959	14509359907651434504
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "mk"	"Lean" "Environment"	17010945610658180951	0
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "replayKernel"	"Lean" "Environment"	9872500121533639858	4541534716605232059
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	"Lean" "Environment"	10726945312293066410	8357161302582692913
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "instTypeNameRealizeConstKey"	"Lean" "Environment"	7896237287520656842	6342030959172862546
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "instTypeNameRealizeConstResult"	"Lean" "Environment"	12645256277425879721	18189223177312070888
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "mkFallbackConstInfo"	"Lean" "Environment"	17738664539844828556	3768217057215539537
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel"	"Lean" "Environment"	15392603322866758449	8683668255496809797
-both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel" "unsafe_impl_2"	"Lean" "Environment"	2127494545185612801	6592401560001853515
-both	"_private" "Lean" "Environment" 0 "Lean" "Kernel" "Environment" "add"	"Lean" "Environment"	16534125095695224576	28653393759541366
-both	"_private" "Lean" "Environment" 0 "Lean" "Kernel" "Environment" "mk"	"Lean" "Environment"	17248366365807064502	0
-both	"_private" "Lean" "Environment" 0 "Lean" "setImportedIREntries" "unsafe_impl_2"	"Lean" "Environment"	7715735692204147699	18088415335554527356
-both	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo"	"Lean" "Environment"	11242026565451573234	13228256357546275510
-both	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo" "isPropCheap"	"Lean" "Environment"	1159543699668126737	2692610347183176597
-both	"_private" "Lean" "Expr" 0 "Lean" "Expr" "appArg" "match_1"	"Lean" "Expr"	8284698906611442093	14131190854720470554
-both	"_private" "Lean" "Expr" 0 "Lean" "Expr" "getAppArgsN" "loop" "_f"	"Lean" "Expr"	4839844599581556795	9592881355206301240
-both	"_private" "Lean" "Expr" 0 "Lean" "mkAppRangeAux" "_unary"	"Lean" "Expr"	18068946974589038795	879634116839540461
-both	"_private" "Lean" "Message" 0 "Lean" "Kernel" "Exception" "mkCtx"	"Lean" "Message"	8567680941084867698	1470842362943221029
-both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "casesOn"	"Lean" "Meta" "ArgsPacker"	10018478116353225853	1470277531826066471
-both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain" "go"	"Lean" "Meta" "ArgsPacker"	5652316044848898262	8809448499403748672
-both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain" "go" "_unary"	"Lean" "Meta" "ArgsPacker"	10661710310456822172	16121525494984394514
-both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "unpackType"	"Lean" "Meta" "ArgsPacker"	4869516727665924595	8651212964086773375
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "setSynthCache" "unsafe_impl_2"	"Lean" "Meta" "Basic"	11832413541856630438	6991066230158309754
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "synthCache" "unsafe_impl_2"	"Lean" "Meta" "Basic"	12579277991311834083	8628748932877435492
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "Config" "toKey"	"Lean" "Meta" "Basic"	12321381204337723957	6529440810538430808
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "SynthInstanceCache" "rollBack" "match_1"	"Lean" "Meta" "Basic"	12187493734061341453	2885468077182324362
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "approxDefEqImp"	"Lean" "Meta" "Basic"	1770135557734831926	2832011700825666967
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "modifyInferTypeCache" "match_1"	"Lean" "Meta" "Basic"	15938629261703890360	6259459446809886559
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "realizeConst" "realizeAndReport"	"Lean" "Meta" "Basic"	13920644118473643353	15636242635285256266
-both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "realizeValue" "realizeAndReport"	"Lean" "Meta" "Basic"	8911349990509635201	9724188963215407947
-both	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "createNodes"	"Lean" "Meta" "DiscrTree" "Basic"	16830641581851035194	12613488254987400233
-both	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "insertAux"	"Lean" "Meta" "DiscrTree" "Basic"	16533392364485116497	7524856572211477383
-both	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchCore"	"Lean" "Meta" "DiscrTree" "Main"	12452674022383073483	3716711734696502454
-both	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchLoop"	"Lean" "Meta" "DiscrTree" "Main"	10123798020293910528	4104365953830921752
-both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core"	"Lean" "Meta" "Eqns"	16236048747951971505	8869753675312237513
-both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core" "match_1"	"Lean" "Meta" "Eqns"	6669474003009815937	13051105703889567399
-both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getUnfoldEqnFor?" "match_1"	"Lean" "Meta" "Eqns"	18386740103706920718	7329354972462181084
-both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "mkSimpleEqThm" "match_1"	"Lean" "Meta" "Eqns"	5352246862540765156	490395980805135497
-both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "shouldGenerateEqnThms" "match_1"	"Lean" "Meta" "Eqns"	5238261555417988611	15425439976698886783
-both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "withEqnOptions" "match_3"	"Lean" "Meta" "Eqns"	17300550011440150185	5554335370483025391
-both	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "checkFunInfoCache"	"Lean" "Meta" "FunInfo"	13845317445776313086	14931006490769771620
-both	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "instTypeNameFunInfoEnvCacheKey"	"Lean" "Meta" "FunInfo"	7862220764124800293	4032910379050647796
-both	"_private" "Lean" "Meta" "KAbstract" 0 "Lean" "Meta" "kabstract" "visit"	"Lean" "Meta" "KAbstract"	3628881747262010378	3235545683766990785
-both	"_private" "Lean" "Meta" "KAbstract" 0 "Lean" "Meta" "kabstract" "visit" "_f"	"Lean" "Meta" "KAbstract"	12422377157677876753	14098850677013265296
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State" "mk"	"Lean" "Meta" "SynthInstance"	1548199784187522625	0
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult"	"Lean" "Meta" "SynthInstance"	16912351862085875377	4988238311902374938
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult" "match_1"	"Lean" "Meta" "SynthInstance"	5485240030223922857	4975047396129275318
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "checkMayHaveSideEffects"	"Lean" "Meta" "SynthInstance"	3321225663810813270	605262059320949183
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "findCachedResult?"	"Lean" "Meta" "SynthInstance"	12568766283995727380	4249068736575377537
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "panicCacheHitDiffers"	"Lean" "Meta" "SynthInstance"	4117262453294338090	123768416178744297
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "preprocess"	"Lean" "Meta" "SynthInstance"	9730492126120950934	8973584375354417649
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "preprocessOutParam"	"Lean" "Meta" "SynthInstance"	6847218418507290927	6284915592189144667
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceConfig"	"Lean" "Meta" "SynthInstance"	12932080698478866973	1615467599637274228
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_10"	"Lean" "Meta" "SynthInstance"	13384031724437156110	16379544203132108595
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_12"	"Lean" "Meta" "SynthInstance"	14615242545408419360	14677105514899383111
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_8"	"Lean" "Meta" "SynthInstance"	15370624999839063690	16265397177223348445
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "validEnvDeps"	"Lean" "Meta" "SynthInstance"	14176999008475801019	5092859589354436186
-both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "RecordedDeps" "mergeInto"	"Lean" "Meta" "SynthInstance"	2856594771266365277	1658802125478063645
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "Rewrite" 0 "Lean" "Meta" "Simp" "simpMatch" "match_1"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	16855713896018486679	629257371179622198
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "SimpTheorems" "addSimpTheorem" "updateLemmaNames"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	15208406489563706659	16897003422273162788
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "eraseIfExists"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	8589354943597614542	14342497503126888751
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "mkSimpTheoremCore"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	12140135933026487199	11980625184528882595
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "Simproc" 0 "Lean" "Meta" "Simp" "Simprocs" "add" "match_1"	"Lean" "Meta" "Tactic" "Simp" "Simproc"	9238700225662089217	14085983137654438742
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "mkIndexConfig"	"Lean" "Meta" "Tactic" "Simp" "Types"	16659408082664027132	12185005030090074521
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "mkMetaConfig"	"Lean" "Meta" "Tactic" "Simp" "Types"	16659408082664027132	5166218408985956026
-both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "withSimpContext"	"Lean" "Meta" "Tactic" "Simp" "Types"	5622671833538392198	13907002688180099409
-both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "reduceRec"	"Lean" "Meta" "WHNF"	4951264997603458244	12401907621230318779
-both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "toCtorWhenK"	"Lean" "Meta" "WHNF"	10655828149290321421	6466343153234747279
-both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "toCtorWhenStructure"	"Lean" "Meta" "WHNF"	10655828149290321421	15425886430603470340
-both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "unfoldDefault"	"Lean" "Meta" "WHNF"	4834967124104668306	12068988876176557672
-both	"_private" "Lean" "PrivateName" 0 "Lean" "isPrivateName" "match_1"	"Lean" "PrivateName"	8877878244376022903	1062544926489097650
-both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux"	"Lean" "PrivateName"	12316169698317872924	5350238317476697791
-both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "_f"	"Lean" "PrivateName"	9341752976976050440	1414896280756020463
-both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "match_1"	"Lean" "PrivateName"	248877954584610989	5430807221593454267
-both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop"	"Lean" "ResolveName"	370133592300730552	16142417740103092447
-both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop" "_f"	"Lean" "ResolveName"	11783018972771595078	764610745607099209
-both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "match_1"	"Lean" "ResolveName"	11536621123422638129	14535515651957812196
-both	"_private" "Std" "Internal" "Parsec" "String" 0 "Std" "Internal" "Parsec" "String" "skipWs"	"Std" "Internal" "Parsec" "String"	7602960504312359932	6796820096031829285
-both	"instInhabitedEIO" "_aux_1"	"Init" "System" "IO"	17763957788866362580	12068310760276950563
-both	"instMonadFinallyEIO" "_aux_1"	"Init" "System" "IO"	16938567213268766050	11219219410142490369
-both	"instMonadFinallyEST" "match_1"	"Init" "System" "ST"	949592550978737323	2841881665924814318
-both	"runST"	"Init" "System" "ST"	7231240637687687893	16999928819863546904
+# in which arm	name	module	kind	what the comparison says	the change that it is laid to	statements that reach it	claims among them
+both	"Array" "anyM" "loop"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "anyM" "loop"	1	1
+both	"Array" "binSearchAux" "_unary"	"Init" "Data" "Array" "BinSearch"	definition	convertible	"Array" "binSearchAux" "_unary"	0	0
+both	"Array" "eraseIdx" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "eraseIdx" "_unary"	0	0
+both	"Array" "mapM" "map" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "mapM" "map" "_unary"	2262	0
+both	"Array" "reverse" "loop" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "reverse" "loop" "_unary"	0	0
+both	"Array" "zipWithMAux" "_unary"	"Init" "Data" "Array" "Basic"	definition	convertible	"Array" "zipWithMAux" "_unary"	0	0
+both	"Audit" "Inventory" "exampleModules"	"Audit" "InventoryExamples"	definition	convertible	"Audit" "Inventory" "exampleModules"	0	0
+both	"Audit" "Inventory" "parseEntryFile"	"Audit" "Inventory"	definition	convertible	"Audit" "Inventory" "parseEntryFile"	0	0
+both	"Audit" "Registration" "localConstants"	"Audit" "RegistrationCheck"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ x.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"Audit" "Registration" "localConstants"	0	0
+both	"Audit" "Types" "auditTypes"	"Audit" "Types"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	0	0
+both	"Audit" "Types" "groupOf"	"Audit" "Types"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	0	0
+both	"Audit" "Types" "proofLike"	"Audit" "Types"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"BaseIO" "toEIO"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"ByteArray" "validateUTF8" "go" "_unary"	"Init" "Data" "String" "Basic"	definition	convertible	"ByteArray" "validateUTF8" "go" "_unary"	0	0
+both	"Cleap" "Bridge" "A6Tests" "predictsFrom"	"Cleap" "Bridge" "A6Tests"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Cleap" "Bridge" "AllocRec" "deep_length" "_f"	"Cleap" "Bridge" "RecSupply"	definition	convertible	"Cleap" "Bridge" "AllocRec" "deep_length" "_f"	0	0
+both	"Cleap" "Bridge" "Alts" "linSb_val" "_f"	"Cleap" "Bridge" "M7Alts"	definition	convertible	"Cleap" "Bridge" "Alts" "linSb_val" "_f"	0	0
+both	"Cleap" "Bridge" "AnyWitness" "dot_setAt" "_f"	"Cleap" "Bridge" "M7Any"	definition	convertible	"Cleap" "Bridge" "AnyWitness" "dot_setAt" "_f"	0	0
+both	"Cleap" "Bridge" "B6Tests" "fingerprint"	"Cleap" "Bridge" "B6Tests"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ x.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"Cleap" "Bridge" "B6Tests" "fingerprint"	0	0
+both	"Cleap" "Bridge" "B7BindingSearch" "completesTheorems"	"Cleap" "Bridge" "B7BindingSearch"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "B7BindingSearch" "factsReached"	"Cleap" "Bridge" "B7BindingSearch"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "B8Bypass" "_aux_Cleap_Bridge_B8Bypass___elabRules_Cleap_Bridge_B8Bypass_command#unchanged__1"	"Cleap" "Bridge" "B8Bypass"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ x.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"Cleap" "Bridge" "B8Bypass" "_aux_Cleap_Bridge_B8Bypass___elabRules_Cleap_Bridge_B8Bypass_command#unchanged__1"	0	0
+both	"Cleap" "Bridge" "ChoicePick" "Alts" "asg_off" "_f"	"Cleap" "Bridge" "ChoicePick"	definition	convertible	"Cleap" "Bridge" "ChoicePick" "Alts" "asg_off" "_f"	0	0
+both	"Cleap" "Bridge" "ChoicePick" "Alts" "demanded_sub" "_f"	"Cleap" "Bridge" "ChoicePick"	definition	convertible	"Cleap" "Bridge" "ChoicePick" "Alts" "demanded_sub" "_f"	0	0
+both	"Cleap" "Bridge" "Diff" "trace_walk" "_f"	"Cleap" "Bridge" "M8Diff"	definition	convertible	"Cleap" "Bridge" "Diff" "trace_walk" "_f"	0	0
+both	"Cleap" "Bridge" "Diff" "walk_le" "_f"	"Cleap" "Bridge" "M8Diff"	definition	convertible	"Cleap" "Bridge" "Diff" "walk_le" "_f"	0	0
+both	"Cleap" "Bridge" "E3Census" "census"	"Cleap" "Bridge" "E3Census"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "E3Census" "censusHere"	"Cleap" "Bridge" "E3Census"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "E3Isolation" "v5"	"Cleap" "Bridge" "E3Isolation"	definition	different	"Cleap" "Bridge" "E3Isolation" "v5"	0	0
+both	"Cleap" "Bridge" "E3Isolation" "v7"	"Cleap" "Bridge" "E3Isolation"	definition	different	"Cleap" "Bridge" "E3Isolation" "v7"	0	0
+both	"Cleap" "Bridge" "E8Rollback" "exported"	"Cleap" "Bridge" "E8Rollback"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "Extract" "checkedOf"	"Cleap" "Bridge" "Extract"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Cleap" "Bridge" "G15Atom" "linVal_eq_postedNums" "_f"	"Cleap" "Bridge" "G15Atom"	definition	convertible	"Cleap" "Bridge" "G15Atom" "linVal_eq_postedNums" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "dot_addAt" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "dot_addAt" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "dot_mono" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "dot_mono" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "lift_le" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "lift_le" "_f"	0	0
+both	"Cleap" "Bridge" "LeastPoint" "sumIx_split" "_f"	"Cleap" "Bridge" "M7Least"	definition	convertible	"Cleap" "Bridge" "LeastPoint" "sumIx_split" "_f"	0	0
+both	"Cleap" "Bridge" "NEG3Complement" "Lin" "meetAll_holds" "_f"	"Cleap" "Bridge" "AbsRules"	definition	convertible	"Cleap" "Bridge" "NEG3Complement" "Lin" "meetAll_holds" "_f"	0	0
+both	"Cleap" "Bridge" "NegTable" "firstPerRoot_roots" "_f"	"Cleap" "Bridge" "NegTable"	definition	convertible	"Cleap" "Bridge" "NegTable" "firstPerRoot_roots" "_f"	0	0
+both	"Cleap" "Bridge" "NegTable" "isTotal_iff" "_f"	"Cleap" "Bridge" "NegTable"	definition	convertible	"Cleap" "Bridge" "NegTable" "isTotal_iff" "_f"	0	0
+rebuilt	"Cleap" "Bridge" "NegTable" "valText"	"Cleap" "Bridge" "NegTable"	definition	different	"Cleap" "Bridge" "NegTable" "valText"	0	0
+frozen	"Cleap" "Bridge" "NegTable" "valText" "natText" "_unary"	"Cleap" "Bridge" "NegTable"	definition	convertible	"Cleap" "Bridge" "NegTable" "valText" "natText" "_unary"	2	0
+both	"Cleap" "Bridge" "P6Client" "completesUsers"	"Cleap" "Bridge" "P6Client"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "P6Client" "reachPath"	"Cleap" "Bridge" "P6Client"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	0	0
+both	"Cleap" "Bridge" "PVal" "pval_caseL" "_f"	"Cleap" "Bridge" "PVal"	definition	convertible	"Cleap" "Bridge" "PVal" "pval_caseL" "_f"	0	0
+both	"Cleap" "Bridge" "PVal" "pval_iff" "_f"	"Cleap" "Bridge" "PVal"	definition	convertible	"Cleap" "Bridge" "PVal" "pval_iff" "_f"	0	0
+both	"Cleap" "Bridge" "ProdDiamond" "prodModules"	"Cleap" "Bridge" "ProdDiamond"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.toList x✝¹.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → List (Prod Lean.Name Lean.ConstantInfo)	"Cleap" "Bridge" "ProdDiamond" "prodModules"	0	0
+both	"Cleap" "Bridge" "Regions" "choices_assign_nil" "_f"	"Cleap" "Bridge" "Regions"	definition	convertible	"Cleap" "Bridge" "Regions" "choices_assign_nil" "_f"	0	0
+both	"Cleap" "Bridge" "SumFibre" "aff_linVal" "_f"	"Cleap" "Bridge" "M5Fibre"	definition	convertible	"Cleap" "Bridge" "SumFibre" "aff_linVal" "_f"	0	0
+both	"Cleap" "Bridge" "SumFibre" "coversFrom_spec" "_f"	"Cleap" "Bridge" "M5Fibre"	definition	convertible	"Cleap" "Bridge" "SumFibre" "coversFrom_spec" "_f"	0	0
+both	"Cleap" "Bridge" "SumOne" "aff_linVal" "_f"	"Cleap" "Bridge" "M7One"	definition	convertible	"Cleap" "Bridge" "SumOne" "aff_linVal" "_f"	0	0
+both	"Cleap" "Bridge" "V21Read" "addCtx"	"Cleap" "Bridge" "V21Read"	definition	incomparable: the constructor is gone	"Lean" "CollectFVars" "State" "mk"	0	0
+both	"Cleap" "Bridge" "V21Read" "addOp"	"Cleap" "Bridge" "V21Read"	definition	incomparable: the constructor is gone	"Lean" "CollectFVars" "State" "mk"	0	0
+both	"Cleap" "Bridge" "V22Read" "addOp"	"Cleap" "Bridge" "V22Read"	definition	incomparable: the constructor is gone	"Lean" "CollectFVars" "State" "mk"	0	0
+both	"Cleap" "Bridge" "V22Read" "readStep"	"Cleap" "Bridge" "V22Read"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "V24Exception" "spawn"	"Cleap" "Bridge" "V24Exception"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Bridge" "WitnessLaw" "split_coeff" "_f"	"Cleap" "Bridge" "WitnessLaw"	definition	convertible	"Cleap" "Bridge" "WitnessLaw" "split_coeff" "_f"	0	0
+both	"Cleap" "Bridge" "WitnessLaw" "split_yreads" "_f"	"Cleap" "Bridge" "WitnessLaw"	definition	convertible	"Cleap" "Bridge" "WitnessLaw" "split_yreads" "_f"	0	0
+both	"Cleap" "Meta" "Inventory" "bridgeModules"	"Audit" "Library"	definition	convertible	"Cleap" "Meta" "Inventory" "bridgeModules"	0	0
+both	"Cleap" "Meta" "Inventory" "generatorModules"	"Audit" "Library"	definition	convertible	"Cleap" "Meta" "Inventory" "generatorModules"	0	0
+both	"Cleap" "Meta" "Inventory" "runtimeModules"	"Audit" "Library"	definition	convertible	"Cleap" "Meta" "Inventory" "runtimeModules"	0	0
+both	"Cleap" "Meta" "PairGen" "G3Policy" "checker"	"Cleap" "Meta" "PairTarget"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Cleap" "Meta" "PairGen" "closeLam"	"Cleap" "Meta" "PairTarget"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Cleap" "Meta" "PairGen" "normalForm"	"Cleap" "Meta" "PairTarget"	definition	incomparable: a constructor is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Cleap" "Meta" "PairGen" "stepRefS"	"Cleap" "Meta" "PairTarget"	definition	incomparable: a constructor is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Cleap" "Meta" "Provider" "firstConsumer?"	"Cleap" "Meta" "Provider"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ x✝.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"Cleap" "Meta" "Provider" "firstConsumer?"	0	0
+both	"Cleap" "Meta" "argAW" "go" "_unary"	"Cleap" "Meta" "Alts"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	4	0
+both	"Cleap" "Meta" "argPred" "go" "_unary"	"Cleap" "Meta" "Goodness"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	4	0
+both	"Cleap" "Meta" "argTyped" "go" "_unary"	"Cleap" "Meta" "Typing"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	4	0
+both	"Cleap" "Meta" "cleanName"	"Cleap" "Meta" "Types"	definition	convertible	"Cleap" "Meta" "cleanName"	0	0
+both	"Cleap" "Meta" "gateBypasses"	"Cleap" "Meta" "CountGate"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Meta" "gateConsumers"	"Cleap" "Meta" "CountGate"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Meta" "hiddenBodies"	"Cleap" "Meta" "Body"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₁ x.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Std.HashMap Lean.Name Lean.ConstantInfo	"Cleap" "Meta" "hiddenBodies"	0	0
+both	"Cleap" "Meta" "instancesWithScope"	"Cleap" "Meta" "Capability"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Meta.Instances.instanceNames' has type   Lean.Meta.Instances → Lean.DeclKeyedMap Lean.Name Lean.Meta.InstanceEntry but it is expected to have type   Lean.Meta.Instances → Lean.PHashMap Lean.Name Lean.Meta.InstanceEntry	"Lean" "Meta" "Instances" "instanceNames"	0	0
+both	"Cleap" "Meta" "localsOf"	"Cleap" "Meta" "CaseTree"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Meta" "preconditionOf" "go" "_f"	"Cleap" "Meta" "Lift"	definition	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	0	0
+both	"Cleap" "Meta" "preconditionOf" "go" "_sunfold"	"Cleap" "Meta" "Lift"	definition	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	0	0
+both	"Cleap" "Meta" "withAWHyps" "go" "_unary"	"Cleap" "Meta" "Alts"	definition	convertible	"Cleap" "Meta" "withAWHyps" "go" "_unary"	2	0
+both	"Cleap" "Meta" "withKeysHyps" "go" "_unary"	"Cleap" "Meta" "Keys"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	2	0
+both	"Cleap" "Meta" "withKeysHypsExt" "go" "_unary"	"Cleap" "Meta" "Keys"	definition	convertible	"Cleap" "Meta" "withKeysHypsExt" "go" "_unary"	2	0
+both	"Cleap" "Meta" "withPredHyps" "go" "_unary"	"Cleap" "Meta" "Goodness"	definition	convertible	"Cleap" "Meta" "withPredHyps" "go" "_unary"	2	0
+both	"Cleap" "Meta" "withTypedHyps" "go" "_unary"	"Cleap" "Meta" "Typing"	definition	convertible	"Cleap" "Meta" "withTypedHyps" "go" "_unary"	2	0
+both	"Cleap" "Tests" "BodyUses" "measureA" "_mutual"	"Cleap" "Tests" "BodyUses"	definition	different	"Cleap" "Tests" "BodyUses" "measureA" "_mutual"	3	0
+both	"Cleap" "Tests" "BodyUses" "onPair" "_unary"	"Cleap" "Tests" "BodyUses"	definition	convertible	"Cleap" "Tests" "BodyUses" "onPair" "_unary"	2	0
+both	"Cleap" "Tests" "E7Shape" "prodShapeInstances"	"Cleap" "Tests" "E7Shape"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Cleap" "Tests" "Negation" "Check" "declsOf"	"Cleap" "Tests" "Negation"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ x✝.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"Cleap" "Tests" "Negation" "Check" "declsOf"	0	0
+both	"EIO" "adapt"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"EIO" "toBaseIO"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	16	0
+both	"EST"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	1963	0
+both	"EST" "Out" "casesOn"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	22	0
+both	"EST" "Out" "error"	"Init" "System" "ST"	constructor	incomparable: a constructor is changed	"EST" "Out"	1963	0
+both	"EST" "Out" "ok"	"Init" "System" "ST"	constructor	incomparable: a constructor is changed	"EST" "Out"	1963	0
+both	"EST" "Out" "rec"	"Init" "System" "ST"	recursor	incomparable: the recursor is changed	"EST" "Out"	1963	0
+both	"EST" "bind"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	22	0
+both	"EST" "pure"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	22	0
+both	"EST" "throw"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"EST" "tryCatch"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"IO" "instMonadLiftSTRealWorldBaseIO"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"IO" "instMonadLiftSTRealWorldBaseIO" "match_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"IO" "setStderr"	"Init" "System" "IO"	opaque	incomparable: the opaque is changed	"IO" "setStderr"	0	0
+both	"IO" "setStdin"	"Init" "System" "IO"	opaque	incomparable: the opaque is changed	"IO" "setStdin"	0	0
+both	"IO" "setStdout"	"Init" "System" "IO"	opaque	incomparable: the opaque is changed	"IO" "setStdout"	0	0
+both	"KicsLean" "Bool" "L" "knownG_complete" "_f"	"KicsLean" "RigidProofs"	definition	convertible	"KicsLean" "Bool" "L" "knownG_complete" "_f"	0	0
+both	"KicsLean" "Bool" "L" "probe_congr" "_f"	"KicsLean" "Accumulated"	definition	convertible	"KicsLean" "Bool" "L" "probe_congr" "_f"	0	0
+both	"KicsLean" "Bool" "L" "unifyConst_outcome" "_f"	"KicsLean" "Equality"	definition	convertible	"KicsLean" "Bool" "L" "unifyConst_outcome" "_f"	0	0
+both	"KicsLean" "DecisionMap" "anyBelow_true" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "anyBelow_true" "_f"	0	0
+both	"KicsLean" "DecisionMap" "bindingTestFrom_inconsistent" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "bindingTestFrom_inconsistent" "_f"	0	0
+both	"KicsLean" "DecisionMap" "build_stable" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "build_stable" "_f"	0	0
+both	"KicsLean" "DecisionMap" "occursF_stable" "_f"	"KicsLean" "Unification"	definition	convertible	"KicsLean" "DecisionMap" "occursF_stable" "_f"	0	0
+both	"KicsLean" "DecisionMap" "reachB_sound" "_f"	"KicsLean" "WellScoped"	definition	convertible	"KicsLean" "DecisionMap" "reachB_sound" "_f"	0	0
+both	"KicsLean" "DecisionMap" "scopedInB_sound" "_f"	"KicsLean" "WellScoped"	definition	convertible	"KicsLean" "DecisionMap" "scopedInB_sound" "_f"	0	0
+both	"KicsLean" "ID" "depth_it" "_f"	"KicsLean" "Grounding"	definition	convertible	"KicsLean" "ID" "depth_it" "_f"	0	0
+both	"KicsLean" "IVal" "decode_spec" "_f"	"KicsLean" "SortedModel"	definition	convertible	"KicsLean" "IVal" "decode_spec" "_f"	0	0
+both	"KicsLean" "LinAtom" "length_addC_le" "_f"	"KicsLean" "AtomTheory"	definition	convertible	"KicsLean" "LinAtom" "length_addC_le" "_f"	0	0
+both	"KicsLean" "LinAtom" "linOf_width" "_f"	"KicsLean" "AtomTheory"	definition	convertible	"KicsLean" "LinAtom" "linOf_width" "_f"	0	0
+both	"KicsLean" "LinAtom" "sumRead_some" "_f"	"KicsLean" "AtomTheory"	definition	convertible	"KicsLean" "LinAtom" "sumRead_some" "_f"	0	0
+both	"KicsLean" "Linear" "addBinds_chain" "_f"	"KicsLean" "ExactStore"	definition	convertible	"KicsLean" "Linear" "addBinds_chain" "_f"	0	0
+both	"KicsLean" "Linear" "chain_nat" "_f"	"KicsLean" "ExactStore"	definition	convertible	"KicsLean" "Linear" "chain_nat" "_f"	0	0
+both	"KicsLean" "Linear" "chain_scoped" "_f"	"KicsLean" "ExactStore"	definition	convertible	"KicsLean" "Linear" "chain_scoped" "_f"	0	0
+both	"KicsLean" "Linear" "combine_sound" "_f"	"KicsLean" "Linear"	definition	convertible	"KicsLean" "Linear" "combine_sound" "_f"	0	0
+both	"KicsLean" "Linear" "dot_addC" "_f"	"KicsLean" "Linear"	definition	convertible	"KicsLean" "Linear" "dot_addC" "_f"	0	0
+both	"KicsLean" "Linear" "mem_chainF" "_f"	"KicsLean" "StoreBuilt"	definition	convertible	"KicsLean" "Linear" "mem_chainF" "_f"	0	0
+both	"KicsLean" "Linear" "numeral_sound" "_f"	"KicsLean" "Constrained"	definition	convertible	"KicsLean" "Linear" "numeral_sound" "_f"	0	0
+both	"KicsLean" "Linear" "solveW_extends" "_f"	"KicsLean" "Solver"	definition	convertible	"KicsLean" "Linear" "solveW_extends" "_f"	0	0
+both	"KicsLean" "Linear" "solveW_leaves_le" "_f"	"KicsLean" "Solver"	definition	convertible	"KicsLean" "Linear" "solveW_leaves_le" "_f"	0	0
+both	"KicsLean" "Linear" "solveW_model_sound" "_f"	"KicsLean" "Solver"	definition	convertible	"KicsLean" "Linear" "solveW_model_sound" "_f"	0	0
+both	"KicsLean" "N" "L" "decode_inj" "_f"	"KicsLean" "Equality"	definition	convertible	"KicsLean" "N" "L" "decode_inj" "_f"	0	0
+both	"KicsLean" "N" "L" "posts_sub_guards" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "N" "L" "posts_sub_guards" "_f"	0	0
+both	"KicsLean" "N" "L" "posts_sub_guards" "match_1_16"	"KicsLean" "Derive"	definition	different	"KicsLean" "N" "L" "posts_sub_guards" "match_1_16"	0	0
+both	"KicsLean" "N" "L" "probe_congr" "_f"	"KicsLean" "Accumulated"	definition	convertible	"KicsLean" "N" "L" "probe_congr" "_f"	0	0
+both	"KicsLean" "N" "L" "resolve_agree" "_f"	"KicsLean" "Agreement"	definition	convertible	"KicsLean" "N" "L" "resolve_agree" "_f"	0	0
+both	"KicsLean" "N" "L" "unifyZero_outcome" "_f"	"KicsLean" "Equality"	definition	convertible	"KicsLean" "N" "L" "unifyZero_outcome" "_f"	0	0
+both	"KicsLean" "Tests" "Milestone" "sem_of_toNat" "_f"	"KicsLean" "ReferenceMilestone"	definition	convertible	"KicsLean" "Tests" "Milestone" "sem_of_toNat" "_f"	0	0
+both	"KicsLean" "TypeCode" "field_ctors" "match_1_10"	"KicsLean" "Sorts"	definition	different	"KicsLean" "TypeCode" "field_ctors" "match_1_10"	0	0
+both	"KicsLean" "TypeCode" "field_ctors" "match_1_6"	"KicsLean" "Sorts"	definition	different	"KicsLean" "TypeCode" "field_ctors" "match_1_6"	0	0
+both	"KicsLean" "TypeCode" "field_ctors" "match_1_8"	"KicsLean" "Sorts"	definition	different	"KicsLean" "TypeCode" "field_ctors" "match_1_8"	0	0
+both	"KicsLean" "addAliasF_same" "_f"	"KicsLean" "Agreement"	definition	convertible	"KicsLean" "addAliasF_same" "_f"	0	0
+both	"KicsLean" "addT_fst" "_f"	"KicsLean" "Cost"	definition	convertible	"KicsLean" "addT_fst" "_f"	0	0
+both	"KicsLean" "bfs_front" "_f"	"KicsLean" "Levels"	definition	convertible	"KicsLean" "bfs_front" "_f"	0	0
+both	"KicsLean" "bfs_levels_state" "_f"	"KicsLean" "Levels"	definition	convertible	"KicsLean" "bfs_levels_state" "_f"	0	0
+both	"KicsLean" "branchMaps_compatible" "_f"	"KicsLean" "Sorts"	definition	convertible	"KicsLean" "branchMaps_compatible" "_f"	0	0
+both	"KicsLean" "branchMaps_wellScoped" "_f"	"KicsLean" "Completeness"	definition	convertible	"KicsLean" "branchMaps_wellScoped" "_f"	0	0
+both	"KicsLean" "chain_lookup_ge" "_f"	"KicsLean" "Grounding"	definition	convertible	"KicsLean" "chain_lookup_ge" "_f"	0	0
+both	"KicsLean" "chain_lookup_lt" "_f"	"KicsLean" "Grounding"	definition	convertible	"KicsLean" "chain_lookup_lt" "_f"	0	0
+both	"KicsLean" "depth_lt" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "depth_lt" "_f"	0	0
+both	"KicsLean" "flatten_cut" "_f"	"KicsLean" "ParallelTasks"	definition	convertible	"KicsLean" "flatten_cut" "_f"	0	0
+both	"KicsLean" "gbfs_front" "_f"	"KicsLean" "LocalDiscovery"	definition	convertible	"KicsLean" "gbfs_front" "_f"	0	0
+both	"KicsLean" "gbfs_levels_state" "_f"	"KicsLean" "LocalDiscovery"	definition	convertible	"KicsLean" "gbfs_levels_state" "_f"	0	0
+both	"KicsLean" "glevel_weight" "_f"	"KicsLean" "BranchPar"	definition	convertible	"KicsLean" "glevel_weight" "_f"	0	0
+both	"KicsLean" "glevels_length_le" "_f"	"KicsLean" "LocalDiscovery"	definition	convertible	"KicsLean" "glevels_length_le" "_f"	0	0
+both	"KicsLean" "linOps_outcome" "_f"	"KicsLean" "AtomGuard"	definition	convertible	"KicsLean" "linOps_outcome" "_f"	0	0
+both	"KicsLean" "mem_branchMaps" "_f"	"KicsLean" "Completeness"	definition	convertible	"KicsLean" "mem_branchMaps" "_f"	0	0
+both	"KicsLean" "posF_arg" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "posF_arg" "_f"	0	0
+both	"KicsLean" "posF_succ_sub" "_f"	"KicsLean" "Derive"	definition	convertible	"KicsLean" "posF_succ_sub" "_f"	0	0
+both	"KicsLean" "prefixUpTo_some" "_f"	"KicsLean" "Parallel"	definition	convertible	"KicsLean" "prefixUpTo_some" "_f"	0	0
+both	"KicsLean" "prepareRefs_spec" "_f"	"KicsLean" "Prepare"	definition	convertible	"KicsLean" "prepareRefs_spec" "_f"	0	0
+both	"KicsLean" "pruneInv_le" "_f"	"KicsLean" "Counters"	definition	convertible	"KicsLean" "pruneInv_le" "_f"	0	0
+both	"KicsLean" "prune_weight" "_f"	"KicsLean" "BranchPrune"	definition	convertible	"KicsLean" "prune_weight" "_f"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_10"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_10"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_12"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_12"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_14"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_14"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_16"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_16"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_18"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_18"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_20"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_20"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_22"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_22"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_24"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_24"	0	0
+both	"KicsLean" "refusalOf_clash_iff" "match_1_8"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_clash_iff" "match_1_8"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_10"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_10"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_12"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_12"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_14"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_14"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_16"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_16"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_18"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_18"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_20"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_20"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_22"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_22"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_24"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_24"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_4"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_4"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_6"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_6"	0	0
+both	"KicsLean" "refusalOf_deadField_iff" "match_1_8"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_deadField_iff" "match_1_8"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_10"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_10"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_12"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_12"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_14"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_14"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_16"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_16"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_18"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_18"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_20"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_20"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_22"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_22"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_24"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_24"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_4"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_4"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_6"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_6"	0	0
+both	"KicsLean" "refusalOf_wrongType_iff" "match_1_8"	"KicsLean" "BranchSearch"	definition	different	"KicsLean" "refusalOf_wrongType_iff" "match_1_8"	0	0
+both	"KicsLean" "sbuild_stable" "_f"	"KicsLean" "SortedModel"	definition	convertible	"KicsLean" "sbuild_stable" "_f"	0	0
+both	"KicsLean" "sbuild_wellTyped" "_f"	"KicsLean" "SortedModel"	definition	convertible	"KicsLean" "sbuild_wellTyped" "_f"	0	0
+both	"KicsLean" "searchIStages_const" "_f"	"KicsLean" "IndexedRounds"	definition	convertible	"KicsLean" "searchIStages_const" "_f"	0	0
+both	"KicsLean" "searchIStages_last" "_f"	"KicsLean" "IndexedRounds"	definition	convertible	"KicsLean" "searchIStages_last" "_f"	0	0
+both	"KicsLean" "searchIStages_witness" "_f"	"KicsLean" "IndexedRounds"	definition	convertible	"KicsLean" "searchIStages_witness" "_f"	0	0
+both	"KicsLean" "searchPStages_first" "_f"	"KicsLean" "BranchRounds"	definition	convertible	"KicsLean" "searchPStages_first" "_f"	0	0
+both	"KicsLean" "searchPStages_last" "_f"	"KicsLean" "BranchRounds"	definition	convertible	"KicsLean" "searchPStages_last" "_f"	0	0
+both	"KicsLean" "searchPStages_spent_le" "_f"	"KicsLean" "BranchRounds"	definition	convertible	"KicsLean" "searchPStages_spent_le" "_f"	0	0
+both	"KicsLean" "searchRounds_append" "_f"	"KicsLean" "CapsuleCount"	definition	convertible	"KicsLean" "searchRounds_append" "_f"	0	0
+both	"KicsLean" "searchRounds_eq_searchStages" "_f"	"KicsLean" "Fair"	definition	convertible	"KicsLean" "searchRounds_eq_searchStages" "_f"	0	0
+both	"KicsLean" "searchRounds_last" "_f"	"KicsLean" "CapsuleCount"	definition	convertible	"KicsLean" "searchRounds_last" "_f"	0	0
+both	"KicsLean" "visited_levels" "_f"	"KicsLean" "Parallel"	definition	convertible	"KicsLean" "visited_levels" "_f"	0	0
+both	"KicsLean" "width_succ" "_f"	"KicsLean" "Levels"	definition	convertible	"KicsLean" "width_succ" "_f"	0	0
+both	"Lean" "CollectFVars" "State"	"Lean" "Util" "CollectFVars"	type	incomparable: the type is changed	"Lean" "CollectFVars" "State"	0	0
+both	"Lean" "CollectFVars" "State" "rec"	"Lean" "Util" "CollectFVars"	recursor	incomparable: the recursor is changed	"Lean" "CollectFVars" "State"	0	0
+both	"Lean" "CollectFVars" "instInhabitedState"	"Lean" "Util" "CollectFVars"	definition	incomparable: the type is changed	"Lean" "CollectFVars" "State"	0	0
+both	"Lean" "CollectMVars" "State"	"Lean" "Util" "CollectMVars"	type	incomparable: the type is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "CollectMVars" "State" "rec"	"Lean" "Util" "CollectMVars"	recursor	incomparable: the recursor is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "CollectMVars" "State" "result"	"Lean" "Util" "CollectMVars"	definition	incomparable: the type is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "ConstMap"	"Lean" "ConstMap"	type	different	"Lean" "ConstMap"	2101	0
+both	"Lean" "Core" "Context" "isRecordingDeps"	"Lean" "CoreM"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Core.Context.isRecordingDeps' has type   Lean.Core.Context → Lean.Core.DeprecationCheck but it is expected to have type   Lean.Core.Context → Bool	"Lean" "Core" "Context" "isRecordingDeps"	17	0
+both	"Lean" "Core" "Context" "mk"	"Lean" "CoreM"	constructor	incomparable: a constructor is changed	"Lean" "Core" "Context"	1223	0
+both	"Lean" "Core" "Context" "rec"	"Lean" "CoreM"	recursor	incomparable: the recursor is changed	"Lean" "Core" "Context"	1223	0
+both	"Lean" "Core" "Context" "setOptions"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "CoreM" "toIO"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "instMonadOptionsCoreM" "checkedOptions"	"Lean" "CoreM"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Core.Context.isRecordingDeps' has type   Lean.Core.Context → Lean.Core.DeprecationCheck but it is expected to have type   Lean.Core.Context → Bool	"Lean" "Core" "Context" "isRecordingDeps"	17	0
+both	"Lean" "Core" "instMonadRecDepthCoreM"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "instMonadRefCoreM"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	17	0
+both	"Lean" "Core" "instMonadWithOptionsCoreM" "reportViolation"	"Lean" "CoreM"	definition	convertible	"Lean" "Core" "instMonadWithOptionsCoreM" "reportViolation"	0	0
+both	"Lean" "Core" "withFreshMacroScope"	"Lean" "CoreM"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"Lean" "Core" "withOptionsUnrestricted"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "Core" "wrapAsync"	"Lean" "CoreM"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Doc" "DocM" "exec"	"Lean" "Elab" "DocString"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Doc" "Parser" "BlockCtxt" "forDocString"	"Lean" "DocString" "Parser"	definition	different	"Lean" "Doc" "Parser" "BlockCtxt" "forDocString"	0	0
+both	"Lean" "Doc" "Parser" "documentKinds"	"Lean" "DocString" "Parser"	definition	convertible	"Lean" "Doc" "Parser" "documentKinds"	0	0
+both	"Lean" "Doc" "instMonadLiftTermElabMDocM" "_private_1"	"Lean" "Elab" "DocString"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Attribute" "mk"	"Lean" "Elab" "Attributes"	constructor	incomparable: a constructor is changed	"Lean" "Elab" "Attribute"	275	0
+both	"Lean" "Elab" "Attribute" "rec"	"Lean" "Elab" "Attributes"	recursor	incomparable: the recursor is changed	"Lean" "Elab" "Attribute"	275	0
+both	"Lean" "Elab" "Command" "Context" "mk"	"Lean" "Elab" "Command"	constructor	incomparable: a constructor is changed	"Lean" "Elab" "Command" "Context"	316	0
+both	"Lean" "Elab" "Command" "Context" "rec"	"Lean" "Elab" "Command"	recursor	incomparable: the recursor is changed	"Lean" "Elab" "Command" "Context"	316	0
+both	"Lean" "Elab" "Command" "elabCommandTopLevel"	"Lean" "Elab" "Command"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Command" "instMonadRefCommandElabM"	"Lean" "Elab" "Command"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Command" "liftTermElabM"	"Lean" "Elab" "Command"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Command" "mkMetaContext"	"Lean" "Elab" "Command"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Elab" "Command" "withFreshMacroScope"	"Lean" "Elab" "Command"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Command" "withInitQuotContext"	"Lean" "Elab" "Command"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Command" "wrapAsync"	"Lean" "Elab" "Command"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Command" "Context"	0	0
+both	"Lean" "Elab" "Eqns" "deltaLHS"	"Lean" "Elab" "PreDefinition" "EqnsUtils"	definition	convertible	"Lean" "Elab" "Eqns" "deltaLHS"	0	0
+both	"Lean" "Elab" "Mutual" "addPreDefsFromUnary"	"Lean" "Elab" "PreDefinition" "Mutual"	definition	incomparable: the limit is reached	"Lean" "Elab" "Mutual" "addPreDefsFromUnary"	0	0
+both	"Lean" "Elab" "Structural" "addSmartUnfoldingDef"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	definition	incomparable: the opaque is changed	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	0	0
+both	"Lean" "Elab" "Structural" "addSmartUnfoldingDefAux"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	definition	incomparable: the opaque is changed	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	0	0
+both	"Lean" "Elab" "Structural" "registerEqnsInfo"	"Lean" "Elab" "PreDefinition" "Structural" "Eqns"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "Elab" "Structural" "structuralRecursion"	"Lean" "Elab" "PreDefinition" "Structural" "Main"	definition	incomparable: the opaque is changed	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	0	0
+both	"Lean" "Elab" "Tactic" "run"	"Lean" "Elab" "Tactic" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Term" "Context" "fixedTermElabs"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the baseline's isn't accepted here: (kernel) invalid projection   x.19	"Lean" "Elab" "Term" "Context" "fixedTermElabs"	0	0
+both	"Lean" "Elab" "Term" "Context" "mk"	"Lean" "Elab" "Term" "TermElabM"	constructor	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	274	0
+both	"Lean" "Elab" "Term" "Context" "rec"	"Lean" "Elab" "Term" "TermElabM"	recursor	incomparable: the recursor is changed	"Lean" "Elab" "Term" "Context"	274	0
+both	"Lean" "Elab" "Term" "SavedContext" "mk"	"Lean" "Elab" "Term" "TermElabM"	constructor	incomparable: a constructor is changed	"Lean" "Elab" "Term" "SavedContext"	274	0
+both	"Lean" "Elab" "Term" "SavedContext" "rec"	"Lean" "Elab" "Term" "TermElabM"	recursor	incomparable: the recursor is changed	"Lean" "Elab" "Term" "SavedContext"	274	0
+both	"Lean" "Elab" "Term" "State" "mk"	"Lean" "Elab" "Term" "TermElabM"	constructor	incomparable: a constructor is changed	"Lean" "Elab" "Term" "State"	274	0
+both	"Lean" "Elab" "Term" "State" "rec"	"Lean" "Elab" "Term" "TermElabM"	recursor	incomparable: the recursor is changed	"Lean" "Elab" "Term" "State"	274	0
+both	"Lean" "Elab" "Term" "TermElabM" "run"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "TermElabM" "run'"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "forEachExprWithExposedLevelMVars"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Term" "instMonadMacroAdapterTermElabM"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Term" "registerSyntheticMVar"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "Term" "setElabConfig"	"Lean" "Elab" "Config"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Elab" "Term" "withDeclName"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "Term" "withoutErrToSorryImp"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "WF" "GuessLex" "evalRecCall"	"Lean" "Elab" "PreDefinition" "WF" "GuessLex"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"Lean" "Elab" "WF" "mkFix"	"Lean" "Elab" "PreDefinition" "WF" "Fix"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Lean" "Elab" "WF" "solveDecreasingGoals"	"Lean" "Elab" "PreDefinition" "WF" "Fix"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Elab" "elabAttr"	"Lean" "Elab" "Attributes"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Attribute"	0	0
+both	"Lean" "Environment" "PromiseCheckedResult" "commitChecked"	"Lean" "Environment"	definition	incomparable: the limit is reached	"Lean" "Environment" "PromiseCheckedResult" "commitChecked"	0	0
+both	"Lean" "Environment" "addDeclCore"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.find?' x✝.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.Name → Option Lean.ConstantInfo	"Lean" "Kernel" "Environment" "find?"	0	0
+both	"Lean" "Environment" "containsOnBranch"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.contains (x✝.base.get x✝).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.Name → Bool	"Lean" "Environment" "containsOnBranch"	0	0
+both	"Lean" "Environment" "enableRealizationsForConst"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	0	0
+both	"Lean" "Environment" "find?"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	0	0
+both	"Lean" "Environment" "findAsync?"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	12	0
+both	"Lean" "Environment" "findConstVal?"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	10	0
+both	"Lean" "Environment" "getModuleIdxFor?"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	12	0
+both	"Lean" "Environment" "hasUnsafe"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	0	0
+both	"Lean" "Environment" "realizeConst"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"_private" "Lean" "Environment" 0 "Lean" "Environment" "inst" "_@" "Lean" "Environment" 2952203382 "_hygCtx" "_hyg" 53	0	0
+both	"Lean" "Environment" "setSynthCache"	"Lean" "Meta" "Basic"	definition	incomparable: the type is gone	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "PersistentSynthInstanceCache"	0	0
+both	"Lean" "Environment" "synthCache"	"Lean" "Meta" "Basic"	definition	incomparable: the type is gone	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "PersistentSynthInstanceCache"	0	0
+both	"Lean" "Expr" "Data" "hash"	"Lean" "Expr"	definition	different	"Lean" "Expr" "Data" "hash"	1157	0
+both	"Lean" "Expr" "appArg!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "appArg!"	8	0
+both	"Lean" "Expr" "appFn!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "appFn!"	8	0
+both	"Lean" "Expr" "bindingBody!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "bindingBody!"	0	0
+both	"Lean" "Expr" "bindingDomain!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "bindingDomain!"	0	0
+both	"Lean" "Expr" "bindingName!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "bindingName!"	0	0
+both	"Lean" "Expr" "constLevels!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "constLevels!"	0	0
+both	"Lean" "Expr" "constName!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "constName!"	0	0
+both	"Lean" "Expr" "data" "_f"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "fvarId!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "fvarId!"	16	0
+both	"Lean" "Expr" "getRevArg!" "_f"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "getRevArg!" "_f"	16	0
+both	"Lean" "Expr" "hash"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "hash"	1157	0
+both	"Lean" "Expr" "instantiateLevelParams"	"Lean" "Util" "InstantiateLevelParams"	definition	different	"Lean" "Expr" "instantiateLevelParams"	10	0
+both	"Lean" "Expr" "mdataExpr!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "mdataExpr!"	0	0
+both	"Lean" "Expr" "mkData"	"Lean" "Expr"	opaque	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "mkDataForBinder"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "mkDataForLet"	"Lean" "Expr"	definition	incomparable: the opaque is changed	"Lean" "Expr" "mkData"	1157	0
+both	"Lean" "Expr" "mvarId!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "mvarId!"	12	0
+both	"Lean" "Expr" "projExpr!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "projExpr!"	0	0
+both	"Lean" "Expr" "projIdx!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "projIdx!"	0	0
+both	"Lean" "Expr" "sortLevel!"	"Lean" "Expr"	definition	convertible	"Lean" "Expr" "sortLevel!"	0	0
+both	"Lean" "Expr" "toCtorIfLit"	"Lean" "Meta" "WHNF"	definition	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	0	0
+both	"Lean" "Expr" "updateApp!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateApp!"	0	0
+both	"Lean" "Expr" "updateConst!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateConst!"	0	0
+both	"Lean" "Expr" "updateForall!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateForall!"	0	0
+both	"Lean" "Expr" "updateForallE!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateForallE!"	0	0
+both	"Lean" "Expr" "updateLambda!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLambda!"	0	0
+both	"Lean" "Expr" "updateLambdaE!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLambdaE!"	0	0
+both	"Lean" "Expr" "updateLet!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLet!"	0	0
+both	"Lean" "Expr" "updateLetE!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateLetE!"	0	0
+both	"Lean" "Expr" "updateMData!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateMData!"	0	0
+both	"Lean" "Expr" "updateProj!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateProj!"	0	0
+both	"Lean" "Expr" "updateSort!"	"Lean" "Expr"	definition	incomparable: the limit is reached	"Lean" "Expr" "updateSort!"	0	0
+both	"Lean" "Json" "Parser" "any"	"Lean" "Data" "Json" "Parser"	definition	incomparable: the opaque is changed	"Lean" "Json" "Parser" "anyCore"	0	0
+both	"Lean" "Json" "Parser" "anyCore"	"Lean" "Data" "Json" "Parser"	opaque	incomparable: the opaque is changed	"Lean" "Json" "Parser" "anyCore"	0	0
+both	"Lean" "Kernel" "Environment" "_sizeOf_1"	"Lean" "Environment"	definition	incomparable: the recursor is changed	"Lean" "Kernel" "Environment"	12	0
+both	"Lean" "Kernel" "Environment" "enableDiag"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Kernel" "Environment" "find?"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.find?' x✝.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.Name → Option Lean.ConstantInfo	"Lean" "Kernel" "Environment" "find?"	0	0
+both	"Lean" "Kernel" "Environment" "rec"	"Lean" "Environment"	recursor	incomparable: the recursor is changed	"Lean" "Kernel" "Environment"	2101	0
+both	"Lean" "Kernel" "Environment" "resetDiag"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Kernel" "Environment" "setDiagnostics"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "Literal" "hash"	"Lean" "Expr"	definition	different	"Lean" "Literal" "hash"	1158	0
+both	"Lean" "MVarId" "assign"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MVarId" "clear"	"Lean" "Meta" "Tactic" "Clear"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MapDeclarationExtension" "contains"	"Lean" "EnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "MapDeclarationExtension" "find?"	"Lean" "EnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "MapDeclarationExtension" "insert"	"Lean" "EnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "MessageData" "ofConst"	"Lean" "PrettyPrinter"	definition	convertible	"Lean" "MessageData" "ofConst"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "pack"	"Lean" "Meta" "ArgsPacker"	opaque	different	"Lean" "Meta" "ArgsPacker" "Mutual" "pack"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "packType"	"Lean" "Meta" "ArgsPacker"	opaque	different	"Lean" "Meta" "ArgsPacker" "Mutual" "packType"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "uncurryND"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "uncurryWithType"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Lean" "Meta" "ArgsPacker" "Mutual" "unpack"	"Lean" "Meta" "ArgsPacker"	opaque	different	"Lean" "Meta" "ArgsPacker" "Mutual" "unpack"	0	0
+both	"Lean" "Meta" "ArgsPacker" "curryProj"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Lean" "Meta" "ArgsPacker" "pack"	"Lean" "Meta" "ArgsPacker"	definition	different	"Lean" "Meta" "ArgsPacker" "pack"	0	0
+both	"Lean" "Meta" "ArgsPacker" "unpack"	"Lean" "Meta" "ArgsPacker"	definition	different	"Lean" "Meta" "ArgsPacker" "unpack"	0	0
+both	"Lean" "Meta" "Cache" "casesOn"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Cache"	0	0
+both	"Lean" "Meta" "Cache" "mk"	"Lean" "Meta" "Basic"	constructor	incomparable: a constructor is changed	"Lean" "Meta" "Cache"	1152	0
+both	"Lean" "Meta" "Cache" "rec"	"Lean" "Meta" "Basic"	recursor	incomparable: the recursor is changed	"Lean" "Meta" "Cache"	1152	0
+both	"Lean" "Meta" "Config" "mk"	"Lean" "Meta" "Basic"	constructor	incomparable: a constructor is changed	"Lean" "Meta" "Config"	1152	0
+both	"Lean" "Meta" "Config" "rec"	"Lean" "Meta" "Basic"	recursor	incomparable: the recursor is changed	"Lean" "Meta" "Config"	1152	0
+both	"Lean" "Meta" "ConfigWithKey" "setTransparency"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "ConfigWithKey" "withCanUnfoldAtMatcherPred"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "DiscrTree" "Trie"	"Lean" "Meta" "DiscrTree" "Types"	type	incomparable: the type is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "casesOn"	"Lean" "Meta" "DiscrTree" "Types"	definition	incomparable: the type is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "nodeValues"	"Lean" "Meta" "DiscrTree" "Util"	definition	incomparable: the type is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the recursor is changed	"Lean" "Meta" "DiscrTree" "Trie"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec_1"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the recursor is changed	"Array"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec_2"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the recursor is changed	"Thunk"	1	0
+both	"Lean" "Meta" "DiscrTree" "Trie" "rec_3"	"Lean" "Meta" "DiscrTree" "Types"	recursor	incomparable: the recursor is changed	"List"	1	0
+both	"Lean" "Meta" "DiscrTree" "getMatchLiberal"	"Lean" "Meta" "DiscrTree" "Main"	definition	convertible	"Lean" "Meta" "DiscrTree" "getMatchLiberal"	0	0
+both	"Lean" "Meta" "DiscrTree" "getUnify"	"Lean" "Meta" "DiscrTree" "Main"	definition	incomparable: the type is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "DiscrTree" "insertKeyValue"	"Lean" "Meta" "DiscrTree" "Basic"	definition	incomparable: the type is changed	"Lean" "Meta" "DiscrTree" "Trie"	0	0
+both	"Lean" "Meta" "InferTypeCache"	"Lean" "Meta" "Basic"	definition	different	"Lean" "Meta" "InferTypeCache"	1152	0
+both	"Lean" "Meta" "Instances" "instanceNames"	"Lean" "Meta" "Instances"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Meta.Instances.instanceNames' has type   Lean.Meta.Instances → Lean.DeclKeyedMap Lean.Name Lean.Meta.InstanceEntry but it is expected to have type   Lean.Meta.Instances → Lean.PHashMap Lean.Name Lean.Meta.InstanceEntry	"Lean" "Meta" "Instances" "instanceNames"	0	0
+both	"Lean" "Meta" "Instances" "mk"	"Lean" "Meta" "Instances"	constructor	incomparable: a constructor is changed	"Lean" "Meta" "Instances"	1	0
+both	"Lean" "Meta" "Instances" "rec"	"Lean" "Meta" "Instances"	recursor	incomparable: the recursor is changed	"Lean" "Meta" "Instances"	1	0
+both	"Lean" "Meta" "MetaM" "run"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "Meta" "MetaM" "run'"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "Meta" "SavedState" "restore"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "dvdCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Basic"	definition	different	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "dvdCnstr?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "leCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Basic"	definition	different	"Lean" "Meta" "Simp" "Arith" "Int" "ToLinear" "leCnstr?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpDvd?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	different	"Lean" "Meta" "Simp" "Arith" "Int" "simpDvd?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpEq?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	different	"Lean" "Meta" "Simp" "Arith" "Int" "simpEq?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpExpr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	incomparable: the limit is reached	"Lean" "Meta" "Simp" "Arith" "Int" "simpExpr?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Int" "simpLe?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Int" "Simp"	definition	incomparable: the limit is reached	"Lean" "Meta" "Simp" "Arith" "Int" "simpLe?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Nat" "ToLinear" "toLinearCnstr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Basic"	definition	incomparable: the limit is reached	"Lean" "Meta" "Simp" "Arith" "Nat" "ToLinear" "toLinearCnstr?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Nat" "simpCnstrPos?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Simp"	definition	incomparable: the limit is reached	"Lean" "Meta" "Simp" "Arith" "Nat" "simpCnstrPos?"	0	0
+both	"Lean" "Meta" "Simp" "Arith" "Nat" "simpExpr?"	"Lean" "Meta" "Tactic" "Simp" "Arith" "Nat" "Simp"	definition	incomparable: the limit is reached	"Lean" "Meta" "Simp" "Arith" "Nat" "simpExpr?"	0	0
+both	"Lean" "Meta" "Simp" "Simprocs" "add"	"Lean" "Meta" "Tactic" "Simp" "Simproc"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "Simp" "dischargeEqnThmHypothesis?"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	convertible	"Lean" "Meta" "Simp" "dischargeEqnThmHypothesis?"	0	0
+both	"Lean" "Meta" "Simp" "dischargeRfl"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	convertible	"Lean" "Meta" "Simp" "dischargeRfl"	0	0
+both	"Lean" "Meta" "Simp" "sevalGround"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "Simp" "simpGround"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "Simp" "simpMatch"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "Simp" "simpMatchCore"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	different	"Lean" "Meta" "Simp" "simpMatchCore"	0	0
+both	"Lean" "Meta" "SimpTheorems" "lemmaNames"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Meta.SimpTheorems.lemmaNames' has type   Lean.Meta.SimpTheorems → Lean.Meta.SimpLemmaNames but it is expected to have type   Lean.Meta.SimpTheorems → Lean.PHashSet Lean.Meta.Origin	"Lean" "Meta" "SimpTheorems" "lemmaNames"	0	0
+both	"Lean" "Meta" "SimpTheorems" "mk"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	constructor	incomparable: a constructor is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "SimpTheorems" "rec"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	recursor	incomparable: the recursor is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "SynthInstance" "Instance" "mk"	"Lean" "Meta" "SynthInstance"	constructor	incomparable: a constructor is changed	"Lean" "Meta" "SynthInstance" "Instance"	0	0
+both	"Lean" "Meta" "SynthInstance" "Instance" "rec"	"Lean" "Meta" "SynthInstance"	recursor	incomparable: the recursor is changed	"Lean" "Meta" "SynthInstance" "Instance"	0	0
+both	"Lean" "Meta" "SynthInstance" "mkGeneratorNode?"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"Lean" "Meta" "SynthInstanceCache"	"Lean" "Meta" "Basic"	type	different	"Lean" "Meta" "SynthInstanceCache"	1152	0
+both	"Lean" "Meta" "SynthInstanceCache" "rollBack"	"Lean" "Meta" "Basic"	definition	different	"Lean" "Meta" "SynthInstanceCache" "rollBack"	0	0
+both	"Lean" "Meta" "getFinValue?"	"Lean" "Meta" "LitValues"	definition	convertible	"Lean" "Meta" "getFinValue?"	0	0
+both	"Lean" "Meta" "getMVars"	"Lean" "Meta" "CollectMVars"	definition	incomparable: the type is changed	"Lean" "CollectMVars" "State"	0	0
+both	"Lean" "Meta" "getStructuralRecArgPos?"	"Lean" "Meta" "WHNF"	definition	incomparable: the opaque is changed	"Lean" "Meta" "getStructuralRecArgPos?"	0	0
+both	"Lean" "Meta" "inferType"	"Lean" "Meta" "Basic"	opaque	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	14	0
+both	"Lean" "Meta" "instInhabitedConfigWithKey" "_private_1"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "instInhabitedInstances" "default"	"Lean" "Meta" "Instances"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Instances"	0	0
+both	"Lean" "Meta" "instInhabitedSimpTheorems" "default"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: a constructor is changed	"Lean" "Meta" "SimpTheorems"	0	0
+both	"Lean" "Meta" "instMonadEnvMetaM"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"Lean" "Meta" "isInstanceCore"	"Lean" "Meta" "Instances"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Meta.Instances.instanceNames' has type   Lean.Meta.Instances → Lean.DeclKeyedMap Lean.Name Lean.Meta.InstanceEntry but it is expected to have type   Lean.Meta.Instances → Lean.PHashMap Lean.Name Lean.Meta.InstanceEntry	"Lean" "Meta" "Instances" "instanceNames"	0	0
+both	"Lean" "Meta" "isPropFormerType"	"Lean" "Meta" "InferType"	definition	different	"Lean" "Meta" "isPropFormerType"	0	0
+both	"Lean" "Meta" "isPropQuick"	"Lean" "Meta" "InferType"	definition	incomparable: the opaque is changed	"Lean" "Meta" "isPropQuick"	0	0
+both	"Lean" "Meta" "kabstract"	"Lean" "Meta" "KAbstract"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "modifyDefEqPermCache"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Cache"	0	0
+both	"Lean" "Meta" "modifyDefEqTransientCache"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Cache"	0	0
+both	"Lean" "Meta" "realizeConst"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "realizeValue"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "simpGlobalConfig"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "synthInstanceCore?"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Core.Context.isRecordingDeps' has type   Lean.Core.Context → Lean.Core.DeprecationCheck but it is expected to have type   Lean.Core.Context → Bool	"Lean" "Core" "Context" "isRecordingDeps"	0	0
+both	"Lean" "Meta" "whnf"	"Lean" "Meta" "Basic"	opaque	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	14	0
+both	"Lean" "Meta" "withAssignableSyntheticOpaque"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "withErasedFVars"	"Lean" "Meta" "Basic"	definition	different	"Lean" "Meta" "withErasedFVars"	0	0
+both	"Lean" "Meta" "withFreshCache"	"Lean" "Meta" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "Meta" "withInferTypeConfig"	"Lean" "Meta" "InferType"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "Meta" "withoutProofIrrelevance"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"Lean" "MetavarContext" "_sizeOf_1"	"Lean" "MetavarContext"	definition	incomparable: the recursor is changed	"Lean" "MetavarContext"	14	0
+both	"Lean" "MetavarContext" "addExprMVarDecl"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MetavarContext" "addLevelMVarDecl"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	10	0
+both	"Lean" "MetavarContext" "getDecl"	"Lean" "MetavarContext"	definition	convertible	"Lean" "MetavarContext" "getDecl"	12	0
+both	"Lean" "MetavarContext" "incDepth"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	10	0
+both	"Lean" "MetavarContext" "mk"	"Lean" "MetavarContext"	constructor	incomparable: a constructor is changed	"Lean" "MetavarContext"	1828	0
+both	"Lean" "MetavarContext" "rec"	"Lean" "MetavarContext"	recursor	incomparable: the recursor is changed	"Lean" "MetavarContext"	1828	0
+both	"Lean" "MetavarContext" "setMVarKind"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MetavarContext" "setMVarType"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "MetavarContext" "setMVarUserName"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"Lean" "ModuleData" "_sizeOf_1"	"Lean" "Environment"	definition	incomparable: the recursor is changed	"Lean" "ModuleData"	12	0
+both	"Lean" "ModuleData" "mk"	"Lean" "Environment"	constructor	incomparable: a constructor is changed	"Lean" "ModuleData"	2101	0
+both	"Lean" "ModuleData" "rec"	"Lean" "Environment"	recursor	incomparable: the recursor is changed	"Lean" "ModuleData"	2101	0
+both	"Lean" "Name" "hasNum" "_f"	"Init" "Meta" "Defs"	definition	convertible	"Lean" "Name" "hasNum" "_f"	0	0
+both	"Lean" "Name" "reprPrec" "_f"	"Init" "Meta" "Defs"	definition	convertible	"Lean" "Name" "reprPrec" "_f"	0	0
+both	"Lean" "PPContext" "runCoreM"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "PPContext" "runMetaM"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "ParametricAttribute" "getParamFromExt?"	"Lean" "Attributes"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "Parser" "ParserExtension" "OLeanEntry" "parser"	"Lean" "Parser" "Extension"	constructor	incomparable: a constructor is changed	"Lean" "Parser" "ParserExtension" "OLeanEntry"	0	0
+both	"Lean" "Parser" "ParserExtension" "OLeanEntry" "rec"	"Lean" "Parser" "Extension"	recursor	incomparable: the recursor is changed	"Lean" "Parser" "ParserExtension" "OLeanEntry"	0	0
+both	"Lean" "Parser" "ParserExtension" "State" "mk"	"Lean" "Parser" "Extension"	constructor	incomparable: a constructor is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "Parser" "ParserExtension" "State" "rec"	"Lean" "Parser" "Extension"	recursor	incomparable: the recursor is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "Parser" "ParserExtension" "instInhabitedState" "default"	"Lean" "Parser" "Extension"	definition	incomparable: a constructor is changed	"Lean" "Parser" "ParserExtension" "State"	0	0
+both	"Lean" "Parser" "categoryParserFnImpl"	"Lean" "Parser" "Extension"	definition	convertible	"Lean" "Parser" "categoryParserFnImpl"	0	0
+both	"Lean" "PrettyPrinter" "Formatter" "Context" "mk"	"Lean" "PrettyPrinter" "Formatter"	constructor	incomparable: a constructor is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	2	0
+both	"Lean" "PrettyPrinter" "Formatter" "Context" "rec"	"Lean" "PrettyPrinter" "Formatter"	recursor	incomparable: the recursor is changed	"Lean" "PrettyPrinter" "Formatter" "Context"	2	0
+both	"Lean" "PrettyPrinter" "Formatter" "categoryFormatterCore"	"Lean" "PrettyPrinter" "Formatter"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "PrettyPrinter" "Formatter" "pushToken"	"Lean" "PrettyPrinter" "Formatter"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "PrettyPrinter" "delabCore"	"Lean" "PrettyPrinter" "Delaborator" "Basic"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "PrettyPrinter" "format"	"Lean" "PrettyPrinter" "Formatter"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"Lean" "RecordedDeps" "mk"	"Lean" "CoreM"	constructor	incomparable: a constructor is changed	"Lean" "RecordedDeps"	1223	0
+both	"Lean" "RecordedDeps" "rec"	"Lean" "CoreM"	recursor	incomparable: the recursor is changed	"Lean" "RecordedDeps"	1223	0
+both	"Lean" "ResolveName" "resolveNamespaceUsingScope?" "_f"	"Lean" "ResolveName"	definition	convertible	"Lean" "ResolveName" "resolveNamespaceUsingScope?" "_f"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "entryDecl?"	"Lean" "ScopedEnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.ScopedEnvExtension.Descr.entryDecl?' has type   (x x_1 x_2 : Type) → Lean.ScopedEnvExtension.Descr x x_1 x_2 → Bool but it is expected to have type   (x x_1 x_2 : Type) → Lean.ScopedEnvExtension.Descr x x_1 x_2 → Option (x_1 → Lean.Name)	"Lean" "ScopedEnvExtension" "Descr" "entryDecl?"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "logWrites"	"Lean" "ScopedEnvExtension"	definition	different	"Lean" "ScopedEnvExtension" "Descr" "logWrites"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "mk"	"Lean" "ScopedEnvExtension"	constructor	incomparable: a constructor is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "rec"	"Lean" "ScopedEnvExtension"	recursor	incomparable: the recursor is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "ScopedEnvExtension" "Descr" "trackGen"	"Lean" "ScopedEnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.ScopedEnvExtension.Descr.trackGen' has type   (x x_1 x_2 : Type) → Lean.ScopedEnvExtension.Descr x x_1 x_2 → Lean.Environment → x → Lean.OLeanEntries (Option x) but it is expected to have type   (x x_1 x_2 : Type) → Lean.ScopedEnvExtension.Descr x x_1 x_2 → Bool	"Lean" "ScopedEnvExtension" "Descr" "trackGen"	0	0
+both	"Lean" "ScopedEnvExtension" "getState"	"Lean" "ScopedEnvExtension"	definition	convertible	"Lean" "ScopedEnvExtension" "getState"	0	0
+both	"Lean" "ScopedEnvExtension" "instInhabitedDescr"	"Lean" "ScopedEnvExtension"	definition	incomparable: a constructor is changed	"Lean" "ScopedEnvExtension" "Descr"	0	0
+both	"Lean" "TagAttribute" "hasTag"	"Lean" "Attributes"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "TagDeclarationExtension" "isTagged"	"Lean" "EnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "TagDeclarationExtension" "tag"	"Lean" "EnvExtension"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "addMessageContextPartial"	"Lean" "Message"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	17	0
+both	"Lean" "ensureNonAmbiguous"	"Lean" "ResolveName"	definition	convertible	"Lean" "ensureNonAmbiguous"	0	0
+both	"Lean" "finalizeImport"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"Lean" "getReducibilityStatusCore"	"Lean" "ReducibilityAttrs"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Kernel.Environment.const2ModIdx' has type   Lean.Kernel.Environment → Lean.ImportedConsts Unit but it is expected to have type   Lean.Kernel.Environment → Std.HashMap Lean.Name Lean.ModuleIdx	"Lean" "Kernel" "Environment" "const2ModIdx"	0	0
+both	"Lean" "instInhabitedMetavarContext"	"Lean" "MetavarContext"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	16	0
+both	"Lean" "instInhabitedModuleData" "default"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "ModuleData"	0	0
+both	"Lean" "isPrivateName" "_f"	"Lean" "PrivateName"	definition	different	"Lean" "isPrivateName" "_f"	10	0
+both	"Lean" "mkPrivateNameCore"	"Lean" "PrivateName"	definition	different	"Lean" "mkPrivateNameCore"	0	0
+both	"Lean" "mkUnknownIdentifierMessageCore"	"Lean" "Exception"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	10	0
+both	"Lean" "parseVersoDocString"	"Lean" "DocString" "Add"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "privatePrefix?"	"Lean" "PrivateName"	definition	different	"Lean" "privatePrefix?"	0	0
+both	"Lean" "privateToUserName"	"Lean" "PrivateName"	definition	different	"Lean" "privateToUserName"	0	0
+both	"Lean" "privateToUserName?"	"Lean" "PrivateName"	definition	different	"Lean" "privateToUserName?"	0	0
+both	"Lean" "resolveLocalName"	"Lean" "ResolveName"	definition	different	"Lean" "resolveLocalName"	0	0
+both	"Lean" "setDefHeightOverride"	"Lean" "Environment"	definition	incomparable: the limit is reached	"Lean" "setDefHeightOverride"	0	0
+both	"Lean" "throwAlreadyImported"	"Lean" "Environment"	definition	different	"Lean" "throwAlreadyImported"	0	0
+both	"Lean" "validateDefEqAttr"	"Lean" "DefEqAttrib"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "versoDocString"	"Lean" "DocString" "Add"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"Lean" "warnIfUsesSorry"	"Lean" "AddDecl"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"List" "merge" "_unary"	"Init" "Data" "List" "Sort" "Basic"	definition	convertible	"List" "merge" "_unary"	0	0
+both	"List" "mergeSort" "_unary"	"Init" "Data" "List" "Sort" "Basic"	definition	convertible	"List" "mergeSort" "_unary"	0	0
+frozen	"List" "utf8Encode"	"Init" "Prelude"	definition	equal by NatRecursion.utf8Encode	"List" "utf8Encode"	16153	2254
+rebuilt	"List" "utf8Encode"	"Init" "Prelude"	definition	equal by NatRecursion.utf8Encode	"List" "utf8Encode"	16150	2254
+both	"Nat" "bitwise" "_unary"	"Init" "Data" "Nat" "Bitwise" "Basic"	definition	convertible	"Nat" "bitwise" "_unary"	4121	681
+both	"ST"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	1785	0
+both	"ST" "Out" "casesOn"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"ST" "Out" "mk"	"Init" "System" "ST"	constructor	incomparable: a constructor is changed	"ST" "Out"	1785	0
+both	"ST" "Out" "rec"	"Init" "System" "ST"	recursor	incomparable: the recursor is changed	"ST" "Out"	1785	0
+both	"ST" "bind"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"ST" "pure"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"Std" "DTreeMap" "Internal" "Impl" "link" "_unary"	"Std" "Data" "DTreeMap" "Internal" "Operations"	definition	convertible	"Std" "DTreeMap" "Internal" "Impl" "link" "_unary"	2290	0
+both	"Std" "DTreeMap" "Internal" "Impl" "link2" "_unary"	"Std" "Data" "DTreeMap" "Internal" "Operations"	definition	convertible	"Std" "DTreeMap" "Internal" "Impl" "link2" "_unary"	2290	0
+both	"Std" "DTreeMap" "Internal" "Impl" "minKey?"	"Std" "Data" "DTreeMap" "Internal" "Queries"	definition	convertible	"Std" "DTreeMap" "Internal" "Impl" "minKey?"	0	0
+both	"String" "Slice" "Pattern" "BackwardSliceSearcher" "endsWith"	"Init" "Data" "String" "Pattern" "String"	definition	different	"String" "Slice" "Pattern" "BackwardSliceSearcher" "endsWith"	0	0
+both	"String" "Slice" "Pattern" "ForwardSliceSearcher" "startsWith"	"Init" "Data" "String" "Pattern" "String"	definition	different	"String" "Slice" "Pattern" "ForwardSliceSearcher" "startsWith"	14	0
+both	"String" "Slice" "Pattern" "Internal" "memcmpSlice"	"Init" "Data" "String" "Pattern" "Memcmp"	definition	different	"String" "Slice" "Pattern" "Internal" "memcmpSlice"	14	0
+both	"String" "Slice" "Pattern" "Internal" "memcmpStr"	"Init" "Data" "String" "Pattern" "Memcmp"	definition	different	"String" "Slice" "Pattern" "Internal" "memcmpStr"	14	0
+both	"String" "Slice" "Pos" "get!"	"Init" "Data" "String" "Basic"	definition	incomparable: the limit is reached	"String" "Slice" "Pos" "get!"	0	0
+both	"String" "Slice" "Pos" "next!"	"Init" "Data" "String" "Basic"	definition	incomparable: the limit is reached	"String" "Slice" "Pos" "next!"	0	0
+both	"String" "Slice" "Pos" "revSkipWhile" "_unary"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "Pos" "revSkipWhile" "_unary"	0	0
+both	"String" "Slice" "Pos" "skipWhile" "_unary"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "Pos" "skipWhile" "_unary"	12	0
+both	"String" "Slice" "beq"	"Init" "Data" "String" "Slice" "Basic"	definition	different	"String" "Slice" "beq"	0	0
+both	"String" "Slice" "contains"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "contains"	12	0
+both	"String" "Slice" "find?"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "find?"	0	0
+both	"String" "Slice" "pos!"	"Init" "Data" "String" "Basic"	definition	incomparable: the limit is reached	"String" "Slice" "pos!"	14	0
+both	"String" "Slice" "posGE" "_unary"	"Init" "Data" "String" "FindPos"	definition	convertible	"String" "Slice" "posGE" "_unary"	0	0
+both	"String" "Slice" "replace"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "replace"	0	0
+both	"String" "Slice" "revFind?"	"Init" "Data" "String" "Slice" "Pattern"	definition	convertible	"String" "Slice" "revFind?"	0	0
+both	"String" "Slice" "slice!"	"Init" "Data" "String" "Basic"	definition	convertible	"String" "Slice" "slice!"	0	0
+both	"String" "Slice" "toNat!"	"Init" "Data" "String" "Slice" "Numeric"	definition	convertible	"String" "Slice" "toNat!"	0	0
+both	"String" "push"	"Init" "Data" "String" "Bootstrap"	definition	convertible	"String" "push"	1230	404
+both	"String" "splitOnAux" "_unary"	"Init" "Data" "String" "Legacy"	definition	convertible	"String" "splitOnAux" "_unary"	0	0
+both	"String" "toList"	"Init" "Data" "String" "Basic"	definition	different	"String" "toList"	17	0
+both	"Substring" "Raw" "takeRightWhileAux"	"Init" "Data" "String" "Substring"	definition	convertible	"Substring" "Raw" "takeRightWhileAux"	0	0
+both	"Substring" "Raw" "takeWhileAux"	"Init" "Data" "String" "Substring"	definition	convertible	"Substring" "Raw" "takeWhileAux"	0	0
+both	"Substring" "Raw" "toName"	"Init" "Meta" "Defs"	definition	different	"Substring" "Raw" "toName"	0	0
+frozen	"WellFounded" "fixF"	"Init" "WF"	definition	different	"WellFounded" "fixF"	24	0
+rebuilt	"WellFounded" "fixF"	"Init" "WF"	definition	different	"WellFounded" "fixF"	22	0
+both	"_private" "Cleap" "Bridge" "GraphGenPair" 0 "Cleap" "Bridge" "GraphGenPair" "initFn" "_@" "Cleap" "Bridge" "GraphGenPair" 417010557 "_hygCtx" "_hyg" 2	"Cleap" "Bridge" "GraphGenPair"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 3049686963 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 4039741316 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 439624484 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Cleap" "Meta" "Capability" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "Capability" 833436074 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "Capability"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Cleap" "Meta" "NegClaim" 0 "Cleap" "Meta" "initFn" "_@" "Cleap" "Meta" "NegClaim" 4029303678 "_hygCtx" "_hyg" 2	"Cleap" "Meta" "NegClaim"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qpartition" "loop" "_unary"	"Init" "Data" "Array" "QSort" "Basic"	definition	convertible	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qpartition" "loop" "_unary"	3	0
+both	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qsort" "sort" "_unary"	"Init" "Data" "Array" "QSort" "Basic"	definition	convertible	"_private" "Init" "Data" "Array" "QSort" "Basic" 0 "Array" "qsort" "sort" "_unary"	3	0
+both	"_private" "Init" "Data" "Nat" "Power2" "Basic" 0 "Nat" "nextPowerOfTwo" "go" "_unary"	"Init" "Data" "Nat" "Power2" "Basic"	definition	convertible	"_private" "Init" "Data" "Nat" "Power2" "Basic" 0 "Nat" "nextPowerOfTwo" "go" "_unary"	2262	0
+both	"_private" "Init" "Data" "Range" "Basic" 0 "Std" "Legacy" "Range" "forIn'" "loop" "_unary"	"Init" "Data" "Range" "Basic"	definition	convertible	"_private" "Init" "Data" "Range" "Basic" 0 "Std" "Legacy" "Range" "forIn'" "loop" "_unary"	0	0
+both	"_private" "Init" "Data" "String" "Extra" 0 "String" "crlfToLf" "go" "_unary"	"Init" "Data" "String" "Extra"	definition	convertible	"_private" "Init" "Data" "String" "Extra" 0 "String" "crlfToLf" "go" "_unary"	0	0
+both	"_private" "Init" "Data" "String" "Extra" 0 "String" "findLeadingSpacesSize" "consumeSpaces" "_mutual"	"Init" "Data" "String" "Extra"	definition	different	"_private" "Init" "Data" "String" "Extra" 0 "String" "findLeadingSpacesSize" "consumeSpaces" "_mutual"	0	0
+both	"_private" "Init" "Data" "String" "Extra" 0 "String" "removeNumLeadingSpaces" "consumeSpaces" "_mutual"	"Init" "Data" "String" "Extra"	definition	different	"_private" "Init" "Data" "String" "Extra" 0 "String" "removeNumLeadingSpaces" "consumeSpaces" "_mutual"	0	0
+both	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "computeDistance" "_unary"	"Init" "Data" "String" "Pattern" "String"	definition	convertible	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "computeDistance" "_unary"	0	0
+both	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "go" "_unary"	"Init" "Data" "String" "Pattern" "String"	definition	convertible	"_private" "Init" "Data" "String" "Pattern" "String" 0 "String" "Slice" "Pattern" "ForwardSliceSearcher" "buildTable" "go" "_unary"	0	0
+both	"_private" "Init" "Data" "Vector" "Basic" 0 "Vector" "mapM" "go" "_unary"	"Init" "Data" "Vector" "Basic"	definition	convertible	"_private" "Init" "Data" "Vector" "Basic" 0 "Vector" "mapM" "go" "_unary"	0	0
+both	"_private" "Init" "System" "IO" 0 "BaseIO" "toEIO" "match_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"_private" "Init" "System" "IO" 0 "EIO" "toBaseIO" "match_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"_private" "Init" "System" "ST" 0 "EST" "bind" "match_1"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	22	0
+both	"_private" "Init" "System" "ST" 0 "ST" "bind" "match_1"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	17	0
+both	"_private" "Init" "System" "ST" 0 "runST" "match_1"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	16	0
+both	"_private" "Lean" "AddDecl" 0 "Lean" "Environment" "addDeclAux"	"Lean" "AddDecl"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.find?' x✝.constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.Name → Option Lean.ConstantInfo	"Lean" "Kernel" "Environment" "find?"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "Core" "withConsistentCtx"	"Lean" "CoreM"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "Core" "withCurrHeartbeatsImp"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "compileDecls" "doCompile"	"Lean" "CoreM"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "CoreM" 0 "Lean" "recordOptionAccess"	"Lean" "CoreM"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Core.Context.isRecordingDeps' has type   Lean.Core.Context → Lean.Core.DeprecationCheck but it is expected to have type   Lean.Core.Context → Bool	"Lean" "Core" "Context" "isRecordingDeps"	0	0
+both	"_private" "Lean" "Data" "RArray" 0 "Lean" "RArray" "ofFn" "go" "_unary"	"Lean" "Data" "RArray"	definition	convertible	"_private" "Lean" "Data" "RArray" 0 "Lean" "RArray" "ofFn" "go" "_unary"	0	0
+both	"_private" "Lean" "DocString" "Add" 0 "Lean" "execVersoBlocks"	"Lean" "DocString" "Add"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Elab" "Command" 0 "Lean" "Elab" "Command" "mkTermContext"	"Lean" "Elab" "Command"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"_private" "Lean" "Elab" "Command" 0 "Lean" "Elab" "Command" "runCore"	"Lean" "Elab" "Command"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Elab" "Command" 0 "Lean" "liftCommandElabMCore"	"Lean" "Elab" "Command"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Elab" "DocString" 0 "Lean" "Doc" "DocM" "exec" "buildContext"	"Lean" "Elab" "DocString"	definition	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "EqnsUtils" 0 "Lean" "Elab" "Eqns" "deltaLHS" "match_1"	"Lean" "Elab" "PreDefinition" "EqnsUtils"	definition	different	"_private" "Lean" "Elab" "PreDefinition" "EqnsUtils" 0 "Lean" "Elab" "Eqns" "deltaLHS" "match_1"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Main" 0 "Lean" "Elab" "getMVarsAtPreDef"	"Lean" "Elab" "PreDefinition" "Main"	definition	incomparable: the type is changed	"Lean" "CollectMVars" "State"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "MkInhabitant" 0 "Lean" "Elab" "withInhabitedInstances" "go" "_unary"	"Lean" "Elab" "PreDefinition" "MkInhabitant"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "FindRecArg" 0 "Lean" "Elab" "Structural" "allCombinations" "go" "_unary"	"Lean" "Elab" "PreDefinition" "Structural" "FindRecArg"	definition	convertible	"_private" "Lean" "Elab" "PreDefinition" "Structural" "FindRecArg" 0 "Lean" "Elab" "Structural" "allCombinations" "go" "_unary"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "IndPred" 0 "Lean" "Elab" "Structural" "withFunTypes" "go" "_unary"	"Lean" "Elab" "PreDefinition" "Structural" "IndPred"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "Main" 0 "Lean" "Elab" "Structural" "elimMutualRecursion"	"Lean" "Elab" "PreDefinition" "Structural" "Main"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	"Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding"	opaque	incomparable: the opaque is changed	"_private" "Lean" "Elab" "PreDefinition" "Structural" "SmartUnfolding" 0 "Lean" "Elab" "Structural" "addSmartUnfoldingDefAux" "visit"	0	0
+both	"_private" "Lean" "Elab" "PreDefinition" "TerminationMeasure" 0 "Lean" "Elab" "TerminationMeasure" "delab" "go" "_unary"	"Lean" "Elab" "PreDefinition" "TerminationMeasure"	definition	convertible	"_private" "Lean" "Elab" "PreDefinition" "TerminationMeasure" 0 "Lean" "Elab" "TerminationMeasure" "delab" "go" "_unary"	0	0
+both	"_private" "Lean" "Elab" "SyntheticMVars" 0 "Lean" "Elab" "Term" "withSynthesizeImp"	"Lean" "Elab" "SyntheticMVars"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore"	"Lean" "Elab" "Term" "TermElabM"	definition	incomparable: a constructor is changed	"Lean" "Elab" "Term" "Context"	0	0
+both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_1"	"Lean" "Elab" "Term" "TermElabM"	definition	different	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_1"	0	0
+both	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_3"	"Lean" "Elab" "Term" "TermElabM"	definition	different	"_private" "Lean" "Elab" "Term" "TermElabM" 0 "Lean" "Elab" "Term" "applyAttributesCore" "match_3"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "AsyncConsts" "add"	"Lean" "Environment"	definition	different	"_private" "Lean" "Environment" 0 "Lean" "AsyncConsts" "add"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "modifyStateCore"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "panicUnloggedWrite"	"Lean" "Environment"	definition	incomparable: the limit is reached	"_private" "Lean" "Environment" 0 "Lean" "EnvExtension" "panicUnloggedWrite"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "mk"	"Lean" "Environment"	constructor	incomparable: a constructor is changed	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "rec"	"Lean" "Environment"	recursor	incomparable: the recursor is changed	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "replayKernel"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline._private.Lean.Environment.0.Lean.Environment.RealizeConstResult.replayKernel' has type   Lean.Environment.RealizeConstResult✝ →     Bool → Lean.Kernel.Environment → Task (Except Lean.Kernel.Exception Lean.Kernel.Environment) but it is expected to have type   Lean.Environment.RealizeConstResult✝ →     Lean.Kernel.Environment → Task (Except Lean.Kernel.Exception Lean.Kernel.Environment)	"_private" "Lean" "Environment" 0 "Lean" "Environment" "RealizeConstResult" "replayKernel"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	"Lean" "Environment"	definition	incomparable: the baseline's isn't accepted here: (kernel) application type mismatch   Lean.SMap.map₂ (x✝².base.get x✝²).constants argument has type   Lean.ConstMap but function has type   Lean.SMap Lean.Name Lean.ConstantInfo → Lean.PHashMap Lean.Name Lean.ConstantInfo	"_private" "Lean" "Environment" 0 "Lean" "Environment" "findAsyncCore?"	12	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "instTypeNameRealizeConstKey"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"_private" "Lean" "Environment" 0 "Lean" "Environment" "inst" "_@" "Lean" "Environment" 2952203382 "_hygCtx" "_hyg" 53	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "instTypeNameRealizeConstResult"	"Lean" "Environment"	definition	incomparable: the opaque is gone	"_private" "Lean" "Environment" 0 "Lean" "Environment" "inst" "_@" "Lean" "Environment" 2375967707 "_hygCtx" "_hyg" 33	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "mkFallbackConstInfo"	"Lean" "Environment"	definition	incomparable: the limit is reached	"_private" "Lean" "Environment" 0 "Lean" "Environment" "mkFallbackConstInfo"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel" "unsafe_impl_2"	"Lean" "Environment"	opaque	convertible	"_private" "Lean" "Environment" 0 "Lean" "Environment" "replayConsts" "replayKernel" "unsafe_impl_2"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Kernel" "Environment" "add"	"Lean" "Environment"	definition	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "Kernel" "Environment" "mk"	"Lean" "Environment"	constructor	incomparable: a constructor is changed	"Lean" "Kernel" "Environment"	2101	0
+both	"_private" "Lean" "Environment" 0 "Lean" "setImportedIREntries" "unsafe_impl_2"	"Lean" "Environment"	opaque	convertible	"_private" "Lean" "Environment" 0 "Lean" "setImportedIREntries" "unsafe_impl_2"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo"	"Lean" "Environment"	definition	different	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo"	0	0
+both	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo" "isPropCheap"	"Lean" "Environment"	definition	different	"_private" "Lean" "Environment" 0 "Lean" "subsumesInfo" "isPropCheap"	0	0
+both	"_private" "Lean" "Expr" 0 "Lean" "Expr" "appArg" "match_1"	"Lean" "Expr"	definition	convertible	"_private" "Lean" "Expr" 0 "Lean" "Expr" "appArg" "match_1"	0	0
+both	"_private" "Lean" "Expr" 0 "Lean" "Expr" "getAppArgsN" "loop" "_f"	"Lean" "Expr"	definition	incomparable: the limit is reached	"_private" "Lean" "Expr" 0 "Lean" "Expr" "getAppArgsN" "loop" "_f"	0	0
+both	"_private" "Lean" "Expr" 0 "Lean" "mkAppRangeAux" "_unary"	"Lean" "Expr"	definition	convertible	"_private" "Lean" "Expr" 0 "Lean" "mkAppRangeAux" "_unary"	0	0
+both	"_private" "Lean" "Message" 0 "Lean" "Kernel" "Exception" "mkCtx"	"Lean" "Message"	definition	incomparable: a constructor is changed	"Lean" "MetavarContext"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "casesOn"	"Lean" "Meta" "ArgsPacker"	opaque	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain" "go"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "mkCodomain" "go" "_unary"	"Lean" "Meta" "ArgsPacker"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "unpackType"	"Lean" "Meta" "ArgsPacker"	opaque	different	"_private" "Lean" "Meta" "ArgsPacker" 0 "Lean" "Meta" "ArgsPacker" "Mutual" "unpackType"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "setSynthCache" "unsafe_impl_2"	"Lean" "Meta" "Basic"	opaque	incomparable: the opaque is changed	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "setSynthCache" "unsafe_impl_2"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "synthCache" "unsafe_impl_2"	"Lean" "Meta" "Basic"	opaque	incomparable: the opaque is changed	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Environment" "synthCache" "unsafe_impl_2"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "Config" "toKey"	"Lean" "Meta" "Basic"	definition	different	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "Config" "toKey"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "SynthInstanceCache" "rollBack" "match_1"	"Lean" "Meta" "Basic"	definition	different	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "SynthInstanceCache" "rollBack" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "approxDefEqImp"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "modifyInferTypeCache" "match_1"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Cache"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "realizeConst" "realizeAndReport"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "Basic" 0 "Lean" "Meta" "realizeValue" "realizeAndReport"	"Lean" "Meta" "Basic"	definition	incomparable: a constructor is changed	"Lean" "Core" "Context"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "createNodes"	"Lean" "Meta" "DiscrTree" "Basic"	definition	incomparable: the opaque is changed	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "createNodes"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "insertAux"	"Lean" "Meta" "DiscrTree" "Basic"	definition	incomparable: the opaque is changed	"_private" "Lean" "Meta" "DiscrTree" "Basic" 0 "Lean" "Meta" "DiscrTree" "insertAux"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchCore"	"Lean" "Meta" "DiscrTree" "Main"	definition	convertible	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchCore"	0	0
+both	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchLoop"	"Lean" "Meta" "DiscrTree" "Main"	definition	incomparable: the opaque is changed	"_private" "Lean" "Meta" "DiscrTree" "Main" 0 "Lean" "Meta" "DiscrTree" "getMatchLoop"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core"	"Lean" "Meta" "Eqns"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getEqnsFor?Core" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getUnfoldEqnFor?" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "getUnfoldEqnFor?" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "mkSimpleEqThm" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "mkSimpleEqThm" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "shouldGenerateEqnThms" "match_1"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "shouldGenerateEqnThms" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "withEqnOptions" "match_3"	"Lean" "Meta" "Eqns"	definition	convertible	"_private" "Lean" "Meta" "Eqns" 0 "Lean" "Meta" "withEqnOptions" "match_3"	0	0
+both	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "checkFunInfoCache"	"Lean" "Meta" "FunInfo"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "instTypeNameFunInfoEnvCacheKey"	"Lean" "Meta" "FunInfo"	definition	incomparable: the opaque is gone	"_private" "Lean" "Meta" "FunInfo" 0 "Lean" "Meta" "inst" "_@" "Lean" "Meta" "FunInfo" 117766202 "_hygCtx" "_hyg" 65	0	0
+both	"_private" "Lean" "Meta" "KAbstract" 0 "Lean" "Meta" "kabstract" "visit"	"Lean" "Meta" "KAbstract"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "KAbstract" 0 "Lean" "Meta" "kabstract" "visit" "_f"	"Lean" "Meta" "KAbstract"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State" "mk"	"Lean" "Meta" "SynthInstance"	constructor	incomparable: a constructor is changed	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State" "rec"	"Lean" "Meta" "SynthInstance"	recursor	incomparable: the recursor is changed	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "SynthNorm" "State"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult"	"Lean" "Meta" "SynthInstance"	definition	incomparable: a constructor is changed	"Lean" "RecordedDeps"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult" "match_1"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "cacheResult" "match_1"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "checkMayHaveSideEffects"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the type is changed	"Lean" "CollectFVars" "State"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "findCachedResult?"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "panicCacheHitDiffers"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the limit is reached	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "panicCacheHitDiffers"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "preprocess"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "preprocessOutParam"	"Lean" "Meta" "SynthInstance"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceConfig"	"Lean" "Meta" "SynthInstance"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_10"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_10"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_12"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_12"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_8"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "synthInstanceCore?" "match_8"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "validEnvDeps"	"Lean" "Meta" "SynthInstance"	definition	different	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "Meta" "validEnvDeps"	0	0
+both	"_private" "Lean" "Meta" "SynthInstance" 0 "Lean" "RecordedDeps" "mergeInto"	"Lean" "Meta" "SynthInstance"	definition	incomparable: a constructor is changed	"Lean" "RecordedDeps"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Rewrite" 0 "Lean" "Meta" "Simp" "simpMatch" "match_1"	"Lean" "Meta" "Tactic" "Simp" "Rewrite"	definition	different	"_private" "Lean" "Meta" "Tactic" "Simp" "Rewrite" 0 "Lean" "Meta" "Simp" "simpMatch" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "SimpTheorems" "addSimpTheorem" "updateLemmaNames"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	different	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "SimpTheorems" "addSimpTheorem" "updateLemmaNames"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "eraseIfExists"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the baseline's isn't accepted here: (kernel) declaration type mismatch, 'Baseline.Lean.Meta.SimpTheorems.lemmaNames' has type   Lean.Meta.SimpTheorems → Lean.Meta.SimpLemmaNames but it is expected to have type   Lean.Meta.SimpTheorems → Lean.PHashSet Lean.Meta.Origin	"Lean" "Meta" "SimpTheorems" "lemmaNames"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "SimpTheorems" 0 "Lean" "Meta" "mkSimpTheoremCore"	"Lean" "Meta" "Tactic" "Simp" "SimpTheorems"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Simproc" 0 "Lean" "Meta" "Simp" "Simprocs" "add" "match_1"	"Lean" "Meta" "Tactic" "Simp" "Simproc"	definition	different	"_private" "Lean" "Meta" "Tactic" "Simp" "Simproc" 0 "Lean" "Meta" "Simp" "Simprocs" "add" "match_1"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "mkIndexConfig"	"Lean" "Meta" "Tactic" "Simp" "Types"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "mkMetaConfig"	"Lean" "Meta" "Tactic" "Simp" "Types"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "Tactic" "Simp" "Types" 0 "Lean" "Meta" "Simp" "withSimpContext"	"Lean" "Meta" "Tactic" "Simp" "Types"	definition	incomparable: a constructor is changed	"Lean" "Meta" "Config"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "reduceRec"	"Lean" "Meta" "WHNF"	definition	incomparable: the opaque is changed	"Lean" "Meta" "whnf"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "toCtorWhenK"	"Lean" "Meta" "WHNF"	definition	incomparable: the opaque is changed	"Lean" "Meta" "inferType"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "toCtorWhenStructure"	"Lean" "Meta" "WHNF"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	0	0
+both	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "unfoldDefault"	"Lean" "Meta" "WHNF"	definition	incomparable: the limit is reached	"_private" "Lean" "Meta" "WHNF" 0 "Lean" "Meta" "unfoldDefault"	0	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "isPrivateName" "match_1"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "isPrivateName" "match_1"	10	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux"	0	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "_f"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "_f"	0	0
+both	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "match_1"	"Lean" "PrivateName"	definition	different	"_private" "Lean" "PrivateName" 0 "Lean" "privateToUserNameAux" "match_1"	0	0
+both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop"	"Lean" "ResolveName"	definition	different	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop"	0	0
+both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop" "_f"	"Lean" "ResolveName"	definition	different	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "loop" "_f"	0	0
+both	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "match_1"	"Lean" "ResolveName"	definition	different	"_private" "Lean" "ResolveName" 0 "Lean" "resolveLocalName" "match_1"	0	0
+both	"_private" "Std" "Internal" "Parsec" "String" 0 "Std" "Internal" "Parsec" "String" "skipWs"	"Std" "Internal" "Parsec" "String"	definition	convertible	"_private" "Std" "Internal" "Parsec" "String" 0 "Std" "Internal" "Parsec" "String" "skipWs"	0	0
+both	"instInhabitedEIO" "_aux_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	18	0
+both	"instMonadFinallyEIO" "_aux_1"	"Init" "System" "IO"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	10	0
+both	"instMonadFinallyEST" "match_1"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	10	0
+both	"runST"	"Init" "System" "ST"	definition	incomparable: the opaque is gone	"Void" "nonemptyType"	16	0
