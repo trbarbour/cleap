@@ -121,11 +121,11 @@ The choice looks one step ahead, so a cheap first step can lead to an expensive 
 | Old order: median / 99% / most / all | 4 / 47 / 190 / 100,590 | 18 / 336 / 450 / 30,362 | 16 / 380 / 499 / 205,972 |
 | Fewest: median / 99% / most / all | 0 / 17 / 120 / 41,428 | 9 / 33 / 59 / 9,298 | 5 / 160 / 500 / 67,824 |
 
-**The choice** reads one coefficient in each row for each unknown that is left. That is not part of the budget, and it is bounded by the rows: at most `n` × 500 for a step.
+**The choice** goes through the rows three times for each unknown that is left: for the zeros, the positive and the negative coefficients. That is not part of the budget, and it is bounded by the rows: at most 3 × `n` × 500 reads for a step.
 
 | | A to C, any | A to C, value | E |
 | --- | --- | --- | --- |
-| Coefficients read for choices: median / most | 33 / 113 | 74 / 118 | 78 / 426 |
+| Coefficients read for choices: median / most | 99 / 339 | 222 / 354 | 234 / 1,278 |
 
 **Compiled time**, in µs, one thread. "Without choosing" is the same steps in an order fixed beforehand, so the difference is the cost of the choice:
 

@@ -71,6 +71,24 @@ def read(where: Path, pattern: str) -> tuple[list[Line], Counter]:
     return out, kinds
 
 
+def complete(where: Path) -> None:
+    """Every process ended well, and every system of every set has its one line. `peak.py` records a failure but doesn't pass it on."""
+    log = (where / "peak.log").read_text().splitlines()
+    failed = [entry for entry in log if entry.split("\t")[1:2] != ["exit 0"]]
+    assert not failed, f"these processes failed: {failed}"
+
+    def drawn(pattern: str, fields: int) -> list[tuple[str, ...]]:
+        return sorted(tuple(text.rstrip("\n").split("\t")[:fields]) for path in where.glob(pattern) for text in path.open())
+
+    sizes = {"A": 20000, "B": 20000, "C": 10000, "E": 10000}
+    requests = [tuple(text.rstrip("\n").split("\t")[:2]) for text in (HERE.parent / "m15" / "residual.tsv").open()]
+    for pattern, fields, expected in (("guards.*.out", 1, [(f"{s}:{i}",) for s, size in sizes.items() for i in range(size)]),
+                                      ("values.out", 2, requests), ("alone.out", 1, [("E:197",), ("E:338",), ("E:341",)])):
+        found = drawn(pattern, fields)
+        assert found == sorted(expected), f"{pattern}: {len(found)} systems, not the {len(expected)} expected"
+    print(f"all {len(log)} processes ended well; {sum(sizes.values())} systems and {len(requests)} requests for a value are there")
+
+
 # The independent elimination. A row is its coefficients, its constant and its multipliers, in one list.
 
 def refutes(rows: list[Guard], ls: list[int]) -> bool:
@@ -95,7 +113,8 @@ def eliminate(rows: list[Guard], choose: Callable[[list[list[int]], list[int]], 
         return f"stop:rows:-:{most}", None, (0, 0, 0), marks
     while left:
         j = choose(table, left)
-        before, looks = len(table), len(left) * len(table) if len(left) > 1 else 0
+        # the choice of the Lean program reads each coefficient three times: is it zero, positive, negative
+        before, looks = len(table), 3 * len(left) * len(table) if len(left) > 1 else 0
         if len(left) == 1:
             # the row that bounds most, the first of them: compare k/|c| by products
             keep = [r for r in table if r[j] == 0]
@@ -212,6 +231,7 @@ def any_order(lines: list[Line]) -> None:
 
 def main() -> None:
     where = Path(sys.argv[1])
+    complete(where)
     lines, kinds = read(where, "guards.*.out")
     values, k = read(where, "values.out")
     lines += values

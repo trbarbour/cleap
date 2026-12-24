@@ -3,7 +3,7 @@
 #   scripts/m22/run.sh DIR    writes DIR/*.out, checks every run against an independent one, and prints the counts. A few minutes on 4 cores.
 # Run it after `lake build`. The systems come from the fixed seeds of step M14, so all but the times is the same in each run. Every process has a
 # limit of 6 GB on its address space, of which Lean's runtime reserves about 3 without using them, and one of 15 minutes; DIR/peak.log has
-# what was in use. `python3 scripts/m22/kernel.py DIR` then times a sample in Lean's kernel.
+# what was in use. If a process failed, or a system is missing, the summary says so and fails. `python3 scripts/m22/kernel.py DIR` then times a sample in Lean's kernel.
 set -euo pipefail
 out=$1
 here=$(cd "$(dirname "$0")" && pwd)

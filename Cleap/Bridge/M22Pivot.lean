@@ -493,7 +493,8 @@ theorem charged_le {p p' : Pivot} (hp : Picks p) (hp' : Picks p') (b b' : Budget
 /-! ## The steps that were taken -/
 
 /-- One decision: the unknown, how many were left, the rows before it, the combinations and the rows that its step needs, and how many
-coefficients the choice read, one in each row for each unknown that was left. -/
+coefficients the choice read: three in each row for each unknown that was left, since `nextRows` goes through the rows three times, for the
+zeros, the positive and the negative ones. -/
 structure Mark where
   pivot : Nat
   left : Nat
@@ -514,7 +515,7 @@ def marksBy (p : Pivot) (b : Budget) : Nat → List Nat → List FMRow → Nat �
     let cut := lastCut (i :: left) rs
     let new := combosAt i cut
     let next := countAt i (fun c => decide (c = 0)) cut + new
-    let mark : Mark := ⟨i, js.length + 1, rs.length, new, next, if js.isEmpty then 0 else (js.length + 1) * rs.length⟩
+    let mark : Mark := ⟨i, js.length + 1, rs.length, new, next, if js.isEmpty then 0 else 3 * (js.length + 1) * rs.length⟩
     if b.combos < used + new || b.rows < next then [mark]
     else
       let rs' := fmStep i cut
