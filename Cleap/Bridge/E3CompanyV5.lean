@@ -25,6 +25,7 @@ import Cleap.Tests.TraceCount
 import Cleap.Tests.TraceReader
 import Cleap.Tests.GeneratedTrace
 import Cleap.Tests.BagObserve
+import Cleap.Tests.M19Tests
 import Cleap.Tests.REP16Cases
 import Cleap.Tests.REP16Needed
 import Cleap.Tests.REP2Labels
@@ -33,6 +34,7 @@ import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP6Match
 import Cleap.Tests.REP10Branch
+import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.REP5Calibration

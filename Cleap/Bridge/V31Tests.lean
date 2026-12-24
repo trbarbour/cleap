@@ -17,7 +17,8 @@ namespace Cleap.Bridge.V31Tests
 
 open Lean Meta Elab
 open Cleap.Bridge.V23Term
-open Cleap.Bridge.V24Decide (Subject Found decideUnit oblType stated)
+open Cleap.Bridge.V24Decide (Subject Found decideUnit stated)
+open Cleap.Bridge.V33Before (oblType)
 open Cleap.Bridge.V26Tests (same bound0 sameUnit declare)
 open Cleap.Bridge.V30Tests (Edit edited predicate boxed inBox boxedMatcher exchanged newer reading)
 open Cleap.Bridge.V31Check
@@ -261,9 +262,8 @@ info: a newer instance, in scope for the level alone, by the unchanged unit's th
   neither, direct, templates, both: refused by the comparison: the arm written for `List.L.choice` is not the one in `same.G`.
 ---
 info: a newer instance, in scope for the validator alone, by the unchanged unit's theorem
-  current: refused by the class's own checks: outside the class: the occurrences of `same.G` cannot be read: its matcher `same.M1.L` may run a continuation otherwise than once: `same.M1.G
+  current, templates, both: accepted, sites 0 1r 2r
   neither, direct: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `same.M1.G`.
-  templates, both: accepted, sites 0 1r 2r
 ---
 info: the lifter's unit, by the unchanged unit's theorem
   current, neither, direct, templates, both: accepted, sites 0 1r 2r
@@ -293,10 +293,11 @@ info: another instance in a call, by the unchanged unit's theorem
 
 /-! ## The matcher's own check
 
-**Production accepts the units of this section, and shouldn't.** Its check of the matcher is a comparison with
-`V20Filter.IsCaseBoolG` at lists. That class takes the instance for lists as an argument, and `V21Read.checkMatcher`
-has Lean find one where the check runs. So a newer instance is on both sides there too. The check of the level isn't
-like that: `IsFilterG` has the instance in its own text, and it is what refuses the unit after a newer instance alone.
+**Production accepted the units of this section until step V33, and shouldn't have.** Its check of the matcher is a
+comparison with `V20Filter.IsCaseBoolG` at lists. That class takes the instance for lists as an argument, and
+`V21Read.checkMatcher` had Lean find one where the check ran. So a newer instance was on both sides there too. It names
+KicsLean's now. The check of the level was never like that: `IsFilterG` has the instance in its own text, and it is
+what refuses the unit after a newer instance alone.
 Here a macro gives the level's three arms with calls KicsLean's instance, and leaves the matcher the newer one. -/
 
 /-- In every application of a choice or a guard that mentions the level of `same`, and in every narrowed list,
@@ -316,11 +317,13 @@ def sparing : String := "open Lean in
 
 /--
 info: a newer instance for the matcher, and KicsLean's for the level, by the unchanged unit's theorem
-  current, neither, direct: accepted, sites 0 1r 2r
+  current: refused by the class's own checks: outside the class: the occurrences of `same.G` cannot be read: its matcher `same.M1.L` may run a continuation otherwise than once: `same.M1.G
+  neither, direct: accepted, sites 0 1r 2r
   templates, both: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `same.M1.G`.
 ---
 info: the lifter's unit, likewise, by the unchanged unit's theorem
-  current, neither, direct: accepted, sites 0 1r 2r
+  current: refused by the class's own checks: outside the class: the occurrences of `same.G` cannot be read: its matcher `same.M1.L` may run a continuation otherwise than once: `same.M1.G
+  neither, direct: accepted, sites 0 1r 2r
   templates, both: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `same.M1.G`.
 -/
 #guard_msgs in
@@ -330,7 +333,7 @@ info: the lifter's unit, likewise, by the unchanged unit's theorem
   unit b "the lifter's unit, likewise" (newer :: sparing :: lifters) (recorded := true)
 
 /-- `V21Read.checkMatcher`'s comparison of the matcher's level, with the instance for lists given: `none` where Lean
-is to find it. Whether it passes. -/
+is to find it, as it was before step V33. Whether it passes. -/
 def matcherPasses (inst : Option Expr) : MetaM Bool := do
   withLocalDeclD `α (mkSort 1) fun α => do
     withLocalDecl `inst .instImplicit (mkApp (mkConst ``KicsLean.NonDet) α) fun i => do
@@ -375,16 +378,16 @@ info: a choice that means another, by the unchanged unit's theorem
   templates, both: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `same.M1.G`.
 ---
 info: a choice that means another, for the validator alone, by the unchanged unit's theorem
-  current, neither, direct: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `same.M1.G`.
-  templates, both: accepted, sites 0 1r 2r
+  current, templates, both: accepted, sites 0 1r 2r
+  neither, direct: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `same.M1.G`.
 ---
 info: a sum that means a successor, by the unchanged unit's theorem
-  current, neither, direct: accepted, sites 0 1r 2r
-  templates, both: refused by the comparison: the arm written for `Nat.succ` is not the one in `same.M1.L`.
+  current, templates, both: refused by the comparison: the arm written for `Nat.succ` is not the one in `same.M1.L`.
+  neither, direct: accepted, sites 0 1r 2r
 ---
 info: a sum that means a successor, for the validator alone, by the unchanged unit's theorem
-  current, neither, direct: refused by the comparison: the arm written for `Nat.succ` is not the one in `same.M1.L`.
-  templates, both: accepted, sites 0 1r 2r
+  current, templates, both: accepted, sites 0 1r 2r
+  neither, direct: refused by the comparison: the arm written for `Nat.succ` is not the one in `same.M1.L`.
 -/
 #guard_msgs in
 #eval show MetaM Unit from do
@@ -445,11 +448,13 @@ info: two calls at one site, and an obligation about another unit, by `List.filt
   direct, both: refused by the direct obligation: its fuel function is `Function.const (Nat → KicsLean.Supply → V20Filter.Pred α✝ → List.L α✝ → List.L α✝) List.filter.L same.L`
 ---
 info: an obligation about another unit, by `List.filter.occObl`
-  current, neither, templates: accepted, sites 0 1r 2r
+  current: refused by the evidence: `same.occObl` has another type than this unit's
+  neither, templates: accepted, sites 0 1r 2r
   direct, both: refused by the direct obligation: its fuel function is `Function.const (Nat → KicsLean.Supply → V20Filter.Pred α✝ → List.L α✝ → List.L α✝) List.filter.L same.L`
 ---
 info: the lifter's unit, and an obligation about another, by `List.filter.occObl`
-  current, neither, templates: accepted, sites 0 1r 2r
+  current: refused by the evidence: `same.occObl` has another type than this unit's
+  neither, templates: accepted, sites 0 1r 2r
   direct, both: refused by the direct obligation: its fuel function is `Function.const (Nat → KicsLean.Supply → (KicsLean.Supply → α✝ → Bool.L) → List.L α✝ → List.L α✝) List.filter.L same.L`
 -/
 #guard_msgs in
@@ -648,20 +653,20 @@ info: the theorem of an imported unit
   current, neither, direct, templates, both: refused by the evidence: `Cleap.Bridge.V23Lams.reject.occObl` has another type than this unit's
 ---
 info: an imported unit, after a newer instance
-  current: refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V23Lams.reject.G` cannot be read: its matcher `Cleap.Bridge.V23Lams.reject.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V23Lams.reject.M1.G
+  current, templates, both: accepted, sites 0 1r 2r
   neither, direct: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V23Lams.reject.M1.G`.
-  templates, both: accepted, sites 0 1r 2r
 ---
 info: an imported unit, after a choice that means another
-  current, neither, direct: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V23Lams.reject.M1.G`.
-  templates, both: accepted, sites 0 1r 2r
+  current, templates, both: accepted, sites 0 1r 2r
+  neither, direct: refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V23Lams.reject.M1.G`.
 ---
 info: an imported unit, after a sum that means a successor
-  current, neither, direct: refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V23Lams.reject.M1.L`.
-  templates, both: accepted, sites 0 1r 2r
+  current, templates, both: accepted, sites 0 1r 2r
+  neither, direct: refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V23Lams.reject.M1.L`.
 ---
 info: an imported unit, after an obligation about another unit
-  current, neither, templates: refused by the evidence: `Cleap.Bridge.V23Lams.reject.occObl` has another type than this unit's
+  current: accepted, sites 0 1r 2r
+  neither, templates: refused by the evidence: `Cleap.Bridge.V23Lams.reject.occObl` has another type than this unit's
   direct, both: refused by the direct obligation: its fuel function is `Function.const (Nat → KicsLean.Supply → (KicsLean.Supply → α✝ → Bool.L) → List.L α✝ → List.L α✝) List.filter.L
 -/
 #guard_msgs in
@@ -777,7 +782,7 @@ info: ["a template", "`Cleap.Bridge.V31Check.firstLine` is not a definition of `
 #guard_msgs in
 #eval show MetaM _ from do
   [``V31Templates.levelNil, ``V31Check.firstLine, `Cleap.Bridge.V31Templates.other].mapM fun n => do
-    try discard <| V31Write.template n; return "a template" catch e => return ← e.toMessageData.toString
+    try discard <| V33Statement.template n; return "a template" catch e => return ← e.toMessageData.toString
 
 /-- `e` with other universe arguments for constant `c`. -/
 def raised (c : Name) (e : Expr) : Expr := e.replace fun
