@@ -6,14 +6,14 @@
 
 **Nothing that runs by default has changed.** The list of decisions and today's strict `join` are still the reference and the default. A client can now name another store and another `join`, and Agda proves that it gets the same answers, in the same order, with the same status and the same certificate.
 
-**One plan should change.** Tim agreed on 24 December that the runtime's own `join` should wait. CA13A has since found that its memory can grow with the square of the number of answers, and has a stream that avoids this. Astra's review through #553 (section 1) advises to keep the runtime's `join` strict, and I recommend the same: the waiting one is offered by name, as now. The change of plan is Tim's to make.
+**The runtime's `join` stays strict.** Tim agreed on 24 December that it should wait. CA13A then found that the waiting one can take memory that grows with the square of the number of answers. Astra's review through #553 advised to keep the strict one, and Tim accepted that the same day, "so long as we know it is safe". Section 4 has the evidence. In short: the strict `join` returns the same outcome (proved), and every search ends (by Agda's termination check). On paths of a million choices neither `join` ran out of stack or memory. **But a strict search always does all of its work**, so a client that wants only a first answer from a very large search should name the waiting `join`.
 
 ## 2. The decision table
 
 | Subject | State after these changes | Gain | Cost | Recommendation | To go back |
 | --- | --- | --- | --- | --- | --- |
 | **Interface.** The smaller certificate `Answers`, in modules apart from the search | In use. `check.sh` refuses a search below it | A client reads answers without the search or the bridge | One more record to keep up to date, `interface-imports.txt` | Keep | Revert change 2. Clients' imports still hold |
-| **Join.** The runtime's own | Strict, as before | | | **Leave it strict**, as the review advises. This replaces the earlier plan | Nothing to do |
+| **Join.** The runtime's own | Strict, as before | | | **Decided by Tim: it stays strict**, on the evidence in section 4. This replaces the earlier plan | Nothing to do |
 | **Join.** The waiting one, by name | `CA11J.Engines` | First answer of `triangle 128` with 0.13 MB allocated and not 21. After a cheap cut the status in 5 ms and not 84 | All answers and then the status: 88 MB and not 36 with 2^18 answers; on a chain to the left 48 MB and not 0.4 with 2,000 choices | Offer it for a first answer, or for the status alone (the review agrees) | The client names `reference` |
 | **Stream** that ends with its status (CA13A) | Not in this step | All answers and then the status with 0.04 MB. A third of the time on a full tree, about the same as strict on `upTo 600` | The status alone needs the whole search | Offer it beside the outcome, for clients that read all answers and want the status last. The review advises the same. A change of its own | It is a module of its own |
 | **Store.** Compressed paths | By name | `upTo 1500` in 164 ms and not 6,176. Never much slower than the list on generated programs | A module of about 100 lines and its proofs. Up to 15% slower than the plain trie on some shapes | Use it where speed matters. The list stays the reference | The client names `list` |
@@ -24,12 +24,38 @@ The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA1
 
 ## 3. What is left for Tim
 
-1. **The runtime's `join`:** strict for good, with the waiting one by name (recommended), or waiting for everyone as planned before. The second is one line, `agda/ca11b/2-join.patch`.
-2. **The stream as a second interface in the study.** Recommended, after CA13A has landed.
+**The stream as a second interface in the study.** Recommended, after CA13A has landed.
 
-Neither blocks other work. No default engine, pin or foundational policy changes with this step.
+It doesn't block other work. No default engine, pin or foundational policy changes with this step.
 
-## 4. What the shared examples now catch
+## 4. Is the strict `join` a safe default?
+
+**Results: proved.** `CA10C.Postponed.same-search` says that the waiting search returns what `Kics.Runtime.search` returns, for every finite tree, every fuel and every set of earlier decisions. That is the runtime's own search with its own `join`, and no copy. Both return one ordered list of answers and one status, so order, repeated answers and cuts agree too. `CA10J.Agreement.one-outcome` and `CA11J.Certified.as-runtime` extend this to the other stores.
+
+**Termination: from Agda's check, with no separate theorem.** `Tree` is an inductive type, so each tree is finite, and `search` recurses on a part of the tree. Agda accepts it with `--safe`, which allows no exception to its termination check. So with either `join` each search ends, at any fuel, and there is none that only the waiting one finishes. CA10E's `finishes` adds that some fuel is enough for each tree. How long a search takes is another matter: up to 2^fuel paths.
+
+**Stack and memory: measured** with `agda/ca11j/deep.py`. The stack is the smallest limit, among powers of two, under which the run finishes.
+
+| Tree, request | Strict: most live data, stack | Waiting: most live data, stack |
+| --- | --- | --- |
+| A million choices to the right: all answers, then the status | 117 MB, 32 MB | 177 MB, 1 MB |
+| The same, first answer | 115 MB, 32 MB, in 3.9 s | 0.1 MB, 1 MB, at once |
+| A million choices to the left: status | 496 MB, 64 MB | 493 MB, 32 MB |
+| The same, first answer | 496 MB, 64 MB | 846 MB, 32 MB |
+| A million failures on the way, to the left: the answer, then the status | 496 MB, 64 MB | 583 MB, 32 MB |
+| 10,000 choices to the left: all answers, then the status | **1.2 MB**, 1 MB | **832 MB**, 1 MB |
+| Full tree, 2^20 answers: status | 120 MB, 1 MB | 0.1 MB, 1 MB |
+| Full tree, 2^40 answers: first answer | **Stopped after 30 s** | 0.1 MB, at once |
+
+- **Stack:** the strict `join` needs up to about 64 bytes for each open choice on the path. GHC's own limit is 80% of the machine's memory, so memory runs out first.
+- **Fuel:** a fuel of 10^12 where 10,000 is enough costs nothing.
+- **The runtime's own search** was run to 10,000 choices, and behaves as its copy does. The million was reached with the plain trie, since the list would need hours there with either `join`.
+
+**What the strict `join` does cost.** It finishes the whole search, and holds all answers, before the client sees the first. A first answer from a very large search may therefore never arrive in practice, and a request for the status alone holds memory in proportion to the answers. The waiting `join` avoids both and has the worse case above. Neither is better everywhere.
+
+**What is assumed.** Agda's checker, its GHC backend, GHC and its runtime system. That compiled code uses little enough stack and memory is seen on these shapes, and not proved. Input that enters through foreign code could break the finiteness of trees. No client in the study does that.
+
+## 5. What the shared examples now catch
 
 The library had no call with three arguments, no binding that is read across another one, and no nested bindings of plain parameters. Four faults in the generator or its reader therefore passed everything that the library checks. Each is now refused by the library's own evidence:
 
@@ -42,7 +68,7 @@ The library had no call with three arguments, no binding that is read across ano
 
 A fault that the generator and the source reader make alike can only be found by a source term written by hand. So each new form of the source language should come with one, for each kind of binder.
 
-## 5. Limits
+## 6. Limits
 
 - `Search.Programs` still uses the reference. An engine is chosen in `CA11J.Engines`, by clients of the study.
 - Memory figures are seen at collections and are lower bounds.
