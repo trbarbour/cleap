@@ -8,6 +8,14 @@ module CA10C.Chains where
 open import Kics.Base
 open import Kics.Runtime
 open import Kics.Lift using (length)
+open import Agda.Builtin.Nat using (_*_; _==_; div-helper; mod-helper)
+
+infixl 7 _/_ _%_
+_/_ _%_ : Nat → Nat → Nat
+n / zero  = 0
+n / suc m = div-helper 0 m n m
+n % zero  = 0
+n % suc m = mod-helper 0 m n m
 
 -- The answers are those of `upTo`: the number of choices still to come.
 chain : List ID → Tree Nat
@@ -28,6 +36,39 @@ odd (suc d) = suc (suc (odd d))
 prefix : Nat → ID
 prefix zero    = false ∷ []
 prefix (suc d) = false ∷ true ∷ prefix d
+
+-- The query's identifiers aren't separate lists: each one is two bits before the one
+-- above it, which it shares. `nested` makes such lists, the two bits for each depth
+-- being given. All families made with it have the same cells in the same places, and
+-- differ in the bits alone. `along prefix`, `along half` and `along scattered` make
+-- each word by itself.
+Steps : Set
+Steps = Nat → Bool × Bool
+
+nested : Steps → Nat → ID → Nat → List ID
+nested p d i zero    = []
+nested p d i (suc n) = i ∷ nested p (suc d) (fst (p d) ∷ snd (p d) ∷ i) n
+
+word : Steps → Nat → ID
+word p zero    = false ∷ []
+word p (suc d) = fst (p d) ∷ snd (p d) ∷ word p d
+
+-- The query's own, by CA10C.Formula.query-chain.
+always : Steps
+always d = false , true
+
+-- `11` instead of `01` at each 400th step: later words soon differ from many earlier ones.
+sometimes : Steps
+sometimes d = (d % 400 == 399) , true
+
+-- Two bits that look random, so that two words differ after about one bit.
+mixed : Steps
+mixed d = bit x , bit (x / 2)
+  where
+  x : Nat
+  x = (d * d * d + 5 * d) % 1009
+  bit : Nat → Bool
+  bit y = y % 2 == 1
 
 -- Half of them: `0` repeated `d` times, `1`, and `0` again `d` times.
 zeros : Nat → ID

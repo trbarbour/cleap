@@ -117,6 +117,18 @@ length-scattered d = full (odd d) d
   full zero    n = refl
   full (suc l) n = cong suc (full l (fst (halve n)))
 
+length-word : (p : Steps) (d : Nat) → length (word p d) ≡ odd d
+length-word p zero    = refl
+length-word p (suc d) = cong (λ l → suc (suc l)) (length-word p d)
+
+nested-along : (p : Steps) (d n : Nat) → nested p d (word p d) n ≡ along (word p) d n
+nested-along p d zero    = refl
+nested-along p d (suc n) = cong (word p d ∷_) (nested-along p (suc d) n)
+
+-- Whatever the bits are.
+nested-outcome : (p : Steps) (f n : Nat) → search f [] (chain (nested p 0 (false ∷ []) n)) ≡ countdown f n
+nested-outcome p f n = trans (cong (λ is → search f [] (chain is)) (nested-along p 0 n)) (Family.outcome-of (word p) (length-word p) f n)
+
 module Prefix    = Family prefix length-prefix
 module Half      = Family half length-half
 module Scattered = Family scattered length-scattered

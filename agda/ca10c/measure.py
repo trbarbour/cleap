@@ -21,8 +21,9 @@ from counts import FAMILIES, count
 SIZES = (0, 1, 100, 300, 600, 900, 1200, 1500)
 LIMIT_SECONDS = 120
 HEAP = "-M4g"
-FAMILY_SIZES = (600, 900, 1200, 1500)
-CALIBRATION = ("lpv 600 600", "lpv 900 900")    # the only runs that the prediction may use, with the matching `u` runs
+FAMILY_SIZES = (600, 900, 1200, 1500)        # families whose words share their ends, as the query's do
+SEPARATE_SIZES = (100, 300, 600, 900)       # families of separate words, which take much longer
+CALIBRATION = ("lgv 900 900", "ugv 900 900")    # the only runs that the prediction may use
 
 
 class Run(NamedTuple):
@@ -78,16 +79,16 @@ def run(program: Path, request: str, want: str, *flags: str) -> Run | None:
 def check(program: Path) -> None:
     """Ordered answers, status and counts, against the enumeration and against counts.py."""
     done = 0
-    for n in (0, 1, 2, 3, 7, 40, 100):
+    for n in (0, 1, 2, 3, 7, 40):
         for fuel in sorted({0, 1, n // 2, max(n - 1, 0), n, 2 * n + 1}):
-            for engine, sources in (("l", "qphs"), ("u", "qphs"), ("c", "qphs"), ("e", "q"), ("n", "q"), ("i", "phs")):
+            for engine, sources in (("l", "qgmrphs"), ("u", "qgmrphs"), ("c", "qgmrphs"), ("e", "q"), ("n", "q"), ("i", "gmrphs")):
                 for source in sources:
                     for demand in "v" if engine in "ci" else "tcvr":
                         request = f"{engine}{source}{demand} {n} {fuel}"
                         if run(program, request, expected(request)) is None:
                             sys.exit(f"{request} doesn't end well")
                         done += 1
-    for request in ("cqv 300 300", "cqv 300 150", "chv 300 300", "csv 300 300"):
+    for request in ("cqv 300 300", "cqv 300 150", "chv 300 300", "csv 300 300", "cmv 300 300", "crv 300 300", "lmv 900 900", "lrv 900 900", "lpv 100 50"):
         if run(program, request, expected(request)) is None:
             sys.exit(f"{request} doesn't end well")
         done += 1
@@ -130,12 +131,10 @@ def median(samples: dict[tuple[str, str], list[Run]], request: str) -> float:
     return statistics.median(r.cpu for r in samples["Main", request])
 
 
-def predict(first: dict[tuple[str, str], list[Run]]) -> tuple[float, float]:
-    """Seconds for a binding and for a bit, from the prefix family at two sizes, each less its control without lookups."""
-    (b1, m1), (b2, m2) = ((count("p", n, n).bindings, count("p", n, n).bits) for n in (600, 900))
-    t1, t2 = (median(first, r) - median(first, "u" + r[1:]) for r in CALIBRATION)
-    determinant = b1 * m2 - b2 * m1
-    return (t1 * m2 - t2 * m1) / determinant, (b1 * t2 - b2 * t1) / determinant
+def predict(first: dict[tuple[str, str], list[Run]]) -> float:
+    """Seconds for a call of `sameID`, from one family at one size, less the control without lookups."""
+    c = count("g", 900, 900)
+    return (median(first, CALIBRATION[0]) - median(first, CALIBRATION[1])) / (c.bits + c.ends)
 
 
 def main() -> None:
@@ -152,29 +151,32 @@ def main() -> None:
             run(program, request, expected("lqv 900 900" if program is main_program else "lqr 900 900"))
 
         print("# calibration")
-        first = sample([(main_program, r) for c in CALIBRATION for r in (c, "u" + c[1:])], rounds, table)
+        first = sample([(main_program, r) for r in CALIBRATION], rounds, table)
         show(first)
-        binding, bit = predict(first)
-        print(f"# prediction, before the runs below: {binding * 1e9:.2f} ns for a binding and {bit * 1e9:.2f} ns for a bit")
+        call = predict(first)
+        print(f"# prediction, before the runs below: {call * 1e9:.2f} ns for a call of sameID")
         predicted = {}
-        for source in "phsq":
-            for n in FAMILY_SIZES:
-                c = count(source, n, n)
-                predicted[source, n] = binding * c.bindings + bit * c.bits
-                print(f"lookups of {source} at {n}: {predicted[source, n]:.3f} s")
+        for source, sizes in (("gmrq", FAMILY_SIZES), ("phs", SEPARATE_SIZES)):
+            for n in sizes:
+                for s in source:
+                    c = count(s, n, n)
+                    predicted[s, n] = call * (c.bits + c.ends)
+                    print(f"lookups of {s} at {n}: {predicted[s, n]:.3f} s")
         file.flush()
 
         work = [(main_program, f"lq{demand} {n} {n}") for n in SIZES for demand in "tcvr"]
         work += [(main_program, f"{engine}qv {n} {n}") for n in SIZES for engine in "uen"]
         work += [(main_program, f"lqv {n} {fuel}") for n in (600, 1500) for fuel in (0, n // 2, 2 * n)]
-        work += [(main_program, f"{engine}{source}v {n} {n}") for n in FAMILY_SIZES for source in "phs" for engine in "lui"]
+        work += [(main_program, f"{engine}{source}v {n} {n}") for n in FAMILY_SIZES for source in "gmr" for engine in "lui"]
+        work += [(main_program, f"{engine}{source}v {n} {n}") for n in SEPARATE_SIZES for source in "phs" for engine in "lui"]
         work += [(plain, f"u {n} {n}") for n in (600, 1500)]
         print("# measurements")
         samples = sample(work, rounds, table)
         show(samples)
         print("# residency")
         residency(main_program, [f"{e}qv {n} {n}" for n in (600, 1500) for e in "luen"]
-                  + [f"{e}{s}v 1500 1500" for s in "phs" for e in "lui"] + ["lqv 1500 750", "lqr 1500 1500"])
+                  + [f"{e}{s}v 1500 1500" for s in "gmr" for e in "lui"]
+                  + [f"{e}{s}v 900 900" for s in "gphs" for e in "lui"] + ["lqv 1500 750", "lqr 1500 1500"])
         print("# lookups: measured (with lookups less without) against predicted")
         for (source, n), seconds in predicted.items():
             measured = median(samples, f"l{source}v {n} {n}") - median(samples, f"u{source}v {n} {n}")

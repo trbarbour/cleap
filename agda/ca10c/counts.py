@@ -22,9 +22,25 @@ def digits(d: int) -> str:
     return (bin(d)[:1:-1] if d else "").ljust(2 * d + 1, "0")[: 2 * d + 1]
 
 
+def stepped(two_bits: Callable[[int], str]) -> Callable[[int], str]:
+    """Each word is two bits before the one above it."""
+    @cache
+    def word(d: int) -> str:
+        return "".join(two_bits(e) for e in range(d - 1, -1, -1)) + "0"
+    return word
+
+
+def mixed(d: int) -> str:
+    x = (d**3 + 5 * d) % 1009
+    return f"{x & 1}{x >> 1 & 1}"
+
+
 FAMILIES: dict[str, Callable[[int], str]] = {
     "q": lambda d: "01" * d + "0",      # the generated query's own identifiers
-    "p": lambda d: "01" * d + "0",      # the same words, each made by itself
+    "g": stepped(lambda d: "01"),       # the same words again, as a chain
+    "m": stepped(lambda d: "11" if d % 400 == 399 else "01"),
+    "r": stepped(mixed),
+    "p": lambda d: "01" * d + "0",      # the same words, each a list of its own
     "h": lambda d: "0" * d + "1" + "0" * d,
     "s": digits,
 }
@@ -68,7 +84,7 @@ def main() -> None:
             for fuel in (0, 1, n // 2, max(n - 1, 0), n, n + 9):
                 assert count(family, n, fuel) == slow(family, n, fuel), (family, n, fuel)
     print("family n fuel | bindings bits ends | calls")
-    for family in "qhs":
+    for family in "qmrhs":
         for n, fuel in ((0, 0), (1, 1), (100, 100), (300, 300), (600, 0), (600, 300), (600, 600), (900, 900),
                         (1200, 1200), (1500, 750), (1500, 1500)):
             c = count(family, n, fuel)

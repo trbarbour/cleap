@@ -18,7 +18,9 @@ open import CA10C.Count
 open import CA10C.Chains
 
 data Source : Set where
-  query prefixes halves scatter : Source
+  query                    : Source      -- the generated query
+  same fewer mix           : Source      -- `nested`: the query's words, and others
+  prefixes halves scatter  : Source      -- each word by itself
 
 data Demand : Set where
   status-only spine values rendered : Demand
@@ -32,6 +34,9 @@ data Engine : Set where
   identifiers   : Engine      -- a family's identifiers alone
 
 words : Source → Nat → List ID
+words same    n = nested always 0 (false ∷ []) n
+words fewer   n = nested sometimes 0 (false ∷ []) n
+words mix     n = nested mixed 0 (false ∷ []) n
 words halves  n = along half 0 n
 words scatter n = along scattered 0 n
 words _       n = along prefix 0 n
@@ -92,6 +97,9 @@ engine _   = nothing
 
 source : Char → Maybe Source
 source 'q' = just query
+source 'g' = just same
+source 'm' = just fewer
+source 'r' = just mix
 source 'p' = just prefixes
 source 'h' = just halves
 source 's' = just scatter

@@ -18,32 +18,28 @@ open import CA10C.Fresh using (length-prefix; module Prefix)
 open import CA10C.Polynomials
 
 ------------------------------------------------------------------------
--- The tree of the generated `upToᴸ` is the chain of the words `prefix`. The supply of
--- the recursive call comes from the generated equation, and not from a copy of it.
-
-supplies : Supply → Nat → List ID
-supplies s zero    = []
-supplies s (suc n) = ident s ∷ supplies (left (right s)) n
+-- The tree of the generated `upToᴸ` is the chain of the words `prefix`. That each
+-- step puts `01` in front isn't assumed: `refl` compares it with the generated equation.
 
 numeral : (n : Nat) → observeNat (numᴸ n) ≡ ret n
 numeral zero    = refl
 numeral (suc n) rewrite numeral n = refl
 
-supplies-length : (s : Supply) (n : Nat) → length (supplies s n) ≡ n
-supplies-length s zero    = refl
-supplies-length s (suc n) = cong suc (supplies-length (left (right s)) n)
+nested-length : (p : Steps) (d : Nat) (i : ID) (n : Nat) → length (nested p d i n) ≡ n
+nested-length p d i zero    = refl
+nested-length p d i (suc n) = cong suc (nested-length p (suc d) (fst (p d) ∷ snd (p d) ∷ i) n)
 
-generated-chain : (s : Supply) (n : Nat) → observeNat (upToᴸ s (numᴸ n)) ≡ chain (supplies s n)
-generated-chain s zero    = refl
-generated-chain s (suc n)
-  rewrite numeral n | generated-chain (left (right s)) n | supplies-length (left (right s)) n = refl
+generated-chain : (d : Nat) (s : Supply) (n : Nat) → observeNat (upToᴸ s (numᴸ n)) ≡ chain (nested always d s n)
+generated-chain d s zero    = refl
+generated-chain d s (suc n)
+  rewrite numeral n | generated-chain (suc d) (left (right s)) n | nested-length always (suc d) (left (right s)) n = refl
 
-supplies-prefix : (d n : Nat) → supplies (prefix d) n ≡ along prefix d n
-supplies-prefix d zero    = refl
-supplies-prefix d (suc n) = cong (prefix d ∷_) (supplies-prefix (suc d) n)
+nested-prefix : (d n : Nat) → nested always d (prefix d) n ≡ along prefix d n
+nested-prefix d zero    = refl
+nested-prefix d (suc n) = cong (prefix d ∷_) (nested-prefix (suc d) n)
 
 query-chain : (n : Nat) → tree (up-to n) ≡ chain (along prefix 0 n)
-query-chain n = trans (generated-chain (left []) n) (cong chain (supplies-prefix 0 n))
+query-chain n = trans (generated-chain 0 (left []) n) (cong chain (nested-prefix 0 n))
 
 -- So the whole outcome is the enumeration that runs as a control.
 query-outcome : (f n : Nat) → search f [] (tree (up-to n)) ≡ countdown f n

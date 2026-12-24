@@ -62,7 +62,7 @@ case $mode in
     ;;
   profile)
     compiled out ca10c/Main.agda -rtsopts -prof -fprof-auto-top
-    for request in "lqc 300 300" "lqc 600 600" "lqc 600 300" "lqv 600 600"; do
+    for request in "lqc 300 300" "lqc 600 600" "lqc 600 300" "lmc 600 600" "lqv 600 600"; do
       (cd out && ./Main +RTS -p -RTS <<<"$request")
       awk '/^COST CENTRE/ { if (table++) exit } table && NF { print $1, $(NF - 1), $NF }' out/Main.prof | head -6
       # Entries, summed over the places in the call tree.
