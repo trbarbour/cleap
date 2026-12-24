@@ -15,7 +15,7 @@ namespace Cleap.Bridge.V24Exception
 
 open Lean Meta
 open Cleap.Meta.PairGen (Verdict G3Checker G3Policy productionVerdict productionVerdictBy recToRefS sitesOf writtenArm
-  functionArms)
+  functionArms fuelOf)
 
 def verdictText : Verdict → String
   | .accept => "accepted"
@@ -193,17 +193,27 @@ The exception to this refusal is withheld: its obligation says nothing about `Li
 
 /-! ## The exception answers G3, and nothing else -/
 
+/-- Declares theorem `n`, that a level and its fuel function are what they are. -/
+def about (G n : Name) : MetaM Unit := do
+  let c ← mkAppM ``Prod.mk #[mkConst G, mkConst (← fuelOf G)]
+  addDecl (.thmDecl { name := n, levelParams := [], type := ← mkEq c c, value := ← mkEqRefl c })
+  Cleap.Meta.recordGeneratedProofs #[n]
+
 /-- A checker for a level that isn't a lifted unit's: its obligation is any proposition about it, with the level
 itself for data, and the proof is there. Only a trusted function can do this. -/
 def lax (n : Name) : MetaM (Option G3Checker) :=
   return some {
     obligation := fun G => return {
       term := mkConst G, table := mkConst G, sites := ← sitesOf G, statement := (← getConstInfo n).type }
-    -- its arm and the matcher as they are: whatever term is handed over, nothing is found
+    -- the unit and the matcher as they are: whatever term is handed over, nothing is found
     write := fun G _ _ => return {
       arm := ← writtenArm G fun xs ys arm => mkLambdaFVars (xs ++ ys) arm
-      functions := ← [``List.filter.M1.G, ``List.filter.M1.L].mapM fun f => return {
-        name := f, arms := (← functionArms f fun xs c ys arm => return (c, ← mkLambdaFVars (xs ++ ys) arm)).toList } }
+      functions := ← [``List.filter.M1.G, ``List.filter.M1.L, G, ← fuelOf G].mapM fun f => do
+        let (on, arms) ← functionArms f fun xs c ys arm => return (c, ← mkLambdaFVars (xs ++ ys) arm)
+        -- the arm with calls is given by itself
+        return {
+          name := f, on
+          arms := arms.toList.filter fun (_, arm) => !arm.getUsedConstants.contains ``Cleap.Supply.site } }
     propose := fun _ => return n }
 
 -- V25, T5. Another check of the same pass: a level that G3 refuses, and with a site that isn't literal. The
@@ -216,10 +226,8 @@ info: Cleap.Bridge.V23Tests.sameSite.G: accepted
 #guard_msgs in
 #eval show MetaM Unit from withoutModifyingEnv do
   for G in [``V23Tests.both.G, ``V23Tests.sameSite.G] do
-    let c := mkConst G
     let n := G ++ `lax
-    addDecl (.thmDecl { name := n, levelParams := [], type := ← mkEq c c, value := ← mkEqRefl c })
-    Cleap.Meta.recordGeneratedProofs #[n]
+    about G n
     verdictsBy (lax n) [G]
 
 -- Another check of the rule: the evidence for `List.filter` is valid, and the rule for a recursion refuses
@@ -247,10 +255,8 @@ info: #[(`Cleap.Bridge.V24Supply.good.G, "accepted", 0), (`List.filter.G, "accep
 -/
 #guard_msgs in
 #eval show MetaM _ from withoutModifyingEnv do
-  let twice := mkConst ``V21Twin.twice.G
   let n := `Cleap.Bridge.V24Exception.again
-  addDecl (.thmDecl { name := n, levelParams := [], type := ← mkEq twice twice, value := ← mkEqRefl twice })
-  Cleap.Meta.recordGeneratedProofs #[n]
+  about ``V21Twin.twice.G n
   let mut counts := #[]
   for (G, c) in [(``V24Supply.good.G, G3Policy.checker .withException),
       (``List.filter.G, G3Policy.checker .withException), (``V23Tests.sameSite.G, G3Policy.checker .withException),
