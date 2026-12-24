@@ -1,0 +1,9 @@
+sums: 257 requests print the expected status, count and sum, and enter `totals` once for each answer and once for the end
+  t 0 0: exhausted 1 0
+  t 2 4: exhausted 6 12
+  t 2 0: cut 0 0
+  t 2 2: cut 2 4
+  f 3 3: exhausted 4 6
+  f 3 1: cut 1 3
+  f 100 100: exhausted 101 5050
+first answers: 28 requests print the expected first answer, or none, and never enter `totals`

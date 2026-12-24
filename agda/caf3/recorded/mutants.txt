@@ -1,0 +1,80 @@
+ok              support visited first, then core, and the reverse: one answer
+            CA99.Between is core and imports Agda.Builtin.Strict, which only executable support may use [CA99.Print -> CA99.Between -> Agda.Builtin.Strict]
+ok      exit 0  no change
+ok      exit 1  a new module without a line
+            FINDING  clients/CA99/New.agda is new and has no line in the inventory (gate.py propose)
+ok      exit 0  twin: with its line in a new file
+ok      exit 1  a root's line dropped
+            FINDING  clients/CA9A/Labels.agda is new and has no line in the inventory (gate.py propose)
+            FINDING  clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+            FINDING  src/Interface/Choice.agda is core, and no root reaches it: make it a root
+ok      exit 1  a root dropped with its file
+            FINDING  clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+            FINDING  src/Interface/Choice.agda is core, and no root reaches it: make it a root
+ok      exit 0  twin: dropped with its file, and a reason
+ok      exit 2  a root's file gone
+            FINDING  clients/CA9A/Labels.agda is in the inventory as core-root, and there is no such file
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: no such root: clients/CA9A/Labels.agda
+ok      exit 1  a root made a module that no root reaches
+            FINDING  clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'core | --safe --cubical-compatible', and no line that this change adds in caf3/changes/ says why
+            FINDING  clients/CA9A/Labels.agda is core, and no root reaches it: make it a root
+            FINDING  src/Interface/Choice.agda is core, and no root reaches it: make it a root
+ok      exit 1  a root made support without a word
+            FINDING  clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'support-root | --safe --cubical-compatible', and no line that this change adds in caf3/changes/ says why
+ok      exit 0  twin: made support openly
+ok      exit 1  a warning switched off over several lines
+            FINDING  src/Kics/Bag.agda has other options than its line: '--safe --cubical-compatible -WnoUnsupportedIndexedMatch', not '--safe --cubical-compatible'
+            FINDING  Kics.Bag switches off the warning UnsupportedIndexedMatch_ [CA9A.Canonical -> Kics.Bag]
+ok      exit 1  a warning switched off, with its line and a reason
+            FINDING  src/Kics/Bag.agda: an audited module has the options --safe --cubical-compatible and no others
+            FINDING  Kics.Bag switches off the warning UnsupportedIndexedMatch_ [CA9A.Canonical -> Kics.Bag]
+ok      exit 0  twin: the right options over several lines
+ok      exit 2  a header in a Cubical mode
+            FINDING  src/Kics/Bag.agda has other options than its line: '--safe --cubical', not '--safe --cubical-compatible'
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: Agda doesn't accept the roots: /tmp/nix-shell-16416-3818584593/tmp.ZK8NS8LMP4/audit/study/clients/CA9A/Canonical.agda:11.1-50: error: [InfectiveImport] Importing module Kics.Bag using the --cubical/--erased-cubical flag from a module which does not. when scope checking the declaration open import Kics.Bag using (_≅_; iso; sym; trans)
+ok      exit 1  the study's library file made lenient
+            FINDING  cleap-agda.agda-lib has other options than its line: 'name: cleap-agda; include: src clients test/refused; depend: cubical; flags: --safe -W warn', not 'name: cleap-agda; include: src clients test/refused; depend: cubical; flags: --safe -W error'
+            FINDING  Interface.Choice treats warnings otherwise: , _warn2Error = False} [CA9A.Labels -> Interface.Choice]
+            FINDING  Kics.Bag treats warnings otherwise: , _warn2Error = False} [CA9A.Canonical -> Kics.Bag]
+            FINDING  Kics.Base treats warnings otherwise: , _warn2Error = False} [CA9A.Canonical -> Kics.Base]
+ok      exit 1  the library file made lenient, with its line and a reason
+            FINDING  Interface.Choice treats warnings otherwise: , _warn2Error = False} [CA9A.Labels -> Interface.Choice]
+            FINDING  Kics.Bag treats warnings otherwise: , _warn2Error = False} [CA9A.Canonical -> Kics.Bag]
+            FINDING  Kics.Base treats warnings otherwise: , _warn2Error = False} [CA9A.Canonical -> Kics.Base]
+ok      exit 1  the clients' library file made lenient, with its line and a reason
+            FINDING  CA9A.Canonical treats warnings otherwise: , _warn2Error = False} [CA9A.Canonical]
+            FINDING  CA9A.Labels treats warnings otherwise: , _warn2Error = False} [CA9A.Labels]
+ok      exit 0  twin: a library file laid out otherwise
+ok      exit 2  a module in two places
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: Agda doesn't accept the roots: /tmp/nix-shell-17390-3662765763/tmp.PO3VvmZGWK/audit/study/clients/CA9A/Canonical.agda:11.1-50: error: [AmbiguousTopLevelModuleName] Ambiguous module name. The module name Kics.Bag could refer to any of the following files: /tmp/nix-shell-17390-3662765763/tmp.PO3VvmZGWK/audit/study/src/Kics/Bag.agda /tmp/nix-shell-17390-3662765763/tmp.PO3VvmZGWK/audit/study/clients/Kics/Bag.agda when scope checking the declaration open import Kics.Bag using (_≅_; iso; sym; trans)
+ok      exit 0  twin: a module of the same last name
+ok      exit 2  an interface is missing
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: Agda failed while an interface was read
+ok      exit 2  the collector is killed
+            NO VERDICT  the audit: the collector of evidence ended with exit code -11: it said nothing
+ok      exit 2  the collector says nothing and ends with 0
+            NO VERDICT  the audit: the evidence isn't whole: it said nothing
+ok      exit 2  the collector's toolchain fails with 1
+            NO VERDICT  the audit: the collector of evidence ended with exit code 1: error: cannot download
+ok      exit 2  a base that isn't there
+            NO VERDICT  the comparison with the base: git rev-parse --verify: fatal: Needed a single revision
+ok      exit 1  core imports Strict
+            FINDING  CA99.Proof is core and imports Agda.Builtin.Strict, which only executable support may use [CA99.Proof -> Agda.Builtin.Strict]
+ok      exit 1  core imports Strict through core
+            FINDING  CA99.Between is core and imports Agda.Builtin.Strict, which only executable support may use [CA99.Proof -> CA99.Between -> Agda.Builtin.Strict]
+ok      exit 1  the same core module, reached from support alone
+            FINDING  CA99.Between is core and imports Agda.Builtin.Strict, which only executable support may use [CA99.Print -> CA99.Between -> Agda.Builtin.Strict]
+ok      exit 1  core imports harmless support
+            FINDING  CA99.Proof is core and imports CA99.Help, which is executable support [CA99.Proof -> CA99.Help]
+ok      exit 0  twin: support imports core
+ok      exit 1  support imports Agda.Builtin.IO
+            FINDING  CA99.Print is support and imports Agda.Builtin.IO [CA99.Print -> Agda.Builtin.IO]
+ok      exit 0  twin: support forces a sum
+ok      exit 1  the two programs declared core
+            FINDING  CA10F.Program is core and imports Agda.Builtin.Strict, which only executable support may use [CA10F.Program -> Agda.Builtin.Strict]
+ok      exit 1  core reaches CA10F.Program
+            FINDING  CA99.Between is core and imports CA10F.Program, which is executable support [CA99.Proof -> CA99.Between -> CA10F.Program]
+ok      exit 1  core reaches CA10J.Program
+            FINDING  CA99.Between is core and imports CA10J.Program, which is executable support [CA99.Proof -> CA99.Between -> CA10J.Program]
+ok      exit 0  twin: core reaches the search that the programs measure
+mutants: 37 of 37 as expected

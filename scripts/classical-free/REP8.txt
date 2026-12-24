@@ -1,0 +1,6 @@
+# Step REP8 (doc/TASK-LEAN-AFTER-476.md): a written `match` on a pair, from its syntax to a proof about the query.
+Cleap/Bridge/REP8Text.lean
+Cleap/Bridge/REP8Read.lean
+Cleap/Bridge/E5Fixtures/REP8Written.lean
+Cleap/Tests/REP8Read.lean
+Cleap/Tests/REP8Refused.lean
