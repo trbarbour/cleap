@@ -1,0 +1,20 @@
+# Written by hand from the meaning of the requests, not from a run. Each request goes to both stores. The first letter
+# is the mode: `a` status and answers in order, `f` status, number and sum, `c` the counts for `upTo`, whose formulas are
+# in doc/REVIEW-AGDA-THROUGH-451.md, section 3 (bindings and calls), and in CA10D.Workloads (visited and copied).
+a u 0 0 0 = exhausted 0
+a u 1 0 0 = cut
+a u 3 0 2 = cut 3 2
+a u 3 0 3 = exhausted 3 2 1 0
+a u 3 0 9 = exhausted 3 2 1 0
+f u 100 0 100 = exhausted 101 5050
+f u 100 0 40 = cut 40 3220
+f u 100 0 0 = cut 0 0
+a b 2 0 2 = exhausted 0 1 2 3
+a b 2 5 2 = exhausted 0 1 2 3
+a b 2 0 1 = cut
+f b 10 3 10 = exhausted 1024 523776
+a r 1 0 1 = exhausted 0
+a r 3 4 3 = exhausted 0
+a r 3 4 2 = cut
+f s 1 3 1 = exhausted 6 15
+c u 600 0 600 = lookups 600 bindings 179700 calls 71999800 visited 360000 copied 721200
