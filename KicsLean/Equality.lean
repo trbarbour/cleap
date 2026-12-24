@@ -594,8 +594,10 @@ theorem selfUnify_illTyped (s : Supply) (i : ID) :
     let σ : Valuation := fun _ => .app 1 []
     Coherent σ ∧ Bool.L.sem σ (unify s (hole i) (hole i)) = .value Bool.true ∧
       sem σ (hole i) = .fail := by
-  have hσ : Coherent (fun _ => .app 1 []) := fun _ t h => absurd h (by simp [GTerm.arity])
-  exact ⟨hσ, (unify_values hσ s _ _ rfl rfl).trans (ite_eq_left rfl), Sem.ofOption_none⟩
+  refine ⟨fun _ t h => absurd h (by simp [GTerm.arity]), ?_, Sem.ofOption_none⟩
+  rw [unify_eq, show Unify.unifyK (hole i) (hole i) [] (unify.done s.id) = _ from (unifyK_passes [] _ (hole i)).hole i,
+    show bindK i (hole i) [] (unify.done s.id) = _ from (bindK_passes [] _ i).hole i, ite_eq_left rfl, unify.done_nil]
+  rfl
 
 end N.L
 
@@ -633,7 +635,9 @@ theorem sem_eq_gsem (σ : Valuation) : ∀ t : Bool.L, sem σ t = (gsem σ t).de
       split
       · exact sem_eq_gsem σ x
       · exact (Sem.decodeWith_fail _).symm
-    | atom _ => simp only [sem, gsem, Constraint.gate_atom, Sem.decodeWith_cut]
+    | atom _ =>
+      exact (Constraint.gate_atom ..).trans
+        ((congrArg (Sem.decodeWith decode) (Constraint.gate_atom ..)).trans (Sem.decodeWith_cut _)).symm
   | .cut => (Sem.decodeWith_cut _).symm
 
 /-- Decoding is injective. -/
