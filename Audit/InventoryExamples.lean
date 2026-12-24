@@ -485,6 +485,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP6Match, "step REP6: generated `match`es on known pairs against their terms: both fields, rounds, refusals, the unknown pair"),
     (`Cleap.Tests.REP7Read, "step REP7: generated queries against their own text, with places and identities fixed by hand"),
     (`Cleap.Tests.REP7Refused, "step REP7: what the reader of written definitions refuses, and its limits"),
+    (`Cleap.Tests.REP9Independent, "step REP9: for each of the five tests of a pair of bits, two programs that only it tells apart, and a lost prefix"),
+    (`Cleap.Tests.REP9Sequences, "step REP9: which sequences of demands tell which programs apart, repeated demands and a branching client"),
     (`Cleap.Tests.RegressCore, ""),
     (`Cleap.Tests.RegressFuns, ""),
     (`Cleap.Tests.RegressTypes, ""),

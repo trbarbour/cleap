@@ -464,6 +464,8 @@ import Cleap.Tests.REP5Regressions
 import Cleap.Tests.REP6Match
 import Cleap.Tests.REP7Read
 import Cleap.Tests.REP7Refused
+import Cleap.Tests.REP9Independent
+import Cleap.Tests.REP9Sequences
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes
