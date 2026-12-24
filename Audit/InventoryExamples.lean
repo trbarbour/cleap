@@ -418,6 +418,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.I18Run, ""),
     (`Cleap.Tests.I20Client, ""),
     (`Cleap.Tests.I20Run, ""),
+    (`Cleap.Tests.I22Client, ""),
+    (`Cleap.Tests.I22Run, ""),
     (`Cleap.Tests.IndexedRounds, ""),
     (`Cleap.Tests.IntervalCloser, ""),
     (`Cleap.Tests.IntervalRefine, ""),
@@ -498,6 +500,8 @@ def exampleModules : List Entry := [
     (`KicsLean.ReferenceMilestone, ""),
     (`KicsLean.RigidTests, ""),
     (`KicsLean.S9Matrix, "step S9's tests at the pair post"),
+    (`KicsLean.SearchExamples, "an example and four counterexamples whose proofs run the search in the kernel (step I22.2)"),
+    (`KicsLean.SortCounterexample, "closed decision maps at two types, checked by the kernel (steps R1, R2); was runtime until I22.2"),
     (`KicsLean.SortedTests, ""),
     (`KicsLean.Tests, ""),
   ]

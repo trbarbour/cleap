@@ -397,6 +397,8 @@ import Cleap.Tests.I18Client
 import Cleap.Tests.I18Run
 import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
+import Cleap.Tests.I22Client
+import Cleap.Tests.I22Run
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
@@ -452,5 +454,7 @@ import KicsLean.ProductQueries
 import KicsLean.ReferenceMilestone
 import KicsLean.RigidTests
 import KicsLean.S9Matrix
+import KicsLean.SearchExamples
+import KicsLean.SortCounterexample
 import KicsLean.SortedTests
 import KicsLean.Tests
