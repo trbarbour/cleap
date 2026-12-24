@@ -349,16 +349,16 @@ def measure(program: Path, rounds: int, raw: Path) -> None:
     stopped: set[tuple[Request, str]] = set()
     with raw.open("w", newline="") as file:
         file.write(f"# {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC; {model}, {os.cpu_count()} processors, {platform.system()} {platform.release()}; "
-                   f"limits {TIME_LIMIT:.0f} s, heap {MEMORY_LIMIT}; round 0 is a warm-up; round -1 collects often and isn't for the clock\n")
+                   f"limits {TIME_LIMIT:.0f} s, heap {MEMORY_LIMIT}; round 0 is a warm-up\n")
         rows = csv.writer(file, lineterminator="\n")
         rows.writerow(["round", "engine", "demand", "k", "tree", "n", "fuel", *FIELDS])
-        for turn in range(-1, rounds + 1):
+        for turn in range(rounds + 1):
             # Engines of one request run one after another. Which comes first, and the direction, change from round to round.
             order = sorted(pairs, key=lambda x: (requests_at[x[0]], ("spawr".index(x[1]) + turn) % 5))
             for q, engine in order if turn % 2 else reversed(order):
                 if (q, engine) in stopped:
                     continue
-                sample = run(program, f"{engine} {q.text()}", printed(q), OFTEN if turn < 0 else ())
+                sample = run(program, f"{engine} {q.text()}", printed(q))
                 if sample is None:
                     stopped.add((q, engine))
                 rows.writerow([turn, engine, *vars(q).values(), *(["stopped"] if sample is None else [f"{x:.3f}" if isinstance(x, float) else x for x in vars(sample).values()])])
@@ -375,22 +375,22 @@ def summary(raw: Path) -> None:
     for turn, engine, demand, k, shape, n, fuel, *numbers in csv.reader(lines[2:]):
         taken.setdefault((Request(demand, int(k), shape, int(n), int(fuel)), engine), {})[int(turn)] = numbers
     rounds = max(max(t) for t in taken.values())
-    print(f"medians of {rounds} rounds, with the range of the time; the last column is from the round that collects often")
-    print("tree | demand | engine | elapsed ms | gc cpu ms | allocated MB | copied MB | collections, major | held MB | resident MB | most live MB, ordinary | most live MB, closer")
+    print(f"medians of {rounds} rounds, with the range of the time; for the memory alive, `memory` looks closer")
+    print("tree | demand | engine | elapsed ms | gc cpu ms | allocated MB | copied MB | collections, major | held MB | resident MB | most live MB seen")
     for (q, engine), by_round in sorted(taken.items(), key=lambda x: (requests_at.get(x[0][0], 999), "sprawl".index(x[0][1]))):
         name = ENGINES.get(engine, "the runtime")
         if any(x[0] == "stopped" for x in by_round.values()):
             print(f"{q.tree()} | {DEMANDS[q.demand]} | {name} | stopped by a limit")
             continue
-        if sorted(by_round) != list(range(-1, rounds + 1)):
+        if sorted(by_round) != list(range(rounds + 1)):
             fail(f"rounds are missing for '{engine} {q.text()}'")
         column = [[float(by_round[turn][at]) for turn in range(1, rounds + 1)] for at in range(len(FIELDS))]
         mid = [statistics.median(c) for c in column]
         print(f"{q.tree()} | {DEMANDS[q.demand]} | {name} | {mid[0]:.1f} ({min(column[0]):.1f}-{max(column[0]):.1f}) | {mid[2]:.1f} | {mid[3]:.1f} | {mid[4]:.1f} | "
-              f"{mid[5]:.0f}, {mid[6]:.0f} | {mid[8]:.1f} | {mid[9]:.1f} | {mid[7]:.2f} | {float(by_round[-1][7]):.2f}")
+              f"{mid[5]:.0f}, {mid[6]:.0f} | {mid[8]:.1f} | {mid[9]:.1f} | {mid[7]:.2f}")
 
 
-GROWING: Final = (("F", (11, 13, 15, 17), 1), ("C", (11, 13, 15), 1), ("r", (1000, 2000, 4000), 0), ("b", (1000, 2000, 4000), 0), ("u", (150, 300, 600), 0))
+GROWING: Final = (("F", (11, 13, 15, 17), 1), ("C", (11, 13, 15), 1), ("r", (1000, 2000, 4000), 0), ("b", (500, 1000, 2000), 0), ("u", (150, 300, 600), 0))
 
 
 def memory(program: Path) -> None:
@@ -410,7 +410,7 @@ def memory(program: Path) -> None:
 
 def census(program: Path) -> None:
     """GHC's census by kind of closure, needing no other build. The one with the most alive is shown."""
-    for line in ("p c 0 F 15 16", "p n 0 F 15 16", "w c 0 F 15 16", "a c 0 F 15 16", "w b 0 F 15 16", "w t 0 F 15 16", "p c 0 C 13 14", "w c 0 C 13 14"):
+    for line in ("p c 0 F 15 16", "p n 0 F 15 16", "w c 0 F 15 16", "a c 0 F 15 16", "w b 0 F 15 16", "w t 0 F 15 16", "p c 0 C 13 14", "w c 0 C 13 14", "p c 0 b 1000 1000", "w c 0 b 1000 1000", "w s 0 t 64 65", "p s 0 t 64 65", "w c 0 t 64 65"):
         with tempfile.TemporaryDirectory() as name:
             command = [str(program), "+RTS", "-hT", "-i0.001", "-A64k", "-G1", "-F0.01", f"-po{name}/x", "-RTS"]
             subprocess.run(command, input=line + "\n", text=True, capture_output=True, check=True, cwd=name)
