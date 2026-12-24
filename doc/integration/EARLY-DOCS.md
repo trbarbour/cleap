@@ -1,6 +1,6 @@
 # May an early build count when only documentation differs?
 
-24 December 2026. A measurement, for Tim's decision. Asked for by [the review through #430](../REVIEW-LEAN-THROUGH-430.md) §4 and kept open by [the review through #434](../REVIEW-LEAN-THROUGH-434.md). **No rule is changed by it:** CB3 of [CHECKS](../CHECKS.md) stands as it is.
+24 December 2026. A measurement, for Tim's decision. **Decided the same day: choice A of section 6.** The rule is now part of CB3 of [CHECKS](../CHECKS.md). Asked for by [the review through #430](../REVIEW-LEAN-THROUGH-430.md) §4 and kept open by [the review through #434](../REVIEW-LEAN-THROUGH-434.md). What follows was written before the decision, and says "today" of the rule before it.
 
 ## 1. The question
 
@@ -74,5 +74,7 @@ Not covered: this night's early builds had no red, late or unused one among them
 | C. Hold documents while a change is tested | The same gain, with no new rule | Tim's reviews would wait up to 20 minutes or so, and they don't go through the queue |
 
 Not proposed: landing a tested change without a new run after a document has landed. The review asks not to extend this measurement to that.
+
+As built, the rule also refuses a change that touches the scripts that apply it, and prefers a finished early build to one still going, then the very tree to one with other documents. On GitHub's records of the three cases, `find-early` now finds the early builds of 409 and 407 that were turned away, and for 408 still the later one, of the very tree.
 
 To repeat: `python3 scripts/early_docs.py --self-test`, and `compare EARLY TESTED --change MAIN` with the commits above. The stores expire two days after the runs.

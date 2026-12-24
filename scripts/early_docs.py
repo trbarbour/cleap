@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""A measurement, and no part of CI's rules: could an early build have served a run whose tree differs in documentation?
+"""Do two trees differ in documentation only? (CB3 in doc/CHECKS.md; Tim, 24 December)
 
-CB3 (doc/CHECKS.md) lets a run take an early build of the very tree under test. This script asks, of an early build that
-the rule turned away, what a wider rule would have said (doc/integration/EARLY-DOCS.md; the reviews in PRs 432 and 435).
-Nothing in CI or in the queue reads its answer.
+A run may take an early build of the very tree under test, or of one that differs from it in documentation only
+(scripts/store-artifact.py, `early_refusal`). This is the second half of that rule. The measurement behind it is in
+doc/integration/EARLY-DOCS.md.
 
-`refusal` is the rule that is measured. It judges the complete difference of two trees, as git lists it: every path that
-was added, deleted or changed, with both modes, and a move as a deletion and an addition. What a path is, the one policy
-says (scripts/change_routes.py).
+`refusal` judges the complete difference of two trees, as git lists it: every path that was added, deleted or changed,
+with both modes, and a move as a deletion and an addition. What a path is, the one policy says (scripts/change_routes.py).
+It is the first of two guards: Lake finds a module by the hash of its inputs, so a module whose input was taken for
+documentation by mistake is compiled again.
 
 Usage:
     early_docs.py compare EARLY TESTED [--change BASE]   two commits; BASE: what the change under test is merged into
-    early_docs.py outputs FIRST SECOND                   two files of `lake build -o`: the same inputs, the same outputs?
     early_docs.py --self-test
 """
 from __future__ import annotations
@@ -28,6 +28,10 @@ from typing import Final
 
 import change_routes
 
+# What `refusal` is None for, in the words of the build job's summary and of scripts/merge-log.py.
+DOCUMENTATION_ONLY: Final = "its tree differs in documentation only"
+# The scripts that apply the rule. A change to one of them, as to the policy, gets no use of it.
+JUDGES: Final = frozenset({"scripts/early_docs.py", "scripts/early_build.py", "scripts/store-artifact.py"})
 ABSENT: Final = "000000"
 PLAIN: Final = "100644"      # a file that isn't executable; a link is 120000, another repository's commit 160000
 
@@ -72,8 +76,8 @@ def difference(a: str, b: str, cwd: str | None = None) -> tuple[Change, ...]:
 
 def refusal(diff: Iterable[Change], own: Iterable[Change]) -> str | None:
     """Why a build of the one tree can't stand for a build of the other; None: they differ in documentation only.
-    `own`: the change under test. The policy that judges is in the tree that is judged, so a change to the policy or to a
-    workflow gets no use of it (as in ci.yml's job `changes`)."""
+    `own`: the change under test. The policy that judges is in the tree that is judged, so a change to the policy, to a
+    workflow or to the scripts that apply the rule gets no use of it (as in ci.yml's job `changes`)."""
     for c in diff:
         kind = change_routes.kind_of(c.path)
         if kind != "docs":
@@ -81,7 +85,7 @@ def refusal(diff: Iterable[Change], own: Iterable[Change]) -> str | None:
         if not {c.before, c.after} <= {ABSENT, PLAIN}:
             return f"{c.path} isn't a plain file on both sides ({c.before}, {c.after})"
     for c in own:
-        if change_routes.kind_of(c.path) in ("shared", "unknown"):
+        if c.path in JUDGES or change_routes.kind_of(c.path) in ("shared", "unknown"):
             return f"the change under test touches {c.path}"
     return None
 
@@ -94,17 +98,6 @@ def compare(early: str, tested: str, base: str | None) -> int:
         print(f"{c.before} {c.after} {change_routes.kind_of(c.path):8}{c.path!r}")
     print(f"{len(diff)} paths differ; " + (f"refused: {why}" if why else "documentation only" if diff else "the same tree"))
     return 0 if why is None else 1
-
-
-def outputs(first: str, second: str) -> int:
-    """Lake writes one line for each item built or fetched: the hash of its inputs, and its outputs by their hashes."""
-    a, b = (frozenset(Path(p).read_text(encoding="utf-8").splitlines()) for p in (first, second))
-    assert a and b, "an empty list of outputs"
-    print(f"{len(a)} and {len(b)} entries, {len(a & b)} the same")
-    for name, extra in (("first", a - b), ("second", b - a)):
-        for line in sorted(extra)[:5]:
-            print(f"only in the {name}: {line[:300]}")
-    return 0 if a == b else 1
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -202,7 +195,8 @@ def self_test() -> int:
         # The change under test: code is what an early build is for; the policy and the workflows are not.
         doc = (Change("doc/D.md", PLAIN, PLAIN),)
         assert refusal(doc, (Change("Cleap/A.lean", PLAIN, PLAIN),)) is None
-        for p in ("scripts/change_routes.py", ".github/workflows/ci.yml", "flake.nix"):
+        assert all((Path(__file__).resolve().parent.parent / p).is_file() for p in JUDGES), "a script was renamed"
+        for p in ("scripts/change_routes.py", ".github/workflows/ci.yml", "flake.nix", *JUDGES):
             assert refusal(doc, (Change(p, PLAIN, PLAIN),)) == f"the change under test touches {p}"
     for raw in (":100644 100644 aa bb M\0doc/D.md", ":100644 100644 aa bb M\0", "x\0doc/D.md\0", ":100644 100644 aa bb R100\0a\0b\0"):
         try:
@@ -223,11 +217,8 @@ def main(argv: list[str]) -> int:
     c.add_argument("early")
     c.add_argument("tested")
     c.add_argument("--change", default=None)
-    o = sub.add_parser("outputs")
-    o.add_argument("first")
-    o.add_argument("second")
     args = ap.parse_args(argv)
-    return compare(args.early, args.tested, args.change) if args.command == "compare" else outputs(args.first, args.second)
+    return compare(args.early, args.tested, args.change)
 
 
 if __name__ == "__main__":
