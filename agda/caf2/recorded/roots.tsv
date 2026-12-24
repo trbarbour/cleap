@@ -1,0 +1,112 @@
+caf2-roots-1	--safe -W error	{-# OPTIONS --safe --cubical-compatible #-}
+root	src/Search/Consumer.agda	core	49 modules
+root	clients/CA9A/Canonical.agda	core	11 modules
+root	clients/CA9A/Labels.agda	core	13 modules
+root	clients/CA9A/Naturals.agda	core	12 modules
+root	clients/CA9A/Products.agda	core	12 modules
+root	clients/CA9B/Controls.agda	core	17 modules
+root	clients/CA9B/Examples.agda	core	16 modules
+root	clients/CA9B/ScriptProof.agda	core	19 modules
+root	clients/CA9C/Bridge.agda	core	51 modules
+root	clients/CA9C/Cases.agda	core	56 modules
+root	clients/CA9C/Observers.agda	core	20 modules
+root	clients/CA9C/Partial.agda	core	18 modules
+root	clients/CA9C/Universal.agda	core	20 modules
+root	clients/SearchCertified.agda	core	50 modules
+root	clients/SearchPlain.agda	core	34 modules
+module	Agda.Builtin.Bool	Builtin	$AGDA/Agda/Builtin/Bool.agda
+module	Agda.Builtin.Char	Builtin	$AGDA/Agda/Builtin/Char.agda
+module	Agda.Builtin.Equality	Builtin	$AGDA/Agda/Builtin/Equality.agda
+module	Agda.Builtin.Float	Builtin	$AGDA/Agda/Builtin/Float.agda
+module	Agda.Builtin.Int	Builtin	$AGDA/Agda/Builtin/Int.agda
+module	Agda.Builtin.List	Builtin	$AGDA/Agda/Builtin/List.agda
+module	Agda.Builtin.Maybe	Builtin	$AGDA/Agda/Builtin/Maybe.agda
+module	Agda.Builtin.Nat	Builtin	$AGDA/Agda/Builtin/Nat.agda
+module	Agda.Builtin.Reflection	Builtin	$AGDA/Agda/Builtin/Reflection.agda
+module	Agda.Builtin.Sigma	Builtin	$AGDA/Agda/Builtin/Sigma.agda
+module	Agda.Builtin.String	Builtin	$AGDA/Agda/Builtin/String.agda
+module	Agda.Builtin.Unit	Builtin	$AGDA/Agda/Builtin/Unit.agda
+module	Agda.Builtin.Word	Builtin	$AGDA/Agda/Builtin/Word.agda
+module	Agda.Primitive	Builtin	$AGDA/Agda/Primitive.agda
+module	Agreement	Project	$PILOT/src/Agreement.agda
+module	Asking	Project	$PILOT/clients/Asking.agda
+module	CA9A.Canonical	Project	$PILOT/clients/CA9A/Canonical.agda
+module	CA9A.Labels	Project	$PILOT/clients/CA9A/Labels.agda
+module	CA9A.Naturals	Project	$PILOT/clients/CA9A/Naturals.agda
+module	CA9A.Products	Project	$PILOT/clients/CA9A/Products.agda
+module	CA9B.Clients	Project	$PILOT/clients/CA9B/Clients.agda
+module	CA9B.Contract	Project	$PILOT/clients/CA9B/Contract.agda
+module	CA9B.Controls	Project	$PILOT/clients/CA9B/Controls.agda
+module	CA9B.Enumerations	Project	$PILOT/clients/CA9B/Enumerations.agda
+module	CA9B.Examples	Project	$PILOT/clients/CA9B/Examples.agda
+module	CA9B.Keys	Project	$PILOT/clients/CA9B/Keys.agda
+module	CA9B.Laws	Project	$PILOT/clients/CA9B/Laws.agda
+module	CA9B.Normal	Project	$PILOT/clients/CA9B/Normal.agda
+module	CA9B.Script	Project	$PILOT/clients/CA9B/Script.agda
+module	CA9B.ScriptProof	Project	$PILOT/clients/CA9B/ScriptProof.agda
+module	CA9B.Stores	Project	$PILOT/clients/CA9B/Stores.agda
+module	CA9C.Bridge	Project	$PILOT/clients/CA9C/Bridge.agda
+module	CA9C.Cases	Project	$PILOT/clients/CA9C/Cases.agda
+module	CA9C.Observers	Project	$PILOT/clients/CA9C/Observers.agda
+module	CA9C.Pairs	Project	$PILOT/clients/CA9C/Pairs.agda
+module	CA9C.Partial	Project	$PILOT/clients/CA9C/Partial.agda
+module	CA9C.Universal	Project	$PILOT/clients/CA9C/Universal.agda
+module	Coverage	Project	$PILOT/src/Coverage.agda
+module	Interface.Choice	Project	$PILOT/src/Interface/Choice.agda
+module	Kics.Bag	Project	$PILOT/src/Kics/Bag.agda
+module	Kics.Base	Project	$PILOT/src/Kics/Base.agda
+module	Kics.Examples	Project	$PILOT/src/Kics/Examples.agda
+module	Kics.Lift	Project	$PILOT/src/Kics/Lift.agda
+module	Kics.Runtime	Project	$PILOT/src/Kics/Runtime.agda
+module	Kics.Source	Project	$PILOT/src/Kics/Source.agda
+module	Kics.Supplies	Project	$PILOT/src/Kics/Supplies.agda
+module	Kics.Types	Project	$PILOT/src/Kics/Types.agda
+module	Link.Alike	Project	$PILOT/src/Link/Alike.agda
+module	Link.Along	Project	$PILOT/src/Link/Along.agda
+module	Link.Certify	Project	$PILOT/src/Link/Certify.agda
+module	Link.Correct	Project	$PILOT/src/Link/Correct.agda
+module	Link.Covers	Project	$PILOT/src/Link/Covers.agda
+module	Link.Decided	Project	$PILOT/src/Link/Decided.agda
+module	Link.Derive	Project	$PILOT/src/Link/Derive.agda
+module	Link.Evidence	Project	$PILOT/src/Link/Evidence.agda
+module	Link.Finds	Project	$PILOT/src/Link/Finds.agda
+module	Link.Follow	Project	$PILOT/src/Link/Follow.agda
+module	Link.OneWay	Project	$PILOT/src/Link/OneWay.agda
+module	Link.Places	Project	$PILOT/src/Link/Places.agda
+module	Link.Read	Project	$PILOT/src/Link/Read.agda
+module	Link.Reify	Project	$PILOT/src/Link/Reify.agda
+module	Link.Statement	Project	$PILOT/src/Link/Statement.agda
+module	Link.States	Project	$PILOT/src/Link/States.agda
+module	Link.Translate	Project	$PILOT/src/Link/Translate.agda
+module	Meaning.Answers	Project	$PILOT/src/Meaning/Answers.agda
+module	Meaning.Approximation	Project	$PILOT/src/Meaning/Approximation.agda
+module	Meaning.Contract	Project	$PILOT/src/Meaning/Contract.agda
+module	Meaning.Decisions	Project	$PILOT/src/Meaning/Decisions.agda
+module	Meaning.Demand	Project	$PILOT/src/Meaning/Demand.agda
+module	Meaning.Narrow	Project	$PILOT/src/Meaning/Narrow.agda
+module	Meaning.Unfold	Project	$PILOT/src/Meaning/Unfold.agda
+module	Orders	Project	$PILOT/src/Orders.agda
+module	Search.Certificate	Project	$PILOT/src/Search/Certificate.agda
+module	Search.Consumer	Project	$PILOT/src/Search/Consumer.agda
+module	Search.Positions	Project	$PILOT/src/Search/Positions.agda
+module	Search.Programs	Project	$PILOT/src/Search/Programs.agda
+module	Search.Sources	Project	$PILOT/src/Search/Sources.agda
+module	Search.UpTo	Project	$PILOT/src/Search/UpTo.agda
+module	SearchCertified	Project	$PILOT/clients/SearchCertified.agda
+module	SearchPlain	Project	$PILOT/clients/SearchPlain.agda
+module	Translated	Project	$PILOT/src/Translated.agda
+trusted	Agda.Builtin.Bool	
+trusted	Agda.Builtin.Char	Agda.Builtin.Char.Char
+trusted	Agda.Builtin.Equality	
+trusted	Agda.Builtin.Float	Agda.Builtin.Float.Float
+trusted	Agda.Builtin.Int	
+trusted	Agda.Builtin.List	
+trusted	Agda.Builtin.Maybe	
+trusted	Agda.Builtin.Nat	
+trusted	Agda.Builtin.Reflection	Agda.Builtin.Reflection.Meta Agda.Builtin.Reflection.Name Agda.Builtin.Reflection.TC Agda.Builtin.Reflection.askExpandLast Agda.Builtin.Reflection.askNormalisation Agda.Builtin.Reflection.askReconstructed Agda.Builtin.Reflection.askReduceDefs Agda.Builtin.Reflection.bindTC Agda.Builtin.Reflection.blockTC Agda.Builtin.Reflection.catchTC Agda.Builtin.Reflection.checkFromStringTC Agda.Builtin.Reflection.checkType Agda.Builtin.Reflection.commitTC Agda.Builtin.Reflection.debugPrint Agda.Builtin.Reflection.declareData Agda.Builtin.Reflection.declareDef Agda.Builtin.Reflection.declarePostulate Agda.Builtin.Reflection.defineData Agda.Builtin.Reflection.defineFun Agda.Builtin.Reflection.extendContext Agda.Builtin.Reflection.formatErrorParts Agda.Builtin.Reflection.freshName Agda.Builtin.Reflection.getContext Agda.Builtin.Reflection.getDefinition Agda.Builtin.Reflection.getInstances Agda.Builtin.Reflection.getType Agda.Builtin.Reflection.inContext Agda.Builtin.Reflection.inferType Agda.Builtin.Reflection.isMacro Agda.Builtin.Reflection.noConstraints Agda.Builtin.Reflection.normalise Agda.Builtin.Reflection.pragmaCompile Agda.Builtin.Reflection.pragmaForeign Agda.Builtin.Reflection.quoteTC Agda.Builtin.Reflection.quoteωTC Agda.Builtin.Reflection.reduce Agda.Builtin.Reflection.returnTC Agda.Builtin.Reflection.runSpeculative Agda.Builtin.Reflection.solveInstanceConstraints Agda.Builtin.Reflection.typeError Agda.Builtin.Reflection.unify Agda.Builtin.Reflection.unquoteTC Agda.Builtin.Reflection.withExpandLast Agda.Builtin.Reflection.withNormalisation Agda.Builtin.Reflection.withReconstructed Agda.Builtin.Reflection.withReduceDefs Agda.Builtin.Reflection.workOnTypes
+trusted	Agda.Builtin.Sigma	
+trusted	Agda.Builtin.String	Agda.Builtin.String.String
+trusted	Agda.Builtin.Unit	
+trusted	Agda.Builtin.Word	Agda.Builtin.Word.Word64
+trusted	Agda.Primitive	Agda.Primitive.Level
+end	111

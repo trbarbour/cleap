@@ -162,7 +162,7 @@ Elimination proposes few vectors and nearly all are good. On systems with an ans
 
 **F1. The largest gap is in requested values, not in cases** (section 3).
 
-**F2. `fmProposer` has no limit.** On system 338 of E, with five unknowns and seven guards, it made over ten million proposals and used up the machine's memory. `scripts/m13` runs it with at most 5,000 combinations for one unknown. That changes nothing on A to D. On E, 101 systems then have a sum by pairs and none by elimination, so both proposers are worth having.
+**F2. `fmProposer` has no limit.** On system 197 of E, with five unknowns and seven guards, it made 10,771,002 proposals, and at a later one it used up the machine's memory. (Corrected in step M14: this said 338, which is harmless.) `scripts/m13` runs it with at most 5,000 combinations for one unknown. That changes nothing on A to D. On E, 101 systems then have a sum by pairs and none by elimination, so both proposers are worth having.
 
 **F3. Rounding at the root is worth more than cases.** `A:5577` and 18 systems of E fall to one sum over raised bounds. A root rule could have those without a tree.
 
