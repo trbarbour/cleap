@@ -191,6 +191,9 @@ import Cleap.Bridge.M12Tests
 import Cleap.Bridge.M13Client
 import Cleap.Bridge.M13Sum
 import Cleap.Bridge.M13Tests
+import Cleap.Bridge.M15Client
+import Cleap.Bridge.M15Sum
+import Cleap.Bridge.M15Tests
 import Cleap.Bridge.M16Client
 import Cleap.Bridge.M16Root
 import Cleap.Bridge.M16Tests
