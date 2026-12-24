@@ -11,7 +11,7 @@ the checker's module imported before this one and after it.
 namespace Cleap.Bridge.V25
 
 open Lean Meta Elab Term Command
-open Cleap.Meta.PairGen (Verdict G3Policy productionVerdict g3CheckerNames g3Obligation g3Evidence)
+open Cleap.Meta.PairGen (Verdict G3Policy productionVerdict g3CheckerNames g3Obligation g3Written g3Evidence)
 
 def verdictText : Verdict → String
   | .accept => "accepted"
@@ -40,10 +40,12 @@ The exception to this refusal is withheld: `Cleap.Bridge.V24Checker.obligation` 
 -/
 #guard_msgs in
 #eval show MetaM Unit from withoutModifyingEnv do
-  let (obl, evid) := g3CheckerNames
+  let (obl, wr, evid) := g3CheckerNames
   let own (n : Name) := mkIdent (`_root_ ++ n)
   liftCommandElabM do
     elabCommand (← `(@[term_elab $(mkIdent ``g3Obligation)] def $(own obl) : TermElab := fun _ _ =>
+      return mkConst ``True))
+    elabCommand (← `(@[term_elab $(mkIdent ``g3Written)] def $(own wr) : TermElab := fun _ _ =>
       return mkConst ``True))
     elabCommand (← `(@[term_elab $(mkIdent ``g3Evidence)] def $(own evid) : TermElab := fun _ _ =>
       return mkConst ``True.intro))
