@@ -1,0 +1,118 @@
+# <scheduler><tree><observation><fuel>|what is printed|what is evaluated, in that order (CA10B.Observe)
+# Schedulers: L left-first (Kics.Runtime), R right-first (CA10B.Provider), P right-first joined by projections.
+# LL is entering a leaf, =LL computing its value.
+Lbs1|cut| L R
+Rbs1|cut| R L
+Pbs1|cut| R
+Lbe1|none| L R
+Rbe1|none| R L
+Pbe1|none| R L
+Lbc1|0| L R
+Rbc1|0| R L
+Pbc1|0| R L
+Lbf1|first none| L R
+Rbf1|first none| R L
+Pbf1|first none| R L
+Lbl1|last none| L R
+Rbl1|last none| R L
+Pbl1|last none| R L
+Lba1|all| L R
+Rba1|all| R L
+Pba1|all| R L
+Lbs2|exhausted| L LL LR R RL RR
+Rbs2|exhausted| R RR RL L LR LL
+Pbs2|exhausted| R RR RL L LR LL
+Lbe2|some| L LL LR R RL RR
+Rbe2|some| R RR RL L LR LL
+Pbe2|some| R RR
+Lbc2|4| L LL LR R RL RR
+Rbc2|4| R RR RL L LR LL
+Pbc2|4| R RR RL L LR LL
+Lbf2|first 0| L LL LR R RL RR =LL
+Rbf2|first 3| R RR RL L LR LL =RR
+Pbf2|first 3| R RR =RR
+Lbl2|last 3| L LL LR R RL RR =RR
+Rbl2|last 0| R RR RL L LR LL =LL
+Pbl2|last 0| R RR RL L LR LL =LL
+Lba2|all 0 1 2 3| L LL LR R RL RR =LL =LR =RL =RR
+Rba2|all 3 2 1 0| R RR RL L LR LL =RR =RL =LR =LL
+Pba2|all 3 2 1 0| R RR =RR RL =RL L LR =LR LL =LL
+Lrs1|cut| L R
+Rrs1|cut| R L
+Prs1|cut| R
+Lre1|some| L R
+Rre1|some| R L
+Pre1|some| R L
+Lrc1|1| L R
+Rrc1|1| R L
+Prc1|1| R L
+Lrf1|first 0| L R =L
+Rrf1|first 0| R L =L
+Prf1|first 0| R L =L
+Lrl1|last 0| L R =L
+Rrl1|last 0| R L =L
+Prl1|last 0| R L =L
+Lra1|all 0| L R =L
+Rra1|all 0| R L =L
+Pra1|all 0| R L =L
+Lrs2|exhausted| L R RL RR
+Rrs2|exhausted| R RR RL L
+Prs2|exhausted| R RR RL L
+Lre2|some| L R RL RR
+Rre2|some| R RR RL L
+Pre2|some| R RR
+Lrc2|3| L R RL RR
+Rrc2|3| R RR RL L
+Prc2|3| R RR RL L
+Lrf2|first 0| L R RL RR =L
+Rrf2|first 3| R RR RL L =RR
+Prf2|first 3| R RR =RR
+Lrl2|last 3| L R RL RR =RR
+Rrl2|last 0| R RR RL L =L
+Prl2|last 0| R RR RL L =L
+Lra2|all 0 2 3| L R RL RR =L =RL =RR
+Rra2|all 3 2 0| R RR RL L =RR =RL =L
+Pra2|all 3 2 0| R RR =RR RL =RL L =L
+Lls1|cut| L R
+Rls1|cut| R L
+Pls1|cut| R L
+Lle1|some| L R
+Rle1|some| R L
+Ple1|some| R
+Llc1|1| L R
+Rlc1|1| R L
+Plc1|1| R L
+Llf1|first 3| L R =R
+Rlf1|first 3| R L =R
+Plf1|first 3| R =R
+Lll1|last 3| L R =R
+Rll1|last 3| R L =R
+Pll1|last 3| R L =R
+Lla1|all 3| L R =R
+Rla1|all 3| R L =R
+Pla1|all 3| R =R L
+Lls2|exhausted| L LL LR R
+Rls2|exhausted| R L LR LL
+Pls2|exhausted| R L LR LL
+Lle2|some| L LL LR R
+Rle2|some| R L LR LL
+Ple2|some| R
+Llc2|3| L LL LR R
+Rlc2|3| R L LR LL
+Plc2|3| R L LR LL
+Llf2|first 0| L LL LR R =LL
+Rlf2|first 3| R L LR LL =R
+Plf2|first 3| R =R
+Lll2|last 3| L LL LR R =R
+Rll2|last 0| R L LR LL =LL
+Pll2|last 0| R L LR LL =LL
+Lla2|all 0 1 3| L LL LR R =LL =LR =R
+Rla2|all 3 1 0| R L LR LL =R =LR =LL
+Pla2|all 3 1 0| R =R L LR =LR LL =LL
+L3b2|cut 3 2|
+R3b2|cut 2 3|
+P3b2|cut 2 3|
+L3b3|exhausted 3 2 1 0|
+R3b3|exhausted 0 1 2 3|
+P3b3|exhausted 0 1 2 3|
+R3b9|exhausted 0 1 2 3|
