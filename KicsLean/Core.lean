@@ -13,7 +13,7 @@ Traceability: requirement and decision names (L*, D*) refer to doc/DESIGN.md; B*
 the fixed decisions of doc/TASK.md.
 
 **What this module promises** (step I20, `doc/TASK-I20.md` N1, N2). The data types with their
-constructors are public by nature, and so are the abbreviations `Path`, `Supply` and `Binds`. Every
+constructors are public by nature, and so are the abbreviations `Path`, `Supply`, `Program` and `Binds`. Every
 function is hidden and has a law that says all of it: `ID.beq_iff`, `ID.child_eq`, `Supply.root_eq`,
 `Supply.split_eq`, `Supply.id_eq`, `cutK_eq`, `narrow_branches` for each lifted type, `coin_branches`,
 `free_eq`, `N.L.toNat?_eq_some_iff`, `Bool.L.toBool?_eq_some_iff`, and the equations of `ofNat` and
@@ -141,6 +141,10 @@ def id (s : Supply) : ID := .prog s
 theorem id_eq (s : Supply) : s.id = .prog s := by rfl
 
 end Supply
+
+/-- A program: fuel and supply to a lifted value. It is here, below the search, because the meaning of a
+program says nothing of a search (step I22, `doc/TASK-I22.md` N1). -/
+abbrev Program (α : Type) := Nat → Supply → α
 
 /-! ## Decisions and constraints (B5, B6) -/
 

@@ -29,14 +29,18 @@ open Cleap.Bridge.LeastPoint (Con Sol dot at0)
 
 /-- **Where an edge comes from** (step M9, D7, D8), so that a message can tell: a guard, by its number from 1;
 the equation of a requested value; a private number being at least zero; a lower bound reached before, in one
-case of a refutation by cases; or a guard that is no difference, with the lower bounds put for its other unknowns
-(step M10.1, `Cleap/Bridge/M10Edges.lean`). -/
+case of a refutation by cases; a guard that is no difference, with the lower bounds put for its other unknowns
+(step M10.1, `Cleap/Bridge/M10Edges.lean`); or, from step M11 (`Cleap/Bridge/M11Edges.lean`), a guard that is a
+difference once it is divided by the common factor of its coefficients, or one with the lower bounds put that hold after
+a number of rounds, divided by a factor before (1 where it isn't). -/
 inductive Origin where
   | guard (number : Nat)
   | value
   | natural
   | bound
   | lowered (number : Nat)
+  | divided (number factor : Nat)
+  | reached (number factor rounds : Nat)
   deriving DecidableEq, Repr
 
 /-- The origin of a constraint: guards are numbered from 1, and 0 stands for the value's equation. -/
@@ -721,6 +725,9 @@ def Origin.text : Origin → String
   | .natural => "a natural number"
   | .bound => "reached before"
   | .lowered g => s!"guard {g} and the lower bounds"
+  | .divided g f => s!"guard {g} divided by {f}"
+  | .reached g f k => s!"guard {g}{if f = 1 then "" else s!" divided by {f}"} and the lower bounds{if k = 0 then ""
+      else s!" after {k} rounds"}"
 
 /-- **A cycle in the words of the guards**: each edge with its guard, and what follows. -/
 def cycleText (names : List String) (es : List Edge) : String :=

@@ -15,6 +15,7 @@ import Audit.TestSubjects
 import Audit.Types
 import Cleap.Bridge.A10Tests
 import Cleap.Bridge.A11Tests
+import Cleap.Bridge.A12Tests
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Fixtures
 import Cleap.Bridge.A5Tests
@@ -178,6 +179,8 @@ import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.M10Client
 import Cleap.Bridge.M10Tests
+import Cleap.Bridge.M11Client
+import Cleap.Bridge.M11Tests
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
 import Cleap.Bridge.M2Client
@@ -340,6 +343,9 @@ import Cleap.Bridge.V25Before
 import Cleap.Bridge.V25Without
 import Cleap.Bridge.V26Keys
 import Cleap.Bridge.V26Tests
+import Cleap.Bridge.V27Runs
+import Cleap.Bridge.V27Tests
+import Cleap.Bridge.V27Write
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

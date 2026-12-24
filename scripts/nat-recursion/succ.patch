@@ -1,0 +1,22 @@
+--- a/NatRecursion/Judge.lean
++++ b/NatRecursion/Judge.lean
+@@ -240,6 +240,10 @@
+ def judge (i : Input) : IO Report := do
+   let names := i.roots.map (·.1)
+   let tree := if i.arm == .frozen then withChange i.tree else i.tree
++  let tree : Source := fun n => if n != ``Nat.succ_ne_zero then tree n else
++    match tree n, i.lawSource `NatRecursion.succNeZero with
++    | some (.thmInfo t), some (.thmInfo u) => some (.thmInfo { t with value := u.value })
++    | _, _ => none
+   let (_, reached) := graph tree names
+   let core := (operatorFault i.arm i.tree i.release).toArray.map (replaced, ·) ++ reached.filterMap fun c =>
+     if i.isCore c.name && c.name != replaced then (coreFault i.release i.further c).map (c.name, ·) else none
+--- a/NatRecursion/Laws.lean
++++ b/NatRecursion/Laws.lean
+@@ -26,4 +26,6 @@
+ theorem utf8Encode : (fun l : List Char => (l.flatMap String.utf8EncodeChar).toByteArray) = List.utf8Encode :=
+   funext fun _ => loop_eq _ _
+ 
++theorem succNeZero : ∀ n : Nat, n.succ ≠ 0 := fun _ h => Nat.noConfusion h
++
+ end NatRecursion

@@ -22,6 +22,8 @@ namespace Cleap.Tests.E6GateJobLate
 
 /-- A gate made by hand after the audit ran. -/
 theorem lateBypass (P : KicsLean.Refining N.L) (h : HoleFreeRuns P) : KicsLean.CountGate P := by
-  constructor; exact h
+  constructor
+  · exact h
+  · infer_instance
 
 end Cleap.Tests.E6GateJobLate

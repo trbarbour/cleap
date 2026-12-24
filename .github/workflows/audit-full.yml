@@ -168,5 +168,7 @@ jobs:
         if: always()
         with:
           name: second-kernel-coverage
-          path: ${{ runner.temp }}/second-kernel/coverage.tsv
+          path: |
+            ${{ runner.temp }}/second-kernel/coverage.tsv
+            ${{ runner.temp }}/second-kernel/counts.tsv
           if-no-files-found: ignore

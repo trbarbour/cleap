@@ -1,0 +1,18 @@
+# not compiled on 4.38.0-rc2	why
+Audit.Types	makes types by hand, without five fields that 4.38 wants
+AuditFixtures	imports AuditFixtures.Bad
+AuditFixtures.Bad	uses `native_decide` on purpose, which 4.38 refuses unless an option allows it
+Cleap.Bridge.AuditAll	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.AuditAllImports	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.AuditEqual	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.AuditGates	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.E4Boundary	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.P15Inventory	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.V18Tests	imports Audit.Types and Cleap.Bridge.V23Tests
+Cleap.Bridge.V23Tests	a message that it expects has another text in 4.38
+Cleap.Bridge.V24Exception	imports Cleap.Bridge.V23Tests
+Cleap.Tests.E10PublicConst	imports Audit.Types
+Cleap.Tests.E11PublicConst	imports Audit.Types
+Cleap.Tests.E6GateJob	imports Audit.Types
+Cleap.Tests.E6GateJobGated	imports Audit.Types
+CleapTests	imports Audit.Types

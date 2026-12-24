@@ -721,53 +721,15 @@ diff --git a/Cleap/Std/ProdStep.lean b/Cleap/Std/ProdStep.lean
 diff --git a/Cleap/Tests/AuditSelfTest.lean b/Cleap/Tests/AuditSelfTest.lean
 --- a/Cleap/Tests/AuditSelfTest.lean
 +++ b/Cleap/Tests/AuditSelfTest.lean
-@@ -74,14 +74,14 @@
- 
- end CleapAuditSelfTest
- 
--/--
-+/-
- error: structural CleapAuditSelfTest.wf: well-founded recursion in [CleapAuditSelfTest.wf]
- ---
- error: computation CleapAuditSelfTest.wf: uses propext in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_1 → Lean.Omega.Constraint.addInequality_sat → and_true → propext
- ---
- error: computation CleapAuditSelfTest.wf: uses Quot.sound in a proof or type (logical): CleapAuditSelfTest.wf → CleapAuditSelfTest.wf._proof_1 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
- -/
--#guard_msgs in
-+#guard_msgs (drop all) in
- #audit_decls CleapAuditSelfTest.wf
+@@ -111,7 +111,7 @@
  
  /--
-@@ -106,24 +106,24 @@
- 
- /-! F2 -/
- 
--#guard_msgs in
-+#guard_msgs (drop all) in
- #audit_decls CleapAuditSelfTest.f2.L CleapAuditSelfTest.f2'.L
- 
--/--
-+/-
  info: CleapAuditSelfTest.f2.L: profile propext + Quot.sound
-   propext: CleapAuditSelfTest.f2.L → CleapAuditSelfTest.landW → Nat.land → Nat.bitwise → Nat.bitwise._unary → _private.Init.Data.Nat.Bitwise.Basic.0.Nat.bitwise._unary._proof_1 → Nat.bitwise_rec_lemma → Nat.div_lt_self → and_self → propext
+-  propext: CleapAuditSelfTest.f2.L → CleapAuditSelfTest.landW → Nat.land → Nat.bitwise → Nat.bitwise._unary → _private.Init.Data.Nat.Bitwise.Basic.0.Nat.bitwise._unary._proof_1 → Nat.bitwise_rec_lemma → Nat.div_lt_self → and_self → propext
++  propext: CleapAuditSelfTest.f2.L → CleapAuditSelfTest.landW → Nat.land → Nat.bitwise → Nat.bitwise._unary → Nat.bitwise_rec_lemma → Nat.div_lt_self → and_self → propext
    rigid callees [CleapAuditSelfTest.landW]
  -/
--#guard_msgs in
-+#guard_msgs (drop all) in
- #audit_report CleapAuditSelfTest.f2.L
- 
--/--
-+/-
- info: CleapAuditSelfTest.f2'.L: profile propext + Quot.sound
-   propext: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_1 → Int.lt_mul_ediv_self_add → Int.add_lt_add_left → Int.add_le_add_left → Int.add_assoc → eq_self → eq_true → propext
-   Quot.sound: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_1 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
-   rigid callees [CleapAuditSelfTest.halveW]
- -/
--#guard_msgs in
-+#guard_msgs (drop all) in
- #audit_report CleapAuditSelfTest.f2'.L
- 
- /-! F3, before the unrelated registration -/
+ #guard_msgs in
 diff --git a/Cleap/Tests/NegProjection.lean b/Cleap/Tests/NegProjection.lean
 --- a/Cleap/Tests/NegProjection.lean
 +++ b/Cleap/Tests/NegProjection.lean

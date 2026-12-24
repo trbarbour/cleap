@@ -448,9 +448,6 @@ instance {α β : Type} [Normalize α] [NonDet α] [Normalize β] [NonDet β] :
 def eval {α : Type} [Normalize α] (D : DecisionMap) (t : α) : Outcome α :=
   (Normalize.probe D t).toOutcome
 
-/-- A program: fuel and supply to a lifted value. -/
-abbrev Program (α : Type) := Nat → Supply → α
-
 /-- A program that refines with fuel: `P n s ⊑ P m s` whenever `n ≤ m` (C5, theorem E).
 Programs built from lifted functions satisfy it by their argument-monotone lemmas. -/
 structure Refining (α : Type) [ApproxOrder α] where

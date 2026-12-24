@@ -25,6 +25,12 @@ sed -i 's/^import Cleap\.Meta\.Connect$/import Cleap.Meta.Surface/' "$scratch/Cl
 grep -q '^import Cleap.Meta.Surface$' "$scratch/Cleap/Std/Bool.lean" || fail "I14 T1: the edge was not put back"
 bounds_expect T1 1 "imports Cleap.Meta.Surface"
 bounds_expect T1 1 "Cleap.Bridge.AbsCases must not depend on Cleap.Meta.Lift"
+# Step I22, T2: the search put back under the meaning reaches the equality of answers too.
+bounds_tree
+sed -i 's/^import KicsLean\.Nth$/import KicsLean.Search/' "$scratch/KicsLean/Meaning.lean"
+grep -q '^import KicsLean.Search$' "$scratch/KicsLean/Meaning.lean" || fail "I22 T2: the import was not put back"
+bounds_expect "I22 T2" 1 "KicsLean.Meaning must not depend on KicsLean.Search"
+bounds_expect "I22 T2" 1 "KicsLean.Equality must not depend on KicsLean.Search"
 # A module that is gone, a line that can't be read and an empty list are errors, and not prohibitions that hold.
 bounds_tree
 rm "$scratch/Cleap/Bridge/WitnessLaw.lean"

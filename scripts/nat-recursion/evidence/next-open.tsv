@@ -1,0 +1,8 @@
+# definition reached by claims and not shown to be the same on 4.38.0-rc2	the change that it is laid to	claims
+"List" "get?Internal" "match_1"	"List" "get?Internal" "match_1"	561
+"Ordering" "isLE" "match_1"	"Ordering" "isLE" "match_1"	1
+"Ordering" "isLT" "match_1"	"Ordering" "isLT" "match_1"	1
+"Quotient"	"Quotient"	50
+"_private" "Init" "Data" "Format" "Basic" 0 "Std" "Format" "joinSep" "match_1"	"_private" "Init" "Data" "Format" "Basic" 0 "Std" "Format" "joinSep" "match_1"	4
+"_private" "Init" "Data" "Repr" 0 "List" "repr" "match_1"	"_private" "Init" "Data" "Repr" 0 "List" "repr" "match_1"	2
+"_private" "Init" "Data" "ToString" "Extra" 0 "List" "toString" "match_1"	"_private" "Init" "Data" "ToString" "Extra" 0 "List" "toString" "match_1"	403

@@ -29,6 +29,10 @@ the owner scan (`Cleap.Meta.ownerScan`, step E5.2) finds and doesn't flag, globa
   (`contractViolations`) checks that each is given; `specialisationEvidence` checks each against the
   environment: which instance each client's value is (elaboration chose it in the client's module),
   the client's imports, and the data fields of the two instances at the special head.
+* **C10** an instance about another provider (step C6.1, doc/TASK-C6.md K1): a class such as
+  `KicsLean.OpenSteps α` takes an instance (`Normalize α`) as a parameter, and the owner's instance
+  fixes it to one that isn't what resolution gives a client there. Its fact then says nothing of the
+  search a client runs. C7 doesn't see it: two such instances have different heads.
 
 Both owner checks stay (Q7): the owner scan says who supplied an instance, Y7's check (step B7) which
 instance a claim selected, and this check whether what the owner supplies is what it promises.
@@ -50,11 +54,13 @@ structure InstFact where
   hyps : List Name
   deriving Repr, Inhabited, BEq
 
-/-- **The check** (C1–C8). `isField cls op`: `op` is a field projection of the class `cls`;
+/-- **The check** (C1–C8, C10). `isField cls op`: `op` is a field projection of the class `cls`;
 `declared n`: `n` is a declaration; `overlap i j`: the heads of the instances `i` and `j` unify
-(`headsOverlap`). -/
+(`headsOverlap`); `foreign i`: the classes of the instance parameters in the head of `i` that
+aren't the instances resolution gives there (`foreignParams`). -/
 def contractViolations (c : LiftContract) (insts : List InstFact) (isField : Name → Name → Bool)
-    (declared : Name → Bool) (overlap : Name → Name → Bool := fun _ _ => false) : List String := Id.run do
+    (declared : Name → Bool) (overlap : Name → Name → Bool := fun _ _ => false)
+    (foreign : Name → List Name := fun _ => []) : List String := Id.run do
   let mut out : Array String := #[]
   let rowOf (cls : Name) : Option Row := c.rows.find? (·.classes.contains cls)
   for r in c.rows do
@@ -103,6 +109,8 @@ def contractViolations (c : LiftContract) (insts : List InstFact) (isField : Nam
       for h in i.hyps.eraseDups do
         unless r.fieldHyps.contains h do
           out := out.push s!"C3 {c.lift}, row `{r.capability}`: the instance `{i.inst}` takes `{h}` of a field, not a hypothesis of the row"
+      for p in foreign i.inst do
+        out := out.push s!"C10 {c.lift}, row `{r.capability}`: the instance `{i.inst}` is about a `{p}` that is not the one resolution gives a client"
   return out.toList
 
 -- The check on a small contract: one row, one instance (C1, C2, C3, C4, C5 each once).
@@ -157,6 +165,9 @@ private def ov (i j : Name) : Bool := (i == `a && j == `b) || (i == `b && j == `
    "C8 T.L, row `terms`: the specialisation `a` of `a` is stale: their heads don't overlap or their classes differ",
    "C9 T.L, row `terms`: the specialisation `a` of `a` names one instance twice: an exception needs two distinct providers",
    "C9 T.L, row `terms`: the specialisation `a` of `a` gives no reason"]
+#guard contractViolations (twoProv []) [⟨`a, `C, []⟩, ⟨`c, `C, []⟩] (fun _ _ => true) (fun _ => true) ov
+    (fun i => if i == `c then [`D] else []) =
+  ["C10 T.L, row `terms`: the instance `c` is about a `D` that is not the one resolution gives a client"]
 private def twoRows : LiftContract :=
   { lift := `T.L, owner := `M,
     rows := [{ capability := "x", classes := [`C] }, { capability := "y", classes := [`C] }] }
@@ -188,6 +199,46 @@ run_meta do
   let o (i j : Name) := headsOverlap (`Audit.Contract.OverlapTest ++ i) (`Audit.Contract.OverlapTest ++ j)
   logInfo m!"{[← o `general `special, ← o `general `other, ← o `general `general', ← o `special `other]}"
 end OverlapTest
+
+/-- **The instance parameters in an instance's head that resolution wouldn't give** (C10): for each
+parameter of the head's class that is itself an instance, the class, if the instance found for the
+same type under the instance's own hypotheses isn't definitionally the one written (at instance
+transparency). -/
+def foreignParams (i : Name) : MetaM (List Name) := do
+  let ci ← getConstInfo i
+  forallTelescopeReducing ci.type fun _ head => do
+    let mut out : Array Name := #[]
+    let mut fnType ← inferType head.getAppFn
+    for a in head.getAppArgs do
+      let .forallE _ _ b bi ← whnfR fnType | break
+      fnType := b.instantiate1 a
+      if bi.isInstImplicit then
+        let cls ← inferType a
+        let same ← match ← synthInstance? cls with
+          | some j => withTransparency .instances (isDefEq a j)
+          | none => pure false
+        unless same do out := out.push (cls.getAppFn.constName?.getD .anonymous)
+    return out.toList
+
+namespace ForeignTest
+class Op (α : Type) where
+  op : α
+class Law (α : Type) [Op α] : Prop where
+  law : (Op.op : α) = Op.op
+instance chosen : Op Nat := ⟨0⟩
+@[reducible] def other : Op Nat := ⟨1⟩
+instance good : Law Nat := ⟨rfl⟩
+instance wrong : @Law Nat other := @Law.mk Nat other rfl
+instance under {α : Type} [Op α] : Op (List α) := ⟨[Op.op]⟩
+instance goodUnder {α : Type} [Op α] : Law (List α) := ⟨rfl⟩
+/-- info: [[], [Audit.Contract.ForeignTest.Op], []] -/
+#guard_msgs in
+run_meta do logInfo m!"{← [``good, ``wrong, ``goodUnder].mapM foreignParams}"
+-- The two laws have different heads, so C7 finds no second provider, and C10 names the wrong one.
+/-- info: false -/
+#guard_msgs in
+run_meta do logInfo m!"{← headsOverlap ``good ``wrong}"
+end ForeignTest
 
 /-- The overlap relation on a list of instances, computed once per pair of the same class. -/
 def overlapOf (insts : List InstFact) : MetaM (Name → Name → Bool) := do
@@ -350,7 +401,10 @@ def violationsOf (c : LiftContract) (drop : List Name := []) : MetaM (List Strin
     for sp in r.specialisations do
       if let some i := insts.find? (·.inst == sp.special) then
         evidence := evidence ++ (← specialisationEvidence c.lift r.capability i.cls sp)
-  return (contractViolations c insts (isFieldIn env) env.contains (← overlapOf insts) ++ evidence, insts)
+  let mut foreign : NameMap (List Name) := {}
+  for i in insts do foreign := foreign.insert i.inst (← foreignParams i.inst)
+  return (contractViolations c insts (isFieldIn env) env.contains (← overlapOf insts)
+    (fun n => (foreign.find? n).getD []) ++ evidence, insts)
 
 /-- The report of a passing contract: one line per row with its instances. -/
 def report (c : LiftContract) (insts : List InstFact) : String := Id.run do

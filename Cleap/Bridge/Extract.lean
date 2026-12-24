@@ -31,6 +31,7 @@ types. Terms:
 | `match s with \| c₀ => t \| c₁ => f`, on `bit` | `caseBit s t f` (alternatives in either order) |
 | `match s with \| (a, b) => body`, where `body` first inspects `a` or `b`, or (G15.1) `s` is an unknown | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
 | `(fun x => b) a` | `let_ a b`: a source redex binds its argument once |
+| (A12) `(fun x => b) a`, where `a` is a variable and `b` doesn't use `x` | `b` |
 | (G8.1) `p.1`, `p.2` outside an `atom!` operand | `fst p`, `snd p` (lazy: an undefined other field is not observed) |
 | (S3) the constructors of a Peano-shaped type | `nzero`, `succ e` |
 | (S3) `match s with \| z => t \| s n => f`, on a Peano-shaped type | `caseNat s t f`, with `n` bound |
@@ -591,6 +592,8 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
   | fuel + 1, s, e => do
   let rec' := tmOfAux fuel
   let e ← instantiateMVars e
+  -- The lifter writes the variable for such a name too; here a name that is still used is a `let`.
+  if let some e := Cleap.Meta.dropUnusedName? e then return ← rec' s e
   -- An applied `fun` is a source redex. It is read as a `let` of its first argument, which
   -- binds the argument once, as the lifter does (D27), and never beta-reduced: that would
   -- duplicate a choice (Codex on PR 44).

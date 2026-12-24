@@ -21,7 +21,8 @@ reached only through a gate:
   checks nothing about the source: the gate is a proposition about the compiled program, so it
   is enforced by the command plus an audit of every mention of `CountGate`
   (`#count_gate_audit`, M4). The gate carries `HoleFreeRuns P` (C2b's `VarFree`), necessary but
-  not sufficient (`narrow_holeFree`, G1).
+  not sufficient (`narrow_holeFree`, G1), and the type's law `OpenSteps` (step C6.1), under which
+  the search reports each path once. A type without that law has no gate, so no counts.
 * **What is counted.** A counted capsule holds one entry per answer of the exhaustive inner
   search, and the search reports each decision path once (D23): the count of a value is the
   number of its derivations (`capsuleCounted_count_derivations`, step C5; the proof is in
@@ -270,10 +271,13 @@ of every program definitionally equal to it. So the seal is the `count_gate` com
 source check by a trusted metaprogram (M4), plus `#count_gate_audit`, which lists every other
 declaration that mentions `CountGate`. The preferred design (M5, L23) replaces that check by a kernel-checked
 provenance invariant once generated programs have a typing context (step P1). -/
-structure CountGate {α : Type} [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop where
+structure CountGate {α : Type} [Normalize α] [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop where
   private mk ::
   /-- The necessary term-level condition (M6). -/
   holeFree : HoleFreeRuns P
+  /-- The law of the type's probe (step C6.1), for the instance that the search uses. Without it one
+  path may be reported twice, so a type without it has no counts. -/
+  openSteps : OpenSteps α
 
 /-! ## Ground reading of pairs -/
 
@@ -368,10 +372,10 @@ so they are here, where `#count_gate_audit` allows it. -/
 section Derivations
 
 variable {α β : Type} [Normalize α] [ApproxOrder α] [Semantics α β] [GroundRead α β]
-  [HoleFree α] [LawfulProbe α] [OpenSteps α] [DecidableEq β]
+  [HoleFree α] [LawfulProbe α] [DecidableEq β]
 
 omit [Normalize α] [ApproxOrder α] [Semantics α β] [GroundRead α β] [HoleFree α]
-  [LawfulProbe α] [OpenSteps α] in
+  [LawfulProbe α] in
 /-- The step of `CountedBag.count` counts as `List.count` does. -/
 theorem foldl_countStep_eq (v : β) : ∀ (l : List β) (b : Nat),
     l.foldl (countStep v) b = b + l.count v
@@ -389,6 +393,7 @@ theorem capsuleCounted_size_derivations {P : Refining α} {g : CountGate P} {k b
     {B : CountedBag β} (hB : capsuleCounted P g k budget = .decided B) {m : Nat} (hkm : k ≤ m)
     {l : List (Answer α)} (hl : Enumerates (HasDerivation (P.run m Supply.root)) l) :
     B.size = l.length := by
+  have := g.openSteps
   cases hv : groundAnswers (β := β) P k budget with
   | none => unfold capsuleCounted at hB; rw [hv] at hB; cases hB
   | some vs =>
@@ -406,6 +411,7 @@ theorem capsuleCounted_count_derivations {P : Refining α} {g : CountGate P} {k 
     {B : CountedBag β} (hB : capsuleCounted P g k budget = .decided B) {m : Nat} (hkm : k ≤ m)
     (v : β) {l : List (Answer α)}
     (hl : Enumerates (DerivationOf (P.run m Supply.root) v) l) : B.count v = l.length := by
+  have := g.openSteps
   cases hv : groundAnswers (β := β) P k budget with
   | none => unfold capsuleCounted at hB; rw [hv] at hB; cases hB
   | some vs =>
@@ -419,6 +425,7 @@ theorem capsuleCounted_derivationsOf {P : Refining α} {g : CountGate P} {k budg
     (v : β) :
     Enumerates (DerivationOf (P.run m Supply.root) v) (derivationsOf P k budget v) ∧
       B.count v = (derivationsOf P k budget v).length := by
+  have := g.openSteps
   have hex : (P.search k budget).flags.exhaustive = true :=
     (capsule_decided (capsuleCounted_decided hB)).1
   have h := derivationsOf_enumerates P hkm hex v

@@ -14,8 +14,8 @@ unknown with a positive coefficient, and one from zero, with the lower bounds pu
   certificate names an edge by its place in the list, so it can't bring a weight or a bound of its own.
 * `lowered_hold`: a solution above the bounds satisfies every edge. Not the other way round: the edge says less than
   the guard, so a witness is still checked with the guard (D7).
-* `guardEdges`, `cycleCheck`, `cycle?`: the cycle among a term's guards (step M8.2), with these edges at the bounds
-  zero (D3). In one case of a tree the bounds are that case's (`edgesAt`, `Cleap/Bridge/M9Cases.lean`).
+* The cycle among a term's guards (step M8.2) has these edges at the bounds zero (D3; `guardEdges`,
+  `Cleap/Bridge/M11Edges.lean`). In one case of a tree the bounds are that case's (`edgesAt`, `Cleap/Bridge/M9Cases.lean`).
 -/
 
 namespace Cleap.Bridge.Diff
@@ -167,49 +167,5 @@ theorem lowered_wf {n : Nat} {gs : List Con} {x : List Nat} (hl : ∀ c ∈ gs, 
       rcases List.mem_cons.mp hp with rfl | hp
       · exact Nat.succ_pos n
       · exact hl c hc ▸ highs_lt hp
-
-/-! ## The guards of a term -/
-
-open Cleap.Source (Ctx Ty Tm Env Total Derives)
-open Cleap.Bridge.SumFibre (numIx)
-open Cleap.Bridge.LeastPoint (system system_sol system_length Under)
-
-/-- **The edges of a term's guards**, built from the term by the finder and by the check: the differences, then the
-other guards with zero put for the unknowns that aren't at an end. -/
-def guardEdges {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : List Edge :=
-  let s := system (numIx ρ) 0 e
-  edges s.1 s.2 ++ lowered s.2 (List.replicate s.1 0)
-
-/-- The check of a cycle among a term's guards. -/
-def cycleCheck {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (b : Nat) (is : List Nat) : Bool :=
-  cycleOk (guardEdges ρ e) b is
-
-/-- A cycle among a term's guards. -/
-def cycle? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Option (Nat × List Nat) :=
-  cycleOf? (guardEdges ρ e) (system (numIx ρ) 0 e).1
-
-/-- **H2**: a cycle of positive weight among the guards excludes every value. -/
-theorem cycleCheck_excl {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {b : Nat} {is : List Nat}
-    (h : cycleCheck ρ e b is = true) : Cleap.Bridge.AbsRules.Excl ρ e := by
-  intro v hv hd
-  obtain ⟨y, hl, hy⟩ := system_sol (Under.zero ρ) hv hd
-  have hn : ∀ g ∈ (system (numIx ρ) 0 e).2, g.cs.length = y.length := fun g hg => (system_length g hg).trans hl.symm
-  refine cycle_refutes h (num y) fun d hd => ?_
-  rcases List.mem_append.mp hd with hd | hd
-  · exact edges_hold hn hy d hd
-  · exact lowered_hold hn hy (hl ▸ LE.zeros y) (List.length_replicate.trans hl.symm) d hd
-
-theorem cycle?_ok {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {p : Nat × List Nat} (h : cycle? ρ e = some p) :
-    cycleCheck ρ e p.1 p.2 = true := cycleOf?_ok h
-
-theorem cycle?_isSome {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {b : Nat} {is : List Nat}
-    (h : cycleCheck ρ e b is = true) : (cycle? ρ e).isSome = true :=
-  cycleOf?_isSome (fun d hd => (List.mem_append.mp hd).elim (edges_wf system_length d) (lowered_wf system_length d)) h
-
-/-- The least numbers that the guards that are differences allow, outermost binder first: a proposal, checked
-elsewhere. -/
-def diffPoint {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : List Nat :=
-  let s := system (numIx ρ) 0 e
-  (point (edges s.1 s.2) s.1).reverse
 
 end Cleap.Bridge.Diff
