@@ -19,6 +19,8 @@ import Cleap.Bridge.REP3Demand
 import Cleap.Bridge.REP5Basis
 -- The same for step REP9.
 import Cleap.Bridge.REP9Basis
+-- The same for step REP16.
+import Cleap.Bridge.REP16Nested
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
