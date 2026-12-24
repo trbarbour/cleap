@@ -9,12 +9,14 @@
 | Question | Verdict |
 | --- | --- |
 | Do several variables work, also when they share choices? | **Yes.** Addition is proved for any two lifted numbers. Nothing is asked about how they relate to each other |
-| Does the order of two demands matter? | **No**, up to lookups. The final lists differ, as the review says |
+| Does the order of two demands matter? | **No** for successful derivations: they correspond, and their final lookups agree. The final lists can differ, and so can the verdict of a search with little fuel (see the correction below) |
 | Does recursion need a stronger public law? | **No.** The stop condition did not arise |
 | Does the rule refuse a choice that reuses its parent's identity? | **Yes**, and no other use of the rules gets around that |
-| Can the evidence be proposed by reflection? | **Yes**, for every declaration without a recursion of its own: 31 of 44 |
+| Can the evidence be proposed by reflection? | **Yes**, for 31 of 44. The other 13 are written by hand (section 5) |
 
 All 44 declarations of the study now have a proof by the rules. Before this step 7 open declarations had none, and 15 closed ones had only a finite check. **The step ends here, and what follows is Tim's decision** (section 8).
+
+**Correction, 24 December**, after [the review of this step](../REVIEW-CA4B.md). The first version of this report overstated two things. Demand order matters for what a search with a fixed budget can establish: `Orders.agda` has two orders without derivations, of which one is exhausted at fuel 0 and the other is cut. And `derive` was not used for every declaration without a recursion of its own: `coin`, `double` and the five controls are written by hand. No theorem is affected.
 
 ## 2. The relation
 
@@ -63,7 +65,7 @@ The fault of CA4A, one supply for all arguments of a call, is still tested. `Sha
 
 ## 5. Evidence by reflection
 
-`derive` reads a source term and proposes an element of the relation. It is not trusted: Agda checks the proposal against the lifted program. It covers every construct except recursion, where the choices of one step have to be named. Those are the eight functions and five controls in `Translated.agda`, written by hand. The review asked for one existing declaration. The macro worked for the others without a change, so the table uses it. The accepted fragment has not grown.
+`derive` reads a source term and proposes an element of the relation. It is not trusted: Agda checks the proposal against the lifted program. It covers every construct except recursion, where the choices of one step have to be named. It also needs a certificate for each function that is called, at most two arguments in a call, and a term of bounded depth. The 13 declarations in `Translated.agda` are written by hand: six with the recursion rule, and seven that don't need it. The review asked for one existing declaration. The macro worked for the others without a change, so the table uses it. The accepted fragment has not grown.
 
 ## 6. Coverage
 

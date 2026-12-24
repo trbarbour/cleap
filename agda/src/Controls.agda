@@ -82,43 +82,8 @@ decided-sum b = +-correct (left []) same-coin same-coin _
   (λ i a → decided-other i (right []) b [] (elsewhere i a)) same-coin-foreign
 
 ------------------------------------------------------------------------
--- The two orders of two demands, on independent coins
-
-i j : ID
-i = ident (left [])
-j = ident (right [])
-
-left-coin right-coin : Natᴸ
-left-coin  = coinᴸ (left [])
-right-coin = coinᴸ (right [])
-
-left-first right-first : Tree ⊤
-left-first  = demand nat left-coin (wholeᴺ 0) >>=ᵀ λ _ → demand nat right-coin (wholeᴺ 1)
-right-first = demand nat right-coin (wholeᴺ 1) >>=ᵀ λ _ → demand nat left-coin (wholeᴺ 0)
-
-one-order : Derivation [] left-first tt
-one-order = inl (inr refl)
-other-order : Derivation [] right-first tt
-other-order = inr (inl refl)
-
--- The final lists hold the decisions as they were made, the latest first.
-one-list : final [] left-first one-order ≡ (j , true) ∷ (i , false) ∷ []
-one-list = refl
-other-list : final [] right-first other-order ≡ (i , false) ∷ (j , true) ∷ []
-other-list = refl
-
-lists-differ : final [] left-first one-order ≡ final [] right-first other-order → ⊥
-lists-differ e = false≢true (sym (cong latest e))
-  where
-  latest : Decisions → Bool
-  latest []            = false
-  latest ((_ , b) ∷ _) = b
-
--- And every lookup agrees, here and for any two values, parts and states.
-lookups-agree : final [] left-first one-order ≈ final [] right-first other-order
-lookups-agree = snd (any-order nat nat left-coin right-coin (wholeᴺ 0) (wholeᴺ 1) []) one-order
-
--- With one coin in both places, 0 for the one and 1 for the other can't be had.
+-- The order of demands on two coins is in Orders.agda. With one coin in both places,
+-- 0 for the one and 1 for the other can't be had.
 off-diagonal : Derivation [] (demand nat same-coin (wholeᴺ 0) >>=ᵀ λ _ → demand nat same-coin (wholeᴺ 1)) tt → ⊥
 off-diagonal (inl ())
 off-diagonal (inr ())

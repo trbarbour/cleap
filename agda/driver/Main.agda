@@ -8,7 +8,9 @@ module Main where
 open import Kics.Base
 open import Kics.Runtime
 open import Kics.Examples
+open import Kics.Lift using (if_then_else_)
 open import Kics.Tests using (natTree; generated; sourceTerms; associations)
+open import Orders using (i; j; moved)
 open import Agda.Builtin.IO
 open import Agda.Builtin.String
 
@@ -68,6 +70,8 @@ answersText =
   & numbers "shared-2" 9 sharedTwiceᴸ
   & line "let-x=coin-in-(x,upTo-(suc-x))" showPair (search 9 [] (observePair (rankedᴸ [])))
   & line "let-x=coin-in-(upTo-(suc-x),x)" showPair (search 9 [] (observePair (rankedLastᴸ [])))
+  & "moved-test-left-i " & (if moved i then "yes" else "no") & "\n"
+  & "moved-test-left-j " & (if moved j then "yes" else "no") & "\n"
   & numbers "coin-without-fuel" 0 coinᴸ
   & numbers "upTo-3-fuel-2" 2 upToThreeᴸ
 
