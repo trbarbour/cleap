@@ -1,0 +1,439 @@
+
+right 8
+  cases.other-phases: cold 197 (121–236) ms, warm 142 (107–177) ms [3, 6 runs]
+  cases.typed: cold 35.3 (29.1–42.5) ms, warm 33.3 (26.6–40.6) ms [3, 6 runs]
+  cases.flat: cold 307 (303–309) ms, warm 327 (295–368) ms [3, 6 runs]
+  cases.conserving-and-records: cold 6.0 (3.8–6.2) ms, warm 4.7 (3.7–5.2) ms [3, 6 runs]
+  cases.sum: cold 545 (459–591) ms, warm 521 (433–564) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 3.2 (2.9–4.4) ms, warm 4.3 (3.4–4.7) ms [3, 6 runs]
+  cases.flat.meta-check: cold 11.8 (10.9–12.1) ms, warm 15.0 (11.4–17.7) ms [3, 6 runs]
+  cases.follows: cold 47.6 (46.5–51.3) ms, warm 60.5 (43.7–70.3) ms [3, 6 runs]
+  sites.other-phases: cold 124 (118–135) ms, warm 133 (116–161) ms [3, 6 runs]
+  sites.typed: cold 27.8 (27.8–35.0) ms, warm 31.8 (29.4–39.9) ms [3, 6 runs]
+  sites.flat: cold 14.0 (11.3–15.2) ms, warm 9.3 (8.6–13.5) ms [3, 6 runs]
+  sites.conserving-and-records: cold 3.1 (3.0–4.3) ms, warm 3.2 (3.0–4.3) ms [3, 6 runs]
+  sites.sum: cold 166 (163–190) ms, warm 178 (157–219) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 7.0 (6.5–9.6) ms, warm 6.8 (6.1–9.8) ms [3, 6 runs]
+  sites.flat.meta-check: cold 15.5 (14.5–19.2) ms, warm 14.2 (13.0–19.9) ms [3, 6 runs]
+  sites.proof.tree: 371
+  sites.proof.distinct: 87
+  sites.context-constants: 5
+  sites.context-constants.tree: 1828
+  sites.follows: cold 43.8 (41.5–57.6) ms, warm 46.8 (41.4–60.4) ms [3, 6 runs]
+  values.other-phases: cold 115 (111–154) ms, warm 153 (112–167) ms [3, 6 runs]
+  values.typed: cold 31.6 (27.8–38.9) ms, warm 45.1 (28.2–79.3) ms [3, 6 runs]
+  values.flat: cold 5.9 (5.8–8.0) ms, warm 7.4 (5.6–11.3) ms [3, 6 runs]
+  values.conserving-and-records: cold 3.3 (3.0–4.2) ms, warm 3.9 (3.2–6.0) ms [3, 6 runs]
+  values.sum: cold 156 (148–205) ms, warm 212 (149–259) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 4.0 (3.9–6.2) ms, warm 5.5 (3.8–5.7) ms [3, 6 runs]
+  values.flat.meta-check: cold 8.4 (7.7–11.0) ms, warm 10.0 (7.6–12.1) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 1828
+  values.follows: cold 46.8 (42.1–59.1) ms, warm 58.0 (40.9–65.3) ms [3, 6 runs]
+  cases.flat.unlimited: cold 321 (259–345) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 3.3 (2.9–3.9) ms [3, 0 runs]
+  cases.proof.tree: 17157
+  cases.proof.distinct: 1620
+  cases.context-constants: 30
+  cases.context-constants.tree: 123824
+  cases.flat.unlimited.splitter: cold 215 (145–231) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 132 (92.2–148) ms [3, 0 runs]
+  sites.flat.read: cold 0.45 (0.30–0.55) ms, warm 0.30 (0.20–0.74) ms [3, 6 runs]
+  sites.flat.test: cold 0.29 (0.19–0.33) ms, warm 0.24 (0.19–0.38) ms [3, 6 runs]
+  sites.flat.write: cold 0.40 (0.28–0.46) ms, warm 0.22 (0.17–0.35) ms [3, 6 runs]
+  production.command: cold 475 (441–513) ms, warm 545 (386–651) ms [3, 6 runs]
+
+right 16
+  cases.other-phases: cold 226 (208–262) ms, warm 228 (180–270) ms [3, 6 runs]
+  cases.typed: cold 70.7 (65.2–74.5) ms, warm 78.5 (62.8–94.2) ms [3, 6 runs]
+  cases.flat: cold 1000 (880–1066) ms, warm 992 (838–1273) ms [3, 6 runs]
+  cases.conserving-and-records: cold 5.8 (3.8–6.7) ms, warm 4.7 (3.5–5.1) ms [3, 6 runs]
+  cases.sum: cold 1285 (1175–1408) ms, warm 1263 (1162–1630) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 6.3 (5.9–8.8) ms, warm 8.0 (6.5–9.6) ms [3, 6 runs]
+  cases.flat.meta-check: cold 29.6 (29.4–45.2) ms, warm 42.9 (30.1–45.5) ms [3, 6 runs]
+  cases.follows: cold 81.3 (76.4–120) ms, warm 110 (79.5–117) ms [3, 6 runs]
+  sites.other-phases: cold 174 (165–218) ms, warm 228 (174–280) ms [3, 6 runs]
+  sites.typed: cold 66.4 (63.8–103) ms, warm 91.1 (62.8–107) ms [3, 6 runs]
+  sites.flat: cold 25.8 (23.6–39.5) ms, warm 33.8 (20.8–36.7) ms [3, 6 runs]
+  sites.conserving-and-records: cold 3.6 (3.4–5.3) ms, warm 4.9 (3.4–5.3) ms [3, 6 runs]
+  sites.sum: cold 268 (258–366) ms, warm 352 (268–429) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 18.1 (17.8–29.9) ms, warm 29.1 (17.3–30.9) ms [3, 6 runs]
+  sites.flat.meta-check: cold 37.0 (36.6–59.8) ms, warm 58.3 (35.7–61.6) ms [3, 6 runs]
+  sites.proof.tree: 659
+  sites.proof.distinct: 127
+  sites.context-constants: 5
+  sites.context-constants.tree: 3236
+  sites.follows: cold 74.9 (74.5–126) ms, warm 112 (77.3–126) ms [3, 6 runs]
+  values.other-phases: cold 191 (161–273) ms, warm 223 (179–274) ms [3, 6 runs]
+  values.typed: cold 81.9 (63.9–101) ms, warm 96.1 (66.0–101) ms [3, 6 runs]
+  values.flat: cold 16.3 (12.4–21.0) ms, warm 19.8 (12.6–21.7) ms [3, 6 runs]
+  values.conserving-and-records: cold 4.1 (3.1–5.0) ms, warm 4.7 (3.3–5.2) ms [3, 6 runs]
+  values.sum: cold 293 (240–400) ms, warm 340 (260–401) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 15.1 (10.0–17.0) ms, warm 16.0 (10.2–17.9) ms [3, 6 runs]
+  values.flat.meta-check: cold 28.8 (21.1–35.6) ms, warm 34.7 (25.2–38.0) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 3236
+  values.follows: cold 95.4 (75.1–121) ms, warm 122 (75.5–125) ms [3, 6 runs]
+  cases.flat.unlimited: cold 876 (850–1284) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 6.5 (6.2–8.2) ms [3, 0 runs]
+  cases.proof.tree: 40661
+  cases.proof.distinct: 3076
+  cases.context-constants: 46
+  cases.context-constants.tree: 432920
+  cases.flat.unlimited.splitter: cold 809 (620–886) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 297 (237–332) ms [3, 0 runs]
+  sites.flat.read: cold 0.50 (0.34–0.55) ms, warm 0.37 (0.25–0.42) ms [3, 6 runs]
+  sites.flat.test: cold 0.49 (0.35–0.71) ms, warm 0.45 (0.28–0.50) ms [3, 6 runs]
+  sites.flat.write: cold 0.57 (0.35–0.59) ms, warm 0.32 (0.22–0.35) ms [3, 6 runs]
+  production.command: cold 1409 (1133–1651) ms, warm 1529 (1146–1593) ms [3, 6 runs]
+
+right 32
+  cases.other-phases: cold 442 (288–469) ms, warm 390 (313–648) ms [3, 6 runs]
+  cases.typed: cold 224 (186–265) ms, warm 221 (182–376) ms [3, 6 runs]
+  cases.flat: cold 4857 (4605–5643) ms, warm 4818 (4286–5474) ms [3, 6 runs]
+  cases.conserving-and-records: cold 5.1 (4.3–6.6) ms, warm 5.1 (3.8–6.3) ms [3, 6 runs]
+  cases.sum: cold 5528 (5086–6383) ms, warm 5434 (4786–6299) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 28.4 (23.6–29.3) ms, warm 33.0 (24.3–38.3) ms [3, 6 runs]
+  cases.flat.meta-check: cold 172 (137–174) ms, warm 176 (141–196) ms [3, 6 runs]
+  cases.follows: cold 218 (174–225) ms, warm 199 (161–268) ms [3, 6 runs]
+  sites.other-phases: cold 421 (340–429) ms, warm 420 (342–452) ms [3, 6 runs]
+  sites.typed: cold 247 (244–275) ms, warm 263 (207–270) ms [3, 6 runs]
+  sites.flat: cold 110 (93.2–134) ms, warm 118 (87.2–124) ms [3, 6 runs]
+  sites.conserving-and-records: cold 4.8 (4.2–5.7) ms, warm 5.0 (4.1–5.4) ms [3, 6 runs]
+  sites.sum: cold 783 (681–844) ms, warm 792 (673–851) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 104 (70.5–113) ms, warm 106 (88.2–122) ms [3, 6 runs]
+  sites.flat.meta-check: cold 179 (128–201) ms, warm 178 (136–208) ms [3, 6 runs]
+  sites.proof.tree: 1235
+  sites.proof.distinct: 207
+  sites.context-constants: 5
+  sites.context-constants.tree: 6052
+  sites.follows: cold 226 (166–272) ms, warm 240 (179–263) ms [3, 6 runs]
+  values.other-phases: cold 421 (295–522) ms, warm 431 (297–639) ms [3, 6 runs]
+  values.typed: cold 248 (174–292) ms, warm 226 (184–380) ms [3, 6 runs]
+  values.flat: cold 63.2 (44.6–73.5) ms, warm 56.5 (43.4–99.3) ms [3, 6 runs]
+  values.conserving-and-records: cold 4.9 (3.9–5.9) ms, warm 4.7 (3.5–7.3) ms [3, 6 runs]
+  values.sum: cold 736 (517–893) ms, warm 719 (539–1125) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 59.8 (39.4–66.3) ms, warm 49.4 (38.6–89.1) ms [3, 6 runs]
+  values.flat.meta-check: cold 108 (77.8–119) ms, warm 77.0 (71.9–153) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 6052
+  values.follows: cold 229 (160–271) ms, warm 206 (163–334) ms [3, 6 runs]
+  cases.flat.unlimited: cold 4417 (4334–6382) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 22.6 (21.9–35.4) ms [3, 0 runs]
+  cases.proof.tree: 112245
+  cases.proof.distinct: 7140
+  cases.context-constants: 78
+  cases.context-constants.tree: 1612904
+  cases.flat.unlimited.splitter: cold 4034 (3972–4371) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 935 (776–998) ms [3, 0 runs]
+  sites.flat.read: cold 0.65 (0.59–0.75) ms, warm 0.38 (0.36–0.59) ms [3, 6 runs]
+  sites.flat.test: cold 0.93 (0.67–1.0) ms, warm 0.63 (0.61–0.99) ms [3, 6 runs]
+  sites.flat.write: cold 0.79 (0.61–0.81) ms, warm 0.38 (0.37–0.59) ms [3, 6 runs]
+  production.command: cold 5493 (4982–6574) ms, warm 5372 (4766–6993) ms [3, 6 runs]
+
+full 4
+  cases.other-phases: cold 237 (201–311) ms, warm 240 (159–251) ms [3, 6 runs]
+  cases.typed: cold 62.2 (59.5–72.8) ms, warm 75.3 (51.0–80.8) ms [3, 6 runs]
+  cases.flat: cold 911 (776–1088) ms, warm 964 (855–1164) ms [3, 6 runs]
+  cases.conserving-and-records: cold 5.9 (4.3–8.1) ms, warm 4.4 (3.6–5.1) ms [3, 6 runs]
+  cases.sum: cold 1301 (1079–1357) ms, warm 1270 (1069–1501) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 7.8 (5.8–8.9) ms, warm 7.7 (5.9–8.8) ms [3, 6 runs]
+  cases.flat.meta-check: cold 32.4 (29.7–40.9) ms, warm 33.6 (29.1–42.3) ms [3, 6 runs]
+  cases.follows: cold 97.7 (95.0–117) ms, warm 75.3 (70.5–108) ms [3, 6 runs]
+  sites.other-phases: cold 203 (165–254) ms, warm 236 (162–284) ms [3, 6 runs]
+  sites.typed: cold 76.5 (59.5–77.4) ms, warm 73.9 (62.3–83.7) ms [3, 6 runs]
+  sites.flat: cold 32.7 (22.4–34.2) ms, warm 29.4 (19.6–32.1) ms [3, 6 runs]
+  sites.conserving-and-records: cold 3.9 (3.8–4.9) ms, warm 5.2 (4.0–5.9) ms [3, 6 runs]
+  sites.sum: cold 317 (250–369) ms, warm 344 (247–406) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 19.3 (16.0–25.5) ms, warm 24.4 (17.1–29.5) ms [3, 6 runs]
+  sites.flat.meta-check: cold 43.2 (34.9–52.9) ms, warm 50.8 (38.5–56.9) ms [3, 6 runs]
+  sites.proof.tree: 623
+  sites.proof.distinct: 122
+  sites.context-constants: 5
+  sites.context-constants.tree: 3060
+  sites.follows: cold 106 (74.1–111) ms, warm 99.2 (75.0–118) ms [3, 6 runs]
+  values.other-phases: cold 238 (173–259) ms, warm 214 (153–257) ms [3, 6 runs]
+  values.typed: cold 73.1 (59.8–79.1) ms, warm 79.0 (53.1–84.6) ms [3, 6 runs]
+  values.flat: cold 17.5 (13.4–20.8) ms, warm 19.2 (11.3–19.7) ms [3, 6 runs]
+  values.conserving-and-records: cold 4.5 (3.6–4.6) ms, warm 4.8 (3.3–6.2) ms [3, 6 runs]
+  values.sum: cold 334 (250–364) ms, warm 319 (221–368) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 14.6 (11.3–14.9) ms, warm 13.7 (9.1–15.8) ms [3, 6 runs]
+  values.flat.meta-check: cold 29.4 (21.7–31.6) ms, warm 27.9 (21.2–31.8) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 3060
+  values.follows: cold 104 (72.7–109) ms, warm 101 (70.2–111) ms [3, 6 runs]
+  cases.flat.unlimited: cold 1066 (776–1079) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 8.1 (6.1–8.4) ms [3, 0 runs]
+  cases.proof.tree: 37275
+  cases.proof.distinct: 2873
+  cases.context-constants: 44
+  cases.context-constants.tree: 384042
+  cases.flat.unlimited.splitter: cold 679 (622–795) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 263 (242–282) ms [3, 0 runs]
+  sites.flat.read: cold 0.51 (0.48–0.63) ms, warm 0.31 (0.25–0.39) ms [3, 6 runs]
+  sites.flat.test: cold 0.45 (0.44–0.49) ms, warm 0.34 (0.26–0.48) ms [3, 6 runs]
+  sites.flat.write: cold 0.49 (0.46–0.52) ms, warm 0.28 (0.21–0.36) ms [3, 6 runs]
+  production.command: cold 1214 (1025–1422) ms, warm 1329 (992–1527) ms [3, 6 runs]
+
+full 5
+  cases.other-phases: cold 386 (270–439) ms, warm 357 (266–398) ms [3, 6 runs]
+  cases.typed: cold 149 (132–198) ms, warm 187 (129–201) ms [3, 6 runs]
+  cases.flat: cold 4047 (4013–5480) ms, warm 5162 (4135–5464) ms [3, 6 runs]
+  cases.conserving-and-records: cold 6.2 (6.1–7.4) ms, warm 4.8 (3.7–5.5) ms [3, 6 runs]
+  cases.sum: cold 4555 (4455–6123) ms, warm 5717 (4649–6016) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 25.4 (20.3–30.0) ms, warm 26.4 (20.8–35.6) ms [3, 6 runs]
+  cases.flat.meta-check: cold 138 (121–187) ms, warm 170 (128–196) ms [3, 6 runs]
+  cases.follows: cold 175 (174–226) ms, warm 195 (156–234) ms [3, 6 runs]
+  sites.other-phases: cold 380 (376–449) ms, warm 399 (327–462) ms [3, 6 runs]
+  sites.typed: cold 188 (172–188) ms, warm 197 (183–221) ms [3, 6 runs]
+  sites.flat: cold 109 (79.4–110) ms, warm 116 (107–127) ms [3, 6 runs]
+  sites.conserving-and-records: cold 4.9 (4.2–5.3) ms, warm 5.3 (5.0–5.8) ms [3, 6 runs]
+  sites.sum: cold 684 (632–752) ms, warm 723 (624–802) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 76.5 (75.6–100) ms, warm 111 (101–123) ms [3, 6 runs]
+  sites.flat.meta-check: cold 161 (124–174) ms, warm 183 (172–196) ms [3, 6 runs]
+  sites.proof.tree: 1199
+  sites.proof.distinct: 202
+  sites.context-constants: 5
+  sites.context-constants.tree: 5876
+  sites.follows: cold 155 (153–227) ms, warm 226 (208–266) ms [3, 6 runs]
+  values.other-phases: cold 323 (296–327) ms, warm 347 (323–440) ms [3, 6 runs]
+  values.typed: cold 187 (172–200) ms, warm 165 (137–202) ms [3, 6 runs]
+  values.flat: cold 60.4 (44.7–63.0) ms, warm 56.3 (42.5–69.1) ms [3, 6 runs]
+  values.conserving-and-records: cold 4.9 (3.9–5.3) ms, warm 4.4 (3.7–5.3) ms [3, 6 runs]
+  values.sum: cold 548 (544–596) ms, warm 597 (524–680) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 55.1 (37.5–59.9) ms, warm 43.4 (37.6–63.3) ms [3, 6 runs]
+  values.flat.meta-check: cold 102 (75.0–115) ms, warm 85.6 (67.2–108) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 5876
+  values.follows: cold 202 (154–218) ms, warm 173 (142–216) ms [3, 6 runs]
+  cases.flat.unlimited: cold 4641 (4056–5284) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 29.1 (21.6–32.0) ms [3, 0 runs]
+  cases.proof.tree: 106811
+  cases.proof.distinct: 6841
+  cases.context-constants: 76
+  cases.context-constants.tree: 1517210
+  cases.flat.unlimited.splitter: cold 4174 (3894–4316) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 858 (832–925) ms [3, 0 runs]
+  sites.flat.read: cold 0.71 (0.49–0.75) ms, warm 0.46 (0.37–0.61) ms [3, 6 runs]
+  sites.flat.test: cold 1.0 (0.60–1.1) ms, warm 0.81 (0.61–0.97) ms [3, 6 runs]
+  sites.flat.write: cold 0.73 (0.51–0.77) ms, warm 0.52 (0.37–0.57) ms [3, 6 runs]
+  production.command: cold 6105 (5244–6246) ms, warm 5910 (4621–6431) ms [3, 6 runs]
+
+full 6
+  cases.other-phases: cold 768 (551–783) ms, warm 650 (516–793) ms [3, 6 runs]
+  cases.typed: cold 459 (390–490) ms, warm 454 (390–502) ms [3, 6 runs]
+  cases.flat: cold 13794 (12862–13829) ms, warm 13335 (10015–15448) ms [3, 6 runs]
+  cases.conserving-and-records: cold 10.4 (9.9–11.1) ms, warm 8.7 (6.5–10.3) ms [3, 6 runs]
+  cases.sum: cold 15031 (13815–15112) ms, warm 14463 (11241–16532) ms [3, 6 runs]
+  cases.proved: 0
+  cases.follows: cold 431 (293–449) ms, warm 406 (285–456) ms [3, 6 runs]
+  sites.other-phases: cold 708 (513–765) ms, warm 546 (502–746) ms [3, 6 runs]
+  sites.typed: cold 501 (426–529) ms, warm 482 (402–577) ms [3, 6 runs]
+  sites.flat: cold 334 (302–384) ms, warm 345 (313–472) ms [3, 6 runs]
+  sites.conserving-and-records: cold 5.7 (4.3–6.8) ms, warm 4.8 (4.2–5.6) ms [3, 6 runs]
+  sites.sum: cold 1598 (1280–1601) ms, warm 1443 (1225–1782) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 340 (246–351) ms, warm 312 (290–459) ms [3, 6 runs]
+  sites.flat.meta-check: cold 594 (465–607) ms, warm 487 (413–722) ms [3, 6 runs]
+  sites.proof.tree: 2351
+  sites.proof.distinct: 362
+  sites.context-constants: 5
+  sites.context-constants.tree: 11508
+  sites.follows: cold 284 (273–413) ms, warm 327 (283–435) ms [3, 6 runs]
+  values.other-phases: cold 543 (499–721) ms, warm 630 (526–846) ms [3, 6 runs]
+  values.typed: cold 393 (364–497) ms, warm 428 (362–560) ms [3, 6 runs]
+  values.flat: cold 223 (153–232) ms, warm 189 (152–268) ms [3, 6 runs]
+  values.conserving-and-records: cold 5.5 (3.9–5.8) ms, warm 4.1 (3.8–6.4) ms [3, 6 runs]
+  values.sum: cold 1130 (1063–1447) ms, warm 1300 (1044–1671) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 210 (137–213) ms, warm 180 (142–244) ms [3, 6 runs]
+  values.flat.meta-check: cold 371 (260–417) ms, warm 356 (277–477) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 11508
+  values.follows: cold 384 (291–425) ms, warm 338 (272–454) ms [3, 6 runs]
+  cases.flat.unlimited: cold 31879 (24853–34666) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 107 (101–162) ms [3, 0 runs]
+  cases.proof.tree: 344187
+  cases.proof.distinct: 19385
+  cases.context-constants: 140
+  cases.context-constants.tree: 6030714
+  cases.flat.unlimited.splitter: cold 24710 (22063–30132) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 3170 (2664–3505) ms [3, 0 runs]
+  sites.flat.read: cold 1.0 (0.98–1.4) ms, warm 0.92 (0.57–1.1) ms [3, 6 runs]
+  sites.flat.test: cold 2.4 (2.3–2.6) ms, warm 2.4 (1.4–2.5) ms [3, 6 runs]
+  sites.flat.write: cold 1.3 (1.3–1.4) ms, warm 1.1 (0.69–1.2) ms [3, 6 runs]
+  production.command: cold 11605 (11185–15662) ms, warm 14773 (11329–17602) ms [3, 6 runs]
+
+share 8
+  cases.other-phases: cold 1159 (870–1201) ms, warm 1016 (802–1249) ms [3, 6 runs]
+  cases.typed: cold 602 (581–694) ms, warm 611 (586–831) ms [3, 6 runs]
+  cases.flat: cold 354 (270–379) ms, warm 325 (270–365) ms [3, 6 runs]
+  cases.conserving-and-records: cold 4.9 (4.8–7.0) ms, warm 4.7 (3.3–5.5) ms [3, 6 runs]
+  cases.sum: cold 2120 (1726–2280) ms, warm 1900 (1699–2443) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 3.4 (3.3–4.3) ms, warm 4.2 (3.0–5.1) ms [3, 6 runs]
+  cases.flat.meta-check: cold 14.0 (12.0–15.7) ms, warm 13.5 (10.7–18.5) ms [3, 6 runs]
+  cases.follows: cold 687 (646–875) ms, warm 814 (609–935) ms [3, 6 runs]
+  sites.other-phases: cold 950 (882–1307) ms, warm 1027 (795–1223) ms [3, 6 runs]
+  sites.typed: cold 620 (551–853) ms, warm 710 (576–802) ms [3, 6 runs]
+  sites.flat: cold 17.7 (12.4–19.8) ms, warm 11.1 (8.8–14.0) ms [3, 6 runs]
+  sites.conserving-and-records: cold 4.8 (3.4–5.1) ms, warm 4.3 (3.3–5.9) ms [3, 6 runs]
+  sites.sum: cold 1528 (1517–2182) ms, warm 1752 (1420–2042) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 9.5 (6.6–10.7) ms, warm 8.6 (6.5–12.3) ms [3, 6 runs]
+  sites.flat.meta-check: cold 20.3 (15.4–22.7) ms, warm 16.4 (13.0–24.8) ms [3, 6 runs]
+  sites.proof.tree: 371
+  sites.proof.distinct: 87
+  sites.context-constants: 5
+  sites.context-constants.tree: 1828
+  sites.follows: cold 910 (611–935) ms, warm 797 (613–893) ms [3, 6 runs]
+  values.other-phases: cold 1018 (776–1305) ms, warm 950 (867–1261) ms [3, 6 runs]
+  values.typed: cold 690 (542–821) ms, warm 743 (566–818) ms [3, 6 runs]
+  values.flat: cold 5.8 (5.8–8.9) ms, warm 8.0 (5.6–9.6) ms [3, 6 runs]
+  values.conserving-and-records: cold 3.3 (3.3–4.5) ms, warm 4.6 (3.2–5.2) ms [3, 6 runs]
+  values.sum: cold 1717 (1328–2139) ms, warm 1671 (1442–2094) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 4.3 (3.8–6.2) ms, warm 5.5 (3.9–6.5) ms [3, 6 runs]
+  values.flat.meta-check: cold 7.6 (7.4–11.5) ms, warm 11.2 (8.0–13.1) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 1828
+  values.follows: cold 763 (670–969) ms, warm 785 (628–889) ms [3, 6 runs]
+  cases.flat.unlimited: cold 266 (251–336) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 3.6 (3.1–4.4) ms [3, 0 runs]
+  cases.proof.tree: 17157
+  cases.proof.distinct: 1620
+  cases.context-constants: 30
+  cases.context-constants.tree: 123824
+  cases.flat.unlimited.splitter: cold 169 (141–247) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 132 (98.2–133) ms [3, 0 runs]
+  sites.flat.read: cold 0.31 (0.31–0.40) ms, warm 0.27 (0.21–0.34) ms [3, 6 runs]
+  sites.flat.test: cold 0.24 (0.21–0.28) ms, warm 0.20 (0.16–0.31) ms [3, 6 runs]
+  sites.flat.write: cold 0.29 (0.25–0.39) ms, warm 0.20 (0.15–0.26) ms [3, 6 runs]
+  production.command: cold 2196 (1899–2424) ms, warm 2202 (1670–2510) ms [3, 6 runs]
+
+share 10
+  cases.other-phases: cold 4274 (4039–4288) ms, warm 4255 (3602–4674) ms [3, 6 runs]
+  cases.typed: cold 3460 (2455–3699) ms, warm 3251 (2547–4277) ms [3, 6 runs]
+  cases.flat: cold 385 (369–582) ms, warm 474 (378–526) ms [3, 6 runs]
+  cases.conserving-and-records: cold 4.8 (4.5–6.1) ms, warm 5.3 (3.9–6.0) ms [3, 6 runs]
+  cases.sum: cold 8128 (7102–8336) ms, warm 7997 (6532–9025) ms [3, 6 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 4.7 (4.5–6.6) ms, warm 6.2 (4.6–7.6) ms [3, 6 runs]
+  cases.flat.meta-check: cold 18.0 (15.4–24.9) ms, warm 22.1 (15.5–26.1) ms [3, 6 runs]
+  cases.follows: cold 2874 (2739–3230) ms, warm 2983 (2536–3276) ms [3, 6 runs]
+  sites.other-phases: cold 4551 (3641–5464) ms, warm 4412 (3307–5281) ms [3, 6 runs]
+  sites.typed: cold 2835 (2552–3773) ms, warm 3448 (2624–3919) ms [3, 6 runs]
+  sites.flat: cold 19.2 (14.7–22.4) ms, warm 20.1 (18.0–21.1) ms [3, 6 runs]
+  sites.conserving-and-records: cold 4.8 (3.7–5.3) ms, warm 5.4 (4.9–6.9) ms [3, 6 runs]
+  sites.sum: cold 8326 (6212–8349) ms, warm 7812 (5956–9225) ms [3, 6 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 15.2 (10.9–16.4) ms, warm 17.0 (14.5–19.1) ms [3, 6 runs]
+  sites.flat.meta-check: cold 26.7 (19.5–28.6) ms, warm 30.1 (26.2–32.2) ms [3, 6 runs]
+  sites.proof.tree: 443
+  sites.proof.distinct: 97
+  sites.context-constants: 5
+  sites.context-constants.tree: 2180
+  sites.follows: cold 3266 (2354–3304) ms, warm 3448 (2669–3748) ms [3, 6 runs]
+  values.other-phases: cold 4920 (3159–5088) ms, warm 4659 (3665–5310) ms [3, 6 runs]
+  values.typed: cold 3442 (2510–3780) ms, warm 3109 (2797–3395) ms [3, 6 runs]
+  values.flat: cold 12.1 (8.0–12.8) ms, warm 9.4 (8.0–12.3) ms [3, 6 runs]
+  values.conserving-and-records: cold 4.8 (3.3–4.9) ms, warm 4.3 (3.5–5.3) ms [3, 6 runs]
+  values.sum: cold 8379 (5681–8885) ms, warm 7931 (6518–8125) ms [3, 6 runs]
+  values.proved: 1
+  values.flat.kernel: cold 9.4 (5.6–9.5) ms, warm 6.8 (5.3–9.0) ms [3, 6 runs]
+  values.flat.meta-check: cold 14.0 (10.4–16.1) ms, warm 12.1 (10.2–20.3) ms [3, 6 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 2180
+  values.follows: cold 3191 (2370–3445) ms, warm 2779 (2568–2923) ms [3, 6 runs]
+  cases.flat.unlimited: cold 403 (390–540) ms [3, 0 runs]
+  cases.flat.unlimited.kernel: cold 5.4 (4.9–5.8) ms [3, 0 runs]
+  cases.proof.tree: 22265
+  cases.proof.distinct: 1948
+  cases.context-constants: 34
+  cases.context-constants.tree: 183542
+  cases.flat.unlimited.splitter: cold 271 (235–341) ms [3, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 161 (156–174) ms [3, 0 runs]
+  sites.flat.read: cold 0.46 (0.34–0.47) ms, warm 0.34 (0.24–0.36) ms [3, 6 runs]
+  sites.flat.test: cold 0.35 (0.24–0.38) ms, warm 0.30 (0.24–0.42) ms [3, 6 runs]
+  sites.flat.write: cold 0.43 (0.29–0.44) ms, warm 0.26 (0.18–0.31) ms [3, 6 runs]
+  production.command: cold 8242 (6678–9224) ms, warm 8662 (7640–9420) ms [3, 6 runs]
+
+share 12
+  cases.other-phases: cold 20724 (20724–20724) ms [1, 0 runs]
+  cases.typed: cold 15197 (15197–15197) ms [1, 0 runs]
+  cases.flat: cold 621 (621–621) ms [1, 0 runs]
+  cases.conserving-and-records: cold 5.0 (5.0–5.0) ms [1, 0 runs]
+  cases.sum: cold 36547 (36547–36547) ms [1, 0 runs]
+  cases.proved: 1
+  cases.flat.kernel: cold 6.6 (6.6–6.6) ms [1, 0 runs]
+  cases.flat.meta-check: cold 26.3 (26.3–26.3) ms [1, 0 runs]
+  cases.follows: cold 10027 (10027–10027) ms [1, 0 runs]
+  sites.other-phases: cold 19184 (19184–19184) ms [1, 0 runs]
+  sites.typed: cold 18746 (18746–18746) ms [1, 0 runs]
+  sites.flat: cold 30.7 (30.7–30.7) ms [1, 0 runs]
+  sites.conserving-and-records: cold 5.4 (5.4–5.4) ms [1, 0 runs]
+  sites.sum: cold 37965 (37965–37965) ms [1, 0 runs]
+  sites.proved: 1
+  sites.flat.kernel: cold 30.2 (30.2–30.2) ms [1, 0 runs]
+  sites.flat.meta-check: cold 41.0 (41.0–41.0) ms [1, 0 runs]
+  sites.proof.tree: 515
+  sites.proof.distinct: 107
+  sites.context-constants: 5
+  sites.context-constants.tree: 2532
+  sites.follows: cold 15525 (15525–15525) ms [1, 0 runs]
+  values.other-phases: cold 19812 (19812–19812) ms [1, 0 runs]
+  values.typed: cold 11794 (11794–11794) ms [1, 0 runs]
+  values.flat: cold 9.1 (9.1–9.1) ms [1, 0 runs]
+  values.conserving-and-records: cold 3.5 (3.5–3.5) ms [1, 0 runs]
+  values.sum: cold 31619 (31619–31619) ms [1, 0 runs]
+  values.proved: 1
+  values.flat.kernel: cold 10.2 (10.2–10.2) ms [1, 0 runs]
+  values.flat.meta-check: cold 14.0 (14.0–14.0) ms [1, 0 runs]
+  values.proof.tree: 41
+  values.proof.distinct: 19
+  values.context-constants: 5
+  values.context-constants.tree: 2532
+  values.follows: cold 10504 (10504–10504) ms [1, 0 runs]
+  cases.flat.unlimited: cold 508 (508–508) ms [1, 0 runs]
+  cases.flat.unlimited.kernel: cold 7.0 (7.0–7.0) ms [1, 0 runs]
+  cases.proof.tree: 27885
+  cases.proof.distinct: 2300
+  cases.context-constants: 38
+  cases.context-constants.tree: 254964
+  cases.flat.unlimited.splitter: cold 359 (359–359) ms [1, 0 runs]
+  cases.flat.unlimited.with-splitter: cold 200 (200–200) ms [1, 0 runs]
+  sites.flat.read: cold 0.36 (0.36–0.36) ms [1, 0 runs]
+  sites.flat.test: cold 0.27 (0.27–0.27) ms [1, 0 runs]
+  sites.flat.write: cold 0.29 (0.29–0.29) ms [1, 0 runs]
+  production.command: cold 30996 (30996–30996) ms [1, 0 runs]
