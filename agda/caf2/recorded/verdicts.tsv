@@ -1,0 +1,30 @@
+pin	Strict	I6990	barred by a warning	UnsupportedIndexedMatch at ErasedMatch.agda:13
+pin	Strict	I9032	reproduced	proved false, prints true
+pin	Strict	I9031	reproduced	the claim that true is false was accepted
+pin	Strict	I8974Glue	reproduced	the claim that true is false was accepted
+pin	Strict	I8974HComp	reproduced	the claim that true is false was accepted
+pin	Diagnostic	I6990	reproduced	proved false, prints true
+pin	Diagnostic	I9032	reproduced	proved false, prints true
+pin	Diagnostic	I9031	reproduced	the claim that true is false was accepted
+pin	Diagnostic	I8974Glue	reproduced	the claim that true is false was accepted
+pin	Diagnostic	I8974HComp	reproduced	the claim that true is false was accepted
+v290	Strict	I6990	barred by a warning	UnsupportedIndexedMatch at ErasedMatch.agda:13
+v290	Strict	I9032	reproduced	proved false, prints true
+v290	Strict	I9031	reproduced	the claim that true is false was accepted
+v290	Strict	I8974Glue	reproduced	the claim that true is false was accepted
+v290	Strict	I8974HComp	reproduced	the claim that true is false was accepted
+v290	Diagnostic	I6990	reproduced	proved false, prints true
+v290	Diagnostic	I9032	reproduced	proved false, prints true
+v290	Diagnostic	I9031	reproduced	the claim that true is false was accepted
+v290	Diagnostic	I8974Glue	reproduced	the claim that true is false was accepted
+v290	Diagnostic	I8974HComp	reproduced	the claim that true is false was accepted
+allFixes	Strict	I6990	barred by a warning	UnsupportedIndexedMatch at ErasedMatch.agda:13
+allFixes	Strict	I9032	excluded	UnequalTerms at I9032.agda:21
+allFixes	Strict	I9031	excluded	UnequalTypes at GlueSmall.agda:10
+allFixes	Strict	I8974Glue	excluded	UnequalTerms at I8974Glue.agda:15
+allFixes	Strict	I8974HComp	excluded	UnequalTerms at I8974HComp.agda:21
+allFixes	Diagnostic	I6990	reproduced	proved false, prints true
+allFixes	Diagnostic	I9032	excluded	UnequalTerms at I9032.agda:21
+allFixes	Diagnostic	I9031	excluded	UnequalTypes at GlueSmall.agda:10
+allFixes	Diagnostic	I8974Glue	excluded	UnequalTerms at I8974Glue.agda:15
+allFixes	Diagnostic	I8974HComp	excluded	UnequalTerms at I8974HComp.agda:21
