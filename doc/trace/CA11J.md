@@ -44,3 +44,4 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 2 | `ca11d/run.py` | 765 runs |
 | 2 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. CA11E's `closure.txt` has four lines more, one `Kics.Outcome` for each root |
 | 2 | `caf2/run.sh roots` on the moved modules, those of CA10A and CA11A that changed, and CA11D's six core modules | Exit 0, 18 roots |
+| 2, merged with main | `ca12a/layers.py record` | Six lines more in its `closure.txt`, `Kics.Outcome` for each root. Codex found this on #553 |
