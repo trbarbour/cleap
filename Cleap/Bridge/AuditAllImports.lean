@@ -184,6 +184,8 @@ import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.I14Tests
 import Cleap.Bridge.I26Emit
 import Cleap.Bridge.I26Flat
+import Cleap.Bridge.I28NatOnly
+import Cleap.Bridge.I28Trial
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
@@ -214,6 +216,14 @@ import Cleap.Bridge.M19Client
 import Cleap.Bridge.M19Confirm
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
+import Cleap.Bridge.M20Client
+import Cleap.Bridge.M20Linear
+import Cleap.Bridge.M20Tests
+import Cleap.Bridge.M21Client
+import Cleap.Bridge.M21Point
+import Cleap.Bridge.M21Tests
+import Cleap.Bridge.M22Pivot
+import Cleap.Bridge.M22Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
@@ -458,6 +468,7 @@ import Cleap.Tests.I24Registration
 import Cleap.Tests.I25Binding
 import Cleap.Tests.I25Walk
 import Cleap.Tests.I26FlatTests
+import Cleap.Tests.I28NatOnly
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine

@@ -1,0 +1,15 @@
+# Step M21 (doc/TASK-LEAN-PARALLEL-478.md): the search for positive witnesses, outside the build. `run.sh` says how to use it.
+name = "M21Measure"
+defaultTargets = ["m21"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m21"
+root = "Measure"
