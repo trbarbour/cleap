@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. The [nine assignments](#lean-work-after-rep1) have landed and are [reviewed through #474](REVIEW-LEAN-THROUGH-474.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [Start eleven independent assignments](#lean-after-476) following the [review through #474](REVIEW-LEAN-THROUGH-474.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | [Start CA11A–I and CAF3 in parallel](#agda-after-ca10j). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -23,11 +23,31 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Lean after #476
+
+Start [all eleven assignments](TASK-LEAN-AFTER-476.md#common-brief) independently of one another and the [Agda assignments](#agda-after-ca10j). Match existing work first. If capacity is limited, prioritise V31, M17, M18, REP8 and I25 within Lean. One owner, worktree, branch and PR per row. Reserve separate benchmark slots across both streams. Follow the [delivery rules](#delivery-for-each-lean-assignment).
+
+| Brief | Assignment | Evidence |
+| --- | --- | --- |
+| [V31](TASK-LEAN-AFTER-476.md#v31) | Test direct obligations and fixed G3 templates together | V30 coercion and instance controls |
+| [M17](TASK-LEAN-AFTER-476.md#m17) | Run the combined bounded solver on real requests | Checked vectors and request-level differences |
+| [M18](TASK-LEAN-AFTER-476.md#m18) | Prove what a retry can claim about exactness and listings | Reply contracts and counterexamples |
+| [M19](TASK-LEAN-AFTER-476.md#m19) | Check a successful certificate without repeating search | Proof-producing replay and costs |
+| [REP8](TASK-LEAN-AFTER-476.md#rep8) | Read and prove one written pair match | Source, origins and actual matcher |
+| [REP9](TASK-LEAN-AFTER-476.md#rep9) | Study shared demand for a constructor without its fields | Context theorem or separating client |
+| [REP10](TASK-LEAN-AFTER-476.md#rep10) | Relate decision maps together with their constraint logs | One-step branch simulation |
+| [REP11](TASK-LEAN-AFTER-476.md#rep11) | Transport four source observations to generated examples | Four independently checked clients |
+| [I25](TASK-LEAN-AFTER-476.md#i25) | Reuse evidence for shared bindings | Proof construction and sharing regressions |
+| [I26](TASK-LEAN-AFTER-476.md#i26) | Prove site flatness without a large case split | Checked list proof and typing costs |
+| [I27](TASK-LEAN-AFTER-476.md#i27) | Simulate mixed Lean and Agda integration offline | Feasibility, safety and estimated queue costs |
+
+Keep production and the single integration queue unchanged. I27 is offline only. [Compare the results](TASK-LEAN-AFTER-476.md#coordinator-handoff) after the relevant reports land.
+
 ## Lean work after REP1
 
 The #437 assignments have landed and are [reviewed](REVIEW-LEAN-THROUGH-451.md). See [REP2](reports/REPORT-REP2.md), [REP3](reports/REPORT-REP3.md), [M13](reports/REPORT-M13.md) and [V29](reports/REPORT-V29.md). Keep the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) in scope.
 
-All [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) from #452 have landed. The [review through #474](REVIEW-LEAN-THROUGH-474.md) records the results and recommendations. The table below is the completed round. No further Lean work is assigned here.
+All [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) from #452 have landed. The [review through #474](REVIEW-LEAN-THROUGH-474.md) records the results and recommendations. The table below records that completed round. See [current Lean assignments](#lean-after-476).
 
 | Assignment | Ownership | Handoff |
 | --- | --- | --- |
