@@ -57,7 +57,7 @@ The proofs are in [`Faults`](../../agda/clients/CA12F/Faults.agda). Each refusal
 
 ## 5. How the proofs grow
 
-[`arity.py`](../../agda/ca12f/arity.py) generates a caller `bind x ⇐ coin inn last x (suc x) x …` for each arity, and proves it. The counts are of the proposed derivation, computed by Agda and equal to a formula worked out beforehand.
+[`arity.py`](../../agda/ca12f/arity.py) generates a caller `bind x ⇐ coin inn last x (suc x) x …` for each arity, and proves it. The counts are of the proposed derivation, computed by Agda and equal to a formula worked out from the rules.
 
 | Arity | Rules and variables | Nodes that spell out places | Agda's time for the proof, ms |
 | --- | --- | --- | --- |
@@ -83,7 +83,12 @@ The proofs are in [`Faults`](../../agda/clients/CA12F/Faults.agda). Each refusal
 
 ## 7. Evidence
 
-EVIDENCE
+| Check | Result |
+| --- | --- |
+| `agda/scripts/check.sh`, all seven parts on a clean checkout | All passed: 64 sources accepted, and 242 files of clients and refusals as expected, of which 11 are new |
+| `agda/caf2/run.sh roots` for all six modules | All in the compatible core, reaching 35 to 52 modules. None excluded |
+| `agda/ca12f/faults.sh` | Both faults accepted by replay and by `Coverage`, and refused in `Programs` |
+| The library's evidence with `derive-any` in place of `derive`, on a temporary copy | `Coverage` accepted, all its declarations included |
 
 **Trust.** The proofs rest on Agda 2.8.0.2 in its compatible mode and on basic builtin types. The macros reach the reflection builtins, and Agda checks what they propose. There are no postulates and no Cubical dependency. Nothing was compiled.
 

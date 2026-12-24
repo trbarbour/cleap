@@ -26,7 +26,7 @@ fault() {
   out=$(agda src/Coverage.agda 2>&1) || fail "$name: the library's own evidence finds it: $out"
   if out=$(agda clients/CA12F/Programs.agda 2>&1); then fail "$name: CA12F.Programs accepts it"; fi
   grep -qF "$want" <<<"$out" || fail "$name: refused, but not at $want: $out"
-  echo "$name: accepted by replay and by the library's evidence, refused at the proof about `$want`"
+  echo "$name: accepted by replay and by the library's evidence, refused at $want"
 }
 
 # The third argument and those after it get the supply of the second.

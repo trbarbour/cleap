@@ -25,7 +25,16 @@ Source: [CA12F](../TASK-AGDA-AFTER-488.md#ca12f) (PR 502). Report [`doc/reports/
 
 All modules are under `agda/clients/CA12F/`, of the class verified core, with the options `--safe --cubical-compatible` and `-W error`.
 
-BUILTINS
+| Module | Modules reached |
+| --- | --- |
+| `Spine` | 35 |
+| `Derive` | 37 |
+| `Programs` | 51 |
+| `Matched` | 51 |
+| `Cases` | 52 |
+| `Faults` | 52 |
+
+Together they reach these builtins, all on CAF2's list: `Bool`, `Char`, `Equality`, `Float`, `Int`, `List`, `Maybe`, `Nat`, `Reflection`, `Sigma`, `String`, `Unit`, `Word` and `Agda.Primitive`. `Char`, `Float`, `Int` and `Word` come in with `Reflection`. `Agda.Builtin.Strict` isn't reached. Verdict of `agda/caf2/run.sh roots`: the compatible core for all six.
 
 Outside both classes: `agda/ca12f/faults.sh` and `agda/ca12f/arity.py`, which are replay scripts and no Agda modules. The module that `arity.py` writes exists on a temporary copy only.
 
