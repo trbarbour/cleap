@@ -469,6 +469,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.I22Client, ""),
     (`Cleap.Tests.I22Run, ""),
     (`Cleap.Tests.I24Registration, "step I24: a generated proof's registration timed, and a second order of its checks; the two leave the same"),
+    (`Cleap.Tests.I25Binding, "step I25: each program lifted by the generator and by the trial walk of I25Walk; the two leave the same"),
+    (`Cleap.Tests.I25Walk, "step I25: a trial of the evidence walk that proves a shared binding once, as tactics for a scope"),
     (`Cleap.Tests.I26FlatTests, "step I26: the test on the list of sites against production's proof: wrong lists, products, calls, rollback"),
     (`Cleap.Tests.IndexedRounds, ""),
     (`Cleap.Tests.IntervalCloser, ""),
