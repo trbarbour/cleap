@@ -2,7 +2,8 @@
 
 -- Step CA12I, the theorem: with one descent for each choice the search returns the same
 -- answers in the same order with the same status, for every tree and every fuel, so
--- after a cut too. By way of CA10D's search, from which it differs in no state.
+-- after a cut too. By way of CA11B's copy of CA10D's search, from which it
+-- differs in no state.
 module CA12I.Agreement where
 
 open import Kics.Base
@@ -12,6 +13,7 @@ open import Meaning.Demand using (Val)
 open import CA10A.Answers using (Answers)
 open import CA10C.Postponed using (postpone)
 open import CA10D.Trie
+open import CA11B.Strict using (strictly; strictᵗ; strictCᵗ)
 open import CA10J.Agreement using (one-outcome)
 open import CA10J.Linked
 open import CA10J.RightFirst using (left-first)
@@ -24,19 +26,19 @@ private
   pair-up f refl refl = refl
 
 -- From ANY state, not only from the empty one.
-path-agrees  : {A : Set} (n : Nat) (t : Trie Bool) (x : Tree A) → pathFrom n t x ≡ searchFrom n t x
+path-agrees  : {A : Set} (n : Nat) (t : Trie Bool) (x : Tree A) → pathFrom n t x ≡ strictᵗ n t x
 path-agreesC : {A : Set} (i : ID) (t : Trie Bool) (d : Descent Bool) → Reads i t d → (n : Nat) (l r : Tree A)
-             → pathFromC d n t l r ≡ searchFromC (at t i) n t i l r
+             → pathFromC d n t l r ≡ strictCᵗ (at t i) n t i l r
 path-agrees n t (ret _)        = refl
 path-agrees n t (choice i l r) = path-agreesC i t (descend i t) (reads i t) n l r
 path-agrees n t fail           = refl
-path-agreesC i t (found false) e n l r = trans (path-agrees n t l) (cong (λ m → searchFromC m n t i l r) (sym e))
-path-agreesC i t (found true)  e n l r = trans (path-agrees n t r) (cong (λ m → searchFromC m n t i l r) (sym e))
-path-agreesC i t (open′ _) (e , _) zero    l r = cong (λ m → searchFromC m zero t i l r) (sym e)
+path-agreesC i t (found false) e n l r = trans (path-agrees n t l) (cong (λ m → strictCᵗ m n t i l r) (sym e))
+path-agreesC i t (found true)  e n l r = trans (path-agrees n t r) (cong (λ m → strictCᵗ m n t i l r) (sym e))
+path-agreesC i t (open′ _) (e , _) zero    l r = cong (λ m → strictCᵗ m zero t i l r) (sym e)
 path-agreesC i t (open′ p) (e , f) (suc n) l r =
-  trans (pair-up join (trans (path-agrees n (fill p false) l) (cong (λ u → searchFrom n u l) (f false)))
-                      (trans (path-agrees n (fill p true) r) (cong (λ u → searchFrom n u r) (f true))))
-        (cong (λ m → searchFromC m (suc n) t i l r) (sym e))
+  trans (pair-up strictly (trans (path-agrees n (fill p false) l) (cong (λ u → strictᵗ n u l) (f false)))
+                      (trans (path-agrees n (fill p true) r) (cong (λ u → strictᵗ n u r) (f true))))
+        (cong (λ m → strictCᵗ m (suc n) t i l r) (sym e))
 
 path-waits  : {A : Set} (n : Nat) (t : Trie Bool) (x : Tree A) → pathWaits n t x ≡ waitingFrom n t x
 path-waitsC : {A : Set} (i : ID) (t : Trie Bool) (d : Descent Bool) → Reads i t d → (n : Nat) (l r : Tree A)
@@ -62,7 +64,7 @@ twins-agree n t fail           = refl
 twins-agreeC (found false) n       t l r = twins-agree n t l
 twins-agreeC (found true)  n       t l r = twins-agree n t r
 twins-agreeC (open′ p)     zero    t l r = refl
-twins-agreeC (open′ p)     (suc n) t l r = pair-up join (twins-agree n (fill p false) l) (twins-agree n (fill p true) r)
+twins-agreeC (open′ p)     (suc n) t l r = pair-up strictly (twins-agree n (fill p false) l) (twins-agree n (fill p true) r)
 
 twins-wait  : {A : Set} (n : Nat) (t : Trie Bool) (x : Tree A) → twinsWait n t x ≡ pathWaits n t x
 twins-waitC : {A : Set} (d : Descent Bool) (n : Nat) (t : Trie Bool) (l r : Tree A)

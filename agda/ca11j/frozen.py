@@ -35,7 +35,8 @@ STRICT: Final[dict[str, dict[str, str]]] = {
     "ca11b": {"ls f 1 t 128 129": "lw f 1 t 128 129", "ts f 1 t 128 129": "tw f 1 t 128 129"},
     "ca11c": {f"{s}st1 128 0 129": f"{s}wt1 128 0 129" for s in "ltc"},
     "ca11f": {"st1 128 129 1": "wt1 128 129 1"},
-    "ca11h": {f"{s}st1 60 60 60 120": f"{s}wt1 60 60 60 120" for s in "lt"}}
+    "ca11h": {f"{s}st1 60 60 60 120": f"{s}wt1 60 60 60 120" for s in "lt"},
+    "ca12i": {f"{w}st1 128 129": f"{w}wt1 128 129" for w in "ipb"}}
 RUNTIMES: Final = ("lr f 1 t 128 129", "tr f 1 t 128 129")      # of ca11b
 
 

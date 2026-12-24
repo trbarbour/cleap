@@ -10,6 +10,7 @@ open import Kics.Runtime
 open import CA10C.Postponed using (postpone)
 open import CA10D.Trie
 open import CA10J.Searches using (Join; strict; waiting; waitingFrom)
+open import CA11B.Strict using (strictly; strictᵗ)
 
 ------------------------------------------------------------------------
 -- The path: a trie with one open place, written from the root down to the place
@@ -77,7 +78,9 @@ twins a b (false ∷ i) (node m l r) = both0 m r (twins a b i l)
 twins a b (true ∷ i)  (node m l r) = both1 m l (twins a b i r)
 
 ------------------------------------------------------------------------
--- The searches. They differ from CA10D's and CA10J's in the three uses of the store.
+-- The searches. They differ from CA11B's strict one and CA10J's waiting one in the three
+-- uses of the store. The strict ones use CA11B's `join`, and not the runtime's, which
+-- may change (step CA11J).
 
 pathFrom  : {A : Set} → Nat → Trie Bool → Tree A → Outcome A
 pathFromC : {A : Set} → Descent Bool → Nat → Trie Bool → Tree A → Tree A → Outcome A
@@ -87,7 +90,7 @@ pathFrom n t fail           = outcome [] exhausted
 pathFromC (found false) n       t l r = pathFrom n t l
 pathFromC (found true)  n       t l r = pathFrom n t r
 pathFromC (open′ p)     zero    t l r = outcome [] cut
-pathFromC (open′ p)     (suc n) t l r = join (pathFrom n (fill p false) l) (pathFrom n (fill p true) r)
+pathFromC (open′ p)     (suc n) t l r = strictly (pathFrom n (fill p false) l) (pathFrom n (fill p true) r)
 
 pathWaits  : {A : Set} → Nat → Trie Bool → Tree A → Outcome A
 pathWaitsC : {A : Set} → Descent Bool → Nat → Trie Bool → Tree A → Tree A → Outcome A
@@ -107,7 +110,7 @@ twinsFrom n t fail           = outcome [] exhausted
 twinsFromC (found false) n       t l r = twinsFrom n t l
 twinsFromC (found true)  n       t l r = twinsFrom n t r
 twinsFromC (two _ _)     zero    t l r = outcome [] cut
-twinsFromC (two a b)     (suc n) t l r = join (twinsFrom n a l) (twinsFrom n b r)
+twinsFromC (two a b)     (suc n) t l r = strictly (twinsFrom n a l) (twinsFrom n b r)
 
 twinsWait  : {A : Set} → Nat → Trie Bool → Tree A → Outcome A
 twinsWaitC : {A : Set} → Twins Bool → Nat → Trie Bool → Tree A → Tree A → Outcome A
@@ -124,7 +127,7 @@ data Way : Set where
   inserts path at-once : Way
 
 searchBy : {A : Set} → Way → Join → Nat → Tree A → Outcome A
-searchBy inserts strict  n x = searchᵗ n x
+searchBy inserts strict  n x = strictᵗ n leaf x
 searchBy inserts waiting n x = waitingFrom n leaf x
 searchBy path    strict  n x = pathFrom n leaf x
 searchBy path    waiting n x = pathWaits n leaf x

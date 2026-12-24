@@ -9,6 +9,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1. CA8's report and `agda/scripts/measure.py` say what their memory figures are | `agda/ca11i/proposed/` | The two patches applied as they stand |
 | 1. Live-memory statements in the reports of CA10D, CA10F and CA10J | REPORT-CA11I, section 5; REPORT-CA11B, section 5 | `agda/ca11i/recorded/sampling.txt` |
 | 1. Frequent collections are frequent: `-F0.01` in `ca10c/measure.py` and `ca10f/run.py`, whose options `ca10j`, `ca11f` and `ca11h` use | REPORT-CA11I, section 6 | |
+| 1. The strict engines of CA12I use CA11B's `join` and search as well. That step landed on main after this change was first checked, and didn't compile beside it | The refresh with main at `dbe22815`: `CA12I.Agreement` equated its strict engine with CA10J's through the runtime's | Agda; `ca12i/run.py check`; `ca11j/frozen.py` |
 
 ## Decisions, and what was rejected
 
@@ -29,6 +30,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1 | `ca10j/joint.py check` | 3,024 runs, 12 counts of steps |
 | 1 | `ca11b/demand.py check` | 8,280 runs, 384 cases of the model |
 | 1 | `caf2/run.sh roots` on the core-mode modules of CA10J (without `Program`) and CA11B, and on CA11C's nine | Exit 0 |
+| 1, merged with main at `dbe22815` | `ca12i/run.py check`; `ca11j/frozen.py` on CA11B and CA12I | 5,919 runs. CA12I's three strict engines allocate 73.02, 102.43 and 85.31 MB with either `join` of the runtime |
 | 1 | `ca11c/run.py check` | 7,579 runs, 61 counts |
 | 1 | `ca11f/resume.py check` | 19 requests written by hand and 1,593 others |
 | 1 | `ca11j/frozen.py` | Ten strict engines allocate the same with either `join`. The two that use the runtime's fall from 20.76 and 73.03 MB to 0.14. On the tree before this change it fails, and names the eight engines of CA10J, CA11C, CA11F and CA11H |
