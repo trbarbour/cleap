@@ -4,16 +4,16 @@
 
 | Draft | Where it would go | Recommendation |
 | --- | --- | --- |
-| 1. A comment on issue 6990 | [agda/agda#6990](https://github.com/agda/agda/issues/6990) | **Send, once the independent replay is done.** It is useful but not urgent |
+| 1. A comment on issue 6990 | [agda/agda#6990](https://github.com/agda/agda/issues/6990) | **Send, after a person has read the live issue.** It is useful but not urgent |
 | 2. A discussion of transport along explicit equivalences | Agda's Zulip, [developers channel](https://agda.zulipchat.com/#narrow/channel/259645-developers) | **Withhold** until a program of ours needs it |
 
-**Before sending draft 1:** read the live issue. We read its comments in a copy of 27 September. GitHub's search shows seven comments and no change since 4 March, so that copy should be complete. Check also that `master` is still at 153f16c7, or run the example again.
+**Before sending draft 1:** read the live issue. We read its comments in a copy of 27 September. GitHub's search shows seven comments and no change since 4 March, so that copy should be complete. But we saw the comments only in short quotes, so check that plt-amy did say that the warning shouldn't be relied on, and that the checker for left-hand sides should refuse the clause. Check also that `master` is still at 153f16c7, or run the example again.
 
 ## 1. Comment on issue 6990
 
-**Why send.** The defect, its cause and the likely remedy are all in the issue already. New are the program without assumptions about the proof, half as long as the original, and tests, of which the repository has none. **Why one might not:** the report already says that its postulates should be removable, so this confirms an expectation. A fix is planned for a later release, and nobody is waiting for the example.
+**Why send.** The defect, its cause and the likely remedy are all in the issue already. New are the program without assumptions about the proof, about two thirds as long as the original without blank lines and comments, that one module can switch the warning off, and tests, of which the repository has none. **Why one might not:** the report already says that its postulates should be removable, so this confirms an expectation. The issue has the milestone "later", a comment says that it can wait, and nobody is waiting for the example.
 
-The text, 225 words without code. In the comment itself the two files go into the folded blocks at the end.
+The text, 219 words without code. In the comment itself the two files go into the folded blocks at the end.
 
 > Here is a version of the program above in which nothing about the proof is postulated, as the report expected to be possible. `Flipped.agda` is `--safe`, uses only builtin modules, and proves `Path flipped false`. The erased path is made with `primGlue`. `Main.agda` isn't `--safe`: it holds the one remaining postulate, `putStrLn`, with its Haskell binding.
 >
@@ -22,23 +22,24 @@ The text, 225 words without code. In the comment itself the two files go into th
 > ./Main    # prints true
 > ```
 >
-> I get this with the GHC backend on Agda 2.8.0.2, 2.9.0 and master at 153f16c7 (GHC 9.12, x86_64 Linux). `unbox`, which is `bad` above, gives the warning already quoted here:
+> I get this with the GHC backend on Agda 2.8.0.2, 2.9.0 and master at 153f16c7 (GHC 9.12, x86_64 Linux). `unbox`, a slightly more general form of `bad`, gives the warning quoted in the report:
 >
 > ```
 > warning: -W[no]UnsupportedIndexedMatch
+> […]
 > Reason: It relies on injectivity of the data constructor [_], which
 >         is not yet supported
 > ```
 >
-> With `-W error` the program is refused. That doesn't seem to be a substitute for rejecting the clause: a module can switch the warning off in its own `OPTIONS`, and the warning also hits harmless clauses, such as the same match in an `@0` definition.
+> With `-W error` the program is refused, but one module can switch the warning off in its own `OPTIONS`. This supports plt-amy's point that the warning isn't what should stop the clause.
 >
-> I found no test for this issue. I can offer these for `test/`, checked with the test runner on master:
+> I found no test for this issue, so I wrote three and ran them with the test runner on master:
 >
-> - `Fail/Issue6990.agda`: the clause alone, under `--cubical-compatible`. It is accepted today.
-> - `Fail/Issue6990-without-K.agda`: the same under `--without-K`, where there isn't even a warning.
-> - `Succeed/Issue6990.agda`: two neighbours that should stay accepted, one with an erased result and one with a constructor argument that isn't erased.
+> - `Fail/Issue6990.agda`: the clause under `--cubical-compatible`. It **fails today**, because the clause is accepted.
+> - `Fail/Issue6990-without-K.agda`: the same under `--without-K`. It **fails today**, too.
+> - `Succeed/Issue6990.agda`: two neighbours that should stay accepted: the match in an `@0` definition, and a constructor whose argument isn't erased. It passes.
 >
-> Would a pull request with these be useful, now or together with a fix? The example and this comment were prepared with the help of Claude, an AI assistant.
+> Would they be useful, either with a fix, or in `test/Bugs` until there is one? The example and this comment were prepared with the help of Claude, an AI assistant.
 >
 > <details><summary>Flipped.agda</summary>
 >
@@ -147,7 +148,7 @@ The text, 225 words without code. In the comment itself the two files go into th
 >
 > </details>
 
-The two files are the example of [`agda/caf4`](../agda/caf4/README.md), joined into one proof module and one program. They were extracted from this page and run on all three versions.
+The two files are the example of [`agda/caf4`](../agda/caf4/README.md), joined into one proof module and one program. They were extracted from this page and run on all three versions, by us and by an independent reviewer ([report](reports/REPORT-CAF4.md), section 5).
 
 ## 2. Transport along explicit equivalences: outline of a discussion
 

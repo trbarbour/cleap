@@ -1,7 +1,6 @@
--- Issue #6990: a match may not use the injectivity of a constructor
--- in an erased argument, unless its result is erased, too.
--- With erased univalence, `bad` gives a Boolean that is provably
--- false, but compiled to true.
+-- Issue #6990: the match of Issue6990.agda under --without-K, which
+-- should accept only what --cubical-compatible can accept, too.
+-- Before the fix there was not even a warning.
 
 {-# OPTIONS --safe --without-K --erasure #-}
 

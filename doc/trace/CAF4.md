@@ -12,8 +12,8 @@ Source: `doc/TASK-CAF4.md`, assigned by Tim through PR 477. Report `doc/reports/
 | 2: four policies, three compilers, fresh directories | `replay.sh`, `compilers.nix` | `expected.tsv`, `recorded/runs.txt` |
 | 2: control and literals in every row; stale programs and failed controls rejected | `program`, and the last loop of `replay.sh` | Two stand-in compilers: exit codes 1 and 2 |
 | 2: tests by upstream's conventions | `upstream-tests/` | Upstream's `agda-tests` on a copy |
-| 3: independent replay | Pending | |
-| 3: unsent comment of at most 250 words | `doc/NOTE-AGDA-UPSTREAM.md`, section 1: 225 words | Its two files were extracted from the page, compiled and run on all three versions |
+| 3: independent replay | Report, section 5 | Another thread, at `c3b6082` |
+| 3: unsent comment of at most 250 words | `doc/NOTE-AGDA-UPSTREAM.md`, section 1: 219 words | Its two files were extracted from the page, compiled and run on all three versions |
 | 4: 9033, 9034, 8974, 3753 | Report, section 7; note, section 2 | |
 
 ## Decisions, and what was rejected
@@ -30,5 +30,5 @@ Source: `doc/TASK-CAF4.md`, assigned by Tim through PR 477. Report `doc/reports/
 
 ## Left open
 
-- The independent replay, and Tim's decision about the comment.
+- Tim's decision about the comment, and a person's reading of the live issue before it is sent.
 - A one-line correction of `REPORT-CAF1.md`, section 5 (issue 8974 already has a full contradiction). That file isn't this step's.
