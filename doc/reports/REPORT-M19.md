@@ -143,7 +143,7 @@ round3.found : AbsentBy round3.negTable round3.input.env round3.negQuery.body (.
 - **The rule must be enabled**, though an exclusion holds without that. Otherwise a table would no longer say which rules a proof may use.
 - **A sum with the value's equation needs `valueClash`** in the table. That is the root which `REPORT-M15` proposes for it.
 - **A refusal doesn't search on.** Supplied evidence is checked, and no other is tried in its place.
-- **Three small additions to shared files**: the command in `exampleGeneratorModules`, `singleDeclarationGenerators` and `injectionPoints`, as CR1 and CA1 of `doc/CHECKS.md` require of a command that emits a theorem. The fixture is under `E5Fixtures/`, and not named `M19*`, for the same reason.
+- **Small changes to shared files**: the test module in `CleapTests.lean`, and in the two modules that `scripts/gen-e3-company.py` writes from it; and the command in `exampleGeneratorModules`, `singleDeclarationGenerators` and `injectionPoints`, as CR1 and CA1 of `doc/CHECKS.md` require of a command that emits a theorem. The fixture is under `E5Fixtures/`, and not named `M19*`, for the same reason.
 - **E:1362 was meant as a success of the finder.** The table answers it first, with another certificate. I kept it: it is a valid certificate that loses priority, among the generated systems.
 
 ## 8. Kinds of evidence, and checks
@@ -155,6 +155,6 @@ round3.found : AbsentBy round3.negTable round3.input.env round3.negQuery.body (.
 | External calculation | the finder's proposals; each is checked again |
 | Measured on one machine | sections 4 and 5: 12 requests and one value, chosen and not sampled |
 
-**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail`; `lake test`; `lake exe coverage --repin`, then `lake exe coverage`; `lake exe inventory --write`, then `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`. The measurement: `scripts/m19/run.sh DIR 3`, eight minutes. The new pins are those of the new modules; no existing pin changed. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`, and the self-tests and type check of the integration scripts, none of which this step touches.
+**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail`; `lake test`; `lake exe coverage --repin`, then `lake exe coverage`; `lake exe inventory --write`, then `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`. The measurement: `scripts/m19/run.sh DIR 3`, eight minutes. The new pins are those of the new modules; no existing pin changed. Also `scripts/test-checks.sh c` and the parts of `b` but one, which needs `zstd` and passes in CI. The first run in CI found a field name that reads like an unlisted reader of constants, and the two generated modules; both are corrected. **Left to CI:** `scripts/test-checks.sh a`, and the self-tests and type check of the integration scripts, none of which this step touches.
 
 **Open:** adoption (section 6). The costs of a large sample, since the 12 requests here were chosen.

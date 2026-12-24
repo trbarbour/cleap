@@ -50,7 +50,7 @@ structure Asked where
   ρ : Expr
   body : Expr
   /-- The value and the proof that it is total, where the request is about one. -/
-  value? : Option (Expr × Expr)
+  point? : Option (Expr × Expr)
 
 def refuse {α : Type} (msg : MessageData) : MetaM α := refuseG confirmCmd msg
 
@@ -76,13 +76,13 @@ def readAsked (ans : Term) : TermElabM Asked := do
     unless r.isAppOfArity ``Cleap.Bridge.NegTable.Request.mk 8 do refuse m!"the request isn't built from its parts: {req}"
     if (← whnf fields[7]!).isConstOf ``Bool.true then
       refuse m!"the request asks for every rule that applies. One certificate doesn't show that a list is complete"
-    return { query, tbl, body, ρ := ← mkAppM ``Cleap.Bridge.NegTable.Inp.env #[fields[3]!], value? := some (fields[4]!, fields[5]!) }
+    return { query, tbl, body, ρ := ← mkAppM ``Cleap.Bridge.NegTable.Inp.env #[fields[3]!], point? := some (fields[4]!, fields[5]!) }
   unless r.isAppOfArity ``Cleap.Bridge.NegTable.AnyRequest.mk 5 do refuse m!"the request isn't built from its parts: {req}"
-  return { query, tbl, body, ρ := ← mkAppM ``Cleap.Bridge.NegTable.Inp.env #[fields[3]!], value? := none }
+  return { query, tbl, body, ρ := ← mkAppM ``Cleap.Bridge.NegTable.Inp.env #[fields[3]!], point? := none }
 
 /-- `f tbl ρ e v w`, or `g tbl ρ e w` for a request about every value. -/
 def Asked.at_ (r : Asked) (f g : Name) (w : Expr) : MetaM Expr :=
-  match r.value? with
+  match r.point? with
   | some (v, _) => mkAppM f #[r.tbl, r.ρ, r.body, v, w]
   | none => mkAppM g #[r.tbl, r.ρ, r.body, w]
 
@@ -122,7 +122,7 @@ def propose (r : Asked) : MetaM (Option Term × List String) := do
       if let some ls := reply.vector then
         return (some (← `(M19Cert.Evidence.rule $(certStx (.inl (.freeN n ls))))), said)
       said := said ++ [s!"freeN: {reply.text}"]
-  if let some (v, _) := r.value? then
+  if let some (v, _) := r.point? then
     if roots.contains (.inr .valueClash) then
       match ← readRows (← mkAppM ``M19Cert.valueRows #[r.ρ, r.body, v]) with
       | none => said := said ++ ["valueClash: the value's equation isn't read"]
@@ -191,11 +191,11 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
   let ok ← try checked r w catch e =>
     let some why ← readRefusal (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w) | throw e
     refuse m!"this evidence is refused: {why.text}\nOther evidence may exist"
-  let proof ← match r.value? with
+  let proof ← match r.point? with
     | some (_, total) => mkAppM ``M19Cert.ExcludedBy.of #[ok, total]
     | none => mkAppM ``M19Cert.AbsentBy.of #[ok]
   addGenThm confirmCmd name (← r.at_ ``M19Cert.ExcludedBy ``M19Cert.AbsentBy w) proof
-  let what ← match r.value? with
+  let what ← match r.point? with
     | some (v, _) => pure m!"the value `{v}` is no result at this input"
     | none => pure m!"there is no result at this input"
   let msg := m!"{confirmCmd} {r.query}: {name}: {what}\nevidence: {w}\nThe kernel checked the evidence, and no search. \
