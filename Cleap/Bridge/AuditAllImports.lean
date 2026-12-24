@@ -110,6 +110,7 @@ import Cleap.Bridge.E5Fixtures.BehindGuard
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.FixedPoint
+import Cleap.Bridge.E5Fixtures.Follows
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.NoSupply
@@ -432,6 +433,8 @@ import Cleap.Tests.ProdP4
 import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
+import Cleap.Tests.REP2Follows
+import Cleap.Tests.REP2Labels
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes

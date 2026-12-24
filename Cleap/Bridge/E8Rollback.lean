@@ -63,6 +63,8 @@ def singleDeclarationGenerators : List (String × Name × String) := [
     "the witness of a lifted type's admissibility"),
   ("command", .str `Cleap.Meta.PairGen "_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1",
     "`f.recSupply`"),
+  ("command", `Cleap.Bridge.REP2Follows.elabLogicFollows,
+    "the theorem that a query follows a supplied term (step REP2)"),
   ("command", `Cleap.Meta.elabCountGate, "the count gate's declaration")]
 
 /-- **E9.2: the injection points inside a generator** (W2 of doc/TASK-E9.md), by entry point: after
