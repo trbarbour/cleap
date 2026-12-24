@@ -7,9 +7,11 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. [C6](reports/REPORT-C6.md), [G17](reports/REPORT-G17.md), [I22](reports/REPORT-I22.md), [V28](reports/REPORT-V28.md), [I23](reports/REPORT-I23.md) and [M12](reports/REPORT-M12.md) have landed. [REP1](TASK-REP1.md) applies the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) to two generated queries under Q22 and to forgetting multiplicity. See the [Lean review](REVIEW-LEAN-THROUGH-430.md) for the remaining proposals. | Changes to the public contract, production pin or audit guarantees |
-| Cubical Agda (CA) | Assess Agda as a potential production host. [CA7](TASK-CA7.md) is done with the checked pilot under `agda/` ([report](reports/REPORT-CA7.md)): a compiled client can use an operation together with an erased theorem by univalence. CA8 waits for Tim. | Which executable configuration to develop, changes of pin and any future host adoption |
-| Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) recommends explicit verified maps. Review that proposal before assigning a prototype. | Scope of a prototype, any compiler changes and contact with maintainers |
+| Cubical Agda (CA) | [CA8](TASK-CA8.md) is assigned to Claude Code. Test an erased proof about the occurrences returned by generated bounded search. Keep the compatible core independently checkable on the current pin. | Whether the client benefit justifies the cost, what CA9 should test and any change of pin or production host |
+| Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
+
+For background on canonical comparisons, read [Where type theory meets category theory](NOTE-CATEGORY-THEORY.md) and [Yoneda and observable behaviour](NOTE-YONEDA.md).
 
 For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
 
@@ -37,14 +39,14 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Next investigations
 
-[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. The initial assignments were CA7 and CU0. Both have reported. Later steps are recommendations for review. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
+[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim has authorised CA8 as a bounded experiment. The Cubical evidence is provisional given the [foundational issues](TASK-CA8.md#4-foundational-safeguards). Later milestones remain proposals. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
 
 ### CA — Could we develop CLeaP for production on Agda?
 
 | Step | Evidence for the next decision |
 | --- | --- |
-| [CA7](TASK-CA7.md) | Find which useful combinations of executable definitions, Cubical proofs and separately compiled clients actually work. Keep the CA1 baseline. |
-| CA8 | Use the best supported route on a real CLeaP operation. Check a substantive proof using univalence about the exact executable definition, a client using the verified interface and a faulty implementation. Identify what would still require a separate proof module. |
+| [CA7](TASK-CA7.md) | [Interface experiment](reports/REPORT-CA7.md). A compiled client uses explicit maps and imports an erased theorem. CA8 builds on this result. |
+| [CA8](TASK-CA8.md) | Compare plain, separate-proof and erased-interface clients of generated `upTo`. Preserve translation and soundness on cuts. Require exhaustion for exact enumeration, detect a recursive identity collision and measure build and runtime costs. |
 | CA9 | Run the [structured representation investigation](NOTE-REPRESENTATION.md). Compare ordinary laws, structural identity and relational reasoning on the same observations. |
 | CA10 | Measure realistic search, sharing, allocation, residency, time and proof maintenance against explicit baselines. Compare equivalent workloads and results, including cuts. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
@@ -56,7 +58,7 @@ The decision depends on whether the verified implementation can serve real progr
 | Step | Evidence for the next decision |
 | --- | --- |
 | [CU0](TASK-CU0.md) | [Assessment complete](reports/REPORT-CU0.md). The proposed first client uses explicit maps. |
-| CU1 | Compile forward and inverse maps. Prove agreement with transport along the chosen equivalence and its reverse on variable inputs. |
+| CU1 | Covered by CA7 and CU0. The input selects the runtime map. Open forward and inverse agreement with transport is checked separately. |
 | CU2 | Test named structural relationships, inference, ambiguity and agreement of composed conversions. Share CA9's counterexamples. |
 | CU3 | Derive executable operations on compound types, including a dependent example. Check laws and costs against hand-written code. |
 | CU4 | Specify a supported fragment. Generate executable definitions, checked correspondence proofs and precise refusals outside it. |
