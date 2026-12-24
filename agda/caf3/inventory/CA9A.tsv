@@ -1,0 +1,14 @@
+# Step CA9A. ../gate.py explains the kinds.
+driver	ca9a/Main.agda	--cubical-compatible	the maps of step CA9A as a program
+core-root	clients/CA9A/Canonical.agda	--safe --cubical-compatible
+core-root	clients/CA9A/Labels.agda	--safe --cubical-compatible
+core-root	clients/CA9A/Naturals.agda	--safe --cubical-compatible
+core-root	clients/CA9A/Products.agda	--safe --cubical-compatible
+provisional	clients/CA9A/Structured.agda	--safe --cubical --guardedness	CA9A: transport between structured types
+refused	test/refused/CA9A/BarePath.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9A/CachedUnique.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9A/CoreImportsStructured.agda	--safe --cubical-compatible	Agda must refuse it: InfectiveImport
+refused	test/refused/CA9A/CrossedLabels.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9A/LostCarry.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9A/RedundantZero.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA9A/SwappedFields.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

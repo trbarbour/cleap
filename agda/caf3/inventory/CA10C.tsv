@@ -1,0 +1,15 @@
+# Step CA10C. ../gate.py explains the kinds.
+driver	ca10c/Main.agda	--cubical-compatible	what ca10c/measure.py times
+library	ca10c/ca10c.agda-lib	name: cleap-agda-ca10c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA10C/Chains.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Count.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Examples.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Formula.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Fresh.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Modes.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Polynomials.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Postponed.agda	--safe --cubical-compatible
+core-root	clients/CA10C/Projection.agda	--safe --cubical-compatible
+refused	test/refused/CA10C/CutWithoutLookup.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10C/DepthModel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10C/RepeatedIsNotFresh.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

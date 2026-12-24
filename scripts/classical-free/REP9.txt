@@ -1,0 +1,7 @@
+# Step REP9 (doc/TASK-LEAN-AFTER-476.md): which observations suffice when a client can demand a constructor.
+Cleap/Bridge/REP9Basis.lean
+Cleap/Bridge/REP9Demand.lean
+Cleap/Bridge/REP9Mark.lean
+Cleap/Bridge/REP9Source.lean
+Cleap/Tests/REP9Independent.lean
+Cleap/Tests/REP9Sequences.lean
