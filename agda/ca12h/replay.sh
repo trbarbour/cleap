@@ -2,7 +2,7 @@
 # Step CA12H (doc/reports/REPORT-CA12H.md): what the safe modules can't check of themselves. The pilot's check and CI
 # don't run it. With Nix installed, from anywhere:
 #
-#     agda/ca12h/replay.sh            all of the following; about five minutes on four cores
+#     agda/ca12h/replay.sh            all of the following; about three minutes on four cores
 #     agda/ca12h/replay.sh apart      the expectations import the source language alone, and the lines that they were
 #                                     written from still read so
 #     agda/ca12h/replay.sh faults     four faults, each put into a copy of the real generator or reader
