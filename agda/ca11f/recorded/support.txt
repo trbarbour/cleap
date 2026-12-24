@@ -1,0 +1,4 @@
+support CA10F.Program: imports Agda.Builtin.Char Agda.Builtin.Strict Agda.Builtin.String Asking CA10F.Workload Kics.Base Kics.Runtime Meaning.Demand
+support CA10J.Program: imports Agda.Builtin.Char Agda.Builtin.String Asking CA10C.Chains CA10D.Trie CA10D.Workloads CA10F.Program CA10F.Workload CA10J.Late CA10J.Searches Kics.Base Kics.Runtime Meaning.Demand
+support Program: imports Agda.Builtin.Char Agda.Builtin.Nat Agda.Builtin.Strict Agda.Builtin.String Asking CA10C.Postponed CA10F.Program CA10J.Program CA11F.Machine Kics.Base Kics.Runtime Meaning.Demand
+core, reached from it: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10D.Workloads CA10F.Workload CA10J.Late CA10J.Searches CA11F.Machine Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Certify Link.Follow Link.Read Link.Reify Link.States Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Search.Programs

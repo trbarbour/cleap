@@ -1,0 +1,3230 @@
+{
+ "repo": "trbarbour/cleap",
+ "landings": [
+  {
+   "pr": 451,
+   "opened": "2026-12-24T08:59:49Z",
+   "merged": "2026-12-24T09:01:33Z",
+   "merge": "13da230ec2a699225f8abf48038cd8f566b4593b",
+   "head": "ac704ea4df46becb0028568d6f1e38affce4aad5",
+   "events": [
+    {
+     "event": "Selected",
+     "at": "2026-12-24T09:00:48Z",
+     "main": "cb95f504fe6cdbcbb86a08b3f654d6bf94aadd38",
+     "head": "ac704ea4df46becb0028568d6f1e38affce4aad5"
+    },
+    {
+     "event": "Ready",
+     "at": "2026-12-24T09:00:47Z",
+     "recorded": "2026-12-24T09:01:17Z",
+     "head": "ac704ea4df46becb0028568d6f1e38affce4aad5",
+     "reviewed": "ac704ea4df46becb0028568d6f1e38affce4aad5",
+     "receipt": "https://github.com/trbarbour/cleap/pull/451#issuecomment-8027408656",
+     "receipt_at": "2026-12-24T09:00:47Z",
+     "checks_at": "2026-12-24T09:00:38Z",
+     "required": [
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T09:01:34Z",
+     "merge": "13da230ec2a699225f8abf48038cd8f566b4593b"
+    }
+   ],
+   "run": {
+    "id": 51550804339,
+    "head": "ac704ea4df46becb0028568d6f1e38affce4aad5",
+    "event": "pull_request",
+    "created": "2026-12-24T08:59:52Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T08:59:52Z",
+      "started_at": "2026-12-24T08:59:59Z",
+      "completed_at": "2026-12-24T09:00:06Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T08:59:52Z",
+      "started_at": "2026-12-24T09:00:00Z",
+      "completed_at": "2026-12-24T09:00:27Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:00:07Z",
+      "started_at": "2026-12-24T09:00:07Z",
+      "completed_at": "2026-12-24T09:00:07Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:00:07Z",
+      "started_at": "2026-12-24T09:00:07Z",
+      "completed_at": "2026-12-24T09:00:07Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:00:07Z",
+      "started_at": "2026-12-24T09:00:07Z",
+      "completed_at": "2026-12-24T09:00:07Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:00:07Z",
+      "started_at": "2026-12-24T09:00:07Z",
+      "completed_at": "2026-12-24T09:00:07Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:00:07Z",
+      "started_at": "2026-12-24T09:00:07Z",
+      "completed_at": "2026-12-24T09:00:07Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:00:27Z",
+      "started_at": "2026-12-24T09:00:34Z",
+      "completed_at": "2026-12-24T09:00:38Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 454,
+   "opened": "2026-12-24T09:24:49Z",
+   "merged": "2026-12-24T09:26:23Z",
+   "merge": "e9da3fd6f4e2f6203d185d2d47ed414a4423a144",
+   "head": "72102afb792be13c34351261592dcfd81ed07ced",
+   "events": [
+    {
+     "event": "Selected",
+     "at": "2026-12-24T09:25:25Z",
+     "main": "22c2a7cf05aa495eb61811dcca65c26e4fe626bc",
+     "head": "72102afb792be13c34351261592dcfd81ed07ced"
+    },
+    {
+     "event": "Ready",
+     "at": "2026-12-24T09:25:57Z",
+     "recorded": "2026-12-24T09:26:07Z",
+     "head": "72102afb792be13c34351261592dcfd81ed07ced",
+     "reviewed": "72102afb792be13c34351261592dcfd81ed07ced",
+     "receipt": "https://github.com/trbarbour/cleap/pull/454#issuecomment-8028083219",
+     "receipt_at": "2026-12-24T09:25:57Z",
+     "checks_at": "2026-12-24T09:25:40Z",
+     "required": [
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T09:26:25Z",
+     "merge": "e9da3fd6f4e2f6203d185d2d47ed414a4423a144"
+    }
+   ],
+   "run": {
+    "id": 51555089492,
+    "head": "72102afb792be13c34351261592dcfd81ed07ced",
+    "event": "pull_request",
+    "created": "2026-12-24T09:24:52Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:24:53Z",
+      "started_at": "2026-12-24T09:24:59Z",
+      "completed_at": "2026-12-24T09:25:06Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:24:53Z",
+      "started_at": "2026-12-24T09:25:00Z",
+      "completed_at": "2026-12-24T09:25:28Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:25:06Z",
+      "started_at": "2026-12-24T09:25:06Z",
+      "completed_at": "2026-12-24T09:25:06Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:25:06Z",
+      "started_at": "2026-12-24T09:25:06Z",
+      "completed_at": "2026-12-24T09:25:06Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:25:06Z",
+      "started_at": "2026-12-24T09:25:06Z",
+      "completed_at": "2026-12-24T09:25:06Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:25:06Z",
+      "started_at": "2026-12-24T09:25:06Z",
+      "completed_at": "2026-12-24T09:25:06Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:25:06Z",
+      "started_at": "2026-12-24T09:25:06Z",
+      "completed_at": "2026-12-24T09:25:06Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:25:28Z",
+      "started_at": "2026-12-24T09:25:34Z",
+      "completed_at": "2026-12-24T09:25:40Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 456,
+   "opened": "2026-12-24T09:51:29Z",
+   "merged": "2026-12-24T10:00:12Z",
+   "merge": "50e8734696d00e30bc4d4f326a04b356bdc10c89",
+   "head": "08b42c20c3580b2c79cc63734aa3cb116d385641",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T09:58:31Z",
+     "recorded": "2026-12-24T09:59:13Z",
+     "head": "08b42c20c3580b2c79cc63734aa3cb116d385641",
+     "reviewed": "08b42c20c3580b2c79cc63734aa3cb116d385641",
+     "receipt": "https://github.com/trbarbour/cleap/pull/456#issuecomment-8028785405",
+     "receipt_at": "2026-12-24T09:52:52Z",
+     "checks_at": "2026-12-24T09:58:31Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T09:59:28Z",
+     "main": "e9da3fd6f4e2f6203d185d2d47ed414a4423a144",
+     "head": "08b42c20c3580b2c79cc63734aa3cb116d385641"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T10:00:14Z",
+     "merge": "50e8734696d00e30bc4d4f326a04b356bdc10c89"
+    }
+   ],
+   "run": {
+    "id": 51559558397,
+    "head": "08b42c20c3580b2c79cc63734aa3cb116d385641",
+    "event": "pull_request",
+    "created": "2026-12-24T09:51:32Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:32Z",
+      "started_at": "2026-12-24T09:51:39Z",
+      "completed_at": "2026-12-24T09:51:43Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:32Z",
+      "started_at": "2026-12-24T09:51:39Z",
+      "completed_at": "2026-12-24T09:52:07Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:49Z",
+      "completed_at": "2026-12-24T09:54:25Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:50Z",
+      "completed_at": "2026-12-24T09:58:20Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:49Z",
+      "completed_at": "2026-12-24T09:54:07Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:49Z",
+      "completed_at": "2026-12-24T09:53:56Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:50Z",
+      "completed_at": "2026-12-24T09:56:21Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:44Z",
+      "completed_at": "2026-12-24T09:51:44Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:44Z",
+      "completed_at": "2026-12-24T09:51:44Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:44Z",
+      "completed_at": "2026-12-24T09:51:44Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T09:51:44Z",
+      "started_at": "2026-12-24T09:51:44Z",
+      "completed_at": "2026-12-24T09:51:44Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T09:58:20Z",
+      "started_at": "2026-12-24T09:58:27Z",
+      "completed_at": "2026-12-24T09:58:31Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 458,
+   "opened": "2026-12-24T09:53:04Z",
+   "merged": "2026-12-24T10:09:03Z",
+   "merge": "c69100537ce33b4e9753f9db51b1bacdabc3aa6d",
+   "head": "2b70c615eecd75545d912d2612159600d668daf1",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:00:35Z",
+     "recorded": "2026-12-24T10:01:17Z",
+     "head": "55b5c124f5da60e01c0d553bb53e09151b96d2e1",
+     "reviewed": "55b5c124f5da60e01c0d553bb53e09151b96d2e1",
+     "receipt": "https://github.com/trbarbour/cleap/pull/458#issuecomment-8028827611",
+     "receipt_at": "2026-12-24T09:54:11Z",
+     "checks_at": "2026-12-24T10:00:35Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:01:38Z",
+     "main": "50e8734696d00e30bc4d4f326a04b356bdc10c89",
+     "head": "55b5c124f5da60e01c0d553bb53e09151b96d2e1"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:02:55Z",
+     "main": "50e8734696d00e30bc4d4f326a04b356bdc10c89",
+     "head": "2b70c615eecd75545d912d2612159600d668daf1"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:08:17Z",
+     "main": "50e8734696d00e30bc4d4f326a04b356bdc10c89",
+     "head": "2b70c615eecd75545d912d2612159600d668daf1"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T10:09:04Z",
+     "merge": "c69100537ce33b4e9753f9db51b1bacdabc3aa6d"
+    }
+   ],
+   "run": {
+    "id": 51561322946,
+    "head": "2b70c615eecd75545d912d2612159600d668daf1",
+    "event": "pull_request",
+    "created": "2026-12-24T10:02:12Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:12Z",
+      "started_at": "2026-12-24T10:02:17Z",
+      "completed_at": "2026-12-24T10:02:42Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:12Z",
+      "started_at": "2026-12-24T10:02:20Z",
+      "completed_at": "2026-12-24T10:02:27Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:45Z",
+      "completed_at": "2026-12-24T10:04:52Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:32Z",
+      "completed_at": "2026-12-24T10:05:17Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:32Z",
+      "completed_at": "2026-12-24T10:08:28Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:34Z",
+      "completed_at": "2026-12-24T10:07:58Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:33Z",
+      "completed_at": "2026-12-24T10:04:48Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:27Z",
+      "completed_at": "2026-12-24T10:02:27Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:27Z",
+      "completed_at": "2026-12-24T10:02:27Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:27Z",
+      "completed_at": "2026-12-24T10:02:27Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:02:27Z",
+      "started_at": "2026-12-24T10:02:27Z",
+      "completed_at": "2026-12-24T10:02:27Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:08:29Z",
+      "started_at": "2026-12-24T10:08:35Z",
+      "completed_at": "2026-12-24T10:08:39Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 455,
+   "opened": "2026-12-24T09:49:07Z",
+   "merged": "2026-12-24T10:20:42Z",
+   "merge": "bb9de75ca05f9c908c24163590d3a3c84b283a57",
+   "head": "2425e7e10f0a74fcbd93ce2e2e036cf189331c98",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:01:15Z",
+     "recorded": "2026-12-24T10:01:27Z",
+     "head": "e6846ffc67a4c45024523a2294a33fc962f2b0a3",
+     "reviewed": "e6846ffc67a4c45024523a2294a33fc962f2b0a3",
+     "receipt": "https://github.com/trbarbour/cleap/pull/455#issuecomment-8028905438",
+     "receipt_at": "2026-12-24T09:56:19Z",
+     "checks_at": "2026-12-24T10:01:15Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:01:31Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:02:48Z"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:09:39Z",
+     "main": "c69100537ce33b4e9753f9db51b1bacdabc3aa6d",
+     "head": "e6846ffc67a4c45024523a2294a33fc962f2b0a3"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T10:10:20Z",
+     "main": "c69100537ce33b4e9753f9db51b1bacdabc3aa6d",
+     "head": "2425e7e10f0a74fcbd93ce2e2e036cf189331c98",
+     "kind": "clean"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:11:35Z",
+     "main": "c69100537ce33b4e9753f9db51b1bacdabc3aa6d",
+     "head": "2425e7e10f0a74fcbd93ce2e2e036cf189331c98"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:16:58Z",
+     "main": "c69100537ce33b4e9753f9db51b1bacdabc3aa6d",
+     "head": "2425e7e10f0a74fcbd93ce2e2e036cf189331c98"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T10:20:43Z",
+     "merge": "bb9de75ca05f9c908c24163590d3a3c84b283a57"
+    }
+   ],
+   "run": {
+    "id": 51562695610,
+    "head": "2425e7e10f0a74fcbd93ce2e2e036cf189331c98",
+    "event": "pull_request",
+    "created": "2026-12-24T10:10:18Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:19Z",
+      "started_at": "2026-12-24T10:10:26Z",
+      "completed_at": "2026-12-24T10:10:53Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:19Z",
+      "started_at": "2026-12-24T10:10:37Z",
+      "completed_at": "2026-12-24T10:10:44Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:52Z",
+      "completed_at": "2026-12-24T10:13:33Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:52Z",
+      "completed_at": "2026-12-24T10:16:09Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:52Z",
+      "completed_at": "2026-12-24T10:18:30Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:51Z",
+      "completed_at": "2026-12-24T10:14:19Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:52Z",
+      "completed_at": "2026-12-24T10:13:35Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:45Z",
+      "completed_at": "2026-12-24T10:10:45Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:45Z",
+      "completed_at": "2026-12-24T10:10:45Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:45Z",
+      "completed_at": "2026-12-24T10:10:45Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:10:45Z",
+      "started_at": "2026-12-24T10:10:45Z",
+      "completed_at": "2026-12-24T10:10:45Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:18:30Z",
+      "started_at": "2026-12-24T10:18:37Z",
+      "completed_at": "2026-12-24T10:18:44Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 457,
+   "opened": "2026-12-24T09:51:43Z",
+   "merged": "2026-12-24T10:30:48Z",
+   "merge": "2cb3517c1fe53f9591a6fa55e4884556e286fecf",
+   "head": "815bb5de81c280cee47ff16e442970c4228b16d3",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:04:26Z",
+     "recorded": "2026-12-24T10:06:03Z",
+     "head": "aa1d6e84f37927dc90c5b633bf2ead2944c1a5e7",
+     "reviewed": "aa1d6e84f37927dc90c5b633bf2ead2944c1a5e7",
+     "receipt": "https://github.com/trbarbour/cleap/pull/457#issuecomment-8028791742",
+     "receipt_at": "2026-12-24T09:53:13Z",
+     "checks_at": "2026-12-24T10:04:26Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:06:04Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:08:04Z"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:21:24Z",
+     "main": "bb9de75ca05f9c908c24163590d3a3c84b283a57",
+     "head": "aa1d6e84f37927dc90c5b633bf2ead2944c1a5e7"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T10:22:01Z",
+     "main": "bb9de75ca05f9c908c24163590d3a3c84b283a57",
+     "head": "815bb5de81c280cee47ff16e442970c4228b16d3",
+     "kind": "clean"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:23:17Z",
+     "main": "bb9de75ca05f9c908c24163590d3a3c84b283a57",
+     "head": "815bb5de81c280cee47ff16e442970c4228b16d3"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T10:30:49Z",
+     "merge": "2cb3517c1fe53f9591a6fa55e4884556e286fecf"
+    }
+   ],
+   "run": {
+    "id": 51564651551,
+    "head": "815bb5de81c280cee47ff16e442970c4228b16d3",
+    "event": "pull_request",
+    "created": "2026-12-24T10:21:59Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:21:59Z",
+      "started_at": "2026-12-24T10:22:07Z",
+      "completed_at": "2026-12-24T10:22:12Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:21:59Z",
+      "started_at": "2026-12-24T10:22:06Z",
+      "completed_at": "2026-12-24T10:22:34Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:22:12Z",
+      "started_at": "2026-12-24T10:22:22Z",
+      "completed_at": "2026-12-24T10:24:29Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:22:12Z",
+      "started_at": "2026-12-24T10:22:12Z",
+      "completed_at": "2026-12-24T10:22:12Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:24:30Z",
+      "started_at": "2026-12-24T10:24:36Z",
+      "completed_at": "2026-12-24T10:25:50Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:24:30Z",
+      "started_at": "2026-12-24T10:24:36Z",
+      "completed_at": "2026-12-24T10:26:24Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:24:30Z",
+      "started_at": "2026-12-24T10:24:37Z",
+      "completed_at": "2026-12-24T10:29:38Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:24:30Z",
+      "started_at": "2026-12-24T10:24:49Z",
+      "completed_at": "2026-12-24T10:28:50Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:24:30Z",
+      "started_at": "2026-12-24T10:24:36Z",
+      "completed_at": "2026-12-24T10:27:33Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:29:38Z",
+      "started_at": "2026-12-24T10:29:45Z",
+      "completed_at": "2026-12-24T10:29:49Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 460,
+   "opened": "2026-12-24T09:57:17Z",
+   "merged": "2026-12-24T10:46:15Z",
+   "merge": "5f2b5cce345bf36bfbba0cc964c6de7bae145a59",
+   "head": "63747033e9368a196ee8053f1b0ae03eec0fe9bf",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:06:33Z",
+     "recorded": "2026-12-24T10:07:46Z",
+     "head": "c5a82c6729b085cba8a904728a45d5f404881e8a",
+     "reviewed": "c5a82c6729b085cba8a904728a45d5f404881e8a",
+     "receipt": "https://github.com/trbarbour/cleap/pull/460#issuecomment-8028934473",
+     "receipt_at": "2026-12-24T09:58:45Z",
+     "checks_at": "2026-12-24T10:06:33Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Shadow",
+     "at": "2026-12-24T10:26:51Z",
+     "front": 457,
+     "front_head": "815bb5de81c280cee47ff16e442970c4228b16d3",
+     "head": "c5a82c6729b085cba8a904728a45d5f404881e8a",
+     "commit": "d668a19d3e5c7be12c0d50b21bb6a9a13685c6ac",
+     "tree": "53821385bdf0586672f1fe9ecdec88d337423438",
+     "branch": "shadow/457-460-d668a19d"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:32:09Z",
+     "main": "2cb3517c1fe53f9591a6fa55e4884556e286fecf",
+     "head": "c5a82c6729b085cba8a904728a45d5f404881e8a"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T10:32:46Z",
+     "main": "2cb3517c1fe53f9591a6fa55e4884556e286fecf",
+     "head": "63747033e9368a196ee8053f1b0ae03eec0fe9bf",
+     "kind": "clean"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:45:28Z",
+     "main": "2cb3517c1fe53f9591a6fa55e4884556e286fecf",
+     "head": "63747033e9368a196ee8053f1b0ae03eec0fe9bf"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T10:46:17Z",
+     "merge": "5f2b5cce345bf36bfbba0cc964c6de7bae145a59"
+    }
+   ],
+   "run": {
+    "id": 51566415152,
+    "head": "63747033e9368a196ee8053f1b0ae03eec0fe9bf",
+    "event": "pull_request",
+    "created": "2026-12-24T10:32:44Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:32:45Z",
+      "started_at": "2026-12-24T10:32:59Z",
+      "completed_at": "2026-12-24T10:33:05Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:32:45Z",
+      "started_at": "2026-12-24T10:32:51Z",
+      "completed_at": "2026-12-24T10:33:20Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:33:05Z",
+      "started_at": "2026-12-24T10:33:12Z",
+      "completed_at": "2026-12-24T10:37:00Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:33:05Z",
+      "started_at": "2026-12-24T10:33:05Z",
+      "completed_at": "2026-12-24T10:33:05Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:37:00Z",
+      "started_at": "2026-12-24T10:37:08Z",
+      "completed_at": "2026-12-24T10:39:17Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:37:00Z",
+      "started_at": "2026-12-24T10:37:07Z",
+      "completed_at": "2026-12-24T10:38:20Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:37:00Z",
+      "started_at": "2026-12-24T10:37:07Z",
+      "completed_at": "2026-12-24T10:40:51Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:37:00Z",
+      "started_at": "2026-12-24T10:37:09Z",
+      "completed_at": "2026-12-24T10:41:14Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:37:00Z",
+      "started_at": "2026-12-24T10:37:13Z",
+      "completed_at": "2026-12-24T10:41:49Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:41:49Z",
+      "started_at": "2026-12-24T10:41:56Z",
+      "completed_at": "2026-12-24T10:42:01Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 463,
+   "opened": "2026-12-24T10:00:24Z",
+   "merged": "2026-12-24T10:55:55Z",
+   "merge": "05fbeee225cd669e73998487a50cebd9019bd0dd",
+   "head": "0113cc3c9280e2c7748466f67fa9a9850b2f3318",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:06:52Z",
+     "recorded": "2026-12-24T10:07:04Z",
+     "head": "32c3856fdb1d78953ecf81ac2d72441730842388",
+     "reviewed": "32c3856fdb1d78953ecf81ac2d72441730842388",
+     "receipt": "https://github.com/trbarbour/cleap/pull/463#issuecomment-8029013416",
+     "receipt_at": "2026-12-24T10:02:01Z",
+     "checks_at": "2026-12-24T10:06:52Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:47:14Z",
+     "main": "5f2b5cce345bf36bfbba0cc964c6de7bae145a59",
+     "head": "32c3856fdb1d78953ecf81ac2d72441730842388"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T10:47:50Z",
+     "main": "5f2b5cce345bf36bfbba0cc964c6de7bae145a59",
+     "head": "0113cc3c9280e2c7748466f67fa9a9850b2f3318",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T10:55:56Z",
+     "merge": "05fbeee225cd669e73998487a50cebd9019bd0dd"
+    }
+   ],
+   "run": {
+    "id": 51568884329,
+    "head": "0113cc3c9280e2c7748466f67fa9a9850b2f3318",
+    "event": "pull_request",
+    "created": "2026-12-24T10:47:49Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:47:50Z",
+      "started_at": "2026-12-24T10:48:08Z",
+      "completed_at": "2026-12-24T10:48:35Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:47:50Z",
+      "started_at": "2026-12-24T10:47:57Z",
+      "completed_at": "2026-12-24T10:48:03Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:09Z",
+      "completed_at": "2026-12-24T10:54:59Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:08Z",
+      "completed_at": "2026-12-24T10:50:16Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:08Z",
+      "completed_at": "2026-12-24T10:52:04Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:15Z",
+      "completed_at": "2026-12-24T10:51:00Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:25Z",
+      "completed_at": "2026-12-24T10:50:32Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:03Z",
+      "completed_at": "2026-12-24T10:48:03Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:03Z",
+      "completed_at": "2026-12-24T10:48:03Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:03Z",
+      "completed_at": "2026-12-24T10:48:03Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:48:03Z",
+      "started_at": "2026-12-24T10:48:03Z",
+      "completed_at": "2026-12-24T10:48:03Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:54:59Z",
+      "started_at": "2026-12-24T10:55:06Z",
+      "completed_at": "2026-12-24T10:55:12Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 461,
+   "opened": "2026-12-24T09:59:52Z",
+   "merged": "2026-12-24T11:07:02Z",
+   "merge": "dc1ed9c15ee7f8eefbfbc5f6c62ac3bbd1d70001",
+   "head": "bef01b9788ab930bdcb96b7a98672b530e9aac3d",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:07:17Z",
+     "recorded": "2026-12-24T10:07:38Z",
+     "head": "0492fae7e4bf2eabd2cb66bd4db3dccfdaeb160e",
+     "reviewed": "0492fae7e4bf2eabd2cb66bd4db3dccfdaeb160e",
+     "receipt": "https://github.com/trbarbour/cleap/pull/461#issuecomment-8028999758",
+     "receipt_at": "2026-12-24T10:01:13Z",
+     "checks_at": "2026-12-24T10:07:17Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T10:56:52Z",
+     "main": "05fbeee225cd669e73998487a50cebd9019bd0dd",
+     "head": "0492fae7e4bf2eabd2cb66bd4db3dccfdaeb160e"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T10:57:31Z",
+     "main": "05fbeee225cd669e73998487a50cebd9019bd0dd",
+     "head": "bef01b9788ab930bdcb96b7a98672b530e9aac3d",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T11:07:03Z",
+     "merge": "dc1ed9c15ee7f8eefbfbc5f6c62ac3bbd1d70001"
+    }
+   ],
+   "run": {
+    "id": 51570414257,
+    "head": "bef01b9788ab930bdcb96b7a98672b530e9aac3d",
+    "event": "pull_request",
+    "created": "2026-12-24T10:57:29Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:30Z",
+      "started_at": "2026-12-24T10:57:35Z",
+      "completed_at": "2026-12-24T10:58:04Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:30Z",
+      "started_at": "2026-12-24T10:57:37Z",
+      "completed_at": "2026-12-24T10:57:43Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:48Z",
+      "completed_at": "2026-12-24T11:00:04Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:50Z",
+      "completed_at": "2026-12-24T11:03:29Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:50Z",
+      "completed_at": "2026-12-24T11:06:10Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:50Z",
+      "completed_at": "2026-12-24T11:00:16Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:50Z",
+      "completed_at": "2026-12-24T11:01:14Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:43Z",
+      "completed_at": "2026-12-24T10:57:43Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:43Z",
+      "completed_at": "2026-12-24T10:57:43Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:57:43Z",
+      "started_at": "2026-12-24T10:57:43Z",
+      "completed_at": "2026-12-24T10:57:43Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T10:57:44Z",
+      "started_at": "2026-12-24T10:57:44Z",
+      "completed_at": "2026-12-24T10:57:43Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:06:10Z",
+      "started_at": "2026-12-24T11:06:17Z",
+      "completed_at": "2026-12-24T11:06:23Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 462,
+   "opened": "2026-12-24T10:00:04Z",
+   "merged": "2026-12-24T11:18:07Z",
+   "merge": "609cd6daf4cb9e8fbae29fd7cdf32a7e8c325458",
+   "head": "0587e9e83a85ea4378dbea7a7fcf70363c1d8bb6",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:09:12Z",
+     "recorded": "2026-12-24T10:09:16Z",
+     "head": "d4921dc05f1a1b09e215ed71b7c40f167147cc77",
+     "reviewed": "d4921dc05f1a1b09e215ed71b7c40f167147cc77",
+     "receipt": "https://github.com/trbarbour/cleap/pull/462#issuecomment-8029006197",
+     "receipt_at": "2026-12-24T10:01:24Z",
+     "checks_at": "2026-12-24T10:09:12Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T11:08:25Z",
+     "main": "dc1ed9c15ee7f8eefbfbc5f6c62ac3bbd1d70001",
+     "head": "d4921dc05f1a1b09e215ed71b7c40f167147cc77"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T11:09:08Z",
+     "main": "dc1ed9c15ee7f8eefbfbc5f6c62ac3bbd1d70001",
+     "head": "0587e9e83a85ea4378dbea7a7fcf70363c1d8bb6",
+     "kind": "regenerated"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T11:18:08Z",
+     "merge": "609cd6daf4cb9e8fbae29fd7cdf32a7e8c325458"
+    }
+   ],
+   "run": {
+    "id": 51572337158,
+    "head": "0587e9e83a85ea4378dbea7a7fcf70363c1d8bb6",
+    "event": "pull_request",
+    "created": "2026-12-24T11:09:06Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:09:07Z",
+      "started_at": "2026-12-24T11:09:14Z",
+      "completed_at": "2026-12-24T11:09:43Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:09:07Z",
+      "started_at": "2026-12-24T11:09:18Z",
+      "completed_at": "2026-12-24T11:09:26Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:09:26Z",
+      "started_at": "2026-12-24T11:09:33Z",
+      "completed_at": "2026-12-24T11:13:29Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:09:27Z",
+      "started_at": "2026-12-24T11:09:27Z",
+      "completed_at": "2026-12-24T11:09:26Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:13:29Z",
+      "started_at": "2026-12-24T11:13:34Z",
+      "completed_at": "2026-12-24T11:14:48Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:13:29Z",
+      "started_at": "2026-12-24T11:13:36Z",
+      "completed_at": "2026-12-24T11:15:38Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:13:29Z",
+      "started_at": "2026-12-24T11:13:34Z",
+      "completed_at": "2026-12-24T11:17:28Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:13:29Z",
+      "started_at": "2026-12-24T11:13:36Z",
+      "completed_at": "2026-12-24T11:17:08Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:13:29Z",
+      "started_at": "2026-12-24T11:13:35Z",
+      "completed_at": "2026-12-24T11:17:16Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:17:29Z",
+      "started_at": "2026-12-24T11:17:34Z",
+      "completed_at": "2026-12-24T11:17:39Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 471,
+   "opened": "2026-12-24T11:04:15Z",
+   "merged": "2026-12-24T11:27:06Z",
+   "merge": "26ec2d484c56c6047254355588110aaa238d16ce",
+   "head": "7b4afa814084c7ae8ec5a593f0fb367e8936caee",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T11:10:25Z",
+     "recorded": "2026-12-24T11:12:30Z",
+     "head": "310bf5a326e43d8058d9f53f0b67cf9553c1a2f1",
+     "reviewed": "310bf5a326e43d8058d9f53f0b67cf9553c1a2f1",
+     "receipt": "https://github.com/trbarbour/cleap/pull/471#issuecomment-8030717251",
+     "receipt_at": "2026-12-24T11:05:44Z",
+     "checks_at": "2026-12-24T11:10:25Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T11:12:32Z",
+     "by": "not ready yet: its thread's word, or lists that the integrator joins first"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T11:18:21Z"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T11:19:19Z",
+     "main": "609cd6daf4cb9e8fbae29fd7cdf32a7e8c325458",
+     "head": "310bf5a326e43d8058d9f53f0b67cf9553c1a2f1"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T11:19:55Z",
+     "main": "609cd6daf4cb9e8fbae29fd7cdf32a7e8c325458",
+     "head": "7b4afa814084c7ae8ec5a593f0fb367e8936caee",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T11:27:07Z",
+     "merge": "26ec2d484c56c6047254355588110aaa238d16ce"
+    }
+   ],
+   "run": {
+    "id": 51574096427,
+    "head": "7b4afa814084c7ae8ec5a593f0fb367e8936caee",
+    "event": "pull_request",
+    "created": "2026-12-24T11:19:53Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:19:54Z",
+      "started_at": "2026-12-24T11:20:01Z",
+      "completed_at": "2026-12-24T11:20:29Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:19:54Z",
+      "started_at": "2026-12-24T11:20:01Z",
+      "completed_at": "2026-12-24T11:20:05Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:12Z",
+      "completed_at": "2026-12-24T11:23:23Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:12Z",
+      "completed_at": "2026-12-24T11:22:43Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:13Z",
+      "completed_at": "2026-12-24T11:26:20Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:12Z",
+      "completed_at": "2026-12-24T11:26:34Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:12Z",
+      "completed_at": "2026-12-24T11:22:59Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:06Z",
+      "completed_at": "2026-12-24T11:20:06Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:06Z",
+      "completed_at": "2026-12-24T11:20:06Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:06Z",
+      "completed_at": "2026-12-24T11:20:06Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:20:06Z",
+      "started_at": "2026-12-24T11:20:06Z",
+      "completed_at": "2026-12-24T11:20:06Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:26:35Z",
+      "started_at": "2026-12-24T11:26:40Z",
+      "completed_at": "2026-12-24T11:26:44Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 467,
+   "opened": "2026-12-24T10:06:21Z",
+   "merged": "2026-12-24T11:37:22Z",
+   "merge": "3560d88d79a33652597be04a604c026fbaa5a206",
+   "head": "06b4cdd34cbc3f0068be38c545b79b4d3adfeaf3",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:13:30Z",
+     "recorded": "2026-12-24T10:15:24Z",
+     "head": "0154b7ee9a978c481428e8ea393c80f583f3f87c",
+     "reviewed": "0154b7ee9a978c481428e8ea393c80f583f3f87c",
+     "receipt": "https://github.com/trbarbour/cleap/pull/467#issuecomment-8029172261",
+     "receipt_at": "2026-12-24T10:07:46Z",
+     "checks_at": "2026-12-24T10:13:30Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "OvertakeCost",
+     "at": "2026-12-24T11:19:11Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for",
+     "left_min": -21,
+     "lands_in_min": 7,
+     "by_first": 0,
+     "this_second": 0,
+     "this_first": 0,
+     "by_second": 0
+    },
+    {
+     "event": "Overtaken",
+     "at": "2026-12-24T11:27:07Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T11:27:52Z",
+     "main": "26ec2d484c56c6047254355588110aaa238d16ce",
+     "head": "0154b7ee9a978c481428e8ea393c80f583f3f87c"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T11:28:27Z",
+     "main": "26ec2d484c56c6047254355588110aaa238d16ce",
+     "head": "06b4cdd34cbc3f0068be38c545b79b4d3adfeaf3",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T11:37:23Z",
+     "merge": "3560d88d79a33652597be04a604c026fbaa5a206"
+    }
+   ],
+   "run": {
+    "id": 51575455589,
+    "head": "06b4cdd34cbc3f0068be38c545b79b4d3adfeaf3",
+    "event": "pull_request",
+    "created": "2026-12-24T11:28:25Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:26Z",
+      "started_at": "2026-12-24T11:28:47Z",
+      "completed_at": "2026-12-24T11:29:15Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:26Z",
+      "started_at": "2026-12-24T11:28:44Z",
+      "completed_at": "2026-12-24T11:28:52Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:52Z",
+      "started_at": "2026-12-24T11:28:59Z",
+      "completed_at": "2026-12-24T11:36:39Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:52Z",
+      "started_at": "2026-12-24T11:28:59Z",
+      "completed_at": "2026-12-24T11:33:59Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:52Z",
+      "started_at": "2026-12-24T11:28:58Z",
+      "completed_at": "2026-12-24T11:31:28Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:52Z",
+      "started_at": "2026-12-24T11:29:13Z",
+      "completed_at": "2026-12-24T11:32:01Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:28:52Z",
+      "started_at": "2026-12-24T11:28:57Z",
+      "completed_at": "2026-12-24T11:31:00Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:28:52Z",
+      "started_at": "2026-12-24T11:28:52Z",
+      "completed_at": "2026-12-24T11:28:52Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:28:53Z",
+      "started_at": "2026-12-24T11:28:53Z",
+      "completed_at": "2026-12-24T11:28:52Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:28:53Z",
+      "started_at": "2026-12-24T11:28:53Z",
+      "completed_at": "2026-12-24T11:28:52Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:28:53Z",
+      "started_at": "2026-12-24T11:28:53Z",
+      "completed_at": "2026-12-24T11:28:52Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:36:39Z",
+      "started_at": "2026-12-24T11:36:46Z",
+      "completed_at": "2026-12-24T11:36:51Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 459,
+   "opened": "2026-12-24T09:55:04Z",
+   "merged": "2026-12-24T11:48:17Z",
+   "merge": "641cf7d72702ee6b2dfbe8f00ce037b5e53f3eb3",
+   "head": "b0df021526553dc1d3fb7e24bfaa8f2e640de42e",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:13:49Z",
+     "recorded": "2026-12-24T10:15:34Z",
+     "head": "124577ee4c2be3e416af6dff8f6977144b880474",
+     "reviewed": "124577ee4c2be3e416af6dff8f6977144b880474",
+     "receipt": "https://github.com/trbarbour/cleap/pull/459#issuecomment-8029134076",
+     "receipt_at": "2026-12-24T10:05:06Z",
+     "checks_at": "2026-12-24T10:13:49Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:15:35Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:16:42Z"
+    },
+    {
+     "event": "Overtaken",
+     "at": "2026-12-24T11:27:07Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T11:38:02Z",
+     "main": "3560d88d79a33652597be04a604c026fbaa5a206",
+     "head": "124577ee4c2be3e416af6dff8f6977144b880474"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T11:38:37Z",
+     "main": "3560d88d79a33652597be04a604c026fbaa5a206",
+     "head": "b0df021526553dc1d3fb7e24bfaa8f2e640de42e",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T11:48:18Z",
+     "merge": "641cf7d72702ee6b2dfbe8f00ce037b5e53f3eb3"
+    }
+   ],
+   "run": {
+    "id": 51577090113,
+    "head": "b0df021526553dc1d3fb7e24bfaa8f2e640de42e",
+    "event": "pull_request",
+    "created": "2026-12-24T11:38:35Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:38:36Z",
+      "started_at": "2026-12-24T11:38:43Z",
+      "completed_at": "2026-12-24T11:38:47Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:38:36Z",
+      "started_at": "2026-12-24T11:38:53Z",
+      "completed_at": "2026-12-24T11:39:21Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:38:47Z",
+      "started_at": "2026-12-24T11:39:09Z",
+      "completed_at": "2026-12-24T11:42:42Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:38:48Z",
+      "started_at": "2026-12-24T11:38:48Z",
+      "completed_at": "2026-12-24T11:38:47Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:42:43Z",
+      "started_at": "2026-12-24T11:42:48Z",
+      "completed_at": "2026-12-24T11:44:27Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:42:43Z",
+      "started_at": "2026-12-24T11:42:50Z",
+      "completed_at": "2026-12-24T11:44:10Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:42:43Z",
+      "started_at": "2026-12-24T11:42:49Z",
+      "completed_at": "2026-12-24T11:47:23Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:42:43Z",
+      "started_at": "2026-12-24T11:42:49Z",
+      "completed_at": "2026-12-24T11:46:19Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:42:43Z",
+      "started_at": "2026-12-24T11:42:49Z",
+      "completed_at": "2026-12-24T11:46:50Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:47:23Z",
+      "started_at": "2026-12-24T11:47:29Z",
+      "completed_at": "2026-12-24T11:47:34Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 468,
+   "opened": "2026-12-24T10:13:34Z",
+   "merged": "2026-12-24T11:57:07Z",
+   "merge": "020ca3f9c210f5cd7f948e9c40e7a22dd2c5b0da",
+   "head": "9c89c9acdf4b5b1903a4e48a3629b93bfd4f71f7",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:26:23Z",
+     "recorded": "2026-12-24T10:26:47Z",
+     "head": "c5461c4c90b88f2fd60c39d28121cb88695b8195",
+     "reviewed": "c5461c4c90b88f2fd60c39d28121cb88695b8195",
+     "receipt": "https://github.com/trbarbour/cleap/pull/468#issuecomment-8029584215",
+     "receipt_at": "2026-12-24T10:21:50Z",
+     "checks_at": "2026-12-24T10:26:23Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:26:48Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:31:17Z"
+    },
+    {
+     "event": "Overtaken",
+     "at": "2026-12-24T11:27:07Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T11:48:57Z",
+     "main": "641cf7d72702ee6b2dfbe8f00ce037b5e53f3eb3",
+     "head": "c5461c4c90b88f2fd60c39d28121cb88695b8195"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T11:49:38Z",
+     "main": "641cf7d72702ee6b2dfbe8f00ce037b5e53f3eb3",
+     "head": "9c89c9acdf4b5b1903a4e48a3629b93bfd4f71f7",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T11:57:08Z",
+     "merge": "020ca3f9c210f5cd7f948e9c40e7a22dd2c5b0da"
+    }
+   ],
+   "run": {
+    "id": 51578818381,
+    "head": "9c89c9acdf4b5b1903a4e48a3629b93bfd4f71f7",
+    "event": "pull_request",
+    "created": "2026-12-24T11:49:35Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:35Z",
+      "started_at": "2026-12-24T11:49:42Z",
+      "completed_at": "2026-12-24T11:49:46Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:35Z",
+      "started_at": "2026-12-24T11:49:41Z",
+      "completed_at": "2026-12-24T11:50:05Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:46Z",
+      "started_at": "2026-12-24T11:49:52Z",
+      "completed_at": "2026-12-24T11:54:38Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:46Z",
+      "started_at": "2026-12-24T11:49:52Z",
+      "completed_at": "2026-12-24T11:56:19Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:46Z",
+      "started_at": "2026-12-24T11:49:53Z",
+      "completed_at": "2026-12-24T11:52:28Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:46Z",
+      "started_at": "2026-12-24T11:49:57Z",
+      "completed_at": "2026-12-24T11:52:48Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:49:46Z",
+      "started_at": "2026-12-24T11:49:53Z",
+      "completed_at": "2026-12-24T11:52:27Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:49:47Z",
+      "started_at": "2026-12-24T11:49:47Z",
+      "completed_at": "2026-12-24T11:49:46Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:49:47Z",
+      "started_at": "2026-12-24T11:49:47Z",
+      "completed_at": "2026-12-24T11:49:46Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:49:47Z",
+      "started_at": "2026-12-24T11:49:47Z",
+      "completed_at": "2026-12-24T11:49:46Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:49:47Z",
+      "started_at": "2026-12-24T11:49:47Z",
+      "completed_at": "2026-12-24T11:49:46Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:56:19Z",
+      "started_at": "2026-12-24T11:56:25Z",
+      "completed_at": "2026-12-24T11:56:28Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 469,
+   "opened": "2026-12-24T10:30:57Z",
+   "merged": "2026-12-24T12:08:43Z",
+   "merge": "0f47c6bd642c36fa087a513e35ab1880199f6856",
+   "head": "f77c6aab55668d75880dd4e3d52f5ccc180b68b1",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:40:05Z",
+     "recorded": "2026-12-24T10:40:12Z",
+     "head": "df77dea7f08eca12ea30f5d2d2c50ed6ba04a929",
+     "reviewed": "df77dea7f08eca12ea30f5d2d2c50ed6ba04a929",
+     "receipt": "https://github.com/trbarbour/cleap/pull/469#issuecomment-8029829544",
+     "receipt_at": "2026-12-24T10:32:22Z",
+     "checks_at": "2026-12-24T10:40:05Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:42:34Z",
+     "by": "not ready yet: its thread's word, or lists that the integrator joins first"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:43:15Z"
+    },
+    {
+     "event": "Overtaken",
+     "at": "2026-12-24T11:27:07Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T11:57:40Z",
+     "main": "020ca3f9c210f5cd7f948e9c40e7a22dd2c5b0da",
+     "head": "df77dea7f08eca12ea30f5d2d2c50ed6ba04a929"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T11:58:19Z",
+     "main": "020ca3f9c210f5cd7f948e9c40e7a22dd2c5b0da",
+     "head": "f77c6aab55668d75880dd4e3d52f5ccc180b68b1",
+     "kind": "regenerated"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T12:08:44Z",
+     "merge": "0f47c6bd642c36fa087a513e35ab1880199f6856"
+    }
+   ],
+   "run": {
+    "id": 51580179950,
+    "head": "f77c6aab55668d75880dd4e3d52f5ccc180b68b1",
+    "event": "pull_request",
+    "created": "2026-12-24T11:58:19Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:58:20Z",
+      "started_at": "2026-12-24T11:58:30Z",
+      "completed_at": "2026-12-24T11:58:58Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:58:20Z",
+      "started_at": "2026-12-24T11:58:38Z",
+      "completed_at": "2026-12-24T11:58:45Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T11:58:46Z",
+      "started_at": "2026-12-24T11:58:52Z",
+      "completed_at": "2026-12-24T12:02:25Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T11:58:46Z",
+      "started_at": "2026-12-24T11:58:46Z",
+      "completed_at": "2026-12-24T11:58:46Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:02:26Z",
+      "started_at": "2026-12-24T12:02:32Z",
+      "completed_at": "2026-12-24T12:06:05Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:02:26Z",
+      "started_at": "2026-12-24T12:02:33Z",
+      "completed_at": "2026-12-24T12:04:11Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:02:26Z",
+      "started_at": "2026-12-24T12:02:32Z",
+      "completed_at": "2026-12-24T12:07:48Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:02:26Z",
+      "started_at": "2026-12-24T12:02:32Z",
+      "completed_at": "2026-12-24T12:05:56Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:02:26Z",
+      "started_at": "2026-12-24T12:02:33Z",
+      "completed_at": "2026-12-24T12:04:23Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:07:48Z",
+      "started_at": "2026-12-24T12:07:55Z",
+      "completed_at": "2026-12-24T12:08:01Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 464,
+   "opened": "2026-12-24T10:01:29Z",
+   "merged": "2026-12-24T12:23:46Z",
+   "merge": "3d0377859dc9173bd8e83aef82ef92eb16a2f7fe",
+   "head": "6c09bda122744f9fc24ec9d62fb2af2b72bdfdfa",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:09:39Z",
+     "recorded": "2026-12-24T10:10:46Z",
+     "head": "8f66aa97913dadd329569dfb57f68a56aa0a1eac",
+     "reviewed": "8f66aa97913dadd329569dfb57f68a56aa0a1eac",
+     "receipt": "https://github.com/trbarbour/cleap/pull/464#issuecomment-8029041747",
+     "receipt_at": "2026-12-24T10:02:46Z",
+     "checks_at": "2026-12-24T10:09:39Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:40:30Z",
+     "recorded": "2026-12-24T10:41:03Z",
+     "head": "c25ebb0fedeaddfecbd1830e867b10d7e579a1aa",
+     "reviewed": "c25ebb0fedeaddfecbd1830e867b10d7e579a1aa",
+     "receipt": "https://github.com/trbarbour/cleap/pull/464#issuecomment-8029867225",
+     "receipt_at": "2026-12-24T10:32:33Z",
+     "checks_at": "2026-12-24T10:40:30Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:41:04Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:43:47Z"
+    },
+    {
+     "event": "Overtaken",
+     "at": "2026-12-24T11:27:07Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for"
+    },
+    {
+     "event": "Shadow",
+     "at": "2026-12-24T12:03:09Z",
+     "front": 469,
+     "front_head": "f77c6aab55668d75880dd4e3d52f5ccc180b68b1",
+     "head": "c25ebb0fedeaddfecbd1830e867b10d7e579a1aa",
+     "commit": "8634125af6e9039b50a90f4c9e055e3073105b9c",
+     "tree": "6a6e02f3c3a34a7266edc8d1ac34acdf699d38b6",
+     "branch": "shadow/469-464-8634125a"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T12:15:14Z",
+     "main": "0f47c6bd642c36fa087a513e35ab1880199f6856",
+     "head": "c25ebb0fedeaddfecbd1830e867b10d7e579a1aa"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T12:15:59Z",
+     "main": "0f47c6bd642c36fa087a513e35ab1880199f6856",
+     "head": "6c09bda122744f9fc24ec9d62fb2af2b72bdfdfa",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T12:23:47Z",
+     "merge": "3d0377859dc9173bd8e83aef82ef92eb16a2f7fe"
+    }
+   ],
+   "run": {
+    "id": 51583029223,
+    "head": "6c09bda122744f9fc24ec9d62fb2af2b72bdfdfa",
+    "event": "pull_request",
+    "created": "2026-12-24T12:15:57Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:15:57Z",
+      "started_at": "2026-12-24T12:16:03Z",
+      "completed_at": "2026-12-24T12:16:07Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:15:57Z",
+      "started_at": "2026-12-24T12:16:04Z",
+      "completed_at": "2026-12-24T12:16:34Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:16:07Z",
+      "started_at": "2026-12-24T12:16:12Z",
+      "completed_at": "2026-12-24T12:18:31Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:16:08Z",
+      "started_at": "2026-12-24T12:16:08Z",
+      "completed_at": "2026-12-24T12:16:07Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:18:32Z",
+      "started_at": "2026-12-24T12:18:49Z",
+      "completed_at": "2026-12-24T12:20:35Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:18:32Z",
+      "started_at": "2026-12-24T12:18:37Z",
+      "completed_at": "2026-12-24T12:22:57Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:18:32Z",
+      "started_at": "2026-12-24T12:18:37Z",
+      "completed_at": "2026-12-24T12:20:20Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:18:32Z",
+      "started_at": "2026-12-24T12:18:39Z",
+      "completed_at": "2026-12-24T12:23:05Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:18:32Z",
+      "started_at": "2026-12-24T12:18:46Z",
+      "completed_at": "2026-12-24T12:21:59Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:23:05Z",
+      "started_at": "2026-12-24T12:23:11Z",
+      "completed_at": "2026-12-24T12:23:15Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 470,
+   "opened": "2026-12-24T10:52:49Z",
+   "merged": "2026-12-24T12:33:12Z",
+   "merge": "fcaae8cac0d1c6fa74c62610e27b4580f8e9df9c",
+   "head": "9082355e3fe1439f65aa4d957c0a6ec91d41805d",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:58:58Z",
+     "recorded": "2026-12-24T11:00:32Z",
+     "head": "a0fb54955294949ed02ae4d5ef1f6ffb8485632a",
+     "reviewed": "a0fb54955294949ed02ae4d5ef1f6ffb8485632a",
+     "receipt": "https://github.com/trbarbour/cleap/pull/470#issuecomment-8030398570",
+     "receipt_at": "2026-12-24T10:54:39Z",
+     "checks_at": "2026-12-24T10:58:58Z",
+     "required": [
+      "agda (clients)",
+      "agda (collision)",
+      "agda (generator)",
+      "agda (modules)",
+      "agda (routes)",
+      "all green",
+      "changes",
+      "scripts"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Overtaken",
+     "at": "2026-12-24T11:27:07Z",
+     "by": 471,
+     "reason": "it shortens the Agda check that 467, 468 and 470 wait for"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T12:24:05Z",
+     "main": "3d0377859dc9173bd8e83aef82ef92eb16a2f7fe",
+     "head": "a0fb54955294949ed02ae4d5ef1f6ffb8485632a"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T12:25:17Z",
+     "main": "3d0377859dc9173bd8e83aef82ef92eb16a2f7fe",
+     "head": "9082355e3fe1439f65aa4d957c0a6ec91d41805d"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T12:33:14Z",
+     "merge": "fcaae8cac0d1c6fa74c62610e27b4580f8e9df9c"
+    }
+   ],
+   "run": {
+    "id": 51584446988,
+    "head": "9082355e3fe1439f65aa4d957c0a6ec91d41805d",
+    "event": "pull_request",
+    "created": "2026-12-24T12:24:44Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:44Z",
+      "started_at": "2026-12-24T12:24:49Z",
+      "completed_at": "2026-12-24T12:24:53Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:44Z",
+      "started_at": "2026-12-24T12:24:50Z",
+      "completed_at": "2026-12-24T12:25:15Z"
+     },
+     {
+      "name": "agda (routes)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:53Z",
+      "started_at": "2026-12-24T12:25:00Z",
+      "completed_at": "2026-12-24T12:30:23Z"
+     },
+     {
+      "name": "agda (generator)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:53Z",
+      "started_at": "2026-12-24T12:25:00Z",
+      "completed_at": "2026-12-24T12:27:43Z"
+     },
+     {
+      "name": "agda (modules)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:53Z",
+      "started_at": "2026-12-24T12:25:00Z",
+      "completed_at": "2026-12-24T12:32:00Z"
+     },
+     {
+      "name": "agda (clients)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:54Z",
+      "started_at": "2026-12-24T12:24:59Z",
+      "completed_at": "2026-12-24T12:28:08Z"
+     },
+     {
+      "name": "agda (collision)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:24:54Z",
+      "started_at": "2026-12-24T12:25:01Z",
+      "completed_at": "2026-12-24T12:27:51Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:24:54Z",
+      "started_at": "2026-12-24T12:24:54Z",
+      "completed_at": "2026-12-24T12:24:53Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:24:54Z",
+      "started_at": "2026-12-24T12:24:54Z",
+      "completed_at": "2026-12-24T12:24:54Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:24:54Z",
+      "started_at": "2026-12-24T12:24:54Z",
+      "completed_at": "2026-12-24T12:24:54Z"
+     },
+     {
+      "name": "self-test",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:24:54Z",
+      "started_at": "2026-12-24T12:24:54Z",
+      "completed_at": "2026-12-24T12:24:54Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:32:01Z",
+      "started_at": "2026-12-24T12:32:20Z",
+      "completed_at": "2026-12-24T12:32:26Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 472,
+   "opened": "2026-12-24T11:05:50Z",
+   "merged": "2026-12-24T12:45:10Z",
+   "merge": "169cbdbbaf2e7e79051d40b0d9cd5900a479cc72",
+   "head": "f0e604df1a1929e5da69052659bd4a90af516992",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T11:14:35Z",
+     "recorded": "2026-12-24T11:14:52Z",
+     "head": "8bebb4a87325b757ceb73810f0bfb8abc3db7357",
+     "reviewed": "8bebb4a87325b757ceb73810f0bfb8abc3db7357",
+     "receipt": "https://github.com/trbarbour/cleap/pull/472#issuecomment-8030756850",
+     "receipt_at": "2026-12-24T11:07:19Z",
+     "checks_at": "2026-12-24T11:14:35Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T11:18:16Z",
+     "by": "not ready yet: its thread's word, or lists that the integrator joins first"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T12:24:51Z"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T12:33:51Z",
+     "main": "fcaae8cac0d1c6fa74c62610e27b4580f8e9df9c",
+     "head": "8bebb4a87325b757ceb73810f0bfb8abc3db7357"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T12:34:32Z",
+     "main": "fcaae8cac0d1c6fa74c62610e27b4580f8e9df9c",
+     "head": "f0e604df1a1929e5da69052659bd4a90af516992",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T12:45:11Z",
+     "merge": "169cbdbbaf2e7e79051d40b0d9cd5900a479cc72"
+    }
+   ],
+   "run": {
+    "id": 51586046113,
+    "head": "f0e604df1a1929e5da69052659bd4a90af516992",
+    "event": "pull_request",
+    "created": "2026-12-24T12:34:30Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:34:31Z",
+      "started_at": "2026-12-24T12:34:38Z",
+      "completed_at": "2026-12-24T12:35:06Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:34:31Z",
+      "started_at": "2026-12-24T12:34:37Z",
+      "completed_at": "2026-12-24T12:34:43Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:34:43Z",
+      "started_at": "2026-12-24T12:34:50Z",
+      "completed_at": "2026-12-24T12:38:56Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:34:43Z",
+      "started_at": "2026-12-24T12:34:43Z",
+      "completed_at": "2026-12-24T12:34:43Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:38:56Z",
+      "started_at": "2026-12-24T12:39:19Z",
+      "completed_at": "2026-12-24T12:40:40Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:38:56Z",
+      "started_at": "2026-12-24T12:39:05Z",
+      "completed_at": "2026-12-24T12:44:20Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:38:56Z",
+      "started_at": "2026-12-24T12:39:01Z",
+      "completed_at": "2026-12-24T12:42:13Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:38:56Z",
+      "started_at": "2026-12-24T12:39:01Z",
+      "completed_at": "2026-12-24T12:42:13Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:38:56Z",
+      "started_at": "2026-12-24T12:39:01Z",
+      "completed_at": "2026-12-24T12:40:49Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:44:21Z",
+      "started_at": "2026-12-24T12:44:27Z",
+      "completed_at": "2026-12-24T12:44:32Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 465,
+   "opened": "2026-12-24T10:05:40Z",
+   "merged": "2026-12-24T12:54:37Z",
+   "merge": "1fce01f334a131523f7d21e6f54a2b1503dcda96",
+   "head": "b70eeee21ec5cc45023674d73198aea44d56757c",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:14:41Z",
+     "recorded": "2026-12-24T10:15:29Z",
+     "head": "0bc8b6055577407becc4260530b5a4c52f492925",
+     "reviewed": "0bc8b6055577407becc4260530b5a4c52f492925",
+     "receipt": "https://github.com/trbarbour/cleap/pull/465#issuecomment-8029156181",
+     "receipt_at": "2026-12-24T10:07:27Z",
+     "checks_at": "2026-12-24T10:14:41Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:31:30Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:42:57Z",
+     "by": "not ready yet: its thread's word, or lists that the integrator joins first"
+    },
+    {
+     "event": "Ready",
+     "at": "2026-12-24T12:33:55Z",
+     "recorded": "2026-12-24T12:35:47Z",
+     "head": "a29f568525b95d7c7bb3a17d54f0c086d8597b46",
+     "reviewed": "a29f568525b95d7c7bb3a17d54f0c086d8597b46",
+     "receipt": "https://github.com/trbarbour/cleap/pull/465#issuecomment-8032820646",
+     "receipt_at": "2026-12-24T12:25:33Z",
+     "checks_at": "2026-12-24T12:33:55Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T12:35:48Z"
+    },
+    {
+     "event": "Shadow",
+     "at": "2026-12-24T12:39:36Z",
+     "front": 472,
+     "front_head": "f0e604df1a1929e5da69052659bd4a90af516992",
+     "head": "a29f568525b95d7c7bb3a17d54f0c086d8597b46",
+     "commit": "528542669f0d4d5c9491783002e378817b4d6633",
+     "tree": "d574e720bbcd297cf85092734beeda8dd1cffdfb",
+     "branch": "shadow/472-465-52854266"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T12:45:24Z",
+     "main": "169cbdbbaf2e7e79051d40b0d9cd5900a479cc72",
+     "head": "a29f568525b95d7c7bb3a17d54f0c086d8597b46"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T12:46:05Z",
+     "main": "169cbdbbaf2e7e79051d40b0d9cd5900a479cc72",
+     "head": "b70eeee21ec5cc45023674d73198aea44d56757c",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T12:54:38Z",
+     "merge": "1fce01f334a131523f7d21e6f54a2b1503dcda96"
+    }
+   ],
+   "run": {
+    "id": 51587920924,
+    "head": "b70eeee21ec5cc45023674d73198aea44d56757c",
+    "event": "pull_request",
+    "created": "2026-12-24T12:46:03Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:46:03Z",
+      "started_at": "2026-12-24T12:46:21Z",
+      "completed_at": "2026-12-24T12:46:49Z"
+     },
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:46:04Z",
+      "started_at": "2026-12-24T12:46:09Z",
+      "completed_at": "2026-12-24T12:46:16Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:46:16Z",
+      "started_at": "2026-12-24T12:46:33Z",
+      "completed_at": "2026-12-24T12:48:58Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:46:17Z",
+      "started_at": "2026-12-24T12:46:17Z",
+      "completed_at": "2026-12-24T12:46:16Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:48:59Z",
+      "started_at": "2026-12-24T12:49:04Z",
+      "completed_at": "2026-12-24T12:50:51Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:48:59Z",
+      "started_at": "2026-12-24T12:49:06Z",
+      "completed_at": "2026-12-24T12:53:59Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:48:59Z",
+      "started_at": "2026-12-24T12:49:04Z",
+      "completed_at": "2026-12-24T12:50:17Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:48:59Z",
+      "started_at": "2026-12-24T12:49:05Z",
+      "completed_at": "2026-12-24T12:52:45Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:48:59Z",
+      "started_at": "2026-12-24T12:49:06Z",
+      "completed_at": "2026-12-24T12:53:11Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:53:59Z",
+      "started_at": "2026-12-24T12:54:04Z",
+      "completed_at": "2026-12-24T12:54:08Z"
+     }
+    ]
+   }
+  },
+  {
+   "pr": 466,
+   "opened": "2026-12-24T10:06:04Z",
+   "merged": "2026-12-24T13:07:05Z",
+   "merge": "2bd29f62f5084db45006e1fea3471ae07b585315",
+   "head": "ef7b1ca5854082033c943803b7fd403b0b9d2560",
+   "events": [
+    {
+     "event": "Ready",
+     "at": "2026-12-24T10:18:28Z",
+     "recorded": "2026-12-24T10:20:55Z",
+     "head": "a4a24f0aa007dc69cdd9e40dd0c9cd83535d0212",
+     "reviewed": "a4a24f0aa007dc69cdd9e40dd0c9cd83535d0212",
+     "receipt": "https://github.com/trbarbour/cleap/pull/466#issuecomment-8029167279",
+     "receipt_at": "2026-12-24T10:07:24Z",
+     "checks_at": "2026-12-24T10:18:28Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:20:58Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T10:22:35Z"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:31:05Z",
+     "by": "a conflict with main"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:31:26Z",
+     "by": "its thread hasn't said that it is ready"
+    },
+    {
+     "event": "Blocked",
+     "at": "2026-12-24T10:42:51Z",
+     "by": "not ready yet: its thread's word, or lists that the integrator joins first"
+    },
+    {
+     "event": "Ready",
+     "at": "2026-12-24T12:55:26Z",
+     "recorded": "2026-12-24T12:55:33Z",
+     "head": "1e4bb4b28ffce3cd6790775d0efa3f4b347a3507",
+     "reviewed": "1e4bb4b28ffce3cd6790775d0efa3f4b347a3507",
+     "receipt": "https://github.com/trbarbour/cleap/pull/466#issuecomment-8033309242",
+     "receipt_at": "2026-12-24T12:44:16Z",
+     "checks_at": "2026-12-24T12:55:26Z",
+     "required": [
+      "all green",
+      "audit",
+      "build",
+      "changes",
+      "imports",
+      "scripts",
+      "self-test (a)",
+      "self-test (b)",
+      "self-test (c)"
+     ],
+     "carries": "same head"
+    },
+    {
+     "event": "Unblocked",
+     "at": "2026-12-24T12:55:38Z"
+    },
+    {
+     "event": "Selected",
+     "at": "2026-12-24T12:55:46Z",
+     "main": "1fce01f334a131523f7d21e6f54a2b1503dcda96",
+     "head": "1e4bb4b28ffce3cd6790775d0efa3f4b347a3507"
+    },
+    {
+     "event": "Refreshed",
+     "at": "2026-12-24T12:56:28Z",
+     "main": "1fce01f334a131523f7d21e6f54a2b1503dcda96",
+     "head": "ef7b1ca5854082033c943803b7fd403b0b9d2560",
+     "kind": "clean"
+    },
+    {
+     "event": "Landed",
+     "at": "2026-12-24T13:07:07Z",
+     "merge": "2bd29f62f5084db45006e1fea3471ae07b585315"
+    }
+   ],
+   "run": {
+    "id": 51589572671,
+    "head": "ef7b1ca5854082033c943803b7fd403b0b9d2560",
+    "event": "pull_request",
+    "created": "2026-12-24T12:56:27Z",
+    "attempt": 1,
+    "jobs": [
+     {
+      "name": "changes",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:56:27Z",
+      "started_at": "2026-12-24T12:56:33Z",
+      "completed_at": "2026-12-24T12:56:38Z"
+     },
+     {
+      "name": "scripts",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:56:27Z",
+      "started_at": "2026-12-24T12:56:48Z",
+      "completed_at": "2026-12-24T12:57:16Z"
+     },
+     {
+      "name": "build",
+      "conclusion": "success",
+      "created_at": "2026-12-24T12:56:38Z",
+      "started_at": "2026-12-24T12:56:45Z",
+      "completed_at": "2026-12-24T13:00:45Z"
+     },
+     {
+      "name": "agda",
+      "conclusion": "skipped",
+      "created_at": "2026-12-24T12:56:38Z",
+      "started_at": "2026-12-24T12:56:38Z",
+      "completed_at": "2026-12-24T12:56:38Z"
+     },
+     {
+      "name": "audit",
+      "conclusion": "success",
+      "created_at": "2026-12-24T13:00:46Z",
+      "started_at": "2026-12-24T13:00:52Z",
+      "completed_at": "2026-12-24T13:02:54Z"
+     },
+     {
+      "name": "imports",
+      "conclusion": "success",
+      "created_at": "2026-12-24T13:00:46Z",
+      "started_at": "2026-12-24T13:00:52Z",
+      "completed_at": "2026-12-24T13:02:06Z"
+     },
+     {
+      "name": "self-test (a)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T13:00:46Z",
+      "started_at": "2026-12-24T13:00:53Z",
+      "completed_at": "2026-12-24T13:06:12Z"
+     },
+     {
+      "name": "self-test (c)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T13:00:46Z",
+      "started_at": "2026-12-24T13:00:52Z",
+      "completed_at": "2026-12-24T13:04:27Z"
+     },
+     {
+      "name": "self-test (b)",
+      "conclusion": "success",
+      "created_at": "2026-12-24T13:00:46Z",
+      "started_at": "2026-12-24T13:00:52Z",
+      "completed_at": "2026-12-24T13:03:59Z"
+     },
+     {
+      "name": "all green",
+      "conclusion": "success",
+      "created_at": "2026-12-24T13:06:12Z",
+      "started_at": "2026-12-24T13:06:20Z",
+      "completed_at": "2026-12-24T13:06:26Z"
+     }
+    ]
+   }
+  }
+ ],
+ "mixed_runs": [
+  {
+   "id": 51536472123,
+   "head": "eeaaf51298093f616fc0a3f55b1cc1dc0cb06c55",
+   "event": "pull_request",
+   "created": "2026-12-24T07:30:30Z",
+   "attempt": 1,
+   "jobs": [
+    {
+     "name": "changes",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:30Z",
+     "started_at": "2026-12-24T07:30:37Z",
+     "completed_at": "2026-12-24T07:30:42Z"
+    },
+    {
+     "name": "scripts",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:30Z",
+     "started_at": "2026-12-24T07:30:36Z",
+     "completed_at": "2026-12-24T07:31:02Z"
+    },
+    {
+     "name": "build",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:42Z",
+     "started_at": "2026-12-24T07:30:48Z",
+     "completed_at": "2026-12-24T07:32:51Z"
+    },
+    {
+     "name": "agda (clients)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:42Z",
+     "started_at": "2026-12-24T07:30:48Z",
+     "completed_at": "2026-12-24T07:33:31Z"
+    },
+    {
+     "name": "agda (routes)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:42Z",
+     "started_at": "2026-12-24T07:30:48Z",
+     "completed_at": "2026-12-24T07:34:43Z"
+    },
+    {
+     "name": "agda (collision)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:42Z",
+     "started_at": "2026-12-24T07:30:57Z",
+     "completed_at": "2026-12-24T07:33:08Z"
+    },
+    {
+     "name": "agda (modules)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:42Z",
+     "started_at": "2026-12-24T07:30:50Z",
+     "completed_at": "2026-12-24T07:37:22Z"
+    },
+    {
+     "name": "agda (generator)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:30:42Z",
+     "started_at": "2026-12-24T07:30:49Z",
+     "completed_at": "2026-12-24T07:33:27Z"
+    },
+    {
+     "name": "audit",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:32:51Z",
+     "started_at": "2026-12-24T07:32:57Z",
+     "completed_at": "2026-12-24T07:34:45Z"
+    },
+    {
+     "name": "self-test (c)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:32:51Z",
+     "started_at": "2026-12-24T07:32:57Z",
+     "completed_at": "2026-12-24T07:36:34Z"
+    },
+    {
+     "name": "self-test (b)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:32:51Z",
+     "started_at": "2026-12-24T07:33:09Z",
+     "completed_at": "2026-12-24T07:36:21Z"
+    },
+    {
+     "name": "imports",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:32:51Z",
+     "started_at": "2026-12-24T07:32:56Z",
+     "completed_at": "2026-12-24T07:34:05Z"
+    },
+    {
+     "name": "self-test (a)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:32:51Z",
+     "started_at": "2026-12-24T07:32:58Z",
+     "completed_at": "2026-12-24T07:38:01Z"
+    },
+    {
+     "name": "all green",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:38:01Z",
+     "started_at": "2026-12-24T07:38:07Z",
+     "completed_at": "2026-12-24T07:38:13Z"
+    }
+   ]
+  },
+  {
+   "id": 51538198092,
+   "head": "4530a2d98ab2e6669dc1da78a213c23d4a69b132",
+   "event": "pull_request",
+   "created": "2026-12-24T07:41:28Z",
+   "attempt": 1,
+   "jobs": [
+    {
+     "name": "changes",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:29Z",
+     "started_at": "2026-12-24T07:41:35Z",
+     "completed_at": "2026-12-24T07:41:39Z"
+    },
+    {
+     "name": "scripts",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:29Z",
+     "started_at": "2026-12-24T07:41:34Z",
+     "completed_at": "2026-12-24T07:42:01Z"
+    },
+    {
+     "name": "build",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:40Z",
+     "started_at": "2026-12-24T07:41:45Z",
+     "completed_at": "2026-12-24T07:43:30Z"
+    },
+    {
+     "name": "agda (collision)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:40Z",
+     "started_at": "2026-12-24T07:41:48Z",
+     "completed_at": "2026-12-24T07:44:17Z"
+    },
+    {
+     "name": "agda (generator)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:40Z",
+     "started_at": "2026-12-24T07:41:46Z",
+     "completed_at": "2026-12-24T07:44:21Z"
+    },
+    {
+     "name": "agda (routes)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:40Z",
+     "started_at": "2026-12-24T07:41:46Z",
+     "completed_at": "2026-12-24T07:46:36Z"
+    },
+    {
+     "name": "agda (clients)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:40Z",
+     "started_at": "2026-12-24T07:41:47Z",
+     "completed_at": "2026-12-24T07:45:19Z"
+    },
+    {
+     "name": "agda (modules)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:41:40Z",
+     "started_at": "2026-12-24T07:41:47Z",
+     "completed_at": "2026-12-24T07:47:56Z"
+    },
+    {
+     "name": "self-test (c)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:43:30Z",
+     "started_at": "2026-12-24T07:43:36Z",
+     "completed_at": "2026-12-24T07:47:08Z"
+    },
+    {
+     "name": "self-test (a)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:43:30Z",
+     "started_at": "2026-12-24T07:43:36Z",
+     "completed_at": "2026-12-24T07:47:21Z"
+    },
+    {
+     "name": "audit",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:43:30Z",
+     "started_at": "2026-12-24T07:43:36Z",
+     "completed_at": "2026-12-24T07:45:11Z"
+    },
+    {
+     "name": "imports",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:43:30Z",
+     "started_at": "2026-12-24T07:43:47Z",
+     "completed_at": "2026-12-24T07:44:45Z"
+    },
+    {
+     "name": "self-test (b)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:43:30Z",
+     "started_at": "2026-12-24T07:43:36Z",
+     "completed_at": "2026-12-24T07:46:44Z"
+    },
+    {
+     "name": "all green",
+     "conclusion": "success",
+     "created_at": "2026-12-24T07:47:57Z",
+     "started_at": "2026-12-24T07:48:04Z",
+     "completed_at": "2026-12-24T07:48:09Z"
+    }
+   ]
+  },
+  {
+   "id": 51592246449,
+   "head": "5bd6c280a7e01ac46fbe3bd6e75bc7c9dc57b13b",
+   "event": "pull_request",
+   "created": "2026-12-24T13:12:50Z",
+   "attempt": 1,
+   "jobs": [
+    {
+     "name": "changes",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:12:51Z",
+     "started_at": "2026-12-24T13:12:56Z",
+     "completed_at": "2026-12-24T13:13:02Z"
+    },
+    {
+     "name": "scripts",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:12:51Z",
+     "started_at": "2026-12-24T13:12:57Z",
+     "completed_at": "2026-12-24T13:13:23Z"
+    },
+    {
+     "name": "build",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:13:02Z",
+     "started_at": "2026-12-24T13:13:12Z",
+     "completed_at": "2026-12-24T13:15:42Z"
+    },
+    {
+     "name": "agda (modules)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:13:02Z",
+     "started_at": "2026-12-24T13:13:21Z",
+     "completed_at": "2026-12-24T13:19:00Z"
+    },
+    {
+     "name": "agda (routes)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:13:02Z",
+     "started_at": "2026-12-24T13:13:17Z",
+     "completed_at": "2026-12-24T13:17:28Z"
+    },
+    {
+     "name": "agda (generator)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:13:02Z",
+     "started_at": "2026-12-24T13:13:10Z",
+     "completed_at": "2026-12-24T13:15:55Z"
+    },
+    {
+     "name": "agda (collision)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:13:02Z",
+     "started_at": "2026-12-24T13:13:17Z",
+     "completed_at": "2026-12-24T13:15:26Z"
+    },
+    {
+     "name": "agda (clients)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:13:02Z",
+     "started_at": "2026-12-24T13:13:09Z",
+     "completed_at": "2026-12-24T13:16:21Z"
+    },
+    {
+     "name": "self-test (b)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:15:42Z",
+     "started_at": "2026-12-24T13:15:49Z",
+     "completed_at": "2026-12-24T13:19:24Z"
+    },
+    {
+     "name": "imports",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:15:42Z",
+     "started_at": "2026-12-24T13:15:49Z",
+     "completed_at": "2026-12-24T13:17:11Z"
+    },
+    {
+     "name": "self-test (a)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:15:42Z",
+     "started_at": "2026-12-24T13:15:48Z",
+     "completed_at": "2026-12-24T13:20:13Z"
+    },
+    {
+     "name": "self-test (c)",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:15:42Z",
+     "started_at": "2026-12-24T13:15:48Z",
+     "completed_at": "2026-12-24T13:18:58Z"
+    },
+    {
+     "name": "audit",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:15:42Z",
+     "started_at": "2026-12-24T13:15:49Z",
+     "completed_at": "2026-12-24T13:17:54Z"
+    },
+    {
+     "name": "all green",
+     "conclusion": "success",
+     "created_at": "2026-12-24T13:20:13Z",
+     "started_at": "2026-12-24T13:20:27Z",
+     "completed_at": "2026-12-24T13:20:33Z"
+    }
+   ]
+  }
+ ]
+}
