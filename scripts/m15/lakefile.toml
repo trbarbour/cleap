@@ -1,0 +1,15 @@
+# Step M15 (doc/TASK-LEAN-AFTER-451.md): the measurement of sums for a requested value, outside the build. `run.sh` says how to use it.
+name = "M15Measure"
+defaultTargets = ["m15"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m15"
+root = "Measure"

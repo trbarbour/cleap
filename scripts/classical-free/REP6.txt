@@ -1,0 +1,5 @@
+# Step REP6 (doc/TASK-LEAN-AFTER-451.md): a generated `match` on a known pair, against a supplied source term.
+Cleap/Bridge/REP6Match.lean
+Cleap/Bridge/REP6Follows.lean
+Cleap/Bridge/E5Fixtures/FollowsMatch.lean
+Cleap/Tests/REP6Match.lean
