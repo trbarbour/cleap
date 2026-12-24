@@ -83,3 +83,4 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 6 | `ca12h/replay.sh` | All four faults as recorded: both shifted uses are accepted by replay and refused in `Agreement` |
 | 6 | `check.sh`, all seven parts, in four runs | Passed |
 | 6 | `gate.py check`, with lines for CA12E, CA12F, CA12H and `Link.Spine` | Passed: 153 core roots, 17 support roots, 224 modules reached |
+| 6 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. Their records of imports name `Link.Spine` for each root that reaches `Link.Derive` |
