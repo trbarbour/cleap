@@ -72,7 +72,7 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 
 ## Agda after CA10J
 
-[CA10J](reports/REPORT-CA10J.md) closes the previous round. Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [common brief](TASK-AGDA-AFTER-474.md#common-brief). Start the ten CA11/CAF3 assignments from main containing #474. Start [CAF4](TASK-CAF4.md) independently under its own brief. One owner per row, separate worktrees and PRs. If capacity is limited give CAF3, B, H, A and F first access. Run timing sessions separately on a shared host. No thread waits for a sibling.
+[CA10J](reports/REPORT-CA10J.md) closes the previous round. Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [common brief](TASK-AGDA-AFTER-474.md#common-brief). Start CA11 from main containing #474 and CAF3 from main containing #479. Start [CAF4](TASK-CAF4.md) independently under its own brief. One owner per row, separate worktrees and PRs. If capacity is limited give CAF3, B, H, A and F first access. Run timing sessions separately on a shared host. No thread waits for a sibling.
 
 | Brief | Assignment |
 | --- | --- |
@@ -85,7 +85,7 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 | [CA11G](TASK-AGDA-AFTER-474.md#ca11g) | Link a generated match to dependent bind |
 | [CA11H](TASK-AGDA-AFTER-474.md#ca11h) | A bounded change-making query |
 | [CA11I](TASK-AGDA-AFTER-474.md#ca11i) | Repair the memory comparison |
-| [CAF3](TASK-AGDA-AFTER-474.md#caf3) | Prepare a complete proof-root gate |
+| [CAF3](TASK-AGDA-AFTER-474.md#caf3) | Audit [verified core and executable support](ARCHITECTURE.md#agda-audit-classes-and-strictness) separately. Strict is permitted only in support. |
 | [CAF4](TASK-CAF4.md) | Verify the #6990 example and prepare unsent upstream drafts. Tim decides contact. |
 
 Use the single integration queue. Keep shared changes on disposable copies for this round. The coordinator owns the [subsequent joint review](TASK-AGDA-AFTER-474.md#joint-review-after-landing). CAF4 does not gate that review. These tasks do not depend on Lean or restart CU implementation.
