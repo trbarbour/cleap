@@ -23,6 +23,10 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## I35 bounded batching
+
+[Investigate bounded batching with recursive subdivision and atomic GitHub landings](TASK-I35.md). Start now in one separate offline worktree. Coordinate with I34 on measurements across Lean and Agda. No pending PR is required. Compare the parked I8 trial with batches of up to eight, a five-minute fill limit and one active landing batch. These are experiment settings only. Tim decides any hosted trial or adoption. Keep the existing single-PR procedure, checks and branch protections unchanged.
+
 ## Lean after #526
 
 Read [the review](REVIEW-LEAN-AFTER-526.md) and [briefs and start conditions](TASK-LEAN-AFTER-526.md). All ten #526 tasks have PRs. Leave their integration and fixes with the owners. Start I34 and M26 locally if spare capacity exists. Pace submissions by measured integration cost. I32, V35 and REP20 are independent. M27, REP21, REP22 and I33 wait for their named dependencies. This schedule supersedes earlier Lean start instructions.
