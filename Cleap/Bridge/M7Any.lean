@@ -16,7 +16,7 @@ each. Where a guard relates them, the least numbers that satisfy the guards are 
   result is a sum and the search ends, there is a witness or a clash of the guards.
 * `source`: the laws of steps R4 and M5 where they apply, else the least numbers; where those fail, the least
   numbers of the guards that are differences (step M8.2), then the shares of a guard that pushes up two (M8.3),
-  and a trial of some of them where they are too many (M10.2).
+  a trial of some of them where they are too many (M10.2), and one for a guard that pushes up three or more (M11.2).
 * `why?` (X5): why a request for any result has no answer.
 * `leftOut?` (step M9.4): a rule that the table leaves out and that would answer, named only after it was run.
 -/

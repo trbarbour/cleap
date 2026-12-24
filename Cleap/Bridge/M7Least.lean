@@ -44,6 +44,10 @@ theorem LE.zeros : ∀ ys : List Nat, LE (List.replicate ys.length 0) ys
   | [] => .nil
   | y :: ys => .cons (Nat.zero_le y) (LE.zeros ys)
 
+theorem LE.length : ∀ {xs ys : List Nat}, LE xs ys → xs.length = ys.length
+  | _, _, .nil => rfl
+  | _, _, .cons _ h => congrArg (· + 1) h.length
+
 def nonneg (cs : List Int) : Bool := cs.all (fun c => decide (0 ≤ c))
 
 /-- **The class** (X4): at most one negative coefficient. -/

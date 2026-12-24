@@ -77,7 +77,7 @@ info: `List.filter` is in no supported class:
   let some m ← V24Decide.subject? ``List.map | throwError "not lifted"
   let two := V24Checker.classes ++ [{ V24Checker.filterClass with name := "the same again" }]
   for (cs, u) in [(two, u), (V24Checker.classes, m), ([], u)] do
-    try discard <| V24Checker.dispatch cs u; logInfo "accepted" catch e => logInfo e.toMessageData
+    try discard <| V24Checker.dispatch cs u (·.obligation u); logInfo "accepted" catch e => logInfo e.toMessageData
 
 /-! ## T2: a valid theorem, and another unit of the same name -/
 
@@ -128,7 +128,8 @@ def sameUnit : Subject := ⟨`same, ``List.filter, `same.M1.L⟩
 /-- Production's checker, for a unit that the lifter didn't make. -/
 def checker (u : Subject) : MetaM (Option G3Checker) := return some {
   obligation := fun _ => do
-    G3Reading.ofStated (← (V24Checker.dispatch V24Checker.classes u).run')
+    G3Reading.ofStated (← (V24Checker.dispatch V24Checker.classes u (·.obligation u)).run')
+  write := fun _ => V27Write.write u
   propose := fun _ => return u.unit ++ `occObl }
 
 /-- The unit's data and theorems, as `#logic_occurrences` makes them. -/
@@ -303,8 +304,10 @@ def mutant (e : Tm [] [] .list) (mutate : (honest onE : G3Reading) → G3Reading
     let r := mutate (← read f) (← read f')
     let thm := dropper ++ `occObl
     if let some why ← evidenceFault? thm r.statement then throwError "the mutant isn't proved: {why}"
-    let c : G3Checker := { obligation := fun _ => return r, propose := fun _ => return thm }
-    logInfo m!"the mutant: {exceptionText (← g3Exception (return some c) u.G)}\n\
+    let c : G3Checker := { obligation := fun _ => return r, write := fun _ => V27Write.write u, propose := fun _ => return thm }
+    -- without the two arms, where it prints them
+    let first := (exceptionText (← g3Exception (return some c) u.G)).takeWhile (· != '\n')
+    logInfo m!"the mutant: {first}\n\
       the real one: {exceptionText (← checkedUnit u.G)}"
 
 -- the honest reading
@@ -334,18 +337,19 @@ the real one: withheld: `Cleap.Bridge.V26Tests.discard.occTerm` is not its term
 #guard_msgs in
 #eval mutant rest fun honest _ => honest
 
--- The sites are honest, and the statement is about the shorter term.
+-- The sites are honest, and the statement is about the shorter term. The validator finds it by the arm (step
+-- V27.3, T1).
 /--
-info: the mutant: proved, sites 0r 1 2r 3r
+info: the mutant: withheld: the arm written from its term is not the one in `Cleap.Bridge.V26Tests.discard.G`.
 the real one: withheld: `Cleap.Bridge.V26Tests.discard.occTerm` is not its term
 -/
 #guard_msgs in
 #eval mutant rest fun honest onE => { onE with sites := honest.sites }
 
 -- The call is said to be delayed and never run. Every site is there, no value differs, and the statement is
--- true.
+-- true. The arm written for that term delays the call too, and the level's doesn't (step V27.3, T1).
 /--
-info: the mutant: proved, sites 0r 1 2r 3r
+info: the mutant: withheld: the arm written from its term is not the one in `Cleap.Bridge.V26Tests.discard.G`.
 the real one: withheld: `Cleap.Bridge.V26Tests.discard.occTerm` is not its term
 -/
 #guard_msgs in
