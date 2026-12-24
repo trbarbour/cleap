@@ -6,15 +6,15 @@ All figures are on Lean 4.36.0.
 
 ## 1. Summary
 
-- **Both parts are done, but for one decision of the brief (Y3).** The build's last step takes 26 to 39 seconds less: on average 64 instead of 99, on one machine.
+- **Both parts are done.** The build's last step takes 26 to 39 seconds less: on average 64 instead of 99, on one machine.
 - **No verdict, profile or message changed.** The records of all 36,324 names and types that the audit judges are the same, byte for byte.
-- **One gap is open.** A constant that isn't declared, met on the way, passes check 3 without a word, as before. Y3 asks for a fault. That is a new reason to refuse, so it is left out here and waits for your decision (section 5).
+- **One new reason to refuse,** by your decision of 24 December: a proof that reaches a constant that nobody declared. Check 3 used to say nothing about it. It is a pull request of its own, and changes no verdict of today (section 5).
 - **Landings.** `scripts/merge-log.py` now shows the seconds of work and the speed of the machine beside the clock. In the last round, the machines of the five landings that can be compared differed in speed by a factor of up to 1.55.
-- **For you to decide:** whether the audit gets that new fault. It changes no verdict of today.
+- **For you to decide:** nothing.
 
 ## 2. Check 3 computes a path only for a violation (I23.1)
 
-For each name, `axiomsOf` computes the set of axioms that it rests on, and the verdict and the profile are functions of that set. `pathTo` is asked only about an axiom that is going to be reported. The audit of the generated types (`Audit/Types.lean`) had the same loop and got the same change.
+For each name, the audit computes the set of axioms that it rests on, and the verdict and the profile are functions of that set. `pathTo` is asked only about an axiom that is going to be reported. The audit of the generated types (`Audit/Types.lean`) had the same loop and got the same change.
 
 **The time,** with only `Cleap.Bridge.AuditAll` built again, alternating, on one machine with 4 cores and nothing else running:
 
@@ -32,7 +32,7 @@ The brief asks for four runs. These are eight, because an earlier trial of four,
 | --- | --- |
 | T1 | `Cleap/Tests/AuditSelfTest/Grounds.lean` keeps the text of check 3 as it was. For ten names, as proofs and as definitions, in both orders, the messages and profiles are equal, 19 messages in each order. Among the ten are two paths to one axiom, an axiom behind a sealed body, one behind a private body, and two axioms |
 | T2, a missing body | A theorem whose body isn't loaded is taken for an axiom of its own name. So it is outside the profile before anybody asks for a path, and `requireBodies` refuses the whole environment |
-| T2, an undeclared constant | Not done: it goes with Y3 |
+| T2, an undeclared constant | A proof that names one fails, itself and through another proof. Beside a forbidden axiom each has its own message, and only the axiom has a path |
 | T3 | The profiles of 6,992 definitions, 26,717 proofs and 2,615 constants of generated types, before and after: the same file. A separate walk over the 33,709 recorded names met no undeclared constant. CM1 and the comparison of the memos run with the pull request |
 | T4 | The table above |
 
@@ -72,15 +72,18 @@ By its raw seconds 395 did more work than 385. At one speed it did less.
 
 ## 4. Where this differs from the brief
 
-- **Y3 is not carried out,** nor its half of T2. See section 5.
+- **Y3 landed apart from the rest.** It adds a reason to refuse, so it waited for your decision.
+- **Y1 names `axiomsOf`.** Since Y3 the verdict uses `groundsOf`, a walk of the same kind with a memo of its own (section 5). `axiomsOf` answers "no axioms" for an undeclared name. To make it tell them apart would mean editing `Cleap/Meta/Audit.lean`, which the generators import.
 - **The number of names.** The brief says 30,142, from an earlier profile. Now 33,709 names are recorded, and 2,615 constants of types.
 - **A file of its own.** The reading of logs is in `scripts/build_work.py` and not in `merge-log.py`, so that a pair of jobs can be compared by itself.
 
-## 5. Left for your decision: an undeclared constant
+## 5. An undeclared constant (Y3)
 
-`axiomsOf` answers "no axioms" for a name that isn't declared. So a proof that names one, itself or through another proof, gets no message from check 3 and the profile `none`. In an environment made by imports it doesn't happen, because Lean's kernel refuses such a proof. It needs an environment made by hand.
+`axiomsOf` answers "no axioms" for a name that isn't declared. So a proof that named one, itself or through another proof, got no message from check 3 and the profile `none`. In an environment made by imports it doesn't happen, because Lean's kernel refuses such a proof. It needs an environment made by hand.
 
-The fault that Y3 asks for is written and tested. It names the constant, gives the proof the profile `beyond`, and changes no verdict of the tree. It is a rule of the audit all the same, so it gets a pull request of its own if you want it.
+You decided on 24 December that the audit refuses it. `groundsOf` gives the axioms and the undeclared names that a constant reaches. Each such name is a fault, and the profile is `beyond`. The audit of the generated types does the same. `#audit_cycles` now compares the shared memo of this walk with fresh walks, and its axioms with those of `axiomsOf`. No verdict of the tree changes.
+
+The times in section 2 are of the version without this fault. An earlier trial of the version with it, four runs, gave 87 s before and 62 s after.
 
 ## 6. Checks
 
