@@ -1084,11 +1084,159 @@ Reading it:
 - **The Agda check had become the slowest test in the queue.** It took 7 minutes at 04:51, 8 at 06:54, 11 at 07:05 and 15 on the heads of CA8 and CA9A that landed. Those two held the front for 35 minutes. Each new step added modules or clients to one script, which ran most of its parts on one machine. PR 449 gives each of the five parts a machine of its own: 6 minutes for the same commands, on CA9C and CAF1. From then on six changes landed in 61 minutes.
 - **449 overtook four ready changes on purpose** and held each back by 9 minutes. It took about 9 minutes off each of the two Agda changes behind it, so the four Lean and Agda changes that waited gained little; the gain is for later rounds.
 - **REP3 shows 100 minutes from its first readiness and 23 from its last.** It conflicted with REP2 in four lists that both extend. The integrator joined them, as `doc/STREAMS.md` provides, while REP2 was being tested, and Codex reviewed the joined head.
-- **A merge without a conflict can still be wrong in a generated list.** In that merge git put REP3's lines before REP2's in `Audit/InventoryExamples.lean` and `Cleap/Bridge/AuditAllImports.lean`, and reported nothing; these lists are sorted. `lake exe inventory --write` repaired both. It takes seconds, so it was then run ahead of time on the merges with V29 and M13 also, which were right.
+- **A merge without a conflict can still be wrong in a generated list.** In that merge git put REP3's lines before REP2's in `Audit/InventoryExamples.lean` and `Cleap/Bridge/AuditAllImports.lean`, and reported nothing, as `.gitattributes` asks it to for these two files (the lines of both sides, in any order); the lists are sorted, so the tool must write them again. `lake exe inventory --write` repaired both. It takes seconds, so it was then run ahead of time on the merges with V29 and M13 also, which were right.
 - **Early builds: 2 of 2 used, predicted exactly.** None served a run "but for documents" (PR 439), since no document landed between a change and its early build. The rule waits for its first live use.
 - **One Agda change was tested again though `main` had changed in Lean only** (448, 7 minutes; the other four followed an Agda landing or a change to the check itself).
 
 For the next design round, as a question and not a proposal: could an Agda change whose check passed on the same `agda/`, the same workflow and the same policy land without a second run? It would have saved 7 minutes here. It uses an old verdict for a new tree, which no rule allows today, so it is Tim's to decide. A second question is the queue's own limit. With seven changes ready at once and 9 to 10 minutes for each, the last waits an hour, whatever the build costs; testing two at a time (pairs, `doc/CHECKS.md` CQ1) was refused here, since the Lean changes extend the same generated lists and touch audit code, and a Lean and an Agda change share no build.
+
+### 3.17 The round of PRs 452 and 453 (24 December, morning), from the API
+
+`scripts/merge-log.py 451 454 456 458 455 457 460 463 461 462 471 467 459 468 469 464 470 472 465 466`. The Lean stream: 464, 465, 457 and 466 are REP4 to REP7, 469, 462 and 460 M14 to M16, 459 V30 and 472 I24. The Cubical Agda stream: 456, 467, 470, 455, 461, 463 and 458 are CA10A to CA10G, and 468 is CAF2. 451 and 454 are documents, and 471 is the integrator's change to the Agda check. 452 and 453 are the plans, which Tim merged.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 451 | 08:59 | 09:00 | 09:00 | - (none) | 09:01 | 1 | 1 | - | review | 0.8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 51550804339 (1 min) |
+| 454 | 09:24 | 09:25 | 09:25 | - (none) | 09:26 | 0 | 0 | - | review | 0.4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 51555089492 (1 min) |
+| 456 | 09:51 | 09:58 | 09:58 | - (none) | 10:00 | 2 | 2 | - | all green | 1.7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 19 | 0 | 0 | 51559558397 (7 min) |
+| 458 | 09:53 | 10:00 | 10:00 | 10:02 (clean) | 10:09 | 8 | 8 | - | all green | 0.4 | 8 | 0 | 0 | 0 | 2 | 0 | 0 | 6 | 0 | 0 | 0 | 19 | 20 | 0 | 51561322946 (6 min) |
+| 455 | 09:49 | 10:01 | 10:09 | 10:10 (clean) | 10:20 | 19 | 19 | - | all green | 2.0 | 12 | 0 | 8 | 0 | 1 | 0 | 0 | 8 | 0 | 2 | 0 | 22 | 38 | 0 | 51562695610 (8 min) |
+| 457 | 09:51 | 10:04 | 10:20 | 10:21 (clean) | 10:30 | 26 | 26 | - | all green | 1.0 | 13 | 0 | 16 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 18 | 23 | 0 | 51564651551 (8 min) |
+| 460 | 09:57 | 10:06 | 10:30 | 10:32 (clean) | 10:46 | 40 | 40 | - | all green | 4.2 | 9 | 0 | 24 | 0 | 2 | 0 | 0 | 9 | 0 | 4 | 0 | 20 | 20 | 0 | 51566415152 (9 min) |
+| 463 | 10:00 | 10:06 | 10:46 | 10:47 (clean) | 10:55 | 49 | 49 | - | all green | 0.7 | 6 | 0 | 39 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 18 | 19 | 0 | 51568884329 (7 min) |
+| 461 | 09:59 | 10:07 | 10:55 | 10:57 (clean) | 11:07 | 60 | 60 | - | all green | 0.7 | 7 | 0 | 49 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 23 | 21 | 0 | 51570414257 (9 min) |
+| 462 | 10:00 | 10:09 | 11:07 | 11:09 (regenerated) | 11:18 | 69 | 69 | - | all green | 0.5 | 9 | 0 | 58 | 0 | 2 | 0 | 0 | 9 | 0 | 0 | 0 | 19 | 18 | 0 | 51572337158 (9 min) |
+| 471 | 11:04 | 11:10 | 11:18 | 11:19 (clean) | 11:27 | 17 | 17 | - | all green | 0.4 | 6 | 0 | 8 | 0 | 2 | 0 | 0 | 7 | 0 | 0 | 0 | 22 | 18 | 0 | 51574096427 (7 min) |
+| 467 | 10:06 | 10:13 | 11:27 | 11:28 (clean) | 11:37 | 84 | 84 | 471 | all green | 0.5 | 7 | 0 | 74 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 21 | 21 | 0 | 51575455589 (8 min) |
+| 459 | 09:55 | 10:13 | 11:37 | 11:38 (clean) | 11:48 | 94 | 94 | 471 | all green | 0.7 | 19 | 0 | 84 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 19 | 43 | 0 | 51577090113 (9 min) |
+| 468 | 10:13 | 10:26 | 11:48 | 11:49 (clean) | 11:57 | 91 | 91 | 471 | all green | 0.7 | 13 | 0 | 82 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 41 | 0 | 51578818381 (7 min) |
+| 469 | 10:30 | 10:40 | 11:57 | 11:58 (regenerated) | 12:08 | 89 | 89 | 471 | all green | 0.7 | 9 | 0 | 77 | 0 | 1 | 0 | 0 | 10 | 0 | 1 | 0 | 20 | 19 | 0 | 51580179950 (10 min) |
+| 464 | 10:01 | 10:40 | 12:08 | 12:15 (clean) | 12:23 | 134 | 103 | 471 | all green | 0.5 | 39 | 0 | 88 | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | 18 | 38 | 0 | 51583029223 (7 min) |
+| 470 | 10:52 | 10:58 | 12:23 | 12:24 (clean) | 12:33 | 94 | 94 | 471 | all green | 0.8 | 6 | 0 | 85 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 22 | 20 | 0 | 51584446988 (8 min) |
+| 472 | 11:05 | 11:14 | 12:33 | 12:34 (clean) | 12:45 | 91 | 91 | - | all green | 0.6 | 9 | 0 | 79 | 0 | 1 | 0 | 0 | 10 | 0 | 1 | 0 | 20 | 18 | 0 | 51586046113 (10 min) |
+| 465 | 10:05 | 12:33 | 12:45 | 12:46 (clean) | 12:54 | 160 | 21 | - | all green | 0.5 | 148 | 0 | 11 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 19 | 39 | 0 | 51587920924 (8 min) |
+| 466 | 10:06 | 12:55 | 12:55 | 12:56 (clean) | 13:07 | 169 | 12 | - | all green | 0.7 | 169 | 0 | 0 | 0 | 1 | 0 | 0 | 10 | 0 | 1 | 0 | 20 | 45 | 0 | 51589572671 (10 min) |
+
+Landings: 20 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 64.3 min, longest 169, within 45 minutes 8 of 20
+- from the latest readiness to landing: median 44.4 min, longest 103, within 45 minutes 10 of 20
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 44.4 min, longest 103, within 45 minutes 10 of 20
+- overtakes: 6, most of one change 1
+- PR 455: blocked 10:01 by its thread hasn't said that it is ready
+- PR 455: unblocked 10:02
+- PR 457: blocked 10:06 by its thread hasn't said that it is ready
+- PR 457: unblocked 10:08
+- PR 471: blocked 11:12 by not ready yet: its thread's word, or lists that the integrator joins first
+- PR 471: unblocked 11:18
+- PR 467: overtaken by 471: it shortens the Agda check that 467, 468 and 470 wait for
+- PR 459: overtaken by 471: it shortens the Agda check that 467, 468 and 470 wait for
+- PR 459: blocked 10:15 by its thread hasn't said that it is ready
+- PR 459: unblocked 10:16
+- PR 468: overtaken by 471: it shortens the Agda check that 467, 468 and 470 wait for
+- PR 468: blocked 10:26 by its thread hasn't said that it is ready
+- PR 468: unblocked 10:31
+- PR 469: overtaken by 471: it shortens the Agda check that 467, 468 and 470 wait for
+- PR 469: blocked 10:42 by not ready yet: its thread's word, or lists that the integrator joins first
+- PR 469: unblocked 10:43
+- PR 464: overtaken by 471: it shortens the Agda check that 467, 468 and 470 wait for
+- PR 464: blocked 10:41 by its thread hasn't said that it is ready
+- PR 464: unblocked 10:43
+- PR 470: overtaken by 471: it shortens the Agda check that 467, 468 and 470 wait for
+- PR 472: blocked 11:18 by not ready yet: its thread's word, or lists that the integrator joins first
+- PR 472: unblocked 12:24
+- PR 465: blocked 10:31 by its thread hasn't said that it is ready
+- PR 465: blocked 10:42 by not ready yet: its thread's word, or lists that the integrator joins first
+- PR 465: unblocked 12:35
+- PR 466: blocked 10:20 by its thread hasn't said that it is ready
+- PR 466: blocked 10:31 by a conflict with main
+- PR 466: blocked 10:31 by its thread hasn't said that it is ready
+- PR 466: blocked 10:42 by not ready yet: its thread's word, or lists that the integrator joins first
+- PR 466: unblocked 10:22
+- PR 466: unblocked 12:55
+- last gate to landing: median 0.7 min, slowest 4.2; the last gate was all green 18 times, review 2 times
+- before readiness: median 8.9 min, slowest 169
+- waiting for the front: median 31.8 min, slowest 88
+- idle before the refresh: median 1.3 min, slowest 7
+- refresh run: median 8.0 min, slowest 10
+- idle after the last gate: median 0.6 min, slowest 4
+- ready queue: at most 9; busy 3.1 h; landings per busy hour 6.36
+- runner minutes per landing (the jobs' durations): on the landing head, median 19; on superseded heads, median 20, slowest 45; of these on heads that no review and no check refers to, 0 in all
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 460 | 457 | yes | used | 3 / - / 36 / 3 | 17 / 0 / 0 | 3.8 | 9 | 3 | verified, 20 | 100 | 145 | +0.8 |
+| 464 | 469 | yes | used | 3 / - / 11 / 10 | 17 / 0 / 0 | 2.3 | 7 | 4 | verified, 20 | 61 | 140 | +1.3 |
+| 465 | 472 | yes | used | 5 / - / 6 / 18 | 21 / 0 / 0 | 2.4 | 8 | 4 | verified, 18 | 77 | 174 | +1.6 |
+
+Early builds: 3 with a run to serve, 0 without one. Predicted exactly: 3 of 3, and but for documents 0. There when wanted: 3 of 3. Used: 3 of 3.
+Saved, signed, by estimate: +3.7 min in all, for 11 runner minutes of early builds, 0 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (3 pairs): from +3.7 to +3.7 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 3 so far, no red and no late and no unused one; replays aren't counted.
+
+| work of the landing's build | run's start to the last required check, s | before the build job, s | `Build` step, s | after the build job, s | modules compiled | seconds of work | modules in common with 472 | speed factor | work at that machine's speed, s |
+|---|---|---|---|---|---|---|---|---|---|
+| 451 | 46 | - | - | - | - | - | - | - | - |
+| 454 | 48 | - | - | - | - | - | - | - | - |
+| 456 | 419 | - | - | - | - | - | - | - | - |
+| 458 | 387 | - | - | - | - | - | - | - | - |
+| 455 | 506 | - | - | - | - | - | - | - | - |
+| 457 | 470 | 23 | 68 | 320 | 0 | 0 | 0 | - | - |
+| 460 | 557 | 28 | 100 | 301 | 0 | 0 | 0 | - | - |
+| 463 | 443 | - | - | - | - | - | - | - | - |
+| 461 | 534 | - | - | - | - | - | - | - | - |
+| 462 | 513 | 27 | 176 | 250 | 17 | 199 | 17 | - | - |
+| 471 | 411 | - | - | - | - | - | - | - | - |
+| 467 | 506 | - | - | - | - | - | - | - | - |
+| 459 | 539 | 34 | 144 | 292 | 18 | 176 | 17 | - | - |
+| 468 | 413 | - | - | - | - | - | - | - | - |
+| 469 | 582 | 33 | 147 | 336 | 17 | 171 | 17 | - | - |
+| 464 | 438 | 15 | 61 | 284 | 0 | 0 | 0 | - | - |
+| 470 | 462 | - | - | - | - | - | - | - | - |
+| 472 | 602 | 20 | 183 | 336 | 21 | 224 | 21 | - | - |
+| 465 | 485 | 30 | 77 | 310 | 0 | 0 | 0 | - | - |
+| 466 | 599 | 18 | 184 | 341 | 21 | 230 | 21 | - | - |
+
+The speed factor is the ratio of the seconds that the modules in common with 472 took, above 1 for a slower machine; none is given for fewer than 100. Whether people wait less is read from the clock at the last required check; whether a change is to blame, from the seconds of work (I23 Y5, Y6).
+
+| every landing | opened | landed | opening to landing | first ready to landing | |
+|---|---|---|---|---|---|
+| 451 | 08:59 | 09:01 | 2 | 1 | alone |
+| 453 | 09:20 | 09:23 | 3 | 0 | conflict, alone, not in the series |
+| 454 | 09:24 | 09:26 | 2 | 0 | alone |
+| 456 | 09:51 | 10:00 | 9 | 2 | alone |
+| 458 | 09:53 | 10:09 | 16 | 8 | - |
+| 455 | 09:49 | 10:20 | 32 | 19 | - |
+| 457 | 09:51 | 10:30 | 39 | 26 | - |
+| 460 | 09:57 | 10:46 | 49 | 40 | - |
+| 463 | 10:00 | 10:55 | 56 | 49 | - |
+| 461 | 09:59 | 11:07 | 67 | 60 | - |
+| 462 | 10:00 | 11:18 | 78 | 69 | - |
+| 471 | 11:04 | 11:27 | 23 | 17 | - |
+| 467 | 10:06 | 11:37 | 91 | 84 | - |
+| 459 | 09:55 | 11:48 | 113 | 94 | - |
+| 468 | 10:13 | 11:57 | 104 | 91 | - |
+| 469 | 10:30 | 12:08 | 98 | 89 | - |
+| 464 | 10:01 | 12:23 | 142 | 134 | conflict |
+| 470 | 10:52 | 12:33 | 100 | 94 | - |
+| 472 | 11:05 | 12:45 | 99 | 91 | - |
+| 465 | 10:05 | 12:54 | 169 | 160 | conflict |
+| 466 | 10:06 | 13:07 | 181 | 169 | alone |
+
+- Every landing (21), from opening to landing: median 67.2 min, longest 181
+- Every landing (21), from the first readiness to landing: median 59.8 min, longest 169, within 45 minutes 9 of 21
+- The series (20), from opening to landing: median 72.6 min, longest 181
+- The series (20), from the first readiness to landing: median 64.3 min, longest 169, within 45 minutes 8 of 20
+
+Reading it:
+
+- **All seventeen packages landed within 3 h 45 min of the plans, and twelve of twenty landings missed the 45 minutes, for the reason 3.16 gives: the queue.** The packages could all be written at once, and sixteen were first ready between 09:58 and 10:58. The queue tests one change at a time. It was busy for three hours at 9 to 10 minutes a landing, of which the checks took 8. Waiting for the front was 32 minutes at the median and 88 at most. Compiling was not the cause: no landing's last run compiled more than 21 modules.
+- **REP5 and REP7 show 160 and 169 minutes from the first readiness, 21 and 12 from the last.** Each of the four REP packages adds a client to the same lists (`Audit/Library.lean`, `CleapTests.lean`, `Cleap/Bridge/E3CompanyV5.lean`, `E3CompanyV7.lean`), so the integrator joined them one after another. REP5 waited for REP4 to land. REP7 was joined with REP5's branch while REP5 was being tested, so that its checks and its review ran meanwhile; that saved the wait of one more round. I24 was held back for a join too, and a trial merge showed at 12:24 that it needed none; the trial takes seconds and belongs at readiness.
+- **The Agda check's first part grows with every study.** On the landing heads `modules` took 356 to 500 seconds before PR 471, which made it run its groups of clients at the same time, 382 on PR 471, and 387 to 460 on the three after it, which add studies of their own; `routes`, the next, took 236 to 367. What is left is the sources, which one machine checks one after another. An Agda run now takes 7.5 minutes at the median of the eight, so the queue's estimate for one (`AGDA_MIN` in `scripts/integrate.py`, 2 minutes since 23 December) is corrected with this section.
+- **An old verdict would have saved one run of seventeen.** The files before and after each refresh were compared. For every Agda change `agda/` had moved since its last test, and for every Lean change but one the Lean files had, so these needed their second run. Only REP6 (457) was tested again on the same Lean files: its head `aa1d6e84f3` passed, then `main` moved in `agda/` and documents only, and run 51564651551 took 8 minutes for head `815bb5de81` with no module compiled (Lean 4.36.0, the same workflow, the same policy). With PR 448 in 3.16 these are the two examples so far. Landing on an older verdict remains declined.
+- **Early builds: 3 of 3 used, predicted exactly.** None served a run "but for documents" (PR 439).
+- **Two slips of the integrator.** The queue was once restarted without the change at its front (460), which cost it about 3 minutes. Later it was asked to let CA10C pass REP4 a second time, which its rule refuses; it stopped, and about 7 minutes went by before it was started again (464's idle time).
+
+For the next design round, as a question: **may the queue test one Lean and one Agda change together?** The two streams were nine and eight changes here, and apart from documents they touch separate files, and they need separate suites on separate machines. A test of the tree that holds both would take as long as the slower suite, about as long as one change takes now. If it is green, both land on exactly the tree that was tested, so no verdict is used for another tree; if it is red, they are tested apart. At the best it would halve the wait for the front in a round like this one. The pairs that the queue can judge today are two Lean changes (B1 and B2 of `scripts/integrate.py`), so this needs a rule of its own and Tim's word.
 
 ## 4. Summary
 

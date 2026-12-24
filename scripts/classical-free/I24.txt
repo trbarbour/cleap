@@ -1,0 +1,2 @@
+# Step I24 (doc/TASK-LEAN-AFTER-451.md): the registration of a generated proof, timed, and a second order of its checks.
+Cleap/Tests/I24Registration.lean

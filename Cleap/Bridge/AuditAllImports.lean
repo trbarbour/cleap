@@ -118,6 +118,7 @@ import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.OpenedPair
 import Cleap.Bridge.E5Fixtures.Projections
 import Cleap.Bridge.E5Fixtures.Provider
+import Cleap.Bridge.E5Fixtures.REP7Written
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5Fixtures.SeveralGuards
 import Cleap.Bridge.E5OwnerScan
@@ -428,6 +429,7 @@ import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
+import Cleap.Tests.I24Registration
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
@@ -456,7 +458,12 @@ import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
+import Cleap.Tests.REP5Calibration
+import Cleap.Tests.REP5Independent
+import Cleap.Tests.REP5Regressions
 import Cleap.Tests.REP6Match
+import Cleap.Tests.REP7Read
+import Cleap.Tests.REP7Refused
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes

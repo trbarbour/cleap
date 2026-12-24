@@ -32,6 +32,11 @@ import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP6Match
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
+import Cleap.Tests.REP5Calibration
+import Cleap.Tests.REP5Independent
+import Cleap.Tests.REP5Regressions
+import Cleap.Tests.REP7Read
+import Cleap.Tests.REP7Refused
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
@@ -63,6 +68,7 @@ import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
+import Cleap.Tests.I24Registration
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds

@@ -1,0 +1,15 @@
+Cleap.Tests.REP7Read.flip.L: validated
+Cleap.Tests.REP7Read.hid.L: validated
+Cleap.Tests.REP7Read.pick.L: validated
+Cleap.Tests.REP7Read.pickOnce.L: validated
+Cleap.Tests.REP7Read.wAlpha.L: validated
+Cleap.Tests.REP7Read.wBoth.L: validated
+Cleap.Tests.REP7Read.wHidden.L: validated
+Cleap.Tests.REP7Read.wLayout.L: validated
+Cleap.Tests.REP7Read.wNest.L: validated
+Cleap.Tests.REP7Read.wOnce.L: validated
+Cleap.Tests.REP7Read.wShadow.L: validated
+Cleap.Tests.REP7Read.wShared.L: validated
+Cleap.Tests.REP7Read.wSwap.L: validated
+Cleap.Tests.REP7Read.wTwo.L: validated
+Cleap.Tests.REP7Read.wUnused.L: validated

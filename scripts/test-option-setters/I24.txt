@@ -1,0 +1,1 @@
+Cleap/Tests/I24Registration.lean  # step I24: an injected failure in each order of the checks, and the retry
