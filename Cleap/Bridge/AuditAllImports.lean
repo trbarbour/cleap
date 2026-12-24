@@ -371,6 +371,7 @@ import Cleap.Tests.AltBound
 import Cleap.Tests.AtomSurface
 import Cleap.Tests.Audit
 import Cleap.Tests.AuditCycle
+import Cleap.Tests.BagObserve
 import Cleap.Tests.Basic
 import Cleap.Tests.BodyUses
 import Cleap.Tests.Boundaries
@@ -397,6 +398,7 @@ import Cleap.Tests.Evidence
 import Cleap.Tests.ExactStore
 import Cleap.Tests.Exhibits
 import Cleap.Tests.Fairness
+import Cleap.Tests.GeneratedTrace
 import Cleap.Tests.Grounding
 import Cleap.Tests.I14Narrow
 import Cleap.Tests.I15Client
@@ -454,6 +456,7 @@ import Cleap.Tests.StoreBuilt
 import Cleap.Tests.SumTo
 import Cleap.Tests.Surface
 import Cleap.Tests.TraceCount
+import Cleap.Tests.TraceReader
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
