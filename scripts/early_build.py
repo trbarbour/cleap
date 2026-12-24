@@ -3,7 +3,8 @@
 
 A pull request's build job starts `fetch` in the background and goes on as if there were no early build: it restores
 its ordinary stores and starts its ordinary build, through `race`. Beside that, `fetch` looks for the early build of
-the very tree under test (the rule is `early_refusal` in scripts/store-artifact.py), waits for it if it is still going,
+the very tree under test, or of one that differs in documentation only (the rule is `early_refusal` in
+scripts/store-artifact.py), waits for it if it is still going,
 downloads its store and unpacks it into a directory of its own, which gets its final name only when it is complete.
   - If the ordinary build ends first, its result is the job's, and the fetch is stopped.
   - If the store is complete first, the ordinary build is stopped, everything it wrote (its store and its outputs) is
@@ -12,7 +13,7 @@ So a partly unpacked store is never read, the two stores are never merged, and n
 goes wrong with the early build, the ordinary one goes on.
 
 Usage:
-    scripts/early_build.py fetch --repo OWNER/NAME --tree TREE --head SHA --dir DIR
+    scripts/early_build.py fetch --repo OWNER/NAME --tree TREE --head SHA --pr N --dir DIR
     scripts/early_build.py race --early DIR --store DIR [--outputs DIR] -- COMMAND ...
     scripts/early_build.py --self-test
 
@@ -55,7 +56,7 @@ class Fetch:
     unpack_s: float | None = None
     mb: int | None = None
     failed: bool = False            # a store was found but not fetched whole
-    why: str = ""                   # why there is none, or what failed
+    why: str = ""                   # why there is none, what failed, or how its tree differs from the one under test
 
 
 @dataclass(frozen=True)
@@ -145,7 +146,7 @@ def fetch(find: list[str], download: Callable[[str, Path], None], d: Path) -> Fe
         seen = note(replace(seen, lookup_s=took) if seen.lookup_s is None else replace(seen, wait_s=took))
         if said.get("found") != "true":
             return note(replace(seen, run=None, why=said.get("reason", "the search failed")))
-        seen = note(replace(seen, run=int(said["run"])))
+        seen = note(replace(seen, run=int(said["run"]), why=said["reason"]))
         archive = d / "archive"
         download(said["artifact"], archive)
         seen = note(replace(seen, fetch_s=since(), mb=archive.stat().st_size >> 20))
@@ -272,7 +273,7 @@ def summary(t: Told) -> str:
     times = ", ".join(f"{what} {s:.0f} s" for what, s in (("look-up", f.lookup_s), ("wait", f.wait_s), ("fetch", f.fetch_s),
                                                           ("unpacking", f.unpack_s)) if s is not None)
     if t.outcome == "used":
-        return (f"CB3: built from the early build of this very tree, run {f.run} ({times}); the ordinary build was stopped "
+        return (f"CB3: built from the early build of run {f.run}, {f.why or 'of this very tree'} ({times}); the ordinary build was stopped "
                 f"after {t.first_s:.0f} s; compiled on the early store: {t.built_second}")
     why = {"none": f.why, "late": "the ordinary build ended first", "broken": f"it could not be fetched: {f.why}"}
     return f"CB3: no early build used: {why[t.outcome]}" + (f" ({times})" if times else "")
@@ -311,9 +312,9 @@ def self_test() -> int:
         with zipfile.ZipFile(root / "zipped", "w") as z:
             z.write(root / "good", "n")
 
-        def finder(delay: float, going: bool, found: bool = True) -> list[str]:
+        def finder(delay: float, going: bool, found: bool = True, why: str = "") -> list[str]:
             text = "print('waiting=7', flush=True); " if going else ""
-            text += f"import time; time.sleep({delay}); " + ("print('found=true\\nrun=7\\nname=n\\nartifact=1\\nreason=r')" if found
+            text += f"import time; time.sleep({delay}); " + ("print('found=true\\nrun=7\\nname=n\\nartifact=1\\nreason=" + why + "')" if found
                                                               else "print('found=false\\nreason=none for this tree')")
             return [sys.executable, "-c", text]
 
@@ -372,6 +373,9 @@ def self_test() -> int:
         t = one(30, finder(0, False), head_start=1.0)
         assert (t.outcome, t.first_s, t.built_first) == ("used", 0.0, 0), "a store that is there first needs no ordinary build"
         assert one(0.3, finder(0, False), slow=30).outcome == "late"
+        assert "of this very tree" in summary(t) and not t.fetch.why
+        t = one(30, finder(0, False, why="its tree differs"))
+        assert t.outcome == "used" and "its tree differs" in summary(t) and "very tree" not in summary(t), summary(t)
         t = one(0.5, finder(0, False, found=False))
         assert (t.outcome, t.fetch.why) == ("none", "none for this tree") and "none for this tree" in summary(t)
         assert one(0.1, None).outcome == "none", "main's run has no fetch"
@@ -389,7 +393,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch")
-    for name in ("--repo", "--tree", "--head", "--dir"):
+    for name in ("--repo", "--tree", "--head", "--pr", "--dir"):
         f.add_argument(name, required=True)
     r = sub.add_parser("race")
     r.add_argument("--early", required=True, type=Path)
@@ -406,7 +410,7 @@ def main(argv: list[str]) -> int:
         except PermissionError:     # it leads one already
             pass
         find = [sys.executable, str(Path(__file__).resolve().parent / "store-artifact.py"), "find-early", "--repo", args.repo,
-                "--tree", args.tree, "--head", args.head, "--wait", "3600"]
+                "--tree", args.tree, "--head", args.head, "--pr", args.pr, "--wait", "3600"]
         print(fetch(find, from_github(args.repo), Path(args.dir)))
         return 0
     told = race(args.command, args.early, args.store, args.outputs)

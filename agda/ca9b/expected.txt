@@ -1,0 +1,27 @@
+# Written by hand from the meaning of the letters, not from a run. Columns: a script; what every working store prints;
+# what the store that appends prints. The answers of the reads come in order, then what x and y hold at the end; `-` is
+# no value. Letters: wx1 write 1 at x; rx read x; cx1y2 if x holds 1, write 2 at y; mxy if x holds a value, write it at y.
+. -- --
+rx --- ---
+wx1 1- 1-
+wx1rxry 1-1- 1-1-
+wx1wy2 12 12
+wy2wx1 12 12
+wx1wx2 2- 1-
+wx1rxwx2rx 122- 111-
+wx1wx7wx1 1- 1-
+wx1wx2wx3wy4wy5 35 14
+cx1y2 -- --
+wx1cx1y2 12 12
+wx3cx1y2 3- 3-
+wx1wx3cx1y2 3- 12
+wx3wx1cx1y2 12 3-
+wx1mxy 11 11
+mxy -- --
+wx1wy2mxy 11 12
+wx1wy2mxymyx 11 12
+wx1wx2mxyry 222 111
+wx0rx 00- 00-
+wx9wy8wx7mxyrywx6 767 898
+wz1 not-an-input not-an-input
+wx not-an-input not-an-input
