@@ -77,7 +77,7 @@ info: `List.filter` is in no supported class:
   let some m ← V24Decide.subject? ``List.map | throwError "not lifted"
   let two := V24Checker.classes ++ [{ V24Checker.filterClass with name := "the same again" }]
   for (cs, u) in [(two, u), (V24Checker.classes, m), ([], u)] do
-    try discard <| V24Checker.dispatch cs u (·.stated u); logInfo "accepted" catch e => logInfo e.toMessageData
+    try discard <| V24Checker.dispatch cs u (·.obligation u); logInfo "accepted" catch e => logInfo e.toMessageData
 
 /-! ## T2: a valid theorem, and another unit of the same name -/
 
@@ -128,7 +128,7 @@ def sameUnit : Subject := ⟨`same, ``List.filter, `same.M1.L⟩
 /-- Production's checker, for a unit that the lifter didn't make. -/
 def checker (u : Subject) : MetaM (Option G3Checker) := return some {
   obligation := fun _ => do
-    G3Reading.ofStated (← (V24Checker.dispatch V24Checker.classes u (·.stated u)).run')
+    G3Reading.ofStated (← (V24Checker.dispatch V24Checker.classes u (·.obligation u)).run')
   write := fun _ => V27Write.write u
   propose := fun _ => return u.unit ++ `occObl }
 

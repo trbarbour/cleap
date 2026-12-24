@@ -8,7 +8,7 @@ Refusal G3 is lifted for a unit by a theorem about values, and values don't show
 
 - **The evaluator (V27.1).** `V27Runs.exec` gives a term's value and its events. An event is a site, whether the call is the recursion's, and the tick at which it runs. `exec_value`: forgetting the events gives the present value. `exec_ticks`: no two events have one tick, so an event is one execution.
 - **The lemma (V27.2).** A path gives one alternative for each choice. On a path, the events are exactly the runs that are live there, one for one (`exec_runs`). For a unit with the class's obligation (`obl_runs`): the value is the unit's; each event is at a run that the obligation lists, so a dead site has none; no site runs twice; and each listed run whose arms the path selects is run.
-- **A class comes with its lemma (H7).** It is a field of `V27Runs.Says`, which every `UnitClass` has. A class without it doesn't compile.
+- **A class comes with its lemma (H7).** A class names an obligation that has its lemma (`V27Runs.Says`). The dispatcher compares what the class states with that obligation, and refuses a class that states another. Codex found that the first version of this step didn't compare them.
 - **The comparison (V27.3).** The class hands the validator a writer. The validator applies it to the term and the table that it was given, and compares the result with the level's arm as its unfolding equation has it. The two have to be one expression, up to the names of bound variables, metadata, and the mark that makes a `let` print as `have`.
 
 ## 2. What is trusted

@@ -82,7 +82,7 @@ example : events (.bind (.call 1) (.op0 0)) = [(1, 0)] := by decide
 example {α : Type} [NonDet α] (ω : Path) (p n s) (h : α) (t) :
     ((stepAt List.filter.L List.filter.M1.L List.filter.occOps List.filter.occTerm ω p n s h t).2.map
       (·.site)).Nodup :=
-  (V24Checker.filterClass.says.runs List.filter.occObl).once ω p n s h t
+  (V27Runs.oblSays.runs List.filter.occObl).once ω p n s h t
 
 /-! ## A table that hides a call
 
@@ -149,6 +149,36 @@ example : V24Checker.UnitClass where
 #guard_msgs in
 example : V27Runs.Says where
   obl := V23Rec.Obl
+
+/-- An obligation that leaves out what is said of runs. -/
+def Less {α : Type} [NonDet α]
+    (L : Nat → KicsLean.Supply → V20Filter.Pred α → _root_.List.L α → _root_.List.L α)
+    (G : (KicsLean.Supply → V20Filter.Pred α → _root_.List.L α → _root_.List.L α) → Nat → KicsLean.Supply →
+      V20Filter.Pred α → _root_.List.L α → _root_.List.L α)
+    (_M : Nat → (Unit → _root_.List.L α) → (Unit → _root_.List.L α) → _root_.Bool.L → _root_.List.L α)
+    (_o : α → V21Occ.Ops (_root_.List.L α)) (_e : Tm [] [] .list) : Prop := V20Filter.IsFilterL L G
+
+/-- `List.filter`'s class, stating `Less` where it states `Obl`. -/
+def lessClass : V24Checker.UnitClass := { V24Checker.filterClass with
+  name := "a class with another's lemma"
+  stated := fun u => return (← V24Checker.filterClass.stated u).replace fun
+    | .const ``V23Rec.Obl _ => some (mkConst ``Less)
+    | _ => none }
+
+-- the lemma of another obligation; a constant that is no lemma; the class as it is
+/--
+info: a class with another's lemma: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+---
+info: a recursion on a list with a predicate: `Cleap.Bridge.V23Rec.filterTerm` is not an obligation with its lemma
+---
+info: accepted
+-/
+#guard_msgs in
+#eval show Term.TermElabM Unit from do
+  let some u ← V24Decide.subject? ``List.filter | throwError "not lifted"
+  for c in [lessClass, { V24Checker.filterClass with says := ``filterTerm }, V24Checker.filterClass] do
+    try discard <| V24Checker.dispatch [c] u (·.obligation u); logInfo "accepted"
+    catch e => logInfo e.toMessageData
 
 /-! ## H6, T5: the checked term, read back -/
 
