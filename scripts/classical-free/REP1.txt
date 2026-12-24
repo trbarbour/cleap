@@ -1,0 +1,7 @@
+# Step REP1 (doc/TASK-REP1.md): canonical maps on the reader of step C6, on two generated pairs, and on bags.
+Cleap/Bridge/TraceReader.lean
+Cleap/Bridge/TraceGenerated.lean
+Cleap/Bridge/BagObserve.lean
+Cleap/Tests/TraceReader.lean
+Cleap/Tests/GeneratedTrace.lean
+Cleap/Tests/BagObserve.lean
