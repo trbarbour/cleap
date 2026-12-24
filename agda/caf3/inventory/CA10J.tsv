@@ -1,0 +1,17 @@
+# Step CA10J. ../gate.py explains the kinds.
+driver	ca10j/Main.agda	--cubical-compatible	CA10J.Program as a program
+driver	ca10j/MainPlaces.agda	--cubical-compatible	the client that looks at labels, as a program
+library	ca10j/ca10j.agda-lib	name: cleap-agda-ca10j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA10J/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA10J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA10J/Late.agda	--safe --cubical-compatible
+core-root	clients/CA10J/Linked.agda	--safe --cubical-compatible
+core-root	clients/CA10J/Places.agda	--safe --cubical-compatible
+support-root	clients/CA10J/Program.agda	--safe --cubical-compatible	uses that consumer, on four engines; what ca10j/joint.py measures
+core-root	clients/CA10J/Progress.agda	--safe --cubical-compatible
+core-root	clients/CA10J/RightFirst.agda	--safe --cubical-compatible
+core-root	clients/CA10J/Searches.agda	--safe --cubical-compatible
+refused	test/refused/CA10J/LeakingOnWorkload.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10J/PlacedInCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10J/WithoutLookups.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10J/WrongSide.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

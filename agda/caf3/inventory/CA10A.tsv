@@ -1,0 +1,16 @@
+# Step CA10A. ../gate.py explains the kinds.
+driver	ca10a/Main.agda	--cubical-compatible	CA10A.Served as a program
+core-root	clients/CA10A/Answers.agda	--safe --cubical-compatible
+core-root	clients/CA10A/Consumer.agda	--safe --cubical-compatible
+core-root	clients/CA10A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA10A/Examples.agda	--safe --cubical-compatible
+core-root	clients/CA10A/FromSearch.agda	--safe --cubical-compatible
+core-root	clients/CA10A/FromSource.agda	--safe --cubical-compatible
+core-root	clients/CA10A/Provider.agda	--safe --cubical-compatible
+core-root	clients/CA10A/Scores.agda	--safe --cubical-compatible
+core-root	clients/CA10A/Served.agda	--safe --cubical-compatible
+refused	test/refused/CA10A/AskedForRun.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10A/FinishedEmpty.agda	--safe --cubical-compatible	Agda must refuse it: ShouldBeEmpty
+refused	test/refused/CA10A/PlacedInCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10A/SwappedFollows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10A/SwappedListing.agda	--safe --cubical-compatible	Agda must refuse it: MismatchedProjectionsError

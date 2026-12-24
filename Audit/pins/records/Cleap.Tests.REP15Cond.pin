@@ -1,0 +1,11 @@
+Cleap.Tests.REP15Cond.againQ.L: validated
+Cleap.Tests.REP15Cond.aliasQ.L: validated
+Cleap.Tests.REP15Cond.bothQ.L: validated
+Cleap.Tests.REP15Cond.exchangedQ.L: validated
+Cleap.Tests.REP15Cond.freshQ.L: validated
+Cleap.Tests.REP15Cond.lazyQ.L: validated
+Cleap.Tests.REP15Cond.nestedQ.L: validated
+Cleap.Tests.REP15Cond.sameQ.L: validated
+Cleap.Tests.REP15Cond.strictQ.L: validated
+Cleap.Tests.REP15Cond.unusedQ.L: validated
+Cleap.Tests.REP15Cond.writtenQ.L: validated
