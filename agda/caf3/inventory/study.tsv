@@ -1,0 +1,146 @@
+# src/, the clients of steps CA7 and CA8, their drivers, and the tests beside the steps' directories. ../gate.py explains the kinds.
+library	cleap-agda.agda-lib	name: cleap-agda; include: src clients test/refused; depend: cubical; flags: --safe -W error
+core	clients/Asking.agda	--safe --cubical-compatible
+core-root	clients/Plain.agda	--safe --cubical-compatible
+provisional	clients/PlainProof.agda	--safe --cubical --guardedness	CA7: full Cubical proofs about the plain client
+core-root	clients/Reading.agda	--safe --cubical-compatible
+core-root	clients/SearchCertified.agda	--safe --cubical-compatible
+core-root	clients/SearchPlain.agda	--safe --cubical-compatible
+provisional	clients/SearchProof.agda	--safe --cubical --guardedness	CA8: full Cubical proof about the plain search client
+provisional	clients/SearchWithEvidence.agda	--safe --erased-cubical --erasure --guardedness	CA8: an erased univalent theorem beside the search
+provisional	clients/WithEvidence.agda	--safe --erased-cubical --erasure --guardedness	CA7: an erased univalent theorem beside the operation
+library	clients/clients.agda-lib	name: cleap-agda-clients; include: ../src . main; depend: cubical; flags: -W error
+driver	clients/main/Interact.agda	--cubical-compatible	input and output of the drivers beside it
+driver	clients/main/MainFull.agda	--cubical --guardedness	control: the full Cubical mode as the entry point
+driver	clients/main/MainFullTransport.agda	--cubical --guardedness	control: a conversion by transport along univalence
+driver	clients/main/MainPlain.agda	--cubical-compatible	the plain client of step CA7
+driver	clients/main/MainSearchCertified.agda	--cubical-compatible	the client of step CA8 with its certificate
+driver	clients/main/MainSearchPlain.agda	--cubical-compatible	the plain client of step CA8
+driver	clients/main/MainSearchWithEvidence.agda	--erased-cubical --erasure --guardedness	the client of step CA8 with erased evidence
+driver	clients/main/MainWithEvidence.agda	--erased-cubical --erasure --guardedness	the client of step CA7 with erased evidence
+driver	driver/Main.agda	--cubical-compatible	the driver of the tests of steps CA1 to CA5
+core	src/Agreement.agda	--safe --cubical-compatible
+core-root	src/Controls.agda	--safe --cubical-compatible
+core	src/Coverage.agda	--safe --cubical-compatible
+core	src/Interface/Choice.agda	--safe --cubical-compatible
+core	src/Kics/Bag.agda	--safe --cubical-compatible
+core	src/Kics/Base.agda	--safe --cubical-compatible
+core-root	src/Kics/Counting.agda	--safe --cubical-compatible
+core	src/Kics/Examples.agda	--safe --cubical-compatible
+core	src/Kics/Lift.agda	--safe --cubical-compatible
+core	src/Kics/Runtime.agda	--safe --cubical-compatible
+core-root	src/Kics/Sharing.agda	--safe --cubical-compatible
+core	src/Kics/Source.agda	--safe --cubical-compatible
+core	src/Kics/Supplies.agda	--safe --cubical-compatible
+core-root	src/Kics/Tests.agda	--safe --cubical-compatible
+core	src/Kics/Types.agda	--safe --cubical-compatible
+core	src/Link/Alike.agda	--safe --cubical-compatible
+core	src/Link/Along.agda	--safe --cubical-compatible
+core-root	src/Link/Caller.agda	--safe --cubical-compatible
+core	src/Link/Certify.agda	--safe --cubical-compatible
+core-root	src/Link/Component.agda	--safe --cubical-compatible
+core	src/Link/Correct.agda	--safe --cubical-compatible
+core	src/Link/Covers.agda	--safe --cubical-compatible
+core	src/Link/Decided.agda	--safe --cubical-compatible
+core	src/Link/Derive.agda	--safe --cubical-compatible
+core-root	src/Link/Double.agda	--safe --cubical-compatible
+core	src/Link/Evidence.agda	--safe --cubical-compatible
+core-root	src/Link/Faults.agda	--safe --cubical-compatible
+core	src/Link/Finds.agda	--safe --cubical-compatible
+core	src/Link/Follow.agda	--safe --cubical-compatible
+core	src/Link/OneWay.agda	--safe --cubical-compatible
+core	src/Link/Places.agda	--safe --cubical-compatible
+core	src/Link/Read.agda	--safe --cubical-compatible
+core	src/Link/Reify.agda	--safe --cubical-compatible
+core-root	src/Link/Runs.agda	--safe --cubical-compatible
+core	src/Link/Statement.agda	--safe --cubical-compatible
+core	src/Link/States.agda	--safe --cubical-compatible
+core	src/Link/Translate.agda	--safe --cubical-compatible
+core	src/Meaning/Answers.agda	--safe --cubical-compatible
+core	src/Meaning/Approximation.agda	--safe --cubical-compatible
+core	src/Meaning/Contract.agda	--safe --cubical-compatible
+core	src/Meaning/Decisions.agda	--safe --cubical-compatible
+core	src/Meaning/Demand.agda	--safe --cubical-compatible
+core	src/Meaning/Narrow.agda	--safe --cubical-compatible
+core	src/Meaning/Unfold.agda	--safe --cubical-compatible
+core	src/Orders.agda	--safe --cubical-compatible
+core-root	src/Reuse.agda	--safe --cubical-compatible
+core	src/Search/Certificate.agda	--safe --cubical-compatible
+core-root	src/Search/Consumer.agda	--safe --cubical-compatible
+core	src/Search/Positions.agda	--safe --cubical-compatible
+core	src/Search/Programs.agda	--safe --cubical-compatible
+core	src/Search/Sources.agda	--safe --cubical-compatible
+core	src/Search/UpTo.agda	--safe --cubical-compatible
+provisional	src/Smoke.agda	--safe --cubical --guardedness	CA0: univalence computes with the pinned library
+core	src/Translated.agda	--safe --cubical-compatible
+provisional	src/Univalence/Bridge.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/ByLibrary.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/ByTransport.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Choice.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Compare.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Enumeration.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Occurrences.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Searched.agda	--safe --erased-cubical --erasure --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Selection.agda	--safe --cubical --guardedness	the study of univalence, steps CA5 to CA8
+provisional	src/Univalence/Verified.agda	--safe --erased-cubical --erasure --guardedness	the study of univalence, steps CA5 to CA8
+refused	test/refused/Accumulator.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/AgreementMissing.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/AgreementOfAnother.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/CatchAll.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/ChangedBody.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CompileUnivalence.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: DefinitionIsErased
+refused	test/refused/CopiesAccepted.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CopyBesideFresh.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CopyCertified.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CopyInsideFresh.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CopyUnderBinder.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CopyWithBinder.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CoreImportsCubical.agda	--safe --cubical-compatible --guardedness	Agda must refuse it: InfectiveImport
+refused	test/refused/CrossedKeepsBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CutIsNotAbsence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/DeriveUnknownCall.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/ErasedChoosesRoute.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: VariableIsErased
+refused	test/refused/ErasedLawChoosesCode.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: DefinitionIsErased
+refused	test/refused/ExactFromCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/ExactUnasked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/FreshVariable.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/HigherOrder.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/IndependentCalls.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/LetShared.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/LibraryInverse.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/MatchOnPair.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/MissingEntry.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/MissingProof.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: CoverageIssue
+refused	test/refused/NestedPattern.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/NotLifted.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/NotPositive.agda	--safe --cubical-compatible	Agda must refuse it: NotStrictlyPositive
+refused	test/refused/NotTerminating.agda	--safe --cubical-compatible	Agda must refuse it: TerminationIssue
+refused	test/refused/OpenObservation.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/Parameters.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/PlainImportsProof.agda	--safe --cubical-compatible --guardedness	Agda must refuse it: InfectiveImport
+refused	test/refused/Postulate.agda	--cubical	Agda must refuse it: SafeFlagPostulate
+refused	test/refused/RecursiveCollision.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/RowComputedOpen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/RowMissing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/RowOfAnother.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/RowRelabelled.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/RuntimeTransport.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: DefinitionIsErased
+refused	test/refused/RuntimeUseOfFullOperation.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: DefinitionIsErased
+refused	test/refused/SecondEntry.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/SharedSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/SharedTarget.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/SwappedListing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/SwappedRecursion.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/Termination.agda	--safe --cubical --guardedness	Agda must refuse it: TerminationIssue
+refused	test/refused/Transport.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/TransportedDerivation.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/TransportedTest.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/TwoArguments.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/TypeWithTwo.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/WithoutErasure.agda	--safe --erased-cubical --guardedness	Agda must refuse it: CubicalNotErasure
+refused	test/refused/WrongMeaning.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/WrongObserver.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/WrongOperation.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/WrongTarget.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/WrongTheorem.agda	--safe --erased-cubical --erasure --guardedness	Agda must refuse it: UnequalTerms
+refused	test/refused/WrongTransport.agda	--safe --cubical --guardedness	Agda must refuse it: UnequalTerms

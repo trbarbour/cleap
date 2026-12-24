@@ -1,0 +1,6 @@
+# Step CA7: the modules for a newer Agda (newer/check.sh). ../gate.py explains the kinds.
+newer	newer/src/ErasedImportsNoGlue.agda	--safe --cubical=erased --erasure --guardedness	the mode without Glue, which the pinned Agda lacks
+newer	newer/src/MainNoGlue.agda	--cubical=no-glue	the mode without Glue, which the pinned Agda lacks
+newer	newer/src/MainNoGluePaths.agda	--cubical=no-glue	the mode without Glue, which the pinned Agda lacks
+newer	newer/src/NoGlueImportsLibrary.agda	--safe --cubical=no-glue --guardedness	the mode without Glue, which the pinned Agda lacks
+newer	newer/src/NoGluePart.agda	--safe --cubical=no-glue	the mode without Glue, which the pinned Agda lacks
