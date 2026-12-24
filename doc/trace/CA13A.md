@@ -30,6 +30,7 @@ I had seen one set of figures for live memory on the full tree, while trying the
 | Cut then success, repeated keys, duplicates, empty lists, early stop | `Controls` | Core; `refused/CA13A/StatusAfterStopping` |
 | The cost of the status first, made explicit | `Work.status-enters-all`, `apart` | Core; `refused/CA13A/StatusSkipsRight`; counts |
 | First answer, checksum then status, status first, on full trees and long chains | `Demands`, `Trees` | `stream.py measure` |
+| Maximum residency, of the program and not of the script that starts it | CA11I's `launch.c`, used as it landed; `run` refuses a figure that could be the launcher's | `stream.py measure` |
 | Equal demand on all variants | One checksum step, forced in the same way for lists and streams | `stream.py check`: nodes before and after the first output |
 | Residual closures | GHC's census | `census.txt` |
 | A recommendation only if the results justify it | Report, sections 1 and 7 | |

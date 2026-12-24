@@ -20,7 +20,6 @@ import statistics
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
@@ -30,7 +29,7 @@ from pathlib import Path
 from typing import Final, Literal, NoReturn
 
 HERE: Final = Path(__file__).resolve().parents[1]
-TIME_LIMIT: Final = 60.0            # seconds for one run
+TIME_LIMIT: Final = 60              # seconds for one run
 MEMORY_LIMIT: Final = "4g"          # heap of one run
 ENGINES: Final[dict[str, str]] = {"s": "strict join", "p": "waiting join", "a": "stream, appended", "w": "stream, walked"}
 RUNTIME: Final = "r"                # Kics.Runtime.search, beside the frozen reference
@@ -305,7 +304,7 @@ class Sample:
     major: int
     live: float             # MB, the most that a major collection found in use: a lower bound
     held: float             # MB, the most that the runtime had from the system
-    process: float          # MB resident, by the kernel. At least the launcher's own, about 20
+    resident: float         # MB, the most of the program that was in memory at once, by the kernel
 
 
 FIELDS: Final = ("elapsed ms", "cpu ms", "gc cpu ms", "allocated MB", "copied MB", "collections", "major", "live MB", "held MB", "resident MB")
@@ -313,29 +312,44 @@ FIELDS: Final = ("elapsed ms", "cpu ms", "gc cpu ms", "allocated MB", "copied MB
 OFTEN: Final = ("-G1", "-A64k", "-F0.01")
 
 
-def run(program: Path, line: str, want: str, options: Sequence[str] = ()) -> Sample | None:
+@dataclass(frozen=True)
+class Timed:
+    """The program, and the launcher that starts it. Linux counts what was resident in the process that calls exec with the program
+    (REPORT-CA11I), and this script holds hundreds of MB once `check` has run. CA11I's launcher is small, and says how much it had."""
+    program: Path
+    launcher: Path
+
+
+def launched(root: Path, program: Path) -> Timed:
+    subprocess.run(["cc", "-O2", "-Wall", "-Wextra", "-Werror", "-o", root / "launch", HERE / "ca11i" / "launch.c"], check=True)
+    return Timed(program, root / "launch")
+
+
+def run(timed: Timed, line: str, want: str, options: Sequence[str] = ()) -> Sample | None:
     """None when a limit stops the run. A run that ends must print what is wanted."""
     with tempfile.TemporaryDirectory() as name:
-        given, output, numbers = (Path(name) / part for part in ("in", "out", "rts"))
+        given, output, numbers, report = (Path(name) / part for part in ("in", "out", "rts", "report"))
         given.write_text(line + "\n")
-        command = [str(program), "+RTS", f"-M{MEMORY_LIMIT}", f"-t{numbers}", "--machine-readable", *options, "-RTS"]
+        command = [timed.launcher, "fork", str(TIME_LIMIT), report, "0", "free",
+                   timed.program, "+RTS", f"-M{MEMORY_LIMIT}", f"-t{numbers}", "--machine-readable", *options, "-RTS"]
         with given.open() as source, output.open("w") as target:
-            start = time.perf_counter()
-            process = subprocess.Popen(command, stdin=source, stdout=target, stderr=subprocess.DEVNULL, cwd=name)
-            timer = threading.Timer(TIME_LIMIT, process.kill)
-            timer.start()
-            _, status, usage = os.wait4(process.pid, 0)
-            elapsed = time.perf_counter() - start
-            timer.cancel()
-            process.returncode = os.waitstatus_to_exitcode(status)
-        if status != 0:
-            return None
+            subprocess.run(command, stdin=source, stdout=target, stderr=subprocess.DEVNULL, cwd=name, check=True)
+        kernel = dict(x.split("=", 1) for x in report.read_text().splitlines())
+        match kernel["outcome"], int(kernel["code"]):
+            case ("exit", 0):
+                pass
+            case ("timeout", _) | ("exit", 251):        # 251: GHC's runtime, when the heap is at its limit
+                return None
+            case how:
+                fail(f"'{line}' ends with {how}")
         if output.read_text() != want:
             fail(f"'{line}' prints {output.read_text()[:200]!r}; expected {want[:200]!r}")
         rts = {key: float(value) for key, value in re.findall(r'"([^"]+)", "([^"]+)"', numbers.read_text().split("\n", 1)[1])}
-    return Sample(1000 * elapsed, 1000 * (usage.ru_utime + usage.ru_stime), 1000 * rts["GC_cpu_seconds"], rts["allocated_bytes"] / 1e6,
-                  rts["copied_bytes"] / 1e6, int(rts["num_GCs"]), int(rts["major_gcs"]), rts["max_live_bytes"] / 1e6, rts["max_mem_in_use_bytes"] / 1e6,
-                  usage.ru_maxrss * 1024 / 1e6)
+    if int(kernel["maxrss_kib"]) <= int(kernel["launcher_peak_kib"]):
+        fail(f"'{line}': the resident memory may be the launcher's: {kernel}")
+    return Sample(int(kernel["elapsed_ns"]) / 1e6, (int(kernel["user_us"]) + int(kernel["system_us"])) / 1e3, 1000 * rts["GC_cpu_seconds"],
+                  rts["allocated_bytes"] / 1e6, rts["copied_bytes"] / 1e6, int(rts["num_GCs"]), int(rts["major_gcs"]), rts["max_live_bytes"] / 1e6,
+                  rts["max_mem_in_use_bytes"] / 1e6, int(kernel["maxrss_kib"]) * 1024 / 1e6)
 
 
 def requests() -> list[Request]:
@@ -343,13 +357,13 @@ def requests() -> list[Request]:
     return [Request(d, 1 if d == "f" else 0, *t) for t in trees for d in DEMANDS]
 
 
-def measure(program: Path, rounds: int, raw: Path) -> None:
+def measure(timed: Timed, rounds: int, raw: Path) -> None:
     pairs = [(q, e) for q in requests() for e in ENGINES] + [(q, RUNTIME) for q in requests() if q.demand == "c"]
     model = next((line.split(":")[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("model name")), "?")
     stopped: set[tuple[Request, str]] = set()
     with raw.open("w", newline="") as file:
         file.write(f"# {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC; {model}, {os.cpu_count()} processors, {platform.system()} {platform.release()}; "
-                   f"limits {TIME_LIMIT:.0f} s, heap {MEMORY_LIMIT}; round 0 is a warm-up\n")
+                   f"limits {TIME_LIMIT} s, heap {MEMORY_LIMIT}; round 0 is a warm-up\n")
         rows = csv.writer(file, lineterminator="\n")
         rows.writerow(["round", "engine", "demand", "k", "tree", "n", "fuel", *FIELDS])
         for turn in range(rounds + 1):
@@ -358,7 +372,7 @@ def measure(program: Path, rounds: int, raw: Path) -> None:
             for q, engine in order if turn % 2 else reversed(order):
                 if (q, engine) in stopped:
                     continue
-                sample = run(program, f"{engine} {q.text()}", printed(q))
+                sample = run(timed, f"{engine} {q.text()}", printed(q))
                 if sample is None:
                     stopped.add((q, engine))
                 rows.writerow([turn, engine, *vars(q).values(), *(["stopped"] if sample is None else [f"{x:.3f}" if isinstance(x, float) else x for x in vars(sample).values()])])
@@ -393,7 +407,7 @@ def summary(raw: Path) -> None:
 GROWING: Final = (("F", (11, 13, 15, 17), 1), ("C", (11, 13, 15), 1), ("r", (1000, 2000, 4000), 0), ("b", (500, 1000, 2000), 0), ("u", (150, 300, 600), 0))
 
 
-def memory(program: Path) -> None:
+def memory(timed: Timed) -> None:
     demands = "cnbt"
     print("Peak live MB, from one run each that collects after every 64 KB: a lower bound")
     print("tree | engine | " + " | ".join(DEMANDS[d] for d in demands))
@@ -403,7 +417,7 @@ def memory(program: Path) -> None:
                 seen = []
                 for d in demands:
                     q = Request(d, 0, shape, n, n + extra)
-                    sample = run(program, f"{engine} {q.text()}", printed(q), OFTEN)
+                    sample = run(timed, f"{engine} {q.text()}", printed(q), OFTEN)
                     seen.append("stopped" if sample is None else f"{sample.live:.3f}")
                 print(f"{q.tree()} | {name} | " + " | ".join(seen), flush=True)
 
@@ -433,13 +447,14 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as name:
         root = Path(name)
         copy(root)
-        timed = build(root, "Main")
-        runtime = check_emitted(timed)
+        main = build(root, "Main")
+        runtime = check_emitted(main)
+        timed = launched(root, main)
         match sys.argv[1]:
             case "memory":
                 memory(timed)
             case "census":
-                census(timed)
+                census(main)
             case mode:
                 check(build(root, "Marked"), runtime)
                 if mode == "measure":

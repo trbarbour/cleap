@@ -4,18 +4,18 @@
 
 ## 1. Answer
 
-**Yes. When the status stands at the end of the answers, a client that reads every answer and then the status needs almost no memory.** On a full tree with 2^18 answers the most live data is 0.04 MB, against 36 MB with the strict join and 88 MB with the waiting one. It is also the fastest: 110 ms against 305 and 347.
+**Yes. When the status stands at the end of the answers, a client that reads every answer and then the status needs almost no memory.** On a full tree with 2^18 answers the most live data is 0.04 MB, against 36 MB with the strict join and 88 MB with the waiting one. It is also the fastest: 111 ms against 333 and 344.
 
 **The stream decodes to the outcome of `search`,** proved for every finite tree, every decision state and every fuel: the same answers in the same order, and the same status, also after a cut.
 
 **A new finding about the waiting join: its memory can grow with the square of the number of answers.** On a chain whose deep side is on the left, reading all answers and then the status held 3, 12 and 48 MB for 500, 1,000 and 2,000 choices. The strict join held 0.1 to 0.4 MB (section 5).
 
-**The price is the status alone.** It stands behind every answer, so it costs the whole search. After a cheap cut on the left that is 262,179 nodes and 45 ms, against 19 nodes and 3.5 ms for the waiting join.
+**The price is the status alone.** It stands behind every answer, so it costs the whole search. After a cheap cut on the left that is 262,179 nodes and 45 ms, against 19 nodes and 3.7 ms for the waiting join.
 
 | The client wants | Use | Because |
 | --- | --- | --- |
-| All answers, then the status | The walked stream | Flat on branching trees, and never slower here |
-| The first answers | The walked stream or the waiting join | The same nodes, and both 3 to 4 ms when the answer comes early |
+| All answers, then the status | The walked stream | Flat on branching trees, and no slower here beyond the noise |
+| The first answers | The walked stream or the waiting join | The same nodes, and both 3 to 5 ms when the answer comes early |
 | The status alone | An outcome whose join waits | It stops at the first cut. The stream can't |
 | The status first, then all answers | An outcome whose join waits, if a cut early on the left is likely. Otherwise no variant is good | Something must be kept until the answers are read (section 5) |
 
@@ -78,27 +78,27 @@ The model's marks are on the right program: without them it is the stream (`Work
 
 | Tree, demand | Strict join | Waiting join | Stream, appended | Stream, walked |
 | --- | --- | --- | --- | --- |
-| Full, 2^18 answers: checksum, then status | 305 (273–370) | 347 (312–488) | 147 (111–148) | **110** (98–134) |
-| the same, never asking for the status | 280 (267–351) | 142 (134–195) | 113 (105–151) | **107** (100–127) |
-| first answer | 169 (159–222) | 3.3 | 3.2 | 3.4 |
-| status alone | 193 (165–249) | 91 (90–117) | 97 (94–123) | 86 (82–105) |
-| status, then checksum | 325 (267–374) | 352 (268–396) | 192 (165–210) | 153 (142–192) |
-| Cut on the left, 2^17 answers: checksum, then status | 147 (130–183) | 183 (144–200) | 76 (58–78) | **52** (50–67) |
-| **status alone** | 81 (67–100) | **3.5** (3.2–4.5) | 51 (49–68) | 45 (42–57) |
-| A cut before each of 2^16 answers: checksum, then status | 114 (105–157) | 155 (123–168) | 73 (69–100) | **64** (58–90) |
-| 2^17 failures, then one answer: first answer | 55 (54–56) | 46 (44–62) | 40 (39–55) | 41 (41–43) |
-| Chain to the right, 4,000: checksum, then status | 158 (152–224) | 161 (151–170) | 160 (147–171) | 155 (149–284) |
-| Chain to the left, 4,000: checksum, then status | 249 (233–304) | **681** (624–987) | 242 (230–324) | **155** (150–194) |
-| `triangle 128`, fuel 129: checksum, then status | 282 (275–411) | 267 (262–285) | 266 (252–359) | 251 (239–257) |
-| `triangle 128`, fuel 64: status alone | 34 (28–41) | **4.4** (3.8–5.4) | 28 (26–46) | 27 (26–36) |
-| `upTo 600`: checksum, then status | 313 (294–324) | 304 (295–385) | 300 (297–382) | 301 (282–381) |
+| Full, 2^18 answers: checksum, then status | 333 (287–372) | 344 (314–449) | 115 (107–150) | **111** (96–131) |
+| the same, never asking for the status | 311 (269–421) | 144 (138–165) | 116 (107–124) | **100** (95–126) |
+| first answer | 181 (166–230) | 4.3 | 3.3 | 4.5 |
+| status alone | 190 (172–249) | 95 (92–110) | 101 (97–117) | 91 (87–114) |
+| status, then checksum | 323 (290–465) | 325 (274–402) | 165 (160–224) | 156 (148–262) |
+| Cut on the left, 2^17 answers: checksum, then status | 144 (132–184) | 176 (142–214) | 60 (56–63) | **51** (50–81) |
+| **status alone** | 73 (70–108) | **3.7** (3.4–4.9) | 52 (50–55) | 45 (43–58) |
+| A cut before each of 2^16 answers: checksum, then status | 120 (113–149) | 147 (134–164) | 70 (69–78) | **60** (59–68) |
+| 2^17 failures, then one answer: first answer | 65 (56–95) | 48 (45–61) | 46 (40–53) | 42 (41–56) |
+| Chain to the right, 4,000: checksum, then status | 160 (151–195) | 159 (155–208) | 159 (155–180) | 164 (154–205) |
+| Chain to the left, 4,000: checksum, then status | 248 (232–314) | **733** (685–1115) | 241 (235–293) | **158** (151–228) |
+| `triangle 128`, fuel 129: checksum, then status | 295 (284–315) | 272 (266–315) | 258 (238–338) | 255 (238–306) |
+| `triangle 128`, fuel 64: status alone | 31 (28–44) | **4.1** (3.6–5.5) | 29 (28–35) | 38 (28–41) |
+| `upTo 600`: checksum, then status | 314 (298–386) | 309 (298–352) | 300 (278–346) | 318 (302–394) |
 
-- **Most of the gain is the collector's.** On the full tree it takes 177 ms of the strict join's time, 223 of the waiting one's and 12 of the walk's. The walk also allocates less: 174 MB against 300 and 332.
+- **Most of the gain is the collector's.** On the full tree it takes 197 ms of the strict join's time, 222 of the waiting one's and 13 of the walk's. The walk also allocates less: 174 MB against 300 and 332.
 - **On the right-hand chain, `triangle` and `upTo` I claim no difference in time** for reading all answers. Looking up decisions in the list takes most of it.
 - **Appending pays for depth.** On the left-hand chain it allocates 647 MB, as `++` does with both joins, and the walk 2 MB.
-- **The frozen reference costs what today's runtime does:** 305 and 299 ms on the full tree, with equal allocation, and overlapping ranges on all nine trees.
+- **The frozen reference costs what today's runtime does:** 333 and 347 ms on the full tree, with equal allocation, and overlapping ranges on all nine trees.
 
-Every demand, with allocation, copying, numbers of collections and memory held, is in [`measured.txt`](../../agda/ca13a/recorded/measured.txt), and every sample in [`samples.csv`](../../agda/ca13a/recorded/samples.csv). No timed run reached a limit.
+Every demand, with allocation, copying, numbers of collections, memory held and resident memory, is in [`measured.txt`](../../agda/ca13a/recorded/measured.txt), and every sample in [`samples.csv`](../../agda/ca13a/recorded/samples.csv). No timed run reached a limit. The programs are started by CA11I's launcher, because Linux counts what was resident in the process that starts a program with the program's own. A run whose figure could be the launcher's stops the measurement.
 
 ## 5. Memory
 
@@ -119,7 +119,7 @@ About 0.04 MB is what the program needs for an empty request. On chains the stre
 
 **What the waiting join keeps alive.** GHC's census of the heap ([`census.txt`](../../agda/ca13a/recorded/census.txt)) shows mostly list cells, then outcomes, then computations still to be done. A `both` that nobody has asked for holds its two outcomes, and each of them holds its own list of answers. So it isn't the statuses that are large, but **the answers that hang on them**. If the status is never asked for, nothing piles up.
 
-**Why this becomes quadratic.** `++` copies the left list at each choice. On a left-hand chain of n choices the outcomes waiting there hold lists of 1, 2, … n answers. That is n²/2 cells of 24 bytes, or 48 MB for n = 2,000, and 48.3 were measured. With n = 4,000 an ordinary run saw 126 MB alive and had 264 MB from the system, where the strict join had 9.4. The generated programs measured here don't have this shape. One that puts its recursive side first would.
+**Why this becomes quadratic.** `++` copies the left list at each choice. On a left-hand chain of n choices the outcomes waiting there hold lists of 1, 2, … n answers. That is n²/2 cells of 24 bytes, or 48 MB for n = 2,000, and 48.3 were measured. With n = 4,000 an ordinary run saw 126 MB alive and had 264 MB from the system, where the strict join had 9.4. Resident were 268 and 14 MB. The generated programs measured here don't have this shape. One that puts its recursive side first would.
 
 **Asking a stream for its status first** is the wrong use of it. The whole stream is kept for the second pass. That is about half of what the joins hold on the full tree, and it grows as fast.
 
@@ -167,4 +167,4 @@ python3 agda/ca13a/stream.py summary agda/ca13a/recorded/samples.csv
 
 The smallest checked witness is `Controls.cut-then-1`: a cut, then a success, `yield 7 (done cut)`.
 
-All seven parts of `check.sh` passed on the base with these files, in three runs of two or three parts. There were no failures in the baseline. A first attempt at `measure` was stopped, because it began with a round of very frequent collections that took too long. I removed that round and started again. The recorded file is the whole second run.
+All seven parts of `check.sh` passed on the base with these files, in three runs of two or three parts. There were no failures in the baseline. A first attempt at `measure` was stopped, because it began with a round of very frequent collections that took too long. I removed that round and started again. That record had this script's own 523 MB as the resident memory of every run, as review of PR 547 found, so I put the launcher in and measured everything a third time. Allocation, collections and memory held came out the same to within 0.1, and the conclusions didn't change. The recorded file is the whole third run.
