@@ -1,0 +1,1916 @@
+A:110	0	excluded	[2, 1, 0, 2, 0]
+A:130	0	excluded	[0, 2, 1, 0, 7, 0]
+A:237	0	excluded	[1, 5, 0, 2, 1, 0]
+A:237	3	excluded	[1, 5, 0, 2, 1, 0]
+A:321	3	excluded	[2, 0, 0, 2, 0, 2, 0]
+A:375	0	excluded	[6, 0, 2, 8, 0, 14, 0]
+A:464	3	excluded	[1, 0, 0, 0, 1, 0, 3]
+A:521	0	excluded	[2, 2, 12, 0]
+A:645	0	excluded	[4, 10, 4, 10, 0]
+A:645	3	open	miss
+A:668	0	excluded	[1, 2, 0, 5, 0]
+A:734	0	excluded	[0, 0, 2, 0, 1, 2, 0]
+A:780	0	excluded	[6, 0, 0, 4, 2, 6, 4]
+A:870	0	excluded	[0, 0, 6, 6, 12, 60, 0]
+A:887	0	excluded	[2, 2, 0, 0, 0, 12, 0]
+A:1003	0	excluded	[0, 2, 0, 4, 6, 0]
+A:1042	0	excluded	[4, 2, 0, 6, 0]
+A:1128	0	excluded	[0, 2, 1, 5, 0]
+A:1140	3	excluded	[0, 4, 4, 0, 0, 12]
+A:1158	0	open	miss
+A:1161	0	excluded	[0, 0, 4, 2, 4, 22, 0]
+A:1217	0	excluded	[6, 5, 2, 0, 0, 1, 0]
+A:1217	3	excluded	[6, 5, 2, 0, 0, 1, 0]
+A:1369	0	excluded	[10, 2, 0, 18, 46, 0]
+A:1392	3	excluded	[2, 2, 0, 0, 0, 4]
+A:1408	0	excluded	[0, 0, 2, 1, 3, 0]
+A:1408	3	excluded	[0, 0, 2, 1, 3, 0]
+A:1476	0	excluded	[0, 2, 1, 0, 7, 0]
+A:1544	0	excluded	[7, 7, 7, 28, 0]
+A:1544	3	excluded	[7, 7, 7, 28, 0]
+A:1626	0	excluded	[6, 0, 6, 12, 54, 0]
+A:1861	0	excluded	[0, 2, 0, 0, 2, 4, 0]
+A:1861	3	excluded	[0, 2, 0, 0, 2, 4, 0]
+A:1895	0	excluded	[4, 4, 0, 4, 0]
+A:1895	3	open	miss
+A:2091	0	excluded	[1, 0, 0, 2, 4, 0]
+A:2115	0	excluded	[8, 0, 4, 0, 0, 8, 0]
+A:2115	3	excluded	[8, 0, 4, 0, 0, 8, 0]
+A:2128	0	excluded	[0, 12, 2, 6, 24, 4]
+A:2203	0	excluded	[0, 0, 4, 2, 8, 0]
+A:2203	3	excluded	[0, 6, 24, 18, 42, 0]
+A:2220	0	excluded	[2, 1, 0, 0, 5, 0]
+A:2220	3	excluded	[2, 1, 0, 0, 5, 0]
+A:2247	0	excluded	[4, 4, 2, 6, 0]
+A:2328	3	excluded	[0, 0, 3, 9, 0, 24, 0]
+A:2346	0	excluded	[0, 24, 0, 18, 4, 90, 0]
+A:2346	3	excluded	[0, 2, 0, 1, 0, 5, 0]
+A:2388	3	excluded	[1, 1, 0, 0, 0, 2]
+A:2506	0	no result	[2, 4, 4, 0]
+A:2506	3	no result	[2, 4, 4, 0]
+A:2546	0	excluded	[1, 0, 1, 0, 4, 0]
+A:2546	3	excluded	[4, 0, 6, 4, 14, 0]
+A:2607	3	excluded	[0, 40, 24, 0, 4, 0, 88]
+A:2708	0	excluded	[0, 1, 1, 0, 0, 4, 0]
+A:2708	3	excluded	[0, 1, 1, 0, 0, 4, 0]
+A:2756	0	excluded	[0, 1, 2, 2, 2, 0]
+A:2762	0	excluded	[2, 2, 0, 0, 8, 0]
+A:2765	0	no result	[4, 4, 0, 0, 6]
+A:2807	0	excluded	[0, 4, 4, 8, 32, 0]
+A:2812	0	no result	[0, 0, 2, 4, 6]
+A:2849	0	excluded	[0, 9, 18, 9, 0]
+A:2849	3	excluded	[0, 9, 18, 9, 0]
+A:2855	0	no result	[2, 1, 2, 0, 0]
+A:2885	0	excluded	[0, 48, 12, 60, 120, 0]
+A:2893	0	no result	[2, 2, 0, 2]
+A:2893	3	no result	[2, 2, 0, 2]
+A:3044	0	open	miss
+A:3044	3	open	miss
+A:3078	3	excluded	[0, 0, 1, 2, 0, 0, 6]
+A:3095	0	excluded	[0, 1, 0, 1, 0, 3, 0]
+A:3129	0	no result	[150, 4650, 0, 2400, 1350]
+A:3129	3	no result	[150, 4650, 0, 2400, 1350]
+A:3173	0	excluded	[1, 1, 0, 2, 0]
+A:3198	0	excluded	[6, 0, 1, 3, 0, 27, 0]
+A:3199	0	no result	[12, 56, 48, 32]
+A:3199	3	no result	[12, 56, 48, 32]
+A:3234	0	excluded	[6, 4, 0, 30, 0]
+A:3304	0	excluded	[0, 0, 3, 6, 3, 0]
+A:3304	3	excluded	[0, 0, 3, 6, 3, 0]
+A:3345	0	excluded	[24, 24, 24, 0]
+A:3345	3	excluded	[24, 24, 24, 0]
+A:3631	0	excluded	[1, 1, 0, 6, 0]
+A:3645	0	no result	[15, 33, 12]
+A:3716	0	excluded	[44, 16, 20, 72, 0, 288, 0]
+A:3771	0	excluded	[2, 0, 2, 0, 10, 0]
+A:3785	0	excluded	[0, 2, 2, 4, 0]
+A:3785	3	excluded	[0, 2, 2, 4, 0]
+A:3791	0	excluded	[30, 18, 0, 0, 6, 30, 0]
+A:3791	3	excluded	[126, 90, 0, 18, 0, 108, 0]
+A:3826	0	excluded	[4, 0, 2, 1, 2, 14, 0]
+A:3834	0	excluded	[0, 2, 4, 4, 20, 0]
+A:3879	3	excluded	[0, 0, 1, 0, 1, 0, 2]
+A:3881	0	excluded	[15, 21, 3, 0, 0, 111, 0]
+A:3887	0	excluded	[0, 1, 0, 1, 0, 3, 0]
+A:3936	0	excluded	[0, 2, 2, 0, 6, 0]
+A:3936	3	excluded	[0, 2, 2, 0, 6, 0]
+A:3940	0	excluded	[0, 0, 2, 4, 0, 10, 0]
+A:3945	3	excluded	[0, 0, 1, 0, 1, 0, 4]
+A:3981	3	excluded	[0, 2, 1, 0, 2]
+A:3985	3	excluded	[0, 2, 2, 0, 0, 0, 2]
+A:4020	0	no result	[0, 9, 2, 5, 12]
+A:4020	3	no result	[0, 9, 2, 5, 12]
+A:4025	0	excluded	[6, 9, 1, 29, 0]
+A:4025	3	excluded	[2, 4, 0, 10, 0]
+A:4104	0	excluded	[4, 6, 0, 24, 0]
+A:4196	0	open	miss
+A:4196	3	open	miss
+A:4242	0	excluded	[0, 1, 2, 1, 0]
+A:4365	0	open	miss
+A:4453	0	excluded	[1, 2, 1, 0, 6, 0]
+A:4494	0	excluded	[4, 4, 0, 0, 16, 0]
+A:4596	0	excluded	[10, 8, 18, 14, 98, 0]
+A:4686	0	excluded	[40, 0, 4, 24, 148, 0]
+A:4688	0	excluded	[12, 36, 18, 0, 150, 0]
+A:4823	0	excluded	[0, 4, 0, 12, 2, 38, 0]
+A:5037	0	excluded	[24, 18, 4, 38, 0]
+A:5037	3	excluded	[2, 1, 0, 3, 0]
+A:5109	0	excluded	[4, 0, 0, 4, 20, 0]
+A:5246	0	excluded	[12, 12, 12, 0]
+A:5246	3	excluded	[12, 12, 12, 0]
+A:5276	3	excluded	[3, 0, 0, 3, 2, 11, 0]
+A:5287	0	excluded	[0, 80, 88, 24, 8, 384, 0]
+A:5311	0	excluded	[6, 6, 0, 12, 0]
+A:5382	0	excluded	[1, 0, 3, 8, 0]
+A:5477	3	excluded	[0, 4, 8, 8, 0, 20]
+A:5503	0	excluded	[4, 2, 0, 0, 4, 0]
+A:5522	0	no result	[48, 0, 84, 60]
+A:5643	3	excluded	[0, 1, 0, 0, 1, 0, 3]
+A:5749	0	excluded	[0, 0, 1, 1, 0, 4, 0]
+A:5749	3	excluded	[0, 0, 1, 1, 0, 4, 0]
+A:5772	0	excluded	[0, 0, 1, 1, 0, 3, 0]
+A:5773	0	excluded	[2, 2, 2, 0]
+A:5773	3	excluded	[2, 2, 2, 0]
+A:5819	3	excluded	[1, 1, 0, 0, 0, 2]
+A:5943	0	excluded	[12, 18, 90, 0]
+A:5950	0	excluded	[0, 4, 4, 16, 0]
+A:5970	0	excluded	[0, 0, 2, 2, 10, 0]
+A:6059	0	excluded	[27, 0, 36, 0, 9, 90, 0]
+A:6144	0	excluded	[2, 2, 0, 0, 8, 0]
+A:6395	0	excluded	[1, 1, 3, 0, 0, 3, 0]
+A:6395	3	excluded	[0, 1, 2, 0, 0, 1, 0]
+A:6553	0	excluded	[180, 252, 18, 288, 0, 450, 0]
+A:6553	3	excluded	[180, 252, 18, 288, 0, 450, 0]
+A:6559	0	excluded	[2, 0, 4, 0, 4, 12, 0]
+A:6581	0	excluded	[6, 0, 0, 6, 12, 0]
+A:6581	3	excluded	[6, 0, 0, 6, 12, 0]
+A:6760	0	no result	[4, 8, 8, 0]
+A:6760	3	no result	[4, 8, 8, 0]
+A:6819	0	excluded	[0, 0, 2, 0, 2, 8, 0]
+A:6819	3	excluded	[0, 0, 2, 0, 2, 8, 0]
+A:6869	0	excluded	[4, 0, 0, 2, 6, 0]
+A:6988	0	excluded	[0, 0, 1, 2, 2, 2, 0]
+A:6988	3	excluded	[0, 0, 1, 2, 2, 2, 0]
+A:7033	0	excluded	[3, 0, 2, 1, 11, 0]
+A:7043	0	excluded	[0, 1, 2, 3, 0]
+A:7043	3	excluded	[0, 1, 2, 3, 0]
+A:7126	0	open	miss
+A:7126	3	open	miss
+A:7181	0	excluded	[0, 1, 3, 12, 0]
+A:7250	0	excluded	[4, 2, 4, 0]
+A:7250	3	excluded	[4, 2, 4, 0]
+A:7431	0	excluded	[2, 2, 0, 0, 0, 6, 0]
+A:7431	3	excluded	[4, 0, 0, 0, 2, 4, 0]
+A:7447	3	open	miss
+A:7465	0	excluded	[4, 4, 0, 8, 0]
+A:7504	0	no result	[0, 96, 8, 0, 56]
+A:7533	0	excluded	[4, 2, 0, 2, 0]
+A:7533	3	excluded	[4, 2, 0, 2, 0]
+A:7546	0	excluded	[0, 4, 0, 2, 8, 0]
+A:7552	3	excluded	[0, 0, 1, 1, 0, 0, 3]
+A:7586	3	excluded	[2, 8, 6, 0, 0, 20]
+A:7823	3	excluded	[1, 0, 1, 0, 3]
+A:7843	0	excluded	[0, 2, 0, 1, 0, 7, 0]
+A:7888	0	no result	[2, 4, 2]
+A:7888	3	no result	[2, 4, 2]
+A:7930	0	excluded	[0, 0, 2, 0, 2, 8, 0]
+A:7936	3	excluded	[2, 0, 0, 1, 0, 0, 5]
+A:7939	0	excluded	[0, 0, 6, 4, 6, 0]
+A:8012	0	excluded	[0, 1, 0, 1, 0, 1, 0]
+A:8012	3	excluded	[0, 1, 0, 1, 0, 1, 0]
+A:8078	3	excluded	[2, 0, 0, 2, 0, 4]
+A:8103	0	no result	[1, 1, 0, 2]
+A:8103	3	no result	[1, 1, 0, 2]
+A:8132	0	excluded	[2, 0, 2, 6, 0]
+A:8171	3	excluded	[0, 2, 1, 0, 0, 4]
+A:8177	3	excluded	[2, 0, 2, 0, 0, 6]
+A:8208	0	excluded	[0, 16, 12, 8, 40, 0]
+A:8296	0	excluded	[6, 0, 6, 6, 24, 0]
+A:8441	0	excluded	[3, 0, 0, 6, 0, 12, 0]
+A:8441	3	excluded	[3, 0, 0, 6, 0, 12, 0]
+A:8533	0	open	miss
+A:8572	0	excluded	[0, 1, 0, 0, 2, 9, 0]
+A:8580	0	excluded	[1, 2, 0, 6, 0]
+A:8591	3	excluded	[3, 1, 2, 1, 4]
+A:8822	0	excluded	[6, 0, 0, 6, 6, 0]
+A:8822	3	excluded	[6, 0, 0, 6, 6, 0]
+A:8837	0	excluded	[12, 0, 18, 24, 0]
+A:8837	3	excluded	[12, 0, 18, 24, 0]
+A:8868	0	no result	[128, 64, 32]
+A:8868	3	no result	[128, 64, 32]
+A:8889	0	excluded	[0, 2, 1, 2, 0]
+A:8939	0	excluded	[0, 0, 2, 0, 2, 6, 0]
+A:8956	0	no result	[1, 0, 2, 7]
+A:8975	0	excluded	[0, 1, 1, 0, 2, 0]
+A:8975	3	excluded	[0, 1, 1, 0, 2, 0]
+A:9027	3	excluded	[0, 0, 4, 4, 0, 0, 16]
+A:9061	0	excluded	[30, 0, 0, 15, 0, 15, 0]
+A:9110	0	excluded	[2, 4, 6, 0, 0, 28, 0]
+A:9254	0	excluded	[3, 6, 0, 15, 0]
+A:9254	3	excluded	[30, 45, 0, 105, 0]
+A:9329	0	excluded	[9, 6, 9, 0]
+A:9383	0	excluded	[0, 1, 0, 0, 3, 10, 0]
+A:9432	0	excluded	[2, 1, 5, 0]
+A:9609	0	excluded	[1, 2, 0, 7, 0]
+A:9648	0	open	miss
+A:9706	3	excluded	[20, 44, 48, 0, 100, 508, 0]
+A:9737	0	excluded	[570, 390, 630, 1620, 3810, 0]
+A:9747	0	excluded	[1, 2, 2, 0, 3, 0]
+A:9747	3	excluded	[1, 2, 2, 0, 3, 0]
+A:9753	0	excluded	[1, 0, 2, 0, 4, 0]
+A:9753	3	excluded	[1, 0, 2, 0, 4, 0]
+A:9777	0	open	miss
+A:9777	3	open	miss
+A:9805	0	excluded	[0, 2, 6, 10, 0, 24, 0]
+A:9811	0	excluded	[6, 3, 3, 0]
+A:9811	3	excluded	[6, 3, 3, 0]
+A:9820	0	no result	[0, 585, 225, 720, 675]
+A:9889	3	excluded	[4, 4, 0, 0, 4]
+A:9985	0	excluded	[4, 0, 20, 8, 8, 84, 0]
+A:10010	0	excluded	[0, 0, 1, 0, 1, 3, 0]
+A:10010	3	excluded	[0, 0, 1, 0, 1, 3, 0]
+A:10040	3	excluded	[12, 0, 8, 2, 10, 0]
+A:10098	3	excluded	[0, 2, 0, 0, 2, 0, 4]
+A:10200	0	excluded	[1, 1, 5, 0]
+A:10256	0	excluded	[0, 60, 36, 12, 36, 168, 0]
+A:10280	3	excluded	[6, 0, 1, 4, 0, 9]
+A:10334	0	no result	[6, 12, 2, 0, 1]
+A:10342	0	excluded	[2, 0, 0, 0, 2, 6, 0]
+A:10425	0	excluded	[2, 2, 8, 0]
+A:10435	0	excluded	[3, 0, 6, 12, 0]
+A:10435	3	excluded	[3, 0, 6, 12, 0]
+A:10495	0	excluded	[0, 12, 18, 24, 30, 0]
+A:10495	3	excluded	[0, 12, 18, 24, 30, 0]
+A:10646	0	excluded	[0, 5, 4, 0, 2, 21, 0]
+A:10682	0	no result	[2112, 0, 1760, 2464, 704]
+A:10809	3	excluded	[3, 0, 1, 10, 0]
+A:10811	3	excluded	[24, 24, 0, 24, 0, 0, 120]
+A:10830	0	open	miss
+A:10837	3	excluded	[0, 2, 0, 2, 0, 0, 4]
+A:10868	0	excluded	[8, 2, 10, 48, 0]
+A:10972	0	excluded	[45, 90, 60, 0, 0, 405, 0]
+A:10994	0	excluded	[1, 1, 3, 0]
+A:10994	3	excluded	[1, 1, 3, 0]
+A:11007	3	excluded	[1, 0, 0, 0, 1, 0, 2]
+A:11022	0	excluded	[1, 0, 5, 2, 0, 15, 0]
+A:11022	3	excluded	[1, 0, 5, 2, 0, 15, 0]
+A:11080	0	excluded	[6, 0, 16, 0, 14, 28, 0]
+A:11080	3	excluded	[0, 0, 6, 6, 6, 18, 0]
+A:11144	0	excluded	[0, 2, 2, 6, 0]
+A:11144	3	excluded	[0, 2, 2, 6, 0]
+A:11205	0	excluded	[1, 1, 4, 0]
+A:11206	0	excluded	[0, 2, 0, 1, 2, 0]
+A:11206	3	excluded	[0, 2, 0, 1, 2, 0]
+A:11218	0	excluded	[1, 2, 0, 0, 0, 5, 0]
+A:11218	3	excluded	[6, 8, 0, 2, 0, 22, 0]
+A:11281	0	excluded	[448, 64, 0, 128, 256, 672, 32]
+A:11281	3	excluded	[9, 0, 0, 3, 3, 3, 0]
+A:11308	0	excluded	[1, 1, 1, 0, 0, 3, 0]
+A:11335	0	excluded	[0, 0, 1, 2, 0, 7, 0]
+A:11506	0	excluded	[36, 0, 48, 12, 132, 0]
+A:11513	0	excluded	[1, 0, 2, 3, 0]
+A:11513	3	excluded	[1, 0, 2, 3, 0]
+A:11524	0	open	miss
+A:11524	3	open	miss
+A:11583	0	excluded	[4, 2, 0, 10, 0]
+A:11651	0	excluded	[4, 0, 4, 16, 0]
+A:11656	0	excluded	[0, 6, 2, 0, 2, 4, 0]
+A:11656	3	excluded	[0, 6, 2, 0, 2, 4, 0]
+A:11687	0	excluded	[0, 2, 4, 6, 6, 0]
+A:11687	3	excluded	[0, 2, 4, 6, 6, 0]
+A:11754	0	excluded	[36, 9, 9, 81, 0]
+A:11761	0	no result	[40, 8, 72, 32, 0]
+A:11771	0	excluded	[0, 4, 2, 14, 0]
+A:11836	3	no result	[0, 2, 3, 0, 1]
+A:11898	0	no result	[2, 2, 1, 0]
+A:11898	3	no result	[2, 2, 1, 0]
+A:11959	0	excluded	[2, 3, 4, 13, 0]
+A:11976	3	excluded	[4, 18, 0, 0, 8, 28, 0]
+A:11989	0	excluded	[216, 96, 144, 312, 648, 48]
+A:11989	3	open	miss
+A:12045	0	excluded	[0, 4, 2, 12, 0]
+A:12070	3	excluded	[24, 0, 28, 8, 0, 32]
+A:12076	3	excluded	[1, 0, 2, 0, 2]
+A:12082	0	excluded	[2, 2, 4, 0]
+A:12082	3	excluded	[2, 2, 4, 0]
+A:12193	0	excluded	[0, 2, 4, 10, 0]
+A:12193	3	excluded	[0, 2, 4, 10, 0]
+A:12243	0	excluded	[0, 2, 0, 2, 4, 0]
+A:12243	3	excluded	[0, 2, 0, 2, 4, 0]
+A:12294	3	excluded	[0, 0, 2, 0, 3, 5, 0]
+A:12311	0	no result	[4, 14, 12]
+A:12311	3	no result	[4, 14, 12]
+A:12363	0	excluded	[0, 0, 2, 2, 0, 6, 0]
+A:12374	0	excluded	[0, 0, 0, 4, 4, 4, 0]
+A:12383	0	excluded	[2, 1, 0, 4, 0]
+A:12404	3	excluded	[2, 4, 0, 0, 2]
+A:12479	3	excluded	[0, 0, 80, 20, 40, 0, 100]
+A:12574	0	excluded	[0, 1, 2, 0, 6, 0]
+A:12597	0	excluded	[4, 6, 14, 0]
+A:12698	0	excluded	[3, 0, 6, 0, 0, 3, 0]
+A:12698	3	excluded	[3, 0, 6, 0, 0, 3, 0]
+A:12784	0	excluded	[1, 0, 0, 1, 0, 5, 0]
+A:12803	0	excluded	[0, 0, 0, 1, 1, 0]
+A:12847	0	excluded	[1, 0, 0, 0, 1, 1, 0]
+A:12847	3	excluded	[1, 0, 0, 0, 1, 1, 0]
+A:12934	0	no result	[1, 0, 0, 2, 2]
+A:12953	0	excluded	[2, 0, 1, 5, 0]
+A:12975	3	excluded	[2, 1, 0, 0, 4]
+A:13012	3	excluded	[1, 1, 3, 0]
+A:13013	3	excluded	[2, 1, 0, 0, 3]
+A:13064	0	excluded	[2, 2, 2, 0, 8, 0]
+A:13095	0	excluded	[6, 4, 2, 4, 0]
+A:13095	3	excluded	[6, 4, 2, 4, 0]
+A:13101	0	excluded	[2, 0, 0, 2, 0, 12, 0]
+A:13147	0	open	miss
+A:13147	3	open	miss
+A:13218	0	no result	[2, 4, 6, 0]
+A:13218	3	no result	[2, 4, 6, 0]
+A:13383	0	excluded	[2, 0, 0, 2, 0, 6, 0]
+A:13383	3	excluded	[2, 0, 0, 2, 0, 6, 0]
+A:13419	0	excluded	[12, 6, 0, 0, 12, 54, 0]
+A:13433	0	excluded	[0, 1, 0, 2, 7, 0]
+A:13452	0	excluded	[0, 2, 0, 4, 0, 10, 0]
+A:13496	0	excluded	[1, 0, 0, 0, 2, 6, 0]
+A:13582	0	excluded	[2, 0, 0, 2, 0, 8, 0]
+A:13592	0	open	miss
+A:13592	3	open	miss
+A:13817	3	excluded	[0, 4, 0, 4, 0, 4]
+A:13846	3	excluded	[0, 0, 2, 0, 2, 0, 4]
+A:13863	0	excluded	[10, 18, 0, 10, 16, 56, 0]
+A:13863	3	open	miss
+A:13897	3	excluded	[2, 0, 2, 2, 0, 0, 8]
+A:13910	0	excluded	[2, 4, 4, 0, 14, 0]
+A:13910	3	excluded	[4, 6, 0, 2, 12, 0]
+A:13958	0	open	miss
+A:13973	0	no result	[24, 24, 0, 12, 12]
+A:13973	3	no result	[24, 24, 0, 12, 12]
+A:14081	0	excluded	[1, 0, 2, 0, 5, 0]
+A:14081	3	excluded	[1, 0, 2, 0, 5, 0]
+A:14112	0	excluded	[2, 1, 2, 11, 0]
+A:14240	0	excluded	[3, 0, 1, 0, 5, 0]
+A:14254	0	excluded	[0, 252, 84, 420, 504, 2184, 0]
+A:14254	3	excluded	[2160, 3888, 5616, 0, 2376, 14256, 0]
+A:14276	0	no result	[0, 4, 16, 0, 4]
+A:14287	0	excluded	[0, 3, 0, 1, 9, 0]
+A:14317	3	excluded	[0, 1, 1, 0, 4]
+A:14322	0	excluded	[14, 4, 20, 54, 0]
+A:14355	3	open	miss
+A:14365	0	excluded	[0, 2, 0, 2, 2, 0]
+A:14365	3	excluded	[0, 2, 0, 2, 2, 0]
+A:14369	0	no result	[8, 0, 4, 14]
+A:14371	0	no result	[16, 24, 16]
+A:14371	3	no result	[16, 24, 16]
+A:14375	0	excluded	[3, 0, 9, 12, 39, 0]
+A:14385	0	no result	[0, 0, 2, 2, 1]
+A:14385	3	no result	[0, 0, 2, 2, 1]
+A:14530	3	open	miss
+A:14670	0	excluded	[2, 2, 10, 0]
+A:14750	0	excluded	[0, 1, 1, 0, 1, 0]
+A:14852	0	no result	[27, 18, 36]
+A:14852	3	no result	[27, 18, 36]
+A:14964	3	excluded	[0, 0, 2, 2, 0, 8]
+A:15004	0	excluded	[10, 0, 4, 0, 12, 70, 0]
+A:15024	0	excluded	[1, 1, 0, 2, 0]
+A:15036	0	excluded	[4, 0, 4, 2, 16, 0]
+A:15036	3	open	miss
+A:15101	0	excluded	[2, 2, 0, 6, 0]
+A:15478	0	excluded	[0, 2, 0, 1, 2, 0]
+A:15482	0	excluded	[0, 1, 0, 1, 6, 0]
+A:15500	0	excluded	[0, 3, 1, 0, 9, 0]
+A:15544	3	no result	[30, 6, 24]
+A:15754	3	excluded	[1, 0, 2, 0, 6, 0]
+A:15975	0	excluded	[0, 5, 1, 6, 2, 15, 0]
+A:15975	3	excluded	[0, 3, 9, 6, 0, 3, 0]
+A:16069	0	excluded	[2, 1, 0, 0, 0, 2, 0]
+A:16069	3	excluded	[2, 1, 0, 0, 0, 2, 0]
+A:16093	0	excluded	[10, 4, 16, 0, 32, 0]
+A:16102	0	excluded	[3, 0, 1, 1, 11, 0]
+A:16253	0	excluded	[6, 6, 0, 12, 0]
+A:16327	0	excluded	[0, 1, 1, 0, 3, 0]
+A:16379	0	excluded	[0, 2, 2, 4, 0]
+A:16379	3	excluded	[0, 2, 2, 4, 0]
+A:16517	3	open	miss
+A:16608	0	excluded	[0, 1, 2, 5, 0]
+A:16655	0	excluded	[0, 2, 1, 0, 5, 0]
+A:16682	0	excluded	[1, 2, 6, 0]
+A:16778	0	no result	[18, 6, 9, 6, 9]
+A:16843	0	excluded	[0, 0, 2, 1, 1, 4, 0]
+A:17001	0	open	miss
+A:17001	3	excluded	[0, 4, 2, 0, 4]
+A:17055	3	open	miss
+A:17061	3	excluded	[36, 234, 54, 0, 0, 522, 0]
+A:17101	0	excluded	[2, 0, 1, 0, 8, 0]
+A:17113	0	excluded	[6, 4, 22, 0]
+A:17126	0	excluded	[12, 0, 8, 4, 44, 0]
+A:17159	0	open	miss
+A:17159	3	open	miss
+A:17197	0	no result	[24, 12, 0, 0, 12]
+A:17245	0	excluded	[2, 0, 2, 2, 8, 0]
+A:17370	0	no result	[4, 0, 4, 8]
+A:17370	3	no result	[4, 0, 4, 8]
+A:17386	0	excluded	[0, 2, 2, 4, 0, 14, 0]
+A:17386	3	excluded	[2, 0, 8, 12, 0, 24, 0]
+A:17450	3	excluded	[96, 0, 192, 48, 432, 0]
+A:17452	0	excluded	[0, 0, 6, 6, 3, 27, 0]
+A:17473	3	excluded	[3, 1, 0, 1, 0]
+A:17536	0	excluded	[0, 0, 2, 3, 15, 0]
+A:17618	0	excluded	[2, 0, 0, 0, 2, 2, 0]
+A:17618	3	excluded	[2, 0, 0, 0, 2, 2, 0]
+A:17642	0	excluded	[2, 0, 0, 1, 8, 0]
+A:17688	0	excluded	[0, 0, 2, 4, 0, 6, 0]
+A:17688	3	excluded	[0, 0, 2, 4, 0, 6, 0]
+A:17691	0	excluded	[4, 6, 12, 0, 12, 30, 0]
+A:17811	3	excluded	[1, 0, 2, 0, 0, 6]
+A:17825	3	excluded	[2, 0, 12, 0, 8, 8, 0]
+A:17928	3	excluded	[4, 0, 4, 2, 0, 0, 16]
+A:17932	3	open	miss
+A:17996	0	open	miss
+A:18078	0	excluded	[24, 24, 24, 0]
+A:18078	3	excluded	[24, 24, 24, 0]
+A:18093	0	excluded	[2, 1, 0, 4, 0]
+A:18093	3	excluded	[2, 1, 0, 4, 0]
+A:18198	0	excluded	[0, 4, 0, 4, 16, 0]
+A:18216	0	excluded	[6, 12, 30, 0]
+A:18241	0	excluded	[2, 0, 4, 4, 0]
+A:18241	3	excluded	[0, 2, 4, 4, 0]
+A:18300	0	excluded	[0, 12, 60, 0, 84, 144, 0]
+A:18300	3	excluded	[0, 12, 60, 0, 84, 144, 0]
+A:18330	3	open	miss
+A:18412	3	excluded	[1, 0, 1, 0, 4]
+A:18499	0	excluded	[2, 1, 2, 0]
+A:18499	3	excluded	[2, 1, 2, 0]
+A:18624	0	open	miss
+A:18624	3	excluded	[8, 4, 0, 4, 0, 0, 4]
+A:18655	0	excluded	[1, 0, 0, 1, 3, 9, 0]
+A:18655	3	excluded	[0, 1, 0, 1, 1, 3, 0]
+A:18771	0	excluded	[0, 0, 1296, 864, 1728, 1728, 0]
+A:18771	3	excluded	[0, 0, 4, 2, 0, 0, 10]
+A:18790	0	excluded	[2, 4, 14, 0]
+A:18844	0	excluded	[0, 4, 4, 4, 0]
+A:18844	3	excluded	[0, 4, 4, 4, 0]
+A:18871	0	excluded	[0, 0, 0, 1, 2, 6, 0]
+A:18872	3	excluded	[2, 10, 0, 6, 0, 0, 18]
+A:18949	0	no result	[1, 0, 1, 2]
+A:18949	3	no result	[1, 0, 1, 2]
+A:18979	0	excluded	[0, 0, 6, 4, 22, 0]
+A:18985	0	excluded	[0, 2, 0, 3, 6, 0]
+A:18985	3	excluded	[2, 0, 0, 3, 0, 4]
+A:19054	3	excluded	[0, 2, 1, 0, 4]
+A:19208	0	open	miss
+A:19208	3	open	miss
+A:19401	0	excluded	[2, 2, 0, 0, 0, 10, 0]
+A:19441	3	excluded	[8, 6, 0, 4, 0, 24]
+A:19519	0	excluded	[6, 0, 8, 4, 26, 0]
+A:19519	3	excluded	[6, 0, 8, 4, 26, 0]
+A:19525	0	no result	[9, 3, 0, 3, 0]
+A:19611	3	excluded	[0, 1, 0, 3, 4, 3, 0]
+A:19660	0	open	miss
+A:19660	3	open	miss
+A:19749	0	excluded	[0, 4, 0, 6, 6, 24, 0]
+A:19763	0	excluded	[6, 4, 8, 0]
+A:19763	3	excluded	[6, 4, 8, 0]
+A:19774	0	excluded	[2, 1, 6, 0]
+A:19839	0	excluded	[3, 0, 4, 0, 2, 27, 0]
+A:19863	0	excluded	[0, 0, 2, 2, 1, 11, 0]
+A:19863	3	excluded	[0, 0, 2, 2, 1, 11, 0]
+A:19881	0	excluded	[3, 0, 3, 0, 6, 0]
+A:19881	3	excluded	[3, 0, 3, 0, 6, 0]
+A:19888	0	open	miss
+A:19888	3	excluded	[0, 2, 0, 4, 0, 4]
+A:19941	3	excluded	[0, 0, 1, 1, 0, 3]
+A:19945	0	excluded	[18, 36, 24, 42, 0]
+A:19945	3	excluded	[18, 36, 24, 42, 0]
+B:44	3	excluded	[0, 1, 1, 0, 0, 1]
+B:51	0	excluded	[1, 0, 0, 1, 1, 0]
+B:147	0	excluded	[1, 0, 1, 0, 1, 0]
+B:147	3	excluded	[1, 0, 1, 0, 1, 0]
+B:173	0	excluded	[0, 1, 0, 2, 1, 2, 0]
+B:173	3	excluded	[0, 1, 0, 1, 0, 2, 0]
+B:223	0	excluded	[1, 2, 1, 0, 1, 0]
+B:223	3	excluded	[1, 2, 1, 0, 1, 0]
+B:263	0	excluded	[1, 1, 2, 0]
+B:263	3	excluded	[1, 1, 2, 0]
+B:354	0	excluded	[1, 0, 0, 1, 0, 1, 0]
+B:354	3	excluded	[1, 0, 0, 1, 0, 1, 0]
+B:366	0	excluded	[1, 1, 0, 1, 0]
+B:366	3	excluded	[1, 1, 0, 1, 0]
+B:494	0	excluded	[1, 1, 0, 1, 0, 1, 0]
+B:528	0	excluded	[1, 1, 2, 0]
+B:627	0	excluded	[1, 0, 0, 1, 1, 0]
+B:636	0	excluded	[0, 1, 1, 0, 1, 0]
+B:636	3	excluded	[0, 1, 1, 0, 1, 0]
+B:830	3	excluded	[0, 1, 0, 1, 0, 2]
+B:865	0	no result	[0, 0, 1, 1, 1]
+B:922	0	excluded	[0, 1, 0, 0, 1, 2, 0]
+B:922	3	excluded	[0, 1, 0, 0, 1, 2, 0]
+B:983	3	excluded	[0, 1, 1, 0, 0, 2]
+B:1041	0	no result	[1, 1, 1, 0, 0]
+B:1041	3	no result	[1, 1, 1, 0, 0]
+B:1210	0	no result	[0, 0, 1, 1, 1]
+B:1318	0	excluded	[0, 1, 1, 1, 0]
+B:1443	0	excluded	[0, 1, 1, 0, 1, 0]
+B:1443	3	excluded	[0, 0, 1, 1, 1, 0]
+B:1624	0	excluded	[0, 0, 0, 1, 1, 1, 0]
+B:1937	0	excluded	[0, 0, 1, 1, 2, 0]
+B:1937	3	excluded	[0, 0, 1, 1, 2, 0]
+B:2119	3	excluded	[1, 1, 0, 0, 2]
+B:2220	3	excluded	[0, 1, 1, 2, 0, 2, 0]
+B:2407	0	excluded	[1, 1, 2, 0]
+B:2981	0	excluded	[1, 1, 1, 0]
+B:3038	3	open	miss
+B:3078	0	no result	[1, 1, 1]
+B:3078	3	no result	[1, 1, 1]
+B:3115	0	excluded	[1, 0, 1, 1, 0, 3, 0]
+B:3163	0	excluded	[1, 1, 2, 1, 0, 3, 0]
+B:3203	3	excluded	[1, 1, 0, 0, 0, 2]
+B:3215	0	excluded	[1, 1, 0, 1, 1, 0]
+B:3215	3	excluded	[1, 1, 0, 1, 1, 0]
+B:3222	0	no result	[1, 1, 1, 0]
+B:3222	3	no result	[1, 1, 1, 0]
+B:3260	0	no result	[0, 1, 1, 1, 0]
+B:3260	3	no result	[0, 1, 1, 1, 0]
+B:3461	3	excluded	[1, 1, 0, 1]
+B:3537	0	excluded	[0, 1, 1, 0, 0, 1, 0]
+B:3597	0	excluded	[1, 0, 0, 1, 1, 0]
+B:3632	3	excluded	[0, 0, 1, 0, 1, 0, 2]
+B:3644	0	excluded	[1, 1, 1, 0]
+B:4317	3	excluded	[1, 0, 1, 0, 1]
+B:4354	0	no result	[2, 3, 2, 1, 0]
+B:4514	3	excluded	[0, 1, 0, 1, 0, 2]
+B:4564	0	excluded	[1, 0, 1, 0, 0, 1, 0]
+B:4842	0	excluded	[0, 1, 0, 1, 1, 0]
+B:4916	0	excluded	[0, 1, 0, 1, 1, 0]
+B:4916	3	excluded	[0, 1, 0, 1, 1, 0]
+B:4938	3	excluded	[0, 1, 0, 1, 0, 2]
+B:5054	0	excluded	[0, 1, 0, 1, 0, 1, 0]
+B:5073	3	excluded	[1, 1, 0, 0, 0, 2]
+B:5183	0	excluded	[0, 1, 1, 1, 0]
+B:5183	3	excluded	[0, 1, 1, 1, 0]
+B:5253	0	excluded	[0, 1, 1, 0, 1, 0]
+B:5253	3	excluded	[0, 1, 1, 0, 1, 0]
+B:5451	0	excluded	[0, 1, 1, 2, 0]
+B:5609	0	excluded	[1, 0, 0, 1, 1, 0]
+B:5609	3	excluded	[1, 0, 0, 1, 1, 0]
+B:5865	0	excluded	[1, 1, 0, 1, 0, 3, 0]
+B:6033	0	excluded	[0, 1, 1, 1, 0]
+B:6033	3	excluded	[0, 1, 1, 1, 0]
+B:6062	0	excluded	[1, 0, 1, 1, 1, 0]
+B:6062	3	open	miss
+B:6126	0	no result	[2, 1, 1]
+B:6260	0	excluded	[1, 1, 2, 0]
+B:6260	3	excluded	[1, 1, 2, 0]
+B:6355	0	excluded	[1, 0, 1, 0, 2, 0]
+B:6667	3	excluded	[1, 0, 0, 1, 0, 1]
+B:6731	0	excluded	[0, 2, 1, 1, 2, 0]
+B:6740	0	excluded	[0, 1, 1, 0, 2, 0]
+B:6780	0	excluded	[0, 1, 0, 1, 1, 0]
+B:6780	3	excluded	[0, 1, 0, 1, 1, 0]
+B:6833	0	no result	[4, 4, 0, 2, 2]
+B:6971	0	excluded	[0, 1, 1, 1, 0]
+B:7307	0	excluded	[0, 1, 1, 1, 0]
+B:7307	3	excluded	[0, 1, 1, 1, 0]
+B:7470	0	excluded	[0, 1, 1, 0, 1, 0]
+B:7523	3	excluded	[0, 1, 0, 0, 1, 0, 2]
+B:7609	0	excluded	[0, 1, 1, 1, 0]
+B:7609	3	excluded	[0, 1, 1, 1, 0]
+B:7825	3	excluded	[1, 0, 1, 0, 2]
+B:7986	0	excluded	[1, 1, 2, 0]
+B:7986	3	excluded	[1, 1, 2, 0]
+B:8143	3	excluded	[1, 1, 0, 0, 2]
+B:8193	3	excluded	[1, 1, 0, 0, 1]
+B:8319	3	open	miss
+B:8387	0	excluded	[1, 0, 1, 0, 1, 3, 0]
+B:8435	0	excluded	[1, 0, 1, 1, 0]
+B:8435	3	excluded	[1, 0, 1, 1, 0]
+B:8456	0	excluded	[1, 0, 1, 0, 2, 0]
+B:8456	3	excluded	[1, 0, 1, 0, 2, 0]
+B:8459	0	excluded	[0, 0, 1, 1, 0, 2, 0]
+B:8459	3	excluded	[0, 0, 1, 1, 0, 2, 0]
+B:8578	0	excluded	[1, 1, 1, 0]
+B:8637	0	excluded	[1, 0, 0, 0, 1, 1, 0]
+B:8637	3	excluded	[1, 0, 0, 0, 1, 1, 0]
+B:8718	0	no result	[0, 1, 1, 1]
+B:8718	3	no result	[0, 1, 1, 1]
+B:8774	0	excluded	[1, 0, 0, 1, 2, 0]
+B:8774	3	excluded	[1, 0, 0, 1, 2, 0]
+B:8817	0	excluded	[1, 1, 0, 1, 2, 0]
+B:8817	3	excluded	[1, 1, 0, 1, 2, 0]
+B:8873	0	excluded	[0, 0, 1, 1, 2, 0]
+B:8928	0	excluded	[1, 1, 2, 0]
+B:8937	0	excluded	[0, 0, 0, 0, 1, 1, 0]
+B:9654	0	excluded	[1, 0, 0, 0, 1, 2, 0]
+B:9654	3	excluded	[1, 0, 0, 0, 1, 2, 0]
+B:9932	0	excluded	[1, 1, 0, 2, 0]
+B:9932	3	excluded	[1, 1, 0, 2, 0]
+B:9975	0	excluded	[1, 1, 1, 0, 0, 2, 0]
+B:10032	0	excluded	[1, 1, 1, 0]
+B:10108	0	excluded	[0, 1, 0, 1, 0, 2, 0]
+B:10143	3	excluded	[1, 0, 1, 1, 0, 1]
+B:10192	0	excluded	[0, 1, 1, 0, 1, 0]
+B:10192	3	excluded	[0, 1, 1, 0, 1, 0]
+B:10362	0	excluded	[0, 1, 0, 0, 1, 1, 0]
+B:10407	0	no result	[1, 0, 2, 1, 0]
+B:10437	0	excluded	[1, 1, 2, 0]
+B:10635	0	excluded	[1, 0, 0, 1, 2, 0]
+B:10797	0	excluded	[0, 0, 1, 0, 0, 1, 0]
+B:10797	3	excluded	[0, 0, 1, 0, 0, 1, 0]
+B:10952	0	excluded	[0, 0, 1, 1, 1, 0]
+B:10952	3	excluded	[0, 0, 1, 1, 1, 0]
+B:11020	3	excluded	[1, 1, 0, 2]
+B:11042	3	excluded	[1, 1, 0, 2, 0, 0, 2]
+B:11178	3	excluded	[1, 0, 1, 0, 2]
+B:11206	0	no result	[0, 1, 0, 1, 1]
+B:11206	3	no result	[0, 1, 0, 1, 1]
+B:11526	0	excluded	[1, 1, 0, 2, 0]
+B:11618	0	excluded	[1, 1, 0, 2, 0]
+B:11687	0	excluded	[0, 0, 0, 1, 1, 0]
+B:11687	3	excluded	[0, 1, 1, 0, 1, 0]
+B:11743	0	excluded	[1, 1, 1, 0]
+B:11743	3	excluded	[1, 1, 1, 0]
+B:11981	0	no result	[1, 1, 2, 2, 0]
+B:11981	3	no result	[1, 1, 2, 2, 0]
+B:11995	3	excluded	[1, 0, 0, 1, 0, 2, 0]
+B:11997	3	excluded	[1, 0, 0, 1, 0, 0, 2]
+B:12293	3	excluded	[1, 2, 1, 0, 2]
+B:12415	0	excluded	[1, 1, 0, 1, 0]
+B:12415	3	excluded	[1, 1, 0, 1, 0]
+B:12436	3	excluded	[1, 1, 0, 2, 0, 2]
+B:12486	0	excluded	[1, 1, 1, 0]
+B:12486	3	excluded	[1, 1, 1, 0]
+B:12926	3	excluded	[1, 0, 0, 1, 0, 0, 2]
+B:12963	0	excluded	[1, 1, 1, 0]
+B:12963	3	excluded	[1, 1, 1, 0]
+B:12972	0	excluded	[0, 1, 0, 0, 1, 2, 0]
+B:12972	3	excluded	[0, 1, 0, 0, 1, 2, 0]
+B:13049	0	excluded	[0, 0, 0, 1, 0, 1, 0]
+B:13138	0	excluded	[2, 0, 2, 1, 1, 4, 0]
+B:13380	0	excluded	[1, 1, 2, 0]
+B:13442	0	excluded	[1, 1, 0, 1, 0]
+B:13490	0	excluded	[1, 0, 1, 0, 1, 0]
+B:13490	3	excluded	[1, 0, 1, 0, 1, 0]
+B:13499	3	excluded	[1, 1, 0, 0, 0, 1]
+B:13506	3	excluded	[1, 0, 1, 0, 2]
+B:13736	3	excluded	[0, 1, 1, 0, 0, 0, 1]
+B:13926	0	no result	[2, 1, 1]
+B:13926	3	no result	[2, 1, 1]
+B:13944	0	excluded	[1, 1, 2, 0]
+B:13988	3	excluded	[0, 1, 1, 0, 0, 2]
+B:14169	3	excluded	[0, 1, 1, 0, 2]
+B:14661	0	no result	[0, 2, 2, 1, 1]
+B:14698	0	excluded	[1, 0, 1, 1, 0]
+B:14698	3	excluded	[1, 0, 1, 1, 0]
+B:14844	0	excluded	[0, 0, 1, 1, 1, 0]
+B:14844	3	excluded	[0, 0, 1, 1, 1, 0]
+B:14905	3	excluded	[1, 0, 1, 2, 0, 0, 2]
+B:15101	0	no result	[2, 0, 0, 1, 1]
+B:15263	0	excluded	[0, 1, 0, 1, 2, 0]
+B:15263	3	excluded	[0, 1, 0, 1, 2, 0]
+B:15383	3	excluded	[1, 0, 1, 0, 2]
+B:15519	0	open	miss
+B:15577	0	excluded	[1, 1, 1, 0, 1, 0]
+B:15577	3	excluded	[1, 1, 1, 0, 1, 0]
+B:15588	3	excluded	[1, 1, 0, 0, 0, 0, 1]
+B:15651	0	excluded	[1, 1, 0, 2, 0]
+B:15930	0	excluded	[0, 1, 1, 0, 1, 0]
+B:15930	3	excluded	[0, 1, 1, 0, 1, 0]
+B:16060	0	excluded	[1, 1, 2, 0]
+B:16068	0	excluded	[1, 1, 1, 0]
+B:16068	3	excluded	[1, 1, 1, 0]
+B:16096	3	excluded	[1, 0, 0, 0, 1, 0, 1]
+B:16164	3	excluded	[1, 0, 1, 0, 0, 0, 1]
+B:16252	0	excluded	[0, 2, 1, 1, 2, 4, 0]
+B:16252	3	excluded	[0, 1, 0, 1, 2, 3, 0]
+B:16261	0	excluded	[0, 1, 0, 1, 1, 0]
+B:16261	3	excluded	[0, 1, 0, 1, 1, 0]
+B:16372	3	excluded	[1, 1, 0, 2]
+B:16486	0	excluded	[1, 1, 0, 1, 0]
+B:16546	0	excluded	[1, 1, 0, 1, 1, 0]
+B:16546	3	excluded	[1, 1, 0, 1, 1, 0]
+B:16584	0	no result	[2, 1, 1]
+B:16584	3	no result	[2, 1, 1]
+B:16707	3	excluded	[0, 1, 1, 0, 0, 2]
+B:16734	0	excluded	[1, 1, 0, 0, 1, 0]
+B:16734	3	excluded	[1, 1, 0, 0, 1, 0]
+B:16837	0	excluded	[1, 1, 0, 0, 0, 1, 0]
+B:16881	3	excluded	[1, 0, 0, 1, 0, 1]
+B:16911	0	excluded	[1, 0, 1, 2, 0]
+B:16933	3	excluded	[1, 0, 1, 0, 2]
+B:17102	0	no result	[0, 1, 0, 1, 2]
+B:17102	3	no result	[0, 1, 0, 1, 2]
+B:17129	0	excluded	[1, 1, 1, 0]
+B:17215	0	no result	[2, 1, 0, 0, 1]
+B:17215	3	no result	[2, 1, 0, 0, 1]
+B:17315	0	excluded	[1, 1, 0, 2, 0]
+B:17315	3	excluded	[1, 1, 0, 2, 0]
+B:17331	3	excluded	[1, 1, 0, 0, 0, 0, 2]
+B:17342	0	excluded	[0, 2, 1, 1, 2, 0]
+B:17342	3	excluded	[0, 1, 0, 1, 1, 0]
+B:17430	3	excluded	[0, 0, 0, 1, 1, 2, 0]
+B:17585	3	excluded	[1, 0, 1, 0, 2]
+B:17676	0	excluded	[1, 0, 0, 1, 1, 0]
+B:17676	3	excluded	[1, 0, 0, 1, 1, 0]
+B:17698	0	excluded	[1, 0, 1, 0, 0, 1, 0]
+B:17721	3	excluded	[0, 2, 0, 1, 1, 3, 0]
+B:17782	0	excluded	[1, 1, 2, 0, 0, 2, 0]
+B:17797	0	excluded	[1, 0, 1, 0, 1, 0]
+B:17797	3	excluded	[2, 1, 2, 1, 2, 0]
+B:17826	3	excluded	[1, 1, 0, 0, 0, 0, 2]
+B:17841	0	excluded	[0, 1, 0, 1, 1, 0]
+B:17923	0	excluded	[0, 1, 1, 1, 0]
+B:17923	3	open	miss
+B:17986	3	excluded	[0, 1, 1, 0, 0, 1]
+B:18068	0	excluded	[1, 0, 1, 2, 0]
+B:18135	0	excluded	[0, 0, 0, 1, 1, 0]
+B:18166	3	excluded	[1, 1, 0, 0, 1]
+B:18373	0	no result	[1, 1, 1, 0, 0]
+B:18373	3	no result	[1, 1, 1, 0, 0]
+B:18533	0	no result	[1, 0, 2, 1]
+B:18533	3	no result	[1, 0, 2, 1]
+B:18595	0	excluded	[0, 1, 1, 0, 0, 1, 0]
+B:18608	0	excluded	[1, 1, 1, 0]
+B:18613	0	excluded	[1, 0, 0, 1, 1, 0]
+B:18626	0	no result	[1, 0, 1, 0, 1]
+B:18626	3	no result	[1, 0, 1, 0, 1]
+B:18750	3	excluded	[1, 1, 1, 0, 2, 0]
+B:18772	0	excluded	[1, 0, 0, 1, 0, 2, 0]
+B:18772	3	excluded	[1, 0, 0, 1, 0, 2, 0]
+B:18997	0	excluded	[1, 1, 1, 0]
+B:18997	3	excluded	[1, 1, 1, 0]
+B:19370	0	excluded	[1, 1, 2, 0]
+B:19381	0	excluded	[0, 1, 0, 0, 1, 1, 0]
+B:19381	3	excluded	[0, 0, 1, 1, 0, 1, 0]
+B:19691	0	excluded	[1, 1, 0, 0, 1, 0]
+B:19691	3	excluded	[1, 1, 0, 0, 1, 0]
+B:19698	0	excluded	[1, 1, 0, 0, 0, 1, 0]
+B:19698	3	excluded	[1, 1, 0, 0, 0, 1, 0]
+B:19705	0	excluded	[0, 0, 1, 1, 1, 0]
+B:19767	0	excluded	[1, 1, 0, 2, 0]
+B:19860	3	excluded	[1, 1, 0, 2]
+B:19908	0	excluded	[1, 1, 2, 0]
+B:19908	3	excluded	[1, 1, 2, 0]
+B:19989	0	excluded	[1, 1, 0, 1, 0]
+B:19989	3	excluded	[1, 1, 0, 1, 0]
+C:119	0	excluded	[2, 0, 0, 2, 2, 0]
+C:119	3	excluded	[2, 0, 0, 2, 2, 0]
+C:127	0	excluded	[2, 1, 0, 2, 0]
+C:127	3	excluded	[2, 1, 0, 2, 0]
+C:129	0	excluded	[0, 0, 1, 0, 1, 2, 0]
+C:129	3	excluded	[0, 0, 1, 0, 1, 2, 0]
+C:327	0	excluded	[1, 0, 0, 1, 1, 0]
+C:646	0	excluded	[2, 2, 0, 2, 0]
+C:646	3	excluded	[2, 2, 0, 2, 0]
+C:700	0	no result	[6, 8, 4, 8, 0]
+C:700	3	no result	[6, 8, 4, 8, 0]
+C:812	0	excluded	[14, 12, 0, 10, 6, 12, 4]
+C:812	3	excluded	[14, 12, 0, 10, 6, 12, 4]
+C:1056	0	excluded	[0, 1, 2, 5, 12, 0]
+C:1056	3	excluded	[0, 1, 2, 5, 12, 0]
+C:1145	0	excluded	[6, 8, 0, 4, 0, 18, 0]
+C:1145	3	excluded	[6, 8, 0, 4, 0, 18, 0]
+C:1204	3	excluded	[0, 1, 0, 1, 0, 3]
+C:1299	0	excluded	[2, 2, 6, 0]
+C:1339	0	excluded	[2, 4, 4, 0]
+C:1339	3	excluded	[2, 4, 4, 0]
+C:1357	0	excluded	[1, 0, 0, 1, 0, 3, 0]
+C:1357	3	excluded	[1, 0, 0, 1, 0, 3, 0]
+C:1398	0	excluded	[6, 4, 8, 0, 20, 0]
+C:1398	3	excluded	[6, 4, 8, 0, 20, 0]
+C:1436	0	excluded	[4, 0, 4, 0, 4, 0]
+C:1436	3	excluded	[4, 0, 4, 0, 4, 0]
+C:1455	0	excluded	[16, 4, 12, 36, 0]
+C:1455	3	excluded	[16, 4, 12, 36, 0]
+C:1564	0	excluded	[0, 6, 8, 0, 10, 18, 0]
+C:1564	3	excluded	[0, 6, 8, 0, 10, 18, 0]
+C:1633	0	excluded	[1, 2, 6, 0]
+C:1633	3	excluded	[1, 2, 6, 0]
+C:1650	0	excluded	[2, 0, 0, 2, 0, 4, 0]
+C:1650	3	excluded	[2, 0, 0, 2, 0, 4, 0]
+C:1794	0	no result	[16, 8, 8]
+C:1794	3	no result	[16, 8, 8]
+C:1810	0	open	miss
+C:1830	0	excluded	[24, 48, 72, 0, 120, 0]
+C:1830	3	excluded	[0, 1, 2, 0, 2, 0]
+C:1943	0	excluded	[0, 0, 0, 1, 0, 1, 0]
+C:1943	3	excluded	[0, 0, 0, 1, 0, 1, 0]
+C:1990	0	excluded	[0, 0, 1, 2, 4, 0]
+C:2125	0	excluded	[0, 2, 0, 1, 5, 0]
+C:2125	3	excluded	[0, 2, 0, 1, 5, 0]
+C:2162	0	excluded	[72, 48, 24, 120, 0]
+C:2371	0	excluded	[2, 0, 2, 0, 2, 0]
+C:2371	3	excluded	[2, 0, 2, 0, 2, 0]
+C:2395	0	excluded	[2, 2, 1, 0, 3, 0]
+C:2395	3	excluded	[2, 2, 1, 0, 3, 0]
+C:2426	0	no result	[0, 36, 12, 24]
+C:2426	3	no result	[0, 36, 12, 24]
+C:2450	0	no result	[1, 0, 1, 1, 3]
+C:2450	3	no result	[1, 0, 1, 1, 3]
+C:2521	0	open	miss
+C:2521	3	open	miss
+C:2557	0	excluded	[1, 1, 3, 0]
+C:2557	3	excluded	[1, 1, 3, 0]
+C:2589	0	excluded	[0, 0, 4, 2, 0, 6, 0]
+C:2589	3	excluded	[0, 0, 4, 2, 0, 6, 0]
+C:2632	0	excluded	[2, 0, 1, 3, 0]
+C:2632	3	excluded	[2, 0, 1, 3, 0]
+C:2645	0	no result	[16, 0, 16, 24]
+C:2645	3	no result	[16, 0, 16, 24]
+C:2676	0	excluded	[0, 0, 1, 1, 2, 0]
+C:2676	3	excluded	[0, 0, 1, 1, 2, 0]
+C:2680	0	excluded	[2, 1, 1, 0]
+C:2680	3	excluded	[2, 1, 1, 0]
+C:2686	0	excluded	[16, 4, 12, 20, 0]
+C:2686	3	excluded	[16, 4, 12, 20, 0]
+C:2709	0	excluded	[2, 2, 2, 0, 2, 0]
+C:2709	3	excluded	[2, 2, 2, 0, 2, 0]
+C:2720	0	excluded	[1, 1, 1, 0]
+C:2720	3	excluded	[1, 1, 1, 0]
+C:2780	0	no result	[0, 8, 0, 8, 8]
+C:2780	3	no result	[0, 8, 0, 8, 8]
+C:2928	0	excluded	[1, 2, 3, 0]
+C:2928	3	excluded	[1, 2, 3, 0]
+C:2943	0	open	miss
+C:3021	0	excluded	[8, 4, 12, 0]
+C:3021	3	excluded	[8, 4, 12, 0]
+C:3031	0	no result	[0, 6, 8, 4, 0]
+C:3031	3	no result	[0, 6, 8, 4, 0]
+C:3069	0	excluded	[8, 12, 16, 8, 0]
+C:3069	3	excluded	[8, 12, 16, 8, 0]
+C:3076	0	no result	[48, 32, 40, 24]
+C:3076	3	no result	[48, 32, 40, 24]
+C:3077	0	excluded	[0, 1, 0, 2, 0, 6, 0]
+C:3077	3	excluded	[0, 1, 0, 2, 0, 6, 0]
+C:3079	0	excluded	[0, 1, 0, 1, 0, 3, 0]
+C:3079	3	excluded	[0, 1, 0, 1, 0, 3, 0]
+C:3080	0	excluded	[1, 1, 0, 4, 0]
+C:3080	3	excluded	[1, 1, 0, 4, 0]
+C:3134	3	excluded	[0, 1, 0, 3, 2, 0, 8]
+C:3473	0	excluded	[2, 2, 0, 2, 10, 0]
+C:3487	0	excluded	[0, 0, 0, 2, 2, 2, 0]
+C:3487	3	excluded	[0, 0, 0, 2, 2, 2, 0]
+C:3507	0	no result	[0, 32, 16, 32, 32]
+C:3507	3	no result	[0, 32, 16, 32, 32]
+C:3594	0	open	miss
+C:3594	3	excluded	[16, 24, 0, 8, 0, 24]
+C:3599	0	excluded	[4, 0, 12, 4, 28, 0]
+C:3599	3	excluded	[4, 0, 12, 4, 28, 0]
+C:3786	0	excluded	[0, 2, 0, 1, 1, 0]
+C:3786	3	excluded	[0, 2, 0, 1, 1, 0]
+C:3826	0	no result	[8, 12, 4]
+C:3826	3	no result	[8, 12, 4]
+C:3917	0	excluded	[0, 2, 1, 5, 0]
+C:3917	3	excluded	[0, 2, 1, 5, 0]
+C:3941	0	excluded	[0, 48, 12, 24, 0, 24, 0]
+C:3941	3	excluded	[0, 48, 12, 24, 0, 24, 0]
+C:3970	3	excluded	[0, 0, 2, 0, 1, 5, 0]
+C:4119	0	excluded	[2, 1, 0, 4, 0]
+C:4119	3	excluded	[2, 1, 0, 4, 0]
+C:4148	0	excluded	[0, 1, 2, 0, 0, 4, 0]
+C:4148	3	excluded	[0, 1, 2, 0, 0, 4, 0]
+C:4314	0	no result	[2, 0, 0, 1, 1]
+C:4314	3	no result	[2, 0, 0, 1, 1]
+C:4343	0	excluded	[1, 0, 1, 0, 2, 0]
+C:4343	3	excluded	[1, 0, 1, 0, 2, 0]
+C:4387	0	excluded	[2, 0, 2, 0, 4, 0]
+C:4387	3	excluded	[2, 0, 2, 0, 4, 0]
+C:4410	0	excluded	[0, 4, 2, 1, 4, 0]
+C:4410	3	excluded	[0, 4, 2, 1, 4, 0]
+C:4454	3	excluded	[4, 8, 0, 0, 4, 16, 0]
+C:4463	0	excluded	[1, 0, 0, 0, 2, 2, 0]
+C:4463	3	excluded	[1, 0, 0, 0, 2, 2, 0]
+C:4614	0	excluded	[0, 2, 2, 0, 6, 0]
+C:4614	3	excluded	[0, 2, 2, 0, 6, 0]
+C:4679	0	excluded	[2, 2, 1, 0, 4, 2]
+C:4679	3	open	miss
+C:4697	0	excluded	[2, 1, 6, 0]
+C:4855	0	excluded	[0, 0, 2, 1, 6, 0]
+C:4855	3	excluded	[0, 0, 2, 1, 6, 0]
+C:4933	0	excluded	[4, 0, 2, 6, 0]
+C:4933	3	excluded	[4, 0, 2, 6, 0]
+C:4944	0	excluded	[1, 0, 1, 0, 3, 0]
+C:4944	3	excluded	[1, 0, 1, 0, 3, 0]
+C:4966	3	excluded	[2, 0, 2, 0, 8, 0]
+C:4989	0	excluded	[2, 2, 0, 2, 0]
+C:4989	3	excluded	[2, 2, 0, 2, 0]
+C:5004	0	excluded	[0, 2, 2, 2, 0]
+C:5004	3	excluded	[0, 2, 2, 2, 0]
+C:5041	0	no result	[0, 6, 6, 6]
+C:5041	3	no result	[0, 6, 6, 6]
+C:5062	0	excluded	[0, 0, 4, 4, 4, 0]
+C:5062	3	excluded	[0, 0, 4, 4, 4, 0]
+C:5072	0	no result	[4, 4, 4]
+C:5072	3	no result	[4, 4, 4]
+C:5084	0	no result	[4, 8, 4]
+C:5084	3	no result	[4, 8, 4]
+C:5205	0	excluded	[12, 16, 4, 24, 0]
+C:5205	3	excluded	[12, 16, 4, 24, 0]
+C:5212	0	excluded	[1, 0, 0, 2, 0, 2, 0]
+C:5212	3	excluded	[1, 0, 0, 2, 0, 2, 0]
+C:5232	0	excluded	[0, 2, 0, 0, 2, 2, 0]
+C:5232	3	excluded	[0, 2, 0, 0, 2, 2, 0]
+C:5371	0	excluded	[0, 2, 6, 0, 2, 12, 0]
+C:5371	3	excluded	[0, 2, 6, 0, 2, 12, 0]
+C:5401	0	excluded	[4, 2, 4, 0]
+C:5401	3	excluded	[4, 2, 4, 0]
+C:5413	0	excluded	[2, 12, 8, 12, 24, 0]
+C:5413	3	excluded	[2, 12, 8, 12, 24, 0]
+C:5456	0	excluded	[0, 2, 1, 0, 0, 3, 0]
+C:5456	3	excluded	[0, 2, 1, 0, 0, 3, 0]
+C:5484	0	no result	[8, 12, 8, 0]
+C:5484	3	no result	[8, 12, 8, 0]
+C:5590	0	excluded	[2, 2, 4, 0]
+C:5590	3	excluded	[2, 2, 4, 0]
+C:5617	0	excluded	[1, 0, 2, 0, 5, 0]
+C:5685	0	excluded	[0, 6, 12, 6, 36, 0]
+C:5685	3	excluded	[0, 6, 12, 6, 36, 0]
+C:5710	0	excluded	[1, 1, 1, 0]
+C:5710	3	excluded	[1, 1, 1, 0]
+C:5817	0	excluded	[0, 0, 1, 0, 1, 2, 0]
+C:5817	3	excluded	[0, 0, 1, 0, 1, 2, 0]
+C:5838	0	no result	[0, 1, 1, 1]
+C:5838	3	no result	[0, 1, 1, 1]
+C:5856	0	excluded	[0, 4, 0, 0, 2, 12, 0]
+C:5856	3	excluded	[192, 384, 0, 96, 192, 960, 0]
+C:5870	0	excluded	[0, 2, 4, 6, 0]
+C:5870	3	excluded	[0, 2, 4, 6, 0]
+C:5884	0	no result	[0, 6, 12, 12, 0]
+C:5884	3	no result	[0, 6, 12, 12, 0]
+C:6060	0	excluded	[2, 0, 0, 0, 2, 4, 0]
+C:6060	3	excluded	[2, 0, 0, 0, 2, 4, 0]
+C:6069	0	excluded	[0, 1, 0, 0, 1, 1, 0]
+C:6069	3	excluded	[0, 1, 0, 0, 1, 1, 0]
+C:6148	0	excluded	[2, 4, 0, 10, 0]
+C:6205	0	excluded	[0, 1, 0, 0, 1, 2, 0]
+C:6205	3	excluded	[0, 1, 0, 0, 1, 2, 0]
+C:6372	0	excluded	[0, 0, 2, 1, 5, 0]
+C:6372	3	excluded	[0, 0, 2, 1, 5, 0]
+C:6452	0	excluded	[0, 0, 0, 2, 1, 6, 0]
+C:6452	3	excluded	[0, 0, 0, 2, 1, 6, 0]
+C:6491	0	excluded	[0, 8, 0, 12, 16, 24, 0]
+C:6491	3	excluded	[0, 8, 0, 12, 16, 24, 0]
+C:6597	0	no result	[6, 0, 0, 4, 2]
+C:6597	3	no result	[6, 0, 0, 4, 2]
+C:6628	0	open	miss
+C:6628	3	open	miss
+C:6632	3	excluded	[0, 2, 2, 0, 6, 0]
+C:6673	0	no result	[0, 20, 12, 8, 4]
+C:6673	3	no result	[0, 20, 12, 8, 4]
+C:6775	0	excluded	[2, 2, 2, 0, 0, 4, 0]
+C:6775	3	excluded	[2, 2, 2, 0, 0, 4, 0]
+C:6930	0	excluded	[2, 0, 0, 4, 2, 8, 0]
+C:6930	3	excluded	[0, 0, 4, 10, 8, 22, 0]
+C:7072	0	no result	[2, 0, 1, 2, 0]
+C:7072	3	no result	[2, 0, 1, 2, 0]
+C:7245	0	excluded	[2, 0, 2, 2, 0]
+C:7245	3	excluded	[2, 0, 2, 2, 0]
+C:7271	0	excluded	[1, 1, 4, 6, 0]
+C:7415	0	excluded	[2, 0, 0, 1, 2, 0]
+C:7415	3	excluded	[2, 0, 0, 1, 2, 0]
+C:7462	0	no result	[2, 32, 20, 16, 8]
+C:7462	3	no result	[2, 32, 20, 16, 8]
+C:7543	0	excluded	[1, 1, 4, 5, 9, 0]
+C:7543	3	excluded	[1, 1, 4, 5, 9, 0]
+C:7565	0	excluded	[12, 10, 4, 14, 0]
+C:7565	3	excluded	[12, 10, 4, 14, 0]
+C:7817	0	excluded	[0, 0, 2, 1, 6, 0]
+C:7817	3	excluded	[0, 0, 2, 1, 6, 0]
+C:7836	0	no result	[16, 8, 8, 0, 16]
+C:7836	3	no result	[16, 8, 8, 0, 16]
+C:7844	0	excluded	[1, 0, 0, 1, 2, 0]
+C:7844	3	excluded	[1, 0, 0, 1, 2, 0]
+C:7847	0	excluded	[2, 2, 4, 0]
+C:7847	3	excluded	[2, 2, 4, 0]
+C:8090	0	excluded	[1, 0, 1, 2, 0]
+C:8090	3	excluded	[1, 0, 1, 2, 0]
+C:8194	0	excluded	[0, 1, 1, 3, 0]
+C:8194	3	excluded	[0, 1, 1, 3, 0]
+C:8293	0	excluded	[2, 2, 0, 1, 6, 0]
+C:8293	3	excluded	[2, 2, 0, 1, 6, 0]
+C:8340	0	no result	[1, 3, 2]
+C:8340	3	no result	[1, 3, 2]
+C:8359	0	no result	[0, 30, 50, 0, 40]
+C:8359	3	no result	[0, 30, 50, 0, 40]
+C:8368	0	excluded	[2, 1, 0, 1, 2, 0]
+C:8368	3	excluded	[2, 1, 0, 1, 2, 0]
+C:8457	0	excluded	[1, 1, 0, 1, 0, 1, 0]
+C:8457	3	excluded	[1, 1, 0, 1, 0, 1, 0]
+C:8758	3	excluded	[0, 8, 6, 0, 2, 0, 10]
+C:8965	0	excluded	[4, 0, 4, 4, 0, 4, 0]
+C:8965	3	excluded	[4, 0, 4, 4, 0, 4, 0]
+C:8995	0	open	miss
+C:9153	3	excluded	[2, 0, 6, 8, 0, 20]
+C:9210	0	excluded	[2, 0, 4, 6, 0]
+C:9210	3	excluded	[2, 0, 4, 6, 0]
+C:9214	0	excluded	[0, 2, 2, 0, 4, 0]
+C:9214	3	excluded	[0, 2, 2, 0, 4, 0]
+C:9306	0	no result	[1, 0, 0, 2, 5]
+C:9306	3	no result	[1, 0, 0, 2, 5]
+C:9398	0	excluded	[0, 2, 0, 4, 6, 0]
+C:9398	3	excluded	[0, 2, 0, 4, 6, 0]
+C:9412	0	no result	[16, 16, 24]
+C:9412	3	no result	[16, 16, 24]
+C:9416	0	excluded	[6, 2, 3, 0, 10, 0]
+C:9416	3	excluded	[6, 2, 3, 0, 10, 0]
+C:9426	0	excluded	[4, 2, 4, 0, 4, 0]
+C:9426	3	excluded	[4, 2, 4, 0, 4, 0]
+C:9488	0	open	miss
+C:9488	3	open	miss
+C:9522	0	excluded	[1, 1, 0, 0, 0, 1, 0]
+C:9522	3	excluded	[1, 1, 0, 0, 0, 1, 0]
+C:9527	0	excluded	[0, 0, 2, 2, 6, 0]
+C:9527	3	excluded	[0, 0, 2, 2, 6, 0]
+C:9547	0	excluded	[0, 4, 4, 4, 0]
+C:9547	3	excluded	[0, 4, 4, 4, 0]
+C:9577	0	excluded	[2, 4, 0, 6, 0]
+C:9577	3	excluded	[2, 4, 0, 6, 0]
+C:9613	0	excluded	[8, 4, 12, 20, 16, 0]
+C:9613	3	excluded	[8, 4, 12, 20, 16, 0]
+C:9724	0	excluded	[2, 1, 0, 0, 4, 0]
+C:9724	3	excluded	[2, 1, 0, 0, 4, 0]
+C:9745	0	excluded	[0, 2, 2, 0, 4, 0]
+C:9745	3	excluded	[0, 2, 2, 0, 4, 0]
+C:9778	0	excluded	[4, 4, 4, 0]
+C:9778	3	excluded	[4, 4, 4, 0]
+C:9816	0	excluded	[1, 1, 2, 0]
+C:9816	3	excluded	[1, 1, 2, 0]
+C:9904	0	excluded	[0, 2, 2, 6, 0]
+C:9904	3	excluded	[0, 2, 2, 6, 0]
+C:9910	0	excluded	[0, 2, 0, 2, 6, 0]
+C:9910	3	excluded	[0, 2, 0, 2, 6, 0]
+C:9923	0	excluded	[2, 2, 2, 0]
+C:9923	3	excluded	[2, 2, 2, 0]
+C:9981	0	excluded	[2, 1, 0, 5, 0]
+C:9981	3	excluded	[2, 1, 0, 5, 0]
+A:237	any	open	miss
+A:570	any	no result	[8, 8, 16, 0, 12]
+A:780	any	open	miss
+A:930	any	no result	[0, 4, 0, 4, 4]
+A:1192	any	no result	[2, 2, 2]
+A:1244	any	open	miss
+A:1507	any	no result	[4, 4, 0, 2, 0]
+A:1544	any	open	miss
+A:1813	any	no result	[2, 0, 0, 3, 1]
+A:2105	any	no result	[0, 2, 0, 1, 2]
+A:2220	any	open	miss
+A:2242	any	no result	[42, 0, 21, 0, 21]
+A:2321	any	no result	[2, 4, 4]
+A:2506	any	no result	[2, 4, 4, 0]
+A:2546	any	open	miss
+A:2568	any	no result	[5, 0, 4, 6, 0]
+A:2765	any	no result	[4, 4, 0, 0, 6]
+A:2812	any	no result	[0, 0, 2, 4, 6]
+A:2849	any	open	miss
+A:2855	any	no result	[2, 1, 2, 0, 0]
+A:2871	any	no result	[864, 576, 432, 0, 816]
+A:2893	any	no result	[2, 2, 0, 2]
+A:3044	any	open	miss
+A:3081	any	open	miss
+A:3129	any	no result	[150, 4650, 0, 2400, 1350]
+A:3199	any	no result	[12, 56, 48, 32]
+A:3304	any	open	miss
+A:3345	any	open	two
+A:3645	any	no result	[15, 33, 12]
+A:3791	any	open	miss
+A:4020	any	no result	[0, 9, 2, 5, 12]
+A:4196	any	open	miss
+A:4374	any	no result	[48, 192, 0, 480, 720]
+A:4745	any	open	miss
+A:5016	any	no result	[42, 0, 30, 48, 0]
+A:5025	any	no result	[0, 8, 8, 2, 4]
+A:5078	any	no result	[0, 10, 2, 16, 22]
+A:5246	any	open	two
+A:5437	any	no result	[24, 8, 8]
+A:5522	any	no result	[48, 0, 84, 60]
+A:5577	any	open	miss
+A:5601	any	no result	[0, 2, 4, 1]
+A:5832	any	no result	[0, 2, 0, 6, 8]
+A:5833	any	no result	[2, 0, 0, 2, 2]
+A:6059	any	open	miss
+A:6248	any	no result	[4, 1, 0, 0, 2]
+A:6395	any	open	miss
+A:6459	any	open	miss
+A:6516	any	no result	[24, 4, 28, 4, 28]
+A:6581	any	open	miss
+A:6760	any	no result	[4, 8, 8, 0]
+A:7504	any	no result	[0, 96, 8, 0, 56]
+A:7513	any	no result	[0, 22, 4, 2, 6]
+A:7843	any	open	miss
+A:7888	any	no result	[2, 4, 2]
+A:8103	any	no result	[1, 1, 0, 2]
+A:8441	any	open	miss
+A:8822	any	open	miss
+A:8868	any	no result	[128, 64, 32]
+A:8956	any	no result	[1, 0, 2, 7]
+A:9015	any	no result	[0, 16, 16, 8]
+A:9061	any	open	miss
+A:9208	any	no result	[0, 2, 10, 16, 0]
+A:9254	any	open	miss
+A:9342	any	no result	[5, 0, 3, 0, 1]
+A:9410	any	open	miss
+A:9494	any	no result	[0, 30, 60, 150, 60]
+A:9645	any	open	miss
+A:9747	any	open	miss
+A:9753	any	open	miss
+A:9777	any	open	miss
+A:9811	any	open	two
+A:9820	any	no result	[0, 585, 225, 720, 675]
+A:9924	any	no result	[168, 192, 120]
+A:10010	any	open	miss
+A:10041	any	open	miss
+A:10071	any	no result	[0, 4, 8, 0, 10]
+A:10307	any	open	two
+A:10334	any	no result	[6, 12, 2, 0, 1]
+A:10342	any	open	miss
+A:10435	any	open	miss
+A:10495	any	open	miss
+A:10634	any	open	miss
+A:10646	any	open	miss
+A:10682	any	no result	[2112, 0, 1760, 2464, 704]
+A:10709	any	open	miss
+A:10830	any	open	miss
+A:10931	any	open	miss
+A:11022	any	open	miss
+A:11281	any	open	miss
+A:11524	any	open	miss
+A:11754	any	open	miss
+A:11761	any	no result	[40, 8, 72, 32, 0]
+A:11765	any	open	miss
+A:11806	any	no result	[0, 2, 2, 2, 0]
+A:11834	any	open	miss
+A:11836	any	no result	[0, 2, 3, 0, 1]
+A:11898	any	no result	[2, 2, 1, 0]
+A:11989	any	open	miss
+A:12243	any	open	miss
+A:12311	any	no result	[4, 14, 12]
+A:12338	any	no result	[8, 2, 20, 4]
+A:12354	any	no result	[0, 4, 0, 6, 4]
+A:12633	any	no result	[3, 0, 3, 6]
+A:12698	any	open	miss
+A:12755	any	no result	[0, 4, 2, 8]
+A:12813	any	no result	[252, 552, 432, 84, 396]
+A:12934	any	no result	[1, 0, 0, 2, 2]
+A:13147	any	open	miss
+A:13159	any	no result	[0, 0, 6, 18, 24]
+A:13218	any	no result	[2, 4, 6, 0]
+A:13592	any	open	miss
+A:13614	any	no result	[20, 12, 4, 0, 0]
+A:13803	any	no result	[0, 16, 16, 0, 16]
+A:13863	any	open	miss
+A:13973	any	no result	[24, 24, 0, 12, 12]
+A:14010	any	open	miss
+A:14128	any	no result	[4, 0, 0, 4, 6]
+A:14276	any	no result	[0, 4, 16, 0, 4]
+A:14365	any	open	miss
+A:14369	any	no result	[8, 0, 4, 14]
+A:14371	any	no result	[16, 24, 16]
+A:14385	any	no result	[0, 0, 2, 2, 1]
+A:14483	any	no result	[72, 36, 36, 36]
+A:14562	any	open	miss
+A:14852	any	no result	[27, 18, 36]
+A:15162	any	no result	[2, 2, 2]
+A:15205	any	no result	[0, 142, 14, 78, 32]
+A:15544	any	no result	[30, 6, 24]
+A:15809	any	no result	[0, 4, 4, 2, 0]
+A:15975	any	open	miss
+A:16327	any	open	miss
+A:16464	any	open	miss
+A:16541	any	no result	[4, 4, 0, 8]
+A:16778	any	no result	[18, 6, 9, 6, 9]
+A:16824	any	no result	[1, 5, 4, 0, 0]
+A:16830	any	no result	[8, 6, 2, 0, 0]
+A:17045	any	no result	[40, 32, 40, 8]
+A:17159	any	open	miss
+A:17197	any	no result	[24, 12, 0, 0, 12]
+A:17231	any	no result	[0, 0, 2, 8, 12]
+A:17325	any	no result	[99225, 99225, 238140, 198450, 59535]
+A:17370	any	no result	[4, 0, 4, 8]
+A:17473	any	open	miss
+A:17618	any	open	miss
+A:17688	any	open	miss
+A:18078	any	open	two
+A:18316	any	no result	[64, 128, 128, 192, 0]
+A:18624	any	open	miss
+A:18771	any	open	miss
+A:18813	any	open	miss
+A:18844	any	open	miss
+A:18949	any	no result	[1, 0, 1, 2]
+A:18985	any	open	miss
+A:19158	any	no result	[0, 8, 2, 4, 0]
+A:19525	any	no result	[9, 3, 0, 3, 0]
+A:19526	any	no result	[2, 0, 0, 2, 1]
+A:19660	any	open	miss
+A:19881	any	open	miss
+A:19888	any	open	miss
+A:19945	any	open	miss
+B:865	any	no result	[0, 0, 1, 1, 1]
+B:1041	any	no result	[1, 1, 1, 0, 0]
+B:1210	any	no result	[0, 0, 1, 1, 1]
+B:2220	any	open	miss
+B:3038	any	open	miss
+B:3078	any	no result	[1, 1, 1]
+B:3222	any	no result	[1, 1, 1, 0]
+B:3260	any	no result	[0, 1, 1, 1, 0]
+B:3269	any	no result	[0, 1, 1, 1, 0]
+B:3301	any	no result	[2, 1, 1]
+B:3949	any	no result	[1, 1, 1, 0]
+B:4354	any	no result	[2, 3, 2, 1, 0]
+B:4607	any	no result	[1, 1, 2]
+B:4916	any	open	miss
+B:5862	any	no result	[0, 1, 1, 1]
+B:5953	any	no result	[1, 1, 2, 0]
+B:6062	any	open	miss
+B:6126	any	no result	[2, 1, 1]
+B:6366	any	no result	[1, 0, 1, 1, 0]
+B:6392	any	no result	[2, 2, 2, 2]
+B:6724	any	no result	[0, 1, 1, 1]
+B:6833	any	no result	[4, 4, 0, 2, 2]
+B:8378	any	no result	[1, 2, 1, 0]
+B:8466	any	no result	[1, 0, 2, 1]
+B:8718	any	no result	[0, 1, 1, 1]
+B:9539	any	no result	[1, 1, 1]
+B:10407	any	no result	[1, 0, 2, 1, 0]
+B:11162	any	no result	[1, 1, 0, 1]
+B:11206	any	no result	[0, 1, 0, 1, 1]
+B:11618	any	open	miss
+B:11981	any	no result	[1, 1, 2, 2, 0]
+B:12319	any	open	miss
+B:12712	any	open	miss
+B:13926	any	no result	[2, 1, 1]
+B:14030	any	no result	[0, 2, 1, 0, 1]
+B:14661	any	no result	[0, 2, 2, 1, 1]
+B:14790	any	no result	[0, 1, 0, 1, 1]
+B:15101	any	no result	[2, 0, 0, 1, 1]
+B:15519	any	open	miss
+B:16584	any	no result	[2, 1, 1]
+B:17102	any	no result	[0, 1, 0, 1, 2]
+B:17215	any	no result	[2, 1, 0, 0, 1]
+B:17342	any	open	miss
+B:17797	any	open	miss
+B:17851	any	no result	[1, 0, 1, 1]
+B:17954	any	no result	[0, 0, 1, 1, 1]
+B:17993	any	no result	[1, 1, 1]
+B:18373	any	no result	[1, 1, 1, 0, 0]
+B:18533	any	no result	[1, 0, 2, 1]
+B:18626	any	no result	[1, 0, 1, 0, 1]
+B:19381	any	open	miss
+B:19433	any	no result	[1, 1, 1, 0, 0]
+C:30	any	no result	[8, 8, 4]
+C:31	any	no result	[1, 1, 1]
+C:639	any	no result	[1, 0, 1, 0, 2]
+C:653	any	open	miss
+C:700	any	no result	[6, 8, 4, 8, 0]
+C:762	any	no result	[4, 0, 2, 8, 0]
+C:964	any	no result	[4, 6, 0, 4, 0]
+C:1496	any	open	miss
+C:1561	any	no result	[36, 120, 72, 96, 0]
+C:1579	any	open	miss
+C:1755	any	no result	[0, 2, 4, 8, 4]
+C:1794	any	no result	[16, 8, 8]
+C:2288	any	no result	[8, 0, 8, 0, 4]
+C:2426	any	no result	[0, 36, 12, 24]
+C:2450	any	no result	[1, 0, 1, 1, 3]
+C:2521	any	open	miss
+C:2645	any	no result	[16, 0, 16, 24]
+C:2780	any	no result	[0, 8, 0, 8, 8]
+C:2915	any	no result	[2, 0, 0, 4, 1]
+C:2922	any	open	miss
+C:2927	any	no result	[4, 0, 4, 4]
+C:3002	any	no result	[1, 3, 2, 6]
+C:3021	any	open	two
+C:3031	any	no result	[0, 6, 8, 4, 0]
+C:3076	any	no result	[48, 32, 40, 24]
+C:3080	any	open	miss
+C:3103	any	no result	[36, 4, 0, 20, 24]
+C:3176	any	no result	[0, 0, 4, 2, 4]
+C:3243	any	open	miss
+C:3260	any	no result	[1, 2, 0, 0, 1]
+C:3274	any	no result	[4, 2, 0, 2, 0]
+C:3507	any	no result	[0, 32, 16, 32, 32]
+C:3594	any	open	miss
+C:3826	any	no result	[8, 12, 4]
+C:4244	any	no result	[4, 8, 0, 12, 0]
+C:4314	any	no result	[2, 0, 0, 1, 1]
+C:4432	any	open	miss
+C:4525	any	no result	[4, 8, 0, 0, 8]
+C:4546	any	no result	[0, 2, 0, 2, 1]
+C:4614	any	open	miss
+C:4726	any	no result	[0, 1, 4, 1, 9]
+C:4908	any	no result	[2, 0, 3, 1]
+C:4926	any	no result	[0, 1, 1, 2, 0]
+C:4933	any	open	miss
+C:4944	any	open	miss
+C:4968	any	no result	[0, 1, 2, 1, 0]
+C:4991	any	no result	[0, 1, 0, 4, 2]
+C:5004	any	open	miss
+C:5041	any	no result	[0, 6, 6, 6]
+C:5062	any	open	miss
+C:5072	any	no result	[4, 4, 4]
+C:5084	any	no result	[4, 8, 4]
+C:5375	any	open	miss
+C:5389	any	no result	[2, 2, 2, 0]
+C:5482	any	open	miss
+C:5484	any	no result	[8, 12, 8, 0]
+C:5633	any	no result	[0, 7, 20, 1, 4]
+C:5635	any	no result	[2, 5, 1]
+C:5838	any	no result	[0, 1, 1, 1]
+C:5869	any	no result	[4, 2, 5, 0, 0]
+C:5870	any	open	miss
+C:5884	any	no result	[0, 6, 12, 12, 0]
+C:6084	any	no result	[4, 2, 4, 0]
+C:6167	any	no result	[6, 6, 3, 0]
+C:6491	any	open	miss
+C:6597	any	no result	[6, 0, 0, 4, 2]
+C:6628	any	open	miss
+C:6632	any	open	miss
+C:6673	any	no result	[0, 20, 12, 8, 4]
+C:6816	any	no result	[32, 192, 96, 128]
+C:7072	any	no result	[2, 0, 1, 2, 0]
+C:7462	any	no result	[2, 32, 20, 16, 8]
+C:7624	any	no result	[6, 4, 1]
+C:7654	any	no result	[4, 4, 0, 4]
+C:7836	any	no result	[16, 8, 8, 0, 16]
+C:7844	any	open	miss
+C:8073	any	open	miss
+C:8087	any	open	miss
+C:8340	any	no result	[1, 3, 2]
+C:8359	any	no result	[0, 30, 50, 0, 40]
+C:8367	any	no result	[12, 6, 12]
+C:8493	any	no result	[12, 4, 10]
+C:8509	any	no result	[8, 8, 4]
+C:8551	any	no result	[4, 4, 6, 6]
+C:8566	any	no result	[0, 3, 1, 17, 9]
+C:8965	any	open	miss
+C:8995	any	open	miss
+C:9214	any	open	miss
+C:9280	any	no result	[6, 2, 2, 0, 0]
+C:9306	any	no result	[1, 0, 0, 2, 5]
+C:9412	any	no result	[16, 16, 24]
+C:9426	any	open	miss
+C:9486	any	no result	[2, 4, 0, 4, 8]
+C:9547	any	open	miss
+C:9613	any	open	miss
+C:9778	any	open	two
+C:9984	any	open	miss
+C:9985	any	no result	[1, 0, 1, 2]
+E:172	any	no result	[1, 1, 2, 0, 0, 0, 2]
+E:173	any	no result	[0, 2, 4, 0, 4]
+E:175	any	open	stop:combos:3:2210
+E:176	any	no result	[9216, 156672, 59904, 103680, 124416, 23040]
+E:196	any	open	stop:combos:3:535
+E:218	any	no result	[0, 4, 2, 0, 0, 4, 0]
+E:224	any	no result	[2, 0, 4, 0, 2, 0, 0]
+E:234	any	open	stop:combos:3:2047
+E:287	any	no result	[2, 0, 0, 0, 1, 5, 0]
+E:310	any	open	miss
+E:342	any	open	stop:combos:3:622
+E:346	any	no result	[2, 4, 4, 0, 0]
+E:352	any	no result	[0, 8, 0, 0, 8, 16]
+E:363	any	no result	[0, 0, 0, 2, 2, 2]
+E:415	any	no result	[24, 0, 24, 0, 8, 8]
+E:459	any	no result	[0, 6, 2, 3, 0, 2]
+E:517	any	no result	[36, 0, 0, 36, 0, 72, 72]
+E:539	any	open	miss
+E:560	any	open	stop:combos:3:897
+E:583	any	open	miss
+E:588	any	no result	[1, 0, 2, 0, 2, 2, 0]
+E:590	any	open	stop:combos:3:2784
+E:604	any	open	miss
+E:611	any	open	stop:combos:3:6924
+E:632	any	no result	[4, 0, 0, 2, 0, 4]
+E:637	any	no result	[0, 0, 4, 4, 0, 6, 0]
+E:638	any	open	miss
+E:642	any	open	stop:combos:3:13803
+E:669	any	open	miss
+E:671	any	no result	[3, 9, 9, 6]
+E:676	any	no result	[16, 12, 4, 0]
+E:690	any	open	stop:combos:3:7322
+E:715	any	no result	[0, 0, 0, 12, 0, 24, 36]
+E:760	any	open	miss
+E:775	any	open	stop:combos:3:666
+E:788	any	open	miss
+E:822	any	open	stop:combos:3:18609
+E:834	any	no result	[0, 1, 1, 2, 0]
+E:860	any	open	stop:combos:2:688
+E:869	any	no result	[0, 96, 48, 80, 64, 0]
+E:895	any	open	miss
+E:896	any	no result	[0, 2, 2, 2]
+E:905	any	open	stop:combos:3:1543
+E:923	any	open	miss
+E:926	any	open	miss
+E:991	any	no result	[0, 110, 100, 55, 35, 0, 70]
+E:995	any	no result	[0, 0, 0, 8, 24, 20, 0]
+E:1039	any	no result	[1, 2, 0, 1]
+E:1069	any	no result	[0, 2, 0, 2, 2, 0]
+E:1077	any	no result	[2, 0, 2, 0, 0, 2, 2]
+E:1082	any	no result	[64, 96, 96, 0, 0, 32]
+E:1112	any	open	miss
+E:1144	any	open	miss
+E:1158	any	no result	[2, 0, 2, 0, 2, 0]
+E:1169	any	no result	[0, 104, 0, 8, 48, 32]
+E:1171	any	no result	[8, 8, 0, 16, 8]
+E:1226	any	open	stop:combos:3:566
+E:1245	any	no result	[20, 22, 4, 0, 28]
+E:1246	any	no result	[2, 0, 0, 2, 2]
+E:1253	any	open	stop:combos:3:2029
+E:1266	any	open	miss
+E:1291	any	open	stop:combos:3:17301
+E:1292	any	no result	[0, 1, 2, 0, 3, 0]
+E:1326	any	no result	[12, 4, 0, 0, 12, 32, 4]
+E:1327	any	open	miss
+E:1410	any	open	miss
+E:1422	any	open	stop:combos:3:20312
+E:1425	any	open	miss
+E:1432	any	no result	[2, 3, 4, 0, 0]
+E:1435	any	no result	[240, 1440, 720, 0, 1920]
+E:1436	any	no result	[0, 48, 16, 16, 32, 32]
+E:1438	any	open	miss
+E:1447	any	open	stop:combos:3:3993
+E:1505	any	no result	[48, 0, 64, 48, 80, 0]
+E:1520	any	open	miss
+E:1528	any	open	stop:combos:3:4466
+E:1529	any	no result	[4, 24, 0, 10, 0, 0, 16]
+E:1551	any	no result	[32, 16, 96, 48, 0, 128, 0]
+E:1559	any	open	stop:combos:3:5830
+E:1566	any	no result	[704, 1056, 2816, 0, 1232]
+E:1590	any	no result	[4, 0, 12, 8]
+E:1592	any	no result	[12, 0, 0, 0, 12, 0, 6]
+E:1604	any	no result	[2, 1, 3, 0, 0]
+E:1623	any	open	miss
+E:1689	any	no result	[36, 24, 32, 0, 8, 0]
+E:1709	any	no result	[0, 2, 0, 0, 4, 0, 2]
+E:1725	any	no result	[0, 2, 0, 0, 6, 4, 0]
+E:1731	any	open	miss
+E:1749	any	open	stop:combos:2:550
+E:1753	any	no result	[12, 16, 0, 4]
+E:1756	any	no result	[1, 6, 3, 0, 0, 1, 0]
+E:1792	any	open	miss
+E:1815	any	no result	[4, 0, 2, 8, 4, 0]
+E:1824	any	open	stop:combos:3:2599
+E:1834	any	open	stop:combos:3:2177
+E:1912	any	no result	[2, 4, 0, 0, 4, 0]
+E:1941	any	no result	[5, 4, 0, 0, 2, 0, 0]
+E:1952	any	open	stop:combos:3:1314
+E:1992	any	no result	[4, 2, 0, 0, 2, 0, 0]
+E:2044	any	open	miss
+E:2063	any	no result	[2, 0, 8, 2, 2]
+E:2073	any	open	miss
+E:2082	any	open	miss
+E:2089	any	open	miss
+E:2090	any	open	stop:combos:3:8568
+E:2097	any	no result	[4, 8, 0, 24, 32]
+E:2169	any	open	miss
+E:2171	any	no result	[8, 0, 4, 2, 0, 2]
+E:2195	any	open	miss
+E:2199	any	no result	[16, 8, 12, 8, 12]
+E:2223	any	no result	[0, 4, 0, 2, 2]
+E:2224	any	no result	[0, 2, 0, 2, 0, 2]
+E:2228	any	open	miss
+E:2246	any	no result	[2, 4, 2, 0]
+E:2268	any	no result	[0, 0, 6, 12, 12, 12, 0]
+E:2272	any	open	stop:combos:3:14755
+E:2277	any	no result	[0, 3, 1, 0, 0, 5]
+E:2288	any	no result	[4, 18, 6, 2]
+E:2289	any	no result	[3, 2, 0, 0, 0, 4]
+E:2312	any	no result	[0, 0, 8, 8, 16]
+E:2338	any	no result	[2, 0, 6, 12, 2, 12]
+E:2381	any	open	stop:combos:3:2127
+E:2408	any	open	miss
+E:2411	any	no result	[0, 0, 0, 4, 0, 6, 4]
+E:2425	any	no result	[4, 0, 4, 6, 0]
+E:2459	any	open	miss
+E:2474	any	open	stop:combos:3:549
+E:2476	any	open	stop:combos:3:28327
+E:2481	any	no result	[6, 7, 9, 4, 6]
+E:2488	any	no result	[6, 10, 10, 8, 0]
+E:2489	any	no result	[3, 0, 3, 6, 9, 0]
+E:2526	any	open	miss
+E:2527	any	open	miss
+E:2531	any	no result	[8, 8, 16, 8, 8, 0]
+E:2562	any	no result	[24, 36, 18, 0, 6, 6, 0]
+E:2582	any	no result	[0, 3, 3, 3, 0]
+E:2607	any	no result	[0, 4, 12, 10]
+E:2619	any	open	miss
+E:2633	any	no result	[0, 0, 4, 0, 2, 8]
+E:2687	any	no result	[2, 2, 0, 2]
+E:2702	any	no result	[2, 0, 2, 0, 4, 0, 2]
+E:2727	any	no result	[4, 0, 8, 2, 0, 8, 0]
+E:2731	any	no result	[24, 0, 24, 24, 0, 0]
+E:2752	any	open	stop:combos:3:529
+E:2820	any	open	miss
+E:2821	any	no result	[4, 0, 0, 0, 4, 0, 2]
+E:2823	any	no result	[0, 12, 4, 12, 0, 0, 8]
+E:2827	any	no result	[0, 7, 16, 0, 1, 4]
+E:2830	any	no result	[0, 2688, 2496, 0, 576, 960, 0]
+E:2849	any	open	stop:combos:3:1780
+E:2865	any	no result	[0, 0, 1, 1, 2, 0]
+E:2876	any	open	miss
+E:2897	any	open	miss
+E:2912	any	open	miss
+E:2914	any	no result	[4, 0, 0, 12, 12, 4]
+E:2915	any	no result	[4, 2, 0, 4]
+E:2948	any	open	miss
+E:2957	any	open	miss
+E:2960	any	no result	[8, 12, 0, 0, 4, 0]
+E:2980	any	no result	[0, 4, 2, 1, 0]
+E:3009	any	open	stop:combos:3:1678
+E:3046	any	open	stop:combos:3:1032
+E:3078	any	no result	[16, 24, 0, 16]
+E:3107	any	no result	[0, 0, 8, 4, 4]
+E:3143	any	no result	[0, 10, 12, 4, 0, 0, 0]
+E:3178	any	no result	[1, 2, 1, 0, 0]
+E:3204	any	open	miss
+E:3230	any	open	miss
+E:3241	any	no result	[0, 48, 0, 40, 8, 12]
+E:3267	any	no result	[0, 0, 0, 4, 0, 2, 2]
+E:3271	any	no result	[16, 48, 8, 24, 0, 0, 56]
+E:3273	any	open	miss
+E:3277	any	open	miss
+E:3288	any	open	stop:combos:3:9754
+E:3310	any	no result	[6, 8, 0, 0, 0, 0, 4]
+E:3316	any	no result	[4, 0, 2, 4, 12]
+E:3323	any	open	stop:combos:3:5039
+E:3353	any	no result	[12, 0, 0, 8, 2]
+E:3367	any	open	miss
+E:3376	any	no result	[96, 0, 96, 12, 72, 48]
+E:3384	any	no result	[2, 2, 0, 0, 0, 4]
+E:3412	any	no result	[10, 0, 2, 0, 4, 0, 4]
+E:3427	any	no result	[0, 12, 18, 6, 0, 8, 16]
+E:3443	any	no result	[48, 24, 32, 0, 0, 16]
+E:3498	any	no result	[0, 24, 0, 12, 12, 0, 0]
+E:3502	any	no result	[6, 6, 6, 6]
+E:3519	any	open	miss
+E:3537	any	no result	[8, 0, 6, 10, 0, 0]
+E:3546	any	open	miss
+E:3551	any	open	miss
+E:3566	any	no result	[2, 0, 4, 4, 6]
+E:3582	any	open	miss
+E:3605	any	open	miss
+E:3628	any	no result	[0, 1, 0, 2, 0, 0, 2]
+E:3632	any	no result	[0, 0, 0, 4, 16, 12]
+E:3643	any	no result	[0, 4, 3, 1, 0, 0, 0]
+E:3671	any	no result	[0, 2, 0, 0, 1, 2, 0]
+E:3697	any	open	stop:combos:3:15855
+E:3719	any	open	miss
+E:3740	any	open	stop:combos:2:680
+E:3786	any	open	miss
+E:3802	any	open	miss
+E:3803	any	no result	[5, 2, 0, 4]
+E:3804	any	no result	[1, 0, 0, 2, 1, 0]
+E:3835	any	open	stop:combos:2:733
+E:3853	any	no result	[0, 8, 0, 0, 0, 16, 4]
+E:3859	any	open	miss
+E:3886	any	open	stop:combos:3:742
+E:3910	any	no result	[16, 0, 0, 24, 0, 16, 64]
+E:3939	any	no result	[2, 0, 0, 4, 2]
+E:3947	any	open	miss
+E:3954	any	open	miss
+E:3960	any	no result	[2, 3, 0, 0, 1, 0]
+E:3977	any	no result	[12, 0, 0, 8, 8, 0, 0]
+E:3985	any	no result	[52, 0, 28, 32, 44]
+E:4042	any	open	stop:combos:3:1433
+E:4048	any	open	stop:combos:3:6431
+E:4053	any	no result	[4, 8, 4, 12, 0, 6]
+E:4077	any	no result	[4, 4, 0, 2, 10]
+E:4093	any	no result	[9, 19, 8, 6]
+E:4099	any	no result	[24, 32, 0, 8, 0, 16]
+E:4122	any	no result	[2, 0, 2, 0, 0, 0, 2]
+E:4125	any	no result	[6, 0, 0, 0, 0, 8, 4]
+E:4140	any	no result	[0, 0, 24, 0, 8, 12, 8]
+E:4171	any	open	stop:combos:3:1734
+E:4177	any	no result	[2, 0, 8, 4, 0, 2]
+E:4240	any	no result	[2, 2, 0, 14, 8, 0]
+E:4241	any	open	miss
+E:4248	any	no result	[0, 1, 2, 1]
+E:4251	any	open	miss
+E:4300	any	open	miss
+E:4352	any	no result	[4, 0, 5, 2]
+E:4388	any	no result	[130, 60, 0, 30, 140, 0]
+E:4411	any	no result	[36, 72, 36, 72, 0]
+E:4414	any	no result	[1, 0, 4, 0, 2, 2, 0]
+E:4433	any	no result	[0, 12, 12, 12]
+E:4438	any	open	miss
+E:4449	any	no result	[0, 0, 0, 50, 100, 40, 70]
+E:4454	any	no result	[14, 6, 6, 0, 2, 24]
+E:4475	any	open	miss
+E:4515	any	open	miss
+E:4521	any	open	stop:combos:3:1918
+E:4635	any	no result	[0, 48, 8, 52, 28, 0]
+E:4679	any	open	miss
+E:4694	any	open	miss
+E:4707	any	open	stop:combos:3:3177
+E:4730	any	no result	[4, 4, 2, 0, 10, 0, 2]
+E:4732	any	no result	[15, 0, 18, 12, 18]
+E:4746	any	open	miss
+E:4755	any	open	miss
+E:4781	any	no result	[4, 0, 16, 8, 8, 0]
+E:4840	any	no result	[8, 16, 8, 12, 0]
+E:4844	any	open	miss
+E:4872	any	no result	[16, 8, 0, 4, 0, 0]
+E:4898	any	no result	[0, 6, 8, 2, 4]
+E:4916	any	no result	[2, 2, 3, 1, 0]
+E:4917	any	open	miss
+E:4918	any	no result	[2, 4, 0, 4]
+E:4919	any	open	miss
+E:4960	any	open	miss
+E:4977	any	no result	[0, 2, 0, 1, 1, 0]
+E:4985	any	no result	[2, 6, 0, 8]
+E:4988	any	open	miss
+E:5007	any	no result	[0, 0, 2, 4, 0, 4]
+E:5013	any	no result	[3, 2, 0, 1, 0]
+E:5036	any	no result	[0, 36, 0, 30, 12, 12]
+E:5042	any	no result	[1, 6, 2, 0, 6]
+E:5072	any	no result	[0, 6, 4, 0, 4]
+E:5084	any	open	stop:combos:3:1168
+E:5089	any	no result	[120, 0, 0, 12, 156, 24, 96]
+E:5101	any	open	stop:combos:3:1505
+E:5112	any	no result	[8, 0, 6, 6, 4, 0]
+E:5116	any	no result	[4, 0, 0, 6, 4]
+E:5154	any	open	miss
+E:5171	any	open	miss
+E:5184	any	open	miss
+E:5188	any	open	miss
+E:5200	any	open	stop:combos:3:1690
+E:5202	any	no result	[64, 24, 40, 32, 0]
+E:5205	any	no result	[0, 0, 4, 12, 16, 24]
+E:5213	any	no result	[0, 4, 0, 8, 8]
+E:5231	any	open	miss
+E:5233	any	no result	[0, 6, 0, 0, 4, 2, 4]
+E:5239	any	no result	[32, 16, 0, 32, 0, 0, 48]
+E:5241	any	no result	[8, 6, 4, 4]
+E:5277	any	open	stop:combos:3:912
+E:5293	any	open	miss
+E:5330	any	no result	[0, 4, 8, 0, 12, 16, 0]
+E:5340	any	no result	[0, 1, 2, 2]
+E:5346	any	no result	[3, 0, 0, 1, 1]
+E:5363	any	no result	[0, 0, 20, 0, 10, 30, 0]
+E:5396	any	no result	[8, 0, 0, 16, 16, 0, 16]
+E:5405	any	open	stop:combos:2:852
+E:5417	any	no result	[2, 2, 3, 0]
+E:5463	any	open	stop:combos:3:809
+E:5504	any	open	stop:combos:3:6917
+E:5517	any	open	miss
+E:5544	any	open	stop:combos:3:3688
+E:5549	any	open	miss
+E:5556	any	no result	[0, 4, 0, 2, 2, 0]
+E:5587	any	no result	[2, 0, 0, 2, 4, 0, 0]
+E:5601	any	no result	[0, 0, 0, 2, 4, 6, 0]
+E:5657	any	no result	[8, 24, 24, 0, 8, 8, 0]
+E:5661	any	no result	[0, 0, 2, 6, 4, 0, 0]
+E:5673	any	no result	[8, 16, 32, 0, 24]
+E:5695	any	open	miss
+E:5702	any	open	miss
+E:5732	any	no result	[6, 0, 0, 0, 4, 4, 0]
+E:5759	any	no result	[0, 0, 4, 0, 0, 4, 4]
+E:5776	any	no result	[1344, 0, 192, 2304, 1920]
+E:5785	any	no result	[0, 0, 0, 4, 2, 4, 0]
+E:5787	any	open	miss
+E:5789	any	no result	[24, 16, 48, 24, 8]
+E:5911	any	open	miss
+E:5918	any	open	stop:combos:3:1760
+E:5920	any	no result	[0, 0, 34, 28, 10, 40]
+E:5927	any	open	stop:combos:3:555
+E:5947	any	no result	[2, 1, 0, 0, 0, 1]
+E:5948	any	no result	[0, 2, 0, 1, 2, 0, 0]
+E:5950	any	open	miss
+E:5951	any	no result	[1408, 0, 640, 1216, 0, 0, 128]
+E:5972	any	open	miss
+E:5981	any	open	stop:combos:3:731
+E:5982	any	no result	[0, 0, 0, 1, 0, 2, 3]
+E:5988	any	no result	[4, 3, 0, 0, 0, 2]
+E:6028	any	no result	[72, 0, 48, 16, 48, 8, 8]
+E:6058	any	open	miss
+E:6070	any	open	miss
+E:6072	any	no result	[512, 384, 192, 640]
+E:6083	any	open	stop:combos:3:5173
+E:6086	any	open	stop:combos:3:887
+E:6098	any	no result	[0, 4, 4, 4]
+E:6099	any	no result	[0, 0, 3, 4, 1, 5]
+E:6107	any	no result	[0, 2, 2, 0, 1, 0]
+E:6114	any	no result	[2, 0, 0, 4, 4]
+E:6117	any	no result	[8, 24, 40, 16]
+E:6126	any	open	miss
+E:6153	any	no result	[8, 0, 0, 4, 4]
+E:6187	any	no result	[0, 3, 3, 6, 0, 0, 0]
+E:6193	any	no result	[2, 2, 0, 0, 2]
+E:6195	any	open	stop:combos:3:503
+E:6209	any	open	miss
+E:6235	any	open	miss
+E:6236	any	no result	[80, 0, 0, 80, 40, 40, 0]
+E:6252	any	open	stop:combos:3:4152
+E:6269	any	open	miss
+E:6280	any	open	miss
+E:6306	any	open	stop:combos:3:17377
+E:6311	any	no result	[48, 16, 56, 0, 64]
+E:6340	any	no result	[1, 2, 0, 3, 0, 0]
+E:6372	any	open	stop:combos:3:502
+E:6385	any	no result	[16, 24, 0, 40, 40]
+E:6445	any	no result	[42, 30, 66, 0, 48, 30]
+E:6472	any	open	miss
+E:6496	any	no result	[0, 12, 6, 2, 6, 1]
+E:6508	any	no result	[4, 0, 2, 0, 3]
+E:6525	any	no result	[0, 16, 0, 16, 32, 48]
+E:6567	any	open	stop:combos:3:836
+E:6569	any	no result	[0, 2, 0, 0, 3, 0, 1]
+E:6610	any	no result	[0, 8, 8, 8, 16, 0]
+E:6628	any	no result	[20, 0, 20, 20, 20, 0]
+E:6649	any	no result	[8, 12, 12, 0, 4]
+E:6662	any	no result	[6, 2, 0, 0, 1, 3, 0]
+E:6666	any	no result	[4, 0, 0, 2, 0, 2, 0]
+E:6677	any	open	miss
+E:6685	any	open	miss
+E:6705	any	no result	[2, 1, 2, 0, 0, 4]
+E:6774	any	no result	[2, 0, 2, 0, 0, 2]
+E:6789	any	open	stop:combos:3:3149
+E:6798	any	no result	[288, 192, 384, 96]
+E:6824	any	no result	[4, 8, 0, 8, 8]
+E:6828	any	open	miss
+E:6841	any	open	stop:combos:3:1014
+E:6848	any	no result	[1, 3, 2, 6]
+E:6860	any	open	miss
+E:6902	any	no result	[16, 24, 0, 0, 24, 0, 28]
+E:6905	any	open	miss
+E:6910	any	open	stop:combos:3:740
+E:6932	any	no result	[160, 0, 56, 24, 64, 44, 0]
+E:6973	any	no result	[0, 2, 1, 0, 0, 2]
+E:6981	any	no result	[4, 2, 0, 2]
+E:7016	any	no result	[0, 0, 2, 3, 1]
+E:7018	any	no result	[1, 0, 0, 0, 3, 1, 1]
+E:7020	any	no result	[48, 24, 0, 8, 64, 8, 0]
+E:7027	any	no result	[64, 8, 0, 0, 0, 72, 96]
+E:7034	any	no result	[6, 0, 0, 0, 4, 0, 2]
+E:7041	any	open	miss
+E:7081	any	open	miss
+E:7128	any	no result	[8, 0, 4, 6, 0, 0]
+E:7136	any	no result	[1, 3, 0, 2, 3, 4]
+E:7176	any	open	miss
+E:7196	any	open	stop:combos:3:5855
+E:7220	any	no result	[2, 0, 0, 0, 0, 2, 4]
+E:7224	any	open	miss
+E:7258	any	no result	[32, 64, 0, 0, 32, 16]
+E:7260	any	no result	[18, 6, 18, 12, 0]
+E:7282	any	no result	[2, 0, 0, 8, 4, 0]
+E:7332	any	open	stop:combos:3:1235
+E:7348	any	no result	[0, 0, 0, 8, 10, 6]
+E:7351	any	no result	[8, 0, 2, 0, 0, 0, 4]
+E:7361	any	no result	[2, 0, 0, 5, 0, 4, 0]
+E:7362	any	no result	[32, 0, 16, 32, 0, 0]
+E:7364	any	no result	[8, 8, 8, 16, 0, 4, 0]
+E:7407	any	open	miss
+E:7409	any	open	stop:combos:3:695
+E:7434	any	open	miss
+E:7435	any	open	stop:combos:2:520
+E:7455	any	no result	[16, 0, 32, 0, 32, 16]
+E:7470	any	no result	[0, 0, 4, 4, 0, 4]
+E:7490	any	open	miss
+E:7495	any	no result	[0, 3, 0, 1, 4, 0]
+E:7500	any	no result	[6, 3, 0, 0, 0, 12]
+E:7503	any	open	miss
+E:7508	any	open	miss
+E:7515	any	no result	[2, 0, 1, 4, 0]
+E:7541	any	no result	[0, 2, 1, 1, 0, 0]
+E:7555	any	no result	[0, 48, 16, 16, 16, 0]
+E:7560	any	no result	[2, 1, 0, 0, 2, 0]
+E:7568	any	no result	[20, 0, 12, 0, 12, 28]
+E:7571	any	open	miss
+E:7615	any	no result	[0, 6, 18, 1, 14]
+E:7672	any	open	miss
+E:7688	any	open	miss
+E:7701	any	no result	[20, 40, 0, 0, 40, 40]
+E:7707	any	no result	[2, 1, 0, 0, 2, 0]
+E:7722	any	no result	[0, 0, 2, 2, 2, 1, 0]
+E:7726	any	no result	[0, 128, 128, 0, 64, 32, 96]
+E:7767	any	no result	[0, 16, 0, 8, 24, 0]
+E:7769	any	no result	[1280, 0, 640, 320, 0, 640, 960]
+E:7800	any	no result	[0, 2, 1, 3]
+E:7806	any	no result	[2, 0, 6, 2]
+E:7826	any	no result	[8, 16, 0, 0, 16]
+E:7831	any	no result	[8, 12, 0, 8]
+E:7848	any	open	stop:combos:3:7571
+E:7850	any	no result	[0, 16, 8, 16, 32, 0]
+E:7892	any	open	miss
+E:7912	any	open	miss
+E:7914	any	no result	[24, 0, 8, 0, 16, 8, 0]
+E:7918	any	open	stop:combos:3:562
+E:7932	any	no result	[8, 24, 4, 24, 0]
+E:7934	any	no result	[0, 1, 0, 1, 0, 1]
+E:7939	any	open	stop:combos:3:792
+E:7946	any	no result	[8, 0, 8, 0, 4]
+E:7948	any	open	stop:combos:3:626
+E:7951	any	no result	[0, 4, 8, 8, 8, 8]
+E:8001	any	open	stop:combos:3:23465
+E:8065	any	no result	[512, 1408, 384, 0, 1536]
+E:8069	any	no result	[8, 24, 20, 0]
+E:8073	any	no result	[4, 0, 4, 8]
+E:8115	any	no result	[2, 0, 2, 2, 0]
+E:8117	any	open	stop:combos:3:1275
+E:8195	any	no result	[2, 4, 0, 14, 0, 8]
+E:8199	any	no result	[4, 0, 2, 2, 6, 0]
+E:8207	any	no result	[0, 0, 2, 0, 2, 0, 2]
+E:8223	any	no result	[0, 4, 0, 10, 12, 0]
+E:8233	any	open	miss
+E:8239	any	open	miss
+E:8248	any	open	miss
+E:8279	any	open	stop:combos:3:1405
+E:8302	any	no result	[0, 2, 2, 4]
+E:8309	any	open	stop:combos:3:9094
+E:8313	any	open	miss
+E:8325	any	open	miss
+E:8332	any	no result	[0, 4, 6, 2, 6, 0, 0]
+E:8340	any	no result	[0, 0, 0, 32, 16, 32, 0]
+E:8357	any	no result	[0, 10, 4, 0, 8, 0, 10]
+E:8359	any	no result	[16, 0, 8, 8, 0]
+E:8369	any	no result	[6, 0, 6, 6]
+E:8381	any	open	stop:combos:3:7217
+E:8402	any	no result	[24, 0, 8, 2, 0, 0, 18]
+E:8422	any	no result	[2, 0, 4, 1, 0]
+E:8439	any	open	miss
+E:8442	any	no result	[4, 0, 4, 6, 0, 2]
+E:8532	any	open	stop:combos:3:2575
+E:8615	any	no result	[0, 12, 0, 8, 8, 0]
+E:8631	any	no result	[4, 2, 2, 0, 0, 10]
+E:8649	any	open	miss
+E:8653	any	no result	[1920, 1920, 1920, 0]
+E:8655	any	open	stop:combos:3:680
+E:8656	any	open	stop:combos:3:1266
+E:8671	any	no result	[3, 4, 0, 3, 0, 4]
+E:8678	any	no result	[4, 0, 8, 8, 0, 0]
+E:8695	any	open	miss
+E:8706	any	no result	[2, 1, 1, 0]
+E:8710	any	no result	[16, 0, 32, 32]
+E:8737	any	open	miss
+E:8762	any	no result	[0, 6, 6, 12]
+E:8765	any	no result	[0, 48, 48, 48]
+E:8798	any	no result	[0, 0, 2, 4, 4]
+E:8807	any	open	miss
+E:8808	any	no result	[448, 0, 0, 0, 256, 192, 768]
+E:8822	any	open	miss
+E:8834	any	no result	[0, 0, 0, 0, 1, 2, 1]
+E:8835	any	no result	[8, 0, 20, 24]
+E:8912	any	no result	[6, 0, 4, 0, 0, 4]
+E:8954	any	open	miss
+E:8985	any	no result	[2, 0, 1, 2, 0]
+E:8998	any	no result	[8, 0, 8, 0, 0, 8]
+E:9045	any	no result	[4, 1, 6, 4]
+E:9063	any	no result	[0, 4, 10, 12]
+E:9082	any	open	miss
+E:9101	any	open	miss
+E:9131	any	open	miss
+E:9137	any	open	stop:combos:3:1803
+E:9153	any	open	stop:combos:3:902
+E:9184	any	open	miss
+E:9185	any	no result	[4, 0, 4, 4]
+E:9195	any	no result	[16, 48, 16, 48, 0]
+E:9219	any	no result	[4, 0, 0, 4, 0, 4]
+E:9233	any	no result	[1, 0, 1, 1]
+E:9246	any	no result	[4, 0, 4, 3, 2]
+E:9254	any	no result	[2, 0, 0, 2, 0, 2]
+E:9267	any	no result	[0, 9, 2, 1, 1, 6]
+E:9333	any	open	miss
+E:9359	any	open	stop:combos:3:1749
+E:9382	any	open	stop:combos:3:539
+E:9384	any	no result	[20, 40, 0, 0, 30]
+E:9389	any	open	stop:combos:3:1236
+E:9395	any	open	stop:combos:3:1454
+E:9422	any	open	miss
+E:9428	any	no result	[18, 12, 8, 2, 0]
+E:9431	any	no result	[0, 64, 48, 48, 64, 0]
+E:9448	any	no result	[512, 1024, 1280, 0, 1152]
+E:9460	any	open	miss
+E:9473	any	no result	[0, 2, 2, 0, 0, 2]
+E:9479	any	no result	[0, 6, 8, 4, 0, 0]
+E:9484	any	no result	[8, 8, 164, 84, 24, 112, 0]
+E:9498	any	no result	[0, 32, 4, 0, 4, 16]
+E:9521	any	open	miss
+E:9533	any	no result	[32, 8, 24, 8, 0, 0, 0]
+E:9554	any	open	miss
+E:9561	any	no result	[2, 0, 0, 2, 0, 2]
+E:9568	any	no result	[6, 6, 0, 12, 0, 12, 0]
+E:9586	any	open	miss
+E:9597	any	no result	[72, 24, 84, 0, 72]
+E:9616	any	open	miss
+E:9623	any	open	miss
+E:9654	any	no result	[4, 2, 0, 0, 0, 0, 1]
+E:9661	any	no result	[512, 0, 0, 256, 384]
+E:9663	any	no result	[4, 20, 40, 0, 28, 0, 0]
+E:9684	any	no result	[24, 0, 32, 4, 16, 0]
+E:9721	any	open	miss
+E:9734	any	no result	[0, 0, 2, 4, 0, 6, 0]
+E:9736	any	no result	[72, 18, 0, 36, 0, 18]
+E:9746	any	open	stop:combos:3:979
+E:9760	any	open	miss
+E:9774	any	open	stop:combos:3:587
+E:9780	any	open	miss
+E:9782	any	open	miss
+E:9817	any	no result	[24, 12, 0, 12, 48, 0]
+E:9834	any	no result	[3, 4, 0, 1, 0, 0, 0]
+E:9836	any	open	stop:combos:3:1461
+E:9837	any	no result	[4, 1, 4, 1]
+E:9852	any	no result	[0, 1, 2, 0, 0, 0, 4]
+E:9856	any	no result	[3, 1, 4, 0, 0]
+E:9870	any	no result	[0, 2, 0, 24, 16, 0, 4]
+E:9890	any	open	stop:combos:3:3005
+E:9912	any	open	stop:combos:3:1566
+E:9938	any	no result	[0, 0, 0, 0, 4, 4, 2]
+E:9952	any	no result	[2, 2, 0, 1, 0, 0, 0]
+E:9962	any	no result	[2, 0, 0, 2, 1]
+E:9976	any	open	stop:combos:3:908

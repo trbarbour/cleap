@@ -30,6 +30,7 @@ import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP6Match
+import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.REP5Calibration
@@ -37,6 +38,8 @@ import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions
 import Cleap.Tests.REP7Read
 import Cleap.Tests.REP7Refused
+import Cleap.Tests.REP8Read
+import Cleap.Tests.REP8Refused
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
