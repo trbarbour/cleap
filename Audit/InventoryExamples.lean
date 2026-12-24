@@ -239,6 +239,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M21Client, "the requests of step M21: a generated system as a term, and one with two public constants"),
     (`Cleap.Bridge.M21Point, "an experiment that no rule uses: numbers that satisfy the rows of a request give a derivation, a complete search of a box, and suggested numbers checked at a request (step M21)"),
     (`Cleap.Bridge.M21Tests, "step M21: the generated requests with their results, controls, and terms whose rows leave something out"),
+    (`Cleap.Bridge.M22Pivot, "an experiment that no rule uses: an elimination that removes the unknown whose step leaves the fewest rows, and a second attempt where the first one stops (step M22)"),
+    (`Cleap.Bridge.M22Tests, "step M22: ties, exact limits, rows of one sign, a choice that misleads, a second attempt, and generated systems that show them"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
