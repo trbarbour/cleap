@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [Review through #451](REVIEW-LEAN-THROUGH-451.md). [Nine parallel assignments](#lean-work-after-rep1) are ready. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. The [nine assignments](#lean-work-after-rep1) have landed and are [reviewed through #474](REVIEW-LEAN-THROUGH-474.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | [Start CA11A–I and CAF3 in parallel](#agda-after-ca10j). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -27,7 +27,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 The #437 assignments have landed and are [reviewed](REVIEW-LEAN-THROUGH-451.md). See [REP2](reports/REPORT-REP2.md), [REP3](reports/REPORT-REP3.md), [M13](reports/REPORT-M13.md) and [V29](reports/REPORT-V29.md). Keep the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) in scope.
 
-Start the [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) concurrently from current main. Match existing work to its row first. If slots are scarce, prioritise REP6, M15, M14 and V30. No cross-branch imports or waiting for another report. Use one worktree per owner and record the starting commit.
+All [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) from #452 have landed. The [review through #474](REVIEW-LEAN-THROUGH-474.md) records the results and recommendations. The table below is the completed round. No further Lean work is assigned here.
 
 | Assignment | Ownership | Handoff |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Start the [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) concurrently fr
 | [V30](TASK-LEAN-AFTER-451.md#v30) | Filter class types and coverage | Equation comparison and remaining trust |
 | [I24](TASK-LEAN-AFTER-451.md#i24) | Proof registration cost | Phase timings and isolated prototype |
 
-Leave the production interfaces fixed. Compare experiments after landing. On the selected combined tree the integrator runs `lake exe inventory --write` where inventories overlap, inspects the diff against intended additions and verifies inventory even on a clean merge. Follow the existing queue rules.
+Leave the production interfaces fixed. On the selected combined tree the integrator runs `lake exe inventory --write` where inventories overlap, inspects the diff against intended additions and verifies inventory even on a clean merge. Follow the existing queue rules.
 
 ### Delivery for each Lean assignment
 
