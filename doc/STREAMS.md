@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. Keep #478 and #501 with their owners. [Fill spare slots](#lean-work-alongside-501) after reading the [review](REVIEW-LEAN-DURING-501.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | Keep [CA11 and foundations](#agda-after-ca10j) with their owners. [Dispatch nine independent assignments](#independent-agda-work-during-ci). Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
+| Cubical Agda (CA) | [Dispatch CA13A–I and CAF5](#agda-work-from-the-landed-ca11-baseline) from #500. Keep existing PRs with their owners. Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -108,7 +108,26 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
 
+## Agda work from the landed CA11 baseline
+
+Read the [design review](REVIEW-AGDA-DURING-502.md) and [common instructions](TASK-AGDA-PARALLEL-502.md#start-now). Dispatch any unclaimed row on #500. Give CA13F, CAF5 and CA13D first call on spare capacity, then CA13A and CA13C. All ten can proceed concurrently. No dependency on a pending PR or a sibling task. Reserve timing slots across streams and stage submissions through one coordinator.
+
+| Brief | Assignment |
+| --- | --- |
+| [CA13A](TASK-AGDA-PARALLEL-502.md#ca13a) | Stream answers with a terminal status |
+| [CA13B](TASK-AGDA-PARALLEL-502.md#ca13b) | Compress the pausable frontier |
+| [CA13C](TASK-AGDA-PARALLEL-502.md#ca13c) | Prove exactly-once delivery across collections |
+| [CA13D](TASK-AGDA-PARALLEL-502.md#ca13d) | Compute a payment threshold and count |
+| [CA13E](TASK-AGDA-PARALLEL-502.md#ca13e) | Infer freshness for allocating recursion |
+| [CA13F](TASK-AGDA-PARALLEL-502.md#ca13f) | Catch correlated binder errors |
+| [CA13G](TASK-AGDA-PARALLEL-502.md#ca13g) | Observe lazy list constructors and fields |
+| [CA13H](TASK-AGDA-PARALLEL-502.md#ca13h) | Preserve correlations between finite unknowns |
+| [CA13I](TASK-AGDA-PARALLEL-502.md#ca13i) | Justify projected keys for cached answers |
+| [CAF5](TASK-AGDA-PARALLEL-502.md#caf5) | Rehearse the two-class audit on a copy |
+
 ## Independent Agda work during CI
+
+**Previous dispatch.** CA11B and CA12A–I have PRs. Leave completion and review with their owners. Use the [new dispatch](#agda-work-from-the-landed-ca11-baseline) for spare slots.
 
 Keep [CA11 and the foundation tasks](#agda-after-ca10j) with existing owners. Read the [snapshot review](REVIEW-AGDA-THROUGH-488.md) and [common brief](TASK-AGDA-AFTER-488.md#start-now). Fill free slots from the following nine rows on the fixed #488 baseline. No pending result is a prerequisite. If capacity is limited prioritise B, C, D, E and G. The coordinator owns subsequent integration and audit reconciliation.
 
@@ -224,6 +243,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA13 and CAF5 | [Ten independent assignments](#agda-work-from-the-landed-ca11-baseline) from #500 during the CA12 queue. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
 
 The decision depends on whether the verified implementation can serve real programs at acceptable cost. A separate proof layer may suffice. Record what a client loses if it cannot import a theorem. A general compiler for full Cubical Agda is no prerequisite.
