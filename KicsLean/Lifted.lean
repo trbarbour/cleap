@@ -1,5 +1,7 @@
-import KicsLean.Core
-theorem CleapLibraryModule.KicsLean.Lifted.runtime : True := trivial
+module
+
+public import KicsLean.Core
+public theorem CleapLibraryModule.KicsLean.Lifted.runtime : True := trivial
 
 /-!
 # KicsLean.Lifted: hand-lifted functions in the fuel style (D3)
@@ -16,11 +18,28 @@ For each function `f`:
 Every `match` has alternatives for all five extra constructors. `choice` is pull-tabbed:
 the function is pushed into every alternative, keeping the choice's ID and arities (D1,
 L5, G1).
+
+**What this module promises** (step I22.3, `doc/TASK-I22.md` N3, N4). Every function is hidden. A body `f.G` has a law
+for each of the data constructors, and `f.G_passes` for the other five: `Passes` says once what a lifted body does with
+them. The fuel-indexed `f.L` has its two equations. The functions of `=:=` at numbers and Booleans have such laws too;
+those at lists and pairs have none, since nothing is proved about them. What `=:=` means is said in `KicsLean.Equality`.
+The instances of `Unify` only name hidden functions.
 -/
+
+public section
 
 namespace KicsLean
 
 open NonDet (cut)
+
+/-- What a lifted body does with the five constructors that lifting adds: `choice` is pull-tabbed (D1, L5), a guard
+stays in front, `fail` and `cut` stay, and a hole becomes `hole i`, which narrows it at the next fuel level. -/
+structure Passes {α β : Type} [NonDet α] [NonDet β] (f : α → β) (hole : ID → β) : Prop where
+  choice : ∀ i ars alts, f (NonDet.choice i ars alts) = NonDet.choice i ars fun q => f (alts q)
+  fail : f NonDet.fail = NonDet.fail
+  hole : ∀ i, f (NonDet.hole i) = hole i
+  guard : ∀ g c x, f (NonDet.guard g c x) = NonDet.guard g c (f x)
+  cut : f NonDet.cut = NonDet.cut
 
 /-! ## `not` (smallest case) -/
 
@@ -39,6 +58,17 @@ def not.L : Nat → Bool.L → Bool.L
   | 0 => not.G cutK
   | n + 1 => not.G (not.L n)
 
+theorem not.G_false (k : Bool.L → Bool.L) : not.G k .false = .true := by rfl
+theorem not.G_true (k : Bool.L → Bool.L) : not.G k .true = .false := by rfl
+theorem not.G_passes (k : Bool.L → Bool.L) : Passes (not.G k) (Bool.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem not.L_zero : not.L 0 = not.G cutK := by rfl
+theorem not.L_succ (n : Nat) : not.L (n + 1) = not.G (not.L n) := by rfl
+
 /-! ## `add` (basic narrowing; recursion on the first argument) -/
 
 /-- Lifted body of `add · y`. -/
@@ -56,11 +86,24 @@ def add.L : Nat → N.L → N.L → N.L
   | 0, x, y => add.G y cutK x
   | n + 1, x, y => add.G y (fun x' => add.L n x' y) x
 
+theorem add.G_zero (y : N.L) (k : N.L → N.L) : add.G y k .zero = y := by rfl
+theorem add.G_succ (y : N.L) (k : N.L → N.L) (x : N.L) : add.G y k (.succ x) = .succ (add.G y k x) := by rfl
+theorem add.G_passes (y : N.L) (k : N.L → N.L) : Passes (add.G y k) (N.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem add.L_zero (x y : N.L) : add.L 0 x y = add.G y cutK x := by rfl
+theorem add.L_succ (n : Nat) (x y : N.L) : add.L (n + 1) x y = add.G y (fun x' => add.L n x' y) x := by rfl
+
 /-! ## `double` (call-time choice: `x` is shared) -/
 
 /-- `double x = add x x`. Both occurrences are the same term, so a choice inside `x`
 carries one ID and is decided once (L5). -/
 def double.L (n : Nat) (x : N.L) : N.L := add.L n x x
+
+theorem double.L_eq (n : Nat) (x : N.L) : double.L n x = add.L n x x := by rfl
 
 /-! ## `half` (nested pattern, flattened)
 
@@ -103,6 +146,30 @@ def half₂.L : Nat → N.L → N.L
   | n + 1 => half₂.G (half.L n) (half₂.L n)
 end
 
+section
+variable (k₁ k₂ : N.L → N.L)
+theorem half.G_zero : half.G k₁ k₂ .zero = .zero := by rfl
+theorem half.G_succ (m : N.L) : half.G k₁ k₂ (.succ m) = half₂.G k₁ k₂ m := by rfl
+theorem half.G_passes : Passes (half.G k₁ k₂) (N.L.narrow · k₁) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem half₂.G_zero : half₂.G k₁ k₂ .zero = .zero := by rfl
+theorem half₂.G_succ (m : N.L) : half₂.G k₁ k₂ (.succ m) = .succ (half.G k₁ k₂ m) := by rfl
+theorem half₂.G_passes : Passes (half₂.G k₁ k₂) (N.L.narrow · k₂) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+end
+theorem half.L_zero : half.L 0 = half.G cutK cutK := by rfl
+theorem half.L_succ (n : Nat) : half.L (n + 1) = half.G (half.L n) (half₂.L n) := by rfl
+theorem half₂.L_zero : half₂.L 0 = half₂.G cutK cutK := by rfl
+theorem half₂.L_succ (n : Nat) : half₂.L (n + 1) = half₂.G (half.L n) (half₂.L n) := by rfl
+
 /-! ## `isZeroSum` (a match on a non-argument scrutinee)
 
 `isZeroSum x y = match add x y with | zero => true | succ _ => false`. The match gets its
@@ -124,8 +191,21 @@ def isZeroSum.M : Nat → N.L → Bool.L
   | 0 => isZeroSum.MG cutK
   | n + 1 => isZeroSum.MG (isZeroSum.M n)
 
+theorem isZeroSum.MG_zero (k : N.L → Bool.L) : isZeroSum.MG k .zero = .true := by rfl
+theorem isZeroSum.MG_succ (k : N.L → Bool.L) (x : N.L) : isZeroSum.MG k (.succ x) = .false := by rfl
+theorem isZeroSum.MG_passes (k : N.L → Bool.L) : Passes (isZeroSum.MG k) (N.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem isZeroSum.M_zero : isZeroSum.M 0 = isZeroSum.MG cutK := by rfl
+theorem isZeroSum.M_succ (n : Nat) : isZeroSum.M (n + 1) = isZeroSum.MG (isZeroSum.M n) := by rfl
+
 /-- Lifted `isZeroSum`: the scrutinee is computed at the current level. -/
 def isZeroSum.L (n : Nat) (x y : N.L) : Bool.L := isZeroSum.M n (add.L n x y)
+
+theorem isZeroSum.L_eq (n : Nat) (x y : N.L) : isZeroSum.L n x y = isZeroSum.M n (add.L n x y) := by rfl
 
 /-! ## `ensure` (`b &> x`, the guard used by the test programs)
 
@@ -147,6 +227,20 @@ def ensure.G {α : Type} [NonDet α] (x : α) (k : Bool.L → α) : Bool.L → �
 def ensure.L {α : Type} [NonDet α] : Nat → Bool.L → α → α
   | 0, b, x => ensure.G x cutK b
   | n + 1, b, x => ensure.G x (fun b' => ensure.L n b' x) b
+
+section
+variable {α : Type} [NonDet α] (x : α) (k : Bool.L → α)
+theorem ensure.G_false : ensure.G x k .false = NonDet.fail := by rfl
+theorem ensure.G_true : ensure.G x k .true = x := by rfl
+theorem ensure.G_passes : Passes (ensure.G x k) (Bool.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem ensure.L_zero (b : Bool.L) : ensure.L 0 b x = ensure.G x cutK b := by rfl
+theorem ensure.L_succ (n : Nat) (b : Bool.L) : ensure.L (n + 1) b x = ensure.G x (fun b' => ensure.L n b' x) b := by rfl
+end
 
 /-! ## Unification `=:=` (B6, B7, B8; C1–C3; D10)
 
@@ -173,6 +267,10 @@ def unify.done (g : ID) : Binds → Bool.L
   | [] => .true
   | bs => .guard g (.bind bs.reverse) .true
 
+theorem unify.done_nil (g : ID) : unify.done g [] = .true := by rfl
+theorem unify.done_cons (g : ID) (b : ID × Decision) (bs : Binds) :
+    unify.done g (b :: bs) = .guard g (.bind (b :: bs).reverse) .true := by rfl
+
 /-- The continuation of a unification: it receives the bindings collected so far. -/
 abbrev UnifyK := Binds → Bool.L
 
@@ -186,6 +284,9 @@ class Unify (α : Type) where
 /-- `a =:= b`, with the guard ID taken from the supply `s` (B7). -/
 def unify {α : Type} [Unify α] (s : Supply) (a b : α) : Bool.L :=
   Unify.unifyK a b [] (unify.done s.id)
+
+theorem unify_eq {α : Type} [Unify α] (s : Supply) (a b : α) :
+    unify s a b = Unify.unifyK a b [] (unify.done s.id) := by rfl
 
 namespace N.L
 
@@ -234,6 +335,49 @@ def unifyK : N.L → N.L → Binds → UnifyK → Bool.L
   | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
   | .cut, _, _, _ => .cut
 
+section
+variable (bs : Binds) (k : UnifyK)
+theorem bindK_zero (i : ID) : bindK i .zero bs k = k ((i, .ctor 0 0) :: bs) := by rfl
+theorem bindK_succ (i : ID) (b : N.L) : bindK i (.succ b) bs k = bindK (i.child 0) b ((i, .ctor 1 1) :: bs) k := by rfl
+theorem bindK_passes (i : ID) :
+    Passes (fun b => bindK i b bs k) (fun j => if i = j then k bs else k ((i, .alias j) :: bs)) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+
+theorem unifyZero_zero : unifyZero .zero bs k = k bs := by rfl
+theorem unifyZero_succ (b : N.L) : unifyZero (.succ b) bs k = .fail := by rfl
+theorem unifyZero_passes : Passes (fun b => unifyZero b bs k) (fun j => k ((j, .ctor 0 0) :: bs)) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+
+theorem unifySucc_zero (rec : N.L → Binds → UnifyK → Bool.L) (a : N.L) :
+    unifySucc rec a .zero bs k = .fail := by rfl
+theorem unifySucc_succ (rec : N.L → Binds → UnifyK → Bool.L) (a b : N.L) :
+    unifySucc rec a (.succ b) bs k = rec b bs k := by rfl
+theorem unifySucc_passes (rec : N.L → Binds → UnifyK → Bool.L) (a : N.L) :
+    Passes (fun b => unifySucc rec a b bs k) (fun j => bindK j (.succ a) bs k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+
+theorem unifyK_zero (b : N.L) : unifyK .zero b bs k = unifyZero b bs k := by rfl
+theorem unifyK_succ (a b : N.L) : unifyK (.succ a) b bs k = unifySucc (unifyK a) a b bs k := by rfl
+theorem unifyK_passes (b : N.L) : Passes (fun a => unifyK a b bs k) (fun i => bindK i b bs k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+end
+
 end N.L
 
 instance : Unify N.L := ⟨N.L.bindK, N.L.unifyK⟩
@@ -272,6 +416,38 @@ def unifyK : Bool.L → Bool.L → Binds → UnifyK → Bool.L
   | .fail, _, _, _ => .fail
   | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
   | .cut, _, _, _ => .cut
+
+section
+variable (bs : Binds) (k : UnifyK)
+theorem bindK_false (i : ID) : bindK i .false bs k = k ((i, .ctor 0 0) :: bs) := by rfl
+theorem bindK_true (i : ID) : bindK i .true bs k = k ((i, .ctor 1 0) :: bs) := by rfl
+theorem bindK_passes (i : ID) :
+    Passes (fun b => bindK i b bs k) (fun j => if i = j then k bs else k ((i, .alias j) :: bs)) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+
+theorem unifyConst_false (c : Nat) : unifyConst c .false bs k = if c = 0 then k bs else .fail := by rfl
+theorem unifyConst_true (c : Nat) : unifyConst c .true bs k = if c = 1 then k bs else .fail := by rfl
+theorem unifyConst_passes (c : Nat) :
+    Passes (fun b => unifyConst c b bs k) (fun j => k ((j, .ctor c 0) :: bs)) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+
+theorem unifyK_false (b : Bool.L) : unifyK .false b bs k = unifyConst 0 b bs k := by rfl
+theorem unifyK_true (b : Bool.L) : unifyK .true b bs k = unifyConst 1 b bs k := by rfl
+theorem unifyK_passes (b : Bool.L) : Passes (fun a => unifyK a b bs k) (fun i => bindK i b bs k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+end
 
 end Bool.L
 
@@ -394,6 +570,8 @@ which therefore fails. -/
 /-- Lifted `ignore`. It takes fuel only to keep the uniform shape. -/
 def ignore.L {α : Type} (_n : Nat) (_x : α) : N.L := .succ .zero
 
+theorem ignore.L_eq {α : Type} (n : Nat) (x : α) : ignore.L n x = .succ .zero := by rfl
+
 /-- Lifted body of `first`. -/
 def first.G {α : Type} [NonDet α] (k : List.L α → α) : List.L α → α
   | .nil => NonDet.fail
@@ -409,6 +587,18 @@ def first.G {α : Type} [NonDet α] (k : List.L α → α) : List.L α → α
 def first.L {α : Type} [NonDet α] : Nat → List.L α → α
   | 0 => first.G cutK
   | n + 1 => first.G (first.L n)
+
+theorem first.G_nil {α : Type} [NonDet α] (k : List.L α → α) : first.G k .nil = NonDet.fail := by rfl
+theorem first.G_cons {α : Type} [NonDet α] (k : List.L α → α) (h : α) (t : List.L α) :
+    first.G k (.cons h t) = h := by rfl
+theorem first.G_passes {α : Type} [NonDet α] (k : List.L α → α) : Passes (first.G k) (List.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem first.L_zero {α : Type} [NonDet α] : first.L 0 = first.G (α := α) cutK := by rfl
+theorem first.L_succ {α : Type} [NonDet α] (n : Nat) : first.L (n + 1) = first.G (α := α) (first.L n) := by rfl
 
 /-! ## `isRed` (three constructors, test N1) -/
 
@@ -428,6 +618,18 @@ def isRed.L : Nat → Color.L → Bool.L
   | 0 => isRed.G cutK
   | n + 1 => isRed.G (isRed.L n)
 
+theorem isRed.G_red (k : Color.L → Bool.L) : isRed.G k .red = .true := by rfl
+theorem isRed.G_green (k : Color.L → Bool.L) : isRed.G k .green = .false := by rfl
+theorem isRed.G_blue (k : Color.L → Bool.L) : isRed.G k .blue = .false := by rfl
+theorem isRed.G_passes (k : Color.L → Bool.L) : Passes (isRed.G k) (Color.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem isRed.L_zero : isRed.L 0 = isRed.G cutK := by rfl
+theorem isRed.L_succ (n : Nat) : isRed.L (n + 1) = isRed.G (isRed.L n) := by rfl
+
 /-! ## `fst` (matching a pair; one-branch narrowing, test N2) -/
 
 /-- Lifted body of `fst`. -/
@@ -443,6 +645,19 @@ def fst.G {α β : Type} [NonDet α] [NonDet β] (k : Pair.L α β → α) : Pai
 def fst.L {α β : Type} [NonDet α] [NonDet β] : Nat → Pair.L α β → α
   | 0 => fst.G cutK
   | n + 1 => fst.G (fst.L n)
+
+theorem fst.G_mk {α β : Type} [NonDet α] [NonDet β] (k : Pair.L α β → α) (a : α) (b : β) :
+    fst.G k (.mk a b) = a := by rfl
+theorem fst.G_passes {α β : Type} [NonDet α] [NonDet β] (k : Pair.L α β → α) :
+    Passes (fst.G k) (Pair.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem fst.L_zero {α β : Type} [NonDet α] [NonDet β] : fst.L 0 = fst.G (α := α) (β := β) cutK := by rfl
+theorem fst.L_succ {α β : Type} [NonDet α] [NonDet β] (n : Nat) :
+    fst.L (n + 1) = fst.G (α := α) (β := β) (fst.L n) := by rfl
 
 /-! ## `append` (polymorphic lifted type) -/
 
@@ -461,5 +676,20 @@ def append.G {α : Type} [NonDet α] (ys : List.L α) (k : List.L α → List.L 
 def append.L {α : Type} [NonDet α] : Nat → List.L α → List.L α → List.L α
   | 0, xs, ys => append.G ys cutK xs
   | n + 1, xs, ys => append.G ys (fun xs' => append.L n xs' ys) xs
+
+section
+variable {α : Type} [NonDet α] (ys : List.L α) (k : List.L α → List.L α)
+theorem append.G_nil : append.G ys k .nil = ys := by rfl
+theorem append.G_cons (h : α) (t : List.L α) : append.G ys k (.cons h t) = .cons h (append.G ys k t) := by rfl
+theorem append.G_passes : Passes (append.G ys k) (List.L.narrow · k) where
+  choice _ _ _ := by rfl
+  fail := by rfl
+  hole _ := by rfl
+  guard _ _ _ := by rfl
+  cut := by rfl
+theorem append.L_zero (xs : List.L α) : append.L 0 xs ys = append.G ys cutK xs := by rfl
+theorem append.L_succ (n : Nat) (xs : List.L α) :
+    append.L (n + 1) xs ys = append.G ys (fun xs' => append.L n xs' ys) xs := by rfl
+end
 
 end KicsLean

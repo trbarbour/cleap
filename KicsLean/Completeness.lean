@@ -1007,19 +1007,12 @@ end Rounds
 
 /-! ## An instance
 
-The hypotheses of C1 hold for a concrete program, so the theorem is not vacuous there. -/
+The hypotheses of C1 hold for a concrete program: `coin_complete`, in `SearchExamples.lean` since step I22. -/
 
 theorem coin_good (s : Supply) : N.L.Good [] (coin s) := by
   refine .choice trivial fun k a h => ?_
   match k, h with
   | 0, _ => exact .zero
   | 1, _ => exact .succ .zero
-
-/-- C1 for `coin`: every value of `coin` under a coherent valuation is an instance of a
-reported answer of an exhaustive round. -/
-theorem coin_complete (σ : Valuation) (v : Nat) (hc : Coherent σ)
-    (hv : N.L.sem σ (coin Supply.root) = .value v) :
-    ∃ a ∈ (searchAt (fun _ s => coin s) 0 10).answers, (σ ⊨ a.map) ∧ Instance σ a.value v :=
-  searchAt_complete (fun _ s => coin s) 0 10 (coin_good _) (by decide +kernel) σ v hc hv
 
 end KicsLean

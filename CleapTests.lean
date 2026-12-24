@@ -40,6 +40,7 @@ import Cleap.Tests.ExactStore
 import Cleap.Tests.Capsule
 import Cleap.Tests.CapsuleCount
 import Cleap.Tests.CountDerivations
+import Cleap.Tests.TraceCount
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
@@ -69,6 +70,8 @@ import Cleap.Tests.I18Client
 import Cleap.Tests.I18Run
 import Cleap.Tests.I20Client
 import Cleap.Tests.I20Run
+import Cleap.Tests.I22Client
+import Cleap.Tests.I22Run
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds

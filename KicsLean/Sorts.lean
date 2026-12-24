@@ -1,4 +1,4 @@
-import KicsLean.SortCounterexample
+import KicsLean.WellScoped
 import KicsLean.Invariants
 theorem CleapLibraryModule.KicsLean.Sorts.runtime : True := trivial
 
@@ -17,7 +17,8 @@ join IDs of one type code.
   type codes, the type-code check on ground terms `matchesTypeCode` and one witness per type code.
 * **Z2** `TypingCtx`, `typeCodeOf`, `Compatible`, and a checker `compatibleB` proved sound.
 * **Z3** the cross-type map `SortCounterexample.D` of step R1 is well-scoped and **not**
-  compatible (`x4`): X1–X3 change status, they are not deleted.
+  compatible (`x4`): X1–X3 change status, they are not deleted. The examples of Z3, Z4 and Z8 are in
+  `KicsLean/SortCounterexample.lean`, which imports this file since step I22.
 * **Z4** controls: a same-type alias, two independent pair holes, and a pair sharing a component
   with a number are compatible.
 * **Z5** `typeCodeOf_canon`: canonicalising keeps the type code. **Z6** `addBind`, `addAliasF` (merging
@@ -513,83 +514,6 @@ theorem choiceOK_canon {D : DecisionMap} (hC : Compatible Γ D) {i : ID} {ars : 
 
 end Preserve
 
-/-! ## Z3, Z4: the counterexample changes status; controls -/
-
-namespace SortCounterexample
-
-/-- The context of the counterexample: `i` (path `[0]`) a number, `j` (path `[1]`) a pair of
-numbers. -/
-def Γx : TypingCtx := fun p =>
-  if p = [0] then some (.data .nat)
-  else if p = [1] then some (.data (.prod .nat .nat)) else none
-
-/-- **Z3.** X1–X3 change status: the map `D = [(i, alias j)]` is well-scoped (X1) and *not*
-compatible with `Γx`, so the instance theorem over compatible states (Z12, Z13) does not apply
-to it. -/
-theorem x4 : D.WellScoped ∧ ¬ Compatible Γx D :=
-  ⟨x1.1, fun h => by
-    have := (compatibleB_iff Γx D).mpr h
-    exact absurd this (by decide)⟩
-
-/-- **Z4, same-type control.** With both roots numbers the same alias is compatible. -/
-def Γnn : TypingCtx := fun p => if p = [0] ∨ p = [1] then some (.data .nat) else none
-
-theorem z4_sameTypeCode : D.WellScoped ∧ Compatible Γnn D :=
-  ⟨x1.1, compatibleB_sound (by decide)⟩
-
-/-- **Z4, independent pair holes.** Two pairs of numbers `p`, `q`, each decided to a pair with
-open fields, and an unrelated number. -/
-def Γpq : TypingCtx := fun p =>
-  if p = [0] ∨ p = [1] then some (.data (.prod .nat .nat))
-  else if p = [2] then some (.data .nat) else none
-
-def Dpq : DecisionMap := [(.prog [1], .ctor 0 2), (.prog [0], .ctor 0 2)]
-
-theorem z4_independent : Dpq.WellScoped ∧ Compatible Γpq Dpq :=
-  ⟨DecisionMap.wellScoped_sound (by decide), compatibleB_sound (by decide)⟩
-
-/-- **Z4, a shared component.** The first field of the pair `p` is aliased to the number `x`
-(path `[2]`): one component shared with a number. -/
-def Dshare : DecisionMap := [(.arg 0 (.prog [0]), .alias (.prog [2])), (.prog [0], .ctor 0 2)]
-
-theorem z4_shared : Dshare.WellScoped ∧ Compatible Γpq Dshare :=
-  ⟨DecisionMap.wellScoped_sound (by decide), compatibleB_sound (by decide)⟩
-
-/-- The same shared map with the *pair* aliased to the number is not compatible. -/
-theorem z4_shared_wrong :
-    ¬ Compatible Γpq [(.prog [0], .alias (.prog [2]))] := fun h =>
-  absurd ((compatibleB_iff _ _).mpr h) (by decide)
-
-/-! ### Z8: a contradiction in the second field of a merge -/
-
-/-- `p = (x₀, 0)` and `q = (x₁, succ _)`: the first fields are open, the second fields
-contradict. -/
-def Dmerge : DecisionMap :=
-  [(.arg 1 (.prog [1]), .ctor 1 1), (.prog [1], .ctor 0 2),
-   (.arg 1 (.prog [0]), .ctor 0 0), (.prog [0], .ctor 0 2)]
-
-theorem z8_compatible : Dmerge.WellScoped ∧ Compatible Γpq Dmerge :=
-  ⟨DecisionMap.wellScoped_sound (by decide), compatibleB_sound (by decide)⟩
-
-/-- **Z8.** Aliasing the first fields alone succeeds; aliasing the pairs fails, because the
-merge reaches the second fields after the first fields succeeded. -/
-theorem z8 :
-    (Dmerge.addBind (.arg 0 (.prog [0]), .alias (.arg 0 (.prog [1])))).isSome = true ∧
-    Dmerge.addBind (.prog [0], .alias (.prog [1])) = none := by
-  decide +kernel
-
-/-- The merge of two pairs with agreeing second fields succeeds and stays compatible. -/
-def Dagree : DecisionMap :=
-  [(.arg 1 (.prog [1]), .ctor 0 0), (.prog [1], .ctor 0 2),
-   (.arg 1 (.prog [0]), .ctor 0 0), (.prog [0], .ctor 0 2)]
-
-theorem z8_agree : ∃ D', Dagree.addBind (.prog [0], .alias (.prog [1])) = some D' ∧
-    compatibleB Γpq D' = true := by
-  refine ⟨_, rfl, ?_⟩
-  decide +kernel
-
-end SortCounterexample
-
 /-- info: 'KicsLean.TypeCode.field_ctors' depends on axioms: [propext] -/
 #guard_msgs in #print axioms TypeCode.field_ctors
 
@@ -607,11 +531,5 @@ end SortCounterexample
 
 /-- info: 'KicsLean.children_compatible' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms children_compatible
-
-/-- info: 'KicsLean.SortCounterexample.x4' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms SortCounterexample.x4
-
-/-- info: 'KicsLean.SortCounterexample.z8' does not depend on any axioms -/
-#guard_msgs in #print axioms SortCounterexample.z8
 
 end KicsLean
