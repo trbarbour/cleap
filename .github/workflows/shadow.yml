@@ -33,7 +33,7 @@ jobs:
         with:
           fetch-depth: 3
 
-      - name: Read the commit's message and compute the targets
+      - name: Read the commit's message
         id: keys
         run: |
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
@@ -43,8 +43,6 @@ jobs:
             echo "$who=$run" >> "$GITHUB_OUTPUT"
           done
           echo "store=$(python3 scripts/store-artifact.py shadow-name --tree "$(git rev-parse 'HEAD^{tree}')")" >> "$GITHUB_OUTPUT"
-          targets=$(python3 scripts/ci-targets.py build)
-          echo "targets=$targets" >> "$GITHUB_OUTPUT"
 
       # The message names the runs, and anyone who can push can write one; so each run must be a pull request's run of
       # ci.yml on the head that is merged here, with a build that passed.
@@ -83,7 +81,7 @@ jobs:
       - name: Build
         uses: leanprover/lean-action@v1
         with:
-          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl ${{ steps.keys.outputs.targets }}"
+          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl"
           test: false
           lint: false
           use-github-cache: false
