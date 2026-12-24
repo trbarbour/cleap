@@ -51,6 +51,8 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`"),
   ("command", `Cleap.Meta.PairGen.elabLogicSummary,
     "`u.summary`, `u.origins`, `u.lam<i>.summary`, `u.lam<i>.origins` per unit"),
+  ("command", `Cleap.Bridge.REP6Follows.elabLogicFollowsMatch,
+    "for a query with a `match`: that its function reads one field, and that the query follows a term (step REP6)"),
   -- Step R1 (doc/TASK-R1.md P11): the declared rule table of a query.
   ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable,
     "`q.negChecker` … `q.reply`, the table's specification, rules, run, two registered claims")]
@@ -78,6 +80,7 @@ def injectionPoints : List (String × Name × List String) := [
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraph, ["decl", "bundle"]),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSound, ["decl"]),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers, ["decl", "readers"]),
+  ("command", `Cleap.Bridge.REP6Follows.elabLogicFollowsMatch, ["decl"]),
   ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable, ["decl", "bundle"])]
 
 /-- The entry points a passing `#e8_rollback` checked in this environment. -/
