@@ -12,7 +12,7 @@ Source: `doc/REVIEW-CA3.md`, "How I would divide CA4", parts A and B and the gen
 | `Link.Caller`: `caller` | B: a caller that observes a pair | `Reuse`: `withAgain`, `withOther`, `withDouble`, `twoOthers`, `sharedPair`, `orderedPair` |
 | `Link.Double`: `double-component` | B: `double` with addition as its dependency | Agda; thirteen `AgreesFor` in `Reuse` |
 | Controls in `Reuse` | The review's four arguments, partial demand, inherited choice, collision | `they-don't`, `premise-fails`, `collided`, and tests by `refl` |
-| `check.sh`: `faulty_generator`; `test/refused/SharedSupply.agda` | C: a fault that the replay repeats; L24 | Each run: accepted by the replay, refuted by the meaning, and `Reuse` refused at `twoOthers` |
+| `check.sh`: `generator`; `test/refused/SharedSupply.agda` | C: a fault that the replay repeats; L24 | Each run: accepted by the replay, refuted by the meaning, and `Reuse` refused at `twoOthers` |
 | `Coverage` | The review's note on coverage | `every-entry`, by `refl` |
 
 ## Decisions, and what was rejected

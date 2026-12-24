@@ -1,0 +1,12 @@
+u 0 0 | exhausted | 0
+u 1 0 | cut |
+u 1 1 | exhausted | 0 1
+u 2 0 | cut |
+u 2 1 | cut | 2
+u 2 2 | exhausted | 0 1 2
+u 2 9 | exhausted | 0 1 2
+u 3 2 | cut | 2 3
+u 5 5 | exhausted | 0 1 2 3 4 5
+z 0 | cut |
+z 1 | exhausted | (0,0) (0,0)
+u 2 | not | a request

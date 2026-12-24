@@ -17,7 +17,9 @@ next change on top of it. The next change's own run may restore that build's sto
 (`early_refusal`), for the commit that was built has not landed and never will. All of it is read from GitHub's record of
 the run and its commit, none from the store's name:
   - the run is a push run of shadow.yml, in this repository, on a commit of this repository, and concluded success;
-  - the commit's tree is the very tree under test, so its sources, its workflow and its scripts are the reviewed ones;
+  - the commit's tree is the very tree under test, so its sources, its workflow and its scripts are the reviewed ones; or
+    it differs from it in documentation only (Tim, 24 December), by the whole difference of the two trees and the one
+    policy of paths (`refusal` in scripts/early_docs.py). Then everything but the documents is the reviewed one;
   - the commit merges a front change that has landed, and the change under test (`Lineage`), so the stores that the
     build started from came from runs of reviewed code: shadow.yml holds each to its commit (`check-input`).
 `main`'s runs never read one, nor any store of a pull request: they compile again, from `main`'s own caches.
@@ -26,14 +28,15 @@ Usage:
     scripts/store-artifact.py find --repo OWNER/NAME --tree TREE [--prefix PREFIX] [--main main]
     scripts/store-artifact.py name --tree TREE
     scripts/store-artifact.py shadow-name --tree TREE      (I11 K6: an early build's store)
-    scripts/store-artifact.py find-early --repo OWNER/NAME --tree TREE --head SHA [--main main] [--wait SECONDS]
+    scripts/store-artifact.py find-early --repo OWNER/NAME --tree TREE --head SHA --pr N [--main main] [--wait SECONDS]
     scripts/store-artifact.py check-input --repo OWNER/NAME --run ID --head SHA
     scripts/store-artifact.py --self-test
 
 `find` prints `found=true|false`, `run=<id>`, `name=<artifact name>` and `reason=<text>` lines, ready
 for `$GITHUB_OUTPUT`, and exits 0; it exits 2 on bad arguments. `find-early` prints the same, and `artifact=<id>`; an
 admissible early build that is still running is waited for, at most SECONDS, after a line `waiting=<run>` (its caller,
-scripts/early_build.py, has the ordinary build running meanwhile). `check-input` exits 1,
+scripts/early_build.py, has the ordinary build running meanwhile). It runs in the checkout that is tested, GitHub's
+merge of the pull request into its base. `check-input` exits 1,
 saying why, unless the run is a pull request's run of ci.yml on that head, in this repository, whose build job passed. Needs `gh` (GH_TOKEN in Actions).
 """
 from __future__ import annotations
@@ -43,11 +46,14 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Final
+
+import early_docs   # whether two trees differ in documentation only
 
 GOOD_EVENTS: Final = ("pull_request", "push")
 WORKFLOW: Final = ".github/workflows/ci.yml"
@@ -58,6 +64,7 @@ PREFIX: Final = "lakestore-v4-Linux-X64"
 # `early_refusal` does, for a pull request's run.
 SHADOW_WORKFLOW: Final = ".github/workflows/shadow.yml"
 SHADOW_PREFIX: Final = "shadowstore-v4-Linux-X64"
+ME: Final = ("-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false")     # the self-test's commits
 
 
 def artifact_name(tree: str, prefix: str = PREFIX) -> str:
@@ -127,6 +134,7 @@ class EarlyRun:
     conclusion: str | None
     head_sha: str
     tree: str                # the tree of the head commit, by GitHub's record of the commit
+    branch: str              # its name says which change it was built for: a hint, which only leaves runs out
 
 
 @dataclass(frozen=True)
@@ -137,9 +145,12 @@ class Lineage:
 
 
 def early_refusal(r: EarlyRun, repo: str, tree: str, lineage: Callable[[str], Lineage | None],
-                  landed: Callable[[str], bool], in_change: Callable[[str], bool]) -> str | None:
+                  landed: Callable[[str], bool], in_change: Callable[[str], bool],
+                  differs: Callable[[EarlyRun], str | None]) -> str | None:
     """None when a run that tests `tree` may restore this early build's store, or may wait for it if it is still going;
-    else why not. `in_change(sha)`: is `sha` the head under test or an ancestor of it? The API is asked last."""
+    else why not. `in_change(sha)`: is `sha` the head under test or an ancestor of it? `differs(r)`: why the tree that `r`
+    built can't stand for `tree`, None if they differ in documentation only; asked of another tree alone. The run's own
+    record is judged first, then the API is asked, and the commit is fetched last."""
     if r.run_repo != repo:
         return f"a run of {r.run_repo}"
     if r.head_repo != repo:
@@ -148,8 +159,6 @@ def early_refusal(r: EarlyRun, repo: str, tree: str, lineage: Callable[[str], Li
         return f"a run of the workflow {r.workflow}"
     if r.event != "push":
         return f"a {r.event} run"
-    if r.tree != tree:
-        return f"it built the tree {r.tree[:10]}"
     if r.status == "completed" and r.conclusion != "success":
         return f"it concluded {r.conclusion}"
     line = lineage(r.head_sha)
@@ -159,11 +168,16 @@ def early_refusal(r: EarlyRun, repo: str, tree: str, lineage: Callable[[str], Li
         return f"the front change {line.front[:10]} it was built on has not landed"
     if not in_change(line.next):
         return f"it built {line.next[:10]}, which is not in the change under test"
+    if r.tree != tree:
+        why = differs(r)
+        if why is not None:
+            return f"it built the tree {r.tree[:10]}: {why}"
     return None
 
 
-def choose_early(runs: list[EarlyRun], refuse: Callable[[EarlyRun], str | None]) -> tuple[EarlyRun | None, list[str]]:
-    """The newest admissible early build, a finished one before one still going; and why the others were refused."""
+def choose_early(runs: list[EarlyRun], tree: str, refuse: Callable[[EarlyRun], str | None]) -> tuple[EarlyRun | None, list[str]]:
+    """The admissible early build to take, and why others were refused: a finished one before one still going, then one of
+    the very tree under test before one that differs in documentation, then the newest."""
     reasons: list[str] = []
     good: list[EarlyRun] = []
     for r in sorted(runs, key=lambda r: r.run_id, reverse=True):
@@ -172,7 +186,7 @@ def choose_early(runs: list[EarlyRun], refuse: Callable[[EarlyRun], str | None])
             good.append(r)
         else:
             reasons.append(f"run {r.run_id}: {why}")
-    good.sort(key=lambda r: r.status != "completed")      # stable: newest first within each
+    good.sort(key=lambda r: (r.status != "completed", r.tree != tree))      # stable: newest first within each
     return (good[0] if good else None), reasons
 
 
@@ -235,7 +249,33 @@ def find(repo: str, tree: str, prefix: str, main: str) -> list[str]:
 
 def run_of(j: Any) -> EarlyRun:
     return EarlyRun(j["id"], j["repository"]["full_name"], (j.get("head_repository") or {}).get("full_name"), j["event"],
-                    j["path"], j["status"], j["conclusion"], j["head_sha"], j["head_commit"]["tree_id"])
+                    j["path"], j["status"], j["conclusion"], j["head_sha"], j["head_commit"]["tree_id"], j["head_branch"] or "")
+
+
+def made_for(branch: str) -> int | None:
+    """The change that an early build's branch names: shadow/<front>-<next>-<id> (scripts/integrate.py)."""
+    m = re.fullmatch(r"shadow/\d+-(\d+)-[0-9a-f]+", branch)
+    return int(m.group(1)) if m else None
+
+
+def git(*args: str, cwd: str | None = None) -> str:
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True, cwd=cwd).stdout.strip()
+
+
+def differs_here(tree: str, cwd: str | None = None) -> Callable[[EarlyRun], str | None]:
+    """`differs` for `early_refusal`, in the checkout under test: HEAD is the merge of the change into its base, HEAD^1.
+    The commit is fetched and its tree compared with GitHub's record; the two trees are then compared whole."""
+    def differs(r: EarlyRun) -> str | None:
+        try:
+            if git("rev-parse", "HEAD^{tree}", cwd=cwd) != tree:
+                return "the checkout isn't the tree under test"
+            git("fetch", "-q", "--no-tags", "--depth=1", "origin", r.head_sha, cwd=cwd)
+            if git("rev-parse", f"{r.head_sha}^{{tree}}", cwd=cwd) != r.tree:
+                return "its commit has another tree than its run"
+            return early_docs.refusal(early_docs.difference(r.tree, tree, cwd), early_docs.difference("HEAD^1", "HEAD", cwd))
+        except (subprocess.CalledProcessError, ValueError) as e:
+            return f"it couldn't be compared: {' '.join(str(e).split())[:200]}"     # the others may still do
+    return differs
 
 
 def early_runs(repo: str) -> list[EarlyRun]:
@@ -254,25 +294,27 @@ def lineage_in(repo: str) -> Callable[[str], Lineage | None]:
     return lineage
 
 
-def find_early(repo: str, tree: str, head: str, main: str, wait: float, say: Callable[[str], None]) -> list[str]:
+def find_early(repo: str, tree: str, head: str, pr: int, main: str, wait: float, say: Callable[[str], None]) -> list[str]:
     name = shadow_name(tree)
+    differs = differs_here(tree)
     deadline = time.monotonic() + wait
     try:
         lineage, landed, in_change = lineage_in(repo), landed_on(repo, main), landed_on(repo, head)
         waited: int | None = None
         while True:
-            chosen, reasons = choose_early([r for r in early_runs(repo) if r.tree == tree],
-                                           lambda r: early_refusal(r, repo, tree, lineage, landed, in_change))
+            chosen, reasons = choose_early([r for r in early_runs(repo) if made_for(r.branch) == pr], tree,
+                                           lambda r: early_refusal(r, repo, tree, lineage, landed, in_change, differs))
             if chosen is None:
-                why = "none admissible (" + "; ".join(reasons) + ")" if reasons else "none for this tree"
+                why = "none admissible (" + "; ".join(reasons) + ")" if reasons else "none for this change"
                 return ["found=false", f"name={name}", f"reason={' '.join(why.split())}"]
+            name = shadow_name(chosen.tree)
             if chosen.status == "completed":
                 arts = gh_json(f"repos/{repo}/actions/runs/{chosen.run_id}/artifacts?per_page=100")["artifacts"]
                 store = next((a for a in arts if a["name"] == name and not a["expired"]), None)
                 if store is None:
                     return ["found=false", f"name={name}", f"reason=run {chosen.run_id} has no store left"]
                 return ["found=true", f"run={chosen.run_id}", f"name={name}", f"artifact={store['id']}",
-                        f"reason=from run {chosen.run_id}"]
+                        "reason=" + ("" if chosen.tree == tree else early_docs.DOCUMENTATION_ONLY)]
             if chosen.run_id != waited and wait > 0:
                 waited = chosen.run_id
                 say(f"waiting={waited}")
@@ -280,7 +322,7 @@ def find_early(repo: str, tree: str, head: str, main: str, wait: float, say: Cal
                 if time.monotonic() >= deadline:
                     return ["found=false", f"name={name}", f"reason=run {chosen.run_id} still going after {wait:.0f} s"]
                 time.sleep(10)
-    except (RuntimeError, KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
+    except (RuntimeError, KeyError, TypeError, IndexError, ValueError) as e:
         return ["found=false", f"name={name}", f"reason=API error, building without: {' '.join(str(e).split())[:300]}"]
 
 
@@ -296,7 +338,7 @@ def self_test_early() -> int:
     """I11 K8: each condition of an early build's admission, one broken at a time."""
     repo, tree = "o/r", "c" * 40
     front, nxt = "f" * 40, "e" * 40
-    ok = EarlyRun(5, repo, repo, "push", SHADOW_WORKFLOW, "completed", "success", "a" * 40, tree)
+    ok = EarlyRun(5, repo, repo, "push", SHADOW_WORKFLOW, "completed", "success", "a" * 40, tree, "shadow/1-2-abc")
     lines: dict[str, Lineage | None] = {"a" * 40: Lineage(front, nxt), "1" * 40: None, "2" * 40: Lineage("9" * 40, nxt),
                                         "3" * 40: Lineage(front, "9" * 40)}
     asked: list[str] = []
@@ -305,8 +347,15 @@ def self_test_early() -> int:
         asked.append(sha)
         return lines[sha]
 
+    other, docs = "d" * 40, "7" * 40       # a tree with other sources, and one with other documents
+    compared: list[str] = []
+
+    def differs(r: EarlyRun) -> str | None:
+        compared.append(r.tree)
+        return None if r.tree == docs else "Cleap/A.lean differs, which is lean"
+
     def refuse(r: EarlyRun) -> str | None:
-        return early_refusal(r, repo, tree, lineage, lambda s: s == front, lambda s: s == nxt)
+        return early_refusal(r, repo, tree, lineage, lambda s: s == front, lambda s: s == nxt, differs)
     assert refuse(ok) is None
     going = replace(ok, run_id=7, status="in_progress", conclusion=None)
     assert refuse(going) is None
@@ -314,22 +363,31 @@ def self_test_early() -> int:
              ("another repository's run", replace(ok, run_repo="mallory/r")),
              ("another workflow's run", replace(ok, workflow=".github/workflows/evil.yml")),
              ("a run of ci.yml", replace(ok, workflow=WORKFLOW)), ("a manual run", replace(ok, event="workflow_dispatch")),
-             ("another tree", replace(ok, tree="d" * 40)), ("a red build", replace(ok, conclusion="failure")),
+             ("a red build", replace(ok, conclusion="failure")),
              ("a cancelled build", replace(ok, conclusion="cancelled"))]
     asked.clear()
     for what, r in cheap:
-        assert refuse(r) is not None, f"admitted {what}"
+        assert refuse(r) is not None and refuse(replace(r, tree=docs)) is not None, f"admitted {what}"
     assert asked == [], "the API was asked about a run refused on its own record"
     dear = [("a commit of another shape", replace(ok, head_sha="1" * 40)),
             ("a front change that didn't land", replace(ok, head_sha="2" * 40)),
             ("another change's build of the same tree", replace(ok, head_sha="3" * 40))]
     for what, r in dear:
-        assert refuse(r) is not None, f"admitted {what}"
+        assert refuse(r) is not None and refuse(replace(r, tree=docs)) is not None, f"admitted {what}"
+    # The trees are compared only when they aren't the same, and only of a run that passed all the rest.
+    assert compared == [] and refuse(replace(ok, tree=docs)) is None and refuse(replace(going, tree=docs)) is None
+    assert refuse(replace(ok, tree=other)) == "it built the tree dddddddddd: Cleap/A.lean differs, which is lean"
+    assert compared == [docs, docs, other]
     red = replace(ok, run_id=9, conclusion="failure")
-    assert choose_early([ok, going, red], refuse) == (ok, ["run 9: it concluded failure"])
-    assert choose_early([going, red], refuse)[0] == going and choose_early([red], refuse)[0] is None
+    assert choose_early([ok, going, red], tree, refuse) == (ok, ["run 9: it concluded failure"])
+    assert choose_early([going, red], tree, refuse)[0] == going and choose_early([red], tree, refuse)[0] is None
+    newer_docs, older_docs = replace(ok, run_id=8, tree=docs), replace(ok, run_id=4, tree=docs)
+    assert choose_early([newer_docs, ok, older_docs], tree, refuse)[0] == ok, "the very tree goes first"
+    assert choose_early([going, older_docs, newer_docs], tree, refuse)[0] == newer_docs, "a finished one goes first"
+    assert choose_early([replace(ok, tree=other)], tree, refuse)[0] is None
+    assert [made_for(b) for b in ("shadow/411-409-914fff80", "shadow/411-409", "claude/411-409-914fff80", "")] == [409, None, None, None]
     # What an early build may start from.
-    src = EarlyRun(3, repo, repo, "pull_request", WORKFLOW, "in_progress", None, front, "b" * 40)
+    src = EarlyRun(3, repo, repo, "pull_request", WORKFLOW, "in_progress", None, front, "b" * 40, "claude/x")
     assert input_refusal(src, repo, front, "success") is None
     bad = [input_refusal(replace(src, head_repo="mallory/r"), repo, front, "success"),
            input_refusal(replace(src, workflow=SHADOW_WORKFLOW), repo, front, "success"),
@@ -337,7 +395,62 @@ def self_test_early() -> int:
            input_refusal(src, repo, nxt, "success"), input_refusal(src, repo, front, None),
            input_refusal(src, repo, front, "failure")]
     assert None not in bad, bad
-    return len(cheap) + len(dear) + len(bad)
+    return len(cheap) + len(dear) + len(bad) + 1 + self_test_differs()
+
+
+def self_test_differs() -> int:
+    """In real repositories, as in the build job: a shallow checkout of GitHub's merge, and the early build's commit
+    fetched from the origin."""
+    refused = 0
+    with tempfile.TemporaryDirectory() as d:
+        origin, here = Path(d) / "origin", Path(d) / "here"
+        origin.mkdir()
+        o = str(origin)
+
+        def commit(files: dict[str, str]) -> str:
+            for p, text in files.items():
+                (origin / p).parent.mkdir(parents=True, exist_ok=True)
+                (origin / p).write_text(text)
+            git("add", "-A", cwd=o)
+            git(*ME, "commit", "-qm", "x", "--allow-empty", cwd=o)
+            return git("rev-parse", "HEAD", cwd=o)
+
+        def merge(first: str, second: str) -> str:
+            git("checkout", "-q", "--detach", first, cwd=o)
+            git(*ME, "merge", "-q", "--no-ff", "-m", "m", second, cwd=o)
+            return git("rev-parse", "HEAD", cwd=o)
+        git("init", "-q", cwd=o)
+        git("config", "uploadpack.allowAnySHA1InWant", "true", cwd=o)      # as GitHub does
+        base = commit({"Cleap/A.lean": "a", "Cleap/B.lean": "b", "doc/D.md": "d", "scripts/change_routes.py": "p"})
+        for what, front, own, meanwhile, want in (
+                ("a document landed", {"Cleap/A.lean": "a2"}, {"Cleap/B.lean": "b2"}, {"doc/N.md": "n", "doc/D.md": "d2"}, None),
+                ("a source landed", {"Cleap/A.lean": "a2"}, {"Cleap/B.lean": "b2"}, {"doc/N.md": "n", "Cleap/C.lean": "c"},
+                 "Cleap/C.lean differs, which is lean"),
+                ("the change edits the policy", {"Cleap/A.lean": "a2"}, {"scripts/change_routes.py": "p2"}, {"doc/N.md": "n"},
+                 "the change under test touches scripts/change_routes.py")):
+            git("checkout", "-q", "--detach", base, cwd=o)
+            front_head = commit(front)
+            git("checkout", "-q", "--detach", base, cwd=o)
+            own_head = commit(own)
+            early = merge(merge(base, front_head), own_head)
+            landed = merge(base, front_head)
+            main = commit(meanwhile)
+            assert landed != main
+            tested = merge(main, own_head)
+            git("branch", "-f", "tested", tested, cwd=o)
+            h = f"{here}-{what.replace(' ', '-')}"
+            git("clone", "-q", "--depth=2", "--branch=tested", f"file://{o}", h)
+            tree = git("rev-parse", "HEAD^{tree}", cwd=h)
+            r = EarlyRun(1, "o/r", "o/r", "push", SHADOW_WORKFLOW, "completed", "success", early,
+                         git("rev-parse", f"{early}^{{tree}}", cwd=o), "shadow/1-2-abc")
+            assert differs_here(tree, h)(r) == want, (what, differs_here(tree, h)(r))
+            assert differs_here(tree, h)(replace(r, tree=tree)) == "its commit has another tree than its run"
+            assert differs_here(r.tree, h)(r) == "the checkout isn't the tree under test"
+            assert git("rev-parse", "HEAD^1", "HEAD^{tree}", cwd=h).split() == [main, tree], "the checkout was changed"
+            refused += want is not None
+            gone = differs_here(tree, h)(replace(r, head_sha="0" * 40))
+            assert gone is not None and gone.startswith("it couldn't be compared"), gone
+    return refused
 
 
 def ci_yml_rules(ci: str, shadow: str) -> None:
@@ -347,7 +460,7 @@ def ci_yml_rules(ci: str, shadow: str) -> None:
     only_pr = "steps.keys.outputs.ispr == 'true'"
     readers = [n for n, s in steps.items() if "store-artifact.py find" in s]
     assert readers == ["Find the store published for the base's tree"], readers
-    readers.insert(0, "Look for an early build of this very tree, beside the ordinary one")
+    readers.insert(0, "Look for an early build of this change, beside the ordinary one")
     for n in (*readers, "Restore the PR's own Lake store"):
         cond = re.search(r"^        if: (.*)$", steps[n], re.M)
         assert cond and only_pr in cond.group(1) and "||" not in cond.group(1), f"ci.yml: {n!r} may run for main"
@@ -433,6 +546,7 @@ def main(argv: list[str]) -> int:
     fe.add_argument("--repo", required=True)
     fe.add_argument("--tree", required=True)
     fe.add_argument("--head", required=True)
+    fe.add_argument("--pr", type=int, required=True)
     fe.add_argument("--main", default="main")
     fe.add_argument("--wait", type=float, default=0.0)
     ck = sub.add_parser("check-input")
@@ -454,7 +568,7 @@ def main(argv: list[str]) -> int:
     elif args.cmd == "shadow-name":
         print(shadow_name(args.tree))
     elif args.cmd == "find-early":
-        print("\n".join(find_early(args.repo, args.tree, args.head, args.main, args.wait, lambda s: print(s, flush=True))))
+        print("\n".join(find_early(args.repo, args.tree, args.head, args.pr, args.main, args.wait, lambda s: print(s, flush=True))))
     else:
         print("\n".join(find(args.repo, args.tree, args.prefix, args.main)))
     return 0
