@@ -31,4 +31,4 @@ Source: `doc/TASK-CA7.md` (PR 423). Report `doc/reports/REPORT-CA7.md`. Code und
 
 ## Left open
 
-CA8. The rerun of Agda issues 9031 and 9032. Whether proofs in full Cubical modules avoid the generated code at the size of CA4B.
+CA8. A run of Agda issue 9031. Whether proofs in full Cubical modules avoid the generated code at the size of CA4B.

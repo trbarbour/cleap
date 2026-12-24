@@ -101,6 +101,29 @@ For review, start with a client that can tell a good conversion from a bad one. 
 
 These are review questions under §3. The investigation leaves the public contract, foundational requirements and choice of host unchanged.
 
+### When may a conversion be called canonical?
+
+A conversion is canonical **for a stated interface** when it satisfies the required laws and those laws determine it uniquely at the stated equality. Name the valid inputs, observations and permitted maps before drawing that conclusion. If two implementations give the same observations, claim agreement for those clients. To infer equality of the outputs themselves, show that the observations separate valid outputs. A branch label can separate two occurrences of the same value where a count cannot.
+
+One way to obtain uniqueness is a universal property. For example, a product accepts exactly one map from each pair of observations with a common domain. Given two such products of the same factors, use one's projections to construct a map into the other. Both round trips preserve both projections, so uniqueness makes them identities. The same argument makes a direct conversion agree with a route through a third product. Existence alone would give none of these equations. See [the derivation and its limits](NOTE-REPRESENTATION.md#canonical-maps-in-lean).
+
+For a Lean review, write down the equations a proposed executable map must satisfy. Prove existence by giving the map and uniqueness by comparing any two candidates pointwise. Check that a composite is admissible before invoking uniqueness. Keep the chosen map explicit when a symmetry survives. A first successful instance search cannot decide which symmetry the user intended. For dependent data, include the change of index and check that conversion commutes with substitution on valid environments.
+
+### What Lean took from the Cubical pilot
+
+The following is the Lean disposition of [CA6 §5](reports/REPORT-CA6.md) and the [independent review](REVIEW-CA5-CA6.md). It distinguishes reusable principles from the scope of the implementations that support them. [D24 and Q22](DESIGN.md) govern the public count.
+
+| Pilot lesson | Lean decision and evidence | Limit or remaining test |
+| --- | --- | --- |
+| CA4B compared values under fixed decisions. | Use that argument for values. [`trace_iff_derives`](../Cleap/Bridge/TraceValues.lean) equates existence of a valid trace with the source judgement for the embedded term. | Assignments can differ on an unused field. Counting all assignments would overcount. |
+| CA2 required an inverse correspondence for multiplicity. | [C5](reports/REPORT-C5.md) counts target derivations. [C6](../Cleap/Bridge/TraceCount.lean) gives inverse maps per value and proves `events_places` for ordered demands. | The finite translation has this theorem. Agreement with generated programs is checked on examples. |
+| CA4A/B separated regions of identities. | [`eval_sim`](../Cleap/Bridge/TraceSim.lean) relates the heap and a partial decision map. A first demand extends the record, a shared read reuses it and a fresh execution can revisit the same source place. | Keep the untouched-region invariant when extending the language. A value equation cannot detect accidental sharing. |
+| CA5 separated absence from an empty bounded result. | [C6 T8](../Cleap/Tests/TraceCount.lean) checks failure first and choice first. Both return no answers at fuel zero. Only the first exhausts. Both exhaust at one. | Rerun this pair on a scheduling change. Even a derivation bijection does not preserve the budget at which absence is certified. |
+| CA4A injected a fault that replay could reproduce. | [C6 T10](../Cleap/Tests/TraceCount.lean) exchanges two choice numbers. Replay agrees on values, while `t10_refused` detects the wrong source place. [V27](reports/REPORT-V27.md) and [V28](reports/REPORT-V28.md) separately check emitted arms and matcher alternatives for the supported class. | T10 mutates the model translation. Repeat the fault at the generator boundary. V27 records calls, C6 records demanded decisions. Neither event determines the other in general. |
+| CA1 refused unmarked repeated calls after the host lost a binding. | Decline a blanket refusal in Lean. [Q16](../Cleap/Tests/Q16.lean) distinguishes `viaRedex`, `viaLet` and intentional `twoCalls` from the written program. | Keep the three-way regression when changing elaboration or lifting. Revisit the decision if the written binding stops being available. |
+
+**Next evidence for a generated query.** For the C6 fragment, retain the independently read source term and its places. Compare the emitted program with the translation used by the theorem at the levels claimed, including its correspondence of identities to places. Where expressions differ, require a proved relation strong enough to transport the ordered decisions. A check at one level warrants a claim at that level only. Replay with the same writer, equal answer bags and even identical alternative lists can all miss a change of place. Keep the compensating eight-result mutant and require the first wrong place to be reported. If evidence is missing, withhold the source correspondence claim. Existing target results and the counting gate retain their scope.
+
 ## 4. Design representations around the hard operations
 
 ### Types first, subtypes when justified

@@ -105,7 +105,7 @@ If the certificate can't be imported at acceptable cost, the separate route stil
 ## 7. Trust, limits and cost
 
 - **Outside the verified part:** `clients/main/Interact.agda` postulates one input and output function. Agda's GHC backend, GHC and the shell comparison are trusted.
-- **`--safe` is weaker in the Cubical modes.** Agda issues 9032 and 9031 report that an empty type can be given an element there, through `primFaceForall` and `primGlue`. The CU0 thread ran the first on both versions. We haven't repeated it, and couldn't read the issues ourselves. The core's mode can't reach these primitives. `check.sh` now refuses a module of ours that names them. The Cubical library uses `primGlue`, and the first isn't used in it.
+- **`--safe` is weaker in the Cubical modes.** Agda issues 9032 and 9031 report that an empty type can be given an element there, through `primFaceForall` and `primGlue`. The CU0 study ran the first ([report](REPORT-CU0.md)), and we repeated it on our pin: a closed term of an empty type is accepted with `--safe` in full and in erased Cubical, and refused in the core's mode, which can't reach these primitives. We haven't run the second. `check.sh` now refuses a module of ours that names them. The Cubical library uses `primGlue`, and the first isn't used in it.
 - **The operation is tiny.** This shows that the interface is feasible, and nothing about scale or speed.
 - **The branch law didn't need univalence.** It is two cases of `refl` in the core. Whether a theorem that does need it is worth having in a program is CA8's question.
 - **Not tried:** the JavaScript backend for the erased client, and a client in another package.
