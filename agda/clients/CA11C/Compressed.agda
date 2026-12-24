@@ -7,6 +7,7 @@ module CA11C.Compressed where
 open import Kics.Base
 open import Kics.Runtime
 open import CA10C.Postponed using (postpone)
+open import CA11B.Strict using (strictly)
 
 -- An edge and the node at its end are one constructor. The label holds all bits up to
 -- the node, so a key ends at a node, inside a label, or beyond both. Below a node the
@@ -71,7 +72,8 @@ putM (inside b u)     i v w m l r = one-side i v b (node u m l r)
 putM (apart b u j)    i v w m l r = fork (common w i) b (node u m l r) (node j (just v) leaf leaf)
 
 ------------------------------------------------------------------------
--- `Kics.Runtime.search` with these states, and the same with CA10C's `join` that waits.
+-- `Kics.Runtime.search` with these states: once with CA11B's `join`, which stays strict
+-- whatever the runtime's does, and once with CA10C's, which waits.
 -- Each side of a choice gets a trie made from the one of their parent.
 
 searchFrom  : {A : Set} → Nat → Trie Bool → Tree A → Outcome A
@@ -83,7 +85,7 @@ searchFromC (just false) n       δ i l r = searchFrom n δ l
 searchFromC (just true)  n       δ i l r = searchFrom n δ r
 searchFromC nothing      zero    δ i l r = outcome [] cut
 searchFromC nothing      (suc n) δ i l r =
-  join (searchFrom n (put i false δ) l) (searchFrom n (put i true δ) r)
+  strictly (searchFrom n (put i false δ) l) (searchFrom n (put i true δ) r)
 
 waitingFrom  : {A : Set} → Nat → Trie Bool → Tree A → Outcome A
 waitingFromC : {A : Set} → Maybe Bool → Nat → Trie Bool → ID → Tree A → Tree A → Outcome A
