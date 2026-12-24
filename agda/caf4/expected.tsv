@@ -1,0 +1,42 @@
+default	the match	0	accepted, with the warning
+default	control: proof	0	accepted
+default	proof of false	0	accepted, with the warning
+default	literal true: compile	0	accepted
+default	literal true: run	0	true
+default	literal false: compile	0	accepted
+default	literal false: run	0	false
+default	control: compile	0	accepted
+default	control: run	0	false
+default	program: compile	0	accepted, with the warning
+default	program: run	0	true
+error	the match	42	refused: UnsupportedIndexedMatch at Unbox.agda:13
+error	control: proof	0	accepted
+error	proof of false	42	refused: UnsupportedIndexedMatch at Unbox.agda:13
+error	literal true: compile	0	accepted
+error	literal true: run	0	true
+error	literal false: compile	0	accepted
+error	literal false: run	0	false
+error	control: compile	0	accepted
+error	control: run	0	false
+override	the match	0	accepted
+override	control: proof	0	accepted
+override	proof of false	0	accepted
+override	literal true: compile	0	accepted
+override	literal true: run	0	true
+override	literal false: compile	0	accepted
+override	literal false: run	0	false
+override	control: compile	0	accepted
+override	control: run	0	false
+override	program: compile	0	accepted
+override	program: run	0	true
+quiet	the match	0	accepted
+quiet	control: proof	0	accepted
+quiet	proof of false	0	accepted
+quiet	literal true: compile	0	accepted
+quiet	literal true: run	0	true
+quiet	literal false: compile	0	accepted
+quiet	literal false: run	0	false
+quiet	control: compile	0	accepted
+quiet	control: run	0	false
+quiet	program: compile	0	accepted
+quiet	program: run	0	true

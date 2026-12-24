@@ -1,0 +1,44 @@
+# ./replay.sh on 24 December 2026, each in its own shell of compilers.nix. All three tables are expected.tsv.
+# Source of each Agda: 2.8.0.2 and 2.9.0 from Hackage by nixpkgs; 2.10.0 is agda/agda at 153f16c7496d2ea88f27288d1cb63a9c88b31ac3.
+# Options: those in the first line of each module; per policy those that replay.sh states. Backend: GHC, with its default settings.
+
+[pin]
+Agda version 2.8.0.2
+Built with flags (cabal -f)
+ - debug: enable debug printing ('-v' verbosity flags)
+ - optimise-heavily: extra optimisations
+The Glorious Glasgow Haskell Compilation System, version 9.12.4.20261102
+Linux 6.18.44-fc-v5705 x86_64
+replay: as expected for a compiler with the defect
+exit 0
+
+[release]
+Agda version 2.9.0
+Built with flags (cabal -f)
+ - debug: enable debug printing ('-v' verbosity flags)
+ - optimise-heavily: extra optimisations
+The Glorious Glasgow Haskell Compilation System, version 9.12.5
+Linux 6.18.44-fc-v5705 x86_64
+replay: as expected for a compiler with the defect
+exit 0
+
+[master]
+Agda version 2.10.0
+Built with flags (cabal -f)
+ - debug: enable debug printing ('-v' verbosity flags)
+ - optimise-heavily: extra optimisations
+The Glorious Glasgow Haskell Compilation System, version 9.12.5
+Linux 6.18.44-fc-v5705 x86_64
+replay: as expected for a compiler with the defect
+exit 0
+
+[the warning, the same text on all three]
+Unbox.agda:13.1-18: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor [_], which
+        is not yet supported
+
+when checking the definition of unbox
