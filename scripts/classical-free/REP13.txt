@@ -1,0 +1,3 @@
+# Step REP13 (doc/TASK-LEAN-PARALLEL-478.md, REP13): the search under a renaming of root names, and the controls.
+Cleap/Bridge/REP13Rename.lean
+Cleap/Tests/REP13Rename.lean
