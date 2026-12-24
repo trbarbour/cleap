@@ -1,0 +1,15 @@
+# Step M17 (doc/TASK-LEAN-AFTER-476.md): the measurement of the combined path, outside the build. `run.sh` says how to use it.
+name = "M17Measure"
+defaultTargets = ["m17"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m17"
+root = "Measure"

@@ -889,7 +889,7 @@ def _integrate(q: Queue, number: int) -> tuple[Outcome, str]:
     log(logpath, {"pr": number, "event": "selected", "main": recorded_main, "head": recorded_head})
     selection = recorded_main
     q.note(number, record.Selected(datetime.now(timezone.utc), recorded_main, recorded_head))
-    to_pair = None if dry else selected_change(repo, number, selection, logpath)   # until its pairs are logged
+    to_pair = None if dry or not q.pairs else selected_change(repo, number, selection, logpath)   # until its pairs are logged
     main_wait: datetime | None = None   # since when it has waited for `main`'s run
     unanswered = 0                      # merge requests without an answer
 
@@ -1009,9 +1009,10 @@ class Queue:
     A record is an aid: an error in keeping one is logged and never holds a landing. Only `choose` acts on one."""
 
     def __init__(self, repo: str, dry: bool = False, logpath: str | None = None, poll: float = 60.0,
-                 ahead: dict[int, str] | None = None, blocked: dict[int, Blocker] | None = None, shadow: bool = False) -> None:
+                 ahead: dict[int, str] | None = None, blocked: dict[int, Blocker] | None = None, shadow: bool = False,
+                 pairs: bool = False) -> None:
         self.repo, self.dry, self.logpath, self.poll = repo, dry, logpath, poll
-        self.ahead, self.blocked, self.shadow = ahead or {}, blocked or {}, shadow
+        self.ahead, self.blocked, self.shadow, self.pairs = ahead or {}, blocked or {}, shadow, pairs
         self.seen: dict[int, Seen] = {}
         self.shadowed: set[str] = set()        # the front heads a shadow run was considered for
         self.passes: record.Pick | None = None
@@ -1712,8 +1713,9 @@ def selected_change(repo: str, number: int, main: str, logpath: str | None) -> C
 def log_pairs(repo: str, main: str, a: Change, logpath: str | None) -> None:
     """I10 K10: at each selection, record for every other open change whether it would have been admitted beside the
     selected one `a` on the `main` of the selection, and why not, so that the parked trial can be reopened on evidence.
-    Observation only: an error is logged and never holds the landing. It takes about 15 seconds for each other change,
-    so the queue runs it at its first wait, when the refresh has started."""
+    Observation only: an error is logged and never holds the landing. Only with `--pairs`, since 24 December: it takes
+    about 20 seconds for each other change, which held back the next change's early build by four minutes with a dozen
+    waiting, and Tim declined a trial of pairs that day (doc/reports/REPORT-I27.md). It runs at the first wait, when the refresh has started."""
     try:
         open_prs = gh([f"repos/{repo}/pulls?state=open&base=main&per_page=100"])
         others = [int(p["number"]) for p in open_prs if int(p["number"]) != a.pr and not p.get("draft")]
@@ -2693,6 +2695,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--blocked", action="append", default=[], type=pr_and_blocker, metavar="PR:BY",
                     help="a change that can't land yet: BY is another change's number (until it is closed) or a text")
     ap.add_argument("--shadow", action="store_true", help="build the next change early, in shadow (I11 K6)")
+    ap.add_argument("--pairs", action="store_true", help="log which open changes could have shared the front's run (I10 K10)")
     ap.add_argument("prs", nargs="+", type=int)
     try:
         args = ap.parse_args(argv)
@@ -2702,7 +2705,7 @@ def main(argv: list[str]) -> int:
         print("integrate: a change is listed twice", file=sys.stderr)
         return 2
     return run_queue(Queue(args.repo, args.dry_run, args.log, args.poll, dict(args.ahead), dict(args.blocked),
-                           args.shadow), args.prs, args.ready)
+                           args.shadow, args.pairs), args.prs, args.ready)
 
 
 if __name__ == "__main__":
