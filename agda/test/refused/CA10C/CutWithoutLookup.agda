@@ -3,7 +3,7 @@
 -- One lookup for each unit of fuel would leave out the last one, which finds the choice
 -- open before the search is cut there. The count with that lookup is accepted.
 -- expect: UnequalTerms
--- because: 5 != 1 of type
+-- because: 3 != 1 of type
 module CA10C.CutWithoutLookup where
 
 open import Kics.Base
