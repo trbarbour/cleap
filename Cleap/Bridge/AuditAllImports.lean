@@ -457,6 +457,7 @@ import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
 import Cleap.Tests.REP10Branch
+import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
