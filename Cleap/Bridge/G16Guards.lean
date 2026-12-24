@@ -31,17 +31,20 @@ open Cleap.Bridge.G15Open (SoleChoice semA_open_one)
 
 /-- **A layer of a program around its result**: the opening of an unknown pair on a root, by a `match` (`opening`) or
 by a number built on one of its fields (`forced`: the same choice, written without the failing alternatives), or a
-guard with its own identity and the atom it posts (E3). -/
+guard with its own identity and the atom it posts (E3), or (step G17.2) the place where an unknown is bound, on its
+root (`unknown`). -/
 inductive Layer where
   | opening (q : List Nat)
   | forced (q : List Nat)
   | guard (g : ID) (a : LinAtom)
+  | unknown (q : List Nat)
 
 /-- One layer around a term. -/
 def Layer.around {γ : Type} [NonDet γ] : Layer → γ → γ
   | .opening q, u => Prod.L.narrow (α := Cleap.Std.N.L) (β := Cleap.Std.N.L) (.prog q) fun _ => u
   | .forced q, u => NonDet.choice (.prog q) [2] fun _ => u
   | .guard g a, u => NonDet.guard g (.atom a) u
+  | .unknown _, u => u
 
 /-- `t` below the layers `ls`, outermost first. -/
 def below {γ : Type} [NonDet γ] : List Layer → γ → γ
@@ -54,23 +57,27 @@ def Meaning (σ : Valuation) (R : Prop) : List Layer → Prop
   | [] => R
   | .opening _ :: ls | .forced _ :: ls => Meaning σ R ls
   | .guard _ a :: ls => a.truth σ = true ∧ Meaning σ R ls
+  | .unknown _ :: ls => Meaning σ R ls
 
-/-- Every opening is on a root typed as a pair of numbers. -/
+/-- Every opening is on a root typed as a pair of numbers, and every unknown on a root that has a type. -/
 def Opens (S : TypingCtx) : List Layer → Prop
   | [] => True
   | .opening q :: ls | .forced q :: ls => S q = some (.data (.prod .nat .nat)) ∧ Opens S ls
   | .guard _ _ :: ls => Opens S ls
+  | .unknown q :: ls => (S q).isSome = true ∧ Opens S ls
 
 instance instDecidableOpens (S : TypingCtx) : (ls : List Layer) → Decidable (Opens S ls)
   | [] => .isTrue trivial
   | .opening _ :: ls | .forced _ :: ls => @instDecidableAnd _ _ _ (instDecidableOpens S ls)
   | .guard _ _ :: ls => instDecidableOpens S ls
+  | .unknown _ :: ls => @instDecidableAnd _ _ _ (instDecidableOpens S ls)
 
 /-- The identities of the guards, in order. -/
 def guardIds : List Layer → List ID
   | [] => []
   | .opening _ :: ls | .forced _ :: ls => guardIds ls
   | .guard g _ :: ls => g :: guardIds ls
+  | .unknown _ :: ls => guardIds ls
 
 /-- The identity of a guard is no part of what it says: exchanging the identities of two guards, or giving one to
 both, changes the key equation and not the meaning. -/
@@ -133,6 +140,7 @@ theorem semA_below (c : SoleChoice γ δ) {σ : Valuation} (hσ : OK S σ) {t : 
     exact semA_below c hσ ht h.2
   | .guard g a :: ls, h => (semA_guard_iff σ g a (below ls t) w).trans
       (and_congr_right fun _ => semA_below c hσ ht (ls := ls) h)
+  | .unknown _ :: ls, h => semA_below c hσ ht (ls := ls) h.2
 
 omit [NonDet γ] [Normalize γ] [Semantics γ δ] [Simulates γ δ] [TermTyping γ δ] [BranchTerm γ δ] [JointSem γ δ]
   [LawfulJoint γ δ] in
@@ -142,7 +150,7 @@ theorem meaning_false {σ : Valuation} (ls : List Layer) : ¬ Meaning σ False l
   | nil => exact id
   | cons l ls ih =>
     cases l with
-    | opening _ | forced _ => exact ih
+    | opening _ | forced _ | unknown _ => exact ih
     | guard _ _ => exact fun h => ih h.2
 
 /-- A result that posts no atom means its instances. -/
