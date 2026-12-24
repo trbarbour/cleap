@@ -25,7 +25,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## Lean after #476
 
-Start [all eleven assignments](TASK-LEAN-AFTER-476.md#common-brief) independently of one another and the [ten Agda assignments](#agda-after-ca10j). Match existing work first. If capacity is limited, prioritise V31, M17, M18, REP8 and I25 within Lean. One owner, worktree, branch and PR per row. Reserve separate benchmark slots across both streams. Follow the [delivery rules](#delivery-for-each-lean-assignment).
+Start [all eleven assignments](TASK-LEAN-AFTER-476.md#common-brief) independently of one another and the [Agda assignments](#agda-after-ca10j). Match existing work first. If capacity is limited, prioritise V31, M17, M18, REP8 and I25 within Lean. One owner, worktree, branch and PR per row. Reserve separate benchmark slots across both streams. Follow the [delivery rules](#delivery-for-each-lean-assignment).
 
 | Brief | Assignment | Evidence |
 | --- | --- | --- |
