@@ -97,9 +97,10 @@ def Tm.place : {Γ : Ctx} → {a : Ty} → Tm Γ a → Row PlaceName Γ → Nat 
   | _, _, .choice i e₀ e₁, π, n, k, rest =>
     if k < n + e₀.sites then e₀.place π n k rest
     else if k < n + e₀.sites + e₁.sites then e₁.place π (n + e₀.sites) k rest
-    else match rest with
+    else if k = n + e₀.sites + e₁.sites then match rest with
       | [] => some i
       | _ :: _ => none
+    else none
   | _, _, .ite c e₀ e₁, π, n, k, rest =>
     if k < n + c.sites then c.place π n k rest
     else if k < n + c.sites + e₀.sites then e₀.place π (n + c.sites) k rest
@@ -109,13 +110,54 @@ def Tm.place : {Γ : Ctx} → {a : Ty} → Tm Γ a → Row PlaceName Γ → Nat 
   | _, _, .fst e, π, n, k, rest => e.place π n k rest
   | _, _, .snd e, π, n, k, rest => e.place π n k rest
   | _, _, .var _, _, _, _, _ => none
-  | _, _, .call x, π, _, _, rest => match rest with
-    | [] => none
-    | k :: rest => π.get x k rest
+  | _, _, .call x, π, n, k, rest =>
+    if k = n then match rest with
+      | [] => none
+      | k :: rest => π.get x k rest
+    else none
   | _, _, .letS e e', π, n, k, rest =>
     if k < n + e.sites then e.place π n k rest
     else e'.place (.cons () π) (n + e.sites) k rest
   | _, _, .letN e e', π, n, k, rest => e'.place (.cons (fun k rest => e.place π 0 k rest) π) n k rest
+
+/-- **Only its own numbers have places**: a number that the program doesn't give has none, whatever is
+below it. -/
+theorem Tm.place_outside : ∀ {Γ : Ctx} {a : Ty} (t : Tm Γ a) (π : Row PlaceName Γ) {n k : Nat}
+    (rest : List Nat), k < n ∨ n + t.sites ≤ k → t.place π n k rest = none
+  | _, _, .lit _, _, _, _, _, _ => rfl
+  | _, _, .choice _ e₀ e₁, π, n, k, rest, h => by
+    simp only [Tm.sites] at h
+    simp only [Tm.place]
+    split
+    · exact e₀.place_outside π rest (by omega)
+    split
+    · exact e₁.place_outside π rest (by omega)
+    exact ite_eq_right (by omega)
+  | _, _, .ite c e₀ e₁, π, n, k, rest, h => by
+    simp only [Tm.sites] at h
+    simp only [Tm.place]
+    split
+    · exact c.place_outside π rest (by omega)
+    split
+    · exact e₀.place_outside π rest (by omega)
+    exact e₁.place_outside π rest (by omega)
+  | _, _, .pair e₁ e₂, π, n, k, rest, h => by
+    simp only [Tm.sites] at h
+    simp only [Tm.place]
+    split
+    · exact e₁.place_outside π rest (by omega)
+    exact e₂.place_outside π rest (by omega)
+  | _, _, .fst e, π, _, _, rest, h => e.place_outside π rest h
+  | _, _, .snd e, π, _, _, rest, h => e.place_outside π rest h
+  | _, _, .var _, _, _, _, _, _ => rfl
+  | _, _, .call _, _, _, _, _, h => ite_eq_right (by simp only [Tm.sites] at h; omega)
+  | _, _, .letS e e', π, n, k, rest, h => by
+    simp only [Tm.sites] at h
+    simp only [Tm.place]
+    split
+    · exact e.place_outside π rest (by omega)
+    exact e'.place_outside _ rest (by omega)
+  | _, _, .letN _ e', _, _, _, rest, h => e'.place_outside _ rest h
 
 /-- **The place in the source of an identity of the target.** -/
 def placeOf {a : Ty} (e : Tm [] a) : ID → Option Nat

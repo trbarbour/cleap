@@ -507,9 +507,10 @@ theorem place_choice (i : Nat) (e₀ e₁ : Tm Γ a) (k : Nat) (rest : List Nat)
     (Tm.choice i e₀ e₁).place π n k rest =
       if k < n + e₀.sites then e₀.place π n k rest
       else if k < n + e₀.sites + e₁.sites then e₁.place π (n + e₀.sites) k rest
-      else match rest with
+      else if k = n + e₀.sites + e₁.sites then match rest with
         | [] => some i
-        | _ :: _ => none := rfl
+        | _ :: _ => none
+      else none := rfl
 
 theorem Placed.choice₀ {i : Nat} {e₀ e₁ : Tm Γ a} (h : Placed P (.choice i e₀ e₁) π s n) :
     Placed P e₀ π s n := fun k h₁ h₂ q => by
@@ -524,7 +525,7 @@ theorem Placed.choice₁ {i : Nat} {e₀ e₁ : Tm Γ a} (h : Placed P (.choice 
 theorem Placed.choice {i : Nat} {e₀ e₁ : Tm Γ a} (h : Placed P (.choice i e₀ e₁) π s n) :
     P (.prog ((n + e₀.sites + e₁.sites) :: s)) = some i := by
   have := h (n + e₀.sites + e₁.sites) (by omega) (by simp only [Tm.sites]; omega) []
-  rwa [place_choice, ite_eq_right (by omega), ite_eq_right (by omega)] at this
+  rwa [place_choice, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl] at this
 
 theorem Placed.cond {c : Tm Γ .bit} {e₀ e₁ : Tm Γ a} (h : Placed P (.ite c e₀ e₁) π s n) :
     Placed P c π s n := fun k h₁ h₂ q => by
@@ -802,6 +803,7 @@ theorem eval_sim : ∀ f : Nat, Sim P lvl ks₀ f
       have := hP n (Nat.le_refl _) (Nat.lt_succ_self _) (q ++ [k])
       rw [List.append_assoc, List.reverse_append] at this
       refine this.trans ?_
+      refine (ite_eq_left rfl).trans ?_
       show π.get x k q.reverse = _
       rw [hπ]
     | letS e e' =>

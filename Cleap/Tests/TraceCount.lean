@@ -263,6 +263,14 @@ translation decides an identity that the right one doesn't have. -/
 example : mismatch ((events whole [false, false, false]).map eventView)
     (placesOf whole (target wholeM 0) [false, false, false]) = some (1, some 2, none) := by decide
 
+/-- An identity that the translation of `p5` doesn't make has no place, so a fault with one is named too
+(`Tm.place_outside`). -/
+example : (placeOf p5 (.prog [0]), placeOf p5 (.prog [1]), placeOf p5 (.prog [999])) =
+    (some 1, some 2, none) := rfl
+
+/-- The bound may be generous: the enumeration goes no further than the traces do. -/
+example : (traces p5 1000).map List.length = some 4 := rfl
+
 /-! ## T8: the same fuel isn't promised
 
 A failure beside a choice that needs one level of fuel. A pair is read from left to right, so at fuel 0

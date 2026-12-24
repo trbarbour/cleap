@@ -387,14 +387,15 @@ theorem Valid.eq_of_append {e : Tm [] a} {v w : Val a} {ks more : List Bool} (h 
 /-- A trace with its value. -/
 abbrev Traced (a : Ty) : Type := List Bool × Val a
 
-/-- The traces that continue `ks`, if `more` has those of the runs that need more than `ks`. -/
-def tracesAt (e : Tm [] a) (ks : List Bool) (more : Option (List (Traced a))) :
+/-- The traces that continue `ks`, if `more` has those of the runs that need more than `ks`.
+`more` is evaluated only for such a run, so the enumeration visits no list beyond a trace. -/
+def tracesAt (e : Tm [] a) (ks : List Bool) (more : Unit → Option (List (Traced a))) :
     Option (List (Traced a)) :=
   match run e ks with
   | .ok v s => match s.input with
     | [] => some [(ks, v)]
     | _ :: _ => some []
-  | .need _ => more
+  | .need _ => more ()
   | .stuck => none
 
 /-- Both lists, when both are there. -/
@@ -407,9 +408,9 @@ def both {α : Type} (o o' : Option (List α)) : Option (List α) :=
 
 /-- The traces that continue `ks` by at most `d` more alternatives; `none` when one needs more. -/
 def tracesFrom (e : Tm [] a) : Nat → List Bool → Option (List (Traced a))
-  | 0, ks => tracesAt e ks none
+  | 0, ks => tracesAt e ks fun _ => none
   | d + 1, ks =>
-    tracesAt e ks (both (tracesFrom e d (ks ++ [false])) (tracesFrom e d (ks ++ [true])))
+    tracesAt e ks fun _ => both (tracesFrom e d (ks ++ [false])) (tracesFrom e d (ks ++ [true]))
 
 /-- **The traces of a program**, with their values; `none` when one is longer than `d`. -/
 def traces (e : Tm [] a) (d : Nat) : Option (List (Traced a)) := tracesFrom e d []
@@ -421,10 +422,10 @@ theorem both_some {α : Type} {o o' : Option (List α)} {l : List α} (h : both 
 
 /-- What `tracesAt` returns: the traces that continue `ks`, or what it is given, at a run that needs
 more. -/
-theorem tracesAt_cases {e : Tm [] a} {ks : List Bool} {more : Option (List (Traced a))}
+theorem tracesAt_cases {e : Tm [] a} {ks : List Bool} {more : Unit → Option (List (Traced a))}
     {l : List (Traced a)} (h : tracesAt e ks more = some l) :
     ((∀ x : Traced a, x ∈ l ↔ (∃ js, x.1 = ks ++ js) ∧ Valid e x.2 x.1) ∧ (l.map Prod.fst).Nodup) ∨
-      (more = some l ∧ ∃ i, run e ks = .need i) := by
+      (more () = some l ∧ ∃ i, run e ks = .need i) := by
   unfold tracesAt at h
   split at h
   · rename_i v s hr
