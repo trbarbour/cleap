@@ -374,6 +374,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V27Write, "step V27.3: the class's writer: a quoted term and table read back, and the arm that a level has for them"),
     (`Cleap.Bridge.V28Tests, "step V28.2: matchers, fuel levels and applications that run a call otherwise than written, refused by the comparison alone"),
     (`Cleap.Bridge.V28Write, "step V28.1: the matcher of the class of refusal G3's exception, written from its name and types"),
+    (`Cleap.Bridge.V29Tests, "step V29.3: altered arms and fuel functions with the class's own checks off, and writers that leave something out"),
+    (`Cleap.Bridge.V29Write, "step V29: the rest of a unit of the class of refusal G3's exception, written: its level's other arms and its fuel function"),
     (`Cleap.Bridge.V2Regressions, ""),
     (`Cleap.Bridge.V5Client, ""),
     (`Cleap.Bridge.V5Emission, ""),
