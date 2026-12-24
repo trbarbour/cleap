@@ -5,3 +5,10 @@ xR c0:left
 sLRRL c0:left c1:right c1:right c0:left
 xLRRL c1:right c0:left c0:left c1:right
 q not an input
+S0 L:left
+S1 R:right
+X0 R:right
+X1 L:left
+S0110 L:left R:right R:right L:left
+X0110 R:right L:left L:left R:right
+S0L not an input
