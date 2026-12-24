@@ -2,7 +2,7 @@
 
 -- The second part may begin again only from decisions that the first part kept.
 -- expect: UnequalTerms
--- because: != nothing of type Maybe Bool
+-- because: != nothing
 module CA10G.OtherStart where
 
 open import Kics.Base
