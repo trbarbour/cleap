@@ -11,8 +11,9 @@
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 [ $# = 2 ] || { echo "usage: survey.sh <fault> <file>" >&2; exit 2; }
+report=$(realpath "$2")       # before any change of directory
 if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
-  exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/ca13f/survey.sh" "$1" "$(realpath "$2")")"
+  exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/ca13f/survey.sh" "$1" "$report")"
 fi
 [ "$1" = none ] || [ -f "$here/ca13f/faults/$1.patch" ] || { echo "no fault '$1'" >&2; exit 2; }
 
@@ -43,4 +44,4 @@ report() { # <file> <what> <Agda's output>
     esac
   done < <(find src clients test/refused -name '*.agda' ! -path 'clients/main/*' | LC_ALL=C sort -t/ -k1,1r -k2)
   echo "# $total files, $wrong with another verdict"
-} > "$2"
+} > "$report"
