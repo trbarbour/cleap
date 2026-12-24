@@ -442,7 +442,7 @@ def goodLemmaIdents0 (env : Environment) : Array Ident := Id.run do
   -- The product table's (step P2.2).
   for n in [`Prod.L.mk_good, `Prod.L.hole_good, `Prod.L.narrow_good,
       -- The open projections in a result (step G8.1).
-      `Prod.L.fstO_hole_good, `Prod.L.sndO_hole_good] do
+      `Prod.L.fstO_hole_good, `Prod.L.sndO_hole_good, `Prod.L.fstO_good, `Prod.L.sndO_good] do
     if env.contains n then out := out.push (mkCIdent n)
   return out
 
