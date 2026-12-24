@@ -1,4 +1,4 @@
-# group: c
+# group: a
 . scripts/checks-lib.sh
 
 # Step I15 (doc/TASK-I15.md). T1: what Lake builds again after an edit of a hidden body and of an exposed one,

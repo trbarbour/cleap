@@ -1,0 +1,4 @@
+# Step I26 (doc/TASK-LEAN-AFTER-476.md): a flat typing context by a test on the list of its sites, and its proofs.
+Cleap/Bridge/I26Emit.lean
+Cleap/Bridge/I26Flat.lean
+Cleap/Tests/I26FlatTests.lean

@@ -323,7 +323,7 @@ jobs:
       - name: Check the source semantics' dependencies
         run: ./scripts/check-source-deps.sh
 
-  # C4: the checks themselves reject known-bad fixtures, in three groups of about equal length (K3; I11 K5).
+  # C4: the checks themselves reject known-bad fixtures, in four groups of about equal length (K3; I11 K5; 24 December).
   self-test:
     needs: [changes, build]
     if: needs.changes.outputs.lean == 'true'
@@ -332,7 +332,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [a, b, c]
+        part: [a, b, c, d]
     steps:
       - uses: actions/checkout@v7
       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
