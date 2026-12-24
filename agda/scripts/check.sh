@@ -14,7 +14,7 @@
 # on a machine of its own, those that its matrix lists (they must be PARTS: scripts/change_routes.py), and
 # nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-PARTS=(modules clients generator collision routes)
+PARTS=(modules studies1 studies2 clients generator collision routes)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
@@ -48,7 +48,8 @@ agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '
 # would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
 grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
-# Part `modules`: every module and client is accepted, and what must be refused is.
+# Parts `modules`, `studies1` and `studies2`: every module and client is accepted, and what must be refused is. Each starts
+# from the checked sources and takes some of the groups below; `modules` also checks what the sources import.
 # The source meaning is a second opinion on the runtime only while it doesn't use it, directly or through another module
 # (steps CA2 and CA3; L15). Agda itself says what a file imports, however far away. independent <root>: prints the path
 # from a module under <root>/src/Meaning to one that isn't allowed, and fails; or accepts all of them.
@@ -146,12 +147,49 @@ group() {
   done < <(grouped)
 }
 
-modules() {
-  local f m c groups sources
-  meaning_apart & m=$!
+# part_of[<group>]: which part checks it. The files beside the directories belong to `modules`; the directories, one for
+# each step, are dealt to the other two in turn. A new directory needs no line here, and none is without a part.
+declare -A part_of=()
+deal() {
+  local g i=0
+  while IFS= read -r g; do
+    if [ "$g" = . ]; then part_of[$g]=modules; else part_of[$g]=studies$((i % 2 + 1)); i=$((i + 1)); fi
+  done < <(grouped | while IFS= read -r f; do group_of "$f"; done | LC_ALL=C sort -u)
+}
+
+# Every module under src is accepted. Done once, however many of the three parts are asked for.
+sources=()
+check_sources() {
+  local f
+  [ "${#sources[@]}" = 0 ] || return 0
   mapfile -t sources < <(agda_files src)
   [ "${#sources[@]}" -gt 0 ] || fail "no Agda file under agda/src"
   for f in "${sources[@]}"; do accepted "$f"; done
+}
+
+# check_groups <part>: its groups, at the same time.
+check_groups() {
+  local g f mine=() want=()
+  deal
+  for g in "${!part_of[@]}"; do [ "${part_of[$g]}" != "$1" ] || mine+=("$g"); done
+  [ "${#mine[@]}" -gt 0 ] || fail "part '$1' has no group"
+  mkdir -p "$tmp/done"
+  export tmp; export -f fail agda_files accepted refused grouped group_of group
+  printf '%s\n' "${mine[@]}" | xargs -P "$(nproc)" -I{} bash -euo pipefail -c 'group "$1"' _ {} \
+    || fail "a client was not accepted, or a file under agda/test/refused was not refused as expected"
+  # No file of these groups is left out.
+  while IFS= read -r f; do
+    g=$(group_of "$f")
+    [ "${part_of[$g]}" != "$1" ] || want+=("$f")
+  done < <(grouped)
+  diff <(printf '%s\n' "${want[@]}" | LC_ALL=C sort) <(for g in "${mine[@]}"; do cat "$tmp/done/group-$g"; done | LC_ALL=C sort) || fail "a group left these files out"
+  echo "$1: ${#sources[@]} sources; groups ${mine[*]}: ${#want[@]} files of clients and refusals as expected"
+}
+
+modules() {
+  local m c
+  meaning_apart & m=$!
+  check_sources
   core_apart & c=$!
 
   # `--safe` doesn't exclude every inconsistency of the Cubical modes: with `primFaceForall`, with `primGlue` at two levels,
@@ -161,15 +199,19 @@ modules() {
   if grep -rnE 'primFaceForall|primGlue' src clients; then fail "a primitive with a known inconsistency is named"; fi
 
   [ -n "$(agda_files test/refused)" ] || fail "no Agda file under agda/test/refused"
-  mkdir "$tmp/done"
-  groups=$(grouped | while IFS= read -r f; do group_of "$f"; done | LC_ALL=C sort -u)
-  export tmp; export -f fail agda_files accepted refused grouped group_of group
-  xargs -P "$(nproc)" -I{} bash -euo pipefail -c 'group "$1"' _ {} <<<"$groups" || fail "a client was not accepted, or a file under agda/test/refused was not refused as expected"
-  # No file is left out by the division into groups.
-  diff <(grouped | LC_ALL=C sort) <(cat "$tmp"/done/group-* | LC_ALL=C sort) || fail "a group left these files out"
+  check_groups modules
   wait "$m" || fail "the check of what src/Meaning reaches failed"
   wait "$c" || fail "the check of what the core proof reaches failed"
-  echo "modules: ${#sources[@]} sources, $(agda_files clients | grep -vc '^clients/main/') clients accepted, $(agda_files test/refused | wc -l) files refused as expected"
+}
+
+studies1() {
+  check_sources
+  check_groups studies1
+}
+
+studies2() {
+  check_sources
+  check_groups studies2
 }
 
 # A fault inside the generator: in `liftArgs`, all arguments of a call get one supply. Replaying the generator accepts
@@ -315,12 +357,15 @@ routes() {
   [ "$bad" = 0 ] || fail "a route failed"
 }
 
-# `modules` comes first and by itself: a fault in a module is then reported by its own name. The others run at the same
-# time. Each runs as a command of its own, since bash doesn't stop at a failure inside a function that `||` follows.
+# `modules` and the studies come first and one after another: a fault in a module is then reported by its own name, and the
+# sources are checked once. The others run at the same time. Each runs as a command of its own, since bash doesn't stop at a failure inside a function that `||` follows.
 if wants modules; then modules; fi
+if wants studies1; then studies1; fi
+if wants studies2; then studies2; fi
 running=()
 for part in "${PARTS[@]}"; do
-  if [ "$part" != modules ] && wants "$part"; then "$part" & running+=("$!"); fi
+  case $part in modules|studies1|studies2) continue;; esac
+  if wants "$part"; then "$part" & running+=("$!"); fi
 done
 failed=0
 for p in ${running[@]+"${running[@]}"}; do wait "$p" || failed=1; done

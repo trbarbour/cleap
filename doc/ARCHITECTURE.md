@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Updated 24 December 2026 UTC for representation guidance · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 24 December 2026 UTC for representation guidance and the Agda audit · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -187,6 +187,25 @@ For tier 2 preconditions, provide an explicit request to check an obligation on 
 Keep the trusted part small. A complex lifter, tactic or solver may propose an implementation, proof or certificate. Validate the result against a statement fixed independently from the proposed output. Record the source identity, resolved arguments, tier, observation and hypotheses in that statement. A kernel-checked theorem about a weaker proposition can be perfectly valid and useless. Require an explicit bridge from the user's declaration to the source syntax being certified.
 
 A verified Lean definition also makes no promise about allocation, stack depth, compiler correctness, native dependencies or availability in a freestanding environment. Treat a Linux-kernel target as a separate feasibility project. Isolate a small first-order subset and specify memory, stack, ABI, failure handling and runtime services before considering deployment. Proof erasure alone cannot establish those properties.
+
+### Agda audit classes and strictness
+
+For the Agda study, classify each audited project module by its role. The verified core includes executable definitions whose behaviour the proofs establish. A module's ability to compile, its directory and its `--safe` header do not decide its role.
+
+| Class | Permitted project imports | Builtin policy |
+| --- | --- | --- |
+| **Verified core** | Verified core only | Retain [CAF2's allowlist](../agda/caf2/src/Roots.hs) unchanged. Exclude `Agda.Builtin.Strict` from the entire dependency closure. |
+| **Executable support** | Verified core and executable support | Same list plus `Agda.Builtin.Strict` for deliberate control of evaluation in clients, formatting and measurement. |
+
+Apply the policy at each importing module, even when auditing an executable root. No core definition, source semantics, search theorem or certificate may depend directly or indirectly on support. Keep proofs of core behaviour in the core. A support program calling that function has its own obligations for what it asks the function to evaluate and what it reports.
+
+Both classes retain safe, Cubical-compatible checking, fatal warnings and the controls on imports, postulates and replacement code. Keep foreign I/O entry points, provisional Cubical experiments and adverse fixtures separately inventoried outside both classes. Neither class may import them. Changes to either builtin list require explicit review.
+
+[CA10F.Program](../agda/clients/CA10F/Program.agda) uses `primForce` to evaluate the count and sum while consuming answers. [CA10J.Program](../agda/clients/CA10J/Program.agda) uses that consumer. Accept both as executable support. Prefer narrow imports such as `using (primForce)`. The builtin forces weak head normal form. Forcing a pair alone does not force both fields.
+
+Keep laziness at the source boundary. A client requesting a total may force its running sum. A client requesting the first answer should not compute that total as a side effect. The value equality provided by `primForceLemma` alone cannot establish unchanged demand, sharing, termination cost or space use. Any proposal to force evaluation inside search needs separate review against [§2](#2-preserve-demand-sharing-and-effects), including cuts, unused failures, repeated choices and the compiled observation. The permission to use Strict covers consumers only. It grants no exception to the core audit.
+
+[CAF3](TASK-AGDA-AFTER-474.md#caf3) specifies the candidate check and its negative controls. Until integration, report the class of each root and distinguish a CAF2 core verdict from review of executable support.
 
 ## 7. Relate fuel to work without promising an oracle
 
