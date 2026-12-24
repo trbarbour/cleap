@@ -1,0 +1,15 @@
+# Step M14 (doc/TASK-LEAN-AFTER-451.md): the measurement of elimination with a budget, outside the build. `run.sh` says how to use it.
+name = "M14Measure"
+defaultTargets = ["m14"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m14"
+root = "Measure"
