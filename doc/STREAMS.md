@@ -6,8 +6,8 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [C6](reports/REPORT-C6.md), [G17](reports/REPORT-G17.md), [I22](reports/REPORT-I22.md), [V28](reports/REPORT-V28.md), [I23](reports/REPORT-I23.md) and [M12](reports/REPORT-M12.md) have landed. [REP1](TASK-REP1.md) applies the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) to two generated queries under Q22 and to forgetting multiplicity. See the [Lean review](REVIEW-LEAN-THROUGH-430.md) for the remaining proposals. | Changes to the public contract, production pin or audit guarantees |
-| Cubical Agda (CA) | [CA8](TASK-CA8.md) is assigned to Claude Code. Test an erased proof about the occurrences returned by generated bounded search. Keep the compatible core independently checkable on the current pin. | Whether the client benefit justifies the cost, what CA9 should test and any change of pin or production host |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [REP1](reports/REPORT-REP1.md) is complete. [Start REP2, REP3, M13 and V29 in parallel](#lean-work-after-rep1). REP4 and REP5 are later investigations. See the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) and [solver and validator review](REVIEW-LEAN-THROUGH-430.md). | Changes to the public contract, production pin or audit guarantees |
+| Cubical Agda (CA) | Run [CA8](TASK-CA8.md), [CA9A](TASK-CA9A.md), [CA9B](TASK-CA9B.md), [CA9C](TASK-CA9C.md) and [CAF1](TASK-CAF1.md) concurrently under the [ownership plan](#five-parallel-agda-assignments). | Reusable principles, acceptable cost, foundational assurance and any change of pin or host |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -22,6 +22,48 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Use the repository for handoffs. Link the brief, PR, exact revision, report, tests, unresolved decisions and relevant counterexamples. Distinguish proposed work from merged decisions. Keep reports under `doc/reports/` and decision traces under `doc/trace/`. Each thread must be able to resume from those links.
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
+
+## Lean work after REP1
+
+These six [Claude Code](../CLAUDE.md) briefs share [the reviewed base at a851fdc](https://github.com/trbarbour/cleap/tree/a851fdc6fc56d67c51fc76ff587a15d3cfaa34fe), including [REP1](reports/REPORT-REP1.md) and [its review](REVIEW-LEAN-THROUGH-434.md). The first four are ready to start together. Match any work already in progress to its row before starting another thread. Give each active row one owner and its own branch and worktree based on current main. Record the actual starting commit and any relevant differences from the reviewed base.
+
+| Assignment | Independent work and ownership | Handoff |
+| --- | --- | --- |
+| [REP2](TASK-REP2.md) | Proof-producing checks for supplied match-free terms. Own the command and REP2 proofs and fixtures. | List supported shapes and claims that still depend on a supplied term. |
+| [REP3](TASK-REP3.md) | Projection demand. Own REP3 model proofs and generated controls. Work directly against REP1. | Give REP2 a proved consumer rule or a counterexample before adding matches to the command. |
+| [M13](TASK-M13.md) | Measure guard sums with existing rules first. Own the solver experiment and any isolated case-checker prototype. | Report incremental wins, checking costs and branch-scope evidence before proposing a change of defaults. |
+| [V29](TASK-V29.md) | Validate the remaining unit arms and fuel function. Own the G3 validator, writers and controls. | Review the new trust table before extending the exception. |
+| Later · [REP4](TASK-REP4.md) | Redundant store representations and a theorem for clients. | Compare lookup simulation with normalisation. No production store change. |
+| Later · [REP5](TASK-REP5.md) | After REP3, study a complete family of observations for a specified context grammar. | Return a theorem for the precise grammar and examples of its limits. |
+
+REP4 and REP5 are briefs for a subsequent round. The coordinator assigns them separately. Neither blocks the current four or CA8. REP2 and REP3 share examples by specification and use separate local fixtures. Leave C6 and REP1 interfaces fixed during their first implementations. Reconcile any duplicated helper after both reports. A delay in one thread need not delay another.
+
+### Delivery for each Lean assignment
+
+- Follow [CHECKS](CHECKS.md) and the single integration queue above. Keep Lean 4.36.0, L13, D29, the public contract, toolchain and CI safeguards intact. No new axioms, proof holes, choice dependencies or audit exceptions. Keep computational evidence executable. Pin headline theorem profiles within the existing limits, at most `propext` and `Quot.sound` for these proofs. Preserve stricter local limits.
+- Use the paths in the brief. Each owner supplies their own per-module records, examples, classical-free list and required imports. Keep edits to common inventory, registration and test entry points additive. The integrator resolves overlaps on the selected branch, regenerates affected records and verifies the combined tree. Leave shared design documents and other threads' tests to the coordinator.
+- For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
+- For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
+
+## Five parallel Agda assignments
+
+Start all five threads from landed CA7 or later on main, each in its own worktree and branch with one implementation PR and its own report and trace. CA8 continues. Its advice for CA9 is input to the joint review. No thread needs another thread's unmerged code, results or permission to start, submit or land through the queue.
+
+| Owner | Write scope in addition to its own report and trace |
+| --- | --- |
+| CA8 | Generated search experiment, shared pilot modules, client drivers and `agda/scripts/check.sh` as specified in its brief. Leave the reserved paths below to their owners. |
+| CA9A | `agda/clients/CA9A/`, `agda/test/refused/CA9A/` and optional isolated runs in `agda/ca9a/` |
+| CA9B | `agda/clients/CA9B/`, `agda/test/refused/CA9B/` and isolated runs in `agda/ca9b/` |
+| CA9C | `agda/clients/CA9C/`, `agda/test/refused/CA9C/` and optional isolated runs in `agda/ca9c/` |
+| CAF1 | `agda/caf1/` only for its independent harness, fixtures and experimental pins. No imports into the pilot. |
+
+The coordinator owns the stream plan, shared instructions and any later integration of common tooling. Use the same task code in `doc/reports/REPORT-<code>.md` and `doc/trace/<code>.md`. Report shared needs there. Avoid concurrent edits to indexes, common modules, CI or toolchain files. Keep the Lean programme and integration queue independent of these research results.
+
+**Common checks.** Use [the pin](../agda/toolchain.nix) and run [the clean check](../agda/scripts/check.sh) for each PR. Its recursive discovery checks safe Agda files under `clients` outside `clients/main` without rewriting their modes. Use the assigned module prefix and first-line `--safe` options, keep warnings fatal and pair any expected refusal with an accepted control. Follow the existing diagnostic conventions. Keep standalone drivers, additional library files and experimental toolchains outside the discovery roots. Give each separate run a reproducible command and record its actual result. Green pilot CI alone says nothing about those runs. No symbolic links under `agda/`.
+
+**Trust and handoff.** Follow [CA8 §4](TASK-CA8.md#4-foundational-safeguards). Keep compatible arguments independently checkable and label Cubical comparisons experimental. Exclude postulates, unchecked termination, replacement implementations and new assumed laws from verified modules. Keep external I/O separate. CAF1 owns isolated upstream reproducers. Escalate any effect on a live correctness claim immediately, qualify that claim and continue unaffected work. Preserve the production pin, foundational policy and existing limits on external communication.
+
+For each handoff record the base and tested revision, exact files, commands, results, counterexamples, trust assumptions, limitations and recommendation. At joint review compare obligations actually discharged, second-client reuse, lost observations, emitted code and costs where relevant. Decide what to carry into [the representation investigation](NOTE-REPRESENTATION.md) and CA10. No automatic promotion to production, adoption of a shared framework, CU implementation or upstream contact follows.
 
 ## Cubical Agda milestones
 
@@ -39,7 +81,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 
 ## Next investigations
 
-[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim has authorised CA8 as a bounded experiment. The Cubical evidence is provisional given the [foundational issues](TASK-CA8.md#4-foundational-safeguards). Later milestones remain proposals. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
+[CA6](reports/REPORT-CA6.md) and its [independent review](REVIEW-CA5-CA6.md) conclude the original feasibility study. Tim has chosen to retain its checked reference and pursue two new questions. Following the [CA7 and CU0 review](REVIEW-CA7-CU0.md), Tim has authorised five parallel investigations. The Cubical evidence is provisional given the [foundational issues](TASK-CA8.md#4-foundational-safeguards). Later milestones remain proposals. Lean remains the production host. Neither a favourable Agda result nor a compiler experiment changes that decision automatically.
 
 ### CA — Could we develop CLeaP for production on Agda?
 
@@ -47,7 +89,10 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | --- | --- |
 | [CA7](TASK-CA7.md) | [Interface experiment](reports/REPORT-CA7.md). A compiled client uses explicit maps and imports an erased theorem. CA8 builds on this result. |
 | [CA8](TASK-CA8.md) | Compare plain, separate-proof and erased-interface clients of generated `upTo`. Preserve translation and soundness on cuts. Require exhaustion for exact enumeration, detect a recursive identity collision and measure build and runtime costs. |
-| CA9 | Run the [structured representation investigation](NOTE-REPRESENTATION.md). Compare ordinary laws, structural identity and relational reasoning on the same observations. |
+| [CA9A](TASK-CA9A.md) | Derive canonical maps for labelled choices, products and natural numbers. Compare explicit uniqueness with structured identity. |
+| [CA9B](TASK-CA9B.md) | Prove representation independence for redundant stores. Compare relations, normal forms and a quotient with executable lookup and update. |
+| [CA9C](TASK-CA9C.md) | Model shared and independent demand, compatible partial decisions and the observations of finite search. Compare with CA4B. |
+| [CAF1](TASK-CAF1.md) | Reproduce the Cubical consistency and erasure issues in isolation. Test candidate fixes and assess exposure of the existing development. |
 | CA10 | Measure realistic search, sharing, allocation, residency, time and proof maintenance against explicit baselines. Compare equivalent workloads and results, including cuts. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
 
