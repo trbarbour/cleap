@@ -375,6 +375,12 @@ import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V30Equations
 import Cleap.Bridge.V30Runs
 import Cleap.Bridge.V30Tests
+import Cleap.Bridge.V31Check
+import Cleap.Bridge.V31Runs
+import Cleap.Bridge.V31Templates
+import Cleap.Bridge.V31Tests
+import Cleap.Bridge.V31Texts
+import Cleap.Bridge.V31Write
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client
