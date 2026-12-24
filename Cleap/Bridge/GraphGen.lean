@@ -1240,8 +1240,23 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
               (← `(Cleap.Bridge.GraphRead.sread_let_det $bS $tS rfl $δ $wv)))
       match privs with
       | [] =>
-        if let some (``Cleap.Source.Tm.free, _) ← viewTm? bnd then
-          return .error .unknownAfter
+        if let some (``Cleap.Source.Tm.free, fa) ← viewTm? bnd then
+          -- Step G17.2: an unknown bound here is quantified here, behind the guards in front of it. Its number is
+          -- named afresh: every name in scope occurs in the environment or in the result's name.
+          let some ty := fa.back? | return .error (.internal "an unknown without a type")
+          let ty ← whnf ty
+          let used (y : Name) : Bool := mentions δ y || mentions wv y || v.getId == y
+          let taken := [`x, `y, `z, `u, `w].filter used
+          if ty.isConstOf ``Cleap.Source.Ty.nat then
+            let y := freshName taken [`x, `y, `z, `u, `w]
+            if used y then return .error (.tooDeep "the names of the unknowns")
+            return ← readTreeF n [(.freeNat, [mkIdent y])] env δ wv v onNat e
+          if ← isDefEq ty (mkApp2 (mkConst ``Cleap.Source.Ty.pair) (mkConst ``Cleap.Source.Ty.nat)
+              (mkConst ``Cleap.Source.Ty.nat)) then
+            let some (y₁, y₂) := [(`x₁, `x₂), (`y₁, `y₂), (`z₁, `z₂), (`u₁, `u₂)].find? fun (y₁, y₂) =>
+              !used y₁ && !used y₂ | return .error (.tooDeep "the names of the unknowns")
+            return ← readTreeF n [(.freePair, [mkIdent y₁, mkIdent y₂])] env δ wv v onNat e
+          return .error .unknownType
         match ← undefProofF (fun i => env[i]? matches some .bot) 100000 bnd with
         | some h => undef h
         | none => det
@@ -1371,6 +1386,13 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
       | true, _ => return .error (.internal "a number result that is not a number")
       | false, _ => return .ok { prop := some (← `($v = $(← sv.val))), pf := leaf }
 
+/-- The number of the unknowns that a source term binds, wherever they stand. -/
+def freeCount : Expr → Nat
+  | .app f a => freeCount f + freeCount a
+  | .lam _ _ b _ | .mdata _ b => freeCount b
+  | .const c _ => if c == ``Cleap.Source.Tm.free then 1 else 0
+  | _ => 0
+
 /-- **`q.graph_iff` with several leading private binders** (step G9.1, D1, C1): the nested existential in
 binding order, `∃ y₁ …, ∃ y₂ …, P ∧ v = r`, a private number contributing one number binder and a
 private pair two, shared by every projection of it; the body read by `readTreeF`. U3's elimination laws
@@ -1386,6 +1408,8 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
     | .ok (ks, _) => pure ks
     | .error err => return some (.error err)
   let searched := kinds.filter (·.searched)
+  -- Step G17.2: an unknown bound behind a guard, besides the leading ones.
+  let inner := freeCount body > (kinds.filter (·.isFree)).length
   -- Step G10.2: a shared choice takes the nested form even when it is the only private binder.
   match single with
   -- Step G15.2: and so does one unknown after a deterministic binding (`let c := 2; let x := free; …`).
@@ -1393,8 +1417,8 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
     let detFirst := match kinds with
       | .det :: ks => ks.any (·.searched)
       | _ => false
-    unless searched.length ≥ 2 || detFirst || kinds.any (·.isChoice) do return none
-  | some _ => unless kinds.any (·.isUndef) || (← branchesF 100000 body) do return none
+    unless searched.length ≥ 2 || detFirst || kinds.any (·.isChoice) || inner do return none
+  | some _ => unless kinds.any (·.isUndef) || inner || (← branchesF 100000 body) do return none
   let privNames := match single with
     | some y => if privNames.isEmpty then List.replicate kinds.length y else privNames
     | none => privNames

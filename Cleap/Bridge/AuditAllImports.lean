@@ -106,6 +106,7 @@ import Cleap.Bridge.E3CompanyV7
 import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
+import Cleap.Bridge.E5Fixtures.BehindGuard
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.FixedPoint
@@ -146,6 +147,8 @@ import Cleap.Bridge.G15Pairs
 import Cleap.Bridge.G16Demand
 import Cleap.Bridge.G16Matches
 import Cleap.Bridge.G16Several
+import Cleap.Bridge.G17Behind
+import Cleap.Bridge.G17Review
 import Cleap.Bridge.G17Tests
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
