@@ -35,7 +35,9 @@ def consumeFixture : CountedCapsule N := capsuleCounted unusedFree.R unused.coun
 
 /-- A gate made by hand, bypassing the source check: what the audit must report. -/
 theorem bypassFixture (P : KicsLean.Refining N.L) (h : HoleFreeRuns P) : KicsLean.CountGate P := by
-  constructor; exact h
+  constructor
+  · exact h
+  · infer_instance
 
 /--
 info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.E7GateBypass.bypassFixture, Cleap.Tests.E7GateBypass.consumeFixture, Cleap.Tests.E7GateBypass.transportFixture]

@@ -1,5 +1,6 @@
 import Cleap.Std.ProdJoint
 import KicsLean.Products
+import KicsLean.CountDerivations
 library_module generator
 
 /-!
@@ -104,6 +105,49 @@ theorem children_mk_left {D : DecisionMap} {a : α} (b : β)
   · rfl
 
 end Equations
+
+/-! ## The law of the probe, for counts (step C6.1) -/
+
+section Counting
+
+variable {α β : Type} [NonDet α] [Normalize α] [OpenSteps α] [NonDet β] [Normalize β] [OpenSteps β]
+
+theorem resolve_open (D : DecisionMap) :
+    ∀ (f : Nat) (i : ID), (Prod.L.resolve D f i : Probe (Prod.L α β)).Open D
+  | 0, _ => trivial
+  | f + 1, i => by
+    rw [Prod.L.resolve.eq_2]
+    split
+    · exact Probe.Open.seq2 id (Probe.Open.seq2 (p := .value Prod.L.mk) id trivial
+        (OpenSteps.probe_open D _)) (OpenSteps.probe_open D _)
+    · trivial
+    · trivial
+
+/-- A pair's probe stops only at a choice that is open, and a guard only adds entries for open IDs. -/
+theorem probe_open (D : DecisionMap) : ∀ t : Prod.L α β, (Prod.L.probe D t).Open D
+  | .mk a b => probe_mk D a b ▸ (OpenSteps.probe_open D a).seq2 _ (OpenSteps.probe_open D b)
+  | .fail | .cut => trivial
+  | .hole i => resolve_open D _ i
+  | .choice i ars alts => by
+    simp only [Prod.L.probe]
+    split
+    · rename_i h; exact h
+    · split
+      · exact probe_open D _
+      · trivial
+  | .guard _ c x => by
+    simp only [Prod.L.probe]
+    split
+    · exact probe_open D x
+    · trivial
+    · rename_i h; exact Grows.of_checkConstraint h
+    · trivial
+
+/-- **The product's law for counts** (doc/TASK-C6.md K1): a capability of its own, apart from
+`LawfulProbe`, on the product's own probe. -/
+instance instOpenSteps : OpenSteps (Prod.L α β) := ⟨probe_open⟩
+
+end Counting
 
 /-! ## B3: one step of simulation -/
 

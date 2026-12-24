@@ -1626,7 +1626,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 103 instances of library classes on owned lifts (100 runtime, 3 bridge), 0 outside their owner
+info: owner scan: 106 instances of library classes on owned lifts (103 runtime, 3 bridge), 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
