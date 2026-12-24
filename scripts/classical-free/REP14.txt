@@ -1,0 +1,4 @@
+# Step REP14 (doc/TASK-LEAN-PARALLEL-478.md): inserting a closed program agrees with naming its code first.
+Cleap/Bridge/REP14Insert.lean
+Cleap/Bridge/REP14Subst.lean
+Cleap/Tests/REP14Cases.lean
