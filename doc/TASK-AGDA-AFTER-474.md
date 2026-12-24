@@ -1,12 +1,12 @@
 # Agda assignments after #474
 
-Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [joint report](reports/REPORT-CA10J.md). All ten assignments can start on landed main. Match existing work before assigning. No task needs another new branch, approval of the four proposals or an upstream change.
+Read the [independent review](REVIEW-AGDA-THROUGH-474.md) and [joint report](reports/REPORT-CA10J.md). All ten assignments can start on landed main. Match existing work before assigning. The two-class audit policy is approved. No task needs another new branch, deployment of the gate or an upstream change.
 
 ## Common brief
 
 * Use one owner, worktree, branch and PR per task. CA11 authors own only `agda/clients/<CODE>/` for checked modules, `agda/test/refused/<CODE>/` for expected refusals and `agda/<lowercase-code>/` for scripts, copies made at runtime and isolated drivers. CAF3 owns only `agda/caf3/` under Agda. Each author also owns `doc/reports/REPORT-<CODE>.md` and `doc/trace/<CODE>.md`. Use the full task code, e.g. CA11D. No symlinks. Leave existing modules, measurements, CI, pins and shared documents unchanged. Apply proposed edits to clean temporary copies only.
 * Follow [CA8 §4](TASK-CA8.md#4-foundational-safeguards). Use first line `{-# OPTIONS --safe --cubical-compatible #-}` and fatal warnings. Exclude postulates, unchecked recursion, replacement implementations and new assumed laws from verified code. Keep I/O and diagnostics isolated. Pair refusals with accepted twins and exact `-- expect:` and where useful `-- because:` lines. No new full or erased Cubical clients.
-* Run [agda/scripts/check.sh](../agda/scripts/check.sh) and [agda/caf2/run.sh](../agda/caf2/run.sh) with `roots` and every new primary path relative to agda. Record roots, effective modes and exclusions. Recheck on proposed transformed copies too. Never treat a missing verdict as a pass. Run standalone scripts separately. Report any affected live claim immediately and continue unrelated work.
+* Run [agda/scripts/check.sh](../agda/scripts/check.sh) and [agda/caf2/run.sh](../agda/caf2/run.sh) with `roots` and every new verified-core root relative to agda. Declare [executable support](ARCHITECTURE.md#agda-audit-classes-and-strictness) separately. Record its imports and review them under the support policy until CAF3 is available. Record roots, effective modes and exclusions. Recheck on proposed transformed copies too. Never treat a missing verdict as a pass. Run standalone scripts separately. Report any affected live claim immediately and continue unrelated work.
 * For performance comparisons use the same pinned toolchain, host, generated layout, input, path budget and observation. Validate ordered output and status against the reference first. Use [CA10J](../agda/ca10j/joint.py) as the baseline, including triangle 128 at fuel 64 and 129 and upTo 1500 where applicable. Record command, machine, flags, limits, one warm-up, seven interleaved samples, median and range, CPU, elapsed, allocation and sampled live memory. Record censored cases. Reserve exclusive timing slots per host while proof work continues.
 * Supply base and tested revision, replay commands, positive and negative controls, raw evidence, trust boundary, limitations and recommendation. Distinguish checked, compiled and conjectured claims. If blocked, isolate the smallest obstruction, finish independent cases and state the residual obligation. Preserve the production and contact decisions for Tim.
 
@@ -84,11 +84,34 @@ Provide a replacement measurement command with raw process RSS where meaningful,
 
 ## CAF3
 
-**Prepare a complete proof-root gate**
+**Prepare a two-class audit for Agda**
 
-Build a runnable candidate for a sixth Agda check using CAF2 unchanged initially. On the reviewed baseline reconcile the 68 listed roots, their closure, trial modules, provisional modes and measurement-only programs by path. Classify each file explicitly. Detect additions, deletions, changed headers and missing expected roots independently of first-line selection. Keep the two Strict users outside the proof roots with named reasons. Reject a transitive proof import of either. Do not add Strict to the trusted list.
+Implement the [approved policy](ARCHITECTURE.md#agda-audit-classes-and-strictness) as a runnable candidate in `agda/caf3/`. Start on main containing #479. Retain the common ownership and handoff rules. Keep CAF2 unchanged as a reference. This assignment authorises an executable-support exception for Strict. It leaves the core allowlist, live CI and toolchain unchanged.
 
-Use disposable mutants for a dropped root, multiline warning override, changed library flags, new unclassified module, ambiguous path, checker crash and a benign twin. Show exits 1 and 2 both fail the proposed job with different diagnostics. Keep adverse compiler tests separate. Provide a clean replay and candidate changes on a copy covering check.sh, route selection, CI matrix and aggregation. Measure cold and warm costs. Include a way to admit new concurrent modules without weakening existing coverage. Leave live CI and the trusted policy unchanged.
+### Inventory and enforcement
+
+1. Replay [CAF2](reports/REPORT-CAF2.md) on the [68 CA10J roots](../agda/ca10j/roots.txt). Record the baseline revision and closures. Reconcile those roots with all current project paths, including the join trial's wider selection. Distinguish roots from their dependencies. Track expected paths independently of the files' first lines. Account for moved, new, deleted and reclassified modules. Require an explicit reviewed inventory change for a new root or a demotion from core. Provide a workflow for concurrent additions.
+2. Mark `CA10F.Program` (direct Strict import) and `CA10J.Program` (via F) as executable support. Audit both positively. Preserve their rejection when submitted as core. List drivers with foreign bindings, provisional modes, refused cases and isolated probes separately with reasons. Unknown paths must fail inventory validation. Keep deliberate compiler reproductions out of the pilot.
+3. Resolve every dependency using fresh graphs, paths and effective interface options. Retain CAF2's path uniqueness, source correspondence, library restrictions, warning, postulate and compiled replacement checks in **both** classes. Apply the importing module's own permissions at every edge. A support root cannot confer its extra builtin on a core dependency. Check every shared module as core wherever required, regardless of root order or cache reuse. A core-to-support import fails even if the support module uses no extra builtin.
+4. Record revision, root, class, reachable modules, builtin dependencies, effective policy and exceptions in machine-readable results. Diagnose the offending path from root through importer to forbidden dependency, with a reason. Report separately a policy violation (exit 1) and an incomplete check (exit 2). Both fail CI. Only a complete passing inventory and audit can return 0.
+
+### Acceptance tests on disposable copies
+
+| Case | Expected result |
+| --- | --- |
+| Original 68 roots, then the two Program roots under their declared classes | Core verdicts unchanged. Both support roots pass. Show where Strict enters. |
+| Core imports Strict directly, through another core module, or through either Program | Reject each route. Repeat the indirect case starting at a support root. |
+| Core imports an otherwise harmless support module | Reject. Reverse the edge in an acyclic twin and accept. |
+| Support imports an unapproved builtin such as `Agda.Builtin.IO` | Reject. A support consumer forcing just a numeric accumulator passes. |
+| A core dependency with a forbidden Strict import is visited first from support, then from core, and in reverse order | Same verdicts and reported boundary in both orders. |
+| Dropped root, unclassified addition, changed header or silent demotion | Fail even if the remaining roots pass. |
+| Multiline warning override, weakened library flags, ambiguous path, missing interface or checker crash | No green verdict. Distinguish a demonstrated violation from missing evidence. Include a passing twin for each mutation family. |
+
+Run a compiled count-and-sum example against independently expected values, including an empty result and a cut. Confirm a first-answer request does not call the total consumer using a trace or demand probe. Report the evidence separately from the dependency audit.
+
+### CI candidate and handoff
+
+On a temporary copy, add a dedicated audit part alongside the seven parts after #479, including `studies1` and `studies2`. Cover `agda/scripts/check.sh`, route selection, the workflow matrix and aggregation. Test a missing or skipped required part, both failure exits and an unchanged documentation-only route. Measure cold and warm costs. Submit clean replay commands, inventory, results and proposed integration changes with the report. The coordinator reconciles newly landed roots before enabling the gate.
 
 ## Joint review after landing
 
