@@ -1,0 +1,19 @@
+request | way | allocated MB, default stack | allocated MB, one piece of stack, less what a refused request takes
+hv 10000 1 | two inserts | 2.252 | 2.179
+hv 10000 1 | one path | 113.701 | 2.182
+hv 10000 1 | both at once | 179.237 | 2.182
+dv 100000 3 | two inserts | 37.680 | 37.607
+dv 100000 3 | one path | 66.914 | 55.207
+dv 100000 3 | both at once | 76.733 | 58.407
+xv 100000 200 | two inserts | 22.322 | 22.215
+xv 100000 200 | one path | 37.794 | 31.887
+xv 100000 200 | both at once | 49.120 | 39.871
+wv 10000 65 | two inserts | 149.814 | 149.707
+wv 10000 65 | one path | 236.989 | 201.231
+wv 10000 65 | both at once | 229.675 | 171.700
+uv 1500 1500 | two inserts | 249.627 | 225.731
+uv 1500 1500 | one path | 402.301 | 315.719
+uv 1500 1500 | both at once | 385.732 | 261.959
+tv 128 129 | two inserts | 80.073 | 79.967
+tv 128 129 | one path | 109.485 | 109.379
+tv 128 129 | both at once | 92.361 | 92.255
