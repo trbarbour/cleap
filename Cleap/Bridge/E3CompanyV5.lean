@@ -25,6 +25,8 @@ import Cleap.Tests.TraceCount
 import Cleap.Tests.TraceReader
 import Cleap.Tests.GeneratedTrace
 import Cleap.Tests.BagObserve
+import Cleap.Tests.REP3Boundary
+import Cleap.Tests.REP3Projection
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition

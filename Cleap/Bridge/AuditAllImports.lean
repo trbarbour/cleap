@@ -430,6 +430,8 @@ import Cleap.Tests.ProdP4
 import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
+import Cleap.Tests.REP3Boundary
+import Cleap.Tests.REP3Projection
 import Cleap.Tests.RegressCore
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressTypes

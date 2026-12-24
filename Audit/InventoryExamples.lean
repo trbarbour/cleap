@@ -451,6 +451,8 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.ProdP5, ""),
     (`Cleap.Tests.Prune, ""),
     (`Cleap.Tests.Q16, ""),
+    (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
+    (`Cleap.Tests.REP3Projection, "step REP3: generated projections against the traces of a source, with their places, counts and controls"),
     (`Cleap.Tests.RegressCore, ""),
     (`Cleap.Tests.RegressFuns, ""),
     (`Cleap.Tests.RegressTypes, ""),

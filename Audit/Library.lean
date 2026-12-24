@@ -308,6 +308,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.PathRun, ""),
     (`Cleap.Bridge.PeanoBridge, "the number owner's bridge part: its instances of bridge classes on `N.L` (step E11.2)"),
     (`Cleap.Bridge.Printer, "the printer of source terms with the skeleton's names (step U1.2); no theorem reads its output"),
+    (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),
     (`Cleap.Bridge.ReachSupp, ""),
     (`Cleap.Bridge.RecLSLift, ""),
     (`Cleap.Bridge.RecSupply, ""),
