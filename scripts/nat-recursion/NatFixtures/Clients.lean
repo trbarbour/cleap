@@ -30,6 +30,30 @@ theorem both (p : Nat → Prop) (h : ∃ n, p n) : ∃ n, p n ∧ n / 2 ≤ n :=
 
 inductive Size | small | big (n : Nat)
 
+/-- A type whose number of constructors no statement below mentions. -/
+inductive Token | one | two
+
+theorem idToken (x : Token) : x = x := rfl
+
+/-- A pair that is never a proposition, and one use at data and one at proofs, both through a definition. -/
+structure Both.{u, v} (α : Sort u) (β : Sort v) : Sort (max 1 u v) where
+  left : α
+  right : β
+
+def Twice.{u} (α : Sort u) := Both.{u, u} α α
+
+mutual
+inductive First | of (s : Second)
+inductive Second | none | of (f : First) (p : Both True True)
+end
+
+theorem first_refl (x : First) : x = x := rfl
+theorem twice_data (x : Twice Nat) : x = x := rfl
+theorem twice_proof (x : Twice True) : x = x := rfl
+
+/-- Rests on two definitions of core that have another text since 4.37.1. -/
+theorem push_eq (s : String) (c : Char) : s.push c = s.push c := rfl
+
 /-- Written here, though the compiler gives such names to its own. -/
 theorem _own (n : Nat) : n + 0 = n := rfl
 
