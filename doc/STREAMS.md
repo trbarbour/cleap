@@ -52,6 +52,8 @@ Leave the production interfaces fixed. Compare experiments after landing. On the
 
 ## Agda after the joint review
 
+**All eight have landed, and the joint step is [reported](reports/REPORT-CA10J.md).** Its section 7 has four decisions for Tim. The plan below is kept as the record of how they were run.
+
 Start **all eight** from main containing #451. Read the [independent assessment](REVIEW-AGDA-THROUGH-451.md). Each thread can develop, submit and land independently. Use separate worktrees, branches and owners. If slots are scarce start A, B, C, D and CAF2 first. Schedule the remaining work as capacity allows. Do not wait for another new branch or import its work.
 
 | Brief | Independent deliverable |
@@ -125,7 +127,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | [CA9B](TASK-CA9B.md) | [Reported](reports/REPORT-CA9B.md). Three laws about lookup make stores interchangeable for every client. Use the relation. Agreement key by key isn't enough for constraints. |
 | [CA9C](TASK-CA9C.md) | [Reported](reports/REPORT-CA9C.md). Ways to compute a pair are the compatible pairs of ways to compute its sides. In general this is no pullback. |
 | [CAF1](TASK-CAF1.md) | [Reported](reports/REPORT-CAF1.md). All four issues are real on the pin, and no available Agda is free of them. The core isn't exposed. |
-| CA10 | [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
+| CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
 
 The decision depends on whether the verified implementation can serve real programs at acceptable cost. A separate proof layer may suffice. Record what a client loses if it cannot import a theorem. A general compiler for full Cubical Agda is no prerequisite.

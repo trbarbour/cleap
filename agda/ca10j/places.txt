@@ -1,0 +1,11 @@
+# Step CA10J: written by hand, the answers of the client that looks at labels (agda/clients/CA10J/Places.agda).
+# <program> <n> <fuel> <extra> | the left-first run | the right-first run with `extra` more fuel | the place there of each left-first answer
+# Programs: u upTo, z the pair of zeros, t triangle, i independent draws.
+u 2 2 0 | exhausted 2 1 0 | exhausted 0 1 2 | at 2 1 0
+u 2 1 1 | cut 2 | exhausted 0 1 2 | at 2
+u 2 1 0 | cut 2 | cut 2 | no places: the second is cut
+u 2 0 2 | cut | exhausted 0 1 2 | at
+z 0 1 0 | exhausted (0,0) (0,0) | exhausted (0,0) (0,0) | at 1 0
+t 1 2 0 | exhausted (1,1) (1,0) (0,0) | exhausted (0,0) (1,0) (1,1) | at 2 1 0
+t 2 2 1 | cut (2,2) (0,0) | exhausted (0,0) (1,0) (1,1) (2,0) (2,1) (2,2) | at 5 0
+i 1 2 1 | cut (1,0) (0,0) | exhausted (0,0) (0,0) (0,1) (1,0) (1,0) (1,1) | at 3 0
