@@ -1,0 +1,2 @@
+# Step M21 (doc/TASK-LEAN-PARALLEL-478.md): positive answers from numbers that satisfy the rows, the experiment and its proofs.
+Cleap/Bridge/M21Point.lean
