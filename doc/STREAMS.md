@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [C6](reports/REPORT-C6.md), [G17](reports/REPORT-G17.md), [I22](reports/REPORT-I22.md), [V28](reports/REPORT-V28.md), [I23](reports/REPORT-I23.md) and [M12](reports/REPORT-M12.md) have landed. [REP1](TASK-REP1.md) applies the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) to two generated queries under Q22 and to forgetting multiplicity. See the [Lean review](REVIEW-LEAN-THROUGH-430.md) for the remaining proposals. | Changes to the public contract, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [REP1](reports/REPORT-REP1.md) is complete. [Start REP2, REP3, M13 and V29 in parallel](#lean-work-after-rep1). REP4 and REP5 are later investigations. See the [Lean handoff](ARCHITECTURE.md#what-lean-took-from-the-cubical-pilot) and [solver and validator review](REVIEW-LEAN-THROUGH-430.md). | Changes to the public contract, production pin or audit guarantees |
 | Cubical Agda (CA) | Run [CA8](TASK-CA8.md), [CA9A](TASK-CA9A.md), [CA9B](TASK-CA9B.md), [CA9C](TASK-CA9C.md) and [CAF1](TASK-CAF1.md) concurrently under the [ownership plan](#five-parallel-agda-assignments). | Reusable principles, acceptable cost, foundational assurance and any change of pin or host |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -22,6 +22,28 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Use the repository for handoffs. Link the brief, PR, exact revision, report, tests, unresolved decisions and relevant counterexamples. Distinguish proposed work from merged decisions. Keep reports under `doc/reports/` and decision traces under `doc/trace/`. Each thread must be able to resume from those links.
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
+
+## Lean work after REP1
+
+These six [Claude Code](../CLAUDE.md) briefs share [the reviewed base at a851fdc](https://github.com/trbarbour/cleap/tree/a851fdc6fc56d67c51fc76ff587a15d3cfaa34fe), including [REP1](reports/REPORT-REP1.md) and [its review](REVIEW-LEAN-THROUGH-434.md). The first four are ready to start together. Match any work already in progress to its row before starting another thread. Give each active row one owner and its own branch and worktree based on current main. Record the actual starting commit and any relevant differences from the reviewed base.
+
+| Assignment | Independent work and ownership | Handoff |
+| --- | --- | --- |
+| [REP2](TASK-REP2.md) | Proof-producing checks for supplied match-free terms. Own the command and REP2 proofs and fixtures. | List supported shapes and claims that still depend on a supplied term. |
+| [REP3](TASK-REP3.md) | Projection demand. Own REP3 model proofs and generated controls. Work directly against REP1. | Give REP2 a proved consumer rule or a counterexample before adding matches to the command. |
+| [M13](TASK-M13.md) | Measure guard sums with existing rules first. Own the solver experiment and any isolated case-checker prototype. | Report incremental wins, checking costs and branch-scope evidence before proposing a change of defaults. |
+| [V29](TASK-V29.md) | Validate the remaining unit arms and fuel function. Own the G3 validator, writers and controls. | Review the new trust table before extending the exception. |
+| Later · [REP4](TASK-REP4.md) | Redundant store representations and a theorem for clients. | Compare lookup simulation with normalisation. No production store change. |
+| Later · [REP5](TASK-REP5.md) | After REP3, study a complete family of observations for a specified context grammar. | Return a theorem for the precise grammar and examples of its limits. |
+
+REP4 and REP5 are briefs for a subsequent round. The coordinator assigns them separately. Neither blocks the current four or CA8. REP2 and REP3 share examples by specification and use separate local fixtures. Leave C6 and REP1 interfaces fixed during their first implementations. Reconcile any duplicated helper after both reports. A delay in one thread need not delay another.
+
+### Delivery for each Lean assignment
+
+- Follow [CHECKS](CHECKS.md) and the single integration queue above. Keep Lean 4.36.0, L13, D29, the public contract, toolchain and CI safeguards intact. No new axioms, proof holes, choice dependencies or audit exceptions. Keep computational evidence executable. Pin headline theorem profiles within the existing limits, at most `propext` and `Quot.sound` for these proofs. Preserve stricter local limits.
+- Use the paths in the brief. Each owner supplies their own per-module records, examples, classical-free list and required imports. Keep edits to common inventory, registration and test entry points additive. The integrator resolves overlaps on the selected branch, regenerates affected records and verifies the combined tree. Leave shared design documents and other threads' tests to the coordinator.
+- For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
+- For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
 
 ## Five parallel Agda assignments
 
