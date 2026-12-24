@@ -4,15 +4,17 @@
 
 ## 1. Answer
 
-**Yes, for all six evidence proofs.** On twelve nested shared bindings `@[logic] def` takes 1.2 s in the trial and 39 s today. Each further binding adds the same amount of work, where today it doubles it.
+**Yes, for all six evidence proofs.** On twelve nested shared bindings `@[logic] def` takes 0.95 s in the trial and 37 s today. Each further binding adds the same amount of work, where today it doubles it.
 
 | Shared bindings | Today | Trial | Factor |
 | --- | --- | --- | --- |
-| 8 | 2.5 s | 0.60 s | 4 |
-| 10 | 9.0 s | 0.96 s | 9 |
-| 12 | 38.7 s | 1.2 s | 32 |
-| 16 | more than 300 s (stopped) | 1.3 s | |
-| 32 | not tried | 5.3 s | |
+| 8 | 2.7 s | 0.50 s | 5 |
+| 10 | 7.9 s | 0.65 s | 12 |
+| 12 | 37.0 s | 0.95 s | 39 |
+| 16 | more than 300 s (stopped) | 1.9 s | |
+| 32 | not tried | 4.9 s | |
+
+> **Corrected on 24 December 2026.** An earlier version of this report gave 39 s and 1.2 s. Those timings were taken without the project's compiler option for `match`. All timings below are new, and section 11 has the old ones beside them. No count, proof size, conclusion or recommendation changed.
 
 **How.** The generator unfolds a program with `simp only`, which puts each shared value in place of its name, and then proves the same thing again at every use. The trial keeps the binding. It proves the property of the value once, and the rest for any value that has the property.
 
@@ -53,7 +55,7 @@ I started with monotonicity, then took the other five. All six share.
 
 ## 4. Measurements
 
-Four virtual cores, Intel Xeon at 2.10 GHz, Lean 4.36.0, nothing else of mine running. Each run is a new process. The arms take turns, and another one goes first in each round. Three rounds, 300 s timeout. Medians, with the least and the greatest in brackets. `scripts/i25/results.txt` has every phase.
+Four virtual cores, Intel Xeon at 2.10 GHz, Lean 4.36.0, nothing else of mine running. Each run is a new process, started by `lake lean`, which applies the options of `lakefile.toml`. The script stops if they are missing. The arms take turns, and another one goes first in each round. Three rounds, 300 s timeout. Medians, with the least and the greatest in brackets. `scripts/i25/results.txt` has every phase.
 
 The families are those of I24. `call k` is `share k` over a call: three of its six proofs are refused, today and in the trial, so it shows what the fallback costs.
 
@@ -61,32 +63,32 @@ The families are those of I24. `call k` is `share k` over a call: three of its s
 
 | Case | Today | The same walk, counted | Trial |
 | --- | --- | --- | --- |
-| `share 2` | 212 (181–265) | 252 (221–403) | 246 (226–282) |
-| `share 4` | 350 (317–372) | 374 (345–434) | 343 (338–381) |
-| `share 6` | 747 (698–919) | 911 (763–979) | 515 (452–521) |
-| `share 8` | 2,471 (2,426–2,653) | 2,422 (2,417–3,074) | 595 (531–700) |
-| `share 10` | 8,975 (6,970–8,981) | 9,680 (7,685–10,357) | 962 (906–982) |
-| `share 12` | 38,664 (35,523–39,966) | 43,838 (40,150–44,901) | 1,195 (1,167–1,421) |
-| `right 8` | 689 (594–719) | 654 (576–856) | 669 (561–687) |
-| `right 16` | 1,829 (1,342–1,842) | 1,669 (1,591–1,936) | 1,672 (1,631–1,968) |
-| `full 4` | 1,270 (1,256–1,615) | 1,251 (1,191–1,557) | 1,366 (1,326–1,503) |
-| `full 5` | 6,032 (5,944–6,497) | 6,190 (4,940–6,500) | 6,009 (5,260–6,970) |
-| `call 8` | 1,215 (1,061–1,372) | 1,313 (1,211–1,699) | 637 (480–726) |
-| `call 10` | 4,428 (4,263–4,872) | 4,542 (3,818–5,222) | 1,462 (1,357–1,618) |
-| `call 12` | 15,659 (12,989–16,317) | 16,126 (13,945–16,837) | 1,468 (1,403–1,510) |
+| `share 2` | 205 (177–261) | 206 (203–255) | 190 (185–313) |
+| `share 4` | 393 (378–459) | 350 (297–385) | 334 (287–415) |
+| `share 6` | 698 (651–877) | 754 (597–1,040) | 373 (369–556) |
+| `share 8` | 2,727 (1,691–2,808) | 2,137 (1,722–2,860) | 497 (488–701) |
+| `share 10` | 7,938 (6,511–9,069) | 8,758 (8,098–11,494) | 648 (603–801) |
+| `share 12` | 37,023 (27,968–39,283) | 40,891 (34,603–44,274) | 945 (943–1,121) |
+| `right 8` | 438 (408–602) | 508 (427–552) | 445 (399–587) |
+| `right 16` | 1,210 (1,040–1,391) | 1,347 (1,111–1,473) | 1,180 (1,097–1,328) |
+| `full 4` | 1,108 (888–1,350) | 1,144 (1,002–1,230) | 1,285 (1,057–1,378) |
+| `full 5` | 4,436 (3,169–5,607) | 3,671 (3,363–4,203) | 3,708 (3,690–4,721) |
+| `call 8` | 996 (987–1,047) | 1,433 (934–1,567) | 493 (466–656) |
+| `call 10` | 3,440 (3,194–4,731) | 3,505 (3,106–4,592) | 1,240 (1,220–1,781) |
+| `call 12` | 13,780 (11,329–13,821) | 12,416 (12,153–17,175) | 1,750 (1,062–1,921) |
 
-One further run each: `share 16` takes 1.3 s in the trial and was stopped at 300 s today; `share 24` takes 2.8 s and `share 32` 5.3 s in the trial. `right` and `full` have no bindings, so the trial hands them to the generator's own tactic, and nothing changes.
+One further run each: `share 16` takes 1.9 s in the trial and was stopped at 300 s today; `share 24` takes 3.0 s and `share 32` 4.9 s in the trial. `right` and `full` have no bindings, so the trial hands them to the generator's own tactic, and nothing changes.
 
 **The six proofs, in milliseconds, today → trial.** Each includes its unfolding, walk, registration and kernel check.
 
 | Case | mono | good | typed | alts | legal | keys |
 | --- | --- | --- | --- | --- | --- | --- |
-| `share 8` | 241 → 29 | 249 → 36 | 1,132 → 347 | 201 → 26 | 228 → 40 | 251 → 25 |
-| `share 10` | 683 → 26 | 921 → 46 | 3,605 → 519 | 675 → 31 | 867 → 59 | 950 → 45 |
-| `share 12` | 3,987 → 45 | 5,715 → 75 | 18,221 → 939 | 3,501 → 32 | 4,635 → 77 | 6,458 → 54 |
-| `call 12` | 3,679 → 31 | 2,838 → 63 | 556 → 459 | 497 → 425 | 503 → 384 | 7,998 → 48 |
+| `share 8` | 278 → 27 | 332 → 40 | 1,315 → 312 | 205 → 27 | 301 → 47 | 228 → 34 |
+| `share 10` | 678 → 26 | 951 → 43 | 3,156 → 368 | 809 → 22 | 918 → 39 | 1,240 → 30 |
+| `share 12` | 3,091 → 34 | 4,213 → 57 | 15,378 → 562 | 3,319 → 34 | 4,184 → 62 | 4,664 → 46 |
+| `call 12` | 2,911 → 33 | 2,461 → 59 | 423 → 381 | 399 → 318 | 366 → 342 | 6,778 → 41 |
 
-In "typed" on `share 12` the walk itself went from 17,622 ms (counted) to 78 ms. The rest of its 939 ms lies outside the walk, and by I24's profile that is mostly `ctx_flat`.
+In "typed" on `share 12` the walk itself went from 15,548 ms (counted) to 57 ms. The rest of its 562 ms lies outside the walk, and by I24's profile that is mostly `ctx_flat`.
 
 **Sizes of the proofs, as a tree / distinct subterms.**
 
@@ -101,9 +103,9 @@ In "typed" on `share 12` the walk itself went from 17,622 ms (counted) to 78 ms.
 
 | Case | Kernel, ms | `Meta.check`, ms | Memory, MiB |
 | --- | --- | --- | --- |
-| `share 8` | 14 → 7.5 | 294 → 15 | 57 → 29 |
-| `share 10` | 49 → 13 | 4,768 → 31 | 151 → 29 |
-| `share 12` | 259 → 14 | 112,857 → 33 | 562 → 33 |
+| `share 8` | 14 → 9.4 | 311 → 22 | 55 → 27 |
+| `share 10` | 46 → 8.4 | 4,616 → 19 | 152 → 27 |
+| `share 12` | 214 → 13 | 113,175 → 30 | 557 → 36 |
 
 ## 5. When a hypothesis may be used
 
@@ -151,7 +153,7 @@ The copy builds with `--wfail` and passes `lake test`. `lake exe coverage` repor
 
 Then change the two tests above, and regenerate the pins of `E5Registration` and `V10Tests`.
 
-**Shifted costs.** **A refused program is tried twice**, once with its bindings and once expanded. On `call 10` and `call 12` that stays within the noise: the refused typing took 459 ms (334–591) on `call 10`, and 481 ms (447–543) today. A small program with bindings costs about as much as before; `share 2` was 246 against 212 ms, with overlapping ranges. A build of the whole library took 865 s with the trial and 859 s without it, once each, and the times of the modules add up to 3,008 and 3,020 s: the library has few deep bindings. No work moves to the kernel, to registration or to memory.
+**Shifted costs.** **A refused program is tried twice**, once with its bindings and once expanded. For the three refused proofs that costs little here, and the ranges overlap. The refused typing took 531 ms (402–545) on `call 10` and 349 ms (333–452) today, but 381 ms (320–579) on `call 12` and 423 ms (345–561) today. The whole command is faster on both. A small program with bindings costs about as much as before; `share 2` was 190 against 205 ms, with overlapping ranges. A build of the whole library took 865 s with the trial and 859 s without it, once each, and the times of the modules add up to 3,008 and 3,020 s: the library has few deep bindings. No work moves to the kernel, to registration or to memory.
 
 **What it doesn't touch.** `ctx_flat` takes most of what is left on queries with many sites (step I26), and is most of the remaining "typed" column here. `Meta.check` in `addGenTheorem` is not called for these six proofs.
 
@@ -167,7 +169,7 @@ Then change the two tests above, and regenerate the pins of `E5Registration` and
 
 - **Proved:** every proof that a generator emits is checked by the kernel, with at most `propext` and `Quot.sound`. No theorem says that the walk always finds a proof, or that its work is linear.
 - **Finite controls:** the 30 programs, the chains of two to six bindings, the library.
-- **Measured:** section 4, on one machine.
+- **Measured:** section 4, on one machine. Section 11 has a comparison with and without the compiler option.
 - **Trusted inputs:** the kernel; Lean's clock; that the scoped tactics are what runs, which the counters show; that the copy of the lift in `scripts/i25/measure.lean` does what the command does (I24 compared the names it leaves).
 
 ## 10. Commands and outcomes
@@ -184,8 +186,41 @@ On `c524fd6` plus this step.
 | `python3 scripts/gen-e3-company.py --check` | passed |
 | `scripts/test-checks.sh a`, `b`, `c` | a and c passed; b stopped at `153-I21-value-readers.sh`, which found a `value?` in a test of mine, and passed from there on after the correction |
 | `python3 -m mypy --strict scripts/i25/measure.py scripts/i25/library.py` | passed |
-| `scripts/i25/measure.py run RAW`, then `share 16` for today and the trial, and `share 24` and `share 32` for the trial, with `--processes 1` | section 4 |
+| `scripts/i25/measure.py run RAW`, by `lake lean`, then `share 16` for today and the trial, and `share 24` and `share 32` for the trial, with `--processes 1` | section 4 |
 | `scripts/i25/library.py COPY --generators Cleap.Bridge.P24Tests Cleap.Bridge.V26Keys --commands "lake build --wfail" "lake test" "lake exe coverage"` | section 6 |
 | the same with `--off` and only the build | section 7 |
 
 Left to CI: a build from nothing, and the integration scripts' self-tests. This step doesn't change those scripts.
+
+## 11. The timings before the correction
+
+`lakefile.toml` sets `backward.match.sparseCases = false`. It decides how Lean compiles a `match`, and so what the generators have to work through. `lake build` and `lake lean` apply it, and `lake env lean` doesn't. My script used `lake env lean`. Step I31 found the fault.
+
+The whole command in milliseconds, medians with the least and the greatest:
+
+| Case | Today, option missing | Today, corrected | Trial, option missing | Trial, corrected |
+| --- | --- | --- | --- | --- |
+| `share 2` | 212 (181–265) | 205 (177–261) | 246 (226–282) | 190 (185–313) |
+| `share 4` | 350 (317–372) | 393 (378–459) | 343 (338–381) | 334 (287–415) |
+| `share 6` | 747 (698–919) | 698 (651–877) | 515 (452–521) | 373 (369–556) |
+| `share 8` | 2,471 (2,426–2,653) | 2,727 (1,691–2,808) | 595 (531–700) | 497 (488–701) |
+| `share 10` | 8,975 (6,970–8,981) | 7,938 (6,511–9,069) | 962 (906–982) | 648 (603–801) |
+| `share 12` | 38,664 (35,523–39,966) | 37,023 (27,968–39,283) | 1,195 (1,167–1,421) | 945 (943–1,121) |
+| `right 8` | 689 (594–719) | 438 (408–602) | 669 (561–687) | 445 (399–587) |
+| `right 16` | 1,829 (1,342–1,842) | 1,210 (1,040–1,391) | 1,672 (1,631–1,968) | 1,180 (1,097–1,328) |
+| `full 4` | 1,270 (1,256–1,615) | 1,108 (888–1,350) | 1,366 (1,326–1,503) | 1,285 (1,057–1,378) |
+| `full 5` | 6,032 (5,944–6,497) | 4,436 (3,169–5,607) | 6,009 (5,260–6,970) | 3,708 (3,690–4,721) |
+| `call 8` | 1,215 (1,061–1,372) | 996 (987–1,047) | 637 (480–726) | 493 (466–656) |
+| `call 10` | 4,428 (4,263–4,872) | 3,440 (3,194–4,731) | 1,462 (1,357–1,618) | 1,240 (1,220–1,781) |
+| `call 12` | 15,659 (12,989–16,317) | 13,780 (11,329–13,821) | 1,468 (1,403–1,510) | 1,750 (1,062–1,921) |
+| `share 16` | more than 300 s | more than 300 s | 1,300 | 1,889 |
+| `share 24` | – | – | 2,800 | 2,991 |
+| `share 32` | – | – | 5,300 | 4,863 |
+
+- **What was affected:** every timing of a single program, in sections 1, 4 and 7.
+- **How much of the difference is the option.** The two series were run hours apart, and this machine's speed varies. So I ran three programs with and without it in turn, four times each, by today's generator. The "typed" proof of `full 5` takes 3.1 s (2.9–3.6) with the option and 5.6 s (4.3–6.3) without it, and that of `right 16` 0.87 s (0.76–0.95) and 1.2 s (1.1–1.4). The whole command on `share 10` takes 7.2 s (6.3–8.6) and 8.0 s (6.8–8.4), which is within the noise. So the option matters for programs with many sites, through `ctx_flat`, and hardly for nested bindings.
+- **What wasn't:** the tests in `I25Binding`, the trial build of the library and its comparison build, and the audit. Lake ran them, with the option. The two whole-library times of section 7 therefore stand.
+- **The counts agree.** All 1,371 counts of goals, lemmas, refusals and proof sizes are the same with and without the option.
+- **The recommendation stands.** The doubling comes from the unfolding, which the option doesn't touch.
+
+`scripts/i25/results.txt` has the corrected phases, and `scripts/i25/results-without-option.txt` the old ones.

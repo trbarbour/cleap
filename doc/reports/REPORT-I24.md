@@ -2,6 +2,8 @@
 
 24 December 2026 · Claude for Timothy Barbour · Brief: "I24" in `doc/TASK-LEAN-AFTER-451.md` · Measurements `scripts/i24/` · Prototype and tests `Cleap/Tests/I24Registration.lean` · Trace `doc/trace/I24.md` · Base: main `e9da3fd`
 
+> **Correction, 24 December 2026 (found by step I31).** The timings below were taken without this project's compiler option `backward.match.sparseCases = false`, because `lake env lean` doesn't apply it. I have measured the programs again with it: section 11 has the new figures beside the old. **The three recommendations and their order stand.** The absolute times in sections 1, 3, 4 and 6 are superseded. The sizes, the tests and the census aren't affected.
+
 ## 1. Answer
 
 **In registration, the time that grows is `Meta`'s.** `addGenTheorem` checks each proof with `Meta`, and the kernel then checks it again. On twelve nested shared bindings the first check takes 11 s and the second 0.04 s.
@@ -196,9 +198,67 @@ On `e9da3fd` plus this step.
 | `python3 scripts/gen-e3-company.py --check` | passed |
 | `scripts/test-checks.sh a`, `b`, `c` | passed (11, 10 and 7 files) |
 | `python3 -m mypy --strict scripts/i24/measure.py` | passed |
-| `scripts/i24/measure.py run RAW` | sections 3 to 6, 36 minutes |
+| `scripts/i24/measure.py run RAW` | sections 3 to 6, 36 minutes; again for section 11 |
 | `lake env lean scripts/i24/census.lean` | section 6 |
 
 My first version of the test module held a structure with a field in `MetaM`. The audit refused the theorems that Lean adds to a structure, because their types reach `Classical.choice`. The module now uses a pair, and no exception was added.
 
 Left to CI: a build from nothing, and the integration scripts' self-tests. This step doesn't change those scripts.
+
+## 11. Measured again with the project's options
+
+`lakefile.toml` sets `backward.match.sparseCases = false`, which decides how Lean compiles a `match`. `lake build` and `lake lean` apply it. `scripts/i24/measure.py` used `lake env lean`, which doesn't. It now uses `lake lean`, and `measure.lean` stops if the option is missing. The conditions are those of section 2. Times are in milliseconds, warm, as medians.
+
+**`@[logic] def`**, old → new:
+
+| Case | Command, old | Command, new | mono | good | typed | alts | legal | keys |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `right 8` | 399 (376–563) | 505 (462–620) | 14.2 → 21.5 | 16.3 → 25.5 | 309 → 352 | 13.7 → 18.4 | 12.4 → 19.5 | 16.0 → 24.3 |
+| `right 16` | 1187 (1091–1617) | 1426 (1127–1465) | 21.1 → 33.1 | 24.7 → 39.4 | 992 → 1167 | 18.4 → 29.6 | 19.9 → 31.7 | 21.8 → 35.7 |
+| `right 32` | 5654 (4811–7222) | 5169 (4224–5773) | 44.8 → 57.4 | 52.7 → 71.1 | 5108 → 4570 | 30.8 → 48.9 | 39.6 → 58.1 | 44.1 → 63.8 |
+| `full 4` | 1099 (980–1409) | 1215 (992–1263) | 18.9 → 30.4 | 23.2 → 34.2 | 900 → 1044 | 16.7 → 26.8 | 16.9 → 28.9 | 20.3 → 32.9 |
+| `full 5` | 4957 (4332–5951) | 4797 (4093–5171) | 32.3 → 48.0 | 37.1 → 57.4 | 4193 → 4080 | 25.1 → 39.0 | 31.1 → 47.8 | 32.8 → 46.4 |
+| `full 6` | 12648 (10685–15084) | 17224 (16164–17889) | 58.8 → 79.5 | 70.7 → 99.2 | 13253 → 15795 | 56.9 → 73.3 | 74.8 → 91.5 | 72.1 → 85.1 |
+| `share 6` | 647 (572–807) | 799 (631–900) | 63.4 → 63.9 | 75.5 → 80.8 | 407 → 423 | 48.6 → 58.7 | 50.4 → 67.7 | 62.3 → 77.1 |
+| `share 8` | 1842 (1678–2642) | 2630 (2303–2925) | 159 → 225 | 201 → 280 | 923 → 1145 | 137 → 195 | 171 → 260 | 179 → 254 |
+| `share 10` | 7605 (6491–9072) | 9151 (8056–10519) | 756 → 958 | 930 → 1187 | 3352 → 4392 | 583 → 805 | 782 → 1038 | 869 → 1140 |
+| `share 12` | 37769 (33792–38213) | 40404 (36200–41240) | 2731 → 3767 | 3454 → 5555 | 12658 → 17521 | 2481 → 3875 | 3747 → 3946 | 4267 → 5153 |
+
+**`#logic_follows`**, and `#logic_graph` for `numeral`:
+
+| Case | Command, old | Command, new | `Meta` first, old | `Meta` first, new | Kernel first, old | Kernel first, new |
+| --- | --- | --- | --- | --- | --- | --- |
+| `right 8` | 42.5 (40.5–64.1) | 64.1 (56.0–77.2) | 24.5 (23.0–35.6) | 37.2 (26.2–42.3) | 8.4 (8.0–14.9) | 12.9 (9.3–15.4) |
+| `right 16` | 82.6 (77.5–109) | 127 (86.8–143) | 46.8 (45.8–69.3) | 78.2 (48.4–88.2) | 16.8 (16.1–24.1) | 25.7 (16.2–30.6) |
+| `right 32` | 166 (159–198) | 286 (213–305) | 95.1 (88.0–149) | 165 (144–188) | 35.7 (32.6–53.5) | 59.1 (52.2–68.3) |
+| `full 4` | 74.4 (73.0–83.0) | 113 (75.1–134) | 64.5 (42.9–69.6) | 70.0 (44.6–79.8) | 22.2 (14.8–24.4) | 23.5 (15.2–26.0) |
+| `full 5` | 171 (150–216) | 243 (192–265) | 90.5 (86.9–123) | 136 (103–148) | 32.8 (31.0–50.1) | 49.0 (35.8–55.0) |
+| `full 6` | 338 (286–364) | 484 (446–495) | 194 (169–245) | 251 (193–294) | 65.4 (58.0–86.3) | 94.7 (68.0–110) |
+| `share 6` | 202 (197–288) | 306 (287–335) | 177 (159–259) | 235 (188–281) | 19.9 (17.3–28.1) | 25.8 (20.8–29.1) |
+| `share 8` | 703 (602–968) | 985 (773–1219) | 688 (602–900) | 960 (882–1087) | 25.2 (23.3–36.7) | 39.6 (35.5–44.4) |
+| `share 10` | 2768 (2635–3318) | 3739 (2906–3892) | 2721 (2369–2911) | 3497 (2648–3910) | 34.4 (29.4–53.8) | 45.5 (32.9–52.1) |
+| `share 12` | 10319 (10111–11151) | 14134 (13820–15420) | 11061 (9497–11369) | 14627 (14529–15804) | 38.9 (38.7–40.7) | 60.1 (51.4–64.4) |
+| `numeral 1` | 242 (209–344) | 273 (238–348) | 60.2 (52.0–77.9) | 79.4 (56.7–85.7) | 15.0 (13.9–20.5) | 22.4 (15.9–23.5) |
+| `numeral 3` | 450 (384–607) | 589 (469–705) | 126 (114–179) | 183 (153–206) | 18.1 (16.7–27.9) | 27.4 (21.9–33.1) |
+| `numeral 5` | 1313 (1138–1690) | 1772 (1331–1804) | 531 (413–585) | 591 (441–617) | 30.6 (26.3–36.6) | 33.9 (23.0–39.4) |
+| `numeral 7` | 5263 (3857–6040) | 6179 (5069–6608) | 1656 (1305–1996) | 1997 (1668–2342) | 26.0 (23.1–35.7) | 36.8 (27.0–59.3) |
+
+**The difference between old and new isn't the option's effect.** The machine was slower in the second series: `numeral 7`, and the kernel's own times, went up too. To see the effect I ran three programs with and without the option in turn, four times each:
+
+| Case, phase | Without the option | With it |
+| --- | --- | --- |
+| `full 5`, typed | 5,625 (4,284–6,317) | 3,089 (2,925–3,580) |
+| `right 16`, typed | 1,169 (1,116–1,385) | 866 (760–945) |
+| `share 10`, whole command | 7,990 (6,839–8,386) | 7,184 (6,297–8,607) |
+
+So the option nearly halves the proof of typing on a query with many sites. For shared values the difference is within the noise.
+
+**What this means for the recommendations**
+
+1. **Shared values.** The six proofs still take nearly all of the time on `share 12`, 39.8 of 40.4 s, and still double. Step I25 has tried the remedy.
+2. **The table of sites.** "Typed" is still by far the largest part: 4.1 of 4.8 s on `full 5`, 15.8 of 17.2 s on `full 6`. One `simp` step does most of it, in a profile of `full 5` 2.3 s with the option and 4.2 s without. The gain to be had is smaller than section 4 suggests, by about the factor above. Step I26 has tried the remedy.
+3. **Kernel first.** On `share 12` production's order takes 14.6 s and the prototype's 0.060 s, a factor of about 240. The old factor was 284.
+
+**What wasn't affected.** All 358 sizes agree with the old ones. The tests in `I24Registration` and the library that the census reads were built by Lake, with the option. I didn't repeat two single observations: the trace of `share 4` in section 3, and the profile of `numeral 7` in section 6.
+
+`scripts/i24/results.txt` has all phases of the new series, and `scripts/i24/results-without-option.txt` those of the old.
