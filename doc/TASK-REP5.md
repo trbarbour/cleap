@@ -1,10 +1,10 @@
 # REP5 — Which observations suffice for a language of clients?
 
-24 December 2026 · Claude Code, Lean · Subsequent investigation, unassigned · [Common instructions and base](STREAMS.md#lean-work-after-rep1) · [Integration checks](CHECKS.md)
+24 December 2026 · Claude Code, Lean · [Ready in parallel](TASK-LEAN-AFTER-451.md#rep5) · [Common instructions and base](STREAMS.md#lean-work-after-rep1) · [Integration checks](CHECKS.md)
 
 ## Aim and dependencies
 
-Use [Yoneda and observable behaviour](NOTE-YONEDA.md) to ask a precise question about a finite CLeaP fragment. Can agreement on a tractable family of tests guarantee agreement in **every context of a named grammar**? A positive theorem for a small grammar and a separating example for an extension are both valuable. This is later work. Start after reviewing REP3's projection evidence. It does not depend on REP4 or an Agda result.
+Use [Yoneda and observable behaviour](NOTE-YONEDA.md) to ask a precise question about a finite CLeaP fragment. Can agreement on a tractable family of tests guarantee agreement in **every context of a named grammar**? A positive theorem for a small grammar and a separating example for an extension are both valuable. Start from [REP3](reports/REPORT-REP3.md). It does not depend on REP4 or an Agda result.
 
 Own new `Cleap/Bridge/REP5*.lean` and `Cleap/Tests/REP5*.lean`. Use [C6](reports/REPORT-C6.md), [TraceGenerated](../Cleap/Bridge/TraceGenerated.lean) and [the REP1 review](REVIEW-LEAN-THROUGH-434.md). Keep the model executable and the production language unchanged. No general category theory dependency.
 
@@ -15,6 +15,8 @@ Write down the inputs, legal substitutions, observations and reconstruction test
 For the CLeaP part identify the variance of each map. If invoking Yoneda formally, specify the category, representable functor, naturality and generic element. Otherwise describe the proof as a separation or context argument. Real clients may lack the identity observer on internal data.
 
 ## REP5.2 — Establish a small exact result
+
+**Amendment after REP3.** Include a constructor-demanding constant consumer alongside whole result and projections. Replay `diagonal_agrees` and `diagonal_seen` with and without it. Contrast a constant that ignores the hole. Check whether each consumer can actually be expressed by C6. If necessary give separate grammars for C6 and its extension by this observer. Use [exposes_iff](../Cleap/Bridge/REP3Demand.lean) only with its hypotheses at a fixed map and prove any passage to reached maps and contexts. Compare the shared-use extension with [CA9C](reports/REPORT-CA9C.md).
 
 1. Start with closed finite Boolean terms and pairs from C6, one typed hole and fresh surrounding bindings. Define an inductive grammar for a first family of consumers. Include returning the whole result, projecting either field and postprocessing an observed Boolean by a deterministic truth table. Give typing and composition rules. Fix whether the result records values, occurrence counts, ordered events or a combination. Make the observation of each result type explicit.
 2. Define contextual agreement by quantifying over well-typed consumers of that grammar. Separately propose a finite basis, for example the whole-result observation and the observations reached by typed projection paths. Specify the actual result of each test independently of the candidate relation. Show each basis test is definable. Prove sufficiency for every context by induction or normalisation of consumers, including closure under legal postprocessing. Derive necessity by instantiating contexts. Do not assume an arbitrary expression computes its postprocessor strictly. If it can ignore its argument, account for this in the semantics.
