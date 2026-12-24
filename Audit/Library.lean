@@ -311,6 +311,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP11Four, "REP5's four tests as four generated queries, and when they decide every source client (step REP11)"),
     (`Cleap.Bridge.REP11Rounds, "what a complete round and a cut round show of a generated query (step REP11)"),
     (`Cleap.Bridge.REP11See, "what a client sees of a generated query at a list of alternatives, against the outcome of its source (step REP11)"),
+    (`Cleap.Bridge.REP15Cond, "a generated `match` on a bit as a consumer of its condition, and the translation with it (step REP15)"),
+    (`Cleap.Bridge.REP15Name, "which generated function a claim about a conditional names, read without reduction (step REP15)"),
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),
