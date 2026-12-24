@@ -1010,7 +1010,12 @@ isn't trusted: no answer of it can lift a refusal without such a theorem.
 **One checked result (step V26.1).** The checker gives the statement together with the data that it is about:
 the unit's term, its table of operations and its sites. The validator reads the sites itself, compares, and
 returns all of it with the theorem as a `CheckedUnit`. Whoever needs the term or the table takes them from
-there, and never out of the theorem's type. -/
+there, and never out of the theorem's type.
+
+**The arm, compared here (step V27.3).** Beside the term the checker gives a writer: what the level's arm is for a
+term and a table. The validator applies it to the ones handed over, and compares the result with the arm in the
+level's unfolding equation, before any reduction (`writtenArm`). So a term that leaves a call out, or says of
+one that it never runs, is found whatever the checker's own decision made of it. -/
 
 /-- **Whether the exception to refusal G3 is considered (step V25.1, H1).** The comparisons of steps V18, V20
 and V22 are `ordinary`: they ask what the checks say by themselves, and the exception rests on their answers. -/
@@ -1046,23 +1051,29 @@ structure G3Reading where
 /-- `g3_obligation% G`: what must be proved of level `G` for refusal G3 to be lifted, as a `G3Stated`. -/
 syntax (name := g3Obligation) "g3_obligation% " ident : term
 
+/-- `g3_written% G term table`: the arm of level `G` with calls in it, as the checker writes it from a term and a
+table: a closed function of the level's arguments and of what the arm binds (step V27.3). -/
+syntax (name := g3Written) "g3_written% " ident ppSpace term:max ppSpace term:max : term
+
 /-- `g3_evidence% G`: the theorem that is to prove it. -/
 syntax (name := g3Evidence) "g3_evidence% " ident : term
 
-/-- **A checker of the exception (step V25.3, H4, H5)**. Each function takes a level, and throws its reason
+/-- **A checker of the exception (steps V25.3 and V27.3)**. Each function takes a level, and throws its reason
 where it has nothing to give. -/
 structure G3Checker where
   /-- **Trusted.** What must be proved of the level, with the unit's data as it is read now. -/
   obligation : Name → MetaM G3Reading
+  /-- **Trusted.** The arm that a level has for a term and a table, from these alone. -/
+  write : Name → (term table : Expr) → MetaM Expr
   /-- Not trusted. The theorem that is to prove it. -/
   propose : Name → MetaM Name
 
 /-- The module that holds the checker. -/
 def g3CheckerModule : Name := `Cleap.Bridge.V24Checker
 
-/-- The elaborators that are the checker: of `g3_obligation%`, and of `g3_evidence%`. -/
-def g3CheckerNames : Name × Name :=
-  (`Cleap.Bridge.V24Checker.obligation, `Cleap.Bridge.V24Checker.evidence)
+/-- The elaborators that are the checker: of `g3_obligation%`, of `g3_written%`, and of `g3_evidence%`. -/
+def g3CheckerNames : Name × Name × Name :=
+  (`Cleap.Bridge.V24Checker.obligation, `Cleap.Bridge.V24Checker.written, `Cleap.Bridge.V24Checker.evidence)
 
 /-- The elaborator `decl` of syntax `kind` in the current environment, `none` where there isn't one. Another
 elaborator of the same syntax is passed over, since a module mustn't have the authority by registering one. For
@@ -1092,9 +1103,14 @@ def G3Policy.checker : G3Policy → MetaM (Option G3Checker)
   | .ordinary => return none
   | .withException => do
     let some obl ← g3Elaborator? ``g3Obligation g3CheckerNames.1 | return none
-    let some evid ← g3Elaborator? ``g3Evidence g3CheckerNames.2 | return none
+    let some wr ← g3Elaborator? ``g3Written g3CheckerNames.2.1 | return none
+    let some evid ← g3Elaborator? ``g3Evidence g3CheckerNames.2.2 | return none
     return some {
       obligation := fun G => do G3Reading.ofStated (← (obl (← `(g3_obligation% $(mkIdent G))) none).run')
+      write := fun G term table => (do
+        let term ← Elab.Term.exprToSyntax term
+        let table ← Elab.Term.exprToSyntax table
+        instantiateMVars (← wr (← `(g3_written% $(mkIdent G) $term $table)) none) : Elab.TermElabM Expr).run'
       propose := fun G => do
         let e ← (evid (← `(g3_evidence% $(mkIdent G))) none).run'
         let some thm := e.constName? | throwError "its evidence is not a theorem's name"
@@ -1156,6 +1172,41 @@ def sitesOf (G : Name) : MetaM (List G3Site) := do
     let some s := l.getAppArgs[i]? | throwError "`{eqDef}` is not an equation of `{G}`"
     return (← sitesIn G place s (zetaSupplies r)).toList
 
+/-- An expression without metadata, and without the mark that Lean puts on a `let` whose value its body doesn't
+need (`have`). Nothing in it is reduced, and no binding is dropped. -/
+def asWritten : Expr → Expr
+  | .mdata _ e => asWritten e
+  | .app f a => .app (asWritten f) (asWritten a)
+  | .lam n t b i => .lam n (asWritten t) (asWritten b) i
+  | .forallE n t b i => .forallE n (asWritten t) (asWritten b) i
+  | .letE n t v b _ => .letE n (asWritten t) (asWritten v) (asWritten b) false
+  | .proj s i e => .proj s i (asWritten e)
+  | e => e
+
+/-- **The arm of level `G` that makes the calls, read here (step V27.3)**: in its unfolding equation, the one
+alternative of its match with a site in it. `k` gets the equation's variables, those that the alternative binds,
+and the arm. A site in two alternatives, or outside them, is a reason to withhold: one arm is compared. -/
+def writtenArm {β : Type} (G : Name) (k : Array Expr → Array Expr → Expr → MetaM β) : MetaM β := do
+  let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | throwError "`{G}` has no unfolding equation"
+  forallTelescope (← inferType (mkConst eqDef)) fun xs b => do
+    let some (_, _, r) := b.eq? | throwError "`{eqDef}` is not an equation"
+    let some m ← matchMatcherApp? r.consumeMData | throwError "`{G}` is not written as one match"
+    let sited (e : Expr) : Bool := (e.find? (·.isConstOf ``Cleap.Supply.site)).isSome
+    let [alt] := (m.alts.filter sited).toList | throwError "`{G}` doesn't have one arm with calls"
+    if sited m.motive || (m.params ++ m.discrs ++ m.remaining).any sited then
+      throwError "`{G}` makes a call outside its arms"
+    lambdaTelescope alt fun ys arm => k xs ys (asWritten arm)
+
+/-- **Whether level `G`'s arm is the one that was written for it (step V27.3)**: the two as expressions, up to
+the names of bound variables and what `asWritten` leaves out. The reason when it isn't. -/
+def armFault? (G : Name) (written : Expr) : MetaM (Option String) :=
+  writtenArm G fun xs ys arm => do
+    let w := asWritten (written.beta (xs ++ ys))
+    if w == arm then return none
+    let text (e : Expr) : MetaM String := do (← addMessageContextFull m!"{e}").toString
+    return some s!"the arm written from its term is not the one in `{G}`.\n\
+      Written: {← text w}\nIn the level: {← text arm}"
+
 /-- Sites as text: the digit, with `r` for a call of the level itself. -/
 def G3Site.line (l : List G3Site) : String :=
   " ".intercalate (l.map fun x => (x.digit.map toString).getD "?" ++ if x.isRec then "r" else "")
@@ -1204,8 +1255,9 @@ def G3Exception.withheld? : G3Exception → Option String
 /-- **The trusted step (step V25.3)**: whether a checker's proposal lifts refusal G3 for level `G`. The theorem
 is examined in the environment as it was before the checker ran.
 
-Three slips of the trusted `obligation` are caught here (step V26): a statement that says nothing about the level; one
-about other data than was handed over with it; and data without one of the level's sites, or with another. -/
+Four slips of the trusted `obligation` are caught here (steps V26 and V27): a statement that says nothing about the
+level; one about other data than was handed over with it; data without one of the level's sites, or with
+another; and a term that isn't the level's arm, by the arm that `write` gives for it. -/
 def g3Exception (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM G3Exception := do
   match ← runApart checker? with
   | .error why => return .withheld why
@@ -1225,6 +1277,10 @@ def g3Exception (checker? : MetaM (Option G3Checker)) (G : Name) : MetaM G3Excep
     unless sites == r.sites do
       return .withheld s!"its obligation is about the sites {G3Site.line r.sites}, and `{G}` is written with \
         {G3Site.line sites}"
+    match ← runApart (do armFault? G (← c.write G r.term r.table)) with
+      | .error why => return .withheld why
+      | .ok (some why) => return .withheld why
+      | .ok Option.none => pure ()
     match ← runApart (c.propose G) with
     | .error why => return .withheld why
     | .ok thm =>

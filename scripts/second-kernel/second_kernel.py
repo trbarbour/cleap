@@ -31,7 +31,7 @@ import sys
 import tempfile
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
 
@@ -55,6 +55,32 @@ class Step:
     name: str
     seconds: float
     says: str
+
+
+@dataclass(frozen=True)
+class Counts:
+    """What a verdict covers, for one week to be compared with another (section 13 of doc/integration/PLAN.md)."""
+    roots: int       # required, and all judged by con-ron
+    exported: int    # declarations of the whole text, which Lean's own kernel accepted
+    accepted: int    # declarations that con-ron accepted
+    types: int       # inductive types that it declines
+    axioms: int      # axioms that it declines
+    dependents: int  # constants left out of its text because they depend on those
+
+    def __post_init__(self) -> None:
+        if min(self.roots, self.accepted) <= 0 or min(self.types, self.axioms, self.dependents) < 0:
+            raise Failed(f"counts that can't be: {self}")
+        if self.accepted > self.exported or (self.accepted == self.exported) != (self.types + self.axioms == 0):
+            raise Failed(f"con-ron's text and the whole one don't differ by what is declined: {self}")
+
+    def table(self) -> str:
+        rows = (("required roots, all judged by con-ron", self.roots),
+                ("declarations exported, accepted by Lean's own kernel", self.exported),
+                ("declarations accepted by con-ron", self.accepted),
+                ("inductive types that con-ron declines", self.types),
+                ("axioms that con-ron declines", self.axioms),
+                ("constants left out because they depend on those", self.dependents))
+        return "".join(f"{what}\t{n}\n" for what, n in rows)
 
 
 @dataclass(frozen=True)
@@ -203,11 +229,24 @@ def run(modules: Sequence[str], work: Path, lists: Lists) -> list[Step]:
     return done
 
 
-def summary(modules: Sequence[str], steps: Sequence[Step], coverage: Path) -> str:
+def counted(work: Path, lists: Lists) -> Counts:
+    """After `run`, which fails unless con-ron accepts all of its text and the lists are exact."""
+    listed, left = names_in(lists.declined), names_in(work / "left-out.txt")
+    types, all_names = types_in(lists.declined), frozenset(line.split(" ", 1)[1] for line in listed)
+    if not all_names <= left:
+        raise Failed(f"declined, and not left out: {sorted(all_names - left)}")
+    return Counts(roots=len(names_in(lists.roots)), exported=records(work / "export.ndjson"),
+                  accepted=records(work / "con-ron.ndjson"), types=len(types), axioms=len(listed) - len(types),
+                  dependents=len(left - all_names))
+
+
+def summary(modules: Sequence[str], steps: Sequence[Step], counts: Counts, coverage: Path) -> str:
     rows = [line.split("\t") for line in coverage.read_text(encoding="utf-8").splitlines()]
     _, constants, inside, alone, unsafe, unused = rows[-1]
     table = "".join(f"| {s.name} | {s.seconds:.0f} | {s.says} |\n" for s in steps)
+    numbers = "".join(f"| {line.replace(chr(9), ' | ')} |\n" for line in counts.table().splitlines())
     return (f"### A second kernel over `{' '.join(modules)}`\n\n| Step | Seconds | Says |\n| --- | --- | --- |\n{table}\n"
+            f"| Counted | |\n| --- | --- |\n{numbers}\n"
             f"Of the {constants} constants of this repository's modules there, {inside} are in the export; {alone} of them "
             f"depend on what con-ron declines, so only Lean's own kernel judged them. Not in the export: {unsafe} "
             f"unsafe ones and {unused} auxiliaries of Lean's that nothing exported uses. `coverage.tsv` has them by module.\n")
@@ -226,7 +265,10 @@ def self_test() -> None:
         lists = Lists(roots, declined)
         whole = work / "export.ndjson"
         steps = run(["Tiny"], work, lists)
-        assert len(steps) == 6 and "accepted" in summary(["Tiny"], steps, work / "coverage.tsv")
+        counts = counted(work, lists)
+        assert counts == Counts(roots=2, exported=15, accepted=8, types=1, axioms=1, dependents=len(names_in(work / "left-out.txt")) - 2)
+        said = summary(["Tiny"], steps, counts, work / "coverage.tsv")
+        assert len(steps) == 6 and "accepted" in said and "| declarations accepted by con-ron | 8 |" in said
         assert records(whole) == records(work / "con-ron.ndjson") + 7 == 15
         assert {"Pending", "Held", "Pending.rec", "given", "given_same", "Assumed", "assumed_two"} <= names_in(work / "left-out.txt")
         # The faults below are put into the text that both kernels judge whole; `rest` is that text for con-ron.
@@ -342,6 +384,13 @@ def self_test() -> None:
         # Another version of Lean.
         alter('"githash":"', '"githash":"0')
         refused("another Lean", compared, "not an export by Lean")
+        # Counts that no run can give.
+        apart = "don't differ by what is declined"
+        refused("no root", lambda: replace(counts, roots=0).table(), "counts that can't be")
+        refused("nothing accepted", lambda: replace(counts, accepted=0).table(), "counts that can't be")
+        refused("more accepted than exported", lambda: replace(counts, accepted=16).table(), apart)
+        refused("all accepted, and some declined", lambda: replace(counts, accepted=15).table(), apart)
+        refused("fewer accepted, and none declined", lambda: replace(counts, types=0, axioms=0).table(), apart)
         # The quotient: con-ron counts its axiom with it, and refuses another statement under that name.
         ran([tool("leanexport"), "Init.Core", "--", "Quot.sound"], whole)
         assert records(whole) == 2 and "accepted 2" in con_ron(whole)
@@ -367,11 +416,15 @@ def main(argv: Sequence[str]) -> int:
         if not args.modules or args.work is None:
             parser.error("give --work DIR and the modules")
         args.work.mkdir(parents=True, exist_ok=True)
-        steps = run(args.modules, args.work, Lists(HERE / "roots.txt", HERE / "declined.txt"))
+        lists = Lists(HERE / "roots.txt", HERE / "declined.txt")
+        steps = run(args.modules, args.work, lists)
+        counts = counted(args.work, lists)
     except Failed as e:
         print(f"second_kernel: {e}", file=sys.stderr)
         return 1
-    text = summary(args.modules, steps, args.work / "coverage.tsv")
+    (args.work / "counts.tsv").write_text(counts.table(), encoding="utf-8")
+    print(counts.table(), end="")
+    text = summary(args.modules, steps, counts, args.work / "coverage.tsv")
     if (into := os.environ.get("GITHUB_STEP_SUMMARY")) is not None:
         with open(into, "a", encoding="utf-8") as f:
             f.write(text)

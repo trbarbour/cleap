@@ -30,5 +30,7 @@ upTo-(suc-failure) exhausted
 shared-2 exhausted 0 4
 let-x=coin-in-(x,upTo-(suc-x)) exhausted (0,0) (0,1) (1,0) (1,1) (1,2)
 let-x=coin-in-(upTo-(suc-x),x) exhausted (0,0) (0,1) (1,0) (1,1) (2,1)
+moved-test-left-i yes
+moved-test-left-j no
 coin-without-fuel cut
 upTo-3-fuel-2 cut 2 3

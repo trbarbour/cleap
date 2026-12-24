@@ -88,7 +88,7 @@ different sides. -/
 #logic_graph sharedTwice public k h
 #logic_neg_table sharedTwice rules [guardAtom, letFree, guardsClash]
 
-/-- `k ≤ a + b + c`: three pushed up, which is not shared out. -/
+/-- `k ≤ a + b + c`: three pushed up, which is not shared out; some raises are tried (step M11). -/
 @[logic] def threeUp : N :=
   let k : N := free; let a : N := free; let b : N := free; let c : N := free
   atom!(k ≤ a + b + c) &> Cleap.Std.add a b
