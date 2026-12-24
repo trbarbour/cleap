@@ -64,6 +64,8 @@ import Cleap.Tests.REP8Read
 import Cleap.Tests.REP8Refused
 import Cleap.Tests.REP9Independent
 import Cleap.Tests.REP9Sequences
+import Cleap.Tests.REP11Queries
+import Cleap.Tests.REP11Witnesses
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition

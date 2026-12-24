@@ -489,6 +489,8 @@ import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
 import Cleap.Tests.REP10Branch
+import Cleap.Tests.REP11Queries
+import Cleap.Tests.REP11Witnesses
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
