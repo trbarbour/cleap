@@ -33,8 +33,9 @@ open Cleap.Bridge.V23Arm
 
 def termType : Expr := mkApp3 (mkConst ``Tm) (quoteCx []) (quoteCx []) (quoteTy .list)
 
-/-- The declarations of the evidence. An error here fails the generation (W8). -/
-def prove (u : Subject) (f : Found) : TermElabM Unit := do
+/-- The declarations of the evidence. An error here fails the generation (W8). A test may ask for the proof of
+another `statement`. -/
+def prove (u : Subject) (f : Found) (statement : TermElabM Expr := oblType u) : TermElabM Unit := do
   let i (n : Name) := mkIdent (u.unit ++ n)
   addGenData (u.unit ++ `occTerm) termType (quoteTm f.term)
   let opsTy ← elabClosed (← `(term| ((∀ {α : Type} [KicsLean.NonDet α], α →
@@ -56,7 +57,7 @@ def prove (u : Subject) (f : Found) : TermElabM Unit := do
     ⟨fun _ _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl,
       fun _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩⟩)) ty
   Cleap.Meta.PairGen.addGenTheorem (u.unit ++ `occUnit) ty val
-  let ty ← oblType u
+  let ty ← statement
   let c := i `occUnit
   let val ← elabClosed (← `(fun {α : Type} [inst : KicsLean.NonDet α] =>
     Cleap.Bridge.V23Rec.obl_of (@$c α inst).1 (@$c α inst).2.1 (@$c α inst).2.2.1 (@$c α inst).2.2.2

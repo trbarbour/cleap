@@ -1,0 +1,34 @@
+# Step CAF1. ../gate.py explains the kinds.
+adverse	caf1/exposure/FalseClient.agda	--safe --erased-cubical --erasure --guardedness	a false module to try the guards of the study with
+adverse	caf1/exposure/GlueTransport.agda	--safe --cubical	a false module to try the guards of the study with
+adverse	caf1/exposure/LibraryGlue.agda	--safe --cubical --guardedness	a false module to try the guards of the study with
+adverse	caf1/probes/Consequence.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/Contractible.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/ErasedIndex.agda	--safe --cubical-compatible --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/ErasedMatch.agda	--safe --cubical-compatible --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/ErasedMatchInErased.agda	--safe --cubical-compatible --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/Explicit.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/FaceDistinct.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/FaceEqualDropped.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/FaceEqualKept.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/From8974Glue.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/From8974HComp.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/From9031.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/From9032.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/GlueAgree.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/GlueSmall.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/I6990.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/I6990Proof.agda	--safe --erased-cubical --erasure	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/I8974Glue.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/I8974HComp.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/I9031.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/I9032.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/IntervalNotBoolean.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/LiftedGlue.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/Prelude.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/SameLevelGlue.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/probes/Univalence.agda	--safe --cubical	a probe of a known defect of Agda, or its control
+adverse	caf1/programs/MainExplicit.agda	--erased-cubical --erasure	a program that a known defect of Agda makes wrong, or its control
+adverse	caf1/programs/MainI6990.agda	--erased-cubical --erasure	a program that a known defect of Agda makes wrong, or its control
+adverse	caf1/programs/MainI9032.agda	--erased-cubical --erasure	a program that a known defect of Agda makes wrong, or its control
+adverse	caf1/programs/Print.agda	--erased-cubical --erasure	a program that a known defect of Agda makes wrong, or its control

@@ -1,6 +1,7 @@
 import Cleap.Bridge.V23Source
 import Cleap.Bridge.V21Read
 import Cleap.Bridge.V24Evidence
+import Cleap.Bridge.V33Statement
 
 /-!
 # Cleap.Bridge.V24Decide: the one procedure behind the exception to refusal G3 (steps V23.2 to V23.4, V24.3)
@@ -180,12 +181,17 @@ def sites : {Γ Δ : Cx} → {a : Ty} → Tm Γ Δ a → List (Nat × Bool)
   | _, _, _, .op1 _ x => sites x
   | _, _, _, .op2 _ x y => sites x ++ sites y
 
-/-- The type of the obligation for a unit, on its data `u.occTerm`, `u.occOps`. -/
-def oblType (u : Subject) : TermElabM Expr := do
-  let i (n : Name) := mkIdent (u.unit ++ n)
-  elabClosed (← `(term| ((∀ {α : Type} [inst : KicsLean.NonDet α],
-      Cleap.Bridge.V23Rec.Obl (@$(i `L) α inst) (@$(i `G) α inst) (@$(mkIdent u.matcher) α inst)
-        (@$(i `occOps) α inst) $(i `occTerm)) : Prop))) (mkSort 0)
+/-- What a unit's obligation is about: its functions, and its data `u.occOps` and `u.occTerm`. -/
+def Subject.target (u : Subject) : V33Statement.Target where
+  fuel := u.unit ++ `L
+  level := u.G
+  matcher := u.matcher
+  table := u.unit ++ `occOps
+  term := u.unit ++ `occTerm
+
+/-- The type of the obligation for a unit. It is made from the names alone, by a template that Lean has elaborated in
+a module of its own (step V33): what is in scope here can't make it a statement about another unit. -/
+def oblType (u : Subject) : TermElabM Expr := V33Statement.statement u.target
 
 /-- An obligation with the data it is about, as `g3_obligation%` hands it over (step V26.1). -/
 def stated (f : Found) (statement : Expr) : MetaM Expr := do

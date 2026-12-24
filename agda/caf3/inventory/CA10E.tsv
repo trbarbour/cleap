@@ -1,0 +1,11 @@
+# Step CA10E. ../gate.py explains the kinds.
+core-root	clients/CA10E/Budgets.agda	--safe --cubical-compatible
+core-root	clients/CA10E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA10E/Fuel.agda	--safe --cubical-compatible
+core-root	clients/CA10E/Source.agda	--safe --cubical-compatible
+refused	test/refused/CA10E/LessFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10E/OneTooFew.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10E/OpenFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10E/SamePlace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10E/StableAfterCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10E/SwitchedOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
