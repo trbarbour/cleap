@@ -1,0 +1,41 @@
+tree | demand | nodes entered, strict | before the first output, waiting | in all, waiting
+cut left 17, fuel 18 | status | 262179 | 19 | 19
+cut left 17, fuel 18 | first 1 | 262179 | 54 | 54
+cut left 17, fuel 18 | values, then status | 262179 | 262179 | 262179
+cut left 17, fuel 18 | status, then rendering | 262179 | 19 | 262179
+cut right 17, fuel 18 | status | 262179 | 262162 | 262162
+cut right 17, fuel 18 | first 1 | 262179 | 19 | 19
+cut right 17, fuel 18 | values, then status | 262179 | 262179 | 262179
+cut right 17, fuel 18 | status, then rendering | 262179 | 262162 | 262179
+early 17, fuel 18 | status | 262145 | 262145 | 262145
+early 17, fuel 18 | first 1 | 262145 | 2 | 2
+early 17, fuel 18 | values, then status | 262145 | 262145 | 262145
+early 17, fuel 18 | status, then rendering | 262145 | 262145 | 262145
+late 17, fuel 18 | status | 262145 | 262145 | 262145
+late 17, fuel 18 | first 1 | 262145 | 262145 | 262145
+late 17, fuel 18 | values, then status | 262145 | 262145 | 262145
+no answer 17, fuel 18 | status | 524287 | 524287 | 524287
+no answer 17, fuel 18 | first 1 | 524287 | 524287 | 524287
+no answer 17, fuel 18 | values, then status | 524287 | 524287 | 524287
+full 17, fuel 18 | status | 524287 | 524287 | 524287
+full 17, fuel 18 | first 1 | 524287 | 19 | 19
+full 17, fuel 18 | values, then status | 524287 | 524287 | 524287
+full 17, fuel 18 | status, then rendering | 524287 | 524287 | 524287
+early 17, fuel 18 | first 1000 | 262145 | 2 | 2009
+full 16, fuel 17 | first 65536 | 262143 | 18 | 131072
+triangle 128, fuel 129 | status | 25153 | 25153 | 25153
+triangle 128, fuel 129 | first 1 | 25153 | 4 | 4
+triangle 128, fuel 129 | values, then status | 25153 | 25153 | 25153
+triangle 128, fuel 129 | status, then rendering | 25153 | 25153 | 25153
+triangle 128, fuel 64 | status | 6241 | 129 | 129
+triangle 128, fuel 64 | first 1 | 6241 | 4 | 4
+triangle 128, fuel 64 | values, then status | 6241 | 6241 | 6241
+triangle 128, fuel 64 | status, then rendering | 6241 | 129 | 6241
+upTo 1500, fuel 1500 | status | 3001 | 3001 | 3001
+upTo 1500, fuel 1500 | first 1 | 3001 | 2 | 2
+upTo 1500, fuel 1500 | values, then status | 3001 | 3001 | 3001
+upTo 1500, fuel 1500 | status, then rendering | 3001 | 3001 | 3001
+upTo 1500, fuel 750 | status | 1501 | 1501 | 1501
+upTo 1500, fuel 750 | first 1 | 1501 | 2 | 2
+upTo 1500, fuel 750 | values, then status | 1501 | 1501 | 1501
+upTo 1500, fuel 750 | status, then rendering | 1501 | 1501 | 1501
