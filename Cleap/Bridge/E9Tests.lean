@@ -19,6 +19,14 @@ import Cleap.Bridge.REP3Demand
 import Cleap.Bridge.REP5Basis
 -- The same for step REP9.
 import Cleap.Bridge.REP9Basis
+-- The same for step REP11.
+import Cleap.Bridge.REP11Four
+-- The same for step REP15.
+import Cleap.Bridge.REP15Name
+-- The same for step REP14.
+import Cleap.Bridge.REP14Insert
+-- The same for step REP12.
+import Cleap.Bridge.REP12Sites
 -- The same for step REP17.
 import Cleap.Bridge.REP17Constructor
 -- These tests pin the long reports (step U1.3: the short mode is the default).

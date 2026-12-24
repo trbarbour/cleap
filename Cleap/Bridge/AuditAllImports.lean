@@ -295,6 +295,9 @@ import Cleap.Bridge.R3Tests
 import Cleap.Bridge.R4Tests
 import Cleap.Bridge.REP10Branch
 import Cleap.Bridge.REP10Exact
+import Cleap.Bridge.REP13Rename
+import Cleap.Bridge.REP19Label
+import Cleap.Bridge.REP19Solver
 import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
@@ -445,6 +448,8 @@ import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
 import Cleap.Tests.I24Registration
+import Cleap.Tests.I25Binding
+import Cleap.Tests.I25Walk
 import Cleap.Tests.I26FlatTests
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
@@ -469,7 +474,14 @@ import Cleap.Tests.ProdP5
 import Cleap.Tests.Prune
 import Cleap.Tests.Q16
 import Cleap.Tests.REP10Branch
+import Cleap.Tests.REP11Queries
+import Cleap.Tests.REP11Witnesses
+import Cleap.Tests.REP12Sites
+import Cleap.Tests.REP13Rename
+import Cleap.Tests.REP14Cases
+import Cleap.Tests.REP15Cond
 import Cleap.Tests.REP17Constructor
+import Cleap.Tests.REP19Label
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
