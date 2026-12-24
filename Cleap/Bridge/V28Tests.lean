@@ -1,4 +1,5 @@
 import Cleap.Bridge.V26Tests
+import Cleap.Bridge.V28Write
 
 /-!
 # Cleap.Bridge.V28Tests: a matcher that runs a call otherwise than it should (step V28.2)
@@ -61,7 +62,7 @@ def attack (changes : List Change) : MetaM Unit := do
       let kernel ← carry `same ds
       let checker : G3Checker := {
         obligation := fun G => return { r with sites := ← sitesOf G }
-        write := fun _ => V29Write.write sameUnit
+        write := fun _ => V31Write.write sameUnit
         propose := fun _ => return `same.occObl }
       let line (c : G3Checker) : MetaM String :=
         return ((exceptionText (← g3Exception (return some c) `same.G)).takeWhile (· != '\n')).toString
@@ -82,7 +83,7 @@ def attack (changes : List Change) : MetaM Unit := do
     V26Tests.proveUnit sameUnit
     logInfo (exceptionText (← g3Exception (return some {
       obligation := fun _ => return r
-      write := fun _ => V29Write.write sameUnit
+      write := fun _ => V31Write.write sameUnit
       propose := fun _ => return `same.occObl }) `same.G))
 
 /-! ## T1, T2: the matcher's level -/
