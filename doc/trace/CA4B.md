@@ -11,7 +11,7 @@ Source: `doc/REVIEW-CA4A.md`, "CA4B: a bounded recursion proof", after Tim's mes
 | `Link.Correct`: `open-correct`, `closed-correct`, `same-end`, `elsewhere-asked` | Correspondence for any arguments and earlier decisions, and for closed programs | Agda; `Translated`, `Coverage` |
 | `Link.Places`: `TranslatesFor` | Each application tied to the registry's term and target; L24 | Replay of the registry by the macro |
 | `Translated`: `+ᵗ`, `upToᵗ`, `sharedᵗ` | Two variables; one recursion rule applied twice | Agda; `+-correct`, `same-coin-sum`, `decided-sum` |
-| `Translated` and `Controls` | The five controls, and those on order | `…-agrees`, `outer-source`, `off-diagonal`, `one-lost`, `premise-fails`; answers by `refl` |
+| `Translated`, `Controls` and `Orders` | The five controls, and those on order | `…-agrees`, `outer-source`, `off-diagonal`, `one-lost`, `premise-fails`; answers by `refl` |
 | `Link.Derive` | Evidence by reflection, for one existing declaration first | 31 rows of `Coverage`; `test/refused/DeriveUnknownCall.agda` |
 | `Link.Evidence`, `Coverage` | Rows hold the checked proof; provenance visible | `Covered links`; `test/refused/Row*.agda` |
 
