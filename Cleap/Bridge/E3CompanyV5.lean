@@ -25,6 +25,7 @@ import Cleap.Tests.TraceCount
 import Cleap.Tests.TraceReader
 import Cleap.Tests.GeneratedTrace
 import Cleap.Tests.BagObserve
+import Cleap.Tests.M19Tests
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP3Boundary
@@ -40,6 +41,8 @@ import Cleap.Tests.REP7Read
 import Cleap.Tests.REP7Refused
 import Cleap.Tests.REP8Read
 import Cleap.Tests.REP8Refused
+import Cleap.Tests.REP9Independent
+import Cleap.Tests.REP9Sequences
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
@@ -72,6 +75,7 @@ import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
 import Cleap.Tests.I24Registration
+import Cleap.Tests.I26FlatTests
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
