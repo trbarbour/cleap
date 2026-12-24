@@ -1,4 +1,5 @@
-import KicsLean.Search
+import KicsLean.Core
+import KicsLean.Nth
 theorem CleapLibraryModule.KicsLean.Meaning.runtime : True := trivial
 
 /-!

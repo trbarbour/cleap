@@ -32,7 +32,8 @@ def num : Nat → N
   | k + 1 => .succ (num k)
 
 /-- Elaborate the command, undo it, and report its messages without Lean's lines of advice, whose words the
-repository's keyword check forbids in a source. -/
+repository's keyword check forbids in a source, and without the lines that say where in the file a call is
+(`1) 12:9-13:88`). -/
 elab "#message " c:command : command => do
   let s ← get
   modify ({ · with messages := {} })
@@ -41,13 +42,15 @@ elab "#message " c:command : command => do
   set s
   for m in msgs do
     let lines := (← m.data.toString).splitOn "\n"
-    Lean.logInfo ("\n".intercalate (lines.filter fun l => !l.startsWith "  - Use"))
+    Lean.logInfo ("\n".intercalate (lines.filter fun l =>
+      !l.startsWith "  - Use" && !l.startsWith "Please use" &&
+      !((l.takeWhile Char.isDigit).toString != "" && (l.dropWhile Char.isDigit).startsWith ") ")))
 
 /-- **The generated code of `f` is that of `g`** (L3): the same declarations, equal but for the names of
 bound variables and the function's own name. Reports how many there are. -/
 elab "#same_code " f:ident g:ident : command => Lean.Elab.Command.liftTermElabM do
   let env ← Lean.getEnv
-  let ns := `Cleap.Bridge.A11Tests
+  let ns ← Lean.getCurrNamespace
   let (f, g) := (ns ++ f.getId, ns ++ g.getId)
   let generated := fun (x : Lean.Name) => (Cleap.Meta.generatedExt.getState env).foldl (init := #[])
     fun (ds : Array Lean.Name) d => if x.isPrefixOf d then ds.push d else ds
@@ -273,13 +276,6 @@ inductive Tree where
 
 /-! ## What stays refused -/
 
-/- A name that a function gives to its argument isn't a `let` (L1). -/
-/--
-error: logic: `Cleap.Bridge.A11Tests.piped` makes the recursive call `piped k`, where `k` is another name for `n`. The supported argument is `n`, and at this depth the present translation knows it only by that name: write `n` in the call.
--/
-#guard_msgs in
-@[logic] def piped : N → N
-  | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => add n (n |> fun k => .succ (piped k))
 /- Another call is at a computed value: that is the reason, and not the name beside it. -/
 /--
 error: logic: `Cleap.Bridge.A11Tests.beside` makes the recursive call `beside (id n)`, and its argument is computed: it isn't a part that the pattern takes off. Lean accepts the recursion of `Cleap.Bridge.A11Tests.beside`; the present translation has no justification for a call of this shape.

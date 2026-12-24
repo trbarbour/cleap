@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Continue the existing Lean programme on the production pin, 4.36.0: steps [I22](TASK-I22.md), [A12](TASK-A12.md), [G17](TASK-G17.md), [M11](TASK-M11.md), [C6](TASK-C6.md) and [V27](TASK-V27.md), and the trial and report left of [I21](TASK-I21.md). Maintain shared semantics and review changes affecting both hosts. | Changes to the public contract, production pin or audit guarantees |
-| Cubical Agda | CA0 to CA4 are done, and so is the bounded CA5 ([report](reports/REPORT-CA5.md)) that [the review of CA4B](REVIEW-CA4B.md) sets out: what univalence adds to reusing a proof. What follows waits for Tim. The work stays under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
+| Cubical Agda | CA0 to CA4 are done, and so is the bounded CA5 ([report](reports/REPORT-CA5.md)) that [the review of CA4B](REVIEW-CA4B.md) sets out: what univalence adds to reusing a proof. CA6 is the [conclusion](reports/REPORT-CA6.md), which proposes to close the stream and keep the code as a checked reference. Closing it waits for Tim. The work stays under `agda/`. | Evidence for proceeding beyond the pilot, including limitations of reflection, execution and univalence |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. Next, [I17E](TASK-I17E.md): what the judge must know before it may decide an upgrade. In isolation, as before. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
 For the foundations and Agda discussions, see [When are two proofs the same?](NOTE-EQUALITY.md) on proof irrelevance, identity, witness extraction and univalence.
@@ -22,7 +22,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## Cubical Agda milestones
 
-CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md), [CA4B](reports/REPORT-CA4B.md)), and [reviewed](REVIEW-CA4B.md). CA5 is [reported](reports/REPORT-CA5.md) and waits for its review. CA6 is a proposal.
+CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md), [CA4B](reports/REPORT-CA4B.md)), and [reviewed](REVIEW-CA4B.md). CA5 is [reported](reports/REPORT-CA5.md), and CA6 is the [conclusion of the study](reports/REPORT-CA6.md).
 
 | Step | Question and evidence |
 | --- | --- |
