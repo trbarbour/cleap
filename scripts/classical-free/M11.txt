@@ -1,0 +1,3 @@
+# Step M11 (doc/TASK-M11.md): guards divided, bounds after rounds, and the trial for three unknowns.
+Cleap/Bridge/M11Edges.lean
+Cleap/Bridge/M11Trial.lean

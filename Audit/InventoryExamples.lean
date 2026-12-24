@@ -195,6 +195,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.LetFuelCall, ""),
     (`Cleap.Bridge.M10Client, "the client of step M10: a cycle through a guard with a sum, by the bounds known in its case"),
     (`Cleap.Bridge.M10Tests, "step M10: the edges that a guard gives with known bounds, the trial of a guard with too many ways, and what stays open"),
+    (`Cleap.Bridge.M11Client, "the client of step M11: a guard with a common factor, one that pushes up three, and an odd sum that stays open"),
+    (`Cleap.Bridge.M11Tests, "step M11: guards divided and what a wrong rounding would do, the trial for three unknowns, and bounds after rounds that no certificate can ask for"),
     (`Cleap.Bridge.M1Client, "the client of step M1: one bounded private query through the public commands"),
     (`Cleap.Bridge.M1Tests, "the tests of step M1 (F1-F5, T1-T5, registration, rollback, client view)"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
