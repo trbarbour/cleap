@@ -1,0 +1,1358 @@
+E:17	answered	200	sum 58 [2,2,0,0,0,2]	sum 54 [4,4,0,0,0,4]	sum 57 [2,2,0,2,0,0]	sum 53 [4,4,0,0,0,4]
+E:45	answered	200	stop:combos:2:380 56	miss 50	stop:combos:2:380 56	miss 50
+E:52	answered	200	stop:combos:3:354 78	stop:combos:0:276 59	stop:combos:3:354 78	stop:combos:0:276 59
+E:94	answered	200	sum 81 [4,12,12,10,0]	sum 23 [16,48,48,40,0]	sum 24 [2,6,0,2,0]	sum 10 [8,12,0,8,0]
+E:122	answered	200	stop:combos:3:353 67	miss 18	stop:combos:3:353 67	miss 18
+E:127	answered	200	sum 15 [2,4,0,6,0,3,0]	sum 12 [4,8,0,12,0,6,0]	sum 15 [2,4,0,6,0,3,0]	sum 12 [4,8,0,12,0,6,0]
+E:172	open	200	sum 164 [1,1,2,0,0,0,2]	sum 31 [36,36,72,0,0,0,72]	sum 163 [1,1,2,0,0,0,2]	sum 30 [36,36,72,0,0,0,72]
+E:173	open	200	sum 32 [0,2,4,0,4]	sum 15 [0,12,24,0,24]	sum 32 [0,2,4,0,4]	sum 15 [0,12,24,0,24]
+E:175	open	200	stop:combos:3:2210 119	stop:combos:1:288 56	sum 28 [0,4,0,1,0,2]	sum 20 [0,2,0,1,0,2]
+E:176	open	200	sum 117 [9216,156672,59904,103680,124416,23040]	sum 21 [0,4992,1728,2976,4032,576]	sum 116 [0,448,192,304,384,96]	sum 20 [0,80,24,44,72,24]
+E:196	open	200	stop:combos:3:535 70	sum 24 [0,64,32,16,0,96]	stop:combos:3:535 70	sum 17 [0,24,12,16,0,16]
+E:210	answered	200	sum 43 [0,96,60,48,120,0,0]	sum 43 [0,96,60,48,120,0,0]	sum 42 [0,8,2,0,12,0,0]	sum 42 [0,8,2,0,12,0,0]
+E:211	answered	200	stop:combos:3:294 54	miss 53	stop:combos:3:294 54	miss 53
+E:218	open	200	sum 116 [0,4,2,0,0,4,0]	sum 22 [0,4,2,0,0,6,0]	sum 115 [4,8,0,0,0,6,0]	sum 22 [0,4,2,0,0,6,0]
+E:231	answered	200	stop:combos:3:504 70	stop:combos:1:565 69	stop:combos:3:504 70	stop:combos:1:565 69
+E:234	open	200	stop:combos:2:287 47	sum 73 [0,448,736,128,64,0,96]	sum 47 [0,2,4,0,2,0,0]	sum 26 [0,4,8,0,4,0,0]
+E:240	answered	200	stop:combos:3:408 96	miss 39	stop:combos:3:408 96	miss 39
+E:255	answered	200	stop:combos:3:4660 191	miss 21	stop:combos:3:4660 191	miss 21
+E:279	answered	200	stop:combos:2:248 40	miss 183	stop:combos:2:248 40	miss 183
+E:301	answered	200	sum 122 [2,1,2,4,0]	sum 12 [10,5,10,20,0]	sum 44 [2,1,2,4,0]	sum 7 [1,0,1,2,0]
+E:336	answered	200	sum 28 [0,16,24,16,0]	sum 21 [0,8,12,8,0]	sum 28 [0,16,24,16,0]	sum 21 [0,8,12,8,0]
+E:342	open	200	stop:combos:3:622 76	sum 19 [0,0,2,4,0,4]	sum 76 [0,0,2,4,0,4]	sum 13 [0,0,2,4,0,4]
+E:346	open	200	sum 26 [2,4,4,0,0]	sum 19 [0,12,8,4,0]	sum 13 [2,4,4,0,0]	sum 10 [2,4,4,0,0]
+E:352	open	200	stop:combos:3:251 141	sum 176 [0,2,0,0,2,4]	sum 36 [0,8,0,0,8,16]	sum 16 [0,2,0,0,2,4]
+E:356	answered	200	sum 77 [2,0,0,8,8,4]	sum 26 [48,0,16,0,48,32]	sum 46 [2,0,0,8,8,4]	sum 13 [2,0,0,0,4,4]
+E:377	answered	200	sum 18 [4,0,2,1]	sum 10 [8,0,4,2]	sum 18 [4,0,2,1]	sum 10 [8,0,4,2]
+E:383	answered	200	stop:combos:3:3213 197	miss 0	stop:combos:3:3213 197	miss 0
+E:390	answered	200	sum 16 [32,0,8,0,24,16]	sum 11 [16,0,4,0,12,8]	sum 16 [32,0,8,0,24,16]	sum 11 [16,0,4,0,12,8]
+E:395	answered	200	stop:combos:3:413 77	miss 0	stop:combos:3:413 77	miss 0
+E:397	answered	200	stop:combos:3:991 91	miss 26	stop:combos:3:991 91	miss 26
+E:413	answered	200	stop:combos:3:483 65	miss 25	stop:combos:3:483 65	miss 25
+E:416	answered	200	sum 128 [0,0,6,12,0,12]	sum 31 [0,0,1,2,0,2]	sum 128 [0,0,6,12,0,12]	sum 14 [0,0,1,2,0,2]
+E:420	answered	200	sum 25 [0,2,3,0,1,0]	sum 17 [0,4,6,0,2,0]	sum 25 [0,2,3,0,1,0]	sum 17 [0,4,6,0,2,0]
+E:439	answered	200	stop:combos:2:306 71	miss 31	stop:combos:2:306 71	miss 31
+E:445	answered	200	stop:combos:3:673 75	miss 5	stop:combos:3:673 75	miss 5
+E:446	answered	200	stop:combos:3:441 63	miss 52	stop:combos:3:441 63	miss 52
+E:451	answered	200	sum 99 [0,4,0,1,0,2,0]	sum 19 [0,4,0,1,0,2,0]	sum 98 [0,4,8,1,0,2,0]	sum 8 [0,4,0,1,0,2,0]
+E:459	open	200	stop:combos:2:207 52	sum 24 [0,8,0,12,0,8]	sum 52 [0,4,0,6,0,4]	sum 11 [0,2,0,4,0,4]
+E:463	answered	200	stop:combos:3:794 146	stop:combos:4:610 97	stop:combos:3:794 146	stop:combos:4:610 97
+E:482	answered	200	sum 41 [0,4,8,0,0,8]	sum 14 [0,2,4,0,0,4]	sum 41 [0,4,8,0,0,8]	sum 13 [0,2,4,0,0,4]
+E:496	answered	200	stop:combos:2:254 46	miss 6	stop:combos:2:254 46	miss 6
+E:517	open	200	sum 86 [36,0,0,36,0,72,72]	sum 63 [2,0,0,0,0,12,8]	sum 85 [2,0,0,0,0,12,8]	sum 63 [2,0,0,0,0,12,8]
+E:518	answered	200	sum 13 [0,8,2,0,4,0]	sum 13 [0,8,2,0,4,0]	sum 12 [2,2,0,0,2,0]	sum 12 [2,2,0,0,2,0]
+E:560	open	200	stop:combos:3:897 148	sum 25 [0,6,2,0,0,2,0]	sum 36 [0,4,2,0,0,2,0]	sum 9 [0,4,2,0,0,2,0]
+E:582	answered	200	stop:combos:2:224 44	miss 0	stop:combos:2:224 44	miss 0
+E:588	open	200	stop:combos:2:217 52	sum 123 [60,8,16,0,80,0,0]	stop:combos:2:217 52	sum 122 [14,4,0,0,24,0,8]
+E:590	open	200	stop:combos:3:2784 188	miss 5	stop:combos:3:2784 188	miss 5
+E:611	open	200	stop:combos:2:204 42	stop:combos:3:1927 121	stop:combos:2:204 42	sum 121 [4,8,8,2,0,2,0]
+E:632	open	200	sum 17 [4,0,0,2,0,4]	sum 17 [4,0,0,2,0,4]	sum 10 [4,2,0,0,0,3]	sum 10 [4,2,0,0,0,3]
+E:633	answered	200	stop:combos:2:208 40	stop:combos:0:487 62	stop:combos:2:208 40	stop:combos:0:487 62
+E:637	open	200	sum 124 [0,0,4,4,0,6,0]	sum 111 [0,0,4,4,0,6,0]	sum 123 [0,12,12,8,0,18,4]	sum 110 [0,0,4,4,0,6,0]
+E:642	open	200	stop:combos:2:287 47	miss 18	stop:combos:2:287 47	miss 18
+E:647	answered	200	sum 23 [2,20,8,22,0]	sum 17 [1,10,4,11,0]	sum 22 [0,4,2,5,0]	sum 16 [0,2,1,2,0]
+E:657	answered	200	sum 21 [0,2,2,0,0,2]	sum 9 [0,1,1,0,0,1]	sum 20 [0,2,2,0,0,2]	sum 9 [0,1,1,0,0,1]
+E:671	open	200	sum 21 [3,9,9,6]	sum 20 [3,9,9,6]	sum 20 [3,3,5,2]	sum 19 [3,0,4,1]
+E:682	answered	200	stop:combos:3:4755 173	miss 4	stop:combos:3:4755 173	miss 4
+E:689	answered	200	stop:combos:3:419 89	sum 44 [864,192,0,1152,0,960]	stop:combos:3:419 89	sum 43 [12,24,6,0,0,24]
+E:690	open	200	stop:combos:2:242 57	stop:combos:1:1320 137	sum 57 [0,1,2,0,0,2,0]	sum 137 [0,3,4,0,4,6,0]
+E:692	answered	200	sum 87 [18,0,54,0,36,36]	sum 170 [0,2,2,0,2,2]	sum 18 [0,0,8,0,6,4]	sum 169 [4,2,18,0,12,12]
+E:706	answered	200	stop:combos:3:4760 184	miss 0	stop:combos:3:4760 184	miss 0
+E:715	open	200	sum 24 [0,0,0,12,0,24,36]	sum 11 [0,0,0,12,0,24,36]	sum 23 [0,0,0,6,0,6,6]	sum 10 [0,0,0,6,0,6,6]
+E:775	open	200	stop:combos:3:666 72	sum 50 [440,400,0,100,320,700]	sum 72 [32,20,0,0,16,40]	sum 50 [440,400,0,100,320,700]
+E:822	open	200	stop:combos:2:377 47	sum 157 [288,352,256,320,128,0,352]	sum 47 [0,2,4,0,4,0,4]	sum 20 [0,2,6,4,0,0,0]
+E:827	answered	200	stop:combos:3:313 53	miss 15	stop:combos:3:313 53	miss 15
+E:834	open	200	sum 20 [0,1,1,2,0]	sum 14 [0,1,1,2,0]	sum 12 [1,2,0,2,0]	sum 9 [1,1,0,1,0]
+E:835	answered	200	sum 43 [4,0,4,4,0]	sum 24 [7,4,2,0,1]	sum 43 [4,0,4,4,0]	sum 23 [7,4,2,0,1]
+E:841	answered	200	stop:combos:3:264 57	sum 86 [0,68,16,0,40,104,72]	stop:combos:3:264 57	sum 86 [0,68,16,0,40,104,72]
+E:844	answered	200	stop:combos:3:223 43	miss 31	stop:combos:3:223 43	miss 31
+E:850	answered	200	stop:combos:3:921 80	stop:combos:3:233 44	stop:combos:3:921 80	stop:combos:3:233 44
+E:853	answered	200	sum 22 [0,32,48,48,16]	sum 15 [0,8,12,12,4]	sum 21 [0,4,0,12,8]	sum 14 [2,1,4,0,0]
+E:860	open	200	stop:combos:2:688 86	miss 22	stop:combos:2:688 86	miss 22
+E:869	open	200	stop:combos:3:410 86	stop:combos:0:319 63	stop:combos:3:410 86	stop:combos:0:319 63
+E:878	answered	200	stop:combos:3:282 90	miss 29	stop:combos:3:282 90	miss 29
+E:896	open	200	sum 11 [0,2,2,2]	sum 7 [0,1,1,1]	sum 11 [0,2,2,2]	sum 7 [0,1,1,1]
+E:905	open	200	stop:combos:3:1543 115	miss 4	stop:combos:3:1543 115	miss 4
+E:926	open	200	miss 180	stop:combos:1:694 82	miss 180	stop:combos:1:694 82
+E:930	answered	200	stop:combos:3:240 51	miss 32	stop:combos:3:240 51	miss 32
+E:938	answered	200	stop:combos:3:515 75	miss 60	stop:combos:3:515 75	miss 60
+E:963	answered	200	sum 45 [0,0,3,1,1,0,1]	sum 30 [0,0,12,0,8,0,2]	sum 45 [0,0,3,1,1,0,1]	sum 29 [0,0,2,1,0,0,1]
+E:966	answered	200	stop:combos:2:525 57	miss 6	stop:combos:2:525 57	miss 6
+E:991	open	200	sum 52 [0,110,100,55,35,0,70]	sum 52 [0,110,100,55,35,0,70]	sum 51 [0,2,3,0,0,0,2]	sum 51 [0,2,3,0,0,0,2]
+E:995	open	200	stop:combos:2:269 44	sum 24 [0,0,0,12,36,30,0]	stop:combos:2:269 44	sum 24 [0,0,0,12,36,30,0]
+E:1005	answered	200	sum 33 [4,0,0,8,0,0,4]	sum 30 [2,0,0,4,0,0,2]	sum 32 [1,0,0,2,0,0,2]	sum 29 [1,0,0,2,2,0,0]
+E:1008	answered	200	sum 34 [48,72,0,0,0,24,0]	sum 34 [48,72,0,0,0,24,0]	sum 33 [4,16,0,0,0,12,0]	sum 33 [4,16,0,0,0,12,0]
+E:1019	answered	200	stop:combos:3:2141 135	miss 114	stop:combos:3:2141 135	miss 114
+E:1039	open	200	sum 15 [1,2,0,1]	sum 8 [2,4,2,2]	sum 6 [0,4,2,2]	sum 5 [1,2,0,1]
+E:1042	answered	200	stop:combos:2:535 60	miss 31	stop:combos:2:535 60	miss 31
+E:1054	answered	200	stop:combos:3:1505 128	miss 54	stop:combos:3:1505 128	miss 54
+E:1067	answered	200	stop:combos:3:2654 134	miss 85	stop:combos:3:2654 134	miss 85
+E:1069	open	200	sum 189 [0,2,0,2,2,0]	sum 74 [4,4,0,8,12,0]	sum 48 [2,4,0,4,4,0]	sum 12 [0,0,0,3,1,2]
+E:1077	open	200	sum 91 [2,0,2,0,0,2,2]	sum 24 [4,0,4,2,0,0,4]	sum 23 [4,0,4,2,0,0,4]	sum 16 [4,0,4,2,0,0,4]
+E:1082	open	200	sum 110 [64,96,96,0,0,32]	sum 14 [8,12,12,0,0,4]	sum 109 [12,16,16,0,0,4]	sum 13 [8,12,12,0,0,4]
+E:1091	answered	200	sum 43 [4,0,2,0,4,0,0]	sum 22 [2,0,1,0,2,0,0]	sum 43 [4,0,2,0,4,0,0]	sum 22 [2,0,1,0,2,0,0]
+E:1102	answered	200	sum 45 [0,4,8,0,4,0]	sum 21 [0,2,4,0,2,0]	sum 45 [0,4,8,0,4,0]	sum 21 [0,2,4,0,2,0]
+E:1150	answered	200	stop:combos:2:432 54	miss 15	stop:combos:2:432 54	miss 15
+E:1169	open	200	sum 167 [0,104,0,8,48,32]	sum 78 [0,26,0,2,12,8]	sum 167 [0,104,0,8,48,32]	sum 78 [0,26,0,2,12,8]
+E:1171	open	200	sum 138 [8,8,0,16,8]	sum 20 [16,24,0,32,8]	sum 137 [8,8,0,16,8]	sum 20 [16,24,0,32,8]
+E:1178	answered	200	sum 187 [2,2,0,0,6,6,8]	sum 27 [2,4,0,0,8,8,8]	sum 186 [2,2,0,0,6,6,8]	sum 27 [2,4,0,0,8,8,8]
+E:1181	answered	200	stop:combos:3:436 59	miss 53	stop:combos:3:436 59	miss 53
+E:1190	answered	200	sum 88 [0,2,4,0,0,2]	sum 59 [0,1,2,0,0,1]	sum 87 [0,4,6,0,2,2]	sum 18 [2,3,3,0,1,0]
+E:1217	answered	200	sum 31 [10,16,2,0,0,0,2]	sum 14 [1,2,0,0,0,0,1]	sum 30 [1,2,0,0,0,0,1]	sum 14 [1,2,0,0,0,0,1]
+E:1221	answered	200	sum 23 [0,0,2,1,2,0]	sum 15 [1,0,1,0,2,0]	sum 14 [1,0,1,0,2,0]	sum 10 [1,0,1,0,1,0]
+E:1224	answered	200	stop:combos:3:202 70	miss 43	stop:combos:3:202 70	miss 43
+E:1226	open	200	stop:combos:3:566 71	sum 96 [0,216,0,120,24,540,408]	stop:combos:3:566 71	sum 96 [0,216,0,120,24,540,408]
+E:1227	answered	200	stop:combos:2:216 40	miss 7	stop:combos:2:216 40	miss 7
+E:1229	answered	200	sum 77 [0,4,0,0,0,2,4]	sum 54 [0,4,0,0,0,2,4]	sum 76 [0,4,4,0,0,2,8]	sum 54 [0,4,0,0,0,2,4]
+E:1240	answered	200	sum 15 [8,2,4,2]	sum 12 [8,0,8,4]	sum 14 [2,1,4,0]	sum 11 [1,2,2,0]
+E:1246	open	200	sum 78 [2,0,0,2,2]	sum 18 [2,0,0,2,2]	sum 32 [4,8,12,16,0]	sum 17 [2,0,0,2,2]
+E:1250	answered	200	sum 18 [0,8,0,20,24,36,0]	sum 14 [0,4,0,10,12,18,0]	sum 18 [0,8,0,20,24,36,0]	sum 14 [0,4,0,10,12,18,0]
+E:1253	open	200	stop:combos:3:2029 139	stop:combos:2:1799 134	sum 139 [16,8,24,24,0,32,0]	sum 134 [12,0,0,10,6,0,8]
+E:1265	answered	200	stop:combos:3:1100 110	miss 0	stop:combos:3:1100 110	miss 0
+E:1287	answered	200	stop:combos:2:222 42	stop:combos:1:1130 104	stop:combos:2:222 42	sum 26 [4,0,2,0,0,4,0]
+E:1291	open	200	stop:combos:2:351 47	stop:combos:3:259 51	stop:combos:2:351 47	stop:combos:3:259 51
+E:1292	open	200	sum 76 [0,1,2,0,3,0]	sum 9 [0,4,8,0,12,0]	sum 46 [0,1,2,0,3,0]	sum 8 [0,4,8,0,12,0]
+E:1326	open	200	sum 44 [12,4,0,0,12,32,4]	sum 18 [12,4,0,0,12,32,4]	sum 19 [2,0,0,0,2,4,0]	sum 17 [2,2,0,0,4,8,0]
+E:1332	answered	200	sum 33 [2,1,2,0,0,0,0]	sum 33 [4,2,4,0,0,0,0]	sum 32 [2,1,2,0,0,0,0]	sum 32 [4,2,4,0,0,0,0]
+E:1345	answered	200	sum 17 [0,0,4,4,4]	sum 10 [0,0,4,4,4]	sum 16 [0,0,4,4,4]	sum 9 [0,4,0,12,16]
+E:1362	answered	200	stop:combos:3:217 55	sum 36 [2,2,0,0,4]	sum 55 [1,1,0,0,2]	sum 17 [0,2,1,0,1]
+E:1366	answered	200	sum 31 [4,0,0,2,0,4,8]	sum 29 [1,0,3,0,0,0,2]	sum 30 [4,0,0,2,0,4,8]	sum 29 [1,0,3,0,0,0,2]
+E:1395	answered	200	stop:combos:3:527 100	miss 19	stop:combos:3:527 100	miss 19
+E:1408	answered	200	stop:combos:3:389 101	miss 4	stop:combos:3:389 101	miss 4
+E:1410	open	200	stop:combos:2:253 55	miss 6	stop:combos:2:253 55	miss 6
+E:1422	open	200	stop:combos:2:344 44	stop:combos:0:485 67	sum 44 [0,0,2,0,6,4,6]	stop:combos:0:485 67
+E:1432	open	200	sum 52 [2,3,4,0,0]	sum 12 [4,6,8,0,0]	sum 18 [2,3,4,0,0]	sum 8 [4,6,8,0,0]
+E:1435	open	200	sum 30 [240,1440,720,0,1920]	sum 18 [0,10,4,0,12]	sum 17 [0,10,4,0,12]	sum 18 [0,10,4,0,12]
+E:1436	open	200	stop:combos:4:201 200	sum 34 [0,128,0,32,32,64]	sum 30 [4,12,0,0,6,4]	sum 21 [0,48,0,32,40,16]
+E:1438	open	200	stop:combos:2:252 42	miss 11	stop:combos:2:252 42	miss 11
+E:1447	open	200	stop:combos:3:3993 171	sum 189 [0,6,4,4,0,0,4]	sum 171 [16,36,16,0,0,24,24]	sum 48 [0,6,4,4,0,0,4]
+E:1454	answered	200	stop:combos:2:250 40	miss 12	stop:combos:2:250 40	miss 12
+E:1471	answered	200	stop:combos:3:616 136	stop:combos:3:331 76	stop:combos:3:616 136	stop:combos:3:331 76
+E:1472	answered	200	stop:combos:2:366 54	miss 7	stop:combos:2:366 54	miss 7
+E:1505	open	200	sum 92 [48,0,64,48,80,0]	sum 36 [36,0,48,36,60,0]	sum 29 [4,0,4,3,6,0]	sum 36 [36,0,48,36,60,0]
+E:1528	open	200	stop:combos:3:4466 194	stop:combos:2:1142 98	stop:combos:3:4466 194	stop:combos:2:1142 98
+E:1543	answered	200	stop:combos:3:349 61	miss 111	stop:combos:3:349 61	miss 111
+E:1551	open	200	stop:combos:3:273 93	sum 24 [4,0,24,8,0,40,0]	sum 93 [4,0,24,8,0,40,0]	sum 23 [0,0,6,4,0,8,0]
+E:1559	open	200	stop:combos:2:291 60	sum 48 [1,0,1,0,1,0,0]	sum 60 [10,8,6,0,0,0,0]	sum 19 [1,0,1,0,1,0,0]
+E:1566	open	200	sum 162 [704,1056,2816,0,1232]	sum 24 [64,96,256,0,112]	sum 161 [4,0,16,0,4]	sum 17 [4,0,4,0,4]
+E:1592	open	200	stop:combos:3:232 131	stop:combos:2:429 93	sum 35 [1,0,0,3,2,0,0]	sum 28 [0,0,0,2,1,1,0]
+E:1609	answered	200	stop:combos:3:354 144	miss 200	stop:combos:3:354 144	miss 200
+E:1628	answered	200	stop:combos:3:508 154	miss 19	stop:combos:3:508 154	miss 19
+E:1683	answered	200	stop:combos:3:6711 199	stop:combos:0:918 82	stop:combos:3:6711 199	stop:combos:0:918 82
+E:1689	open	200	sum 107 [36,24,32,0,8,0]	sum 50 [72,48,64,0,16,0]	sum 46 [10,4,8,0,4,0]	sum 49 [16,4,12,0,8,0]
+E:1703	answered	200	stop:combos:2:383 58	stop:combos:4:1540 133	stop:combos:2:383 58	sum 133 [0,0,0,2,4,0,2]
+E:1725	open	200	stop:combos:2:244 48	sum 29 [32,24,0,0,8,16,0]	sum 48 [0,2,0,0,6,4,0]	sum 28 [2,2,0,0,0,2,0]
+E:1729	answered	200	sum 26 [0,6,0,12,12,0]	sum 21 [0,2,0,4,4,0]	sum 25 [0,6,0,12,12,0]	sum 20 [2,0,0,4,6,0]
+E:1735	answered	200	stop:combos:2:680 64	miss 8	stop:combos:2:680 64	miss 8
+E:1749	open	200	stop:combos:2:550 64	miss 40	stop:combos:2:550 64	miss 40
+E:1753	open	200	sum 24 [12,16,0,4]	sum 15 [36,48,0,12]	sum 23 [40,32,16,24]	sum 8 [10,8,0,6]
+E:1756	open	200	sum 35 [1,6,3,0,0,1,0]	sum 20 [0,15,8,0,1,3,0]	sum 23 [1,6,3,0,0,1,0]	sum 13 [0,3,2,0,0,1,0]
+E:1759	answered	200	sum 52 [0,0,0,2,2,4,0]	sum 32 [0,0,0,4,4,8,0]	sum 51 [0,0,2,2,0,1,0]	sum 31 [0,0,2,2,0,1,0]
+E:1771	answered	200	stop:combos:2:231 47	miss 4	stop:combos:2:231 47	miss 4
+E:1780	answered	200	stop:combos:2:288 48	miss 16	stop:combos:2:288 48	miss 16
+E:1792	open	200	stop:combos:3:238 134	miss 24	stop:combos:3:238 134	miss 24
+E:1796	answered	200	sum 115 [16,48,336,416,144,0]	sum 53 [0,2,18,24,12,2]	sum 67 [0,2,16,20,8,0]	sum 52 [0,2,10,10,4,0]
+E:1814	answered	200	stop:combos:2:334 48	miss 29	stop:combos:2:334 48	miss 29
+E:1815	open	200	sum 107 [4,0,2,8,4,0]	sum 22 [24,0,8,40,16,0]	sum 15 [2,0,0,4,2,0]	sum 10 [6,0,0,8,4,0]
+E:1816	answered	200	sum 8 [6,4,2,1]	sum 7 [6,4,2,1]	sum 7 [2,2,1,0]	sum 6 [2,2,1,0]
+E:1820	answered	200	stop:combos:2:275 44	miss 0	stop:combos:2:275 44	miss 0
+E:1824	open	200	stop:combos:3:2599 149	sum 75 [320,512,16,0,32,320,64]	sum 149 [8,20,0,4,4,14,0]	sum 74 [12,28,0,0,4,16,0]
+E:1834	open	200	stop:combos:3:2177 161	sum 126 [8,16,0,40,8,40,0]	sum 45 [0,0,0,1,0,4,2]	sum 20 [4,0,0,2,4,0,0]
+E:1838	answered	200	stop:combos:2:298 48	stop:combos:0:266 66	stop:combos:2:298 48	stop:combos:0:266 66
+E:1864	answered	200	stop:combos:3:808 86	miss 27	stop:combos:3:808 86	miss 27
+E:1885	answered	200	stop:combos:3:2539 134	miss 0	stop:combos:3:2539 134	miss 0
+E:1897	answered	200	stop:combos:3:2326 142	stop:combos:3:616 86	stop:combos:3:2326 142	sum 26 [4,0,0,4,0,8,0]
+E:1900	answered	200	stop:combos:3:274 64	sum 20 [8,8,4,0,8,12,0]	sum 64 [16,32,16,0,16,40,0]	sum 14 [4,4,2,0,4,0,0]
+E:1901	answered	200	stop:combos:3:213 43	miss 53	stop:combos:3:213 43	miss 53
+E:1912	open	200	sum 56 [2,4,0,0,4,0]	sum 14 [1,2,0,0,2,0]	sum 39 [2,4,0,0,4,0]	sum 13 [1,2,0,0,2,0]
+E:1941	open	200	stop:combos:2:250 40	sum 35 [5,4,0,0,2,0,0]	stop:combos:2:250 40	sum 34 [5,4,0,0,2,0,0]
+E:1952	open	200	stop:combos:2:208 40	sum 24 [16,16,24,40,0,0]	stop:combos:2:208 40	sum 10 [4,4,0,4,0,0]
+E:1963	answered	200	stop:combos:2:262 42	miss 6	stop:combos:2:262 42	miss 6
+E:1974	answered	200	stop:combos:3:711 86	miss 3	stop:combos:3:711 86	miss 3
+E:1997	answered	200	stop:combos:3:2463 153	sum 141 [0,12,24,48,0,36,12]	sum 33 [0,4,4,0,0,4,2]	sum 140 [0,12,24,30,0,24,6]
+E:2010	answered	200	stop:combos:3:271 66	miss 26	stop:combos:3:271 66	miss 26
+E:2037	answered	200	sum 177 [0,2,0,0,2,0,6]	sum 53 [2,0,0,0,4,0,6]	sum 56 [1,0,0,0,2,0,3]	sum 52 [2,0,0,0,4,0,6]
+E:2063	open	200	sum 19 [2,0,8,2,2]	sum 19 [2,0,8,2,2]	sum 8 [0,0,3,1,2]	sum 8 [0,0,3,1,2]
+E:2070	answered	200	stop:combos:3:1308 93	miss 6	stop:combos:3:1308 93	miss 6
+E:2077	answered	200	sum 36 [96,80,32,128]	sum 18 [24,24,0,24]	sum 9 [2,4,0,2]	sum 17 [4,8,0,4]
+E:2090	open	200	stop:combos:2:248 44	miss 11	stop:combos:2:248 44	miss 11
+E:2112	answered	200	stop:combos:2:445 54	miss 51	stop:combos:2:445 54	miss 51
+E:2171	open	200	sum 70 [8,0,4,2,0,2]	sum 59 [8,0,4,2,0,2]	sum 69 [12,0,8,6,4,6]	sum 58 [12,0,8,6,4,6]
+E:2199	open	200	sum 15 [16,8,12,8,12]	sum 13 [16,16,4,0,12]	sum 15 [16,8,12,8,12]	sum 13 [16,16,4,0,12]
+E:2208	answered	200	sum 15 [16,8,16,16]	sum 12 [2,0,4,4]	sum 8 [1,0,2,2]	sum 11 [2,4,0,4]
+E:2218	answered	200	stop:combos:2:240 64	miss 16	stop:combos:2:240 64	miss 16
+E:2224	open	200	sum 45 [0,2,0,2,0,2]	sum 38 [0,6,0,6,0,6]	sum 44 [0,2,0,2,0,2]	sum 37 [0,6,0,6,0,6]
+E:2246	open	200	sum 23 [2,4,2,0]	sum 12 [8,16,8,0]	sum 6 [2,4,2,0]	sum 11 [8,16,8,0]
+E:2248	answered	200	stop:combos:3:379 60	miss 5	stop:combos:3:379 60	miss 5
+E:2263	answered	200	sum 25 [10,4,12,0]	sum 14 [4,4,8,4]	sum 24 [10,4,12,0]	sum 14 [4,4,8,4]
+E:2268	open	200	stop:combos:2:491 54	sum 83 [1152,0,288,432,384,0,912]	stop:combos:2:491 54	sum 26 [0,0,3,2,4,0,0]
+E:2272	open	200	stop:combos:2:400 48	sum 29 [0,24,24,0,24,12,0]	stop:combos:2:400 48	sum 16 [0,6,12,0,6,6,0]
+E:2277	open	200	stop:combos:3:272 80	sum 48 [0,2,1,0,0,4]	sum 48 [1,4,1,0,0,8]	sum 20 [0,2,1,0,0,4]
+E:2278	answered	200	stop:combos:2:687 71	miss 5	stop:combos:2:687 71	miss 5
+E:2288	open	200	sum 16 [4,18,6,2]	sum 12 [1,7,3,1]	sum 9 [0,4,2,1]	sum 11 [0,4,2,1]
+E:2289	open	200	sum 55 [3,2,0,0,0,4]	sum 33 [2,1,0,1,0,2]	sum 12 [1,1,0,0,0,2]	sum 18 [1,1,0,0,0,2]
+E:2312	open	200	sum 24 [0,0,8,8,16]	sum 11 [0,0,2,2,4]	sum 23 [0,2,2,2,2]	sum 10 [0,0,2,1,2]
+E:2323	answered	200	stop:combos:3:222 46	miss 29	stop:combos:3:222 46	miss 29
+E:2328	answered	200	stop:combos:3:374 113	miss 35	stop:combos:3:374 113	miss 35
+E:2338	open	200	sum 88 [2,0,6,12,2,12]	sum 18 [2,0,0,5,0,4]	sum 87 [2,0,6,12,2,12]	sum 11 [2,0,0,5,0,4]
+E:2340	answered	200	sum 115 [12,0,0,12,16,0,4]	sum 47 [24,0,0,24,32,0,8]	sum 39 [2,0,0,2,4,0,0]	sum 46 [2,0,0,2,4,0,0]
+E:2346	answered	200	sum 23 [15,6,3,0,0]	sum 23 [15,6,3,0,0]	sum 22 [5,1,3,0,0]	sum 22 [5,1,3,0,0]
+E:2352	answered	200	sum 67 [0,96,0,24,48,0,96]	sum 54 [0,96,0,24,48,0,96]	sum 24 [0,12,0,0,0,6,12]	sum 53 [0,96,0,24,48,0,96]
+E:2369	answered	200	stop:combos:2:276 42	miss 31	stop:combos:2:276 42	miss 31
+E:2381	open	200	stop:combos:3:2127 127	sum 51 [16,0,88,96,16,0,48]	sum 37 [0,0,2,2,0,0,1]	sum 50 [0,0,8,8,0,0,4]
+E:2411	open	200	sum 53 [0,0,0,4,0,6,4]	sum 38 [0,4,0,0,4,4,0]	sum 25 [0,2,0,0,2,2,0]	sum 17 [0,4,0,0,4,4,0]
+E:2474	open	200	stop:combos:3:549 76	sum 123 [16,4,8,0,0,8,0]	sum 22 [8,0,0,2,0,12,0]	sum 42 [16,4,8,0,0,8,0]
+E:2476	open	200	stop:combos:2:423 71	stop:combos:0:347 62	sum 71 [0,10,2,0,5,4,0]	sum 62 [1,0,1,0,4,0,0]
+E:2481	open	200	sum 125 [6,7,9,4,6]	sum 50 [18,9,15,0,6]	sum 125 [6,7,9,4,6]	sum 49 [2,1,4,0,3]
+E:2488	open	200	sum 183 [6,10,10,8,0]	sum 29 [12,20,20,16,0]	sum 42 [1,2,1,1,0]	sum 29 [12,20,20,16,0]
+E:2489	open	200	sum 85 [3,0,3,6,9,0]	sum 16 [8,0,8,16,24,0]	sum 84 [3,0,3,6,9,0]	sum 15 [0,0,2,8,8,4]
+E:2512	answered	200	stop:combos:2:244 46	miss 27	stop:combos:2:244 46	miss 27
+E:2531	open	200	sum 61 [8,8,16,8,8,0]	sum 29 [0,0,48,12,24,0]	sum 60 [12,0,12,8,4,0]	sum 14 [0,0,6,2,4,0]
+E:2562	open	200	sum 48 [24,36,18,0,6,6,0]	sum 16 [80,112,64,0,0,32,0]	sum 47 [6,8,4,0,0,3,0]	sum 16 [80,112,64,0,0,32,0]
+E:2582	open	200	sum 36 [0,3,3,3,0]	sum 6 [0,1,1,1,0]	sum 36 [0,3,3,3,0]	sum 5 [0,1,1,1,0]
+E:2592	answered	200	sum 130 [0,2,0,0,0,2,2]	sum 20 [0,1,0,0,0,1,1]	sum 129 [0,2,0,0,0,2,2]	sum 12 [0,1,0,0,0,1,1]
+E:2626	answered	200	stop:combos:3:234 134	sum 43 [4,4,4,0,0,0]	sum 39 [1,1,1,0,0,0]	sum 15 [4,4,4,0,0,0]
+E:2633	open	200	sum 40 [0,0,4,0,2,8]	sum 16 [0,0,2,0,1,2]	sum 39 [0,8,16,0,16,16]	sum 9 [0,0,2,0,1,2]
+E:2653	answered	200	sum 119 [0,1,1,0,0,1]	sum 53 [0,1,2,0,0,3]	sum 20 [0,2,2,0,1,4]	sum 53 [0,1,2,0,0,3]
+E:2675	answered	200	stop:combos:3:344 189	miss 0	stop:combos:3:344 189	miss 0
+E:2687	open	200	sum 124 [2,2,0,2]	sum 30 [2,2,0,2]	sum 123 [2,2,0,2]	sum 29 [4,6,0,8]
+E:2702	open	200	stop:combos:3:237 45	sum 44 [1,0,0,2,3,0,3]	sum 45 [6,0,4,0,8,4,0]	sum 29 [1,0,0,2,3,0,3]
+E:2726	answered	200	stop:combos:2:370 47	miss 0	stop:combos:2:370 47	miss 0
+E:2727	open	200	sum 40 [4,0,8,2,0,8,0]	sum 14 [8,0,28,10,0,34,0]	sum 40 [4,0,8,2,0,8,0]	sum 13 [2,0,2,0,0,1,0]
+E:2731	open	200	sum 88 [24,0,24,24,0,0]	sum 38 [4,0,4,4,0,0]	sum 88 [24,0,24,24,0,0]	sum 38 [4,0,4,4,0,0]
+E:2734	answered	200	stop:combos:3:314 54	miss 31	stop:combos:3:314 54	miss 31
+E:2747	answered	200	sum 41 [4,0,4,0,4,0,0]	sum 13 [0,0,10,4,6,0,4]	sum 40 [4,0,4,0,4,0,0]	sum 12 [0,0,4,2,2,0,2]
+E:2752	open	200	stop:combos:3:529 74	stop:combos:4:444 74	sum 26 [0,0,0,0,1,2,2]	sum 26 [0,0,0,0,1,2,2]
+E:2761	answered	200	stop:combos:3:746 98	miss 4	stop:combos:3:746 98	miss 4
+E:2792	answered	200	stop:combos:3:369 65	miss 10	stop:combos:3:369 65	miss 10
+E:2807	answered	200	sum 113 [0,0,0,5,2,1]	sum 39 [0,0,0,5,2,1]	sum 40 [0,0,0,3,1,1]	sum 24 [0,0,0,3,1,1]
+E:2816	answered	200	stop:combos:3:1097 110	miss 7	stop:combos:3:1097 110	miss 7
+E:2821	open	200	sum 23 [4,0,0,0,4,0,2]	sum 9 [4,0,0,0,4,0,2]	sum 22 [2,0,0,0,2,0,2]	sum 8 [2,0,0,0,2,0,2]
+E:2823	open	200	sum 97 [0,12,4,12,0,0,8]	sum 25 [0,6,2,6,0,0,4]	sum 18 [0,2,0,1,0,0,2]	sum 18 [2,6,0,2,0,0,6]
+E:2826	answered	200	sum 11 [0,2,2,2,0]	sum 7 [0,1,1,1,0]	sum 11 [0,2,2,2,0]	sum 7 [0,1,1,1,0]
+E:2827	open	200	sum 73 [0,7,16,0,1,4]	sum 28 [0,14,32,0,2,8]	sum 72 [0,6,8,0,2,0]	sum 28 [0,14,32,0,2,8]
+E:2830	open	200	sum 88 [0,2688,2496,0,576,960,0]	sum 27 [240,1344,1248,240,48,720,0]	sum 87 [0,88,96,0,16,40,0]	sum 26 [0,36,32,0,12,20,0]
+E:2849	open	200	stop:combos:3:1780 133	sum 57 [0,12,8,8,0,0]	sum 29 [0,6,4,4,0,0]	sum 11 [0,2,0,2,4,0]
+E:2869	answered	200	stop:combos:2:365 57	miss 0	stop:combos:2:365 57	miss 0
+E:2872	answered	200	stop:combos:3:252 104	miss 9	stop:combos:3:252 104	miss 9
+E:2914	open	200	sum 31 [4,0,0,12,12,4]	sum 22 [4,0,0,12,12,4]	sum 10 [0,0,0,4,4,2]	sum 10 [0,0,0,4,4,2]
+E:2915	open	200	sum 14 [4,2,0,4]	sum 13 [6,4,0,4]	sum 9 [6,4,0,4]	sum 8 [6,4,0,4]
+E:2933	answered	200	sum 39 [0,8,4,0,0,6,0]	sum 19 [0,4,2,0,0,3,0]	sum 39 [0,8,4,0,0,6,0]	sum 19 [0,4,2,0,0,3,0]
+E:2950	answered	200	stop:combos:3:212 56	miss 105	stop:combos:3:212 56	miss 105
+E:2960	open	200	sum 83 [8,12,0,0,4,0]	sum 15 [4,6,0,0,2,0]	sum 82 [200,180,0,60,100,0]	sum 15 [4,6,0,0,2,0]
+E:2985	answered	200	sum 43 [4,0,4,4,0]	sum 14 [16,0,16,16,0]	sum 42 [6,0,4,8,4]	sum 14 [16,0,16,16,0]
+E:3009	open	200	stop:combos:3:1678 118	sum 43 [2,0,5,0,1]	sum 33 [1,0,4,1,0]	sum 22 [1,0,4,1,0]
+E:3046	open	200	stop:combos:3:1032 87	sum 43 [0,0,4,2,6,0]	sum 27 [0,2,3,4,3,0]	sum 42 [0,8,8,8,8,8]
+E:3052	answered	200	stop:combos:3:360 66	miss 35	stop:combos:3:360 66	miss 35
+E:3078	open	200	sum 44 [16,24,0,16]	sum 33 [2,4,0,4]	sum 10 [2,4,0,4]	sum 10 [2,4,0,4]
+E:3112	answered	200	sum 13 [0,5,0,1,3]	sum 11 [0,10,0,2,6]	sum 13 [0,5,0,1,3]	sum 10 [0,10,0,2,6]
+E:3122	answered	200	sum 19 [8,4,16,0,28]	sum 18 [80,40,160,0,280]	sum 19 [8,4,16,0,28]	sum 18 [80,40,160,0,280]
+E:3132	answered	200	sum 20 [2,8,0,4,0,0]	sum 17 [2,8,0,4,0,0]	sum 20 [2,8,0,4,0,0]	sum 16 [2,6,0,2,0,0]
+E:3154	answered	200	stop:combos:3:263 63	miss 8	stop:combos:3:263 63	miss 8
+E:3182	answered	200	sum 49 [0,8,0,4,0,8,0]	sum 17 [0,4,0,2,0,4,0]	sum 49 [0,8,0,4,0,8,0]	sum 16 [0,4,0,2,0,4,0]
+E:3188	answered	200	sum 19 [0,2,1,3]	sum 7 [0,2,1,3]	sum 18 [0,2,1,2]	sum 7 [0,2,1,3]
+E:3202	answered	200	sum 30 [0,0,12,8,0,8]	sum 10 [0,0,3,2,0,2]	sum 30 [0,0,12,8,0,8]	sum 10 [0,0,3,2,0,2]
+E:3237	answered	200	stop:combos:2:209 44	miss 0	stop:combos:2:209 44	miss 0
+E:3241	open	200	sum 161 [0,48,0,40,8,12]	sum 25 [0,6,0,4,0,2]	sum 68 [0,48,0,40,8,12]	sum 16 [0,6,0,4,0,2]
+E:3265	answered	200	sum 44 [24,16,8,16,64]	sum 27 [72,32,24,0,160]	sum 43 [2,0,4,4,6]	sum 26 [20,20,24,0,32]
+E:3267	open	200	sum 137 [0,0,0,4,0,2,2]	sum 105 [8,0,8,16,8,0,16]	sum 48 [2,0,0,2,0,1,2]	sum 24 [0,0,0,4,0,2,2]
+E:3271	open	200	sum 62 [16,48,8,24,0,0,56]	sum 101 [0,16,8,8,0,0,8]	sum 62 [16,48,8,24,0,0,56]	sum 34 [8,16,8,16,0,0,16]
+E:3273	open	200	stop:combos:3:394 58	miss 75	stop:combos:3:394 58	miss 75
+E:3288	open	200	stop:combos:2:250 42	stop:combos:3:633 87	sum 42 [0,0,0,1,0,3,2]	sum 87 [0,0,0,2,0,6,4]
+E:3306	answered	200	sum 48 [2,6,0,0,0,2]	sum 34 [1,3,0,0,0,1]	sum 48 [2,6,0,0,0,2]	sum 34 [1,3,0,0,0,1]
+E:3311	answered	200	stop:combos:3:444 101	stop:combos:4:467 71	stop:combos:3:444 101	stop:combos:4:467 71
+E:3316	open	200	sum 7 [4,0,2,4,12]	sum 7 [4,0,2,4,12]	sum 6 [2,0,0,2,4]	sum 6 [2,0,0,2,4]
+E:3323	open	200	stop:combos:2:201 48	sum 46 [32,0,32,32,0,32]	sum 48 [0,0,8,4,0,8]	sum 21 [8,0,4,4,0,4]
+E:3325	answered	200	sum 25 [6,0,24,12]	sum 15 [1,0,4,2]	sum 14 [10,8,16,12]	sum 6 [1,0,4,2]
+E:3332	answered	200	stop:combos:2:230 43	miss 31	stop:combos:2:230 43	miss 31
+E:3353	open	200	sum 23 [12,0,0,8,2]	sum 21 [6,0,0,4,1]	sum 23 [12,0,0,8,2]	sum 21 [6,0,0,4,1]
+E:3358	answered	200	stop:combos:3:401 131	sum 24 [0,0,2,0,0,6,2]	stop:combos:3:401 131	sum 18 [2,0,0,0,0,6,2]
+E:3376	open	200	sum 95 [96,0,96,12,72,48]	sum 27 [400,48,464,0,384,224]	sum 94 [48,6,48,0,36,24]	sum 26 [4,12,20,0,0,8]
+E:3413	answered	200	sum 73 [0,0,0,0,3,2,2]	sum 68 [0,1,0,0,2,2,1]	sum 42 [0,0,0,0,3,2,2]	sum 67 [0,1,0,0,2,2,1]
+E:3416	answered	200	stop:combos:3:1062 126	miss 0	stop:combos:3:1062 126	miss 0
+E:3424	answered	200	sum 57 [80,0,0,16,32,0,96]	sum 24 [10,0,0,2,4,0,12]	sum 56 [16,0,0,8,4,0,24]	sum 24 [10,0,0,2,4,0,12]
+E:3427	open	200	sum 131 [0,12,18,6,0,8,16]	sum 67 [0,48,72,24,0,32,64]	sum 32 [4,8,0,0,0,8,0]	sum 22 [0,2,6,0,0,0,8]
+E:3443	open	200	sum 158 [48,24,32,0,0,16]	sum 54 [12,6,8,0,0,4]	sum 157 [48,24,32,0,0,16]	sum 53 [12,6,8,0,0,4]
+E:3456	answered	200	sum 45 [4,0,4,4]	sum 17 [12,4,10,0]	sum 44 [4,0,4,4]	sum 17 [12,4,10,0]
+E:3498	open	200	sum 166 [0,24,0,12,12,0,0]	sum 58 [0,576,0,288,768,0,480]	sum 165 [0,24,0,12,12,0,0]	sum 24 [0,16,0,12,12,0,8]
+E:3502	open	200	sum 19 [6,6,6,6]	sum 13 [1,1,1,1]	sum 18 [2,3,0,2]	sum 8 [1,1,0,1]
+E:3543	answered	200	sum 12 [4,4,4,0]	sum 8 [2,2,2,0]	sum 12 [4,4,4,0]	sum 8 [2,2,2,0]
+E:3566	open	200	sum 16 [2,0,4,4,6]	sum 10 [6,0,8,0,10]	sum 15 [2,0,4,4,6]	sum 10 [6,0,8,0,10]
+E:3568	answered	200	stop:combos:3:245 60	miss 4	stop:combos:3:245 60	miss 4
+E:3577	answered	200	stop:combos:3:274 50	miss 12	stop:combos:3:274 50	miss 12
+E:3598	answered	200	sum 114 [0,2,0,0,4,4,0]	sum 51 [0,1,0,0,2,2,0]	sum 114 [0,2,0,0,4,4,0]	sum 50 [0,1,0,0,2,2,0]
+E:3629	answered	200	stop:combos:3:202 46	miss 23	stop:combos:3:202 46	miss 23
+E:3632	open	200	stop:combos:3:386 119	stop:combos:3:398 80	sum 28 [0,0,4,4,16,8]	sum 24 [0,0,0,1,2,2]
+E:3643	open	200	stop:combos:3:498 66	sum 67 [2,0,0,6,0,6,8]	sum 66 [0,4,3,1,0,0,0]	sum 32 [2,0,0,6,0,6,8]
+E:3645	answered	200	stop:combos:3:205 89	miss 0	stop:combos:3:205 89	miss 0
+E:3651	answered	200	stop:combos:3:419 62	miss 130	stop:combos:3:419 62	miss 130
+E:3661	answered	200	stop:combos:3:230 70	miss 4	stop:combos:3:230 70	miss 4
+E:3673	answered	200	sum 43 [0,8,4,4]	sum 19 [0,4,2,2]	sum 43 [0,8,4,4]	sum 10 [0,4,2,2]
+E:3697	open	200	stop:combos:2:402 52	sum 34 [0,10,2,6,0,0,0]	sum 52 [0,5,1,3,0,0,0]	sum 33 [0,10,2,6,0,0,0]
+E:3715	answered	200	stop:combos:3:363 111	miss 7	stop:combos:3:363 111	miss 7
+E:3729	answered	200	stop:combos:2:210 48	miss 18	stop:combos:2:210 48	miss 18
+E:3740	open	200	stop:combos:2:680 71	stop:combos:0:749 86	stop:combos:2:680 71	sum 86 [8,0,6,0,4,8,0]
+E:3744	answered	200	sum 95 [0,4,4,4,0]	sum 49 [16,56,64,40,0]	sum 28 [4,0,2,4,0]	sum 20 [4,0,2,3,0]
+E:3746	answered	200	stop:combos:3:205 45	miss 161	stop:combos:3:205 45	miss 161
+E:3775	answered	200	stop:combos:2:235 40	miss 12	stop:combos:2:235 40	miss 12
+E:3781	answered	200	stop:combos:2:375 52	stop:combos:4:553 105	stop:combos:2:375 52	stop:combos:4:553 105
+E:3804	open	200	sum 67 [1,0,0,2,1,0]	sum 15 [2,0,1,2,1,0]	sum 66 [1,0,0,2,1,0]	sum 9 [1,1,0,1,0,0]
+E:3817	answered	200	stop:combos:3:2164 134	miss 0	stop:combos:3:2164 134	miss 0
+E:3835	open	200	stop:combos:2:733 88	sum 102 [2,0,0,0,2,2,0]	sum 88 [2,0,0,0,2,2,0]	sum 36 [0,1,4,0,3,5,0]
+E:3852	answered	200	stop:combos:3:812 97	miss 50	stop:combos:3:812 97	miss 50
+E:3853	open	200	stop:combos:3:346 191	sum 44 [0,2,0,0,0,4,1]	sum 191 [0,4,0,0,0,6,1]	sum 32 [0,2,0,0,0,4,1]
+E:3861	answered	200	sum 22 [12,8,8,8,32]	sum 11 [6,4,4,4,16]	sum 21 [1,0,2,0,4]	sum 11 [6,4,4,4,16]
+E:3886	open	200	stop:combos:2:278 48	stop:combos:0:394 64	stop:combos:2:278 48	stop:combos:0:394 64
+E:3909	answered	200	stop:combos:3:313 125	stop:combos:4:202 48	stop:combos:3:313 125	stop:combos:4:202 48
+E:3910	open	200	stop:combos:2:246 50	sum 41 [8,0,0,12,0,8,32]	sum 50 [4,2,0,3,0,0,6]	sum 40 [2,0,0,2,0,0,6]
+E:3918	answered	200	sum 198 [2,0,4,2,0,2]	sum 20 [2,0,4,2,0,2]	sum 47 [2,0,3,1,0,0]	sum 9 [1,0,2,1,0,0]
+E:3924	answered	200	stop:combos:2:710 70	miss 116	stop:combos:2:710 70	miss 116
+E:3925	answered	200	sum 98 [24,24,12,0,0,0]	sum 37 [32,80,64,0,0,0]	sum 97 [2,5,4,0,0,0]	sum 18 [4,4,2,0,0,0]
+E:3939	open	200	sum 54 [2,0,0,4,2]	sum 15 [1,0,0,2,1]	sum 54 [2,0,0,4,2]	sum 15 [1,0,0,2,1]
+E:3954	open	200	stop:combos:3:304 72	miss 15	stop:combos:3:304 72	miss 15
+E:3965	answered	200	sum 84 [2,4,0,0,0,2,0]	sum 18 [4,12,0,4,4,0,0]	sum 23 [1,2,0,0,2,0,0]	sum 17 [2,4,0,0,0,2,0]
+E:3977	open	200	sum 9 [12,0,0,8,8,0,0]	sum 9 [12,0,0,8,8,0,0]	sum 8 [4,0,0,2,4,0,0]	sum 8 [4,0,0,2,4,0,0]
+E:3985	open	200	sum 141 [52,0,28,32,44]	sum 141 [52,0,28,32,44]	sum 14 [4,0,4,0,4]	sum 14 [4,0,4,0,4]
+E:3991	answered	200	stop:combos:2:334 54	sum 53 [8,0,4,12,12,0,24]	stop:combos:2:334 54	sum 19 [0,0,2,0,6,0,4]
+E:4023	answered	200	sum 15 [12,8,0,8]	sum 9 [6,4,0,4]	sum 15 [12,8,0,8]	sum 8 [6,4,0,4]
+E:4042	open	200	stop:combos:3:1433 110	miss 55	stop:combos:3:1433 110	miss 55
+E:4048	open	200	stop:combos:3:6431 200	stop:combos:1:2615 136	stop:combos:3:6431 200	stop:combos:1:2615 136
+E:4053	open	200	sum 96 [4,8,4,12,0,6]	sum 67 [2,4,2,6,0,3]	sum 95 [4,8,4,12,0,6]	sum 66 [2,4,2,6,0,3]
+E:4057	answered	200	sum 142 [6,4,0,4,0]	sum 24 [864,240,960,288,0]	sum 29 [6,1,4,0,0]	sum 11 [6,4,0,4,0]
+E:4077	open	200	sum 77 [4,4,0,2,10]	sum 25 [8,8,0,4,20]	sum 28 [2,4,0,2,8]	sum 25 [8,8,0,4,20]
+E:4093	open	200	sum 16 [9,19,8,6]	sum 15 [18,38,16,12]	sum 16 [9,19,8,6]	sum 14 [3,1,0,2]
+E:4099	open	200	sum 101 [24,32,0,8,0,16]	sum 70 [3,4,0,1,0,2]	sum 63 [4,6,0,0,0,4]	sum 70 [3,4,0,1,0,2]
+E:4118	answered	200	stop:combos:3:848 96	miss 70	stop:combos:3:848 96	miss 70
+E:4122	open	200	sum 35 [2,0,2,0,0,0,2]	sum 35 [2,0,2,0,0,0,2]	sum 14 [1,0,2,0,0,2,0]	sum 14 [1,0,2,0,0,2,0]
+E:4125	open	200	sum 56 [6,0,0,0,0,8,4]	sum 27 [12,0,0,0,0,16,8]	sum 55 [6,0,0,0,0,8,4]	sum 27 [12,0,0,0,0,16,8]
+E:4140	open	200	sum 151 [0,0,24,0,8,12,8]	sum 95 [0,16,112,0,40,32,32]	sum 30 [0,2,2,0,1,0,0]	sum 94 [0,0,16,0,8,8,8]
+E:4171	open	200	stop:combos:3:1734 124	sum 19 [0,1,2,2,0,0,5]	sum 124 [0,1,2,2,0,0,5]	sum 19 [0,1,2,2,0,0,5]
+E:4177	open	200	sum 67 [2,0,8,4,0,2]	sum 24 [2,0,10,6,0,0]	sum 22 [4,0,4,4,0,0]	sum 16 [2,0,2,2,0,0]
+E:4179	answered	200	stop:combos:2:244 36	miss 55	stop:combos:2:244 36	miss 55
+E:4240	open	200	sum 16 [2,2,0,14,8,0]	sum 16 [2,2,0,14,8,0]	sum 15 [1,0,0,2,1,0]	sum 15 [1,0,0,2,1,0]
+E:4241	open	200	stop:combos:3:260 86	miss 9	stop:combos:3:260 86	miss 9
+E:4248	open	200	sum 14 [0,1,2,1]	sum 12 [0,2,4,2]	sum 7 [1,0,2,2]	sum 7 [1,0,2,2]
+E:4263	answered	200	sum 14 [8,8,0,0,12,12]	sum 12 [16,16,0,0,24,24]	sum 14 [8,8,0,0,12,12]	sum 12 [16,16,0,0,24,24]
+E:4275	answered	200	stop:combos:3:2594 152	stop:combos:4:422 79	stop:combos:3:2594 152	stop:combos:4:422 79
+E:4304	answered	200	stop:combos:2:245 47	miss 17	stop:combos:2:245 47	miss 17
+E:4352	open	200	sum 25 [4,0,5,2]	sum 17 [8,0,10,4]	sum 25 [4,0,5,2]	sum 11 [8,0,10,4]
+E:4363	answered	200	sum 16 [4,4,2,4]	sum 13 [2,2,1,2]	sum 15 [4,4,2,4]	sum 12 [2,2,1,2]
+E:4388	open	200	sum 15 [130,60,0,30,140,0]	sum 15 [130,60,0,30,140,0]	sum 14 [26,20,0,10,12,0]	sum 14 [26,20,0,10,12,0]
+E:4390	answered	200	stop:combos:3:287 159	miss 46	stop:combos:3:287 159	miss 46
+E:4411	open	200	sum 42 [36,72,36,72,0]	sum 48 [10,30,12,26,0]	sum 42 [36,72,36,72,0]	sum 23 [10,30,12,26,0]
+E:4414	open	200	sum 37 [1,0,4,0,2,2,0]	sum 27 [4,0,16,0,8,8,0]	sum 36 [1,0,4,0,2,2,0]	sum 18 [0,0,2,0,0,1,2]
+E:4422	answered	200	stop:combos:3:595 67	miss 3	stop:combos:3:595 67	miss 3
+E:4433	open	200	sum 39 [0,12,12,12]	sum 12 [0,2,2,2]	sum 38 [0,8,10,6]	sum 7 [0,2,2,1]
+E:4444	answered	200	stop:combos:2:907 75	stop:combos:3:228 52	sum 75 [0,0,8,10,0,5,4]	sum 22 [4,0,4,2,0,0,0]
+E:4449	open	200	sum 46 [0,0,0,50,100,40,70]	sum 49 [0,0,0,10,20,8,14]	sum 46 [0,0,0,50,100,40,70]	sum 49 [0,0,0,10,20,8,14]
+E:4454	open	200	sum 178 [14,6,6,0,2,24]	sum 83 [6,4,2,0,0,12]	sum 62 [2,1,0,0,0,4]	sum 14 [2,1,0,0,0,4]
+E:4455	answered	200	stop:combos:3:358 58	sum 43 [2,6,0,2,2,0]	sum 18 [2,2,0,2,0,0]	sum 18 [2,0,0,2,2,0]
+E:4483	answered	200	stop:combos:3:533 164	miss 41	stop:combos:3:533 164	miss 41
+E:4496	answered	200	stop:combos:3:2026 126	stop:combos:3:1799 116	stop:combos:3:2026 126	stop:combos:3:1799 116
+E:4521	open	200	stop:combos:3:1918 138	sum 199 [2,2,2,2,0,0]	sum 138 [40,40,40,40,0,0]	sum 42 [4,0,0,1,0,2]
+E:4558	answered	200	stop:combos:2:349 45	miss 11	stop:combos:2:349 45	miss 11
+E:4611	answered	200	stop:combos:3:236 56	miss 181	stop:combos:3:236 56	miss 181
+E:4620	answered	200	stop:combos:2:425 65	miss 10	stop:combos:2:425 65	miss 10
+E:4635	open	200	sum 178 [0,48,8,52,28,0]	sum 28 [0,72,12,78,42,0]	sum 178 [0,48,8,52,28,0]	sum 28 [0,72,12,78,42,0]
+E:4663	answered	200	stop:combos:2:221 39	miss 5	stop:combos:2:221 39	miss 5
+E:4667	answered	200	sum 47 [2,0,2,4]	sum 17 [1,4,1,4]	sum 18 [1,12,2,6]	sum 8 [1,0,1,2]
+E:4688	answered	200	stop:combos:3:358 78	miss 6	stop:combos:3:358 78	miss 6
+E:4706	answered	200	sum 38 [2,4,0,2,0,0,0]	sum 15 [4,8,0,4,0,0,0]	sum 37 [2,4,0,2,0,0,0]	sum 15 [4,8,0,4,0,0,0]
+E:4707	open	200	stop:combos:3:3177 153	sum 20 [1,0,5,1,2,2]	sum 33 [0,0,4,1,1,2]	sum 20 [1,0,5,1,2,2]
+E:4730	open	200	sum 142 [4,4,2,0,10,0,2]	sum 61 [0,2,0,0,6,0,4]	sum 26 [0,0,2,0,4,0,2]	sum 60 [0,2,0,0,6,0,4]
+E:4732	open	200	sum 22 [15,0,18,12,18]	sum 20 [15,0,18,9,15]	sum 21 [3,0,2,0,2]	sum 20 [15,0,18,9,15]
+E:4781	open	200	sum 29 [4,0,16,8,8,0]	sum 17 [2,0,8,4,4,0]	sum 15 [2,0,4,2,0,0]	sum 14 [2,0,0,4,0,4]
+E:4795	answered	200	sum 40 [56,0,0,16,32,32,0]	sum 14 [7,0,0,2,4,4,0]	sum 40 [56,0,0,16,32,32,0]	sum 14 [7,0,0,2,4,4,0]
+E:4826	answered	200	stop:combos:3:333 53	sum 59 [0,0,0,6,3,1,2]	sum 23 [0,1,0,2,0,1,0]	sum 23 [0,2,0,4,0,2,0]
+E:4831	answered	200	stop:combos:3:771 91	miss 15	stop:combos:3:771 91	miss 15
+E:4840	open	200	sum 91 [8,16,8,12,0]	sum 63 [512,1024,384,640,0]	sum 90 [8,16,8,12,0]	sum 63 [512,1024,384,640,0]
+E:4842	answered	200	sum 17 [24,0,12,0,8,32]	sum 17 [24,0,12,0,8,32]	sum 16 [2,0,6,0,4,6]	sum 16 [2,0,6,0,4,6]
+E:4859	answered	200	sum 44 [0,4,0,2,0,4,4]	sum 24 [0,8,0,4,0,8,8]	sum 43 [0,4,0,2,0,4,4]	sum 24 [0,8,0,4,0,8,8]
+E:4872	open	200	sum 61 [16,8,0,4,0,0]	sum 27 [8,4,0,2,0,0]	sum 36 [16,8,0,4,0,0]	sum 27 [8,4,0,2,0,0]
+E:4898	open	200	sum 17 [0,6,8,2,4]	sum 13 [0,120,160,40,80]	sum 16 [0,6,8,2,4]	sum 13 [0,120,160,40,80]
+E:4916	open	200	sum 165 [2,2,3,1,0]	sum 10 [2,0,3,1,0]	sum 165 [2,2,3,1,0]	sum 7 [2,0,3,1,0]
+E:4934	answered	200	stop:combos:3:316 52	stop:combos:4:202 52	stop:combos:3:316 52	stop:combos:4:202 52
+E:4958	answered	200	stop:combos:2:740 68	stop:combos:0:1432 127	stop:combos:2:740 68	sum 28 [2,0,0,0,0,2,1]
+E:4977	open	200	sum 23 [0,2,0,1,1,0]	sum 14 [0,2,0,1,1,0]	sum 13 [1,4,0,2,0,0]	sum 8 [1,2,0,1,0,0]
+E:4985	open	200	sum 22 [2,6,0,8]	sum 15 [1,3,0,4]	sum 21 [2,6,0,8]	sum 14 [1,3,0,4]
+E:5002	answered	200	sum 18 [0,0,1,0,2,0,4]	sum 15 [0,0,4,0,8,0,12]	sum 17 [0,0,1,0,2,0,3]	sum 14 [0,0,1,0,2,0,4]
+E:5006	answered	200	sum 76 [24,24,0,48,24,72]	sum 44 [8,32,8,32,32,48]	sum 21 [4,0,0,0,4,4]	sum 43 [4,0,0,0,4,4]
+E:5007	open	200	sum 21 [0,0,2,4,0,4]	sum 17 [0,0,1,2,0,2]	sum 13 [0,2,2,0,0,2]	sum 11 [0,2,2,0,0,2]
+E:5009	answered	200	stop:combos:3:325 129	miss 23	stop:combos:3:325 129	miss 23
+E:5013	open	200	sum 15 [3,2,0,1,0]	sum 11 [6,4,0,2,0]	sum 14 [3,2,0,1,0]	sum 11 [6,4,0,2,0]
+E:5036	open	200	sum 43 [0,36,0,30,12,12]	sum 25 [0,36,0,30,12,12]	sum 42 [0,8,0,7,3,3]	sum 25 [0,36,0,30,12,12]
+E:5084	open	200	stop:combos:2:430 60	miss 104	stop:combos:2:430 60	miss 104
+E:5089	open	200	sum 124 [120,0,0,12,156,24,96]	sum 25 [40,0,0,4,52,8,32]	sum 25 [6,0,0,0,6,2,2]	sum 25 [40,0,0,4,52,8,32]
+E:5101	open	200	stop:combos:3:1505 163	sum 36 [8,0,0,0,12,0,4]	stop:combos:3:1505 163	sum 36 [8,0,0,0,12,0,4]
+E:5107	answered	200	stop:combos:3:267 83	miss 8	stop:combos:3:267 83	miss 8
+E:5112	open	200	stop:combos:3:208 52	sum 58 [8,0,6,6,4,0]	sum 52 [4,4,8,8,0,0]	sum 21 [4,0,0,12,4,8]
+E:5117	answered	200	stop:combos:3:297 55	miss 98	stop:combos:3:297 55	miss 98
+E:5120	answered	200	stop:combos:2:437 60	miss 85	stop:combos:2:437 60	miss 85
+E:5124	answered	200	stop:combos:3:739 79	miss 64	stop:combos:3:739 79	miss 64
+E:5147	answered	200	stop:combos:3:354 60	miss 35	stop:combos:3:354 60	miss 35
+E:5151	answered	200	sum 33 [12,4,0,4,16,0]	sum 15 [3,1,0,1,4,0]	sum 21 [0,2,0,2,2,0]	sum 9 [0,1,0,1,1,0]
+E:5179	answered	200	stop:combos:2:390 54	miss 0	stop:combos:2:390 54	miss 0
+E:5190	answered	200	stop:combos:2:247 39	miss 22	stop:combos:2:247 39	miss 22
+E:5200	open	200	stop:combos:3:1690 128	stop:combos:4:205 44	sum 128 [0,4,0,4,8,4,0]	sum 44 [12,4,0,12,0,8,16]
+E:5202	open	200	sum 67 [64,24,40,32,0]	sum 19 [64,32,64,48,16]	sum 12 [3,0,2,4,0]	sum 13 [4,0,1,2,0]
+E:5205	open	200	sum 33 [0,0,4,12,16,24]	sum 17 [0,0,16,48,64,96]	sum 32 [0,0,0,2,2,2]	sum 10 [0,0,0,2,1,2]
+E:5233	open	200	stop:combos:3:260 50	sum 51 [0,0,8,0,4,4,0]	sum 50 [0,4,0,0,4,2,4]	sum 20 [0,12,0,0,8,4,8]
+E:5239	open	200	sum 158 [32,16,0,32,0,0,48]	sum 83 [16,8,0,16,0,0,24]	sum 158 [32,16,0,32,0,0,48]	sum 82 [16,24,16,16,0,0,24]
+E:5277	open	200	stop:combos:3:912 93	sum 36 [224,496,96,272,544,0]	sum 33 [0,2,2,0,4,0]	sum 9 [0,2,2,0,4,0]
+E:5301	answered	200	sum 27 [8,16,8,12,0]	sum 14 [0,4,8,4,0]	sum 26 [4,4,12,10,0]	sum 7 [0,4,2,1,0]
+E:5315	answered	200	stop:combos:2:207 38	miss 95	stop:combos:2:207 38	miss 95
+E:5327	answered	200	stop:combos:3:285 70	sum 21 [4,2,0,4,0]	stop:combos:3:285 70	sum 12 [10,0,0,4,12]
+E:5328	answered	200	stop:combos:3:1609 113	miss 5	stop:combos:3:1609 113	miss 5
+E:5330	open	200	stop:combos:2:269 49	sum 20 [0,2,4,0,6,8,0]	stop:combos:2:269 49	sum 20 [0,2,4,0,6,8,0]
+E:5363	open	200	sum 41 [0,0,20,0,10,30,0]	sum 30 [0,0,2,0,1,3,0]	sum 41 [0,0,20,0,10,30,0]	sum 30 [0,0,2,0,1,3,0]
+E:5372	answered	200	sum 15 [8,8,0,24,16]	sum 8 [4,4,0,12,8]	sum 15 [8,8,0,24,16]	sum 8 [4,4,0,12,8]
+E:5375	answered	200	sum 30 [0,0,2,6,2]	sum 12 [0,0,8,24,8]	sum 14 [0,0,2,4,2]	sum 12 [0,0,8,24,8]
+E:5396	open	200	sum 71 [8,0,0,16,16,0,16]	sum 24 [1,2,0,0,4,0,2]	sum 70 [12,4,0,12,12,8,8]	sum 24 [1,2,0,0,4,0,2]
+E:5401	answered	200	sum 16 [18,0,18,18]	sum 11 [18,0,18,18]	sum 6 [3,0,2,1]	sum 10 [3,0,2,1]
+E:5405	open	200	stop:combos:2:852 70	sum 144 [0,0,4,2,0,0,4]	stop:combos:2:852 70	sum 143 [0,0,4,2,0,0,4]
+E:5417	open	200	sum 41 [2,2,3,0]	sum 17 [32,0,32,16]	sum 14 [2,2,3,0]	sum 8 [4,4,6,0]
+E:5432	answered	200	stop:combos:3:213 75	miss 82	stop:combos:3:213 75	miss 82
+E:5463	open	200	stop:combos:3:809 149	sum 65 [0,8,0,8,0,4,12]	sum 149 [0,32,0,32,0,16,48]	sum 64 [0,8,0,8,0,4,12]
+E:5466	answered	200	stop:combos:3:242 68	miss 20	stop:combos:3:242 68	miss 20
+E:5484	answered	200	stop:combos:3:858 93	miss 46	stop:combos:3:858 93	miss 46
+E:5502	answered	200	stop:combos:3:600 72	miss 129	stop:combos:3:600 72	miss 129
+E:5504	open	200	stop:combos:2:217 35	sum 161 [384,336,0,408,0,192,348]	sum 35 [16,12,0,0,0,0,4]	sum 22 [16,12,0,0,0,0,4]
+E:5509	answered	200	sum 85 [0,48,0,32,0,16]	sum 35 [0,12,0,8,0,4]	sum 85 [0,48,0,32,0,16]	sum 35 [0,12,0,8,0,4]
+E:5510	answered	200	stop:combos:3:244 83	miss 21	stop:combos:3:244 83	miss 21
+E:5535	answered	200	stop:combos:2:390 54	miss 76	stop:combos:2:390 54	miss 76
+E:5544	open	200	stop:combos:3:3688 186	sum 64 [0,0,64,32,64,32,64]	sum 39 [0,0,4,0,4,4,8]	sum 29 [0,0,4,0,8,4,16]
+E:5556	open	200	stop:combos:3:495 70	sum 26 [0,4,0,2,2,0]	sum 20 [0,4,0,2,2,0]	sum 15 [0,5,0,3,2,2]
+E:5580	answered	200	stop:combos:2:235 39	miss 0	stop:combos:2:235 39	miss 0
+E:5601	open	200	sum 23 [0,0,0,2,4,6,0]	sum 23 [0,0,0,2,4,6,0]	sum 22 [0,0,0,2,1,3,0]	sum 22 [0,0,0,2,1,3,0]
+E:5602	answered	200	sum 169 [0,0,0,20,220,80,340]	sum 165 [0,0,0,4,44,16,68]	sum 169 [0,0,0,20,220,80,340]	sum 164 [0,0,1,0,1,1,2]
+E:5623	answered	200	sum 15 [0,8,4,12]	sum 14 [0,8,4,12]	sum 9 [0,4,2,4]	sum 13 [0,4,2,4]
+E:5654	answered	200	stop:combos:3:1516 113	stop:combos:2:249 53	sum 29 [0,6,3,0,6,6]	sum 18 [0,4,2,0,4,4]
+E:5657	open	200	sum 94 [8,24,24,0,8,8,0]	sum 37 [4,4,8,0,0,4,0]	sum 93 [8,8,16,0,0,8,0]	sum 37 [4,4,8,0,0,4,0]
+E:5661	open	200	stop:combos:4:201 200	sum 29 [0,0,2,6,4,0,0]	sum 40 [0,0,2,6,4,0,0]	sum 28 [0,0,2,6,4,0,0]
+E:5673	open	200	stop:combos:3:390 60	sum 19 [32,112,320,48,192]	sum 24 [2,2,8,0,4]	sum 19 [32,112,320,48,192]
+E:5693	answered	200	stop:combos:3:207 57	miss 11	stop:combos:3:207 57	miss 11
+E:5723	answered	200	stop:combos:3:550 116	miss 7	stop:combos:3:550 116	miss 7
+E:5732	open	200	sum 104 [6,0,0,0,4,4,0]	sum 25 [3,0,0,0,2,2,0]	sum 28 [4,0,0,1,2,2,0]	sum 24 [4,1,0,0,3,3,0]
+E:5761	answered	200	sum 43 [0,48,24,8,0,40]	sum 19 [0,6,3,1,0,5]	sum 42 [0,4,2,4,0,0]	sum 19 [0,6,3,1,0,5]
+E:5776	open	200	sum 157 [1344,0,192,2304,1920]	sum 16 [168,0,24,288,240]	sum 157 [1344,0,192,2304,1920]	sum 16 [168,0,24,288,240]
+E:5784	answered	200	sum 28 [4,0,4,8,0]	sum 9 [2,0,2,4,0]	sum 28 [4,0,4,8,0]	sum 8 [2,0,2,4,0]
+E:5785	open	200	sum 184 [0,0,0,4,2,4,0]	sum 12 [0,0,0,2,1,2,0]	sum 56 [0,0,0,4,2,4,0]	sum 11 [0,0,0,2,1,2,0]
+E:5789	open	200	sum 40 [24,16,48,24,8]	sum 30 [0,4,12,12,2]	sum 39 [0,4,4,6,0]	sum 29 [0,0,4,2,2]
+E:5800	answered	200	stop:combos:3:290 58	miss 8	stop:combos:3:290 58	miss 8
+E:5866	answered	200	stop:combos:3:342 63	miss 26	stop:combos:3:342 63	miss 26
+E:5869	answered	200	stop:combos:3:1321 96	miss 50	stop:combos:3:1321 96	miss 50
+E:5871	answered	200	stop:combos:2:413 56	sum 63 [0,32,0,32,128,0,80]	sum 56 [2,0,0,2,2,2,0]	sum 62 [2,0,0,2,2,2,0]
+E:5911	open	200	stop:combos:3:346 91	miss 23	stop:combos:3:346 91	miss 23
+E:5918	open	200	stop:combos:3:1760 128	sum 70 [1,3,0,0,1,2]	sum 128 [1,2,0,0,0,1]	sum 27 [0,3,1,1,0,0]
+E:5920	open	200	stop:combos:2:253 44	sum 27 [0,0,8,6,0,10]	stop:combos:2:253 44	sum 27 [0,0,8,6,0,10]
+E:5927	open	200	stop:combos:3:555 85	sum 29 [0,720,90,450,90,540]	sum 28 [0,4,0,4,3,6]	sum 16 [0,4,0,8,6,8]
+E:5947	open	200	sum 79 [2,1,0,0,0,1]	sum 35 [0,18,0,36,36,54]	sum 24 [0,0,0,8,8,8]	sum 16 [0,0,0,6,6,6]
+E:5948	open	200	sum 144 [0,2,0,1,2,0,0]	sum 46 [0,4,0,2,4,0,0]	sum 144 [0,2,0,1,2,0,0]	sum 21 [0,4,0,2,4,0,0]
+E:5951	open	200	stop:combos:3:253 73	sum 115 [88,0,40,76,0,0,8]	stop:combos:3:253 73	sum 34 [4,0,2,4,0,0,0]
+E:5967	answered	200	sum 183 [0,2,2,0,0,0,1]	sum 60 [0,4,4,0,4,4,2]	sum 107 [0,2,1,0,0,1,0]	sum 37 [0,2,2,0,0,0,1]
+E:5981	open	200	stop:combos:3:731 86	sum 26 [0,64,32,64,16,128]	sum 30 [0,8,4,0,6,0]	sum 25 [0,4,0,0,4,4]
+E:5988	open	200	sum 144 [4,3,0,0,0,2]	sum 28 [8,6,0,0,0,4]	sum 143 [4,3,0,0,0,2]	sum 27 [8,6,0,0,0,4]
+E:6028	open	200	stop:combos:2:231 42	sum 137 [56,0,32,0,32,8,0]	stop:combos:2:231 42	sum 137 [56,0,32,0,32,8,0]
+E:6055	answered	200	stop:combos:3:270 46	miss 9	stop:combos:3:270 46	miss 9
+E:6072	open	200	sum 14 [512,384,192,640]	sum 14 [512,384,192,640]	sum 7 [0,8,4,8]	sum 7 [0,8,4,8]
+E:6083	open	200	stop:combos:2:205 36	sum 52 [32,40,14,8,0,12]	sum 36 [8,0,6,4,0,0]	sum 27 [2,4,2,2,0,0]
+E:6086	open	200	stop:combos:3:887 87	stop:combos:3:519 78	sum 87 [6,4,0,12,0,4,0]	sum 78 [12,8,0,24,0,8,0]
+E:6098	open	200	sum 13 [0,4,4,4]	sum 11 [0,2,2,2]	sum 12 [0,4,4,4]	sum 10 [0,2,2,2]
+E:6107	open	200	sum 70 [0,2,2,0,1,0]	sum 19 [2,0,2,2,0,0]	sum 27 [2,0,2,2,0,0]	sum 18 [0,2,2,2,0,0]
+E:6109	answered	200	stop:combos:3:1007 89	stop:combos:3:678 78	stop:combos:3:1007 89	stop:combos:3:678 78
+E:6114	open	200	sum 26 [2,0,0,4,4]	sum 19 [1,0,3,11,8]	sum 25 [2,0,0,2,3]	sum 19 [1,0,3,11,8]
+E:6117	open	200	sum 50 [8,24,40,16]	sum 15 [0,4,6,2]	sum 49 [2,6,8,2]	sum 15 [0,4,6,2]
+E:6120	answered	200	stop:combos:3:510 68	stop:combos:2:384 60	stop:combos:3:510 68	stop:combos:2:384 60
+E:6135	answered	200	stop:combos:2:224 54	miss 11	stop:combos:2:224 54	miss 11
+E:6143	answered	200	stop:combos:3:334 109	miss 0	stop:combos:3:334 109	miss 0
+E:6149	answered	200	stop:combos:3:3807 181	miss 24	stop:combos:3:3807 181	miss 24
+E:6153	open	200	sum 13 [8,0,0,4,4]	sum 6 [16,0,0,8,8]	sum 13 [8,0,0,4,4]	sum 6 [16,0,0,8,8]
+E:6172	answered	200	stop:combos:3:532 92	sum 21 [20,10,24,12,0,13]	stop:combos:3:532 92	sum 20 [10,5,12,6,0,0]
+E:6178	answered	200	stop:combos:2:336 48	miss 70	stop:combos:2:336 48	miss 70
+E:6182	answered	200	stop:combos:3:1892 123	miss 89	stop:combos:3:1892 123	miss 89
+E:6187	open	200	sum 18 [0,3,3,6,0,0,0]	sum 12 [0,1,1,2,0,0,0]	sum 17 [0,3,2,5,1,0,0]	sum 11 [0,1,1,2,0,0,0]
+E:6195	open	200	stop:combos:3:503 66	sum 47 [8,4,0,12,16]	sum 24 [2,0,4,2,2]	sum 18 [2,0,2,1,3]
+E:6198	answered	200	sum 85 [0,8,0,8,8,0]	sum 61 [32,96,0,48,64,32]	sum 85 [0,8,0,8,8,0]	sum 61 [32,96,0,48,64,32]
+E:6236	open	200	sum 37 [80,0,0,80,40,40,0]	sum 35 [80,0,0,80,40,40,0]	sum 36 [16,0,8,16,0,8,0]	sum 34 [16,0,8,16,0,8,0]
+E:6252	open	200	stop:combos:3:4152 162	miss 9	stop:combos:3:4152 162	miss 9
+E:6294	answered	200	stop:combos:3:295 53	miss 20	stop:combos:3:295 53	miss 20
+E:6306	open	200	stop:combos:2:313 47	sum 91 [2600,0,0,200,1200,3400,400]	stop:combos:2:313 47	sum 36 [6,0,3,0,5,10,0]
+E:6311	open	200	sum 14 [48,16,56,0,64]	sum 14 [48,16,56,0,64]	sum 9 [4,0,2,0,4]	sum 9 [4,0,2,0,4]
+E:6331	answered	200	stop:combos:2:265 44	miss 34	stop:combos:2:265 44	miss 34
+E:6356	answered	200	sum 27 [0,4,4,0,0,2]	sum 23 [0,2,2,0,0,1]	sum 26 [0,4,4,0,0,2]	sum 22 [0,2,2,0,0,1]
+E:6362	answered	200	stop:combos:2:428 78	miss 10	stop:combos:2:428 78	miss 10
+E:6372	open	200	stop:combos:3:502 70	sum 53 [0,12,4,0,8,0,12]	sum 70 [0,12,4,0,8,0,12]	sum 22 [0,12,4,0,8,0,12]
+E:6385	open	200	stop:combos:3:284 50	sum 83 [0,16,0,16,16]	stop:combos:3:284 50	sum 82 [0,16,0,16,16]
+E:6386	answered	200	stop:combos:3:1765 127	miss 76	stop:combos:3:1765 127	miss 76
+E:6424	answered	200	sum 27 [0,0,12,0,12,6,0]	sum 25 [0,0,8,0,8,4,0]	sum 26 [0,0,12,0,12,6,0]	sum 24 [0,0,8,0,8,4,0]
+E:6428	answered	200	sum 59 [0,0,8,12,8]	sum 17 [0,0,32,48,32]	sum 58 [0,0,4,4,4]	sum 17 [0,0,32,48,32]
+E:6445	open	200	sum 119 [42,30,66,0,48,30]	sum 94 [6,0,8,0,4,10]	sum 28 [2,0,1,0,2,4]	sum 93 [9,0,12,5,18,22]
+E:6464	answered	200	stop:combos:2:304 59	miss 19	stop:combos:2:304 59	miss 19
+E:6496	open	200	sum 67 [0,12,6,2,6,1]	sum 18 [0,12,8,0,4,2]	sum 28 [2,6,4,0,0,0]	sum 17 [0,12,8,0,4,2]
+E:6508	open	200	sum 34 [4,0,2,0,3]	sum 27 [42,18,30,0,18]	sum 12 [4,0,2,0,3]	sum 12 [4,0,2,0,3]
+E:6523	answered	200	sum 14 [12,0,8,0,8]	sum 8 [6,0,4,0,4]	sum 14 [12,0,8,0,8]	sum 8 [6,0,4,0,4]
+E:6525	open	200	stop:combos:3:226 66	sum 25 [0,16,0,16,32,48]	sum 32 [0,4,0,4,4,4]	sum 24 [0,4,0,4,4,4]
+E:6541	answered	200	stop:combos:3:4781 179	miss 0	stop:combos:3:4781 179	miss 0
+E:6567	open	200	stop:combos:3:836 110	miss 60	stop:combos:3:836 110	miss 60
+E:6569	open	200	stop:combos:3:333 200	sum 13 [0,2,0,0,3,0,1]	sum 200 [0,2,0,0,3,0,1]	sum 12 [0,2,0,0,3,0,1]
+E:6588	answered	200	stop:combos:2:441 57	miss 26	stop:combos:2:441 57	miss 26
+E:6610	open	200	sum 115 [0,8,8,8,16,0]	sum 30 [0,12,0,4,8,0]	sum 30 [0,4,4,0,6,0]	sum 13 [0,2,0,2,2,0]
+E:6617	answered	200	stop:combos:3:327 57	miss 0	stop:combos:3:327 57	miss 0
+E:6628	open	200	sum 33 [20,0,20,20,20,0]	sum 10 [4,0,4,4,4,0]	sum 33 [20,0,20,20,20,0]	sum 10 [4,0,4,4,4,0]
+E:6643	answered	200	stop:combos:3:380 86	sum 35 [0,2,0,0,6,6,1]	sum 36 [0,1,0,0,2,2,0]	sum 34 [0,2,0,0,6,6,1]
+E:6649	open	200	sum 25 [8,12,12,0,4]	sum 12 [36,60,48,0,18]	sum 24 [6,12,8,0,4]	sum 11 [2,0,6,0,1]
+E:6662	open	200	stop:combos:2:480 60	sum 48 [6,2,0,0,1,3,0]	sum 60 [6,2,0,0,1,3,0]	sum 47 [6,2,0,0,1,3,0]
+E:6666	open	200	stop:combos:3:267 51	sum 147 [8448,0,12672,0,19200,3840,2688]	sum 51 [2,0,3,0,4,0,0]	sum 34 [4,0,6,0,8,0,0]
+E:6705	open	200	sum 52 [2,1,2,0,0,4]	sum 45 [4,12,12,8,0,20]	sum 51 [2,1,2,0,0,4]	sum 44 [1,3,2,1,0,4]
+E:6708	answered	200	sum 126 [48,0,0,32,48,16]	sum 46 [24,0,0,16,24,8]	sum 125 [36,0,8,28,32,8]	sum 46 [24,0,0,16,24,8]
+E:6719	answered	200	sum 41 [3,0,4,6,2,0]	sum 13 [0,0,2,3,1,0]	sum 40 [3,0,4,6,2,0]	sum 13 [0,0,2,3,1,0]
+E:6789	open	200	stop:combos:3:3149 160	stop:combos:4:645 78	stop:combos:3:3149 160	sum 30 [0,0,0,4,2,2,0]
+E:6791	answered	200	stop:combos:2:250 47	miss 6	stop:combos:2:250 47	miss 6
+E:6798	open	200	sum 47 [288,192,384,96]	sum 11 [2,4,4,0]	sum 46 [64,32,80,0]	sum 6 [2,1,4,0]
+E:6824	open	200	sum 66 [4,8,0,8,8]	sum 18 [56,0,16,32,48]	sum 21 [8,4,0,8,8]	sum 7 [0,4,2,0,2]
+E:6833	answered	200	stop:combos:3:1317 162	miss 23	stop:combos:3:1317 162	miss 23
+E:6841	open	200	stop:combos:3:1014 126	stop:combos:1:603 76	stop:combos:3:1014 126	stop:combos:1:603 76
+E:6848	open	200	sum 19 [1,3,2,6]	sum 15 [1,3,2,6]	sum 12 [0,1,1,2]	sum 14 [0,1,1,1]
+E:6866	answered	200	stop:combos:3:453 63	stop:combos:4:308 53	stop:combos:3:453 63	stop:combos:4:308 53
+E:6902	open	200	sum 149 [16,24,0,0,24,0,28]	sum 44 [96,144,0,0,144,0,168]	sum 148 [16,24,0,0,24,0,28]	sum 44 [96,144,0,0,144,0,168]
+E:6907	answered	200	sum 22 [48,96,144,24]	sum 16 [48,96,144,24]	sum 21 [24,48,72,0]	sum 15 [4,0,4,6]
+E:6910	open	200	stop:combos:3:740 89	miss 22	stop:combos:3:740 89	miss 22
+E:6915	answered	200	stop:combos:2:294 54	stop:combos:1:655 79	stop:combos:2:294 54	stop:combos:1:655 79
+E:6919	answered	200	sum 96 [8,24,16,32,0]	sum 51 [576,2880,1152,4608,0]	sum 35 [8,8,0,16,8]	sum 50 [24,72,0,96,0]
+E:6932	open	200	sum 55 [160,0,56,24,64,44,0]	sum 22 [8,0,4,0,2,4,0]	sum 54 [36,0,12,6,16,8,0]	sum 21 [8,0,4,0,2,4,0]
+E:6968	answered	200	stop:combos:3:231 81	miss 38	stop:combos:3:231 81	miss 38
+E:6989	answered	200	stop:combos:3:274 152	miss 30	stop:combos:3:274 152	miss 30
+E:7008	answered	200	sum 31 [4,0,0,12,0,8,0]	sum 21 [2,0,0,6,0,4,0]	sum 30 [4,0,0,8,0,6,0]	sum 20 [2,0,0,4,0,3,0]
+E:7012	answered	200	stop:combos:3:2846 148	miss 0	stop:combos:3:2846 148	miss 0
+E:7016	open	200	sum 16 [0,0,2,3,1]	sum 8 [0,0,2,3,1]	sum 15 [1,0,2,2,0]	sum 7 [1,0,2,2,0]
+E:7020	open	200	stop:combos:2:267 51	sum 25 [24,12,0,4,32,4,0]	stop:combos:2:267 51	sum 16 [2,2,0,0,3,0,0]
+E:7023	answered	200	stop:combos:3:1756 116	miss 143	stop:combos:3:1756 116	miss 143
+E:7027	open	200	sum 37 [64,8,0,0,0,72,96]	sum 13 [32,4,0,0,0,36,48]	sum 37 [64,8,0,0,0,72,96]	sum 13 [32,4,0,0,0,36,48]
+E:7034	open	200	sum 93 [6,0,0,0,4,0,2]	sum 19 [6,0,0,0,4,0,2]	sum 38 [6,0,0,0,4,0,2]	sum 18 [0,0,0,4,2,2,2]
+E:7041	open	200	stop:combos:3:280 46	miss 35	stop:combos:3:280 46	miss 35
+E:7061	answered	200	sum 133 [140,120,50,0,150,0]	sum 27 [4,12,10,0,0,0]	sum 133 [140,120,50,0,150,0]	sum 27 [4,12,10,0,0,0]
+E:7074	answered	200	stop:combos:3:270 54	sum 25 [2,4,2,0,0,0]	sum 54 [4,8,4,0,0,0]	sum 15 [2,4,2,0,0,0]
+E:7098	answered	200	sum 27 [0,2,0,0,0,2,4]	sum 24 [0,4,0,0,0,4,8]	sum 26 [0,2,0,0,0,2,4]	sum 23 [4,2,0,4,0,0,0]
+E:7128	open	200	sum 37 [8,0,4,6,0,0]	sum 15 [8,0,4,6,0,0]	sum 36 [12,4,0,10,0,0]	sum 9 [12,4,0,10,0,0]
+E:7133	answered	200	stop:combos:3:806 80	miss 5	stop:combos:3:806 80	miss 5
+E:7136	open	200	sum 92 [1,3,0,2,3,4]	sum 92 [1,3,0,2,3,4]	sum 26 [4,0,4,0,4,0]	sum 26 [4,0,4,0,4,0]
+E:7168	answered	200	sum 23 [2,1,2,0,0,0,0]	sum 16 [4,2,4,0,0,0,0]	sum 22 [2,1,2,0,0,0,0]	sum 16 [4,2,4,0,0,0,0]
+E:7193	answered	200	sum 145 [60,0,12,60,12,48]	sum 110 [4,0,0,1,4,2]	sum 36 [2,0,0,2,2,4]	sum 29 [2,0,0,1,2,2]
+E:7196	open	200	stop:combos:2:231 39	sum 70 [0,8,8,12,0,2]	stop:combos:2:231 39	sum 33 [0,4,4,6,0,0]
+E:7220	open	200	sum 65 [2,0,0,0,0,2,4]	sum 41 [0,0,0,24,0,36,48]	sum 64 [2,0,0,2,0,3,6]	sum 40 [2,0,0,0,0,2,4]
+E:7224	open	200	stop:combos:3:455 143	miss 11	stop:combos:3:455 143	miss 11
+E:7252	answered	200	sum 17 [52,24,12,8]	sum 16 [52,24,12,8]	sum 16 [8,4,2,2]	sum 15 [8,4,2,2]
+E:7258	open	200	sum 36 [32,64,0,0,32,16]	sum 18 [16,32,0,0,16,8]	sum 35 [32,64,0,0,32,16]	sum 18 [16,32,0,0,16,8]
+E:7260	open	200	stop:combos:3:440 100	sum 119 [3,1,3,2,0]	stop:combos:3:440 100	sum 118 [3,1,3,2,0]
+E:7265	answered	200	sum 24 [1,11,0,1,4,8]	sum 16 [8,88,0,8,32,64]	sum 23 [1,3,0,1,0,0]	sum 16 [8,88,0,8,32,64]
+E:7276	answered	200	stop:combos:3:640 68	stop:combos:3:227 47	stop:combos:3:640 68	stop:combos:3:227 47
+E:7308	answered	200	stop:combos:3:502 86	miss 4	stop:combos:3:502 86	miss 4
+E:7322	answered	200	stop:combos:3:334 54	stop:combos:2:204 54	stop:combos:3:334 54	stop:combos:2:204 54
+E:7332	open	200	stop:combos:3:1235 95	sum 26 [0,8,6,0,4,0,2]	sum 23 [0,4,2,0,2,0,0]	sum 26 [0,8,6,0,4,0,2]
+E:7348	open	200	sum 118 [0,0,0,8,10,6]	sum 38 [0,6,0,12,18,0]	sum 33 [0,6,0,8,10,0]	sum 37 [0,0,0,8,10,6]
+E:7349	answered	200	stop:combos:3:427 66	miss 153	stop:combos:3:427 66	miss 153
+E:7351	open	200	sum 37 [8,0,2,0,0,0,4]	sum 30 [8,0,2,0,0,0,4]	sum 36 [5,0,2,0,0,1,0]	sum 29 [2,0,2,0,0,1,0]
+E:7362	open	200	sum 76 [32,0,16,32,0,0]	sum 11 [4,0,2,4,0,0]	sum 76 [32,0,16,32,0,0]	sum 10 [4,0,2,4,0,0]
+E:7364	open	200	sum 161 [8,8,8,16,0,4,0]	sum 105 [24,40,56,84,24,0,0]	sum 160 [0,4,4,8,4,0,0]	sum 104 [6,1,2,0,0,0,0]
+E:7369	answered	200	stop:combos:2:317 44	sum 120 [24,8,0,0,0,8,16]	stop:combos:2:317 44	sum 119 [48,8,0,0,0,16,24]
+E:7409	open	200	stop:combos:3:695 75	miss 29	stop:combos:3:695 75	miss 29
+E:7417	answered	200	stop:combos:2:334 48	miss 0	stop:combos:2:334 48	miss 0
+E:7427	answered	200	sum 20 [1,2,3,0,0]	sum 17 [1,2,3,0,0]	sum 19 [1,1,2,0,0]	sum 16 [1,1,2,0,0]
+E:7429	answered	200	stop:combos:3:579 75	miss 0	stop:combos:3:579 75	miss 0
+E:7435	open	200	stop:combos:2:520 60	sum 43 [0,4,28,8,0,4,24]	stop:combos:2:520 60	sum 42 [0,2,3,0,0,0,4]
+E:7436	answered	200	sum 90 [0,0,6,4,0,4]	sum 55 [0,0,12,8,0,8]	sum 89 [0,2,2,0,0,4]	sum 54 [0,12,0,8,0,8]
+E:7455	open	200	sum 65 [16,0,32,0,32,16]	sum 26 [24,0,48,0,48,24]	sum 12 [0,1,2,0,4,0]	sum 9 [0,3,2,0,4,0]
+E:7470	open	200	sum 58 [0,0,4,4,0,4]	sum 30 [0,0,36,36,0,36]	sum 34 [8,0,12,8,0,12]	sum 18 [0,0,12,8,0,4]
+E:7495	open	200	sum 30 [0,3,0,1,4,0]	sum 30 [0,3,0,1,4,0]	sum 29 [0,5,1,2,5,0]	sum 29 [0,5,1,2,5,0]
+E:7500	open	200	sum 20 [6,3,0,0,0,12]	sum 16 [30,30,0,0,30,30]	sum 9 [1,3,0,0,0,2]	sum 9 [1,3,0,0,0,2]
+E:7555	open	200	sum 35 [0,48,16,16,16,0]	sum 15 [0,12,4,4,4,0]	sum 34 [4,10,12,6,2,0]	sum 14 [0,12,4,4,4,0]
+E:7559	answered	200	stop:combos:2:252 43	miss 6	stop:combos:2:252 43	miss 6
+E:7567	answered	200	sum 57 [0,4,4,0,4,0]	sum 57 [0,4,4,0,4,0]	sum 56 [2,0,1,0,0,2]	sum 56 [2,0,1,0,0,2]
+E:7568	open	200	sum 43 [20,0,12,0,12,28]	sum 29 [20,0,12,0,12,28]	sum 42 [6,0,4,0,4,8]	sum 28 [6,0,4,0,4,8]
+E:7609	answered	200	sum 48 [0,0,0,0,6,6,6]	sum 15 [0,0,0,0,1,1,1]	sum 48 [0,0,0,0,6,6,6]	sum 14 [0,0,0,0,1,1,1]
+E:7615	open	200	sum 77 [0,6,18,1,14]	sum 45 [0,8,16,0,12]	sum 28 [0,6,6,0,6]	sum 20 [0,6,4,0,8]
+E:7636	answered	200	stop:combos:2:279 55	sum 67 [0,0,6,2,6,0,4]	sum 55 [0,0,1,0,1,0,1]	sum 66 [0,0,6,2,6,0,4]
+E:7701	open	200	sum 38 [20,40,0,0,40,40]	sum 16 [10,0,0,0,12,4]	sum 37 [4,0,0,0,4,2]	sum 16 [10,0,0,0,12,4]
+E:7707	open	200	sum 109 [2,1,0,0,2,0]	sum 33 [8,4,0,0,8,4]	sum 36 [8,4,0,0,8,4]	sum 32 [2,1,0,0,4,0]
+E:7710	answered	200	sum 67 [0,0,2,4,0,3,0]	sum 23 [0,0,2,4,0,3,0]	sum 66 [0,0,2,4,0,3,0]	sum 16 [2,0,0,4,0,2,0]
+E:7722	open	200	sum 29 [0,0,2,2,2,1,0]	sum 15 [0,0,4,4,4,2,0]	sum 28 [0,0,2,2,2,1,0]	sum 15 [0,0,4,4,4,2,0]
+E:7726	open	200	stop:combos:3:470 184	sum 146 [0,4,4,0,1,0,2]	stop:combos:3:470 184	sum 145 [0,4,4,0,1,0,2]
+E:7752	answered	200	sum 34 [16,24,0,0,16,0]	sum 12 [4,12,8,0,0,0]	sum 34 [16,24,0,0,16,0]	sum 12 [4,12,8,0,0,0]
+E:7767	open	200	sum 126 [0,16,0,8,24,0]	sum 47 [0,8,0,4,12,0]	sum 126 [0,16,0,8,24,0]	sum 46 [0,8,0,4,12,0]
+E:7769	open	200	stop:combos:3:385 61	stop:combos:2:410 58	sum 61 [72,0,48,0,12,36,48]	sum 58 [4,0,2,0,0,3,2]
+E:7805	answered	200	sum 48 [4,4,0,6,0,0]	sum 11 [2,2,0,3,0,0]	sum 48 [4,4,0,6,0,0]	sum 10 [2,2,0,3,0,0]
+E:7806	open	200	sum 15 [2,0,6,2]	sum 6 [2,0,6,2]	sum 14 [4,0,4,4]	sum 5 [2,0,2,2]
+E:7819	answered	200	stop:combos:3:238 134	miss 0	stop:combos:3:238 134	miss 0
+E:7826	open	200	sum 95 [8,16,0,0,16]	sum 19 [96,96,0,0,96]	sum 15 [4,4,0,0,4]	sum 18 [4,16,0,0,12]
+E:7848	open	200	stop:combos:2:278 47	sum 88 [12,2,0,0,8,0,2]	sum 47 [6,0,0,0,4,0,2]	sum 15 [0,0,1,0,1,0,1]
+E:7850	open	200	sum 25 [0,16,8,16,32,0]	sum 13 [0,8,4,8,16,0]	sum 12 [0,4,4,0,4,0]	sum 8 [4,8,0,0,12,0]
+E:7860	answered	200	stop:combos:2:279 45	stop:combos:2:1435 126	stop:combos:2:279 45	stop:combos:2:1435 126
+E:7892	open	200	stop:combos:3:270 70	miss 39	stop:combos:3:270 70	miss 39
+E:7895	answered	200	sum 54 [12,2,6,8,2]	sum 12 [0,0,2,1,2]	sum 21 [0,0,2,2,2]	sum 11 [0,0,2,1,2]
+E:7900	answered	200	sum 45 [0,1,4,2,0,0]	sum 31 [0,0,6,2,2,1]	sum 16 [0,1,4,2,0,0]	sum 12 [0,1,4,2,0,0]
+E:7914	open	200	sum 40 [24,0,8,0,16,8,0]	sum 22 [6,0,2,0,4,2,0]	sum 40 [24,0,8,0,16,8,0]	sum 22 [6,0,2,0,4,2,0]
+E:7918	open	200	stop:combos:3:562 127	sum 22 [0,12,48,84,48,36]	sum 32 [0,0,3,6,3,3]	sum 15 [0,0,1,2,2,2]
+E:7932	open	200	sum 60 [8,24,4,24,0]	sum 28 [0,4,2,4,0]	sum 59 [0,4,2,4,0]	sum 28 [0,4,2,4,0]
+E:7934	open	200	sum 56 [0,1,0,1,0,1]	sum 51 [0,12,0,12,0,12]	sum 20 [0,2,0,4,0,4]	sum 20 [0,2,0,4,0,4]
+E:7939	open	200	stop:combos:3:792 87	sum 155 [4,0,16,12,0,0]	sum 24 [2,0,8,6,0,0]	sum 154 [4,0,16,12,0,0]
+E:7946	open	200	sum 29 [8,0,8,0,4]	sum 13 [4,0,4,0,2]	sum 29 [8,0,8,0,4]	sum 12 [4,0,4,0,2]
+E:7948	open	200	stop:combos:3:626 82	sum 50 [0,20,8,8,0,0,8]	sum 82 [0,24,8,12,0,0,8]	sum 49 [0,20,8,8,0,0,8]
+E:7951	open	200	sum 135 [0,4,8,8,8,8]	sum 15 [0,0,7,9,4,6]	sum 135 [0,4,8,8,8,8]	sum 14 [0,0,2,3,2,3]
+E:7959	answered	200	stop:combos:2:329 54	miss 59	stop:combos:2:329 54	miss 59
+E:7972	answered	200	sum 65 [16,20,0,12,16,0]	sum 49 [272,96,64,0,160,48]	sum 64 [8,0,4,0,4,0]	sum 48 [16,12,8,0,8,0]
+E:7988	answered	200	stop:combos:2:510 60	stop:combos:0:420 63	sum 60 [0,4,0,0,4,4,0]	sum 21 [4,0,0,4,2,0,0]
+E:8001	open	200	stop:combos:2:409 48	sum 186 [24,0,32,8,24,0]	stop:combos:2:409 48	sum 55 [0,0,12,6,12,0]
+E:8022	answered	200	stop:combos:3:1162 108	miss 65	stop:combos:3:1162 108	miss 65
+E:8047	answered	200	stop:combos:3:556 94	miss 0	stop:combos:3:556 94	miss 0
+E:8065	open	200	sum 27 [512,1408,384,0,1536]	sum 12 [64,176,48,0,192]	sum 14 [8,8,4,0,8]	sum 11 [4,8,0,0,6]
+E:8069	open	200	sum 15 [8,24,20,0]	sum 8 [8,24,20,0]	sum 14 [4,4,6,0]	sum 7 [4,4,2,0]
+E:8073	open	200	sum 19 [4,0,4,8]	sum 11 [2,0,2,4]	sum 19 [4,0,4,8]	sum 10 [2,0,2,4]
+E:8117	open	200	stop:combos:3:1275 155	stop:combos:4:1026 98	sum 35 [4,0,4,0,0,8,0]	sum 26 [10,0,0,4,0,12,0]
+E:8123	answered	200	sum 26 [8,0,8,0,4]	sum 11 [4,0,4,0,2]	sum 26 [8,0,8,0,4]	sum 10 [4,0,4,0,2]
+E:8157	answered	200	sum 29 [0,8,4,0,12]	sum 25 [0,4,2,0,6]	sum 28 [0,8,4,0,12]	sum 14 [0,4,2,0,6]
+E:8177	answered	200	sum 64 [8,10,6,2,0,2]	sum 14 [8,4,4,0,0,0]	sum 63 [4,8,4,0,2,0]	sum 9 [2,4,1,0,0,0]
+E:8188	answered	200	stop:combos:2:237 42	miss 6	stop:combos:2:237 42	miss 6
+E:8195	open	200	sum 40 [2,4,0,14,0,8]	sum 19 [2,4,0,14,0,8]	sum 39 [2,4,0,6,0,8]	sum 18 [0,0,0,4,2,4]
+E:8210	answered	200	stop:combos:3:1310 106	miss 24	stop:combos:3:1310 106	miss 24
+E:8219	answered	200	sum 39 [0,0,0,12,3,6]	sum 14 [0,0,0,4,1,2]	sum 39 [0,0,0,12,3,6]	sum 13 [2,0,0,4,3,0]
+E:8225	answered	200	stop:combos:2:363 51	stop:combos:0:268 52	stop:combos:2:363 51	stop:combos:0:268 52
+E:8253	answered	200	sum 66 [96,384,0,120,0,0,216]	sum 17 [8,32,0,10,0,0,18]	sum 65 [0,16,0,4,0,0,12]	sum 17 [8,32,0,10,0,0,18]
+E:8273	answered	200	sum 183 [8,0,6,0,0,10,0]	sum 37 [8,0,6,0,0,10,0]	sum 182 [4,0,4,0,0,4,0]	sum 36 [8,0,6,0,0,10,0]
+E:8279	open	200	stop:combos:3:1405 105	stop:combos:1:249 69	stop:combos:3:1405 105	stop:combos:1:249 69
+E:8302	open	200	sum 129 [0,2,2,4]	sum 8 [0,1,1,2]	sum 39 [0,2,2,4]	sum 7 [0,1,1,2]
+E:8309	open	200	stop:combos:2:246 48	sum 12 [0,4,4,6,6,0]	stop:combos:2:246 48	sum 11 [0,4,4,6,6,0]
+E:8310	answered	200	stop:combos:3:614 84	stop:combos:3:275 50	stop:combos:3:614 84	stop:combos:3:275 50
+E:8332	open	200	sum 92 [0,4,6,2,6,0,0]	sum 29 [192,160,384,32,96,0,0]	sum 91 [2,2,4,0,2,0,0]	sum 17 [0,2,2,0,4,0,0]
+E:8340	open	200	stop:combos:2:228 38	sum 28 [16,0,24,8,8,16,0]	stop:combos:2:228 38	sum 13 [0,0,0,4,2,4,0]
+E:8357	open	200	stop:combos:2:398 57	sum 112 [4,0,0,2,12,0,12]	stop:combos:2:398 57	sum 34 [0,2,0,0,4,0,4]
+E:8359	open	200	sum 32 [16,0,8,8,0]	sum 15 [4,0,2,2,0]	sum 31 [12,8,12,8,0]	sum 14 [4,0,2,2,0]
+E:8360	answered	200	sum 99 [0,0,16,16,0,16,16]	sum 47 [0,0,8,8,0,8,8]	sum 98 [0,0,32,52,16,40,30]	sum 46 [0,0,12,20,0,16,18]
+E:8369	open	200	sum 11 [6,0,6,6]	sum 11 [6,0,6,6]	sum 10 [3,0,1,2]	sum 10 [3,0,1,2]
+E:8378	answered	200	sum 78 [4,0,0,2,2,0]	sum 19 [48,0,0,24,16,16]	sum 21 [4,0,0,2,2,0]	sum 8 [2,4,6,0,0,0]
+E:8381	open	200	stop:combos:2:230 38	stop:combos:1:1785 119	sum 38 [1,0,0,2,0,0,2]	sum 119 [3,0,0,15,3,3,6]
+E:8402	open	200	sum 145 [24,0,8,2,0,0,18]	sum 29 [48,0,16,4,0,0,36]	sum 60 [16,0,4,2,0,0,10]	sum 28 [56,0,24,22,16,0,38]
+E:8442	open	200	sum 139 [4,0,4,6,0,2]	sum 65 [4,0,4,10,0,6]	sum 38 [0,2,4,5,0,0]	sum 64 [4,0,4,10,0,6]
+E:8518	answered	200	stop:combos:3:221 74	miss 5	stop:combos:3:221 74	miss 5
+E:8523	answered	200	stop:combos:2:252 42	miss 29	stop:combos:2:252 42	miss 29
+E:8527	answered	200	stop:combos:2:278 48	miss 9	stop:combos:2:278 48	miss 9
+E:8532	open	200	stop:combos:3:2575 160	sum 27 [0,2,0,3,4,0]	sum 160 [0,32,0,44,56,4]	sum 26 [0,32,28,28,36,8]
+E:8557	answered	200	sum 27 [8,0,10,0,4,0,0]	sum 19 [4,0,5,0,2,0,0]	sum 27 [8,0,10,0,4,0,0]	sum 18 [4,0,5,0,2,0,0]
+E:8565	answered	200	stop:combos:3:286 46	sum 125 [6,12,12,18,12,0]	sum 46 [0,0,2,4,0,1]	sum 36 [0,4,4,4,4,0]
+E:8615	open	200	sum 25 [0,12,0,8,8,0]	sum 15 [0,6,0,4,4,0]	sum 25 [0,12,0,8,8,0]	sum 15 [0,6,0,4,4,0]
+E:8632	answered	200	stop:combos:2:451 55	miss 24	stop:combos:2:451 55	miss 24
+E:8653	open	200	sum 23 [1920,1920,1920,0]	sum 14 [512,384,1152,128]	sum 9 [2,1,5,0]	sum 7 [4,2,2,0]
+E:8655	open	200	stop:combos:3:680 78	sum 96 [11520,4608,3456,5760,13824,0,0]	sum 18 [0,4,0,4,6,0,0]	sum 15 [0,6,0,8,10,0,0]
+E:8656	open	200	stop:combos:3:1266 178	sum 45 [132,88,440,308,0,0]	stop:combos:3:1266 178	sum 44 [0,16,48,24,0,8]
+E:8678	open	200	sum 20 [4,0,8,8,0,0]	sum 11 [2,0,4,4,0,0]	sum 20 [4,0,8,8,0,0]	sum 10 [2,0,4,4,0,0]
+E:8706	open	200	sum 17 [2,1,1,0]	sum 8 [8,4,4,0]	sum 17 [2,1,1,0]	sum 8 [8,4,4,0]
+E:8710	open	200	sum 23 [16,0,32,32]	sum 14 [4,0,8,8]	sum 22 [4,0,4,4]	sum 13 [2,0,2,2]
+E:8762	open	200	sum 15 [0,6,6,12]	sum 13 [0,1,1,2]	sum 15 [0,6,6,12]	sum 12 [0,1,1,2]
+E:8765	open	200	sum 37 [0,48,48,48]	sum 10 [0,4,4,4]	sum 36 [0,48,48,48]	sum 9 [0,4,4,4]
+E:8769	answered	200	stop:combos:3:281 53	miss 40	stop:combos:3:281 53	miss 40
+E:8778	answered	200	stop:combos:3:234 44	miss 0	stop:combos:3:234 44	miss 0
+E:8798	open	200	sum 49 [0,0,2,4,4]	sum 9 [0,0,2,4,2]	sum 24 [0,0,1,2,1]	sum 8 [0,0,2,4,2]
+E:8799	answered	200	sum 34 [3,6,0,12,6]	sum 16 [6,12,0,24,12]	sum 33 [3,6,0,12,6]	sum 16 [6,12,0,24,12]
+E:8808	open	200	stop:combos:2:205 37	sum 138 [112,0,0,0,64,48,192]	stop:combos:2:205 37	sum 137 [16,0,0,0,8,8,28]
+E:8813	answered	200	stop:combos:3:606 93	miss 42	stop:combos:3:606 93	miss 42
+E:8823	answered	200	stop:combos:3:2069 147	stop:combos:4:662 82	stop:combos:3:2069 147	stop:combos:4:662 82
+E:8832	answered	200	stop:combos:3:341 53	miss 21	stop:combos:3:341 53	miss 21
+E:8834	open	200	sum 83 [0,0,0,0,1,2,1]	sum 43 [0,0,0,0,1,2,1]	sum 82 [0,0,0,1,2,5,3]	sum 42 [0,0,0,4,6,8,2]
+E:8838	answered	200	stop:combos:3:275 75	miss 14	stop:combos:3:275 75	miss 14
+E:8843	answered	200	sum 25 [4,8,2,2]	sum 11 [12,24,6,0]	sum 24 [4,8,2,2]	sum 11 [12,24,6,0]
+E:8844	answered	200	stop:combos:2:345 57	miss 6	stop:combos:2:345 57	miss 6
+E:8848	answered	200	stop:combos:3:3704 176	miss 20	stop:combos:3:3704 176	miss 20
+E:8861	answered	200	sum 36 [480,0,160,560,960]	sum 14 [384,0,128,448,768]	sum 36 [480,0,160,560,960]	sum 14 [384,0,128,448,768]
+E:8867	answered	200	stop:combos:2:295 48	miss 15	stop:combos:2:295 48	miss 15
+E:8941	answered	200	sum 30 [36,0,0,18,0,18,18]	sum 23 [6,0,0,3,0,3,3]	sum 30 [36,0,0,18,0,18,18]	sum 22 [4,0,0,0,3,2,0]
+E:8954	open	200	stop:combos:2:273 49	miss 65	stop:combos:2:273 49	miss 65
+E:8962	answered	200	sum 18 [32,24,0,64,0,40]	sum 13 [32,24,0,64,0,40]	sum 17 [2,4,0,4,0,0]	sum 12 [2,4,0,4,0,0]
+E:8988	answered	200	stop:combos:2:263 42	miss 7	stop:combos:2:263 42	miss 7
+E:8998	open	200	sum 33 [8,0,8,0,0,8]	sum 17 [10,2,14,0,0,10]	sum 33 [8,0,8,0,0,8]	sum 16 [2,0,2,0,0,2]
+E:9043	answered	200	sum 91 [0,8,0,0,0,12,4]	sum 47 [0,16,0,0,0,24,8]	sum 54 [4,4,0,0,4,8,0]	sum 46 [4,0,0,0,2,4,2]
+E:9045	open	200	sum 12 [4,1,6,4]	sum 12 [4,1,6,4]	sum 11 [1,0,1,1]	sum 11 [1,0,1,1]
+E:9054	answered	200	sum 62 [2,0,0,4,4]	sum 17 [4,0,0,8,8]	sum 21 [2,0,0,4,4]	sum 16 [2,0,1,0,1]
+E:9057	answered	200	stop:combos:2:202 37	sum 127 [6,0,21,18,9,15,0]	sum 37 [0,0,1,1,0,1,0]	sum 126 [2,0,1,0,0,5,9]
+E:9111	answered	200	sum 19 [0,1,2,1,0]	sum 14 [2,0,4,4,0]	sum 19 [0,1,2,1,0]	sum 14 [2,0,4,4,0]
+E:9137	open	200	stop:combos:3:1803 120	stop:combos:4:500 94	stop:combos:3:1803 120	sum 94 [0,2,0,4,3,0,0]
+E:9153	open	200	stop:combos:3:902 170	sum 173 [36,0,0,0,24,0,48]	sum 170 [0,3,6,0,8,0,7]	sum 172 [8,2,0,0,12,0,6]
+E:9162	answered	200	stop:combos:3:269 86	miss 159	stop:combos:3:269 86	miss 159
+E:9195	open	200	sum 58 [16,48,16,48,0]	sum 14 [0,4,2,6,0]	sum 57 [0,8,4,4,0]	sum 8 [0,4,2,6,0]
+E:9219	open	200	stop:combos:3:360 197	sum 50 [4,0,0,4,0,4]	sum 37 [2,0,0,2,0,1]	sum 25 [2,1,0,0,2,0]
+E:9233	open	200	sum 23 [1,0,1,1]	sum 13 [4,0,4,4]	sum 16 [1,0,1,1]	sum 13 [4,0,4,4]
+E:9243	answered	200	sum 17 [4,0,2,0,2]	sum 9 [2,0,1,0,1]	sum 17 [4,0,2,0,2]	sum 9 [2,0,1,0,1]
+E:9246	open	200	sum 27 [4,0,4,3,2]	sum 14 [8,0,8,6,4]	sum 27 [4,0,4,3,2]	sum 14 [8,0,8,6,4]
+E:9254	open	200	sum 33 [2,0,0,2,0,2]	sum 17 [1,0,0,1,0,1]	sum 13 [2,0,0,2,0,2]	sum 9 [1,0,0,1,0,1]
+E:9267	open	200	sum 71 [0,9,2,1,1,6]	sum 141 [1,8,0,2,2,4]	sum 30 [0,2,0,1,0,2]	sum 140 [1,8,0,2,2,4]
+E:9313	answered	200	stop:combos:3:221 125	miss 9	stop:combos:3:221 125	miss 9
+E:9334	answered	200	stop:combos:3:1176 114	miss 0	stop:combos:3:1176 114	miss 0
+E:9336	answered	200	stop:combos:3:212 64	miss 10	stop:combos:3:212 64	miss 10
+E:9359	open	200	stop:combos:3:1749 129	sum 25 [12,8,8,14,16]	sum 30 [4,0,0,6,8]	sum 24 [8,0,0,8,8]
+E:9382	open	200	stop:combos:3:539 77	sum 20 [24,24,0,0,24]	sum 21 [1,1,0,0,1]	sum 14 [12,18,0,24,6]
+E:9384	open	200	stop:combos:3:313 83	sum 86 [4,8,0,0,6]	sum 83 [20,40,0,0,30]	sum 85 [4,8,0,0,6]
+E:9389	open	200	stop:combos:3:1236 147	stop:combos:3:218 58	stop:combos:3:1236 147	stop:combos:3:218 58
+E:9395	open	200	stop:combos:3:1454 112	miss 160	stop:combos:3:1454 112	miss 160
+E:9418	answered	200	stop:combos:2:465 57	miss 20	stop:combos:2:465 57	miss 20
+E:9425	answered	200	stop:combos:3:1336 176	miss 25	stop:combos:3:1336 176	miss 25
+E:9428	open	200	sum 62 [18,12,8,2,0]	sum 17 [9,6,4,1,0]	sum 61 [18,12,8,2,0]	sum 17 [9,6,4,1,0]
+E:9431	open	200	sum 45 [0,64,48,48,64,0]	sum 18 [0,8,6,6,8,0]	sum 44 [0,12,10,8,12,0]	sum 18 [0,8,6,6,8,0]
+E:9448	open	200	stop:combos:3:300 60	sum 19 [16,32,40,0,36]	stop:combos:3:300 60	sum 19 [16,32,40,0,36]
+E:9469	answered	200	sum 22 [6,24,36,0,24]	sum 13 [54,96,84,0,36]	sum 21 [0,2,3,0,2]	sum 12 [0,4,8,0,6]
+E:9479	open	200	sum 125 [0,6,8,4,0,0]	sum 67 [0,12,16,8,0,0]	sum 34 [0,6,8,4,0,0]	sum 66 [0,12,16,8,0,0]
+E:9484	open	200	stop:combos:3:203 118	sum 26 [64,0,608,288,64,448,0]	stop:combos:3:203 118	sum 18 [0,0,32,16,8,16,0]
+E:9493	answered	200	sum 59 [4,4,0,0,4,0]	sum 53 [2,0,0,4,2,4]	sum 58 [8,4,0,8,8,0]	sum 16 [2,2,0,0,2,0]
+E:9498	open	200	stop:combos:2:240 42	sum 122 [8,88,16,0,0,64]	sum 42 [0,16,4,0,0,12]	sum 121 [0,16,4,0,0,12]
+E:9518	answered	200	sum 82 [0,4,0,10,8]	sum 18 [0,4,0,10,8]	sum 20 [0,1,0,4,2]	sum 17 [0,4,0,10,8]
+E:9530	answered	200	stop:combos:3:2977 164	miss 34	stop:combos:3:2977 164	miss 34
+E:9547	answered	200	stop:combos:3:243 144	miss 24	stop:combos:3:243 144	miss 24
+E:9561	open	200	sum 24 [2,0,0,2,0,2]	sum 18 [1,0,0,1,0,1]	sum 23 [2,0,0,2,0,2]	sum 17 [1,0,0,1,0,1]
+E:9568	open	200	sum 68 [6,6,0,12,0,12,0]	sum 76 [8,12,0,8,0,6,0]	sum 39 [6,0,0,12,0,12,0]	sum 75 [8,12,0,8,0,6,0]
+E:9574	answered	200	sum 35 [0,6,3,2,4]	sum 20 [0,4,3,0,2]	sum 34 [0,6,2,0,4]	sum 13 [0,4,3,0,2]
+E:9597	open	200	sum 85 [72,24,84,0,72]	sum 14 [144,48,168,0,144]	sum 30 [12,0,10,0,4]	sum 13 [6,0,4,0,4]
+E:9607	answered	200	sum 24 [0,0,0,4,6,0,8]	sum 20 [0,0,0,4,8,2,12]	sum 13 [0,0,0,1,2,0,2]	sum 19 [0,0,0,2,3,0,4]
+E:9634	answered	200	stop:combos:3:452 81	miss 18	stop:combos:3:452 81	miss 18
+E:9661	open	200	sum 147 [512,0,0,256,384]	sum 23 [16,0,0,8,12]	sum 21 [8,0,0,8,4]	sum 22 [4,0,0,4,4]
+E:9662	answered	200	stop:combos:2:742 76	stop:combos:0:201 200	stop:combos:2:742 76	stop:combos:0:201 200
+E:9663	open	200	sum 16 [4,20,40,0,28,0,0]	sum 15 [6,30,60,0,42,0,0]	sum 15 [0,0,4,0,2,2,0]	sum 14 [3,6,3,0,3,0,0]
+E:9672	answered	200	stop:combos:3:276 154	miss 57	stop:combos:3:276 154	miss 57
+E:9684	open	200	sum 26 [24,0,32,4,16,0]	sum 14 [12,0,16,0,8,0]	sum 26 [24,0,32,4,16,0]	sum 13 [12,0,16,4,8,0]
+E:9715	answered	200	stop:combos:3:522 78	miss 6	stop:combos:3:522 78	miss 6
+E:9734	open	200	sum 49 [0,0,2,4,0,6,0]	sum 16 [0,0,0,4,2,5,2]	sum 48 [0,0,2,4,0,6,0]	sum 16 [0,0,0,4,2,5,2]
+E:9736	open	200	sum 66 [72,18,0,36,0,18]	sum 35 [144,36,0,72,0,36]	sum 66 [72,18,0,36,0,18]	sum 35 [144,36,0,72,0,36]
+E:9746	open	200	stop:combos:3:979 82	sum 129 [168,108,84,0,96,84]	sum 82 [4,8,0,0,0,6]	sum 16 [2,4,0,0,0,3]
+E:9761	answered	200	stop:combos:3:613 121	miss 75	stop:combos:3:613 121	miss 75
+E:9774	open	200	stop:combos:3:587 179	sum 141 [0,0,0,2,0,2,1]	sum 41 [0,0,0,2,0,2,1]	sum 26 [0,0,2,0,0,4,2]
+E:9780	open	200	stop:combos:3:283 63	miss 49	stop:combos:3:283 63	miss 49
+E:9817	open	200	stop:combos:3:220 52	stop:combos:3:279 54	sum 22 [12,6,0,0,12,0]	sum 54 [12,6,0,0,12,0]
+E:9824	answered	200	stop:combos:3:1400 164	miss 18	stop:combos:3:1400 164	miss 18
+E:9831	answered	200	sum 23 [84,72,144,120,0]	sum 23 [84,72,144,120,0]	sum 22 [0,0,4,2,3]	sum 22 [0,0,4,2,3]
+E:9834	open	200	stop:combos:2:381 56	sum 155 [6,8,0,2,0,0,0]	sum 56 [3,4,0,1,0,0,0]	sum 33 [4,0,0,4,4,0,0]
+E:9836	open	200	stop:combos:3:1461 117	sum 27 [0,64,16,48,80,0,24]	stop:combos:3:1461 117	sum 18 [0,4,0,2,4,0,2]
+E:9837	open	200	sum 77 [4,1,4,1]	sum 28 [6,3,6,3]	sum 28 [4,1,4,1]	sum 18 [2,1,1,0]
+E:9852	open	200	sum 185 [0,1,2,0,0,0,4]	sum 90 [1,3,2,0,0,0,6]	sum 105 [0,1,4,0,0,0,6]	sum 90 [1,3,2,0,0,0,6]
+E:9858	answered	200	stop:combos:3:450 90	miss 16	stop:combos:3:450 90	miss 16
+E:9890	open	200	stop:combos:3:3005 155	stop:combos:2:784 82	sum 35 [0,4,2,4,0,2,0]	sum 82 [0,2,1,2,0,1,0]
+E:9912	open	200	stop:combos:2:311 51	sum 66 [3,0,0,2,6,0,4]	stop:combos:2:311 51	sum 29 [1,0,0,0,2,0,2]
+E:9920	answered	200	sum 82 [2,0,12,0,4,2,0]	sum 47 [12,4,24,0,8,0,0]	sum 81 [0,0,3,0,1,1,0]	sum 47 [12,4,24,0,8,0,0]
+E:9938	open	200	sum 99 [0,0,0,0,4,4,2]	sum 43 [0,0,0,0,4,4,2]	sum 26 [0,0,0,0,4,4,2]	sum 18 [0,0,2,0,4,3,0]
+E:9952	open	200	stop:combos:3:456 93	sum 52 [4,4,0,2,0,0,0]	sum 27 [2,2,0,1,0,0,0]	sum 25 [4,4,0,2,0,0,0]
+E:9976	open	200	stop:combos:3:908 98	sum 145 [0,2,2,1,0,1]	sum 26 [2,0,0,0,2,2]	sum 40 [4,0,0,2,4,2]
+E:17	answered	500	sum 58 [2,2,0,0,0,2]	sum 54 [4,4,0,0,0,4]	sum 57 [2,2,0,2,0,0]	sum 53 [4,4,0,0,0,4]
+E:45	answered	500	stop:combos:3:1036 380	miss 50	stop:combos:3:1036 380	miss 50
+E:94	answered	500	sum 81 [4,12,12,10,0]	sum 23 [16,48,48,40,0]	sum 24 [2,6,0,2,0]	sum 10 [8,12,0,8,0]
+E:127	answered	500	sum 15 [2,4,0,6,0,3,0]	sum 12 [4,8,0,12,0,6,0]	sum 15 [2,4,0,6,0,3,0]	sum 12 [4,8,0,12,0,6,0]
+E:172	open	500	sum 164 [1,1,2,0,0,0,2]	sum 31 [36,36,72,0,0,0,72]	sum 163 [1,1,2,0,0,0,2]	sum 30 [36,36,72,0,0,0,72]
+E:173	open	500	sum 32 [0,2,4,0,4]	sum 15 [0,12,24,0,24]	sum 32 [0,2,4,0,4]	sum 15 [0,12,24,0,24]
+E:175	open	500	stop:combos:3:2210 119	sum 289 [0,420,280,336,196,308]	sum 28 [0,4,0,1,0,2]	sum 20 [0,2,0,1,0,2]
+E:176	open	500	sum 117 [9216,156672,59904,103680,124416,23040]	sum 21 [0,4992,1728,2976,4032,576]	sum 116 [0,448,192,304,384,96]	sum 20 [0,80,24,44,72,24]
+E:196	open	500	stop:combos:3:535 70	sum 24 [0,64,32,16,0,96]	stop:combos:3:535 70	sum 17 [0,24,12,16,0,16]
+E:210	answered	500	sum 43 [0,96,60,48,120,0,0]	sum 43 [0,96,60,48,120,0,0]	sum 42 [0,8,2,0,12,0,0]	sum 42 [0,8,2,0,12,0,0]
+E:218	open	500	sum 116 [0,4,2,0,0,4,0]	sum 22 [0,4,2,0,0,6,0]	sum 115 [4,8,0,0,0,6,0]	sum 22 [0,4,2,0,0,6,0]
+E:231	answered	500	stop:combos:3:504 70	stop:combos:1:565 69	stop:combos:3:504 70	stop:combos:1:565 69
+E:234	open	500	stop:combos:3:2047 287	sum 73 [0,448,736,128,64,0,96]	sum 47 [0,2,4,0,2,0,0]	sum 26 [0,4,8,0,4,0,0]
+E:255	answered	500	stop:combos:3:4660 191	miss 21	stop:combos:3:4660 191	miss 21
+E:301	answered	500	sum 122 [2,1,2,4,0]	sum 12 [10,5,10,20,0]	sum 44 [2,1,2,4,0]	sum 7 [1,0,1,2,0]
+E:336	answered	500	sum 28 [0,16,24,16,0]	sum 21 [0,8,12,8,0]	sum 28 [0,16,24,16,0]	sum 21 [0,8,12,8,0]
+E:342	open	500	stop:combos:3:622 76	sum 19 [0,0,2,4,0,4]	sum 76 [0,0,2,4,0,4]	sum 13 [0,0,2,4,0,4]
+E:346	open	500	sum 26 [2,4,4,0,0]	sum 19 [0,12,8,4,0]	sum 13 [2,4,4,0,0]	sum 10 [2,4,4,0,0]
+E:352	open	500	sum 252 [0,8,0,0,8,16]	sum 176 [0,2,0,0,2,4]	sum 36 [0,8,0,0,8,16]	sum 16 [0,2,0,0,2,4]
+E:356	answered	500	sum 77 [2,0,0,8,8,4]	sum 26 [48,0,16,0,48,32]	sum 46 [2,0,0,8,8,4]	sum 13 [2,0,0,0,4,4]
+E:377	answered	500	sum 18 [4,0,2,1]	sum 10 [8,0,4,2]	sum 18 [4,0,2,1]	sum 10 [8,0,4,2]
+E:383	answered	500	stop:combos:3:3213 197	miss 0	stop:combos:3:3213 197	miss 0
+E:390	answered	500	sum 16 [32,0,8,0,24,16]	sum 11 [16,0,4,0,12,8]	sum 16 [32,0,8,0,24,16]	sum 11 [16,0,4,0,12,8]
+E:397	answered	500	stop:combos:3:991 91	miss 26	stop:combos:3:991 91	miss 26
+E:416	answered	500	sum 128 [0,0,6,12,0,12]	sum 31 [0,0,1,2,0,2]	sum 128 [0,0,6,12,0,12]	sum 14 [0,0,1,2,0,2]
+E:420	answered	500	sum 25 [0,2,3,0,1,0]	sum 17 [0,4,6,0,2,0]	sum 25 [0,2,3,0,1,0]	sum 17 [0,4,6,0,2,0]
+E:439	answered	500	stop:combos:3:1692 306	miss 31	stop:combos:3:1692 306	miss 31
+E:445	answered	500	stop:combos:3:673 75	miss 5	stop:combos:3:673 75	miss 5
+E:451	answered	500	sum 99 [0,4,0,1,0,2,0]	sum 19 [0,4,0,1,0,2,0]	sum 98 [0,4,8,1,0,2,0]	sum 8 [0,4,0,1,0,2,0]
+E:459	open	500	sum 208 [0,6,2,3,0,2]	sum 24 [0,8,0,12,0,8]	sum 52 [0,4,0,6,0,4]	sum 11 [0,2,0,4,0,4]
+E:463	answered	500	stop:combos:3:794 146	stop:combos:4:610 97	stop:combos:3:794 146	stop:combos:4:610 97
+E:482	answered	500	sum 41 [0,4,8,0,0,8]	sum 14 [0,2,4,0,0,4]	sum 41 [0,4,8,0,0,8]	sum 13 [0,2,4,0,0,4]
+E:496	answered	500	stop:combos:3:1284 254	miss 6	stop:combos:3:1284 254	miss 6
+E:517	open	500	sum 86 [36,0,0,36,0,72,72]	sum 63 [2,0,0,0,0,12,8]	sum 85 [2,0,0,0,0,12,8]	sum 63 [2,0,0,0,0,12,8]
+E:518	answered	500	sum 13 [0,8,2,0,4,0]	sum 13 [0,8,2,0,4,0]	sum 12 [2,2,0,0,2,0]	sum 12 [2,2,0,0,2,0]
+E:560	open	500	stop:combos:3:897 148	sum 25 [0,6,2,0,0,2,0]	sum 36 [0,4,2,0,0,2,0]	sum 9 [0,4,2,0,0,2,0]
+E:582	answered	500	stop:combos:3:6496 224	miss 0	stop:combos:3:6496 224	miss 0
+E:588	open	500	sum 218 [1,0,2,0,2,2,0]	sum 123 [60,8,16,0,80,0,0]	sum 217 [1,0,2,0,2,2,0]	sum 122 [14,4,0,0,24,0,8]
+E:590	open	500	stop:combos:3:2784 188	miss 5	stop:combos:3:2784 188	miss 5
+E:611	open	500	stop:combos:3:6924 204	stop:combos:3:1927 121	sum 204 [28,32,24,16,0,0,0]	sum 121 [4,8,8,2,0,2,0]
+E:632	open	500	sum 17 [4,0,0,2,0,4]	sum 17 [4,0,0,2,0,4]	sum 10 [4,2,0,0,0,3]	sum 10 [4,2,0,0,0,3]
+E:633	answered	500	stop:combos:3:4768 208	miss 488	stop:combos:3:4768 208	miss 488
+E:637	open	500	sum 124 [0,0,4,4,0,6,0]	sum 111 [0,0,4,4,0,6,0]	sum 123 [0,12,12,8,0,18,4]	sum 110 [0,0,4,4,0,6,0]
+E:642	open	500	stop:combos:3:13803 287	miss 18	stop:combos:3:13803 287	miss 18
+E:647	answered	500	sum 23 [2,20,8,22,0]	sum 17 [1,10,4,11,0]	sum 22 [0,4,2,5,0]	sum 16 [0,2,1,2,0]
+E:657	answered	500	sum 21 [0,2,2,0,0,2]	sum 9 [0,1,1,0,0,1]	sum 20 [0,2,2,0,0,2]	sum 9 [0,1,1,0,0,1]
+E:671	open	500	sum 21 [3,9,9,6]	sum 20 [3,9,9,6]	sum 20 [3,3,5,2]	sum 19 [3,0,4,1]
+E:682	answered	500	stop:combos:3:4755 173	miss 4	stop:combos:3:4755 173	miss 4
+E:689	answered	500	sum 420 [128,128,0,96,0,192]	sum 44 [864,192,0,1152,0,960]	sum 419 [88,32,0,48,32,72]	sum 43 [12,24,6,0,0,24]
+E:690	open	500	stop:combos:3:7322 242	stop:combos:1:1320 137	sum 57 [0,1,2,0,0,2,0]	sum 137 [0,3,4,0,4,6,0]
+E:692	answered	500	sum 87 [18,0,54,0,36,36]	sum 170 [0,2,2,0,2,2]	sum 18 [0,0,8,0,6,4]	sum 169 [4,2,18,0,12,12]
+E:706	answered	500	stop:combos:3:4760 184	miss 0	stop:combos:3:4760 184	miss 0
+E:715	open	500	sum 24 [0,0,0,12,0,24,36]	sum 11 [0,0,0,12,0,24,36]	sum 23 [0,0,0,6,0,6,6]	sum 10 [0,0,0,6,0,6,6]
+E:775	open	500	stop:combos:3:666 72	sum 50 [440,400,0,100,320,700]	sum 72 [32,20,0,0,16,40]	sum 50 [440,400,0,100,320,700]
+E:822	open	500	stop:combos:3:18609 377	sum 157 [288,352,256,320,128,0,352]	sum 47 [0,2,4,0,4,0,4]	sum 20 [0,2,6,4,0,0,0]
+E:834	open	500	sum 20 [0,1,1,2,0]	sum 14 [0,1,1,2,0]	sum 12 [1,2,0,2,0]	sum 9 [1,1,0,1,0]
+E:835	answered	500	sum 43 [4,0,4,4,0]	sum 24 [7,4,2,0,1]	sum 43 [4,0,4,4,0]	sum 23 [7,4,2,0,1]
+E:841	answered	500	sum 265 [8,32,16,0,16,32,16]	sum 86 [0,68,16,0,40,104,72]	sum 264 [0,16,8,0,0,24,8]	sum 86 [0,68,16,0,40,104,72]
+E:850	answered	500	stop:combos:3:921 80	miss 234	stop:combos:3:921 80	miss 234
+E:853	answered	500	sum 22 [0,32,48,48,16]	sum 15 [0,8,12,12,4]	sum 21 [0,4,0,12,8]	sum 14 [2,1,4,0,0]
+E:860	open	500	stop:combos:2:688 86	miss 22	stop:combos:2:688 86	miss 22
+E:869	open	500	sum 411 [0,96,48,80,64,0]	sum 320 [0,24,12,20,16,0]	sum 410 [24,96,36,76,80,0]	sum 319 [0,24,12,20,16,0]
+E:896	open	500	sum 11 [0,2,2,2]	sum 7 [0,1,1,1]	sum 11 [0,2,2,2]	sum 7 [0,1,1,1]
+E:905	open	500	stop:combos:3:1543 115	miss 4	stop:combos:3:1543 115	miss 4
+E:926	open	500	miss 180	stop:combos:1:694 82	miss 180	stop:combos:1:694 82
+E:938	answered	500	stop:combos:3:515 75	miss 60	stop:combos:3:515 75	miss 60
+E:963	answered	500	sum 45 [0,0,3,1,1,0,1]	sum 30 [0,0,12,0,8,0,2]	sum 45 [0,0,3,1,1,0,1]	sum 29 [0,0,2,1,0,0,1]
+E:966	answered	500	stop:combos:2:525 57	miss 6	stop:combos:2:525 57	miss 6
+E:991	open	500	sum 52 [0,110,100,55,35,0,70]	sum 52 [0,110,100,55,35,0,70]	sum 51 [0,2,3,0,0,0,2]	sum 51 [0,2,3,0,0,0,2]
+E:995	open	500	sum 270 [0,0,0,8,24,20,0]	sum 24 [0,0,0,12,36,30,0]	sum 269 [4,0,4,16,44,44,0]	sum 24 [0,0,0,12,36,30,0]
+E:1005	answered	500	sum 33 [4,0,0,8,0,0,4]	sum 30 [2,0,0,4,0,0,2]	sum 32 [1,0,0,2,0,0,2]	sum 29 [1,0,0,2,2,0,0]
+E:1008	answered	500	sum 34 [48,72,0,0,0,24,0]	sum 34 [48,72,0,0,0,24,0]	sum 33 [4,16,0,0,0,12,0]	sum 33 [4,16,0,0,0,12,0]
+E:1019	answered	500	stop:combos:3:2141 135	miss 114	stop:combos:3:2141 135	miss 114
+E:1039	open	500	sum 15 [1,2,0,1]	sum 8 [2,4,2,2]	sum 6 [0,4,2,2]	sum 5 [1,2,0,1]
+E:1042	answered	500	stop:combos:2:535 60	miss 31	stop:combos:2:535 60	miss 31
+E:1054	answered	500	stop:combos:3:1505 128	miss 54	stop:combos:3:1505 128	miss 54
+E:1067	answered	500	stop:combos:3:2654 134	miss 85	stop:combos:3:2654 134	miss 85
+E:1069	open	500	sum 189 [0,2,0,2,2,0]	sum 74 [4,4,0,8,12,0]	sum 48 [2,4,0,4,4,0]	sum 12 [0,0,0,3,1,2]
+E:1077	open	500	sum 91 [2,0,2,0,0,2,2]	sum 24 [4,0,4,2,0,0,4]	sum 23 [4,0,4,2,0,0,4]	sum 16 [4,0,4,2,0,0,4]
+E:1082	open	500	sum 110 [64,96,96,0,0,32]	sum 14 [8,12,12,0,0,4]	sum 109 [12,16,16,0,0,4]	sum 13 [8,12,12,0,0,4]
+E:1091	answered	500	sum 43 [4,0,2,0,4,0,0]	sum 22 [2,0,1,0,2,0,0]	sum 43 [4,0,2,0,4,0,0]	sum 22 [2,0,1,0,2,0,0]
+E:1102	answered	500	sum 45 [0,4,8,0,4,0]	sum 21 [0,2,4,0,2,0]	sum 45 [0,4,8,0,4,0]	sum 21 [0,2,4,0,2,0]
+E:1169	open	500	sum 167 [0,104,0,8,48,32]	sum 78 [0,26,0,2,12,8]	sum 167 [0,104,0,8,48,32]	sum 78 [0,26,0,2,12,8]
+E:1171	open	500	sum 138 [8,8,0,16,8]	sum 20 [16,24,0,32,8]	sum 137 [8,8,0,16,8]	sum 20 [16,24,0,32,8]
+E:1178	answered	500	sum 187 [2,2,0,0,6,6,8]	sum 27 [2,4,0,0,8,8,8]	sum 186 [2,2,0,0,6,6,8]	sum 27 [2,4,0,0,8,8,8]
+E:1190	answered	500	sum 88 [0,2,4,0,0,2]	sum 59 [0,1,2,0,0,1]	sum 87 [0,4,6,0,2,2]	sum 18 [2,3,3,0,1,0]
+E:1217	answered	500	sum 31 [10,16,2,0,0,0,2]	sum 14 [1,2,0,0,0,0,1]	sum 30 [1,2,0,0,0,0,1]	sum 14 [1,2,0,0,0,0,1]
+E:1221	answered	500	sum 23 [0,0,2,1,2,0]	sum 15 [1,0,1,0,2,0]	sum 14 [1,0,1,0,2,0]	sum 10 [1,0,1,0,1,0]
+E:1226	open	500	stop:combos:3:566 71	sum 96 [0,216,0,120,24,540,408]	stop:combos:3:566 71	sum 96 [0,216,0,120,24,540,408]
+E:1229	answered	500	sum 77 [0,4,0,0,0,2,4]	sum 54 [0,4,0,0,0,2,4]	sum 76 [0,4,4,0,0,2,8]	sum 54 [0,4,0,0,0,2,4]
+E:1240	answered	500	sum 15 [8,2,4,2]	sum 12 [8,0,8,4]	sum 14 [2,1,4,0]	sum 11 [1,2,2,0]
+E:1246	open	500	sum 78 [2,0,0,2,2]	sum 18 [2,0,0,2,2]	sum 32 [4,8,12,16,0]	sum 17 [2,0,0,2,2]
+E:1250	answered	500	sum 18 [0,8,0,20,24,36,0]	sum 14 [0,4,0,10,12,18,0]	sum 18 [0,8,0,20,24,36,0]	sum 14 [0,4,0,10,12,18,0]
+E:1253	open	500	stop:combos:3:2029 139	stop:combos:2:1799 134	sum 139 [16,8,24,24,0,32,0]	sum 134 [12,0,0,10,6,0,8]
+E:1265	answered	500	stop:combos:3:1100 110	miss 0	stop:combos:3:1100 110	miss 0
+E:1287	answered	500	stop:combos:3:8160 222	stop:combos:1:1130 104	sum 222 [4,0,0,4,8,2,0]	sum 26 [4,0,2,0,0,4,0]
+E:1291	open	500	stop:combos:3:17301 351	miss 260	stop:combos:3:17301 351	miss 260
+E:1292	open	500	sum 76 [0,1,2,0,3,0]	sum 9 [0,4,8,0,12,0]	sum 46 [0,1,2,0,3,0]	sum 8 [0,4,8,0,12,0]
+E:1326	open	500	sum 44 [12,4,0,0,12,32,4]	sum 18 [12,4,0,0,12,32,4]	sum 19 [2,0,0,0,2,4,0]	sum 17 [2,2,0,0,4,8,0]
+E:1332	answered	500	sum 33 [2,1,2,0,0,0,0]	sum 33 [4,2,4,0,0,0,0]	sum 32 [2,1,2,0,0,0,0]	sum 32 [4,2,4,0,0,0,0]
+E:1345	answered	500	sum 17 [0,0,4,4,4]	sum 10 [0,0,4,4,4]	sum 16 [0,0,4,4,4]	sum 9 [0,4,0,12,16]
+E:1362	answered	500	sum 218 [2,4,2,0,0]	sum 36 [2,2,0,0,4]	sum 55 [1,1,0,0,2]	sum 17 [0,2,1,0,1]
+E:1366	answered	500	sum 31 [4,0,0,2,0,4,8]	sum 29 [1,0,3,0,0,0,2]	sum 30 [4,0,0,2,0,4,8]	sum 29 [1,0,3,0,0,0,2]
+E:1395	answered	500	stop:combos:3:527 100	miss 19	stop:combos:3:527 100	miss 19
+E:1422	open	500	stop:combos:3:20312 344	sum 486 [0,54720,80640,23040,164160,72000,146880]	sum 44 [0,0,2,0,6,4,6]	sum 485 [0,216,0,384,216,264,456]
+E:1432	open	500	sum 52 [2,3,4,0,0]	sum 12 [4,6,8,0,0]	sum 18 [2,3,4,0,0]	sum 8 [4,6,8,0,0]
+E:1435	open	500	sum 30 [240,1440,720,0,1920]	sum 18 [0,10,4,0,12]	sum 17 [0,10,4,0,12]	sum 18 [0,10,4,0,12]
+E:1436	open	500	sum 201 [0,48,16,16,32,32]	sum 34 [0,128,0,32,32,64]	sum 30 [4,12,0,0,6,4]	sum 21 [0,48,0,32,40,16]
+E:1447	open	500	stop:combos:3:3993 171	sum 189 [0,6,4,4,0,0,4]	sum 171 [16,36,16,0,0,24,24]	sum 48 [0,6,4,4,0,0,4]
+E:1471	answered	500	stop:combos:3:616 136	miss 332	stop:combos:3:616 136	miss 332
+E:1505	open	500	sum 92 [48,0,64,48,80,0]	sum 36 [36,0,48,36,60,0]	sum 29 [4,0,4,3,6,0]	sum 36 [36,0,48,36,60,0]
+E:1528	open	500	stop:combos:3:4466 194	stop:combos:2:1142 98	stop:combos:3:4466 194	stop:combos:2:1142 98
+E:1551	open	500	sum 274 [32,16,96,48,0,128,0]	sum 24 [4,0,24,8,0,40,0]	sum 93 [4,0,24,8,0,40,0]	sum 23 [0,0,6,4,0,8,0]
+E:1559	open	500	stop:combos:3:5830 291	sum 48 [1,0,1,0,1,0,0]	sum 60 [10,8,6,0,0,0,0]	sum 19 [1,0,1,0,1,0,0]
+E:1566	open	500	sum 162 [704,1056,2816,0,1232]	sum 24 [64,96,256,0,112]	sum 161 [4,0,16,0,4]	sum 17 [4,0,4,0,4]
+E:1592	open	500	sum 233 [12,0,0,0,12,0,6]	sum 430 [4,0,0,0,4,0,2]	sum 35 [1,0,0,3,2,0,0]	sum 28 [0,0,0,2,1,1,0]
+E:1628	answered	500	stop:combos:3:508 154	miss 19	stop:combos:3:508 154	miss 19
+E:1683	answered	500	stop:combos:3:6711 199	stop:combos:0:918 82	stop:combos:3:6711 199	stop:combos:0:918 82
+E:1689	open	500	sum 107 [36,24,32,0,8,0]	sum 50 [72,48,64,0,16,0]	sum 46 [10,4,8,0,4,0]	sum 49 [16,4,12,0,8,0]
+E:1703	answered	500	stop:combos:3:15369 383	stop:combos:4:1540 133	stop:combos:3:15369 383	sum 133 [0,0,0,2,4,0,2]
+E:1725	open	500	sum 244 [0,2,0,0,6,4,0]	sum 29 [32,24,0,0,8,16,0]	sum 48 [0,2,0,0,6,4,0]	sum 28 [2,2,0,0,0,2,0]
+E:1729	answered	500	sum 26 [0,6,0,12,12,0]	sum 21 [0,2,0,4,4,0]	sum 25 [0,6,0,12,12,0]	sum 20 [2,0,0,4,6,0]
+E:1735	answered	500	stop:combos:2:680 64	miss 8	stop:combos:2:680 64	miss 8
+E:1749	open	500	stop:combos:2:550 64	miss 40	stop:combos:2:550 64	miss 40
+E:1753	open	500	sum 24 [12,16,0,4]	sum 15 [36,48,0,12]	sum 23 [40,32,16,24]	sum 8 [10,8,0,6]
+E:1756	open	500	sum 35 [1,6,3,0,0,1,0]	sum 20 [0,15,8,0,1,3,0]	sum 23 [1,6,3,0,0,1,0]	sum 13 [0,3,2,0,0,1,0]
+E:1759	answered	500	sum 52 [0,0,0,2,2,4,0]	sum 32 [0,0,0,4,4,8,0]	sum 51 [0,0,2,2,0,1,0]	sum 31 [0,0,2,2,0,1,0]
+E:1780	answered	500	stop:combos:3:533 288	miss 16	stop:combos:3:533 288	miss 16
+E:1796	answered	500	sum 115 [16,48,336,416,144,0]	sum 53 [0,2,18,24,12,2]	sum 67 [0,2,16,20,8,0]	sum 52 [0,2,10,10,4,0]
+E:1815	open	500	sum 107 [4,0,2,8,4,0]	sum 22 [24,0,8,40,16,0]	sum 15 [2,0,0,4,2,0]	sum 10 [6,0,0,8,4,0]
+E:1816	answered	500	sum 8 [6,4,2,1]	sum 7 [6,4,2,1]	sum 7 [2,2,1,0]	sum 6 [2,2,1,0]
+E:1824	open	500	stop:combos:3:2599 149	sum 75 [320,512,16,0,32,320,64]	sum 149 [8,20,0,4,4,14,0]	sum 74 [12,28,0,0,4,16,0]
+E:1834	open	500	stop:combos:3:2177 161	sum 126 [8,16,0,40,8,40,0]	sum 45 [0,0,0,1,0,4,2]	sum 20 [4,0,0,2,4,0,0]
+E:1838	answered	500	stop:combos:3:2861 298	miss 267	stop:combos:3:2861 298	miss 267
+E:1864	answered	500	stop:combos:3:808 86	miss 27	stop:combos:3:808 86	miss 27
+E:1885	answered	500	stop:combos:3:2539 134	miss 0	stop:combos:3:2539 134	miss 0
+E:1897	answered	500	stop:combos:3:2326 142	stop:combos:3:616 86	stop:combos:3:2326 142	sum 26 [4,0,0,4,0,8,0]
+E:1900	answered	500	sum 275 [16,16,8,0,16,24,0]	sum 20 [8,8,4,0,8,12,0]	sum 64 [16,32,16,0,16,40,0]	sum 14 [4,4,2,0,4,0,0]
+E:1912	open	500	sum 56 [2,4,0,0,4,0]	sum 14 [1,2,0,0,2,0]	sum 39 [2,4,0,0,4,0]	sum 13 [1,2,0,0,2,0]
+E:1952	open	500	stop:combos:3:1314 208	sum 24 [16,16,24,40,0,0]	sum 208 [0,4,2,3,0,0]	sum 10 [4,4,0,4,0,0]
+E:1974	answered	500	stop:combos:3:711 86	miss 3	stop:combos:3:711 86	miss 3
+E:1997	answered	500	stop:combos:3:2463 153	sum 141 [0,12,24,48,0,36,12]	sum 33 [0,4,4,0,0,4,2]	sum 140 [0,12,24,30,0,24,6]
+E:2037	answered	500	sum 177 [0,2,0,0,2,0,6]	sum 53 [2,0,0,0,4,0,6]	sum 56 [1,0,0,0,2,0,3]	sum 52 [2,0,0,0,4,0,6]
+E:2063	open	500	sum 19 [2,0,8,2,2]	sum 19 [2,0,8,2,2]	sum 8 [0,0,3,1,2]	sum 8 [0,0,3,1,2]
+E:2070	answered	500	stop:combos:3:1308 93	miss 6	stop:combos:3:1308 93	miss 6
+E:2077	answered	500	sum 36 [96,80,32,128]	sum 18 [24,24,0,24]	sum 9 [2,4,0,2]	sum 17 [4,8,0,4]
+E:2090	open	500	stop:combos:3:8568 248	miss 11	stop:combos:3:8568 248	miss 11
+E:2112	answered	500	stop:combos:3:34520 445	miss 51	stop:combos:3:34520 445	miss 51
+E:2171	open	500	sum 70 [8,0,4,2,0,2]	sum 59 [8,0,4,2,0,2]	sum 69 [12,0,8,6,4,6]	sum 58 [12,0,8,6,4,6]
+E:2199	open	500	sum 15 [16,8,12,8,12]	sum 13 [16,16,4,0,12]	sum 15 [16,8,12,8,12]	sum 13 [16,16,4,0,12]
+E:2208	answered	500	sum 15 [16,8,16,16]	sum 12 [2,0,4,4]	sum 8 [1,0,2,2]	sum 11 [2,4,0,4]
+E:2218	answered	500	stop:combos:3:596 240	miss 16	stop:combos:3:596 240	miss 16
+E:2224	open	500	sum 45 [0,2,0,2,0,2]	sum 38 [0,6,0,6,0,6]	sum 44 [0,2,0,2,0,2]	sum 37 [0,6,0,6,0,6]
+E:2246	open	500	sum 23 [2,4,2,0]	sum 12 [8,16,8,0]	sum 6 [2,4,2,0]	sum 11 [8,16,8,0]
+E:2263	answered	500	sum 25 [10,4,12,0]	sum 14 [4,4,8,4]	sum 24 [10,4,12,0]	sum 14 [4,4,8,4]
+E:2268	open	500	sum 492 [0,0,6,12,12,12,0]	sum 83 [1152,0,288,432,384,0,912]	sum 491 [0,0,6,12,12,12,0]	sum 26 [0,0,3,2,4,0,0]
+E:2272	open	500	stop:combos:3:14755 400	sum 29 [0,24,24,0,24,12,0]	sum 400 [0,2,2,0,2,0,0]	sum 16 [0,6,12,0,6,6,0]
+E:2277	open	500	sum 273 [0,3,1,0,0,5]	sum 48 [0,2,1,0,0,4]	sum 48 [1,4,1,0,0,8]	sum 20 [0,2,1,0,0,4]
+E:2278	answered	500	stop:combos:2:687 71	miss 5	stop:combos:2:687 71	miss 5
+E:2288	open	500	sum 16 [4,18,6,2]	sum 12 [1,7,3,1]	sum 9 [0,4,2,1]	sum 11 [0,4,2,1]
+E:2289	open	500	sum 55 [3,2,0,0,0,4]	sum 33 [2,1,0,1,0,2]	sum 12 [1,1,0,0,0,2]	sum 18 [1,1,0,0,0,2]
+E:2312	open	500	sum 24 [0,0,8,8,16]	sum 11 [0,0,2,2,4]	sum 23 [0,2,2,2,2]	sum 10 [0,0,2,1,2]
+E:2338	open	500	sum 88 [2,0,6,12,2,12]	sum 18 [2,0,0,5,0,4]	sum 87 [2,0,6,12,2,12]	sum 11 [2,0,0,5,0,4]
+E:2340	answered	500	sum 115 [12,0,0,12,16,0,4]	sum 47 [24,0,0,24,32,0,8]	sum 39 [2,0,0,2,4,0,0]	sum 46 [2,0,0,2,4,0,0]
+E:2346	answered	500	sum 23 [15,6,3,0,0]	sum 23 [15,6,3,0,0]	sum 22 [5,1,3,0,0]	sum 22 [5,1,3,0,0]
+E:2352	answered	500	sum 67 [0,96,0,24,48,0,96]	sum 54 [0,96,0,24,48,0,96]	sum 24 [0,12,0,0,0,6,12]	sum 53 [0,96,0,24,48,0,96]
+E:2369	answered	500	stop:combos:3:7496 276	miss 31	stop:combos:3:7496 276	miss 31
+E:2381	open	500	stop:combos:3:2127 127	sum 51 [16,0,88,96,16,0,48]	sum 37 [0,0,2,2,0,0,1]	sum 50 [0,0,8,8,0,0,4]
+E:2411	open	500	sum 53 [0,0,0,4,0,6,4]	sum 38 [0,4,0,0,4,4,0]	sum 25 [0,2,0,0,2,2,0]	sum 17 [0,4,0,0,4,4,0]
+E:2474	open	500	stop:combos:3:549 76	sum 123 [16,4,8,0,0,8,0]	sum 22 [8,0,0,2,0,12,0]	sum 42 [16,4,8,0,0,8,0]
+E:2476	open	500	stop:combos:3:28327 423	sum 348 [6,6,0,0,6,6,0]	sum 71 [0,10,2,0,5,4,0]	sum 62 [1,0,1,0,4,0,0]
+E:2481	open	500	sum 125 [6,7,9,4,6]	sum 50 [18,9,15,0,6]	sum 125 [6,7,9,4,6]	sum 49 [2,1,4,0,3]
+E:2488	open	500	sum 183 [6,10,10,8,0]	sum 29 [12,20,20,16,0]	sum 42 [1,2,1,1,0]	sum 29 [12,20,20,16,0]
+E:2489	open	500	sum 85 [3,0,3,6,9,0]	sum 16 [8,0,8,16,24,0]	sum 84 [3,0,3,6,9,0]	sum 15 [0,0,2,8,8,4]
+E:2531	open	500	sum 61 [8,8,16,8,8,0]	sum 29 [0,0,48,12,24,0]	sum 60 [12,0,12,8,4,0]	sum 14 [0,0,6,2,4,0]
+E:2562	open	500	sum 48 [24,36,18,0,6,6,0]	sum 16 [80,112,64,0,0,32,0]	sum 47 [6,8,4,0,0,3,0]	sum 16 [80,112,64,0,0,32,0]
+E:2582	open	500	sum 36 [0,3,3,3,0]	sum 6 [0,1,1,1,0]	sum 36 [0,3,3,3,0]	sum 5 [0,1,1,1,0]
+E:2592	answered	500	sum 130 [0,2,0,0,0,2,2]	sum 20 [0,1,0,0,0,1,1]	sum 129 [0,2,0,0,0,2,2]	sum 12 [0,1,0,0,0,1,1]
+E:2626	answered	500	sum 235 [1,1,1,0,0,0]	sum 43 [4,4,4,0,0,0]	sum 39 [1,1,1,0,0,0]	sum 15 [4,4,4,0,0,0]
+E:2633	open	500	sum 40 [0,0,4,0,2,8]	sum 16 [0,0,2,0,1,2]	sum 39 [0,8,16,0,16,16]	sum 9 [0,0,2,0,1,2]
+E:2653	answered	500	sum 119 [0,1,1,0,0,1]	sum 53 [0,1,2,0,0,3]	sum 20 [0,2,2,0,1,4]	sum 53 [0,1,2,0,0,3]
+E:2687	open	500	sum 124 [2,2,0,2]	sum 30 [2,2,0,2]	sum 123 [2,2,0,2]	sum 29 [4,6,0,8]
+E:2702	open	500	sum 238 [2,0,2,0,4,0,2]	sum 44 [1,0,0,2,3,0,3]	sum 45 [6,0,4,0,8,4,0]	sum 29 [1,0,0,2,3,0,3]
+E:2727	open	500	sum 40 [4,0,8,2,0,8,0]	sum 14 [8,0,28,10,0,34,0]	sum 40 [4,0,8,2,0,8,0]	sum 13 [2,0,2,0,0,1,0]
+E:2731	open	500	sum 88 [24,0,24,24,0,0]	sum 38 [4,0,4,4,0,0]	sum 88 [24,0,24,24,0,0]	sum 38 [4,0,4,4,0,0]
+E:2747	answered	500	sum 41 [4,0,4,0,4,0,0]	sum 13 [0,0,10,4,6,0,4]	sum 40 [4,0,4,0,4,0,0]	sum 12 [0,0,4,2,2,0,2]
+E:2752	open	500	stop:combos:3:529 74	sum 445 [0,0,0,0,1,2,2]	sum 26 [0,0,0,0,1,2,2]	sum 26 [0,0,0,0,1,2,2]
+E:2761	answered	500	stop:combos:3:746 98	miss 4	stop:combos:3:746 98	miss 4
+E:2807	answered	500	sum 113 [0,0,0,5,2,1]	sum 39 [0,0,0,5,2,1]	sum 40 [0,0,0,3,1,1]	sum 24 [0,0,0,3,1,1]
+E:2816	answered	500	stop:combos:3:1097 110	miss 7	stop:combos:3:1097 110	miss 7
+E:2821	open	500	sum 23 [4,0,0,0,4,0,2]	sum 9 [4,0,0,0,4,0,2]	sum 22 [2,0,0,0,2,0,2]	sum 8 [2,0,0,0,2,0,2]
+E:2823	open	500	sum 97 [0,12,4,12,0,0,8]	sum 25 [0,6,2,6,0,0,4]	sum 18 [0,2,0,1,0,0,2]	sum 18 [2,6,0,2,0,0,6]
+E:2826	answered	500	sum 11 [0,2,2,2,0]	sum 7 [0,1,1,1,0]	sum 11 [0,2,2,2,0]	sum 7 [0,1,1,1,0]
+E:2827	open	500	sum 73 [0,7,16,0,1,4]	sum 28 [0,14,32,0,2,8]	sum 72 [0,6,8,0,2,0]	sum 28 [0,14,32,0,2,8]
+E:2830	open	500	sum 88 [0,2688,2496,0,576,960,0]	sum 27 [240,1344,1248,240,48,720,0]	sum 87 [0,88,96,0,16,40,0]	sum 26 [0,36,32,0,12,20,0]
+E:2849	open	500	stop:combos:3:1780 133	sum 57 [0,12,8,8,0,0]	sum 29 [0,6,4,4,0,0]	sum 11 [0,2,0,2,4,0]
+E:2914	open	500	sum 31 [4,0,0,12,12,4]	sum 22 [4,0,0,12,12,4]	sum 10 [0,0,0,4,4,2]	sum 10 [0,0,0,4,4,2]
+E:2915	open	500	sum 14 [4,2,0,4]	sum 13 [6,4,0,4]	sum 9 [6,4,0,4]	sum 8 [6,4,0,4]
+E:2933	answered	500	sum 39 [0,8,4,0,0,6,0]	sum 19 [0,4,2,0,0,3,0]	sum 39 [0,8,4,0,0,6,0]	sum 19 [0,4,2,0,0,3,0]
+E:2960	open	500	sum 83 [8,12,0,0,4,0]	sum 15 [4,6,0,0,2,0]	sum 82 [200,180,0,60,100,0]	sum 15 [4,6,0,0,2,0]
+E:2985	answered	500	sum 43 [4,0,4,4,0]	sum 14 [16,0,16,16,0]	sum 42 [6,0,4,8,4]	sum 14 [16,0,16,16,0]
+E:3009	open	500	stop:combos:3:1678 118	sum 43 [2,0,5,0,1]	sum 33 [1,0,4,1,0]	sum 22 [1,0,4,1,0]
+E:3046	open	500	stop:combos:3:1032 87	sum 43 [0,0,4,2,6,0]	sum 27 [0,2,3,4,3,0]	sum 42 [0,8,8,8,8,8]
+E:3078	open	500	sum 44 [16,24,0,16]	sum 33 [2,4,0,4]	sum 10 [2,4,0,4]	sum 10 [2,4,0,4]
+E:3112	answered	500	sum 13 [0,5,0,1,3]	sum 11 [0,10,0,2,6]	sum 13 [0,5,0,1,3]	sum 10 [0,10,0,2,6]
+E:3122	answered	500	sum 19 [8,4,16,0,28]	sum 18 [80,40,160,0,280]	sum 19 [8,4,16,0,28]	sum 18 [80,40,160,0,280]
+E:3132	answered	500	sum 20 [2,8,0,4,0,0]	sum 17 [2,8,0,4,0,0]	sum 20 [2,8,0,4,0,0]	sum 16 [2,6,0,2,0,0]
+E:3182	answered	500	sum 49 [0,8,0,4,0,8,0]	sum 17 [0,4,0,2,0,4,0]	sum 49 [0,8,0,4,0,8,0]	sum 16 [0,4,0,2,0,4,0]
+E:3188	answered	500	sum 19 [0,2,1,3]	sum 7 [0,2,1,3]	sum 18 [0,2,1,2]	sum 7 [0,2,1,3]
+E:3202	answered	500	sum 30 [0,0,12,8,0,8]	sum 10 [0,0,3,2,0,2]	sum 30 [0,0,12,8,0,8]	sum 10 [0,0,3,2,0,2]
+E:3241	open	500	sum 161 [0,48,0,40,8,12]	sum 25 [0,6,0,4,0,2]	sum 68 [0,48,0,40,8,12]	sum 16 [0,6,0,4,0,2]
+E:3265	answered	500	sum 44 [24,16,8,16,64]	sum 27 [72,32,24,0,160]	sum 43 [2,0,4,4,6]	sum 26 [20,20,24,0,32]
+E:3267	open	500	sum 137 [0,0,0,4,0,2,2]	sum 105 [8,0,8,16,8,0,16]	sum 48 [2,0,0,2,0,1,2]	sum 24 [0,0,0,4,0,2,2]
+E:3271	open	500	sum 62 [16,48,8,24,0,0,56]	sum 101 [0,16,8,8,0,0,8]	sum 62 [16,48,8,24,0,0,56]	sum 34 [8,16,8,16,0,0,16]
+E:3288	open	500	stop:combos:3:9754 250	stop:combos:3:633 87	sum 42 [0,0,0,1,0,3,2]	sum 87 [0,0,0,2,0,6,4]
+E:3306	answered	500	sum 48 [2,6,0,0,0,2]	sum 34 [1,3,0,0,0,1]	sum 48 [2,6,0,0,0,2]	sum 34 [1,3,0,0,0,1]
+E:3316	open	500	sum 7 [4,0,2,4,12]	sum 7 [4,0,2,4,12]	sum 6 [2,0,0,2,4]	sum 6 [2,0,0,2,4]
+E:3323	open	500	stop:combos:3:5039 201	sum 46 [32,0,32,32,0,32]	sum 48 [0,0,8,4,0,8]	sum 21 [8,0,4,4,0,4]
+E:3325	answered	500	sum 25 [6,0,24,12]	sum 15 [1,0,4,2]	sum 14 [10,8,16,12]	sum 6 [1,0,4,2]
+E:3332	answered	500	stop:combos:3:1497 230	miss 31	stop:combos:3:1497 230	miss 31
+E:3353	open	500	sum 23 [12,0,0,8,2]	sum 21 [6,0,0,4,1]	sum 23 [12,0,0,8,2]	sum 21 [6,0,0,4,1]
+E:3358	answered	500	sum 402 [2,0,0,0,0,6,2]	sum 24 [0,0,2,0,0,6,2]	sum 401 [2,2,0,0,0,6,4]	sum 18 [2,0,0,0,0,6,2]
+E:3376	open	500	sum 95 [96,0,96,12,72,48]	sum 27 [400,48,464,0,384,224]	sum 94 [48,6,48,0,36,24]	sum 26 [4,12,20,0,0,8]
+E:3413	answered	500	sum 73 [0,0,0,0,3,2,2]	sum 68 [0,1,0,0,2,2,1]	sum 42 [0,0,0,0,3,2,2]	sum 67 [0,1,0,0,2,2,1]
+E:3416	answered	500	stop:combos:3:1062 126	miss 0	stop:combos:3:1062 126	miss 0
+E:3424	answered	500	sum 57 [80,0,0,16,32,0,96]	sum 24 [10,0,0,2,4,0,12]	sum 56 [16,0,0,8,4,0,24]	sum 24 [10,0,0,2,4,0,12]
+E:3427	open	500	sum 131 [0,12,18,6,0,8,16]	sum 67 [0,48,72,24,0,32,64]	sum 32 [4,8,0,0,0,8,0]	sum 22 [0,2,6,0,0,0,8]
+E:3443	open	500	sum 158 [48,24,32,0,0,16]	sum 54 [12,6,8,0,0,4]	sum 157 [48,24,32,0,0,16]	sum 53 [12,6,8,0,0,4]
+E:3456	answered	500	sum 45 [4,0,4,4]	sum 17 [12,4,10,0]	sum 44 [4,0,4,4]	sum 17 [12,4,10,0]
+E:3498	open	500	sum 166 [0,24,0,12,12,0,0]	sum 58 [0,576,0,288,768,0,480]	sum 165 [0,24,0,12,12,0,0]	sum 24 [0,16,0,12,12,0,8]
+E:3502	open	500	sum 19 [6,6,6,6]	sum 13 [1,1,1,1]	sum 18 [2,3,0,2]	sum 8 [1,1,0,1]
+E:3543	answered	500	sum 12 [4,4,4,0]	sum 8 [2,2,2,0]	sum 12 [4,4,4,0]	sum 8 [2,2,2,0]
+E:3566	open	500	sum 16 [2,0,4,4,6]	sum 10 [6,0,8,0,10]	sum 15 [2,0,4,4,6]	sum 10 [6,0,8,0,10]
+E:3598	answered	500	sum 114 [0,2,0,0,4,4,0]	sum 51 [0,1,0,0,2,2,0]	sum 114 [0,2,0,0,4,4,0]	sum 50 [0,1,0,0,2,2,0]
+E:3632	open	500	sum 387 [0,0,0,4,16,12]	sum 399 [0,0,48,144,144,96]	sum 28 [0,0,4,4,16,8]	sum 24 [0,0,0,1,2,2]
+E:3643	open	500	sum 499 [0,4,3,1,0,0,0]	sum 67 [2,0,0,6,0,6,8]	sum 66 [0,4,3,1,0,0,0]	sum 32 [2,0,0,6,0,6,8]
+E:3673	answered	500	sum 43 [0,8,4,4]	sum 19 [0,4,2,2]	sum 43 [0,8,4,4]	sum 10 [0,4,2,2]
+E:3697	open	500	stop:combos:3:15855 402	sum 34 [0,10,2,6,0,0,0]	sum 52 [0,5,1,3,0,0,0]	sum 33 [0,10,2,6,0,0,0]
+E:3729	answered	500	stop:combos:3:2970 210	miss 18	stop:combos:3:2970 210	miss 18
+E:3740	open	500	stop:combos:2:680 71	stop:combos:0:749 86	stop:combos:2:680 71	sum 86 [8,0,6,0,4,8,0]
+E:3744	answered	500	sum 95 [0,4,4,4,0]	sum 49 [16,56,64,40,0]	sum 28 [4,0,2,4,0]	sum 20 [4,0,2,3,0]
+E:3781	answered	500	stop:combos:3:12887 375	stop:combos:4:553 105	stop:combos:3:12887 375	stop:combos:4:553 105
+E:3804	open	500	sum 67 [1,0,0,2,1,0]	sum 15 [2,0,1,2,1,0]	sum 66 [1,0,0,2,1,0]	sum 9 [1,1,0,1,0,0]
+E:3817	answered	500	stop:combos:3:2164 134	miss 0	stop:combos:3:2164 134	miss 0
+E:3835	open	500	stop:combos:2:733 88	sum 102 [2,0,0,0,2,2,0]	sum 88 [2,0,0,0,2,2,0]	sum 36 [0,1,4,0,3,5,0]
+E:3852	answered	500	stop:combos:3:812 97	miss 50	stop:combos:3:812 97	miss 50
+E:3853	open	500	sum 347 [0,8,0,0,0,16,4]	sum 44 [0,2,0,0,0,4,1]	sum 191 [0,4,0,0,0,6,1]	sum 32 [0,2,0,0,0,4,1]
+E:3861	answered	500	sum 22 [12,8,8,8,32]	sum 11 [6,4,4,4,16]	sum 21 [1,0,2,0,4]	sum 11 [6,4,4,4,16]
+E:3886	open	500	stop:combos:3:742 278	sum 395 [0,2,4,14,0,4,12]	stop:combos:3:742 278	sum 394 [0,2,4,20,0,4,12]
+E:3910	open	500	sum 247 [16,0,0,24,0,16,64]	sum 41 [8,0,0,12,0,8,32]	sum 50 [4,2,0,3,0,0,6]	sum 40 [2,0,0,2,0,0,6]
+E:3918	answered	500	sum 198 [2,0,4,2,0,2]	sum 20 [2,0,4,2,0,2]	sum 47 [2,0,3,1,0,0]	sum 9 [1,0,2,1,0,0]
+E:3924	answered	500	stop:combos:2:710 70	miss 116	stop:combos:2:710 70	miss 116
+E:3925	answered	500	sum 98 [24,24,12,0,0,0]	sum 37 [32,80,64,0,0,0]	sum 97 [2,5,4,0,0,0]	sum 18 [4,4,2,0,0,0]
+E:3939	open	500	sum 54 [2,0,0,4,2]	sum 15 [1,0,0,2,1]	sum 54 [2,0,0,4,2]	sum 15 [1,0,0,2,1]
+E:3965	answered	500	sum 84 [2,4,0,0,0,2,0]	sum 18 [4,12,0,4,4,0,0]	sum 23 [1,2,0,0,2,0,0]	sum 17 [2,4,0,0,0,2,0]
+E:3977	open	500	sum 9 [12,0,0,8,8,0,0]	sum 9 [12,0,0,8,8,0,0]	sum 8 [4,0,0,2,4,0,0]	sum 8 [4,0,0,2,4,0,0]
+E:3985	open	500	sum 141 [52,0,28,32,44]	sum 141 [52,0,28,32,44]	sum 14 [4,0,4,0,4]	sum 14 [4,0,4,0,4]
+E:3991	answered	500	sum 335 [2,0,0,2,0,1,4]	sum 53 [8,0,4,12,12,0,24]	sum 334 [4,2,0,0,0,7,10]	sum 19 [0,0,2,0,6,0,4]
+E:4023	answered	500	sum 15 [12,8,0,8]	sum 9 [6,4,0,4]	sum 15 [12,8,0,8]	sum 8 [6,4,0,4]
+E:4042	open	500	stop:combos:3:1433 110	miss 55	stop:combos:3:1433 110	miss 55
+E:4048	open	500	stop:combos:3:6431 200	stop:combos:1:2615 136	stop:combos:3:6431 200	stop:combos:1:2615 136
+E:4053	open	500	sum 96 [4,8,4,12,0,6]	sum 67 [2,4,2,6,0,3]	sum 95 [4,8,4,12,0,6]	sum 66 [2,4,2,6,0,3]
+E:4057	answered	500	sum 142 [6,4,0,4,0]	sum 24 [864,240,960,288,0]	sum 29 [6,1,4,0,0]	sum 11 [6,4,0,4,0]
+E:4077	open	500	sum 77 [4,4,0,2,10]	sum 25 [8,8,0,4,20]	sum 28 [2,4,0,2,8]	sum 25 [8,8,0,4,20]
+E:4093	open	500	sum 16 [9,19,8,6]	sum 15 [18,38,16,12]	sum 16 [9,19,8,6]	sum 14 [3,1,0,2]
+E:4099	open	500	sum 101 [24,32,0,8,0,16]	sum 70 [3,4,0,1,0,2]	sum 63 [4,6,0,0,0,4]	sum 70 [3,4,0,1,0,2]
+E:4118	answered	500	stop:combos:3:848 96	miss 70	stop:combos:3:848 96	miss 70
+E:4122	open	500	sum 35 [2,0,2,0,0,0,2]	sum 35 [2,0,2,0,0,0,2]	sum 14 [1,0,2,0,0,2,0]	sum 14 [1,0,2,0,0,2,0]
+E:4125	open	500	sum 56 [6,0,0,0,0,8,4]	sum 27 [12,0,0,0,0,16,8]	sum 55 [6,0,0,0,0,8,4]	sum 27 [12,0,0,0,0,16,8]
+E:4140	open	500	sum 151 [0,0,24,0,8,12,8]	sum 95 [0,16,112,0,40,32,32]	sum 30 [0,2,2,0,1,0,0]	sum 94 [0,0,16,0,8,8,8]
+E:4171	open	500	stop:combos:3:1734 124	sum 19 [0,1,2,2,0,0,5]	sum 124 [0,1,2,2,0,0,5]	sum 19 [0,1,2,2,0,0,5]
+E:4177	open	500	sum 67 [2,0,8,4,0,2]	sum 24 [2,0,10,6,0,0]	sum 22 [4,0,4,4,0,0]	sum 16 [2,0,2,2,0,0]
+E:4179	answered	500	stop:combos:3:1444 244	miss 55	stop:combos:3:1444 244	miss 55
+E:4240	open	500	sum 16 [2,2,0,14,8,0]	sum 16 [2,2,0,14,8,0]	sum 15 [1,0,0,2,1,0]	sum 15 [1,0,0,2,1,0]
+E:4248	open	500	sum 14 [0,1,2,1]	sum 12 [0,2,4,2]	sum 7 [1,0,2,2]	sum 7 [1,0,2,2]
+E:4263	answered	500	sum 14 [8,8,0,0,12,12]	sum 12 [16,16,0,0,24,24]	sum 14 [8,8,0,0,12,12]	sum 12 [16,16,0,0,24,24]
+E:4275	answered	500	stop:combos:3:2594 152	miss 423	stop:combos:3:2594 152	miss 423
+E:4352	open	500	sum 25 [4,0,5,2]	sum 17 [8,0,10,4]	sum 25 [4,0,5,2]	sum 11 [8,0,10,4]
+E:4363	answered	500	sum 16 [4,4,2,4]	sum 13 [2,2,1,2]	sum 15 [4,4,2,4]	sum 12 [2,2,1,2]
+E:4388	open	500	sum 15 [130,60,0,30,140,0]	sum 15 [130,60,0,30,140,0]	sum 14 [26,20,0,10,12,0]	sum 14 [26,20,0,10,12,0]
+E:4411	open	500	sum 42 [36,72,36,72,0]	sum 48 [10,30,12,26,0]	sum 42 [36,72,36,72,0]	sum 23 [10,30,12,26,0]
+E:4414	open	500	sum 37 [1,0,4,0,2,2,0]	sum 27 [4,0,16,0,8,8,0]	sum 36 [1,0,4,0,2,2,0]	sum 18 [0,0,2,0,0,1,2]
+E:4422	answered	500	stop:combos:3:595 67	miss 3	stop:combos:3:595 67	miss 3
+E:4433	open	500	sum 39 [0,12,12,12]	sum 12 [0,2,2,2]	sum 38 [0,8,10,6]	sum 7 [0,2,2,1]
+E:4444	answered	500	stop:combos:2:907 75	sum 229 [384,0,96,0,192,336,0]	sum 75 [0,0,8,10,0,5,4]	sum 22 [4,0,4,2,0,0,0]
+E:4449	open	500	sum 46 [0,0,0,50,100,40,70]	sum 49 [0,0,0,10,20,8,14]	sum 46 [0,0,0,50,100,40,70]	sum 49 [0,0,0,10,20,8,14]
+E:4454	open	500	sum 178 [14,6,6,0,2,24]	sum 83 [6,4,2,0,0,12]	sum 62 [2,1,0,0,0,4]	sum 14 [2,1,0,0,0,4]
+E:4455	answered	500	sum 359 [2,0,0,2,2,0]	sum 43 [2,6,0,2,2,0]	sum 18 [2,2,0,2,0,0]	sum 18 [2,0,0,2,2,0]
+E:4483	answered	500	stop:combos:3:533 164	miss 41	stop:combos:3:533 164	miss 41
+E:4496	answered	500	stop:combos:3:2026 126	stop:combos:3:1799 116	stop:combos:3:2026 126	stop:combos:3:1799 116
+E:4521	open	500	stop:combos:3:1918 138	sum 199 [2,2,2,2,0,0]	sum 138 [40,40,40,40,0,0]	sum 42 [4,0,0,1,0,2]
+E:4558	answered	500	stop:combos:3:11314 349	miss 11	stop:combos:3:11314 349	miss 11
+E:4635	open	500	sum 178 [0,48,8,52,28,0]	sum 28 [0,72,12,78,42,0]	sum 178 [0,48,8,52,28,0]	sum 28 [0,72,12,78,42,0]
+E:4667	answered	500	sum 47 [2,0,2,4]	sum 17 [1,4,1,4]	sum 18 [1,12,2,6]	sum 8 [1,0,1,2]
+E:4706	answered	500	sum 38 [2,4,0,2,0,0,0]	sum 15 [4,8,0,4,0,0,0]	sum 37 [2,4,0,2,0,0,0]	sum 15 [4,8,0,4,0,0,0]
+E:4707	open	500	stop:combos:3:3177 153	sum 20 [1,0,5,1,2,2]	sum 33 [0,0,4,1,1,2]	sum 20 [1,0,5,1,2,2]
+E:4730	open	500	sum 142 [4,4,2,0,10,0,2]	sum 61 [0,2,0,0,6,0,4]	sum 26 [0,0,2,0,4,0,2]	sum 60 [0,2,0,0,6,0,4]
+E:4732	open	500	sum 22 [15,0,18,12,18]	sum 20 [15,0,18,9,15]	sum 21 [3,0,2,0,2]	sum 20 [15,0,18,9,15]
+E:4781	open	500	sum 29 [4,0,16,8,8,0]	sum 17 [2,0,8,4,4,0]	sum 15 [2,0,4,2,0,0]	sum 14 [2,0,0,4,0,4]
+E:4795	answered	500	sum 40 [56,0,0,16,32,32,0]	sum 14 [7,0,0,2,4,4,0]	sum 40 [56,0,0,16,32,32,0]	sum 14 [7,0,0,2,4,4,0]
+E:4826	answered	500	sum 334 [0,1,0,2,0,1,0]	sum 59 [0,0,0,6,3,1,2]	sum 23 [0,1,0,2,0,1,0]	sum 23 [0,2,0,4,0,2,0]
+E:4831	answered	500	stop:combos:3:771 91	miss 15	stop:combos:3:771 91	miss 15
+E:4840	open	500	sum 91 [8,16,8,12,0]	sum 63 [512,1024,384,640,0]	sum 90 [8,16,8,12,0]	sum 63 [512,1024,384,640,0]
+E:4842	answered	500	sum 17 [24,0,12,0,8,32]	sum 17 [24,0,12,0,8,32]	sum 16 [2,0,6,0,4,6]	sum 16 [2,0,6,0,4,6]
+E:4859	answered	500	sum 44 [0,4,0,2,0,4,4]	sum 24 [0,8,0,4,0,8,8]	sum 43 [0,4,0,2,0,4,4]	sum 24 [0,8,0,4,0,8,8]
+E:4872	open	500	sum 61 [16,8,0,4,0,0]	sum 27 [8,4,0,2,0,0]	sum 36 [16,8,0,4,0,0]	sum 27 [8,4,0,2,0,0]
+E:4898	open	500	sum 17 [0,6,8,2,4]	sum 13 [0,120,160,40,80]	sum 16 [0,6,8,2,4]	sum 13 [0,120,160,40,80]
+E:4916	open	500	sum 165 [2,2,3,1,0]	sum 10 [2,0,3,1,0]	sum 165 [2,2,3,1,0]	sum 7 [2,0,3,1,0]
+E:4958	answered	500	stop:combos:2:740 68	stop:combos:0:1432 127	stop:combos:2:740 68	sum 28 [2,0,0,0,0,2,1]
+E:4977	open	500	sum 23 [0,2,0,1,1,0]	sum 14 [0,2,0,1,1,0]	sum 13 [1,4,0,2,0,0]	sum 8 [1,2,0,1,0,0]
+E:4985	open	500	sum 22 [2,6,0,8]	sum 15 [1,3,0,4]	sum 21 [2,6,0,8]	sum 14 [1,3,0,4]
+E:5002	answered	500	sum 18 [0,0,1,0,2,0,4]	sum 15 [0,0,4,0,8,0,12]	sum 17 [0,0,1,0,2,0,3]	sum 14 [0,0,1,0,2,0,4]
+E:5006	answered	500	sum 76 [24,24,0,48,24,72]	sum 44 [8,32,8,32,32,48]	sum 21 [4,0,0,0,4,4]	sum 43 [4,0,0,0,4,4]
+E:5007	open	500	sum 21 [0,0,2,4,0,4]	sum 17 [0,0,1,2,0,2]	sum 13 [0,2,2,0,0,2]	sum 11 [0,2,2,0,0,2]
+E:5013	open	500	sum 15 [3,2,0,1,0]	sum 11 [6,4,0,2,0]	sum 14 [3,2,0,1,0]	sum 11 [6,4,0,2,0]
+E:5036	open	500	sum 43 [0,36,0,30,12,12]	sum 25 [0,36,0,30,12,12]	sum 42 [0,8,0,7,3,3]	sum 25 [0,36,0,30,12,12]
+E:5084	open	500	stop:combos:3:1168 430	miss 104	stop:combos:3:1168 430	miss 104
+E:5089	open	500	sum 124 [120,0,0,12,156,24,96]	sum 25 [40,0,0,4,52,8,32]	sum 25 [6,0,0,0,6,2,2]	sum 25 [40,0,0,4,52,8,32]
+E:5101	open	500	stop:combos:3:1505 163	sum 36 [8,0,0,0,12,0,4]	stop:combos:3:1505 163	sum 36 [8,0,0,0,12,0,4]
+E:5112	open	500	sum 209 [8,0,6,6,4,0]	sum 58 [8,0,6,6,4,0]	sum 52 [4,4,8,8,0,0]	sum 21 [4,0,0,12,4,8]
+E:5124	answered	500	stop:combos:3:739 79	miss 64	stop:combos:3:739 79	miss 64
+E:5151	answered	500	sum 33 [12,4,0,4,16,0]	sum 15 [3,1,0,1,4,0]	sum 21 [0,2,0,2,2,0]	sum 9 [0,1,0,1,1,0]
+E:5179	answered	500	stop:combos:3:6858 390	miss 0	stop:combos:3:6858 390	miss 0
+E:5200	open	500	stop:combos:3:1690 128	sum 206 [1200,496,1376,464,1456,1256,880]	sum 128 [0,4,0,4,8,4,0]	sum 44 [12,4,0,12,0,8,16]
+E:5202	open	500	sum 67 [64,24,40,32,0]	sum 19 [64,32,64,48,16]	sum 12 [3,0,2,4,0]	sum 13 [4,0,1,2,0]
+E:5205	open	500	sum 33 [0,0,4,12,16,24]	sum 17 [0,0,16,48,64,96]	sum 32 [0,0,0,2,2,2]	sum 10 [0,0,0,2,1,2]
+E:5233	open	500	sum 261 [0,6,0,0,4,2,4]	sum 51 [0,0,8,0,4,4,0]	sum 50 [0,4,0,0,4,2,4]	sum 20 [0,12,0,0,8,4,8]
+E:5239	open	500	sum 158 [32,16,0,32,0,0,48]	sum 83 [16,8,0,16,0,0,24]	sum 158 [32,16,0,32,0,0,48]	sum 82 [16,24,16,16,0,0,24]
+E:5277	open	500	stop:combos:3:912 93	sum 36 [224,496,96,272,544,0]	sum 33 [0,2,2,0,4,0]	sum 9 [0,2,2,0,4,0]
+E:5301	answered	500	sum 27 [8,16,8,12,0]	sum 14 [0,4,8,4,0]	sum 26 [4,4,12,10,0]	sum 7 [0,4,2,1,0]
+E:5327	answered	500	sum 286 [2,0,0,1,2]	sum 21 [4,2,0,4,0]	sum 285 [4,2,0,4,0]	sum 12 [10,0,0,4,12]
+E:5328	answered	500	stop:combos:3:1609 113	miss 5	stop:combos:3:1609 113	miss 5
+E:5330	open	500	sum 270 [0,4,8,0,12,16,0]	sum 20 [0,2,4,0,6,8,0]	sum 270 [0,4,8,0,12,16,0]	sum 20 [0,2,4,0,6,8,0]
+E:5363	open	500	sum 41 [0,0,20,0,10,30,0]	sum 30 [0,0,2,0,1,3,0]	sum 41 [0,0,20,0,10,30,0]	sum 30 [0,0,2,0,1,3,0]
+E:5372	answered	500	sum 15 [8,8,0,24,16]	sum 8 [4,4,0,12,8]	sum 15 [8,8,0,24,16]	sum 8 [4,4,0,12,8]
+E:5375	answered	500	sum 30 [0,0,2,6,2]	sum 12 [0,0,8,24,8]	sum 14 [0,0,2,4,2]	sum 12 [0,0,8,24,8]
+E:5396	open	500	sum 71 [8,0,0,16,16,0,16]	sum 24 [1,2,0,0,4,0,2]	sum 70 [12,4,0,12,12,8,8]	sum 24 [1,2,0,0,4,0,2]
+E:5401	answered	500	sum 16 [18,0,18,18]	sum 11 [18,0,18,18]	sum 6 [3,0,2,1]	sum 10 [3,0,2,1]
+E:5405	open	500	stop:combos:2:852 70	sum 144 [0,0,4,2,0,0,4]	stop:combos:2:852 70	sum 143 [0,0,4,2,0,0,4]
+E:5417	open	500	sum 41 [2,2,3,0]	sum 17 [32,0,32,16]	sum 14 [2,2,3,0]	sum 8 [4,4,6,0]
+E:5463	open	500	stop:combos:3:809 149	sum 65 [0,8,0,8,0,4,12]	sum 149 [0,32,0,32,0,16,48]	sum 64 [0,8,0,8,0,4,12]
+E:5484	answered	500	stop:combos:3:858 93	miss 46	stop:combos:3:858 93	miss 46
+E:5502	answered	500	stop:combos:3:600 72	miss 129	stop:combos:3:600 72	miss 129
+E:5504	open	500	stop:combos:3:6917 217	sum 161 [384,336,0,408,0,192,348]	sum 35 [16,12,0,0,0,0,4]	sum 22 [16,12,0,0,0,0,4]
+E:5509	answered	500	sum 85 [0,48,0,32,0,16]	sum 35 [0,12,0,8,0,4]	sum 85 [0,48,0,32,0,16]	sum 35 [0,12,0,8,0,4]
+E:5535	answered	500	stop:combos:3:18566 390	miss 76	stop:combos:3:18566 390	miss 76
+E:5544	open	500	stop:combos:3:3688 186	sum 64 [0,0,64,32,64,32,64]	sum 39 [0,0,4,0,4,4,8]	sum 29 [0,0,4,0,8,4,16]
+E:5556	open	500	sum 496 [0,4,0,2,2,0]	sum 26 [0,4,0,2,2,0]	sum 20 [0,4,0,2,2,0]	sum 15 [0,5,0,3,2,2]
+E:5580	answered	500	stop:combos:3:8299 235	miss 0	stop:combos:3:8299 235	miss 0
+E:5601	open	500	sum 23 [0,0,0,2,4,6,0]	sum 23 [0,0,0,2,4,6,0]	sum 22 [0,0,0,2,1,3,0]	sum 22 [0,0,0,2,1,3,0]
+E:5602	answered	500	sum 169 [0,0,0,20,220,80,340]	sum 165 [0,0,0,4,44,16,68]	sum 169 [0,0,0,20,220,80,340]	sum 164 [0,0,1,0,1,1,2]
+E:5623	answered	500	sum 15 [0,8,4,12]	sum 14 [0,8,4,12]	sum 9 [0,4,2,4]	sum 13 [0,4,2,4]
+E:5654	answered	500	stop:combos:3:1516 113	sum 250 [0,2,2,0,0,2]	sum 29 [0,6,3,0,6,6]	sum 18 [0,4,2,0,4,4]
+E:5657	open	500	sum 94 [8,24,24,0,8,8,0]	sum 37 [4,4,8,0,0,4,0]	sum 93 [8,8,16,0,0,8,0]	sum 37 [4,4,8,0,0,4,0]
+E:5673	open	500	sum 391 [8,16,32,0,24]	sum 19 [32,112,320,48,192]	sum 24 [2,2,8,0,4]	sum 19 [32,112,320,48,192]
+E:5723	answered	500	stop:combos:3:550 116	miss 7	stop:combos:3:550 116	miss 7
+E:5732	open	500	sum 104 [6,0,0,0,4,4,0]	sum 25 [3,0,0,0,2,2,0]	sum 28 [4,0,0,1,2,2,0]	sum 24 [4,1,0,0,3,3,0]
+E:5761	answered	500	sum 43 [0,48,24,8,0,40]	sum 19 [0,6,3,1,0,5]	sum 42 [0,4,2,4,0,0]	sum 19 [0,6,3,1,0,5]
+E:5776	open	500	sum 157 [1344,0,192,2304,1920]	sum 16 [168,0,24,288,240]	sum 157 [1344,0,192,2304,1920]	sum 16 [168,0,24,288,240]
+E:5784	answered	500	sum 28 [4,0,4,8,0]	sum 9 [2,0,2,4,0]	sum 28 [4,0,4,8,0]	sum 8 [2,0,2,4,0]
+E:5785	open	500	sum 184 [0,0,0,4,2,4,0]	sum 12 [0,0,0,2,1,2,0]	sum 56 [0,0,0,4,2,4,0]	sum 11 [0,0,0,2,1,2,0]
+E:5789	open	500	sum 40 [24,16,48,24,8]	sum 30 [0,4,12,12,2]	sum 39 [0,4,4,6,0]	sum 29 [0,0,4,2,2]
+E:5869	answered	500	stop:combos:3:1321 96	miss 50	stop:combos:3:1321 96	miss 50
+E:5871	answered	500	sum 414 [12,0,0,8,16,0,4]	sum 63 [0,32,0,32,128,0,80]	sum 56 [2,0,0,2,2,2,0]	sum 62 [2,0,0,2,2,2,0]
+E:5918	open	500	stop:combos:3:1760 128	sum 70 [1,3,0,0,1,2]	sum 128 [1,2,0,0,0,1]	sum 27 [0,3,1,1,0,0]
+E:5920	open	500	sum 254 [0,0,34,28,10,40]	sum 27 [0,0,8,6,0,10]	sum 254 [0,0,34,28,10,40]	sum 27 [0,0,8,6,0,10]
+E:5927	open	500	stop:combos:3:555 85	sum 29 [0,720,90,450,90,540]	sum 28 [0,4,0,4,3,6]	sum 16 [0,4,0,8,6,8]
+E:5947	open	500	sum 79 [2,1,0,0,0,1]	sum 35 [0,18,0,36,36,54]	sum 24 [0,0,0,8,8,8]	sum 16 [0,0,0,6,6,6]
+E:5948	open	500	sum 144 [0,2,0,1,2,0,0]	sum 46 [0,4,0,2,4,0,0]	sum 144 [0,2,0,1,2,0,0]	sum 21 [0,4,0,2,4,0,0]
+E:5951	open	500	sum 254 [1408,0,640,1216,0,0,128]	sum 115 [88,0,40,76,0,0,8]	sum 253 [12,0,8,12,0,4,0]	sum 34 [4,0,2,4,0,0,0]
+E:5967	answered	500	sum 183 [0,2,2,0,0,0,1]	sum 60 [0,4,4,0,4,4,2]	sum 107 [0,2,1,0,0,1,0]	sum 37 [0,2,2,0,0,0,1]
+E:5981	open	500	stop:combos:3:731 86	sum 26 [0,64,32,64,16,128]	sum 30 [0,8,4,0,6,0]	sum 25 [0,4,0,0,4,4]
+E:5988	open	500	sum 144 [4,3,0,0,0,2]	sum 28 [8,6,0,0,0,4]	sum 143 [4,3,0,0,0,2]	sum 27 [8,6,0,0,0,4]
+E:6028	open	500	sum 232 [72,0,48,16,48,8,8]	sum 137 [56,0,32,0,32,8,0]	sum 231 [56,0,32,0,32,8,0]	sum 137 [56,0,32,0,32,8,0]
+E:6072	open	500	sum 14 [512,384,192,640]	sum 14 [512,384,192,640]	sum 7 [0,8,4,8]	sum 7 [0,8,4,8]
+E:6083	open	500	stop:combos:3:5173 205	sum 52 [32,40,14,8,0,12]	sum 36 [8,0,6,4,0,0]	sum 27 [2,4,2,2,0,0]
+E:6086	open	500	stop:combos:3:887 87	stop:combos:3:519 78	sum 87 [6,4,0,12,0,4,0]	sum 78 [12,8,0,24,0,8,0]
+E:6098	open	500	sum 13 [0,4,4,4]	sum 11 [0,2,2,2]	sum 12 [0,4,4,4]	sum 10 [0,2,2,2]
+E:6107	open	500	sum 70 [0,2,2,0,1,0]	sum 19 [2,0,2,2,0,0]	sum 27 [2,0,2,2,0,0]	sum 18 [0,2,2,2,0,0]
+E:6109	answered	500	stop:combos:3:1007 89	stop:combos:3:678 78	stop:combos:3:1007 89	stop:combos:3:678 78
+E:6114	open	500	sum 26 [2,0,0,4,4]	sum 19 [1,0,3,11,8]	sum 25 [2,0,0,2,3]	sum 19 [1,0,3,11,8]
+E:6117	open	500	sum 50 [8,24,40,16]	sum 15 [0,4,6,2]	sum 49 [2,6,8,2]	sum 15 [0,4,6,2]
+E:6120	answered	500	stop:combos:3:510 68	miss 385	stop:combos:3:510 68	miss 385
+E:6135	answered	500	stop:combos:3:3248 224	miss 11	stop:combos:3:3248 224	miss 11
+E:6149	answered	500	stop:combos:3:3807 181	miss 24	stop:combos:3:3807 181	miss 24
+E:6153	open	500	sum 13 [8,0,0,4,4]	sum 6 [16,0,0,8,8]	sum 13 [8,0,0,4,4]	sum 6 [16,0,0,8,8]
+E:6172	answered	500	stop:combos:3:532 92	sum 21 [20,10,24,12,0,13]	stop:combos:3:532 92	sum 20 [10,5,12,6,0,0]
+E:6178	answered	500	stop:combos:3:1376 336	miss 70	stop:combos:3:1376 336	miss 70
+E:6182	answered	500	stop:combos:3:1892 123	miss 89	stop:combos:3:1892 123	miss 89
+E:6187	open	500	sum 18 [0,3,3,6,0,0,0]	sum 12 [0,1,1,2,0,0,0]	sum 17 [0,3,2,5,1,0,0]	sum 11 [0,1,1,2,0,0,0]
+E:6195	open	500	stop:combos:3:503 66	sum 47 [8,4,0,12,16]	sum 24 [2,0,4,2,2]	sum 18 [2,0,2,1,3]
+E:6198	answered	500	sum 85 [0,8,0,8,8,0]	sum 61 [32,96,0,48,64,32]	sum 85 [0,8,0,8,8,0]	sum 61 [32,96,0,48,64,32]
+E:6236	open	500	sum 37 [80,0,0,80,40,40,0]	sum 35 [80,0,0,80,40,40,0]	sum 36 [16,0,8,16,0,8,0]	sum 34 [16,0,8,16,0,8,0]
+E:6252	open	500	stop:combos:3:4152 162	miss 9	stop:combos:3:4152 162	miss 9
+E:6306	open	500	stop:combos:3:17377 313	sum 91 [2600,0,0,200,1200,3400,400]	stop:combos:3:17377 313	sum 36 [6,0,3,0,5,10,0]
+E:6311	open	500	sum 14 [48,16,56,0,64]	sum 14 [48,16,56,0,64]	sum 9 [4,0,2,0,4]	sum 9 [4,0,2,0,4]
+E:6356	answered	500	sum 27 [0,4,4,0,0,2]	sum 23 [0,2,2,0,0,1]	sum 26 [0,4,4,0,0,2]	sum 22 [0,2,2,0,0,1]
+E:6362	answered	500	stop:combos:3:18718 428	miss 10	stop:combos:3:18718 428	miss 10
+E:6372	open	500	stop:combos:3:502 70	sum 53 [0,12,4,0,8,0,12]	sum 70 [0,12,4,0,8,0,12]	sum 22 [0,12,4,0,8,0,12]
+E:6385	open	500	sum 285 [16,24,0,40,40]	sum 83 [0,16,0,16,16]	sum 284 [16,24,0,40,40]	sum 82 [0,16,0,16,16]
+E:6386	answered	500	stop:combos:3:1765 127	miss 76	stop:combos:3:1765 127	miss 76
+E:6424	answered	500	sum 27 [0,0,12,0,12,6,0]	sum 25 [0,0,8,0,8,4,0]	sum 26 [0,0,12,0,12,6,0]	sum 24 [0,0,8,0,8,4,0]
+E:6428	answered	500	sum 59 [0,0,8,12,8]	sum 17 [0,0,32,48,32]	sum 58 [0,0,4,4,4]	sum 17 [0,0,32,48,32]
+E:6445	open	500	sum 119 [42,30,66,0,48,30]	sum 94 [6,0,8,0,4,10]	sum 28 [2,0,1,0,2,4]	sum 93 [9,0,12,5,18,22]
+E:6496	open	500	sum 67 [0,12,6,2,6,1]	sum 18 [0,12,8,0,4,2]	sum 28 [2,6,4,0,0,0]	sum 17 [0,12,8,0,4,2]
+E:6508	open	500	sum 34 [4,0,2,0,3]	sum 27 [42,18,30,0,18]	sum 12 [4,0,2,0,3]	sum 12 [4,0,2,0,3]
+E:6523	answered	500	sum 14 [12,0,8,0,8]	sum 8 [6,0,4,0,4]	sum 14 [12,0,8,0,8]	sum 8 [6,0,4,0,4]
+E:6525	open	500	sum 227 [0,16,0,16,32,48]	sum 25 [0,16,0,16,32,48]	sum 32 [0,4,0,4,4,4]	sum 24 [0,4,0,4,4,4]
+E:6541	answered	500	stop:combos:3:4781 179	miss 0	stop:combos:3:4781 179	miss 0
+E:6567	open	500	stop:combos:3:836 110	miss 60	stop:combos:3:836 110	miss 60
+E:6588	answered	500	stop:combos:3:12656 441	miss 26	stop:combos:3:12656 441	miss 26
+E:6610	open	500	sum 115 [0,8,8,8,16,0]	sum 30 [0,12,0,4,8,0]	sum 30 [0,4,4,0,6,0]	sum 13 [0,2,0,2,2,0]
+E:6628	open	500	sum 33 [20,0,20,20,20,0]	sum 10 [4,0,4,4,4,0]	sum 33 [20,0,20,20,20,0]	sum 10 [4,0,4,4,4,0]
+E:6643	answered	500	sum 381 [4,6,0,0,0,4,0]	sum 35 [0,2,0,0,6,6,1]	sum 36 [0,1,0,0,2,2,0]	sum 34 [0,2,0,0,6,6,1]
+E:6649	open	500	sum 25 [8,12,12,0,4]	sum 12 [36,60,48,0,18]	sum 24 [6,12,8,0,4]	sum 11 [2,0,6,0,1]
+E:6666	open	500	sum 268 [4,0,0,2,0,2,0]	sum 147 [8448,0,12672,0,19200,3840,2688]	sum 51 [2,0,3,0,4,0,0]	sum 34 [4,0,6,0,8,0,0]
+E:6705	open	500	sum 52 [2,1,2,0,0,4]	sum 45 [4,12,12,8,0,20]	sum 51 [2,1,2,0,0,4]	sum 44 [1,3,2,1,0,4]
+E:6708	answered	500	sum 126 [48,0,0,32,48,16]	sum 46 [24,0,0,16,24,8]	sum 125 [36,0,8,28,32,8]	sum 46 [24,0,0,16,24,8]
+E:6719	answered	500	sum 41 [3,0,4,6,2,0]	sum 13 [0,0,2,3,1,0]	sum 40 [3,0,4,6,2,0]	sum 13 [0,0,2,3,1,0]
+E:6789	open	500	stop:combos:3:3149 160	stop:combos:4:645 78	stop:combos:3:3149 160	sum 30 [0,0,0,4,2,2,0]
+E:6791	answered	500	stop:combos:3:2494 250	miss 6	stop:combos:3:2494 250	miss 6
+E:6798	open	500	sum 47 [288,192,384,96]	sum 11 [2,4,4,0]	sum 46 [64,32,80,0]	sum 6 [2,1,4,0]
+E:6824	open	500	sum 66 [4,8,0,8,8]	sum 18 [56,0,16,32,48]	sum 21 [8,4,0,8,8]	sum 7 [0,4,2,0,2]
+E:6833	answered	500	stop:combos:3:1317 162	miss 23	stop:combos:3:1317 162	miss 23
+E:6841	open	500	stop:combos:3:1014 126	stop:combos:1:603 76	stop:combos:3:1014 126	stop:combos:1:603 76
+E:6848	open	500	sum 19 [1,3,2,6]	sum 15 [1,3,2,6]	sum 12 [0,1,1,2]	sum 14 [0,1,1,1]
+E:6902	open	500	sum 149 [16,24,0,0,24,0,28]	sum 44 [96,144,0,0,144,0,168]	sum 148 [16,24,0,0,24,0,28]	sum 44 [96,144,0,0,144,0,168]
+E:6907	answered	500	sum 22 [48,96,144,24]	sum 16 [48,96,144,24]	sum 21 [24,48,72,0]	sum 15 [4,0,4,6]
+E:6910	open	500	stop:combos:3:740 89	miss 22	stop:combos:3:740 89	miss 22
+E:6915	answered	500	stop:combos:3:6090 294	stop:combos:1:655 79	stop:combos:3:6090 294	stop:combos:1:655 79
+E:6919	answered	500	sum 96 [8,24,16,32,0]	sum 51 [576,2880,1152,4608,0]	sum 35 [8,8,0,16,8]	sum 50 [24,72,0,96,0]
+E:6932	open	500	sum 55 [160,0,56,24,64,44,0]	sum 22 [8,0,4,0,2,4,0]	sum 54 [36,0,12,6,16,8,0]	sum 21 [8,0,4,0,2,4,0]
+E:7008	answered	500	sum 31 [4,0,0,12,0,8,0]	sum 21 [2,0,0,6,0,4,0]	sum 30 [4,0,0,8,0,6,0]	sum 20 [2,0,0,4,0,3,0]
+E:7012	answered	500	stop:combos:3:2846 148	miss 0	stop:combos:3:2846 148	miss 0
+E:7016	open	500	sum 16 [0,0,2,3,1]	sum 8 [0,0,2,3,1]	sum 15 [1,0,2,2,0]	sum 7 [1,0,2,2,0]
+E:7020	open	500	sum 488 [48,24,0,8,64,8,0]	sum 25 [24,12,0,4,32,4,0]	sum 487 [2,2,0,0,3,0,0]	sum 16 [2,2,0,0,3,0,0]
+E:7023	answered	500	stop:combos:3:1756 116	miss 143	stop:combos:3:1756 116	miss 143
+E:7027	open	500	sum 37 [64,8,0,0,0,72,96]	sum 13 [32,4,0,0,0,36,48]	sum 37 [64,8,0,0,0,72,96]	sum 13 [32,4,0,0,0,36,48]
+E:7034	open	500	sum 93 [6,0,0,0,4,0,2]	sum 19 [6,0,0,0,4,0,2]	sum 38 [6,0,0,0,4,0,2]	sum 18 [0,0,0,4,2,2,2]
+E:7061	answered	500	sum 133 [140,120,50,0,150,0]	sum 27 [4,12,10,0,0,0]	sum 133 [140,120,50,0,150,0]	sum 27 [4,12,10,0,0,0]
+E:7074	answered	500	sum 271 [4,8,4,0,0,0]	sum 25 [2,4,2,0,0,0]	sum 54 [4,8,4,0,0,0]	sum 15 [2,4,2,0,0,0]
+E:7098	answered	500	sum 27 [0,2,0,0,0,2,4]	sum 24 [0,4,0,0,0,4,8]	sum 26 [0,2,0,0,0,2,4]	sum 23 [4,2,0,4,0,0,0]
+E:7128	open	500	sum 37 [8,0,4,6,0,0]	sum 15 [8,0,4,6,0,0]	sum 36 [12,4,0,10,0,0]	sum 9 [12,4,0,10,0,0]
+E:7133	answered	500	stop:combos:3:806 80	miss 5	stop:combos:3:806 80	miss 5
+E:7136	open	500	sum 92 [1,3,0,2,3,4]	sum 92 [1,3,0,2,3,4]	sum 26 [4,0,4,0,4,0]	sum 26 [4,0,4,0,4,0]
+E:7168	answered	500	sum 23 [2,1,2,0,0,0,0]	sum 16 [4,2,4,0,0,0,0]	sum 22 [2,1,2,0,0,0,0]	sum 16 [4,2,4,0,0,0,0]
+E:7193	answered	500	sum 145 [60,0,12,60,12,48]	sum 110 [4,0,0,1,4,2]	sum 36 [2,0,0,2,2,4]	sum 29 [2,0,0,1,2,2]
+E:7196	open	500	stop:combos:3:5855 231	sum 70 [0,8,8,12,0,2]	sum 231 [0,20,30,40,0,0]	sum 33 [0,4,4,6,0,0]
+E:7220	open	500	sum 65 [2,0,0,0,0,2,4]	sum 41 [0,0,0,24,0,36,48]	sum 64 [2,0,0,2,0,3,6]	sum 40 [2,0,0,0,0,2,4]
+E:7252	answered	500	sum 17 [52,24,12,8]	sum 16 [52,24,12,8]	sum 16 [8,4,2,2]	sum 15 [8,4,2,2]
+E:7258	open	500	sum 36 [32,64,0,0,32,16]	sum 18 [16,32,0,0,16,8]	sum 35 [32,64,0,0,32,16]	sum 18 [16,32,0,0,16,8]
+E:7260	open	500	sum 441 [18,6,18,12,0]	sum 119 [3,1,3,2,0]	sum 440 [18,6,18,12,0]	sum 118 [3,1,3,2,0]
+E:7265	answered	500	sum 24 [1,11,0,1,4,8]	sum 16 [8,88,0,8,32,64]	sum 23 [1,3,0,1,0,0]	sum 16 [8,88,0,8,32,64]
+E:7276	answered	500	stop:combos:3:640 68	miss 228	stop:combos:3:640 68	miss 228
+E:7308	answered	500	stop:combos:3:502 86	miss 4	stop:combos:3:502 86	miss 4
+E:7332	open	500	stop:combos:3:1235 95	sum 26 [0,8,6,0,4,0,2]	sum 23 [0,4,2,0,2,0,0]	sum 26 [0,8,6,0,4,0,2]
+E:7348	open	500	sum 118 [0,0,0,8,10,6]	sum 38 [0,6,0,12,18,0]	sum 33 [0,6,0,8,10,0]	sum 37 [0,0,0,8,10,6]
+E:7351	open	500	sum 37 [8,0,2,0,0,0,4]	sum 30 [8,0,2,0,0,0,4]	sum 36 [5,0,2,0,0,1,0]	sum 29 [2,0,2,0,0,1,0]
+E:7362	open	500	sum 76 [32,0,16,32,0,0]	sum 11 [4,0,2,4,0,0]	sum 76 [32,0,16,32,0,0]	sum 10 [4,0,2,4,0,0]
+E:7364	open	500	sum 161 [8,8,8,16,0,4,0]	sum 105 [24,40,56,84,24,0,0]	sum 160 [0,4,4,8,4,0,0]	sum 104 [6,1,2,0,0,0,0]
+E:7369	answered	500	sum 318 [4,1,0,0,2,2,1]	sum 120 [24,8,0,0,0,8,16]	sum 317 [3,2,2,0,0,1,3]	sum 119 [48,8,0,0,0,16,24]
+E:7409	open	500	stop:combos:3:695 75	miss 29	stop:combos:3:695 75	miss 29
+E:7427	answered	500	sum 20 [1,2,3,0,0]	sum 17 [1,2,3,0,0]	sum 19 [1,1,2,0,0]	sum 16 [1,1,2,0,0]
+E:7429	answered	500	stop:combos:3:579 75	miss 0	stop:combos:3:579 75	miss 0
+E:7435	open	500	stop:combos:2:520 60	sum 43 [0,4,28,8,0,4,24]	stop:combos:2:520 60	sum 42 [0,2,3,0,0,0,4]
+E:7436	answered	500	sum 90 [0,0,6,4,0,4]	sum 55 [0,0,12,8,0,8]	sum 89 [0,2,2,0,0,4]	sum 54 [0,12,0,8,0,8]
+E:7455	open	500	sum 65 [16,0,32,0,32,16]	sum 26 [24,0,48,0,48,24]	sum 12 [0,1,2,0,4,0]	sum 9 [0,3,2,0,4,0]
+E:7470	open	500	sum 58 [0,0,4,4,0,4]	sum 30 [0,0,36,36,0,36]	sum 34 [8,0,12,8,0,12]	sum 18 [0,0,12,8,0,4]
+E:7495	open	500	sum 30 [0,3,0,1,4,0]	sum 30 [0,3,0,1,4,0]	sum 29 [0,5,1,2,5,0]	sum 29 [0,5,1,2,5,0]
+E:7500	open	500	sum 20 [6,3,0,0,0,12]	sum 16 [30,30,0,0,30,30]	sum 9 [1,3,0,0,0,2]	sum 9 [1,3,0,0,0,2]
+E:7555	open	500	sum 35 [0,48,16,16,16,0]	sum 15 [0,12,4,4,4,0]	sum 34 [4,10,12,6,2,0]	sum 14 [0,12,4,4,4,0]
+E:7559	answered	500	stop:combos:3:3582 252	miss 6	stop:combos:3:3582 252	miss 6
+E:7567	answered	500	sum 57 [0,4,4,0,4,0]	sum 57 [0,4,4,0,4,0]	sum 56 [2,0,1,0,0,2]	sum 56 [2,0,1,0,0,2]
+E:7568	open	500	sum 43 [20,0,12,0,12,28]	sum 29 [20,0,12,0,12,28]	sum 42 [6,0,4,0,4,8]	sum 28 [6,0,4,0,4,8]
+E:7609	answered	500	sum 48 [0,0,0,0,6,6,6]	sum 15 [0,0,0,0,1,1,1]	sum 48 [0,0,0,0,6,6,6]	sum 14 [0,0,0,0,1,1,1]
+E:7615	open	500	sum 77 [0,6,18,1,14]	sum 45 [0,8,16,0,12]	sum 28 [0,6,6,0,6]	sum 20 [0,6,4,0,8]
+E:7636	answered	500	stop:combos:3:7783 279	sum 67 [0,0,6,2,6,0,4]	sum 55 [0,0,1,0,1,0,1]	sum 66 [0,0,6,2,6,0,4]
+E:7701	open	500	sum 38 [20,40,0,0,40,40]	sum 16 [10,0,0,0,12,4]	sum 37 [4,0,0,0,4,2]	sum 16 [10,0,0,0,12,4]
+E:7707	open	500	sum 109 [2,1,0,0,2,0]	sum 33 [8,4,0,0,8,4]	sum 36 [8,4,0,0,8,4]	sum 32 [2,1,0,0,4,0]
+E:7710	answered	500	sum 67 [0,0,2,4,0,3,0]	sum 23 [0,0,2,4,0,3,0]	sum 66 [0,0,2,4,0,3,0]	sum 16 [2,0,0,4,0,2,0]
+E:7722	open	500	sum 29 [0,0,2,2,2,1,0]	sum 15 [0,0,4,4,4,2,0]	sum 28 [0,0,2,2,2,1,0]	sum 15 [0,0,4,4,4,2,0]
+E:7726	open	500	sum 471 [0,128,128,0,64,32,96]	sum 146 [0,4,4,0,1,0,2]	sum 471 [0,128,128,0,64,32,96]	sum 145 [0,4,4,0,1,0,2]
+E:7752	answered	500	sum 34 [16,24,0,0,16,0]	sum 12 [4,12,8,0,0,0]	sum 34 [16,24,0,0,16,0]	sum 12 [4,12,8,0,0,0]
+E:7767	open	500	sum 126 [0,16,0,8,24,0]	sum 47 [0,8,0,4,12,0]	sum 126 [0,16,0,8,24,0]	sum 46 [0,8,0,4,12,0]
+E:7769	open	500	sum 386 [1280,0,640,320,0,640,960]	sum 411 [288,0,192,0,48,144,192]	sum 61 [72,0,48,0,12,36,48]	sum 58 [4,0,2,0,0,3,2]
+E:7805	answered	500	sum 48 [4,4,0,6,0,0]	sum 11 [2,2,0,3,0,0]	sum 48 [4,4,0,6,0,0]	sum 10 [2,2,0,3,0,0]
+E:7806	open	500	sum 15 [2,0,6,2]	sum 6 [2,0,6,2]	sum 14 [4,0,4,4]	sum 5 [2,0,2,2]
+E:7826	open	500	sum 95 [8,16,0,0,16]	sum 19 [96,96,0,0,96]	sum 15 [4,4,0,0,4]	sum 18 [4,16,0,0,12]
+E:7848	open	500	stop:combos:3:7571 278	sum 88 [12,2,0,0,8,0,2]	sum 47 [6,0,0,0,4,0,2]	sum 15 [0,0,1,0,1,0,1]
+E:7850	open	500	sum 25 [0,16,8,16,32,0]	sum 13 [0,8,4,8,16,0]	sum 12 [0,4,4,0,4,0]	sum 8 [4,8,0,0,12,0]
+E:7860	answered	500	stop:combos:3:8375 279	stop:combos:2:1435 126	stop:combos:3:8375 279	stop:combos:2:1435 126
+E:7895	answered	500	sum 54 [12,2,6,8,2]	sum 12 [0,0,2,1,2]	sum 21 [0,0,2,2,2]	sum 11 [0,0,2,1,2]
+E:7900	answered	500	sum 45 [0,1,4,2,0,0]	sum 31 [0,0,6,2,2,1]	sum 16 [0,1,4,2,0,0]	sum 12 [0,1,4,2,0,0]
+E:7914	open	500	sum 40 [24,0,8,0,16,8,0]	sum 22 [6,0,2,0,4,2,0]	sum 40 [24,0,8,0,16,8,0]	sum 22 [6,0,2,0,4,2,0]
+E:7918	open	500	stop:combos:3:562 127	sum 22 [0,12,48,84,48,36]	sum 32 [0,0,3,6,3,3]	sum 15 [0,0,1,2,2,2]
+E:7932	open	500	sum 60 [8,24,4,24,0]	sum 28 [0,4,2,4,0]	sum 59 [0,4,2,4,0]	sum 28 [0,4,2,4,0]
+E:7934	open	500	sum 56 [0,1,0,1,0,1]	sum 51 [0,12,0,12,0,12]	sum 20 [0,2,0,4,0,4]	sum 20 [0,2,0,4,0,4]
+E:7939	open	500	stop:combos:3:792 87	sum 155 [4,0,16,12,0,0]	sum 24 [2,0,8,6,0,0]	sum 154 [4,0,16,12,0,0]
+E:7946	open	500	sum 29 [8,0,8,0,4]	sum 13 [4,0,4,0,2]	sum 29 [8,0,8,0,4]	sum 12 [4,0,4,0,2]
+E:7948	open	500	stop:combos:3:626 82	sum 50 [0,20,8,8,0,0,8]	sum 82 [0,24,8,12,0,0,8]	sum 49 [0,20,8,8,0,0,8]
+E:7951	open	500	sum 135 [0,4,8,8,8,8]	sum 15 [0,0,7,9,4,6]	sum 135 [0,4,8,8,8,8]	sum 14 [0,0,2,3,2,3]
+E:7972	answered	500	sum 65 [16,20,0,12,16,0]	sum 49 [272,96,64,0,160,48]	sum 64 [8,0,4,0,4,0]	sum 48 [16,12,8,0,8,0]
+E:7988	answered	500	stop:combos:2:510 60	sum 421 [4,4,0,4,4,0,0]	sum 60 [0,4,0,0,4,4,0]	sum 21 [4,0,0,4,2,0,0]
+E:8001	open	500	stop:combos:3:23465 409	sum 186 [24,0,32,8,24,0]	sum 409 [12,0,22,12,20,6]	sum 55 [0,0,12,6,12,0]
+E:8022	answered	500	stop:combos:3:1162 108	miss 65	stop:combos:3:1162 108	miss 65
+E:8047	answered	500	stop:combos:3:556 94	miss 0	stop:combos:3:556 94	miss 0
+E:8065	open	500	sum 27 [512,1408,384,0,1536]	sum 12 [64,176,48,0,192]	sum 14 [8,8,4,0,8]	sum 11 [4,8,0,0,6]
+E:8069	open	500	sum 15 [8,24,20,0]	sum 8 [8,24,20,0]	sum 14 [4,4,6,0]	sum 7 [4,4,2,0]
+E:8073	open	500	sum 19 [4,0,4,8]	sum 11 [2,0,2,4]	sum 19 [4,0,4,8]	sum 10 [2,0,2,4]
+E:8117	open	500	stop:combos:3:1275 155	stop:combos:4:1026 98	sum 35 [4,0,4,0,0,8,0]	sum 26 [10,0,0,4,0,12,0]
+E:8123	answered	500	sum 26 [8,0,8,0,4]	sum 11 [4,0,4,0,2]	sum 26 [8,0,8,0,4]	sum 10 [4,0,4,0,2]
+E:8157	answered	500	sum 29 [0,8,4,0,12]	sum 25 [0,4,2,0,6]	sum 28 [0,8,4,0,12]	sum 14 [0,4,2,0,6]
+E:8177	answered	500	sum 64 [8,10,6,2,0,2]	sum 14 [8,4,4,0,0,0]	sum 63 [4,8,4,0,2,0]	sum 9 [2,4,1,0,0,0]
+E:8195	open	500	sum 40 [2,4,0,14,0,8]	sum 19 [2,4,0,14,0,8]	sum 39 [2,4,0,6,0,8]	sum 18 [0,0,0,4,2,4]
+E:8210	answered	500	stop:combos:3:1310 106	miss 24	stop:combos:3:1310 106	miss 24
+E:8219	answered	500	sum 39 [0,0,0,12,3,6]	sum 14 [0,0,0,4,1,2]	sum 39 [0,0,0,12,3,6]	sum 13 [2,0,0,4,3,0]
+E:8225	answered	500	stop:combos:3:14328 363	miss 269	stop:combos:3:14328 363	miss 269
+E:8253	answered	500	sum 66 [96,384,0,120,0,0,216]	sum 17 [8,32,0,10,0,0,18]	sum 65 [0,16,0,4,0,0,12]	sum 17 [8,32,0,10,0,0,18]
+E:8273	answered	500	sum 183 [8,0,6,0,0,10,0]	sum 37 [8,0,6,0,0,10,0]	sum 182 [4,0,4,0,0,4,0]	sum 36 [8,0,6,0,0,10,0]
+E:8279	open	500	stop:combos:3:1405 105	miss 250	stop:combos:3:1405 105	miss 250
+E:8302	open	500	sum 129 [0,2,2,4]	sum 8 [0,1,1,2]	sum 39 [0,2,2,4]	sum 7 [0,1,1,2]
+E:8309	open	500	stop:combos:3:9094 246	sum 12 [0,4,4,6,6,0]	stop:combos:3:9094 246	sum 11 [0,4,4,6,6,0]
+E:8310	answered	500	stop:combos:3:614 84	miss 276	stop:combos:3:614 84	miss 276
+E:8332	open	500	sum 92 [0,4,6,2,6,0,0]	sum 29 [192,160,384,32,96,0,0]	sum 91 [2,2,4,0,2,0,0]	sum 17 [0,2,2,0,4,0,0]
+E:8340	open	500	sum 229 [0,0,0,32,16,32,0]	sum 28 [16,0,24,8,8,16,0]	sum 228 [0,0,0,32,16,32,0]	sum 13 [0,0,0,4,2,4,0]
+E:8357	open	500	sum 399 [0,10,4,0,8,0,10]	sum 112 [4,0,0,2,12,0,12]	sum 398 [0,10,4,0,8,0,10]	sum 34 [0,2,0,0,4,0,4]
+E:8359	open	500	sum 32 [16,0,8,8,0]	sum 15 [4,0,2,2,0]	sum 31 [12,8,12,8,0]	sum 14 [4,0,2,2,0]
+E:8360	answered	500	sum 99 [0,0,16,16,0,16,16]	sum 47 [0,0,8,8,0,8,8]	sum 98 [0,0,32,52,16,40,30]	sum 46 [0,0,12,20,0,16,18]
+E:8369	open	500	sum 11 [6,0,6,6]	sum 11 [6,0,6,6]	sum 10 [3,0,1,2]	sum 10 [3,0,1,2]
+E:8378	answered	500	sum 78 [4,0,0,2,2,0]	sum 19 [48,0,0,24,16,16]	sum 21 [4,0,0,2,2,0]	sum 8 [2,4,6,0,0,0]
+E:8381	open	500	stop:combos:3:7217 230	stop:combos:1:1785 119	sum 38 [1,0,0,2,0,0,2]	sum 119 [3,0,0,15,3,3,6]
+E:8402	open	500	sum 145 [24,0,8,2,0,0,18]	sum 29 [48,0,16,4,0,0,36]	sum 60 [16,0,4,2,0,0,10]	sum 28 [56,0,24,22,16,0,38]
+E:8442	open	500	sum 139 [4,0,4,6,0,2]	sum 65 [4,0,4,10,0,6]	sum 38 [0,2,4,5,0,0]	sum 64 [4,0,4,10,0,6]
+E:8523	answered	500	stop:combos:3:672 252	miss 29	stop:combos:3:672 252	miss 29
+E:8527	answered	500	stop:combos:3:511 278	miss 9	stop:combos:3:511 278	miss 9
+E:8532	open	500	stop:combos:3:2575 160	sum 27 [0,2,0,3,4,0]	sum 160 [0,32,0,44,56,4]	sum 26 [0,32,28,28,36,8]
+E:8557	answered	500	sum 27 [8,0,10,0,4,0,0]	sum 19 [4,0,5,0,2,0,0]	sum 27 [8,0,10,0,4,0,0]	sum 18 [4,0,5,0,2,0,0]
+E:8565	answered	500	sum 287 [0,8,8,8,8,0]	sum 125 [6,12,12,18,12,0]	sum 46 [0,0,2,4,0,1]	sum 36 [0,4,4,4,4,0]
+E:8615	open	500	sum 25 [0,12,0,8,8,0]	sum 15 [0,6,0,4,4,0]	sum 25 [0,12,0,8,8,0]	sum 15 [0,6,0,4,4,0]
+E:8632	answered	500	stop:combos:3:848 451	miss 24	stop:combos:3:848 451	miss 24
+E:8653	open	500	sum 23 [1920,1920,1920,0]	sum 14 [512,384,1152,128]	sum 9 [2,1,5,0]	sum 7 [4,2,2,0]
+E:8655	open	500	stop:combos:3:680 78	sum 96 [11520,4608,3456,5760,13824,0,0]	sum 18 [0,4,0,4,6,0,0]	sum 15 [0,6,0,8,10,0,0]
+E:8656	open	500	stop:combos:3:1266 178	sum 45 [132,88,440,308,0,0]	stop:combos:3:1266 178	sum 44 [0,16,48,24,0,8]
+E:8678	open	500	sum 20 [4,0,8,8,0,0]	sum 11 [2,0,4,4,0,0]	sum 20 [4,0,8,8,0,0]	sum 10 [2,0,4,4,0,0]
+E:8706	open	500	sum 17 [2,1,1,0]	sum 8 [8,4,4,0]	sum 17 [2,1,1,0]	sum 8 [8,4,4,0]
+E:8710	open	500	sum 23 [16,0,32,32]	sum 14 [4,0,8,8]	sum 22 [4,0,4,4]	sum 13 [2,0,2,2]
+E:8762	open	500	sum 15 [0,6,6,12]	sum 13 [0,1,1,2]	sum 15 [0,6,6,12]	sum 12 [0,1,1,2]
+E:8765	open	500	sum 37 [0,48,48,48]	sum 10 [0,4,4,4]	sum 36 [0,48,48,48]	sum 9 [0,4,4,4]
+E:8798	open	500	sum 49 [0,0,2,4,4]	sum 9 [0,0,2,4,2]	sum 24 [0,0,1,2,1]	sum 8 [0,0,2,4,2]
+E:8799	answered	500	sum 34 [3,6,0,12,6]	sum 16 [6,12,0,24,12]	sum 33 [3,6,0,12,6]	sum 16 [6,12,0,24,12]
+E:8808	open	500	sum 206 [448,0,0,0,256,192,768]	sum 138 [112,0,0,0,64,48,192]	sum 205 [32,0,0,0,16,16,56]	sum 137 [16,0,0,0,8,8,28]
+E:8813	answered	500	stop:combos:3:606 93	miss 42	stop:combos:3:606 93	miss 42
+E:8823	answered	500	stop:combos:3:2069 147	stop:combos:4:662 82	stop:combos:3:2069 147	stop:combos:4:662 82
+E:8834	open	500	sum 83 [0,0,0,0,1,2,1]	sum 43 [0,0,0,0,1,2,1]	sum 82 [0,0,0,1,2,5,3]	sum 42 [0,0,0,4,6,8,2]
+E:8843	answered	500	sum 25 [4,8,2,2]	sum 11 [12,24,6,0]	sum 24 [4,8,2,2]	sum 11 [12,24,6,0]
+E:8848	answered	500	stop:combos:3:3704 176	miss 20	stop:combos:3:3704 176	miss 20
+E:8861	answered	500	sum 36 [480,0,160,560,960]	sum 14 [384,0,128,448,768]	sum 36 [480,0,160,560,960]	sum 14 [384,0,128,448,768]
+E:8867	answered	500	stop:combos:3:8895 295	miss 15	stop:combos:3:8895 295	miss 15
+E:8941	answered	500	sum 30 [36,0,0,18,0,18,18]	sum 23 [6,0,0,3,0,3,3]	sum 30 [36,0,0,18,0,18,18]	sum 22 [4,0,0,0,3,2,0]
+E:8962	answered	500	sum 18 [32,24,0,64,0,40]	sum 13 [32,24,0,64,0,40]	sum 17 [2,4,0,4,0,0]	sum 12 [2,4,0,4,0,0]
+E:8998	open	500	sum 33 [8,0,8,0,0,8]	sum 17 [10,2,14,0,0,10]	sum 33 [8,0,8,0,0,8]	sum 16 [2,0,2,0,0,2]
+E:9043	answered	500	sum 91 [0,8,0,0,0,12,4]	sum 47 [0,16,0,0,0,24,8]	sum 54 [4,4,0,0,4,8,0]	sum 46 [4,0,0,0,2,4,2]
+E:9045	open	500	sum 12 [4,1,6,4]	sum 12 [4,1,6,4]	sum 11 [1,0,1,1]	sum 11 [1,0,1,1]
+E:9054	answered	500	sum 62 [2,0,0,4,4]	sum 17 [4,0,0,8,8]	sum 21 [2,0,0,4,4]	sum 16 [2,0,1,0,1]
+E:9057	answered	500	sum 203 [2,2,2,0,0,0,0]	sum 127 [6,0,21,18,9,15,0]	sum 37 [0,0,1,1,0,1,0]	sum 126 [2,0,1,0,0,5,9]
+E:9111	answered	500	sum 19 [0,1,2,1,0]	sum 14 [2,0,4,4,0]	sum 19 [0,1,2,1,0]	sum 14 [2,0,4,4,0]
+E:9137	open	500	stop:combos:3:1803 120	stop:combos:2:501 500	stop:combos:3:1803 120	sum 94 [0,2,0,4,3,0,0]
+E:9153	open	500	stop:combos:3:902 170	sum 173 [36,0,0,0,24,0,48]	sum 170 [0,3,6,0,8,0,7]	sum 172 [8,2,0,0,12,0,6]
+E:9195	open	500	sum 58 [16,48,16,48,0]	sum 14 [0,4,2,6,0]	sum 57 [0,8,4,4,0]	sum 8 [0,4,2,6,0]
+E:9219	open	500	sum 361 [4,0,0,4,0,4]	sum 50 [4,0,0,4,0,4]	sum 37 [2,0,0,2,0,1]	sum 25 [2,1,0,0,2,0]
+E:9233	open	500	sum 23 [1,0,1,1]	sum 13 [4,0,4,4]	sum 16 [1,0,1,1]	sum 13 [4,0,4,4]
+E:9243	answered	500	sum 17 [4,0,2,0,2]	sum 9 [2,0,1,0,1]	sum 17 [4,0,2,0,2]	sum 9 [2,0,1,0,1]
+E:9246	open	500	sum 27 [4,0,4,3,2]	sum 14 [8,0,8,6,4]	sum 27 [4,0,4,3,2]	sum 14 [8,0,8,6,4]
+E:9254	open	500	sum 33 [2,0,0,2,0,2]	sum 17 [1,0,0,1,0,1]	sum 13 [2,0,0,2,0,2]	sum 9 [1,0,0,1,0,1]
+E:9267	open	500	sum 71 [0,9,2,1,1,6]	sum 141 [1,8,0,2,2,4]	sum 30 [0,2,0,1,0,2]	sum 140 [1,8,0,2,2,4]
+E:9334	answered	500	stop:combos:3:1176 114	miss 0	stop:combos:3:1176 114	miss 0
+E:9359	open	500	stop:combos:3:1749 129	sum 25 [12,8,8,14,16]	sum 30 [4,0,0,6,8]	sum 24 [8,0,0,8,8]
+E:9382	open	500	stop:combos:3:539 77	sum 20 [24,24,0,0,24]	sum 21 [1,1,0,0,1]	sum 14 [12,18,0,24,6]
+E:9384	open	500	sum 314 [20,40,0,0,30]	sum 86 [4,8,0,0,6]	sum 83 [20,40,0,0,30]	sum 85 [4,8,0,0,6]
+E:9389	open	500	stop:combos:3:1236 147	miss 219	stop:combos:3:1236 147	miss 219
+E:9395	open	500	stop:combos:3:1454 112	miss 160	stop:combos:3:1454 112	miss 160
+E:9425	answered	500	stop:combos:3:1336 176	miss 25	stop:combos:3:1336 176	miss 25
+E:9428	open	500	sum 62 [18,12,8,2,0]	sum 17 [9,6,4,1,0]	sum 61 [18,12,8,2,0]	sum 17 [9,6,4,1,0]
+E:9431	open	500	sum 45 [0,64,48,48,64,0]	sum 18 [0,8,6,6,8,0]	sum 44 [0,12,10,8,12,0]	sum 18 [0,8,6,6,8,0]
+E:9448	open	500	sum 301 [512,1024,1280,0,1152]	sum 19 [16,32,40,0,36]	sum 300 [4,10,12,0,12]	sum 19 [16,32,40,0,36]
+E:9469	answered	500	sum 22 [6,24,36,0,24]	sum 13 [54,96,84,0,36]	sum 21 [0,2,3,0,2]	sum 12 [0,4,8,0,6]
+E:9479	open	500	sum 125 [0,6,8,4,0,0]	sum 67 [0,12,16,8,0,0]	sum 34 [0,6,8,4,0,0]	sum 66 [0,12,16,8,0,0]
+E:9484	open	500	sum 204 [8,8,164,84,24,112,0]	sum 26 [64,0,608,288,64,448,0]	sum 203 [0,0,48,24,8,32,0]	sum 18 [0,0,32,16,8,16,0]
+E:9493	answered	500	sum 59 [4,4,0,0,4,0]	sum 53 [2,0,0,4,2,4]	sum 58 [8,4,0,8,8,0]	sum 16 [2,2,0,0,2,0]
+E:9498	open	500	sum 241 [0,32,4,0,4,16]	sum 122 [8,88,16,0,0,64]	sum 42 [0,16,4,0,0,12]	sum 121 [0,16,4,0,0,12]
+E:9518	answered	500	sum 82 [0,4,0,10,8]	sum 18 [0,4,0,10,8]	sum 20 [0,1,0,4,2]	sum 17 [0,4,0,10,8]
+E:9530	answered	500	stop:combos:3:2977 164	miss 34	stop:combos:3:2977 164	miss 34
+E:9561	open	500	sum 24 [2,0,0,2,0,2]	sum 18 [1,0,0,1,0,1]	sum 23 [2,0,0,2,0,2]	sum 17 [1,0,0,1,0,1]
+E:9568	open	500	sum 68 [6,6,0,12,0,12,0]	sum 76 [8,12,0,8,0,6,0]	sum 39 [6,0,0,12,0,12,0]	sum 75 [8,12,0,8,0,6,0]
+E:9574	answered	500	sum 35 [0,6,3,2,4]	sum 20 [0,4,3,0,2]	sum 34 [0,6,2,0,4]	sum 13 [0,4,3,0,2]
+E:9597	open	500	sum 85 [72,24,84,0,72]	sum 14 [144,48,168,0,144]	sum 30 [12,0,10,0,4]	sum 13 [6,0,4,0,4]
+E:9607	answered	500	sum 24 [0,0,0,4,6,0,8]	sum 20 [0,0,0,4,8,2,12]	sum 13 [0,0,0,1,2,0,2]	sum 19 [0,0,0,2,3,0,4]
+E:9661	open	500	sum 147 [512,0,0,256,384]	sum 23 [16,0,0,8,12]	sum 21 [8,0,0,8,4]	sum 22 [4,0,0,4,4]
+E:9662	answered	500	stop:combos:2:742 76	miss 201	stop:combos:2:742 76	miss 201
+E:9663	open	500	sum 16 [4,20,40,0,28,0,0]	sum 15 [6,30,60,0,42,0,0]	sum 15 [0,0,4,0,2,2,0]	sum 14 [3,6,3,0,3,0,0]
+E:9684	open	500	sum 26 [24,0,32,4,16,0]	sum 14 [12,0,16,0,8,0]	sum 26 [24,0,32,4,16,0]	sum 13 [12,0,16,4,8,0]
+E:9715	answered	500	stop:combos:3:522 78	miss 6	stop:combos:3:522 78	miss 6
+E:9734	open	500	sum 49 [0,0,2,4,0,6,0]	sum 16 [0,0,0,4,2,5,2]	sum 48 [0,0,2,4,0,6,0]	sum 16 [0,0,0,4,2,5,2]
+E:9736	open	500	sum 66 [72,18,0,36,0,18]	sum 35 [144,36,0,72,0,36]	sum 66 [72,18,0,36,0,18]	sum 35 [144,36,0,72,0,36]
+E:9746	open	500	stop:combos:3:979 82	sum 129 [168,108,84,0,96,84]	sum 82 [4,8,0,0,0,6]	sum 16 [2,4,0,0,0,3]
+E:9761	answered	500	stop:combos:3:613 121	miss 75	stop:combos:3:613 121	miss 75
+E:9774	open	500	stop:combos:3:587 179	sum 141 [0,0,0,2,0,2,1]	sum 41 [0,0,0,2,0,2,1]	sum 26 [0,0,2,0,0,4,2]
+E:9817	open	500	sum 221 [24,12,0,12,48,0]	sum 280 [24,12,0,12,48,0]	sum 22 [12,6,0,0,12,0]	sum 54 [12,6,0,0,12,0]
+E:9824	answered	500	stop:combos:3:1400 164	miss 18	stop:combos:3:1400 164	miss 18
+E:9831	answered	500	sum 23 [84,72,144,120,0]	sum 23 [84,72,144,120,0]	sum 22 [0,0,4,2,3]	sum 22 [0,0,4,2,3]
+E:9834	open	500	sum 382 [3,4,0,1,0,0,0]	sum 155 [6,8,0,2,0,0,0]	sum 56 [3,4,0,1,0,0,0]	sum 33 [4,0,0,4,4,0,0]
+E:9836	open	500	stop:combos:3:1461 117	sum 27 [0,64,16,48,80,0,24]	stop:combos:3:1461 117	sum 18 [0,4,0,2,4,0,2]
+E:9837	open	500	sum 77 [4,1,4,1]	sum 28 [6,3,6,3]	sum 28 [4,1,4,1]	sum 18 [2,1,1,0]
+E:9852	open	500	sum 185 [0,1,2,0,0,0,4]	sum 90 [1,3,2,0,0,0,6]	sum 105 [0,1,4,0,0,0,6]	sum 90 [1,3,2,0,0,0,6]
+E:9890	open	500	stop:combos:3:3005 155	stop:combos:2:784 82	sum 35 [0,4,2,4,0,2,0]	sum 82 [0,2,1,2,0,1,0]
+E:9912	open	500	stop:combos:3:1566 311	sum 66 [3,0,0,2,6,0,4]	sum 311 [16,8,0,16,32,16,0]	sum 29 [1,0,0,0,2,0,2]
+E:9920	answered	500	sum 82 [2,0,12,0,4,2,0]	sum 47 [12,4,24,0,8,0,0]	sum 81 [0,0,3,0,1,1,0]	sum 47 [12,4,24,0,8,0,0]
+E:9938	open	500	sum 99 [0,0,0,0,4,4,2]	sum 43 [0,0,0,0,4,4,2]	sum 26 [0,0,0,0,4,4,2]	sum 18 [0,0,2,0,4,3,0]
+E:9952	open	500	sum 457 [2,2,0,1,0,0,0]	sum 52 [4,4,0,2,0,0,0]	sum 27 [2,2,0,1,0,0,0]	sum 25 [4,4,0,2,0,0,0]
+E:9976	open	500	stop:combos:3:908 98	sum 145 [0,2,2,1,0,1]	sum 26 [2,0,0,0,2,2]	sum 40 [4,0,0,2,4,2]
