@@ -1,0 +1,4 @@
+# Step REP28 (doc/TASK-LEAN-AFTER-588.md): the count of assignments under one finite guard.
+Cleap/Bridge/REP28Guard.lean
+Cleap/Bridge/REP28Runtime.lean
+Cleap/Tests/REP28Guards.lean
