@@ -1,0 +1,2 @@
+# Step M20 (doc/TASK-LEAN-PARALLEL-478.md): the equation of a requested sum, an experiment that no rule uses, and its proofs.
+Cleap/Bridge/M20Linear.lean
