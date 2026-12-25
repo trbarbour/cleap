@@ -1,0 +1,5 @@
+unknowns | nodes visited by the reference, guard alone | after drawing them all | nodes visited when pruned | constraints looked at
+2 | 11 | 19 | 0 | 2
+4 | 23 | 91 | 0 | 4
+8 | 47 | 1531 | 0 | 8
+12 | 71 | 24571 | 0 | 12
