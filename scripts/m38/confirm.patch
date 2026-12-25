@@ -1,0 +1,62 @@
+--- a/Cleap/Bridge/M19Cert.lean
++++ b/Cleap/Bridge/M19Cert.lean
+@@ -1,4 +1,4 @@
+-import Cleap.Bridge.M15Sum
++import Cleap.Bridge.M23Round
+ 
+ /-!
+ # Cleap.Bridge.M19Cert: what a certificate proves without the search that found it (step M19, an experiment)
+@@ -176,17 +176,23 @@
+ inductive Evidence where
+   | rule (c : libXV.Cert)
+   | sum (multipliers : List Int)
++  /-- A derivation with rounding, about the guards (step M38). -/
++  | guards (D : M23Round.Derivation)
++  /-- One with the equation of the requested value. -/
++  | value (D : M23Round.Derivation)
+   deriving DecidableEq
+ 
+ /-- The rule that must be enabled. For a sum it is the one that step M15 proposes. -/
+ def Evidence.root : Evidence → libXV.Root
+   | .rule c => libXV.root c
+-  | .sum _ => .inr .valueClash
++  | .sum _ | .value _ => .inr .valueClash
++  | .guards _ => .inr .guardsClash
+ 
+ /-- What it is about. -/
+ def Evidence.scope : Evidence → Scope
+   | .rule c => libXV.scope c
+-  | .sum _ => .valueExcluded
++  | .sum _ | .value _ => .valueExcluded
++  | .guards _ => .noResult
+ 
+ /-- The library's own check of a certificate, as a computation. -/
+ def certOk {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : libXV.Cert → Bool
+@@ -200,6 +206,8 @@
+ def Evidence.ok {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Evidence → Bool
+   | .rule c => certOk ρ e v c
+   | .sum ls => valueSumOk ρ e v ls
++  | .guards D => (M23Round.checkGuards ρ e D).isNone
++  | .value D => (M23Round.checkValue ρ e v D).isNone
+ 
+ /-- **What the kernel computes**: the rule is enabled, and the evidence checks. No search, but where a rule's certificate is defined by one
+ (`valueClash` and `guardsClash` by raising, REPORT-M19 section 3). -/
+@@ -239,6 +247,8 @@
+   cases w with
+   | rule c => exact libXV.excl (certOk_iff.mp h) hv
+   | sum ls => exact valueSumOk_excl h hv
++  | guards D => exact M23Round.guards_excl (Option.isNone_iff_eq_none.mp h) v hv
++  | value D => exact M23Round.value_excl (Option.isNone_iff_eq_none.mp h) hv
+ 
+ /-- **What is confirmed about one value.** That the command's reply is this evidence is *not* part of it. -/
+ structure ExcludedBy (tbl : Table libXV.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) (w : Evidence) : Prop where
+@@ -268,7 +278,8 @@
+   have hall : ∀ v, w.ok ρ e v = true := fun v => by
+     cases w with
+     | rule c => exact (certOk_any v .bot hs).trans h.2
+-    | sum ls => cases hs
++    | guards D => exact h.2
++    | sum _ | value _ => cases hs
+   exact ⟨of_decide_eq_true h.1, hall, hs, fun v hv => w.excl (hall v) hv⟩
+ 
+ /-- **Nothing is lost**: whatever holds of `ExcludedBy` the check finds. -/

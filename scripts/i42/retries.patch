@@ -1,0 +1,37 @@
+diff --git a/.github/actions/restore-build/action.yml b/.github/actions/restore-build/action.yml
+index 8dd84a0d..49b7a9bb 100644
+--- a/.github/actions/restore-build/action.yml
++++ b/.github/actions/restore-build/action.yml
+@@ -26,10 +26,12 @@ runs:
+         use-github-cache: false
+ 
+     - name: Download the build job's store
+-      uses: actions/download-artifact@v8
+-      with:
+-        name: ${{ inputs.store }}
+-        path: ${{ runner.temp }}/store-in
++      shell: bash
++      env:
++        GH_TOKEN: ${{ github.token }}
++      run: |
++        python3 scripts/fetch_store.py --repo "$GITHUB_REPOSITORY" --run "$GITHUB_RUN_ID" \
++          --name "${{ inputs.store }}" --to "${{ runner.temp }}/store-in/${{ inputs.store }}"
+ 
+     - name: Replay the build from the store
+       shell: bash
+diff --git a/.github/workflows/audit-full.yml b/.github/workflows/audit-full.yml
+index a2f946d2..3e841e68 100644
+--- a/.github/workflows/audit-full.yml
++++ b/.github/workflows/audit-full.yml
+@@ -23,6 +23,7 @@ on:
+ 
+ permissions:
+   contents: read
++  actions: read   # scripts/fetch_store.py
+ 
+ # Every job: Lake's artifact store (CB1), read only: only ci.yml writes the caches. C2b: a Lean panic aborts the
+ # process, so the step fails (as in ci.yml).
+diff --git a/scripts/i42/fetch_store.py b/scripts/fetch_store.py
+similarity index 100%
+rename from scripts/i42/fetch_store.py
+rename to scripts/fetch_store.py
