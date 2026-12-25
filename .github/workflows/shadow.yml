@@ -79,6 +79,9 @@ jobs:
           find "$RUNNER_TEMP/front" "$RUNNER_TEMP/next" -type f -name 'lakestore-v4-*.tar.zst' -print0 2>/dev/null \
             | xargs -0 -n1 -I{} tar --zstd -xf {} -C ~/lake-store
 
+      - name: Try failed downloads again
+        run: bash scripts/patient-downloads.sh
+
       - name: Build
         uses: leanprover/lean-action@v1
         with:
