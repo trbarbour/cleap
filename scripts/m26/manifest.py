@@ -1,7 +1,10 @@
 """Step M26: the lines of a run and of `answers.tsv`, as types."""
 import ast
+import importlib.util
+import sys
 from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
 from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +44,17 @@ def numbers(text: str) -> list[int]:
     xs = ast.literal_eval(text)
     assert isinstance(xs, list) and all(type(x) is int and x >= 0 for x in xs), text
     return xs
+
+
+def module(path: Path) -> ModuleType:
+    """The script of another step, under a name of its own."""
+    name = f"{path.parent.name}_{path.stem}"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, path)
+        assert spec is not None and spec.loader is not None
+        sys.modules[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+    return sys.modules[name]
 
 
 def index(e: Entry) -> int:
