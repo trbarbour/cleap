@@ -408,6 +408,9 @@ import Cleap.Bridge.V31Write
 import Cleap.Bridge.V33Before
 import Cleap.Bridge.V33Statement
 import Cleap.Bridge.V33Tests
+import Cleap.Bridge.V35Reads
+import Cleap.Bridge.V35Record
+import Cleap.Bridge.V35Unit
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client
@@ -537,6 +540,8 @@ import Cleap.Tests.SumTo
 import Cleap.Tests.Surface
 import Cleap.Tests.TraceCount
 import Cleap.Tests.TraceReader
+import Cleap.Tests.V35Retry
+import Cleap.Tests.V35Scope
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
