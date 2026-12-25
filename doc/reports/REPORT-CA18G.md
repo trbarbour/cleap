@@ -13,7 +13,7 @@
 
 **It gets worse with the length of the tails, and not with their number.** The visits repeated grow with the square of the length. Tails of 8, 32 and 96 choices made the search visit 5, 17 and 49 times as many nodes.
 
-**In none of the six shapes was restarting faster.** So CA17C's advice stands: an option for clients that must bound the number of subtrees, with the largest threshold that they can afford, and not a default. The answers, their order and the status were the same everywhere, as CA17C proves.
+**In none of the six shapes was restarting measurably faster.** So CA17C's advice stands: an option for clients that must bound the number of subtrees, with the largest threshold that they can afford, and not a default. The answers, their order and the status were the same everywhere, as CA17C proves.
 
 ## 2. The smallest example
 
@@ -51,7 +51,7 @@ One host (Xeon, 2.3 GHz, four processors), one build, nothing else running. Medi
 | 64, 96 | 39.1 (35.6-40.0) | 52.0 (49.1-56.6) | 715.3 (690.0-748.6) | 716.1 (694.9-735.8) | 12,423, 609,063 | 596,640 |
 
 - **One above the width, and never,** are the same as at the width.
-- **The threshold 0** differs from the width less one by at most 1.7% wherever a run is longer than 10 ms. Changing early or late doesn't matter, since the rounds before the tails are small.
+- **The threshold 0** differs from the width less one by about 1% at most, wherever a run is longer than 10 ms. Changing early or late doesn't matter, since the rounds before the tails are small.
 - **The narrow chain** is too short here to show a time. CA17C has one of 200 choices.
 - **The time grows less than the visits.** Each lookup walks along the decisions of its own path, and the repeated rounds are the shorter ones.
 
@@ -106,7 +106,7 @@ Long tails gain time from compression, and all three use about 1.6 times the mem
 
 ## 9. Recommendation
 
-1. **Keep restarting experimental, and by name,** as the review of CA17C asks.
+1. **Keep restarting experimental, and by name.** The review of CA17C left this open until these measurements.
 2. **Tell a client this rule:** the threshold must be at least the width at which its trees stay, or the search goes through everything again in each round. If the client doesn't know that width, it should keep.
 3. **For long paths, look at the compressed store first.** It made the longest tails three times as fast and changes no round.
 
