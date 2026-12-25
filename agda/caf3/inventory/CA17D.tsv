@@ -1,0 +1,14 @@
+# Step CA17D. ../gate.py explains the kinds.
+driver	ca17d/Main.agda	--cubical-compatible	CA17D.Program as a program
+library	ca17d/ca17d.agda-lib	name: cleap-agda-ca17d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA17D/Client.agda	--safe --cubical-compatible
+core-root	clients/CA17D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA17D/Machine.agda	--safe --cubical-compatible
+support-root	clients/CA17D/Program.agda	--safe --cubical-compatible	forces the answers and counts while it consumes them; what ca17d/run.py measures
+core-root	clients/CA17D/Same.agda	--safe --cubical-compatible
+core-root	clients/CA17D/Size.agda	--safe --cubical-compatible
+core-root	clients/CA17D/Workloads.agda	--safe --cubical-compatible
+refused	test/refused/CA17D/EndTooSoon.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17D/ForgottenStore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17D/OtherPrice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17D/SharedStore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

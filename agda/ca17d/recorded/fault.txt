@@ -1,0 +1,6 @@
+compared: 4602 requests, half of them to each search, 26 with results written by hand; 169 differ
+the right side is opened with the left one's decision: noticed; 'cav 2 0 0 0 1 9' prints 'exhausted 4 12\n'; expected 'exhausted 4 14\n'
+compared: 4602 requests, half of them to each search, 26 with results written by hand; 991 differ
+what waits forgets its path: noticed; 'cav 2 0 0 0 1 9' prints 'exhausted 8 28\n'; expected 'exhausted 4 14\n'
+compared: 4602 requests, half of them to each search, 26 with results written by hand; 644 differ
+the open choice isn't paid for: noticed; 'cut 2 0 0 0 1 1' prints '| 0 1; | 2 0; 2 | 1 0; | 2 0; 1 | 1 0; 0 | 0 0\n'; expected '| 0 1; | 2 0; 2 | 1 0; | 0 1; | 2 0; 1 | 1 0; 0 | 0 0\n'

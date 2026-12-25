@@ -1,0 +1,13 @@
+# Step CA16D. ../gate.py explains the kinds.
+core-root	clients/CA16D/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA16D/Fuel.agda	--safe --cubical-compatible
+core-root	clients/CA16D/ReadOn.agda	--safe --cubical-compatible
+core-root	clients/CA16D/Restart.agda	--safe --cubical-compatible
+core-root	clients/CA16D/Source.agda	--safe --cubical-compatible
+core-root	clients/CA16D/State.agda	--safe --cubical-compatible
+refused	test/refused/CA16D/FailureAsNo.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16D/NoZeroInOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16D/OrderAcrossGap.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16D/PastTheBound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16D/RestartOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16D/RouteAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
