@@ -1,0 +1,11 @@
+# Step CA15E. ../gate.py explains the kinds.
+core-root	clients/CA15E/Assignments.agda	--safe --cubical-compatible
+core-root	clients/CA15E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA15E/Prune.agda	--safe --cubical-compatible
+core-root	clients/CA15E/Settled.agda	--safe --cubical-compatible
+core-root	clients/CA15E/Sound.agda	--safe --cubical-compatible
+core-root	clients/CA15E/Source.agda	--safe --cubical-compatible
+refused	test/refused/CA15E/StatusFromRefutation.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15E/StoppedCheck.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15E/TooLittleFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15E/UnjustifiedHint.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

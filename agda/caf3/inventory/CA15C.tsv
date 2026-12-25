@@ -1,0 +1,13 @@
+# Step CA15C. ../gate.py explains the kinds.
+core-root	clients/CA15C/Aged.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Booleans.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Client.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Finite.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Owing.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Signature.agda	--safe --cubical-compatible
+core-root	clients/CA15C/Table.agda	--safe --cubical-compatible
+refused	test/refused/CA15C/ForgottenConstraint.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15C/LeakedPrivate.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15C/SameWitness.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15C/UndecidedIsNo.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
