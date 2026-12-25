@@ -18,6 +18,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 6. One rule for a call with any number of arguments: `Link.Spine`, which `Link.Derive` uses for every call | REPORT-CA12F, section 8 | `Coverage`, whose translations are all derived with it; CA12F's `Cases`, `Faults`, `arity.py` |
 | 6. The shared examples have a call with three arguments (`slots`, `slotted`) and a binding inside a binding that reads the outer or the inner variable (`outerOfTwo`, `innerOfTwo`), and bindings of plain parameters (`rebound`), each with a source term written by hand in `Agreement` | REPORT-CA12F, section 8; REPORT-CA12H, section 8; CA13F (#549) | `ca12f/faults.sh`, `ca12h/replay.sh faults`: faults that the library's evidence accepted are refused there |
 | 8. A third search can be chosen, by rounds: `CA11J.Rounds`. A session gives the next k answers within a quota | Tim's decision of 25 December on REPORT-CA14G, section 8 | `CA11J.RoundsCertified`: the certificate of the engines, for any requests; `CA11J.RoundsControls`; `test/refused/CA11J/OtherRound`; `ca11j/engines.py`, part 4 |
+| 9. The answers can be had as a stream that ends with the status: `CA11J.Streams`, with any of the three stores | Tim's decision of 25 December on the question that REPORT-CA11J left open; REPORT-CA13A, section 7 | `CA11J.StreamsCertified`; `CA11J.StreamsControls`; `test/refused/CA11J/CutUntold`; `ca11j/engines.py`, parts 1, 2 and 6 |
 
 ## Decisions, and what was rejected
 
@@ -62,6 +63,12 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **`Session` stays public in the study.** The same review proposes to hide it, or to add a checked history, for wider use. That is among the limits in REPORT-CA11J, and not done here: `RoundsCertified` and the controls speak about states.
 
 **`more` is opaque.** Without that, a client's `with more r s` ran the search three times when compiled: once for the answers and once for each field of the session. `serve` and `given` hand each result to a function, since a name in a `where` is computed again at each use. The alternative, a rule that clients must not use `with` here, can't be checked.
+
+**The stream takes a store and no `join`.** Nothing is joined in it. So a client can't name a combination that means nothing.
+
+**One walk for all stores, and one proof.** `Walk` has the store's two operations as parameters. The other way, a copy of the walk for each store as the engines have it, would need a proof for each.
+
+**`fold` in the core doesn't force its summary.** Forcing needs `Agda.Builtin.Strict`, which the core may not import. A program uses `fold!` of `CA13A.Demands`, which is executable support and is proved to give the same value.
 
 ## What was run
 
@@ -115,3 +122,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 8 | Four faults put into a copy of `CA11J.Rounds`, one at a time | All noticed: a growing step, `exhausted` said too early, answers in the wrong order, and `more` no longer opaque (1,113 bytes) |
 | 8, after the review of #584 | `CA11J.RoundsControls`: `idle`, `complete-but-cut`, `seen-to-be-complete` | Accepted. A quota of 0 leaves the session as it was, and a client with the only answer still reads `cut` |
 | 8, after the review of #584 | `ca11j/engines.py`, new part 5: GHC counts the transitions of one request | 2,047 for a client of the answers, of the session, and of both, as the tree has. 6,141 with a copy of `more` that isn't opaque. The other parts as before |
+| 9 | `CA11J.StreamsControls` and `test/refused/CA11J/CutUntold` | Accepted, and refused with UnequalTerms (`cut != exhausted`) |
+| 9 | `ca11j/engines.py` | 3,244 runs on ten names, streams included, print what an account without a search expects. First answer of `triangle 128` with 0.13 MB allocated, with each store. Live data as in REPORT-CA11J, section 7 |
+| 9, a first version of its last part | The answers of `triangle 256` were counted and not read | 43 MB live with the stream, 39 and 45 with the engines. The part now reads every number, as CA13A's measurement did |
+| 9, merged with the last form of change 8 | `ca11j/engines.py` | All six parts passed |
