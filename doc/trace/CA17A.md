@@ -1,6 +1,6 @@
 # Step CA17A: the order of the hybrid search (25 December)
 
-Source: the brief CA17A in `doc/TASK-AGDA-ROUNDS.md` and section 2 of `doc/REVIEW-AGDA-AFTER-564.md`, both landed after this branch's base `8aa4ec4`. Report `doc/reports/REPORT-CA17A.md`. New files only, under `agda/clients/CA17A/`, `agda/test/refused/CA17A/` and `agda/ca17a/`, and `agda/caf3/inventory/CA17A.tsv`. It imports landed modules only. Shared code, selectors, the workflow, the pin and existing scripts are unchanged.
+Source: the brief CA17A in `doc/TASK-AGDA-ROUNDS.md` and section 2 of `doc/REVIEW-AGDA-AFTER-564.md`, read after the work's first base `8aa4ec4`. Report `doc/reports/REPORT-CA17A.md`. New files under `agda/clients/CA17A/`, `agda/test/refused/CA17A/` and `agda/ca17a/`, and `agda/caf3/inventory/CA17A.tsv`, and one line of `doc/reports/REPORT-CA11J.md` that said there was no theorem yet. It imports landed modules only. Shared code, selectors, the workflow, the pin and existing scripts are unchanged.
 
 | Requirement | Met by | Verified by |
 | --- | --- | --- |
@@ -11,16 +11,17 @@ Source: the brief CA17A in `doc/TASK-AGDA-ROUNDS.md` and section 2 of `doc/REVIE
 | R5. The special cases | `cheapest-first`, `one-high-limit` | `split-0`, `split-2` |
 | R6. Another first limit can reorder | `split`, `other-beginning` | `DepthFirst` refused |
 | R7. Partial requests | `Prefix.unit-prefix`, `unit-complete`; `Words.marked-prefix` | `within-a-round`; every pause in the enumeration; `NotOver` refused |
-| R8. An independent copy of the review's enumeration | `agda/ca17a/enumerate.py` | The review's five figures |
+| R8. The search that clients name | `Served.served-prefix`, `served-complete` | They are stated of `CA11J.Rounds.serve` itself |
+| R9. An independent copy of the review's enumeration | `agda/ca17a/enumerate.py` | The review's five figures |
 
 ## Audit classes and dependencies
 
 | Path | Class | Options | Builtins beyond the core list |
 | --- | --- | --- | --- |
-| `clients/CA17A/{Sorting,Order,Prefix,Words,Controls}` | Verified core | `--safe --cubical-compatible` | None (`agda/caf2/run.sh roots`) |
+| `clients/CA17A/{Sorting,Order,Prefix,Words,Served,Controls}` | Verified core | `--safe --cubical-compatible` | None (`agda/caf2/run.sh roots`) |
 | `test/refused/CA17A/*` | Refused, outside both | The core's | None |
 
-`Order` rests on `Sorting`, on CA11E's price and on CA14G's `Bands` and `Rounds`. `Prefix` adds CA14G's `Machine`, `Counts` and `Demand`, and `Words` adds both. There is no compiled program, so no executable support, driver or library file.
+`Order` rests on `Sorting`, on CA11E's price and on CA14G's `Bands` and `Rounds`. `Prefix` adds CA14G's `Machine`, `Counts` and `Demand`, and `Words` adds both. `Served` adds `CA11J.Rounds` and `RoundsCertified`. There is no compiled program, so no executable support, driver or library file.
 
 ## Decisions, and what was rejected
 
@@ -33,6 +34,8 @@ Source: the brief CA17A in `doc/TASK-AGDA-ROUNDS.md` and section 2 of `doc/REVIE
 **Partial requests by an invariant of the machine, not by cutting rounds (R7).** Relating each pause to a completed round would need the number of answers and transitions at each pause. The invariant needs neither.
 
 **The machine on marked trees, not a second machine that carries positions (R3).** A second machine would need its own proof of agreement. Marking changes only the leaves, so the landed machine itself gives the evidence.
+
+**`Served` repeats the link from a session to CA14G's requests.** `CA11J.RoundsCertified.as-requests` proves it, but over a private list of pairs, so `unit-prefix` can't be applied to it from outside. Making that name public would remove about 25 lines here. It is shared code, so it is left to its owner.
 
 **Tests on Bool are defined by recursion** and not as indexed families, so that matching stays inside Cubical Agda's supported matches.
 

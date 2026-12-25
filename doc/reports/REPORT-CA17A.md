@@ -1,6 +1,6 @@
 # Report: step CA17A (the order in which the hybrid search gives its answers)
 
-25 December 2026 · Claude for Timothy Barbour · Brief: CA17A in `doc/TASK-AGDA-ROUNDS.md` (after this branch's base) · Trace [`doc/trace/CA17A.md`](../trace/CA17A.md) · Base `8aa4ec4` · Sources [`agda/clients/CA17A/`](../../agda/clients/CA17A), [`agda/test/refused/CA17A/`](../../agda/test/refused/CA17A), [`agda/ca17a/`](../../agda/ca17a)
+25 December 2026 · Claude for Timothy Barbour · Brief [CA17A](../TASK-AGDA-ROUNDS.md#ca17a) · Trace [`doc/trace/CA17A.md`](../trace/CA17A.md) · Started from `8aa4ec4`, submitted on `5d6c4c0` · Sources [`agda/clients/CA17A/`](../../agda/clients/CA17A), [`agda/test/refused/CA17A/`](../../agda/test/refused/CA17A), [`agda/ca17a/`](../../agda/ca17a)
 
 ## 1. Answer
 
@@ -25,6 +25,7 @@ The price of an answer is the number of open choices on its path. A choice whose
 | After any list of requests (answers wanted, transitions allowed): what was given is a beginning of the sorted list | `Prefix.unit-prefix`; any growth of the limit: `Prefix.prefix` |
 | It is the whole list when nothing is held or left | `Prefix.unit-complete` |
 | With each answer marked by its branches: the machine gives the same values, and the marks are a beginning of the marks of the sorted derivations | `Words.unmarked`, `Words.marked-prefix` |
+| The same for the search that clients name, `CA11J.Rounds`: what `serve` gave is a beginning of the sorted list, and all of it when the state is `exhausted` | `Served.served-prefix`, `served-complete` |
 | Two derivations with the same branches are the same | `Words.word-once` |
 
 "Sorted stably" is itself checked: `Sorting.sort-ordered`, `sort-class` (each key's elements in their old order) and `only-one` (these two properties leave one list).
@@ -73,7 +74,7 @@ Another 20,000 drawn trees of height up to 7, also with larger steps, gave 10,69
 ## 6. Limits
 
 - Finite trees, and limits that only rise. Nothing is said of infinite searches or of time and memory.
-- The result is about the machine in `CA14G.Machine`. A shared wrapper needs its own link to it. No pending pull request was used or assumed.
+- `Served` speaks of sessions that begin with `by-rounds`. `CA11J.Rounds` leaves its constructor public, and nothing is said of a session that a client makes up.
 - Having every answer isn't the same as knowing that there are no more. In 2,412 of the runs work was left after the last answer, so a client needs the status.
 - `unit-prefix` doesn't say how long the beginning is. CA14G's `ask-is` and `in-reach` do.
 
@@ -88,5 +89,5 @@ Another 20,000 drawn trees of height up to 7, also with larger steps, gave 10,69
 
 - `python3 agda/ca17a/enumerate.py`, and `python3 agda/ca17a/enumerate.py deeper`. Seconds each.
 - The audit: `agda/caf2/run.sh roots $(cat agda/ca17a/roots.txt)`.
-- The inventory: `python3 agda/caf3/gate.py inventory --base 8aa4ec4`.
-- The study's whole check: `CLEAP_AGDA_BASE=8aa4ec432e3293efcbafcf96b9b49d281f0ff539 agda/scripts/check.sh`. All eight parts passed on this base, each run by itself.
+- The inventory: `python3 agda/caf3/gate.py inventory --base 5d6c4c0`.
+- The study's whole check: `CLEAP_AGDA_BASE=8aa4ec432e3293efcbafcf96b9b49d281f0ff539 agda/scripts/check.sh`. All eight parts passed on this base, each run by itself. `Served` was added on `5d6c4c0`, after `CA11J.Rounds` had landed. CI runs the whole check there.

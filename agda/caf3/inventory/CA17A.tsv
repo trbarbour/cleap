@@ -2,6 +2,7 @@
 core-root	clients/CA17A/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA17A/Order.agda	--safe --cubical-compatible
 core-root	clients/CA17A/Prefix.agda	--safe --cubical-compatible
+core-root	clients/CA17A/Served.agda	--safe --cubical-compatible
 core-root	clients/CA17A/Sorting.agda	--safe --cubical-compatible
 core-root	clients/CA17A/Words.agda	--safe --cubical-compatible
 refused	test/refused/CA17A/DepthFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
