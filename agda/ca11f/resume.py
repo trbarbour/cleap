@@ -4,7 +4,7 @@
 
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11f/resume.py check'                       about two minutes, mostly compiling
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11f/resume.py measure <samples> <raw.csv>' the check, then the timings
-    nix-shell agda/toolchain.nix --run 'python3 agda/ca11f/resume.py support'                     what Program.agda reaches, as
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca11f/resume.py support'                     what CA11F.Program reaches, as
                                                     executable support (doc/ARCHITECTURE.md, "Agda audit classes and strictness")
 
 Needs `agda` of the study's pin on the PATH, and works on a copy. Run nothing else on the machine while it measures. How a
@@ -181,9 +181,9 @@ def check(program: Path) -> None:
     print(f"check: {by_hand} requests written by hand and {len(work) - by_hand} others printed what was expected", flush=True)
     code = program.parent / "MAlonzo" / "Code"
     own = sorted(p.stem for p in (code / "CA11F").glob("*.hs"))
-    if own != ["Machine"] or any((code / m).exists() for m in ("Cubical", "Translated.hs", "Link/Correct.hs")):
+    if own != ["Machine", "Program"] or any((code / m).exists() for m in ("Cubical", "Translated.hs", "Link/Correct.hs")):
         fail(f"other modules are compiled: {own}")
-    print("compiled: of this step's modules CA11F.Machine alone, and no proof")
+    print("compiled: of this step's modules CA11F.Machine and CA11F.Program, and no proof")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -249,7 +249,7 @@ def measure(program: Path, samples: int, raw: Path) -> None:
 # ---------------------------------------------------------------------------------------------------------------------
 # The measured program as executable support. CAF2's checker is for the core, and refuses it; this is a review of its imports.
 
-SUPPORT: Final = {"Program", "CA10F.Program", "CA10J.Program"}     # every other project module that it reaches is core
+SUPPORT: Final = {"CA11F.Program", "CA10F.Program", "CA10J.Program"}     # every other project module that it reaches is core
 STRICT: Final = "Agda.Builtin.Strict"
 
 
@@ -264,7 +264,7 @@ def core_builtins() -> set[str]:
 
 def support(root: Path) -> None:
     allowed = core_builtins()
-    done = subprocess.run(["agda", f"--dependency-graph={root / 'graph.dot'}", "Program.agda"], cwd=root / "ca11f", capture_output=True, text=True)
+    done = subprocess.run(["agda", f"--dependency-graph={root / 'graph.dot'}", "CA11F/Program.agda"], cwd=root / "clients", capture_output=True, text=True)
     if done.returncode != 0:
         fail(f"Program is not accepted: {done.stdout[-3000:]}{done.stderr}")
     graph = (root / "graph.dot").read_text()
@@ -272,11 +272,11 @@ def support(root: Path) -> None:
     # one of its edges leaves the core. What a support module imports itself is read from its text.
     names = dict(re.findall(r'(m\d+)\[label="([^"]*)"', graph))
     edges = {(names[a], names[b]) for a, b in re.findall(r"(m\d+) -> (m\d+)", graph)}
-    if "Program" not in names.values() or not edges:
+    if "CA11F.Program" not in names.values() or not edges:
         fail("the graph doesn't show Program")
     ours = sorted(name for name in names.values() if not name.startswith("Agda."))
     for module in ours:
-        files = [file for part in ("src", "clients", "ca11f") if (file := root / part / (module.replace(".", "/") + ".agda")).exists()]
+        files = [file for part in ("src", "clients") if (file := root / part / (module.replace(".", "/") + ".agda")).exists()]
         if len(files) != 1:
             fail(f"{module} is {len(files)} files")
         options = [line for line in files[0].read_text().splitlines() if "OPTIONS" in line]
@@ -288,7 +288,7 @@ def support(root: Path) -> None:
         if module.startswith("Agda.") and not importer.startswith("Agda.") and module not in allowed and not (module == STRICT and importer in SUPPORT):
             fail(f"{importer} imports {module}")
     for module in sorted(SUPPORT):
-        text = next(file for part in ("clients", "ca11f") if (file := root / part / (module.replace(".", "/") + ".agda")).exists()).read_text()
+        text = (root / "clients" / (module.replace(".", "/") + ".agda")).read_text()
         print(f"support {module}: imports {' '.join(sorted(set(re.findall(r'^ *(?:open +)?import +([^ \n]+)', text, re.M))))}")
     print(f"core, reached from it: {' '.join(m for m in ours if m not in SUPPORT)}")
 

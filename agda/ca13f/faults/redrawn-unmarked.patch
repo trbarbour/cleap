@@ -1,0 +1,30 @@
+--- a/src/Kics/Lift.agda
++++ b/src/Kics/Lift.agda
+@@ -251,11 +251,26 @@
+ expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+ expand t          = t
+ 
++-- FAULT. `replace d e t`: `t` with the term `e` for its variable `d`, and one binder fewer.
++raiseBy : Nat → Term → Term
++raiseBy zero    t = t
++raiseBy (suc n) t = raise 0 (raiseBy n t)
++
++replace     : Nat → Term → Term → Term
++replaceArgs : Nat → Term → List (Arg Term) → List (Arg Term)
++replace d e (var x as)        = if x ≡ᵇ d then raiseBy d e else var (if x <ᵇ d then x else x ∸ 1) (replaceArgs d e as)
++replace d e (con k as)        = con k (replaceArgs d e as)
++replace d e (def f as)        = def f (replaceArgs d e as)
++replace d e (lam v (abs x t)) = lam v (abs x (replace (suc d) e t))
++replace d e t                 = t
++replaceArgs d e []             = []
++replaceArgs d e (arg i a ∷ as) = arg i (replace d e a) ∷ replaceArgs d e as
++
+ -- Puts the lambda back, everywhere, before anything else looks at the term.
+ expandBinds     : Term → Term
+ expandBindsArgs : List (Arg Term) → List (Arg Term)
+ expandBinds (def f as) with f ==ⁿ quote share | expandBindsArgs as
+-... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ [])
++... | true  | a ∷ b ∷ arg _ e ∷ arg i (lam v (abs x t)) ∷ [] = replace 0 (e) t
+ ... | true  | a ∷ b ∷ e ∷ arg i t ∷ []         = def f (a ∷ b ∷ e ∷ arg i (lam visible (abs "x" (expand t))) ∷ [])
+ ... | _     | as′                              = def f as′
+ expandBinds (con k as)        = con k (expandBindsArgs as)
