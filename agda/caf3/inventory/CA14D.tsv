@@ -1,0 +1,14 @@
+# Step CA14D. ../gate.py explains the kinds.
+driver	ca14d/Main.agda	--cubical-compatible	CA14D.Program as a program
+library	ca14d/ca14d.agda-lib	name: cleap-agda-ca14d; include: ../src ../clients .; depend: cubical; flags: -W error	settings of the driver ca14d/Main.agda
+core-root	clients/CA14D/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA14D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA14D/Model.agda	--safe --cubical-compatible
+core-root	clients/CA14D/Solver.agda	--safe --cubical-compatible
+support-root	clients/CA14D/Program.agda	--safe --cubical-compatible	answers requests with the two draws and with the direct answer; what ca14d/run.py compares when compiled
+refused	test/refused/CA14D/AcrossTheGap.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14D/EmptyIsNotEnded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14D/EndsAreNeighbours.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14D/NineOperations.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14D/StopsAtTheGap.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14D/ZeroCountedTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
