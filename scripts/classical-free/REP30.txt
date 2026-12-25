@@ -1,0 +1,5 @@
+# Step REP30 (doc/TASK-LEAN-AFTER-588.md, REP30): the written origin of five generated observations.
+Cleap/Bridge/REP30Origin.lean
+Cleap/Tests/REP30Made.lean
+Cleap/Tests/REP30Origin.lean
+Cleap/Tests/REP30Tools.lean
