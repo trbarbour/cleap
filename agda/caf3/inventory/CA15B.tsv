@@ -1,0 +1,12 @@
+# Step CA15B. ../gate.py explains the kinds.
+core-root	clients/CA15B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA15B/Count.agda	--safe --cubical-compatible
+core-root	clients/CA15B/Later.agda	--safe --cubical-compatible
+core-root	clients/CA15B/Link.agda	--safe --cubical-compatible
+core-root	clients/CA15B/Program.agda	--safe --cubical-compatible
+core-root	clients/CA15B/Regions.agda	--safe --cubical-compatible
+refused	test/refused/CA15B/EarlyFalse.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15B/ForgottenLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15B/OccurrencesAsRows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15B/SharedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15B/ShortFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
