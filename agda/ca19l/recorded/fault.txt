@@ -1,0 +1,6 @@
+compared: 2767 requests, of which 15 have results written by hand; 354 differ
+a record is read without its check: noticed; 'mt1 1 0 0 1000000000' prints '0 0 2 2\n'; expected '1 0 1 1\n'
+compared: 2767 requests, of which 15 have results written by hand; 160 differ
+the old caller's path is copied: noticed; 'ks1 1 0 0 1000000000' prints '0 0 3 6\n'; expected '0 0 3 5\n'
+compared: 2767 requests, of which 15 have results written by hand; 109 differ
+labelled replies are those of the first caller: noticed; 'ktr 1 0 0 1000000000' prints '0: ; 1: ; end\n'; expected '0: ; 1: 0@1 ; end\n'
