@@ -10,6 +10,8 @@ covers agda/clients/CA11J and agda/test/refused/CA11J only.
 3. No proof is compiled into the client.
 4. The search by rounds gives each client what it asks for, in the order of its rounds, by an account that sorts the answers by
    price and makes no search. It finds an answer beside trees of 2^40 leaves that only fail.
+5. A stream gives what the engines give, with each store. It gives its first answer early, and a client reads all answers of a
+   large triangle, and then the status, in little memory.
 Needs `agda` of the study's pin on the PATH, and works on a copy.
 """
 import importlib.util
@@ -29,10 +31,10 @@ sys.modules["ca10f"] = f
 spec.loader.exec_module(f)
 
 STORES: Final = "ltc"
-ENGINES: Final = ("==", *(store + join for store in STORES for join in "sw"))      # `==` is the reference
+ENGINES: Final = ("==", *(store + join for store in STORES for join in "swa"))     # `==` is the reference; `a` is a stream
 
 # Written by hand from the meaning of the requests, not from a run.
-BY_HAND: Final = {"ur 2 2": "exhausted 2 1 0", "ur 2 1": "cut 2", "ur 2 0": "cut", "u1 2 0": "none", "u1 2 1": "2", "us 2 1": "cut", "us 0 0": "exhausted",
+BY_HAND: Final = {"ur 2 2": "exhausted 2 1 0", "ur 2 1": "cut 2", "ur 2 0": "cut", "u1 2 0": "none", "u1 2 1": "2", "us 2 1": "cut", "us 0 0": "exhausted", "uc 2 1": "3 cut",
                   "tr 1 2": "exhausted (1,1) (1,0) (0,0)", "ux 1 1": "not a request", "xr 1 1": "not a request", "ur 1": "not a request"}
 
 
@@ -47,6 +49,14 @@ def sampled(program: Path, request: str) -> "f.Sample":      # type: ignore[name
     return sample
 
 
+def checksum(answers: "list[f.Answer]") -> int:      # type: ignore[name-defined]
+    """CA13A.Demands.mix: one number that depends on every number of every answer, and on their order."""
+    found = 0
+    for number in (n for answer in answers for n in answer):
+        found = (31 * found + number + 1) % 1000003
+    return found
+
+
 def expected(member: str, demand: str, n: int, fuel: int) -> str:
     status, answers = f.predicted(member, n, fuel)
     match demand:
@@ -54,6 +64,8 @@ def expected(member: str, demand: str, n: int, fuel: int) -> str:
             return f.rendered(status, answers)
         case "s":
             return status + "\n"
+        case "c":
+            return f"{checksum(answers)} {status}\n"
         case _:
             return f.rendered("", answers[:1]).strip() + "\n" if answers else "none\n"
 
@@ -62,7 +74,7 @@ def check(program: Path) -> None:
     cases = [(member, n, fuel) for member in "uti" for n in range(5) for fuel in range(f.enough(member, n) + 2)]
     work = [(engine + request, want + "\n") for request, want in BY_HAND.items() for engine in ENGINES]
     work += [(f"{engine}{member}{demand} {n} {fuel}", expected(member, demand, n, fuel))
-             for member, n, fuel in cases for demand in "rs1" for engine in ENGINES]
+             for member, n, fuel in cases for demand in "rs1c" for engine in ENGINES]
     work += [(f"{engine}ur 1 1", "not a request\n") for engine in ("ll", "xs", "=s", "l=")]
 
     def compare(item: tuple[str, str]) -> None:
@@ -71,10 +83,11 @@ def check(program: Path) -> None:
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(compare, work))
-    print(f"answers: {len(work)} runs printed what was expected, on {len(ENGINES)} names of engines")
+    print(f"answers: {len(work)} runs printed what was expected, on {len(ENGINES)} names of engines and streams")
 
 
 PLENTY: Final = 10 ** 15
+LIVE: Final = 2.0             # megabytes; seen: 1.01 and 0.12, where the strict search has 10.6 and 4.5
 BYTES: Final = 600            # seen: 473 when a request runs once, 1,113 when the program runs it three times
 
 # Written by hand from the meaning of the requests.
@@ -137,8 +150,23 @@ def joins(program: Path) -> None:
     for engine in ENGINES:
         first, whole = (sampled(program, f"{engine}t{demand} 128 129").allocated for demand in "1s")
         print(f"{engine} | {first:.2f} | {whole:.2f}")
-        if engine[1] == "w" and first > whole / 20 or engine[1] != "w" and first < whole * 0.9:
+        if engine[1] in "wa" and first > whole / 20 or engine[1] not in "wa" and first < whole * 0.9:
             fail(f"{engine}: its join isn't the one that its name says")
+
+
+def streams(program: Path) -> None:
+    """Most live data, seen at frequent collections, while every answer is read and then the status."""
+    print("search | most live MB while the answers of triangle 128 are read, then the status | of upTo 600")
+    for engine in ("cs", "cw", "ca"):
+        live = []
+        for member, n in (("t", 128), ("u", 600)):
+            sample = f.run(program, f"{engine}{member}c {n} {n + 1}", ("-G1", "-A256k", "-F0.1"))
+            if sample is None or sample.output != expected(member, "c", n, n + 1):
+                fail(f"{engine}{member}c {n}: {sample.output if sample else 'stopped'!r}")
+            live.append(sample.live)
+        print(f"{engine} | {live[0]:.2f} | {live[1]:.2f}")
+        if engine == "ca" and max(live) > LIVE:
+            fail(f"the stream holds more than {LIVE} MB")
 
 
 def main() -> None:
@@ -151,11 +179,12 @@ def main() -> None:
         if done.returncode != 0:
             fail(f"the driver is not compiled: {done.stdout[-3000:]}{done.stderr}")
         code = root / "out" / "MAlonzo" / "Code"
-        if proofs := [m for m in ("CA11J/Certified", "CA10J/Agreement", "CA10A/Answers", "CA11J/RoundsCertified", "CA14G/Demand", "CA14G/Rounds", "Cubical") if (code / m).exists() or (code / f"{m}.hs").exists()]:
+        if proofs := [m for m in ("CA11J/Certified", "CA10J/Agreement", "CA10A/Answers", "CA11J/RoundsCertified", "CA11J/StreamsCertified", "CA13A/Agreement", "CA14G/Demand", "CA14G/Rounds", "Cubical") if (code / m).exists() or (code / f"{m}.hs").exists()]:
             fail(f"proofs are compiled into the client: {proofs}")
         check(root / "out" / "Main")
         joins(root / "out" / "Main")
         rounds(root / "out" / "Main")
+        streams(root / "out" / "Main")
 
 
 if __name__ == "__main__":

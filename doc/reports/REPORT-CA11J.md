@@ -8,6 +8,8 @@
 
 **A client can also name a third search, by rounds** (Tim's decision of 25 December). It goes depth first up to a limit, keeps what it left, and raises the limit by one. So it finds a cheap answer beside a huge tree that only fails. It has an order of its own and the same certificate. Section 6 describes it.
 
+**And it can take the answers as a stream** that ends with its status (Tim's decision of the same day). That is for a client that reads every answer and wants the status last. Section 7 describes it.
+
 **The runtime's `join` stays strict.** Tim agreed on 24 December that it should wait. CA13A then found that the waiting one can take memory that grows with the square of the number of answers. Astra's review through #553 advised to keep the strict one, and Tim accepted that the same day, "so long as we know it is safe". Section 4 has the evidence. In short: the strict `join` returns the same outcome (proved), and every search ends (by Agda's termination check). On paths of a million choices neither `join` ran out of stack or memory. **But a strict search always does all of its work**, so a client that wants only a first answer from a very large search should name the waiting `join`.
 
 ## 2. The decision table
@@ -17,7 +19,7 @@
 | **Interface.** The smaller certificate `Answers`, in modules apart from the search | In use. `check.sh` refuses a search below it | A client reads answers without the search or the bridge | One more record to keep up to date, `interface-imports.txt` | Keep | Revert change 2. Clients' imports still hold |
 | **Join.** The runtime's own | Strict, as before | | | **Decided by Tim: it stays strict**, on the evidence in section 4. This replaces the earlier plan | Nothing to do |
 | **Join.** The waiting one, by name | `CA11J.Engines` | First answer of `triangle 128` with 0.13 MB allocated and not 21. After a cheap cut the status in 5 ms and not 84 | All answers and then the status: 88 MB and not 36 with 2^18 answers; on a chain to the left 48 MB and not 0.4 with 2,000 choices | Offer it for a first answer, or for the status alone (the review agrees) | The client names `reference` |
-| **Stream** that ends with its status (CA13A) | Not in this step | All answers and then the status with 0.04 MB. A third of the time on a full tree, about the same as strict on `upTo 600` | The status alone needs the whole search | Offer it beside the outcome, for clients that read all answers and want the status last. The review advises the same. A change of its own | It is a module of its own |
+| **Stream** that ends with its status (CA13A) | By name: `CA11J.Streams`, with any store | All answers and then the status with 0.04 MB on a full tree with 2^18 answers, and not 36. `triangle 128`: 1.0 MB and not 10.6 | The status alone needs the whole search. One more interface to maintain | **Decided by Tim on 25 December: offered by name**, beside the outcome. The review advises the same | Remove the module. Nothing else uses it |
 | **Store.** Compressed paths | By name | `upTo 1500` in 164 ms and not 6,176. Never much slower than the list on generated programs | A module of about 100 lines and its proofs. Up to 15% slower than the plain trie on some shapes | Use it where speed matters. The list stays the reference | The client names `list` |
 | **Store.** The plain trie | By name, for comparison | | Twice as slow as the list for a few choices very deep in calls | Keep it for comparison only | |
 | **Search by rounds** (CA14G's `Keep`) | By name: `CA11J.Rounds`. The first limit is its setting | An answer of price 16 beside trees of 2^40 leaves in 0.16 s. Depth first had none after 20 s, already at price 3 (CA14G). `triangle 96` takes as long as depth first | Where all answers are deep, the first one comes late or never. What waits is kept, up to 2^n subtrees at limit n. An order of its own | **Decided by Tim: offered by name.** Depth first stays the default. Restarting isn't offered | Remove the module. Nothing else uses it |
@@ -27,9 +29,7 @@ The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA1
 
 ## 3. What is left for Tim
 
-**The stream as a second interface in the study.** `CA13A.Stream` is on main as a study. Recommended: name it beside the outcome as an interface that clients may choose, in a change of its own.
-
-It doesn't block other work. No default engine, pin or foundational policy changes with this step.
+Nothing. All choices in the table are made. No default engine, pin or foundational policy changes with this step.
 
 ## 4. Is the strict `join` a safe default?
 
@@ -88,7 +88,31 @@ A fault that the generator and the source reader make alike can only be found by
 
 **A cost that the types didn't show.** In the first version a compiled client ran each request three times. Agda unfolds what stands in a `with`, and a record becomes its fields there, so the search was copied to each place that used a part of the result. All results were right. The count of comparisons on `triangle 96` was exactly three times that of the depth-first search. `more` is now opaque, so Agda can't unfold it, and `ca11j/engines.py` fails if a request allocates more than 600 bytes for each transition (473 now, 1,113 before). **Any search that returns a record can meet this**, so measure a compiled client and not only the search.
 
-## 7. Limits
+## 7. The stream of answers
+
+**How a client uses it.** `stream-by store fuel t` gives the answers one at a time, and the status where they end. `fold` makes a summary of all answers with the status, in one pass. `take k` gives at most k answers, and a status only if it saw the end. `final` gives the status alone, at the cost of the whole search.
+
+**What is proved**, in `CA11J.StreamsCertified`, for every store, every tree and every fuel, also after a cut:
+
+| Statement | Name |
+| --- | --- |
+| The stream is the same with each store, constructor by constructor | `one-stream` |
+| It holds what every engine returns: the same answers in the same order, and the status | `holds-any` |
+| What `fold`, `take` and `final` give, in terms of any engine's outcome; and a status from `take` means that nothing was left out | `fold-is`, `take-is`, `final-is`, `take-whole` |
+| It has the certificate `Answers`, and each answer keeps its source derivation on the way to an engine's list and back | `answers-of-stream`, `stream-to-engine`, `engine-to-stream` |
+
+**New here is the store.** CA13A had the list only. `Walk` takes any store, and `Agree` proves it equal to CA13A's walk if the stores agree at the start and after each decision. So the plain trie and compressed paths needed no search proof of their own.
+
+**Memory**, most live data in MB with compressed paths, every answer read and then the status (`ca11j/engines.py`):
+
+| Program | Strict | Waiting | Stream |
+| --- | ---: | ---: | ---: |
+| `triangle 128` | 10.6 | 2.5 | **1.0** |
+| `upTo 600` | 4.5 | 0.21 | **0.12** |
+
+**The client must read the answers.** When a client only counted the 33,153 answers of `triangle 256`, the stream held 43 MB, about as much as the engines. An answer that nobody reads leaves its computation behind in the generated tree, as CA13A saw when only the status was asked for. With each number read it held 3.8 MB, against 76 for the strict search.
+
+## 8. Limits
 
 - `Search.Programs` still uses the reference. An engine is chosen in `CA11J.Engines`, by clients of the study.
 - Memory figures are seen at collections and are lower bounds.

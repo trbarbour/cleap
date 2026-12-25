@@ -5,8 +5,10 @@
 --
 --   store   l the list   t the trie   c the trie with compressed paths
 --   join    s strict   w waiting       (`==` in place of both: `reference`)
+--           a no join: the answers as a stream
 --   member  those of CA10J.Program: u `upTo n`, t `triangle n`, d three choices after n calls, ...
 --   demand  r the status and every answer   1 the first answer alone   s the status alone
+--           c a checksum of all answers (CA13A's, which reads every number), and then the status
 --
 -- or `by<member><demand> <n> <first> <k> <quota> <times>`, the search by rounds from the limit
 -- `first`: so many requests, each for k answers within that quota. With r there are fewer
@@ -26,8 +28,10 @@ open import CA10J.Program using (Work; work; works)
 open import CA14G.Workloads using (hidden)
 open import CA11J.Engines
 open import CA11J.Rounds
+open import CA11J.Streams
+open import CA13A.Demands using (fold!; foldl!; mix)
 open import Agda.Builtin.Char using (Char)
-open import Agda.Builtin.String using (String; primStringToList)
+open import Agda.Builtin.String using (String; primStringToList; primShowNat)
 
 engine : Char → Char → Maybe Engine
 engine '=' '=' = just reference
@@ -45,10 +49,41 @@ show τ 's' o = showStatus (status o) & "\n"
 show τ '1' o with answers o
 ... | []    = "none\n"
 ... | v ∷ _ = showValue τ v & "\n"
+show τ 'c' o = summed (foldl! (mix τ) 0 (answers o)) (status o)
+  where
+  summed : Nat → Status → String
+  summed n p = primShowNat n & " " & showStatus p & "\n"
 show τ _   o = "not a request\n"
 
-perform : Engine → Work → Char → Nat → String
-perform e (work τ t) d fuel = show τ d (search-by e fuel t)
+-- The same requests with a stream. Each is served by one client of CA11J.Streams.
+show-stream : (τ : Ty) → Char → Stream (Val τ) → String
+show-stream τ 'r' s = all (fold (λ text v → text & " " & showValue τ v) "" s)
+  where
+  all : String × Status → String
+  all (text , p) = showStatus p & text & "\n"
+show-stream τ 's' s = showStatus (final s) & "\n"
+show-stream τ '1' s = first (front (take 1 s))
+  where
+  first : List (Val τ) → String
+  first []      = "none\n"
+  first (v ∷ _) = showValue τ v & "\n"
+show-stream τ 'c' s = summed (fold! (mix τ) 0 s)
+  where
+  summed : Nat × Status → String
+  summed (n , p) = primShowNat n & " " & showStatus p & "\n"
+show-stream τ _   s = "not a request\n"
+
+perform : Engine ⊎ Store → Work → Char → Nat → String
+perform (inl e) (work τ t) d fuel = show τ d (search-by e fuel t)
+perform (inr s) (work τ t) d fuel = show-stream τ d (stream-by s fuel t)
+
+searcher : Char → Char → Maybe (Engine ⊎ Store)
+searcher 'l' 'a' = just (inr list)
+searcher 't' 'a' = just (inr trie)
+searcher 'c' 'a' = just (inr compressed)
+searcher s   j   with engine s j
+... | just e  = just (inl e)
+... | nothing = nothing
 
 batches : (τ : Ty) (k quota times : Nat) → Session (Val τ) → String
 batches τ k quota zero    s = showStatus (state-of s) & "\n"
@@ -67,7 +102,7 @@ member-by-rounds w   n = works w n
 program : String → String
 program input = read (primStringToList input)
   where
-  with-numbers : Maybe Engine → Char → Char → Maybe (Nat × List Char) → String
+  with-numbers : Maybe (Engine ⊎ Store) → Char → Char → Maybe (Nat × List Char) → String
   with-numbers (just e) w d (just (n , ' ' ∷ cs)) with works w n | last cs
   ... | just x | just fuel = perform e x d fuel
   ... | _      | _         = "not a request\n"
@@ -99,5 +134,5 @@ program input = read (primStringToList input)
 
   read : List Char → String
   read ('b' ∷ 'y' ∷ w ∷ d ∷ ' ' ∷ cs) = in-rounds w d (numbers 5 cs)
-  read (s ∷ j ∷ w ∷ d ∷ ' ' ∷ cs) = with-numbers (engine s j) w d (number cs)
+  read (s ∷ j ∷ w ∷ d ∷ ' ' ∷ cs) = with-numbers (searcher s j) w d (number cs)
   read _                          = "not a request\n"
