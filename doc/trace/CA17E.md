@@ -36,7 +36,7 @@ Source: `doc/TASK-AGDA-ROUNDS.md`, CA17E; `doc/REVIEW-AGDA-THROUGH-621.md`, whic
 
 **Coverage after a cut is stated with prices** (CA11E), as in CA13C. Without them a cut would allow no conclusion at all, although the client has everything that the fuel pays for.
 
-**The reader doesn't return the rest of the stream.** Then a client could go on reading. But whoever holds that rest from the start holds every answer, which is the mistake that the measurement shows.
+**The reader doesn't return the rest of the stream.** With it a client could go on reading. The brief doesn't ask for that, and pages are what the search by rounds and the pausing machines are for.
 
 **No change of `take`.** I had expected it to hold its list. The measurement says otherwise.
 
