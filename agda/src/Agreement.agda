@@ -11,7 +11,7 @@ open import Kics.Bag
 open import Kics.Runtime
 open import Kics.Examples
 open import Link.Statement
-open import Meaning.Demand using (Exp; ∅; _▸_; nat; Val; call; ε; _▹_; var; here; there; sucᵉ; rec; bindᵉ; zeroᵉ)
+open import Meaning.Demand using (Exp; ∅; _▸_; nat; Val; call; ε; _▹_; var; here; there; sucᵉ; pairᵉ; rec; bindᵉ; zeroᵉ)
 open import Meaning.Answers using (results)
 open import Meaning.Unfold using (unfold)
 open import Meaning.Contract using (#_)
@@ -58,6 +58,21 @@ _ = refl
 _ : weighᴱ ≡ rec (var here) (sucᵉ (var (there here))) (sucᵉ (sucᵉ (var here)))
 _ = refl
 
+-- Three arguments: the first is the outermost variable.
+_ : slotsᴱ ≡ pairᵉ (var (there (there here))) (call C.plus (ε ▹ var (there here) ▹ call C.twice (ε ▹ var here)))
+_ = refl
+_ : slottedᴱ ≡ call slotsᴱ (ε ▹ call C.coin ε ▹ call C.coin ε ▹ call C.coin ε)
+_ = refl
+
+-- Two binders, and which of them is read. A fault in the helper that the generator and the
+-- reader of source terms share would be made in both, so only this comparison finds it.
+_ : outerOfTwoᴱ ≡ bindᵉ (call C.coin ε) (bindᵉ (call C.coin ε) (var (there here)))
+_ = refl
+_ : innerOfTwoᴱ ≡ bindᵉ (call C.coin ε) (bindᵉ (call C.coin ε) (var here))
+_ = refl
+_ : reboundᴱ ≡ bindᵉ (var (there here)) (bindᵉ (var (there here)) (pairᵉ (var here) (var (there here))))
+_ = refl
+
 ------------------------------------------------------------------------
 -- The finite checks, each of which computes both bags, are in Coverage.agda beside
 -- the other evidence for each declaration. One of them needs this.
@@ -90,6 +105,10 @@ ordered-pairs = exchange (0 , 0) (1 , 0) (0 , 1) ((1 , 1) ∷ [])
 
 -- Arguments of one type in their places: weigh 1 0 = 2 and weigh 1 3 = 8.
 _ : results weighedᴱ ≡ 2 ∷ 8 ∷ []
+_ = refl
+
+-- Three slots: (a , b + 2c), with the last coin going first.
+_ : results slottedᴱ ≡ (0 , 0) ∷ (0 , 2) ∷ (0 , 1) ∷ (0 , 3) ∷ (1 , 0) ∷ (1 , 2) ∷ (1 , 1) ∷ (1 , 3) ∷ []
 _ = refl
 
 -- The recursive result, shared.

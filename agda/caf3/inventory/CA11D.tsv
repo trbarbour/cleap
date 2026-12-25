@@ -1,0 +1,13 @@
+# Step CA11D. ../gate.py explains the kinds.
+driver	ca11d/Main.agda	--cubical-compatible	CA11D.Routes.program as a program
+library	ca11d/ca11d.agda-lib	name: cleap-agda-ca11d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA11D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA11D/Maps.agda	--safe --cubical-compatible
+core-root	clients/CA11D/Operational.agda	--safe --cubical-compatible
+support-root	clients/CA11D/Routes.agda	--safe --cubical-compatible	from a request to what is printed; what ca11d/run.py compares
+core-root	clients/CA11D/Square.agda	--safe --cubical-compatible
+core-root	clients/CA11D/Store.agda	--safe --cubical-compatible
+core-root	clients/CA11D/Unique.agda	--safe --cubical-compatible
+refused	test/refused/CA11D/ByDefinition.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11D/OneFunction.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11D/WrongLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

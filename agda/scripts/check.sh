@@ -9,15 +9,33 @@
 # agda/test/refused must be refused with the error that its line `-- expect:` names and, where it has a line `-- because:`, with that text.
 # Step CA7 adds the clients: programs that import an interface with Cubical theorems, compiled where the backend allows it.
 # Step CA8 adds a compiled search with its certificate: the core proof's imports are those in agda/expected/core-imports.txt.
+# Step CA11J does the same for a client of the answers and their certificate, with agda/expected/interface-imports.txt: no search.
 # Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
 # backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs each part
 # on a machine of its own, those that its matrix lists (they must be PARTS: scripts/change_routes.py), and
 # nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-PARTS=(modules studies1 studies2 clients generator collision routes)
+PARTS=(modules studies1 studies2 clients generator collision routes roots)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
+# Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
+# CAF3; doc/ARCHITECTURE.md, "Agda audit classes and strictness"). It has a toolchain of its own, so it runs before the
+# study's is entered. CLEAP_AGDA_BASE is the commit that the inventory is compared with; CI gives it. If it is empty there is
+# no verdict, and if it isn't set, as by hand, the gate says that it compared nothing. It ends with 1 if a rule is broken,
+# and with 2 if there is no verdict.
+roots() {
+  command -v python3 >/dev/null || { echo "agda check: no verdict on the roots: part roots needs python3" >&2; return 2; }
+  python3 "$here/caf3/gate.py" check ${CLEAP_AGDA_BASE+--base "$CLEAP_AGDA_BASE"}
+}
+
 if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
+  [ $# -gt 0 ] || set -- "${PARTS[@]}"
+  others=()
+  for part; do
+    if [ "$part" = roots ]; then roots || exit; else others+=("$part"); fi
+  done
+  [ "${#others[@]}" -gt 0 ] || exit 0
+  set -- "${others[@]}"
   command -v nix-shell >/dev/null || { echo "agda check: needs Nix (https://nixos.org/download)" >&2; exit 1; }
   exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/scripts/check.sh" "$@")"
 fi
@@ -29,6 +47,7 @@ for part; do
   case " ${PARTS[*]} " in *" $part "*) ;; *) fail "no part '$part'; the parts are: ${PARTS[*]}";; esac
 done
 asked=" $* "
+case $asked in *" roots "*) fail "part roots can't run inside the study's toolchain; leave that first";; esac
 wants() { case $asked in *" $1 "*) ;; *) return 1;; esac; }
 
 # A link could make the check read a file that a change elsewhere in the repository edits.
@@ -88,17 +107,19 @@ meaning_apart() {
 # Step CA8: the certificate of a search rests on the core alone. Agda says which modules Search.Consumer reaches, however
 # far away; they must be the recorded ones, and each of ours must ask for the core's options and no others. (That it is
 # accepted with src/Univalence and the Cubical library out of reach is shown by the route cubical-compatible below.)
-core_imports() (
+# imports_of <directory> <file> <record in expected/>
+imports_of() (
   cd "$1"
-  agda --dependency-graph=core.dot src/Search/Consumer.agda || exit 1
+  agda --dependency-graph=core.dot "$2" || exit 1
   sed -n 's/^ *m[0-9]*\[label="\([^"]*\)".*/\1/p' core.dot | LC_ALL=C sort > core.txt
   while IFS= read -r m; do
-    f=src/${m//.//}.agda
     case $m in Agda.*) continue;; esac
+    f=src/${m//.//}.agda; [ -e "$f" ] || f=clients/${m//.//}.agda
     [ "$(grep 'OPTIONS' "$f")" = '{-# OPTIONS --safe --cubical-compatible #-}' ] || { echo "$f has other options"; exit 1; }
   done < core.txt
-  diff "$here/expected/core-imports.txt" core.txt
+  diff "$here/expected/$3" core.txt
 )
+core_imports() { imports_of "$1" src/Search/Consumer.agda core-imports.txt; }
 
 core_apart() {
   local out positions
@@ -114,6 +135,27 @@ core_apart() {
   if out=$(core_imports "$tmp/reach"); then fail "the core proof may reach a Cubical module"; fi
   grep -qF '[InfectiveImport]' <<<"$out" || fail "a Cubical module below the core proof is refused, but not as such: $out"
   rm -r "$tmp/reach"
+}
+
+# Step CA11J: a client that reads answers and their certificate reaches no search. CA11A.Report is such a client, with its
+# printing and without a provider. What it may reach is recorded, as above.
+interface_imports() { imports_of "$1" clients/CA11A/Report.agda interface-imports.txt; }
+
+interface_apart() {
+  local out lists=$tmp/interface/clients/CA9C/Lists.agda
+  if grep -xE 'Kics\.Runtime|(Search|Link|Univalence|Cubical)\..*' "$here/expected/interface-imports.txt"; then
+    fail "expected/interface-imports.txt records a search as a part of the interface"
+  fi
+  mkdir "$tmp/interface"; cp -r _build src clients cleap-agda.agda-lib "$tmp/interface/"
+  out=$(interface_imports "$tmp/interface") || fail "the answer interface doesn't have the imports of expected/interface-imports.txt: $out"
+  # The search imported far below, where no line of the client changes. Agda accepts this. The twin imports what is allowed.
+  sed -i 's/^open import Kics\.Bag$/&\nimport Kics.Outcome/' "$lists"
+  out=$(interface_imports "$tmp/interface") || fail "an import that the interface may have is refused: $out"
+  sed -i 's/^import Kics\.Outcome$/import Kics.Runtime/' "$lists"
+  grep -qx 'import Kics.Runtime' "$lists" || fail "no place in CA9C.Lists for the planted import"
+  if out=$(interface_imports "$tmp/interface"); then fail "a search below the answer interface isn't noticed"; fi
+  [ "$(grep '^[<>]' <<<"$out")" = '> Kics.Runtime' ] || fail "a search below the answer interface is refused, but not for itself: $out"
+  rm -r "$tmp/interface"
 }
 
 accepted() {
@@ -187,10 +229,11 @@ check_groups() {
 }
 
 modules() {
-  local m c
+  local m c i
   meaning_apart & m=$!
   check_sources
   core_apart & c=$!
+  interface_apart & i=$!
 
   # `--safe` doesn't exclude every inconsistency of the Cubical modes: with `primFaceForall`, with `primGlue` at two levels,
   # or with an ordinary use of `Glue` that names neither, an empty type has been given an element (Agda issues 9032, 9031
@@ -202,6 +245,7 @@ modules() {
   check_groups modules
   wait "$m" || fail "the check of what src/Meaning reaches failed"
   wait "$c" || fail "the check of what the core proof reaches failed"
+  wait "$i" || fail "the check of what the answer interface reaches failed"
 }
 
 studies1() {
@@ -338,8 +382,8 @@ clients() {
   # The same for the search: the certificate is gone from both records, and what is found comes from Search.Programs. The
   # core's proofs are compiled with this client (REPORT-CA8), and must not be with the plain one.
   code=../MainSearchWithEvidence/MAlonzo/Code
-  grep -A1 '^newtype T_Searched_' $code/Univalence/Searched.hs | grep -q '= C_searched_[0-9]* MAlonzo.Code.Kics.Runtime.T_Outcome_[0-9]*$' \
-    && grep -A1 '^newtype T_Answer_' $code/SearchWithEvidence.hs | grep -q '= C_answer_[0-9]* MAlonzo.Code.Kics.Runtime.T_Outcome_[0-9]*$' \
+  grep -A1 '^newtype T_Searched_' $code/Univalence/Searched.hs | grep -q '= C_searched_[0-9]* MAlonzo.Code.Kics.Outcome.T_Outcome_[0-9]*$' \
+    && grep -A1 '^newtype T_Answer_' $code/SearchWithEvidence.hs | grep -q '= C_answer_[0-9]* MAlonzo.Code.Kics.Outcome.T_Outcome_[0-9]*$' \
     || fail "clients: the compiled search holds more than its result"
   grep -A6 '^d_run_' $code/Univalence/Searched.hs | grep -q 'MAlonzo.Code.Search.Programs.d_result_' || fail "clients: the search that runs isn't that of Search.Programs"
   [ ! -e $code/Cubical ] && [ ! -e $code/Univalence/Enumeration.hs ] && [ ! -e $code/Univalence/Bridge.hs ] || fail "clients: a Cubical proof is compiled"

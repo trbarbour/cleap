@@ -87,6 +87,7 @@ from integration_record import Receipt   # the record of a change, and the pure 
 
 CODEX_LOGIN: Final = "chatgpt-codex-connector[bot]"
 REQUIRED_CHECK: Final = "all green"
+BATCH_PREFIX: Final = "claude/batch-"   # the branch of a batch of the pilot (scripts/batch_pilot.py); never a change of its own
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -116,9 +117,9 @@ class Obs:
     main_red: str | None        # the landed commits that `main`'s own run failed on, unresolved (K8, L3: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
-    docs_only: bool             # the change touches documentation only: CI skips every suite (CD1), no refresh
+    docs_only: bool             # the change touches documentation only: CI skips every suite (CD1), so a refresh waits for no store
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
-    generated_conflict: bool = False         # not mergeable, but every conflicted file is a generated one (I10 K6)
+    generated_conflict: bool = False         # not mergeable, but every file that git finds in conflict, if any, is generated (I10 K6)
     advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
 
 
@@ -177,23 +178,18 @@ def decide(o: Obs) -> Action:
         return Retake(o.main_sha)
     if o.main_red is not None:
         return Stop(f"incident (K8): {o.main_red}; investigate before the next landing")
-    if o.behind and not o.docs_only:
+    if o.behind:                    # GitHub refuses a head that doesn't contain main's tip, documentation too (since 25 December)
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
         if not o.mergeable and not o.generated_conflict:
             return Stop("conflict with main: its own thread resolves it (a resolved conflict needs a new review)")
+        if o.docs_only:
+            # The documentation fast path (CHECKS rule 5, CD1): its Lean jobs are skipped, so no store is waited for.
+            return Refresh() if o.mergeable else Regenerate()
         if o.store_published or o.main_run_done or not o.main_change_code:
             return Refresh() if o.mergeable else Regenerate()
         return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)",
                     for_main=True)
-    if o.docs_only:
-        # The documentation fast path (CHECKS rule 5, CD1): not refreshed when behind, since its Lean jobs are
-        # skipped; a clean textual merge is still needed, and then its short run's checks gate it like any other
-        # (`main` is protected: the merge needs `all green`).
-        if o.mergeable is None:
-            return Wait("GitHub is still computing whether the branch merges main cleanly")
-        if not o.mergeable:
-            return Stop("conflict with main: its own thread resolves it")
     gating = [c for c in o.checks if c.name not in o.advisory]
     red = [c.name for c in gating if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
     if red:
@@ -402,13 +398,24 @@ def _merge_kind(sha: str, parents: tuple[str, ...], trusted: bool) -> MergeKind:
 
 
 @functools.lru_cache(maxsize=None)
-def generated_conflict(main: str, head: str) -> bool:
-    """Whether merging `main` into `head` conflicts, as GitHub sees it, only in files that `main`'s tool generates."""
-    conflicted = text_merge([head, main]).conflicted
-    if not conflicted or not all(p.endswith(".lean") for p in conflicted):
-        return False
+def generated_on(main: str, tool: Tool = INVENTORY) -> frozenset[str]:
+    """The files that `main`'s tool generates. Kept by commit: the queue asks for each waiting change with such a conflict,
+    and each answer needs a checkout and a build of the tool, 10 seconds (step I34). A failure is an exception, not kept."""
     with checkout(main) as tree:
-        return conflicted <= INVENTORY.generated(tree)
+        return tool.generated(tree)
+
+
+@functools.lru_cache(maxsize=None)
+def generated_conflict(main: str, head: str, tool: Tool = INVENTORY) -> bool:
+    """Whether merging `main` into `head`, which GitHub calls a conflict, conflicts only in files that `main`'s tool generates, or
+    not at all. The latter happens with several common ancestors: git merges those into one first, and GitHub doesn't (PR 532,
+    whose branch held an older head of a change that had landed after a refresh). `regenerate` then makes git's own merge."""
+    conflicted = text_merge([head, main]).conflicted
+    if not conflicted:
+        return True
+    if not all(p.endswith(".lean") for p in conflicted):
+        return False
+    return conflicted <= generated_on(main, tool)
 
 
 def regenerate(main: str, head: str, branch: str, tool: Tool = INVENTORY, cwd: str | None = None) -> str:
@@ -1113,7 +1120,8 @@ class Queue:
         blocks it."""
         every = gh_pages(f"repos/{self.repo}/pulls?state=open")
         open_prs = {int(p["number"]) for p in every}   # a draft or a fork's can still be what another waits for
-        prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)]
+        prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)
+               and not str(p["head"]["ref"]).startswith(BATCH_PREFIX)]
         if prs:
             git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main",
                 *(f"refs/pull/{p['number']}/head" for p in prs))
@@ -1951,9 +1959,9 @@ def test_routing(ready: Obs) -> None:
             listed[:] = [{"filename": p, "status": "modified"} for p in paths]
             count = len(listed)
             assert docs_only("r", 1) == want.none and builds_lean("r", 1) == want.lean, name
-            # Behind `main`, all but documentation is refreshed: Agda code too, though it needs no Lean build.
+            # Behind `main`, every change is refreshed: Agda code and documentation too, though they need no Lean build.
             o = replace(ready, behind=True, store_published=True, docs_only=docs_only("r", 1))
-            assert decide(o) == (Merge(o.head_sha) if want.none else Refresh()), name
+            assert decide(o) == Refresh(), name
             count += 1   # the API kept a file back
             assert not docs_only("r", 1) and builds_lean("r", 1), name
         # A rename counts by both paths.
@@ -1997,7 +2005,7 @@ def self_test() -> int:
     # I10 K6: a conflict only in generated files is refreshed by the script, when a refresh may start; else it waits.
     gen = replace(behind, mergeable=False, generated_conflict=True)
     assert isinstance(decide(gen), Wait) and decide(replace(gen, store_published=True)) == Regenerate()
-    assert isinstance(decide(replace(gen, docs_only=True)), Stop)
+    assert decide(replace(gen, docs_only=True)) == Regenerate()     # its short run needs no store
     # T6 (3): a head that moves during the run stops.
     d = decide(replace(ready, head_sha="z" * 40))
     assert isinstance(d, Stop) and "head moved" in d.why, d
@@ -2014,15 +2022,18 @@ def self_test() -> int:
     # K8: main's push run failed: stop, whatever else holds.
     d = decide(replace(behind, main_run_done=True, main_red="main's own check failed on x"))
     assert isinstance(d, Stop) and "K8" in d.why, d
-    # The documentation fast path (CD1): behind main, no refresh; merges once its short run is green and review is
-    # clean; no run yet waits; a red run, a finding or a conflict stops.
-    doc = replace(ready, behind=True, docs_only=True)
+    # The documentation fast path (CD1): behind main, a refresh at once, though no store is there and main's run is going;
+    # then it merges once its short run is green and review is clean; no run yet waits; a red run, a finding or a conflict stops.
+    late = replace(ready, behind=True, docs_only=True, store_published=False, main_run_done=False)
+    assert decide(late) == Refresh() and decide(replace(late, docs_only=False)) != Refresh()
+    assert isinstance(decide(replace(late, mergeable=None)), Wait)
+    assert isinstance(decide(replace(late, mergeable=False)), Stop)
+    doc = replace(ready, docs_only=True)
     assert decide(doc) == Merge(h)
     assert isinstance(decide(replace(doc, checks=())), Wait)
     assert isinstance(decide(replace(doc, checks=(Check(REQUIRED_CHECK, False, None),))), Wait)
     assert isinstance(decide(replace(doc, checks=(Check(REQUIRED_CHECK, True, "failure"),))), Stop)
     assert isinstance(decide(replace(doc, codex_clean=False)), Stop)
-    assert isinstance(decide(replace(doc, mergeable=False)), Stop)
     assert isinstance(decide(replace(doc, codex_clean=None)), Wait)
     test_routing(ready)
     # CM1: an advisory memo check after a clean refresh neither holds nor stops the landing.
@@ -2543,6 +2554,35 @@ def self_test_regenerate() -> None:
         head = commit("change", {**added("n"), "A.lean": "a, changed\n"}, at=base)
         main = commit("main", added("o"), at=base)
         assert text_merge([head, main]).conflicted == {"Gen.lean"}, "T4: the entries conflict"
+        # The tool's list is asked of a `main` once, whatever number of changes conflict with it; and again after a failure.
+        asked: list[str] = []
+
+        class Counting(Tool):
+            def generated(self, tree: str) -> frozenset[str]:
+                asked.append(git("rev-parse", "HEAD", cwd=tree))
+                if len(asked) == 1:
+                    raise ApiError("the build failed")
+                return super().generated(tree)
+        counting = Counting(tool.command)
+        try:
+            generated_conflict(main, head, counting)
+            raise AssertionError("a failure to list the files must not count as an answer")
+        except ApiError:
+            pass
+        third = commit("change 2", added("p"), at=base)
+        both = commit("change 3", {**added("q"), "A.lean": "a, by q\n"}, at=base)
+        later = commit("main 1b", {**added("r"), "A.lean": "a, on main\n"}, at=main)
+        assert generated_conflict(main, head, counting) and generated_conflict(main, third, counting) and asked == [main, main]
+        assert generated_conflict(later, third, counting) and not generated_conflict(later, both, counting), "another file conflicts too"
+        assert asked == [main, main, later], "each main has its own list"
+        # PR 532: two common ancestors. git's merge is clean, so the script makes it, without asking the tool for its list first.
+        early, part = commit("main 0", {"B.lean": "b, on main\n"}, at=base), commit("part", {"A.lean": "a, part\n"}, at=base)
+        def joined(first: str, second: str) -> str:
+            return git("commit-tree", text_merge([first, second]).tree, "-p", first, "-p", second, "-m", "join", env=env)
+        ahead = commit("on top", {"C.lean": "c\n"}, at=joined(early, part))
+        landed = joined(commit("main 1", {"D.lean": "d\n"}, at=early), part)
+        assert len(git("merge-base", "--all", ahead, landed).split()) == 2 and generated_conflict(landed, ahead, counting)
+        assert kind(regenerate(landed, ahead, "x", tool)) == "clean" and asked == [main, main, later]
         good = regenerate(main, head, "x", tool)
         assert git("show", f"{good}:Gen.lean") == "-- generated\nm\nn\no" and kind(good) == "regenerated", kind(good)
         assert kind(amended(good, {"Gen.lean": "-- generated\nm\nn\no\n-- by hand\n"})) == "conflict"

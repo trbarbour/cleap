@@ -1,0 +1,17 @@
+# Step CA13D. ../gate.py explains the kinds.
+driver	ca13d/Main.agda	--cubical-compatible	CA13D.Program as a program
+library	ca13d/ca13d.agda-lib	name: cleap-agda-ca13d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA13D/Arithmetic.agda	--safe --cubical-compatible
+core-root	clients/CA13D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13D/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA13D/Draws.agda	--safe --cubical-compatible
+core-root	clients/CA13D/General.agda	--safe --cubical-compatible
+core-root	clients/CA13D/Threshold.agda	--safe --cubical-compatible
+core-root	clients/CA13D/Tied.agda	--safe --cubical-compatible
+support-root	clients/CA13D/Program.agda	--safe --cubical-compatible	answers requests with the interval, the two draws and the generated program; what ca13d/run.py compares when compiled
+refused	test/refused/CA13D/DivisionAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13D/EndedByCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13D/FallsAtOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13D/PastTheTarget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13D/ScanAtOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13D/TieLeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
