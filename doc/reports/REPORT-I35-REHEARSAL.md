@@ -6,7 +6,7 @@ Tim chose the rehearsal on 25 December, 02:15 UTC. It ran that night in `trbarbo
 
 **With both settings on, "up to date" and "do not allow bypassing", no change landed on a base that its checks never saw: 0 of 221 races, and 0 of 3 requests one after the other.** With CLeaP's settings of today, the second of two changes tested on the same base landed in 3 of 3 tries.
 
-**This is strong evidence, and it is not a guarantee by the server.** GitHub doesn't document it. 0 of 221 bounds the rate at 1.4% (95%), for these conditions only. So a batch in CLeaP would rest on **a protocol with one writer**, which reads the result after each landing, and GitHub's refusal would be the second line behind it. One path does have a documented guarantee, a fast-forward push. The rehearsal shows that the protection lets it through, and the brief of I35 rules it out for production.
+**This is strong evidence, and it is not a guarantee by the server.** GitHub doesn't document it. 0 of 221 bounds the rate at 1.4% (95%), for these conditions only, and if the trials are independent. So a batch in CLeaP would rest on **a protocol with one writer**, which reads the result after each landing, and GitHub's refusal would be the second line behind it. One path does have a documented guarantee, a fast-forward push. The rehearsal shows that the protection lets it through, and the brief of I35 rules it out for production.
 
 ## 1. What was set up
 
@@ -64,10 +64,10 @@ What came of a trial is read from the branch's own commits, and the answers are 
 
 ## 4. For Tim
 
-Three decisions, apart from one another. **None is needed for today's queue to go on as it is.**
+**One decision, and today's queue can go on without it.**
 
 1. **Turn on both settings for CLeaP's `main`?** I recommend it. It guards today's single landings as well. The cost: a documentation change needs a refresh now and then, and your own merges by hand have to wait for the check and be up to date (REPORT-I35, 3.3). The queue already brings every head up to date. At either refusal it would stop, which is safe; looking again by itself would be a small convenience. The two boxes are "Require branches to be up to date before merging" and "Do not allow bypassing the above settings" in the rule of `main`.
-2. **A bounded pilot of batches in CLeaP?** The safety case holds as a protocol with one writer, in the sense above. The gain is REPORT-I35's: median wait 147 to 45 minutes in a round like the recorded one, and nothing if one change in ten fails. A pilot would need a brief of its own: the batch in `integrate.py`, and the reports of 3.6.
+2. **Batches in CLeaP: nothing to decide yet.** The safety case holds as a protocol with one writer, in the sense above, and only with both settings on. Whether the gain is worth it is measured next by step I36, for the exact rule of a pilot. REPORT-I35's 147 to 45 minutes used a wider rule on a round with many Agda changes ([review](../REVIEW-LEAN-AFTER-554.md)).
 3. **The scratch repository**: it has served its purpose. The event logs are kept in `scripts/i35/rehearsal/`. You can delete it when you like.
 
 ## 5. Commands
