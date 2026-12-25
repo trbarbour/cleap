@@ -7,7 +7,7 @@ module CA10A.Provider where
 
 open import Kics.Base
 open import Kics.Bag
-open import Kics.Runtime using (Outcome; answers; status; Exhausted)
+open import Kics.Outcome using (Outcome; answers; status; Exhausted)
 open import Meaning.Demand using (Ty; Exp; ∅; Val; _yields_)
 open import CA10A.Answers
 

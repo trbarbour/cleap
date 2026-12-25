@@ -1,0 +1,10 @@
+# Step CA11E. ../gate.py explains the kinds.
+core-root	clients/CA11E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA11E/Price.agda	--safe --cubical-compatible
+core-root	clients/CA11E/Source.agda	--safe --cubical-compatible
+core-root	clients/CA11E/Triangle.agda	--safe --cubical-compatible
+refused	test/refused/CA11E/AllPaidIsNotFinished.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11E/BoundaryPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11E/OtherOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11E/OtherStart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11E/PathLength.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

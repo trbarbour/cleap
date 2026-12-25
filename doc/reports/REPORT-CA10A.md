@@ -64,6 +64,8 @@ The last two have no tree, no fuel and no equation about a run.
 
 ## 4. What is imported and generated
 
+> The extraction tried here is a part of the study since step [CA11J](../trace/CA11J.md): the first four roots no longer reach `Kics.Runtime`. The table and `extracted.txt` are those of `3f7ca768` and before.
+
 `agda/ca10a/run.sh` asks Agda for a fresh dependency graph of each module, and compares it with [`closures.txt`](../../agda/ca10a/closures.txt). Each module of the project that is reached has the core's options and no others. Beyond these there are only Agda's builtins.
 
 | Root | Modules of the project reached | Of the search and its proofs |
@@ -122,7 +124,7 @@ Five files must be refused, each with an accepted twin: the swapped reader under
 ## 8. To repeat it
 
 ```
-agda/ca10a/run.sh            # graphs, the trial extraction, the compiled answers
+agda/ca10a/run.sh            # graphs, the compiled answers; at 3f7ca768 also the trial extraction
 agda/scripts/check.sh        # the whole Agda check, which includes the new modules and refusals
 ```
 
