@@ -1,0 +1,11 @@
+# Step CA13A's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness").
+# Verified core, for agda/caf2/run.sh roots:
+clients/CA13A/Agreement.agda
+clients/CA13A/Controls.agda
+clients/CA13A/Stream.agda
+clients/CA13A/Strict.agda
+clients/CA13A/Trees.agda
+clients/CA13A/Work.agda
+# Executable support, which no module above imports. It uses Agda.Builtin.Strict for the running checksum.
+#support-root clients/CA13A/Demands.agda
+# In neither class, for their postulates of input and output: ca13a/Main.agda, ca13a/Marked.agda
