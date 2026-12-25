@@ -130,7 +130,7 @@ There is no other postulate and no `Agda.Builtin.Strict`. The proofs are about t
 
 The limits of CA11F stay: finite trees, left first, at a fixed fuel.
 
-I used the landed CA11F and nothing from CA13, CAF5 or the pending changes of CA11J. I wrote CA13C, which studies traces of releases, so I can't claim that I haven't seen it. No code, example or proof was taken from it. This step proves nothing about arbitrary traces: `Follows` is about one run and its own policy.
+I used the landed CA11F and nothing from CA13, CAF5 or the pending changes of CA11J. I wrote CA13C, which studies traces of releases, so I can't claim that I haven't seen it. No code, example or proof was taken from it. **The idea overlaps in one place.** CA13C has a type `Policy` too: a function from the releases so far and the phase to the next operation, played for a given number of operations. That run hands its last state back, may choose zero quotas, and says nothing special when the number runs out. Here the loop keeps the state, always makes progress and ends by itself, with its ending in the result. This step proves nothing about arbitrary traces: `Follows` is about one run and its own policy.
 
 ## 9. Reproducing this
 
