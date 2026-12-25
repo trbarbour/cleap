@@ -402,13 +402,20 @@ def _merge_kind(sha: str, parents: tuple[str, ...], trusted: bool) -> MergeKind:
 
 
 @functools.lru_cache(maxsize=None)
-def generated_conflict(main: str, head: str) -> bool:
+def generated_on(main: str, tool: Tool = INVENTORY) -> frozenset[str]:
+    """The files that `main`'s tool generates. Kept by commit: the queue asks for each waiting change with such a conflict,
+    and each answer needs a checkout and a build of the tool, 10 seconds (step I34). A failure is an exception, not kept."""
+    with checkout(main) as tree:
+        return tool.generated(tree)
+
+
+@functools.lru_cache(maxsize=None)
+def generated_conflict(main: str, head: str, tool: Tool = INVENTORY) -> bool:
     """Whether merging `main` into `head` conflicts, as GitHub sees it, only in files that `main`'s tool generates."""
     conflicted = text_merge([head, main]).conflicted
     if not conflicted or not all(p.endswith(".lean") for p in conflicted):
         return False
-    with checkout(main) as tree:
-        return conflicted <= INVENTORY.generated(tree)
+    return conflicted <= generated_on(main, tool)
 
 
 def regenerate(main: str, head: str, branch: str, tool: Tool = INVENTORY, cwd: str | None = None) -> str:
@@ -2543,6 +2550,27 @@ def self_test_regenerate() -> None:
         head = commit("change", {**added("n"), "A.lean": "a, changed\n"}, at=base)
         main = commit("main", added("o"), at=base)
         assert text_merge([head, main]).conflicted == {"Gen.lean"}, "T4: the entries conflict"
+        # The tool's list is asked of a `main` once, whatever number of changes conflict with it; and again after a failure.
+        asked: list[str] = []
+
+        class Counting(Tool):
+            def generated(self, tree: str) -> frozenset[str]:
+                asked.append(git("rev-parse", "HEAD", cwd=tree))
+                if len(asked) == 1:
+                    raise ApiError("the build failed")
+                return super().generated(tree)
+        counting = Counting(tool.command)
+        try:
+            generated_conflict(main, head, counting)
+            raise AssertionError("a failure to list the files must not count as an answer")
+        except ApiError:
+            pass
+        third = commit("change 2", added("p"), at=base)
+        both = commit("change 3", {**added("q"), "A.lean": "a, by q\n"}, at=base)
+        later = commit("main 1b", {**added("r"), "A.lean": "a, on main\n"}, at=main)
+        assert generated_conflict(main, head, counting) and generated_conflict(main, third, counting) and asked == [main, main]
+        assert generated_conflict(later, third, counting) and not generated_conflict(later, both, counting), "another file conflicts too"
+        assert asked == [main, main, later], "each main has its own list"
         good = regenerate(main, head, "x", tool)
         assert git("show", f"{good}:Gen.lean") == "-- generated\nm\nn\no" and kind(good) == "regenerated", kind(good)
         assert kind(amended(good, {"Gen.lean": "-- generated\nm\nn\no\n-- by hand\n"})) == "conflict"
