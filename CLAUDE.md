@@ -5,9 +5,9 @@ assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
-Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-588)
-and [briefs](doc/TASK-LEAN-AFTER-588.md). Start unclaimed M33, M34 and
-REP28 locally. Stagger submissions and reserve exclusive timing slots.
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-625)
+and [briefs](doc/TASK-LEAN-AFTER-625.md). All fourteen can start independently.
+Choose parallelism to fit capacity and reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
 All CA19 studies and CAF7 can start independently at #652 under the
