@@ -98,7 +98,8 @@ fives = refl , refl , refl , refl
 all-there-and-cut : (result tied 4 2 1 2 ≡ outcome ((2 , 1) ∷ []) cut) × (result tied 4 2 1 3 ≡ outcome ((2 , 1) ∷ []) exhausted)
 all-there-and-cut = change-interval 4 2 1 2 , change-interval 4 2 1 3
 
--- So no rule finds the status in the request and the affordable solutions, with their count.
+-- So no rule finds the status in the target, the bounds and the affordable solutions, with their count. The rule isn't given
+-- the fuel: with it, `change-ends` is such a rule.
 no-rule : (rule : (t b c : Nat) → Span → Status)
         → ((t b c fuel : Nat) → rule t b c (affordable 0 t b c fuel) ≡ status (result tied t b c fuel)) → ⊥
 no-rule rule h = cut-exhausted (trans (sym (trans (h 4 2 1 2) (change-ends 4 2 1 2))) (trans (h 4 2 1 3) (change-ends 4 2 1 3)))
@@ -106,6 +107,7 @@ no-rule rule h = cut-exhausted (trans (sym (trans (h 4 2 1 2) (change-ends 4 2 1
   cut-exhausted : cut ≡ exhausted → ⊥
   cut-exhausted ()
 
--- Nor does an empty span: the first search was cut, and the second has ended.
+-- Nor does an empty span, though 5 has no solution at any fuel. That shows impossibility alone: the first search was cut, and
+-- the second has ended.
 none-and-cut : (result tied 5 2 1 2 ≡ outcome [] cut) × (result tied 5 2 1 3 ≡ outcome [] exhausted)
 none-and-cut = change-interval 5 2 1 2 , change-interval 5 2 1 3

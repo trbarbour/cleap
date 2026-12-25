@@ -1,0 +1,11 @@
+# Step CA16C. ../gate.py explains the kinds.
+core-root	clients/CA16C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA16C/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA16C/First.agda	--safe --cubical-compatible
+core-root	clients/CA16C/Footprint.agda	--safe --cubical-compatible
+core-root	clients/CA16C/Reuse.agda	--safe --cubical-compatible
+refused	test/refused/CA16C/FailedBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16C/FirstAnswer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16C/ForgottenMiss.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16C/OtherFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16C/StaleState.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

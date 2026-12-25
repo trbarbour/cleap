@@ -1,0 +1,6 @@
+clients/CA17B/Machine.agda
+clients/CA17B/Same.agda
+clients/CA17B/Bounds.agda
+clients/CA17B/Asked.agda
+clients/CA17B/Controls.agda
+clients/CA17B/Late.agda
