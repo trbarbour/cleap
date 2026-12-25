@@ -1,0 +1,11 @@
+the bit of the branch that is out: UnequalTerms in Numbers, line 162
+a branch's bits although both are possible: UnequalTerms in Numbers, line 160
+the least value ignores one branch: UnequalTerms in Numbers, line 121
+the greatest value forgets the longer side: UnequalTerms in Numbers, line 112
+the two ends of the range are changed round: UnequalTerms in Justified, line 293
+a variable that comes twice counts once: UnequalTerms in Justified, line 284
+the hint forgets what is paid already: UnequalTerms in Justified, line 364
+a hint is said of the items without the next one: UnequalTerms in Justified, line 364
+a key gets the unknown of another: UnequalTerms in Justified, line 327
+too much paid is taken for enough: UnequalTerms in Justified, line 139
+the callee isn't compared: UnequalTerms in Controls, line 156
