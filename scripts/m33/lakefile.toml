@@ -1,0 +1,20 @@
+# Step M33 (doc/TASK-LEAN-AFTER-588.md): the comparison of the finders, outside the build. `run.sh` says how to use it.
+name = "M33Measure"
+defaultTargets = ["m33"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M33"
+roots = ["Request", "Client", "Finders", "Prove"]
+
+[[lean_exe]]
+name = "m33"
+root = "Measure"
