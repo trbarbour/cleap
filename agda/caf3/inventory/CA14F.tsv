@@ -1,0 +1,17 @@
+# Step CA14F. ../gate.py explains the kinds.
+driver	ca14f/Main.agda	--cubical-compatible	CA14F.Program as a program
+library	ca14f/ca14f.agda-lib	name: cleap-agda-ca14f; include: ../src ../clients .; depend: cubical; flags: -W error	settings of the driver ca14f/Main.agda
+core-root	clients/CA14F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA14F/Generated.agda	--safe --cubical-compatible
+core-root	clients/CA14F/Lists.agda	--safe --cubical-compatible
+core-root	clients/CA14F/Occurrences.agda	--safe --cubical-compatible
+core-root	clients/CA14F/Projected.agda	--safe --cubical-compatible
+core-root	clients/CA14F/Rank.agda	--safe --cubical-compatible
+core-root	clients/CA14F/Ranked.agda	--safe --cubical-compatible
+support-root	clients/CA14F/Program.agda	--safe --cubical-compatible	answers requests with the selection, the labelled reference and the generated program; what ca14f/run.py compares when compiled
+refused	test/refused/CA14F/CompleteIsNotEnded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14F/DearIsNotAbsent.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14F/PlaceMoves.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14F/RankFromZero.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14F/SameLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14F/TieIsNotDearer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
