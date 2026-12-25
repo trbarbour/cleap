@@ -1,0 +1,13 @@
+--- a/src/Kics/Lift.agda
++++ b/src/Kics/Lift.agda
+@@ -247,8 +247,8 @@
+ raiseArgs c (arg i a ∷ as) = arg i (raise c a) ∷ raiseArgs c as
+ 
+ expand : Term → Term
+-expand (def f as) = def f (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+-expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
++expand (def f as) = def f (as ++ (vArg (var 0 []) ∷ []))
++expand (con k as) = con k (as ++ (vArg (var 0 []) ∷ []))
+ expand t          = t
+ 
+ -- Puts the lambda back, everywhere, before anything else looks at the term.

@@ -1,0 +1,17 @@
+worth 2: 5004 requests; 948 are cut with every solution there, and 396 are cut and have none
+worth 2: the price falls 0 times from one solution to the next, and stays 76 times
+worth 3: the price falls 0 times from one solution to the next, and stays 0 times
+worth 4: the price falls 0 times from one solution to the next, and stays 0 times
+worth 5: the price falls 0 times from one solution to the next, and stays 0 times
+worth 6: the price falls 0 times from one solution to the next, and stays 0 times
+fault noticed: the end by division alone, at 2173 of 13904, first at Case(worth=2, t=2, b=0, c=1, fuel=0)
+fault noticed: one of two equal prices, at 329 of 13904, first at Case(worth=2, t=4, b=2, c=2, fuel=3)
+fault noticed: the first rounded down, at 1931 of 13904, first at Case(worth=2, t=2, b=1, c=1, fuel=2)
+fault noticed: the status from the count, at 4198 of 13904, first at Case(worth=2, t=1, b=0, c=1, fuel=0)
+worth 1: at t 2, b 1, c 2, fuel 2 the prices are 3 and 2; an affordable solution follows a dearer one at 24 of 850 requests
+check: 13904 outcomes as enumerated, from the span
+check: 13904 outcomes as enumerated, from the two draws
+check: 4904 outcomes as enumerated, from the generated change
+check: 90 requests with numbers of 20 to 40 digits: 60 spans with both ends right, and 30 without a first
+operations for a span: at most 45, and by proof at most 45
+check: 8 malformed requests refused

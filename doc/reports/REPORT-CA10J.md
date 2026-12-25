@@ -43,7 +43,7 @@
 
 ## 4. Stores and joins
 
-[`Searches`](../../agda/clients/CA10J/Searches.agda) puts four searches behind one name. Three are the steps' own code: the runtime's `search`, CA10C's `postponed`, CA10D's `searchᵗ`. The fourth has the trie and the waiting `join`.
+[`Searches`](../../agda/clients/CA10J/Searches.agda) puts four searches behind one name. When this was measured, three were the steps' own code: the runtime's `search`, CA10C's `postponed`, CA10D's `searchᵗ`. The fourth has the trie and the waiting `join`. Since [CA11B](REPORT-CA11B.md) the two strict ones are its fixed copy, which doesn't change with the runtime.
 
 - **`one-outcome`**: all four return the runtime's outcome, for every tree and fuel.
 - **`answers-by`** carries the certificate to each. A client's evidence names no search, so nothing about positions is proved again.
@@ -81,16 +81,25 @@ Medians of seven interleaved samples after one warm-up, elapsed milliseconds, wi
 | `upTo 1500` | 88 / 27.2 | 87 / 0.4 | 250 / 27.2 | 249 / 0.5 |
 | three choices after 100,000 calls | 10 / 2.7 | 10 / 2.7 | 38 / 10.5 | 38 / 10.5 |
 
+**Correction (step [CA11I](REPORT-CA11I.md), 24 December).** The peaks above were seen by fewer collections than we thought, and are lower bounds. Closer looks give, in the same order of columns:
+
+| Peak live, MB, looked at more often | List | List, waiting | Trie | Trie, waiting |
+| --- | --- | --- | --- | --- |
+| `triangle 128` | 10.6 | 2.5 | 10.6 | 2.5 |
+| three choices after 100,000 calls | 4.8 | 4.8 | 11.2 | 11.2 |
+
+`upTo 1500` keeps its figures. So the trie holds 2.3 times as much in the last row, and not four times.
+
 **What the store does.**
 
 - It pays where one path has many decisions. There is little to see below about 30 decisions, where the program's start hides everything.
 - It allocates about three times as much and keeps no more alive, except in the case where it loses.
-- **The loss that CA10D reported also occurs in a generated program.** [`Late`](../../agda/clients/CA10J/Late.agda) calls itself 100,000 times before three choices. Its identifiers are 200,000 bits long and each begins with the one before. The trie takes 2.4 times as long and holds four times as much. At 1,000 calls there is no difference to see. A trie with compressed paths should avoid it, and hasn't been built.
+- **The loss that CA10D reported also occurs in a generated program.** [`Late`](../../agda/clients/CA10J/Late.agda) calls itself 100,000 times before three choices. Its identifiers are 200,000 bits long and each begins with the one before. The trie takes 2.4 times as long and holds 2.3 times as much (corrected by CA11I; we first wrote four times). At 1,000 calls there is no difference to see. A trie with compressed paths should avoid it, and hasn't been built.
 - The counts explain the gain. `triangle 128` makes 16,768 lookups. The list compares 59.5 million times, and the trie visits 1.5 million nodes and copies as many.
 
 **What the waiting `join` does.** It depends on what the client asks for first.
 
-- *Answers first*: the first one arrives at once, and memory stays flat, since answers are dropped as they are read. With the trie this halves the time or better.
+- *Answers first*: the first one arrives at once, and on this workload memory stays flat, since answers are dropped as they are read. On a full binary tree, a client that reads all answers and then the status holds twice as much as with the strict `join` ([CA11B](REPORT-CA11B.md), section 5). With the trie this halves the time or better.
 - *Status first*, as CA8's own client does: nothing is gained, because the status needs the whole search. Memory is that of the strict `join`. The medians for `upTo 1500` are 10% and 16% higher (7.0 against 6.4 s for the list, 208 against 179 ms for the trie). The ranges overlap, so this may be variation or a small real cost. For `triangle 128` they are equal within 4%.
 
 **Layout matters for both stores**, and changes no conclusion. With the same words as separate lists, `upTo 900`'s chain takes 5.2 s in place of 1.6 with the list, and 77 ms in place of 24 with the trie.

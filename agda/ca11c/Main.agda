@@ -3,8 +3,8 @@
 -- Step CA11C, the isolated driver, with its only postulate: input and output. A request
 -- is `<store><join><member><demand> <k> <n> <fuel>`:
 --
---   store   l the runtime's list   t CA10D's trie   c compressed paths
---   join    s strict (the runtime's)   w waiting (CA10C's)
+--   store   l the list   t CA10D's trie   c compressed paths
+--   join    s strict (CA11B's reference)   w waiting (CA10C's)
 --   member  u upTo k   t CA10F's triangle k   c calls k n   p pairs k n   (all generated; u and t ignore n)
 --           o CA11C.Workloads.own k n   f far k n                         (written by hand)
 --           m n searches one after another of upTo k, each with other answers: b + x for b = n .. 1. Only with v
