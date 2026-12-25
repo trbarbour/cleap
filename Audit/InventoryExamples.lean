@@ -272,6 +272,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M31Tests, "step M31: a small mixed part, and missing, repeated, swapped, foreign and mutated lines refused"),
     (`Cleap.Bridge.M32Cache, "an experiment that no rule uses: a bounded cache of the checked rules of step M28, whose hits are licensed by the rows of the request (step M32)"),
     (`Cleap.Bridge.M32Tests, "step M32: hits and misses of the cache, a changed guard, other keys, and the limits on the period and on the entries"),
+    (`Cleap.Bridge.M36Even, "an experiment that no rule uses: a hidden unknown with the coefficients 0, 2 and -2 taken out exactly, with a condition on remainders (step M36)"),
+    (`Cleap.Bridge.M36Tests, "step M36: a term with exactly the even numbers as values, two bounds with an even number between them, constants with a remainder, bounds missing and in conflict, refusals"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
     (`Cleap.Bridge.M3Tests, "the tests of step M3 (F1-F5, T1-T6, registration, rollback, client view)"),
     (`Cleap.Bridge.M4Client, "the client of step M4: a result that varies with the public input"),
