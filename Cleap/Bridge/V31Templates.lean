@@ -3,11 +3,14 @@ import Cleap.Bridge.V23Rec
 /-!
 # Cleap.Bridge.V31Templates: what a unit of `List.filter`'s class runs, elaborated once (step V31, item 2)
 
-doc/TASK-LEAN-AFTER-476.md, V31. `Cleap.Bridge.V29Write` elaborates the class's text where the validator runs, so
+doc/TASK-LEAN-AFTER-476.md, V31. `Cleap.Bridge.V29Write` elaborates the class's text where it is called, so
 whatever notation, macro or instance is in scope there has a say in it (REPORT-V30 section 4). Here the same text is
 elaborated in this module, as definitions. **They are templates**: a definition takes the functions of a unit as
 variables, `Cleap.Bridge.V31Write` puts a unit's names there, and nothing is elaborated again. Lean has checked each
 one for every level, matcher and fuel function of the class's types.
+
+**Trusted since step V33**: production's obligation is `Statement`, and its writer gives the other definitions
+(`Cleap.Bridge.V33Statement`, `Cleap.Bridge.V31Write`).
 
 This module holds definitions, and no program. Its scope is that of the modules that state the
 class's equations and its obligation. No definition here is meant to be called.
