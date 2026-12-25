@@ -5,16 +5,16 @@ assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
-Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-588)
-and [briefs](doc/TASK-LEAN-AFTER-588.md). Start unclaimed M33, M34 and
-REP28 locally. Stagger submissions and reserve exclusive timing slots.
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-625)
+and [briefs](doc/TASK-LEAN-AFTER-625.md). All fourteen can start independently.
+Choose parallelism to fit capacity and reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-CA14C has landed and been reviewed. Check local ownership and grouped
-landings. Fill up to four total Agda study slots with unclaimed CA15A
-and CA18A–C first under the [Agda plan](doc/STREAMS.md#agda-after-ca17)
-and [dispatch rules](doc/TASK-AGDA-CA18.md#dispatch). Start locally at #621.
-Include each study's own inventory. Coordinate submissions across streams.
+All CA19 studies and CAF7 can start independently at #652 under the
+[Agda plan](doc/STREAMS.md#agda-after-ca18) and [briefs](doc/TASK-AGDA-CA19.md#dispatch).
+Check local ownership. Claude chooses parallelism without a fixed study cap.
+Stagger full checks by memory capacity, reserve exclusive timing slots and
+coordinate submissions across streams. Keep the pilot's integration limits.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
