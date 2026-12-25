@@ -1,0 +1,9 @@
+ok      the patched policy passes its self-test
+ok      refused: the matrix without `roots`
+ok      refused: a push compared with HEAD^1 again
+ok      refused: the event's earlier commit not given
+ok      refused: the base not passed on
+ok      refused: another commit checked out than the test merge
+ok      refused: a checkout without the first parent
+ok      refused: a step that can be skipped
+policy: 8 of 8 as expected

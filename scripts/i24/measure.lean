@@ -5,7 +5,7 @@ import Cleap.Tests.GeneratedTrace
 Step I24 (doc/TASK-LEAN-AFTER-451.md): where the time of a proof's registration goes. Run by `scripts/i24/measure.py`,
 one process for each case, or by hand after `lake build` and `lake test`:
 
-    I24_CASE="share 8" I24_WARM=3 lake env lean scripts/i24/measure.lean
+    I24_CASE="share 8" I24_WARM=3 lake lean scripts/i24/measure.lean
 
 The case is a family and its size. The families `right`, `full` and `share` are those of `scripts/rep2/measure.lean`;
 `numeral k` is the control, a number query for `#logic_graph`: `let c := 0 <|> 1; let z := failed;
@@ -235,6 +235,9 @@ def control (kinds : List String) (q : String) : CommandElabM Unit := do
   sizes "proof" val
 
 run_cmd do
+  -- How a match is compiled, and so what the generators write, depends on this option of `lakefile.toml`.
+  unless (← getOptions).getBool `backward.match.sparseCases true == false do
+    throwError "the project's options are missing: run this file by `lake lean`, which applies them, not by `lake env lean`"
   let some case ← IO.getEnv "I24_CASE" | throwError "set I24_CASE to a family and a size, such as \"share 8\""
   let warm := ((← IO.getEnv "I24_WARM").bind String.toNat?).getD 3
   let kinds := "cold" :: List.replicate warm "warm"

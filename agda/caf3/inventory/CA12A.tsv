@@ -1,0 +1,12 @@
+# Step CA12A. ../gate.py explains the kinds.
+core-root	clients/CA12A/Account.agda	--safe --cubical-compatible
+core-root	clients/CA12A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA12A/Layers.agda	--safe --cubical-compatible
+core-root	clients/CA12A/Order.agda	--safe --cubical-compatible
+core-root	clients/CA12A/Ranked.agda	--safe --cubical-compatible
+core-root	clients/CA12A/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA12A/BeyondTheBudget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12A/NothingWaits.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12A/SameList.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12A/SiblingDecision.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12A/TieFromTheRight.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

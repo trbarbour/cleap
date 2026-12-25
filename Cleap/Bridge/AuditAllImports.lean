@@ -186,6 +186,8 @@ import Cleap.Bridge.I26Emit
 import Cleap.Bridge.I26Flat
 import Cleap.Bridge.I28NatOnly
 import Cleap.Bridge.I28Trial
+import Cleap.Bridge.I31Emit
+import Cleap.Bridge.I31Walk
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
@@ -227,6 +229,13 @@ import Cleap.Bridge.M22Tests
 import Cleap.Bridge.M23Client
 import Cleap.Bridge.M23Round
 import Cleap.Bridge.M23Tests
+import Cleap.Bridge.M24Early
+import Cleap.Bridge.M24Tests
+import Cleap.Bridge.M25Box
+import Cleap.Bridge.M25Client
+import Cleap.Bridge.M25Tests
+import Cleap.Bridge.M27Both
+import Cleap.Bridge.M27Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
@@ -313,6 +322,8 @@ import Cleap.Bridge.R4Tests
 import Cleap.Bridge.REP10Branch
 import Cleap.Bridge.REP10Exact
 import Cleap.Bridge.REP13Rename
+import Cleap.Bridge.REP19Label
+import Cleap.Bridge.REP19Solver
 import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
@@ -413,6 +424,8 @@ import Cleap.Bridge.V32Spine
 import Cleap.Bridge.V33Before
 import Cleap.Bridge.V33Statement
 import Cleap.Bridge.V33Tests
+import Cleap.Bridge.V34Matrix
+import Cleap.Bridge.V34Unit
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client
@@ -468,8 +481,11 @@ import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
 import Cleap.Tests.I24Registration
+import Cleap.Tests.I25Binding
+import Cleap.Tests.I25Walk
 import Cleap.Tests.I26FlatTests
 import Cleap.Tests.I28NatOnly
+import Cleap.Tests.I31WalkTests
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
@@ -500,6 +516,11 @@ import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP15Cond
+import Cleap.Tests.REP16Cases
+import Cleap.Tests.REP16Needed
+import Cleap.Tests.REP17Constructor
+import Cleap.Tests.REP18Open
+import Cleap.Tests.REP19Label
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
@@ -546,6 +567,10 @@ import Cleap.Tests.TraceReader
 import Cleap.Tests.V32Attacks
 import Cleap.Tests.V32ViewLocal
 import Cleap.Tests.V32ViewPlain
+import Cleap.Tests.V34Limits
+import Cleap.Tests.V34Scope
+import Cleap.Tests.V34Spelling
+import Cleap.Tests.V34Unfolding
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
