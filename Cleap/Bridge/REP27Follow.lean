@@ -15,7 +15,7 @@ module says that they don't depend on the order of the demands.
   same two values and the same decisions, in another order.
 -/
 
-namespace Cleap.Trace.Obs
+namespace Cleap.Trace.Obs.PairEnv
 
 open KicsLean
 
@@ -249,4 +249,4 @@ theorem demands_swap {a : Ty} {l m : Leaf a} {x : L a} (hb : ∀ ks, demands [m,
     | none => rfl
     | some d => rw [hD'' i d hj] at hi; cases hi
 
-end Cleap.Trace.Obs
+end Cleap.Trace.Obs.PairEnv

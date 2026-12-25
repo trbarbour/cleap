@@ -19,7 +19,7 @@ for, without repetitions: 15 of them. **Eight are enough** (`pair_env_iff`): som
 None of the eight can be left out, and for three bits one bit after `y` isn't enough (`Cleap/Tests/REP27Env.lean`).
 -/
 
-namespace Cleap.Trace.Obs
+namespace Cleap.Trace.Obs.PairEnv
 
 open KicsLean
 
@@ -536,4 +536,4 @@ theorem pair_env_iff : (∀ t ∈ envTests, Agree (.letS d (.letS e t.2)) (.letS
 
 end Main
 
-end Cleap.Trace.Obs
+end Cleap.Trace.Obs.PairEnv

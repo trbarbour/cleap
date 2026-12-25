@@ -77,9 +77,7 @@ Before the proof I used a faster throwaway program on pieces of depth 3. It made
 
 ## 6. Checks and reproduction
 
-On the base above, all with success: `lake build --wfail` of the two modules and the tests, which also checks the pinned axioms, and the scripts `check-{forbidden,trace,classical,source-deps,guard-order}.sh`.
-
-**Left to the publication step and CI**, since they need the registration: the full strict build, `lake test`, coverage, inventory, the generated lists and the self-tests.
+Written on the base above and then moved to `main` at `2ea118ab`. There, all with success: `lake build --wfail`, `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The self-tests are left to CI.
 
 ```text
 lake build Cleap.Tests.REP27Env
@@ -88,4 +86,4 @@ python3 scripts/rep27/orders.py 500
 
 **A practical note.** Running the clients in the kernel took 2.5 minutes for the examples. By `test_iff_demands` the readings of the lifted value decide the same, as REP16 found, and all examples together now build in 10 seconds.
 
-**No shared file is changed.** Before publication the step needs its registration: `Audit/Library.lean` (two modules), one import each in `CleapTests.lean` and `Cleap/Bridge/E9Tests.lean`, and the generated lists. No declaration is generated, so there are no pins. No production, CI, command or policy change.
+**Shared files changed, all by additions:** `Audit/Library.lean` (two modules), one import each in `CleapTests.lean` and `Cleap/Bridge/E9Tests.lean`, and the generated lists `Audit/InventoryExamples.lean`, `Cleap/Bridge/AuditAllImports.lean`, `E3CompanyV5.lean` and `E3CompanyV7.lean`. No declaration is generated, so there are no pins. The new modules have a namespace of their own, `Cleap.Trace.Obs.PairEnv`, because REP21 has a `Known` too. No production, CI, command or policy change.

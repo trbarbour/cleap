@@ -15,7 +15,7 @@ end of which every run has ended (`agree_of_bound`).
 
 namespace Cleap.Tests.REP27Env
 
-open Cleap.Trace Cleap.Trace.Obs
+open Cleap.Trace Cleap.Trace.Obs Cleap.Trace.Obs.PairEnv
 open Cleap.Tests.TraceCount (Bit Bits)
 open Cleap.Tests.REP5Independent (not_agree)
 
@@ -261,9 +261,9 @@ theorem three_fields : (∀ l ls, (l :: ls) ∈ oneAfter →
 /-- Eight of fifteen. -/
 example : envTests.length = 8 ∧ (tests (.pair Bits Bit)).length = 15 ∧ oneAfter.length = 47 := by decide +kernel
 
-/-- info: 'Cleap.Trace.Obs.pair_env_iff' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Trace.Obs.PairEnv.pair_env_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms pair_env_iff
-/-- info: 'Cleap.Trace.Obs.demands_swap' depends on axioms: [propext] -/
+/-- info: 'Cleap.Trace.Obs.PairEnv.demands_swap' depends on axioms: [propext] -/
 #guard_msgs in #print axioms demands_swap
 /-- info: 'Cleap.Tests.REP27Env.none_redundant' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms none_redundant
