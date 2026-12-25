@@ -146,9 +146,10 @@ def eval_pairs(text: str) -> list[tuple[str, str]]:
     return list(zip(fields[::2], fields[1::2], strict=True))
 
 
-# One generation and a small nursery: every collection is a major one, and `live` is seen at each 64 KB allocated. Slower,
-# so these runs aren't timed.
-OFTEN: Final = ("-G1", "-A64k")
+# One generation and a small nursery, so every collection is a major one and sees `live`. Slower, so these runs aren't timed.
+# `-F0.01` keeps the nursery small when much is live. The figures recorded up to step CA10J were made without it, and some of
+# them are too low (step CA11I). With it there is a collection for every 60 to 150 KB, so `live` is still a lower bound.
+OFTEN: Final = ("-G1", "-A64k", "-F0.01")
 
 
 def compare(program: Path, member: Member, n: int, fuel: int) -> None:

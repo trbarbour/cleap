@@ -55,7 +55,8 @@ def run(path: pathlib.Path, cases: list[str], arms: list[str], processes: int, t
                 if (case, arm, process) in done:
                     continue
                 env = {**os.environ, "I25_CASE": case, "I25_ARM": arm}
-                command = ["lake", "env", "lean", "scripts/i25/measure.lean"]
+                # Not `lake env lean`, which leaves out the options of lakefile.toml.
+                command = ["lake", "lean", "scripts/i25/measure.lean"]
                 try:
                     result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=timeout, check=False)
                     rows = [line.split(" ") for line in result.stdout.splitlines()]
