@@ -2,6 +2,8 @@
 
 24 December 2026 · Claude for Timothy Barbour · Brief [TASK-AGDA-AFTER-474](../TASK-AGDA-AFTER-474.md), CA11A · Trace [CA11A](../trace/CA11A.md) · Base and tested revision `fed85041` with this PR's files · Sources [`agda/clients/CA11A/`](../../agda/clients/CA11A), [`agda/test/refused/CA11A/`](../../agda/test/refused/CA11A), [`agda/ca11a/`](../../agda/ca11a)
 
+> The patch is in the study since step [CA11J](../trace/CA11J.md), and `check.sh` checks the separation. This report describes the study before that. To repeat it, use commit `3f7ca768`.
+
 ## 1. Answer
 
 **Yes, the interface can be separated completely, and the change is small.** [`proposed.patch`](../../agda/ca11a/proposed.patch) moves three definitions out of `Kics.Runtime` and the lemmas on lists out of `CA9C.Observers`. The old modules re-export them. Afterwards a client of two providers reaches no search, in its source or in the Haskell generated for it.

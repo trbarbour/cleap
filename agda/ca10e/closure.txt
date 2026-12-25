@@ -9,6 +9,7 @@ Budgets Agda.Primitive
 Budgets CA10E.Budgets
 Budgets Kics.Bag
 Budgets Kics.Base
+Budgets Kics.Outcome
 Budgets Kics.Runtime
 Fuel Agda.Builtin.Bool
 Fuel Agda.Builtin.Equality
@@ -22,6 +23,7 @@ Fuel CA10E.Budgets
 Fuel CA10E.Fuel
 Fuel Kics.Bag
 Fuel Kics.Base
+Fuel Kics.Outcome
 Fuel Kics.Runtime
 Controls Agda.Builtin.Bool
 Controls Agda.Builtin.Equality
@@ -36,6 +38,7 @@ Controls CA10E.Controls
 Controls CA10E.Fuel
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime
 Source Agda.Builtin.Bool
 Source Agda.Builtin.Char
@@ -58,6 +61,7 @@ Source Kics.Bag
 Source Kics.Base
 Source Kics.Examples
 Source Kics.Lift
+Source Kics.Outcome
 Source Kics.Runtime
 Source Kics.Source
 Source Kics.Supplies
