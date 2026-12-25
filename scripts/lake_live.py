@@ -8,6 +8,7 @@ which still decides everything. Only `begin` and `compare` run there.
                                                                  have left the very same store? Changes nothing, exits 0
     lake_live.py collect TOKEN --status N --out LIVE [--build D] after a build: N is its exit code
     lake_live.py prune   STORE LIVE [--dry-run]                  as prune-lake-cache.py, with this list
+    lake_live.py digest  STORE                                   one hash of every path and content, to compare two stores
 
 What may be read. Lake writes one trace file for every target that it built or fetched, beside the target's outputs. So the
 trace files of a build directory are that build's live set if and only if the directory began empty and the build went
@@ -28,6 +29,7 @@ same in the job's summary. Any outcome but `same` ends the rollout until it is e
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -265,10 +267,20 @@ def sentence(c: Compared) -> str:
             return f"CB4: the live set of Lake's trace files was REFUSED: {c.why}. Today's list decided; stop the rollout (REPORT-I38, section 6)"
 
 
+def digest(store: Path) -> tuple[int, str]:
+    """The number of files, and the hash of the list of their paths and contents. Times and archive order don't enter."""
+    files = sorted((p.relative_to(store).as_posix(), p) for p in store.rglob("*") if p.is_file())
+    whole = hashlib.sha256()
+    for name, path in files:
+        with path.open("rb") as f:
+            whole.update(f"{name}\0{hashlib.file_digest(f, 'sha256').hexdigest()}\n".encode())
+    return len(files), whole.hexdigest()
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
-    b, m, c, p = (sub.add_parser(n) for n in ("begin", "compare", "collect", "prune"))
+    b, m, c, p, d = (sub.add_parser(n) for n in ("begin", "compare", "collect", "prune", "digest"))
     for s in (b, m, c):
         s.add_argument("token", type=Path)
         s.add_argument("--build", type=Path, default=Path(".lake/build"))
@@ -276,6 +288,7 @@ def main(argv: list[str]) -> int:
     c.add_argument("--status", type=int, required=True)
     c.add_argument("--out", type=Path, required=True)
     p.add_argument("store", type=Path)
+    d.add_argument("store", type=Path)
     p.add_argument("live", type=Path)
     p.add_argument("--dry-run", action="store_true")
     a = parser.parse_args(argv)
@@ -289,6 +302,8 @@ def main(argv: list[str]) -> int:
             if where := os.environ.get("GITHUB_STEP_SUMMARY"):
                 with open(where, "a", encoding="utf-8") as out:
                     out.write(sentence(told) + "\n")
+        elif a.command == "digest":
+            print("store-digest: {} files, sha256 {}".format(*digest(a.store)))
         elif a.command == "collect":
             text = render(collect(a.token, a.build, a.status))
             assert render(parse(text)) == text
