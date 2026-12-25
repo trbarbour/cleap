@@ -78,8 +78,6 @@ A solver takes the number of bits and the conjunction, and returns a list of row
 
 For repeated and decided keys it also compares the search with the rows that keep to the decisions. There the least fuel is the number of different keys that are still open. That number is tested here and not proved.
 
-After a trial merge with `main` at `f6686a4`, the roots, the refusals and the comparison gave the same results. Each root then also reaches `Kics.Outcome`, which `closure.txt` has to list when the branch is brought up to date.
-
 Four accounts that are wrong in one respect were refused: a disequality read as an equality, the other order, a hidden bit with one value only, and equal visible rows counted once.
 
 ## 7. Trust and limits

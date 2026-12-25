@@ -9,6 +9,7 @@ Program Agda.Primitive
 Program CA14C.Program
 Program Kics.Bag
 Program Kics.Base
+Program Kics.Outcome
 Program Kics.Runtime
 Paths Agda.Builtin.Bool
 Paths Agda.Builtin.Equality
@@ -22,6 +23,7 @@ Paths CA14C.Paths
 Paths CA14C.Program
 Paths Kics.Bag
 Paths Kics.Base
+Paths Kics.Outcome
 Paths Kics.Runtime
 Order Agda.Builtin.Bool
 Order Agda.Builtin.Equality
@@ -36,6 +38,7 @@ Order CA14C.Paths
 Order CA14C.Program
 Order Kics.Bag
 Order Kics.Base
+Order Kics.Outcome
 Order Kics.Runtime
 Project Agda.Builtin.Bool
 Project Agda.Builtin.Equality
@@ -51,6 +54,7 @@ Project CA14C.Program
 Project CA14C.Project
 Project Kics.Bag
 Project Kics.Base
+Project Kics.Outcome
 Project Kics.Runtime
 Contract Agda.Builtin.Bool
 Contract Agda.Builtin.Equality
@@ -67,6 +71,7 @@ Contract CA14C.Program
 Contract CA14C.Project
 Contract Kics.Bag
 Contract Kics.Base
+Contract Kics.Outcome
 Contract Kics.Runtime
 Controls Agda.Builtin.Bool
 Controls Agda.Builtin.Equality
@@ -84,4 +89,5 @@ Controls CA14C.Program
 Controls CA14C.Project
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime
