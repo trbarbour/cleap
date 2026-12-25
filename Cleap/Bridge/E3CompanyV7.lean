@@ -38,6 +38,7 @@ import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP19Label
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
+import Cleap.Tests.REP18Open
 import Cleap.Tests.REP5Calibration
 import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions
