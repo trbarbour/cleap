@@ -1,0 +1,6 @@
+# Step CA19I. ../gate.py explains the kinds.
+core-root	clients/CA19I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19I/Stores.agda	--safe --cubical-compatible
+refused	test/refused/CA19I/Exchanged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19I/OtherLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19I/PageFromZero.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
