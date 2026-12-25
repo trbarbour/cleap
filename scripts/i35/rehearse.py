@@ -283,9 +283,9 @@ def pairs(h: Hosted, names: Sequence[str], ask: Callable[[Hosted, Pair, float], 
     return 0
 
 
-def batch(h: Hosted, lane: str, path: Path, disturbed: bool, lost: bool, limit: float = 120) -> landing.Report:
+def batch(h: Hosted, lane: str, path: Path, disturbed: bool, lost: bool, limit: float = 120, keep: bool = False) -> landing.Report:
     """R5: three changes land by one aggregate. R6, `disturbed`: after the last look the first one's branch moves, the second one's is
-    deleted and the third is closed by hand. R7, `lost`: the answer is thrown away, `main` is read, and the request is made again."""
+    deleted (not with `keep`: a session may lack the right) and the third is closed by hand. R7, `lost`: the answer is thrown away, `main` is read, and the request is made again."""
     local, base = landing.Repo(h.clone), h.tip(lane)
     heads = [h.commit(base, f"{lane}-{i}.txt", f"{lane} {i}\n") for i in range(3)]
     h.git("push", "-q", "origin", *(f"{x}:refs/heads/t/{lane}-{i}" for i, x in enumerate(heads)))
@@ -296,7 +296,8 @@ def batch(h: Hosted, lane: str, path: Path, disturbed: bool, lost: bool, limit: 
     h.wait_green((*heads, c.tip))
     if disturbed:
         h.git("push", "-q", "origin", f"{h.commit(heads[0], 'late.txt', 'late')}:refs/heads/t/{lane}-0")
-        h.delete(f"t/{lane}-1")
+        if not keep:
+            h.delete(f"t/{lane}-1")
         h.close(parts[2].pr)
     zero = time.monotonic()
     first = h.merge(number, c.tip, zero)
@@ -309,7 +310,7 @@ def batch(h: Hosted, lane: str, path: Path, disturbed: bool, lost: bool, limit: 
         time.sleep(2 if looks else 0)
         looks.append((round(time.monotonic() - zero, 1), {p.pr: h.shown(p.pr) for p in parts}))
     report = landing.reconcile(local, c, landed, looks[-1][1])
-    log(path, {"lane": lane, "ask": "batch", "disturbed": disturbed, "base": base, "tip": c.tip, "landing": landed, "first": asdict(first),
+    log(path, {"lane": lane, "ask": "batch", "disturbed": disturbed, "kept": keep, "base": base, "tip": c.tip, "landing": landed, "first": asdict(first),
                "again": asdict(again) if again else None, "report": asdict(report),
                "looks": [(t, {str(k): asdict(v) for k, v in s.items()}) for t, s in looks]})
     return report
@@ -371,6 +372,7 @@ def main(argv: Sequence[str]) -> int:
     b = sub.add_parser("batch")
     b.add_argument("lane")
     b.add_argument("--disturbed", action="store_true")
+    b.add_argument("--keep", action="store_true")
     b.add_argument("--lost", action="store_true")
     q = sub.add_parser("push")
     q.add_argument("lane")
@@ -384,7 +386,7 @@ def main(argv: Sequence[str]) -> int:
         setup(h, {"loose": a.loose, "exempt": a.exempt, "strict": a.strict})
         return 0
     if a.cmd == "batch":
-        print(batch(h, a.lane, a.log, a.disturbed, a.lost))
+        print(batch(h, a.lane, a.log, a.disturbed, a.lost, keep=a.keep))
         return 0
     if a.cmd == "push":
         print("taken" if push(h, a.lane, a.log) else "refused")
