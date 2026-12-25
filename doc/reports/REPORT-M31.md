@@ -88,7 +88,7 @@ All are theorems in `M31Tests`, and each pins the fault with its place.
 
 **Commands:** `python3 scripts/m31/table.py --check`, `lake lean scripts/m31/Compare.lean`. `table.py --write` makes the table again.
 
-**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,144 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `import-bounds.py`; `gen-e3-company.py --check`; `mypy --strict` on `table.py`. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
+**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,186 jobs, on main 0fd9d69b with this step); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `import-bounds.py`; `gen-e3-company.py --check`; `mypy --strict` on `table.py`. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, with `backward.match.sparseCases = false`; the scripts run with `lake lean`, which takes them.
 
