@@ -38,6 +38,7 @@ import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP19Label
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
+import Cleap.Tests.REP18Open
 import Cleap.Tests.REP5Calibration
 import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions
@@ -50,6 +51,7 @@ import Cleap.Tests.REP9Sequences
 import Cleap.Tests.REP11Queries
 import Cleap.Tests.REP11Witnesses
 import Cleap.Tests.REP12Sites
+import Cleap.Tests.REP17Constructor
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
