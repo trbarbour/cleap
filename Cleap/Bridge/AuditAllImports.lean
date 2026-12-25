@@ -554,6 +554,9 @@ import Cleap.Tests.REP24Worlds
 import Cleap.Tests.REP25Rename
 import Cleap.Tests.REP26Five
 import Cleap.Tests.REP27Env
+import Cleap.Tests.REP29Deep
+import Cleap.Tests.REP29Pairs
+import Cleap.Tests.REP29Three
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary

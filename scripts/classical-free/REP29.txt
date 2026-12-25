@@ -1,0 +1,6 @@
+# Step REP29 (doc/TASK-LEAN-AFTER-588.md): the tests of a piece in a fixed environment with three fields, or any.
+Cleap/Bridge/REP29Fields.lean
+Cleap/Bridge/REP29Decide.lean
+Cleap/Tests/REP29Pairs.lean
+Cleap/Tests/REP29Deep.lean
+Cleap/Tests/REP29Three.lean

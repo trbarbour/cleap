@@ -333,6 +333,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP26Marked, "the constructor test of a pair as an ordinary term, with the reference's test as its translation (step REP26)"),
     (`Cleap.Bridge.REP27Follow, "two demands made in one order, made in the other with the same decisions (step REP27)"),
     (`Cleap.Bridge.REP27Pair, "a shared result in a fixed environment that is a pair of bits: decided by eight ordered tests (step REP27)"),
+    (`Cleap.Bridge.REP29Decide, "whether two pieces agree for every client in a fixed environment, computed from the trees of all runs (step REP29)"),
+    (`Cleap.Bridge.REP29Fields, "a shared result in a fixed environment with any fields: the ordered tests that decide it, 26 for three fields (step REP29)"),
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),
