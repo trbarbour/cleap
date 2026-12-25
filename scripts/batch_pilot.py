@@ -602,6 +602,14 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     return None
 
 
+def ready_now(q: integrate.Queue, number: int) -> datetime | None:
+    """`look` says None both of a change that isn't ready and of one that it couldn't read. Here the second is an error."""
+    head = str(integrate.gh([f"repos/{q.repo}/pulls/{number}"])["head"]["sha"])
+    q.seen.pop(number, None)                     # read again as a whole: the failure may have left a part of it
+    ready = q.look_at(number, head).ready
+    return None if ready is None else ready.at
+
+
 def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
     """Writes in the changes' records what the landings did that the journal doesn't show as noted. Each entry is looked for
     before it is written, so doing this again after a crash adds nothing. A record that GitHub doesn't take is an
@@ -626,8 +634,8 @@ def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
         formed = next(x for x in reversed(lines[:i]) if isinstance(x, batch.Formed))
         order = next(x for x in reversed(every[:every.index(l)]) if isinstance(x, Order))
         youngest = max(order.prs.index(n) for n in prs)
-        since = {w.pr: w.ready.timestamp() for w in hub.waiting if w.ready is not None}
-        passed = [n for n in formed.passed if (k := order.prs.index(n)) < youngest and since.get(n) == order.ready[k]]
+        since = {w.pr: (w.ready or ready_now(q, w.pr)) for w in hub.waiting if w.pr in formed.passed}
+        passed = [n for n in formed.passed if (k := order.prs.index(n)) < youngest and (at_ := since.get(n)) is not None and at_.timestamp() == order.ready[k]]
         for n in passed:
             if not record.overtakes_of(q.seen[n].events):
                 q.note(n, record.Overtaken(at, formed.group[0], PASSING))

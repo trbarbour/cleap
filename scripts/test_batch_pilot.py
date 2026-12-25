@@ -243,6 +243,8 @@ class Line_(integrate.Queue):
     site: Site
     alone: list[int]
     anew: dict[int, datetime]          # changes that became ready again, and when
+    dark: int                          # after a landing, so often a change can't be read
+    unready: frozenset[int]            # after a landing, changes that aren't ready any more
     refuse: int                        # that many records aren't taken, once something has landed
     doubt: set[int]                    # changes that aren't confirmed the next time, once a batch is in test
 
@@ -252,8 +254,18 @@ class Line_(integrate.Queue):
         for n, p in self.site.pulls.items():
             if p.state == "open" and not p.ref.startswith(integrate.BATCH_PREFIX):
                 self.seen.setdefault(n, integrate.Seen(p.head, None, (), ())).head = p.head
-                out.append(record.Waiting(n, self.anew.get(n, START + timedelta(minutes=n)), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
+                hidden = bool(self.site.merges) and (n in self.unready or self.dark > 0)
+                out.append(record.Waiting(n, None) if hidden else record.Waiting(n, self.anew.get(n, START + timedelta(minutes=n)), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
         return out
+
+    def look_at(self, number: int, head: str) -> integrate.Seen:
+        if self.dark:
+            self.dark -= 1
+            raise integrate.ApiError("503")
+        at = START + timedelta(minutes=number)
+        s = self.seen[number] = integrate.Seen(head, number, (), ())
+        s.ready = record.Ready(at, at, head, head, "", at, at, (), "same head") if number not in self.unready else None
+        return s
 
     def confirmed(self, number: int) -> bool:
         lost = number in self.doubt and bool(self.site.runs)
@@ -295,6 +307,7 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
             assert site.open(f"c{n}", f"change {n}").number == n
         q = Line_("o/r", poll=0.0)
         q.site, q.alone, q.doubt, q.refuse, q.anew = site, [], set(), 0, {}
+        q.dark, q.unready = 0, frozenset()
 
         def integrate_one(q_: integrate.Queue, number: int) -> tuple[integrate.Outcome, str]:
             q.alone.append(number)
@@ -494,6 +507,14 @@ def test_landings() -> None:
         site.move = lambda: q.anew.update({2: START + timedelta(hours=1)})
         assert go(q, journal, [1, 3, 4, 5]) == (0, "") and tested(journal) == [(1, 3, 4, 5)]
         assert not record.overtakes_of(q.seen[2].events)
+    # Right after the landing the change can't be read: it is asked again, and the overtake isn't lost. If it was read, and isn't
+    # ready any more, there is none.
+    for dark, unready, overtakes in ((2, frozenset[int](), 1), (0, frozenset({2}), 0)):
+        site = Site()
+        with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+            q.dark, q.unready = dark, unready
+            assert go(q, journal, [1, 3, 4, 5]) == (0, "") and tested(journal) == [(1, 3, 4, 5)] and q.dark == 0
+            assert len(record.overtakes_of(q.seen[2].events)) == overtakes
     for before, mine in (((record.Overtaken(START, 9, None),), [1, 3, 4, 5]), ((), [2, 3, 4, 5])):
         site = Site()
         with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
