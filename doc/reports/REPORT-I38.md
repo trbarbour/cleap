@@ -21,9 +21,9 @@
 
 | | Today | Candidate |
 | --- | --- | --- |
-| Before the build | | `live_set.py begin`: refuses if the build directory is already there, and leaves a token |
+| Before the build | | `lake_live.py begin`: refuses if the build directory is already there, and leaves a token |
 | Build | `lake build --wfail -o LIST` | `lake build --wfail` |
-| Live set | the list, for which Lake packs every module into an archive | `live_set.py collect`: `depHash`, `outputs` and kind of each trace file |
+| Live set | the list, for which Lake packs every module into an archive | `lake_live.py collect`: `depHash`, `outputs` and kind of each trace file |
 | Pruning | `prune-lake-cache.py` | the same `plan`, refusals and postcondition, imported from that file |
 
 The candidate asks more of each record than today's way. Today a module's entry names only its archive, so the pruner can check no more than the record's form. The trace states the module's outputs, and the record must state exactly the same.
@@ -42,7 +42,7 @@ So a trace may be read if the directory didn't exist before the job's build step
 
 ## 3. The small package
 
-`test_i38.py` runs 21 tests in about a minute, 11 of them with Lake itself. The package has ordinary modules, one of the module system (three `.olean` files) and an executable. Each way has its own directory and store, copied and never linked. Every green case requires the same verdict, the same compiled targets, the same store by content, and a consumer in a fresh directory without network whose `lake build --no-build --wfail` succeeds.
+`scripts/i38/test_i38.py` runs 12 tests in about a minute, 11 of them with Lake itself, and `scripts/test_lake_live.py` tests the reader's refusals alone. The package has ordinary modules, one of the module system (three `.olean` files) and an executable. Each way has its own directory and store, copied and never linked. Every green case requires the same verdict, the same compiled targets, the same store by content, and a consumer in a fresh directory without network whose `lake build --no-build --wfail` succeeds.
 
 | Case | Result |
 | --- | --- |
@@ -106,12 +106,14 @@ Then `whole.py`, three rounds for each scenario, the two ways taking turns at go
 
 ## 6. Proposed rollout
 
+**Tim approved both stages on 25 December 2026.** Stage 1 is in place as check CB4 of `doc/CHECKS.md`. Stage 2 waits for its ten comparisons.
+
 Neither stage should start inside the measuring window of the batching pilot (PR 587), since both change the length of a landing.
 
 **Stage 1, comparison only.** Today's path stays and decides everything. In `ci.yml` and `shadow.yml`:
 
-1. `live_set.py begin` before the build step;
-2. after the unchanged build and today's pruner, `live_set.py collect`, then `live_set.py prune --dry-run` on the pruned store. It must refuse nothing, want to drop nothing, and keep the numbers of records and files that the pruner printed. A record that today's list lacks shows as a refusal, and one that the traces lack shows as a drop;
+1. `lake_live.py begin` before the build step;
+2. after the unchanged build and today's pruner, `lake_live.py collect`, then `lake_live.py prune --dry-run` on the pruned store. It must refuse nothing, want to drop nothing, and keep the numbers of records and files that the pruner printed. A record that today's list lacks shows as a refusal, and one that the traces lack shows as a drop;
 3. one line in the job's summary: the two counts, and "same" or "different".
 
 I ran these steps once on the whole library: both kept 1,168 records and 3,160 files, and the comparison took 0.4 s. This stage saves nothing yet. A difference doesn't fail the job, but it ends the rollout until it is explained. Ten landings of Lean code, at least three of them on an early build, all the same, lead to stage 2.
@@ -143,7 +145,7 @@ Changing the namespace from `lakestore-v4` to `v5` discards every store at once,
 - **CI's machines and GitHub's cache and artifact steps.** Only stage 1 can show those.
 - **Other commits.** The library was compared on one. The small package covers the changes between commits.
 - **Separate code generation** (`.ir.trace`). No target here uses it. The reader refuses it.
-- **The reader lives in a study.** An adopting package would move it beside `prune-lake-cache.py`, with its tests in the checks' self-tests.
+- **The reader** was `scripts/i38/live_set.py` when this report was written. With stage 1 it moved to `scripts/lake_live.py`, and its tests to `scripts/test_lake_live.py`.
 
 ## 8. Commands
 
@@ -151,6 +153,7 @@ The environment was Lean 4.36.0 on Linux x86-64, 4 cores and 15 GB, with `LAKE_A
 
 ```
 python3 scripts/i38/test_i38.py                              # section 3; about 1 minute
+python3 scripts/test_lake_live.py                            # section 3, the refusals
 git worktree add --detach WORK/a/tree d99d0331               # and WORK/b/tree
 python3 scripts/i38/cold.py build WORK a                     # and b; about 20 minutes each
 python3 scripts/i38/cold.py compare WORK

@@ -17,8 +17,10 @@ from typing import Final
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pilot                                                                           # noqa: E402
 import study                                                                           # noqa: E402
+import stop                                                                            # noqa: E402
 import batch                                                                           # noqa: E402
 import model                                                                           # noqa: E402
+from batch_pilot import Measured                                                       # noqa: E402
 from batch import Entry, Params                                                        # noqa: E402
 from facts import Change, Minutes                                                      # noqa: E402
 from model import Host, entry, fails_alone, never                                      # noqa: E402
@@ -221,6 +223,23 @@ def test_fold() -> None:
         assert raises(lambda: pilot.drive(Host(fails_alone([]), (entry(1),)), PILOT, never))
     finally:
         setattr(pilot, "Folded", kept)
+
+
+def test_stop_rules() -> None:
+    """By hand: two batches of two whose members would have landed at 100 and 200 alone (median 150)."""
+    def one(at: float, red: bool = False) -> Measured:
+        return Measured((1, 2), 0.0, (at, at), (100.0, 200.0), at, 200.0, red, 1, None)
+    late, ahead = one(170), one(140)        # late: the median is worse, and the queue is free 30 s sooner
+    assert stop.stopped(stop.worse_medians, [late, late]) and not stop.stopped(stop.worse_medians, [late, ahead, late])
+    assert not stop.stopped(stop.queue_time, [late] * 10) and not stop.in_force([late] * 10)
+    assert not stop.stopped(stop.queue_time, [one(900), one(900)]) and stop.stopped(stop.queue_time, [ahead, ahead, one(400), ahead, ahead])
+    assert stop.stopped(stop.red_batches, [one(140, True), ahead, one(140, True)]) and not stop.stopped(stop.red_batches, [one(140, True), ahead])
+    # On the recorded day the pilot forms ten batches, and no rule in force ends it. A limit of three is kept.
+    r = pilot.rounds()["day"]
+    world, price = pilot.draw(r, 0.0, Failures.INDEPENDENT, 0), Price("middle", each=60.0, mixed=60.0, lost=64.0, around=84.0)
+    done = stop.measured(r, pilot.replay(r, stop.LIVE, world, price))
+    assert len(done) == 10 and len(stop.measured(r, pilot.replay(r, replace(stop.LIVE, batches=3), world, price))) == 3
+    assert not stop.stopped(stop.queue_time, done) and not stop.stopped(stop.in_force, done)
 
 
 def test_crossing() -> None:
