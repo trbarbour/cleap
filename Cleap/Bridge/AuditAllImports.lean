@@ -264,6 +264,9 @@ import Cleap.Bridge.M36Even
 import Cleap.Bridge.M36Tests
 import Cleap.Bridge.M37One
 import Cleap.Bridge.M37Tests
+import Cleap.Bridge.M38Client
+import Cleap.Bridge.M38Rule
+import Cleap.Bridge.M38Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M4Client
