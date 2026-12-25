@@ -1,0 +1,13 @@
+# Step CA18F. ../gate.py explains the kinds.
+core-root	clients/CA18F/Atomic.agda	--safe --cubical-compatible
+core-root	clients/CA18F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA18F/Labels.agda	--safe --cubical-compatible
+core-root	clients/CA18F/Machine.agda	--safe --cubical-compatible
+core-root	clients/CA18F/Parts.agda	--safe --cubical-compatible
+core-root	clients/CA18F/Replies.agda	--safe --cubical-compatible
+core-root	clients/CA18F/Same.agda	--safe --cubical-compatible
+refused	test/refused/CA18F/EarlyRound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18F/NoInitialLength.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18F/OldestFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18F/SameNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18F/StaleStore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
