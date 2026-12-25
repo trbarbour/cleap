@@ -64,6 +64,7 @@ AROUND_ONE: Final = 84.0                  # what the queue spends around the run
 
 PASSING: Final = "a batch that it doesn't fit: it waits for one landing, as it would for the oldest member alone"
 
+RETURNED: Final = "returned by its batch"
 LISTS: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAllImports.lean", "Cleap/Bridge/E5Fixtures.lean"})
 
 
@@ -364,9 +365,10 @@ class GitHub:
         return Entry(w.pr, head, integrate.frozen_head(self.repo, w.pr), w.ready.timestamp(), alone=why_alone(self.main, head))
 
     def outside(self, f: Form) -> list[int]:
-        """The older changes that the form goes ahead of though this run may not land them. They count as passed (K3)."""
+        """The older changes that the form goes ahead of and that weren't offered: this run may not land them, or their own checks run
+        again. They count as passed (K3)."""
         youngest = max(batch.age(e) for e in f.members)
-        return [w.pr for w in self.waiting if w.pr not in self.q.left and w.ready is not None and w.blocked is None
+        return [w.pr for w in self.waiting if w.pr not in self.seen and w.ready is not None and w.blocked is None
                 and (w.ready.timestamp(), w.pr) < youngest and self.q.confirmed(w.pr)]
 
     def joins(self, members: tuple[Entry, ...], e: Entry) -> str | None:
@@ -560,10 +562,10 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     if w.red is not None:
         print(f"pilot: stopped: {w.red}", file=sys.stderr)
         return 1
-    for n, head in s.returned:                   # its thread mends it: a new head is a new change
-        if n in q.seen and q.seen[n].head == head:
-            q.blocked[n] = "returned by its batch"
-        elif q.blocked.get(n) == "returned by its batch":
+    for n in {n for n, _ in s.returned} & q.seen.keys():       # its thread mends it: a new head is a new change
+        if (n, q.seen[n].head) in s.returned:
+            q.blocked[n] = RETURNED
+        elif q.blocked.get(n) == RETURNED:
             del q.blocked[n]
     over = ended(measured(journal))
     offer = batch.offered(s, w)

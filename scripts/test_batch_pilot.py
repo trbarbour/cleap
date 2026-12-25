@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import itertools
 import os
 import re
 import subprocess
@@ -433,6 +434,19 @@ def test_landings() -> None:
         with mock.patch.object(Line_, "look", crash_when(lambda: bool(site.merges), Line_.look)), contextlib.suppress(Crash):
             go(q, journal, [1, 2, 3, 4, 5])
         assert tested(journal) == [(1, 3, 4, 5)]
+    site = Site(pending=frozenset({2}))
+    with world(site, agda(*range(1, 10))) as (q, journal):
+        assert go(q, journal, range(1, 10)) == (0, "") and tested(journal) == [(1, 3, 4, 5), (6, 7, 8, 9)]
+        assert q.alone == [2] and len(record.overtakes_of(q.seen[2].events)) == 1, "one batch may go ahead of it, on record"
+
+    # A change was returned twice, with a new head between. The one it has now is what counts, whatever the order.
+    for heads in itertools.permutations(("old", "older", "now")):
+        site = Site()
+        with world(site, agda(1, 2)) as (q, journal):
+            back = tuple((1, site.pulls[1].head if h == "now" else h) for h in heads)
+            q.left, q.by_age = [1, 2], True
+            s = replace(batch.State(), returned=back)      # type: ignore[arg-type]
+            assert pilot.next_one(q, pilot.GitHub(q), s, journal, PARAMS, 0.0) is None and q.alone == [2]
 
     # The youngest fails. What landed goes ahead of nobody, so nobody was overtaken.
     site = Site(bad=frozenset({5}))
