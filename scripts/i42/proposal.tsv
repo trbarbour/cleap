@@ -1,0 +1,14 @@
+case	end	seconds	tries	outcomes
+served	passed	1	1	whole
+refused twice, then served	passed	18	3	refused, refused, whole
+refused always	failed	80	5	refused, refused, refused, refused, refused
+no answer	failed	600	4	overdue, overdue, overdue, overdue
+answered, then silent	failed	600	4	overdue, overdue, overdue, overdue
+silent once, then served	passed	186	2	overdue, whole
+half, then silent	failed	600	4	overdue, overdue, overdue, overdue
+crawls, a piece every 31 s	failed	600	4	overdue, overdue, overdue, overdue
+crawls, a piece every 29 s	failed	600	4	overdue, overdue, overdue, overdue
+slow, whole after 116 s	passed	117	1	whole
+cut off once, then served	passed	7	2	broke off, whole
+ends early, length not announced	passed	7	2	wrong bytes, whole
+wrong bytes once	passed	7	2	wrong bytes, whole
