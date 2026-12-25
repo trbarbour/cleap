@@ -3,7 +3,7 @@
 -- Step CA11J, a compiled client that chooses its engine at run time. A request is
 -- `<store><join><member><demand> <n> <fuel>`, as in CA10J.Program:
 --
---   store   l the list   t the trie
+--   store   l the list   t the trie   c the trie with compressed paths
 --   join    s strict   w waiting       (`==` in place of both: `reference`)
 --   member  those of CA10J.Program: u `upTo n`, t `triangle n`, d three choices after n calls, ...
 --   demand  r the status and every answer   1 the first answer alone   s the status alone
@@ -27,6 +27,8 @@ engine 'l' 's' = just (list with-join strict)
 engine 'l' 'w' = just (list with-join waiting)
 engine 't' 's' = just (trie with-join strict)
 engine 't' 'w' = just (trie with-join waiting)
+engine 'c' 's' = just (compressed with-join strict)
+engine 'c' 'w' = just (compressed with-join waiting)
 engine _   _   = nothing
 
 show : (τ : Ty) → Char → Outcome (Val τ) → String

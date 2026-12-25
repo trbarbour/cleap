@@ -26,7 +26,7 @@ f = importlib.util.module_from_spec(spec)
 sys.modules["ca10f"] = f
 spec.loader.exec_module(f)
 
-STORES: Final = "lt"
+STORES: Final = "ltc"
 ENGINES: Final = ("==", *(store + join for store in STORES for join in "sw"))      # `==` is the reference
 
 # Written by hand from the meaning of the requests, not from a run.
@@ -69,7 +69,7 @@ def check(program: Path) -> None:
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(compare, work))
-    print(f"answers: {len(work)} runs printed what was expected, on {len(ENGINES)} engines")
+    print(f"answers: {len(work)} runs printed what was expected, on {len(ENGINES)} names of engines")
 
 
 def joins(program: Path) -> None:

@@ -13,10 +13,12 @@ open import Kics.Base
 open import Kics.Runtime using (Tree; Outcome)
 import CA10J.Searches as S
 open S using (Join; strict; waiting) public
+open import CA11C.Compressed using (searchᶜ; waitingᶜ)
 
 data Store : Set where
-  list : Store     -- the runtime's: a list of decisions
-  trie : Store     -- CA10D's: a node for each bit, kept for comparison
+  list       : Store     -- the runtime's: a list of decisions
+  trie       : Store     -- CA10D's: a node for each bit, kept for comparison
+  compressed : Store     -- CA11C's: a node where keys part, with the bits up to it as its label
 
 infix 5 _with-join_
 record Engine : Set where
@@ -31,3 +33,5 @@ reference = list with-join strict
 search-by : {A : Set} → Engine → Nat → Tree A → Outcome A
 search-by (list with-join j) = S.searchBy S.list j
 search-by (trie with-join j) = S.searchBy S.trie j
+search-by (compressed with-join strict)  = searchᶜ
+search-by (compressed with-join waiting) = waitingᶜ
