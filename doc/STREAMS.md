@@ -25,7 +25,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## Lean after #562
 
-Read the [Lean review through #583](REVIEW-LEAN-AFTER-562.md) and [task briefs](TASK-LEAN-AFTER-562.md). Check unpublished assignments first, especially REP23–25 and M29. Start I38 (offline comparison of the I37 optimisation), M30 and REP26 locally. I39, M31, REP27 and I40 are independent reserves. M32 waits for #581. Keep current repairs with their owners and stagger submissions. No change to CI, queue policy or production defaults. This supersedes earlier Lean dispatch instructions.
+Read the [Lean review through #587](REVIEW-LEAN-AFTER-562.md) and [task briefs](TASK-LEAN-AFTER-562.md). Check unpublished assignments first, especially REP24–25 and M29. Start I38 (offline comparison of the I37 optimisation), M30 and REP26 locally. I39, M31, REP27 and I40 are independent reserves. M32 waits for #581. Keep current repairs with their owners and stagger submissions. No change to CI, queue policy or production defaults. This supersedes earlier Lean dispatch instructions.
 
 ## Lean after #554
 
@@ -33,7 +33,7 @@ Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-
 
 ## I35 bounded batching
 
-[Investigate bounded batching with recursive subdivision and atomic GitHub landings](TASK-I35.md). The offline report, [hosted rehearsal](reports/REPORT-I35-REHEARSAL.md) and [I36 replay](reports/REPORT-I36.md) have landed. Preserve strict protection and one writer. Tim decides any pilot.
+[Investigate bounded batching with recursive subdivision and atomic GitHub landings](TASK-I35.md). The offline report, [hosted rehearsal](reports/REPORT-I35-REHEARSAL.md) and [I36 replay](reports/REPORT-I36.md) have landed. Preserve strict protection and one writer. The authorised pilot is tracked in #587. Leave deployment to its owner.
 
 ## Lean after #526
 

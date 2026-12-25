@@ -4,7 +4,7 @@
 
 ## Start and ownership
 
-Start **I38, M30 and REP26** if free. I39, M31, REP27 and I40 are independent reserves. M32 waits for #581. Check unpublished work with the coordinator first, especially REP23–25 and M29. Preserve all current owners. These are new investigations. No pending claim is a premise.
+Start **I38, M30 and REP26** if free. I39, M31, REP27 and I40 are independent reserves. M32 waits for #581. Check unpublished work with the coordinator first, especially REP24–25 and M29. Preserve all current owners. These are new investigations. No pending claim is a premise.
 
 * Read this brief then use `d99d0331be06b63dde9e9b9e9cc046488e780a86` for the first seven. Separate branches, worktrees, build outputs, writable stores and logs. No sibling code, shared helpers, production edits, live CI changes, live queue experiments or shared registration edits during the local phase. Stagger submissions. Reserve exclusive timing slots across Lean and Agda. Give repairs and the selected PR priority.
 * For task S own new `scripts/s/` (lower-case code), `doc/reports/REPORT-S.md`, `doc/trace/S.md` and, for proof work, `Cleap/Bridge/S*.lean` and `Cleap/Tests/S*.lean`. I tasks use scripts and documents only. Try invasive variants on disposable copies. Keep the main workflows, pruner, integrator, commands and defaults intact.
