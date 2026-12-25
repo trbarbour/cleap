@@ -8,7 +8,7 @@
 
 **No new type was needed.** The source language `Cleap.Source` already has pairs whose fields read unknowns under a condition. The theorem holds for every closed source program of the type "pair of bits", including programs with choices, failure and recursion.
 
-**For most pairs the relation decides every source client too.** If every partial result of both programs extends to an answer (`Whole`), the same relation means the same answers for every client `let p := e; t` (`every_client_iff`). The client may read one field, read again, choose, guess unknowns of its own and recur.
+**For most pairs the relation decides every source client too.** If every incomplete result of both programs extends to an answer (`Whole`), the same relation means the same answers for every client `let p := e; t` (`every_client_iff`). The client may read one field, read again, choose, guess unknowns of its own and recur.
 
 **There are three limits, each with a small example.**
 
@@ -25,7 +25,7 @@
 | **Joint relation** | `Joint e x y`: `e` observes the pair `(x, y)`. One derivation gives both fields |
 | **Test** | `field = bit`, for the first or the second field |
 | **Refinement** | `refine t e` is `let p := e; (field p =:= bit) &> p`. `refines ts e` repeats it |
-| **Whole** | every partial result other than `⊥` lies below an answer |
+| **Whole** | every incomplete result other than `⊥` lies below an answer |
 | **Residual pair** | `Residual n`: a condition and two fields, three source terms over the same `n` private bits |
 | **Its program** | `r.prog` is `let x₁ := free; …; cond &> (fst, snd)` |
 | **Extension** | `r.Ext σ x y`: the valuation `σ` satisfies the condition and gives the fields the values `x` and `y` |
@@ -38,7 +38,7 @@
 
 **The main theorem.** Forwards, the relation of the refined program is determined by the relation. Backwards, the two tests `first = x`, `second = y` leave an answer exactly when `(x, y)` is in the relation (`hasAnswer_single`). None of the four pairs of tests can be left out of this list (`each_needed`).
 
-**Every client.** A `let` hands the client one partial result of `e`. If both programs are whole, the partial results are the values below an answer, and so the relation determines them (`Whole.derives_iff`). A residual pair whose fields have a value wherever the condition holds is whole (`Residual.Defined.whole`), and refinement keeps a program whole.
+**Every client.** A `let` hands the client one incomplete result of `e`. If both programs are whole, the incomplete results are the values below an answer, and so the relation determines them (`Whole.derives_iff`). A residual pair whose fields have a value wherever the condition holds is whole (`Residual.Defined.whole`), and refinement keeps a program whole.
 
 **Refining the condition.** A test can also be added to the condition of the residual pair. This keeps exactly the extensions that pass the test, valuation by valuation (`Residual.ext_refine`), and gives the same relation as the client's refinement (`Residual.refine_prog`). It needs fields with at most one value under each valuation (`Fixed`), since the condition runs the text of the field again. With a field that chooses, it fails (`choice_fails`).
 
@@ -70,7 +70,7 @@ The last two are controls on refinement itself. A refinement must bind the pair 
 ## 6. What a representation has to keep
 
 - For the answers of source clients that read total pairs, the joint relation is enough. The two projections are not.
-- If a client may read one field while the other can fail, the partial results are needed as well.
+- If a client may read one field while the other can fail, the incomplete results are needed as well.
 - If a client counts, or is shown a private unknown, the extensions have to be kept beside the relation. The relation forgets both.
 
 So one canonical form can't serve all three. A form that is canonical for the relation has to drop the unused bit, and a counting client needs it.
@@ -101,17 +101,19 @@ This step imports nothing from REP16, REP17 and REP18, which were open when it s
 
 ## 9. Commands and outcomes
 
-Lean 4.36.0, four cores, 25 December, on `699aec0` plus this step.
+Lean 4.36.0, four cores, 25 December, on this step merged with main at `c316fc6`.
 
 | Command | Outcome |
 | --- | --- |
-| `LEAN_ABORT_ON_PANIC=1 lake build --wfail` | passed, 2096 jobs |
+| `LEAN_ABORT_ON_PANIC=1 lake build --wfail` | passed, 2140 jobs |
 | `lake build --no-build --wfail` | passed |
-| `lake test` | passed: 41,026 declarations, no violations |
-| `lake exe coverage` | passed: 41,676 pairs in 882 modules, 650 pin files agree. This step adds none |
-| `lake exe inventory` | passed: 943 modules, no excepted edge |
+| `lake test` | passed: 41,571 declarations, no violations |
+| `lake exe coverage` | passed: 41,953 pairs in 904 modules, 653 pin files agree. This step adds none |
+| `lake exe inventory` | passed: 965 modules, no excepted edge |
 | `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh` | passed |
 | `python3 scripts/gen-e3-company.py --check` | passed |
 | `scripts/test-checks.sh a`, `b`, `c`, `d` | passed |
+
+`check-forbidden.sh` first refused four comments that used the word `partial`, which it bans in every tracked Lean file. The run before the merge had missed this, since the new files weren't tracked yet. The comments now say "incomplete". The self-tests ran before this change of comments, the other checks after it.
 
 Left to CI: the self-tests of the integration scripts and `mypy`. This step doesn't change those scripts.

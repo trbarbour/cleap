@@ -1,0 +1,15 @@
+# Step CA12H: declarations against handwritten source terms.
+core-root	clients/CA12H/Elaborated.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Entries.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Expected.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Faults.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Joined.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Mini.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Origins.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA12H/Shape.agda	--safe --cubical-compatible
+refused	test/refused/CA12H/ForgedEntry.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA12H/FreshForShared.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12H/LetIsNoBinding.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12H/OtherBinder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12H/OtherDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

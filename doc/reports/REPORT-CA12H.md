@@ -2,6 +2,8 @@
 
 24 December 2026 · Claude for Timothy Barbour · Brief [CA12H](https://github.com/trbarbour/cleap/blob/main/doc/TASK-AGDA-AFTER-488.md#ca12h) · Trace [CA12H](../trace/CA12H.md) · Base `358a91a` (#488) · Sources [`agda/clients/CA12H/`](../../agda/clients/CA12H), [`agda/ca12h/`](../../agda/ca12h)
 
+> **Since then** ([CA11J](../trace/CA11J.md), change 6): the first proposal of section 8 is carried out. `Kics.Examples` has `outerOfTwo` and `innerOfTwo`, with handwritten terms in `Agreement`, which now refuses both shifted uses. `replay.sh` expects that.
+
 ## 1. Answer
 
 **The three entries are what their declarations say.** I wrote the expected source terms of `sharedCoin`, `freshCoins` and `twoWayPair` by hand from their text. The terms in the registry are equal to them by `refl`, with every binder, use and call.

@@ -130,7 +130,7 @@ The two [audit classes](../ARCHITECTURE.md#agda-audit-classes-and-strictness) ar
 | Class | Modules | Verdict |
 | --- | --- | --- |
 | Verified core | All seven under `agda/clients/CA11F/`, listed in `agda/ca11f/roots.txt` | CAF2's checker: in the core, exit 0. They reach 59 modules of the study and 14 of Agda's own (`recorded/roots.tsv`) |
-| Executable support | `agda/ca11f/Program.agda` | `resume.py support`: passed. A review of its imports until CAF3 is there, and no CAF2 verdict |
+| Executable support | `agda/clients/CA11F/Program.agda` (until step [CA11J](../trace/CA11J.md) `agda/ca11f/Program.agda`, where the audit doesn't look for safe modules) | `resume.py support`: passed. A review of its imports until CAF3 is there, and no CAF2 verdict |
 | Foreign input and output, outside both | `agda/ca11f/Main.agda` | Compiled and run. It postulates `interact` |
 
 There is no other postulate, and no new assumption.

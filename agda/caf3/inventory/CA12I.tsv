@@ -1,0 +1,15 @@
+# Step CA12I. ../gate.py explains the kinds.
+driver	ca12i/Main.agda	--cubical-compatible	CA12I.Program as a program
+library	ca12i/ca12i.agda-lib	name: cleap-agda-ca12i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA12I/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA12I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA12I/Count.agda	--safe --cubical-compatible
+core-root	clients/CA12I/Descent.agda	--safe --cubical-compatible
+core-root	clients/CA12I/Equations.agda	--safe --cubical-compatible
+core-root	clients/CA12I/Workloads.agda	--safe --cubical-compatible
+support-root	clients/CA12I/Program.agda	--safe --cubical-compatible	reads a request and prints with one of three descents; what ca12i/run.py checks and measures. It uses CA10F.Program, and so Agda.Builtin.Strict
+refused	test/refused/CA12I/CrossedSuccessor.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12I/ForgottenBelow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12I/ForgottenBeside.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12I/LeakingSibling.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12I/StalePath.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

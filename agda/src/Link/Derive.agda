@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- `derive cs R f`: a translation for the declaration `f` of the registry `R`, put
--- together from the rules in Link.Places as its source term says. `cs` gives the
+-- together from the rules in Link.Places and Link.Spine as its source term says. `cs` gives the
 -- certificates of the functions that `f` calls. Nothing here is trusted. The macro
 -- reads the source term alone and makes a proposal, and Agda checks that against
 -- the lifted program. Recursion isn't covered: what one step of it chooses has to
@@ -14,7 +14,8 @@ open import Kics.Lift using (_>>=_; _>>_; vArg)
 open import Meaning.Demand using (var; zeroᵉ; sucᵉ; pairᵉ; _⁇ᵉ_; failᵉ; bindᵉ; call; ε; _▹_)
 open import Link.Certify using (Registry; FunLink; fun-link; check; refuse)
 open import Link.Statement using (entryOf)
-open import Link.Places
+open import Link.Places using (var⁺; zero⁺; fail⁺; suc⁺; pair⁺; choice⁺; bind⁺)
+open import Link.Spine using (ε⁺; _▹⁺_; call-of)
 open import Agda.Builtin.Reflection hiding (primQNameEquality; nat) renaming (var to varᵀ)
 open import Agda.Builtin.Reflection using () renaming (primQNameEquality to _==ⁿ_)
 
@@ -74,7 +75,9 @@ private
   module _ (cs : Certificates) where
     -- The certificate of a term at the place `s`. The number bounds the depth.
     term : Nat → Term → Term → TC Term
-    args : Nat → Term → Term → TC Term
+    -- That of the arguments `e` for the supply `s`, and what is left of it after them. The
+    -- last argument is the outermost constructor, so the places come from the inside.
+    args : Nat → Term → Term → TC (Term × Term)
 
     term zero    s e = refuse (strErr "the source term is too deep: " ∷ termErr e ∷ [])
     term (suc n) s e with shapeOf e
@@ -85,28 +88,26 @@ private
     ... | pair-of a b   = term n (L s) a >>= λ t → term n (L (R s)) b >>= λ u → returnTC (def (quote pair⁺) (given (s ∷ t ∷ u ∷ [])))
     ... | either a b    = term n (L s) a >>= λ t → term n (R s) b >>= λ u → returnTC (def (quote choice⁺) (given (s ∷ t ∷ u ∷ [])))
     ... | binding a b   = term n (L s) a >>= λ t → term n (R s) b >>= λ u → returnTC (def (quote bind⁺) (given (s ∷ t ∷ u ∷ [])))
-    ... | calling f as  = args n (R s) as >>= λ ts → certificate f cs >>= λ c →
-                          returnTC (def (quote call⁺) (given (s ∷ ts ∷ def c (given (L s ∷ [])) ∷ [])))
+    ... | calling f as  = args n (R s) as >>= λ { (ts , _) → certificate f cs >>= λ c →
+                          returnTC (def (quote call-of) (given (s ∷ ts ∷ def c [] ∷ []))) }
     ... | _             = refuse (strErr "no rule for " ∷ termErr e ∷ [])
 
-    args zero    s e = refuse (strErr "the source term is too deep: " ∷ termErr e ∷ [])
+    args zero    s e = refuse (strErr "too many arguments: " ∷ termErr e ∷ [])
     args (suc n) s e with shapeOf e
-    ... | no-arguments = returnTC (def (quote no-args⁺) (given (s ∷ [])))
-    ... | more e₁ b with shapeOf e₁
-    ...   | no-arguments = term n (L s) b >>= λ t → returnTC (def (quote one-arg⁺) (given (s ∷ t ∷ [])))
-    ...   | more e₂ a with shapeOf e₂
-    ...     | no-arguments = term n (L s) a >>= λ t → term n (L (R s)) b >>= λ u → returnTC (def (quote two-args⁺) (given (s ∷ t ∷ u ∷ [])))
-    ...     | _ = refuse (strErr "a call with more than two arguments: " ∷ termErr e ∷ [])
-    args (suc n) s e | more e₁ b | _ = refuse (strErr "no rule for " ∷ termErr e ∷ [])
-    args (suc n) s e | _ = refuse (strErr "no rule for " ∷ termErr e ∷ [])
+    ... | no-arguments = returnTC (con (quote ε⁺) [] , s)
+    ... | more as a    = args n s as >>= λ { (ts , r) → term n (L r) a >>= λ t → returnTC (con (quote _▹⁺_) (given (ts ∷ t ∷ [])) , R r) }
+    ... | _            = refuse (strErr "no rule for the arguments " ∷ termErr e ∷ [])
 
   body : Name → Definition → TC Term
   body f (function (clause [] [] t ∷ [])) = returnTC t
   body f _ = refuse (nameErr f ∷ strErr " is not a source term" ∷ [])
 
+-- The derivation proposed for `f`, as a function of the supply, before it is checked.
+proposal : Certificates → Registry → Name → TC Term
+proposal cs R f = check R >> (entryOf f (Registry.functions R) >>= λ where
+  (fun-link _ _ fᴱ _) → getDefinition fᴱ >>= body fᴱ >>= λ e → term cs 99 (varᵀ 0 []) e >>= λ t →
+    returnTC (lam visible (abs "s" t)))
+
 macro
   derive : Certificates → Registry → Name → Term → TC ⊤
-  derive cs R f hole =
-    check R >> (entryOf f (Registry.functions R) >>= λ where
-      (fun-link _ _ fᴱ _) → getDefinition fᴱ >>= body fᴱ >>= λ e → term cs 99 (varᵀ 0 []) e >>= λ t →
-        unify hole (lam visible (abs "s" t)))
+  derive cs R f hole = proposal cs R f >>= unify hole

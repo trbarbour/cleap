@@ -19,7 +19,7 @@ unknowns, choices, failure or recursion in it.
   (`rel_refine`); repeated refinements add up, in any order (`rel_refines`, `refines_append`, `refines_congr`).
 * `rel_iff_tests`: two programs have the same relation exactly when, after every list of field tests, both or neither
   still have an answer. Two tests, one for each field, are enough (`rel_iff_two`).
-* `every_client_iff`: if every partial result of a program extends to an answer (`Whole`), the relation decides every
+* `every_client_iff`: if every incomplete result of a program extends to an answer (`Whole`), the relation decides every
   source client `let p := e; t`, also one that reads one field only. `Whole` can't be dropped
   (`Cleap/Tests/REP23Separate.lean`).
 
@@ -279,11 +279,11 @@ theorem rel_iff_tests {e e' : Tm [] Bits} :
 
 /-! ## Every source client -/
 
-/-- **Every partial result extends to an answer.** `(zero, failed)` is not whole: it has the partial result
+/-- **Every incomplete result extends to an answer.** `(zero, failed)` is not whole: it has the incomplete result
 `(zero, ⊥)` and no answer. -/
 def Whole (e : Tm [] Bits) : Prop := ∀ u, Derives .nil e u → u = .bot ∨ ∃ v, Obs e v ∧ u ⊑ v
 
-/-- Two whole programs with the same relation have the same partial results. -/
+/-- Two whole programs with the same relation have the same incomplete results. -/
 theorem Whole.derives_iff {e e' : Tm [] Bits} (h : Whole e) (h' : Whole e') (hr : SameRel e e') (u : Val Bits) :
     Derives .nil e u ↔ Derives .nil e' u := by
   have ho := sameRel_iff_obs.mp hr
@@ -396,7 +396,7 @@ def Residual.Defined {n : Nat} (r : Residual n) : Prop :=
   ∀ σ : Valu n, Derives (σ.env n) r.cond .one →
     (∃ x, Derives (σ.env n) r.fst (bitV x)) ∧ ∃ y, Derives (σ.env n) r.snd (bitV y)
 
-/-- A partial value of a bit is `⊥` or a bit, so it extends to a value of the same term. -/
+/-- An incomplete value of a bit is `⊥` or a bit, so it extends to a value of the same term. -/
 theorem extend_bit {Γ : Ctx} {ρ : Env Γ} {e : Tm Γ .bit} {u : Val .bit} (hu : Derives ρ e u)
     (h : ∃ b, Derives ρ e (bitV b)) : ∃ b, Derives ρ e (bitV b) ∧ u ⊑ bitV b := by
   cases u with
