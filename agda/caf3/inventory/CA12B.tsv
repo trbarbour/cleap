@@ -1,0 +1,12 @@
+# Step CA12B. ../gate.py explains the kinds.
+core-root	clients/CA12B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA12B/Diagnosis.agda	--safe --cubical-compatible
+core-root	clients/CA12B/Greatest.agda	--safe --cubical-compatible
+core-root	clients/CA12B/Paths.agda	--safe --cubical-compatible
+core-root	clients/CA12B/Threshold.agda	--safe --cubical-compatible
+refused	test/refused/CA12B/DecidedSide.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12B/EmptyIsNotZero.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12B/MissedAtEnough.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12B/PaidIsNotFinished.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12B/PaidTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12B/SuccessIsNoFailure.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

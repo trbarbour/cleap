@@ -19,7 +19,7 @@ Source: [CA13F](../TASK-AGDA-PARALLEL-502.md#ca13f), started on Tim's word of 24
 | Sharing replaced by a fresh draw | Fault `redrawn-nested` | `ca13f/replay.sh` |
 | A mutation that is rejected: the diagnostic, and a well-typed one | `redrawn` and `redrawn-unmarked`, then `redrawn-nested`; `no-room`, then `inlined` | `ca13f/replay.sh` |
 | Which existing checks still pass | `ca13f/survey.sh`, 350 files for each of five faults | `ca13f/recorded/` |
-| The first separating observation | `Mistaken`, section "What a client sees" | Agda; again on each faulty copy by `ca13f/probes/` |
+| The first separating observation | `Mistaken`, section "What a client sees" | Agda; again on each faulty copy by the probe in its patch |
 | Private regression cases | `Mistaken`, eleven declarations; `Wrong`, their terms by hand | Agda |
 
 ## Roots
@@ -30,7 +30,7 @@ The classes are those of [ARCHITECTURE.md](../ARCHITECTURE.md#agda-audit-classes
 
 **Executable support:** none. Nothing is compiled and nothing is timed.
 
-**Outside both classes:** the four refusals, which must fail; and the five files in `agda/ca13f/probes/`, which are accepted on a copy with their fault only. The latter lie outside the directories that `check.sh` reads.
+**Outside both classes:** the four refusals, which must fail; and the five probes, which are accepted on a copy with their fault only. They were files in `agda/ca13f/probes/`. CA11J, change 7, put each into the patch of its fault in `agda/ca13f/faults/`, since the audit has no kind for a safe module that the study itself doesn't have.
 
 ## Decisions, and what was rejected
 

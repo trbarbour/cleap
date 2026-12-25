@@ -14,7 +14,7 @@ pin.mkShellNoCC {
   packages = [
     (pin.runCommand "caf3-collect" { } ''
       mkdir -p $out/bin
-      ${pin.haskellPackages.ghc}/bin/ghc -Wall -Werror -O0 -threaded -outputdir /build \
+      ${pin.haskellPackages.ghc}/bin/ghc -Wall -Werror -O0 -threaded -outputdir $NIX_BUILD_TOP \
         -i${sources "caf3-src" ./src}:${sources "caf2-src" ../caf2/src} -o $out/bin/collect ${./src/Collect.hs}
     '')
   ];

@@ -28,6 +28,7 @@ core	src/Kics/Base.agda	--safe --cubical-compatible
 core-root	src/Kics/Counting.agda	--safe --cubical-compatible
 core	src/Kics/Examples.agda	--safe --cubical-compatible
 core	src/Kics/Lift.agda	--safe --cubical-compatible
+core	src/Kics/Outcome.agda	--safe --cubical-compatible
 core	src/Kics/Runtime.agda	--safe --cubical-compatible
 core-root	src/Kics/Sharing.agda	--safe --cubical-compatible
 core	src/Kics/Source.agda	--safe --cubical-compatible
@@ -53,6 +54,7 @@ core	src/Link/Places.agda	--safe --cubical-compatible
 core	src/Link/Read.agda	--safe --cubical-compatible
 core	src/Link/Reify.agda	--safe --cubical-compatible
 core-root	src/Link/Runs.agda	--safe --cubical-compatible
+core-root	src/Link/Spine.agda	--safe --cubical-compatible
 core	src/Link/Statement.agda	--safe --cubical-compatible
 core	src/Link/States.agda	--safe --cubical-compatible
 core	src/Link/Translate.agda	--safe --cubical-compatible
