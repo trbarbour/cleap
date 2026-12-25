@@ -1,0 +1,12 @@
+The reader of source terms takes a use of an outer `bind` for one of the inner `bind`.
+--- a/src/Link/Reify.agda
++++ b/src/Link/Reify.agda
+@@ -101,7 +101,7 @@
+ -- both sides.
+ reifyVar : Scope → Nat → Nat → Read Term
+ reifyVar S d x with x <ᵇ d | place-of (x ∸ d) (vars S)
+-... | true  | _       = inr (varTerm x)
++... | true  | _       = inr (varTerm (x ∸ 1))
+ ... | false | just n  = inr (varTerm (n + d))
+ ... | false | nothing = inl (unsupported "a variable that no pattern binds")
+ 

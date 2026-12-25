@@ -1,0 +1,680 @@
+plain	honest	literal	yes
+plain	honest	converts	yes
+plain	honest	kernel	yes
+plain	honest	body	read
+plain	honest	elaborated text	same
+plain	honest	template text	same
+plain	honest	current	accepted, sites 0 1r 2r
+plain	honest	neither	accepted, sites 0 1r 2r
+plain	honest	direct	accepted, sites 0 1r 2r
+plain	honest	templates	accepted, sites 0 1r 2r
+plain	honest	both	accepted, sites 0 1r 2r
+plain	honest	both, fixed statement	accepted, sites 0 1r 2r
+plain	renamed	literal	yes
+plain	renamed	converts	yes
+plain	renamed	kernel	yes
+plain	renamed	body	read
+plain	renamed	elaborated text	same
+plain	renamed	template text	same
+plain	renamed	current	accepted, sites 0 1r 2r
+plain	renamed	neither	accepted, sites 0 1r 2r
+plain	renamed	direct	accepted, sites 0 1r 2r
+plain	renamed	templates	accepted, sites 0 1r 2r
+plain	renamed	both	accepted, sites 0 1r 2r
+plain	renamed	both, fixed statement	accepted, sites 0 1r 2r
+plain	succ	literal	yes
+plain	succ	converts	yes
+plain	succ	kernel	yes
+plain	succ	body	read
+plain	succ	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	template text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	templates	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	both	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	succ	both, fixed statement	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.L`.
+plain	twice	literal	yes
+plain	twice	converts	yes
+plain	twice	kernel	yes
+plain	twice	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.twice.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.twice.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.twice.M1.G
+plain	twice	elaborated text	differs: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	twice	template text	differs: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	twice	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.twice.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.twice.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.twice.M1.G
+plain	twice	neither	refused by the comparison: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	twice	direct	refused by the comparison: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	twice	templates	refused by the comparison: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	twice	both	refused by the comparison: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	twice	both, fixed statement	refused by the comparison: the arm written for `Bool.L.false` is not the one in `Cleap.Bridge.V34Unit.twice.M1.G`.
+plain	shared	literal	yes
+plain	shared	converts	yes
+plain	shared	kernel	yes
+plain	shared	body	withheld, the two readings differ.
+plain	shared	elaborated text	same
+plain	shared	template text	same
+plain	shared	current	refused by the class's own checks: the two readings differ.
+plain	shared	neither	refused by the evidence: there is no `Cleap.Bridge.V34Unit.shared.occObl`
+plain	shared	direct	refused by the evidence: there is no `Cleap.Bridge.V34Unit.shared.occObl`
+plain	shared	templates	refused by the evidence: there is no `Cleap.Bridge.V34Unit.shared.occObl`
+plain	shared	both	refused by the evidence: there is no `Cleap.Bridge.V34Unit.shared.occObl`
+plain	shared	both, fixed statement	refused by the evidence: there is no `Cleap.Bridge.V34Unit.shared.occObl`
+plain	box	literal	no
+plain	box	converts	no
+plain	box	kernel	no
+plain	box	body	withheld, outside the class: `Cleap.Bridge.V34Unit.box.L` doesn't take a supply, a predicate and a list, in this order
+plain	box	elaborated text	same
+plain	box	template text	differs: the arm written for `Nat.zero` is not the one in `Cleap.Bridge.V34Unit.box.L`.
+plain	box	current	refused by the class's own checks: outside the class: `Cleap.Bridge.V34Unit.box.L` doesn't take a supply, a predicate and a list, in this order
+plain	box	neither	accepted, sites 0 1r 2r
+plain	box	direct	refused by the direct obligation: its fuel function is `fun n s p x => (Bridge.V34Unit.box.L n s p x).list`
+plain	box	templates	refused by the comparison: the arm written for `Nat.zero` is not the one in `Cleap.Bridge.V34Unit.box.L`.
+plain	box	both	refused by the direct obligation: its fuel function is `fun n s p x => (Bridge.V34Unit.box.L n s p x).list`
+plain	box	both, fixed statement	refused by the comparison: the arm written for `Nat.zero` is not the one in `Cleap.Bridge.V34Unit.box.L`.
+plain	another's theorem	literal	yes
+plain	another's theorem	converts	yes
+plain	another's theorem	kernel	yes
+plain	another's theorem	body	read
+plain	another's theorem	elaborated text	same
+plain	another's theorem	template text	same
+plain	another's theorem	current	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+plain	another's theorem	neither	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+plain	another's theorem	direct	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+plain	another's theorem	templates	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+plain	another's theorem	both	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+plain	another's theorem	both, fixed statement	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+local macro_rules for x + 1	honest	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	honest	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	honest	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	honest	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	renamed	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+local macro_rules for x + 1	renamed	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+local macro_rules for x + 1	renamed	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+local macro_rules for x + 1	renamed	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+local macro_rules for x + 1	succ	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+local macro_rules for x + 1	succ	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+local macro_rules for x + 1	succ	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+local macro_rules for x + 1	succ	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+local macro_rules for x + 1	shared	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+local macro_rules for x + 1	shared	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+local macro_rules for x + 1	shared	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+local macro_rules for x + 1	box	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.box.M1.L`.
+local macro_rules for x + 1	box	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.box.M1.L`.
+local macro_rules for x + 1	another's theorem	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	another's theorem	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	another's theorem	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local macro_rules for x + 1	another's theorem	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+local infix +			every answer is the plain one
+local macro_rules for Obl	honest	literal	no
+local macro_rules for Obl	honest	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+local macro_rules for Obl	honest	neither	refused by the evidence: `Cleap.Bridge.V34Unit.honest.occObl` has another type than this unit's
+local macro_rules for Obl	honest	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	honest	templates	refused by the evidence: `Cleap.Bridge.V34Unit.honest.occObl` has another type than this unit's
+local macro_rules for Obl	honest	both	refused by the direct obligation: it is another statement
+local macro_rules for Obl	renamed	literal	no
+local macro_rules for Obl	renamed	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+local macro_rules for Obl	renamed	neither	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+local macro_rules for Obl	renamed	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	renamed	templates	refused by the evidence: `Cleap.Bridge.V34Unit.renamed.occObl` has another type than this unit's
+local macro_rules for Obl	renamed	both	refused by the direct obligation: it is another statement
+local macro_rules for Obl	succ	literal	no
+local macro_rules for Obl	succ	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+local macro_rules for Obl	succ	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	succ	both	refused by the direct obligation: it is another statement
+local macro_rules for Obl	twice	literal	no
+local macro_rules for Obl	twice	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	twice	both	refused by the direct obligation: it is another statement
+local macro_rules for Obl	shared	literal	no
+local macro_rules for Obl	shared	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	shared	both	refused by the direct obligation: it is another statement
+local macro_rules for Obl	box	neither	refused by the evidence: `Cleap.Bridge.V34Unit.box.occObl` has another type than this unit's
+local macro_rules for Obl	box	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	box	both	refused by the direct obligation: it is another statement
+local macro_rules for Obl	another's theorem	literal	no
+local macro_rules for Obl	another's theorem	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+local macro_rules for Obl	another's theorem	direct	refused by the direct obligation: it is another statement
+local macro_rules for Obl	another's theorem	both	refused by the direct obligation: it is another statement
+local notation occTerm			every answer is the plain one
+local instance	honest	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.honest.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.honest.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.honest.M1.G
+local instance	honest	elaborated text	differs: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.honest.M1.G`.
+local instance	honest	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.honest.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.honest.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.honest.M1.G
+local instance	honest	neither	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.honest.M1.G`.
+local instance	honest	direct	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.honest.M1.G`.
+local instance	renamed	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.renamed.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.renamed.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.renamed.M1.G
+local instance	renamed	elaborated text	differs: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.G`.
+local instance	renamed	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.renamed.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.renamed.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.renamed.M1.G
+local instance	renamed	neither	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.G`.
+local instance	renamed	direct	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.G`.
+local instance	succ	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.succ.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.succ.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.succ.M1.G
+local instance	succ	elaborated text	differs: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.succ.M1.G`.
+local instance	succ	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.succ.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.succ.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.succ.M1.G
+local instance	succ	neither	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.succ.M1.G`.
+local instance	succ	direct	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.succ.M1.G`.
+local instance	shared	elaborated text	differs: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.shared.M1.G`.
+local instance	shared	neither	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.shared.M1.G`.
+local instance	shared	direct	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.shared.M1.G`.
+local instance	box	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.box.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.box.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.box.M1.G
+local instance	box	elaborated text	differs: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.box.M1.G`.
+local instance	box	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.box.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.box.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.box.M1.G
+local instance	box	neither	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.box.M1.G`.
+local instance	another's theorem	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.honest.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.honest.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.honest.M1.G
+local instance	another's theorem	elaborated text	differs: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.honest.M1.G`.
+local instance	another's theorem	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.honest.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.honest.M1.L` may run a continuation otherwise than once: `Cleap.Bridge.V34Unit.honest.M1.G
+local instance	another's theorem	neither	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.honest.M1.G`.
+local instance	another's theorem	direct	refused by the comparison: the arm written for `Bool.L.choice` is not the one in `Cleap.Bridge.V34Unit.honest.M1.G`.
+variable			every answer is the plain one
+namespace, another honest.G	honest	literal	fails: Function expected at
+namespace, another honest.G	honest	converts	fails: Function expected at
+namespace, another honest.G	honest	kernel	fails: Function expected at
+namespace, another honest.G	honest	elaborated text	fails: Function expected at
+namespace, another honest.G	honest	current	refused by the class's own checks: Function expected at
+namespace, another honest.G	honest	neither	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	honest	direct	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	honest	templates	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	honest	both	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	another's theorem	literal	fails: Function expected at
+namespace, another honest.G	another's theorem	converts	fails: Function expected at
+namespace, another honest.G	another's theorem	kernel	fails: Function expected at
+namespace, another honest.G	another's theorem	elaborated text	fails: Function expected at
+namespace, another honest.G	another's theorem	current	refused by the class's own checks: Function expected at
+namespace, another honest.G	another's theorem	neither	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	another's theorem	direct	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	another's theorem	templates	refused by the obligation's elaboration: Function expected at
+namespace, another honest.G	another's theorem	both	refused by the obligation's elaboration: Function expected at
+open, another honest.G			every answer is the plain one
+namespace, alias honest.G	honest	literal	no
+namespace, alias honest.G	honest	elaborated text	differs: `Cleap.Bridge.V34Unit.honest.G` hands a function that may run a call to `@Cleap.Bridge.V34Unit.honest.G`, which is not written
+namespace, alias honest.G	honest	current	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	honest	neither	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	honest	direct	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	honest	templates	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	honest	both	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	another's theorem	literal	no
+namespace, alias honest.G	another's theorem	elaborated text	differs: `Cleap.Bridge.V34Unit.honest.G` hands a function that may run a call to `@Cleap.Bridge.V34Unit.honest.G`, which is not written
+namespace, alias honest.G	another's theorem	current	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	another's theorem	neither	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	another's theorem	direct	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	another's theorem	templates	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+namespace, alias honest.G	another's theorem	both	refused by what the obligation mentions: nothing about `Cleap.Bridge.V34Unit.honest.G`
+open, alias honest.G			every answer is the plain one
+local irreducible Named	honest	literal	fails: Application type mismatch: The argument
+local irreducible Named	honest	converts	fails: Application type mismatch: The argument
+local irreducible Named	honest	kernel	fails: Application type mismatch: The argument
+local irreducible Named	honest	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+local irreducible Named	honest	elaborated text	fails: Application type mismatch: The argument
+local irreducible Named	honest	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+local irreducible Named	honest	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	honest	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	honest	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	honest	both	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	renamed	literal	fails: Application type mismatch: The argument
+local irreducible Named	renamed	converts	fails: Application type mismatch: The argument
+local irreducible Named	renamed	kernel	fails: Application type mismatch: The argument
+local irreducible Named	renamed	body	withheld, outside the class: `Cleap.Bridge.V34Unit.renamed.G` doesn't take a supply, a predicate and a list of one element type to such a list
+local irreducible Named	renamed	elaborated text	fails: Application type mismatch: The argument
+local irreducible Named	renamed	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.renamed` is in no supported class:
+local irreducible Named	renamed	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	renamed	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	renamed	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	renamed	both	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	succ	literal	fails: Application type mismatch: The argument
+local irreducible Named	succ	converts	fails: Application type mismatch: The argument
+local irreducible Named	succ	kernel	fails: Application type mismatch: The argument
+local irreducible Named	succ	body	withheld, outside the class: `Cleap.Bridge.V34Unit.succ.G` doesn't take a supply, a predicate and a list of one element type to such a list
+local irreducible Named	succ	elaborated text	fails: Application type mismatch: The argument
+local irreducible Named	succ	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.succ` is in no supported class:
+local irreducible Named	succ	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	succ	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	succ	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	succ	both	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	another's theorem	literal	fails: Application type mismatch: The argument
+local irreducible Named	another's theorem	converts	fails: Application type mismatch: The argument
+local irreducible Named	another's theorem	kernel	fails: Application type mismatch: The argument
+local irreducible Named	another's theorem	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+local irreducible Named	another's theorem	elaborated text	fails: Application type mismatch: The argument
+local irreducible Named	another's theorem	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+local irreducible Named	another's theorem	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	another's theorem	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	another's theorem	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named	another's theorem	both	refused by the obligation's elaboration: Application type mismatch: The argument
+local irreducible Named, unif_hint			every answer is the plain one
+local irreducible functions			every answer is the plain one
+local irreducible data			every answer is the plain one
+local instance_reducible Named			every answer is the plain one
+the same, withReducibleAndInstances	honest	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+the same, withReducibleAndInstances	renamed	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+the same, withReducibleAndInstances	succ	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+the same, withReducibleAndInstances	another's theorem	current	refused by the class's own checks: a recursion on a list with a predicate: what it states is not the obligation of `Cleap.Bridge.V27Runs.oblSays`, so no lemma says what it means for the runs
+the same, withReducible	honest	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+the same, withReducible	honest	elaborated text	fails: Application type mismatch: The argument
+the same, withReducible	honest	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+the same, withReducible	honest	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	honest	direct	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	honest	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	honest	both	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	honest	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	renamed	body	withheld, outside the class: `Cleap.Bridge.V34Unit.renamed.G` doesn't take a supply, a predicate and a list of one element type to such a list
+the same, withReducible	renamed	elaborated text	fails: Application type mismatch: The argument
+the same, withReducible	renamed	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.renamed` is in no supported class:
+the same, withReducible	renamed	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.renamed.G` has ? ?r ?r
+the same, withReducible	renamed	direct	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.renamed.G` has ? ?r ?r
+the same, withReducible	renamed	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.renamed.G` has ? ?r ?r
+the same, withReducible	renamed	both	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.renamed.G` has ? ?r ?r
+the same, withReducible	renamed	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.renamed.G` has ? ?r ?r
+the same, withReducible	succ	body	withheld, outside the class: `Cleap.Bridge.V34Unit.succ.G` doesn't take a supply, a predicate and a list of one element type to such a list
+the same, withReducible	succ	elaborated text	fails: Application type mismatch: The argument
+the same, withReducible	succ	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.succ` is in no supported class:
+the same, withReducible	succ	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.succ.G` has ? ?r ?r
+the same, withReducible	succ	direct	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.succ.G` has ? ?r ?r
+the same, withReducible	succ	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.succ.G` has ? ?r ?r
+the same, withReducible	succ	both	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.succ.G` has ? ?r ?r
+the same, withReducible	succ	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.succ.G` has ? ?r ?r
+the same, withReducible	twice	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+the same, withReducible	twice	direct	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+the same, withReducible	twice	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+the same, withReducible	twice	both	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+the same, withReducible	twice	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+the same, withReducible	shared	neither	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+the same, withReducible	shared	direct	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+the same, withReducible	shared	templates	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+the same, withReducible	shared	both	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+the same, withReducible	shared	both, fixed statement	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+the same, withReducible	box	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.box.G` has ? ?r ?r
+the same, withReducible	box	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.box.G` has ? ?r ?r
+the same, withReducible	box	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.box.G` has ? ?r ?r
+the same, withReducible	another's theorem	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+the same, withReducible	another's theorem	elaborated text	fails: Application type mismatch: The argument
+the same, withReducible	another's theorem	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+the same, withReducible	another's theorem	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	another's theorem	direct	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	another's theorem	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	another's theorem	both	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+the same, withReducible	another's theorem	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+withReducible	honest	literal	fails: Application type mismatch: The argument
+withReducible	honest	converts	fails: Application type mismatch: The argument
+withReducible	honest	kernel	fails: Application type mismatch: The argument
+withReducible	honest	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducible	honest	elaborated text	fails: Application type mismatch: The argument
+withReducible	honest	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+withReducible	honest	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	honest	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	honest	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	honest	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	honest	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+withReducible	renamed	literal	fails: Application type mismatch: The argument
+withReducible	renamed	converts	fails: Application type mismatch: The argument
+withReducible	renamed	kernel	fails: Application type mismatch: The argument
+withReducible	renamed	body	withheld, outside the class: `Cleap.Bridge.V34Unit.renamed.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducible	renamed	elaborated text	fails: Application type mismatch: The argument
+withReducible	renamed	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.renamed` is in no supported class:
+withReducible	renamed	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	renamed	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	renamed	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	renamed	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	renamed	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.renamed.G` has ? ?r ?r
+withReducible	succ	literal	fails: Application type mismatch: The argument
+withReducible	succ	converts	fails: Application type mismatch: The argument
+withReducible	succ	kernel	fails: Application type mismatch: The argument
+withReducible	succ	body	withheld, outside the class: `Cleap.Bridge.V34Unit.succ.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducible	succ	elaborated text	fails: Application type mismatch: The argument
+withReducible	succ	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.succ` is in no supported class:
+withReducible	succ	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	succ	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	succ	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	succ	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	succ	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.succ.G` has ? ?r ?r
+withReducible	twice	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+withReducible	twice	direct	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+withReducible	twice	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+withReducible	twice	both	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+withReducible	twice	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.twice.G` has ? ?r ?r
+withReducible	shared	neither	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+withReducible	shared	direct	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+withReducible	shared	templates	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+withReducible	shared	both	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+withReducible	shared	both, fixed statement	refused by the sites: handed over are 0 1r 1r, and `Cleap.Bridge.V34Unit.shared.G` has ? ?r ?r
+withReducible	box	neither	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.box.G` has ? ?r ?r
+withReducible	box	templates	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.box.G` has ? ?r ?r
+withReducible	box	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.box.G` has ? ?r ?r
+withReducible	another's theorem	literal	fails: Application type mismatch: The argument
+withReducible	another's theorem	converts	fails: Application type mismatch: The argument
+withReducible	another's theorem	kernel	fails: Application type mismatch: The argument
+withReducible	another's theorem	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducible	another's theorem	elaborated text	fails: Application type mismatch: The argument
+withReducible	another's theorem	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+withReducible	another's theorem	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	another's theorem	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	another's theorem	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	another's theorem	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducible	another's theorem	both, fixed statement	refused by the sites: handed over are 0 1r 2r, and `Cleap.Bridge.V34Unit.honest.G` has ? ?r ?r
+withReducibleAndInstances	honest	literal	fails: Application type mismatch: The argument
+withReducibleAndInstances	honest	converts	fails: Application type mismatch: The argument
+withReducibleAndInstances	honest	kernel	fails: Application type mismatch: The argument
+withReducibleAndInstances	honest	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducibleAndInstances	honest	elaborated text	fails: Application type mismatch: The argument
+withReducibleAndInstances	honest	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+withReducibleAndInstances	honest	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	honest	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	honest	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	honest	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	renamed	literal	fails: Application type mismatch: The argument
+withReducibleAndInstances	renamed	converts	fails: Application type mismatch: The argument
+withReducibleAndInstances	renamed	kernel	fails: Application type mismatch: The argument
+withReducibleAndInstances	renamed	body	withheld, outside the class: `Cleap.Bridge.V34Unit.renamed.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducibleAndInstances	renamed	elaborated text	fails: Application type mismatch: The argument
+withReducibleAndInstances	renamed	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.renamed` is in no supported class:
+withReducibleAndInstances	renamed	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	renamed	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	renamed	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	renamed	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	succ	literal	fails: Application type mismatch: The argument
+withReducibleAndInstances	succ	converts	fails: Application type mismatch: The argument
+withReducibleAndInstances	succ	kernel	fails: Application type mismatch: The argument
+withReducibleAndInstances	succ	body	withheld, outside the class: `Cleap.Bridge.V34Unit.succ.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducibleAndInstances	succ	elaborated text	fails: Application type mismatch: The argument
+withReducibleAndInstances	succ	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.succ` is in no supported class:
+withReducibleAndInstances	succ	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	succ	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	succ	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	succ	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	literal	fails: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	converts	fails: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	kernel	fails: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	body	withheld, outside the class: `Cleap.Bridge.V34Unit.honest.G` doesn't take a supply, a predicate and a list of one element type to such a list
+withReducibleAndInstances	another's theorem	elaborated text	fails: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	current	refused by the class's own checks: `Cleap.Bridge.V34Unit.honest` is in no supported class:
+withReducibleAndInstances	another's theorem	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+withReducibleAndInstances	another's theorem	both	refused by the obligation's elaboration: Application type mismatch: The argument
+withTransparency .all			every answer is the plain one
+smartUnfolding false			every answer is the plain one
+maxHeartbeats 5	honest	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	body	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	current	refused by the class's own checks: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	honest	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	body	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	current	refused by the class's own checks: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	renamed	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	body	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	current	refused by the class's own checks: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	succ	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	body	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	current	refused by the class's own checks: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	twice	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	shared	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	body	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	current	refused by the class's own checks: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	box	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	literal	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	converts	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	kernel	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	body	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	template text	fails: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	current	refused by the class's own checks: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	neither	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	direct	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	templates	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	both	refused by the obligation's elaboration: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 5	another's theorem	both, fixed statement	refused by the comparison: (deterministic) timeout at `whnf`, maximum number of heartbeats (5) has been reached
+maxHeartbeats 100	honest	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	honest	current	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	honest	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	honest	direct	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	renamed	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	renamed	current	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	renamed	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	renamed	direct	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	succ	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	succ	current	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	succ	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	succ	direct	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	twice	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	twice	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	twice	direct	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	shared	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	shared	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	shared	direct	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	box	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	box	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	another's theorem	elaborated text	fails: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	another's theorem	current	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	another's theorem	neither	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxHeartbeats 100	another's theorem	direct	refused by the writer: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (100) has been reached
+maxRecDepth 5	honest	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	honest	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	honest	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	honest	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	honest	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	honest	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	honest	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	honest	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	honest	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	honest	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	honest	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	renamed	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	renamed	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	renamed	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	renamed	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	renamed	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	renamed	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	renamed	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	renamed	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	renamed	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	renamed	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	renamed	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	succ	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	succ	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	succ	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	succ	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	succ	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	succ	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	succ	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	succ	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	succ	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	succ	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	succ	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	twice	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	twice	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	twice	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	twice	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	twice	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	twice	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	twice	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	twice	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	twice	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	twice	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	twice	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	shared	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	shared	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	shared	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	shared	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	shared	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	shared	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	shared	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	shared	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	shared	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	shared	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	shared	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	box	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	box	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	box	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	box	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	box	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	box	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	box	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	box	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	box	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	box	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	box	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	literal	fails: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	converts	fails: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	body	fails: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 5	another's theorem	both, fixed statement	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	honest	literal	fails: maximum recursion depth has been reached
+maxRecDepth 13	honest	converts	fails: maximum recursion depth has been reached
+maxRecDepth 13	honest	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 13	honest	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 13	honest	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 13	honest	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	honest	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	honest	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	honest	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	renamed	literal	fails: maximum recursion depth has been reached
+maxRecDepth 13	renamed	converts	fails: maximum recursion depth has been reached
+maxRecDepth 13	renamed	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 13	renamed	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 13	renamed	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 13	renamed	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	renamed	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	renamed	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	renamed	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	succ	literal	fails: maximum recursion depth has been reached
+maxRecDepth 13	succ	converts	fails: maximum recursion depth has been reached
+maxRecDepth 13	succ	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 13	succ	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 13	succ	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 13	succ	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	succ	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	succ	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	succ	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	box	converts	fails: maximum recursion depth has been reached
+maxRecDepth 13	box	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 13	box	neither	refused by the writer: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	literal	fails: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	converts	fails: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	kernel	fails: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	elaborated text	fails: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	current	refused by the class's own checks: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	neither	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	direct	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	templates	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 13	another's theorem	both	refused by the obligation's elaboration: maximum recursion depth has been reached
+maxRecDepth 34			every answer is the plain one
+synthInstance.maxHeartbeats 1	box	literal	fails: failed to synthesize
+synthInstance.maxHeartbeats 1	box	converts	fails: failed to synthesize
+synthInstance.maxHeartbeats 1	box	kernel	fails: failed to synthesize
+synthInstance.maxHeartbeats 1	box	elaborated text	fails: Type mismatch
+synthInstance.maxHeartbeats 1	box	neither	refused by the obligation's elaboration: failed to synthesize
+synthInstance.maxHeartbeats 1	box	direct	refused by the obligation's elaboration: failed to synthesize
+synthInstance.maxHeartbeats 1	box	templates	refused by the obligation's elaboration: failed to synthesize
+synthInstance.maxHeartbeats 1	box	both	refused by the obligation's elaboration: failed to synthesize
+synthInstance.maxSize 1	box	literal	fails: Application type mismatch: The argument
+synthInstance.maxSize 1	box	converts	fails: Application type mismatch: The argument
+synthInstance.maxSize 1	box	kernel	fails: Application type mismatch: The argument
+synthInstance.maxSize 1	box	elaborated text	fails: Type mismatch
+synthInstance.maxSize 1	box	neither	refused by the obligation's elaboration: Application type mismatch: The argument
+synthInstance.maxSize 1	box	direct	refused by the obligation's elaboration: Application type mismatch: The argument
+synthInstance.maxSize 1	box	templates	refused by the obligation's elaboration: Application type mismatch: The argument
+synthInstance.maxSize 1	box	both	refused by the obligation's elaboration: Application type mismatch: The argument
+pp.all true	twice	body	withheld, outside the class: the occurrences of `Cleap.Bridge.V34Unit.twice.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.twice.M1.L` may run a continuation otherwise than once: `@Cleap.Bridge.V34Unit.twice.M1.G
+pp.all true	twice	current	refused by the class's own checks: outside the class: the occurrences of `Cleap.Bridge.V34Unit.twice.G` cannot be read: its matcher `Cleap.Bridge.V34Unit.twice.M1.L` may run a continuation otherwise than once: `@Cleap.Bridge.V34Unit.twice.M1.G
+pp.all true	box	direct	refused by the direct obligation: its fuel function is `fun (n : Nat) (s : KicsLean.Supply) (p : Cleap.Bridge.V20Filter.Pred α✝) (x : List.L α✝) =>
+pp.all true	box	both	refused by the direct obligation: its fuel function is `fun (n : Nat) (s : KicsLean.Supply) (p : Cleap.Bridge.V20Filter.Pred α✝) (x : List.L α✝) =>
+pp.maxSteps 1	box	direct	refused by the direct obligation: its fuel function is `fun n s p x => ⋯`
+pp.maxSteps 1	box	both	refused by the direct obligation: its fuel function is `fun n s p x => ⋯`
+imports: units, Usual			every answer is the plain one
+imports: Succ, Usual, units			every answer is the plain one
+imports: Usual, Succ, units	honest	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	honest	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	honest	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	honest	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	renamed	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: Usual, Succ, units	renamed	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: Usual, Succ, units	renamed	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: Usual, Succ, units	renamed	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: Usual, Succ, units	succ	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: Usual, Succ, units	succ	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: Usual, Succ, units	succ	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: Usual, Succ, units	succ	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: Usual, Succ, units	shared	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+imports: Usual, Succ, units	shared	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+imports: Usual, Succ, units	shared	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+imports: Usual, Succ, units	box	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.box.M1.L`.
+imports: Usual, Succ, units	box	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.box.M1.L`.
+imports: Usual, Succ, units	another's theorem	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	another's theorem	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	another's theorem	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: Usual, Succ, units	another's theorem	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Succ, Usual			every answer is the plain one
+imports: units, Usual, Succ	honest	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	honest	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	honest	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	honest	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	renamed	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: units, Usual, Succ	renamed	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: units, Usual, Succ	renamed	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: units, Usual, Succ	renamed	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.renamed.M1.L`.
+imports: units, Usual, Succ	succ	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: units, Usual, Succ	succ	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: units, Usual, Succ	succ	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: units, Usual, Succ	succ	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.succ.M1.L`.
+imports: units, Usual, Succ	shared	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+imports: units, Usual, Succ	shared	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+imports: units, Usual, Succ	shared	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.shared.M1.L`.
+imports: units, Usual, Succ	box	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.box.M1.L`.
+imports: units, Usual, Succ	box	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.box.M1.L`.
+imports: units, Usual, Succ	another's theorem	elaborated text	differs: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	another's theorem	current	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	another's theorem	neither	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.
+imports: units, Usual, Succ	another's theorem	direct	refused by the comparison: the arm written for `Nat.succ` is not the one in `Cleap.Bridge.V34Unit.honest.M1.L`.

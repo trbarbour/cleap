@@ -3,7 +3,7 @@
 -- Step CA10J, the measured program, as a function from a request to what is printed.
 -- A request is `<store><join><member><demand> <n> <fuel>`:
 --
---   store   l the runtime's list   t the trie           join   s strict (the runtime's)   w waiting
+--   store   l the list   t the trie           join   s strict (CA11B's reference)   w waiting
 --   member  t f s i u  CA10F's family, built by the generator    m its mapped first field
 --           d  CA10J.Late: three choices after n calls, so with very long identities
 --           g  CA10C's chain with the words of `upTo n`, laid out in memory as the query lays them out

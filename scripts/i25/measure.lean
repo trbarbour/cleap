@@ -6,7 +6,7 @@ import Cleap.Tests.I25Walk
 Step I25 (doc/TASK-LEAN-AFTER-476.md): the six evidence proofs with and without a lemma for each binding. Run by
 `scripts/i25/measure.py`, one process for each case, or by hand after `lake build` and `lake test`:
 
-    I25_CASE="share 8" I25_ARM=trial lake env lean scripts/i25/measure.lean
+    I25_CASE="share 8" I25_ARM=trial lake lean scripts/i25/measure.lean
 
 The arm is `production` (the generators as they are), `counted` (the same walk, copied and counted) or `trial`. The
 families are those of step I24, and `call k`, which is `share k` over a call: typing, the number of alternatives and
@@ -182,6 +182,9 @@ def measure (type src : String) : CommandElabM Unit := do
     emit s!"kernel.{c}" (← kernelTime (n ++ `again) t.type t.value)
 
 run_cmd do
+  -- How a match is compiled, and so what the generators write, depends on this option of `lakefile.toml`.
+  unless (← getOptions).getBool `backward.match.sparseCases true == false do
+    throwError "the project's options are missing: run this file by `lake lean`, which applies them, not by `lake env lean`"
   let some case ← IO.getEnv "I25_CASE" | throwError "set I25_CASE to a family and a size, such as \"share 8\""
   let some arm ← IO.getEnv "I25_ARM" | throwError "set I25_ARM to production, counted or trial"
   let [family, k] := case.splitOn " " | throwError "{case}: a family and a size"

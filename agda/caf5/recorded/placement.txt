@@ -1,0 +1,14 @@
+ok      gate.py inventory: exit 1; 93 files without a line, 0 lines without a file, no other finding
+ok      files that fit no kind: ca11f/Program.agda
+ok      in its old place as support-root: exit 1: ca11f/Program.agda: an audited module lies under src/ or clients/
+ok      in its old place as core-root: exit 1: ca11f/Program.agda: an audited module lies under src/ or clients/
+ok      in its old place as driver: exit 1: ca11f/Program.agda: a driver lies outside src/ and clients/, but for clients/main/, and isn't --safe
+ok      in its old place as provisional: exit 1: ca11f/Program.agda: a provisional module lies under src/ or clients/, is --safe and in a Cubical mode
+ok      in its old place as refused: exit 1: ca11f/Program.agda: a refused test lies under test/refused/
+ok      in its old place as adverse: exit 1: ca11f/Program.agda: an adverse fixture lies under caf1/ or caf2/ or caf4/
+ok      in its old place as newer: exit 1: ca11f/Program.agda: a module for another Agda lies under newer/
+ok      in its old place as library: exit 1: ca11f/Program.agda: library files, and no others, are of the kind library
+ok      the collector on the old place: exit 2: caf3: no evidence: no such root: ca11f/Program.agda
+ok      moved, with a line for each file: exit 0: inventory: 132 core-root, 52 core, 4 support-root, 0 support, 28 driver, 17 provisional, 146 refused, 46 adverse, 5 newer, 11 library, 15 builtin
+ok      the gate, its accepted places, the collector and the reasons are unchanged
+placement: 13 of 13 as expected
