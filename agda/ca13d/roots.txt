@@ -1,0 +1,8 @@
+clients/CA13D/Arithmetic.agda
+clients/CA13D/Draws.agda
+clients/CA13D/Threshold.agda
+clients/CA13D/General.agda
+clients/CA13D/Cost.agda
+clients/CA13D/Tied.agda
+clients/CA13D/Controls.agda
+clients/CA13D/Program.agda

@@ -1,0 +1,30 @@
+The same shift in `expandBinds`, whose result both the generator and the reader of source terms take.
+--- a/src/Kics/Lift.agda
++++ b/src/Kics/Lift.agda
+@@ -251,11 +251,25 @@
+ expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+ expand t          = t
+ 
++-- FAULT: in a `bind` directly inside a `bind`, a use of the outer variable is made one of the inner.
++nearerIn     : Term → Term
++nearerInArgs : List (Arg Term) → List (Arg Term)
++nearerIn (var (suc zero) []) = var zero []
++nearerIn (con k as)          = con k (nearerInArgs as)
++nearerIn (def f as)          = def f (nearerInArgs as)
++nearerIn t                   = t
++nearerInArgs []             = []
++nearerInArgs (arg i a ∷ as) = arg i (nearerIn a) ∷ nearerInArgs as
++
++nearer : Abs Term → Abs Term
++nearer (abs x (def g (a ∷ b ∷ e ∷ arg i (lam v (abs y t)) ∷ []))) = abs x (def g (a ∷ b ∷ e ∷ arg i (lam v (abs y (nearerIn t))) ∷ []))
++nearer t = t
++
+ -- Puts the lambda back, everywhere, before anything else looks at the term.
+ expandBinds     : Term → Term
+ expandBindsArgs : List (Arg Term) → List (Arg Term)
+ expandBinds (def f as) with f ==ⁿ quote share | expandBindsArgs as
+-... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ [])
++... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v (nearer t)) ∷ [])
+ ... | true  | a ∷ b ∷ e ∷ arg i t ∷ []         = def f (a ∷ b ∷ e ∷ arg i (lam visible (abs "x" (expand t))) ∷ [])
+ ... | _     | as′                              = def f as′
+ expandBinds (con k as)        = con k (expandBindsArgs as)

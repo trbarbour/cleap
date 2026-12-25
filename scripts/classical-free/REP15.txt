@@ -1,0 +1,4 @@
+# Step REP15 (doc/TASK-LEAN-PARALLEL-478.md, REP15): one generated conditional as a consumer of its condition.
+Cleap/Bridge/REP15Cond.lean
+Cleap/Bridge/REP15Name.lean
+Cleap/Tests/REP15Cond.lean

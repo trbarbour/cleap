@@ -1,0 +1,4 @@
+# Step REP12 (doc/TASK-LEAN-PARALLEL-478.md): following a source term up to a fixed relation between site numbers.
+Cleap/Bridge/REP12Moved.lean
+Cleap/Bridge/REP12Sites.lean
+Cleap/Tests/REP12Sites.lean
