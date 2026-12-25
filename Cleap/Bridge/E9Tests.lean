@@ -27,6 +27,10 @@ import Cleap.Bridge.REP27Pair
 import Cleap.Bridge.REP28Runtime
 -- The same for step REP29.
 import Cleap.Bridge.REP29Decide
+-- The same for step REP32.
+import Cleap.Bridge.REP32Fields
+-- The same for step REP31.
+import Cleap.Bridge.REP31Source
 -- The same for step REP9.
 import Cleap.Bridge.REP9Basis
 -- The same for step REP24.

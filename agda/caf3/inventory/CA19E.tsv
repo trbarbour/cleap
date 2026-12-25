@@ -1,0 +1,10 @@
+# Step CA19E. ../gate.py explains the kinds.
+core-root	clients/CA19E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19E/Count.agda	--safe --cubical-compatible
+core-root	clients/CA19E/Factor.agda	--safe --cubical-compatible
+core-root	clients/CA19E/Readout.agda	--safe --cubical-compatible
+refused	test/refused/CA19E/DomainSizeAfterTest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19E/EqualChildren.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19E/ForcedAsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19E/HiddenForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19E/ProofsCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
