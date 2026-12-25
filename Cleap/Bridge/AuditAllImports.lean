@@ -559,6 +559,9 @@ import Cleap.Tests.REP26Five
 import Cleap.Tests.REP27Env
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
+import Cleap.Tests.REP30Made
+import Cleap.Tests.REP30Origin
+import Cleap.Tests.REP30Tools
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP4Map
