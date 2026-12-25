@@ -253,6 +253,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M25Box, "an experiment that no rule uses: the sides of a box deduced from the rows by sums, a complete search of it with three separate outcomes, and the exclusion that follows (step M25)"),
     (`Cleap.Bridge.M25Client, "the requests of step M25: a generated system as a term, and a query whose result is odd exactly where its public number is"),
     (`Cleap.Bridge.M25Tests, "step M25: the named requests with their boxes, the two that have none, and controls"),
+    (`Cleap.Bridge.M28Reuse, "an experiment that no rule uses: the exact set of values for which the rules of one step M23 derivation can be used again, with its check and its soundness (step M28)"),
+    (`Cleap.Bridge.M28Tests, "step M28: a set with holes, boundaries, changed rules and wrong sets, and the ten named requests"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
