@@ -1,6 +1,6 @@
 # Step CA14A: when a cut hides failures only (24 December)
 
-Source: `doc/TASK-AGDA-AFTER-528.md`, CA14A; `doc/REVIEW-AGDA-THROUGH-553.md`. Report `doc/reports/REPORT-CA14A.md`. Starting commit `996a0f86`. New files only, under `agda/clients/CA14A/`, `agda/test/refused/CA14A/` and `agda/ca14a/`. It imports landed modules only: `Kics`, `Link.Follow`, CA10E, CA10G, CA11E, CA12A and CA12B. The script also uses CA11E's account.
+Source: `doc/TASK-AGDA-AFTER-528.md`, CA14A; `doc/REVIEW-AGDA-THROUGH-553.md`. Report `doc/reports/REPORT-CA14A.md`. Starting commit `996a0f86`. New files only, under `agda/clients/CA14A/`, `agda/test/refused/CA14A/` and `agda/ca14a/`. It imports landed modules only: `Kics`, `Link.Follow`, CA10E, CA10G, CA11E, CA12A and CA12B. The script also uses CA11E's account. The step's own lines are in `agda/caf3/inventory/CA14A.tsv`, since the audit gate went live before it landed.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |

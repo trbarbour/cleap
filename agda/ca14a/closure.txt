@@ -10,6 +10,7 @@ Harmless CA12A.Layers
 Harmless CA14A.Harmless
 Harmless Kics.Bag
 Harmless Kics.Base
+Harmless Kics.Outcome
 Harmless Kics.Runtime
 Stable Agda.Builtin.Bool
 Stable Agda.Builtin.Equality
@@ -32,6 +33,7 @@ Stable CA14A.Harmless
 Stable CA14A.Stable
 Stable Kics.Bag
 Stable Kics.Base
+Stable Kics.Outcome
 Stable Kics.Runtime
 Bound Agda.Builtin.Bool
 Bound Agda.Builtin.Equality
@@ -58,6 +60,7 @@ Bound CA14A.Harmless
 Bound CA14A.Stable
 Bound Kics.Bag
 Bound Kics.Base
+Bound Kics.Outcome
 Bound Kics.Runtime
 Cheap Agda.Builtin.Bool
 Cheap Agda.Builtin.Equality
@@ -85,11 +88,13 @@ Cheap CA12B.Threshold
 Cheap CA14A.Cheap
 Cheap CA14A.Harmless
 Cheap CA14A.Stable
+Cheap CA9C.Lists
 Cheap CA9C.Pairs
 Cheap CA9C.Partial
 Cheap CA9C.Universal
 Cheap Kics.Bag
 Cheap Kics.Base
+Cheap Kics.Outcome
 Cheap Kics.Runtime
 Cheap Kics.Supplies
 Cheap Link.Follow
@@ -123,4 +128,5 @@ Controls CA14A.Harmless
 Controls CA14A.Stable
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime

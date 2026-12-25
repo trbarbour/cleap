@@ -101,11 +101,11 @@ All five modules are **verified core** ([Architecture](../ARCHITECTURE.md#agda-a
 
 | Root | Our modules reached | Builtin modules |
 | --- | ---: | ---: |
-| `Harmless` | 5 | 8 |
-| `Stable` | 14 | 8 |
-| `Bound` | 18 | 8 |
-| `Controls` | 19 | 8 |
-| `Cheap` | 30 | 8 |
+| `Harmless` | 6 | 8 |
+| `Stable` | 15 | 8 |
+| `Bound` | 19 | 8 |
+| `Controls` | 20 | 8 |
+| `Cheap` | 32 | 8 |
 
 Each has exactly the options `--safe --cubical-compatible`, with warnings as errors. There is no postulate and no new assumption. The module of equations that the script writes into its copy is a test outside both classes.
 
