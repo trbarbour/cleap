@@ -1,0 +1,37 @@
+way	command	in the lakefile	option in force	sparse matches
+root: lake build	lake build AuditFixtures	false	false	none
+root: lake lean	lake lean Scratch.lean	false	false	none
+root: lake env lean	lake env lean Scratch.lean	false	true, Lean's default	rest [propext], two [propext], paths [propext]
+root: lake env lean, a module's own file	lake env lean AuditFixtures.lean	false	true, Lean's default	rest [propext], two [propext], paths [propext]
+root: lake env lean --run	lake env lean --run Scratch.lean	false	true, Lean's default	rest [propext], two [propext], paths [propext]
+root: lake env lean, other flags	lake -q env lean -j1 -M 6000 -DmaxErrors=0 Scratch.lean	false	true, Lean's default	rest [propext], two [propext], paths [propext]
+root: lean	lean --root=. -o Scratch.olean Scratch.lean	false	true, Lean's default	rest [propext], two [propext], paths [propext]
+control: lake env lean, false by -D	lake env lean -Dbackward.match.sparseCases=false Scratch.lean	false	false	none
+control: lake env lean, false in the file	lake env lean Scratch.lean, with `set_option backward.match.sparseCases false`	false	false	none
+root: lake lean, true by -D (no effect)	lake lean Scratch.lean -- -Dbackward.match.sparseCases=true	false	false	none
+control: lake lean, true in the file	lake lean Scratch.lean, with `set_option backward.match.sparseCases true`	false	true	rest [propext], two [propext], paths [propext]
+m13: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m13: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m14: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m14: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m15: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m15: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m16: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m16: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m17: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m17: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m21: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m21: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m22: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m22: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m23: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m23: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m24: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m24: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m27: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m27: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+rep4: lake build	lake build +Measure	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+rep4: lake env lean	lake env lean -j1 Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+m17: lake lean	lake lean Scratch.lean	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+nat-recursion: lake build	lake build +NatRecursion	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
+conservativity: lake build	lake build +RebuildMain	not set	true, Lean's default	rest [propext], two [propext], paths [propext]
