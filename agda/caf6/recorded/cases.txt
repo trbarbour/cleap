@@ -1,0 +1,26 @@
+ok      the small study as it is; every directory name stands under both clients and refused (alternate): exit 0 and 0; each root once
+ok      the small study as it is; every directory name stands under both clients and refused (by-name): exit 0 and 0; each root once
+ok      a refused file is accepted by Agda (alternate): exit 0 and 1; test/refused/B1/Bad.agda is accepted; expected UnequalTerms
+ok      a refused file is accepted by Agda (by-name): exit 0 and 1; test/refused/B1/Bad.agda is accepted; expected UnequalTerms
+ok      a refused file fails with another error (alternate): exit 0 and 1; is refused, but not with UnequalTerms
+ok      a refused file fails with another error (by-name): exit 0 and 1; is refused, but not with UnequalTerms
+ok      a refused file fails with that error for another reason (alternate): exit 0 and 1; is refused, but not because '4 != 5'
+ok      a refused file fails with that error for another reason (by-name): exit 0 and 1; is refused, but not because '4 != 5'
+ok      a refused file doesn't name its error (alternate): exit 0 and 1; has no line '-- expect: <error>'
+ok      a refused file doesn't name its error (by-name): exit 0 and 1; has no line '-- expect: <error>'
+ok      a refused file is deleted (alternate): exit 0 and 0; each root once
+ok      a refused file is deleted (by-name): exit 0 and 0; each root once
+ok      a client isn't accepted (alternate): exit 0 and 1; clients/B1/Good.agda is not accepted
+ok      a client isn't accepted (by-name): exit 0 and 1; clients/B1/Good.agda is not accepted
+ok      a directory without an Agda file (alternate): exit 0 and 0; each root once
+ok      a directory without an Agda file (by-name): exit 0 and 0; each root once
+ok      a directory with refusals only (alternate): exit 0 and 0; each root once
+ok      a directory with refusals only (by-name): exit 0 and 0; each root once
+ok      two files with one module name, one accepted and one refused (alternate): exit 0 and 1; clients/B1/Good.agda is not accepted
+ok      two files with one module name, one accepted and one refused (by-name): exit 0 and 1; clients/B1/Good.agda is not accepted
+ok      the list names a group once for each of its files (alternate): exit 1 and 0; part 'studies1' has no group
+ok      the list names a group once for each of its files (by-name): exit 0 and 0; each root once
+ok      a rule that deals to a third job, which nobody runs (three): exit 0 and 0; clients/C1/Good.agda is checked by no job; test/refused/C1/Bad.agda is checked by no job
+ok      the two jobs follow different rules (alternate and by-name): exit 0 and 0; clients/C1/Good.agda is checked 2 times: studies1 studies2; test/refused/C1/Bad.agda is checked 2 times: studies1 studies2
+ok      a refused file of the whole study is deleted: the inventory's gate: exit 1; FINDING     test/refused/CA11E/AllPaidIsNotFinished.agda is in the inventory as refused, and there is no such file
+25 of 25 as expected
