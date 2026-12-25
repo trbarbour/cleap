@@ -18,7 +18,7 @@ Source: `doc/TASK-AGDA-PARALLEL-502.md`, CA13D; `doc/REVIEW-AGDA-DURING-502.md`,
 | The general model separate from generated code | `Arithmetic` to `Cost` import no generated program | The imports; `Tied` is the bridge |
 | Independent bounded enumeration | `run.py` | 13,904 requests, four faulty accounts |
 | Impossible, zero, endpoints, interior, ties, and q = 1 | `Controls` | By `refl` |
-| Why an exact count can't establish exhaustion | `no-rule`, `all-there-and-cut`, `none-and-cut` | Report §4 |
+| Why an exact count can't establish exhaustion | `no-rule` (a rule without the fuel), `all-there-and-cut`, `none-and-cut` | Report §4 |
 | No new solver needed | None imported | The imports |
 
 ## Modules
