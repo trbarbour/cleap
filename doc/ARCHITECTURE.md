@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Updated 24 December 2026 UTC for representation guidance and the Agda audit · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 25 December 2026 UTC for constraint observations and representation invariants · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -77,6 +77,14 @@ Keep L11. Types, indices and proofs in the host remain deterministic. A term tha
 
 Require evidence such as the appropriate `LawfulBEq` laws before using Boolean comparison as mathematical equality. Even that does not prove that replacing a comparison with unification preserves the behaviour on **unknown** inputs. Likewise, preserve the resolved `OfNat` instance and implicit arguments. A Peano-shaped type may interpret a numeral in a surprising but legal way.
 
+### Solutions, witnesses, derivations and observations
+
+**Preserve the distinction between a solution, a witness, a derivation and an observation. Permit changes of representation and computational strategy whenever they are proved to preserve the information required by the client.** Apply this principle within the existing effect, constructivity and trust requirements.
+
+A solution states what holds for visible variables and a result. A witness supplies a particular extension satisfying all constraints. A derivation records how the source establishes a success. An observation specifies what a client may learn, including through subsequent refinements or continuations. State the context, which private variables may be hidden, what identifies a repeated occurrence and which order or budget is observable. Give each replacement the corresponding preservation theorem.
+
+For example, drawing two bits and returning only the first gives four derivations and two visible values. Leaving the second bit undemanded gives two derivations in the same four-row valuation space. Projection alone cannot justify a change to an occurrence-sensitive collector. See [the worked examples](NOTE-CA13H.md).
+
 ### Sets, bags and order
 
 `zero` and `zero <|> zero` have the same set of ground answers. An exhaustive bag collector can count one success in the first case and two in the second. A tree-order collector can distinguish `a <|> b` from `b <|> a`. Thus L4's set interpretation is useful for ordinary solution queries but insufficient for all D24 contexts.
@@ -136,6 +144,14 @@ A useful counterexample is a lifted `N × (N × N)` with distinct holes `i` and 
 
 Only add a subtype order for a demonstrated need. For instance, `Positive ≤ Nat` would require a specified inclusion, coherent compositions along different paths, a rule for narrowing under both restrictions and a completeness argument when several common subtypes are possible. Mapping `Nat` into `Int` does not by itself let an integer variable range over negative values after aliasing with a natural. Keep distinct roots and an explicit embedding constraint until those laws exist.
 
+### Make invariants hold by construction where practical
+
+**Choose representations whose construction rules enforce important invariants.** Identify the invalid states that cannot be built, the operations that rely on their exclusion and the semantic obligations that remain. Apply the same test to existing representations when revisiting them.
+
+In [CA13H](../agda/clients/CA13H/Store.agda) a new entry can refer only to older unknowns. Every reference chain terminates. Evaluating entries in age order constructs a model of every store. Contradiction is a separate update outcome. A well-typed implementation could still reverse a negation, so require the independent theorem that an update retains exactly the compatible valuations.
+
+Prefer a local index, restricted constructor or validated abstract type when it prevents a recurring error at reasonable cost. Where a raw representation better supports sharing, performance or interoperability, protect its boundary, check incoming data and prove preservation by every permitted operation. Compare the cost of using the invariant as well as constructing it. Keep representation details private so that clients depend on the resulting laws.
+
 ### Choose between indexed data and predicates deliberately
 
 Use indices when they prevent commonplace mistakes locally, for example a typed source variable in a context. A compact raw map with a proof of `Valid Γ D` may suit a heterogeneous runtime better. For either representation, prove validity initially, preservation by each transition and existence of a joint model for every successful answer. Context growth must preserve old meanings. Derive one completion per canonical undecided class, shared by every occurrence.
@@ -158,6 +174,8 @@ For a reported family `R` require the following separate properties.
 4. **Progress.** Under a specified fair schedule, each finitely derivable solution in the supported fragment is eventually covered. This may hold even when exhaustive termination is impossible.
 
 A successful equality constraint on known, defined operands must preserve exactly the compatible prior solutions. If the operation branches, take the union of successor relations after hiding any new private variables. A binding of two fresh variables to zero would preserve a genuine instance while losing almost all solutions of `x =:= y`. For partial operands state separately what must be demanded, when mismatching constructors suffice, and how failure or a cut is propagated. Preserve the counterexample [`selfUnify_illTyped`](../KicsLean/Equality.lean) until the new hypotheses explain precisely why it is excluded.
+
+A residual answer must support the refinements its interface promises. Keep unresolved constraints with the candidate. An open variable may have several genuine witnesses. A stopped solver may still owe a contradictory test. State which operations are exact, which return sufficient certificates and which may decline to decide. A proof that no success remains does not establish that a reference run exhausted its frontier. See [the CLP investigations](TASK-AGDA-CLP.md).
 
 Use these laws to review CLP extensions.
 
@@ -230,7 +248,7 @@ Prove persistence of already established instances under refinement. Prove separ
 A contributor should be able to answer the following in a PR.
 
 1. Which source observations and effect assumptions does this change preserve?
-2. Which invariant covers each new state, and who proves preservation?
+2. Which invalid states does the representation exclude by construction? Who validates the remaining invariants and proves preservation?
 3. Where is the constructive algorithm, and which independent specification checks it?
 4. Which counterexample would expose a loss of answers, sharing, scope or progress?
 5. What can callers conclude when a proof, decision or search runs out of resources?

@@ -1,0 +1,4 @@
+# Step REP19 (doc/TASK-LEAN-PARALLEL-501.md, REP19): the label of a finished branch and the order of its log, and the controls.
+Cleap/Bridge/REP19Label.lean
+Cleap/Bridge/REP19Solver.lean
+Cleap/Tests/REP19Label.lean

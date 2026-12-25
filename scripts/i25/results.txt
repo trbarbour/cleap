@@ -1,0 +1,1192 @@
+
+share 8
+  memory.before: production 1774 (1774–1776) MiB; counted 1774 (1774–1774) MiB; trial 1774 (1774–1774) MiB
+  command: production 2727 (1691–2808) ms; counted 2137 (1722–2860) ms; trial 497.3 (488.3–700.6) ms
+  memory.command: production 1831 (1829–1831) MiB; counted 1831 (1829–1831) MiB; trial 1801 (1801–1806) MiB
+  lift.front: production 16.43 (10.77–17.51) ms; counted 11.83 (10.49–13.58) ms; trial 11.97 (10.8–13.29) ms
+  lift.write: production 5.173 (2.626–5.353) ms; counted 3.16 (2.747–5.297) ms; trial 2.931 (2.623–3.687) ms
+  lift.declare: production 54.38 (31.4–58.02) ms; counted 33.22 (30.91–36.62) ms; trial 33.09 (32.73–49.91) ms
+  lift.record: production 1.024 (0.6981–1.07) ms; counted 0.6359 (0.602–0.7289) ms; trial 0.734 (0.665–0.8878) ms
+  lift.mono: production 278.2 (144–299.6) ms; counted 159.1 (157.5–282.4) ms; trial 26.69 (20.56–30.37) ms
+  lift.good: production 332 (189.7–349.7) ms; counted 200.4 (199.1–353) ms; trial 40.25 (33.71–43.03) ms
+  lift.typed: production 1315 (787.9–1427) ms; counted 905.9 (826.5–1363) ms; trial 311.8 (252–345.1) ms
+  lift.alts: production 204.9 (127.7–214.8) ms; counted 255.8 (131.2–257) ms; trial 27.2 (18.4–30.91) ms
+  lift.legal: production 301.2 (167.6–304.4) ms; counted 317 (160–317.9) ms; trial 46.89 (29.61–52.5) ms
+  lift.keys: production 228.1 (190.6–315.6) ms; counted 313.2 (170.9–326) ms; trial 33.92 (23.15–39.09) ms
+  walk.lemmas: production 0; counted 0; trial 42
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 42
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 237; counted 237; trial 237
+  program.distinct: production 107; counted 107; trial 107
+  proof.mono.tree: production 91,743; counted 91,743; trial 979
+  proof.mono.distinct: production 197; counted 197; trial 255
+  meta.mono: production 29.13 (23.74–43.05) ms; counted 39.85 (23.84–41.83) ms; trial 2.772 (1.752–3.159) ms
+  kernel.mono: production 2.705 (1.885–2.984) ms; counted 2.973 (1.74–2.976) ms; trial 1.02 (0.7543–1.157) ms
+  proof.good.tree: production 186,993; counted 186,993; trial 1,982
+  proof.good.distinct: production 382; counted 382; trial 353
+  meta.good: production 172 (131–238.5) ms; counted 204.2 (128.7–214.4) ms; trial 3.782 (2.39–4.648) ms
+  kernel.good: production 3.033 (2.975–4.722) ms; counted 4.666 (2.893–5.174) ms; trial 1.637 (1.072–1.86) ms
+  proof.typed.tree: production 62,457; counted 62,457; trial 1,118
+  proof.typed.distinct: production 241; counted 241; trial 267
+  meta.typed: production 33.11 (26.42–46.45) ms; counted 33.27 (28.11–43.3) ms; trial 7.85 (5.51–9.422) ms
+  kernel.typed: production 3.045 (2.916–4.748) ms; counted 3.165 (3.059–4.583) ms; trial 3.827 (2.541–4.489) ms
+  proof.alts.tree: production 57,367; counted 57,367; trial 928
+  proof.alts.distinct: production 168; counted 168; trial 194
+  meta.alts: production 22.68 (21.35–39.58) ms; counted 22.77 (21.2–34.85) ms; trial 1.864 (1.163–2.309) ms
+  kernel.alts: production 0.7837 (0.7325–1.052) ms; counted 0.7692 (0.7463–1.136) ms; trial 0.6472 (0.4741–0.712) ms
+  proof.legal.tree: production 191,085; counted 191,085; trial 2,408
+  proof.legal.distinct: production 229; counted 229; trial 303
+  meta.legal: production 26.33 (22.64–42.84) ms; counted 24.85 (22.51–36.61) ms; trial 3.777 (2.208–3.923) ms
+  kernel.legal: production 1.191 (1.104–2.032) ms; counted 1.167 (1.105–1.305) ms; trial 1.363 (0.9406–1.506) ms
+  proof.keys.tree: production 53,293; counted 53,293; trial 824
+  proof.keys.distinct: production 223; counted 223; trial 293
+  meta.keys: production 28.05 (22.89–40.8) ms; counted 23.65 (23–24.96) ms; trial 2.041 (1.229–2.226) ms
+  kernel.keys: production 3.099 (1.967–5.725) ms; counted 1.972 (1.961–1.975) ms; trial 0.8861 (0.5865–0.992) ms
+  walk.mono.time: counted 141.9 (141.7–261.9) ms; trial 13.5 (9.294–14.58) ms
+  walk.mono.goals: counted 511; trial 32
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 13,269; trial 473
+  walk.mono.goal.distinct: counted 101; trial 105
+  walk.good.time: counted 180.9 (180.4–323.8) ms; trial 27.34 (21.78–28.94) ms
+  walk.good.goals: counted 766; trial 40
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 6,641; trial 243
+  walk.good.goal.distinct: counted 103; trial 107
+  walk.typed.time: counted 616.5 (600.1–992.6) ms; trial 32.03 (26.68–35.12) ms
+  walk.typed.goals: counted 1,021; trial 48
+  walk.typed.closed: counted 1; trial 1
+  walk.typed.goal.tree: counted 6,647; trial 249
+  walk.typed.goal.distinct: counted 109; trial 113
+  walk.alts.time: counted 234.2 (117.5–234.6) ms; trial 13.23 (8.14–14.96) ms
+  walk.alts.goals: counted 766; trial 40
+  walk.alts.closed: counted 1; trial 1
+  walk.alts.goal.tree: counted 6,649; trial 251
+  walk.alts.goal.distinct: counted 102; trial 106
+  walk.legal.time: counted 298.7 (149.7–300.7) ms; trial 34.84 (21.88–38.92) ms
+  walk.legal.goals: counted 766; trial 40
+  walk.legal.closed: counted 1; trial 1
+  walk.legal.goal.tree: counted 6,649; trial 251
+  walk.legal.goal.distinct: counted 110; trial 114
+  walk.keys.time: counted 278.1 (149–290) ms; trial 17.06 (11.56–20.03) ms
+  walk.keys.goals: counted 511; trial 34
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 6,647; trial 249
+  walk.keys.goal.distinct: counted 108; trial 112
+
+share 10
+  memory.before: production 1774 (1774–1776) MiB; counted 1774 (1774–1774) MiB; trial 1774 (1774–1774) MiB
+  command: production 7938 (6511–9069) ms; counted 8758 (8098–1.149e+04) ms; trial 648.1 (603.4–801.1) ms
+  memory.command: production 1926 (1923–1930) MiB; counted 1923 (1921–1929) MiB; trial 1801 (1801–1805) MiB
+  lift.front: production 16.61 (12.58–19.18) ms; counted 19.65 (12.97–20) ms; trial 13.14 (11.34–18.77) ms
+  lift.write: production 3.943 (2.997–4.591) ms; counted 3.883 (2.913–4.527) ms; trial 3.01 (2.989–4.448) ms
+  lift.declare: production 53.68 (43.27–75.7) ms; counted 42.27 (37.6–65.91) ms; trial 39.86 (38.88–58.28) ms
+  lift.record: production 0.912 (0.6835–1.445) ms; counted 0.7502 (0.7357–1.045) ms; trial 0.81 (0.7281–0.9508) ms
+  lift.mono: production 678.1 (600.3–967.9) ms; counted 728.7 (624.5–1220) ms; trial 26.04 (23.83–37.79) ms
+  lift.good: production 951.2 (873.7–1277) ms; counted 981.1 (822.9–1522) ms; trial 42.71 (41.21–67.22) ms
+  lift.typed: production 3156 (2843–4682) ms; counted 4053 (3144–5012) ms; trial 368.4 (346.7–514.1) ms
+  lift.alts: production 809.1 (512.9–947.9) ms; counted 688.6 (550.2–762.8) ms; trial 22.2 (20.4–22.75) ms
+  lift.legal: production 917.7 (657.7–1161) ms; counted 873.4 (710.6–1024) ms; trial 39.14 (37.35–44.09) ms
+  lift.keys: production 1240 (724.1–1292) ms; counted 1021 (785.6–1108) ms; trial 30.52 (27.86–33.04) ms
+  walk.lemmas: production 0; counted 0; trial 54
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 54
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 295; counted 295; trial 295
+  program.distinct: production 129; counted 129; trial 129
+  proof.mono.tree: production 473,183; counted 473,183; trial 1,215
+  proof.mono.distinct: production 235; counted 235; trial 305
+  meta.mono: production 309.6 (256.9–452.5) ms; counted 348.9 (275.9–451.3) ms; trial 2.201 (2.173–3.249) ms
+  kernel.mono: production 10.48 (6.836–12.55) ms; counted 8.137 (7.676–10.87) ms; trial 0.9483 (0.9451–1.02) ms
+  proof.good.tree: production 956,529; counted 956,529; trial 2,494
+  proof.good.distinct: production 515; counted 515; trial 427
+  meta.good: production 2973 (2469–4105) ms; counted 3284 (2704–4119) ms; trial 3.138 (2.917–3.362) ms
+  kernel.good: production 11.92 (10.85–17.3) ms; counted 13.13 (12.61–17.76) ms; trial 1.387 (1.341–1.813) ms
+  proof.typed.tree: production 303,097; counted 303,097; trial 1,390
+  proof.typed.distinct: production 287; counted 287; trial 317
+  meta.typed: production 296.5 (273.3–459) ms; counted 307.3 (285–462.2) ms; trial 7.852 (7.112–9.335) ms
+  kernel.typed: production 5.068 (4.991–8.087) ms; counted 5.409 (5.303–8.687) ms; trial 3.721 (3.332–4.118) ms
+  proof.alts.tree: production 282,647; counted 282,647; trial 1,148
+  proof.alts.distinct: production 200; counted 200; trial 230
+  meta.alts: production 282.4 (262.3–465.4) ms; counted 301.4 (278.7–451.2) ms; trial 1.41 (1.366–1.617) ms
+  kernel.alts: production 1.783 (1.767–3.192) ms; counted 1.944 (1.885–2.874) ms; trial 0.5269 (0.519–0.6537) ms
+  proof.legal.tree: production 972,909; counted 972,909; trial 3,032
+  proof.legal.distinct: production 273; counted 273; trial 361
+  meta.legal: production 312.7 (271–471.2) ms; counted 438.3 (321.5–441.9) ms; trial 2.938 (2.732–3.03) ms
+  kernel.legal: production 2.775 (2.694–4.513) ms; counted 4.67 (3.186–4.857) ms; trial 1.139 (1.097–1.217) ms
+  proof.keys.tree: production 266,285; counted 266,285; trial 1,004
+  proof.keys.distinct: production 265; counted 265; trial 347
+  meta.keys: production 442.2 (274.3–505.3) ms; counted 456.6 (406.8–476.5) ms; trial 1.556 (1.464–2.173) ms
+  kernel.keys: production 13.72 (8.157–17.4) ms; counted 11.76 (10.47–12.16) ms; trial 0.7219 (0.6866–0.8849) ms
+  walk.mono.time: counted 687.3 (587–1160) ms; trial 13 (11.87–20.04) ms
+  walk.mono.goals: counted 2,047; trial 40
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 53,205; trial 589
+  walk.mono.goal.distinct: counted 121; trial 125
+  walk.good.time: counted 904.3 (772.6–1433) ms; trial 30.49 (28.57–49.21) ms
+  walk.good.goals: counted 3,070; trial 50
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 26,609; trial 301
+  walk.good.goal.distinct: counted 123; trial 127
+  walk.typed.time: counted 3535 (2759–4537) ms; trial 36.63 (34.77–54.98) ms
+  walk.typed.goals: counted 4,093; trial 60
+  walk.typed.closed: counted 1; trial 1
+  walk.typed.goal.tree: counted 26,615; trial 307
+  walk.typed.goal.distinct: counted 129; trial 133
+  walk.alts.time: counted 638.8 (513.1–719.9) ms; trial 11.66 (10.22–11.89) ms
+  walk.alts.goals: counted 3,070; trial 50
+  walk.alts.closed: counted 1; trial 1
+  walk.alts.goal.tree: counted 26,617; trial 309
+  walk.alts.goal.distinct: counted 122; trial 126
+  walk.legal.time: counted 840.1 (677.6–979.3) ms; trial 30.23 (29.1–34.68) ms
+  walk.legal.goals: counted 3,070; trial 50
+  walk.legal.closed: counted 1; trial 1
+  walk.legal.goal.tree: counted 26,617; trial 309
+  walk.legal.goal.distinct: counted 130; trial 134
+  walk.keys.time: counted 932.4 (707.6–998) ms; trial 15.47 (14.85–16.7) ms
+  walk.keys.goals: counted 2,047; trial 42
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 26,615; trial 307
+  walk.keys.goal.distinct: counted 128; trial 132
+
+share 12
+  memory.before: production 1774 (1774–1776) MiB; counted 1774 (1774–1774) MiB; trial 1774 (1774–1776) MiB
+  command: production 3.702e+04 (2.797e+04–3.928e+04) ms; counted 4.089e+04 (3.46e+04–4.427e+04) ms; trial 944.9 (943.2–1121) ms
+  memory.command: production 2331 (2327–2336) MiB; counted 2332 (2327–2336) MiB; trial 1809 (1807–1812) MiB
+  lift.front: production 20.19 (14.51–21.14) ms; counted 21.75 (16.69–22.03) ms; trial 19.86 (15.25–22) ms
+  lift.write: production 4.779 (3.935–4.933) ms; counted 4.537 (4.146–5.288) ms; trial 4.262 (3.38–5.046) ms
+  lift.declare: production 55.57 (43.05–67.23) ms; counted 67.34 (52.46–83.08) ms; trial 64.18 (49.05–70.39) ms
+  lift.record: production 0.8143 (0.7407–0.9896) ms; counted 1.023 (0.9393–1.148) ms; trial 0.825 (0.8174–1.038) ms
+  lift.mono: production 3091 (2739–3807) ms; counted 4205 (2951–5044) ms; trial 33.56 (31.51–46.51) ms
+  lift.good: production 4213 (3682–4764) ms; counted 5918 (4325–6231) ms; trial 57.41 (50.1–81.26) ms
+  lift.typed: production 1.538e+04 (1.462e+04–1.912e+04) ms; counted 1.631e+04 (1.416e+04–2.113e+04) ms; trial 561.8 (554.9–613.5) ms
+  lift.alts: production 3319 (2870–3737) ms; counted 3345 (3059–4087) ms; trial 34.17 (30.51–37.79) ms
+  lift.legal: production 4184 (3159–5562) ms; counted 4735 (4721–5253) ms; trial 62 (52.03–78.78) ms
+  lift.keys: production 4664 (3864–6452) ms; counted 5889 (5456–6354) ms; trial 45.6 (44.41–47.94) ms
+  walk.lemmas: production 0; counted 0; trial 66
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 66
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 353; counted 353; trial 353
+  program.distinct: production 151; counted 151; trial 151
+  proof.mono.tree: production 2,318,431; counted 2,318,431; trial 1,451
+  proof.mono.distinct: production 273; counted 273; trial 355
+  meta.mono: production 5735 (4801–8201) ms; counted 7397 (6038–7604) ms; trial 3.173 (2.898–3.657) ms
+  kernel.mono: production 40.41 (34.03–54.36) ms; counted 49.8 (38.99–57.52) ms; trial 1.386 (1.293–1.534) ms
+  proof.good.tree: production 4,661,361; counted 4,661,361; trial 3,006
+  proof.good.distinct: production 668; counted 668; trial 501
+  meta.good: production 8.158e+04 (6.824e+04–8.324e+04) ms; counted 7.814e+04 (7.054e+04–8.255e+04) ms; trial 4.471 (4.178–4.947) ms
+  kernel.good: production 85.05 (60.22–91.71) ms; counted 62.25 (60.55–87.56) ms; trial 1.991 (1.625–2.268) ms
+  proof.typed.tree: production 1,425,401; counted 1,425,401; trial 1,662
+  proof.typed.distinct: production 333; counted 333; trial 367
+  meta.typed: production 7732 (5317–8071) ms; counted 6744 (4892–7754) ms; trial 12.4 (10.93–13.4) ms
+  kernel.typed: production 14.25 (13.64–20.59) ms; counted 21.12 (12.7–21.82) ms; trial 5.983 (4.699–6.335) ms
+  proof.alts.tree: production 1,343,511; counted 1,343,511; trial 1,368
+  proof.alts.distinct: production 232; counted 232; trial 266
+  meta.alts: production 5686 (5500–5835) ms; counted 6332 (6135–7578) ms; trial 2.187 (2.179–2.387) ms
+  kernel.alts: production 14.49 (11.87–15.26) ms; counted 13.22 (10.82–18.18) ms; trial 0.897 (0.8429–1.028) ms
+  proof.legal.tree: production 4,726,893; counted 4,726,893; trial 3,656
+  proof.legal.distinct: production 317; counted 317; trial 419
+  meta.legal: production 6051 (5847–6149) ms; counted 6129 (5591–7994) ms; trial 5.022 (4.355–5.723) ms
+  kernel.legal: production 11.72 (10.86–12.5) ms; counted 17.19 (13.21–20.54) ms; trial 1.802 (1.501–1.883) ms
+  proof.keys.tree: production 1,277,997; counted 1,277,997; trial 1,184
+  proof.keys.distinct: production 307; counted 307; trial 401
+  meta.keys: production 6387 (5828–6668) ms; counted 9127 (5609–1.064e+04) ms; trial 2.44 (2.318–2.719) ms
+  kernel.keys: production 47.72 (47.36–56.55) ms; counted 64.81 (41.45–72.26) ms; trial 1.155 (0.975–1.173) ms
+  walk.mono.time: counted 3982 (2733–4760) ms; trial 19.03 (18.22–27.07) ms
+  walk.mono.goals: counted 8,191; trial 48
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 212,949; trial 705
+  walk.mono.goal.distinct: counted 141; trial 145
+  walk.good.time: counted 5484 (4039–5808) ms; trial 42.44 (36.87–61.1) ms
+  walk.good.goals: counted 12,286; trial 60
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 106,481; trial 359
+  walk.good.goal.distinct: counted 143; trial 147
+  walk.typed.time: counted 1.555e+04 (1.322e+04–2.008e+04) ms; trial 56.63 (48.83–63.9) ms
+  walk.typed.goals: counted 16,381; trial 72
+  walk.typed.closed: counted 1; trial 1
+  walk.typed.goal.tree: counted 106,487; trial 365
+  walk.typed.goal.distinct: counted 149; trial 153
+  walk.alts.time: counted 3140 (2845–3795) ms; trial 18.88 (17.5–18.95) ms
+  walk.alts.goals: counted 12,286; trial 60
+  walk.alts.closed: counted 1; trial 1
+  walk.alts.goal.tree: counted 106,489; trial 367
+  walk.alts.goal.distinct: counted 142; trial 146
+  walk.legal.time: counted 4480 (4477–4985) ms; trial 49.05 (41.78–64.38) ms
+  walk.legal.goals: counted 12,286; trial 60
+  walk.legal.closed: counted 1; trial 1
+  walk.legal.goal.tree: counted 106,489; trial 367
+  walk.legal.goal.distinct: counted 150; trial 154
+  walk.keys.time: counted 5408 (4901–5817) ms; trial 27.86 (27.39–27.88) ms
+  walk.keys.goals: counted 8,191; trial 50
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 106,487; trial 365
+  walk.keys.goal.distinct: counted 148; trial 152
+
+share 2
+  memory.before: production 1774 (1774–1774) MiB; counted 1774 (1774–1775) MiB; trial 1774 (1774–1775) MiB
+  command: production 205 (177–261.1) ms; counted 205.9 (202.6–254.8) ms; trial 189.8 (185–313.5) ms
+  memory.command: production 1795 (1795–1798) MiB; counted 1798 (1797–1798) MiB; trial 1798 (1798–1799) MiB
+  lift.front: production 8.653 (7.016–9.4) ms; counted 8.925 (6.783–10.45) ms; trial 6.531 (6.49–9.923) ms
+  lift.write: production 2.334 (2.057–2.916) ms; counted 2.94 (2.503–3.047) ms; trial 2.174 (2.086–3.159) ms
+  lift.declare: production 16.5 (15.99–23.99) ms; counted 23.1 (18.84–26.67) ms; trial 16.85 (16.36–27.27) ms
+  lift.record: production 0.6576 (0.5984–0.8048) ms; counted 0.8031 (0.5229–0.8611) ms; trial 0.6444 (0.6077–0.8288) ms
+  lift.mono: production 14.41 (11.92–16.73) ms; counted 17.03 (16.91–17.27) ms; trial 15.9 (14.8–19.4) ms
+  lift.good: production 12.8 (11.77–18.01) ms; counted 18 (17.08–18.91) ms; trial 14.92 (14.73–22.84) ms
+  lift.typed: production 86.83 (76.22–111.8) ms; counted 96.73 (87.91–98.42) ms; trial 79.71 (67.54–104.6) ms
+  lift.alts: production 14.3 (11.48–18.93) ms; counted 12.16 (11.19–15.64) ms; trial 12.15 (11.54–17.05) ms
+  lift.legal: production 11.7 (8.334–15.74) ms; counted 11.07 (9.406–13.31) ms; trial 11.71 (10.69–16.85) ms
+  lift.keys: production 17.58 (12.07–24.24) ms; counted 13.54 (12.75–19.31) ms; trial 15.01 (14.85–23.84) ms
+  walk.lemmas: production 0; counted 0; trial 6
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 6
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 63; counted 63; trial 63
+  program.distinct: production 41; counted 41; trial 41
+  proof.mono.tree: production 279; counted 279; trial 271
+  proof.mono.distinct: production 85; counted 85; trial 105
+  meta.mono: production 1.362 (0.6746–1.631) ms; counted 0.8199 (0.7927–0.9667) ms; trial 0.7901 (0.7773–1.121) ms
+  kernel.mono: production 0.3678 (0.2812–0.4718) ms; counted 0.2889 (0.2662–0.4198) ms; trial 0.3815 (0.3377–0.439) ms
+  proof.good.tree: production 585; counted 585; trial 446
+  proof.good.distinct: production 103; counted 103; trial 131
+  meta.good: production 1.182 (0.8349–1.53) ms; counted 1.002 (0.8216–1.261) ms; trial 1.053 (0.9183–1.398) ms
+  kernel.good: production 0.5427 (0.4203–1.206) ms; counted 0.4765 (0.4029–0.6132) ms; trial 0.509 (0.4642–0.747) ms
+  proof.typed.tree: production 345; counted 345; trial 302
+  proof.typed.distinct: production 103; counted 103; trial 117
+  meta.typed: production 2.401 (1.695–3.184) ms; counted 1.876 (1.817–2.719) ms; trial 1.968 (1.962–3.152) ms
+  kernel.typed: production 1.232 (0.8588–1.36) ms; counted 0.9218 (0.8324–1.191) ms; trial 1.046 (0.8752–1.887) ms
+  proof.alts.tree: production 295; counted 295; trial 268
+  proof.alts.distinct: production 76; counted 76; trial 90
+  meta.alts: production 0.663 (0.505–0.8009) ms; counted 0.4853 (0.4673–0.6652) ms; trial 0.6357 (0.5294–0.9152) ms
+  kernel.alts: production 0.2736 (0.1973–0.3165) ms; counted 0.2418 (0.2057–0.2672) ms; trial 0.2455 (0.2361–0.3847) ms
+  proof.legal.tree: production 645; counted 645; trial 536
+  proof.legal.distinct: production 97; counted 97; trial 129
+  meta.legal: production 1.061 (0.788–1.293) ms; counted 0.8168 (0.796–1.308) ms; trial 0.9285 (0.8765–1.551) ms
+  kernel.legal: production 0.5629 (0.3778–0.7878) ms; counted 0.4228 (0.4151–0.7328) ms; trial 0.4642 (0.4267–0.7106) ms
+  proof.keys.tree: production 253; counted 253; trial 284
+  proof.keys.distinct: production 97; counted 97; trial 130
+  meta.keys: production 0.6511 (0.4315–0.8643) ms; counted 0.5722 (0.5476–0.9027) ms; trial 0.6412 (0.6365–1.063) ms
+  kernel.keys: production 0.3448 (0.2525–0.4074) ms; counted 0.3291 (0.279–0.3713) ms; trial 0.3418 (0.3292–0.6694) ms
+  walk.mono.time: counted 6.002 (5.182–6.253) ms; trial 3.226 (2.622–4.412) ms
+  walk.mono.goals: counted 7; trial 8
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 165; trial 125
+  walk.mono.goal.distinct: counted 41; trial 45
+  walk.good.time: counted 6.765 (6.668–7.063) ms; trial 4.343 (4.216–6.653) ms
+  walk.good.goals: counted 10; trial 10
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 89; trial 69
+  walk.good.goal.distinct: counted 43; trial 47
+  walk.typed.time: counted 12.61 (12.37–14.43) ms; trial 6.801 (6.09–9.207) ms
+  walk.typed.goals: counted 13; trial 12
+  walk.typed.closed: counted 1; trial 1
+  walk.typed.goal.tree: counted 95; trial 75
+  walk.typed.goal.distinct: counted 49; trial 53
+  walk.alts.time: counted 3.157 (3.124–4.585) ms; trial 2.502 (2.355–3.639) ms
+  walk.alts.goals: counted 10; trial 10
+  walk.alts.closed: counted 1; trial 1
+  walk.alts.goal.tree: counted 97; trial 77
+  walk.alts.goal.distinct: counted 46; trial 50
+  walk.legal.time: counted 6.008 (4.575–6.615) ms; trial 4.685 (4.19–6.925) ms
+  walk.legal.goals: counted 10; trial 10
+  walk.legal.closed: counted 1; trial 1
+  walk.legal.goal.tree: counted 97; trial 77
+  walk.legal.goal.distinct: counted 50; trial 54
+  walk.keys.time: counted 3.728 (3.66–6.028) ms; trial 3.684 (3.668–5.391) ms
+  walk.keys.goals: counted 7; trial 10
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 95; trial 75
+  walk.keys.goal.distinct: counted 48; trial 52
+
+share 4
+  memory.before: production 1775 (1774–1776) MiB; counted 1775 (1774–1776) MiB; trial 1774 (1772–1774) MiB
+  command: production 392.8 (377.6–458.9) ms; counted 350.5 (296.6–384.7) ms; trial 334.1 (287.5–415.2) ms
+  memory.command: production 1798 (1797–1801) MiB; counted 1798 (1797–1800) MiB; trial 1799 (1798–1801) MiB
+  lift.front: production 10.92 (8.551–11.59) ms; counted 8.567 (8.418–9.448) ms; trial 9.367 (8.024–12.91) ms
+  lift.write: production 3.214 (2.92–3.4) ms; counted 2.268 (2.219–2.395) ms; trial 2.482 (2.284–3.375) ms
+  lift.declare: production 30.47 (23.36–32.68) ms; counted 22.84 (20.95–22.85) ms; trial 23.42 (21.17–32.93) ms
+  lift.record: production 0.7815 (0.6112–0.8412) ms; counted 0.6462 (0.6096–0.7116) ms; trial 0.742 (0.6219–0.8826) ms
+  lift.mono: production 27.31 (22.57–29.01) ms; counted 22.76 (19.11–26.6) ms; trial 15.99 (14.94–23.69) ms
+  lift.good: production 32.59 (21.7–33.36) ms; counted 22.74 (21.82–31.72) ms; trial 20.8 (19.66–30.73) ms
+  lift.typed: production 169.7 (142.7–198.6) ms; counted 151.6 (141.5–170.2) ms; trial 122.4 (118–182.3) ms
+  lift.alts: production 24.07 (18.37–25) ms; counted 21.85 (18.57–24.47) ms; trial 14.93 (13.25–22.37) ms
+  lift.legal: production 23.75 (16.92–28.14) ms; counted 17.47 (15.38–23.87) ms; trial 17.7 (17.22–23.61) ms
+  lift.keys: production 28.47 (20.74–32.08) ms; counted 21.53 (20.46–30.52) ms; trial 19.73 (17.91–22.72) ms
+  walk.lemmas: production 0; counted 0; trial 18
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 18
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 121; counted 121; trial 121
+  program.distinct: production 63; counted 63; trial 63
+  proof.mono.tree: production 2,495; counted 2,495; trial 507
+  proof.mono.distinct: production 121; counted 121; trial 155
+  meta.mono: production 1.72 (1.328–1.777) ms; counted 1.698 (1.355–1.885) ms; trial 1.393 (1.169–1.517) ms
+  kernel.mono: production 0.54 (0.4162–0.5586) ms; counted 0.4492 (0.4239–0.5718) ms; trial 0.4759 (0.445–0.6526) ms
+  proof.good.tree: production 5,265; counted 5,265; trial 958
+  proof.good.distinct: production 176; counted 176; trial 205
+  meta.good: production 2.406 (1.742–2.44) ms; counted 2.078 (1.837–2.594) ms; trial 1.992 (1.564–2.201) ms
+  kernel.good: production 0.9249 (0.6312–0.9645) ms; counted 0.6821 (0.6659–1.185) ms; trial 0.7475 (0.7006–0.8131) ms
+  proof.typed.tree: production 2,233; counted 2,233; trial 574
+  proof.typed.distinct: production 149; counted 149; trial 167
+  meta.typed: production 4.483 (3.012–8.312) ms; counted 3.328 (3.125–3.362) ms; trial 3.391 (3.365–4.082) ms
+  kernel.typed: production 2.174 (1.268–4.306) ms; counted 1.448 (1.284–1.478) ms; trial 1.458 (1.433–2.197) ms
+  proof.alts.tree: production 1,943; counted 1,943; trial 488
+  proof.alts.distinct: production 104; counted 104; trial 122
+  meta.alts: production 1.179 (0.9041–1.366) ms; counted 0.9023 (0.8443–0.9642) ms; trial 0.9156 (0.8051–1.032) ms
+  kernel.alts: production 0.3309 (0.2794–0.3803) ms; counted 0.2734 (0.2545–0.2923) ms; trial 0.3557 (0.3323–0.3746) ms
+  proof.legal.tree: production 5,517; counted 5,517; trial 1,160
+  proof.legal.distinct: production 141; counted 141; trial 187
+  meta.legal: production 2.045 (1.414–3.948) ms; counted 1.401 (1.322–1.415) ms; trial 1.462 (1.438–1.463) ms
+  kernel.legal: production 0.7966 (0.5714–1.356) ms; counted 0.5339 (0.514–0.5642) ms; trial 0.7221 (0.5989–0.7232) ms
+  proof.keys.tree: production 1,709; counted 1,709; trial 464
+  proof.keys.distinct: production 139; counted 139; trial 185
+  meta.keys: production 1.43 (0.9852–2.861) ms; counted 0.9575 (0.915–0.9981) ms; trial 0.9589 (0.83–1.169) ms
+  kernel.keys: production 0.5363 (0.378–1.056) ms; counted 0.3906 (0.3767–0.4233) ms; trial 0.5156 (0.474–0.6495) ms
+  walk.mono.time: counted 13.47 (10.52–15.69) ms; trial 4.953 (4.794–8.008) ms
+  walk.mono.goals: counted 31; trial 16
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 789; trial 241
+  walk.mono.goal.distinct: counted 61; trial 65
+  walk.good.time: counted 13.48 (12.52–19.47) ms; trial 9.503 (9.341–15.08) ms
+  walk.good.goals: counted 46; trial 20
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 401; trial 127
+  walk.good.goal.distinct: counted 63; trial 67
+  walk.typed.time: counted 32.72 (32.45–44.41) ms; trial 14.98 (12.78–19.86) ms
+  walk.typed.goals: counted 61; trial 24
+  walk.typed.closed: counted 1; trial 1
+  walk.typed.goal.tree: counted 407; trial 133
+  walk.typed.goal.distinct: counted 69; trial 73
+  walk.alts.time: counted 11.34 (9.611–12.02) ms; trial 4.546 (4.11–7.253) ms
+  walk.alts.goals: counted 46; trial 20
+  walk.alts.closed: counted 1; trial 1
+  walk.alts.goal.tree: counted 409; trial 135
+  walk.alts.goal.distinct: counted 62; trial 66
+  walk.legal.time: counted 12.03 (10.27–16.64) ms; trial 10.34 (10.05–13.42) ms
+  walk.legal.goals: counted 46; trial 20
+  walk.legal.closed: counted 1; trial 1
+  walk.legal.goal.tree: counted 409; trial 135
+  walk.legal.goal.distinct: counted 70; trial 74
+  walk.keys.time: counted 10.57 (10.2–15.77) ms; trial 7.768 (6.052–7.851) ms
+  walk.keys.goals: counted 31; trial 18
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 407; trial 133
+  walk.keys.goal.distinct: counted 68; trial 72
+
+share 6
+  memory.before: production 1776 (1775–1776) MiB; counted 1774 (1774–1776) MiB; trial 1776 (1774–1776) MiB
+  command: production 697.8 (651.1–877.3) ms; counted 754.4 (597.2–1040) ms; trial 373.3 (368.7–555.6) ms
+  memory.command: production 1805 (1804–1805) MiB; counted 1806 (1803–1807) MiB; trial 1800 (1799–1801) MiB
+  lift.front: production 9.354 (9.094–11.5) ms; counted 15.11 (9.084–15.42) ms; trial 9.184 (8.718–15.61) ms
+  lift.write: production 2.677 (2.607–3.066) ms; counted 3.561 (2.846–4.171) ms; trial 3.269 (2.599–3.911) ms
+  lift.declare: production 31.72 (26.8–32.4) ms; counted 29.59 (26.65–46.05) ms; trial 28.39 (26.69–45.89) ms
+  lift.record: production 0.674 (0.6495–0.8776) ms; counted 0.7276 (0.6826–0.8908) ms; trial 0.7096 (0.6587–0.9966) ms
+  lift.mono: production 54.69 (41.72–82.1) ms; counted 55.48 (51.23–81.67) ms; trial 23.81 (18.83–29.94) ms
+  lift.good: production 64.96 (51.11–100.6) ms; counted 69.93 (54.62–100.1) ms; trial 37.57 (35.52–47.81) ms
+  lift.typed: production 335.1 (329.2–488.4) ms; counted 316 (296–464.1) ms; trial 238.9 (195.8–289.8) ms
+  lift.alts: production 43.78 (38.19–63.38) ms; counted 40.56 (39.24–70.36) ms; trial 16.79 (16.32–26.77) ms
+  lift.legal: production 60.61 (41.55–77.43) ms; counted 48.13 (46.61–61.7) ms; trial 27.25 (24.43–37.64) ms
+  lift.keys: production 57.38 (52.45–85.3) ms; counted 55.83 (51.51–69.74) ms; trial 22.78 (20.96–33.4) ms
+  walk.lemmas: production 0; counted 0; trial 30
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 30
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 179; counted 179; trial 179
+  program.distinct: production 85; counted 85; trial 85
+  proof.mono.tree: production 16,351; counted 16,351; trial 743
+  proof.mono.distinct: production 159; counted 159; trial 205
+  meta.mono: production 5.076 (3.766–5.967) ms; counted 4.058 (3.716–5.546) ms; trial 2.059 (1.497–2.368) ms
+  kernel.mono: production 0.7936 (0.7384–0.9748) ms; counted 0.8117 (0.7337–1.155) ms; trial 0.7978 (0.6693–0.9266) ms
+  proof.good.tree: production 33,777; counted 33,777; trial 1,470
+  proof.good.distinct: production 269; counted 269; trial 279
+  meta.good: production 10.7 (9.069–14.07) ms; counted 9.188 (8.89–12.62) ms; trial 3.07 (2.016–3.451) ms
+  kernel.good: production 1.286 (1.193–1.664) ms; counted 1.219 (1.197–1.513) ms; trial 1.362 (0.9301–1.707) ms
+  proof.typed.tree: production 12,281; counted 12,281; trial 846
+  proof.typed.distinct: production 195; counted 195; trial 217
+  meta.typed: production 6.632 (6.082–9.959) ms; counted 6.642 (5.967–9.073) ms; trial 6.263 (4.404–7.892) ms
+  kernel.typed: production 2.285 (1.964–3.045) ms; counted 2.056 (1.902–3.826) ms; trial 2.573 (2–3.54) ms
+  proof.alts.tree: production 11,031; counted 11,031; trial 708
+  proof.alts.distinct: production 136; counted 136; trial 158
+  meta.alts: production 3.215 (2.753–4.4) ms; counted 2.848 (2.681–3.667) ms; trial 1.015 (0.9908–1.715) ms
+  kernel.alts: production 0.4257 (0.3647–0.5663) ms; counted 0.3835 (0.3654–0.4024) ms; trial 0.3879 (0.3676–0.5541) ms
+  proof.legal.tree: production 34,797; counted 34,797; trial 1,784
+  proof.legal.distinct: production 185; counted 185; trial 245
+  meta.legal: production 4.306 (3.545–5.354) ms; counted 3.649 (3.503–4.088) ms; trial 1.849 (1.822–3.41) ms
+  kernel.legal: production 0.733 (0.7035–1.1) ms; counted 0.7043 (0.6751–0.7846) ms; trial 0.8237 (0.7897–1.246) ms
+  proof.keys.tree: production 10,029; counted 10,029; trial 644
+  proof.keys.distinct: production 181; counted 181; trial 239
+  meta.keys: production 3.096 (3.016–5.095) ms; counted 3.947 (2.998–4.31) ms; trial 1.056 (1.037–1.754) ms
+  kernel.keys: production 0.7663 (0.7423–1.109) ms; counted 1.019 (0.7027–1.172) ms; trial 0.7523 (0.5267–0.7992) ms
+  walk.mono.time: counted 43.54 (40.77–65.05) ms; trial 10.59 (7.478–13.09) ms
+  walk.mono.goals: counted 127; trial 24
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 3,285; trial 357
+  walk.mono.goal.distinct: counted 81; trial 85
+  walk.good.time: counted 56.52 (44.03–81.82) ms; trial 22.39 (20.92–28.16) ms
+  walk.good.goals: counted 190; trial 30
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 1,649; trial 185
+  walk.good.goal.distinct: counted 83; trial 87
+  walk.typed.time: counted 145.7 (130.5–227.7) ms; trial 29.45 (25.91–33.14) ms
+  walk.typed.goals: counted 253; trial 36
+  walk.typed.closed: counted 1; trial 1
+  walk.typed.goal.tree: counted 1,655; trial 191
+  walk.typed.goal.distinct: counted 89; trial 93
+  walk.alts.time: counted 30.08 (29.74–55.3) ms; trial 6.493 (6.254–10.35) ms
+  walk.alts.goals: counted 190; trial 30
+  walk.alts.closed: counted 1; trial 1
+  walk.alts.goal.tree: counted 1,657; trial 193
+  walk.alts.goal.distinct: counted 82; trial 86
+  walk.legal.time: counted 41.22 (39.87–52.32) ms; trial 19.56 (16.3–26.04) ms
+  walk.legal.goals: counted 190; trial 30
+  walk.legal.closed: counted 1; trial 1
+  walk.legal.goal.tree: counted 1,657; trial 193
+  walk.legal.goal.distinct: counted 90; trial 94
+  walk.keys.time: counted 41.92 (38.55–51.12) ms; trial 8.818 (8.574–14.29) ms
+  walk.keys.goals: counted 127; trial 26
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 1,655; trial 191
+  walk.keys.goal.distinct: counted 88; trial 92
+
+right 8
+  memory.before: production 1776 (1775–1778) MiB; counted 1775 (1774–1776) MiB; trial 1775 (1774–1778) MiB
+  command: production 437.6 (407.8–602) ms; counted 508.2 (426.6–551.5) ms; trial 445 (399–586.7) ms
+  memory.command: production 1802 (1800–1802) MiB; counted 1801 (1800–1804) MiB; trial 1802 (1801–1804) MiB
+  lift.front: production 11.88 (9.77–12.07) ms; counted 14.25 (11.36–17.12) ms; trial 10.56 (9.978–14.65) ms
+  lift.write: production 2.551 (2.521–2.967) ms; counted 3.173 (3.131–3.325) ms; trial 2.777 (2.474–3.036) ms
+  lift.declare: production 32.43 (32.11–58.37) ms; counted 36.52 (33.24–38.57) ms; trial 33.71 (29.61–45.83) ms
+  lift.record: production 0.7037 (0.7034–1.282) ms; counted 0.691 (0.6309–0.7105) ms; trial 0.6265 (0.5889–0.6891) ms
+  lift.mono: production 18.08 (15.6–28.55) ms; counted 16.53 (15.56–19.38) ms; trial 18.02 (14.46–22.53) ms
+  lift.good: production 19 (18.08–30.29) ms; counted 19.26 (17.06–27.48) ms; trial 19.05 (16.27–26.1) ms
+  lift.typed: production 323 (290.9–428.6) ms; counted 282.6 (256.9–401.3) ms; trial 265.6 (260.1–396.4) ms
+  lift.alts: production 15.53 (13.55–26.11) ms; counted 23.08 (13.58–31) ms; trial 13.65 (13.46–23.02) ms
+  lift.legal: production 14.39 (12.72–25.46) ms; counted 21.88 (12.96–25.64) ms; trial 13.35 (12.7–22.24) ms
+  lift.keys: production 19.2 (16.92–31.07) ms; counted 26.99 (16.38–31.95) ms; trial 16.12 (15.96–27.91) ms
+  walk.lemmas: production 0; counted 0; trial 0
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 0
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 213; counted 213; trial 213
+  program.distinct: production 105; counted 105; trial 105
+  proof.mono.tree: production 1,861; counted 1,861; trial 1,861
+  proof.mono.distinct: production 197; counted 197; trial 197
+  meta.mono: production 2.037 (1.767–2.205) ms; counted 2.012 (1.248–2.217) ms; trial 1.308 (1.187–1.988) ms
+  kernel.mono: production 0.6736 (0.5127–0.7391) ms; counted 0.6731 (0.4889–0.7589) ms; trial 0.5052 (0.4688–0.7426) ms
+  proof.good.tree: production 3,827; counted 3,827; trial 3,827
+  proof.good.distinct: production 396; counted 396; trial 396
+  meta.good: production 2.206 (1.84–3.211) ms; counted 2.881 (1.783–3.168) ms; trial 1.819 (1.745–3.134) ms
+  kernel.good: production 1.153 (0.9886–1.668) ms; counted 1.565 (0.992–1.807) ms; trial 0.985 (0.9739–1.584) ms
+  proof.typed.tree: production 1,461; counted 1,461; trial 1,461
+  proof.typed.distinct: production 241; counted 241; trial 241
+  meta.typed: production 5.227 (4.962–9.611) ms; counted 9.224 (4.925–10.07) ms; trial 4.992 (4.892–8.798) ms
+  kernel.typed: production 2.337 (2.335–4.078) ms; counted 3.451 (2.36–4.953) ms; trial 2.384 (2.331–4.006) ms
+  proof.alts.tree: production 1,311; counted 1,311; trial 1,311
+  proof.alts.distinct: production 168; counted 168; trial 168
+  meta.alts: production 0.8309 (0.7881–1.38) ms; counted 1.655 (0.766–4.455) ms; trial 0.7999 (0.7871–1.296) ms
+  kernel.alts: production 0.3414 (0.312–0.5749) ms; counted 0.5236 (0.331–0.7556) ms; trial 0.3119 (0.306–0.5587) ms
+  proof.legal.tree: production 3,967; counted 3,967; trial 3,967
+  proof.legal.distinct: production 243; counted 243; trial 243
+  meta.legal: production 1.748 (1.696–3.127) ms; counted 2.728 (1.591–2.801) ms; trial 1.599 (1.584–2.921) ms
+  kernel.legal: production 0.8306 (0.8158–1.396) ms; counted 1.098 (0.7897–1.331) ms; trial 0.8133 (0.7966–1.407) ms
+  proof.keys.tree: production 1,189; counted 1,189; trial 1,189
+  proof.keys.distinct: production 251; counted 251; trial 251
+  meta.keys: production 0.8646 (0.8592–1.522) ms; counted 1.287 (0.8329–1.478) ms; trial 0.8622 (0.8345–1.471) ms
+  kernel.keys: production 0.4298 (0.4191–0.8907) ms; counted 0.7666 (0.4456–0.7678) ms; trial 0.4301 (0.42–0.6602) ms
+  walk.mono.time: counted 6.576 (6.306–8.487) ms
+  walk.mono.goals: counted 17
+  walk.mono.closed: counted 1
+  walk.mono.goal.tree: counted 425
+  walk.mono.goal.distinct: counted 101
+  walk.good.time: counted 9.321 (8.023–14.16) ms
+  walk.good.goals: counted 25
+  walk.good.closed: counted 1
+  walk.good.goal.tree: counted 219
+  walk.good.goal.distinct: counted 103
+  walk.typed.time: counted 32.72 (27.25–42.27) ms
+  walk.typed.goals: counted 33
+  walk.typed.closed: counted 1
+  walk.typed.goal.tree: counted 225
+  walk.typed.goal.distinct: counted 109
+  walk.alts.time: counted 9.559 (5.205–12.78) ms
+  walk.alts.goals: counted 25
+  walk.alts.closed: counted 1
+  walk.alts.goal.tree: counted 227
+  walk.alts.goal.distinct: counted 102
+  walk.legal.time: counted 13.21 (7.451–15.84) ms
+  walk.legal.goals: counted 25
+  walk.legal.closed: counted 1
+  walk.legal.goal.tree: counted 227
+  walk.legal.goal.distinct: counted 110
+  walk.keys.time: counted 10.68 (6.35–13.46) ms
+  walk.keys.goals: counted 17
+  walk.keys.closed: counted 1
+  walk.keys.goal.tree: counted 225
+  walk.keys.goal.distinct: counted 108
+
+right 16
+  memory.before: production 1775 (1774–1777) MiB; counted 1775 (1774–1778) MiB; trial 1774 (1774–1777) MiB
+  command: production 1210 (1040–1391) ms; counted 1347 (1111–1473) ms; trial 1180 (1097–1328) ms
+  memory.command: production 1807 (1806–1807) MiB; counted 1807 (1805–1810) MiB; trial 1807 (1804–1808) MiB
+  lift.front: production 25.23 (25.07–25.46) ms; counted 18.68 (15.27–23.75) ms; trial 17.74 (16.58–18.58) ms
+  lift.write: production 4.796 (4.396–4.832) ms; counted 3.777 (3.25–4.652) ms; trial 3.121 (2.895–3.448) ms
+  lift.declare: production 83.64 (79.86–92.82) ms; counted 62.85 (53.89–88.19) ms; trial 64.43 (56.29–75.73) ms
+  lift.record: production 0.8215 (0.7995–1.003) ms; counted 0.7763 (0.7034–1.231) ms; trial 0.7855 (0.7748–1.052) ms
+  lift.mono: production 28.03 (23.1–36.7) ms; counted 25.71 (23.83–36.09) ms; trial 26.19 (21.35–36.43) ms
+  lift.good: production 28.84 (27.09–43.12) ms; counted 30.92 (27.33–43.03) ms; trial 26.42 (26.08–43.73) ms
+  lift.typed: production 995.4 (880.9–1222) ms; counted 866.8 (819.4–1154) ms; trial 872.9 (770–1072) ms
+  lift.alts: production 29.91 (28.25–31.72) ms; counted 25.26 (19.78–33.29) ms; trial 21.92 (20.33–31.95) ms
+  lift.legal: production 34.37 (30.77–35.19) ms; counted 22.4 (20.89–34.81) ms; trial 24.27 (22.54–32.49) ms
+  lift.keys: production 39.2 (36.83–40.61) ms; counted 25.41 (23.93–39.36) ms; trial 26.7 (26.47–38.93) ms
+  walk.lemmas: production 0; counted 0; trial 0
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 0
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 421; counted 421; trial 421
+  program.distinct: production 193; counted 193; trial 193
+  proof.mono.tree: production 7,013; counted 7,013; trial 7,013
+  proof.mono.distinct: production 349; counted 349; trial 349
+  meta.mono: production 3.421 (3.316–3.431) ms; counted 2.382 (2.337–3.545) ms; trial 3.594 (2.151–3.607) ms
+  kernel.mono: production 1.334 (1.12–1.397) ms; counted 1.028 (0.981–1.538) ms; trial 1.332 (0.8635–1.455) ms
+  proof.good.tree: production 14,155; counted 14,155; trial 14,155
+  proof.good.distinct: production 1,064; counted 1,064; trial 1,064
+  meta.good: production 5.551 (4.832–5.695) ms; counted 4.345 (3.771–6.078) ms; trial 3.562 (3.228–5.783) ms
+  kernel.good: production 3.401 (3.14–3.629) ms; counted 2.365 (2.177–3.312) ms; trial 2.11 (2.092–3.576) ms
+  proof.typed.tree: production 4,557; counted 4,557; trial 4,557
+  proof.typed.distinct: production 425; counted 425; trial 425
+  meta.typed: production 19.71 (19.57–20.41) ms; counted 14.7 (12.66–21.03) ms; trial 15.94 (11.56–20.97) ms
+  kernel.typed: production 9.155 (8.771–9.619) ms; counted 6.618 (5.578–10.07) ms; trial 9.058 (6.769–10.15) ms
+  proof.alts.tree: production 4,247; counted 4,247; trial 4,247
+  proof.alts.distinct: production 296; counted 296; trial 296
+  meta.alts: production 2.042 (1.965–2.118) ms; counted 1.465 (1.279–2.044) ms; trial 2.037 (1.751–2.25) ms
+  kernel.alts: production 0.7869 (0.7718–0.7977) ms; counted 0.5945 (0.5222–0.7513) ms; trial 0.7642 (0.7373–0.9131) ms
+  proof.legal.tree: production 14,423; counted 14,423; trial 14,423
+  proof.legal.distinct: production 435; counted 435; trial 435
+  meta.legal: production 4.335 (4.215–4.445) ms; counted 3.219 (2.83–5.243) ms; trial 5.037 (3.179–5.559) ms
+  kernel.legal: production 2.076 (2.06–2.125) ms; counted 1.472 (1.383–2.363) ms; trial 2.302 (1.668–2.377) ms
+  proof.keys.tree: production 3,997; counted 3,997; trial 3,997
+  proof.keys.distinct: production 451; counted 451; trial 451
+  meta.keys: production 2.385 (2.251–2.449) ms; counted 1.725 (1.623–2.461) ms; trial 2.465 (1.649–2.56) ms
+  kernel.keys: production 1.096 (1.043–1.104) ms; counted 0.8922 (0.7714–1.112) ms; trial 1.169 (1.066–1.342) ms
+  walk.mono.time: counted 14.12 (12.75–19.14) ms
+  walk.mono.goals: counted 33
+  walk.mono.closed: counted 1
+  walk.mono.goal.tree: counted 841
+  walk.mono.goal.distinct: counted 181
+  walk.good.time: counted 15.19 (14.37–24.71) ms
+  walk.good.goals: counted 49
+  walk.good.closed: counted 1
+  walk.good.goal.tree: counted 427
+  walk.good.goal.distinct: counted 183
+  walk.typed.time: counted 60 (54.82–92.62) ms
+  walk.typed.goals: counted 65
+  walk.typed.closed: counted 1
+  walk.typed.goal.tree: counted 433
+  walk.typed.goal.distinct: counted 189
+  walk.alts.time: counted 13.74 (9.364–18.76) ms
+  walk.alts.goals: counted 49
+  walk.alts.closed: counted 1
+  walk.alts.goal.tree: counted 435
+  walk.alts.goal.distinct: counted 182
+  walk.legal.time: counted 13.9 (13.41–24.24) ms
+  walk.legal.goals: counted 49
+  walk.legal.closed: counted 1
+  walk.legal.goal.tree: counted 435
+  walk.legal.goal.distinct: counted 190
+  walk.keys.time: counted 13.02 (11.73–21.33) ms
+  walk.keys.goals: counted 33
+  walk.keys.closed: counted 1
+  walk.keys.goal.tree: counted 433
+  walk.keys.goal.distinct: counted 188
+
+full 4
+  memory.before: production 1775 (1774–1776) MiB; counted 1776 (1775–1777) MiB; trial 1776 (1774–1777) MiB
+  command: production 1108 (888.2–1350) ms; counted 1144 (1002–1230) ms; trial 1285 (1057–1378) ms
+  memory.command: production 1809 (1804–1814) MiB; counted 1809 (1808–1809) MiB; trial 1811 (1809–1812) MiB
+  lift.front: production 23.92 (17.44–24.38) ms; counted 15.93 (15.67–26.51) ms; trial 21.63 (14.53–22.28) ms
+  lift.write: production 4.588 (3.123–4.68) ms; counted 3.916 (2.765–4.478) ms; trial 3.792 (2.66–4.249) ms
+  lift.declare: production 84.84 (52.03–91.36) ms; counted 55.31 (53.56–88.06) ms; trial 74.95 (54.43–82.63) ms
+  lift.record: production 0.9272 (0.7262–0.9477) ms; counted 0.8358 (0.767–1.054) ms; trial 0.9481 (0.7118–1.016) ms
+  lift.mono: production 31.28 (28.45–32.65) ms; counted 20.03 (19.7–33.17) ms; trial 28.96 (20.88–30.97) ms
+  lift.good: production 35.47 (25.62–39.15) ms; counted 24.07 (23.26–38.05) ms; trial 35.24 (23.72–36.89) ms
+  lift.typed: production 905.2 (680.2–990.9) ms; counted 839.4 (742.9–1005) ms; trial 793.6 (679.2–1129) ms
+  lift.alts: production 19.3 (17–27.39) ms; counted 31.16 (27.07–45.08) ms; trial 32.78 (18.55–41.4) ms
+  lift.legal: production 20.06 (18.3–28.28) ms; counted 29.44 (21.86–49.23) ms; trial 35.09 (21.39–35.28) ms
+  lift.keys: production 23.44 (21.53–34.31) ms; counted 31.75 (21.31–56.41) ms; trial 38.59 (22.9–38.73) ms
+  walk.lemmas: production 0; counted 0; trial 0
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 0
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 395; counted 395; trial 395
+  program.distinct: production 171; counted 171; trial 171
+  proof.mono.tree: production 2,495; counted 2,495; trial 2,495
+  proof.mono.distinct: production 319; counted 319; trial 319
+  meta.mono: production 2.061 (2.025–3.011) ms; counted 3.134 (2.008–4.648) ms; trial 3.811 (2.218–4.445) ms
+  kernel.mono: production 1.042 (0.848–1.117) ms; counted 1.15 (0.7436–1.377) ms; trial 1.278 (0.9119–1.317) ms
+  proof.good.tree: production 5,265; counted 5,265; trial 5,265
+  proof.good.distinct: production 459; counted 459; trial 459
+  meta.good: production 3.08 (3.043–4.111) ms; counted 4.486 (2.811–7.855) ms; trial 5.063 (2.903–5.693) ms
+  kernel.good: production 1.518 (1.492–2.223) ms; counted 2.535 (1.603–4.295) ms; trial 2.537 (1.7–2.925) ms
+  proof.typed.tree: production 2,233; counted 2,233; trial 2,233
+  proof.typed.distinct: production 402; counted 402; trial 402
+  meta.typed: production 11.02 (10.75–17.62) ms; counted 17.08 (10.68–29.25) ms; trial 19.51 (13.32–22.26) ms
+  kernel.typed: production 5.183 (5.046–8.18) ms; counted 10.34 (5.291–10.63) ms; trial 8.443 (7.85–9.891) ms
+  proof.alts.tree: production 1,943; counted 1,943; trial 1,943
+  proof.alts.distinct: production 280; counted 280; trial 280
+  meta.alts: production 1.347 (1.225–2.023) ms; counted 2.119 (1.244–3.099) ms; trial 1.842 (1.297–2.214) ms
+  kernel.alts: production 0.5149 (0.4869–0.7778) ms; counted 0.7377 (0.4805–1.205) ms; trial 0.6922 (0.4931–0.8534) ms
+  proof.legal.tree: production 5,517; counted 5,517; trial 5,517
+  proof.legal.distinct: production 388; counted 388; trial 388
+  meta.legal: production 2.572 (2.472–3.875) ms; counted 3.886 (2.518–7.485) ms; trial 3.882 (3.847–4.594) ms
+  kernel.legal: production 1.656 (1.253–1.889) ms; counted 1.878 (1.224–3.387) ms; trial 1.827 (1.326–1.943) ms
+  proof.keys.tree: production 1,709; counted 1,709; trial 1,709
+  proof.keys.distinct: production 315; counted 315; trial 315
+  meta.keys: production 1.491 (1.366–2.124) ms; counted 2.853 (1.375–3.803) ms; trial 2.045 (1.545–2.34) ms
+  kernel.keys: production 0.7113 (0.6331–0.9542) ms; counted 0.9411 (0.6346–2.46) ms; trial 0.8923 (0.7305–1.432) ms
+  walk.mono.time: counted 9.904 (9.412–17.13) ms
+  walk.mono.goals: counted 31
+  walk.mono.closed: counted 1
+  walk.mono.goal.tree: counted 789
+  walk.mono.goal.distinct: counted 171
+  walk.good.time: counted 12.86 (12.36–23.86) ms
+  walk.good.goals: counted 46
+  walk.good.closed: counted 1
+  walk.good.goal.tree: counted 401
+  walk.good.goal.distinct: counted 173
+  walk.typed.time: counted 46.66 (45.22–48.03) ms
+  walk.typed.goals: counted 61
+  walk.typed.closed: counted 1
+  walk.typed.goal.tree: counted 407
+  walk.typed.goal.distinct: counted 179
+  walk.alts.time: counted 16.26 (13.96–22.98) ms
+  walk.alts.goals: counted 46
+  walk.alts.closed: counted 1
+  walk.alts.goal.tree: counted 409
+  walk.alts.goal.distinct: counted 172
+  walk.legal.time: counted 19.26 (12.88–33.26) ms
+  walk.legal.goals: counted 46
+  walk.legal.closed: counted 1
+  walk.legal.goal.tree: counted 409
+  walk.legal.goal.distinct: counted 180
+  walk.keys.time: counted 15.54 (10.01–33.21) ms
+  walk.keys.goals: counted 31
+  walk.keys.closed: counted 1
+  walk.keys.goal.tree: counted 407
+  walk.keys.goal.distinct: counted 178
+
+full 5
+  memory.before: production 1775 (1774–1778) MiB; counted 1775 (1770–1778) MiB; trial 1775 (1775–1776) MiB
+  command: production 4436 (3169–5607) ms; counted 3671 (3363–4203) ms; trial 3708 (3690–4721) ms
+  memory.command: production 1832 (1829–1834) MiB; counted 1834 (1829–1836) MiB; trial 1833 (1830–1835) MiB
+  lift.front: production 29.55 (25.41–32.98) ms; counted 28.74 (26.62–41.1) ms; trial 35.76 (24.86–37.01) ms
+  lift.write: production 5.668 (3.861–7.184) ms; counted 4.804 (4.573–6.219) ms; trial 5.694 (4.215–5.926) ms
+  lift.declare: production 113.3 (96.42–144.4) ms; counted 109.5 (108.1–159.8) ms; trial 150.6 (99.87–153.1) ms
+  lift.record: production 0.8566 (0.8074–0.9969) ms; counted 1.076 (0.9268–1.169) ms; trial 1.075 (0.8775–1.098) ms
+  lift.mono: production 41.08 (34.53–49.03) ms; counted 53.24 (39.76–56.07) ms; trial 48.14 (32.06–48.41) ms
+  lift.good: production 54 (37.22–60.39) ms; counted 61.16 (44.56–68.69) ms; trial 56.86 (37.23–60.21) ms
+  lift.typed: production 4061 (2914–4104) ms; counted 3454 (3113–3848) ms; trial 3340 (3246–4082) ms
+  lift.alts: production 36.59 (26.36–41.94) ms; counted 38.08 (27.23–47.89) ms; trial 30.96 (30.51–43.18) ms
+  lift.legal: production 46.55 (30.55–49.51) ms; counted 48.2 (33.3–58.16) ms; trial 50.91 (33.04–51.85) ms
+  lift.keys: production 46.14 (34.32–49.99) ms; counted 49.77 (37.57–57.99) ms; trial 51.64 (40.41–53.98) ms
+  walk.lemmas: production 0; counted 0; trial 0
+  walk.frames: production 0; counted 0; trial 0
+  walk.reused: production 0; counted 0; trial 0
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 0; trial 0
+  program.tree: production 811; counted 811; trial 811
+  program.distinct: production 332; counted 332; trial 332
+  proof.mono.tree: production 6,559; counted 6,559; trial 6,559
+  proof.mono.distinct: production 608; counted 608; trial 608
+  meta.mono: production 5.118 (3.427–6.299) ms; counted 5.864 (5.105–7.09) ms; trial 5.205 (4.085–5.853) ms
+  kernel.mono: production 1.725 (1.274–2.032) ms; counted 2.028 (1.978–2.379) ms; trial 2.015 (1.483–2.195) ms
+  proof.good.tree: production 13,681; counted 13,681; trial 13,681
+  proof.good.distinct: production 911; counted 911; trial 911
+  meta.good: production 6.814 (5.056–7.878) ms; counted 9.052 (7.536–11.43) ms; trial 9.012 (6.115–9.122) ms
+  kernel.good: production 3.64 (2.868–3.863) ms; counted 4.855 (4.772–5.084) ms; trial 4.241 (3.197–4.517) ms
+  proof.typed.tree: production 5,305; counted 5,305; trial 5,305
+  proof.typed.distinct: production 770; counted 770; trial 770
+  meta.typed: production 43.43 (33.08–46.54) ms; counted 54.32 (48.48–54.58) ms; trial 45.52 (32.72–50.65) ms
+  kernel.typed: production 23.99 (16.11–26.79) ms; counted 26.79 (21.72–32.8) ms; trial 25.78 (17.28–29.22) ms
+  proof.alts.tree: production 4,695; counted 4,695; trial 4,695
+  proof.alts.distinct: production 536; counted 536; trial 536
+  meta.alts: production 3.27 (2.263–3.32) ms; counted 3.795 (2.534–4.253) ms; trial 3.61 (2.444–3.98) ms
+  kernel.alts: production 1.185 (0.7797–1.479) ms; counted 1.349 (0.9506–1.442) ms; trial 1.352 (0.859–1.388) ms
+  proof.legal.tree: production 14,189; counted 14,189; trial 14,189
+  proof.legal.distinct: production 748; counted 748; trial 748
+  meta.legal: production 6.88 (4.811–12.82) ms; counted 7.172 (5.221–8.673) ms; trial 7.671 (5.466–8.856) ms
+  kernel.legal: production 3.03 (2.175–3.66) ms; counted 3.321 (2.341–3.993) ms; trial 3.166 (2.199–3.682) ms
+  proof.keys.tree: production 4,205; counted 4,205; trial 4,205
+  proof.keys.distinct: production 576; counted 576; trial 576
+  meta.keys: production 3.058 (2.449–3.902) ms; counted 3.833 (2.892–3.936) ms; trial 3.765 (2.535–4.137) ms
+  kernel.keys: production 1.297 (1.055–1.677) ms; counted 1.666 (1.218–1.715) ms; trial 1.617 (1.107–1.739) ms
+  walk.mono.time: counted 33.6 (23.31–36.77) ms
+  walk.mono.goals: counted 63
+  walk.mono.closed: counted 1
+  walk.mono.goal.tree: counted 1,621
+  walk.mono.goal.distinct: counted 331
+  walk.good.time: counted 40.58 (26.93–45.76) ms
+  walk.good.goals: counted 94
+  walk.good.closed: counted 1
+  walk.good.goal.tree: counted 817
+  walk.good.goal.distinct: counted 333
+  walk.typed.time: counted 152.5 (126.6–194.6) ms
+  walk.typed.goals: counted 125
+  walk.typed.closed: counted 1
+  walk.typed.goal.tree: counted 823
+  walk.typed.goal.distinct: counted 339
+  walk.alts.time: counted 22.7 (15.62–29.89) ms
+  walk.alts.goals: counted 94
+  walk.alts.closed: counted 1
+  walk.alts.goal.tree: counted 825
+  walk.alts.goal.distinct: counted 332
+  walk.legal.time: counted 33.57 (22.92–43.14) ms
+  walk.legal.goals: counted 94
+  walk.legal.closed: counted 1
+  walk.legal.goal.tree: counted 825
+  walk.legal.goal.distinct: counted 340
+  walk.keys.time: counted 30.4 (22.54–36.9) ms
+  walk.keys.goals: counted 63
+  walk.keys.closed: counted 1
+  walk.keys.goal.tree: counted 823
+  walk.keys.goal.distinct: counted 338
+
+call 8
+  memory.before: production 1774 (1773–1776) MiB; counted 1774 (1773–1776) MiB; trial 1775 (1762–1777) MiB
+  command: production 995.7 (986.7–1047) ms; counted 1433 (934.4–1567) ms; trial 492.6 (466.4–656.4) ms
+  memory.command: production 1805 (1805–1807) MiB; counted 1805 (1805–1809) MiB; trial 1798 (1784–1799) MiB
+  lift.front: production 10.39 (9.501–10.9) ms; counted 15.56 (9.44–15.59) ms; trial 10.02 (9.56–15.13) ms
+  lift.write: production 2.899 (2.736–3.506) ms; counted 4.335 (2.58–4.553) ms; trial 3.247 (2.652–5.362) ms
+  lift.declare: production 35.26 (30.98–36.98) ms; counted 50.45 (32.56–53.28) ms; trial 36.69 (34.97–40.89) ms
+  lift.record: production 0.7635 (0.6613–0.9298) ms; counted 0.9815 (0.7296–1.052) ms; trial 0.7969 (0.7154–0.902) ms
+  lift.mono: production 161.8 (143.3–201.2) ms; counted 251.3 (154.5–253.4) ms; trial 27.41 (24.81–31.94) ms
+  lift.good: production 162.4 (101.3–176) ms; counted 182.9 (113.2–193) ms; trial 38.61 (36.31–51) ms
+  lift.typed: production 140.6 (128.6–161.2) ms; counted 220.5 (143.6–229) ms; trial 121.8 (112.7–194.1) ms
+  lift.alts: production 90.45 (82.33–132.1) ms; counted 150.5 (140.1–178) ms; trial 99.1 (89.16–144.1) ms
+  lift.legal: production 92.74 (90.1–139.9) ms; counted 175.3 (149.2–177.7) ms; trial 109.5 (95.05–158.7) ms
+  lift.keys: production 343.4 (311–442.5) ms; counted 490.7 (420.7–511.4) ms; trial 36.18 (28.15–53.47) ms
+  walk.lemmas: production 0; counted 0; trial 20
+  walk.frames: production 0; counted 0; trial 1
+  walk.reused: production 0; counted 128; trial 15
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 3; trial 3
+  program.tree: production 227; counted 227; trial 227
+  program.distinct: production 104; counted 104; trial 104
+  proof.mono.tree: production 70,495; counted 70,495; trial 933
+  proof.mono.distinct: production 212; counted 212; trial 248
+  meta.mono: production 10.27 (8.975–13.87) ms; counted 15.01 (14.66–15.93) ms; trial 2.428 (1.665–3.736) ms
+  kernel.mono: production 1.626 (1.382–1.885) ms; counted 2.265 (2.103–2.871) ms; trial 1.047 (0.7844–1.086) ms
+  proof.good.tree: production 96,881; counted 96,881; trial 1,870
+  proof.good.distinct: production 330; counted 330; trial 336
+  meta.good: production 57.57 (40.04–59.76) ms; counted 70.25 (62.17–71.32) ms; trial 3.306 (2.369–3.945) ms
+  kernel.good: production 2.596 (1.924–2.847) ms; counted 3.144 (2.583–3.169) ms; trial 1.485 (1.022–1.878) ms
+  refused.typed: production 1; counted 1; trial 1
+  refused.alts: production 1; counted 1; trial 1
+  refused.legal: production 1; counted 1; trial 1
+  proof.keys.tree: production 48,429; counted 48,429; trial 1,115
+  proof.keys.distinct: production 225; counted 225; trial 361
+  meta.keys: production 39.96 (28.88–41.1) ms; counted 47.91 (39.45–48.16) ms; trial 2.469 (1.791–2.963) ms
+  kernel.keys: production 2.729 (1.915–2.832) ms; counted 2.865 (2.631–3.226) ms; trial 1.084 (0.7839–1.254) ms
+  walk.mono.time: counted 230.7 (138.3–230.9) ms; trial 13.76 (10.75–15.31) ms
+  walk.mono.goals: counted 383; trial 31
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 10,709; trial 453
+  walk.mono.goal.distinct: counted 123; trial 107
+  walk.good.time: counted 161.3 (98.49–171.5) ms; trial 24.47 (22.31–32.97) ms
+  walk.good.goals: counted 382; trial 37
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 5,361; trial 233
+  walk.good.goal.distinct: counted 101; trial 105
+  walk.typed.time: counted 42.8 (29.06–45.67) ms; trial 4.125 (3.145–5.013) ms
+  walk.typed.goals: counted 22; trial 2
+  walk.typed.closed: counted 0; trial 0
+  walk.typed.goal.tree: counted 5,367; trial 239
+  walk.typed.goal.distinct: counted 107; trial 111
+  walk.alts.time: counted 8.515 (7.78–11.06) ms; trial 2.075 (1.788–2.15) ms
+  walk.alts.goals: counted 15; trial 2
+  walk.alts.closed: counted 0; trial 0
+  walk.alts.goal.tree: counted 5,369; trial 241
+  walk.alts.goal.distinct: counted 100; trial 104
+  walk.legal.time: counted 14.49 (12.67–16.1) ms; trial 2.713 (2.555–3.582) ms
+  walk.legal.goals: counted 15; trial 2
+  walk.legal.closed: counted 0; trial 0
+  walk.legal.goal.tree: counted 5,369; trial 241
+  walk.legal.goal.distinct: counted 108; trial 112
+  walk.keys.time: counted 456.3 (389.4–476) ms; trial 17.67 (13.83–28.83) ms
+  walk.keys.goals: counted 383; trial 34
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 5,367; trial 239
+  walk.keys.goal.distinct: counted 106; trial 110
+
+call 10
+  memory.before: production 1774 (1773–1776) MiB; counted 1775 (1774–1776) MiB; trial 1774 (1772–1779) MiB
+  command: production 3440 (3194–4731) ms; counted 3505 (3106–4592) ms; trial 1240 (1220–1781) ms
+  memory.command: production 1846 (1846–1854) MiB; counted 1848 (1847–1850) MiB; trial 1801 (1798–1802) MiB
+  lift.front: production 12.52 (10.76–12.75) ms; counted 15.27 (13.1–15.63) ms; trial 17.03 (12.96–17.12) ms
+  lift.write: production 3.807 (3.03–5.323) ms; counted 4.005 (3.805–4.06) ms; trial 4.339 (4.194–4.548) ms
+  lift.declare: production 41.67 (40.3–47.36) ms; counted 52.96 (38.43–56.45) ms; trial 60.15 (47.85–60.42) ms
+  lift.record: production 0.7535 (0.7133–0.8424) ms; counted 0.915 (0.7588–0.9799) ms; trial 0.9757 (0.7376–1.006) ms
+  lift.mono: production 619.4 (564.6–740.4) ms; counted 807.7 (592.7–856.3) ms; trial 39.88 (30.64–40.27) ms
+  lift.good: production 453.8 (430–472.2) ms; counted 642.1 (429.8–701.9) ms; trial 65.54 (54.12–65.8) ms
+  lift.typed: production 348.9 (333.4–451.6) ms; counted 389.8 (364–561.1) ms; trial 530.6 (401.8–544.8) ms
+  lift.alts: production 383.8 (313–459.7) ms; counted 336.7 (333.9–465.2) ms; trial 470.3 (298.1–507.9) ms
+  lift.legal: production 426.2 (301.1–456.4) ms; counted 464.9 (406.8–488.1) ms; trial 487.6 (428.4–518.3) ms
+  lift.keys: production 1735 (1352–1837) ms; counted 1603 (1469–1864) ms; trial 49.45 (42.89–49.93) ms
+  walk.lemmas: production 0; counted 0; trial 26
+  walk.frames: production 0; counted 0; trial 1
+  walk.reused: production 0; counted 512; trial 19
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 3; trial 3
+  program.tree: production 285; counted 285; trial 285
+  program.distinct: production 126; counted 126; trial 126
+  proof.mono.tree: production 367,711; counted 367,711; trial 1,169
+  proof.mono.distinct: production 256; counted 256; trial 298
+  meta.mono: production 150.9 (94.09–159.7) ms; counted 103.7 (92.66–156.2) ms; trial 3.077 (2.276–3.897) ms
+  kernel.mono: production 7.078 (4.537–8.344) ms; counted 5.1 (4.825–7.615) ms; trial 1.241 (0.9511–1.566) ms
+  proof.good.tree: production 508,017; counted 508,017; trial 2,382
+  proof.good.distinct: production 453; counted 453; trial 410
+  meta.good: production 944 (893.7–1175) ms; counted 789.9 (759.9–1009) ms; trial 4.224 (2.809–5.586) ms
+  kernel.good: production 7.244 (6.164–9.341) ms; counted 6.966 (6.694–8.364) ms; trial 1.667 (1.23–2.234) ms
+  refused.typed: production 1; counted 1; trial 1
+  refused.alts: production 1; counted 1; trial 1
+  refused.legal: production 1; counted 1; trial 1
+  proof.keys.tree: production 236,589; counted 236,589; trial 1,353
+  proof.keys.distinct: production 267; counted 267; trial 425
+  meta.keys: production 467.1 (404.8–617.8) ms; counted 421.3 (402.8–490.9) ms; trial 3.372 (2.78–3.658) ms
+  kernel.keys: production 10.04 (8.635–17.12) ms; counted 8.972 (8.74–10.54) ms; trial 1.352 (0.9958–1.377) ms
+  walk.mono.time: counted 771.6 (564–817.6) ms; trial 22.16 (16.61–22.18) ms
+  walk.mono.goals: counted 1,535; trial 39
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 42,965; trial 569
+  walk.mono.goal.distinct: counted 149; trial 127
+  walk.good.time: counted 597.8 (389.8–650.4) ms; trial 46.19 (37.85–46.25) ms
+  walk.good.goals: counted 1,534; trial 47
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 21,489; trial 291
+  walk.good.goal.distinct: counted 121; trial 125
+  walk.typed.time: counted 42.83 (42.58–54.6) ms; trial 4.631 (4.121–5.485) ms
+  walk.typed.goals: counted 28; trial 2
+  walk.typed.closed: counted 0; trial 0
+  walk.typed.goal.tree: counted 21,495; trial 297
+  walk.typed.goal.distinct: counted 127; trial 131
+  walk.alts.time: counted 7.198 (6.163–9.161) ms; trial 1.854 (1.632–2.243) ms
+  walk.alts.goals: counted 19; trial 2
+  walk.alts.closed: counted 0; trial 0
+  walk.alts.goal.tree: counted 21,497; trial 299
+  walk.alts.goal.distinct: counted 120; trial 124
+  walk.legal.time: counted 16.58 (15.4–16.7) ms; trial 3.728 (2.886–4.36) ms
+  walk.legal.goals: counted 19; trial 2
+  walk.legal.closed: counted 0; trial 0
+  walk.legal.goal.tree: counted 21,497; trial 299
+  walk.legal.goal.distinct: counted 128; trial 132
+  walk.keys.time: counted 1530 (1390–1754) ms; trial 27.73 (24.85–28.4) ms
+  walk.keys.goals: counted 1,535; trial 42
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 21,495; trial 297
+  walk.keys.goal.distinct: counted 126; trial 130
+
+call 12
+  memory.before: production 1773 (1768–1774) MiB; counted 1774 (1772–1775) MiB; trial 1774 (1773–1779) MiB
+  command: production 1.378e+04 (1.133e+04–1.382e+04) ms; counted 1.242e+04 (1.215e+04–1.718e+04) ms; trial 1750 (1062–1921) ms
+  memory.command: production 2022 (2017–2026) MiB; counted 2030 (2029–2032) MiB; trial 1801 (1800–1803) MiB
+  lift.front: production 20.36 (13.33–20.37) ms; counted 16.07 (12.24–22.36) ms; trial 16.95 (13.12–20.86) ms
+  lift.write: production 4.001 (3.212–4.798) ms; counted 3.65 (2.972–4.794) ms; trial 3.437 (3.154–5.395) ms
+  lift.declare: production 65.68 (45.63–73.35) ms; counted 48.29 (47.21–70.52) ms; trial 42.3 (41.24–71.35) ms
+  lift.record: production 1.081 (0.9354–1.365) ms; counted 0.8229 (0.8002–1.075) ms; trial 0.7552 (0.679–0.9831) ms
+  lift.mono: production 2911 (2267–4073) ms; counted 3486 (2569–4026) ms; trial 32.88 (27.04–48.42) ms
+  lift.good: production 2461 (1760–2812) ms; counted 2064 (1890–2479) ms; trial 59.04 (47.36–77.9) ms
+  lift.typed: production 423.3 (344.7–560.7) ms; counted 495.4 (488.8–543.7) ms; trial 380.6 (320.4–579.3) ms
+  lift.alts: production 398.9 (317.5–441.5) ms; counted 440.7 (368.3–442.8) ms; trial 318.1 (284.3–509.6) ms
+  lift.legal: production 365.6 (294.4–390.4) ms; counted 382.4 (330.5–445.6) ms; trial 341.5 (300.4–489.3) ms
+  lift.keys: production 6778 (5691–6795) ms; counted 7353 (7090–8110) ms; trial 41.44 (40.13–41.47) ms
+  walk.lemmas: production 0; counted 0; trial 32
+  walk.frames: production 0; counted 0; trial 1
+  walk.reused: production 0; counted 2,048; trial 23
+  walk.copied: production 0; counted 0; trial 0
+  walk.returned: production 0; counted 3; trial 3
+  program.tree: production 343; counted 343; trial 343
+  program.distinct: production 148; counted 148; trial 148
+  proof.mono.tree: production 1,814,623; counted 1,814,623; trial 1,405
+  proof.mono.distinct: production 300; counted 300; trial 348
+  meta.mono: production 2358 (1726–2524) ms; counted 1669 (1529–2370) ms; trial 2.856 (2.643–3.06) ms
+  kernel.mono: production 33.36 (23.14–41.36) ms; counted 31.76 (25.83–39.09) ms; trial 1.239 (1.143–1.895) ms
+  proof.good.tree: production 2,515,057; counted 2,515,057; trial 2,894
+  proof.good.distinct: production 596; counted 596; trial 484
+  meta.good: production 2.477e+04 (2.094e+04–2.487e+04) ms; counted 2.048e+04 (1.945e+04–2.71e+04) ms; trial 4.123 (3.976–4.415) ms
+  kernel.good: production 49.73 (28.53–52.19) ms; counted 50.42 (37.24–54.81) ms; trial 1.771 (1.657–3.112) ms
+  refused.typed: production 1; counted 1; trial 1
+  refused.alts: production 1; counted 1; trial 1
+  refused.legal: production 1; counted 1; trial 1
+  proof.keys.tree: production 1,118,253; counted 1,118,253; trial 1,591
+  proof.keys.distinct: production 309; counted 309; trial 489
+  meta.keys: production 1.782e+04 (1.104e+04–1.832e+04) ms; counted 1.269e+04 (1.035e+04–1.728e+04) ms; trial 2.978 (2.501–3.447) ms
+  kernel.keys: production 61.97 (48.96–69.91) ms; counted 70.6 (45.72–76.08) ms; trial 1.169 (1.012–1.523) ms
+  walk.mono.time: counted 3382 (2461–3866) ms; trial 18.57 (14.96–28.48) ms
+  walk.mono.goals: counted 6,143; trial 47
+  walk.mono.closed: counted 1; trial 1
+  walk.mono.goal.tree: counted 171,989; trial 685
+  walk.mono.goal.distinct: counted 175; trial 147
+  walk.good.time: counted 1935 (1763–2281) ms; trial 43.92 (34.6–57.32) ms
+  walk.good.goals: counted 6,142; trial 57
+  walk.good.closed: counted 1; trial 1
+  walk.good.goal.tree: counted 86,001; trial 349
+  walk.good.goal.distinct: counted 141; trial 145
+  walk.typed.time: counted 68.3 (47.1–68.38) ms; trial 4.521 (3.36–5.029) ms
+  walk.typed.goals: counted 34; trial 2
+  walk.typed.closed: counted 0; trial 0
+  walk.typed.goal.tree: counted 86,007; trial 355
+  walk.typed.goal.distinct: counted 147; trial 151
+  walk.alts.time: counted 9.849 (7.99–10.15) ms; trial 1.525 (1.338–1.994) ms
+  walk.alts.goals: counted 23; trial 2
+  walk.alts.closed: counted 0; trial 0
+  walk.alts.goal.tree: counted 86,009; trial 357
+  walk.alts.goal.distinct: counted 140; trial 144
+  walk.legal.time: counted 14.69 (12.67–15.86) ms; trial 2.756 (2.649–3.73) ms
+  walk.legal.goals: counted 23; trial 2
+  walk.legal.closed: counted 0; trial 0
+  walk.legal.goal.tree: counted 86,009; trial 357
+  walk.legal.goal.distinct: counted 148; trial 152
+  walk.keys.time: counted 6895 (6622–7641) ms; trial 23.73 (22.99–24.21) ms
+  walk.keys.goals: counted 6,143; trial 50
+  walk.keys.closed: counted 1; trial 1
+  walk.keys.goal.tree: counted 86,007; trial 355
+  walk.keys.goal.distinct: counted 146; trial 150
+
+share 16
+  memory.before: trial 1755 (1755–1755) MiB
+  command: trial 1889 (1889–1889) ms
+  memory.command: trial 1791 (1791–1791) MiB
+  lift.front: trial 17.09 (17.09–17.09) ms
+  lift.write: trial 3.53 (3.53–3.53) ms
+  lift.declare: trial 67.32 (67.32–67.32) ms
+  lift.record: trial 1.114 (1.114–1.114) ms
+  lift.mono: trial 59.66 (59.66–59.66) ms
+  lift.good: trial 93.69 (93.69–93.69) ms
+  lift.typed: trial 1105 (1105–1105) ms
+  lift.alts: trial 41.21 (41.21–41.21) ms
+  lift.legal: trial 103.2 (103.2–103.2) ms
+  lift.keys: trial 58.63 (58.63–58.63) ms
+  walk.mono.time: trial 39.26 (39.26–39.26) ms
+  walk.mono.goals: trial 64
+  walk.mono.closed: trial 1
+  walk.mono.goal.tree: trial 937
+  walk.mono.goal.distinct: trial 185
+  walk.good.time: trial 75.14 (75.14–75.14) ms
+  walk.good.goals: trial 80
+  walk.good.closed: trial 1
+  walk.good.goal.tree: trial 475
+  walk.good.goal.distinct: trial 187
+  walk.typed.time: trial 77.92 (77.92–77.92) ms
+  walk.typed.goals: trial 96
+  walk.typed.closed: trial 1
+  walk.typed.goal.tree: trial 481
+  walk.typed.goal.distinct: trial 193
+  walk.alts.time: trial 25.77 (25.77–25.77) ms
+  walk.alts.goals: trial 80
+  walk.alts.closed: trial 1
+  walk.alts.goal.tree: trial 483
+  walk.alts.goal.distinct: trial 186
+  walk.legal.time: trial 88.55 (88.55–88.55) ms
+  walk.legal.goals: trial 80
+  walk.legal.closed: trial 1
+  walk.legal.goal.tree: trial 483
+  walk.legal.goal.distinct: trial 194
+  walk.keys.time: trial 39.72 (39.72–39.72) ms
+  walk.keys.goals: trial 66
+  walk.keys.closed: trial 1
+  walk.keys.goal.tree: trial 481
+  walk.keys.goal.distinct: trial 192
+  walk.lemmas: trial 90
+  walk.frames: trial 0
+  walk.reused: trial 90
+  walk.copied: trial 0
+  walk.returned: trial 0
+  program.tree: trial 469
+  program.distinct: trial 195
+  proof.mono.tree: trial 1,923
+  proof.mono.distinct: trial 455
+  meta.mono: trial 5.252 (5.252–5.252) ms
+  kernel.mono: trial 1.523 (1.523–1.523) ms
+  proof.good.tree: trial 4,030
+  proof.good.distinct: trial 649
+  meta.good: trial 5.697 (5.697–5.697) ms
+  kernel.good: trial 2.183 (2.183–2.183) ms
+  proof.typed.tree: trial 2,206
+  proof.typed.distinct: trial 467
+  meta.typed: trial 13.72 (13.72–13.72) ms
+  kernel.typed: trial 6.536 (6.536–6.536) ms
+  proof.alts.tree: trial 1,808
+  proof.alts.distinct: trial 338
+  meta.alts: trial 2.179 (2.179–2.179) ms
+  kernel.alts: trial 0.8693 (0.8693–0.8693) ms
+  proof.legal.tree: trial 4,904
+  proof.legal.distinct: trial 535
+  meta.legal: trial 4.418 (4.418–4.418) ms
+  kernel.legal: trial 1.73 (1.73–1.73) ms
+  proof.keys.tree: trial 1,544
+  proof.keys.distinct: trial 509
+  meta.keys: trial 2.453 (2.453–2.453) ms
+  kernel.keys: trial 1.136 (1.136–1.136) ms
+
+share 24
+  memory.before: trial 1772 (1772–1772) MiB
+  command: trial 2991 (2991–2991) ms
+  memory.command: trial 1819 (1819–1819) MiB
+  lift.front: trial 35.79 (35.79–35.79) ms
+  lift.write: trial 6.599 (6.599–6.599) ms
+  lift.declare: trial 114.1 (114.1–114.1) ms
+  lift.record: trial 0.8606 (0.8606–0.8606) ms
+  lift.mono: trial 70.8 (70.8–70.8) ms
+  lift.good: trial 163.7 (163.7–163.7) ms
+  lift.typed: trial 2110 (2110–2110) ms
+  lift.alts: trial 67.66 (67.66–67.66) ms
+  lift.legal: trial 164 (164–164) ms
+  lift.keys: trial 96.19 (96.19–96.19) ms
+  walk.mono.time: trial 50.15 (50.15–50.15) ms
+  walk.mono.goals: trial 96
+  walk.mono.closed: trial 1
+  walk.mono.goal.tree: trial 1,401
+  walk.mono.goal.distinct: trial 265
+  walk.good.time: trial 142.1 (142.1–142.1) ms
+  walk.good.goals: trial 120
+  walk.good.closed: trial 1
+  walk.good.goal.tree: trial 707
+  walk.good.goal.distinct: trial 267
+  walk.typed.time: trial 213.9 (213.9–213.9) ms
+  walk.typed.goals: trial 144
+  walk.typed.closed: trial 1
+  walk.typed.goal.tree: trial 713
+  walk.typed.goal.distinct: trial 273
+  walk.alts.time: trial 50.06 (50.06–50.06) ms
+  walk.alts.goals: trial 120
+  walk.alts.closed: trial 1
+  walk.alts.goal.tree: trial 715
+  walk.alts.goal.distinct: trial 266
+  walk.legal.time: trial 146.6 (146.6–146.6) ms
+  walk.legal.goals: trial 120
+  walk.legal.closed: trial 1
+  walk.legal.goal.tree: trial 715
+  walk.legal.goal.distinct: trial 274
+  walk.keys.time: trial 74.36 (74.36–74.36) ms
+  walk.keys.goals: trial 98
+  walk.keys.closed: trial 1
+  walk.keys.goal.tree: trial 713
+  walk.keys.goal.distinct: trial 272
+  walk.lemmas: trial 138
+  walk.frames: trial 0
+  walk.reused: trial 138
+  walk.copied: trial 0
+  walk.returned: trial 0
+  program.tree: trial 701
+  program.distinct: trial 283
+  proof.mono.tree: trial 2,867
+  proof.mono.distinct: trial 655
+  meta.mono: trial 8.291 (8.291–8.291) ms
+  kernel.mono: trial 3.633 (3.633–3.633) ms
+  proof.good.tree: trial 6,078
+  proof.good.distinct: trial 945
+  meta.good: trial 11.88 (11.88–11.88) ms
+  kernel.good: trial 5.82 (5.82–5.82) ms
+  proof.typed.tree: trial 3,294
+  proof.typed.distinct: trial 667
+  meta.typed: trial 39.53 (39.53–39.53) ms
+  kernel.typed: trial 21.95 (21.95–21.95) ms
+  proof.alts.tree: trial 2,688
+  proof.alts.distinct: trial 482
+  meta.alts: trial 5.233 (5.233–5.233) ms
+  kernel.alts: trial 1.939 (1.939–1.939) ms
+  proof.legal.tree: trial 7,400
+  proof.legal.distinct: trial 767
+  meta.legal: trial 11.99 (11.99–11.99) ms
+  kernel.legal: trial 4.15 (4.15–4.15) ms
+  proof.keys.tree: trial 2,264
+  proof.keys.distinct: trial 725
+  meta.keys: trial 5.255 (5.255–5.255) ms
+  kernel.keys: trial 2.756 (2.756–2.756) ms
+
+share 32
+  memory.before: trial 1770 (1770–1770) MiB
+  command: trial 4863 (4863–4863) ms
+  memory.command: trial 1833 (1833–1833) MiB
+  lift.front: trial 27.3 (27.3–27.3) ms
+  lift.write: trial 6.04 (6.04–6.04) ms
+  lift.declare: trial 111.9 (111.9–111.9) ms
+  lift.record: trial 0.9548 (0.9548–0.9548) ms
+  lift.mono: trial 76.08 (76.08–76.08) ms
+  lift.good: trial 164.8 (164.8–164.8) ms
+  lift.typed: trial 3559 (3559–3559) ms
+  lift.alts: trial 73.23 (73.23–73.23) ms
+  lift.legal: trial 243.9 (243.9–243.9) ms
+  lift.keys: trial 115.6 (115.6–115.6) ms
+  walk.mono.time: trial 57.11 (57.11–57.11) ms
+  walk.mono.goals: trial 128
+  walk.mono.closed: trial 1
+  walk.mono.goal.tree: trial 1,865
+  walk.mono.goal.distinct: trial 345
+  walk.good.time: trial 145.5 (145.5–145.5) ms
+  walk.good.goals: trial 160
+  walk.good.closed: trial 1
+  walk.good.goal.tree: trial 939
+  walk.good.goal.distinct: trial 347
+  walk.typed.time: trial 208.6 (208.6–208.6) ms
+  walk.typed.goals: trial 192
+  walk.typed.closed: trial 1
+  walk.typed.goal.tree: trial 945
+  walk.typed.goal.distinct: trial 353
+  walk.alts.time: trial 55.89 (55.89–55.89) ms
+  walk.alts.goals: trial 160
+  walk.alts.closed: trial 1
+  walk.alts.goal.tree: trial 947
+  walk.alts.goal.distinct: trial 346
+  walk.legal.time: trial 224.9 (224.9–224.9) ms
+  walk.legal.goals: trial 160
+  walk.legal.closed: trial 1
+  walk.legal.goal.tree: trial 947
+  walk.legal.goal.distinct: trial 354
+  walk.keys.time: trial 95.41 (95.41–95.41) ms
+  walk.keys.goals: trial 130
+  walk.keys.closed: trial 1
+  walk.keys.goal.tree: trial 945
+  walk.keys.goal.distinct: trial 352
+  walk.lemmas: trial 186
+  walk.frames: trial 0
+  walk.reused: trial 186
+  walk.copied: trial 0
+  walk.returned: trial 0
+  program.tree: trial 933
+  program.distinct: trial 371
+  proof.mono.tree: trial 3,811
+  proof.mono.distinct: trial 855
+  meta.mono: trial 7.887 (7.887–7.887) ms
+  kernel.mono: trial 3.191 (3.191–3.191) ms
+  proof.good.tree: trial 8,126
+  proof.good.distinct: trial 1,241
+  meta.good: trial 10.8 (10.8–10.8) ms
+  kernel.good: trial 5.533 (5.533–5.533) ms
+  proof.typed.tree: trial 4,382
+  proof.typed.distinct: trial 867
+  meta.typed: trial 38.78 (38.78–38.78) ms
+  kernel.typed: trial 20.64 (20.64–20.64) ms
+  proof.alts.tree: trial 3,568
+  proof.alts.distinct: trial 626
+  meta.alts: trial 4.651 (4.651–4.651) ms
+  kernel.alts: trial 1.883 (1.883–1.883) ms
+  proof.legal.tree: trial 9,896
+  proof.legal.distinct: trial 999
+  meta.legal: trial 8.519 (8.519–8.519) ms
+  kernel.legal: trial 4.279 (4.279–4.279) ms
+  proof.keys.tree: trial 2,984
+  proof.keys.distinct: trial 941
+  meta.keys: trial 4.832 (4.832–4.832) ms
+  kernel.keys: trial 2.157 (2.157–2.157) ms
+
+share 16
+  timeout: production 3e+05 (3e+05–3e+05) ms
