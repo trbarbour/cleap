@@ -327,6 +327,9 @@ import Cleap.Bridge.REP10Exact
 import Cleap.Bridge.REP13Rename
 import Cleap.Bridge.REP19Label
 import Cleap.Bridge.REP19Solver
+import Cleap.Bridge.REP22Alias
+import Cleap.Bridge.REP22Drop
+import Cleap.Bridge.REP22Search
 import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
@@ -528,6 +531,9 @@ import Cleap.Tests.REP17Constructor
 import Cleap.Tests.REP18Open
 import Cleap.Tests.REP19Label
 import Cleap.Tests.REP20Mix
+import Cleap.Tests.REP21Calls
+import Cleap.Tests.REP22Alias
+import Cleap.Tests.REP23Separate
 import Cleap.Tests.REP24Worlds
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
