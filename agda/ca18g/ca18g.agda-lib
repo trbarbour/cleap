@@ -1,0 +1,4 @@
+name: cleap-agda-ca18g
+include: ../src ../clients .
+depend: cubical
+flags: -W error

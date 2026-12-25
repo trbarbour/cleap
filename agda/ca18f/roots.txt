@@ -1,0 +1,7 @@
+clients/CA18F/Machine.agda
+clients/CA18F/Replies.agda
+clients/CA18F/Same.agda
+clients/CA18F/Parts.agda
+clients/CA18F/Atomic.agda
+clients/CA18F/Labels.agda
+clients/CA18F/Controls.agda

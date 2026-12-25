@@ -1,0 +1,9 @@
+# Step CA18G. ../gate.py explains the kinds.
+driver	ca18g/Main.agda	--cubical-compatible	CA18G.Program as a program; what is timed
+driver	ca18g/Marked.agda	--cubical-compatible	the same, and it counts calls and notes live bytes where rounds meet; what ca18g/run.py looks into
+library	ca18g/ca18g.agda-lib	name: cleap-agda-ca18g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA18G/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA18G/Program.agda	--safe --cubical-compatible	runs the engines of CA14G, CA17C and CA17D, which force their state; what ca18g/run.py measures
+core-root	clients/CA18G/Workloads.agda	--safe --cubical-compatible
+refused	test/refused/CA18G/BelowTheWidth.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18G/FirstTailOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,6 @@
+valgrind --tool=cachegrind --cache-sim=yes, on the timed program. Instructions executed; simulated misses of the first-level data cache
+request | instructions | misses
+wav 4 6 96 64 0 100 | 474,928,905 | 9,526,437
+wav 4 6 96 64 63 100 | 474,951,691 | 996,222
+kav 4 6 96 0 0 100 | 474,258,926 | 878,020
+kav 4 6 96 0 63 100 | 474,282,047 | 874,925

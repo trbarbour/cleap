@@ -1,0 +1,9 @@
+clients/CA18B/Numbers.agda
+clients/CA18B/Syntax.agda
+clients/CA18B/Hints.agda
+clients/CA18B/Justified.agda
+clients/CA18B/Pruned.agda
+clients/CA18B/Payment.agda
+clients/CA18B/Fee.agda
+clients/CA18B/Forgiving.agda
+clients/CA18B/Controls.agda

@@ -33,6 +33,7 @@ import sys
 import tempfile
 import threading
 import time
+import unittest.mock
 import zipfile
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, fields, replace
@@ -270,9 +271,9 @@ def race(command: list[str], early: Path, store: Path, outputs: Path, poll: floa
     store.parent.mkdir(parents=True, exist_ok=True)
     os.rename(arrived, store)
     second = Build(command, store)
-    status, verdict_s = second.end(), whole()
+    status, second_s, verdict_s = second.end(), second.seconds(), whole()     # before the deletion, which takes its time
     shutil.rmtree(early, ignore_errors=True)
-    return Told("used", seen, first_s, second.seconds(), built_first, second.built, status, verdict_s)
+    return Told("used", seen, first_s, second_s, built_first, second.built, status, verdict_s)
 
 
 def summary(t: Told) -> str:
@@ -379,6 +380,14 @@ def self_test() -> int:
         assert one(30, finder(0, False), "zipped").outcome == "used"
         t = one(30, finder(0, False), head_start=1.0)
         assert (t.outcome, t.first_s, t.built_first) == ("used", 0.0, 0), "a store that is there first needs no ordinary build"
+        delete = shutil.rmtree
+
+        def slowly(path: Path, ignore_errors: bool = False) -> None:
+            time.sleep(1.0 if path.name == "early" else 0.0)
+            delete(path, ignore_errors=ignore_errors)
+        with unittest.mock.patch.object(shutil, "rmtree", slowly):
+            t = one(30, finder(0, False), head_start=1.0)
+        assert t.outcome == "used" and t.second_s < 1.0, f"the deletion counted as building (PR 647's first run): {t}"
         assert one(0.3, finder(0, False), slow=30).outcome == "late"
         assert "of this very tree" in summary(t) and not t.fetch.why
         t = one(30, finder(0, False, why="its tree differs"))
