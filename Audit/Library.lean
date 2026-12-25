@@ -317,6 +317,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP14Subst, "renaming and substitution for the language of step C6, without capture (step REP14)"),
     (`Cleap.Bridge.REP15Cond, "a generated `match` on a bit as a consumer of its condition, and the translation with it (step REP15)"),
     (`Cleap.Bridge.REP15Name, "which generated function a claim about a conditional names, read without reduction (step REP15)"),
+    (`Cleap.Bridge.REP16Nested, "which constructor demands of a nested product can be deleted, and the tight tests that decide every client (step REP16)"),
     (`Cleap.Bridge.REP17Constructor, "a generated `match` that uses neither field, as step REP9's constructor test, with a supplied table of places (step REP17)"),
     (`Cleap.Bridge.REP18Envs, "one environment, a coin at a place of its own, decides every environment and client of an open piece (step REP18)"),
     (`Cleap.Bridge.REP18Fresh, "a piece in its environment and with a coin of its own for its free name, step by step (step REP18)"),

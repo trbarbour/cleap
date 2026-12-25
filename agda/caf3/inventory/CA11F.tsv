@@ -1,0 +1,18 @@
+# Step CA11F. ../gate.py explains the kinds.
+driver	ca11f/Main.agda	--cubical-compatible	CA11F.Program as a program
+library	ca11f/ca11f.agda-lib	name: cleap-agda-ca11f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA11F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA11F/Labelled.agda	--safe --cubical-compatible
+core-root	clients/CA11F/Linked.agda	--safe --cubical-compatible
+core-root	clients/CA11F/Machine.agda	--safe --cubical-compatible
+core-root	clients/CA11F/Meaning.agda	--safe --cubical-compatible
+support-root	clients/CA11F/Program.agda	--safe --cubical-compatible	forces the number of slices and the most items pending; what ca11f/resume.py measures
+core-root	clients/CA11F/Session.agda	--safe --cubical-compatible
+core-root	clients/CA11F/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA11F/AbsentAtPause.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11F/LeakedDecisions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11F/OpenQuota.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11F/OtherOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11F/PauseIsNotCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11F/PausedIsNotFinished.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11F/RefuelledItem.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,4 @@
+# Step REP16 (doc/TASK-LEAN-PARALLEL-501.md): which constructor demands a nested product needs.
+Cleap/Bridge/REP16Nested.lean
+Cleap/Tests/REP16Cases.lean
+Cleap/Tests/REP16Needed.lean
