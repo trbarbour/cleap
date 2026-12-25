@@ -1,0 +1,15 @@
+# Step M24 (doc/TASK-LEAN-PARALLEL-501.md): the measurement of candidates seen early, outside the build. `run.sh` says how to use it.
+name = "M24Measure"
+defaultTargets = ["m24"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m24"
+root = "Measure"
