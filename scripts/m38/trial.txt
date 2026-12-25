@@ -1,0 +1,17 @@
+#logic_neg_confirm Cleap.Bridge.M38Client.tight: Cleap.Bridge.M38Client.tight.none: there is no result at this input
+evidence: M19Cert.Evidence.guards (rounded (-1))
+The kernel checked the evidence, and no search. That the table's reply holds this evidence is not claimed, nor which other rules apply
+#logic_neg_confirm Cleap.Bridge.M23Client.oddRest: Cleap.Bridge.M23Client.oddRest.not0: the value `Cleap.Source.Val.ofNat
+  0` is no result at this input
+evidence: M19Cert.Evidence.value M23Tests.even
+The kernel checked the evidence, and no search. That the table's reply holds this evidence is not claimed, nor which other rules apply
+scripts/m38/Trial.lean:18:0: error: #logic_neg_confirm: this evidence is refused: it doesn't check for this request
+Other evidence may exist
+scripts/m38/Trial.lean:19:0: error: #logic_neg_confirm: this evidence is refused: it doesn't check for this request
+Other evidence may exist
+scripts/m38/Trial.lean:20:0: error: #logic_neg_confirm: this evidence is refused: it is about one value, and the request is about every value
+Other evidence may exist
+tight.none : M19Cert.AbsentBy tight.negTable tight.input.env tight.negQuery.body
+  (M19Cert.Evidence.guards (rounded (-1)))
+'Cleap.Bridge.M38Client.tight.none' depends on axioms: [propext, Quot.sound]
+'Cleap.Bridge.M23Client.oddRest.not0' depends on axioms: [propext, Quot.sound]
