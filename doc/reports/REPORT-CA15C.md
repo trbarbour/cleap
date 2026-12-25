@@ -141,4 +141,10 @@ Two faults were put into `Owing` on a copy: hiding forgot what was owed, and a s
 4. **Leave `Entailing`, `Listing` and `Counting` out** until a client needs one. Completeness, entailment and listing have two instances each, and counting has one.
 5. **Keep the signature private for now.** Three solvers over one kind of element don't show that it fits arithmetic or terms.
 
-The next decision is for the joint review: whether refinable answers and pruning can be written against this client interface, or need more of the store. No decision of Tim's is needed for this step to land.
+**The next decision, for the joint review:** can the other CA15 steps use this client interface, or do they need more of the store?
+
+- **Refinable answers (CA15D)** go on with an open answer, which this client never does.
+- **Pruning (CA15E)** needs the evidence that `refuted` carries, and not only the client's `no`.
+- **Enumeration for fixed draws (CA15A)** needs more than these laws in any case, namely each occurrence, and the order for the whole outcome (§4).
+
+No decision of Tim's is needed for this step to land.
