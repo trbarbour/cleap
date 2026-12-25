@@ -405,6 +405,8 @@ import Cleap.Bridge.V31Templates
 import Cleap.Bridge.V31Tests
 import Cleap.Bridge.V31Texts
 import Cleap.Bridge.V31Write
+import Cleap.Bridge.V32Inspect
+import Cleap.Bridge.V32Spine
 import Cleap.Bridge.V33Before
 import Cleap.Bridge.V33Statement
 import Cleap.Bridge.V33Tests
@@ -538,6 +540,9 @@ import Cleap.Tests.SumTo
 import Cleap.Tests.Surface
 import Cleap.Tests.TraceCount
 import Cleap.Tests.TraceReader
+import Cleap.Tests.V32Attacks
+import Cleap.Tests.V32ViewLocal
+import Cleap.Tests.V32ViewPlain
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
