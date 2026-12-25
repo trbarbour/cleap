@@ -271,6 +271,8 @@ import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M40Point
 import Cleap.Bridge.M40Tests
+import Cleap.Bridge.M41Pair
+import Cleap.Bridge.M41Tests
 import Cleap.Bridge.M42Tests
 import Cleap.Bridge.M42Thin
 import Cleap.Bridge.M44Scale
