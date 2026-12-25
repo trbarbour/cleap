@@ -6,9 +6,7 @@
 # It enters the pinned toolchain and works on a copy.
 #   1. For each module of clients/CA10A, a fresh dependency graph: the project's modules that it reaches must be those
 #      in closures.txt, each with the core's options and no others.
-#   2. The same after a trial extraction, on a second copy: the three definitions of Kics.Runtime that `Answers` needs
-#      go to a module of their own, and so does the part of CA9C.Observers about lists. This isn't proposed as a change here; the report says what it would buy.
-#   3. The program is compiled. Its answers must be those in expected.txt, which was written by hand, and the
+#   2. The program is compiled. Its answers must be those in expected.txt, which was written by hand, and the
 #      modules generated for the consumer alone must be those in generated.txt.
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
@@ -36,28 +34,8 @@ reached() {
   echo "$1:" $(cat "$1.reached")
 }
 
-mkdir "$tmp/plain" "$tmp/extracted"
+mkdir "$tmp/plain"
 cp -r "$here/src" "$here/clients" "$here/ca10a" "$here/cleap-agda.agda-lib" "$tmp/plain/"
-cp -r "$here/src" "$here/clients" "$here/cleap-agda.agda-lib" "$tmp/extracted/"
-
-extraction() {
-  cd "$tmp/extracted"
-  runtime=src/Kics/Runtime.agda
-  { echo "$core"; printf 'module Kics.Outcome where\nopen import Kics.Base\n\n'
-    sed -n -e '/^data Status/,/^$/p' -e '/^record Outcome/,/^$/p' -e '/^Exhausted :/,/^$/p' $runtime; } > src/Kics/Outcome.agda
-  sed -i -e '/^data Status/,/^$/d' -e '/^record Outcome/,/^$/d' -e '/^Exhausted :/,/^$/d' -e 's/^open import Kics\.Bag$/&\nopen import Kics.Outcome public/' $runtime
-  sed -i 's/^open import Kics\.Runtime/open import Kics.Outcome/' clients/CA10A/{Answers,Provider,Consumer,Scores}.agda
-  # And the part of CA9C.Observers that is about lists alone, for the client that scores.
-  observers=clients/CA9C/Observers.agda
-  { echo "$core"; printf 'module CA9C.Lists where\nopen import Kics.Base\nopen import Kics.Bag\nTrue : Bool → Set\nTrue true = ⊤\nTrue false = ⊥\n\n'
-    sed -n '/^record Monoid/,/^-- As sets/p' $observers | sed '$d'; } > clients/CA9C/Lists.agda
-  sed -i 's/^open import CA9C\.Observers/open import CA9C.Lists/' clients/CA10A/Scores.agda
-  for m in Answers Provider Consumer Scores; do reached "CA10A.$m"; done > "$tmp/extracted.txt"
-  diff "$here/ca10a/extracted.txt" "$tmp/extracted.txt" || fail "the modules reached after the extraction aren't those of extracted.txt"
-  reached CA10A.FromSearch > /dev/null || fail "the search's adapter isn't accepted after the extraction"
-  echo "ca10a: after the trial extraction Answers, Provider, Consumer and Scores reach no search, and the search's adapter is still accepted"
-}
-extraction & trial=$!     # a process of its own, so its directory and its failure are too
 
 cd "$tmp/plain"
 for m in Answers Provider Consumer Scores FromSource FromSearch Examples Controls Served; do reached "CA10A.$m"; done > "$tmp/closures.txt"
@@ -79,4 +57,3 @@ done < expected.txt
 echo "ca10a: compiled, and $(wc -l < expected.txt) answers as expected"
 echo "ca10a: generated for the whole program: $(generated out | wc -l) modules of the project"
 [ -z "$(generated out | grep -E '^(Cubical|Univalence)')" ] || fail "a Cubical module is compiled"
-wait "$trial" || fail "the trial extraction failed"

@@ -1,0 +1,11 @@
+# Step CA11G. ../gate.py explains the kinds.
+core-root	clients/CA11G/Boundary.agda	--safe --cubical-compatible
+core-root	clients/CA11G/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA11G/Match.agda	--safe --cubical-compatible
+core-root	clients/CA11G/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA11G/Source.agda	--safe --cubical-compatible
+refused	test/refused/CA11G/AsksNothing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11G/OtherArm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11G/SplitCoin.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11G/StrictBinder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11G/WholeObserver.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -234,6 +234,11 @@ import Cleap.Bridge.M24Tests
 import Cleap.Bridge.M25Box
 import Cleap.Bridge.M25Client
 import Cleap.Bridge.M25Tests
+import Cleap.Bridge.M26Answer
+import Cleap.Bridge.M26Boxes
+import Cleap.Bridge.M26Tests
+import Cleap.Bridge.M27Both
+import Cleap.Bridge.M27Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
@@ -427,6 +432,9 @@ import Cleap.Bridge.V33Statement
 import Cleap.Bridge.V33Tests
 import Cleap.Bridge.V34Matrix
 import Cleap.Bridge.V34Unit
+import Cleap.Bridge.V35Reads
+import Cleap.Bridge.V35Record
+import Cleap.Bridge.V35Unit
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client
@@ -517,8 +525,13 @@ import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP15Cond
+import Cleap.Tests.REP16Cases
+import Cleap.Tests.REP16Needed
+import Cleap.Tests.REP17Constructor
+import Cleap.Tests.REP18Open
 import Cleap.Tests.REP19Label
 import Cleap.Tests.REP22Alias
+import Cleap.Tests.REP20Mix
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
@@ -569,6 +582,8 @@ import Cleap.Tests.V34Limits
 import Cleap.Tests.V34Scope
 import Cleap.Tests.V34Spelling
 import Cleap.Tests.V34Unfolding
+import Cleap.Tests.V35Retry
+import Cleap.Tests.V35Scope
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests

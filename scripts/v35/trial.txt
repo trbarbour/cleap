@@ -1,0 +1,46 @@
+== the class's lemma (V24Checker.UnitClass.obligation): rows that change
+- implicit:  List.filter | made | 0 1r 2r | fits | same | lemma
+- implicit:  honest | made | 0 1r 2r | fits | same | lemma
++ implicit:  List.filter | made | 0 1r 2r | fits | same | accepted
++ implicit:  honest | made | 0 1r 2r | fits | same | accepted
+- implicit:  wrong theorem | made | 0 1r 2r | fits | same | lemma
++ implicit:  wrong theorem | made | 0 1r 2r | fits | same | theorem
+- instances:  List.filter | made | 0 1r 2r | fits | same | lemma
+- instances:  honest | made | 0 1r 2r | fits | same | lemma
++ instances:  List.filter | made | 0 1r 2r | fits | same | accepted
++ instances:  honest | made | 0 1r 2r | fits | same | accepted
+- instances:  wrong theorem | made | 0 1r 2r | fits | same | lemma
++ instances:  wrong theorem | made | 0 1r 2r | fits | same | theorem
+- reducible:  List.filter | made | ? ?r ?r | fits | same | lemma
+- reducible:  honest | made | ? ?r ?r | fits | same | lemma
++ reducible:  List.filter | made | ? ?r ?r | fits | same | sites
++ reducible:  honest | made | ? ?r ?r | fits | same | sites
+- reducible:  wrong theorem | made | ? ?r ?r | fits | same | lemma
++ reducible:  wrong theorem | made | ? ?r ?r | fits | same | sites
+== the level's type (V24Decide.misfit?): rows that change
+- implicit:  named | made | 0 1r 2r | types | same | types
++ implicit:  named | made | 0 1r 2r | withheld: outside the class: Application type mismatch: The argument | same | withheld: outside the class: Application type mismatch: The argument
+- implicit:  quiet call | made | 0 0 1r 2r | types | text | types
++ implicit:  quiet call | made | 0 0 1r 2r | withheld: outside the class: Application type mismatch: The argument | text | withheld: outside the class: Application type mismatch: The argument
+- instances:  named | made | 0 1r 2r | types | same | types
++ instances:  named | made | 0 1r 2r | withheld: outside the class: Application type mismatch: The argument | same | withheld: outside the class: Application type mismatch: The argument
+- instances:  quiet call | made | 0 0 1r 2r | types | text | types
++ instances:  quiet call | made | 0 0 1r 2r | withheld: outside the class: Application type mismatch: The argument | text | withheld: outside the class: Application type mismatch: The argument
+- reducible:  named | made | ? ?r ?r | types | same | types
++ reducible:  named | made | ? ?r ?r | withheld: outside the class: Application type mismatch: The argument | same | withheld: outside the class: Application type mismatch: The argument
+- reducible:  quiet call | made | ? ? ?r ?r | types | text | types
++ reducible:  quiet call | made | ? ? ?r ?r | withheld: outside the class: Application type mismatch: The argument | text | withheld: outside the class: Application type mismatch: The argument
+- none:  List.filter | made | ? ?r ?r | types | same | types
+- none:  honest | made | ? ?r ?r | types | same | types
+- none:  named | made | ? ?r ?r | types | same | types
+- none:  wrong theorem | made | ? ?r ?r | types | same | types
+- none:  duplicated arm | made | ? ?r ?r | types | text | types
+- none:  quiet call | made | ? ? ?r ?r | types | text | types
+- none:  choice run twice | made | ? ?r ?r | types | text | types
++ none:  List.filter | made | ? ?r ?r | withheld: outside the class: Application type mismatch: The argument | same | withheld: outside the class: Application type mismatch: The argument
++ none:  honest | made | ? ?r ?r | reading | same | reading
++ none:  named | made | ? ?r ?r | withheld: outside the class: Application type mismatch: The argument | same | withheld: outside the class: Application type mismatch: The argument
++ none:  wrong theorem | made | ? ?r ?r | reading | same | reading
++ none:  duplicated arm | made | ? ?r ?r | reading | text | reading
++ none:  quiet call | made | ? ? ?r ?r | withheld: outside the class: Application type mismatch: The argument | text | withheld: outside the class: Application type mismatch: The argument
++ none:  choice run twice | made | ? ?r ?r | reading | text | reading

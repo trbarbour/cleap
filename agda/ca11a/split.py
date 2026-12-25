@@ -12,6 +12,9 @@ check covers agda/clients/CA11A and agda/test/refused/CA11A only.
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11a/split.py copy <directory>'   a new copy of agda/ with the patch, for
                                                                               the study's other scripts
 
+The patch is in the study since step CA11J, so this runs at the commit before it, 3f7ca768 (doc/trace/CA11J.md). On a later
+tree it stops and says that the patch doesn't fit. What `check` says of the source is a part of agda/scripts/check.sh now.
+
 Needs `agda` of the study's pin and `patch` on the PATH. Nothing in the checkout is changed.
 """
 import csv

@@ -2,6 +2,8 @@
 
 24 December 2026 · Claude for Timothy Barbour · Brief [CA12F](../TASK-AGDA-AFTER-488.md#ca12f) · Trace [CA12F](../trace/CA12F.md) · Base `358a91a` · Sources [`agda/clients/CA12F/`](../../agda/clients/CA12F)
 
+> **Since then** ([CA11J](../trace/CA11J.md), change 6): sections 6 and 8 are carried out. The rule is `Link.Spine`, the library's `derive` uses it, and `derive-any` and the refusal `LibraryArity` are gone. `Kics.Examples` has a call with three arguments, so `Coverage` now refuses both faults of section 4. The text below describes the step as it was at its own commit.
+
 ## 1. Answer
 
 **Yes. One inductive rule covers calls with any number of arguments, and the unchanged generator already meets it.** [`Spine`](../../agda/clients/CA12F/Spine.agda) has two constructors, for no arguments and for one more. `call-of` turns a spine and the callee's translation into the translation of the call. The rules of `Link.Places` for none, one and two arguments are its first three cases, with the same types.
@@ -37,7 +39,7 @@ The generator gives a call at the supply `s` two parts: `left s` to the callee a
 
 The programs are in [`Programs`](../../agda/clients/CA12F/Programs.agda). `four` takes a pair in its third slot and makes a choice of its own. Two open callers permute their variables and nest a call of `three` inside one of `four`. The answers in [`Cases`](../../agda/clients/CA12F/Cases.agda) were worked out by hand and agree with the source meaning and with the search. For two of the lists I read the order on the source side off its output, and not the answers. The ignored last argument is a failure in both `unusedFailure` programs, and no answer is lost.
 
-`turned-by-hand` uses the rule directly. The other proofs come from [`derive-any`](../../agda/clients/CA12F/Derive.agda), a private macro that proposes a derivation for Agda to check. [`Matched`](../../agda/clients/CA12F/Matched.agda) adds a match on the middle one of three arguments, proved by the existing rule for recursion.
+`turned-by-hand` uses the rule directly. The other proofs come from [`derive-any`](https://github.com/trbarbour/cleap/blob/49ee5310f5fd90acdd223b390a6b99a1e9a74c0f/agda/clients/CA12F/Derive.agda), a private macro that proposes a derivation for Agda to check. [`Matched`](../../agda/clients/CA12F/Matched.agda) adds a match on the middle one of three arguments, proved by the existing rule for recursion.
 
 ## 4. The controls
 
