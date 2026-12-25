@@ -429,6 +429,9 @@ import Cleap.Bridge.V33Statement
 import Cleap.Bridge.V33Tests
 import Cleap.Bridge.V34Matrix
 import Cleap.Bridge.V34Unit
+import Cleap.Bridge.V35Reads
+import Cleap.Bridge.V35Record
+import Cleap.Bridge.V35Unit
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Client
@@ -576,6 +579,8 @@ import Cleap.Tests.V34Limits
 import Cleap.Tests.V34Scope
 import Cleap.Tests.V34Spelling
 import Cleap.Tests.V34Unfolding
+import Cleap.Tests.V35Retry
+import Cleap.Tests.V35Scope
 import Cleap.Tests.Witness
 import KicsLean
 import KicsLean.EqualityTests
