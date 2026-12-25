@@ -1,0 +1,20 @@
+# Step M32 (doc/TASK-LEAN-AFTER-562.md): what keeping checked rules costs and saves, outside the build. `run.sh` says how to use it.
+# `Search.lean` and `Recorded.lean` are made by `run.sh` from the landed scripts of steps M23 and M28, whose own `main` can't be imported.
+name = "M32Measure"
+defaultTargets = ["m32"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M32Lib"
+roots = ["Search", "Recorded"]
+
+[[lean_exe]]
+name = "m32"
+root = "Cost"

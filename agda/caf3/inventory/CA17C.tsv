@@ -1,0 +1,14 @@
+# Step CA17C. ../gate.py explains the kinds.
+driver	ca17c/Main.agda	--cubical-compatible	CA17C.Program as a program; what is timed
+driver	ca17c/Marked.agda	--cubical-compatible	the same, and it counts calls and notes live bytes where rounds meet; what ca17c/run.py looks into
+library	ca17c/ca17c.agda-lib	name: cleap-agda-ca17c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA17C/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA17C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA17C/Held.agda	--safe --cubical-compatible
+core-root	clients/CA17C/Pauses.agda	--safe --cubical-compatible
+support-root	clients/CA17C/Program.agda	--safe --cubical-compatible	forces the state between slices, and the numbers of the loop; what ca17c/run.py measures
+core-root	clients/CA17C/Switch.agda	--safe --cubical-compatible
+refused	test/refused/CA17C/AboveNotEqual.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17C/MidwayRestart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17C/OnlyThreshold.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17C/OtherSeed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
