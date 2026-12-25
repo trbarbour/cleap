@@ -1,0 +1,4 @@
+# Step REP26 (doc/TASK-LEAN-AFTER-562.md, REP26): five generated observations of one closed pair of bits.
+Cleap/Bridge/REP26Marked.lean
+Cleap/Bridge/REP26Five.lean
+Cleap/Tests/REP26Five.lean
