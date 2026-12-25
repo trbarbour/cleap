@@ -33,6 +33,12 @@ write_tree() {  # the base tree: B reads A through a compile-time test; T import
 }
 
 export LAKE_ARTIFACT_CACHE=true
+# CB4: at every green run of this file, Lake's trace files give the live set of -o (scripts/lake_live.py, as CI calls it).
+trace_begin() { rm -f "$tmp/token"; python3 "$root/scripts/lake_live.py" begin "$tmp/token" --build "$pkg/.lake/build" || fail "CB4: begin"; }
+trace_same() {
+  local out; out=$(python3 "$root/scripts/lake_live.py" compare "$tmp/token" "$tmp/work" --build "$pkg/.lake/build")
+  grep -q '^live-sets: {"outcome": "same"' <<<"$out" || fail "CB4: the live sets differ: $out"
+}
 # One CI run against store $1, policy $2 (green: keep the store only when green; always: keep it anyway).
 # Sets VERDICT (green/red) and BUILT (modules compiled, not fetched).
 ci_run() {
@@ -40,6 +46,7 @@ ci_run() {
   rm -rf "$pkg/.lake" "$tmp/work"
   mkdir -p "$store"
   cp -r "$store" "$tmp/work"
+  trace_begin
   set +e
   (cd "$pkg" && LAKE_CACHE_DIR="$tmp/work" lake build --wfail -o "$tmp/live.jsonl") > "$tmp/out.txt" 2>&1
   local rc=$?
@@ -49,6 +56,7 @@ ci_run() {
     VERDICT=green
     python3 "$root/scripts/prune-lake-cache.py" "$tmp/work" "$tmp/live.jsonl" >/dev/null \
       || fail "the pruner refused a store a green build left"
+    trace_same
   else
     VERDICT=red
   fi
@@ -131,6 +139,7 @@ write_tree
 race_run() {  # $1 the early store to deliver; sets VERDICT, BUILT (by the second build) and TOLD
   rm -rf "$pkg/.lake" "$tmp/work" "$tmp/early"
   mkdir -p "$tmp/early/unpacking"
+  trace_begin
   cp -r "$1/." "$tmp/early/unpacking/"
   ( for _ in $(seq 600); do [ -e "$tmp/slow-began" ] && break; sleep 0.1; done
     mv "$tmp/early/unpacking" "$tmp/early/store" ) &
@@ -158,6 +167,7 @@ race_run "$SE"; expect "race: the early store wins" green 0
 [ "$TOLD" = used ] || fail "race: told $TOLD, expected used"
 [ -s "$tmp/live.jsonl" ] && python3 scripts/prune-lake-cache.py "$tmp/work" "$tmp/live.jsonl" >/dev/null \
   || fail "race: the store that is left can't be pruned to the last build's live set"
+trace_same
 # What the job then saves and publishes is what an ordinary build of this tree would: the same live set.
 touch "$tmp/fast"; rm -rf "$pkg/.lake"
 (cd "$pkg" && LAKE_CACHE_DIR="$tmp/work" lake build --wfail -o "$tmp/live2.jsonl") >/dev/null 2>&1 || fail "race: the store left"
@@ -205,4 +215,4 @@ ci_run "$SH" always
 [ "$VERDICT" = green ] \
   || fail "Lake no longer passes a stored module that warned (hazard gone): CI's save-on-green rule may be relaxed; update this test"
 
-echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact, a race with an early build, an executable: verdicts agree; save-on-green hazard present"
+echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact, a race with an early build, an executable: verdicts agree; Lake's trace files give the live set of -o at each; save-on-green hazard present"
