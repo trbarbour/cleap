@@ -317,6 +317,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP14Subst, "renaming and substitution for the language of step C6, without capture (step REP14)"),
     (`Cleap.Bridge.REP15Cond, "a generated `match` on a bit as a consumer of its condition, and the translation with it (step REP15)"),
     (`Cleap.Bridge.REP15Name, "which generated function a claim about a conditional names, read without reduction (step REP15)"),
+    (`Cleap.Bridge.REP24Count, "total assignments of a finite set of choices, the occurrences that stand for them and their values, counted apart (step REP24)"),
+    (`Cleap.Bridge.REP24Regions, "where a round of the search puts each valuation: an answer, a failure, a cut or a waiting path (step REP24)"),
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),

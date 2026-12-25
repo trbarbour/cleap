@@ -536,6 +536,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP14Cases, "step REP14: inserted programs computed: uses, shadowing, places, sharing as a counterexample, shifted identities"),
     (`Cleap.Tests.REP15Cond, "step REP15: generated conditionals against source terms, with exchanged arms, a strict one, a shared condition, and a function under another name"),
     (`Cleap.Tests.REP19Label, "step REP19: one finished branch with its log in two orders, and two maps with the same models, through the real leaf check"),
+    (`Cleap.Tests.REP24Worlds, "step REP24: assignments, occurrences and values on small generated queries, stopped rounds, and a control for each premise"),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
     (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
