@@ -1,39 +1,39 @@
-# scripts/i28/measure.py show RAW: medians of 3 processes (1 for calls 64 and calls 72), 24 December 2026
+# scripts/i28/measure.py show RAW: medians of 3 processes (1 for calls 72), 25 December 2026, with the options of lakefile.toml
 # heartbeats in the unit of maxHeartbeats
 | case | proof | outcome | construct ms | register ms | kernel ms | all ms | heartbeats | proof tree | distinct | other constants |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sites 4 | old | proved | 25 | 12 | 2 | 37 | 520 | 12813 | 1407 | 0 |
-| sites 4 | trial | proved | 7 | 7 | 2 | 14 | 173 | 519 | 121 | 0 |
-| sites 8 | old | proved | 59 | 26 | 5 | 85 | 963 | 22517 | 2037 | 0 |
-| sites 8 | trial | proved | 18 | 19 | 6 | 37 | 383 | 815 | 163 | 0 |
-| sites 16 | old | proved | 98 | 50 | 11 | 148 | 2370 | 48069 | 3589 | 0 |
-| sites 16 | trial | proved | 32 | 37 | 13 | 68 | 1056 | 1407 | 247 | 0 |
-| sites 32 | old | proved | 353 | 223 | 42 | 577 | 7622 | 123749 | 7845 | 0 |
-| sites 32 | trial | proved | 155 | 167 | 68 | 321 | 3422 | 2591 | 415 | 0 |
-| sites 64 | old | proved | 939 | 812 | 135 | 1746 | 30738 | 373413 | 20965 | 0 |
-| sites 64 | trial | proved | 417 | 498 | 211 | 916 | 12242 | 4959 | 751 | 0 |
-| calls 2 | old | proved | 71 | 13 | 3 | 83 | 565 | 16539 | 1352 | 11 |
-| calls 2 | trial | proved | 5 | 5 | 1 | 10 | 90 | 653 | 135 | 0 |
-| calls 4 | old | proved | 163 | 33 | 7 | 196 | 1217 | 40983 | 1972 | 19 |
-| calls 4 | trial | proved | 13 | 14 | 4 | 26 | 222 | 1065 | 177 | 0 |
-| calls 8 | old | proved | 554 | 58 | 11 | 609 | 3294 | 115071 | 3430 | 35 |
-| calls 8 | trial | proved | 22 | 31 | 9 | 54 | 720 | 1889 | 261 | 0 |
-| calls 16 | old | proved | 2010 | 190 | 46 | 2200 | 10910 | 364047 | 7309 | 67 |
-| calls 16 | trial | proved | 88 | 122 | 46 | 210 | 2657 | 3537 | 429 | 0 |
-| calls 32 | old | proved | 10823 | 886 | 138 | 11709 | 42874 | 1265199 | 18909 | 131 |
-| calls 32 | trial | proved | 322 | 387 | 136 | 701 | 10310 | 6833 | 765 | 0 |
-| calls 64 | old | proved | 88540 | 5320 | 764 | 93861 | 196438 | 4680303 | 57469 | 259 |
-| calls 64 | trial | proved | 1389 | 2342 | 831 | 3731 | 40785 | 13425 | 1437 | 0 |
-| calls 72 | old | exhausted | - | - | - | 110384 | 200000 | - | - | - |
-| calls 72 | trial | proved | 1889 | 2421 | 1366 | 4310 | 51558 | 15073 | 1612 | 0 |
-| chain 4 | old | proved | 123 | 22 | 5 | 145 | 1121 | 42307 | 2620 | 21 |
-| chain 4 | trial | proved | 8 | 9 | 3 | 17 | 172 | 2291 | 265 | 0 |
-| chain 8 | old | proved | 252 | 51 | 12 | 303 | 2131 | 119299 | 4508 | 37 |
-| chain 8 | trial | proved | 15 | 18 | 5 | 33 | 313 | 6951 | 495 | 0 |
-| chain 16 | old | proved | 439 | 87 | 20 | 522 | 4370 | 387139 | 8284 | 69 |
-| chain 16 | trial | proved | 24 | 33 | 9 | 56 | 634 | 27119 | 1099 | 0 |
-| chain 32 | old | proved | 922 | 189 | 42 | 1109 | 9840 | 1378243 | 15836 | 133 |
-| chain 32 | trial | proved | 51 | 82 | 23 | 133 | 1490 | 132351 | 2883 | 0 |
+| sites 4 | old | proved | 32 | 13 | 2 | 46 | 513 | 12813 | 1407 | 0 |
+| sites 4 | trial | proved | 6 | 7 | 2 | 13 | 170 | 519 | 121 | 0 |
+| sites 8 | old | proved | 41 | 19 | 4 | 61 | 947 | 22517 | 2037 | 0 |
+| sites 8 | trial | proved | 11 | 14 | 4 | 25 | 375 | 815 | 163 | 0 |
+| sites 16 | old | proved | 102 | 53 | 10 | 155 | 2326 | 48069 | 3589 | 0 |
+| sites 16 | trial | proved | 43 | 49 | 15 | 92 | 1037 | 1407 | 247 | 0 |
+| sites 32 | old | proved | 272 | 162 | 26 | 436 | 7475 | 123749 | 7845 | 0 |
+| sites 32 | trial | proved | 97 | 111 | 39 | 208 | 3368 | 2591 | 415 | 0 |
+| sites 64 | old | proved | 1347 | 1013 | 169 | 2360 | 30200 | 373413 | 20965 | 0 |
+| sites 64 | trial | proved | 532 | 612 | 241 | 1144 | 12063 | 4959 | 751 | 0 |
+| calls 2 | old | proved | 73 | 16 | 4 | 89 | 562 | 16539 | 1352 | 11 |
+| calls 2 | trial | proved | 6 | 6 | 2 | 12 | 82 | 561 | 124 | 0 |
+| calls 4 | old | proved | 160 | 30 | 6 | 190 | 1209 | 40983 | 1972 | 19 |
+| calls 4 | trial | proved | 11 | 12 | 3 | 23 | 213 | 973 | 166 | 0 |
+| calls 8 | old | proved | 462 | 65 | 13 | 527 | 3261 | 115071 | 3430 | 35 |
+| calls 8 | trial | proved | 22 | 28 | 9 | 50 | 706 | 1797 | 250 | 0 |
+| calls 16 | old | proved | 1638 | 157 | 30 | 1791 | 10782 | 364047 | 7309 | 67 |
+| calls 16 | trial | proved | 82 | 81 | 24 | 163 | 2629 | 3445 | 418 | 0 |
+| calls 32 | old | proved | 8574 | 827 | 137 | 9401 | 42354 | 1265199 | 18909 | 131 |
+| calls 32 | trial | proved | 319 | 336 | 128 | 656 | 10220 | 6741 | 754 | 0 |
+| calls 64 | old | proved | 56781 | 5597 | 646 | 62206 | 194352 | 4680303 | 57469 | 259 |
+| calls 64 | trial | proved | 1351 | 1842 | 731 | 3193 | 40416 | 13333 | 1426 | 0 |
+| calls 72 | old | exhausted | - | - | - | 72432 | 200002 | - | - | - |
+| calls 72 | trial | proved | 1699 | 1941 | 813 | 3641 | 51119 | 14981 | 1601 | 0 |
+| chain 4 | old | proved | 134 | 26 | 5 | 161 | 1117 | 42307 | 2620 | 21 |
+| chain 4 | trial | proved | 10 | 10 | 2 | 21 | 163 | 2145 | 254 | 0 |
+| chain 8 | old | proved | 243 | 51 | 11 | 294 | 2125 | 119299 | 4508 | 37 |
+| chain 8 | trial | proved | 17 | 20 | 5 | 39 | 303 | 6733 | 484 | 0 |
+| chain 16 | old | proved | 481 | 93 | 19 | 572 | 4355 | 387139 | 8284 | 69 |
+| chain 16 | trial | proved | 28 | 38 | 10 | 68 | 621 | 26757 | 1088 | 0 |
+| chain 32 | old | proved | 885 | 219 | 47 | 1089 | 9808 | 1378243 | 15836 | 133 |
+| chain 32 | trial | proved | 59 | 93 | 27 | 146 | 1470 | 131701 | 2872 | 0 |
 
 # scripts/i28/measure.py library RAW: one process
 1367 contexts; 4 aren't a table read at the reversed path: Cleap.Bridge.CapabilityRecordTests.lamQ2, Cleap.Bridge.PairGenTests.C4H, Cleap.Tests.REP10Branch, KicsLean.S9
@@ -44,26 +44,26 @@ old refused, trial proved: 47
 old refused, trial rejected: 221
 
 Both proved, with a theorem: 51; sums
-  construct ms: old 1041, trial 109
-  register ms: old 291, trial 159
-  kernel ms: old 70, trial 41
-  all ms: old 1336, trial 272
-  heartbeats: old 12429, trial 1947
+  construct ms: old 1012, trial 108
+  register ms: old 294, trial 159
+  kernel ms: old 70, trial 42
+  all ms: old 1310, trial 271
+  heartbeats: old 12261, trial 1947
   proof tree: old 222615, trial 10487
   distinct: old 36273, trial 3757
-  other constants: old 365, trial 0
+  other constants: old 319, trial 0
   slower in the trial: 0
   larger in the trial: 0 []
 
 Both proved, without: 1044; sums
-  construct ms: old 24258, trial 2230
-  register ms: old 6020, trial 3251
-  kernel ms: old 1443, trial 837
-  all ms: old 30358, trial 5559
-  heartbeats: old 249231, trial 40562
+  construct ms: old 23671, trial 2185
+  register ms: old 5845, trial 3192
+  kernel ms: old 1386, trial 833
+  all ms: old 29606, trial 5460
+  heartbeats: old 246492, trial 40561
   proof tree: old 4882420, trial 259104
   distinct: old 684838, trial 80776
-  other constants: old 8331, trial 0
+  other constants: old 7621, trial 0
   slower in the trial: 0
   larger in the trial: 0 []
 
