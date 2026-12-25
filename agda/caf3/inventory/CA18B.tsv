@@ -1,0 +1,14 @@
+# Step CA18B. ../gate.py explains the kinds.
+core-root	clients/CA18B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Fee.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Forgiving.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Hints.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Justified.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Numbers.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Payment.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Pruned.agda	--safe --cubical-compatible
+core-root	clients/CA18B/Syntax.agda	--safe --cubical-compatible
+refused	test/refused/CA18B/ForgivingGuard.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18B/MissingKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18B/MovedHint.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18B/StatusOfWalk.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
