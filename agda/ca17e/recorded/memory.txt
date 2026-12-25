@@ -1,0 +1,30 @@
+answers: 1404 runs printed what was expected
+Most live MB seen, from one run each that collects after every 64 KB: a lower bound
+
+As Agda compiles, with -O
+full, all | 11 | 13 | 15
+`take`, its list and then its status | 0.04 | 0.06 | 0.07
+the reader | 0.04 | 0.04 | 0.04
+the reader, and the status from the stream that was kept | 0.20 | 0.68 | 2.68
+full, half | 11 | 13 | 15
+`take`, its list and then its status | 0.04 | 0.04 | 0.04
+the reader | 0.04 | 0.04 | 0.04
+the reader, and the status from the stream that was kept | 0.12 | 0.36 | 1.37
+upTo, all | 500 | 1000 | 2000
+`take`, its list and then its status | 0.11 | 0.16 | 0.27
+the reader | 0.09 | 0.14 | 0.24
+the reader, and the status from the stream that was kept | 0.13 | 0.20 | 0.35
+triangle, all | 32 | 64 | 128
+`take`, its list and then its status | 0.13 | 0.30 | 1.01
+the reader | 0.11 | 0.28 | 0.98
+the reader, and the status from the stream that was kept | 0.16 | 0.41 | 1.41
+
+With -O0
+full, all | 11 | 13 | 15
+`take`, its list and then its status | 0.72 | 2.68 | 10.53
+the reader | 0.34 | 1.22 | 4.76
+the reader, and the status from the stream that was kept | 0.52 | 1.90 | 7.40
+full, half | 11 | 13 | 15
+`take`, its list and then its status | 0.39 | 1.38 | 5.30
+the reader | 0.19 | 0.63 | 2.40
+the reader, and the status from the stream that was kept | 0.36 | 1.25 | 4.78
