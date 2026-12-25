@@ -1,0 +1,2 @@
+# Step M42 (doc/TASK-LEAN-AFTER-625.md): rows that say nothing new are left out between eliminations, an experiment that no rule uses.
+Cleap/Bridge/M42Thin.lean

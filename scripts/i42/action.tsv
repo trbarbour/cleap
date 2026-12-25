@@ -1,0 +1,14 @@
+case	end	seconds	requests	bytes left	announced
+served	passed	0	1	1000	1
+refused twice, then served	passed	10	3	1000	1
+refused always	failed	25	5	0	0
+no answer	failed	925	5	0	0
+answered, then silent	failed	175	5	0	5
+silent once, then served	passed	35	2	1000	2
+half, then silent	failed	175	5	500	5
+crawls, a piece every 31 s	failed	175	5	10	5
+crawls, a piece every 29 s	stopped by the job's limit	1800	1	630	1
+slow, whole after 116 s	passed	116	1	1000	1
+cut off once, then served	passed	35	2	1000	2
+ends early, length not announced	failed	0	1	500	1
+wrong bytes once	failed	0	1	1000	1
