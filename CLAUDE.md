@@ -4,19 +4,18 @@ Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
-Keep the [#478 assignments](doc/STREAMS.md#lean-after-476) with their owners.
-Fill free slots from the [ten independent Lean briefs](doc/TASK-LEAN-PARALLEL-478.md)
-under the [dispatch plan](doc/STREAMS.md#independent-lean-work-during-ci).
-Use the specified landed baseline. No dependencies on pending heads.
-Coordinate benchmark slots across streams. I27 and I29 are offline only.
-Keep production and the integration procedure below unchanged.
-Keep [CA11, CAF3 and CAF4](doc/STREAMS.md#agda-after-ca10j) with their
-existing owners, including CI fixes and review. Keep upstream drafts unsent.
-Fill free slots from the [Agda dispatch plan](doc/STREAMS.md#independent-agda-work-during-ci).
-Use the [fixed #488 baseline and ownership rules](doc/TASK-AGDA-AFTER-488.md#start-now).
-No task relies on pending work. Keep core proofs compatible, trial shared
-changes on disposable copies and reserve timing slots across both hosts.
-The coordinator owns the later comparisons and inventory reconciliation.
+Keep existing Lean PRs and CI repairs with their owners. All ten #526
+assignments have PRs. Follow the [Lean dispatch plan](doc/STREAMS.md#lean-after-526)
+and [local briefs](doc/TASK-LEAN-AFTER-526.md) before starting more.
+Start I34 and M26 locally. Pace submissions by measured integration cost. Keep timing slots exclusive across streams.
+
+Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
+Prioritise the CA11J stack and the CA13 and CAF5 backlog. Offer only CA14A and
+CA14B to spare threads locally at #528. Park completed work without pushing.
+Use the [Agda dispatch plan](doc/STREAMS.md#agda-during-the-ca13-backlog) and
+[release checkpoints](doc/TASK-AGDA-AFTER-528.md#when-to-start) before submission
+or starting reserves. Coordinate capacity and timing across both streams.
+
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
 Keep experimental toolchains out of the production build. Tim decides changes

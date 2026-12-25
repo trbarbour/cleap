@@ -1,0 +1,3 @@
+# Step M19 (doc/TASK-LEAN-AFTER-476.md): what a certificate proves without the search, and the command that uses it.
+Cleap/Bridge/M19Cert.lean
+Cleap/Bridge/M19Confirm.lean
