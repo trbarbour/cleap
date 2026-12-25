@@ -7,12 +7,16 @@
 - **The order can't change an answer.** That is proved for any finders whose replies are checked (`inTurn_perm`). It changes only the evidence and the cost.
 - **The elimination of step M27 answered nothing that the finder of step M30 left open**, on all 10,378 requests. M30 answered 4,755 of them that the elimination left open. So asking the elimination second gained nothing here.
 - **Time doesn't separate the two orders.** The kernel's check of the evidence takes 10 to 40 ms at the median, and both searches take far less. Neither order was better by the fifth that the protocol asks for.
-- **Neither finder replaces today's command.** It answers 50 of the 216 checked-in client requests that both finders leave open, all outside their grammar. Inside it M30 answers all 148. They answer 28 of the 38 that it leaves open.
+- **Neither finder replaces today's command.** It answers 48 of the 216 checked-in client requests that both finders leave open, all outside their grammar. Inside it M30 answers all 148. The finder of step M30 answers 25 of the 37 that the command leaves open.
+- **A command that finds nothing is slow today.** The kernel then repeats the whole search: 16 s at the median on such requests of the sample, and up to 10 GB.
 - **I wrote step M27's finder, and the comparison favours the other one.** Requests, limits and the rule for the advice were committed before anything ran.
 
 ## 1. What is proved
 
 `M33First` puts today's command and both finders into one type. A `Reply` is "no" or "yes" with evidence that was checked on the original term, or a miss with its reasons.
+
+`table` in that module stands for the command. **The kernel confirms that it answers as the generated command does** on all 299 request lines of the client set, with each query's own hints or
+checker (`m33_command` in `scripts/m33`). Answers that a file supplies itself are left aside: three requests have one.
 
 | Statement | Meaning |
 | --- | --- |
@@ -50,7 +54,7 @@ The units can't be converted: a combination makes one row, and a simplex step ch
 | Permuted | 1,800 | 600 of the systems, with guards reversed, rotated, or unknowns reversed |
 | E | 562 | regression only, no part in the advice |
 
-**Representative requests are missing.** The client requests are examples and tests, which their authors chose. Of the 27 inside the grammar that the command leaves open, 10 come from files of the steps M13 to M25, which built such searches. 34 more request lines stand under a quantifier or use a local name, and were left out.
+**Representative requests are missing.** The client requests are examples and tests, which their authors chose. Of the 25 inside the grammar that the command leaves open, 9 come from files of the steps M13 to M25, which built such searches. 34 more request lines stand under a quantifier or use a local name, and were left out.
 
 ## 3. Answers
 
@@ -58,7 +62,7 @@ The units can't be converted: a combination makes one row, and a simplex step ch
 
 | Set | Today: no, yes, open | M27: no, open | M30: no, yes, open | Open for all three |
 | --- | ---: | ---: | ---: | ---: |
-| Client | 105, 73, 38 | 88, 128 | 99, 57, 60 | 10 |
+| Client | 104, 75, 37 | 88, 128 | 99, 57, 60 | 12 |
 | Narrow | 986, 1,976, 38 | 1,013, 1,987 | 1,020, 1,825, 155 | 4 |
 | Wide | 358, 257, 385 | 507, 493 | 670, 100, 230 | 61 |
 | Equalities | 1,661, 142, 197 | 1,721, 279 | 1,831, 128, 41 | 17 |
@@ -74,7 +78,7 @@ No two answers contradict each other, and all "neighbours" that are answered say
 
 | Set | "No sum" | In fact "yes" | In fact "no" | Unknown here |
 | --- | ---: | ---: | ---: | ---: |
-| Client | 72 | 52 | 16 | 4 |
+| Client | 72 | 54 | 14 | 4 |
 | Narrow | 1,987 | 1,976 | 7 | 4 |
 | Wide | 261 | 218 | 3 | 40 |
 | Equalities | 239 | 150 | 73 | 16 |
@@ -93,10 +97,10 @@ Of the wide requests 232 more met a limit, nearly always that of 500 combination
 
 | Set | Today | M27 | M30 | M27 then M30 | M30 then M27 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Client | 5, 6,710 | 12, 470 | 4, 45 | 14, 454 | 5, 80 |
-| Narrow | 4, 5,530 | 40, 421 | 5, 90 | 44, 457 | 5, 349 |
-| Wide | 10,200, 147,000 | 2,730, 14,100 | 88, 3,340 | 2,890, 16,300 | 76, 14,100 |
-| Equalities | 15, 60,700 | 102, 1,390 | 11, 210 | 104, 1,450 | 10, 417 |
+| Client | 3, 3,930 | 8, 299 | 3, 26 | 10, 308 | 3, 52 |
+| Narrow | 3, 4,890 | 33, 298 | 4, 72 | 39, 344 | 4, 277 |
+| Wide | 10,100, 152,000 | 2,870, 15,800 | 92, 3,770 | 3,120, 16,900 | 81, 14,400 |
+| Equalities | 10, 49,900 | 79, 1,040 | 9, 179 | 84, 1,060 | 8, 375 |
 
 M30 is the faster search by a factor of 3 to 31 at the median. In the order M30 then M27 the 99th percentile is mostly the elimination, which then runs only where it finds nothing.
 
@@ -115,44 +119,46 @@ M27's evidence is a little cheaper, by 1 to 8 ms at the median. The faster searc
 
 | Set | M27 then M30: median, 99% | M30 then M27: median, 99% |
 | --- | ---: | ---: |
-| Client | 12.0, 51 ms | 12.4, 51 ms |
+| Client | 11.9, 51 ms | 12.4, 51 ms |
 | Narrow | 15.2, 33 ms | 15.8, 33 ms |
-| Wide | 35.0, 94 ms | 38.7, 85 ms |
+| Wide | 35.1, 92 ms | 38.7, 85 ms |
 | Equalities | 14.7, 53 ms | 18.0, 51 ms |
 
-**Whole commands from a cold start**, on a sample of 171 requests that the protocol picks: the first two for each pair of replies in each set. Each is a new Lean process, three times per way. A process that only reads a request takes 1.2 s. Today's command has the kernel repeat its search, and the finders hand over evidence.
+**Whole commands from a cold start**, on a sample of 171 requests that the protocol picks: the first two for each pair of replies in each set. Each is a new Lean process, three times per way. A process that only reads a request takes 1.2 s. Today's command has the kernel repeat its search, and the finders hand over evidence. It does so too where it finds nothing, as `#logic_neg_show` does. A finder that stops claims nothing, so nothing is checked.
 
 | Way | Whole process, s: median, most | Kernel, ms: median, most | Search in the interpreter, ms: median, most | Memory beyond the empty process, MB: median, most |
 | --- | ---: | ---: | ---: | ---: |
-| Today | 1.45, over 60 | 71, over 60,000 | 8, 1,580 | 18, 7,600 |
+| Today | 1.60, over 60 | 297, over 60,000 | 7, 2,050 | 36, 10,200 |
 | M27 | 1.23, 1.8 | 0, 63 | 15, 180 | 2, 18 |
 | M30 | 1.23, 1.7 | 29, 84 | 2, 50 | 7, 19 |
 | M27 then M30 | 1.27, 2.0 | 28, 90 | 18, 210 | 7, 19 |
 | M30 then M27 | 1.24, 1.6 | 28, 90 | 2, 235 | 7, 19 |
 
-These are medians of the three runs. The kernel's 0 for M27 is a request without an answer. **The start of Lean hides every difference between the finders.** Single runs varied by up to a few seconds, so I draw nothing from the tails of the whole process.
+These are medians of the three runs. The kernel's 0 for M27 is a request without an answer. **Today's command is slowest where it finds nothing**: for the 60 such requests the whole process takes 18.5 s at the median, and 4 passed 60 s. On 48 of the 60 M30 has an answer, in 1.3 s at the median and 1.7 s at most.
+
+**The start of Lean hides every difference between the finders.** Single runs varied by up to a few seconds, so I draw nothing from the tails of the whole process.
 
 **Size of the proof** in the `.olean` file, beyond the request: a derivation has 7.9 KB at the median and 15.3 KB at most, a point 3.5 and 4.4, multipliers for the guards 4.9 and 6.1, multipliers with the equation 4.3 and 5.0. A repeated search has 4.6 at most.
 
 **The evidence is worth handing over.** If the kernel repeats the finders' searches instead, M30's takes up to 31 s and 3.8 GB, and M27's up to 11 s and 1.4 GB.
 
-**Memory of the compiled search:** 76 to 134 MB for a whole set in one process, and the ways differ by about 25 MB at most.
+**Memory of the compiled search:** 75 to 133 MB for a whole set in one process, and the ways differ by about 25 MB at most.
 
 ## 5. The rule, and what I suggest
 
 The protocol's rule, step by step:
 
 1. No contradiction.
-2. The finders answer 566 client and new generated requests that the command leaves open, so keeping only the command loses answers.
+2. The finders answer 563 client and new generated requests that the command leaves open, so keeping only the command loses answers.
 3. Neither order is better by a fifth, in any of the eight comparisons.
 4. So the finder that answers more alone goes first: M30 with 5,730, against 3,329 for M27.
-5. Only 27 client requests are inside the grammar and open today, fewer than the 50 that the protocol asks for. **So the advice is provisional.**
+5. Only 25 client requests are inside the grammar and open today, fewer than the 50 that the protocol asks for. **So the advice is provisional.**
 
 For Tim to decide, if a finder goes into the command:
 
-- **P1. Take M30's finder, and leave the elimination out** until a request turns up that only the elimination answers. As a second stage it cost up to 19 ms on wide requests and gave nothing. This goes further than the rule, which only orders the two.
+- **P1. Take M30's finder, and leave the elimination out** until a request turns up that only the elimination answers. As a second stage it cost up to 25 ms on wide requests and gave nothing. This goes further than the rule, which only orders the two.
 - **P2. It needs a rule for derivations in the library first.** Until then only M27's guards fit the command as it is. If that rule isn't wanted, M27's finder is the one that can be used today.
-- **P3. Keep the command's own checker and its sources of results.** They answer what is outside the grammar. But on the 71 requests of the sample that both it and M30 answer, its repeated search costs the kernel 115 ms at the median, against 32 ms for M30's evidence. For `equalities:86` and the value 0 it passed 60 s and 7 GB, where M30 takes 50 ms. So whether a finder should also come *before* the command's checker is worth its own step.
+- **P3. Keep the command's own checker and its sources of results.** They answer what is outside the grammar. But its repeated search is dear. On the 70 requests of the sample that both it and M30 answer it costs the kernel 132 ms at the median and 5.8 s at most, against 32 and 81 ms for M30's evidence. So whether a finder should come *before* the command's checker is worth its own step. Where the command finds nothing, a finder that answers saves the seconds that the kernel spends on confirming that.
 - **P4. Collect requests from users before making this final.** The comparison can be run again on them with the same script.
 
 ## 6. Checks, trusted inputs, and what is open
@@ -160,13 +166,16 @@ For Tim to decide, if a finder goes into the command:
 | What the brief asks | Evidence |
 | --- | --- |
 | Corpus and limits frozen before timing | `PROTOCOL.md`, `corpus.sha256` and `Client.lean`, in the first commit of this step |
+| The command compared is today's | `m33_command`; `M33Tests` `with_hints`, `with_choices`, `undefined_input` |
 | Equal inputs | `sameRows` in `Measure.lean`, on each request |
 | Successes by evidence, stops by reason, overlaps and losses | section 3; `summary.txt` |
 | Exclusions checked on original terms, points checked | the type of `Reply`; 32,852 pieces of evidence once more in `summary.py`, without Lean; 14,057 theorems in Lean's kernel, with one spoiled piece of evidence of each kind refused in each set |
 | Both orders where the first stops | section 3; `inTurn_cons` |
 | Search, kernel, proof bytes, memory and latency apart | section 4 |
 
-**Commands:** `scripts/m33/run.sh DIR`, about two hours. **Raw data:** `scripts/m33/summary.txt` and `cold.tsv`; the rest is made again by the script.
+**Commands:** `scripts/m33/run.sh DIR`, about three hours. **Raw data:** `scripts/m33/summary.txt`, `cold.tsv` and `cold-table.tsv`; the rest is made again by the script.
+
+**Corrected after the first review:** the way `table` wasn't quite the command. `PROTOCOL.md` says what was wrong and what was measured again. The advice didn't change.
 
 **Machine:** a cloud container with 4 processors, Intel Xeon at 2.30 GHz, 15 GB, doing nothing else. No other thread shares it.
 

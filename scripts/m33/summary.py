@@ -162,9 +162,8 @@ def permuted(cases: list[Case], originals: dict[str, Case]) -> None:
         print(f"  {w}: {sum(changed.values())} {dict(sorted(changed.items()))}")
 
 
-def cold(path: Path) -> None:
+def cold(rows: list[list[str]]) -> None:
     bases: dict[tuple[str, str, str], tuple[float, float, float]] = {}
-    rows = [line.rstrip("\n").split("\t") for line in path.open()]
     for s, key, i, mode, _, _, _, _, seconds, kb, size in rows:
         if mode == "none":
             bases[s, key, i] = float(seconds), float(kb), float(size)
@@ -184,8 +183,8 @@ def cold(path: Path) -> None:
     print("  over 60 seconds:", dict(over))
     print("  the process alone, seconds:", {client: spread([b[0] for k, b in bases.items() if (k[0] == "client") is client]) for client in (True, False)}, "client or not")
     for way in WAYS:
-        some = [float(r[8]) if r[5] != "over" else 60 for r in rows if r[3] == "evidence" and r[4] == way]
-        print(f"  {way:10} whole process, all {len(some)} runs: {spread(some)} s")
+        if some := [float(r[8]) if r[5] != "over" else 60 for r in rows if r[3] == "evidence" and r[4] == way]:
+            print(f"  {way:10} whole process, all {len(some)} runs: {spread(some)} s")
 
 
 def decide(cases: dict[str, list[Case]], total: dict[str, dict[str, list[float]]]) -> None:
@@ -222,7 +221,8 @@ def main() -> None:
     total = {s: timing(s, cases[s], times(out / f"{s}.times"), kernel(out / f"{s}.kernel")) for s in SETS}
     print("\n== a whole set in one process: answers, seconds, kilobytes")
     print((out / "memory.tsv").read_text().rstrip())
-    cold(out / "cold.tsv")
+    for name in ("cold.tsv", "cold-table.tsv"):
+        cold([line.rstrip("\n").split("\t") for line in (out / name).open()])
     decide(cases, total)
 
 

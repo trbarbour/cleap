@@ -21,8 +21,8 @@ changed, and no rule, table or command reads this module.**
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)
 open Cleap.Bridge.AbsRules (Excl leadAtoms)
 open Cleap.Bridge.AbsCases (chainLen peel rowsOf refutesN checkX)
-open Cleap.Bridge.NegTable (Table Inp WitnessSource MemberSource)
-open Cleap.Bridge.ValRule (libXV libXVChecker)
+open Cleap.Bridge.NegTable (Table TableChecker Inp)
+open Cleap.Bridge.ValRule (libXV)
 open Cleap.Bridge.ValueAnswer (reachOk reachOk_sound)
 open Cleap.Bridge.AnyWitness (valueAt? valueAt?_sound)
 
@@ -111,6 +111,8 @@ inductive Miss where
   | unread
   /-- What was found isn't accepted on the term, which has something that the rows leave out. -/
   | refused
+  /-- The command answers only where every input is defined. -/
+  | partialInput
   deriving DecidableEq, Repr
 
 inductive Reply (ρ : Env Γ) (e : Tm Γ a) (q : Ask a) where
@@ -291,20 +293,23 @@ section Table
 
 variable {Γ : Ctx} {a : Ty} {input : Inp Γ} {e : Tm Γ a}
 
-/-- **What the command replies at an input**: a result from its own source, else the first certificate of its table, else a miss. The sources are those
-that `#logic_neg_table` passes. -/
-def table (tbl : Table libXV.Root) (input : Inp Γ) (e : Tm Γ a) : (q : Ask a) → Reply (Inp.env input) e q
-  | .any => match AnyWitness.source e input with
-    | some w => .result ⟨w.v, w.total, w.mem⟩
-    | none => match h : libXVChecker.absent tbl (Inp.env input) e with
-      | some c => .no (.cert (.rule c)) (Bool.and_eq_true_iff.mp (M19Cert.confirmAny_of_absent h) |>.elim fun hs ho =>
-          Bool.and_eq_true_iff.mpr ⟨hs, (Bool.and_eq_true_iff.mp ho).2⟩)
-      | none => .miss [.table (libXVChecker.absentExact tbl (Inp.env input) e)]
-  | .value v _ => match LineMember.source e input v with
-    | some m => .result m.reach.derives
-    | none => match h : libXVChecker.check tbl (Inp.env input) e v with
-      | some c => .no (.cert (.rule c)) (Bool.and_eq_true_iff.mp (M19Cert.confirm_of_check h)).2
-      | none => .miss [.table (libXVChecker.exactAt tbl (Inp.env input) e v)]
+/-- **What the command replies at an input**: a result from its own source, else the first certificate that the query's checker finds for its table, else a
+miss. The sources are those that `#logic_neg_table` passes, and `ck` is the checker that it was given. -/
+def table (ck : TableChecker libXV) (tbl : Table libXV.Root) (input : Inp Γ) (e : Tm Γ a) (q : Ask a) : Reply (Inp.env input) e q :=
+  if Inp.Total input then
+    match q with
+    | .any => match LineMember.anySource e input with
+      | some w => .result ⟨w.v, w.total, w.mem⟩
+      | none => match h : ck.absent tbl (Inp.env input) e with
+        | some c => .no (.cert (.rule c)) (Bool.and_eq_true_iff.mp (M19Cert.confirmAny_of_absent h) |>.elim fun hs ho =>
+            Bool.and_eq_true_iff.mpr ⟨hs, (Bool.and_eq_true_iff.mp ho).2⟩)
+        | none => .miss [.table (ck.absentExact tbl (Inp.env input) e)]
+    | .value v _ => match LineMember.source e input v with
+      | some m => .result m.reach.derives
+      | none => match h : ck.check tbl (Inp.env input) e v with
+        | some c => .no (.cert (.rule c)) (Bool.and_eq_true_iff.mp (M19Cert.confirm_of_check h)).2
+        | none => .miss [.table (ck.exactAt tbl (Inp.env input) e v)]
+  else .miss [.partialInput]
 
 end Table
 

@@ -1,4 +1,7 @@
 import Cleap.Bridge.M33First
+import Cleap.Bridge.M1Client
+import Cleap.Bridge.M7Max
+import Cleap.Bridge.M13Client
 import Cleap.Bridge.M21Client
 
 /-!
@@ -99,6 +102,21 @@ theorem both_miss : (all limitsB 3 solvable).map shown = [.miss [.noSum], .miss 
 simplex method instead of 1,000. Then the elimination is what answers, in both orders. -/
 theorem fewer_steps : (all ⟨8, 1, 60⟩ 3 ring).map (·.answer) = [some false, none, some false, some false] := by decide +kernel
 
+/-! ## Today's command as it is configured -/
+
+/-- **A query's own checker is part of the command.** `round3H` gives multipliers as a hint. With them there is an answer, and with the library's checker
+and the same table there is none. -/
+theorem with_hints :
+    let answer ck := (table ck M13Client.round3H.negTable M13Client.round3H.input M13Client.round3H.negQuery.body .any).answer
+    answer M13Client.round3H.negChecker = some false ∧ answer ValRule.libXVChecker = none := by decide +kernel
+
+/-- **A term with choices is searched one alternative at a time**, for any result too. -/
+theorem with_choices : (table M7Max.maxF.negChecker M7Max.maxF.negTable (M7Max.maxF.input 3 3) M7Max.maxF.negQuery.body .any).answer = some true := by decide +kernel
+
+/-- **An undefined input has no answer from the command.** -/
+theorem undefined_input : shown (table M1Client.bounded.negChecker M1Client.bounded.negTable (M1Client.bounded.input .bot) M1Client.bounded.negQuery.body .any) = .miss [.partialInput] := by
+  decide +kernel
+
 /-! ## Wrong evidence -/
 
 /-- **Nothing but checked evidence becomes an answer**: multipliers that leave an unknown over, a derivation without a contradiction, numbers that break a guard,
@@ -157,5 +175,14 @@ theorem refused : [no? .nil (query 3 ring) .any (.cert (.rule (.inl (.freeN 3 [1
 /-- info: 'Cleap.Bridge.M33Tests.refused' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms refused
+/-- info: 'Cleap.Bridge.M33Tests.with_hints' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms with_hints
+/-- info: 'Cleap.Bridge.M33Tests.with_choices' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms with_choices
+/-- info: 'Cleap.Bridge.M33Tests.undefined_input' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms undefined_input
 
 end Cleap.Bridge.M33Tests

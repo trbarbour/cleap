@@ -3,12 +3,13 @@ import Finders
 /-!
 # The replies of step M33 as theorems about the requests, checked by the kernel
 
-Two commands, for the files that `run.sh` writes. They are private to this directory.
+Three commands, for the files that `run.sh` writes. They are private to this directory.
 
 * `m33_check SOURCE`: for every request and for each of the two finders alone, a theorem from its evidence. It logs the time in the kernel.
 * `m33_one SOURCE KEY WAY MODE`: a request as a definition, and a theorem from one way. MODE is `evidence`: the search runs outside the kernel, in Lean's
   interpreter as in any command that isn't compiled, and the kernel checks what it found; or `replay`: the kernel runs the whole search, as `#logic_neg_show` does; or
-  `none`: the request alone. Today's command always replays.
+  `none`: the request alone. Today's command always replays, also where it finds nothing.
+* `m33_command`: whether the way `table` answers as the generated commands do, on every checked-in request.
 
 A theorem says `¬ Yes …` or `Yes …` of the request, and `Yes` is `Derives`, for a value or for some total one. An axiom other than `propext` and `Quot.sound` is an error.
 -/
@@ -37,6 +38,9 @@ theorem byEquation (c : Case) (ls : List Int) (h : (Against.cert (.sum ls)).ok (
 theorem byPoint (c : Case) (us : List Nat) (h : reaches (Inp.env c.input) c.body us c.ask = true) : c.Yes := reaches_yes h
 theorem replayedNo (c : Case) (w : Way) (h : ((w.run c).answer == some false) = true) : ¬ c.Yes :=
   fun hy => nomatch (Reply.says (eq_of_beq h)).mpr hy
+/-- Today's command confirms by the kernel also that it has no answer. -/
+theorem replayedOpen (c : Case) (w : Way) (h : ((w.run c).answer == none) = true) : (w.run c).answer = none := eq_of_beq h
+theorem asCommand (c : Case) (real : Option Bool) (h : ((Way.table.run c).answer == real) = true) : (Way.table.run c).answer = real := eq_of_beq h
 theorem replayedYes (c : Case) (w : Way) (h : ((w.run c).answer == some true) = true) : c.Yes := (Reply.says (eq_of_beq h)).mp rfl
 
 /-- The theorem that applies to a reply, with the evidence as its arguments. -/
@@ -121,14 +125,27 @@ def one (source key : String) (w : Way) (mode : String) : MetaM Unit := do
   if mode == "none" then IO.println "none\t0\t0"; return
   let t0 ← IO.monoNanosNow
   let r := w.run c
-  let how := r.answer.map fun b =>
-    ((if mode == "evidence" then byEvidence r else none).getD (if b then ``replayedYes else ``replayedNo, #[toExpr w]))
+  let how := match r.answer with
+    | some b => some ((if mode == "evidence" then byEvidence r else none).getD (if b then ``replayedYes else ``replayedNo, #[toExpr w]))
+    | none => if w == .table then some (``replayedOpen, #[toExpr w]) else none
   let t1 ← if how.isSome then IO.monoNanosNow else IO.monoNanosNow -- the condition forces the reply
   let some (thm, args) := how | do IO.println s!"open\t{(t1 - t0) / 1000}\t0"; return
   let (value, type) ← proof (mkConst `request) thm args
   let t ← add `answer type value
   noOtherAxiom key `answer
   IO.println s!"{thm.getString!}\t{(t1 - t0) / 1000}\t{t}"
+
+/-- **`table` against the generated commands themselves**, on every request of the checked-in files, by the kernel. -/
+def command : MetaM Unit := do
+  let mut others := #[]
+  let cases := clientCases.getState (← getEnv)
+  for (name, i) in cases.zipIdx do
+    let (value, type) ← proof (mkConst (name ++ `given)) ``asCommand #[mkConst (name ++ `real)]
+    try discard <| add (Name.mkSimple s!"same{i}") type value catch _ => others := others.push name
+  IO.println s!"{cases.size} requests; `table` answers otherwise than the command on: {others}"
+  unless others.isEmpty do throwError "table isn't the command"
+
+elab "m33_command" : command => liftTermElabM command
 
 elab "m33_check " source:str : command => liftTermElabM <| check source.getString
 

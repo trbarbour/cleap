@@ -11,8 +11,8 @@ describes, for the generated sets.
 open Lean Meta Elab
 open Cleap.Source (Ctx Ty Tm Var Val Env Rel Total)
 open Cleap.Bridge.AbsCases (natCtx lets)
-open Cleap.Bridge.NegTable (Table Inp isTotal isTotal_iff)
-open Cleap.Bridge.ValRule (libXV)
+open Cleap.Bridge.NegTable (Table TableChecker Inp isTotal isTotal_iff)
+open Cleap.Bridge.ValRule (libXV libXVChecker)
 open Cleap.Bridge.M33First
 
 namespace M33
@@ -27,6 +27,7 @@ structure Case where
   input : Inp Γ
   body : Tm Γ a
   tbl : Table libXV.Root
+  checker : TableChecker libXV
   /-- Whether the query's checker is the library's own, with no hints and none supplied. -/
   plain : Bool
   ask : Ask a
@@ -65,7 +66,7 @@ def tableFor : Option Nat → Table libXV.Root
   | some _ => ⟨leaves ++ [.inr .valueClash, .inl .freeN], by decide⟩
 
 def system (name : String) (n : Nat) (gs : List Guard) (v : Option Nat) : Case :=
-  ⟨name, [], .nat, (Env.nil : Env []), query n gs, tableFor v, true, ask v⟩
+  ⟨name, [], .nat, (Env.nil : Env []), query n gs, tableFor v, libXVChecker, true, ask v⟩
 
 def integer (s : String) : Except String Int := (s.toInt?).elim (.error s!"not a number: {s}") .ok
 def number (s : String) : Except String Nat := (s.toNat?).elim (.error s!"not a number: {s}") .ok
@@ -111,6 +112,17 @@ def Case.key (c : Case) : String :=
 
 /-! ## Requests of checked-in files -/
 
+/-- What a status of the command answers. -/
+def ofStatus {C R : Type} : Cleap.Bridge.NegTable.Status C R → Option Bool
+  | .hasResult .. => some true
+  | .certified .. | .excluded | .excludedUnknown _ => some false
+  | .noRule | .noCertificate _ | .unattainable | .notTotal => none
+
+def ofAnyStatus {C R V : Type} : Cleap.Bridge.NegTable.AnyStatus C R V → Option Bool
+  | .hasResult .. => some true
+  | .absent _ => some false
+  | _ => none
+
 initialize clientCases : SimplePersistentEnvExtension Name (Array Name) ←
   registerSimplePersistentEnvExtension { addEntryFn := Array.push, addImportedFn := fun xs => xs.foldl (· ++ ·) #[] }
 
@@ -142,14 +154,25 @@ def client (isAny : Bool) (q : Name) (req : Term) : TermElabM Unit := do
   let a ← withTransparency .all (reduce bodyTy.appArg! (explicitOnly := false) (skipTypes := false))
   let names ← withTransparency .all (reduce (← mkAppM ``Table.names #[table]) (explicitOnly := false) (skipTypes := false))
   let tbl := mkAppN (mkConst ``Table.mk (← mkConstWithFreshMVarLevels ``Table.mk).constLevels!) #[mkApp (mkConst ``Cleap.Bridge.NegTable.RuleLib.Root) (mkConst ``libXV), names, ← mkAppM ``Table.nodup #[table]]
-  let made (b t : Expr) : Expr := mkAppN (mkConst ``Case.mk) #[toExpr full.toString, Γ, a, input, b, t, toExpr plain, ask]
+  -- written out for the compiler, as the term is
+  let runs ← if plain then pure (mkConst ``libXVChecker) else pure ((← unfoldDefinition? checker).getD checker)
+  let made (b t checker : Expr) : Expr := mkAppN (mkConst ``Case.mk) #[toExpr full.toString, Γ, a, input, b, t, checker, toExpr plain, ask]
   let name := `M33.Client ++ .mkSimple s!"case{k}"
   let decl (n : Name) (value : Expr) : Declaration :=
     .defnDecl { name := n, levelParams := [], type := mkConst ``Case, value, hints := .abbrev, safety := .safe }
   -- the request of the file itself, which the proofs are about; and the same written out, which runs
-  addDecl (decl (name ++ `given) (← instantiateMVars (made body table)))
-  addAndCompile (decl name (← instantiateMVars (made written tbl)))
+  addDecl (decl (name ++ `given) (← instantiateMVars (made body table checker)))
+  addAndCompile (decl name (← instantiateMVars (made written tbl runs)))
   addDecl (.thmDecl { name := name ++ `same, levelParams := [], type := ← mkEq (mkConst name) (mkConst (name ++ `given)), value := ← mkEqRefl (mkConst name) })
+  -- what the generated command itself replies, without an answer that the file supplies: `m33_command` in Prove.lean compares `table` with it
+  let rep ← `(⟨0, Cleap.Bridge.defaultSchedule, 2⟩)
+  let req ← Term.exprToSyntax r
+  let status ← if isAny then `(ofAnyStatus ($(mkIdent (q ++ `replyAny)) { $req:term with witness := none } $rep).outcome.status) else `(ofStatus ($(mkIdent (q ++ `reply)) { $req:term with direct := none } $rep).outcome.status)
+  let real ← Term.withoutErrToSorry do
+    let e ← Term.elabTermEnsuringType status (← mkAppM ``Option #[mkConst ``Bool])
+    Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars e
+  addDecl (.defnDecl { name := name ++ `real, levelParams := [], type := ← mkAppM ``Option #[mkConst ``Bool], value := real, hints := .abbrev, safety := .safe })
   modifyEnv (clientCases.addEntry · name)
 
 def runClient (isAny : Bool) (q : Ident) (req : Term) : Command.CommandElabM Unit := do

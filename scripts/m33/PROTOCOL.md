@@ -57,3 +57,9 @@ Whether a finder is asked before or after the command's own checker is a second 
 
 The requests, the limits and the rule haven't changed. `Prove.lean`, `cold.py`, `summary.py` and `run.sh` were written after the first answers were seen, as measures 3 to 5 describe
 them. The evidence for set E was checked by the kernel as well, which measure 3 leaves out. The theorem `elimAny_ended` was restated, which changes no program.
+
+**After the review of PR 642** the way `table` was corrected, since it wasn't today's command in three points: it ignored a query's own hints or checker, it didn't search the
+alternatives of a term with choices for any result, and the kernel's work was left out where the command finds nothing. Undefined inputs are now left open too, as the command does.
+`m33_command` has the kernel compare `table` with the generated command on every client request, apart from answers that the file itself supplies. The answers for the client requests
+were made again, all times of the compiled search and the memory of whole sets too, and measure 4 for `table` with its own runs of the request alone (`cold-table.tsv`). There a request that
+passed 60 seconds once wasn't run again. The runs of the finders in `cold.tsv` are the first ones. The finders, their requests, their limits and the rule are as they were.

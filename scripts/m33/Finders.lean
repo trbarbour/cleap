@@ -44,7 +44,7 @@ def runE (c : Case) : c.Answered := elim limitsE _ _ _
 def runB (c : Case) : c.Answered := bound limitsB _ _ _
 
 def Way.run (w : Way) (c : Case) : c.Answered := match w with
-  | .table => Cleap.Bridge.M33First.table c.tbl c.input c.body c.ask
+  | .table => Cleap.Bridge.M33First.table c.checker c.tbl c.input c.body c.ask
   | .elim => runE c
   | .bound => runB c
   | .elimBound => inTurn [fun _ => runE c, fun _ => runB c]
@@ -75,6 +75,7 @@ def Miss.name : Miss → String
   | .bound .rounds => "rounds" | .bound .pivots => "pivots" | .bound .facts => "facts" | .bound (.refused _) => "ERROR"
   | .unread => "unread"
   | .refused => "refused"
+  | .partialInput => "undefined input"
 
 /-- The answer, the kind of evidence, and the evidence, or the reasons of the misses. -/
 def text {c : Case} : c.Answered → String × String × String
