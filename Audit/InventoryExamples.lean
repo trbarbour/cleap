@@ -593,6 +593,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP30Made, "step REP30: families of five queries, made from one text or by hand, for another module to inspect"),
     (`Cleap.Tests.REP30Origin, "step REP30: which bundles of five queries have the written text that they claim, with borrowed, renamed, missing and stale programs and changed places"),
     (`Cleap.Tests.REP30Tools, "step REP30: a producer and an inspector for the five queries of one written pair, for tests only"),
+    (`Cleap.Tests.REP31Links, "step REP31: generated queries as translations of a small source language, counts with an alias and a fixed bit, and each premise broken on its own"),
     (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
     (`Cleap.Tests.REP3Projection, "step REP3: generated projections against the traces of a source, with their places, counts and controls"),
     (`Cleap.Tests.REP4Map, "step REP4: which relations between decision maps their operations keep"),
