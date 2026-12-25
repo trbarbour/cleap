@@ -1,0 +1,7 @@
+# python3 agda/ca12e/cost.py 7 agda/ca12e/recorded/samples.csv
+# Agda version 2.8.0.2; 4 CPUs; Intel(R) Xeon(R) Processor @ 2.10GHz
+Empty              median   1.44 s  range   1.37 to   1.62  above empty   0.00
+ByHand             median   1.53 s  range   1.47 to   1.65  above empty   0.10
+Derived            median   1.42 s  range   1.35 to   1.52  above empty  -0.02
+ByHandRegistered   median   3.32 s  range   3.11 to   3.67  above empty   1.89
+DerivedRegistered  median   5.31 s  range   4.99 to   5.90  above empty   3.88
