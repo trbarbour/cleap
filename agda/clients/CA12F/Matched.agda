@@ -16,8 +16,8 @@ open import Link.Statement using (AgreesFor)
 open import Link.Translate using (nowhere; sucᵗ; varᵗ)
 open import Link.Correct using (closed-correct)
 open import Link.Places using (TranslatesFor; var⁺; rec⁺)
+open import Link.Derive using (derive)
 open import Coverage using (known)
-open import CA12F.Derive
 
 middle : Nat → Nat → Nat → Nat
 middle a zero    c = c
@@ -37,7 +37,7 @@ middleᵗ s = rec⁺ s (λ { s n (((_ , a) , _) , c) → middleᴸ s a n c }) (t
   (λ s i ()) (λ s i _ ())
 
 sharedMiddleᵗ : TranslatesFor R-sharedMiddle sharedMiddle
-sharedMiddleᵗ = derive-any ((quote middleᴱ , quote middleᵗ) ∷ known) R-sharedMiddle sharedMiddle
+sharedMiddleᵗ = derive ((quote middleᴱ , quote middleᵗ) ∷ known) R-sharedMiddle sharedMiddle
 
 agree-middle : AgreesFor R-sharedMiddle sharedMiddle
 agree-middle = closed-correct sharedMiddleᴸ (sharedMiddleᵗ [])

@@ -85,12 +85,18 @@ private def i19Jobs : NameSet := (NameSet.empty.insert `J).insert `I
   ["I19: E is in `aboveAudit` without a reason",
    "I19: U is in `aboveAudit` but doesn't import the audit; remove its entry"]
 
+-- Step I33: forgotten fixtures. `R` is the head; `A` is reached through `T`, `B` is not, `C` has a reason.
+private def i33Tree : List (Name × List Name) := [(`R, [`T]), (`T, [`A]), (`A, []), (`B, [`A]), (`C, [])]
+#guard forgottenFixtures i33Tree (· == `R) [(`A, ""), (`C, ""), (`R, "")] [(`C, "why")] == []
+#guard (forgottenFixtures i33Tree (· == `R) [(`A, ""), (`B, ""), (`C, "")] [(`C, "why")]).map (·.startsWith "I33: the fixture B is") == [true]
+#guard (forgottenFixtures i33Tree (· == `R) [(`A, ""), (`C, "")] [(`A, "why"), (`B, "why"), (`C, "")]).length == 3
+
 -- The real inventory: each list is sorted, as the format requires.
 def sorted (l : List Entry) : Bool :=
   (l.zip l.tail).all fun ((a, _), (b, _)) => a.toString < b.toString
 
 #guard sorted runtimeModules && sorted sourceModules && sorted generatorModules &&
-  sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules && sorted aboveAudit
+  sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules && sorted aboveAudit && sorted uncompiledFixtures
 
 -- Every step-test module is an example module (step P18.3).
 #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)

@@ -1238,6 +1238,210 @@ Reading it:
 
 For the next design round, as a question: **may the queue test one Lean and one Agda change together?** The two streams were nine and eight changes here, and apart from documents they touch separate files, and they need separate suites on separate machines. A test of the tree that holds both would take as long as the slower suite, about as long as one change takes now. If it is green, both land on exactly the tree that was tested, so no verdict is used for another tree; if it is red, they are tested apart. At the best it would halve the wait for the front in a round like this one. The pairs that the queue can judge today are two Lean changes (B1 and B2 of `scripts/integrate.py`), so this needs a rule of its own and Tim's word.
 
+### 3.18 The rounds of PRs 475 to 527 (24 December, afternoon and night), from the API
+
+`scripts/merge-log.py 474 479 483 482 480 485 486 488 487 484 504 491 489 490 493 495 496 492 498 499 500 497 503 524 505 506 508 509 511 510 516 515 518 519 520 517 507 521 523 494 513 514 528 522 529 531 512 530 534 533 535 536 537 540 538 541 542 545 544 548 549 547 552 525 532 550 539 543 546`. 61 packages and eight other changes. The plans were 475 to 478, 501 and 502, and 526 and 527, which Tim merged, as he did 481, 554 to 556, 559, 562 and 564. The integrator's own changes are 479, 504, 530 and 541. 474 is the joint Agda step of the round before, 524 a repair of the checker that Tim asked for, 528 and 550 are the first shared Agda changes of CA11J. The script's lines on when a change was held and released are left out here, and overtakes with one reason are put in one line.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 474 | 13:17 | 13:25 | 13:25 | 13:27 (clean) | 13:34 | 8 | 8 | - | all green | 0.5 | 8 | 0 | 0 | 0 | 1 | 0 | 0 | 6 | 0 | 0 | 0 | 19 | 21 | 0 | 51594631013 (6 min) |
+| 479 | 14:59 | 15:07 | 15:07 | - (none) | 15:08 | 1 | 1 | - | all green | 1.1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 49 | 0 | 0 | 51609991733 (8 min) |
+| 483 | 15:16 | 15:24 | 15:24 | 15:26 (clean) | 15:35 | 11 | 11 | - | all green | 0.9 | 9 | 0 | 0 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 18 | 19 | 0 | 51614560316 (9 min) |
+| 482 | 15:15 | 15:25 | 15:35 | 15:37 (clean) | 15:47 | 22 | 22 | - | all green | 0.8 | 10 | 0 | 10 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 19 | 21 | 0 | 51616447609 (9 min) |
+| 480 | 15:06 | 15:25 | 15:47 | 15:49 (clean) | 15:57 | 32 | 32 | - | all green | 0.8 | 20 | 0 | 22 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 30 | 47 | 18 | 51618448639 (7 min) |
+| 485 | 15:22 | 15:28 | 15:57 | 16:00 (clean) | 16:08 | 40 | 40 | - | all green | 1.1 | 6 | 0 | 29 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 29 | 31 | 0 | 51620133526 (7 min) |
+| 486 | 15:27 | 15:34 | 16:08 | 16:10 (clean) | 16:18 | 44 | 44 | - | all green | 0.6 | 7 | 0 | 34 | 0 | 3 | 0 | 0 | 7 | 0 | 1 | 0 | 31 | 31 | 0 | 51621964735 (7 min) |
+| 488 | 15:28 | 15:35 | 16:18 | 16:20 (clean) | 16:28 | 53 | 53 | - | all green | 1.0 | 7 | 0 | 43 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 32 | 62 | 30 | 51623616575 (7 min) |
+| 487 | 15:27 | 15:37 | 16:28 | 16:30 (clean) | 16:48 | 70 | 70 | - | all green | 1.1 | 10 | 0 | 50 | 0 | 2 | 0 | 0 | 17 | 0 | 1 | 0 | 16 | 58 | 0 | 51626838144 (7 min) |
+| 484 | 15:21 | 15:42 | 16:48 | 16:50 (clean) | 16:59 | 78 | 78 | - | all green | 1.1 | 20 | 0 | 66 | 0 | 2 | 0 | 0 | 8 | 0 | 1 | 0 | 18 | 53 | 0 | 51628525475 (8 min) |
+| 504 | 16:43 | 16:50 | 16:59 | 17:01 (clean) | 17:08 | 18 | 18 | - | all green | 0.8 | 7 | 0 | 9 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 48 | 50 | 0 | 51630213126 (7 min) |
+| 491 | 15:36 | 15:42 | 17:08 | 17:11 (clean) | 17:19 | 97 | 97 | 504 | all green | 0.8 | 6 | 0 | 86 | 0 | 3 | 0 | 0 | 7 | 0 | 1 | 0 | 31 | 28 | 0 | 51631871850 (7 min) |
+| 489 | 15:33 | 15:43 | 17:19 | 17:21 (regenerated) | 17:30 | 107 | 107 | - | all green | 0.9 | 10 | 0 | 96 | 0 | 2 | 0 | 0 | 8 | 0 | 1 | 0 | 20 | 20 | 0 | 51633473325 (8 min) |
+| 490 | 15:35 | 15:48 | 17:30 | 17:32 (clean) | 17:39 | 111 | 111 | - | all green | 0.6 | 13 | 0 | 102 | 0 | 2 | 0 | 0 | 6 | 0 | 1 | 0 | 18 | 24 | 0 | 51635187885 (6 min) |
+| 493 | 15:42 | 15:49 | 17:39 | 17:41 (clean) | 17:49 | 120 | 120 | - | all green | 0.8 | 7 | 0 | 110 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 31 | 31 | 0 | 51636626818 (7 min) |
+| 495 | 15:45 | 15:52 | 17:49 | 17:51 (clean) | 17:57 | 125 | 125 | - | all green | 0.6 | 7 | 0 | 117 | 0 | 2 | 0 | 0 | 6 | 0 | 1 | 0 | 31 | 32 | 0 | 51638131919 (6 min) |
+| 496 | 15:49 | 15:55 | 17:57 | 17:59 (clean) | 18:07 | 132 | 132 | - | all green | 1.0 | 6 | 0 | 122 | 0 | 2 | 0 | 0 | 6 | 0 | 1 | 0 | 30 | 28 | 0 | 51639427457 (6 min) |
+| 492 | 15:39 | 16:07 | 18:07 | 18:09 (clean) | 18:19 | 132 | 132 | - | all green | 1.2 | 28 | 92 | 28 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 20 | 43 | 18 | 51640922489 (9 min) |
+| 498 | 16:03 | 16:14 | 18:19 | 18:21 (clean) | 18:28 | 134 | 134 | - | all green | 0.7 | 11 | 0 | 125 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 30 | 59 | 30 | 51642828541 (7 min) |
+| 499 | 16:22 | 16:31 | 18:28 | 18:30 (clean) | 18:38 | 127 | 127 | - | all green | 0.6 | 9 | 0 | 117 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 19 | 19 | 0 | 51644259746 (7 min) |
+| 500 | 16:25 | 16:32 | 18:38 | 18:40 (clean) | 18:49 | 137 | 137 | - | all green | 0.9 | 6 | 0 | 126 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 31 | 30 | 0 | 51645828215 (7 min) |
+| 497 | 16:01 | 16:41 | 18:49 | 18:51 (clean) | 19:11 | 149 | 149 | - | all green | 1.2 | 41 | 0 | 127 | 0 | 2 | 0 | 0 | 19 | 0 | 1 | 0 | 19 | 108 | 24 | 51649217638 (7 min) |
+| 503 | 16:37 | 16:44 | 19:11 | 19:13 (clean) | 19:21 | 157 | 157 | - | all green | 0.9 | 7 | 0 | 147 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 32 | 29 | 0 | 51650722320 (7 min) |
+| 524 | 17:51 | 18:09 | 19:21 | 19:23 (clean) | 19:36 | 87 | 87 | - | all green | 0.8 | 18 | 72 | 0 | 0 | 2 | 0 | 0 | 12 | 0 | 1 | 0 | 24 | 29 | 0 | 51652208968 (12 min) |
+| 505 | 16:52 | 16:59 | 19:36 | 19:38 (clean) | 19:46 | 167 | 167 | 524 | all green | 0.5 | 7 | 0 | 157 | 0 | 2 | 0 | 0 | 8 | 0 | 0 | 0 | 31 | 33 | 0 | 51654365768 (8 min) |
+| 506 | 16:57 | 17:07 | 19:46 | 19:47 (clean) | 20:05 | 178 | 178 | 524 | all green | 0.5 | 10 | 0 | 159 | 0 | 2 | 0 | 0 | 17 | 0 | 0 | 0 | 28 | 20 | 0 | 51655786824 (17 min) |
+| 508 | 17:04 | 17:10 | 20:05 | 20:07 (clean) | 20:16 | 186 | 186 | 524 | all green | 0.9 | 6 | 0 | 175 | 0 | 3 | 0 | 0 | 8 | 0 | 1 | 0 | 31 | 30 | 0 | 51658672742 (8 min) |
+| 509 | 17:06 | 17:12 | 20:16 | 20:18 (clean) | 20:26 | 195 | 195 | 524 | all green | 0.5 | 6 | 0 | 184 | 0 | 2 | 0 | 0 | 8 | 0 | 0 | 0 | 34 | 27 | 0 | 51660257318 (8 min) |
+| 511 | 17:07 | 17:14 | 20:26 | 20:29 (clean) | 20:37 | 202 | 202 | 524 | all green | 0.4 | 7 | 0 | 192 | 0 | 3 | 0 | 0 | 7 | 0 | 0 | 0 | 32 | 31 | 0 | 51661814493 (7 min) |
+| 510 | 17:07 | 17:15 | 20:37 | 20:39 (clean) | 20:52 | 218 | 218 | 524 | all green | 2.3 | 8 | 0 | 202 | 0 | 2 | 0 | 8 | 3 | 0 | 2 | 0 | 20 | 18 | 0 | 51663254257 (3 min) |
+| 516 | 17:17 | 17:24 | 20:52 | 20:56 (clean) | 21:04 | 220 | 220 | 524 | all green | 0.8 | 6 | 0 | 209 | 0 | 4 | 0 | 0 | 6 | 0 | 1 | 0 | 31 | 28 | 0 | 51665651822 (6 min) |
+| 515 | 17:17 | 17:25 | 21:04 | 21:07 (clean) | 21:16 | 231 | 231 | 524 | all green | 1.2 | 8 | 0 | 219 | 0 | 4 | 0 | 0 | 7 | 0 | 1 | 0 | 31 | 31 | 0 | 51667200019 (7 min) |
+| 518 | 17:22 | 17:31 | 21:16 | 21:19 (regenerated) | 21:29 | 238 | 238 | 524 | all green | 1.1 | 9 | 0 | 225 | 0 | 4 | 0 | 0 | 8 | 0 | 1 | 0 | 20 | 20 | 0 | 51668934174 (8 min) |
+| 519 | 17:24 | 17:32 | 21:29 | 21:30 (clean) | 21:38 | 246 | 246 | 524 | all green | 0.5 | 7 | 0 | 237 | 0 | 2 | 0 | 0 | 7 | 0 | 1 | 0 | 32 | 33 | 0 | 51670449953 (7 min) |
+| 520 | 17:28 | 17:36 | 21:38 | 21:39 (clean) | 21:48 | 252 | 252 | 524 | all green | 0.5 | 8 | 0 | 242 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 32 | 34 | 0 | 51671717034 (8 min) |
+| 517 | 17:18 | 17:36 | 21:48 | 21:50 (regenerated) | 21:59 | 263 | 263 | 524 | all green | 1.1 | 18 | 0 | 252 | 0 | 2 | 0 | 0 | 8 | 0 | 1 | 0 | 21 | 42 | 0 | 51673125049 (8 min) |
+| 507 | 17:00 | 17:40 | 21:59 | 22:00 (clean) | 22:08 | 268 | 268 | 524 | all green | 0.6 | 40 | 0 | 259 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 96 | 0 | 51674574618 (7 min) |
+| 521 | 17:28 | 17:48 | 22:08 | 22:10 (regenerated) | 22:18 | 271 | 271 | 524 | all green | 1.1 | 20 | 0 | 260 | 0 | 2 | 0 | 0 | 8 | 0 | 1 | 0 | 20 | 42 | 0 | 51675890276 (8 min) |
+| 523 | 17:44 | 17:51 | 22:18 | 22:20 (clean) | 22:29 | 278 | 278 | 524 | all green | 1.1 | 7 | 0 | 268 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 31 | 29 | 0 | 51677293824 (8 min) |
+| 494 | 15:43 | 18:21 | 22:29 | 22:30 (regenerated) | 22:40 | 406 | 259 | - | all green | 0.8 | 159 | 0 | 248 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 43 | 0 | 51678729250 (9 min) |
+| 513 | 17:14 | 18:58 | 22:41 | 22:42 (regenerated) | 22:52 | 330 | 234 | - | all green | 0.6 | 104 | 223 | 0 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 42 | 0 | 51680267872 (9 min) |
+| 514 | 17:15 | 18:59 | 22:53 | 22:53 (clean) | 23:02 | 338 | 242 | - | all green | 1.1 | 104 | 234 | 0 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 41 | 0 | 51681807513 (7 min) |
+| 528 | 19:25 | 23:02 | 23:02 | 23:04 (clean) | 23:14 | 221 | 12 | - | all green | 1.3 | 217 | 0 | 0 | 0 | 2 | 0 | 0 | 8 | 0 | 1 | 0 | 35 | 61 | 0 | 51683198124 (8 min) |
+| 522 | 17:35 | 18:59 | 23:14 | 23:15 (clean) | 23:26 | 342 | 267 | 528 | all green | 0.8 | 84 | 243 | 11 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 42 | 0 | 51684742164 (9 min) |
+| 529 | 19:37 | 19:44 | 23:26 | 23:27 (clean) | 23:41 | 237 | 237 | 528 | all green | 0.6 | 8 | 0 | 221 | 0 | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 29 | 93 | 0 | 51687206073 (6 min) |
+| 531 | 19:48 | 19:55 | 23:41 | 23:42 (clean) | 23:55 | 239 | 239 | 528 | all green | 0.7 | 7 | 0 | 226 | 0 | 1 | 0 | 0 | 12 | 0 | 1 | 0 | 33 | 66 | 0 | 51688783810 (7 min) |
+| 512 | 17:10 | 19:55 | 23:55 | 23:56 (clean) | 00:06 | 405 | 250 | 528 | all green | 1.1 | 165 | 0 | 239 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 40 | 0 | 51689915736 (9 min) |
+| 530 | 19:48 | 19:55 | 00:06 | 00:07 (clean) | 00:17 | 262 | 262 | 528 | all green | 0.7 | 7 | 0 | 250 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 58 | 50 | 0 | 51691393387 (9 min) |
+| 534 | 19:51 | 19:57 | 00:17 | 00:18 (clean) | 00:26 | 269 | 269 | 528 | all green | 0.8 | 6 | 0 | 260 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 33 | 29 | 0 | 51692854098 (7 min) |
+| 533 | 19:51 | 19:58 | 00:26 | 00:27 (clean) | 00:36 | 277 | 277 | 528 | all green | 0.5 | 8 | 0 | 268 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 31 | 33 | 0 | 51693949792 (8 min) |
+| 535 | 19:52 | 20:00 | 00:36 | 00:37 (regenerated) | 00:47 | 287 | 287 | 528 | all green | 1.1 | 8 | 0 | 276 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 20 | 20 | 0 | 51695245348 (9 min) |
+| 536 | 19:54 | 20:02 | 00:47 | 00:48 (clean) | 00:57 | 295 | 295 | 528 | all green | 0.8 | 8 | 0 | 285 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 32 | 31 | 0 | 51696660403 (8 min) |
+| 537 | 19:57 | 20:04 | 00:57 | 00:58 (clean) | 01:06 | 302 | 302 | 528 | all green | 0.8 | 7 | 0 | 293 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 33 | 32 | 0 | 51697935242 (8 min) |
+| 540 | 19:57 | 20:05 | 01:06 | 01:07 (regenerated) | 01:16 | 311 | 311 | 528 | all green | 1.0 | 8 | 0 | 301 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 19 | 21 | 0 | 51699167880 (8 min) |
+| 538 | 19:57 | 20:06 | 01:16 | 01:17 (regenerated) | 01:26 | 320 | 320 | 528 | all green | 0.6 | 9 | 0 | 309 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 40 | 20 | 51700448041 (9 min) |
+| 541 | 20:02 | 20:09 | 01:26 | 01:27 (clean) | 01:35 | 326 | 326 | 528 | all green | 0.5 | 7 | 0 | 317 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 51 | 51 | 0 | 51701770120 (8 min) |
+| 542 | 20:18 | 20:26 | 01:35 | 01:36 (clean) | 01:46 | 320 | 320 | 528 | all green | 1.4 | 8 | 0 | 310 | 0 | 1 | 0 | 7 | 1 | 0 | 1 | 0 | 31 | 33 | 0 | 51702944378 (1 min) |
+| 545 | 20:32 | 20:38 | 01:46 | 01:47 (clean) | 01:54 | 317 | 317 | 528 | all green | 0.6 | 6 | 0 | 308 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 19 | 19 | 0 | 51704252435 (7 min) |
+| 544 | 20:31 | 20:40 | 01:54 | 01:55 (regenerated) | 02:05 | 325 | 325 | 528 | all green | 0.7 | 9 | 0 | 314 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 22 | 0 | 51705331041 (9 min) |
+| 548 | 20:34 | 20:42 | 02:05 | 02:06 (clean) | 02:15 | 333 | 333 | 528 | all green | 1.1 | 7 | 0 | 323 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 32 | 33 | 0 | 51706684463 (8 min) |
+| 549 | 20:38 | 20:49 | 02:15 | 02:16 (clean) | 02:25 | 336 | 336 | 528 | all green | 0.8 | 10 | 0 | 326 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 34 | 63 | 0 | 51707952826 (8 min) |
+| 547 | 20:33 | 20:55 | 02:25 | 02:25 (clean) | 02:34 | 338 | 338 | 528 | all green | 0.7 | 22 | 0 | 329 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 35 | 64 | 0 | 51709202436 (8 min) |
+| 552 | 20:47 | 21:06 | 02:34 | 02:34 (regenerated) | 02:44 | 337 | 337 | 528 | all green | 0.9 | 20 | 0 | 327 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 20 | 22 | 0 | 51710373171 (8 min) |
+| 525 | 18:42 | 22:15 | 02:44 | 02:44 (clean) | 02:52 | 477 | 277 | - | all green | 1.0 | 213 | 71 | 197 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 63 | 0 | 51711587244 (7 min) |
+| 532 | 19:50 | 20:25 | 02:52 | 02:57 (clean) | 03:05 | 426 | 399 | - | all green | 0.6 | 36 | 386 | 0 | 0 | 5 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 43 | 0 | 51713154313 (7 min) |
+| 550 | 20:43 | 23:26 | 03:05 | 03:05 (clean) | 03:26 | 396 | 240 | - | all green | 1.2 | 163 | 0 | 219 | 0 | 1 | 0 | 0 | 20 | 0 | 1 | 0 | 34 | 164 | 0 | 51715631062 (9 min) |
+| 539 | 19:57 | 20:26 | 03:26 | 03:27 (clean) | 03:36 | 450 | 429 | - | all green | 1.1 | 29 | 402 | 18 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 63 | 0 | 51717054740 (7 min) |
+| 543 | 20:19 | 20:50 | 03:36 | 03:37 (clean) | 03:44 | 428 | 415 | - | all green | 0.6 | 31 | 406 | 0 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 19 | 101 | 0 | 51718269869 (7 min) |
+| 546 | 20:33 | 22:51 | 03:45 | 03:45 (clean) | 03:54 | 303 | 303 | - | all green | 1.0 | 138 | 290 | 3 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 20 | 63 | 20 | 51719347815 (8 min) |
+
+Landings: 69 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 238.0 min, longest 477, within 45 minutes 8 of 69
+- from the latest readiness to landing: median 236.7 min, longest 429, within 45 minutes 9 of 69
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 185.8 min, longest 338, within 45 minutes 18 of 69
+- overtakes: 36, most of one change 1
+- overtaken by 504 (491): it takes two minutes off every later Lean landing
+- overtaken by 524 (505, 506, 508, 509, 511, 510, 516, 515, 518, 519, 520, 517, 507, 521, 523): it repairs a gap in a refusal of the checker, which Tim asked for today
+- overtaken by 528 (522, 529, 531, 512, 530, 534, 533, 535, 536, 537, 540, 538, 541, 542, 545, 544, 548, 549, 547, 552): four more shared Agda changes build on it, and later Agda changes are better tested on it
+- last gate to landing: median 0.8 min, slowest 2.3; the last gate was all green 69 times
+- before readiness: median 8.5 min, slowest 217
+- waiting for a prerequisite: median 0.0 min, slowest 406
+- waiting for the front: median 174.6 min, slowest 329
+- idle before the refresh: median 1.6 min, slowest 5
+- refresh run queued: median 0.0 min, slowest 8
+- refresh run: median 7.6 min, slowest 20
+- idle after the last gate: median 0.8 min, slowest 2
+- ready queue: at most 34; busy 12.6 h; landings per busy hour 5.46
+- runner minutes per landing (the jobs' durations): on the landing head, median 29; on superseded heads, median 33, slowest 164; of these on heads that no review and no check refers to, 161 in all
+- PR 487: 3 refreshes after selection (main moved during integration)
+- PR 497: 3 refreshes after selection (main moved during integration)
+- PR 529: 3 refreshes after selection (main moved during integration)
+- PR 531: 2 refreshes after selection (main moved during integration)
+- PR 550: 3 refreshes after selection (main moved during integration)
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 482 | 483 | yes | used | 5 / - / 12 / 19 | 17 / 0 / 0 | 3.0 | 9 | 4 | verified, 19 | 89 | 197 | +1.8 |
+| 484 | 487 | yes | used | 6 / - / 8 / 16 | 0 / 0 / 0 | 2.3 | 8 | 2 | verified, 18 | 75 | - | +0.1 |
+| 504 | 484 | yes | used | 5 / - / 11 / 16 | 0 / 0 / 0 | 2.1 | 7 | 3 | verified, 46 | 64 | - | +0.8 |
+| 490 | 489 | yes | used | 4 / - / 16 / 16 | 22 / 0 / 0 | 2.4 | 6 | 5 | verified, 24 | 69 | 198 | +2.2 |
+| 507 | 517 | yes | used | 5 / - / 26 / 16 | 0 / 0 / 0 | 2.8 | 7 | 3 | verified, 20 | 83 | - | +0.6 |
+| 514 | 513 | yes | used | 4 / - / 6 / 21 | 25 / 0 / 0 | 2.8 | 7 | 5 | verified, 20 | 102 | 217 | +1.9 |
+| 522 | 514 | no | red: none admissible (run 51682276396: it concluded failure) | 1 / - / - / - | 0 / 31 / 0 | 4.7 | 9 | 1 | verified, 22 | 222 | - | -0.0 |
+| 530 | 512 | yes | used | 5 / - / 11 / 5 | 0 / 0 / 0 | 2.6 | 9 | 3 | verified, 54 | 108 | - | +0.1 |
+| 541 | 538 | yes | used | 6 / - / 8 / 13 | 0 / 0 / 0 | 2.3 | 8 | 3 | verified, 52 | 79 | - | +0.8 |
+| 525 | 552 | yes | used | 4 / - / 8 / 21 | 21 / 0 / 0 | 2.6 | 7 | 5 | verified, 20 | 84 | 221, 174 | +2.3 |
+
+Early builds: 10 with a run to serve, 2 without one. Predicted exactly: 9 of 10, and but for documents 0. There when wanted: 9 of 9. Used: 9 of 9.
+Saved, signed, by estimate: +10.7 min in all, for 40 runner minutes of early builds, 7 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (4 pairs): from +7.4 to +8.2 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 9 so far, no red and no late and no unused one; replays aren't counted.
+
+| work of the landing's build | run's start to the last required check, s | before the build job, s | `Build` step, s | after the build job, s | modules compiled | seconds of work | modules in common with 506 | speed factor | work at that machine's speed, s |
+|---|---|---|---|---|---|---|---|---|---|
+| 474 | 374 | - | - | - | - | - | - | - | - |
+| 479 | 475 | 16 | 68 | 348 | 0 | 0 | 0 | - | - |
+| 483 | 515 | 22 | 80 | 353 | 0 | 0 | 0 | - | - |
+| 482 | 553 | 19 | 89 | 352 | 0 | 0 | 0 | - | - |
+| 480 | 441 | - | - | - | - | - | - | - | - |
+| 485 | 436 | - | - | - | - | - | - | - | - |
+| 486 | 423 | - | - | - | - | - | - | - | - |
+| 488 | 400 | - | - | - | - | - | - | - | - |
+| 487 | 424 | 19 | 101 | 249 | 0 | 0 | 0 | - | - |
+| 484 | 464 | 20 | 75 | 307 | 0 | 0 | 0 | - | - |
+| 504 | 406 | 16 | 65 | 261 | 0 | 0 | 0 | - | - |
+| 491 | 425 | - | - | - | - | - | - | - | - |
+| 489 | 496 | 18 | 176 | 244 | 19 | 212 | 18 | - | - |
+| 490 | 385 | 19 | 69 | 224 | 0 | 0 | 0 | - | - |
+| 493 | 429 | - | - | - | - | - | - | - | - |
+| 495 | 372 | - | - | - | - | - | - | - | - |
+| 496 | 385 | - | - | - | - | - | - | - | - |
+| 492 | 543 | 18 | 232 | 247 | 34 | 327 | 24 | - | - |
+| 498 | 408 | - | - | - | - | - | - | - | - |
+| 499 | 444 | 17 | 153 | 225 | 24 | 195 | 21 | - | - |
+| 500 | 445 | - | - | - | - | - | - | - | - |
+| 497 | 399 | 20 | 77 | 241 | 0 | 0 | 0 | - | - |
+| 503 | 414 | - | - | - | - | - | - | - | - |
+| 524 | 714 | 18 | 395 | 242 | 101 | 1061 | 101 | 1.08 | 982 |
+| 505 | 459 | - | - | - | - | - | - | - | - |
+| 506 | 1001 | 20 | 689 | 230 | 296 | 2213 | 296 | 1.00 | 2213 |
+| 508 | 451 | - | - | - | - | - | - | - | - |
+| 509 | 451 | - | - | - | - | - | - | - | - |
+| 511 | 441 | - | - | - | - | - | - | - | - |
+| 510 | 191 | -450 | 166 | 423 | 20 | 201 | 17 | - | - |
+| 516 | 388 | - | - | - | - | - | - | - | - |
+| 515 | 441 | - | - | - | - | - | - | - | - |
+| 518 | 495 | 17 | 180 | 246 | 20 | 209 | 17 | - | - |
+| 519 | 418 | - | - | - | - | - | - | - | - |
+| 520 | 480 | - | - | - | - | - | - | - | - |
+| 517 | 493 | 32 | 155 | 246 | 19 | 175 | 17 | - | - |
+| 507 | 426 | 18 | 83 | 240 | 0 | 0 | 0 | - | - |
+| 521 | 460 | 17 | 160 | 227 | 20 | 189 | 17 | - | - |
+| 523 | 482 | - | - | - | - | - | - | - | - |
+| 494 | 558 | 19 | 233 | 236 | 33 | 294 | 24 | - | - |
+| 513 | 560 | 19 | 216 | 272 | 31 | 280 | 24 | - | - |
+| 514 | 423 | 19 | 102 | 234 | 0 | 0 | 0 | - | - |
+| 528 | 507 | - | - | - | - | - | - | - | - |
+| 522 | 567 | 22 | 222 | 264 | 31 | 290 | 24 | - | - |
+| 529 | 388 | - | - | - | - | - | - | - | - |
+| 531 | 445 | - | - | - | - | - | - | - | - |
+| 512 | 538 | 28 | 216 | 246 | 22 | 270 | 17 | - | - |
+| 530 | 548 | 33 | 108 | 360 | 0 | 0 | 0 | - | - |
+| 534 | 411 | - | - | - | - | - | - | - | - |
+| 533 | 498 | - | - | - | - | - | - | - | - |
+| 535 | 538 | 19 | 223 | 237 | 20 | 272 | 17 | - | - |
+| 536 | 504 | - | - | - | - | - | - | - | - |
+| 537 | 457 | - | - | - | - | - | - | - | - |
+| 540 | 462 | 15 | 182 | 205 | 19 | 204 | 17 | - | - |
+| 538 | 523 | 17 | 206 | 237 | 20 | 225 | 17 | - | - |
+| 541 | 475 | 31 | 80 | 307 | 0 | 0 | 0 | - | - |
+| 542 | 45 | - | - | - | - | - | - | - | - |
+| 545 | 423 | 18 | 84 | 248 | 0 | 0 | 0 | - | - |
+| 544 | 546 | 19 | 210 | 252 | 24 | 245 | 21 | - | - |
+| 548 | 478 | - | - | - | - | - | - | - | - |
+| 549 | 494 | - | - | - | - | - | - | - | - |
+| 547 | 452 | - | - | - | - | - | - | - | - |
+| 552 | 488 | 18 | 200 | 209 | 23 | 274 | 17 | - | - |
+| 525 | 398 | 17 | 85 | 225 | 0 | 0 | 0 | - | - |
+| 532 | 441 | 26 | 85 | 249 | 0 | 0 | 0 | - | - |
+| 550 | 552 | - | - | - | - | - | - | - | - |
+| 539 | 433 | 20 | 99 | 243 | 0 | 0 | 0 | - | - |
+| 543 | 416 | 19 | 89 | 243 | 0 | 0 | 0 | - | - |
+| 546 | 454 | 18 | 101 | 275 | 0 | 0 | 0 | - | - |
+
+The speed factor is the ratio of the seconds that the modules in common with 506 took, above 1 for a slower machine; none is given for fewer than 100. Whether people wait less is read from the clock at the last required check; whether a change is to blame, from the seconds of work (I23 Y5, Y6).
+
+Reading it:
+
+- **All 61 packages landed within 13 hours of the first plans, and most of that was waiting.** The plans came in three lots, at about 15:00, 16:40 and 19:30, and the threads wrote faster than one queue can test: at most 34 changes were ready at once. A change waited 175 minutes for the front at the median and 329 at most. The refresh run took 7.6 minutes at the median, and 5.5 changes landed in a busy hour. Fewer minutes for each landing help, but they don't remove the queue. Three things can: fewer changes at a time (the paced round since 23:35 does this, since work is released only when the queue is clear), packages that share a pull request, or batches.
+- **Choosing the next change cost more than an hour of the queue's time, until it was repaired.** From a landing to the next choice took 87 seconds at the median over 46 landings, longer as more changes waited, and 86 minutes in all (the 17 minutes after 479, when nothing was ready, included). Since PR 530, which asks only about the changes that the choice rests on, and PR 558, which lists the generated files once for each `main`, it has taken 25 seconds at the median over 22 landings, 48 at most. The queue ran 558 from its branch from 00:22 on, before it landed. Step I34 measured the same from outside.
+- **A Lean change after an Agda landing had no store to start from.** The store is published by Lean runs, for their tree, and the run after an Agda landing looked for one of a tree that no Lean run had built. PR 506's build took about 12 minutes for that reason. PR 541 takes the store of the last Lean landing instead. PR 545, the first to need it, built in 84 seconds.
+- **Plans merged by hand start the front's check again.** 487, 497, 531 and 550 were refreshed two or three times because a document landed while they were tested, for about 10 minutes each time that a run was well under way. The changes were documents only. The queue could land a plan between two changes, where it costs nothing; Tim has the offer.
+- **Four stops, none from a package's own fault in its own files.** 510: a download of Lean answered 503 in one job. 528: it merged without a conflict, and didn't compile with 516; the check on the refreshed head found it, which is what that check is for. 542: the self-test of `scripts/early_build.py` met a real race of its own, between two notes that belong together (repaired in PR 558). 532: see the next point.
+- **GitHub called a clean merge a conflict.** 532 held 525's older head, and 525 landed after a refresh, so the two sides had three common ancestors. Git merges those into one first, and GitHub doesn't. The queue stopped, for five minutes. The integrator made git's own merge, which keeps the review, and gave 539, 543 and 546 the new head of the one before. **Branches that are joined ahead must be joined again when the one before was refreshed.** The queue could do so by itself where git's merge is clean.
+- **Joining ahead worked.** 525, 532, 539, 543 and 546 extend the same lists, and landed one after another without a new review or a further conflict in the lists.
+- **Early builds: 9 of 10 predicted exactly, and all 9 used.** The tenth had been built with a front that failed, and was refused for it, as it should be. None served "but for documents". One pair is missing until the judgement after ten.
+- **Batches.** I27 found little gain in testing one Lean and one Agda change together (54 minutes became 48), and Tim declined it. I35 found much more in batches of up to eight for a round like this one (147 became 45), if hardly any change fails, and left open whether GitHub keeps a stale batch out. Tim had that rehearsed in a repository of its own on 25 December (REPORT-I35-REHEARSAL). In CLeaP changes still land one at a time.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in

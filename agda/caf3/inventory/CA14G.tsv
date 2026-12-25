@@ -1,0 +1,15 @@
+# Step CA14G. ../gate.py explains the kinds.
+driver	ca14g/Main.agda	--cubical-compatible	CA14G.Program as a program
+library	ca14g/ca14g.agda-lib	name: cleap-agda-ca14g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA14G/Bands.agda	--safe --cubical-compatible
+core-root	clients/CA14G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA14G/Counts.agda	--safe --cubical-compatible
+core-root	clients/CA14G/Demand.agda	--safe --cubical-compatible
+core-root	clients/CA14G/Machine.agda	--safe --cubical-compatible
+support-root	clients/CA14G/Program.agda	--safe --cubical-compatible	forces the answers and counts while it consumes them; what ca14g/run.py measures
+core-root	clients/CA14G/Rounds.agda	--safe --cubical-compatible
+core-root	clients/CA14G/Workloads.agda	--safe --cubical-compatible
+refused	test/refused/CA14G/OldAnswer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14G/OtherLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14G/SameList.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14G/StillWaiting.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
