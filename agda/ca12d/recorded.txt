@@ -1,0 +1,13 @@
+compared: 4905 queries, in list, order and status, for the reference, the replay and the solver
+cut with every solution returned: 926; cut with no solution to return: 386
+noticed: a truncated test, in 3300 queries
+noticed: the other order, in 963 queries
+noticed: a price without its two last terms, in 952 queries
+noticed: finished when all solutions are there, in 1312 queries
+
+   t    b    c  fuel  status    answers  tested looked at  draws, kB interval, kB
+ 120  120   60    90  cut            29    3600        61        724           91
+ 120  120   60   121  cut            61    5492        61       1119          149
+ 120  120   60   180  exhausted      61    7381        61       1439          149
+ 241  120   60    90  cut             0    3600         0        681            3
+ 241  120   60   180  exhausted       0    7381         0       1335            3
