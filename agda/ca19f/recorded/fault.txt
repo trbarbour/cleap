@@ -1,0 +1,12 @@
+producer: the target counts the draws around it: UnequalTerms in Queries, `unquoteDecl change-offer = hand-over R-free (quote change) change-offe`
+producer: the two sides of a sum change places: UnequalTerms in Queries, `unquoteDecl change-offer = hand-over R-free (quote change) change-offe`
+producer: any function is taken for +: UnequalTerms in Queries, `unquoteDecl area-offer = hand-over R-free (quote area) area-offer`
+producer: any function is taken for the subtraction: UnequalTerms in Queries, `unquoteDecl forgiving-offer = hand-over R-forgiving (quote forgiving) `
+producer: the pair is turned round: UnequalTerms in Queries, `unquoteDecl change-offer = hand-over R-free (quote change) change-offe`
+producer: a successor is dropped: UnequalTerms in Queries, `unquoteDecl fee-offer = hand-over R-withFee (quote withFee) fee-offer`
+syntax: a draw has another place in the supply: UnequalTerms in Queries, `unquoteDecl change-offer = hand-over R-free (quote change) change-offe`
+syntax: the source term has the pair turned round: UnequalTerms in Queries, `unquoteDecl change-offer = hand-over R-free (quote change) change-offe`
+user: a key that isn't known yet is dropped: UnequalTerms in Right, `by nothing  h (inl _ , p) = inl tt , p`
+user: the keys of earlier numbers are forgotten: UnequalTerms in Right, `environment-covered Γ γ js (λ i k → h i (known-first (keysᴱ Γ γ) (keys`
+user: the target is read one too small: UnequalTerms in Right, `by (just k) h e = trans (cong sucᴸ (h k refl)) (cong as-number e)`
+user: an unknown target gets hints all the same: UnequalTerms in Right, `by nothing  h = good refl refl refl`

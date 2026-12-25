@@ -1,0 +1,5 @@
+clients/CA19C/Noted.agda
+clients/CA19C/Linked.agda
+clients/CA19C/Positions.agda
+clients/CA19C/Resumed.agda
+clients/CA19C/Controls.agda

@@ -42,12 +42,13 @@ def test_pure() -> None:
         assert isinstance(f, Form)
         return f
     five = [entry(n) for n in range(1, 6)]
-    assert [e.pr for e in form(*five).members] == [1, 2, 3, 4] and enough(five, form(*five)), "four, the oldest, at once"
-    assert not enough(five[:3], form(*five[:3])), "three ready are landed one at a time"
-    assert not enough([*five[:3], entry(4, "audit")], form(*five[:3], entry(4, "audit"))), "one to be tested alone doesn't count"
+    assert [e.pr for e in form(*five).members] == [1, 2, 3, 4] and enough(form(*five)), "four, the oldest, at once"
+    assert enough(form(*five[:2])), "two that fit are enough"
+    assert not enough(form(five[0])), "one is landed alone"
+    assert not enough(form(five[0], entry(2, "audit"))), "one to be tested alone doesn't count"
     first = [entry(0, "audit"), *five]
-    assert not enough(first, form(*first)), "the oldest goes alone when it must"
-    assert not enough(five, form(*five, joins=lambda ms, e: "both touch x")), "nobody fits"
+    assert not enough(form(*first)), "the oldest goes alone when it must"
+    assert not enough(form(*five, joins=lambda ms, e: "both touch x")), "nobody fits"
 
     # The stop rules.
     def m(red: bool = False, around: float | None = 200.0, whole: float = 600.0) -> Measured:
@@ -361,11 +362,11 @@ def tested(journal: File) -> list[tuple[int, ...]]:
 
 
 def test_landings() -> None:
-    # Six ready: four together, and then two are too few.
+    # Six ready: four together, and then the two that are left.
     site = Site()
     with world(site, agda(1, 2, 3, 4, 5, 6)) as (q, journal):
         assert go(q, journal, range(1, 7)) == (0, "")
-        assert tested(journal) == [(1, 2, 3, 4)] and q.alone == [5, 6] and len(site.merges) == 1
+        assert tested(journal) == [(1, 2, 3, 4), (5, 6)] and not q.alone and len(site.merges) == 2
         _, landed = site.merges[0]
         assert all(site.pulls[n].merge == landed for n in (1, 2, 3, 4)), "each shows as merged"
         site.git("fetch", "-q", "origin", "main")
@@ -378,8 +379,15 @@ def test_landings() -> None:
         assert main_checks.members_of(landed, said.replace("1@", "7@")) == (2,), "another number"
         assert main_checks.members_of(landed, said.replace(site.pulls[1].head, first[1])) == (2,), "another head"
         assert [type(e).__name__ for e in q.seen[2].events] == ["Selected", "Landed"]
-        [m] = pilot.measured(journal)
-        assert not m.red and m.tests == 1 and m.around is not None
+        assert [(m.prs, m.red, m.tests) for m in pilot.measured(journal)] == [((1, 2, 3, 4), False, 1), ((5, 6), False, 1)]
+        assert all(m.around is not None for m in pilot.measured(journal))
+
+    # One of two fails: the other lands, by itself, and the first goes back.
+    site = Site(bad=frozenset({1}))
+    with world(site, agda(1, 2)) as (q, journal):
+        code, err = go(q, journal, [1, 2])
+        assert code == 1 and "[1]" in err and tested(journal) == [(1, 2), (1,), (2,)], (err, tested(journal))
+        assert site.pulls[2].merge and not site.pulls[1].merge and pilot.measured(journal)[0].red
 
     # The third fails: the older half lands, then it goes back alone, and the fourth lands on what then is main.
     site = Site(bad=frozenset({3}))
@@ -440,9 +448,9 @@ def test_landings() -> None:
         assert go(q, journal, [1, 2, 3, 4]) == (0, "") and any(isinstance(l, pilot.Noted) for l in journal.every())
         assert [(len(q.seen[n].events), q.seen[n].saved == q.seen[n].events) for n in (1, 2, 3, 4)] == [(2, True)] * 4
 
-    # Three changes land alone. The process ends after the first, and a restart asks only for the others.
+    # Three changes that are to be tested alone land so. The process ends after the first, and a restart asks only for the others.
     site = Site()
-    with world(site, agda(1, 2, 3)) as (q, journal):
+    with world(site, {n: f"Audit/X{n}.lean" for n in (1, 2, 3)}) as (q, journal):
         with mock.patch.object(Line_, "look", crash_when(lambda: q.alone == [1], Line_.look)), contextlib.suppress(Crash):
             go(q, journal, [1, 2, 3])
         assert q.alone == [1] and go(q, journal, [1, 2, 3]) == (0, "") and q.alone == [1, 2, 3]
@@ -554,10 +562,10 @@ def test_landings() -> None:
     with world(site, mixed) as (q, journal):
         got = go(q, journal, list(mixed))
         assert got == (0, ""), got
-        assert q.alone[0] == 1 and tested(journal) == [(2, 4)], (q.alone, tested(journal))
+        assert q.alone == [1, 5] and tested(journal) == [(2, 4), (3, 6)], (q.alone, tested(journal))
         overtaken = [n for n in mixed if any(isinstance(e, record.Overtaken) for e in q.seen[n].events)]
         assert [type(e).__name__ for e in q.seen[3].events][:2] == ["OvertakeCost", "Overtaken"]
-        assert overtaken == [3], "written in the record of the older change that was passed"
+        assert overtaken == [3, 5], "written in the record of each older change that was passed"
 
     # An older change that was passed once already isn't passed again.
     site = Site()
@@ -565,6 +573,8 @@ def test_landings() -> None:
         q.seen[3] = integrate.Seen(site.pulls[3].head, None, (record.Overtaken(START, 9, None),), ())
         got = go(q, journal, list(mixed))
         assert (got, tested(journal), q.alone) == ((0, ""), [(3, 6)], [1, 2, 4, 5]), (got, tested(journal), q.alone)
+        # 4 and 5 were left, and fit, but for this: 5 adds the file that 2 had added, with the same text.
+        assert pilot.why_alone(integrate.git("rev-parse", "origin/main~1"), site.pulls[5].head) == "a part of it is on main already"
 
     # Red main and a second red batch.
     site = Site()

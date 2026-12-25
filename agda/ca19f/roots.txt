@@ -1,0 +1,6 @@
+clients/CA19F/Program.agda
+clients/CA19F/Package.agda
+clients/CA19F/Right.agda
+clients/CA19F/HandOver.agda
+clients/CA19F/Queries.agda
+clients/CA19F/Controls.agda

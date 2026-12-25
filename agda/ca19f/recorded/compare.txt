@@ -1,0 +1,13 @@
+  queries with a package: 37
+  queries with no package, for a draw that isn't a call: 5
+  queries with no package, for a pair that isn't of sums: 6
+  queries with no package, for a target that isn't a parameter: 2
+  queries with no package, for a total that isn't a sum: 4
+  queries with no package, for an argument that isn't a sum: 3
+  queries with no package, for another subtraction: 3
+  queries with a draw that depends on another draw: 17
+  queries with a function of two arguments: 24
+  queries with a draw that nothing reads: 18
+  queries with an answer that comes twice: 8
+  runs with an answer: 123 of 240
+compared: 60 queries, 300 equations

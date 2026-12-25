@@ -1,0 +1,10 @@
+# Step CA19H: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA19H/Rule.agda
+clients/CA19H/Direct.agda
+clients/CA19H/Right.agda
+clients/CA19H/Shape.agda
+clients/CA19H/Early.agda
+clients/CA19H/Controls.agda
+# Executable support, imported by none of them and without Agda.Builtin.Strict: clients/CA19H/Program.agda
+# Outside both classes, since it does input and output: ca19h/Main.agda
