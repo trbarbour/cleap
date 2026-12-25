@@ -23,6 +23,7 @@
 | **Store.** Compressed paths | By name | `upTo 1500` in 164 ms and not 6,176. Never much slower than the list on generated programs | A module of about 100 lines and its proofs. Up to 15% slower than the plain trie on some shapes | Use it where speed matters. The list stays the reference | The client names `list` |
 | **Store.** The plain trie | By name, for comparison | | Twice as slow as the list for a few choices very deep in calls | Keep it for comparison only | |
 | **Search by rounds** (CA14G's `Keep`) | By name: `CA11J.Rounds`. The first limit is its setting | An answer of price 16 beside trees of 2^40 leaves in 0.16 s. Depth first had none after 20 s, already at price 3 (CA14G). `triangle 96` takes as long as depth first | Where all answers are deep, the first one comes late or never. What waits is kept, up to 2^n subtrees at limit n. An order of its own | **Decided by Tim: offered by name.** Depth first stays the default. Restarting isn't offered | Remove the module. Nothing else uses it |
+| **Store for the search by rounds.** Compressed paths (CA17D) | By name: `CA11J.RoundsStores`. The list stays the reference | `triangle 96`, one answer at a time: 18 ms and not 112. Paths of 1,010 choices: 0.12 s and not 6.8 | **20.8 MB and not 0.4** where 512 paths of 1,000 choices wait and their keys begin one another. Slower where many short paths wait: 32 ms and not 22 | **Decided by Tim on 25 December: offered by name.** Nothing switches by itself | The client names `list` |
 | **CI gate.** The audit in two classes | On main since 25 December (#568) | A new module without a class, or a proof that reaches executable support, fails in CI | An eighth Agda job of about 6 to 9 minutes, and one line for each new module | Done, as agreed | Revert its PR. The other seven parts are untouched |
 
 The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA13A](REPORT-CA13A.md) (sections 4 and 5), and the first allocation from `ca11j/engines.py`. The times are medians on shared machines and can't be compared across reports.
@@ -96,6 +97,23 @@ A fault that the generator and the source reader make alike can only be found by
 
 **How a client should use a result: match on it, or pass it to a function.** Don't name it with `let` or `where` and then use both parts. Agda replaces such a name by the request itself, so the search is there twice, and `opaque` doesn't prevent that. The results stay right. CA17F found this, and `ca11j/engines.py` now has such a client: 4,094 transitions for 2,047. GHC's optimiser happens to merge the two there, and in other clients it doesn't, so the count is made in a build without it. `CA14G.Demand.requests` has the same fault in its text. It is a specification, and programs use `serve`.
 
+**A choice of store** (Tim's decision of 25 December, on [CA17D](REPORT-CA17D.md)). `CA11J.RoundsStores` has the same search with either store: `by-rounds-in s first t`, `more-in s`, `serve-in s`, where `s` is `list` or `compressed`. The store is part of a session's type, so Agda refuses to continue a session with the other one (`test/refused/CA11J/OtherStore`). `CA11J.Rounds` is unchanged and keeps the list.
+
+`CA11J.RoundsStoresCertified` proves, for every tree, first limit and list of requests:
+
+| Statement | Name |
+| --- | --- |
+| Each reply has the same answers in the same order, and the same status after it | `same-replies`, `same-given` |
+| What was served is a beginning of the list that CA17A's law gives, and all of it at the end | `served-prefix-in`, `served-complete-in` |
+| The certificate `Answers`, and the maps to and from an engine's answers | `answers-by-rounds-in`, `to-engine-in`, `from-engine-in` |
+
+**When to take which.** Compressed paths are for paths of more than some ten choices. They cost memory when many deep paths wait at once and their keys begin one another, as the keys of generated programs do: about 40 bytes for each path that waits and each choice on it. The list shares what two paths have in common, and a trie copies the way to each new key. If the keys soon part, the same tree takes 0.5 MB. The list is also better when many short paths wait. One run each through this interface, all answers in one request (`ca11j/engines.py`):
+
+| Tree | List | Compressed |
+| --- | --- | --- |
+| `triangle 96` | 120 ms, 4.7 MB live | 43 ms, 5.1 MB |
+| 1,024 paths of 410 choices, each key begins the next | 1,189 ms, 0.3 MB | 59 ms, **8.5 MB** |
+
 ## 7. The stream of answers
 
 **How a client uses it.** `stream-by store fuel t` gives the answers one at a time, and the status where they end. `fold` makes a summary of all answers with the status, in one pass. `take k` gives at most k answers, and a status only if it saw the end. `final` gives the status alone, at the cost of the whole search.
@@ -126,9 +144,8 @@ A fault that the generator and the source reader make alike can only be found by
 - Memory figures are seen at collections and are lower bounds.
 - The types can't say which `join` waits, since all are equal by `refl`. `ca11j/engines.py` and `ca11j/frozen.py` compare what is allocated.
 - A call inside a derived recursion step still takes at most two arguments (CA12E). Adopting its rules is a change of its own.
-- The search by rounds keeps its decisions in the runtime's list. CA14G hasn't tried it with compressed paths, where many waiting subtrees could cost much more memory.
 - That a compiled request does no more work than its transitions is counted on one shape and measured on another, and not proved.
 - A new round counts as one transition, however many subtrees wait. So a quota doesn't bound the time of a request. The review of 25 December proposes to make this step interruptible, as a trial (CA17B).
-- **Compressed paths can cost memory quadratic in the depth.** If a program's recursive call stands on the left of its choice, each waiting right side holds its own copy of the decisions: 80 MB at 2,000 choices, against 0.4 with the list. This holds for the engines and the stream alike. They are still much faster there, 0.4 seconds against 14. `upTo` and `triangle` don't have it ([CA16A](REPORT-CA16A.md)).
+- **Compressed paths can cost memory quadratic in the depth.** If a program's recursive call stands on the left of its choice, each waiting right side holds its own copy of the decisions: 80 MB at 2,000 choices, against 0.4 with the list. This holds for the engines and the stream alike, and for the search by rounds in the way that section 6 describes. They are still much faster there, 0.4 seconds against 14. `upTo` and `triangle` don't have it ([CA16A](REPORT-CA16A.md)).
 - The order of the answers by rounds is proved in CA17A (`CA17A.Served.served-prefix`; [report](REPORT-CA17A.md)): sorted by the larger of the first limit and the price, ties from left to right, and a beginning of that list when the client stops early. It holds for a session that keeps its first limit.
 - Before the search by rounds is used outside the study, hide the constructor of `Session`, or give a session together with a checked history, as the review advises. In the study it stays public, so that the proofs and controls can name a state.
