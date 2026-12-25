@@ -1,0 +1,12 @@
+# Step CA13H. ../gate.py explains the kinds.
+core-root	clients/CA13H/Brute.agda	--safe --cubical-compatible
+core-root	clients/CA13H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13H/Enumerate.agda	--safe --cubical-compatible
+core-root	clients/CA13H/Language.agda	--safe --cubical-compatible
+core-root	clients/CA13H/Occurrences.agda	--safe --cubical-compatible
+core-root	clients/CA13H/Query.agda	--safe --cubical-compatible
+core-root	clients/CA13H/Store.agda	--safe --cubical-compatible
+refused	test/refused/CA13H/LostCorrelation.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13H/ModelsAreNoOccurrences.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13H/StoppedIsNoContradiction.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13H/YoungerDefinition.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

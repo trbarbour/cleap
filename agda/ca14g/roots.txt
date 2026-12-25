@@ -1,0 +1,7 @@
+clients/CA14G/Machine.agda
+clients/CA14G/Bands.agda
+clients/CA14G/Rounds.agda
+clients/CA14G/Counts.agda
+clients/CA14G/Demand.agda
+clients/CA14G/Workloads.agda
+clients/CA14G/Controls.agda

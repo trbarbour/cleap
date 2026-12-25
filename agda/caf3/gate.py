@@ -445,6 +445,8 @@ def collect(agda: Path, roots: Sequence[str]) -> Evidence:
     if not roots:
         raise NoVerdict("the inventory has no root")
     r = subprocess.run([str(agda / "caf3/audit.sh"), *roots], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if r.returncode != 0:                          # the verdict quotes the last line only, which may not say what went wrong
+        print("the end of what the collector said:", *r.stderr.splitlines()[-40:], sep="\n  ", file=sys.stderr)
     return read_evidence(r.returncode, r.stdout, r.stderr, roots)
 
 

@@ -1,0 +1,5 @@
+# Step REP22 (doc/TASK-LEAN-AFTER-526.md, REP22): the direction of an alias and the dropping of a branch, and the controls.
+Cleap/Bridge/REP22Alias.lean
+Cleap/Bridge/REP22Drop.lean
+Cleap/Bridge/REP22Search.lean
+Cleap/Tests/REP22Alias.lean

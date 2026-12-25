@@ -79,11 +79,12 @@ jobs:
     outputs:
       store: ${{ steps.keys.outputs.store }}
     steps:
-      # Depth 2: the keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
-      # of the PR into its base; for main, the merge commit of the PR that just landed).
+      # The keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge of the PR into its base; for
+      # main, the merge commit of the PR that just landed). The depth is for CB2, which looks back from the base past
+      # landings that built no Lean.
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 12
 
       # CB1: Lake's content-addressed artifact store (doc/integration/merge-log.md section 3.2; Fable's
       #      rulings of 20 December; review of PR 259). Tim's requirement: an item whose inputs hash the same is
@@ -97,8 +98,8 @@ jobs:
       #           rule of scripts/store-artifact.py. It is raced against the ordinary
       #           build, which starts from the others at once; it holds the whole build and is never merged with
       #           them (step I12, L5).
-      #        1. CB2 (I7.3, K5-K7), a PR's run only: the store published for its base's tree, as an artifact of
-      #           the run that built it. Restored only from a green run of this repository, on a head of this
+      #        1. CB2 (I7.3, K5-K7), a PR's run only: the store published for its base's tree, or, when the last landings
+      #           built no Lean, for the tree of the last one that did, as an artifact of the run that built it. Restored only from a green run of this repository, on a head of this
       #           repository, that has landed (scripts/store-artifact.py).
       #        2. The PR's own newest store (GitHub cache).
       #        3. Only when 1 found nothing: main's store for this exact base, else main's newest (cache).
@@ -126,7 +127,6 @@ jobs:
             echo "save=$pr-$base-${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
             echo "own=$pr-" >> "$GITHUB_OUTPUT"
             echo "ispr=true" >> "$GITHUB_OUTPUT"
-            echo "lookup=$(git rev-parse 'HEAD^1^{tree}')" >> "$GITHUB_OUTPUT"
           else
             echo "save=$prefix-main-$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "ispr=false" >> "$GITHUB_OUTPUT"
@@ -153,7 +153,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/store-artifact.py find --repo "${{ github.repository }}" \
-            --tree "${{ steps.keys.outputs.lookup }}" \
+            --base HEAD^1 \
             | tee -a "$GITHUB_OUTPUT"
 
       - name: Download the published store
@@ -177,7 +177,7 @@ jobs:
           f="${{ runner.temp }}/published/${{ steps.published.outputs.name }}"
           if [ "${{ steps.download.outcome }}" = "success" ] && tar --zstd -xf "$f" -C ~/lake-store; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
-            echo "CB2: restored the store published by run ${{ steps.published.outputs.run }} for tree ${{ steps.keys.outputs.lookup }}" >> "$GITHUB_STEP_SUMMARY"
+            echo "CB2: restored the store published by run ${{ steps.published.outputs.run }} for tree ${{ steps.published.outputs.tree }}" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "CB2: the store of run ${{ steps.published.outputs.run }} could not be fetched; falling back to main's cache (K7)" >> "$GITHUB_STEP_SUMMARY"
@@ -353,15 +353,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, clients, generator, collision, routes]
+        part: [modules, studies1, studies2, clients, generator, collision, routes, roots]
     steps:
+      # Depth 2: HEAD is GitHub's test merge of a pull request, and HEAD^1 its base.
       - uses: actions/checkout@v7
         with:
           sparse-checkout: agda
+          fetch-depth: 2
       - name: Install Nix
         run: ./agda/scripts/install-nix.sh
       - name: Check the study (${{ matrix.part }})
-        run: ./agda/scripts/check.sh ${{ matrix.part }}
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        # CAF3: part `roots` compares the inventory of the study with the commit from which the whole change starts. A push
+        # can hold several commits, so that is what the branch was before it, not HEAD^1. If that commit can't be had, the
+        # part ends with 2, no verdict: run the job again, or compare by hand with a full history (REPORT-CAF5, section 6).
+        run: |
+          base=HEAD^1
+          if [ "$EVENT" = push ]; then
+            base=$BEFORE
+            git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --quiet --no-tags --depth=1 origin "$base" || true
+          fi
+          CLEAP_AGDA_BASE=$base ./agda/scripts/check.sh ${{ matrix.part }}
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:
@@ -401,12 +415,15 @@ jobs:
           python3 scripts/integrate.py --self-test
           python3 scripts/merge-log.py --self-test
           python3 scripts/lean_header.py --self-test
+          python3 scripts/test_batch_pilot.py
+          python3 scripts/i35/test_batch.py
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
           python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/early_build.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
             scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py \
             scripts/value_readers.py scripts/second-kernel/second_kernel.py
+          MYPYPATH=scripts/i35:scripts/i27:scripts python3 -m mypy --strict scripts/batch_pilot.py scripts/test_batch_pilot.py
 
   # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if `changes` and
   # `scripts` succeeded, every job of a suite that this run needs succeeded, and every job of the other was skipped:

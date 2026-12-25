@@ -1,0 +1,17 @@
+# Step CA13F. ../gate.py explains the kinds.
+core-root	clients/CA13F/Binders.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Elaborated.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Lifted.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Look.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Meaning.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Mistaken.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Observed.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Reference.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Reified.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Requests.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Spec.agda	--safe --cubical-compatible
+core-root	clients/CA13F/Wrong.agda	--safe --cubical-compatible
+refused	test/refused/CA13F/DrawnAfresh.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13F/FailureRead.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13F/OuterForInner.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13F/SilentExchange.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

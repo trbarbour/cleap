@@ -1,0 +1,15 @@
+# Step CA13A. ../gate.py explains the kinds.
+driver	ca13a/Main.agda	--cubical-compatible	CA13A.Demands as a program
+driver	ca13a/Marked.agda	--cubical-compatible	the same, and it notes each part of a tree that is looked at; what ca13a/stream.py counts
+library	ca13a/ca13a.agda-lib	name: cleap-agda-ca13a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA13A/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA13A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13A/Stream.agda	--safe --cubical-compatible
+core-root	clients/CA13A/Strict.agda	--safe --cubical-compatible
+core-root	clients/CA13A/Trees.agda	--safe --cubical-compatible
+core-root	clients/CA13A/Work.agda	--safe --cubical-compatible
+support-root	clients/CA13A/Demands.agda	--safe --cubical-compatible	reads a request and consumes a list or a stream; what ca13a/stream.py measures. It uses Agda.Builtin.Strict
+refused	test/refused/CA13A/CutEndsStream.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13A/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13A/StatusAfterStopping.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13A/StatusSkipsRight.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

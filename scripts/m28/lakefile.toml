@@ -1,0 +1,20 @@
+# Step M28 (doc/TASK-LEAN-AFTER-554.md): for which values a recorded derivation of step M23 can be used again, outside the build. `run.sh` says how.
+name = "M28Measure"
+defaultTargets = ["Recorded"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+# The systems, the search and the text form of step M23, unchanged. It has a `main` of its own, so `Reuse.lean` is no program: Lean runs it.
+[[lean_lib]]
+name = "M23Search"
+srcDir = "../m23"
+roots = ["Measure"]
+
+[[lean_lib]]
+name = "Recorded"
