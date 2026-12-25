@@ -118,7 +118,7 @@ class Obs:
     checks: tuple[Check, ...]   # every check run on the head
     docs_only: bool             # the change touches documentation only: CI skips every suite (CD1), so a refresh waits for no store
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
-    generated_conflict: bool = False         # not mergeable, but every conflicted file is a generated one (I10 K6)
+    generated_conflict: bool = False         # not mergeable, but every file that git finds in conflict, if any, is generated (I10 K6)
     advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
 
 
@@ -180,11 +180,11 @@ def decide(o: Obs) -> Action:
     if o.behind:                    # GitHub refuses a head that doesn't contain main's tip, documentation too (since 25 December)
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
-        if not o.mergeable and (o.docs_only or not o.generated_conflict):
+        if not o.mergeable and not o.generated_conflict:
             return Stop("conflict with main: its own thread resolves it (a resolved conflict needs a new review)")
         if o.docs_only:
             # The documentation fast path (CHECKS rule 5, CD1): its Lean jobs are skipped, so no store is waited for.
-            return Refresh()
+            return Refresh() if o.mergeable else Regenerate()
         if o.store_published or o.main_run_done or not o.main_change_code:
             return Refresh() if o.mergeable else Regenerate()
         return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)",
@@ -406,9 +406,13 @@ def generated_on(main: str, tool: Tool = INVENTORY) -> frozenset[str]:
 
 @functools.lru_cache(maxsize=None)
 def generated_conflict(main: str, head: str, tool: Tool = INVENTORY) -> bool:
-    """Whether merging `main` into `head` conflicts, as GitHub sees it, only in files that `main`'s tool generates."""
+    """Whether merging `main` into `head`, which GitHub calls a conflict, conflicts only in files that `main`'s tool generates, or
+    not at all. The latter happens with several common ancestors: git merges those into one first, and GitHub doesn't (PR 532,
+    whose branch held an older head of a change that had landed after a refresh). `regenerate` then makes git's own merge."""
     conflicted = text_merge([head, main]).conflicted
-    if not conflicted or not all(p.endswith(".lean") for p in conflicted):
+    if not conflicted:
+        return True
+    if not all(p.endswith(".lean") for p in conflicted):
         return False
     return conflicted <= generated_on(main, tool)
 
@@ -1999,7 +2003,7 @@ def self_test() -> int:
     # I10 K6: a conflict only in generated files is refreshed by the script, when a refresh may start; else it waits.
     gen = replace(behind, mergeable=False, generated_conflict=True)
     assert isinstance(decide(gen), Wait) and decide(replace(gen, store_published=True)) == Regenerate()
-    assert isinstance(decide(replace(gen, docs_only=True)), Stop)
+    assert decide(replace(gen, docs_only=True)) == Regenerate()     # its short run needs no store
     # T6 (3): a head that moves during the run stops.
     d = decide(replace(ready, head_sha="z" * 40))
     assert isinstance(d, Stop) and "head moved" in d.why, d
@@ -2569,6 +2573,14 @@ def self_test_regenerate() -> None:
         assert generated_conflict(main, head, counting) and generated_conflict(main, third, counting) and asked == [main, main]
         assert generated_conflict(later, third, counting) and not generated_conflict(later, both, counting), "another file conflicts too"
         assert asked == [main, main, later], "each main has its own list"
+        # PR 532: two common ancestors. git's merge is clean, so the script makes it, without asking the tool for its list first.
+        early, part = commit("main 0", {"B.lean": "b, on main\n"}, at=base), commit("part", {"A.lean": "a, part\n"}, at=base)
+        def joined(first: str, second: str) -> str:
+            return git("commit-tree", text_merge([first, second]).tree, "-p", first, "-p", second, "-m", "join", env=env)
+        ahead = commit("on top", {"C.lean": "c\n"}, at=joined(early, part))
+        landed = joined(commit("main 1", {"D.lean": "d\n"}, at=early), part)
+        assert len(git("merge-base", "--all", ahead, landed).split()) == 2 and generated_conflict(landed, ahead, counting)
+        assert kind(regenerate(landed, ahead, "x", tool)) == "clean" and asked == [main, main, later]
         good = regenerate(main, head, "x", tool)
         assert git("show", f"{good}:Gen.lean") == "-- generated\nm\nn\no" and kind(good) == "regenerated", kind(good)
         assert kind(amended(good, {"Gen.lean": "-- generated\nm\nn\no\n-- by hand\n"})) == "conflict"
