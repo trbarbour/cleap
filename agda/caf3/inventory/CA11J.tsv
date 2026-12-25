@@ -6,6 +6,10 @@ core-root	clients/CA11J/Certified.agda	--safe --cubical-compatible
 core-root	clients/CA11J/Compressed.agda	--safe --cubical-compatible
 core-root	clients/CA11J/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA11J/Engines.agda	--safe --cubical-compatible
+core-root	clients/CA11J/Rounds.agda	--safe --cubical-compatible
+core-root	clients/CA11J/RoundsCertified.agda	--safe --cubical-compatible
+core-root	clients/CA11J/RoundsControls.agda	--safe --cubical-compatible
 support-root	clients/CA11J/Deep.agda	--safe --cubical-compatible	long paths, as trees to run; what ca11j/deep.py measures
 support-root	clients/CA11J/Program.agda	--safe --cubical-compatible	reads a request and prints with the engine that it names; what ca11j/engines.py runs
 refused	test/refused/CA11J/OtherOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11J/OtherRound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -8,16 +8,24 @@
 --   member  those of CA10J.Program: u `upTo n`, t `triangle n`, d three choices after n calls, ...
 --   demand  r the status and every answer   1 the first answer alone   s the status alone
 --
+-- or `by<member><demand> <n> <first> <k> <quota> <times>`, the search by rounds from the limit
+-- `first`: so many requests, each for k answers within that quota. With r there are fewer
+-- requests if nothing is left; after the answers of each one comes `;`, and at the end the
+-- status. With a the outcome of all requests is printed as an engine's is. There is one member
+-- more here, h: one answer of price n, beside trees of height 40 that only fail (CA14G.Workloads).
+--
 -- No proof is imported.
 module CA11J.Program where
 
 open import Kics.Base
 open import Kics.Runtime
-open import Meaning.Demand using (Ty; Val)
+open import Meaning.Demand using (Ty; nat; Val)
 open import Asking using (number; last; showValue; showOutcome; _&_)
 open import CA10F.Program using (showStatus)
 open import CA10J.Program using (Work; work; works)
+open import CA14G.Workloads using (hidden)
 open import CA11J.Engines
+open import CA11J.Rounds
 open import Agda.Builtin.Char using (Char)
 open import Agda.Builtin.String using (String; primStringToList)
 
@@ -42,6 +50,20 @@ show τ _   o = "not a request\n"
 perform : Engine → Work → Char → Nat → String
 perform e (work τ t) d fuel = show τ d (search-by e fuel t)
 
+batches : (τ : Ty) (k quota times : Nat) → Session (Val τ) → String
+batches τ k quota zero    s = showStatus (state-of s) & "\n"
+batches τ k quota (suc m) s with state-of s | more k quota s
+... | exhausted | _      = "exhausted\n"
+... | cut       | vs , r = all vs & "; " & batches τ k quota m r
+  where
+  all : List (Val τ) → String
+  all []       = ""
+  all (v ∷ vs) = showValue τ v & " " & all vs
+
+member-by-rounds : Char → Nat → Maybe Work
+member-by-rounds 'h' n = just (work nat (hidden n 40 []))
+member-by-rounds w   n = works w n
+
 program : String → String
 program input = read (primStringToList input)
   where
@@ -51,6 +73,31 @@ program input = read (primStringToList input)
   ... | _      | _         = "not a request\n"
   with-numbers _ _ _ _ = "not a request\n"
 
+  numbers : Nat → List Char → Maybe (List Nat)
+  numbers zero    cs = nothing
+  numbers (suc zero) cs with last cs
+  ... | just n  = just (n ∷ [])
+  ... | nothing = nothing
+  numbers (suc m) cs with number cs
+  ... | just (n , ' ' ∷ ds) = after (numbers m ds)
+    where
+    after : Maybe (List Nat) → Maybe (List Nat)
+    after (just ns) = just (n ∷ ns)
+    after nothing   = nothing
+  ... | _ = nothing
+
+  in-rounds : Char → Char → Maybe (List Nat) → String
+  in-rounds w d (just (n ∷ first ∷ k ∷ quota ∷ times ∷ [])) with member-by-rounds w n | d
+  ... | just (work τ t) | 'r' = batches τ k quota times (by-rounds first t)
+  ... | just (work τ t) | 'a' = showOutcome τ (given (copies times) (by-rounds first t))
+    where
+    copies : Nat → List (Nat × Nat)
+    copies zero    = []
+    copies (suc m) = (k , quota) ∷ copies m
+  ... | _               | _   = "not a request\n"
+  in-rounds _ _ _ = "not a request\n"
+
   read : List Char → String
+  read ('b' ∷ 'y' ∷ w ∷ d ∷ ' ' ∷ cs) = in-rounds w d (numbers 5 cs)
   read (s ∷ j ∷ w ∷ d ∷ ' ' ∷ cs) = with-numbers (engine s j) w d (number cs)
   read _                          = "not a request\n"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step CA11J: each engine that a client can choose, compiled (doc/trace/CA11J.md). Run by hand, two minutes; the study's check
+"""Step CA11J: each search that a client can choose, compiled (doc/trace/CA11J.md). Run by hand, three minutes; the study's check
 covers agda/clients/CA11J and agda/test/refused/CA11J only.
 
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11j/engines.py'
@@ -8,6 +8,8 @@ covers agda/clients/CA11J and agda/test/refused/CA11J only.
 2. The choice of a `join` is a real one. The types can't tell, so this compares what a program allocates until the first answer
    with what it allocates for the status of the whole run: a strict engine needs as much, and a waiting one next to nothing.
 3. No proof is compiled into the client.
+4. The search by rounds gives each client what it asks for, in the order of its rounds, by an account that sorts the answers by
+   price and makes no search. It finds an answer beside trees of 2^40 leaves that only fail.
 Needs `agda` of the study's pin on the PATH, and works on a copy.
 """
 import importlib.util
@@ -72,6 +74,64 @@ def check(program: Path) -> None:
     print(f"answers: {len(work)} runs printed what was expected, on {len(ENGINES)} names of engines")
 
 
+PLENTY: Final = 10 ** 15
+BYTES: Final = 600            # seen: 473 when a request runs once, 1,113 when the program runs it three times
+
+# Written by hand from the meaning of the requests.
+ROUNDS_BY_HAND: Final = {"byur 2 0 1 100 2": "2 ; 1 ; cut", "byur 2 0 9 100 1": "2 1 0 ; exhausted", "byur 2 0 9 1 1": "; cut", "byur 2 0 0 100 2": "; ; cut",
+                         "byur 2 0 1 100 0": "cut", "byxr 2 0 1 100 1": "not a request", "byur 2 0 1 100": "not a request", "byus 2 0 1 100 1": "not a request", "byua 2 0 1 100 2": "cut 2 1", "byua 2 0 1 100 4": "exhausted 2 1 0"}
+
+
+def in_rounds(member: str, n: int, first: int) -> list[str]:
+    """Every answer, in the order in which the rounds give them. The first round has all that cost at most `first`, and each later
+    one has one price. Python's sort keeps the order of the tree within a round."""
+    return [f.rendered("", [answer]).strip() for answer, cost in sorted(f.priced(member, n), key=lambda one: max(one[1], first))]
+
+
+def rounds(program: Path) -> None:
+    count = 0
+
+    def batches(request: str) -> tuple[list[list[str]], str]:
+        nonlocal count
+        count += 1
+        *found, status = sampled(program, request).output.rstrip("\n").split("; ")
+        return [batch.split() for batch in found], status
+
+    for request, want in ROUNDS_BY_HAND.items():
+        count += 1
+        if (got := sampled(program, request).output) != want + "\n":
+            fail(f"'{request}' prints {got[:300]!r}; expected {want!r}")
+    for member, n in [(member, n) for member in "uti" for n in range(4 if member != "i" else 3)]:
+        for first in range(f.enough(member, n) + 2):
+            every = in_rounds(member, n, first)
+            for k in (1, 2, 3, len(every) + 1):
+                want = [every[i:i + k] for i in range(0, len(every), k)]
+                got, status = batches(f"by{member}r {n} {first} {k} {PLENTY} {PLENTY}")
+                # Where the last answer fills a request, one more request may be needed to see that nothing is left.
+                if got not in (want, [*want, []]) or status != "exhausted":
+                    fail(f"by{member}r {n} {first}, {k} at a time: {got} {status}; expected {want}")
+                if len(every) > k and batches(f"by{member}r {n} {first} {k} {PLENTY} 1") != (want[:1], "cut"):
+                    fail(f"by{member}r {n} {first}, {k} once: not the first {k} and `cut`")
+            for quota in (1, 2, 7):
+                got, status = batches(f"by{member}r {n} {first} 2 {quota} {PLENTY}")
+                if [a for batch in got for a in batch] != every or status != "exhausted" or max(map(len, got)) > 2:
+                    fail(f"by{member}r {n} {first}, within {quota} transitions: {got} {status}")
+                if (got_all := sampled(program, f"by{member}a {n} {first} 2 {quota} 60").output) != f.rendered("exhausted", []).replace("\n", "".join(f" {a}" for a in every) + "\n"):
+                    fail(f"by{member}a {n} {first}, 60 requests within {quota} transitions: {got_all}; expected {every}")
+                count += 1
+    print(f"by rounds: {count} runs gave what was expected")
+
+    # An answer of price p, beside trees of 2^40 leaves that only fail. A search with limit p makes 2^(p+1) - 1 transitions.
+    # Results that are right can still have been computed several times over: `more` says how. Hence the bound.
+    p = 16
+    request = f"byhr {p} 0 1 {PLENTY} 1"
+    sample = sampled(program, request)
+    each = 1e6 * sample.allocated / (2 ** (p + 1) - 1)
+    if sample.output != "0 ; cut\n" or each > BYTES:
+        fail(f"'{request}' prints {sample.output[:300]!r} and allocates {each:.0f} bytes for each transition; at most {BYTES} are expected")
+    print(f"an answer of price {p}, beside trees of 2^40 leaves that only fail: {1000 * sample.elapsed:.0f} ms, {each:.0f} bytes allocated for each transition")
+
+
 def joins(program: Path) -> None:
     print("engine | MB allocated until the first answer of triangle 128 | for the status alone")
     for engine in ENGINES:
@@ -91,10 +151,11 @@ def main() -> None:
         if done.returncode != 0:
             fail(f"the driver is not compiled: {done.stdout[-3000:]}{done.stderr}")
         code = root / "out" / "MAlonzo" / "Code"
-        if proofs := [m for m in ("CA11J/Certified", "CA10J/Agreement", "CA10A/Answers", "Cubical") if (code / m).exists() or (code / f"{m}.hs").exists()]:
+        if proofs := [m for m in ("CA11J/Certified", "CA10J/Agreement", "CA10A/Answers", "CA11J/RoundsCertified", "CA14G/Demand", "CA14G/Rounds", "Cubical") if (code / m).exists() or (code / f"{m}.hs").exists()]:
             fail(f"proofs are compiled into the client: {proofs}")
         check(root / "out" / "Main")
         joins(root / "out" / "Main")
+        rounds(root / "out" / "Main")
 
 
 if __name__ == "__main__":
