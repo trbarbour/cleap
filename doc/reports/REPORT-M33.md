@@ -179,7 +179,7 @@ For Tim to decide, if a finder goes into the command:
 
 **Machine:** a cloud container with 4 processors, Intel Xeon at 2.30 GHz, 15 GB, doing nothing else. No other thread shares it.
 
-**Run locally**, all with exit code 0, on Lean 4.36.0 with main 084b652c merged: `lake build --wfail` (2,228 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts. The measurements ran on b5119ef4, before that merge; afterwards the answers for the client requests and for the equalities were the same. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
+**Run locally**, all with exit code 0, on Lean 4.36.0 with main 4f7a4414 merged: `lake build --wfail` (2,248 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts. The finders were measured on b5119ef4 and the command again on 084b652c. All answers of the finders were the same both times. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, with `backward.match.sparseCases = false`, also in `scripts/m33/lakefile.toml` and in each cold command.
 

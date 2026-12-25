@@ -114,7 +114,8 @@ theorem with_hints :
 theorem with_choices : (table M7Max.maxF.negChecker M7Max.maxF.negTable (M7Max.maxF.input 3 3) M7Max.maxF.negQuery.body .any).answer = some true := by decide +kernel
 
 /-- **An undefined input has no answer from the command.** -/
-theorem undefined_input : shown (table M1Client.bounded.negChecker M1Client.bounded.negTable (M1Client.bounded.input .bot) M1Client.bounded.negQuery.body .any) = .miss [.partialInput] := by
+theorem undefined_input :
+    shown (table (Γ := [.nat]) M1Client.bounded.negChecker M1Client.bounded.negTable (Source.Val.bot : Source.Val .nat) M1Client.bounded.negQuery.body .any) = .miss [.partialInput] := by
   decide +kernel
 
 /-! ## Wrong evidence -/
