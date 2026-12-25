@@ -94,3 +94,4 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 7 | `check.sh roots` with an empty comparison base, and with one that doesn't exist | Exit 2, no verdict |
 | 7 | `change_routes.py --self-test` | Passed. A change of the inventory alone runs the Agda jobs |
 | 7 | Lines for CA13A and CA13F. CA13F's five probes are now part of their faults' patches | No kind fits them: they are safe modules that hold only on a copy with a fault. The gate's rules are unchanged. `ca13f/replay.sh`: all nine parts as expected |
+| 7 | `gate.py check` on main with CA13A and CA13F, and all changes to here | Passed: 244 core roots, 22 support roots, 320 modules reached |
