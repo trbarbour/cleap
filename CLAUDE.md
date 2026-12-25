@@ -11,12 +11,11 @@ and REP25 locally. Pace submissions by measured integration cost and
 keep timing slots exclusive across streams.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Prioritise CA11J integration. Preserve [CA14 checkpoints](doc/TASK-AGDA-AFTER-528.md#when-to-start)
-and CA15 dependencies. Check local ownership first. Offer CA16B and CA16C
-at #559 in up to two additional local slots, including parked branches.
-Follow the [Agda plan](doc/STREAMS.md#agda-work-alongside-ca14) and
-[handoff rules](doc/TASK-AGDA-AFTER-559.md#dispatch-and-handoff). Park results
-without pushing until release. Coordinate capacity across both streams.
+The CA14 and CA16 release checkpoint has cleared. Prioritise ready earlier
+work. Preserve CA15 dependencies and check local ownership. Offer unclaimed
+CA17A–C in up to three new local slots under the [Agda plan](doc/STREAMS.md#agda-after-the-shared-changes)
+and [handoff rules](doc/TASK-AGDA-ROUNDS.md#dispatch). The roots job is active.
+Include each study's own inventory. Coordinate submissions across streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
