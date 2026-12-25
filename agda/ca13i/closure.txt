@@ -13,6 +13,7 @@ Keys CA10E.Fuel
 Keys CA13I.Keys
 Keys Kics.Bag
 Keys Kics.Base
+Keys Kics.Outcome
 Keys Kics.Runtime
 Replay Agda.Builtin.Bool
 Replay Agda.Builtin.Equality
@@ -30,6 +31,7 @@ Replay CA13I.Keys
 Replay CA13I.Replay
 Replay Kics.Bag
 Replay Kics.Base
+Replay Kics.Outcome
 Replay Kics.Runtime
 Cache Agda.Builtin.Bool
 Cache Agda.Builtin.Equality
@@ -47,6 +49,7 @@ Cache CA13I.Cache
 Cache CA13I.Keys
 Cache Kics.Bag
 Cache Kics.Base
+Cache Kics.Outcome
 Cache Kics.Runtime
 Controls Agda.Builtin.Bool
 Controls Agda.Builtin.Equality
@@ -66,4 +69,5 @@ Controls CA13I.Keys
 Controls CA13I.Replay
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime

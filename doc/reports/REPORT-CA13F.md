@@ -76,7 +76,7 @@ The row "None, None" is a finite test. I didn't prove that the two groupings of 
 
 **The first four.** Most of those files fail because they import another one. By themselves four of CA11H notice: `Closed`, the proof of what the search returns; `Lenient`, by one computed list; and the refusals `ShortOnFuel`, by one row, and `RedrawnForShared`, since under `redrawn-nested` the two queries become one. In CA11G it is `Cases`, by one list. None of these compares syntax, so none says which binder is wrong.
 
-**What stays silent is as telling.** `CA11H.Linked` is accepted on every one of these copies. It proves that the generated program and the generated source term correspond, and they do: both are wrong in the same way. The files in [`probes/`](../../agda/ca13f/probes) show it on each copy. There the registry's check passes, the terms of `change` and `redrawn` are exactly the wrong ones that I wrote by hand, and the programs first differ from the arithmetic at the request in section 3.
+**What stays silent is as telling.** `CA11H.Linked` is accepted on every one of these copies. It proves that the generated program and the generated source term correspond, and they do: both are wrong in the same way. A probe in each fault's [patch](../../agda/ca13f/faults) shows it on the copy. There the registry's check passes, the terms of `change` and `redrawn` are exactly the wrong ones that I wrote by hand, and the programs first differ from the arithmetic at the request in section 3.
 
 **Under `inlined`** the two queries are right, since they bind calls. I also ran the whole of `check.sh` on a copy with this fault and without this step's files. It exits 0, with the compiled parts and the comparison of printed code.
 

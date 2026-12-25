@@ -15,10 +15,27 @@
 # on a machine of its own, those that its matrix lists (they must be PARTS: scripts/change_routes.py), and
 # nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-PARTS=(modules studies1 studies2 clients generator collision routes)
+PARTS=(modules studies1 studies2 clients generator collision routes roots)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
+# Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
+# CAF3; doc/ARCHITECTURE.md, "Agda audit classes and strictness"). It has a toolchain of its own, so it runs before the
+# study's is entered. CLEAP_AGDA_BASE is the commit that the inventory is compared with; CI gives it. If it is empty there is
+# no verdict, and if it isn't set, as by hand, the gate says that it compared nothing. It ends with 1 if a rule is broken,
+# and with 2 if there is no verdict.
+roots() {
+  command -v python3 >/dev/null || { echo "agda check: no verdict on the roots: part roots needs python3" >&2; return 2; }
+  python3 "$here/caf3/gate.py" check ${CLEAP_AGDA_BASE+--base "$CLEAP_AGDA_BASE"}
+}
+
 if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
+  [ $# -gt 0 ] || set -- "${PARTS[@]}"
+  others=()
+  for part; do
+    if [ "$part" = roots ]; then roots || exit; else others+=("$part"); fi
+  done
+  [ "${#others[@]}" -gt 0 ] || exit 0
+  set -- "${others[@]}"
   command -v nix-shell >/dev/null || { echo "agda check: needs Nix (https://nixos.org/download)" >&2; exit 1; }
   exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/scripts/check.sh" "$@")"
 fi
@@ -30,6 +47,7 @@ for part; do
   case " ${PARTS[*]} " in *" $part "*) ;; *) fail "no part '$part'; the parts are: ${PARTS[*]}";; esac
 done
 asked=" $* "
+case $asked in *" roots "*) fail "part roots can't run inside the study's toolchain; leave that first";; esac
 wants() { case $asked in *" $1 "*) ;; *) return 1;; esac; }
 
 # A link could make the check read a file that a change elsewhere in the repository edits.
