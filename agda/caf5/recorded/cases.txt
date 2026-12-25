@@ -1,0 +1,21 @@
+ok      exit 0  a valid entry, unchanged
+ok      exit 1  core imports the moved program
+            FINDING  CA11F.Meaning is core and imports CA11F.Program, which is executable support [CA11F.Meaning -> CA11F.Program]
+ok      exit 0  twin: support imports it, and Strict
+ok      exit 1  the program declared core
+            FINDING  CA11F.Program is core and imports Agda.Builtin.Strict, which only executable support may use [CA11F.Program -> Agda.Builtin.Strict]
+            FINDING  CA11F.Program is core and imports CA10F.Program, which is executable support [CA11F.Program -> CA10F.Program]
+            FINDING  CA11F.Program is core and imports CA10J.Program, which is executable support [CA11F.Program -> CA10J.Program]
+ok      exit 1  its entry missing
+            FINDING  clients/CA11F/Program.agda is new and has no line in the inventory (gate.py propose)
+            FINDING  clients/CA11F/Program.agda went from 'support-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      exit 1  core reclassified as support, without a reason
+            FINDING  clients/CA11F/Meaning.agda went from 'core-root | --safe --cubical-compatible' to 'support-root | --safe --cubical-compatible', and no line that this change adds in caf3/changes/ says why
+ok      exit 0  twin: with a reason
+ok      exit 1  a module deleted, without a reason
+            FINDING  clients/CA9A/Canonical.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      exit 0  twin: with a reason
+ok      exit 2  the program put back in its old place
+            FINDING  ca11f/Program.agda: an audited module lies under src/ or clients/
+            NO VERDICT  the audit: the collector of evidence ended with exit code 2: caf3: no evidence: no such root: ca11f/Program.agda
+cases: 10 of 10 as expected
