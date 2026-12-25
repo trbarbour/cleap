@@ -1,0 +1,64 @@
+--- a/scripts/checks.d/060-E5-registration.sh
++++ b/scripts/checks.d/060-E5-registration.sh
+@@ -21,39 +21,35 @@
+ [ "$rc" -ne 0 ] || fail "the registration check accepted a generator that leaves a declaration unrecorded (C1)"
+ grep -qF "REMAINDER e5c1Left" <<<"$out" \
+   || fail "the registration check did not name the unrecorded declaration (C1): $out"
+-# Since step E9.1 `#registration_complete` runs in Cleap/Bridge/E9Tests.lean, which imports the fixtures
+-# of the generator modules outside the library list too. A scratch copy of the library's fixtures
+-# gets those imports, the one fixture E9Tests holds, and the completeness check at its end.
+-e9_complete() {
+-  { echo 'import Audit.Registration'; echo 'import Cleap.Bridge.G4Query'; echo 'import Cleap.Bridge.B8Client'; cat; cat <<'LEAN'
++# C3, C3b (step I39): `#registration_complete` refuses an entry point with no fixture, and a generator
++# module it doesn't see. It runs in Cleap/Bridge/E9Tests.lean, so the file under test has that module's
++# imports, its one fixture outside the libraries' fixtures, and the check. The other fixtures are imported
++# and not copied: a copy has another module name, other options and, in time, too few imports.
++{ grep '^import ' Cleap/Bridge/E9Tests.lean; cat <<'LEAN'
+ 
+ #registration_check command Cleap.Meta.PairEnvEmit.elabLogicPairShape in
+ #logic_pair_shape Cleap.Bridge.P11Query.qa.L
+ 
+ #registration_complete
+ LEAN
+-  }
++} > "$tmp/E5ok.lean"
++# The control: without it, a refusal below would show nothing.
++out=$(lake -q env lean "$tmp/E5ok.lean" 2>&1) \
++  || fail "#registration_complete refuses the unmodified fixtures, so C3 would show nothing: $out"
++# $1: the changed file; $2: the one fault for which it must be refused.
++refused_only() {
++  local out rc=0
++  out=$(lake -q env lean "$1" 2>&1) || rc=$?
++  [ "$rc" -ne 0 ] || fail "#registration_complete accepted the file without: $2 (C3)"
++  [ "$(grep -c ': error' <<<"$out")" -eq 1 ] && grep -qF 'error: registration: 1 fault(s)' <<<"$out" \
++    && grep -qF "$2" <<<"$out" || fail "C3: expected this fault alone: $2; found: $out"
+ }
+-# C3: a copy of the fixtures where one entry point's fixture records nothing fails, naming it.
+-sed 's/^#registration_check command Cleap.Meta.elabLogicTier in$/#registration_check excluded Cleap.Meta.elabLogicTier in/' \
+-  Cleap/Bridge/E5Registration.lean | e9_complete > "$tmp/E5C3.lean"
+-grep -qF "excluded Cleap.Meta.elabLogicTier" "$tmp/E5C3.lean" || fail "C3: the fixture to remove was not found"
+-set +e
+-out=$(lake -q env lean "$tmp/E5C3.lean" 2>&1)
+-rc=$?
+-set -e
+-[ "$rc" -ne 0 ] || fail "#registration_complete accepted an entry point with no fixture (C3)"
+-grep -qF "J3: the generator command \`Cleap.Meta.elabLogicTier\` has no registration fixture" <<<"$out" \
+-  || fail "#registration_complete did not name the entry point with no fixture (C3)"
+-# C3b: a copy of the fixtures that doesn't import one generator module fails, naming the module.
+-grep -v '^import Cleap.Bridge.ReachSupp$' Cleap/Bridge/E5Registration.lean | e9_complete > "$tmp/E5C3b.lean"
+-set +e
+-out=$(lake -q env lean "$tmp/E5C3b.lean" 2>&1)
+-rc=$?
+-set -e
+-[ "$rc" -ne 0 ] || fail "#registration_complete accepted fixtures that miss a generator module (C3)"
+-grep -qF "J3: the generator module \`Cleap.Bridge.ReachSupp\` is not imported here" <<<"$out" \
+-  || fail "#registration_complete did not name the generator module it doesn't see (C3)"
++# C3: the one fixture records nothing.
++sed 's/^#registration_check command /#registration_check excluded /' "$tmp/E5ok.lean" > "$tmp/E5C3.lean"
++refused_only "$tmp/E5C3.lean" 'J3: the generator command `Cleap.Meta.PairEnvEmit.elabLogicPairShape` has no registration fixture'
++# C3b: one generator module isn't imported. If another import comes to bring it in, this fails: take another.
++grep -v '^import Cleap.Bridge.BagObserve$' "$tmp/E5ok.lean" > "$tmp/E5C3b.lean"
++refused_only "$tmp/E5C3b.lean" 'J3: the generator module `Cleap.Bridge.BagObserve` is not imported here'
+ rm -rf "$tmp"
+ # C4: the rogue instance's module, scanned on its own, fails, naming the instance.
+ set +e
