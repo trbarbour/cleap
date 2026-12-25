@@ -16,6 +16,7 @@ Kics.Bag
 Kics.Base
 Kics.Examples
 Kics.Lift
+Kics.Outcome
 Kics.Runtime
 Kics.Source
 Kics.Supplies

@@ -1,0 +1,13 @@
+# Step CA11A. ../gate.py explains the kinds.
+support-root	clients/CA11A/Bare.agda	--safe --cubical-compatible	step CA11A: the client with a provider written by hand, for ca11a/split.py
+support-root	clients/CA11A/Both.agda	--safe --cubical-compatible	step CA11A: the client with two searches, for ca11a/split.py
+core-root	clients/CA11A/Consumer.agda	--safe --cubical-compatible
+core-root	clients/CA11A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA11A/Empty.agda	--safe --cubical-compatible
+support-root	clients/CA11A/Left.agda	--safe --cubical-compatible	step CA11A: the client with one search, for ca11a/split.py
+support-root	clients/CA11A/Report.agda	--safe --cubical-compatible	step CA11A: the client with its printing, for ca11a/split.py
+support-root	clients/CA11A/Requests.agda	--safe --cubical-compatible	step CA11A: reads a request, for ca11a/split.py
+support-root	clients/CA11A/Source.agda	--safe --cubical-compatible	step CA11A: the client with the source's enumeration, for ca11a/split.py
+support-root	clients/CA11A/Stored.agda	--safe --cubical-compatible	step CA11A: the client with the trie, for ca11a/split.py
+refused	test/refused/CA11A/AbsentAfterCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11A/TwoExpressions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

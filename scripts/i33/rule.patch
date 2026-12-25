@@ -1,0 +1,68 @@
+diff --git a/Audit/Inventory.lean b/Audit/Inventory.lean
+index 5932cb9e..01db8620 100644
+--- a/Audit/Inventory.lean
++++ b/Audit/Inventory.lean
+@@ -447,6 +447,25 @@ def lostSubjectsOf (examples : List Entry) (tree : List (Name × List Name)) : L
+   lostSubjects tree (auditJobs.foldl (·.insert ·) (NameSet.empty.insert auditImportsModule))
+     (auditJobImports examples tree) (((inventoryOf examples).map (·.1)).filter (!skip.contains ·)) aboveAudit
+ 
++/-- **The fixtures that no build compiles, on purpose** (step I33), each with its reason. -/
++def uncompiledFixtures : List Entry := [
++    (`AuditFixtures.ClassicalComments, "read as text by scripts/checks.d/010-text-rules.sh"),
++    (`AuditFixtures.ClassicalText, "read as text by scripts/checks.d/010-text-rules.sh; it breaks the rule that it tests")
++  ]
++
++/-- **Where CI's builds of fixtures start** (step I33): `CleapTests` and every module under `Cleap.Bridge` (its library's
++glob) are default targets; scripts/checks.d/020-audit-fixtures.sh builds `AuditFixtures`. -/
++def fixtureHead (m : Name) : Bool := m == `CleapTests || m == `AuditFixtures || (`Cleap.Bridge).isPrefixOf m
++
++/-- **Forgotten fixtures** (step I33): each fixture is a head, or a head imports it at some number of steps, or `uncompiled`
++gives the reason why not. -/
++def forgottenFixtures (tree : List (Name × List Name)) (head : Name → Bool) (fixtures uncompiled : List Entry) : List String :=
++  let built (m : Name) := head m || (importersOf tree (NameSet.empty.insert m)).any head
++  (fixtures.filter fun (m, _) => !uncompiled.any (·.1 == m) && !built m).map (fun (m, _) =>
++    s!"I33: the fixture {m} is compiled by no build: import it in CleapTests.lean, or give a reason in `uncompiledFixtures`") ++
++  (uncompiled.filter fun (m, r) => r.isEmpty || built m || !fixtures.any (·.1 == m)).map (fun (m, _) =>
++    s!"I33: {m} in `uncompiledFixtures` has no reason, is no fixture, or is compiled after all")
++
+ /-- What the aggregator imports: every module under `Cleap.Bridge.E5Fixtures`, sorted. -/
+ def e5FixtureImports (tree : List (Name × List Name)) : List Name :=
+   (tree.map (·.1)).filter (fun m => e5FixturesAggregator.isPrefixOf m && m != e5FixturesAggregator)
+diff --git a/Audit/InventoryMain.lean b/Audit/InventoryMain.lean
+index 6a8a95d9..d1936acf 100644
+--- a/Audit/InventoryMain.lean
++++ b/Audit/InventoryMain.lean
+@@ -102,6 +102,9 @@ def main (args : List String) : IO UInt32 := do
+       (read.filterMap fun (m, cs, _) => if cs.isEmpty then none else some (m, cs))
+   -- Step I19 (K1): every module that must be audited is reached by the audit job's imports.
+   let errs := errs ++ Audit.Inventory.lostSubjectsOf examples mods.toList
++  -- Step I33: every fixture is compiled by a build, or has a reason not to be.
++  let errs := errs ++ Audit.Inventory.forgottenFixtures mods.toList Audit.Inventory.fixtureHead
++    Audit.Inventory.fixtureModules Audit.Inventory.uncompiledFixtures
+   -- Steps I4a, I10.3: the generated files (`Audit.Inventory.generatedFiles`) are exactly what the entry
+   -- files, the inventory and the import graph give. Nothing compiled into this program is read here but
+   -- the hand lists, so a program built before an entry was added still writes the right files.
+diff --git a/Audit/InventoryTests.lean b/Audit/InventoryTests.lean
+index b2aff055..3d6d4953 100644
+--- a/Audit/InventoryTests.lean
++++ b/Audit/InventoryTests.lean
+@@ -85,12 +85,18 @@ private def i19Jobs : NameSet := (NameSet.empty.insert `J).insert `I
+   ["I19: E is in `aboveAudit` without a reason",
+    "I19: U is in `aboveAudit` but doesn't import the audit; remove its entry"]
+ 
++-- Step I33: forgotten fixtures. `R` is the head; `A` is reached through `T`, `B` is not, `C` has a reason.
++private def i33Tree : List (Name × List Name) := [(`R, [`T]), (`T, [`A]), (`A, []), (`B, [`A]), (`C, [])]
++#guard forgottenFixtures i33Tree (· == `R) [(`A, ""), (`C, ""), (`R, "")] [(`C, "why")] == []
++#guard (forgottenFixtures i33Tree (· == `R) [(`A, ""), (`B, ""), (`C, "")] [(`C, "why")]).map (·.startsWith "I33: the fixture B is") == [true]
++#guard (forgottenFixtures i33Tree (· == `R) [(`A, ""), (`C, "")] [(`A, "why"), (`B, "why"), (`C, "")]).length == 3
++
+ -- The real inventory: each list is sorted, as the format requires.
+ def sorted (l : List Entry) : Bool :=
+   (l.zip l.tail).all fun ((a, _), (b, _)) => a.toString < b.toString
+ 
+ #guard sorted runtimeModules && sorted sourceModules && sorted generatorModules &&
+-  sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules && sorted aboveAudit
++  sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules && sorted aboveAudit && sorted uncompiledFixtures
+ 
+ -- Every step-test module is an example module (step P18.3).
+ #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)

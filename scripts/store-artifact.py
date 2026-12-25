@@ -25,12 +25,16 @@ the run and its commit, none from the store's name:
 `main`'s runs never read one, nor any store of a pull request: they compile again, from `main`'s own caches.
 
 Usage:
-    scripts/store-artifact.py find --repo OWNER/NAME --tree TREE [--prefix PREFIX] [--main main]
+    scripts/store-artifact.py find --repo OWNER/NAME (--tree TREE | --base COMMIT) [--prefix PREFIX] [--main main]
     scripts/store-artifact.py name --tree TREE
     scripts/store-artifact.py shadow-name --tree TREE      (I11 K6: an early build's store)
     scripts/store-artifact.py find-early --repo OWNER/NAME --tree TREE --head SHA --pr N [--main main] [--wait SECONDS]
     scripts/store-artifact.py check-input --repo OWNER/NAME --run ID --head SHA
     scripts/store-artifact.py --self-test
+
+`find --base` looks for the store of the commit's tree, then of its first parents' in turn as long as the landings between
+changed nothing that the Lean build reads (scripts/change_routes.py): a landing of documents or of the Agda study builds no
+Lean and publishes no store. It runs in a checkout that holds these commits; where the history ends, so does the search.
 
 `find` prints `found=true|false`, `run=<id>`, `name=<artifact name>` and `reason=<text>` lines, ready
 for `$GITHUB_OUTPUT`, and exits 0; it exits 2 on bad arguments. `find-early` prints the same, and `artifact=<id>`; an
@@ -53,6 +57,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Final
 
+import change_routes   # which checks a landing needs, by its paths
 import early_docs   # whether two trees differ in documentation only
 
 GOOD_EVENTS: Final = ("pull_request", "push")
@@ -230,6 +235,35 @@ def landed_on(repo: str, main: str) -> Callable[[str], bool]:
         status = gh_json(f"repos/{repo}/compare/{sha}...{main}")["status"]
         return status in ("ahead", "identical")
     return landed
+
+
+def same_lean(commit: str, cwd: str | None = None) -> list[str]:
+    """The trees whose Lean build is that of `commit`'s tree, the commit's own first: it and its first parents, back to the
+    last landing that the Lean checks run for, or to where a shallow checkout's history ends."""
+    trees = [git("rev-parse", f"{commit}^{{tree}}", cwd=cwd)]
+    here = git("rev-parse", f"{commit}^{{commit}}", cwd=cwd)
+    while True:
+        # `%P` is empty for the first commit and for the last of a shallow checkout.
+        before = git("log", "-1", "--format=%P", here, cwd=cwd).split()[:1]
+        if not before:
+            return trees
+        paths = [p for p in git("diff", "--name-only", "--no-renames", "-z", before[0], here, cwd=cwd).split("\0") if p]
+        if change_routes.suites(paths).lean:
+            return trees
+        here = before[0]
+        tree = git("rev-parse", f"{here}^{{tree}}", cwd=cwd)
+        if tree not in trees:
+            trees.append(tree)
+
+
+def find_first(trees: list[str], look: Callable[[str], list[str]]) -> list[str]:
+    """What `look` says of the first tree that has a store to restore; if none has, what it says of the first tree."""
+    said: list[list[str]] = []
+    for tree in trees:
+        said.append(look(tree))
+        if "found=true" in said[-1]:
+            return [*said[-1], f"tree={tree}"]
+    return [*said[0], f"tree={trees[0]}"]
 
 
 def find(repo: str, tree: str, prefix: str, main: str) -> list[str]:
@@ -453,6 +487,49 @@ def self_test_differs() -> int:
     return refused
 
 
+def self_test_same_lean() -> None:
+    """The store is looked for past landings that build no Lean, and never past one that does."""
+    with tempfile.TemporaryDirectory() as d:
+        repo = f"{d}/r"
+        git("init", "-q", "-b", "main", repo)
+
+        def commit(path: str, text: str) -> str:
+            f = Path(repo) / path
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text)
+            git("add", "-A", cwd=repo)
+            git(*ME, "commit", "-q", "-m", path, cwd=repo)
+            return git("rev-parse", "HEAD", cwd=repo)
+
+        def tree_of(c: str) -> str:
+            return git("rev-parse", f"{c}^{{tree}}", cwd=repo)
+        first = commit("Cleap/A.lean", "a")
+        lean = commit("Cleap/A.lean", "b")
+        agda = commit("agda/src/A.agda", "a")
+        git("checkout", "-q", "-b", "side", lean, cwd=repo)
+        side = commit("doc/x.md", "x")
+        git("checkout", "-q", "main", cwd=repo)
+        git(*ME, "merge", "-q", "--no-ff", "-m", "docs", side, cwd=repo)
+        docs = git("rev-parse", "HEAD", cwd=repo)
+        assert same_lean(docs, repo) == [tree_of(c) for c in (docs, agda, lean)]
+        assert same_lean(lean, repo) == [tree_of(lean)] and same_lean(first, repo) == [tree_of(first)]
+        workflow = commit(".github/workflows/ci.yml", "x")
+        assert same_lean(workflow, repo) == [tree_of(workflow)]
+        # A shallow checkout: the search ends with the history.
+        git("clone", "-q", "--depth", "2", "-b", "side", f"file://{repo}", f"{d}/s")
+        assert same_lean(side, f"{d}/s") == [tree_of(side), tree_of(lean)]
+        git("clone", "-q", "--depth", "1", "-b", "side", f"file://{repo}", f"{d}/t")
+        assert same_lean(side, f"{d}/t") == [tree_of(side)]
+    no, yes = ["found=false", "reason=no artifact"], ["found=true", "run=1"]
+    asked: list[str] = []
+
+    def look(t: str) -> list[str]:
+        asked.append(t)
+        return yes if t in ("b", "c") else no
+    assert find_first(["a", "b", "c"], look) == [*yes, "tree=b"] and asked == ["a", "b"]
+    assert find_first(["a", "d"], look) == [*no, "tree=a"]
+
+
 def ci_yml_rules(ci: str, shadow: str) -> None:
     """The workflows ask as the rule supposes: only a pull request's build looks for an early build, and `main`'s run
     restores nothing but `main`'s own caches (Tim's second safeguard, 22 December)."""
@@ -506,6 +583,7 @@ def self_test() -> int:
     root = Path(__file__).resolve().parent.parent
     ci_yml_rules((root / WORKFLOW).read_text(), (root / SHADOW_WORKFLOW).read_text())
     early = self_test_early()
+    self_test_same_lean()
     for f in [*(root / ".github").rglob("*.yml"), *(root / "scripts").glob("*.py"), *(root / "scripts").glob("*.sh")]:
         if f.name not in ("shadow.yml", Path(__file__).name):
             assert SHADOW_PREFIX not in f.read_text() and "shadow-name" not in f.read_text(), f"{f} names an early build's store"
@@ -535,7 +613,9 @@ def main(argv: list[str]) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("find")
     f.add_argument("--repo", required=True)
-    f.add_argument("--tree", required=True)
+    which = f.add_mutually_exclusive_group(required=True)
+    which.add_argument("--tree")
+    which.add_argument("--base")
     f.add_argument("--prefix", default=PREFIX)
     f.add_argument("--main", default="main")
     nm = sub.add_parser("name")
@@ -570,7 +650,8 @@ def main(argv: list[str]) -> int:
     elif args.cmd == "find-early":
         print("\n".join(find_early(args.repo, args.tree, args.head, args.pr, args.main, args.wait, lambda s: print(s, flush=True))))
     else:
-        print("\n".join(find(args.repo, args.tree, args.prefix, args.main)))
+        trees = [args.tree] if args.base is None else same_lean(args.base)
+        print("\n".join(find_first(trees, lambda t: find(args.repo, t, args.prefix, args.main))))
     return 0
 
 
