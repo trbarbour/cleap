@@ -55,6 +55,7 @@ import Cleap.Tests.REP9Sequences
 import Cleap.Tests.REP11Queries
 import Cleap.Tests.REP11Witnesses
 import Cleap.Tests.REP20Mix
+import Cleap.Tests.REP26Five
 import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP17Constructor
 import Cleap.Tests.Parallel

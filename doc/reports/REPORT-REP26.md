@@ -77,7 +77,7 @@ The text of the lifted query does tell the two patterns apart: a test uses a fun
 
 Lean 4.36.0, four cores, 25 December, on `d99d0331b` plus this step.
 
-**No shared list is changed yet.** By the rules of this round the imports, inventory lines and pins are added before publication. They were tried on this commit and taken out again. With them:
+The imports, inventory lines and pins were kept apart until publication, by the rules of this round. The figures are for the step with them, on `d99d0331b`.
 
 | Command | Outcome |
 | --- | --- |
@@ -89,4 +89,6 @@ Lean 4.36.0, four cores, 25 December, on `d99d0331b` plus this step.
 | `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh` | passed |
 | `python3 scripts/gen-e3-company.py --check`, `python3 scripts/value_readers.py` | passed |
 
-Without them `lake build --wfail Cleap.Bridge.REP26Five Cleap.Tests.REP26Five` compiles the step. Left to CI: the self-tests of the checks and of the integration scripts, and `mypy`. The first run of `coverage` failed because the pins had been written before the test module was registered; writing them again fixed it.
+Left to CI: the self-tests of the checks and of the integration scripts, and `mypy`.
+
+Before publication the step was merged with `main` at `5d6c4c0`. Only `Audit/Library.lean` had to be joined by hand, and the generated lists were written again. All commands above passed again on the combined sources: 2164 jobs, 41,800 declarations, 42,205 pairs in 916 modules, 655 pin files, 977 modules.
