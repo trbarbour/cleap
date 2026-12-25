@@ -9,7 +9,7 @@ core-root	clients/CA11C/Deep.agda	--safe --cubical-compatible
 core-root	clients/CA11C/Joined.agda	--safe --cubical-compatible
 core-root	clients/CA11C/Size.agda	--safe --cubical-compatible
 core-root	clients/CA11C/Store.agda	--safe --cubical-compatible
-support-root	clients/CA11C/Workloads.agda	--safe --cubical-compatible	handwritten trees that ca11c/run.py measures
+core-root	clients/CA11C/Workloads.agda	--safe --cubical-compatible
 refused	test/refused/CA11C/CrossedSuccessor.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA11C/ForgottenPrefix.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA11C/InsideLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

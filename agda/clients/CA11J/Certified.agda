@@ -16,6 +16,7 @@ open import CA10J.Agreement using (one-outcome)
 open import CA10J.Linked
 open import CA10J.RightFirst using (left-first)
 import CA10J.Searches as S
+import CA11C.Joined as C
 open import CA11D.Maps
 open import CA11D.Square using (grow-left)
 open import CA11D.Store using (reindex; reindex-back; carried-reads)
@@ -24,6 +25,8 @@ open import CA11J.Engines
 as-runtime : {A : Set} (e : Engine) (n : Nat) (t : Tree A) → search-by e n t ≡ search n [] t
 as-runtime (list with-join j) = one-outcome S.list j
 as-runtime (trie with-join j) = one-outcome S.trie j
+as-runtime (compressed with-join strict)  = C.as-reference strict
+as-runtime (compressed with-join waiting) = C.as-reference waiting
 
 one-result : {A : Set} (e e′ : Engine) (n : Nat) (t : Tree A) → search-by e n t ≡ search-by e′ n t
 one-result e e′ n t = trans (as-runtime e n t) (sym (as-runtime e′ n t))

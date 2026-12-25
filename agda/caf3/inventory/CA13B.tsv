@@ -1,0 +1,14 @@
+# Step CA13B. ../gate.py explains the kinds.
+driver	ca13b/Main.agda	--cubical-compatible	CA13B.Program as a program
+library	ca13b/ca13b.agda-lib	name: cleap-agda-ca13b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA13B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13B/Kept.agda	--safe --cubical-compatible
+core-root	clients/CA13B/Machine.agda	--safe --cubical-compatible
+core-root	clients/CA13B/Simulation.agda	--safe --cubical-compatible
+core-root	clients/CA13B/Workloads.agda	--safe --cubical-compatible
+support-root	clients/CA13B/Program.agda	--safe --cubical-compatible	runs either pausing machine from a request; what ca13b/run.py measures. It uses Agda.Builtin.Strict
+refused	test/refused/CA13B/CrossedSides.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13B/ForgottenStore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13B/GivenTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13B/RefuelledPause.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13B/SharedStore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

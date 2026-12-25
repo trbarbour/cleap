@@ -70,6 +70,9 @@ answersText =
   & numbers "shared-2" 9 sharedTwiceᴸ
   & line "let-x=coin-in-(x,upTo-(suc-x))" showPair (search 9 [] (observePair (rankedᴸ [])))
   & line "let-x=coin-in-(upTo-(suc-x),x)" showPair (search 9 [] (observePair (rankedLastᴸ [])))
+  & line "slots-coin-fresh-fresh" showPair (search 9 [] (observePair (slottedᴸ [])))
+  & numbers "let-x=coin-in-let-y=fresh-coin-in-x" 9 outerOfTwoᴸ
+  & numbers "let-x=coin-in-let-y=fresh-coin-in-y" 9 innerOfTwoᴸ
   & "moved-test-left-i " & (if moved i then "yes" else "no") & "\n"
   & "moved-test-left-j " & (if moved j then "yes" else "no") & "\n"
   & numbers "coin-without-fuel" 0 coinᴸ
