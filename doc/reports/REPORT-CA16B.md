@@ -107,7 +107,7 @@ The labelled step, the relation and the lemmas on histories should be reusable f
 ## 9. Trust and limits
 
 - **Machine-checked:** every named statement. The five modules are verified core by `agda/caf2/run.sh roots`. There is no executable support, no `Agda.Builtin.Strict` and no postulate. Effective options are `--safe --cubical-compatible`, with `-W error` from the library file.
-- **The study's whole check** (`agda/scripts/check.sh`) passes in all seven parts. It found the new group without a change to any list: five modules accepted, five files refused as expected.
+- **The study's whole check** (`agda/scripts/check.sh`) passed in all seven parts that it had at the starting commit. The audit of the roots, added since, passes on main at `17cd2ef`, and its lines for this step are in `agda/caf3/inventory/CA16B.tsv`. It found the new group without a change to any list: five modules accepted, five files refused as expected.
 - **Not claimed:** that values are unique, anything after a crash, or more than what `take` returned.
 - **One machine and one order**, left first, on finite trees. A higher fuel is another search.
 - **Nothing was compiled or timed.** CA13B's report has the measurements, among them the memory that many pending items cost.

@@ -1,6 +1,6 @@
 # Step CA16B: what a client of the compressed machine was given (25 December)
 
-Source: `doc/TASK-AGDA-AFTER-559.md`, CA16B (PR 564). Report `doc/reports/REPORT-CA16B.md`. Starting commit `699aec04658327f8d84dddf9de3a7309d8aee0c6`. New files only, under `agda/clients/CA16B/` and `agda/test/refused/CA16B/`. The machines of CA11F and CA13B, CA13C's traces, the runtime, `check.sh`, the inventory, CI and the pin are unchanged. Nothing comes from an open pull request.
+Source: `doc/TASK-AGDA-AFTER-559.md`, CA16B (PR 564). Report `doc/reports/REPORT-CA16B.md`. Starting commit `699aec04658327f8d84dddf9de3a7309d8aee0c6`. New files only, under `agda/clients/CA16B/` and `agda/test/refused/CA16B/`, and their lines in `agda/caf3/inventory/CA16B.tsv`. The machines of CA11F and CA13B, CA13C's traces, the runtime, `check.sh`, CI and the pin are unchanged. Nothing comes from an open pull request.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |
