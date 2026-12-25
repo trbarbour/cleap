@@ -1,0 +1,6 @@
+clients/CA17D/Machine.agda
+clients/CA17D/Same.agda
+clients/CA17D/Client.agda
+clients/CA17D/Size.agda
+clients/CA17D/Workloads.agda
+clients/CA17D/Controls.agda
