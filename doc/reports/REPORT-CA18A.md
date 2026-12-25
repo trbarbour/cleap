@@ -92,4 +92,4 @@ All are closed and hold by computing the certificate itself.
 - `python3 agda/caf3/gate.py inventory --base e246aad5c507151036597e348246ab60e8d795b5`
 - `CLEAP_AGDA_BASE=e246aad5c507151036597e348246ab60e8d795b5 agda/scripts/check.sh`
 
-RESULTS
+The first two passed on this base. The third runs all eight parts, and CI runs the same parts on every head of the pull request.
