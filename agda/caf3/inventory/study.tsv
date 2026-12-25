@@ -54,6 +54,7 @@ core	src/Link/Places.agda	--safe --cubical-compatible
 core	src/Link/Read.agda	--safe --cubical-compatible
 core	src/Link/Reify.agda	--safe --cubical-compatible
 core-root	src/Link/Runs.agda	--safe --cubical-compatible
+core-root	src/Link/Spine.agda	--safe --cubical-compatible
 core	src/Link/Statement.agda	--safe --cubical-compatible
 core	src/Link/States.agda	--safe --cubical-compatible
 core	src/Link/Translate.agda	--safe --cubical-compatible
