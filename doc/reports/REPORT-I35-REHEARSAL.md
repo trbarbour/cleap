@@ -1,6 +1,6 @@
 # Report: the hosted rehearsal of step I35
 
-Tim chose the rehearsal on 25 December, 02:15 UTC. It ran that night in `trbarbour/mergetrial`, a disposable public repository under the account that owns CLeaP. Its three protection rules were set by Tim. Nothing in CLeaP was touched or changed. The plan is the appendix of [REPORT-I35](REPORT-I35.md), the driver `scripts/i35/rehearse.py`.
+Tim chose the rehearsal on 25 December, 02:15 UTC. It ran that night in `trbarbour/mergetrial`, a disposable public repository under the account that owns CLeaP. Its three protection rules were set by Tim. Nothing in CLeaP was touched by it. The plan is the appendix of [REPORT-I35](REPORT-I35.md), the driver `scripts/i35/rehearse.py`.
 
 ## Answer
 
@@ -64,9 +64,7 @@ What came of a trial is read from the branch's own commits, and the answers are 
 
 ## 4. For Tim
 
-**One decision, and today's queue can go on without it.**
-
-1. **Turn on both settings for CLeaP's `main`?** I recommend it. It guards today's single landings as well. The cost: a documentation change needs a refresh now and then, and your own merges by hand have to wait for the check and be up to date (REPORT-I35, 3.3). The queue already brings every head up to date. At either refusal it would stop, which is safe; looking again by itself would be a small convenience. The two boxes are "Require branches to be up to date before merging" and "Do not allow bypassing the above settings" in the rule of `main`.
+1. **Both settings for CLeaP's `main`: done.** I recommended them, and Tim switched them on, on 25 December by 04:41 UTC. They guard today's single landings as well. Two things follow. A pull request that Tim merges by hand must contain `main`'s tip and be green on that head. And the queue, which landed documentation without a refresh until now, refreshes it too (`decide` in `scripts/integrate.py`, rule 5 of [CHECKS](../CHECKS.md)); that costs about 40 seconds for each. At either refusal the queue stops, which is safe.
 2. **Batches in CLeaP: nothing to decide yet.** The safety case holds as a protocol with one writer, in the sense above, and only with both settings on. Whether the gain is worth it is measured next by step I36, for the exact rule of a pilot. REPORT-I35's 147 to 45 minutes used a wider rule on a round with many Agda changes ([review](../REVIEW-LEAN-AFTER-554.md)).
 3. **The scratch repository**: it has served its purpose. The event logs are kept in `scripts/i35/rehearsal/`. You can delete it when you like.
 

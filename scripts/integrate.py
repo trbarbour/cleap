@@ -116,7 +116,7 @@ class Obs:
     main_red: str | None        # the landed commits that `main`'s own run failed on, unresolved (K8, L3: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
-    docs_only: bool             # the change touches documentation only: CI skips every suite (CD1), no refresh
+    docs_only: bool             # the change touches documentation only: CI skips every suite (CD1), so a refresh waits for no store
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
     generated_conflict: bool = False         # not mergeable, but every conflicted file is a generated one (I10 K6)
     advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
@@ -177,23 +177,18 @@ def decide(o: Obs) -> Action:
         return Retake(o.main_sha)
     if o.main_red is not None:
         return Stop(f"incident (K8): {o.main_red}; investigate before the next landing")
-    if o.behind and not o.docs_only:
+    if o.behind:                    # GitHub refuses a head that doesn't contain main's tip, documentation too (since 25 December)
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
-        if not o.mergeable and not o.generated_conflict:
+        if not o.mergeable and (o.docs_only or not o.generated_conflict):
             return Stop("conflict with main: its own thread resolves it (a resolved conflict needs a new review)")
+        if o.docs_only:
+            # The documentation fast path (CHECKS rule 5, CD1): its Lean jobs are skipped, so no store is waited for.
+            return Refresh()
         if o.store_published or o.main_run_done or not o.main_change_code:
             return Refresh() if o.mergeable else Regenerate()
         return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)",
                     for_main=True)
-    if o.docs_only:
-        # The documentation fast path (CHECKS rule 5, CD1): not refreshed when behind, since its Lean jobs are
-        # skipped; a clean textual merge is still needed, and then its short run's checks gate it like any other
-        # (`main` is protected: the merge needs `all green`).
-        if o.mergeable is None:
-            return Wait("GitHub is still computing whether the branch merges main cleanly")
-        if not o.mergeable:
-            return Stop("conflict with main: its own thread resolves it")
     gating = [c for c in o.checks if c.name not in o.advisory]
     red = [c.name for c in gating if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
     if red:
@@ -1958,9 +1953,9 @@ def test_routing(ready: Obs) -> None:
             listed[:] = [{"filename": p, "status": "modified"} for p in paths]
             count = len(listed)
             assert docs_only("r", 1) == want.none and builds_lean("r", 1) == want.lean, name
-            # Behind `main`, all but documentation is refreshed: Agda code too, though it needs no Lean build.
+            # Behind `main`, every change is refreshed: Agda code and documentation too, though they need no Lean build.
             o = replace(ready, behind=True, store_published=True, docs_only=docs_only("r", 1))
-            assert decide(o) == (Merge(o.head_sha) if want.none else Refresh()), name
+            assert decide(o) == Refresh(), name
             count += 1   # the API kept a file back
             assert not docs_only("r", 1) and builds_lean("r", 1), name
         # A rename counts by both paths.
@@ -2021,15 +2016,18 @@ def self_test() -> int:
     # K8: main's push run failed: stop, whatever else holds.
     d = decide(replace(behind, main_run_done=True, main_red="main's own check failed on x"))
     assert isinstance(d, Stop) and "K8" in d.why, d
-    # The documentation fast path (CD1): behind main, no refresh; merges once its short run is green and review is
-    # clean; no run yet waits; a red run, a finding or a conflict stops.
-    doc = replace(ready, behind=True, docs_only=True)
+    # The documentation fast path (CD1): behind main, a refresh at once, though no store is there and main's run is going;
+    # then it merges once its short run is green and review is clean; no run yet waits; a red run, a finding or a conflict stops.
+    late = replace(ready, behind=True, docs_only=True, store_published=False, main_run_done=False)
+    assert decide(late) == Refresh() and decide(replace(late, docs_only=False)) != Refresh()
+    assert isinstance(decide(replace(late, mergeable=None)), Wait)
+    assert isinstance(decide(replace(late, mergeable=False)), Stop)
+    doc = replace(ready, docs_only=True)
     assert decide(doc) == Merge(h)
     assert isinstance(decide(replace(doc, checks=())), Wait)
     assert isinstance(decide(replace(doc, checks=(Check(REQUIRED_CHECK, False, None),))), Wait)
     assert isinstance(decide(replace(doc, checks=(Check(REQUIRED_CHECK, True, "failure"),))), Stop)
     assert isinstance(decide(replace(doc, codex_clean=False)), Stop)
-    assert isinstance(decide(replace(doc, mergeable=False)), Stop)
     assert isinstance(decide(replace(doc, codex_clean=None)), Wait)
     test_routing(ready)
     # CM1: an advisory memo check after a clean refresh neither holds nor stops the landing.
