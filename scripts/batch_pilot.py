@@ -5,8 +5,8 @@ The rule is the one replayed in doc/reports/REPORT-I36.md 4.4, the design doc/re
 such a landing doc/reports/REPORT-I35-REHEARSAL.md. Nothing is decided here anew: the scheduler is scripts/i35/batch.py (form, test, halve,
 land, journal), and who is tested alone is scripts/i27/pair.py with integrate.py's B2. This file is their host on GitHub:
 
-    1. Whenever at least four changes are ready, the oldest is tested together with up to three younger ones that fit: the same
-       kind (Lean only, or Agda only), no common file, none that rebuilds a module which another changes, no conflict.
+    1. Whenever a younger change that fits is ready too, the oldest is tested together with up to three such ones. To fit is: the
+       same kind (Lean only, or Agda only), no common file, none that rebuilds a module which another changes, no conflict.
        Otherwise the oldest is landed alone by integrate.py, as before. Nobody waits for company.
     2. A batch is a branch from `main` with each exact, reviewed head merged in order, on a pull request of its own. All of CI
        runs on it. It lands by one merge of that pull request, and GitHub then shows each change as merged.
@@ -50,9 +50,9 @@ import pair                               # noqa: E402  scripts/i27: which paths
 from batch import Candidate, Conflict, Entry, Form, Line, Member, Merged, Params, Refused, State, Verdict, World   # noqa: E402
 
 PARAMS: Final = Params(size=4, wait=0.0, retries=1)
-ENOUGH: Final = 4                         # changes that are ready, before a batch is made
+ENOUGH: Final = 2                         # changes that fit together, before a batch is made (Tim, 25 December; it was four ready ones)
 BATCHES: Final = 10                       # Tim's bound; an eleventh is a new question
-POLICY: Final = "pilot-1"
+POLICY: Final = "pilot-2"
 
 # The stop rules of REPORT-I35 5. Its first one, "a change lands later than alone", ends a sound pilot at once; so would two worse
 # medians in a row (REPORT-I36 5), replayed on 25 December. The time that the queue is taken for replaces both. (A landing on another base, a change not shown as merged,
@@ -71,9 +71,9 @@ LISTS: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAll
 # ---------------------------------------------------------------------------------------------------------------
 # The rules (pure).
 
-def enough(offer: Iterable[Entry], f: Form) -> bool:
-    """Whether the form is tested as a batch: four are ready that needn't be tested alone, and at least two fit."""
-    return len(f.members) >= 2 and sum(e.alone is None for e in offer) >= ENOUGH
+def enough(f: Form) -> bool:
+    """Whether the form is tested as a batch: at least two fit. An oldest change that is to be tested alone is a form of one."""
+    return len(f.members) >= ENOUGH
 
 
 @dataclass(frozen=True)
@@ -275,6 +275,8 @@ def why_alone(main: str, head: str) -> str | None:
     tip = build(main, [(0, head, "alone")])
     if isinstance(tip, Conflict):
         return f"a conflict with main in {tip.why}"
+    if not exactly(main, tip, [head]):
+        return "a part of it is on main already"                # in a batch it would look like an incident
     if any(AGDA_AUDIT.match(p) for p in files):
         return "the Agda audit's own programs"
     own = pair.own_directories(main, tip, files)
@@ -571,10 +573,10 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     offer = batch.offered(s, w)
     passed = frozenset(n for n in offer if record.overtakes_of(q.seen[n].events))
     f = batch.form(offer.values(), now, params, s.landed, s.passed | passed, hub.joins)
-    outside = hub.outside(f) if over is None and isinstance(f, Form) and enough(offer.values(), f) else []
+    outside = hub.outside(f) if over is None and isinstance(f, Form) and enough(f) else []
     ages = {x.pr: (x.ready.timestamp(), x.pr) for x in hub.waiting if x.ready is not None}
     # Whoever is older than the oldest member is the queue's own case: `choose` weighs what an overtake would cost it.
-    if over is None and isinstance(f, Form) and enough(offer.values(), f) and \
+    if over is None and isinstance(f, Form) and enough(f) and \
             not any(n in s.passed or ages[n] < batch.age(f.members[0]) or record.overtakes_of(q.seen[n].events) for n in outside):
         if over_these := sorted({*f.passed, *outside}, key=lambda n: ages[n]):       # what it costs them is written down (Q5)
             q.overtake(record.Pick(f.members[0].pr, tuple(over_these), PASSING), hub.waiting)
