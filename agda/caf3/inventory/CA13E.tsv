@@ -1,0 +1,18 @@
+# Step CA13E. ../gate.py explains the kinds.
+core-root	clients/CA13E/Applied.agda	--safe --cubical-compatible
+core-root	clients/CA13E/Beside.agda	--safe --cubical-compatible
+core-root	clients/CA13E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13E/Equations.agda	--safe --cubical-compatible
+core-root	clients/CA13E/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA13E/Step.agda	--safe --cubical-compatible
+core-root	clients/CA13E/UpToAlone.agda	--safe --cubical-compatible
+refused	test/refused/CA13E/BitsBehind.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA13E/RegionAtCall.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13E/ReversedPrefix.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA13E/ShiftedArgument.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA13E/StepAtCall.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA13E/TwoCalls.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13E/TwoDrawsAtOnePlace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13E/TwoPlacesForOne.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA13E/WrongCallee.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA13E/WrongCertificate.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

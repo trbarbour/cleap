@@ -15,7 +15,7 @@ let
   agdas = caf1.released // caf1.upstream;
   wanted = pin.lib.unique (pin.lib.splitString " " names);
 
-  flags = "-Wall -Werror -O0 -threaded -outputdir /build";
+  flags = "-Wall -Werror -O0 -threaded -outputdir $NIX_BUILD_TOP";
   # Reads the interfaces of one compiler, so it is linked with that compiler's own library.
   reader = name: agda:
     let pkgs = if name == "pin" then pin else newer;

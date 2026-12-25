@@ -1,4 +1,0 @@
-CA10A.Answers: CA10A.Answers Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
-CA10A.Provider: CA10A.Answers CA10A.Provider Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
-CA10A.Consumer: CA10A.Answers CA10A.Consumer Kics.Bag Kics.Base Kics.Outcome Meaning.Demand
-CA10A.Scores: CA10A.Answers CA10A.Scores CA9C.Lists Kics.Bag Kics.Base Kics.Outcome Meaning.Demand

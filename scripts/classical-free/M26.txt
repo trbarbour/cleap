@@ -1,0 +1,2 @@
+# Step M26 (doc/TASK-LEAN-AFTER-526.md): checked results where no value was asked for, the experiment and its proofs.
+Cleap/Bridge/M26Answer.lean
