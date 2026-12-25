@@ -13,6 +13,7 @@ Price CA10E.Fuel
 Price CA11E.Price
 Price Kics.Bag
 Price Kics.Base
+Price Kics.Outcome
 Price Kics.Runtime
 Controls Agda.Builtin.Bool
 Controls Agda.Builtin.Equality
@@ -30,6 +31,7 @@ Controls CA11E.Controls
 Controls CA11E.Price
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime
 Source Agda.Builtin.Bool
 Source Agda.Builtin.Char
@@ -54,6 +56,7 @@ Source CA11E.Source
 Source Kics.Bag
 Source Kics.Base
 Source Kics.Lift
+Source Kics.Outcome
 Source Kics.Runtime
 Source Kics.Source
 Source Kics.Supplies
@@ -107,6 +110,7 @@ Triangle Kics.Bag
 Triangle Kics.Base
 Triangle Kics.Examples
 Triangle Kics.Lift
+Triangle Kics.Outcome
 Triangle Kics.Runtime
 Triangle Kics.Source
 Triangle Kics.Supplies
