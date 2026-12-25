@@ -1,0 +1,36 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index d17522ae..d18f9781 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -160,6 +160,7 @@ jobs:
+         id: download
+         if: steps.published.outputs.found == 'true'
+         continue-on-error: true
++        timeout-minutes: 3   # I42: the slowest took 1; after this, main's cache (K7)
+         uses: actions/download-artifact@v8
+         with:
+           name: ${{ steps.published.outputs.name }}
+@@ -306,6 +307,7 @@ jobs:
+       - uses: actions/checkout@v7
+       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+       - uses: ./.github/actions/restore-build
++        timeout-minutes: 5   # I42: a store that crawls fails here, not at the job's limit; the slowest took 2.5
+         with:
+           store: ${{ needs.build.outputs.store }}
+       - name: Every default target is built
+@@ -326,6 +328,7 @@ jobs:
+       - uses: actions/checkout@v7
+       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+       - uses: ./.github/actions/restore-build
++        timeout-minutes: 5   # I42: a store that crawls fails here, not at the job's limit; the slowest took 2.5
+         with:
+           store: ${{ needs.build.outputs.store }}
+       # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
+@@ -353,6 +356,7 @@ jobs:
+       - uses: actions/checkout@v7
+       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+       - uses: ./.github/actions/restore-build
++        timeout-minutes: 5   # I42: a store that crawls fails here, not at the job's limit; the slowest took 2.5
+         with:
+           store: ${{ needs.build.outputs.store }}
+       - name: Self-test the checks (part ${{ matrix.part }})
