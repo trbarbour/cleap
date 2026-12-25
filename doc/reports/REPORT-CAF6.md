@@ -6,16 +6,16 @@
 
 **Keep the present assignment.** An average study adds about 4 to 5 seconds to each of the two study jobs. A stable assignment moves no study when a new one arrives, but it balances the jobs worse and saves nothing, because nothing is kept from one run to the next.
 
-**The study jobs aren't what the check waits for.** On this machine the audit gate (part `roots`) takes 12½ minutes, and the longer study job 10½. An average study adds about 9 seconds to the audit, twice what it adds to a study job.
+**A better balance could shorten the check a little, but not by much.** The check waits for its longest job. In 62 recent runs on GitHub that was the audit gate (part `roots`) 32 times, `studies2` 26 times and `studies1` 4 times. Two study jobs of equal length would have ended the check 32 seconds earlier on average, of about 11 minutes.
 
-| Whole part, on 4 cores here | Time | Added by an average study |
-| --- | ---: | ---: |
-| `roots`, the audit | 748 s | about 8.6 s |
-| `studies2` | 626 s | about 4.5 s |
-| `studies1` | 571 s | about 4.5 s |
-| `modules` | 432 s | nothing, unless it adds files beside the directories |
+| Whole job | GitHub, median of 62 runs | GitHub, range | Here, one run | Added by an average study, here |
+| --- | ---: | ---: | ---: | ---: |
+| `roots`, the audit | 592 s | 431 to 940 s | 748 s | about 8.6 s |
+| `studies2` | 574 s | 420 to 850 s | 626 s | about 4.5 s |
+| `studies1` | 514 s | 404 to 686 s | 571 s | about 4.5 s |
+| `modules` | 366 s | 277 to 434 s | 432 s | nothing, unless it adds files beside the directories |
 
-The second column is an estimate (section 3). These aren't times of GitHub's machines, which also install the toolchain first.
+GitHub's times include the toolchain's installation, and the runs are of different commits, all of 25 December ([`hosted.tsv`](../../agda/caf6/recorded/hosted.tsv)). They were read from finished runs. The last column is an estimate (section 3).
 
 ## 2. How the check assigns studies
 
@@ -47,7 +47,7 @@ The share is a difference between two runs, so it is good to a few per cent. The
 
 **Estimated:** 36 seconds, spread over two jobs with four workers each, are 4.5 seconds for each job. For the audit I timed the collector with all 382 roots (726 s) and without every second study (200 roots, 486 s): 240 seconds for 28 studies. The smaller run still checked some modules of the studies left out, because others import them, so 8.6 seconds is a little low.
 
-**Room to grow:** a job on GitHub may take 30 minutes. At the speed of this machine the audit would reach that after about 120 more average studies. GitHub's machines may be slower, so this is no promise.
+**Room to grow:** a job on GitHub may take 30 minutes. At the speed of this machine the audit would reach that after about 120 more average studies. GitHub's times vary much, and the slowest audit there took 940 seconds, so the room may be smaller.
 
 ## 4. The two rules
 
@@ -65,7 +65,7 @@ A copy of CA11E (24 s, a little under the median) was inserted under a new name.
 
 - **Balance.** With today's studies the fuller job has 5% more than half of the work in turn, and 15% by name. Over the study's own growth the medians are 5% and 22%, the worst cases 22% and 43%. On `699aec0` the picture is the same.
 - **Coverage** is the same under both rules, and so is the repeated work.
-- **The most that any rule could gain** is about a minute. Perfect balance and order would end the groups after 256 seconds instead of 318.
+- **The most that any rule could gain** for the longer study job is about a minute here. Perfect balance and order would end the groups after 256 seconds instead of 318.
 
 **The clock doesn't separate the rules.** One run of each whole job ([`times.txt`](../../agda/caf6/recorded/times.txt)):
 
@@ -97,7 +97,7 @@ Each fault was put into a small study and checked with the pinned Agda, under bo
 
 1. **Keep the assignment in turn.** Its moves are harmless while each run starts from nothing.
 2. **Take a rule by name if results of a group are ever kept between runs.** Then a study that moves would lose its stored result, unless the store is shared by both jobs.
-3. **If the check should get faster, look elsewhere first.** The audit is the longest part. Next, each of the three parts checks the same 66 sources one after another, which is about 290 seconds of each job. `Controls.agda` alone needs about two minutes. Checking independent sources at the same time could save more than any assignment. I haven't tried that.
+3. **If the check should get faster, look elsewhere first.** The audit is the longest part in half of the runs. And each of the three parts checks the same 66 sources one after another, which is about 290 seconds of each job. `Controls.agda` alone needs about two minutes. Checking independent sources at the same time could save more than any assignment. I haven't tried that.
 
 There is nothing for Tim to decide, unless they want point 3 as a step of its own.
 
@@ -108,7 +108,8 @@ There is nothing for Tim to decide, unless they want point 3 as a step of its ow
 - **The inserted study is a copy.** A real one may cost much less or more: today's groups need from 4 to 133 seconds.
 - **The estimates for `699aec0`** use the seconds measured on `597b1c5`.
 - **`time` works around a fault of bash 5.2,** which can print four seconds as `3.:00`. That stopped one run, which I repeated.
-- The script and the workflow are unchanged. No run on GitHub was made.
+- The script and the workflow are unchanged. GitHub's times come from ordinary runs, and none was started for this study.
+- **On GitHub I have no comparison of the two rules**, only the jobs as they are. The 32 seconds assume that work moves between the jobs without loss.
 
 ## 8. Replay
 

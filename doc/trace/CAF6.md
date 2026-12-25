@@ -8,7 +8,7 @@ Source: `doc/TASK-AGDA-AFTER-559.md`, CAF6 and its common acceptance; `doc/REVIE
 2. More than half of the modules that the study jobs check are checked again there. **Right by count** (885 against 651 roots). By time it is about 28%.
 3. A new group early in the order moves about all later groups, and the longer job gets longer by less than 10%. **Right** (56 of 57; 2% by the model).
 4. A hash of the name balances worse than alternation. **Right** (15% against 5%).
-5. Part `roots` takes longer than either study job. **Right** (748 s against 626 s).
+5. Part `roots` takes longer than either study job, so balance doesn't shorten the whole check. **Right here** (748 s against 626 s), **wrong on GitHub**: in 30 of 62 runs a study job was the longest. The report said otherwise until this step's own pull request ran.
 
 ## Requirements
 
