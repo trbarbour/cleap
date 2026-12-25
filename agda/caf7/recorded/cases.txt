@@ -18,6 +18,18 @@ ok      a source doesn't ask for --safe: exit 1, with the expected words
 ok      a source doesn't ask for --safe: one report over 4 schedules
 ok      a source doesn't ask for --safe: check.sh gives the same exit code and names the same source: agda check: src/Lone.agda doesn't ask for --safe on its first line
 ok      a source doesn't ask for --safe: no interfaces are handed over
+ok      a source without --safe that an earlier one imports: exit 1, with the expected words
+ok      a source without --safe that an earlier one imports: one report over 4 schedules
+ok      a source without --safe that an earlier one imports: check.sh gives the same exit code and names the same source: agda check: src/Mid1.agda doesn't ask for --safe on its first line
+ok      a source without --safe that an earlier one imports: no interfaces are handed over
+ok      a source without --safe that is wrong too, and that an earlier one imports: exit 1, with the expected words
+ok      a source without --safe that is wrong too, and that an earlier one imports: one report over 4 schedules
+ok      a source without --safe that is wrong too, and that an earlier one imports: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      a source without --safe that is wrong too, and that an earlier one imports: no interfaces are handed over
+ok      comments within comments, with imports that would make a cycle: exit 0, with the expected words
+ok      comments within comments, with imports that would make a cycle: one report over 4 schedules
+ok      comments within comments, with imports that would make a cycle: check.sh gives the same exit code and names the same source: exit 0
+ok      comments within comments, with imports that would make a cycle: all schedules leave the same interfaces
 ok      a source that another one imports is missing: exit 1, with the expected words
 ok      a source that another one imports is missing: one report over 4 schedules
 ok      a source that another one imports is missing: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
@@ -42,6 +54,9 @@ ok      the runner loses a source that another one imports: no interfaces are ha
 ok      the runner overlooks an import: exit 2, with the expected words
 ok      the runner overlooks an import: one report over 4 schedules
 ok      the runner overlooks an import: no interfaces are handed over
+ok      the runner sees a cycle where there is none: exit 2, with the expected words
+ok      the runner sees a cycle where there is none: one report over 4 schedules
+ok      the runner sees a cycle where there is none: no interfaces are handed over
 ok      a worker gets an old interface of what it imports: exit 2, with the expected words
 ok      a worker gets an old interface of what it imports: one report over 4 schedules
 ok      a worker gets an old interface of what it imports: no interfaces are handed over
@@ -51,4 +66,4 @@ ok      a worker has an interface of the source itself: no interfaces are handed
 ok      a worker's interface is gone when it is fetched: exit 2, with the expected words
 ok      a worker's interface is gone when it is fetched: one report over 4 schedules
 ok      a worker's interface is gone when it is fetched: no interfaces are handed over
-53 of 53 as expected
+68 of 68 as expected

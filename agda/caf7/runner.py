@@ -11,7 +11,7 @@ One run of Agda checks one source, after all that it imports. Each worker has a 
 Before a run the worker gets the interfaces of what the source imports, from the store of what this run of the runner has
 accepted. After it, Agda must say that it checked this source and no other. So nothing rests on the reading of the imports
 here: with one import overlooked, Agda would check that module again and say so. An interface from elsewhere shows up in the
-same way, or because Agda doesn't check the source at all.
+same way, or because Agda doesn't check the source at all. If sources seem to import each other, Agda decides about each.
 
 The verdict doesn't depend on the order in which the workers finish. A source that fails stops only the sources that import
 it. All others are still checked, and the report is in the order of the names.
@@ -39,7 +39,9 @@ from typing import Final, Literal
 Module = str
 SOURCE: Final = re.compile(r"\.agda$|\.lagda$|\.lagda\.[^/]*$")
 IMPORT: Final = re.compile(r"^\s*(?:open\s+)?import\s+(\S+)", re.M)
-COMMENT: Final = re.compile(r"\{-.*?-\}", re.S)
+# What matters for finding the comments. In Agda `--` begins one only at the start of a word, and `{- -}` can be nested.
+LEXEME: Final = re.compile(r'''(?P<text>"(?:\\.|[^"\\\n])*"|'\\?"')|(?P<line>(?<![^\s(){};.@"])--[^\n]*)|(?P<open>\{-)|(?P<close>-\})''')
+BRACKET: Final = re.compile(r"\{-|-\}")
 CHECKING: Final = re.compile(r"^ *Checking (\S+) \(", re.M)
 LIBRARY: Final = "cleap-agda.agda-lib"
 
@@ -56,6 +58,19 @@ class Source:
     needs: frozenset[Module]        # what it imports of the study's sources
 
 
+def without_comments(text: str) -> str:
+    kept, at = [], 0
+    while found := LEXEME.search(text, at):
+        kept.append(text[at:found.end() if found["text"] else found.start()])
+        at, depth = found.end(), 1 if found["open"] else 0
+        while depth:                # in a block comment nothing else counts
+            bracket = BRACKET.search(text, at)
+            if not bracket:
+                return "".join(kept)
+            at, depth = bracket.end(), depth + (1 if bracket.group() == "{-" else -1)
+    return "".join(kept) + text[at:]
+
+
 def read_sources(study: Path) -> dict[Module, Source]:
     files = sorted((p for p in (study / "src").rglob("*") if p.is_file() and SOURCE.search(p.name)), key=lambda p: str(p).encode())
     if not files:
@@ -66,7 +81,7 @@ def read_sources(study: Path) -> dict[Module, Source]:
     sources = {}
     for m, p in named.items():
         text = p.read_text(encoding="utf-8")
-        sources[m] = Source(m, str(p.relative_to(study)), text, frozenset(IMPORT.findall(COMMENT.sub("", text))) & named.keys())
+        sources[m] = Source(m, str(p.relative_to(study)), text, frozenset(IMPORT.findall(without_comments(text))) & named.keys())
     return sources
 
 
@@ -149,7 +164,8 @@ class Accepted:
 @dataclass(frozen=True)
 class Refused:
     why: str                        # the words of check.sh
-    ran: Ran | None
+    ran: Ran
+    stands: bool = False            # Agda accepts it, and only our rule for the first line doesn't: its users are still checked
 
 
 @dataclass(frozen=True)
@@ -164,6 +180,16 @@ class Blocked:
 
 
 Outcome = Accepted | Refused | Unknown | Blocked
+
+
+def stands(o: Outcome) -> bool:
+    """Whether Agda accepts it, so that the store has its interface."""
+    return isinstance(o, Accepted) or isinstance(o, Refused) and o.stands
+
+
+def first_line(s: Source) -> str:
+    """check.sh's words if the source breaks its rule for the first line, and otherwise nothing."""
+    return "" if "--safe" in (s.text.splitlines() or [""])[0] else f"{s.path} doesn't ask for --safe on its first line"
 
 
 @dataclass(frozen=True)
@@ -192,8 +218,8 @@ class Result:
         names = sorted(self.outcomes, key=lambda m: self.sources[m].path.encode())
         for m in names:
             match self.outcomes[m]:
-                case Refused(why, ran):
-                    lines.append(f"REFUSED     {why}" + (":\n" + indent(message(ran.out)) if ran else ""))
+                case Refused(why, ran, stands):
+                    lines.append(f"REFUSED     {why}" + ("" if stands else ":\n" + indent(message(ran.out))))
                 case Unknown(why, _):
                     lines.append(f"NO VERDICT  {why}")
                 case Blocked(by):
@@ -263,13 +289,15 @@ def check(study: Path, out: Path, workers: int, hooks: Hooks = Hooks()) -> Resul
         shutil.copyfile(study / LIBRARY, tree / LIBRARY)
         free.put(tree)
 
-    def one(s: Source) -> Outcome:
-        """In a worker's thread. What it reads of the store is complete, since its source is only ready then."""
-        if "--safe" not in (s.text.splitlines() or [""])[0]:
-            return Refused(f"{s.path} doesn't ask for --safe on its first line", None)
+    def refused(s: Source, ran: Ran) -> Refused:
+        return Refused(first_line(s) or f"{s.path} is not accepted", ran)
+
+    def one(s: Source, imports: frozenset[Module], cycle: Sequence[Module] = ()) -> Outcome:
+        """In a worker's thread. The store has the interfaces of all the imports, since the source is only ready then. For a
+        source on a cycle, they are those that there are, and Agda looks at the rest itself."""
         tree = free.get()
         try:
-            below = {tree / i.relative_to(store): i for i in (interface_of(store, sources[m]) for m in closure(sources, s.needs))}
+            below = {tree / i.relative_to(store): i for i in (interface_of(store, sources[m]) for m in imports)}
             for lying in tree.rglob("*.agdai"):         # of an earlier source, which this one doesn't import
                 if lying not in below:
                     lying.unlink()
@@ -282,11 +310,13 @@ def check(study: Path, out: Path, workers: int, hooks: Hooks = Hooks()) -> Resul
             hooks.after(s, tree)
             if ran.code < 0 or ran.code >= 128:
                 return Unknown(f"{s.path}: Agda was killed (exit {ran.code})", ran)
+            if cycle:
+                return refused(s, ran) if ran.code else Unknown(f"{s.path} seemed to import itself, by way of {', '.join(cycle)}, and Agda accepts it", ran)
             if ran.code:
                 extra = [m for m in ran.checked if m != s.module]
                 if extra:
                     return Unknown(f"{s.path}: Agda checked {' '.join(extra)} again, which this run had accepted", ran)
-                return Refused(f"{s.path} is not accepted", ran)
+                return refused(s, ran)
             if ran.checked != (s.module,):
                 return Unknown(f"{s.path}: Agda should have checked {s.module} alone, and checked {' '.join(ran.checked) or 'nothing'}", ran)
             made = interface_of(tree, s)
@@ -295,7 +325,8 @@ def check(study: Path, out: Path, workers: int, hooks: Hooks = Hooks()) -> Resul
                 return Unknown(f"{s.path}: the store has its interface already", ran)
             kept.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(made, kept)
-            return Accepted(ran)
+            rule = first_line(s)
+            return Refused(rule, ran, stands=True) if rule else Accepted(ran)
         except NoVerdict as e:
             return Unknown(f"{s.path}: {e}", None)
         except OSError as e:
@@ -316,22 +347,23 @@ def check(study: Path, out: Path, workers: int, hooks: Hooks = Hooks()) -> Resul
         while ready or running:
             while ready and len(running) < workers:
                 _, m = heapq.heappop(ready)
-                running[pool.submit(one, sources[m])] = m
+                running[pool.submit(one, sources[m], closure(sources, sources[m].needs))] = m
             for f in wait(running, return_when=FIRST_COMPLETED).done:
                 m = running.pop(f)
                 outcomes[m] = f.result()
-                if isinstance(outcomes[m], Accepted):
+                if stands(outcomes[m]):
                     for u in users[m]:
                         left[u] -= 1
                         if not left[u]:
                             heapq.heappush(ready, (-order[u], u))
     # What is left imports a source that wasn't accepted, or lies on a cycle or above one.
-    faults = {m for m, o in outcomes.items() if not isinstance(o, Accepted)}
+    standing = frozenset(m for m, o in outcomes.items() if stands(o))
+    faults = outcomes.keys() - standing
     for m in sorted(sources.keys() - outcomes.keys()):
         below = closure(sources, sources[m].needs)
         cycle = sorted(x for x in below | {m} if x in closure(sources, sources[x].needs))
         if m in cycle:
-            outcomes[m] = Refused(f"{sources[m].path} is not accepted", Ran(m, 42, "it imports itself, by way of " + ", ".join(cycle), 0, 0, 0, 0))
+            outcomes[m] = one(sources[m], below & standing, cycle)
         else:
             outcomes[m] = Blocked(tuple(sorted(faults & below) or cycle))
     memory.done.set()

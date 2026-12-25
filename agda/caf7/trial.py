@@ -112,6 +112,14 @@ def overlook(all_: dict[Module, Source]) -> dict[Module, Source]:
     return all_ | {"Mid2": replace(all_["Mid2"], needs=all_["Mid2"].needs - {"Zero"})}
 
 
+def invent(all_: dict[Module, Source]) -> dict[Module, Source]:
+    return all_ | {a: replace(all_[a], needs=all_[a].needs | {b}) for a, b in (("Lone", "Mid1"), ("Mid1", "Lone"))}
+
+
+def commented(name: Module) -> str:
+    return f"-- {{- not the beginning of a comment\n{{- outside {{- inside -}}\nimport {name}\n-}}\n"
+
+
 @dataclass(frozen=True)
 class Case:
     name: str
@@ -132,13 +140,17 @@ def cases_with(old: bytes, now: bytes) -> tuple[Case, ...]:
         Case("two sources are wrong", 1, ("REFUSED     src/Lone.agda", "REFUSED     src/Mid1.agda", "because of Mid1"), {"src/Lone.agda": module("Lone", says=FALSE), "src/Mid1.agda": module("Mid1", says=FALSE)}),
         Case("a warning, which is an error here", 1, ("REFUSED     src/Lone.agda", "-W[no]ModuleDoesntExport"), {"src/Lone.agda": module("Lone") + "open import Basis using (nowhere)\n"}),
         Case("a source doesn't ask for --safe", 1, ("REFUSED     src/Lone.agda doesn't ask for --safe on its first line",), {"src/Lone.agda": module("Lone").replace(" --safe", "")}),
+        Case("a source without --safe that an earlier one imports", 1, ("REFUSED     src/Mid1.agda doesn't ask for --safe on its first line", "5 of 6 sources accepted", "agda check: src/Mid1.agda doesn't ask"), {"src/Mid1.agda": module("Mid1").replace(" --safe", "")}),
+        Case("a source without --safe that is wrong too, and that an earlier one imports", 1, ("REFUSED     src/Mid1.agda doesn't ask for --safe on its first line", "[UnequalTerms]", "not checked src/Above.agda, because of Mid1", "agda check: src/Above.agda is not accepted"), {"src/Mid1.agda": module("Mid1", says=FALSE).replace(" --safe", "")}),
+        Case("comments within comments, with imports that would make a cycle", 0, ("6 of 6 sources accepted",), {"src/Lone.agda": module("Lone") + commented("Mid1"), "src/Mid1.agda": module("Mid1") + commented("Lone")}),
         Case("a source that another one imports is missing", 1, ("REFUSED     src/Mid2.agda", "[FileNotFound]"), {"src/Zero.agda": None}),
-        Case("two sources import each other", 1, ("by way of Mid2, Zero", "agda check: src/Above.agda is not accepted"), {"src/Zero.agda": module("Zero", "Mid2")}),
+        Case("two sources import each other", 1, ("REFUSED     src/Mid2.agda is not accepted", "REFUSED     src/Zero.agda is not accepted", "[CyclicModuleDependency]", "not checked src/Above.agda, because of Mid2, Zero", "agda check: src/Above.agda is not accepted"), {"src/Zero.agda": module("Zero", "Mid2")}),
         Case("an old interface lies in the study, and its source is wrong now", 1, ("REFUSED     src/Zero.agda",), {"src/Zero.agda": module("Zero", says=FALSE)}, Hooks()),
         Case("a worker is killed", 2, ("NO VERDICT  src/Zero.agda: Agda was killed (exit -9)", "not checked src/Mid2.agda, because of Zero"), {}, Hooks(before=when("Zero", kill_soon))),
         Case("the runner loses a source that nobody imports", 2, ("NO VERDICT  src/Lone.agda was never checked",), {}, Hooks(sources=without("Lone"))),
         Case("the runner loses a source that another one imports", 2, ("NO VERDICT  src/Zero.agda was never checked", "NO VERDICT  src/Mid2.agda: Agda should have checked Mid2 alone, and checked Mid2 Zero"), {}, Hooks(sources=without("Zero"))),
         Case("the runner overlooks an import", 2, ("NO VERDICT  src/Mid2.agda: Agda should have checked Mid2 alone, and checked Mid2 Zero",), {}, Hooks(sources=overlook)),
+        Case("the runner sees a cycle where there is none", 2, ("NO VERDICT  src/Lone.agda seemed to import itself, by way of Lone, Mid1, and Agda accepts it", "not checked src/Above.agda, because of Lone, Mid1"), {}, Hooks(sources=invent)),
         Case("a worker gets an old interface of what it imports", 2, ("NO VERDICT  src/Mid2.agda: Agda should have checked Mid2 alone, and checked Mid2 Zero",), {}, Hooks(before=when("Mid2", lambda t: put_interface(t, "Zero", old)))),
         Case("a worker has an interface of the source itself", 2, ("NO VERDICT  src/Zero.agda: Agda should have checked Zero alone, and checked nothing",), {}, Hooks(before=when("Zero", lambda t: put_interface(t, "Zero", now)))),
         Case("a worker's interface is gone when it is fetched", 2, ("NO VERDICT  src/Zero.agda: 0 interfaces",), {}, Hooks(after=when("Zero", lambda t: next(t.glob("_build/*/agda/src/Zero.agdai")).unlink()))),

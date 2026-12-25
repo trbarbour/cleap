@@ -32,7 +32,7 @@ Each of the jobs `modules`, `studies1` and `studies2` starts by checking all 66 
 
 **Three rules keep the verdict the same:**
 
-1. **Agda must say that it checked this source and nothing else.** So the runner's own reading of the imports needn't be trusted. If it overlooked one, or an interface were stale, Agda would check that module again and say so. The runner then gives no verdict.
+1. **Agda must say that it checked this source and nothing else.** So the runner's own reading of the imports needn't be trusted. If it overlooked one, or an interface were stale, Agda would check that module again and say so. The runner then gives no verdict. If sources seem to import each other, Agda decides about each of them.
 2. **Every source that a fresh listing finds must be accepted.** A source that was never checked means no verdict.
 3. **A failure stops only what depends on it.** The rest is still checked. So the set of failures, and the report in the order of names, don't depend on who finished first.
 
@@ -42,17 +42,20 @@ Exit 0 is acceptance, 1 a refused source, and 2 no verdict. Interfaces are hande
 
 **On the study as it is**, all nine timed runs left the same interfaces, whether one after another, with two workers or with four. The study jobs that then used them ended with the same result as now: 400 and 386 files of clients and refusals as expected. The options and warnings are those of the same library file.
 
-**With a fault**, 14 cases on a small study, each under four schedules with random delays, against the real script where it can have the fault ([`cases.txt`](../../agda/caf7/recorded/cases.txt)):
+**With a fault**, 17 cases on a small study, each under four schedules with random delays, against the real script where it can have the fault ([`cases.txt`](../../agda/caf7/recorded/cases.txt)):
 
 | Fault | Exit | Report |
 | --- | ---: | --- |
 | A false statement, below other sources | 1 | Names it, and lists what wasn't checked because of it |
 | Two false statements | 1 | Both, in the order of names |
-| A warning; no `--safe`; a missing import; two sources that import each other | 1 | Names the source |
+| A warning; a missing import; two sources that import each other | 1 | Names the source, with Agda's error |
+| No `--safe` on the first line | 1 | Names the source. Those that import it are still checked if Agda accepts it |
+| The same, and a false statement too | 1 | Both faults, and what wasn't checked because of it |
 | An old interface lies in the study, and its source is wrong now | 1 | It is never read |
 | A worker is killed | 2 | "Agda was killed" |
 | The runner loses a source, imported or not | 2 | "was never checked" |
 | The runner overlooks an import | 2 | Agda checked it again |
+| The runner sees a cycle of imports where there is none | 2 | Agda accepts the source |
 | A worker is given an old interface | 2 | Agda checked it again |
 | A worker already has an interface of the source itself | 2 | Agda checked nothing |
 | An interface is gone when it is fetched | 2 | Names the source |
@@ -61,7 +64,7 @@ Exit 0 is acceptance, 1 a refused source, and 2 no verdict. Interfaces are hande
 - **For the faults that the script can have, the exit code is the same and the last line names the same source.** The script stops at the first name that fails, which can be a source that only imports the wrong one. The runner prints that line too, and says besides where the fault is.
 - **On the whole study**, with a false statement in `Meaning.Narrow`, the script says `src/Controls.agda is not accepted`. The runner says the same and names `Meaning.Narrow` with Agda's error, after checking the 42 sources that don't need it ([`broken.txt`](../../agda/caf7/recorded/broken.txt)).
 
-**One difference remains:** for two sources that import each other, the runner reports the cycle in its own words and not with Agda's error.
+**Codex's review found two faults in the first version.** A source without `--safe` stopped the sources that import it, so the last line could name another source than the script does. And imports within nested comments could make a cycle that isn't there, which the runner refused without asking Agda. Both are corrected, with cases of their own. The time was measured before that. The corrected runner reads the same imports from all 66 sources, and leaves the same interfaces.
 
 Refusals are not affected. They are checked by the groups afterwards, as before.
 
