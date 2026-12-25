@@ -79,6 +79,9 @@ jobs:
           find "$RUNNER_TEMP/front" "$RUNNER_TEMP/next" -type f -name 'lakestore-v4-*.tar.zst' -print0 2>/dev/null \
             | xargs -0 -n1 -I{} tar --zstd -xf {} -C ~/lake-store
 
+      - name: Try failed downloads again
+        run: bash scripts/patient-downloads.sh
+
       # CB4: evidence that the build directory began empty, for the comparison after the build.
       - name: Note that the build starts afresh
         continue-on-error: true

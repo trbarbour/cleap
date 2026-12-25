@@ -209,6 +209,9 @@ jobs:
       - name: Mark the restored store
         run: mkdir -p ~/lake-store && touch ~/lake-restored-marker
 
+      - name: Try failed downloads again
+        run: bash scripts/patient-downloads.sh
+
       - name: Install the toolchain
         uses: leanprover/lean-action@v1
         with:
@@ -430,6 +433,7 @@ jobs:
           python3 scripts/merge-log.py --self-test
           python3 scripts/lean_header.py --self-test
           python3 scripts/test_batch_pilot.py
+          bash scripts/patient-downloads.sh --self-test
           python3 scripts/i35/test_batch.py
       - name: Type-check the integration scripts
         run: |
