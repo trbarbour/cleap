@@ -1,0 +1,13 @@
+# Step CA19H. ../gate.py explains the kinds.
+driver	ca19h/Main.agda	--cubical-compatible	CA19H.Program as a program
+library	ca19h/ca19h.agda-lib	name: cleap-agda-ca19h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA19H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19H/Direct.agda	--safe --cubical-compatible
+core-root	clients/CA19H/Early.agda	--safe --cubical-compatible
+support-root	clients/CA19H/Program.agda	--safe --cubical-compatible	answers requests with the direct outcome, the walking control, the settled report and the reference; what ca19h/run.py compares and counts when compiled
+core-root	clients/CA19H/Right.agda	--safe --cubical-compatible
+core-root	clients/CA19H/Rule.agda	--safe --cubical-compatible
+core-root	clients/CA19H/Shape.agda	--safe --cubical-compatible
+refused	test/refused/CA19H/EarlyFailure.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19H/OneShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19H/PriceOfTwos.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,16 @@
+# Step M42 (doc/TASK-LEAN-AFTER-625.md): both drivers on many requests, in every order, outside the build. `run.sh` says how to use it.
+name = "M42Measure"
+defaultTargets = ["m42"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m42"
+root = "Measure"
