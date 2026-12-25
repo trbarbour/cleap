@@ -88,7 +88,7 @@ def test_pure() -> None:
     assert (got.whole, got.serial) == (3010.0, 4 * 584.0), "the one that went back counts too"
     with tempfile.TemporaryDirectory() as d:
         journal = File(Path(d) / "j")
-        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k"), pilot.Order(1.0, (1, 2))]
+        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k"), pilot.Order(1.0, (1, 2), (0.5, 0.7))]
         for line in [*split, *others]:
             journal.path.write_text("") if line is split[0] else None
             with journal.path.open("a") as f:
@@ -241,6 +241,7 @@ class Line_(integrate.Queue):
     """The queue with its look at GitHub replaced: every open change is ready, the lower number the older."""
     site: Site
     alone: list[int]
+    anew: dict[int, datetime]          # changes that became ready again, and when
     refuse: int                        # that many records aren't taken, once something has landed
     doubt: set[int]                    # changes that aren't confirmed the next time, once a batch is in test
 
@@ -250,7 +251,7 @@ class Line_(integrate.Queue):
         for n, p in self.site.pulls.items():
             if p.state == "open" and not p.ref.startswith(integrate.BATCH_PREFIX):
                 self.seen.setdefault(n, integrate.Seen(p.head, None, (), ())).head = p.head
-                out.append(record.Waiting(n, START + timedelta(minutes=n), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
+                out.append(record.Waiting(n, self.anew.get(n, START + timedelta(minutes=n)), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
         return out
 
     def confirmed(self, number: int) -> bool:
@@ -292,7 +293,7 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
             site.git("push", "-q", "origin", f"HEAD:refs/heads/c{n}")
             assert site.open(f"c{n}", f"change {n}").number == n
         q = Line_("o/r", poll=0.0)
-        q.site, q.alone, q.doubt, q.refuse = site, [], set(), 0
+        q.site, q.alone, q.doubt, q.refuse, q.anew = site, [], set(), 0, {}
 
         def integrate_one(q_: integrate.Queue, number: int) -> tuple[integrate.Outcome, str]:
             q.alone.append(number)
@@ -473,6 +474,12 @@ def test_landings() -> None:
     with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
         assert go(q, journal, [1, 3, 4, 5]) == (0, "") and tested(journal) == [(1, 3, 4, 5)]
         assert [type(e).__name__ for e in q.seen[2].events] == ["OvertakeCost", "Overtaken"]
+    # It becomes ready anew while the batch is in test: that wait began after the batch was formed.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+        site.move = lambda: q.anew.update({2: START + timedelta(hours=1)})
+        assert go(q, journal, [1, 3, 4, 5]) == (0, "") and tested(journal) == [(1, 3, 4, 5)]
+        assert not record.overtakes_of(q.seen[2].events)
     for before, mine in (((record.Overtaken(START, 9, None),), [1, 3, 4, 5]), ((), [2, 3, 4, 5])):
         site = Site()
         with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):

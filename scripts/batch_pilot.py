@@ -156,9 +156,10 @@ class Noted:
 
 @dataclass(frozen=True)
 class Order:
-    """Stands before each `Formed`: its members and the changes that they go ahead of, the oldest first."""
+    """Stands before each `Formed`: its members and the changes that they go ahead of, the oldest first, and since when each was ready."""
     at: float
     prs: tuple[int, ...]
+    ready: tuple[float, ...]
 
 
 OURS: Final = (Measured, Noted, Order)
@@ -575,7 +576,8 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
             not any(n in s.passed or ages[n] < batch.age(f.members[0]) or record.overtakes_of(q.seen[n].events) for n in outside):
         if over_these := sorted({*f.passed, *outside}, key=lambda n: ages[n]):       # what it costs them is written down (Q5)
             q.overtake(record.Pick(f.members[0].pr, tuple(over_these), PASSING), hub.waiting)
-        journal.write(Order(now, tuple(sorted({*(e.pr for e in f.members), *f.passed, *outside}, key=lambda n: ages[n]))))
+        order = sorted({*(e.pr for e in f.members), *f.passed, *outside}, key=lambda n: ages[n])
+        journal.write(Order(now, tuple(order), tuple(ages[n][0] for n in order)))
         integrate.log(q.logpath, {"event": "batch", "members": [e.pr for e in f.members], "left_out": dict(f.left), "ready": len(offer)})
         journal.write(batch.Formed(now, tuple(e.pr for e in f.members), tuple(sorted({*f.passed, *outside}))))
         for e in f.members:
@@ -617,11 +619,13 @@ def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
                 q.load(n, "")
             if not any(isinstance(e, record.Landed) for e in q.seen[n].events):
                 q.note(n, record.Landed(at, l.merge))
-        # Only what landed went ahead of anything: a part of a batch may hold nobody younger.
+        # Only what landed went ahead of anything: a part of a batch may hold nobody younger. And a change that became ready
+        # anew since the batch was formed was not passed in this wait.
         formed = next(x for x in reversed(lines[:i]) if isinstance(x, batch.Formed))
-        order = next(x.prs for x in reversed(every[:every.index(l)]) if isinstance(x, Order))
-        youngest = max(order.index(n) for n in prs)
-        passed = [n for n in formed.passed if order.index(n) < youngest and n in {w.pr for w in hub.waiting}]
+        order = next(x for x in reversed(every[:every.index(l)]) if isinstance(x, Order))
+        youngest = max(order.prs.index(n) for n in prs)
+        since = {w.pr: w.ready.timestamp() for w in hub.waiting if w.ready is not None}
+        passed = [n for n in formed.passed if (k := order.prs.index(n)) < youngest and since.get(n) == order.ready[k]]
         for n in passed:
             if not record.overtakes_of(q.seen[n].events):
                 q.note(n, record.Overtaken(at, formed.group[0], PASSING))
