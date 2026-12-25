@@ -263,13 +263,21 @@ def pr_of(subject: str) -> int | None:
 
 
 TRAILER: Final = "Batch-of"
-MEMBERS: Final = re.compile(rf"^{TRAILER}: (\d+(?: \d+)*)$", re.M)
+MEMBER: Final = re.compile(r"\b(\d+)@([0-9a-f]{40})\b")
 
 
-def members_of(message: str) -> tuple[int, ...]:
-    """The changes that a batch's landing names in its message."""
-    m = MEMBERS.search(message)
-    return () if m is None else tuple(map(int, m.group(1).split()))
+def members_of(commit: str, message: str) -> tuple[int, ...]:
+    """The changes that a batch's landing names in its message, each with its reviewed head. A name is only a claim: one counts
+    if a merge of exactly that head, under that number, came to `main` with this commit."""
+    line = next((l for l in message.splitlines() if l.startswith(f"{TRAILER}: ")), None)
+    if line is None:
+        return ()
+    came: set[tuple[int, str]] = set()
+    for l in git("log", "--merges", "--format=%P%x09%s", f"{commit}^1..{commit}").splitlines():
+        parents, subject = l.split("\t", 1)
+        if (n := pr_of(subject)) is not None:
+            came.add((n, parents.split()[1]))
+    return tuple(int(n) for n, head in MEMBER.findall(line) if (int(n), head) in came)
 
 
 def history_of(tip: str, start: str) -> list[Landed]:
@@ -281,7 +289,7 @@ def history_of(tip: str, start: str) -> list[Landed]:
         top, *rest = entry.splitlines()
         sha, at, trailer, subject = top.split("\t", 3)
         paths = [p for p in rest if p]
-        out.append(Landed(sha, ts(at), pr_of(subject), change_routes.needs_integration(paths), members_of(trailer)))
+        out.append(Landed(sha, ts(at), pr_of(subject), change_routes.needs_integration(paths), members_of(sha, trailer)))
     if not out or out[0].commit != start:
         raise RuntimeError(f"{start[:10]} is not in the first-parent history of {tip[:10]}")
     return out

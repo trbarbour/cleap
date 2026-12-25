@@ -89,6 +89,11 @@ class Measured:
         return None if self.around is None else (self.around - AROUND_ONE) / (len(self.prs) - 1)
 
     @property
+    def oldest(self) -> float | None:
+        """How much later the oldest member landed than it would have alone. It waits for its companions, so the median hides it."""
+        return self.seconds[0] - self.alone[0] if self.seconds else None
+
+    @property
     def slower(self) -> bool:
         return bool(self.seconds) and statistics.median(self.seconds) > statistics.median(self.alone)
 
@@ -284,6 +289,7 @@ class GitHub:
     main: str = ""
     seen: dict[int, Entry] = field(default_factory=dict)       # the last look at what may be landed
     landing: tuple[int, ...] = ()                              # landed, and not yet seen as merged
+    waiting: list[record.Waiting] = field(default_factory=list)     # ... and at every open change
 
     @property
     def repo(self) -> str:
@@ -300,27 +306,36 @@ class GitHub:
 
     def observe(self, active: batch.Active | None) -> World:
         red = main_checks.red_text(integrate.main_states(self.repo))
-        waiting = self.q.look()
+        self.waiting = self.q.look()
         self.main = integrate.main_sha(self.repo)
-        wanted = [w for w in waiting if w.pr in self.q.left and w.ready is not None and w.blocked is None
+        wanted = [w for w in self.waiting if w.pr in self.q.left and w.ready is not None and w.blocked is None
                   and (active is None or w.pr in active.candidate.prs)]
         with ThreadPoolExecutor(4) as pool:
             good = list(pool.map(lambda w: self.q.confirmed(w.pr), wanted))
             entries = list(pool.map(self.entry, [w for w, ok in zip(wanted, good) if ok]))
         self.seen = {e.pr: e for e in entries}
-        self.landing = tuple(n for n in self.landing if not integrate.gh([f"repos/{self.repo}/pulls/{n}"])["merged"])
         policy = f"{POLICY}:{integrate.git('rev-parse', 'origin/main:.github/workflows/ci.yml')[:12]}"
         verdict, landed_as = None, None
         if active is not None and active.attempt > 0 and (own := self.request(active.candidate)) is not None:
             verdict = self.verdict(active.candidate.commit, active.attempt)
             merged = integrate.merged_as(self.repo, int(own["number"]))
             landed_as = None if merged is None else self.checked(active.candidate, merged)
-        return World(self.main, red, self.seen, policy, verdict, landed_as, frozenset(self.landing))
+        return World(self.main, red, self.seen, policy, verdict, landed_as, frozenset(self.reconcile()))
+
+    def reconcile(self) -> tuple[int, ...]:
+        self.landing = tuple(n for n in self.landing if not integrate.gh([f"repos/{self.repo}/pulls/{n}"])["merged"])
+        return self.landing
 
     def entry(self, w: record.Waiting) -> Entry:
         assert w.ready is not None
         head = self.q.seen[w.pr].head
         return Entry(w.pr, head, integrate.frozen_head(self.repo, w.pr), w.ready.timestamp(), alone=why_alone(self.main, head))
+
+    def outside(self, f: Form) -> list[int]:
+        """The older changes that the form goes ahead of though this run may not land them. They count as passed (K3)."""
+        youngest = max(batch.age(e) for e in f.members)
+        return [w.pr for w in self.waiting if w.pr not in self.q.left and w.ready is not None and w.blocked is None
+                and (w.ready.timestamp(), w.pr) < youngest and self.q.confirmed(w.pr)]
 
     def joins(self, members: tuple[Entry, ...], e: Entry) -> str | None:
         return next((f"#{m.pr}: {why}" for m in members if (why := why_apart(self.main, m.head, e.head)) is not None), None)
@@ -331,8 +346,10 @@ class GitHub:
         except integrate.ApiError:
             return None                          # GitHub doesn't show one yet; `test` is asked again, and changes nothing
         r = integrate.gh([f"repos/{self.repo}/actions/runs/{run}"])
-        if r["status"] != "completed" or int(r["run_attempt"]) < attempt:
+        if r["status"] != "completed":
             return Verdict("running", str(run), commit)
+        if int(r["run_attempt"]) < attempt:
+            return None                          # announced, and never begun: `test` asks for it again
         if r["conclusion"] == "success":
             checks = integrate.checks_on(self.repo, commit)
             if any(not c.completed for c in checks):
@@ -388,7 +405,7 @@ class GitHub:
         try:
             integrate.gh(["-X", "PUT", f"repos/{self.repo}/pulls/{number}/merge", "-f", "merge_method=merge", "-f", f"sha={candidate.commit}",
                           "-f", f"commit_title=Merge pull request #{number} from {self.repo.split('/')[0]}/{self.branch(candidate)}",
-                          "-f", f"commit_message={message(candidate.prs)}"])
+                          "-f", f"commit_message={message(candidate.members)}"])
         except integrate.ApiError as e:
             if integrate.REFUSED.search(str(e)) and integrate.merged_as(self.repo, number) is None:
                 return Refused(str(e)[:300])
@@ -426,9 +443,9 @@ def names(prs: Iterable[int]) -> str:
     return ", ".join(f"#{n}" for n in prs)
 
 
-def message(prs: Sequence[int]) -> str:
-    """The body of the landing's commit; scripts/main_checks.py and scripts/merge-log.py read the trailer."""
-    return f"{len(prs)} changes, tested and landed together.\n\n{main_checks.TRAILER}: {' '.join(map(str, prs))}"
+def message(members: Sequence[Member]) -> str:
+    """The body of the landing's commit. scripts/main_checks.py and scripts/merge-log.py read the trailer, and check it."""
+    return f"{len(members)} changes, tested and landed together.\n\n{main_checks.TRAILER}: {' '.join(f'{m.pr}@{m.head}' for m in members)}"
 
 
 def body(c: Candidate) -> str:
@@ -461,6 +478,9 @@ def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = 
             if s.active is None and not s.pending:
                 if any(isinstance(l, batch.Formed) for l in lines) and len(measured(journal)) < sum(isinstance(l, batch.Formed) for l in lines):
                     journal.write(measure(lines, hub.run_seconds, hub.own_run))
+                if not settled(hub, s, now):
+                    time.sleep(q.poll / 3)
+                    continue
                 if not q.left:
                     return 0
                 if (outcome := next_one(q, hub, s, journal, params, now)) is not None:
@@ -487,17 +507,20 @@ def measured(journal: File) -> list[Measured]:
     return [l for l in journal.every() if isinstance(l, Measured)]
 
 
+def settled(hub: GitHub, s: State, now: float) -> bool:
+    """Whether GitHub shows every member of the last batch as merged; one that it doesn't in time is an incident."""
+    left = hub.reconcile()
+    if left and now >= s.settled + batch.RECONCILE:
+        raise Incident(f"{names(left)} landed, and GitHub doesn't show it as merged")
+    return not left
+
+
 def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: Params, now: float) -> int | None:
     """Nothing is under way: forms a batch, or lands the next change alone. An exit code, or None to go on."""
     w = hub.observe(None)
     if w.red is not None:
         print(f"pilot: stopped: {w.red}", file=sys.stderr)
         return 1
-    if w.still_open:
-        if now >= s.settled + batch.RECONCILE:
-            raise Incident(f"{names(sorted(w.still_open))} landed, and GitHub doesn't show it as merged")
-        time.sleep(10)
-        return None
     for n, head in s.returned:                   # its thread mends it: a new head is a new change
         if n in q.seen and q.seen[n].head == head:
             q.blocked[n] = "returned by its batch"
@@ -507,9 +530,10 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     offer = batch.offered(s, w)
     passed = frozenset(n for n in offer if record.overtakes_of(q.seen[n].events))
     f = batch.form(offer.values(), now, params, s.landed, s.passed | passed, hub.joins)
-    if over is None and isinstance(f, Form) and enough(offer.values(), f):
+    outside = hub.outside(f) if over is None and isinstance(f, Form) and enough(offer.values(), f) else []
+    if over is None and isinstance(f, Form) and enough(offer.values(), f) and not any(record.overtakes_of(q.seen[n].events) for n in outside):
         integrate.log(q.logpath, {"event": "batch", "members": [e.pr for e in f.members], "left_out": dict(f.left), "ready": len(offer)})
-        journal.write(batch.Formed(now, tuple(e.pr for e in f.members), tuple(sorted(f.passed))))
+        journal.write(batch.Formed(now, tuple(e.pr for e in f.members), tuple(sorted({*f.passed, *outside}))))
         for e in f.members:
             q.note(e.pr, record.Selected(datetime.now(timezone.utc), w.main, e.head))
         return None
@@ -542,19 +566,19 @@ def after(q: integrate.Queue, hub: GitHub, before: State, new: Sequence[Line]) -
             for n in prs:
                 q.note(n, record.Landed(at, l.merge))
             for n in sorted(before.passed - before.landed - set(prs) - set(itertools.chain(*before.pending))):
-                if n in q.left and n in q.seen and not record.overtakes_of(q.seen[n].events):
+                if n in {w.pr for w in hub.waiting} and not record.overtakes_of(q.seen[n].events):
                     q.note(n, record.Overtaken(at, prs[0], "a batch that it didn't fit"))
         elif isinstance(l, (batch.Split, batch.Returned, batch.Stale)):
             hub.tidy()
 
 
 def report(done: Sequence[Measured]) -> str:
-    out = ["| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | Runs | Each further member, s |", "| --- | --- | ---: | ---: | ---: | ---: |"]
+    out = ["| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | Each further member, s |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
     for m in done:
         def med(xs: tuple[float, ...]) -> str:
             return f"{statistics.median(xs) / 60:.0f}" if xs else "-"
         out.append(f"| {names(m.prs)}{' (red)' if m.red else ''} | {datetime.fromtimestamp(m.at, timezone.utc):%d %b %H:%M} | {med(m.seconds)} | "
-                   f"{med(m.alone)} | {m.tests} | {'-' if m.each is None else f'{m.each:.0f}'} |")
+                   f"{med(m.alone)} | {'-' if m.oldest is None else f'{m.oldest / 60:.0f}'} | {m.tests} | {'-' if m.each is None else f'{m.each:.0f}'} |")
     return "\n".join([*out, "", f"{len(done)} of {BATCHES} batches. " + (f"The pilot is over: {why}." if (why := ended(done)) else "It goes on.")])
 
 

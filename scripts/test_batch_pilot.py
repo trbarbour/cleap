@@ -115,8 +115,7 @@ def test_pure() -> None:
         assert git("rev-parse", f"{tip}^2", f"{tip}^1^2", f"{tip}^1^1").split() == [y, x, main] and exactly(main, tip, [x, y], d)
         assert not exactly(main, tip, [x], d) and build(main, [(1, x, "one"), (3, z, "three")], d) == Conflict(3, "a")
 
-    # What the two readers of landings make of the commit's message.
-    assert main_checks.members_of(message((571, 572))) == (571, 572) and main_checks.members_of("Fix a thing") == ()
+    assert got.oldest == 1210.0 - 584.0
     assert ended([got]) is None and "1 of 10" in report([got])
 
 
@@ -139,6 +138,7 @@ class Site:
     bad: frozenset[int] = frozenset()
     lose: int = 0                      # merge requests that are carried out and get no answer
     refusals: int = 0                  # runs whose first attempt fails on a download
+    stays: frozenset[int] = frozenset()         # changes that GitHub goes on showing as open after they landed
     move: Callable[[], None] | None = None      # done once, just before a run's verdict is asked for
     pulls: dict[int, Pull] = field(default_factory=dict)
     runs: dict[int, tuple[str, int]] = field(default_factory=dict)     # commit and attempt
@@ -210,7 +210,7 @@ class Site:
         self.git("push", "-q", "origin", f"{new}:refs/heads/main")
         self.git("fetch", "-q", "origin", "main")
         for q in self.pulls.values():
-            if q.state == "open" and integrate.ancestor_local(q.head, new):
+            if q.state == "open" and q.number not in self.stays and integrate.ancestor_local(q.head, new):
                 q.state, q.merge = "closed", new
         self.merges.append((p.number, new))
         if self.lose:
@@ -292,6 +292,18 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
             yield q, File(Path(d) / "journal")
 
 
+class Crash(BaseException):
+    pass
+
+
+def crash_at(attempt: int, really: Callable[[GitHub, Candidate, int], None]) -> Callable[[GitHub, Candidate, int], None]:
+    def test(self: GitHub, candidate: Candidate, n: int) -> None:
+        if n == attempt:
+            raise Crash
+        really(self, candidate, n)
+    return test
+
+
 def go(q: Line_, journal: File, prs: Sequence[int]) -> tuple[int, str]:
     err = io.StringIO()
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
@@ -319,6 +331,10 @@ def test_landings() -> None:
         assert len(first) == 3, "main moved once"
         history = main_checks.history_of(landed, first[1])
         assert history[-1].members == (1, 2, 3, 4) and history[-1].code and len(history) == 2 and history[0].members == ()
+        said = message([Member(n, site.pulls[n].head, "") for n in (1, 2)])
+        assert main_checks.members_of(landed, said) == (1, 2) and main_checks.members_of(landed, "Fix a thing") == ()
+        assert main_checks.members_of(landed, said.replace("1@", "7@")) == (2,), "another number"
+        assert main_checks.members_of(landed, said.replace(site.pulls[1].head, first[1])) == (2,), "another head"
         assert [type(e).__name__ for e in q.seen[2].events] == ["Selected", "Landed"]
         [m] = pilot.measured(journal)
         assert not m.red and m.tests == 1 and m.around is not None
@@ -340,6 +356,31 @@ def test_landings() -> None:
     with world(site, agda(1, 2, 3, 4)) as (q, journal):
         assert go(q, journal, [1, 2, 3, 4]) == (0, "") and tested(journal) == [(1, 2, 3, 4)] and site.runs[1][1] == 2
         assert not pilot.measured(journal)[0].red, "an outside failure isn't a red batch"
+
+    # The retry is announced, and the process ends before it is asked for. A restart asks for it.
+    site = Site(refusals=1)
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        with mock.patch.object(GitHub, "test", crash_at(2, GitHub.test)), contextlib.suppress(Crash):
+            go(q, journal, [1, 2, 3, 4])
+        assert batch.fold(journal.read()).active is not None and site.runs[1][1] == 1
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and site.runs[1][1] == 2 and len(site.merges) == 1
+
+    # A member stays open after the landing: it isn't success, though nothing else is left.
+    site = Site(stays=frozenset({2}))
+    with world(site, agda(1, 2, 3, 4)) as (q, journal), mock.patch.object(batch, "RECONCILE", 0.0):
+        code, err = go(q, journal, [1, 2, 3, 4])
+        assert code == 1 and "#2 landed, and GitHub doesn't show it" in err, err
+
+    # An older ready change that this run may not land is passed once, on record; the second time there is no batch.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+        assert go(q, journal, [2, 3, 4, 5]) == (0, "") and tested(journal) == [(2, 3, 4, 5)]
+        assert len(record.overtakes_of(q.seen[1].events)) == 1
+    site = Site()
+    with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+        q.seen[1] = integrate.Seen(site.pulls[1].head, None, (record.Overtaken(START, 9, None),), ())
+        go(q, journal, [2, 3, 4, 5])
+        assert not tested(journal), "as Queue.choose would refuse it"
 
     # The answer to the merge request is lost: it is looked up, and not asked for again.
     site = Site(lose=1)
