@@ -256,6 +256,10 @@ import Cleap.Bridge.M32Tests
 import Cleap.Bridge.M34Find
 import Cleap.Bridge.M34Split
 import Cleap.Bridge.M34Tests
+import Cleap.Bridge.M35Chain
+import Cleap.Bridge.M35Tests
+import Cleap.Bridge.M36Even
+import Cleap.Bridge.M36Tests
 import Cleap.Bridge.M37One
 import Cleap.Bridge.M37Tests
 import Cleap.Bridge.M3Client
@@ -557,6 +561,7 @@ import Cleap.Tests.REP24Worlds
 import Cleap.Tests.REP25Rename
 import Cleap.Tests.REP26Five
 import Cleap.Tests.REP27Env
+import Cleap.Tests.REP28Guards
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP30Made

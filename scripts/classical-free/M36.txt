@@ -1,0 +1,2 @@
+# Step M36 (doc/TASK-LEAN-AFTER-588.md): one hidden unknown with the coefficients 0, 2 and -2, the experiment and its proofs.
+Cleap/Bridge/M36Even.lean
