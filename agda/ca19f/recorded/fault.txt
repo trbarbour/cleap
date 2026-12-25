@@ -10,4 +10,3 @@ user: a key that isn't known yet is dropped: UnequalTerms in Right, `by nothing 
 user: the keys of earlier numbers are forgotten: UnequalTerms in Right, `environment-covered Γ γ js (λ i k → h i (known-first (keysᴱ Γ γ) (keys`
 user: the target is read one too small: UnequalTerms in Right, `by (just k) h e = trans (cong sucᴸ (h k refl)) (cong as-number e)`
 user: an unknown target gets hints all the same: UnequalTerms in Right, `by nothing  h = good refl refl refl`
-user	4m44.724s
