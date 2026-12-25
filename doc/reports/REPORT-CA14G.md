@@ -112,7 +112,7 @@ Nobody can tell from outside which kind of tree a query has. That is the reason 
 ## 8. Recommendation
 
 1. **Leave the default as it is.** The strict join stays, and the waiting join is chosen by name.
-2. **Offer `Keep` with steps of one as a third named search**, for clients that want some answers and then more. Its first limit is the setting: 0 gives cheapest first, and a high one gives depth first. **This is Tim's decision.**
+2. **Offer `Keep` with steps of one as a third named search**, for clients that want some answers and then more. Its first limit is the setting: 0 gives cheapest first, and a high one gives depth first. **Tim decided for this on 25 December.** The shared change is a separate pull request after this one.
 3. **Don't offer restarting as a search of its own.** Its use is to bound memory. `changing` proves that a client can let go of all that waits and go on by restarting.
 4. **If a client needs that bound,** the next step is a search that changes over by itself when more than a given number of choices wait. This study proves that it is safe, and hasn't built or measured it.
 
@@ -120,4 +120,5 @@ Nobody can tell from outside which kind of tree a query has. That is the reason 
 
 - `nix-shell agda/toolchain.nix --run 'python3 agda/ca14g/run.py check'`, and `measure 7 raw.csv`, `memory`, `stopped`, `fault`. Each takes one to three minutes.
 - The audit: `agda/caf2/run.sh roots $(cat agda/ca14g/roots.txt)`.
+- The audit gate's inventory of these files: `agda/caf3/inventory/CA14G.tsv` (`python3 agda/caf3/gate.py inventory` finds nothing against them).
 - The study's whole check: `agda/scripts/check.sh` (passed on these sources).
