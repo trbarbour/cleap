@@ -87,7 +87,7 @@ Agda also computes 240 equations about 60 random trees with up to four keys and 
 
 ## 6. What the hybrid search would need
 
-The reference here is the plain depth-first search at a fixed limit. The hybrid search of step CA14G raises a price limit step by step. A choice that it meets at the limit is kept and opened later. This section is argued and not proved, because CA14G hasn't landed.
+The reference here is the plain depth-first search at a fixed limit. The hybrid search of step CA14G raises a price limit step by step. A choice that it meets at the limit is kept and opened later. This section is argued and not proved, because CA14G hadn't landed at this step's base.
 
 - **One round's answers** depend on the footprint of that round, with the open keys at the limit included. That is the same demand as at zero fuel here.
 - **A round's result is more than its answers.** Its waiting subtrees belong to it, each with the run's own decisions on the way there and its price. A cache that keeps only the answers can't go on to the next round.
@@ -101,10 +101,10 @@ All five modules are **verified core** ([Architecture](../ARCHITECTURE.md#agda-a
 
 | Root | Our modules reached | Builtin modules |
 | --- | ---: | ---: |
-| `Footprint` | 10 | 8 |
-| `Reuse`, `Cost` | 11 | 8 |
-| `First` | 12 | 8 |
-| `Controls` | 14 | 8 |
+| `Footprint` | 11 | 8 |
+| `Reuse`, `Cost` | 12 | 8 |
+| `First` | 13 | 8 |
+| `Controls` | 15 | 8 |
 
 - **Proofs:** section 2, for every finite tree, fuel and pair of states. **Model tests:** sections 3 and 4. **Counts of a model:** section 5.
 - **The tree and the fuel are fixed.** They stay in the key.

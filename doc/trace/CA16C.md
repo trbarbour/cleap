@@ -1,6 +1,6 @@
 # Step CA16C: a cache key taken from the search itself (25 December)
 
-Source: `doc/TASK-AGDA-AFTER-559.md`, CA16C; `doc/REVIEW-AGDA-AFTER-559.md`. Report `doc/reports/REPORT-CA16C.md`. Starting commit `699aec04`. New files only, under `agda/clients/CA16C/`, `agda/test/refused/CA16C/` and `agda/ca16c/`. It imports landed modules only: `Kics` and CA13I, and through it CA10D and CA10E. The script also uses CA11E's tree and text helpers.
+Source: `doc/TASK-AGDA-AFTER-559.md`, CA16C; `doc/REVIEW-AGDA-AFTER-559.md`. Report `doc/reports/REPORT-CA16C.md`. Starting commit `699aec04`. New files only, under `agda/clients/CA16C/`, `agda/test/refused/CA16C/` and `agda/ca16c/`. It imports landed modules only: `Kics` and CA13I, and through it CA10D and CA10E. The script also uses CA11E's tree and text helpers. The step's own lines are in `agda/caf3/inventory/CA16C.tsv`, since the audit gate went live before it landed.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |

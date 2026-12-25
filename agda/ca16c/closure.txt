@@ -15,6 +15,7 @@ Footprint CA13I.Replay
 Footprint CA16C.Footprint
 Footprint Kics.Bag
 Footprint Kics.Base
+Footprint Kics.Outcome
 Footprint Kics.Runtime
 Reuse Agda.Builtin.Bool
 Reuse Agda.Builtin.Equality
@@ -34,6 +35,7 @@ Reuse CA16C.Footprint
 Reuse CA16C.Reuse
 Reuse Kics.Bag
 Reuse Kics.Base
+Reuse Kics.Outcome
 Reuse Kics.Runtime
 First Agda.Builtin.Bool
 First Agda.Builtin.Equality
@@ -54,6 +56,7 @@ First CA16C.Footprint
 First CA16C.Reuse
 First Kics.Bag
 First Kics.Base
+First Kics.Outcome
 First Kics.Runtime
 Cost Agda.Builtin.Bool
 Cost Agda.Builtin.Equality
@@ -73,6 +76,7 @@ Cost CA16C.Cost
 Cost CA16C.Footprint
 Cost Kics.Bag
 Cost Kics.Base
+Cost Kics.Outcome
 Cost Kics.Runtime
 Controls Agda.Builtin.Bool
 Controls Agda.Builtin.Equality
@@ -95,4 +99,5 @@ Controls CA16C.Footprint
 Controls CA16C.Reuse
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime
