@@ -1,0 +1,9 @@
+
+open Lean Elab Command Audit.Registration in
+/-- `#registration_complete` with its refusal taken out: it reports the same faults as information. -/
+elab "#i39_soft_complete" : command => do
+  let es ← liftCoreM entryPoints
+  let env ← getEnv
+  let errs := missingChecks es (checkedExt.getState env) knownUnrecorded (knownSeenExt.getState env).toList
+  logInfo m!"registration: {errs.length} fault(s)\n{"\n".intercalate errs}"
+#i39_soft_complete
