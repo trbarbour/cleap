@@ -269,6 +269,8 @@ import Cleap.Bridge.M38Rule
 import Cleap.Bridge.M38Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
+import Cleap.Bridge.M42Tests
+import Cleap.Bridge.M42Thin
 import Cleap.Bridge.M44Scale
 import Cleap.Bridge.M44Tests
 import Cleap.Bridge.M45Lazy
