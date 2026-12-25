@@ -127,5 +127,5 @@ A fault that the generator and the source reader make alike can only be found by
 - The search by rounds keeps its decisions in the runtime's list. CA14G hasn't tried it with compressed paths, where many waiting subtrees could cost much more memory.
 - That a compiled request does no more work than its transitions is counted on one shape and measured on another, and not proved.
 - A new round counts as one transition, however many subtrees wait. So a quota doesn't bound the time of a request. The review of 25 December proposes to make this step interruptible, as a trial (CA17B).
-- The order of the answers by rounds has controls and an account in `ca11j/engines.py`, and no theorem yet. CA17A studies the exact law.
+- The order of the answers by rounds is proved in CA17A (`CA17A.Served.served-prefix`; [report](REPORT-CA17A.md)): sorted by the larger of the first limit and the price, ties from left to right, and a beginning of that list when the client stops early. It holds for a session that keeps its first limit.
 - Before the search by rounds is used outside the study, hide the constructor of `Session`, or give a session together with a checked history, as the review advises. In the study it stays public, so that the proofs and controls can name a state.
