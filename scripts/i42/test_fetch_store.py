@@ -159,7 +159,7 @@ def surfacing() -> None:
     assert age <= main_checks.OVERDUE, "36 minutes after the start, when the job had ended, nothing was overdue yet"
     # In a batch: a store that didn't come is tried once more, and isn't taken for a fault of the changes.
     done = batch_pilot.Job("self-test (a)", "failure", "Run ./.github/actions/restore-build",
-                           "##[error]The action 'Run ./.github/actions/restore-build' has timed out after 5 minutes.")
+                           "##[error]The action has timed out.")
     assert batch_pilot.why_red([batch_pilot.Job("self-test (a)", "cancelled", None)])[0] == "cancelled"
     assert batch_pilot.why_red([done])[0] == "transient"
     print("the queue: a stopped job is no verdict, a failed step is red, and the pilot tries it once more")

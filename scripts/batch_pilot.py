@@ -127,9 +127,10 @@ class Job:
 
 
 DOWNLOAD: Final = re.compile(r"curl: \(\d+\) The requested URL returned error: 5\d\d\n[^\n]*##\[error\]Process completed with exit code")
-# The step that fetches the build's store has a limit in ci.yml (I42). The words are the runner's own.
+# The step that fetches the build's store has a limit in ci.yml (I42). The words are the runner's own: it says
+# the first of a step inside a composite action, as every step of this one is, and the second of a step of the job.
 RESTORE: Final = "Run ./.github/actions/restore-build"
-STALLED: Final = re.compile(r"##\[error\]The action '" + re.escape(RESTORE) + r"' has timed out after \d+ minutes")
+STALLED: Final = re.compile(r"##\[error\]The action (?:has timed out\.|'" + re.escape(RESTORE) + r"' has timed out after \d+ minutes)")
 
 
 def not_fetched(j: Job) -> str | None:
