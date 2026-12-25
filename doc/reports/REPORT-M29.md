@@ -96,7 +96,7 @@ This is a finite computation in Python about generated systems. It says nothing 
 
 **Commands:** `lake build Cleap.Bridge.M29Tests`; `python3 scripts/m29/measure.py` (3 seconds, without packages).
 
-**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,096 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the script. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
+**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,140 jobs, on main c38e3fc with this step); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the script. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, through Lake, with `backward.match.sparseCases = false`. No times are reported.
 
