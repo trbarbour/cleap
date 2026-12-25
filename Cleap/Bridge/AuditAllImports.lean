@@ -572,6 +572,10 @@ import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP30Made
 import Cleap.Tests.REP30Origin
 import Cleap.Tests.REP30Tools
+import Cleap.Tests.REP34Five
+import Cleap.Tests.REP34Made
+import Cleap.Tests.REP34Producer
+import Cleap.Tests.REP34Registration
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP4Map
