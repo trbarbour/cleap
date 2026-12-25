@@ -1,0 +1,6 @@
+u: 0 of 20 requests are answered wrongly
+t: 13 of 24 requests are answered wrongly, the first is 'tv 1 0 1 1'
+c: 0 of 40 requests are answered wrongly
+p: 0 of 48 requests are answered wrongly
+d: 28 of 40 requests are answered wrongly, the first is 'dv 1 0 1 1'
+f: 0 of 40 requests are answered wrongly

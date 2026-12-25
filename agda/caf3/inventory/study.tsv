@@ -28,6 +28,7 @@ core	src/Kics/Base.agda	--safe --cubical-compatible
 core-root	src/Kics/Counting.agda	--safe --cubical-compatible
 core	src/Kics/Examples.agda	--safe --cubical-compatible
 core	src/Kics/Lift.agda	--safe --cubical-compatible
+core	src/Kics/Outcome.agda	--safe --cubical-compatible
 core	src/Kics/Runtime.agda	--safe --cubical-compatible
 core-root	src/Kics/Sharing.agda	--safe --cubical-compatible
 core	src/Kics/Source.agda	--safe --cubical-compatible

@@ -7,7 +7,7 @@
 module CA10A.Consumer where
 
 open import Kics.Base
-open import Kics.Runtime using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
+open import Kics.Outcome using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
 open import Meaning.Demand using (Ty; Exp; ∅; Val)
 open import CA10A.Answers
 
