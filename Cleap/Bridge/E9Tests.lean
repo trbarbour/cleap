@@ -29,6 +29,8 @@ import Cleap.Bridge.REP11Four
 import Cleap.Bridge.REP15Name
 -- The same for step REP14.
 import Cleap.Bridge.REP14Insert
+-- The same for step REP20.
+import Cleap.Bridge.REP20Table
 -- The same for step REP12.
 import Cleap.Bridge.REP12Sites
 -- The same for step REP17.

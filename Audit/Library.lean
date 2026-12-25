@@ -322,6 +322,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP18Envs, "one environment, a coin at a place of its own, decides every environment and client of an open piece (step REP18)"),
     (`Cleap.Bridge.REP18Fresh, "a piece in its environment and with a coin of its own for its free name, step by step (step REP18)"),
     (`Cleap.Bridge.REP18Pack, "a shared name and the result of an open piece as one shared pair, and the tests for a fixed environment (step REP18)"),
+    (`Cleap.Bridge.REP20Index, "what the common term of four generated queries enforces: which query of another source it takes, and which it refuses (step REP20)"),
+    (`Cleap.Bridge.REP20Table, "which tables of places are right for a generated query, and a source with its labels changed (step REP20)"),
     (`Cleap.Bridge.REP21Code, "a piece run at each use in a fixed environment: decided by the tests of the shared pair of its free bit and its result (step REP21)"),
     (`Cleap.Bridge.REP21Move, "two translations of one program at different supplies and numbers, read alike (step REP21)"),
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
