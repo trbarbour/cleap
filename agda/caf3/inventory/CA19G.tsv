@@ -4,7 +4,7 @@ library	ca19g/ca19g.agda-lib	name: cleap-agda-ca19g; include: ../src ../clients 
 core-root	clients/CA19G/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA19G/Index.agda	--safe --cubical-compatible
 core-root	clients/CA19G/Payment.agda	--safe --cubical-compatible
-core-root	clients/CA19G/Program.agda	--safe --cubical-compatible
+support-root	clients/CA19G/Program.agda	--safe --cubical-compatible	reads its request with CA17D.Program, which can force state; what ca19g/run.py measures
 core-root	clients/CA19G/Right.agda	--safe --cubical-compatible
 core-root	clients/CA19G/Summary.agda	--safe --cubical-compatible
 core-root	clients/CA19G/Tools.agda	--safe --cubical-compatible

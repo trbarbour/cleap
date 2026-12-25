@@ -22,7 +22,8 @@ Source: `doc/TASK-AGDA-CA19.md`, CA19G (PR 653). Starting commit `c353322ba229bb
 
 | Path | Class | Builtins beyond the core list |
 | --- | --- | --- |
-| `clients/CA19G/*` | Verified core | None; `Char`, `String` for requests in `Program` |
+| `clients/CA19G/{Index,Summary,Tools,Right,Payment,Controls}` | Verified core | None |
+| `clients/CA19G/Program` | Executable support | `Agda.Builtin.Strict` through CA17D's reader of requests; `Char`, `String` |
 | `ca19g/Main` | Driver, outside both | `Agda.Builtin.IO`; postulate `interact` |
 | `test/refused/CA19G/*` | Refused | None |
 
