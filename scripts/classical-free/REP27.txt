@@ -1,0 +1,4 @@
+# Step REP27 (doc/TASK-LEAN-AFTER-562.md): the tests of a piece in an environment that is a pair of bits.
+Cleap/Bridge/REP27Follow.lean
+Cleap/Bridge/REP27Pair.lean
+Cleap/Tests/REP27Env.lean
