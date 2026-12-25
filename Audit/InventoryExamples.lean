@@ -260,6 +260,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M27Tests, "step M27: sums that one choice of unknowns finds and another loses at a limit, and open systems shown to have none"),
     (`Cleap.Bridge.M28Reuse, "an experiment that no rule uses: the exact set of values for which the rules of one step M23 derivation can be used again, with its check and its soundness (step M28)"),
     (`Cleap.Bridge.M28Tests, "step M28: a set with holes, boundaries, changed rules and wrong sets, and the ten named requests"),
+    (`Cleap.Bridge.M29Range, "an experiment that no rule uses: one hidden unknown taken out of the rows, and an exact table of the first unknown's values (step M29)"),
+    (`Cleap.Bridge.M29Tests, "step M29: tables of values with a hidden unknown that no row bounds, one witness for several rows, refusals, and a public number"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
