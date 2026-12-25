@@ -55,6 +55,7 @@ class Policy:
     rule: RuleName = "apart"
     stacks: bool = False
     streams: Literal["any", "same"] = "any"     # same: Lean changes with Lean changes, Agda changes with Agda changes
+    batches: int | None = None                  # after so many batches the changes land one at a time
 
 
 SERIAL: Final = Policy("one at a time", 1)
@@ -70,10 +71,12 @@ def choosable(s: batch.State, w: batch.World, now: float) -> list[Entry]:
     return [e for e in batch.offered(s, w).values() if e.ready <= now and e.needs <= s.landed]
 
 
-def limits(p: Policy, s: batch.State, w: batch.World, now: float, joins: batch.Joins) -> Params:
+def limits(p: Policy, s: batch.State, w: batch.World, now: float, joins: batch.Joins, done: int = 0) -> Params:
     """The size that holds for the next batch. Only `batch.form` reads the size, so a batch that was formed is resolved as
-    batch.py says, however few are left behind it."""
+    batch.py says, however few are left behind it. `done`: the batches formed so far."""
     full, one = Params(p.size, p.wait), Params(1, 0.0)
+    if p.batches is not None and done >= p.batches and s.active is None and not s.pending:
+        return one
     if p.gate is Gate.NONE or s.active is not None or s.pending:
         return full
     here = choosable(s, w, now)
@@ -133,7 +136,7 @@ def drive(host: Host, p: Policy, joins: batch.Joins, steps: int = 20_000) -> tup
     for _ in range(steps):
         s = j.state
         w = host.observe(s.active)
-        params = limits(p, s, w, host.now, joins)
+        params = limits(p, s, w, host.now, joins, sum(len(f.members) > 1 for f in formed))
         action = batch.advance(host, j, host.now, params, joins)
         if isinstance(action, batch.Start):
             f = action.form
@@ -289,6 +292,7 @@ class Stage(Recorded):
     price: Price = field(default_factory=Price)
     flaky: int | None = None
     spent: list[tuple[tuple[int, ...], float]] = field(default_factory=list)      # every attempt, with its seconds
+    alone: dict[str, float] = field(default_factory=dict)                         # ... and its run's, by the run's name
 
     def build(self, base: str, members: tuple[Entry, ...], policy: str) -> Candidate | batch.Conflict:
         c = super().build(base, members, policy)
@@ -297,7 +301,9 @@ class Stage(Recorded):
     def test(self, candidate: Candidate, attempt: int) -> None:
         if (candidate.key, attempt) not in self.runs:
             ahead = not self.tests or len(self.tests[-1]) == 1
-            seconds = sum(self.price.seconds(self.round_, tuple(self.round_.of[n] for n in candidate.prs), ahead))
+            run, around = self.price.seconds(self.round_, tuple(self.round_.of[n] for n in candidate.prs), ahead)
+            seconds = run + around
+            self.alone[f"{candidate.key}/{attempt}"] = run
             self.runs[candidate.key, attempt] = self.now + seconds
             self.tests.append(candidate.prs)
             self.spent.append((candidate.prs, seconds))
@@ -321,6 +327,8 @@ class Outcome:
     queue_minutes: float                 # runner minutes: of the queue's own runs
     main_minutes: float                  # ... of main's run after every landing
     own_minutes: float                   # ... of every arrival's run on its own head
+    lines: tuple[batch.Line, ...]        # the scheduler's journal
+    alone: dict[str, float]              # for each attempt "key/attempt", the seconds of its run without what is around it
 
 
 def replay(r: Round, p: Policy, world: World = World(), price: Price = Price()) -> Outcome:
@@ -355,7 +363,7 @@ def replay(r: Round, p: Policy, world: World = World(), price: Price = Price()) 
                   max([*landed.values(), *returned.values()]), sum(s for _, s in host.spent),
                   sum(runner(r.of[n].tested for n in t) for t, _ in host.spent),
                   sum(runner(r.of[n].push for n in t) for t, _ in landings),
-                  sum(runner([c.own]) for c in r.changes))
+                  sum(runner([c.own]) for c in r.changes), tuple(journal.lines), host.alone)
     assert sum(map(len, out.landings)) == len(landed)
     return out
 

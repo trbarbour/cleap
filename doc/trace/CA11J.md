@@ -19,6 +19,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 6. The shared examples have a call with three arguments (`slots`, `slotted`) and a binding inside a binding that reads the outer or the inner variable (`outerOfTwo`, `innerOfTwo`), and bindings of plain parameters (`rebound`), each with a source term written by hand in `Agreement` | REPORT-CA12F, section 8; REPORT-CA12H, section 8; CA13F (#549) | `ca12f/faults.sh`, `ca12h/replay.sh faults`: faults that the library's evidence accepted are refused there |
 | 8. A third search can be chosen, by rounds: `CA11J.Rounds`. A session gives the next k answers within a quota | Tim's decision of 25 December on REPORT-CA14G, section 8 | `CA11J.RoundsCertified`: the certificate of the engines, for any requests; `CA11J.RoundsControls`; `test/refused/CA11J/OtherRound`; `ca11j/engines.py`, part 4 |
 | 9. The answers can be had as a stream that ends with the status: `CA11J.Streams`, with any of the three stores | Tim's decision of 25 December on the question that REPORT-CA11J left open; REPORT-CA13A, section 7 | `CA11J.StreamsCertified`; `CA11J.StreamsControls`; `test/refused/CA11J/CutUntold`; `ca11j/engines.py`, parts 1, 2 and 6 |
+| 10. The search by rounds can keep its decisions in compressed paths: `CA11J.RoundsStores`. The list stays the reference | Tim's decision of 25 December on REPORT-CA17D, section 10; `doc/REVIEW-AGDA-THROUGH-621.md`, "What to optimise", 1 | `CA11J.RoundsStoresCertified`: reply for reply the same; `CA11J.RoundsStoresControls`; `test/refused/CA11J/OtherStore`; `ca11j/engines.py`, parts 4 and 5 |
 
 ## Decisions, and what was rejected
 
@@ -65,6 +66,14 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **`more` is opaque.** Without that, a client's `with more r s` ran the search three times when compiled: once for the answers and once for each field of the session. `serve` and `given` hand each result to a function, since a name in a `where` is computed again at each use. The alternative, a rule that clients must not use `with` here, can't be checked.
 
 **The count of the work is made at `-O0`** (CA17F). At `-O` GHC can merge two searches, so a client that asks for both passes or fails by chance. The build at `-O0` counts what Agda wrote. The bound on bytes is still checked in the usual build.
+
+**The store of a search by rounds is part of the session's type.** So a session can't go on with the other store, and a client that chooses at run time still writes one program for both. A single type that holds either kind of session would do too, but a function on it couldn't promise that the store stays the same.
+
+**`CA11J.Rounds` stays as it is, and the choice stands in a module beside it.** CA17A's theorems speak about its `Session`, and CA18A is to continue from them. With a new parameter there, both would have to change. The cost is one more name for each operation.
+
+**No plain trie for the search by rounds.** CA17D has none, and it would be for comparison only. So the choice has a type of its own, and a client can't ask for what isn't there.
+
+**The store never switches by itself.** The review rejects a cutoff by the number of keys, since the shape of their beginnings decides the memory. The module's opening comment says where each store is better.
 
 **The stream takes a store and no `join`.** Nothing is joined in it. So a client can't name a combination that means nothing.
 
@@ -130,3 +139,6 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 9, merged with the last form of change 8 | `ca11j/engines.py` | All six parts passed |
 | 8, after CA17F | `ca11j/engines.py`, part 5 at `-O0`, with exact numbers | 2,047 for the three right clients. 6,141 for the one without `opaque`, 4,094 for the one that names the result in a `let`. All other parts passed |
 | 8, after CA17F | The same with the earlier flags | It fails, as it should: the client with a `let` shows 2,047, so the earlier count could not see it |
+| 10 | `CA11J.RoundsStoresControls` and `test/refused/CA11J/OtherStore` | Accepted, and refused with UnequalTerms: a session with the list where one with compressed paths is due |
+| 10, a first version of the controls | A closed `its-place`, as in `CA11J.RoundsControls`, for the compressed store | Agda used up the memory on it. It is left out: `to-engine-in` keeps the source derivation for every program, and by `CA11D.Maps` there is only one such map |
+| 10 | `ca11j/engines.py` | All parts passed. 1,126 runs by rounds, half with each store, gave what an account without a search or a store expects. One request makes its 2,047 transitions once with either store. 473 and 854 bytes for each transition |
