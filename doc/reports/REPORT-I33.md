@@ -2,6 +2,8 @@
 
 25 December 2026 · Claude for Timothy Barbour · Brief: "I33" in `doc/TASK-LEAN-AFTER-526.md` · Prototype and tests `scripts/i33/` · Trace `doc/trace/I33.md` · Base: main `79a39802`, which holds I30 (PR 545) · Lean 4.36.0
 
+**Adopted on 25 December 2026** by Tim's decision, in a change of its own: `lake exe inventory` runs the rule (`doc/CHECKS.md`, CI1). What follows is the study as it was made.
+
 A prototype, tried on a disposable copy. No CI job, production check, list or exclusion is changed. Adopting it is Tim's decision.
 
 ## 1. Answer
