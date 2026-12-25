@@ -123,6 +123,10 @@ def ofAnyStatus {C R V : Type} : Cleap.Bridge.NegTable.AnyStatus C R V → Optio
   | .absent _ => some false
   | _ => none
 
+/-- The cases, each with its line in `Client.lean`. -/
+initialize clientLines : SimplePersistentEnvExtension Nat (Array Nat) ←
+  registerSimplePersistentEnvExtension { addEntryFn := Array.push, addImportedFn := fun xs => xs.foldl (· ++ ·) #[] }
+
 initialize clientCases : SimplePersistentEnvExtension Name (Array Name) ←
   registerSimplePersistentEnvExtension { addEntryFn := Array.push, addImportedFn := fun xs => xs.foldl (· ++ ·) #[] }
 
@@ -173,6 +177,8 @@ def client (isAny : Bool) (q : Name) (req : Term) : TermElabM Unit := do
     Term.synthesizeSyntheticMVarsNoPostponing
     instantiateMVars e
   addDecl (.defnDecl { name := name ++ `real, levelParams := [], type := ← mkAppM ``Option #[mkConst ``Bool], value := real, hints := .abbrev, safety := .safe })
+  let some pos := (← getRef).getPos? | throwError "no place"
+  modifyEnv (clientLines.addEntry · ((← getFileMap).toPosition pos).line)
   modifyEnv (clientCases.addEntry · name)
 
 def runClient (isAny : Bool) (q : Ident) (req : Term) : Command.CommandElabM Unit := do
@@ -191,6 +197,7 @@ elab_rules : command
     let ty ← mkAppM ``Array #[mkConst ``Case]
     let value ← mkArrayLit (mkConst ``Case) (cases.toList.map (mkConst ·))
     addAndCompile (.defnDecl { name := `M33.Client ++ x.getId, levelParams := [], type := ty, value, hints := .abbrev, safety := .safe })
+    addAndCompile (.defnDecl { name := `M33.Client.lines, levelParams := [], type := mkApp (mkConst ``Array [.zero]) (mkConst ``Nat), value := toExpr (clientLines.getState (← getEnv)), hints := .abbrev, safety := .safe })
     logInfo m!"{cases.size} requests"
 
 end M33

@@ -63,3 +63,6 @@ alternatives of a term with choices for any result, and the kernel's work was le
 `m33_command` has the kernel compare `table` with the generated command on every client request, apart from answers that the file itself supplies. The answers for the client requests
 were made again, all times of the compiled search and the memory of whole sets too, and measure 4 for `table` with its own runs of the request alone (`cold-table.tsv`). There a request that
 passed 60 seconds once wasn't run again. The runs of the finders in `cold.tsv` are the first ones. The finders, their requests, their limits and the rule are as they were.
+
+**After the second review** measure 4 for `table` is called a lower bound: the kernel confirms the answer there, and the command confirms its full status, with the reasons for a miss.
+`#logic_neg_show` itself was timed on the client requests of the sample (`show.tsv`), where a generated command exists.

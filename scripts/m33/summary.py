@@ -187,6 +187,33 @@ def cold(rows: list[list[str]]) -> None:
             print(f"  {way:10} whole process, all {len(some)} runs: {spread(some)} s")
 
 
+def shown(path: Path, table: Path) -> None:
+    """The command itself, beside the way `table` on the same requests: medians of three runs, seconds beyond the empty process."""
+    runs: dict[tuple[str, str, str], list[tuple[float, float]]] = defaultdict(list)
+    for line in path.open():
+        key, _, mode, seconds, kb, said = line.rstrip("\n").split("\t")
+        assert said != "over", key
+        runs["command", mode, key].append((float(seconds), float(kb)))
+    keys = sorted({k for _, _, k in runs})
+    status = {}
+    for line in table.open():
+        s, key, _, mode, _, what, _, _, seconds, kb, _ = line.rstrip("\n").split("\t")
+        if s == "client":
+            runs["table", "none" if mode == "none" else "show", key].append((float(seconds), float(kb)))
+            if mode != "none":
+                status[key] = what
+    print("\n== `#logic_neg_show` on the client requests of the sample")
+    more: dict[tuple[str, str, int], list[float]] = defaultdict(list)
+    for key in keys:
+        for way in ("command", "table"):
+            for i in (0, 1):
+                more[way, status[key], i].append(median([r[i] for r in runs[way, "show", key]]) - median([r[i] for r in runs[way, "none", key]]))
+    for (way, what, i), xs in sorted(more.items()):
+        print(f"  {way:8} {what:12} ({len(xs)}) {'MB' if i else 'seconds'}: {spread(xs, 1024 if i else 1)}")
+    whole = [median([r[0] for r in runs["command", "show", key]]) for key in keys]
+    print("  the whole process, seconds:", spread(whole))
+
+
 def decide(cases: dict[str, list[Case]], total: dict[str, dict[str, list[float]]]) -> None:
     print("\n== the rule of PROTOCOL.md")
     left = [c for s in DECIDE for c in cases[s] if c.replies["table"].answer == "open" and c.replies["bound-elim"].answer != "open"]
@@ -223,6 +250,7 @@ def main() -> None:
     print((out / "memory.tsv").read_text().rstrip())
     for name in ("cold.tsv", "cold-table.tsv"):
         cold([line.rstrip("\n").split("\t") for line in (out / name).open()])
+    shown(out / "show.tsv", out / "cold-table.tsv")
     decide(cases, total)
 
 

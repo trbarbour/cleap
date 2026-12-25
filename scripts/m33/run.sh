@@ -22,5 +22,5 @@ for set in "${sets[@]}"; do
   (cd "$out" && lean -j1 -Dbackward.match.sparseCases=false -DmaxHeartbeats=0 "check_$set.lean") > "$out/$set.kernel"
 done
 (cd "$out" && printf 'import Prove\nimport Client\nm33_command\n' > command.lean && lean -j1 -Dbackward.match.sparseCases=false -DmaxHeartbeats=0 command.lean)
-for part in sample memory cold table; do python3 -B cold.py "$out" "$part"; done
+for part in sample memory cold table show; do python3 -B cold.py "$out" "$part"; done
 python3 -B summary.py "$out"

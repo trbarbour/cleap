@@ -6,6 +6,7 @@ import Finders
 
 * `m33 replies SOURCE`: what each way answers, with its evidence and its work, and no time. SOURCE is a file of `cases.py`, or `client`.
 * `m33 time SOURCE REPEATS`: nanoseconds. For each request each way runs once, and then REPEATS times, each time in another order of the ways.
+* `m33 lines`: the line of `Client.lean` and the key of each checked-in request.
 * `m33 only WAY SOURCE`: one way alone, for the memory and the time of a whole process.
 
 Every reply has its evidence checked on the term, by its type. The fields of a line are separated by tabs.
@@ -113,6 +114,7 @@ def times (repeats : Nat) (c : Case) : IO Unit := do
 
 def main (args : List String) : IO Unit := do
   match args with
+  | ["lines"] => for (n, c) in Client.lines.zip Client.all do IO.println s!"{n}\t{c.key}"
   | ["replies", source] => for c in ← cases source do replies c
   | ["time", source, k] => for c in ← cases source do times (k.toNat?.getD 1) c
   | ["only", way, source] =>

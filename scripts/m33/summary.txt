@@ -292,6 +292,21 @@ permuted	bound-elim	1600	0.809	110584
   the process alone, seconds: {True: '0.978 / 1.32 / 1.32', False: '1.21 / 2.96 / 3.33'} client or not
   table      whole process, all 505 runs: 1.61 / 57.3 / 60 s
 
+== `#logic_neg_show` on the client requests of the sample
+  command  replayedNo   (8) seconds: 0.336 / 0.545 / 0.545
+  command  replayedNo   (8) MB: 45.9 / 68.5 / 68.5
+  command  replayedOpen (5) seconds: 0.964 / 7.67 / 7.67
+  command  replayedOpen (5) MB: 102 / 433 / 433
+  command  replayedYes  (7) seconds: 0.452 / 1.62 / 1.62
+  command  replayedYes  (7) MB: 50.2 / 126 / 126
+  table    replayedNo   (8) seconds: 0.178 / 0.447 / 0.447
+  table    replayedNo   (8) MB: 29.3 / 54.1 / 54.1
+  table    replayedOpen (5) seconds: 0.331 / 3.54 / 3.54
+  table    replayedOpen (5) MB: 85.5 / 424 / 424
+  table    replayedYes  (7) seconds: 0.283 / 0.703 / 0.703
+  table    replayedYes  (7) MB: 33.2 / 108 / 108
+  the whole process, seconds: 1.46 / 8.73 / 8.73
+
 == the rule of PROTOCOL.md
   2. answered by the finders and not by today's command: 563
   3. client median: elim-bound 11.9 ms, bound-elim 12.4 ms: neither

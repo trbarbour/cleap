@@ -1,0 +1,120 @@
+Bridge.M2Client.between(3, 1) any	0	none	1.004	1869472	-
+Bridge.M2Client.between(3, 1) any	0	show	1.247	1896596	certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses li
+Bridge.M2Client.between(3, 1) 2	0	none	1.001	1869536	-
+Bridge.M2Client.between(3, 1) 2	0	show	1.222	1901588	certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation 
+Bridge.M2Client.between(1, 3) 4	0	none	0.964	1869664	-
+Bridge.M2Client.between(1, 3) 4	0	show	1.128	1904124	certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the 
+Bridge.M2Client.between(1, 3) any	0	none	1.075	1869512	-
+Bridge.M2Client.between(1, 3) any	0	show	1.384	1893392	has a result: 1 (a witness generated from the source's selection law: the result at the lower endpoint of the private un
+Bridge.A4Tests.par2(3) any	0	none	1.033	1869544	-
+Bridge.A4Tests.par2(3) any	0	show	1.578	1939612	certified: no result at this input, by the rule parity (tree parity2(atom 0, divisor 2); every total output excluded) cu
+Bridge.A4Tests.par2(3) 3	0	none	0.853	1869528	-
+Bridge.A4Tests.par2(3) 3	0	show	1.402	1929424	certified: no result at this input, by the rule parity (tree parity2(atom 0, divisor 2); witnessed at the canonical valu
+Bridge.A4Tests.cs(0) any	0	none	0.960	1869476	-
+Bridge.A4Tests.cs(0) any	0	show	1.311	1906412	certified: no result at this input, by the rule letCases (tree letCases(zero: caseZero(guardAtom), succ: caseSucc(guardB
+Bridge.A4Tests.cs(1) any	0	none	1.086	1869416	-
+Bridge.A4Tests.cs(1) any	0	show	1.225	1907136	unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supp
+Bridge.A5Tests.twoSat(0) any	0	none	0.952	1869484	-
+Bridge.A5Tests.twoSat(0) any	0	show	1.123	1902664	has a result: 0, with y = 1 and z = 1 (a witness generated from the least numbers that satisfy the guards; checked: a to
+Bridge.M13Client.pinned() 1	0	none	0.934	1869436	-
+Bridge.M13Client.pinned() 1	0	show	9.317	2312448	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied) searches of 
+Bridge.M9Client.under(100, 200) 60	0	none	0.996	1869424	-
+Bridge.M9Client.under(100, 200) 60	0	show	1.884	1935720	has a result: 60, with a = 60, b = 60 and c = 40 (checked: every guard holds there, and the result is the requested valu
+Bridge.M11Client.three(3, 1) 2	0	none	1.062	1869396	-
+Bridge.M11Client.three(3, 1) 2	0	show	1.545	1921008	has a result: 2, with a = 1, b = 1 and c = 1 (checked: every guard holds there, and the result is the requested value) c
+Bridge.M12Client.crowded(30) 1	0	none	1.116	1869572	-
+Bridge.M12Client.crowded(30) 1	0	show	2.511	1982140	has a result: 1, with a = 0, b = 1, c = 30, d = 0, e = 30 and f = 0 (checked: every guard holds there, and the result is
+Bridge.M11Client.three(100, 40) 80	0	none	1.072	1869488	-
+Bridge.M11Client.three(100, 40) 80	0	show	2.694	1998460	has a result: 80, with a = 40, b = 40 and c = 20 (checked: every guard holds there, and the result is the requested valu
+Bridge.M13Client.control() any	0	none	1.081	1869372	-
+Bridge.M13Client.control() any	0	show	1.765	1936276	certified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 3 nodes, 2 cases refuted); every t
+Bridge.M13Client.pinned() 0	0	none	0.967	1869468	-
+Bridge.M13Client.pinned() 0	0	show	1.138	1901308	has a result: 0, with a = 0, u = 0, v = 0 and w = 0 (checked: every guard holds there, and the result is the requested v
+Bridge.M15Client.pinnedSum() 1	0	none	1.161	1869464	-
+Bridge.M15Client.pinnedSum() 1	0	show	2.745	1973536	unanswered: no rule of the table applies (the checker is exact for the table at this input) reason: undecided: the resul
+Bridge.M25Client.halves(7) 0	0	none	0.942	1869548	-
+Bridge.M25Client.halves(7) 0	0	show	2.624	2009816	unanswered: no rule of the table applies (the checker is exact for the table at this input) cuts of the round, beside th
+Bridge.M6Client.parity(10) 3	0	none	1.182	1869552	-
+Bridge.M6Client.parity(10) 3	0	show	1.497	1916768	certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 2, guard 2); witnessed at the canonical
+Bridge.M1Client.bounded(⊥) 0	0	none	0.948	1869568	-
+Bridge.M1Client.bounded(⊥) 0	0	show	1.200	1880020	unattainable: no valuation of the domain has this input cuts of the round, beside the outcome: none
+Bridge.M2Client.between(3, 1) any	1	none	0.935	1869516	-
+Bridge.M2Client.between(3, 1) any	1	show	1.137	1896544	certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses li
+Bridge.M2Client.between(3, 1) 2	1	none	1.062	1869548	-
+Bridge.M2Client.between(3, 1) 2	1	show	1.046	1901712	certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation 
+Bridge.M2Client.between(1, 3) 4	1	none	0.935	1869484	-
+Bridge.M2Client.between(1, 3) 4	1	show	1.059	1904288	certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the 
+Bridge.M2Client.between(1, 3) any	1	none	1.008	1869480	-
+Bridge.M2Client.between(1, 3) any	1	show	1.079	1891932	has a result: 1 (a witness generated from the source's selection law: the result at the lower endpoint of the private un
+Bridge.A4Tests.par2(3) any	1	none	1.064	1869512	-
+Bridge.A4Tests.par2(3) any	1	show	1.819	1939736	certified: no result at this input, by the rule parity (tree parity2(atom 0, divisor 2); every total output excluded) cu
+Bridge.A4Tests.par2(3) 3	1	none	1.060	1869372	-
+Bridge.A4Tests.par2(3) 3	1	show	1.782	1929344	certified: no result at this input, by the rule parity (tree parity2(atom 0, divisor 2); witnessed at the canonical valu
+Bridge.A4Tests.cs(0) any	1	none	1.151	1869420	-
+Bridge.A4Tests.cs(0) any	1	show	1.342	1906308	certified: no result at this input, by the rule letCases (tree letCases(zero: caseZero(guardAtom), succ: caseSucc(guardB
+Bridge.A4Tests.cs(1) any	1	none	0.940	1869544	-
+Bridge.A4Tests.cs(1) any	1	show	1.111	1905540	unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supp
+Bridge.A5Tests.twoSat(0) any	1	none	1.038	1869484	-
+Bridge.A5Tests.twoSat(0) any	1	show	1.438	1902804	has a result: 0, with y = 1 and z = 1 (a witness generated from the least numbers that satisfy the guards; checked: a to
+Bridge.M13Client.pinned() 1	1	none	1.055	1869504	-
+Bridge.M13Client.pinned() 1	1	show	8.727	2313236	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied) searches of 
+Bridge.M9Client.under(100, 200) 60	1	none	1.086	1869420	-
+Bridge.M9Client.under(100, 200) 60	1	show	1.524	1935708	has a result: 60, with a = 60, b = 60 and c = 40 (checked: every guard holds there, and the result is the requested valu
+Bridge.M11Client.three(3, 1) 2	1	none	1.000	1869572	-
+Bridge.M11Client.three(3, 1) 2	1	show	1.367	1920956	has a result: 2, with a = 1, b = 1 and c = 1 (checked: every guard holds there, and the result is the requested value) c
+Bridge.M12Client.crowded(30) 1	1	none	1.005	1869548	-
+Bridge.M12Client.crowded(30) 1	1	show	2.266	1982196	has a result: 1, with a = 0, b = 1, c = 30, d = 0, e = 30 and f = 0 (checked: every guard holds there, and the result is
+Bridge.M11Client.three(100, 40) 80	1	none	1.128	1869552	-
+Bridge.M11Client.three(100, 40) 80	1	show	2.549	1997204	has a result: 80, with a = 40, b = 40 and c = 20 (checked: every guard holds there, and the result is the requested valu
+Bridge.M13Client.control() any	1	none	1.157	1869496	-
+Bridge.M13Client.control() any	1	show	1.534	1936224	certified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 3 nodes, 2 cases refuted); every t
+Bridge.M13Client.pinned() 0	1	none	1.097	1869368	-
+Bridge.M13Client.pinned() 0	1	show	1.237	1901588	has a result: 0, with a = 0, u = 0, v = 0 and w = 0 (checked: every guard holds there, and the result is the requested v
+Bridge.M15Client.pinnedSum() 1	1	none	0.999	1869544	-
+Bridge.M15Client.pinnedSum() 1	1	show	1.963	1973576	unanswered: no rule of the table applies (the checker is exact for the table at this input) reason: undecided: the resul
+Bridge.M25Client.halves(7) 0	1	none	0.965	1869504	-
+Bridge.M25Client.halves(7) 0	1	show	2.469	2009908	unanswered: no rule of the table applies (the checker is exact for the table at this input) cuts of the round, beside th
+Bridge.M6Client.parity(10) 3	1	none	0.993	1869520	-
+Bridge.M6Client.parity(10) 3	1	show	1.236	1916476	certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 2, guard 2); witnessed at the canonical
+Bridge.M1Client.bounded(⊥) 0	1	none	1.017	1869480	-
+Bridge.M1Client.bounded(⊥) 0	1	show	0.856	1880068	unattainable: no valuation of the domain has this input cuts of the round, beside the outcome: none
+Bridge.M2Client.between(3, 1) any	2	none	1.060	1869452	-
+Bridge.M2Client.between(3, 1) any	2	show	0.870	1896668	certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses li
+Bridge.M2Client.between(3, 1) 2	2	none	1.046	1869556	-
+Bridge.M2Client.between(3, 1) 2	2	show	1.191	1901680	certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation 
+Bridge.M2Client.between(1, 3) 4	2	none	0.970	1869480	-
+Bridge.M2Client.between(1, 3) 4	2	show	1.102	1903920	certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the 
+Bridge.M2Client.between(1, 3) any	2	none	0.950	1869480	-
+Bridge.M2Client.between(1, 3) any	2	show	1.008	1893360	has a result: 1 (a witness generated from the source's selection law: the result at the lower endpoint of the private un
+Bridge.A4Tests.par2(3) any	2	none	0.981	1869496	-
+Bridge.A4Tests.par2(3) any	2	show	1.556	1939700	certified: no result at this input, by the rule parity (tree parity2(atom 0, divisor 2); every total output excluded) cu
+Bridge.A4Tests.par2(3) 3	2	none	1.074	1869380	-
+Bridge.A4Tests.par2(3) 3	2	show	1.557	1929352	certified: no result at this input, by the rule parity (tree parity2(atom 0, divisor 2); witnessed at the canonical valu
+Bridge.A4Tests.cs(0) any	2	none	0.975	1869504	-
+Bridge.A4Tests.cs(0) any	2	show	1.228	1906448	certified: no result at this input, by the rule letCases (tree letCases(zero: caseZero(guardAtom), succ: caseSucc(guardB
+Bridge.A4Tests.cs(1) any	2	none	1.098	1869408	-
+Bridge.A4Tests.cs(1) any	2	show	1.232	1907232	unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supp
+Bridge.A5Tests.twoSat(0) any	2	none	0.955	1869604	-
+Bridge.A5Tests.twoSat(0) any	2	show	1.188	1902876	has a result: 0, with y = 1 and z = 1 (a witness generated from the least numbers that satisfy the guards; checked: a to
+Bridge.M13Client.pinned() 1	2	none	1.097	1869380	-
+Bridge.M13Client.pinned() 1	2	show	7.740	2313240	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied) searches of 
+Bridge.M9Client.under(100, 200) 60	2	none	1.114	1869508	-
+Bridge.M9Client.under(100, 200) 60	2	show	1.916	1935768	has a result: 60, with a = 60, b = 60 and c = 40 (checked: every guard holds there, and the result is the requested valu
+Bridge.M11Client.three(3, 1) 2	2	none	1.008	1869556	-
+Bridge.M11Client.three(3, 1) 2	2	show	1.460	1921012	has a result: 2, with a = 1, b = 1 and c = 1 (checked: every guard holds there, and the result is the requested value) c
+Bridge.M12Client.crowded(30) 1	2	none	1.004	1869524	-
+Bridge.M12Client.crowded(30) 1	2	show	2.224	1982168	has a result: 1, with a = 0, b = 1, c = 30, d = 0, e = 30 and f = 0 (checked: every guard holds there, and the result is
+Bridge.M11Client.three(100, 40) 80	2	none	0.965	1869484	-
+Bridge.M11Client.three(100, 40) 80	2	show	2.810	1998500	has a result: 80, with a = 40, b = 40 and c = 20 (checked: every guard holds there, and the result is the requested valu
+Bridge.M13Client.control() any	2	none	1.001	1869548	-
+Bridge.M13Client.control() any	2	show	1.537	1936288	certified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 3 nodes, 2 cases refuted); every t
+Bridge.M13Client.pinned() 0	2	none	0.996	1869428	-
+Bridge.M13Client.pinned() 0	2	show	1.147	1901424	has a result: 0, with a = 0, u = 0, v = 0 and w = 0 (checked: every guard holds there, and the result is the requested v
+Bridge.M15Client.pinnedSum() 1	2	none	0.988	1869556	-
+Bridge.M15Client.pinnedSum() 1	2	show	1.912	1973460	unanswered: no rule of the table applies (the checker is exact for the table at this input) reason: undecided: the resul
+Bridge.M25Client.halves(7) 0	2	none	0.996	1869536	-
+Bridge.M25Client.halves(7) 0	2	show	2.483	2009860	unanswered: no rule of the table applies (the checker is exact for the table at this input) cuts of the round, beside th
+Bridge.M6Client.parity(10) 3	2	none	0.994	1869488	-
+Bridge.M6Client.parity(10) 3	2	show	1.175	1914060	certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 2, guard 2); witnessed at the canonical
+Bridge.M1Client.bounded(⊥) 0	2	none	0.974	1869604	-
+Bridge.M1Client.bounded(⊥) 0	2	show	1.028	1880088	unattainable: no valuation of the domain has this input cuts of the round, beside the outcome: none

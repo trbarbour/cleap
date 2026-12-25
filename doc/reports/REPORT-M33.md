@@ -8,7 +8,7 @@
 - **The elimination of step M27 answered nothing that the finder of step M30 left open**, on all 10,378 requests. M30 answered 4,755 of them that the elimination left open. So asking the elimination second gained nothing here.
 - **Time doesn't separate the two orders.** The kernel's check of the evidence takes 10 to 40 ms at the median, and both searches take far less. Neither order was better by the fifth that the protocol asks for.
 - **Neither finder replaces today's command.** It answers 48 of the 216 checked-in client requests that both finders leave open, all outside their grammar. Inside it M30 answers all 148. The finder of step M30 answers 25 of the 37 that the command leaves open.
-- **A command that finds nothing is slow today.** The kernel then repeats the whole search: 16 s at the median on such requests of the sample, and up to 10 GB.
+- **A command that finds nothing is slow today.** The kernel then repeats the whole search: at least 16 s at the median on such requests of the sample, and up to 10 GB.
 - **I wrote step M27's finder, and the comparison favours the other one.** Requests, limits and the rule for the advice were committed before anything ran.
 
 ## 1. What is proved
@@ -124,7 +124,7 @@ M27's evidence is a little cheaper, by 1 to 8 ms at the median. The faster searc
 | Wide | 35.1, 92 ms | 38.7, 85 ms |
 | Equalities | 14.7, 53 ms | 18.0, 51 ms |
 
-**Whole commands from a cold start**, on a sample of 171 requests that the protocol picks: the first two for each pair of replies in each set. Each is a new Lean process, three times per way. A process that only reads a request takes 1.2 s. Today's command has the kernel repeat its search, and the finders hand over evidence. It does so too where it finds nothing, as `#logic_neg_show` does. A finder that stops claims nothing, so nothing is checked.
+**Whole commands from a cold start**, on a sample of 171 requests that the protocol picks: the first two for each pair of replies in each set. Each is a new Lean process, three times per way. A process that only reads a request takes 1.2 s. Today's command has the kernel repeat its search, and the finders hand over evidence. It does so too where it finds nothing, as `#logic_neg_show` does. **For today's command these numbers are lower bounds.** They are for the search and its answer alone, since the generated systems have no generated command to run. A finder that stops claims nothing, so nothing is checked.
 
 | Way | Whole process, s: median, most | Kernel, ms: median, most | Search in the interpreter, ms: median, most | Memory beyond the empty process, MB: median, most |
 | --- | ---: | ---: | ---: | ---: |
@@ -135,6 +135,16 @@ M27's evidence is a little cheaper, by 1 to 8 ms at the median. The faster searc
 | M30 then M27 | 1.24, 1.6 | 28, 90 | 2, 235 | 7, 19 |
 
 These are medians of the three runs. The kernel's 0 for M27 is a request without an answer. **Today's command is slowest where it finds nothing**: for the 60 such requests the whole process takes 18.5 s at the median, and 4 passed 60 s. On 48 of the 60 M30 has an answer, in 1.3 s at the median and 1.7 s at most.
+
+**The real command takes about twice as long as this.** `#logic_neg_show` itself, on the 20 client requests of the sample, in seconds beyond an empty process, against the row "Today" on the same requests. It also reads the status and its reasons, confirms the full status and prints a text:
+
+| Today's answer | Requests | `#logic_neg_show`: median, most | As measured above: median, most |
+| --- | ---: | ---: | ---: |
+| No | 8 | 0.34, 0.55 | 0.18, 0.45 |
+| Yes | 7 | 0.45, 1.6 | 0.28, 0.70 |
+| None | 5 | 0.96, 7.7 | 0.33, 3.5 |
+
+A command built on a finder would have such work too, and it isn't in the finders' rows either.
 
 **The start of Lean hides every difference between the finders.** Single runs varied by up to a few seconds, so I draw nothing from the tails of the whole process.
 
@@ -173,9 +183,9 @@ For Tim to decide, if a finder goes into the command:
 | Both orders where the first stops | section 3; `inTurn_cons` |
 | Search, kernel, proof bytes, memory and latency apart | section 4 |
 
-**Commands:** `scripts/m33/run.sh DIR`, about three hours. **Raw data:** `scripts/m33/summary.txt`, `cold.tsv` and `cold-table.tsv`; the rest is made again by the script.
+**Commands:** `scripts/m33/run.sh DIR`, about three hours. **Raw data:** `scripts/m33/summary.txt`, `cold.tsv`, `cold-table.tsv` and `show.tsv`; the rest is made again by the script.
 
-**Corrected after the first review:** the way `table` wasn't quite the command. `PROTOCOL.md` says what was wrong and what was measured again. The advice didn't change.
+**Corrected after two reviews:** the way `table` wasn't quite the command, and its times are lower bounds. `PROTOCOL.md` says what was wrong and what was measured again. The advice didn't change.
 
 **Machine:** a cloud container with 4 processors, Intel Xeon at 2.30 GHz, 15 GB, doing nothing else. No other thread shares it.
 
