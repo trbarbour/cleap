@@ -1,0 +1,13 @@
+# Step CA17B. ../gate.py explains the kinds.
+driver	ca17b/Main.agda	--cubical-compatible	counts what each transition of a raise evaluates; what ca17b/run.py reads
+library	ca17b/ca17b.agda-lib	name: cleap-agda-ca17b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA17B/Asked.agda	--safe --cubical-compatible
+core-root	clients/CA17B/Bounds.agda	--safe --cubical-compatible
+core-root	clients/CA17B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA17B/Late.agda	--safe --cubical-compatible
+core-root	clients/CA17B/Machine.agda	--safe --cubical-compatible
+core-root	clients/CA17B/Same.agda	--safe --cubical-compatible
+refused	test/refused/CA17B/EarlyEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17B/LooksAhead.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17B/OldRaise.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17B/SameQuota.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

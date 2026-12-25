@@ -1,0 +1,7 @@
+it changes at the threshold, not above it: UnequalTerms in Agreement, line 31
+the round from the root isn't silent: UnequalTerms in Agreement, line 152
+the restart takes the new limit for a completed one: UnequalTerms in Agreement, line 152
+the limit isn't recorded while it keeps: UnequalTerms in Agreement, line 195
+a full buffer is lost at the change: UnequalTerms in Pauses, line 98
+it gives up at the change: UnequalTerms in Agreement, line 152
+a kept round raises the limit by two: UnequalTerms in Agreement, line 195

@@ -1,0 +1,3 @@
+# Step M31 (doc/TASK-LEAN-AFTER-562.md): the partition of set E as one theorem, an experiment and its proofs.
+Cleap/Bridge/M31Partition.lean
+Cleap/Bridge/M31Query.lean
