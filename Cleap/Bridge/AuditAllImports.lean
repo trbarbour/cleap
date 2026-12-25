@@ -247,6 +247,10 @@ import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M30Bound
 import Cleap.Bridge.M30Tests
+import Cleap.Bridge.M31Partition
+import Cleap.Bridge.M31Query
+import Cleap.Bridge.M31Table
+import Cleap.Bridge.M31Tests
 import Cleap.Bridge.M32Cache
 import Cleap.Bridge.M32Tests
 import Cleap.Bridge.M3Client
@@ -546,6 +550,7 @@ import Cleap.Tests.REP22Alias
 import Cleap.Tests.REP23Separate
 import Cleap.Tests.REP24Worlds
 import Cleap.Tests.REP25Rename
+import Cleap.Tests.REP26Five
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary

@@ -1,0 +1,8 @@
+compared: 3618 queries, in list, order, status, shape and count, for the draws and the direct answer
+shapes: none 2049, one 586, span 927, ends 56
+cut with every payment returned: 747; cut with no payment to return: 303
+noticed: stopping at the first payment that is too dear, in 91 queries
+noticed: all between two affordable ends, in 56 queries
+noticed: both ends counted at t = 0, in 99 queries
+noticed: ended as soon as all payments are there, in 1050 queries
+refused: 4 malformed requests
