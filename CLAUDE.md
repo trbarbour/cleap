@@ -4,21 +4,19 @@ Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
-Keep [#478](doc/STREAMS.md#lean-after-476) and [#501](doc/STREAMS.md#independent-lean-work-during-ci)
-with their current owners, including CI fixes. Leave #524 with its validator owner.
-Fill spare slots from the [new Lean briefs](doc/TASK-LEAN-PARALLEL-501.md)
-under the [dispatch plan](doc/STREAMS.md#lean-work-alongside-501).
-Use their fixed landed baseline. No pending branch is a prerequisite.
-Coordinate timing and submissions across streams. I27, I29 and I30 are offline only.
-The new tasks change neither production nor the integration procedure.
-Keep CA11, CA12 and foundations PRs, CI fixes and review with their owners.
-Keep upstream drafts unsent. Dispatch unclaimed CA13A–I and CAF5 concurrently
-from the [Agda plan](doc/STREAMS.md#agda-work-from-the-landed-ca11-baseline).
-Use the [fixed #500 baseline and ownership rules](doc/TASK-AGDA-PARALLEL-502.md#start-now).
-No dependencies on pending work or siblings. Keep proofs compatible, trial
-shared changes on disposable copies and reserve exclusive timing slots per
-host across streams. Work locally while CI drains. The coordinator controls
-the submission queue, refreshes, later comparisons and inventory reconciliation.
+Keep existing Lean PRs, local assignments and CI repairs with their owners.
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-554)
+and [briefs](doc/TASK-LEAN-AFTER-554.md). Start unclaimed REP23, M28
+and REP25 locally. Pace submissions by measured integration cost and
+keep timing slots exclusive across streams.
+
+Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
+Prioritise CA11J integration. Preserve [CA14 checkpoints](doc/TASK-AGDA-AFTER-528.md#when-to-start)
+and CA15 dependencies. Check local ownership first. Offer CA16B and CA16C
+at #559 in up to two additional local slots, including parked branches.
+Follow the [Agda plan](doc/STREAMS.md#agda-work-alongside-ca14) and
+[handoff rules](doc/TASK-AGDA-AFTER-559.md#dispatch-and-handoff). Park results
+without pushing until release. Coordinate capacity across both streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.

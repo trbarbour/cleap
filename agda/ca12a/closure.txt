@@ -9,6 +9,7 @@ Layers Agda.Primitive
 Layers CA12A.Layers
 Layers Kics.Bag
 Layers Kics.Base
+Layers Kics.Outcome
 Layers Kics.Runtime
 Account Agda.Builtin.Bool
 Account Agda.Builtin.Equality
@@ -27,6 +28,7 @@ Account CA12A.Account
 Account CA12A.Layers
 Account Kics.Bag
 Account Kics.Base
+Account Kics.Outcome
 Account Kics.Runtime
 Order Agda.Builtin.Bool
 Order Agda.Builtin.Equality
@@ -46,6 +48,7 @@ Order CA12A.Layers
 Order CA12A.Order
 Order Kics.Bag
 Order Kics.Base
+Order Kics.Outcome
 Order Kics.Runtime
 Ranked Agda.Builtin.Bool
 Ranked Agda.Builtin.Equality
@@ -66,6 +69,7 @@ Ranked CA12A.Order
 Ranked CA12A.Ranked
 Ranked Kics.Bag
 Ranked Kics.Base
+Ranked Kics.Outcome
 Ranked Kics.Runtime
 Work Agda.Builtin.Bool
 Work Agda.Builtin.Equality
@@ -79,6 +83,7 @@ Work CA12A.Layers
 Work CA12A.Work
 Work Kics.Bag
 Work Kics.Base
+Work Kics.Outcome
 Work Kics.Runtime
 Controls Agda.Builtin.Bool
 Controls Agda.Builtin.Equality
@@ -99,4 +104,5 @@ Controls CA12A.Layers
 Controls CA12A.Work
 Controls Kics.Bag
 Controls Kics.Base
+Controls Kics.Outcome
 Controls Kics.Runtime

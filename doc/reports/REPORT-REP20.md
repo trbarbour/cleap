@@ -76,7 +76,7 @@ REP11's theorems need neither, since they speak of the root supply and of one le
 ## 7. What follows for later work
 
 * **Keep `Queries e n` as it is.** The shared term is the premise that makes four observations one. No repair is needed.
-* **A fifth query for the constructor** needs a proof for the same term. It can't be had from the four, by `index_isnt_source`. This baseline doesn't contain the step that studies that test, so nothing is joined here.
+* **A fifth query for the constructor** needs a proof for the same term. It can't be had from the four, by `index_isnt_source`. The baseline of this step doesn't contain step REP17, which studies that test and has landed since, so nothing is joined here.
 * **A client that accepts tables from outside** should ask for `Origins`, or check the identities that all four queries ask for.
 
 **General theorems**: everything in the two bridge modules. **Finite controls**: agreement of the named sources, from their runs up to a length at which all end. **Trusted inputs**: the kernel, the hand-written terms and tables, C6's evaluator as the meaning of a source, and `see` as what a client may see. **Not covered**: unknowns, arguments, recursion, failure and constraints, as in REP11.
@@ -96,4 +96,6 @@ Lean 4.36.0, four cores, 24 December, on `996a0f864` plus this step. The tests a
 | `python3 scripts/gen-e3-company.py --check`, `python3 scripts/value_readers.py` | passed |
 | `scripts/test-checks.sh a`, `b`, `c` | passed |
 
-The step adds no command, so it has no registration or rollback fixture. Left to CI: the self-tests of the integration scripts and `mypy`, and the build on the current `main`.
+The step adds no command, so it has no registration or rollback fixture. Left to CI: the self-tests of the integration scripts and `mypy`.
+
+On 25 December the step was merged with `main` at `9fdf143`. Only lists that both sides extend had to be joined. On the combined sources both builds (2120 jobs), `lake test`, `coverage`, `inventory`, the seven text checks and the two Python checks passed again. The self-tests `a`, `b` and `c` were left to CI.

@@ -65,6 +65,7 @@ import argparse
 import contextlib
 import functools
 import io
+import itertools
 import fnmatch
 import json
 import os
@@ -401,13 +402,20 @@ def _merge_kind(sha: str, parents: tuple[str, ...], trusted: bool) -> MergeKind:
 
 
 @functools.lru_cache(maxsize=None)
-def generated_conflict(main: str, head: str) -> bool:
+def generated_on(main: str, tool: Tool = INVENTORY) -> frozenset[str]:
+    """The files that `main`'s tool generates. Kept by commit: the queue asks for each waiting change with such a conflict,
+    and each answer needs a checkout and a build of the tool, 10 seconds (step I34). A failure is an exception, not kept."""
+    with checkout(main) as tree:
+        return tool.generated(tree)
+
+
+@functools.lru_cache(maxsize=None)
+def generated_conflict(main: str, head: str, tool: Tool = INVENTORY) -> bool:
     """Whether merging `main` into `head` conflicts, as GitHub sees it, only in files that `main`'s tool generates."""
     conflicted = text_merge([head, main]).conflicted
     if not conflicted or not all(p.endswith(".lean") for p in conflicted):
         return False
-    with checkout(main) as tree:
-        return conflicted <= INVENTORY.generated(tree)
+    return conflicted <= generated_on(main, tool)
 
 
 def regenerate(main: str, head: str, branch: str, tool: Tool = INVENTORY, cwd: str | None = None) -> str:
@@ -1107,9 +1115,9 @@ class Queue:
         red = [c for c in checks_on(self.repo, head) if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
         return codex_state(self.repo, number) is True and not [c for c in red if c.name not in advisory_checks(self.repo, number, head)]
 
-    def look(self, verify: bool = False) -> list[record.Waiting]:
-        """Every open change of this repository into `main` that is not a draft, with its age and what blocks it.
-        `verify`: ask again that a change recorded as ready still is (at a selection)."""
+    def look(self) -> list[record.Waiting]:
+        """Every open change of this repository into `main` that is not a draft, with its age, as recorded, and what
+        blocks it."""
         every = gh_pages(f"repos/{self.repo}/pulls?state=open")
         open_prs = {int(p["number"]) for p in every}   # a draft or a fork's can still be what another waits for
         prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)]
@@ -1123,7 +1131,7 @@ class Queue:
             try:
                 s = self.look_at(n, head)
                 self.plans(n, open_prs)
-                if s.ready is None or (verify and not self.still_ready(n, head)):
+                if s.ready is None:
                     out.append(record.Waiting(n, None))
                     continue
                 by = self.blocker(n, head, main, open_prs)
@@ -1166,10 +1174,17 @@ class Queue:
             self.note(this, cost)
         return halt
 
+    def confirmed(self, number: int) -> bool:
+        """`still_ready` at the head last looked at. A change that can't be read isn't offered."""
+        try:
+            return self.still_ready(number, self.seen[number].head)
+        except OBSERVATION_ERRORS as e:
+            log(self.logpath, {"pr": number, "event": "record", "error": str(e)[:300]})
+            return False
+
     def choose(self) -> record.Pick | record.Halt | None:
         """The next change to land (K3)."""
-        waiting = self.look(verify=True)
-        choice = self.pick(waiting, self.left)
+        waiting, choice = settled_pick(self.look(), lambda waiting: self.pick(waiting, self.left), self.confirmed)
         log(self.logpath, {"event": "order", "ready": [[w.pr, None if w.ready is None else record.stamp(w.ready),
                                                         w.blocked] for w in waiting], "choice": str(choice)})
         if isinstance(choice, record.Pick) and choice.passes:
@@ -1287,6 +1302,26 @@ def closed_at(repo: str, number: int) -> datetime:
 
 def ancestor_local(older: str, newer: str) -> bool:
     return subprocess.run(["git", "merge-base", "--is-ancestor", older, newer], capture_output=True, check=False).returncode == 0
+
+
+def settled_pick(waiting: list[record.Waiting], pick: Callable[[list[record.Waiting]], record.Pick | record.Halt | None],
+                 confirmed: Callable[[int], bool]) -> tuple[list[record.Waiting], record.Pick | record.Halt | None]:
+    """The choice that `pick` makes once every change that isn't `confirmed` as still ready is taken as not ready, and
+    the changes as they were then known. Asking takes seconds for each change, so only those are asked that the choice
+    rests on: the one chosen and those it goes before, or for a halt all of them, until none of these is refused. The
+    others can't alter it (`record.pick`): each is either younger than the choice, blocked or not of this run."""
+    asked: set[int] = set()
+    while True:
+        choice = pick(waiting)
+        if choice is None:
+            return waiting, None
+        rests_on = {choice.pr, *choice.passes} if isinstance(choice, record.Pick) else {w.pr for w in waiting}
+        ask = [w.pr for w in waiting if w.ready is not None and w.pr in rests_on - asked]
+        refused = {n for n in ask if not confirmed(n)}
+        asked |= set(ask)
+        if not refused:
+            return waiting, choice
+        waiting = [record.Waiting(w.pr, None) if w.pr in refused else w for w in waiting]
 
 
 def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
@@ -2059,6 +2094,7 @@ def self_test_queue() -> None:
             for n in ready:
                 self.seen[n] = Seen(f"h{n}", n, (), ())
             self.down = False
+            self.unready: set[int] = set()     # recorded as ready, but with a finding or a red check since
             self.takes: float | None = 0.0     # the minutes of each landing in either order; None: no estimate
             self.written: dict[int, tuple[record.Event, ...]] = {}
 
@@ -2073,10 +2109,13 @@ def self_test_queue() -> None:
                 raise DoesNotMerge("they conflict")
             return Orders(*(Step(n, self.takes) for n in (1, 2, 3, 4)))
 
-        def look(self, verify: bool = False) -> list[record.Waiting]:
+        def look(self) -> list[record.Waiting]:
             return [record.Waiting(n, t, len(record.overtakes_of(self.seen[n].events)),
                                    blocker_text(self.blocked[n]) if n in self.blocked else None)
                     for n, t in self.open.items()]
+
+        def still_ready(self, number: int, head: str) -> bool:
+            return number not in self.unready
 
     def land(q: Simulated, prs: list[int], by_age: bool) -> tuple[int, list[int]]:
         order: list[int] = []
@@ -2118,6 +2157,11 @@ def self_test_queue() -> None:
         c = q.seen[8].events[0]
         assert isinstance(c, record.OvertakeCost) and (c.by, c.reason, c.left_min) == (7, "8 builds on it", 25), c
         assert (c.lands_in_min, c.this_second) == ((26, 2) if takes else (None, None)), c
+    # A change that has a finding since isn't offered, and going before it is no overtake.
+    q = Simulated(dict(three))
+    q.unready = {8}
+    assert land(q, [7, 8, 9], True) == (1, [9, 7]) and q.seen[8].events == ()
+    self_test_settled_pick()
     # A change of the build configuration reaches every module (the estimate needs no Lean, only this repository).
     whole = reached("HEAD", frozenset({"lean-toolchain"}))
     assert reached("HEAD", frozenset({"doc/CHECKS.md"})) == frozenset() and "KicsLean.Core" in whole, len(whole)
@@ -2207,6 +2251,43 @@ def self_test_queue() -> None:
     assert q.written[8] == q.seen[8].events and len(q.written[8]) == 2
 
 
+def self_test_settled_pick() -> None:
+    """Asking only what the choice rests on gives the choice that asking about every change gives: all cases of four
+    changes, each younger than the one before it."""
+    at = datetime(2026, 12, 22, 5, tzinfo=timezone.utc)
+    states = [(True, over, by) for over in (0, 1) for by in (None, "in CI")] + [(False, 0, None)]   # as `look` gives them
+    most = 0
+    for case in itertools.product(states, repeat=3):
+        waiting = [record.Waiting(n, at + timedelta(minutes=n) if ready else None, over, by)
+                   for n, (ready, over, by) in enumerate((*case, (True, 0, None)), 1)]
+        for bits in range(16):
+            still = {n for n in range(1, 5) if bits >> (n - 1) & 1}
+            told = [w if w.pr in still else record.Waiting(w.pr, None) for w in waiting]
+            for allowed, by_hand, ahead in (((1, 2, 3, 4), None, {}), ((2, 3, 4), None, {}), ((1, 2, 3, 4), None, {3: "why"}),
+                                            ((3, 1), 3, {}), ((3, 1), 3, {3: "why"})):
+                def pick(w: list[record.Waiting], allowed: tuple[int, ...] = allowed, by_hand: int | None = by_hand,
+                         ahead: dict[int, str] = ahead) -> record.Pick | record.Halt | None:
+                    return record.pick(w, allowed, by_hand, ahead)
+                asked: list[int] = []
+
+                def confirmed(n: int, asked: list[int] = asked, still: set[int] = still) -> bool:
+                    asked.append(n)
+                    return n in still
+                assert settled_pick(waiting, pick, confirmed)[1] == pick(told), (waiting, still, allowed, by_hand, ahead)
+                assert len(asked) == len(set(asked)), asked
+                most = max(most, len(asked))
+    assert most == 4
+    # The usual selection asks about one change.
+    usual = [record.Waiting(n, at + timedelta(minutes=n)) for n in range(1, 26)]
+    once: list[int] = []
+
+    def noting(n: int) -> bool:
+        once.append(n)
+        return True
+    assert settled_pick(usual, lambda w: record.pick(w, range(1, 26), None, {}), noting)[1] == record.Pick(1, (), None)
+    assert once == [1]
+
+
 def self_test_same_build() -> None:
     """An early build of the same tree is taken again after a restart (PR 392 was built twice on 23 December), each
     condition broken in turn; and the queue's own step pushes and notes nothing then."""
@@ -2238,7 +2319,7 @@ def self_test_same_build() -> None:
     class Restarted(Queue):
         noted: list[record.Event]
 
-        def look(self, verify: bool = False) -> list[record.Waiting]:
+        def look(self) -> list[record.Waiting]:
             return []
 
         def after(self, front: int, waiting: list[record.Waiting]) -> int | None:
@@ -2469,6 +2550,27 @@ def self_test_regenerate() -> None:
         head = commit("change", {**added("n"), "A.lean": "a, changed\n"}, at=base)
         main = commit("main", added("o"), at=base)
         assert text_merge([head, main]).conflicted == {"Gen.lean"}, "T4: the entries conflict"
+        # The tool's list is asked of a `main` once, whatever number of changes conflict with it; and again after a failure.
+        asked: list[str] = []
+
+        class Counting(Tool):
+            def generated(self, tree: str) -> frozenset[str]:
+                asked.append(git("rev-parse", "HEAD", cwd=tree))
+                if len(asked) == 1:
+                    raise ApiError("the build failed")
+                return super().generated(tree)
+        counting = Counting(tool.command)
+        try:
+            generated_conflict(main, head, counting)
+            raise AssertionError("a failure to list the files must not count as an answer")
+        except ApiError:
+            pass
+        third = commit("change 2", added("p"), at=base)
+        both = commit("change 3", {**added("q"), "A.lean": "a, by q\n"}, at=base)
+        later = commit("main 1b", {**added("r"), "A.lean": "a, on main\n"}, at=main)
+        assert generated_conflict(main, head, counting) and generated_conflict(main, third, counting) and asked == [main, main]
+        assert generated_conflict(later, third, counting) and not generated_conflict(later, both, counting), "another file conflicts too"
+        assert asked == [main, main, later], "each main has its own list"
         good = regenerate(main, head, "x", tool)
         assert git("show", f"{good}:Gen.lean") == "-- generated\nm\nn\no" and kind(good) == "regenerated", kind(good)
         assert kind(amended(good, {"Gen.lean": "-- generated\nm\nn\no\n-- by hand\n"})) == "conflict"

@@ -6,8 +6,8 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. Keep #478 and #501 with their owners. [Fill spare slots](#lean-work-alongside-501) after reading the [review](REVIEW-LEAN-DURING-501.md). | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [Dispatch CA13A–I and CAF5](#agda-work-from-the-landed-ca11-baseline) from #500. Keep existing PRs with their owners. Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Client boundary, waiting join, selectable store and CI audit. Tim decides adoption and changes of pin or host. |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-554) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Cubical Agda (CA) | [Two further local studies and four reserves](#agda-work-alongside-ca14) from #559 alongside [CA14](#agda-during-the-ca13-backlog). Preserve CA15 dependencies. Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Keep strict as the reference. Tim decides the default, adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -23,9 +23,21 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Lean after #554
+
+Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-LEAN-AFTER-554.md). This supersedes earlier Lean dispatch instructions. Check unpublished assignments with the coordinator. Preserve existing owners, especially I33–I35 and #558. Start REP23, M28 and REP25 independently on the fixed main. REP24, M29 and I37 are also available. I36 waits for #557. M27 and REP22 have landed prerequisites. Check #543 before REP21. Keep submissions staggered and the existing serial procedure intact. No hosted rehearsal is assigned.
+
+## I35 bounded batching
+
+[Investigate bounded batching with recursive subdivision and atomic GitHub landings](TASK-I35.md). The offline report is in #557. Keep it with its owner. Coordinate with I34 on measurements across Lean and Agda. No pending PR is required. Compare the parked I8 trial with batches of up to eight, a five-minute fill limit and one active landing batch. These are experiment settings only. Tim decides any hosted trial or adoption. Keep the existing single-PR procedure, checks and branch protections unchanged.
+
+## Lean after #526
+
+Read [the review](REVIEW-LEAN-AFTER-526.md) and [briefs and start conditions](TASK-LEAN-AFTER-526.md). All ten #526 tasks have PRs. Leave their integration and fixes with the owners. See [current dispatch](#lean-after-554) before resuming any assignment.
+
 ## Lean work alongside #501
 
-Read the [review through #525](REVIEW-LEAN-DURING-501.md) and [common brief](TASK-LEAN-PARALLEL-501.md#common-brief). All ten tasks can start independently on the specified main revision. Check existing owners first. Give M23, M24, REP17 and I30 first access if capacity is limited. Keep existing CI fixes with their PR owners and #524 with the validator owner. Coordinate timing sessions, submissions and the single integration queue across streams.
+The [previous review](REVIEW-LEAN-DURING-501.md) and [briefs](TASK-LEAN-PARALLEL-501.md) remain the reference for the assignments below. Do not redispatch them.
 
 | Brief | Question | Ownership |
 | --- | --- | --- |
@@ -108,9 +120,39 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
 
+## Agda work alongside CA14
+
+Read [the review after #559](REVIEW-AGDA-AFTER-559.md) and [dispatch rules](TASK-AGDA-AFTER-559.md#dispatch-and-handoff). All ten CA13 and CAF5 studies have landed. Offer up to two additional local slots from this table only, independent of CA14 and CA15. Count parked work. Preserve current owners and hold submissions until the shared stack and the release checkpoint clear.
+
+| Brief | Question | Priority |
+| --- | --- | --- |
+| [CA16B](TASK-AGDA-AFTER-559.md#ca16b) | Preserve occurrence identity across compressed releases | Local first |
+| [CA16C](TASK-AGDA-AFTER-559.md#ca16c) | Validate cache reuse using visited keys | Local first |
+| [CA16A](TASK-AGDA-AFTER-559.md#ca16a) | Walk a stream with compressed decisions | Alternative |
+| [CA16D](TASK-AGDA-AFTER-559.md#ca16d) | Continue after a short-circuit list observation | Alternative |
+| [CA16E](TASK-AGDA-AFTER-559.md#ca16e) | Check renaming beneath nested binders | Reserve |
+| [CAF6](TASK-AGDA-AFTER-559.md#caf6) | Measure Agda study group assignment offline | Reserve |
+
+## Agda during the CA13 backlog
+
+Read the [review through #553](REVIEW-AGDA-THROUGH-553.md) and [start and release rules](TASK-AGDA-AFTER-528.md#when-to-start). Use [one fixed implementation base](TASK-AGDA-AFTER-528.md#common-brief). Give review and integration priority. No pending implementation or sibling is a prerequisite.
+
+| Brief | Question | Timing |
+| --- | --- | --- |
+| [CA14A](TASK-AGDA-AFTER-528.md#ca14a) | Prove that a cut hides only failures | Local only until checkpoint |
+| [CA14B](TASK-AGDA-AFTER-528.md#ca14b) | Drive a search without exposing past states | Local only until checkpoint |
+| [CA14C](TASK-AGDA-AFTER-528.md#ca14c) | Relate Boolean draws to satisfying valuations | Reserve |
+| [CA14D](TASK-AGDA-AFTER-528.md#ca14d) | Solve the equal-denomination case | Reserve |
+| [CA14E](TASK-AGDA-AFTER-528.md#ca14e) | Check a pair binder under an outer binder | Reserve |
+| [CA14F](TASK-AGDA-AFTER-528.md#ca14f) | Select a payment with occurrence evidence | Reserve |
+
+## Constraint logic programming in Agda
+
+Read [the CA13H explanation](NOTE-CA13H.md) and [architecture principles](ARCHITECTURE.md#solutions-witnesses-derivations-and-observations). Keep [CA14C](TASK-AGDA-AFTER-528.md#ca14c) independent. Its follow-up connects actual solver enumeration to search after that proof lands. The [CA15A–E reserve briefs](TASK-AGDA-CLP.md#dispatch-and-dependencies) also cover partial demand, constraint domains, residual answers and pruning. Keep the [existing release checkpoints](TASK-AGDA-AFTER-528.md#when-to-start) and give current owners and integration priority.
+
 ## Agda work from the landed CA11 baseline
 
-Read the [design review](REVIEW-AGDA-DURING-502.md) and [common instructions](TASK-AGDA-PARALLEL-502.md#start-now). Dispatch any unclaimed row on #500. Give CA13F, CAF5 and CA13D first call on spare capacity, then CA13A and CA13C. All ten can proceed concurrently. No dependency on a pending PR or a sibling task. Reserve timing slots across streams and stage submissions through one coordinator.
+All ten have PRs. Preserve their owners and the [original scope](TASK-AGDA-PARALLEL-502.md#start-now). See the [previous review](REVIEW-AGDA-DURING-502.md) for the rationale.
 
 | Brief | Assignment |
 | --- | --- |
@@ -243,6 +285,9 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA16 and CAF6 | [Six independent investigations](#agda-work-alongside-ca14) on the landed CA13 results. |
+| CA15 | [Constraint solver investigations](#constraint-logic-programming-in-agda) in reserve. |
+| CA14 | [Two local tasks and four reserves](#agda-during-the-ca13-backlog) from #528. |
 | CA13 and CAF5 | [Ten independent assignments](#agda-work-from-the-landed-ca11-baseline) from #500 during the CA12 queue. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
 

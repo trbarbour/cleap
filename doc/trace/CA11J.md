@@ -10,8 +10,17 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1. Live-memory statements in the reports of CA10D, CA10F and CA10J | REPORT-CA11I, section 5; REPORT-CA11B, section 5 | `agda/ca11i/recorded/sampling.txt` |
 | 1. Frequent collections are frequent: `-F0.01` in `ca10c/measure.py` and `ca10f/run.py`, whose options `ca10j`, `ca11f` and `ca11h` use | REPORT-CA11I, section 6 | |
 | 1. The strict engines of CA12I use CA11B's `join` and search as well. That step landed on main after this change was first checked, and didn't compile beside it | The refresh with main at `dbe22815`: `CA12I.Agreement` equated its strict engine with CA10J's through the runtime's | Agda; `ca12i/run.py check`; `ca11j/frozen.py` |
+| 2. The answer interface stands apart: `Kics.Outcome` holds the status and the outcome, and `CA9C.Lists` the scores of lists. `Kics.Runtime` and `CA9C.Observers` hand the names on | `agda/ca11a/proposed.patch`, as it stands | `check.sh`, with new `agda/expected/interface-imports.txt`; `ca11d/run.py`, whose requests `x i` and `y i` show labels; the scripts of CA10A, CA10B, CA10E and CA11E |
+| 3. The inventory of audited modules covers all that has landed: 109 lines for the steps CA11A to CA11H and for change 2 | `agda/caf3/gate.py propose`; the classes are those that each step's report gives | `gate.py check --base origin/main`, with the audit |
+| 3. CA11F's program is `CA11F.Program`, under `clients/`, since the audit looks for safe modules there | `agda/caf5/migrate.py move` of step CAF5, at `08727da` | `ca11f/resume.py check` and `support`; two controls below |
+| 4. The waiting `join` can be chosen: `CA11J.Engines` names an engine by store and `join`, and `reference` is the list with the strict `join` | Tim's decision on REPORT-CA10J, section 7; `doc/REVIEW-AGDA-DURING-502.md`, section 3 | `CA11J.Certified`: one result, one certificate and a map that keeps derivations, for all engines; `test/refused/CA11J/OtherOccurrence`; `ca11j/engines.py` |
+| 5. CA11C's store with compressed paths can be chosen too. The plain trie stays for comparison | Tim's choice of 24 December | The theorems of `CA11J.Certified` for it; `CA11J.Compressed`; `CA11J.Controls`; `ca11j/engines.py` |
 
 ## Decisions, and what was rejected
+
+**The separation is checked from now on.** `check.sh modules` asks Agda what `CA11A.Report`, a client without a provider, reaches, and compares that with a record. A search planted in `CA9C.Lists`, far below the client, must be noticed. An import that is allowed must not be. The record itself may not name a search.
+
+**`ca11a/split.py` compares the study before the patch with the study after it**, so it is replayed at `3f7ca768`, and stops on later trees. The same holds for CA10A's trial extraction and its `extracted.txt`, which the patch removes: they are at `3f7ca768` too.
 
 **Old figures stay in the reports, beside the corrections.** They were measured as described. A reader who follows a link to them should find both.
 
@@ -20,6 +29,16 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **CA10C's engine `listed` still uses the runtime's `join`**, and so do the programs of CA10B, CA10D and CA10F. Their reports speak of the runtime of their day, and CA10C's profile names its functions. If the runtime's `join` ever changes, repeat their measurements at `fcaae8ca`. This change leaves the runtime alone.
 
 **Trials that have done their work are replayed at a commit that still has the text they change.** `ca11b/demand.py trial` and `ca11i/run.sh proposed` apply patches that change 1 has now applied, so on this tree they stop and say so. Their recorded runs are on `c524fd6a` (REPORT-CA11B, section 9) and on CA11I's base `fed8504`. `ca10j/joint.py trial` needs the runtime's `join` as it was on CA10J's base `fcaae8ca`, and change 1 leaves that alone.
+
+**The runtime's `join` stays as it is.** `agda/ca11b/2-join.patch` would make it wait for everyone. The review asks to defer that until Tim has accepted the memory that it can take (REPORT-CA11B: 67 MB against 34 on a full binary tree, when all answers are read before the status). A choice by name gives a client the early first answer now, and nothing changes for the others. To roll back, a client names `reference`, or the step's directory is removed.
+
+**An engine is a value, and not a parameter of the library.** A client can then choose at run time, and one theorem covers all choices. `Search.Programs` doesn't take an engine, so CA8's clients keep the search that they had.
+
+**The types can't say which `join` waits.** All are equal by `refl`. `ca11j/engines.py` compares what is allocated until the first answer with what the whole run's status needs.
+
+**The compressed store has a reader of its own.** The certificate in `CA11J.Certified` is carried along an equation of outcomes, so it says nothing of how this search went. `CA11J.Compressed` reads a position by the walk that the search itself made, with its own store at each choice, and proves that both readers agree. The squares of CA11D (more fuel, the other order) follow for it. The proof is that of `CA11D.Operational` with the other store. I didn't make one proof for both: the two searches are separate recursive functions, so a common one would take each of their equations as a premise.
+
+**The class of a module is what its step says, and not what it would pass.** `gate.py propose` calls each safe module core. Fourteen are support by their own reports, and most of these would pass as core too. They read requests, print or count for a measurement. As support they can't come to be under a proof.
 
 ## What was run
 
@@ -34,3 +53,17 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 1 | `ca11c/run.py check` | 7,579 runs, 61 counts |
 | 1 | `ca11f/resume.py check` | 19 requests written by hand and 1,593 others |
 | 1 | `ca11j/frozen.py` | Ten strict engines allocate the same with either `join`. The two that use the runtime's fall from 20.76 and 73.03 MB to 0.14. On the tree before this change it fails, and names the eight engines of CA10J, CA11C, CA11F and CA11H |
+| 2 | `check.sh`, all seven parts, on change 1's first part with the patch | Passed |
+| 2 | `check.sh modules`, with the check of the interface | Passed: 65 sources |
+| 2 | `ca11d/run.py` | 765 runs |
+| 2 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. CA11E's `closure.txt` has four lines more, one `Kics.Outcome` for each root |
+| 2 | `caf2/run.sh roots` on the moved modules, those of CA10A and CA11A that changed, and CA11D's six core modules | Exit 0, 18 roots |
+| 2, merged with main | `ca12a/layers.py record` | Six lines more in its `closure.txt`, `Kics.Outcome` for each root. Codex found this on #553 |
+| 3 | `gate.py check --base origin/main` | Passed: 128 core roots, 16 support roots, 198 modules reached. `Agda.Builtin.Strict` is used by `CA10F.Program` and `CA11F.Program` alone |
+| 3 | Control: `Program` back in `ca11f/`, with its line | Refused: "an audited module lies under src/ or clients/" |
+| 3 | Control: `CA11F.Meaning` imports `CA11F.Program` | Refused: "is core and imports CA11F.Program, which is executable support" |
+| 3 | `ca11f/resume.py check`, `support` | 1,612 runs; the same imports as before the move, with `CA11B.Strict` from change 1 |
+| 4 | `ca11j/engines.py` | 1,229 runs on five names for four engines. First answer of `triangle 128`: 20.76 MB (list) and 73.02 (trie) when strict, 0.13 when waiting |
+| 5 | `ca11j/engines.py` | 1,719 runs on seven names for six engines. First answer of `triangle 128` with compressed paths: 76.27 MB when strict, 0.13 when waiting |
+| 5, after [the review through #553](../REVIEW-AGDA-THROUGH-553.md), section 2 | `CA11J.Controls`: to the list and back, on a cut run that has found answers twice, with either `join` | Accepted. With the wrong copy named, Agda refuses it: UnequalTerms |
+| 5 | `check.sh`, all seven parts; `gate.py check`; `ca11j/frozen.py` | All passed. The probe covers 14 strict engines, which are as strict as before |
