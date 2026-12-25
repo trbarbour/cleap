@@ -1,0 +1,7 @@
+clients/CA19D/Spec.agda
+clients/CA19D/Hide.agda
+clients/CA19D/Commute.agda
+clients/CA19D/Counts.agda
+clients/CA19D/Whole.agda
+clients/CA19D/Apart.agda
+clients/CA19D/Controls.agda
