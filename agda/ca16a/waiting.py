@@ -3,10 +3,10 @@
 covers agda/clients/CA16A and agda/test/refused/CA16A only. After `nix-shell agda/toolchain.nix --run`:
 
     'python3 agda/ca16a/waiting.py check'                      the output of every engine and stream on small trees; 1 minute
-    'python3 agda/ca16a/waiting.py memory'                     the check, then peak live memory as the trees grow; 3 minutes
+    'python3 agda/ca16a/waiting.py memory'                     the check, then peak live memory as the trees grow; 7 minutes
     'python3 agda/ca16a/waiting.py census'                     the nodes alive at the first answer of `climb`, by GHC's heap
                                                                census, against CA16A.Cost
-    'python3 agda/ca16a/waiting.py measure <rounds> <raw.csv>' the check, then the clock; 5 minutes with 7 rounds
+    'python3 agda/ca16a/waiting.py measure <rounds> <raw.csv>' the check, then the clock; 20 minutes with 7 rounds
     'python3 agda/ca16a/waiting.py summary <raw.csv>'          the table of a recorded file; needs no toolchain
 
 Works on a copy. Programs are started by CA11I's launcher, through CA13A's `run`. Run nothing else while it measures.
@@ -38,8 +38,8 @@ spec.loader.exec_module(stream)
 
 STORES: Final = {"l": "list", "t": "plain trie", "c": "compressed"}
 WAYS: Final = {"s": "strict", "w": "waiting", "a": "stream"}
-TREES: Final = {"k": "climb", "b": "climb's tree, short names", "u": "upTo", "t": "triangle"}
-OFTEN: Final = ("-G1", "-A64k", "-F0.1")         # every collection sees all live data, and there are many
+TREES: Final = {"k": "climb", "b": "climb's tree, short names", "g": "climb's tree, short names, numbers as generated", "u": "upTo", "t": "triangle"}
+OFTEN: Final = ("-G1", "-A256k", "-F0.1")         # every collection sees all live data, and there are many
 
 
 def fail(message: str) -> NoReturn:
@@ -60,7 +60,7 @@ def up_to(m: int) -> Priced:
 
 def priced(tree: str, n: int) -> Priced:
     match tree:
-        case "k" | "b":
+        case "k" | "b" | "g":
             return up_to(n)[::-1]                 # the same choices, and each one's sides are exchanged
         case "u":
             return up_to(n)
@@ -148,11 +148,11 @@ def check(timed: "stream.Timed") -> None:      # type: ignore[name-defined]
 # ---------------------------------------------------------------------------------------------------------------------
 # Measuring
 
-GROWING: Final = {"k": (500, 1000, 2000), "b": (500, 1000, 2000), "u": (500, 1000, 2000), "t": (32, 64, 128)}
+GROWING: Final = {"k": (500, 1000, 2000), "b": (500, 1000, 2000), "g": (500, 1000, 2000), "u": (500, 1000, 2000), "t": (32, 64, 128)}
 
 
 def memory(timed: "stream.Timed") -> None:      # type: ignore[name-defined]
-    print("Peak live MB, from one run each that collects at least every 64 KB, or after a tenth more is alive: a lower bound")
+    print("Peak live MB, from one run each that collects after every 256 KB: a lower bound")
     for demand, what in (("c", "all answers, then the status"), ("f", "the first answer")):
         for tree, sizes in GROWING.items():
             if demand == "f" and tree != "k":
@@ -162,25 +162,42 @@ def memory(timed: "stream.Timed") -> None:      # type: ignore[name-defined]
                 print(f"{called(engine)} | " + " | ".join(f"{sampled(timed, engine, whole(tree, n, demand), OFTEN).live:.2f}" for n in sizes), flush=True)
 
 
+Look = dict[str, int]      # bytes alive, by kind of closure
+
+
+def looks_at(timed: "stream.Timed", engine: str, q: Request, *options: str) -> list[Look]:      # type: ignore[name-defined]
+    with tempfile.TemporaryDirectory() as name:
+        command = [str(timed.program), "+RTS", "-hT", "-i0.00001", "-G1", *options, f"-po{name}/x", "-RTS"]
+        done = subprocess.run(command, input=q.text(engine) + "\n", text=True, capture_output=True, check=True, cwd=name)
+        if done.stdout != q.expected():
+            fail(f"'{q.text(engine)}' prints {done.stdout!r}")
+        looks = re.findall(r"BEGIN_SAMPLE [\d.]+\n(.*?)END_SAMPLE", (Path(name) / "x.hp").read_text(), re.S)
+    return [{kind: int(size) for kind, size in (line.rsplit("\t", 1) for line in look.splitlines())} for look in looks]
+
+
+def nodes_in(look: Look) -> int:
+    """Of the compressed store. A node is a header and four fields, of 8 bytes each."""
+    return sum(size for kind, size in look.items() if "C_node" in kind) // 40
+
+
+def largest(look: Look) -> str:
+    return "; ".join(f"{kind} {size / 1e6:.2f}" for kind, size in sorted(look.items(), key=lambda x: -x[1])[:3])
+
+
 def census(timed: "stream.Timed") -> None:      # type: ignore[name-defined]
-    """How many nodes of the compressed store are alive at once. A node is a header and four fields of 8 bytes."""
-    print("request | nodes alive at most, by the census | CA16A.Cost: n(n - 1)/2 | largest kinds then, MB")
-    for engine, n in (("ca", 250), ("ca", 500), ("ca", 1000), ("cs", 1000), ("cw", 1000)):
+    print("the first answer of climb | nodes of the store alive at most | CA16A.Cost: n(n - 1)/2 | largest kinds then, MB")
+    for engine, n in (("ca", 250), ("ca", 500), ("ca", 1000), ("ca", 2000), ("cs", 1000), ("cw", 1000)):
         q = whole("k", n, "f")
-        with tempfile.TemporaryDirectory() as name:
-            command = [str(timed.program), "+RTS", "-hT", "-i0.0002", "-A64k", "-G1", "-F0.02", f"-po{name}/x", "-RTS"]
-            done = subprocess.run(command, input=q.text(engine) + "\n", text=True, capture_output=True, check=True, cwd=name)
-            if done.stdout != q.expected():
-                fail(f"'{q.text(engine)}' prints {done.stdout!r}")
-            looks = re.findall(r"BEGIN_SAMPLE [\d.]+\n(.*?)END_SAMPLE", (Path(name) / "x.hp").read_text(), re.S)
-        kinds = [{kind: int(size) for kind, size in (line.rsplit("\t", 1) for line in look.splitlines())} for look in looks]
-        best = max(kinds, key=lambda k: sum(k.values()))
-        nodes = sum(size for kind, size in best.items() if "C_node" in kind)
-        # The state in use at that moment has up to n nodes more.
-        if not 0.8 * n * (n - 1) / 2 <= nodes / 40 <= n * (n + 1) / 2:
-            fail(f"'{q.text(engine)}': {nodes / 40:.0f} nodes are alive, which isn't what CA16A.Cost says")
-        most = sorted(best.items(), key=lambda x: -x[1])[:4]
-        print(f"{q.text(engine)} | {nodes / 40:.0f} | {n * (n - 1) // 2} | " + "; ".join(f"{kind} {size / 1e6:.2f}" for kind, size in most), flush=True)
+        best = max(looks_at(timed, engine, q, "-A16k", "-F0.02"), key=nodes_in)
+        # The census comes at collections, by a timer, so it may miss the peak by a moment. It can't find more than there is.
+        if not 0.95 * n * (n - 1) / 2 <= nodes_in(best) <= n * (n - 1) // 2:
+            fail(f"'{q.text(engine)}': {nodes_in(best)} nodes are alive, and CA16A.Cost says {n * (n - 1) // 2}")
+        print(f"{q.text(engine)} | {nodes_in(best)} | {n * (n - 1) // 2} | {largest(best)}", flush=True)
+    print("\nall answers, then the status | most alive at once, MB | largest kinds then, MB")
+    for engine, tree in (("ls", "k"), ("lw", "k"), ("la", "k"), ("ls", "b"), ("lw", "b"), ("la", "b"), ("ls", "g"), ("la", "g"), ("ls", "u")):
+        q = whole(tree, 1000)
+        best = max(looks_at(timed, engine, q, "-A64k", "-F0.1"), key=lambda k: sum(k.values()))
+        print(f"{q.text(engine)} | {sum(best.values()) / 1e6:.2f} | {largest(best)}", flush=True)
 
 
 TIMED: Final = [whole("k", 1000), whole("k", 2000), whole("k", 2000, "f"), whole("b", 2000), whole("u", 2000), whole("t", 128)]

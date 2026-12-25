@@ -6,6 +6,7 @@
 --   join    s strict     w waiting          a none: the answers as a stream (CA11J.Streams)
 --   tree    k `climb n`, generated, with its recursive call on the left
 --           b the same tree with short names, by hand (CA13A.Trees.leftward)
+--           g the same, short names too, but its numbers come from the generator's `observe`
 --           u `upTo n`   t `triangle n`, both generated
 --   demand  c the checksum of all answers, then the status     f the first answer
 --
@@ -14,14 +15,22 @@ module CA16A.Demands where
 
 open import Kics.Base
 open import Kics.Runtime
+open import Link.Read using (observe)
 open import Meaning.Demand using (nat; Val)
+open import Search.Programs using (numᴸ)
 open import Asking using (number; last)
 open import Agda.Builtin.Char using (Char)
 open import Agda.Builtin.String using (String; primStringToList)
 open import CA11J.Engines
 open import CA11J.Streams using (stream-by)
 open import CA13A.Demands using (Work; work; Demand; sum-status; first-few; from-outcome; from-stream; tree-of; refusal)
+open import CA13A.Trees using (next-name)
 open import CA16A.Programs using (climbing)
+
+-- `leftward` with each leaf as `climb` has it: the number is read off a lifted one, step by step.
+generated-leaves : Nat → ID → Tree Nat
+generated-leaves zero    i = observe nat (numᴸ 0)
+generated-leaves (suc n) i = choice i (generated-leaves n (next-name i)) (observe nat (numᴸ (suc n)))
 
 data Way : Set where
   by-join   : Join → Way
@@ -42,6 +51,7 @@ way-of _   = nothing
 shape-of : Char → Nat → Maybe Work
 shape-of 'k' n = just (work nat (climbing n))
 shape-of 'b' n = tree-of 'b' n
+shape-of 'g' n = just (work nat (generated-leaves n []))
 shape-of 'u' n = tree-of 'u' n
 shape-of 't' n = tree-of 't' n
 shape-of _   _ = nothing
