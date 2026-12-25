@@ -58,7 +58,7 @@ All are `--safe --cubical-compatible`, except the driver, which can't be safe.
 
 **A generated program shows the cost, not a handwritten tree.** `climb` goes through the generator and its certificate, so names of this kind really occur.
 
-**The theorem counts nodes of the store's own size function** (`CA11C.Size.nodes`), and the updates by CA11C's own count (`CA11C.Count`), so nothing about the store is defined twice.
+**The theorem counts nodes with the store's own size function** (`CA11C.Size.nodes`). The nodes that an update makes are counted by `Cost.makes`, which follows `put` case by case. CA11C's own count has the same numbers, but it belongs to executable support, and the audit gate refuses it in a core proof.
 
 **The census has an upper bound without tolerance** and a lower one of 95%, since a timer can miss the peak and can't exceed it.
 

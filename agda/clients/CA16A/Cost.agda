@@ -18,7 +18,6 @@ open import Search.Programs using (numᴸ)
 open import CA10C.Polynomials using (+-suc; +-assoc; +-comm; +-zero)
 open import CA10D.Workloads using (length)
 open import CA11C.Compressed
-open import CA11C.Count using (putting; module Work)
 open import CA11C.Size using (nodes)
 open import CA16A.Programs
 
@@ -51,6 +50,18 @@ longer (true ∷ w)  b i = longer w b i
 ------------------------------------------------------------------------
 -- One update
 
+-- How many nodes `put` makes, case by case as it is defined. CA11C.Count has the same numbers beside others, for its
+-- measured program, and so it isn't of the core.
+makes  : {V : Set} → ID → Trie V → Nat
+makesM : {V : Set} → Meet → Trie V → Trie V → Nat
+makes i leaf           = 1
+makes i (node w _ l r) = makesM (meet w i) l r
+makesM same             l r = 1
+makesM (beyond false j) l r = suc (makes j l)
+makesM (beyond true j)  l r = suc (makes j r)
+makesM (inside _ _)     l r = 2
+makesM (apart _ _ _)    l r = 3
+
 next-is-new : (w : ID) (v : Bool) (es : List More) (e : More) → at (spine w v es) (name w (es then e)) ≡ nothing
 next-is-new w v [] (b , u) rewrite longer w b u with b
 ... | false = refl
@@ -70,7 +81,7 @@ spine-nodes w v []                 = refl
 spine-nodes w v ((false , u) ∷ es) = cong suc (trans (+-zero _) (spine-nodes u v es))
 spine-nodes w v ((true  , u) ∷ es) = cong suc (spine-nodes u v es)
 
-made-next : (w : ID) (v : Bool) (es : List More) (e : More) → Work.made (putting (name w (es then e)) (spine w v es)) ≡ suc (length (es then e))
+made-next : (w : ID) (v : Bool) (es : List More) (e : More) → makes (name w (es then e)) (spine w v es) ≡ suc (length (es then e))
 made-next w v [] (b , u) rewrite longer w b u with b
 ... | false = refl
 ... | true  = refl
@@ -79,7 +90,7 @@ made-next w v ((true  , u) ∷ es) e rewrite longer w true  (name u (es then e))
 
 -- NOTHING IS SHARED: the update makes as many nodes as its result has.
 all-new : (w : ID) (v : Bool) (es : List More) (e : More)
-        → Work.made (putting (name w (es then e)) (spine w v es)) ≡ nodes (put (name w (es then e)) v (spine w v es))
+        → makes (name w (es then e)) (spine w v es) ≡ nodes (put (name w (es then e)) v (spine w v es))
 all-new w v es e = trans (made-next w v es e) (trans (sym (spine-nodes w v (es then e))) (cong nodes (sym (put-next w v es e))))
 
 ------------------------------------------------------------------------
