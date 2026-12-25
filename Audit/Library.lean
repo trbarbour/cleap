@@ -340,6 +340,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP30Origin, "from an identity to the operator in the written text of a closed pair, and why the term doesn't tell where that is (step REP30)"),
+    (`Cleap.Bridge.REP31Linked, "terms whose search tree has only decisions and equalities of a finite world, at every fuel (step REP31)"),
+    (`Cleap.Bridge.REP31Source, "a small source language of draws, sharing, equality and tests, its translation, and the count of its results by the search (step REP31)"),
     (`Cleap.Bridge.REP32Cost, "how many choices a reading makes on average, over all lists of alternatives, the same for two orders of its demands (step REP32)"),
     (`Cleap.Bridge.REP32Fields, "a shared result in a fixed environment with any fields: fewer ordered tests decide it, 23 for three fields (step REP32)"),
     (`Cleap.Bridge.REP32Inside, "a piece that waits for a choice of its environment is inside the demand of one field (step REP32)"),
