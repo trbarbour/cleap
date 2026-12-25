@@ -124,9 +124,9 @@ def show(samples: dict[tuple[str, str], list[Run]]) -> None:
 
 
 def residency(program: Path, requests: list[str]) -> None:
-    """The most data live at once. One run each, not timed: every 64 KB there is a collection, and each is a major one."""
+    """The most data live at once, as seen by frequent major collections (step CA11I says why `-F0.01`). One run each, not timed."""
     for request in requests:
-        result = run(program, request, expected(request), "-G1", "-A64k")
+        result = run(program, request, expected(request), "-G1", "-A64k", "-F0.01")
         print(f"live {request:13} {'CENSORED' if result is None else f'{result.live / 1e6:7.2f} MB'}")
 
 
