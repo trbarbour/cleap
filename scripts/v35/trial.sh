@@ -6,7 +6,8 @@
 # after a first question that fails, among hidden names and beside another instance: both have to be the same. A wrong
 # case that is accepted is an error. Printed is where the matrix parts from this tree's.
 set -euo pipefail
-root=$PWD copy=$1; shift
+root=$(pwd -P) copy=$(realpath -m "$1"); shift
+case $copy/ in "$root"/*) echo "$copy is inside the repository"; exit 1 ;; esac
 [ ! -e "$copy" ] || { echo "$copy is there already"; exit 1; }
 trap 'rm -rf "$copy"' EXIT
 mkdir -p "$copy"
