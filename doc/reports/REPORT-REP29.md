@@ -90,7 +90,7 @@ Step 4 uses a third field, so it says nothing about REP27's two fields, where `(
 | `01`, `02`, `12` | first | none | none |
 | `0`, `01`, `012` | first; second; third | none | none |
 
-The other fields of these environments are mirror images. For silent fields both orders of two fields after `y` are one order, so the script counts 20 orders for the 23. I stopped the searches with five questions after some minutes, without a result.
+The number of questions is the only bound: a field can ask for several coins at once, and the script allows for that. The other fields of these environments are mirror images. For silent fields both orders of two fields after `y` are one order, so the script counts 20 orders for the 23. I stopped the searches with five questions after some minutes, without a result.
 
 The searches cover small pieces only. The pieces for `(a, b, y)` need seven questions on a path, so a search of this depth alone would be weak evidence.
 

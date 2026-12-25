@@ -44,6 +44,12 @@ def coins(env: Env, fields: Iterable[int]) -> frozenset[int]:
     return frozenset().union(*(env[f] for f in fields))
 
 
+def most_coins(env: Env, depth: int) -> int:
+    """The most coins that a run with at most `depth` questions can take: a field may ask for several at once."""
+    return max(len(coins(env, asked)) + depth - size for size in range(min(depth, len(env)) + 1)
+        for asked in itertools.combinations(range(len(env)), size))
+
+
 def orders(n: int) -> list[Order]:
     """The orders of `fields_iff`, with the fields after the result as a set."""
     found: list[Order] = []
@@ -101,7 +107,8 @@ class Search:
         return label, known
 
     def runs(self, which: int, before: Fields, limit: int) -> dict[tuple[str, str], int]:
-        """Which words lead to which nodes, when the coins of `before` are known. A run has at most `limit` coins."""
+        """Which words lead to which nodes, when the coins of `before` are known. No run has more than `limit` coins
+        (`most_coins`), so the limit excludes no piece."""
         label, known = self.pieces[which]
         had = coins(self.env, before)
         reach: dict[tuple[str, str], int] = {}
@@ -199,7 +206,7 @@ def show(piece: Piece, node: str = "") -> str:
 
 
 def search(env: Env, depth: int, target: Order, agree: list[Order]) -> bool:
-    found = Search(env, depth).solve(target, agree, depth + 1)
+    found = Search(env, depth).solve(target, agree, most_coins(env, depth))
     names = ["".join(map(str, sorted(f))) for f in env]
     print(f"fields {names}, depth {depth}, only {target}, {len(agree)} other orders:", end=" ")
     if found is None:
