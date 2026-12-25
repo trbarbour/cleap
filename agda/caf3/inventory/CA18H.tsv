@@ -1,0 +1,12 @@
+# Step CA18H. ../gate.py explains the kinds.
+core-root	clients/CA18H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA18H/Counting.agda	--safe --cubical-compatible
+core-root	clients/CA18H/Extension.agda	--safe --cubical-compatible
+core-root	clients/CA18H/Grown.agda	--safe --cubical-compatible
+core-root	clients/CA18H/Lists.agda	--safe --cubical-compatible
+core-root	clients/CA18H/Rows.agda	--safe --cubical-compatible
+refused	test/refused/CA18H/CollapsedValue.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18H/ExtraRebuilt.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18H/MultipliedAnyway.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18H/ProductForSum.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18H/ProofsAreRows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
