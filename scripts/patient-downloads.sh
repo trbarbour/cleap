@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes every later curl of this job try a failed download again: five times, at growing pauses, a minute in all.
+# Makes every later curl of this job try a failed download again: seven times, at growing pauses, about two minutes in all.
 # lean-action and elan's installer fetch from GitHub with one plain curl each, and a passing 503 there failed whole runs
 # (of PRs 510, 557 and 587, and main's own after 570 and 605). It changes what is tried again, never what is
 # accepted: a download that still fails fails the job as before.
@@ -11,8 +11,9 @@ set -euo pipefail
 settings() {
   # Not retry-all-errors: that would also repeat a download that broke off halfway, and lean-action pipes the installer straight
   # into sh, which would then read the first part twice. So a 403 (seen once) still fails; a 503 comes before any of the body.
-  # No retry-delay: curl then doubles its pause from one second.
-  printf '%s\n' 'retry = 5' 'retry-max-time = 60'
+  # No retry-delay: curl then doubles its pause from one second. Seven, because one machine was refused for all of the
+  # 31 seconds that five take, while its neighbours were served.
+  printf '%s\n' 'retry = 7' 'retry-max-time = 180'
 }
 
 self_test() {
@@ -43,7 +44,7 @@ PY
   local got; if got=$(CURL_HOME="$d/patient" curl --noproxy '*' "$at/broken" -sSf 2> /dev/null); then echo "patient-downloads: half a file passed" >&2; exit 1; fi
   [ "$got" = one ] || { echo "patient-downloads: a part was sent twice" >&2; exit 1; }
   # A lasting refusal still fails.
-  settings | sed 's/^retry = 5/retry = 1/' > "$d/patient/.curlrc"
+  settings | sed 's/^retry = 7/retry = 1/' > "$d/patient/.curlrc"
   if CURL_HOME="$d/patient" curl --noproxy '*' "$at/gone" -sSf 2> /dev/null; then echo "patient-downloads: a lasting failure passed" >&2; exit 1; fi
   echo "patient-downloads: self-test passed"
 }
