@@ -5,9 +5,9 @@
 module CA10A.Scores where
 
 open import Kics.Base
-open import Kics.Runtime using (Outcome; answers; status; Exhausted)
+open import Kics.Outcome using (Outcome; answers; status; Exhausted)
 open import Meaning.Demand using (Ty; Exp; ∅; Val)
-open import CA9C.Observers using (Monoid; Commutative; fold; bag-score; from-positions; _∼[_]_)
+open import CA9C.Lists using (Monoid; Commutative; fold; bag-score; from-positions; _∼[_]_)
 open import CA10A.Answers
 
 module _ {τ : Ty} {e : Exp ∅ τ} {r s : Outcome (Val τ)} (a : Answers {τ} e r) (b : Answers {τ} e s)
