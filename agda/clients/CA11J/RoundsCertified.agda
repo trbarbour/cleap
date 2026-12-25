@@ -38,18 +38,24 @@ private
   one-step (suc k) (suc q) (Keep.search′ g (Keep.state vs (item n δ t ∷ ps) ws))     = one-step (Keep.still t k) q _
 
 -- What was given is the same, and what is left.
-Same : (rs : List (Nat × Nat)) (s : Session A) → List (List A) × Keep.Search A → Set
+Same : (rs : List Request) (s : Session A) → List (List A) × Keep.Search A → Set
 Same rs s r = (D.given (fst r) ≡ fst (serve rs s)) × (snd r ≡ resumed (snd (serve rs s)))
 
 opaque
   unfolding more
 
-  more-is : (k q : Nat) (s : Session A) → more k q s ≡ paused (Keep.ask by-one k q (resumed s))
+  more-is : (k q : Nat) (s : Session A) → more (k answers-within q) s ≡ paused (Keep.ask by-one k q (resumed s))
   more-is k q s = refl
 
-as-requests : (rs : List (Nat × Nat)) (s : Session A) → Same rs s (requests by-one rs (resumed s))
-as-requests []                       s = refl , refl
-as-requests {A = A} ((k , q) ∷ rs) s =
+private
+  -- CA14G has a request as a pair.
+  pairs : List Request → List (Nat × Nat)
+  pairs []                        = []
+  pairs ((k answers-within q) ∷ rs) = (k , q) ∷ pairs rs
+
+as-requests : (rs : List Request) (s : Session A) → Same rs s (requests by-one (pairs rs) (resumed s))
+as-requests []                                     s = refl , refl
+as-requests {A = A} ((k answers-within q) ∷ rs) s =
   subst (λ m → Served m (after a)) (sym (more-is k q s)) (go a (one-step k q (resumed s)))
   where
   a = Keep.ask by-one k q (resumed s)
@@ -59,7 +65,7 @@ as-requests {A = A} ((k , q) ∷ rs) s =
   after a = (fst c ∷ fst r) , snd r
     where
     c = Keep.collect (Keep.now′ a)
-    r = requests by-one rs (Keep.search′ (Keep.gap a) (snd c))
+    r = requests by-one (pairs rs) (Keep.search′ (Keep.gap a) (snd c))
 
   Served : List A × Session A → List (List A) × Keep.Search A → Set
   Served m r = (D.given (fst r) ≡ fst (serve-on rs m)) × (snd r ≡ resumed (snd (serve-on rs m)))
@@ -88,7 +94,7 @@ private
   counted (Keep.search′ _ (Keep.state vs ps ws)) = trans (length-onto vs []) (+-zero (length vs))
 
 as-asked : (k q : Nat) (s : Session A)
-         → (length (fst (more k q s)) ≡ k) ⊎ (more k q s ≡ paused (D.ticks by-one q (resumed s)))
+         → (length (fst (more (k answers-within q) s)) ≡ k) ⊎ (more (k answers-within q) s ≡ paused (D.ticks by-one q (resumed s)))
 as-asked k q s = by (D.ending (D.ask-is by-one k q (resumed s)))
   where
   a = Keep.ask by-one k q (resumed s)
@@ -102,7 +108,7 @@ as-asked k q s = by (D.ending (D.ask-is by-one k q (resumed s)))
 Left : Session A → A → Set
 Left s v = Behind (Keep.now′ (resumed s)) v
 
-module _ (first : Nat) (t : Tree A) (rs : List (Nat × Nat)) where
+module _ (first : Nat) (t : Tree A) (rs : List Request) where
 
   private
     end = snd (serve rs (by-rounds first t))
@@ -110,7 +116,7 @@ module _ (first : Nat) (t : Tree A) (rs : List (Nat × Nat)) where
   -- Each derivation is behind one position that was given or one subtree that is left,
   -- and behind no other.
   accounted : (v ∈ fst (serve rs (by-rounds first t))) ⊎ Left end v ≅ Derivation [] t v
-  accounted {v = v} = along (requests by-one rs (resumed (by-rounds first t))) (as-requests rs (by-rounds first t)) (D.accounted by-one first zero [] t rs)
+  accounted {v = v} = along (requests by-one (pairs rs) (resumed (by-rounds first t))) (as-requests rs (by-rounds first t)) (D.accounted by-one first zero [] t (pairs rs))
     where
     along : (r : List (List A) × Keep.Search A) → (D.given (fst r) ≡ fst (serve rs (by-rounds first t))) × (snd r ≡ resumed end)
           → (v ∈ D.given (fst r)) ⊎ Behind (Keep.now′ (snd r)) v ≅ Derivation [] t v
@@ -128,7 +134,7 @@ nothing-left (session (_ ∷ _) _)  ()
 ------------------------------------------------------------------------
 -- The certificate
 
-module _ (p : Linked) (first : Nat) (rs : List (Nat × Nat)) where
+module _ (p : Linked) (first : Nat) (rs : List Request) where
 
   by-rounds-given : Outcome (Val (ty p))
   by-rounds-given = given rs (by-rounds first (shape p))

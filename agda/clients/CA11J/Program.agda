@@ -13,8 +13,11 @@
 -- or `by<member><demand> <n> <first> <k> <quota> <times>`, the search by rounds from the limit
 -- `first`: so many requests, each for k answers within that quota. With r there are fewer
 -- requests if nothing is left; after the answers of each one comes `;`, and at the end the
--- status. With a the outcome of all requests is printed as an engine's is. There is one member
--- more here, h: one answer of price n, beside trees of height 40 that only fail (CA14G.Workloads).
+-- status. With a the outcome of all requests is printed as an engine's is. Three more make
+-- one request, so that its work can be counted: f prints only its answers, after a `cut`
+-- that is always there; l prints only the status of what is left; w uses both, with a copy
+-- of `more` that isn't opaque. There is one member more here, h: one answer of price n,
+-- beside trees of height 40 that only fail (CA14G.Workloads).
 --
 -- No proof is imported.
 module CA11J.Program where
@@ -25,6 +28,7 @@ open import Meaning.Demand using (Ty; nat; Val)
 open import Asking using (number; last; showValue; showOutcome; _&_)
 open import CA10F.Program using (showStatus)
 open import CA10J.Program using (Work; work; works)
+open import CA14G.Machine using (module Keep)
 open import CA14G.Workloads using (hidden)
 open import CA11J.Engines
 open import CA11J.Rounds
@@ -87,13 +91,31 @@ searcher s   j   with engine s j
 
 batches : (τ : Ty) (k quota times : Nat) → Session (Val τ) → String
 batches τ k quota zero    s = showStatus (state-of s) & "\n"
-batches τ k quota (suc m) s with state-of s | more k quota s
+batches τ k quota (suc m) s with state-of s | more (k answers-within quota) s
 ... | exhausted | _      = "exhausted\n"
 ... | cut       | vs , r = all vs & "; " & batches τ k quota m r
   where
   all : List (Val τ) → String
   all []       = ""
   all (v ∷ vs) = showValue τ v & " " & all vs
+
+-- One request by clients that use one part of what it gives. Each must cost one search.
+answers-only : (τ : Ty) → Request → Session (Val τ) → String
+answers-only τ r s with more r s
+... | vs , _ = showOutcome τ (outcome vs cut)
+
+left-only : (τ : Ty) → Request → Session (Val τ) → String
+left-only τ r s with more r s
+... | _ , rest = showStatus (state-of rest) & "\n"
+
+-- The mistake that `opaque` rules out, on purpose: it computes the same, but Agda copies it
+-- to each place that uses a part of the result. It shows that the count notices this.
+unfolded-more : {A : Set} → Request → Session A → List A × Session A
+unfolded-more (k answers-within quota) s = paused (Keep.ask by-one k quota (resumed s))
+
+repeated : (τ : Ty) → Request → Session (Val τ) → String
+repeated τ r s with unfolded-more r s
+... | vs , rest = showOutcome τ (outcome vs (state-of rest))
 
 member-by-rounds : Char → Nat → Maybe Work
 member-by-rounds 'h' n = just (work nat (hidden n 40 []))
@@ -126,9 +148,12 @@ program input = read (primStringToList input)
   ... | just (work τ t) | 'r' = batches τ k quota times (by-rounds first t)
   ... | just (work τ t) | 'a' = showOutcome τ (given (copies times) (by-rounds first t))
     where
-    copies : Nat → List (Nat × Nat)
+    copies : Nat → List Request
     copies zero    = []
-    copies (suc m) = (k , quota) ∷ copies m
+    copies (suc m) = k answers-within quota ∷ copies m
+  ... | just (work τ t) | 'f' = answers-only τ (k answers-within quota) (by-rounds first t)
+  ... | just (work τ t) | 'l' = left-only τ (k answers-within quota) (by-rounds first t)
+  ... | just (work τ t) | 'w' = repeated τ (k answers-within quota) (by-rounds first t)
   ... | _               | _   = "not a request\n"
   in-rounds _ _ _ = "not a request\n"
 

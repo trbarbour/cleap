@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step CA11J: each search that a client can choose, compiled (doc/trace/CA11J.md). Run by hand, three minutes; the study's check
+"""Step CA11J: each search that a client can choose, compiled (doc/trace/CA11J.md). Run by hand, six minutes; the study's check
 covers agda/clients/CA11J and agda/test/refused/CA11J only.
 
     nix-shell agda/toolchain.nix --run 'python3 agda/ca11j/engines.py'
@@ -10,11 +10,13 @@ covers agda/clients/CA11J and agda/test/refused/CA11J only.
 3. No proof is compiled into the client.
 4. The search by rounds gives each client what it asks for, in the order of its rounds, by an account that sorts the answers by
    price and makes no search. It finds an answer beside trees of 2^40 leaves that only fail.
-5. A stream gives what the engines give, with each store. It gives its first answer early, and a client reads all answers of a
+5. A request by rounds makes each transition once, whichever part of its result the client uses. GHC counts them.
+6. A stream gives what the engines give, with each store. It gives its first answer early, and a client reads all answers of a
    large triangle, and then the status, in little memory.
 Needs `agda` of the study's pin on the PATH, and works on a copy.
 """
 import importlib.util
+import re
 import shutil
 import subprocess
 import sys
@@ -145,6 +147,28 @@ def rounds(program: Path) -> None:
     print(f"an answer of price {p}, beside trees of 2^40 leaves that only fail: {1000 * sample.elapsed:.0f} ms, {each:.0f} bytes allocated for each transition")
 
 
+def transitions(program: Path, request: str) -> tuple[str, int]:
+    """What a program compiled for profiling prints, and how often it entered `advance`, CA14G's transition of the kept search."""
+    done = subprocess.run([str(program), "+RTS", "-p", "-RTS"], input=request + "\n", cwd=program.parent, capture_output=True, text=True, timeout=300)
+    if done.returncode != 0:
+        fail(f"'{request}' failed when profiled: {done.stderr[-300:]}")
+    # Name, module, source, number, entries: one line for each place in the call tree.
+    lines = (program.parent / "Main.prof").read_text().split("COST CENTRE")[-1].splitlines()
+    entries = [re.match(r"\s*du?_advance_\d+\s+MAlonzo\.Code\.CA14G\.Machine\s.*?\s(\d+)\s+(\d+)\s+[\d.]+\s+[\d.]+\s+[\d.]+\s+[\d.]+\s*$", line) for line in lines]
+    return done.stdout, sum(int(m[2]) for m in entries if m)
+
+
+def work(program: Path) -> None:
+    """Results and types are the same however often a search is run, and a bound on bytes holds for one workload. This counts."""
+    p = 10
+    once = 2 ** (p + 1) - 1           # every node of a complete tree of height p, by hand
+    for demand, what, want in (("r", "answers and session", "0 ; cut\n"), ("f", "answers alone", "cut 0\n"), ("l", "session alone", "cut\n"), ("w", "both, not opaque", "cut 0\n")):
+        output, count = transitions(program, f"byh{demand} {p} 0 1 {PLENTY} 1")
+        if output != want or (count < 2 * once if demand == "w" else count != once):
+            fail(f"a client that uses {what}: prints {output[:300]!r}, with {count} transitions; the search has {once}")
+        print(f"one request, {what}: {count} transitions, and the search has {once}")
+
+
 def joins(program: Path) -> None:
     print("engine | MB allocated until the first answer of triangle 128 | for the status alone")
     for engine in ENGINES:
@@ -184,6 +208,11 @@ def main() -> None:
         check(root / "out" / "Main")
         joins(root / "out" / "Main")
         rounds(root / "out" / "Main")
+        done = subprocess.run(["agda", "--compile", f"--compile-dir={root / 'counted'}", "--ghc-flag=-rtsopts", "--ghc-flag=-prof", "--ghc-flag=-fprof-auto-top", "Main.agda"],
+                              cwd=root / "ca11j", capture_output=True, text=True)
+        if done.returncode != 0:
+            fail(f"the driver is not compiled for profiling: {done.stdout[-3000:]}{done.stderr}")
+        work(root / "counted" / "Main")
         streams(root / "out" / "Main")
 
 

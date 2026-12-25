@@ -13,6 +13,7 @@ open import CA10J.Linked
 open import CA11D.Maps
 open import CA11J.Controls using (draws)
 open import CA11J.Engines using (reference; search-by)
+open import CA11J.Rounds using (_answers-within_)
 open import CA11J.RoundsCertified
 open import CA11J.RoundsControls using (cheap; before)
 
@@ -20,7 +21,7 @@ opaque
   unfolding more-is cheap
 
   place : Nat
-  place = before (answers (search-by reference 5 (shape draws))) (move (to-engine draws 0 ((2 , 100) ∷ []) reference 5 tt) cheap)
+  place = before (answers (search-by reference 5 (shape draws))) (move (to-engine draws 0 (2 answers-within 100 ∷ []) reference 5 tt) cheap)
 
   placed : place ≡ 5
   placed = refl

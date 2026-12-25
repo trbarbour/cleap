@@ -5,7 +5,7 @@ Step I28 (doc/TASK-LEAN-PARALLEL-478.md): the production proof of `NatOnly q.ctx
 statement, each added by the same `addGenTheorem`. Run by `scripts/i28/measure.py`, one process for a case, or by hand after
 `lake build` and `lake test`:
 
-    I28_CASE="sites 16" lake env lean scripts/i28/measure.lean
+    I28_CASE="sites 16" lake -q lean scripts/i28/measure.lean
 
 Cases (each defined by `@[logic] def`, so the tables are the lifter's):
 
@@ -181,6 +181,8 @@ def library : CommandElabM Unit := do
     emit q.toString "trial" (← dryRun (liftTermElabM (trial q)))
 
 run_cmd do
+  -- The option decides how the tables of the families are compiled, and the matchers that `split` makes.
+  if (← getOptions).getBool `backward.match.sparseCases true then throwError "start this with `lake lean`: `lake env lean` ignores the options of lakefile.toml"
   let some case ← IO.getEnv "I28_CASE" | throwError "set I28_CASE, such as \"sites 16\""
   let repeats := ((← IO.getEnv "I28_REPEATS").bind String.toNat?).getD 1
   withScope (fun sc => { sc with currNamespace := .anonymous }) do
