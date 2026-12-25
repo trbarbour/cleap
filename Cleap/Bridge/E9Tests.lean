@@ -23,6 +23,8 @@ import Cleap.Bridge.REP18Envs
 import Cleap.Bridge.REP21Code
 -- The same for step REP9.
 import Cleap.Bridge.REP9Basis
+-- The same for step REP24.
+import Cleap.Bridge.REP24Count
 -- The same for step REP11.
 import Cleap.Bridge.REP11Four
 -- The same for step REP15.
