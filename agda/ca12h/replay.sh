@@ -56,9 +56,10 @@ fault() {
 
 faults() {
   local p bad=0 running=()
-  local old=(src/Kics/Examples src/Kics/Tests src/Translated src/Agreement src/Coverage src/Reuse)
-  fault shift-source     clients/CA12H/Programs 'outerᴱ ≡ two-draws' "${old[@]}" & running+=($!)
-  fault shift-both       clients/CA12H/Programs 'outerᴱ ≡ two-draws' "${old[@]}" & running+=($!)
+  local old=(src/Kics/Examples src/Kics/Tests src/Translated src/Reuse)
+  # Agreement finds the shift at the shared example `outerOfTwo` since step CA11J. Coverage imports it, and nothing else in the library notices.
+  fault shift-source     src/Agreement 'outerOfTwoᴱ ≡' "${old[@]}" & running+=($!)
+  fault shift-both       src/Agreement 'outerOfTwoᴱ ≡' "${old[@]}" & running+=($!)
   fault freshen-both     clients/CA12H/Entries  'sharedCoinᴱ ≡ Hand.sharedCoin' src/Kics/Examples & running+=($!)
   fault freshen-unmarked src/Kics/Examples      'a call that can choose occurs more than once' src/Link/Reify & running+=($!)
   for p in "${running[@]}"; do wait "$p" || bad=1; done

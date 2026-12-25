@@ -353,15 +353,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, clients, generator, collision, routes]
+        part: [modules, studies1, studies2, clients, generator, collision, routes, roots]
     steps:
+      # Depth 2: HEAD is GitHub's test merge of a pull request, and HEAD^1 its base.
       - uses: actions/checkout@v7
         with:
           sparse-checkout: agda
+          fetch-depth: 2
       - name: Install Nix
         run: ./agda/scripts/install-nix.sh
       - name: Check the study (${{ matrix.part }})
-        run: ./agda/scripts/check.sh ${{ matrix.part }}
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        # CAF3: part `roots` compares the inventory of the study with the commit from which the whole change starts. A push
+        # can hold several commits, so that is what the branch was before it, not HEAD^1. If that commit can't be had, the
+        # part ends with 2, no verdict: run the job again, or compare by hand with a full history (REPORT-CAF5, section 6).
+        run: |
+          base=HEAD^1
+          if [ "$EVENT" = push ]; then
+            base=$BEFORE
+            git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --quiet --no-tags --depth=1 origin "$base" || true
+          fi
+          CLEAP_AGDA_BASE=$base ./agda/scripts/check.sh ${{ matrix.part }}
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:

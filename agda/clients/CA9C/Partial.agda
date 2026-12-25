@@ -12,6 +12,7 @@ open import Kics.Runtime using (ID; Decisions; decided; sameID)
 open import Link.States
 open import Link.Follow using (_≈_; into-both)
 open import Meaning.Approximation using (Prop)
+open import CA9C.Lists public using (True)
 
 ------------------------------------------------------------------------
 -- The order is `Into`: `ω` keeps what `δ` has decided. Up to `_≈_` it is a partial
@@ -46,10 +47,6 @@ agree-sym a i b c e f = sym (a i c b f e)
 
 -- `Agree` is a type of functions, and the core can't prove that it has at most one
 -- element. So pairs carry the result of a test, which has one witness or none.
-True : Bool → Set
-True true  = ⊤
-True false = ⊥
-
 true-prop : (b : Bool) → Prop (True b)
 true-prop true  _ _ = refl
 true-prop false ()

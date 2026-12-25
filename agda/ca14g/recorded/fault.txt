@@ -1,0 +1,4 @@
+compared: 10606 requests, of which 12 have results written by hand; 528 differ
+the open choice isn't paid for: noticed; 'kcur 2 0 0 0 0 1' prints '; 2 1 0 exhausted\n'; expected '; 2 ; 1 0 exhausted\n'
+compared: 10606 requests, of which 12 have results written by hand; 953 differ
+old answers are given again: noticed; 'bcur 2 0 0 0 0 1' prints '; 2 ; 2 1 0 exhausted\n'; expected '; 2 ; 1 0 exhausted\n'
