@@ -1,0 +1,3 @@
+# Step REP23 (doc/TASK-LEAN-AFTER-554.md): which continuations distinguish residual pairs.
+Cleap/Bridge/REP23Residual.lean
+Cleap/Tests/REP23Separate.lean
