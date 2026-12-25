@@ -4,7 +4,11 @@
 
 ## 1. Answer
 
-**A proved contradiction can replace the search of a subtree for its answers, but not for its status.** I put CA13H's store beside the decisions of the depth-first search. When the constraints that are certain below a point contradict what was decided, the subtree is skipped.
+**A proved contradiction can replace the search of a subtree for its answers, but not for its status.**
+
+**So skipping leaves the status "not known" until it is settled, unless there is fuel for every open unknown or the walked part is already cut.** The brief asked for skipping without a change of status. That holds for the settled report only, and settling may search the skipped subtree after all.
+
+I put CA13H's store beside the decisions of the depth-first search. When the constraints that are certain below a point contradict what was decided, the subtree is skipped.
 
 - **The answers are the same list**, with the same order and repetitions, at every fuel and for every budget of the solver.
 - **The status is reported separately.** A skipped subtree goes into the report with its fuel and decisions. Then one of three things is said: the reference is cut, it is exhausted, or this isn't known without more search.
