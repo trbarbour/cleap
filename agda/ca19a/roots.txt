@@ -1,0 +1,3 @@
+clients/CA19A/Compile.agda
+clients/CA19A/Client.agda
+clients/CA19A/Controls.agda
