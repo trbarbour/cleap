@@ -54,12 +54,15 @@ ENOUGH: Final = 4                         # changes that are ready, before a bat
 BATCHES: Final = 10                       # Tim's bound; an eleventh is a new question
 POLICY: Final = "pilot-1"
 
-# The stop rules of REPORT-I35 5, the first as REPORT-I36 5 replaces it. (A landing on another base, a change not shown as merged,
+# The stop rules of REPORT-I35 5. Its first one, "a change lands later than alone", ends a sound pilot at once; so would two worse
+# medians in a row (REPORT-I36 5), replayed on 25 December. The time that the queue is taken for replaces both. (A landing on another base, a change not shown as merged,
 # a missing check and a red `main` halt it in batch.py.)
 RED_BATCHES: Final = 2
 MEMBER_SECONDS: Final = 180.0             # of the queue's time, for each member after the first
-SLOWER_IN_A_ROW: Final = 2
+SLOWER_FROM: Final = 3                    # batches, before their total time is compared
 AROUND_ONE: Final = 84.0                  # what the queue spends around the run of a single change (REPORT-I36 4.1)
+
+PASSING: Final = "a batch that it doesn't fit: it waits for one landing, as it would for the oldest member alone"
 
 LISTS: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAllImports.lean", "Cleap/Bridge/E5Fixtures.lean"})
 
@@ -79,6 +82,8 @@ class Measured:
     at: float                              # when it was formed
     seconds: tuple[float, ...]             # from then to the landing of each member that landed
     alone: tuple[float, ...]               # ... and as the same changes would have landed one at a time
+    whole: float                           # until the last member landed or was returned
+    serial: float                          # ... and one at a time, the returned ones too
     red: bool                              # a check failed for a reason of the changes
     tests: int
     around: float | None                   # the queue's own time around the run; None unless one run landed all of them
@@ -93,10 +98,6 @@ class Measured:
         """How much later the oldest member landed than it would have alone. It waits for its companions, so the median hides it."""
         return self.seconds[0] - self.alone[0] if self.seconds else None
 
-    @property
-    def slower(self) -> bool:
-        return bool(self.seconds) and statistics.median(self.seconds) > statistics.median(self.alone)
-
 
 def ended(done: Sequence[Measured]) -> str | None:
     """Why the pilot is over, or None."""
@@ -104,8 +105,8 @@ def ended(done: Sequence[Measured]) -> str | None:
         return f"{red} red batches"
     if any(m.each is not None and m.each > MEMBER_SECONDS for m in done):
         return f"a further member cost the queue more than {MEMBER_SECONDS:.0f} seconds"
-    if len(done) >= SLOWER_IN_A_ROW and all(m.slower for m in done[-SLOWER_IN_A_ROW:]):
-        return f"the median of {SLOWER_IN_A_ROW} batches in a row was later than one at a time"
+    if len(done) >= SLOWER_FROM and (more := sum(m.whole - m.serial for m in done)) > 0:
+        return f"{len(done)} batches took the queue {more / 60:.0f} minutes longer than one at a time"
     if len(done) >= BATCHES:
         return f"all {BATCHES} batches are done"
     return None
@@ -146,22 +147,30 @@ def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
 # ---------------------------------------------------------------------------------------------------------------
 # The journal: one JSON object a line, `measured` lines between the scheduler's own.
 
+@dataclass(frozen=True)
+class Noted:
+    """The records of the changes say what this landing did. Until this line stands, that is owed, also after a restart."""
+    at: float
+    key: str
+
+
+Ours = Measured | Noted
 KINDS: Final[dict[str, type[Any]]] = {t.__name__: t for t in (
     batch.Formed, batch.Built, batch.Testing, batch.Landing, batch.NotMerged, batch.Landed, batch.Split, batch.Returned, batch.Stale,
-    batch.Halted, batch.Resumed, Measured)}
+    batch.Halted, batch.Resumed, Measured, Noted)}
 
 
-def encode(line: Line | Measured) -> str:
+def encode(line: Line | Ours) -> str:
     return json.dumps({"kind": type(line).__name__, **asdict(line)})
 
 
-def decode(text: str) -> Line | Measured:
+def decode(text: str) -> Line | Ours:
     d = json.loads(text)
     kind = KINDS[d.pop("kind")]
     if kind is batch.Built:
         c = d["candidate"]
         d["candidate"] = Candidate(**{**c, "members": tuple(Member(**m) for m in c["members"]), "checks": tuple(c["checks"])})
-    line: Line | Measured = kind(**{k: tuple(v) if isinstance(v, list) else v for k, v in d.items()})
+    line: Line | Ours = kind(**{k: tuple(v) if isinstance(v, list) else v for k, v in d.items()})
     return line
 
 
@@ -169,13 +178,13 @@ def decode(text: str) -> Line | Measured:
 class File:
     path: Path
 
-    def every(self) -> list[Line | Measured]:
+    def every(self) -> list[Line | Ours]:
         return [decode(l) for l in self.path.read_text().splitlines()] if self.path.exists() else []
 
     def read(self) -> Sequence[Line]:
-        return [l for l in self.every() if not isinstance(l, Measured)]
+        return [l for l in self.every() if not isinstance(l, (Measured, Noted))]
 
-    def write(self, line: Line | Measured) -> None:
+    def write(self, line: Line | Ours) -> None:
         text = encode(line)
         assert decode(text) == line, "a line reads back as it was written"
         with self.path.open("a", encoding="utf-8") as f:
@@ -193,10 +202,13 @@ def measure(lines: Sequence[Line], landed_run: Callable[[str], float], own_run: 
     landings = [l for l in rest if isinstance(l, batch.Landing)]
     tests = sum(isinstance(l, batch.Testing) for l in rest)
     order = [n for n in formed.group if n in when]
+    ends = [l.at - formed.at for l in rest if isinstance(l, (batch.Landed, batch.Returned))]
+    runs = {n: own_run(n) for n in formed.group}
     clean = tests == 1 and len(landings) == 1 and set(when) == set(formed.group)
-    return Measured(formed.group, formed.at, tuple(when[n] for n in order), serially([own_run(n) for n in order]),
+    return Measured(formed.group, formed.at, tuple(when[n] for n in order), serially([runs[n] for n in order]),
+                    max(ends), serially(list(runs.values()))[-1],
                     any(isinstance(l, batch.Split) or isinstance(l, batch.Returned) and l.run != "" for l in rest), tests,
-                    max(when.values()) - landed_run(landings[0].run) if clean else None)
+                    max(ends) - landed_run(landings[0].run) if clean else None)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -387,7 +399,10 @@ class GitHub:
             integrate.git("push", "-q", "origin", f"{candidate.commit}:refs/heads/{self.branch(candidate)}")
             integrate.gh(["-X", "POST", f"repos/{self.repo}/pulls", "-f", f"title=Batch: {names(candidate.prs)}", "-f",
                           f"head={self.branch(candidate)}", "-f", "base=main", "-f", f"body={body(candidate)}"])
-        elif attempt > 1:
+            return
+        if own["state"] != "open" and not own.get("merged_at"):        # the same candidate again, after it had been given up
+            integrate.gh(["-X", "PATCH", f"repos/{self.repo}/pulls/{own['number']}", "-f", "state=open"])
+        if attempt > 1:
             run = integrate.newest_ci_run(self.repo, candidate.commit)
             r = integrate.gh([f"repos/{self.repo}/actions/runs/{run}"])
             if int(r["run_attempt"]) < attempt and r["status"] == "completed":
@@ -475,7 +490,9 @@ def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = 
         q.left = [n for n in q.left if n not in s.landed]
         now = time.time()
         try:
+            tell(q, hub, journal)
             if s.active is None and not s.pending:
+                hub.tidy()
                 if any(isinstance(l, batch.Formed) for l in lines) and len(measured(journal)) < sum(isinstance(l, batch.Formed) for l in lines):
                     journal.write(measure(lines, hub.run_seconds, hub.own_run))
                 if not settled(hub, s, now):
@@ -486,9 +503,11 @@ def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = 
                 if (outcome := next_one(q, hub, s, journal, params, now)) is not None:
                     return outcome
                 continue
-            before = len(lines)
+            if s.active is None:
+                hub.tidy()                       # what was given up is closed before anything new is made
             action = batch.advance(hub, journal, now, params, hub.joins)
-            after(q, hub, s, journal.read()[before:])
+            if isinstance(action, (batch.Merge, batch.Confirm)):
+                hub.landing = s.active.candidate.prs if s.active is not None else ()
             lost = 0
             if isinstance(action, (batch.Wait, batch.Test)):       # GitHub takes a moment to show a new run
                 time.sleep(q.poll)
@@ -531,7 +550,12 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     passed = frozenset(n for n in offer if record.overtakes_of(q.seen[n].events))
     f = batch.form(offer.values(), now, params, s.landed, s.passed | passed, hub.joins)
     outside = hub.outside(f) if over is None and isinstance(f, Form) and enough(offer.values(), f) else []
-    if over is None and isinstance(f, Form) and enough(offer.values(), f) and not any(record.overtakes_of(q.seen[n].events) for n in outside):
+    ages = {x.pr: (x.ready.timestamp(), x.pr) for x in hub.waiting if x.ready is not None}
+    # Whoever is older than the oldest member is the queue's own case: `choose` weighs what an overtake would cost it.
+    if over is None and isinstance(f, Form) and enough(offer.values(), f) and \
+            not any(n in s.passed or ages[n] < batch.age(f.members[0]) or record.overtakes_of(q.seen[n].events) for n in outside):
+        if over_these := sorted({*f.passed, *outside}, key=lambda n: ages[n]):       # what it costs them is written down (Q5)
+            q.overtake(record.Pick(f.members[0].pr, tuple(over_these), PASSING), hub.waiting)
         integrate.log(q.logpath, {"event": "batch", "members": [e.pr for e in f.members], "left_out": dict(f.left), "ready": len(offer)})
         journal.write(batch.Formed(now, tuple(e.pr for e in f.members), tuple(sorted({*f.passed, *outside}))))
         for e in f.members:
@@ -554,31 +578,39 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     return None
 
 
-def after(q: integrate.Queue, hub: GitHub, before: State, new: Sequence[Line]) -> None:
-    """What the changes' records and the batch's pull request are told of the lines just written."""
-    for l in new:
-        if isinstance(l, batch.Landed):
-            assert before.active is not None
-            prs = before.active.candidate.prs
-            hub.landing = prs
-            integrate.log(q.logpath, {"event": "landed", "pr": prs[0], "batch": list(prs), "merge": l.merge})
-            at = datetime.now(timezone.utc)
-            for n in prs:
+def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
+    """Writes in the changes' records what the landings did that the journal doesn't show as noted. Each entry is looked for
+    before it is written, so doing this again after a crash adds nothing."""
+    every, lines = journal.every(), journal.read()
+    noted = {l.key for l in every if isinstance(l, Noted)}
+    for i, l in enumerate(lines):
+        if not isinstance(l, batch.Landed) or l.key in noted:
+            continue
+        before = batch.fold(lines[:i])
+        assert before.active is not None
+        prs = before.active.candidate.prs
+        integrate.log(q.logpath, {"event": "landed", "pr": prs[0], "batch": list(prs), "merge": l.merge})
+        hub.waiting = q.look()
+        at = datetime.fromtimestamp(l.at, timezone.utc)
+        for n in prs:
+            if n not in q.seen:
+                q.load(n, "")
+            if not any(isinstance(e, record.Landed) for e in q.seen[n].events):
                 q.note(n, record.Landed(at, l.merge))
-            for n in sorted(before.passed - before.landed - set(prs) - set(itertools.chain(*before.pending))):
-                if n in {w.pr for w in hub.waiting} and not record.overtakes_of(q.seen[n].events):
-                    q.note(n, record.Overtaken(at, prs[0], "a batch that it didn't fit"))
-        elif isinstance(l, (batch.Split, batch.Returned, batch.Stale)):
-            hub.tidy()
+        formed = next(x for x in reversed(lines[:i]) if isinstance(x, batch.Formed))
+        for n in formed.passed:
+            if n in {w.pr for w in hub.waiting} and not record.overtakes_of(q.seen[n].events):
+                q.note(n, record.Overtaken(at, formed.group[0], PASSING))
+        journal.write(Noted(time.time(), l.key))
 
 
 def report(done: Sequence[Measured]) -> str:
-    out = ["| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | Each further member, s |", "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+    out = ["| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |", "| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |"]
     for m in done:
         def med(xs: tuple[float, ...]) -> str:
             return f"{statistics.median(xs) / 60:.0f}" if xs else "-"
         out.append(f"| {names(m.prs)}{' (red)' if m.red else ''} | {datetime.fromtimestamp(m.at, timezone.utc):%d %b %H:%M} | {med(m.seconds)} | "
-                   f"{med(m.alone)} | {'-' if m.oldest is None else f'{m.oldest / 60:.0f}'} | {m.tests} | {'-' if m.each is None else f'{m.each:.0f}'} |")
+                   f"{med(m.alone)} | {'-' if m.oldest is None else f'{m.oldest / 60:.0f}'} | {m.tests} | {m.whole / 60:.0f}, {m.serial / 60:.0f} | {'-' if m.each is None else f'{m.each:.0f}'} |")
     return "\n".join([*out, "", f"{len(done)} of {BATCHES} batches. " + (f"The pilot is over: {why}." if (why := ended(done)) else "It goes on.")])
 
 

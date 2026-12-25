@@ -49,12 +49,13 @@ def test_pure() -> None:
     assert not enough(five, form(*five, joins=lambda ms, e: "both touch x")), "nobody fits"
 
     # The stop rules.
-    def m(red: bool = False, around: float | None = 200.0, mine: float = 600.0) -> Measured:
-        return Measured((1, 2, 3, 4), 0.0, (mine,) * 4, (500.0, 1000.0, 1500.0, 2000.0), red, 1, around)
+    def m(red: bool = False, around: float | None = 200.0, whole: float = 600.0) -> Measured:
+        return Measured((1, 2, 3, 4), 0.0, (600.0,) * 4, (500.0, 1000.0, 1500.0, 2000.0), whole, 2000.0, red, 1, around)
     assert ended([]) is None and ended([m()] * 9) is None and ended([m()] * 10) == "all 10 batches are done"
     assert ended([m(red=True), m()]) is None and ended([m(red=True), m(), m(red=True)]) == "2 red batches"
     assert m(around=84.0 + 3 * 180).each == 180 and ended([m(around=84.0 + 3 * 180)]) is None and ended([m(around=84.0 + 3 * 181)]) is not None
-    assert ended([m(mine=1300.0), m(), m(mine=1300.0)]) is None and ended([m(), m(mine=1300.0), m(mine=1300.0)]) is not None
+    assert ended([m(whole=9000.0)] * 2) is None and ended([m(whole=2100.0)] * 3) == "3 batches took the queue 5 minutes longer than one at a time"
+    assert ended([m(whole=2100.0), m(whole=2100.0), m(whole=1800.0)]) is None, "the total counts, not one batch"
     assert serially([10.0, 20.0]) == (94.0, 198.0)
 
     # A red run. The text is the one of run 51736646315, job "self-test (d)".
@@ -73,7 +74,7 @@ def test_pure() -> None:
     clean: list[Line] = [batch.Formed(0.0, (1, 2, 3, 4), (9,)), batch.Built(5.0, c), batch.Testing(10.0, c.key, 1), batch.Landing(700.0, c.key, "7"),
                          batch.Landed(710.0, c.key, "m")]
     got = measure(clean, lambda r: 600.0, lambda n: 500.0)
-    assert got == Measured((1, 2, 3, 4), 0.0, (710.0,) * 4, serially([500.0] * 4), False, 1, 110.0) and not got.slower
+    assert got == Measured((1, 2, 3, 4), 0.0, (710.0,) * 4, serially([500.0] * 4), 710.0, 4 * 584.0, False, 1, 110.0)
     older, younger = candidate(1, 2), candidate(3)
     split: list[Line] = [*clean[:3], batch.Split(600.0, c.key, "7", "audit"), batch.Built(601.0, older), batch.Testing(602.0, older.key, 1),
                          batch.Landing(1200.0, older.key, "8"), batch.Landed(1210.0, older.key, "m"), batch.Built(1211.0, candidate(3, 4)),
@@ -84,9 +85,10 @@ def test_pure() -> None:
     assert state.active is None and not state.pending and state.landed == {1, 2, 4} and state.returned == {(3, "h3")}
     got = measure(split, lambda r: 600.0, lambda n: 500.0)
     assert got.red and got.tests == 5 and got.seconds == (1210.0, 1210.0, 3010.0) and got.around is None and got.each is None
+    assert (got.whole, got.serial) == (3010.0, 4 * 584.0), "the one that went back counts too"
     with tempfile.TemporaryDirectory() as d:
         journal = File(Path(d) / "j")
-        others: list[Line | Measured] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got]
+        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k")]
         for line in [*split, *others]:
             journal.path.write_text("") if line is split[0] else None
             with journal.path.open("a") as f:
@@ -164,6 +166,7 @@ class Site:
 
     def show(self, p: Pull) -> dict[str, Any]:
         return {"number": p.number, "title": p.title, "state": p.state, "merged": p.merge is not None, "merge_commit_sha": p.merge,
+                "merged_at": None if p.merge is None else "2026-12-25T00:00:00Z",
                 "head": {"sha": p.head, "ref": p.ref, "label": f"o:{p.ref}"}}
 
     def gh(self, args: list[str]) -> Any:
@@ -179,7 +182,10 @@ class Site:
             self.runs[int(m[1])] = (commit, attempt + 1)
             return {}
         if how == "PATCH" and (m := re.fullmatch(r"pulls/(\d+)", path)):
-            self.pulls[int(m[1])].state = fields["state"]
+            p = self.pulls[int(m[1])]
+            if fields["state"] == "open" and p.state == "closed":
+                self.runs[len(self.runs) + 1] = (p.head, 1)            # GitHub runs the checks of a pull request that is opened again
+            p.state = fields["state"]
             return {}
         if how == "PUT" and (m := re.fullmatch(r"pulls/(\d+)/merge", path)):
             return self.merge(self.pulls[int(m[1])], fields)
@@ -231,6 +237,7 @@ class Line_(integrate.Queue):
     """The queue with its look at GitHub replaced: every open change is ready, the lower number the older."""
     site: Site
     alone: list[int]
+    doubt: set[int]                    # changes that aren't confirmed the next time, once a batch is in test
 
     def look(self) -> list[record.Waiting]:
         integrate.git("fetch", "-q", "origin", "main")
@@ -242,7 +249,9 @@ class Line_(integrate.Queue):
         return out
 
     def confirmed(self, number: int) -> bool:
-        return True
+        lost = number in self.doubt and bool(self.site.runs)
+        self.doubt -= {number} if lost else set()
+        return not lost
 
     def note(self, number: int, *new: record.Event) -> None:
         self.seen[number].events += new
@@ -273,7 +282,7 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
             site.git("push", "-q", "origin", f"HEAD:refs/heads/c{n}")
             assert site.open(f"c{n}", f"change {n}").number == n
         q = Line_("o/r", poll=0.0)
-        q.site, q.alone = site, []
+        q.site, q.alone, q.doubt = site, [], set()
 
         def integrate_one(q_: integrate.Queue, number: int) -> tuple[integrate.Outcome, str]:
             q.alone.append(number)
@@ -294,6 +303,14 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
 
 class Crash(BaseException):
     pass
+
+
+def crash_when(now: Callable[[], bool], really: Callable[..., Any]) -> Callable[..., Any]:
+    def f(*a: Any) -> Any:
+        if now():
+            raise Crash
+        return really(*a)
+    return f
 
 
 def crash_at(attempt: int, really: Callable[[GitHub, Candidate, int], None]) -> Callable[[GitHub, Candidate, int], None]:
@@ -371,16 +388,36 @@ def test_landings() -> None:
         code, err = go(q, journal, [1, 2, 3, 4])
         assert code == 1 and "#2 landed, and GitHub doesn't show it" in err, err
 
-    # An older ready change that this run may not land is passed once, on record; the second time there is no batch.
+    # The process ends between a landing and its notes. A restart writes them once, so that nobody is passed twice.
+    for at in ("look", "note"):
+        site = Site()
+        with world(site, agda(*range(1, 10))) as (q, journal):
+            with mock.patch.object(Line_, at, crash_when(lambda: bool(site.merges), getattr(Line_, at))), contextlib.suppress(Crash):
+                go(q, journal, [1, *range(3, 10)])
+            assert len(site.merges) == 1 and not record.overtakes_of(q.seen[2].events)
+            go(q, journal, [1, *range(3, 10)])
+            assert tested(journal) == [(1, 3, 4, 5)] and len(record.overtakes_of(q.seen[2].events)) == 1
+            assert [sum(isinstance(e, record.Landed) for e in q.seen[n].events) for n in (1, 3, 4, 5)] == [1, 1, 1, 1]
+
+    # A member isn't confirmed for one look: the batch is given up, and the same one is made again.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        q.doubt = {2}
+        assert go(q, journal, [1, 2, 3, 4]) == (0, ""), journal.every()
+        assert len(site.merges) == 1 and any(isinstance(l, batch.Stale) for l in journal.read())
+
+    # An older ready change that this run may not land is passed once, on record; the second time there is no batch. If it is older
+    # than every member there is none either: `choose` weighs that overtake.
     site = Site()
     with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
-        assert go(q, journal, [2, 3, 4, 5]) == (0, "") and tested(journal) == [(2, 3, 4, 5)]
-        assert len(record.overtakes_of(q.seen[1].events)) == 1
-    site = Site()
-    with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
-        q.seen[1] = integrate.Seen(site.pulls[1].head, None, (record.Overtaken(START, 9, None),), ())
-        go(q, journal, [2, 3, 4, 5])
-        assert not tested(journal), "as Queue.choose would refuse it"
+        assert go(q, journal, [1, 3, 4, 5]) == (0, "") and tested(journal) == [(1, 3, 4, 5)]
+        assert [type(e).__name__ for e in q.seen[2].events] == ["OvertakeCost", "Overtaken"]
+    for before, mine in (((record.Overtaken(START, 9, None),), [1, 3, 4, 5]), ((), [2, 3, 4, 5])):
+        site = Site()
+        with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+            q.seen[2 if before else 1] = integrate.Seen(site.pulls[2 if before else 1].head, None, before, ())
+            go(q, journal, mine)
+            assert not tested(journal), "it is left to Queue.choose"
 
     # The answer to the merge request is lost: it is looked up, and not asked for again.
     site = Site(lose=1)
@@ -410,6 +447,7 @@ def test_landings() -> None:
         assert got == (0, ""), got
         assert q.alone[0] == 1 and tested(journal) == [(2, 4)], (q.alone, tested(journal))
         overtaken = [n for n in mixed if any(isinstance(e, record.Overtaken) for e in q.seen[n].events)]
+        assert [type(e).__name__ for e in q.seen[3].events][:2] == ["OvertakeCost", "Overtaken"]
         assert overtaken == [3], "written in the record of the older change that was passed"
 
     # An older change that was passed once already isn't passed again.
@@ -425,7 +463,7 @@ def test_landings() -> None:
         with mock.patch.object(main_checks, "red_text", lambda states: "main is red"):
             assert go(q, journal, [1, 2, 3, 4])[0] == 1 and not journal.every() and not q.alone
         for _ in range(2):
-            journal.write(Measured((8, 9), 0.0, (), (), True, 3, None))
+            journal.write(Measured((8, 9), 0.0, (), (), 1.0, 2.0, True, 3, None))
         assert go(q, journal, [1, 2, 3, 4]) == (0, "") and not tested(journal) and q.alone == [1, 2, 3, 4], "the pilot is over"
 
 
