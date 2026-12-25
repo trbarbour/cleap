@@ -10,10 +10,10 @@ and [briefs](doc/TASK-LEAN-AFTER-588.md). Start unclaimed M33, M34 and
 REP28 locally. Stagger submissions and reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-The CA14 and CA16 release checkpoint has cleared. Prioritise ready earlier
-work. Preserve CA15 dependencies and check local ownership. Offer unclaimed
-CA17A–C in up to three new local slots under the [Agda plan](doc/STREAMS.md#agda-after-the-shared-changes)
-and [handoff rules](doc/TASK-AGDA-ROUNDS.md#dispatch). The roots job is active.
+CA14C has landed and been reviewed. Check local ownership and grouped
+landings. Fill up to four total Agda study slots with unclaimed CA15A
+and CA18A–C first under the [Agda plan](doc/STREAMS.md#agda-after-ca17)
+and [dispatch rules](doc/TASK-AGDA-CA18.md#dispatch). Start locally at #621.
 Include each study's own inventory. Coordinate submissions across streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
