@@ -29,11 +29,10 @@ from typing import Any, Final, Literal
 
 HERE: Final = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "i27"), str(HERE.parent)]
-import batch            # noqa: E402
 import change_routes    # noqa: E402
 import integrate        # noqa: E402
 import pair             # noqa: E402
-from batch import Candidate, Entry, Params   # noqa: E402
+from batch import Candidate, Entry, Merged, Params, Refused   # noqa: E402
 from model import Host, drive, judge         # noqa: E402
 
 ROOT: Final = str(HERE.parents[1])
@@ -242,6 +241,13 @@ class Recorded(Host):
 
     first: dict[int, float] = field(default_factory=dict)       # when each change landed, up to move `counted`
     counted: int = 0
+    lags: tuple[float, ...] = ()
+
+    def merge(self, candidate: Candidate, expected_base: str) -> Merged | Refused:
+        """With an alarm for each lag at once, or the clock could go past the moment when a dependant can be chosen."""
+        answer = super().merge(candidate, expected_base)
+        self.runs.update({(f"lag {len(self.moves)} {lag}", 0): self.now + lag for lag in self.lags})
+        return answer
 
     def entries(self) -> dict[int, Entry]:
         for m in self.moves[self.counted:]:
@@ -280,8 +286,8 @@ def replay(rules: Rules, cost: Cost = Cost(), red: frozenset[int] = frozenset(),
     host = Recorded(lambda t: bool(t & red) or any(c <= t for c in clash), arrivals, minutes, items=items, stacks=rules.stacks)
     # A change that can be chosen later than it was ready has no event of its own in the host's clock: these are the times.
     host.runs.update({(f"alarm {k}", 0): t for k, t in enumerate(sorted({i.word for i in items.values()}))})
-    lags = sorted({i.lag for i in items.values() if i.needs and i.lag})
-    journal = drive_with_lags(host, Params(rules.size, rules.wait, 0), joins, lags)
+    host.lags = tuple(sorted({i.lag for i in items.values() if i.needs and i.lag}))
+    journal = drive(host, Params(rules.size, rules.wait, 0), joins)
     judge(host, journal)
     landed: dict[int, float] = {}
     for m in host.moves:
@@ -289,19 +295,6 @@ def replay(rules: Rules, cost: Cost = Cost(), red: frozenset[int] = frozenset(),
             landed[n] = m.at
     runs = [[items[n] for n in t] for t in host.tests]
     return Result(landed, tuple(host.tests), sum(sum(cost.seconds(t)) for t in runs), sum(map(cost.runner, runs)))
-
-
-def drive_with_lags(host: Recorded, params: Params, joins: batch.Joins, lags: list[float]) -> Any:
-    """As model.drive, with an alarm for each lag after each landing."""
-    journal = None
-    while True:
-        known = len(host.moves)
-        journal = drive(host, params, joins, journal)
-        for k, m in enumerate(host.moves):
-            for lag in lags:
-                host.runs.setdefault((f"lag {k} {lag}", 0), m.at + lag)
-        if len(host.moves) == known:
-            return journal
 
 
 # ---------------------------------------------------------------------------------------------------------------

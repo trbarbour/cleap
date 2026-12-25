@@ -9,12 +9,15 @@ import sys
 import tempfile
 import time
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import batch       # noqa: E402
+import change_routes   # noqa: E402
 import integrate   # noqa: E402
+import replay      # noqa: E402
 from batch import Entry, Params, Split, Returned, Halted, Stale, Landed, NotMerged, Resumed   # noqa: E402
 from model import Host, Memory, drive, entry, fails_alone, judge, never, renewed   # noqa: E402
 
@@ -211,6 +214,44 @@ def test_stale() -> None:
             s = batch.fold(j.lines)
             want = {A, D} | ({C} if name != "withdrawn" else set())
             assert s.landed - {C} == want - {C} and (name == "withdrawn" or C in s.landed), (name, when, s)
+
+
+def test_rules_change() -> None:
+    """The same heads under new rules are another candidate: it gets a run of its own, though its commit is the same."""
+    h, j = Host(fails_alone(()), eight()), Memory()
+    while not h.tests:
+        batch.advance(h, j, h.now, P8, never)
+    h.now, h.policy = 300.0, "p2"
+    judge(h, drive(h, P8, journal=j))
+    built = [x.candidate for x in j.lines if isinstance(x, batch.Built)]
+    assert len(built) == 2 and built[0].commit == built[1].commit and built[0].key != built[1].key
+    assert tested(h) == ["ABCDEFGH"] * 2 and [m.at for m in h.moves] == [900.0], "not on the first run's evidence, nor at its time"
+
+
+def test_new_head_new_class() -> None:
+    """A member gets a head that may only be tested alone, or that no longer fits: it leaves the group, whoever it is."""
+    clash: Callable[[tuple[Entry, ...], Entry], str | None] = lambda ms, e: "overlap" if e.head.endswith("'") else None
+    for pr, alone, joins, want in ((B, "workflow", never, ["ABCD", "ACD", "B"]), (A, "workflow", never, ["ABCD", "A", "BCD"]),
+                                   (B, None, clash, ["ABCD", "ACD", "B"])):
+        h, j = Host(fails_alone(()), tuple(entry(n) for n in range(1, 5))), Memory()
+        while not h.tests:
+            batch.advance(h, j, h.now, Params(4, 0), joins)
+        h.changed[pr] = replace(renewed(entry(pr), 1.0), alone=alone)
+        h.now = 1.0
+        judge(h, drive(h, Params(4, 0), joins, j))
+        # A is the oldest of its group: it is built alone first, and the others go back to the queue.
+        assert tested(h) == want, tested(h)
+
+
+def test_lag() -> None:
+    """A dependant that can be chosen 30 s after a landing is chosen then, and not at the next arrival."""
+    def item(pr: int, word: float, needs: frozenset[int] = frozenset(), lag: float = 0.0) -> replay.Item:
+        return replay.Item(pr, "", change_routes.Suites(True, False), f"h{pr}", "", frozenset(), word, word, needs, lag, 0, 0, 60, 0, 0, 0)
+    items = {i.pr: i for i in (item(1, 0), item(2, 0, frozenset({1}), 30.0), item(3, 1000.0))}
+    h = replay.Recorded(fails_alone(()), tuple(Entry(i.pr, i.head, "r", i.ready, i.needs) for i in items.values()), lambda c: 1.0, items=items, lags=(30.0,))
+    h.runs["alarm", 0] = 1000.0
+    judge(h, drive(h, Params(1, 0)))
+    assert [m.at for m in h.moves] == [60.0, 150.0, 1060.0]
 
 
 def test_race() -> None:

@@ -73,7 +73,7 @@ class Host:
     changed: dict[int, Entry] = field(default_factory=dict)
     slow: frozenset[int] = frozenset()   # landed, and never shown as merged
     trees: dict[str, frozenset[int]] = field(default_factory=lambda: {"m0": frozenset()})
-    runs: dict[tuple[str, int], float] = field(default_factory=dict)     # (commit, attempt): when it ends
+    runs: dict[tuple[str, int], float] = field(default_factory=dict)     # (candidate, attempt): when it ends
     moves: list[Move] = field(default_factory=list)
     tests: list[tuple[int, ...]] = field(default_factory=list)
     crash_at: int | None = None
@@ -92,7 +92,7 @@ class Host:
         landed_as = None
         if active is not None:
             c = active.candidate
-            end = self.runs.get((c.commit, active.attempt))
+            end = self.runs.get((c.key, active.attempt))
             if end is not None:
                 verdict = self.verdict(c, active.attempt) if end <= self.now else Verdict("running")
             landed_as = next((m.after for m in self.moves if m.candidate == c.key), None)
@@ -118,8 +118,8 @@ class Host:
 
     def test(self, candidate: Candidate, attempt: int) -> None:
         self.tick()
-        if (candidate.commit, attempt) not in self.runs:       # asked twice, run once
-            self.runs[candidate.commit, attempt] = self.now + 60 * self.minutes(candidate)
+        if (candidate.key, attempt) not in self.runs:          # asked twice, run once
+            self.runs[candidate.key, attempt] = self.now + 60 * self.minutes(candidate)
             self.tests.append(candidate.prs)
         self.tick()
 
@@ -182,8 +182,8 @@ def judge(host: Host, j: Memory, foreign: bool = False) -> None:
         if host.pinned:
             assert m.before == c.base and m.after == c.commit, "a move from the tested base to the tested commit"
             assert not host.faulty(host.trees[c.commit]), "a tree whose checks fail is on main"
-        runs = [k for (commit, k), end in host.runs.items() if commit == c.commit and end <= m.at]
-        assert any(host.verdict(c, k).kind == "green" for k in runs), "a green run of this very commit, before the move"
+        runs = [k for (key, k), end in host.runs.items() if key == c.key and end <= m.at]
+        assert any(host.verdict(c, k).kind == "green" for k in runs), "a green run of this very candidate, before the move"
         seen += c.prs
     assert len(seen) == len(set(seen)), "a change is on main once"
     assert s.landed <= set(seen)

@@ -432,9 +432,12 @@ def decide(s: State, w: World, now: float, params: Params, joins: Joins) -> Acti
             members: list[Entry] = []
             for n in s.pending[0]:                       # no new arrivals; a dependant goes only behind what it needs
                 e = offer.get(n)
-                if e is not None and e.needs <= have:
-                    members.append(e)
-                    have.add(n)
+                if e is None or not e.needs <= have or members and (e.alone is not None or joins(tuple(members), e) is not None):
+                    continue                             # an entry with a new head is judged as a new one: it goes back to the queue
+                members.append(e)
+                have.add(n)
+                if e.alone is not None:
+                    break
             return Build(tuple(members)) if members else Skip()
         f = form(offered(s, w).values(), now, params, s.landed, s.passed, joins)
         return Wait(None) if f is None else Wait(f.until) if isinstance(f, Fill) else Start(f)

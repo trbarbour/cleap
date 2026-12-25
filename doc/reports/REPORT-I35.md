@@ -8,7 +8,7 @@ Offline only. The queue, CI, the routing, the protection and the integration rul
 
 **In a busy round batches would help a great deal, but the way to land them safely on GitHub isn't shown yet. I recommend to keep landing one change at a time for now, and to authorise the hosted rehearsal of the appendix. Tim decides.**
 
-- **Batches do form, when many changes wait.** The round of 24 December, 45 changes with up to 22 ready at once, was replayed. Batches of changes with no file in common, Lean and Agda together, cut the median wait from 147 minutes to 46, and the runs from 45 to 23. (As recorded, one at a time, it was 137.) A size of 4 gives nearly all of it: 53 minutes.
+- **Batches do form, when many changes wait.** The round of 24 December, 45 changes with up to 22 ready at once, was replayed. Batches of changes with no file in common, Lean and Agda together, cut the median wait from 147 minutes to 45, and the runs from 45 to 23. (As recorded, one at a time, it was 137.) A size of 4 gives nearly all of it: 51 minutes.
 - **Under the rules of step I8 none forms**, again: 0 of 535 pairs that were ready together. So the gain rests on rules that Tim would have to change (section 1).
 - **It pays only while few changes fail on the newer `main`.** Of 44 refreshed heads in this round none did, though one change (#528) had to be mended before its turn; in the days before it was 2 of 68 (`REPORT-I27.md`). At 5% the replay still saves about a third of the median wait, at 10% nothing.
 - **An idle queue gains nothing**, and there a wait of 5 minutes for company costs 5 minutes.
@@ -27,10 +27,10 @@ Offline only. The queue, CI, the routing, the protection and the integration rul
 | as it was | 45 | 1.0 | 1×45 | 137 / 268 / 278 | 9 | 5.4 | 27 |
 | one at a time | 45 | 1.0 | 1×45 | 147 / 260 / 281 | 8 | 5.4 | 27 |
 | I8 as written: two Lean changes | 45 | 1.0 | 1×45 | 147 / 260 / 281 | 8 | 5.4 | 27 |
-| no common file, Agda changes only | 28 | 1.6 | 8×1, 6×2, 1×25 | 84 / 133 / 276 | 12 | 7.4 | 15 |
-| no common file, Lean with Lean and Agda with Agda | 27 | 1.7 | 8×1, 6×1, 5×1, 2×2, 1×22 | 67 / 122 / 276 | 12 | 7.6 | 15 |
-| no common file | 23 | 2.0 | 7×1, 6×1, 5×1, 4×1, 3×1, 2×2, 1×16 | 46 / 77 / 255 | 21 | 8.8 | 17 |
-| ... but for the shared lists | 20 | 2.2 | 8×1, 7×1, 6×1, 4×1, 3×2, 1×14 | 46 / 77 / 255 | 21 | 9.4 | 15 |
+| no common file, Agda changes only | 28 | 1.6 | 8×1, 6×2, 1×25 | 84 / 130 / 137 | 12 | 7.4 | 15 |
+| no common file, Lean with Lean and Agda with Agda | 27 | 1.7 | 8×1, 6×1, 5×1, 2×2, 1×22 | 67 / 118 / 128 | 12 | 7.6 | 15 |
+| no common file | 23 | 2.0 | 7×1, 6×1, 5×1, 4×1, 3×1, 2×2, 1×16 | 45 / 76 / 80 | 22 | 8.8 | 17 |
+| ... but for the shared lists | 20 | 2.2 | 8×1, 7×1, 6×1, 4×1, 3×2, 1×14 | 43 / 67 / 77 | 24 | 9.4 | 15 |
 | ... and stacks in one batch | 19 | 2.4 | 8×1, 7×1, 6×1, 4×2, 3×1, 1×13 | 42 / 62 / 71 | 25 | 9.7 | 14 |
 | ... and entries in the audit's lists | 16 | 2.8 | 8×1, 6×2, 4×1, 3×3, 2×3, 1×6 | 37 / 58 / 60 | 30 | 10.6 | 15 |
 | bound: whatever git merges | 17 | 2.6 | 6×3, 5×1, 4×1, 3×1, 2×4, 1×7 | 35 / 47 / 52 | 40 | 10.4 | 15 |
@@ -44,9 +44,9 @@ What each relaxation buys:
 | None (I8) | 147 | |
 | Agda changes may share a run | 84 | I8 left Agda out, as having no Lean build to share |
 | Like with like; and a study's own new directory under `scripts/` no longer keeps its change out | 67 | The exception that `REPORT-I27.md` proposed (`own_directories`) |
-| Lean and Agda together | **46** | What was declined on 24 December for two, now for more |
-| Members may add to the same shared lists | 46 | No shorter wait in this round, three runs fewer |
-| A change may stand behind the one it was built on | 42 | The longest wait falls from 255 to 71 |
+| Lean and Agda together | **45** | What was declined on 24 December for two, now for more |
+| Members may add to the same shared lists | 43 | Little in this round: 2 minutes, three runs fewer |
+| A change may stand behind the one it was built on | 42 | The longest wait falls from 77 to 71 |
 | Members may add entries to `Audit/Library.lean` and `Audit/Registration.lean` | 37 | These files are audit policy. **I don't recommend it** for 5 minutes |
 | Whatever git merges, near-root and workflow changes included, no wait | 35 | A bound, not a proposal |
 
@@ -54,7 +54,7 @@ The largest steps need no shared file at all. "No common file" is the smallest u
 
 **Why I8 and I27 saw nothing or little.** I8 asked for two *Lean* changes. Of the 535 pairs that were ready together here, 187 aren't that. In 346 others one change belongs to a class that I8 excludes, and the last two share a generated list. I27 asked for one Lean and one Agda change, in a round of 18, so two Agda changes never counted. Neither had 22 changes waiting at once. Readiness matters and not neighbourhood: 455 of this round's 990 pairs were never ready together.
 
-**Tested alone** under "no common file" are 11 changes: 7 touch the audit's files, 2 change the workflow, 1 the Agda check, and 1 is near the root (#524, 299 modules). The 255 minutes at the end of the line are those of changes that were built on one another and could only go one by one.
+**Tested alone** under "no common file" are 11 changes: 7 touch the audit's files, 2 change the workflow, 1 the Agda check, and 1 is near the root (#524, 299 modules).
 
 ### 1.2 The batches really merged
 
@@ -96,7 +96,7 @@ A generated list that the program rewrites is text that no member's reviewer has
 | --- | --- | --- |
 | Idle | an entry can go, and the batch is full or the oldest entry's deadline has passed | form a batch, freeze its order |
 | | an entry can go, neither of these | wait for the deadline: the oldest entry's readiness plus the limit |
-| A group is pending | `main` is green and the last landing is reconciled | build it on the current `main`, without what was withdrawn or lacks what it needs |
+| A group is pending | `main` is green and the last landing is reconciled | build it on the current `main`, without what was withdrawn, lacks what it needs, or with a new head no longer fits |
 | Built | nothing changed | announce and start one run |
 | Before the merge, at any time | `main`, a head, a review, a readiness or the rules changed | give the candidate up, build the group again |
 | Tested | green, every named check, this very commit | announce, merge once |
@@ -113,7 +113,7 @@ A generated list that the program rewrites is text that no member's reviewer has
 
 **Bound.** A batch of n is a binary tree with at most n leaves, in which every inner node has two children. So there are at most 2n − 1 tests if nothing goes stale and nothing is retried. Work from stale candidates comes on top.
 
-**Tests.** `scripts/i35/test_batch.py`, 18 tests in about 7 seconds. After every history a judge checks that each move of `main` goes from the tested base to the tested commit after a green run, that each change is on `main` once, and that none is lost.
+**Tests.** `scripts/i35/test_batch.py`, 21 tests in about 7 seconds. After every history a judge checks that each move of `main` goes from the tested base to the tested commit after a green run, that each change is on `main` once, and that none is lost.
 
 | The brief asks for | Test | Result |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ A generated list that the program rewrites is text that no member's reviewer has
 | A and B fail only together | `test_interactions` | A lands, B fails on the new base. All 1,024 combinations of clashing pairs and single faults on four changes: `main` is never faulty, and nothing is returned that would pass there |
 | B hides A's fault | `test_masked` | **it lands, and no evidence shows it** (below) |
 | Odd sizes, several failures, dependants | `test_odd_and_dependent` | a dependant is never tested without what it needs, and keeps its age |
-| Stale green, changed review | `test_stale`, `test_evidence` | five kinds of change, before every step: never a landing on old evidence |
+| Stale green, changed review | `test_stale`, `test_evidence`, `test_rules_change`, `test_new_head_new_class` | five kinds of change, before every step: never a landing on old evidence. A member whose new head may only go alone, or no longer fits, leaves its group |
 | A change during the merge request | `test_race` | another landing is shut out if the host pins the base, **not** if it pins only the head, as GitHub does; a withdrawn review by neither |
 | Lost answer, red `main`, conflict | `test_crashes`, `test_red_and_reconciled`, `test_conflict` | as in the table above |
 
@@ -253,7 +253,7 @@ GitHub's merge queue would in addition need `merge_group` in `ci.yml`, which lis
 
 ### 4.1 The recorded round, varied
 
-These lines use the widest rule of 1.1. With "no common file" the median is 74, 59, 53 and 46 minutes for sizes 2, 3, 4 and 8.
+These lines use the widest rule of 1.1. With "no common file" the median is 74, 59, 51 and 45 minutes for sizes 2, 3, 4 and 8.
 
 | Size and wait (rule: all relaxations) |  Runs | Changes for each | Batches (size×number) | Wait: median / 95% / longest | Within 45 | Landed per busy hour | Runner min each |
 |---|---:|---:|---|---|---:|---:|---:|
@@ -386,7 +386,7 @@ Early builds, which a batch would need anew; `main`'s own runs, one for each bat
 
 | Command | Result |
 | --- | --- |
-| `scripts/i35/run.sh` | the suite, without network or credentials: 18 tests, 33 landing tests, the tables of 4.2; about a minute |
+| `scripts/i35/run.sh` | the suite, without network or credentials: 21 tests, 33 landing tests, the tables of 4.2; about a minute |
 | `scripts/i35/run.sh --round` | sections 1 and 4.1 too, in a full clone with `lake`; six minutes more |
 | `scripts/i35/model.py` | a sample journal: eight changes, the sixth fails |
 | `scripts/i35/landing.py` | the table of races in 3.2 |
