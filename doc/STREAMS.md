@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-526) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-554) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | [Two local tasks and four reserves](#agda-during-the-ca13-backlog) from #528. Prioritise existing reviews and integration. Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Keep strict as the reference. Tim decides the default, adoption and changes of pin or host. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -23,13 +23,17 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Lean after #554
+
+Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-LEAN-AFTER-554.md). This supersedes earlier Lean dispatch instructions. Check unpublished assignments with the coordinator. Preserve existing owners, especially I33–I35 and #558. Start REP23, M28 and REP25 independently on the fixed main. REP24, M29 and I37 are also available. I36 waits for #557. M27 and REP22 have landed prerequisites. Check #543 before REP21. Keep submissions staggered and the existing serial procedure intact. No hosted rehearsal is assigned.
+
 ## I35 bounded batching
 
-[Investigate bounded batching with recursive subdivision and atomic GitHub landings](TASK-I35.md). Start now in one separate offline worktree. Coordinate with I34 on measurements across Lean and Agda. No pending PR is required. Compare the parked I8 trial with batches of up to eight, a five-minute fill limit and one active landing batch. These are experiment settings only. Tim decides any hosted trial or adoption. Keep the existing single-PR procedure, checks and branch protections unchanged.
+[Investigate bounded batching with recursive subdivision and atomic GitHub landings](TASK-I35.md). The offline report is in #557. Keep it with its owner. Coordinate with I34 on measurements across Lean and Agda. No pending PR is required. Compare the parked I8 trial with batches of up to eight, a five-minute fill limit and one active landing batch. These are experiment settings only. Tim decides any hosted trial or adoption. Keep the existing single-PR procedure, checks and branch protections unchanged.
 
 ## Lean after #526
 
-Read [the review](REVIEW-LEAN-AFTER-526.md) and [briefs and start conditions](TASK-LEAN-AFTER-526.md). All ten #526 tasks have PRs. Leave their integration and fixes with the owners. Start I34 and M26 locally if spare capacity exists. Pace submissions by measured integration cost. I32, V35 and REP20 are independent. M27, REP21, REP22 and I33 wait for their named dependencies. This schedule supersedes earlier Lean start instructions.
+Read [the review](REVIEW-LEAN-AFTER-526.md) and [briefs and start conditions](TASK-LEAN-AFTER-526.md). All ten #526 tasks have PRs. Leave their integration and fixes with the owners. See [current dispatch](#lean-after-554) before resuming any assignment.
 
 ## Lean work alongside #501
 
