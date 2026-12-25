@@ -100,7 +100,8 @@ theorem reaches_yes {us : List Nat} (h : reaches ρ e us q = true) : Yes ρ e q 
 inductive Miss where
   /-- The command has no certificate and no result. `exact`: it says that none of its rules applies. -/
   | table (exact : Bool)
-  /-- An elimination came to its end: no multipliers of the rows it read pass the check. -/
+  /-- An elimination came to its end, or no pair of at most two guards passes. For the guards this says that no
+  multipliers pass (`elimAny_ended`). For the rows with a value's equation that isn't proved here. -/
   | noSum
   /-- An elimination met this limit. -/
   | elim (limit : M14Find.Limit)
@@ -247,14 +248,27 @@ theorem elim_never_yes (b : M14Find.Budget) : ∀ q : Ask a, (elim b ρ e q).ans
           · exact no?_answer
           · exact fun h => (nomatch h)
 
-/-- **What the end of the elimination on the guards says**: no multipliers at all are a certificate of the rule `freeN`. -/
-theorem elimAny_ended {b : M14Find.Budget} (h : M24Early.Reply.ended (guardSum b ρ e) = true) (ls : List Int) :
+/-- **What the miss `noSum` on the guards says**: no multipliers at all are a certificate of the rule `freeN`. With at most two guards the pairs show it,
+and otherwise the end of the elimination. -/
+theorem elimAny_ended {b : M14Find.Budget} {q : Ask a} (h : elimAny b ρ e q = .miss [.noSum]) (ls : List Int) :
     checkX (.freeN (chainLen e) ls) ρ e = false := by
   rw [Cleap.Bridge.AbsCases.checkX_freeN]
-  unfold guardSum at h
-  cases hp : peel (chainLen e) e with
-  | none => rfl
-  | some body => rw [hp] at h; exact (M27Both.finder_spec b _ ρ _).2.2.2.2 h ls
+  unfold elimAny at h
+  dsimp only at h
+  split at h
+  · unfold no? at h; split at h <;> cases h
+  · rename_i hv
+    unfold guardSum at h hv
+    cases hp : peel (chainLen e) e with
+    | none => rfl
+    | some body =>
+      rw [hp] at h hv
+      dsimp only at h hv ⊢
+      cases hr : M14Find.answer (M27Both.finder b) (chainLen e) (rowsOf (chainLen e) ρ (leadAtoms body)) with
+      | pair | sum => rw [hr] at hv; cases hv
+      | stopped => rw [hr] at h; cases h
+      | twoRows => exact M14Find.answer_twoRows hr ls
+      | noSum => exact (M27Both.finder_spec b _ ρ _).2.2.2.2 (by rw [hr]; rfl) ls
 
 /-! ## The finder of step M30 -/
 

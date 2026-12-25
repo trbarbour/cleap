@@ -68,7 +68,7 @@ class Request(NamedTuple):
 
 class Recipe(NamedTuple):
     seed: int
-    count: int
+    drawn: int
     unknowns: tuple[int, int]
     equations: tuple[int, int]
     inequalities: tuple[int, int]
@@ -87,7 +87,7 @@ RECIPES = {
 def systems(name: str) -> Iterator[tuple[int, list[Guard]]]:
     r = RECIPES[name]
     rnd = random.Random(r.seed)
-    for _ in range(r.count):
+    for _ in range(r.drawn):
         n = rnd.randint(*r.unknowns)
         kinds = [True] * rnd.randint(*r.equations) + [False] * rnd.randint(*r.inequalities)
         rnd.shuffle(kinds)

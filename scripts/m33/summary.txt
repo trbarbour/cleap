@@ -1,0 +1,302 @@
+32852 pieces of evidence hold, worked out without Lean
+
+== client: 216 requests, 148 inside the grammar; other rows: ['Bridge.M1Client.bounded(⊥) any', 'Bridge.M1Client.bounded(⊥) 0']
+  table  no     105  rule valueGuard: 22, rule letFree: 17, rule guardsClash: 17, rule outsideImage: 14, rule fibreCover: 11, rule alternatives: 9, guards: 5, rule valueClash: 3, rule guardProjAtom: 3, rule parity: 2, rule letCases: 1, rule guardAtom: 1
+  table  yes     73  result: 73
+  table  open    38  no certificate: 21, no rule applies: 17
+  elim   no      88  guards: 51, equation: 37
+  elim   open   128  no sum: 58, no sum, unread: 56, no sum, no sum: 14
+  bound  no      99  derivation: 88, rounded: 11
+  bound  yes     57  point: 57
+  bound  open    60  refused: 60
+  (table, elim, bound): no/no/no: 65; yes/open/yes: 56; no/open/open: 33; open/no/no: 23; yes/open/open: 17; open/open/open: 10; no/open/no: 7; open/open/no: 4; open/open/yes: 1
+  elim answers and bound not: 0
+  bound answers and elim not: 68
+  table answers and elim and bound not: 50
+  today's command has no answer: 38, inside the grammar 27; of these answered by {'elim': 23, 'bound': 28, 'elim-bound': 28, 'bound-elim': 28}
+  combinations, median / 99% / most: 1 / 10 / 22
+  rounds: 0 / 1 / 1
+  simplex steps: 1 / 8 / 12
+  facts: 3 / 7 / 9
+
+== narrow: 3000 requests, 3000 inside the grammar; other rows: []
+  table  no     986  rule guardsClash: 717, rule valueClash: 233, guards: 36
+  table  yes   1976  result: 1976
+  table  open    38  no certificate: 38
+  elim   no    1013  guards: 771, equation: 242
+  elim   open  1987  no sum, no sum: 1244, no sum: 743
+  bound  no    1020  derivation: 1013, rounded: 7
+  bound  yes   1825  point: 1825
+  bound  open   155  no new fact: 155
+  (table, elim, bound): yes/open/yes: 1825; no/no/no: 980; yes/open/open: 151; open/no/no: 33; no/open/no: 6; open/open/open: 4; open/open/no: 1
+  elim answers and bound not: 0
+  bound answers and elim not: 1832
+  table answers and elim and bound not: 151
+  today's command has no answer: 38, inside the grammar 38; of these answered by {'elim': 33, 'bound': 34, 'elim-bound': 34, 'bound-elim': 34}
+  combinations, median / 99% / most: 1 / 25 / 126
+  rounds: 0 / 1 / 2
+  simplex steps: 1 / 16 / 26
+  facts: 5 / 13 / 16
+
+== wide: 1000 requests, 1000 inside the grammar; other rows: []
+  table  no     358  guards: 162, rule guardsClash: 148, rule valueClash: 48
+  table  yes    257  result: 257
+  table  open   385  no certificate: 385
+  elim   no     507  guards: 476, equation: 31
+  elim   open   493  no sum: 148, no sum, no sum: 113, combinations: 111, combinations, combinations: 96, no sum, combinations: 16, size: 3, combinations, no sum: 2, size, combinations: 2, no sum, size: 1, size, size: 1
+  bound  no     670  derivation: 660, rounded: 10
+  bound  yes    100  point: 100
+  bound  open   230  no new fact: 229, facts: 1
+  (table, elim, bound): no/no/no: 352; yes/open/open: 169; open/open/no: 157; open/no/no: 155; yes/open/yes: 88; open/open/open: 61; open/open/yes: 12; no/open/no: 6
+  elim answers and bound not: 0
+  bound answers and elim not: 263
+  table answers and elim and bound not: 169
+  today's command has no answer: 385, inside the grammar 385; of these answered by {'elim': 155, 'bound': 324, 'elim-bound': 324, 'bound-elim': 324}
+  combinations, median / 99% / most: 22 / 762 / 996
+  rounds: 0 / 3 / 6
+  simplex steps: 8 / 127 / 209
+  facts: 12 / 51 / 60
+
+== equalities: 2000 requests, 2000 inside the grammar; other rows: []
+  table  no    1661  rule guardsClash: 1386, guards: 167, rule valueClash: 108
+  table  yes    142  result: 142
+  table  open   197  no certificate: 195, no rule applies: 2
+  elim   no    1721  guards: 1656, equation: 65
+  elim   open   279  no sum: 153, no sum, no sum: 86, combinations: 19, combinations, combinations: 17, no sum, combinations: 3, combinations, no sum: 1
+  bound  no    1831  derivation: 1754, rounded: 77
+  bound  yes    128  point: 128
+  bound  open    41  no new fact: 40, rounds: 1
+  (table, elim, bound): no/no/no: 1621; yes/open/yes: 118; open/no/no: 100; open/open/no: 70; no/open/no: 40; yes/open/open: 24; open/open/open: 17; open/open/yes: 10
+  elim answers and bound not: 0
+  bound answers and elim not: 238
+  table answers and elim and bound not: 24
+  today's command has no answer: 197, inside the grammar 197; of these answered by {'elim': 100, 'bound': 180, 'elim-bound': 180, 'bound-elim': 180}
+  combinations, median / 99% / most: 0 / 323 / 754
+  rounds: 0 / 1 / 8
+  simplex steps: 2 / 24 / 195
+  facts: 9 / 20 / 36
+
+== neighbours: 1800 requests, 1800 inside the grammar; other rows: []
+  table  yes   1700  result: 1700
+  table  open   100  no certificate: 100
+  elim   open  1800  no sum: 671, no sum, no sum: 644, combinations: 222, combinations, combinations: 218, no sum, combinations: 24, size: 7, size, combinations: 4, combinations, no sum: 3, no sum, size: 3, size, size: 3, combinations, size: 1
+  bound  yes   1541  point: 1541
+  bound  open   259  no new fact: 243, facts: 15, rounds: 1
+  (table, elim, bound): yes/open/yes: 1458; yes/open/open: 242; open/open/yes: 83; open/open/open: 17
+  elim answers and bound not: 0
+  bound answers and elim not: 1541
+  table answers and elim and bound not: 242
+  today's command has no answer: 100, inside the grammar 100; of these answered by {'elim': 0, 'bound': 83, 'elim-bound': 83, 'bound-elim': 83}
+  combinations, median / 99% / most: 25 / 818 / 996
+  rounds: 0 / 2 / 8
+  simplex steps: 3 / 160 / 269
+  facts: 9 / 60 / 60
+
+== permuted: 1800 requests, 1800 inside the grammar; other rows: []
+  table  no     820  rule guardsClash: 646, guards: 174
+  table  yes    680  result: 680
+  table  open   300  no certificate: 297, no rule applies: 3
+  elim   no     919  guards: 919
+  elim   open   881  no sum: 734, combinations: 144, size: 3
+  bound  no    1050  derivation: 1005, rounded: 45
+  bound  yes    550  point: 550
+  bound  open   200  no new fact: 200
+  (table, elim, bound): no/no/no: 810; yes/open/yes: 534; yes/open/open: 146; open/open/no: 121; open/no/no: 109; open/open/open: 54; open/open/yes: 16; no/open/no: 10
+  elim answers and bound not: 0
+  bound answers and elim not: 681
+  table answers and elim and bound not: 146
+  today's command has no answer: 300, inside the grammar 300; of these answered by {'elim': 109, 'bound': 246, 'elim-bound': 246, 'bound-elim': 246}
+  combinations, median / 99% / most: 0 / 418 / 498
+  rounds: 0 / 2 / 4
+  simplex steps: 3 / 84 / 188
+  facts: 8 / 44 / 56
+
+== regression: 562 requests, 562 inside the grammar; other rows: []
+  table  open   562  no certificate: 562
+  elim   no     403  guards: 403
+  elim   open   159  no sum: 155, combinations: 4
+  bound  no     452  derivation: 405, rounded: 47
+  bound  yes     83  point: 83
+  bound  open    27  no new fact: 27
+  (table, elim, bound): open/no/no: 403; open/open/yes: 83; open/open/no: 49; open/open/open: 27
+  elim answers and bound not: 0
+  bound answers and elim not: 132
+  table answers and elim and bound not: 0
+  today's command has no answer: 562, inside the grammar 562; of these answered by {'elim': 403, 'bound': 535, 'elim-bound': 535, 'bound-elim': 535}
+  combinations, median / 99% / most: 16 / 219 / 485
+  rounds: 0 / 1 / 2
+  simplex steps: 4 / 22 / 37
+  facts: 6 / 16 / 18
+
+== permuted: requests whose answer (no, yes or none) changes
+  table: 50 {'rev no to open': 1, 'rev open to no': 2, 'rev open to yes': 10, 'rev yes to open': 7, 'rot no to open': 1, 'rot open to no': 1, 'rot open to yes': 6, 'rot yes to open': 4, 'unk open to yes': 9, 'unk yes to open': 9}
+  elim: 5 {'unk no to open': 2, 'unk open to no': 3}
+  bound: 41 {'rev open to yes': 9, 'rev yes to open': 9, 'rot open to yes': 4, 'rot yes to open': 3, 'unk open to yes': 8, 'unk yes to open': 8}
+
+== client, compiled search, microseconds, median / 99% / most over the requests
+  table      5.1 / 6.71e+03 / 2.34e+04    first run 10.6 / 6.81e+03 / 2.46e+04
+  elim       11.5 / 470 / 631             first run 12.7 / 482 / 654
+  bound      3.83 / 45.2 / 59.7           first run 5.32 / 66.5 / 78.3
+  elim-bound 13.7 / 454 / 678             first run 14.8 / 458 / 654
+  bound-elim 4.7 / 79.8 / 150             first run 5.29 / 82 / 158
+  where elim has no answer (128): elim-bound 14.6 / 461 / 678
+  where bound has no answer (60): bound-elim 12.2 / 150 / 150
+  kernel's check of the evidence, milliseconds: bound byDerivation (99) 14.9 / 120 / 120; bound byPoint (57) 15.8 / 66.4 / 66.4; elim byEquation (37) 17 / 31.8 / 31.8; elim byGuards (51) 10 / 137 / 137
+  the 88 that both answer: elim 14.1 / 137 / 137, bound 15.4 / 120 / 120
+  search and check, elim-bound: 12 / 51.4 / 137 ms
+  search and check, bound-elim: 12.4 / 51.4 / 120 ms
+
+== narrow, compiled search, microseconds, median / 99% / most over the requests
+  table      4.07 / 5.53e+03 / 3.74e+04   first run 8.16 / 5.7e+03 / 3.59e+04
+  elim       40.4 / 421 / 481             first run 44.8 / 451 / 636
+  bound      4.94 / 89.8 / 177            first run 7.18 / 108 / 229
+  elim-bound 43.5 / 457 / 609             first run 47.6 / 500 / 733
+  bound-elim 4.88 / 349 / 591             first run 5.29 / 356 / 662
+  where elim has no answer (1987): elim-bound 44.9 / 486 / 609
+  where bound has no answer (155): bound-elim 157 / 578 / 591
+  kernel's check of the evidence, milliseconds: bound byDerivation (1020) 12.8 / 37 / 44.4; bound byPoint (1825) 17.4 / 32.3 / 38; elim byEquation (242) 21.9 / 40.1 / 42.8; elim byGuards (771) 9.92 / 18.2 / 20.9
+  the 1013 that both answer: elim 11 / 32.2 / 42.8, bound 12.7 / 35 / 44.4
+  search and check, elim-bound: 15.2 / 32.7 / 44.1 ms
+  search and check, bound-elim: 15.8 / 33.3 / 44.4 ms
+
+== wide, compiled search, microseconds, median / 99% / most over the requests
+  table      1.02e+04 / 1.47e+05 / 3.68e+05 first run 1.04e+04 / 1.53e+05 / 3.8e+05
+  elim       2.73e+03 / 1.41e+04 / 1.88e+04 first run 2.78e+03 / 1.59e+04 / 2.33e+04
+  bound      88.3 / 3.34e+03 / 7.82e+03   first run 95.8 / 3.63e+03 / 8.6e+03
+  elim-bound 2.89e+03 / 1.63e+04 / 2.06e+04 first run 2.91e+03 / 1.75e+04 / 2.25e+04
+  bound-elim 76.3 / 1.41e+04 / 2.19e+04   first run 77 / 1.41e+04 / 2.29e+04
+  where elim has no answer (493): elim-bound 4.07e+03 / 1.77e+04 / 2.06e+04
+  where bound has no answer (230): bound-elim 3.73e+03 / 1.91e+04 / 2.19e+04
+  kernel's check of the evidence, milliseconds: bound byDerivation (670) 42.7 / 83.2 / 107; bound byPoint (100) 53.6 / 136 / 136; elim byEquation (31) 54.2 / 79.9 / 79.9; elim byGuards (476) 30.9 / 59 / 64.6
+  the 507 that both answer: elim 31.4 / 68.7 / 79.9, bound 39.2 / 76.6 / 83.5
+  search and check, elim-bound: 35 / 93.5 / 140 ms
+  search and check, bound-elim: 38.7 / 85.4 / 136 ms
+
+== equalities, compiled search, microseconds, median / 99% / most over the requests
+  table      14.5 / 6.07e+04 / 2.53e+05   first run 30.4 / 6.52e+04 / 2.52e+05
+  elim       102 / 1.39e+03 / 2.18e+03    first run 113 / 1.37e+03 / 2.56e+03
+  bound      10.8 / 210 / 1.94e+03        first run 15 / 245 / 2.26e+03
+  elim-bound 104 / 1.45e+03 / 2.21e+03    first run 108 / 1.43e+03 / 2.32e+03
+  bound-elim 10.4 / 417 / 2.14e+03        first run 11.4 / 415 / 2.2e+03
+  where elim has no answer (279): elim-bound 257 / 2.12e+03 / 2.21e+03
+  where bound has no answer (41): bound-elim 391 / 2.14e+03 / 2.14e+03
+  kernel's check of the evidence, milliseconds: bound byDerivation (1831) 17.6 / 51.4 / 97.3; bound byPoint (128) 23.9 / 45.2 / 46.6; elim byEquation (65) 29.6 / 53.8 / 53.8; elim byGuards (1656) 13.6 / 27.4 / 33.2
+  the 1721 that both answer: elim 13.9 / 36 / 53.8, bound 17 / 39.8 / 53.3
+  search and check, elim-bound: 14.7 / 52.7 / 98.2 ms
+  search and check, bound-elim: 18 / 51.4 / 97.9 ms
+
+== neighbours, compiled search, microseconds, median / 99% / most over the requests
+  table      13.9 / 4.94e+04 / 2.98e+05   first run 28.3 / 5.01e+04 / 2.95e+05
+  elim       261 / 1.22e+04 / 1.65e+04    first run 278 / 1.26e+04 / 1.64e+04
+  bound      13.2 / 4.97e+03 / 9.99e+03   first run 17.5 / 4.81e+03 / 1.03e+04
+  elim-bound 283 / 1.61e+04 / 2.39e+04    first run 305 / 1.6e+04 / 3.23e+04
+  bound-elim 11.3 / 1.57e+04 / 2.4e+04    first run 11.7 / 1.56e+04 / 2.66e+04
+  where elim has no answer (1800): elim-bound 283 / 1.61e+04 / 2.39e+04
+  where bound has no answer (259): bound-elim 5.03e+03 / 2.27e+04 / 2.4e+04
+  kernel's check of the evidence, milliseconds: bound byPoint (1541) 24.8 / 81 / 153
+  search and check, elim-bound: 23.1 / 90.1 / 156 ms
+  search and check, bound-elim: 22.8 / 78.6 / 153 ms
+
+== permuted, compiled search, microseconds, median / 99% / most over the requests
+  table      30.9 / 1.02e+05 / 2.54e+05   first run 43.1 / 1.08e+05 / 2.27e+05
+  elim       158 / 1.19e+04 / 1.76e+04    first run 168 / 1.2e+04 / 1.89e+04
+  bound      15.8 / 2.45e+03 / 4.96e+03   first run 20.3 / 2.55e+03 / 5.32e+03
+  elim-bound 165 / 1.27e+04 / 2.15e+04    first run 172 / 1.23e+04 / 2.16e+04
+  bound-elim 14.7 / 8.19e+03 / 2.16e+04   first run 15.4 / 8.47e+03 / 2.16e+04
+  where elim has no answer (881): elim-bound 166 / 1.46e+04 / 2.15e+04
+  where bound has no answer (200): bound-elim 3.12e+03 / 2.12e+04 / 2.16e+04
+  kernel's check of the evidence, milliseconds: bound byDerivation (1050) 19.2 / 70 / 111; bound byPoint (550) 19.7 / 74.3 / 106; elim byGuards (919) 13.5 / 49.5 / 56
+  the 919 that both answer: elim 13.5 / 49.5 / 56, bound 16.8 / 62.2 / 83.6
+  search and check, elim-bound: 16.1 / 76.7 / 122 ms
+  search and check, bound-elim: 17.7 / 70.5 / 111 ms
+
+== regression, compiled search, microseconds, median / 99% / most over the requests
+  table      1.04e+04 / 1.51e+05 / 2.92e+05 first run 1.04e+04 / 1.5e+05 / 2.72e+05
+  elim       676 / 1.65e+03 / 1.83e+03    first run 688 / 1.77e+03 / 1.92e+03
+  bound      36.2 / 177 / 290             first run 44.3 / 213 / 451
+  elim-bound 681 / 1.68e+03 / 2.03e+03    first run 674 / 1.77e+03 / 2.42e+03
+  bound-elim 25.1 / 1.17e+03 / 1.67e+03   first run 22.3 / 1.15e+03 / 1.72e+03
+  where elim has no answer (159): elim-bound 693 / 1.81e+03 / 2.03e+03
+  where bound has no answer (27): bound-elim 772 / 1.67e+03 / 1.67e+03
+  kernel's check of the evidence, milliseconds: bound byDerivation (452) 23.2 / 37.8 / 48.1; bound byPoint (83) 29.4 / 36.1 / 36.1; elim byGuards (403) 18.5 / 24.3 / 26.7
+  the 403 that both answer: elim 18.5 / 24.3 / 26.7, bound 23 / 30.6 / 31.4
+  search and check, elim-bound: 20.3 / 37.8 / 50.2 ms
+  search and check, bound-elim: 23.7 / 37 / 48.4 ms
+
+== a whole set in one process: answers, seconds, kilobytes
+client	table	178	0.096	78452
+client	elim	88	0.046	76620
+client	bound	156	0.047	76176
+client	elim-bound	156	0.046	76324
+client	bound-elim	156	0.044	76412
+narrow	table	2962	0.517	86992
+narrow	elim	1013	0.307	85088
+narrow	bound	2845	0.090	84532
+narrow	elim-bound	2845	0.402	84940
+narrow	bound-elim	2845	0.138	82100
+wide	table	615	29.316	134140
+wide	elim	507	4.833	121632
+wide	bound	770	0.389	108908
+wide	elim-bound	770	3.927	121380
+wide	bound-elim	770	1.178	119028
+equalities	table	1803	6.409	93880
+equalities	elim	1721	0.375	86808
+equalities	bound	1959	0.101	86600
+equalities	elim-bound	1959	0.394	86812
+equalities	bound-elim	1959	0.104	87152
+neighbours	table	1700	5.005	111248
+neighbours	elim	0	4.207	111316
+neighbours	bound	1541	0.671	101004
+neighbours	elim-bound	1541	4.533	111492
+neighbours	bound-elim	1541	2.407	111428
+permuted	table	1500	16.368	130016
+permuted	elim	919	2.535	110888
+permuted	bound	1600	0.346	100884
+permuted	elim-bound	1600	2.811	108580
+permuted	bound-elim	1600	1.102	111080
+
+== whole commands in a new process, median / 99% / most; beyond the same process with the request alone
+  evidence bound      byDerivation   198 runs; seconds 0.041 / 1.12 / 1.26; MB 7.44 / 19.2 / 27.1; bytes 7.92e+03 / 1.53e+04 / 1.53e+04; search ms 1.83 / 12.1 / 12.2; kernel ms 44.5 / 141 / 156
+  evidence bound      byPoint        156 runs; seconds 0.03 / 1.13 / 1.17; MB 8.45 / 17.2 / 17.7; bytes 3.48e+03 / 4.39e+03 / 4.39e+03; search ms 1.47 / 30.1 / 33; kernel ms 43.1 / 102 / 110
+  evidence bound      open           159 runs; seconds 0.008 / 0.693 / 1.45; MB 1.66 / 2.16 / 5.84; bytes 0 / 0 / 0; search ms 8.67 / 55.1 / 61.1; kernel ms 0 / 0 / 0
+  evidence bound-elim byDerivation   198 runs; seconds 0.038 / 0.566 / 1.02; MB 8.77 / 18.8 / 29.8; bytes 7.92e+03 / 1.53e+04 / 1.53e+04; search ms 1.71 / 8.61 / 12.4; kernel ms 44.2 / 114 / 154
+  evidence bound-elim byPoint        156 runs; seconds 0.039 / 0.552 / 1.12; MB 8.15 / 17.7 / 17.7; bytes 3.48e+03 / 4.39e+03 / 4.39e+03; search ms 1.36 / 31.7 / 34.1; kernel ms 42.1 / 83.7 / 102
+  evidence bound-elim open           159 runs; seconds 0.018 / 0.76 / 1.9; MB 1.96 / 2.7 / 6.17; bytes 0 / 0 / 0; search ms 37.7 / 235 / 240; kernel ms 0 / 0 / 0
+  evidence elim       byEquation      24 runs; seconds 0.04 / 0.602 / 0.602; MB 15.6 / 27.3 / 27.3; bytes 4.3e+03 / 4.97e+03 / 4.97e+03; search ms 6.33 / 45.7 / 45.7; kernel ms 33.5 / 99.7 / 99.7
+  evidence elim       byGuards        30 runs; seconds 0.024 / 0.622 / 0.622; MB 5.6 / 8.73 / 8.73; bytes 4.87e+03 / 6.08e+03 / 6.08e+03; search ms 1.07 / 90.7 / 90.7; kernel ms 10.6 / 53.6 / 53.6
+  evidence elim       open           459 runs; seconds 0.022 / 0.806 / 2.02; MB 1.84 / 4.16 / 7.26; bytes 0 / 0 / 0; search ms 17.7 / 201 / 254; kernel ms 0 / 0 / 0
+  evidence elim-bound byDerivation   144 runs; seconds 0.043 / 0.515 / 0.56; MB 7.52 / 19.6 / 19.6; bytes 8.2e+03 / 1.53e+04 / 1.53e+04; search ms 17.5 / 92.8 / 135; kernel ms 49.2 / 101 / 106
+  evidence elim-bound byEquation      24 runs; seconds 0.011 / 1.65 / 1.65; MB 16.5 / 30 / 30; bytes 4.3e+03 / 4.97e+03 / 4.97e+03; search ms 5.92 / 27.2 / 27.2; kernel ms 29.9 / 119 / 119
+  evidence elim-bound byGuards        30 runs; seconds 0.005 / 1.18 / 1.18; MB 5.54 / 8.71 / 8.71; bytes 4.87e+03 / 6.08e+03 / 6.08e+03; search ms 1.02 / 53.2 / 53.2; kernel ms 11.8 / 38 / 38
+  evidence elim-bound byPoint        156 runs; seconds 0.066 / 0.834 / 3.63; MB 8.73 / 18.1 / 18.1; bytes 3.48e+03 / 4.39e+03 / 4.39e+03; search ms 18.4 / 209 / 225; kernel ms 43.1 / 99.1 / 132
+  evidence elim-bound open           159 runs; seconds 0.028 / 0.702 / 4.42; MB 1.97 / 6.34 / 22.9; bytes 0 / 0 / 0; search ms 36.9 / 229 / 250; kernel ms 0 / 0 / 0
+  evidence table      open           174 runs; seconds 0.437 / 1.97 / 2.03; MB 4.05 / 8.7 / 12; bytes 0 / 0 / 0; search ms 388 / 1.84e+03 / 1.84e+03; kernel ms 0 / 0 / 0
+  evidence table      replayedNo      75 runs; seconds 0.114 / 6.89 / 6.89; MB 27.4 / 645 / 645; bytes 4.37e+03 / 4.64e+03 / 4.64e+03; search ms 1.85 / 34.5 / 34.5; kernel ms 79 / 6.37e+03 / 6.37e+03
+  evidence table      replayedYes    261 runs; seconds 0.212 / 23.5 / 25.8; MB 20 / 2.65e+03 / 2.65e+03; bytes 4.13e+03 / 4.4e+03 / 4.4e+03; search ms 4.29 / 214 / 288; kernel ms 182 / 2.34e+04 / 2.59e+04
+  none     table      none           513 runs; seconds 0 / 0 / 0; MB 0 / 0 / 0; bytes 0 / 0 / 0; search ms 0 / 0 / 0; kernel ms 0 / 0 / 0
+  replay   bound      open            53 runs; seconds 0.013 / 0.413 / 0.413; MB 1.68 / 2.12 / 2.12; bytes 0 / 0 / 0; search ms 8.4 / 46.4 / 46.4; kernel ms 0 / 0 / 0
+  replay   bound      replayedNo      66 runs; seconds 0.291 / 4.41 / 4.41; MB 24.7 / 641 / 641; bytes 4.37e+03 / 4.64e+03 / 4.64e+03; search ms 1.5 / 8.85 / 8.85; kernel ms 235 / 4.56e+03 / 4.56e+03
+  replay   bound      replayedYes     52 runs; seconds 0.281 / 30.8 / 30.8; MB 23.8 / 3.78e+03 / 3.78e+03; bytes 4.13e+03 / 4.4e+03 / 4.4e+03; search ms 1.29 / 27.3 / 27.3; kernel ms 222 / 3.07e+04 / 3.07e+04
+  replay   elim       open           153 runs; seconds 0.007 / 0.521 / 0.535; MB 1.98 / 2.56 / 2.62; bytes 0 / 0 / 0; search ms 17.5 / 142 / 149; kernel ms 0 / 0 / 0
+  replay   elim       replayedNo      18 runs; seconds 0.157 / 11.4 / 11.4; MB 10.7 / 1.42e+03 / 1.42e+03; bytes 4.26e+03 / 4.64e+03 / 4.64e+03; search ms 1.66 / 37.6 / 37.6; kernel ms 53.6 / 1.13e+04 / 1.13e+04
+  over 60 seconds: {('evidence', 'table'): 3}
+  the process alone, seconds: {True: '1.05 / 1.39 / 1.39', False: '1.23 / 1.96 / 7.47'} client or not
+  table      whole process, all 513 runs: 1.46 / 24.6 / 60 s
+  elim       whole process, all 513 runs: 1.22 / 1.96 / 3.34 s
+  bound      whole process, all 513 runs: 1.22 / 2.18 / 2.72 s
+  elim-bound whole process, all 513 runs: 1.26 / 2.07 / 5.48 s
+  bound-elim whole process, all 513 runs: 1.25 / 1.88 / 3.16 s
+
+== the rule of PROTOCOL.md
+  2. answered by the finders and not by today's command: 566
+  3. client median: elim-bound 12 ms, bound-elim 12.4 ms: neither
+  3. client 99%: elim-bound 51.4 ms, bound-elim 51.4 ms: neither
+  3. narrow median: elim-bound 15.2 ms, bound-elim 15.8 ms: neither
+  3. narrow 99%: elim-bound 32.7 ms, bound-elim 33.3 ms: neither
+  3. wide median: elim-bound 35 ms, bound-elim 38.7 ms: neither
+  3. wide 99%: elim-bound 93.5 ms, bound-elim 85.4 ms: neither
+  3. equalities median: elim-bound 14.7 ms, bound-elim 18 ms: neither
+  3. equalities 99%: elim-bound 52.7 ms, bound-elim 51.4 ms: neither
+     {'neither': 8}
+  4. alone answered: {'elim': 3329, 'bound': 5730}
+  5. client requests inside the grammar without an answer today: 27

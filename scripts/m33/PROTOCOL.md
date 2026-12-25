@@ -55,4 +55,5 @@ Whether a finder is asked before or after the command's own checker is a second 
 
 ## Changes after this was fixed
 
-None.
+The requests, the limits and the rule haven't changed. `Prove.lean`, `cold.py`, `summary.py` and `run.sh` were written after the first answers were seen, as measures 3 to 5 describe
+them. The evidence for set E was checked by the kernel as well, which measure 3 leaves out. The theorem `elimAny_ended` was restated, which changes no program.

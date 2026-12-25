@@ -272,6 +272,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M31Tests, "step M31: a small mixed part, and missing, repeated, swapped, foreign and mutated lines refused"),
     (`Cleap.Bridge.M32Cache, "an experiment that no rule uses: a bounded cache of the checked rules of step M28, whose hits are licensed by the rows of the request (step M32)"),
     (`Cleap.Bridge.M32Tests, "step M32: hits and misses of the cache, a changed guard, other keys, and the limits on the period and on the entries"),
+    (`Cleap.Bridge.M33First, "step M33: finders in turn for one request, with checked evidence; the order changes no answer"),
+    (`Cleap.Bridge.M33Tests, "step M33: both orders on small requests, an ended elimination with either answer, fewer steps, wrong evidence"),
     (`Cleap.Bridge.M34Find, "step M34: a finder that splits where step M30 stops; an exclusion needs both sides and a point one"),
     (`Cleap.Bridge.M34Split, "step M34: certificates that split an unknown, their check on rows built from the parent, and its soundness on the original term"),
     (`Cleap.Bridge.M34Tests, "step M34: an example that needs one split, wrong and mismatched trees refused, an open side, and an unknown without a bound"),
