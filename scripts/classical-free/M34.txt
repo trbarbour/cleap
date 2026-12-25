@@ -1,0 +1,3 @@
+# Step M34 (doc/TASK-LEAN-AFTER-588.md): certificates that split an unknown, and a finder for them, an experiment.
+Cleap/Bridge/M34Find.lean
+Cleap/Bridge/M34Split.lean
