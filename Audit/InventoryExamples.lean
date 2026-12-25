@@ -288,6 +288,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M38Tests, "step M38: exclusions from derivations on the command's requests, single changes that are refused, the premises, and what stays of the old replies"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
     (`Cleap.Bridge.M3Tests, "the tests of step M3 (F1-F5, T1-T6, registration, rollback, client view)"),
+    (`Cleap.Bridge.M42Tests, "step M42: single rows one unit apart, reversed and contradictory, and whole chains compared with step M35's"),
+    (`Cleap.Bridge.M42Thin, "an experiment that no rule uses: duplicate, weaker and always true rows left out between the eliminations of hidden unknowns (step M42)"),
     (`Cleap.Bridge.M44Scale, "an experiment that no rule uses: a hidden unknown with any coefficients taken out exactly, after its rows are scaled to one magnitude (step M44)"),
     (`Cleap.Bridge.M44Tests, "step M44: a term with every number but 1 as a value, columns with 1 and 2 and with 2 and 3, a constant that must be scaled too, columns of zeros, and the only refusal"),
     (`Cleap.Bridge.M45Lazy, "an experiment that no rule uses: the cases of the remainders searched one after another, with evidence for every case where there is no solution (step M45)"),
