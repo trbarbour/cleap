@@ -18,7 +18,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, CA11F (PR 475). Report `doc/reports/REPORT
 | Tests: zero quota, between siblings, no successes, repeated decisions, the failure-only residual | `Controls` | By `refl`, and compiled |
 | Many short slices against one run; retained frontier size | `agda/ca11f/resume.py measure` | `recorded/`; `Work.pending≤fuel`, `pending≤height`, `four-pending` |
 | Common brief: roots, modes, exclusions | `agda/ca11f/roots.txt`, `recorded/roots.tsv` | `agda/caf2/run.sh roots`, exit 0 |
-| Strict in executable support only (PR 481) | `Program` outside `clients/`; `resume.py support` | `recorded/support.txt`; refused when `Machine` imports Strict or a support module |
+| Strict in executable support only (PR 481) | `CA11F.Program`, since step CA11J under `clients/` as the audit asks; `resume.py support` | `recorded/support.txt`; refused when `Machine` imports Strict or a support module |
 
 ## Decisions, and what was rejected
 

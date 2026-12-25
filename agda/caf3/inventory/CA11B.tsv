@@ -1,0 +1,15 @@
+# Step CA11B. ../gate.py explains the kinds.
+driver	ca11b/Main.agda	--cubical-compatible	CA11B.Demands as a program, which prints piece by piece
+driver	ca11b/Marked.agda	--cubical-compatible	the same, noting the parts of the tree that are entered
+library	ca11b/ca11b.agda-lib	name: cleap-agda-ca11b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA11B/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA11B/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA11B/Demands.agda	--safe --cubical-compatible	from a request to what is printed, demand by demand; what ca11b/demand.py measures
+core-root	clients/CA11B/Engines.agda	--safe --cubical-compatible
+core-root	clients/CA11B/Reference.agda	--safe --cubical-compatible
+core-root	clients/CA11B/Strict.agda	--safe --cubical-compatible
+core-root	clients/CA11B/Trees.agda	--safe --cubical-compatible
+core-root	clients/CA11B/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA11B/CrossedSides.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11B/CutRightSaves.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11B/HastyCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
