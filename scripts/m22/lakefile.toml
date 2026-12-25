@@ -1,0 +1,15 @@
+# Step M22 (doc/TASK-LEAN-PARALLEL-478.md): the measurement of two orders of elimination, outside the build. `run.sh` says how to use it.
+name = "M22Measure"
+defaultTargets = ["m22"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m22"
+root = "Measure"
