@@ -335,6 +335,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP27Pair, "a shared result in a fixed environment that is a pair of bits: decided by eight ordered tests (step REP27)"),
     (`Cleap.Bridge.REP28Guard, "assignments counted by the paths of a search and cut down by a decidable guard (step REP28)"),
     (`Cleap.Bridge.REP28Runtime, "the product formula for paths with posted equalities, and which guards can be posted (step REP28)"),
+    (`Cleap.Bridge.REP29Decide, "whether two pieces agree for every client in a fixed environment, computed from the trees of all runs (step REP29)"),
+    (`Cleap.Bridge.REP29Fields, "a shared result in a fixed environment with any fields: the ordered tests that decide it, 26 for three fields (step REP29)"),
     (`Cleap.Bridge.REP2Alike, "a generated value and a reference value of the same shape, true of every term's translation (step REP2)"),
     (`Cleap.Bridge.REP2Follows, "the command `#logic_follows`: a generated query against a supplied term (step REP2)"),
     (`Cleap.Bridge.REP30Origin, "from an identity to the operator in the written text of a closed pair, and why the term doesn't tell where that is (step REP30)"),
