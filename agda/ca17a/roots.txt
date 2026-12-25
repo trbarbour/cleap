@@ -1,0 +1,5 @@
+clients/CA17A/Sorting.agda
+clients/CA17A/Order.agda
+clients/CA17A/Prefix.agda
+clients/CA17A/Words.agda
+clients/CA17A/Controls.agda
