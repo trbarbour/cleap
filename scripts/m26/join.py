@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Step M26: its answers joined with the exclusions of the steps M17 and M23, on the key (system, `any`).
+"""Step M26: its answers joined with the exclusions of the steps M17, M23 and M24, on the key (system, `any`).
 
-    join.py M23 [--write]     M23 is `scripts/m23/derivations.tsv`
+    join.py SCRIPTS [--write]     SCRIPTS is the directory `scripts` of a tree that has the steps M23 and M24
 
-Every claim is checked again here before it counts, on the systems that `check.py` generates: a point against the guards, a sum of step M17 by its
+Every claim is checked again here before it counts, on the systems that `check.py` generates: a point against the guards, a sum of step M17 or M24 by its
 multipliers, and each line of a derivation of step M23. So a key can't join two different systems. A key that is claimed both ways is an error.
 `joined.tsv` has for each request `answer`, `excluded` with the steps that exclude it, or `open`; `--write` writes it."""
+import ast
+import importlib.util
 import re
 import sys
 from collections import Counter
@@ -73,6 +75,33 @@ def exclusions(path: Path, outcome: str | None) -> dict[str, str]:
     return out
 
 
+def early_sums(where: Path, drawn: dict[str, System]) -> dict[str, list[int]]:
+    """Step M24's sums at its limit 500, with the scan that it recommends. Its `outcomes.tsv` has only the replies that differ from step M14's, so
+    its own independent elimination in `summary.py` is run for all the requests, and must agree with that file on each reply that it lists."""
+    spec = importlib.util.spec_from_file_location("m24_summary", where / "summary.py")
+    assert spec is not None and spec.loader is not None
+    m24 = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = m24
+    spec.loader.exec_module(m24)
+    listed: dict[str, list[int]] = {}
+    for text in (where / "outcomes.tsv").open():
+        name, kind, limit, _, _, reply = text.rstrip("\n").split("\t")
+        if kind == "open" and limit == "500":
+            word, _, vector = reply.split(" ")
+            assert word == "sum" and name not in listed, text
+            listed[name] = ast.literal_eval(vector)
+    out: dict[str, list[int]] = {}
+    for name, (n, guards) in drawn.items():
+        now = m24.eliminate(guards, list(range(n)), m24.FINDER, 500)
+        if now.kind == "sum":
+            out[name] = now.vector
+        if name not in listed:
+            old = m24.eliminate(guards, list(range(n)), m24.OLD, 500)
+            assert (old.kind, old.vector) == (now.kind, now.vector), f"{name}: a changed reply that step M24 doesn't list"
+    assert all(out.get(name) == vector for name, vector in listed.items()), "step M24's file has other multipliers"
+    return out
+
+
 def refused(system: System, text: str) -> bool:
     """Whether a derivation for another system fails here; it may name a guard that this one doesn't have."""
     try:
@@ -82,8 +111,10 @@ def refused(system: System, text: str) -> bool:
 
 
 def main() -> None:
-    drawn, entries = systems(), frozen()
-    m17, m23 = exclusions(HERE / "../m17/outcomes.tsv", "no result"), exclusions(Path(sys.argv[1]), None)
+    scripts, drawn, entries = Path(sys.argv[1]), systems(), frozen()
+    m17, m23 = exclusions(HERE / "../m17/outcomes.tsv", "no result"), exclusions(scripts / "m23/derivations.tsv", None)
+    m24 = early_sums(scripts / "m24", {e.system: drawn[index(e)] for e in entries})
+    print(f"exclusions: step M17 {len(m17)}, step M23 {len(m23)}, step M24 {len(m24)}")
     keys = {e.system for e in entries}
     assert set(m17) <= keys and set(m23) <= keys, "an exclusion of a request that isn't in the manifest"
     counts: Counter[str] = Counter()
@@ -96,6 +127,9 @@ def main() -> None:
         if e.system in m23:
             assert derived(system, m23[e.system]), f"{e.system}: step M23's derivation fails"
             by.append("M23")
+        if e.system in m24:
+            assert summed(system, m24[e.system]), f"{e.system}: step M24's sum fails"
+            by.append("M24")
         answered = e.numbers is not None and e.output is not None and why(system, e.numbers, e.output) is None
         assert answered == (e.numbers is not None), f"{e.system}: the point fails"
         if answered and by:
