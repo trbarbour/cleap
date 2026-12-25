@@ -12,8 +12,8 @@
 --           p how many slices there were, and the most items pending at a pause (m only)
 --           t what every slice adds, and what is pending after it (m only)
 --
--- It isn't one of the study's modules: like CA10F.Program it reaches Agda.Builtin.Strict. No proof is imported.
-module Program where
+-- It is executable support, not core: like CA10F.Program it reaches Agda.Builtin.Strict. No proof is imported.
+module CA11F.Program where
 
 open import Kics.Base
 open import Kics.Runtime

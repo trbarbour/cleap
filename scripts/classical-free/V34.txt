@@ -1,0 +1,7 @@
+# Step V34 (doc/TASK-LEAN-PARALLEL-501.md): the settings that the validators of refusal G3's exception see.
+Cleap/Bridge/V34Matrix.lean
+Cleap/Bridge/V34Unit.lean
+Cleap/Tests/V34Limits.lean
+Cleap/Tests/V34Scope.lean
+Cleap/Tests/V34Spelling.lean
+Cleap/Tests/V34Unfolding.lean
