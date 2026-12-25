@@ -1,0 +1,5 @@
+# Step REP32 (doc/TASK-LEAN-AFTER-625.md): one field after the result needs no test, if there are three or more.
+Cleap/Bridge/REP32Cost.lean
+Cleap/Bridge/REP32Inside.lean
+Cleap/Bridge/REP32Fields.lean
+Cleap/Tests/REP32Three.lean
