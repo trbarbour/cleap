@@ -8,9 +8,9 @@ module CA11A.Consumer where
 
 open import Kics.Base
 open import Kics.Bag
-open import Kics.Runtime using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
+open import Kics.Outcome using (Outcome; answers; status; Status; exhausted; cut; Exhausted)
 open import Meaning.Demand using (Ty; nat; _⊗_; Exp; ∅; Val; _yields_)
-open import CA9C.Observers using (fold; adding; adding-comm)
+open import CA9C.Lists using (fold; adding; adding-comm)
 open import CA10A.Answers
 open import CA10A.Consumer
 open import CA10A.Scores using (one-score)

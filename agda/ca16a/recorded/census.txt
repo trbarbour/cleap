@@ -1,0 +1,19 @@
+answers: 2520 runs printed what was expected, on 9 engines and streams
+the first answer of climb | nodes of the store alive at most | CA16A.Cost: n(n - 1)/2 | largest kinds then, MB
+cakf 250 250 | 31125 | 31125 | main:MAlonzo.Code.CA11C.Compressed.C_node_12 1.25; THUNK 0.02; ARR_WORDS 0.02
+cakf 500 500 | 124750 | 124750 | main:MAlonzo.Code.CA11C.Compressed.C_node_12 4.99; THUNK 0.04; ghc-prim:GHC.Types.: 0.02
+cakf 1000 1000 | 499500 | 499500 | main:MAlonzo.Code.CA11C.Compressed.C_node_12 19.98; THUNK 0.07; ghc-prim:GHC.Types.: 0.05
+cakf 2000 2000 | 1999000 | 1999000 | main:MAlonzo.Code.CA11C.Compressed.C_node_12 79.96; THUNK 0.14; ghc-prim:GHC.Types.: 0.10
+cskf 1000 1000 | 497894 | 499500 | main:MAlonzo.Code.CA11C.Compressed.C_node_12 19.92; STACK 0.07; ghc-prim:GHC.Types.: 0.05
+cwkf 1000 1000 | 499500 | 499500 | main:MAlonzo.Code.CA11C.Compressed.C_node_12 19.98; ghc-prim:GHC.Types.: 0.05; THUNK 0.05
+
+all answers, then the status | most alive at once, MB | largest kinds then, MB
+lskc 1000 1000 | 12.15 | THUNK_1_0 12.01; THUNK_2_0 0.05; STACK 0.03
+lwkc 1000 1000 | 12.26 | ghc-prim:GHC.Types.: 12.04; STACK 0.07; main:MAlonzo.Code.Kics.Outcome.C_outcome_24 0.05
+lakc 1000 1000 | 0.24 | ghc-prim:GHC.Types.: 0.07; THUNK 0.06; STACK 0.03
+lsbc 1000 1000 | 0.24 | ghc-prim:GHC.Types.: 0.07; STACK 0.07; ARR_WORDS 0.03
+lwbc 1000 1000 | 11.91 | ghc-prim:GHC.Types.: 11.73; main:MAlonzo.Code.Kics.Outcome.C_outcome_24 0.04; THUNK_2_0 0.04
+labc 1000 1000 | 0.19 | ghc-prim:GHC.Types.: 0.07; THUNK 0.05; ghc-bignum:GHC.Num.Integer.IS 0.03
+lsgc 1000 1000 | 12.15 | THUNK_1_0 12.00; THUNK_2_0 0.06; STACK 0.03
+lagc 1000 1000 | 0.25 | ghc-prim:GHC.Types.: 0.07; THUNK 0.05; STACK 0.03
+lsuc 1000 1000 | 12.19 | THUNK_1_0 12.01; ghc-prim:GHC.Types.: 0.10; STACK 0.03

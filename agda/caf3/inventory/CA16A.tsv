@@ -1,0 +1,8 @@
+# Step CA16A. ../gate.py explains the kinds.
+driver	ca16a/Main.agda	--cubical-compatible	CA16A.Demands as a program; what ca16a/waiting.py measures
+library	ca16a/ca16a.agda-lib	name: cleap-agda-ca16a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA16A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA16A/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA16A/Programs.agda	--safe --cubical-compatible
+support-root	clients/CA16A/Demands.agda	--safe --cubical-compatible	reads a request and consumes a list or a stream; what ca16a/waiting.py measures. It uses Agda.Builtin.Strict
+refused	test/refused/CA16A/SkippedRight.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

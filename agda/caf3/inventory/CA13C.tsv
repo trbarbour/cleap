@@ -1,0 +1,10 @@
+# Step CA13C. ../gate.py explains the kinds.
+core-root	clients/CA13C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13C/Delivery.agda	--safe --cubical-compatible
+core-root	clients/CA13C/Ghost.agda	--safe --cubical-compatible
+core-root	clients/CA13C/Source.agda	--safe --cubical-compatible
+refused	test/refused/CA13C/CutIsNotAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13C/EqualValues.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13C/NotCollected.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13C/ReplayedState.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13C/ZeroQuota.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

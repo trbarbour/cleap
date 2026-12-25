@@ -1,0 +1,1 @@
+a renaming of roots gives the solver the same store, so the label is equal at every credit if the typing context follows (step REP25)

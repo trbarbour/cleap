@@ -1,0 +1,10 @@
+# Step CA17F. ../gate.py explains the kinds.
+driver	ca17f/Main.agda	--cubical-compatible	CA17F.Program as a program, with a bell that counts forced nodes
+library	ca17f/ca17f.agda-lib	name: cleap-agda-ca17f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA17F/Clients.agda	--safe --cubical-compatible
+core-root	clients/CA17F/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA17F/Program.agda	--safe --cubical-compatible	a measured program and no part of any proof; what ca17f/run.py counts
+core-root	clients/CA17F/Requests.agda	--safe --cubical-compatible
+core-root	clients/CA17F/Same.agda	--safe --cubical-compatible
+refused	test/refused/CA17F/OtherDemand.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17F/Unfolded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

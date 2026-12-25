@@ -1,0 +1,5 @@
+clients/CA17C/Switch.agda
+clients/CA17C/Agreement.agda
+clients/CA17C/Held.agda
+clients/CA17C/Pauses.agda
+clients/CA17C/Controls.agda
