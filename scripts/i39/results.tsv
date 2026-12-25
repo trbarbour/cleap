@@ -1,0 +1,14 @@
+imports	module name	options	change	exit	guard mismatches	other errors	faults	statement	holds
+the gate's three	_stdin	Lean's	none	1	9	1	66	the gate's copy is refused unmodified	yes
+the gate's three	_stdin	project	none	1	4	0	66	with the project's options, name mismatches and faults stay	yes
+the gate's three	Cleap.Bridge.E5Registration	Lean's	none	1	7	1	66	with its own name, option errors and faults stay	yes
+the gate's three	Cleap.Bridge.E5Registration	project	none	1	0	0	66	with both, only the faults stay	yes
+E9Tests, without E8Tests	_stdin	Lean's	none	1	9	1	0	with the imports alone, no fault stays	yes
+E9Tests, all	Cleap.Bridge.E5Registration	project	none	1	36	65	0	with every import the copy clashes with its original	yes
+E9Tests, without E8Tests	Cleap.Bridge.E5Registration	project	none	0	0	0	0	with all three the copy is accepted	yes
+E9Tests, without E8Tests	Cleap.Bridge.E5Registration	project	C3	1	0	0	1	C3: the intended fault alone	yes
+E9Tests, without E8Tests	Cleap.Bridge.E5Registration	project	C3b	1	0	0	1	C3b: the intended fault alone	yes
+the gate's three	_stdin	Lean's	C3	1	9	1	67	the gate passes C3	yes
+the gate's three	_stdin	Lean's	C3b	1	9	1	67	the gate passes C3b	yes
+the gate's three	_stdin	Lean's	C3, check reports only	1	9	1	8	the gate passes C3 for a check that doesn't refuse	yes
+E9Tests, without E8Tests	Cleap.Bridge.E5Registration	project	C3, check reports only	0	0	0	1	on the accepted copy that check is seen not to refuse	yes

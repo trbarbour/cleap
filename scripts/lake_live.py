@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Step I38: a store's live set from the trace files of one finished build, without `lake build -o`. A candidate, used by no
-workflow.
+"""A store's live set from the trace files of one finished build, without `lake build -o` (step I38). Stage 1 of its adoption
+(Tim, 25 December; section 6 of doc/reports/REPORT-I38.md): the build job and the early builds compare it with today's list,
+which still decides everything. Only `begin` and `compare` run there.
 
-    live_set.py begin   TOKEN [--build .lake/build]             before the build: refuses a build directory that is there
-    live_set.py collect TOKEN --status N --out LIVE [--build D] after it: N is the build's exit code
-    live_set.py prune   STORE LIVE [--dry-run]                  as prune-lake-cache.py, with this list
+    lake_live.py begin   TOKEN [--build .lake/build]             before the build: refuses a build directory that is there
+    lake_live.py compare TOKEN STORE [--build D]                 after a green build and prune-lake-cache.py: would this list
+                                                                 have left the very same store? Changes nothing, exits 0
+    lake_live.py collect TOKEN --status N --out LIVE [--build D] after a build: N is its exit code
+    lake_live.py prune   STORE LIVE [--dry-run]                  as prune-lake-cache.py, with this list
 
 What may be read. Lake writes one trace file for every target that it built or fetched, beside the target's outputs. So the
 trace files of a build directory are that build's live set if and only if the directory began empty and the build went
@@ -18,17 +21,21 @@ Each trace is read strictly: its version mark, its keys, the shape of its hash, 
 The pruning itself is prune-lake-cache.py's, with all its refusals and its postcondition, on a third kind of list: an entry
 says `module` or `file` and names the outputs, and the store's record must name exactly the same.
 
-Anything unclear is an error (exit 1), and then nothing is written or deleted.
+Anything unclear is an error (exit 1), and then nothing is written or deleted. `compare` alone reports it and exits 0, since
+no verdict may hang on it yet: one line `live-sets: {"outcome": ...}` in the log, with `same`, `different` or `refused`, and the
+same in the job's summary. Any outcome but `same` ends the rollout until it is explained.
 """
 from __future__ import annotations
 
 import argparse
 import importlib.util
 import json
+import os
 import re
 import sys
+import time
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from types import ModuleType
 from typing import Final, Literal
@@ -43,7 +50,7 @@ HASH: Final = re.compile(r"[0-9a-f]{16}")
 
 
 def load_pruner() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("prune_lake_cache", Path(__file__).resolve().parent.parent / "prune-lake-cache.py")
+    spec = importlib.util.spec_from_file_location("prune_lake_cache", Path(__file__).resolve().parent / "prune-lake-cache.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module         # its dataclasses look their module up
@@ -223,13 +230,49 @@ def prune(store: Path, live: Mapping[str, Entry], dry: bool = False) -> tuple[in
     return todo.kept_mappings, len(todo.kept_artifacts), len(todo.drop_mappings), len(todo.drop_artifacts)
 
 
+@dataclass(frozen=True)
+class Compared:
+    outcome: Literal["same", "different", "refused"]
+    records: int = 0
+    files: int = 0
+    extra_records: int = 0              # what this list would drop of what today's list kept
+    extra_files: int = 0
+    why: str = ""
+    seconds: float = 0.0
+
+
+def compare(token: Path, build: Path, store: Path) -> Compared:
+    """Today's list has pruned `store`. A record that it kept and this list lacks would be dropped here; one that it dropped and
+    this list has is missing, which `prune` refuses, as it does a record with other outputs. So `same` says that both lists
+    leave the same store. A fault of the comparison itself is `refused` too: no build may fail by it."""
+    began = time.monotonic()
+    try:
+        counts = prune(store, collect(token, build, 0), dry=True)
+        told = Compared("same" if counts[2:] == (0, 0) else "different", *counts)
+    except Exception as e:  # noqa: BLE001
+        told = Compared("refused", why=f"{type(e).__name__}: {e}"[:500])
+    return replace(told, seconds=round(time.monotonic() - began, 2))
+
+
+def sentence(c: Compared) -> str:
+    match c.outcome:
+        case "same":
+            return f"CB4: Lake's trace files give the same live set as -o: {c.records} records, {c.files} files ({c.seconds} s)"
+        case "different":
+            return (f"CB4: Lake's trace files give ANOTHER live set than -o: they lack {c.extra_records} records and {c.extra_files} files. "
+                    "Today's list decided; stop the rollout (REPORT-I38, section 6)")
+        case "refused":
+            return f"CB4: the live set of Lake's trace files was REFUSED: {c.why}. Today's list decided; stop the rollout (REPORT-I38, section 6)"
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
-    b, c, p = (sub.add_parser(n) for n in ("begin", "collect", "prune"))
-    for s in (b, c):
+    b, m, c, p = (sub.add_parser(n) for n in ("begin", "compare", "collect", "prune"))
+    for s in (b, m, c):
         s.add_argument("token", type=Path)
         s.add_argument("--build", type=Path, default=Path(".lake/build"))
+    m.add_argument("store", type=Path)
     c.add_argument("--status", type=int, required=True)
     c.add_argument("--out", type=Path, required=True)
     p.add_argument("store", type=Path)
@@ -239,15 +282,22 @@ def main(argv: list[str]) -> int:
     try:
         if a.command == "begin":
             begin(a.token, a.build)
+        elif a.command == "compare":
+            told = compare(a.token, a.build, a.store)
+            print("live-sets: " + json.dumps(asdict(told)))
+            print(("" if told.outcome == "same" else "::warning::") + sentence(told).replace("\n", " "))
+            if where := os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(where, "a", encoding="utf-8") as out:
+                    out.write(sentence(told) + "\n")
         elif a.command == "collect":
             text = render(collect(a.token, a.build, a.status))
             assert render(parse(text)) == text
             a.out.write_text(text, encoding="utf-8")
         else:
             kept = prune(a.store, parse(a.live.read_text(encoding="utf-8")), a.dry_run)
-            print("live_set: kept {} mappings and {} files; {} {} and {}".format(*kept[:2], "would drop" if a.dry_run else "dropped", *kept[2:]))
+            print("lake_live: kept {} mappings and {} files; {} {} and {}".format(*kept[:2], "would drop" if a.dry_run else "dropped", *kept[2:]))
     except (Refused, OSError) as e:
-        print(f"live_set: refused, nothing changed: {e}", file=sys.stderr)
+        print(f"lake_live: refused, nothing changed: {e}", file=sys.stderr)
         return 1
     return 0
 

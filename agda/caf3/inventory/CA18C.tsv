@@ -1,0 +1,13 @@
+# Step CA18C. ../gate.py explains the kinds.
+core-root	clients/CA18C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA18C/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA18C/Regions.agda	--safe --cubical-compatible
+core-root	clients/CA18C/Spec.agda	--safe --cubical-compatible
+core-root	clients/CA18C/Whole.agda	--safe --cubical-compatible
+refused	test/refused/CA18C/CompletionsAsDerivations.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18C/FalseForUnread.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18C/FirstBitNewest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18C/ForgottenCondition.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18C/MergedTags.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18C/StoppedAsFailed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18C/UnseenBit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

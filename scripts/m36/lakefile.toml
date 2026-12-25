@@ -1,0 +1,16 @@
+# Step M36 (doc/TASK-LEAN-AFTER-588.md): one unknown taken out of many requests, outside the build. `run.sh` says how to use it.
+name = "M36Measure"
+defaultTargets = ["m36"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m36"
+root = "Measure"
