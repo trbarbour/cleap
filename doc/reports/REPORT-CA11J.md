@@ -20,11 +20,11 @@
 | **Store.** The plain trie | By name, for comparison | | Twice as slow as the list for a few choices very deep in calls | Keep it for comparison only | |
 | **CI gate.** The audit in two classes | Prepared and rehearsed (CAF5). Last to go in | A new module without a class, or a proof that reaches executable support, fails in CI | An eighth Agda job of about 6 to 9 minutes, and one line for each new module | Switch it on, as agreed | Revert its PR. The other seven parts are untouched |
 
-The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA13A](https://github.com/trbarbour/cleap/pull/547) (sections 4 and 5), and the first allocation from `ca11j/engines.py`. The times are medians on shared machines and can't be compared across reports.
+The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA13A](REPORT-CA13A.md) (sections 4 and 5), and the first allocation from `ca11j/engines.py`. The times are medians on shared machines and can't be compared across reports.
 
 ## 3. What is left for Tim
 
-**The stream as a second interface in the study.** Recommended, after CA13A has landed.
+**The stream as a second interface in the study.** `CA13A.Stream` is on main as a study. Recommended: name it beside the outcome as an interface that clients may choose, in a change of its own.
 
 It doesn't block other work. No default engine, pin or foundational policy changes with this step.
 
