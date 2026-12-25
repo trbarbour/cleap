@@ -7,7 +7,7 @@
 - **All 110 are among the 233 that step M17 left open.** The search found nothing for the 329 that step M17 excludes, as it must.
 - **No value was asked for.** The search reads the guards alone, and the output is what the original term gives at the numbers found.
 - **No step is missing between the guards and the term** in a grammar that has all 562 requests (`result_iff_rows`). Outside it, satisfied guards can go with no result. There are examples.
-- **For 123 requests nothing is established here**: step M17 left them open and this search found no point. Z3, which is outside the repository, says that none of them has a solution. That is a hypothesis for the join with step M23 and not evidence in the manifest.
+- **For 123 requests nothing is established here**: step M17 left them open and this search found no point. Z3, which is outside the repository, says that none of them has a solution. That is a hypothesis and not evidence in the manifest. **Joined with step M23, 34 stay open**, and no request is claimed both ways (section 5a).
 
 No rule, table, finder or default is changed by this step.
 
@@ -91,16 +91,33 @@ It is the search of step M21, with its settings. Each number is at most 0, 1, 3,
 | 123, the same | no solution in natural numbers; 47 of them have one in fractions | Z3 5.5.0, an observation from outside |
 | None of the 562 has a result that the search missed | follows only if Z3 is right about the 123 | conjecture |
 
-The 47 matter for the join. Where fractions satisfy the guards no sum of the guards excludes the request, so rounding or another method has to. Step M23's exclusions (PR 535) weren't used or compared here, since that work is pending.
+**This table is from M26 alone.** Section 5a adds step M23, which landed later.
+
+## 5a. The join with step M23
+
+Step M23's exclusions landed with PR 535 (main 8d787e9f), after the search above. `scripts/m26/join.py` joins them with the manifest on the key (system, `any`), and `scripts/m26/joined.tsv` has the outcome for each request.
+
+| Status | Requests | Evidence |
+| --- | --- | --- |
+| Answer | **110** | a derivation of one result (this step) |
+| Excluded | **418** | 329 by both step M17 and step M23, 89 by step M23 alone, none by step M17 alone |
+| Open | **34** | neither |
+| Claimed both ways | **0** | |
+
+- **Every claim is checked again before it counts**, in exact arithmetic on systems generated from the seed: the 110 points, the 329 sums and the 418 derivations. So a key can't join two different systems. This is a finite check in Python. The kernel checked the 110 answers here, and step M23's report has the kernel's check of its derivations, which wasn't repeated.
+- **No key was missing** from the manifest, and none occurs twice.
+- **Control:** 110 of step M23's derivations, each put at a request with an answer, are all refused.
+- **The 34 open requests**: the search missed 18 of them up to 255 and stopped at 16. Z3 finds no solution in natural numbers for any of them. 21 have one in fractions, so no sum of their guards excludes them, with or without more work. The other 13 have none in fractions, so a sum with some multipliers exists. These are observations from outside.
+- Step M24 (PR 540) is pending and isn't part of the join.
 
 ## 6. What this suggests
 
-- **P1. Join by key, and look at the 123 first.** An exclusion for each of them would settle set E. A key that is in neither list is one of these 123.
+- **P1. Settle the 34 that the join leaves open.** An exclusion for each of them would settle set E. For 13 a sum with the right multipliers is enough, if Z3 is right, and 21 need rounding or another method.
 - **P2. A bounded search before an elimination.** 1,000 units would answer 99 of the 110, in well under a millisecond each. This changes a public reply, so it is a decision for a later step, together with P1 of step M21.
 
 ## 7. Checks, trusted inputs, and what is open
 
-**Commands:** `scripts/m26/run.sh DIR`, `scripts/m26/run.sh DIR 1000000`, `python3 scripts/m26/check.py DIR --z3`, `python3 scripts/m26/cases.py --check`. The first two take less than a minute together on 4 cores after the build.
+**Commands:** `scripts/m26/run.sh DIR`, `scripts/m26/run.sh DIR 1000000`, `python3 scripts/m26/check.py DIR --z3`, `python3 scripts/m26/cases.py --check`, `python3 scripts/m26/join.py scripts/m23/derivations.tsv` (once this is on a main that has step M23). The first two take less than a minute together on 4 cores after the build.
 
 **Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,036 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts of this step. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
@@ -110,4 +127,4 @@ The 47 matter for the join. Where fractions satisfy the guards no sum of the gua
 
 **Trusted:** Lean's kernel, for every theorem and the 110 derivations. **Finite checks, not proofs:** the replies `missed` and `spent` of the manifest and the counts of work come from compiled Lean. The kernel repeats the search for the 48 cheapest points only (`points_sought`). That the text of the systems is that of step M17's generator rests on two programs that agree.
 
-**Open:** the 123 requests above, and whether real queries leave requests of this kind open.
+**Open:** the 34 requests of section 5a, and whether real queries leave requests of this kind open.
