@@ -10,7 +10,7 @@
 
 **At q = 2 this is the generated query of CA11H.** `change-interval` says that its search returns exactly this interval, in this order, with status `exhausted` when b + c ≤ fuel and `cut` otherwise. It holds for every target, both bounds and every fuel, and on all four engines (`every-search`).
 
-**The interval doesn't say that the search has ended.** `no-rule` proves that no function of the request and the interval gives the status.
+**The interval doesn't say that the search has ended.** `no-rule` proves that no function of the target, the two bounds and the interval gives the status. The fuel is missing there. A request that includes it does determine the status, by the test b + c ≤ fuel.
 
 I also wrote CA12D (PR 511), which isn't on this base. Nothing of it is imported, copied or needed here. The two steps prove their overlap, two draws at q = 2, by different routes.
 
@@ -110,6 +110,6 @@ All agree. At q = 2 with bounds up to 6 the enumeration also finds the review's 
 
 ## 9. Decision
 
-**Accept the interval as the direct answer to CA11H's payment query at any fuel.** A client that wants the answers, their number or the last one can ask for the span. A client that wants to know whether the search has ended has to compare b + c with the fuel, or prove that `solutions` is `none` and use that as a separate fact.
+**Accept the interval as the direct answer to CA11H's payment query at any fuel.** A client that wants the answers, their number or the last one can ask for the span. A client that wants to know whether the search has ended has to compare b + c with the fuel, which is the only test for that. If `solutions` is `none`, that proves that there is no solution at any fuel, and nothing about the search: for target 5 with bounds 2 and 1, the search at fuel 2 is still cut. Return the status and the evidence about solutions separately.
 
 Don't stop a scan at the first unaffordable solution for a coin worth 1. No decision of Tim's is needed for this step to land.

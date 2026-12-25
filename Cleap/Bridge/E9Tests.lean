@@ -19,8 +19,14 @@ import Cleap.Bridge.REP3Demand
 import Cleap.Bridge.REP5Basis
 -- The same for step REP18.
 import Cleap.Bridge.REP18Envs
+-- The same for step REP21.
+import Cleap.Bridge.REP21Code
+-- The same for step REP27.
+import Cleap.Bridge.REP27Pair
 -- The same for step REP9.
 import Cleap.Bridge.REP9Basis
+-- The same for step REP24.
+import Cleap.Bridge.REP24Count
 -- The same for step REP11.
 import Cleap.Bridge.REP11Four
 -- The same for step REP15.
@@ -29,12 +35,16 @@ import Cleap.Bridge.REP15Name
 import Cleap.Bridge.REP14Insert
 -- The same for step REP20.
 import Cleap.Bridge.REP20Table
+-- The same for step REP26.
+import Cleap.Bridge.REP26Five
 -- The same for step REP12.
 import Cleap.Bridge.REP12Sites
 -- The same for step REP17.
 import Cleap.Bridge.REP17Constructor
 -- The same for step REP16.
 import Cleap.Bridge.REP16Nested
+-- The same for step REP23.
+import Cleap.Bridge.REP23Residual
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 

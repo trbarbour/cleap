@@ -1,0 +1,5 @@
+clients/CA15D/Rows.agda
+clients/CA15D/Answer.agda
+clients/CA15D/Exact.agda
+clients/CA15D/Listed.agda
+clients/CA15D/Controls.agda

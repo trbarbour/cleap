@@ -1,0 +1,16 @@
+# Step M30 (doc/TASK-LEAN-AFTER-562.md): the finder of derivations on many requests, outside the build. `run.sh` says how to use it.
+name = "M30Measure"
+defaultTargets = ["m30"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m30"
+root = "Measure"

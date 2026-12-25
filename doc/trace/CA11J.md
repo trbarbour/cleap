@@ -17,6 +17,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 5. CA11C's store with compressed paths can be chosen too. The plain trie stays for comparison | Tim's choice of 24 December | The theorems of `CA11J.Certified` for it; `CA11J.Compressed`; `CA11J.Controls`; `ca11j/engines.py` |
 | 6. One rule for a call with any number of arguments: `Link.Spine`, which `Link.Derive` uses for every call | REPORT-CA12F, section 8 | `Coverage`, whose translations are all derived with it; CA12F's `Cases`, `Faults`, `arity.py` |
 | 6. The shared examples have a call with three arguments (`slots`, `slotted`) and a binding inside a binding that reads the outer or the inner variable (`outerOfTwo`, `innerOfTwo`), and bindings of plain parameters (`rebound`), each with a source term written by hand in `Agreement` | REPORT-CA12F, section 8; REPORT-CA12H, section 8; CA13F (#549) | `ca12f/faults.sh`, `ca12h/replay.sh faults`: faults that the library's evidence accepted are refused there |
+| 8. A third search can be chosen, by rounds: `CA11J.Rounds`. A session gives the next k answers within a quota | Tim's decision of 25 December on REPORT-CA14G, section 8 | `CA11J.RoundsCertified`: the certificate of the engines, for any requests; `CA11J.RoundsControls`; `test/refused/CA11J/OtherRound`; `ca11j/engines.py`, part 4 |
+| 9. The answers can be had as a stream that ends with the status: `CA11J.Streams`, with any of the three stores | Tim's decision of 25 December on the question that REPORT-CA11J left open; REPORT-CA13A, section 7 | `CA11J.StreamsCertified`; `CA11J.StreamsControls`; `test/refused/CA11J/CutUntold`; `ca11j/engines.py`, parts 1, 2 and 6 |
 
 ## Decisions, and what was rejected
 
@@ -51,6 +53,24 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **CA12E's quiet rules stay where they are.** On a copy, a call of `slots` whose arguments are calls of `less`, `weigh` and `below`, with the translations that CA12E derives, is proved by `derive`. The other way round, a step that calls a function of three arguments, CA12E's producer still refuses, since it has its own case for arguments. That belongs to adopting the quiet rules, which its report proposes as a change of its own.
 
 **The class of a module is what its step says, and not what it would pass.** `gate.py propose` calls each safe module core. Fourteen are support by their own reports, and most of these would pass as core too. They read requests, print or count for a measurement. As support they can't come to be under a proof.
+
+**The search by rounds isn't an engine.** `CA11J.Certified.as-runtime` says that all engines return one list, and this search has another order. A common type would have to give up that theorem, or mix a fuel with a quota.
+
+**A session holds no answers and no step.** CA14G's state has both. In a session the step is one, by `by-one`, and what was found has been handed over. So a client can't change the step half way, or stop with an answer still inside.
+
+**A request names its two numbers** ([review after #564](../REVIEW-AGDA-AFTER-564.md), section 4). `more 1 0` did nothing, and the call didn't show why. `1 answers-within 0` does. Two types of their own, one for each number, would add conversions and tell a reader no more.
+
+**`Session` stays public in the study.** The same review proposes to hide it, or to add a checked history, for wider use. That is among the limits in REPORT-CA11J, and not done here: `RoundsCertified` and the controls speak about states.
+
+**`more` is opaque.** Without that, a client's `with more r s` ran the search three times when compiled: once for the answers and once for each field of the session. `serve` and `given` hand each result to a function, since a name in a `where` is computed again at each use. The alternative, a rule that clients must not use `with` here, can't be checked.
+
+**The count of the work is made at `-O0`** (CA17F). At `-O` GHC can merge two searches, so a client that asks for both passes or fails by chance. The build at `-O0` counts what Agda wrote. The bound on bytes is still checked in the usual build.
+
+**The stream takes a store and no `join`.** Nothing is joined in it. So a client can't name a combination that means nothing.
+
+**One walk for all stores, and one proof.** `Walk` has the store's two operations as parameters. The other way, a copy of the walk for each store as the engines have it, would need a proof for each.
+
+**`fold` in the core doesn't force its summary.** Forcing needs `Agda.Builtin.Strict`, which the core may not import. A program uses `fold!` of `CA13A.Demands`, which is executable support and is proved to give the same value.
 
 ## What was run
 
@@ -98,3 +118,15 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 7 | `gate.py check` on main with CA13A and CA13F, and all changes to here | Passed: 244 core roots, 22 support roots, 320 modules reached |
 | 7, its first run on GitHub | Part `roots` ended with 2, no verdict: the collector's toolchain didn't build | `agda/caf2/` and `agda/caf3/toolchain.nix` told GHC to write to `/build`, which exists only in Nix's sandbox. Nix falls back to building without one where it may not make it, which I take to be the case on GitHub's machines. With the sandbox switched off and `/build` blocked, the two programs fail here as well. They write to `$NIX_BUILD_TOP` now, and build in both ways |
 | 7 | `gate.py` prints the end of what a failed collector said | The run above quoted only its last line, which didn't name the cause |
+| 8 | `CA11J.RoundsControls` and `test/refused/CA11J/OtherRound` | Accepted, and refused with UnequalTerms (`5 != 2`): the (2,0) of price 3 is the sixth answer of the engine and not the third |
+| 8, first version | `ca11j/engines.py`, and GHC's profile of `triangle 96` | All results right, but 57,617,520 steps of comparing identifiers against 19,205,840 of the reference: each request ran three times |
+| 8 | `ca11j/engines.py` | 1,719 runs of the engines as before. 563 runs by rounds gave what an account without a search expects. An answer of price 16 beside trees of 2^40 leaves: 158 ms, 473 bytes for each transition |
+| 8 | Four faults put into a copy of `CA11J.Rounds`, one at a time | All noticed: a growing step, `exhausted` said too early, answers in the wrong order, and `more` no longer opaque (1,113 bytes) |
+| 8, after the review of #584 | `CA11J.RoundsControls`: `idle`, `complete-but-cut`, `seen-to-be-complete` | Accepted. A quota of 0 leaves the session as it was, and a client with the only answer still reads `cut` |
+| 8, after the review of #584 | `ca11j/engines.py`, new part 5: GHC counts the transitions of one request | 2,047 for a client of the answers, of the session, and of both, as the tree has. 6,141 with a copy of `more` that isn't opaque. The other parts as before |
+| 9 | `CA11J.StreamsControls` and `test/refused/CA11J/CutUntold` | Accepted, and refused with UnequalTerms (`cut != exhausted`) |
+| 9 | `ca11j/engines.py` | 3,244 runs on ten names, streams included, print what an account without a search expects. First answer of `triangle 128` with 0.13 MB allocated, with each store. Live data as in REPORT-CA11J, section 7 |
+| 9, a first version of its last part | The answers of `triangle 256` were counted and not read | 43 MB live with the stream, 39 and 45 with the engines. The part now reads every number, as CA13A's measurement did |
+| 9, merged with the last form of change 8 | `ca11j/engines.py` | All six parts passed |
+| 8, after CA17F | `ca11j/engines.py`, part 5 at `-O0`, with exact numbers | 2,047 for the three right clients. 6,141 for the one without `opaque`, 4,094 for the one that names the result in a `let`. All other parts passed |
+| 8, after CA17F | The same with the earlier flags | It fails, as it should: the client with a `let` shows 2,047, so the earlier count could not see it |

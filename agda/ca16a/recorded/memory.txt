@@ -1,0 +1,68 @@
+answers: 2520 runs printed what was expected, on 9 engines and streams
+Peak live MB, from one run each that collects after every 256 KB: a lower bound
+
+climb, all answers, then the status | 500 | 1000 | 2000
+list, strict | 3.11 | 12.16 | 48.24
+list, waiting | 3.14 | 12.23 | 48.40
+list, stream | 0.14 | 0.23 | 0.43
+plain trie, strict | 7.83 | 31.01 | 127.98
+plain trie, waiting | 8.12 | 31.89 | 128.27
+plain trie, stream | 7.84 | 31.19 | 123.69
+compressed, strict | 5.07 | 20.19 | 78.40
+compressed, waiting | 5.13 | 20.22 | 80.48
+compressed, stream | 5.04 | 19.64 | 78.90
+
+climb's tree, short names, all answers, then the status | 500 | 1000 | 2000
+list, strict | 0.12 | 0.23 | 0.38
+list, waiting | 3.03 | 12.09 | 48.24
+list, stream | 0.04 | 0.16 | 0.33
+plain trie, strict | 0.18 | 0.45 | 0.96
+plain trie, waiting | 3.06 | 12.18 | 46.59
+plain trie, stream | 0.13 | 0.39 | 0.95
+compressed, strict | 0.25 | 0.55 | 1.13
+compressed, waiting | 3.08 | 12.03 | 48.23
+compressed, stream | 0.21 | 0.51 | 1.09
+
+climb's tree, short names, numbers as generated, all answers, then the status | 500 | 1000 | 2000
+list, strict | 3.10 | 12.15 | 48.25
+list, waiting | 3.13 | 12.21 | 48.39
+list, stream | 0.14 | 0.23 | 0.44
+plain trie, strict | 3.11 | 12.15 | 48.24
+plain trie, waiting | 3.14 | 12.21 | 48.39
+plain trie, stream | 0.26 | 0.51 | 1.03
+compressed, strict | 3.10 | 12.15 | 48.25
+compressed, waiting | 3.14 | 12.21 | 48.37
+compressed, stream | 0.28 | 0.57 | 1.21
+
+upTo, all answers, then the status | 500 | 1000 | 2000
+list, strict | 3.09 | 11.96 | 48.06
+list, waiting | 0.17 | 0.29 | 0.53
+list, stream | 0.08 | 0.13 | 0.22
+plain trie, strict | 3.14 | 12.22 | 48.42
+plain trie, waiting | 0.20 | 0.33 | 0.60
+plain trie, stream | 0.11 | 0.16 | 0.29
+compressed, strict | 3.13 | 12.20 | 48.37
+compressed, waiting | 0.18 | 0.31 | 0.56
+compressed, stream | 0.09 | 0.14 | 0.24
+
+triangle, all answers, then the status | 32 | 64 | 128
+list, strict | 0.29 | 1.64 | 10.53
+list, waiting | 0.20 | 0.67 | 2.45
+list, stream | 0.10 | 0.27 | 0.96
+plain trie, strict | 0.34 | 1.65 | 10.57
+plain trie, waiting | 0.23 | 0.68 | 2.48
+plain trie, stream | 0.10 | 0.29 | 0.99
+compressed, strict | 0.34 | 1.65 | 10.59
+compressed, waiting | 0.23 | 0.68 | 2.48
+compressed, stream | 0.11 | 0.29 | 0.98
+
+climb, the first answer | 500 | 1000 | 2000
+list, strict | 3.06 | 11.76 | 47.87
+list, waiting | 0.15 | 0.25 | 0.52
+list, stream | 0.05 | 0.14 | 0.40
+plain trie, strict | 7.78 | 30.83 | 127.17
+plain trie, waiting | 8.13 | 32.16 | 127.13
+plain trie, stream | 7.82 | 31.10 | 123.24
+compressed, strict | 5.04 | 20.13 | 78.23
+compressed, waiting | 5.06 | 20.21 | 78.65
+compressed, stream | 5.04 | 19.64 | 78.90
