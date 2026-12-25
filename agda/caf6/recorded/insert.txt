@@ -1,0 +1,113 @@
+## 597b1c5f6ee8b5d0e926d1113bcf704e25f231ee
+ok      CA10AQ at the beginning, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA10AQ at the beginning, alternate, studies1: the script takes the model's groups, in its order: 29 groups, 337 files
+ok      CA10AQ at the beginning, alternate, studies2: the script takes the model's groups, in its order: 29 groups, 323 files
+ok      CA10AQ at the beginning, alternate: each of the 730 roots is checked once over the three jobs
+ok      CA10AQ at the beginning, alternate: what moves: 56 of 57 directories
+ok      CA10AQ at the beginning, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA10AQ at the beginning, by-name, studies1: the script takes the model's groups, in its order: 31 groups, 370 files
+ok      CA10AQ at the beginning, by-name, studies2: the script takes the model's groups, in its order: 27 groups, 290 files
+ok      CA10AQ at the beginning, by-name: each of the 730 roots is checked once over the three jobs
+ok      CA10AQ at the beginning, by-name: what moves: 0 of 57 directories
+ok      CA13CQ at the middle, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA13CQ at the middle, alternate, studies1: the script takes the model's groups, in its order: 29 groups, 326 files
+ok      CA13CQ at the middle, alternate, studies2: the script takes the model's groups, in its order: 29 groups, 334 files
+ok      CA13CQ at the middle, alternate: each of the 730 roots is checked once over the three jobs
+ok      CA13CQ at the middle, alternate: what moves: 28 of 57 directories
+ok      CA13CQ at the middle, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA13CQ at the middle, by-name, studies1: the script takes the model's groups, in its order: 31 groups, 370 files
+ok      CA13CQ at the middle, by-name, studies2: the script takes the model's groups, in its order: 27 groups, 290 files
+ok      CA13CQ at the middle, by-name: each of the 730 roots is checked once over the three jobs
+ok      CA13CQ at the middle, by-name: what moves: 0 of 57 directories
+ok      CA9CQ at the end, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA9CQ at the end, alternate, studies1: the script takes the model's groups, in its order: 29 groups, 328 files
+ok      CA9CQ at the end, alternate, studies2: the script takes the model's groups, in its order: 29 groups, 332 files
+ok      CA9CQ at the end, alternate: each of the 730 roots is checked once over the three jobs
+ok      CA9CQ at the end, alternate: what moves: 0 of 57 directories
+ok      CA9CQ at the end, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA9CQ at the end, by-name, studies1: the script takes the model's groups, in its order: 31 groups, 370 files
+ok      CA9CQ at the end, by-name, studies2: the script takes the model's groups, in its order: 27 groups, 290 files
+ok      CA9CQ at the end, by-name: each of the 730 roots is checked once over the three jobs
+ok      CA9CQ at the end, by-name: what moves: 0 of 57 directories
+
+estimated from recorded/cost.tsv: 2049 s of work in 57 groups, 573 s of it (28%) on modules of other groups
+one group: median 29 s, mean 36 s, most 133 s; the new one 24 s
+with the best possible balance and order, each job's groups need 256 s with 4 workers
+
+rule and place                    work 1  work 2  excess  ends 1  ends 2   moved
+alternate, as it is                  971    1078      5%     270     318        
+alternate, beginning (CA10AQ)       1114     959      7%     325     268      56
+alternate, middle (CA13CQ)          1068    1006      3%     291     303      28
+alternate, end (CA9CQ)               971    1102      6%     270     323       0
+by-name, as it is                   1182     867     15%     326     259        
+by-name, beginning (CA10AQ)         1206     867     16%     328     259       0
+by-name, middle (CA13CQ)            1206     867     16%     332     259       0
+by-name, end (CA9CQ)                1206     867     16%     332     259       0
+
+a new group after each of the directories in turn: the longer job's end, and how many move
+  alternate  now 318 s; then median 316 s, from 296 to 342 s; 28 move on average, at most 56
+  by-name    now 326 s; then median 326 s, from 326 to 334 s; 0 move on average, at most 0
+
+the study's own growth, in the order of landing, from the 10th directory on
+  alternate  the fuller job has 5% more than half of the work (median), at most 22%; 274 moves
+  by-name    the fuller job has 22% more than half of the work (median), at most 43%; 0 moves
+
+10,000 random dealings of these costs: median excess 12%, one in twenty over 34%
+30 of 30 as expected
+
+## 699aec04658327f8d84dddf9de3a7309d8aee0c6, the brief's base, with the seconds of the later commit
+ok      CA10AQ at the beginning, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA10AQ at the beginning, alternate, studies1: the script takes the model's groups, in its order: 19 groups, 238 files
+ok      CA10AQ at the beginning, alternate, studies2: the script takes the model's groups, in its order: 19 groups, 213 files
+ok      CA10AQ at the beginning, alternate: each of the 521 roots is checked once over the three jobs
+ok      CA10AQ at the beginning, alternate: what moves: 36 of 37 directories
+ok      CA10AQ at the beginning, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA10AQ at the beginning, by-name, studies1: the script takes the model's groups, in its order: 22 groups, 273 files
+ok      CA10AQ at the beginning, by-name, studies2: the script takes the model's groups, in its order: 16 groups, 178 files
+ok      CA10AQ at the beginning, by-name: each of the 521 roots is checked once over the three jobs
+ok      CA10AQ at the beginning, by-name: what moves: 0 of 37 directories
+ok      CA12CQ at the middle, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA12CQ at the middle, alternate, studies1: the script takes the model's groups, in its order: 19 groups, 222 files
+ok      CA12CQ at the middle, alternate, studies2: the script takes the model's groups, in its order: 19 groups, 229 files
+ok      CA12CQ at the middle, alternate: each of the 521 roots is checked once over the three jobs
+ok      CA12CQ at the middle, alternate: what moves: 18 of 37 directories
+ok      CA12CQ at the middle, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA12CQ at the middle, by-name, studies1: the script takes the model's groups, in its order: 21 groups, 264 files
+ok      CA12CQ at the middle, by-name, studies2: the script takes the model's groups, in its order: 17 groups, 187 files
+ok      CA12CQ at the middle, by-name: each of the 521 roots is checked once over the three jobs
+ok      CA12CQ at the middle, by-name: what moves: 0 of 37 directories
+ok      CA9CQ at the end, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA9CQ at the end, alternate, studies1: the script takes the model's groups, in its order: 19 groups, 218 files
+ok      CA9CQ at the end, alternate, studies2: the script takes the model's groups, in its order: 19 groups, 233 files
+ok      CA9CQ at the end, alternate: each of the 521 roots is checked once over the three jobs
+ok      CA9CQ at the end, alternate: what moves: 0 of 37 directories
+ok      CA9CQ at the end, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      CA9CQ at the end, by-name, studies1: the script takes the model's groups, in its order: 22 groups, 273 files
+ok      CA9CQ at the end, by-name, studies2: the script takes the model's groups, in its order: 16 groups, 178 files
+ok      CA9CQ at the end, by-name: each of the 521 roots is checked once over the three jobs
+ok      CA9CQ at the end, by-name: what moves: 0 of 37 directories
+
+estimated from recorded/cost.tsv: 1480 s of work in 37 groups, 354 s of it (24%) on modules of other groups
+one group: median 29 s, mean 40 s, most 129 s; the new one 24 s
+with the best possible balance and order, each job's groups need 185 s with 4 workers
+
+rule and place                    work 1  work 2  excess  ends 1  ends 2   moved
+alternate, as it is                  753     727      2%     242     210        
+alternate, beginning (CA10AQ)        762     742      1%     219     239      36
+alternate, middle (CA12CQ)           692     812      8%     215     258      18
+alternate, end (CA9CQ)               753     751      0%     242     219       0
+by-name, as it is                    876     604     18%     258     193        
+by-name, beginning (CA10AQ)          900     604     20%     261     193       0
+by-name, middle (CA12CQ)             876     628     17%     258     193       0
+by-name, end (CA9CQ)                 900     604     20%     263     193       0
+
+a new group after each of the directories in turn: the longer job's end, and how many move
+  alternate  now 242 s; then median 242 s, from 207 to 258 s; 18 move on average, at most 36
+  by-name    now 258 s; then median 258 s, from 258 to 267 s; 0 move on average, at most 0
+
+the study's own growth, in the order of landing, from the 10th directory on
+  alternate  the fuller job has 5% more than half of the work (median), at most 22%; 141 moves
+  by-name    the fuller job has 35% more than half of the work (median), at most 43%; 0 moves
+
+10,000 random dealings of these costs: median excess 14%, one in twenty over 41%
+30 of 30 as expected

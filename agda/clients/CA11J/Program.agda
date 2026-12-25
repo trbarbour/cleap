@@ -18,7 +18,9 @@
 -- that is always there; l prints only the status of what is left; w and n use both, and get
 -- it wrong: w with a copy of `more` that isn't opaque, n with a `let`. There is one member
 -- more here, h: one answer of price n, beside trees of height 40 that only fail
--- (CA14G.Workloads).
+-- (CA14G.Workloads); and b: 1,024 paths of n + 10 choices whose keys begin one another, all
+-- waiting at once (CA17D.Workloads). With `bc` for `by` the store is the compressed one. The
+-- requests w and n have only `by`.
 --
 -- No proof is imported.
 module CA11J.Program where
@@ -31,8 +33,10 @@ open import CA10F.Program using (showStatus)
 open import CA10J.Program using (Work; work; works)
 open import CA14G.Machine using (module Keep)
 open import CA14G.Workloads using (hidden)
+open import CA17D.Workloads using (broom; close)
 open import CA11J.Engines
 open import CA11J.Rounds
+open import CA11J.RoundsStores using (Keeping; list; compressed; SessionIn; by-rounds-in; more-in; state-in; given-in)
 open import CA11J.Streams
 open import CA13A.Demands using (fold!; foldl!; mix)
 open import Agda.Builtin.Char using (Char)
@@ -90,24 +94,24 @@ searcher s   j   with engine s j
 ... | just e  = just (inl e)
 ... | nothing = nothing
 
-batches : (τ : Ty) (k quota times : Nat) → Session (Val τ) → String
-batches τ k quota zero    s = showStatus (state-of s) & "\n"
-batches τ k quota (suc m) s with state-of s | more (k answers-within quota) s
+batches : (h : Keeping) (τ : Ty) (k quota times : Nat) → SessionIn h (Val τ) → String
+batches h τ k quota zero    s = showStatus (state-in h s) & "\n"
+batches h τ k quota (suc m) s with state-in h s | more-in h (k answers-within quota) s
 ... | exhausted | _      = "exhausted\n"
-... | cut       | vs , r = all vs & "; " & batches τ k quota m r
+... | cut       | vs , r = all vs & "; " & batches h τ k quota m r
   where
   all : List (Val τ) → String
   all []       = ""
   all (v ∷ vs) = showValue τ v & " " & all vs
 
 -- One request by clients that use one part of what it gives. Each must cost one search.
-answers-only : (τ : Ty) → Request → Session (Val τ) → String
-answers-only τ r s with more r s
+answers-only : (h : Keeping) (τ : Ty) → Request → SessionIn h (Val τ) → String
+answers-only h τ r s with more-in h r s
 ... | vs , _ = showOutcome τ (outcome vs cut)
 
-left-only : (τ : Ty) → Request → Session (Val τ) → String
-left-only τ r s with more r s
-... | _ , rest = showStatus (state-of rest) & "\n"
+left-only : (h : Keeping) (τ : Ty) → Request → SessionIn h (Val τ) → String
+left-only h τ r s with more-in h r s
+... | _ , rest = showStatus (state-in h rest) & "\n"
 
 -- The mistake that `opaque` rules out, on purpose: it computes the same, but Agda copies it
 -- to each place that uses a part of the result. It shows that the count notices this.
@@ -125,6 +129,7 @@ named τ r s = let next = more r s in showOutcome τ (outcome (fst next) (state-
 
 member-by-rounds : Char → Nat → Maybe Work
 member-by-rounds 'h' n = just (work nat (hidden n 40 []))
+member-by-rounds 'b' n = just (work nat (broom n (close (n + 10))))
 member-by-rounds w   n = works w n
 
 program : String → String
@@ -149,22 +154,27 @@ program input = read (primStringToList input)
     after nothing   = nothing
   ... | _ = nothing
 
-  in-rounds : Char → Char → Maybe (List Nat) → String
-  in-rounds w d (just (n ∷ first ∷ k ∷ quota ∷ times ∷ [])) with member-by-rounds w n | d
-  ... | just (work τ t) | 'r' = batches τ k quota times (by-rounds first t)
-  ... | just (work τ t) | 'a' = showOutcome τ (given (copies times) (by-rounds first t))
+  wrong : Keeping → String → String
+  wrong list       text = text
+  wrong compressed _    = "not a request\n"
+
+  in-rounds : Keeping → Char → Char → Maybe (List Nat) → String
+  in-rounds h w d (just (n ∷ first ∷ k ∷ quota ∷ times ∷ [])) with member-by-rounds w n | d
+  ... | just (work τ t) | 'r' = batches h τ k quota times (by-rounds-in h first t)
+  ... | just (work τ t) | 'a' = showOutcome τ (given-in h (copies times) (by-rounds-in h first t))
     where
     copies : Nat → List Request
     copies zero    = []
     copies (suc m) = k answers-within quota ∷ copies m
-  ... | just (work τ t) | 'f' = answers-only τ (k answers-within quota) (by-rounds first t)
-  ... | just (work τ t) | 'l' = left-only τ (k answers-within quota) (by-rounds first t)
-  ... | just (work τ t) | 'w' = repeated τ (k answers-within quota) (by-rounds first t)
-  ... | just (work τ t) | 'n' = named τ (k answers-within quota) (by-rounds first t)
+  ... | just (work τ t) | 'f' = answers-only h τ (k answers-within quota) (by-rounds-in h first t)
+  ... | just (work τ t) | 'l' = left-only h τ (k answers-within quota) (by-rounds-in h first t)
+  ... | just (work τ t) | 'w' = wrong h (repeated τ (k answers-within quota) (by-rounds first t))
+  ... | just (work τ t) | 'n' = wrong h (named τ (k answers-within quota) (by-rounds first t))
   ... | _               | _   = "not a request\n"
-  in-rounds _ _ _ = "not a request\n"
+  in-rounds _ _ _ _ = "not a request\n"
 
   read : List Char → String
-  read ('b' ∷ 'y' ∷ w ∷ d ∷ ' ' ∷ cs) = in-rounds w d (numbers 5 cs)
+  read ('b' ∷ 'c' ∷ w ∷ d ∷ ' ' ∷ cs) = in-rounds compressed w d (numbers 5 cs)
+  read ('b' ∷ 'y' ∷ w ∷ d ∷ ' ' ∷ cs) = in-rounds list w d (numbers 5 cs)
   read (s ∷ j ∷ w ∷ d ∷ ' ' ∷ cs) = with-numbers (searcher s j) w d (number cs)
   read _                          = "not a request\n"

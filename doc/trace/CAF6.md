@@ -1,0 +1,30 @@
+# Step CAF6: what a new study costs the Agda check (25 December)
+
+Source: `doc/TASK-AGDA-AFTER-559.md`, CAF6 and its common acceptance; `doc/REVIEW-AGDA-AFTER-559.md`. Report `doc/reports/REPORT-CAF6.md`. Built on main `597b1c5`, and compared on the brief's `699aec0` too: the coordinator asked for the present state, since the audit gate and twenty studies had been added.
+
+## Predictions, written before any clock was read
+
+1. Rechecked work is the same for every assignment, since each group has a copy of its own. **Right.**
+2. More than half of the modules that the study jobs check are checked again there. **Right by count** (885 against 651 roots). By time it is about 28%.
+3. A new group early in the order moves about all later groups, and the longer job gets longer by less than 10%. **Right** (56 of 57; 2% by the model).
+4. A hash of the name balances worse than alternation. **Right** (15% against 5%).
+5. Part `roots` takes longer than either study job, so balance doesn't shorten the whole check. **Right here** (748 s against 626 s), **wrong on GitHub**: in 30 of 62 runs a study job was the longest. The report said otherwise until this step's own pull request ran.
+
+## Requirements
+
+| Requirement of the brief | Met by | Checked by |
+| --- | --- | --- |
+| Discovery, ordering and assignment reconstructed | `assign.discover`, `in_order`, `alternate`; `replay.started` for the order of bash | `replay.py verify`, 16 of 16 |
+| Against the actual script on a disposable tree | `replay.run` with a stand-in for Agda | The same |
+| A manifest of accepted and refused coverage by group and job | `recorded/manifest.tsv` | `verify` compares its rule with the files that the script checked |
+| Modules checked again accounted for apart | `assign.again`, `recorded/cost.tsv` | `replay.py needs`, 57 of 57 against Agda's own account |
+| Each root counted once | `assign.discover`; `assign.uncovered` over all jobs | `verify`, `insert` |
+| A private group at the beginning, middle and end | `replay.insert` | `insert`, 30 of 30 on each commit |
+| One deterministic alternative that keeps groups stable | `assign.by_name` | No directory moves, by the script |
+| What moves, coverage, imbalance, repeated work | Report, sections 3 and 4 | `insert` |
+| Missing refusal, duplicate group, empty group, one name on both sides | `replay.CASES` | `cases`, 25 of 25, with the pinned Agda |
+| Expected diagnostics kept | The script's own `refused`, unchanged | Four of the cases |
+| Estimates apart from wall time | Report, sections 3 and 4 | `recorded/times.txt` holds the clock's times |
+| A recommendation, with a reason | Report, section 6 | |
+
+No Agda module, no assumption and no audited root is added. The runs of `modules`, `studies1`, `studies2` and the audit in `recorded/times.txt` are the clean check of those parts at `597b1c5`. The other four parts passed on this step's own tree, and so did the inventory's gate.

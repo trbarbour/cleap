@@ -2,7 +2,7 @@
 """Step I38's cases on a small package, with Lake itself: `python3 scripts/i38/test_i38.py [-k NAME]` (about 2 minutes, Lean on PATH).
 
 Every green run goes through `Case.both`: the two arms give the same verdict and compile the same targets, their pruned stores
-are the same by path and content, and a clean consumer builds nothing from either. The last class tests the reader alone.
+are the same by path and content, and a clean consumer builds nothing from either. The reader's own refusals are tested in scripts/test_lake_live.py.
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ from pathlib import Path
 
 import arms
 import cold
-import live_set
-from live_set import Refused
+import lake_live
+from lake_live import Refused
 
 LAKEFILE = """name = "small"
 defaultTargets = ["T", "tool"]
@@ -157,7 +157,7 @@ class Red(Case):
                 self.both(green=False)
                 self.assertFalse((self.dir / "b" / "list").exists())
                 with self.assertRaisesRegex(Refused, "ended with 1"):
-                    live_set.collect(self.dir / "b" / "token", self.dir / "b" / "tree/.lake/build", 1)
+                    lake_live.collect(self.dir / "b" / "token", self.dir / "b" / "tree/.lake/build", 1)
                 self.sources = kept
 
     def test_no_comparison_of_a_red_cold_build(self) -> None:
@@ -175,7 +175,7 @@ class Red(Case):
         began = self.dir / "began"
         self.sources["T/B.lean"] += f'#eval do\n  IO.FS.writeFile "{began}" ""\n  IO.sleep 60000\n'
         tree, store, token = self.tree("b"), self.store("b"), self.dir / "b" / "token"
-        live_set.begin(token, tree / ".lake/build")
+        lake_live.begin(token, tree / ".lake/build")
         p = subprocess.Popen(["lake", "build", "--wfail"], cwd=tree, env=arms.environment(store), start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         while not began.exists():
@@ -184,12 +184,12 @@ class Red(Case):
         self.assertNotEqual(p.wait(), 0)
         self.assertTrue(list((tree / ".lake/build").rglob("*.trace")), "the case is empty: nothing was built before it ended")
         with self.assertRaisesRegex(Refused, "ended with"):
-            live_set.collect(token, tree / ".lake/build", p.returncode)
+            lake_live.collect(token, tree / ".lake/build", p.returncode)
         with self.assertRaisesRegex(Refused, "there before the build"):
-            live_set.begin(token, tree / ".lake/build")
+            lake_live.begin(token, tree / ".lake/build")
         # `collect` can't know a false exit code, but the pruner then finds no more than the store has, and a consumer builds
-        live = live_set.collect(token, tree / ".lake/build", 0)
-        live_set.prune(store, live)
+        live = lake_live.collect(token, tree / ".lake/build", 0)
+        lake_live.prune(store, live)
         self.assertEqual(self.consumer(store)[0], 3)
 
 
@@ -239,8 +239,8 @@ class Early(Case):
 
 
 class Completeness(Case):
-    def collected(self) -> dict[str, live_set.Entry]:
-        return live_set.collect(self.dir / "b" / "token", self.dir / "b" / "tree/.lake/build", 0)
+    def collected(self) -> dict[str, lake_live.Entry]:
+        return lake_live.collect(self.dir / "b" / "token", self.dir / "b" / "tree/.lake/build", 0)
 
     def test_missing_trace_and_record(self) -> None:
         self.both()
@@ -257,7 +257,7 @@ class Completeness(Case):
         for f in (build / "lib/lean/T").glob("A.*"):
             f.unlink()
         short = arms.fresh_copy(store, self.dir / "short")
-        live_set.prune(short, self.collected())
+        lake_live.prune(short, self.collected())
         code, out = self.consumer(short)
         self.assertEqual(code, 3, out)
         self.assertIn("T.A", out)
@@ -275,7 +275,7 @@ class Completeness(Case):
             change(store)
             before = arms.digests(store)
             with self.assertRaisesRegex(Refused, refusal):
-                live_set.prune(store, live)
+                lake_live.prune(store, live)
             self.assertEqual(arms.digests(store), before, "a refusal changed the store")
         record = f"outputs/{scope}/{key}.json"
         bad(lambda s: (s / "artifacts" / name).unlink(), "artifacts of live mappings are not in the store")
@@ -303,106 +303,6 @@ class Completeness(Case):
             r = subprocess.run(["lake", "env", "lean", client.name], cwd=client.parent, env=arms.environment(store), capture_output=True, text=True)
             self.assertEqual(r.returncode == 0, loads, r.stdout + r.stderr)
         self.assertEqual(arms.compare(self.store("b"), changed).contents, (f"artifacts/{name}",))
-
-
-class Reader(unittest.TestCase):
-    MODULE = {"m": False, "o": ["1.olean"], "i": "1.ilean", "c": "1.c"}
-
-    def setUp(self) -> None:
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.build, self.token = Path(tmp.name) / "build", Path(tmp.name) / "token"
-        live_set.begin(self.token, self.build)
-        self.put("lib/lean/A", "a" * 16, self.MODULE, ".olean")
-        self.put("bin/x", "b" * 16, "2", "")
-
-    def put(self, target: str, key: str, outputs: live_set.Json, output: str | None, **change: live_set.Json) -> None:
-        path = self.build / target
-        path.parent.mkdir(parents=True, exist_ok=True)
-        trace = {"schemaVersion": "2025-09-10", "depHash": key, "inputs": [], "outputs": outputs, "log": [], "synthetic": True, **change}
-        path.with_name(path.name + ".trace").write_text(json.dumps({k: v for k, v in trace.items() if v != "omit"}))
-        if output is not None:
-            path.with_name(path.name + output).write_text("")
-
-    def refused(self, why: str) -> None:
-        with self.assertRaisesRegex(Refused, why):
-            live_set.collect(self.token, self.build, 0)
-
-    def test_good(self) -> None:
-        live = live_set.collect(self.token, self.build, 0)
-        self.assertEqual(live, {"a" * 16: live_set.Entry("module", self.MODULE), "b" * 16: live_set.Entry("file", "2")})
-        self.assertEqual(live_set.parse(live_set.render(live)), live)
-
-    def test_malformed_traces(self) -> None:
-        cases: list[tuple[str, dict[str, live_set.Json], str]] = [
-            ("another version", {"schemaVersion": "2026-01-01"}, "version mark"), ("no version", {"schemaVersion": "omit"}, "version mark"),
-            ("a key too many", {"new": 1}, "with the keys"), ("a key too few", {"log": "omit"}, "with the keys")]
-        for name, change, why in cases:
-            with self.subTest(name):
-                self.put("lib/lean/A", "a" * 16, self.MODULE, None, **change)
-                self.refused(why)
-        for key in ("A" * 16, "a" * 15, "a" * 17, "../" + "a" * 13, ""):
-            with self.subTest(key):
-                self.put("lib/lean/A", key, self.MODULE, None)
-                self.refused("the input hash is")
-        for outputs in (None, "1.olean", {**self.MODULE, "o": []}, {**self.MODULE, "l": "1.ltar"}, {**self.MODULE, "c": "../c"}, {"o": ["1.olean"]}):
-            with self.subTest(outputs):
-                self.put("lib/lean/A", "a" * 16, outputs, None)
-                self.refused("lib/lean/A.trace")
-        (self.build / "lib/lean/A.trace").write_text('{"schemaVersion": "2025-09-10", "dep')
-        self.refused("cut short")
-        (self.build / "lib/lean/A.trace").write_text('{"depHash": "1", "depHash": "2"}')
-        self.refused("stated twice")
-
-    def test_file_with_a_modules_outputs(self) -> None:
-        self.put("bin/x", "b" * 16, self.MODULE, None)
-        self.refused("the outputs of a module where a file is expected")
-
-    def test_ownership(self) -> None:
-        for target in ("lib/lean/A.ir", "elsewhere/y", "ir/y.c", "lib/lean/B.trace.nobuild"):
-            with self.subTest(target):
-                self.put(target, "c" * 16, "3.o", "")
-                self.refused("not supported|no known kind")
-                shutil.rmtree(self.build / "elsewhere", ignore_errors=True)
-                for f in self.build.rglob("*"):
-                    if f.is_file() and str(f.relative_to(self.build)).startswith(target):
-                        f.unlink()
-
-    def test_one_key_twice(self) -> None:
-        self.put("ir/y.o", "b" * 16, "2", "")
-        self.assertEqual(len(live_set.collect(self.token, self.build, 0)), 2)
-        self.put("ir/y.o", "b" * 16, "3", "")
-        self.refused("has other outputs in another trace")
-
-    def test_pairs(self) -> None:
-        self.put("ir/y.c.o.export", "d" * 16, "4.o", None)
-        self.refused("traces have no output, e.g. ir/y.c.o.export.trace")
-        (self.build / "ir/y.c.o.export").write_text("")
-        self.assertEqual(len(live_set.collect(self.token, self.build, 0)), 3)
-        (self.build / "ir/z.c.o.export").write_text("")
-        self.refused("outputs have no trace, e.g. ir/z.c.o.export")
-
-    def test_stale(self) -> None:
-        os.utime(self.build / "bin/x.trace", ns=(0, self.token.stat().st_mtime_ns - 1))
-        self.refused("older than the build")
-
-    def test_evidence(self) -> None:
-        with self.assertRaisesRegex(Refused, "ended with -9"):
-            live_set.collect(self.token, self.build, -9)
-        with self.assertRaisesRegex(Refused, "there before the build"):
-            live_set.begin(self.token, self.build)
-        self.token.write_text(json.dumps({"build": "/elsewhere"}))
-        self.refused("another build directory")
-        self.token.unlink()
-        self.refused("no evidence")
-
-    def test_lists(self) -> None:
-        good = live_set.render(live_set.collect(self.token, self.build, 0)).splitlines()
-        for name, lines in {"another mark": ['"2026-03-17"', *good[1:]], "cut": good[:-1], "one lost": [good[0], *good[2:]], "empty": [good[0], "0"],
-                            "twice": [good[0], good[1], good[1], good[2], "3"], "kind": [good[0], good[1].replace("module", "file"), *good[2:]],
-                            "no kind": [good[0], good[1].replace('"kind": "module", ', ""), *good[2:]]}.items():
-            with self.subTest(name), self.assertRaises(Refused):
-                live_set.parse("\n".join(lines))
 
 
 if __name__ == "__main__":

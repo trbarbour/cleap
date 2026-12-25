@@ -1,0 +1,722 @@
+path	group	kind	alternate	by-name	expected error
+clients/Asking.agda	.	accepted	modules	modules
+clients/CA10A/Answers.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/Consumer.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/Controls.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/Examples.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/FromSearch.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/FromSource.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/Provider.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/Scores.agda	CA10A	accepted	studies1	studies1
+clients/CA10A/Served.agda	CA10A	accepted	studies1	studies1
+clients/CA10B/Controls.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Examples.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Lazy.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Link.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Mirror.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Observe.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Provider.agda	CA10B	accepted	studies2	studies2
+clients/CA10B/Reader.agda	CA10B	accepted	studies2	studies2
+clients/CA10C/Chains.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Count.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Examples.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Formula.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Fresh.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Modes.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Polynomials.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Postponed.agda	CA10C	accepted	studies1	studies2
+clients/CA10C/Projection.agda	CA10C	accepted	studies1	studies2
+clients/CA10D/Agreement.agda	CA10D	accepted	studies2	studies1
+clients/CA10D/Controls.agda	CA10D	accepted	studies2	studies1
+clients/CA10D/Reader.agda	CA10D	accepted	studies2	studies1
+clients/CA10D/Store.agda	CA10D	accepted	studies2	studies1
+clients/CA10D/Trie.agda	CA10D	accepted	studies2	studies1
+clients/CA10D/Workloads.agda	CA10D	accepted	studies2	studies1
+clients/CA10E/Budgets.agda	CA10E	accepted	studies1	studies2
+clients/CA10E/Controls.agda	CA10E	accepted	studies1	studies2
+clients/CA10E/Fuel.agda	CA10E	accepted	studies1	studies2
+clients/CA10E/Source.agda	CA10E	accepted	studies1	studies2
+clients/CA10F/Closed.agda	CA10F	accepted	studies2	studies1
+clients/CA10F/Exact.agda	CA10F	accepted	studies2	studies1
+clients/CA10F/Linked.agda	CA10F	accepted	studies2	studies1
+clients/CA10F/Program.agda	CA10F	accepted	studies2	studies1
+clients/CA10F/Projected.agda	CA10F	accepted	studies2	studies1
+clients/CA10F/Ranked.agda	CA10F	accepted	studies2	studies1
+clients/CA10F/Workload.agda	CA10F	accepted	studies2	studies1
+clients/CA10G/Cases.agda	CA10G	accepted	studies1	studies2
+clients/CA10G/Sequence.agda	CA10G	accepted	studies1	studies2
+clients/CA10G/Tagged.agda	CA10G	accepted	studies1	studies2
+clients/CA10J/Agreement.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Controls.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Late.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Linked.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Places.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Program.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Progress.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/RightFirst.agda	CA10J	accepted	studies2	studies1
+clients/CA10J/Searches.agda	CA10J	accepted	studies2	studies1
+clients/CA11A/Bare.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Both.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Consumer.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Controls.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Empty.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Left.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Report.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Requests.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Source.agda	CA11A	accepted	studies1	studies1
+clients/CA11A/Stored.agda	CA11A	accepted	studies1	studies1
+clients/CA11B/Agreement.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Controls.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Demands.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Engines.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Reference.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Strict.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Trees.agda	CA11B	accepted	studies2	studies1
+clients/CA11B/Work.agda	CA11B	accepted	studies2	studies1
+clients/CA11C/Agreement.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Compressed.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Controls.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Count.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Deep.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Joined.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Size.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Store.agda	CA11C	accepted	studies1	studies1
+clients/CA11C/Workloads.agda	CA11C	accepted	studies1	studies1
+clients/CA11D/Controls.agda	CA11D	accepted	studies2	studies1
+clients/CA11D/Maps.agda	CA11D	accepted	studies2	studies1
+clients/CA11D/Operational.agda	CA11D	accepted	studies2	studies1
+clients/CA11D/Routes.agda	CA11D	accepted	studies2	studies1
+clients/CA11D/Square.agda	CA11D	accepted	studies2	studies1
+clients/CA11D/Store.agda	CA11D	accepted	studies2	studies1
+clients/CA11D/Unique.agda	CA11D	accepted	studies2	studies1
+clients/CA11E/Controls.agda	CA11E	accepted	studies1	studies1
+clients/CA11E/Price.agda	CA11E	accepted	studies1	studies1
+clients/CA11E/Source.agda	CA11E	accepted	studies1	studies1
+clients/CA11E/Triangle.agda	CA11E	accepted	studies1	studies1
+clients/CA11F/Controls.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Labelled.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Linked.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Machine.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Meaning.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Program.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Session.agda	CA11F	accepted	studies2	studies1
+clients/CA11F/Work.agda	CA11F	accepted	studies2	studies1
+clients/CA11G/Boundary.agda	CA11G	accepted	studies1	studies2
+clients/CA11G/Cases.agda	CA11G	accepted	studies1	studies2
+clients/CA11G/Match.agda	CA11G	accepted	studies1	studies2
+clients/CA11G/Programs.agda	CA11G	accepted	studies1	studies2
+clients/CA11G/Source.agda	CA11G	accepted	studies1	studies2
+clients/CA11H/Closed.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Counts.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Direct.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Engines.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Exact.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Lenient.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Linked.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Program.agda	CA11H	accepted	studies2	studies1
+clients/CA11H/Workload.agda	CA11H	accepted	studies2	studies1
+clients/CA11J/Certified.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Compressed.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Controls.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Deep.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Engines.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Program.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Rounds.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/RoundsCertified.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/RoundsControls.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/Streams.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/StreamsCertified.agda	CA11J	accepted	studies1	studies1
+clients/CA11J/StreamsControls.agda	CA11J	accepted	studies1	studies1
+clients/CA12A/Account.agda	CA12A	accepted	studies2	studies1
+clients/CA12A/Controls.agda	CA12A	accepted	studies2	studies1
+clients/CA12A/Layers.agda	CA12A	accepted	studies2	studies1
+clients/CA12A/Order.agda	CA12A	accepted	studies2	studies1
+clients/CA12A/Ranked.agda	CA12A	accepted	studies2	studies1
+clients/CA12A/Work.agda	CA12A	accepted	studies2	studies1
+clients/CA12B/Controls.agda	CA12B	accepted	studies1	studies2
+clients/CA12B/Diagnosis.agda	CA12B	accepted	studies1	studies2
+clients/CA12B/Greatest.agda	CA12B	accepted	studies1	studies2
+clients/CA12B/Paths.agda	CA12B	accepted	studies1	studies2
+clients/CA12B/Threshold.agda	CA12B	accepted	studies1	studies2
+clients/CA12C/Compose.agda	CA12C	accepted	studies2	studies2
+clients/CA12C/Controls.agda	CA12C	accepted	studies2	studies2
+clients/CA12C/Support.agda	CA12C	accepted	studies2	studies2
+clients/CA12D/Controls.agda	CA12D	accepted	studies1	studies2
+clients/CA12D/Interval.agda	CA12D	accepted	studies1	studies2
+clients/CA12D/Numbers.agda	CA12D	accepted	studies1	studies2
+clients/CA12D/Program.agda	CA12D	accepted	studies1	studies2
+clients/CA12D/Replay.agda	CA12D	accepted	studies1	studies2
+clients/CA12E/Compare.agda	CA12E	accepted	studies2	studies1
+clients/CA12E/Derived.agda	CA12E	accepted	studies2	studies1
+clients/CA12E/Meaning.agda	CA12E	accepted	studies2	studies1
+clients/CA12E/Neighbours.agda	CA12E	accepted	studies2	studies1
+clients/CA12E/Produce.agda	CA12E	accepted	studies2	studies1
+clients/CA12E/Programs.agda	CA12E	accepted	studies2	studies1
+clients/CA12E/Quiet.agda	CA12E	accepted	studies2	studies1
+clients/CA12F/Cases.agda	CA12F	accepted	studies1	studies1
+clients/CA12F/Faults.agda	CA12F	accepted	studies1	studies1
+clients/CA12F/Matched.agda	CA12F	accepted	studies1	studies1
+clients/CA12F/Programs.agda	CA12F	accepted	studies1	studies1
+clients/CA12F/Spine.agda	CA12F	accepted	studies1	studies1
+clients/CA12G/Cases.agda	CA12G	accepted	studies2	studies2
+clients/CA12G/Correspond.agda	CA12G	accepted	studies2	studies2
+clients/CA12G/Pair.agda	CA12G	accepted	studies2	studies2
+clients/CA12G/Programs.agda	CA12G	accepted	studies2	studies2
+clients/CA12G/Source.agda	CA12G	accepted	studies2	studies2
+clients/CA12H/Elaborated.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Entries.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Expected.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Faults.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Joined.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Mini.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Origins.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Programs.agda	CA12H	accepted	studies1	studies1
+clients/CA12H/Shape.agda	CA12H	accepted	studies1	studies1
+clients/CA12I/Agreement.agda	CA12I	accepted	studies2	studies1
+clients/CA12I/Controls.agda	CA12I	accepted	studies2	studies1
+clients/CA12I/Count.agda	CA12I	accepted	studies2	studies1
+clients/CA12I/Descent.agda	CA12I	accepted	studies2	studies1
+clients/CA12I/Equations.agda	CA12I	accepted	studies2	studies1
+clients/CA12I/Program.agda	CA12I	accepted	studies2	studies1
+clients/CA12I/Workloads.agda	CA12I	accepted	studies2	studies1
+clients/CA13A/Agreement.agda	CA13A	accepted	studies1	studies1
+clients/CA13A/Controls.agda	CA13A	accepted	studies1	studies1
+clients/CA13A/Demands.agda	CA13A	accepted	studies1	studies1
+clients/CA13A/Stream.agda	CA13A	accepted	studies1	studies1
+clients/CA13A/Strict.agda	CA13A	accepted	studies1	studies1
+clients/CA13A/Trees.agda	CA13A	accepted	studies1	studies1
+clients/CA13A/Work.agda	CA13A	accepted	studies1	studies1
+clients/CA13B/Controls.agda	CA13B	accepted	studies2	studies2
+clients/CA13B/Kept.agda	CA13B	accepted	studies2	studies2
+clients/CA13B/Machine.agda	CA13B	accepted	studies2	studies2
+clients/CA13B/Program.agda	CA13B	accepted	studies2	studies2
+clients/CA13B/Simulation.agda	CA13B	accepted	studies2	studies2
+clients/CA13B/Workloads.agda	CA13B	accepted	studies2	studies2
+clients/CA13C/Controls.agda	CA13C	accepted	studies1	studies2
+clients/CA13C/Delivery.agda	CA13C	accepted	studies1	studies2
+clients/CA13C/Ghost.agda	CA13C	accepted	studies1	studies2
+clients/CA13C/Source.agda	CA13C	accepted	studies1	studies2
+clients/CA13D/Arithmetic.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/Controls.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/Cost.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/Draws.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/General.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/Program.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/Threshold.agda	CA13D	accepted	studies2	studies2
+clients/CA13D/Tied.agda	CA13D	accepted	studies2	studies2
+clients/CA13E/Applied.agda	CA13E	accepted	studies1	studies1
+clients/CA13E/Beside.agda	CA13E	accepted	studies1	studies1
+clients/CA13E/Controls.agda	CA13E	accepted	studies1	studies1
+clients/CA13E/Equations.agda	CA13E	accepted	studies1	studies1
+clients/CA13E/Programs.agda	CA13E	accepted	studies1	studies1
+clients/CA13E/Step.agda	CA13E	accepted	studies1	studies1
+clients/CA13E/UpToAlone.agda	CA13E	accepted	studies1	studies1
+clients/CA13F/Binders.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Elaborated.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Lifted.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Look.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Meaning.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Mistaken.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Observed.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Reference.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Reified.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Requests.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Spec.agda	CA13F	accepted	studies2	studies2
+clients/CA13F/Wrong.agda	CA13F	accepted	studies2	studies2
+clients/CA13G/Boundary.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Cases.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Correspond.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Eager.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Observe.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Same.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Source.agda	CA13G	accepted	studies1	studies2
+clients/CA13G/Twice.agda	CA13G	accepted	studies1	studies2
+clients/CA13H/Brute.agda	CA13H	accepted	studies2	studies2
+clients/CA13H/Controls.agda	CA13H	accepted	studies2	studies2
+clients/CA13H/Enumerate.agda	CA13H	accepted	studies2	studies2
+clients/CA13H/Language.agda	CA13H	accepted	studies2	studies2
+clients/CA13H/Occurrences.agda	CA13H	accepted	studies2	studies2
+clients/CA13H/Query.agda	CA13H	accepted	studies2	studies2
+clients/CA13H/Store.agda	CA13H	accepted	studies2	studies2
+clients/CA13I/Cache.agda	CA13I	accepted	studies1	studies1
+clients/CA13I/Controls.agda	CA13I	accepted	studies1	studies1
+clients/CA13I/Keys.agda	CA13I	accepted	studies1	studies1
+clients/CA13I/Replay.agda	CA13I	accepted	studies1	studies1
+clients/CA14A/Bound.agda	CA14A	accepted	studies2	studies2
+clients/CA14A/Cheap.agda	CA14A	accepted	studies2	studies2
+clients/CA14A/Controls.agda	CA14A	accepted	studies2	studies2
+clients/CA14A/Harmless.agda	CA14A	accepted	studies2	studies2
+clients/CA14A/Stable.agda	CA14A	accepted	studies2	studies2
+clients/CA14B/Client.agda	CA14B	accepted	studies1	studies1
+clients/CA14B/Controls.agda	CA14B	accepted	studies1	studies1
+clients/CA14B/Correct.agda	CA14B	accepted	studies1	studies1
+clients/CA14B/Loop.agda	CA14B	accepted	studies1	studies1
+clients/CA14B/Policy.agda	CA14B	accepted	studies1	studies1
+clients/CA14C/Contract.agda	CA14C	accepted	studies2	studies2
+clients/CA14C/Controls.agda	CA14C	accepted	studies2	studies2
+clients/CA14C/Order.agda	CA14C	accepted	studies2	studies2
+clients/CA14C/Paths.agda	CA14C	accepted	studies2	studies2
+clients/CA14C/Program.agda	CA14C	accepted	studies2	studies2
+clients/CA14C/Project.agda	CA14C	accepted	studies2	studies2
+clients/CA14D/Agreement.agda	CA14D	accepted	studies1	studies2
+clients/CA14D/Controls.agda	CA14D	accepted	studies1	studies2
+clients/CA14D/Model.agda	CA14D	accepted	studies1	studies2
+clients/CA14D/Program.agda	CA14D	accepted	studies1	studies2
+clients/CA14D/Solver.agda	CA14D	accepted	studies1	studies2
+clients/CA14E/Cases.agda	CA14E	accepted	studies2	studies1
+clients/CA14E/Expected.agda	CA14E	accepted	studies2	studies1
+clients/CA14E/Link.agda	CA14E	accepted	studies2	studies1
+clients/CA14E/Narrow.agda	CA14E	accepted	studies2	studies1
+clients/CA14E/Programs.agda	CA14E	accepted	studies2	studies1
+clients/CA14E/Scope.agda	CA14E	accepted	studies2	studies1
+clients/CA14G/Bands.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Controls.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Counts.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Demand.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Machine.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Program.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Rounds.agda	CA14G	accepted	studies1	studies1
+clients/CA14G/Workloads.agda	CA14G	accepted	studies1	studies1
+clients/CA15B/Controls.agda	CA15B	accepted	studies2	studies2
+clients/CA15B/Count.agda	CA15B	accepted	studies2	studies2
+clients/CA15B/Later.agda	CA15B	accepted	studies2	studies2
+clients/CA15B/Link.agda	CA15B	accepted	studies2	studies2
+clients/CA15B/Program.agda	CA15B	accepted	studies2	studies2
+clients/CA15B/Regions.agda	CA15B	accepted	studies2	studies2
+clients/CA15C/Aged.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Booleans.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Client.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Controls.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Finite.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Owing.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Signature.agda	CA15C	accepted	studies1	studies2
+clients/CA15C/Table.agda	CA15C	accepted	studies1	studies2
+clients/CA15D/Answer.agda	CA15D	accepted	studies2	studies1
+clients/CA15D/Controls.agda	CA15D	accepted	studies2	studies1
+clients/CA15D/Exact.agda	CA15D	accepted	studies2	studies1
+clients/CA15D/Listed.agda	CA15D	accepted	studies2	studies1
+clients/CA15D/Rows.agda	CA15D	accepted	studies2	studies1
+clients/CA15E/Assignments.agda	CA15E	accepted	studies1	studies1
+clients/CA15E/Controls.agda	CA15E	accepted	studies1	studies1
+clients/CA15E/Prune.agda	CA15E	accepted	studies1	studies1
+clients/CA15E/Settled.agda	CA15E	accepted	studies1	studies1
+clients/CA15E/Sound.agda	CA15E	accepted	studies1	studies1
+clients/CA15E/Source.agda	CA15E	accepted	studies1	studies1
+clients/CA16A/Controls.agda	CA16A	accepted	studies2	studies2
+clients/CA16A/Cost.agda	CA16A	accepted	studies2	studies2
+clients/CA16A/Demands.agda	CA16A	accepted	studies2	studies2
+clients/CA16A/Programs.agda	CA16A	accepted	studies2	studies2
+clients/CA16B/Controls.agda	CA16B	accepted	studies1	studies2
+clients/CA16B/Names.agda	CA16B	accepted	studies1	studies2
+clients/CA16B/Once.agda	CA16B	accepted	studies1	studies2
+clients/CA16B/Run.agda	CA16B	accepted	studies1	studies2
+clients/CA16B/Source.agda	CA16B	accepted	studies1	studies2
+clients/CA16C/Controls.agda	CA16C	accepted	studies2	studies2
+clients/CA16C/Cost.agda	CA16C	accepted	studies2	studies2
+clients/CA16C/First.agda	CA16C	accepted	studies2	studies2
+clients/CA16C/Footprint.agda	CA16C	accepted	studies2	studies2
+clients/CA16C/Reuse.agda	CA16C	accepted	studies2	studies2
+clients/CA16D/Cases.agda	CA16D	accepted	studies1	studies2
+clients/CA16D/Fuel.agda	CA16D	accepted	studies1	studies2
+clients/CA16D/ReadOn.agda	CA16D	accepted	studies1	studies2
+clients/CA16D/Restart.agda	CA16D	accepted	studies1	studies2
+clients/CA16D/Source.agda	CA16D	accepted	studies1	studies2
+clients/CA16D/State.agda	CA16D	accepted	studies1	studies2
+clients/CA17A/Controls.agda	CA17A	accepted	studies2	studies2
+clients/CA17A/Order.agda	CA17A	accepted	studies2	studies2
+clients/CA17A/Prefix.agda	CA17A	accepted	studies2	studies2
+clients/CA17A/Served.agda	CA17A	accepted	studies2	studies2
+clients/CA17A/Sorting.agda	CA17A	accepted	studies2	studies2
+clients/CA17A/Words.agda	CA17A	accepted	studies2	studies2
+clients/CA17B/Asked.agda	CA17B	accepted	studies1	studies2
+clients/CA17B/Bounds.agda	CA17B	accepted	studies1	studies2
+clients/CA17B/Controls.agda	CA17B	accepted	studies1	studies2
+clients/CA17B/Late.agda	CA17B	accepted	studies1	studies2
+clients/CA17B/Machine.agda	CA17B	accepted	studies1	studies2
+clients/CA17B/Same.agda	CA17B	accepted	studies1	studies2
+clients/CA17C/Agreement.agda	CA17C	accepted	studies2	studies1
+clients/CA17C/Controls.agda	CA17C	accepted	studies2	studies1
+clients/CA17C/Held.agda	CA17C	accepted	studies2	studies1
+clients/CA17C/Pauses.agda	CA17C	accepted	studies2	studies1
+clients/CA17C/Program.agda	CA17C	accepted	studies2	studies1
+clients/CA17C/Switch.agda	CA17C	accepted	studies2	studies1
+clients/CA17D/Client.agda	CA17D	accepted	studies1	studies1
+clients/CA17D/Controls.agda	CA17D	accepted	studies1	studies1
+clients/CA17D/Machine.agda	CA17D	accepted	studies1	studies1
+clients/CA17D/Program.agda	CA17D	accepted	studies1	studies1
+clients/CA17D/Same.agda	CA17D	accepted	studies1	studies1
+clients/CA17D/Size.agda	CA17D	accepted	studies1	studies1
+clients/CA17D/Workloads.agda	CA17D	accepted	studies1	studies1
+clients/CA17F/Clients.agda	CA17F	accepted	studies2	studies1
+clients/CA17F/Controls.agda	CA17F	accepted	studies2	studies1
+clients/CA17F/Program.agda	CA17F	accepted	studies2	studies1
+clients/CA17F/Requests.agda	CA17F	accepted	studies2	studies1
+clients/CA17F/Same.agda	CA17F	accepted	studies2	studies1
+clients/CA9A/Canonical.agda	CA9A	accepted	studies1	studies2
+clients/CA9A/Labels.agda	CA9A	accepted	studies1	studies2
+clients/CA9A/Naturals.agda	CA9A	accepted	studies1	studies2
+clients/CA9A/Products.agda	CA9A	accepted	studies1	studies2
+clients/CA9A/Structured.agda	CA9A	accepted	studies1	studies2
+clients/CA9B/Clients.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Contract.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Controls.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Enumerations.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Examples.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Histories.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Joint.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Keys.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Laws.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Normal.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Quotient.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Script.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/ScriptProof.agda	CA9B	accepted	studies2	studies1
+clients/CA9B/Stores.agda	CA9B	accepted	studies2	studies1
+clients/CA9C/Bridge.agda	CA9C	accepted	studies1	studies1
+clients/CA9C/Cases.agda	CA9C	accepted	studies1	studies1
+clients/CA9C/Lists.agda	CA9C	accepted	studies1	studies1
+clients/CA9C/Observers.agda	CA9C	accepted	studies1	studies1
+clients/CA9C/Pairs.agda	CA9C	accepted	studies1	studies1
+clients/CA9C/Partial.agda	CA9C	accepted	studies1	studies1
+clients/CA9C/Universal.agda	CA9C	accepted	studies1	studies1
+clients/Plain.agda	.	accepted	modules	modules
+clients/PlainProof.agda	.	accepted	modules	modules
+clients/Reading.agda	.	accepted	modules	modules
+clients/SearchCertified.agda	.	accepted	modules	modules
+clients/SearchPlain.agda	.	accepted	modules	modules
+clients/SearchProof.agda	.	accepted	modules	modules
+clients/SearchWithEvidence.agda	.	accepted	modules	modules
+clients/WithEvidence.agda	.	accepted	modules	modules
+test/refused/Accumulator.agda	.	refused	modules	modules	GenericDocError
+test/refused/AgreementMissing.agda	.	refused	modules	modules	UnequalTerms
+test/refused/AgreementOfAnother.agda	.	refused	modules	modules	UnequalTerms
+test/refused/CA10A/AskedForRun.agda	CA10A	refused	studies1	studies1	UnequalTerms
+test/refused/CA10A/FinishedEmpty.agda	CA10A	refused	studies1	studies1	ShouldBeEmpty
+test/refused/CA10A/PlacedInCut.agda	CA10A	refused	studies1	studies1	UnequalTerms
+test/refused/CA10A/SwappedFollows.agda	CA10A	refused	studies1	studies1	UnequalTerms
+test/refused/CA10A/SwappedListing.agda	CA10A	refused	studies1	studies1	MismatchedProjectionsError
+test/refused/CA10B/AllFromCut.agda	CA10B	refused	studies2	studies2	UnequalTerms
+test/refused/CA10B/CrossedReader.agda	CA10B	refused	studies2	studies2	UnequalTerms
+test/refused/CA10B/ReversedBits.agda	CA10B	refused	studies2	studies2	UnequalTerms
+test/refused/CA10B/ThisRun.agda	CA10B	refused	studies2	studies2	UnequalTerms
+test/refused/CA10C/CutWithoutLookup.agda	CA10C	refused	studies1	studies2	UnequalTerms
+test/refused/CA10C/DepthModel.agda	CA10C	refused	studies1	studies2	UnequalTerms
+test/refused/CA10C/RepeatedIsNotFresh.agda	CA10C	refused	studies1	studies2	UnequalTerms
+test/refused/CA10D/ConflictingAppend.agda	CA10D	refused	studies2	studies1	UnequalTerms
+test/refused/CA10D/CrossedSuccessor.agda	CA10D	refused	studies2	studies1	UnequalTerms
+test/refused/CA10D/DroppedDescendants.agda	CA10D	refused	studies2	studies1	UnequalTerms
+test/refused/CA10D/LeakingSibling.agda	CA10D	refused	studies2	studies1	UnequalTerms
+test/refused/CA10E/LessFuel.agda	CA10E	refused	studies1	studies2	UnequalTerms
+test/refused/CA10E/OneTooFew.agda	CA10E	refused	studies1	studies2	UnequalTerms
+test/refused/CA10E/OpenFuel.agda	CA10E	refused	studies1	studies2	UnequalTerms
+test/refused/CA10E/SamePlace.agda	CA10E	refused	studies1	studies2	UnequalTerms
+test/refused/CA10E/StableAfterCut.agda	CA10E	refused	studies1	studies2	UnequalTerms
+test/refused/CA10E/SwitchedOccurrence.agda	CA10E	refused	studies1	studies2	UnequalTerms
+test/refused/CA10F/AbsentFromCut.agda	CA10F	refused	studies2	studies1	UnequalTerms
+test/refused/CA10F/MappedIsLazy.agda	CA10F	refused	studies2	studies1	UnequalTerms
+test/refused/CA10F/PairFromTwoRuns.agda	CA10F	refused	studies2	studies1	UnequalTerms
+test/refused/CA10F/SharedByLoose.agda	CA10F	refused	studies2	studies1	UnequalTerms
+test/refused/CA10F/UnmarkedDraw.agda	CA10F	refused	studies2	studies1	GenericDocError
+test/refused/CA10G/AnotherValue.agda	CA10G	refused	studies1	studies2	UnequalTerms
+test/refused/CA10G/Conflict.agda	CA10G	refused	studies1	studies2	UnequalTerms
+test/refused/CA10G/LostOccurrence.agda	CA10G	refused	studies1	studies2	UnequalTerms
+test/refused/CA10G/OtherStart.agda	CA10G	refused	studies1	studies2	UnequalTerms
+test/refused/CA10J/LeakingOnWorkload.agda	CA10J	refused	studies2	studies1	UnequalTerms
+test/refused/CA10J/PlacedInCut.agda	CA10J	refused	studies2	studies1	UnequalTerms
+test/refused/CA10J/WithoutLookups.agda	CA10J	refused	studies2	studies1	UnequalTerms
+test/refused/CA10J/WrongSide.agda	CA10J	refused	studies2	studies1	UnequalTerms
+test/refused/CA11A/AbsentAfterCut.agda	CA11A	refused	studies1	studies1	UnequalTerms
+test/refused/CA11A/TwoExpressions.agda	CA11A	refused	studies1	studies1	UnequalTerms
+test/refused/CA11B/CrossedSides.agda	CA11B	refused	studies2	studies1	UnequalTerms
+test/refused/CA11B/CutRightSaves.agda	CA11B	refused	studies2	studies1	UnequalTerms
+test/refused/CA11B/HastyCut.agda	CA11B	refused	studies2	studies1	UnequalTerms
+test/refused/CA11C/CrossedSuccessor.agda	CA11C	refused	studies1	studies1	UnequalTerms
+test/refused/CA11C/ForgottenPrefix.agda	CA11C	refused	studies1	studies1	UnequalTerms
+test/refused/CA11C/InsideLabel.agda	CA11C	refused	studies1	studies1	UnequalTerms
+test/refused/CA11C/LeakingSibling.agda	CA11C	refused	studies1	studies1	UnequalTerms
+test/refused/CA11C/ReplacedLabel.agda	CA11C	refused	studies1	studies1	UnequalTerms
+test/refused/CA11D/ByDefinition.agda	CA11D	refused	studies2	studies1	UnequalTerms
+test/refused/CA11D/OneFunction.agda	CA11D	refused	studies2	studies1	UnequalTerms
+test/refused/CA11D/WrongLabel.agda	CA11D	refused	studies2	studies1	UnequalTerms
+test/refused/CA11E/AllPaidIsNotFinished.agda	CA11E	refused	studies1	studies1	UnequalTerms
+test/refused/CA11E/BoundaryPair.agda	CA11E	refused	studies1	studies1	UnequalTerms
+test/refused/CA11E/OtherOccurrence.agda	CA11E	refused	studies1	studies1	UnequalTerms
+test/refused/CA11E/OtherStart.agda	CA11E	refused	studies1	studies1	UnequalTerms
+test/refused/CA11E/PathLength.agda	CA11E	refused	studies1	studies1	UnequalTerms
+test/refused/CA11F/AbsentAtPause.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11F/LeakedDecisions.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11F/OpenQuota.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11F/OtherOccurrence.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11F/PauseIsNotCut.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11F/PausedIsNotFinished.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11F/RefuelledItem.agda	CA11F	refused	studies2	studies1	UnequalTerms
+test/refused/CA11G/AsksNothing.agda	CA11G	refused	studies1	studies2	UnequalTerms
+test/refused/CA11G/OtherArm.agda	CA11G	refused	studies1	studies2	UnequalTerms
+test/refused/CA11G/SplitCoin.agda	CA11G	refused	studies1	studies2	UnequalTerms
+test/refused/CA11G/StrictBinder.agda	CA11G	refused	studies1	studies2	UnequalTerms
+test/refused/CA11G/WholeObserver.agda	CA11G	refused	studies1	studies2	UnequalTerms
+test/refused/CA11H/FailedPair.agda	CA11H	refused	studies2	studies1	UnequalTerms
+test/refused/CA11H/MatchesBoth.agda	CA11H	refused	studies2	studies1	GenericDocError
+test/refused/CA11H/NoneFromCut.agda	CA11H	refused	studies2	studies1	UnequalTerms
+test/refused/CA11H/RedrawnForShared.agda	CA11H	refused	studies2	studies1	UnequalTerms
+test/refused/CA11H/ShortOnFuel.agda	CA11H	refused	studies2	studies1	UnequalTerms
+test/refused/CA11H/UnmarkedRedraw.agda	CA11H	refused	studies2	studies1	GenericDocError
+test/refused/CA11J/CutUntold.agda	CA11J	refused	studies1	studies1	UnequalTerms
+test/refused/CA11J/OtherOccurrence.agda	CA11J	refused	studies1	studies1	UnequalTerms
+test/refused/CA11J/OtherRound.agda	CA11J	refused	studies1	studies1	UnequalTerms
+test/refused/CA12A/BeyondTheBudget.agda	CA12A	refused	studies2	studies1	UnequalTerms
+test/refused/CA12A/NothingWaits.agda	CA12A	refused	studies2	studies1	UnequalTerms
+test/refused/CA12A/SameList.agda	CA12A	refused	studies2	studies1	UnequalTerms
+test/refused/CA12A/SiblingDecision.agda	CA12A	refused	studies2	studies1	UnequalTerms
+test/refused/CA12A/TieFromTheRight.agda	CA12A	refused	studies2	studies1	UnequalTerms
+test/refused/CA12B/DecidedSide.agda	CA12B	refused	studies1	studies2	UnequalTerms
+test/refused/CA12B/EmptyIsNotZero.agda	CA12B	refused	studies1	studies2	UnequalTerms
+test/refused/CA12B/MissedAtEnough.agda	CA12B	refused	studies1	studies2	UnequalTerms
+test/refused/CA12B/PaidIsNotFinished.agda	CA12B	refused	studies1	studies2	UnequalTerms
+test/refused/CA12B/PaidTwice.agda	CA12B	refused	studies1	studies2	UnequalTerms
+test/refused/CA12B/SuccessIsNoFailure.agda	CA12B	refused	studies1	studies2	UnequalTerms
+test/refused/CA12C/ConflictingParts.agda	CA12C	refused	studies2	studies2	UnequalTerms
+test/refused/CA12C/FinishedByPrice.agda	CA12C	refused	studies2	studies2	UnequalTerms
+test/refused/CA12C/PaidTwice.agda	CA12C	refused	studies2	studies2	UnequalTerms
+test/refused/CA12C/StartIsPaid.agda	CA12C	refused	studies2	studies2	UnequalTerms
+test/refused/CA12D/LastPriceIsNotNeed.agda	CA12D	refused	studies1	studies2	UnequalTerms
+test/refused/CA12D/OtherOrder.agda	CA12D	refused	studies1	studies2	UnequalTerms
+test/refused/CA12D/Overpayment.agda	CA12D	refused	studies1	studies2	UnequalTerms
+test/refused/CA12D/RefutationNeedsFuel.agda	CA12D	refused	studies1	studies2	UnequalTerms
+test/refused/CA12D/RefutedIsNotFinished.agda	CA12D	refused	studies1	studies2	UnequalTerms
+test/refused/CA12D/ZeroBoundPrice.agda	CA12D	refused	studies1	studies2	UnequalTerms
+test/refused/CA12E/AlteredStep.agda	CA12E	refused	studies2	studies1	UnequalTerms
+test/refused/CA12E/ChoiceInStep.agda	CA12E	refused	studies2	studies1	GenericDocError
+test/refused/CA12E/IndirectChoice.agda	CA12E	refused	studies2	studies1	GenericDocError
+test/refused/CA12E/MovingArgument.agda	CA12E	refused	studies2	studies1	GenericDocError
+test/refused/CA12E/OrdinaryCertificate.agda	CA12E	refused	studies2	studies1	UnequalTerms
+test/refused/CA12E/StrayCall.agda	CA12E	refused	studies2	studies1	UnequalTerms
+test/refused/CA12E/ThreeArguments.agda	CA12E	refused	studies2	studies1	GenericDocError
+test/refused/CA12E/WrongPredecessor.agda	CA12E	refused	studies2	studies1	UnequalTerms
+test/refused/CA12F/CalleeSupply.agda	CA12F	refused	studies1	studies1	UnequalTerms
+test/refused/CA12F/EagerArgument.agda	CA12F	refused	studies1	studies1	UnequalTerms
+test/refused/CA12F/OneSupply.agda	CA12F	refused	studies1	studies1	UnequalTerms
+test/refused/CA12F/SwappedSlots.agda	CA12F	refused	studies1	studies1	UnequalTerms
+test/refused/CA12G/BinderOrder.agda	CA12G	refused	studies2	studies2	UnequalTerms
+test/refused/CA12G/ConstantArm.agda	CA12G	refused	studies2	studies2	UnequalTerms
+test/refused/CA12G/EagerPair.agda	CA12G	refused	studies2	studies2	UnequalTerms
+test/refused/CA12G/LeftOut.agda	CA12G	refused	studies2	studies2	UnequalTerms
+test/refused/CA12G/NoneDemanded.agda	CA12G	refused	studies2	studies2	UnequalTerms
+test/refused/CA12G/SplitField.agda	CA12G	refused	studies2	studies2	UnequalTerms
+test/refused/CA12H/ForgedEntry.agda	CA12H	refused	studies1	studies1	GenericDocError
+test/refused/CA12H/FreshForShared.agda	CA12H	refused	studies1	studies1	UnequalTerms
+test/refused/CA12H/LetIsNoBinding.agda	CA12H	refused	studies1	studies1	UnequalTerms
+test/refused/CA12H/OtherBinder.agda	CA12H	refused	studies1	studies1	UnequalTerms
+test/refused/CA12H/OtherDraw.agda	CA12H	refused	studies1	studies1	UnequalTerms
+test/refused/CA12I/CrossedSuccessor.agda	CA12I	refused	studies2	studies1	UnequalTerms
+test/refused/CA12I/ForgottenBelow.agda	CA12I	refused	studies2	studies1	UnequalTerms
+test/refused/CA12I/ForgottenBeside.agda	CA12I	refused	studies2	studies1	UnequalTerms
+test/refused/CA12I/LeakingSibling.agda	CA12I	refused	studies2	studies1	UnequalTerms
+test/refused/CA12I/StalePath.agda	CA12I	refused	studies2	studies1	UnequalTerms
+test/refused/CA13A/CutEndsStream.agda	CA13A	refused	studies1	studies1	UnequalTerms
+test/refused/CA13A/CutForgotten.agda	CA13A	refused	studies1	studies1	UnequalTerms
+test/refused/CA13A/StatusAfterStopping.agda	CA13A	refused	studies1	studies1	UnequalTerms
+test/refused/CA13A/StatusSkipsRight.agda	CA13A	refused	studies1	studies1	UnequalTerms
+test/refused/CA13B/CrossedSides.agda	CA13B	refused	studies2	studies2	UnequalTerms
+test/refused/CA13B/ForgottenStore.agda	CA13B	refused	studies2	studies2	UnequalTerms
+test/refused/CA13B/GivenTwice.agda	CA13B	refused	studies2	studies2	UnequalTerms
+test/refused/CA13B/RefuelledPause.agda	CA13B	refused	studies2	studies2	UnequalTerms
+test/refused/CA13B/SharedStore.agda	CA13B	refused	studies2	studies2	UnequalTerms
+test/refused/CA13C/CutIsNotAll.agda	CA13C	refused	studies1	studies2	UnequalTerms
+test/refused/CA13C/EqualValues.agda	CA13C	refused	studies1	studies2	UnequalTerms
+test/refused/CA13C/NotCollected.agda	CA13C	refused	studies1	studies2	UnequalTerms
+test/refused/CA13C/ReplayedState.agda	CA13C	refused	studies1	studies2	UnequalTerms
+test/refused/CA13C/ZeroQuota.agda	CA13C	refused	studies1	studies2	UnequalTerms
+test/refused/CA13D/DivisionAlone.agda	CA13D	refused	studies2	studies2	UnequalTerms
+test/refused/CA13D/EndedByCount.agda	CA13D	refused	studies2	studies2	UnequalTerms
+test/refused/CA13D/FallsAtOne.agda	CA13D	refused	studies2	studies2	UnequalTerms
+test/refused/CA13D/PastTheTarget.agda	CA13D	refused	studies2	studies2	UnequalTerms
+test/refused/CA13D/ScanAtOne.agda	CA13D	refused	studies2	studies2	UnequalTerms
+test/refused/CA13D/TieLeftOut.agda	CA13D	refused	studies2	studies2	UnequalTerms
+test/refused/CA13E/BitsBehind.agda	CA13E	refused	studies1	studies1	GenericDocError
+test/refused/CA13E/RegionAtCall.agda	CA13E	refused	studies1	studies1	UnequalTerms
+test/refused/CA13E/ReversedPrefix.agda	CA13E	refused	studies1	studies1	GenericDocError
+test/refused/CA13E/ShiftedArgument.agda	CA13E	refused	studies1	studies1	GenericDocError
+test/refused/CA13E/StepAtCall.agda	CA13E	refused	studies1	studies1	GenericDocError
+test/refused/CA13E/TwoCalls.agda	CA13E	refused	studies1	studies1	UnequalTerms
+test/refused/CA13E/TwoDrawsAtOnePlace.agda	CA13E	refused	studies1	studies1	UnequalTerms
+test/refused/CA13E/TwoPlacesForOne.agda	CA13E	refused	studies1	studies1	GenericDocError
+test/refused/CA13E/WrongCallee.agda	CA13E	refused	studies1	studies1	GenericDocError
+test/refused/CA13E/WrongCertificate.agda	CA13E	refused	studies1	studies1	UnequalTerms
+test/refused/CA13F/DrawnAfresh.agda	CA13F	refused	studies2	studies2	UnequalTerms
+test/refused/CA13F/FailureRead.agda	CA13F	refused	studies2	studies2	UnequalTerms
+test/refused/CA13F/OuterForInner.agda	CA13F	refused	studies2	studies2	UnequalTerms
+test/refused/CA13F/SilentExchange.agda	CA13F	refused	studies2	studies2	UnequalTerms
+test/refused/CA13G/AgreesAtBound.agda	CA13G	refused	studies1	studies2	UnequalTerms
+test/refused/CA13G/CutAsFinished.agda	CA13G	refused	studies1	studies2	UnequalTerms
+test/refused/CA13G/EagerConstructor.agda	CA13G	refused	studies1	studies2	UnequalTerms
+test/refused/CA13G/FailedFirst.agda	CA13G	refused	studies1	studies2	UnequalTerms
+test/refused/CA13G/MixedCell.agda	CA13G	refused	studies1	studies2	UnequalTerms
+test/refused/CA13G/SpineAsCell.agda	CA13G	refused	studies1	studies2	UnequalTerms
+test/refused/CA13H/LostCorrelation.agda	CA13H	refused	studies2	studies2	UnequalTerms
+test/refused/CA13H/ModelsAreNoOccurrences.agda	CA13H	refused	studies2	studies2	UnequalTerms
+test/refused/CA13H/StoppedIsNoContradiction.agda	CA13H	refused	studies2	studies2	UnequalTerms
+test/refused/CA13H/YoungerDefinition.agda	CA13H	refused	studies2	studies2	UnequalTerms
+test/refused/CA13I/ChangedBit.agda	CA13I	refused	studies1	studies1	UnequalTerms
+test/refused/CA13I/DroppedFuel.agda	CA13I	refused	studies1	studies1	UnequalTerms
+test/refused/CA13I/OmittedKey.agda	CA13I	refused	studies1	studies1	UnequalTerms
+test/refused/CA13I/OtherNode.agda	CA13I	refused	studies1	studies1	UnequalTerms
+test/refused/CA13I/StaleState.agda	CA13I	refused	studies1	studies1	UnequalTerms
+test/refused/CA14A/DelayedCopy.agda	CA14A	refused	studies2	studies2	UnequalTerms
+test/refused/CA14A/EvidenceIsNotTheEnd.agda	CA14A	refused	studies2	studies2	UnequalTerms
+test/refused/CA14A/OneQuietUnit.agda	CA14A	refused	studies2	studies2	UnequalTerms
+test/refused/CA14A/OtherDecision.agda	CA14A	refused	studies2	studies2	UnequalTerms
+test/refused/CA14A/ResumeByOne.agda	CA14A	refused	studies2	studies2	UnequalTerms
+test/refused/CA14B/AbsenceAtCut.agda	CA14B	refused	studies1	studies1	UnequalTerms
+test/refused/CA14B/PolicyTakesState.agda	CA14B	refused	studies1	studies1	UnequalTerms
+test/refused/CA14B/StopIsNotCompletion.agda	CA14B	refused	studies1	studies1	UnequalTerms
+test/refused/CA14B/ZeroQuota.agda	CA14B	refused	studies1	studies1	UnequalTerms
+test/refused/CA14C/DecidedKey.agda	CA14C	refused	studies2	studies2	UnequalTerms
+test/refused/CA14C/DroppedCopies.agda	CA14C	refused	studies2	studies2	UnequalTerms
+test/refused/CA14C/RepeatedKey.agda	CA14C	refused	studies2	studies2	UnequalTerms
+test/refused/CA14C/ShortFuel.agda	CA14C	refused	studies2	studies2	UnequalTerms
+test/refused/CA14C/WrongOrder.agda	CA14C	refused	studies2	studies2	UnequalTerms
+test/refused/CA14D/AcrossTheGap.agda	CA14D	refused	studies1	studies2	UnequalTerms
+test/refused/CA14D/EmptyIsNotEnded.agda	CA14D	refused	studies1	studies2	UnequalTerms
+test/refused/CA14D/EndsAreNeighbours.agda	CA14D	refused	studies1	studies2	UnequalTerms
+test/refused/CA14D/NineOperations.agda	CA14D	refused	studies1	studies2	UnequalTerms
+test/refused/CA14D/StopsAtTheGap.agda	CA14D	refused	studies1	studies2	UnequalTerms
+test/refused/CA14D/ZeroCountedTwice.agda	CA14D	refused	studies1	studies2	UnequalTerms
+test/refused/CA14E/FieldsSwapped.agda	CA14E	refused	studies2	studies1	UnequalTerms
+test/refused/CA14E/IgnoredOuter.agda	CA14E	refused	studies2	studies1	UnequalTerms
+test/refused/CA14E/OuterUnshifted.agda	CA14E	refused	studies2	studies1	UnequalTerms
+test/refused/CA14E/PairLeftOut.agda	CA14E	refused	studies2	studies1	UnequalTerms
+test/refused/CA14E/SharedForFresh.agda	CA14E	refused	studies2	studies1	UnequalTerms
+test/refused/CA14G/OldAnswer.agda	CA14G	refused	studies1	studies1	UnequalTerms
+test/refused/CA14G/OtherLimit.agda	CA14G	refused	studies1	studies1	UnequalTerms
+test/refused/CA14G/SameList.agda	CA14G	refused	studies1	studies1	UnequalTerms
+test/refused/CA14G/StillWaiting.agda	CA14G	refused	studies1	studies1	UnequalTerms
+test/refused/CA15B/EarlyFalse.agda	CA15B	refused	studies2	studies2	UnequalTerms
+test/refused/CA15B/ForgottenLabel.agda	CA15B	refused	studies2	studies2	UnequalTerms
+test/refused/CA15B/OccurrencesAsRows.agda	CA15B	refused	studies2	studies2	UnequalTerms
+test/refused/CA15B/SharedKey.agda	CA15B	refused	studies2	studies2	UnequalTerms
+test/refused/CA15B/ShortFuel.agda	CA15B	refused	studies2	studies2	UnequalTerms
+test/refused/CA15C/ForgottenConstraint.agda	CA15C	refused	studies1	studies2	UnequalTerms
+test/refused/CA15C/LeakedPrivate.agda	CA15C	refused	studies1	studies2	UnequalTerms
+test/refused/CA15C/SameWitness.agda	CA15C	refused	studies1	studies2	UnequalTerms
+test/refused/CA15C/UndecidedIsNo.agda	CA15C	refused	studies1	studies2	UnequalTerms
+test/refused/CA15D/CapturedName.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15D/DroppedCompletion.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15D/GiversUnknown.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15D/HiddenTooEarly.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15D/IndependentBits.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15D/SelectedWitness.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15D/StoppedIsNoVerdict.agda	CA15D	refused	studies2	studies1	UnequalTerms
+test/refused/CA15E/StatusFromRefutation.agda	CA15E	refused	studies1	studies1	UnequalTerms
+test/refused/CA15E/StoppedCheck.agda	CA15E	refused	studies1	studies1	UnequalTerms
+test/refused/CA15E/TooLittleFuel.agda	CA15E	refused	studies1	studies1	UnequalTerms
+test/refused/CA15E/UnjustifiedHint.agda	CA15E	refused	studies1	studies1	UnequalTerms
+test/refused/CA16A/SkippedRight.agda	CA16A	refused	studies2	studies2	UnequalTerms
+test/refused/CA16B/CrossedNames.agda	CA16B	refused	studies1	studies2	UnequalTerms
+test/refused/CA16B/CrossedStep.agda	CA16B	refused	studies1	studies2	UnequalTerms
+test/refused/CA16B/CutIsNotAll.agda	CA16B	refused	studies1	studies2	UnequalTerms
+test/refused/CA16B/NotCollected.agda	CA16B	refused	studies1	studies2	UnequalTerms
+test/refused/CA16B/ReplayedState.agda	CA16B	refused	studies1	studies2	UnequalTerms
+test/refused/CA16C/FailedBranch.agda	CA16C	refused	studies2	studies2	UnequalTerms
+test/refused/CA16C/FirstAnswer.agda	CA16C	refused	studies2	studies2	UnequalTerms
+test/refused/CA16C/ForgottenMiss.agda	CA16C	refused	studies2	studies2	UnequalTerms
+test/refused/CA16C/OtherFuel.agda	CA16C	refused	studies2	studies2	UnequalTerms
+test/refused/CA16C/StaleState.agda	CA16C	refused	studies2	studies2	UnequalTerms
+test/refused/CA16D/FailureAsNo.agda	CA16D	refused	studies1	studies2	UnequalTerms
+test/refused/CA16D/NoZeroInOne.agda	CA16D	refused	studies1	studies2	UnequalTerms
+test/refused/CA16D/OrderAcrossGap.agda	CA16D	refused	studies1	studies2	UnequalTerms
+test/refused/CA16D/PastTheBound.agda	CA16D	refused	studies1	studies2	UnequalTerms
+test/refused/CA16D/RestartOnce.agda	CA16D	refused	studies1	studies2	UnequalTerms
+test/refused/CA16D/RouteAlone.agda	CA16D	refused	studies1	studies2	UnequalTerms
+test/refused/CA17A/DepthFirst.agda	CA17A	refused	studies2	studies2	UnequalTerms
+test/refused/CA17A/Exchanged.agda	CA17A	refused	studies2	studies2	UnequalTerms
+test/refused/CA17A/LowLimit.agda	CA17A	refused	studies2	studies2	UnequalTerms
+test/refused/CA17A/NotOver.agda	CA17A	refused	studies2	studies2	UnequalTerms
+test/refused/CA17B/EarlyEnd.agda	CA17B	refused	studies1	studies2	UnequalTerms
+test/refused/CA17B/LooksAhead.agda	CA17B	refused	studies1	studies2	UnequalTerms
+test/refused/CA17B/OldRaise.agda	CA17B	refused	studies1	studies2	UnequalTerms
+test/refused/CA17B/SameQuota.agda	CA17B	refused	studies1	studies2	UnequalTerms
+test/refused/CA17C/AboveNotEqual.agda	CA17C	refused	studies2	studies1	UnequalTerms
+test/refused/CA17C/MidwayRestart.agda	CA17C	refused	studies2	studies1	UnequalTerms
+test/refused/CA17C/OnlyThreshold.agda	CA17C	refused	studies2	studies1	UnequalTerms
+test/refused/CA17C/OtherSeed.agda	CA17C	refused	studies2	studies1	UnequalTerms
+test/refused/CA17D/EndTooSoon.agda	CA17D	refused	studies1	studies1	UnequalTerms
+test/refused/CA17D/ForgottenStore.agda	CA17D	refused	studies1	studies1	UnequalTerms
+test/refused/CA17D/OtherPrice.agda	CA17D	refused	studies1	studies1	UnequalTerms
+test/refused/CA17D/SharedStore.agda	CA17D	refused	studies1	studies1	UnequalTerms
+test/refused/CA17F/OtherDemand.agda	CA17F	refused	studies2	studies1	UnequalTerms
+test/refused/CA17F/Unfolded.agda	CA17F	refused	studies2	studies1	UnequalTerms
+test/refused/CA9A/BarePath.agda	CA9A	refused	studies1	studies2	UnequalTerms
+test/refused/CA9A/CachedUnique.agda	CA9A	refused	studies1	studies2	UnequalTerms
+test/refused/CA9A/CoreImportsStructured.agda	CA9A	refused	studies1	studies2	InfectiveImport
+test/refused/CA9A/CrossedLabels.agda	CA9A	refused	studies1	studies2	UnequalTerms
+test/refused/CA9A/LostCarry.agda	CA9A	refused	studies1	studies2	UnequalTerms
+test/refused/CA9A/RedundantZero.agda	CA9A	refused	studies1	studies2	UnequalTerms
+test/refused/CA9A/SwappedFields.agda	CA9A	refused	studies1	studies2	UnequalTerms
+test/refused/CA9B/AppendingIsLawful.agda	CA9B	refused	studies2	studies1	UnequalTerms
+test/refused/CA9B/ClientSeesState.agda	CA9B	refused	studies2	studies1	UnequalTerms
+test/refused/CA9B/LengthOfQuotient.agda	CA9B	refused	studies2	studies1	UnequalTerms
+test/refused/CA9B/QuotientWithoutSet.agda	CA9B	refused	studies2	studies1	UnequalTerms
+test/refused/CA9B/RawInverse.agda	CA9B	refused	studies2	studies1	UnequalTerms
+test/refused/CA9B/RunsQuotient.agda	CA9B	refused	studies2	studies1	InfectiveImport
+test/refused/CA9C/CountAsSet.agda	CA9C	refused	studies1	studies1	UnequalTerms
+test/refused/CA9C/HiddenConflict.agda	CA9C	refused	studies1	studies1	UnequalTerms
+test/refused/CA9C/ListingAsBag.agda	CA9C	refused	studies1	studies1	UnequalTerms
+test/refused/CA9C/OppositeFits.agda	CA9C	refused	studies1	studies1	UnequalTerms
+test/refused/CatchAll.agda	.	refused	modules	modules	GenericDocError
+test/refused/ChangedBody.agda	.	refused	modules	modules	GenericDocError
+test/refused/CompileUnivalence.agda	.	refused	modules	modules	DefinitionIsErased
+test/refused/CopiesAccepted.agda	.	refused	modules	modules	GenericDocError
+test/refused/CopyBesideFresh.agda	.	refused	modules	modules	GenericDocError
+test/refused/CopyCertified.agda	.	refused	modules	modules	GenericDocError
+test/refused/CopyInsideFresh.agda	.	refused	modules	modules	GenericDocError
+test/refused/CopyUnderBinder.agda	.	refused	modules	modules	GenericDocError
+test/refused/CopyWithBinder.agda	.	refused	modules	modules	GenericDocError
+test/refused/CoreImportsCubical.agda	.	refused	modules	modules	InfectiveImport
+test/refused/CrossedKeepsBranch.agda	.	refused	modules	modules	UnequalTerms
+test/refused/CutIsNotAbsence.agda	.	refused	modules	modules	UnequalTerms
+test/refused/DeriveUnknownCall.agda	.	refused	modules	modules	GenericDocError
+test/refused/ErasedChoosesRoute.agda	.	refused	modules	modules	VariableIsErased
+test/refused/ErasedLawChoosesCode.agda	.	refused	modules	modules	DefinitionIsErased
+test/refused/ExactFromCut.agda	.	refused	modules	modules	UnequalTerms
+test/refused/ExactUnasked.agda	.	refused	modules	modules	UnequalTerms
+test/refused/FreshVariable.agda	.	refused	modules	modules	GenericDocError
+test/refused/HigherOrder.agda	.	refused	modules	modules	GenericDocError
+test/refused/IndependentCalls.agda	.	refused	modules	modules	GenericDocError
+test/refused/LetShared.agda	.	refused	modules	modules	GenericDocError
+test/refused/LibraryInverse.agda	.	refused	modules	modules	UnequalTerms
+test/refused/MatchOnPair.agda	.	refused	modules	modules	GenericDocError
+test/refused/MissingEntry.agda	.	refused	modules	modules	GenericDocError
+test/refused/MissingProof.agda	.	refused	modules	modules	CoverageIssue
+test/refused/NestedPattern.agda	.	refused	modules	modules	GenericDocError
+test/refused/NotLifted.agda	.	refused	modules	modules	GenericDocError
+test/refused/NotPositive.agda	.	refused	modules	modules	NotStrictlyPositive
+test/refused/NotTerminating.agda	.	refused	modules	modules	TerminationIssue
+test/refused/OpenObservation.agda	.	refused	modules	modules	UnequalTerms
+test/refused/Parameters.agda	.	refused	modules	modules	GenericDocError
+test/refused/PlainImportsProof.agda	.	refused	modules	modules	InfectiveImport
+test/refused/Postulate.agda	.	refused	modules	modules	SafeFlagPostulate
+test/refused/RecursiveCollision.agda	.	refused	modules	modules	UnequalTerms
+test/refused/RowComputedOpen.agda	.	refused	modules	modules	UnequalTerms
+test/refused/RowMissing.agda	.	refused	modules	modules	UnequalTerms
+test/refused/RowOfAnother.agda	.	refused	modules	modules	UnequalTerms
+test/refused/RowRelabelled.agda	.	refused	modules	modules	UnequalTerms
+test/refused/RuntimeTransport.agda	.	refused	modules	modules	DefinitionIsErased
+test/refused/RuntimeUseOfFullOperation.agda	.	refused	modules	modules	DefinitionIsErased
+test/refused/SecondEntry.agda	.	refused	modules	modules	GenericDocError
+test/refused/SharedSupply.agda	.	refused	modules	modules	UnequalTerms
+test/refused/SharedTarget.agda	.	refused	modules	modules	GenericDocError
+test/refused/SwappedListing.agda	.	refused	modules	modules	UnequalTerms
+test/refused/SwappedRecursion.agda	.	refused	modules	modules	GenericDocError
+test/refused/Termination.agda	.	refused	modules	modules	TerminationIssue
+test/refused/Transport.agda	.	refused	modules	modules	UnequalTerms
+test/refused/TransportedDerivation.agda	.	refused	modules	modules	UnequalTerms
+test/refused/TransportedTest.agda	.	refused	modules	modules	UnequalTerms
+test/refused/TwoArguments.agda	.	refused	modules	modules	GenericDocError
+test/refused/TypeWithTwo.agda	.	refused	modules	modules	GenericDocError
+test/refused/WithoutErasure.agda	.	refused	modules	modules	CubicalNotErasure
+test/refused/WrongMeaning.agda	.	refused	modules	modules	GenericDocError
+test/refused/WrongObserver.agda	.	refused	modules	modules	GenericDocError
+test/refused/WrongOperation.agda	.	refused	modules	modules	UnequalTerms
+test/refused/WrongTarget.agda	.	refused	modules	modules	GenericDocError
+test/refused/WrongTheorem.agda	.	refused	modules	modules	UnequalTerms
+test/refused/WrongTransport.agda	.	refused	modules	modules	UnequalTerms

@@ -14,6 +14,9 @@
 -- come first. With a limit that is high enough there is one round, and the order is
 -- depth first. That a round raises the limit by one is fixed: no work is repeated, so a
 -- larger step would save next to nothing, and could go far too deep (REPORT-CA14G, 4).
+--
+-- The decisions are kept in the runtime's list. CA11J.RoundsStores offers compressed paths
+-- too, by name, and says where they save time and where they cost memory.
 module CA11J.Rounds where
 
 open import Kics.Base
