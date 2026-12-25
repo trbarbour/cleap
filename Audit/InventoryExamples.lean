@@ -538,6 +538,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP17Constructor, "step REP17: generated `match`es that return a constant, with a choice in the pair or in a field, an unknown pair, wrong tables, and programs with the same value and other demands"),
     (`Cleap.Tests.REP18Open, "step REP18: a free shared bit against a fresh coin, that each test is needed, and that one fixed environment isn't all"),
     (`Cleap.Tests.REP19Label, "step REP19: one finished branch with its log in two orders, and two maps with the same models, through the real leaf check"),
+    (`Cleap.Tests.REP21Calls, "step REP21: two runs of a piece with reads of its shared bit between them, that each test is needed, and different histories of one bit"),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
     (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
