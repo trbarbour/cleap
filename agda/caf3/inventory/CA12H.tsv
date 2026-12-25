@@ -8,8 +8,8 @@ core-root	clients/CA12H/Mini.agda	--safe --cubical-compatible
 core-root	clients/CA12H/Origins.agda	--safe --cubical-compatible
 core-root	clients/CA12H/Programs.agda	--safe --cubical-compatible
 core-root	clients/CA12H/Shape.agda	--safe --cubical-compatible
-refused	test/refused/CA12H/ForgedEntry.agda	--safe --cubical-compatible	(the reason)
-refused	test/refused/CA12H/FreshForShared.agda	--safe --cubical-compatible	(the reason)
-refused	test/refused/CA12H/LetIsNoBinding.agda	--safe --cubical-compatible	(the reason)
-refused	test/refused/CA12H/OtherBinder.agda	--safe --cubical-compatible	(the reason)
-refused	test/refused/CA12H/OtherDraw.agda	--safe --cubical-compatible	(the reason)
+refused	test/refused/CA12H/ForgedEntry.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA12H/FreshForShared.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12H/LetIsNoBinding.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12H/OtherBinder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12H/OtherDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
