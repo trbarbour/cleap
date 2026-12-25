@@ -1,6 +1,6 @@
 # Step CA14G: depth-first search with a limit that is raised (25 December)
 
-Source: Tim's question of 25 December (a hybrid search such as iterative deepening, that demands some results and then more if needed) and his "yes" to a study. There is no brief file. Report `doc/reports/REPORT-CA14G.md`. Starting commit `8165e17`. New files only, under `agda/clients/CA14G/`, `agda/test/refused/CA14G/` and `agda/ca14g/`. It imports landed modules only. Shared modules, `check.sh`, CI, the pin and the default search are unchanged. The name CA14G is the first free one after the briefs CA14A to CA14F, and the content doesn't overlap theirs.
+Source: Tim's question of 25 December (a hybrid search such as iterative deepening, that demands some results and then more if needed) and the answer "yes" to a study. There is no brief file. Report `doc/reports/REPORT-CA14G.md`. Starting commit `8165e17`. New files only, under `agda/clients/CA14G/`, `agda/test/refused/CA14G/` and `agda/ca14g/`. It imports landed modules only. Shared modules, `check.sh`, CI, the pin and the default search are unchanged. The name CA14G is the first free one after the briefs CA14A to CA14F, and the content doesn't overlap theirs.
 
 | Requirement | Met by | Verified by |
 | --- | --- | --- |
