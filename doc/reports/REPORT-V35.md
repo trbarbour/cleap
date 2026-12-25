@@ -83,3 +83,5 @@ At this step's sources on the baseline, with Lean 4.36.0 and the project's own o
 | `scripts/check-*.sh`, `import-bounds.py`, `value_readers.py` | passed |
 | `scripts/v35/orders.sh` | 14 of 14 as recorded |
 | `scripts/v35/trial.sh DIR` | both trials ran, no wrong case accepted, about 2 minutes |
+
+**Again before submission**, on 25 December with main 9fdf1436 merged in: the build (2,124 jobs), `lake test`, coverage (653 pin files), the inventory (957 modules), the script checks, `orders.sh` and `trial.sh`. All passed, and the two scripts gave the same rows. None of the checker's sources differs between the baseline and that main.
