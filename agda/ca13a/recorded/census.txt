@@ -1,0 +1,14 @@
+emitted: the reference's join is strict, CA10C's waits, and the runtime's is strict
+p c 0 F 15 16 | 36 looks, 20.170 MB | ghc-prim:GHC.Types.: 13.953; main:MAlonzo.Code.Kics.Runtime.C_outcome_200 3.078; THUNK_2_0 2.052; ghc-bignum:GHC.Num.Integer.IS 1.026; STACK 0.033; ARR_WORDS 0.025
+p n 0 F 15 16 | 27 looks, 0.064 MB | STACK 0.033; ARR_WORDS 0.025; ghc-prim:GHC.Types.: 0.002; THUNK 0.001; MUT_ARR_PTRS_CLEAN 0.001; ghc-bignum:GHC.Num.Integer.IS 0.000
+w c 0 F 15 16 | 32 looks, 0.045 MB | ARR_WORDS 0.041; ghc-prim:GHC.Types.: 0.001; MUT_ARR_PTRS_CLEAN 0.001; ghc-internal:GHC.Internal.IO.Buffer.Buffer 0.000; ghc-internal:GHC.Internal.IO.Handle.Types.Handle__ 0.000; MUT_VAR_CLEAN 0.000
+a c 0 F 15 16 | 31 looks, 0.016 MB | ARR_WORDS 0.008; STACK 0.002; ghc-prim:GHC.Types.: 0.002; THUNK 0.001; MUT_ARR_PTRS_CLEAN 0.001; ghc-bignum:GHC.Num.Integer.IS 0.000
+w b 0 F 15 16 | 28 looks, 4.635 MB | THUNK_1_0 3.069; main:MAlonzo.Code.CA13A.Stream.C_yield_10 1.535; ARR_WORDS 0.025; ghc-prim:GHC.Types.: 0.002; STACK 0.001; THUNK 0.001
+w t 0 F 15 16 | 41 looks, 7.633 MB | THUNK_1_0 3.028; main:MAlonzo.Code.Kics.Runtime.C_choice_38 2.019; ghc-prim:GHC.Types.: 1.515; main:MAlonzo.Code.Kics.Runtime.C_ret_36 1.009; STACK 0.033; ARR_WORDS 0.025
+p c 0 C 13 14 | 11 looks, 2.536 MB | ghc-prim:GHC.Types.: 1.359; main:MAlonzo.Code.Kics.Runtime.C_outcome_200 0.529; THUNK_2_0 0.470; ghc-bignum:GHC.Num.Integer.IS 0.118; STACK 0.033; ARR_WORDS 0.025
+w c 0 C 13 14 | 9 looks, 0.016 MB | ARR_WORDS 0.008; STACK 0.002; ghc-prim:GHC.Types.: 0.001; THUNK 0.001; MUT_ARR_PTRS_CLEAN 0.001; ghc-bignum:GHC.Num.Integer.IS 0.000
+p c 0 b 1000 1000 | 16 looks, 10.434 MB | ghc-prim:GHC.Types.: 10.225; THUNK_2_0 0.044; main:MAlonzo.Code.Kics.Runtime.C_outcome_200 0.039; STACK 0.033; ARR_WORDS 0.025; ghc-bignum:GHC.Num.Integer.IS 0.022
+w c 0 b 1000 1000 | 7 looks, 0.199 MB | ghc-prim:GHC.Types.: 0.071; THUNK 0.055; ghc-bignum:GHC.Num.Integer.IS 0.031; main:MAlonzo.Code.Agda.Builtin.Sigma.C__'44'__32 0.023; main:MAlonzo.Code.Kics.Runtime.C_ret_36 0.016; STACK 0.001
+w s 0 t 64 65 | 23 looks, 1.361 MB | THUNK_1_0 1.097; ghc-prim:GHC.Types.: 0.101; main:MAlonzo.Code.Kics.Runtime.C_choice_38 0.068; main:MAlonzo.Code.Kics.Runtime.C_ret_36 0.033; STACK 0.033; ARR_WORDS 0.025
+p s 0 t 64 65 | 21 looks, 1.362 MB | THUNK_1_0 1.098; ghc-prim:GHC.Types.: 0.101; main:MAlonzo.Code.Kics.Runtime.C_choice_38 0.068; main:MAlonzo.Code.Kics.Runtime.C_ret_36 0.033; STACK 0.033; ARR_WORDS 0.025
+w c 0 t 64 65 | 25 looks, 0.272 MB | ghc-prim:GHC.Types.: 0.102; main:MAlonzo.Code.Kics.Runtime.C_choice_38 0.068; main:MAlonzo.Code.Kics.Runtime.C_ret_36 0.033; STACK 0.033; ghc-bignum:GHC.Num.Integer.IS 0.032; main:MAlonzo.Code.Agda.Builtin.Sigma.C__'44'__32 0.001
