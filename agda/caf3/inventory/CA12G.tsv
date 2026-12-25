@@ -1,0 +1,12 @@
+# Step CA12G. ../gate.py explains the kinds.
+core-root	clients/CA12G/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA12G/Correspond.agda	--safe --cubical-compatible
+core-root	clients/CA12G/Pair.agda	--safe --cubical-compatible
+core-root	clients/CA12G/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA12G/Source.agda	--safe --cubical-compatible
+refused	test/refused/CA12G/BinderOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12G/ConstantArm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12G/EagerPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12G/LeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12G/NoneDemanded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12G/SplitField.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

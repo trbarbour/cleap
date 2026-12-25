@@ -135,6 +135,25 @@ ranked rankedLast : Pair
 ranked     = bind x ⇐ coin inn pair x (upTo (suc x))
 rankedLast = bind x ⇐ coin inn pair (upTo (suc x)) x
 
+-- A call with three arguments, each a choice of its own and each counted differently
+-- (step CA12F). Two faults of the generator would show only from the third one on.
+slots : Nat → Nat → Nat → Pair
+slots a b c = pair a (b + twice c)
+
+slotted : Pair
+slotted = slots coin (fresh coin) (fresh coin)
+
+-- A binding inside a binding, and the outer or the inner variable is used (step CA12H).
+-- The answers are the same. Only a source term written by hand tells the two apart.
+outerOfTwo innerOfTwo : Nat
+outerOfTwo = bind x ⇐ coin inn (bind y ⇐ fresh coin inn x)
+innerOfTwo = bind x ⇐ coin inn (bind y ⇐ fresh coin inn y)
+
+-- Bindings of plain parameters, read in the other order (step CA13F). To read `x` as the
+-- parameter itself would be well typed and give the same answers.
+rebound : Nat → Nat → Pair
+rebound b c = bind x ⇐ b inn (bind y ⇐ c inn pair y x)
+
 ------------------------------------------------------------------------
 -- Generated programs and source terms
 
@@ -182,10 +201,15 @@ unquoteDecl upToFailedᴸ upToFailedᴱ R-upToFailed = certify R-upToTwo (quote 
 unquoteDecl sharedTwiceᴸ sharedTwiceᴱ R-sharedTwice = certify R-upToFailed (quote sharedTwice) sharedTwiceᴸ sharedTwiceᴱ R-sharedTwice
 unquoteDecl rankedᴸ rankedᴱ R-ranked = certify R-sharedTwice (quote ranked) rankedᴸ rankedᴱ R-ranked
 unquoteDecl rankedLastᴸ rankedLastᴱ R-rankedLast = certify R-ranked (quote rankedLast) rankedLastᴸ rankedLastᴱ R-rankedLast
+unquoteDecl slotsᴸ slotsᴱ R-slots = certify R-rankedLast (quote slots) slotsᴸ slotsᴱ R-slots
+unquoteDecl slottedᴸ slottedᴱ R-slotted = certify R-slots (quote slotted) slottedᴸ slottedᴱ R-slotted
+unquoteDecl outerOfTwoᴸ outerOfTwoᴱ R-outerOfTwo = certify R-slotted (quote outerOfTwo) outerOfTwoᴸ outerOfTwoᴱ R-outerOfTwo
+unquoteDecl innerOfTwoᴸ innerOfTwoᴱ R-innerOfTwo = certify R-outerOfTwo (quote innerOfTwo) innerOfTwoᴸ innerOfTwoᴱ R-innerOfTwo
+unquoteDecl reboundᴸ reboundᴱ R-rebound = certify R-innerOfTwo (quote rebound) reboundᴸ reboundᴱ R-rebound
 
 -- All of the above, and the environment of Kics.Lift that belongs to it.
 links : Registry
-links = R-rankedLast
+links = R-rebound
 
 Γ₂ : Env
 Γ₂ = envOf links

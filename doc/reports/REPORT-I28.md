@@ -1,6 +1,6 @@
 # Report: step I28 (the premise `NatOnly`, checked without splitting a large function)
 
-24 December 2026 · Claude for Timothy Barbour · Brief: "I28" in `doc/TASK-LEAN-PARALLEL-478.md` · Rule `Cleap/Bridge/I28NatOnly.lean` · Trial `Cleap/Bridge/I28Trial.lean` · Controls `Cleap/Tests/I28NatOnly.lean` · Measurements `scripts/i28/` · Trace `doc/trace/I28.md` · Base: `b3d205366e05fb6bdd29e8cdbfbea76871676dc2`
+24 December 2026, figures corrected on 25 December (section 9) · Claude for Timothy Barbour · Brief: "I28" in `doc/TASK-LEAN-PARALLEL-478.md` · Rule `Cleap/Bridge/I28NatOnly.lean` · Trial `Cleap/Bridge/I28Trial.lean` · Controls `Cleap/Tests/I28NatOnly.lean` · Measurements `scripts/i28/` · Trace `doc/trace/I28.md` · Base: `b3d205366e05fb6bdd29e8cdbfbea76871676dc2`
 
 ## 1. Answer
 
@@ -8,9 +8,9 @@
 
 **The production proof refuses 47 contexts that do satisfy the premise.** They are exactly the contexts with a table that reads itself, that is, of recursive definitions. Splitting doesn't end there, since the proof needs an induction on the path. The message says that such a context "is not number-only", which is false. The trial proves all 47.
 
-**It is cheaper wherever both succeed.** On the 1,095 contexts that both prove, the trial was faster each time, between 2.3 and 12 times. With 64 calls it takes 3.7 s instead of 94 s. With 72 calls the old proof reaches Lean's heartbeat limit and the trial uses a quarter of it.
+**It is cheaper wherever both succeed.** On the 1,095 contexts that both prove, the trial was faster each time, between 2.4 and 11 times. With 64 calls it takes 3.2 s instead of 62 s. With 72 calls the old proof reaches Lean's heartbeat limit and the trial uses a quarter of it.
 
-**One cost isn't better.** On a table with many sites and no calls the kernel alone takes longer than with the old proof: 211 ms against 135 ms at 64 sites. It grows with the square of the number of sites (section 5).
+**One cost isn't better.** On a table with many sites and no calls the kernel alone takes longer than with the old proof: 241 ms against 169 ms at 64 sites. It grows with the square of the number of sites (section 5).
 
 I changed no production code. No command uses the trial.
 
@@ -91,22 +91,22 @@ Sums over the 1,095 that both prove:
 
 | | old | trial |
 | --- | --- | --- |
-| construction | 25.3 s | 2.3 s |
-| registration (with the kernel's check) | 6.3 s | 3.4 s |
+| construction | 24.7 s | 2.3 s |
+| registration (with the kernel's check) | 6.1 s | 3.4 s |
 | the kernel alone | 1.5 s | 0.9 s |
 | proof, nodes as a tree | 5,105,035 | 269,591 |
-| other constants added (splitters and their lemmas) | 8,696 | 0 |
+| other constants added (splitters and their lemmas) | 7,940 (first given as 8,696) | 0 |
 
-**Families** (medians of three processes; one for `calls 64` and `calls 72`). `sites k` has `k` choices, one unknown and no call. `calls k` has `k` calls of one definition. `chain k` is a chain of calls `k` deep.
+**Families** (medians of three processes; one for `calls 72`). `sites k` has `k` choices, one unknown and no call. `calls k` has `k` calls of one definition. `chain k` is a chain of calls `k` deep.
 
 | Case | Total, old | Total, trial | Kernel, old | Kernel, trial | Heartbeats, old | Heartbeats, trial | Proof tree, old | Proof tree, trial |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `sites 16` | 148 ms | 68 ms | 11 ms | 13 ms | 2,370 | 1,056 | 48,069 | 1,407 |
-| `sites 64` | 1,746 ms | 916 ms | 135 ms | 211 ms | 30,738 | 12,242 | 373,413 | 4,959 |
-| `calls 16` | 2,200 ms | 210 ms | 46 ms | 46 ms | 10,910 | 2,657 | 364,047 | 3,537 |
-| `calls 64` | 93,861 ms | 3,731 ms | 764 ms | 831 ms | 196,438 | 40,785 | 4,680,303 | 13,425 |
-| `calls 72` | limit reached | 4,310 ms | | 1,366 ms | 200,000 | 51,558 | | 15,073 |
-| `chain 32` | 1,109 ms | 133 ms | 42 ms | 23 ms | 9,840 | 1,490 | 1,378,243 | 132,351 |
+| `sites 16` | 155 ms | 92 ms | 10 ms | 15 ms | 2,326 | 1,037 | 48,069 | 1,407 |
+| `sites 64` | 2,360 ms | 1,144 ms | 169 ms | 241 ms | 30,200 | 12,063 | 373,413 | 4,959 |
+| `calls 16` | 1,791 ms | 163 ms | 30 ms | 24 ms | 10,782 | 2,629 | 364,047 | 3,445 |
+| `calls 64` | 62,206 ms | 3,193 ms | 646 ms | 731 ms | 194,352 | 40,416 | 4,680,303 | 13,333 |
+| `calls 72` | limit reached | 3,641 ms | | 813 ms | 200,000 | 51,119 | | 14,981 |
+| `chain 32` | 1,089 ms | 146 ms | 47 ms | 27 ms | 9,808 | 1,470 | 1,378,243 | 131,701 |
 
 Heartbeats are in the unit of `maxHeartbeats`, whose default is 200,000. All cases are in `scripts/i28/results.txt`.
 
@@ -141,3 +141,24 @@ Reproduce the measurements after `lake build` and `lake test`:
 scripts/i28/measure.py run RAW && scripts/i28/measure.py show RAW
 scripts/i28/measure.py run LIB --processes 1 library && scripts/i28/measure.py library LIB
 ```
+
+## 9. Correction of 25 December
+
+**The first figures were measured without one of the project's settings.** `scripts/i28/measure.py` started Lean with `lake env lean`, which ignores the options of `lakefile.toml`. So `backward.match.sparseCases` was `true` and not `false`. Step I32 found this. The script now uses `lake -q lean`, and `measure.lean` stops if the option is wrong. I ran every case again on the same machine, with the code as it was merged. The first runs used it just before two small edits that change no proof. The sections above give the new figures.
+
+| Figure | First | Corrected |
+| --- | --- | --- |
+| other constants that the old proof adds, library | 8,696 | 7,940 |
+| the same, trial | 0 | 0 |
+| answers on the library: both proved; only the trial; negation proved | 1,095; 47; 221 | the same, context by context |
+| proof trees on the library, old and trial | 5,105,035; 269,591 | the same |
+| time for the 1,095, old and trial | 31.7 s; 5.8 s | 30.9 s; 5.7 s |
+| least and greatest gain in time on one context | 2.3; 12 | 2.4; 11 |
+| `calls 64`, old and trial | 93.9 s; 3.7 s | 62.2 s; 3.2 s |
+| kernel at `sites 64`, old and trial | 135 ms; 211 ms | 169 ms; 241 ms |
+| heartbeats at `calls 64`, old and trial | 196,438; 40,785 | 194,352; 40,416 |
+| `calls 72`, old proof | limit reached | limit reached |
+
+**No conclusion changes.** The 47 refusals are the same contexts, and they come from the missing induction, not from the setting. The old proof still reaches the limit at 72 calls. The trial is still slower in the kernel on many sites without calls.
+
+**One gain was overstated.** At 64 calls it is about 20 times, not 25. The setting causes this, and not noise: the old proof took 88 and 90 s in two more runs with `true`, and 57 to 63 s in three with `false`. Its heartbeats differ by only 1%, so heartbeats don't show it. The other differences in time in the table are within what single runs vary by.

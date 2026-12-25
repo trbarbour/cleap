@@ -93,4 +93,6 @@ Effective settings: Lean 4.36.0 and the options of `lakefile.toml` (`autoImplici
 | `python3 scripts/import-bounds.py`, `python3 scripts/gen-e3-company.py --check` | passed |
 | `scripts/test-checks.sh a`, `b`, `c`, `d` | passed, all 28 files |
 
+On the merge with main `17cd2ef4` every row but the last passed again, with 2160 jobs, 41,556 declarations, 41,953 pairs in 914 modules, and 975 modules in the inventory. The last row is left to CI there.
+
 Left to CI: the self-tests of the integration scripts and `mypy`. This step doesn't change those scripts.
