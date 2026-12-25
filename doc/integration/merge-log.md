@@ -1711,6 +1711,155 @@ Reading it:
 - **Early builds: 16 of 16 predicted exactly and used**, for 16.5 minutes saved by estimate against 66 runner minutes. No red, late or unused one has come yet, so the judgement that L9 asks for is still open.
 - **State of the trial.** Six batches are left. The trial pauses here, since the queue is empty until the packages of PRs 625 and 626 arrive. In the pause, CI changes in two ways: 617, and the comparison of live sets (PR 627, about a second for each Lean build). Batches from the fifth on are measured with both.
 
+### 3.20 The round of PRs 625 and 626, and the fifth live batch (25 December, afternoon), from the API
+
+`scripts/merge-log.py 624 623 629 628 617 627 631 630 632 634 635 636 637 633 639 641 640 643 645 644 646 648 647 642 649 650 651`. 27 changes. 20 are the packages of PRs 625 and 626 and the steps that go with them; 624, 623, 627 and 628 belong to I39, I40, I38 and CA11J; 617, 629 and 648 are the integrator's own. The pilot (`scripts/batch_pilot.py`) landed all of them. The plans 625 and 626 were merged by Tim. The script's lines on when a change was held and released are left out here.
+
+| PR | opened | ready | selected | refresh | landed | first ready to landing | ready to landing | overtaken by | last gate | last gate to landing | before readiness | waiting for a prerequisite | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | of them unused | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 624 | 13:07 | 13:14 | 13:14 | 13:17 (clean) | 13:27 | 12 | 12 | - | all green | 1.0 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 19 | 39 | 0 | 51791296656 (7 min) |
+| 623 | 13:07 | 13:14 | 13:27 | 13:28 (clean) | 13:37 | 22 | 22 | - | all green | 0.6 | 7 | 0 | 12 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 21 | 21 | 0 | 51792360302 (9 min) |
+| 629 | 13:28 | 13:30 | 13:37 | 13:38 (clean) | 13:40 | 10 | 10 | - | all green | 1.1 | 1 | 0 | 7 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 0 | 51793597764 (1 min) |
+| 628 | 13:26 | 13:39 | 13:40 | 13:42 (clean) | 13:55 | 16 | 16 | - | all green | 0.7 | 13 | 0 | 1 | 0 | 2 | 0 | 0 | 12 | 0 | 1 | 0 | 54 | 50 | 0 | 51794061957 (12 min) |
+| 617 | 11:53 | 13:40 | 13:55 | 13:56 (clean) | 14:06 | 93 | 26 | - | all green | 0.5 | 107 | 0 | 15 | 0 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 66 | 410 | 142 | 51795761659 (10 min) |
+| 627 | 13:22 | 13:43 | 14:07 | 14:09 (clean) | 14:21 | 38 | 38 | - | all green | 0.7 | 21 | 24 | 0 | 0 | 2 | 0 | 0 | 11 | 0 | 1 | 0 | 71 | 141 | 72 | 51797442955 (11 min) |
+| 631 | 13:34 | 13:45 | 14:21 | 13:34 (clean) | 14:37 | 52 | 52 | - | all green | 52.0 | 11 | 0 | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 46 | 0 | 0 | 51793108878 (11 min) |
+| 630 | 13:30 | 13:43 | 14:37 | - (none) | 14:37 | 53 | 53 | - | all green | 53.4 | 13 | 0 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 54 | 0 | 0 | 51792716226 (13 min) |
+| 632 | 13:39 | 13:47 | 14:37 | 14:40 (clean) | 14:48 | 61 | 61 | - | all green | 0.5 | 8 | 0 | 50 | 0 | 3 | 0 | 0 | 7 | 0 | 0 | 0 | 20 | 22 | 0 | 51801248890 (7 min) |
+| 634 | 13:48 | 14:06 | 14:48 | 14:49 (regenerated) | 14:59 | 53 | 53 | - | all green | 1.1 | 17 | 0 | 42 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 21 | 23 | 0 | 51802345843 (8 min) |
+| 635 | 13:56 | 14:06 | 14:59 | 15:00 (clean) | 15:08 | 61 | 61 | - | all green | 1.0 | 11 | 0 | 52 | 0 | 1 | 0 | 0 | 7 | 0 | 1 | 0 | 20 | 23 | 0 | 51803584208 (7 min) |
+| 636 | 14:02 | 14:11 | 15:08 | 15:09 (regenerated) | 15:19 | 67 | 67 | - | all green | 1.0 | 10 | 0 | 56 | 0 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 23 | 24 | 0 | 51804769489 (9 min) |
+| 637 | 14:07 | 14:19 | 15:19 | 15:20 (clean) | 15:34 | 75 | 75 | - | all green | 0.9 | 12 | 0 | 59 | 0 | 1 | 0 | 0 | 13 | 0 | 1 | 0 | 51 | 50 | 0 | 51806188919 (13 min) |
+| 633 | 13:47 | 14:25 | 15:34 | 15:36 (clean) | 15:46 | 81 | 81 | - | all green | 0.9 | 38 | 0 | 69 | 0 | 2 | 0 | 0 | 9 | 0 | 1 | 0 | 22 | 21 | 0 | 51808160655 (9 min) |
+| 639 | 14:29 | 14:38 | 15:46 | 15:47 (regenerated) | 15:58 | 80 | 80 | - | all green | 1.0 | 8 | 0 | 68 | 0 | 1 | 0 | 0 | 10 | 0 | 1 | 0 | 23 | 21 | 0 | 51809549295 (10 min) |
+| 641 | 15:17 | 15:29 | 15:58 | 15:59 (clean) | 16:12 | 43 | 43 | - | all green | 1.0 | 12 | 0 | 29 | 0 | 1 | 0 | 0 | 12 | 0 | 1 | 0 | 52 | 50 | 0 | 51810948222 (12 min) |
+| 640 | 14:59 | 15:37 | 16:12 | 16:14 (clean) | 16:23 | 62 | 45 | - | all green | 0.8 | 38 | 9 | 26 | 0 | 2 | 0 | 0 | 8 | 0 | 1 | 0 | 22 | 68 | 0 | 51812797044 (8 min) |
+| 643 | 16:07 | 16:21 | 16:23 | 16:24 (clean) | 16:39 | 18 | 18 | - | all green | 1.9 | 14 | 0 | 2 | 0 | 2 | 0 | 0 | 12 | 0 | 2 | 0 | 53 | 51 | 0 | 51814128916 (12 min) |
+| 645 | 16:22 | 16:36 | 16:39 | 16:40 (clean) | 16:53 | 17 | 17 | - | all green | 1.1 | 14 | 0 | 2 | 0 | 1 | 0 | 0 | 12 | 0 | 1 | 0 | 55 | 55 | 0 | 51816024188 (12 min) |
+| 644 | 16:22 | 16:50 | 16:53 | 16:54 (clean) | 17:09 | 35 | 19 | - | all green | 0.6 | 28 | 0 | 3 | 0 | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 59 | 105 | 0 | 51817790937 (14 min) |
+| 646 | 16:56 | 17:09 | 17:09 | 17:11 (clean) | 17:26 | 17 | 17 | - | all green | 0.5 | 14 | 0 | 0 | 0 | 2 | 0 | 0 | 14 | 0 | 0 | 0 | 53 | 50 | 0 | 51819924578 (14 min) |
+| 648 | 17:25 | 17:32 | 17:32 | 17:33 (clean) | 17:42 | 11 | 11 | - | all green | 2.4 | 7 | 0 | 0 | 0 | 1 | 0 | 0 | 7 | 0 | 2 | 0 | 21 | 20 | 0 | 51822587644 (7 min) |
+| 647 | 17:17 | 17:31 | 17:42 | 17:47 (clean) | 18:02 | 31 | 31 | - | all green | 1.0 | 15 | 0 | 11 | 0 | 4 | 0 | 0 | 14 | 0 | 1 | 0 | 53 | 105 | 0 | 51824239837 (14 min) |
+| 642 | 15:30 | 17:39 | 18:02 | 18:03 (clean) | 18:11 | 32 | 32 | - | all green | 0.5 | 129 | 0 | 23 | 0 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 21 | 65 | 0 | 51826257679 (7 min) |
+| 649 | 17:26 | 17:41 | 18:11 | 18:12 (clean) | 18:26 | 45 | 45 | - | all green | 1.0 | 15 | 0 | 30 | 0 | 1 | 0 | 0 | 13 | 0 | 1 | 0 | 53 | 60 | 0 | 51827318846 (13 min) |
+| 650 | 17:40 | 17:50 | 18:26 | 18:27 (clean) | 18:42 | 51 | 51 | - | all green | 0.7 | 10 | 0 | 36 | 0 | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 58 | 49 | 0 | 51829148871 (14 min) |
+| 651 | 18:24 | 18:39 | 18:42 | 18:43 (clean) | 18:58 | 19 | 19 | - | all green | 1.0 | 14 | 0 | 3 | 0 | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 57 | 56 | 0 | 51831061689 (14 min) |
+
+Landings: 27 (targets N3: median 15, nine in ten within 45).
+- from the first readiness to landing: median 43.0 min, longest 93, within 45 minutes 14 of 27
+- from the latest readiness to landing: median 38.0 min, longest 81, within 45 minutes 15 of 27
+- from the latest readiness (the wait for a planned prerequisite left out) to landing: median 32.5 min, longest 81, within 45 minutes 16 of 27
+- overtakes: 0, most of one change 0
+- last gate to landing: median 1.0 min, slowest 53.4; the last gate was all green 27 times
+- before readiness: median 13.0 min, slowest 129
+- waiting for a prerequisite: median 0.0 min, slowest 24
+- waiting for the front: median 23.4 min, slowest 69
+- idle before the refresh: median 1.3 min, slowest 4
+- refresh run: median 9.8 min, slowest 14
+- idle after the last gate: median 0.9 min, slowest 16
+- ready queue: at most 8; busy 5.6 h; landings per busy hour 4.79
+- runner minutes per landing (the jobs' durations): on the landing head, median 51; on superseded heads, median 50, slowest 410; of these on heads that no review and no check refers to, 214 in all
+- PR 624: 2 refreshes after selection (main moved during integration)
+- PR 631: refreshed (clean) at 13:34, before its selection at 14:21
+
+| change | front | tree as predicted | the early build | look-up / wait / fetch / unpack, s | modules compiled: early / ordinary / after it | the run's build, min | to its verdict, min | early build's runner min | main's own run, runner min | start of the race to its verdict, s | ordinary builds of the same tree, s | saved by estimate, min |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 623 | 624 | yes | used | 3 / - / 10 / 6 | 0 / 0 / 0 | 2.9 | 9 | 3 | verified, 21 | 119 | - | +0.1 |
+| 627 | 617 | yes | used | 3 / - / 5 / 8 | 0 / 0 / 0 | 3.0 | 11 | 3 | verified, 69 | 124 | - | +0.1 |
+| 635 | 634 | yes | used | 3 / - / 8 / 23 | 17 / 0 / 0 | 2.6 | 7 | 5 | verified, 24 | 77 | 231 | +2.6 |
+
+Early builds: 3 with a run to serve, 0 without one. Predicted exactly: 3 of 3, and but for documents 0. There when wanted: 3 of 3. Used: 3 of 3.
+Saved, signed, by estimate: +2.8 min in all, for 11 runner minutes of early builds, 0 of them for no run.
+By one clock, against ordinary builds of the same tree on other machines (1 pairs): from +2.6 to +2.6 min.
+To be judged after 10 pairs with the tree as predicted, a red, a late and an unused one among them (L9): 3 so far, no red and no late and no unused one; replays aren't counted.
+
+| work of the landing's build | run's start to the last required check, s | before the build job, s | `Build` step, s | after the build job, s | modules compiled | seconds of work | modules in common with 633 | speed factor | work at that machine's speed, s |
+|---|---|---|---|---|---|---|---|---|---|
+| 624 | 399 | 18 | 89 | 234 | 0 | 0 | 0 | - | - |
+| 623 | 520 | 28 | 118 | 320 | 0 | 0 | 0 | - | - |
+| 629 | 66 | - | - | - | - | - | - | - | - |
+| 628 | 746 | - | - | - | - | - | - | - | - |
+| 617 | 598 | 29 | 82 | 410 | 0 | 0 | 0 | - | - |
+| 627 | 654 | 22 | 124 | 454 | 0 | 0 | 0 | - | - |
+| 631 | 667 | - | - | - | - | - | - | - | - |
+| 630 | 772 | - | - | - | - | - | - | - | - |
+| 632 | 435 | 21 | 110 | 230 | 0 | 0 | 0 | - | - |
+| 634 | 488 | 15 | 185 | 214 | 17 | 205 | 17 | - | - |
+| 635 | 414 | 18 | 77 | 237 | 0 | 0 | 0 | - | - |
+| 636 | 525 | 18 | 195 | 238 | 17 | 210 | 17 | - | - |
+| 637 | 804 | - | - | - | - | - | - | - | - |
+| 633 | 532 | 20 | 233 | 224 | 31 | 278 | 31 | - | - |
+| 639 | 587 | 19 | 220 | 259 | 17 | 231 | 17 | - | - |
+| 641 | 719 | - | - | - | - | - | - | - | - |
+| 640 | 501 | 17 | 157 | 246 | 17 | 163 | 17 | - | - |
+| 643 | 747 | - | - | - | - | - | - | - | - |
+| 645 | 741 | - | - | - | - | - | - | - | - |
+| 644 | 861 | - | - | - | - | - | - | - | - |
+| 646 | 862 | - | - | - | - | - | - | - | - |
+| 648 | 411 | 18 | 96 | 241 | 0 | 0 | 0 | - | - |
+| 647 | 870 | - | - | - | - | - | - | - | - |
+| 642 | 441 | 19 | 117 | 241 | 0 | 0 | 0 | - | - |
+| 649 | 774 | - | - | - | - | - | - | - | - |
+| 650 | 839 | - | - | - | - | - | - | - | - |
+| 651 | 859 | - | - | - | - | - | - | - | - |
+
+The speed factor is the ratio of the seconds that the modules in common with 633 took, above 1 for a slower machine; none is given for fewer than 100. Whether people wait less is read from the clock at the last required check; whether a change is to blame, from the seconds of work (I23 Y5, Y6).
+
+| every landing | opened | landed | opening to landing | first ready to landing | |
+|---|---|---|---|---|---|
+| 624 | 13:07 | 13:27 | 19 | 12 | - |
+| 623 | 13:07 | 13:37 | 30 | 22 | - |
+| 629 | 13:28 | 13:40 | 12 | 10 | - |
+| 628 | 13:26 | 13:55 | 29 | 16 | - |
+| 617 | 11:53 | 14:06 | 133 | 93 | - |
+| 627 | 13:22 | 14:21 | 59 | 38 | - |
+| 630 | 13:30 | 14:37 | 66 | 53 | - |
+| 631 | 13:34 | 14:37 | 63 | 52 | - |
+| 632 | 13:39 | 14:48 | 69 | 61 | - |
+| 634 | 13:48 | 14:59 | 70 | 53 | - |
+| 635 | 13:56 | 15:08 | 72 | 61 | - |
+| 636 | 14:02 | 15:19 | 77 | 67 | - |
+| 637 | 14:07 | 15:34 | 87 | 75 | - |
+| 633 | 13:47 | 15:46 | 119 | 81 | - |
+| 639 | 14:29 | 15:58 | 88 | 80 | - |
+| 641 | 15:17 | 16:12 | 55 | 43 | - |
+| 640 | 14:59 | 16:23 | 83 | 62 | - |
+| 643 | 16:07 | 16:39 | 32 | 18 | - |
+| 645 | 16:22 | 16:53 | 31 | 17 | - |
+| 644 | 16:22 | 17:09 | 47 | 35 | - |
+| 646 | 16:56 | 17:26 | 31 | 17 | alone |
+| 648 | 17:25 | 17:42 | 17 | 11 | - |
+| 647 | 17:17 | 18:02 | 46 | 31 | - |
+| 642 | 15:30 | 18:11 | 161 | 32 | - |
+| 649 | 17:26 | 18:26 | 60 | 45 | - |
+| 650 | 17:40 | 18:42 | 62 | 51 | - |
+| 651 | 18:24 | 18:58 | 33 | 19 | - |
+
+- Every landing (27), from opening to landing: median 60.1 min, longest 161
+- Every landing (27), from the first readiness to landing: median 43.0 min, longest 93, within 45 minutes 14 of 27
+- The series (27), from opening to landing: median 60.1 min, longest 161
+- The series (27), from the first readiness to landing: median 43.0 min, longest 93, within 45 minutes 14 of 27
+
+The pilot's own figures (`scripts/batch_pilot.py --report`). The fifth batch landed as #638:
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #630, #631 | 25 Dec 14:21 | 15 | 21 | 1 | 1 | 15, 27 | -25 |
+
+Reading it:
+
+- **One batch in this round, the fifth of ten.** 630 and 631, both Agda, took 15 minutes of the queue, against about 27 one after the other. The run was green at the first try. All five batches together: 16 changes, no red one, 66 minutes of the queue against about 202.
+- **The wait went down.** The median from the first readiness to landing is 43 minutes, against 58.7 in 3.19. That is mostly the lighter load: the longest queue was 8, against 11. A batch of two among 27 changes can't have done it.
+- **The rule "four ready" kept some batches from forming.** A batch is made only when four ready changes needn't be tested alone (`ENOUGH` in the pilot, from REPORT-I35). The pilot's log shows three moments since 09:12 at which changes that fit together were ready at the same time and still went one by one, only because they were fewer than four: 597, 602 and 603 at 10:03, 618 and 621 at 12:24, and 649 and 650 at 18:12. That is four landings of 12 to 16 minutes, so nearly an hour of the queue. Section 3.19 says of 597, 602 and 603 that others were a few minutes from ready. That is wrong: the three were ready together.
+- **A threshold of two is a question for Tim.** It would keep every other rule: at most four, no common file, never Lean with Agda, ten batches, the stop rules. Nobody would wait for company. A red batch of two costs at most two further runs. With at most four Agda studies under way at a time, four ready ones at once will be rare, and the last five batches may never form.
+- **Lean changes still go one at a time.** 632, 634, 636 and 639 each edit `Audit/InventoryExamples.lean`, so none could share a landing. Three of them conflicted with `main` in the generated lists after the one before, and the queue regenerated the lists. 633, 635 and 640 change what the audit reads and go alone by rule. REPORT-I36 estimates what sharing those lists would give: a backlog of Lean changes alone would wait 148 minutes at the median instead of 222.
+- **A download that hangs isn't covered by 617.** After 635, one job of `main`'s own run waited 30 minutes for the build store (600 MB) without a byte arriving, until the job's limit stopped it. 617 repeats a download that is refused. This one was accepted and then stood still, inside GitHub's own download action. Nothing waited for that run, because later runs of `main` were green. It was noticed two and a half hours later, from the queue's line "no verdict"; the job run again was green.
+- **Two runs were lost to a refused download** (503), of 633 and of 634, both before 617 was in their base. None has been refused since.
+- **A self-test failed at random.** `scripts/early_build.py` read its clock after deleting a build tree, so a slow deletion counted as building time. 647 lost a run to it. 648 repairs it, with a test in which the deletion takes a second.
+- **A restart of the pilot forgets which change it was testing.** To add 647 to its list the integrator restarted it while 648's last run was under way. It then chose 647, whose checks were green, and refreshed it for nothing. 648 landed first after a second restart, and 647 was refreshed again. That cost 647 about ten minutes, and the chance to share a landing with 649. The integrator now adds a change only between two landings.
+- **Early builds: 3 of 3 predicted exactly and used**, 19 of 19 with 3.19. No red, late or unused one has come yet, so the judgement that L9 asks for is still open.
+- **State of the trial.** Five batches are left. The queue is empty, and no further packages are planned.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
