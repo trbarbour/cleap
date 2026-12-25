@@ -1,10 +1,12 @@
 # Report: step CA11J (the shared Agda changes, and what is left to decide)
 
-24 December 2026 · Claude for Timothy Barbour · Sources: [the brief of the joint review](../TASK-AGDA-AFTER-474.md), [the review through #488](../REVIEW-AGDA-THROUGH-488.md), [the review through #553](../REVIEW-AGDA-THROUGH-553.md) · Trace [CA11J](../trace/CA11J.md) · Sources [`agda/clients/CA11J/`](../../agda/clients/CA11J)
+24 and 25 December 2026 · Claude for Timothy Barbour · Sources: [the brief of the joint review](../TASK-AGDA-AFTER-474.md), [the review through #488](../REVIEW-AGDA-THROUGH-488.md), [the review through #553](../REVIEW-AGDA-THROUGH-553.md), [the review after #564](../REVIEW-AGDA-AFTER-564.md) · Trace [CA11J](../trace/CA11J.md) · Sources [`agda/clients/CA11J/`](../../agda/clients/CA11J)
 
 ## 1. Answer
 
 **Nothing that runs by default has changed.** The list of decisions and today's strict `join` are still the reference and the default. A client can now name another store and another `join`, and Agda proves that it gets the same answers, in the same order, with the same status and the same certificate.
+
+**A client can also name a third search, by rounds** (Tim's decision of 25 December). It goes depth first up to a limit, keeps what it left, and raises the limit by one. So it finds a cheap answer beside a huge tree that only fails. It has an order of its own and the same certificate. Section 6 describes it.
 
 **The runtime's `join` stays strict.** Tim agreed on 24 December that it should wait. CA13A then found that the waiting one can take memory that grows with the square of the number of answers. Astra's review through #553 advised to keep the strict one, and Tim accepted that the same day, "so long as we know it is safe". Section 4 has the evidence. In short: the strict `join` returns the same outcome (proved), and every search ends (by Agda's termination check). On paths of a million choices neither `join` ran out of stack or memory. **But a strict search always does all of its work**, so a client that wants only a first answer from a very large search should name the waiting `join`.
 
@@ -18,7 +20,8 @@
 | **Stream** that ends with its status (CA13A) | Not in this step | All answers and then the status with 0.04 MB. A third of the time on a full tree, about the same as strict on `upTo 600` | The status alone needs the whole search | Offer it beside the outcome, for clients that read all answers and want the status last. The review advises the same. A change of its own | It is a module of its own |
 | **Store.** Compressed paths | By name | `upTo 1500` in 164 ms and not 6,176. Never much slower than the list on generated programs | A module of about 100 lines and its proofs. Up to 15% slower than the plain trie on some shapes | Use it where speed matters. The list stays the reference | The client names `list` |
 | **Store.** The plain trie | By name, for comparison | | Twice as slow as the list for a few choices very deep in calls | Keep it for comparison only | |
-| **CI gate.** The audit in two classes | Prepared and rehearsed (CAF5). Last to go in | A new module without a class, or a proof that reaches executable support, fails in CI | An eighth Agda job of about 6 to 9 minutes, and one line for each new module | Switch it on, as agreed | Revert its PR. The other seven parts are untouched |
+| **Search by rounds** (CA14G's `Keep`) | By name: `CA11J.Rounds`. The first limit is its setting | An answer of price 16 beside trees of 2^40 leaves in 0.16 s. Depth first had none after 20 s, already at price 3 (CA14G). `triangle 96` takes as long as depth first | Where all answers are deep, the first one comes late or never. What waits is kept, up to 2^n subtrees at limit n. An order of its own | **Decided by Tim: offered by name.** Depth first stays the default. Restarting isn't offered | Remove the module. Nothing else uses it |
+| **CI gate.** The audit in two classes | On main since 25 December (#568) | A new module without a class, or a proof that reaches executable support, fails in CI | An eighth Agda job of about 6 to 9 minutes, and one line for each new module | Done, as agreed | Revert its PR. The other seven parts are untouched |
 
 The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA13A](REPORT-CA13A.md) (sections 4 and 5), and the first allocation from `ca11j/engines.py`. The times are medians on shared machines and can't be compared across reports.
 
@@ -68,9 +71,37 @@ The library had no call with three arguments, no binding that is read across ano
 
 A fault that the generator and the source reader make alike can only be found by a source term written by hand. So each new form of the source language should come with one, for each kind of binder.
 
-## 6. Limits
+## 6. The search by rounds
+
+**How a client uses it.** `by-rounds first t` opens a session. `more (k answers-within quota) s` returns the next `k` answers and the session that is left. There are fewer answers if nothing is left, or if the search has made `quota` transitions. With `first` at 0 the cheapest answers come first. With a high limit the order is depth first. The step from one limit to the next is always one.
+
+**Three numbers, three meanings.** The first limit sets the order, `k` is a number of answers, and the quota is a number of transitions. None of them is a time. With a quota of 0 a request does nothing, however often it is made.
+
+**`exhausted` and `cut`.** `exhausted` means that no subtree is left, so the client has every answer. `cut` means only that a subtree is left. It may hold nothing but failures, so a client can have every answer and still read `cut`. One more request then finds out. `CA11J.RoundsControls.complete-but-cut` is an example with a single answer.
+
+**Which sessions this is about.** A session that began with `by-rounds` and went from one request to the next. The fields of `Session` are public, so a client can also build one, or go back to an old one. Such a session is well typed, and nothing is proved about it.
+
+**What is proved**, in `CA11J.RoundsCertified`, for every linked program, every first limit and any list of requests:
+
+| Statement | Name |
+| --- | --- |
+| What was given so far has the certificate `Answers`, as every engine's outcome has. Nothing is made up or given twice, and after `exhausted` nothing is missing | `answers-by-rounds` |
+| Each answer given has its place in a finished run of any engine, with the same source derivation; and the other way once nothing is left | `to-engine`, `from-engine`, `same-bag` |
+| A request returns exactly k answers, or the state to which the whole quota leads | `as-asked` |
+| For any price there is a limit at least as high, up to which every answer is found after the transitions of one search with that limit, and one for each new round | `in-reach` |
+
+**It isn't an `Engine`.** Engines are proved to return one list, and this search doesn't. An engine's fuel says how deep it may go. A quota says how long it may work. If both were one type, a client could give the one for the other.
+
+**A cost that the types didn't show.** In the first version a compiled client ran each request three times. Agda unfolds what stands in a `with`, and a record becomes its fields there, so the search was copied to each place that used a part of the result. All results were right. The count of comparisons on `triangle 96` was exactly three times that of the depth-first search. `more` is now opaque, so Agda can't unfold it, and `ca11j/engines.py` now counts the transitions of the compiled program with GHC's profiler. A request that needs 2,047 makes 2,047, whether its client uses the answers, the session or both. The same client with a copy of `more` that isn't opaque makes 6,141. The limit of 600 bytes for each transition (473 now, 1,113 before) stays as an alarm on one workload. **Any search that returns a record can meet this**, so measure a compiled client and not only the search.
+
+## 7. Limits
 
 - `Search.Programs` still uses the reference. An engine is chosen in `CA11J.Engines`, by clients of the study.
 - Memory figures are seen at collections and are lower bounds.
 - The types can't say which `join` waits, since all are equal by `refl`. `ca11j/engines.py` and `ca11j/frozen.py` compare what is allocated.
 - A call inside a derived recursion step still takes at most two arguments (CA12E). Adopting its rules is a change of its own.
+- The search by rounds keeps its decisions in the runtime's list. CA14G hasn't tried it with compressed paths, where many waiting subtrees could cost much more memory.
+- That a compiled request does no more work than its transitions is counted on one shape and measured on another, and not proved.
+- A new round counts as one transition, however many subtrees wait. So a quota doesn't bound the time of a request. The review of 25 December proposes to make this step interruptible, as a trial (CA17B).
+- The order of the answers by rounds has controls and an account in `ca11j/engines.py`, and no theorem yet. CA17A studies the exact law.
+- Before the search by rounds is used outside the study, hide the constructor of `Session`, or give a session together with a checked history, as the review advises. In the study it stays public, so that the proofs and controls can name a state.
