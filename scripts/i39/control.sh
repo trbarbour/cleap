@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Step I39: C3 and C3b of scripts/checks.d/060-E5-registration.sh with a control that must pass first.
-# The proposed replacement (proposed.patch) and the tests of its own judge. About 15 s on a built tree.
+# Step I39: C3 and C3b as scripts/checks.d/060-E5-registration.sh runs them, by themselves, and then the
+# cases that must not count as either. CI runs the gate, not this file. About 15 s on a built tree.
 # Run from any directory: bash scripts/i39/control.sh
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)

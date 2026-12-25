@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Step I39: why scripts/checks.d/060-E5-registration.sh's unmodified copy of the fixtures is refused.
+"""Step I39: why the copy of the fixtures that the E5 gate used until 25 December 2026 was refused unmodified.
 
 Rebuilds that copy with three things varied one at a time: its imports, its module name, and Lean's
-options. Then applies C3 and C3b to the one copy that is accepted, and tries the gate's own judgement
+options. Then applies C3 and C3b to the one copy that is accepted, and tries that gate's judgement
 on a check that no longer refuses. Writes one line a run to scripts/i39/results.tsv; fails when a
 statement of doc/reports/REPORT-I39.md, section 3, no longer holds. Needs a built tree.
 Usage: python3 scripts/i39/study.py [--jobs N]   (a run takes about a minute and 2 GB)
@@ -37,7 +37,7 @@ TAIL: Final = """
 
 
 class Imports(Enum):
-    GATE = "the gate's three"  # what e9_complete() of the gate adds
+    GATE = "the gate's three"  # what e9_complete() of the old gate added
     ALL = "E9Tests, all"  # every import of the module that runs the completeness check
     FULL = "E9Tests, without E8Tests"  # E8Tests imports the original of the copied module
 
@@ -78,7 +78,7 @@ class Outcome:
                 and len(self.faults) == 1 and self.faults[0].startswith(message))
 
     def gate_passes(self, message: str) -> bool:
-        """The judgement of the gate as it is: any refusal, and the message somewhere."""
+        """The judgement of the gate before this step: any refusal, and the message somewhere."""
         return self.exit_code != 0 and any(f.startswith(message) for f in self.faults)
 
 

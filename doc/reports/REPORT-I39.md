@@ -8,9 +8,13 @@
 
 **Lean refuses that copy before anything is changed, for three separate reasons.** The copy has too few imports, another module name, and Lean's options in place of ours. Each reason accounts for its own errors, and with all three repaired the copy is accepted. On the repaired copy C3 and C3b each give exactly one error, the intended one.
 
-**The fault matters.** If the check only reported its faults and no longer refused, C3 would still pass (section 4). No other test of the gate would notice.
+**The fault matters.** If the check had only reported its faults and no longer refused, C3 would still have passed (section 4). No other test of the gate would have noticed.
 
-**A small replacement is ready**, not applied: `scripts/i39/proposed.patch`. It imports the fixtures and doesn't copy them, so the three reasons can't arise. It first requires that the unmodified file is accepted, and then that each change gives its own fault and nothing else. It also takes the whole check file from 68 s to 7 s on this machine (one run each). Adopting it is a separate decision.
+**The gate is repaired.** Tim approved it on 25 December. It now imports the fixtures and doesn't copy them, so the three reasons can't arise. It first requires that the unmodified file is accepted, and then that each change gives its own fault and nothing else. The whole check file takes 7 s in place of 68 s on this machine (one run each).
+
+**One test moves to another CI group.** `141-CB1-store.sh` goes from group b to group c, where the shorter file leaves room. Step I40 estimates that the two changes together save about 20 of the 440 seconds of checks for a Lean landing. That is a calculation from recorded runs, not a measurement.
+
+Sections 2 to 4 describe the gate as it was at the base.
 
 ## 2. What the 57 "errors" were
 
@@ -32,7 +36,7 @@ The list grows with the library. At the base of this step it has 66 lines: 59 mo
 | **`E9Tests`', without `E8Tests`** | **its own** | **ours** | **0** | **0** | **0** | **0** |
 | `E9Tests`', all | its own | ours | 1 | 36 | 65 | 0 |
 
-The first line is the gate as it is.
+The first line is the gate as it was.
 
 - **The faults come from the reconstruction.** Since step E9.1 the real check runs in `Cleap/Bridge/E9Tests.lean`, which imports the newer generator modules and their fixtures. The gate rebuilds that situation from the older file `E5Registration.lean` and three imports, written by hand. Each new generator module since then went into `E9Tests` only.
 - **Four mismatches come from the module name.** `lean FILE` calls the file `_stdin`. The expected texts contain private names, which contain the module's name, and one message prints it.
@@ -51,11 +55,11 @@ The first line is the gate as it is.
 | the gate's copy | C3b | 67 faults and 10 other errors; the gate passes |
 | the gate's copy | C3, with the check that doesn't refuse | exit 1 because of the other errors; **the gate passes** |
 
-So today's gate does show that the check *names* the missing thing: the message is absent before the change. It doesn't show that the check *refuses*.
+So the old gate did show that the check *names* the missing thing: the message is absent before the change. It didn't show that the check *refuses*.
 
-## 5. The proposed replacement
+## 5. The new test
 
-A run of the repaired copy takes about 50 s, because it builds every fixture again. That isn't needed. The proposed file has three parts:
+A run of the repaired copy takes about 50 s, because it builds every fixture again. That isn't needed. The new file has three parts:
 
 1. the imports of `E9Tests.lean`, read from it, so a new generator module arrives by itself;
 2. the one fixture that `E9Tests` holds and that no imported module holds, `elabLogicPairShape`;
@@ -75,9 +79,9 @@ The imported fixtures keep their name and the options they were built with. A ru
 | a check that reports and doesn't refuse | not taken for C3 |
 | the fixture restored | accepted, the file equal to the first one |
 
-I tried the patched check file on a disposable copy. It passes, and it fails with a clear text for an unrelated error in the control, for a change that changes nothing, and for a check that doesn't refuse.
+I also tried the new check file on disposable copies. It passes, and it fails with a clear text for an unrelated error in the control, for a change that changes nothing, and for a check that doesn't refuse.
 
-**The options no longer matter to this test**: `lake lean` and `lake env lean` both accept the unmodified file. The patch keeps `lake env lean`, because `lake lean` also prints the output of the imported modules.
+**The options no longer matter to this test**: `lake lean` and `lake env lean` both accept the unmodified file. The gate keeps `lake env lean`, because `lake lean` also prints the output of the imported modules.
 
 **What it costs.**
 
@@ -89,7 +93,7 @@ I tried the patched check file on a disposable copy. It passes, and it fails wit
 
 - These are finite tests of a command, not a proof about it.
 - The times are single runs on a shared machine with four cores.
-- The gate, the fixtures and all shared files are unchanged. CI doesn't run `scripts/i39/`.
+- The library, the fixtures and the registration check itself are unchanged. CI runs the gate, not `scripts/i39/`.
 - `scripts/i32/drivers.tsv` has no lines for these scripts, since that table belongs to I32.
 
 ## 7. To repeat it
@@ -98,5 +102,5 @@ I tried the patched check file on a disposable copy. It passes, and it fails wit
 lake build && lake test
 bash scripts/i39/control.sh          # section 5, 10 s
 python3 scripts/i39/study.py         # sections 3 and 4, 2 to 5 minutes; writes results.tsv
-git apply --check scripts/i39/proposed.patch
+bash scripts/checks.d/060-E5-registration.sh
 ```
