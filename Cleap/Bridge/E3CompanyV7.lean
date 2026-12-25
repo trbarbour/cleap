@@ -35,6 +35,7 @@ import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP15Cond
 import Cleap.Tests.REP14Cases
+import Cleap.Tests.REP19Label
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.REP5Calibration
