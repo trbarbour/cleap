@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import itertools
-import subprocess
 import unittest
 from dataclasses import replace
 
 import grouping as g
+import landing_path as lp
 from grouping import Case, Grouping, Machine
 
 # Four machines that start their tests 10 s after the build's end; the last is slower by half. Tests of 40, 30, 20, 10 and 5 s.
@@ -28,11 +28,14 @@ class Partition(unittest.TestCase):
         d = g.data()
         train = [Case.of(x, d.usual) for x in d.train]
         for x in g.candidates(d.control, d.usual, train):
-            self.assertEqual(sorted(f for p in x.parts() for f in p), sorted(p.stem for p in g.CHECKS.glob("*.sh")))
+            self.assertEqual(sorted(f for p in x.parts() for f in p), sorted(d.control.group))
 
-    def test_todays_is_the_runners(self) -> None:
-        listed = subprocess.run([g.CHECKS.parent / "test-checks.sh", "--list"], capture_output=True, text=True, check=True).stdout
-        self.assertEqual({(line.split()[1].split("/")[-1][:-3], line.split()[0]) for line in listed.splitlines()}, set(g.today().group.items()))
+    def test_todays_is_what_ran(self) -> None:
+        d = g.data()
+        for x in (*d.train, *d.later):
+            for name, job in x.run.jobs.items():
+                ran = {s.what for s in job.segments if s.stage == lp.SELF_TEST} - {g.REST}
+                self.assertTrue(all(name == f"self-test ({d.control.group[f]})" for f in ran), (x.pr, name))
 
     def test_labels(self) -> None:
         turned = Grouping.of("turned", ["st", "p", "q", "r"], FILES)

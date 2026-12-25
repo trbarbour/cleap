@@ -32,7 +32,6 @@ sys.path[:0] = [str(HERE.parent / "i37")]
 import landing_path as lp  # noqa: E402
 
 LATER: Final = HERE / "later.json.gz"
-CHECKS: Final = HERE.parent / "checks.d"
 LABELS: Final = "abcd"
 REST: Final = "the rest"            # what a job does after its last test, within a second
 
@@ -65,10 +64,22 @@ class Grouping:
         return min((renamed(p) for p in itertools.permutations(LABELS)), key=lambda g: len(g.changed(other)))
 
 
+# What the files stated on their first line at the base, d99d033. Written down here, so that a later move changes no figure.
+STATED: Final[Mapping[str, tuple[str, ...]]] = {
+    "a": ("061-E10-bridge-instance", "090-E8-rollback", "100-E9-test-options", "110-G6-import-order",
+          "140-CB1-pruner", "150-I14-import-bounds", "150-I15-modules", "151-I15-hidden-bodies", "152-I18-closers",
+          "154-I21-sparse-cases", "155-I21-second-kernel"),
+    "b": ("005-I10-runner", "010-text-rules", "015-compat", "020-audit-fixtures", "040-E4-import-check",
+          "050-E4-coverage-jobs", "062-E11-number-lift", "064-E14-derived-twice", "141-CB1-store",
+          "153-I21-value-readers"),
+    "c": ("060-E5-registration", "063-E13-providers", "065-I10-memo-split", "080-E7-gate-bypass",
+          "130-check-self-tests"),
+    "d": ("070-E6-expected-checked", "120-P17-keys-pins"),
+}
+
+
 def today() -> Grouping:
-    """The grouping that the files themselves state on their first line."""
-    return Grouping("today's", {f.stem: f.read_text(encoding="utf-8").split("\n", 1)[0].removeprefix("# group: ")
-                                for f in sorted(CHECKS.glob("*.sh"))})
+    return Grouping.of("today's", [STATED[label] for label in LABELS], frozenset(f for part in STATED.values() for f in part))
 
 
 @dataclass(frozen=True)

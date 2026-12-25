@@ -13,9 +13,9 @@
 
 The change is the first line of each file. No check is dropped, no workflow is edited and the machine time stays the same.
 
-**It isn't worth a landing of its own.** A landing takes the queue about 10 minutes, which 11 s earn back after some 55 Lean landings. I suggest that the next package that edits `scripts/checks.d/` takes the two lines along. Nothing is changed in this step.
+**These two moves are superseded.** Tim has approved I39's shorter registration test (25 December). With it, one move does better: `141-CB1-store.sh` from b to c, about 20 s together (section 6). The shorter test alone saves 7 s. Both changes are made by the package that repairs the test. This step changes no test file, and `064` and `151` stay where they are.
 
-**With I39's shorter registration test it is about 20 s, for one moved file** (section 6): `141-CB1-store.sh` from b to c, in place of the two above. The shorter test alone saves 7 s.
+**A regrouping alone wouldn't have been worth a landing of its own.** A landing takes the queue about 10 minutes, which 11 s earn back after some 55 Lean landings.
 
 **Why there isn't more to gain:** the longest group is only 25 s above an equal share of the tests. What is left is the difference between machines: within one landing the slowest runs the same work about a third slower than the fastest (0.28 to 0.34 of the usual speed, median). No fixed grouping can foresee which group gets it.
 
@@ -94,7 +94,7 @@ Seconds saved, median, Lean-only landings:
 
 ## 6. With I39's shorter registration test
 
-Step I39 has a replacement for two cases of `060-E5-registration.sh`, not adopted. It takes that file from 68 s to 7 s on a machine that isn't CI's, one run each. In CI the file takes 39 s at the median of the training landings and 46 s in the later ones (32 to 50). I assume the same share there, so 4 s are left of 39. The last column takes twice that share, 8 s.
+Step I39 has a replacement for two cases of `060-E5-registration.sh`. Tim approved it after these figures were worked out; it wasn't in force when the times were recorded. It takes that file from 68 s to 7 s on a machine that isn't CI's, one run each. In CI the file takes 39 s at the median of the training landings and 46 s in the later ones (32 to 50). I assume the same share there, so 4 s are left of 39. The last column takes twice that share, 8 s.
 
 Seconds saved against today, the 15 later Lean-only landings:
 
@@ -107,7 +107,7 @@ Seconds saved against today, the 15 later Lean-only landings:
 | For comparison: today's test, the two moves | 11, 11.8 (6 to 17) | 10% | 21 | |
 
 - **Alone it saves little,** since the file is in group c and group b is the longest. It frees 35 s in c, and `141` (26 s) fills that room. The groups then hold 125, 145, 147 and 130 s.
-- **I recommend `141` from b to c,** not the two moves, if the replacement is adopted. It is one line, and no draw gets slower, since b shrinks and c stays below its old size.
+- **I recommend `141` from b to c,** not the two moves. It is one line, and no draw gets slower, since b shrinks and c stays below its old size.
 - **It rests less on the model.** If no machine were slower than another, it would save 19 s at the median (17.9 on average), and the shorter test alone 3 s (8.0).
 - **Machine minutes:** 0.6 less for each landing.
 - **Lean with Agda:** 0 s, as before.
@@ -122,9 +122,9 @@ Seconds saved against today, the 15 later Lean-only landings:
 
 ## 8. Recommendation
 
-1. If I39's replacement is adopted, move `141` from b to c in the same change. If not, move the two files of section 1 when `scripts/checks.d/` is edited next.
+1. Move `141` from b to c together with I39's replacement. This is decided and in the hands of another package. Leave `064` and `151` where they are: their moves were for the longer test.
 2. Don't divide the tests anew. The 2 s more aren't worth 18 changed files.
-3. Put new tests in group a or d for now, not in b or c.
+3. Put new tests in group a or d, not in b or c.
 4. Larger savings lie elsewhere: I37's 72 s in the build job, which I38 examines.
 
 ## 9. Commands

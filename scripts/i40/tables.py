@@ -157,4 +157,4 @@ def main() -> None:
     print("## How the tests grow: median seconds\n")
     u3, u4 = g.usual_times(d.before, usual), g.usual_times(d.later, usual)
     lp.table(["Test", "group", f"24 December, three groups ({len(d.before)})", f"the {len(train)}", f"later ({len(later)})"],
-             [[f, d.control.group[f], f"{u3[f]:.0f}", f"{usual[f]:.0f}", f"{u4[f]:.0f}"] for f in sorted(usual, key=lambda f: -usual[f]) if usual[f] >= 4])
+             [[f, d.control.group[f], f"{u3[f]:.0f}", f"{usual[f]:.0f}", f"{u4[f]:.0f}"] for f in sorted(usual, key=lambda f: (-usual[f], f)) if usual[f] >= 4])
