@@ -62,6 +62,7 @@ import Cleap.Tests.REP22Alias
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.REP18Open
+import Cleap.Tests.REP21Calls
 import Cleap.Tests.REP5Calibration
 import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions

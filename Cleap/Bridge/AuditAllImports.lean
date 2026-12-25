@@ -531,6 +531,7 @@ import Cleap.Tests.REP17Constructor
 import Cleap.Tests.REP18Open
 import Cleap.Tests.REP19Label
 import Cleap.Tests.REP20Mix
+import Cleap.Tests.REP21Calls
 import Cleap.Tests.REP22Alias
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
