@@ -1,0 +1,11 @@
+# Step CA14F: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA14F/Rank.agda
+clients/CA14F/Lists.agda
+clients/CA14F/Occurrences.agda
+clients/CA14F/Ranked.agda
+clients/CA14F/Projected.agda
+clients/CA14F/Generated.agda
+clients/CA14F/Controls.agda
+# Executable support, imported by none of them and without Agda.Builtin.Strict: clients/CA14F/Program.agda
+# Outside both classes, since it does input and output: ca14f/Main.agda
