@@ -68,6 +68,14 @@ def test_pure() -> None:
     assert why_red([all_red])[0] == "unknown" and why_red([Job("a", "timed_out", None)])[0] == "unknown" and why_red([Job("a", "failure", None)])[0] == "unknown"
     assert why_red([Job("a", "cancelled", None), broken])[0] == "cancelled"
     assert why_red([replace(down, log=refused.replace("503", "404"))])[0] == "product", "a file that isn't there may be the change's doing"
+    # The store's step out of time (I42). The runner's text, from its source (StepsRunner.cs); no run has shown it yet.
+    late = "2026-12-25T15:18:57.0000000Z ##[error]The action 'Run ./.github/actions/restore-build' has timed out after 5 minutes.\n"
+    slow = Job("self-test (a)", "failure", "Run ./.github/actions/restore-build", late)
+    assert why_red([ok, all_red, slow]) == ("transient", "self-test (a): the store didn't come in time")
+    assert why_red([slow, down])[0] == "transient" and why_red([slow, broken])[0] == "product"
+    assert why_red([replace(slow, failed_step="Audit")])[0] == "product", "only the step that fetches the store"
+    assert why_red([replace(slow, log=late.replace("restore-build", "other"))])[0] == "product"
+    assert why_red([replace(slow, log="##[error]the replay compiled 3 modules")])[0] == "product", "the same step, but not its limit"
 
     # The journal: every kind of line reads back, and a batch is measured from it.
     def candidate(*prs: int) -> Candidate:

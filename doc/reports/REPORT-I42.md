@@ -12,6 +12,8 @@ After PR 635 landed, one job of `main`'s run waited 30 minutes for the build sto
 
 No workflow, action or pilot file changes in this step.
 
+**Adopted since.** Tim approved the limit on 25 December. `ci.yml` has the four lines of `bounds.patch`, and the pilot tries a batch once more when the store's step ran out of time. Sections 4 and 5 describe the state before that. `retries.patch` isn't adopted.
+
 ## 2. What the record shows
 
 The job is `self-test (a)`, number 160157628870, in the first attempt of run 51804608199. Its log has three facts:
@@ -134,7 +136,8 @@ If stalls come back, `retries.patch` saves the rerun.
 python3 scripts/i42/action_replay.py       # section 3; fetches the action's program once; needs node; 10 s
 python3 scripts/i42/test_fetch_store.py    # sections 4 to 6; 10 s
 MYPYPATH=scripts/i42:scripts/i35:scripts/i27:scripts python3 -m mypy --strict scripts/i42/*.py
-git apply --check scripts/i42/bounds.patch scripts/i42/retries.patch
+git apply --check scripts/i42/retries.patch     # and, as bounds.patch is adopted:
+git apply --check -R scripts/i42/bounds.patch
 ```
 
 The table of all 1,056 jobs is in the project's files, `i42/downloads.tsv.gz`.

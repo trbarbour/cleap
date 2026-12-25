@@ -127,6 +127,16 @@ class Job:
 
 
 DOWNLOAD: Final = re.compile(r"curl: \(\d+\) The requested URL returned error: 5\d\d\n[^\n]*##\[error\]Process completed with exit code")
+# The step that fetches the build's store has a limit in ci.yml (I42). The words are the runner's own.
+RESTORE: Final = "Run ./.github/actions/restore-build"
+STALLED: Final = re.compile(r"##\[error\]The action '" + re.escape(RESTORE) + r"' has timed out after \d+ minutes")
+
+
+def not_fetched(j: Job) -> str | None:
+    """Why the job never got its files, if its log shows that the change isn't the reason."""
+    if DOWNLOAD.search(j.log):
+        return "a download was refused (5xx)"
+    return "the store didn't come in time" if j.failed_step == RESTORE and STALLED.search(j.log) else None
 
 
 def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
@@ -140,8 +150,9 @@ def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
         return "cancelled", names
     if any(j.conclusion != "failure" or j.failed_step is None for j in bad):
         return "unknown", names
-    if all(DOWNLOAD.search(j.log) for j in bad):
-        return "transient", f"{names}: a download was refused (5xx)"
+    causes = {not_fetched(j) for j in bad}
+    if None not in causes:
+        return "transient", f"{names}: " + " and ".join(sorted(c for c in causes if c is not None))
     return "product", names
 
 
