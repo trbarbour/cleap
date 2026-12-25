@@ -1,0 +1,18 @@
+# Step CA11H. ../gate.py explains the kinds.
+driver	ca11h/Main.agda	--cubical-compatible	CA11H.Program as a program
+library	ca11h/ca11h.agda-lib	name: cleap-agda-ca11h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA11H/Closed.agda	--safe --cubical-compatible
+support-root	clients/CA11H/Counts.agda	--safe --cubical-compatible	counts what a search meets, for ca11h/run.py
+core-root	clients/CA11H/Direct.agda	--safe --cubical-compatible
+core-root	clients/CA11H/Engines.agda	--safe --cubical-compatible
+core-root	clients/CA11H/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA11H/Lenient.agda	--safe --cubical-compatible
+core-root	clients/CA11H/Linked.agda	--safe --cubical-compatible
+support-root	clients/CA11H/Program.agda	--safe --cubical-compatible	adds up the answers with CA10F.Program's totals; what ca11h/run.py measures
+core-root	clients/CA11H/Workload.agda	--safe --cubical-compatible
+refused	test/refused/CA11H/FailedPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11H/MatchesBoth.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA11H/NoneFromCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11H/RedrawnForShared.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11H/ShortOnFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11H/UnmarkedRedraw.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError

@@ -1,0 +1,10 @@
+# Step CA13I. ../gate.py explains the kinds.
+core-root	clients/CA13I/Cache.agda	--safe --cubical-compatible
+core-root	clients/CA13I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA13I/Keys.agda	--safe --cubical-compatible
+core-root	clients/CA13I/Replay.agda	--safe --cubical-compatible
+refused	test/refused/CA13I/ChangedBit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13I/DroppedFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13I/OmittedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13I/OtherNode.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA13I/StaleState.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
