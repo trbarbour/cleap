@@ -7,7 +7,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-554) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [Two further local studies and four reserves](#agda-work-alongside-ca14) from #559 alongside [CA14](#agda-during-the-ca13-backlog). Preserve CA15 dependencies. Keep primary proofs in the compatible core. Full and erased Cubical evidence remains provisional. | Keep strict as the reference. Tim decides the default, adoption and changes of pin or host. |
+| Cubical Agda (CA) | [CA17 search clients](#agda-after-the-shared-changes) from a fixed landed tree. Keep earlier owners and CA15 dependencies. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -120,9 +120,22 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
 
+## Agda after the shared changes
+
+Read the [review](REVIEW-AGDA-AFTER-564.md) and [handoff rules](TASK-AGDA-ROUNDS.md#dispatch). Check local ownership. Give ready earlier work priority. The shared stack through #568 and the CA13 studies have landed, clearing the old CA14 and CA16 release checkpoint. Preserve their bases, owners and remaining dependencies, especially CA14C before CA15A. The active roots job now requires inventory entries at selection even for older branches.
+
+| Brief | Question | Priority |
+| --- | --- | --- |
+| [CA17A](TASK-AGDA-ROUNDS.md#ca17a) | Which order does an initial price limit induce? | Local first |
+| [CA17B](TASK-AGDA-ROUNDS.md#ca17b) | Can reopening a frontier pause midway? | Local first |
+| [CA17C](TASK-AGDA-ROUNDS.md#ca17c) | When should a search restart instead of keeping work? | Local first |
+| [CA17D](TASK-AGDA-ROUNDS.md#ca17d) | What does compressing waiting states cost? | Reserve |
+| [CA17E](TASK-AGDA-ROUNDS.md#ca17e) | Which certificates can a consuming stream reader offer? | Reserve |
+| [CA17F](TASK-AGDA-ROUNDS.md#ca17f) | Does projecting a record repeat a compiled search? | Reserve |
+
 ## Agda work alongside CA14
 
-Read [the review after #559](REVIEW-AGDA-AFTER-559.md) and [dispatch rules](TASK-AGDA-AFTER-559.md#dispatch-and-handoff). All ten CA13 and CAF5 studies have landed. Offer up to two additional local slots from this table only, independent of CA14 and CA15. Count parked work. Preserve current owners and hold submissions until the shared stack and the release checkpoint clear.
+Read [the review after #559](REVIEW-AGDA-AFTER-559.md) and [dispatch rules](TASK-AGDA-AFTER-559.md#dispatch-and-handoff). All ten CA13 and CAF5 studies have landed. Offer up to two additional local slots from this table only, independent of CA14 and CA15. Count parked work. The release checkpoint has cleared. Keep current owners and stage submissions.
 
 | Brief | Question | Priority |
 | --- | --- | --- |
@@ -285,6 +298,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA17 | [Search clients and rounds](#agda-after-the-shared-changes) after CA14G. |
 | CA16 and CAF6 | [Six independent investigations](#agda-work-alongside-ca14) on the landed CA13 results. |
 | CA15 | [Constraint solver investigations](#constraint-logic-programming-in-agda) in reserve. |
 | CA14 | [Two local tasks and four reserves](#agda-during-the-ca13-backlog) from #528. |
