@@ -575,6 +575,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP25Rename, "step REP25: hidden names exchanged with a context that follows or stays, another column order, and two names made one"),
     (`Cleap.Tests.REP26Five, "step REP26: bundles of five generated queries for closed pairs of bits, with the fifth taken from another source, a wildcard, wrong tables of places and cut rounds"),
     (`Cleap.Tests.REP27Env, "step REP27: each of the eight tests is needed, separate tests aren't enough, and three fields need more"),
+    (`Cleap.Tests.REP28Guards, "step REP28: assignments counted under one guard on small generated queries, cuts, guards that can't be posted, and controls"),
     (`Cleap.Tests.REP29Deep, "step REP29: the six needed orders with two fields before the result, each with two pieces that it alone tells apart"),
     (`Cleap.Tests.REP29Pairs, "step REP29: sixteen of the 23 needed orders of three fields and a result, each with two pieces that it alone tells apart"),
     (`Cleap.Tests.REP29Three, "step REP29: 23 of the 26 orders of three fields and a result can't be left out, and one field after the result isn't enough"),
