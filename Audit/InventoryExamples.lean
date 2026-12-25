@@ -275,6 +275,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M34Find, "step M34: a finder that splits where step M30 stops; an exclusion needs both sides and a point one"),
     (`Cleap.Bridge.M34Split, "step M34: certificates that split an unknown, their check on rows built from the parent, and its soundness on the original term"),
     (`Cleap.Bridge.M34Tests, "step M34: an example that needs one split, wrong and mismatched trees refused, an open side, and an unknown without a bound"),
+    (`Cleap.Bridge.M35Chain, "an experiment that no rule uses: several hidden unknowns taken out one after another, exactly, in any order that is supported (step M35)"),
+    (`Cleap.Bridge.M35Tests, "step M35: values without an upper bound, an order that is refused, two orders with one relation and other hidden numbers, wrong places, and the limit on rows"),
     (`Cleap.Bridge.M37One, "an experiment that no rule uses: one remainder of the values that the rules of one derivation exclude, and which periods are large enough (step M37)"),
     (`Cleap.Bridge.M37Tests, "step M37: a claim about one remainder, periods and remainders that are refused, a changed request, and a class with results"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),

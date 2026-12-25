@@ -1,0 +1,16 @@
+# Step M35 (doc/TASK-LEAN-AFTER-588.md): the driver on many requests, in every order, outside the build. `run.sh` says how to use it.
+name = "M35Measure"
+defaultTargets = ["m35"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m35"
+root = "Measure"
