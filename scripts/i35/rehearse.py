@@ -264,10 +264,10 @@ def in_turn(h: Hosted, p: Pair, _: float) -> tuple[Answer, Answer]:
 
 
 def pairs(h: Hosted, names: Sequence[str], ask: Callable[[Hosted, Pair, float], tuple[Answer, Answer]], path: Path, seed: int,
-          pause: float, group: int, stop: Callable[[Verdict], bool]) -> int:
+          pause: float, group: int, stop: Callable[[Verdict], bool], spread: float = 0.5) -> int:
     """Prepares and runs the trials, a group at a time. 1 if `stop` ended them."""
     rng, held = random.Random(seed), done(path)
-    shifts = {x: rng.uniform(-0.5, 0.5) for x in names}
+    shifts = {x: rng.uniform(-spread, spread) for x in names}
     todo = [x for x in names if x not in held]
     for i in range(0, len(todo), group):
         ready = [prepare(h, x, pause) for x in todo[i:i + group]]
@@ -367,6 +367,7 @@ def main(argv: Sequence[str]) -> int:
     p.add_argument("--in-turn", action="store_true")
     p.add_argument("--pause", type=float, default=8.0, help="seconds after each new pull request: GitHub limits them by the hour")
     p.add_argument("--group", type=int, default=10)
+    p.add_argument("--spread", type=float, default=0.5, help="the second request starts at most this many seconds before or after the first")
     b = sub.add_parser("batch")
     b.add_argument("lane")
     b.add_argument("--disturbed", action="store_true")
@@ -389,7 +390,7 @@ def main(argv: Sequence[str]) -> int:
         print("taken" if push(h, a.lane, a.log) else "refused")
         return 0
     return pairs(h, lanes(a.family, a.first, a.count), in_turn if a.in_turn else at_once, a.log, 35, a.pause, a.group,
-                 lambda v: a.family == "strict" and v == "both")
+                 lambda v: a.family == "strict" and v == "both", a.spread)
 
 
 if __name__ == "__main__":
