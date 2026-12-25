@@ -1,0 +1,11 @@
+# Step CA18E. ../gate.py explains the kinds.
+core-root	clients/CA18E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA18E/Machine.agda	--safe --cubical-compatible
+core-root	clients/CA18E/Rebase.agda	--safe --cubical-compatible
+core-root	clients/CA18E/Replay.agda	--safe --cubical-compatible
+refused	test/refused/CA18E/CopiedPaths.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18E/FailedQuestion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18E/FirstIsFinal.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18E/NextAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18E/OtherLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18E/WaitingOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
