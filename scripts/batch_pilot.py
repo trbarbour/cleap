@@ -326,7 +326,9 @@ class GitHub:
         return self.q.repo
 
     def branch(self, c: Candidate) -> str:
-        return f"{integrate.BATCH_PREFIX}{c.key}"
+        ref = f"{integrate.BATCH_PREFIX}{c.key}"
+        assert integrate.is_batch_branch(ref), ref   # or it would neither be left out of the queue nor closed when given up
+        return ref
 
     def request(self, c: Candidate) -> dict[str, Any] | None:
         """The candidate's own pull request."""
@@ -459,7 +461,7 @@ class GitHub:
     def tidy(self) -> None:
         """Closes the pull request of a batch that was given up. Its branch stays: this account can't delete one here."""
         for p in integrate.gh_pages(f"repos/{self.repo}/pulls?state=open"):
-            if str(p["head"]["ref"]).startswith(integrate.BATCH_PREFIX):
+            if integrate.is_batch_branch(str(p["head"]["ref"])):
                 integrate.gh(["-X", "PATCH", f"repos/{self.repo}/pulls/{p['number']}", "-f", "state=closed"])
 
     def run_seconds(self, run: str) -> float:
