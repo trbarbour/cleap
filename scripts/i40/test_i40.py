@@ -67,6 +67,13 @@ class Model(unittest.TestCase):
         back = g.judge(TOGETHER, APART, [MADE_UP])
         self.assertEqual((back.worse, back.worst), (1, 45))     # p on the slow machine: 219 with q beside it, 174 without
 
+    def test_a_shorter_test(self) -> None:
+        quick = g.shorter(MADE_UP, "p", 0.25)       # p takes 10 s, so with q 40 s: 154, and 174 on the slow machine
+        self.assertEqual(sorted(set(quick.lengths(TOGETHER))), [154, 174])
+        judged = g.judge(TOGETHER, TOGETHER, [MADE_UP], [quick])
+        self.assertAlmostEqual(judged.saved[0], (18 * 30 + 6 * 45) / 24)
+        self.assertEqual((judged.worse, judged.worst), (0, 0))
+
     def test_choosing(self) -> None:
         usual = {"p": 40.0, "q": 30.0, "r": 20.0, "s": 10.0, "t": 5.0}
         self.assertEqual([set(p) for p in g.longest_first(usual).parts()], [{"p"}, {"q"}, {"r"}, {"s", "t"}])

@@ -15,6 +15,8 @@ The change is the first line of each file. No check is dropped, no workflow is e
 
 **It isn't worth a landing of its own.** A landing takes the queue about 10 minutes, which 11 s earn back after some 55 Lean landings. I suggest that the next package that edits `scripts/checks.d/` takes the two lines along. Nothing is changed in this step.
 
+**With I39's shorter registration test it is about 20 s, for one moved file** (section 6): `141-CB1-store.sh` from b to c, in place of the two above. The shorter test alone saves 7 s.
+
 **Why there isn't more to gain:** the longest group is only 25 s above an equal share of the tests. What is left is the difference between machines: within one landing the slowest runs the same work about a third slower than the fastest (0.28 to 0.34 of the usual speed, median). No fixed grouping can foresee which group gets it.
 
 ## 2. Data
@@ -90,24 +92,45 @@ Seconds saved, median, Lean-only landings:
 - **Two moved keeps a gain** at the median in each of the 14 changes that `grouping.py` tries. One moved doesn't, because it fills group a.
 - **The groups drift.** The tests that run `lake exe coverage` load the whole library and grow with it: `050` took 86, 96 and 107 s at the median of the three periods, `130` 37, 41 and 52 s, while `152` stayed at 88 to 90 s. Part of the last step is slower machines. They stand mostly in b and c, so today's imbalance will grow, and the two moves with it.
 
-## 6. What the figures can't say
+## 6. With I39's shorter registration test
+
+Step I39 has a replacement for two cases of `060-E5-registration.sh`, not adopted. It takes that file from 68 s to 7 s on a machine that isn't CI's, one run each. In CI the file takes 39 s at the median of the training landings and 46 s in the later ones (32 to 50). I assume the same share there, so 4 s are left of 39. The last column takes twice that share, 8 s.
+
+Seconds saved against today, the 15 later Lean-only landings:
+
+| Gate and grouping | Median, mean (range) | Slower than today in | Worst loss | Median if 8 s are left |
+| --- | --- | --- | --- | --- |
+| Shorter test alone | 7, 6.1 (0 to 11) | 0% of draws | 0 | 7 |
+| **Shorter test, `141` from b to c** | 20, 19.7 (14 to 25) | 0% | 0 | 17 |
+| Shorter test, the two moves of section 1 | 20, 21.4 (14 to 29) | 10% | 21 | 20 |
+| Shorter test, longest first (16 files moved) | 22, 24.1 (14 to 34) | 8% | 18 | 21 |
+| For comparison: today's test, the two moves | 11, 11.8 (6 to 17) | 10% | 21 | |
+
+- **Alone it saves little,** since the file is in group c and group b is the longest. It frees 35 s in c, and `141` (26 s) fills that room. The groups then hold 125, 145, 147 and 130 s.
+- **I recommend `141` from b to c,** not the two moves, if the replacement is adopted. It is one line, and no draw gets slower, since b shrinks and c stays below its old size.
+- **It rests less on the model.** If no machine were slower than another, it would save 19 s at the median (17.9 on average), and the shorter test alone 3 s (8.0).
+- **Machine minutes:** 0.6 less for each landing.
+- **Lean with Agda:** 0 s, as before.
+- These landings aren't the ones that chose the grouping, but the 4 s are an estimate. The first CI run with the replacement will show the real time.
+
+## 7. What the figures can't say
 
 - **If no machine were slower than another,** and each recorded time belonged to its test alone, the two moves would save 1 s at the median (mean 7.7) and longest first 15 s (18.0). The correlation of section 3 speaks against this reading, but it shows how much the size of the gain rests on the model.
 - 18 landings are few, and all are of one night.
 - No grouping was run. A test could take longer after other tests than before them. I saw no sign: `070` and `120` took 65 and 62 s in their old job and 66 and 64 s in their new one.
 - GitHub gives whole seconds.
 
-## 7. Recommendation
+## 8. Recommendation
 
-1. Move the two files when `scripts/checks.d/` is edited next.
+1. If I39's replacement is adopted, move `141` from b to c in the same change. If not, move the two files of section 1 when `scripts/checks.d/` is edited next.
 2. Don't divide the tests anew. The 2 s more aren't worth 18 changed files.
 3. Put new tests in group a or d for now, not in b or c.
 4. Larger savings lie elsewhere: I37's 72 s in the build job, which I38 examines.
 
-## 8. Commands
+## 9. Commands
 
 ```
-python3 scripts/i40/grouping.py          # sections 3 to 6, 6 s
+python3 scripts/i40/grouping.py          # sections 3 to 7, 6 s
 python3 scripts/i40/test_i40.py
 python3 scripts/i37/snapshot.py 699aec0 88ac8ede scripts/i40/later.json.gz EMPTY.jsonl
 MYPYPATH=scripts:scripts/i37:scripts/i40 python3 -m mypy --strict scripts/i40/*.py

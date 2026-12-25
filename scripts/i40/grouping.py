@@ -222,9 +222,12 @@ class Judged:
         return statistics.fmean(self.saved)
 
 
-def judge(g: Grouping, control: Grouping, cases: Sequence[Case]) -> Judged:
-    pairs = [(a, b) for c in cases for a, b in zip(c.lengths(control), c.lengths(g))]
-    return Judged(g, tuple(c.expected(control) - c.expected(g) for c in cases),
+def judge(g: Grouping, control: Grouping, cases: Sequence[Case], changed: Sequence[Case] | None = None) -> Judged:
+    """The control on `cases`; the grouping on the same landings, or on `changed`, which are they with other times."""
+    after = cases if changed is None else changed
+    assert [c.pr for c in cases] == [c.pr for c in after]
+    pairs = [(a, b) for c, d in zip(cases, after) for a, b in zip(c.lengths(control), d.lengths(g))]
+    return Judged(g, tuple(c.expected(control) - d.expected(g) for c, d in zip(cases, after)),
                   statistics.fmean(b > a + 1 for a, b in pairs), max(0.0, max(b - a for a, b in pairs)))
 
 
@@ -232,6 +235,11 @@ def judge(g: Grouping, control: Grouping, cases: Sequence[Case]) -> Judged:
 
 def longer(c: Case, f: str, seconds: float) -> Case:
     return replace(c, seconds={**c.seconds, f: c.seconds.get(f, 0.0) + seconds})
+
+
+def shorter(c: Case, f: str, share: float) -> Case:
+    """The test takes this share of its time."""
+    return replace(c, seconds={**c.seconds, f: c.seconds.get(f, 0.0) * share})
 
 
 def earlier(c: Case, by: float) -> Case:
