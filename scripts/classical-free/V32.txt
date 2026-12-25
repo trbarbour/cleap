@@ -1,0 +1,6 @@
+# Step V32 (doc/TASK-LEAN-PARALLEL-478.md): which unit a theorem names.
+Cleap/Bridge/V32Inspect.lean
+Cleap/Bridge/V32Spine.lean
+Cleap/Tests/V32Attacks.lean
+Cleap/Tests/V32ViewLocal.lean
+Cleap/Tests/V32ViewPlain.lean

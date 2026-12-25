@@ -140,7 +140,7 @@ def templateRows : MetaM (List Row) := do
     let name (e : Expr) : Option Name := ([.L, .G, .M, .MG].find? fun r => F.of r == e).map placeholder
     unitRows F name fun r => do
       let some f := V31Write.functions.find? (·.role == r) | throwError "nothing is written for a function"
-      f.arms.mapM fun a => return (a.ctor, ← V31Write.fill a.template (a.takes.toArray.map F.of))
+      f.arms.mapM fun a => return (a.ctor, ← V33Statement.fill a.template (a.takes.toArray.map F.of))
 
 /-! ## The rows as data -/
 

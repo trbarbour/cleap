@@ -1,0 +1,147 @@
+$ nix-shell agda/toolchain.nix --run 'python3 agda/ca11f/resume.py check && python3 agda/ca11f/resume.py support'
+check: 19 requests written by hand and 1593 others printed what was expected
+compiled: of this step's modules CA11F.Machine and CA11F.Program, and no proof
+support CA10F.Program: imports Agda.Builtin.Char Agda.Builtin.Strict Agda.Builtin.String Asking CA10F.Workload Kics.Base Kics.Runtime Meaning.Demand
+support CA10J.Program: imports Agda.Builtin.Char Agda.Builtin.String Asking CA10C.Chains CA10D.Trie CA10D.Workloads CA10F.Program CA10F.Workload CA10J.Late CA10J.Searches Kics.Base Kics.Runtime Meaning.Demand
+support CA11F.Program: imports Agda.Builtin.Char Agda.Builtin.Nat Agda.Builtin.Strict Agda.Builtin.String Asking CA10C.Postponed CA10F.Program CA10J.Program CA11F.Machine Kics.Base Kics.Runtime Meaning.Demand
+core, reached from it: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10D.Workloads CA10F.Workload CA10J.Late CA10J.Searches CA11F.Machine Kics.Bag Kics.Base Kics.Examples Kics.Lift Kics.Runtime Kics.Source Kics.Supplies Kics.Types Link.Certify Link.Follow Link.Read Link.Reify Link.States Meaning.Answers Meaning.Approximation Meaning.Decisions Meaning.Demand Search.Programs
+real	1m55.954s
+exit 0
+
+$ python3 agda/caf3/gate.py check --base HEAD^1 --result result.tsv
+inventory: 132 core-root, 52 core, 4 support-root, 0 support, 28 driver, 17 provisional, 146 refused, 46 adverse, 5 newer, 11 library, 15 builtin
+changes: 93 against HEAD^1
+audit: 132 core roots, 132 passed
+audit: 4 support roots, 4 passed
+audit: 188 modules of the study reached
+  CA10F.Program uses Agda.Builtin.Strict, as executable support may
+  CA11F.Program uses Agda.Builtin.Strict, as executable support may
+gate: passed
+real	5m40.534s
+exit 0
+
+$ agda/caf2/run.sh roots (the seven of agda/ca11f/roots.txt)
+caf2: these roots are in the compatible core
+caf2-roots-1	--safe -W error	{-# OPTIONS --safe --cubical-compatible #-}
+root	clients/CA11F/Machine.agda	core	12 modules
+root	clients/CA11F/Meaning.agda	core	13 modules
+root	clients/CA11F/Work.agda	core	15 modules
+root	clients/CA11F/Labelled.agda	core	16 modules
+root	clients/CA11F/Session.agda	core	14 modules
+root	clients/CA11F/Controls.agda	core	20 modules
+root	clients/CA11F/Linked.agda	core	69 modules
+module	Agda.Builtin.Bool	Builtin	$AGDA/Agda/Builtin/Bool.agda
+module	Agda.Builtin.Char	Builtin	$AGDA/Agda/Builtin/Char.agda
+module	Agda.Builtin.Equality	Builtin	$AGDA/Agda/Builtin/Equality.agda
+module	Agda.Builtin.Float	Builtin	$AGDA/Agda/Builtin/Float.agda
+module	Agda.Builtin.Int	Builtin	$AGDA/Agda/Builtin/Int.agda
+module	Agda.Builtin.List	Builtin	$AGDA/Agda/Builtin/List.agda
+module	Agda.Builtin.Maybe	Builtin	$AGDA/Agda/Builtin/Maybe.agda
+module	Agda.Builtin.Nat	Builtin	$AGDA/Agda/Builtin/Nat.agda
+module	Agda.Builtin.Reflection	Builtin	$AGDA/Agda/Builtin/Reflection.agda
+module	Agda.Builtin.Sigma	Builtin	$AGDA/Agda/Builtin/Sigma.agda
+module	Agda.Builtin.String	Builtin	$AGDA/Agda/Builtin/String.agda
+module	Agda.Builtin.Unit	Builtin	$AGDA/Agda/Builtin/Unit.agda
+module	Agda.Builtin.Word	Builtin	$AGDA/Agda/Builtin/Word.agda
+module	Agda.Primitive	Builtin	$AGDA/Agda/Primitive.agda
+module	CA10A.Answers	Project	$PILOT/clients/CA10A/Answers.agda
+module	CA10A.FromSearch	Project	$PILOT/clients/CA10A/FromSearch.agda
+module	CA10A.Provider	Project	$PILOT/clients/CA10A/Provider.agda
+module	CA10A.Scores	Project	$PILOT/clients/CA10A/Scores.agda
+module	CA10B.Link	Project	$PILOT/clients/CA10B/Link.agda
+module	CA10B.Mirror	Project	$PILOT/clients/CA10B/Mirror.agda
+module	CA10B.Provider	Project	$PILOT/clients/CA10B/Provider.agda
+module	CA10B.Reader	Project	$PILOT/clients/CA10B/Reader.agda
+module	CA10E.Budgets	Project	$PILOT/clients/CA10E/Budgets.agda
+module	CA10E.Controls	Project	$PILOT/clients/CA10E/Controls.agda
+module	CA10E.Fuel	Project	$PILOT/clients/CA10E/Fuel.agda
+module	CA10F.Linked	Project	$PILOT/clients/CA10F/Linked.agda
+module	CA10F.Workload	Project	$PILOT/clients/CA10F/Workload.agda
+module	CA10J.Linked	Project	$PILOT/clients/CA10J/Linked.agda
+module	CA10J.RightFirst	Project	$PILOT/clients/CA10J/RightFirst.agda
+module	CA11F.Controls	Project	$PILOT/clients/CA11F/Controls.agda
+module	CA11F.Labelled	Project	$PILOT/clients/CA11F/Labelled.agda
+module	CA11F.Linked	Project	$PILOT/clients/CA11F/Linked.agda
+module	CA11F.Machine	Project	$PILOT/clients/CA11F/Machine.agda
+module	CA11F.Meaning	Project	$PILOT/clients/CA11F/Meaning.agda
+module	CA11F.Session	Project	$PILOT/clients/CA11F/Session.agda
+module	CA11F.Work	Project	$PILOT/clients/CA11F/Work.agda
+module	CA9C.Observers	Project	$PILOT/clients/CA9C/Observers.agda
+module	CA9C.Pairs	Project	$PILOT/clients/CA9C/Pairs.agda
+module	CA9C.Partial	Project	$PILOT/clients/CA9C/Partial.agda
+module	Kics.Bag	Project	$PILOT/src/Kics/Bag.agda
+module	Kics.Base	Project	$PILOT/src/Kics/Base.agda
+module	Kics.Examples	Project	$PILOT/src/Kics/Examples.agda
+module	Kics.Lift	Project	$PILOT/src/Kics/Lift.agda
+module	Kics.Runtime	Project	$PILOT/src/Kics/Runtime.agda
+module	Kics.Source	Project	$PILOT/src/Kics/Source.agda
+module	Kics.Supplies	Project	$PILOT/src/Kics/Supplies.agda
+module	Kics.Types	Project	$PILOT/src/Kics/Types.agda
+module	Link.Alike	Project	$PILOT/src/Link/Alike.agda
+module	Link.Certify	Project	$PILOT/src/Link/Certify.agda
+module	Link.Correct	Project	$PILOT/src/Link/Correct.agda
+module	Link.Covers	Project	$PILOT/src/Link/Covers.agda
+module	Link.Decided	Project	$PILOT/src/Link/Decided.agda
+module	Link.Derive	Project	$PILOT/src/Link/Derive.agda
+module	Link.Finds	Project	$PILOT/src/Link/Finds.agda
+module	Link.Follow	Project	$PILOT/src/Link/Follow.agda
+module	Link.OneWay	Project	$PILOT/src/Link/OneWay.agda
+module	Link.Places	Project	$PILOT/src/Link/Places.agda
+module	Link.Read	Project	$PILOT/src/Link/Read.agda
+module	Link.Reify	Project	$PILOT/src/Link/Reify.agda
+module	Link.Statement	Project	$PILOT/src/Link/Statement.agda
+module	Link.States	Project	$PILOT/src/Link/States.agda
+module	Link.Translate	Project	$PILOT/src/Link/Translate.agda
+module	Meaning.Answers	Project	$PILOT/src/Meaning/Answers.agda
+module	Meaning.Approximation	Project	$PILOT/src/Meaning/Approximation.agda
+module	Meaning.Decisions	Project	$PILOT/src/Meaning/Decisions.agda
+module	Meaning.Demand	Project	$PILOT/src/Meaning/Demand.agda
+module	Meaning.Narrow	Project	$PILOT/src/Meaning/Narrow.agda
+module	Search.Certificate	Project	$PILOT/src/Search/Certificate.agda
+module	Search.Positions	Project	$PILOT/src/Search/Positions.agda
+module	Search.Programs	Project	$PILOT/src/Search/Programs.agda
+module	Search.Sources	Project	$PILOT/src/Search/Sources.agda
+module	Search.UpTo	Project	$PILOT/src/Search/UpTo.agda
+module	Translated	Project	$PILOT/src/Translated.agda
+trusted	Agda.Builtin.Bool	
+trusted	Agda.Builtin.Char	Agda.Builtin.Char.Char
+trusted	Agda.Builtin.Equality	
+trusted	Agda.Builtin.Float	Agda.Builtin.Float.Float
+trusted	Agda.Builtin.Int	
+trusted	Agda.Builtin.List	
+trusted	Agda.Builtin.Maybe	
+trusted	Agda.Builtin.Nat	
+trusted	Agda.Builtin.Reflection	Agda.Builtin.Reflection.Meta Agda.Builtin.Reflection.Name Agda.Builtin.Reflection.TC Agda.Builtin.Reflection.askExpandLast Agda.Builtin.Reflection.askNormalisation Agda.Builtin.Reflection.askReconstructed Agda.Builtin.Reflection.askReduceDefs Agda.Builtin.Reflection.bindTC Agda.Builtin.Reflection.blockTC Agda.Builtin.Reflection.catchTC Agda.Builtin.Reflection.checkFromStringTC Agda.Builtin.Reflection.checkType Agda.Builtin.Reflection.commitTC Agda.Builtin.Reflection.debugPrint Agda.Builtin.Reflection.declareData Agda.Builtin.Reflection.declareDef Agda.Builtin.Reflection.declarePostulate Agda.Builtin.Reflection.defineData Agda.Builtin.Reflection.defineFun Agda.Builtin.Reflection.extendContext Agda.Builtin.Reflection.formatErrorParts Agda.Builtin.Reflection.freshName Agda.Builtin.Reflection.getContext Agda.Builtin.Reflection.getDefinition Agda.Builtin.Reflection.getInstances Agda.Builtin.Reflection.getType Agda.Builtin.Reflection.inContext Agda.Builtin.Reflection.inferType Agda.Builtin.Reflection.isMacro Agda.Builtin.Reflection.noConstraints Agda.Builtin.Reflection.normalise Agda.Builtin.Reflection.pragmaCompile Agda.Builtin.Reflection.pragmaForeign Agda.Builtin.Reflection.quoteTC Agda.Builtin.Reflection.quoteωTC Agda.Builtin.Reflection.reduce Agda.Builtin.Reflection.returnTC Agda.Builtin.Reflection.runSpeculative Agda.Builtin.Reflection.solveInstanceConstraints Agda.Builtin.Reflection.typeError Agda.Builtin.Reflection.unify Agda.Builtin.Reflection.unquoteTC Agda.Builtin.Reflection.withExpandLast Agda.Builtin.Reflection.withNormalisation Agda.Builtin.Reflection.withReconstructed Agda.Builtin.Reflection.withReduceDefs Agda.Builtin.Reflection.workOnTypes
+trusted	Agda.Builtin.Sigma	
+trusted	Agda.Builtin.String	Agda.Builtin.String.String
+trusted	Agda.Builtin.Unit	
+trusted	Agda.Builtin.Word	Agda.Builtin.Word.Word64
+trusted	Agda.Primitive	Agda.Primitive.Level
+end	95
+real	2m25.622s
+exit 0
+
+$ agda/scripts/check.sh
+Agda version 2.8.0.2
+Built with flags (cabal -f)
+ - debug: enable debug printing ('-v' verbosity flags)
+ - optimise-heavily: extra optimisations
+modules: 64 sources; groups .: 70 files of clients and refusals as expected
+studies1: 64 sources; groups CA10G CA10E CA10C CA10A CA9B CA11A CA11D CA11F CA11H: 115 files of clients and refusals as expected
+studies2: 64 sources; groups CA10J CA10F CA10D CA10B CA9C CA9A CA11C CA11E CA11G: 102 files of clients and refusals as expected
+client MainFull: accepted, not compiled as expected (CubicalCompilationNotSupported)
+client MainFullTransport: accepted, not compiled as expected (CubicalCompilationNotSupported)
+client MainPlain: accepted, compiled, and answered as expected
+recursive collision: compiled without evidence, where it loses an answer; refused with it
+faulty generator: accepted by replay, and refuted by the meaning
+client MainSearchCertified: accepted, compiled, and answered as expected
+client MainSearchPlain: accepted, compiled, and answered as expected
+client MainSearchWithEvidence: accepted, compiled, and answered as expected
+client MainWithEvidence: accepted, compiled, and answered as expected
+route cubical: accepted, not compiled as expected (CubicalCompilationNotSupported)
+route cubical-compatible: accepted, compiled, and printed the expected answers and code
+route erased-cubical: accepted, compiled, and printed the expected answers and code
+agda check: modules studies1 studies2 clients generator collision routes passed
+real	18m13.983s
+exit 0
+

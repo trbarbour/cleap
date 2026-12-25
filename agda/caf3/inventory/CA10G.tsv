@@ -1,0 +1,8 @@
+# Step CA10G. ../gate.py explains the kinds.
+core-root	clients/CA10G/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA10G/Sequence.agda	--safe --cubical-compatible
+core-root	clients/CA10G/Tagged.agda	--safe --cubical-compatible
+refused	test/refused/CA10G/AnotherValue.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10G/Conflict.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10G/LostOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA10G/OtherStart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

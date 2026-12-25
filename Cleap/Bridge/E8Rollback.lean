@@ -69,6 +69,8 @@ def singleDeclarationGenerators : List (String × Name × String) := [
     "the witness of a lifted type's admissibility"),
   ("command", .str `Cleap.Meta.PairGen "_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1",
     "`f.recSupply`"),
+  ("command", `Cleap.Bridge.M19Confirm.elabLogicNegConfirm,
+    "the theorem that one certificate excludes a value, or every value (step M19)"),
   ("command", `Cleap.Bridge.REP2Follows.elabLogicFollows,
     "the theorem that a query follows a supplied term (step REP2)"),
   ("command", `Cleap.Meta.elabCountGate, "the count gate's declaration")]
@@ -84,6 +86,7 @@ def injectionPoints : List (String × Name × List String) := [
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraph, ["decl", "bundle"]),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSound, ["decl"]),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers, ["decl", "readers"]),
+  ("command", `Cleap.Bridge.M19Confirm.elabLogicNegConfirm, ["decl"]),
   ("command", `Cleap.Bridge.REP6Follows.elabLogicFollowsMatch, ["decl"]),
   ("command", `Cleap.Bridge.REP8Read.elabLogicWrittenMatch, ["decl", "reads"]),
   ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable, ["decl", "bundle"])]

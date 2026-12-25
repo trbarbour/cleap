@@ -1,12 +1,14 @@
-# CLeaP: logic programming for Lean 4
+# CLeaP: constraint logic programming for Lean 4
 
 CLeaP is COPYRIGHT (c) Timothy R. Barbour 2026. It is free software under the GNU Lesser General Public License, version 3 only; see [Licence](#licence).
 
-CLeaP adds functional logic programming to Lean 4, in the way Curry adds it to Haskell. A definition marked `@[logic]` may leave part of its result unknown and may choose between alternatives. CLeaP translates it, by the KiCS2 transformation, into an ordinary total Lean definition, and generates Lean proofs about what a search of it finds.
+CLeaP adds constraint logic programming (CLP) to Lean 4. The name comes from “CLeaP adds CLP to Lean”. You can introduce unknowns, constrain them and ask which values a program can return. For example, [this query](Cleap/Bridge/M19Client.lean) asks for a natural number `a` satisfying both `1 ≤ a` and `a ≤ 0`. The constraints alone rule out every answer.
 
-It is a conservative, definitional extension. Lean's syntax and semantics are kept, recursion stays total, and nothing is added to the kernel. Every claim CLeaP makes about a query is a Lean theorem that the kernel checks.
+CLeaP combines this with functional logic programming in the style of Curry. A definition marked `@[logic]` can use recursion, share an unknown between expressions and choose between alternatives. CLeaP translates it, by the KiCS2 transformation, into an ordinary total Lean definition, and generates Lean proofs about what a search of it finds.
 
-**Status: a research prototype.** The design is being worked out step by step, with each step specified, built and reviewed. Interfaces and names still change. It is not ready for use in other projects.
+It is a conservative, definitional extension. Lean's syntax and semantics are kept, recursion stays total, and nothing is added to the kernel. For supported queries CLeaP generates theorems that Lean's kernel checks. A search that runs out of work without finding an answer can leave the question open. Ruling out a value needs its own evidence.
+
+**Status — a working research prototype.** The Lean implementation runs queries and generates proofs for a supported fragment. The examples below use the checked library. Language coverage and proof generation are still evolving, and interfaces can change. Treat the interfaces as experimental in downstream projects.
 
 ## An example
 
@@ -65,11 +67,11 @@ Ordinary constants such as `Cleap.Std.N` and `Cleap.Std.gn` can be opened select
 | `Audit/`, `scripts/` | Checks on the code base: axioms, structural recursion, the module inventory, coverage of generated proofs |
 | `doc/` | The design, the task briefs, the reports and the reviews |
 
-Start with [`doc/DESIGN.md`](doc/DESIGN.md): the requirements, the decisions with the alternatives rejected, and the open questions. [`doc/TRACE.md`](doc/TRACE.md) traces each step back to the requirements it serves, and [`doc/CHECKS.md`](doc/CHECKS.md) describes the automated checks.
+Start with [the architecture](doc/ARCHITECTURE.md) for the relation between answers and evidence. [The design](doc/DESIGN.md) describes the requirements, decisions and open questions. [`doc/TRACE.md`](doc/TRACE.md) traces each step back to the requirements it serves, and [`doc/CHECKS.md`](doc/CHECKS.md) describes the automated checks.
 
 ## Building
 
-CLeaP uses Lean core only and has no other dependencies. The toolchain is pinned in `lean-toolchain` (Lean 4.36.0).
+The Lean implementation uses only Lean core. The toolchain is pinned in `lean-toolchain` (Lean 4.36.0).
 
 ```sh
 lake build        # the libraries, tests and tools
