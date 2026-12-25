@@ -34,7 +34,7 @@ import statistics
 import re
 import subprocess
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final, Literal
@@ -534,9 +534,18 @@ def every_landing(every: list[Landing], series: list[int]) -> list[str]:
 def landed_between(first: str, last: str) -> list[int]:
     """The pull requests that landed on `main` from the merge `first` to the merge `last`, in order."""
     subprocess.run(["git", "fetch", "-q", "origin", "main"], capture_output=True, check=True)
-    out = subprocess.run(["git", "log", "--first-parent", "--reverse", "--format=%s", f"{first}^1..{last}"], capture_output=True,
+    out = subprocess.run(["git", "log", "--first-parent", "--reverse", "--format=%x01%s%n%b", f"{first}^1..{last}"], capture_output=True,
                          text=True, check=True).stdout
-    return [int(m.group(1)) for m in re.finditer(r"^Merge pull request #(\d+) ", out, re.M)]
+    return landed_in(out.split("\x01")[1:])
+
+
+def landed_in(messages: Iterable[str]) -> list[int]:
+    """The pull requests that these commits of `main` landed. A batch (scripts/batch_pilot.py) stands for its members."""
+    out: list[int] = []
+    for text in messages:
+        m = re.match(r"Merge pull request #(\d+) ", text)
+        out += main_checks.members_of(text) or ([] if m is None else [int(m.group(1))])
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -812,6 +821,8 @@ def self_test() -> int:
 
     def causes_of(tl: Timeline) -> dict[str, int]:
         return {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
+    assert landed_in(["Merge pull request #9 from a/b\n\nA title", "Merge pull request #8 from a/batch\n\n2 changes.\n\nBatch-of: 5 7\n",
+                      "A direct commit"]) == [9, 5, 7], "a batch stands for its members"
     # 271: never ready before the merge at 23:24; refreshed cleanly at 22:39, landing run 22:39-22:49; previous
     # landing 22:25.
     lrun = Run(1, "8fd6b7f", "pull_request", T("22:39"), T("22:39"), T("22:49"), "success")

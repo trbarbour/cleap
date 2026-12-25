@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""The tests of scripts/batch_pilot.py. The scheduler's own are scripts/i35/test_batch.py.
+
+`test_pure`: the rules, the verdict of a red run, the journal, the commit of a batch. `test_landings`: the whole loop against a
+stand-in for GitHub over a real repository, which refuses a merge request as `main`'s protection does.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Callable, Iterator, Sequence
+from dataclasses import dataclass, field, replace
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, Final
+from unittest import mock
+
+import batch_pilot as pilot
+from batch_pilot import (KINDS, PARAMS, File, GitHub, Job, Measured, build, encode, ended, enough, exactly, measure, message, report, serially,
+                         why_red)
+import batch
+import integrate
+import integration_record as record
+import main_checks
+from batch import Candidate, Conflict, Entry, Form, Line, Member
+
+
+def test_pure() -> None:
+    def entry(n: int, alone: str | None = None) -> Entry:
+        return Entry(n, f"h{n}", f"r{n}", float(n), alone=alone)
+
+    def form(*es: Entry, joins: batch.Joins = lambda ms, e: None) -> Form:
+        f = batch.form(es, 100.0, PARAMS, frozenset(), frozenset(), joins)
+        assert isinstance(f, Form)
+        return f
+    five = [entry(n) for n in range(1, 6)]
+    assert [e.pr for e in form(*five).members] == [1, 2, 3, 4] and enough(five, form(*five)), "four, the oldest, at once"
+    assert not enough(five[:3], form(*five[:3])), "three ready are landed one at a time"
+    assert not enough([*five[:3], entry(4, "audit")], form(*five[:3], entry(4, "audit"))), "one to be tested alone doesn't count"
+    first = [entry(0, "audit"), *five]
+    assert not enough(first, form(*first)), "the oldest goes alone when it must"
+    assert not enough(five, form(*five, joins=lambda ms, e: "both touch x")), "nobody fits"
+
+    # The stop rules.
+    def m(red: bool = False, around: float | None = 200.0, mine: float = 600.0) -> Measured:
+        return Measured((1, 2, 3, 4), 0.0, (mine,) * 4, (500.0, 1000.0, 1500.0, 2000.0), red, 1, around)
+    assert ended([]) is None and ended([m()] * 9) is None and ended([m()] * 10) == "all 10 batches are done"
+    assert ended([m(red=True), m()]) is None and ended([m(red=True), m(), m(red=True)]) == "2 red batches"
+    assert m(around=84.0 + 3 * 180).each == 180 and ended([m(around=84.0 + 3 * 180)]) is None and ended([m(around=84.0 + 3 * 181)]) is not None
+    assert ended([m(mine=1300.0), m(), m(mine=1300.0)]) is None and ended([m(), m(mine=1300.0), m(mine=1300.0)]) is not None
+    assert serially([10.0, 20.0]) == (94.0, 198.0)
+
+    # A red run. The text is the one of run 51736646315, job "self-test (d)".
+    refused = "2026-12-25T06:07:51.0673845Z curl: (22) The requested URL returned error: 503\n2026-12-25T06:07:51.0706502Z ##[error]Process completed with exit code 22.\n"
+    ok, all_red = Job("build", "success", None), Job("all green", "failure", "x", "")
+    down, broken = Job("self-test (d)", "failure", "Restore", refused), Job("audit", "failure", "Audit", "error: no")
+    assert why_red([ok, all_red, down])[0] == "transient" and why_red([ok, down, broken])[0] == "product" and why_red([broken])[0] == "product"
+    assert why_red([all_red])[0] == "unknown" and why_red([Job("a", "timed_out", None)])[0] == "unknown" and why_red([Job("a", "failure", None)])[0] == "unknown"
+    assert why_red([Job("a", "cancelled", None), broken])[0] == "cancelled"
+    assert why_red([replace(down, log=refused.replace("503", "404"))])[0] == "product", "a file that isn't there may be the change's doing"
+
+    # The journal: every kind of line reads back, and a batch is measured from it.
+    def candidate(*prs: int) -> Candidate:
+        return Candidate("b", tuple(Member(n, f"h{n}", f"r{n}") for n in prs), "c", "t", ("all green",), "p")
+    c = candidate(1, 2, 3, 4)
+    clean: list[Line] = [batch.Formed(0.0, (1, 2, 3, 4), (9,)), batch.Built(5.0, c), batch.Testing(10.0, c.key, 1), batch.Landing(700.0, c.key, "7"),
+                         batch.Landed(710.0, c.key, "m")]
+    got = measure(clean, lambda r: 600.0, lambda n: 500.0)
+    assert got == Measured((1, 2, 3, 4), 0.0, (710.0,) * 4, serially([500.0] * 4), False, 1, 110.0) and not got.slower
+    older, younger = candidate(1, 2), candidate(3)
+    split: list[Line] = [*clean[:3], batch.Split(600.0, c.key, "7", "audit"), batch.Built(601.0, older), batch.Testing(602.0, older.key, 1),
+                         batch.Landing(1200.0, older.key, "8"), batch.Landed(1210.0, older.key, "m"), batch.Built(1211.0, candidate(3, 4)),
+                         batch.Testing(1212.0, candidate(3, 4).key, 1), batch.Split(1800.0, candidate(3, 4).key, "9", "audit"), batch.Built(1801.0, younger),
+                         batch.Testing(1802.0, younger.key, 1), batch.Returned(2400.0, 3, "h3", "b", "10", "audit"), batch.Built(2401.0, candidate(4)),
+                         batch.Testing(2402.0, candidate(4).key, 1), batch.Landing(3000.0, candidate(4).key, "11"), batch.Landed(3010.0, candidate(4).key, "m")]
+    state = batch.fold(split)
+    assert state.active is None and not state.pending and state.landed == {1, 2, 4} and state.returned == {(3, "h3")}
+    got = measure(split, lambda r: 600.0, lambda n: 500.0)
+    assert got.red and got.tests == 5 and got.seconds == (1210.0, 1210.0, 3010.0) and got.around is None and got.each is None
+    with tempfile.TemporaryDirectory() as d:
+        journal = File(Path(d) / "j")
+        others: list[Line | Measured] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got]
+        for line in [*split, *others]:
+            journal.path.write_text("") if line is split[0] else None
+            with journal.path.open("a") as f:
+                f.write(encode(line) + "\n")
+        assert journal.every() == [*split, *others] and {type(l).__name__ for l in journal.every()} == set(KINDS)
+
+    # A batch in a repository: the exact heads in order, the same commit each time, a conflict named, nothing else changed.
+    with tempfile.TemporaryDirectory() as d:
+        def git(*a: str) -> str:
+            return integrate.git(*a, env=dict(integrate.CANDIDATE_IDENTITY), cwd=d)
+
+        def commit(at: str, **files: str) -> str:
+            if at:
+                git("checkout", "-q", "--detach", at)
+            for name, text in files.items():
+                (Path(d) / name).write_text(text)
+            git("add", "-A")
+            git("commit", "-q", "-m", "c")
+            return git("rev-parse", "HEAD")
+        git("init", "-q")
+        base = commit("", a="1\n", b="1\n")
+        x, y, z = commit(base, a="2\n"), commit(base, b="2\n"), commit(base, a="3\n")
+        main = commit(base, c="1\n")
+        tip = build(main, [(1, x, "one"), (2, y, "two")], d)
+        assert isinstance(tip, str) and tip == build(main, [(1, x, "one"), (2, y, "two")], d) != build(main, [(2, y, "two"), (1, x, "one")], d)
+        assert git("rev-parse", f"{tip}^2", f"{tip}^1^2", f"{tip}^1^1").split() == [y, x, main] and exactly(main, tip, [x, y], d)
+        assert not exactly(main, tip, [x], d) and build(main, [(1, x, "one"), (3, z, "three")], d) == Conflict(3, "a")
+
+    # What the two readers of landings make of the commit's message.
+    assert main_checks.members_of(message((571, 572))) == (571, 572) and main_checks.members_of("Fix a thing") == ()
+    assert ended([got]) is None and "1 of 10" in report([got])
+
+
+START: Final = datetime(2026, 12, 25, tzinfo=timezone.utc)
+
+
+@dataclass
+class Pull:
+    number: int
+    ref: str
+    head: str
+    title: str
+    state: str = "open"
+    merge: str | None = None
+
+
+@dataclass
+class Site:
+    """GitHub as far as the pilot uses it. `bad`: the changes whose presence turns a run red."""
+    bad: frozenset[int] = frozenset()
+    lose: int = 0                      # merge requests that are carried out and get no answer
+    refusals: int = 0                  # runs whose first attempt fails on a download
+    move: Callable[[], None] | None = None      # done once, just before a run's verdict is asked for
+    pulls: dict[int, Pull] = field(default_factory=dict)
+    runs: dict[int, tuple[str, int]] = field(default_factory=dict)     # commit and attempt
+    merges: list[tuple[int, str]] = field(default_factory=list)
+
+    def git(self, *a: str) -> str:
+        return integrate.git(*a, env=dict(integrate.CANDIDATE_IDENTITY))
+
+    def main(self) -> str:
+        return self.git("ls-remote", "origin", "refs/heads/main").split()[0]
+
+    def open(self, ref: str, title: str) -> Pull:
+        p = Pull(len(self.pulls) + 1, ref, self.git("ls-remote", "origin", f"refs/heads/{ref}").split()[0], title)
+        self.pulls[p.number] = p
+        return p
+
+    def within(self, commit: str) -> set[int]:
+        return {n for n, p in self.pulls.items() if not p.ref.startswith(integrate.BATCH_PREFIX) and integrate.ancestor_local(p.head, commit)}
+
+    def green(self, run: int) -> bool:
+        commit, attempt = self.runs[run]
+        return attempt > (1 if self.refusals and run <= self.refusals else 0) and not self.within(commit) & self.bad
+
+    def show(self, p: Pull) -> dict[str, Any]:
+        return {"number": p.number, "title": p.title, "state": p.state, "merged": p.merge is not None, "merge_commit_sha": p.merge,
+                "head": {"sha": p.head, "ref": p.ref, "label": f"o:{p.ref}"}}
+
+    def gh(self, args: list[str]) -> Any:
+        fields = dict(a.split("=", 1) for a in args if "=" in a and not a.startswith("repos/"))
+        path = next(a for a in args if a.startswith("repos/")).removeprefix("repos/o/r/")
+        how = args[1] if args[0] == "-X" else "GET"
+        if how == "POST" and path == "pulls":
+            p = self.open(fields["head"], fields["title"])
+            self.runs[len(self.runs) + 1] = (p.head, 1)
+            return self.show(p)
+        if how == "POST" and (m := re.fullmatch(r"actions/runs/(\d+)/rerun-failed-jobs", path)):
+            commit, attempt = self.runs[int(m[1])]
+            self.runs[int(m[1])] = (commit, attempt + 1)
+            return {}
+        if how == "PATCH" and (m := re.fullmatch(r"pulls/(\d+)", path)):
+            self.pulls[int(m[1])].state = fields["state"]
+            return {}
+        if how == "PUT" and (m := re.fullmatch(r"pulls/(\d+)/merge", path)):
+            return self.merge(self.pulls[int(m[1])], fields)
+        assert how == "GET", args
+        if m := re.fullmatch(r"pulls\?state=all&head=o:(.*)", path):
+            return [self.show(p) for p in self.pulls.values() if p.ref == m[1]]
+        if m := re.fullmatch(r"pulls/(\d+)", path):
+            return self.show(self.pulls[int(m[1])])
+        if m := re.fullmatch(r"commits/(\w+)", path):
+            self.git("fetch", "-q", "origin", "main")
+            return {"parents": [{"sha": s} for s in self.git("rev-parse", f"{m[1]}^@").split()]}
+        if m := re.fullmatch(r"actions/runs/(\d+)", path):
+            move, self.move = self.move, None
+            if move is not None:
+                move()
+            return {"status": "completed", "run_attempt": self.runs[int(m[1])][1], "conclusion": "success" if self.green(int(m[1])) else "failure",
+                    "run_started_at": "2026-12-25T00:00:00Z", "updated_at": "2026-12-25T00:10:00Z"}
+        raise AssertionError(f"not asked for before: {args}")
+
+    def merge(self, p: Pull, fields: dict[str, str]) -> dict[str, str]:
+        main = self.main()
+        self.git("fetch", "-q", "origin", "main")
+        run = max((r for r, (c, _) in self.runs.items() if c == p.head), default=0)
+        if p.state != "open" or fields["sha"] != p.head or not integrate.ancestor_local(main, p.head) or not run or not self.green(run):
+            raise integrate.ApiError("gh: Required status check \"all green\" is expected. (HTTP 405)")
+        tree = self.git("rev-parse", f"{p.head}^{{tree}}")
+        new = self.git("commit-tree", tree, "-p", main, "-p", p.head, "-m", f"{fields['commit_title']}\n\n{fields['commit_message']}")
+        self.git("push", "-q", "origin", f"{new}:refs/heads/main")
+        self.git("fetch", "-q", "origin", "main")
+        for q in self.pulls.values():
+            if q.state == "open" and integrate.ancestor_local(q.head, new):
+                q.state, q.merge = "closed", new
+        self.merges.append((p.number, new))
+        if self.lose:
+            self.lose -= 1
+            raise integrate.ApiError("gh: connection reset")
+        return {"sha": new}
+
+    def jobs(self, path: str, key: str) -> list[Any]:
+        run = int(path.split("/")[-2])
+        return [{"id": run, "name": "build", "conclusion": "failure", "steps": [{"name": "Build", "conclusion": "failure"}]}]
+
+    def log(self, repo: str, job: int) -> str:
+        return "error: no" if self.within(self.runs[job][0]) & self.bad else \
+            "x curl: (22) The requested URL returned error: 503\nx ##[error]Process completed with exit code 22.\n"
+
+
+class Line_(integrate.Queue):
+    """The queue with its look at GitHub replaced: every open change is ready, the lower number the older."""
+    site: Site
+    alone: list[int]
+
+    def look(self) -> list[record.Waiting]:
+        integrate.git("fetch", "-q", "origin", "main")
+        out = []
+        for n, p in self.site.pulls.items():
+            if p.state == "open" and not p.ref.startswith(integrate.BATCH_PREFIX):
+                self.seen.setdefault(n, integrate.Seen(p.head, None, (), ())).head = p.head
+                out.append(record.Waiting(n, START + timedelta(minutes=n), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
+        return out
+
+    def confirmed(self, number: int) -> bool:
+        return True
+
+    def note(self, number: int, *new: record.Event) -> None:
+        self.seen[number].events += new
+
+
+@contextlib.contextmanager
+def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
+    """`changes`: for each pull request, the file that it adds."""
+    with tempfile.TemporaryDirectory() as d, contextlib.chdir(d):
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "main", "o.git"], check=True)
+        subprocess.run(["git", "clone", "-q", "o.git", "w"], check=True, capture_output=True)
+        os.chdir("w")
+        for f in (pilot.files_of, pilot.rebuilt, pilot.why_alone, pilot.why_apart):
+            f.cache_clear()
+
+        def commit(path: str, text: str, message: str = "c") -> None:
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(text)
+            site.git("add", "-A")
+            site.git("commit", "-q", "-m", message)
+        commit("first.md", "x\n")
+        commit(".github/workflows/ci.yml", "x\n")
+        site.git("push", "-q", "origin", "HEAD:refs/heads/main")
+        site.git("fetch", "-q", "origin")
+        for n, path in changes.items():
+            site.git("checkout", "-q", "--detach", "origin/main")
+            commit(path, "added\n", f"change {n}")       # two that add the same file merge, and still share no batch
+            site.git("push", "-q", "origin", f"HEAD:refs/heads/c{n}")
+            assert site.open(f"c{n}", f"change {n}").number == n
+        q = Line_("o/r", poll=0.0)
+        q.site, q.alone = site, []
+
+        def integrate_one(q_: integrate.Queue, number: int) -> tuple[integrate.Outcome, str]:
+            q.alone.append(number)
+            p = site.pulls[number]
+            tip = build(site.main(), [(number, p.head, p.title)])
+            assert isinstance(tip, str)
+            site.git("push", "-q", "origin", f"{tip}:refs/heads/main")
+            p.state, p.merge = "closed", tip
+            return "landed", tip
+        with mock.patch.multiple(integrate, gh=site.gh, main_sha=lambda repo: site.main(), gh_pages_of=site.jobs, integrate=integrate_one,
+                                 gh_pages=lambda path: [site.show(p) for p in site.pulls.values() if p.state == "open"],
+                                 newest_ci_run=lambda repo, head: max((r for r, (c, _) in site.runs.items() if c == head), default=1),
+                                 checks_on=lambda repo, sha: (integrate.Check("all green", True, "success"),),
+                                 frozen_head=lambda repo, n: site.pulls[n].head, main_states=lambda repo: []), \
+                mock.patch.object(pilot, "main_checks_log", site.log):
+            yield q, File(Path(d) / "journal")
+
+
+def go(q: Line_, journal: File, prs: Sequence[int]) -> tuple[int, str]:
+    err = io.StringIO()
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+        return pilot.run(q, prs, journal), err.getvalue()
+
+
+def agda(*ns: int) -> dict[int, str]:
+    return {n: f"agda/clients/T/M{n}.agda" for n in ns}
+
+
+def tested(journal: File) -> list[tuple[int, ...]]:
+    return [l.candidate.prs for l in journal.read() if isinstance(l, batch.Built)]
+
+
+def test_landings() -> None:
+    # Six ready: four together, and then two are too few.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4, 5, 6)) as (q, journal):
+        assert go(q, journal, range(1, 7)) == (0, "")
+        assert tested(journal) == [(1, 2, 3, 4)] and q.alone == [5, 6] and len(site.merges) == 1
+        _, landed = site.merges[0]
+        assert all(site.pulls[n].merge == landed for n in (1, 2, 3, 4)), "each shows as merged"
+        site.git("fetch", "-q", "origin", "main")
+        first = site.git("log", "--first-parent", "--format=%H", landed).split()
+        assert len(first) == 3, "main moved once"
+        history = main_checks.history_of(landed, first[1])
+        assert history[-1].members == (1, 2, 3, 4) and history[-1].code and len(history) == 2 and history[0].members == ()
+        assert [type(e).__name__ for e in q.seen[2].events] == ["Selected", "Landed"]
+        [m] = pilot.measured(journal)
+        assert not m.red and m.tests == 1 and m.around is not None
+
+    # The third fails: the older half lands, then it goes back alone, and the fourth lands on what then is main.
+    site = Site(bad=frozenset({3}))
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        code, err = go(q, journal, [1, 2, 3, 4])
+        assert code == 1 and "[3]" in err, err
+        assert tested(journal) == [(1, 2, 3, 4), (1, 2), (3, 4), (3,), (4,)]
+        assert {n for n, p in site.pulls.items() if p.merge and n <= 4} == {1, 2, 4}
+        assert not [p for p in site.pulls.values() if p.state == "open" and p.ref.startswith(integrate.BATCH_PREFIX)], "what was given up is closed"
+        [m] = pilot.measured(journal)
+        assert m.red and m.tests == 5
+        assert go(q, journal, [3])[0] == 1 and len(tested(journal)) == 5, "a restart doesn't try the same head again"
+
+    # A refused download is tried once more, on the same commit.
+    site = Site(refusals=1)
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and tested(journal) == [(1, 2, 3, 4)] and site.runs[1][1] == 2
+        assert not pilot.measured(journal)[0].red, "an outside failure isn't a red batch"
+
+    # The answer to the merge request is lost: it is looked up, and not asked for again.
+    site = Site(lose=1)
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and len(site.merges) == 1
+        assert [type(l).__name__ for l in journal.read()][-2:] == ["Landing", "Landed"]
+
+    # main moves under the batch: it is given up and built again on the new main.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        def move() -> None:
+            site.git("checkout", "-q", "--detach", "origin/main")
+            Path("doc").mkdir()
+            Path("doc/plan.md").write_text("plan\n")
+            site.git("add", "-A")
+            site.git("commit", "-q", "-m", "a plan merged by hand")
+            site.git("push", "-q", "origin", "HEAD:refs/heads/main")
+        site.move = move
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and tested(journal) == [(1, 2, 3, 4)] * 2 and len(site.merges) == 1
+        assert Path("doc/plan.md").exists() and site.git("show", f"{site.main()}:doc/plan.md") == "plan"
+
+    # Lean and Agda stay apart; so do two changes of one file. A change of the audit goes alone, and first when it is the oldest.
+    mixed = {1: "Audit/X.lean", 2: "agda/clients/T/A.agda", 3: "scripts/zz/a.py", 4: "agda/clients/T/B.agda", 5: "agda/clients/T/A.agda", 6: "scripts/yy/b.py"}
+    site = Site()
+    with world(site, mixed) as (q, journal):
+        got = go(q, journal, list(mixed))
+        assert got == (0, ""), got
+        assert q.alone[0] == 1 and tested(journal) == [(2, 4)], (q.alone, tested(journal))
+        overtaken = [n for n in mixed if any(isinstance(e, record.Overtaken) for e in q.seen[n].events)]
+        assert overtaken == [3], "written in the record of the older change that was passed"
+
+    # An older change that was passed once already isn't passed again.
+    site = Site()
+    with world(site, mixed) as (q, journal):
+        q.seen[3] = integrate.Seen(site.pulls[3].head, None, (record.Overtaken(START, 9, None),), ())
+        got = go(q, journal, list(mixed))
+        assert (got, tested(journal), q.alone) == ((0, ""), [(3, 6)], [1, 2, 4, 5]), (got, tested(journal), q.alone)
+
+    # Red main and a second red batch.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        with mock.patch.object(main_checks, "red_text", lambda states: "main is red"):
+            assert go(q, journal, [1, 2, 3, 4])[0] == 1 and not journal.every() and not q.alone
+        for _ in range(2):
+            journal.write(Measured((8, 9), 0.0, (), (), True, 3, None))
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and not tested(journal) and q.alone == [1, 2, 3, 4], "the pilot is over"
+
+
+if __name__ == "__main__":
+    test_pure()
+    test_landings()
+    print("test_batch_pilot: passed")

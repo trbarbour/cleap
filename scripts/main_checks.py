@@ -73,6 +73,7 @@ class Landed:
     at: datetime
     pr: int | None
     code: bool                  # it changed something other than documentation
+    members: tuple[int, ...] = ()   # the changes that landed together in it, if it is a batch (scripts/batch_pilot.py)
 
 
 @dataclass(frozen=True)
@@ -123,7 +124,7 @@ def resolved(r: Resolution, history: Sequence[Landed], landing: int | None) -> s
         return "it names a commit that is not followed"
     if landing is not None:
         return None if landing == r.fixed_by else f"PR {landing} brings it, but it names PR {r.fixed_by}"
-    return None if any(c.pr == r.fixed_by for c in history[where + 1:]) else f"PR {r.fixed_by} has not landed after it"
+    return None if any(r.fixed_by in (c.pr, *c.members) for c in history[where + 1:]) else f"PR {r.fixed_by} has not landed after it"
 
 
 def follow(history: Sequence[Landed], attempts: Iterable[Attempt], recorded: Iterable[Resolution],
@@ -261,16 +262,26 @@ def pr_of(subject: str) -> int | None:
     return None if m is None else int(m.group(1) or m.group(2))
 
 
+TRAILER: Final = "Batch-of"
+MEMBERS: Final = re.compile(rf"^{TRAILER}: (\d+(?: \d+)*)$", re.M)
+
+
+def members_of(message: str) -> tuple[int, ...]:
+    """The changes that a batch's landing names in its message."""
+    m = MEMBERS.search(message)
+    return () if m is None else tuple(map(int, m.group(1).split()))
+
+
 def history_of(tip: str, start: str) -> list[Landed]:
     """The first-parent commits from `start` to `tip`, both included, oldest first."""
     out: list[Landed] = []
-    text = git("log", "--first-parent", "-m", "--reverse", "--no-renames", "--name-only", "--format=%x01%H%x09%cI%x09%s",
+    text = git("log", "--first-parent", "-m", "--reverse", "--no-renames", "--name-only", f"--format=%x01%H%x09%cI%x09%(trailers:key={TRAILER},separator=%x20)%x09%s",
                f"{start}^1..{tip}")
     for entry in text.split("\x01")[1:]:
         top, *rest = entry.splitlines()
-        sha, at, subject = top.split("\t", 2)
+        sha, at, trailer, subject = top.split("\t", 3)
         paths = [p for p in rest if p]
-        out.append(Landed(sha, ts(at), pr_of(subject), change_routes.needs_integration(paths)))
+        out.append(Landed(sha, ts(at), pr_of(subject), change_routes.needs_integration(paths), members_of(trailer)))
     if not out or out[0].commit != start:
         raise RuntimeError(f"{start[:10]} is not in the first-parent history of {tip[:10]}")
     return out
