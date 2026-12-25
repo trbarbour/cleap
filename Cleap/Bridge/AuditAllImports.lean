@@ -253,6 +253,8 @@ import Cleap.Bridge.M31Table
 import Cleap.Bridge.M31Tests
 import Cleap.Bridge.M32Cache
 import Cleap.Bridge.M32Tests
+import Cleap.Bridge.M35Chain
+import Cleap.Bridge.M35Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M4Client
