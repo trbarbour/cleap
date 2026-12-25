@@ -14,13 +14,13 @@ import time
 from pathlib import Path
 
 import arms
-import live_set
+import lake_live
 
 
 def build(work: Path, arm: arms.ArmName) -> int:
     tree, store = work / arm / "tree", work / arm / "cold"
     store.mkdir()
-    live_set.begin(work / arm / "cold.token", tree / ".lake/build")
+    lake_live.begin(work / arm / "cold.token", tree / ".lake/build")
     listed = ["-o", str(work / arm / "live.jsonl")] if arm == "a" else []
     began = time.monotonic()
     with (work / arm / "cold.txt").open("w", encoding="utf-8") as log:
@@ -39,9 +39,9 @@ def compare(work: Path) -> int:
     pruned = {arm: arms.fresh_copy(work / arm / "cold", work / arm / "pruned") for arm in arms.ARMS}
     subprocess.run([sys.executable, str(arms.SCRIPTS / "prune-lake-cache.py"), str(pruned["a"]), str(work / "a" / "live.jsonl")], check=True)
     began = time.monotonic()
-    live = live_set.collect(work / "b" / "cold.token", work / "b" / "tree/.lake/build", status["b"])
+    live = lake_live.collect(work / "b" / "cold.token", work / "b" / "tree/.lake/build", status["b"])
     print(f"collected {len(live)} inputs in {time.monotonic() - began:.2f} s")
-    print("kept {} mappings and {} files; dropped {} and {}".format(*live_set.prune(pruned["b"], live)))
+    print("kept {} mappings and {} files; dropped {} and {}".format(*lake_live.prune(pruned["b"], live)))
     built = {arm: sorted(arms.built((work / arm / "cold.txt").read_text(encoding="utf-8"))) for arm in arms.ARMS}
     found = arms.compare(pruned["a"], pruned["b"])
     print(f"compiled: {len(built['a'])} and {len(built['b'])}, {'the same targets' if built['a'] == built['b'] else 'DIFFERENT targets'}")
