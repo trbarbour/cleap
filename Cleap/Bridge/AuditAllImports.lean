@@ -320,6 +320,8 @@ import Cleap.Bridge.R4Tests
 import Cleap.Bridge.REP10Branch
 import Cleap.Bridge.REP10Exact
 import Cleap.Bridge.REP13Rename
+import Cleap.Bridge.REP19Label
+import Cleap.Bridge.REP19Solver
 import Cleap.Bridge.REP4Store
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
@@ -512,6 +514,7 @@ import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP15Cond
+import Cleap.Tests.REP19Label
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
