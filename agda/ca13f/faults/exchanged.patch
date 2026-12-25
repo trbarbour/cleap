@@ -1,0 +1,64 @@
+--- a/src/Kics/Lift.agda
++++ b/src/Kics/Lift.agda
+@@ -251,11 +251,33 @@
+ expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+ expand t          = t
+ 
++-- FAULT. `reread g` applies `g` to the variables that are free where the term stands.
++reread     : (Nat → Nat) → Nat → Term → Term
++rereadArgs : (Nat → Nat) → Nat → List (Arg Term) → List (Arg Term)
++reread g d (var x as)        = var (if x <ᵇ d then x else (g (x ∸ d) + d)) (rereadArgs g d as)
++reread g d (con k as)        = con k (rereadArgs g d as)
++reread g d (def f as)        = def f (rereadArgs g d as)
++reread g d (lam v (abs x t)) = lam v (abs x (reread g (suc d) t))
++reread g d t                 = t
++rereadArgs g d []             = []
++rereadArgs g d (arg i a ∷ as) = arg i (reread g d a) ∷ rereadArgs g d as
++
++exchange : Nat → Nat
++exchange 0 = 1
++exchange 1 = 0
++exchange n = n
++
++-- In the body of a bind directly inside another, the two variables are exchanged.
++crossed : Term → Term
++crossed (def f (a ∷ b ∷ e ∷ arg i (lam v (abs x t)) ∷ [])) =
++  if f ==ⁿ quote share then def f (a ∷ b ∷ e ∷ arg i (lam v (abs x (reread exchange 0 t))) ∷ []) else def f (a ∷ b ∷ e ∷ arg i (lam v (abs x t)) ∷ [])
++crossed t = t
++
+ -- Puts the lambda back, everywhere, before anything else looks at the term.
+ expandBinds     : Term → Term
+ expandBindsArgs : List (Arg Term) → List (Arg Term)
+ expandBinds (def f as) with f ==ⁿ quote share | expandBindsArgs as
+-... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ [])
++... | true  | a ∷ b ∷ e ∷ arg i (lam v (abs x t)) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v (abs x (crossed t))) ∷ [])
+ ... | true  | a ∷ b ∷ e ∷ arg i t ∷ []         = def f (a ∷ b ∷ e ∷ arg i (lam visible (abs "x" (expand t))) ∷ [])
+ ... | _     | as′                              = def f as′
+ expandBinds (con k as)        = con k (expandBindsArgs as)
+--- /dev/null
++++ b/clients/CA13F/Exchanged.agda
+@@ -0,0 +1,24 @@
++{-# OPTIONS --safe --cubical-compatible #-}
++
++-- Step CA13F, for a copy with the fault `exchanged` only: agda/ca13f/replay.sh puts it there. It is accepted
++-- if BOTH translations of CA11H's queries hold the same mistake and the registry's own check
++-- passes: the terms are the handwritten wrong ones, and the programs first differ from the
++-- arithmetic where CA13F.Mistaken says.
++module CA13F.Exchanged where
++
++open import Kics.Base
++open import CA11H.Workload using (coin-links; change; redrawn)
++open import CA13F.Look
++open import CA13F.Reference using (change-seen; redrawn-seen)
++open import CA13F.Requests
++import CA13F.Wrong as Wrong
++
++_ : termFor coin-links change ≡ Wrong.exchanged
++_ = refl
++_ : termFor coin-links redrawn ≡ Wrong.redrawn-exchanged
++_ = refl
++
++_ : first-apart exactly change-seen (account (programFor coin-links change)) 0 10 ≡ just (ask 1 0 1 1 , ([] , true) , ((1 , 0) ∷ [] , true))
++_ = refl
++_ : first-apart exactly redrawn-seen (account (programFor coin-links redrawn)) 0 10 ≡ just (ask 0 0 1 1 , ((0 , 0) ∷ [] , true) , ((1 , 0) ∷ (0 , 0) ∷ [] , true))
++_ = refl

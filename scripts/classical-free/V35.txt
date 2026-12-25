@@ -1,0 +1,6 @@
+# Step V35 (doc/TASK-LEAN-AFTER-526.md): the repaired reader of refusal G3's exception, under settings of its caller.
+Cleap/Bridge/V35Reads.lean
+Cleap/Bridge/V35Record.lean
+Cleap/Bridge/V35Unit.lean
+Cleap/Tests/V35Retry.lean
+Cleap/Tests/V35Scope.lean

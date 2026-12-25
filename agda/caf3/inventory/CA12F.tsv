@@ -1,0 +1,10 @@
+# Step CA12F: calls with any number of arguments.
+core-root	clients/CA12F/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA12F/Faults.agda	--safe --cubical-compatible
+core-root	clients/CA12F/Matched.agda	--safe --cubical-compatible
+core-root	clients/CA12F/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA12F/Spine.agda	--safe --cubical-compatible
+refused	test/refused/CA12F/CalleeSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12F/EagerArgument.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12F/OneSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA12F/SwappedSlots.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

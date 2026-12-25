@@ -1,0 +1,4 @@
+# Step REP20 (doc/TASK-LEAN-AFTER-526.md, REP20): one of four observations from another source.
+Cleap/Bridge/REP20Index.lean
+Cleap/Bridge/REP20Table.lean
+Cleap/Tests/REP20Mix.lean

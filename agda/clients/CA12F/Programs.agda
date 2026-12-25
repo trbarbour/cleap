@@ -10,10 +10,9 @@ open import Kics.Source
 open import Kics.Runtime
 open import Kics.Examples hiding (one)
 open import Link.Certify hiding (empty)
-open import Link.Derive using (Certificates)
+open import Link.Derive using (Certificates; derive)
 open import Link.Places using (TranslatesFor)
 open import Coverage using (known)
-open import CA12F.Derive
 
 -- Every slot counts differently, and nothing looks at the last.
 three : Nat → Nat → Nat → Pair
@@ -64,36 +63,36 @@ registered = R-nestedCoins
 -- Their translations: for all arguments, all callers and all partial demands
 
 threeᵗ : TranslatesFor registered three
-threeᵗ = derive-any known registered three
+threeᵗ = derive known registered three
 fourᵗ : TranslatesFor registered four
-fourᵗ = derive-any known registered four
+fourᵗ = derive known registered four
 
 certificates : Certificates
 certificates = (quote threeᴱ , quote threeᵗ) ∷ (quote fourᴱ , quote fourᵗ) ∷ known
 
 turnedᵗ : TranslatesFor registered turned
-turnedᵗ = derive-any certificates registered turned
+turnedᵗ = derive certificates registered turned
 nestedᵗ : TranslatesFor registered nested
-nestedᵗ = derive-any certificates registered nested
+nestedᵗ = derive certificates registered nested
 
 all-certificates : Certificates
 all-certificates = (quote turnedᴱ , quote turnedᵗ) ∷ (quote nestedᴱ , quote nestedᵗ) ∷ certificates
 
 valuesᵗ : TranslatesFor registered values
-valuesᵗ = derive-any certificates registered values
+valuesᵗ = derive certificates registered values
 unusedFailure₃ᵗ : TranslatesFor registered unusedFailure₃
-unusedFailure₃ᵗ = derive-any certificates registered unusedFailure₃
+unusedFailure₃ᵗ = derive certificates registered unusedFailure₃
 sharedThreeᵗ : TranslatesFor registered sharedThree
-sharedThreeᵗ = derive-any certificates registered sharedThree
+sharedThreeᵗ = derive certificates registered sharedThree
 freshThreeᵗ : TranslatesFor registered freshThree
-freshThreeᵗ = derive-any certificates registered freshThree
+freshThreeᵗ = derive certificates registered freshThree
 unusedFailure₄ᵗ : TranslatesFor registered unusedFailure₄
-unusedFailure₄ᵗ = derive-any certificates registered unusedFailure₄
+unusedFailure₄ᵗ = derive certificates registered unusedFailure₄
 sharedFourᵗ : TranslatesFor registered sharedFour
-sharedFourᵗ = derive-any certificates registered sharedFour
+sharedFourᵗ = derive certificates registered sharedFour
 freshFourᵗ : TranslatesFor registered freshFour
-freshFourᵗ = derive-any certificates registered freshFour
+freshFourᵗ = derive certificates registered freshFour
 lateFourᵗ : TranslatesFor registered lateFour
-lateFourᵗ = derive-any certificates registered lateFour
+lateFourᵗ = derive certificates registered lateFour
 nestedCoinsᵗ : TranslatesFor registered nestedCoins
-nestedCoinsᵗ = derive-any all-certificates registered nestedCoins
+nestedCoinsᵗ = derive all-certificates registered nestedCoins

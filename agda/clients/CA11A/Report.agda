@@ -7,7 +7,7 @@
 module CA11A.Report where
 
 open import Kics.Base
-open import Kics.Runtime using (Outcome; outcome; exhausted; cut)
+open import Kics.Outcome using (Outcome; outcome; exhausted; cut)
 open import Meaning.Demand using (Ty; nat; _⊗_; Exp; ∅; Val)
 open import CA10A.Consumer
 open import CA11A.Consumer

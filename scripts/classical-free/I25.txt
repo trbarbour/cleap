@@ -1,0 +1,3 @@
+# Step I25 (doc/TASK-LEAN-AFTER-476.md): a trial walk that proves a shared binding once, and its comparison with the generator.
+Cleap/Tests/I25Binding.lean
+Cleap/Tests/I25Walk.lean
