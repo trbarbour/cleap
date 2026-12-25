@@ -42,7 +42,7 @@ So a trace may be read if the directory didn't exist before the job's build step
 
 ## 3. The small package
 
-`test_i38.py` runs 20 tests in about a minute, 11 of them with Lake itself. The package has ordinary modules, one of the module system (three `.olean` files) and an executable. Each way has its own directory and store, copied and never linked. Every green case requires the same verdict, the same compiled targets, the same store by content, and a consumer in a fresh directory without network whose `lake build --no-build --wfail` succeeds.
+`test_i38.py` runs 21 tests in about a minute, 11 of them with Lake itself. The package has ordinary modules, one of the module system (three `.olean` files) and an executable. Each way has its own directory and store, copied and never linked. Every green case requires the same verdict, the same compiled targets, the same store by content, and a consumer in a fresh directory without network whose `lake build --no-build --wfail` succeeds.
 
 | Case | Result |
 | --- | --- |
@@ -158,4 +158,4 @@ python3 scripts/i38/whole.py WORK --rounds 3                 # about 20 minutes
 MYPYPATH=scripts:scripts/i37 python3 -m mypy --strict scripts/i38/*.py
 ```
 
-The two cold builds were started by a small shell script with the same commands as `cold.py build`, which I wrote while they ran. `cold.py compare` and everything after it ran as shown.
+The two cold builds were started by a small shell script with the same commands as `cold.py build`, which I wrote while they ran. Both ended with exit code 0. `cold.py compare` and everything after it ran as shown.

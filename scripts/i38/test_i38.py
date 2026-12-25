@@ -18,6 +18,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import arms
+import cold
 import live_set
 from live_set import Refused
 
@@ -158,6 +159,16 @@ class Red(Case):
                 with self.assertRaisesRegex(Refused, "ended with 1"):
                     live_set.collect(self.dir / "b" / "token", self.dir / "b" / "tree/.lake/build", 1)
                 self.sources = kept
+
+    def test_no_comparison_of_a_red_cold_build(self) -> None:
+        """Either way's failure is enough, and it is seen before a store is copied or pruned: here there is none."""
+        for red in arms.ARMS:
+            for arm in arms.ARMS:
+                (self.dir / arm).mkdir(exist_ok=True)
+                (self.dir / arm / "cold.status").write_text("1" if arm == red else "0")
+            with self.subTest(red):
+                self.assertEqual(cold.compare(self.dir), 1)
+                self.assertFalse((self.dir / "a" / "pruned").exists())
 
     def test_interrupted(self) -> None:
         """A build that is killed has traces and no live set; its directory can't be used again either."""

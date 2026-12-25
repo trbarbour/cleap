@@ -4,7 +4,7 @@
     scripts/i38/cold.py build WORK a|b       (about 20 minutes, 4 cores; runs one way)
     scripts/i38/cold.py compare WORK         (prunes copies of both stores, compares them, and leaves WORK/a|b/pruned)
 
-WORK holds a/tree and b/tree, two worktrees of one commit without .lake. Exit 1 if the stores differ.
+WORK holds a/tree and b/tree, two worktrees of one commit without .lake. Exit 1 if either build was red or the stores differ.
 """
 from __future__ import annotations
 
@@ -32,11 +32,14 @@ def build(work: Path, arm: arms.ArmName) -> int:
 
 
 def compare(work: Path) -> int:
+    status = {arm: int((work / arm / "cold.status").read_text(encoding="utf-8")) for arm in arms.ARMS}
+    if any(status.values()):
+        print(f"nothing compared: the builds ended with {status}, and a red build shows nothing, whichever way it ran")
+        return 1
     pruned = {arm: arms.fresh_copy(work / arm / "cold", work / arm / "pruned") for arm in arms.ARMS}
     subprocess.run([sys.executable, str(arms.SCRIPTS / "prune-lake-cache.py"), str(pruned["a"]), str(work / "a" / "live.jsonl")], check=True)
-    status = int((work / "b" / "cold.status").read_text(encoding="utf-8"))
     began = time.monotonic()
-    live = live_set.collect(work / "b" / "cold.token", work / "b" / "tree/.lake/build", status)
+    live = live_set.collect(work / "b" / "cold.token", work / "b" / "tree/.lake/build", status["b"])
     print(f"collected {len(live)} inputs in {time.monotonic() - began:.2f} s")
     print("kept {} mappings and {} files; dropped {} and {}".format(*live_set.prune(pruned["b"], live)))
     built = {arm: sorted(arms.built((work / arm / "cold.txt").read_text(encoding="utf-8"))) for arm in arms.ARMS}
