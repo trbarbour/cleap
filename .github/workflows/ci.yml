@@ -219,6 +219,11 @@ jobs:
           # CB1: the store steps above and below replace lean-action's cache.
           use-github-cache: false
 
+      # CB4: evidence that the build directory began empty, for the comparison after the build.
+      - name: Note that the build starts afresh
+        continue-on-error: true
+        run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
+
       # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
       #     warning or a failing `#guard` test fails the build. This is the one job that sees a fresh
       #     build: a module fetched from the store replays no log.
@@ -275,6 +280,14 @@ jobs:
         with:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.save }}
+
+      # CB4, stage 1 (Tim, 25 December; section 6 of doc/reports/REPORT-I38.md): would the trace files that Lake wrote have
+      #      given the same live set as -o? It only says so, in the log and the summary: the store is published and saved,
+      #      today's list has decided, and no failure of the comparison fails the job.
+      - name: Compare with the live set of Lake's trace files
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/lake_live.py compare "$RUNNER_TEMP/live-token" "$HOME/lake-store"
 
   # C3: `lake test` runs the `audit` executable (testDriver in lakefile.toml), including rule R9, the
   #     exception list for Classical.choice (TASK-A1).
@@ -412,6 +425,7 @@ jobs:
           python3 scripts/store-artifact.py --self-test
           python3 scripts/early_docs.py --self-test
           python3 scripts/early_build.py --self-test
+          python3 scripts/test_lake_live.py
           python3 scripts/build_work.py --self-test
           python3 scripts/main_checks.py --self-test
           python3 scripts/integration_record.py --self-test
@@ -424,7 +438,7 @@ jobs:
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
-          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/early_build.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
+          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/early_build.py scripts/lake_live.py scripts/test_lake_live.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
             scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py \
             scripts/value_readers.py scripts/second-kernel/second_kernel.py
           MYPYPATH=scripts/i35:scripts/i27:scripts python3 -m mypy --strict scripts/batch_pilot.py scripts/test_batch_pilot.py
