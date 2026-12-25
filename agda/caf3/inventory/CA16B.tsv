@@ -1,0 +1,11 @@
+# Step CA16B. ../gate.py explains the kinds.
+core-root	clients/CA16B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA16B/Names.agda	--safe --cubical-compatible
+core-root	clients/CA16B/Once.agda	--safe --cubical-compatible
+core-root	clients/CA16B/Run.agda	--safe --cubical-compatible
+core-root	clients/CA16B/Source.agda	--safe --cubical-compatible
+refused	test/refused/CA16B/CrossedNames.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16B/CrossedStep.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16B/CutIsNotAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16B/NotCollected.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16B/ReplayedState.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
