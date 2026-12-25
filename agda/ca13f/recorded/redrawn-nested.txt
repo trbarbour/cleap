@@ -1,0 +1,12 @@
+# fault redrawn-nested
+test/refused/CA11G/OtherArm.agda: refused for another reason: clients/CA11G/Cases.agda:230.18-22: error: [UnequalTerms] 0 != 1 of type Nat when checking that the expression refl has type
+test/refused/CA11G/SplitCoin.agda: refused for another reason: clients/CA11G/Cases.agda:230.18-22: error: [UnequalTerms] 0 != 1 of type Nat when checking that the expression refl has type
+test/refused/CA11H/NoneFromCut.agda: refused for another reason: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] false != true of type Bool when checking that the inferred type of an application
+test/refused/CA11H/RedrawnForShared.agda: accepted:
+test/refused/CA11H/ShortOnFuel.agda: refused for another reason: test/refused/CA11H/ShortOnFuel.agda:13.12-16: error: [UnequalTerms] [] != (2 , 1) ∷ [] of type List (Nat × Nat) when checking that the expression refl has type
+clients/CA11G/Cases.agda: refused: clients/CA11G/Cases.agda:230.18-22: error: [UnequalTerms] 0 != 1 of type Nat when checking that the expression refl has type
+clients/CA11H/Closed.agda: refused: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] false != true of type Bool when checking that the inferred type of an application
+clients/CA11H/Engines.agda: refused: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] false != true of type Bool when checking that the inferred type of an application
+clients/CA11H/Exact.agda: refused: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] false != true of type Bool when checking that the inferred type of an application
+clients/CA11H/Lenient.agda: refused: clients/CA11H/Lenient.agda:65.12-16: error: [UnequalTerms] [] != (1 , 0) ∷ (0 , 0) ∷ [] of type List (Meaning.Demand.Val (nat ⊗ nat))
+# 350 files, 10 with another verdict

@@ -55,6 +55,7 @@ import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP13Rename
 import Cleap.Tests.REP15Cond
 import Cleap.Tests.REP14Cases
+import Cleap.Tests.REP19Label
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.REP5Calibration
@@ -101,7 +102,10 @@ import Cleap.Tests.I20Run
 import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
 import Cleap.Tests.I24Registration
+import Cleap.Tests.I25Binding
+import Cleap.Tests.I25Walk
 import Cleap.Tests.I26FlatTests
+import Cleap.Tests.I31WalkTests
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
