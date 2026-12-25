@@ -1,0 +1,12 @@
+# Step CA18D. ../gate.py explains the kinds.
+core-root	clients/CA18D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA18D/Keyed.agda	--safe --cubical-compatible
+core-root	clients/CA18D/Order.agda	--safe --cubical-compatible
+core-root	clients/CA18D/Paths.agda	--safe --cubical-compatible
+core-root	clients/CA18D/Word.agda	--safe --cubical-compatible
+refused	test/refused/CA18D/ForgottenAlias.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18D/ForgottenPreset.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18D/InconsistentRow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18D/LengthAsCost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18D/OneUnitShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA18D/OrderByName.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
