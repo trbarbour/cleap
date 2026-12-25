@@ -1,0 +1,7 @@
+# Step CA19J. ../gate.py explains the kinds.
+core-root	clients/CA19J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19J/Marks.agda	--safe --cubical-compatible
+core-root	clients/CA19J/Runs.agda	--safe --cubical-compatible
+refused	test/refused/CA19J/OneReply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19J/OtherTree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19J/StopsEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

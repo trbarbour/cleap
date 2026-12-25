@@ -1,0 +1,49 @@
+# Step CA19F: a generated guard, handed over and checked (25 December)
+
+Source: `doc/TASK-AGDA-CA19.md`, CA19F (PR 653). Starting commit `c353322ba229bb862f5ac0eda121e833d5f614bd`. Report `doc/reports/REPORT-CA19F.md`. New files only, under `agda/clients/CA19F/`, `agda/test/refused/CA19F/` and `agda/ca19f/`, with their lines in `agda/caf3/inventory/CA19F.tsv`. The runtime, the generator, CA18B, shared modules, `check.sh`, CI and the pin are unchanged.
+
+| Requirement of the brief | Met by | Verified by |
+| --- | --- | --- |
+| A private producer | `HandOver.hand-over` | The eleven offers in `Queries`; `replay.py compare` |
+| A checked consumer | `Package.ask`, `ask-quick` | `Right.answers-right`, `told-right`, `outcome-right`, for every offer |
+| The parsed guard with its term equation and its tree equation | `Package` | Both by `refl`, in the types of the offers |
+| Coverage of its referenced keys | `Right.environment-covered`, `after-covered` | Proved for every program, not for each package |
+| The landed pruning theorem, for a generated client beyond the two reported ones | `bundle`, `weighed-in`, `wider` | `Right.Pruned` uses `CA18B.Pruned`; `pays-seven`, `weighed-pays` |
+| Private declarations | All in `clients/CA19F` | No other file changed |
+| Reflection outside the trusted argument | The producer proposes a term of the type `Offer fᴱ fᴸ` | Refused `ForgedRegistry`; six producer faults |
+| A repeated variable | `bundle` | `bundle-read`, `pays-seven` |
+| A weakened context | `wider` | `wider-same` |
+| A failed tree that hides its target | `unpaid` | `both-fit`, `one-term`; refused `HiddenTarget` |
+| Change a binder reference | | Refused `MovedReference` |
+| Swap the target | | Refused `SwappedTarget` |
+| An unsupported product: rejection or an explicit fallback | `area`; `Offer.ordinary` | `not-handed`, `area-pays`; refused `ProductAsSum`, `NoPackage` |
+| Which evidence still needs per-query work | Report, section 6 | |
+
+## Audit classes
+
+| Path | Class | Builtins beyond the core list |
+| --- | --- | --- |
+| `clients/CA19F/{Program,Package,Right,HandOver,Queries,Controls}` | Verified core | None |
+| `test/refused/CA19F/*` | Refused | None |
+
+## Decisions, and what was rejected
+
+**The package holds a program, and not only a guard.** With the draws in it, the numbers at the test are computed from the program, so the producer doesn't have to supply them, and the coverage of the keys can be proved for all programs. A package with a guard, an environment and a coverage proof would move this work back to each query.
+
+**The tree equation is about all supplies and all lifted arguments.** One about closed numbers would accept a wrong target whenever both targets fail.
+
+**The target is typed as a parameter.** The alternative, any variable in scope with a proof that it is known, needs an argument for each query.
+
+**What isn't supported is an offer, and not an error.** A query without a sum is a correct query. An error is right for a package that is wrong, and there Agda gives one.
+
+**The producer doesn't try another package when Agda refuses one.** That would hide its faults as missing savings.
+
+**The producer doesn't check the registry.** The equations find a false entry, and the check would run again for each offer.
+
+**The keys come from all numbers around the test.** The landed theorem about the status asks for this. The price is recorded in `unused-open`.
+
+**Each key once, by a helper that takes the list as an argument.** The first version wrote the recursive call twice, and one control didn't finish in two minutes. With the helper, all of them take seconds.
+
+## Left open
+
+Keys of the numbers that are read, only. A certificate for the source of a new query. Other shapes of tests. Time and memory.

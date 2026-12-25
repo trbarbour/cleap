@@ -1,0 +1,13 @@
+# Step CA19F. ../gate.py explains the kinds.
+core-root	clients/CA19F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19F/HandOver.agda	--safe --cubical-compatible
+core-root	clients/CA19F/Package.agda	--safe --cubical-compatible
+core-root	clients/CA19F/Program.agda	--safe --cubical-compatible
+core-root	clients/CA19F/Queries.agda	--safe --cubical-compatible
+core-root	clients/CA19F/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA19F/ForgedRegistry.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19F/HiddenTarget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19F/MovedReference.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19F/NoPackage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19F/ProductAsSum.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19F/SwappedTarget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
