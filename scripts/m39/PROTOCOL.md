@@ -22,11 +22,12 @@ ask for the list of all rules that apply, and it supplies no answer of its own.
 
 ## The stages
 
-1. `eligible`: the test above.
-2. `search`: M30, or the command's own search, in Lean's interpreter.
-3. `read`: the command's reply by reduction in `Meta`. For M30 there is none.
-4. `convert`: evidence as an expression, the statement and the proof term.
-5. `kernel`: the time to add the theorem.
+1. `eligible`: the test above, read by reduction in `Meta`.
+2. `rows`: the rows for M30, read from the request by reduction in `Meta`. A command has a term and no numbers, so M30 can't start without this (step M19 measured it for M14's finder).
+3. `search`: M30 in Lean's interpreter. The command's own search in the interpreter is timed beside `today`, since a command could decide by it instead of by `Meta`.
+4. `read`: the command's reply by reduction in `Meta`.
+5. `convert`: evidence as an expression, the statement and the proof term.
+6. `kernel`: the time to add the theorem.
 
 `#logic_neg_show` does more than `today`: it confirms the full status, the cuts and the reasons, and prints a text. So `today` is a lower bound for it, and a saving that is found here
 is one too. The command itself is timed on the client requests.
@@ -63,4 +64,9 @@ answers, eligible or not; neither. Requests with choices, and those with a check
 
 ## Changes after this was fixed
 
-None yet.
+Before any request but two was run, the stage `rows` was added, and `eligible` was given to `Meta`: the first draft let M30 run on numbers that no command has.
+M27 runs only where M30 stops, and on the first 20 requests of each file for its time: on the family `loop` it needs up to 22 s for one request, and where M30 answers it can't be the only one.
+
+**After the challenge had run**, the family `big` was added, because M30's time grows with the largest coefficient. The requests that `plans.py worst` runs were chosen by M30's time then.
+
+A run in which reduction in `Meta` needs more than the recursion depth of `#logic_neg_show` has no reply. It is counted apart from the time limit.

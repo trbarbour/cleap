@@ -8,7 +8,9 @@
   planted  8 to 12 unknowns and 14 to 24 guards; the last one contradicts a sum of the others
   large    3 to 5 unknowns with coefficients up to 3,000: many divisors for M30's rounding
 
-Each family has 200 systems, and each system asks for any result. `-near` moves the constants just as far as a drawn point needs."""
+  big         added after the first runs: `2c * a = 2c * b + c` for c from 1,000 to 1,000,000, which has no solution
+
+Each other family has 200 systems, and each system asks for any result. `-near` moves the constants just as far as a drawn point needs."""
 import random
 import sys
 from collections.abc import Callable
@@ -53,7 +55,7 @@ def loop(rnd: random.Random) -> tuple[int, Rows]:
 
     ring = [step(a, b, rnd.randint(0, 2)) for a, b in zip(order, order[1:] + order[:1], strict=True)]
     ring[0] = ring[0]._replace(const=ring[0].const + 1)
-    return n, ring + [step(*rnd.sample(range(n), 2), -rnd.randint(5, 40)) for _ in range(n)]
+    return n, ring + [step(a, b, -rnd.randint(5, 40)) for a, b in (rnd.sample(range(n), 2) for _ in range(n))]
 
 
 def planted(rnd: random.Random) -> tuple[int, Rows]:
@@ -99,6 +101,8 @@ def main() -> None:
     out = Path(sys.argv[1])
     for name, requests in challenge().items():
         (out / f"{name}.in").write_text("".join(r.line() for r in requests))
+    big = [Request(f"big:{c}", None, 2, [Guard([2 * c, -2 * c], True, c)]) for c in (1000, 10_000, 100_000, 1_000_000)]
+    (out / "big.in").write_text("".join(r.line() for r in big))
     (out / "draw.tsv").write_text("".join(f"{s}\t{k}\n" for s, k in draw(out)))
 
 

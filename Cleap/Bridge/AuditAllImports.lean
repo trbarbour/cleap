@@ -264,6 +264,7 @@ import Cleap.Bridge.M36Even
 import Cleap.Bridge.M36Tests
 import Cleap.Bridge.M37One
 import Cleap.Bridge.M37Tests
+import Cleap.Bridge.M39When
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M4Client
@@ -526,6 +527,7 @@ import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
 import Cleap.Tests.LocalDiscovery
 import Cleap.Tests.M19Tests
+import Cleap.Tests.M39Tests
 import Cleap.Tests.Milestone
 import Cleap.Tests.Names
 import Cleap.Tests.NamesDefs
