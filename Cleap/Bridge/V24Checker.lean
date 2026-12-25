@@ -1,5 +1,5 @@
 import Cleap.Bridge.V27Runs
-import Cleap.Bridge.V29Write
+import Cleap.Bridge.V31Write
 
 /-!
 # Cleap.Bridge.V24Checker: the exception to refusal G3 for `List.filter`'s class, where this is imported (steps V24.4, V25)
@@ -18,6 +18,10 @@ the evaluator of `Cleap.Bridge.V27Runs` does. The lemma is part of the class's `
 statement isn't an instance of that obligation is refused. And
 it comes with the writer of its arm (step V27.3), which production applies to the term handed over, and of the rest
 of the unit: its matcher (step V28), its level's other arms and its fuel function (step V29).
+
+**Neither text is elaborated in the asking module's scope** (step V33). The statement and the writer's arms are
+templates that Lean elaborated in `Cleap.Bridge.V31Templates`, and names are put in. The class's own checks of the
+unit are all kept beside them.
 
 `List.filter`'s class is the only one. Its obligation is `V24Decide.reading`: it decides on the unit again each
 time, and states the obligation on the unit's own term and table. `evidence` is the theorem that
@@ -47,6 +51,8 @@ structure UnitClass where
   misfit? : V24Decide.Subject → MetaM (Option String)
   /-- **Trusted.** What must be proved of a unit of the class, as a `PairGen.G3Stated`. -/
   stated : V24Decide.Subject → TermElabM Expr
+  /-- **Trusted.** The constants that the statement has to be about, directly (step V33). -/
+  target : V24Decide.Subject → V33Statement.Target
   /-- **Trusted.** The arm of a unit for a term and a table, and the rest of the unit. -/
   write : V24Decide.Subject → (term table : Expr) → MetaM Cleap.Meta.PairGen.G3Written
 
@@ -58,7 +64,8 @@ def filterClass : UnitClass where
   stated u := do
     let (f, statement) ← V24Decide.reading u
     V24Decide.stated f statement
-  write := V29Write.write
+  target := V24Decide.Subject.target
+  write := V31Write.write
 
 /-- The supported classes. -/
 def classes : List UnitClass := [filterClass]
@@ -80,6 +87,9 @@ def UnitClass.obligation (c : UnitClass) (u : V24Decide.Subject) : TermElabM Exp
       else pure false
     unless same do throwError "{c.name}: what it states is not the obligation of `{c.says}`, so no lemma says what \
       it means for the runs"
+  -- whatever `stated` did, what it gives is the statement about this unit, and about the data beside it
+  if let some why ← V33Statement.directFault? (c.target u) (← Cleap.Meta.PairGen.G3Reading.ofStated e) then
+    throwError "{c.name}: its obligation is not directly about `{u.unit}`: {why}"
   return e
 
 /-- **The one dispatcher** (K4): the one class that a unit fits. -/

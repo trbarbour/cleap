@@ -379,16 +379,20 @@ def checkArms (G : Name) (α inst : Expr) : MetaM Unit := do
 
 /-- **The matcher runs a continuation once.** Its equations hold term for term: where the scrutinee
 selects a continuation, the matcher runs it, once, and it runs none elsewhere. By its values alone it
-could run one twice and discard a result. Its name is `M.L`, with the level `M.G`. -/
+could run one twice and discard a result. Its name is `M.L`, with the level `M.G`.
+
+The class of its equations takes the instance for lists as an argument. **It is named here** (step V33), and not found
+in scope: another one there could be the matcher's too, and both sides of the comparison would then run alike. -/
 def checkMatcher (G M : Name) (α inst : Expr) : MetaM Unit := do
   let .str m "L" := M | refuse G m!"its matcher `{M}` is not a lifted one"
   let MG := m ++ `G
   unless (← getEnv).contains MG do refuse G m!"its matcher `{M}` has no level `{MG}`"
   let L := mkApp2 (mkConst M) α inst
   let g := mkApp2 (mkConst MG) α inst
-  let clsL ← try mkAppM ``Cleap.Bridge.V20Filter.IsCaseBoolL #[L, g]
+  let (β, lists) := (mkApp (mkConst ``_root_.List.L) α, mkApp (mkConst ``_root_.List.L.instNonDet) α)
+  let clsL ← try mkAppOptM ``Cleap.Bridge.V20Filter.IsCaseBoolL #[β, lists, L, g]
     catch _ => refuse G m!"its matcher `{M}` is not one on a Boolean with two delayed continuations"
-  let clsG ← mkAppM ``Cleap.Bridge.V20Filter.IsCaseBoolG #[g]
+  let clsG ← mkAppOptM ``Cleap.Bridge.V20Filter.IsCaseBoolG #[β, lists, g]
   for cls in [clsL, clsG] do
     if let some why ← V21Exact.exactly cls #[M, MG] then
       refuse G m!"its matcher `{M}` may run a continuation otherwise than once: {why}"

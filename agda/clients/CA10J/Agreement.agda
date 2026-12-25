@@ -12,13 +12,14 @@ open import Meaning.Demand using (Val)
 open import CA10A.Answers using (Answers)
 open import CA10C.Postponed using (same-search)
 open import CA10D.Trie
-open import CA10D.Agreement using (_≃_; start; left-successor; right-successor; same-outcome)
+open import CA10D.Agreement using (_≃_; start; left-successor; right-successor)
 open import CA10E.Fuel using (stable)
 import CA10F.Workload as W
 open import CA10F.Closed using (expected; closed)
 open import CA10J.Linked
 open import CA10J.RightFirst using (left-first)
 open import CA10J.Searches
+open import CA11B.Reference using (strict-same; strictᵗ-same)
 
 private
   both-sides : {A : Set} {a b c d : Outcome A} → a ≡ b → c ≡ d → join a c ≡ join b d
@@ -36,9 +37,9 @@ waitsC nothing      zero    s i l r = refl
 waitsC nothing      (suc n) s i l r = both-sides (waits n (left-successor s i) l) (waits n (right-successor s i) r)
 
 one-outcome : {A : Set} (s : Store) (j : Join) (n : Nat) (t : Tree A) → searchBy s j n t ≡ search n [] t
-one-outcome list strict  n t = refl
+one-outcome list strict  n t = strict-same n [] t
 one-outcome list waiting n t = same-search n [] t
-one-outcome trie strict  n t = same-outcome n t
+one-outcome trie strict  n t = strictᵗ-same n start t
 one-outcome trie waiting n t = waits n start t
 
 -- A client's certificate names no search, so it is carried along as it is.

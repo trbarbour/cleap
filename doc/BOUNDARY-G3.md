@@ -79,3 +79,9 @@ For `List.filter`'s class, `#logic_occurrences` (`Cleap/Bridge/V23Class.lean`) m
 Still trusted: that the term is the source's meaning; the comparison of the other arms, the matcher and the fuel level with the class's equations (`V21Exact.exactly`); Lean's compilation of the arm, which the kernel checks for its value only; and that compiled code keeps the bindings.
 
 **Two accounts can share an error in what they start from.** The lifter and `sourceTerm` both read Lean's pre-definition of the source. Where Lean has changed that before it is stored, both read the change (`doc/reports/REPORT-V23.md`, finding 2). The one case found is mended in the front end of `@[logic]`, which now compares the body declared with the one written.
+
+## 7. Scope (step V33)
+
+Steps V30 and V31 found that agreement of two texts is no evidence when both are elaborated in the module that asks. An instance or a macro there changed the written unit as it had changed the unit, and could turn the obligation into one about another unit.
+
+Since step V33 the obligation and the written unit are templates, elaborated once in `Cleap/Bridge/V31Templates.lean`, with the unit's names put in. The matcher is compared at a named instance. So for `List.filter`'s class these are trusted: the templates; `V33Statement.statement`, which fills in the obligation; `V31Write.write`, which fills in the unit; the class's checks of the types, the instances and the other arms; the readers; and Lean's unfolding equations and conversion. The scope of the asking module isn't, as far as `V33Tests` has tried it (`doc/reports/REPORT-V33.md` section 5).

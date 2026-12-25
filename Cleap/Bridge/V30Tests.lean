@@ -22,7 +22,8 @@ of a report are the validator's answer without anything of the class's own check
 namespace Cleap.Bridge.V30Tests
 
 open Lean Meta Elab
-open Cleap.Bridge.V24Decide (Subject Found decideUnit misfit? oblType stated FuelTy)
+open Cleap.Bridge.V24Decide (Subject Found decideUnit misfit? stated FuelTy)
+open Cleap.Bridge.V33Before (oblType)
 open Cleap.Bridge.V26Tests (same bound0 sameUnit declare carry exceptionText)
 open Cleap.Bridge.V30Equations
 open Cleap.Meta.PairGen (G3Checker G3Function G3Reading G3Site G3Written checkedUnit g3Exception writtenFault? sitesOf)
@@ -236,7 +237,7 @@ def prove (u : Subject) (f : Found) (ds : List Declaration) : MetaM (Outcome × 
   if (← carry u.unit ds) == "takes" then return (.passes, ", by the unchanged unit's theorem")
   before.restore
   try
-    withOptions (Elab.async.set · false) (V23Class.prove u f).run'
+    withOptions (Elab.async.set · false) (V23Class.prove u f (oblType u)).run'
     if (← getThe Core.State).messages.hasErrors then throwError "an error"
     return (.passes, ", by a new proof")
   catch e =>
