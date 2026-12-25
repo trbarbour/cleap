@@ -1,0 +1,4 @@
+# Step REP24 (doc/TASK-LEAN-AFTER-554.md): how many assignments an occurrence of the search stands for.
+Cleap/Bridge/REP24Count.lean
+Cleap/Bridge/REP24Regions.lean
+Cleap/Tests/REP24Worlds.lean
