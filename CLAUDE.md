@@ -5,10 +5,9 @@ assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
-Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-554)
-and [briefs](doc/TASK-LEAN-AFTER-554.md). Start unclaimed REP23, M28
-and REP25 locally. Pace submissions by measured integration cost and
-keep timing slots exclusive across streams.
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-562)
+and [briefs](doc/TASK-LEAN-AFTER-562.md). Start unclaimed I38, M30 and
+REP26 locally. Stagger submissions and reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
 The CA14 and CA16 release checkpoint has cleared. Prioritise ready earlier
@@ -34,9 +33,9 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
    bring it up to date and resolve any conflicts. Record the resulting PR head.
 3. Require successful CI for that head integrated with the recorded base.
    Reuse a passing run for the same pair. A clean Git merge alone does not
-   establish that the combined Lean sources compile. Documentation-only PRs,
-   whose CI run skips the Lean jobs, need no refresh; they merge on review
-   once that short run reports `all green`.
+   establish that the combined Lean sources compile. Documentation-only PRs
+   also require the current base. Refresh without waiting for a build store
+   and require the short run’s `all green` verdict (CHECKS rule 5).
 4. Immediately before merging, check that both `main` and the PR head still
    match the recorded commits. If either changed, repeat from step 2.
    Coordinate with other writers so no other merge lands during this step.
