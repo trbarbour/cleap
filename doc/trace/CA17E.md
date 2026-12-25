@@ -10,7 +10,7 @@ Source: `doc/TASK-AGDA-ROUNDS.md`, CA17E; `doc/REVIEW-AGDA-THROUGH-621.md`, whic
 | The reader in a private client, the proofs that reach the search in another module | `Reader`; `Boundary`, `Certified` | The module lists of `agda/caf2/run.sh roots` |
 | A consuming fold with terminal evidence | `CA11J.Streams.fold` (PR 586); `Reader.read` with `read-is`, `read-keeps` | The core's mode |
 | A prefix reader | `Reader.read`; `take` (CA13A) | `nothing-asked`, `exactly-three`, `one-more-place` |
-| A source derivation for each delivered position, injective | `derived`, `derived-once` | `two-ways`; `SameWay` refused |
+| A source derivation for each delivered position, injective | `derived`, `derived-once` | `two-ways`; `OnePlace` refused |
 | A partial reading as part of the certified whole | `place`, `place-index`, `place-once`, `in-engine-keeps`, `in-finished-keeps` | The core's mode |
 | At a seen end, a bounded cut apart from exhaustion | `all-paid` against `all-derived` | `CutIsWhole` refused |
 | The exact extra hypothesis for covering every derivation | `covers`, `covered` | `told-cut`, `nothing-more` |

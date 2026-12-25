@@ -7,5 +7,5 @@ core-root	clients/CA17E/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA17E/Reader.agda	--safe --cubical-compatible
 support-root	clients/CA17E/Demands.agda	--safe --cubical-compatible	reads a request and reads k answers of a stream; what ca17e/reading.py measures. It uses Agda.Builtin.Strict
 refused	test/refused/CA17E/CutIsWhole.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
-refused	test/refused/CA17E/SameWay.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA17E/OnePlace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA17E/StatusAtLast.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

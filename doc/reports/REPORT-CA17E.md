@@ -94,7 +94,7 @@ Most live MB, from one run each that collects after every 64 KB. These are lower
 | Everything read, and told `cut` | `told-cut`, `nothing-more` |
 | Refused: a status after exactly the last answer | `StatusAtLast` |
 | Refused: full coverage from a `cut` | `CutIsWhole` |
-| Refused: the two readings of (2,1) as one derivation | `SameWay` |
+| Refused: the two readings of (2,1) as one place | `OnePlace` |
 
 ## 8. Limits
 
