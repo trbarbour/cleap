@@ -1,0 +1,87 @@
+file	way	what it runs	effect	evidence	rerun
+.github/workflows/audit-full.yml	root: lake env lean	CI: starts audit-full.lean	own code	by text: reads finished modules	no
+scripts/audit-full.lean	root: lake env lean	CI: audits the library	own code	by text: reads finished modules	no
+scripts/bench-m2.sh	root: lake build	M2: the compiled program; time	none	built by Lake with the project's option	no
+scripts/bench-y4.sh	root: lake build	Y4: the compiled program; time	none	built by Lake with the project's option	no
+scripts/body-needs.lean	root: lake env lean --run	I20: reads the library	own code	census by hand	no
+scripts/check-owner-imports.sh	none	prints the imports of files, compiles nothing	none	--deps-json	no
+scripts/check-source-deps.sh	none	prints the imports of files, compiles nothing	none	--deps-json	no
+scripts/checks.d/060-E5-registration.sh	root: lake env lean	CI: elaborates copies of the fixtures; verdicts	measured	section 6	no, not a measurement
+scripts/checks.d/065-I10-memo-split.sh	root: lake env lean	CI: starts audit-full.lean	own code	by text: reads finished modules	no
+scripts/checks.d/070-E6-expected-checked.sh	root: lake env lean	CI: small generators; verdicts	none	by text: no match	no
+scripts/checks.d/150-I15-modules.sh	root: lake env lean	CI: a small project that reads its own bodies; text	own code	by text: matches in the reader only	no
+scripts/checks.d/151-I15-hidden-bodies.sh	root: lean	CI: small modules; names	none	by text: no match	no
+scripts/checks.d/154-I21-sparse-cases.sh	root: lake env lean	CI: the option itself, set in the file	none	sets both values itself	no
+scripts/choice_sources.lean	root: lake env lean --run	I17: reads the library	own code	census by hand	no
+scripts/closures.lean	root: lake env lean --run	reads the library	own code	census by hand	no
+scripts/conservativity/Copies.lean	root: lake env lean --run	I17: reads a built tree	own code	census by hand	no
+scripts/conservativity/Relevance.lean	root: lake env lean --run	I17: reads a built tree	own code	census by hand	no
+scripts/conservativity/Scope.lean	root: lake env lean --run	I17: reads a built tree	own code	census by hand	no
+scripts/conservativity/lakefile.toml	conservativity: lake build	I17: judges, and the fixtures that they judge; axioms	unknown	needs Lean 4.37.1; by text only the judges' own code	no
+scripts/conservativity/run.sh	root: lake env lean --run	I17: reads built trees; axioms	own code	census by hand; the audit file that it runs has no match	no
+scripts/constructive-replay/lean/Translate.lean	root: lean	I17C: rewrites an export	own code	census by hand	no
+scripts/constructive-replay/verify.py	root: lean	I17C: compiles fixtures on three versions, then replays them; axioms	none	by text: every match names all constructors	no
+scripts/i24/census.lean	root: lake env lean	I24: checks the library's theorems again; time	none	i24 census	no
+scripts/i24/measure.lean	root: lake lean	I24: lifts a definition by phase; time, sizes	measured	i24 right, i24 share, i24 numeral	done, PR 525
+scripts/i24/measure.py	root: lake lean	I24: starts measure.lean	measured	i24 right, i24 share, i24 numeral	done, PR 525
+scripts/i25/measure.lean	root: lake lean	I25: two ways to prove shared bindings; time, sizes	measured	by text: lifts definitions, with the project's setting	no
+scripts/i25/measure.py	root: lake lean	I25: starts measure.lean	measured	by text: lifts definitions, with the project's setting	no
+scripts/i26/census.lean	root: lake env lean	I26: the proofs on every context of the library	none	i26 census	no
+scripts/i26/measure.lean	root: lake env lean	I26: three proofs of ctx_flat; time, sizes	measured	i26 right, and by hand	done, PR 544
+scripts/i26/measure.py	root: lake env lean	I26: starts measure.lean	measured	i26 right, and by hand	done, PR 544
+scripts/i28/measure.lean	root: lake env lean	I28: two proofs of natOnly; time, heartbeats, sizes	measured	i28 sites, i28 library	done by its owner, not landed
+scripts/i28/measure.py	root: lake env lean	I28: starts measure.lean	measured	i28 sites, i28 library	done by its owner, not landed
+scripts/i30/test_census.py	none	names a command in a test's text, compiles nothing	none	by text: a sample	no
+scripts/i30/trial.py	root: lake env lean	I30: compiles a module with one #guard; verdicts	none	by text: no match	no
+scripts/i31/census.lean	root: lake env lean	I31: the proofs on every context of the library	own code	i31 census	no
+scripts/i31/measure.lean	root: lake lean	I31: three proofs of ctx_flat; time, sizes	measured	by text: lifts definitions, with the project's setting	no
+scripts/i31/measure.py	root: lake lean	I31: starts measure.lean	measured	by text: lifts definitions, with the project's setting	no
+scripts/lean_header.py	none	prints the imports of files, compiles nothing	none	--deps-json	no
+scripts/m13/kernel.py	m13: lake env lean	M13: evaluates terms in the kernel; time	measured	m13 kernel	no, two splits of a small test
+scripts/m13/lakefile.toml	m13: lake build	M13: the compiled program; time, answers	own code	m13 program	no
+scripts/m14/kernel.py	m14: lake env lean	M14: evaluates terms in the kernel; time	none	m14 kernel	no
+scripts/m14/lakefile.toml	m14: lake build	M14: the compiled program; time, answers	own code	m14 program	no
+scripts/m15/lakefile.toml	m15: lake build	M15: the compiled program; time, answers	own code	m15 program	no
+scripts/m15/replay.sh	m15: lake env lean	M15: adds theorems to the kernel; time, sizes	own code	by hand, both ways	no
+scripts/m16/kernel.py	m16: lake env lean	M16: evaluates terms in the kernel; time	none	m16 kernel	no
+scripts/m16/lakefile.toml	m16: lake build	M16: the compiled program; time, answers	own code	m16 program	no
+scripts/m16/run.sh	m16: lake env lean	M16: names Clients.lean, which reads the library's queries	own code	m16 clients	no
+scripts/m17/Replay.lean	m17: lake env lean	M17: adds theorems to the kernel; time, sizes	own code	m17 replay	no
+scripts/m17/kernel.py	m17: lake env lean	M17: evaluates terms in the kernel; time	none	m17 kernel	no
+scripts/m17/lakefile.toml	m17: lake build	M17: the compiled program; time, answers	own code	m17 program	no
+scripts/m19/run.sh	root: lake env lean, other flags	M19: adds theorems to the kernel; time, sizes	own code	m19 measure	no
+scripts/m21/lakefile.toml	m21: lake build	M21: the compiled program; time, answers	own code	m21 program	no
+scripts/m21/replay.sh	m21: lake env lean	M21: adds theorems to the kernel; time, sizes	own code	by hand, both ways	no
+scripts/m22/kernel.py	m22: lake env lean	M22: evaluates terms in the kernel; time	none	m22 kernel	no
+scripts/m22/lakefile.toml	m22: lake build	M22: the compiled program; time, answers	own code	m22 program	no
+scripts/m23/Replay.lean	m23: lake env lean	M23: adds theorems to the kernel; time	own code	m23 replay	no
+scripts/m23/lakefile.toml	m23: lake build	M23: the compiled program; time, answers	own code	m23 program	no
+scripts/m23/run.sh	m23: lake env lean	M23: names Replay.lean	own code	m23 replay	no
+scripts/m24/kernel.py	m24: lake env lean	M24: evaluates terms in the kernel; time	measured	m24 kernel	no, one split evaluated once
+scripts/m24/lakefile.toml	m24: lake build	M24: the compiled program; time, answers	own code	m24 program	no
+scripts/m25/Replay.lean	root: lake env lean, other flags	M25: adds theorems to the kernel; time	own code	m25 replay	no
+scripts/m25/run.sh	root: lake env lean, other flags	M25: starts Replay.lean	own code	m25 replay	no
+scripts/m27/kernel.py	m27: lake env lean	M27: evaluates terms in the kernel; time	measured	m27 kernel	no, one split evaluated once
+scripts/m27/lakefile.toml	m27: lake build	M27: the compiled program; time, answers	own code	m27 program	no
+scripts/module_experiment.py	root: lean	I15: starts public-file.lean; its own small projects don't set the option; counts modules	own code	census by hand of public-file.lean	no
+scripts/module_files.py	root: lean	I15: starts public-file.lean, which reads compiled files	own code	census by hand of public-file.lean	no
+scripts/nat-recursion/lakefile.toml	nat-recursion: lake build	I17B: judges, and the fixtures that they judge; axioms	own code	built both ways on 4.36.0	no
+scripts/nat-recursion/pairs.py	root: lean	I17B: compiles pairs of small files on two versions	none	by text: no match	no
+scripts/nat-recursion/run.sh	root: lean	I17B: compiles a fixture on two versions	none	by text: no match with an alternative for the rest	no
+scripts/rep16/enumerate.lean	root: lake env lean --run	REP16: enumerates small programs	own code	rep16 enumerate	no
+scripts/rep18/enumerate.lean	root: lake env lean --run	REP18: enumerates small programs	none	rep18 enumerate	no
+scripts/rep2/measure.lean	root: lake env lean	REP2: lifts, then adds a theorem; time, heartbeats, sizes	measured	rep2 measure	optional: queries with many sites
+scripts/rep4/lakefile.toml	rep4: lake build	REP4: the compiled program; time, answers	none	rep4 program	no
+scripts/rep5/enumerate.lean	root: lake env lean --run	REP5: enumerates small programs	none	rep5 enumerate	no
+scripts/rep6/measure.lean	root: lake env lean	REP6: as REP2, for other queries	measured	rep6 measure	optional: queries with many sites
+scripts/rep9/enumerate.lean	root: lake env lean --run	REP9: enumerates small programs	none	rep9 enumerate	no
+scripts/second-kernel/second_kernel.py	root: lean	I21: compiles a tiny module and exports the library; verdicts	none	by text: no match	no
+scripts/stub-cost.sh	root: lake env lean	3y: lifts small definitions; time	own code	by hand, both ways	no
+scripts/v30/units.lean	root: lake env lean	V30: reads the units of the library; verdicts	none	v30 units	no
+scripts/v31/stale.sh	root: lean	V31: compiles three small modules; verdicts	none	by hand, both ways	no
+scripts/v32/stale.sh	root: lean	V32: compiles three small modules; verdicts	none	by hand, both ways	no
+scripts/v32/units.lean	root: lake env lean	V32: reads the units of the library; verdicts	own code	v32 units	no
+scripts/v34/matrix.sh	root: lake env lean	V34: the checkers' answers under other settings; verdicts	none	by hand, both ways	no
+scripts/v34/options.lean	root: lake env lean	V34: the same for every option of Lean; verdicts	none	sets both values itself	no
+scripts/v34/orders.sh	root: lean	V34: the same under orders of imports; verdicts	none	by hand, both ways	no
+scripts/v34/uses.lean	root: lake env lean	V34: reads the library	own code	v34 uses	no

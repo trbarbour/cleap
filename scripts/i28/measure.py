@@ -56,7 +56,8 @@ def run(path: str, cases: List[str], processes: int, timeout: int) -> None:
         for case in cases:
             if (case, process) in seen:
                 continue
-            command = ["lake", "env", "lean", "scripts/i28/measure.lean"]
+            # `lake lean` applies the options of lakefile.toml; `lake env lean` does not. `-q` leaves out the logs of the imports.
+            command = ["lake", "-q", "lean", "scripts/i28/measure.lean"]
             try:
                 result = subprocess.run(
                     command, env=dict(os.environ, I28_CASE=case), capture_output=True, text=True, timeout=timeout
