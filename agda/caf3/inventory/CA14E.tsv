@@ -1,0 +1,12 @@
+# Step CA14E. ../gate.py explains the kinds.
+core-root	clients/CA14E/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA14E/Expected.agda	--safe --cubical-compatible
+core-root	clients/CA14E/Link.agda	--safe --cubical-compatible
+core-root	clients/CA14E/Narrow.agda	--safe --cubical-compatible
+core-root	clients/CA14E/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA14E/Scope.agda	--safe --cubical-compatible
+refused	test/refused/CA14E/FieldsSwapped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14E/IgnoredOuter.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14E/OuterUnshifted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14E/PairLeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14E/SharedForFresh.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
