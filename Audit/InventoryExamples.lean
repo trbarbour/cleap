@@ -246,6 +246,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M23Client, "the client of step M23: a query whose results are odd"),
     (`Cleap.Bridge.M23Round, "an experiment that no rule uses: derivations that add rows up and divide one with rounding, with their check and its soundness (step M23)"),
     (`Cleap.Bridge.M23Tests, "step M23: divisions, the ten requests that no sum excludes, and derivations that are refused"),
+    (`Cleap.Bridge.M24Early, "an experiment that no rule uses: a sum of guards is returned, or remembered, as soon as a row of the elimination shows it (step M24)"),
+    (`Cleap.Bridge.M24Tests, "step M24: sums seen before a limit and exactly at it, rows and multipliers that prove nothing, and what each way keeps"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),

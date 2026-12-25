@@ -227,6 +227,8 @@ import Cleap.Bridge.M22Tests
 import Cleap.Bridge.M23Client
 import Cleap.Bridge.M23Round
 import Cleap.Bridge.M23Tests
+import Cleap.Bridge.M24Early
+import Cleap.Bridge.M24Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
