@@ -15,6 +15,10 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Try failed downloads again
+      shell: bash
+      run: bash scripts/patient-downloads.sh
+
     - name: Install the toolchain
       uses: leanprover/lean-action@v1
       with:

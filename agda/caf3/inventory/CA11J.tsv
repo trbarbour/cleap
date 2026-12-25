@@ -9,6 +9,9 @@ core-root	clients/CA11J/Engines.agda	--safe --cubical-compatible
 core-root	clients/CA11J/Rounds.agda	--safe --cubical-compatible
 core-root	clients/CA11J/RoundsCertified.agda	--safe --cubical-compatible
 core-root	clients/CA11J/RoundsControls.agda	--safe --cubical-compatible
+core-root	clients/CA11J/RoundsStores.agda	--safe --cubical-compatible
+core-root	clients/CA11J/RoundsStoresCertified.agda	--safe --cubical-compatible
+core-root	clients/CA11J/RoundsStoresControls.agda	--safe --cubical-compatible
 core-root	clients/CA11J/Streams.agda	--safe --cubical-compatible
 core-root	clients/CA11J/StreamsCertified.agda	--safe --cubical-compatible
 core-root	clients/CA11J/StreamsControls.agda	--safe --cubical-compatible
@@ -17,3 +20,4 @@ support-root	clients/CA11J/Program.agda	--safe --cubical-compatible	reads a requ
 refused	test/refused/CA11J/CutUntold.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA11J/OtherOccurrence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA11J/OtherRound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11J/OtherStore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

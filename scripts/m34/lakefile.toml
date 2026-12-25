@@ -1,0 +1,16 @@
+# Step M34 (doc/TASK-LEAN-AFTER-588.md): the finder with splits on many requests, outside the build. `run.sh` says how to use it.
+name = "M34Measure"
+defaultTargets = ["m34"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m34"
+root = "Measure"
