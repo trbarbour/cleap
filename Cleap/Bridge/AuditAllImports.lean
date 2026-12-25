@@ -266,6 +266,8 @@ import Cleap.Bridge.M37One
 import Cleap.Bridge.M37Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
+import Cleap.Bridge.M44Scale
+import Cleap.Bridge.M44Tests
 import Cleap.Bridge.M4Client
 import Cleap.Bridge.M4Tests
 import Cleap.Bridge.M5Client
@@ -572,6 +574,7 @@ import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP30Made
 import Cleap.Tests.REP30Origin
 import Cleap.Tests.REP30Tools
+import Cleap.Tests.REP32Three
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP4Map
