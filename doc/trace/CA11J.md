@@ -90,3 +90,11 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 6, merged with CA13F (#549) | `ca13f/replay.sh` | All nine parts as expected, on the changed shared examples |
 | 6, merged with CA13I (#537) | `ca13i/cache.py record` | Passed. Its `closure.txt` has four lines more, `Kics.Outcome` for each root, since change 2 landed after it |
 | 6, on Tim's condition of 24 December that the strict `join` is safe | `ca11j/deep.py` | 52 requests. Paths of 10^4 choices with the list and 10^6 with the trie; at most 64 MB of stack. The one run that stops is the first answer of a full tree with 2^40 answers and the strict `join` |
+| 7 | `gate.py check` on main at `8165e175` with changes 2 to 6 and lines for CA12A, B, C, D, G, I and CA13B, C, D, E, G, H, I | One finding: `CA13B.Controls`, which is core, imports `CA11C.Workloads`, listed as support. 225 core roots and 22 support roots, 301 modules reached |
+| 7 | `CA11C.Workloads` is core now | It was support only because no proof used it (REPORT-CA11C), and it meets the core's rules. The next full audit passed: 226 core roots, 21 support roots, 301 modules |
+| 7 | `check.sh roots` with an empty comparison base, and with one that doesn't exist | Exit 2, no verdict |
+| 7 | `change_routes.py --self-test` | Passed. A change of the inventory alone runs the Agda jobs |
+| 7 | Lines for CA13A and CA13F. CA13F's five probes are now part of their faults' patches | No kind fits them: they are safe modules that hold only on a copy with a fault. The gate's rules are unchanged. `ca13f/replay.sh`: all nine parts as expected |
+| 7 | `gate.py check` on main with CA13A and CA13F, and all changes to here | Passed: 244 core roots, 22 support roots, 320 modules reached |
+| 7, its first run on GitHub | Part `roots` ended with 2, no verdict: the collector's toolchain didn't build | `agda/caf2/` and `agda/caf3/toolchain.nix` told GHC to write to `/build`, which exists only in Nix's sandbox. Nix falls back to building without one where it may not make it, which I take to be the case on GitHub's machines. With the sandbox switched off and `/build` blocked, the two programs fail here as well. They write to `$NIX_BUILD_TOP` now, and build in both ways |
+| 7 | `gate.py` prints the end of what a failed collector said | The run above quoted only its last line, which didn't name the cause |
