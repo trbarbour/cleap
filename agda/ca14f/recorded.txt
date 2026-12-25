@@ -1,0 +1,8 @@
+compared: 2773 queries, in payment, label, order and status, for the labelled reference and the generated program
+selected: 9888 ranks: chosen 2038, dear 2304, beyond 5546
+cut with every payment returned: 460
+noticed: ranks counted from 1, at 6546 ranks
+noticed: above budget told as out of range, at 2304 ranks
+noticed: ranks counted from the other end, at 2560 ranks
+noticed: a zero that isn't free, at 1762 ranks
+refused: 4 malformed requests
