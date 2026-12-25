@@ -93,7 +93,7 @@ The formulas for the trie are read off the definitions and checked at 9 and 600.
 These rows only force the answers (status, number and sum). With all answers printed, `upTo 1500` takes 7.9 and 0.23 seconds, so printing isn't the bottleneck for either store. The script prints more rows than are shown here, and none of the others favours the list beyond the variation.
 
 - **Where the trie loses:** few choices whose identities are very long. A list compares two such keys only until they differ, while `put` copies a path as long as the key. A trie with compressed paths would avoid this. We didn't build one.
-- **Allocation isn't retention.** The trie allocates 2.5 times as much on `upTo 1500` and keeps no more alive. At 600, where the list's peak is negligible, it keeps 3.4 MB.
+- **Allocation isn't retention.** The trie allocates 2.5 times as much on `upTo 1500` and keeps no more alive. We first wrote that at 600 the list's peak is negligible while the trie keeps 3.4 MB. **That contrast is withdrawn:** looked at more often, on CA10J's program, both keep about 4.4 MB (step [CA11I](REPORT-CA11I.md)).
 - **"Peak live" is a lower bound.** It is what the collector saw at its major collections, and small runs have none that matter.
 - **Our list timings are slower than CA8's** (8.2 seconds against 5.1 at 1500), on another machine of the same model name. Compare within this table only.
 - **Startup, reading and output** together are the first row, 5 to 6 ms.

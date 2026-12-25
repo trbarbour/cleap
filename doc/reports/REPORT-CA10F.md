@@ -102,7 +102,9 @@ Budgets for the pair at n = 32, each under 8 ms by the median: fuel 0 gives no a
 - **Rendering allocates far more than the search**: 605 MB against 28 MB for the pairs at 128. `showAll` puts each value before the finished text of the rest, and each append copies that text. It costs little time here, and a comparison of stores by allocation should use the mode for values.
 - **The independent draws aren't a slower `triangle`.** They have other answers and other depths, so no ratio is given.
 
-**A correction to CA8's report.** It gives 62 MB of peak memory for all three clients. That figure is very probably the measuring script's own: a new process starts with the peak of its parent, and here even the empty request showed 61 MB by the same method. This step takes the figures of GHC's runtime instead, which are 6.3 MB held for the empty request and 11.5 MB for `upTo 600`.
+**On CA8's 62 MB, corrected.** We wrote here that this figure is very probably the measuring script's own. Step [CA11I](REPORT-CA11I.md) shows that it isn't. The method was at fault, since a new process starts with the peak of its parent, and the figure was right all the same: from a small launcher each client reaches 62 MiB. The 61 MB that we saw for the empty request was our own script's peak. This step takes the figures of GHC's runtime instead, which are 6.3 MB held for the empty request and 11.5 MB for `upTo 600`.
+
+**The column "Peak live" gives lower bounds.** Looked at more often, `triangle 64` peaks at 1.65 MB and not at 1.1 (CA11I, on CA10J's program).
 
 **The proofs are cheap to check.** The seven modules hold 945 lines and take 24 s together, with at most 0.7 GB, once the study's own modules are checked. `Closed`, which follows the search at every fuel, takes 1.5 s.
 
