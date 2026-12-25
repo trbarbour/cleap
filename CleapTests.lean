@@ -67,6 +67,8 @@ import Cleap.Tests.REP4Store
 import Cleap.Tests.REP18Open
 import Cleap.Tests.REP21Calls
 import Cleap.Tests.REP27Env
+import Cleap.Tests.REP28Guards
+import Cleap.Tests.REP29Three
 import Cleap.Tests.REP5Calibration
 import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions

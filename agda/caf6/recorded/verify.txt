@@ -1,0 +1,21 @@
+## 597b1c5f6ee8b5d0e926d1113bcf704e25f231ee
+ok      as it is, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      as it is, alternate, studies1: the script takes the model's groups, in its order: 29 groups, 328 files
+ok      as it is, alternate, studies2: the script takes the model's groups, in its order: 28 groups, 323 files
+ok      as it is, alternate: each of the 721 roots is checked once over the three jobs
+ok      as it is, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      as it is, by-name, studies1: the script takes the model's groups, in its order: 30 groups, 361 files
+ok      as it is, by-name, studies2: the script takes the model's groups, in its order: 27 groups, 290 files
+ok      as it is, by-name: each of the 721 roots is checked once over the three jobs
+8 of 8 as expected
+
+## 699aec04658327f8d84dddf9de3a7309d8aee0c6, the brief's base
+ok      as it is, alternate, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      as it is, alternate, studies1: the script takes the model's groups, in its order: 19 groups, 218 files
+ok      as it is, alternate, studies2: the script takes the model's groups, in its order: 18 groups, 224 files
+ok      as it is, alternate: each of the 512 roots is checked once over the three jobs
+ok      as it is, by-name, modules: the script takes the model's groups, in its order: 1 groups, 70 files
+ok      as it is, by-name, studies1: the script takes the model's groups, in its order: 21 groups, 264 files
+ok      as it is, by-name, studies2: the script takes the model's groups, in its order: 16 groups, 178 files
+ok      as it is, by-name: each of the 512 roots is checked once over the three jobs
+8 of 8 as expected

@@ -1,0 +1,19 @@
+Each line: seconds on one machine of 4 cores, with nothing else running, except where noted. Revision 597b1c5f, main of 25 December.
+
+alternate as it is apart studies1: exit 0, 687 s; sources one after another 300 s; groups 1265 s of work, 373 s with 4 workers by the model; processor 1558 s
+alternate as it is apart studies2: exit 0, 723 s; sources one after another 275 s; groups 1533 s of work, 433 s with 4 workers by the model; processor 1800 s
+alternate as it is studies1: exit 0, 571 s; sources one after another 287 s; groups 970 s of work, 270 s with 4 workers by the model; processor 1252 s
+alternate as it is studies2: exit 0, 626 s; sources one after another 293 s; groups 1078 s of work, 318 s with 4 workers by the model; processor 1364 s
+by-name as it is studies1: exit 0, 645 s; sources one after another 310 s; groups 1128 s of work, 319 s with 4 workers by the model; processor 1432 s
+by-name as it is studies2: exit 0, 534 s; sources one after another 285 s; groups 780 s of work, 237 s with 4 workers by the model; processor 1062 s
+alternate as it is modules: exit 0, 432 s; sources one after another 299 s; groups 126 s of work, 126 s with 4 workers by the model; processor 494 s
+alternate with CA10AQ studies1: exit 0, 620 s; sources one after another 304 s; groups 1020 s of work, 303 s with 4 workers by the model; processor 1318 s
+alternate with CA10AQ studies2: exit 0, 574 s; sources one after another 308 s; groups 902 s of work, 253 s with 4 workers by the model; processor 1206 s
+by-name with CA10AQ studies1: exit 0, 607 s; sources one after another 262 s; groups 1226 s of work, 332 s with 4 workers by the model; processor 1480 s
+by-name with CA10AQ studies2: exit 0, 578 s; sources one after another 313 s; groups 831 s of work, 251 s with 4 workers by the model; processor 1140 s
+
+agda/caf3/gate.py check, all 382 roots: exit 0, 748 s
+agda/caf3/audit.sh, all 382 roots: exit 0, 726 s
+agda/caf3/audit.sh, 200 roots, those of every second study left out: exit 0, 486 s
+
+Left out: a first pair of runs with CA10AQ, alternate, during which I ran other work on the machine (737 s and 608 s).
