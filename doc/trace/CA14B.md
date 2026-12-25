@@ -1,6 +1,6 @@
 # Step CA14B: a policy that drives a bounded search (24 December)
 
-Source: `doc/TASK-AGDA-AFTER-528.md`, CA14B (PR 555). Starting commit `996a0f864889a10246d14cf66635b5794161bcb6` (#528). Report `doc/reports/REPORT-CA14B.md`. New files only, under `agda/clients/CA14B/`, `agda/test/refused/CA14B/` and `agda/ca14b/`. The runtime, shared modules, `check.sh`, inventory, CI and the pin are unchanged.
+Source: `doc/TASK-AGDA-AFTER-528.md`, CA14B (PR 555). Starting commit `996a0f864889a10246d14cf66635b5794161bcb6` (#528). Report `doc/reports/REPORT-CA14B.md`. New files only, under `agda/clients/CA14B/`, `agda/test/refused/CA14B/` and `agda/ca14b/`. The runtime, shared modules, `check.sh`, CI and the pin are unchanged. The audit gate went live before this step landed, so its own lines are in `agda/caf3/inventory/CA14B.tsv`.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |

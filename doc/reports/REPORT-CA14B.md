@@ -1,6 +1,6 @@
 # Report: step CA14B (a policy that drives a bounded search)
 
-24 December 2026 · Claude for Timothy Barbour · Brief [CA14B](https://github.com/trbarbour/cleap/blob/main/doc/TASK-AGDA-AFTER-528.md) · Trace [`doc/trace/CA14B.md`](../trace/CA14B.md) · Base `996a0f8` (#528) · Sources [`agda/clients/CA14B/`](../../agda/clients/CA14B), [`agda/test/refused/CA14B/`](../../agda/test/refused/CA14B), [`agda/ca14b/`](../../agda/ca14b)
+24 December 2026 · Claude for Timothy Barbour · Brief [CA14B](../TASK-AGDA-AFTER-528.md#ca14b) · Trace [`doc/trace/CA14B.md`](../trace/CA14B.md) · Base `996a0f8` (#528) · Sources [`agda/clients/CA14B/`](../../agda/clients/CA14B), [`agda/test/refused/CA14B/`](../../agda/test/refused/CA14B), [`agda/ca14b/`](../../agda/ca14b)
 
 ## 1. Answer
 
@@ -134,8 +134,9 @@ I used the landed CA11F and nothing from CA13, CAF5 or the pending changes of CA
 
 ## 9. Reproducing this
 
-- `agda/scripts/check.sh` covers the modules and the refused files. All seven parts passed on this tree. The group `studies2` contains the new modules and the four refused files.
+- `agda/scripts/check.sh` covers the modules and the refused files. All seven parts passed on the starting commit with this step. After `main` was merged (`f8abf32`, with CA11J's first changes and the audit gate) I reran the group with the new modules, the audit and the two scripts below. The pull request's CI runs the rest.
 - `agda/caf2/run.sh roots clients/CA14B/{Policy,Loop,Client,Correct,Controls}.agda`: exit 0.
+- `python3 agda/caf3/gate.py check`: the audit gate, with this step's lines in `agda/caf3/inventory/CA14B.tsv`: exit 0.
 - `nix-shell agda/toolchain.nix --run "python3 agda/ca14b/demand.py"`: section 5, under a minute.
 - `nix-shell agda/toolchain.nix --run "python3 agda/ca14b/mutants.py"`: section 6, under a minute.
 
