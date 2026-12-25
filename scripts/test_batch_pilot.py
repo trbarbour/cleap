@@ -237,6 +237,7 @@ class Line_(integrate.Queue):
     """The queue with its look at GitHub replaced: every open change is ready, the lower number the older."""
     site: Site
     alone: list[int]
+    refuse: int                        # that many records aren't taken, once something has landed
     doubt: set[int]                    # changes that aren't confirmed the next time, once a batch is in test
 
     def look(self) -> list[record.Waiting]:
@@ -250,11 +251,16 @@ class Line_(integrate.Queue):
 
     def confirmed(self, number: int) -> bool:
         lost = number in self.doubt and bool(self.site.runs)
+        if lost:
+            self.site.pulls[number].title += ", said better"
         self.doubt -= {number} if lost else set()
         return not lost
 
-    def note(self, number: int, *new: record.Event) -> None:
-        self.seen[number].events += new
+    def write(self, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int:
+        if self.site.merges and self.refuse > 0:
+            self.refuse -= 1
+            raise integrate.ApiError("503")
+        return number
 
 
 @contextlib.contextmanager
@@ -282,7 +288,7 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
             site.git("push", "-q", "origin", f"HEAD:refs/heads/c{n}")
             assert site.open(f"c{n}", f"change {n}").number == n
         q = Line_("o/r", poll=0.0)
-        q.site, q.alone, q.doubt = site, [], set()
+        q.site, q.alone, q.doubt, q.refuse = site, [], set(), 0
 
         def integrate_one(q_: integrate.Queue, number: int) -> tuple[integrate.Outcome, str]:
             q.alone.append(number)
@@ -399,12 +405,30 @@ def test_landings() -> None:
             assert tested(journal) == [(1, 3, 4, 5)] and len(record.overtakes_of(q.seen[2].events)) == 1
             assert [sum(isinstance(e, record.Landed) for e in q.seen[n].events) for n in (1, 3, 4, 5)] == [1, 1, 1, 1]
 
+    # GitHub doesn't take the records for a while: the landing is noted only when they stand.
+    site = Site()
+    with world(site, agda(1, 2, 3, 4)) as (q, journal):
+        q.refuse = 1000
+        code, err = go(q, journal, [1, 2, 3, 4])
+        assert code == 1 and "aren't written" in err and not any(isinstance(l, pilot.Noted) for l in journal.every()), err
+        q.refuse = 0
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and any(isinstance(l, pilot.Noted) for l in journal.every())
+        assert [(len(q.seen[n].events), q.seen[n].saved == q.seen[n].events) for n in (1, 2, 3, 4)] == [(2, True)] * 4
+
+    # Three changes land alone. The process ends after the first, and a restart asks only for the others.
+    site = Site()
+    with world(site, agda(1, 2, 3)) as (q, journal):
+        with mock.patch.object(Line_, "look", crash_when(lambda: q.alone == [1], Line_.look)), contextlib.suppress(Crash):
+            go(q, journal, [1, 2, 3])
+        assert q.alone == [1] and go(q, journal, [1, 2, 3]) == (0, "") and q.alone == [1, 2, 3]
+
     # A member isn't confirmed for one look: the batch is given up, and the same one is made again.
     site = Site()
     with world(site, agda(1, 2, 3, 4)) as (q, journal):
         q.doubt = {2}
         assert go(q, journal, [1, 2, 3, 4]) == (0, ""), journal.every()
         assert len(site.merges) == 1 and any(isinstance(l, batch.Stale) for l in journal.read())
+        assert len({l.candidate.commit for l in journal.read() if isinstance(l, batch.Built)}) == 1, "a new title changes no commit"
 
     # An older ready change that this run may not land is passed once, on record; the second time there is no batch. If it is older
     # than every member there is none either: `choose` weighs that overtake.

@@ -381,11 +381,8 @@ class GitHub:
         return out
 
     def build(self, base: str, members: tuple[Entry, ...], policy: str) -> Candidate | Conflict:
-        named = []
-        for e in members:
-            p = integrate.gh([f"repos/{self.repo}/pulls/{e.pr}"])
-            named.append((e.pr, e.head, f"Merge pull request #{e.pr} from {p['head']['label'].replace(':', '/', 1)}\n\n{p['title']}"))
-        tip = build(base, named)
+        # Nothing that GitHub lets one edit goes into a message: the same members on the same base are the same commit.
+        tip = build(base, [(e.pr, e.head, f"Merge pull request #{e.pr} at {e.head[:10]}") for e in members])
         if isinstance(tip, Conflict):
             return tip
         if not exactly(base, tip, [e.head for e in members]):
@@ -475,7 +472,8 @@ def body(c: Candidate) -> str:
 # The loop.
 
 def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = PARAMS) -> int:
-    q.left, q.by_age = list(prs), True
+    # What landed before a restart, alone or in a batch, isn't asked for again.
+    q.left, q.by_age = [n for n in prs if integrate.merged_as(q.repo, n) is None], True
     hub = GitHub(q)
     said = journal.every()
     if (last := next((l for l in reversed(said) if isinstance(l, batch.Landed)), None)) is not None:
@@ -580,7 +578,8 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
 
 def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
     """Writes in the changes' records what the landings did that the journal doesn't show as noted. Each entry is looked for
-    before it is written, so doing this again after a crash adds nothing."""
+    before it is written, so doing this again after a crash adds nothing. A record that GitHub doesn't take is an
+    observation that failed: the landing isn't noted, and the next look writes it."""
     every, lines = journal.every(), journal.read()
     noted = {l.key for l in every if isinstance(l, Noted)}
     for i, l in enumerate(lines):
@@ -589,7 +588,6 @@ def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
         before = batch.fold(lines[:i])
         assert before.active is not None
         prs = before.active.candidate.prs
-        integrate.log(q.logpath, {"event": "landed", "pr": prs[0], "batch": list(prs), "merge": l.merge})
         hub.waiting = q.look()
         at = datetime.fromtimestamp(l.at, timezone.utc)
         for n in prs:
@@ -598,9 +596,15 @@ def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
             if not any(isinstance(e, record.Landed) for e in q.seen[n].events):
                 q.note(n, record.Landed(at, l.merge))
         formed = next(x for x in reversed(lines[:i]) if isinstance(x, batch.Formed))
-        for n in formed.passed:
-            if n in {w.pr for w in hub.waiting} and not record.overtakes_of(q.seen[n].events):
+        passed = [n for n in formed.passed if n in {w.pr for w in hub.waiting}]
+        for n in passed:
+            if not record.overtakes_of(q.seen[n].events):
                 q.note(n, record.Overtaken(at, formed.group[0], PASSING))
+        for n in (*prs, *passed):
+            q.save(n, q.seen[n].events)
+        if unsaved := [n for n in (*prs, *passed) if q.seen[n].events != q.seen[n].saved]:
+            raise integrate.ApiError(f"the records of {names(unsaved)} aren't written")
+        integrate.log(q.logpath, {"event": "landed", "pr": prs[0], "batch": list(prs), "merge": l.merge})
         journal.write(Noted(time.time(), l.key))
 
 
