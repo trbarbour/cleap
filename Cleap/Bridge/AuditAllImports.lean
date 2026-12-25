@@ -245,6 +245,10 @@ import Cleap.Bridge.M29Range
 import Cleap.Bridge.M29Tests
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
+import Cleap.Bridge.M30Bound
+import Cleap.Bridge.M30Tests
+import Cleap.Bridge.M32Cache
+import Cleap.Bridge.M32Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M4Client

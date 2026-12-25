@@ -1,0 +1,12 @@
+# Step CA14C. ../gate.py explains the kinds.
+core-root	clients/CA14C/Contract.agda	--safe --cubical-compatible
+core-root	clients/CA14C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA14C/Order.agda	--safe --cubical-compatible
+core-root	clients/CA14C/Paths.agda	--safe --cubical-compatible
+core-root	clients/CA14C/Program.agda	--safe --cubical-compatible
+core-root	clients/CA14C/Project.agda	--safe --cubical-compatible
+refused	test/refused/CA14C/DecidedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14C/DroppedCopies.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14C/RepeatedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14C/ShortFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14C/WrongOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
