@@ -129,6 +129,10 @@ Read the [review through #553](REVIEW-AGDA-THROUGH-553.md) and [start and releas
 | [CA14E](TASK-AGDA-AFTER-528.md#ca14e) | Check a pair binder under an outer binder | Reserve |
 | [CA14F](TASK-AGDA-AFTER-528.md#ca14f) | Select a payment with occurrence evidence | Reserve |
 
+## Constraint logic programming in Agda
+
+Read [the CA13H explanation](NOTE-CA13H.md) and [architecture principles](ARCHITECTURE.md#solutions-witnesses-derivations-and-observations). Keep [CA14C](TASK-AGDA-AFTER-528.md#ca14c) independent. Its follow-up connects actual solver enumeration to search after that proof lands. The [CA15A–E reserve briefs](TASK-AGDA-CLP.md#dispatch-and-dependencies) also cover partial demand, constraint domains, residual answers and pruning. Keep the [existing release checkpoints](TASK-AGDA-AFTER-528.md#when-to-start) and give current owners and integration priority.
+
 ## Agda work from the landed CA11 baseline
 
 All ten have PRs. Preserve their owners and the [original scope](TASK-AGDA-PARALLEL-502.md#start-now). See the [previous review](REVIEW-AGDA-DURING-502.md) for the rationale.
@@ -264,6 +268,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA15 | [Constraint solver investigations](#constraint-logic-programming-in-agda) in reserve. |
 | CA14 | [Two local tasks and four reserves](#agda-during-the-ca13-backlog) from #528. |
 | CA13 and CAF5 | [Ten independent assignments](#agda-work-from-the-landed-ca11-baseline) from #500 during the CA12 queue. |
 | Later | Extend in bounded increments through algebraic data and matching, unknowns and constraints, then higher-order use and practical source syntax. Reassess reflection, lost sharing, coverage and developer cost before proposing adoption. |
