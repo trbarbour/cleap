@@ -87,6 +87,7 @@ from integration_record import Receipt   # the record of a change, and the pure 
 
 CODEX_LOGIN: Final = "chatgpt-codex-connector[bot]"
 REQUIRED_CHECK: Final = "all green"
+BATCH_PREFIX: Final = "claude/batch-"   # the branch of a batch of the pilot (scripts/batch_pilot.py); never a change of its own
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1119,7 +1120,8 @@ class Queue:
         blocks it."""
         every = gh_pages(f"repos/{self.repo}/pulls?state=open")
         open_prs = {int(p["number"]) for p in every}   # a draft or a fork's can still be what another waits for
-        prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)]
+        prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)
+               and not str(p["head"]["ref"]).startswith(BATCH_PREFIX)]
         if prs:
             git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main",
                 *(f"refs/pull/{p['number']}/head" for p in prs))
