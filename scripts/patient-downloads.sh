@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Makes every later curl of this job try a failed download again: five times, at growing pauses, a minute in all.
-# lean-action and elan's installer fetch from GitHub with one plain curl each, and a passing 503 or 403 there failed a whole run (the runs of 510, 557,
-# 570, 587, 599, and that of main after 605). It changes what is tried again, never what is accepted: a download that
-# still fails fails the job as before, and what is downloaded is checked where it was checked before.
+# lean-action and elan's installer fetch from GitHub with one plain curl each, and a passing 503 or 403 there failed whole
+# runs (of PRs 510, 557, 587 and 599, and main's own after 570 and 605). It changes what is tried again, never what is
+# accepted: a download that still fails fails the job as before.
 #
 #   scripts/patient-downloads.sh              writes ~/.curlrc (CI's own machine)
 #   scripts/patient-downloads.sh --self-test
