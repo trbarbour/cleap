@@ -1,0 +1,15 @@
+# Step M27 (doc/TASK-LEAN-AFTER-526.md): the measurement of the two finders together, outside the build. `run.sh` says how to use it.
+name = "M27Measure"
+defaultTargets = ["m27"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m27"
+root = "Measure"

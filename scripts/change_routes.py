@@ -183,6 +183,8 @@ FIXTURES: Final[tuple[tuple[str, tuple[str, ...] | None, Suites], ...]] = (
     ("an Agda test", ("agda/test/refused/Postulate.agda",), AGDA),
     ("the Agda pin", ("agda/toolchain.nix",), AGDA),
     ("the Agda check", ("agda/scripts/check.sh",), AGDA),
+    ("the inventory of the Agda study", ("agda/caf3/inventory/CA11A.tsv", "doc/trace/CA11A.md"), AGDA),
+    ("an Agda module moved into documentation", ("agda/src/X.agda", "doc/X.md"), AGDA),
     ("a deleted Agda pin beside documentation", ("agda/toolchain.nix", "doc/trace/CA1.md"), AGDA),
     ("a literate Agda source in Markdown", ("agda/src/Coin.lagda.md",), AGDA),
     ("Markdown that may be test data", ("agda/test/expected.md",), AGDA),
@@ -320,7 +322,9 @@ def agda_parts(ci: str, check: str) -> tuple[str, ...]:
 def test_agda_parts(ci: str, check: str) -> None:
     parts = agda_parts(ci, check)
     last = parts[-1]
+    assert "roots" in parts, "no part audits the roots"
     for what, bad_ci, bad_check in (
+            ("the audit of the roots isn't run", ci.replace(", roots]", "]"), check),
             ("a part that CI doesn't run", ci.replace(f", {last}]", "]"), check),
             ("a part that CI alone knows", ci, check.replace(f" {last})\n", ")\n", 1)),
             ("a part without its function", ci, check.replace(f"\n{last}() {{\n", "\nother() {\n"))):
@@ -354,6 +358,16 @@ def test_workflow(ci: str) -> None:
     agda = job_text(ci, "agda")
     assert not re.search(r"lake|lean|actions/cache|(?<!agda/)scripts/", agda, re.I) and "agda/scripts/check.sh ${{ matrix.part }}\n" in agda + "\n"
     assert "exclude:" not in agda and "continue-on-error" not in agda
+    # No step can be skipped, and part `roots` compares with the start of the whole change (CAF5).
+    assert not re.search(r"^ {6,}(- )?if:", agda, re.M)
+    assert re.search(r"^          fetch-depth: 2$", agda, re.M) and not re.search(r"^          ref:", agda, re.M)
+    assert """          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+""" in agda and """
+          base=HEAD^1
+          if [ "$EVENT" = push ]; then
+            base=$BEFORE
+""" in agda and "\n          CLEAP_AGDA_BASE=$base ./agda/scripts/check.sh ${{ matrix.part }}\n" in agda + "\n"
     for job in LEAN_JOBS + ("scripts",):
         assert "agda" not in job_text(ci, job).lower(), f"{job} mentions Agda"
 
