@@ -558,6 +558,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP20Mix, "step REP20: one of four generated queries taken from another source, accepted and refused, with relabelled sources, wrong tables of places and programs that no generator wrote"),
     (`Cleap.Tests.REP21Calls, "step REP21: two runs of a piece with reads of its shared bit between them, that each test is needed, and different histories of one bit"),
     (`Cleap.Tests.REP22Alias, "step REP22: one equation written both ways, and the same guards in another order, through the real leaf check and search"),
+    (`Cleap.Tests.REP23Separate, "step REP23: diagonal against independent bits, an unused private bit, and clients that see more than the relation"),
     (`Cleap.Tests.REP2Follows, "step REP2: `#logic_follows` proves, refutes or refuses; counts and budgets; a crossed reading of the bits"),
     (`Cleap.Tests.REP2Labels, "step REP2: one generated program that follows two terms with different labels, told apart by places fixed by hand"),
     (`Cleap.Tests.REP3Boundary, "step REP3: pairs that agree as a whole and differ in a field, as terms and generated"),
