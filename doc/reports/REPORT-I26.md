@@ -2,6 +2,8 @@
 
 24 December 2026 · Claude for Timothy Barbour · Brief: "I26" in `doc/TASK-LEAN-AFTER-476.md` · Theory `Cleap/Bridge/I26Flat.lean` · Trial `Cleap/Bridge/I26Emit.lean` · Tests `Cleap/Tests/I26FlatTests.lean` · Measurements `scripts/i26/` · Trace `doc/trace/I26.md` · Base: main `c524fd6`
 
+> **Correction, 24 December 2026 (step I31).** The timings below ran without this project's compiler option `backward.match.sparseCases = false`, because `lake env lean` doesn't apply it. With it, production's proof takes 2.2 to 3.0 s on `right 32`, and not 4.9 s. It fails from 60 sites on in `right`, and not from 45. `full 6` still fails. The trial's times, the theorems, the tests and the census aren't affected, and neither are the conclusions. Details: `doc/reports/REPORT-I31.md`, section 7.
+
 ## 1. Answer
 
 **The kernel can compute that a query's typing context is flat, and no case split is needed.** The theorem has the same statement and the same axioms as today's. On `right 32` the step takes 0.11 s where production takes 4.9 s, and the whole `@[logic] def` takes about 0.8 s where it takes 5.5 s.

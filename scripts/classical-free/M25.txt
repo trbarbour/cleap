@@ -1,0 +1,2 @@
+# Step M25 (doc/TASK-LEAN-PARALLEL-501.md): when a finite box excludes a value, the experiment and its proofs.
+Cleap/Bridge/M25Box.lean

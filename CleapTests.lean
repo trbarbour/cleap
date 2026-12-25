@@ -53,6 +53,8 @@ import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP6Match
 import Cleap.Tests.REP10Branch
 import Cleap.Tests.REP13Rename
+import Cleap.Tests.REP15Cond
+import Cleap.Tests.REP14Cases
 import Cleap.Tests.REP4Map
 import Cleap.Tests.REP4Store
 import Cleap.Tests.REP5Calibration
@@ -64,6 +66,9 @@ import Cleap.Tests.REP8Read
 import Cleap.Tests.REP8Refused
 import Cleap.Tests.REP9Independent
 import Cleap.Tests.REP9Sequences
+import Cleap.Tests.REP11Queries
+import Cleap.Tests.REP11Witnesses
+import Cleap.Tests.REP12Sites
 import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
@@ -97,6 +102,7 @@ import Cleap.Tests.I22Client
 import Cleap.Tests.I22Run
 import Cleap.Tests.I24Registration
 import Cleap.Tests.I26FlatTests
+import Cleap.Tests.I31WalkTests
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds

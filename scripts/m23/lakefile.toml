@@ -1,0 +1,15 @@
+# Step M23 (doc/TASK-LEAN-PARALLEL-501.md): the search for derivations with rounding, outside the build. `run.sh` says how to use it.
+name = "M23Measure"
+defaultTargets = ["m23"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m23"
+root = "Measure"
