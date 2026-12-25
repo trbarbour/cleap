@@ -1,0 +1,7 @@
+# fault bounds-exchanged
+test/refused/CA11H/NoneFromCut.agda: refused for another reason: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] b != c of type Nat when checking that the inferred type of an application
+test/refused/CA11H/ShortOnFuel.agda: refused for another reason: test/refused/CA11H/ShortOnFuel.agda:13.12-16: error: [UnequalTerms] 0 != 2 of type Nat when checking that the expression refl has type
+clients/CA11H/Closed.agda: refused: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] b != c of type Nat when checking that the inferred type of an application
+clients/CA11H/Engines.agda: refused: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] b != c of type Nat when checking that the inferred type of an application
+clients/CA11H/Exact.agda: refused: clients/CA11H/Closed.agda:151.3-153.56: error: [UnequalTerms] b != c of type Nat when checking that the inferred type of an application
+# 350 files, 5 with another verdict

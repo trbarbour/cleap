@@ -5,7 +5,7 @@
 module CA11A.Empty where
 
 open import Kics.Base
-open import Kics.Runtime using (outcome; cut)
+open import Kics.Outcome using (outcome; cut)
 open import Meaning.Demand
 open import CA10A.Answers
 open import CA10A.Consumer

@@ -1,0 +1,69 @@
+--- a/src/Kics/Lift.agda
++++ b/src/Kics/Lift.agda
+@@ -251,11 +251,38 @@
+ expand (con k as) = con k (raiseArgs 0 as ++ (vArg (var 0 []) ∷ []))
+ expand t          = t
+ 
++-- FAULT. `replace d e t`: `t` with the term `e` for its variable `d`, and one binder fewer.
++raiseBy : Nat → Term → Term
++raiseBy zero    t = t
++raiseBy (suc n) t = raise 0 (raiseBy n t)
++
++replace     : Nat → Term → Term → Term
++replaceArgs : Nat → Term → List (Arg Term) → List (Arg Term)
++replace d e (var x as)        = if x ≡ᵇ d then raiseBy d e else var (if x <ᵇ d then x else x ∸ 1) (replaceArgs d e as)
++replace d e (con k as)        = con k (replaceArgs d e as)
++replace d e (def f as)        = def f (replaceArgs d e as)
++replace d e (lam v (abs x t)) = lam v (abs x (replace (suc d) e t))
++replace d e t                 = t
++replaceArgs d e []             = []
++replaceArgs d e (arg i a ∷ as) = arg i (replace d e a) ∷ replaceArgs d e as
++
++-- A draw of its own for each read
++marked : Arg Term → Term → Term
++marked a (def f as) = def (quote fresh) (a ∷ vArg (def f as) ∷ [])
++marked a t          = t
++
++-- Two nested binds, both without their binder
++unshared : Term → Term
++unshared (def f (a ∷ b ∷ arg i e ∷ arg j (lam v (abs x (def g (c ∷ d ∷ arg k e′ ∷ arg _ (lam _ (abs _ t)) ∷ [])))) ∷ [])) =
++  if g ==ⁿ quote share then replace 0 (marked a e) (replace 0 (marked c e′) t)
++  else def f (a ∷ b ∷ arg i e ∷ arg j (lam v (abs x (def g (c ∷ d ∷ arg k e′ ∷ arg j (lam v (abs x t)) ∷ [])))) ∷ [])
++unshared t = t
++
+ -- Puts the lambda back, everywhere, before anything else looks at the term.
+ expandBinds     : Term → Term
+ expandBindsArgs : List (Arg Term) → List (Arg Term)
+ expandBinds (def f as) with f ==ⁿ quote share | expandBindsArgs as
+-... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ [])
++... | true  | a ∷ b ∷ e ∷ arg i (lam v t) ∷ [] = unshared (def f (a ∷ b ∷ e ∷ arg i (lam v t) ∷ []))
+ ... | true  | a ∷ b ∷ e ∷ arg i t ∷ []         = def f (a ∷ b ∷ e ∷ arg i (lam visible (abs "x" (expand t))) ∷ [])
+ ... | _     | as′                              = def f as′
+ expandBinds (con k as)        = con k (expandBindsArgs as)
+--- /dev/null
++++ b/clients/CA13F/RedrawnNested.agda
+@@ -0,0 +1,24 @@
++{-# OPTIONS --safe --cubical-compatible #-}
++
++-- Step CA13F, for a copy with the fault `redrawn-nested` only: agda/ca13f/replay.sh puts it there. It is accepted
++-- if BOTH translations of CA11H's queries hold the same mistake and the registry's own check
++-- passes: the terms are the handwritten wrong ones, and the programs first differ from the
++-- arithmetic where CA13F.Mistaken says.
++module CA13F.RedrawnNested where
++
++open import Kics.Base
++open import CA11H.Workload using (coin-links; change; redrawn)
++open import CA13F.Look
++open import CA13F.Reference using (change-seen; redrawn-seen)
++open import CA13F.Requests
++import CA13F.Wrong as Wrong
++
++_ : termFor coin-links change ≡ Wrong.all-redrawn
++_ = refl
++_ : termFor coin-links redrawn ≡ Wrong.all-redrawn
++_ = refl
++
++_ : first-apart exactly change-seen (account (programFor coin-links change)) 0 10 ≡ just (ask 0 0 1 1 , ((0 , 0) ∷ [] , true) , ([] , false))
++_ = refl
++_ : first-apart exactly redrawn-seen (account (programFor coin-links redrawn)) 0 10 ≡ just (ask 0 0 1 1 , ((0 , 0) ∷ [] , true) , ([] , false))
++_ = refl

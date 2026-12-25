@@ -1,0 +1,4 @@
+# Step REP25 (doc/TASK-LEAN-AFTER-554.md, REP25): a renaming of hidden names and the solver's label, and the controls.
+Cleap/Bridge/REP25Label.lean
+Cleap/Bridge/REP25Search.lean
+Cleap/Tests/REP25Rename.lean

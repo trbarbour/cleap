@@ -4,21 +4,17 @@ Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
-Keep [#478](doc/STREAMS.md#lean-after-476) and [#501](doc/STREAMS.md#independent-lean-work-during-ci)
-with their current owners, including CI fixes. Leave #524 with its validator owner.
-Fill spare slots from the [new Lean briefs](doc/TASK-LEAN-PARALLEL-501.md)
-under the [dispatch plan](doc/STREAMS.md#lean-work-alongside-501).
-Use their fixed landed baseline. No pending branch is a prerequisite.
-Coordinate timing and submissions across streams. I27, I29 and I30 are offline only.
-The new tasks change neither production nor the integration procedure.
-Keep CA11, CA12 and foundations PRs, CI fixes and review with their owners.
-Keep upstream drafts unsent. Dispatch unclaimed CA13A–I and CAF5 concurrently
-from the [Agda plan](doc/STREAMS.md#agda-work-from-the-landed-ca11-baseline).
-Use the [fixed #500 baseline and ownership rules](doc/TASK-AGDA-PARALLEL-502.md#start-now).
-No dependencies on pending work or siblings. Keep proofs compatible, trial
-shared changes on disposable copies and reserve exclusive timing slots per
-host across streams. Work locally while CI drains. The coordinator controls
-the submission queue, refreshes, later comparisons and inventory reconciliation.
+Keep existing Lean PRs, local assignments and CI repairs with their owners.
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-562)
+and [briefs](doc/TASK-LEAN-AFTER-562.md). Start unclaimed I38, M30 and
+REP26 locally. Stagger submissions and reserve exclusive timing slots.
+
+Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
+The CA14 and CA16 release checkpoint has cleared. Prioritise ready earlier
+work. Preserve CA15 dependencies and check local ownership. Offer unclaimed
+CA17A–C in up to three new local slots under the [Agda plan](doc/STREAMS.md#agda-after-the-shared-changes)
+and [handoff rules](doc/TASK-AGDA-ROUNDS.md#dispatch). The roots job is active.
+Include each study's own inventory. Coordinate submissions across streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
@@ -37,11 +33,16 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
    bring it up to date and resolve any conflicts. Record the resulting PR head.
 3. Require successful CI for that head integrated with the recorded base.
    Reuse a passing run for the same pair. A clean Git merge alone does not
-   establish that the combined Lean sources compile. Documentation-only PRs,
-   whose CI run skips the Lean jobs, need no refresh; they merge on review
-   once that short run reports `all green`.
+   establish that the combined Lean sources compile. Documentation-only PRs
+   also require the current base. Refresh without waiting for a build store
+   and require the short run’s `all green` verdict (CHECKS rule 5).
 4. Immediately before merging, check that both `main` and the PR head still
    match the recorded commits. If either changed, repeat from step 2.
    Coordinate with other writers so no other merge lands during this step.
 5. Confirm the merge before taking the next PR. If a PR needs more work,
    take it out of the queue and recheck it against current `main` when ready.
+
+Exception, a trial from 25 December 2026: the integrator may test and land up
+to four reviewed PRs together, at most ten times, and never Lean and Agda
+changes in one batch. Steps 2 to 5 hold for the batch as a whole. The rules
+and what ends the trial early are in `doc/CHECKS.md`, rule 5.
