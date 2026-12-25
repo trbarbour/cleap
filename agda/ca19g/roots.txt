@@ -1,0 +1,7 @@
+clients/CA19G/Index.agda
+clients/CA19G/Summary.agda
+clients/CA19G/Tools.agda
+clients/CA19G/Right.agda
+clients/CA19G/Payment.agda
+clients/CA19G/Program.agda
+clients/CA19G/Controls.agda
