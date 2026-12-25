@@ -6,6 +6,7 @@ module Kics.Runtime where
 
 open import Kics.Base
 open import Kics.Bag
+open import Kics.Outcome public
 
 -- A supply is a path. A choice made at supply `s` is identified by `s`, and the
 -- computations inside it are given `left s` and `right s`.
@@ -68,19 +69,9 @@ DerivationC (just true)  δ i l r v = Derivation δ r v
 DerivationC nothing      δ i l r v =
   Derivation ((i , false) ∷ δ) l v ⊎ Derivation ((i , true) ∷ δ) r v
 
-data Status : Set where
-  exhausted cut : Status
-
 both : Status → Status → Status
 both exhausted q = q
 both cut       _ = cut
-
-record Outcome (A : Set) : Set where
-  constructor outcome
-  field
-    answers : List A
-    status  : Status
-open Outcome public
 
 join : {A : Set} → Outcome A → Outcome A → Outcome A
 join (outcome xs p) (outcome ys q) = outcome (xs ++ ys) (both p q)
@@ -97,12 +88,6 @@ searchC (just true)  n       δ i l r = search n δ r
 searchC nothing      zero    δ i l r = outcome [] cut
 searchC nothing      (suc n) δ i l r =
   join (search n ((i , false) ∷ δ) l) (search n ((i , true) ∷ δ) r)
-
--- Defined by recursion rather than as an equation: matching on `cut ≡ exhausted`
--- would not compute under transport in Cubical Agda.
-Exhausted : Status → Set
-Exhausted exhausted = ⊤
-Exhausted cut       = ⊥
 
 both-exhausted : (p q : Status) → Exhausted (both p q) → Exhausted p × Exhausted q
 both-exhausted exhausted exhausted e = tt , tt
