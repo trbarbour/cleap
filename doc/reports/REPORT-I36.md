@@ -169,11 +169,36 @@ This is a finite enumeration, not a proof for every size. In every case exactly 
 
 | Rule of REPORT-I35 | What the replay says | Instead |
 | --- | --- | --- |
-| Stop when a change lands later than one at a time would have landed it | True in the first two batches with nothing failing, and in no later one, since by then the pilot is ahead. At 5% failures it is 9 changes of 73 | Compare the median of the batch's members, and stop when it is worse for two batches in a row |
+| Stop when a change lands later than one at a time would have landed it | True in the first two batches with nothing failing, and in no later one, since by then the pilot is ahead. At 5% failures it is 9 changes of 73 | Compare the queue's time for all batches so far, from the third on (5.1). First proposed: stop when the median of the members is worse for two batches in a row |
 | Two red batches out of ten | At 2% failures it stops a sound pilot in 18% of the cases, at 5% in 58%, at 10% in 91% | Keep. It stops too soon rather than too late, and the reversal is near 12% |
 | More than 3 minutes of the integrator's time for a further member | The gain goes between 3 and 5 minutes when 5% fail | Keep. This is the rule that matters most |
 
-The replacement in the first line is my proposal and wasn't simulated.
+The replacement in the first line wasn't simulated when I proposed it. It has been since, and it doesn't hold (5.1).
+
+### 5.1 The replacement, replayed (added after the pilot's tool landed with PR 587)
+
+**"Two worse medians in a row" would often end a sound pilot, so the pilot doesn't use it.** It sees only the batch's own members. A batch of two may land them later and still free the queue sooner for all that wait behind it. The rule in force compares the queue's time: from the third batch on, the pilot ends if all batches together took longer than their members would have one at a time, returned ones included.
+
+`stop.py` replays the day for the pilot that runs (four changes, never Lean with Agda, ten batches), with middle costs, 84 s around a run and 200 draws for each line. A pilot is sound if the whole day's median wait is no worse than one at a time in the same draw. Shares of pilots that a rule would end within ten batches:
+
+| Queue minutes for a further member | Failing | Sound pilots | Sound, ended by: two worse medians | queue time | two red batches | all rules in force | Slower, ended by: two worse medians | queue time |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0% | 200 | 0% | 0% | 0% | 0% | - | - |
+| 1 | 2% | 198 | 6% | 4% | 11% | 12% | 100% | 100% |
+| 1 | 5% | 186 | 15% | 16% | 41% | 44% | 64% | 100% |
+| 1 | 10% | 152 | 31% | 28% | 71% | 72% | 75% | 100% |
+| 3 | 0% | 200 | 94% | 0% | 0% | 0% | - | - |
+| 3 | 2% | 194 | 89% | 18% | 9% | 21% | 100% | 100% |
+| 3 | 5% | 151 | 88% | 36% | 28% | 44% | 100% | 98% |
+| 3 | 10% | 87 | 86% | 47% | 55% | 64% | 100% | 100% |
+| 5 | 0% | 200 | 100% | 18% | 0% | 100% | - | - |
+| 5 | 2% | 143 | 100% | 23% | 0% | 100% | 100% | 100% |
+| 5 | 5% | 81 | 100% | 44% | 6% | 100% | 100% | 100% |
+| 5 | 10% | 30 | 100% | 47% | 20% | 100% | 100% | 100% |
+
+- **All rules in force together** end every slower pilot in these draws. At 1 minute and 5% failures they also end 44% of the sound ones, nearly all by two red batches. That is caution, and an early end proves little against batches.
+- **At 5 minutes** the limit of 180 s for a further member ends every pilot, though without failures the day would still gain. Exactly 3 minutes is on that limit and counts as within it.
+- **What it can't say:** it is one day's queue, and the rule in force was chosen on these same draws. Few pilots are slower where little fails: 2 of 200 at 1 minute and 2%.
 
 ## 6. For Tim
 
@@ -195,8 +220,9 @@ It would need code in `scripts/integrate.py` and the two scripts that read landi
 ## 8. Commands
 
 ```
-scripts/i36/test_i36.py                   # 13 tests, five seconds
+scripts/i36/test_i36.py                   # 14 tests, five seconds
 scripts/i36/study.py [quick]              # every table, also those left out here: scripts/i36/tables.md; nine minutes
+scripts/i36/stop.py                       # section 5.1, 3 minutes
 scripts/i36/facts.py > scripts/i36/facts.json      # from the records and a full clone, a minute; needs lake
 scripts/i35/take_round.py 9f252971..4f38ff73 > scripts/i36/round-later.json                       # reads GitHub
 scripts/i36/take_costs.py scripts/i35/round-3.18.json scripts/i36/round-later.json > scripts/i36/costs.json   # reads GitHub
