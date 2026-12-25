@@ -1,0 +1,13 @@
+# Step CA19B. ../gate.py explains the kinds.
+core-root	clients/CA19B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19B/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA19B/Plan.agda	--safe --cubical-compatible
+core-root	clients/CA19B/Table.agda	--safe --cubical-compatible
+core-root	clients/CA19B/Told.agda	--safe --cubical-compatible
+core-root	clients/CA19B/Words.agda	--safe --cubical-compatible
+refused	test/refused/CA19B/DepthInAdvance.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19B/HiddenCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19B/LateFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19B/MergedAnswers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19B/PaddedRow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19B/SolverWithoutKeys.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

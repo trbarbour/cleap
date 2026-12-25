@@ -1,0 +1,16 @@
+# Step M44 (doc/TASK-LEAN-AFTER-625.md): one unknown taken out of many requests, outside the build. `run.sh` says how to use it.
+name = "M44Measure"
+defaultTargets = ["m44"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m44"
+root = "Measure"

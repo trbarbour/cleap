@@ -1,0 +1,11 @@
+# Step CA19C. ../gate.py explains the kinds.
+core-root	clients/CA19C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19C/Linked.agda	--safe --cubical-compatible
+core-root	clients/CA19C/Noted.agda	--safe --cubical-compatible
+core-root	clients/CA19C/Positions.agda	--safe --cubical-compatible
+core-root	clients/CA19C/Resumed.agda	--safe --cubical-compatible
+refused	test/refused/CA19C/CutAsComplete.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19C/ForgottenStart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19C/OneForAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19C/OutcomeAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19C/PutBehind.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
