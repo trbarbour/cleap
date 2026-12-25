@@ -401,7 +401,7 @@ Left to CI: the Lean suite, which runs because files under `scripts/` are new. C
 
 ## Appendix: plan for a hosted rehearsal
 
-Not carried out. It needs Tim's separate decision.
+Carried out on 25 December, after Tim chose it: [REPORT-I35-REHEARSAL](REPORT-I35-REHEARSAL.md). The plan as it was:
 
 **Place.** A new public repository under the same personal account, since the owner's kind decides which rules exist. A few text files, one workflow whose only required job is `all green`, sleeping 60 seconds. The protection of 3.1, copied and compared field by field. No code, secret or name of CLeaP.
 

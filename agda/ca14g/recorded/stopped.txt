@@ -1,0 +1,5 @@
+dchv 3 40 43 0 1 100 | no answer: stopped at 20 s or 4g
+kchv 3 40 0 0 1 100 | enough 1 0, 6.0 ms
+kcfv 40 0 0 0 1 100 | no answer: stopped at 20 s or 4g
+bcfv 40 0 0 0 1 100 | no answer: stopped at 20 s or 4g
+dcfv 40 0 40 0 1 100 | enough 32 32, 5.1 ms
