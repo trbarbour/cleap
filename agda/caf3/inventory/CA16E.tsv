@@ -1,0 +1,18 @@
+# Step CA16E. ../gate.py explains the kinds.
+core-root	clients/CA16E/Agree.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Expected.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Further.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Interpret.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Mistaken.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Regression.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Rename.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Rotated.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Shared.agda	--safe --cubical-compatible
+core-root	clients/CA16E/Tests.agda	--safe --cubical-compatible
+refused	test/refused/CA16E/BoundRenamed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16E/DrawnTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16E/OlderNotLifted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16E/OrderForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16E/OtherDirection.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA16E/VariablesMerged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

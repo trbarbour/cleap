@@ -53,6 +53,9 @@ jobs:
           key: ${{ steps.keys.outputs.main }}none
           restore-keys: ${{ steps.keys.outputs.main }}
 
+      - name: Try failed downloads again
+        run: bash scripts/patient-downloads.sh
+
       - name: Install Lean
         uses: leanprover/lean-action@v1
         with:
