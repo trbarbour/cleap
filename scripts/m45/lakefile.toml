@@ -1,0 +1,16 @@
+# Step M45 (doc/TASK-LEAN-AFTER-625.md): the search through the cases on many requests, outside the build. `run.sh` says how to use it.
+name = "M45Measure"
+defaultTargets = ["m45"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m45"
+root = "Measure"

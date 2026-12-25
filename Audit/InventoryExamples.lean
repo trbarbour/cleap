@@ -285,6 +285,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M37Tests, "step M37: a claim about one remainder, periods and remainders that are refused, a changed request, and a class with results"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
     (`Cleap.Bridge.M3Tests, "the tests of step M3 (F1-F5, T1-T6, registration, rollback, client view)"),
+    (`Cleap.Bridge.M45Lazy, "an experiment that no rule uses: the cases of the remainders searched one after another, with evidence for every case where there is no solution (step M45)"),
+    (`Cleap.Bridge.M45Tests, "step M45: an exclusion from four cases, a case deleted, doubled or moved, an early point, limits just before the end, products of cases that are never made"),
     (`Cleap.Bridge.M4Client, "the client of step M4: a result that varies with the public input"),
     (`Cleap.Bridge.M4Tests, "the tests of step M4 (H1-H4, T1-T8, the mutant, agreement, registration, rollback)"),
     (`Cleap.Bridge.M5Client, "the client of step M5: a sum of two private numbers"),
