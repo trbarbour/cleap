@@ -234,6 +234,9 @@ import Cleap.Bridge.M24Tests
 import Cleap.Bridge.M25Box
 import Cleap.Bridge.M25Client
 import Cleap.Bridge.M25Tests
+import Cleap.Bridge.M26Answer
+import Cleap.Bridge.M26Boxes
+import Cleap.Bridge.M26Tests
 import Cleap.Bridge.M27Both
 import Cleap.Bridge.M27Tests
 import Cleap.Bridge.M2Client

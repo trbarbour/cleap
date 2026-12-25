@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 python3 scripts/i35/test_batch.py
 python3 scripts/i35/test_landing.py
+python3 scripts/i35/test_rehearse.py
 python3 scripts/i35/perf.py
 if [ "${1:-}" = "--round" ]; then
   python3 scripts/i35/replay.py

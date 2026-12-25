@@ -15,6 +15,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 3. CA11F's program is `CA11F.Program`, under `clients/`, since the audit looks for safe modules there | `agda/caf5/migrate.py move` of step CAF5, at `08727da` | `ca11f/resume.py check` and `support`; two controls below |
 | 4. The waiting `join` can be chosen: `CA11J.Engines` names an engine by store and `join`, and `reference` is the list with the strict `join` | Tim's decision on REPORT-CA10J, section 7; `doc/REVIEW-AGDA-DURING-502.md`, section 3 | `CA11J.Certified`: one result, one certificate and a map that keeps derivations, for all engines; `test/refused/CA11J/OtherOccurrence`; `ca11j/engines.py` |
 | 5. CA11C's store with compressed paths can be chosen too. The plain trie stays for comparison | Tim's choice of 24 December | The theorems of `CA11J.Certified` for it; `CA11J.Compressed`; `CA11J.Controls`; `ca11j/engines.py` |
+| 6. One rule for a call with any number of arguments: `Link.Spine`, which `Link.Derive` uses for every call | REPORT-CA12F, section 8 | `Coverage`, whose translations are all derived with it; CA12F's `Cases`, `Faults`, `arity.py` |
+| 6. The shared examples have a call with three arguments (`slots`, `slotted`) and a binding inside a binding that reads the outer or the inner variable (`outerOfTwo`, `innerOfTwo`), and bindings of plain parameters (`rebound`), each with a source term written by hand in `Agreement` | REPORT-CA12F, section 8; REPORT-CA12H, section 8; CA13F (#549) | `ca12f/faults.sh`, `ca12h/replay.sh faults`: faults that the library's evidence accepted are refused there |
 
 ## Decisions, and what was rejected
 
@@ -32,11 +34,21 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 
 **The runtime's `join` stays as it is.** `agda/ca11b/2-join.patch` would make it wait for everyone. The review asks to defer that until Tim has accepted the memory that it can take (REPORT-CA11B: 67 MB against 34 on a full binary tree, when all answers are read before the status). A choice by name gives a client the early first answer now, and nothing changes for the others. To roll back, a client names `reference`, or the step's directory is removed.
 
+**Tim has since decided that it stays strict**, "so long as we know it is safe" (24 December, 23:49 UTC). The evidence is in REPORT-CA11J, section 4, with `CA11J.Deep` and `ca11j/deep.py`.
+
 **An engine is a value, and not a parameter of the library.** A client can then choose at run time, and one theorem covers all choices. `Search.Programs` doesn't take an engine, so CA8's clients keep the search that they had.
 
 **The types can't say which `join` waits.** All are equal by `refl`. `ca11j/engines.py` compares what is allocated until the first answer with what the whole run's status needs.
 
 **The compressed store has a reader of its own.** The certificate in `CA11J.Certified` is carried along an equation of outcomes, so it says nothing of how this search went. `CA11J.Compressed` reads a position by the walk that the search itself made, with its own store at each choice, and proves that both readers agree. The squares of CA11D (more fuel, the other order) follow for it. The proof is that of `CA11D.Operational` with the other store. I didn't make one proof for both: the two searches are separate recursive functions, so a common one would take each of their equations as a premise.
+
+**The rule for calls is a module of its own.** CA12F proposed to put it into `Link.Places`. It needs the arithmetic of positions, which no reader of the other rules needs. `Link.Places` keeps its rules for none, one and two arguments: handwritten translations use them, and `Link.Spine` proves that they are its first three cases.
+
+**The core proof reaches one module more.** `Search.Consumer` reaches the examples' translations, and so `Link.Spine`. It is in the verified core, and `agda/expected/core-imports.txt` names it.
+
+**CA12F's macro and its refusal are gone.** `derive-any` was a copy of `derive` with the new case, and `LibraryArity` recorded that `derive` stopped at two arguments. `CA12F.Spine` hands the library's names on.
+
+**CA12E's quiet rules stay where they are.** On a copy, a call of `slots` whose arguments are calls of `less`, `weigh` and `below`, with the translations that CA12E derives, is proved by `derive`. The other way round, a step that calls a function of three arguments, CA12E's producer still refuses, since it has its own case for arguments. That belongs to adopting the quiet rules, which its report proposes as a change of its own.
 
 **The class of a module is what its step says, and not what it would pass.** `gate.py propose` calls each safe module core. Fourteen are support by their own reports, and most of these would pass as core too. They read requests, print or count for a measurement. As support they can't come to be under a proof.
 
@@ -67,3 +79,22 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 5 | `ca11j/engines.py` | 1,719 runs on seven names for six engines. First answer of `triangle 128` with compressed paths: 76.27 MB when strict, 0.13 when waiting |
 | 5, after [the review through #553](../REVIEW-AGDA-THROUGH-553.md), section 2 | `CA11J.Controls`: to the list and back, on a cut run that has found answers twice, with either `join` | Accepted. With the wrong copy named, Agda refuses it: UnequalTerms |
 | 5 | `check.sh`, all seven parts; `gate.py check`; `ca11j/frozen.py` | All passed. The probe covers 14 strict engines, which are as strict as before |
+| 6 | `Coverage`, `Agreement` and CA12F's modules, on change 5 merged with CA12E, CA12F and CA12H | Accepted |
+| 6 | `ca12f/faults.sh` | Both faults accepted by replay, refused in `Coverage` at `slotted` |
+| 6 | `ca12f/arity.py` | The counts of its formula at arities 1 to 16, with the library's `derive` |
+| 6 | CA13F's fault `inlined` (at `21aac6d5`) on a copy | Accepted by replay, refused in `Agreement` at `rebound`. The whole check of #500 accepted it |
+| 6 | `ca12h/replay.sh` | All four faults as recorded: both shifted uses are accepted by replay and refused in `Agreement` |
+| 6 | `check.sh`, all seven parts, in four runs | Passed |
+| 6 | `gate.py check`, with lines for CA12E, CA12F, CA12H and `Link.Spine` | Passed: 153 core roots, 17 support roots, 224 modules reached |
+| 6 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. Their records of imports name `Link.Spine` for each root that reaches `Link.Derive` |
+| 6, merged with CA13F (#549) | `ca13f/replay.sh` | All nine parts as expected, on the changed shared examples |
+| 6, merged with CA13I (#537) | `ca13i/cache.py record` | Passed. Its `closure.txt` has four lines more, `Kics.Outcome` for each root, since change 2 landed after it |
+| 6, on Tim's condition of 24 December that the strict `join` is safe | `ca11j/deep.py` | 52 requests. Paths of 10^4 choices with the list and 10^6 with the trie; at most 64 MB of stack. The one run that stops is the first answer of a full tree with 2^40 answers and the strict `join` |
+| 7 | `gate.py check` on main at `8165e175` with changes 2 to 6 and lines for CA12A, B, C, D, G, I and CA13B, C, D, E, G, H, I | One finding: `CA13B.Controls`, which is core, imports `CA11C.Workloads`, listed as support. 225 core roots and 22 support roots, 301 modules reached |
+| 7 | `CA11C.Workloads` is core now | It was support only because no proof used it (REPORT-CA11C), and it meets the core's rules. The next full audit passed: 226 core roots, 21 support roots, 301 modules |
+| 7 | `check.sh roots` with an empty comparison base, and with one that doesn't exist | Exit 2, no verdict |
+| 7 | `change_routes.py --self-test` | Passed. A change of the inventory alone runs the Agda jobs |
+| 7 | Lines for CA13A and CA13F. CA13F's five probes are now part of their faults' patches | No kind fits them: they are safe modules that hold only on a copy with a fault. The gate's rules are unchanged. `ca13f/replay.sh`: all nine parts as expected |
+| 7 | `gate.py check` on main with CA13A and CA13F, and all changes to here | Passed: 244 core roots, 22 support roots, 320 modules reached |
+| 7, its first run on GitHub | Part `roots` ended with 2, no verdict: the collector's toolchain didn't build | `agda/caf2/` and `agda/caf3/toolchain.nix` told GHC to write to `/build`, which exists only in Nix's sandbox. Nix falls back to building without one where it may not make it, which I take to be the case on GitHub's machines. With the sandbox switched off and `/build` blocked, the two programs fail here as well. They write to `$NIX_BUILD_TOP` now, and build in both ways |
+| 7 | `gate.py` prints the end of what a failed collector said | The run above quoted only its last line, which didn't name the cause |

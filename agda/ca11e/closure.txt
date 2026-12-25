@@ -127,6 +127,7 @@ Triangle Link.OneWay
 Triangle Link.Places
 Triangle Link.Read
 Triangle Link.Reify
+Triangle Link.Spine
 Triangle Link.Statement
 Triangle Link.States
 Triangle Link.Translate

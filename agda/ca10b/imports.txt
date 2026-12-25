@@ -127,6 +127,7 @@ CA10B.Examples Link.OneWay
 CA10B.Examples Link.Places
 CA10B.Examples Link.Read
 CA10B.Examples Link.Reify
+CA10B.Examples Link.Spine
 CA10B.Examples Link.Statement
 CA10B.Examples Link.States
 CA10B.Examples Link.Translate
@@ -182,6 +183,7 @@ CA10B.Controls Link.OneWay
 CA10B.Controls Link.Places
 CA10B.Controls Link.Read
 CA10B.Controls Link.Reify
+CA10B.Controls Link.Spine
 CA10B.Controls Link.Statement
 CA10B.Controls Link.States
 CA10B.Controls Link.Translate
