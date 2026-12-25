@@ -1,6 +1,6 @@
 # Report: step CA17C (keep what waits, then change once to restarting)
 
-25 December 2026 · Claude for Timothy Barbour · Brief [CA17C](https://github.com/trbarbour/cleap/blob/main/doc/TASK-AGDA-ROUNDS.md#ca17c) · Trace [`doc/trace/CA17C.md`](../trace/CA17C.md) · Base `8aa4ec4` · Sources [`agda/clients/CA17C/`](../../agda/clients/CA17C), [`agda/test/refused/CA17C/`](../../agda/test/refused/CA17C), [`agda/ca17c/`](../../agda/ca17c)
+25 December 2026 · Claude for Timothy Barbour · Brief [CA17C](../TASK-AGDA-ROUNDS.md#ca17c) · Trace [`doc/trace/CA17C.md`](../trace/CA17C.md) · Base `8aa4ec4` · Sources [`agda/clients/CA17C/`](../../agda/clients/CA17C), [`agda/test/refused/CA17C/`](../../agda/test/refused/CA17C), [`agda/ca17c/`](../../agda/ca17c)
 
 ## 1. Answer
 
