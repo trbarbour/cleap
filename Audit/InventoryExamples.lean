@@ -270,6 +270,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M31Query, "step M31: a written system of guards and its term have the same results, proved for every system"),
     (`Cleap.Bridge.M31Table, "step M31: the 562 requests of set E with one piece of evidence each, and the theorem that 110 have a result and 452 none"),
     (`Cleap.Bridge.M31Tests, "step M31: a small mixed part, and missing, repeated, swapped, foreign and mutated lines refused"),
+    (`Cleap.Bridge.M32Cache, "an experiment that no rule uses: a bounded cache of the checked rules of step M28, whose hits are licensed by the rows of the request (step M32)"),
+    (`Cleap.Bridge.M32Tests, "step M32: hits and misses of the cache, a changed guard, other keys, and the limits on the period and on the entries"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
     (`Cleap.Bridge.M3Tests, "the tests of step M3 (F1-F5, T1-T6, registration, rollback, client view)"),
     (`Cleap.Bridge.M4Client, "the client of step M4: a result that varies with the public input"),
