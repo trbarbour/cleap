@@ -1,0 +1,23 @@
+ok      a push of two commits whose last changes a document still runs the Agda job: lean=true agda=true
+ok      recovery with a full clone and the commit named: exit 1: clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      push of two commits: the first removes an entry, the last changes a document: HEAD^1 gives 0, the whole change 1
+          clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      the same in one commit: HEAD^1 gives 1, the whole change 1
+          clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      twin: the first commit gives a reason: HEAD^1 gives 0, the whole change 0
+ok      push of two commits: the second puts back what the first removes: HEAD^1 gives 1, the whole change 0
+ok      pull request of two such commits, as GitHub's test merge: HEAD^1 gives 1, the whole change 1
+          clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      push of the merge of that pull request: HEAD^1 gives 1, the whole change 1
+          clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      push after which the earlier commit is on no branch: HEAD^1 gives 0, the whole change 1
+          clients/CA9A/Labels.agda went from 'core-root | --safe --cubical-compatible' to 'absent', and no line that this change adds in caf3/changes/ says why
+ok      push whose earlier commit can't be had: HEAD^1 gives 0, the whole change 2
+          the comparison with the base: git rev-parse --verify: fatal: Needed a single revision
+ok      push that names no earlier commit: HEAD^1 gives 0, the whole change 2
+          the comparison with the base: git rev-parse --verify: fatal: Needed a single revision
+ok      push of a new branch: HEAD^1 gives 0, the whole change 2
+          the comparison with the base: git rev-parse --verify: fatal: Needed a single revision
+ok      a pull request's test merge without its parents: HEAD^1 gives 2, the whole change 2
+          the comparison with the base: git rev-parse --verify: fatal: Needed a single revision
+history: 13 of 13 as expected

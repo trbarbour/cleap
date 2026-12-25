@@ -3,7 +3,7 @@
 -- Step CA11F, the measured program, as a function from a request to what is printed.
 -- A request is `<engine><member><demand> <n> <fuel> <quota>`:
 --
---   engine  s the runtime's `search`   w the same with CA10C's waiting join   (both ignore the quota)
+--   engine  s CA11B's strict reference   w the same with CA10C's waiting join   (both ignore the quota)
 --           m the machine, in slices of `quota` transitions until it is drained
 --   member  b `left-deep n`, whose search has the most pending   e `barren n`, without an answer   or one of those of CA10J.Program: t triangle, i independent, u `upTo n`, d three choices after n calls, ...
 --   demand  v status, how many answers there are, and their sum
@@ -22,6 +22,7 @@ open import Asking using (number; last; showValue; _&_)
 open import CA10C.Postponed using (postponed)
 open import CA10F.Program using (totals; showStatus)
 open import CA10J.Program using (Work; work; works)
+open import CA11B.Strict using (strict)
 open import CA11F.Machine
 open import Agda.Builtin.Char using (Char)
 open import Agda.Builtin.Nat using (_<_)
@@ -116,7 +117,7 @@ machine 't' τ q σ = trace τ q many σ
 machine _   τ q σ = "not a request\n"
 
 perform : Char → Char → Work → Nat → Nat → String
-perform 's' d (work τ t) fuel q       = searching d τ (search fuel [] t)
+perform 's' d (work τ t) fuel q       = searching d τ (strict fuel [] t)
 perform 'w' d (work τ t) fuel q       = searching d τ (postponed fuel [] t)
 perform 'm' d (work τ t) fuel (suc q) = machine d τ (suc q) (start fuel [] t)
 perform _   _ _          _    _       = "not a request\n"
