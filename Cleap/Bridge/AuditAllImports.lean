@@ -258,6 +258,8 @@ import Cleap.Bridge.M34Split
 import Cleap.Bridge.M34Tests
 import Cleap.Bridge.M35Chain
 import Cleap.Bridge.M35Tests
+import Cleap.Bridge.M36Even
+import Cleap.Bridge.M36Tests
 import Cleap.Bridge.M37One
 import Cleap.Bridge.M37Tests
 import Cleap.Bridge.M3Client
