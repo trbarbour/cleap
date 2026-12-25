@@ -121,4 +121,4 @@ Nobody can tell from outside which kind of tree a query has. That is the reason 
 - `nix-shell agda/toolchain.nix --run 'python3 agda/ca14g/run.py check'`, and `measure 7 raw.csv`, `memory`, `stopped`, `fault`. Each takes one to three minutes.
 - The audit: `agda/caf2/run.sh roots $(cat agda/ca14g/roots.txt)`.
 - The audit gate's inventory of these files: `agda/caf3/inventory/CA14G.tsv` (`python3 agda/caf3/gate.py inventory` finds nothing against them).
-- The study's whole check: `agda/scripts/check.sh` (passed on these sources).
+- The study's whole check: `agda/scripts/check.sh` (passed on base `8165e17`; CI runs it on the current main).
