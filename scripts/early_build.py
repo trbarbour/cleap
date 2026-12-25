@@ -117,6 +117,12 @@ def unpack(archive: Path, name: str, into: Path) -> None:
         raise ValueError("an empty store")
 
 
+def answered(f: Fetch) -> bool:
+    """A finished look-up says what it found: a run, or why there is none. `race` may read a note at any moment, and it takes
+    a look-up without a run for "none"."""
+    return f.lookup_s is None or f.run is not None or f.failed or bool(f.why)
+
+
 def fetch(find: list[str], download: Callable[[str, Path], None], d: Path) -> Fetch:
     """`find`: the command that prints what scripts/store-artifact.py find-early does, line by line."""
     d.mkdir(parents=True)
@@ -124,6 +130,7 @@ def fetch(find: list[str], download: Callable[[str, Path], None], d: Path) -> Fe
     seen = Fetch()
 
     def note(new: Fetch) -> Fetch:
+        assert answered(new), new
         write_whole(d / STATUS, json.dumps(asdict(new)))
         return new
     note(seen)
@@ -143,10 +150,10 @@ def fetch(find: list[str], download: Callable[[str, Path], None], d: Path) -> Fe
                 if key == "waiting":
                     seen = note(replace(seen, run=int(value), lookup_s=since()))
         took = since()
-        seen = note(replace(seen, lookup_s=took) if seen.lookup_s is None else replace(seen, wait_s=took))
+        seen = replace(seen, lookup_s=took) if seen.lookup_s is None else replace(seen, wait_s=took)
         if said.get("found") != "true":
-            return note(replace(seen, run=None, why=said.get("reason", "the search failed")))
-        seen = note(replace(seen, run=int(said["run"]), why=said["reason"]))
+            return note(replace(seen, run=None, why=said.get("reason") or "the search failed"))
+        seen = note(replace(seen, run=int(said["run"]), why=said["reason"]))     # in one note with the time: see `answered`
         archive = d / "archive"
         download(said["artifact"], archive)
         seen = note(replace(seen, fetch_s=since(), mb=archive.stat().st_size >> 20))
@@ -379,6 +386,8 @@ def self_test() -> int:
         t = one(0.5, finder(0, False, found=False))
         assert (t.outcome, t.fetch.why) == ("none", "none for this tree") and "none for this tree" in summary(t)
         assert one(0.1, None).outcome == "none", "main's run has no fetch"
+        assert answered(Fetch()) and answered(Fetch(run=7, lookup_s=0.4)) and answered(Fetch(lookup_s=0.4, why="none for this tree"))
+        assert not answered(Fetch(lookup_s=0.4)), "the note that a build ending just then took for none (PR 542's first run)"
         for k in range(6):                  # it arrives as the build ends: one of the two, whole
             t = one(0.3, finder(0.15 + 0.04 * k, False))
             assert t.outcome in ("used", "late") and t.status == 0, t

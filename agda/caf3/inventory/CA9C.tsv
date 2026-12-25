@@ -1,6 +1,7 @@
 # Step CA9C. ../gate.py explains the kinds.
 core-root	clients/CA9C/Bridge.agda	--safe --cubical-compatible
 core-root	clients/CA9C/Cases.agda	--safe --cubical-compatible
+core	clients/CA9C/Lists.agda	--safe --cubical-compatible
 core-root	clients/CA9C/Observers.agda	--safe --cubical-compatible
 core	clients/CA9C/Pairs.agda	--safe --cubical-compatible
 core-root	clients/CA9C/Partial.agda	--safe --cubical-compatible

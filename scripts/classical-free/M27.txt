@@ -1,0 +1,2 @@
+# Step M27 (doc/TASK-LEAN-AFTER-526.md): the choice of the next unknown together with the scans, and why an end without a sum is final.
+Cleap/Bridge/M27Both.lean

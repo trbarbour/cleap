@@ -1,0 +1,10 @@
+pp.oneline := true: another reason: twice, current
+pp.maxSteps := 0: another reason: twice, current
+synthInstance.maxSize := 0: REFUSED NOW: List.filter, honest, current, renamed, current
+maxRecDepth := 1: REFUSED NOW: List.filter, honest, current, honest, fixed, renamed, current, renamed, fixed
+pp.all := true: another reason: twice, current
+pp.exprSizes := true: another reason: twice, current
+maxHeartbeats := 1: another reason: twice, current
+pp.raw := true: another reason: twice, current
+pp.explicit := true: another reason: twice, current
+701 options, 302 values tried, 475 options that are not tried, 9 values with another answer
