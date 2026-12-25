@@ -10,7 +10,8 @@ covers agda/clients/CA11J and agda/test/refused/CA11J only.
 3. No proof is compiled into the client.
 4. The search by rounds gives each client what it asks for, in the order of its rounds, by an account that sorts the answers by
    price and makes no search. It finds an answer beside trees of 2^40 leaves that only fail.
-5. A request by rounds makes each transition once, whichever part of its result the client uses. GHC counts them.
+5. A request by rounds makes each transition once, whichever part of its result the client uses. GHC counts them, in a build
+   without its optimiser, which can merge two searches and so hide a client that asks for both.
 6. A stream gives what the engines give, with each store. It gives its first answer early, and a client reads all answers of a
    large triangle, and then the status, in little memory.
 Needs `agda` of the study's pin on the PATH, and works on a copy.
@@ -159,13 +160,15 @@ def transitions(program: Path, request: str) -> tuple[str, int]:
 
 
 def work(program: Path) -> None:
-    """Results and types are the same however often a search is run, and a bound on bytes holds for one workload. This counts."""
+    """Results and types are the same however often a search is run, and a bound on bytes holds for one workload. This counts,
+    exactly. The last two clients are wrong on purpose. The number for each is how often Agda copies the search into it."""
     p = 10
     once = 2 ** (p + 1) - 1           # every node of a complete tree of height p, by hand
-    for demand, what, want in (("r", "answers and session", "0 ; cut\n"), ("f", "answers alone", "cut 0\n"), ("l", "session alone", "cut\n"), ("w", "both, not opaque", "cut 0\n")):
+    for demand, what, want, times in (("r", "answers and session", "0 ; cut\n", 1), ("f", "answers alone", "cut 0\n", 1), ("l", "session alone", "cut\n", 1),
+                                       ("w", "both, not opaque", "cut 0\n", 3), ("n", "both, named in a let", "cut 0\n", 2)):
         output, count = transitions(program, f"byh{demand} {p} 0 1 {PLENTY} 1")
-        if output != want or (count < 2 * once if demand == "w" else count != once):
-            fail(f"a client that uses {what}: prints {output[:300]!r}, with {count} transitions; the search has {once}")
+        if output != want or count != times * once:
+            fail(f"a client that uses {what}: prints {output[:300]!r}, with {count} transitions; {times * once} are expected")
         print(f"one request, {what}: {count} transitions, and the search has {once}")
 
 
@@ -208,7 +211,7 @@ def main() -> None:
         check(root / "out" / "Main")
         joins(root / "out" / "Main")
         rounds(root / "out" / "Main")
-        done = subprocess.run(["agda", "--compile", f"--compile-dir={root / 'counted'}", "--ghc-flag=-rtsopts", "--ghc-flag=-prof", "--ghc-flag=-fprof-auto-top", "Main.agda"],
+        done = subprocess.run(["agda", "--compile", f"--compile-dir={root / 'counted'}", "--ghc-flag=-rtsopts", "--ghc-flag=-O0", "--ghc-flag=-prof", "--ghc-flag=-fprof-auto-top", "Main.agda"],
                               cwd=root / "ca11j", capture_output=True, text=True)
         if done.returncode != 0:
             fail(f"the driver is not compiled for profiling: {done.stdout[-3000:]}{done.stderr}")

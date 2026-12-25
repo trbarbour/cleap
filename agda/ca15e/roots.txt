@@ -1,0 +1,6 @@
+clients/CA15E/Assignments.agda
+clients/CA15E/Prune.agda
+clients/CA15E/Sound.agda
+clients/CA15E/Settled.agda
+clients/CA15E/Source.agda
+clients/CA15E/Controls.agda

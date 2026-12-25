@@ -64,6 +64,8 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 
 **`more` is opaque.** Without that, a client's `with more r s` ran the search three times when compiled: once for the answers and once for each field of the session. `serve` and `given` hand each result to a function, since a name in a `where` is computed again at each use. The alternative, a rule that clients must not use `with` here, can't be checked.
 
+**The count of the work is made at `-O0`** (CA17F). At `-O` GHC can merge two searches, so a client that asks for both passes or fails by chance. The build at `-O0` counts what Agda wrote. The bound on bytes is still checked in the usual build.
+
 **The stream takes a store and no `join`.** Nothing is joined in it. So a client can't name a combination that means nothing.
 
 **One walk for all stores, and one proof.** `Walk` has the store's two operations as parameters. The other way, a copy of the walk for each store as the engines have it, would need a proof for each.
@@ -126,3 +128,5 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 9 | `ca11j/engines.py` | 3,244 runs on ten names, streams included, print what an account without a search expects. First answer of `triangle 128` with 0.13 MB allocated, with each store. Live data as in REPORT-CA11J, section 7 |
 | 9, a first version of its last part | The answers of `triangle 256` were counted and not read | 43 MB live with the stream, 39 and 45 with the engines. The part now reads every number, as CA13A's measurement did |
 | 9, merged with the last form of change 8 | `ca11j/engines.py` | All six parts passed |
+| 8, after CA17F | `ca11j/engines.py`, part 5 at `-O0`, with exact numbers | 2,047 for the three right clients. 6,141 for the one without `opaque`, 4,094 for the one that names the result in a `let`. All other parts passed |
+| 8, after CA17F | The same with the earlier flags | It fails, as it should: the client with a `let` shows 2,047, so the earlier count could not see it |

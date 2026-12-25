@@ -1,0 +1,13 @@
+# Step CA15D. ../gate.py explains the kinds.
+core-root	clients/CA15D/Answer.agda	--safe --cubical-compatible
+core-root	clients/CA15D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA15D/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA15D/Listed.agda	--safe --cubical-compatible
+core-root	clients/CA15D/Rows.agda	--safe --cubical-compatible
+refused	test/refused/CA15D/CapturedName.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15D/DroppedCompletion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15D/GiversUnknown.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15D/HiddenTooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15D/IndependentBits.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15D/SelectedWitness.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA15D/StoppedIsNoVerdict.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
