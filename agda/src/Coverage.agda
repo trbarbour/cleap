@@ -26,9 +26,11 @@ againᵗ : TranslatesFor links again
 againᵗ = derive written links again
 otherᵗ : TranslatesFor links other
 otherᵗ = derive written links other
+slotsᵗ : TranslatesFor links slots
+slotsᵗ = derive written links slots
 
 known : Certificates
-known = (quote oneᴱ , quote oneᵗ) ∷ (quote againᴱ , quote againᵗ) ∷ (quote otherᴱ , quote otherᵗ) ∷ written
+known = (quote slotsᴱ , quote slotsᵗ) ∷ (quote oneᴱ , quote oneᵗ) ∷ (quote againᴱ , quote againᵗ) ∷ (quote otherᴱ , quote otherᵗ) ∷ written
 
 coverage : Covered links
 coverage =
@@ -76,4 +78,9 @@ coverage =
   , quote sharedTwice by both-ways sharedTwiceᵗ (equal refl)
   , quote ranked by both-ways rankedᵗ (equal refl)
   , quote rankedLast by translated rankedLastᵗ
+  , quote slots by translated slotsᵗ
+  , quote slotted by both-ways (derive known links slotted) (equal refl)
+  , quote outerOfTwo by both-ways (derive known links outerOfTwo) (equal refl)
+  , quote innerOfTwo by both-ways (derive known links innerOfTwo) (equal refl)
+  , quote rebound by translated (derive known links rebound)
   , tt

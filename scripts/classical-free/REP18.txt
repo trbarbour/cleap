@@ -1,0 +1,5 @@
+# Step REP18 (doc/TASK-LEAN-PARALLEL-501.md): what must be observed of a piece with one free shared bit.
+Cleap/Bridge/REP18Envs.lean
+Cleap/Bridge/REP18Fresh.lean
+Cleap/Bridge/REP18Pack.lean
+Cleap/Tests/REP18Open.lean

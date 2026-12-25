@@ -1,0 +1,2 @@
+# Step M24 (doc/TASK-LEAN-PARALLEL-501.md): the sums that are seen before the elimination ends, and their proofs.
+Cleap/Bridge/M24Early.lean
