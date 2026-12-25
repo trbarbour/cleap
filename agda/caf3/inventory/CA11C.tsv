@@ -1,0 +1,17 @@
+# Step CA11C. ../gate.py explains the kinds.
+driver	ca11c/Main.agda	--cubical-compatible	the stores and joins of step CA11C as a program
+library	ca11c/ca11c.agda-lib	name: cleap-agda-ca11c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA11C/Agreement.agda	--safe --cubical-compatible
+core-root	clients/CA11C/Compressed.agda	--safe --cubical-compatible
+core-root	clients/CA11C/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA11C/Count.agda	--safe --cubical-compatible	a search that counts its steps, for ca11c/run.py
+core-root	clients/CA11C/Deep.agda	--safe --cubical-compatible
+core-root	clients/CA11C/Joined.agda	--safe --cubical-compatible
+core-root	clients/CA11C/Size.agda	--safe --cubical-compatible
+core-root	clients/CA11C/Store.agda	--safe --cubical-compatible
+support-root	clients/CA11C/Workloads.agda	--safe --cubical-compatible	handwritten trees that ca11c/run.py measures
+refused	test/refused/CA11C/CrossedSuccessor.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11C/ForgottenPrefix.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11C/InsideLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11C/LeakingSibling.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA11C/ReplacedLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
