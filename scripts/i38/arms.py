@@ -2,7 +2,7 @@
 """Step I38: the two ways to a pruned store, side by side, and their comparison by content.
 
 Arm "a" is today's: `lake build --wfail -o LIST`, then prune-lake-cache.py. Arm "b" is the candidate: `lake build --wfail`,
-then live_set.py. Each has a tree and a store of its own; stores are copied, never linked. A run is one CI build job: an
+then lake_live.py. Each has a tree and a store of its own; stores are copied, never linked. A run is one CI build job: an
 empty build directory, the build (raced against an early store if one is given), and only if it is green the pruning.
 """
 from __future__ import annotations
@@ -19,9 +19,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal
 
-import live_set
-
 SCRIPTS: Final = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SCRIPTS))
+import lake_live  # noqa: E402
 ArmName = Literal["a", "b"]
 ARMS: Final[tuple[ArmName, ArmName]] = ("a", "b")
 
@@ -60,7 +60,7 @@ def run(arm: ArmName, tree: Path, store: Path, work: Path, early: Path | None = 
     if arm == "a":
         command += ["-o", str(listed)]
     else:
-        live_set.begin(token, outputs)
+        lake_live.begin(token, outputs)
     if early is not None:
         command = [sys.executable, str(SCRIPTS / "early_build.py"), "race", "--early", str(early), "--store", str(store), "--", *command]
     began = time.monotonic()
@@ -72,13 +72,13 @@ def run(arm: ArmName, tree: Path, store: Path, work: Path, early: Path | None = 
     if process.returncode == 0:
         began = time.monotonic()
         if arm == "b":
-            listed.write_text(live_set.render(live_set.collect(token, outputs, process.returncode)), encoding="utf-8")
+            listed.write_text(lake_live.render(lake_live.collect(token, outputs, process.returncode)), encoding="utf-8")
         seconds["collect"] = time.monotonic() - began
         began = time.monotonic()
         if arm == "a":
             subprocess.run([sys.executable, str(SCRIPTS / "prune-lake-cache.py"), str(store), str(listed)], check=True, stdout=subprocess.DEVNULL)
         else:
-            live_set.prune(store, live_set.parse(listed.read_text(encoding="utf-8")))
+            lake_live.prune(store, lake_live.parse(listed.read_text(encoding="utf-8")))
         seconds["prune"] = time.monotonic() - began
     return Outcome(process.returncode, built(text), seconds, listed.stat().st_size if listed.exists() else 0, text)
 
@@ -131,5 +131,5 @@ def consume(tree: Path, store: Path) -> tuple[int, str]:
     return r.returncode, r.stdout
 
 
-def records(store: Path) -> dict[str, live_set.Json]:
+def records(store: Path) -> dict[str, lake_live.Json]:
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in store.glob("outputs/*/*.json")}

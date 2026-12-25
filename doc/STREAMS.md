@@ -6,8 +6,8 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-562) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [CA17 search clients](#agda-after-the-shared-changes) from a fixed landed tree. Keep earlier owners and CA15 dependencies. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-588) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Cubical Agda (CA) | [CA15A and CA18](#agda-after-ca17) from landed #621. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -23,13 +23,17 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Lean after #588
+
+Read the [review through #624](REVIEW-LEAN-AFTER-588.md) and [eight independent briefs](TASK-LEAN-AFTER-588.md). Check local ownership before dispatch. Start M33, M34 and REP28 first. M35–37 and REP29–30 can use spare slots on the same fixed tree. Stagger submissions and reserve exclusive timing slots. Leave existing CI fixes and the pilot with their owners. The I38 rollout recommendation needs Tim’s decision and a separate measurement window. This supersedes earlier Lean start instructions.
+
 ## Lean after #562
 
-Read the [Lean review through #587](REVIEW-LEAN-AFTER-562.md) and [task briefs](TASK-LEAN-AFTER-562.md). Check unpublished assignments first, especially REP24–25 and M29. Start I38 (offline comparison of the I37 optimisation), M30 and REP26 locally. I39, M31, REP27 and I40 are independent reserves. M32 waits for #581. Keep current repairs with their owners and stagger submissions. No change to CI, queue policy or production defaults. This supersedes earlier Lean dispatch instructions.
+Read the [Lean review through #587](REVIEW-LEAN-AFTER-562.md) and [task briefs](TASK-LEAN-AFTER-562.md). These assignments have reports. Use [current dispatch](#lean-after-588) and retain the existing owners.
 
 ## Lean after #554
 
-Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-LEAN-AFTER-554.md). Use [current dispatch](#lean-after-562) for follow-ups.
+Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-LEAN-AFTER-554.md). Use [current dispatch](#lean-after-588) for follow-ups.
 
 ## I35 bounded batching
 
@@ -123,6 +127,15 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 - Use the paths in the brief. Each owner supplies their own per-module records, examples, classical-free list and required imports. Keep edits to common inventory, registration and test entry points additive. The integrator resolves overlaps on the selected branch, regenerates affected records and verifies the combined tree. Leave shared design documents and other threads' tests to the coordinator.
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
+
+## Agda after CA17
+
+Read the [review through #621](REVIEW-AGDA-THROUGH-621.md) and [current dispatch rules](TASK-AGDA-CA18.md#dispatch). Earlier Agda dispatch tables below are historical. CA14C has landed and passed scope review. Check ownership first, including work already delivered through groups. Reconcile CA17E with #586. Preserve existing assignments. Use up to four Agda slots total, starting locally and staggering integration.
+
+| Priority | Work |
+| --- | --- |
+| First available | [CA15A](TASK-AGDA-CLP.md#ca15a) actual solver readout, [CA18A](TASK-AGDA-CA18.md#ca18a) labelled prefixes, [B](TASK-AGDA-CA18.md#ca18b) generated hints, [C](TASK-AGDA-CA18.md#ca18c) residual regions |
+| Refill | [D](TASK-AGDA-CA18.md#ca18d) repeated draws, [E](TASK-AGDA-CA18.md#ca18e) cached bands, [F](TASK-AGDA-CA18.md#ca18f) interruptible compressed stores, [G](TASK-AGDA-CA18.md#ca18g) sustained width, [H](TASK-AGDA-CA18.md#ca18h) counting fibres |
 
 ## Agda after the shared changes
 
@@ -302,6 +315,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA18 | [Connecting the Agda studies](#agda-after-ca17) from #621. |
 | CA17 | [Search clients and rounds](#agda-after-the-shared-changes) after CA14G. |
 | CA16 and CAF6 | [Six independent investigations](#agda-work-alongside-ca14) on the landed CA13 results. |
 | CA15 | [Constraint solver investigations](#constraint-logic-programming-in-agda) in reserve. |
