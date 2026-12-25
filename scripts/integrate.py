@@ -88,6 +88,13 @@ from integration_record import Receipt   # the record of a change, and the pure 
 CODEX_LOGIN: Final = "chatgpt-codex-connector[bot]"
 REQUIRED_CHECK: Final = "all green"
 BATCH_PREFIX: Final = "claude/batch-"   # the branch of a batch of the pilot (scripts/batch_pilot.py); never a change of its own
+BATCH_BRANCH: Final = re.compile(re.escape(BATCH_PREFIX) + r"[0-9a-f]{16}")   # with the candidate's key
+
+
+def is_batch_branch(ref: str) -> bool:
+    """Whether the pilot made this branch. A person's or thread's branch may begin alike (`claude/batch-of-two`, PR 655,
+    which the pilot closed twice and `look` left out of the queue), so the key must be there, whole."""
+    return BATCH_BRANCH.fullmatch(ref) is not None
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1121,7 +1128,7 @@ class Queue:
         every = gh_pages(f"repos/{self.repo}/pulls?state=open")
         open_prs = {int(p["number"]) for p in every}   # a draft or a fork's can still be what another waits for
         prs = [p for p in every if p["base"]["ref"] == "main" and not p.get("draft") and in_this_repository(self.repo, p)
-               and not str(p["head"]["ref"]).startswith(BATCH_PREFIX)]
+               and not is_batch_branch(str(p["head"]["ref"]))]
         if prs:
             git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main",
                 *(f"refs/pull/{p['number']}/head" for p in prs))

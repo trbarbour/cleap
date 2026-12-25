@@ -160,7 +160,7 @@ class Site:
         return p
 
     def within(self, commit: str) -> set[int]:
-        return {n for n, p in self.pulls.items() if not p.ref.startswith(integrate.BATCH_PREFIX) and integrate.ancestor_local(p.head, commit)}
+        return {n for n, p in self.pulls.items() if not integrate.is_batch_branch(p.ref) and integrate.ancestor_local(p.head, commit)}
 
     def green(self, run: int) -> bool:
         commit, attempt = self.runs[run]
@@ -252,7 +252,7 @@ class Line_(integrate.Queue):
         integrate.git("fetch", "-q", "origin", "main")
         out = []
         for n, p in self.site.pulls.items():
-            if p.state == "open" and not p.ref.startswith(integrate.BATCH_PREFIX):
+            if p.state == "open" and not integrate.is_batch_branch(p.ref):
                 self.seen.setdefault(n, integrate.Seen(p.head, None, (), ())).head = p.head
                 hidden = bool(self.site.merges) and (n in self.unready or self.dark > 0)
                 out.append(record.Waiting(n, None) if hidden else record.Waiting(n, self.anew.get(n, START + timedelta(minutes=n)), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
@@ -388,7 +388,13 @@ def test_landings() -> None:
         assert code == 1 and "[3]" in err, err
         assert tested(journal) == [(1, 2, 3, 4), (1, 2), (3, 4), (3,), (4,)]
         assert {n for n, p in site.pulls.items() if p.merge and n <= 4} == {1, 2, 4}
-        assert not [p for p in site.pulls.values() if p.state == "open" and p.ref.startswith(integrate.BATCH_PREFIX)], "what was given up is closed"
+        assert not [p for p in site.pulls.values() if p.state == "open" and integrate.is_batch_branch(p.ref)], "what was given up is closed"
+        # A branch whose name only begins like a batch's is somebody's own: it stays open (PR 655 didn't).
+        site.git("push", "-q", "origin", "HEAD:refs/heads/claude/batch-of-two")
+        own = site.open("claude/batch-of-two", "a change")
+        pilot.GitHub(q).tidy()
+        assert own.state == "open"
+        own.state = "closed"
         [m] = pilot.measured(journal)
         assert m.red and m.tests == 5
         assert go(q, journal, [3])[0] == 1 and len(tested(journal)) == 5, "a restart doesn't try the same head again"
