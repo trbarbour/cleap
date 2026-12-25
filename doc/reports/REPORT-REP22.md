@@ -93,4 +93,6 @@ Effective settings: Lean 4.36.0 and the options of `lakefile.toml` (`autoImplici
 
 The first `lake test` rejected one control, because deciding that two lists are permutations uses `Classical.choice`. The control now gives the permutation explicitly, and `reordered` uses no axiom. The figures above are from the run after that.
 
+All of these passed again on the merge with main `c316fc63`, with 2144 jobs, 41,421 declarations, 41,953 pairs in 906 modules, and 967 modules in the inventory.
+
 Left to CI: the self-tests of the integration scripts and `mypy`. This step doesn't change those scripts.

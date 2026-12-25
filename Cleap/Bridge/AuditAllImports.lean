@@ -530,8 +530,8 @@ import Cleap.Tests.REP16Needed
 import Cleap.Tests.REP17Constructor
 import Cleap.Tests.REP18Open
 import Cleap.Tests.REP19Label
-import Cleap.Tests.REP22Alias
 import Cleap.Tests.REP20Mix
+import Cleap.Tests.REP22Alias
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP3Boundary
