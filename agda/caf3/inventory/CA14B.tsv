@@ -1,0 +1,12 @@
+# Step CA14B. ../gate.py explains the kinds.
+driver	ca14b/Main.agda	--cubical-compatible	which parts of a tree a compiled run looks at; what ca14b/demand.py runs
+library	ca14b/ca14b.agda-lib	name: cleap-agda-ca14b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA14B/Client.agda	--safe --cubical-compatible
+core-root	clients/CA14B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA14B/Correct.agda	--safe --cubical-compatible
+core-root	clients/CA14B/Loop.agda	--safe --cubical-compatible
+core-root	clients/CA14B/Policy.agda	--safe --cubical-compatible
+refused	test/refused/CA14B/AbsenceAtCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14B/PolicyTakesState.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14B/StopIsNotCompletion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA14B/ZeroQuota.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
