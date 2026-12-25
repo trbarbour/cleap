@@ -1,6 +1,6 @@
 # Report: step CA11J (the shared Agda changes, and what is left to decide)
 
-24 and 25 December 2026 · Claude for Timothy Barbour · Sources: [the brief of the joint review](../TASK-AGDA-AFTER-474.md), [the review through #488](../REVIEW-AGDA-THROUGH-488.md), [the review through #553](../REVIEW-AGDA-THROUGH-553.md) · Trace [CA11J](../trace/CA11J.md) · Sources [`agda/clients/CA11J/`](../../agda/clients/CA11J)
+24 and 25 December 2026 · Claude for Timothy Barbour · Sources: [the brief of the joint review](../TASK-AGDA-AFTER-474.md), [the review through #488](../REVIEW-AGDA-THROUGH-488.md), [the review through #553](../REVIEW-AGDA-THROUGH-553.md), [the review after #564](../REVIEW-AGDA-AFTER-564.md) · Trace [CA11J](../trace/CA11J.md) · Sources [`agda/clients/CA11J/`](../../agda/clients/CA11J)
 
 ## 1. Answer
 
@@ -73,7 +73,13 @@ A fault that the generator and the source reader make alike can only be found by
 
 ## 6. The search by rounds
 
-**How a client uses it.** `by-rounds first t` opens a session. `more k quota s` returns the next `k` answers and the session that is left. There are fewer answers if nothing is left, or if the search has made `quota` transitions. `state-of` says `exhausted` when the client has every answer, and `cut` otherwise. With `first` at 0 the cheapest answers come first. With a high limit the order is depth first. The step from one limit to the next is always one.
+**How a client uses it.** `by-rounds first t` opens a session. `more (k answers-within quota) s` returns the next `k` answers and the session that is left. There are fewer answers if nothing is left, or if the search has made `quota` transitions. With `first` at 0 the cheapest answers come first. With a high limit the order is depth first. The step from one limit to the next is always one.
+
+**Three numbers, three meanings.** The first limit sets the order, `k` is a number of answers, and the quota is a number of transitions. None of them is a time. With a quota of 0 a request does nothing, however often it is made.
+
+**`exhausted` and `cut`.** `exhausted` means that no subtree is left, so the client has every answer. `cut` means only that a subtree is left. It may hold nothing but failures, so a client can have every answer and still read `cut`. One more request then finds out. `CA11J.RoundsControls.complete-but-cut` is an example with a single answer.
+
+**Which sessions this is about.** A session that began with `by-rounds` and went from one request to the next. The fields of `Session` are public, so a client can also build one, or go back to an old one. Such a session is well typed, and nothing is proved about it.
 
 **What is proved**, in `CA11J.RoundsCertified`, for every linked program, every first limit and any list of requests:
 
@@ -86,7 +92,7 @@ A fault that the generator and the source reader make alike can only be found by
 
 **It isn't an `Engine`.** Engines are proved to return one list, and this search doesn't. An engine's fuel says how deep it may go. A quota says how long it may work. If both were one type, a client could give the one for the other.
 
-**A cost that the types didn't show.** In the first version a compiled client ran each request three times. Agda unfolds what stands in a `with`, and a record becomes its fields there, so the search was copied to each place that used a part of the result. All results were right. The count of comparisons on `triangle 96` was exactly three times that of the depth-first search. `more` is now opaque, so Agda can't unfold it, and `ca11j/engines.py` fails if a request allocates more than 600 bytes for each transition (473 now, 1,113 before). **Any search that returns a record can meet this**, so measure a compiled client and not only the search.
+**A cost that the types didn't show.** In the first version a compiled client ran each request three times. Agda unfolds what stands in a `with`, and a record becomes its fields there, so the search was copied to each place that used a part of the result. All results were right. The count of comparisons on `triangle 96` was exactly three times that of the depth-first search. `more` is now opaque, so Agda can't unfold it, and `ca11j/engines.py` now counts the transitions of the compiled program with GHC's profiler. A request that needs 2,047 makes 2,047, whether its client uses the answers, the session or both. The same client with a copy of `more` that isn't opaque makes 6,141. The limit of 600 bytes for each transition (473 now, 1,113 before) stays as an alarm on one workload. **Any search that returns a record can meet this**, so measure a compiled client and not only the search.
 
 ## 7. Limits
 
@@ -95,4 +101,7 @@ A fault that the generator and the source reader make alike can only be found by
 - The types can't say which `join` waits, since all are equal by `refl`. `ca11j/engines.py` and `ca11j/frozen.py` compare what is allocated.
 - A call inside a derived recursion step still takes at most two arguments (CA12E). Adopting its rules is a change of its own.
 - The search by rounds keeps its decisions in the runtime's list. CA14G hasn't tried it with compressed paths, where many waiting subtrees could cost much more memory.
-- That a compiled request does no more work than its transitions is measured on two shapes, and not proved.
+- That a compiled request does no more work than its transitions is counted on one shape and measured on another, and not proved.
+- A new round counts as one transition, however many subtrees wait. So a quota doesn't bound the time of a request. The review of 25 December proposes to make this step interruptible, as a trial (CA17B).
+- The order of the answers by rounds has controls and an account in `ca11j/engines.py`, and no theorem yet. CA17A studies the exact law.
+- Before the search by rounds is used outside the study, hide the constructor of `Session`, or give a session together with a checked history, as the review advises. In the study it stays public, so that the proofs and controls can name a state.

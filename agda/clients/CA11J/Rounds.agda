@@ -22,7 +22,8 @@ open import CA14G.Machine using (Item; item; Waiting; onto; module Keep)
 
 -- What a client holds between two requests: the subtrees of this round that are still to
 -- be searched, and those that wait for the next. No answer is in it, so none can be
--- forgotten there.
+-- forgotten there. Its fields are public: what is proved is about sessions that begin with
+-- `by-rounds` and go from one request to the next, and not about any that a client makes up.
 record Session (A : Set) : Set where
   constructor session
   field
@@ -43,18 +44,29 @@ resumed (session ps ws) = Keep.search′ zero (Keep.state [] ps ws)
 paused : {A : Set} → Keep.Search A → List A × Session A
 paused (Keep.search′ _ (Keep.state vs ps ws)) = onto vs [] , session ps ws
 
--- The next `k` answers. There are fewer if nothing is left, or if the search has made
--- `quota` transitions; a new round counts as one of them.
+-- What a client asks for. The two numbers bound different things, so each has a name. The
+-- search stops at whichever comes first. Neither is a time, and with 0 as the quota no
+-- request gets anywhere. A new round counts as one transition, however much waits for it.
+infix 6 _answers-within_
+record Request : Set where
+  constructor _answers-within_
+  field
+    wanted : Nat          -- answers, at most
+    quota  : Nat          -- transitions of the search, at most
+
+-- The next answers. There are fewer than wanted if nothing is left or the quota is spent.
 --
 -- It is opaque for the sake of the compiled program. Agda unfolds what stands in a `with`,
--- and a record becomes its fields there. A client that wrote `with more k quota s` had the
+-- and a record becomes its fields there. A client that wrote `with more r s` had the
 -- search run once for the answers, and once for each field of the session that is left.
 -- The results were right. A proof that has to look inside says `unfolding more`.
 opaque
-  more : {A : Set} (k quota : Nat) → Session A → List A × Session A
-  more k quota s = paused (Keep.ask by-one k quota (resumed s))
+  more : {A : Set} → Request → Session A → List A × Session A
+  more (k answers-within quota) s = paused (Keep.ask by-one k quota (resumed s))
 
--- `exhausted`: the client has every answer. `cut`: a subtree is left, with answers or not.
+-- `exhausted`: no subtree is left, so a client that threaded its session from `by-rounds`
+-- has every answer. `cut`: a subtree is left. It may hold only failures, so a client can
+-- have every answer and still read `cut`: CA11J.RoundsControls.complete-but-cut.
 state-of : {A : Set} → Session A → Status
 state-of (session [] []) = exhausted
 state-of (session _  _)  = cut
@@ -62,16 +74,16 @@ state-of (session _  _)  = cut
 -- Several requests, one after the other: all that they gave, in order. Each result goes to
 -- a function as its argument, and not to a name in a `where`: such a name is a function of
 -- its own in the compiled program, and each use would run the search again.
-serve : {A : Set} → List (Nat × Nat) → Session A → List A × Session A
-serve-on : {A : Set} → List (Nat × Nat) → List A × Session A → List A × Session A
-serve []                 s = [] , s
-serve ((k , quota) ∷ rs) s = serve-on rs (more k quota s)
+serve : {A : Set} → List Request → Session A → List A × Session A
+serve-on : {A : Set} → List Request → List A × Session A → List A × Session A
+serve []       s = [] , s
+serve (r ∷ rs) s = serve-on rs (more r s)
 serve-on rs (vs , s) = before vs (serve rs s)
   where
   before : {A : Set} → List A → List A × Session A → List A × Session A
   before vs (ws , s) = (vs ++ ws) , s
 
-given : {A : Set} → List (Nat × Nat) → Session A → Outcome A
+given : {A : Set} → List Request → Session A → Outcome A
 given rs s = whole (serve rs s)
   where
   whole : {A : Set} → List A × Session A → Outcome A

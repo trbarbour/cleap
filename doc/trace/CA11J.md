@@ -57,7 +57,11 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 
 **A session holds no answers and no step.** CA14G's state has both. In a session the step is one, by `by-one`, and what was found has been handed over. So a client can't change the step half way, or stop with an answer still inside.
 
-**`more` is opaque.** Without that, a client's `with more k quota s` ran the search three times when compiled: once for the answers and once for each field of the session. `serve` and `given` hand each result to a function, since a name in a `where` is computed again at each use. The alternative, a rule that clients must not use `with` here, can't be checked.
+**A request names its two numbers** ([review after #564](../REVIEW-AGDA-AFTER-564.md), section 4). `more 1 0` did nothing, and the call didn't show why. `1 answers-within 0` does. Two types of their own, one for each number, would add conversions and tell a reader no more.
+
+**`Session` stays public in the study.** The same review proposes to hide it, or to add a checked history, for wider use. That is among the limits in REPORT-CA11J, and not done here: `RoundsCertified` and the controls speak about states.
+
+**`more` is opaque.** Without that, a client's `with more r s` ran the search three times when compiled: once for the answers and once for each field of the session. `serve` and `given` hand each result to a function, since a name in a `where` is computed again at each use. The alternative, a rule that clients must not use `with` here, can't be checked.
 
 ## What was run
 
@@ -109,3 +113,5 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 8, first version | `ca11j/engines.py`, and GHC's profile of `triangle 96` | All results right, but 57,617,520 steps of comparing identifiers against 19,205,840 of the reference: each request ran three times |
 | 8 | `ca11j/engines.py` | 1,719 runs of the engines as before. 563 runs by rounds gave what an account without a search expects. An answer of price 16 beside trees of 2^40 leaves: 158 ms, 473 bytes for each transition |
 | 8 | Four faults put into a copy of `CA11J.Rounds`, one at a time | All noticed: a growing step, `exhausted` said too early, answers in the wrong order, and `more` no longer opaque (1,113 bytes) |
+| 8, after the review of #584 | `CA11J.RoundsControls`: `idle`, `complete-but-cut`, `seen-to-be-complete` | Accepted. A quota of 0 leaves the session as it was, and a client with the only answer still reads `cut` |
+| 8, after the review of #584 | `ca11j/engines.py`, new part 5: GHC counts the transitions of one request | 2,047 for a client of the answers, of the session, and of both, as the tree has. 6,141 with a copy of `more` that isn't opaque. The other parts as before |
