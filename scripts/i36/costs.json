@@ -1,0 +1,2440 @@
+{
+ "landings": [
+  {
+   "pr": 474,
+   "own": {
+    "scripts": 29.0,
+    "changes": 6.0,
+    "agda (generator)": 149.0,
+    "agda (collision)": 132.0,
+    "agda (modules)": 473.0,
+    "agda (clients)": 215.0,
+    "agda (routes)": 279.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "agda (collision)": 164.0,
+    "agda (clients)": 164.0,
+    "agda (routes)": 243.0,
+    "agda (modules)": 352.0,
+    "agda (generator)": 159.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 475,
+   "own": {
+    "changes": 8.0,
+    "scripts": 28.0,
+    "all green": 7.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 7.0,
+    "build": 138.0,
+    "imports": 76.0,
+    "audit": 112.0,
+    "self-test (c)": 189.0,
+    "self-test (b)": 230.0,
+    "self-test (a)": 269.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 476,
+   "own": {
+    "changes": 4.0,
+    "scripts": 26.0,
+    "all green": 8.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 30.0,
+    "build": 145.0,
+    "self-test (b)": 183.0,
+    "audit": 130.0,
+    "self-test (a)": 328.0,
+    "imports": 79.0,
+    "self-test (c)": 237.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 478,
+   "own": {
+    "scripts": 26.0,
+    "changes": 8.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "build": 140.0,
+    "imports": 66.0,
+    "self-test (a)": 286.0,
+    "audit": 109.0,
+    "self-test (b)": 165.0,
+    "self-test (c)": 243.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 477,
+   "own": {
+    "scripts": 27.0,
+    "changes": 8.0,
+    "all green": 7.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 7.0,
+    "build": 131.0,
+    "audit": 124.0,
+    "self-test (b)": 177.0,
+    "self-test (c)": 200.0,
+    "self-test (a)": 298.0,
+    "imports": 81.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 479,
+   "own": {
+    "changes": 5.0,
+    "scripts": 26.0,
+    "build": 111.0,
+    "agda (clients)": 207.0,
+    "agda (studies1)": 320.0,
+    "agda (modules)": 349.0,
+    "agda (routes)": 333.0,
+    "agda (generator)": 145.0,
+    "agda (studies2)": 334.0,
+    "agda (collision)": 160.0,
+    "imports": 72.0,
+    "self-test (c)": 232.0,
+    "audit": 124.0,
+    "self-test (a)": 328.0,
+    "self-test (b)": 202.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 9.0,
+    "scripts": 26.0,
+    "build": 138.0,
+    "agda (studies1)": 299.0,
+    "agda (routes)": 244.0,
+    "agda (collision)": 163.0,
+    "agda (studies2)": 272.0,
+    "agda (generator)": 160.0,
+    "agda (modules)": 406.0,
+    "agda (clients)": 219.0,
+    "self-test (c)": 209.0,
+    "imports": 96.0,
+    "audit": 123.0,
+    "self-test (a)": 237.0,
+    "self-test (b)": 177.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 481,
+   "own": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 5.0,
+    "build": 144.0,
+    "audit": 91.0,
+    "self-test (a)": 277.0,
+    "self-test (b)": 186.0,
+    "imports": 93.0,
+    "self-test (c)": 215.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 483,
+   "own": {
+    "changes": 6.0,
+    "scripts": 27.0,
+    "build": 228.0,
+    "imports": 74.0,
+    "self-test (b)": 236.0,
+    "self-test (c)": 226.0,
+    "self-test (a)": 232.0,
+    "audit": 124.0,
+    "all green": 7.0
+   },
+   "push": {
+    "scripts": 31.0,
+    "changes": 5.0,
+    "build": 262.0,
+    "imports": 62.0,
+    "audit": 117.0,
+    "self-test (a)": 293.0,
+    "self-test (b)": 209.0,
+    "self-test (c)": 253.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 482,
+   "own": {
+    "scripts": 27.0,
+    "changes": 5.0,
+    "build": 223.0,
+    "self-test (a)": 318.0,
+    "audit": 106.0,
+    "self-test (c)": 181.0,
+    "self-test (b)": 317.0,
+    "imports": 83.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 28.0,
+    "build": 192.0,
+    "audit": 120.0,
+    "imports": 76.0,
+    "self-test (b)": 227.0,
+    "self-test (a)": 294.0,
+    "self-test (c)": 214.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 480,
+   "own": {
+    "scripts": 30.0,
+    "changes": 7.0,
+    "agda (generator)": 170.0,
+    "agda (clients)": 199.0,
+    "agda (routes)": 342.0,
+    "agda (collision)": 130.0,
+    "agda (modules)": 317.0,
+    "agda (studies2)": 296.0,
+    "agda (studies1)": 262.0,
+    "all green": 8.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 5.0,
+    "agda (clients)": 219.0,
+    "agda (studies2)": 338.0,
+    "agda (studies1)": 283.0,
+    "agda (modules)": 320.0,
+    "agda (collision)": 155.0,
+    "agda (generator)": 139.0,
+    "agda (routes)": 305.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 485,
+   "own": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "agda (collision)": 143.0,
+    "agda (clients)": 214.0,
+    "agda (modules)": 312.0,
+    "agda (routes)": 349.0,
+    "agda (generator)": 184.0,
+    "agda (studies2)": 343.0,
+    "agda (studies1)": 296.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 7.0,
+    "agda (clients)": 218.0,
+    "agda (studies2)": 257.0,
+    "agda (generator)": 155.0,
+    "agda (collision)": 148.0,
+    "agda (modules)": 363.0,
+    "agda (routes)": 306.0,
+    "agda (studies1)": 279.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 486,
+   "own": {
+    "scripts": 28.0,
+    "changes": 5.0,
+    "agda (clients)": 217.0,
+    "agda (routes)": 240.0,
+    "agda (collision)": 165.0,
+    "agda (modules)": 395.0,
+    "agda (studies1)": 304.0,
+    "agda (studies2)": 339.0,
+    "agda (generator)": 161.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 5.0,
+    "agda (studies1)": 270.0,
+    "agda (modules)": 293.0,
+    "agda (clients)": 174.0,
+    "agda (generator)": 128.0,
+    "agda (studies2)": 308.0,
+    "agda (collision)": 151.0,
+    "agda (routes)": 240.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 488,
+   "own": {
+    "changes": 5.0,
+    "scripts": 29.0,
+    "agda (studies1)": 301.0,
+    "agda (generator)": 125.0,
+    "agda (clients)": 224.0,
+    "agda (collision)": 157.0,
+    "agda (modules)": 382.0,
+    "agda (studies2)": 300.0,
+    "agda (routes)": 345.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 29.0,
+    "agda (studies2)": 362.0,
+    "agda (studies1)": 332.0,
+    "agda (clients)": 195.0,
+    "agda (generator)": 131.0,
+    "agda (modules)": 306.0,
+    "agda (collision)": 145.0,
+    "agda (routes)": 294.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 501,
+   "own": {
+    "scripts": 30.0,
+    "changes": 9.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 7.0,
+    "build": 114.0,
+    "audit": 112.0,
+    "imports": 77.0,
+    "self-test (c)": 209.0,
+    "self-test (a)": 333.0,
+    "self-test (b)": 208.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 502,
+   "own": {
+    "scripts": 30.0,
+    "changes": 8.0,
+    "all green": 7.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 26.0,
+    "build": 105.0,
+    "audit": 112.0,
+    "imports": 71.0,
+    "self-test (c)": 238.0,
+    "self-test (b)": 212.0,
+    "self-test (a)": 239.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 487,
+   "own": {
+    "changes": 6.0,
+    "scripts": 26.0,
+    "build": 260.0,
+    "audit": 100.0,
+    "imports": 67.0,
+    "self-test (b)": 199.0,
+    "self-test (c)": 247.0,
+    "self-test (a)": 307.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 5.0,
+    "build": 232.0,
+    "audit": 111.0,
+    "imports": 80.0,
+    "self-test (c)": 177.0,
+    "self-test (b)": 180.0,
+    "self-test (a)": 288.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 484,
+   "own": {
+    "changes": 7.0,
+    "scripts": 25.0,
+    "build": 149.0,
+    "imports": 78.0,
+    "audit": 110.0,
+    "self-test (a)": 341.0,
+    "self-test (c)": 210.0,
+    "self-test (b)": 215.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 24.0,
+    "changes": 5.0,
+    "build": 108.0,
+    "audit": 126.0,
+    "imports": 89.0,
+    "self-test (b)": 205.0,
+    "self-test (a)": 344.0,
+    "self-test (c)": 185.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 504,
+   "own": {
+    "changes": 5.0,
+    "scripts": 28.0,
+    "agda (generator)": 160.0,
+    "build": 158.0,
+    "agda (routes)": 351.0,
+    "agda (collision)": 153.0,
+    "agda (modules)": 304.0,
+    "agda (studies1)": 386.0,
+    "agda (clients)": 213.0,
+    "agda (studies2)": 309.0,
+    "imports": 83.0,
+    "self-test (a)": 144.0,
+    "audit": 160.0,
+    "self-test (b)": 174.0,
+    "self-test (d)": 179.0,
+    "self-test (c)": 169.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 30.0,
+    "build": 152.0,
+    "agda (generator)": 146.0,
+    "agda (studies2)": 278.0,
+    "agda (studies1)": 385.0,
+    "agda (collision)": 129.0,
+    "agda (clients)": 184.0,
+    "agda (modules)": 359.0,
+    "agda (routes)": 256.0,
+    "audit": 113.0,
+    "imports": 75.0,
+    "self-test (b)": 155.0,
+    "self-test (c)": 177.0,
+    "self-test (d)": 173.0,
+    "self-test (a)": 154.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 491,
+   "own": {
+    "scripts": 26.0,
+    "changes": 7.0,
+    "agda (generator)": 146.0,
+    "agda (modules)": 304.0,
+    "agda (studies1)": 271.0,
+    "agda (clients)": 191.0,
+    "agda (routes)": 275.0,
+    "agda (collision)": 128.0,
+    "agda (studies2)": 320.0,
+    "all green": 7.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 7.0,
+    "agda (studies2)": 359.0,
+    "agda (studies1)": 345.0,
+    "agda (collision)": 130.0,
+    "agda (clients)": 187.0,
+    "agda (modules)": 358.0,
+    "agda (generator)": 127.0,
+    "agda (routes)": 258.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 489,
+   "own": {
+    "scripts": 27.0,
+    "changes": 8.0,
+    "build": 271.0,
+    "audit": 116.0,
+    "imports": 93.0,
+    "self-test (a)": 269.0,
+    "self-test (c)": 224.0,
+    "self-test (b)": 179.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "build": 248.0,
+    "imports": 95.0,
+    "self-test (a)": 162.0,
+    "self-test (c)": 183.0,
+    "audit": 89.0,
+    "self-test (d)": 209.0,
+    "self-test (b)": 185.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 490,
+   "own": {
+    "changes": 6.0,
+    "scripts": 27.0,
+    "build": 443.0,
+    "audit": 112.0,
+    "imports": 105.0,
+    "self-test (a)": 309.0,
+    "self-test (c)": 223.0,
+    "self-test (b)": 214.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "build": 418.0,
+    "audit": 102.0,
+    "imports": 77.0,
+    "self-test (d)": 149.0,
+    "self-test (b)": 254.0,
+    "self-test (c)": 211.0,
+    "self-test (a)": 190.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 493,
+   "own": {
+    "scripts": 25.0,
+    "changes": 5.0,
+    "agda (generator)": 163.0,
+    "agda (routes)": 250.0,
+    "agda (studies2)": 372.0,
+    "agda (modules)": 391.0,
+    "agda (collision)": 151.0,
+    "agda (clients)": 160.0,
+    "agda (studies1)": 324.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 26.0,
+    "agda (collision)": 123.0,
+    "agda (clients)": 198.0,
+    "agda (generator)": 162.0,
+    "agda (studies2)": 257.0,
+    "agda (modules)": 367.0,
+    "agda (studies1)": 266.0,
+    "agda (routes)": 342.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 495,
+   "own": {
+    "changes": 4.0,
+    "scripts": 29.0,
+    "agda (modules)": 395.0,
+    "agda (collision)": 156.0,
+    "agda (routes)": 331.0,
+    "agda (generator)": 159.0,
+    "agda (clients)": 188.0,
+    "agda (studies1)": 295.0,
+    "agda (studies2)": 351.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 6.0,
+    "scripts": 26.0,
+    "agda (studies1)": 350.0,
+    "agda (modules)": 312.0,
+    "agda (collision)": 150.0,
+    "agda (clients)": 222.0,
+    "agda (routes)": 307.0,
+    "agda (generator)": 166.0,
+    "agda (studies2)": 350.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 496,
+   "own": {
+    "scripts": 30.0,
+    "changes": 7.0,
+    "agda (studies2)": 282.0,
+    "agda (generator)": 162.0,
+    "agda (collision)": 127.0,
+    "agda (routes)": 245.0,
+    "agda (modules)": 310.0,
+    "agda (studies1)": 323.0,
+    "agda (clients)": 211.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 31.0,
+    "changes": 7.0,
+    "agda (studies2)": 310.0,
+    "agda (modules)": 379.0,
+    "agda (clients)": 210.0,
+    "agda (studies1)": 405.0,
+    "agda (generator)": 163.0,
+    "agda (routes)": 274.0,
+    "agda (collision)": 138.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 492,
+   "own": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "build": 485.0,
+    "audit": 97.0,
+    "imports": 82.0,
+    "self-test (a)": 369.0,
+    "self-test (c)": 238.0,
+    "self-test (b)": 181.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 29.0,
+    "build": 269.0,
+    "imports": 81.0,
+    "audit": 108.0,
+    "self-test (d)": 181.0,
+    "self-test (b)": 236.0,
+    "self-test (a)": 173.0,
+    "self-test (c)": 187.0,
+    "all green": 9.0
+   }
+  },
+  {
+   "pr": 498,
+   "own": {
+    "scripts": 27.0,
+    "changes": 6.0,
+    "agda (studies2)": 290.0,
+    "agda (studies1)": 320.0,
+    "agda (routes)": 244.0,
+    "agda (modules)": 402.0,
+    "agda (collision)": 124.0,
+    "agda (clients)": 194.0,
+    "agda (generator)": 140.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 6.0,
+    "agda (studies1)": 399.0,
+    "agda (clients)": 159.0,
+    "agda (studies2)": 402.0,
+    "agda (collision)": 129.0,
+    "agda (modules)": 303.0,
+    "agda (generator)": 128.0,
+    "agda (routes)": 300.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 499,
+   "own": {
+    "scripts": 30.0,
+    "changes": 7.0,
+    "build": 215.0,
+    "audit": 96.0,
+    "self-test (b)": 225.0,
+    "self-test (a)": 260.0,
+    "self-test (c)": 229.0,
+    "imports": 90.0,
+    "all green": 3.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 29.0,
+    "build": 217.0,
+    "audit": 111.0,
+    "self-test (a)": 158.0,
+    "self-test (c)": 167.0,
+    "self-test (b)": 201.0,
+    "imports": 84.0,
+    "self-test (d)": 184.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 500,
+   "own": {
+    "changes": 6.0,
+    "scripts": 31.0,
+    "agda (generator)": 128.0,
+    "agda (clients)": 218.0,
+    "agda (studies2)": 330.0,
+    "agda (modules)": 357.0,
+    "agda (routes)": 255.0,
+    "agda (collision)": 144.0,
+    "agda (studies1)": 344.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 5.0,
+    "agda (modules)": 326.0,
+    "agda (clients)": 218.0,
+    "agda (collision)": 163.0,
+    "agda (studies1)": 357.0,
+    "agda (routes)": 299.0,
+    "agda (generator)": 133.0,
+    "agda (studies2)": 410.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 526,
+   "own": {
+    "changes": 5.0,
+    "scripts": 35.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 8.0,
+    "build": 132.0,
+    "audit": 130.0,
+    "imports": 83.0,
+    "self-test (b)": 196.0,
+    "self-test (a)": 155.0,
+    "self-test (c)": 221.0,
+    "self-test (d)": 138.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 527,
+   "own": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 5.0,
+    "build": 147.0,
+    "audit": 130.0,
+    "self-test (a)": 192.0,
+    "self-test (b)": 206.0,
+    "imports": 106.0,
+    "self-test (c)": 223.0,
+    "self-test (d)": 175.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 497,
+   "own": {
+    "changes": 5.0,
+    "scripts": 30.0,
+    "build": 248.0,
+    "audit": 114.0,
+    "self-test (c)": 268.0,
+    "self-test (b)": 167.0,
+    "self-test (a)": 313.0,
+    "imports": 86.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "build": 371.0,
+    "audit": 118.0,
+    "self-test (b)": 215.0,
+    "imports": 77.0,
+    "self-test (c)": 169.0,
+    "self-test (d)": 181.0,
+    "self-test (a)": 196.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 503,
+   "own": {
+    "changes": 5.0,
+    "scripts": 28.0,
+    "agda (clients)": 190.0,
+    "agda (routes)": 237.0,
+    "agda (collision)": 173.0,
+    "agda (studies1)": 263.0,
+    "agda (studies2)": 305.0,
+    "agda (modules)": 397.0,
+    "agda (generator)": 163.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "agda (generator)": 128.0,
+    "agda (studies2)": 402.0,
+    "agda (clients)": 164.0,
+    "agda (routes)": 332.0,
+    "agda (collision)": 144.0,
+    "agda (modules)": 299.0,
+    "agda (studies1)": 431.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 524,
+   "own": {
+    "changes": 5.0,
+    "scripts": 30.0,
+    "build": 778.0,
+    "audit": 137.0,
+    "imports": 93.0,
+    "self-test (a)": 161.0,
+    "self-test (c)": 173.0,
+    "self-test (d)": 152.0,
+    "self-test (b)": 206.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 30.0,
+    "build": 744.0,
+    "imports": 74.0,
+    "audit": 118.0,
+    "self-test (d)": 181.0,
+    "self-test (b)": 214.0,
+    "self-test (a)": 184.0,
+    "self-test (c)": 172.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 505,
+   "own": {
+    "changes": 6.0,
+    "scripts": 29.0,
+    "agda (studies2)": 358.0,
+    "agda (routes)": 329.0,
+    "agda (clients)": 208.0,
+    "agda (generator)": 150.0,
+    "agda (modules)": 353.0,
+    "agda (collision)": 164.0,
+    "agda (studies1)": 383.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 30.0,
+    "agda (modules)": 323.0,
+    "agda (generator)": 147.0,
+    "agda (routes)": 293.0,
+    "agda (collision)": 128.0,
+    "agda (clients)": 191.0,
+    "agda (studies1)": 315.0,
+    "agda (studies2)": 353.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 506,
+   "own": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "build": 212.0,
+    "self-test (a)": 317.0,
+    "audit": 117.0,
+    "self-test (b)": 211.0,
+    "self-test (c)": 234.0,
+    "imports": 79.0,
+    "all green": 8.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 29.0,
+    "build": 218.0,
+    "audit": 103.0,
+    "imports": 107.0,
+    "self-test (d)": 174.0,
+    "self-test (a)": 194.0,
+    "self-test (c)": 214.0,
+    "self-test (b)": 216.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 508,
+   "own": {
+    "scripts": 29.0,
+    "changes": 4.0,
+    "agda (modules)": 348.0,
+    "agda (clients)": 205.0,
+    "agda (collision)": 134.0,
+    "agda (studies2)": 346.0,
+    "agda (generator)": 139.0,
+    "agda (routes)": 270.0,
+    "agda (studies1)": 291.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 28.0,
+    "agda (studies2)": 415.0,
+    "agda (clients)": 222.0,
+    "agda (studies1)": 374.0,
+    "agda (generator)": 164.0,
+    "agda (modules)": 336.0,
+    "agda (collision)": 127.0,
+    "agda (routes)": 276.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 509,
+   "own": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "agda (routes)": 247.0,
+    "agda (studies2)": 266.0,
+    "agda (modules)": 292.0,
+    "agda (clients)": 190.0,
+    "agda (collision)": 137.0,
+    "agda (generator)": 154.0,
+    "agda (studies1)": 297.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 28.0,
+    "agda (clients)": 203.0,
+    "agda (studies1)": 419.0,
+    "agda (collision)": 150.0,
+    "agda (studies2)": 294.0,
+    "agda (routes)": 345.0,
+    "agda (generator)": 117.0,
+    "agda (modules)": 403.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 511,
+   "own": {
+    "scripts": 28.0,
+    "changes": 4.0,
+    "agda (modules)": 347.0,
+    "agda (studies1)": 414.0,
+    "agda (clients)": 215.0,
+    "agda (collision)": 128.0,
+    "agda (routes)": 293.0,
+    "agda (studies2)": 280.0,
+    "agda (generator)": 133.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 6.0,
+    "scripts": 24.0,
+    "agda (collision)": 134.0,
+    "agda (modules)": 390.0,
+    "agda (studies2)": 318.0,
+    "agda (studies1)": 416.0,
+    "agda (generator)": 163.0,
+    "agda (routes)": 244.0,
+    "agda (clients)": 210.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 510,
+   "own": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "build": 209.0,
+    "imports": 83.0,
+    "self-test (c)": 232.0,
+    "self-test (b)": 192.0,
+    "audit": 114.0,
+    "self-test (a)": 232.0,
+    "all green": 7.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 5.0,
+    "build": 223.0,
+    "self-test (a)": 208.0,
+    "audit": 113.0,
+    "self-test (b)": 214.0,
+    "self-test (c)": 189.0,
+    "self-test (d)": 194.0,
+    "imports": 96.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 516,
+   "own": {
+    "scripts": 30.0,
+    "changes": 6.0,
+    "agda (studies1)": 295.0,
+    "agda (clients)": 176.0,
+    "agda (studies2)": 347.0,
+    "agda (routes)": 238.0,
+    "agda (generator)": 127.0,
+    "agda (modules)": 333.0,
+    "agda (collision)": 121.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "agda (collision)": 159.0,
+    "agda (routes)": 280.0,
+    "agda (generator)": 129.0,
+    "agda (studies1)": 351.0,
+    "agda (clients)": 205.0,
+    "agda (studies2)": 429.0,
+    "agda (modules)": 303.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 515,
+   "own": {
+    "scripts": 29.0,
+    "changes": 4.0,
+    "agda (studies2)": 377.0,
+    "agda (studies1)": 303.0,
+    "agda (generator)": 127.0,
+    "agda (clients)": 164.0,
+    "agda (collision)": 163.0,
+    "agda (modules)": 406.0,
+    "agda (routes)": 285.0,
+    "all green": 8.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "agda (generator)": 134.0,
+    "agda (modules)": 338.0,
+    "agda (clients)": 204.0,
+    "agda (studies2)": 428.0,
+    "agda (studies1)": 345.0,
+    "agda (collision)": 126.0,
+    "agda (routes)": 274.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 518,
+   "own": {
+    "changes": 8.0,
+    "scripts": 26.0,
+    "build": 220.0,
+    "imports": 97.0,
+    "audit": 125.0,
+    "self-test (c)": 227.0,
+    "self-test (d)": 147.0,
+    "self-test (b)": 216.0,
+    "self-test (a)": 155.0,
+    "all green": 3.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 4.0,
+    "build": 250.0,
+    "imports": 114.0,
+    "self-test (a)": 193.0,
+    "audit": 129.0,
+    "self-test (c)": 233.0,
+    "self-test (b)": 212.0,
+    "self-test (d)": 168.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 519,
+   "own": {
+    "scripts": 26.0,
+    "changes": 6.0,
+    "agda (generator)": 149.0,
+    "agda (collision)": 165.0,
+    "agda (studies1)": 379.0,
+    "agda (modules)": 313.0,
+    "agda (studies2)": 399.0,
+    "agda (clients)": 190.0,
+    "agda (routes)": 341.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 5.0,
+    "agda (routes)": 278.0,
+    "agda (studies2)": 426.0,
+    "agda (studies1)": 452.0,
+    "agda (clients)": 192.0,
+    "agda (collision)": 129.0,
+    "agda (modules)": 305.0,
+    "agda (generator)": 167.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 520,
+   "own": {
+    "changes": 6.0,
+    "scripts": 26.0,
+    "agda (routes)": 280.0,
+    "agda (studies2)": 380.0,
+    "agda (studies1)": 445.0,
+    "agda (collision)": 150.0,
+    "agda (clients)": 215.0,
+    "agda (modules)": 355.0,
+    "agda (generator)": 180.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 26.0,
+    "agda (studies1)": 392.0,
+    "agda (modules)": 397.0,
+    "agda (studies2)": 396.0,
+    "agda (clients)": 219.0,
+    "agda (generator)": 150.0,
+    "agda (routes)": 239.0,
+    "agda (collision)": 154.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 517,
+   "own": {
+    "scripts": 27.0,
+    "changes": 9.0,
+    "build": 241.0,
+    "audit": 114.0,
+    "self-test (c)": 224.0,
+    "imports": 106.0,
+    "self-test (d)": 189.0,
+    "self-test (a)": 157.0,
+    "self-test (b)": 220.0,
+    "all green": 3.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 5.0,
+    "build": 237.0,
+    "audit": 130.0,
+    "imports": 80.0,
+    "self-test (c)": 230.0,
+    "self-test (b)": 204.0,
+    "self-test (d)": 159.0,
+    "self-test (a)": 163.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 507,
+   "own": {
+    "scripts": 29.0,
+    "changes": 8.0,
+    "build": 128.0,
+    "audit": 123.0,
+    "imports": 76.0,
+    "self-test (c)": 188.0,
+    "self-test (a)": 170.0,
+    "self-test (d)": 164.0,
+    "self-test (b)": 210.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 6.0,
+    "scripts": 30.0,
+    "build": 151.0,
+    "audit": 125.0,
+    "imports": 81.0,
+    "self-test (d)": 185.0,
+    "self-test (c)": 193.0,
+    "self-test (b)": 237.0,
+    "self-test (a)": 161.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 521,
+   "own": {
+    "scripts": 29.0,
+    "changes": 7.0,
+    "build": 286.0,
+    "imports": 87.0,
+    "audit": 107.0,
+    "self-test (d)": 167.0,
+    "self-test (c)": 214.0,
+    "self-test (b)": 217.0,
+    "self-test (a)": 191.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 7.0,
+    "build": 207.0,
+    "imports": 78.0,
+    "audit": 109.0,
+    "self-test (d)": 181.0,
+    "self-test (a)": 179.0,
+    "self-test (b)": 186.0,
+    "self-test (c)": 177.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 523,
+   "own": {
+    "scripts": 26.0,
+    "changes": 5.0,
+    "agda (studies1)": 378.0,
+    "agda (generator)": 127.0,
+    "agda (clients)": 211.0,
+    "agda (modules)": 307.0,
+    "agda (studies2)": 304.0,
+    "agda (routes)": 240.0,
+    "agda (collision)": 128.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 29.0,
+    "agda (collision)": 132.0,
+    "agda (routes)": 304.0,
+    "agda (studies1)": 543.0,
+    "agda (modules)": 310.0,
+    "agda (generator)": 150.0,
+    "agda (studies2)": 456.0,
+    "agda (clients)": 213.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 494,
+   "own": {
+    "scripts": 27.0,
+    "changes": 8.0,
+    "build": 314.0,
+    "imports": 78.0,
+    "self-test (c)": 196.0,
+    "self-test (d)": 146.0,
+    "audit": 95.0,
+    "self-test (b)": 194.0,
+    "self-test (a)": 185.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 29.0,
+    "build": 222.0,
+    "imports": 88.0,
+    "audit": 127.0,
+    "self-test (b)": 195.0,
+    "self-test (c)": 213.0,
+    "self-test (a)": 192.0,
+    "self-test (d)": 147.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 513,
+   "own": {
+    "scripts": 25.0,
+    "changes": 6.0,
+    "build": 231.0,
+    "audit": 108.0,
+    "self-test (d)": 219.0,
+    "self-test (a)": 228.0,
+    "self-test (b)": 183.0,
+    "self-test (c)": 209.0,
+    "imports": 92.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 6.0,
+    "scripts": 30.0,
+    "build": 216.0,
+    "audit": 104.0,
+    "imports": 79.0,
+    "self-test (d)": 202.0,
+    "self-test (b)": 223.0,
+    "self-test (c)": 177.0,
+    "self-test (a)": 172.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 514,
+   "own": {
+    "changes": 8.0,
+    "scripts": 28.0,
+    "build": 249.0,
+    "imports": 88.0,
+    "self-test (b)": 237.0,
+    "self-test (d)": 162.0,
+    "audit": 119.0,
+    "self-test (a)": 187.0,
+    "self-test (c)": 196.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 4.0,
+    "build": 242.0,
+    "imports": 85.0,
+    "audit": 105.0,
+    "self-test (a)": 168.0,
+    "self-test (b)": 201.0,
+    "self-test (c)": 198.0,
+    "self-test (d)": 154.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 528,
+   "own": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "agda (routes)": 330.0,
+    "agda (studies1)": 349.0,
+    "agda (clients)": 169.0,
+    "agda (collision)": 131.0,
+    "agda (generator)": 142.0,
+    "agda (studies2)": 400.0,
+    "agda (modules)": 334.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 25.0,
+    "agda (collision)": 173.0,
+    "agda (generator)": 144.0,
+    "agda (studies2)": 467.0,
+    "agda (clients)": 214.0,
+    "agda (studies1)": 512.0,
+    "agda (routes)": 250.0,
+    "agda (modules)": 399.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 522,
+   "own": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "build": 257.0,
+    "audit": 101.0,
+    "imports": 72.0,
+    "self-test (d)": 151.0,
+    "self-test (c)": 191.0,
+    "self-test (a)": 150.0,
+    "self-test (b)": 215.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 5.0,
+    "build": 209.0,
+    "audit": 143.0,
+    "self-test (a)": 188.0,
+    "imports": 90.0,
+    "self-test (c)": 221.0,
+    "self-test (d)": 241.0,
+    "self-test (b)": 189.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 554,
+   "own": {
+    "scripts": 28.0,
+    "changes": 7.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 6.0,
+    "scripts": 30.0,
+    "build": 152.0,
+    "audit": 125.0,
+    "self-test (a)": 190.0,
+    "self-test (c)": 185.0,
+    "imports": 67.0,
+    "self-test (b)": 184.0,
+    "self-test (d)": 206.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 555,
+   "own": {
+    "scripts": 24.0,
+    "changes": 5.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 5.0,
+    "build": 115.0,
+    "audit": 125.0,
+    "imports": 79.0,
+    "self-test (a)": 147.0,
+    "self-test (c)": 227.0,
+    "self-test (b)": 186.0,
+    "self-test (d)": 202.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 529,
+   "own": {
+    "scripts": 30.0,
+    "changes": 6.0,
+    "agda (generator)": 130.0,
+    "agda (routes)": 242.0,
+    "agda (clients)": 182.0,
+    "agda (modules)": 284.0,
+    "agda (studies2)": 314.0,
+    "agda (collision)": 121.0,
+    "agda (studies1)": 421.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 31.0,
+    "changes": 8.0,
+    "agda (modules)": 384.0,
+    "agda (studies2)": 350.0,
+    "agda (clients)": 212.0,
+    "agda (studies1)": 455.0,
+    "agda (generator)": 166.0,
+    "agda (routes)": 263.0,
+    "agda (collision)": 155.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 556,
+   "own": {
+    "scripts": 30.0,
+    "changes": 7.0,
+    "all green": 7.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 29.0,
+    "build": 1234.0,
+    "imports": 90.0,
+    "audit": 117.0,
+    "self-test (c)": 202.0,
+    "self-test (d)": 188.0,
+    "self-test (a)": 175.0,
+    "self-test (b)": 234.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 531,
+   "own": {
+    "scripts": 26.0,
+    "changes": 5.0,
+    "agda (generator)": 163.0,
+    "agda (clients)": 221.0,
+    "agda (studies2)": 384.0,
+    "agda (collision)": 128.0,
+    "agda (studies1)": 366.0,
+    "agda (modules)": 339.0,
+    "agda (routes)": 278.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 8.0,
+    "agda (generator)": 162.0,
+    "agda (modules)": 336.0,
+    "agda (studies2)": 398.0,
+    "agda (clients)": 189.0,
+    "agda (collision)": 163.0,
+    "agda (routes)": 259.0,
+    "agda (studies1)": 499.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 512,
+   "own": {
+    "changes": 6.0,
+    "scripts": 26.0,
+    "build": 274.0,
+    "audit": 118.0,
+    "imports": 92.0,
+    "self-test (c)": 166.0,
+    "self-test (d)": 142.0,
+    "self-test (b)": 210.0,
+    "self-test (a)": 166.0,
+    "all green": 3.0
+   },
+   "push": {
+    "scripts": 25.0,
+    "changes": 5.0,
+    "build": 223.0,
+    "audit": 109.0,
+    "self-test (b)": 179.0,
+    "self-test (d)": 173.0,
+    "imports": 85.0,
+    "self-test (c)": 230.0,
+    "self-test (a)": 159.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 530,
+   "own": {
+    "changes": 6.0,
+    "scripts": 29.0,
+    "build": 105.0,
+    "agda (generator)": 127.0,
+    "agda (studies1)": 397.0,
+    "agda (routes)": 320.0,
+    "agda (studies2)": 363.0,
+    "agda (clients)": 195.0,
+    "agda (modules)": 317.0,
+    "agda (collision)": 148.0,
+    "imports": 102.0,
+    "audit": 114.0,
+    "self-test (d)": 184.0,
+    "self-test (b)": 205.0,
+    "self-test (c)": 213.0,
+    "self-test (a)": 180.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 8.0,
+    "build": 158.0,
+    "agda (collision)": 163.0,
+    "agda (clients)": 195.0,
+    "agda (modules)": 397.0,
+    "agda (studies2)": 446.0,
+    "agda (routes)": 244.0,
+    "agda (generator)": 152.0,
+    "agda (studies1)": 477.0,
+    "audit": 122.0,
+    "imports": 84.0,
+    "self-test (b)": 211.0,
+    "self-test (a)": 149.0,
+    "self-test (c)": 170.0,
+    "self-test (d)": 240.0,
+    "all green": 8.0
+   }
+  },
+  {
+   "pr": 534,
+   "own": {
+    "scripts": 28.0,
+    "changes": 4.0,
+    "agda (studies1)": 310.0,
+    "agda (modules)": 305.0,
+    "agda (collision)": 162.0,
+    "agda (studies2)": 314.0,
+    "agda (generator)": 157.0,
+    "agda (routes)": 237.0,
+    "agda (clients)": 207.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 31.0,
+    "changes": 5.0,
+    "agda (collision)": 131.0,
+    "agda (generator)": 123.0,
+    "agda (routes)": 278.0,
+    "agda (studies1)": 379.0,
+    "agda (studies2)": 479.0,
+    "agda (clients)": 222.0,
+    "agda (modules)": 355.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 533,
+   "own": {
+    "scripts": 29.0,
+    "changes": 5.0,
+    "agda (studies2)": 315.0,
+    "agda (studies1)": 419.0,
+    "agda (clients)": 198.0,
+    "agda (modules)": 386.0,
+    "agda (routes)": 311.0,
+    "agda (generator)": 149.0,
+    "agda (collision)": 152.0,
+    "all green": 7.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 6.0,
+    "agda (collision)": 166.0,
+    "agda (studies2)": 399.0,
+    "agda (routes)": 314.0,
+    "agda (clients)": 212.0,
+    "agda (generator)": 195.0,
+    "agda (modules)": 399.0,
+    "agda (studies1)": 527.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 535,
+   "own": {
+    "scripts": 30.0,
+    "changes": 4.0,
+    "build": 246.0,
+    "self-test (c)": 189.0,
+    "self-test (d)": 174.0,
+    "audit": 113.0,
+    "self-test (a)": 167.0,
+    "imports": 64.0,
+    "self-test (b)": 181.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 6.0,
+    "scripts": 29.0,
+    "build": 260.0,
+    "imports": 84.0,
+    "audit": 116.0,
+    "self-test (a)": 189.0,
+    "self-test (d)": 190.0,
+    "self-test (b)": 212.0,
+    "self-test (c)": 191.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 536,
+   "own": {
+    "changes": 6.0,
+    "scripts": 28.0,
+    "agda (studies1)": 298.0,
+    "agda (modules)": 386.0,
+    "agda (studies2)": 423.0,
+    "agda (generator)": 145.0,
+    "agda (routes)": 247.0,
+    "agda (clients)": 212.0,
+    "agda (collision)": 127.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 5.0,
+    "agda (studies2)": 376.0,
+    "agda (clients)": 203.0,
+    "agda (collision)": 122.0,
+    "agda (modules)": 309.0,
+    "agda (routes)": 242.0,
+    "agda (generator)": 152.0,
+    "agda (studies1)": 422.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 537,
+   "own": {
+    "scripts": 28.0,
+    "changes": 7.0,
+    "agda (routes)": 281.0,
+    "agda (studies1)": 294.0,
+    "agda (clients)": 209.0,
+    "agda (modules)": 405.0,
+    "agda (studies2)": 376.0,
+    "agda (collision)": 163.0,
+    "agda (generator)": 155.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 7.0,
+    "agda (collision)": 151.0,
+    "agda (generator)": 141.0,
+    "agda (studies2)": 523.0,
+    "agda (studies1)": 376.0,
+    "agda (routes)": 335.0,
+    "agda (clients)": 166.0,
+    "agda (modules)": 305.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 540,
+   "own": {
+    "scripts": 31.0,
+    "changes": 7.0,
+    "build": 213.0,
+    "imports": 88.0,
+    "audit": 107.0,
+    "self-test (c)": 165.0,
+    "self-test (a)": 207.0,
+    "self-test (b)": 210.0,
+    "self-test (d)": 202.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 5.0,
+    "build": 258.0,
+    "imports": 73.0,
+    "audit": 119.0,
+    "self-test (d)": 186.0,
+    "self-test (c)": 228.0,
+    "self-test (b)": 181.0,
+    "self-test (a)": 228.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 538,
+   "own": {
+    "changes": 4.0,
+    "scripts": 28.0,
+    "build": 193.0,
+    "imports": 77.0,
+    "audit": 115.0,
+    "self-test (c)": 213.0,
+    "self-test (b)": 199.0,
+    "self-test (d)": 202.0,
+    "self-test (a)": 185.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 26.0,
+    "changes": 6.0,
+    "build": 242.0,
+    "audit": 99.0,
+    "imports": 83.0,
+    "self-test (b)": 176.0,
+    "self-test (d)": 172.0,
+    "self-test (c)": 215.0,
+    "self-test (a)": 191.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 541,
+   "own": {
+    "changes": 5.0,
+    "scripts": 25.0,
+    "build": 133.0,
+    "agda (clients)": 211.0,
+    "agda (studies2)": 387.0,
+    "agda (modules)": 373.0,
+    "agda (collision)": 153.0,
+    "agda (studies1)": 293.0,
+    "agda (generator)": 147.0,
+    "agda (routes)": 319.0,
+    "self-test (c)": 232.0,
+    "self-test (b)": 210.0,
+    "audit": 110.0,
+    "imports": 80.0,
+    "self-test (a)": 175.0,
+    "self-test (d)": 183.0,
+    "all green": 3.0
+   },
+   "push": {
+    "scripts": 24.0,
+    "changes": 4.0,
+    "build": 123.0,
+    "agda (modules)": 316.0,
+    "agda (studies2)": 466.0,
+    "agda (collision)": 170.0,
+    "agda (clients)": 216.0,
+    "agda (generator)": 150.0,
+    "agda (studies1)": 364.0,
+    "agda (routes)": 239.0,
+    "audit": 114.0,
+    "self-test (b)": 202.0,
+    "imports": 84.0,
+    "self-test (a)": 214.0,
+    "self-test (d)": 183.0,
+    "self-test (c)": 228.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 542,
+   "own": {
+    "changes": 6.0,
+    "scripts": 27.0,
+    "agda (generator)": 162.0,
+    "agda (routes)": 334.0,
+    "agda (studies1)": 425.0,
+    "agda (studies2)": 314.0,
+    "agda (modules)": 388.0,
+    "agda (clients)": 161.0,
+    "agda (collision)": 157.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 8.0,
+    "scripts": 30.0,
+    "agda (modules)": 389.0,
+    "agda (collision)": 155.0,
+    "agda (studies1)": 520.0,
+    "agda (clients)": 174.0,
+    "agda (routes)": 248.0,
+    "agda (generator)": 156.0,
+    "agda (studies2)": 527.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 545,
+   "own": {
+    "changes": 6.0,
+    "scripts": 28.0,
+    "build": 104.0,
+    "imports": 80.0,
+    "audit": 116.0,
+    "self-test (d)": 188.0,
+    "self-test (b)": 205.0,
+    "self-test (c)": 187.0,
+    "self-test (a)": 205.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 6.0,
+    "build": 163.0,
+    "imports": 93.0,
+    "self-test (d)": 182.0,
+    "audit": 111.0,
+    "self-test (a)": 140.0,
+    "self-test (c)": 196.0,
+    "self-test (b)": 172.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 544,
+   "own": {
+    "changes": 5.0,
+    "scripts": 30.0,
+    "build": 285.0,
+    "self-test (c)": 217.0,
+    "audit": 114.0,
+    "imports": 97.0,
+    "self-test (d)": 165.0,
+    "self-test (b)": 214.0,
+    "self-test (a)": 193.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "build": 267.0,
+    "audit": 108.0,
+    "self-test (d)": 173.0,
+    "self-test (c)": 233.0,
+    "imports": 84.0,
+    "self-test (b)": 229.0,
+    "self-test (a)": 144.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 548,
+   "own": {
+    "scripts": 29.0,
+    "changes": 6.0,
+    "agda (routes)": 308.0,
+    "agda (studies1)": 400.0,
+    "agda (modules)": 361.0,
+    "agda (clients)": 207.0,
+    "agda (generator)": 155.0,
+    "agda (collision)": 165.0,
+    "agda (studies2)": 374.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 7.0,
+    "agda (generator)": 128.0,
+    "agda (modules)": 284.0,
+    "agda (studies2)": 534.0,
+    "agda (collision)": 154.0,
+    "agda (routes)": 328.0,
+    "agda (studies1)": 425.0,
+    "agda (clients)": 171.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 549,
+   "own": {
+    "scripts": 29.0,
+    "changes": 4.0,
+    "agda (collision)": 163.0,
+    "agda (modules)": 337.0,
+    "agda (studies2)": 452.0,
+    "agda (studies1)": 319.0,
+    "agda (generator)": 162.0,
+    "agda (routes)": 251.0,
+    "agda (clients)": 183.0,
+    "all green": 3.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 5.0,
+    "agda (collision)": 162.0,
+    "agda (clients)": 192.0,
+    "agda (studies1)": 417.0,
+    "agda (generator)": 168.0,
+    "agda (routes)": 236.0,
+    "agda (studies2)": 453.0,
+    "agda (modules)": 341.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 547,
+   "own": {
+    "changes": 6.0,
+    "scripts": 29.0,
+    "agda (routes)": 304.0,
+    "agda (studies1)": 307.0,
+    "agda (studies2)": 348.0,
+    "agda (generator)": 160.0,
+    "agda (modules)": 391.0,
+    "agda (clients)": 211.0,
+    "agda (collision)": 148.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 31.0,
+    "agda (studies2)": 551.0,
+    "agda (modules)": 409.0,
+    "agda (studies1)": 536.0,
+    "agda (generator)": 160.0,
+    "agda (collision)": 148.0,
+    "agda (clients)": 165.0,
+    "agda (routes)": 246.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 552,
+   "own": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "build": 253.0,
+    "audit": 148.0,
+    "imports": 87.0,
+    "self-test (a)": 188.0,
+    "self-test (d)": 157.0,
+    "self-test (b)": 225.0,
+    "self-test (c)": 218.0,
+    "all green": 3.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 31.0,
+    "build": 202.0,
+    "imports": 87.0,
+    "audit": 99.0,
+    "self-test (b)": 235.0,
+    "self-test (d)": 194.0,
+    "self-test (a)": 164.0,
+    "self-test (c)": 216.0,
+    "all green": 7.0
+   }
+  },
+  {
+   "pr": 525,
+   "own": {
+    "changes": 6.0,
+    "scripts": 28.0,
+    "build": 273.0,
+    "imports": 77.0,
+    "self-test (c)": 169.0,
+    "self-test (a)": 166.0,
+    "audit": 151.0,
+    "self-test (d)": 172.0,
+    "self-test (b)": 220.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 4.0,
+    "build": 234.0,
+    "imports": 87.0,
+    "self-test (d)": 148.0,
+    "audit": 99.0,
+    "self-test (c)": 175.0,
+    "self-test (b)": 239.0,
+    "self-test (a)": 180.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 532,
+   "own": {
+    "scripts": 26.0,
+    "changes": 5.0,
+    "build": 273.0,
+    "audit": 123.0,
+    "imports": 76.0,
+    "self-test (b)": 218.0,
+    "self-test (d)": 184.0,
+    "self-test (c)": 229.0,
+    "self-test (a)": 192.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 8.0,
+    "build": 267.0,
+    "self-test (a)": 157.0,
+    "audit": 101.0,
+    "self-test (d)": 176.0,
+    "imports": 86.0,
+    "self-test (c)": 242.0,
+    "self-test (b)": 224.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 559,
+   "own": {
+    "scripts": 30.0,
+    "changes": 5.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 5.0,
+    "scripts": 27.0,
+    "build": 225.0,
+    "audit": 123.0,
+    "self-test (a)": 161.0,
+    "self-test (b)": 215.0,
+    "self-test (d)": 146.0,
+    "imports": 81.0,
+    "self-test (c)": 223.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 562,
+   "own": {
+    "changes": 7.0,
+    "scripts": 28.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 4.0,
+    "scripts": 28.0,
+    "build": 134.0,
+    "audit": 126.0,
+    "self-test (c)": 194.0,
+    "imports": 82.0,
+    "self-test (b)": 201.0,
+    "self-test (d)": 181.0,
+    "self-test (a)": 147.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 564,
+   "own": {
+    "scripts": 26.0,
+    "changes": 7.0,
+    "all green": 3.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 28.0,
+    "build": 131.0,
+    "imports": 95.0,
+    "self-test (d)": 189.0,
+    "audit": 112.0,
+    "self-test (b)": 229.0,
+    "self-test (c)": 201.0,
+    "self-test (a)": 169.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 550,
+   "own": {
+    "scripts": 31.0,
+    "changes": 5.0,
+    "agda (routes)": 305.0,
+    "agda (studies2)": 530.0,
+    "agda (generator)": 160.0,
+    "agda (studies1)": 399.0,
+    "agda (modules)": 332.0,
+    "agda (clients)": 193.0,
+    "agda (collision)": 128.0,
+    "all green": 5.0
+   },
+   "push": {
+    "changes": 8.0,
+    "scripts": 29.0,
+    "agda (clients)": 195.0,
+    "agda (studies2)": 466.0,
+    "agda (collision)": 163.0,
+    "agda (routes)": 340.0,
+    "agda (studies1)": 508.0,
+    "agda (modules)": 391.0,
+    "agda (generator)": 142.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 539,
+   "own": {
+    "scripts": 26.0,
+    "changes": 5.0,
+    "build": 273.0,
+    "audit": 123.0,
+    "imports": 76.0,
+    "self-test (b)": 218.0,
+    "self-test (d)": 184.0,
+    "self-test (c)": 229.0,
+    "self-test (a)": 192.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 30.0,
+    "changes": 4.0,
+    "build": 233.0,
+    "audit": 153.0,
+    "imports": 98.0,
+    "self-test (b)": 218.0,
+    "self-test (d)": 190.0,
+    "self-test (c)": 182.0,
+    "self-test (a)": 155.0,
+    "all green": 6.0
+   }
+  },
+  {
+   "pr": 543,
+   "own": {
+    "changes": 8.0,
+    "scripts": 30.0,
+    "build": 403.0,
+    "audit": 118.0,
+    "self-test (a)": 275.0,
+    "self-test (c)": 213.0,
+    "imports": 82.0,
+    "self-test (b)": 182.0,
+    "self-test (d)": 198.0,
+    "all green": 4.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 25.0,
+    "build": 213.0,
+    "audit": 126.0,
+    "self-test (b)": 212.0,
+    "imports": 69.0,
+    "self-test (c)": 187.0,
+    "self-test (a)": 148.0,
+    "self-test (d)": 187.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 546,
+   "own": {
+    "scripts": 25.0,
+    "changes": 4.0,
+    "build": 346.0,
+    "audit": 128.0,
+    "self-test (c)": 203.0,
+    "self-test (a)": 173.0,
+    "imports": 77.0,
+    "self-test (d)": 184.0,
+    "self-test (b)": 176.0,
+    "all green": 6.0
+   },
+   "push": {
+    "changes": 7.0,
+    "scripts": 29.0,
+    "build": 286.0,
+    "audit": 134.0,
+    "imports": 99.0,
+    "self-test (d)": 150.0,
+    "self-test (b)": 215.0,
+    "self-test (c)": 228.0,
+    "self-test (a)": 168.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 551,
+   "own": {
+    "changes": 7.0,
+    "scripts": 24.0,
+    "agda (generator)": 161.0,
+    "agda (collision)": 137.0,
+    "agda (studies1)": 350.0,
+    "agda (studies2)": 423.0,
+    "agda (routes)": 239.0,
+    "agda (clients)": 211.0,
+    "agda (modules)": 294.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 34.0,
+    "changes": 8.0,
+    "agda (collision)": 129.0,
+    "agda (clients)": 168.0,
+    "agda (studies2)": 479.0,
+    "agda (modules)": 344.0,
+    "agda (studies1)": 558.0,
+    "agda (generator)": 147.0,
+    "agda (routes)": 305.0,
+    "all green": 3.0
+   }
+  },
+  {
+   "pr": 553,
+   "own": {
+    "changes": 6.0,
+    "scripts": 28.0,
+    "agda (clients)": 195.0,
+    "agda (studies1)": 402.0,
+    "agda (studies2)": 467.0,
+    "agda (modules)": 342.0,
+    "agda (routes)": 305.0,
+    "agda (collision)": 154.0,
+    "agda (generator)": 149.0,
+    "all green": 6.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 5.0,
+    "agda (routes)": 289.0,
+    "agda (clients)": 206.0,
+    "agda (modules)": 394.0,
+    "agda (generator)": 163.0,
+    "agda (studies1)": 397.0,
+    "agda (collision)": 158.0,
+    "agda (studies2)": 482.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 567,
+   "own": {
+    "changes": 4.0,
+    "scripts": 30.0,
+    "all green": 4.0
+   },
+   "push": {
+    "scripts": 29.0,
+    "changes": 4.0,
+    "build": 138.0,
+    "audit": 147.0,
+    "self-test (d)": 174.0,
+    "self-test (a)": 157.0,
+    "imports": 87.0,
+    "self-test (c)": 222.0,
+    "self-test (b)": 240.0,
+    "all green": 4.0
+   }
+  },
+  {
+   "pr": 558,
+   "own": {
+    "scripts": 28.0,
+    "changes": 6.0,
+    "build": 143.0,
+    "agda (studies2)": 449.0,
+    "agda (modules)": 388.0,
+    "agda (clients)": 159.0,
+    "agda (generator)": 126.0,
+    "agda (routes)": 277.0,
+    "agda (studies1)": 507.0,
+    "agda (collision)": 134.0,
+    "imports": 97.0,
+    "self-test (b)": 199.0,
+    "self-test (c)": 199.0,
+    "self-test (a)": 161.0,
+    "self-test (d)": 180.0,
+    "audit": 128.0,
+    "all green": 5.0
+   },
+   "push": {
+    "scripts": 27.0,
+    "changes": 6.0,
+    "build": 160.0,
+    "agda (studies1)": 392.0,
+    "agda (studies2)": 569.0,
+    "agda (generator)": 158.0,
+    "agda (routes)": 307.0,
+    "agda (clients)": 222.0,
+    "agda (modules)": 424.0,
+    "agda (collision)": 164.0,
+    "imports": 89.0,
+    "audit": 125.0,
+    "self-test (d)": 143.0,
+    "self-test (a)": 174.0,
+    "self-test (c)": 232.0,
+    "self-test (b)": 230.0,
+    "all green": 5.0
+   }
+  },
+  {
+   "pr": 557,
+   "own": {
+    "changes": 5.0,
+    "scripts": 30.0,
+    "build": 105.0,
+    "self-test (d)": 187.0,
+    "imports": 96.0,
+    "self-test (a)": 163.0,
+    "audit": 116.0,
+    "self-test (c)": 238.0,
+    "self-test (b)": 227.0,
+    "all green": 5.0
+   },
+   "push": null
+  }
+ ],
+ "early": [
+  {
+   "branch": "shadow/557-561-45e859af",
+   "conclusion": "success",
+   "created": "2026-12-25T04:40:36Z",
+   "jobs": {
+    "shadow build": 160.0
+   }
+  },
+  {
+   "branch": "shadow/558-557-f45d3a3a",
+   "conclusion": "success",
+   "created": "2026-12-25T04:28:39Z",
+   "jobs": {
+    "shadow build": 150.0
+   }
+  },
+  {
+   "branch": "shadow/525-532-506f7b2a",
+   "conclusion": "success",
+   "created": "2026-12-25T02:48:05Z",
+   "jobs": {
+    "shadow build": 262.0
+   }
+  },
+  {
+   "branch": "shadow/552-525-544c0154",
+   "conclusion": "success",
+   "created": "2026-12-25T02:40:03Z",
+   "jobs": {
+    "shadow build": 284.0
+   }
+  },
+  {
+   "branch": "shadow/538-541-8c5c3fd4",
+   "conclusion": "success",
+   "created": "2026-12-25T01:22:26Z",
+   "jobs": {
+    "shadow build": 209.0
+   }
+  },
+  {
+   "branch": "shadow/512-530-2cfe7360",
+   "conclusion": "success",
+   "created": "2026-12-25T00:01:56Z",
+   "jobs": {
+    "shadow build": 179.0
+   }
+  },
+  {
+   "branch": "shadow/514-522-132da18a",
+   "conclusion": "failure",
+   "created": "2026-12-24T22:57:37Z",
+   "jobs": {
+    "shadow build": 63.0
+   }
+  },
+  {
+   "branch": "shadow/513-514-c5b0e758",
+   "conclusion": "success",
+   "created": "2026-12-24T22:48:00Z",
+   "jobs": {
+    "shadow build": 304.0
+   }
+  },
+  {
+   "branch": "shadow/517-507-2632a091",
+   "conclusion": "success",
+   "created": "2026-12-24T21:55:02Z",
+   "jobs": {
+    "shadow build": 160.0
+   }
+  },
+  {
+   "branch": "shadow/489-490-4b3b9d27",
+   "conclusion": "success",
+   "created": "2026-12-24T17:26:48Z",
+   "jobs": {
+    "shadow build": 271.0
+   }
+  },
+  {
+   "branch": "shadow/484-504-0433815d",
+   "conclusion": "success",
+   "created": "2026-12-24T16:56:07Z",
+   "jobs": {
+    "shadow build": 154.0
+   }
+  },
+  {
+   "branch": "shadow/487-484-88bfed81",
+   "conclusion": "success",
+   "created": "2026-12-24T16:44:14Z",
+   "jobs": {
+    "shadow build": 119.0
+   }
+  },
+  {
+   "branch": "shadow/487-484-2196595d",
+   "conclusion": "success",
+   "created": "2026-12-24T16:39:08Z",
+   "jobs": {
+    "shadow build": 171.0
+   }
+  },
+  {
+   "branch": "shadow/483-482-2156052e",
+   "conclusion": "success",
+   "created": "2026-12-24T15:30:04Z",
+   "jobs": {
+    "shadow build": 245.0
+   }
+  }
+ ]
+}

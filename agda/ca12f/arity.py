@@ -7,7 +7,7 @@ For each arity n it writes a function of n numbers that returns the last, and th
 
     bind x <= coin inn last_n x (suc x) x (suc x) ...
 
-has the unchanged generator lift and certify both, and has `derive-any` prove both translations. It works on a copy.
+has the unchanged generator lift and certify both, and has `derive` prove both translations. It works on a copy.
 It prints, for the caller, the nodes of the proposed derivation: rules (rules, certificates and variables of the
 source) and places (`left`, `right` and the supply variable). Agda computes these counts from the proposal itself, and
 accepts the file only if each derivation checks. `ms` is what Agda's own profile gives for checking the caller's
@@ -25,10 +25,9 @@ open import Kics.Runtime using (left; right)
 open import Kics.Lift using (_>>=_)
 open import Kics.Examples using (coin; links)
 open import Link.Certify using (Registry; certify)
-open import Link.Derive using (Certificates)
+open import Link.Derive using (Certificates; derive; proposal)
 open import Link.Places using (TranslatesFor)
 open import Coverage using (known)
-open import CA12F.Derive
 open import Agda.Builtin.Reflection renaming (nat to natural)
 open import Agda.Builtin.Reflection using () renaming (primQNameEquality to _is_)
 
@@ -69,9 +68,9 @@ caller{n} = bind x ⇐ coin inn last{n} {args}
 unquoteDecl last{n}ᴸ last{n}ᴱ A{n} = certify {before} (quote last{n}) last{n}ᴸ last{n}ᴱ A{n}
 unquoteDecl caller{n}ᴸ caller{n}ᴱ R{n} = certify A{n} (quote caller{n}) caller{n}ᴸ caller{n}ᴱ R{n}
 last{n}ᵗ : TranslatesFor R{n} last{n}
-last{n}ᵗ = derive-any known R{n} last{n}
+last{n}ᵗ = derive known R{n} last{n}
 caller{n}ᵗ : TranslatesFor R{n} caller{n}
-caller{n}ᵗ = derive-any ((quote last{n}ᴱ , quote last{n}ᵗ) ∷ known) R{n} caller{n}
+caller{n}ᵗ = derive ((quote last{n}ᴱ , quote last{n}ᵗ) ∷ known) R{n} caller{n}
 size{n} : Nat × Nat
 size{n} = size ((quote last{n}ᴱ , quote last{n}ᵗ) ∷ known) R{n} caller{n}
 _ : size{n} ≡ (@{n}@)
