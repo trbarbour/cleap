@@ -90,6 +90,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 6, merged with CA13F (#549) | `ca13f/replay.sh` | All nine parts as expected, on the changed shared examples |
 | 6, on Tim's condition of 24 December that the strict `join` is safe | `ca11j/deep.py` | 52 requests. Paths of 10^4 choices with the list and 10^6 with the trie; at most 64 MB of stack. The one run that stops is the first answer of a full tree with 2^40 answers and the strict `join` |
 | 7 | `gate.py check` on main at `8165e175` with changes 2 to 6 and lines for CA12A, B, C, D, G, I and CA13B, C, D, E, G, H, I | One finding: `CA13B.Controls`, which is core, imports `CA11C.Workloads`, listed as support. 225 core roots and 22 support roots, 301 modules reached |
-| 7 | `CA11C.Workloads` is core now | It was support only because no proof used it (REPORT-CA11C), and it meets the core's rules. The finding is gone if the next full audit says so |
+| 7 | `CA11C.Workloads` is core now | It was support only because no proof used it (REPORT-CA11C), and it meets the core's rules. The next full audit passed: 226 core roots, 21 support roots, 301 modules |
 | 7 | `check.sh roots` with an empty comparison base, and with one that doesn't exist | Exit 2, no verdict |
 | 7 | `change_routes.py --self-test` | Passed. A change of the inventory alone runs the Agda jobs |
+| 7 | Lines for CA13A and CA13F. CA13F's five probes are now part of their faults' patches | No kind fits them: they are safe modules that hold only on a copy with a fault. The gate's rules are unchanged. `ca13f/replay.sh`: all nine parts as expected |

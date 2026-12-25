@@ -5,8 +5,8 @@
 #     agda/ca13f/replay.sh clean|<fault>...   these parts of it
 #
 # `clean` checks this step's modules and refusals, and that what is expected is imported from the source language alone.
-# Each fault is a patch in faults/, put into a copy of the sources. For the five faults that the generator accepts, a file in
-# probes/ shows that the registry's check passes and that both translations hold the same mistake, and each comparison
+# Each fault is a patch in faults/, put into a copy of the sources. For the five faults that the generator accepts, the patch
+# also adds a module, the probe, which shows that the registry's check passes and that both translations hold the same mistake, and each comparison
 # of this step that should notice must be refused at its own line. Three faults are refused by the generator itself;
 # there the diagnostic is checked. Nothing is written into the checkout.
 set -euo pipefail
@@ -45,7 +45,6 @@ alone() {
 
 # noticed <probe> <form>: both translations of the two queries hold the mistake, and all of this step's comparisons notice.
 noticed() {
-  cp "$here/ca13f/probes/$1.agda" clients/CA13F/
   accepted "clients/CA13F/$1.agda"
   accepted clients/CA13F/Elaborated.agda                # before the shared reader nothing has changed
   refused clients/CA13F/Reified.agda UnequalTerms 'changeᴱ ≡ Spec.change'
@@ -75,7 +74,6 @@ run() {
     redrawn-nested)   fault "$1"; noticed RedrawnNested 'ignoringᴱ ≡ Spec.ignoring' ;;
     inlined)
       fault "$1"
-      cp "$here/ca13f/probes/Inlined.agda" clients/CA13F/
       for m in Inlined Elaborated Reified Lifted Observed; do accepted "clients/CA13F/$m.agda"; done
       refused clients/CA13F/Binders.agda UnequalTerms 'renamedᴱ ≡ Spec.renamed' ;;
     redrawn)          fault "$1"; refused src/Kics/Examples.agda GenericDocError 'clause 2 of shared' 'it calls itself more than once' ;;
