@@ -28,7 +28,8 @@ open Lean Cleap.Meta.Inventory
 -- `exampleModules` is in `Audit/InventoryExamples.lean`, generated from the examples' entry files
 -- (`Audit/examples/<Module>.entry`, step I10.3).
 
-/-- The negative fixtures (H7): excluded from the production audit by name, never by pattern. -/
+/-- The negative fixtures (H7): excluded from the production audit by name, never by pattern. Each is imported in
+`CleapTests.lean`, directly or through another test, or it is never compiled (`forgottenFixtures`, step I33). -/
 def fixtureModules : List Entry := [
     (`AuditFixtures, ""),
     (`AuditFixtures.AxiomFree, ""),
@@ -446,6 +447,25 @@ def lostSubjectsOf (examples : List Entry) (tree : List (Name × List Name)) : L
   let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m) {}
   lostSubjects tree (auditJobs.foldl (·.insert ·) (NameSet.empty.insert auditImportsModule))
     (auditJobImports examples tree) (((inventoryOf examples).map (·.1)).filter (!skip.contains ·)) aboveAudit
+
+/-- **The fixtures that no build compiles, on purpose** (step I33), each with its reason. -/
+def uncompiledFixtures : List Entry := [
+    (`AuditFixtures.ClassicalComments, "read as text by scripts/checks.d/010-text-rules.sh"),
+    (`AuditFixtures.ClassicalText, "read as text by scripts/checks.d/010-text-rules.sh; it breaks the rule that it tests")
+  ]
+
+/-- **Where CI's builds of fixtures start** (step I33): `CleapTests` and every module under `Cleap.Bridge` (its library's
+glob) are default targets; scripts/checks.d/020-audit-fixtures.sh builds `AuditFixtures`. -/
+def fixtureHead (m : Name) : Bool := m == `CleapTests || m == `AuditFixtures || (`Cleap.Bridge).isPrefixOf m
+
+/-- **Forgotten fixtures** (step I33): each fixture is a head, or a head imports it at some number of steps, or `uncompiled`
+gives the reason why not. -/
+def forgottenFixtures (tree : List (Name × List Name)) (head : Name → Bool) (fixtures uncompiled : List Entry) : List String :=
+  let built (m : Name) := head m || (importersOf tree (NameSet.empty.insert m)).any head
+  (fixtures.filter fun (m, _) => !uncompiled.any (·.1 == m) && !built m).map (fun (m, _) =>
+    s!"I33: the fixture {m} is compiled by no build: import it in CleapTests.lean, or give a reason in `uncompiledFixtures`") ++
+  (uncompiled.filter fun (m, r) => r.isEmpty || built m || !fixtures.any (·.1 == m)).map (fun (m, _) =>
+    s!"I33: {m} in `uncompiledFixtures` has no reason, is no fixture, or is compiled after all")
 
 /-- What the aggregator imports: every module under `Cleap.Bridge.E5Fixtures`, sorted. -/
 def e5FixtureImports (tree : List (Name × List Name)) : List Name :=

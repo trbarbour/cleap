@@ -57,4 +57,8 @@ grep -qF "E6: Cleap.Bridge.E6Forged names" <<<"$out" \
 fresh_scratch
 sed -i '1i import Cleap.Bridge.V18Tests' "$scratch/Cleap/Bridge/V22Tests.lean"
 expect_inventory I19 "I19: Cleap.Bridge.V22Tests is not audited: it imports the audit: Cleap.Bridge.V22Tests → Cleap.Bridge.V18Tests → Cleap.Bridge.AuditAllImports"
+# Step I33: a fixture that no build compiles any more, so that its checks would never run: its import is only a comment.
+fresh_scratch
+sed -i 's/^import Cleap\.Tests\.P17Fault$/-- &/' "$scratch/CleapTests.lean"
+expect_inventory I33 "I33: the fixture Cleap.Tests.P17Fault is compiled by no build"
 rm -rf "$scratch"
