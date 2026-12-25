@@ -88,7 +88,7 @@ def test_pure() -> None:
     assert (got.whole, got.serial) == (3010.0, 4 * 584.0), "the one that went back counts too"
     with tempfile.TemporaryDirectory() as d:
         journal = File(Path(d) / "j")
-        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k")]
+        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k"), pilot.Order(1.0, (1, 2))]
         for line in [*split, *others]:
             journal.path.write_text("") if line is split[0] else None
             with journal.path.open("a") as f:
@@ -141,6 +141,7 @@ class Site:
     lose: int = 0                      # merge requests that are carried out and get no answer
     refusals: int = 0                  # runs whose first attempt fails on a download
     stays: frozenset[int] = frozenset()         # changes that GitHub goes on showing as open after they landed
+    pending: frozenset[int] = frozenset()       # changes whose own checks still run
     move: Callable[[], None] | None = None      # done once, just before a run's verdict is asked for
     pulls: dict[int, Pull] = field(default_factory=dict)
     runs: dict[int, tuple[str, int]] = field(default_factory=dict)     # commit and attempt
@@ -224,6 +225,9 @@ class Site:
             raise integrate.ApiError("gh: connection reset")
         return {"sha": new}
 
+    def said(self, head: str) -> tuple[bool, str | None]:
+        return (False, None) if any(self.pulls[n].head == head for n in self.pending) else (True, "success")
+
     def jobs(self, path: str, key: str) -> list[Any]:
         run = int(path.split("/")[-2])
         return [{"id": run, "name": "build", "conclusion": "failure", "steps": [{"name": "Build", "conclusion": "failure"}]}]
@@ -301,7 +305,7 @@ def world(site: Site, changes: dict[int, str]) -> Iterator[tuple[Line_, File]]:
         with mock.patch.multiple(integrate, gh=site.gh, main_sha=lambda repo: site.main(), gh_pages_of=site.jobs, integrate=integrate_one,
                                  gh_pages=lambda path: [site.show(p) for p in site.pulls.values() if p.state == "open"],
                                  newest_ci_run=lambda repo, head: max((r for r, (c, _) in site.runs.items() if c == head), default=1),
-                                 checks_on=lambda repo, sha: (integrate.Check("all green", True, "success"),),
+                                 checks_on=lambda repo, sha: (integrate.Check("all green", *site.said(sha)),),
                                  frozen_head=lambda repo, n: site.pulls[n].head, main_states=lambda repo: []), \
                 mock.patch.object(pilot, "main_checks_log", site.log):
             yield q, File(Path(d) / "journal")
@@ -421,6 +425,39 @@ def test_landings() -> None:
         with mock.patch.object(Line_, "look", crash_when(lambda: q.alone == [1], Line_.look)), contextlib.suppress(Crash):
             go(q, journal, [1, 2, 3])
         assert q.alone == [1] and go(q, journal, [1, 2, 3]) == (0, "") and q.alone == [1, 2, 3]
+
+    # A refresh kept its readiness, and its own checks still run: it is no member yet.
+    site = Site(pending=frozenset({2}))
+    with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+        with mock.patch.object(Line_, "look", crash_when(lambda: bool(site.merges), Line_.look)), contextlib.suppress(Crash):
+            go(q, journal, [1, 2, 3, 4, 5])
+        assert tested(journal) == [(1, 3, 4, 5)]
+
+    # The youngest fails. What landed goes ahead of nobody, so nobody was overtaken.
+    site = Site(bad=frozenset({5}))
+    with world(site, agda(1, 2, 3, 4, 5)) as (q, journal):
+        assert go(q, journal, [1, 2, 3, 5])[0] in (0, 1) and 4 in next(l.passed for l in journal.read() if isinstance(l, batch.Formed))
+        assert all(site.pulls[n].merge for n in (1, 2, 3)) and not record.overtakes_of(q.seen[4].events)
+
+    # Failures of single looks, with landings between them, don't add up.
+    site = Site()
+    with world(site, agda(*range(1, 7))) as (q, journal):
+        failed: set[int] = set()
+
+        def look(q_: Line_) -> list[record.Waiting]:
+            if len(q_.alone) not in failed:
+                failed.add(len(q_.alone))
+                raise integrate.ApiError("503")
+            return really(q_)
+        really = Line_.look
+        with mock.patch.object(Line_, "look", look), mock.patch.object(pilot, "enough", lambda *_: False):
+            assert go(q, journal, range(1, 7)) == (0, "") and q.alone == [1, 2, 3, 4, 5, 6]
+
+    # The Agda audit's own programs go alone, and a step's list of modules doesn't.
+    site = Site()
+    with world(site, {1: "agda/caf3/gate.py", 2: "agda/caf3/inventory/X1.tsv"}):
+        assert pilot.why_alone(site.main(), site.pulls[1].head) == "the Agda audit's own programs"
+        assert pilot.why_alone(site.main(), site.pulls[2].head) is None
 
     # A member isn't confirmed for one look: the batch is given up, and the same one is made again.
     site = Site()

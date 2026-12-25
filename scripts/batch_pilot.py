@@ -154,10 +154,18 @@ class Noted:
     key: str
 
 
-Ours = Measured | Noted
+@dataclass(frozen=True)
+class Order:
+    """Stands before each `Formed`: its members and the changes that they go ahead of, the oldest first."""
+    at: float
+    prs: tuple[int, ...]
+
+
+OURS: Final = (Measured, Noted, Order)
+Ours = Measured | Noted | Order
 KINDS: Final[dict[str, type[Any]]] = {t.__name__: t for t in (
     batch.Formed, batch.Built, batch.Testing, batch.Landing, batch.NotMerged, batch.Landed, batch.Split, batch.Returned, batch.Stale,
-    batch.Halted, batch.Resumed, Measured, Noted)}
+    batch.Halted, batch.Resumed, *OURS)}
 
 
 def encode(line: Line | Ours) -> str:
@@ -182,7 +190,7 @@ class File:
         return [decode(l) for l in self.path.read_text().splitlines()] if self.path.exists() else []
 
     def read(self) -> Sequence[Line]:
-        return [l for l in self.every() if not isinstance(l, (Measured, Noted))]
+        return [l for l in self.every() if not isinstance(l, OURS)]
 
     def write(self, line: Line | Ours) -> None:
         text = encode(line)
@@ -249,6 +257,10 @@ def rebuilt(rev: str, files: frozenset[str]) -> frozenset[str]:
     return integrate.rebuild_set(rev, files)
 
 
+# The Agda audit is run by agda/scripts/check.sh and lives in a study's directory. A step's own list of modules is no part of it.
+AGDA_AUDIT: Final = re.compile(r"^agda/caf3/(?!inventory/[^/]+\.tsv$)")
+
+
 @functools.cache
 def why_alone(main: str, head: str) -> str | None:
     """Why this change is tested alone on this `main` (B2, with the study's two relaxations: Agda, and a study's own scripts)."""
@@ -261,6 +273,8 @@ def why_alone(main: str, head: str) -> str | None:
     tip = build(main, [(0, head, "alone")])
     if isinstance(tip, Conflict):
         return f"a conflict with main in {tip.why}"
+    if any(AGDA_AUDIT.match(p) for p in files):
+        return "the Agda audit's own programs"
     own = pair.own_directories(main, tip, files)
     if kinds := sorted({w for p in files if (w := pair.excluded(p, own, pair.PROPOSED)) is not None}):
         return " and ".join(kinds)
@@ -323,7 +337,7 @@ class GitHub:
         wanted = [w for w in self.waiting if w.pr in self.q.left and w.ready is not None and w.blocked is None
                   and (active is None or w.pr in active.candidate.prs)]
         with ThreadPoolExecutor(4) as pool:
-            good = list(pool.map(lambda w: self.q.confirmed(w.pr), wanted))
+            good = list(pool.map(lambda w: self.q.confirmed(w.pr) and self.green(w.pr), wanted))
             entries = list(pool.map(self.entry, [w for w, ok in zip(wanted, good) if ok]))
         self.seen = {e.pr: e for e in entries}
         policy = f"{POLICY}:{integrate.git('rev-parse', 'origin/main:.github/workflows/ci.yml')[:12]}"
@@ -333,6 +347,11 @@ class GitHub:
             merged = integrate.merged_as(self.repo, int(own["number"]))
             landed_as = None if merged is None else self.checked(active.candidate, merged)
         return World(self.main, red, self.seen, policy, verdict, landed_as, frozenset(self.reconcile()))
+
+    def green(self, number: int) -> bool:
+        """A refresh keeps a change's readiness while its own checks still run. A member's own checks have passed."""
+        return any(c.name == integrate.REQUIRED_CHECK and c.completed and c.conclusion == "success"
+                   for c in integrate.checks_on(self.repo, self.q.seen[number].head))
 
     def reconcile(self) -> tuple[int, ...]:
         self.landing = tuple(n for n in self.landing if not integrate.gh([f"repos/{self.repo}/pulls/{n}"])["merged"])
@@ -494,12 +513,14 @@ def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = 
                 if any(isinstance(l, batch.Formed) for l in lines) and len(measured(journal)) < sum(isinstance(l, batch.Formed) for l in lines):
                     journal.write(measure(lines, hub.run_seconds, hub.own_run))
                 if not settled(hub, s, now):
+                    lost = 0
                     time.sleep(q.poll / 3)
                     continue
                 if not q.left:
                     return 0
                 if (outcome := next_one(q, hub, s, journal, params, now)) is not None:
                     return outcome
+                lost = 0
                 continue
             if s.active is None:
                 hub.tidy()                       # what was given up is closed before anything new is made
@@ -554,6 +575,7 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
             not any(n in s.passed or ages[n] < batch.age(f.members[0]) or record.overtakes_of(q.seen[n].events) for n in outside):
         if over_these := sorted({*f.passed, *outside}, key=lambda n: ages[n]):       # what it costs them is written down (Q5)
             q.overtake(record.Pick(f.members[0].pr, tuple(over_these), PASSING), hub.waiting)
+        journal.write(Order(now, tuple(sorted({*(e.pr for e in f.members), *f.passed, *outside}, key=lambda n: ages[n]))))
         integrate.log(q.logpath, {"event": "batch", "members": [e.pr for e in f.members], "left_out": dict(f.left), "ready": len(offer)})
         journal.write(batch.Formed(now, tuple(e.pr for e in f.members), tuple(sorted({*f.passed, *outside}))))
         for e in f.members:
@@ -595,8 +617,11 @@ def tell(q: integrate.Queue, hub: GitHub, journal: File) -> None:
                 q.load(n, "")
             if not any(isinstance(e, record.Landed) for e in q.seen[n].events):
                 q.note(n, record.Landed(at, l.merge))
+        # Only what landed went ahead of anything: a part of a batch may hold nobody younger.
         formed = next(x for x in reversed(lines[:i]) if isinstance(x, batch.Formed))
-        passed = [n for n in formed.passed if n in {w.pr for w in hub.waiting}]
+        order = next(x.prs for x in reversed(every[:every.index(l)]) if isinstance(x, Order))
+        youngest = max(order.index(n) for n in prs)
+        passed = [n for n in formed.passed if order.index(n) < youngest and n in {w.pr for w in hub.waiting}]
         for n in passed:
             if not record.overtakes_of(q.seen[n].events):
                 q.note(n, record.Overtaken(at, formed.group[0], PASSING))
