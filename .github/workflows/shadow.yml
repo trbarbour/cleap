@@ -82,6 +82,11 @@ jobs:
       - name: Try failed downloads again
         run: bash scripts/patient-downloads.sh
 
+      # CB4: evidence that the build directory began empty, for the comparison after the build.
+      - name: Note that the build starts afresh
+        continue-on-error: true
+        run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
+
       - name: Build
         uses: leanprover/lean-action@v1
         with:
@@ -102,3 +107,11 @@ jobs:
           archive: false
           retention-days: 1
           if-no-files-found: error
+
+      # CB4, stage 1 (Tim, 25 December; section 6 of doc/reports/REPORT-I38.md): would the trace files that Lake wrote have
+      #      given the same live set as -o? It only says so, in the log and the summary: the store is published,
+      #      today's list has decided, and no failure of the comparison fails the job.
+      - name: Compare with the live set of Lake's trace files
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python3 scripts/lake_live.py compare "$RUNNER_TEMP/live-token" "$HOME/lake-store"
