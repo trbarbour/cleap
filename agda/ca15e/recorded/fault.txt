@@ -1,0 +1,10 @@
+a check that stopped counts as a refutation: UnequalTerms in Sound, line 148
+a decision tells the other bit: UnequalTerms in Sound, line 230
+a skipped subtree isn't reported: UnequalTerms in Sound, line 244
+a skipped subtree counts as cut: UnequalTerms in Sound, line 244
+it is reported with one unit of fuel less: UnequalTerms in Sound, line 228
+a satisfiable branch is dropped with the refuted one: UnequalTerms in Sound, line 245
+enough fuel is one unit too low: UnequalTerms in Settled, line 27
+an open unknown isn't counted: UnequalTerms in Settled, line 32
+the status is said to be known: UnequalTerms in Settled, line 150
+only the first skipped subtree is settled: UnequalTerms in Settled, line 95

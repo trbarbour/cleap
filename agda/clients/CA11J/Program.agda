@@ -15,9 +15,10 @@
 -- requests if nothing is left; after the answers of each one comes `;`, and at the end the
 -- status. With a the outcome of all requests is printed as an engine's is. Three more make
 -- one request, so that its work can be counted: f prints only its answers, after a `cut`
--- that is always there; l prints only the status of what is left; w uses both, with a copy
--- of `more` that isn't opaque. There is one member more here, h: one answer of price n,
--- beside trees of height 40 that only fail (CA14G.Workloads).
+-- that is always there; l prints only the status of what is left; w and n use both, and get
+-- it wrong: w with a copy of `more` that isn't opaque, n with a `let`. There is one member
+-- more here, h: one answer of price n, beside trees of height 40 that only fail
+-- (CA14G.Workloads).
 --
 -- No proof is imported.
 module CA11J.Program where
@@ -117,6 +118,11 @@ repeated : (τ : Ty) → Request → Session (Val τ) → String
 repeated τ r s with unfolded-more r s
 ... | vs , rest = showOutcome τ (outcome vs (state-of rest))
 
+-- The mistake that `opaque` doesn't rule out. Agda replaces a `let` by what it stands for, so
+-- the request is there twice. GHC may merge the two, or may not.
+named : (τ : Ty) → Request → Session (Val τ) → String
+named τ r s = let next = more r s in showOutcome τ (outcome (fst next) (state-of (snd next)))
+
 member-by-rounds : Char → Nat → Maybe Work
 member-by-rounds 'h' n = just (work nat (hidden n 40 []))
 member-by-rounds w   n = works w n
@@ -154,6 +160,7 @@ program input = read (primStringToList input)
   ... | just (work τ t) | 'f' = answers-only τ (k answers-within quota) (by-rounds first t)
   ... | just (work τ t) | 'l' = left-only τ (k answers-within quota) (by-rounds first t)
   ... | just (work τ t) | 'w' = repeated τ (k answers-within quota) (by-rounds first t)
+  ... | just (work τ t) | 'n' = named τ (k answers-within quota) (by-rounds first t)
   ... | _               | _   = "not a request\n"
   in-rounds _ _ _ = "not a request\n"
 

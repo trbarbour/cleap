@@ -1,0 +1,57 @@
+2026-12-25 10:41 UTC; Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors, Linux 6.18.44-fc-v5705; round 0 is a warm-up
+medians of 7 rounds, with the range of the time; `memory` looks closer at what is alive
+tree | demand | engine | elapsed ms | gc cpu ms | allocated MB | copied MB | collections, major | held MB | resident MB | most live MB seen
+climb 1000 | all, then status | list, strict | 1918.8 (1405.2-3252.0) | 59.0 | 63.8 | 40.2 | 14, 3 | 30.4 | 33.8 | 12.15
+climb 1000 | all, then status | list, waiting | 1653.6 (1419.2-1903.7) | 39.5 | 63.1 | 27.9 | 14, 3 | 27.3 | 31.7 | 10.88
+climb 1000 | all, then status | list, stream | 1514.6 (1285.6-2131.3) | 0.8 | 34.9 | 0.4 | 7, 2 | 8.4 | 11.2 | 0.13
+climb 1000 | all, then status | plain trie, strict | 148.4 (128.8-200.2) | 97.3 | 135.6 | 119.3 | 32, 5 | 60.8 | 65.2 | 22.10
+climb 1000 | all, then status | plain trie, waiting | 146.0 (131.4-176.6) | 106.2 | 134.9 | 92.3 | 31, 4 | 68.2 | 72.6 | 31.31
+climb 1000 | all, then status | plain trie, stream | 113.1 (100.3-148.7) | 81.4 | 106.8 | 87.9 | 25, 4 | 50.3 | 54.7 | 22.04
+climb 1000 | all, then status | compressed, strict | 130.0 (118.4-186.6) | 80.6 | 127.6 | 96.0 | 30, 5 | 53.5 | 57.9 | 18.46
+climb 1000 | all, then status | compressed, waiting | 111.1 (88.6-151.7) | 71.2 | 126.9 | 61.7 | 29, 4 | 46.1 | 50.4 | 17.50
+climb 1000 | all, then status | compressed, stream | 88.2 (72.5-121.3) | 55.0 | 98.8 | 57.8 | 23, 4 | 36.7 | 41.1 | 15.79
+climb 2000 | all, then status | list, strict | 14307.9 (11389.6-17669.0) | 274.7 | 321.5 | 234.9 | 57, 6 | 131.1 | 135.4 | 42.24
+climb 2000 | all, then status | list, waiting | 15764.6 (11628.4-23170.1) | 118.9 | 321.2 | 95.5 | 54, 4 | 64.0 | 68.2 | 28.24
+climb 2000 | all, then status | list, stream | 13842.4 (11757.4-15483.1) | 2.2 | 165.4 | 1.5 | 28, 2 | 9.4 | 13.4 | 0.34
+climb 2000 | all, then status | plain trie, strict | 841.2 (645.8-999.8) | 587.3 | 609.2 | 559.6 | 126, 8 | 203.4 | 207.9 | 78.97
+climb 2000 | all, then status | plain trie, waiting | 572.6 (546.2-738.8) | 418.9 | 608.9 | 417.2 | 124, 6 | 260.0 | 264.3 | 119.49
+climb 2000 | all, then status | plain trie, stream | 624.8 (566.2-799.9) | 494.1 | 453.2 | 504.3 | 97, 7 | 282.1 | 286.4 | 126.67
+climb 2000 | all, then status | compressed, strict | 735.7 (529.7-836.8) | 467.8 | 577.2 | 428.7 | 118, 7 | 202.4 | 206.8 | 73.57
+climb 2000 | all, then status | compressed, waiting | 469.0 (412.4-716.5) | 312.0 | 576.9 | 284.8 | 115, 6 | 174.1 | 178.4 | 72.04
+climb 2000 | all, then status | compressed, stream | 374.3 (308.9-552.3) | 249.0 | 421.2 | 286.6 | 89, 6 | 155.2 | 159.5 | 73.53
+climb 2000 | first answer | list, strict | 13082.5 (12068.3-17146.2) | 171.1 | 92.9 | 133.9 | 20, 5 | 89.1 | 93.5 | 42.22
+climb 2000 | first answer | list, waiting | 13238.5 (11557.0-16834.9) | 0.2 | 1.4 | 0.0 | 1, 1 | 6.3 | 6.8 | 0.05
+climb 2000 | first answer | list, stream | 14052.4 (12232.9-17883.5) | 0.2 | 0.9 | 0.0 | 1, 1 | 6.3 | 6.3 | 0.05
+climb 2000 | first answer | plain trie, strict | 553.6 (455.6-632.6) | 448.1 | 380.6 | 473.9 | 90, 7 | 202.4 | 206.7 | 78.95
+climb 2000 | first answer | plain trie, waiting | 379.9 (360.6-526.6) | 306.6 | 289.1 | 390.2 | 70, 6 | 172.0 | 176.5 | 78.98
+climb 2000 | first answer | plain trie, stream | 689.9 (372.0-752.6) | 592.8 | 288.7 | 503.8 | 70, 7 | 282.1 | 285.6 | 126.67
+climb 2000 | first answer | compressed, strict | 338.6 (318.3-472.3) | 245.6 | 348.6 | 333.4 | 81, 6 | 155.2 | 159.6 | 73.54
+climb 2000 | first answer | compressed, waiting | 309.7 (278.8-428.5) | 232.2 | 257.1 | 285.8 | 62, 6 | 155.2 | 159.6 | 73.55
+climb 2000 | first answer | compressed, stream | 325.5 (275.9-452.1) | 247.1 | 256.7 | 286.1 | 62, 6 | 155.2 | 159.4 | 73.53
+climb's tree, short names 2000 | all, then status | list, strict | 94.7 (77.8-107.1) | 2.2 | 145.7 | 1.3 | 28, 2 | 8.4 | 11.9 | 0.29
+climb's tree, short names 2000 | all, then status | list, waiting | 261.4 (193.8-276.2) | 161.7 | 146.0 | 96.3 | 28, 4 | 68.2 | 72.4 | 30.55
+climb's tree, short names 2000 | all, then status | list, stream | 62.4 (52.4-69.9) | 0.2 | 1.2 | 0.0 | 1, 1 | 6.3 | 6.5 | 0.05
+climb's tree, short names 2000 | all, then status | plain trie, strict | 31.7 (31.1-38.1) | 1.9 | 147.0 | 1.4 | 28, 2 | 8.4 | 11.8 | 0.29
+climb's tree, short names 2000 | all, then status | plain trie, waiting | 165.3 (141.1-222.2) | 120.8 | 147.3 | 96.1 | 28, 4 | 68.2 | 72.5 | 30.32
+climb's tree, short names 2000 | all, then status | plain trie, stream | 6.9 (5.6-8.1) | 0.2 | 2.5 | 0.0 | 1, 1 | 6.3 | 7.9 | 0.05
+climb's tree, short names 2000 | all, then status | compressed, strict | 39.1 (30.9-68.8) | 2.2 | 148.0 | 1.3 | 28, 2 | 8.4 | 11.9 | 0.27
+climb's tree, short names 2000 | all, then status | compressed, waiting | 170.0 (136.2-214.0) | 127.3 | 148.4 | 89.3 | 28, 4 | 59.8 | 64.0 | 26.51
+climb's tree, short names 2000 | all, then status | compressed, stream | 7.4 (6.0-8.0) | 0.2 | 3.6 | 0.0 | 1, 1 | 6.3 | 8.9 | 0.05
+upTo 2000 | all, then status | list, strict | 15202.1 (12793.5-16522.6) | 255.2 | 175.0 | 196.5 | 33, 5 | 101.7 | 106.1 | 34.11
+upTo 2000 | all, then status | list, waiting | 14150.4 (13759.6-20653.4) | 3.3 | 165.8 | 1.1 | 28, 2 | 9.4 | 12.8 | 0.15
+upTo 2000 | all, then status | list, stream | 14464.8 (12804.7-17763.8) | 2.1 | 165.4 | 0.9 | 28, 2 | 9.4 | 12.8 | 0.12
+upTo 2000 | all, then status | plain trie, strict | 355.5 (331.0-968.2) | 203.4 | 462.8 | 208.3 | 103, 5 | 103.8 | 108.2 | 39.48
+upTo 2000 | all, then status | plain trie, waiting | 105.1 (96.7-136.0) | 7.4 | 453.6 | 8.7 | 97, 3 | 8.4 | 12.8 | 0.54
+upTo 2000 | all, then status | plain trie, stream | 100.3 (93.9-147.7) | 6.5 | 453.2 | 8.0 | 97, 2 | 8.4 | 12.7 | 0.10
+upTo 2000 | all, then status | compressed, strict | 396.1 (350.7-507.4) | 213.9 | 430.7 | 207.9 | 94, 5 | 104.9 | 109.2 | 42.30
+upTo 2000 | all, then status | compressed, waiting | 137.5 (101.4-148.9) | 6.6 | 421.5 | 5.2 | 89, 2 | 8.4 | 12.7 | 0.17
+upTo 2000 | all, then status | compressed, stream | 134.9 (103.9-144.3) | 5.5 | 421.2 | 4.8 | 89, 2 | 8.4 | 12.7 | 0.12
+triangle 128 | all, then status | list, strict | 480.2 (381.7-495.2) | 40.4 | 28.5 | 21.9 | 7, 2 | 22.0 | 26.4 | 6.84
+triangle 128 | all, then status | list, waiting | 359.2 (325.5-478.2) | 13.1 | 29.5 | 5.5 | 8, 3 | 10.5 | 14.6 | 2.45
+triangle 128 | all, then status | list, stream | 351.4 (326.7-448.1) | 4.2 | 27.8 | 1.3 | 7, 2 | 7.3 | 10.7 | 0.39
+triangle 128 | all, then status | plain trie, strict | 70.9 (64.3-88.4) | 33.9 | 80.7 | 31.0 | 20, 4 | 24.1 | 28.5 | 9.19
+triangle 128 | all, then status | plain trie, waiting | 41.4 (32.6-83.7) | 9.9 | 81.8 | 6.1 | 20, 4 | 10.5 | 13.8 | 1.96
+triangle 128 | all, then status | plain trie, stream | 38.6 (29.4-39.2) | 4.4 | 80.4 | 2.2 | 20, 3 | 8.4 | 11.9 | 0.96
+triangle 128 | all, then status | compressed, strict | 105.3 (66.7-114.8) | 47.5 | 84.0 | 31.4 | 21, 4 | 24.1 | 28.1 | 8.54
+triangle 128 | all, then status | compressed, waiting | 54.0 (37.9-96.0) | 11.7 | 85.0 | 6.3 | 21, 4 | 9.4 | 13.8 | 1.94
+triangle 128 | all, then status | compressed, stream | 43.0 (33.5-47.3) | 4.4 | 83.7 | 2.3 | 21, 3 | 8.4 | 11.7 | 0.91

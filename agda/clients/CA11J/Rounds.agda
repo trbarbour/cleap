@@ -56,6 +56,9 @@ record Request : Set where
 
 -- The next answers. There are fewer than wanted if nothing is left or the quota is spent.
 --
+-- Match on the result, or pass it to a function. If a client names it with `let` or `where`
+-- and uses both parts, the compiled program can run the search twice.
+--
 -- It is opaque for the sake of the compiled program. Agda unfolds what stands in a `with`,
 -- and a record becomes its fields there. A client that wrote `with more r s` had the
 -- search run once for the answers, and once for each field of the session that is left.

@@ -159,6 +159,10 @@ ask-is grow (suc k) (suc q) (search′ g (state vs (item n δ t ∷ p) ws)) = la
 ------------------------------------------------------------------------
 -- A client: any list of requests, each for k answers within q transitions. What it asked
 -- for is handed over after each one.
+--
+-- `requests` is a specification, for the theorems below. Don't compile it: the names in its
+-- `where` become functions, and a compiled program would run the search of each request
+-- again for each use (REPORT-CA11J, section 6). Programs use CA11J.Rounds.serve.
 
 opening : Nat → Nat → Decisions → Tree A → Search A
 opening n g δ t = search′ g (start n δ t)
