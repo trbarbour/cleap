@@ -110,7 +110,7 @@ Of the 1,503 exclusions, 1,441 need no rounding, 61 need one round of new facts,
 
 **Commands:** `scripts/m30/run.sh DIR --z3` (seconds, and about a minute for Z3); `M30_REQUESTS=DIR/known.in lake lean Replay.lean` in `scripts/m30`.
 
-**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,140 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
+**Run locally**, all with exit code 0, on Lean 4.36.0: `lake build --wfail` (2,162 jobs, on main 5d6c4c0c with this step); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, with `backward.match.sparseCases = false`, also in `scripts/m30/lakefile.toml`.
 
