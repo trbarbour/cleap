@@ -1,0 +1,22 @@
+compared: 2580 queries, 23220 requests, in payments, order and status
+  exhausted: 840
+  cut, with every payment: 282
+  cut: 1740
+noticed: one unit too few is enough, at 414 queries
+noticed: one unit too many is asked for, at 420 queries
+noticed: a coin of two costs two units, at 630 queries
+noticed: only the ones are paid for, at 780 queries
+noticed: the target is enough, at 810 queries
+the query that rejects early has another status at 165 queries
+refused: 5 malformed requests
+calls of the reference search by the reference r, the walking control w, CA18B's settling s and the direct d; then of the pruned search
+t b c fuel | status | payments | r | w | s | d | pruned: d and w | s | for the status alone: d and w | s
+0 0 0 0 | exhausted | 1 | 1 | 1 | 0 | 0 | 4 | 4 | 0 | 4
+4 4 2 5 | cut | 3 | 55 | 55 | 24 | 0 | 39 | 105 | 0 | 68
+4 4 2 6 | exhausted | 3 | 67 | 67 | 0 | 0 | 39 | 113 | 0 | 76
+9 4 2 3 | cut | 0 | 19 | 19 | 19 | 0 | 1 | 1 | 0 | 1
+9 4 2 6 | exhausted | 0 | 54 | 54 | 0 | 0 | 1 | 1 | 0 | 1
+120 120 60 180 | exhausted | 61 | 249061 | 249061 | 0 | 0 | 9754 | 29258 | 0 | 19506
+241 120 60 90 | cut | 0 | 100011 | 100011 | 100011 | 0 | 1 | 1 | 0 | 1
+241 120 60 179 | cut | 0 | 243207 | 243207 | 243207 | 0 | 1 | 1 | 0 | 1
+241 120 60 180 | exhausted | 0 | 243451 | 243451 | 0 | 0 | 1 | 1 | 0 | 1

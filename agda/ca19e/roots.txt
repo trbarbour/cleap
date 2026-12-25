@@ -1,0 +1,4 @@
+clients/CA19E/Count.agda
+clients/CA19E/Factor.agda
+clients/CA19E/Readout.agda
+clients/CA19E/Controls.agda
