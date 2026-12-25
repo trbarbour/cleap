@@ -264,6 +264,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M29Tests, "step M29: tables of values with a hidden unknown that no row bounds, one witness for several rows, refusals, and a public number"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
+    (`Cleap.Bridge.M30Bound, "step M30: a finder of derivations by bounds and rounding, whose replies carry their evidence"),
+    (`Cleap.Bridge.M30Tests, "step M30: the last requests of set E found by program, permuted and changed ones, stops and limits"),
     (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
     (`Cleap.Bridge.M3Tests, "the tests of step M3 (F1-F5, T1-T6, registration, rollback, client view)"),
     (`Cleap.Bridge.M4Client, "the client of step M4: a result that varies with the public input"),
