@@ -88,6 +88,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 6 | `gate.py check`, with lines for CA12E, CA12F, CA12H and `Link.Spine` | Passed: 153 core roots, 17 support roots, 224 modules reached |
 | 6 | `ca10a/run.sh`, `ca10b/check.sh`, `ca10e/check.sh`, `ca11e/prices.py record` | Passed. Their records of imports name `Link.Spine` for each root that reaches `Link.Derive` |
 | 6, merged with CA13F (#549) | `ca13f/replay.sh` | All nine parts as expected, on the changed shared examples |
+| 6, merged with CA13I (#537) | `ca13i/cache.py record` | Passed. Its `closure.txt` has four lines more, `Kics.Outcome` for each root, since change 2 landed after it |
 | 6, on Tim's condition of 24 December that the strict `join` is safe | `ca11j/deep.py` | 52 requests. Paths of 10^4 choices with the list and 10^6 with the trie; at most 64 MB of stack. The one run that stops is the first answer of a full tree with 2^40 answers and the strict `join` |
 | 7 | `gate.py check` on main at `8165e175` with changes 2 to 6 and lines for CA12A, B, C, D, G, I and CA13B, C, D, E, G, H, I | One finding: `CA13B.Controls`, which is core, imports `CA11C.Workloads`, listed as support. 225 core roots and 22 support roots, 301 modules reached |
 | 7 | `CA11C.Workloads` is core now | It was support only because no proof used it (REPORT-CA11C), and it meets the core's rules. The next full audit passed: 226 core roots, 21 support roots, 301 modules |

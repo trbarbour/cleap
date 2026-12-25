@@ -46,6 +46,8 @@ import Cleap.Tests.TraceReader
 import Cleap.Tests.GeneratedTrace
 import Cleap.Tests.BagObserve
 import Cleap.Tests.M19Tests
+import Cleap.Tests.REP16Cases
+import Cleap.Tests.REP16Needed
 import Cleap.Tests.REP2Labels
 import Cleap.Tests.REP2Follows
 import Cleap.Tests.REP3Boundary
