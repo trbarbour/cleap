@@ -1,6 +1,6 @@
 # Report: step CA16A (what compressed paths cost while right sides wait)
 
-25 December 2026 · Claude for Timothy Barbour · Brief [CA16A](../TASK-AGDA-AFTER-559.md#ca16a), narrowed (section 2) · Trace [`doc/trace/CA16A.md`](../trace/CA16A.md) · Base `207bcf8f`, checked again on main `b1fc7375` · Sources [`agda/clients/CA16A/`](../../agda/clients/CA16A), [`agda/test/refused/CA16A/`](../../agda/test/refused/CA16A), [`agda/ca16a/`](../../agda/ca16a)
+25 December 2026 · Claude for Timothy Barbour · Brief [CA16A](../TASK-AGDA-AFTER-559.md#ca16a), narrowed (section 2) · Trace [`doc/trace/CA16A.md`](../trace/CA16A.md) · Base `207bcf8f`, checked again on main `c0b3b6d6` · Sources [`agda/clients/CA16A/`](../../agda/clients/CA16A), [`agda/test/refused/CA16A/`](../../agda/test/refused/CA16A), [`agda/ca16a/`](../../agda/ca16a)
 
 ## 1. Answer
 
