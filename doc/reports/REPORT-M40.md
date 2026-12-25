@@ -4,9 +4,9 @@
 
 **Splits are worth keeping as a search for results, and nothing but numbers has to leave it.** All 3,078 results that step M34 recovered are recovered again, each checked on the original term. But with equal work a search without splits finds 2,957 of them on the same requests. **Splits are needed where solutions are far from 0.**
 
-- **On step M34's requests** (3,106 that step M30 leaves open) a search through small boxes finds a result after a median of 10 numbers. With as much time as the splits take, it finds 2,957 results against 3,078. With 0.1 ms for each request it is ahead, 2,796 against 1,375.
+- **On step M34's requests** (3,106 that step M30 leaves open) a search through small boxes finds a result after a median of 10 numbers. With as much time as the splits take, it finds 2,957 results against 3,078. With 0.1 ms for each request it is ahead, 2,806 against 1,506.
 - **On 800 new requests with constants up to 1,000** the splits find 799 results, and the boxes 340 with equal work and 514 with 100,000 numbers each.
-- **The splits don't need step M30's facts for this.** The simplex method alone, with the same splits, finds 3,051 and 799, in 38% and 31% of the time.
+- **The splits don't need step M30's facts for this.** The simplex method alone, with the same splits, finds 3,051 and 799, in 39% and 29% of the time.
 - **Eleven of the 3,106 requests still need an exclusion.** Ten have a tree in step M34, and one a derivation by hand. No split helps a client there.
 
 No rule, table, command or default is changed.
@@ -42,7 +42,7 @@ What is proved, for every request and every search:
 **Equal work.** A simplex step changes every row of a table, and a number tried is put into every row. So I compare at several rates:
 
 - **One number for a step.** Both visit each row once. But a step does more in each, so this favours the splits.
-- **Equal time.** On step M34's sets one step took as long as 36 numbers for `splits`, and 15 for `dive`. In the last run these were 34 and 14.
+- **Equal time.** On step M34's sets one step took as long as 36 numbers for `splits`, and 15 for `dive`. In the last run these were 35 and 15.
 
 The work of the splits is counted from step M30's stop, because both searches begin there.
 
@@ -65,10 +65,10 @@ Results within a time for each request, after step M30's stop:
 
 | Time | Old sets: 20 splits | `dive` | boxes | Far: 20 splits | `dive` | boxes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.01 ms | 137 | 137 | 2,003 | 32 | 21 | 232 |
-| 0.1 ms | 1,375 | 2,015 | 2,796 | 240 | 489 | 316 |
-| 1 ms | 2,649 | 2,994 | 2,996 | 684 | 786 | 391 |
-| 10 ms | 3,065 | 3,049 | 3,042 | 797 | 798 | 482 |
+| 0.01 ms | 159 | 197 | 2,150 | 35 | 33 | 238 |
+| 0.1 ms | 1,506 | 2,203 | 2,806 | 269 | 549 | 322 |
+| 1 ms | 2,720 | 3,005 | 3,005 | 715 | 789 | 397 |
+| 10 ms | 3,068 | 3,051 | 3,047 | 799 | 799 | 487 |
 
 **So the answer depends on the requests.** The old sets have small constants and small solutions, which suits a search that begins at 0. Neither search replaces the other: `J:2039` takes the boxes 30 numbers and stays open after 20 splits, and `L:3211` takes one split and has no solution up to 255 (`neither`).
 
@@ -86,10 +86,10 @@ Results within a time for each request, after step M30's stop:
 
 | Cost, all requests together | Search after step M30's stop | Check on the term |
 | --- | ---: | ---: |
-| The 3,078 recoveries | 1,687 ms, 160,780 steps | 38 ms |
-| The 28 others | 356 ms, 37,447 steps | none |
+| The 3,078 recoveries | 1,398 ms, 160,780 steps | 27 ms, on numbers that the term accepts |
+| The 28 others | 295 ms, 37,447 steps | none by the splits |
 
-- **The search is the cost, not the check.** Compiled, the check takes a median of 0.01 ms, and the search 0.13 ms.
+- **The search is the cost, not the check.** Compiled, the check takes a median of 0.008 ms, and the search 0.10 ms.
 - **In the kernel a check takes a median of 30 ms** on the old sets, and at most 0.26 s. On the far set the median is 72 ms and the most 6 s. The kernel's time grows with the numbers themselves, since a value is a unary number in the source semantics. The two slowest have numbers above 30,000.
 
 ## 5. What is refused

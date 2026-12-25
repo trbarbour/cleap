@@ -109,12 +109,18 @@ def show(title: str, all_: dict[Key, dict[str, Run]], times: dict[Key, dict[str,
             assert r[search].found == (k in hits and hits[k] <= rate * steps[k]), f"{k}: {search}"
     print("  microseconds, the median of the repeats for each request (split0 is step M30's finder, and split1 and split20 begin with it):")
     for s in TIMED:
-        print(f"    {s}:", spread([t[s] for t in times.values()], 1000))
+        print(f"    {s}:", spread([t[s] for t in times.values() if s in t], 1000))
     def per(time: Callable[[Key], int], work: Callable[[Key], int]) -> float:
         return sum(map(time, all_)) / sum(map(work, all_))
     print(f"  nanoseconds for a step of split20 {per(lambda k: times[k]['split20'] - times[k]['split0'], lambda k: after[k]):.0f},",
           f"for a step of dive {per(lambda k: times[k]['dive'], lambda k: all_[k]['dive'].steps):.0f},",
           f"for a number tried {per(lambda k: times[k]['boxes'], lambda k: all_[k]['boxes'].tried):.0f}")
+    recovered = [k for k, r in all_.items() if r["split20"].found]
+    others = [k for k in all_ if k not in set(recovered)]
+    for title, keys in (("with a result from split20", recovered), ("without", others)):
+        print(f"  the {len(keys)} {title}: search after step M30's stop {sum(after[k] for k in keys)} steps, microseconds",
+              spread([times[k]["split20"] - times[k]["split0"] for k in keys], 1000))
+    print("    and the check of their numbers:", spread([times[k]["check"] for k in recovered], 1000))
     print("  results within a time for each request, after step M30's stop (split20, dive, boxes, turns):")
     late: dict[str, Callable[[dict[str, int]], int]] = {
         "split20": lambda t: t["split20"] - t["split0"], "dive": lambda t: t["dive"], "boxes": lambda t: t["boxes"], "turns": lambda t: t["turns"]}
@@ -131,8 +137,9 @@ def main() -> None:
     for name in (*OLD, "far"):
         asked = requests(where / f"{name}.in")
         all_ = runs(where / f"{name}.replay", asked)
-        times = {(f[0], f[1]): dict(zip(TIMED, map(int, f[2:]), strict=True)) for f in (t.rstrip("\n").split("\t") for t in (where / f"{name}.time").open())}
+        times = {(f[0], f[1]): {s: int(t) for s, t in zip(TIMED, f[2:], strict=True) if t != "-"} for f in (t.rstrip("\n").split("\t") for t in (where / f"{name}.time").open())}
         assert times.keys() == all_.keys()
+        assert all(("check" in times[k]) == any(r[s].found for s in ("split20", "dive", "boxes")) for k, r in all_.items())
         fates = Counter(r["split20"].proposal for r in all_.values())
         if name in OLD:
             assert (len(all_), fates["numbers"], fates["ended"], fates["spent"]) == M34[name], name
@@ -153,9 +160,10 @@ def main() -> None:
                 dropped["nothing" if run.proposal != "numbers" else "a result all the same" if run.found else "refused"] += 1
             source = next((s for s in ("split1", "split20", "dive", "boxes") if r[s].found), None)
             numbers = r[source].numbers if source else None
-            if source is None and "--z3" in sys.argv:
-                numbers = ask(asked[key])
-                source = "z3" if numbers else "none"
+            if source is None:
+                if "--z3" in sys.argv:
+                    numbers = ask(asked[key])
+                    source = "z3" if numbers else "none"
                 rest.append((key[0], r["split20"].proposal, numbers))
             if numbers:
                 assert asked[key].fails(numbers) is None
@@ -172,7 +180,7 @@ def main() -> None:
           "and dive", sum(old[k]["dive"].found for k in left))
     print("== no result from any search:", len(rest))
     for request, fate, numbers in rest:
-        print(f"  {request}: split20 {fate}; by Z3", numbers or "no solution")
+        print(f"  {request}: split20 {fate}" + (f"; by Z3 {numbers or 'no solution'}" if "--z3" in sys.argv else ""))
     (where / "points.tsv").write_text("".join(points))
     (where / "wrong.tsv").write_text("".join(wrong))
     text = "".join(lines)

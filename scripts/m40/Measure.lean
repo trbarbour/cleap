@@ -14,6 +14,7 @@ The requests are those of step M34, and the rows are built by Lean from the orig
 * `m40 dropped FILE`: for each of those requests and each guard, `dive` on the rows without that guard, and what the original term says of its numbers.
 * `m40 time FILE REPEATS`: for the same requests, microseconds of step M30's finder, of each search after it, and of the check on the term. The order of
   the searches turns round with each repeat. Each number is the median of the repeats, in nanoseconds.
+  The check has the first numbers that `split20`, `dive` or `boxes` finds, and `-` where none of them finds any.
 -/
 
 open Cleap.Source (Ty Tm)
@@ -153,15 +154,20 @@ def Request.check (r : Request) (y : List Nat) : Bool :=
 def time (file : String) (repeats : Nat) : IO Unit := do
   for (r, gs, _) in ← open_ file do
     let n := r.unknowns
+    -- the first numbers that a search finds and the term accepts, so that no refusal is among the times of the check
+    let y := [2, 3, 4].findSome? fun i => match (timedSearch i n gs).1 with
+      | .numbers y => if r.check y then some y else none
+      | _ => none
     let mut all := (Array.range 7).map fun _ => (#[] : Array Nat)
     for k in List.range repeats do
       for i in if k % 2 = 0 then List.range 7 else (List.range 7).reverse do
-        let t ← if i < 6 then timed fun _ => timedSearch i n gs else do
-          let y := match (dive 20 2000 n gs).1 with | .numbers y => y | _ => List.replicate n k
-          let y ← force fun _ => y
-          timed fun _ => r.check y
-        all := all.modify i (·.push t)
-    IO.println ("\t".intercalate ([r.name, (r.value.map toString).getD "any"] ++ all.toList.map fun xs => toString (median xs)))
+        if i < 6 then
+          let t ← timed fun _ => timedSearch i n gs
+          all := all.modify i (·.push t)
+        else if let some y := y then
+          let t ← timed fun _ => r.check y
+          all := all.modify i (·.push t)
+    IO.println ("\t".intercalate ([r.name, (r.value.map toString).getD "any"] ++ all.toList.map fun xs => if xs.isEmpty then "-" else toString (median xs)))
 
 end M40Measure
 
