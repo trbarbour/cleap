@@ -34,6 +34,8 @@ All eight are in the class verified core, with the options `--safe --cubical-com
 
 **Membership need not be a proposition.** In the table it is a position, and a row can have several. This is why the laws are equivalences and not bijections, and why counting is an extra.
 
+**A count carries a list as evidence.** The first version spoke about every list with each member once, and held for any number where there is none. Found by Codex on PR 612.
+
 **A question is a script.** A separate query language would need laws of its own.
 
 **`owing` is a third solver.** The brief asks for two. Without one that stops, nothing would show that `undecided` is needed.

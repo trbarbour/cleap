@@ -67,7 +67,9 @@ A question is itself a script. Asking whether two visible bits can be given valu
 
 **Entailment comes in two ways.** `aged` uses the general construction: c follows from a store if telling its complement gives a contradiction. `table` looks at every row, which needs no complement and works for disjunctions too.
 
-**Counting needs care after hiding.** The table starts with four rows for two bits. Hiding one leaves four rows with two different members. That obeys every law, and the length would count the hidden bit as well. `Counts` therefore speaks of lists that have each member once. For `aged` the number is computed from the open entries, without a list.
+**Counting needs care after hiding.** The table starts with four rows for two bits. Hiding one leaves four rows with two different members. That obeys every law, and the length would count the hidden bit as well. `Counts` therefore asks for evidence: a list that has each member once, with this length. For `aged` the number itself is computed from the open entries alone.
+
+**The evidence is needed.** A first version only said that every such list has this length. That is empty where no such list exists, so a solver with infinitely many members could have claimed zero. Codex found this in review. Now a store has one number at most (`one-number`), and zero means that it has no member (`zero-is-empty`), whatever the space.
 
 **No extra promises an order or occurrences of a search.** CA14C's contract asks for each satisfying row at one position, and for the order if the whole outcome is wanted. `Listing` is weaker than both. A solver that is to meet that contract has to prove more than this signature says.
 

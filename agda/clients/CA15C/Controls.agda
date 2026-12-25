@@ -143,7 +143,7 @@ each-bit : List (Val 1)
 each-bit = (tt , false) ∷ (tt , true) ∷ []
 
 length-is-no-count : Counts Atoms tabled 1 halved (size halved) → ⊥
-length-is-no-count c = two (c each-bit members once)
+length-is-no-count c = two (one-number Atoms tabled 1 halved (each-bit , members , once , refl) c)
   where
   two : 2 ≡ 4 → ⊥
   two ()

@@ -6,9 +6,9 @@
 module CA15C.Signature where
 
 open import Kics.Base
-open import Kics.Bag using (Dec; sym; subst)
+open import Kics.Bag using (Dec; sym; trans; subst)
 open import CA13H.Language using (_⇔_)
-open import CA15C.Finite using (Once; size)
+open import CA15C.Finite using (Once; size; size-same)
 
 ------------------------------------------------------------------------
 -- 1. The meaning: contexts, valuations, constraints
@@ -90,10 +90,20 @@ module _ (S : Space) where
     Listing : Set
     Listing = (Γ : Cxt) (σ : Store Γ) → Σ (List (Val Γ)) (Lists Γ σ)
 
-    -- The number of members. It is said without a list of the solver's: every list that
-    -- has each member once has this length.
+    -- The number of members: some list has each of them once, and has this length. The
+    -- list is evidence, and the number need not be computed from it. Without it the claim
+    -- would be empty for a store with infinitely many members.
     Counts : (Γ : Cxt) → Store Γ → Nat → Set
-    Counts Γ σ n = (xs : List (Val Γ)) → Lists Γ σ xs → Once xs → size xs ≡ n
+    Counts Γ σ n = Σ (List (Val Γ)) λ xs → Lists Γ σ xs × (Once xs × (size xs ≡ n))
+
+    -- Which list it is makes no difference: a store has one number at most.
+    one-number : (Γ : Cxt) (σ : Store Γ) {m n : Nat} → Counts Γ σ m → Counts Γ σ n → m ≡ n
+    one-number Γ σ (xs , l , o , e) (ys , k , p , f) = trans (sym e) (trans
+      (size-same xs ys o p (λ ρ i → snd (k ρ) (fst (l ρ) i)) λ ρ i → snd (l ρ) (fst (k ρ) i)) f)
+
+    -- Whatever the space, finite or not: zero says that there is no member.
+    zero-is-empty : (Γ : Cxt) (σ : Store Γ) → Counts Γ σ zero → (ρ : Val Γ) → In Γ ρ σ → ⊥
+    zero-is-empty Γ σ ([] , l , _) ρ i = snd (l ρ) i
 
     Counting : Set
     Counting = (Γ : Cxt) (σ : Store Γ) → Σ Nat (Counts Γ σ)

@@ -144,17 +144,10 @@ aged-lists : Listing Atoms aged
 aged-lists n nothing  = [] , λ ρ → (λ ()) , λ ()
 aged-lists n (just σ) = listed n σ , listed-in n σ
 
--- The number of members from the open entries alone: no list is made.
+-- The number of members is computed from the open entries alone. The list is evidence.
 aged-counts : Counting Atoms aged
-aged-counts n nothing  = zero , none
-  where
-  none : Counts Atoms aged n nothing zero
-  none []       l o = refl
-  none (x ∷ xs) l o = ⊥-elim (fst (l x) (inl refl))
-aged-counts n (just σ) = models n σ , λ xs l o →
-  trans (size-same xs (listed n σ) o (listed-once n σ)
-    (λ ρ m → snd (listed-in n σ ρ) (fst (l ρ) m)) λ ρ m → snd (l ρ) (fst (listed-in n σ ρ) m))
-  (trans (counted (listed n σ)) (listed-count n σ))
+aged-counts n nothing  = zero , [] , (λ ρ → (λ ()) , λ ()) , (λ _ ()) , refl
+aged-counts n (just σ) = models n σ , listed n σ , listed-in n σ , listed-once n σ , trans (counted (listed n σ)) (listed-count n σ)
   where
   counted : (xs : List (Val n)) → size xs ≡ count xs
   counted []       = refl
