@@ -415,12 +415,15 @@ jobs:
           python3 scripts/integrate.py --self-test
           python3 scripts/merge-log.py --self-test
           python3 scripts/lean_header.py --self-test
+          python3 scripts/test_batch_pilot.py
+          python3 scripts/i35/test_batch.py
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
           python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/early_build.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
             scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py \
             scripts/value_readers.py scripts/second-kernel/second_kernel.py
+          MYPYPATH=scripts/i35:scripts/i27:scripts python3 -m mypy --strict scripts/batch_pilot.py scripts/test_batch_pilot.py
 
   # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if `changes` and
   # `scripts` succeeded, every job of a suite that this run needs succeeded, and every job of the other was skipped:
