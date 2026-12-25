@@ -55,7 +55,8 @@ def run(path: str, cases: List[str], processes: int, timeout: int) -> None:
             if (case, process) in done:
                 continue
             env = dict(os.environ, I24_CASE=case, I24_WARM=str(SLOW.get(case, WARM)))
-            command = ["lake", "env", "lean", "scripts/i24/measure.lean"]
+            # Not `lake env lean`, which leaves out the options of lakefile.toml.
+            command = ["lake", "lean", "scripts/i24/measure.lean"]
             try:
                 result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=timeout)
             except subprocess.TimeoutExpired:

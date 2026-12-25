@@ -1,0 +1,4 @@
+# Step I31 (doc/TASK-LEAN-PARALLEL-501.md): a flat typing context by one walk along the generated tests, and its proofs.
+Cleap/Bridge/I31Emit.lean
+Cleap/Bridge/I31Walk.lean
+Cleap/Tests/I31WalkTests.lean
