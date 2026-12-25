@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Step I35: a model of bounded batches with recursive subdivision (doc/TASK-I35.md section 2). **It lands nothing.**
 
-Nothing here talks to GitHub, and no script of the integration queue reads it. `Hub` is what the model asks of a host; its
-implementations are in test_batch.py (in memory) and in perf.py and replay.py (a clock and recorded times).
+Nothing here talks to GitHub. `Hub` is what the model asks of a host; its implementations are in test_batch.py (in memory), in
+perf.py and replay.py (a clock and recorded times) and, since the live pilot, in scripts/batch_pilot.py (GitHub).
 
     form       which changes make the next batch, or how long to wait for more (pure)
     fold       the state, from the journal alone (pure): a restart has nothing else to restore
