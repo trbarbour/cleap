@@ -681,13 +681,20 @@ theorem mem_insert {b c : Option Nat × Cand look} : ∀ {ds : List (Option Nat 
     · rw [ite_eq_right h, List.mem_cons, mem_insert, List.mem_cons]
       exact ⟨fun h => h.elim (.inr ∘ .inl) fun h => h.elim .inl (.inr ∘ .inr), fun h => h.elim (.inr ∘ .inl) fun h => h.elim .inl (.inr ∘ .inr)⟩
 
-/-- **The hidden unknowns in the order in which they are tried**, and the links that this costs at once. A score needs the reply for each of them. -/
-def ranked (p : Policy) (C : Cleaner) (look : Nat → Option (List Row)) (hidden : List Nat) : List (Cand look) × Nat :=
-  match p with
-  | .written => (hidden.map fun x => ⟨x, 1, fun _ => look x, rfl⟩, 0)
-  | p => (((hidden.map fun x => let r := look x; (r.map (p.score ∘ C.clean), (⟨x, 0, fun _ => r, rfl⟩ : Cand look))).foldr insert []).map (·.2), hidden.length)
+/-- **The links that a policy computes at once** for `k` hidden unknowns: a score needs the reply for each of them. -/
+def Policy.atOnce : Policy → Nat → Nat
+  | .written, _ => 0
+  | .rows, k | .bits, k => k
 
-theorem mem_ranked {p : Policy} {hidden : List Nat} {x : Nat} : (∃ c ∈ (ranked p C look hidden).1, c.name = x) ↔ x ∈ hidden := by
+/-- **The hidden unknowns in the order in which they are tried.** This computes `p.atOnce hidden.length` links. So it asks for a proof that as many are
+`left`, and a search can't come here before it has checked this. -/
+def ranked (p : Policy) (C : Cleaner) (look : Nat → Option (List Row)) (hidden : List Nat) (left : Nat) (_ : p.atOnce hidden.length ≤ left) : List (Cand look) :=
+  match p with
+  | .written => hidden.map fun x => ⟨x, 1, fun _ => look x, rfl⟩
+  | p => ((hidden.map fun x => let r := look x; (r.map (p.score ∘ C.clean), (⟨x, 0, fun _ => r, rfl⟩ : Cand look))).foldr insert []).map (·.2)
+
+theorem mem_ranked {p : Policy} {hidden : List Nat} {left : Nat} {h : p.atOnce hidden.length ≤ left} {x : Nat} :
+    (∃ c ∈ ranked p C look hidden left h, c.name = x) ↔ x ∈ hidden := by
   have key : ∀ f : Nat → Option Nat × Cand look, (∀ x, (f x).2.name = x) →
       ((∃ c ∈ ((hidden.map f).foldr insert []).map (·.2), c.name = x) ↔ x ∈ hidden) := fun f hf => by
     have hs : ∀ (xs : List (Option Nat × Cand look)) b, b ∈ xs.foldr insert [] ↔ b ∈ xs := fun xs b => by
@@ -742,9 +749,10 @@ def tries (t : Reach) (f : Nat → List Row → Nat → Found × Nat) : List (Ca
 def search (C : Cleaner) (p : Policy) (t : Reach) (limit : Nat) : (k : Nat) → (names hidden : List Nat) → (rows : List Row) → (left : Nat) → Found × Nat
   | 0, _, _, _, left => (.all [], left)
   | k + 1, names, hidden, rows, left =>
-    let cs := ranked p C (ahead limit names (C.clean rows)) hidden
-    if left < cs.2 then (.spent [], left)
-    else tries t (fun x next left => search C p t limit k (names.erase x) (hidden.erase x) next left) cs.1 [] (left - cs.2)
+    if h : p.atOnce hidden.length ≤ left then
+      tries t (fun x next left => search C p t limit k (names.erase x) (hidden.erase x) next left)
+        (ranked p C (ahead limit names (C.clean rows)) hidden left h) [] (left - p.atOnce hidden.length)
+    else (.spent [], left)
 
 theorem tries_all {t : Reach} {f : Nat → List Row → Nat → Found × Nat} : ∀ {cs : List (Cand look)} {best : List Nat} {left l : Nat} {xs : List Nat},
     tries t f cs best left = (.all xs, l) → ∃ c ∈ cs, ∃ next, look c.name = some next ∧ ∃ (ys : List Nat) (a b : Nat), xs = c.name :: ys ∧ f c.name next a = (.all ys, b)
@@ -792,9 +800,8 @@ theorem search_all {p : Policy} {t : Reach} : ∀ {k : Nat} {names hidden : List
   | 0, _, _, _, _, _, _, hk, h => by cases h; cases List.eq_nil_of_length_eq_zero hk; exact ⟨.nil, rfl⟩
   | k + 1, names, hidden, rows, left, l, xs, hk, h => by
     unfold search at h
-    dsimp only at h
     split at h
-    · cases h
+    case isFalse => cases h
     · obtain ⟨c, hc, next, hn, ys, _, _, rfl, hs⟩ := tries_all h
       have hx := mem_ranked.mp ⟨c, hc, rfl⟩
       obtain ⟨h1, h2⟩ := search_all (erase_length hx hk) hs
@@ -807,14 +814,14 @@ theorem search_dead {p : Policy} : ∀ {k : Nat} {names hidden : List Nat} {rows
   | k + 1, names, hidden, rows, left, l, b, hk, h => by
     intro ord ho
     unfold search at h
-    dsimp only at h
     split at h
-    · cases h
-    · cases ord with
+    case isFalse => cases h
+    · rename_i hl
+      cases ord with
       | nil => rw [← ho.length_eq] at hk; cases hk
       | cons x ord =>
         have hx : x ∈ hidden := ho.mem_iff.mp (.head _)
-        obtain ⟨c, hc, rfl⟩ := (mem_ranked (p := p) (C := C) (look := ahead limit names (C.clean rows))).mpr hx
+        obtain ⟨c, hc, rfl⟩ := (mem_ranked (p := p) (C := C) (look := ahead limit names (C.clean rows)) (h := hl)).mpr hx
         unfold ends
         split
         · rename_i next hn

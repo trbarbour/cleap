@@ -43,6 +43,7 @@ A `Path` is a sequence of step M53's outcomes, each for cleaned rows. Cleaning i
 | **An order lost** | `3s + 1 ≤ 0` covers `3s ≤ a + 3`. Divided it doesn't any more, and no order is left | `spoiled_lost`, `spoiled_dead` |
 | **Different unknowns are out** | both relations are about two numbers and differ at (0, 0). They aren't comparable | `other_unknowns` |
 | Too few links, wrong places, the limit on rows | each has its own reply, and none is an exclusion | `few_links`, `places`, `limited` |
+| The links that a score computes at once | `ranked` asks for a proof that they are allowed, so a search checks its allowance before it computes them | `ranked`, `Policy.atOnce`; found in review: the first version checked afterwards, with the same replies and counts |
 
 ## 3. Every order
 
