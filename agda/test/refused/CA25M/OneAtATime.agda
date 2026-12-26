@@ -2,7 +2,7 @@
 
 -- Step CA25M: one more unit of fuel can admit two answers of the same price.
 -- expect: UnequalTerms
--- because: 1 != 2
+-- because: 2 != 1
 module CA25M.OneAtATime where
 
 open import Kics.Base
