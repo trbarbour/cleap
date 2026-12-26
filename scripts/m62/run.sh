@@ -14,4 +14,4 @@ for set in train30 train100 train300 train1000 train3000 middle base rows whole 
   "$m62" replay "$out/$set.in" > "$out/$set.replay"
   "$m62" time "$out/$set.in" 5 > "$out/$set.time"
 done
-python3 -B "$here/summary.py" "$out"
+python3 -B "$here/summary.py" "$out" | tee "$out/summary.txt" # recorded.txt is the one behind the report

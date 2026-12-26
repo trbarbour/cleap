@@ -10,7 +10,7 @@ doc/TASK-LEAN-AFTER-692.md M62; doc/reports/REPORT-M62.md. Step M40 has two sear
   sum of the coefficients that can work against it.
 * `near_scaled`: the last two don't change if a row is multiplied by a positive number. The first does (`M62Tests`).
 * `reach_far`: if `reach` says "far" at `B`, then **no solution has all its numbers up to `B`**. So the boxes up to there would be in vain.
-* `Plan`, `run`: boxes and then `dive`, or `dive` and then boxes, each with a share for the first. `run_cost`: both with the look stay within one budget.
+* `Plan`, `follow`: boxes and then `dive`, or `dive` and then boxes, each with a share for the first. `follow_cost`, `choose_cost`: both with the look stay within one budget.
 * `choose_sound`, `choose_excl`: the numbers are checked on the original term, as in step M40. **Any choice is sound**, so the feature is a matter of time alone.
 
 **No rule, table or command reads this module.**
@@ -183,7 +183,7 @@ inductive Origin where
   | dive
   deriving DecidableEq, Repr
 
-/-- What a run did. There are numbers exactly where there is an origin (`run_origin`). -/
+/-- What a run did. There are numbers exactly where there is an origin (`follow_origin`). -/
 structure Run where
   proposal : Proposal
   origin : Option Origin

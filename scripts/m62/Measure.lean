@@ -81,7 +81,8 @@ def sides : List Nat := (List.range 17).map (2 ^ · - 1)
 inductive Way where
   | fixed (plan : Plan)
   | choose (policy : Policy)
-  deriving Inhabited
+
+instance : Inhabited Way := ⟨.fixed (.boxes 0)⟩
 
 def allWays : Array (String × Way) :=
   let near := Plan.boxes 2000
@@ -95,11 +96,11 @@ def Way.plan (gs : List Con) : Way → Plan
 
 def Way.run (n : Nat) (gs : List Con) : Way → Run
   | .fixed p => follow {} sides ({} : Budget).total p n gs
-  | .choose p => M62Choose.choose {} sides p n gs
+  | .choose p => Cleap.Bridge.M62Choose.choose {} sides p n gs
 
 @[noinline] def Way.proposer : Way → Proposer
-  | .fixed p => M62Choose.fixed {} sides p
-  | .choose p => M62Choose.proposer {} sides p
+  | .fixed p => Cleap.Bridge.M62Choose.fixed {} sides p
+  | .choose p => Cleap.Bridge.M62Choose.proposer {} sides p
 
 def open_ (file : String) : IO (Array (Request × List Con)) := do
   let mut out := #[]
