@@ -48,15 +48,15 @@ Rows of the table never occur in the determinant, only columns and one owner. So
 
 ## 5. How much room the bound leaves
 
-This part is a sample, not a proof. `scripts/m95/Sample.lean` takes 40 random pivots on each of 540 random systems. None of the 21,060 tables was above either bound.
+This part is a sample, not a proof. `scripts/m95/Sample.lean` takes 40 random pivots on each of 540 random systems. None of the 20,948 tables was above either bound.
 
 | Unknowns | Bits of the facts' numbers | Longest number found | Bound `L ^ (j + 1)` | Bound `(j + 1)! · B ^ (j + 1)` |
 | --- | --- | --- | --- | --- |
-| 2 | 2 | 7 | 10 | 8 |
-| 2 | 128 | 384 | 389 | 387 |
+| 2 | 2 | 6 | 10 | 8 |
+| 2 | 128 | 386 | 389 | 387 |
 | 4 | 32 | 162 | 171 | 167 |
-| 6 | 2 | 16 | 31 | 24 |
-| 6 | 128 | 891 | 915 | 909 |
+| 6 | 2 | 15 | 30 | 24 |
+| 6 | 128 | 900 | 914 | 909 |
 
 Lengths are in bits, the largest over all tables of a line. For long numbers in full rows the bound is nearly exact. For small numbers it can be twice too long. These rows have no zeros. Real guards have many, and there `L` is the better bound.
 

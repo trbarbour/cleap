@@ -13,8 +13,11 @@ open Cleap.Bridge.M95Reach Cleap.Bridge.M95Tests
 def step (s : UInt64) : UInt64 :=
   let s := s ^^^ (s <<< 13); let s := s ^^^ (s >>> 7); s ^^^ (s <<< 17)
 
-/-- A number from `-b` to `b`. -/
-def draw (s : UInt64) (b : Nat) : Int := (s.toNat * (step (s ^^^ 0x9E3779B97F4A7C15)).toNat % (2 * b + 1) : Nat) - (b : Int)
+/-- A number from `-b` to `b`, from 192 random digits. -/
+def draw (s : UInt64) (b : Nat) : Int :=
+  let u := step (s ^^^ 0x9E3779B97F4A7C15)
+  let v := step (u ^^^ 0xC2B2AE3D27D4EB4F)
+  (((s.toNat * 2 ^ 64 + u.toNat) * 2 ^ 64 + v.toNat) % (2 * b + 1) : Nat) - (b : Int)
 
 def bits (n : Nat) : Nat := if n = 0 then 0 else n.log2 + 1
 
