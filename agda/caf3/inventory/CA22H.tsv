@@ -1,0 +1,9 @@
+# Step CA22H. ../gate.py explains the kinds.
+driver	ca22h/Main.agda	--cubical-compatible	CA22H.Program as a program; what ca22h/run.py compares, counts and times
+library	ca22h/ca22h.agda-lib	name: cleap-agda-ca22h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22H/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA22H/Index.agda	--safe --cubical-compatible
+support-root	clients/CA22H/Program.agda	--safe --cubical-compatible	reads requests and prints the open keys at each end of a search, by the index, by recounting and with a shared index; what ca22h/run.py compares, counts and times when compiled
+refused	test/refused/CA22H/LeakingSibling.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22H/RepeatedTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

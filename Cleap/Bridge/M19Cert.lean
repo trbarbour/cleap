@@ -1,4 +1,4 @@
-import Cleap.Bridge.M15Sum
+import Cleap.Bridge.M48Reason
 
 /-!
 # Cleap.Bridge.M19Cert: what a certificate proves without the search that found it (step M19, an experiment)
@@ -12,7 +12,7 @@ doesn't prove that the checker returns this certificate (`first_iff` says what t
 about a request for which no certificate is at hand.
 
 * `check_of_certified`, `absent_of_status`: the statement that needs the search. A status that names a certificate says that the checker returns it.
-* `Evidence`: a certificate of the command's library, or a sum with the value's equation (step M15).
+* `Evidence`: a certificate of the command's library, a sum with the value's equation (step M15), or a derivation with rounding (step M48).
 * `confirm`: the check. It reads the enabled rules, the environment, the term and the value from the request, and builds the
   rows from them. Only the evidence comes from outside.
 * `ExcludedBy`, `AbsentBy`: what `#logic_neg_confirm` states (`Cleap.Bridge.M19Confirm`).
@@ -171,22 +171,29 @@ end Replies
 
 /-! ## Evidence, and its check -/
 
-/-- **Evidence from anywhere**: a certificate of the command's library, or multipliers for the guards and the two rows of the
-value's equation (step M15), which that library doesn't have. -/
+/-- **Evidence from anywhere**: a certificate of the command's library, or one of three kinds that library doesn't have. Those are multipliers for the
+guards and the two rows of the value's equation (step M15), and derivations of step M23, about the guards alone or with that equation. -/
 inductive Evidence where
   | rule (c : libXV.Cert)
   | sum (multipliers : List Int)
+  /-- A derivation with rounding, about the guards (step M38). -/
+  | guards (D : M23Round.Derivation)
+  /-- One with the equation of the requested value. -/
+  | value (D : M23Round.Derivation)
   deriving DecidableEq
 
-/-- The rule that must be enabled. For a sum it is the one that step M15 proposes. -/
+/-- The rule that must be enabled. **An entry of a table permits a claim, and not a way to prove it**: `guardsClash` that the guards contradict each other, and
+`valueClash` that they contradict the equation of the value. So a derivation needs the same entry as other evidence for its claim (step M48, Tim's decision). -/
 def Evidence.root : Evidence → libXV.Root
   | .rule c => libXV.root c
-  | .sum _ => .inr .valueClash
+  | .sum _ | .value _ => .inr .valueClash
+  | .guards _ => .inr .guardsClash
 
 /-- What it is about. -/
 def Evidence.scope : Evidence → Scope
   | .rule c => libXV.scope c
-  | .sum _ => .valueExcluded
+  | .sum _ | .value _ => .valueExcluded
+  | .guards _ => .noResult
 
 /-- The library's own check of a certificate, as a computation. -/
 def certOk {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : libXV.Cert → Bool
@@ -200,6 +207,8 @@ theorem certOk_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
 def Evidence.ok {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Evidence → Bool
   | .rule c => certOk ρ e v c
   | .sum ls => valueSumOk ρ e v ls
+  | .guards D => (M23Round.checkGuards ρ e D).isNone
+  | .value D => (M23Round.checkValue ρ e v D).isNone
 
 /-- **What the kernel computes**: the rule is enabled, and the evidence checks. No search, but where a rule's certificate is defined by one
 (`valueClash` and `guardsClash` by raising, REPORT-M19 section 3). -/
@@ -239,6 +248,8 @@ theorem Evidence.excl (h : w.ok ρ e v = true) (hv : Total v) : ¬ Derives ρ e 
   cases w with
   | rule c => exact libXV.excl (certOk_iff.mp h) hv
   | sum ls => exact valueSumOk_excl h hv
+  | guards D => exact M23Round.guards_excl (Option.isNone_iff_eq_none.mp h) v hv
+  | value D => exact M23Round.value_excl (Option.isNone_iff_eq_none.mp h) hv
 
 /-- **What is confirmed about one value.** That the command's reply is this evidence is *not* part of it. -/
 structure ExcludedBy (tbl : Table libXV.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) (w : Evidence) : Prop where
@@ -268,7 +279,8 @@ theorem AbsentBy.of (h : confirmAny tbl ρ e w = true) : AbsentBy tbl ρ e w := 
   have hall : ∀ v, w.ok ρ e v = true := fun v => by
     cases w with
     | rule c => exact (certOk_any v .bot hs).trans h.2
-    | sum ls => cases hs
+    | guards D => exact h.2
+    | sum _ | value _ => cases hs
   exact ⟨of_decide_eq_true h.1, hall, hs, fun v hv => w.excl (hall v) hv⟩
 
 /-- **Nothing is lost**: whatever holds of `ExcludedBy` the check finds. -/
@@ -361,6 +373,8 @@ inductive Refusal where
   | negative (row : Nat) (multiplier : Int)
   /-- A sum with the value's equation, for the reason that step M15 gives. -/
   | sum (why : Cleap.Bridge.M15Sum.Refusal)
+  /-- A derivation: its first wrong line, or its end, with the reason (`M48Reason.check_line`). -/
+  | derivation (why : Cleap.Bridge.M23Round.Refused)
   /-- It doesn't check, for no reason above: with multipliers, their sum is no contradiction. -/
   | fails
   deriving DecidableEq
@@ -383,7 +397,13 @@ def whyNot {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Evidenc
   | .sum ls => match Cleap.Bridge.M15Sum.why? ρ e v ls with
     | some r => .sum r
     | none => .fails
-  | _ => .fails
+  | .guards D => match M23Round.checkGuards ρ e D with
+    | some r => .derivation r
+    | none => .fails
+  | .value D => match M23Round.checkValue ρ e v D with
+    | some r => .derivation r
+    | none => .fails
+  | .rule _ => .fails
 
 /-- **The check with its reason** (`refusal?_none`). -/
 def refusal? {Γ : Ctx} {a : Ty} (tbl : Table libXV.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) (w : Evidence) : Option Refusal :=
@@ -418,6 +438,7 @@ def Refusal.text : Refusal → String
   | .sum (.negative i l) => s!"row {i} is an inequality, and its multiplier {l} is negative"
   | .sum (.leftover j c) => s!"the sum has unknown {j} with the coefficient {c}, so a large number satisfies it"
   | .sum (.holds k) => s!"the sum says {k} ≤ 0, which is no contradiction"
+  | .derivation r => M48Reason.Refused.text r
   | .fails => "it doesn't check for this request"
 
 end Cleap.Bridge.M19Cert
