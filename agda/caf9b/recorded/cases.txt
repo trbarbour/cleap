@@ -1,0 +1,80 @@
+ok      two modules that have nothing in common
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      a module that both import
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      one part has no root
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      a false statement in one part
+          together [UnequalTerms], turned [UnequalTerms], apart passes and [UnequalTerms]
+ok      two modules that import each other, one in each part
+          together [CyclicModuleDependency], turned [CyclicModuleDependency], apart [CyclicModuleDependency] and [CyclicModuleDependency]
+ok      a module inside a file, and a file of the same name
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      an instance that only the other part has isn't found
+          together [InstanceNoCandidate], turned [InstanceNoCandidate], apart passes and [InstanceNoCandidate]
+ok      two instances for the same type don't meet
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      numbers with another meaning in one part
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      two modules bind the same builtin
+          together [DuplicateBuiltinBinding], turned [DuplicateBuiltinBinding], apart passes and passes
+          one import over the parts' interfaces: [DuplicateBuiltinBinding]
+ok      a module binds a builtin, and Agda's own module for it is in the other part
+          together [DuplicateBuiltinBinding], turned [DuplicateBuiltinBinding], apart passes and passes
+          one import over the parts' interfaces: [DuplicateBuiltinBinding]
+ok      two modules declare the same primitive
+          together [DuplicatePrimitiveBinding], turned [DuplicatePrimitiveBinding], apart passes and passes
+          one import over the parts' interfaces: passes
+ok      a valid pair: two modules bind different builtins
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      a valid pair: both parts have the module that binds
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      a number, where only the other part imports the type of numbers
+          together passes, turned [NoBindingForBuiltin], apart passes and [NoBindingForBuiltin]
+          B uses Agda.Builtin.Nat and doesn't import it
+ok      the same with a text
+          together passes, turned [NoBindingForBuiltin], apart passes and [NoBindingForBuiltin]
+          B uses Agda.Builtin.String and doesn't import it
+ok      a shared module that does it, after a module that helps it in one part
+          together passes, turned [NoBindingForBuiltin], apart passes and [NoBindingForBuiltin]
+          Low uses Agda.Builtin.Nat and doesn't import it
+ok      both parts help it, and it passes everywhere
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+          Low uses Agda.Builtin.Nat and doesn't import it
+ok      twin: the module imports the type itself
+          together passes, turned passes, apart passes and passes
+          the order changes nothing that the evidence says
+          the parts say the same as all together
+          one import over the parts' interfaces: passes
+ok      last import, nothing is wrong: Agda checks nothing again
+ok      last import, a source has changed since: Agda checks A B Low again
+ok      last import, an interface is missing: Agda checks Low again
+ok      last import, an interface is cut: Agda checks Low again
+23 of 23 as expected

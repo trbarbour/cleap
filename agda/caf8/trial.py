@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The split audit of step CAF8 against the present gate (doc/reports/REPORT-CAF8.md). Everything happens on copies. Needs Nix.
+"""CI's audit by two jobs, ../caf3/shares.py, against the gate in one run (step CAF8, doc/reports/REPORT-CAF8.md). Everything happens on copies. Needs Nix.
 
-    trial.py mutants [NAME...]     the changed studies of CAF3's mutants.py: both audits on each, a quarter of an hour
+    trial.py mutants [NAME...]     the changed studies of CAF3's mutants.py: both audits on each, some minutes
     trial.py roots                 changes that matter because the roots are divided, the same way
-    trial.py faults                the plan, the evidence or a job isn't what it should be: some minutes
+    trial.py faults                the evidence or a job isn't what it should be: a minute
     trial.py time ROUNDS LOG       the whole study: the gate, each job by itself, and the verdict, in turn
 Exit codes: 0 as expected, 1 not.
 """
@@ -24,19 +24,28 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
-from unittest.mock import patch
 
 HERE: Final = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "caf3"), str(HERE.parents[1] / "scripts")]
+sys.path.insert(0, str(HERE.parent / "caf3"))
 sys.dont_write_bytecode = True
 
-import change_routes                    # noqa: E402
 import gate                             # noqa: E402
 import mutants                          # noqa: E402
-import split                            # noqa: E402
-from mutants import CORE, LABELS, SMALL, Copy, adding, module, root, support    # noqa: E402
+import shares                           # noqa: E402
+from mutants import BORROWS, CORE, LABELS, NUMBER, SMALL, Copy, adding, module, root, support    # noqa: E402
 
-SPLIT: Final = [sys.executable, str(HERE / "split.py")]
+FIRST, SECOND = shares.SHARES
+
+
+def shares_py(repo: Path, *args: str) -> list[str]:
+    """The study's own copy, as a job runs it in its checkout."""
+    return [sys.executable, str(repo / "agda/caf3/shares.py"), *args]
+
+
+def by_jobs(repo: Path, scratch: Path, *verdict: str) -> list[list[str]]:
+    """CI's three jobs, one after the other. A job that fails doesn't stop the verdict."""
+    files = [str(scratch / f"roots-{n}.json") for n in shares.SHARES]
+    return [shares_py(repo, "collect", str(n), f) for n, f in zip(shares.SHARES, files)] + [shares_py(repo, "verdict", *files, *verdict)]
 
 
 def start_of(at: Path, roots: Sequence[str]) -> None:
@@ -68,19 +77,21 @@ def reasons(unknown: Sequence[str]) -> set[str]:
     out = set()
     for line in unknown:
         what, _, rest = line.partition(": ")
-        for part in re.split(r"; (?=job \d: )", rest):
-            out.add(what + ": " + re.sub(r"/tmp/\S*?/agda/|/tmp/\S*?/study/|/tmp/tmp\.\w+/audit/study/", "", re.sub(r"^job \d: ", "", part)))
+        for part in re.split(r"; (?=share \d: )", rest):
+            out.add(what + ": " + re.sub(r"/tmp/\S*?/agda/|/tmp/\S*?/study/|/tmp/tmp\.\w+/audit/study/", "", re.sub(r"^share \d: ", "", part)))
     return out
 
 
 def compare(name: str, repo: Path, base: str, scratch: Path) -> tuple[Said, Said]:
     now = said([sys.executable, str(repo / "agda/caf3/gate.py"), "check", "--base", base, "--result", str(scratch / "now.tsv")], scratch / "now.tsv")
-    two = said([*SPLIT, "--repo", str(repo), "whole", str(scratch / "split"), "--base", base, "--result", str(scratch / "two.tsv")], scratch / "two.tsv")
+    *jobs, verdict = by_jobs(repo, scratch, "--base", base, "--result", str(scratch / "two.tsv"))
+    for job in jobs:
+        subprocess.run(job, stdin=subprocess.DEVNULL, capture_output=True)
+    two = said(verdict, scratch / "two.tsv")
     return now, two
 
 
 def equal(now: Said, two: Said) -> bool:
-    # In `two` a job that fails says so itself before the verdict does: those lines are the verdict's reasons too, or say that there is no plan.
     return now.code == two.code and now.findings == two.findings and now.result == two.result and reasons(now.unknown) <= reasons(two.unknown)
 
 
@@ -112,11 +123,6 @@ def bound(name: str, *imports: str) -> str:
     return module(name, "Kics.Base", *imports) + "number : {A : Set} → A → A\nnumber x = x\n{-# BUILTIN FROMNAT number #-}\n"
 
 
-def shares_of(c: Copy) -> list[list[str]]:
-    roots = [(e.path, gate.CLASS[e.kind]) for e in gate.read_inventory(gate.tsv_files(c.agda / gate.INVENTORY))[0].values() if e.kind in gate.ROOTS]
-    return [[path for path, _ in s] for s in split.divide(c.agda, roots, split.read_cost(split.COST))]
-
-
 def rooted(directory: str, name: str) -> tuple[str, ...]:
     return ("core-root", f"clients/{directory}/{name}.agda", CORE)
 
@@ -130,7 +136,7 @@ def two_places(first: Mapping[str, str], second: Mapping[str, str]) -> Callable[
             for (_, path, _), text in zip(lines, files.values()):
                 c.add(path, text)
         c.admit(*paths[0], *paths[1])
-        one, two = shares_of(c)
+        one, two = shares.shares_of(c.agda)
         assert {l[1] for l in paths[0]} <= set(one) and {l[1] for l in paths[1]} == set(two), (one, two)
     return change
 
@@ -158,6 +164,10 @@ ROOTS: Final[tuple[Case, ...]] = (
     Case("a builtin bound twice in one job", two_places({"A": bound("CA9A.A"), "B": bound("CA9A.B")}, {"C": module("CA99.C", "Kics.Base")}), 2),
     # Since 26 December no audited module may declare a primitive or bind a builtin: the report's section 8.
     Case("a builtin bound in one place", two_places({"A": bound("CA9A.A")}, {"B": module("CA99.B", "Kics.Base")}), 1),
+    # And it may not use a builtin that it doesn't import: doc/reports/REPORT-CAF9B.md. Agda accepts it only after a
+    # module that does, and the roots are imported in the order of their paths, so CA99 comes first.
+    Case("a number whose type an earlier module of the same job imports", two_places({"A": NUMBER.replace("CA99.First", "CA9A.A"), "B": BORROWS.replace("CA99.Second", "CA9A.B")}, {"C": module("CA99.C")}), 1),
+    Case("a number whose type only a module of the other job imports", two_places({"A": BORROWS.replace("CA99.Second", "CA9A.A")}, {"B": NUMBER.replace("CA99.First", "CA99.B")}), 1, apart=2),
     Case("core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 1),
 )
 
@@ -179,24 +189,6 @@ def run_differential(chosen: Sequence[Case]) -> int:
 
 # Faults of the machinery.
 
-@dataclass(frozen=True)
-class Bench:
-    """A small study with its plan and both results, which each fault then changes."""
-    repo: Path
-    plan: Path
-    evidence: tuple[Path, Path]
-
-    def verdict(self, *evidence: Path, plan: Path | None = None, base: str = "HEAD^1") -> tuple[int, str]:
-        r = subprocess.run([*SPLIT, "--repo", str(self.repo), "verdict", str(plan or self.plan), *map(str, evidence or self.evidence), "--base", base],
-                           stdin=subprocess.DEVNULL, capture_output=True, text=True)
-        return r.returncode, r.stdout + r.stderr
-
-
-def split_py(repo: Path, *args: str) -> tuple[int, str]:
-    r = subprocess.run([*SPLIT, "--repo", str(repo), *args], stdin=subprocess.DEVNULL, capture_output=True, text=True)
-    return r.returncode, r.stdout + r.stderr
-
-
 def faults() -> int:
     good = total = 0
 
@@ -212,117 +204,107 @@ def faults() -> int:
         start_of(repo, SMALL)
         adding({"Print": ["Kics.Base", STRICT]}, support("Print"))(Copy(repo / "agda"))
         mutants.commit(repo)
-        plan, one, two = at / "plan.json", at / "one.json", at / "two.json"
-        assert split_py(repo, "plan", str(plan), "--base", "HEAD^1")[0] == 0
+        first = "HEAD^1"
+
+        def run(*args: str | Path) -> tuple[int, str]:
+            r = subprocess.run(shares_py(repo, *map(str, args)), stdin=subprocess.DEVNULL, capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        one, two, changed = at / "one.json", at / "two.json", at / "changed.json"
         with ThreadPoolExecutor(2) as pool:
-            assert [r[0] for r in pool.map(lambda j: split_py(repo, "job", str(j[0]), str(plan), str(j[1])), ((1, one), (2, two)))] == [0, 0]
-        bench = Bench(repo, plan, (one, two))
-        p, a, b = split.read_plan(plan), split.read_collected(one), split.read_collected(two)
-        at_fault = at / "changed.json"
+            assert [r[0] for r in pool.map(lambda j: run("collect", *j), ((str(FIRST), one), (str(SECOND), two)))] == [0, 0]
+        a, b = shares.read_collected(one), shares.read_collected(two)
 
-        def with_plan(new: split.Plan, honest: bool) -> tuple[int, str]:
-            """Another plan. If the jobs are honest about it, their results name it."""
-            at_fault.write_text(new.text(), encoding="utf-8")
-            paths = []
-            for r in (a, b):
-                paths.append(at / f"for-{r.job}.json")
-                paths[-1].write_text(replace(r, plan=new.digest if honest else r.plan).text(), encoding="utf-8")
-            return bench.verdict(*paths, plan=at_fault)
+        def verdict(*files: Path) -> tuple[int, str]:
+            return run("verdict", *(files or (one, two)), "--base", first)
 
-        def with_second(new: split.Collected) -> tuple[int, str]:
-            at_fault.write_text(new.text(), encoding="utf-8")
-            return bench.verdict(one, at_fault)
+        def with_second(new: shares.Collected) -> tuple[int, str]:
+            changed.write_text(new.text(), encoding="utf-8")
+            return verdict(one, changed)
 
-        def without_line(r: split.Collected, start: str) -> split.Collected:
+        def without_line(r: shares.Collected, start: str) -> shares.Collected:
             lines = r.out.splitlines()
             kept = [l for l in lines[:-1] if not l.startswith(start)]
             assert len(kept) < len(lines) - 1, start
             return replace(r, out="\n".join(kept) + f"\nend\t{len(kept)}\n")
 
-        def with_line(r: split.Collected, line: str) -> split.Collected:
+        def with_line(r: shares.Collected, line: str) -> shares.Collected:
             lines = r.out.splitlines()[:-1] + [line]
             return replace(r, out="\n".join(lines) + f"\nend\t{len(lines)}\n")
 
-        expect("as it is", bench.verdict(), 0, "gate: passed")
-        expect("the results in the other order", bench.verdict(two, one), 0, "gate: passed")
-        # The plan.
-        (first, *rest), second = p.shares
-        not_ours = "the plan isn't the one that this checkout has"
-        expect("a root missing from the plan", with_plan(replace(p, shares=(tuple(rest), second)), True), 2, not_ours)
-        expect("a root in both shares", with_plan(replace(p, shares=((first, *rest), (first, *second))), True), 2, not_ours)
-        expect("a root moved to the other job", with_plan(replace(p, shares=(tuple(rest), (*second, first))), True), 2, not_ours)
-        expect("a root with another class", with_plan(replace(p, shares=(((first[0], "support"), *rest), second)), True), 2, not_ours)
-        expect("no plan", bench.verdict(plan=at / "nowhere.json"), 2, "there is no plan nowhere.json")
-        expect("another base", bench.verdict(base="HEAD"), 2, not_ours)
-        # The results.
-        expect("one result is missing", bench.verdict(one, at / "nowhere.json"), 2, "there is no evidence nowhere.json")
-        expect("one result alone", bench.verdict(one), 2, "the results are those of the jobs [1]")
-        expect("the same result twice", bench.verdict(one, one), 2, "the results are those of the jobs [1, 1]")
-        expect("a third result", bench.verdict(one, two, two), 2, "the results are those of the jobs [1, 2, 2]")
-        expect("a result under the other job's number", with_second(replace(a, job=2)), 2, "the evidence is about other roots than those asked for")
-        root_line = next(l for l in b.out.splitlines() if l.startswith("root\t"))
-        expect("a root missing from a result", with_second(without_line(b, root_line)), 2, "the evidence is about other roots than those asked for")
-        other = next(l for l in a.out.splitlines() if l.startswith("root\t"))
-        expect("the other job's root in a result too", with_second(with_line(b, other)), 2, "the evidence is about other roots than those asked for")
+        expect("as it is", verdict(), 0, "gate: passed")
+        expect("the results in the other order", verdict(two, one), 0, "gate: passed")
+        # Which results there are.
+        expect("one result is missing", verdict(one, at / "nowhere.json"), 2, "there is no nowhere.json")
+        expect("both are missing", verdict(at / "neither.json", at / "nowhere.json"), 2, "there is no neither.json")
+        expect("no result at all", run("verdict", "--base", first), 2, "the results are those of the shares []")
+        expect("one result alone", verdict(one), 2, "the results are those of the shares [1]")
+        expect("the same result twice", verdict(one, one), 2, "the results are those of the shares [1, 1]")
+        expect("a third result", verdict(one, two, two), 2, "the results are those of the shares [1, 2, 2]")
+        # For which roots.
+        others = "share 2 was collected for other roots than this commit gives it"
+        expect("a result under the other share's number", with_second(replace(a, share=SECOND)), 2, others)
+        expect("a result for a root less", with_second(replace(b, roots=b.roots[1:])), 2, others)
+        expect("a result for the other share's root too", with_second(replace(b, roots=(a.roots[0], *b.roots))), 2, others)
+        asked = "the evidence is about other roots than those asked for"
+        expect("the evidence lacks a root", with_second(without_line(b, next(l for l in b.out.splitlines() if l.startswith("root\t")))), 2, asked)
+        expect("the evidence has the other share's root", with_second(with_line(b, next(l for l in a.out.splitlines() if l.startswith("root\t")))), 2, asked)
+        # What it says.
         expect("a module missing from a result", with_second(without_line(b, "module\tKics.Base\t")), 2, "the evidence isn't closed")
-        expect("a shared module with fewer imports in one result", with_second(without_line(b, "import\tKics.Base\tAgda.Builtin.Bool")), 2, "the jobs disagree about Kics.Base")
-        expect("a shared module that breaks a rule in one result only", with_second(with_line(b, "breach\tKics.Base\tpostulates x")), 2, "the jobs disagree about Kics.Base")
-        expect("the collector failed in one job", with_second(replace(b, code=137, out="")), 2, "job 2: the collector of evidence ended with exit code 137")
-        expect("the collector's output is cut", with_second(replace(b, out=b.out[:-9])), 2, "job 2: the evidence isn't whole")
+        expect("a shared module with fewer imports in one result", with_second(without_line(b, "import\tKics.Base\tAgda.Builtin.Bool")), 2, "the shares disagree about Kics.Base")
+        expect("a shared module that breaks a rule in one result only", with_second(with_line(b, "breach\tKics.Base\tpostulates x")), 2, "the shares disagree about Kics.Base")
+        expect("the collector failed in one job", with_second(replace(b, code=137, out="")), 2, "share 2: the collector of evidence ended with exit code 137")
+        expect("the collector's output is cut", with_second(replace(b, out=b.out[:-9])), 2, "share 2: the evidence isn't whole")
         whole = two.read_text(encoding="utf-8")
         for part in (0.0, 0.5, 1.0):
-            at_fault.write_text(whole[:int(part * (len(whole) - 1))], encoding="utf-8")
-            expect(f"a file cut after {part:.0%}, without its end", bench.verdict(one, at_fault), 2, "isn't whole" if part < 1 else "isn't a file of the form")
-        expect("another toolchain", with_second(replace(b, toolchain=a.toolchain[:-5] + "x.drv")), 2, "the jobs had different toolchains")
-        expect("made for another plan", with_second(replace(b, plan="0" * 64)), 2, "job 2 worked on another plan")
-        expect("made from another tree", with_second(replace(b, tree="0" * 40)), 2, "job 2 read another commit")
+            changed.write_text(whole[:int(part * (len(whole) - 1))], encoding="utf-8")
+            expect(f"a file cut after {part:.0%}, without its end", verdict(one, changed), 2, "isn't whole" if part < 1 else "isn't a file of the form")
+        # From what it was made.
+        expect("another toolchain", with_second(replace(b, toolchain=a.toolchain[:-5] + "x.drv")), 2, "share 2 was collected with another toolchain than this commit's")
+        # Both the same, and wrong: comparing them with each other isn't enough.
+        odd = [at / "odd-1.json", at / "odd-2.json"]
+        for r, o in zip((a, b), odd):
+            o.write_text(replace(r, toolchain=a.toolchain[:-5] + "x.drv").text(), encoding="utf-8")
+        expect("the same other toolchain in both", verdict(*odd), 2, "share 1 was collected with another toolchain than this commit's")
+        expect("made from another tree", with_second(replace(b, tree="0" * 40)), 2, "share 2 was collected from another commit")
         # A job is killed: no file, and so no verdict.
         late = at / "late.json"
-        job = subprocess.Popen([*SPLIT, "--repo", str(repo), "job", "2", str(plan), str(late)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        job = subprocess.Popen(shares_py(repo, "collect", "2", str(late)), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         time.sleep(5)
         os.killpg(job.pid, signal.SIGKILL)
         expect("a job is killed", (job.wait(), "" if late.exists() else "it leaves no result"), -9, "it leaves no result")
-        expect("the verdict after that", bench.verdict(one, late), 2, "there is no evidence late.json")
+        expect("the verdict after that", verdict(one, late), 2, "there is no late.json")
         # Interfaces that lie in the checkout, unseen by git: the job has a copy without them.
         (repo / ".git/info/exclude").write_text("_build\n")
         lying = repo / "agda/_build/2.8.0.2/agda/src/Kics/Base.agdai"
         lying.parent.mkdir(parents=True)
         lying.write_bytes(b"from a worker of CAF7")
         again = at / "again.json"
-        assert split_py(repo, "job", "2", str(plan), str(again))[0] == 0
+        assert run("collect", "2", again)[0] == 0
         expect("interfaces lie in the checkout", (0 if again.read_text() == whole else 1, "the same result, byte for byte"), 0, "the same result, byte for byte")
         # The checkout changes.
+        first = gate.git(repo, "rev-parse", first).strip()
         (repo / "agda/src/Kics/Base.agda").write_text((repo / "agda/src/Kics/Base.agda").read_text() + "-- x\n")
-        expect("a job on changed files", split_py(repo, "job", "1", str(plan), str(late)), 2, "aren't those of the commit")
-        expect("the verdict on changed files", bench.verdict(), 2, "aren't those of the commit")
+        expect("a job on changed files", run("collect", "1", late), 2, "aren't those of the commit")
+        expect("the verdict on changed files", verdict(), 2, "aren't those of the commit")
         mutants.commit(repo)
-        expect("a job on another commit than the plan's", split_py(repo, "job", "1", str(plan), str(late)), 2, "the plan is for commit")
-        expect("the plan and the results of the commit before", bench.verdict(base=p.base or ""), 2, not_ours)
-        new = at / "new.json"
-        assert split_py(repo, "plan", str(new), "--base", p.base or "")[0] == 0
-        expect("the results of the commit before, with the new plan", bench.verdict(plan=new, base=p.base or ""), 2, "job 1 worked on another plan")
-        digest = split.read_plan(new).digest
-        one.write_text(replace(a, plan=digest).text(), encoding="utf-8")
-        expect("the same, and they claim the new plan", bench.verdict(plan=new, base=p.base or ""), 2, "job 1 read another commit")
-        one.write_text(a.text(), encoding="utf-8")
+        expect("the results of the commit before", verdict(), 2, "share 1 was collected from another commit")
+        claims = [at / "claim-1.json", at / "claim-2.json"]
+        # The commit's new root goes into a share: results that claim the new commit are for other roots than it has.
+        more = Copy(repo / "agda")
+        more.add("clients/CA99/More.agda", module("CA99.More", "Kics.Base"))
+        more.text("caf3/inventory/NEW.tsv", lambda t: t + f"core-root\tclients/CA99/More.agda\t{CORE}\n")
+        mutants.commit(repo)
+        source = shares.source_of(repo)
+        for r, c in zip((a, b), claims):
+            c.write_text(replace(r, commit=source[0], tree=source[1]).text(), encoding="utf-8")
+        expect("a new root, and results that claim the new commit", verdict(*claims), 2, "was collected for other roots than this commit gives it")
         Copy(repo / "agda").line(LABELS, f"support-root\t{LABELS}\t{CORE}\tit only prints")
         mutants.commit(repo)
-        code, text = bench.verdict(base=p.base or "")
-        expect("the inventory changed after the plan", (code, text), 2, not_ours)
+        code, text = verdict()
+        expect("the inventory changed after the results", (code, text), 2, "was collected from another commit")
         expect("and the gate's own finding about that change is still there", (code, text), 2, "to 'support-root | --safe --cubical-compatible', and no line that this change adds")
 
-    # `all green`, if CI had the jobs in its matrix and the verdict as one more job: scripts/change_routes.py with one more name.
-    with patch.object(change_routes, "AGDA_JOBS", ("agda", "agda-verdict")):
-        def green(agda: str, verdict: str | None) -> tuple[int, str]:
-            result = {"changes": "success", "scripts": "success", "agda": agda} | {j: "skipped" for j in change_routes.LEAN_JOBS} | ({"agda-verdict": verdict} if verdict else {})
-            needs: dict[str, object] = {j: {"result": r, "outputs": {"lean": "false", "agda": "true"} if j == "changes" else {}} for j, r in result.items()}
-            why = change_routes.refusal(needs)
-            return (1, why) if why else (0, "all green")
-        expect("all green: jobs and verdict succeeded", green("success", "success"), 0, "all green")
-        for bad in ("failure", "cancelled", "skipped"):
-            expect(f"all green: the verdict ended as {bad}", green("success", bad), 1, f"agda-verdict: {bad}, must be success")
-        expect("all green: there is no verdict", green("success", None), 1, "unexpected jobs")
-        expect("all green: a job was lost, whatever the verdict says", green("cancelled", "success"), 1, "agda: cancelled, must be success")
     print(f"{good} of {total} as expected")
     return 0 if good == total else 1
 
@@ -374,25 +356,21 @@ def timed(rounds: int, log: Path, revision: str) -> int:
         at, repo = Path(d), Path(d) / "study"
         subprocess.run(["git", "clone", "-q", "--no-checkout", str(HERE.parents[1]), str(repo)], check=True)
         subprocess.run(["git", "checkout", "-q", "--detach", revision], cwd=repo, check=True)
-        plan = at / "plan.json"
-        assert split_py(repo, "plan", str(plan), "--base", "HEAD^1")[0] == 0
-        split.toolchain_of(repo / "agda")       # warm: Nix's own files, and what the page cache then holds
+        shares.toolchain_of(repo / "agda")      # warm: Nix's own files, and what the page cache then holds
         same = True
         for n in range(1, rounds + 1):
-            now, two, ev = at / f"now-{n}.tsv", at / f"two-{n}.tsv", [at / f"{j}-{n}.json" for j in split.JOBS]
-            steps: list[tuple[str, list[str]]] = [("gate", [sys.executable, str(repo / "agda/caf3/gate.py"), "check", "--base", "HEAD^1", "--result", str(now)])]
-            jobs = [(f"job {j}", [*SPLIT, "--repo", str(repo), "job", str(j), str(plan), str(ev[j - 1])]) for j in split.JOBS]
-            steps = jobs[::-1] + steps if n % 2 == 0 else steps + jobs
-            steps.append(("verdict", [*SPLIT, "--repo", str(repo), "verdict", str(plan), *map(str, ev), "--base", "HEAD^1", "--result", str(two)]))
-            for name, command in steps:
+            scratch = at / f"round-{n}"
+            scratch.mkdir()
+            now, two = scratch / "now.tsv", scratch / "two.tsv"
+            one: list[tuple[str, list[str]]] = [("gate", [sys.executable, str(repo / "agda/caf3/gate.py"), "check", "--base", "HEAD^1", "--result", str(now)])]
+            *jobs, verdict = zip([*(f"job {j}" for j in shares.SHARES), "verdict"], by_jobs(repo, scratch, "--base", "HEAD^1", "--result", str(two)))
+            for name, command in [*(jobs[::-1] + one if n % 2 == 0 else one + jobs), verdict]:
                 code, wall, cpu, peak = clocked(command)
                 line = f"{n}\t{name}\t{code}\t{wall:.1f}\t{cpu:.1f}\t{peak // 1024}"
                 print(line, flush=True)
                 with log.open("a", encoding="utf-8") as f:
                     f.write(line + "\n")
             same = same and now.read_bytes() == two.read_bytes()
-            for j, e in zip(split.JOBS, ev):
-                subprocess.run(["cp", str(e), str(log.parent / f"evidence-{j}.json")], check=True)
         print("the result files are the same, byte for byte" if same else "the result files DIFFER")
         return 0 if same else 1
 
