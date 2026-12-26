@@ -1,0 +1,12 @@
+# Step CA20C. ../gate.py explains the kinds.
+core-root	clients/CA20C/Assign.agda	--safe --cubical-compatible
+core-root	clients/CA20C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA20C/Ends.agda	--safe --cubical-compatible
+core-root	clients/CA20C/Match.agda	--safe --cubical-compatible
+core-root	clients/CA20C/Order.agda	--safe --cubical-compatible
+core-root	clients/CA20C/Partition.agda	--safe --cubical-compatible
+refused	test/refused/CA20C/KeyLeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20C/LiteralOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20C/SkippedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20C/StoppedAsFailed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20C/ValueForPath.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

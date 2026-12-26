@@ -1,0 +1,3 @@
+clients/CA20K/Readers.agda
+clients/CA20K/Stores.agda
+clients/CA20K/Controls.agda

@@ -57,8 +57,19 @@ grep -qF "E6: Cleap.Bridge.E6Forged names" <<<"$out" \
 fresh_scratch
 sed -i '1i import Cleap.Bridge.V18Tests' "$scratch/Cleap/Bridge/V22Tests.lean"
 expect_inventory I19 "I19: Cleap.Bridge.V22Tests is not audited: it imports the audit: Cleap.Bridge.V22Tests → Cleap.Bridge.V18Tests → Cleap.Bridge.AuditAllImports"
+# Step I43: a list that the build writes, back in the tree, where the build's own would hide it.
+fresh_scratch
+printf 'import Cleap.Bridge.AuditGates\n' > "$scratch/Cleap/Bridge/AuditAllImports.lean"
+expect_inventory I43 "Cleap/Bridge/AuditAllImports.lean is written by the build"
 # Step I33: a fixture that no build compiles any more, so that its checks would never run: its import is only a comment.
 fresh_scratch
 sed -i 's/^import Cleap\.Tests\.P17Fault$/-- &/' "$scratch/CleapTests.lean"
 expect_inventory I33 "I33: the fixture Cleap.Tests.P17Fault is compiled by no build"
 rm -rf "$scratch"
+# Step I43: a study's package that requires this one can't be loaded unless its manifest names the package `lists` too.
+# No other check builds such a package. `lake update` in its directory adds the entry.
+missing=$(git ls-files 'scripts/*/lake-manifest.json' | xargs grep -l '"name": "KicsLean"' | xargs grep -L '"name": "lists"' || true)
+[ -z "$missing" ] || fail "I43: no entry for the package lists; run \`lake update\` beside ${missing//$'\n'/, }"
+# The queue's refresh of a change asks this program to write its files in git (I10 K6): there are none, and the tree conforms.
+[ -z "$(lake -q exe inventory --list-generated)" ] || fail "I43: a generated list is in git"
+lake -q exe inventory --write > /dev/null || fail "I43: inventory --write doesn't check a conforming tree"

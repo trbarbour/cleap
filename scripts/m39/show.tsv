@@ -1,0 +1,648 @@
+0	Bridge.M2Client.between(3, 1) any	137671
+0	Bridge.M2Client.between(3, 1) 2	108310
+0	Bridge.M2Client.between(1, 3) 4	176950
+0	Bridge.M2Client.between(1, 3) any	92124
+0	Bridge.A4Tests.par2(3) any	644263
+0	Bridge.A4Tests.par2(3) 3	518058
+0	Bridge.A4Tests.cs(0) any	190682
+0	Bridge.A4Tests.cs(1) any	204761
+0	Bridge.A4Tests.three(0) any	576596
+0	Bridge.A4Tests.threeH(0) any	181263
+0	Bridge.A4Tests.twoRows(0) any	703343
+0	Bridge.A5Tests.threeRows(0) any	523241
+0	Bridge.A5Tests.twoSat(0) any	122342
+0	Bridge.A5Tests.cutFull(0) any	704504
+0	Bridge.A5Tests.cutLess(0) any	1018508
+0	Bridge.A5Tests.badHint(0) any	579896
+0	Bridge.M13Client.round3() any	7324168
+0	Bridge.M13Client.pinned() 1	8897359
+0	Bridge.M9Client.part(64, 100, 100) any	384810
+0	Bridge.M9Client.part(100, 10, 200) any	474286
+0	Bridge.M9Client.part(100, 200, 10) any	459769
+0	Bridge.M9Client.part(100, 60, 60) any	502098
+0	Bridge.M9Client.part(1000, 499, 499) any	1745635
+0	Bridge.M9Client.part(100, 10, 10) any	1111252
+0	Bridge.M10Client.grow() any	1102960
+0	Bridge.M10Client.later(1) any	1641238
+0	Bridge.M9Client.under(100, 200) 60	842361
+0	Bridge.M9Client.under(100, 200) 49	3210874
+0	Bridge.M11Client.doubled(5) any	1038894
+0	Bridge.M11Client.doubled(4) any	225603
+0	Bridge.M11Client.three(3, 1) any	571395
+0	Bridge.M11Client.three(4, 1) any	2676085
+0	Bridge.M11Client.three(100, 40) any	1865853
+0	Bridge.M11Client.three(3, 1) 2	503147
+0	Bridge.M10Client.later(0) any	253156
+0	Bridge.M12Client.crowded(30) 1	1498567
+0	Bridge.M11Client.three(100, 40) 80	2357740
+0	Bridge.M12Client.crowded(30) any	1835076
+0	Bridge.M11Client.three(100, 33) any	5579213
+0	Bridge.M12Client.gap() any	8602454
+0	Bridge.M12Client.gapSum() any	3482961
+0	Bridge.M13Client.round3H() any	4828656
+0	Bridge.M13Client.control() any	704519
+0	Bridge.M13Client.halves() any	11668020
+0	Bridge.M13Client.pinned() 0	159594
+0	Bridge.M15Client.pinnedCap() 5	539926
+0	Bridge.M15Client.pinnedOff() 1	4229987
+0	Bridge.M15Client.chased() 1	886381
+0	Bridge.M15Client.pinned2() 1	175987
+0	Bridge.M15Client.pinnedBy(1) 1	7152303
+0	Bridge.M15Client.pinnedBy(2) 1	178895
+0	Bridge.M15Client.pinnedSum() 1	1147642
+0	Bridge.M13Client.round3H() 5	8293410
+0	Bridge.M16Client.rounded() any	7254032
+0	Bridge.M1Client.bounded(2) any	31246
+0	Bridge.M1Client.bounded(2) 4	160473
+0	Bridge.M1Client.bounded(4) any	119528
+0	Bridge.M1Client.bounded(3) 2	167338
+0	Bridge.M1Client.bounded(3) 4	174297
+0	Bridge.M1Tests.nb(4) 4	109396
+0	Bridge.M21Client.priced(2, 3) 3	21785573
+0	Bridge.M25Client.halves(7) 0	1648981
+0	Bridge.M2Client.between(1, 3) 0	160871
+0	Bridge.M2Client.between(2, 2) any	98872
+0	Bridge.M2Client.between(2, 2) 1	155118
+0	Bridge.M2Client.between(2, 2) 3	167052
+0	Bridge.M2Client.between'(3, 1) any	126799
+0	Bridge.M2Client.between'(1, 3) 4	226360
+0	Bridge.M2Client.between'(2, 2) 1	182732
+0	Bridge.M3Client.shifted(0, 3) any	107133
+0	Bridge.M3Client.shifted(0, 3) 0	130437
+0	Bridge.M3Client.shifted(1, 3) any	110200
+0	Bridge.M3Client.shifted(1, 3) 5	178071
+0	Bridge.M3Client.shifted(3, 1) any	124965
+0	Bridge.M3Client.shifted(2, 2) any	107481
+0	Bridge.M3Client.shifted(3, 1) 2	122892
+0	Bridge.M3Client.shifted'(1, 3) any	118095
+0	Bridge.M3Client.shifted'(0, 3) 0	147941
+0	Bridge.M3Client.shifted'(1, 3) 5	210886
+0	Bridge.M3Client.shifted'(3, 1) any	139542
+0	Bridge.M3Client.shifted(2, 2) 2	181895
+0	Bridge.M3Client.shifted(2, 2) 4	199143
+0	Bridge.M3Client.shifted(0, 3) 5	193492
+0	Bridge.M3Client.shifted(1, 3) 0	137787
+0	Bridge.M3Client.shifted(2, 2) 0	129786
+0	Bridge.M3Client.shifted(2, 2) 5	196471
+0	Bridge.M3Client.shifted(3, 1) 0	120410
+0	Bridge.M3Client.shifted(3, 1) 5	139439
+0	Bridge.M4Client.plusLo(2, 4) any	173188
+0	Bridge.M4Client.plusLo(2, 4) 1	204942
+0	Bridge.M4Client.plusLo(2, 4) 2	242837
+0	Bridge.M4Client.plusLo(2, 4) 7	268746
+0	Bridge.M4Client.plusLo(4, 2) any	188854
+0	Bridge.M4Client.plusLo(2, 4) 4	184015
+0	Bridge.M4Client.plusLo(2, 4) 6	185507
+0	Bridge.M4Client.plusLo(3, 3) any	181840
+0	Bridge.M4Client.plusLo(3, 3) 2	207909
+0	Bridge.M4Client.plusLo(3, 3) 5	256291
+0	Bridge.M4Client.plusLo(3, 3) 7	270809
+0	Bridge.M4Tests.plusLoR(2, 4) 2	257220
+0	Bridge.M4Tests.retLo(2, 4) any	112431
+0	Bridge.M4Tests.retLo(2, 4) 3	150942
+0	Bridge.M4Tests.retLo(2, 4) 2	125114
+0	Bridge.M4Tests.maxLo(2, 4) 1	389900
+0	Bridge.M5Client.sum2(2) any	191339
+0	Bridge.M5Client.sum2(2) 0	328572
+0	Bridge.M5Client.sum2(2) 3	357326
+0	Bridge.M5Client.sum2(2) 4	218580
+0	Bridge.M5Client.sum2(2) 1	302818
+0	Bridge.M5Client.sum2(2) 2	338132
+0	Bridge.M5Client.sum2(2) 5	203643
+0	Bridge.M5Client.sum2(0) any	185116
+0	Bridge.M5Tests.sum2U(2, 3) any	235705
+0	Bridge.M5Tests.sum2U(2, 3) 3	1146819
+0	Bridge.M5Tests.sum2U(2, 3) 7	1216577
+0	Bridge.M5Tests.sum2U(3, 2) any	491615
+0	Bridge.M5Tests.dbl(2) 3	415665
+0	Bridge.M5Tests.sumSS(2) 1	239657
+0	Bridge.M5Tests.sumSS(2) 5	393748
+0	Bridge.M5Tests.two2(1, 3, 5) any	135293
+0	Bridge.M5Tests.two2(3, 1, 5) any	130378
+0	Bridge.M5Tests.two2(2, 2, 5) any	132536
+0	Bridge.M5Tests.rel2(2) 5	222095
+0	Bridge.M6Client.capped(2, 5) 5	253304
+0	Bridge.M6Client.capped(2, 4) 5	365758
+0	Bridge.M6Client.capped(2, 4) 4	246244
+0	Bridge.M6Client.upTo(2) 5	217586
+0	Bridge.M6Client.upTo(2) 3	343677
+0	Bridge.M6Client.downTo(10) 3	219913
+0	Bridge.M6Client.coins(12) 5	201638
+0	Bridge.M6Client.coins(12) 7	309535
+0	Bridge.M6Client.parity(10) 3	348378
+0	Bridge.M5Tests.sum2U(2, 3) 6	247181
+0	Bridge.M6Tests.twiceOnce(2) 5	377977
+0	Bridge.M7Max.maxF(9, 3) 5	466248
+0	Bridge.M7Max.maxF(3, 9) 5	607854
+0	Bridge.M7Max.maxF(3, 3) 5	787637
+0	Bridge.M7Max.maxF(3, 3) any	255346
+0	Bridge.M7Max.exchanged(3, 9) 5	786010
+0	Bridge.M7Max.exchanged(9, 9) 5	471583
+0	Bridge.M7Max.oneList(3, 9) 5	874588
+0	Bridge.M7Max.oneList(9, 9) 5	544495
+0	Bridge.M7Max.twiceChosen(1) 3	335997
+0	Bridge.M7Max.once(1) 3	385588
+0	Bridge.M7Client.twice(3, 9) 4	266012
+0	Bridge.M7Client.twice(0, 9) 5	232560
+0	Bridge.M7Client.odd(0) 4	220078
+0	Bridge.M7Client.odd(0) 0	164350
+0	Bridge.M7Client.twiceBeside(2) 4	325611
+0	Bridge.M7Client.capped(2, 4) any	244692
+0	Bridge.M7Client.capped(2, 3) any	258847
+0	Bridge.M7Client.ordered(3, 1) any	245813
+0	Bridge.M7Client.ordered(1, 3) any	247452
+0	Bridge.M7Client.climb(0) any	1218086
+0	Bridge.M7Client.parity(0) any	1558780
+0	Bridge.M7Client.together(5) any	254760
+0	Bridge.M7Client.together(0) any	201627
+0	Bridge.M7Client.twice(0, 9) 4	206893
+0	Bridge.M7Client.odd(0) 5	193688
+0	Bridge.M7Client.twiceBeside(1) 4	243253
+0	Bridge.M7Client.twiceBeside(2) 7	337778
+0	Bridge.M8Client.sides(3, 2) any	1574043
+0	Bridge.M8Client.sides(2, 3) any	263126
+0	Bridge.M8Client.unreadSide(3, 2) any	449465
+0	Bridge.M8Client.sidesBare(3, 2) any	1341359
+0	Bridge.M8Client.level(2) any	230484
+0	Bridge.M8Client.chain(3, 5) any	315438
+0	Bridge.M8Client.chain(5, 3) any	337177
+0	Bridge.M8Client.tail() any	1621587
+0	Bridge.M8Client.shared(2, 1) any	308700
+0	Bridge.M8Client.sharedTwice(3, 2) any	386202
+0	Bridge.M8Client.shared(5, 1) any	401011
+0	Bridge.M8Client.shared(100, 10) any	1010579
+0	Bridge.M8Client.threeUp(1) any	278574
+0	Bridge.M8Client.sides(3, 2) 1	1543651
+0	Bridge.M8Client.readTwice(4) any	407952
+0	Bridge.M7Client.climb(0) 3	1168648
+0	Bridge.M8Client.shared(100, 90) any	429984
+0	Bridge.M9Client.part(5, 1, 1) any	435504
+0	Bridge.M9Client.part(5, 1, 4) any	357235
+0	Bridge.M9Client.nested(2, 1) any	710335
+0	Bridge.M9Client.nested(2, 2) any	400406
+0	Bridge.M9Client.evens(1) any	393601
+0	Bridge.M9Client.nested(13, 12) any	3063441
+0	Bridge.M9Client.part(64, 1, 1) any	1016990
+0	Bridge.M9Client.upTo() any	83137
+0	Bridge.M9Client.under(5, 9) any	493128
+0	Bridge.M9Client.underOr(5, 7) 2	1683155
+0	Bridge.M9Client.underOr(5, 2) 2	1108133
+0	Bridge.M9Client.underOr(5, 7) 3	1020390
+0	Bridge.M11Client.odd() any	4420590
+0	Bridge.M9Client.partBare(5, 1, 1) any	398671
+0	Bridge.M9Client.evens(6) any	453035
+0	Bridge.M9Client.chase() any	2392376
+0	Bridge.M9Client.under(5, 9) 2	595671
+0	Bridge.M9Client.under(5, 9) 3	356436
+0	Bridge.M9Client.upTo() 2	146133
+0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	86201
+0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	96053
+0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	29501
+0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	147941
+0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	129559
+0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	94202
+0	Bridge.M1Client.bounded(⊥) any	30458
+0	Bridge.M1Client.bounded(⊥) 0	29810
+0	Bridge.M1Client.bounded(4) 4	128502
+0	Bridge.R4Tests.twoPub(3, 1) any	89344
+0	Bridge.R4Tests.twoPub(1, 3) 2	123477
+0	Bridge.R4Tests.mutLo(1, 3) 2	144033
+0	Bridge.R4Tests.mutLo(3, 1) 3	139234
+0	Bridge.R4Tests.mutLo(3, 1) 2	118115
+0	Bridge.R4Tests.mutLo(1, 3) 1	123397
+0	Bridge.M19Client.equation() any	1530798
+0	Bridge.M19Client.raised() any	126526
+0	Bridge.M19Client.summed() any	135897
+0	Bridge.M19Client.raised() 0	197227
+1	Bridge.M19Client.equation() any	1404529
+1	Bridge.M19Client.raised() any	94031
+1	Bridge.M19Client.summed() any	106489
+1	Bridge.M19Client.raised() 0	176690
+1	Bridge.R4Tests.twoPub(3, 1) any	76466
+1	Bridge.R4Tests.twoPub(1, 3) 2	104091
+1	Bridge.R4Tests.mutLo(1, 3) 2	123389
+1	Bridge.R4Tests.mutLo(3, 1) 3	122532
+1	Bridge.R4Tests.mutLo(3, 1) 2	105991
+1	Bridge.R4Tests.mutLo(1, 3) 1	105273
+1	Bridge.M1Client.bounded(⊥) any	27051
+1	Bridge.M1Client.bounded(⊥) 0	27688
+1	Bridge.M1Client.bounded(4) 4	110412
+1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	28502
+1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	93553
+1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	78087
+1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	80109
+1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	74377
+1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	85696
+1	Bridge.M9Client.part(5, 1, 1) any	410699
+1	Bridge.M9Client.part(5, 1, 4) any	335736
+1	Bridge.M9Client.nested(2, 1) any	735598
+1	Bridge.M9Client.nested(2, 2) any	395294
+1	Bridge.M9Client.evens(1) any	384155
+1	Bridge.M9Client.nested(13, 12) any	3025454
+1	Bridge.M9Client.part(64, 1, 1) any	1014383
+1	Bridge.M9Client.upTo() any	72231
+1	Bridge.M9Client.under(5, 9) any	340658
+1	Bridge.M9Client.underOr(5, 7) 2	972739
+1	Bridge.M9Client.underOr(5, 2) 2	745963
+1	Bridge.M9Client.underOr(5, 7) 3	577506
+1	Bridge.M11Client.odd() any	3976427
+1	Bridge.M9Client.partBare(5, 1, 1) any	343118
+1	Bridge.M9Client.evens(6) any	414679
+1	Bridge.M9Client.chase() any	2242918
+1	Bridge.M9Client.under(5, 9) 2	520476
+1	Bridge.M9Client.under(5, 9) 3	324233
+1	Bridge.M9Client.upTo() 2	128604
+1	Bridge.M8Client.sides(3, 2) any	1508124
+1	Bridge.M8Client.sides(2, 3) any	223205
+1	Bridge.M8Client.unreadSide(3, 2) any	409738
+1	Bridge.M8Client.sidesBare(3, 2) any	1286977
+1	Bridge.M8Client.level(2) any	216111
+1	Bridge.M8Client.chain(3, 5) any	288546
+1	Bridge.M8Client.chain(5, 3) any	328491
+1	Bridge.M8Client.tail() any	1588622
+1	Bridge.M8Client.shared(2, 1) any	295380
+1	Bridge.M8Client.sharedTwice(3, 2) any	371128
+1	Bridge.M8Client.shared(5, 1) any	387242
+1	Bridge.M8Client.shared(100, 10) any	1014299
+1	Bridge.M8Client.threeUp(1) any	264572
+1	Bridge.M8Client.sides(3, 2) 1	1450185
+1	Bridge.M8Client.readTwice(4) any	380635
+1	Bridge.M7Client.climb(0) 3	1147713
+1	Bridge.M8Client.shared(100, 90) any	400118
+1	Bridge.M7Client.twice(3, 9) 4	259434
+1	Bridge.M7Client.twice(0, 9) 5	216413
+1	Bridge.M7Client.odd(0) 4	203689
+1	Bridge.M7Client.odd(0) 0	157971
+1	Bridge.M7Client.twiceBeside(2) 4	317823
+1	Bridge.M7Client.capped(2, 4) any	235119
+1	Bridge.M7Client.capped(2, 3) any	246248
+1	Bridge.M7Client.ordered(3, 1) any	235321
+1	Bridge.M7Client.ordered(1, 3) any	232295
+1	Bridge.M7Client.climb(0) any	1173080
+1	Bridge.M7Client.parity(0) any	1207423
+1	Bridge.M7Client.together(5) any	237245
+1	Bridge.M7Client.together(0) any	179474
+1	Bridge.M7Client.twice(0, 9) 4	195545
+1	Bridge.M7Client.odd(0) 5	183750
+1	Bridge.M7Client.twiceBeside(1) 4	227781
+1	Bridge.M7Client.twiceBeside(2) 7	321974
+1	Bridge.M7Max.maxF(9, 3) 5	472874
+1	Bridge.M7Max.maxF(3, 9) 5	614837
+1	Bridge.M7Max.maxF(3, 3) 5	789169
+1	Bridge.M7Max.maxF(3, 3) any	251635
+1	Bridge.M7Max.exchanged(3, 9) 5	818229
+1	Bridge.M7Max.exchanged(9, 9) 5	542113
+1	Bridge.M7Max.oneList(3, 9) 5	947666
+1	Bridge.M7Max.oneList(9, 9) 5	591461
+1	Bridge.M7Max.twiceChosen(1) 3	349672
+1	Bridge.M7Max.once(1) 3	390051
+1	Bridge.M5Tests.sum2U(2, 3) 6	257924
+1	Bridge.M6Tests.twiceOnce(2) 5	344384
+1	Bridge.M6Client.capped(2, 5) 5	255462
+1	Bridge.M6Client.capped(2, 4) 5	381094
+1	Bridge.M6Client.capped(2, 4) 4	264126
+1	Bridge.M6Client.upTo(2) 5	219807
+1	Bridge.M6Client.upTo(2) 3	361485
+1	Bridge.M6Client.downTo(10) 3	217464
+1	Bridge.M6Client.coins(12) 5	205286
+1	Bridge.M6Client.coins(12) 7	332938
+1	Bridge.M6Client.parity(10) 3	365277
+1	Bridge.M5Client.sum2(2) 1	321570
+1	Bridge.M5Client.sum2(2) 2	348578
+1	Bridge.M5Client.sum2(2) 5	195263
+1	Bridge.M5Client.sum2(0) any	174957
+1	Bridge.M5Tests.sum2U(2, 3) any	225909
+1	Bridge.M5Tests.sum2U(2, 3) 3	1130891
+1	Bridge.M5Tests.sum2U(2, 3) 7	1137733
+1	Bridge.M5Tests.sum2U(3, 2) any	265534
+1	Bridge.M5Tests.dbl(2) 3	303106
+1	Bridge.M5Tests.sumSS(2) 1	228966
+1	Bridge.M5Tests.sumSS(2) 5	377095
+1	Bridge.M5Tests.two2(1, 3, 5) any	128899
+1	Bridge.M5Tests.two2(3, 1, 5) any	128664
+1	Bridge.M5Tests.two2(2, 2, 5) any	127258
+1	Bridge.M5Tests.rel2(2) 5	216323
+1	Bridge.M5Client.sum2(2) any	176157
+1	Bridge.M5Client.sum2(2) 0	300234
+1	Bridge.M5Client.sum2(2) 3	335207
+1	Bridge.M5Client.sum2(2) 4	207539
+1	Bridge.M4Client.plusLo(2, 4) 4	181738
+1	Bridge.M4Client.plusLo(2, 4) 6	177138
+1	Bridge.M4Client.plusLo(3, 3) any	177000
+1	Bridge.M4Client.plusLo(3, 3) 2	203441
+1	Bridge.M4Client.plusLo(3, 3) 5	262325
+1	Bridge.M4Client.plusLo(3, 3) 7	281526
+1	Bridge.M4Tests.plusLoR(2, 4) 2	273469
+1	Bridge.M4Tests.retLo(2, 4) any	111264
+1	Bridge.M4Tests.retLo(2, 4) 3	148113
+1	Bridge.M4Tests.retLo(2, 4) 2	124476
+1	Bridge.M4Tests.maxLo(2, 4) 1	382598
+1	Bridge.M4Client.plusLo(2, 4) any	171334
+1	Bridge.M4Client.plusLo(2, 4) 1	202473
+1	Bridge.M4Client.plusLo(2, 4) 2	239248
+1	Bridge.M4Client.plusLo(2, 4) 7	256208
+1	Bridge.M4Client.plusLo(4, 2) any	179217
+1	Bridge.M3Client.shifted(2, 2) any	111109
+1	Bridge.M3Client.shifted(3, 1) 2	123665
+1	Bridge.M3Client.shifted'(1, 3) any	123188
+1	Bridge.M3Client.shifted'(0, 3) 0	149680
+1	Bridge.M3Client.shifted'(1, 3) 5	211087
+1	Bridge.M3Client.shifted'(3, 1) any	139602
+1	Bridge.M3Client.shifted(2, 2) 2	176525
+1	Bridge.M3Client.shifted(2, 2) 4	193874
+1	Bridge.M3Client.shifted(0, 3) 5	195807
+1	Bridge.M3Client.shifted(1, 3) 0	133455
+1	Bridge.M3Client.shifted(2, 2) 0	131500
+1	Bridge.M3Client.shifted(2, 2) 5	192064
+1	Bridge.M3Client.shifted(3, 1) 0	114245
+1	Bridge.M3Client.shifted(3, 1) 5	137654
+1	Bridge.M3Client.shifted(0, 3) any	108523
+1	Bridge.M3Client.shifted(0, 3) 0	123245
+1	Bridge.M3Client.shifted(1, 3) any	110053
+1	Bridge.M3Client.shifted(1, 3) 5	176756
+1	Bridge.M3Client.shifted(3, 1) any	126258
+1	Bridge.M2Client.between'(1, 3) 4	198800
+1	Bridge.M2Client.between'(2, 2) 1	182153
+1	Bridge.M2Client.between(1, 3) 0	156929
+1	Bridge.M2Client.between(2, 2) any	101330
+1	Bridge.M2Client.between(2, 2) 1	158868
+1	Bridge.M2Client.between(2, 2) 3	168302
+1	Bridge.M2Client.between'(3, 1) any	127810
+1	Bridge.M25Client.halves(7) 0	1576998
+1	Bridge.M21Client.priced(2, 3) 3	21751454
+1	Bridge.M1Tests.nb(4) 4	96613
+1	Bridge.M1Client.bounded(2) any	31458
+1	Bridge.M1Client.bounded(2) 4	157702
+1	Bridge.M1Client.bounded(4) any	116669
+1	Bridge.M1Client.bounded(3) 2	155683
+1	Bridge.M1Client.bounded(3) 4	159176
+1	Bridge.M16Client.rounded() any	5572081
+1	Bridge.M15Client.pinnedCap() 5	499674
+1	Bridge.M15Client.pinnedOff() 1	3860462
+1	Bridge.M15Client.chased() 1	847456
+1	Bridge.M15Client.pinned2() 1	174179
+1	Bridge.M15Client.pinnedBy(1) 1	7115023
+1	Bridge.M15Client.pinnedBy(2) 1	175530
+1	Bridge.M15Client.pinnedSum() 1	1117984
+1	Bridge.M13Client.round3H() 5	8450874
+1	Bridge.M13Client.round3H() any	7648573
+1	Bridge.M13Client.control() any	1265759
+1	Bridge.M13Client.halves() any	15694919
+1	Bridge.M13Client.pinned() 0	176284
+1	Bridge.M12Client.crowded(30) 1	1775332
+1	Bridge.M11Client.three(100, 40) 80	2104630
+1	Bridge.M12Client.crowded(30) any	1551089
+1	Bridge.M11Client.three(100, 33) any	3254947
+1	Bridge.M12Client.gap() any	4927856
+1	Bridge.M12Client.gapSum() any	3124911
+1	Bridge.M11Client.doubled(5) any	933871
+1	Bridge.M11Client.doubled(4) any	207532
+1	Bridge.M11Client.three(3, 1) any	512702
+1	Bridge.M11Client.three(4, 1) any	2455186
+1	Bridge.M11Client.three(100, 40) any	1695443
+1	Bridge.M11Client.three(3, 1) 2	447149
+1	Bridge.M10Client.later(0) any	223472
+1	Bridge.M9Client.part(64, 100, 100) any	392703
+1	Bridge.M9Client.part(100, 10, 200) any	465514
+1	Bridge.M9Client.part(100, 200, 10) any	458958
+1	Bridge.M9Client.part(100, 60, 60) any	507377
+1	Bridge.M9Client.part(1000, 499, 499) any	1696130
+1	Bridge.M9Client.part(100, 10, 10) any	1154683
+1	Bridge.M10Client.grow() any	1114111
+1	Bridge.M10Client.later(1) any	1770430
+1	Bridge.M9Client.under(100, 200) 60	1346704
+1	Bridge.M9Client.under(100, 200) 49	3782464
+1	Bridge.M13Client.round3() any	7742008
+1	Bridge.M13Client.pinned() 1	7250836
+1	Bridge.A5Tests.threeRows(0) any	551917
+1	Bridge.A5Tests.twoSat(0) any	150975
+1	Bridge.A5Tests.cutFull(0) any	762358
+1	Bridge.A5Tests.cutLess(0) any	1086341
+1	Bridge.A5Tests.badHint(0) any	672992
+1	Bridge.M2Client.between(3, 1) any	133609
+1	Bridge.M2Client.between(3, 1) 2	132577
+1	Bridge.M2Client.between(1, 3) 4	184542
+1	Bridge.M2Client.between(1, 3) any	106503
+1	Bridge.A4Tests.par2(3) any	677819
+1	Bridge.A4Tests.par2(3) 3	705094
+1	Bridge.A4Tests.cs(0) any	242209
+1	Bridge.A4Tests.cs(1) any	242657
+1	Bridge.A4Tests.three(0) any	583161
+1	Bridge.A4Tests.threeH(0) any	202299
+1	Bridge.A4Tests.twoRows(0) any	747391
+2	Bridge.M2Client.between(3, 1) any	114130
+2	Bridge.M2Client.between(3, 1) 2	106964
+2	Bridge.M2Client.between(1, 3) 4	158246
+2	Bridge.M2Client.between(1, 3) any	89731
+2	Bridge.A4Tests.par2(3) any	627447
+2	Bridge.A4Tests.par2(3) 3	521894
+2	Bridge.A4Tests.cs(0) any	175256
+2	Bridge.A4Tests.cs(1) any	183999
+2	Bridge.A4Tests.three(0) any	525134
+2	Bridge.A4Tests.threeH(0) any	169771
+2	Bridge.A4Tests.twoRows(0) any	672098
+2	Bridge.A5Tests.threeRows(0) any	517261
+2	Bridge.A5Tests.twoSat(0) any	127695
+2	Bridge.A5Tests.cutFull(0) any	704646
+2	Bridge.A5Tests.cutLess(0) any	983704
+2	Bridge.A5Tests.badHint(0) any	578768
+2	Bridge.M13Client.round3() any	7130665
+2	Bridge.M13Client.pinned() 1	6635294
+2	Bridge.M9Client.part(64, 100, 100) any	351355
+2	Bridge.M9Client.part(100, 10, 200) any	440488
+2	Bridge.M9Client.part(100, 200, 10) any	426191
+2	Bridge.M9Client.part(100, 60, 60) any	466051
+2	Bridge.M9Client.part(1000, 499, 499) any	1574937
+2	Bridge.M9Client.part(100, 10, 10) any	960856
+2	Bridge.M10Client.grow() any	969216
+2	Bridge.M10Client.later(1) any	1633549
+2	Bridge.M9Client.under(100, 200) 60	710576
+2	Bridge.M9Client.under(100, 200) 49	2807192
+2	Bridge.M11Client.doubled(5) any	933052
+2	Bridge.M11Client.doubled(4) any	206908
+2	Bridge.M11Client.three(3, 1) any	511612
+2	Bridge.M11Client.three(4, 1) any	2662994
+2	Bridge.M11Client.three(100, 40) any	1754390
+2	Bridge.M11Client.three(3, 1) 2	483619
+2	Bridge.M10Client.later(0) any	248681
+2	Bridge.M12Client.crowded(30) 1	1449608
+2	Bridge.M11Client.three(100, 40) 80	1847456
+2	Bridge.M12Client.crowded(30) any	1477608
+2	Bridge.M11Client.three(100, 33) any	2994286
+2	Bridge.M12Client.gap() any	4917900
+2	Bridge.M12Client.gapSum() any	4610234
+2	Bridge.M13Client.round3H() any	8139641
+2	Bridge.M13Client.control() any	1343865
+2	Bridge.M13Client.halves() any	17837781
+2	Bridge.M13Client.pinned() 0	245927
+2	Bridge.M15Client.pinnedCap() 5	847507
+2	Bridge.M15Client.pinnedOff() 1	5530902
+2	Bridge.M15Client.chased() 1	1394328
+2	Bridge.M15Client.pinned2() 1	360804
+2	Bridge.M15Client.pinnedBy(1) 1	12941006
+2	Bridge.M15Client.pinnedBy(2) 1	187065
+2	Bridge.M15Client.pinnedSum() 1	1239306
+2	Bridge.M13Client.round3H() 5	11763683
+2	Bridge.M16Client.rounded() any	8331958
+2	Bridge.M1Client.bounded(2) any	36808
+2	Bridge.M1Client.bounded(2) 4	277509
+2	Bridge.M1Client.bounded(4) any	225504
+2	Bridge.M1Client.bounded(3) 2	361639
+2	Bridge.M1Client.bounded(3) 4	303763
+2	Bridge.M1Tests.nb(4) 4	172305
+2	Bridge.M21Client.priced(2, 3) 3	33284727
+2	Bridge.M25Client.halves(7) 0	1710377
+2	Bridge.M2Client.between(1, 3) 0	173984
+2	Bridge.M2Client.between(2, 2) any	110342
+2	Bridge.M2Client.between(2, 2) 1	181488
+2	Bridge.M2Client.between(2, 2) 3	193679
+2	Bridge.M2Client.between'(3, 1) any	194779
+2	Bridge.M2Client.between'(1, 3) 4	221315
+2	Bridge.M2Client.between'(2, 2) 1	198684
+2	Bridge.M3Client.shifted(0, 3) any	122696
+2	Bridge.M3Client.shifted(0, 3) 0	135219
+2	Bridge.M3Client.shifted(1, 3) any	117372
+2	Bridge.M3Client.shifted(1, 3) 5	195540
+2	Bridge.M3Client.shifted(3, 1) any	134059
+2	Bridge.M3Client.shifted(2, 2) any	115854
+2	Bridge.M3Client.shifted(3, 1) 2	130553
+2	Bridge.M3Client.shifted'(1, 3) any	127228
+2	Bridge.M3Client.shifted'(0, 3) 0	156400
+2	Bridge.M3Client.shifted'(1, 3) 5	247029
+2	Bridge.M3Client.shifted'(3, 1) any	177141
+2	Bridge.M3Client.shifted(2, 2) 2	195443
+2	Bridge.M3Client.shifted(2, 2) 4	206817
+2	Bridge.M3Client.shifted(0, 3) 5	205191
+2	Bridge.M3Client.shifted(1, 3) 0	143818
+2	Bridge.M3Client.shifted(2, 2) 0	143810
+2	Bridge.M3Client.shifted(2, 2) 5	217570
+2	Bridge.M3Client.shifted(3, 1) 0	128125
+2	Bridge.M3Client.shifted(3, 1) 5	155403
+2	Bridge.M4Client.plusLo(2, 4) any	186459
+2	Bridge.M4Client.plusLo(2, 4) 1	243760
+2	Bridge.M4Client.plusLo(2, 4) 2	276666
+2	Bridge.M4Client.plusLo(2, 4) 7	297323
+2	Bridge.M4Client.plusLo(4, 2) any	212857
+2	Bridge.M4Client.plusLo(2, 4) 4	198529
+2	Bridge.M4Client.plusLo(2, 4) 6	196682
+2	Bridge.M4Client.plusLo(3, 3) any	222646
+2	Bridge.M4Client.plusLo(3, 3) 2	360114
+2	Bridge.M4Client.plusLo(3, 3) 5	498179
+2	Bridge.M4Client.plusLo(3, 3) 7	603417
+2	Bridge.M4Tests.plusLoR(2, 4) 2	585822
+2	Bridge.M4Tests.retLo(2, 4) any	266260
+2	Bridge.M4Tests.retLo(2, 4) 3	363350
+2	Bridge.M4Tests.retLo(2, 4) 2	206848
+2	Bridge.M4Tests.maxLo(2, 4) 1	579656
+2	Bridge.M5Client.sum2(2) any	429098
+2	Bridge.M5Client.sum2(2) 0	503687
+2	Bridge.M5Client.sum2(2) 3	636314
+2	Bridge.M5Client.sum2(2) 4	433735
+2	Bridge.M5Client.sum2(2) 1	571788
+2	Bridge.M5Client.sum2(2) 2	650653
+2	Bridge.M5Client.sum2(2) 5	389112
+2	Bridge.M5Client.sum2(0) any	389422
+2	Bridge.M5Tests.sum2U(2, 3) any	484456
+2	Bridge.M5Tests.sum2U(2, 3) 3	1939932
+2	Bridge.M5Tests.sum2U(2, 3) 7	1445133
+2	Bridge.M5Tests.sum2U(3, 2) any	452963
+2	Bridge.M5Tests.dbl(2) 3	540745
+2	Bridge.M5Tests.sumSS(2) 1	448775
+2	Bridge.M5Tests.sumSS(2) 5	782247
+2	Bridge.M5Tests.two2(1, 3, 5) any	263086
+2	Bridge.M5Tests.two2(3, 1, 5) any	193183
+2	Bridge.M5Tests.two2(2, 2, 5) any	150331
+2	Bridge.M5Tests.rel2(2) 5	273986
+2	Bridge.M6Client.capped(2, 5) 5	343222
+2	Bridge.M6Client.capped(2, 4) 5	527005
+2	Bridge.M6Client.capped(2, 4) 4	317577
+2	Bridge.M6Client.upTo(2) 5	265198
+2	Bridge.M6Client.upTo(2) 3	426480
+2	Bridge.M6Client.downTo(10) 3	276681
+2	Bridge.M6Client.coins(12) 5	251520
+2	Bridge.M6Client.coins(12) 7	475203
+2	Bridge.M6Client.parity(10) 3	429790
+2	Bridge.M5Tests.sum2U(2, 3) 6	287555
+2	Bridge.M6Tests.twiceOnce(2) 5	363759
+2	Bridge.M7Max.maxF(9, 3) 5	645719
+2	Bridge.M7Max.maxF(3, 9) 5	685422
+2	Bridge.M7Max.maxF(3, 3) 5	842212
+2	Bridge.M7Max.maxF(3, 3) any	277214
+2	Bridge.M7Max.exchanged(3, 9) 5	898813
+2	Bridge.M7Max.exchanged(9, 9) 5	790210
+2	Bridge.M7Max.oneList(3, 9) 5	1403484
+2	Bridge.M7Max.oneList(9, 9) 5	792878
+2	Bridge.M7Max.twiceChosen(1) 3	370165
+2	Bridge.M7Max.once(1) 3	436155
+2	Bridge.M7Client.twice(3, 9) 4	289368
+2	Bridge.M7Client.twice(0, 9) 5	262838
+2	Bridge.M7Client.odd(0) 4	226182
+2	Bridge.M7Client.odd(0) 0	172735
+2	Bridge.M7Client.twiceBeside(2) 4	355177
+2	Bridge.M7Client.capped(2, 4) any	264892
+2	Bridge.M7Client.capped(2, 3) any	272114
+2	Bridge.M7Client.ordered(3, 1) any	245743
+2	Bridge.M7Client.ordered(1, 3) any	248885
+2	Bridge.M7Client.climb(0) any	1193464
+2	Bridge.M7Client.parity(0) any	1284914
+2	Bridge.M7Client.together(5) any	261466
+2	Bridge.M7Client.together(0) any	206485
+2	Bridge.M7Client.twice(0, 9) 4	215694
+2	Bridge.M7Client.odd(0) 5	199004
+2	Bridge.M7Client.twiceBeside(1) 4	259869
+2	Bridge.M7Client.twiceBeside(2) 7	365698
+2	Bridge.M8Client.sides(3, 2) any	1635824
+2	Bridge.M8Client.sides(2, 3) any	256138
+2	Bridge.M8Client.unreadSide(3, 2) any	682565
+2	Bridge.M8Client.sidesBare(3, 2) any	1592041
+2	Bridge.M8Client.level(2) any	245362
+2	Bridge.M8Client.chain(3, 5) any	339208
+2	Bridge.M8Client.chain(5, 3) any	387474
+2	Bridge.M8Client.tail() any	1813414
+2	Bridge.M8Client.shared(2, 1) any	347621
+2	Bridge.M8Client.sharedTwice(3, 2) any	452114
+2	Bridge.M8Client.shared(5, 1) any	467575
+2	Bridge.M8Client.shared(100, 10) any	1262566
+2	Bridge.M8Client.threeUp(1) any	341826
+2	Bridge.M8Client.sides(3, 2) 1	2061089
+2	Bridge.M8Client.readTwice(4) any	724760
+2	Bridge.M7Client.climb(0) 3	1840256
+2	Bridge.M8Client.shared(100, 90) any	489607
+2	Bridge.M9Client.part(5, 1, 1) any	479828
+2	Bridge.M9Client.part(5, 1, 4) any	394381
+2	Bridge.M9Client.nested(2, 1) any	819391
+2	Bridge.M9Client.nested(2, 2) any	528084
+2	Bridge.M9Client.evens(1) any	797458
+2	Bridge.M9Client.nested(13, 12) any	5314436
+2	Bridge.M9Client.part(64, 1, 1) any	1114836
+2	Bridge.M9Client.upTo() any	87188
+2	Bridge.M9Client.under(5, 9) any	404507
+2	Bridge.M9Client.underOr(5, 7) 2	1126786
+2	Bridge.M9Client.underOr(5, 2) 2	832936
+2	Bridge.M9Client.underOr(5, 7) 3	654548
+2	Bridge.M11Client.odd() any	7047246
+2	Bridge.M9Client.partBare(5, 1, 1) any	876109
+2	Bridge.M9Client.evens(6) any	1016768
+2	Bridge.M9Client.chase() any	4566181
+2	Bridge.M9Client.under(5, 9) 2	586250
+2	Bridge.M9Client.under(5, 9) 3	358139
+2	Bridge.M9Client.upTo() 2	145939
+2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	88709
+2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	96301
+2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	29489
+2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	109951
+2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	92918
+2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	92986
+2	Bridge.M1Client.bounded(⊥) any	28818
+2	Bridge.M1Client.bounded(⊥) 0	29571
+2	Bridge.M1Client.bounded(4) 4	123632
+2	Bridge.R4Tests.twoPub(3, 1) any	84288
+2	Bridge.R4Tests.twoPub(1, 3) 2	121329
+2	Bridge.R4Tests.mutLo(1, 3) 2	135554
+2	Bridge.R4Tests.mutLo(3, 1) 3	135793
+2	Bridge.R4Tests.mutLo(3, 1) 2	120631
+2	Bridge.R4Tests.mutLo(1, 3) 1	119542
+2	Bridge.M19Client.equation() any	1455477
+2	Bridge.M19Client.raised() any	110780
+2	Bridge.M19Client.summed() any	126009
+2	Bridge.M19Client.raised() 0	195268

@@ -1,5 +1,12 @@
 {"version": "1.1.0",
  "packagesDir": ".lake/packages",
- "packages": [],
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "lists",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "lists",
+   "configFile": "lakefile.lean"}],
  "name": "KicsLean",
  "lakeDir": ".lake"}
