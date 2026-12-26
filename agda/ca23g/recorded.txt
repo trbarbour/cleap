@@ -1,0 +1,43 @@
+compared: 1610 queries, 16100 requests; the reversed list differs in 358 queries; 8 malformed requests refused
+for the first q answers: blocks priced, steps of the solver / unknowns gone through to make the valuations / of these again for the next one / nodes of the search
+query | q | search | CA19B's solver | reader | every row made
+wide | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+wide | 1 | 0, 0 / 0 / 0 / 2047 | 1, 0 / 10 / 0 / 0 | 1, 0 / 10 / 0 / 0 | 1, 0 / 1023 / 0 / 0
+wide | 3 | 0, 0 / 0 / 0 / 2047 | 1, 0 / 11 / 0 / 0 | 1, 0 / 10 / 3 / 0 | 1, 0 / 1023 / 0 / 0
+wide | all | 0, 0 / 0 / 0 / 2047 | 1, 0 / 1023 / 0 / 0 | 1, 0 / 10 / 2047 / 0 | 1, 0 / 1023 / 0 / 0
+last row only | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+last row only | 1 | 0, 0 / 0 / 0 / 2047 | 1, 55 / 10 / 0 / 0 | 1, 55 / 10 / 0 / 0 | 1, 55 / 10 / 0 / 0
+last row only | 3 | 0, 0 / 0 / 0 / 2047 | 1, 55 / 10 / 0 / 0 | 1, 55 / 10 / 11 / 0 | 1, 55 / 10 / 0 / 0
+last row only | all | 0, 0 / 0 / 0 / 2047 | 1, 55 / 10 / 0 / 0 | 1, 55 / 10 / 11 / 0 | 1, 55 / 10 / 0 / 0
+no solution | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+no solution | 1 | 0, 0 / 0 / 0 / 2047 | 1, 21 / 0 / 0 / 0 | 1, 21 / 0 / 0 / 0 | 1, 21 / 0 / 0 / 0
+no solution | 3 | 0, 0 / 0 / 0 / 2047 | 1, 21 / 0 / 0 / 0 | 1, 21 / 0 / 0 / 0 | 1, 21 / 0 / 0 / 0
+no solution | all | 0, 0 / 0 / 0 / 2047 | 1, 21 / 0 / 0 / 0 | 1, 21 / 0 / 0 / 0 | 1, 21 / 0 / 0 / 0
+not paid | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+not paid | 1 | 0, 0 / 0 / 0 / 1023 | 1, 0 / 0 / 0 / 0 | 1, 0 / 0 / 0 / 0 | 1, 0 / 0 / 0 / 0
+not paid | 3 | 0, 0 / 0 / 0 / 1023 | 1, 0 / 0 / 0 / 0 | 1, 0 / 0 / 0 / 0 | 1, 0 / 0 / 0 / 0
+not paid | all | 0, 0 / 0 / 0 / 1023 | 1, 0 / 0 / 0 / 0 | 1, 0 / 0 / 0 / 0 | 1, 0 / 0 / 0 / 0
+repeated keys | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+repeated keys | 1 | 0, 0 / 0 / 0 / 125 | 1, 25 / 10 / 0 / 0 | 1, 25 / 10 / 0 / 0 | 1, 25 / 93 / 0 / 0
+repeated keys | 3 | 0, 0 / 0 / 0 / 125 | 1, 25 / 14 / 0 / 0 | 1, 25 / 10 / 6 / 0 | 1, 25 / 93 / 0 / 0
+repeated keys | all | 0, 0 / 0 / 0 / 125 | 1, 25 / 93 / 0 / 0 | 1, 25 / 10 / 125 / 0 | 1, 25 / 93 / 0 / 0
+decided before | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+decided before | 1 | 0, 0 / 0 / 0 / 1024 | 1, 10 / 10 / 0 / 0 | 1, 10 / 10 / 0 / 0 | 1, 10 / 512 / 0 / 0
+decided before | 3 | 0, 0 / 0 / 0 / 1024 | 1, 10 / 11 / 0 / 0 | 1, 10 / 10 / 3 / 0 | 1, 10 / 512 / 0 / 0
+decided before | all | 0, 0 / 0 / 0 / 1024 | 1, 10 / 512 / 0 / 0 | 1, 10 / 10 / 1024 / 0 | 1, 10 / 512 / 0 / 0
+behind 8 refuted blocks | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+behind 8 refuted blocks | 1 | 0, 0 / 0 / 0 / 18431 | 9, 168 / 10 / 0 / 0 | 9, 168 / 10 / 0 / 0 | 9, 168 / 1023 / 0 / 0
+behind 8 refuted blocks | 3 | 0, 0 / 0 / 0 / 18431 | 9, 168 / 11 / 0 / 0 | 9, 168 / 10 / 3 / 0 | 9, 168 / 1023 / 0 / 0
+behind 8 refuted blocks | all | 0, 0 / 0 / 0 / 18431 | 9, 168 / 1023 / 0 / 0 | 9, 168 / 10 / 2047 / 0 | 9, 168 / 1023 / 0 / 0
+behind 8 single rows | 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0 | 0, 0 / 0 / 0 / 0
+behind 8 single rows | 1 | 0, 0 / 0 / 0 / 18431 | 9, 55 / 10 / 0 / 0 | 1, 55 / 10 / 0 / 0 | 9, 440 / 1103 / 0 / 0
+behind 8 single rows | 3 | 0, 0 / 0 / 0 / 18431 | 9, 165 / 30 / 0 / 0 | 3, 165 / 30 / 22 / 0 | 9, 440 / 1103 / 0 / 0
+behind 8 single rows | all | 0, 0 / 0 / 0 / 18431 | 9, 440 / 1103 / 0 / 0 | 9, 440 / 90 / 2135 / 0 | 9, 440 / 1103 / 0 / 0
+the solver's steps for all blocks: by Agda's own account, and as GHC counts them
+wide | 0 | 0
+last row only | 55 | 55
+no solution | 21 | 21
+repeated keys | 25 | 25
+decided before | 10 | 10
+behind 8 refuted blocks | 168 | 168
+behind 8 single rows | 440 | 440

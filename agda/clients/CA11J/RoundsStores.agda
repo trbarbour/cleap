@@ -17,6 +17,8 @@
 --   * when many short paths wait: beside failing trees, an answer of price 14 took 32 ms
 --     and not 22, and 7.7 MB and not 4.9.
 -- The number of keys alone doesn't decide it, so nothing here switches by itself.
+--
+-- CA11J.RoundsCounted has the same requests with their transitions reported.
 module CA11J.RoundsStores where
 
 open import Kics.Base

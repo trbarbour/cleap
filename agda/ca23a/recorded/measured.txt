@@ -1,0 +1,25 @@
+load | store | client | last number | made again | sessions built anew | median ms (least to most) | allocated MB | most live between two pages, KB | their mean, KB | most live at any time, KB
+4,096 equal answers, 100 on a page | list | never discards | 8203 | 0 | 0 | 7 (6 to 10) | 6 | 963 | 519 | 955
+4,096 equal answers, 100 on a page | list | discards when the number has doubled | 8203 | 4207 | 1 | 8 (8 to 10) | 9 | 963 | 495 | 962
+4,096 equal answers, 100 on a page | list | discards after each page | 8203 | 246280 | 40 | 53 (50 to 75) | 126 | 90 | 69 | 979
+4,096 equal answers, 100 on a page | compressed | never discards | 8203 | 0 | 0 | 8 (7 to 10) | 7 | 1200 | 638 | 1183
+4,096 equal answers, 100 on a page | compressed | discards when the number has doubled | 8203 | 4207 | 1 | 8 (7 to 11) | 11 | 1198 | 611 | 1181
+4,096 equal answers, 100 on a page | compressed | discards after each page | 8203 | 246280 | 40 | 50 (47 to 64) | 182 | 90 | 71 | 1217
+a gap of 2^15 transitions, 1,000 on a page | list | never discards | 32781 | 0 | 0 | 25 (20 to 29) | 17 | 5041 | 3024 | 5004
+a gap of 2^15 transitions, 1,000 on a page | list | discards when the number has doubled | 32781 | 63000 | 6 | 44 (42 to 55) | 49 | 5041 | 2730 | 5040
+a gap of 2^15 transitions, 1,000 on a page | list | discards after each page | 32781 | 528000 | 32 | 282 (214 to 298) | 305 | 85 | 67 | 4991
+a gap of 2^15 transitions, 1,000 on a page | compressed | never discards | 32781 | 0 | 0 | 40 (31 to 44) | 29 | 7740 | 4320 | 7651
+a gap of 2^15 transitions, 1,000 on a page | compressed | discards when the number has doubled | 32781 | 63000 | 6 | 76 (71 to 107) | 84 | 7740 | 3874 | 7703
+a gap of 2^15 transitions, 1,000 on a page | compressed | discards after each page | 32781 | 528000 | 32 | 379 (339 to 454) | 507 | 85 | 67 | 7722
+2,000 pages of one transition | list | never discards | 2000 | 0 | 0 | 9 (8 to 10) | 9 | 383 | 334 | 401
+2,000 pages of one transition | list | discards when the number has doubled | 2000 | 2047 | 11 | 9 (8 to 11) | 10 | 383 | 333 | 400
+2,000 pages of one transition | list | discards after each page | 2000 | 1999000 | 1999 | 441 (374 to 518) | 1099 | 271 | 158 | 382
+2,000 pages of one transition | compressed | never discards | 2000 | 0 | 0 | 9 (8 to 12) | 10 | 512 | 397 | 531
+2,000 pages of one transition | compressed | discards when the number has doubled | 2000 | 2047 | 11 | 10 (8 to 11) | 11 | 512 | 397 | 508
+2,000 pages of one transition | compressed | discards after each page | 2000 | 1999000 | 1999 | 332 (324 to 423) | 1734 | 271 | 157 | 511
+an answer after 2^15 transitions, then 100 requests for nothing | list | never discards | 32781 | 0 | 0 | 28 (23 to 34) | 17 | 5069 | 5064 | 5048
+an answer after 2^15 transitions, then 100 requests for nothing | list | discards when the number has doubled | 32781 | 32781 | 1 | 46 (36 to 56) | 34 | 5051 | 4997 | 5020
+an answer after 2^15 transitions, then 100 requests for nothing | list | discards after each page | 32781 | 3278100 | 100 | 1605 (1439 to 1759) | 1695 | 70 | 65 | 5049
+an answer after 2^15 transitions, then 100 requests for nothing | compressed | never discards | 32781 | 0 | 0 | 37 (34 to 41) | 29 | 7749 | 7745 | 7749
+an answer after 2^15 transitions, then 100 requests for nothing | compressed | discards when the number has doubled | 32781 | 32781 | 1 | 65 (57 to 77) | 58 | 7749 | 7668 | 7746
+an answer after 2^15 transitions, then 100 requests for nothing | compressed | discards after each page | 32781 | 3278100 | 100 | 2827 (2620 to 3468) | 2919 | 70 | 65 | 7749

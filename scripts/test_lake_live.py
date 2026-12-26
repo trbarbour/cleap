@@ -170,6 +170,18 @@ class Compare(Fixture):
         self.record("b" * 16, "5", "5")
         self.told("refused", "outputs for this input differ")
 
+    def test_digest(self) -> None:
+        copy = self.token.parent / "copy"
+        shutil.copytree(self.store, copy)
+        os.utime(copy / "artifacts" / "2", (0, 0))
+        self.assertEqual(lake_live.digest(copy), lake_live.digest(self.store))
+        self.assertEqual(lake_live.digest(copy)[0], 6)
+        (copy / "artifacts" / "2").write_text("3")
+        changed = lake_live.digest(copy)
+        self.assertNotEqual(changed, lake_live.digest(self.store))
+        (copy / "artifacts" / "2").rename(copy / "artifacts" / "9")
+        self.assertNotIn(lake_live.digest(copy), (changed, lake_live.digest(self.store)))
+
     def test_a_fault_of_its_own(self) -> None:
         self.token.unlink()
         self.told("refused", "Refused: no evidence")

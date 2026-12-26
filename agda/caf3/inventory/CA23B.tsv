@@ -1,0 +1,10 @@
+# Step CA23B. ../gate.py explains the kinds.
+driver	ca23b/Main.agda	--cubical-compatible	CA23B.Program as a program, which can also weigh what is held at a pause; what ca23b/run.py compares, counts and times
+library	ca23b/ca23b.agda-lib	name: cleap-agda-ca23b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23B/Clamped.agda	--safe --cubical-compatible
+core-root	clients/CA23B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23B/Forgetful.agda	--safe --cubical-compatible
+core-root	clients/CA23B/Same.agda	--safe --cubical-compatible
+support-root	clients/CA23B/Program.agda	--safe --cubical-compatible	reads a stored number and checks it by five clients; what ca23b/run.py compares, counts and times when compiled
+refused	test/refused/CA23B/ClampedRefuses.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23B/PauseWithAnswers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
