@@ -1,0 +1,6 @@
+# Step REP34 (doc/TASK-LEAN-AFTER-625.md, REP34): the five observations of one text, with their evidence.
+Cleap/Bridge/REP34Assemble.lean
+Cleap/Tests/REP34Five.lean
+Cleap/Tests/REP34Made.lean
+Cleap/Tests/REP34Producer.lean
+Cleap/Tests/REP34Registration.lean

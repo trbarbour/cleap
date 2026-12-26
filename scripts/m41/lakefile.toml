@@ -1,0 +1,16 @@
+# Step M41 (doc/TASK-LEAN-AFTER-625.md): the finder that also rounds sums of two unknowns, outside the build. `run.sh` says how to use it.
+name = "M41Measure"
+defaultTargets = ["m41"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m41"
+root = "Measure"
