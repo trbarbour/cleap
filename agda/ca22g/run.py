@@ -57,10 +57,8 @@ type Tree = Leaf | Draw
 
 def written(t: Tree) -> list[int]:
     match t:
-        case Leaf(None):
-            return [1]
         case Leaf(value):
-            return [0, value]
+            return [1] if value is None else [0, value]
         case Draw(key, left, right):
             return [2, key, *written(left), *written(right)]
 

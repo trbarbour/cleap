@@ -7,13 +7,13 @@ module CA22G.Exact where
 
 open import Kics.Base
 open import Agda.Builtin.Nat using (_*_ ; _-_ ; _<_)
-open import Kics.Bag using (to ; from ; from-to ; each ; Dec ; yes ; no ; unique ; sym ; trans ; cong ; subst)
+open import Kics.Bag using (to ; from ; from-to ; each ; yes ; no ; unique ; sym ; trans ; cong ; subst)
 open import Kics.Runtime using (ID ; Tree ; Decisions ; sameID ; decided ; search ; answers)
 open import CA14C.Program using (Keys ; Bits ; Var ; look ; rows ; map ; select)
 open import CA14C.Paths using (select-in)
 open import CA14C.Project using (size)
 open import CA15C.Finite using () renaming (Once to No-repeats)
-open import CA18D.Word using (Consistent ; length ; need ; key-at ; consistent ; known ; shut ; open-listed ; sameID-self)
+open import CA18D.Word using (Consistent ; need ; key-at ; consistent ; known ; shut ; open-listed ; sameID-self)
 open import CA18D.Paths using (fitting-once ; consistent≅)
 open import CA18D.Keyed using (assign ; values ; bit-of ; spread ; by-key)
 open import CA19B.Plan using (Route)
@@ -21,7 +21,7 @@ open import CA19B.Table using (follow ; completions ; unguarded)
 open import CA20C.Ends using (End ; Kind ; won ; lost ; halted ; ends ; results ; searched)
 open import CA20C.Assign using (assigned ; assigned-named ; more ; drawn-bit ; bit-there)
 open import CA20C.Partition using (Covers)
-open import CA20C.Order using (assignments ; by-path ; by-path-once ; permutation ; labelled ; own-kind)
+open import CA20C.Order using (by-path ; by-path-once ; permutation ; labelled ; own-kind)
 open import CA22G.Success
 
 private variable

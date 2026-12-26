@@ -5,7 +5,7 @@ module CA22G.Controls where
 
 open import Kics.Base
 open import Agda.Builtin.Nat using (_-_ ; _<_)
-open import Kics.Runtime using (ID ; Tree ; Decisions ; ret ; fail ; choice ; answers ; search ; decided)
+open import Kics.Runtime using (ID ; Tree ; Decisions ; ret ; fail ; choice ; decided)
 open import CA14C.Program using (Keys ; Bits ; map)
 open import CA14C.Project using (size)
 open import CA19B.Plan using (tree)
