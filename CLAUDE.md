@@ -5,6 +5,11 @@ in place of the older Agda start lists below. Check existing owners first.
 CA24A–N and CAF11 use #863 independently. CA24O–S have separate landing
 conditions. Keep timings exclusive and stagger full checks.
 
+**Latest Lean assignments after #928** · [Review](doc/REVIEW-LEAN-AFTER-928.md)
+and [briefs](doc/TASK-LEAN-AFTER-928.md#dispatch) supersede earlier Lean lists
+below. Fourteen studies start independently from #920. Eight wait for named
+landings. Check local owners first.
+
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
