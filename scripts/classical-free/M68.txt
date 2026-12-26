@@ -1,0 +1,3 @@
+# Step M68 (doc/TASK-LEAN-AFTER-726.md): when a failed order of elimination settles more rows, a study without a cache.
+Cleap/Bridge/M68Reuse.lean
+Cleap/Bridge/M68Thin.lean

@@ -1,0 +1,49 @@
+load,round (0 is the warm-up),ms of the process
+nothing,0,5.74
+judge a text of this search,0,57.15
+"judge a number of 1,000 digits",0,1151.07
+"judge the same, of another query",0,819.87
+"only refuse 1,000 digits as too long",0,95.25
+"judge it, and make its 2639 transitions again",0,57.37
+judge a text of this search,1,72.02
+"judge a number of 1,000 digits",1,1415.29
+"judge the same, of another query",1,1080.90
+"only refuse 1,000 digits as too long",1,96.81
+"judge it, and make its 2639 transitions again",1,54.99
+nothing,1,4.62
+"judge a number of 1,000 digits",2,1083.80
+"judge the same, of another query",2,1089.40
+"only refuse 1,000 digits as too long",2,92.46
+"judge it, and make its 2639 transitions again",2,57.81
+nothing,2,6.26
+judge a text of this search,2,68.00
+"judge the same, of another query",3,784.70
+"only refuse 1,000 digits as too long",3,115.10
+"judge it, and make its 2639 transitions again",3,57.42
+nothing,3,5.98
+judge a text of this search,3,51.69
+"judge a number of 1,000 digits",3,1025.02
+"only refuse 1,000 digits as too long",4,120.86
+"judge it, and make its 2639 transitions again",4,57.23
+nothing,4,5.76
+judge a text of this search,4,51.79
+"judge a number of 1,000 digits",4,1457.36
+"judge the same, of another query",4,777.89
+"judge it, and make its 2639 transitions again",5,59.62
+nothing,5,6.14
+judge a text of this search,5,70.83
+"judge a number of 1,000 digits",5,1075.70
+"judge the same, of another query",5,765.36
+"only refuse 1,000 digits as too long",5,120.90
+nothing,6,4.56
+judge a text of this search,6,48.48
+"judge a number of 1,000 digits",6,1046.99
+"judge the same, of another query",6,1106.74
+"only refuse 1,000 digits as too long",6,94.02
+"judge it, and make its 2639 transitions again",6,43.35
+judge a text of this search,7,58.62
+"judge a number of 1,000 digits",7,1046.55
+"judge the same, of another query",7,886.98
+"only refuse 1,000 digits as too long",7,90.40
+"judge it, and make its 2639 transitions again",7,54.12
+nothing,7,4.39

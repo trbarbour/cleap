@@ -1,0 +1,108 @@
+
+Client, all rounds that count: 216 requests
+  today  {'shown': 216}
+  exact  {'shown': 216}
+  core   {'shown': 216}
+  shown  {'shown': 216}
+  shown by all: 216, with one message: 216
+  today       258    3,832   20,807   total   181.4 s
+  exact       192    3,515   20,843   total   163.1 s
+  core        193    3,181   20,866   total   159.5 s
+  shown       194    3,136   20,876   total   157.4 s
+  exact: slower than today on 45, by over 100 ms on 6; the worst:
+        +630 of    2,885  Bridge.M9Client.under(100, 200) 49  (-, 8 runs)
+        +590 of    2,920  Bridge.M9Client.nested(13, 12) any  (-, 8 runs)
+        +262 of    2,457  Bridge.M11Client.three(4, 1) any  (-, 8 runs)
+        +153 of      823  Bridge.M15Client.chased() 1  (-, 8 runs)
+        +129 of    6,878  Bridge.M13Client.pinned() 1  (-, 8 runs)
+  core: slower than today on 39, by over 100 ms on 1; the worst:
+        +136 of    6,878  Bridge.M13Client.pinned() 1  (-, 8 runs)
+         +79 of    1,681  Bridge.M25Client.halves(7) 0  (-, 8 runs)
+         +78 of    3,832  Bridge.M15Client.pinnedOff() 1  (-, 8 runs)
+         +59 of   20,807  Bridge.M21Client.priced(2, 3) 3  (-, 8 runs)
+         +55 of    3,126  Bridge.M12Client.gapSum() any  (-, 4 runs)
+  shown: slower than today on 44, by over 100 ms on 0; the worst:
+         +94 of    3,832  Bridge.M15Client.pinnedOff() 1  (evidence, 8 runs)
+         +82 of    6,878  Bridge.M13Client.pinned() 1  (evidence, 8 runs)
+         +69 of   20,807  Bridge.M21Client.priced(2, 3) 3  (evidence, 8 runs)
+         +54 of    1,681  Bridge.M25Client.halves(7) 0  (evidence, 8 runs)
+         +20 of      687  Bridge.A5Tests.cutFull(0) any  (answer, 4 runs)
+  shown: elaborate                       2        4       13   total     0.5 s
+  shown: read by Meta                   96    1,692   11,503   total    81.7 s
+  shown: seek the evidence               0       21       42   total     0.5 s
+  shown: statement                       2        2        2   total     0.4 s
+  shown: kernel                         90    1,438    9,381   total    70.7 s
+  shown: the whole record again          0        0    1,699   total     3.4 s
+  confirmed by answer     187 requests; seconds by arm: today 87.6 exact 73.7 core 73.7 shown 73.6
+  confirmed by evidence    18 requests; seconds by arm: today 64.3 exact 62.8 core 61.9 shown 61.0
+  confirmed by run          8 requests; seconds by arm: today 20.1 exact 19.5 core 16.7 shown 15.7
+  confirmed by whole        3 requests; seconds by arm: today 9.5 exact 7.1 core 7.2 shown 7.1
+
+Generated: 63 requests
+  today  {'shown': 44, 'over': 1, 'failed': 18}
+  exact  {'shown': 44, 'over': 1, 'unread': 18}
+  core   {'shown': 44, 'over': 1, 'unread': 18}
+  shown  {'shown': 44, 'over': 1, 'unread': 18}
+  shown by all: 44, with one message: 44
+  today       651   37,232   42,134   total   393.6 s
+  exact       637   37,697   46,018   total   386.3 s
+  core        648   40,981   48,608   total   407.9 s
+  shown       639   37,028   45,527   total   393.3 s
+  exact: slower than today on 9, by over 100 ms on 8; the worst:
+      +5,556 of   32,141  wide:159() 3  (-, 1 runs)
+      +4,129 of   41,889  wide:33() any  (-, 1 runs)
+      +4,034 of   29,327  equalities:74() 0  (-, 1 runs)
+      +1,481 of   19,796  equalities:16() 0  (-, 1 runs)
+      +1,054 of   13,651  equalities:363() 0  (-, 1 runs)
+  core: slower than today on 12, by over 100 ms on 9; the worst:
+      +8,125 of   32,141  wide:159() 3  (-, 1 runs)
+      +6,474 of   42,134  equalities:71-near() 0  (-, 1 runs)
+      +5,782 of   29,327  equalities:74() 0  (-, 1 runs)
+      +3,749 of   37,232  wide:237() 3  (-, 1 runs)
+      +3,493 of   41,889  wide:33() any  (-, 1 runs)
+  shown: slower than today on 12, by over 100 ms on 9; the worst:
+      +4,887 of   32,141  wide:159() 3  (evidence, 1 runs)
+      +3,393 of   42,134  equalities:71-near() 0  (evidence, 1 runs)
+      +2,369 of   41,889  wide:33() any  (answer, 1 runs)
+      +1,952 of   29,327  equalities:74() 0  (evidence, 1 runs)
+      +1,679 of   19,796  equalities:16() 0  (evidence, 1 runs)
+  shown: elaborate                       3        4        5   total     0.1 s
+  shown: read by Meta                  306   20,571   22,278   total   204.4 s
+  shown: seek the evidence               0       28       48   total     0.2 s
+  shown: statement                       2        3        4   total     0.1 s
+  shown: kernel                        309   16,419   23,228   total   188.3 s
+  shown: the whole record again          0        0        0   total     0.0 s
+  confirmed by answer      31 requests; seconds by arm: today 65.5 exact 69.0 core 68.1 shown 67.3
+  confirmed by evidence    11 requests; seconds by arm: today 266.7 exact 264.4 core 283.3 shown 267.7
+  confirmed by run          2 requests; seconds by arm: today 61.4 exact 52.9 core 56.5 shown 58.4
+
+Controls: the changed part, how it is confirmed, what the kernel says
+  cut                    evidence  refused   213
+  cut                    whole     refused   3
+  detail                 evidence  refused   213
+  detail                 whole     refused   3
+  leftOut                whole     refused   216
+  no                     evidence  accepted  213
+  no                     whole     accepted  3
+  noDetail               evidence  refused   103
+  noDetail               whole     refused   3
+  noLeftOut              evidence  refused   3
+  source                 evidence  refused   179
+  status                 evidence  refused   213
+  status                 whole     refused   3
+  true: cycle            evidence  refused   2
+  true: line             evidence  refused   4
+  true: lines            evidence  refused   204
+  true: lines            whole     refused   3
+  true: no cycle         evidence  refused   203
+  true: no cycle         whole     refused   3
+  true: no tree          evidence  refused   205
+  true: no tree          whole     refused   3
+  true: no value tree    evidence  refused   116
+  true: nothing          evidence  refused   103
+  true: nothing          whole     refused   3
+  true: reason           evidence  refused   14
+  true: tree             evidence  refused   1
+  true: unread           evidence  refused   22
+  true: why              evidence  refused   40
+  value                  evidence  refused   77

@@ -15,6 +15,14 @@ on:
         description: "Skip restoring the Lake store (cold build)"
         type: boolean
         default: false
+      live-set:
+        # CB4, stage 2 (Tim, 25 December): `traces` builds without -o and takes the store's live set from Lake's trace
+        # files (scripts/prune-store.sh). No other run restores a manual run's published store. Its cache is seen by
+        # runs of the same branch only, so don't use it on main.
+        description: "Where the store's live set comes from"
+        type: choice
+        options: [recording, traces]
+        default: recording
 
 permissions:
   contents: read
@@ -76,6 +84,9 @@ jobs:
     # build of the whole tree was near 60 minutes on two cores (the private repository's runners; 4 vCPU since it
     # went public); 90 still stops a build that hangs.
     timeout-minutes: 90
+    env:
+      # CB4: the one switch of this workflow. Every run but a manual one takes the default, today's way.
+      LIVE_SET: ${{ inputs.live-set || 'recording' }}
     outputs:
       store: ${{ steps.keys.outputs.store }}
     steps:
@@ -222,7 +233,7 @@ jobs:
 
       # CB4: evidence that the build directory began empty, for the comparison after the build.
       - name: Note that the build starts afresh
-        continue-on-error: true
+        continue-on-error: ${{ env.LIVE_SET == 'recording' }}
         run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
 
       # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
@@ -233,8 +244,10 @@ jobs:
       #      command wrote and runs it again on that store alone. Its verdict is the last run's.
       - name: Build
         run: |
+          record=(-o "$RUNNER_TEMP/lake-live.jsonl")
+          [ "$LIVE_SET" = recording ] || record=()
           python3 scripts/early_build.py race --early ~/early --store ~/lake-store -- \
-            lake build --wfail -o "$RUNNER_TEMP/lake-live.jsonl"
+            lake build --wfail "${record[@]}"
 
       # CB1: the store is written only by this job, and only after the build passed. A module fetched from
       #      the store replays no log, so a store kept after a failed --wfail build could hold a module that
@@ -246,7 +259,10 @@ jobs:
       - name: Prune the Lake store to this build's live set
         id: prune
         run: |
-          python3 scripts/prune-lake-cache.py "$HOME/lake-store" "${{ runner.temp }}/lake-live.jsonl"
+          evidence="$RUNNER_TEMP/lake-live.jsonl"
+          [ "$LIVE_SET" = recording ] || evidence="$RUNNER_TEMP/live-token"
+          ./scripts/prune-store.sh "$LIVE_SET" "$HOME/lake-store" "$evidence"
+          echo "CB4: the live set came from: $LIVE_SET" >> "$GITHUB_STEP_SUMMARY"
           if [ "${{ steps.keys.outputs.ispr }}" = "false" ] || \
              [ -n "$(find "$HOME/lake-store" -type f -newer "$HOME/lake-restored-marker" -print -quit)" ]; then
             echo "save=true" >> "$GITHUB_OUTPUT"
@@ -254,6 +270,11 @@ jobs:
             echo "save=false" >> "$GITHUB_OUTPUT"
             echo "CB1: no new artifact; the restored stores already hold this build"
           fi
+
+      # CB4: what the store holds, by content, to compare a manual run of either way with its twin on the same commit.
+      - name: State the store's content
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/lake_live.py digest "$HOME/lake-store"
 
       # CB2 (K5): the pruned store as one artifact named by the tree this run built. The check jobs of this
       #      run restore it; a later run restores it only if this run is green and its head lands (K6).
@@ -286,6 +307,7 @@ jobs:
       #      given the same live set as -o? It only says so, in the log and the summary: the store is published and saved,
       #      today's list has decided, and no failure of the comparison fails the job.
       - name: Compare with the live set of Lake's trace files
+        if: env.LIVE_SET == 'recording'
         continue-on-error: true
         timeout-minutes: 2
         run: python3 scripts/lake_live.py compare "$RUNNER_TEMP/live-token" "$HOME/lake-store"
