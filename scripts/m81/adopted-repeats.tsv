@@ -1,0 +1,48 @@
+RUN	0	Bridge.M15Client.pinnedOff() 1	adopted	3697043
+RUN	0	Bridge.M15Client.pinnedOff() 1	today	3636204
+RUN	0	Bridge.M15Client.pinnedBy(1) 1	adopted	6970626
+RUN	0	Bridge.M15Client.pinnedBy(1) 1	today	6840516
+RUN	0	Bridge.M21Client.priced(2, 3) 3	adopted	19793338
+RUN	0	Bridge.M21Client.priced(2, 3) 3	today	19112811
+RUN	0	Bridge.M25Client.halves(7) 0	adopted	1644684
+RUN	0	Bridge.M25Client.halves(7) 0	today	1596051
+RUN	1	Bridge.M25Client.halves(7) 0	today	1505728
+RUN	1	Bridge.M25Client.halves(7) 0	adopted	1584058
+RUN	1	Bridge.M21Client.priced(2, 3) 3	today	19514954
+RUN	1	Bridge.M21Client.priced(2, 3) 3	adopted	19963691
+RUN	1	Bridge.M15Client.pinnedOff() 1	today	3725651
+RUN	1	Bridge.M15Client.pinnedOff() 1	adopted	3781930
+RUN	1	Bridge.M15Client.pinnedBy(1) 1	today	6623403
+RUN	1	Bridge.M15Client.pinnedBy(1) 1	adopted	6729274
+RUN	2	Bridge.M15Client.pinnedOff() 1	adopted	3954809
+RUN	2	Bridge.M15Client.pinnedOff() 1	today	4912581
+RUN	2	Bridge.M15Client.pinnedBy(1) 1	adopted	9329133
+RUN	2	Bridge.M15Client.pinnedBy(1) 1	today	10315918
+RUN	2	Bridge.M21Client.priced(2, 3) 3	adopted	27743179
+RUN	2	Bridge.M21Client.priced(2, 3) 3	today	19995276
+RUN	2	Bridge.M25Client.halves(7) 0	adopted	1655833
+RUN	2	Bridge.M25Client.halves(7) 0	today	1601248
+RUN	3	Bridge.M25Client.halves(7) 0	today	1463948
+RUN	3	Bridge.M25Client.halves(7) 0	adopted	1552779
+RUN	3	Bridge.M21Client.priced(2, 3) 3	today	18867404
+RUN	3	Bridge.M21Client.priced(2, 3) 3	adopted	19758014
+RUN	3	Bridge.M15Client.pinnedOff() 1	today	3682704
+RUN	3	Bridge.M15Client.pinnedOff() 1	adopted	3783044
+RUN	3	Bridge.M15Client.pinnedBy(1) 1	today	6542181
+RUN	3	Bridge.M15Client.pinnedBy(1) 1	adopted	6654041
+RUN	4	Bridge.M15Client.pinnedOff() 1	adopted	3603484
+RUN	4	Bridge.M15Client.pinnedOff() 1	today	3549721
+RUN	4	Bridge.M15Client.pinnedBy(1) 1	adopted	6579229
+RUN	4	Bridge.M15Client.pinnedBy(1) 1	today	6386384
+RUN	4	Bridge.M21Client.priced(2, 3) 3	adopted	19505894
+RUN	4	Bridge.M21Client.priced(2, 3) 3	today	18931476
+RUN	4	Bridge.M25Client.halves(7) 0	adopted	1596845
+RUN	4	Bridge.M25Client.halves(7) 0	today	1558063
+RUN	5	Bridge.M25Client.halves(7) 0	today	1475155
+RUN	5	Bridge.M25Client.halves(7) 0	adopted	1558158
+RUN	5	Bridge.M21Client.priced(2, 3) 3	today	19074160
+RUN	5	Bridge.M21Client.priced(2, 3) 3	adopted	19731487
+RUN	5	Bridge.M15Client.pinnedOff() 1	today	3690541
+RUN	5	Bridge.M15Client.pinnedOff() 1	adopted	3761403
+RUN	5	Bridge.M15Client.pinnedBy(1) 1	today	6493023
+RUN	5	Bridge.M15Client.pinnedBy(1) 1	adopted	6652760
