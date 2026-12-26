@@ -117,3 +117,44 @@ def signatures(i):
 print([len(signatures(i)) for i in range(6)])
 assert len(tables)==6 and signatures(0).isdisjoint(signatures(2))
 ```
+
+
+## A constructive upper bound
+
+A separate greedy computation gives **2,422 tails**, hence **6,861 orders** using REP53 for all smaller alphabets. This part needs sufficiency only. For each letter c and word u omitting c, require one tail erasing to u. Keep the empty word. Take the first word of maximum uncovered score in lexicographic order, then reverse-delete redundant choices. The scores only decrease, so one scan per level suffices. The last assertions check the result independently of the selection rule.
+
+```python
+from itertools import permutations
+s = 'abcdefg'
+words = sorted(''.join(t) for n in range(8) for t in permutations(s,n))
+rows = [[(c,w.replace(c,'')) for c in s] for w in words]
+cols = {}
+for i,row in enumerate(rows):
+    for j in row:
+        cols.setdefault(j,[]).append(i)
+counts = dict.fromkeys(cols,0)
+score = [7]*len(rows)
+chosen = []
+for level in range(7,0,-1):
+    for i,row in enumerate(rows):
+        if score[i] != level:
+            continue
+        chosen.append(i)
+        for j in row:
+            counts[j] += 1
+            if counts[j] == 1:
+                for k in cols[j]:
+                    score[k] -= 1
+keep = []
+for i in reversed(chosen):
+    if i and all(counts[j] > 1 for j in rows[i]):
+        for j in rows[i]:
+            counts[j] -= 1
+    else:
+        keep.append(words[i])
+assert '' in keep and len(keep) == 2422
+for c in s:
+    assert any(c in w for w in keep)
+    assert {w.replace(c,'') for w in keep} == {w for w in words if c not in w}
+print(len(keep), len(keep)+4439)
+```
