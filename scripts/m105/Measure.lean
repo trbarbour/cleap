@@ -13,6 +13,7 @@ open Cleap.Bridge.M25Box
 open Cleap.Bridge.M35Chain (Stop)
 open Cleap.Bridge.M78Compare (cleaner)
 open Cleap.Bridge.M89Stop (look look_none)
+open Cleap.Bridge.M94Again (Same pushNew pushNew_push pushNew_idle clean_push)
 open Cleap.Bridge.M105Carry
 
 namespace M105Measure
@@ -140,14 +141,26 @@ def late (limit n : Nat) (order : List Nat) (rows : List Row) : State limit n or
   | some b => .gone (.ofDead (R := cleaner) (.cleaned b))
   | none => .ofKept limit n order c (clean_clean rows) h fun r => by rw [clean_clean]
 
+/-- `State.add`, with the new row compared before it is looked at. -/
+def lateAdd {rows : List Row} (s : Row) (st : State limit n order rows) : State limit n order (s :: rows) :=
+  match st with
+  | .gone g => .gone (g.add s)
+  | .live kept clean clear same reply is => match h : pushNew s kept with
+    | none => .live kept clean clear (same_trans (same_idle clean (pushNew_idle.mp h)) (same_cons s same)) reply is
+    | some kept' =>
+      have e : cleaner.clean (s :: kept) = kept' := by rw [clean_push, clean, pushNew_push, h]; rfl
+      have same' : Same kept' (s :: rows) := fun r => by rw [← e, clean_clean]; exact same_cons s same r
+      match hl : look kept' with
+      | some b => .gone ((Gone.ofDead (R := cleaner) (.made b)).mono fun z hz => (same_holds same' z).mpr hz)
+      | none => .ofKept limit n order kept' (by rw [← e, clean_clean]) hl same'
+
 /-- As `core`, with `late` for `start`, and with the new rows cleaned before they are looked at. -/
 def after {rows : List Row} (st : State limit n order rows) (c : Change) : State limit n order (c.on rows) :=
   match st, c with
-  | .gone g, .add s => .gone (g.add s)
+  | st, .add s => lateAdd s st
   | .gone g, c => match g.turn (c.on rows) with
     | some g => .gone g
     | none => late limit n order (c.on rows)
-  | st, .add s => st.add s
   | .live kept clean clear same reply is, .turn rows' =>
     let c := cleaner.clean rows'
     match h : look c with

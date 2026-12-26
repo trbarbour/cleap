@@ -5,7 +5,7 @@
 **Step M89's evidence that a system has no solution can be carried to the next system, if it names the rows that it uses.** Then rows may be added, and the others may go or change. It is proved that such a reply is always true (`State.sound`).
 
 - **In generated streams of edits 94% of these replies were carried over** (23,389 of 24,755), without a run of the driver. Where a row was dropped it was 79%, against 64% if the evidence names all rows.
-- **Time:** 0.65 to 0.98 of step M94's reuse for edits, and 0.69 to 0.98 for systems that only grow. It saves most where most systems have no solution.
+- **Time:** 0.65 to 0.98 of step M94's reuse for edits, and 0.67 to 0.95 for systems that only grow. It saves most where most systems have no solution.
 - **The surprise is step M53.** Its driver, run again each time, and one look at its last rows found more systems without a solution (32,077 moments against 28,890), and took less time than this step for the edits.
 - **Ordinary stops stay step M52's own**, with the unknown, the row and the number (`State.stops`).
 
@@ -77,23 +77,23 @@ Milliseconds of the compiled code for all streams of a set, median of five runs 
 
 | Kind, set | New run | `reuse` | All rows named | **Used rows named** | Cleaned before looking | Step M53, last rows | Used against `reuse` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `grow`, `known` | 0.67 | 0.37 | 0.36 | 0.35 | 0.35 | 0.40 | 0.96 |
-| `fresh` | 58.9 | 28.8 | 26.4 | 25.8 | 26.6 | 38.1 | 0.89 |
-| `unit` | 75.7 | 50.9 | 41.1 | 40.2 | 40.9 | 39.0 | 0.79 |
-| `sparse` | 122.6 | 84.4 | 64.5 | 63.7 | 64.0 | 49.1 | 0.76 |
-| `difference` | 137.0 | 98.7 | 69.5 | 67.9 | 68.3 | 38.6 | 0.69 |
-| `edit`, `known` | 2.37 | 1.83 | 1.79 | 1.80 | 1.80 | 1.35 | 0.98 |
-| `fresh` | 143.0 | 109.9 | 116.7 | 108.0 | 114.7 | 100.8 | 0.98 |
-| `unit` | 131.8 | 102.6 | 96.5 | 86.8 | 92.5 | 82.0 | 0.85 |
-| `sparse` | 328.6 | 262.5 | 233.9 | 200.9 | 219.1 | 178.2 | 0.77 |
-| `difference` | 228.5 | 194.6 | 137.9 | 127.2 | 126.7 | 64.2 | 0.65 |
+| `grow`, `known` | 0.67 | 0.37 | 0.36 | 0.35 | 0.36 | 0.41 | 0.95 |
+| `fresh` | 42.4 | 20.8 | 18.9 | 18.5 | 19.9 | 27.8 | 0.89 |
+| `unit` | 65.8 | 43.7 | 38.3 | 37.2 | 38.2 | 35.0 | 0.85 |
+| `sparse` | 121.0 | 82.0 | 62.6 | 61.2 | 63.5 | 47.7 | 0.75 |
+| `difference` | 135.7 | 98.1 | 69.2 | 65.9 | 66.1 | 38.8 | 0.67 |
+| `edit`, `known` | 2.35 | 1.80 | 1.73 | 1.74 | 1.77 | 1.34 | 0.97 |
+| `fresh` | 101.8 | 77.8 | 83.1 | 75.9 | 83.5 | 71.5 | 0.98 |
+| `unit` | 135.0 | 104.8 | 99.5 | 88.3 | 97.4 | 84.6 | 0.84 |
+| `sparse` | 242.5 | 194.1 | 175.1 | 150.4 | 165.3 | 130.4 | 0.77 |
+| `difference` | 209.4 | 177.0 | 126.3 | 115.5 | 114.5 | 57.5 | 0.65 |
 
-- **By the rules fixed before, naming the used rows is recommended over `reuse`**, but `fresh` and `known` are close: 2% are within what two runs differ. The largest loss of one stream was 0.10 ms.
-- **`known` is from 201 runs.** In the recorded run of five it was at 1.02. `PROTOCOL.md` says why I repeated it.
+- **By the rules fixed before, naming the used rows is recommended over `reuse`**, but for `edit` in `fresh` and `known` it is close: 2 or 3% are within what two runs differ. The largest loss of one stream was 0.11 ms.
+- **`known` is from 201 runs.** In an earlier run of five its `edit` was at 1.02. `PROTOCOL.md` says why I repeated it.
 - **I improved the comparison after the first run**, in which `fresh` was at 1.04. All rows are now asked for equality before any is compared up to a factor.
 - **Naming all rows** isn't recommended: it was slower than `reuse` for `fresh`, and slower than naming the used rows in every set of `edit` but `known`, where they differ by 1%.
-- **Looking before the cleaning** saves up to 8%, where rows that can't hold are there at the start. For `difference`, which has none, it makes no difference, and the rule fixed for it ("not slower in any set") is missed by 0.4% there.
-- **The machine wasn't steady.** The same way took up to 1.3 times as long in the other run. The ways take turns for each stream, so the comparison between them is safer than the numbers.
+- **Looking before the cleaning** saves up to 9%, where rows that can't hold are there at the start. For `difference`, which has none, it makes no difference, and the rule fixed for it ("not slower in any set") is missed by 0.9% there.
+- **The machine wasn't steady.** The same way took up to 1.5 times as long in another run. The ways take turns for each stream, so the comparison between them is safer than the numbers.
 
 ## 5. Step M53's last rows
 

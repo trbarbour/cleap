@@ -51,10 +51,12 @@ The classes are equally frequent because I chose them so. The order takes out al
 
 ## Changed after the first run
 
-`first.txt` is the first run, and `recorded.txt` the second, behind the report. The replies and all counts are the same.
+`first.txt` is the first run, and `recorded.txt` the third, behind the report. The replies and all counts are the same in all runs.
 
 - **The comparison of the used rows.** At first each used row was compared with the new rows one by one, first for equality and then up to a factor. So a row at the end of the list cost a
   division and a comparison for each row before it. Now all rows are asked for equality first. In the first run `core` against `reuse` took 0.95, 1.04, 0.95, 0.90, 0.74 of the time for `edit`,
   and `all` 0.99, 1.26, 1.25, 1.29, 0.92. The rules above stayed as they were.
 - **The set `known` once more**, 201 runs instead of 5 (`known.txt`). It has 45 streams that take 2 ms together, and `core` was at 0.95 in the first run and 1.02 in the second. All its
   streams but three have ordinary replies only, and there `core` and `reuse` do the same work.
+- **The way `after`, after the second run.** For a row more it looked at the row before comparing it, as `core` does. The review of the PR found that. Now the cleaned rows are looked at, as
+  the table says, and everything was run again. For `grow`, `core` against `after` went from 1.01, 0.97, 0.98, 1.00, 0.99 to 0.99, 0.93, 0.97, 0.96, 1.00. The rule has the same outcome.
