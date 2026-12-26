@@ -54,6 +54,36 @@ theorem valueAt?_sound {us : List Nat} {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm
   | case3 _ _ _ _ ih => exact ih
   | case4 => exact fun h => nomatch h
 
+/-! ### The same check in binary (step M50A) -/
+
+open Cleap.Bridge.M50Numbers
+
+/-- **The same result, and the same refusals**, on every term and for every list of numbers. -/
+theorem valueAt?_numbers : ∀ {us : List Nat} {Γ : Ctx} {ρ : Env Γ} {ns : Nums Γ} {e : Tm Γ .nat}, Reads ρ ns →
+    valueAt? us ρ e = (numberAt? us ns e).map Val.ofNat := by
+  intro us Γ ρ ns e h
+  fun_induction numberAt? us ns e with
+  | case1 _ _ hg => rw [valueAt?, Cleap.Bridge.ValueAnswer.atomTrue_numbers h, ite_eq_left hg]; exact sumVal_eq h _
+  | case2 _ _ hg => rw [valueAt?, Cleap.Bridge.ValueAnswer.atomTrue_numbers h, ite_eq_right hg]; rfl
+  | case3 u _ _ _ ih => rw [valueAt?]; exact ih (h.number u)
+  | case4 _ _ _ _ hne =>
+    rw [valueAt?]
+    · rfl
+    · exact hne
+
+/-- **The result at proposed numbers, in binary** where it is a number. -/
+def valueBin (us : List Nat) {Γ : Ctx} (ρ : Env Γ) : {c : Ty} → Tm Γ c → Option (Val c)
+  | .nat, e => (numberAt? us (read ρ) e).map Val.ofNat
+  | _, e => valueAt? us ρ e
+
+theorem valueBin_eq {us : List Nat} {Γ : Ctx} {ρ : Env Γ} {c : Ty} {e : Tm Γ c} : valueBin us ρ e = valueAt? us ρ e := by
+  cases c with
+  | nat => exact (valueAt?_numbers (reads_read ρ)).symm
+  | _ => rfl
+
+theorem valueBin_sound {us : List Nat} {Γ : Ctx} {ρ : Env Γ} {c : Ty} {e : Tm Γ c} {v : Val c} (h : valueBin us ρ e = some v) :
+    Total v ∧ Reaches us ρ e v := valueAt?_sound (valueBin_eq ▸ h)
+
 /-! ## Completeness in the class (H2) -/
 
 /-- Whether the result under the private numbers and the leading atoms is a sum. -/
@@ -307,8 +337,8 @@ def tryPoint {Γ : Ctx} {c : Ty} {body e : Tm Γ c} (input : Inp Γ)
     (back : ∀ {us : List Nat} {v : Val c}, Reaches us (Inp.env input) e v → Derives (Inp.env input) body v)
     (law : List Nat → Cleap.Bridge.NegTable.SelectionLaw) : Option (List Nat) → Option (GenWitness body input)
   | none => none
-  | some us => match h : valueAt? us (Inp.env input) e with
-    | some v => some ⟨⟨v, (valueAt?_sound h).1, back (valueAt?_sound h).2⟩, law us⟩
+  | some us => match h : valueBin us (Inp.env input) e with
+    | some v => some ⟨⟨v, (valueBin_sound h).1, back (valueBin_sound h).2⟩, law us⟩
     | none => none
 
 /-- **A witness from the guards**: at their least numbers; where step M7's search gives none, at the least
