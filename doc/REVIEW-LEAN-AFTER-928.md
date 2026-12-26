@@ -4,6 +4,13 @@
 
 **Bring the two M103 timing exceptions to Tim before landing.** Keep M84's optimisation for compiled experiments. The integrated M102 result gives no reason to change the command. On observer families, prioritise joining the lower-bound proofs and check the [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) independently.
 
+## Follow-up through #974
+
+[Batch #970](https://github.com/trbarbour/cleap/pull/970) landed at [99c108b08b](https://github.com/trbarbour/cleap/tree/99c108b08b7df4d6e8ce510848fa3f3f67c6625b) with REP62, M93, REP71, REP76, REP73, REP77, M95 and M98. This clears the M95 part of M113. Still wait for M96. The original status table below records the earlier cut.
+
+- [M97](https://github.com/trbarbour/cleap/blob/d6f5101013568b17ede2282262e691a02feddb5c/doc/reports/REPORT-M97.md) (#973). Agree with dropping repeated initial-table checks only if adopting M76 and applying the restart theorem with its guard-width premise. A later start can exceed the preceding start. It is bounded by the preceding round's maximum. Keep checks inside rounds and for lines before division. This does not settle M110's question about overshoot.
+- [M104](https://github.com/trbarbour/cleap/blob/149f228128743aae32f6e0c0bc58e7eb8f5c2d0b/doc/reports/REPORT-M104.md) (#974). Keep the proved ceiling and empirical estimate separate. Two lengths reduce the long-number 90th percentile error factor from 5.5 to 3.4, but the 5.4% small-number loss misses the declared 5% limit. Treat the 32-digit surcharge as a candidate for fresh testing only. Include refused steps and ratio comparisons in any claim about overall cost. Equal estimates can hide an 80-fold work difference, so an allowance cannot promise elapsed time.
+
 ## Command decisions
 
 ### M103 and the acceptance condition
