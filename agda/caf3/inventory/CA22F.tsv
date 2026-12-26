@@ -1,0 +1,9 @@
+# Step CA22F. ../gate.py explains the kinds.
+driver	ca22f/Main.agda	--cubical-compatible	CA22F.Program as a program; what ca22f/run.py compares, counts and times
+library	ca22f/ca22f.agda-lib	name: cleap-agda-ca22f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22F/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA22F/Span.agda	--safe --cubical-compatible
+support-root	clients/CA22F/Program.agda	--safe --cubical-compatible	reads requests and says whether the successful rows are in order, by first and last rows, from the list and by two wrong tests; what ca22f/run.py compares, counts and times when compiled
+refused	test/refused/CA22F/AcrossTheGap.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22F/UnusedKeyFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
