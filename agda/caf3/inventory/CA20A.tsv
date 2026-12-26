@@ -1,0 +1,9 @@
+# Step CA20A. ../gate.py explains the kinds.
+driver	ca20a/Main.agda	--cubical-compatible	prints what CA20A.Program says of each line, for the comparison, the counts and the times
+library	ca20a/ca20a.agda-lib	name: cleap-agda-ca20a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA20A/Client.agda	--safe --cubical-compatible
+core-root	clients/CA20A/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA20A/Program.agda	--safe --cubical-compatible	answers requests with the client, its three controls, the reference and the older searches; what ca20a/run.py compares, counts and times when compiled
+core-root	clients/CA20A/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA20A/OtherOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20A/WalkedStatus.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
