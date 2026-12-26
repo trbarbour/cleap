@@ -1,0 +1,7 @@
+# Step REP43 (doc/TASK-LEAN-AFTER-692.md): 18 fixed orders for three fields, and clients that choose save none.
+Cleap/Bridge/REP43Full.lean
+Cleap/Bridge/REP43Says.lean
+Cleap/Bridge/REP43Plan.lean
+Cleap/Bridge/REP43Toss.lean
+Cleap/Tests/REP43Witness.lean
+Cleap/Tests/REP43Three.lean
