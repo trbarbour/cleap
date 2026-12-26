@@ -92,7 +92,7 @@ Medians of seven interleaved rounds after a warm-up, in ms for one request. Runs
 
 **Four refused files,** each with an accepted twin: `OriginalBudget`, `PairForgotten`, `PermissionUnasked`, `SameArgument`. In the last one a caller passes one draw to both open arguments and claims two.
 
-**The compiled programs** agreed with an account in Python on 17,546 requests, 17 of them with results written by hand. 5,000 or so of these print the fuel and the decision bits of every pair, for every route.
+**The compiled programs** agreed with an account in Python on 17,546 requests, 17 of them with results written by hand. 2,250 of these ask for the fuel and the decision bits of every pair, over all routes.
 
 ## 6. Limits
 
