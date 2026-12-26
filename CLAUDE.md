@@ -8,6 +8,12 @@ conditions. Keep timings exclusive and stagger full checks.
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
+
+**Current Lean assignments** · [Review](doc/REVIEW-LEAN-AFTER-867.md) and
+[briefs](doc/TASK-LEAN-AFTER-867.md#dispatch) supersede older Lean start lists
+below. Fourteen studies start independently on #926. Seven wait for named
+landings. Check existing owners including M82 before dispatch.
+
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
 Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-754)
