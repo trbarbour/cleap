@@ -1,0 +1,4 @@
+# Step REP48 (doc/TASK-LEAN-AFTER-726.md): equalities between bits as one pattern, or a contradiction.
+Cleap/Bridge/REP48Normal.lean
+Cleap/Bridge/REP48Pattern.lean
+Cleap/Tests/REP48Patterns.lean
