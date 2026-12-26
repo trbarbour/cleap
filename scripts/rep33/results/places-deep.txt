@@ -1,0 +1,22 @@
+$ separate places deep 40 3 3 2 33 20
+20 environments; 0 of the 23 orders found alone in some environment: 
+env ab00b01,bc01a00,ca00a10: 32 small pairs and 0 deeper ones, 11375732 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b01,ac001,c0a01: 36 small pairs and 0 deeper ones, 8699436 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab001,cb010,cb01a00: 23 small pairs and 0 deeper ones, 5676442 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab00b01,ab01b11,ac01c11: 16 small pairs and 0 deeper ones, 4585480 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b11,bc01c11,ca01a01: 40 small pairs and 0 deeper ones, 8794968 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab00b00,ab01b00,cb00b00: 16 small pairs and 0 deeper ones, 584300 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b11,ca00a10,ca01a11: 16 small pairs and 0 deeper ones, 1863048 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab00b00,bc011,ca00b10: 40 small pairs and 0 deeper ones, 5521418 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab00b01,ba00c11,cb011: 40 small pairs and 0 deeper ones, 8500836 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b01,bc01c11,cb00b00: 27 small pairs and 0 deeper ones, 4092222 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b10,ac000,b0c11: 38 small pairs and 0 deeper ones, 4003258 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab000,ab01b01,ca01a10: 32 small pairs and 0 deeper ones, 5579510 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab00b01,ca00a10,ca00b11: 33 small pairs and 0 deeper ones, 10616998 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b01,b0a11,cb01b10: 40 small pairs and 0 deeper ones, 11696976 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b11,ba00c00,ba01c01: 16 small pairs and 0 deeper ones, 1825262 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b11,bc00c01,cb011: 40 small pairs and 0 deeper ones, 13172884 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab00b10,ab00c00,ac00c11: 37 small pairs and 0 deeper ones, 5723524 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b10,ac00c10,ca000: 26 small pairs and 0 deeper ones, 3993372 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env ab01b10,ab01c01,ca01b00: 40 small pairs and 0 deeper ones, 16746280 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
+env a0b10,ac00b01,bc01c10: 29 small pairs and 0 deeper ones, 10003662 pieces compared, of depth up to 5; 0 of the 23 orders found alone; no pair
