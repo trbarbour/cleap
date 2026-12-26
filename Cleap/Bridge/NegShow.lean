@@ -353,17 +353,30 @@ get through. -/
 def options (o : Options) : Options :=
   smartUnfolding.set (maxRecDepth.set o (max (maxRecDepth.get o) showDepth)) false
 
-/-- Whether the rule for parities would have answered beside the table: the first of the two that `leftOut?` tries, and the cheap one. -/
-def parityLeft {Γ : Ctx} {c : Ty} (names : List libXV.Root) (ρ : Cleap.Source.Env Γ) (e : Tm Γ c) : Bool :=
+/-- What `leftOut?` does with a body, as far as that is cheap to know. -/
+inductive Look where
+  /-- More than four private numbers or eight constraints: it looks at no rule. -/
+  | beyond
+  /-- The rule for parities, the first of the two that it tries, would have answered beside the table. -/
+  | parity
+  /-- The rule for sums decides. -/
+  | sums
+  deriving DecidableEq
+
+def look {Γ : Ctx} {c : Ty} (names : List libXV.Root) (ρ : Cleap.Source.Env Γ) (e : Tm Γ c) : Look :=
   let s := LeastPoint.system (SumFibre.numIx ρ) 0 e
-  decide (s.1 ≤ 4 ∧ s.2.length ≤ 8) && (!names.contains (.inl .parity) && (AbsCases.findAtXS true AbsCases.pairProposer [] .parity ρ e).isSome)
+  if s.1 ≤ 4 ∧ s.2.length ≤ 8 then
+    if !names.contains (.inl .parity) && (AbsCases.findAtXS true AbsCases.pairProposer [] .parity ρ e).isSome then .parity else .sums
+  else .beyond
 
 decoder AbsCases.Row
 
-/-- **Evidence that no rule is left out**, or `none` where one seems to be. The rows are read by reduction. -/
+/-- **Evidence that no rule is left out**, or `none` where one seems to be. The rows are read by reduction, and only where `leftOut?` looks at the rules. -/
 def seek (a : Asked) : MetaM (Option Evidence) := do
   let (env, body) := (← a.env, ← a.body)
-  if (← withTransparency .all (whnf (← mkAppM ``parityLeft #[← mkAppM ``Table.names #[a.table], env, body]))).isConstOf ``true then return none
+  let seen ← withTransparency .all (whnf (← mkAppM ``look #[← mkAppM ``Table.names #[a.table], env, body]))
+  if seen.isConstOf ``Look.beyond then return some (.fractions [])
+  if seen.isConstOf ``Look.parity then return none
   let rows ← withTransparency .all (normal readDepth (← mkAppM ``M19Cert.guardRows #[env, body]))
   let some (some (n, rows)) := (from? readDepth rows : Option (Option (Nat × List AbsCases.Row))) | return some .run
   return NegEvidence.propose n rows
@@ -409,7 +422,8 @@ def answerText (e : Term) : TermElabM String := do
     return (lit, .any r)
   let ops ← operandNames args
   let (lit, r) ← read (← coreOf shown)
-  if let some w ← if r.looks then seek asked else pure (some (.fractions [])) then
+  -- Evidence that can't be found, for whatever reason, leaves the whole record.
+  if let some w ← if r.looks then tryCatchRuntimeEx (seek asked) fun _ => pure none else pure (some (.fractions [])) then
     if (← confirms (← evidenceClaim asked shown lit w)) matches .ok _ then return r.text ops
   -- A rule is left out, or the evidence isn't accepted: the whole record says which.
   let (lit, r) ← read shown

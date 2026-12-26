@@ -54,6 +54,28 @@ run_meta TermElabM.run' do
     accepts (← `(gap)) false (← record (← `(none))) (some w)
   logInfo m!"{whole}; {hidden}"
 
+/-! Evidence is looked for only where `leftOut?` looks at the rules: at most four private numbers and eight constraints. -/
+
+section Look
+
+open Cleap.Source (Tm Ctx)
+
+/-- `0 ≤ -1`, so many times, and then `0`. -/
+def guards {Γ : Ctx} : Nat → Tm Γ .nat
+  | 0 => .nzero
+  | n + 1 => .guard (.atom .le [] 1) (guards n)
+
+/-- The same under so many private numbers. -/
+def privates (n : Nat) : {Γ : Ctx} → Nat → Tm Γ .nat
+  | _, 0 => guards n
+  | _, k + 1 => .let_ (a := .nat) .free (privates n k)
+
+def looked (k n : Nat) : NegShow.Look := NegShow.look [] .nil (privates n k)
+
+example : [looked 4 8, looked 5 8, looked 4 9, looked 400 1, looked 0 400].map (· == .beyond) = [false, true, true, true, true] := by decide +kernel
+
+end Look
+
 /-! Nothing of it stays in the environment. -/
 
 /-- info: false -/
