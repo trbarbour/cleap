@@ -1,0 +1,5 @@
+clients/CA23G/Cursor.agda
+clients/CA23G/Reader.agda
+clients/CA23G/Right.agda
+clients/CA23G/Cost.agda
+clients/CA23G/Controls.agda
