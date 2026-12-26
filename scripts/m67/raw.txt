@@ -1,0 +1,1926 @@
+HAVE	client	Bridge.M2Client.between(1, 3) any	3	run run run
+COST	client	Bridge.M2Client.between(1, 3) any	0	whole	replay	12497	1
+COST	client	Bridge.M2Client.between(1, 3) any	0	whole	evidence	12120	21
+HAVE	client	Bridge.A4Tests.cs(1) any	4	run run run run
+COST	client	Bridge.A4Tests.cs(1) any	0	whole	replay	11983	1
+COST	client	Bridge.A4Tests.cs(1) any	0	whole	evidence	12494	27
+HAVE	client	Bridge.A4Tests.three(0) any	4	run run run run
+COST	client	Bridge.A4Tests.three(0) any	0	whole	replay	138952	1
+COST	client	Bridge.A4Tests.three(0) any	0	whole	evidence	136750	27
+COST	client	Bridge.A4Tests.three(0) any	0	freeN	replay	135531	1
+HAVE	client	Bridge.A5Tests.threeRows(0) any	4	run run run run
+COST	client	Bridge.A5Tests.threeRows(0) any	0	whole	replay	141256	1
+COST	client	Bridge.A5Tests.threeRows(0) any	0	whole	evidence	138817	27
+COST	client	Bridge.A5Tests.threeRows(0) any	0	freeN	replay	133349	1
+HAVE	client	Bridge.A5Tests.twoSat(0) any	4	run run sum run
+COST	client	Bridge.A5Tests.twoSat(0) any	0	whole	replay	51703	1
+COST	client	Bridge.A5Tests.twoSat(0) any	0	whole	evidence	16924	175
+COST	client	Bridge.A5Tests.twoSat(0) any	0	freeN	replay	47423	1
+COST	client	Bridge.A5Tests.twoSat(0) any	0	freeN	evidence	12386	149
+HAVE	client	Bridge.A5Tests.cutLess(0) any	2	run run
+COST	client	Bridge.A5Tests.cutLess(0) any	0	whole	replay	1799	1
+COST	client	Bridge.A5Tests.cutLess(0) any	0	whole	evidence	1824	15
+HAVE	client	Bridge.M13Client.round3() any	4	run run case run
+COST	client	Bridge.M13Client.round3() any	0	whole	replay	1971502	1
+COST	client	Bridge.M13Client.round3() any	0	whole	evidence	974303	1431
+COST	client	Bridge.M13Client.round3() any	0	freeN	replay	373655	1
+COST	client	Bridge.M13Client.round3() any	0	guardsClash	replay	1583057	1
+COST	client	Bridge.M13Client.round3() any	0	guardsClash	evidence	593800	1405
+COST	client	Bridge.M13Client.round3() any	0	guardsClash	search	575861	1
+COST	client	Bridge.M13Client.round3() any	0	guardsClash	first	594126	1405
+HAVE	client	Bridge.M13Client.pinned() 1	5	run run case run sum
+COST	client	Bridge.M13Client.pinned() 1	0	whole	replay	1487417	1
+COST	client	Bridge.M13Client.pinned() 1	0	whole	evidence	1389873	347
+COST	client	Bridge.M13Client.pinned() 1	0	freeN	replay	130739	1
+COST	client	Bridge.M13Client.pinned() 1	0	freeN	evidence	21409	311
+COST	client	Bridge.M13Client.pinned() 1	0	guardsClash	replay	107845	1
+COST	client	Bridge.M13Client.pinned() 1	0	guardsClash	evidence	104101	5
+COST	client	Bridge.M13Client.pinned() 1	0	guardsClash	search	99687	1
+COST	client	Bridge.M13Client.pinned() 1	0	guardsClash	first	99268	5
+HAVE	client	Bridge.M9Client.part(64, 100, 100) any	4	run run run case
+COST	client	Bridge.M9Client.part(64, 100, 100) any	0	whole	replay	56227	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	0	whole	evidence	50420	31
+COST	client	Bridge.M9Client.part(64, 100, 100) any	0	guardsClash	replay	49105	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	0	guardsClash	evidence	49276	5
+COST	client	Bridge.M9Client.part(64, 100, 100) any	0	guardsClash	search	45691	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	0	guardsClash	first	45717	5
+HAVE	client	Bridge.M9Client.part(100, 10, 200) any	4	run run run case
+COST	client	Bridge.M9Client.part(100, 10, 200) any	0	whole	replay	65194	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	0	whole	evidence	61120	31
+COST	client	Bridge.M9Client.part(100, 10, 200) any	0	guardsClash	replay	63097	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	0	guardsClash	evidence	56382	5
+COST	client	Bridge.M9Client.part(100, 10, 200) any	0	guardsClash	search	56746	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	0	guardsClash	first	57250	5
+HAVE	client	Bridge.M9Client.part(100, 200, 10) any	4	run run run case
+COST	client	Bridge.M9Client.part(100, 200, 10) any	0	whole	replay	63922	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	0	whole	evidence	61826	31
+COST	client	Bridge.M9Client.part(100, 200, 10) any	0	guardsClash	replay	59914	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	0	guardsClash	evidence	55018	5
+COST	client	Bridge.M9Client.part(100, 200, 10) any	0	guardsClash	search	54734	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	0	guardsClash	first	55433	5
+HAVE	client	Bridge.M9Client.part(100, 60, 60) any	4	run run run case
+COST	client	Bridge.M9Client.part(100, 60, 60) any	0	whole	replay	102907	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	0	whole	evidence	50110	31
+COST	client	Bridge.M9Client.part(100, 60, 60) any	0	guardsClash	replay	89233	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	0	guardsClash	evidence	48725	5
+COST	client	Bridge.M9Client.part(100, 60, 60) any	0	guardsClash	search	44401	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	0	guardsClash	first	44740	5
+HAVE	client	Bridge.M9Client.part(1000, 499, 499) any	4	run run run case
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	0	whole	replay	272516	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	0	whole	evidence	146243	31
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	0	guardsClash	replay	265865	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	0	guardsClash	evidence	142452	5
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	0	guardsClash	search	145732	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	0	guardsClash	first	146809	5
+HAVE	client	Bridge.M9Client.part(100, 10, 10) any	4	run run run case
+COST	client	Bridge.M9Client.part(100, 10, 10) any	0	whole	replay	163385	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	0	whole	evidence	49597	31
+COST	client	Bridge.M9Client.part(100, 10, 10) any	0	guardsClash	replay	158652	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	0	guardsClash	evidence	44233	5
+COST	client	Bridge.M9Client.part(100, 10, 10) any	0	guardsClash	search	44430	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	0	guardsClash	first	44323	5
+HAVE	client	Bridge.M9Client.under(100, 200) 60	4	run run run case
+COST	client	Bridge.M9Client.under(100, 200) 60	0	whole	replay	222873	1
+COST	client	Bridge.M9Client.under(100, 200) 60	0	whole	evidence	212025	31
+COST	client	Bridge.M9Client.under(100, 200) 60	0	guardsClash	replay	82182	1
+COST	client	Bridge.M9Client.under(100, 200) 60	0	guardsClash	evidence	74818	5
+COST	client	Bridge.M9Client.under(100, 200) 60	0	guardsClash	search	75542	1
+COST	client	Bridge.M9Client.under(100, 200) 60	0	guardsClash	first	76124	5
+HAVE	client	Bridge.M9Client.under(100, 200) 49	4	run run run case
+COST	client	Bridge.M9Client.under(100, 200) 49	0	whole	replay	444565	1
+COST	client	Bridge.M9Client.under(100, 200) 49	0	whole	evidence	432666	31
+COST	client	Bridge.M9Client.under(100, 200) 49	0	guardsClash	replay	82931	1
+COST	client	Bridge.M9Client.under(100, 200) 49	0	guardsClash	evidence	76791	5
+COST	client	Bridge.M9Client.under(100, 200) 49	0	guardsClash	search	76209	1
+COST	client	Bridge.M9Client.under(100, 200) 49	0	guardsClash	first	75979	5
+HAVE	client	Bridge.M11Client.doubled(4) any	3	run run case
+COST	client	Bridge.M11Client.doubled(4) any	0	whole	replay	34032	1
+COST	client	Bridge.M11Client.doubled(4) any	0	whole	evidence	33619	25
+COST	client	Bridge.M11Client.doubled(4) any	0	guardsClash	replay	32119	1
+COST	client	Bridge.M11Client.doubled(4) any	0	guardsClash	evidence	29889	5
+COST	client	Bridge.M11Client.doubled(4) any	0	guardsClash	search	30129	1
+COST	client	Bridge.M11Client.doubled(4) any	0	guardsClash	first	29951	5
+HAVE	client	Bridge.M11Client.three(3, 1) any	4	run run run case
+COST	client	Bridge.M11Client.three(3, 1) any	0	whole	replay	57217	1
+COST	client	Bridge.M11Client.three(3, 1) any	0	whole	evidence	58657	31
+COST	client	Bridge.M11Client.three(3, 1) any	0	guardsClash	replay	51569	1
+COST	client	Bridge.M11Client.three(3, 1) any	0	guardsClash	evidence	52650	5
+COST	client	Bridge.M11Client.three(3, 1) any	0	guardsClash	search	50561	1
+COST	client	Bridge.M11Client.three(3, 1) any	0	guardsClash	first	52322	5
+HAVE	client	Bridge.M11Client.three(4, 1) any	4	run run run case
+COST	client	Bridge.M11Client.three(4, 1) any	0	whole	replay	55009	1
+COST	client	Bridge.M11Client.three(4, 1) any	0	whole	evidence	56602	31
+COST	client	Bridge.M11Client.three(4, 1) any	0	guardsClash	replay	52836	1
+COST	client	Bridge.M11Client.three(4, 1) any	0	guardsClash	evidence	52086	5
+COST	client	Bridge.M11Client.three(4, 1) any	0	guardsClash	search	50958	1
+COST	client	Bridge.M11Client.three(4, 1) any	0	guardsClash	first	52523	5
+HAVE	client	Bridge.M11Client.three(100, 40) any	4	run run run case
+COST	client	Bridge.M11Client.three(100, 40) any	0	whole	replay	59510	1
+COST	client	Bridge.M11Client.three(100, 40) any	0	whole	evidence	68231	31
+COST	client	Bridge.M11Client.three(100, 40) any	0	guardsClash	replay	55327	1
+COST	client	Bridge.M11Client.three(100, 40) any	0	guardsClash	evidence	61944	5
+COST	client	Bridge.M11Client.three(100, 40) any	0	guardsClash	search	54710	1
+COST	client	Bridge.M11Client.three(100, 40) any	0	guardsClash	first	62547	5
+HAVE	client	Bridge.M11Client.three(3, 1) 2	4	run run run case
+COST	client	Bridge.M11Client.three(3, 1) 2	0	whole	replay	79460	1
+COST	client	Bridge.M11Client.three(3, 1) 2	0	whole	evidence	79868	31
+COST	client	Bridge.M11Client.three(3, 1) 2	0	guardsClash	replay	52674	1
+COST	client	Bridge.M11Client.three(3, 1) 2	0	guardsClash	evidence	52618	5
+COST	client	Bridge.M11Client.three(3, 1) 2	0	guardsClash	search	51165	1
+COST	client	Bridge.M11Client.three(3, 1) 2	0	guardsClash	first	52376	5
+HAVE	client	Bridge.M10Client.later(0) any	3	run run case
+COST	client	Bridge.M10Client.later(0) any	0	whole	replay	78464	1
+COST	client	Bridge.M10Client.later(0) any	0	whole	evidence	78334	25
+COST	client	Bridge.M10Client.later(0) any	0	guardsClash	replay	74238	1
+COST	client	Bridge.M10Client.later(0) any	0	guardsClash	evidence	73213	5
+COST	client	Bridge.M10Client.later(0) any	0	guardsClash	search	74995	1
+COST	client	Bridge.M10Client.later(0) any	0	guardsClash	first	73506	5
+HAVE	client	Bridge.M12Client.crowded(30) 1	3	run run case
+COST	client	Bridge.M12Client.crowded(30) 1	0	whole	replay	649674	1
+COST	client	Bridge.M12Client.crowded(30) 1	0	whole	evidence	223729	67
+COST	client	Bridge.M12Client.crowded(30) 1	0	guardsClash	replay	622238	1
+COST	client	Bridge.M12Client.crowded(30) 1	0	guardsClash	evidence	212230	47
+COST	client	Bridge.M12Client.crowded(30) 1	0	guardsClash	search	366357	1
+HAVE	client	Bridge.M11Client.three(100, 40) 80	4	run run run case
+COST	client	Bridge.M11Client.three(100, 40) 80	0	whole	replay	91781	1
+COST	client	Bridge.M11Client.three(100, 40) 80	0	whole	evidence	91765	31
+COST	client	Bridge.M11Client.three(100, 40) 80	0	guardsClash	replay	55507	1
+COST	client	Bridge.M11Client.three(100, 40) 80	0	guardsClash	evidence	62698	5
+COST	client	Bridge.M11Client.three(100, 40) 80	0	guardsClash	search	55460	1
+COST	client	Bridge.M11Client.three(100, 40) 80	0	guardsClash	first	62027	5
+HAVE	client	Bridge.M12Client.crowded(30) any	3	run run case
+COST	client	Bridge.M12Client.crowded(30) any	0	whole	replay	642107	1
+COST	client	Bridge.M12Client.crowded(30) any	0	whole	evidence	224767	67
+COST	client	Bridge.M12Client.crowded(30) any	0	guardsClash	replay	623596	1
+COST	client	Bridge.M12Client.crowded(30) any	0	guardsClash	evidence	218293	47
+COST	client	Bridge.M12Client.crowded(30) any	0	guardsClash	search	373221	1
+HAVE	client	Bridge.M11Client.three(100, 33) any	4	run run run case
+COST	client	Bridge.M11Client.three(100, 33) any	0	whole	replay	58862	1
+COST	client	Bridge.M11Client.three(100, 33) any	0	whole	evidence	67594	31
+COST	client	Bridge.M11Client.three(100, 33) any	0	guardsClash	replay	54266	1
+COST	client	Bridge.M11Client.three(100, 33) any	0	guardsClash	evidence	61959	5
+COST	client	Bridge.M11Client.three(100, 33) any	0	guardsClash	search	54583	1
+COST	client	Bridge.M11Client.three(100, 33) any	0	guardsClash	first	61745	5
+HAVE	client	Bridge.M12Client.gap() any	3	run run case
+COST	client	Bridge.M12Client.gap() any	0	whole	replay	1109662	1
+COST	client	Bridge.M12Client.gap() any	0	whole	evidence	407519	1425
+COST	client	Bridge.M12Client.gap() any	0	guardsClash	replay	1099736	1
+COST	client	Bridge.M12Client.gap() any	0	guardsClash	evidence	410878	1405
+COST	client	Bridge.M12Client.gap() any	0	guardsClash	search	400121	1
+COST	client	Bridge.M12Client.gap() any	0	guardsClash	first	418971	1405
+HAVE	client	Bridge.M13Client.halves() any	4	run run case sum
+COST	client	Bridge.M13Client.halves() any	0	whole	replay	3754257	1
+COST	client	Bridge.M13Client.halves() any	0	whole	evidence	682384	1843
+COST	client	Bridge.M13Client.halves() any	0	freeN	replay	2242884	1
+COST	client	Bridge.M13Client.halves() any	0	freeN	evidence	31001	413
+COST	client	Bridge.M13Client.halves() any	0	guardsClash	replay	1466108	1
+COST	client	Bridge.M13Client.halves() any	0	guardsClash	evidence	615375	1405
+COST	client	Bridge.M13Client.halves() any	0	guardsClash	search	604878	1
+COST	client	Bridge.M13Client.halves() any	0	guardsClash	first	641530	1405
+HAVE	client	Bridge.M13Client.pinned() 0	5	run run case run sum
+COST	client	Bridge.M13Client.pinned() 0	0	whole	replay	263062	1
+COST	client	Bridge.M13Client.pinned() 0	0	whole	evidence	149225	347
+COST	client	Bridge.M13Client.pinned() 0	0	freeN	replay	123993	1
+COST	client	Bridge.M13Client.pinned() 0	0	freeN	evidence	20628	311
+COST	client	Bridge.M13Client.pinned() 0	0	guardsClash	replay	100800	1
+COST	client	Bridge.M13Client.pinned() 0	0	guardsClash	evidence	100584	5
+COST	client	Bridge.M13Client.pinned() 0	0	guardsClash	search	101241	1
+COST	client	Bridge.M13Client.pinned() 0	0	guardsClash	first	100136	5
+HAVE	client	Bridge.M15Client.pinnedOff() 1	4	run run case sum
+COST	client	Bridge.M15Client.pinnedOff() 1	0	whole	replay	243846	1
+COST	client	Bridge.M15Client.pinnedOff() 1	0	whole	evidence	125397	341
+COST	client	Bridge.M15Client.pinnedOff() 1	0	freeN	replay	128299	1
+COST	client	Bridge.M15Client.pinnedOff() 1	0	freeN	evidence	21843	311
+COST	client	Bridge.M15Client.pinnedOff() 1	0	guardsClash	replay	99433	1
+COST	client	Bridge.M15Client.pinnedOff() 1	0	guardsClash	evidence	106698	5
+COST	client	Bridge.M15Client.pinnedOff() 1	0	guardsClash	search	99750	1
+COST	client	Bridge.M15Client.pinnedOff() 1	0	guardsClash	first	99624	5
+HAVE	client	Bridge.M15Client.chased() 1	4	run run case run
+COST	client	Bridge.M15Client.chased() 1	0	whole	replay	252610	1
+COST	client	Bridge.M15Client.chased() 1	0	whole	evidence	247201	31
+COST	client	Bridge.M15Client.chased() 1	0	guardsClash	replay	65476	1
+COST	client	Bridge.M15Client.chased() 1	0	guardsClash	evidence	65183	5
+COST	client	Bridge.M15Client.chased() 1	0	guardsClash	search	64447	1
+COST	client	Bridge.M15Client.chased() 1	0	guardsClash	first	64940	5
+HAVE	client	Bridge.M15Client.pinned2() 1	5	run run case run sum
+COST	client	Bridge.M15Client.pinned2() 1	0	whole	replay	279958	1
+COST	client	Bridge.M15Client.pinned2() 1	0	whole	evidence	157056	347
+COST	client	Bridge.M15Client.pinned2() 1	0	freeN	replay	126108	1
+COST	client	Bridge.M15Client.pinned2() 1	0	freeN	evidence	21834	311
+COST	client	Bridge.M15Client.pinned2() 1	0	guardsClash	replay	98951	1
+COST	client	Bridge.M15Client.pinned2() 1	0	guardsClash	evidence	98373	5
+COST	client	Bridge.M15Client.pinned2() 1	0	guardsClash	search	100268	1
+COST	client	Bridge.M15Client.pinned2() 1	0	guardsClash	first	100446	5
+HAVE	client	Bridge.M15Client.pinnedBy(1) 1	5	run run case run sum
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	whole	replay	1525944	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	whole	evidence	1392055	347
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	freeN	replay	131145	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	freeN	evidence	23269	311
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	guardsClash	replay	98851	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	guardsClash	evidence	95834	5
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	guardsClash	search	99120	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	0	guardsClash	first	96480	5
+HAVE	client	Bridge.M15Client.pinnedBy(2) 1	5	run run case run sum
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	whole	replay	273070	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	whole	evidence	158890	347
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	freeN	replay	134273	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	freeN	evidence	24261	311
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	guardsClash	replay	99128	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	guardsClash	evidence	98589	5
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	guardsClash	search	99149	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	0	guardsClash	first	98637	5
+HAVE	client	Bridge.M15Client.pinnedSum() 1	5	run run case run sum
+COST	client	Bridge.M15Client.pinnedSum() 1	0	whole	replay	386652	1
+COST	client	Bridge.M15Client.pinnedSum() 1	0	whole	evidence	206385	449
+COST	client	Bridge.M15Client.pinnedSum() 1	0	freeN	replay	182448	1
+COST	client	Bridge.M15Client.pinnedSum() 1	0	freeN	evidence	25531	413
+COST	client	Bridge.M15Client.pinnedSum() 1	0	guardsClash	replay	154820	1
+COST	client	Bridge.M15Client.pinnedSum() 1	0	guardsClash	evidence	154427	5
+COST	client	Bridge.M15Client.pinnedSum() 1	0	guardsClash	search	151956	1
+COST	client	Bridge.M15Client.pinnedSum() 1	0	guardsClash	first	153802	5
+HAVE	client	Bridge.M16Client.rounded() any	4	run run case sum
+COST	client	Bridge.M16Client.rounded() any	0	whole	replay	1664525	1
+COST	client	Bridge.M16Client.rounded() any	0	whole	evidence	509032	1741
+COST	client	Bridge.M16Client.rounded() any	0	freeN	replay	367813	1
+COST	client	Bridge.M16Client.rounded() any	0	freeN	evidence	23024	311
+COST	client	Bridge.M16Client.rounded() any	0	guardsClash	replay	1277497	1
+COST	client	Bridge.M16Client.rounded() any	0	guardsClash	evidence	480680	1405
+COST	client	Bridge.M16Client.rounded() any	0	guardsClash	search	457732	1
+COST	client	Bridge.M16Client.rounded() any	0	guardsClash	first	469103	1405
+HAVE	client	Bridge.M1Client.bounded(2) any	3	run run run
+COST	client	Bridge.M1Client.bounded(2) any	0	whole	replay	11051	1
+COST	client	Bridge.M1Client.bounded(2) any	0	whole	evidence	10644	21
+HAVE	client	Bridge.M1Tests.nb(4) 4	2	run run
+COST	client	Bridge.M1Tests.nb(4) 4	0	whole	replay	10621	1
+COST	client	Bridge.M1Tests.nb(4) 4	0	whole	evidence	11279	15
+HAVE	client	Bridge.M21Client.priced(2, 3) 3	5	run run case run sum
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	whole	replay	4190918	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	whole	evidence	4058213	347
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	freeN	replay	126238	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	freeN	evidence	26292	311
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	guardsClash	replay	105594	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	guardsClash	evidence	103547	5
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	guardsClash	search	101675	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	0	guardsClash	first	99364	5
+HAVE	client	Bridge.M25Client.halves(7) 0	5	run run case run sum
+COST	client	Bridge.M25Client.halves(7) 0	0	whole	replay	181261	1
+COST	client	Bridge.M25Client.halves(7) 0	0	whole	evidence	115665	259
+COST	client	Bridge.M25Client.halves(7) 0	0	freeN	replay	87791	1
+COST	client	Bridge.M25Client.halves(7) 0	0	freeN	evidence	19708	223
+COST	client	Bridge.M25Client.halves(7) 0	0	guardsClash	replay	66226	1
+COST	client	Bridge.M25Client.halves(7) 0	0	guardsClash	evidence	66349	5
+COST	client	Bridge.M25Client.halves(7) 0	0	guardsClash	search	63965	1
+COST	client	Bridge.M25Client.halves(7) 0	0	guardsClash	first	66101	5
+HAVE	client	Bridge.M2Client.between(2, 2) any	3	run run run
+COST	client	Bridge.M2Client.between(2, 2) any	0	whole	replay	11648	1
+COST	client	Bridge.M2Client.between(2, 2) any	0	whole	evidence	11609	21
+HAVE	client	Bridge.M3Client.shifted(0, 3) any	4	run run run run
+COST	client	Bridge.M3Client.shifted(0, 3) any	0	whole	replay	11731	1
+COST	client	Bridge.M3Client.shifted(0, 3) any	0	whole	evidence	12553	27
+HAVE	client	Bridge.M3Client.shifted(1, 3) any	4	run run run run
+COST	client	Bridge.M3Client.shifted(1, 3) any	0	whole	replay	11819	1
+COST	client	Bridge.M3Client.shifted(1, 3) any	0	whole	evidence	12567	27
+HAVE	client	Bridge.M3Client.shifted(2, 2) any	4	run run run run
+COST	client	Bridge.M3Client.shifted(2, 2) any	0	whole	replay	11485	1
+COST	client	Bridge.M3Client.shifted(2, 2) any	0	whole	evidence	12141	27
+HAVE	client	Bridge.M3Client.shifted'(1, 3) any	4	run run run run
+COST	client	Bridge.M3Client.shifted'(1, 3) any	0	whole	replay	12741	1
+COST	client	Bridge.M3Client.shifted'(1, 3) any	0	whole	evidence	12662	27
+HAVE	client	Bridge.M4Client.plusLo(2, 4) any	4	run run run run
+COST	client	Bridge.M4Client.plusLo(2, 4) any	0	whole	replay	12342	1
+COST	client	Bridge.M4Client.plusLo(2, 4) any	0	whole	evidence	12366	27
+HAVE	client	Bridge.M4Client.plusLo(2, 4) 4	4	run run run run
+COST	client	Bridge.M4Client.plusLo(2, 4) 4	0	whole	replay	30108	1
+COST	client	Bridge.M4Client.plusLo(2, 4) 4	0	whole	evidence	27045	27
+HAVE	client	Bridge.M4Client.plusLo(2, 4) 6	4	run run run run
+COST	client	Bridge.M4Client.plusLo(2, 4) 6	0	whole	replay	26504	1
+COST	client	Bridge.M4Client.plusLo(2, 4) 6	0	whole	evidence	26902	27
+HAVE	client	Bridge.M4Client.plusLo(3, 3) any	4	run run run run
+COST	client	Bridge.M4Client.plusLo(3, 3) any	0	whole	replay	11832	1
+COST	client	Bridge.M4Client.plusLo(3, 3) any	0	whole	evidence	12045	27
+HAVE	client	Bridge.M4Tests.retLo(2, 4) any	4	run run run run
+COST	client	Bridge.M4Tests.retLo(2, 4) any	0	whole	replay	11389	1
+COST	client	Bridge.M4Tests.retLo(2, 4) any	0	whole	evidence	12114	27
+HAVE	client	Bridge.M4Tests.retLo(2, 4) 2	4	run run run run
+COST	client	Bridge.M4Tests.retLo(2, 4) 2	0	whole	replay	18934	1
+COST	client	Bridge.M4Tests.retLo(2, 4) 2	0	whole	evidence	20331	27
+HAVE	client	Bridge.M4Tests.maxLo(2, 4) 1	4	run run run run
+COST	client	Bridge.M4Tests.maxLo(2, 4) 1	0	whole	replay	26501	1
+COST	client	Bridge.M4Tests.maxLo(2, 4) 1	0	whole	evidence	26921	27
+HAVE	client	Bridge.M5Client.sum2(2) any	4	run run run run
+COST	client	Bridge.M5Client.sum2(2) any	0	whole	replay	3932	1
+COST	client	Bridge.M5Client.sum2(2) any	0	whole	evidence	4216	27
+HAVE	client	Bridge.M5Client.sum2(2) 4	4	run run run run
+COST	client	Bridge.M5Client.sum2(2) 4	0	whole	replay	33923	1
+COST	client	Bridge.M5Client.sum2(2) 4	0	whole	evidence	34773	27
+HAVE	client	Bridge.M5Client.sum2(2) 5	4	run run run run
+COST	client	Bridge.M5Client.sum2(2) 5	0	whole	replay	34646	1
+COST	client	Bridge.M5Client.sum2(2) 5	0	whole	evidence	35364	27
+HAVE	client	Bridge.M5Client.sum2(0) any	4	run run run run
+COST	client	Bridge.M5Client.sum2(0) any	0	whole	replay	4048	1
+COST	client	Bridge.M5Client.sum2(0) any	0	whole	evidence	4248	27
+HAVE	client	Bridge.M5Tests.sum2U(2, 3) any	4	run sum run run
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	0	whole	replay	303273	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	0	whole	evidence	21012	175
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	0	freeN	replay	290463	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	0	freeN	evidence	19113	149
+HAVE	client	Bridge.M5Tests.two2(1, 3, 5) any	5	run run run run run
+COST	client	Bridge.M5Tests.two2(1, 3, 5) any	0	whole	replay	16970	1
+COST	client	Bridge.M5Tests.two2(1, 3, 5) any	0	whole	evidence	17157	33
+HAVE	client	Bridge.M5Tests.two2(3, 1, 5) any	5	run run run run run
+COST	client	Bridge.M5Tests.two2(3, 1, 5) any	0	whole	replay	16334	1
+COST	client	Bridge.M5Tests.two2(3, 1, 5) any	0	whole	evidence	16855	33
+HAVE	client	Bridge.M5Tests.two2(2, 2, 5) any	5	run run run run run
+COST	client	Bridge.M5Tests.two2(2, 2, 5) any	0	whole	replay	16095	1
+COST	client	Bridge.M5Tests.two2(2, 2, 5) any	0	whole	evidence	16850	33
+HAVE	client	Bridge.M5Tests.rel2(2) 5	4	run run run run
+COST	client	Bridge.M5Tests.rel2(2) 5	0	whole	replay	34573	1
+COST	client	Bridge.M5Tests.rel2(2) 5	0	whole	evidence	34886	27
+HAVE	client	Bridge.M6Client.capped(2, 5) 5	4	run run run run
+COST	client	Bridge.M6Client.capped(2, 5) 5	0	whole	replay	40995	1
+COST	client	Bridge.M6Client.capped(2, 5) 5	0	whole	evidence	43580	27
+HAVE	client	Bridge.M6Client.capped(2, 4) 4	4	run run run run
+COST	client	Bridge.M6Client.capped(2, 4) 4	0	whole	replay	40162	1
+COST	client	Bridge.M6Client.capped(2, 4) 4	0	whole	evidence	40856	27
+HAVE	client	Bridge.M6Client.upTo(2) 5	4	run run run run
+COST	client	Bridge.M6Client.upTo(2) 5	0	whole	replay	34169	1
+COST	client	Bridge.M6Client.upTo(2) 5	0	whole	evidence	34749	27
+HAVE	client	Bridge.M6Client.downTo(10) 3	4	run run run run
+COST	client	Bridge.M6Client.downTo(10) 3	0	whole	replay	35035	1
+COST	client	Bridge.M6Client.downTo(10) 3	0	whole	evidence	47955	27
+HAVE	client	Bridge.M6Client.coins(12) 5	4	run run run run
+COST	client	Bridge.M6Client.coins(12) 5	0	whole	replay	38030	1
+COST	client	Bridge.M6Client.coins(12) 5	0	whole	evidence	32899	27
+HAVE	client	Bridge.M5Tests.sum2U(2, 3) 6	4	run sum run run
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	0	whole	replay	338603	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	0	whole	evidence	56557	175
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	0	freeN	replay	288556	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	0	freeN	evidence	18520	149
+HAVE	client	Bridge.M6Tests.twiceOnce(2) 5	4	run run run run
+COST	client	Bridge.M6Tests.twiceOnce(2) 5	0	whole	replay	21039	1
+COST	client	Bridge.M6Tests.twiceOnce(2) 5	0	whole	evidence	21546	27
+HAVE	client	Bridge.M7Max.maxF(9, 3) 5	3	run run run
+COST	client	Bridge.M7Max.maxF(9, 3) 5	0	whole	replay	99459	1
+COST	client	Bridge.M7Max.maxF(9, 3) 5	0	whole	evidence	90467	21
+HAVE	client	Bridge.M7Max.maxF(3, 9) 5	3	run run run
+COST	client	Bridge.M7Max.maxF(3, 9) 5	0	whole	replay	124082	1
+COST	client	Bridge.M7Max.maxF(3, 9) 5	0	whole	evidence	123944	21
+HAVE	client	Bridge.M7Max.maxF(3, 3) any	3	run run run
+COST	client	Bridge.M7Max.maxF(3, 3) any	0	whole	replay	56106	1
+COST	client	Bridge.M7Max.maxF(3, 3) any	0	whole	evidence	56447	21
+HAVE	client	Bridge.M7Max.exchanged(9, 9) 5	3	run run run
+COST	client	Bridge.M7Max.exchanged(9, 9) 5	0	whole	replay	90801	1
+COST	client	Bridge.M7Max.exchanged(9, 9) 5	0	whole	evidence	92068	21
+HAVE	client	Bridge.M7Max.oneList(9, 9) 5	3	run run run
+COST	client	Bridge.M7Max.oneList(9, 9) 5	0	whole	replay	100718	1
+COST	client	Bridge.M7Max.oneList(9, 9) 5	0	whole	evidence	99664	21
+HAVE	client	Bridge.M7Max.twiceChosen(1) 3	3	run run run
+COST	client	Bridge.M7Max.twiceChosen(1) 3	0	whole	replay	59931	1
+COST	client	Bridge.M7Max.twiceChosen(1) 3	0	whole	evidence	60248	21
+HAVE	client	Bridge.M7Client.capped(2, 4) any	5	run run run run case
+COST	client	Bridge.M7Client.capped(2, 4) any	0	whole	replay	58557	1
+COST	client	Bridge.M7Client.capped(2, 4) any	0	whole	evidence	59708	37
+COST	client	Bridge.M7Client.capped(2, 4) any	0	guardsClash	replay	56085	1
+COST	client	Bridge.M7Client.capped(2, 4) any	0	guardsClash	evidence	54829	5
+COST	client	Bridge.M7Client.capped(2, 4) any	0	guardsClash	search	54130	1
+COST	client	Bridge.M7Client.capped(2, 4) any	0	guardsClash	first	53537	5
+HAVE	client	Bridge.M7Client.ordered(3, 1) any	5	run run run run case
+COST	client	Bridge.M7Client.ordered(3, 1) any	0	whole	replay	40136	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	0	whole	evidence	40656	37
+COST	client	Bridge.M7Client.ordered(3, 1) any	0	guardsClash	replay	36060	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	0	guardsClash	evidence	35498	5
+COST	client	Bridge.M7Client.ordered(3, 1) any	0	guardsClash	search	36367	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	0	guardsClash	first	36917	5
+HAVE	client	Bridge.M7Client.ordered(1, 3) any	5	run run run run case
+COST	client	Bridge.M7Client.ordered(1, 3) any	0	whole	replay	39323	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	0	whole	evidence	38501	37
+COST	client	Bridge.M7Client.ordered(1, 3) any	0	guardsClash	replay	36108	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	0	guardsClash	evidence	34612	5
+COST	client	Bridge.M7Client.ordered(1, 3) any	0	guardsClash	search	36246	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	0	guardsClash	first	35284	5
+HAVE	client	Bridge.M7Client.together(5) any	5	run run run run case
+COST	client	Bridge.M7Client.together(5) any	0	whole	replay	26166	1
+COST	client	Bridge.M7Client.together(5) any	0	whole	evidence	26212	51
+COST	client	Bridge.M7Client.together(5) any	0	guardsClash	replay	22299	1
+COST	client	Bridge.M7Client.together(5) any	0	guardsClash	evidence	21775	19
+COST	client	Bridge.M7Client.together(5) any	0	guardsClash	search	22259	1
+COST	client	Bridge.M7Client.together(5) any	0	guardsClash	first	21975	19
+HAVE	client	Bridge.M7Client.together(0) any	5	run run run run case
+COST	client	Bridge.M7Client.together(0) any	0	whole	replay	23521	1
+COST	client	Bridge.M7Client.together(0) any	0	whole	evidence	23449	37
+COST	client	Bridge.M7Client.together(0) any	0	guardsClash	replay	19458	1
+COST	client	Bridge.M7Client.together(0) any	0	guardsClash	evidence	18653	5
+COST	client	Bridge.M7Client.together(0) any	0	guardsClash	search	19394	1
+COST	client	Bridge.M7Client.together(0) any	0	guardsClash	first	18726	5
+HAVE	client	Bridge.M7Client.twice(0, 9) 4	4	run run run run
+COST	client	Bridge.M7Client.twice(0, 9) 4	0	whole	replay	34362	1
+COST	client	Bridge.M7Client.twice(0, 9) 4	0	whole	evidence	34808	27
+HAVE	client	Bridge.M7Client.odd(0) 5	4	run run run run
+COST	client	Bridge.M7Client.odd(0) 5	0	whole	replay	28674	1
+COST	client	Bridge.M7Client.odd(0) 5	0	whole	evidence	29129	27
+HAVE	client	Bridge.M7Client.twiceBeside(1) 4	4	run run run run
+COST	client	Bridge.M7Client.twiceBeside(1) 4	0	whole	replay	40467	1
+COST	client	Bridge.M7Client.twiceBeside(1) 4	0	whole	evidence	41431	27
+HAVE	client	Bridge.M8Client.sides(2, 3) any	4	run run case run
+COST	client	Bridge.M8Client.sides(2, 3) any	0	whole	replay	64543	1
+COST	client	Bridge.M8Client.sides(2, 3) any	0	whole	evidence	64130	31
+COST	client	Bridge.M8Client.sides(2, 3) any	0	guardsClash	replay	13313	1
+COST	client	Bridge.M8Client.sides(2, 3) any	0	guardsClash	evidence	12906	5
+COST	client	Bridge.M8Client.sides(2, 3) any	0	guardsClash	search	12735	1
+COST	client	Bridge.M8Client.sides(2, 3) any	0	guardsClash	first	13053	5
+HAVE	client	Bridge.M8Client.sidesBare(3, 2) any	3	run run case
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	0	whole	replay	16699	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	0	whole	evidence	17115	25
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	0	guardsClash	replay	13060	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	0	guardsClash	evidence	13651	5
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	0	guardsClash	search	12951	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	0	guardsClash	first	13226	5
+HAVE	client	Bridge.M8Client.level(2) any	3	run run case
+COST	client	Bridge.M8Client.level(2) any	0	whole	replay	37758	1
+COST	client	Bridge.M8Client.level(2) any	0	whole	evidence	37498	25
+COST	client	Bridge.M8Client.level(2) any	0	guardsClash	replay	36065	1
+COST	client	Bridge.M8Client.level(2) any	0	guardsClash	evidence	34283	5
+COST	client	Bridge.M8Client.level(2) any	0	guardsClash	search	34765	1
+COST	client	Bridge.M8Client.level(2) any	0	guardsClash	first	33677	5
+HAVE	client	Bridge.M8Client.chain(3, 5) any	3	run run case
+COST	client	Bridge.M8Client.chain(3, 5) any	0	whole	replay	102097	1
+COST	client	Bridge.M8Client.chain(3, 5) any	0	whole	evidence	100876	25
+COST	client	Bridge.M8Client.chain(3, 5) any	0	guardsClash	replay	99533	1
+COST	client	Bridge.M8Client.chain(3, 5) any	0	guardsClash	evidence	101879	5
+COST	client	Bridge.M8Client.chain(3, 5) any	0	guardsClash	search	100018	1
+COST	client	Bridge.M8Client.chain(3, 5) any	0	guardsClash	first	93052	5
+HAVE	client	Bridge.M8Client.shared(2, 1) any	3	run run case
+COST	client	Bridge.M8Client.shared(2, 1) any	0	whole	replay	39306	1
+COST	client	Bridge.M8Client.shared(2, 1) any	0	whole	evidence	38251	39
+COST	client	Bridge.M8Client.shared(2, 1) any	0	guardsClash	replay	35817	1
+COST	client	Bridge.M8Client.shared(2, 1) any	0	guardsClash	evidence	34592	19
+COST	client	Bridge.M8Client.shared(2, 1) any	0	guardsClash	search	36295	1
+HAVE	client	Bridge.M8Client.sharedTwice(3, 2) any	3	run run case
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	0	whole	replay	70413	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	0	whole	evidence	69989	53
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	0	guardsClash	replay	66386	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	0	guardsClash	evidence	63119	33
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	0	guardsClash	search	66198	1
+HAVE	client	Bridge.M8Client.shared(100, 10) any	3	run run case
+COST	client	Bridge.M8Client.shared(100, 10) any	0	whole	replay	157699	1
+COST	client	Bridge.M8Client.shared(100, 10) any	0	whole	evidence	46984	25
+COST	client	Bridge.M8Client.shared(100, 10) any	0	guardsClash	replay	162173	1
+COST	client	Bridge.M8Client.shared(100, 10) any	0	guardsClash	evidence	44477	5
+COST	client	Bridge.M8Client.shared(100, 10) any	0	guardsClash	search	43719	1
+COST	client	Bridge.M8Client.shared(100, 10) any	0	guardsClash	first	43459	5
+HAVE	client	Bridge.M8Client.threeUp(1) any	3	run run case
+COST	client	Bridge.M8Client.threeUp(1) any	0	whole	replay	32000	1
+COST	client	Bridge.M8Client.threeUp(1) any	0	whole	evidence	34649	25
+COST	client	Bridge.M8Client.threeUp(1) any	0	guardsClash	replay	28231	1
+COST	client	Bridge.M8Client.threeUp(1) any	0	guardsClash	evidence	30084	5
+COST	client	Bridge.M8Client.threeUp(1) any	0	guardsClash	search	28503	1
+COST	client	Bridge.M8Client.threeUp(1) any	0	guardsClash	first	30630	5
+HAVE	client	Bridge.M8Client.shared(100, 90) any	3	run run case
+COST	client	Bridge.M8Client.shared(100, 90) any	0	whole	replay	55221	1
+COST	client	Bridge.M8Client.shared(100, 90) any	0	whole	evidence	47790	25
+COST	client	Bridge.M8Client.shared(100, 90) any	0	guardsClash	replay	50954	1
+COST	client	Bridge.M8Client.shared(100, 90) any	0	guardsClash	evidence	43912	5
+COST	client	Bridge.M8Client.shared(100, 90) any	0	guardsClash	search	42570	1
+COST	client	Bridge.M8Client.shared(100, 90) any	0	guardsClash	first	42749	5
+HAVE	client	Bridge.M9Client.part(5, 1, 4) any	4	run run run case
+COST	client	Bridge.M9Client.part(5, 1, 4) any	0	whole	replay	45760	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	0	whole	evidence	41254	45
+COST	client	Bridge.M9Client.part(5, 1, 4) any	0	guardsClash	replay	42587	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	0	guardsClash	evidence	37380	19
+COST	client	Bridge.M9Client.part(5, 1, 4) any	0	guardsClash	search	41922	1
+HAVE	client	Bridge.M9Client.nested(2, 2) any	3	run run case
+COST	client	Bridge.M9Client.nested(2, 2) any	0	whole	replay	155872	1
+COST	client	Bridge.M9Client.nested(2, 2) any	0	whole	evidence	150275	53
+COST	client	Bridge.M9Client.nested(2, 2) any	0	guardsClash	replay	148310	1
+COST	client	Bridge.M9Client.nested(2, 2) any	0	guardsClash	evidence	143447	33
+COST	client	Bridge.M9Client.nested(2, 2) any	0	guardsClash	search	149166	1
+HAVE	client	Bridge.M9Client.nested(13, 12) any	3	run run search
+COST	client	Bridge.M9Client.nested(13, 12) any	0	whole	replay	484310	1
+COST	client	Bridge.M9Client.nested(13, 12) any	0	whole	evidence	304477	21
+COST	client	Bridge.M9Client.nested(13, 12) any	0	guardsClash	replay	478545	1
+COST	client	Bridge.M9Client.nested(13, 12) any	0	guardsClash	evidence	313063	1
+COST	client	Bridge.M9Client.nested(13, 12) any	0	guardsClash	search	304875	1
+HAVE	client	Bridge.M9Client.part(64, 1, 1) any	4	run run run case
+COST	client	Bridge.M9Client.part(64, 1, 1) any	0	whole	replay	156005	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	0	whole	evidence	45494	31
+COST	client	Bridge.M9Client.part(64, 1, 1) any	0	guardsClash	replay	149299	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	0	guardsClash	evidence	39974	5
+COST	client	Bridge.M9Client.part(64, 1, 1) any	0	guardsClash	search	40257	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	0	guardsClash	first	42687	5
+HAVE	client	Bridge.M9Client.upTo() any	4	run run run case
+COST	client	Bridge.M9Client.upTo() any	0	whole	replay	18586	1
+COST	client	Bridge.M9Client.upTo() any	0	whole	evidence	18286	31
+COST	client	Bridge.M9Client.upTo() any	0	guardsClash	replay	12873	1
+COST	client	Bridge.M9Client.upTo() any	0	guardsClash	evidence	12780	5
+COST	client	Bridge.M9Client.upTo() any	0	guardsClash	search	12653	1
+COST	client	Bridge.M9Client.upTo() any	0	guardsClash	first	12862	5
+HAVE	client	Bridge.M9Client.under(5, 9) any	4	run run run case
+COST	client	Bridge.M9Client.under(5, 9) any	0	whole	replay	64379	1
+COST	client	Bridge.M9Client.under(5, 9) any	0	whole	evidence	63518	45
+COST	client	Bridge.M9Client.under(5, 9) any	0	guardsClash	replay	60489	1
+COST	client	Bridge.M9Client.under(5, 9) any	0	guardsClash	evidence	61010	19
+COST	client	Bridge.M9Client.under(5, 9) any	0	guardsClash	search	61030	1
+COST	client	Bridge.M9Client.under(5, 9) any	0	guardsClash	first	59070	19
+HAVE	client	Bridge.M9Client.underOr(5, 2) 2	3	run run run
+COST	client	Bridge.M9Client.underOr(5, 2) 2	0	whole	replay	167170	1
+COST	client	Bridge.M9Client.underOr(5, 2) 2	0	whole	evidence	165795	21
+HAVE	client	Bridge.M9Client.underOr(5, 7) 3	3	run run run
+COST	client	Bridge.M9Client.underOr(5, 7) 3	0	whole	replay	140956	1
+COST	client	Bridge.M9Client.underOr(5, 7) 3	0	whole	evidence	140483	21
+HAVE	client	Bridge.M11Client.odd() any	3	run run case
+COST	client	Bridge.M11Client.odd() any	0	whole	replay	1008955	1
+COST	client	Bridge.M11Client.odd() any	0	whole	evidence	349114	1425
+COST	client	Bridge.M11Client.odd() any	0	guardsClash	replay	957597	1
+COST	client	Bridge.M11Client.odd() any	0	guardsClash	evidence	336962	1405
+COST	client	Bridge.M11Client.odd() any	0	guardsClash	search	337780	1
+COST	client	Bridge.M11Client.odd() any	0	guardsClash	first	340246	1405
+HAVE	client	Bridge.M9Client.partBare(5, 1, 1) any	2	run run
+COST	client	Bridge.M9Client.partBare(5, 1, 1) any	0	whole	replay	3923	1
+COST	client	Bridge.M9Client.partBare(5, 1, 1) any	0	whole	evidence	3892	15
+HAVE	client	Bridge.M9Client.under(5, 9) 3	4	run run run case
+COST	client	Bridge.M9Client.under(5, 9) 3	0	whole	replay	103990	1
+COST	client	Bridge.M9Client.under(5, 9) 3	0	whole	evidence	106627	45
+COST	client	Bridge.M9Client.under(5, 9) 3	0	guardsClash	replay	58393	1
+COST	client	Bridge.M9Client.under(5, 9) 3	0	guardsClash	evidence	58038	19
+COST	client	Bridge.M9Client.under(5, 9) 3	0	guardsClash	search	66765	1
+COST	client	Bridge.M9Client.under(5, 9) 3	0	guardsClash	first	59634	19
+HAVE	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	2	run run
+COST	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	0	whole	replay	8904	1
+COST	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	0	whole	evidence	7614	15
+HAVE	client	Bridge.R4Tests.twoPub(1, 3) 2	2	run run
+COST	client	Bridge.R4Tests.twoPub(1, 3) 2	0	whole	replay	5387	1
+COST	client	Bridge.R4Tests.twoPub(1, 3) 2	0	whole	evidence	5617	15
+HAVE	client	Bridge.R4Tests.mutLo(1, 3) 1	4	run run run run
+COST	client	Bridge.R4Tests.mutLo(1, 3) 1	0	whole	replay	19892	1
+COST	client	Bridge.R4Tests.mutLo(1, 3) 1	0	whole	evidence	20009	27
+COST	client	Bridge.M2Client.between(1, 3) any	1	whole	evidence	13113	21
+COST	client	Bridge.M2Client.between(1, 3) any	1	whole	replay	11523	1
+COST	client	Bridge.A4Tests.cs(1) any	1	whole	evidence	12393	27
+COST	client	Bridge.A4Tests.cs(1) any	1	whole	replay	11894	1
+COST	client	Bridge.A4Tests.three(0) any	1	freeN	replay	132259	1
+COST	client	Bridge.A4Tests.three(0) any	1	whole	evidence	134151	27
+COST	client	Bridge.A4Tests.three(0) any	1	whole	replay	134288	1
+COST	client	Bridge.A5Tests.threeRows(0) any	1	freeN	replay	131877	1
+COST	client	Bridge.A5Tests.threeRows(0) any	1	whole	evidence	137288	27
+COST	client	Bridge.A5Tests.threeRows(0) any	1	whole	replay	136017	1
+COST	client	Bridge.A5Tests.twoSat(0) any	1	freeN	evidence	12371	149
+COST	client	Bridge.A5Tests.twoSat(0) any	1	freeN	replay	47139	1
+COST	client	Bridge.A5Tests.twoSat(0) any	1	whole	evidence	16758	175
+COST	client	Bridge.A5Tests.twoSat(0) any	1	whole	replay	50369	1
+COST	client	Bridge.A5Tests.cutLess(0) any	1	whole	evidence	1984	15
+COST	client	Bridge.A5Tests.cutLess(0) any	1	whole	replay	1605	1
+COST	client	Bridge.M13Client.round3() any	1	guardsClash	first	598340	1405
+COST	client	Bridge.M13Client.round3() any	1	guardsClash	search	566198	1
+COST	client	Bridge.M13Client.round3() any	1	guardsClash	evidence	584522	1405
+COST	client	Bridge.M13Client.round3() any	1	guardsClash	replay	1583493	1
+COST	client	Bridge.M13Client.round3() any	1	freeN	replay	369145	1
+COST	client	Bridge.M13Client.round3() any	1	whole	evidence	959418	1431
+COST	client	Bridge.M13Client.round3() any	1	whole	replay	1976570	1
+COST	client	Bridge.M13Client.pinned() 1	1	guardsClash	first	93561	5
+COST	client	Bridge.M13Client.pinned() 1	1	guardsClash	search	95487	1
+COST	client	Bridge.M13Client.pinned() 1	1	guardsClash	evidence	94305	5
+COST	client	Bridge.M13Client.pinned() 1	1	guardsClash	replay	95527	1
+COST	client	Bridge.M13Client.pinned() 1	1	freeN	evidence	20402	311
+COST	client	Bridge.M13Client.pinned() 1	1	freeN	replay	124747	1
+COST	client	Bridge.M13Client.pinned() 1	1	whole	evidence	1391760	347
+COST	client	Bridge.M13Client.pinned() 1	1	whole	replay	1536323	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	1	guardsClash	first	46631	5
+COST	client	Bridge.M9Client.part(64, 100, 100) any	1	guardsClash	search	45942	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	1	guardsClash	evidence	45441	5
+COST	client	Bridge.M9Client.part(64, 100, 100) any	1	guardsClash	replay	49283	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	1	whole	evidence	49533	31
+COST	client	Bridge.M9Client.part(64, 100, 100) any	1	whole	replay	52498	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	1	guardsClash	first	56735	5
+COST	client	Bridge.M9Client.part(100, 10, 200) any	1	guardsClash	search	56976	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	1	guardsClash	evidence	56886	5
+COST	client	Bridge.M9Client.part(100, 10, 200) any	1	guardsClash	replay	65671	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	1	whole	evidence	61710	31
+COST	client	Bridge.M9Client.part(100, 10, 200) any	1	whole	replay	67155	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	1	guardsClash	first	56486	5
+COST	client	Bridge.M9Client.part(100, 200, 10) any	1	guardsClash	search	57420	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	1	guardsClash	evidence	55793	5
+COST	client	Bridge.M9Client.part(100, 200, 10) any	1	guardsClash	replay	61443	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	1	whole	evidence	60754	31
+COST	client	Bridge.M9Client.part(100, 200, 10) any	1	whole	replay	63227	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	1	guardsClash	first	46168	5
+COST	client	Bridge.M9Client.part(100, 60, 60) any	1	guardsClash	search	45903	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	1	guardsClash	evidence	46510	5
+COST	client	Bridge.M9Client.part(100, 60, 60) any	1	guardsClash	replay	87819	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	1	whole	evidence	48931	31
+COST	client	Bridge.M9Client.part(100, 60, 60) any	1	whole	replay	93914	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	1	guardsClash	first	149908	5
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	1	guardsClash	search	144378	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	1	guardsClash	evidence	144454	5
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	1	guardsClash	replay	272060	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	1	whole	evidence	147879	31
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	1	whole	replay	286196	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	1	guardsClash	first	48739	5
+COST	client	Bridge.M9Client.part(100, 10, 10) any	1	guardsClash	search	48589	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	1	guardsClash	evidence	45529	5
+COST	client	Bridge.M9Client.part(100, 10, 10) any	1	guardsClash	replay	163783	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	1	whole	evidence	52932	31
+COST	client	Bridge.M9Client.part(100, 10, 10) any	1	whole	replay	165610	1
+COST	client	Bridge.M9Client.under(100, 200) 60	1	guardsClash	first	74787	5
+COST	client	Bridge.M9Client.under(100, 200) 60	1	guardsClash	search	73533	1
+COST	client	Bridge.M9Client.under(100, 200) 60	1	guardsClash	evidence	77565	5
+COST	client	Bridge.M9Client.under(100, 200) 60	1	guardsClash	replay	82323	1
+COST	client	Bridge.M9Client.under(100, 200) 60	1	whole	evidence	213358	31
+COST	client	Bridge.M9Client.under(100, 200) 60	1	whole	replay	217101	1
+COST	client	Bridge.M9Client.under(100, 200) 49	1	guardsClash	first	74522	5
+COST	client	Bridge.M9Client.under(100, 200) 49	1	guardsClash	search	76242	1
+COST	client	Bridge.M9Client.under(100, 200) 49	1	guardsClash	evidence	75878	5
+COST	client	Bridge.M9Client.under(100, 200) 49	1	guardsClash	replay	82619	1
+COST	client	Bridge.M9Client.under(100, 200) 49	1	whole	evidence	446575	31
+COST	client	Bridge.M9Client.under(100, 200) 49	1	whole	replay	439961	1
+COST	client	Bridge.M11Client.doubled(4) any	1	guardsClash	first	30671	5
+COST	client	Bridge.M11Client.doubled(4) any	1	guardsClash	search	30699	1
+COST	client	Bridge.M11Client.doubled(4) any	1	guardsClash	evidence	30054	5
+COST	client	Bridge.M11Client.doubled(4) any	1	guardsClash	replay	30348	1
+COST	client	Bridge.M11Client.doubled(4) any	1	whole	evidence	33603	25
+COST	client	Bridge.M11Client.doubled(4) any	1	whole	replay	33291	1
+COST	client	Bridge.M11Client.three(3, 1) any	1	guardsClash	first	51959	5
+COST	client	Bridge.M11Client.three(3, 1) any	1	guardsClash	search	50438	1
+COST	client	Bridge.M11Client.three(3, 1) any	1	guardsClash	evidence	51830	5
+COST	client	Bridge.M11Client.three(3, 1) any	1	guardsClash	replay	50919	1
+COST	client	Bridge.M11Client.three(3, 1) any	1	whole	evidence	56217	31
+COST	client	Bridge.M11Client.three(3, 1) any	1	whole	replay	54844	1
+COST	client	Bridge.M11Client.three(4, 1) any	1	guardsClash	first	53800	5
+COST	client	Bridge.M11Client.three(4, 1) any	1	guardsClash	search	50601	1
+COST	client	Bridge.M11Client.three(4, 1) any	1	guardsClash	evidence	51991	5
+COST	client	Bridge.M11Client.three(4, 1) any	1	guardsClash	replay	50642	1
+COST	client	Bridge.M11Client.three(4, 1) any	1	whole	evidence	56129	31
+COST	client	Bridge.M11Client.three(4, 1) any	1	whole	replay	54803	1
+COST	client	Bridge.M11Client.three(100, 40) any	1	guardsClash	first	64683	5
+COST	client	Bridge.M11Client.three(100, 40) any	1	guardsClash	search	57251	1
+COST	client	Bridge.M11Client.three(100, 40) any	1	guardsClash	evidence	64658	5
+COST	client	Bridge.M11Client.three(100, 40) any	1	guardsClash	replay	56598	1
+COST	client	Bridge.M11Client.three(100, 40) any	1	whole	evidence	69489	31
+COST	client	Bridge.M11Client.three(100, 40) any	1	whole	replay	59109	1
+COST	client	Bridge.M11Client.three(3, 1) 2	1	guardsClash	first	51539	5
+COST	client	Bridge.M11Client.three(3, 1) 2	1	guardsClash	search	51058	1
+COST	client	Bridge.M11Client.three(3, 1) 2	1	guardsClash	evidence	53703	5
+COST	client	Bridge.M11Client.three(3, 1) 2	1	guardsClash	replay	51216	1
+COST	client	Bridge.M11Client.three(3, 1) 2	1	whole	evidence	80905	31
+COST	client	Bridge.M11Client.three(3, 1) 2	1	whole	replay	78385	1
+COST	client	Bridge.M10Client.later(0) any	1	guardsClash	first	74084	5
+COST	client	Bridge.M10Client.later(0) any	1	guardsClash	search	73356	1
+COST	client	Bridge.M10Client.later(0) any	1	guardsClash	evidence	72043	5
+COST	client	Bridge.M10Client.later(0) any	1	guardsClash	replay	72941	1
+COST	client	Bridge.M10Client.later(0) any	1	whole	evidence	78143	25
+COST	client	Bridge.M10Client.later(0) any	1	whole	replay	80835	1
+COST	client	Bridge.M12Client.crowded(30) 1	1	guardsClash	search	378435	1
+COST	client	Bridge.M12Client.crowded(30) 1	1	guardsClash	evidence	220958	47
+COST	client	Bridge.M12Client.crowded(30) 1	1	guardsClash	replay	626007	1
+COST	client	Bridge.M12Client.crowded(30) 1	1	whole	evidence	217688	67
+COST	client	Bridge.M12Client.crowded(30) 1	1	whole	replay	646037	1
+COST	client	Bridge.M11Client.three(100, 40) 80	1	guardsClash	first	61818	5
+COST	client	Bridge.M11Client.three(100, 40) 80	1	guardsClash	search	53003	1
+COST	client	Bridge.M11Client.three(100, 40) 80	1	guardsClash	evidence	61285	5
+COST	client	Bridge.M11Client.three(100, 40) 80	1	guardsClash	replay	54308	1
+COST	client	Bridge.M11Client.three(100, 40) 80	1	whole	evidence	92393	31
+COST	client	Bridge.M11Client.three(100, 40) 80	1	whole	replay	87263	1
+COST	client	Bridge.M12Client.crowded(30) any	1	guardsClash	search	382687	1
+COST	client	Bridge.M12Client.crowded(30) any	1	guardsClash	evidence	226531	47
+COST	client	Bridge.M12Client.crowded(30) any	1	guardsClash	replay	634185	1
+COST	client	Bridge.M12Client.crowded(30) any	1	whole	evidence	221892	67
+COST	client	Bridge.M12Client.crowded(30) any	1	whole	replay	622792	1
+COST	client	Bridge.M11Client.three(100, 33) any	1	guardsClash	first	63746	5
+COST	client	Bridge.M11Client.three(100, 33) any	1	guardsClash	search	54676	1
+COST	client	Bridge.M11Client.three(100, 33) any	1	guardsClash	evidence	62537	5
+COST	client	Bridge.M11Client.three(100, 33) any	1	guardsClash	replay	54878	1
+COST	client	Bridge.M11Client.three(100, 33) any	1	whole	evidence	68046	31
+COST	client	Bridge.M11Client.three(100, 33) any	1	whole	replay	59808	1
+COST	client	Bridge.M12Client.gap() any	1	guardsClash	first	426964	1405
+COST	client	Bridge.M12Client.gap() any	1	guardsClash	search	402913	1
+COST	client	Bridge.M12Client.gap() any	1	guardsClash	evidence	415098	1405
+COST	client	Bridge.M12Client.gap() any	1	guardsClash	replay	1113795	1
+COST	client	Bridge.M12Client.gap() any	1	whole	evidence	418403	1425
+COST	client	Bridge.M12Client.gap() any	1	whole	replay	1119506	1
+COST	client	Bridge.M13Client.halves() any	1	guardsClash	first	616367	1405
+COST	client	Bridge.M13Client.halves() any	1	guardsClash	search	645812	1
+COST	client	Bridge.M13Client.halves() any	1	guardsClash	evidence	634365	1405
+COST	client	Bridge.M13Client.halves() any	1	guardsClash	replay	1483086	1
+COST	client	Bridge.M13Client.halves() any	1	freeN	evidence	32143	413
+COST	client	Bridge.M13Client.halves() any	1	freeN	replay	2259247	1
+COST	client	Bridge.M13Client.halves() any	1	whole	evidence	703194	1843
+COST	client	Bridge.M13Client.halves() any	1	whole	replay	3740136	1
+COST	client	Bridge.M13Client.pinned() 0	1	guardsClash	first	97897	5
+COST	client	Bridge.M13Client.pinned() 0	1	guardsClash	search	99843	1
+COST	client	Bridge.M13Client.pinned() 0	1	guardsClash	evidence	95351	5
+COST	client	Bridge.M13Client.pinned() 0	1	guardsClash	replay	98811	1
+COST	client	Bridge.M13Client.pinned() 0	1	freeN	evidence	21290	311
+COST	client	Bridge.M13Client.pinned() 0	1	freeN	replay	127516	1
+COST	client	Bridge.M13Client.pinned() 0	1	whole	evidence	153929	347
+COST	client	Bridge.M13Client.pinned() 0	1	whole	replay	277196	1
+COST	client	Bridge.M15Client.pinnedOff() 1	1	guardsClash	first	102789	5
+COST	client	Bridge.M15Client.pinnedOff() 1	1	guardsClash	search	100863	1
+COST	client	Bridge.M15Client.pinnedOff() 1	1	guardsClash	evidence	99949	5
+COST	client	Bridge.M15Client.pinnedOff() 1	1	guardsClash	replay	98072	1
+COST	client	Bridge.M15Client.pinnedOff() 1	1	freeN	evidence	21030	311
+COST	client	Bridge.M15Client.pinnedOff() 1	1	freeN	replay	127170	1
+COST	client	Bridge.M15Client.pinnedOff() 1	1	whole	evidence	123049	341
+COST	client	Bridge.M15Client.pinnedOff() 1	1	whole	replay	237091	1
+COST	client	Bridge.M15Client.chased() 1	1	guardsClash	first	62365	5
+COST	client	Bridge.M15Client.chased() 1	1	guardsClash	search	62965	1
+COST	client	Bridge.M15Client.chased() 1	1	guardsClash	evidence	60963	5
+COST	client	Bridge.M15Client.chased() 1	1	guardsClash	replay	62067	1
+COST	client	Bridge.M15Client.chased() 1	1	whole	evidence	247082	31
+COST	client	Bridge.M15Client.chased() 1	1	whole	replay	242227	1
+COST	client	Bridge.M15Client.pinned2() 1	1	guardsClash	first	97835	5
+COST	client	Bridge.M15Client.pinned2() 1	1	guardsClash	search	94905	1
+COST	client	Bridge.M15Client.pinned2() 1	1	guardsClash	evidence	119016	5
+COST	client	Bridge.M15Client.pinned2() 1	1	guardsClash	replay	99710	1
+COST	client	Bridge.M15Client.pinned2() 1	1	freeN	evidence	21195	311
+COST	client	Bridge.M15Client.pinned2() 1	1	freeN	replay	128225	1
+COST	client	Bridge.M15Client.pinned2() 1	1	whole	evidence	159361	347
+COST	client	Bridge.M15Client.pinned2() 1	1	whole	replay	274886	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	guardsClash	first	100508	5
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	guardsClash	search	99929	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	guardsClash	evidence	102262	5
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	guardsClash	replay	103314	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	freeN	evidence	23570	311
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	freeN	replay	131179	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	whole	evidence	1415193	347
+COST	client	Bridge.M15Client.pinnedBy(1) 1	1	whole	replay	1495196	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	guardsClash	first	93466	5
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	guardsClash	search	95231	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	guardsClash	evidence	93436	5
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	guardsClash	replay	96099	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	freeN	evidence	22587	311
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	freeN	replay	124972	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	whole	evidence	151778	347
+COST	client	Bridge.M15Client.pinnedBy(2) 1	1	whole	replay	269636	1
+COST	client	Bridge.M15Client.pinnedSum() 1	1	guardsClash	first	156957	5
+COST	client	Bridge.M15Client.pinnedSum() 1	1	guardsClash	search	154980	1
+COST	client	Bridge.M15Client.pinnedSum() 1	1	guardsClash	evidence	157607	5
+COST	client	Bridge.M15Client.pinnedSum() 1	1	guardsClash	replay	155999	1
+COST	client	Bridge.M15Client.pinnedSum() 1	1	freeN	evidence	25538	413
+COST	client	Bridge.M15Client.pinnedSum() 1	1	freeN	replay	187752	1
+COST	client	Bridge.M15Client.pinnedSum() 1	1	whole	evidence	213050	449
+COST	client	Bridge.M15Client.pinnedSum() 1	1	whole	replay	384577	1
+COST	client	Bridge.M16Client.rounded() any	1	guardsClash	first	491255	1405
+COST	client	Bridge.M16Client.rounded() any	1	guardsClash	search	466121	1
+COST	client	Bridge.M16Client.rounded() any	1	guardsClash	evidence	475780	1405
+COST	client	Bridge.M16Client.rounded() any	1	guardsClash	replay	1271294	1
+COST	client	Bridge.M16Client.rounded() any	1	freeN	evidence	22563	311
+COST	client	Bridge.M16Client.rounded() any	1	freeN	replay	366367	1
+COST	client	Bridge.M16Client.rounded() any	1	whole	evidence	505375	1741
+COST	client	Bridge.M16Client.rounded() any	1	whole	replay	1660937	1
+COST	client	Bridge.M1Client.bounded(2) any	1	whole	evidence	11502	21
+COST	client	Bridge.M1Client.bounded(2) any	1	whole	replay	10220	1
+COST	client	Bridge.M1Tests.nb(4) 4	1	whole	evidence	11708	15
+COST	client	Bridge.M1Tests.nb(4) 4	1	whole	replay	10604	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	guardsClash	first	107883	5
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	guardsClash	search	96810	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	guardsClash	evidence	95619	5
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	guardsClash	replay	99739	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	freeN	evidence	25774	311
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	freeN	replay	118392	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	whole	evidence	4095025	347
+COST	client	Bridge.M21Client.priced(2, 3) 3	1	whole	replay	4158814	1
+COST	client	Bridge.M25Client.halves(7) 0	1	guardsClash	first	68278	5
+COST	client	Bridge.M25Client.halves(7) 0	1	guardsClash	search	66725	1
+COST	client	Bridge.M25Client.halves(7) 0	1	guardsClash	evidence	68398	5
+COST	client	Bridge.M25Client.halves(7) 0	1	guardsClash	replay	66541	1
+COST	client	Bridge.M25Client.halves(7) 0	1	freeN	evidence	19884	223
+COST	client	Bridge.M25Client.halves(7) 0	1	freeN	replay	81365	1
+COST	client	Bridge.M25Client.halves(7) 0	1	whole	evidence	115047	259
+COST	client	Bridge.M25Client.halves(7) 0	1	whole	replay	179531	1
+COST	client	Bridge.M2Client.between(2, 2) any	1	whole	evidence	12342	21
+COST	client	Bridge.M2Client.between(2, 2) any	1	whole	replay	11725	1
+COST	client	Bridge.M3Client.shifted(0, 3) any	1	whole	evidence	12547	27
+COST	client	Bridge.M3Client.shifted(0, 3) any	1	whole	replay	11862	1
+COST	client	Bridge.M3Client.shifted(1, 3) any	1	whole	evidence	12489	27
+COST	client	Bridge.M3Client.shifted(1, 3) any	1	whole	replay	11934	1
+COST	client	Bridge.M3Client.shifted(2, 2) any	1	whole	evidence	12079	27
+COST	client	Bridge.M3Client.shifted(2, 2) any	1	whole	replay	11768	1
+COST	client	Bridge.M3Client.shifted'(1, 3) any	1	whole	evidence	12406	27
+COST	client	Bridge.M3Client.shifted'(1, 3) any	1	whole	replay	11911	1
+COST	client	Bridge.M4Client.plusLo(2, 4) any	1	whole	evidence	12515	27
+COST	client	Bridge.M4Client.plusLo(2, 4) any	1	whole	replay	11915	1
+COST	client	Bridge.M4Client.plusLo(2, 4) 4	1	whole	evidence	29096	27
+COST	client	Bridge.M4Client.plusLo(2, 4) 4	1	whole	replay	26712	1
+COST	client	Bridge.M4Client.plusLo(2, 4) 6	1	whole	evidence	27169	27
+COST	client	Bridge.M4Client.plusLo(2, 4) 6	1	whole	replay	26469	1
+COST	client	Bridge.M4Client.plusLo(3, 3) any	1	whole	evidence	12298	27
+COST	client	Bridge.M4Client.plusLo(3, 3) any	1	whole	replay	11746	1
+COST	client	Bridge.M4Tests.retLo(2, 4) any	1	whole	evidence	12376	27
+COST	client	Bridge.M4Tests.retLo(2, 4) any	1	whole	replay	12347	1
+COST	client	Bridge.M4Tests.retLo(2, 4) 2	1	whole	evidence	20155	27
+COST	client	Bridge.M4Tests.retLo(2, 4) 2	1	whole	replay	19915	1
+COST	client	Bridge.M4Tests.maxLo(2, 4) 1	1	whole	evidence	28304	27
+COST	client	Bridge.M4Tests.maxLo(2, 4) 1	1	whole	replay	27372	1
+COST	client	Bridge.M5Client.sum2(2) any	1	whole	evidence	4451	27
+COST	client	Bridge.M5Client.sum2(2) any	1	whole	replay	3925	1
+COST	client	Bridge.M5Client.sum2(2) 4	1	whole	evidence	35768	27
+COST	client	Bridge.M5Client.sum2(2) 4	1	whole	replay	34876	1
+COST	client	Bridge.M5Client.sum2(2) 5	1	whole	evidence	35357	27
+COST	client	Bridge.M5Client.sum2(2) 5	1	whole	replay	35358	1
+COST	client	Bridge.M5Client.sum2(0) any	1	whole	evidence	4539	27
+COST	client	Bridge.M5Client.sum2(0) any	1	whole	replay	3796	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	1	freeN	evidence	18408	149
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	1	freeN	replay	304785	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	1	whole	evidence	20689	175
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	1	whole	replay	295745	1
+COST	client	Bridge.M5Tests.two2(1, 3, 5) any	1	whole	evidence	17433	33
+COST	client	Bridge.M5Tests.two2(1, 3, 5) any	1	whole	replay	16645	1
+COST	client	Bridge.M5Tests.two2(3, 1, 5) any	1	whole	evidence	17305	33
+COST	client	Bridge.M5Tests.two2(3, 1, 5) any	1	whole	replay	16549	1
+COST	client	Bridge.M5Tests.two2(2, 2, 5) any	1	whole	evidence	17065	33
+COST	client	Bridge.M5Tests.two2(2, 2, 5) any	1	whole	replay	16727	1
+COST	client	Bridge.M5Tests.rel2(2) 5	1	whole	evidence	35926	27
+COST	client	Bridge.M5Tests.rel2(2) 5	1	whole	replay	35903	1
+COST	client	Bridge.M6Client.capped(2, 5) 5	1	whole	evidence	41696	27
+COST	client	Bridge.M6Client.capped(2, 5) 5	1	whole	replay	41816	1
+COST	client	Bridge.M6Client.capped(2, 4) 4	1	whole	evidence	41833	27
+COST	client	Bridge.M6Client.capped(2, 4) 4	1	whole	replay	41230	1
+COST	client	Bridge.M6Client.upTo(2) 5	1	whole	evidence	35718	27
+COST	client	Bridge.M6Client.upTo(2) 5	1	whole	replay	35032	1
+COST	client	Bridge.M6Client.downTo(10) 3	1	whole	evidence	35957	27
+COST	client	Bridge.M6Client.downTo(10) 3	1	whole	replay	35060	1
+COST	client	Bridge.M6Client.coins(12) 5	1	whole	evidence	32583	27
+COST	client	Bridge.M6Client.coins(12) 5	1	whole	replay	32014	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	1	freeN	evidence	18607	149
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	1	freeN	replay	289103	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	1	whole	evidence	56560	175
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	1	whole	replay	363826	1
+COST	client	Bridge.M6Tests.twiceOnce(2) 5	1	whole	evidence	22549	27
+COST	client	Bridge.M6Tests.twiceOnce(2) 5	1	whole	replay	21542	1
+COST	client	Bridge.M7Max.maxF(9, 3) 5	1	whole	evidence	92179	21
+COST	client	Bridge.M7Max.maxF(9, 3) 5	1	whole	replay	94060	1
+COST	client	Bridge.M7Max.maxF(3, 9) 5	1	whole	evidence	130124	21
+COST	client	Bridge.M7Max.maxF(3, 9) 5	1	whole	replay	127296	1
+COST	client	Bridge.M7Max.maxF(3, 3) any	1	whole	evidence	57465	21
+COST	client	Bridge.M7Max.maxF(3, 3) any	1	whole	replay	57060	1
+COST	client	Bridge.M7Max.exchanged(9, 9) 5	1	whole	evidence	92140	21
+COST	client	Bridge.M7Max.exchanged(9, 9) 5	1	whole	replay	96229	1
+COST	client	Bridge.M7Max.oneList(9, 9) 5	1	whole	evidence	106601	21
+COST	client	Bridge.M7Max.oneList(9, 9) 5	1	whole	replay	106570	1
+COST	client	Bridge.M7Max.twiceChosen(1) 3	1	whole	evidence	63080	21
+COST	client	Bridge.M7Max.twiceChosen(1) 3	1	whole	replay	61297	1
+COST	client	Bridge.M7Client.capped(2, 4) any	1	guardsClash	first	54895	5
+COST	client	Bridge.M7Client.capped(2, 4) any	1	guardsClash	search	55986	1
+COST	client	Bridge.M7Client.capped(2, 4) any	1	guardsClash	evidence	58634	5
+COST	client	Bridge.M7Client.capped(2, 4) any	1	guardsClash	replay	56451	1
+COST	client	Bridge.M7Client.capped(2, 4) any	1	whole	evidence	64280	37
+COST	client	Bridge.M7Client.capped(2, 4) any	1	whole	replay	63091	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	1	guardsClash	first	37944	5
+COST	client	Bridge.M7Client.ordered(3, 1) any	1	guardsClash	search	38228	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	1	guardsClash	evidence	37952	5
+COST	client	Bridge.M7Client.ordered(3, 1) any	1	guardsClash	replay	38161	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	1	whole	evidence	42286	37
+COST	client	Bridge.M7Client.ordered(3, 1) any	1	whole	replay	41729	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	1	guardsClash	first	35149	5
+COST	client	Bridge.M7Client.ordered(1, 3) any	1	guardsClash	search	40143	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	1	guardsClash	evidence	35920	5
+COST	client	Bridge.M7Client.ordered(1, 3) any	1	guardsClash	replay	36285	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	1	whole	evidence	40015	37
+COST	client	Bridge.M7Client.ordered(1, 3) any	1	whole	replay	39296	1
+COST	client	Bridge.M7Client.together(5) any	1	guardsClash	first	22022	19
+COST	client	Bridge.M7Client.together(5) any	1	guardsClash	search	22246	1
+COST	client	Bridge.M7Client.together(5) any	1	guardsClash	evidence	22204	19
+COST	client	Bridge.M7Client.together(5) any	1	guardsClash	replay	22350	1
+COST	client	Bridge.M7Client.together(5) any	1	whole	evidence	26826	51
+COST	client	Bridge.M7Client.together(5) any	1	whole	replay	26553	1
+COST	client	Bridge.M7Client.together(0) any	1	guardsClash	first	20528	5
+COST	client	Bridge.M7Client.together(0) any	1	guardsClash	search	19966	1
+COST	client	Bridge.M7Client.together(0) any	1	guardsClash	evidence	19245	5
+COST	client	Bridge.M7Client.together(0) any	1	guardsClash	replay	19725	1
+COST	client	Bridge.M7Client.together(0) any	1	whole	evidence	23935	37
+COST	client	Bridge.M7Client.together(0) any	1	whole	replay	23877	1
+COST	client	Bridge.M7Client.twice(0, 9) 4	1	whole	evidence	34623	27
+COST	client	Bridge.M7Client.twice(0, 9) 4	1	whole	replay	33904	1
+COST	client	Bridge.M7Client.odd(0) 5	1	whole	evidence	28753	27
+COST	client	Bridge.M7Client.odd(0) 5	1	whole	replay	28363	1
+COST	client	Bridge.M7Client.twiceBeside(1) 4	1	whole	evidence	40526	27
+COST	client	Bridge.M7Client.twiceBeside(1) 4	1	whole	replay	40268	1
+COST	client	Bridge.M8Client.sides(2, 3) any	1	guardsClash	first	13335	5
+COST	client	Bridge.M8Client.sides(2, 3) any	1	guardsClash	search	13298	1
+COST	client	Bridge.M8Client.sides(2, 3) any	1	guardsClash	evidence	13133	5
+COST	client	Bridge.M8Client.sides(2, 3) any	1	guardsClash	replay	13095	1
+COST	client	Bridge.M8Client.sides(2, 3) any	1	whole	evidence	65568	31
+COST	client	Bridge.M8Client.sides(2, 3) any	1	whole	replay	63760	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	1	guardsClash	first	13467	5
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	1	guardsClash	search	12918	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	1	guardsClash	evidence	13635	5
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	1	guardsClash	replay	13377	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	1	whole	evidence	17104	25
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	1	whole	replay	16820	1
+COST	client	Bridge.M8Client.level(2) any	1	guardsClash	first	35806	5
+COST	client	Bridge.M8Client.level(2) any	1	guardsClash	search	34289	1
+COST	client	Bridge.M8Client.level(2) any	1	guardsClash	evidence	34286	5
+COST	client	Bridge.M8Client.level(2) any	1	guardsClash	replay	34350	1
+COST	client	Bridge.M8Client.level(2) any	1	whole	evidence	38915	25
+COST	client	Bridge.M8Client.level(2) any	1	whole	replay	38707	1
+COST	client	Bridge.M8Client.chain(3, 5) any	1	guardsClash	first	101781	5
+COST	client	Bridge.M8Client.chain(3, 5) any	1	guardsClash	search	96549	1
+COST	client	Bridge.M8Client.chain(3, 5) any	1	guardsClash	evidence	93048	5
+COST	client	Bridge.M8Client.chain(3, 5) any	1	guardsClash	replay	95003	1
+COST	client	Bridge.M8Client.chain(3, 5) any	1	whole	evidence	100829	25
+COST	client	Bridge.M8Client.chain(3, 5) any	1	whole	replay	100033	1
+COST	client	Bridge.M8Client.shared(2, 1) any	1	guardsClash	search	35797	1
+COST	client	Bridge.M8Client.shared(2, 1) any	1	guardsClash	evidence	34601	19
+COST	client	Bridge.M8Client.shared(2, 1) any	1	guardsClash	replay	36074	1
+COST	client	Bridge.M8Client.shared(2, 1) any	1	whole	evidence	38184	39
+COST	client	Bridge.M8Client.shared(2, 1) any	1	whole	replay	39982	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	1	guardsClash	search	69524	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	1	guardsClash	evidence	63809	33
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	1	guardsClash	replay	66360	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	1	whole	evidence	65677	53
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	1	whole	replay	68372	1
+COST	client	Bridge.M8Client.shared(100, 10) any	1	guardsClash	first	42597	5
+COST	client	Bridge.M8Client.shared(100, 10) any	1	guardsClash	search	43101	1
+COST	client	Bridge.M8Client.shared(100, 10) any	1	guardsClash	evidence	44115	5
+COST	client	Bridge.M8Client.shared(100, 10) any	1	guardsClash	replay	150902	1
+COST	client	Bridge.M8Client.shared(100, 10) any	1	whole	evidence	46028	25
+COST	client	Bridge.M8Client.shared(100, 10) any	1	whole	replay	157383	1
+COST	client	Bridge.M8Client.threeUp(1) any	1	guardsClash	first	30007	5
+COST	client	Bridge.M8Client.threeUp(1) any	1	guardsClash	search	28371	1
+COST	client	Bridge.M8Client.threeUp(1) any	1	guardsClash	evidence	29544	5
+COST	client	Bridge.M8Client.threeUp(1) any	1	guardsClash	replay	27794	1
+COST	client	Bridge.M8Client.threeUp(1) any	1	whole	evidence	34149	25
+COST	client	Bridge.M8Client.threeUp(1) any	1	whole	replay	31506	1
+COST	client	Bridge.M8Client.shared(100, 90) any	1	guardsClash	first	43896	5
+COST	client	Bridge.M8Client.shared(100, 90) any	1	guardsClash	search	43264	1
+COST	client	Bridge.M8Client.shared(100, 90) any	1	guardsClash	evidence	44042	5
+COST	client	Bridge.M8Client.shared(100, 90) any	1	guardsClash	replay	51976	1
+COST	client	Bridge.M8Client.shared(100, 90) any	1	whole	evidence	48423	25
+COST	client	Bridge.M8Client.shared(100, 90) any	1	whole	replay	53864	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	1	guardsClash	search	41891	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	1	guardsClash	evidence	37180	19
+COST	client	Bridge.M9Client.part(5, 1, 4) any	1	guardsClash	replay	41052	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	1	whole	evidence	40177	45
+COST	client	Bridge.M9Client.part(5, 1, 4) any	1	whole	replay	45766	1
+COST	client	Bridge.M9Client.nested(2, 2) any	1	guardsClash	search	149383	1
+COST	client	Bridge.M9Client.nested(2, 2) any	1	guardsClash	evidence	141397	33
+COST	client	Bridge.M9Client.nested(2, 2) any	1	guardsClash	replay	150571	1
+COST	client	Bridge.M9Client.nested(2, 2) any	1	whole	evidence	155239	53
+COST	client	Bridge.M9Client.nested(2, 2) any	1	whole	replay	158339	1
+COST	client	Bridge.M9Client.nested(13, 12) any	1	guardsClash	search	306757	1
+COST	client	Bridge.M9Client.nested(13, 12) any	1	guardsClash	evidence	300824	1
+COST	client	Bridge.M9Client.nested(13, 12) any	1	guardsClash	replay	523558	1
+COST	client	Bridge.M9Client.nested(13, 12) any	1	whole	evidence	315531	21
+COST	client	Bridge.M9Client.nested(13, 12) any	1	whole	replay	501214	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	1	guardsClash	first	40671	5
+COST	client	Bridge.M9Client.part(64, 1, 1) any	1	guardsClash	search	41165	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	1	guardsClash	evidence	40734	5
+COST	client	Bridge.M9Client.part(64, 1, 1) any	1	guardsClash	replay	151328	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	1	whole	evidence	44396	31
+COST	client	Bridge.M9Client.part(64, 1, 1) any	1	whole	replay	156311	1
+COST	client	Bridge.M9Client.upTo() any	1	guardsClash	first	12648	5
+COST	client	Bridge.M9Client.upTo() any	1	guardsClash	search	12509	1
+COST	client	Bridge.M9Client.upTo() any	1	guardsClash	evidence	12800	5
+COST	client	Bridge.M9Client.upTo() any	1	guardsClash	replay	12704	1
+COST	client	Bridge.M9Client.upTo() any	1	whole	evidence	18545	31
+COST	client	Bridge.M9Client.upTo() any	1	whole	replay	18185	1
+COST	client	Bridge.M9Client.under(5, 9) any	1	guardsClash	first	59380	19
+COST	client	Bridge.M9Client.under(5, 9) any	1	guardsClash	search	62147	1
+COST	client	Bridge.M9Client.under(5, 9) any	1	guardsClash	evidence	60099	19
+COST	client	Bridge.M9Client.under(5, 9) any	1	guardsClash	replay	60089	1
+COST	client	Bridge.M9Client.under(5, 9) any	1	whole	evidence	79112	45
+COST	client	Bridge.M9Client.under(5, 9) any	1	whole	replay	77538	1
+COST	client	Bridge.M9Client.underOr(5, 2) 2	1	whole	evidence	169101	21
+COST	client	Bridge.M9Client.underOr(5, 2) 2	1	whole	replay	164086	1
+COST	client	Bridge.M9Client.underOr(5, 7) 3	1	whole	evidence	137240	21
+COST	client	Bridge.M9Client.underOr(5, 7) 3	1	whole	replay	141140	1
+COST	client	Bridge.M11Client.odd() any	1	guardsClash	first	355532	1405
+COST	client	Bridge.M11Client.odd() any	1	guardsClash	search	336679	1
+COST	client	Bridge.M11Client.odd() any	1	guardsClash	evidence	348079	1405
+COST	client	Bridge.M11Client.odd() any	1	guardsClash	replay	1012476	1
+COST	client	Bridge.M11Client.odd() any	1	whole	evidence	371962	1425
+COST	client	Bridge.M11Client.odd() any	1	whole	replay	1009949	1
+COST	client	Bridge.M9Client.partBare(5, 1, 1) any	1	whole	evidence	4587	15
+COST	client	Bridge.M9Client.partBare(5, 1, 1) any	1	whole	replay	3749	1
+COST	client	Bridge.M9Client.under(5, 9) 3	1	guardsClash	first	61145	19
+COST	client	Bridge.M9Client.under(5, 9) 3	1	guardsClash	search	59448	1
+COST	client	Bridge.M9Client.under(5, 9) 3	1	guardsClash	evidence	58472	19
+COST	client	Bridge.M9Client.under(5, 9) 3	1	guardsClash	replay	59793	1
+COST	client	Bridge.M9Client.under(5, 9) 3	1	whole	evidence	107557	45
+COST	client	Bridge.M9Client.under(5, 9) 3	1	whole	replay	105578	1
+COST	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	1	whole	evidence	9529	15
+COST	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	1	whole	replay	7282	1
+COST	client	Bridge.R4Tests.twoPub(1, 3) 2	1	whole	evidence	5531	15
+COST	client	Bridge.R4Tests.twoPub(1, 3) 2	1	whole	replay	5310	1
+COST	client	Bridge.R4Tests.mutLo(1, 3) 1	1	whole	evidence	20060	27
+COST	client	Bridge.R4Tests.mutLo(1, 3) 1	1	whole	replay	19554	1
+COST	client	Bridge.M2Client.between(1, 3) any	2	whole	replay	13056	1
+COST	client	Bridge.M2Client.between(1, 3) any	2	whole	evidence	12396	21
+COST	client	Bridge.A4Tests.cs(1) any	2	whole	replay	12501	1
+COST	client	Bridge.A4Tests.cs(1) any	2	whole	evidence	12845	27
+COST	client	Bridge.A4Tests.three(0) any	2	whole	replay	158128	1
+COST	client	Bridge.A4Tests.three(0) any	2	whole	evidence	140824	27
+COST	client	Bridge.A4Tests.three(0) any	2	freeN	replay	136544	1
+COST	client	Bridge.A5Tests.threeRows(0) any	2	whole	replay	143391	1
+COST	client	Bridge.A5Tests.threeRows(0) any	2	whole	evidence	139527	27
+COST	client	Bridge.A5Tests.threeRows(0) any	2	freeN	replay	140294	1
+COST	client	Bridge.A5Tests.twoSat(0) any	2	whole	replay	53033	1
+COST	client	Bridge.A5Tests.twoSat(0) any	2	whole	evidence	17147	175
+COST	client	Bridge.A5Tests.twoSat(0) any	2	freeN	replay	48939	1
+COST	client	Bridge.A5Tests.twoSat(0) any	2	freeN	evidence	12778	149
+COST	client	Bridge.A5Tests.cutLess(0) any	2	whole	replay	1855	1
+COST	client	Bridge.A5Tests.cutLess(0) any	2	whole	evidence	1926	15
+COST	client	Bridge.M13Client.round3() any	2	whole	replay	2038889	1
+COST	client	Bridge.M13Client.round3() any	2	whole	evidence	988638	1431
+COST	client	Bridge.M13Client.round3() any	2	freeN	replay	394339	1
+COST	client	Bridge.M13Client.round3() any	2	guardsClash	replay	1707827	1
+COST	client	Bridge.M13Client.round3() any	2	guardsClash	evidence	615538	1405
+COST	client	Bridge.M13Client.round3() any	2	guardsClash	search	613432	1
+COST	client	Bridge.M13Client.round3() any	2	guardsClash	first	600090	1405
+COST	client	Bridge.M13Client.pinned() 1	2	whole	replay	1526356	1
+COST	client	Bridge.M13Client.pinned() 1	2	whole	evidence	1405944	347
+COST	client	Bridge.M13Client.pinned() 1	2	freeN	replay	121916	1
+COST	client	Bridge.M13Client.pinned() 1	2	freeN	evidence	20580	311
+COST	client	Bridge.M13Client.pinned() 1	2	guardsClash	replay	93979	1
+COST	client	Bridge.M13Client.pinned() 1	2	guardsClash	evidence	93082	5
+COST	client	Bridge.M13Client.pinned() 1	2	guardsClash	search	91834	1
+COST	client	Bridge.M13Client.pinned() 1	2	guardsClash	first	91097	5
+COST	client	Bridge.M9Client.part(64, 100, 100) any	2	whole	replay	50399	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	2	whole	evidence	47983	31
+COST	client	Bridge.M9Client.part(64, 100, 100) any	2	guardsClash	replay	45587	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	2	guardsClash	evidence	42937	5
+COST	client	Bridge.M9Client.part(64, 100, 100) any	2	guardsClash	search	42173	1
+COST	client	Bridge.M9Client.part(64, 100, 100) any	2	guardsClash	first	42448	5
+COST	client	Bridge.M9Client.part(100, 10, 200) any	2	whole	replay	61754	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	2	whole	evidence	57124	31
+COST	client	Bridge.M9Client.part(100, 10, 200) any	2	guardsClash	replay	58789	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	2	guardsClash	evidence	53312	5
+COST	client	Bridge.M9Client.part(100, 10, 200) any	2	guardsClash	search	53226	1
+COST	client	Bridge.M9Client.part(100, 10, 200) any	2	guardsClash	first	53312	5
+COST	client	Bridge.M9Client.part(100, 200, 10) any	2	whole	replay	61205	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	2	whole	evidence	67358	31
+COST	client	Bridge.M9Client.part(100, 200, 10) any	2	guardsClash	replay	56495	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	2	guardsClash	evidence	53647	5
+COST	client	Bridge.M9Client.part(100, 200, 10) any	2	guardsClash	search	54044	1
+COST	client	Bridge.M9Client.part(100, 200, 10) any	2	guardsClash	first	52283	5
+COST	client	Bridge.M9Client.part(100, 60, 60) any	2	whole	replay	87710	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	2	whole	evidence	47851	31
+COST	client	Bridge.M9Client.part(100, 60, 60) any	2	guardsClash	replay	83985	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	2	guardsClash	evidence	43584	5
+COST	client	Bridge.M9Client.part(100, 60, 60) any	2	guardsClash	search	44333	1
+COST	client	Bridge.M9Client.part(100, 60, 60) any	2	guardsClash	first	44504	5
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	2	whole	replay	273596	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	2	whole	evidence	147038	31
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	2	guardsClash	replay	337186	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	2	guardsClash	evidence	143364	5
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	2	guardsClash	search	145919	1
+COST	client	Bridge.M9Client.part(1000, 499, 499) any	2	guardsClash	first	146554	5
+COST	client	Bridge.M9Client.part(100, 10, 10) any	2	whole	replay	166064	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	2	whole	evidence	49226	31
+COST	client	Bridge.M9Client.part(100, 10, 10) any	2	guardsClash	replay	164023	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	2	guardsClash	evidence	44824	5
+COST	client	Bridge.M9Client.part(100, 10, 10) any	2	guardsClash	search	44357	1
+COST	client	Bridge.M9Client.part(100, 10, 10) any	2	guardsClash	first	44918	5
+COST	client	Bridge.M9Client.under(100, 200) 60	2	whole	replay	209658	1
+COST	client	Bridge.M9Client.under(100, 200) 60	2	whole	evidence	202408	31
+COST	client	Bridge.M9Client.under(100, 200) 60	2	guardsClash	replay	77221	1
+COST	client	Bridge.M9Client.under(100, 200) 60	2	guardsClash	evidence	71222	5
+COST	client	Bridge.M9Client.under(100, 200) 60	2	guardsClash	search	74318	1
+COST	client	Bridge.M9Client.under(100, 200) 60	2	guardsClash	first	73409	5
+COST	client	Bridge.M9Client.under(100, 200) 49	2	whole	replay	434339	1
+COST	client	Bridge.M9Client.under(100, 200) 49	2	whole	evidence	421892	31
+COST	client	Bridge.M9Client.under(100, 200) 49	2	guardsClash	replay	79033	1
+COST	client	Bridge.M9Client.under(100, 200) 49	2	guardsClash	evidence	74192	5
+COST	client	Bridge.M9Client.under(100, 200) 49	2	guardsClash	search	72976	1
+COST	client	Bridge.M9Client.under(100, 200) 49	2	guardsClash	first	73845	5
+COST	client	Bridge.M11Client.doubled(4) any	2	whole	replay	32983	1
+COST	client	Bridge.M11Client.doubled(4) any	2	whole	evidence	32602	25
+COST	client	Bridge.M11Client.doubled(4) any	2	guardsClash	replay	29557	1
+COST	client	Bridge.M11Client.doubled(4) any	2	guardsClash	evidence	29018	5
+COST	client	Bridge.M11Client.doubled(4) any	2	guardsClash	search	29257	1
+COST	client	Bridge.M11Client.doubled(4) any	2	guardsClash	first	28998	5
+COST	client	Bridge.M11Client.three(3, 1) any	2	whole	replay	54792	1
+COST	client	Bridge.M11Client.three(3, 1) any	2	whole	evidence	55314	31
+COST	client	Bridge.M11Client.three(3, 1) any	2	guardsClash	replay	49834	1
+COST	client	Bridge.M11Client.three(3, 1) any	2	guardsClash	evidence	52133	5
+COST	client	Bridge.M11Client.three(3, 1) any	2	guardsClash	search	49872	1
+COST	client	Bridge.M11Client.three(3, 1) any	2	guardsClash	first	51093	5
+COST	client	Bridge.M11Client.three(4, 1) any	2	whole	replay	55359	1
+COST	client	Bridge.M11Client.three(4, 1) any	2	whole	evidence	56593	31
+COST	client	Bridge.M11Client.three(4, 1) any	2	guardsClash	replay	49472	1
+COST	client	Bridge.M11Client.three(4, 1) any	2	guardsClash	evidence	53761	5
+COST	client	Bridge.M11Client.three(4, 1) any	2	guardsClash	search	51874	1
+COST	client	Bridge.M11Client.three(4, 1) any	2	guardsClash	first	52151	5
+COST	client	Bridge.M11Client.three(100, 40) any	2	whole	replay	64850	1
+COST	client	Bridge.M11Client.three(100, 40) any	2	whole	evidence	67811	31
+COST	client	Bridge.M11Client.three(100, 40) any	2	guardsClash	replay	55305	1
+COST	client	Bridge.M11Client.three(100, 40) any	2	guardsClash	evidence	62222	5
+COST	client	Bridge.M11Client.three(100, 40) any	2	guardsClash	search	55095	1
+COST	client	Bridge.M11Client.three(100, 40) any	2	guardsClash	first	61805	5
+COST	client	Bridge.M11Client.three(3, 1) 2	2	whole	replay	80371	1
+COST	client	Bridge.M11Client.three(3, 1) 2	2	whole	evidence	81329	31
+COST	client	Bridge.M11Client.three(3, 1) 2	2	guardsClash	replay	51801	1
+COST	client	Bridge.M11Client.three(3, 1) 2	2	guardsClash	evidence	51901	5
+COST	client	Bridge.M11Client.three(3, 1) 2	2	guardsClash	search	50264	1
+COST	client	Bridge.M11Client.three(3, 1) 2	2	guardsClash	first	50969	5
+COST	client	Bridge.M10Client.later(0) any	2	whole	replay	77669	1
+COST	client	Bridge.M10Client.later(0) any	2	whole	evidence	77764	25
+COST	client	Bridge.M10Client.later(0) any	2	guardsClash	replay	74711	1
+COST	client	Bridge.M10Client.later(0) any	2	guardsClash	evidence	73302	5
+COST	client	Bridge.M10Client.later(0) any	2	guardsClash	search	77245	1
+COST	client	Bridge.M10Client.later(0) any	2	guardsClash	first	73724	5
+COST	client	Bridge.M12Client.crowded(30) 1	2	whole	replay	688365	1
+COST	client	Bridge.M12Client.crowded(30) 1	2	whole	evidence	222709	67
+COST	client	Bridge.M12Client.crowded(30) 1	2	guardsClash	replay	625122	1
+COST	client	Bridge.M12Client.crowded(30) 1	2	guardsClash	evidence	210779	47
+COST	client	Bridge.M12Client.crowded(30) 1	2	guardsClash	search	373351	1
+COST	client	Bridge.M11Client.three(100, 40) 80	2	whole	replay	86042	1
+COST	client	Bridge.M11Client.three(100, 40) 80	2	whole	evidence	89233	31
+COST	client	Bridge.M11Client.three(100, 40) 80	2	guardsClash	replay	53902	1
+COST	client	Bridge.M11Client.three(100, 40) 80	2	guardsClash	evidence	60667	5
+COST	client	Bridge.M11Client.three(100, 40) 80	2	guardsClash	search	54358	1
+COST	client	Bridge.M11Client.three(100, 40) 80	2	guardsClash	first	60377	5
+COST	client	Bridge.M12Client.crowded(30) any	2	whole	replay	631072	1
+COST	client	Bridge.M12Client.crowded(30) any	2	whole	evidence	217863	67
+COST	client	Bridge.M12Client.crowded(30) any	2	guardsClash	replay	620118	1
+COST	client	Bridge.M12Client.crowded(30) any	2	guardsClash	evidence	208803	47
+COST	client	Bridge.M12Client.crowded(30) any	2	guardsClash	search	363093	1
+COST	client	Bridge.M11Client.three(100, 33) any	2	whole	replay	57575	1
+COST	client	Bridge.M11Client.three(100, 33) any	2	whole	evidence	67580	31
+COST	client	Bridge.M11Client.three(100, 33) any	2	guardsClash	replay	54660	1
+COST	client	Bridge.M11Client.three(100, 33) any	2	guardsClash	evidence	62185	5
+COST	client	Bridge.M11Client.three(100, 33) any	2	guardsClash	search	57335	1
+COST	client	Bridge.M11Client.three(100, 33) any	2	guardsClash	first	62201	5
+COST	client	Bridge.M12Client.gap() any	2	whole	replay	1098734	1
+COST	client	Bridge.M12Client.gap() any	2	whole	evidence	427793	1425
+COST	client	Bridge.M12Client.gap() any	2	guardsClash	replay	1094453	1
+COST	client	Bridge.M12Client.gap() any	2	guardsClash	evidence	401975	1405
+COST	client	Bridge.M12Client.gap() any	2	guardsClash	search	398297	1
+COST	client	Bridge.M12Client.gap() any	2	guardsClash	first	397700	1405
+COST	client	Bridge.M13Client.halves() any	2	whole	replay	3774178	1
+COST	client	Bridge.M13Client.halves() any	2	whole	evidence	678183	1843
+COST	client	Bridge.M13Client.halves() any	2	freeN	replay	2227531	1
+COST	client	Bridge.M13Client.halves() any	2	freeN	evidence	30936	413
+COST	client	Bridge.M13Client.halves() any	2	guardsClash	replay	1442207	1
+COST	client	Bridge.M13Client.halves() any	2	guardsClash	evidence	612475	1405
+COST	client	Bridge.M13Client.halves() any	2	guardsClash	search	614967	1
+COST	client	Bridge.M13Client.halves() any	2	guardsClash	first	617617	1405
+COST	client	Bridge.M13Client.pinned() 0	2	whole	replay	262183	1
+COST	client	Bridge.M13Client.pinned() 0	2	whole	evidence	146571	347
+COST	client	Bridge.M13Client.pinned() 0	2	freeN	replay	122228	1
+COST	client	Bridge.M13Client.pinned() 0	2	freeN	evidence	20578	311
+COST	client	Bridge.M13Client.pinned() 0	2	guardsClash	replay	93116	1
+COST	client	Bridge.M13Client.pinned() 0	2	guardsClash	evidence	94101	5
+COST	client	Bridge.M13Client.pinned() 0	2	guardsClash	search	96537	1
+COST	client	Bridge.M13Client.pinned() 0	2	guardsClash	first	95426	5
+COST	client	Bridge.M15Client.pinnedOff() 1	2	whole	replay	230671	1
+COST	client	Bridge.M15Client.pinnedOff() 1	2	whole	evidence	124265	341
+COST	client	Bridge.M15Client.pinnedOff() 1	2	freeN	replay	127543	1
+COST	client	Bridge.M15Client.pinnedOff() 1	2	freeN	evidence	21246	311
+COST	client	Bridge.M15Client.pinnedOff() 1	2	guardsClash	replay	98164	1
+COST	client	Bridge.M15Client.pinnedOff() 1	2	guardsClash	evidence	99883	5
+COST	client	Bridge.M15Client.pinnedOff() 1	2	guardsClash	search	95608	1
+COST	client	Bridge.M15Client.pinnedOff() 1	2	guardsClash	first	95320	5
+COST	client	Bridge.M15Client.chased() 1	2	whole	replay	241698	1
+COST	client	Bridge.M15Client.chased() 1	2	whole	evidence	240189	31
+COST	client	Bridge.M15Client.chased() 1	2	guardsClash	replay	61113	1
+COST	client	Bridge.M15Client.chased() 1	2	guardsClash	evidence	60513	5
+COST	client	Bridge.M15Client.chased() 1	2	guardsClash	search	61507	1
+COST	client	Bridge.M15Client.chased() 1	2	guardsClash	first	62040	5
+COST	client	Bridge.M15Client.pinned2() 1	2	whole	replay	266175	1
+COST	client	Bridge.M15Client.pinned2() 1	2	whole	evidence	152202	347
+COST	client	Bridge.M15Client.pinned2() 1	2	freeN	replay	124700	1
+COST	client	Bridge.M15Client.pinned2() 1	2	freeN	evidence	20967	311
+COST	client	Bridge.M15Client.pinned2() 1	2	guardsClash	replay	98748	1
+COST	client	Bridge.M15Client.pinned2() 1	2	guardsClash	evidence	95061	5
+COST	client	Bridge.M15Client.pinned2() 1	2	guardsClash	search	95005	1
+COST	client	Bridge.M15Client.pinned2() 1	2	guardsClash	first	93157	5
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	whole	replay	1505016	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	whole	evidence	1379097	347
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	freeN	replay	129994	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	freeN	evidence	22943	311
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	guardsClash	replay	99965	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	guardsClash	evidence	110055	5
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	guardsClash	search	100649	1
+COST	client	Bridge.M15Client.pinnedBy(1) 1	2	guardsClash	first	98395	5
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	whole	replay	269711	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	whole	evidence	156936	347
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	freeN	replay	125312	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	freeN	evidence	22830	311
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	guardsClash	replay	94966	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	guardsClash	evidence	96488	5
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	guardsClash	search	96655	1
+COST	client	Bridge.M15Client.pinnedBy(2) 1	2	guardsClash	first	96897	5
+COST	client	Bridge.M15Client.pinnedSum() 1	2	whole	replay	377669	1
+COST	client	Bridge.M15Client.pinnedSum() 1	2	whole	evidence	215069	449
+COST	client	Bridge.M15Client.pinnedSum() 1	2	freeN	replay	186330	1
+COST	client	Bridge.M15Client.pinnedSum() 1	2	freeN	evidence	25444	413
+COST	client	Bridge.M15Client.pinnedSum() 1	2	guardsClash	replay	154286	1
+COST	client	Bridge.M15Client.pinnedSum() 1	2	guardsClash	evidence	150896	5
+COST	client	Bridge.M15Client.pinnedSum() 1	2	guardsClash	search	153946	1
+COST	client	Bridge.M15Client.pinnedSum() 1	2	guardsClash	first	158378	5
+COST	client	Bridge.M16Client.rounded() any	2	whole	replay	1675986	1
+COST	client	Bridge.M16Client.rounded() any	2	whole	evidence	520194	1741
+COST	client	Bridge.M16Client.rounded() any	2	freeN	replay	375215	1
+COST	client	Bridge.M16Client.rounded() any	2	freeN	evidence	22962	311
+COST	client	Bridge.M16Client.rounded() any	2	guardsClash	replay	1289936	1
+COST	client	Bridge.M16Client.rounded() any	2	guardsClash	evidence	467471	1405
+COST	client	Bridge.M16Client.rounded() any	2	guardsClash	search	463955	1
+COST	client	Bridge.M16Client.rounded() any	2	guardsClash	first	483213	1405
+COST	client	Bridge.M1Client.bounded(2) any	2	whole	replay	11252	1
+COST	client	Bridge.M1Client.bounded(2) any	2	whole	evidence	11383	21
+COST	client	Bridge.M1Tests.nb(4) 4	2	whole	replay	10849	1
+COST	client	Bridge.M1Tests.nb(4) 4	2	whole	evidence	10959	15
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	whole	replay	4176666	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	whole	evidence	4048167	347
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	freeN	replay	121778	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	freeN	evidence	25867	311
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	guardsClash	replay	102313	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	guardsClash	evidence	98371	5
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	guardsClash	search	101073	1
+COST	client	Bridge.M21Client.priced(2, 3) 3	2	guardsClash	first	106084	5
+COST	client	Bridge.M25Client.halves(7) 0	2	whole	replay	185663	1
+COST	client	Bridge.M25Client.halves(7) 0	2	whole	evidence	115785	259
+COST	client	Bridge.M25Client.halves(7) 0	2	freeN	replay	88307	1
+COST	client	Bridge.M25Client.halves(7) 0	2	freeN	evidence	19588	223
+COST	client	Bridge.M25Client.halves(7) 0	2	guardsClash	replay	66869	1
+COST	client	Bridge.M25Client.halves(7) 0	2	guardsClash	evidence	66312	5
+COST	client	Bridge.M25Client.halves(7) 0	2	guardsClash	search	65878	1
+COST	client	Bridge.M25Client.halves(7) 0	2	guardsClash	first	66378	5
+COST	client	Bridge.M2Client.between(2, 2) any	2	whole	replay	11822	1
+COST	client	Bridge.M2Client.between(2, 2) any	2	whole	evidence	11612	21
+COST	client	Bridge.M3Client.shifted(0, 3) any	2	whole	replay	11503	1
+COST	client	Bridge.M3Client.shifted(0, 3) any	2	whole	evidence	11916	27
+COST	client	Bridge.M3Client.shifted(1, 3) any	2	whole	replay	11366	1
+COST	client	Bridge.M3Client.shifted(1, 3) any	2	whole	evidence	11911	27
+COST	client	Bridge.M3Client.shifted(2, 2) any	2	whole	replay	11442	1
+COST	client	Bridge.M3Client.shifted(2, 2) any	2	whole	evidence	11724	27
+COST	client	Bridge.M3Client.shifted'(1, 3) any	2	whole	replay	11827	1
+COST	client	Bridge.M3Client.shifted'(1, 3) any	2	whole	evidence	12323	27
+COST	client	Bridge.M4Client.plusLo(2, 4) any	2	whole	replay	11744	1
+COST	client	Bridge.M4Client.plusLo(2, 4) any	2	whole	evidence	12359	27
+COST	client	Bridge.M4Client.plusLo(2, 4) 4	2	whole	replay	26244	1
+COST	client	Bridge.M4Client.plusLo(2, 4) 4	2	whole	evidence	26551	27
+COST	client	Bridge.M4Client.plusLo(2, 4) 6	2	whole	replay	26580	1
+COST	client	Bridge.M4Client.plusLo(2, 4) 6	2	whole	evidence	26967	27
+COST	client	Bridge.M4Client.plusLo(3, 3) any	2	whole	replay	12035	1
+COST	client	Bridge.M4Client.plusLo(3, 3) any	2	whole	evidence	12141	27
+COST	client	Bridge.M4Tests.retLo(2, 4) any	2	whole	replay	11651	1
+COST	client	Bridge.M4Tests.retLo(2, 4) any	2	whole	evidence	11973	27
+COST	client	Bridge.M4Tests.retLo(2, 4) 2	2	whole	replay	19286	1
+COST	client	Bridge.M4Tests.retLo(2, 4) 2	2	whole	evidence	19729	27
+COST	client	Bridge.M4Tests.maxLo(2, 4) 1	2	whole	replay	26553	1
+COST	client	Bridge.M4Tests.maxLo(2, 4) 1	2	whole	evidence	27400	27
+COST	client	Bridge.M5Client.sum2(2) any	2	whole	replay	3964	1
+COST	client	Bridge.M5Client.sum2(2) any	2	whole	evidence	4239	27
+COST	client	Bridge.M5Client.sum2(2) 4	2	whole	replay	35059	1
+COST	client	Bridge.M5Client.sum2(2) 4	2	whole	evidence	35518	27
+COST	client	Bridge.M5Client.sum2(2) 5	2	whole	replay	35284	1
+COST	client	Bridge.M5Client.sum2(2) 5	2	whole	evidence	35360	27
+COST	client	Bridge.M5Client.sum2(0) any	2	whole	replay	3937	1
+COST	client	Bridge.M5Client.sum2(0) any	2	whole	evidence	4192	27
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	2	whole	replay	295053	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	2	whole	evidence	21090	175
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	2	freeN	replay	288361	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) any	2	freeN	evidence	18887	149
+COST	client	Bridge.M5Tests.two2(1, 3, 5) any	2	whole	replay	16483	1
+COST	client	Bridge.M5Tests.two2(1, 3, 5) any	2	whole	evidence	16912	33
+COST	client	Bridge.M5Tests.two2(3, 1, 5) any	2	whole	replay	16460	1
+COST	client	Bridge.M5Tests.two2(3, 1, 5) any	2	whole	evidence	16827	33
+COST	client	Bridge.M5Tests.two2(2, 2, 5) any	2	whole	replay	16502	1
+COST	client	Bridge.M5Tests.two2(2, 2, 5) any	2	whole	evidence	16851	33
+COST	client	Bridge.M5Tests.rel2(2) 5	2	whole	replay	35227	1
+COST	client	Bridge.M5Tests.rel2(2) 5	2	whole	evidence	36371	27
+COST	client	Bridge.M6Client.capped(2, 5) 5	2	whole	replay	42658	1
+COST	client	Bridge.M6Client.capped(2, 5) 5	2	whole	evidence	42471	27
+COST	client	Bridge.M6Client.capped(2, 4) 4	2	whole	replay	40876	1
+COST	client	Bridge.M6Client.capped(2, 4) 4	2	whole	evidence	41899	27
+COST	client	Bridge.M6Client.upTo(2) 5	2	whole	replay	35144	1
+COST	client	Bridge.M6Client.upTo(2) 5	2	whole	evidence	34937	27
+COST	client	Bridge.M6Client.downTo(10) 3	2	whole	replay	35584	1
+COST	client	Bridge.M6Client.downTo(10) 3	2	whole	evidence	42434	27
+COST	client	Bridge.M6Client.coins(12) 5	2	whole	replay	39847	1
+COST	client	Bridge.M6Client.coins(12) 5	2	whole	evidence	35437	27
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	2	whole	replay	337500	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	2	whole	evidence	57130	175
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	2	freeN	replay	288670	1
+COST	client	Bridge.M5Tests.sum2U(2, 3) 6	2	freeN	evidence	18600	149
+COST	client	Bridge.M6Tests.twiceOnce(2) 5	2	whole	replay	21566	1
+COST	client	Bridge.M6Tests.twiceOnce(2) 5	2	whole	evidence	21836	27
+COST	client	Bridge.M7Max.maxF(9, 3) 5	2	whole	replay	91260	1
+COST	client	Bridge.M7Max.maxF(9, 3) 5	2	whole	evidence	89298	21
+COST	client	Bridge.M7Max.maxF(3, 9) 5	2	whole	replay	123294	1
+COST	client	Bridge.M7Max.maxF(3, 9) 5	2	whole	evidence	124660	21
+COST	client	Bridge.M7Max.maxF(3, 3) any	2	whole	replay	56368	1
+COST	client	Bridge.M7Max.maxF(3, 3) any	2	whole	evidence	56219	21
+COST	client	Bridge.M7Max.exchanged(9, 9) 5	2	whole	replay	88270	1
+COST	client	Bridge.M7Max.exchanged(9, 9) 5	2	whole	evidence	90783	21
+COST	client	Bridge.M7Max.oneList(9, 9) 5	2	whole	replay	98753	1
+COST	client	Bridge.M7Max.oneList(9, 9) 5	2	whole	evidence	100128	21
+COST	client	Bridge.M7Max.twiceChosen(1) 3	2	whole	replay	61401	1
+COST	client	Bridge.M7Max.twiceChosen(1) 3	2	whole	evidence	60961	21
+COST	client	Bridge.M7Client.capped(2, 4) any	2	whole	replay	57982	1
+COST	client	Bridge.M7Client.capped(2, 4) any	2	whole	evidence	58744	37
+COST	client	Bridge.M7Client.capped(2, 4) any	2	guardsClash	replay	57185	1
+COST	client	Bridge.M7Client.capped(2, 4) any	2	guardsClash	evidence	55578	5
+COST	client	Bridge.M7Client.capped(2, 4) any	2	guardsClash	search	55445	1
+COST	client	Bridge.M7Client.capped(2, 4) any	2	guardsClash	first	55860	5
+COST	client	Bridge.M7Client.ordered(3, 1) any	2	whole	replay	41629	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	2	whole	evidence	41002	37
+COST	client	Bridge.M7Client.ordered(3, 1) any	2	guardsClash	replay	37066	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	2	guardsClash	evidence	36250	5
+COST	client	Bridge.M7Client.ordered(3, 1) any	2	guardsClash	search	36538	1
+COST	client	Bridge.M7Client.ordered(3, 1) any	2	guardsClash	first	35793	5
+COST	client	Bridge.M7Client.ordered(1, 3) any	2	whole	replay	39760	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	2	whole	evidence	39452	37
+COST	client	Bridge.M7Client.ordered(1, 3) any	2	guardsClash	replay	36082	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	2	guardsClash	evidence	35474	5
+COST	client	Bridge.M7Client.ordered(1, 3) any	2	guardsClash	search	35213	1
+COST	client	Bridge.M7Client.ordered(1, 3) any	2	guardsClash	first	34613	5
+COST	client	Bridge.M7Client.together(5) any	2	whole	replay	26284	1
+COST	client	Bridge.M7Client.together(5) any	2	whole	evidence	26435	51
+COST	client	Bridge.M7Client.together(5) any	2	guardsClash	replay	22362	1
+COST	client	Bridge.M7Client.together(5) any	2	guardsClash	evidence	22293	19
+COST	client	Bridge.M7Client.together(5) any	2	guardsClash	search	22280	1
+COST	client	Bridge.M7Client.together(5) any	2	guardsClash	first	22845	19
+COST	client	Bridge.M7Client.together(0) any	2	whole	replay	23860	1
+COST	client	Bridge.M7Client.together(0) any	2	whole	evidence	23761	37
+COST	client	Bridge.M7Client.together(0) any	2	guardsClash	replay	19595	1
+COST	client	Bridge.M7Client.together(0) any	2	guardsClash	evidence	18896	5
+COST	client	Bridge.M7Client.together(0) any	2	guardsClash	search	19359	1
+COST	client	Bridge.M7Client.together(0) any	2	guardsClash	first	18917	5
+COST	client	Bridge.M7Client.twice(0, 9) 4	2	whole	replay	33640	1
+COST	client	Bridge.M7Client.twice(0, 9) 4	2	whole	evidence	34313	27
+COST	client	Bridge.M7Client.odd(0) 5	2	whole	replay	28198	1
+COST	client	Bridge.M7Client.odd(0) 5	2	whole	evidence	28696	27
+COST	client	Bridge.M7Client.twiceBeside(1) 4	2	whole	replay	39748	1
+COST	client	Bridge.M7Client.twiceBeside(1) 4	2	whole	evidence	40462	27
+COST	client	Bridge.M8Client.sides(2, 3) any	2	whole	replay	62784	1
+COST	client	Bridge.M8Client.sides(2, 3) any	2	whole	evidence	62806	31
+COST	client	Bridge.M8Client.sides(2, 3) any	2	guardsClash	replay	13222	1
+COST	client	Bridge.M8Client.sides(2, 3) any	2	guardsClash	evidence	12785	5
+COST	client	Bridge.M8Client.sides(2, 3) any	2	guardsClash	search	12659	1
+COST	client	Bridge.M8Client.sides(2, 3) any	2	guardsClash	first	12755	5
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	2	whole	replay	16161	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	2	whole	evidence	16751	25
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	2	guardsClash	replay	12986	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	2	guardsClash	evidence	12893	5
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	2	guardsClash	search	12913	1
+COST	client	Bridge.M8Client.sidesBare(3, 2) any	2	guardsClash	first	12835	5
+COST	client	Bridge.M8Client.level(2) any	2	whole	replay	37516	1
+COST	client	Bridge.M8Client.level(2) any	2	whole	evidence	38026	25
+COST	client	Bridge.M8Client.level(2) any	2	guardsClash	replay	34031	1
+COST	client	Bridge.M8Client.level(2) any	2	guardsClash	evidence	33709	5
+COST	client	Bridge.M8Client.level(2) any	2	guardsClash	search	33999	1
+COST	client	Bridge.M8Client.level(2) any	2	guardsClash	first	33256	5
+COST	client	Bridge.M8Client.chain(3, 5) any	2	whole	replay	100883	1
+COST	client	Bridge.M8Client.chain(3, 5) any	2	whole	evidence	98476	25
+COST	client	Bridge.M8Client.chain(3, 5) any	2	guardsClash	replay	96051	1
+COST	client	Bridge.M8Client.chain(3, 5) any	2	guardsClash	evidence	94661	5
+COST	client	Bridge.M8Client.chain(3, 5) any	2	guardsClash	search	94671	1
+COST	client	Bridge.M8Client.chain(3, 5) any	2	guardsClash	first	95021	5
+COST	client	Bridge.M8Client.shared(2, 1) any	2	whole	replay	39757	1
+COST	client	Bridge.M8Client.shared(2, 1) any	2	whole	evidence	38522	39
+COST	client	Bridge.M8Client.shared(2, 1) any	2	guardsClash	replay	35330	1
+COST	client	Bridge.M8Client.shared(2, 1) any	2	guardsClash	evidence	34169	19
+COST	client	Bridge.M8Client.shared(2, 1) any	2	guardsClash	search	35291	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	2	whole	replay	69787	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	2	whole	evidence	66647	53
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	2	guardsClash	replay	66336	1
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	2	guardsClash	evidence	63139	33
+COST	client	Bridge.M8Client.sharedTwice(3, 2) any	2	guardsClash	search	67206	1
+COST	client	Bridge.M8Client.shared(100, 10) any	2	whole	replay	164705	1
+COST	client	Bridge.M8Client.shared(100, 10) any	2	whole	evidence	46996	25
+COST	client	Bridge.M8Client.shared(100, 10) any	2	guardsClash	replay	157077	1
+COST	client	Bridge.M8Client.shared(100, 10) any	2	guardsClash	evidence	42884	5
+COST	client	Bridge.M8Client.shared(100, 10) any	2	guardsClash	search	43262	1
+COST	client	Bridge.M8Client.shared(100, 10) any	2	guardsClash	first	43550	5
+COST	client	Bridge.M8Client.threeUp(1) any	2	whole	replay	32263	1
+COST	client	Bridge.M8Client.threeUp(1) any	2	whole	evidence	34669	25
+COST	client	Bridge.M8Client.threeUp(1) any	2	guardsClash	replay	28323	1
+COST	client	Bridge.M8Client.threeUp(1) any	2	guardsClash	evidence	29880	5
+COST	client	Bridge.M8Client.threeUp(1) any	2	guardsClash	search	28026	1
+COST	client	Bridge.M8Client.threeUp(1) any	2	guardsClash	first	30197	5
+COST	client	Bridge.M8Client.shared(100, 90) any	2	whole	replay	55104	1
+COST	client	Bridge.M8Client.shared(100, 90) any	2	whole	evidence	47858	25
+COST	client	Bridge.M8Client.shared(100, 90) any	2	guardsClash	replay	50459	1
+COST	client	Bridge.M8Client.shared(100, 90) any	2	guardsClash	evidence	43607	5
+COST	client	Bridge.M8Client.shared(100, 90) any	2	guardsClash	search	43276	1
+COST	client	Bridge.M8Client.shared(100, 90) any	2	guardsClash	first	43407	5
+COST	client	Bridge.M9Client.part(5, 1, 4) any	2	whole	replay	47273	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	2	whole	evidence	42754	45
+COST	client	Bridge.M9Client.part(5, 1, 4) any	2	guardsClash	replay	42267	1
+COST	client	Bridge.M9Client.part(5, 1, 4) any	2	guardsClash	evidence	36959	19
+COST	client	Bridge.M9Client.part(5, 1, 4) any	2	guardsClash	search	41747	1
+COST	client	Bridge.M9Client.nested(2, 2) any	2	whole	replay	152621	1
+COST	client	Bridge.M9Client.nested(2, 2) any	2	whole	evidence	148972	53
+COST	client	Bridge.M9Client.nested(2, 2) any	2	guardsClash	replay	147620	1
+COST	client	Bridge.M9Client.nested(2, 2) any	2	guardsClash	evidence	144054	33
+COST	client	Bridge.M9Client.nested(2, 2) any	2	guardsClash	search	145209	1
+COST	client	Bridge.M9Client.nested(13, 12) any	2	whole	replay	490639	1
+COST	client	Bridge.M9Client.nested(13, 12) any	2	whole	evidence	299269	21
+COST	client	Bridge.M9Client.nested(13, 12) any	2	guardsClash	replay	477438	1
+COST	client	Bridge.M9Client.nested(13, 12) any	2	guardsClash	evidence	303592	1
+COST	client	Bridge.M9Client.nested(13, 12) any	2	guardsClash	search	301610	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	2	whole	replay	156652	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	2	whole	evidence	45281	31
+COST	client	Bridge.M9Client.part(64, 1, 1) any	2	guardsClash	replay	156804	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	2	guardsClash	evidence	40427	5
+COST	client	Bridge.M9Client.part(64, 1, 1) any	2	guardsClash	search	40476	1
+COST	client	Bridge.M9Client.part(64, 1, 1) any	2	guardsClash	first	40335	5
+COST	client	Bridge.M9Client.upTo() any	2	whole	replay	18679	1
+COST	client	Bridge.M9Client.upTo() any	2	whole	evidence	18276	31
+COST	client	Bridge.M9Client.upTo() any	2	guardsClash	replay	12507	1
+COST	client	Bridge.M9Client.upTo() any	2	guardsClash	evidence	12203	5
+COST	client	Bridge.M9Client.upTo() any	2	guardsClash	search	12294	1
+COST	client	Bridge.M9Client.upTo() any	2	guardsClash	first	12116	5
+COST	client	Bridge.M9Client.under(5, 9) any	2	whole	replay	63213	1
+COST	client	Bridge.M9Client.under(5, 9) any	2	whole	evidence	62157	45
+COST	client	Bridge.M9Client.under(5, 9) any	2	guardsClash	replay	58434	1
+COST	client	Bridge.M9Client.under(5, 9) any	2	guardsClash	evidence	58271	19
+COST	client	Bridge.M9Client.under(5, 9) any	2	guardsClash	search	57455	1
+COST	client	Bridge.M9Client.under(5, 9) any	2	guardsClash	first	57693	19
+COST	client	Bridge.M9Client.underOr(5, 2) 2	2	whole	replay	157562	1
+COST	client	Bridge.M9Client.underOr(5, 2) 2	2	whole	evidence	160340	21
+COST	client	Bridge.M9Client.underOr(5, 7) 3	2	whole	replay	140594	1
+COST	client	Bridge.M9Client.underOr(5, 7) 3	2	whole	evidence	144754	21
+COST	client	Bridge.M11Client.odd() any	2	whole	replay	992713	1
+COST	client	Bridge.M11Client.odd() any	2	whole	evidence	346925	1425
+COST	client	Bridge.M11Client.odd() any	2	guardsClash	replay	964476	1
+COST	client	Bridge.M11Client.odd() any	2	guardsClash	evidence	337481	1405
+COST	client	Bridge.M11Client.odd() any	2	guardsClash	search	344271	1
+COST	client	Bridge.M11Client.odd() any	2	guardsClash	first	346253	1405
+COST	client	Bridge.M9Client.partBare(5, 1, 1) any	2	whole	replay	4088	1
+COST	client	Bridge.M9Client.partBare(5, 1, 1) any	2	whole	evidence	3902	15
+COST	client	Bridge.M9Client.under(5, 9) 3	2	whole	replay	104418	1
+COST	client	Bridge.M9Client.under(5, 9) 3	2	whole	evidence	104778	45
+COST	client	Bridge.M9Client.under(5, 9) 3	2	guardsClash	replay	58527	1
+COST	client	Bridge.M9Client.under(5, 9) 3	2	guardsClash	evidence	57219	19
+COST	client	Bridge.M9Client.under(5, 9) 3	2	guardsClash	search	57044	1
+COST	client	Bridge.M9Client.under(5, 9) 3	2	guardsClash	first	57366	19
+COST	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	2	whole	replay	7934	1
+COST	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	2	whole	evidence	7504	15
+COST	client	Bridge.R4Tests.twoPub(1, 3) 2	2	whole	replay	5766	1
+COST	client	Bridge.R4Tests.twoPub(1, 3) 2	2	whole	evidence	6034	15
+COST	client	Bridge.R4Tests.mutLo(1, 3) 1	2	whole	replay	20271	1
+COST	client	Bridge.R4Tests.mutLo(1, 3) 1	2	whole	evidence	19565	27
+HAVE	/tmp/m67/out/wide.in	wide:0() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:0() any	0	whole	replay	3798128	1
+COST	/tmp/m67/out/wide.in	wide:0() any	0	whole	evidence	138666	443
+COST	/tmp/m67/out/wide.in	wide:0() any	0	freeN	replay	3662532	1
+COST	/tmp/m67/out/wide.in	wide:0() any	0	freeN	evidence	40844	413
+COST	/tmp/m67/out/wide.in	wide:0() any	0	guardsClash	replay	110645	1
+COST	/tmp/m67/out/wide.in	wide:0() any	0	guardsClash	evidence	96395	5
+COST	/tmp/m67/out/wide.in	wide:0() any	0	guardsClash	search	104358	1
+COST	/tmp/m67/out/wide.in	wide:0() any	0	guardsClash	first	100670	5
+HAVE	/tmp/m67/out/wide.in	wide:80() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:80() any	0	whole	replay	26574182	1
+COST	/tmp/m67/out/wide.in	wide:80() any	0	whole	evidence	30635478	31
+COST	/tmp/m67/out/wide.in	wide:80() any	0	freeN	replay	27927397	1
+COST	/tmp/m67/out/wide.in	wide:80() any	0	guardsClash	replay	792818	1
+COST	/tmp/m67/out/wide.in	wide:80() any	0	guardsClash	evidence	770128	5
+COST	/tmp/m67/out/wide.in	wide:80() any	0	guardsClash	search	745750	1
+COST	/tmp/m67/out/wide.in	wide:80() any	0	guardsClash	first	713065	5
+HAVE	/tmp/m67/out/wide.in	wide:100() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:100() any	0	whole	replay	5432948	1
+COST	/tmp/m67/out/wide.in	wide:100() any	0	whole	evidence	189295	559
+COST	/tmp/m67/out/wide.in	wide:100() any	0	freeN	replay	4968626	1
+COST	/tmp/m67/out/wide.in	wide:100() any	0	freeN	evidence	49093	529
+COST	/tmp/m67/out/wide.in	wide:100() any	0	guardsClash	replay	217331	1
+COST	/tmp/m67/out/wide.in	wide:100() any	0	guardsClash	evidence	133887	5
+COST	/tmp/m67/out/wide.in	wide:100() any	0	guardsClash	search	133082	1
+COST	/tmp/m67/out/wide.in	wide:100() any	0	guardsClash	first	132253	5
+HAVE	/tmp/m67/out/wide.in	wide:120() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:120() any	0	whole	replay	22552961	1
+COST	/tmp/m67/out/wide.in	wide:120() any	0	whole	evidence	336032	833
+COST	/tmp/m67/out/wide.in	wide:120() any	0	freeN	replay	18401989	1
+COST	/tmp/m67/out/wide.in	wide:120() any	0	freeN	evidence	87560	803
+COST	/tmp/m67/out/wide.in	wide:120() any	0	guardsClash	replay	3672932	1
+COST	/tmp/m67/out/wide.in	wide:120() any	0	guardsClash	evidence	230269	5
+COST	/tmp/m67/out/wide.in	wide:120() any	0	guardsClash	search	235625	1
+COST	/tmp/m67/out/wide.in	wide:120() any	0	guardsClash	first	232390	5
+HAVE	/tmp/m67/out/wide.in	wide:140() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:140() any	0	whole	replay	62604111	1
+COST	/tmp/m67/out/wide.in	wide:140() any	0	whole	evidence	352987	833
+COST	/tmp/m67/out/wide.in	wide:140() any	0	freeN	replay	65705874	1
+COST	/tmp/m67/out/wide.in	wide:140() any	0	freeN	evidence	92744	803
+COST	/tmp/m67/out/wide.in	wide:140() any	0	guardsClash	replay	4190550	1
+COST	/tmp/m67/out/wide.in	wide:140() any	0	guardsClash	evidence	271925	5
+COST	/tmp/m67/out/wide.in	wide:140() any	0	guardsClash	search	266433	1
+COST	/tmp/m67/out/wide.in	wide:140() any	0	guardsClash	first	260118	5
+HAVE	/tmp/m67/out/wide.in	wide:160() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:160() any	0	whole	replay	16449345	1
+COST	/tmp/m67/out/wide.in	wide:160() any	0	whole	evidence	15706076	31
+COST	/tmp/m67/out/wide.in	wide:160() any	0	freeN	replay	15249972	1
+COST	/tmp/m67/out/wide.in	wide:160() any	0	guardsClash	replay	287765	1
+COST	/tmp/m67/out/wide.in	wide:160() any	0	guardsClash	evidence	279554	5
+COST	/tmp/m67/out/wide.in	wide:160() any	0	guardsClash	search	289271	1
+COST	/tmp/m67/out/wide.in	wide:160() any	0	guardsClash	first	313030	5
+HAVE	/tmp/m67/out/wide.in	wide:240() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:240() any	0	whole	replay	11460359	1
+COST	/tmp/m67/out/wide.in	wide:240() any	0	whole	evidence	406499	443
+COST	/tmp/m67/out/wide.in	wide:240() any	0	freeN	replay	11061558	1
+COST	/tmp/m67/out/wide.in	wide:240() any	0	freeN	evidence	52285	413
+COST	/tmp/m67/out/wide.in	wide:240() any	0	guardsClash	replay	339408	1
+COST	/tmp/m67/out/wide.in	wide:240() any	0	guardsClash	evidence	333928	5
+COST	/tmp/m67/out/wide.in	wide:240() any	0	guardsClash	search	350961	1
+COST	/tmp/m67/out/wide.in	wide:240() any	0	guardsClash	first	346868	5
+HAVE	/tmp/m67/out/wide.in	wide:260() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:260() any	0	whole	replay	24632449	1
+COST	/tmp/m67/out/wide.in	wide:260() any	0	whole	evidence	316760	717
+COST	/tmp/m67/out/wide.in	wide:260() any	0	freeN	replay	19827764	1
+COST	/tmp/m67/out/wide.in	wide:260() any	0	freeN	evidence	75016	659
+COST	/tmp/m67/out/wide.in	wide:260() any	0	guardsClash	replay	3841299	1
+COST	/tmp/m67/out/wide.in	wide:260() any	0	guardsClash	evidence	218350	33
+COST	/tmp/m67/out/wide.in	wide:260() any	0	guardsClash	search	657379	1
+COST	/tmp/m67/out/wide.in	wide:260() any	0	guardsClash	first	232716	33
+HAVE	/tmp/m67/out/wide.in	wide:320() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:320() any	0	whole	replay	37707078	1
+COST	/tmp/m67/out/wide.in	wide:320() any	0	whole	evidence	37795068	45
+COST	/tmp/m67/out/wide.in	wide:320() any	0	freeN	replay	36181933	1
+COST	/tmp/m67/out/wide.in	wide:320() any	0	guardsClash	replay	2446190	1
+COST	/tmp/m67/out/wide.in	wide:320() any	0	guardsClash	evidence	260589	19
+COST	/tmp/m67/out/wide.in	wide:320() any	0	guardsClash	search	287560	1
+COST	/tmp/m67/out/wide.in	wide:320() any	0	guardsClash	first	253565	19
+HAVE	/tmp/m67/out/wide.in	wide:340() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:340() any	0	whole	replay	37380251	1
+COST	/tmp/m67/out/wide.in	wide:340() any	0	whole	evidence	380535	833
+COST	/tmp/m67/out/wide.in	wide:340() any	0	freeN	replay	36171909	1
+COST	/tmp/m67/out/wide.in	wide:340() any	0	freeN	evidence	99042	803
+COST	/tmp/m67/out/wide.in	wide:340() any	0	guardsClash	replay	1095596	1
+COST	/tmp/m67/out/wide.in	wide:340() any	0	guardsClash	evidence	262141	5
+COST	/tmp/m67/out/wide.in	wide:340() any	0	guardsClash	search	268594	1
+COST	/tmp/m67/out/wide.in	wide:340() any	0	guardsClash	first	279235	5
+HAVE	/tmp/m67/out/wide.in	wide:360() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:360() any	0	whole	replay	3893472	1
+COST	/tmp/m67/out/wide.in	wide:360() any	0	whole	evidence	239030	457
+COST	/tmp/m67/out/wide.in	wide:360() any	0	freeN	replay	3689952	1
+COST	/tmp/m67/out/wide.in	wide:360() any	0	freeN	evidence	41653	413
+COST	/tmp/m67/out/wide.in	wide:360() any	0	guardsClash	replay	187246	1
+COST	/tmp/m67/out/wide.in	wide:360() any	0	guardsClash	evidence	188379	19
+COST	/tmp/m67/out/wide.in	wide:360() any	0	guardsClash	search	201808	1
+COST	/tmp/m67/out/wide.in	wide:360() any	0	guardsClash	first	212345	19
+HAVE	/tmp/m67/out/wide.in	wide:380() any	4	run run case sum
+COST	/tmp/m67/out/wide.in	wide:380() any	0	whole	replay	8414867	1
+COST	/tmp/m67/out/wide.in	wide:380() any	0	whole	evidence	292673	833
+COST	/tmp/m67/out/wide.in	wide:380() any	0	freeN	replay	8056574	1
+COST	/tmp/m67/out/wide.in	wide:380() any	0	freeN	evidence	67429	803
+COST	/tmp/m67/out/wide.in	wide:380() any	0	guardsClash	replay	239311	1
+COST	/tmp/m67/out/wide.in	wide:380() any	0	guardsClash	evidence	236160	5
+COST	/tmp/m67/out/wide.in	wide:380() any	0	guardsClash	search	243967	1
+COST	/tmp/m67/out/wide.in	wide:380() any	0	guardsClash	first	239902	5
+HAVE	/tmp/m67/out/wide.in	wide:420() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:420() any	0	whole	replay	23177233	1
+COST	/tmp/m67/out/wide.in	wide:420() any	0	whole	evidence	20094247	45
+COST	/tmp/m67/out/wide.in	wide:420() any	0	freeN	replay	19750716	1
+COST	/tmp/m67/out/wide.in	wide:420() any	0	guardsClash	replay	3039387	1
+COST	/tmp/m67/out/wide.in	wide:420() any	0	guardsClash	evidence	126923	19
+COST	/tmp/m67/out/wide.in	wide:420() any	0	guardsClash	search	139920	1
+COST	/tmp/m67/out/wide.in	wide:420() any	0	guardsClash	first	128493	19
+HAVE	/tmp/m67/out/wide.in	wide:440() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:440() any	0	whole	replay	27733865	1
+COST	/tmp/m67/out/wide.in	wide:440() any	0	whole	evidence	27631086	31
+COST	/tmp/m67/out/wide.in	wide:440() any	0	freeN	replay	25282839	1
+COST	/tmp/m67/out/wide.in	wide:440() any	0	guardsClash	replay	2261454	1
+COST	/tmp/m67/out/wide.in	wide:440() any	0	guardsClash	evidence	130780	5
+COST	/tmp/m67/out/wide.in	wide:440() any	0	guardsClash	search	128119	1
+COST	/tmp/m67/out/wide.in	wide:440() any	0	guardsClash	first	124792	5
+HAVE	/tmp/m67/out/wide.in	wide:460() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:460() any	0	whole	replay	8659509	1
+COST	/tmp/m67/out/wide.in	wide:460() any	0	whole	evidence	6806381	45
+COST	/tmp/m67/out/wide.in	wide:460() any	0	freeN	replay	6554736	1
+COST	/tmp/m67/out/wide.in	wide:460() any	0	guardsClash	replay	1785032	1
+COST	/tmp/m67/out/wide.in	wide:460() any	0	guardsClash	evidence	179424	19
+COST	/tmp/m67/out/wide.in	wide:460() any	0	guardsClash	search	187619	1
+COST	/tmp/m67/out/wide.in	wide:460() any	0	guardsClash	first	176340	19
+HAVE	/tmp/m67/out/wide.in	wide:480() any	4	run run case run
+COST	/tmp/m67/out/wide.in	wide:480() any	0	whole	replay	10431409	1
+COST	/tmp/m67/out/wide.in	wide:480() any	0	whole	evidence	8093341	31
+COST	/tmp/m67/out/wide.in	wide:480() any	0	freeN	replay	7983571	1
+COST	/tmp/m67/out/wide.in	wide:480() any	0	guardsClash	replay	2374106	1
+COST	/tmp/m67/out/wide.in	wide:480() any	0	guardsClash	evidence	112376	5
+COST	/tmp/m67/out/wide.in	wide:480() any	0	guardsClash	search	111046	1
+COST	/tmp/m67/out/wide.in	wide:480() any	0	guardsClash	first	116473	5
+HAVE	/tmp/m67/out/equalities.in	equalities:200() any	4	run run case sum
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	whole	replay	630952	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	whole	evidence	250470	355
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	freeN	replay	722884	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	freeN	evidence	28262	311
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	guardsClash	replay	134965	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	guardsClash	evidence	124239	19
+COST	/tmp/m67/out/equalities.in	equalities:200() any	0	guardsClash	search	134875	1
+HAVE	/tmp/m67/out/equalities.in	equalities:350() any	4	run run case sum
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	whole	replay	523769	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	whole	evidence	305149	443
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	freeN	replay	225321	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	freeN	evidence	34628	413
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	guardsClash	replay	270251	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	guardsClash	evidence	282364	5
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	guardsClash	search	273675	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	0	guardsClash	first	273294	5
+HAVE	/tmp/m67/out/equalities.in	equalities:400() any	4	run run case sum
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	whole	replay	1207017	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	whole	evidence	159597	355
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	freeN	replay	460965	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	freeN	evidence	26136	311
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	guardsClash	replay	734993	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	guardsClash	evidence	136535	19
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	guardsClash	search	170547	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	0	guardsClash	first	134938	19
+HAVE	/tmp/m67/out/equalities.in	equalities:950() any	4	run run case run
+COST	/tmp/m67/out/equalities.in	equalities:950() any	0	whole	replay	9899298	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	0	whole	evidence	4377460	101
+COST	/tmp/m67/out/equalities.in	equalities:950() any	0	freeN	replay	4085966	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	0	guardsClash	replay	5723628	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	0	guardsClash	evidence	219388	75
+COST	/tmp/m67/out/equalities.in	equalities:950() any	0	guardsClash	search	856013	1
+HAVE	/tmp/m67/out/permuted.in	narrow:33-rot() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	whole	replay	428984	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	whole	evidence	84916	341
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	freeN	replay	355390	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	freeN	evidence	26044	311
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	guardsClash	replay	62849	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	guardsClash	evidence	64475	5
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	guardsClash	search	62423	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	0	guardsClash	first	63534	5
+HAVE	/tmp/m67/out/permuted.in	narrow:133-rot() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	whole	replay	35829	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	whole	evidence	34208	179
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	freeN	replay	14628	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	freeN	evidence	12377	149
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	guardsClash	replay	21158	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	guardsClash	evidence	19480	5
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	guardsClash	search	19895	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	0	guardsClash	first	19510	5
+HAVE	/tmp/m67/out/permuted.in	narrow:166-unk() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	whole	replay	289247	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	whole	evidence	62517	267
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	freeN	replay	237378	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	freeN	evidence	21216	223
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	guardsClash	replay	43244	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	guardsClash	evidence	44174	19
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	guardsClash	search	44720	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	0	guardsClash	first	43439	19
+HAVE	/tmp/m67/out/permuted.in	wide:0-rev() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	whole	replay	3793983	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	whole	evidence	147674	443
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	freeN	replay	3704156	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	freeN	evidence	42015	413
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	guardsClash	replay	117183	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	guardsClash	evidence	105586	5
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	guardsClash	search	115583	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	0	guardsClash	first	109288	5
+HAVE	/tmp/m67/out/permuted.in	wide:33-rot() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	whole	replay	36775309	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	whole	evidence	369104	559
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	freeN	replay	16188521	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	freeN	evidence	59541	529
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	guardsClash	replay	20827320	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	guardsClash	evidence	303011	5
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	guardsClash	search	319011	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	0	guardsClash	first	323821	5
+HAVE	/tmp/m67/out/permuted.in	wide:66-unk() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	whole	replay	9871057	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	whole	evidence	228943	689
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	freeN	replay	6643501	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	freeN	evidence	57593	659
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	guardsClash	replay	3301686	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	guardsClash	evidence	170326	5
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	guardsClash	search	164202	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	0	guardsClash	first	162507	5
+HAVE	/tmp/m67/out/permuted.in	wide:100-rev() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	whole	replay	5229344	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	whole	evidence	186817	559
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	freeN	replay	5011714	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	freeN	evidence	52451	529
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	guardsClash	replay	269004	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	guardsClash	evidence	136131	5
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	guardsClash	search	140027	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	0	guardsClash	first	137968	5
+HAVE	/tmp/m67/out/permuted.in	wide:133-rot() any	4	run run case sum
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	whole	replay	5012348	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	whole	evidence	145185	457
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	freeN	replay	3600761	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	freeN	evidence	42981	413
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	guardsClash	replay	1388197	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	guardsClash	evidence	102285	19
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	guardsClash	search	105069	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	0	guardsClash	first	102272	19
+HAVE	/tmp/m67/out/permuted.in	equalities:133-rot() any	4	run run case run
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	whole	replay	10180005	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	whole	evidence	4523538	59
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	freeN	replay	4369971	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	guardsClash	replay	5963750	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	guardsClash	evidence	165370	33
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	guardsClash	search	822998	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	0	guardsClash	first	178415	47
+COST	/tmp/m67/out/wide.in	wide:0() any	1	guardsClash	first	99828	5
+COST	/tmp/m67/out/wide.in	wide:0() any	1	guardsClash	search	100301	1
+COST	/tmp/m67/out/wide.in	wide:0() any	1	guardsClash	evidence	103271	5
+COST	/tmp/m67/out/wide.in	wide:0() any	1	guardsClash	replay	116849	1
+COST	/tmp/m67/out/wide.in	wide:0() any	1	freeN	evidence	41511	413
+COST	/tmp/m67/out/wide.in	wide:0() any	1	freeN	replay	3706599	1
+COST	/tmp/m67/out/wide.in	wide:0() any	1	whole	evidence	137140	443
+COST	/tmp/m67/out/wide.in	wide:0() any	1	whole	replay	3852547	1
+COST	/tmp/m67/out/wide.in	wide:80() any	1	guardsClash	first	769310	5
+COST	/tmp/m67/out/wide.in	wide:80() any	1	guardsClash	search	747616	1
+COST	/tmp/m67/out/wide.in	wide:80() any	1	guardsClash	evidence	778408	5
+COST	/tmp/m67/out/wide.in	wide:80() any	1	guardsClash	replay	777706	1
+COST	/tmp/m67/out/wide.in	wide:80() any	1	freeN	replay	25677878	1
+COST	/tmp/m67/out/wide.in	wide:80() any	1	whole	evidence	30886937	31
+COST	/tmp/m67/out/wide.in	wide:80() any	1	whole	replay	28874919	1
+COST	/tmp/m67/out/wide.in	wide:100() any	1	guardsClash	first	153691	5
+COST	/tmp/m67/out/wide.in	wide:100() any	1	guardsClash	search	146507	1
+COST	/tmp/m67/out/wide.in	wide:100() any	1	guardsClash	evidence	143020	5
+COST	/tmp/m67/out/wide.in	wide:100() any	1	guardsClash	replay	242125	1
+COST	/tmp/m67/out/wide.in	wide:100() any	1	freeN	evidence	74837	529
+COST	/tmp/m67/out/wide.in	wide:100() any	1	freeN	replay	5207678	1
+COST	/tmp/m67/out/wide.in	wide:100() any	1	whole	evidence	204637	559
+COST	/tmp/m67/out/wide.in	wide:100() any	1	whole	replay	5349491	1
+COST	/tmp/m67/out/wide.in	wide:120() any	1	guardsClash	first	254065	5
+COST	/tmp/m67/out/wide.in	wide:120() any	1	guardsClash	search	259631	1
+COST	/tmp/m67/out/wide.in	wide:120() any	1	guardsClash	evidence	252729	5
+COST	/tmp/m67/out/wide.in	wide:120() any	1	guardsClash	replay	3738447	1
+COST	/tmp/m67/out/wide.in	wide:120() any	1	freeN	evidence	80595	803
+COST	/tmp/m67/out/wide.in	wide:120() any	1	freeN	replay	19064178	1
+COST	/tmp/m67/out/wide.in	wide:120() any	1	whole	evidence	334895	833
+COST	/tmp/m67/out/wide.in	wide:120() any	1	whole	replay	22662101	1
+COST	/tmp/m67/out/wide.in	wide:140() any	1	guardsClash	first	282106	5
+COST	/tmp/m67/out/wide.in	wide:140() any	1	guardsClash	search	286591	1
+COST	/tmp/m67/out/wide.in	wide:140() any	1	guardsClash	evidence	285832	5
+COST	/tmp/m67/out/wide.in	wide:140() any	1	guardsClash	replay	4127527	1
+COST	/tmp/m67/out/wide.in	wide:140() any	1	freeN	evidence	98817	803
+COST	/tmp/m67/out/wide.in	wide:140() any	1	freeN	replay	75087306	1
+COST	/tmp/m67/out/wide.in	wide:140() any	1	whole	evidence	406022	833
+COST	/tmp/m67/out/wide.in	wide:140() any	1	whole	replay	73061932	1
+COST	/tmp/m67/out/wide.in	wide:160() any	1	guardsClash	first	327618	5
+COST	/tmp/m67/out/wide.in	wide:160() any	1	guardsClash	search	430073	1
+COST	/tmp/m67/out/wide.in	wide:160() any	1	guardsClash	evidence	319182	5
+COST	/tmp/m67/out/wide.in	wide:160() any	1	guardsClash	replay	294954	1
+COST	/tmp/m67/out/wide.in	wide:160() any	1	freeN	replay	16506025	1
+COST	/tmp/m67/out/wide.in	wide:160() any	1	whole	evidence	15944218	31
+COST	/tmp/m67/out/wide.in	wide:160() any	1	whole	replay	16228011	1
+COST	/tmp/m67/out/wide.in	wide:240() any	1	guardsClash	first	369593	5
+COST	/tmp/m67/out/wide.in	wide:240() any	1	guardsClash	search	371970	1
+COST	/tmp/m67/out/wide.in	wide:240() any	1	guardsClash	evidence	384372	5
+COST	/tmp/m67/out/wide.in	wide:240() any	1	guardsClash	replay	374845	1
+COST	/tmp/m67/out/wide.in	wide:240() any	1	freeN	evidence	52694	413
+COST	/tmp/m67/out/wide.in	wide:240() any	1	freeN	replay	11391935	1
+COST	/tmp/m67/out/wide.in	wide:240() any	1	whole	evidence	434923	443
+COST	/tmp/m67/out/wide.in	wide:240() any	1	whole	replay	11860152	1
+COST	/tmp/m67/out/wide.in	wide:260() any	1	guardsClash	first	224498	33
+COST	/tmp/m67/out/wide.in	wide:260() any	1	guardsClash	search	672836	1
+COST	/tmp/m67/out/wide.in	wide:260() any	1	guardsClash	evidence	227926	33
+COST	/tmp/m67/out/wide.in	wide:260() any	1	guardsClash	replay	3870956	1
+COST	/tmp/m67/out/wide.in	wide:260() any	1	freeN	evidence	72867	659
+COST	/tmp/m67/out/wide.in	wide:260() any	1	freeN	replay	20286426	1
+COST	/tmp/m67/out/wide.in	wide:260() any	1	whole	evidence	299924	717
+COST	/tmp/m67/out/wide.in	wide:260() any	1	whole	replay	24753219	1
+COST	/tmp/m67/out/wide.in	wide:320() any	1	guardsClash	first	289382	19
+COST	/tmp/m67/out/wide.in	wide:320() any	1	guardsClash	search	305169	1
+COST	/tmp/m67/out/wide.in	wide:320() any	1	guardsClash	evidence	266489	19
+COST	/tmp/m67/out/wide.in	wide:320() any	1	guardsClash	replay	2458938	1
+COST	/tmp/m67/out/wide.in	wide:320() any	1	freeN	replay	34457387	1
+COST	/tmp/m67/out/wide.in	wide:320() any	1	whole	evidence	36367821	45
+COST	/tmp/m67/out/wide.in	wide:320() any	1	whole	replay	39767323	1
+COST	/tmp/m67/out/wide.in	wide:340() any	1	guardsClash	first	273539	5
+COST	/tmp/m67/out/wide.in	wide:340() any	1	guardsClash	search	299982	1
+COST	/tmp/m67/out/wide.in	wide:340() any	1	guardsClash	evidence	307397	5
+COST	/tmp/m67/out/wide.in	wide:340() any	1	guardsClash	replay	1094553	1
+COST	/tmp/m67/out/wide.in	wide:340() any	1	freeN	evidence	95290	803
+COST	/tmp/m67/out/wide.in	wide:340() any	1	freeN	replay	37898438	1
+COST	/tmp/m67/out/wide.in	wide:340() any	1	whole	evidence	392913	833
+COST	/tmp/m67/out/wide.in	wide:340() any	1	whole	replay	37776053	1
+COST	/tmp/m67/out/wide.in	wide:360() any	1	guardsClash	first	233962	19
+COST	/tmp/m67/out/wide.in	wide:360() any	1	guardsClash	search	187416	1
+COST	/tmp/m67/out/wide.in	wide:360() any	1	guardsClash	evidence	196342	19
+COST	/tmp/m67/out/wide.in	wide:360() any	1	guardsClash	replay	182575	1
+COST	/tmp/m67/out/wide.in	wide:360() any	1	freeN	evidence	40292	413
+COST	/tmp/m67/out/wide.in	wide:360() any	1	freeN	replay	3678410	1
+COST	/tmp/m67/out/wide.in	wide:360() any	1	whole	evidence	229556	457
+COST	/tmp/m67/out/wide.in	wide:360() any	1	whole	replay	3905393	1
+COST	/tmp/m67/out/wide.in	wide:380() any	1	guardsClash	first	245431	5
+COST	/tmp/m67/out/wide.in	wide:380() any	1	guardsClash	search	245875	1
+COST	/tmp/m67/out/wide.in	wide:380() any	1	guardsClash	evidence	241088	5
+COST	/tmp/m67/out/wide.in	wide:380() any	1	guardsClash	replay	250113	1
+COST	/tmp/m67/out/wide.in	wide:380() any	1	freeN	evidence	71478	803
+COST	/tmp/m67/out/wide.in	wide:380() any	1	freeN	replay	8361033	1
+COST	/tmp/m67/out/wide.in	wide:380() any	1	whole	evidence	304253	833
+COST	/tmp/m67/out/wide.in	wide:380() any	1	whole	replay	8405767	1
+COST	/tmp/m67/out/wide.in	wide:420() any	1	guardsClash	first	126217	19
+COST	/tmp/m67/out/wide.in	wide:420() any	1	guardsClash	search	140321	1
+COST	/tmp/m67/out/wide.in	wide:420() any	1	guardsClash	evidence	126029	19
+COST	/tmp/m67/out/wide.in	wide:420() any	1	guardsClash	replay	3001312	1
+COST	/tmp/m67/out/wide.in	wide:420() any	1	freeN	replay	19741513	1
+COST	/tmp/m67/out/wide.in	wide:420() any	1	whole	evidence	19120561	45
+COST	/tmp/m67/out/wide.in	wide:420() any	1	whole	replay	21960822	1
+COST	/tmp/m67/out/wide.in	wide:440() any	1	guardsClash	first	119158	5
+COST	/tmp/m67/out/wide.in	wide:440() any	1	guardsClash	search	122238	1
+COST	/tmp/m67/out/wide.in	wide:440() any	1	guardsClash	evidence	116586	5
+COST	/tmp/m67/out/wide.in	wide:440() any	1	guardsClash	replay	2130733	1
+COST	/tmp/m67/out/wide.in	wide:440() any	1	freeN	replay	24348137	1
+COST	/tmp/m67/out/wide.in	wide:440() any	1	whole	evidence	25433490	31
+COST	/tmp/m67/out/wide.in	wide:440() any	1	whole	replay	28669380	1
+COST	/tmp/m67/out/wide.in	wide:460() any	1	guardsClash	first	188044	19
+COST	/tmp/m67/out/wide.in	wide:460() any	1	guardsClash	search	191682	1
+COST	/tmp/m67/out/wide.in	wide:460() any	1	guardsClash	evidence	188984	19
+COST	/tmp/m67/out/wide.in	wide:460() any	1	guardsClash	replay	1927513	1
+COST	/tmp/m67/out/wide.in	wide:460() any	1	freeN	replay	6941685	1
+COST	/tmp/m67/out/wide.in	wide:460() any	1	whole	evidence	6995111	45
+COST	/tmp/m67/out/wide.in	wide:460() any	1	whole	replay	8821500	1
+COST	/tmp/m67/out/wide.in	wide:480() any	1	guardsClash	first	113796	5
+COST	/tmp/m67/out/wide.in	wide:480() any	1	guardsClash	search	111762	1
+COST	/tmp/m67/out/wide.in	wide:480() any	1	guardsClash	evidence	116464	5
+COST	/tmp/m67/out/wide.in	wide:480() any	1	guardsClash	replay	2452319	1
+COST	/tmp/m67/out/wide.in	wide:480() any	1	freeN	replay	8519915	1
+COST	/tmp/m67/out/wide.in	wide:480() any	1	whole	evidence	8565552	31
+COST	/tmp/m67/out/wide.in	wide:480() any	1	whole	replay	11171784	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	guardsClash	search	151395	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	guardsClash	evidence	133914	19
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	guardsClash	replay	141070	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	freeN	evidence	27569	311
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	freeN	replay	457411	1
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	whole	evidence	237178	355
+COST	/tmp/m67/out/equalities.in	equalities:200() any	1	whole	replay	930780	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	guardsClash	first	303799	5
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	guardsClash	search	306934	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	guardsClash	evidence	349450	5
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	guardsClash	replay	298624	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	freeN	evidence	30905	413
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	freeN	replay	229908	1
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	whole	evidence	348855	443
+COST	/tmp/m67/out/equalities.in	equalities:350() any	1	whole	replay	572696	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	guardsClash	first	167051	19
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	guardsClash	search	189341	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	guardsClash	evidence	148744	19
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	guardsClash	replay	781198	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	freeN	evidence	28534	311
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	freeN	replay	495709	1
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	whole	evidence	172886	355
+COST	/tmp/m67/out/equalities.in	equalities:400() any	1	whole	replay	1296351	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	1	guardsClash	search	947235	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	1	guardsClash	evidence	234083	75
+COST	/tmp/m67/out/equalities.in	equalities:950() any	1	guardsClash	replay	6065519	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	1	freeN	replay	4250141	1
+COST	/tmp/m67/out/equalities.in	equalities:950() any	1	whole	evidence	4490218	101
+COST	/tmp/m67/out/equalities.in	equalities:950() any	1	whole	replay	10167855	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	guardsClash	first	65798	5
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	guardsClash	search	64162	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	guardsClash	evidence	64217	5
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	guardsClash	replay	65314	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	freeN	evidence	26938	311
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	freeN	replay	372480	1
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	whole	evidence	95310	341
+COST	/tmp/m67/out/permuted.in	narrow:33-rot() any	1	whole	replay	474607	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	guardsClash	first	20643	5
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	guardsClash	search	21396	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	guardsClash	evidence	20493	5
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	guardsClash	replay	21057	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	freeN	evidence	13076	149
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	freeN	replay	14760	1
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	whole	evidence	35660	179
+COST	/tmp/m67/out/permuted.in	narrow:133-rot() any	1	whole	replay	37471	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	guardsClash	first	44722	19
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	guardsClash	search	44677	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	guardsClash	evidence	43553	19
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	guardsClash	replay	45302	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	freeN	evidence	22166	223
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	freeN	replay	240832	1
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	whole	evidence	87005	267
+COST	/tmp/m67/out/permuted.in	narrow:166-unk() any	1	whole	replay	302726	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	guardsClash	first	108432	5
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	guardsClash	search	109945	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	guardsClash	evidence	107317	5
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	guardsClash	replay	125278	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	freeN	evidence	44244	413
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	freeN	replay	3877383	1
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	whole	evidence	149037	443
+COST	/tmp/m67/out/permuted.in	wide:0-rev() any	1	whole	replay	3963044	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	guardsClash	first	345729	5
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	guardsClash	search	343564	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	guardsClash	evidence	335138	5
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	guardsClash	replay	21568840	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	freeN	evidence	64030	529
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	freeN	replay	15609739	1
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	whole	evidence	392786	559
+COST	/tmp/m67/out/permuted.in	wide:33-rot() any	1	whole	replay	38703009	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	guardsClash	first	183598	5
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	guardsClash	search	183913	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	guardsClash	evidence	182929	5
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	guardsClash	replay	3591709	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	freeN	evidence	63358	659
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	freeN	replay	6895237	1
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	whole	evidence	234965	689
+COST	/tmp/m67/out/permuted.in	wide:66-unk() any	1	whole	replay	10098996	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	guardsClash	first	136919	5
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	guardsClash	search	143474	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	guardsClash	evidence	134764	5
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	guardsClash	replay	278880	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	freeN	evidence	51718	529
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	freeN	replay	5027236	1
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	whole	evidence	185743	559
+COST	/tmp/m67/out/permuted.in	wide:100-rev() any	1	whole	replay	5464242	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	guardsClash	first	113531	19
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	guardsClash	search	114468	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	guardsClash	evidence	110558	19
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	guardsClash	replay	1459800	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	freeN	evidence	44819	413
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	freeN	replay	3750052	1
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	whole	evidence	175003	457
+COST	/tmp/m67/out/permuted.in	wide:133-rot() any	1	whole	replay	6657982	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	guardsClash	first	242633	47
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	guardsClash	search	1168752	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	guardsClash	evidence	228469	33
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	guardsClash	replay	8065414	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	freeN	replay	5521674	1
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	whole	evidence	6140866	59
+COST	/tmp/m67/out/permuted.in	equalities:133-rot() any	1	whole	replay	13527320	1
