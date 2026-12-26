@@ -187,6 +187,22 @@ FORCES: Final = module("CA99.Force", "Agda.Primitive") + """open Agda.Primitive
 primitive
   primForce : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) → (∀ x → B x) → B x
 """
+# The same where a search of the text has to know Agda's rules: private, in a module of its own, two in one block, and on one line.
+HIDDEN: Final = module("CA99.Hidden", "Agda.Primitive", "Agda.Builtin.Equality") + """open Agda.Primitive
+open Agda.Builtin.Equality
+private
+  module Inner where
+    primitive primForce : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) → (∀ x → B x) → B x
+              primForceLemma : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) (f : ∀ x → B x) → primForce x f ≡ f x
+"""
+SPOKEN: Final = module("CA99.Spoken", "Agda.Builtin.String") + """open Agda.Builtin.String
+-- primitive primForce : a comment, and so is what follows
+{- primitive
+     primForce : {A : Set} → A → A
+   {-# BUILTIN FROMNAT number #-} -}
+spoken : String
+spoken = "primitive primForce {-# BUILTIN FROMNAT number #-}"
+"""
 BINDS: Final = module("CA99.Literal", "Kics.Base") + """number : {A : Set} → A → A
 number x = x
 {-# BUILTIN FROMNAT number #-}
@@ -249,6 +265,11 @@ MUTANTS: Final[tuple[Mutant, ...]] = (
     Mutant("core declares primForce itself", adding({"Force": FORCES}, root("Force")), 1, ("CA99.Force declares the primitive primForce itself " + boundary("CA99.Force"),)),
     Mutant("core reaches a module that declares it", adding({"Force": FORCES, "Proof": ["CA99.Force"]}, core("Force"), root("Proof")), 1,
            ("CA99.Force declares the primitive primForce itself " + boundary("CA99.Proof", "CA99.Force"),)),
+    Mutant("core declares two primitives in a private module, and on the keyword's line", adding({"Hidden": HIDDEN}, root("Hidden")), 1,
+           ("CA99.Hidden declares the primitive primForce itself", "CA99.Hidden declares the primitive primForceLemma itself")),
+    Mutant("core binds a builtin in a pragma over three lines", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}", "{-#\n  BUILTIN FROMNAT\n  number #-}")}, root("Literal")), 1,
+           ("CA99.Literal binds the builtin FROMNAT itself",)),
+    Mutant("twin: the words in comments and a string", adding({"Spoken": SPOKEN}, root("Spoken")), 0),
     Mutant("support declares primForce itself", adding({"Force": FORCES}, support("Force")), 1, ("CA99.Force declares the primitive primForce itself",)),
     Mutant("core binds a builtin itself", adding({"Literal": BINDS}, root("Literal")), 1, ("CA99.Literal binds the builtin FROMNAT itself",)),
     Mutant("twin: the same function without the binding", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}\n", "")}, root("Literal")), 0),

@@ -38,7 +38,7 @@ Tim approved it on 26 December, from section 8 of the report: an audited module,
 | Requirement | Met by | Checked by |
 | --- | --- | --- |
 | Agda's account decides, not a search of the text | `agda/caf2/src/Reader.hs` prints what a module's own interface binds (`iBuiltin`): lines `binding`, each a `primitive` or a `builtin` | It compiles for each compiler of CAF2 |
-| A finding, by the module's name, in either class and wherever it lies below a root | `breaches` in `agda/caf3/src/Collect.hs`, and in `agda/caf2/src/Roots.hs` for the older tool | Five new cases of `agda/caf3/mutants.py`, one a twin; one new case of `agda/caf2/src/SelfTest.hs` |
+| A finding, by the module's name, in either class and wherever it lies below a root | `breaches` in `agda/caf3/src/Collect.hs`, and in `agda/caf2/src/Roots.hs` for the older tool | Eight new cases of `agda/caf3/mutants.py`, two of them twins: also two primitives in a private inner module, a pragma over three lines, and the words in comments and a string; one new case of `agda/caf2/src/SelfTest.hs` |
 | Agda's own modules may bind theirs | The rule is for the project's modules only | The whole study passes |
 
 **Rejected: a search of the sources for `primitive` and `BUILTIN`.** It would need Agda's rules for comments and layout, which the gate doesn't have. **Rejected: a list of permitted primitives.** No module needs one. A list can come when one does, with a review.
