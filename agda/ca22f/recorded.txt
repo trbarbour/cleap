@@ -1,0 +1,20 @@
+compared: 8480 requests, by first and last rows and by the list
+  out of order: 1156
+  in order, but the list with the failed and halted rows isn't: 1923
+  without a success: 3284
+  the results are in order and the rows aren't: 629
+  the rows are in order and the results aren't: 298
+noticed: comparing only ends side by side, at 190 requests, and only first rows, at 616
+refused: 10 malformed requests
+what one request enters: rows made as first or last ones (edge, one for each position), pairs compared and positions
+looked at (less?), and all functions of the solver that lists completions (CA15A.Solve, CA13H.Enumerate); for the list its
+positions looked at and the same solver
+request | successful ends | test: positions made | looked at | solver | list: positions looked at | solver
+14 keys, the first 2 drawn in a row | 2 | 2 | 1 | 0 | 159744 | 12327
+14 keys, the first 8 drawn in a row | 8 | 56 | 28 | 0 | 212160 | 16500
+64 keys, the first 16 drawn in a row | 16 | 240 | 120 | 0 | not run
+256 keys, the first 16 drawn in a row | 16 | 240 | 120 | 0 | not run
+14 keys, the first 8 drawn in a full tree | 256 | 3586 | 1793 | 0 | 212993 | 23040
+14 keys, the last 8 drawn in a full tree | 256 | 2 | 1 | 0 | 322 | 627
+64 keys, the first 8 drawn in a full tree | 256 | 3586 | 1793 | 0 | not run
+64 keys, the last 8 drawn in a full tree | 256 | 2 | 1 | 0 | not run
