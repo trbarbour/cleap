@@ -1,4 +1,4 @@
-import Audit.InventoryAll
+import Audit.Inventory
 import Audit.Load
 import Cleap.Meta.Ext
 
