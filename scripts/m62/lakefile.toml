@@ -1,0 +1,16 @@
+# Step M62 (doc/TASK-LEAN-AFTER-692.md): the choice between two searches on many requests, outside the build. `run.sh` says how to use it.
+name = "M62Measure"
+defaultTargets = ["m62"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m62"
+root = "Measure"

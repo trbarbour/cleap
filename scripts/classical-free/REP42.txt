@@ -1,0 +1,4 @@
+# Step REP42 (doc/TASK-LEAN-AFTER-692.md): a result demanded again, and a piece run again.
+Cleap/Bridge/REP42State.lean
+Cleap/Bridge/REP42Uses.lean
+Cleap/Tests/REP42Twice.lean
