@@ -374,7 +374,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, clients, generator, collision, routes]
+        part: [modules, studies1, studies2, studies3, clients, generator, collision, routes]
     steps:
       - uses: actions/checkout@v7
         with:
