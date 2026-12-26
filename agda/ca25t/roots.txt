@@ -1,0 +1,4 @@
+clients/CA25T/Opening.agda
+clients/CA25T/Compared.agda
+clients/CA25T/Right.agda
+clients/CA25T/Controls.agda
