@@ -39,12 +39,15 @@ Tim approved it on 26 December, from the report's proposal P1: if an audited mod
 
 | Requirement | Met by | Checked by |
 | --- | --- | --- |
-| Agda's own account of the tokens decides, also for definitions that it drops | `tokensOf` in `agda/caf2/src/Reader.hs`, `uses` in `agda/caf2/src/Tokens.hs` | All 40 cases of `agda/caf10/trial.py kinds`, through the real collector: 20 borrowers refused with the right line, 20 twins accepted |
+| Agda's own account of the tokens decides, also for definitions that it drops | `tokensOf` in `agda/caf2/src/Reader.hs`, `uses` in `agda/caf2/src/Tokens.hs` | 40 cases of `agda/caf10/trial.py kinds`, through the real collector: 20 borrowers refused with the right line, 20 twins accepted |
+| A `let` without `in`, in a `do` within a `with … in`, hides nothing (the gap of the report's section 7; `doc/TASK-AGDA-CA24.md`, CAF11) | `uses` matches the brackets. Agda's parser refuses a `do`, `λ` or `let` in a `with` outside brackets | A control of `trial.py kinds` with its twin; three unit tests |
+| Nested forms, overloaded numbers, comments and names aren't mistaken for a use | The same | Five more controls of `trial.py kinds`, all accepted |
 | A literal that needs no builtin is no finding | The number of a fixity and the text of a warning are left out | A twin in `agda/caf3/mutants.py`, which Agda accepts with nothing imported; two unit tests |
 | A finding in either class, wherever the module lies below a root | `borrowed` in `agda/caf2/src/Interfaces.hs`, now for both signs, used by the collector of CAF3 and by CAF2's tool | Four new cases of `mutants.py`, two of them twins; the older ones expect both findings |
-| No silent pass if the tokens are missing or aren't those of the source | The reader stops if a source with text has no token, or if a number or a text can't be one. Then there is no evidence, and so no verdict | Four unit tests of `uses` in `agda/caf2/src/SelfTest.hs`. The first condition has no test: Agda always keeps the tokens |
+| No silent pass if the tokens are missing or aren't those of the source | The reader stops if a source with text has no token, if a number or a text can't be one, or if a bracket has no partner. Then there is no evidence, and so no verdict | Seven unit tests of `uses` in `agda/caf2/src/SelfTest.hs`. The first condition has no test: Agda always keeps the tokens |
 | The same in CI's two jobs | Each job applies the rule | One new case of `agda/caf8/trial.py` |
-| Nothing in the study is refused | | The audit of the whole study |
+| Nothing in the study is refused | | The audit of the whole study. 384 of its 694 modules write such a token |
+| The audit's time | The reader opens each interface already | Reading the 694 modules and Agda's own took 19.1 to 20.7 s before and 19.4 to 21.8 s after, three runs each |
 
 **Both findings for one number.** A borrower in a kept definition breaks both rules, and the audit says both: one names the module, the other the line.
 

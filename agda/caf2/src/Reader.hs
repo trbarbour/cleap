@@ -93,6 +93,7 @@ tokensOf i
       Number  -> Just Tokens.Number
       String  -> Just Tokens.String
       Keyword -> Just Tokens.Keyword
+      Symbol  -> Just Tokens.Symbol
       _       -> Nothing
     -- The place and the line of the text that is left. Places count characters, from 1.
     go _ _ _ [] = []

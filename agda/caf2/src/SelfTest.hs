@@ -105,6 +105,9 @@ tokenTests =
       , ("a character and a text", [s "'\"'", s "\"'\""], Right [(0, Character), (1, Text)])
       , ("quote and quoteTerm", [k "quote", k "quoteTerm", k "unquote"], Right [(0, Quote), (1, QuoteTerm)])
       , ("with … in for two values, with a let in the first", map k ["with", "let", "in", "in", "in"], Right [(3, WithIn), (4, WithIn)])
+      , ("a let without in, in a do within the brackets of a with", [k "with", y "(", k "do", k "let", y ")", k "in"], Right [(5, WithIn)])
+      , ("the same in two brackets, and a let with its in beside it", [k "with", y "{{", k "do", k "let", y "(", k "let", k "in", y ")", y "}", y "}", k "in"], Right [(10, WithIn)])
+      , ("a let around a bracket that has a with", [k "let", y "(", k "with", y ")", k "in"], Right [])
       , ("let … in below a with that has no in", map k ["with", "let", "in"], Right [])
       , ("the number of a fixity, and the one after it", [k "infixl", n "6", n "7", k "infix", n "-1", k "infixr", n "2.5"], Right [(2, Natural)])
       , ("the text of a warning, and the one after it", [k "WARNING_ON_USAGE", s "\"t\"", s "\"u\"", k "WARNING_ON_IMPORT", s "\"v\""], Right [(2, Text)])
@@ -113,8 +116,8 @@ tokenTests =
   , let got = uses (number tokens)
   ] ++
   [ expect ("tokens: a " ++ show kind ++ " that is " ++ show text) (either (const True) (const False) (uses (number [(kind, text)]))) "accepted"
-  | (kind, text) <- [(Number, "x3"), (Number, ""), (String, "t\""), (String, "")] ]
-  where n = (,) Number; s = (,) String; k = (,) Keyword
+  | (kind, text) <- [(Number, "x3"), (Number, ""), (String, "t\""), (String, ""), (Symbol, "("), (Symbol, ")"), (Symbol, "{{")] ]
+  where n = (,) Number; s = (,) String; k = (,) Keyword; y = (,) Symbol
         number ts = [(i, a, b) | (i, (a, b)) <- zip [0 :: Int ..] ts]
 
 -- | rootTests <tools> <scratch directory>

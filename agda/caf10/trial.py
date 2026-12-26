@@ -240,6 +240,32 @@ def placed(k: Kind, place: str) -> str:
 
 
 @dataclass(frozen=True)
+class Control:
+    """A borrower, or a correct module, that is easy to misjudge."""
+    name: str
+    helper: str                 # Agda's module that H imports
+    text: str                   # of B
+    imports: str                # what B imports, by the evidence
+    finding: str = ""           # what the audit says of B, if B borrows
+
+
+STEPS: Final = "data One : Set where\n  one : One\n_>>=_ : One → (One → One) → One\none >>= f = f one\n"
+DO: Final = "private\n  f : One → One\n  f x with (do\n    let y = x\n    z ← y\n    z) in e\n  ... | one = one\n"
+CONTROLS: Final = (
+    Control("a let without in, in a do within a with … in", "Agda.Builtin.Equality", STEPS + DO, "Agda.Primitive", "writes `with … in` in line 12, and nothing that it imports binds the builtin EQUALITY"),
+    Control("the same, with the import", "Agda.Builtin.Equality", "import Agda.Builtin.Equality\n" + STEPS + DO, "Agda.Builtin.Equality Agda.Primitive"),
+    Control("with without in, and later a do that has a let with in and one without", "Agda.Builtin.Equality",
+            STEPS + "f : One → One\nf x with x\n... | one = do\n  let y = one\n  z ← let w = y in w\n  (let v = z in v)\n", "Agda.Primitive"),
+    Control("a let with in, within a with without in", "Agda.Builtin.Equality", STEPS + "f : One → One\nf x with (let y = x in ((y)))\n... | one = one\n", "Agda.Primitive"),
+    Control("comments, names, the number of a fixity, and the text of a warning", "Agda.Builtin.Nat",
+            BOX + "-- 3 'c' \"t\" quote\n{- with x in 1.5 -}\nx3 : One → One → One\nx3 one one = one\ninfixl 6 _+1_\n_+1_ : One → One → One\n_+1_ = x3\n{-# WARNING_ON_USAGE x3 \"it has 1 value\" #-}\n", "Agda.Primitive"),
+    Control("a number of a type of its own, by FromNat", "Agda.Builtin.FromNat",
+            "open import Agda.Builtin.FromNat\nopen import Agda.Builtin.Unit\ndata One : Set where\n  one : One\ninstance\n  n : Number One\n  n = record { Constraint = λ _ → ⊤ ; fromNat = λ _ → one }\nx : One\nx = 3\n", "Agda.Builtin.FromNat Agda.Builtin.Unit Agda.Primitive"),
+    Control("a plain number, beside a module that brings FromNat", "Agda.Builtin.FromNat", f"open import Agda.Builtin.Nat\n{BOX}private\n  b = box {{x = 3}}\nx : Nat\nx = 3\n", "Agda.Builtin.Nat Agda.Primitive"),
+)
+
+
+@dataclass(frozen=True)
 class Seen:
     helped: str         # Agda's error if the helper comes first
     bare: str           # if it comes last
@@ -283,8 +309,18 @@ def kinds() -> int:
         for ok, text in pool.map(one, enumerate(jobs)):
             good += ok
             print(("ok      " if ok else "FAILED  ") + text, flush=True)
-    print(f"{good} of {len(jobs)} as expected")
-    return 0 if good == len(jobs) else 1
+        def control(x: tuple[int, Control]) -> tuple[bool, str]:
+            n, c = x
+            s = borrow(t, Path(tmp) / f"control{n}", c.text, c.helper)
+            borrows = bool(c.finding)
+            wanted = Seen("", NOTHING if borrows else "", f"imports {c.imports}" + (f"; {c.finding}" if borrows else ""), False, borrows, borrows)
+            return s == wanted, row(c.name, s) + ("" if s == wanted else f"\n        expected {wanted}")
+        for ok, text in pool.map(control, enumerate(CONTROLS)):
+            good += ok
+            print(("ok      " if ok else "FAILED  ") + text, flush=True)
+    total = len(jobs) + len(CONTROLS)
+    print(f"{good} of {total} as expected")
+    return 0 if good == total else 1
 
 
 def row(name: str, s: Seen) -> str:

@@ -38,4 +38,11 @@ ok      with … in, public: after passes, before [NoBindingForBuiltin]; evidenc
 ok      with … in, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Equality Agda.Primitive; seen by: none
 ok      with … in, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; writes `with … in` in line 9, and nothing that it imports binds the builtin EQUALITY; seen by: tokens, by itself
 ok      with … in, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Equality Agda.Primitive; seen by: none
-40 of 40 as expected
+ok      a let without in, in a do within a with … in: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; writes `with … in` in line 12, and nothing that it imports binds the builtin EQUALITY; seen by: tokens, by itself
+ok      the same, with the import: after passes, before passes; evidence: imports Agda.Builtin.Equality Agda.Primitive; seen by: none
+ok      with without in, and later a do that has a let with in and one without: after passes, before passes; evidence: imports Agda.Primitive; seen by: none
+ok      a let with in, within a with without in: after passes, before passes; evidence: imports Agda.Primitive; seen by: none
+ok      comments, names, the number of a fixity, and the text of a warning: after passes, before passes; evidence: imports Agda.Primitive; seen by: none
+ok      a number of a type of its own, by FromNat: after passes, before passes; evidence: imports Agda.Builtin.FromNat Agda.Builtin.Unit Agda.Primitive; seen by: none
+ok      a plain number, beside a module that brings FromNat: after passes, before passes; evidence: imports Agda.Builtin.Nat Agda.Primitive; seen by: none
+47 of 47 as expected

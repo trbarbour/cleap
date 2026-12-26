@@ -61,6 +61,6 @@ kept i = Tokens.uses [(Range.from r, k, text r) | (r, a) <- toList (iHighlightin
     m = iTopLevelModuleName i
     definitions = _sigDefinitions (iSignature i)
     text r = Text.unpack (Text.take (fromIntegral (Range.to r - Range.from r)) (Text.drop (fromIntegral (Range.from r) - 1) (iSource i)))
-    kind a = case a of { Number -> Just Tokens.Number; String -> Just Tokens.String; Keyword -> Just Tokens.Keyword; _ -> Nothing }
+    kind a = case a of { Number -> Just Tokens.Number; String -> Just Tokens.String; Keyword -> Just Tokens.Keyword; Symbol -> Just Tokens.Symbol; _ -> Nothing }
     home :: QName -> String
     home q = let NameId _ n = nameId (qnameName q) in show n

@@ -2,7 +2,7 @@
 
 26 December 2026 · Base `ebae456` · Brief: CAF10 in `doc/TASK-AGDA-CA23.md` ([PR 813](https://github.com/trbarbour/cleap/pull/813)) · [Trace](../trace/CAF10.md)
 
-> **Afterwards, 26 December:** Tim approved P1, and the audit has the check of tokens ([trace](../trace/CAF10.md#the-check-of-tokens-in-the-audit-26-december-a-change-of-its-own)). Building it showed a mistake in this study's list: the number in `infixl 6 _and_` and the text in a `WARNING_ON_USAGE` pragma need no builtin, but the study's check counted them. It would have refused a correct module that has a fixity and doesn't import the type of numbers. The study has no such module, so the results below stand. Only the count of 427 modules in section 4 includes such literals. `trial.py` now uses the audit's rules, and the evidence in `kinds.txt` shows its findings.
+> **Afterwards, 26 December:** Tim approved P1, and the audit has the check of tokens ([trace](../trace/CAF10.md#the-check-of-tokens-in-the-audit-26-december-a-change-of-its-own)). Building it showed a mistake in this study's list: the number in `infixl 6 _and_` and the text in a `WARNING_ON_USAGE` pragma need no builtin, but the study's check counted them. It would have refused a correct module that has a fixity and doesn't import the type of numbers. The study has no such module, so the results below stand. Only the count of 427 modules in section 4 includes such literals; without them it is 384. The gap with a `let` in a `do` (section 7) is closed: Agda's grammar allows a `do` in the expressions of a `with` only within brackets, so the check matches the brackets. `trial.py` now uses the audit's rules, and the evidence in `kinds.txt` shows its findings, with seven new controls.
 
 ## 1. Results
 
@@ -96,7 +96,7 @@ What the checks cover:
 
 - Borrowing proves nothing false. The builtin is Agda's own, and Agda checks the module. What suffers is the evidence about imports.
 - The list of seven ways comes from reading Agda's source for uses of a builtin that no name in the program leads to. A new pin needs a new look.
-- A `let` without `in` inside a `do` can hide the `in` of a `with` around it from the check of tokens.
+- *(Closed, see the note at the top.)* A `let` without `in` inside a `do` can hide the `in` of a `with` around it from the check of tokens.
 - The check of tokens relies on Agda's record of them, which its own highlighting uses. It doesn't read the sources itself.
 
 ## 8. Replay
