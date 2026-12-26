@@ -40,3 +40,9 @@ All have 8 rounds, 2,000 simplex steps in both parts together, and 1,000 lines o
 - **The early stop pays** if `sound` saves 5% or more of the time on a set at the recommended allowance, and loses no answer against `never` in total over the sets.
 - **The recommended allowance** is 100 if it loses no answer against 1,000 on any set with the recommended policy, and otherwise 1,000.
 - **The recommended policy** is dominance if it has at least as many exclusions as `append` on each set, at 60 facts.
+
+## Changes after this was fixed
+
+A trial run of five ways showed that `sound` can lose answers after all: with 100 divisors for both parts it had 337 points on `thousands`, and `never` 362. What the first part saves goes
+to the second, whose cuts then take the places of better facts. So **the finder got a second way to share the allowance, one for each part** (`50+50` and `500+500`), where the theorem holds for
+every allowance, and these ways were added for dominance. The sets, the other ways, the limits, the measures and the rules haven't changed.

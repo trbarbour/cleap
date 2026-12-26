@@ -11,7 +11,8 @@ no divisor can change anything (`stuck`).
 
 * `divisors`, `walk`: the cuts, one at a time, paid for before they are made, with a test for stopping. `walk_paid`: what was paid is what was made.
 * `Left`: why a divisor wasn't tried. **Exhausted** is the allowance, **skipped** is the early stop. A stop of the search has that beside its own reason.
-* `stuck_add`: where the search is stuck, a cut changes no fact and no line. `find_early`: **the early stop loses no answer**.
+* `stuck_add`: where the search is stuck, a cut changes no fact and no line. `find_early`: **the early stop loses no answer**, if the allowance is enough or if
+  each part has one of its own. With one small allowance for both it can (`M63Tests.saved`).
 * `find_whole`: if no divisor was left out, this is step M51's finder: the same reply, evidence, work and state.
 * `rounds_good`, `rounds_live`, `rounds_archive`, `find_divisors`: the evidence is whole, and each of the limits holds by itself.
 * `find_keeps`: an answer of the first part, which is step M30's search, stays as it is.
@@ -81,8 +82,10 @@ inductive Early where
 
 structure Limits extends M51Retire.Limits where
   evict := false
-  /-- Divisors tried, in all rounds and both parts of the search. -/
+  /-- Divisors tried, in all rounds of the first part, and with what is left of them in the second. -/
   divisors : Nat := 1000
+  /-- Or an allowance of its own for the second part, whatever the first one left. -/
+  second : Option Nat := none
   early : Early := .sound
 
 /-- **No cut can change the facts or the lines from here on**: there is no room for a line, or none for a fact while none ever leaves. -/
@@ -170,10 +173,13 @@ variable (n gs)
 def first (lim : Limits) : Done (Reply n gs) M30Bound.State :=
   opening n gs lim.facts (lim.early.test₁ lim.facts) lim.rounds lim.pivots lim.divisors none (M46Allow.initial gs)
 
-/-- The second part. It has the simplex steps that the first one didn't take, and the divisors that it left. -/
+/-- The divisors for the second part. -/
+def given (lim : Limits) : Nat := lim.second.getD (first n gs lim).divisors
+
+/-- The second part. It has the simplex steps that the first one didn't take. -/
 def after (lim : Limits) : Done (M51Retire.Found n gs) State :=
   let used := lim.pivots - (first n gs lim).pivots
-  rounds n gs lim.toLimits (lim.early.test lim.toLimits) lim.rounds (lim.pivots - used) (first n gs lim).divisors none (initial gs)
+  rounds n gs lim.toLimits (lim.early.test lim.toLimits) lim.rounds (lim.pivots - used) (given n gs lim) none (initial gs)
 
 structure Used extends Work where
   divisors : Nat
@@ -185,7 +191,7 @@ def find (lim : Limits) : Found n gs × Used × Option (Done (M51Retire.Found n 
   match d.found with
   | .stopped _ =>
     let e := after n gs lim
-    (conclude e, ⟨⟨(lim.rounds - d.rounds) + (lim.rounds - e.rounds), lim.pivots - e.pivots, e.last.facts.length⟩, lim.divisors - e.divisors⟩, some e)
+    (conclude e, ⟨⟨(lim.rounds - d.rounds) + (lim.rounds - e.rounds), lim.pivots - e.pivots, e.last.facts.length⟩, (lim.divisors - d.divisors) + (given n gs lim - e.divisors)⟩, some e)
   | r => (.whole (.replied r), ⟨⟨lim.rounds - d.rounds, lim.pivots - d.pivots, d.last.facts.length⟩, lim.divisors - d.divisors⟩, none)
 
 end Finder
@@ -1040,52 +1046,108 @@ def answer₁ : Reply n gs → Option (Reply n gs)
   | .stopped _ => none
   | r => some r
 
-/-- **The early stop loses no answer of the first part**, if the allowance is enough, and it never pays for more. -/
-theorem opening_early : ∀ (k fuel a b : Nat) (l m : Option Left) (st st' : M30Bound.State), core st = core st' → a ≤ b →
-    (opening n gs limit never k fuel a l st).left = none →
+theorem length_kept (ps : List (Int × Src)) (d : Row → Nat) (st : M30Bound.State) (h : limit ≤ st.facts.length) :
+    limit ≤ (st.add n gs limit ps d).facts.length := by
+  unfold M30Bound.State.add
+  dsimp only
+  split
+  · exact h
+  · split
+    · exact h
+    · exact h
+
+/-- The list of facts gets no shorter before the cuts. -/
+theorem before_length {fuel : Nat} {st st' : M30Bound.State} {f : Nat} (h : limit ≤ st.facts.length)
+    (e : M46Allow.before n gs limit fuel st = .go st' f) : limit ≤ st'.facts.length := by
+  have hb : ∀ (js : List Nat) (fuel : Nat) (t : Tab) (st : M30Bound.State), limit ≤ st.facts.length → ∀ {st' f},
+      M30Bound.bounds n gs limit js fuel t st = (.inr st', f) → limit ≤ st'.facts.length := by
+    intro js
+    induction js with
+    | nil => intro _ _ _ h _ _ e; cases e; exact h
+    | cons j js ih =>
+      intro fuel t st h st' f e
+      unfold M30Bound.bounds at e
+      dsimp only at e
+      split at e
+      · cases e
+      · split at e
+        · cases e
+        · exact ih _ _ _ h e
+      · split at e
+        · cases e
+        · exact ih _ _ _ (length_kept _ _ _ h) e
+  unfold M46Allow.before at e
+  split at e
+  · cases e
+  · cases e
+  · split at e
+    · cases e
+    · split at e
+      · cases e
+      · rename_i hx; cases e; exact hb _ _ _ _ h hx
+
+/-- **The early stop loses no answer of the first part, with any allowance.** Where the allowance is enough, it also leaves at least as much of it. -/
+theorem opening_early : ∀ (k fuel a b : Nat) (l m : Option Left) (st st' : M30Bound.State), core st = core st' →
+    Ahead (decide (limit ≤ st.facts.length)) a b (opening n gs limit never k fuel a l st).left →
     let d := opening n gs limit never k fuel a l st
     let e := opening n gs limit (fun st => decide (limit ≤ st.facts.length)) k fuel b m st'
-    answer₁ d.found = answer₁ e.found ∧ d.rounds = e.rounds ∧ d.pivots = e.pivots ∧ core d.last = core e.last ∧ d.divisors ≤ e.divisors
-  | 0, _, _, _, _, _, _, _, e, h, _ => ⟨rfl, rfl, rfl, e, h⟩
-  | k + 1, fuel, a, b, l, m, st, st', e, hab, h => by
+    answer₁ d.found = answer₁ e.found ∧ d.rounds = e.rounds ∧ d.pivots = e.pivots ∧ core d.last = core e.last ∧
+      (a ≤ b → d.left = none → d.divisors ≤ e.divisors)
+  | 0, _, _, _, _, _, _, _, e, _ => ⟨rfl, rfl, rfl, e, fun h _ => h⟩
+  | k + 1, fuel, a, b, l, m, st, st', e, h => by
     have h2 : st'.facts = st.facts := (congrArg Prod.snd e).symm
     have hb := before_near (n := n) (gs := gs) (limit := limit) (fuel := fuel) e
+    have hk := fun s f => before_length (n := n) (gs := gs) (limit := limit) (fuel := fuel) (st := st) (st' := s) (f := f)
     unfold opening at h ⊢
     rw [h2]
-    generalize M46Allow.before n gs limit fuel st = x at h hb ⊢
+    generalize M46Allow.before n gs limit fuel st = x at h hb hk ⊢
     generalize M46Allow.before n gs limit fuel st' = y at hb ⊢
     cases x with
     | done r f =>
       cases y with
       | go => exact hb.elim
-      | done => obtain ⟨rfl, rfl⟩ := hb; exact ⟨rfl, rfl, rfl, e, hab⟩
+      | done => obtain ⟨rfl, rfl⟩ := hb; exact ⟨rfl, rfl, rfl, e, fun h _ => h⟩
     | go s f =>
       cases y with
       | done => exact hb.elim
       | go s' f' =>
         obtain ⟨hc, rfl⟩ := hb
+        have hk := fun h => hk s f h rfl
         dsimp only at h ⊢
-        have hn : (walk never (M46Allow.keep n gs limit) st.facts a s).2.2 = none := by
-          split at h
-          · exact (or_none h).2
-          · exact (or_none (opening_none h)).2
-        have hw := (walk_early (opening_idle (limit := limit) (n := n) (gs := gs)) st.facts a b s s' hc (.inr (.inr ⟨hab, hn⟩))).1
-        have hl : (walk never (M46Allow.keep n gs limit) st.facts a s).2.1 ≤
-            (walk (fun st : M30Bound.State => decide (limit ≤ st.facts.length)) (M46Allow.keep n gs limit) st.facts b s').2.1 := by
+        have hn : ∀ {o : Prop} [Decidable o] {x y : Done (Reply n gs) M30Bound.State} {w : Option Left}, (if o then x else y).left = none →
+            (x.left = none → w = none) → (y.left = none → w = none) → w = none := fun h f g => by
+            split at h <;> first | exact f h | exact g h
+        have hw := walk_early (opening_idle (limit := limit) (n := n) (gs := gs)) st.facts a b s s' hc (by
+          rcases h with h | h | ⟨h, g⟩
+          · exact .inl (decide_eq_true (hk (of_decide_eq_true h)))
+          · exact .inr (.inl h)
+          · exact .inr (.inr ⟨h, hn g (fun h => (or_none h).2) fun h => (or_none (opening_none h)).2⟩))
+        have hl : a ≤ b → (walk never (M46Allow.keep n gs limit) st.facts a s).2.2 = none → (walk never (M46Allow.keep n gs limit) st.facts a s).2.1 ≤
+            (walk (fun st : M30Bound.State => decide (limit ≤ st.facts.length)) (M46Allow.keep n gs limit) st.facts b s').2.1 := fun hab hn => by
           have h1 := (walk_cuts (stop := never) (f := M46Allow.keep n gs limit) st.facts a s).2 hn
           have h2 := (walk_cuts (stop := fun st : M30Bound.State => decide (limit ≤ st.facts.length)) (f := M46Allow.keep n gs limit) st.facts b s').1
           omega
-        clear hn
-        generalize walk never (M46Allow.keep n gs limit) st.facts a s = x at h hw hl ⊢
+        have hs' := walk_keeps (stop := never) (f := M46Allow.keep n gs limit) (P := fun st => limit ≤ st.facts.length)
+          (fun st c h => length_kept c.1 (fun _ => c.2) st h) st.facts a s
+        generalize walk never (M46Allow.keep n gs limit) st.facts a s = x at h hw hl hs' ⊢
         generalize walk (fun st : M30Bound.State => decide (limit ≤ st.facts.length)) (M46Allow.keep n gs limit) st.facts b s' = y at hw hl ⊢
+        obtain ⟨hw, g2⟩ := hw
         have h4 : y.1.facts = x.1.facts := (congrArg Prod.snd hw).symm
         rw [h4]
         by_cases hs : x.1.facts.length = st.facts.length
         · rw [ite_eq_left hs, ite_eq_left hs]
-          exact ⟨rfl, rfl, rfl, e, hl⟩
+          exact ⟨rfl, rfl, rfl, e, fun hab h => hl hab (or_none h).2⟩
         · rw [ite_eq_right hs] at h ⊢
           rw [ite_eq_right hs]
-          exact opening_early k f _ _ _ _ _ _ hw hl h
+          have ih := opening_early k f x.2.1 y.2.1 (l <|> x.2.2) (m <|> y.2.2) x.1 y.1 hw (by
+            rcases g2 with g2 | ⟨_, g2 | ⟨hn, g2, _⟩⟩
+            · exact .inl g2
+            · exact .inr (.inl g2)
+            · rcases h with h | h | ⟨_, h⟩
+              · exact .inl (decide_eq_true (hs' (hk (of_decide_eq_true h))))
+              · exact absurd h hn
+              · exact .inr (.inr ⟨g2, h⟩))
+          exact ⟨ih.1, ih.2.1, ih.2.2.1, ih.2.2.2.1, fun hab h => ih.2.2.2.2 (hl hab (or_none (opening_none h)).2) h⟩
 
 end Opening
 
@@ -1095,9 +1157,19 @@ section Agreement
 
 variable {lim : Limits} {n : Nat} {gs : List Con}
 
-/-- **The allowance is one for both parts.** -/
-theorem find_divisors : (after n gs lim).divisors ≤ (first n gs lim).divisors ∧ (first n gs lim).divisors ≤ lim.divisors :=
-  ⟨rounds_divisors .., opening_divisors ..⟩
+/-- **The divisors never pass their limit**: the one for both parts, or the two together. -/
+theorem find_divisors : (find n gs lim).2.1.divisors ≤ lim.divisors + lim.second.getD 0 := by
+  have h1 : (first n gs lim).divisors ≤ lim.divisors := opening_divisors ..
+  have h2 : given n gs lim ≤ (first n gs lim).divisors + lim.second.getD 0 := by
+    unfold given
+    cases lim.second with
+    | none => exact Nat.le_refl _
+    | some => exact Nat.le_add_left _ _
+  unfold find
+  dsimp only
+  split
+  · dsimp only; omega
+  · dsimp only; omega
 
 theorem first_whole (h : (first n gs lim).left = none) :
     ((first n gs lim).found, (⟨lim.rounds - (first n gs lim).rounds, lim.pivots - (first n gs lim).pivots, (first n gs lim).last.facts.length⟩ : Work)) =
@@ -1147,35 +1219,43 @@ theorem answer_conclude (d : Done (M51Retire.Found n gs) State) : (conclude d).a
     | archive => rfl
     | replied r => cases r <;> rfl
 
-/-- **The early stop loses no answer.** Where the allowance is enough without it, the search with it has the same exclusion or point, with the same evidence,
-or it stops as well, after as many rounds and simplex steps. -/
-theorem find_early (h : lim.early = .sound) (h₁ : (first n gs { lim with early := .never }).left = none)
-    (h₂ : (after n gs { lim with early := .never }).left = none) :
+/-- **The early stop loses no answer** where the allowance is enough without it, or where the second part has an allowance of its own, however small. The search
+has the same exclusion or point then, with the same evidence, or it stops as well, after as many rounds and simplex steps. **The condition is needed**: with one
+small allowance for both parts, the divisors that the first part saves go to the second, and that can lose an answer (`M63Tests.saved`). -/
+theorem find_early (h : lim.early = .sound) (hs : lim.second.isSome = true ∨
+      (first n gs { lim with early := .never }).left = none ∧ (after n gs { lim with early := .never }).left = none) :
     (find n gs lim).1.answer = (find n gs { lim with early := .never }).1.answer ∧
       (find n gs lim).2.1.toWork = (find n gs { lim with early := .never }).2.1.toWork := by
-  obtain ⟨l, dv, e⟩ := lim
+  obtain ⟨l, dv, sc, e⟩ := lim
   cases h
-  obtain ⟨g1, g2, g3, g4, g5⟩ := opening_early (n := n) (gs := gs) (limit := l.facts) l.rounds l.pivots dv dv none none (M46Allow.initial gs) _ rfl (Nat.le_refl _) h₁
-  have ga : Alike (after n gs ⟨l, dv, .never⟩) (after n gs ⟨l, dv, .sound⟩) := by
+  obtain ⟨g1, g2, g3, g4, g5⟩ := opening_early (n := n) (gs := gs) (limit := l.facts) l.rounds l.pivots dv dv none none (M46Allow.initial gs) _ rfl
+    (.inr (.inl rfl))
+  have ga : Alike (after n gs ⟨l, dv, sc, .never⟩) (after n gs ⟨l, dv, sc, .sound⟩) := by
     unfold after
     dsimp only
-    have : (first n gs ⟨l, dv, .never⟩).pivots = (first n gs ⟨l, dv, .sound⟩).pivots := g3
+    have : (first n gs ⟨l, dv, sc, .never⟩).pivots = (first n gs ⟨l, dv, sc, .sound⟩).pivots := g3
     rw [this]
-    refine rounds_early _ _ _ _ _ _ _ _ rfl (.inr (.inr ⟨g5, ?_⟩))
-    rw [← this]
-    exact h₂
+    refine rounds_early _ _ _ _ _ _ _ _ rfl ?_
+    cases sc with
+    | some => exact .inr (.inl rfl)
+    | none =>
+      rcases hs with hs | ⟨h₁, h₂⟩
+      · cases hs
+      · refine .inr (.inr ⟨g5 (Nat.le_refl _) h₁, ?_⟩)
+        rw [← this]
+        exact h₂
   obtain ⟨a1, a2, a3, a4⟩ := ga
-  have a4 : (after n gs ⟨l, dv, .never⟩).last.facts = (after n gs ⟨l, dv, .sound⟩).last.facts :=
+  have a4 : (after n gs ⟨l, dv, sc, .never⟩).last.facts = (after n gs ⟨l, dv, sc, .sound⟩).last.facts :=
     (congrArg State.facts a4 : (bare _).facts = (bare _).facts)
-  replace g1 : answer₁ (first n gs ⟨l, dv, .never⟩).found = answer₁ (first n gs ⟨l, dv, .sound⟩).found := g1
-  replace g2 : (first n gs ⟨l, dv, .never⟩).rounds = (first n gs ⟨l, dv, .sound⟩).rounds := g2
-  replace g3 : (first n gs ⟨l, dv, .never⟩).pivots = (first n gs ⟨l, dv, .sound⟩).pivots := g3
-  replace g4 : (first n gs ⟨l, dv, .never⟩).last.facts = (first n gs ⟨l, dv, .sound⟩).last.facts := congrArg Prod.snd g4
+  replace g1 : answer₁ (first n gs ⟨l, dv, sc, .never⟩).found = answer₁ (first n gs ⟨l, dv, sc, .sound⟩).found := g1
+  replace g2 : (first n gs ⟨l, dv, sc, .never⟩).rounds = (first n gs ⟨l, dv, sc, .sound⟩).rounds := g2
+  replace g3 : (first n gs ⟨l, dv, sc, .never⟩).pivots = (first n gs ⟨l, dv, sc, .sound⟩).pivots := g3
+  replace g4 : (first n gs ⟨l, dv, sc, .never⟩).last.facts = (first n gs ⟨l, dv, sc, .sound⟩).last.facts := congrArg Prod.snd g4
   unfold find
   dsimp only
   rw [g2, g3, g4, a2, a3, a4]
-  generalize (first n gs ⟨l, dv, .never⟩).found = x at g1 ⊢
-  generalize (first n gs ⟨l, dv, .sound⟩).found = y at g1 ⊢
+  generalize (first n gs ⟨l, dv, sc, .never⟩).found = x at g1 ⊢
+  generalize (first n gs ⟨l, dv, sc, .sound⟩).found = y at g1 ⊢
   cases x <;> cases y <;> first
     | exact ⟨(answer_conclude _).trans (a1.symm.trans (answer_conclude _).symm), rfl⟩
     | (cases g1; exact ⟨rfl, rfl⟩)

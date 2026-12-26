@@ -22,6 +22,7 @@ for facts in 60 30; do
     for divisors in 100 1000; do ways+=" $policy.$facts.$divisors.never $policy.$facts.$divisors.sound"; done
   done
   for divisors in 100 1000; do ways+=" dominance.$facts.$divisors.copied"; done
+  for divisors in 50+50 500+500; do ways+=" dominance.$facts.$divisors.never dominance.$facts.$divisors.sound"; done
   ways+=" both.$facts.1000.sound"
 done
 for set in open m33 m45 parts scaled tens thousands; do

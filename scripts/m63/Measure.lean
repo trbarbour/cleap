@@ -7,7 +7,7 @@ import Cleap.Bridge.M63Joined
 
 `m63 FILE POLICY FACTS DIVISORS EARLY [PIVOTS]` runs the finder of `M63Joined` on each request of FILE, on the rows that Lean builds from the original term, with
 8 rounds, 2,000 simplex steps and 1,000 lines of archive. POLICY is `append` (no fact ever leaves), `dominance`, or `both` (with eviction). EARLY is `never`,
-`sound` or `copied`. `m63 FILE POLICY FACTS any` runs step M51's finder, which has no limit for divisors. The files have the form of `scripts/m30/cases.py`.
+`sound` or `copied`. DIVISORS is one allowance for both parts of the search, or one for each, as in `500+500`. `m63 FILE POLICY FACTS any` runs step M51's finder, which has no limit for divisors. The files have the form of `scripts/m30/cases.py`.
 
 A line of the output: the name, the value, the reply, rounds, simplex steps, divisors (or `-`), microseconds, then of the state at the end the active facts, the most
 there were, the lines of the archive, the facts that came, those that a new one pushed out and the evicted ones (or `-`), then why the first divisor of the second
@@ -128,7 +128,7 @@ def run (way : Way) (r : Request) : IO Unit := do
 end M63Measure
 
 def main (args : List String) : IO Unit := do
-  let file :: policy :: facts :: divisors :: more := args | throw (.userError "m63 FILE append|dominance|both FACTS DIVISORS|any EARLY [PIVOTS]")
+  let file :: policy :: facts :: divisors :: more := args | throw (.userError "m63 FILE append|dominance|both FACTS DIVISORS|DIVISORS+DIVISORS|any EARLY [PIVOTS]")
   let facts ← IO.ofExcept (M63Measure.number facts)
   let pivots ← match more with
     | [_, p] => IO.ofExcept (M63Measure.number p)
@@ -141,12 +141,14 @@ def main (args : List String) : IO Unit := do
   let way : M63Measure.Way ← match divisors, more with
     | "any", [] => pure (.m51 base)
     | d, early :: _ => do
-      let divisors ← IO.ofExcept (M63Measure.number d)
+      let (divisors, second) ← IO.ofExcept (match d.splitOn "+" with
+        | [a, b] => do return (← M63Measure.number a, some (← M63Measure.number b))
+        | _ => do return (← M63Measure.number d, none))
       let early : M63Joined.Early ← match early with
         | "never" => pure .never
         | "sound" => pure .sound
         | "copied" => pure .copied
         | _ => throw (IO.userError s!"not an early stop: {early}")
-      pure (.m63 { toLimits := base, divisors, early })
+      pure (.m63 { toLimits := base, divisors, second, early })
     | _, _ => throw (.userError "say when to stop early")
   for r in ← M63Measure.requests file do M63Measure.run way r
