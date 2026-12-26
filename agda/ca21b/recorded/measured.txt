@@ -1,0 +1,11 @@
+load | client | transitions, with those made again | median ms (least to most) | allocated MB | most live MB | most live between two pages, KB
+4,096 equal answers, 100 on a page | never puts it away | 8203 | 6 (5 to 7) | 6 | 0.96 | 977
+4,096 equal answers, 100 on a page | after each page | 254483 | 47 (47 to 47) | 120 | 1.01 | 104
+4,096 equal answers, 100 on a page | after every 8th page | 40738 | 12 (11 to 12) | 21 | 0.98 | 977
+4,096 equal answers, 100 on a page | after each page, root held | 254483 | 42 (41 to 44) | 93 | 1.14 | 520
+4,096 equal answers, 100 on a page | asks for all again, leaves out the old | 254483 | 49 (47 to 52) | 129 | 0.99 | 106
+a gap of 2^15 transitions, 1,000 on a page | never puts it away | 32781 | 18 (18 to 19) | 16 | 5.02 | 5041
+a gap of 2^15 transitions, 1,000 on a page | after each page | 560781 | 203 (202 to 205) | 292 | 4.96 | 85
+a gap of 2^15 transitions, 1,000 on a page | after every 8th page | 112781 | 46 (43 to 47) | 57 | 4.97 | 5041
+a gap of 2^15 transitions, 1,000 on a page | after each page, root held | 560781 | 183 (181 to 185) | 212 | 6.06 | 3468
+a gap of 2^15 transitions, 1,000 on a page | asks for all again, leaves out the old | 560781 | 200 (198 to 203) | 296 | 5.01 | 85
