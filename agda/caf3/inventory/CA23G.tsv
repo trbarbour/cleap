@@ -1,0 +1,11 @@
+# Step CA23G. ../gate.py explains the kinds.
+driver	ca23g/Main.agda	--cubical-compatible	CA23G.Program as a program; what ca23g/run.py compares, counts and measures
+library	ca23g/ca23g.agda-lib	name: cleap-agda-ca23g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23G/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA23G/Cursor.agda	--safe --cubical-compatible
+support-root	clients/CA23G/Program.agda	--safe --cubical-compatible	answers requests with the search, CA19B's solver, the reader and two controls; what ca23g/run.py compares, counts and measures when compiled
+core-root	clients/CA23G/Reader.agda	--safe --cubical-compatible
+core-root	clients/CA23G/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA23G/Reversed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23G/SolverFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

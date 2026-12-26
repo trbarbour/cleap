@@ -1,0 +1,17 @@
+live MB, the most that a collection found
+payment | page | **arithmetic**, status | CA20M's client, status | unpruned, one after the other, rule | reference, status
+61 ways: 121, 120, 60; 180 | none | 0.05 | 0.05 | 0.05 | 0.64
+61 ways: 121, 120, 60; 180 | first | 0.05 | 1.95 | 0.09 | 0.65
+61 ways: 121, 120, 60; 180 | middle | 0.05 | 1.95 | 0.09 | 0.65
+61 ways: 121, 120, 60; 180 | all | 0.05 | 2.22 | 0.09 | 0.63
+61 ways, less fuel: 121, 120, 60; 100 | first | 0.05 | 2.00 | 0.09 | 0.43
+61 ways, less fuel: 121, 120, 60; 100 | all | 0.05 | 1.88 | 0.09 | 0.43
+highest: 241, 120, 60; 180 | first | 0.05 | 0.49 | 0.05 | 0.55
+highest: 241, 120, 60; 180 | all | 0.05 | 0.43 | 0.10 | 0.55
+too high: 242, 120, 60; 180 | first | 0.05 | 0.34 | 0.10 | 0.54
+below the fee: 0, 120, 60; 180 | first | 0.05 | 0.34 | 0.09 | 0.52
+the fee alone: 1, 120, 60; 180 | first | 0.05 | 0.76 | 0.09 | 0.51
+6,001 ways: 12001, 12000, 6000; 18000 | first | 0.05 | - | - | -
+6,001 ways: 12001, 12000, 6000; 18000 | all | 0.04 | - | - | -
+the highest of 24,001: 24001, 12000, 6000; 18000 | first | 0.05 | - | - | -
+the highest of 24,001: 24001, 12000, 6000; 18000 | all | 0.05 | - | - | -

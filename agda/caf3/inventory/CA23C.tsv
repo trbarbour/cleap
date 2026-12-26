@@ -1,0 +1,8 @@
+# Step CA23C. ../gate.py explains the kinds.
+core-root	clients/CA23C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23C/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA23C/Origins.agda	--safe --cubical-compatible
+core-root	clients/CA23C/Trace.agda	--safe --cubical-compatible
+refused	test/refused/CA23C/ValuesOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23C/WithoutEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23C/WithoutTimes.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -27,6 +27,20 @@ Tim sets direction and decides production adoption, public contracts, solver def
 
 ## Review checkpoint
 
+[Review after #754](REVIEW-LEAN-AFTER-754.md) · [Eighteen briefs](TASK-LEAN-AFTER-754.md) · [Inspected main at #766](https://github.com/trbarbour/cleap/tree/ebae456899639f7dd39a180768dd92b1036548c9)
+
+**Tim approved M48 option A on 26 December 2026.** The existing entries authorise claims. Allow supplied derivations using exact integer bound tightening. Keep totality for value exclusions. No automatic discovery. Preserve [#809](https://github.com/trbarbour/cleap/pull/809) for the record and [#783](https://github.com/trbarbour/cleap/pull/783) for implementation. Preserve [#808](https://github.com/trbarbour/cleap/pull/808) on Curie's Principle. Check symmetry of the answer relation separately from preservation of models.
+
+**Twelve independent starts.** Prioritise M74–76 and REP53–55. Keep M68, M70, M72 and M73 with existing owners. M72 and M73 now have their inputs. M81–83 and REP58–60 require landed inputs listed in the briefs. Recheck the [pending heads](REVIEW-LEAN-AFTER-754.md#evidence-and-status), including final CI and batch membership.
+
+- Hold M65 reader adoption pending regression and observable equality checks. Measure M67's smaller case search directly. M50 supports a binary checking trial. M63 and M66 cover separate resources. Treat reconstructed hidden numbers as examples unless determined by visible inputs.
+- REP46 proves 226 tests sufficient for five fields. REP45's 397 is minimal within a narrower family. Check REP47 for four-field necessity. The [six-field candidate](NOTE-REP53.md) gives 1,099 by computation only. REP60 should check the different-environment counterexample. Waiting mass, nonempty paths and witnesses require distinct evidence.
+- Keep the integration changes in #805 and #806 with their owners. Claude merges this review. Follow current queue rules.
+
+<details>
+<summary>Historical checkpoint at #746, superseded by the decisions and assignments above</summary>
+
+
 [Lean review after #726](REVIEW-LEAN-AFTER-726.md) · [Sixteen briefs](TASK-LEAN-AFTER-726.md) · [Inspected main at #746](https://github.com/trbarbour/cleap/tree/cf83846ae29528ce7e2e739ab03a8aba67974fe8)
 
 **Twelve independent starts** from this revision. Prioritise M65, M66, M69, REP46, REP48 and REP49. Preserve outstanding owners, including M50, M56, M58 and M62. The [review table](REVIEW-LEAN-AFTER-726.md#evidence-and-status) pins eleven open reports. Check their final changes and CI before relying on them.
@@ -36,7 +50,11 @@ Tim sets direction and decides production adoption, public contracts, solver def
 - **REP46–50.** REP43 changes the test universe. Its 18 tests for three fields and 57 for four use complete tails. Earlier minima of 23 and 84 were within narrower families. The [five-field candidate](REVIEW-LEAN-AFTER-726.md#a-candidate-that-can-be-checked-independently) has 226 tests by independent computation. REP46 must check it in Lean. Tightness for a sufficient criterion alone does not establish unrestricted minimality. REP47 owns four-field necessity. Also study patterns, different environments under repeated use and intervals for incomplete counts.
 - **Conditional work.** M72 waits for M47, M73 for M60 and M61, REP51 for REP41, REP52 for REP42. Record a fresh landed base for each.
 
-**Tim's decision remains open.** Recommend M48 option A under existing guard and value roots if they authorise claims. It broadens accepted evidence. Recheck compatibility, including the M33 tools. No automatic search, reader or policy change is approved by this review. I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
+**[Tim approved M48 option A](DECISION-M48.md) on 26 December 2026.** Accept supplied derivations using exact integer bound tightening under the existing `guardsClash` and `valueClash` permissions. Keep totality for value exclusions. Automatic discovery remains deferred. Track implementation and M33 compatibility in [#783](https://github.com/trbarbour/cleap/pull/783).
+
+I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
+
+</details>
 
 ## Parallel work and landing
 

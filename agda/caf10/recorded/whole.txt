@@ -1,0 +1,3 @@
+together: 640 roots, 694 modules checked, passes, 777 s
+read in 19 s: 427 modules write a token that asks for a builtin; borrowed by names none, by tokens none
+each by itself: 694 modules, 694 with the same interface, byte for byte; 442 s on 4 cores, 1752 s of runs, median 1.3 s

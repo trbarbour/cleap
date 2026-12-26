@@ -20,6 +20,7 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 8. A third search can be chosen, by rounds: `CA11J.Rounds`. A session gives the next k answers within a quota | Tim's decision of 25 December on REPORT-CA14G, section 8 | `CA11J.RoundsCertified`: the certificate of the engines, for any requests; `CA11J.RoundsControls`; `test/refused/CA11J/OtherRound`; `ca11j/engines.py`, part 4 |
 | 9. The answers can be had as a stream that ends with the status: `CA11J.Streams`, with any of the three stores | Tim's decision of 25 December on the question that REPORT-CA11J left open; REPORT-CA13A, section 7 | `CA11J.StreamsCertified`; `CA11J.StreamsControls`; `test/refused/CA11J/CutUntold`; `ca11j/engines.py`, parts 1, 2 and 6 |
 | 10. The search by rounds can keep its decisions in compressed paths: `CA11J.RoundsStores`. The list stays the reference | Tim's decision of 25 December on REPORT-CA17D, section 10; `doc/REVIEW-AGDA-THROUGH-621.md`, "What to optimise", 1 | `CA11J.RoundsStoresCertified`: reply for reply the same; `CA11J.RoundsStoresControls`; `test/refused/CA11J/OtherStore`; `ca11j/engines.py`, parts 4 and 5 |
+| 11. The search by rounds reports its transitions, on either store: `CA11J.RoundsCounted`. A client can keep their sum alone and resume from it. `more` and `more-in` stay as they are | Tim's decision of 26 December on REPORT-CA22M, section 7 (PR 799); REPORT-CA20I and REPORT-CA21A for the request, REPORT-CA20J, CA21B and CA21C for the sum | `CA11J.RoundsCountedCertified`: the same replies, the same numbers on both stores, and resuming for all four pairs of stores; `CA11J.RoundsCountedControls`; `test/refused/CA11J/FromTheQuota`; `ca11j/counted.py` |
 
 ## Decisions, and what was rejected
 
@@ -72,6 +73,18 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 **`CA11J.Rounds` stays as it is, and the choice stands in a module beside it.** CA17A's theorems speak about its `Session`, and CA18A is to continue from them. With a new parameter there, both would have to change. The cost is one more name for each operation.
 
 **No plain trie for the search by rounds.** CA17D has none, and it would be for comparison only. So the choice has a type of its own, and a client can't ask for what isn't there.
+
+**The report stands beside `more`, and not in its result.** 64 files import `CA11J.Rounds` and 24 import `CA11J.RoundsStores`. A third part in the result of `more` would change each of them and the statements of CA17A to CA22M, for a number that most don't read. The cost is one more name.
+
+**CA20I's and CA21A's requests are offered as they stand.** A copy in CA11J would need their proofs again, and two definitions could drift apart. CA17D's machine is used in the same way since change 10.
+
+**Each reply has its own number, and the session has no running total.** `Session` is public, and the proofs speak of its two fields. A client adds the numbers up in one line, and `adds-up-in` says that this is right.
+
+**`counting-version` stands beside the rule.** CA20K found that a new rule makes stored numbers wrong without a sign of it. In the format of stored places (CA22B) the constant would be far from what it speaks of. No proof can say that it was raised in time. `RoundsCountedControls.version-1` has known counts, which fail when the rule changes, and says what to do then.
+
+**`resume-at` refuses nothing.** It is for the client's own number. A number from outside needs a check in bounded calls and a word for "too large", which CA22M's client has. The stored text, what it belongs to and its refusals are a change of their own.
+
+**`resume-at` is opaque.** A session is a record. In a client's `with`, Agda would take the transparent function apart and make the replay once for each field, as with `more`.
 
 **The store never switches by itself.** The review rejects a cutoff by the number of keys, since the shape of their beginnings decides the memory. The module's opening comment says where each store is better.
 
@@ -142,3 +155,6 @@ Source: `doc/TASK-AGDA-AFTER-474.md`, "Joint review after landing", and `doc/REV
 | 10 | `CA11J.RoundsStoresControls` and `test/refused/CA11J/OtherStore` | Accepted, and refused with UnequalTerms: a session with the list where one with compressed paths is due |
 | 10, a first version of the controls | A closed `its-place`, as in `CA11J.RoundsControls`, for the compressed store | Agda used up the memory on it. It is left out: `to-engine-in` keeps the source derivation for every program, and by `CA11D.Maps` there is only one such map |
 | 10 | `ca11j/engines.py` | All parts passed. 1,126 runs by rounds, half with each store, gave what an account without a search or a store expects. One request makes its 2,047 transitions once with either store. 473 and 854 bytes for each transition |
+| 11 | `CA11J.RoundsCountedCertified`, `CA11J.RoundsCountedControls` | Accepted. All statements hold for every tree, first limit, store and list of requests |
+| 11 | `test/refused/CA11J/FromTheQuota` | Refused with UnequalTerms: a client that saves its quota finds the search over, and an answer is lost |
+| 11 | `ca11j/counted.py` | 725 runs gave the answers, numbers and status of a model without a store. GHC counts as many transitions for the counted request as for `more-in` (511 and 472), and the saved ones once more for each resumption, for all four pairs of stores |
