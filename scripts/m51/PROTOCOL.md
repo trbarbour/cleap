@@ -36,3 +36,8 @@ All have 8 rounds, 2,000 simplex steps for each request, step M30's part include
 
 **The rule:** a way is recommended for a limit if it loses no exclusion against `off` with that limit. If it loses solutions, their number is reported beside it. Between two such ways the one with more
 exclusions, then with less time.
+
+## Changes after this was fixed
+
+The finder, the policy, the ways, the requests, the measures and the rule haven't changed. Before the whole run I ran `crowded` once with four of the ways, to see how long it takes. Added afterwards: the mode
+`retired` of `m51`, which counts derivations that use a retired fact, and in `summary.py` that step M30's part is compared only between ways with the same limit of facts. Its answers do depend on that limit.

@@ -13,6 +13,10 @@ A line of the output: the name, the value, the reply, rounds, simplex steps, mic
 the lines of the archive, the facts that came, those that a new one pushed out and the evicted ones (or `-`), then the lines of the derivation and the rows
 named in them, and the evidence: a derivation in the text of step M23, a point, or the reason of the stop. The state at the end is checked as the theorem
 `rounds_good` says, outside the time.
+
+`m51 FILE WAY FACTS ARCHIVE retired` has a line only for each derivation that uses a retired fact: the name, the value, how many of its lines are divided rows
+that aren't active at the end, how many of these are named by another line that isn't the last (so the end needs them only by way of another fact), and the
+derivation.
 -/
 
 open Cleap.Bridge.LeastPoint hiding Row
@@ -109,17 +113,36 @@ def run (way : Way) (r : Request) : IO Unit := do
       pure (match found with | .replied reply => showReply reply | .archive => ("stopped", "-", "archive"), w, (last.map showState).getD "-", t)
   IO.println ("\t".intercalate [r.name, (r.value.map toString).getD "any", word, toString w.rounds, toString w.pivots, toString t, state, size, text])
 
+/-- Which lines name a line. -/
+def users (D : Derivation) (i : Nat) : List Nat :=
+  D.lines.zipIdx.filterMap fun (l, j) => if (M30Bound.Rule.named l.how).contains i then some j else none
+
+def retired (lim : M51Retire.Limits) (r : Request) : IO Unit := do
+  let e := query r.unknowns r.guards
+  let (n, gs) := match r.value with
+    | some v => valueSystem .nil e (.ofNat v)
+    | none => system (numIx .nil) 0 e
+  if let (.replied (.excluded D _), _, some st) := M51Retire.find lim n gs then
+    let old := D.lines.zipIdx.filter fun (l, _) =>
+      (match l.how with | .div .. => true | .sum _ => false) && !st.facts.any (fun f => f.row = l.says)
+    let far := old.filter fun (_, i) => !(users D i).contains (D.lines.length - 1)
+    unless old.isEmpty do
+      IO.println ("\t".intercalate [r.name, (r.value.map toString).getD "any", toString old.length, toString far.length, showDerivation D])
+
 end M51Measure
 
 def main (args : List String) : IO Unit := do
-  let [file, way, facts, archive] := args | throw (.userError "m51 FILE off|dominance|evict|both|m41 FACTS ARCHIVE")
+  let file :: way :: facts :: archive :: more := args | throw (.userError "m51 FILE off|dominance|evict|both|m41 FACTS ARCHIVE [retired]")
   let facts ← IO.ofExcept (M51Measure.number facts)
   let archive ← IO.ofExcept (M51Measure.number archive)
-  let way ← match way with
+  let way : M51Measure.Way ← match way with
     | "off" => pure (.m51 { facts, archive, dominance := false, evict := false })
     | "dominance" => pure (.m51 { facts, archive, evict := false })
     | "evict" => pure (.m51 { facts, archive, dominance := false })
     | "both" => pure (.m51 { facts, archive })
     | "m41" => pure (.m41 { facts })
     | _ => throw (.userError s!"not a way: {way}")
-  for r in ← M51Measure.requests file do M51Measure.run way r
+  for r in ← M51Measure.requests file do match way, more with
+    | way, [] => M51Measure.run way r
+    | .m51 lim, ["retired"] => M51Measure.retired lim r
+    | _, _ => throw (IO.userError "not a mode")
