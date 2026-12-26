@@ -3,7 +3,7 @@
 -- Step CA20A: the status of the part that was walked is not the query's. A target that no
 -- payment reaches is refuted at the root, and the skipped search would have been cut.
 -- expect: UnequalTerms
--- because: exhausted != cut
+-- because: Kics.Runtime.exhausted != Kics.Runtime.cut
 module CA20A.WalkedStatus where
 
 open import Kics.Base
