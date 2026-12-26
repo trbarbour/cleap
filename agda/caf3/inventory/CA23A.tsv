@@ -1,0 +1,12 @@
+# Step CA23A. ../gate.py explains the kinds.
+driver	ca23a/Main.agda	--cubical-compatible	CA23A.Program as a program; what ca23a/run.py compares, counts and times
+driver	ca23a/Marked.agda	--cubical-compatible	the same with a collection after each page; what ca23a/run.py asks for the data live between two pages
+library	ca23a/ca23a.agda-lib	name: cleap-agda-ca23a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23A/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA23A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23A/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA23A/Paging.agda	--safe --cubical-compatible
+support-root	clients/CA23A/Program.agda	--safe --cubical-compatible	reads a schedule and gives its pages as a list of texts; what ca23a/run.py compares, counts and times when compiled
+refused	test/refused/CA23A/NotDoubling.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23A/QuotaSaved.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23A/ReplayCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
