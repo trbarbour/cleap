@@ -1,0 +1,9 @@
+# Step CA23Q. ../gate.py explains the kinds.
+driver	ca23q/Main.agda	--cubical-compatible	CA23Q.Program as a program; what ca23q/run.py compares, counts and measures
+library	ca23q/ca23q.agda-lib	name: cleap-agda-ca23q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23Q/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA23Q/Program.agda	--safe --cubical-compatible	answers requests with CA20F as landed, with a test for each skipped subtree or one for all, with and without the two indexes, and with the verdict alone; what ca23q/run.py compares, counts and measures when compiled
+core-root	clients/CA23Q/Right.agda	--safe --cubical-compatible
+core-root	clients/CA23Q/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA23Q/ForgetsSkips.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23Q/OneReason.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
