@@ -1,0 +1,6 @@
+clients/CA20D/Account.agda
+clients/CA20D/InPlace.agda
+clients/CA20D/Flat.agda
+clients/CA20D/Placed.agda
+clients/CA20D/Depth.agda
+clients/CA20D/Controls.agda

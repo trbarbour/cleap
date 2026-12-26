@@ -18,18 +18,13 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 - **Observable behaviour.** Keep strict depth-first search as the reference. Specify the observer before changing a representation. For an ordered reader check order, multiplicity, initial decisions, fuel and cut versus exhaustion. For a resumable reader also check subsequent requests. Two paths returning the same value can have different origins. One path leaving a bit open can have two satisfying completions. See [CA13H](NOTE-CA13H.md) and [changing a representation](ARCHITECTURE.md#changing-a-representation).
 - **Decisions reserved to Tim.** Bring back proposed production adoption, host or pin changes, changes to guarantees or audit policy, and external communication. Leave upstream drafts unsent. Keep Lean and foundations moving independently.
 
-## Checkpoint after [#691](https://github.com/trbarbour/cleap/pull/691)
+## Checkpoint at the [CA20 review](REVIEW-AGDA-CA20.md)
 
-At [3c559b9](https://github.com/trbarbour/cleap/tree/3c559b9d9bf70fd102be29a21d5521526b92607e), CA19A–L and CAF7 had landed. The [review after #653](REVIEW-AGDA-AFTER-653.md) evaluates all thirteen reports. The [CA20 and CAF8 briefs](TASK-AGDA-CA20.md#dispatch) specify fourteen independent studies based on the earlier landed tree at #675. Use the SHA in those briefs for their experiments. This table records questions to review, not claims of completion or availability.
+The [#708 baseline](https://github.com/trbarbour/cleap/tree/c48309a1e6ad5744a1ea54d5d133a3edde6903cf) includes CA20C/E and I/J/K. The [CA21 briefs](TASK-AGDA-CA21.md#dispatch) release fifteen independent studies from that exact tree. Use the current queue to determine ownership. The [previous review](REVIEW-AGDA-AFTER-653.md) explains the CA19 results behind the generated clients.
 
-| Studies | What to establish |
-| --- | --- |
-| CA20A, F, M | Combine indexed answers and direct payment status under joint demand. Separate guard support from the cost of all draws. Justify the fee query separately. |
-| CA20B–E | Share route decisions, distinguish permutations from literal enumeration order, resume stopped prefixes in place and count tagged completions with local weights. |
-| CA20G, H | Repair repeated compiled work in interrupted advances and pruned reports. Verify inner call counts under forcing and retain a deliberately broken control. Equality of results alone cannot show sharing. |
-| CA20I–K | Measure actual transitions in one pass. Test whether the first limit and spent transitions suffice for exact replay for a fixed query and transition semantics. Check origins across stores. An answer ordinal alone may replay failures. |
-| CA20L | Compare precomputing independent work with fresh searches at actual remaining budgets. The evidence so far argues against a shared cache. |
-| CAF8 | Trial isolated audit jobs with fresh evidence and exact global coverage. Keep CI unchanged pending evidence and a decision. |
+- **First priority** is a counted, restartable client. CA20I counts list transitions, J proves a minimal mark for future status observations and K proves portability for the older mark. Check the smaller mark on both stores before considering a shared operation. Changing transition semantics can invalidate a persisted mark.
+- **Answer operations** build on C's partition by fate and E's weighted tagged count. Keep total assignment order, path order, private multiplicity and distinct visible results separate.
+- **Revisit provisional work.** The review covers A/B/D/F/G/H/L/M at named PR heads. Check final revisions, especially compiled sharing controls and any measurements affected by the two repairs. CA20M covers the generated fee tree. CA21O addresses source semantics independently. Seek the outstanding CAF8 report before concluding the round. Keep the [CA20 briefs](TASK-AGDA-CA20.md) for outstanding owners. No shared session, solver, generator or CI change was approved.
 
 ## Parallel work and landing
 
