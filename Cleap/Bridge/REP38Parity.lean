@@ -13,8 +13,8 @@ changes (`Known.put`, `Known.take`). So an order whose length after the result i
 
 * **`parity_iff`**: with `n` fields that aren't in `g`, the lengths `n - 1`, `n - 3`, … decide every client, together with
   the result alone. This holds for bits in any nesting.
-* **`hit_iff`**: for four fields and nothing before the result the lengths one and two may also be mixed: for any two
-  fields `a` and `m` one of the orders `a`; `a, m`; `m, a` is enough.
+* **`mixed`**: where four or more fields are left, the lengths one and two may also be mixed: for any two fields `a` and
+  `m` one of the orders `a`; `a, m`; `m, a` is enough, beside those with three.
 -/
 
 namespace Cleap.Trace.Obs.FieldsEnv

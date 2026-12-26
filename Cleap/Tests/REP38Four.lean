@@ -4,8 +4,17 @@ import Cleap.Tests.REP32Three
 /-!
 # Cleap.Tests.REP38Four: which orders four shared fields need (step REP38)
 
-doc/TASK-LEAN-AFTER-654.md; results in doc/reports/REPORT-REP38.md. All of it holds for four bits in any nesting `c`
-(`Four c`).
+doc/TASK-LEAN-AFTER-654.md; results in doc/reports/REPORT-REP38.md. An order asks for some fields, the result, and more
+fields. Step REP29 has 108 orders for four fields that decide every client, and step REP32 left 92 of them. All of this
+holds for four bits in any nesting `c` (`Four c`).
+
+* **`decides_iff`**: exactly which families of the 108 decide every client.
+* **`least`**: 84 is the least number, and `chosen` is the one family of that size.
+* **`least_fewer`**: among the 92, 86 are enough, and no fewer.
+* `only`, `one_or_two`: the witnesses, each with one environment and two pieces that agree in all the other orders.
+  `rep_only` and `wOne_only` check them over four labels, and `Wit.move` gives the labels any names in any nesting.
+* Controls: a witness of step REP29 for three fields written again (`three_recovered`), an order for three fields that
+  the others imply (`three_dropped`), and two fields, where the rule leaves nothing out.
 -/
 
 namespace Cleap.Tests.REP38Four
@@ -439,7 +448,7 @@ def halfPairs (c : Ty) : List (Order c) := needed c ++ match Leaf.all c with
   | [k, l, m, n] => [([], [k, l]), ([], [k, m]), ([], [k, n]), ([], [l, m]), ([], [l, n]), ([], [m, n])]
   | _ => []
 
-/-- The numbers of orders: REP29's, REP32's, and those of this step. Neither of the last two is a part of the other. -/
+/-- The numbers of orders: 108 of step REP29, 92 of step REP32, and those of this step. -/
 theorem counts (h : Four c) : ((orders c).length = 108 ∧ (fewer c).length = 92) ∧ (chosen c).length = 84 ∧
     (needed c).length = 80 ∧ (halfPairs c).length = 86 :=
   shapes (M := fun c => ((orders c).length = 108 ∧ (fewer c).length = 92) ∧ (chosen c).length = 84 ∧
@@ -530,8 +539,7 @@ example : ([], [.fst .bit]) ∈ chosen (.pair .bit .bit) ∧
       ∀ o ∈ orders (.pair .bit .bit), SameOn d e e' (order o.1 o.2) ↔ o ≠ ([], [.fst .bit]) :=
   ⟨by decide +kernel, _, _, _, Cleap.Tests.REP32Three.two_fields_need.1⟩
 
-/-- **The negative control for four fields**: without the result and then three fields, or without both orders of the
-result and two fields and one of the two alone, a family doesn't decide. Here one of the 84 is left out. -/
+/-- **The negative control for four fields**: `chosen` without any one of its 84 orders doesn't decide. -/
 example {c : Ty} (h : Four c) {o : Order c} (ho : o ∈ chosen c) : ¬ Decides ((chosen c).filter fun q => !decide (q = o)) := by
   intro hd
   have hF : ∀ q ∈ (chosen c).filter fun q => !decide (q = o), q ∈ orders c := fun q hq =>
