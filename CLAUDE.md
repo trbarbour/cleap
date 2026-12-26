@@ -11,11 +11,12 @@ Four wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca21) and [CA22 briefs](doc/TASK-AGDA-CA22.md#dispatch).
-CA22A–L and CAF9A–B can start independently on #746. CA22M–P wait for
-their named landings. Preserve outstanding CA20, CA21 and CAF8 assignments.
-Claude chooses concurrency after checking ownership and capacity. Stagger
-full checks and reserve exclusive timing slots. Keep CA20G's individual landing.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca22) and [CA23 briefs](doc/TASK-AGDA-CA23.md#dispatch).
+CA23A–N and CAF10 can start independently on #766. CA23O–S wait for
+their named landings. Preserve existing assignments including CA22P,
+the audit changes and CA11J change 11. Claude chooses concurrency after
+checking capacity and ownership. Stagger full checks and reserve exclusive
+timing slots.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
