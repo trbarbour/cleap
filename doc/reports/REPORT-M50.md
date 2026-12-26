@@ -142,6 +142,8 @@ The protocol's rule holds in all four parts:
 
 `rows` meets the first three as well, and I didn't run it on step M40's points. **It needs no new check, so it is enough for a client that only wants to know that there is a result.** It can't name a refusal with a proof, and it stays inside the grammar.
 
+**P1 is adopted**, also for the finders of `#logic_neg_show`: Tim approved it on 26 December 2026, and step M50A did it (`doc/trace/M50A.md`). The text below is from before.
+
 For Tim to decide:
 
 - **P1. Where a client hands numbers to the library, check them by `numbers`.** Replace nothing: `valueAt?`, `reachOk` and their theorems stay, and the new check is proved equal to them. This is a small change in step M40's or M26's check, and doesn't touch the command by itself.

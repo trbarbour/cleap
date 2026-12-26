@@ -1,0 +1,27 @@
+measured on Intel(R) Xeon(R) Processor @ 2.30GHz: 72 requests, one warm-up and 7 rounds, every output compared, none stopped
+ms: median (range); allocated MB; live MB
+query | schedule | CA19B's solver, kept | CA23G's reader, twice | the session
+60 productive | the first answer | 11.9 (11.5 to 12.0); 1.2; 0.23 | 3.4 (3.2 to 3.4); 0.2; 0.07 | 3.4 (3.2 to 4.1); 0.2; 0.07
+60 productive | the status | 11.8 (11.4 to 12.8); 1.1; 0.23 | 12.0 (11.8 to 12.1); 1.1; 0.14 | 12.0 (11.9 to 15.0); 1.1; 0.32
+60 productive | the status, then the first answer | 11.8 (11.5 to 14.6); 1.2; 0.23 | 12.0 (11.9 to 12.6); 1.2; 0.13 | 12.1 (11.7 to 12.2); 1.2; 0.32
+60 productive | a page of 20, then the status twice | 12.4 (11.8 to 14.3); 1.8; 0.23 | 21.0 (20.8 to 21.5); 2.8; 0.14 | 12.6 (12.3 to 12.9); 1.8; 0.33
+60 productive | ten pages of 2, the status after each | 12.6 (12.4 to 12.8); 1.9; 0.24 | 58.3 (57.7 to 83.1); 9.9; 0.17 | 12.5 (12.0 to 12.8); 1.8; 0.33
+60 productive | all answers and the status | 17.2 (16.3 to 17.7); 16.7; 0.23 | 25.6 (25.1 to 26.1); 17.3; 0.19 | 17.3 (16.6 to 21.7); 16.6; 0.41
+60 refuted | the first answer | 13.2 (12.7 to 13.6); 1.8; 0.23 | 13.0 (12.9 to 13.7); 1.8; 0.14 | 13.1 (12.9 to 15.7); 1.8; 0.14
+60 refuted | the status | 11.8 (11.5 to 12.4); 1.1; 0.23 | 11.9 (11.7 to 18.8); 1.1; 0.14 | 12.0 (11.4 to 12.3); 1.1; 0.32
+60 refuted | the status, then the first answer | 13.1 (12.8 to 13.3); 1.8; 0.23 | 21.4 (21.2 to 22.3); 2.6; 0.14 | 13.1 (13.0 to 16.1); 1.8; 0.32
+60 refuted | a page of 20, then the status twice | 13.2 (12.9 to 13.6); 1.9; 0.23 | 30.0 (29.7 to 30.1); 3.6; 0.14 | 13.4 (12.9 to 13.9); 1.9; 0.14
+60 refuted | ten pages of 2, the status after each | 13.2 (13.0 to 16.0); 1.9; 0.23 | 63.5 (62.9 to 65.4); 10.5; 0.14 | 13.1 (13.0 to 17.6); 1.9; 0.14
+60 refuted | all answers and the status | 17.1 (16.1 to 20.5); 14.6; 0.23 | 25.4 (24.5 to 28.1); 15.3; 0.19 | 16.8 (16.1 to 18.5); 14.5; 0.25
+60 productive, fuel for 30 | the first answer | 11.9 (11.4 to 14.5); 1.2; 0.16 | 3.3 (3.1 to 3.3); 0.2; 0.07 | 3.2 (3.1 to 3.5); 0.2; 0.07
+60 productive, fuel for 30 | the status | 11.9 (11.3 to 12.0); 1.1; 0.15 | 4.3 (3.8 to 4.5); 0.4; 0.10 | 4.4 (3.9 to 4.4); 0.4; 0.14
+60 productive, fuel for 30 | the status, then the first answer | 11.7 (11.3 to 12.7); 1.2; 0.16 | 4.4 (4.3 to 4.4); 0.5; 0.09 | 4.4 (3.8 to 4.4); 0.5; 0.14
+60 productive, fuel for 30 | a page of 20, then the status twice | 11.9 (11.8 to 12.3); 1.8; 0.16 | 6.1 (6.0 to 6.3); 1.5; 0.10 | 4.4 (4.3 to 5.2); 1.1; 0.15
+60 productive, fuel for 30 | ten pages of 2, the status after each | 12.1 (11.8 to 12.5); 1.8; 0.16 | 15.0 (14.5 to 15.3); 3.9; 0.12 | 4.9 (4.3 to 5.2); 1.1; 0.15
+60 productive, fuel for 30 | all answers and the status | 12.4 (12.1 to 12.6); 2.1; 0.15 | 13.3 (13.1 to 13.6); 2.4; 0.14 | 12.3 (11.7 to 12.8); 2.1; 0.20
+one wide block | the first answer | 3.2 (3.1 to 3.3); 0.1; 0.05 | 3.2 (3.1 to 3.3); 0.1; 0.05 | 3.2 (2.8 to 3.3); 0.1; 0.05
+one wide block | the status | 3.2 (2.5 to 3.2); 0.1; 0.05 | 3.2 (2.8 to 3.2); 0.1; 0.05 | 3.1 (2.6 to 3.4); 0.1; 0.05
+one wide block | the status, then the first answer | 3.1 (2.6 to 3.3); 0.1; 0.07 | 3.2 (2.6 to 4.0); 0.1; 0.07 | 3.2 (3.1 to 3.3); 0.1; 0.07
+one wide block | a page of 20, then the status twice | 3.2 (3.1 to 3.4); 0.3; 0.07 | 3.2 (2.8 to 3.4); 0.3; 0.07 | 3.2 (3.1 to 3.2); 0.3; 0.07
+one wide block | ten pages of 2, the status after each | 3.2 (3.1 to 3.4); 0.3; 0.08 | 3.2 (3.1 to 3.3); 0.3; 0.07 | 3.2 (3.1 to 8.5); 0.3; 0.07
+one wide block | all answers and the status | 6.7 (5.7 to 8.1); 12.9; 0.14 | 6.7 (6.1 to 8.1); 12.8; 0.14 | 6.9 (6.1 to 8.4); 12.9; 0.19

@@ -12,7 +12,7 @@ doesn't prove that the checker returns this certificate (`first_iff` says what t
 about a request for which no certificate is at hand.
 
 * `check_of_certified`, `absent_of_status`: the statement that needs the search. A status that names a certificate says that the checker returns it.
-* `Evidence`: a certificate of the command's library, a sum with the value's equation (step M15), or a derivation with rounding (step M48).
+* `Evidence`: a certificate of the command's library, a sum with the value's equation (step M15), or a derivation with exact integer bound tightening (step M48).
 * `confirm`: the check. It reads the enabled rules, the environment, the term and the value from the request, and builds the
   rows from them. Only the evidence comes from outside.
 * `ExcludedBy`, `AbsentBy`: what `#logic_neg_confirm` states (`Cleap.Bridge.M19Confirm`).
@@ -176,7 +176,7 @@ guards and the two rows of the value's equation (step M15), and derivations of s
 inductive Evidence where
   | rule (c : libXV.Cert)
   | sum (multipliers : List Int)
-  /-- A derivation with rounding, about the guards (step M38). -/
+  /-- A derivation with exact integer bound tightening, about the guards (step M38). -/
   | guards (D : M23Round.Derivation)
   /-- One with the equation of the requested value. -/
   | value (D : M23Round.Derivation)

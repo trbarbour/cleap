@@ -23,7 +23,7 @@ main = getArgs >>= \ args -> case args of
         putStr (showReport place r)
         if null (violations r) then hPutStrLn stderr "caf2: these roots are in the compatible core" else stop 1 "a root isn't in the compatible core"
   ["selftest", evidence, verdicts, agdaPath, readerPath, pilotPath, scratch] -> do
-    results <- (++) <$> (classifierTests <$> readFile evidence <*> readFile verdicts)
+    results <- (\ a b -> tokenTests ++ a ++ b) <$> (classifierTests <$> readFile evidence <*> readFile verdicts)
                     <*> rootTests (Tools agdaPath readerPath pilotPath) (scratch </> "selftest")
     mapM_ (putStrLn . \ (name, r) -> either (\ why -> "FAILED  " ++ name ++ ": " ++ why) (const ("ok      " ++ name)) r) results
     let failed = length [() | (_, Left _) <- results]

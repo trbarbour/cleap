@@ -1,0 +1,4 @@
+# Step REP65 (doc/TASK-LEAN-AFTER-811.md): a form for constraints on bits that follows every renaming.
+Cleap/Bridge/REP65Classes.lean
+Cleap/Bridge/REP65Rename.lean
+Cleap/Tests/REP65Forms.lean

@@ -1,0 +1,55 @@
+load | store | calls | client | median ms (least to most) | allocated MB | most live MB | most live MB at a pause, and at the last
+65,535 different answers, depth first | list | 1 | keeps no answer | 113 (108 to 136) | 41.5 | 0.04 | 0.01, 0.01
+65,535 different answers, depth first | list | 1 | counted requests, answers dropped | 137 (132 to 182) | 76.7 | 6.25 | 0.01, 0.01
+65,535 different answers, depth first | list | 1 | wrong: keeps the tree | 144 (131 to 176) | 41.5 | 12.25 | 0.01, 0.01
+65,535 different answers, depth first | compressed | 1 | keeps no answer | 52 (48 to 63) | 161.1 | 0.04 | 0.01, 0.01
+65,535 different answers, depth first | compressed | 1 | counted requests, answers dropped | 96 (69 to 106) | 194.6 | 6.29 | 0.01, 0.01
+65,535 different answers, depth first | compressed | 1 | wrong: keeps the tree | 88 (74 to 119) | 161.1 | 12.50 | 0.01, 0.01
+65,535 different answers, depth first | list | 10 | keeps no answer | 120 (107 to 144) | 41.5 | 0.04 | 0.02, 0.02
+65,535 different answers, depth first | list | 10 | counted requests, answers dropped | 122 (117 to 156) | 76.7 | 0.63 | 0.02, 0.02
+65,535 different answers, depth first | list | 10 | wrong: keeps the tree | 142 (135 to 210) | 41.5 | 12.24 | 11.35, 11.35
+65,535 different answers, depth first | compressed | 10 | keeps no answer | 63 (47 to 67) | 161.1 | 0.04 | 0.04, 0.03
+65,535 different answers, depth first | compressed | 10 | counted requests, answers dropped | 66 (57 to 104) | 194.6 | 0.64 | 0.03, 0.03
+65,535 different answers, depth first | compressed | 10 | wrong: keeps the tree | 81 (78 to 102) | 161.1 | 12.50 | 11.35, 11.35
+65,535 different answers, depth first | list | 1000 | keeps no answer | 108 (105 to 144) | 42.1 | 0.04 | 0.05, 0.05
+65,535 different answers, depth first | list | 1000 | counted requests, answers dropped | 117 (113 to 152) | 77.3 | 0.04 | 0.05, 0.05
+65,535 different answers, depth first | list | 1000 | wrong: keeps the tree | 134 (129 to 180) | 42.1 | 12.26 | 12.62, 12.62
+65,535 different answers, depth first | compressed | 1000 | keeps no answer | 54 (46 to 69) | 161.6 | 0.04 | 0.05, 0.05
+65,535 different answers, depth first | compressed | 1000 | counted requests, answers dropped | 54 (53 to 79) | 195.3 | 0.04 | 0.05, 0.05
+65,535 different answers, depth first | compressed | 1000 | wrong: keeps the tree | 76 (72 to 106) | 161.6 | 12.56 | 12.62, 12.62
+65,535 different answers, cheapest first | list | 1 | keeps no answer | 177 (164 to 223) | 43.6 | 13.64 | 0.01, 0.01
+65,535 different answers, cheapest first | list | 1 | counted requests, answers dropped | 234 (181 to 259) | 78.8 | 14.09 | 0.01, 0.01
+65,535 different answers, cheapest first | list | 1 | wrong: keeps the tree | 177 (166 to 210) | 43.6 | 16.04 | 0.01, 0.01
+65,535 different answers, cheapest first | compressed | 1 | keeps no answer | 264 (226 to 312) | 163.2 | 30.51 | 0.01, 0.01
+65,535 different answers, cheapest first | compressed | 1 | counted requests, answers dropped | 293 (249 to 413) | 196.7 | 30.40 | 0.01, 0.01
+65,535 different answers, cheapest first | compressed | 1 | wrong: keeps the tree | 279 (210 to 310) | 163.2 | 32.38 | 0.01, 0.01
+65,535 different answers, cheapest first | list | 10 | keeps no answer | 192 (164 to 223) | 43.6 | 13.64 | 12.76, 2.15
+65,535 different answers, cheapest first | list | 10 | counted requests, answers dropped | 214 (180 to 245) | 78.8 | 14.08 | 12.76, 2.15
+65,535 different answers, cheapest first | list | 10 | wrong: keeps the tree | 173 (164 to 210) | 43.6 | 16.04 | 15.91, 13.16
+65,535 different answers, cheapest first | compressed | 10 | keeps no answer | 241 (229 to 349) | 163.2 | 30.33 | 27.63, 4.62
+65,535 different answers, cheapest first | compressed | 10 | counted requests, answers dropped | 261 (238 to 339) | 196.7 | 30.48 | 27.63, 4.62
+65,535 different answers, cheapest first | compressed | 10 | wrong: keeps the tree | 235 (218 to 318) | 163.2 | 32.44 | 30.77, 15.63
+65,535 different answers, cheapest first | list | 1000 | keeps no answer | 186 (163 to 216) | 44.2 | 14.08 | 14.18, 0.05
+65,535 different answers, cheapest first | list | 1000 | counted requests, answers dropped | 192 (180 to 204) | 79.4 | 14.09 | 14.18, 0.05
+65,535 different answers, cheapest first | list | 1000 | wrong: keeps the tree | 172 (161 to 212) | 44.2 | 16.18 | 16.28, 12.63
+65,535 different answers, cheapest first | compressed | 1000 | keeps no answer | 237 (227 to 312) | 163.7 | 30.62 | 30.69, 0.05
+65,535 different answers, cheapest first | compressed | 1000 | counted requests, answers dropped | 247 (241 to 295) | 197.4 | 29.98 | 30.69, 0.05
+65,535 different answers, cheapest first | compressed | 1000 | wrong: keeps the tree | 295 (207 to 336) | 163.7 | 32.66 | 32.79, 12.63
+65,535 equal answers, depth first | list | 1 | keeps no answer | 37 (28 to 40) | 30.0 | 0.04 | 0.01, 0.01
+65,535 equal answers, depth first | list | 1 | counted requests, answers dropped | 51 (42 to 57) | 53.6 | 1.57 | 0.01, 0.01
+65,535 equal answers, depth first | list | 1 | wrong: keeps the tree | 48 (36 to 52) | 30.0 | 3.65 | 0.01, 0.01
+65,535 equal answers, depth first | compressed | 1 | keeps no answer | 28 (23 to 30) | 55.1 | 0.04 | 0.01, 0.01
+65,535 equal answers, depth first | compressed | 1 | counted requests, answers dropped | 40 (30 to 43) | 77.2 | 1.57 | 0.01, 0.01
+65,535 equal answers, depth first | compressed | 1 | wrong: keeps the tree | 29 (28 to 41) | 55.1 | 3.67 | 0.01, 0.01
+65,535 equal answers, depth first | list | 10 | keeps no answer | 30 (29 to 38) | 30.0 | 0.04 | 0.03, 0.02
+65,535 equal answers, depth first | list | 10 | counted requests, answers dropped | 38 (36 to 39) | 53.6 | 0.17 | 0.03, 0.02
+65,535 equal answers, depth first | list | 10 | wrong: keeps the tree | 37 (34 to 53) | 30.0 | 3.65 | 3.33, 3.33
+65,535 equal answers, depth first | compressed | 10 | keeps no answer | 28 (24 to 30) | 55.1 | 0.04 | 0.03, 0.02
+65,535 equal answers, depth first | compressed | 10 | counted requests, answers dropped | 28 (27 to 29) | 77.2 | 0.17 | 0.03, 0.02
+65,535 equal answers, depth first | compressed | 10 | wrong: keeps the tree | 30 (27 to 39) | 55.1 | 3.67 | 3.33, 3.33
+65,535 equal answers, depth first | list | 1000 | keeps no answer | 35 (30 to 43) | 30.6 | 0.04 | 0.05, 0.05
+65,535 equal answers, depth first | list | 1000 | counted requests, answers dropped | 35 (33 to 37) | 54.2 | 0.04 | 0.05, 0.05
+65,535 equal answers, depth first | list | 1000 | wrong: keeps the tree | 51 (36 to 55) | 30.6 | 3.68 | 3.71, 3.71
+65,535 equal answers, depth first | compressed | 1000 | keeps no answer | 25 (22 to 31) | 55.7 | 0.04 | 0.05, 0.05
+65,535 equal answers, depth first | compressed | 1000 | counted requests, answers dropped | 28 (25 to 34) | 77.8 | 0.04 | 0.05, 0.05
+65,535 equal answers, depth first | compressed | 1000 | wrong: keeps the tree | 32 (27 to 42) | 55.7 | 3.68 | 3.71, 3.71

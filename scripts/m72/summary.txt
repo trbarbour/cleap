@@ -1,0 +1,99 @@
+Client requests, 216, the median of three runs
+  shown: {'today': 216, 'core': 216, 'worker': 216}
+  with one message in all arms and runs: 216
+  today                               271    3,944   20,822   total   185.4 s
+  core                                191    3,158   23,708   total   167.0 s
+  worker                            1,063    2,467   10,714   total   279.3 s
+  worker: elaborate                           2        4       13   total     0.5 s
+  worker: write the job                       4        6       11   total     1.0 s
+  worker: the process, whole                946    1,026    1,637   total   206.0 s
+  worker:   of it compiling                   2        2        2   total     0.3 s
+  worker:   of it the search                 65      142      787   total    15.5 s
+  worker:   of it the text                    0        0        1   total     0.0 s
+  worker: decode, message, statement          2        3        4   total     0.5 s
+  worker: kernel                             93    1,414    9,064   total    70.4 s
+  the worker is faster than today on 23; most: 10,108 ms, Bridge.M21Client.priced(2, 3) 3
+    of the 42 where today takes over 1 s it is faster on 23
+  the worker is faster than core on 18; most: 12,994 ms, Bridge.M21Client.priced(2, 3) 3
+    of the 32 where core takes over 1 s it is faster on 18
+
+Generated requests, 63, each in a new process
+  today: {'shown': 44, 'over': 1, 'failed': 18}
+  worker: {'shown': 63}
+  not shown by today's command: 19, and of these shown by the worker: 19
+  shown by both: 44, with the same message: 44
+  today                               605   32,035   40,499   total   363.4 s
+  worker                            1,288   17,006   20,985   total   213.2 s
+  the worker is faster on 16
+  worker: elaborate                           3        4        4   total     0.2 s
+  worker: write the job                       7        9       14   total     0.5 s
+  worker: the process, whole              1,317    3,558    4,455   total   103.7 s
+  worker:   of it compiling                   1        2        3   total     0.1 s
+  worker:   of it the search                485    2,757    3,669   total    53.2 s
+  worker:   of it the text                    0        0        0   total     0.0 s
+  worker: decode, message, statement          3        4        6   total     0.2 s
+  worker: kernel                          6,329   55,232   75,031   total   807.8 s
+   wide:4() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:4() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:8() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:21() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:50() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:94() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:116() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:116() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:140() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:163() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:202() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:310() 3 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:42-near() 5 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:8-unk() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:50-rev() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:50-rot() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:116-rev() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+   wide:116-rot() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
+
+Under Lean's default limit of 200,000 heartbeats (three processes at a time, so without times)
+  client    216 requests, today  {'shown': 216}
+  client    216 requests, core   {'shown': 216}
+  client    216 requests, worker {'shown': 216}
+  client    two different messages: 0
+  generated  63 requests, today  {'shown': 42, 'failed': 21}
+  generated  63 requests, worker {'shown': 63}
+  generated two different messages: 0
+  generated, the worker's message differs from the one without the limit: 0
+
+Controls: the fault, what came of it on a request with a result and on one without
+  garbage    malformed (the reply is malformed: the first line) | malformed (the reply is malformed: the first line)
+  empty      malformed (the reply is malformed: the first line) | malformed (the reply is malformed: the first line)
+  stale      stale (the reply is to another request) | stale (the reply is to another request)
+  truncated  truncated (the reply is truncated) | truncated (the reply is truncated)
+  checksum   malformed (the reply is malformed: the check sum) | malformed (the reply is malformed: the check sum)
+  unlisted   malformed (the reply is malformed: the constant _m72.answer isn't allowed) | malformed (the reply is malformed: the constant _m72.answer isn't allowed)
+  long       tooLong (the reply is too long: 4000256 bytes) | tooLong (the reply is too long: 4000256 bytes)
+  status     refused (status) | refused (status)
+  source     refused (status) | refused (status)
+  sleep      timeout (no reply within 3000 ms) | timeout (no reply within 3000 ms)
+  spin       timeout (no reply within 3000 ms) | timeout (no reply within 3000 ms)
+  memory     exit (the process ended with code 134 and no reply) | exit (the process ended with code 134 and no reply)
+  exit       exit (the process ended with code 3 and no reply) | exit (the process ended with code 3 and no reply)
+  abort      exit (the process ended with code 134 and no reply) | exit (the process ended with code 134 and no reply)
+  overflow   exit (the process ended with code 134 and no reply) | exit (the process ended with code 134 and no reply)
+  after them the same process gave the right message 30 times of 30
+
+Large inputs of sum2: arm, exit code of the process that asked, ms of all, what it said
+       1,000 today      0   2,378  shown; then shown  
+       1,000 worker     0   2,141  shown; then shown  
+       3,000 today      0   5,122  shown; then shown  
+       3,000 worker     0   2,640  shown; then shown  
+      10,000 today      0   2,769  failed; then shown  any 10000 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase li
+      10,000 worker     0   2,038  unread; then shown  any 10000 worker the reply can't be read here: maximum recursion depth has been reached use `set_option ma
+      30,000 today      0   2,925  failed; then shown  any 30000 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase li
+      30,000 worker     0   2,291  unread; then shown  any 30000 worker the reply can't be read here: maximum recursion depth has been reached use `set_option ma
+     100,000 today      0   2,895  failed; then shown  any 100000 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase l
+     100,000 worker     0   2,369  tooLong; then shown  any 100000 worker the reply is too long: 4000256 bytes
+   1,000,000 today      0   2,925  failed; then shown  any 1000000 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase 
+   1,000,000 worker     0   6,621  exit; then shown  any 1000000 worker the process ended with code 134 and no reply
+  10,000,000 today      0   2,891  failed; then shown  any 10000000 today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase
+  10,000,000 worker     0     921  tooLarge; then shown  any 10000000 worker a number of the request is 10000000, over the limit of 1000000
+
+A process that imports the same files and does nothing:      852      886      886   total     8.5 s
