@@ -46,7 +46,7 @@ It is right for all environments and pieces of the model. The bound counts whole
 
 ## 5. Where the number should be
 
-`scripts/rep75/search.py` asks how many orders are needed if the environment is known. It builds all pieces up to depth 3 for an environment with one to three fields, and finds the least set of orders that meets each difference it found, with those from hidden fields.
+`scripts/rep75/search.py` asks how many orders are needed if the environment is known. It builds all pieces up to depth 3 for an environment with one to three fields, with those from hidden fields. It then finds a least set of orders that tells all of them apart. The set is tried on every piece, so for these pieces the number is exact. Deeper pieces could need more.
 
 | Environments | Orders needed |
 | --- | --- |

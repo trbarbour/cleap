@@ -4,7 +4,9 @@
 A finite search, not a proof. For a small environment all pieces up to a depth are built, with the tree of each in
 each order (the model of Cleap/Bridge/REP38Model.lean). An order set decides if pieces with the same trees in it have the
 same trees in all orders. From the sets of orders in which two pieces differ, and from what `hide_iff` and `veil_iff` make
-of the pieces, the least number of orders that meets all of them is computed. Trees are compared by 64-bit hashes.
+of the pieces, a least set of orders that meets them is computed. It is then tried on all pieces, and each miss gives one
+more set to meet, until nothing is missed. So the number is exact for the pieces built. Trees are compared by 64-bit
+hashes.
 
     python3 scripts/rep75/search.py            # about 45 seconds, needs numpy
 """
@@ -105,15 +107,17 @@ def decides(col, X):
     return len(np.unique(join(col, X))) == col.shape[1]
 
 
+def difference(col, X, rng):
+    """`X` does not decide. A least set of orders in which two pieces differ, none of them in `X`."""
+    Y = list(X)
+    for y in rng.permutation(len(col)):
+        if y not in Y and not decides(col, Y + [y]):
+            Y.append(int(y))
+    return frozenset(range(len(col))) - set(Y)
+
+
 def differences(col, tries, rng):
-    out = set()
-    for _ in range(tries):
-        Y = []
-        for y in rng.permutation(len(col)):
-            if not decides(col, Y + [y]):
-                Y.append(int(y))
-        out.add(frozenset(range(len(col))) - set(Y))
-    return out
+    return {difference(col, [], rng) for _ in range(tries)} if not decides(col, []) else set()
 
 
 def own(F):
@@ -148,20 +152,35 @@ def minimal(Ds):
 
 
 def least(Ds):
-    """The least number of orders with one in each set."""
+    """A least set of orders with one in each of the sets."""
     def fits(Ds, k):
         if not Ds:
-            return True
-        return k > 0 and any(fits([D for D in Ds if x not in D], k - 1) for x in sorted(min(Ds, key=len)))
+            return []
+        if k == 0:
+            return None
+        for x in sorted(min(Ds, key=len)):
+            X = fits([D for D in Ds if x not in D], k - 1)
+            if X is not None:
+                return [x] + X
+        return None
     k = 0
-    while not fits(Ds, k):
+    while (X := fits(Ds, k)) is None:
         k += 1
-    return k
+    return X
 
 
 def cost(F, coins, depth, tries, rng):
+    """The least number of orders that decides all pieces built, and what `tables` makes of them."""
     O, col = table(F, coins, depth)
-    return least(minimal({D for c in tables(O, col, own(F)) for D in differences(c, tries, rng)}))
+    all_tables = list(tables(O, col, own(F)))
+    Ds = {D for c in all_tables for D in differences(c, tries, rng)}
+    while True:
+        X = least(minimal(Ds))
+        missed = {difference(c, X, rng) for c in all_tables if not decides(c, X)}
+        if not missed:
+            return len(X)
+        assert all(D and not D & set(X) for D in missed)
+        Ds |= missed
 
 
 def wait(j):
