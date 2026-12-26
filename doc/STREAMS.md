@@ -1,4 +1,5 @@
 # CLeaP work streams
+**Agda after CA25** · [Review](REVIEW-AGDA-CA25.md) · [Dispatch](TASK-AGDA-CA26.md#dispatch) · [Checkpoint](HANDOVER-AGDA.md#checkpoint-after-ca25). This supersedes CA24 and CA25 wherever listed. CA26A–N and CAF13 start independently on #920. [Six more](TASK-AGDA-CA26.md#after-landing) wait for named implementations. Claude chooses concurrency and preserves existing owners.
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 

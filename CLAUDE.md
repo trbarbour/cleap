@@ -1,4 +1,8 @@
 # Coordinating CLeaP
+**Agda after CA25** · [CA26 and CAF13](doc/TASK-AGDA-CA26.md#dispatch)
+supersede every CA24 and CA25 start list in these instructions and STREAMS.
+Fifteen studies start independently on #920. CA26O–T need named landings.
+Check ownership and capacity first. Keep #958 with its owner.
 
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
