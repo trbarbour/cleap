@@ -1,0 +1,2 @@
+# Join of steps REP71, REP72, REP74 and REP78 (doc/TASK-LEAN-AFTER-867.md): 6,398 orders.
+Cleap/Tests/REP78Join.lean
