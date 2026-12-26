@@ -6,11 +6,13 @@
 
 After PR 635 landed, one job of `main`'s run waited 30 minutes for the build store, until the job's limit stopped it. **GitHub's download action already handles a download that stands still: it gives up after 30 seconds without a byte, and tries five times.** I ran the action's own program on a fake clock to confirm it. So the job didn't meet a silent download. Its log fits one that **crawled**: bytes kept coming, never 30 seconds apart, and far too slowly. The action has no limit on the whole transfer.
 
-**The smallest repair is four lines in `ci.yml`**, ready as `scripts/i42/bounds.patch` and not applied. The three job steps that fetch the store get five minutes, and the build job's own download gets three. A crawling store then fails its job after 5 minutes, not 30, with a message that names the step. In the build job, the run goes on with `main`'s cache.
+**The smallest repair is four lines in `ci.yml`**, ready as `scripts/i42/bounds.patch` and not applied. The three job steps that fetch the store get five minutes, and the build job's own download gets three. A crawling store then fails its job after 5 minutes, not 30, with the step's name and the message "The action has timed out." In the build job, the run goes on with `main`'s cache.
 
 **I recommend that patch, and not yet the larger one with retries** (section 5). One download in 1,046 stalled on 25 December. Both are Tim's decision, since they change the workflow.
 
 No workflow, action or pilot file changes in this step.
+
+**Adopted since.** Tim approved the limit on 25 December. `ci.yml` has the four lines of `bounds.patch`, and the pilot tries a batch once more when the store's step ran out of time. Sections 4 and 5 describe the state before that. `retries.patch` isn't adopted.
 
 ## 2. What the record shows
 
@@ -76,9 +78,9 @@ A job stopped by its limit is `cancelled`, and so is the whole run, although `al
 | A batch (`batch_pilot.py`) | `cancelled` | `product`: the changes are blamed |
 
 - **On `main` this makes a stall visible at once.** It also stops the queue until someone runs the job again. In the event of 25 December nothing waited, and the job was run again two hours after it had stopped.
-- **In a batch the pilot would blame the changes.** It already knows the text of a refused download and would need the text of this one, `has timed out after`. That is one pattern in the integrator's file. I propose it with the patch, but haven't written it.
+- **In a batch the pilot would blame the changes.** It already knows the text of a refused download and would need the text of this one, `The action has timed out.` That is one pattern in the integrator's file. I propose it with the patch, but haven't written it.
 
-That a step out of time is a failure, and not a cancellation, I read in the source of GitHub's runner (`StepsRunner.cs`). I haven't seen it happen.
+That a step out of time is a failure, and not a cancellation, I read in the source of GitHub's runner (`CompositeActionHandler.cs`, for a step inside a composite action). I haven't seen it happen.
 
 ## 5. Two proposals
 
@@ -134,7 +136,8 @@ If stalls come back, `retries.patch` saves the rerun.
 python3 scripts/i42/action_replay.py       # section 3; fetches the action's program once; needs node; 10 s
 python3 scripts/i42/test_fetch_store.py    # sections 4 to 6; 10 s
 MYPYPATH=scripts/i42:scripts/i35:scripts/i27:scripts python3 -m mypy --strict scripts/i42/*.py
-git apply --check scripts/i42/bounds.patch scripts/i42/retries.patch
+git apply --check scripts/i42/retries.patch     # and, as bounds.patch is adopted:
+git apply --check -R scripts/i42/bounds.patch
 ```
 
 The table of all 1,056 jobs is in the project's files, `i42/downloads.tsv.gz`.
