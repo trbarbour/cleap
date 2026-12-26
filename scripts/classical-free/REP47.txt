@@ -1,0 +1,2 @@
+# Step REP47 (doc/TASK-LEAN-AFTER-726.md): a witness for each group of orders for four shared fields.
+Cleap/Tests/REP47Groups.lean

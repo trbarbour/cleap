@@ -364,7 +364,8 @@ jobs:
 
   # CA0: the Agda study, with a toolchain of its own. It reads nothing outside agda/ and shares no cache with Lake; it
   #      keeps none, since the pinned toolchain comes built from cache.nixos.org. Its parts share no result, so each has a
-  #      machine of its own; the policy's self-test holds this list to the script's.
+  #      machine of its own; the policy's self-test holds this list to the script's. The script's part `roots` is the jobs
+  #      `agda-roots` and `agda-verdict` here.
   agda:
     needs: changes
     if: needs.changes.outputs.agda == 'true'
@@ -373,29 +374,79 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, clients, generator, collision, routes, roots]
+        part: [modules, studies1, studies2, clients, generator, collision, routes]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: agda
+      - name: Install Nix
+        run: ./agda/scripts/install-nix.sh
+      - name: Check the study (${{ matrix.part }})
+        run: ./agda/scripts/check.sh ${{ matrix.part }}
+
+  # CAF3, CAF8: the audit of the study in two classes, whose longest part, Agda's own check of all that the roots reach, two
+  #      machines share. Each writes down what Agda says about its share of the roots, and the next job judges.
+  agda-roots:
+    needs: changes
+    if: needs.changes.outputs.agda == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: agda
+      - name: Install Nix
+        run: ./agda/scripts/install-nix.sh
+      - name: Collect the evidence for the roots of share ${{ matrix.share }}
+        run: python3 agda/caf3/shares.py collect ${{ matrix.share }} "$RUNNER_TEMP/roots-${{ matrix.share }}.json"
+      # `overwrite`: a job that is run again replaces what it left before.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: agda-roots-${{ matrix.share }}
+          path: ${{ runner.temp }}/roots-${{ matrix.share }}.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  # The verdict on that evidence, with the gate's other rules: the inventory, and what the change does to it. It also runs if a
+  # share has no evidence. Then it is red (no verdict), and says what is wrong with the inventory all the same.
+  agda-verdict:
+    needs: [changes, agda-roots]
+    if: ${{ !cancelled() && needs.changes.outputs.agda == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # Depth 2: HEAD is GitHub's test merge of a pull request, and HEAD^1 its base.
       - uses: actions/checkout@v7
         with:
           sparse-checkout: agda
           fetch-depth: 2
+      # Only to name the toolchain that the evidence must come from: Agda doesn't run here.
       - name: Install Nix
         run: ./agda/scripts/install-nix.sh
-      - name: Check the study (${{ matrix.part }})
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: agda-roots-*
+          path: ${{ runner.temp }}/roots
+          merge-multiple: true
+      - name: Judge the evidence of both shares
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
-        # CAF3: part `roots` compares the inventory of the study with the commit from which the whole change starts. A push
-        # can hold several commits, so that is what the branch was before it, not HEAD^1. If that commit can't be had, the
-        # part ends with 2, no verdict: run the job again, or compare by hand with a full history (REPORT-CAF5, section 6).
+        # The inventory of the study is compared with the commit from which the whole change starts. A push can hold several
+        # commits, so that is what the branch was before it, not HEAD^1. If that commit can't be had, the job ends with 2,
+        # no verdict: run it again, or compare by hand with a full history (REPORT-CAF5, section 6).
         run: |
           base=HEAD^1
           if [ "$EVENT" = push ]; then
             base=$BEFORE
             git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --quiet --no-tags --depth=1 origin "$base" || true
           fi
-          CLEAP_AGDA_BASE=$base ./agda/scripts/check.sh ${{ matrix.part }}
+          python3 agda/caf3/shares.py verdict --base "$base" "$RUNNER_TEMP/roots/roots-1.json" "$RUNNER_TEMP/roots/roots-2.json"
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:
@@ -452,7 +503,7 @@ jobs:
   # `refusal` in scripts/change_routes.py. A failed, cancelled or missing job is never green (CA0).
   all-green:
     name: all green
-    needs: [changes, build, audit, imports, self-test, agda, scripts]
+    needs: [changes, build, audit, imports, self-test, agda, agda-roots, agda-verdict, scripts]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

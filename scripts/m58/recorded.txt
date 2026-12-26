@@ -1,0 +1,683 @@
+coupled: 20000 requests
+
+== coupled: 1943 requests that step M30 leaves open
+  m51.0: {'excluded': 17, 'point': 1920, 'stopped: closed': 3, 'stopped: rounds': 3}
+    microseconds: median 576, 95% 1926, 99% 3644, most 6601, all 1453777
+    steps: median 39, 95% 160, 99% 328, most 585, all 112353
+    sums paid for: median 0, 95% 0, 99% 0, most 0, all 0
+    most active facts: median 17, 95% 26, 99% 32, most 45, all 31828
+    archive: median 25, 95% 57, 99% 104, most 204, all 49985
+    lines of the derivation: median 9, 95% 23, 99% 23, most 23, all 161
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 161 against 161
+  pairs.300: {'excluded': 17, 'point': 1920, 'stopped: closed': 3, 'stopped: rounds': 3}
+    microseconds: median 586, 95% 1981, 99% 3647, most 6736, all 1483466
+    steps: median 39, 95% 160, 99% 328, most 585, all 112353
+    sums paid for: median 28, 95% 84, 99% 140, most 224, all 74917
+    most active facts: median 17, 95% 26, 99% 32, most 45, all 31828
+    archive: median 25, 95% 57, 99% 104, most 204, all 49985
+    lines of the derivation: median 9, 95% 23, 99% 23, most 23, all 161
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 161 against 161
+  all-4.300: {'excluded': 17, 'point': 1921, 'stopped: sums': 5}
+    microseconds: median 685, 95% 1998, 99% 4213, most 13037, all 1660950
+    steps: median 45, 95% 173, 99% 380, most 1358, all 133316
+    sums paid for: median 60, 95% 120, 99% 180, most 300, all 132423
+    most active facts: median 18, 95% 32, 99% 42, most 60, all 34578
+    archive: median 28, 95% 75, 99% 125, most 287, all 59824
+    lines of the derivation: median 5, 95% 15, 99% 15, most 15, all 115
+    excluded: lost 0 [], gained 0 []
+    point: lost 4 ['uJ:1732', 'uJ:2637', 'uJ:15339', 'uJ:18428'], gained 5 ['uJ:560', 'uJ:2815', 'uJ:7952', 'uJ:8987', 'uJ:15487']
+    excluded by both: lines 115 against 161
+  all-9.300: {'excluded': 17, 'point': 1921, 'stopped: sums': 5}
+    microseconds: median 643, 95% 1868, 99% 4071, most 12985, all 1559157
+    steps: median 45, 95% 173, 99% 380, most 1358, all 133316
+    sums paid for: median 60, 95% 120, 99% 180, most 300, all 132423
+    most active facts: median 18, 95% 32, 99% 42, most 60, all 34578
+    archive: median 28, 95% 75, 99% 125, most 287, all 59824
+    lines of the derivation: median 5, 95% 15, 99% 15, most 15, all 115
+    excluded: lost 0 [], gained 0 []
+    point: lost 4 ['uJ:1732', 'uJ:2637', 'uJ:15339', 'uJ:18428'], gained 5 ['uJ:560', 'uJ:2815', 'uJ:7952', 'uJ:8987', 'uJ:15487']
+    excluded by both: lines 115 against 161
+  picked-8.300: {'excluded': 17, 'point': 1924, 'stopped: rounds': 2}
+    microseconds: median 638, 95% 1850, 99% 3717, most 8487, all 1532421
+    steps: median 41, 95% 150, 99% 270, most 929, all 111832
+    sums paid for: median 36, 95% 72, 99% 144, most 288, all 87152
+    most active facts: median 17, 95% 27, 99% 33, most 51, all 32557
+    archive: median 26, 95% 62, 99% 108, most 236, all 53342
+    lines of the derivation: median 5, 95% 17, 99% 17, most 17, all 129
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 4 ['uJ:560', 'uJ:7952', 'uJ:8987', 'uJ:15487']
+    excluded by both: lines 129 against 161
+  picked-16.300: {'excluded': 17, 'point': 1925, 'stopped: sums': 1}
+    microseconds: median 655, 95% 1853, 99% 3575, most 9552, all 1550281
+    steps: median 43, 95% 150, 99% 270, most 1028, all 113841
+    sums paid for: median 42, 95% 88, 99% 164, most 300, all 96141
+    most active facts: median 17, 95% 28, 99% 34, most 58, all 32996
+    archive: median 27, 95% 65, 99% 109, most 228, all 54944
+    lines of the derivation: median 5, 95% 15, 99% 15, most 15, all 115
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 5 ['uJ:560', 'uJ:2815', 'uJ:7952', 'uJ:8987', 'uJ:15487']
+    excluded by both: lines 115 against 161
+  pairs.100: {'excluded': 17, 'point': 1886, 'stopped: closed': 1, 'stopped: sums': 39}
+    microseconds: median 592, 95% 1959, 99% 2950, most 6552, all 1450983
+    steps: median 39, 95% 153, 99% 256, most 462, all 107747
+    sums paid for: median 28, 95% 84, 99% 100, most 100, all 72347
+    most active facts: median 17, 95% 26, 99% 32, most 45, all 31822
+    archive: median 25, 95% 56, 99% 89, most 129, all 49150
+    lines of the derivation: median 9, 95% 23, 99% 23, most 23, all 161
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 161 against 161
+  all-4.100: {'excluded': 17, 'point': 1853, 'stopped: sums': 73}
+    microseconds: median 689, 95% 1731, 99% 2922, most 6817, all 1543981
+    steps: median 45, 95% 157, 99% 239, most 397, all 122286
+    sums paid for: median 60, 95% 100, 99% 100, most 100, all 117964
+    most active facts: median 18, 95% 31, 99% 41, most 60, all 34397
+    archive: median 28, 95% 68, 99% 96, most 172, all 56959
+    lines of the derivation: median 5, 95% 15, 99% 15, most 15, all 115
+    excluded: lost 0 [], gained 0 []
+    point: lost 49 ['uJ:133', 'uJ:399', 'uJ:637', 'uJ:909', 'uJ:1542', 'uJ:2015', 'uJ:2033', 'uJ:3226', 'uJ:3341', 'uJ:3459', 'uJ:3797', 'uJ:4216'], gained 16 ['uJ:560', 'uJ:3524', 'uJ:3741', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:11190', 'uJ:12066', 'uJ:12567', 'uJ:12852', 'uJ:14832']
+    excluded by both: lines 115 against 161
+  all-9.100: {'excluded': 17, 'point': 1853, 'stopped: sums': 73}
+    microseconds: median 675, 95% 1719, 99% 2890, most 6760, all 1525451
+    steps: median 45, 95% 157, 99% 239, most 397, all 122286
+    sums paid for: median 60, 95% 100, 99% 100, most 100, all 117964
+    most active facts: median 18, 95% 31, 99% 41, most 60, all 34397
+    archive: median 28, 95% 68, 99% 96, most 172, all 56959
+    lines of the derivation: median 5, 95% 15, 99% 15, most 15, all 115
+    excluded: lost 0 [], gained 0 []
+    point: lost 49 ['uJ:133', 'uJ:399', 'uJ:637', 'uJ:909', 'uJ:1542', 'uJ:2015', 'uJ:2033', 'uJ:3226', 'uJ:3341', 'uJ:3459', 'uJ:3797', 'uJ:4216'], gained 16 ['uJ:560', 'uJ:3524', 'uJ:3741', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:11190', 'uJ:12066', 'uJ:12567', 'uJ:12852', 'uJ:14832']
+    excluded by both: lines 115 against 161
+  picked-8.100: {'excluded': 17, 'point': 1888, 'stopped: sums': 38}
+    microseconds: median 631, 95% 1809, 99% 2678, most 6646, all 1482779
+    steps: median 41, 95% 145, 99% 224, most 466, all 107828
+    sums paid for: median 36, 95% 72, 99% 100, most 100, all 84248
+    most active facts: median 17, 95% 27, 99% 33, most 51, all 32553
+    archive: median 26, 95% 61, 99% 90, most 153, all 52219
+    lines of the derivation: median 5, 95% 17, 99% 17, most 17, all 129
+    excluded: lost 0 [], gained 0 []
+    point: lost 11 ['uJ:630', 'uJ:2015', 'uJ:3341', 'uJ:4600', 'uJ:6104', 'uJ:8153', 'uJ:11447', 'uJ:12010', 'uJ:13007', 'uJ:18747', 'uJ:19493'], gained 13 ['uJ:560', 'uJ:1820', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:12066', 'uJ:12852', 'uJ:14832', 'uJ:15487', 'uJ:16152', 'uJ:17452']
+    excluded by both: lines 129 against 161
+  picked-16.100: {'excluded': 17, 'point': 1890, 'stopped: sums': 36}
+    microseconds: median 666, 95% 1812, 99% 2830, most 5658, all 1522933
+    steps: median 43, 95% 142, 99% 224, most 388, all 109428
+    sums paid for: median 42, 95% 88, 99% 100, most 100, all 92531
+    most active facts: median 17, 95% 28, 99% 34, most 58, all 32983
+    archive: median 27, 95% 64, 99% 93, most 163, all 53707
+    lines of the derivation: median 5, 95% 15, 99% 15, most 15, all 115
+    excluded: lost 0 [], gained 0 []
+    point: lost 13 ['uJ:630', 'uJ:2015', 'uJ:3341', 'uJ:4216', 'uJ:6104', 'uJ:8153', 'uJ:8188', 'uJ:11447', 'uJ:13007', 'uJ:15115', 'uJ:16149', 'uJ:18106'], gained 17 ['uJ:560', 'uJ:1820', 'uJ:3741', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:11306', 'uJ:11894', 'uJ:12066', 'uJ:12567', 'uJ:12852']
+    excluded by both: lines 115 against 161
+  no way answers 1 ['uJ:18467']
+coupled5: 10000 requests
+
+== coupled5: 1663 requests that step M30 leaves open
+  m51.0: {'excluded': 14, 'point': 1638, 'stopped: closed': 7, 'stopped: rounds': 4}
+    microseconds: median 1196, 95% 5249, 99% 12868, most 22553, all 3026481
+    steps: median 78, 95% 378, 99% 935, most 1793, all 207914
+    sums paid for: median 0, 95% 0, 99% 0, most 0, all 0
+    most active facts: median 24, 95% 40, 99% 50, most 60, all 38257
+    archive: median 36, 95% 92, 99% 139, most 304, all 62903
+    lines of the derivation: median 9, 95% 29, 99% 29, most 29, all 156
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 3 ['uN:1374', 'uN:3202', 'uN:3823']
+    excluded by both: lines 156 against 156
+  pairs.300: {'excluded': 14, 'point': 1635, 'stopped: closed': 6, 'stopped: rounds': 1, 'stopped: sums': 7}
+    microseconds: median 1212, 95% 5271, 99% 11812, most 24801, all 3031947
+    steps: median 78, 95% 378, 99% 916, most 1639, all 206862
+    sums paid for: median 45, 95% 135, 99% 270, most 300, all 108627
+    most active facts: median 24, 95% 40, 99% 50, most 60, all 38257
+    archive: median 36, 95% 92, 99% 139, most 289, all 62774
+    lines of the derivation: median 9, 95% 29, 99% 29, most 29, all 156
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 156 against 156
+  all-4.300: {'excluded': 14, 'point': 1636, 'stopped: closed': 6, 'stopped: sums': 7}
+    microseconds: median 1206, 95% 5207, 99% 11014, most 24440, all 2984737
+    steps: median 87, 95% 381, 99% 916, most 1639, all 215988
+    sums paid for: median 60, 95% 180, 99% 270, most 300, all 130275
+    most active facts: median 25, 95% 43, 99% 52, most 60, all 39718
+    archive: median 39, 95% 99, 99% 141, most 289, all 66940
+    lines of the derivation: median 7, 95% 29, 99% 29, most 29, all 140
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 1 ['uN:9494']
+    excluded by both: lines 140 against 156
+  all-9.300: {'excluded': 14, 'point': 1626, 'stopped: sums': 23}
+    microseconds: median 1505, 95% 6084, 99% 13730, most 26909, all 3586674
+    steps: median 105, 95% 480, 99% 922, most 1579, all 271993
+    sums paid for: median 125, 95% 250, 99% 300, most 300, all 233075
+    most active facts: median 26, 95% 53, 99% 60, most 60, all 44555
+    archive: median 45, 95% 137, 99% 186, most 269, all 83395
+    lines of the derivation: median 7, 95% 22, 99% 22, most 22, all 124
+    excluded: lost 0 [], gained 0 []
+    point: lost 19 ['uN:314', 'uN:564', 'uN:762', 'uN:1107', 'uN:1804', 'uN:1877', 'uN:2100', 'uN:2175', 'uN:2243', 'uN:2729', 'uN:2821', 'uN:2946'], gained 10 ['uN:1374', 'uN:2343', 'uN:2815', 'uN:3050', 'uN:3603', 'uN:6820', 'uN:7047', 'uN:7466', 'uN:8213', 'uN:9494']
+    excluded by both: lines 124 against 156
+  picked-8.300: {'excluded': 14, 'point': 1638, 'stopped: closed': 1, 'stopped: sums': 10}
+    microseconds: median 1270, 95% 5418, 99% 11578, most 24647, all 3124756
+    steps: median 79, 95% 365, 99% 849, most 1878, all 207378
+    sums paid for: median 53, 95% 157, 99% 265, most 300, all 120251
+    most active facts: median 24, 95% 41, 99% 52, most 60, all 38946
+    archive: median 38, 95% 97, 99% 145, most 276, all 65799
+    lines of the derivation: median 7, 95% 21, 99% 21, most 21, all 118
+    excluded: lost 0 [], gained 0 []
+    point: lost 4 ['uN:1347', 'uN:3836', 'uN:5429', 'uN:8267'], gained 7 ['uN:2815', 'uN:3050', 'uN:3603', 'uN:3823', 'uN:6820', 'uN:7047', 'uN:9494']
+    excluded by both: lines 118 against 156
+  picked-16.300: {'excluded': 14, 'point': 1644, 'stopped: sums': 5}
+    microseconds: median 1290, 95% 5004, 99% 11702, most 24232, all 3063027
+    steps: median 82, 95% 364, 99% 817, most 1822, all 204444
+    sums paid for: median 56, 95% 167, 99% 296, most 300, all 128433
+    most active facts: median 24, 95% 42, 99% 54, most 60, all 39463
+    archive: median 39, 95% 100, 99% 145, most 318, all 67511
+    lines of the derivation: median 7, 95% 17, 99% 17, most 17, all 114
+    excluded: lost 0 [], gained 0 []
+    point: lost 1 ['uN:5429'], gained 10 ['uN:2783', 'uN:2815', 'uN:3050', 'uN:3603', 'uN:3823', 'uN:6820', 'uN:7047', 'uN:7466', 'uN:8213', 'uN:9494']
+    excluded by both: lines 114 against 156
+  pairs.100: {'excluded': 14, 'point': 1556, 'stopped: closed': 1, 'stopped: rounds': 1, 'stopped: sums': 91}
+    microseconds: median 1129, 95% 3923, 99% 5836, most 13787, all 2477248
+    steps: median 77, 95% 288, 99% 397, most 653, all 174146
+    sums paid for: median 45, 95% 100, 99% 100, most 100, all 97381
+    most active facts: median 24, 95% 40, 99% 50, most 60, all 38231
+    archive: median 36, 95% 84, 99% 109, most 214, all 60127
+    lines of the derivation: median 9, 95% 23, 99% 23, most 23, all 150
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 150 against 150
+  all-4.100: {'excluded': 14, 'point': 1547, 'stopped: closed': 1, 'stopped: rounds': 1, 'stopped: sums': 100}
+    microseconds: median 1274, 95% 4131, 99% 5986, most 17504, all 2719966
+    steps: median 87, 95% 288, 99% 393, most 653, all 181567
+    sums paid for: median 60, 95% 100, 99% 100, most 100, all 114565
+    most active facts: median 25, 95% 43, 99% 52, most 60, all 39659
+    archive: median 39, 95% 92, 99% 111, most 214, all 63773
+    lines of the derivation: median 9, 95% 23, 99% 23, most 23, all 142
+    excluded: lost 0 [], gained 0 []
+    point: lost 15 ['uN:632', 'uN:1229', 'uN:1643', 'uN:1671', 'uN:2658', 'uN:3477', 'uN:3557', 'uN:4501', 'uN:4731', 'uN:4855', 'uN:7097', 'uN:7671'], gained 6 ['uN:201', 'uN:511', 'uN:4715', 'uN:8857', 'uN:9215', 'uN:9317']
+    excluded by both: lines 142 against 150
+  all-9.100: {'excluded': 12, 'point': 1239, 'stopped: rounds': 1, 'stopped: sums': 411}
+    microseconds: median 1421, 95% 3442, 99% 5953, most 11662, all 2736693
+    steps: median 92, 95% 310, 99% 456, most 555, all 199070
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 150660
+    most active facts: median 25, 95% 48, 99% 60, most 60, all 42114
+    archive: median 43, 95% 108, 99% 138, most 167, all 71988
+    lines of the derivation: median 7, 95% 21, 99% 21, most 21, all 102
+    excluded: lost 2 ['uN:4992', 'uN:6205'], gained 0 []
+    point: lost 334 ['uN:43', 'uN:51', 'uN:127', 'uN:129', 'uN:134', 'uN:242', 'uN:293', 'uN:308', 'uN:334', 'uN:378', 'uN:398', 'uN:399'], gained 17 ['uN:201', 'uN:511', 'uN:625', 'uN:1374', 'uN:4643', 'uN:4715', 'uN:5429', 'uN:5749', 'uN:6104', 'uN:6820', 'uN:7466', 'uN:8213']
+    excluded by both: lines 102 against 122
+  picked-8.100: {'excluded': 14, 'point': 1534, 'stopped: sums': 115}
+    microseconds: median 1271, 95% 4099, 99% 5995, most 14792, all 2731665
+    steps: median 79, 95% 285, 99% 398, most 772, all 176103
+    sums paid for: median 53, 95% 100, 99% 100, most 100, all 107129
+    most active facts: median 24, 95% 41, 99% 52, most 60, all 38853
+    archive: median 38, 95% 90, 99% 109, most 185, all 62700
+    lines of the derivation: median 7, 95% 21, 99% 21, most 21, all 118
+    excluded: lost 0 [], gained 0 []
+    point: lost 40 ['uN:398', 'uN:399', 'uN:790', 'uN:951', 'uN:1290', 'uN:1437', 'uN:1516', 'uN:1676', 'uN:1811', 'uN:3054', 'uN:3108', 'uN:3477'], gained 18 ['uN:201', 'uN:511', 'uN:2452', 'uN:2776', 'uN:2987', 'uN:3941', 'uN:4320', 'uN:4643', 'uN:4715', 'uN:6104', 'uN:6121', 'uN:6975']
+    excluded by both: lines 118 against 150
+  picked-16.100: {'excluded': 14, 'point': 1534, 'stopped: sums': 115}
+    microseconds: median 1237, 95% 3931, 99% 5889, most 14663, all 2624024
+    steps: median 82, 95% 282, 99% 399, most 774, all 177363
+    sums paid for: median 56, 95% 100, 99% 100, most 100, all 112401
+    most active facts: median 24, 95% 42, 99% 53, most 60, all 39301
+    archive: median 39, 95% 91, 99% 116, most 185, all 64142
+    lines of the derivation: median 7, 95% 21, 99% 21, most 21, all 118
+    excluded: lost 0 [], gained 0 []
+    point: lost 41 ['uN:398', 'uN:399', 'uN:790', 'uN:951', 'uN:1290', 'uN:1437', 'uN:1516', 'uN:1676', 'uN:1811', 'uN:3054', 'uN:3108', 'uN:3477'], gained 19 ['uN:201', 'uN:511', 'uN:625', 'uN:2987', 'uN:3836', 'uN:3941', 'uN:4050', 'uN:4320', 'uN:4643', 'uN:4715', 'uN:6121', 'uN:7047']
+    excluded by both: lines 118 against 150
+  no way answers 1 ['uN:8756']
+wider: 10000 requests
+
+== wider: 2016 requests that step M30 leaves open
+  m51.0: {'excluded': 8, 'point': 1976, 'stopped: closed': 29, 'stopped: rounds': 3}
+    microseconds: median 1584, 95% 6002, 99% 12805, most 32220, all 4444331
+    steps: median 75, 95% 321, 99% 641, most 1787, all 223653
+    sums paid for: median 0, 95% 0, 99% 0, most 0, all 0
+    most active facts: median 23, 95% 42, 99% 54, most 60, all 46064
+    archive: median 37, 95% 90, 99% 132, most 343, all 77409
+    lines of the derivation: median 11, 95% 37, 99% 37, most 37, all 112
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 1 ['uK:1919']
+    excluded by both: lines 112 against 112
+  pairs.300: {'excluded': 8, 'point': 1975, 'stopped: closed': 28, 'stopped: rounds': 1, 'stopped: sums': 4}
+    microseconds: median 1576, 95% 5935, 99% 12819, most 31869, all 4432686
+    steps: median 75, 95% 321, 99% 641, most 1685, all 223152
+    sums paid for: median 45, 95% 112, 99% 196, most 300, all 118490
+    most active facts: median 23, 95% 42, 99% 54, most 60, all 46063
+    archive: median 37, 95% 90, 99% 132, most 294, all 77310
+    lines of the derivation: median 11, 95% 37, 99% 37, most 37, all 112
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 112 against 112
+  all-4.300: {'excluded': 8, 'point': 1979, 'stopped: closed': 24, 'stopped: sums': 5}
+    microseconds: median 1649, 95% 6066, 99% 12916, most 31761, all 4555640
+    steps: median 84, 95% 326, 99% 641, most 1685, all 239576
+    sums paid for: median 60, 95% 135, 99% 225, most 300, all 148802
+    most active facts: median 23, 95% 43, 99% 58, most 60, all 47215
+    archive: median 38, 95% 98, 99% 137, most 294, all 81220
+    lines of the derivation: median 9, 95% 37, 99% 37, most 37, all 100
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 4 ['uK:1611', 'uK:4364', 'uK:6493', 'uK:8312']
+    excluded by both: lines 100 against 112
+  all-9.300: {'excluded': 7, 'point': 1989, 'stopped: rounds': 1, 'stopped: sums': 19}
+    microseconds: median 1803, 95% 6125, 99% 14135, most 39486, all 4991151
+    steps: median 99, 95% 466, 99% 854, most 1801, all 311549
+    sums paid for: median 125, 95% 250, 99% 300, most 300, all 261467
+    most active facts: median 23, 95% 51, 99% 60, most 60, all 49482
+    archive: median 40, 95% 124, 99% 166, most 265, all 90583
+    lines of the derivation: median 7, 95% 11, 99% 11, most 11, all 53
+    excluded: lost 1 ['uK:28'], gained 0 []
+    point: lost 14 ['uK:1215', 'uK:1398', 'uK:1604', 'uK:3387', 'uK:3961', 'uK:4439', 'uK:4923', 'uK:6743', 'uK:6807', 'uK:8296', 'uK:8790', 'uK:9238'], gained 28 ['uK:353', 'uK:855', 'uK:1442', 'uK:1611', 'uK:1919', 'uK:2391', 'uK:2407', 'uK:2564', 'uK:2867', 'uK:3275', 'uK:3711', 'uK:3975']
+    excluded by both: lines 53 against 75
+  picked-8.300: {'excluded': 8, 'point': 1991, 'stopped: closed': 11, 'stopped: sums': 6}
+    microseconds: median 1626, 95% 5886, 99% 12750, most 31883, all 4477539
+    steps: median 79, 95% 331, 99% 654, most 1707, all 228698
+    sums paid for: median 53, 95% 108, 99% 211, most 300, all 135285
+    most active facts: median 23, 95% 42, 99% 55, most 60, all 46538
+    archive: median 38, 95% 94, 99% 151, most 304, all 79963
+    lines of the derivation: median 9, 95% 17, 99% 17, most 17, all 83
+    excluded: lost 0 [], gained 0 []
+    point: lost 3 ['uK:1604', 'uK:4923', 'uK:8296'], gained 19 ['uK:353', 'uK:855', 'uK:1442', 'uK:1611', 'uK:2407', 'uK:3975', 'uK:4147', 'uK:4359', 'uK:4364', 'uK:4708', 'uK:4957', 'uK:4995']
+    excluded by both: lines 83 against 112
+  picked-16.300: {'excluded': 8, 'point': 1998, 'stopped: closed': 5, 'stopped: sums': 5}
+    microseconds: median 1481, 95% 5252, 99% 10148, most 21546, all 4087486
+    steps: median 80, 95% 335, 99% 608, most 1666, all 230239
+    sums paid for: median 53, 95% 132, 99% 227, most 300, all 142564
+    most active facts: median 23, 95% 43, 99% 56, most 60, all 46854
+    archive: median 38, 95% 96, 99% 146, most 298, all 81170
+    lines of the derivation: median 9, 95% 17, 99% 17, most 17, all 78
+    excluded: lost 0 [], gained 0 []
+    point: lost 3 ['uK:1215', 'uK:1604', 'uK:4923'], gained 26 ['uK:353', 'uK:855', 'uK:1442', 'uK:1611', 'uK:1919', 'uK:2407', 'uK:2564', 'uK:3275', 'uK:3711', 'uK:3975', 'uK:4072', 'uK:4147']
+    excluded by both: lines 78 against 112
+  pairs.100: {'excluded': 7, 'point': 1926, 'stopped: closed': 17, 'stopped: sums': 66}
+    microseconds: median 1573, 95% 5374, 99% 7691, most 16110, all 4135838
+    steps: median 75, 95% 285, 99% 415, most 641, all 203007
+    sums paid for: median 45, 95% 100, 99% 100, most 100, all 111236
+    most active facts: median 23, 95% 42, 99% 54, most 60, all 46048
+    archive: median 37, 95% 87, 99% 118, most 191, all 75785
+    lines of the derivation: median 11, 95% 17, 99% 17, most 17, all 75
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 75 against 75
+  all-4.100: {'excluded': 7, 'point': 1913, 'stopped: closed': 13, 'stopped: sums': 83}
+    microseconds: median 1536, 95% 5037, 99% 7200, most 15800, all 3972510
+    steps: median 84, 95% 282, 99% 415, most 641, all 216386
+    sums paid for: median 60, 95% 100, 99% 100, most 100, all 134892
+    most active facts: median 23, 95% 43, 99% 58, most 60, all 47186
+    archive: median 38, 95% 94, 99% 121, most 191, all 79188
+    lines of the derivation: median 9, 95% 17, 99% 17, most 17, all 63
+    excluded: lost 0 [], gained 0 []
+    point: lost 21 ['uK:1294', 'uK:1796', 'uK:2228', 'uK:2260', 'uK:3347', 'uK:3431', 'uK:4514', 'uK:4559', 'uK:4967', 'uK:6735', 'uK:6914', 'uK:7729'], gained 8 ['uK:211', 'uK:418', 'uK:1611', 'uK:4251', 'uK:6493', 'uK:7072', 'uK:8312', 'uK:8971']
+    excluded by both: lines 63 against 75
+  all-9.100: {'excluded': 7, 'point': 1490, 'stopped: sums': 519}
+    microseconds: median 1642, 95% 4491, 99% 6593, most 13070, all 3964602
+    steps: median 87, 95% 321, 99% 437, most 577, all 237591
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 165222
+    most active facts: median 23, 95% 47, 99% 60, most 60, all 48059
+    archive: median 40, 95% 104, 99% 137, most 162, all 83202
+    lines of the derivation: median 7, 95% 11, 99% 11, most 11, all 53
+    excluded: lost 0 [], gained 0 []
+    point: lost 450 ['uK:24', 'uK:42', 'uK:116', 'uK:136', 'uK:166', 'uK:191', 'uK:250', 'uK:274', 'uK:325', 'uK:342', 'uK:358', 'uK:371'], gained 14 ['uK:64', 'uK:211', 'uK:353', 'uK:418', 'uK:1611', 'uK:1919', 'uK:3975', 'uK:4251', 'uK:6493', 'uK:6871', 'uK:7072', 'uK:7493']
+    excluded by both: lines 53 against 75
+  picked-8.100: {'excluded': 7, 'point': 1908, 'stopped: closed': 1, 'stopped: rounds': 1, 'stopped: sums': 99}
+    microseconds: median 1624, 95% 5117, 99% 7733, most 16638, all 4176090
+    steps: median 79, 95% 283, 99% 423, most 648, all 207826
+    sums paid for: median 53, 95% 100, 99% 100, most 100, all 125348
+    most active facts: median 23, 95% 42, 99% 55, most 60, all 46479
+    archive: median 38, 95% 90, 99% 120, most 207, all 78033
+    lines of the derivation: median 9, 95% 17, 99% 17, most 17, all 68
+    excluded: lost 0 [], gained 0 []
+    point: lost 32 ['uK:377', 'uK:443', 'uK:670', 'uK:712', 'uK:820', 'uK:1178', 'uK:1468', 'uK:2260', 'uK:2762', 'uK:2988', 'uK:3347', 'uK:3520'], gained 14 ['uK:1611', 'uK:2361', 'uK:2407', 'uK:2433', 'uK:3975', 'uK:4251', 'uK:4359', 'uK:4364', 'uK:5628', 'uK:5786', 'uK:6144', 'uK:6493']
+    excluded by both: lines 68 against 75
+  picked-16.100: {'excluded': 7, 'point': 1908, 'stopped: rounds': 1, 'stopped: sums': 100}
+    microseconds: median 1502, 95% 4862, 99% 7399, most 16414, all 3889297
+    steps: median 80, 95% 283, 99% 423, most 720, all 209979
+    sums paid for: median 53, 95% 100, 99% 100, most 100, all 129538
+    most active facts: median 23, 95% 42, 99% 56, most 60, all 46731
+    archive: median 38, 95% 92, 99% 121, most 207, all 78852
+    lines of the derivation: median 7, 95% 17, 99% 17, most 17, all 63
+    excluded: lost 0 [], gained 0 []
+    point: lost 33 ['uK:377', 'uK:443', 'uK:670', 'uK:712', 'uK:820', 'uK:1178', 'uK:1468', 'uK:2260', 'uK:2762', 'uK:2988', 'uK:3087', 'uK:3347'], gained 15 ['uK:1611', 'uK:2361', 'uK:2407', 'uK:2433', 'uK:3975', 'uK:4251', 'uK:4359', 'uK:4364', 'uK:4708', 'uK:5628', 'uK:5786', 'uK:6144']
+    excluded by both: lines 63 against 75
+  no way answers 2 ['uK:3614', 'uK:4974']
+crowded: 1000 requests
+
+== crowded: 322 requests that step M30 leaves open
+  m51.0: {'point': 291, 'stopped: closed': 15, 'stopped: pivots': 16}
+    microseconds: median 5865, 95% 44929, 99% 65244, most 70408, all 3548282
+    steps: median 257, 95% 1760, 99% 2000, most 2000, all 141228
+    sums paid for: median 0, 95% 0, 99% 0, most 0, all 0
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12724
+    archive: median 72, 95% 143, 99% 186, most 274, all 23395
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 2 ['uT:542', 'uT:938']
+    excluded by both: lines 0 against 0
+  pairs.300: {'point': 289, 'stopped: closed': 13, 'stopped: pivots': 9, 'stopped: sums': 11}
+    microseconds: median 6422, 95% 43326, 99% 64474, most 69547, all 3767634
+    steps: median 257, 95% 1567, 99% 2000, most 2000, all 136152
+    sums paid for: median 132, 95% 273, 99% 300, most 300, all 43843
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12723
+    archive: median 72, 95% 143, 99% 186, most 223, all 23253
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 0 against 0
+  all-4.300: {'point': 289, 'stopped: closed': 13, 'stopped: pivots': 9, 'stopped: sums': 11}
+    microseconds: median 6218, 95% 43373, 99% 62810, most 71195, all 3638353
+    steps: median 257, 95% 1567, 99% 2000, most 2000, all 136152
+    sums paid for: median 132, 95% 273, 99% 300, most 300, all 43843
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12723
+    archive: median 72, 95% 143, 99% 186, most 223, all 23253
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 0 against 0
+  all-9.300: {'point': 227, 'stopped: pivots': 1, 'stopped: sums': 94}
+    microseconds: median 6442, 95% 23587, 99% 31514, most 39534, all 2889467
+    steps: median 431, 95% 1445, 99% 1831, most 2000, all 168700
+    sums paid for: median 300, 95% 300, 99% 300, most 300, all 84499
+    most active facts: median 47, 95% 60, 99% 60, most 60, all 13541
+    archive: median 92, 95% 172, 99% 194, most 212, all 27511
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 68 ['uT:6', 'uT:34', 'uT:76', 'uT:78', 'uT:102', 'uT:119', 'uT:121', 'uT:143', 'uT:189', 'uT:191', 'uT:192', 'uT:194'], gained 6 ['uT:294', 'uT:697', 'uT:815', 'uT:832', 'uT:850', 'uT:867']
+    excluded by both: lines 0 against 0
+  picked-8.300: {'point': 296, 'stopped: closed': 3, 'stopped: pivots': 10, 'stopped: sums': 13}
+    microseconds: median 5992, 95% 40021, 99% 62094, most 108876, all 3576781
+    steps: median 264, 95% 1703, 99% 2000, most 2000, all 138613
+    sums paid for: median 140, 95% 289, 99% 300, most 300, all 45889
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12727
+    archive: median 74, 95% 142, 99% 198, most 230, all 23592
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 7 ['uT:14', 'uT:108', 'uT:131', 'uT:294', 'uT:627', 'uT:674', 'uT:697']
+    excluded by both: lines 0 against 0
+  picked-16.300: {'point': 298, 'stopped: closed': 3, 'stopped: pivots': 9, 'stopped: sums': 12}
+    microseconds: median 6327, 95% 42406, 99% 62748, most 104573, all 3766967
+    steps: median 265, 95% 1707, 99% 2000, most 2000, all 138558
+    sums paid for: median 140, 95% 296, 99% 300, most 300, all 46460
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12742
+    archive: median 74, 95% 142, 99% 198, most 230, all 23741
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 1 ['uT:126'], gained 10 ['uT:14', 'uT:108', 'uT:131', 'uT:185', 'uT:294', 'uT:627', 'uT:674', 'uT:697', 'uT:832', 'uT:850']
+    excluded by both: lines 0 against 0
+  pairs.100: {'point': 227, 'stopped: sums': 95}
+    microseconds: median 5915, 95% 18332, 99% 25875, most 34504, all 2402633
+    steps: median 221, 95% 618, 99% 764, most 1027, all 81866
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 28140
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12702
+    archive: median 72, 95% 120, 99% 134, most 145, all 21871
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 0 against 0
+  all-4.100: {'point': 227, 'stopped: sums': 95}
+    microseconds: median 5898, 95% 17472, 99% 25942, most 34681, all 2374381
+    steps: median 221, 95% 618, 99% 764, most 1027, all 81866
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 28140
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12702
+    archive: median 72, 95% 120, 99% 134, most 145, all 21871
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 0 against 0
+  all-9.100: {'point': 130, 'stopped: sums': 192}
+    microseconds: median 5671, 95% 15899, 99% 25258, most 33692, all 2230661
+    steps: median 214, 95% 573, 99% 722, most 1035, all 81711
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 32200
+    most active facts: median 42, 95% 60, 99% 60, most 60, all 12835
+    archive: median 74, 95% 130, 99% 140, most 151, all 22749
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 100 ['uT:5', 'uT:17', 'uT:34', 'uT:40', 'uT:42', 'uT:49', 'uT:50', 'uT:55', 'uT:63', 'uT:90', 'uT:91', 'uT:97'], gained 3 ['uT:126', 'uT:590', 'uT:867']
+    excluded by both: lines 0 against 0
+  picked-8.100: {'point': 221, 'stopped: sums': 101}
+    microseconds: median 5924, 95% 18210, 99% 25852, most 34267, all 2385639
+    steps: median 223, 95% 618, 99% 764, most 1027, all 81886
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 28548
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12686
+    archive: median 72, 95% 120, 99% 134, most 136, all 21878
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 6 ['uT:240', 'uT:262', 'uT:584', 'uT:807', 'uT:866', 'uT:984'], gained 0 []
+    excluded by both: lines 0 against 0
+  picked-16.100: {'point': 221, 'stopped: sums': 101}
+    microseconds: median 6093, 95% 18250, 99% 26195, most 34444, all 2402975
+    steps: median 223, 95% 618, 99% 764, most 1027, all 81874
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 28571
+    most active facts: median 41, 95% 60, 99% 60, most 60, all 12687
+    archive: median 72, 95% 120, 99% 134, most 136, all 21892
+    lines of the derivation: none
+    excluded: lost 0 [], gained 0 []
+    point: lost 6 ['uT:240', 'uT:262', 'uT:584', 'uT:807', 'uT:866', 'uT:984'], gained 0 []
+    excluded by both: lines 0 against 0
+  no way answers 19 ['uT:27', 'uT:94', 'uT:118', 'uT:141', 'uT:246', 'uT:279', 'uT:323', 'uT:337', 'uT:338', 'uT:445', 'uT:446', 'uT:451']
+threeway: 2000 requests
+
+== threeway: 283 requests that step M30 leaves open
+  m51.0: {'excluded': 65, 'point': 99, 'stopped: pivots': 1, 'stopped: rounds': 118}
+    microseconds: median 3280, 95% 12654, 99% 21688, most 26543, all 1288443
+    steps: median 281, 95% 1104, 99% 1670, most 2000, all 102821
+    sums paid for: median 0, 95% 0, 99% 0, most 0, all 0
+    most active facts: median 26, 95% 55, 99% 59, most 60, all 7683
+    archive: median 157, 95% 298, 99% 386, most 422, all 40175
+    lines of the derivation: median 11, 95% 33, 99% 49, most 49, all 909
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 909 against 909
+  pairs.300: {'excluded': 65, 'point': 99, 'stopped: rounds': 26, 'stopped: sums': 93}
+    microseconds: median 3361, 95% 11986, 99% 19242, most 30860, all 1228293
+    steps: median 275, 95% 948, 99% 1462, most 1930, all 93728
+    sums paid for: median 135, 95% 300, 99% 300, most 300, all 46464
+    most active facts: median 26, 95% 55, 99% 59, most 60, all 7678
+    archive: median 141, 95% 280, 99% 386, most 422, all 36527
+    lines of the derivation: median 11, 95% 33, 99% 49, most 49, all 909
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 909 against 909
+  all-4.300: {'excluded': 90, 'point': 99, 'stopped: rounds': 1, 'stopped: sums': 93}
+    microseconds: median 2198, 95% 11569, 99% 20255, most 30471, all 1118292
+    steps: median 159, 95% 948, 99% 1462, most 1930, all 85229
+    sums paid for: median 90, 95% 300, 99% 300, most 300, all 42900
+    most active facts: median 27, 95% 55, 99% 59, most 60, all 7923
+    archive: median 79, 95% 259, 99% 386, most 422, all 32190
+    lines of the derivation: median 3, 95% 31, 99% 49, most 49, all 814
+    excluded: lost 0 [], gained 25 ['uD:50', 'uD:79', 'uD:94', 'uD:110', 'uD:115', 'uD:121', 'uD:148', 'uD:162', 'uD:167', 'uD:198', 'uD:249', 'uD:268']
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 737 against 909
+  all-9.300: {'excluded': 183, 'point': 99, 'stopped: sums': 1}
+    microseconds: median 932, 95% 3836, 99% 4891, most 10124, all 365025
+    steps: median 60, 95% 326, 99% 415, most 713, all 30942
+    sums paid for: median 125, 95% 125, 99% 250, most 300, all 31270
+    most active facts: median 27, 95% 52, 99% 59, most 60, all 8085
+    archive: median 56, 95% 129, 99% 145, most 169, all 17425
+    lines of the derivation: median 3, 95% 5, 99% 7, most 7, all 595
+    excluded: lost 0 [], gained 118 ['uD:8', 'uD:21', 'uD:29', 'uD:50', 'uD:54', 'uD:66', 'uD:69', 'uD:79', 'uD:86', 'uD:94', 'uD:109', 'uD:110']
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 237 against 909
+  picked-8.300: {'excluded': 149, 'point': 99, 'stopped: rounds': 4, 'stopped: sums': 31}
+    microseconds: median 652, 95% 7604, 99% 11848, most 21762, all 533198
+    steps: median 56, 95% 554, 99% 902, most 1010, all 38635
+    sums paid for: median 52, 95% 300, 99% 300, most 300, all 24215
+    most active facts: median 22, 95% 39, 99% 58, most 60, all 6864
+    archive: median 38, 95% 219, 99% 334, most 437, all 18963
+    lines of the derivation: median 3, 95% 7, 99% 23, most 25, all 569
+    excluded: lost 1 ['uD:641'], gained 85 ['uD:8', 'uD:21', 'uD:50', 'uD:54', 'uD:66', 'uD:69', 'uD:79', 'uD:94', 'uD:110', 'uD:115', 'uD:121', 'uD:148']
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 304 against 882
+  picked-16.300: {'excluded': 183, 'point': 99, 'stopped: sums': 1}
+    microseconds: median 598, 95% 2868, 99% 4446, most 10653, all 266232
+    steps: median 44, 95% 202, 99% 288, most 807, all 20916
+    sums paid for: median 52, 95% 59, 99% 129, most 300, all 15135
+    most active facts: median 21, 95% 36, 99% 40, most 44, all 6433
+    archive: median 38, 95% 78, 99% 109, most 167, all 12091
+    lines of the derivation: median 3, 95% 5, 99% 7, most 7, all 589
+    excluded: lost 0 [], gained 118 ['uD:8', 'uD:21', 'uD:29', 'uD:50', 'uD:54', 'uD:66', 'uD:69', 'uD:79', 'uD:86', 'uD:94', 'uD:109', 'uD:110']
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 231 against 909
+  pairs.100: {'excluded': 50, 'point': 94, 'stopped: rounds': 8, 'stopped: sums': 131}
+    microseconds: median 1522, 95% 6154, 99% 9172, most 11111, all 560093
+    steps: median 129, 95% 403, 99% 583, most 700, all 44025
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 22041
+    most active facts: median 24, 95% 46, 99% 55, most 60, all 7227
+    archive: median 61, 95% 154, 99% 201, most 212, all 18550
+    lines of the derivation: median 9, 95% 27, 99% 37, most 37, all 510
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 510 against 510
+  all-4.100: {'excluded': 78, 'point': 93, 'stopped: rounds': 6, 'stopped: sums': 106}
+    microseconds: median 1329, 95% 5790, 99% 9122, most 11635, all 519243
+    steps: median 110, 95% 386, 99% 583, most 700, all 40258
+    sums paid for: median 90, 95% 100, 99% 100, most 100, all 21765
+    most active facts: median 25, 95% 46, 99% 55, most 60, all 7457
+    archive: median 55, 95% 146, 99% 177, most 180, all 17190
+    lines of the derivation: median 3, 95% 23, 99% 37, most 37, all 496
+    excluded: lost 0 [], gained 28 ['uD:50', 'uD:79', 'uD:94', 'uD:110', 'uD:115', 'uD:121', 'uD:148', 'uD:162', 'uD:167', 'uD:198', 'uD:249', 'uD:268']
+    point: lost 1 ['uD:162+2'], gained 0 []
+    excluded by both: lines 408 against 510
+  all-9.100: {'excluded': 147, 'point': 88, 'stopped: rounds': 3, 'stopped: sums': 45}
+    microseconds: median 824, 95% 3550, 99% 6216, most 7439, all 338319
+    steps: median 57, 95% 292, 99% 424, most 481, all 27660
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 25260
+    most active facts: median 25, 95% 47, 99% 55, most 57, all 7518
+    archive: median 50, 95% 112, 99% 131, most 135, all 15502
+    lines of the derivation: median 3, 95% 5, 99% 11, most 13, all 505
+    excluded: lost 4 ['uD:164', 'uD:517', 'uD:670', 'uD:917'], gained 101 ['uD:8', 'uD:21', 'uD:29', 'uD:50', 'uD:54', 'uD:66', 'uD:77', 'uD:79', 'uD:86', 'uD:94', 'uD:110', 'uD:115']
+    point: lost 7 ['uD:139+4', 'uD:162+2', 'uD:203+4', 'uD:503+2', 'uD:558+4', 'uD:829+1', 'uD:949+2'], gained 1 ['uD:69+3']
+    excluded by both: lines 198 against 438
+  picked-8.100: {'excluded': 144, 'point': 96, 'stopped: rounds': 3, 'stopped: sums': 40}
+    microseconds: median 627, 95% 3035, 99% 5848, most 9737, all 312314
+    steps: median 54, 95% 247, 99% 364, most 560, all 24993
+    sums paid for: median 52, 95% 100, 99% 100, most 100, all 16438
+    most active facts: median 22, 95% 39, 99% 51, most 58, all 6685
+    archive: median 38, 95% 84, 99% 158, most 191, all 13236
+    lines of the derivation: median 3, 95% 5, 99% 13, most 17, all 504
+    excluded: lost 0 [], gained 94 ['uD:8', 'uD:21', 'uD:50', 'uD:54', 'uD:66', 'uD:69', 'uD:77', 'uD:79', 'uD:94', 'uD:110', 'uD:112', 'uD:115']
+    point: lost 0 [], gained 2 ['uD:69+3', 'uD:272+1']
+    excluded by both: lines 210 against 510
+  picked-16.100: {'excluded': 183, 'point': 98, 'stopped: sums': 2}
+    microseconds: median 534, 95% 2416, 99% 3542, most 3919, all 225617
+    steps: median 44, 95% 199, 99% 267, most 288, all 19958
+    sums paid for: median 52, 95% 59, 99% 100, most 100, all 14624
+    most active facts: median 21, 95% 36, 99% 40, most 44, all 6418
+    archive: median 38, 95% 78, 99% 84, most 95, all 11833
+    lines of the derivation: median 3, 95% 5, 99% 7, most 7, all 589
+    excluded: lost 0 [], gained 133 ['uD:8', 'uD:21', 'uD:29', 'uD:50', 'uD:54', 'uD:66', 'uD:69', 'uD:77', 'uD:79', 'uD:86', 'uD:94', 'uD:109']
+    point: lost 0 [], gained 4 ['uD:69+3', 'uD:272+1', 'uD:530+2', 'uD:600+2']
+    excluded by both: lines 184 against 510
+  no way answers 1 ['uD:812+3']
+
+== all but threeway: 5944 requests that step M30 leaves open
+  m51.0: {'excluded': 39, 'point': 5825, 'stopped: closed': 54, 'stopped: pivots': 16, 'stopped: rounds': 10}
+    microseconds: median 1092, 95% 6391, 99% 18137, most 70408, all 12472871
+    steps: median 63, 95% 367, 99% 989, most 2000, all 685148
+    sums paid for: median 0, 95% 0, 99% 0, most 0, all 0
+    most active facts: median 20, 95% 42, 99% 60, most 60, all 128873
+    archive: median 32, 95% 93, 99% 137, most 343, all 213692
+    lines of the derivation: median 9, 95% 29, 99% 37, most 37, all 429
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 6 ['uN:1374', 'uN:3202', 'uN:3823', 'uK:1919', 'uT:542', 'uT:938']
+    excluded by both: lines 429 against 429
+  pairs.300: {'excluded': 39, 'point': 5819, 'stopped: closed': 50, 'stopped: pivots': 9, 'stopped: rounds': 5, 'stopped: sums': 22}
+    microseconds: median 1097, 95% 6566, 99% 19237, most 69547, all 12715733
+    steps: median 63, 95% 367, 99% 944, most 2000, all 678519
+    sums paid for: median 45, 95% 135, 99% 270, most 300, all 345877
+    most active facts: median 20, 95% 42, 99% 60, most 60, all 128871
+    archive: median 32, 95% 93, 99% 137, most 294, all 213322
+    lines of the derivation: median 9, 95% 29, 99% 37, most 37, all 429
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 429 against 429
+  all-4.300: {'excluded': 39, 'point': 5825, 'stopped: closed': 43, 'stopped: pivots': 9, 'stopped: sums': 28}
+    microseconds: median 1148, 95% 6532, 99% 18617, most 71195, all 12839680
+    steps: median 73, 95% 375, 99% 957, most 2000, all 725032
+    sums paid for: median 60, 95% 180, 99% 273, most 300, all 455343
+    most active facts: median 21, 95% 44, 99% 60, most 60, all 134234
+    archive: median 36, 95% 100, 99% 145, most 294, all 231237
+    lines of the derivation: median 7, 95% 29, 99% 37, most 37, all 355
+    excluded: lost 0 [], gained 0 []
+    point: lost 4 ['uJ:1732', 'uJ:2637', 'uJ:15339', 'uJ:18428'], gained 10 ['uJ:560', 'uJ:2815', 'uJ:7952', 'uJ:8987', 'uJ:15487', 'uN:9494', 'uK:1611', 'uK:4364', 'uK:6493', 'uK:8312']
+    excluded by both: lines 355 against 429
+  all-9.300: {'excluded': 38, 'point': 5763, 'stopped: pivots': 1, 'stopped: rounds': 1, 'stopped: sums': 141}
+    microseconds: median 1241, 95% 7197, 99% 16982, most 39534, all 13026449
+    steps: median 79, 95% 491, 99% 1084, most 2000, all 885558
+    sums paid for: median 120, 95% 300, 99% 300, most 300, all 711464
+    most active facts: median 21, 95% 54, 99% 60, most 60, all 142156
+    archive: median 36, 95% 127, 99% 174, most 287, all 261313
+    lines of the derivation: median 7, 95% 16, 99% 22, most 22, all 292
+    excluded: lost 1 ['uK:28'], gained 0 []
+    point: lost 105 ['uJ:1732', 'uJ:2637', 'uJ:15339', 'uJ:18428', 'uN:314', 'uN:564', 'uN:762', 'uN:1107', 'uN:1804', 'uN:1877', 'uN:2100', 'uN:2175'], gained 49 ['uJ:560', 'uJ:2815', 'uJ:7952', 'uJ:8987', 'uJ:15487', 'uN:1374', 'uN:2343', 'uN:2815', 'uN:3050', 'uN:3603', 'uN:6820', 'uN:7047']
+    excluded by both: lines 292 against 392
+  picked-8.300: {'excluded': 39, 'point': 5849, 'stopped: closed': 15, 'stopped: pivots': 10, 'stopped: rounds': 2, 'stopped: sums': 29}
+    microseconds: median 1142, 95% 6327, 99% 18580, most 108876, all 12711497
+    steps: median 66, 95% 361, 99% 929, most 2000, all 686521
+    sums paid for: median 50, 95% 155, 99% 273, most 300, all 388577
+    most active facts: median 21, 95% 43, 99% 60, most 60, all 130768
+    archive: median 34, 95% 97, 99% 145, most 304, all 222696
+    lines of the derivation: median 7, 95% 17, 99% 21, most 21, all 330
+    excluded: lost 0 [], gained 0 []
+    point: lost 7 ['uN:1347', 'uN:3836', 'uN:5429', 'uN:8267', 'uK:1604', 'uK:4923', 'uK:8296'], gained 37 ['uJ:560', 'uJ:7952', 'uJ:8987', 'uJ:15487', 'uN:2815', 'uN:3050', 'uN:3603', 'uN:3823', 'uN:6820', 'uN:7047', 'uN:9494', 'uK:353']
+    excluded by both: lines 330 against 429
+  picked-16.300: {'excluded': 39, 'point': 5865, 'stopped: closed': 8, 'stopped: pivots': 9, 'stopped: sums': 23}
+    microseconds: median 1115, 95% 6212, 99% 18848, most 104573, all 12467761
+    steps: median 67, 95% 357, 99% 896, most 2000, all 687082
+    sums paid for: median 50, 95% 164, 99% 286, most 300, all 413598
+    most active facts: median 21, 95% 44, 99% 60, most 60, all 132055
+    archive: median 34, 95% 100, 99% 144, most 318, all 227366
+    lines of the derivation: median 7, 95% 17, 99% 17, most 17, all 307
+    excluded: lost 0 [], gained 0 []
+    point: lost 5 ['uN:5429', 'uK:1215', 'uK:1604', 'uK:4923', 'uT:126'], gained 51 ['uJ:560', 'uJ:2815', 'uJ:7952', 'uJ:8987', 'uJ:15487', 'uN:2783', 'uN:2815', 'uN:3050', 'uN:3603', 'uN:3823', 'uN:6820', 'uN:7047']
+    excluded by both: lines 307 against 429
+  pairs.100: {'excluded': 38, 'point': 5595, 'stopped: closed': 19, 'stopped: rounds': 1, 'stopped: sums': 291}
+    microseconds: median 1067, 95% 5424, 99% 11579, most 34504, all 10466702
+    steps: median 63, 95% 290, 99% 468, most 1027, all 566766
+    sums paid for: median 45, 95% 100, 99% 100, most 100, all 309104
+    most active facts: median 20, 95% 42, 99% 60, most 60, all 128803
+    archive: median 32, 95% 87, 99% 116, most 214, all 206933
+    lines of the derivation: median 9, 95% 23, 99% 23, most 23, all 386
+    excluded: lost 0 [], gained 0 []
+    point: lost 0 [], gained 0 []
+    excluded by both: lines 386 against 386
+  all-4.100: {'excluded': 38, 'point': 5540, 'stopped: closed': 14, 'stopped: rounds': 1, 'stopped: sums': 351}
+    microseconds: median 1138, 95% 5335, 99% 11301, most 34681, all 10610838
+    steps: median 73, 95% 289, 99% 460, most 1027, all 602105
+    sums paid for: median 60, 95% 100, 99% 100, most 100, all 395561
+    most active facts: median 21, 95% 44, 99% 60, most 60, all 133944
+    archive: median 36, 95% 92, 99% 119, most 214, all 221791
+    lines of the derivation: median 7, 95% 17, 99% 23, most 23, all 320
+    excluded: lost 0 [], gained 0 []
+    point: lost 85 ['uJ:133', 'uJ:399', 'uJ:637', 'uJ:909', 'uJ:1542', 'uJ:2015', 'uJ:2033', 'uJ:3226', 'uJ:3341', 'uJ:3459', 'uJ:3797', 'uJ:4216'], gained 30 ['uJ:560', 'uJ:3524', 'uJ:3741', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:11190', 'uJ:12066', 'uJ:12567', 'uJ:12852', 'uJ:14832']
+    excluded by both: lines 320 against 386
+  all-9.100: {'excluded': 36, 'point': 4712, 'stopped: rounds': 1, 'stopped: sums': 1195}
+    microseconds: median 1200, 95% 4975, 99% 10446, most 33692, all 10457407
+    steps: median 74, 95% 311, 99% 488, most 1035, all 640658
+    sums paid for: median 100, 95% 100, 99% 100, most 100, all 466046
+    most active facts: median 21, 95% 48, 99% 60, most 60, all 137405
+    archive: median 36, 95% 102, 99% 134, most 172, all 234898
+    lines of the derivation: median 7, 95% 15, 99% 21, most 21, all 270
+    excluded: lost 2 ['uN:4992', 'uN:6205'], gained 0 []
+    point: lost 933 ['uJ:133', 'uJ:399', 'uJ:637', 'uJ:909', 'uJ:1542', 'uJ:2015', 'uJ:2033', 'uJ:3226', 'uJ:3341', 'uJ:3459', 'uJ:3797', 'uJ:4216'], gained 50 ['uJ:560', 'uJ:3524', 'uJ:3741', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:11190', 'uJ:12066', 'uJ:12567', 'uJ:12852', 'uJ:14832']
+    excluded by both: lines 270 against 358
+  picked-8.100: {'excluded': 38, 'point': 5551, 'stopped: closed': 1, 'stopped: rounds': 1, 'stopped: sums': 353}
+    microseconds: median 1140, 95% 5434, 99% 11361, most 34267, all 10776173
+    steps: median 66, 95% 286, 99% 457, most 1027, all 573643
+    sums paid for: median 50, 95% 100, 99% 100, most 100, all 345273
+    most active facts: median 21, 95% 43, 99% 60, most 60, all 130571
+    archive: median 34, 95% 90, 99% 118, most 207, all 214830
+    lines of the derivation: median 7, 95% 17, 99% 21, most 21, all 315
+    excluded: lost 0 [], gained 0 []
+    point: lost 89 ['uJ:630', 'uJ:2015', 'uJ:3341', 'uJ:4600', 'uJ:6104', 'uJ:8153', 'uJ:11447', 'uJ:12010', 'uJ:13007', 'uJ:18747', 'uJ:19493', 'uN:398'], gained 45 ['uJ:560', 'uJ:1820', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:12066', 'uJ:12852', 'uJ:14832', 'uJ:15487', 'uJ:16152', 'uJ:17452']
+    excluded by both: lines 315 against 386
+  picked-16.100: {'excluded': 38, 'point': 5553, 'stopped: rounds': 1, 'stopped: sums': 352}
+    microseconds: median 1102, 95% 5225, 99% 11400, most 34444, all 10439229
+    steps: median 67, 95% 286, 99% 447, most 1027, all 578644
+    sums paid for: median 50, 95% 100, 99% 100, most 100, all 363041
+    most active facts: median 21, 95% 43, 99% 60, most 60, all 131702
+    archive: median 34, 95% 91, 99% 118, most 207, all 218593
+    lines of the derivation: median 7, 95% 17, 99% 21, most 21, all 296
+    excluded: lost 0 [], gained 0 []
+    point: lost 93 ['uJ:630', 'uJ:2015', 'uJ:3341', 'uJ:4216', 'uJ:6104', 'uJ:8153', 'uJ:8188', 'uJ:11447', 'uJ:13007', 'uJ:15115', 'uJ:16149', 'uJ:18106'], gained 51 ['uJ:560', 'uJ:1820', 'uJ:3741', 'uJ:4719', 'uJ:6529', 'uJ:7952', 'uJ:8987', 'uJ:11306', 'uJ:11894', 'uJ:12066', 'uJ:12567', 'uJ:12852']
+    excluded by both: lines 296 against 386
+  no way answers 23 ['uJ:18467', 'uN:8756', 'uK:3614', 'uK:4974', 'uT:27', 'uT:94', 'uT:118', 'uT:141', 'uT:246', 'uT:279', 'uT:323', 'uT:337']

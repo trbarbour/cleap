@@ -1,0 +1,11 @@
+# Step CA22D. ../gate.py explains the kinds.
+core-root	clients/CA22D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22D/Grouped.agda	--safe --cubical-compatible
+core-root	clients/CA22D/Priced.agda	--safe --cubical-compatible
+core-root	clients/CA22D/Sets.agda	--safe --cubical-compatible
+core-root	clients/CA22D/Stands.agda	--safe --cubical-compatible
+core-root	clients/CA22D/Weight.agda	--safe --cubical-compatible
+refused	test/refused/CA22D/HaltedAsHopeful.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22D/ItemAsEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22D/PaidTaken.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22D/PresetKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

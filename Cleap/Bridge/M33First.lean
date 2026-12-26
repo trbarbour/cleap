@@ -80,7 +80,8 @@ theorem Against.no {w : Against} (h : w.ok ρ e q = true) : ¬ Yes ρ e q := by
       refine no_any.mpr fun v hv => w.excl (v := v) ?_ hv
       cases w with
       | rule c => exact (M19Cert.certOk_any v .bot hs).trans h.2
-      | sum ls => cases hs
+      | guards D => exact h.2
+      | sum _ | value _ => cases hs
     | derivation D => exact no_any.mpr (M23Round.guards_excl (Option.isNone_iff_eq_none.mp h))
   | value v hv =>
     cases w with

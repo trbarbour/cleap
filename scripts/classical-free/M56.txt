@@ -1,0 +1,2 @@
+# Step M56 (doc/TASK-LEAN-AFTER-692.md): input rows are divided by their common divisor before the search, an experiment that no rule uses.
+Cleap/Bridge/M56Scale.lean

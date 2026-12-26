@@ -1,0 +1,22 @@
+compared: 21616 requests, both intervals and the status; the final number lies in each
+  stopped somewhere: 6912
+    and the checks lower the upper number: 2108
+    and the checked upper number is the final one: 2822
+    and the basic one is: 1398
+    and no row can win any more: 659
+noticed: a block given up as soon as one row fails, at 434 requests
+refused: 13 malformed requests
+what one request enters: all functions of the solver (CA13H.Store, CA13H.Enumerate, CA15A.Translate, CA15A.Solve, CA19B.Told), and all functions of the search (Kics.Runtime, CA14C.Program, CA20C.Ends)
+request | basic: interval | search | solver | checked: interval | search | solver
+no row can win, 0 of 12 paid | 0 to 4096 | 309 | 0 | 0 to 0 | 334 | 360
+no row can win, 6 of 12 paid | 0 to 4096 | 27840 | 0 | 0 to 0 | 40704 | 60801
+no row can win, 11 of 12 paid | 0 to 4096 | 1218560 | 0 | 0 to 0 | 1968128 | 2918401
+no row can win, all paid | 0 to 0 | 542718 | 0 | 0 to 0 | 542718 | 0
+every row wins, 0 of 12 paid | 0 to 4096 | 309 | 0 | 0 to 4096 | 632 | 320
+every row wins, 6 of 12 paid | 0 to 4096 | 27840 | 0 | 0 to 4096 | 64384 | 58177
+every row wins, 11 of 12 paid | 0 to 4096 | 1218560 | 0 | 0 to 4096 | 2848768 | 2834433
+every row wins, all paid | 4096 to 4096 | 4079614 | 0 | 4096 to 4096 | 4079614 | 0
+two rows win, 0 of 12 paid | 0 to 4096 | 309 | 0 | 0 to 4096 | 632 | 1405
+two rows win, 6 of 12 paid | 0 to 4096 | 27840 | 0 | 0 to 128 | 41444 | 69489
+two rows win, 11 of 12 paid | 0 to 4096 | 1218560 | 0 | 0 to 4 | 1968988 | 3200681
+two rows win, all paid | 2 to 2 | 513636 | 0 | 2 to 2 | 513636 | 0

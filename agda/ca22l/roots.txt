@@ -1,0 +1,6 @@
+clients/CA22L/Cost.agda
+clients/CA22L/Level.agda
+clients/CA22L/Judge.agda
+clients/CA22L/Use.agda
+clients/CA22L/Right.agda
+clients/CA22L/Controls.agda

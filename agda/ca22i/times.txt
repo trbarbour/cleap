@@ -1,0 +1,28 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 1.09 (0.80-1.66) | 0.07 | 0.05
+no row can win, 0 of 12 paid | b | 5 | 0.97 (0.91-1.21) | 0.27 | 0.07
+no row can win, 0 of 12 paid | c | 5 | 1.05 (0.87-1.51) | 0.32 | 0.07
+no row can win, 6 of 12 paid | b | 5 | 2.78 (2.32-2.99) | 1.41 | 0.10
+no row can win, 6 of 12 paid | c | 5 | 6.04 (5.75-6.95) | 11.90 | 0.10
+no row can win, 11 of 12 paid | b | 5 | 67.87 (56.52-105.45) | 40.71 | 1.39
+no row can win, 11 of 12 paid | c | 5 | 177.56 (167.81-261.07) | 576.85 | 1.51
+no row can win, all paid | b | 5 | 44.95 (43.55-56.28) | 69.56 | 2.91
+no row can win, all paid | c | 5 | 65.46 (44.29-68.94) | 70.71 | 3.15
+every row wins, 0 of 12 paid | b | 5 | 1.11 (0.91-1.38) | 0.25 | 0.07
+every row wins, 0 of 12 paid | c | 5 | 1.04 (0.91-1.32) | 0.35 | 0.07
+every row wins, 6 of 12 paid | b | 5 | 2.66 (2.42-3.06) | 1.39 | 0.10
+every row wins, 6 of 12 paid | c | 5 | 7.16 (6.89-12.67) | 13.17 | 0.10
+every row wins, 11 of 12 paid | b | 5 | 58.20 (57.21-62.92) | 40.69 | 1.39
+every row wins, 11 of 12 paid | c | 5 | 197.18 (194.03-256.08) | 609.70 | 1.51
+every row wins, all paid | b | 5 | 197.66 (182.60-245.45) | 111.51 | 4.29
+every row wins, all paid | c | 5 | 190.84 (183.85-203.57) | 112.66 | 4.52
+two rows win, 0 of 12 paid | b | 5 | 1.15 (0.99-2.06) | 0.40 | 0.07
+two rows win, 0 of 12 paid | c | 5 | 1.39 (1.06-1.77) | 0.69 | 0.08
+two rows win, 6 of 12 paid | b | 5 | 2.75 (2.38-3.40) | 1.54 | 0.10
+two rows win, 6 of 12 paid | c | 5 | 6.81 (6.43-8.92) | 14.05 | 0.11
+two rows win, 11 of 12 paid | b | 5 | 58.20 (55.37-79.33) | 40.84 | 1.39
+two rows win, 11 of 12 paid | c | 5 | 186.56 (173.17-241.90) | 636.50 | 1.51
+two rows win, all paid | b | 5 | 50.02 (43.72-82.53) | 69.74 | 2.92
+two rows win, all paid | c | 5 | 46.98 (44.41-80.55) | 70.88 | 3.15
