@@ -1,0 +1,28 @@
+value	10	#logic_neg_show	0	1009	has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+value	10	m47_show	0	980	has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+value	1000	#logic_neg_show	0	3044	has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+value	1000	m47_show	0	1647	has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+value	3000	#logic_neg_show	0	7409	has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+value	3000	m47_show	0	3047	has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+value	10000	#logic_neg_show	1	2750	error: maximum recursion depth has been reached
+value	10000	m47_show	0	8088	has a result: 10000, with a = 2 and b = 9998 (checked: every guard holds there, and the re
+value	30000	#logic_neg_show	1	2878	error: maximum recursion depth has been reached
+value	30000	m47_show	1	2883	error: could not synthesize default value for parameter 'h' using tactics
+value	100000	#logic_neg_show	1	2876	error: maximum recursion depth has been reached
+value	100000	m47_show	1	2873	error: could not synthesize default value for parameter 'h' using tactics
+value	1000000	#logic_neg_show	1	2892	error: maximum recursion depth has been reached
+value	1000000	m47_show	1	2893	error: could not synthesize default value for parameter 'h' using tactics
+any	10	#logic_neg_show	0	983	has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+any	10	m47_show	0	931	has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+any	1000	#logic_neg_show	0	2279	has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+any	1000	m47_show	0	1160	has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+any	3000	#logic_neg_show	0	6190	has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+any	3000	m47_show	0	1803	has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+any	10000	#logic_neg_show	1	2767	error: maximum recursion depth has been reached
+any	10000	m47_show	0	4058	has a result: 20000 (a witness generated from the lower endpoints of the private intervals
+any	30000	#logic_neg_show	1	3335	error: maximum recursion depth has been reached
+any	30000	m47_show	0	8250	has a result: 60000 (a witness generated from the lower endpoints of the private intervals
+any	100000	#logic_neg_show	1	2831	error: maximum recursion depth has been reached
+any	100000	m47_show	124	50051	
+any	1000000	#logic_neg_show	1	2846	error: maximum recursion depth has been reached
+any	1000000	m47_show	134	5887	libc++abi: terminating due to uncaught exception of type lean::throwable: deep recursion w

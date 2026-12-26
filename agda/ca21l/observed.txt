@@ -1,0 +1,8 @@
+a whole request to CA19F for the answers: comparisons of keys / bits of keys compared / steps to look / steps to put in
+query | keys met, kept | CA19F's quick | quick, indexed keys | CA19F, settled
+different keys | 60, 60 | 27210 / 1116538 / 0 / 0 | 21900 / 1002118 / 2040 / 2000 | 27210 / 1116538 / 0 / 0
+small, different | 6, 6 | 99 / 874 / 0 / 0 | 54 / 736 / 24 / 20 | 99 / 874 / 0 / 0
+small, repeated | 28, 4 | 204 / 1239 / 0 / 0 | 6 / 387 / 160 / 24 | 204 / 1239 / 0 / 0
+repeated, refuted at once | 1720, 40 | 70440 / 1974640 / 0 / 0 | 0 / 0 / 72160 / 1680 | 70440 / 1974640 / 0 / 0
+repeated | 1720, 40 | 107312 / 3378323 / 0 / 0 | 1652 / 416363 / 72160 / 1680 | 107312 / 3378323 / 0 / 0
+draw below a draw | 114, 36 | 40992 / 567096 / 0 / 0 | 36756 / 532065 / 1364 / 527 | 40992 / 567096 / 0 / 0

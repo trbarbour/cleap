@@ -1,0 +1,10 @@
+# Step CA21I. ../gate.py explains the kinds.
+core-root	clients/CA21I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21I/Count.agda	--safe --cubical-compatible
+core-root	clients/CA21I/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA21I/Visible.agda	--safe --cubical-compatible
+refused	test/refused/CA21I/ClauseForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21I/CutAsFinal.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21I/Overlap.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21I/RowsAsExtensions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21I/Uniform.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
