@@ -1,0 +1,16 @@
+# Step M91 (doc/TASK-LEAN-AFTER-811.md): where public inputs are read, outside the build. `run.sh` says how to use it.
+name = "M91Measure"
+defaultTargets = ["M91"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M91"
+roots = ["Requests", "Sites", "Readers"]
