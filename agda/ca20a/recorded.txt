@@ -1,0 +1,18 @@
+compared: 860 small payments and 17 large ones, 37913 requests, all payments in order and the status
+  a wrong rule, one unit too few is enough: noticed at 138 small payments
+  a wrong rule, one unit too many is asked for: noticed at 140 small payments
+  a wrong rule, the walked part tells: noticed at 175 small payments
+calls, when the payments and the status are asked for
+t b c fuel | reference nodes | nodes of the walk: d, f, i, u | again first | skipped subtrees settled: i, u | reference nodes for these | steps along the unknowns for these | by the client
+0 0 0 0 | 1 | 4 | 8 | 0 | 0 | 0 | 0, 0 and 0
+4 4 2 5 | 55 | 39 | 78 | 6 | 24 | 42 | 0, 0 and 0
+4 4 2 6 | 67 | 39 | 78 | 7 | 0 | 49 | 0, 0 and 0
+120 120 1 121 | 731 | 256 | 512 | 121 | 0 | 14762 | 0, 0 and 0
+120 120 60 0 | 1 | 2 | 4 | 0 | 0 | 0 | 0, 0 and 0
+120 120 60 90 | 102214 | 5439 | 10878 | 870 | 60493 | 157470 | 0, 0 and 0
+120 120 60 180 | 249061 | 9754 | 19508 | 1950 | 0 | 352950 | 0, 0 and 0
+240 120 60 90 | 100013 | 9 | 18 | 2 | 100007 | 362 | 0, 0 and 0
+240 120 60 180 | 243453 | 9 | 18 | 2 | 0 | 362 | 0, 0 and 0
+241 120 60 90 | 100011 | 1 | 2 | 1 | 100011 | 181 | 0, 0 and 0
+241 120 60 180 | 243451 | 1 | 2 | 1 | 0 | 181 | 0, 0 and 0
+for the status alone the client enters none of these functions

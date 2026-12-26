@@ -1,0 +1,2 @@
+# Step M61 (doc/TASK-LEAN-AFTER-692.md): classes with some remainders fixed and the others open, the experiment and its proofs.
+Cleap/Bridge/M61Partial.lean

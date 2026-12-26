@@ -1,0 +1,18 @@
+compared: 42000 queries, by the weights and by the listed table
+  with won assignments: 24658
+  with lost assignments: 22471
+  with halted assignments: 12707
+  with all three: 1269
+noticed: each end counts once, at 38686 queries
+noticed: a repeated key counts twice, at 11226 queries
+noticed: the presets are forgotten, at 30350 queries
+noticed: the route is forgotten, at 23200 queries
+refused: 10 malformed requests
+what one request enters: weights, two^, and all functions of the solver that lists completions (CA15A.Solve, CA13H.Enumerate)
+keys fuel | won lost halted | c: ends weighted | multiplications | solver | t: rows added | solver
+4 2 | 8 8 0 | 3 | 7 | 0 | 16 | 54
+8 2 | 128 128 0 | 3 | 19 | 0 | 256 | 426
+12 2 | 2048 2048 0 | 3 | 31 | 0 | 4096 | 6198
+12 1 | 0 2048 2048 | 2 | 22 | 0 | 4096 | 4132
+64 2 | 9223372036854775808 9223372036854775808 0 | 3 | 187 | 0 | not run
+256 2 | 57896044618658097711785492504343953926634992332820282019728792003956564819968 57896044618658097711785492504343953926634992332820282019728792003956564819968 0 | 3 | 763 | 0 | not run

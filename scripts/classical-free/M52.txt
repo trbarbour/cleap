@@ -1,0 +1,2 @@
+# Step M52 (doc/TASK-LEAN-AFTER-654.md): rows are divided by their common divisor before they are compared, an experiment that no rule uses.
+Cleap/Bridge/M52Norm.lean

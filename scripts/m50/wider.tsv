@@ -1,0 +1,12 @@
+empty	-	0	-	ended	10.328	1792044
+found	one	29999	today	checked	10.074	2600396	7302	4385920	130	579	600696	Eq.rec=60043 Eq.ndrec=60043 Nat.rec=60017 Cleap.Source.Val.rec=60000 Nat.casesOn=30015 Option.casesOn=30015
+found	one	30000	today	checked	13.243	2600564	478	5410715	130	579	600716	Eq.rec=60045 Eq.ndrec=60045 Nat.rec=60019 Cleap.Source.Val.rec=60002 Nat.casesOn=30016 Option.casesOn=30016
+found	one	30001	today	checked	14.787	2600496	658	6230016	130	579	600736	Eq.rec=60047 Eq.ndrec=60047 Nat.rec=60021 Cleap.Source.Val.rec=60004 Nat.casesOn=30017 Option.casesOn=30017
+found	one	32767	today	checked	10.922	2671520	491	4773006	130	579	656056	Eq.rec=65579 Eq.ndrec=65579 Nat.rec=65553 Cleap.Source.Val.rec=65536 Nat.casesOn=32783 Option.casesOn=32783
+found	one	32768	today	checked	11.175	2671476	421	4506951	130	579	656076	Eq.rec=65581 Eq.ndrec=65581 Nat.rec=65555 Cleap.Source.Val.rec=65538 Nat.casesOn=32784 Option.casesOn=32784
+found	one	32769	today	checked	10.966	2671476	401	4389852	130	579	656096	Eq.rec=65583 Eq.ndrec=65583 Nat.rec=65557 Cleap.Source.Val.rec=65540 Nat.casesOn=32785 Option.casesOn=32785
+found	one	36000	today	checked	15.020	2753244	416	7009544	130	579	720716	Eq.rec=72045 Eq.ndrec=72045 Nat.rec=72019 Cleap.Source.Val.rec=72002 Nat.casesOn=36016 Option.casesOn=36016
+found	one	40000	today	checked	12.926	2856244	502	5551614	130	579	800716	Eq.rec=80045 Eq.ndrec=80045 Nat.rec=80019 Cleap.Source.Val.rec=80002 Nat.casesOn=40016 Option.casesOn=40016
+found	one	42000	today	checked	16.619	2907844	471	7155415	130	579	840716	Eq.rec=84045 Eq.ndrec=84045 Nat.rec=84019 Cleap.Source.Val.rec=84002 Nat.casesOn=42016 Option.casesOn=42016
+found	one	45000	today	checked	44.497	3010704	572	21061504	130	579	900716	Eq.rec=90045 Eq.ndrec=90045 Nat.rec=90019 Cleap.Source.Val.rec=90002 Nat.casesOn=45016 Option.casesOn=45016
+found	one	52000	today	over	60.055	3138104	
