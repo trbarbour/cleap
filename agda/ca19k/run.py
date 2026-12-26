@@ -3,8 +3,8 @@
 with it, its repeated work counted, and each request timed by itself (doc/reports/REPORT-CA19K.md). Run by hand; the study's
 check covers agda/clients/CA19K and agda/test/refused/CA19K only.
 
-    nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py check'                 replies, pauses, translated quotas, calls; against recorded.txt
-    nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py record'                the same, but write agda/ca19k/recorded.txt
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py check'                 replies, pauses, translated quotas, calls; against ca20g/recorded.txt
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py record'                the same, but write agda/ca20g/recorded.txt
     nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py fault'                 five wrong clients; the check must see them
     nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py measure 7 <raw.csv>'   a warm-up and 7 rounds, then the table
     nix-shell agda/toolchain.nix --run 'python3 agda/ca19k/run.py memory'                live and resident memory, not timed
@@ -34,7 +34,7 @@ from types import ModuleType
 from typing import Final, NoReturn
 
 HERE: Final = Path(__file__).resolve().parents[1]
-RECORDED: Final = HERE / "ca19k" / "recorded.txt"
+RECORDED: Final = HERE / "ca20g" / "recorded.txt"         # since the repair; ca19k/recorded.txt has the counts before it
 ALL: Final = 10 ** 9
 Plan = tuple[tuple[int, int, int], ...]                  # answers, quota, how often
 
@@ -356,10 +356,10 @@ def counted(programs: Programs) -> list[str]:
         # The control asks three times for each request but the last: what that one leaves is not asked for.
         if ticks != (want := {"l": sum(spent), "c": sum(spent), "s": sum(spent), "t": 3 * sum(spent) - spent[-1]}):
             fail(f"{w}, {k}, {q}: `tick` is called {ticks} times; expected {want}")
-        # CA17B's and CA18F's compiled `step` has each transition three times. All of them are done by the end.
-        if {e: moves[e] for e in "oscl"} != (want := {"o": once, "s": once, "c": 3 * once, "l": 3 * once}) or moves["t"] <= 3 * once:
+        # One for each transition, in all of them since step CA20G repaired CA17B and CA18F. Before it `c` and `l` had three.
+        if {e: moves[e] for e in "oscl"} != (want := {"o": once, "s": once, "c": once, "l": once}) or moves["t"] <= once:
             fail(f"{w}, {k}, {q}: `advance` is called {moves} times; expected {want}, and more by the control")
-        lines.append(f"{w.member} {w.p} {w.m} {w.h} {w.n}, {k if k < ALL else 'all'} within {q if q < ALL else 'any'} | {len(spent)} | {sum(spent)} | {ticks['t']} | {once} | {3 * once} | {moves['t']}")
+        lines.append(f"{w.member} {w.p} {w.m} {w.h} {w.n}, {k if k < ALL else 'all'} within {q if q < ALL else 'any'} | {len(spent)} | {sum(spent)} | {ticks['t']} | {once} | {once} | {moves['t']}")
     return lines
 
 

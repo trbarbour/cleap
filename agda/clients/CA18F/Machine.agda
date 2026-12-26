@@ -22,6 +22,13 @@ data State (A : Set) : Set where
   searching : List A → List (Item A) → List (Waiting A) → State A
   opening   : Nat → List A → List (Waiting A) → Item A → List (Item A) → State A
 
+-- Only for the compiled program (step CA20G). Agda's compiler unfolds `lift`, and then the
+-- argument stands there three times and is computed three times. It leaves `once` as a
+-- call, so the argument is computed once. For proofs `once f x` is `f x`.
+private
+  once : {A B : Set} → (A → B) → A → B
+  once f x = f x
+
 lift : {A : Set} → C.State A → State A
 lift σ = searching (C.latest σ) (C.now σ) (C.later σ)
 
@@ -40,7 +47,7 @@ raise g σ                          = σ
 
 step : {A : Set} → State A → State A
 step (searching vs [] ws)               = searching vs [] ws
-step (searching vs (item n t x ∷ k) ws) = lift (C.advance vs ws n t x k)
+step (searching vs (item n t x ∷ k) ws) = once lift (C.advance vs ws n t x k)
 step (opening g vs (w ∷ ws) i k)        = open-one g vs w ws (i ∷ k)
 step (opening g vs []       i k)        = searching vs (i ∷ k) []
 
