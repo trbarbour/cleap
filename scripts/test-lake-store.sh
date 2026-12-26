@@ -205,6 +205,35 @@ grep -q 'Built ' "$tmp/out.txt" && fail "executable: something was built again: 
 rm "$pkg/Tool.lean"; cp "$tmp/lakefile.toml" "$pkg/lakefile.toml"
 write_tree
 
+# CB4, stage 2: scripts/prune-store.sh as both workflows call it. Built without -o, the store is the very one that -o gives;
+# a store that lacks a module is refused, though the build directory shows nothing amiss, and so is a stale directory.
+write_tree
+printf '.lake\nlake-manifest.json\n' > "$pkg/.gitignore"
+git -C "$pkg" init -q; git -C "$pkg" add -A; git -C "$pkg" -c user.name=t -c user.email=t@t commit -qm t
+way() {  # $1 the way, $2 a command run between build and pruning; leaves the store in $tmp/work. Prints the output
+  rm -rf "$pkg/.lake" "$tmp/work"; mkdir -p "$tmp/work/outputs"; trace_begin
+  local evidence="$tmp/token" record=()
+  [ "$1" = traces ] || { evidence="$tmp/live.jsonl"; record=(-o "$tmp/live.jsonl"); }
+  (cd "$pkg" && export LAKE_CACHE_DIR="$tmp/work" && lake build --wfail "${record[@]}" >/dev/null 2>&1 && eval "$2" \
+     && touch "$tmp/pruned-after" && "$root/scripts/prune-store.sh" "$1" "$tmp/work" "$evidence" 2>&1)
+}
+store_digest() { python3 "$root/scripts/lake_live.py" digest "$tmp/work"; }
+way recording true >/dev/null || fail "prune-store: recording"
+recorded=$(store_digest)
+out=$(way traces true) || fail "prune-store: traces: $out"
+grep -q 'needs no compilation' <<<"$out" || fail "prune-store: traces didn't try the store: $out"
+[ "$(store_digest)" = "$recorded" ] || fail "prune-store: the two ways leave different stores"
+[ -z "$(find "$tmp/work" -type f -newer "$tmp/pruned-after")" ] || fail "prune-store: trying the store wrote to it (ci.yml's save rule)"
+[ "$(git -C "$pkg" worktree list | wc -l)" -eq 1 ] || fail "prune-store: left a worktree"
+out=$(way traces 'rm .lake/build/lib/lean/T/A.* .lake/build/ir/T/A.*') && fail "prune-store: published a store without T.A"
+grep -q "can't be served" <<<"$out" || fail "prune-store: refused a short store for another reason: $out"
+out=$(way traces 'rm .lake/build/lib/lean/T/A.trace') && fail "prune-store: accepted an output without its trace"
+grep -q 'outputs have no trace' <<<"$out" || fail "prune-store: another reason: $out"
+out=$(way traces "rm '$tmp/token'") && fail "prune-store: accepted a build directory without evidence"
+set +e; ./scripts/prune-store.sh other "$tmp/work" "$tmp/token" >/dev/null 2>&1; rc=$?; set -e
+[ "$rc" -eq 2 ] || fail "prune-store: an unknown way gave $rc"
+rm -rf "$pkg/.git" "$pkg/.gitignore"
+
 # The hazard behind save-on-green: keep the store after a failed --wfail build, and the warning passes.
 SH="$tmp/hazard"
 write_tree

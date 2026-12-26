@@ -1,0 +1,2 @@
+# Step M78 (doc/TASK-LEAN-AFTER-754.md): rows compared up to positive factors, the experiment and its proofs.
+Cleap/Bridge/M78Compare.lean

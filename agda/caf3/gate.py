@@ -458,7 +458,8 @@ def revision_of(agda: Path) -> str:
         return "unknown"
 
 
-def check(agda: Path, base: str | None, audited: bool, result: Path | None) -> int:
+def check(agda: Path, base: str | None, audited: bool, result: Path | None, evidence: Callable[[Path, Sequence[str]], Evidence] = collect) -> int:
+    """`evidence` is one run of the collector, or what CI's two jobs collected (shares.py)."""
     findings: list[str] = []
     unknown: list[str] = []
 
@@ -495,7 +496,7 @@ def check(agda: Path, base: str | None, audited: bool, result: Path | None) -> i
         establish("the comparison with the base", history)
 
     def audit() -> list[str]:
-        ev = collect(agda, sorted(e.path for e in inventory.values() if e.kind in ROOTS))
+        ev = evidence(agda, sorted(e.path for e in inventory.values() if e.kind in ROOTS))
         j = judge(inventory, ev)
         for c in get_args(Class):
             mine = [r for r in j.roots if r.cls == c]

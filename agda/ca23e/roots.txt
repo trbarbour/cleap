@@ -1,0 +1,7 @@
+clients/CA23E/Numbers.agda
+clients/CA23E/Carry.agda
+clients/CA23E/Moved.agda
+clients/CA23E/Block.agda
+clients/CA23E/Wins.agda
+clients/CA23E/Looks.agda
+clients/CA23E/Controls.agda

@@ -1,7 +1,7 @@
 {-# LANGUAGE LambdaCase #-}
 -- Are the two tools closed against bad input? The classifier is tried on the recorded evidence with every record in turn
 -- taken out, repeated or changed. The root checker is tried on copies of the pilot, each with one change far below its root.
-module SelfTest (classifierTests, rootTests) where
+module SelfTest (classifierTests, rootTests, tokenTests) where
 
 import Control.Monad (forM)
 import Data.List (isInfixOf, isPrefixOf)
@@ -13,6 +13,7 @@ import Classify
 import Evidence
 import Roots
 import Text (replaceAll)
+import Tokens
 
 type Test = (String, Either String ())
 
@@ -94,6 +95,31 @@ classifierTests evidence verdicts = case (readLog evidence, classify evidence) o
     ]
   (a, b) -> [("the recorded evidence can be read", Left (either id (const "") a ++ either id (const "") b))]
 
+-- | What the tokens of a source ask for. The places are the tokens' own numbers.
+tokenTests :: [Test]
+tokenTests =
+  [ expect ("tokens: " ++ name) (got == want) (show got)
+  | (name, tokens, want) <-
+      [ ("a number, a negative one, and one in base 16 with an E", [n "3", n "-3", n "0x1E"], Right [(0, Natural), (1, Natural), (2, Natural)])
+      , ("decimal numbers", [n "1.5", n "2e3", n "-1.0"], Right [(0, Decimal), (1, Decimal), (2, Decimal)])
+      , ("a character and a text", [s "'\"'", s "\"'\""], Right [(0, Character), (1, Text)])
+      , ("quote and quoteTerm", [k "quote", k "quoteTerm", k "unquote"], Right [(0, Quote), (1, QuoteTerm)])
+      , ("with … in for two values, with a let in the first", map k ["with", "let", "in", "in", "in"], Right [(3, WithIn), (4, WithIn)])
+      , ("a let without in, in a do within the brackets of a with", [k "with", y "(", k "do", k "let", y ")", k "in"], Right [(5, WithIn)])
+      , ("the same in two brackets, and a let with its in beside it", [k "with", y "{{", k "do", k "let", y "(", k "let", k "in", y ")", y "}", y "}", k "in"], Right [(10, WithIn)])
+      , ("a let around a bracket that has a with", [k "let", y "(", k "with", y ")", k "in"], Right [])
+      , ("let … in below a with that has no in", map k ["with", "let", "in"], Right [])
+      , ("the number of a fixity, and the one after it", [k "infixl", n "6", n "7", k "infix", n "-1", k "infixr", n "2.5"], Right [(2, Natural)])
+      , ("the text of a warning, and the one after it", [k "WARNING_ON_USAGE", s "\"t\"", s "\"u\"", k "WARNING_ON_IMPORT", s "\"v\""], Right [(2, Text)])
+      , ("nothing", [], Right [])
+      ]
+  , let got = uses (number tokens)
+  ] ++
+  [ expect ("tokens: a " ++ show kind ++ " that is " ++ show text) (either (const True) (const False) (uses (number [(kind, text)]))) "accepted"
+  | (kind, text) <- [(Number, "x3"), (Number, ""), (String, "t\""), (String, ""), (Symbol, "("), (Symbol, ")"), (Symbol, "{{")] ]
+  where n = (,) Number; s = (,) String; k = (,) Keyword; y = (,) Symbol
+        number ts = [(i, a, b) | (i, (a, b)) <- zip [0 :: Int ..] ts]
+
 -- | rootTests <tools> <scratch directory>
 rootTests :: Tools -> FilePath -> IO [Test]
 rootTests tools scratch = do
@@ -116,6 +142,7 @@ rootTests tools scratch = do
     pragma o = edit "--safe --cubical-compatible" ("--safe --cubical-compatible " ++ o)
     core r = case r of Right x -> null (violations x); _ -> False
     violates m why r = case r of Right x -> not (null (violations x)) && all (\ (m', w) -> m' == m && why `isPrefixOf` w) (violations x); _ -> False
+    violatesBoth m whys r = case r of Right x -> violations x == map ((,) m) whys; _ -> False
     stops why = either (why `isInfixOf`) (const False)
     changes =
       [ ("the pilot as it is", const (pure ()), core)
@@ -128,6 +155,9 @@ rootTests tools scratch = do
       , ("a module below with --erasure", pragma "--erasure", stops "[InfectiveImport]")
       , ("a module below that declares a primitive itself", edit "\nopen import Kics.Base\n" ("\nopen import Kics.Base\nopen import Agda.Primitive\nprimitive\n"
           ++ "  primForce : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) → (∀ x → B x) → B x\n"), violates "Kics.Bag" "declares the primitive primForce")
+      , ("a new module that writes a number without importing its type, after one that does", \ copy -> writeFile (copy </> "src/Low.agda")
+          "{-# OPTIONS --safe --cubical-compatible #-}\nmodule Low where\ndata Box {A : Set} (x : A) : Set where\n  box : Box x\nb = box {x = 3}\n" >> importing "Low" copy,
+          violatesBoth "Low" ["uses Agda.Builtin.Nat and doesn't import it", "writes a number in line 5, and nothing that it imports binds the builtin NATURAL"])
       , ("a module that isn't there", importing "Kics.Nowhere", stops "[FileNotFound]")
       , ("a module in two places", \ copy -> createDirectory (copy </> "clients/Kics") >> writeFile (copy </> "clients/Kics/Bag.agda") "module Kics.Bag where\n", either (const True) (const False))
       , ("a library file without -W error", \ copy -> writeFile (copy </> "cleap-agda.agda-lib") "name: cleap-agda\ninclude: src clients test/refused\ndepend: cubical\nflags: --safe\n",

@@ -1,0 +1,30 @@
+compared: 22164 requests, bounds, status and questions; 3694 of them also by paths with fuel for everything
+  stopped by fuel: 4319
+    with a question to a block: 2747
+    one number already, and still cut: 660
+    the lower number is the final one: 1570
+    the upper number is the final one: 1815
+noticed: one winner for each stopped prefix, too many at 1040 requests
+refused: 8 malformed requests
+what one request enters, for a block of 12 keys: calls of the solver (CA19B.Told.solved), rows it builds, whole or in part
+(CA13H.Enumerate.extend), and draws of the runtime's search (CA20C.Ends.endsC)
+block, engine, fuel | answer | solver | rows | draws
+every row wins, i, 0 | 1 4096 cut 1 | 1 | 12 | 0
+every row wins, i, 6 | 1 4096 cut 1 | 1 | 12 | 0
+every row wins, i, 11 | 1 4096 cut 1 | 1 | 12 | 0
+every row wins, i, 12 | 4096 4096 exhausted 0 | 1 | 4095 | 0
+every row wins, p, 12 | 4096 | 0 | 0 | 4095
+no row wins, i, 0 | 0 0 cut 1 | 1 | 0 | 0
+no row wins, i, 6 | 0 0 cut 1 | 1 | 0 | 0
+no row wins, i, 11 | 0 0 cut 1 | 1 | 0 | 0
+no row wins, i, 12 | 0 0 exhausted 0 | 1 | 0 | 0
+no row wins, p, 12 | 0 | 0 | 0 | 4095
+two rows win, i, 0 | 1 4096 cut 1 | 1 | 12 | 0
+two rows win, i, 6 | 1 4096 cut 1 | 1 | 12 | 0
+two rows win, i, 11 | 1 4096 cut 1 | 1 | 12 | 0
+two rows win, i, 12 | 2 2 exhausted 0 | 1 | 23 | 0
+two rows win, p, 12 | 2 | 0 | 0 | 4095
+64 blocks, i, 0 | 0 4096 cut 0 | 0 | 0 | 0
+64 blocks, i, 6 | 64 4096 cut 64 | 64 | 384 | 0
+64 blocks, i, 11 | 64 4096 cut 64 | 64 | 384 | 0
+64 blocks, i, 12 | 4096 4096 exhausted 0 | 64 | 4032 | 0

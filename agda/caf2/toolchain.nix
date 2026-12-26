@@ -16,16 +16,17 @@ let
   wanted = pin.lib.unique (pin.lib.splitString " " names);
 
   flags = "-Wall -Werror -O0 -threaded -outputdir $NIX_BUILD_TOP";
+  sources = name: keep: builtins.path { inherit name; path = ./src; filter = p: _: keep (baseNameOf p); };
   # Reads the interfaces of one compiler, so it is linked with that compiler's own library.
   reader = name: agda:
     let pkgs = if name == "pin" then pin else newer;
     in pkgs.runCommand "caf2-reader-${name}" { } ''
       mkdir -p $out/bin
-      ${pkgs.haskellPackages.ghcWithPackages (_: [ agda ])}/bin/ghc ${flags} -o $out/bin/reader ${./src/Reader.hs}
+      ${pkgs.haskellPackages.ghcWithPackages (_: [ agda ])}/bin/ghc ${flags} -i${sources "caf2-tokens" (f: f == "Tokens.hs")} -o $out/bin/reader ${./src/Reader.hs}
     '';
   program = pin.runCommand "caf2" { } ''
     mkdir -p $out/bin
-    ${pin.haskellPackages.ghc}/bin/ghc ${flags} -i${builtins.path { path = ./src; name = "caf2-src"; filter = p: _: baseNameOf p != "Reader.hs"; }} \
+    ${pin.haskellPackages.ghc}/bin/ghc ${flags} -i${sources "caf2-src" (f: f != "Reader.hs")} \
       -o $out/bin/caf2 Main
   '';
   one = name:

@@ -12,17 +12,17 @@
 # Step CA11J does the same for a client of the answers and their certificate, with agda/expected/interface-imports.txt: no search.
 # Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
 # backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs each part
-# on a machine of its own, those that its matrix lists (they must be PARTS: scripts/change_routes.py), and
-# nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
+# on a machine of its own, those that its matrix lists, but for `roots`, which the jobs `agda-roots` and `agda-verdict` do on
+# three (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
 PARTS=(modules studies1 studies2 clients generator collision routes roots)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 # Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
 # CAF3; doc/ARCHITECTURE.md, "Agda audit classes and strictness"). It has a toolchain of its own, so it runs before the
-# study's is entered. CLEAP_AGDA_BASE is the commit that the inventory is compared with; CI gives it. If it is empty there is
-# no verdict, and if it isn't set, as by hand, the gate says that it compared nothing. It ends with 1 if a rule is broken,
-# and with 2 if there is no verdict.
+# study's is entered. CLEAP_AGDA_BASE is the commit that the inventory is compared with. If it is empty there is no verdict,
+# and if it isn't set the gate says that it compared nothing. It ends with 1 if a rule is broken, and with 2 if there is no
+# verdict. CI does the same with caf3/shares.py, whose jobs share the work and end sooner.
 roots() {
   command -v python3 >/dev/null || { echo "agda check: no verdict on the roots: part roots needs python3" >&2; return 2; }
   python3 "$here/caf3/gate.py" check ${CLEAP_AGDA_BASE+--base "$CLEAP_AGDA_BASE"}

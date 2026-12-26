@@ -1,6 +1,6 @@
 -- What Reader.hs prints about modules, as a value. Anything unexpected in it is an error.
 module Interfaces
-  ( Module, Facts (..), Mode (..), parseFacts, option, mode, safe, erasure, fatalWarnings, warnsOfIndexedMatch
+  ( Module, borrowed, Facts (..), Mode (..), parseFacts, option, mode, safe, erasure, fatalWarnings, warnsOfIndexedMatch
   ) where
 
 import Data.List (isInfixOf, stripPrefix)
@@ -11,12 +11,15 @@ import Data.Set (Set)
 import Text.Read (readMaybe)
 
 import Text (splitOn)
+import Tokens (Use, builtin, phrase)
 
 type Module = String
 
 data Facts = Facts
   { source     :: FilePath
   , imports    :: Set Module
+  , mentions   :: Set Module          -- ^ the other modules whose names its definitions mention
+  , uses       :: Map Use Int         -- ^ what its tokens ask for without naming it, with the first line where they do
   , options    :: Map String String   -- ^ every option that was in force, by the name of its field in Agda
   , postulates :: [String]
   , compiled   :: [String]            -- ^ definitions with a replacement in the target language
@@ -39,8 +42,11 @@ parseFacts text = case reverse (map (splitOn '\t') (lines text)) of
     step line rest = rest >>= flip add line
     add known [m, "source", s]
       | m `Map.member` known = Left (m ++ " is described twice")
-      | otherwise = Right (Map.insert m (Facts s Set.empty Map.empty [] [] [] [] []) known)
+      | otherwise = Right (Map.insert m (Facts s Set.empty Set.empty Map.empty Map.empty [] [] [] [] []) known)
     add known [m, "import", x]         = change known m $ \ f -> f { imports = Set.insert x (imports f) }
+    add known [m, "mention", x]        = change known m $ \ f -> f { mentions = Set.insert x (mentions f) }
+    add known [m, "use", u, at] | Just u' <- readMaybe u, Just n <- readMaybe at =
+      change known m $ \ f -> f { uses = Map.insertWith min u' n (uses f) }
     add known [m, "option", name, v]   = change known m $ \ f -> f { options = Map.insert name v (options f) }
     add known [m, "postulate", x]      = change known m $ \ f -> f { postulates = x : postulates f }
     add known [m, "compiled", x]       = change known m $ \ f -> f { compiled = x : compiled f }
@@ -51,6 +57,17 @@ parseFacts text = case reverse (map (splitOn '\t') (lines text)) of
     change known m f
       | m `Map.member` known = Right (Map.adjust f m known)
       | otherwise = Left (m ++ " has facts but no source")
+
+-- | What a module uses though its imports don't lead there, from the facts of all modules and the set of those that it reaches.
+-- Agda lets a module use the builtins of whatever was imported before it, so a number may have a type that the module never
+-- imports (doc/reports/REPORT-CAF9B.md). Two signs show it. The definitions mention a module; but Agda drops private
+-- definitions that nothing uses. And the tokens of the source ask for a builtin (Tokens.hs); but only in the ways listed
+-- there. Agda loads its two primitive modules before every other, so nobody has to import them.
+borrowed :: Map Module Facts -> Set Module -> Facts -> [String]
+borrowed known reached f =
+  ["uses " ++ x ++ " and doesn't import it" | x <- Set.toList (mentions f `Set.difference` reached `Set.difference` Set.fromList ["Agda.Primitive", "Agda.Primitive.Cubical"])]
+  ++ ["writes " ++ phrase u ++ " in line " ++ show at ++ ", and nothing that it imports binds the builtin " ++ builtin u | (u, at) <- Map.toList (uses f), builtin u `Set.notMember` bound]
+  where bound = Set.fromList [b | g <- Map.elems (Map.restrictKeys known reached), ("builtin", b) <- bindings g]
 
 option :: String -> Facts -> Either String String
 option name f = maybe (Left ("this Agda has no option " ++ name)) Right (Map.lookup name (options f))

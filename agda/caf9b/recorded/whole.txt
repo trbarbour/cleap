@@ -1,0 +1,7 @@
+joint: 569 roots, exit 0 after 729 s
+share1: 240 roots, exit 0 after 483 s
+share2: 329 roots, exit 0 after 473 s
+interfaces: 623 together; apart 384 and 470, 231 of them in both
+in one way only: 0; the parts' own differ in 0, and differ from those of all together in 0
+modules that use what they don't import: 0
+last import: passes, 13.9 s after 0.1 s for copying 623 interfaces of 106 MB; checked: CLeaPAuditedRoots

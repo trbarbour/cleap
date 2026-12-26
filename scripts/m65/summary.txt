@@ -1,0 +1,157 @@
+client: outcomes {('today', 'shown'): 648, ('exact', 'shown'): 648, ('core', 'shown'): 648}
+client: requests with one message in all runs: 216
+
+client: whole command, 216 requests
+  today                                             285    4,359   23,831   total   201.2 s
+  exact                                             212    3,705   23,450   total   178.1 s
+  core                                              214    3,418   22,598   total   172.8 s
+
+client: steps, 216 requests
+  today: read by Meta                               105    2,078   12,568   total    93.4 s
+  today: confirm                                    191    1,904   11,216   total   107.3 s
+  today: of it the kernel                           157    1,858   11,199   total   101.4 s
+  exact: elaborate                                    2        4       13   total     0.5 s
+  exact: read by Meta                               112    1,974   13,402   total    95.2 s
+  exact: decode, message                              0        1        1   total     0.1 s
+  exact: statement                                    1        1        1   total     0.2 s
+  exact: kernel                                      94    1,735   10,062   total    81.2 s
+  core: elaborate                                     2        4       13   total     0.5 s
+  core: read by Meta                                114    1,970   12,397   total    94.3 s
+  core: decode, message                               0        0        1   total     0.1 s
+  core: statement                                     1        1        2   total     0.2 s
+  core: kernel                                       94    1,584   10,194   total    77.3 s
+
+  exact: median ratio 0.82, slower on 39, by over 100 ms on 8; the worst:
+       630 ms  Bridge.M9Client.under(100, 200) 49  (reading 1955 and 1974, kernel 1054 and 1734)
+       471 ms  Bridge.M25Client.halves(7) 0  (reading 1071 and 996, kernel 1025 and 1238)
+       311 ms  Bridge.M11Client.three(4, 1) any  (reading 1442 and 1509, kernel 1071 and 1325)
+       264 ms  Bridge.M11Client.three(100, 33) any  (reading 1666 and 1867, kernel 1450 and 1531)
+
+  core: median ratio 0.81, slower on 32, by over 100 ms on 4; the worst:
+       284 ms  Bridge.M15Client.pinnedBy(1) 1  (reading 4041 and 4147, kernel 3240 and 3429)
+       227 ms  Bridge.A5Tests.cutFull(0) any  (reading 370 and 447, kernel 331 and 477)
+       133 ms  Bridge.M15Client.pinnedOff() 1  (reading 2283 and 2293, kernel 1813 and 1952)
+       105 ms  Bridge.A4Tests.three(0) any  (reading 275 and 315, kernel 272 and 345)
+
+client: today reads for under 100 ms, 98 requests
+  today                                             170      276      303   total    16.9 s
+  exact                                             144      187      225   total    14.0 s
+  core                                              145      189      227   total    14.1 s
+
+client: today reads for 100 ms to 1 s, 101 requests
+  today                                             533    1,731    2,630   total    74.3 s
+  exact                                             410    1,456    2,334   total    60.3 s
+  core                                              402    1,453    1,939   total    58.8 s
+
+client: today reads for 1 s or more, 17 requests
+  today                                           4,546   23,831   23,831   total   109.9 s
+  exact                                           4,246   23,450   23,450   total   103.8 s
+  core                                            4,251   22,598   22,598   total    99.9 s
+
+client: 14 requests eleven times; medians of today, and what an arm adds: of the medians, and the spread within a run; what the kernel adds
+    2729   exact   +668 (+619 to +668; +651)   core    +63 (+24 to +101; +64)  Bridge.M9Client.under(100, 200) 49
+    2353   exact   +287 (+262 to +287; +269)   core   -290 (-329 to -287; -299)  Bridge.M11Client.three(4, 1) any
+    6427   exact   +275 (+119 to +328; +298)   core   +257 (+116 to +259; +231)  Bridge.M13Client.pinned() 1
+    6799   exact   +221 (-12 to +228; +152)   core   +106 (+17 to +233; +134)  Bridge.M15Client.pinnedBy(1) 1
+     809   exact   +152 (+130 to +154; +149)   core    +34 (+23 to +43; +39)  Bridge.M15Client.chased() 1
+    2893   exact   +132 (+108 to +160; +97)   core   -394 (-475 to -407; -454)  Bridge.M11Client.three(100, 33) any
+    1578   exact    +96 (+44 to +121; +61)   core    +96 (+48 to +103; +61)  Bridge.M25Client.halves(7) 0
+    4103   exact    +95 (-4 to +90; +75)   core    +88 (+19 to +88; +70)  Bridge.M13Client.round3H() any
+    3813   exact    +77 (+59 to +129; +97)   core    +22 (+65 to +143; +82)  Bridge.M15Client.pinnedOff() 1
+     622   exact    +27 (+10 to +35; +23)   core    +29 (+2 to +37; +26)  Bridge.A4Tests.twoRows(0) any
+    2939   exact    +17 (-9 to +57; +35)   core     +0 (-22 to +89; +30)  Bridge.M12Client.gapSum() any
+     628   exact    +14 (+9 to +25; +17)   core    +17 (+9 to +34; +19)  Bridge.A5Tests.cutFull(0) any
+     963   exact     +3 (-42 to +25; +14)   core   -171 (-184 to -123; -157)  Bridge.M8Client.shared(100, 10) any
+     490   exact     -1 (-5 to +14; -4)   core     -6 (-10 to +12; -1)  Bridge.A4Tests.three(0) any
+
+default heartbeat limit: outcomes {('shown', 'shown', 'shown'): 216}
+
+controls
+  value            {'the same': 139, 'exact refused': 77, 'core refused': 77, 'valid refused': 77}
+  source           {'exact refused': 179, 'core refused': 179, 'valid refused': 179, 'the same': 37}
+  status           {'exact refused': 216, 'core refused': 216, 'valid refused': 216}
+  cut              {'exact refused': 216, 'core refused': 216, 'valid refused': 216}
+  detail           {'exact refused': 216, 'core refused': 216, 'valid refused': 211, 'valid accepted': 5}
+  leftOut          {'exact refused': 216, 'core refused': 216, 'valid refused': 212, 'valid accepted': 4}
+  noDetail         {'the same': 110, 'exact refused': 106, 'core refused': 106, 'valid accepted': 106}
+  noLeftOut        {'the same': 213, 'exact refused': 3, 'core accepted': 3, 'valid accepted': 3}
+  true: lines      {'exact refused': 207, 'core refused': 207, 'valid accepted': 207}
+  true: no cycle   {'exact refused': 206, 'core refused': 206, 'valid accepted': 206}
+  true: no tree    {'exact refused': 208, 'core refused': 208, 'valid accepted': 208}
+  true: why        {'exact refused': 40, 'core refused': 40, 'valid accepted': 40}
+  no               {'exact accepted': 216, 'core accepted': 216, 'valid accepted': 216}
+  true: no value tree {'exact refused': 116, 'core refused': 116, 'valid accepted': 116}
+  true: reason     {'exact refused': 14, 'core refused': 14, 'valid accepted': 14}
+  true: nothing    {'exact refused': 106, 'core refused': 106, 'valid accepted': 106}
+  true: cycle      {'exact refused': 2, 'core refused': 2, 'valid accepted': 2}
+  true: unread     {'exact refused': 22, 'core refused': 22, 'valid accepted': 22}
+  true: line       {'exact refused': 4, 'core refused': 4, 'valid accepted': 4}
+  true: tree       {'exact refused': 1, 'core refused': 1, 'valid accepted': 1}
+
+generated: 63 requests; outcomes ('today', 'exact', 'core'): {('depth', 'depth', 'depth'): 18, ('over', 'over', 'over'): 1, ('shown', 'shown', 'shown'): 44}
+generated: the same message: 44 of 44
+
+generated, all show: whole command, 44 requests
+  today                                             662   32,847   42,955   total   370.0 s
+  exact                                             600   35,183   45,389   total   375.2 s
+  core                                              601   35,337   44,156   total   379.3 s
+
+generated, all show: steps, 44 requests
+  today: read by Meta                               302   18,017   21,138   total   191.9 s
+  today: confirm                                    335   14,824   21,817   total   178.0 s
+  today: of it the kernel                           311   14,788   21,796   total   176.8 s
+  exact: elaborate                                    3        4        5   total     0.1 s
+  exact: read by Meta                               295   18,769   21,935   total   196.5 s
+  exact: decode, message                              1        1        2   total     0.0 s
+  exact: statement                                    1        1        2   total     0.0 s
+  exact: kernel                                     296   16,406   23,443   total   178.4 s
+  core: elaborate                                     3        4        5   total     0.1 s
+  core: read by Meta                                300   18,874   21,001   total   196.2 s
+  core: decode, message                               1        2        2   total     0.0 s
+  core: statement                                     1        2        2   total     0.1 s
+  core: kernel                                      292   17,286   23,149   total   182.7 s
+
+  exact: median ratio 0.93, slower on 11, by over 100 ms on 10; the worst:
+      2434 ms  wide:wide:33() any  (reading 21138 and 21935, kernel 21796 and 23443)
+      2343 ms  wide:wide:237() 3  (reading 17816 and 18580, kernel 14602 and 16202)
+      2336 ms  wide:wide:159() 3  (reading 18017 and 18769, kernel 14788 and 16406)
+      2290 ms  neighbours:equalities:71-near() 0  (reading 19996 and 20453, kernel 15576 and 17438)
+
+  core: median ratio 0.92, slower on 11, by over 100 ms on 10; the worst:
+      6541 ms  narrow:narrow:2() 0  (reading 13540 and 13426, kernel 11663 and 18335)
+      2490 ms  wide:wide:159() 3  (reading 18017 and 18874, kernel 14788 and 16456)
+      2270 ms  wide:wide:237() 3  (reading 17816 and 18572, kernel 14602 and 16137)
+      2156 ms  equalities:equalities:16() 0  (reading 9985 and 10908, kernel 8539 and 9790)
+
+generated, not shown by today's command, 0 requests
+
+generated, all show: memory of the process in MB, 44 requests
+  today                                           1,860    4,058    4,505   total   103.7 s
+  exact                                           1,876    5,000    5,439   total   113.3 s
+  core                                            1,875    5,000    5,447   total   113.3 s
+
+large inputs
+  value        10 #logic_neg_show  exit   0     946 ms  has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+  value        10 m65_show         exit   0   1,548 ms  has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+  value       300 #logic_neg_show  exit   0   1,547 ms  has a result: 300, with a = 2 and b = 298 (checked: every guard holds there, and the resul
+  value       300 m65_show         exit   0   1,212 ms  has a result: 300, with a = 2 and b = 298 (checked: every guard holds there, and the resul
+  value     1,000 #logic_neg_show  exit   0   2,915 ms  has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+  value     1,000 m65_show         exit   0   2,036 ms  has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+  value     3,000 #logic_neg_show  exit   0   7,069 ms  has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+  value     3,000 m65_show         exit   0   4,526 ms  has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+  value    10,000 #logic_neg_show  exit   1   2,630 ms  error: maximum recursion depth has been reached
+  value    10,000 m65_show         exit   1   1,841 ms  error: could not synthesize default value for parameter 'h' using tactics
+  value    30,000 #logic_neg_show  exit   1   2,807 ms  error: maximum recursion depth has been reached
+  value    30,000 m65_show         exit   1   2,314 ms  error: could not synthesize default value for parameter 'h' using tactics
+  any          10 #logic_neg_show  exit   0     978 ms  has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+  any          10 m65_show         exit   0     893 ms  has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+  any         300 #logic_neg_show  exit   0   1,313 ms  has a result: 600 (a witness generated from the lower endpoints of the private intervals; 
+  any         300 m65_show         exit   0   1,022 ms  has a result: 600 (a witness generated from the lower endpoints of the private intervals; 
+  any       1,000 #logic_neg_show  exit   0   2,312 ms  has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+  any       1,000 m65_show         exit   0   1,378 ms  has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+  any       3,000 #logic_neg_show  exit   0   4,867 ms  has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+  any       3,000 m65_show         exit   0   2,324 ms  has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+  any      10,000 #logic_neg_show  exit   1   2,504 ms  error: maximum recursion depth has been reached
+  any      10,000 m65_show         exit   1   4,095 ms  the reply isn't read as one record: maximum recursion depth has been reached
+  any      30,000 #logic_neg_show  exit   1   2,732 ms  error: maximum recursion depth has been reached
+  any      30,000 m65_show         exit   1   4,727 ms  the reply isn't read as one record: maximum recursion depth has been reached

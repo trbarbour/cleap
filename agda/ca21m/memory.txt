@@ -1,0 +1,15 @@
+live MB, the most that a collection found
+payment | page | **client**, status | strict control, status | CA19G's walk, status | reference, status | unpruned, one after the other
+61 ways: 120, 120, 60; 180 | none | 0.05 | 0.85 | 0.05 | 0.71 | 0.05
+61 ways: 120, 120, 60; 180 | first | 0.45 | 0.85 | 1.28 | 0.71 | 0.12
+61 ways: 120, 120, 60; 180 | middle | 0.70 | 0.85 | 1.28 | 0.71 | 0.12
+61 ways: 120, 120, 60; 180 | all | 0.73 | 0.85 | 1.28 | 0.71 | 0.12
+one way: 240, 120, 60; 180 | first | 0.22 | 0.22 | 0.22 | 0.58 | 0.05
+one way: 240, 120, 60; 180 | all | 0.22 | 0.22 | 0.22 | 0.58 | 0.12
+no way: 241, 120, 60; 180 | first | 0.09 | 0.09 | 0.09 | 0.58 | 0.12
+61 ways, cut: 120, 120, 60; 90 | first | 0.45 | 0.70 | 1.03 | 0.42 | 0.12
+61 ways, cut: 120, 120, 60; 90 | middle | 0.70 | 0.70 | 1.04 | 0.42 | 0.12
+61 ways, cut: 120, 120, 60; 90 | all | 0.62 | 0.70 | 1.03 | 0.42 | 0.12
+weak guard: 120, 120, 1; 121 | first | 0.41 | 0.41 | 0.40 | 0.10 | 0.08
+weak guard: 120, 120, 1; 121 | all | 0.40 | 0.40 | 0.41 | 0.10 | 0.09
+target zero: 0, 120, 60; 180 | first | 0.69 | 0.69 | 0.45 | 0.58 | 0.12

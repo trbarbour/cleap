@@ -1,0 +1,14 @@
+# Step CA22K. ../gate.py explains the kinds.
+driver	ca22k/Main.agda	--cubical-compatible	CA22K.Program as a program
+library	ca22k/ca22k.agda-lib	name: cleap-agda-ca22k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22K/Condition.agda	--safe --cubical-compatible
+core-root	clients/CA22K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22K/Overhead.agda	--safe --cubical-compatible
+support-root	clients/CA22K/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca22k/run.py measures
+core-root	clients/CA22K/Tests.agda	--safe --cubical-compatible
+refused	test/refused/CA22K/FailureForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22K/FreeInspection.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22K/OpenKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22K/PaidTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22K/UnrelatedDecision.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22K/WithoutCaller.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

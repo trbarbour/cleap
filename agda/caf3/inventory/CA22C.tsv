@@ -1,0 +1,7 @@
+# Step CA22C. ../gate.py explains the kinds.
+core-root	clients/CA22C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22C/Criterion.agda	--safe --cubical-compatible
+core-root	clients/CA22C/Observing.agda	--safe --cubical-compatible
+refused	test/refused/CA22C/OneLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22C/OneRequest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22C/WithAnswers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

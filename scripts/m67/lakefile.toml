@@ -1,0 +1,16 @@
+# Step M67 (doc/TASK-LEAN-AFTER-726.md): evidence of a miss against a replay, outside the build. `run.sh` says how to use it.
+name = "M67Measure"
+defaultTargets = ["M67"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M33Measure"
+path = "../m33"
+
+[[lean_lib]]
+name = "M67"
+roots = ["Seek", "Cost"]

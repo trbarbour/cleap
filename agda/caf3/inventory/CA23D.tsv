@@ -1,0 +1,10 @@
+# Step CA23D. ../gate.py explains the kinds.
+driver	ca23d/Main.agda	--cubical-compatible	CA23D.Program as a program; what ca23d/run.py compares, counts and times
+library	ca23d/ca23d.agda-lib	name: cleap-agda-ca23d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23D/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA23D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23D/Limited.agda	--safe --cubical-compatible
+core-root	clients/CA23D/Within.agda	--safe --cubical-compatible
+support-root	clients/CA23D/Program.agda	--safe --cubical-compatible	reads a number, a credit and events, and prints what the client shows and is charged; what ca23d/run.py compares, counts and times when compiled
+refused	test/refused/CA23D/CreditIsVerdict.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23D/CreditReset.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

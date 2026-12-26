@@ -1,0 +1,4 @@
+# Step REP49 (doc/TASK-LEAN-AFTER-726.md): two pieces run again, each in an environment of its own.
+Cleap/Bridge/REP49Pad.lean
+Cleap/Bridge/REP49Uses.lean
+Cleap/Tests/REP49Envs.lean

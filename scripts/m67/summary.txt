@@ -1,0 +1,105 @@
+How each rule's failure is shown, by the number of rules
+  client      105 requests: {'run': 331, 'sum': 14, 'case': 53, 'search': 1}; nothing run again on 0
+  wide         16 requests: {'run': 39, 'case': 16, 'sum': 9}; nothing run again on 0
+  equalities    4 requests: {'run': 9, 'case': 4, 'sum': 3}; nothing run again on 0
+  permuted      9 requests: {'run': 19, 'case': 9, 'sum': 8}; nothing run again on 0
+
+client, whole: evidence against a replay, 105 requests; median, 95%, most; ratio of the totals 0.63
+  replay         55.0   1,505.0   4,176.7   total   26.09 s
+  evidence       47.0     509.0   4,058.2   total   16.33 s
+  size of the evidence: median 27, most 1843
+  slower on 52, by over 100 ms on 0; at worst 8.7 ms, Bridge.M11Client.three(100, 33) any
+        4,177 to   4,058 ms  Bridge.M21Client.priced(2, 3) 3  [run run case run sum]
+        3,754 to     682 ms  Bridge.M13Client.halves() any  [run run case sum]
+        1,977 to     974 ms  Bridge.M13Client.round3() any  [run run case run]
+
+client, freeN: evidence against a replay, 14 requests; median, 95%, most; ratio of the totals 0.07
+  replay        126.8   2,242.9   2,242.9   total    4.39 s
+  evidence       21.2      31.0      31.0   total    0.30 s
+  size of the evidence: median 311, most 413
+  slower on 0, by over 100 ms on 0; at worst -35.0 ms, Bridge.A5Tests.twoSat(0) any
+        2,243 to      31 ms  Bridge.M13Client.halves() any  [run run case sum]
+          368 to      23 ms  Bridge.M16Client.rounded() any  [run run case sum]
+          290 to      19 ms  Bridge.M5Tests.sum2U(2, 3) any  [run sum run run]
+
+client, guardsClash: evidence against a replay, 54 requests; median, 95%, most; ratio of the totals 0.52
+  replay         66.5   1,277.5   1,583.5   total   11.51 s
+  evidence       61.1     475.8     615.4   total    6.01 s
+  size of the evidence: median 5, most 1405
+  slower on 13, by over 100 ms on 0; at worst 7.5 ms, Bridge.M11Client.three(100, 33) any
+        1,583 to     594 ms  Bridge.M13Client.round3() any  [run run case run]
+        1,466 to     615 ms  Bridge.M13Client.halves() any  [run run case sum]
+        1,277 to     476 ms  Bridge.M16Client.rounded() any  [run run case sum]
+
+client, guardsClash: first against a replay, 47 requests; median, 95%, most; ratio of the totals 0.53
+  replay         63.1   1,277.5   1,583.5   total    9.49 s
+  first          59.6     483.2     617.6   total    5.04 s
+  size of the evidence: median 5, most 1405
+  slower on 13, by over 100 ms on 0; at worst 7.5 ms, Bridge.M11Client.three(100, 33) any
+        1,583 to     598 ms  Bridge.M13Client.round3() any  [run run case run]
+        1,466 to     618 ms  Bridge.M13Client.halves() any  [run run case sum]
+        1,277 to     483 ms  Bridge.M16Client.rounded() any  [run run case sum]
+
+client, guardsClash: search against a replay, 54 requests; median, 95%, most; ratio of the totals 0.55
+  replay         66.5   1,277.5   1,583.5   total   11.51 s
+  search         58.1     464.0     615.0   total    6.29 s
+  size of the evidence: median 1, most 1
+  slower on 15, by over 100 ms on 0; at worst 1.6 ms, Bridge.M15Client.pinnedOff() 1
+        1,583 to     576 ms  Bridge.M13Client.round3() any  [run run case run]
+        1,466 to     615 ms  Bridge.M13Client.halves() any  [run run case sum]
+        1,277 to     464 ms  Bridge.M16Client.rounded() any  [run run case sum]
+
+generated, whole: evidence against a replay, 29 requests; median, 95%, most; ratio of the totals 0.37
+  replay      9,985.0  38,737.2  67,833.0   total  427.05 s
+  evidence      327.0  30,761.2  37,081.4   total  159.55 s
+  size of the evidence: median 443, most 833
+  slower on 1, by over 100 ms on 1; at worst 3036.7 ms, wide:80() any
+       67,833 to     380 ms  wide:140() any  [run run case sum]
+       38,737 to  37,081 ms  wide:320() any  [run run case run]
+       37,739 to     381 ms  wide:33-rot() any  [run run case sum]
+
+generated, freeN: evidence against a replay, 20 requests; median, 95%, most; ratio of the totals 0.00
+  replay      4,405.1  37,035.2  70,396.6   total  215.18 s
+  evidence       48.0      95.8      97.2   total    1.03 s
+  size of the evidence: median 413, most 803
+  slower on 0, by over 100 ms on 0; at worst -2.0 ms, narrow:133-rot() any
+       70,397 to      96 ms  wide:140() any  [run run case sum]
+       37,035 to      97 ms  wide:340() any  [run run case sum]
+       20,057 to      74 ms  wide:260() any  [run run case sum]
+
+generated, guardsClash: evidence against a replay, 29 requests; median, 95%, most; ratio of the totals 0.09
+  replay        785.3   7,014.6  21,198.1   total   67.64 s
+  evidence      184.2     359.1     774.3   total    5.93 s
+  size of the evidence: median 5, most 75
+  slower on 5, by over 100 ms on 0; at worst 31.5 ms, equalities:350() any
+       21,198 to     319 ms  wide:33-rot() any  [run run case sum]
+        7,015 to     197 ms  equalities:133-rot() any  [run run case run]
+        5,895 to     227 ms  equalities:950() any  [run run case run]
+
+generated, guardsClash: first against a replay, 27 requests; median, 95%, most; ratio of the totals 0.09
+  replay        785.3   7,014.6  21,198.1   total   61.61 s
+  first         182.2     358.2     741.2   total    5.61 s
+  size of the evidence: median 5, most 47
+  slower on 5, by over 100 ms on 0; at worst 38.2 ms, wide:360() any
+       21,198 to     335 ms  wide:33-rot() any  [run run case sum]
+        7,015 to     211 ms  equalities:133-rot() any  [run run case run]
+        4,159 to     271 ms  wide:140() any  [run run case sum]
+
+generated, guardsClash: search against a replay, 29 requests; median, 95%, most; ratio of the totals 0.12
+  replay        785.3   7,014.6  21,198.1   total   67.64 s
+  search        189.7     901.6     995.9   total    7.99 s
+  size of the evidence: median 1, most 1
+  slower on 7, by over 100 ms on 0; at worst 68.3 ms, wide:160() any
+       21,198 to     331 ms  wide:33-rot() any  [run run case sum]
+        7,015 to     996 ms  equalities:133-rot() any  [run run case run]
+        5,895 to     902 ms  equalities:950() any  [run run case run]
+
+Controls, all refused by the kernel
+  other request  133
+  skipped        134
+  twice          134
+  empty          134
+  exchanged      85
+  divisor        34
+  wrong way      82
+  early          25

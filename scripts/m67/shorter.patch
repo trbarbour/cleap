@@ -1,0 +1,91 @@
+diff --git a/Cleap/Bridge/M10Tests.lean b/Cleap/Bridge/M10Tests.lean
+index a1dcc59c..1cccfa8d 100644
+--- a/Cleap/Bridge/M10Tests.lean
++++ b/Cleap/Bridge/M10Tests.lean
+@@ -146,8 +146,11 @@ certificate exists. -/
+ theorem t5_open {n : Nat} {gs : List Con} {w : Open} {l : Nat} (h : searchFrom n gs = .undecided w l)
+     (hs : shares gs = true) : refute? n gs = none ∧ settled n gs = false := by
+   unfold refute? settled
+-  rw [h, hs]
+-  exact ⟨rfl, rfl⟩
++  rw [h, hs, ite_eq_left rfl]
++  refine ⟨?_, rfl⟩
++  split
++  · rename_i hq; cases h.symm.trans (searchLast_refuted.mpr hq)
++  · rfl
+ 
+ /-- What a reply about any result, and one about a value, says of the rules: whether it is a "no". -/
+ def isNo {C R V : Type} : AnyStatus C R V → Bool
+diff --git a/Cleap/Bridge/M67Miss.lean b/Cleap/Bridge/M67Miss.lean
+index 6c2316db..229fe6a3 100644
+--- a/Cleap/Bridge/M67Miss.lean
++++ b/Cleap/Bridge/M67Miss.lean
+@@ -96,7 +96,7 @@ theorem openAt_refute {gs : List Con} {n : Nat} {way : List Nat} (h : openAt gs
+   split
+   · split
+     · rename_i hs
+-      exact absurd (searchLast_refuted.mp hs) (openAt_search h _)
++      exact absurd hs (openAt_search h _)
+     · rfl
+   · rfl
+ 
+@@ -122,22 +122,7 @@ def refuteOnly (n : Nat) (gs : List Con) : Option (List Step) :=
+   else none
+ 
+ /-- **The same tree, or none.** -/
+-theorem refuteOnly_eq (n : Nat) (gs : List Con) : refuteOnly n gs = refute? n gs := by
+-  unfold refuteOnly refute?
+-  split
+-  · cases h : search gs points [List.replicate n 0] with
+-    | refuted ss =>
+-      rw [show searchFrom n gs = .refuted ss from searchLast_refuted.mpr h]
+-      cases ss with
+-      | nil => rfl
+-      | cons s _ => cases s <;> rfl
+-    | found _ | undecided _ _ =>
+-      dsimp only
+-      split
+-      · rename_i hs
+-        rw [show search gs points [List.replicate n 0] = _ from searchLast_refuted.mp hs] at h; cases h
+-      · rfl
+-  · rfl
++theorem refuteOnly_eq (n : Nat) (gs : List Con) : refuteOnly n gs = refute? n gs := rfl
+ 
+ /-- The rule `guardsClash`, run again without the trials. No evidence is needed. -/
+ def searchOk {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Bool :=
+diff --git a/Cleap/Bridge/M9Cases.lean b/Cleap/Bridge/M9Cases.lean
+index 1ae92247..ef7e4ffe 100644
+--- a/Cleap/Bridge/M9Cases.lean
++++ b/Cleap/Bridge/M9Cases.lean
+@@ -563,10 +563,10 @@ def searchFrom (n : Nat) (gs : List Con) : Shared := searchLast points trials tr
+ def shares (gs : List Con) : Bool := gs.any fun c => (pairs? c.cs).isSome
+ 
+ /-- **The refutation by cases**, where the search finds one. One that is a single leaf is left to the rules for a
+-clash and a cycle. -/
++clash and a cycle. The trials for numbers are left out, since they never give a refutation (`searchLast_refuted`). -/
+ def refute? (n : Nat) (gs : List Con) : Option (List Step) :=
+   if shares gs then
+-    match searchFrom n gs with
++    match search gs points [List.replicate n 0] with
+     | .refuted (.split i second :: ss) => some (.split i second :: ss)
+     | _ => none
+   else none
+@@ -577,7 +577,7 @@ theorem refute?_ok {n : Nat} {gs : List Con} {ss : List Step} (h : refute? n gs
+   split at h
+   · split at h
+     · rename_i hs; cases h
+-      exact search_refuted (searchLast_refuted.mp hs)
++      exact search_refuted hs
+     · cases h
+   · cases h
+ 
+@@ -630,7 +630,8 @@ theorem settled_exact {n : Nat} {gs : List Con} (hn : ∀ c ∈ gs, c.cs.length
+         exact refutes_sound hr (eq_of_beq h) hn (searchLast_found hq)
+       | undecided _ _ => rw [hq] at h; cases h
+       | refuted st =>
+-        rw [hq] at h h0
++        rw [hq] at h
++        rw [searchLast_refuted.mp hq] at h0
+         cases st with
+         | nil => cases h
+         | cons s st =>

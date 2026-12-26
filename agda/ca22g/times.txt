@@ -1,0 +1,20 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.94 (0.73-1.13) | 0.07 | 0.05
+14 keys, 2 drawn, first | s | 100 | 3.92 (3.53-5.64) | 3.88 | 0.09
+14 keys, 2 drawn, first | l | 100 | 3.18 (2.98-3.94) | 5.50 | 0.08
+14 keys, 2 drawn, last | s | 100 | 4.90 (4.46-5.87) | 4.56 | 0.09
+14 keys, 2 drawn, last | l | 1 | 2.51 (2.27-2.54) | 6.47 | 0.08
+14 keys, 8 drawn, first | s | 100 | 4.23 (3.73-4.67) | 5.13 | 0.09
+14 keys, 8 drawn, first | l | 100 | 3.60 (3.21-5.25) | 6.75 | 0.09
+14 keys, 8 drawn, last | s | 100 | 8.56 (8.29-11.50) | 8.97 | 0.09
+14 keys, 8 drawn, last | l | 1 | 2.99 (2.69-4.07) | 8.79 | 0.08
+64 keys, 2 drawn, first | s | 100 | 117.58 (114.81-141.68) | 25.18 | 0.15
+64 keys, 2 drawn, last | s | 100 | 154.66 (151.56-227.15) | 27.94 | 0.15
+64 keys, 16 drawn, first | s | 100 | 120.71 (116.15-132.64) | 28.35 | 0.16
+64 keys, 16 drawn, last | s | 100 | 687.88 (671.38-953.72) | 59.16 | 0.17
+256 keys, 2 drawn, first | s | 100 | 6580.30 (6205.67-6997.07) | 262.51 | 1.01
+256 keys, 2 drawn, last | s | 100 | 8578.90 (8281.91-9322.28) | 275.46 | 1.02
+256 keys, 16 drawn, first | s | 100 | 6299.22 (6114.96-7017.46) | 265.69 | 1.02
+256 keys, 16 drawn, last | s | 100 | 34301.50 (33489.38-35907.50) | 396.35 | 1.04
