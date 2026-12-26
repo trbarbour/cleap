@@ -152,7 +152,7 @@ All systems are generated. Nothing here says how large the numbers in users' que
 
 **Timing:** one container with 4 cores (Xeon, 2.1 GHz) and nothing else running, compiled Lean. The second of the three runs has the reverse order of ways.
 
-CHECKS_PLACEHOLDER
+**Run locally**, all with exit code 0, on Lean 4.36.0, after merging main 33310d4: `lake build --wfail` (2,317 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `value_readers.py`; `import-bounds.py`; `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, with `backward.match.sparseCases = false`, also in `scripts/m46/lakefile.toml`.
 
