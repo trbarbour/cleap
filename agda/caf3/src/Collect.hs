@@ -114,7 +114,7 @@ collect agda reader study scratch roots = do
               unless (Map.keys known == Map.keys graph) $ Left "the interfaces are of other modules than the graph's"
               forM_ (Map.keys graph) $ \ m -> unless (reach graph m == reach (Map.map imports known) m) $ Left ("the graph and the interfaces differ in what " ++ m ++ " imports")
               unless (imports (known Map.! top) == Set.fromList (names ++ [m | m <- Set.toList (imports (known Map.! top)), "Agda.Primitive" `isPrefixOf` m])) $ Left "the module over the roots has other imports than the roots"
-              broken <- concat <$> mapM (\ (m, (kind, _, _)) -> map ((,) m) <$> breaches wanted m kind (known Map.! m)) [x | x@(m, _) <- places, m /= top]
+              broken <- concat <$> mapM (\ (m, (kind, _, _)) -> map ((,) m) <$> breaches wanted (reach graph m) m kind (known Map.! m)) [x | x@(m, _) <- places, m /= top]
               Right (report [ (m, kind, shown s, known Map.! m) | (m, (kind, _, s)) <- places] (zip roots names) broken)
         where
           shown s = maybe (maybe s ("$AGDA/" ++) (after "/lib/prim/" s)) ("$PILOT/" ++) (stripPrefix (copy ++ "/") s)
@@ -141,8 +141,8 @@ report modules roots broken = unlines (map (intercalate "\t") body ++ ["end\t" +
       ++ [["breach", m, b] | (m, b) <- broken]
 
 -- | What no audited module may do, whatever its class. Of Agda's own modules, only their mode is judged here.
-breaches :: Map String String -> Module -> Kind -> Facts -> Either String [String]
-breaches wanted m kind f = case kind of
+breaches :: Map String String -> Set Module -> Module -> Kind -> Facts -> Either String [String]
+breaches wanted reached m kind f = case kind of
   Library -> Right []
   Builtin -> do
     s <- safe f; k <- mode f; e <- erasure f
@@ -152,6 +152,7 @@ breaches wanted m kind f = case kind of
     Right $ concat [changed n c v | (n, c) <- Map.toList wanted, let v = options f Map.! n, v /= c]
       ++ ["postulates " ++ p | p <- postulates f] ++ ["replaces " ++ c ++ " in compiled code" | c <- compiled f]
       ++ ["declares the primitive " ++ x ++ " itself" | ("primitive", x) <- bindings f] ++ ["binds the builtin " ++ x ++ " itself" | ("builtin", x) <- bindings f]
+      ++ ["uses " ++ x ++ " and doesn't import it" | x <- borrowed reached f]
       ++ ["has text for " ++ b | b <- foreigns f] ++ ["gives the warning " ++ w | w <- warnings f]
   where
     changed "_optWarningMode" c v = case (warningSet c, warningSet v) of
