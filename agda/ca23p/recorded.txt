@@ -1,0 +1,41 @@
+compared: 40992 requests, each number and two past the end: with the index, by CA22G's selection, both with the rank back, and in the list
+queries: 8480
+  without a success: 3284
+  with halted rows beside successes: 684
+  with one result at two answers: 1595
+without coverage: 146 numbers served with the index as in the list, 76 of them with the smaller number of an equal row as rank
+noticed: the order of the index, at 15 of 32 rows of single paths
+refused: 10 malformed requests
+what one request enters: paths compared, calls of CA18D's open-keys, digits of keys compared (sameID), nodes of the index looked at
+(member) and made anew (put), and all functions of the solver that lists completions (CA15A.Solve, CA13H.Enumerate)
+request | engine | paths | open-keys | sameID | member | put | solver
+8 keys, 2 drawn, first | i | 1 | 0 | 3 | 38 | 57 | 0
+8 keys, 2 drawn, first | o | 1 | 18 | 294 | 0 | 0 | 0
+8 keys, 2 drawn, first | l | 0 | 0 | 99 | 0 | 0 | 21
+8 keys, 2 drawn, last | i | 2 | 0 | 11 | 41 | 57 | 0
+8 keys, 2 drawn, last | o | 2 | 27 | 391 | 0 | 0 | 0
+8 keys, 2 drawn, last | l | 0 | 0 | 219 | 0 | 0 | 222
+8 keys, 2 drawn, past | i | 2 | 0 | 2 | 5 | 31 | 0
+8 keys, 2 drawn, past | o | 2 | 18 | 180 | 0 | 0 | 0
+8 keys, 2 drawn, past | l | 0 | 0 | 219 | 0 | 0 | 222
+12 keys, 6 drawn, first | i | 1 | 0 | 3 | 80 | 133 | 0
+12 keys, 6 drawn, first | o | 1 | 26 | 942 | 0 | 0 | 0
+12 keys, 6 drawn, first | l | 0 | 0 | 309 | 0 | 0 | 29
+12 keys, 6 drawn, last | i | 6 | 0 | 133 | 105 | 133 | 0
+12 keys, 6 drawn, last | o | 6 | 91 | 2547 | 0 | 0 | 0
+12 keys, 6 drawn, last | l | 0 | 0 | 2459 | 0 | 0 | 4170
+12 keys, 6 drawn, past | i | 6 | 0 | 50 | 27 | 87 | 0
+12 keys, 6 drawn, past | o | 6 | 78 | 1864 | 0 | 0 | 0
+12 keys, 6 drawn, past | l | 0 | 0 | 2459 | 0 | 0 | 4170
+64 keys, 2 drawn, first | i | 1 | 0 | 3 | 2082 | 4033 | 0
+64 keys, 2 drawn, first | o | 1 | 130 | 133126 | 0 | 0 | 0
+64 keys, 2 drawn, last | i | 2 | 0 | 11 | 2085 | 4033 | 0
+64 keys, 2 drawn, last | o | 2 | 195 | 176819 | 0 | 0 | 0
+64 keys, 2 drawn, past | i | 2 | 0 | 2 | 5 | 2019 | 0
+64 keys, 2 drawn, past | o | 2 | 130 | 87372 | 0 | 0 | 0
+64 keys, 16 drawn, first | i | 1 | 0 | 3 | 2082 | 4033 | 0
+64 keys, 16 drawn, first | o | 1 | 130 | 133126 | 0 | 0 | 0
+64 keys, 16 drawn, last | i | 16 | 0 | 1768 | 2232 | 4033 | 0
+64 keys, 16 drawn, last | o | 16 | 1105 | 790376 | 0 | 0 | 0
+64 keys, 16 drawn, past | i | 16 | 0 | 800 | 152 | 2152 | 0
+64 keys, 16 drawn, past | o | 16 | 1040 | 700768 | 0 | 0 | 0

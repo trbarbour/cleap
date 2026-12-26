@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Updated 25 December 2026 UTC for constraint observations and representation invariants · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 26 December 2026 for Curie’s Principle · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -92,6 +92,14 @@ For example, drawing two bits and returning only the first gives four derivation
 Use a relation for ordinary solution membership. Before exposing encapsulated search, specify which successful derivations count, how outer choices are factored out, what reordering is permitted and whether duplicates from repeated fuel rounds count. Replaying a path at higher fuel should not invent a new source derivation. D23's suppression of repeated paths and elimination of equal **values** are different operations.
 
 If D24 retains ordered bags, define a canonical source order independent of worker arrival order. Require a stronger preservation theorem inside capsules or restrict optimisations there. A partial bag cannot support a sound negative `isEmpty` test. A first-answer API that exposes timing belongs behind its own explicit interface. Keep budgets and diagnostic counters outside ordinary value equivalence unless the API makes them observable.
+
+### Curie's Principle
+
+**Preserve the symmetries of the problem in its observable answers.** State which transformations preserve the sorts, constraints and observations. For a reversible change of coordinates `g`, require `Answers(g q) = g (Answers(q))` at the declared equality. In particular, a symmetry that fixes the query preserves its whole answer relation. It may exchange individual solutions.
+
+For example, swapping the two distinct bits in a pair exchanges `(0, 1)` and `(1, 0)`. Neither answer is fixed. A search may visit one first. If the interface promises a distinguished answer or an order, identify the extra input or convention that breaks the tie. Test the transformation on both the query and the answers, including any observable multiplicities.
+
+**Integer bounds.** Negating an inequality reverses its direction. For integer `x` and rational `b`, the exact upper bound is `x ≤ ⌊b⌋` and the exact lower bound is `x ≥ ⌈b⌉`. They agree under sign reversal because `⌈−b⌉ = −⌊b⌋`. Check both signs and both directions. Truncation towards zero is symmetric as a map on values, yet replacing both endpoints of `½ ≤ x ≤ ½` by zero admits a spurious solution. Symmetry and preservation of models (§5) are separate obligations.
 
 ### What univalence changes
 
@@ -217,7 +225,7 @@ For the Agda study, classify each audited project module by its role. The verifi
 
 Apply the policy at each importing module, even when auditing an executable root. No core definition, source semantics, search theorem or certificate may depend directly or indirectly on support. Keep proofs of core behaviour in the core. A support program calling that function has its own obligations for what it asks the function to evaluate and what it reports.
 
-Both classes retain safe, Cubical-compatible checking, fatal warnings and the controls on imports, postulates and replacement code. Keep foreign I/O entry points, provisional Cubical experiments and adverse fixtures separately inventoried outside both classes. Neither class may import them. Changes to either builtin list require explicit review. An audited module of either class declares no primitive and binds no builtin itself: otherwise it could take, say, `primForce` without importing `Agda.Builtin.Strict` ([CAF8](reports/REPORT-CAF8.md), section 8). Nor do its definitions use a module that it doesn't reach by its imports: Agda would let it write a number whose type only an earlier, unrelated module imports ([CAF9B](reports/REPORT-CAF9B.md), section 4).
+Both classes retain safe, Cubical-compatible checking, fatal warnings and the controls on imports, postulates and replacement code. Keep foreign I/O entry points, provisional Cubical experiments and adverse fixtures separately inventoried outside both classes. Neither class may import them. Changes to either builtin list require explicit review. An audited module of either class declares no primitive and binds no builtin itself: otherwise it could take, say, `primForce` without importing `Agda.Builtin.Strict` ([CAF8](reports/REPORT-CAF8.md), section 8). Nor do its definitions use a module that it doesn't reach by its imports: Agda would let it write a number whose type only an earlier, unrelated module imports ([CAF9B](reports/REPORT-CAF9B.md), section 4). The same holds for definitions that Agda drops from the interface because nothing uses them. There the audit goes by the tokens of the source: numbers, texts, characters, `quote`, `quoteTerm` and `with … in` ([CAF10](reports/REPORT-CAF10.md), section 6).
 
 [CA10F.Program](../agda/clients/CA10F/Program.agda) uses `primForce` to evaluate the count and sum while consuming answers. [CA10J.Program](../agda/clients/CA10J/Program.agda) uses that consumer. Accept both as executable support. Prefer narrow imports such as `using (primForce)`. The builtin forces weak head normal form. Forcing a pair alone does not force both fields.
 
@@ -323,3 +331,4 @@ The [migration brief](TASK-MODULES.md) applies these conventions to the current 
 * [Pfenning on logical frameworks](https://www.cs.cmu.edu/~fp/public/papers/handbook00.pdf), [call-time choice and let-rewriting](https://arxiv.org/abs/1209.2617) and [certified semantics for relational programming](https://arxiv.org/abs/2005.01018) illustrate three approaches to specifying and executing judgements.
 * [Type- and scope-safe syntax](https://arxiv.org/abs/2001.11001) and [CompCert's account of semantic preservation](https://compcert.org/man/manual.pdf) inform the source and translation boundaries.
 * [Backtracking and interleaving](https://okmij.org/ftp/Computation/LogicT.pdf) and [A cost-aware logical framework](https://arxiv.org/abs/2107.04663) separate scheduling questions from cost specifications.
+

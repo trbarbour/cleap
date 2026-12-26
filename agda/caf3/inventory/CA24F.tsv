@@ -1,0 +1,9 @@
+# Step CA24F. ../gate.py explains the kinds.
+driver	ca24f/Main.agda	--cubical-compatible	prints what CA24F.Program says of each line, for the comparison, the counts and the times
+library	ca24f/ca24f.agda-lib	name: cleap-agda-ca24f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24F/Jump.agda	--safe --cubical-compatible
+support-root	clients/CA24F/Program.agda	--safe --cubical-compatible	The program takes characters and strings and prints numbers
+core-root	clients/CA24F/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA24F/FirstPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24F/PastTheEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

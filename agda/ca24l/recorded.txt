@@ -1,0 +1,37 @@
+compared: 48349 slices, 102809 rows: by the slice, with CA21G's rank and selection for each row, from the whole table, and by sorting all paths
+queries: 8480
+  whose two orders differ: 3079
+  with halted rows beside others: 948
+  without a row: 0
+noticed: the ends of the paths by position, in 8717 slices; a page of the paths sorted afterwards, in 4937
+refused: 10 malformed requests
+what one request enters: comparisons with half a block (rows-in), positions where whole blocks are listed (walkC), rows followed through
+the tree (own-place), steps of the sort (sorted), and all functions of the solver that lists completions (CA15A.Solve, CA13H.Enumerate)
+request | engine | comparisons | walkC | rows followed | sort | solver
+8 keys, 8 rows, first | p | 8 | 4 | 8 | 0 | 0
+8 keys, 8 rows, first | t | 0 | 0 | 8 | 0 | 25
+8 keys, 8 rows, first | b | 0 | 0 | 0 | 20 | 546
+8 keys, 8 rows, across the middle | p | 8 | 9 | 8 | 0 | 0
+8 keys, 8 rows, across the middle | t | 0 | 0 | 8 | 0 | 149
+8 keys, 8 rows, across the middle | b | 0 | 0 | 0 | 268 | 546
+8 keys, 8 rows, last | p | 8 | 4 | 8 | 0 | 0
+8 keys, 8 rows, last | t | 0 | 0 | 8 | 0 | 268
+8 keys, 8 rows, last | b | 0 | 0 | 0 | 511 | 546
+12 keys, 8 rows, first | p | 12 | 4 | 8 | 0 | 0
+12 keys, 8 rows, first | t | 0 | 0 | 8 | 0 | 33
+12 keys, 8 rows, first | b | 0 | 0 | 0 | 24 | 7294
+12 keys, 8 rows, across the middle | p | 12 | 13 | 8 | 0 | 0
+12 keys, 8 rows, across the middle | t | 0 | 0 | 8 | 0 | 2077
+12 keys, 8 rows, across the middle | b | 0 | 0 | 0 | 4112 | 7294
+12 keys, 8 rows, last | p | 12 | 4 | 8 | 0 | 0
+12 keys, 8 rows, last | t | 0 | 0 | 8 | 0 | 4112
+12 keys, 8 rows, last | b | 0 | 0 | 0 | 8191 | 7294
+64 keys, 8 rows, first | p | 64 | 4 | 8 | 0 | 0
+64 keys, 8 rows, across the middle | p | 64 | 65 | 8 | 0 | 0
+64 keys, 8 rows, last | p | 64 | 4 | 8 | 0 | 0
+256 keys, 8 rows, first | p | 256 | 4 | 8 | 0 | 0
+256 keys, 8 rows, across the middle | p | 256 | 257 | 8 | 0 | 0
+256 keys, 8 rows, last | p | 256 | 4 | 8 | 0 | 0
+64 keys, 32 rows, first | p | 64 | 26 | 32 | 0 | 0
+64 keys, 32 rows, across the middle | p | 64 | 85 | 32 | 0 | 0
+64 keys, 32 rows, last | p | 64 | 26 | 32 | 0 | 0
