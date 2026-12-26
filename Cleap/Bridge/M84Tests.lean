@@ -83,7 +83,7 @@ info: 'Cleap.Bridge.M84Once.rowsOnce_same' depends on axioms: [propext]
 #guard_msgs in
 #print axioms M84Once.rowsOnce_same
 /--
-info: 'Cleap.Bridge.M84Once.searchOnce_same' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.M84Once.searchOnce_same' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms M84Once.searchOnce_same
@@ -93,7 +93,7 @@ info: 'Cleap.Bridge.M84Once.refuteOnce_same' depends on axioms: [propext]
 #guard_msgs in
 #print axioms M84Once.refuteOnce_same
 /--
-info: 'Cleap.Bridge.M84Once.verdict_same' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.M84Once.verdict_same' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms M84Once.verdict_same

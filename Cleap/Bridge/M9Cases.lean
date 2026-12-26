@@ -489,6 +489,10 @@ def Shared.orTrial (r : Shared) (t : Unit → Option (List Nat)) : Shared :=
     | none => .undecided w l
   | r => r
 
+theorem Shared.orTrial_congr {r r' : Shared} {t t' : Unit → Option (List Nat)} (hr : r = r') (ht : t () = t' ()) :
+    r.orTrial t = r'.orTrial t' := by
+  subst hr; unfold orTrial; rw [ht]
+
 theorem Shared.orTrial_found {r : Shared} {t : Unit → Option (List Nat)} {y : List Nat} (h : r.orTrial t = .found y) :
     r = .found y ∨ t () = some y := by
   cases r with
@@ -533,13 +537,106 @@ theorem trialWithin_found {k m n : Nat} {gs : List Con} {y : List Nat} (h : tria
   · cases h
   · exact trial_found h
 
+/-- **What one pass over the points says**: the answer, the constraints that stopped a case with the numbers reached, and the points without budget. -/
+structure Scan where
+  shared : Shared
+  stops : List (Con × List Nat)
+  rest : List (List Nat)
+
+/-- `search`, which also keeps what the trials ask for. -/
+def scan (gs : List Con) : Nat → List (List Nat) → Scan
+  | _, [] => ⟨.refuted [], [], []⟩
+  | 0, x :: xs => ⟨.undecided .spent (xs.length + 1), [], x :: xs⟩
+  | k + 1, x :: xs => match look gs x with
+    | .found y => ⟨.found y, [], []⟩
+    | .step s ys =>
+      let r := scan gs k (ys ++ xs)
+      { r with shared := r.shared.step s }
+    | .stuck w stop =>
+      let r := scan gs k xs
+      { r with shared := r.shared.stuck w, stops := stop.toList ++ r.stops }
+
+/-- The trials of the constraints that stopped a case, without those that propose nothing. -/
+def Scan.trials (r : Scan) (ps : Propose) : List (List (List Nat)) := (r.stops.map fun p => ps p.1 p.2).filter (!·.isEmpty)
+
+theorem scan_shared (gs : List Con) : ∀ (k : Nat) (xs : List (List Nat)), (scan gs k xs).shared = search gs k xs
+  | 0, [] | _ + 1, [] | 0, _ :: _ => rfl
+  | k + 1, x :: xs => by
+    unfold scan search
+    cases look gs x with
+    | found y => rfl
+    | step s ys => exact congrArg (Shared.step s) (scan_shared gs k (ys ++ xs))
+    | stuck w stop => exact congrArg (Shared.stuck w) (scan_shared gs k xs)
+
+/-- **One pass is enough for every trial**: what `leftOpen` hears in a pass of its own is kept already. -/
+theorem scan_open (gs : List Con) (ps : Propose) : ∀ (k : Nat) (xs : List (List Nat)), leftOpen gs ps k xs = ((scan gs k xs).trials ps, (scan gs k xs).rest)
+  | 0, [] | _ + 1, [] | 0, _ :: _ => rfl
+  | k + 1, x :: xs => by
+    unfold scan leftOpen
+    cases look gs x with
+    | found y => rfl
+    | step s ys => exact scan_open gs ps k (ys ++ xs)
+    | stuck w stop =>
+      dsimp only
+      rw [scan_open gs ps k xs]
+      cases stop with
+      | none => rfl
+      | some p =>
+        show (if (ps p.1 p.2).isEmpty then _ else _, _) = ((List.filter _ (ps p.1 p.2 :: _), _) : List (List (List Nat)) × List (List Nat))
+        rw [List.filter_cons]
+        cases (ps p.1 p.2).isEmpty <;> rfl
+
+/-- Step M10's search is its first part and one trial. -/
+theorem with_trial (k t n : Nat) (gs : List Con) : searchWith k t n gs = (search gs k [List.replicate n 0]).orTrial fun _ =>
+    match leftOpen gs Con.tries k [List.replicate n 0] with
+    | ([], _) => none
+    | (ws, xs) => trial gs Con.tries t (ws ++ [xs]) := by
+  unfold searchWith
+  cases search gs k [List.replicate n 0] with
+  | found _ | refuted _ => rfl
+  | undecided w l =>
+    unfold Shared.orTrial
+    dsimp only
+    obtain ⟨_ | ⟨a, as⟩, xs⟩ := leftOpen gs Con.tries k [List.replicate n 0] <;> rfl
+
+/-- And step M11's has one more. -/
+theorem more_trial (k t m n : Nat) (gs : List Con) : searchMore k t m n gs = (searchWith k t n gs).orTrial fun _ =>
+    if gs.any Con.pushesMany then
+      trial gs Con.both m ((leftOpen gs Con.both k [List.replicate n 0]).1 ++ [(leftOpen gs Con.both k [List.replicate n 0]).2])
+    else none := by
+  unfold searchMore
+  cases searchWith k t n gs with
+  | found _ | refuted _ => rfl
+  | undecided w l => cases gs.any Con.pushesMany <;> rfl
+
 /-- **The search with its last two trials** (step M12), each with a budget of its own, `e` and `b` turns, and each only
-where all before it is undecided. So they change no answer that step M11 gives. -/
+where all before it is undecided. So they change no answer that step M11 gives. The points are gone through once: the
+trials read what that pass kept (step M84). `searchLast_eq` has the search as steps M10 to M12 describe it. -/
 def searchLast (k t m e b n : Nat) (gs : List Con) : Shared :=
-  ((searchMore k t m n gs).orTrial fun _ => trialEach k e n gs).orTrial fun _ => trialWithin k b n gs
+  let r := scan gs k [List.replicate n 0]
+  (((r.shared.orTrial fun _ => match r.trials Con.tries with
+    | [] => none
+    | ws => trial gs Con.tries t (ws ++ [r.rest])).orTrial fun _ =>
+      if gs.any Con.pushesMany then trial gs Con.both m (r.trials Con.both ++ [r.rest]) else none).orTrial fun _ =>
+        trial gs Con.both e ((r.rest.take e).map ([·]))).orTrial fun _ =>
+          match r.trials (Con.within gs) with
+          | [] => none
+          | _ => trial gs (Con.within gs) b [[List.replicate n 0]]
+
+/-- **One pass gives the same answer** as one for each trial, for all budgets and systems. -/
+theorem searchLast_eq (k t m e b n : Nat) (gs : List Con) : searchLast k t m e b n gs =
+    ((searchMore k t m n gs).orTrial fun _ => trialEach k e n gs).orTrial fun _ => trialWithin k b n gs := by
+  unfold searchLast
+  rw [more_trial, with_trial]
+  refine Shared.orTrial_congr (Shared.orTrial_congr (Shared.orTrial_congr (Shared.orTrial_congr (scan_shared ..) ?_) ?_) ?_) ?_
+  · rw [scan_open]; cases (scan gs k [List.replicate n 0]).trials Con.tries <;> rfl
+  · rw [scan_open]
+  · unfold trialEach; rw [scan_open]
+  · unfold trialWithin; rw [scan_open]
 
 theorem searchLast_found {k t m e b n : Nat} {gs : List Con} {y : List Nat} (h : searchLast k t m e b n gs = .found y) :
     Sol gs y := by
+  rw [searchLast_eq] at h
   rcases Shared.orTrial_found h with h | h
   · rcases Shared.orTrial_found h with h | h
     · exact searchMore_found h
@@ -548,13 +645,14 @@ theorem searchLast_found {k t m e b n : Nat} {gs : List Con} {y : List Nat} (h :
 
 /-- **A refutation is the search's own** (M12, O3): no trial gives one, whatever its budget. -/
 theorem searchLast_refuted {k t m e b n : Nat} {gs : List Con} {ss : List Step} :
-    searchLast k t m e b n gs = .refuted ss ↔ search gs k [List.replicate n 0] = .refuted ss :=
-  (Shared.orTrial_refuted.trans Shared.orTrial_refuted).trans searchMore_refuted
+    searchLast k t m e b n gs = .refuted ss ↔ search gs k [List.replicate n 0] = .refuted ss := by
+  rw [searchLast_eq]
+  exact (Shared.orTrial_refuted.trans Shared.orTrial_refuted).trans searchMore_refuted
 
 /-- **What step M11 found is still found**, the same numbers. -/
 theorem searchLast_of_found {k t m e b n : Nat} {gs : List Con} {y : List Nat} (h : searchMore k t m n gs = .found y) :
     searchLast k t m e b n gs = .found y := by
-  unfold searchLast; rw [h]; rfl
+  rw [searchLast_eq, h]; rfl
 
 /-- The search over a system of `n` unknowns, with the budgets of the library. -/
 def searchFrom (n : Nat) (gs : List Con) : Shared := searchLast points trials trials trials trials n gs

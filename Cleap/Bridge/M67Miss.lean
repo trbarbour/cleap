@@ -220,13 +220,17 @@ theorem reason_first {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {w : Open} 
     (hf : follow (system (numIx ρ) 0 e).2 (List.replicate m 0) (List.replicate (system (numIx ρ) 0 e).1 0) = some y)
     (hl : look (system (numIx ρ) 0 e).2 y = .stuck w stop) (hm : m < points) :
     Keeps w (shareOf ρ e) := by
-  unfold shareOf searchFrom searchLast
+  unfold shareOf searchFrom
+  dsimp only
+  rw [searchLast_eq]
   exact Keeps.orTrial (Keeps.orTrial (Keeps.searchMore (Keeps.searchWith (first_search (k := points) (xs := []) hf hl hm))))
 
 theorem reason_spent {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {y : List Nat}
     (hf : follow (system (numIx ρ) 0 e).2 (List.replicate points 0) (List.replicate (system (numIx ρ) 0 e).1 0) = some y) :
     Keeps .spent (shareOf ρ e) := by
-  unfold shareOf searchFrom searchLast
+  unfold shareOf searchFrom
+  dsimp only
+  rw [searchLast_eq]
   exact Keeps.orTrial (Keeps.orTrial (Keeps.searchMore (Keeps.searchWith (first_spent (k := points) (xs := []) hf))))
 
 /-! ## The sum of the guards: fractions that satisfy them all -/

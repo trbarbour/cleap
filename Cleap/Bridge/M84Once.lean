@@ -91,78 +91,6 @@ theorem rowsOnce_same (gs : List Con) : ∀ (ss : List Step) (xs : List (Nat × 
 
 /-! ## The search and its trials -/
 
-/-- **What one pass over the points says**: the answer, the constraints that stopped a case with the numbers reached, and the points without budget. -/
-structure Scan where
-  shared : Shared
-  stops : List (Con × List Nat)
-  rest : List (List Nat)
-
-/-- `LeastPoint.search`, which also keeps what the trials ask for. -/
-def scan (gs : List Con) : Nat → List (List Nat) → Scan
-  | _, [] => ⟨.refuted [], [], []⟩
-  | 0, x :: xs => ⟨.undecided .spent (xs.length + 1), [], x :: xs⟩
-  | k + 1, x :: xs => match look gs x with
-    | .found y => ⟨.found y, [], []⟩
-    | .step s ys =>
-      let r := scan gs k (ys ++ xs)
-      { r with shared := r.shared.step s }
-    | .stuck w stop =>
-      let r := scan gs k xs
-      { r with shared := r.shared.stuck w, stops := stop.toList ++ r.stops }
-
-/-- The trials of the constraints that stopped a case, without those that propose nothing. -/
-def Scan.trials (r : Scan) (ps : Propose) : List (List (List Nat)) := (r.stops.map fun p => ps p.1 p.2).filter (!·.isEmpty)
-
-theorem scan_shared (gs : List Con) : ∀ (k : Nat) (xs : List (List Nat)), (scan gs k xs).shared = search gs k xs
-  | 0, [] | _ + 1, [] | 0, _ :: _ => rfl
-  | k + 1, x :: xs => by
-    unfold scan search
-    cases look gs x with
-    | found y => rfl
-    | step s ys => exact congrArg (Shared.step s) (scan_shared gs k (ys ++ xs))
-    | stuck w stop => exact congrArg (Shared.stuck w) (scan_shared gs k xs)
-
-/-- **One pass is enough for every trial**: what `leftOpen` hears in a pass of its own is kept already. -/
-theorem scan_open (gs : List Con) (ps : Propose) : ∀ (k : Nat) (xs : List (List Nat)), leftOpen gs ps k xs = ((scan gs k xs).trials ps, (scan gs k xs).rest)
-  | 0, [] | _ + 1, [] | 0, _ :: _ => rfl
-  | k + 1, x :: xs => by
-    unfold scan leftOpen
-    cases look gs x with
-    | found y => rfl
-    | step s ys => exact scan_open gs ps k (ys ++ xs)
-    | stuck w stop =>
-      dsimp only
-      rw [scan_open gs ps k xs]
-      cases stop with
-      | none => rfl
-      | some p =>
-        show (if (ps p.1 p.2).isEmpty then _ else _, _) = ((List.filter _ (ps p.1 p.2 :: _), _) : List (List (List Nat)) × List (List Nat))
-        rw [List.filter_cons]
-        cases (ps p.1 p.2).isEmpty <;> rfl
-
-/-- Step M10's search is its first part and one trial. -/
-theorem with_trial (k t n : Nat) (gs : List Con) : searchWith k t n gs = (search gs k [List.replicate n 0]).orTrial fun _ =>
-    match leftOpen gs Con.tries k [List.replicate n 0] with
-    | ([], _) => none
-    | (ws, xs) => trial gs Con.tries t (ws ++ [xs]) := by
-  unfold searchWith
-  cases search gs k [List.replicate n 0] with
-  | found _ | refuted _ => rfl
-  | undecided w l =>
-    unfold Shared.orTrial
-    dsimp only
-    obtain ⟨_ | ⟨a, as⟩, xs⟩ := leftOpen gs Con.tries k [List.replicate n 0] <;> rfl
-
-/-- And step M11's has one more. -/
-theorem more_trial (k t m n : Nat) (gs : List Con) : searchMore k t m n gs = (searchWith k t n gs).orTrial fun _ =>
-    if gs.any Con.pushesMany then
-      trial gs Con.both m ((leftOpen gs Con.both k [List.replicate n 0]).1 ++ [(leftOpen gs Con.both k [List.replicate n 0]).2])
-    else none := by
-  unfold searchMore
-  cases searchWith k t n gs with
-  | found _ | refuted _ => rfl
-  | undecided w l => cases gs.any Con.pushesMany <;> rfl
-
 /-- **`LeastPoint.searchLast` with one pass** before its trials. The trials and their budgets are the same. -/
 def searchOnce (k t m e b n : Nat) (gs : List Con) : Shared :=
   let r := scan gs k [List.replicate n 0]
@@ -176,13 +104,7 @@ def searchOnce (k t m e b n : Nat) (gs : List Con) : Shared :=
           | _ => trial gs (Con.within gs) b [[List.replicate n 0]]
 
 /-- **The same answer**, for all budgets and systems: the same numbers, the same tree, and for an open search the same first reason and number of cases. -/
-theorem searchOnce_same (k t m e b n : Nat) (gs : List Con) : searchOnce k t m e b n gs = searchLast k t m e b n gs := by
-  unfold searchOnce searchLast trialEach trialWithin
-  rw [more_trial, with_trial, scan_open, scan_open, scan_open, ← scan_shared]
-  dsimp only
-  congr 4
-  funext _
-  cases (scan gs k [List.replicate n 0]).trials Con.tries <;> rfl
+theorem searchOnce_same (k t m e b n : Nat) (gs : List Con) : searchOnce k t m e b n gs = searchLast k t m e b n gs := rfl
 
 /-- The search with the library's budgets. -/
 def searchFromOnce (n : Nat) (gs : List Con) : Shared := searchOnce points trials trials trials trials n gs
