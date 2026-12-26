@@ -1,0 +1,6 @@
+clients/CA20C/Assign.agda
+clients/CA20C/Controls.agda
+clients/CA20C/Ends.agda
+clients/CA20C/Match.agda
+clients/CA20C/Order.agda
+clients/CA20C/Partition.agda

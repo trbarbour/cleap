@@ -49,6 +49,7 @@ import Cleap.Tests.REP21Calls
 import Cleap.Tests.REP27Env
 import Cleap.Tests.REP28Guards
 import Cleap.Tests.REP29Three
+import Cleap.Tests.REP33Separate
 import Cleap.Tests.REP32Three
 import Cleap.Tests.REP31Links
 import Cleap.Tests.REP5Calibration
