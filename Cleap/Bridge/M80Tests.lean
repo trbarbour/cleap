@@ -191,7 +191,7 @@ def expanded (s : Store n gs) (f : Named) : Option (Nat × Parts) :=
 /-- **Shared facts are put together.** Written out, the reason of the first fact has 64 parts, twice as many with each layer. Its certificate has two. -/
 theorem shared :
     active (perform 0 fall diamond) = .ok [layer 12, layer 13] ∧ (perform 0 fall diamond).toOption.map (written · (layer 0)) = some 64 ∧
-    (perform 0 fall diamond).toOption.bind (expanded · (layer 0)) = some (1, [(4, layer 12), (4, layer 13)]) :=
+    (perform 0 fall diamond).toOption.bind (expanded · (layer 0)) = some (1, [(4, layer 13), (4, layer 12)]) :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-! ## A proof without the fact's own line -/
@@ -244,10 +244,19 @@ theorem never_fact :
       | .ok _ => none
       | .error w => some w) = some (some (.never (.line 0))) := by decide +kernel
 
+/-- The facts that the trail names, and as many as there should be: the guards, and what step M51's count says was added. -/
+def named (policy : Policy) (facts n : Nat) (s : Guards) : Option (Nat × Nat) :=
+  (M80Search.seek { policy, facts } .nil (query n s)).last.map fun r => (r.trail.ever.length, s.length + r.st.added)
+
+/-- **The trail names every fact that was ever active**, also those that came and went within one round. -/
+theorem all_named :
+    named .pairs 60 3 lost = some (18, 18) ∧ named .joint 60 3 lost = some (21, 21) ∧ named .joint 5 3 drifting = some (8, 8) ∧ named .joint 4 2 nested = some (8, 8) := by decide +kernel
+
+
 /-- Each fact that retired there can be proved again on the original rows. The numbers are the lines of the proofs. -/
 theorem ended_again :
     ended.map (fun s => (s.trail.ever.filter (· ∉ s.active)).map fun f => (again s f).map fun p : Nat × Option Row => (p.1, p.2.map (·.1) == some f.2.1)) =
-      some [some (2, true), some (4, true)] := by decide +kernel
+      some [some (4, true), some (2, true), some (4, true)] := by decide +kernel
 
 /-! ## Axioms -/
 
@@ -307,10 +316,15 @@ info: 'Cleap.Bridge.M80Support.ofDrop' depends on axioms: [propext, Quot.sound]
 #guard_msgs in
 #print axioms M80Support.ofDrop
 /--
-info: 'Cleap.Bridge.M80Search.rounds_over' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.M80Search.round_same' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms M80Search.rounds_over
+#print axioms M80Search.round_same
+/--
+info: 'Cleap.Bridge.M80Search.Run.after_all' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms M80Search.Run.after_all
 /--
 info: 'Cleap.Bridge.M80Search.loop_pairs' depends on axioms: [propext, Quot.sound]
 -/

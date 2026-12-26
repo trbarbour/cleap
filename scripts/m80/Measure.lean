@@ -126,6 +126,11 @@ def records {n : Nat} : {act : List Named} → Trail n act → List (Named × Pa
   | _, .start .. => []
   | _, .step t _ gone _ => gone.map (fun g => (g.fact, g.why.parts)) ++ records t
 
+/-- How often a fact arrived, also one that went in the same step. The same fact can come back: `0 ≤ y` keeps its name. -/
+def arrivals {n : Nat} : {act : List Named} → Trail n act → Nat
+  | act, .start .. => act.length
+  | next, .step (act := act) t _ gone _ => (next ++ gone.map (·.fact)).countP (· ∉ act) + arrivals t
+
 /-- For each retired fact, the parts that its reasons have if each fact is replaced wherever it stands. The latest come first, so that those a reason names are there. -/
 def written (rs : List (Named × Parts)) : List (Named × Nat) :=
   rs.foldl (init := []) fun known (f, ps) => (f, (ps.map fun p => ((known.find? (·.1 = p.2)).map (·.2)).getD 1).sum) :: known
@@ -140,6 +145,8 @@ def evidence (lim : M80Search.Limits) (r : Request) : IO Unit := do
   let d := M80Search.find lim n gs
   if let some last := d.last then
     let s := last.store
+    let arrived := arrivals s.trail
+    unless arrived = gs.length + last.st.added do throw (.userError s!"{r.name}: {arrived} arrivals on the trail, not {gs.length + last.st.added}")
     let some c := s.compact | throw (.userError s!"{r.name}: the compaction was refused")
     let replay ← match d.found with
       | .replied (.excluded D _) => do

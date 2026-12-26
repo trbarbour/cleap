@@ -290,7 +290,8 @@ structure Gone (n : Nat) (next : List Named) where
   fact : Named
   why : Cert n fact next
 
-/-- **How the active facts came to be these.** In a step, any facts come, and some go. Each that goes has a certificate that names only facts that are active after the step.
+/-- **How the active facts came to be these.** In a step, any facts come, and some go. Each that goes has a certificate that names only facts that are active after the step. A fact can
+also come and go within one step.
 **That is the whole discipline**: there is no way to write a certificate that names its own fact, or two facts that retire because of each other. -/
 inductive Trail (n : Nat) : List Named → Type where
   | start (act : List Named) (wide : ∀ a ∈ act, Wide n a) : Trail n act
@@ -304,7 +305,7 @@ variable {n : Nat} {act next : List Named}
 /-- Every fact that was active at some time. -/
 def Trail.ever : {act : List Named} → Trail n act → List Named
   | _, .start act _ => act
-  | next, .step t _ _ _ => next ++ t.ever.filter (· ∉ next)
+  | next, .step t _ gone _ => next ++ ((gone.map (·.fact)).filter (· ∉ next) ++ t.ever.filter fun a => a ∉ next ∧ a ∉ gone.map (·.fact))
 
 theorem Trail.wide : {act : List Named} → (t : Trail n act) → ∀ a ∈ act, Wide n a
   | _, .start _ w => w
@@ -315,10 +316,17 @@ theorem Trail.active_ever : {act : List Named} → (t : Trail n act) → ∀ a �
   | _, .step _ _ _ _, _, h => List.mem_append_left _ h
 
 theorem Trail.mem_step {t : Trail n act} {w : ∀ a ∈ next, Wide n a} {gone : List (Gone n next)} {all} {a : Named} :
-    a ∈ (Trail.step t w gone all).ever ↔ a ∈ next ∨ a ∈ t.ever := by
-  show a ∈ next ++ t.ever.filter (· ∉ next) ↔ _
-  rw [List.mem_append, List.mem_filter, decide_eq_true_iff]
-  exact ⟨fun h => h.imp id And.left, fun h => (Decidable.em (a ∈ next)).elim .inl fun hn => h.elim .inl fun h => .inr ⟨h, hn⟩⟩
+    a ∈ (Trail.step t w gone all).ever ↔ a ∈ next ∨ a ∈ gone.map (·.fact) ∨ a ∈ t.ever := by
+  show a ∈ next ++ ((gone.map (·.fact)).filter (· ∉ next) ++ t.ever.filter fun a => a ∉ next ∧ a ∉ gone.map (·.fact)) ↔ _
+  rw [List.mem_append, List.mem_append, List.mem_filter, List.mem_filter, decide_eq_true_iff, decide_eq_true_iff]
+  constructor
+  · exact fun h => h.imp id fun h => h.imp And.left And.left
+  · intro h
+    by_cases hn : a ∈ next
+    · exact .inl hn
+    · by_cases hg : a ∈ gone.map (·.fact)
+      · exact .inr (.inl ⟨hg, hn⟩)
+      · exact .inr (.inr ⟨(h.resolve_left hn).resolve_left hg, hn, hg⟩)
 
 /-- The certificate on record. -/
 def recorded (a : Named) : (gone : List (Gone n next)) → a ∈ gone.map (·.fact) → Cert n a next
@@ -331,7 +339,8 @@ def Trail.expand : {act : List Named} → (t : Trail n act) → (f : Named) → 
   | _, .start _ w, f, h => .self (w f h) h
   | next, .step t w gone all, f, h =>
     if hn : f ∈ next then .self (w f hn) hn else
-    (t.expand f ((mem_step.mp h).resolve_left hn)).through fun a ha =>
+    if hg : f ∈ gone.map (·.fact) then recorded f gone hg else
+    (t.expand f (((mem_step.mp h).resolve_left hn).resolve_left hg)).through fun a ha =>
       if hn : a ∈ next then .self (w a hn) hn else recorded a gone ((all a ha).resolve_left hn)
 
 /-- **Nothing is lost**: the active facts have the same solutions as all the facts that there ever were. -/
@@ -477,7 +486,7 @@ def learn (s : Store n gs) (how : Rule) : Option (Store n gs) :=
       fun h => by cases List.mem_singleton.mp h; exact hp.2.1
     some { lines, checked := hp.1, active := s.active ++ [(src, r)]
            trail := .step s.trail (fun a ha => (new a ha).wide hp.1) [] fun _ ha => .inl (List.mem_append_left _ ha)
-           saved := fun a ha => (Trail.mem_step.mp ha).elim (new a) (old a) }
+           saved := fun a ha => (Trail.mem_step.mp ha).elim (new a) fun ha => ha.elim (nomatch ·) (old a) }
 
 /-- What is wrong with a name, or that it names a fact that was active at some time. -/
 def cited (s : Store n gs) (a : Named) : Except Refusal (PLift (a ∈ s.trail.ever)) :=
@@ -539,7 +548,7 @@ def reason (s : Store n gs) (q : Request) : Except Refusal (Cert n q.fact (s.act
 
 /-- **Retires a fact**, or says why not. The archive stays as it is. -/
 def retire (s : Store n gs) (q : Request) : Except Refusal (Store n gs) :=
-  if q.fact ∈ s.active then match s.reason q with
+  if hq : q.fact ∈ s.active then match s.reason q with
     | .error w => .error w
     | .ok c =>
       let next := s.active.filter (· ≠ q.fact)
@@ -547,7 +556,8 @@ def retire (s : Store n gs) (q : Request) : Except Refusal (Store n gs) :=
       .ok { lines := s.lines, checked := s.checked, active := next
             trail := .step s.trail (fun a h => s.trail.wide a (sub a h)) [⟨q.fact, c⟩] fun a h =>
               if e : a = q.fact then .inr (e ▸ .head _) else .inl (List.mem_filter.mpr ⟨h, decide_eq_true e⟩)
-            saved := fun a h => s.saved a ((Trail.mem_step.mp h).elim (fun h => s.trail.active_ever a (sub a h)) id) }
+            saved := fun a h => (Trail.mem_step.mp h).elim (fun h => s.saved a (s.trail.active_ever a (sub a h))) fun h =>
+              h.elim (fun h => by cases List.mem_singleton.mp h; exact s.saved _ (s.trail.active_ever _ hq)) (s.saved a) }
   else .error .inactive
 
 /-- What a request does that is accepted. -/
@@ -559,7 +569,8 @@ theorem retire_ok {s s' : Store n gs} {q : Request} (h : s.retire q = .ok s') :
     split at h
     · cases h
     · cases h
-      exact ⟨hq, rfl, rfl, fun a => ⟨fun h => (Trail.mem_step.mp h).elim (fun h => s.trail.active_ever a (List.mem_filter.mp h).1) id, fun h => Trail.mem_step.mpr (.inr h)⟩⟩
+      exact ⟨hq, rfl, rfl, fun a => ⟨fun h => (Trail.mem_step.mp h).elim (fun h => s.trail.active_ever a (List.mem_filter.mp h).1) fun h =>
+        h.elim (fun h => by cases List.mem_singleton.mp h; exact s.trail.active_ever _ hq) id, fun h => Trail.mem_step.mpr (.inr (.inr h))⟩⟩
   · cases h
 
 /-- **A retirement loses nothing**: the facts that stay have the same solutions. -/
@@ -795,7 +806,7 @@ def Store.compact (s : Store n gs) : Option (Compacted s) :=
     some { ren, active := rfl, store := {
       lines, checked := h.1, active := act
       trail := .step (.start (act ++ gone.map (·.fact)) wide) (fun a ha => wide a (List.mem_append_left _ ha)) gone fun _ => List.mem_append.mp
-      saved := fun a ha => (Trail.mem_step.mp ha).elim (fun ha => h.2 a (List.mem_append_left _ ha)) (h.2 a) } }
+      saved := fun a ha => (Trail.mem_step.mp ha).elim (fun ha => h.2 a (List.mem_append_left _ ha)) fun ha => ha.elim (fun ha => h.2 a (List.mem_append_right _ ha)) (h.2 a) } }
   else none
 
 /-- **A compaction loses nothing either.** -/

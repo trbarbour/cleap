@@ -12,7 +12,8 @@ exclusion still comes from `M30Bound.accept` alone. No rule, table or command re
 * `Run`: a state of the search. **Its type holds that step M23's check accepts the archive, that every fact that was ever active is saved there, and that a trail leads from each to the
   active ones.**
 * `plain`: step M51's finder without repeated work, the baseline for times (`plain_same`).
-* `rounds_over`: after a round of step M51, each earlier fact is there or one later fact implies it. So these retirements get their certificates without a search.
+* `round`: a round of step M51 that also lists the facts that come (`round_same`), so that none is missing on the trail, even if it goes again within the round. For each that goes, one
+  fact at the end implies it (`Logged.over`). So these retirements get their certificates without a search.
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)
@@ -22,8 +23,8 @@ namespace Cleap.Bridge.M80Search
 open Cleap.Bridge.LeastPoint hiding Row
 open Cleap.Bridge.SumFibre (numIx)
 open Cleap.Bridge.M23Round
-open Cleap.Bridge.M30Bound (implied Tab start Reply Work Src.key)
-open Cleap.Bridge.M41Pair (Direction objective)
+open Cleap.Bridge.M30Bound (implied Tab start Reply Work Src.key lowest cuts tryPoint)
+open Cleap.Bridge.M41Pair (Direction directions objective common)
 open Cleap.Bridge.M51Retire hiding Limits find Done seek seekValue seek_excl seekValue_excl seek_result
 open Cleap.Bridge.M80Support
 
@@ -118,15 +119,267 @@ theorem touch_names (st : State) (ps : List (Int × Src)) : names (st.touch ps) 
   show Fact.pair (if _ then _ else _) = _
   split <;> rfl
 
-/-- **After step M51's rounds each earlier fact is still there, or one fact implies it.** This needs that nothing is evicted. -/
-theorem rounds_over (he : lim.evict = false) {k fuel : Nat} {st : State} (h : Good n gs st) : Over (names st) (names (rounds lim n gs k fuel st).last) :=
-  (rounds_keeps (P := fun s => Good n gs s ∧ Over (names st) (names s))
-    ⟨fun s ps h => ⟨good_kept.touch (lim := lim) s ps h.1, by rw [touch_names]; exact h.2⟩, fun s ps d hs => by
-      have hg := good_kept.add (lim := lim) s ps d hs.1
-      refine ⟨hg, fun a ha => ?_⟩
-      obtain ⟨b, hb, h1⟩ := hs.2 a ha
-      obtain ⟨c, hc, h2⟩ := add_over (n := n) (gs := gs) he s ps d b hb
-      exact ⟨c, hc, implied_trans (Good.wide h a ha) (Good.wide hs.1 b hb) (Good.wide hg c hc) h1 h2⟩⟩ k fuel st ⟨h, fun a ha => ⟨a, ha, implied_self _⟩⟩).2
+/-- **What `add` does to the facts**: nothing, or one more, after some of those from before. Then the count goes up by one. -/
+theorem add_one (st : State) (ps : List (Int × Src)) (d : Row → Nat) :
+    ((st.add lim n gs ps d).added = st.added ∧ names (st.add lim n gs ps d) = names st) ∨
+    ∃ a left, (st.add lim n gs ps d).added = st.added + 1 ∧ (st.add lim n gs ps d).facts.getLast?.map Fact.pair = some a ∧
+      names (st.add lim n gs ps d) = left ++ [a] ∧ ∀ b ∈ left, b ∈ names st := by
+  unfold State.add
+  split
+  · exact .inl ⟨rfl, rfl⟩
+  · split
+    · exact .inl ⟨rfl, rfl⟩
+    · dsimp only
+      split
+      · exact .inl ⟨rfl, rfl⟩
+      · rename_i left out hr
+        split
+        · exact .inl ⟨rfl, rfl⟩
+        · refine .inr ⟨_, left.map Fact.pair, rfl, by rw [List.getLast?_concat]; rfl, List.map_append, fun b hb => ?_⟩
+          obtain ⟨f, hf, e⟩ := List.mem_map.mp hb
+          exact List.mem_map.mpr ⟨f, kept_mem f ((room_spec hr).1 f hf), e⟩
+
+/-! ### A round that keeps a list of the facts that come
+
+The state at the end of a round doesn't say which facts came, since one can go again within the round. The lines don't say it either: the fact `0 ≤ y` has none. -/
+
+/-- **A state within a round, and the facts that came since its start**, also those that are gone again. The type holds that none is left out (`all`, `count`), that a fact there
+implies each of them, and that each is saved. -/
+structure Logged (n : Nat) (gs : List Con) (st₀ : State) where
+  st : State
+  log : List Named
+  good : Good n gs st
+  grows : ∃ more, st.lines = st₀.lines ++ more
+  count : st.added = st₀.added + log.length
+  all : ∀ a ∈ names st, a ∈ names st₀ ∨ a ∈ log
+  over : Over (names st₀ ++ log) (names st)
+  saved : ∀ a ∈ log, Saved n gs st.lines a
+
+theorem add_lines {st : State} (h : Good n gs st) (ps : List (Int × Src)) (d : Row → Nat) : ∃ more, (st.add lim n gs ps d).lines = st.lines ++ more := by
+  rcases add_cases (lim := lim) (n := n) (gs := gs) st ps d with ⟨e, _, _⟩ | ⟨_, _, _, _, hp, _, _, _, e, _⟩
+  · exact ⟨[], e.trans (List.append_nil _).symm⟩
+  · obtain ⟨more, e'⟩ := (propose_checked h.checked hp).2.2.1
+    exact ⟨more, e.trans e'⟩
+
+theorem saved_grown {ls ls' : List Line} (h : ∃ more, ls' = ls ++ more) {a : Named} (ha : Saved n gs ls a) : Saved n gs ls' a := by
+  obtain ⟨more, e⟩ := h
+  show M23Round.find n gs ls' ls'.length a.1 = _
+  rw [e]
+  exact find_grown (by rw [List.length_append]; exact Nat.le_add_right _ _) ha
+
+theorem over_trans {xs ys zs : List Named} (hx : ∀ a ∈ xs, Wide n a) (hy : ∀ a ∈ ys, Wide n a) (hz : ∀ a ∈ zs, Wide n a) (h1 : Over xs ys) (h2 : Over ys zs) :
+    Over xs zs := fun a ha =>
+  let ⟨b, hb, h1⟩ := h1 a ha
+  let ⟨c, hc, h2⟩ := h2 b hb
+  ⟨c, hc, implied_trans (hx a ha) (hy b hb) (hz c hc) h1 h2⟩
+
+namespace Logged
+
+variable {st₀ : State}
+
+def start (h : Good n gs st₀) : Logged n gs st₀ :=
+  ⟨st₀, [], h, ⟨[], (List.append_nil _).symm⟩, rfl, fun _ => .inl, fun a ha => ⟨a, (List.mem_append.mp ha).resolve_right List.not_mem_nil, implied_self _⟩, nofun⟩
+
+theorem wide (s : Logged n gs st₀) (h : Good n gs st₀) : ∀ a ∈ names st₀ ++ s.log, Wide n a := fun a ha =>
+  (List.mem_append.mp ha).elim (Good.wide h a) fun ha => (s.saved a ha).wide s.good.checked
+
+def touch (s : Logged n gs st₀) (ps : List (Int × Src)) : Logged n gs st₀ :=
+  ⟨s.st.touch ps, s.log, (good_kept (lim := {})).touch s.st ps s.good, s.grows, s.count, touch_names s.st ps ▸ s.all, touch_names s.st ps ▸ s.over, s.saved⟩
+
+def add (s : Logged n gs st₀) (h : Good n gs st₀) (he : lim.evict = false) (ps : List (Int × Src)) (d : Row → Nat) : Logged n gs st₀ :=
+  let st := s.st.add lim n gs ps d
+  have good : Good n gs st := good_kept.add s.st ps d s.good
+  have lines : ∃ more, st.lines = s.st.lines ++ more := add_lines s.good ps d
+  have grows : ∃ more, st.lines = st₀.lines ++ more := by
+    obtain ⟨m1, e1⟩ := s.grows; obtain ⟨m2, e2⟩ := lines
+    exact ⟨m1 ++ m2, by rw [e2, e1, List.append_assoc]⟩
+  have over : Over (names st₀ ++ s.log) (names st) := over_trans (s.wide h) (Good.wide s.good) (Good.wide good) s.over (add_over he s.st ps d)
+  if hn : st.added = s.st.added then
+    have same : names st = names s.st := (add_one s.st ps d).elim And.right fun ⟨_, _, h, _⟩ => absurd (h.symm.trans hn) (Nat.succ_ne_self _)
+    ⟨st, s.log, good, grows, hn.trans s.count, same ▸ s.all, over, fun a ha => saved_grown lines (s.saved a ha)⟩
+  else
+    let new := (st.facts.getLast?.map Fact.pair).toList
+    have one : ∃ a left, st.added = s.st.added + 1 ∧ new = [a] ∧ names st = left ++ [a] ∧ ∀ b ∈ left, b ∈ names s.st :=
+      (add_one s.st ps d).elim (fun h => absurd h.1 hn) fun ⟨a, left, h1, h2, h3, h4⟩ => ⟨a, left, h1, congrArg Option.toList h2, h3, h4⟩
+    ⟨st, new ++ s.log, good, grows, by
+      obtain ⟨a, left, h1, h2, -, -⟩ := one
+      rw [h1, h2, s.count]; rfl, by
+      obtain ⟨a, left, -, h2, h3, h4⟩ := one
+      intro b hb
+      rw [h2]
+      rw [h3] at hb
+      rcases List.mem_append.mp hb with hb | hb
+      · exact (s.all b (h4 b hb)).imp id (List.mem_cons_of_mem _)
+      · exact .inr (List.mem_singleton.mp hb ▸ .head _), by
+      obtain ⟨a, left, -, h2, h3, -⟩ := one
+      intro b hb
+      rw [h2] at hb
+      rcases List.mem_append.mp hb with hb | hb
+      · exact over b (List.mem_append_left _ hb)
+      · cases hb with
+        | head => exact ⟨_, h3 ▸ List.mem_append_right _ (.head _), implied_self _⟩
+        | tail _ hb => exact over b (List.mem_append_right _ hb), by
+      obtain ⟨a, left, -, h2, h3, -⟩ := one
+      intro b hb
+      rw [h2] at hb
+      cases hb with
+      | head => exact Good.saved good _ (h3 ▸ List.mem_append_right _ (.head _))
+      | tail _ hb => exact saved_grown lines (s.saved b hb)⟩
+
+theorem add_st (s : Logged n gs st₀) (h : Good n gs st₀) (he : lim.evict = false) (ps : List (Int × Src)) (d : Row → Nat) :
+    (s.add h he ps d).st = s.st.add lim n gs ps d := by
+  unfold add
+  dsimp only
+  split <;> rfl
+
+variable (h : Good n gs st₀) (he : lim.evict = false)
+
+/-- `M51Retire.bounds` with the list. -/
+def bounds : List Nat → Nat → Tab → Logged n gs st₀ → Option (Reply n gs) × Nat × Logged n gs st₀
+  | [], fuel, _, s => (none, fuel, s)
+  | j :: js, fuel, t, s =>
+    let next := fun (t : Tab) (s : Logged n gs st₀) (fuel : Nat) => match (t.corner n).bind (tryPoint n gs) with
+      | some r => (some r, fuel, s)
+      | none => bounds js fuel t s
+    match t.bound j fuel with
+    | (.spent, fuel) => (some (.stopped .pivots), fuel, s)
+    | (.unbounded t, fuel) => next t s fuel
+    | (.bounded t r, fuel) => next t ((s.touch (t.parts r)).add h he (lowest (t.parts r)) fun row => (row.1.getD j 0).toNat) fuel
+
+/-- `M51Retire.sums` with the list. -/
+def sums : List Direction → Nat → Tab → Logged n gs st₀ → Option (Reply n gs) × Nat × Logged n gs st₀
+  | [], fuel, _, s => (none, fuel, s)
+  | dir :: dirs, fuel, t, s =>
+    let next := fun (t : Tab) (s : Logged n gs st₀) (fuel : Nat) =>
+      let t := { t with eqns := t.eqns.filter (·.owner != .unknown n) }
+      match (t.corner n).bind (tryPoint n gs) with
+      | some r => (some r, fuel, s)
+      | none => sums dirs fuel t s
+    match ({ t with eqns := t.eqns ++ [objective n t dir] } : Tab).bound n fuel with
+    | (.spent, fuel) => (some (.stopped .pivots), fuel, s)
+    | (.unbounded t, fuel) => next t s fuel
+    | (.bounded t r, fuel) => next t ((s.touch (t.parts r)).add h he (lowest (t.parts r)) common) fuel
+
+def divide (cs : List (List (Int × Src) × Nat)) (s : Logged n gs st₀) : Logged n gs st₀ := cs.foldl (fun s (parts, d) => s.add h he parts fun _ => d) s
+
+/-- Without the list. -/
+def plain (r : Option (Reply n gs) × Nat × Logged n gs st₀) : Option (Reply n gs) × Nat × State := (r.1, r.2.1, r.2.2.st)
+
+theorem bounds_same : ∀ (js : List Nat) (fuel : Nat) (t : Tab) (s : Logged n gs st₀), plain (bounds h he js fuel t s) = M51Retire.bounds lim n gs js fuel t s.st
+  | [], _, _, _ => rfl
+  | j :: js, fuel, t, s => by
+    unfold bounds M51Retire.bounds
+    dsimp only
+    generalize t.bound j fuel = b
+    obtain ⟨b, fuel⟩ := b
+    cases b with
+    | spent => rfl
+    | unbounded t' =>
+      dsimp only
+      generalize (t'.corner n).bind (tryPoint n gs) = p
+      cases p with
+      | some r => rfl
+      | none => exact bounds_same js _ _ _
+    | bounded t' r =>
+      dsimp only
+      generalize (t'.corner n).bind (tryPoint n gs) = p
+      cases p with
+      | some r => exact congrArg (fun st => (some _, fuel, st)) (add_st _ h he _ _)
+      | none => exact (bounds_same js ..).trans (congrArg (M51Retire.bounds lim n gs js fuel _) (add_st _ h he _ _))
+
+theorem sums_same : ∀ (ds : List Direction) (fuel : Nat) (t : Tab) (s : Logged n gs st₀), plain (sums h he ds fuel t s) = M51Retire.sums lim n gs ds fuel t s.st
+  | [], _, _, _ => rfl
+  | dir :: ds, fuel, t, s => by
+    unfold sums M51Retire.sums
+    dsimp only
+    generalize ({ t with eqns := t.eqns ++ [objective n t dir] } : Tab).bound n fuel = b
+    obtain ⟨b, fuel⟩ := b
+    cases b with
+    | spent => rfl
+    | unbounded t' =>
+      dsimp only
+      generalize (({ t' with eqns := t'.eqns.filter (·.owner != .unknown n) } : Tab).corner n).bind (tryPoint n gs) = p
+      cases p with
+      | some r => rfl
+      | none => exact sums_same ds _ _ _
+    | bounded t' r =>
+      dsimp only
+      generalize (({ t' with eqns := t'.eqns.filter (·.owner != .unknown n) } : Tab).corner n).bind (tryPoint n gs) = p
+      cases p with
+      | some r => exact congrArg (fun st => (some _, fuel, st)) (add_st _ h he _ _)
+      | none => exact (sums_same ds ..).trans (congrArg (M51Retire.sums lim n gs ds fuel _) (add_st _ h he _ _))
+
+theorem divide_same : ∀ (cs : List (List (Int × Src) × Nat)) (s : Logged n gs st₀),
+    (divide h he cs s).st = cs.foldl (fun st (parts, d) => st.add lim n gs parts fun _ => d) s.st
+  | [], _ => rfl
+  | (ps, d) :: cs, s => (divide_same cs (s.add h he ps fun _ => d)).trans (by rw [add_st]; rfl)
+
+end Logged
+
+/-- The end of one round, with the facts that came. -/
+structure Round (n : Nat) (gs : List Con) (st₀ : State) where
+  found : Found n gs
+  rounds : Nat
+  pivots : Nat
+  last : Logged n gs st₀
+
+/-- **One round of step M51**, with the list of the facts that came (`round_same`). -/
+def round (lim : M51Retire.Limits) (he : lim.evict = false) (fuel : Nat) (st : State) (h : Good n gs st) : Round n gs st :=
+  let s := Logged.start h
+  match (start n (st.facts.map Fact.pair)).settle fuel with
+  | (.spent, fuel) => ⟨.replied (.stopped .pivots), 1, fuel, s⟩
+  | (.clash t r, fuel) =>
+    let reply := match M30Bound.push n gs st.lines (.sum (lowest ((t.den, r.owner) :: t.parts r))) with
+      | some (lines, s, _) => M30Bound.accept n gs (M30Bound.pruned ⟨lines, s⟩)
+      | none => .stopped (.refused none)
+    ⟨.replied reply, 1, fuel, s⟩
+  | (.reached t, fuel) => match (t.corner n).bind (tryPoint n gs) with
+    | some r => ⟨.replied r, 1, fuel, s⟩
+    | none => match Logged.bounds h he (List.range n) fuel t s with
+      | (some r, fuel, s) => ⟨.replied r, 1, fuel, s⟩
+      | (none, fuel, s) => match Logged.sums h he (directions {} n) fuel t s with
+        | (some r, fuel, s) => ⟨.replied r, 1, fuel, s⟩
+        | (none, fuel, s) =>
+          let s := Logged.divide h he (cuts (st.facts.map Fact.pair)) s
+          if s.st.added = st.added then ⟨quiet n gs s.st, 1, fuel, s⟩ else ⟨.replied (.stopped .rounds), 0, fuel, s⟩
+
+/-- **The list changes nothing.** -/
+theorem round_same (he : lim.evict = false) (fuel : Nat) (st : State) (h : Good n gs st) :
+    let r := round lim he fuel st h
+    M51Retire.rounds lim n gs 1 fuel st = ⟨r.found, r.rounds, r.pivots, r.last.st⟩ := by
+  unfold round
+  rw [M51Retire.rounds]
+  dsimp only
+  generalize (start n (st.facts.map Fact.pair)).settle fuel = c
+  obtain ⟨c, fuel'⟩ := c
+  cases c with
+  | spent => rfl
+  | clash t r => rfl
+  | reached t =>
+    dsimp only
+    generalize (t.corner n).bind (tryPoint n gs) = p
+    cases p with
+    | some r => rfl
+    | none =>
+      have hb := Logged.bounds_same h he (List.range n) fuel' t (Logged.start h)
+      rw [show (Logged.start h).st = st from rfl] at hb
+      rw [← hb]
+      generalize Logged.bounds h he (List.range n) fuel' t (Logged.start h) = b
+      obtain ⟨b1, b2, b3⟩ := b
+      cases b1 with
+      | some r => rfl
+      | none =>
+        dsimp only [Logged.plain]
+        have hs := Logged.sums_same h he (directions {} n) b2 t b3
+        rw [← hs]
+        generalize Logged.sums h he (directions {} n) b2 t b3 = c
+        obtain ⟨c1, c2, c3⟩ := c
+        cases c1 with
+        | some r => rfl
+        | none =>
+          dsimp only [Logged.plain]
+          rw [← Logged.divide_same h he]
+          split <;> rfl
 
 /-- The first fact that implies this one. -/
 def first_over (a : Named) : (bs : List Named) → (∃ b ∈ bs, implied a.2 b.2 = true) → { b : Named // b ∈ bs ∧ implied a.2 b.2 = true }
@@ -156,24 +409,32 @@ def initial (gs : List Con) (hw : ∀ c ∈ gs, c.cs.length = n) : Run n gs :=
   have h := initial_good hw
   ⟨M51Retire.initial gs, h, .start _ (Good.wide h), Good.saved h⟩
 
-/-- After some of step M51's rounds, **which the caller has worked out already**: `last` is their last state. The facts that one new fact implies go, each with that one as its
-certificate. -/
-def after (r : Run n gs) (lim : Limits) (k fuel : Nat) (last : State) (e : last = (M51Retire.rounds lim.old n gs k fuel r.st).last) : Run n gs :=
-  have good : Good n gs last := e ▸ rounds_good r.good
-  have over : Over (names r.st) (names last) := e ▸ rounds_over rfl r.good
-  let gone : List (Gone n (names last)) := ((names r.st).filter (· ∉ names last)).attach.map fun ⟨a, h⟩ =>
+/-- After a round of step M51. The facts that one new fact implies go, each with that one as its certificate, and those that came and went within the round are recorded with them. -/
+def after (r : Run n gs) (s : Logged n gs r.st) : Run n gs :=
+  let now := names s.st
+  let left := (names r.st ++ s.log).filter (· ∉ now)
+  have over : ∀ a ∈ left, Wide n a ∧ ∃ b ∈ now, implied a.2 b.2 = true := fun a h =>
     have h := (List.mem_filter.mp h).1
-    let ⟨_, hb, hi⟩ := first_over a (names last) (over a h)
-    ⟨a, Cert.single hi (Good.wide r.good a h) (Good.wide good _ hb) hb⟩
-  ⟨last, good, .step r.trail (Good.wide good) gone fun a ha => if h : a ∈ names last then .inl h else .inr <| by
-      show a ∈ List.map _ (List.map _ _)
-      rw [List.map_map]
-      exact List.mem_map.mpr ⟨⟨a, List.mem_filter.mpr ⟨ha, decide_eq_true h⟩⟩, List.mem_attach .., rfl⟩,
-    fun a ha => (Trail.mem_step.mp ha).elim (Good.saved good a) fun ha => by
-      obtain ⟨more, e'⟩ := rounds_grows (lim := lim.old) (k := k) (fuel := fuel) r.good
-      show M23Round.find n gs last.lines last.lines.length a.1 = _
-      rw [show last.lines = r.st.lines ++ more from e ▸ e']
-      exact find_grown (by rw [List.length_append]; exact Nat.le_add_right _ _) (r.saved a ha)⟩
+    ⟨s.wide r.good a h, s.over a h⟩
+  let gone : List (Gone n now) := left.attach.map fun ⟨a, h⟩ =>
+    let ⟨_, hb, hi⟩ := first_over a now (over a h).2
+    ⟨a, Cert.single hi (over a h).1 (Good.wide s.good _ hb) hb⟩
+  have goneLeft : gone.map (·.fact) = left := by
+    show List.map _ (List.map _ _) = _
+    rw [List.map_map]; exact List.attach_map_subtype_val left
+  have old : ∀ a ∈ r.trail.ever, Saved n gs s.st.lines a := fun a ha => saved_grown s.grows (r.saved a ha)
+  ⟨s.st, s.good, .step r.trail (Good.wide s.good) gone fun a ha => if h : a ∈ now then .inl h else .inr <| by
+      rw [goneLeft]; exact List.mem_filter.mpr ⟨List.mem_append_left _ ha, decide_eq_true h⟩,
+    fun a ha => (Trail.mem_step.mp ha).elim (Good.saved s.good a) fun ha => ha.elim (fun ha =>
+      (List.mem_append.mp (List.mem_filter.mp (goneLeft ▸ ha)).1).elim (fun ha => old a (r.trail.active_ever a ha)) (s.saved a)) (old a)⟩
+
+/-- **The trail names each fact that came in the round**, also one that is gone at its end. -/
+theorem after_all (r : Run n gs) (s : Logged n gs r.st) : ∀ a ∈ s.log, a ∈ (r.after s).trail.ever := fun a ha => by
+  refine Trail.mem_step.mpr ?_
+  by_cases h : a ∈ names s.st
+  · exact .inl h
+  · refine .inr (.inl ?_)
+    exact List.mem_map.mpr ⟨_, List.mem_map.mpr ⟨⟨a, List.mem_filter.mpr ⟨List.mem_append_right _ ha, decide_eq_true h⟩⟩, List.mem_attach .., rfl⟩, rfl⟩
 
 /-- The state without these facts of the search. -/
 def drop (st : State) (f : Named) : State := { st with facts := st.facts.filter (·.pair ≠ f) }
@@ -190,12 +451,13 @@ theorem mem_drop {st : State} {f a : Named} : a ∈ names (drop st f) ↔ a ∈ 
     exact List.mem_map.mpr ⟨g, List.mem_filter.mpr ⟨hg, decide_eq_true hn⟩, rfl⟩
 
 /-- One fact retires, with a certificate over the others. Its line stays. -/
-def retire (r : Run n gs) (f : Named) (c : Cert n f (names (drop r.st f))) : Run n gs where
+def retire (r : Run n gs) (f : Named) (h : Saved n gs r.st.lines f) (c : Cert n f (names (drop r.st f))) : Run n gs where
   st := drop r.st f
   good := ⟨r.good.checked, fun g hg => r.good.live g (List.mem_filter.mp hg).1⟩
   trail := .step r.trail (fun a ha => Good.wide r.good a (mem_drop.mp ha).1) [⟨f, c⟩] fun a ha =>
     if e : a = f then .inr (e ▸ .head _) else .inl (mem_drop.mpr ⟨ha, e⟩)
-  saved a ha := (Trail.mem_step.mp ha).elim (fun ha => Good.saved r.good a (mem_drop.mp ha).1) (r.saved a)
+  saved a ha := (Trail.mem_step.mp ha).elim (fun ha => Good.saved r.good a (mem_drop.mp ha).1) fun ha =>
+    ha.elim (fun ha => by cases List.mem_singleton.mp ha; exact h) (r.saved a)
 
 end Run
 
@@ -223,6 +485,8 @@ def multipliers (n : Nat) (t : Tab) (others : List Named) (f : Named) (fuel : Na
 def thin (r : Run n gs) (t : Tab) (fuel : Nat) : List Named → Run n gs × Nat
   | [] => (r, fuel)
   | f :: fs =>
+    if hf : f ∉ names r.st then thin r t fuel fs else
+    have saved := Good.saved r.good f (Decidable.not_not.mp hf)
     let others := names (Run.drop r.st f)
     match otherwise n t others f fuel with
     | (none, fuel) => thin r t fuel fs
@@ -230,7 +494,7 @@ def thin (r : Run n gs) (t : Tab) (fuel : Nat) : List Named → Run n gs × Nat
       | (none, fuel) => thin r t fuel fs
       | (some (times, parts), fuel) => match Cert.make? n f others times parts with
         | none => thin r t fuel fs
-        | some c => thin (r.retire f c) t' fuel fs
+        | some c => thin (r.retire f saved c) t' fuel fs
 
 /-- The facts that are looked at after a round. -/
 def Policy.looks (p : Policy) (before now : List Named) : List Named := match p with
@@ -259,8 +523,8 @@ def crowded : Found n gs → Bool
 def loop (lim : Limits) : Nat → Nat → Nat → Run n gs → Done n gs
   | 0, fuel, probes, r => ⟨.replied (.stopped .rounds), 0, fuel, probes, r⟩
   | k + 1, fuel, probes, r =>
-    let d := M51Retire.rounds lim.old n gs 1 fuel r.st
-    let next := r.after lim 1 fuel d.last rfl
+    let d := round lim.old rfl fuel r.st r.good
+    let next := r.after d.last
     if lim.policy = .pairs then
       if d.rounds = 0 then loop lim k d.pivots probes next else ⟨d.found, k + d.rounds, d.pivots, probes, next⟩
     else if d.rounds = 0 || crowded d.found then
@@ -317,12 +581,12 @@ theorem loop_pairs {lim : Limits} (h : lim.policy = .pairs) : ∀ (k fuel probes
   | 0, _, _, _ => ⟨rfl, rfl⟩
   | k + 1, fuel, probes, r => by
     dsimp only
-    rw [rounds_step]
+    rw [rounds_step, round_same rfl fuel r.st r.good]
     unfold loop
     dsimp only
     rw [ite_eq_left h]
     split
-    · exact loop_pairs h k _ probes (r.after lim 1 fuel _ rfl)
+    · exact loop_pairs h k _ probes (r.after _)
     · exact ⟨rfl, rfl⟩
 
 /-- Step M51's finder, with step M30's search run once. `M51Retire.find` names that search several times, and the compiled code runs it again for some of them. So this one is the baseline for times. -/
