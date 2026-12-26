@@ -1,0 +1,4 @@
+every third search starts with the limit of the whole search: 95 requests differ, first 'ps1s 1 1 2' prints 'exhausted 6 10 2\n'; expected 'cut 2 2 0\n'
+the third search isn't told what the first number decided: 323 requests differ, first 'ps2s 1 1 2' prints 'cut 0 0 0\n'; expected 'exhausted 2 2 0\n'
+the third search isn't told what the second number decided: 403 requests differ, first 'ps1s 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 2 0\n'
+the third search isn't told what the caller decided: 363 requests differ, first 'ps1s 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 2 0\n'
