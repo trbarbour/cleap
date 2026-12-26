@@ -40,3 +40,5 @@ From step M46's report I knew the longest numbers in the tables of sets that are
 
 The requests, limits, measures and the rule haven't changed. After the first run the bound was made cheaper to work out: one length for each equation and not for each number, and the length
 of the pivot's equation once and not for each other one. It has the same value. All runs were then made again. The check had cost 54% of the search's time on `m33` before that.
+
+After the review the longest number in a table also counts the table that a round starts with, since a request can end before its first operation. No figure of the report changed.

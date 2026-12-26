@@ -137,12 +137,33 @@ def Peak.show (z : Peak) : List String := [z.ops, z.need, z.made, z.pivotGap, z.
 
 def guardSize (gs : List Con) : Nat := longest (gs.flatMap fun c => c.k :: c.cs)
 
+def everything : Gauge Peak := ⟨1000000, Peak.see⟩
+
+/-- The rounds of `M57Bits.find` again, to see the table that each round starts with. A round can end before its first operation, and `Peak.see` notes only
+operations. -/
+def walk (n : Nat) (gs : List Con) (limit : Nat) : Nat → Nat → M30Bound.State → Peak → Peak
+  | 0, _, _, z => z
+  | k + 1, fuel, st, z =>
+    let t := start n st.facts
+    match everything.settle fuel t { z with table := max (M57Bits.Tab.size t) z.table } with
+    | .ok ((.reached t, fuel), z) => match (t.corner n).bind (M30Bound.tryPoint n gs) with
+      | some _ => z
+      | none => match everything.bounds n gs limit (List.range n) fuel t st z with
+        | .ok ((.inr st', fuel), z) =>
+          let st' := (M30Bound.cuts st.facts).foldl (fun st (parts, d) => st.add n gs limit parts fun _ => d) st'
+          if st'.facts.length = st.facts.length then z else walk n gs limit k fuel st' z
+        | .ok ((.inl _, _), z) | .error (_, z) => z
+    | .ok (_, z) | .error (_, z) => z
+
 def sizes (r : Request) : IO Unit := do
   let (n, gs) ← rowsOf r
-  let (reply, z) := match M57Bits.find ⟨1000000, Peak.see⟩ {} {} n gs with
+  let (reply, z) := match M57Bits.find everything {} {} n gs with
     | .ok ((r, _), z) => ((showReply r).1, z)
     | .error (h, z) => ((showHalt h).2, z)
-  IO.println ("\t".intercalate ([r.name, r.asked, reply] ++ z.show ++ [toString (guardSize gs), toString z.table]))
+  let lim : Limits := {}
+  let w := walk n gs lim.facts lim.rounds lim.pivots ⟨[], gs.zipIdx.map fun (c, i) => (.row i, (c.cs, c.k)), false⟩ {}
+  unless w.show = z.show do throw (.userError s!"{r.name}: the walk has other operations")
+  IO.println ("\t".intercalate ([r.name, r.asked, reply] ++ z.show ++ [toString (guardSize gs), toString w.table]))
 
 /-- The simplex method of one round: a corner, then the largest value of each unknown. -/
 def corner {σ : Type} (g : Gauge σ) (n : Nat) (gs : List Con) (s : σ) : String × σ :=
@@ -162,7 +183,8 @@ where
 
 def corners (digits : Nat) (r : Request) : IO Unit := do
   let gs : List Con := r.guards.zipIdx.map fun ((cs, k), i) => ⟨i + 1, cs, k⟩
-  let (reply, z) := corner ⟨digits, Peak.see⟩ r.unknowns gs {}
+  let first := M57Bits.Tab.size (start r.unknowns (gs.zipIdx.map fun (c, i) => (.row i, (c.cs, c.k))))
+  let (reply, z) := corner ⟨digits, Peak.see⟩ r.unknowns gs { table := first }
   let (again, t) ← timed fun _ => (corner (Gauge.plain digits) r.unknowns gs ()).1
   unless again = reply do throw (.userError s!"{r.name}: {reply} and {again}")
   IO.println ("\t".intercalate ([r.name, r.asked, reply] ++ z.show ++ [toString (guardSize gs), toString z.table, toString t]))
