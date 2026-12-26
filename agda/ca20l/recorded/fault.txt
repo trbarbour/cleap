@@ -1,0 +1,3 @@
+a failed way or a stopped one isn't in the greatest price: 18 requests differ, first 'pw1s 1 0 2' prints 'exhausted 0 0 0\n'; expected 'cut 0 0 0\n'
+every caller selects with the whole limit: 60 requests differ, first 'pwns 1 1 2' prints 'cut 4 2 0\n'; expected 'cut 0 0 0\n'
+the test for common keys is left out: 137 requests differ, first 'ctns 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
