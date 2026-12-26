@@ -104,6 +104,7 @@ def St.set (S : St) (j : Fin 4) (k : Bool) : St := fun i => if i = j then some k
 inductive Field : Type where
   | out (b : Bool)
   | see (j : Fin 4) (f₀ f₁ : Field)
+  deriving DecidableEq
 
 /-- A piece, over fields with the names `α`. It ignores the value of a field that it asks for. -/
 inductive Piece (α : Type) : Type where
