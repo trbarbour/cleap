@@ -6,6 +6,8 @@
 
 **Start here.** This supersedes earlier checkpoints, including [#928](https://github.com/trbarbour/cleap/pull/928), open at inspection. Keep that historical work and the concurrent Agda review. Claude integrates. All eighteen [new report heads](REVIEW-LEAN-AFTER-928.md#evidence-and-status) were pending at this cut, some in batch #970. Verify actual membership on main before using them.
 
+**Follow-up through #974.** [Batch #970](https://github.com/trbarbour/cleap/pull/970) landed at `99c108b08b`. [M97 and M104](REVIEW-LEAN-AFTER-928.md#follow-up-through-974) now have reports. Keep restart simplification conditional on adopting M76 and keep work predictions experimental. Retain #920 as the independent starting point.
+
 **Fourteen independent starts.** Prioritise M106, M107, M109, REP81, REP82 and REP85. M113–115 and REP88–92 have named prerequisites. Preserve M97, M100, M104 and REP78, including local owners. Reserve exclusive timing slots.
 
 - **Decisions.** #808, #867 and #913 landed. Preserve Curie's Principle and [M48 option A](DECISION-M48.md). M82 records approval for simplicity. Flag M103's two timing exceptions to Tim before #960 lands. Do not infer a waiver from heartbeat counts. M98's depth change is a proposal. Hold M84 for compiled use on M102's evidence.
