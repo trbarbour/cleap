@@ -1,12 +1,13 @@
+import Cleap.Bridge.REP43Toss
 import Cleap.Tests.REP71Extra
 import Cleap.Tests.REP72Seven
 import Cleap.Tests.REP74Absent
 import Cleap.Tests.REP78Seven
 
 /-!
-# Cleap.Tests.REP78Join: seven shared fields need at least 6,398 orders (join of steps REP71, REP72, REP74 and REP78)
+# Cleap.Tests.REP89Join: seven shared fields need at least 6,398 orders (step REP89)
 
-doc/TASK-LEAN-AFTER-867.md, doc/NOTE-ONE-EXTRA-TAIL.md; results in doc/reports/REPORT-REP78-JOIN.md. Step REP78 has 1,958
+doc/TASK-LEAN-AFTER-928.md, doc/NOTE-ONE-EXTRA-TAIL.md; results in doc/reports/REPORT-REP89.md. Step REP78 has 1,958
 tails as the least number that is possible for seven fields. Here that number is excluded.
 
 * **`complete`**: the premise of step REP74 holds. Its six tables are all normal tight tables for six fields. Step REP62
@@ -15,11 +16,14 @@ tails as the least number that is possible for seven fields. Here that number is
   tail. Step REP74 excludes the first and step REP72 the second.
 * **`seven_lower`**: so 6,398 orders are needed, whatever orders they are. `nothing_gained`: those that say the same count
   once.
-* Control, `both_kinds`: with four fields both kinds of tables with one tail too many exist, and no tail of theirs can be
-  left out. So the join needs both steps.
+* Controls. `both_kinds`: with four fields both kinds of tables with one tail too many exist, and no tail of theirs can be
+  left out. So the join needs both steps. **`missing`**: without any one of the six tables the premise of step REP74 is
+  false. **`wrong_letters`**: so it is with two letters exchanged in one of them. That table is tight, but not normal.
+  **`outside`**: a client that tosses a coin of its own does the work of two orders. So the bound is about orders, and a
+  count of any clients has no such bound.
 -/
 
-namespace Cleap.Tests.REP78Join
+namespace Cleap.Tests.REP89Join
 
 open Cleap.Trace Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.Coins.Any.Chain
 open Cleap.Trace.Obs.FieldsEnv.Extra (OneMore extra clean clean_oneMore)
@@ -99,7 +103,7 @@ theorem to_absent {w : List α} (h : OneMore ws xs) (hn : ws.Nodup)
   quota m hm u hu hs := by
     have e : (ws.filter fun v => decide (without m v = u)).length = (ws.map (without m)).count u := by
       rw [List.count, List.countP_map, List.countP_eq_length_filter]
-      exact congrArg List.length (List.filter_congr fun v _ => (beq_eq_decide _ _).symm)
+      exact congrArg List.length (List.filter_congr fun v _ => Bool.eq_iff_iff.mpr (decide_eq_true_iff.trans beq_iff_eq.symm))
     have one : (Extra.targets xs m).count u = 1 :=
       Nat.le_antisymm (List.nodup_iff_count.mp (Extra.targets_nodup hx m) u)
         (List.count_pos_iff.mpr (Extra.mem_targets.mpr ⟨hu, hs⟩))
@@ -157,7 +161,7 @@ theorem nothing_gained {G : List (Order c)} (h : (Leaf.all c).length = 7) (hG : 
 
 end Orders
 
-/-! ## Control -/
+/-! ## Controls -/
 
 /-- **Four fields have tables of both kinds** with 17 tails, where 16 are the least: the extra list isn't there, or it is
 the empty tail. -/
@@ -168,13 +172,85 @@ theorem both_kinds : low 4 = 16 ∧
     fun h => nomatch REP71Extra.absent.2.1.symm.trans h⟩, _, REP71Extra.empty_only.1, REP71Extra.empty_only.2.2.1,
     REP71Extra.empty_only.2.1⟩
 
+theorem mem_nth {β : Type} (d : β) : ∀ {l : List β} {b : Nat}, b < l.length → Absent.nth d l b ∈ l
+  | _ :: _, 0, _ => List.mem_cons_self
+  | _ :: _, _ + 1, h => List.mem_cons_of_mem _ (mem_nth d (Nat.lt_of_succ_lt_succ h))
+
+/-- A list of tables isn't complete if no member has only words of the table `t`, which is tight and normal. -/
+theorem not_complete {ts : List (Absent.Tree Absent.Word)} {t : Absent.Tree Absent.Word} (ht : t ∈ six)
+    (h : (ts.all fun t' => !(tails t').all fun w => (tails t).contains w) = true) : ¬ Absent.Complete ts 6 := fun C => by
+  obtain ⟨b, hb, e⟩ := C _ (six_tight t ht).1 (six_tight t ht).2
+  have := List.all_eq_true.mp h _ (mem_nth (.leaf []) hb)
+  rw [List.all_eq_true.mpr fun w hw => ?_] at this
+  · cases this
+  · obtain ⟨i, _, rfl⟩ := List.mem_map.mp hw
+    exact List.contains_iff_mem.mpr (e i)
+
+/-- **A missing table**: any five of the six aren't all. -/
+theorem missing : ∀ b < 6, ¬ Absent.Complete (six.eraseIdx b) 6 := fun b hb => by
+  have key : ∀ b < 6, ((six.eraseIdx b).all fun t' =>
+      !(tails t').all fun w => (tails (Absent.nth (.leaf []) six b)).contains w) = true := by decide +kernel
+  exact not_complete (mem_nth _ hb) (key b hb)
+
+/-- The same tree with other words. -/
+def Tree.map (f : Absent.Word → Absent.Word) : Absent.Tree Absent.Word → Absent.Tree Absent.Word
+  | .leaf w => .leaf (f w)
+  | .two l r => .two (map f l) (map f r)
+
+/-- The letters `0` and `1` change places. -/
+def change (x : Nat) : Nat := if x = 0 then 1 else if x = 1 then 0 else x
+
+/-- What is checked: the table with other letters is tight and not normal, and no table of the list has only words of `t`. -/
+def exchanged (t : Absent.Tree Absent.Word) (ts : List (Absent.Tree Absent.Word)) : Bool :=
+  let v := Tree.map (List.map change) t
+  (quick (tails v) (List.range 6) && decide ((tails v).length ≤ low 6)) && decide (¬ Runs (tails v) (List.range 6)) &&
+    (v :: ts).all fun t' => !(tails t').all fun w => (tails t).contains w
+
+/-- **A wrong permutation**: with two letters exchanged in the first table the six aren't all. The table is still tight. Its
+pairs don't run along the letters. -/
+theorem wrong_letters : ∃ t ts, six = t :: ts ∧ Tight (tails (Tree.map (List.map change) t)) (List.range 6) ∧
+    ¬ Runs (tails (Tree.map (List.map change) t)) (List.range 6) ∧
+    ¬ Absent.Complete (Tree.map (List.map change) t :: ts) 6 := by
+  have facts : ∃ t ts, six = t :: ts ∧ exchanged t ts = true := ⟨_, _, rfl, by decide +kernel⟩
+  obtain ⟨t, ts, e, facts⟩ := facts
+  obtain ⟨facts, h₃⟩ := Bool.and_eq_true_iff.mp facts
+  obtain ⟨h₁, h₂⟩ := Bool.and_eq_true_iff.mp facts
+  exact ⟨t, ts, e, (tight_quick (Search.nodup_range 6) (by decide)).mpr h₁, of_decide_eq_true h₂,
+    not_complete (e ▸ List.mem_cons_self) h₃⟩
+
+/-- **Outside of the clients that are counted**: a client that tosses a coin of its own does the work of two orders. So a
+count of any clients isn't bounded by a count of orders. -/
+theorem outside {c : Ty} (o o' : Order c) (h : (order o.1 o.2).Nodup) (h' : (order o'.1 o'.2).Nodup)
+    (hl : o.1.length + o.2.length = o'.1.length + o'.2.length) :
+    ∃ (b : Ty) (t : Tm [.shared .bit, .shared c] b), ∀ (d : Tm [] c) (e e' : Tm [.shared c] .bit),
+      Agree (.letS d (.letS e t)) (.letS d (.letS e' t)) ↔
+        SameOn d e e' (order o.1 o.2) ∧ SameOn d e e' (order o'.1 o'.2) := by
+  have hn : (order o'.1 o'.2).length = (order o.1 o.2).length := by
+    show (List.map _ _ ++ _ :: List.map _ _).length = (List.map _ _ ++ _ :: List.map _ _).length
+    rw [List.length_append, List.length_append, List.length_cons, List.length_cons, List.length_map, List.length_map,
+      List.length_map, List.length_map]
+    omega
+  obtain ⟨Q, hQ⟩ : ∃ Q : Adaptive.Chooser c (order o.1 o.2).length, ∀ d e e', Adaptive.SameBy d e e' Q ↔
+      SameOn d e e' (order o'.1 o'.2) := hn ▸ ⟨Adaptive.Plan.fixed _ [] (fun _ _ => List.not_mem_nil) h', fun _ _ _ =>
+    forall_congr' fun _ => Adaptive.Plan.fixed_same h'⟩
+  exact ⟨_, _, fun d e e' => (Adaptive.two_clients 0 (Adaptive.Plan.fixed _ [] (fun _ _ => List.not_mem_nil) h) Q).trans
+    (and_congr (forall_congr' fun _ => Adaptive.Plan.fixed_same h) (hQ d e e'))⟩
+
 /-! ## Axioms -/
 
-/-- info: 'Cleap.Tests.REP78Join.complete' depends on axioms: [propext, Quot.sound] -/
+
+/-- info: 'Cleap.Tests.REP89Join.complete' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms complete
-/-- info: 'Cleap.Tests.REP78Join.seven_lower' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Tests.REP89Join.seven_lower' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms seven_lower
-/-- info: 'Cleap.Tests.REP78Join.nothing_gained' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Tests.REP89Join.nothing_gained' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms nothing_gained
 
-end Cleap.Tests.REP78Join
+/-- info: 'Cleap.Tests.REP89Join.missing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms missing
+/-- info: 'Cleap.Tests.REP89Join.wrong_letters' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms wrong_letters
+/-- info: 'Cleap.Tests.REP89Join.outside' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms outside
+
+end Cleap.Tests.REP89Join
