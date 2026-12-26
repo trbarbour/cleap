@@ -46,6 +46,7 @@ I went through the collector's own checks for others of this kind. The rest spea
 **48 changed studies**, each judged by the present gate and by the split. The exit code, the findings, the reasons for no verdict and the gate's result file were the same every time.
 
 - **36 are CAF3's own mutants** ([`mutants.txt`](../../agda/caf8/recorded/mutants.txt)): dropped roots, changed options, ambiguous modules, a failing collector, forbidden imports in both classes.
+- **A correction of 26 December to the 12 below.** In the recorded run these cases had all their new roots in the same job, so it didn't test what their names say. Now a case stops unless its roots are in different jobs. I ran them again on the version of this report. Ten agreed in everything. In the two where different jobs bind the same builtin, both audits gave no verdict, each for its own reason. No conclusion changes. `roots.txt` is the run with section 8's rule. There those two are findings.
 - **12 are new** ([`roots.txt`](../../agda/caf8/recorded/roots.txt)), for what can go wrong because the roots are divided: a forbidden import or a false statement in either job or in both, a shared module that breaks a rule, and the builtins above.
 
 **On the whole study**, the result files of the split and of the gate were the same, byte for byte, in all three rounds.
@@ -114,7 +115,7 @@ The last row uses the real rule of `all green` with the verdict as one more job 
 
 ## 8. A gap in the present gate
 
-**Repaired on 26 December, after Tim approved the rule.** The audit now refuses an audited module of either class that declares a primitive or binds a builtin. Agda's own interface says so, not a search of the text. The rest of this section is what I found before that.
+**Repaired on 26 December, after Tim approved the rule.** The audit now refuses an audited module of either class that declares a primitive or binds a builtin. Agda's own interface says so, not a search of the text. The condition of section 3 is gone with it: each job reports a module that binds a builtin, whatever the other one has. The rest of this section is what I found before that.
 
 While I looked for differences I found that **a core module can use forcing without the gate noticing.** The policy keeps `Agda.Builtin.Strict` out of verified core. But a module can declare the primitive `primForce` itself, with no import, and Agda accepts that under `--safe`. The gate passed such a module as core, and so did the split. [`roots.txt`](../../agda/caf8/recorded/roots.txt) has the same case with the rule, last in the list.
 

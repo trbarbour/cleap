@@ -19,7 +19,7 @@ Source: `doc/TASK-AGDA-CA20.md`, CAF8 and its common acceptance; `doc/REVIEW-AGD
 | Each job builds all evidence of its closure afresh | The present collector, unchanged, once for each job | Its own rule on interfaces; "interfaces lie in the checkout" |
 | Exact coverage, roles, pin, base and source identity | `split.believed`, `split.judge` | `recorded/faults.txt` |
 | Both audit classes and all global checks | The present gate judges: `gate.check`, unchanged | `recorded/mutants.txt`: 36 of 36 the same |
-| What one run sees because all roots are together | `split.apart`, `split.joined` | `recorded/roots.txt` |
+| What one run sees because all roots are together | `split.joined`; until 26 December also `split.apart`, now the rule below | `recorded/roots.txt` |
 | CAF7's worker interfaces kept out | The copy has only what git has, and the collector copies no `_build` | "interfaces lie in the checkout" |
 | Missing and duplicated roots, changed inventory, mismatched revisions, forbidden import, stale evidence, worker failure, absent verdict | The same | `recorded/faults.txt`, `recorded/roots.txt` |
 | Diagnostics and verdicts against the present gate | `trial.equal`: exit code, findings, reasons, and the result file byte for byte | 48 changed studies, and the whole study in each timed round |
@@ -44,5 +44,7 @@ Tim approved it on 26 December, from section 8 of the report: an audited module,
 **Rejected: a search of the sources for `primitive` and `BUILTIN`.** It would need Agda's rules for comments and layout, which the gate doesn't have. **Rejected: a list of permitted primitives.** No module needs one. A list can come when one does, with a review.
 
 **Only a module's own interface counts.** Agda keeps a module's bindings apart from those that it imports, so a client of `Agda.Builtin.Nat` binds nothing.
+
+**`split.apart` is gone.** It refused a verdict when a module that binds a builtin was in one job alone. With the rule each job reports such a module. When its cases were put right (the report's section 4), it did refuse both.
 
 `agda/caf3/mutants.py` applied CAF3's candidate patch to each copy. That has been on `main` since the activation, so the patch no longer applied and the tool couldn't start. It now takes the job from the checkout.
