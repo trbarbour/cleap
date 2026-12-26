@@ -6,7 +6,7 @@
 
 - **The six exceptions are explained.** A repeated refusal is nearly always the first round run again. In the six cases the halves got to a second round, where they have other facts and meet another last sum. Two of the six then find an answer.
 - **There is an exact condition for leaving out the second half**, and it is proved (`later_repeats`): the first half met its contradiction in its first round, with at most half of the simplex steps. It halves the time of the requests it applies to. They are the cheapest ones, so all together it is 0.2%.
-- **Stopping after any refused last sum is wrong.** That loses 2 answers of 4,000 requests with long numbers.
+- **Stopping after any refused last sum is wrong.** That loses 2 answers of 3,000 requests with long numbers.
 
 No rule, table, command or default is changed.
 
@@ -108,7 +108,7 @@ The two in the last column are the answers that `stop` loses. With 128 bits for 
 
 - **P1. Don't add a store of sums.** Step M83's proposal P4 is answered: half of the sums are there already, and taking them from there isn't cheaper.
 - **P2. Don't stop at a first refusal** (step M83's proposal P3), unless with the condition of `repeats`. That one is safe and needs only a comparison, but it isn't worth a change for its time alone.
-- **P3. If the search should get faster, look at the tables**, not at the sums. All ways of reuse together touch a few percent of the instructions.
+- **P3. For a faster search, look at the long runs of rounds first.** The requests that repeat their first round take 0.4% of the time. I expect more from the simplex tables than from the sums, but I haven't measured their share here.
 
 All systems are generated. Nothing here says how long the numbers in users' queries are.
 
@@ -123,7 +123,7 @@ All systems are generated. Nothing here says how long the numbers in users' quer
 | With a store alone the reported work is the same, too | `find_first`, `find_second`, and `summary.py` |
 | The store and the finder, on small examples | Lean's kernel (`M93Tests`) |
 
-CHECKS_PLACEHOLDER
+**Run locally**, all with exit code 0, on Lean 4.36.0, on the base 9c48a28c: `lake build --wfail` (2,659 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `value_readers.py`; `import-bounds.py`; `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, with `backward.match.sparseCases = false`, also in `scripts/m93/lakefile.toml`.
 
