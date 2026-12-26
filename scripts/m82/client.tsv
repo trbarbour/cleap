@@ -1,0 +1,1296 @@
+before	0	Bridge.M2Client.between(3, 1) any	today	shown	105780	48526 56795 42377 2	2256262942595901350	certified
+before	0	Bridge.M2Client.between(3, 1) 2	today	shown	98328	45004 53091 40844 2	7230240588657249567	certified
+before	0	Bridge.M2Client.between(1, 3) 4	today	shown	150980	63945 86821 66744 3	9289557462464513233	certified
+before	0	Bridge.M2Client.between(1, 3) any	today	shown	85380	40253 44897 36766 2	2304129233033872832	has a result
+before	0	Bridge.A4Tests.par2(3) any	today	shown	585672	317297 268149 255865 2	4369377453460248499	certified
+before	0	Bridge.A4Tests.par2(3) 3	today	shown	489839	266946 222644 209916 2	11737461040639869237	certified
+before	0	Bridge.A4Tests.cs(0) any	today	shown	163704	60054 103437 82582 4	1242450860552042182	certified
+before	0	Bridge.A4Tests.cs(1) any	today	shown	167655	60006 107430 87304 5	10693068462289001891	unanswered
+before	0	Bridge.A4Tests.three(0) any	today	shown	472072	238494 233345 219763 3	1399463790340037005	unanswered
+before	0	Bridge.A4Tests.threeH(0) any	today	shown	158636	78561 79826 67067 2	1655701446833960018	certified
+before	0	Bridge.A4Tests.twoRows(0) any	today	shown	614562	332096 282250 269561 2	16066505400815814215	certified
+before	0	Bridge.A5Tests.threeRows(0) any	today	shown	486340	244808 241316 227350 3	1399463790340037005	unanswered
+before	0	Bridge.A5Tests.twoSat(0) any	today	shown	110830	54802 55803 47373 2	16239111095803935094	has a result
+before	0	Bridge.A5Tests.cutFull(0) any	today	shown	628009	336830 290961 277832 2	16066505400815814215	certified
+before	0	Bridge.A5Tests.cutLess(0) any	today	shown	880793	366329 514234 499804 4	11381160848051981948	unanswered
+before	0	Bridge.A5Tests.badHint(0) any	today	shown	550996	265301 285450 271584 3	10037495329831515726	unanswered
+before	0	Bridge.M13Client.round3() any	today	shown	6656511	2832604 3823680 3799628 5	11624919268426688367	unanswered
+before	0	Bridge.M13Client.pinned() 1	today	shown	6499172	3627766 2871086 2856316 2	5390035858151888227	unanswered
+before	0	Bridge.M9Client.part(64, 100, 100) any	today	shown	352623	142983 209410 176619 4	10066320222787454961	has a result
+before	0	Bridge.M9Client.part(100, 10, 200) any	today	shown	431157	175765 255171 215142 4	7004351172264150335	has a result
+before	0	Bridge.M9Client.part(100, 200, 10) any	today	shown	414963	168655 246086 206363 4	6657594581214268548	has a result
+before	0	Bridge.M9Client.part(100, 60, 60) any	today	shown	468642	192097 276223 235805 4	14259867969772495517	has a result
+before	0	Bridge.M9Client.part(1000, 499, 499) any	today	shown	1506280	727339 778687 752306 5	1205179997452591426	unanswered
+before	0	Bridge.M9Client.part(100, 10, 10) any	today	shown	974525	493303 480969 453493 5	17639715042711179201	unanswered
+before	0	Bridge.M10Client.grow() any	today	shown	942280	365843 576198 547130 5	13982222706312160352	certified
+before	0	Bridge.M10Client.later(1) any	today	shown	1465681	563518 901909 870287 5	15940411125655869518	certified
+before	0	Bridge.M9Client.under(100, 200) 60	today	shown	687115	311240 375631 322309 4	7466412866426249852	has a result
+before	0	Bridge.M9Client.under(100, 200) 49	today	shown	2818237	1812098 1005878 956057 4	3610713319428820790	unanswered
+before	0	Bridge.M11Client.doubled(5) any	today	shown	915268	341133 573917 542931 5	11972584804122764176	certified
+before	0	Bridge.M11Client.doubled(4) any	today	shown	195587	68721 126644 106812 4	7867619627612363154	has a result
+before	0	Bridge.M11Client.three(3, 1) any	today	shown	482610	221845 260548 240288 4	9556375792175880110	has a result
+before	0	Bridge.M11Client.three(4, 1) any	today	shown	2449974	1390527 1059218 1034519 5	15188597297206203377	unanswered
+before	0	Bridge.M11Client.three(100, 40) any	today	shown	1627730	813437 814019 777237 4	16000426931880781098	has a result
+before	0	Bridge.M11Client.three(3, 1) 2	today	shown	431819	192149 239437 214002 4	9499159783029055211	has a result
+before	0	Bridge.M10Client.later(0) any	today	shown	218656	78066 140347 121096 4	7353837071051125920	has a result
+before	0	Bridge.M12Client.crowded(30) 1	today	shown	1323004	673552 649242 624627 4	4788323229436347956	has a result
+before	0	Bridge.M11Client.three(100, 40) 80	today	shown	1678873	825381 853211 789507 4	1055668627974865043	has a result
+before	0	Bridge.M12Client.crowded(30) any	today	shown	1441564	722249 719032 698528 4	9298701871254027882	has a result
+before	0	Bridge.M11Client.three(100, 33) any	today	shown	3023073	1627075 1395760 1371643 5	15188597297206203377	unanswered
+before	0	Bridge.M12Client.gap() any	today	shown	4697170	1869742 2827141 2797188 6	17554452107927684247	unanswered
+before	0	Bridge.M12Client.gapSum() any	today	shown	3031747	1662196 1369278 1344570 4	8378035440132219599	certified
+before	0	Bridge.M13Client.round3H() any	today	shown	4294652	2373712 1920659 1895603 4	15139042785436158426	certified
+before	0	Bridge.M13Client.control() any	today	shown	646468	253806 392423 359205 5	12023209834374194577	tree
+before	0	Bridge.M13Client.halves() any	today	shown	10682384	5168308 5513804 5487236 5	11409875828544194518	unanswered
+before	0	Bridge.M13Client.pinned() 0	today	shown	146768	70637 75874 63748 2	5201675068782999580	has a result
+before	0	Bridge.M15Client.pinnedCap() 5	today	shown	498060	214100 283658 256987 3	11190216025054095695	certified
+before	0	Bridge.M15Client.pinnedOff() 1	today	shown	3700918	2080370 1620200 1606065 2	3779090546014259070	unanswered
+before	0	Bridge.M15Client.chased() 1	today	shown	817030	501870 314894 302064 2	3779090546014259070	unanswered
+before	0	Bridge.M15Client.pinned2() 1	today	shown	156735	75706 80769 67367 2	8697782519277882152	has a result
+before	0	Bridge.M15Client.pinnedBy(1) 1	today	shown	6765918	3797102 2968574 2952575 2	5390035858151888227	unanswered
+before	0	Bridge.M15Client.pinnedBy(2) 1	today	shown	168494	81643 86612 72926 2	8697782519277882152	has a result
+before	0	Bridge.M15Client.pinnedSum() 1	today	shown	1116199	522854 593101 562765 5	18254808858378238240	unanswered
+before	0	Bridge.M13Client.round3H() 5	today	shown	7814964	4415653 3399054 3365797 4	10435213689558577467	certified
+before	0	Bridge.M16Client.rounded() any	today	shown	5489813	2325073 3164432 3146237 3	8947211843000068377	unanswered
+before	0	Bridge.M1Client.bounded(2) any	today	shown	29201	5813 23066 15640 2	14965105708182951185	has a result
+before	0	Bridge.M1Client.bounded(2) 4	today	shown	146721	60064 86438 68948 3	11665731363573317602	certified
+before	0	Bridge.M1Client.bounded(4) any	today	shown	105930	47674 58033 46268 2	2256262942595901350	certified
+before	0	Bridge.M1Client.bounded(3) 2	today	shown	146773	58171 88357 70109 3	14454655554176808078	certified
+before	0	Bridge.M1Client.bounded(3) 4	today	shown	148251	59682 88340 71092 3	11665731363573317602	certified
+before	0	Bridge.M1Tests.nb(4) 4	today	shown	93766	44755 48792 41030 2	9334363052970779024	has a result
+before	0	Bridge.M21Client.priced(2, 3) 3	today	shown	19695326	11099330 8595732 8579274 2	5390035858151888227	unanswered
+before	0	Bridge.M25Client.halves(7) 0	today	shown	1556385	820426 735707 723854 2	3779090546014259070	unanswered
+before	0	Bridge.M2Client.between(1, 3) 0	today	shown	156331	66758 89329 71606 3	5764397240633889875	certified
+before	0	Bridge.M2Client.between(2, 2) any	today	shown	98585	45335 53013 45061 2	605615094307323771	has a result
+before	0	Bridge.M2Client.between(2, 2) 1	today	shown	154613	65014 89377 71365 3	7277101102663008686	certified
+before	0	Bridge.M2Client.between(2, 2) 3	today	shown	164915	69797 94867 77244 3	10350323839082700365	certified
+before	0	Bridge.M2Client.between'(3, 1) any	today	shown	124895	60867 63806 51036 2	2256262942595901350	certified
+before	0	Bridge.M2Client.between'(1, 3) 4	today	shown	194136	86039 107880 81723 3	9289557462464513233	certified
+before	0	Bridge.M2Client.between'(2, 2) 1	today	shown	196964	97002 99716 74352 3	7277101102663008686	certified
+before	0	Bridge.M3Client.shifted(0, 3) any	today	shown	107333	50469 56627 48911 2	2304129233033872832	has a result
+before	0	Bridge.M3Client.shifted(0, 3) 0	today	shown	121902	49469 72211 56934 3	10490020425750422284	certified
+before	0	Bridge.M3Client.shifted(1, 3) any	today	shown	107441	50060 57114 48802 2	605615094307323771	has a result
+before	0	Bridge.M3Client.shifted(1, 3) 5	today	shown	175822	73879 101719 83217 3	9289557462464513233	certified
+before	0	Bridge.M3Client.shifted(3, 1) any	today	shown	120678	54827 65627 53230 2	2256262942595901350	certified
+before	0	Bridge.M3Client.shifted(2, 2) any	today	shown	108412	50035 58139 48385 2	3496471475650028800	has a result
+before	0	Bridge.M3Client.shifted(3, 1) 2	today	shown	122061	55340 66505 54101 2	7230240588657249567	certified
+before	0	Bridge.M3Client.shifted'(1, 3) any	today	shown	115415	57316 57838 48340 2	605615094307323771	has a result
+before	0	Bridge.M3Client.shifted'(0, 3) 0	today	shown	142571	59833 82474 61221 3	10490020425750422284	certified
+before	0	Bridge.M3Client.shifted'(1, 3) 5	today	shown	205697	90730 114738 87536 3	9289557462464513233	certified
+before	0	Bridge.M3Client.shifted'(3, 1) any	today	shown	132682	64504 67953 54604 2	2256262942595901350	certified
+before	0	Bridge.M3Client.shifted(2, 2) 2	today	shown	177643	72197 105191 79296 3	7277101102663008686	certified
+before	0	Bridge.M3Client.shifted(2, 2) 4	today	shown	192543	79682 112636 85467 3	10350323839082700365	certified
+before	0	Bridge.M3Client.shifted(0, 3) 5	today	shown	212185	94794 117102 87597 3	9289557462464513233	certified
+before	0	Bridge.M3Client.shifted(1, 3) 0	today	shown	135252	53157 81800 60077 3	10490020425750422284	certified
+before	0	Bridge.M3Client.shifted(2, 2) 0	today	shown	133086	52608 80210 58585 3	10490020425750422284	certified
+before	0	Bridge.M3Client.shifted(2, 2) 5	today	shown	193544	77954 115363 87976 3	14435414478743290797	certified
+before	0	Bridge.M3Client.shifted(3, 1) 0	today	shown	118011	50532 67216 50338 2	7230240588657249567	certified
+before	0	Bridge.M3Client.shifted(3, 1) 5	today	shown	140008	63993 75793 57749 2	7230240588657249567	certified
+before	0	Bridge.M4Client.plusLo(2, 4) any	today	shown	172068	58629 113200 97082 4	510371468632131463	has a result
+before	0	Bridge.M4Client.plusLo(2, 4) 1	today	shown	199086	54909 143935 111503 5	500752542252564000	certified
+before	0	Bridge.M4Client.plusLo(2, 4) 2	today	shown	240303	75836 164240 128897 5	17251384600306426235	certified
+before	0	Bridge.M4Client.plusLo(2, 4) 7	today	shown	265186	83020 181935 141542 5	3694416245997702429	certified
+before	0	Bridge.M4Client.plusLo(4, 2) any	today	shown	180851	60269 120347 99008 4	14494025789462777863	certified
+before	0	Bridge.M4Client.plusLo(2, 4) 4	today	shown	185230	64282 120617 102603 4	17092977539591875832	has a result
+before	0	Bridge.M4Client.plusLo(2, 4) 6	today	shown	181465	66496 114682 98036 4	7087075915438311524	has a result
+before	0	Bridge.M4Client.plusLo(3, 3) any	today	shown	177925	59748 117939 98538 4	4109318144172955342	has a result
+before	0	Bridge.M4Client.plusLo(3, 3) 2	today	shown	202491	55980 146279 111857 5	6605584192839091114	certified
+before	0	Bridge.M4Client.plusLo(3, 3) 5	today	shown	246755	75999 170501 131216 5	8869877879323681537	certified
+before	0	Bridge.M4Client.plusLo(3, 3) 7	today	shown	257035	81615 175198 135180 5	15633259442477964093	certified
+before	0	Bridge.M4Tests.plusLoR(2, 4) 2	today	shown	247930	80531 167181 130784 5	9919418595544744763	certified
+before	0	Bridge.M4Tests.retLo(2, 4) any	today	shown	106701	50758 55705 46451 2	605615094307323771	has a result
+before	0	Bridge.M4Tests.retLo(2, 4) 3	today	shown	143968	56261 87486 63803 3	6032014613242602036	certified
+before	0	Bridge.M4Tests.retLo(2, 4) 2	today	shown	120473	60158 60099 47978 2	4478308035181271788	has a result
+before	0	Bridge.M4Tests.maxLo(2, 4) 1	today	shown	374651	180795 193581 164310 5	18254808858378238240	unanswered
+before	0	Bridge.M5Client.sum2(2) any	today	shown	175132	64910 109978 92063 4	14646594997023272512	has a result
+before	0	Bridge.M5Client.sum2(2) 0	today	shown	298906	102738 195939 158202 5	7037575232589371269	certified
+before	0	Bridge.M5Client.sum2(2) 3	today	shown	339289	116212 222854 172687 5	5643496080197241015	certified
+before	0	Bridge.M5Client.sum2(2) 4	today	shown	202352	80685 121417 97060 4	9680415632641261946	has a result
+before	0	Bridge.M5Client.sum2(2) 1	today	shown	291803	101600 189948 157012 5	6266627123374841164	certified
+before	0	Bridge.M5Client.sum2(2) 2	today	shown	323748	111351 212142 167562 5	16640152522467994648	certified
+before	0	Bridge.M5Client.sum2(2) 5	today	shown	191835	80017 111587 94626 4	15681652520130036967	has a result
+before	0	Bridge.M5Client.sum2(0) any	today	shown	173333	63911 109177 90923 4	760353747103643323	has a result
+before	0	Bridge.M5Tests.sum2U(2, 3) any	today	shown	214875	81840 132802 114095 4	14646594997023272512	has a result
+before	0	Bridge.M5Tests.sum2U(2, 3) 3	today	shown	1117041	532678 584080 528626 5	16283165263203390099	certified
+before	0	Bridge.M5Tests.sum2U(2, 3) 7	today	shown	1117538	530026 587221 529450 5	11267044718778707043	certified
+before	0	Bridge.M5Tests.sum2U(3, 2) any	today	shown	259864	103621 156014 132623 4	11705157136817908782	certified
+before	0	Bridge.M5Tests.dbl(2) 3	today	shown	294269	107210 186833 152315 5	8286171941095849201	certified
+before	0	Bridge.M5Tests.sumSS(2) 1	today	shown	224575	63209 161113 126123 5	500752542252564000	certified
+before	0	Bridge.M5Tests.sumSS(2) 5	today	shown	366193	120306 245624 187500 5	3752514532687610394	certified
+before	0	Bridge.M5Tests.two2(1, 3, 5) any	today	shown	127755	58202 69280 58998 2	3496471475650028800	has a result
+before	0	Bridge.M5Tests.two2(3, 1, 5) any	today	shown	129209	60044 68922 58680 2	3496471475650028800	has a result
+before	0	Bridge.M5Tests.two2(2, 2, 5) any	today	shown	129758	60769 68745 58422 2	605615094307323771	has a result
+before	0	Bridge.M5Tests.rel2(2) 5	today	shown	214846	83782 130809 104324 4	15681652520130036967	has a result
+before	0	Bridge.M6Client.capped(2, 5) 5	today	shown	248721	100046 148455 122471 4	15681652520130036967	has a result
+before	0	Bridge.M6Client.capped(2, 4) 5	today	shown	357912	125771 231875 188286 5	11779675507016764729	certified
+before	0	Bridge.M6Client.capped(2, 4) 4	today	shown	241567	100996 140350 115567 4	9680415632641261946	has a result
+before	0	Bridge.M6Client.upTo(2) 5	today	shown	210649	82515 127909 102732 4	15681652520130036967	has a result
+before	0	Bridge.M6Client.upTo(2) 3	today	shown	341152	114502 226412 176365 5	12424618949302445983	certified
+before	0	Bridge.M6Client.downTo(10) 3	today	shown	218016	85700 132086 107414 4	16588441348659657255	has a result
+before	0	Bridge.M6Client.coins(12) 5	today	shown	211239	78932 132053 105836 4	1776614948183543096	has a result
+before	0	Bridge.M6Client.coins(12) 7	today	shown	316232	103854 212143 165916 5	17855188833260104980	certified
+before	0	Bridge.M6Client.parity(10) 3	today	shown	343333	114831 228249 179953 5	15276660133638248051	certified
+before	0	Bridge.M5Tests.sum2U(2, 3) 6	today	shown	240374	104796 135328 115265 4	17146510410069044644	has a result
+before	0	Bridge.M6Tests.twiceOnce(2) 5	today	shown	316660	164130 152297 129656 5	18254808858378238240	unanswered
+before	0	Bridge.M7Max.maxF(9, 3) 5	today	shown	451657	174048 277321 251245 5	6579329378801393919	has a result
+before	0	Bridge.M7Max.maxF(3, 9) 5	today	shown	595356	237071 358052 332231 5	16502397710603442860	has a result
+before	0	Bridge.M7Max.maxF(3, 3) 5	today	shown	746953	336163 410558 372968 5	11475580836710585279	certified
+before	0	Bridge.M7Max.maxF(3, 3) any	today	shown	244538	103348 140967 121247 4	348154664844018136	has a result
+before	0	Bridge.M7Max.exchanged(3, 9) 5	today	shown	747124	333048 413847 376681 5	13470153763852215819	certified
+before	0	Bridge.M7Max.exchanged(9, 9) 5	today	shown	463931	174989 288712 263057 5	4106901682382213788	has a result
+before	0	Bridge.M7Max.oneList(3, 9) 5	today	shown	836910	376804 459876 422620 5	13470153763852215819	certified
+before	0	Bridge.M7Max.oneList(9, 9) 5	today	shown	522298	204077 317990 292409 5	4106901682382213788	has a result
+before	0	Bridge.M7Max.twiceChosen(1) 3	today	shown	324947	128822 195899 170517 5	17208872701677480406	has a result
+before	0	Bridge.M7Max.once(1) 3	today	shown	370542	145937 224372 177022 5	918116566948709223	certified
+before	0	Bridge.M7Client.twice(3, 9) 4	today	shown	254693	85591 168878 138314 5	6506344302867950899	certified
+before	0	Bridge.M7Client.twice(0, 9) 5	today	shown	218885	68041 150618 123701 5	8286171941095849201	certified
+before	0	Bridge.M7Client.odd(0) 4	today	shown	202959	59575 143163 116625 5	18389831498651468285	certified
+before	0	Bridge.M7Client.odd(0) 0	today	shown	156982	40358 116397 89255 5	4968338954122684327	certified
+before	0	Bridge.M7Client.twiceBeside(2) 4	today	shown	312067	115089 196742 169258 5	8517694776869437116	certified
+before	0	Bridge.M7Client.capped(2, 4) any	today	shown	234530	86893 147415 127258 4	497326304600606939	has a result
+before	0	Bridge.M7Client.capped(2, 3) any	today	shown	245525	92294 153007 129741 4	6136097995234292764	certified
+before	0	Bridge.M7Client.ordered(3, 1) any	today	shown	232330	86063 146043 125005 4	16928502199689791551	has a result
+before	0	Bridge.M7Client.ordered(1, 3) any	today	shown	226107	84478 141401 121322 4	14114488775007792440	has a result
+before	0	Bridge.M7Client.climb(0) any	today	shown	1103195	415127 687847 658397 5	11107376187220694863	certified
+before	0	Bridge.M7Client.parity(0) any	today	shown	1198915	447452 751238 721753 5	9767839539885830255	certified
+before	0	Bridge.M7Client.together(5) any	today	shown	240827	96133 144462 124034 4	1999452964458693186	has a result
+before	0	Bridge.M7Client.together(0) any	today	shown	183629	63496 119879 100716 4	348154664844018136	has a result
+before	0	Bridge.M7Client.twice(0, 9) 4	today	shown	192530	63432 128832 102460 4	11833414756286757090	has a result
+before	0	Bridge.M7Client.odd(0) 5	today	shown	178205	57499 120485 93516 4	5847138050825252722	has a result
+before	0	Bridge.M7Client.twiceBeside(1) 4	today	shown	226078	88530 137323 110958 4	1128755824578214094	has a result
+before	0	Bridge.M7Client.twiceBeside(2) 7	today	shown	317175	113771 203123 164044 5	8286171941095849201	certified
+before	0	Bridge.M8Client.sides(3, 2) any	today	shown	1493997	660868 832862 794832 5	2375759982947964010	certified
+before	0	Bridge.M8Client.sides(2, 3) any	today	shown	229045	97315 131494 111269 4	3596735491129338915	has a result
+before	0	Bridge.M8Client.unreadSide(3, 2) any	today	shown	421447	165160 256057 220635 5	10561508973751058669	certified
+before	0	Bridge.M8Client.sidesBare(3, 2) any	today	shown	1249246	653776 595230 570116 5	15112968575774340963	unanswered
+before	0	Bridge.M8Client.level(2) any	today	shown	218311	80057 138007 117097 4	497326304600606939	has a result
+before	0	Bridge.M8Client.chain(3, 5) any	today	shown	291965	116803 174881 153549 4	17816392920170703078	has a result
+before	0	Bridge.M8Client.chain(5, 3) any	today	shown	331989	132556 199216 174544 4	14450820501990823279	certified
+before	0	Bridge.M8Client.tail() any	today	shown	1591426	578988 1012210 981430 5	16986136359122717967	certified
+before	0	Bridge.M8Client.shared(2, 1) any	today	shown	308757	127250 181279 159999 4	9694959888421321126	has a result
+before	0	Bridge.M8Client.sharedTwice(3, 2) any	today	shown	371599	160509 210853 190028 4	583816509513749549	has a result
+before	0	Bridge.M8Client.shared(5, 1) any	today	shown	385199	141997 242975 203022 5	5680377965424724540	tree
+before	0	Bridge.M8Client.shared(100, 10) any	today	shown	1023181	517925 505019 477165 5	17639715042711179201	unanswered
+before	0	Bridge.M8Client.threeUp(1) any	today	shown	289874	121434 168207 147575 4	9377493998582539025	has a result
+before	0	Bridge.M8Client.sides(3, 2) 1	today	shown	1456112	720683 735133 686657 5	11502138999607340242	certified
+before	0	Bridge.M8Client.readTwice(4) any	today	shown	433769	166589 266907 230218 5	2913079769849543011	certified
+before	0	Bridge.M7Client.climb(0) 3	today	shown	1189919	441932 747723 706770 5	8089446191287138606	certified
+before	0	Bridge.M8Client.shared(100, 90) any	today	shown	409279	159238 249790 205866 4	7203845876394543899	has a result
+before	0	Bridge.M9Client.part(5, 1, 1) any	today	shown	402477	144952 257306 219090 5	5680377965424724540	tree
+before	0	Bridge.M9Client.part(5, 1, 4) any	today	shown	342687	145419 197043 176369 4	16868637270119438803	has a result
+before	0	Bridge.M9Client.nested(2, 1) any	today	shown	688741	268672 419838 380017 5	661163492361724610	tree
+before	0	Bridge.M9Client.nested(2, 2) any	today	shown	402686	176520 225938 206046 4	10143252889779576335	has a result
+before	0	Bridge.M9Client.evens(1) any	today	shown	384836	152682 231921 198787 5	15722094417603014629	tree
+before	0	Bridge.M9Client.nested(13, 12) any	today	shown	3024670	1884696 1139710 1113882 5	7920975291210639343	unanswered
+before	0	Bridge.M9Client.part(64, 1, 1) any	today	shown	1003458	513579 489593 463539 5	15197773743493071212	unanswered
+before	0	Bridge.M9Client.upTo() any	today	shown	73546	32991 40314 31308 2	5890294574971664286	has a result
+before	0	Bridge.M9Client.under(5, 9) any	today	shown	344948	144368 200351 180050 4	4893846075701127316	has a result
+before	0	Bridge.M9Client.underOr(5, 7) 2	today	shown	969884	444775 524855 485624 5	11114822862152577964	certified
+before	0	Bridge.M9Client.underOr(5, 2) 2	today	shown	685096	272712 412162 387322 5	1110676532336965059	has a result
+before	0	Bridge.M9Client.underOr(5, 7) 3	today	shown	574508	221450 352832 327626 5	10467704506787256488	has a result
+before	0	Bridge.M11Client.odd() any	today	shown	3792735	1489351 2303132 2274886 6	11468548575860815471	unanswered
+before	0	Bridge.M9Client.partBare(5, 1, 1) any	today	shown	357274	134199 222810 196819 5	17957455918690874377	unanswered
+before	0	Bridge.M9Client.evens(6) any	today	shown	423835	162463 261131 220667 5	13205717155935383263	tree
+before	0	Bridge.M9Client.chase() any	today	shown	2265592	859691 1405573 1367774 5	8847273194105042991	tree
+before	0	Bridge.M9Client.under(5, 9) 2	today	shown	537416	195190 341946 295199 5	9517156807311190326	tree
+before	0	Bridge.M9Client.under(5, 9) 3	today	shown	333197	135909 197018 170679 4	7330207923938192969	has a result
+before	0	Bridge.M9Client.upTo() 2	today	shown	137407	51806 85375 60610 3	4033602773828663983	certified
+before	0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	shown	79675	33303 46141 33502 2	13959931325349625293	certified
+before	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	shown	91817	45181 46363 34339 3	10421629699751585380	unanswered
+before	0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	shown	26064	4779 21039 13386 2	14587128301561154759	unattainable
+before	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	shown	100312	41556 58511 45075 3	9623275934998582421	unanswered
+before	0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	shown	83672	29753 53661 44490 2	12427670313711274883	excluded
+before	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	shown	85166	41219 43704 31909 3	10421629699751585380	unanswered
+before	0	Bridge.M1Client.bounded(⊥) any	today	shown	26907	4278 22364 15330 2	14587128301561154759	unattainable
+before	0	Bridge.M1Client.bounded(⊥) 0	today	shown	27305	4264 22805 15712 2	14587128301561154759	unattainable
+before	0	Bridge.M1Client.bounded(4) 4	today	shown	117869	52364 65272 52608 2	7230240588657249567	certified
+before	0	Bridge.R4Tests.twoPub(3, 1) any	today	shown	82214	35880 46108 33017 2	9229817533172485301	certified
+before	0	Bridge.R4Tests.twoPub(1, 3) 2	today	shown	118162	69472 48459 36283 2	3779090546014259070	unanswered
+before	0	Bridge.R4Tests.mutLo(1, 3) 2	today	shown	131643	52752 78663 62770 3	6878573563020850491	certified
+before	0	Bridge.R4Tests.mutLo(3, 1) 3	today	shown	128925	60345 68365 56430 2	7230240588657249567	certified
+before	0	Bridge.R4Tests.mutLo(3, 1) 2	today	shown	115319	51185 63875 51687 2	7230240588657249567	certified
+before	0	Bridge.R4Tests.mutLo(1, 3) 1	today	shown	114828	57596 57005 48962 2	19106278735504438	has a result
+before	0	Bridge.M19Client.equation() any	today	shown	1430182	565076 864871 840483 3	9999502851408130936	certified
+before	0	Bridge.M19Client.raised() any	today	shown	109974	49408 60272 45439 2	2256262942595901350	certified
+before	0	Bridge.M19Client.summed() any	today	shown	119353	54173 64968 49674 2	5604839079708342498	certified
+before	0	Bridge.M19Client.raised() 0	today	shown	187842	88399 99219 75487 2	6694539184354292273	certified
+after	0	Bridge.M2Client.between(3, 1) any	today	shown	105761	47965 57342 42672 2	2256262942595901350	certified
+after	0	Bridge.M2Client.between(3, 1) 2	today	shown	99428	45420 53778 41620 2	7230240588657249567	certified
+after	0	Bridge.M2Client.between(1, 3) 4	today	shown	149794	63843 85697 66177 3	9289557462464513233	certified
+after	0	Bridge.M2Client.between(1, 3) any	today	shown	85533	40017 45274 37210 2	2304129233033872832	has a result
+after	0	Bridge.A4Tests.par2(3) any	today	shown	595310	315646 279400 266014 2	4369377453460248499	certified
+after	0	Bridge.A4Tests.par2(3) 3	today	shown	496031	269830 225925 213239 2	11737461040639869237	certified
+after	0	Bridge.A4Tests.cs(0) any	today	shown	167493	60196 107084 85567 4	1242450860552042182	certified
+after	0	Bridge.A4Tests.cs(1) any	today	shown	175914	62246 113440 92251 5	10693068462289001891	unanswered
+after	0	Bridge.A4Tests.three(0) any	today	shown	494295	247739 246298 231917 3	1399463790340037005	unanswered
+after	0	Bridge.A4Tests.threeH(0) any	today	shown	164944	81729 82960 69663 2	1655701446833960018	certified
+after	0	Bridge.A4Tests.twoRows(0) any	today	shown	643133	342837 300052 286689 2	16066505400815814215	certified
+after	0	Bridge.A5Tests.threeRows(0) any	today	shown	499219	250388 248566 234845 3	1399463790340037005	unanswered
+after	0	Bridge.A5Tests.twoSat(0) any	today	shown	114036	56435 57378 48955 2	16239111095803935094	has a result
+after	0	Bridge.A5Tests.cutFull(0) any	today	shown	650194	346405 303538 290501 2	16066505400815814215	certified
+after	0	Bridge.A5Tests.cutLess(0) any	today	shown	1004870	473527 531107 516411 4	11381160848051981948	unanswered
+after	0	Bridge.A5Tests.badHint(0) any	today	shown	544740	256558 287929 274010 3	10037495329831515726	unanswered
+after	0	Bridge.M13Client.round3() any	today	shown	6904717	2872809 4031650 4006701 5	11624919268426688367	unanswered
+after	0	Bridge.M13Client.pinned() 1	today	shown	6581253	3703956 2876996 2862024 2	5390035858151888227	unanswered
+after	0	Bridge.M9Client.part(64, 100, 100) any	today	shown	362843	147995 214612 181448 4	10066320222787454961	has a result
+after	0	Bridge.M9Client.part(100, 10, 200) any	today	shown	434191	179262 254694 214131 4	7004351172264150335	has a result
+after	0	Bridge.M9Client.part(100, 200, 10) any	today	shown	430727	174010 256478 215863 4	6657594581214268548	has a result
+after	0	Bridge.M9Client.part(100, 60, 60) any	today	shown	472385	196448 275678 235160 4	14259867969772495517	has a result
+after	0	Bridge.M9Client.part(1000, 499, 499) any	today	shown	1555332	751295 803719 775062 5	1205179997452591426	unanswered
+after	0	Bridge.M9Client.part(100, 10, 10) any	today	shown	994384	496442 497670 468659 5	17639715042711179201	unanswered
+after	0	Bridge.M10Client.grow() any	today	shown	978789	375107 603410 571597 5	13982222706312160352	certified
+after	0	Bridge.M10Client.later(1) any	today	shown	1455028	557089 897659 867242 5	15940411125655869518	certified
+after	0	Bridge.M9Client.under(100, 200) 60	today	shown	709862	320330 389222 333693 4	7466412866426249852	has a result
+after	0	Bridge.M9Client.under(100, 200) 49	today	shown	2871642	1789977 1081403 1006619 4	3610713319428820790	unanswered
+after	0	Bridge.M11Client.doubled(5) any	today	shown	904336	338240 565870 534815 5	11972584804122764176	certified
+after	0	Bridge.M11Client.doubled(4) any	today	shown	195747	69554 125934 106013 4	7867619627612363154	has a result
+after	0	Bridge.M11Client.three(3, 1) any	today	shown	481075	217462 263389 243033 4	9556375792175880110	has a result
+after	0	Bridge.M11Client.three(4, 1) any	today	shown	2429677	1400628 1028770 1003880 5	15188597297206203377	unanswered
+after	0	Bridge.M11Client.three(100, 40) any	today	shown	1627885	818004 809623 773290 4	16000426931880781098	has a result
+after	0	Bridge.M11Client.three(3, 1) 2	today	shown	447647	198577 248845 222682 4	9499159783029055211	has a result
+after	0	Bridge.M10Client.later(0) any	today	shown	220474	77086 143133 123313 4	7353837071051125920	has a result
+after	0	Bridge.M12Client.crowded(30) 1	today	shown	1340265	675765 664258 638313 4	4788323229436347956	has a result
+after	0	Bridge.M11Client.three(100, 40) 80	today	shown	1695872	849410 846226 783118 4	1055668627974865043	has a result
+after	0	Bridge.M12Client.crowded(30) any	today	shown	1410114	717039 692826 672183 4	9298701871254027882	has a result
+after	0	Bridge.M11Client.three(100, 33) any	today	shown	2975806	1609046 1366509 1341591 5	15188597297206203377	unanswered
+after	0	Bridge.M12Client.gap() any	today	shown	4675549	1799011 2876253 2845699 6	17554452107927684247	unanswered
+after	0	Bridge.M12Client.gapSum() any	today	shown	3072457	1680279 1391896 1367217 4	8378035440132219599	certified
+after	0	Bridge.M13Client.round3H() any	today	shown	4275144	2331950 1942889 1917987 4	15139042785436158426	certified
+after	0	Bridge.M13Client.control() any	today	shown	665894	262616 403000 368931 5	12023209834374194577	tree
+after	0	Bridge.M13Client.halves() any	today	shown	10635525	5106281 5528987 5502506 5	11409875828544194518	unanswered
+after	0	Bridge.M13Client.pinned() 0	today	shown	150821	73390 77178 64693 2	5201675068782999580	has a result
+after	0	Bridge.M15Client.pinnedCap() 5	today	shown	493337	216310 276793 250314 3	11190216025054095695	certified
+after	0	Bridge.M15Client.pinnedOff() 1	today	shown	3740737	2087187 1653267 1639377 2	3779090546014259070	unanswered
+after	0	Bridge.M15Client.chased() 1	today	shown	818552	500781 317489 304911 2	3779090546014259070	unanswered
+after	0	Bridge.M15Client.pinned2() 1	today	shown	160259	76795 83237 69393 2	8697782519277882152	has a result
+after	0	Bridge.M15Client.pinnedBy(1) 1	today	shown	6819181	3828918 2989989 2973720 2	5390035858151888227	unanswered
+after	0	Bridge.M15Client.pinnedBy(2) 1	today	shown	166776	81330 85187 71650 2	8697782519277882152	has a result
+after	0	Bridge.M15Client.pinnedSum() 1	today	shown	1090677	512214 578223 548074 5	18254808858378238240	unanswered
+after	0	Bridge.M13Client.round3H() 5	today	shown	5455459	3016238 2438931 2403891 4	10435213689558577467	certified
+after	0	Bridge.M16Client.rounded() any	today	shown	5666432	2443382 3222698 3203792 3	8947211843000068377	unanswered
+after	0	Bridge.M1Client.bounded(2) any	today	shown	29370	5759 23340 15725 2	14965105708182951185	has a result
+after	0	Bridge.M1Client.bounded(2) 4	today	shown	152137	60648 91266 73045 3	11665731363573317602	certified
+after	0	Bridge.M1Client.bounded(4) any	today	shown	108342	48438 59680 47593 2	2256262942595901350	certified
+after	0	Bridge.M1Client.bounded(3) 2	today	shown	145106	59100 85787 67237 3	14454655554176808078	certified
+after	0	Bridge.M1Client.bounded(3) 4	today	shown	149283	60782 88271 70927 3	11665731363573317602	certified
+after	0	Bridge.M1Tests.nb(4) 4	today	shown	94782	45234 49298 41334 2	9334363052970779024	has a result
+after	0	Bridge.M21Client.priced(2, 3) 3	today	shown	20011827	11245782 8765728 8747601 2	5390035858151888227	unanswered
+after	0	Bridge.M25Client.halves(7) 0	today	shown	1615855	853352 762225 750197 2	3779090546014259070	unanswered
+after	0	Bridge.M2Client.between(1, 3) 0	today	shown	154698	65007 89482 71293 3	5764397240633889875	certified
+after	0	Bridge.M2Client.between(2, 2) any	today	shown	97346	44067 53009 44977 2	605615094307323771	has a result
+after	0	Bridge.M2Client.between(2, 2) 1	today	shown	153486	63739 89483 71454 3	7277101102663008686	certified
+after	0	Bridge.M2Client.between(2, 2) 3	today	shown	171019	72677 98090 80032 3	10350323839082700365	certified
+after	0	Bridge.M2Client.between'(3, 1) any	today	shown	139143	59465 79294 63406 2	2256262942595901350	certified
+after	0	Bridge.M2Client.between'(1, 3) 4	today	shown	194628	85087 109286 81825 3	9289557462464513233	certified
+after	0	Bridge.M2Client.between'(2, 2) 1	today	shown	182893	81638 101039 75922 3	7277101102663008686	certified
+after	0	Bridge.M3Client.shifted(0, 3) any	today	shown	107108	51017 55861 48013 2	2304129233033872832	has a result
+after	0	Bridge.M3Client.shifted(0, 3) 0	today	shown	120506	47854 72426 57156 3	10490020425750422284	certified
+after	0	Bridge.M3Client.shifted(1, 3) any	today	shown	106933	49027 57654 49650 2	605615094307323771	has a result
+after	0	Bridge.M3Client.shifted(1, 3) 5	today	shown	174690	73339 101128 81544 3	9289557462464513233	certified
+after	0	Bridge.M3Client.shifted(3, 1) any	today	shown	118642	54687 63703 51842 2	2256262942595901350	certified
+after	0	Bridge.M3Client.shifted(2, 2) any	today	shown	105896	48335 57316 47933 2	3496471475650028800	has a result
+after	0	Bridge.M3Client.shifted(3, 1) 2	today	shown	120895	54520 66159 53844 2	7230240588657249567	certified
+after	0	Bridge.M3Client.shifted'(1, 3) any	today	shown	112739	55844 56673 47169 2	605615094307323771	has a result
+after	0	Bridge.M3Client.shifted'(0, 3) 0	today	shown	135464	56114 79092 57848 3	10490020425750422284	certified
+after	0	Bridge.M3Client.shifted'(1, 3) 5	today	shown	198965	86989 111753 85299 3	9289557462464513233	certified
+after	0	Bridge.M3Client.shifted'(3, 1) any	today	shown	130395	63229 66901 53295 2	2256262942595901350	certified
+after	0	Bridge.M3Client.shifted(2, 2) 2	today	shown	172419	70091 102079 76899 3	7277101102663008686	certified
+after	0	Bridge.M3Client.shifted(2, 2) 4	today	shown	192259	82908 109084 81813 3	10350323839082700365	certified
+after	0	Bridge.M3Client.shifted(0, 3) 5	today	shown	183936	74541 109125 82413 3	9289557462464513233	certified
+after	0	Bridge.M3Client.shifted(1, 3) 0	today	shown	127917	49888 77810 57013 3	10490020425750422284	certified
+after	0	Bridge.M3Client.shifted(2, 2) 0	today	shown	127596	49457 77883 56910 3	10490020425750422284	certified
+after	0	Bridge.M3Client.shifted(2, 2) 5	today	shown	190967	77239 113459 85911 3	14435414478743290797	certified
+after	0	Bridge.M3Client.shifted(3, 1) 0	today	shown	114042	48811 65008 48511 2	7230240588657249567	certified
+after	0	Bridge.M3Client.shifted(3, 1) 5	today	shown	135982	61160 74601 57083 2	7230240588657249567	certified
+after	0	Bridge.M4Client.plusLo(2, 4) any	today	shown	168524	55689 112601 96793 4	510371468632131463	has a result
+after	0	Bridge.M4Client.plusLo(2, 4) 1	today	shown	194833	54017 140578 108338 5	500752542252564000	certified
+after	0	Bridge.M4Client.plusLo(2, 4) 2	today	shown	234483	72868 161356 126063 5	17251384600306426235	certified
+after	0	Bridge.M4Client.plusLo(2, 4) 7	today	shown	256312	78858 177210 136955 5	3694416245997702429	certified
+after	0	Bridge.M4Client.plusLo(4, 2) any	today	shown	184062	59176 124620 102367 4	14494025789462777863	certified
+after	0	Bridge.M4Client.plusLo(2, 4) 4	today	shown	172327	63127 108942 92443 4	17092977539591875832	has a result
+after	0	Bridge.M4Client.plusLo(2, 4) 6	today	shown	172120	62176 109723 93751 4	7087075915438311524	has a result
+after	0	Bridge.M4Client.plusLo(3, 3) any	today	shown	172239	58559 113445 94460 4	4109318144172955342	has a result
+after	0	Bridge.M4Client.plusLo(3, 3) 2	today	shown	195260	53853 141149 107078 5	6605584192839091114	certified
+after	0	Bridge.M4Client.plusLo(3, 3) 5	today	shown	239103	72857 166018 127305 5	8869877879323681537	certified
+after	0	Bridge.M4Client.plusLo(3, 3) 7	today	shown	256983	79648 177105 136417 5	15633259442477964093	certified
+after	0	Bridge.M4Tests.plusLoR(2, 4) 2	today	shown	257759	82673 174859 137556 5	9919418595544744763	certified
+after	0	Bridge.M4Tests.retLo(2, 4) any	today	shown	110594	52876 57453 47666 2	605615094307323771	has a result
+after	0	Bridge.M4Tests.retLo(2, 4) 3	today	shown	149406	57410 91721 67937 3	6032014613242602036	certified
+after	0	Bridge.M4Tests.retLo(2, 4) 2	today	shown	128452	63766 64447 51606 2	4478308035181271788	has a result
+after	0	Bridge.M4Tests.maxLo(2, 4) 1	today	shown	398436	199691 198458 168793 5	18254808858378238240	unanswered
+after	0	Bridge.M5Client.sum2(2) any	today	shown	184514	68455 115778 97939 4	14646594997023272512	has a result
+after	0	Bridge.M5Client.sum2(2) 0	today	shown	319202	112670 206298 166810 5	7037575232589371269	certified
+after	0	Bridge.M5Client.sum2(2) 3	today	shown	350305	117721 232352 180900 5	5643496080197241015	certified
+after	0	Bridge.M5Client.sum2(2) 4	today	shown	212853	84994 127595 102479 4	9680415632641261946	has a result
+after	0	Bridge.M5Client.sum2(2) 1	today	shown	309618	106076 203300 169013 5	6266627123374841164	certified
+after	0	Bridge.M5Client.sum2(2) 2	today	shown	343758	119385 224132 177735 5	16640152522467994648	certified
+after	0	Bridge.M5Client.sum2(2) 5	today	shown	211770	93034 118471 100572 4	15681652520130036967	has a result
+after	0	Bridge.M5Client.sum2(0) any	today	shown	180636	67056 113330 94899 4	760353747103643323	has a result
+after	0	Bridge.M5Tests.sum2U(2, 3) any	today	shown	226270	86999 139039 119653 4	14646594997023272512	has a result
+after	0	Bridge.M5Tests.sum2U(2, 3) 3	today	shown	1165164	548807 616090 558072 5	16283165263203390099	certified
+after	0	Bridge.M5Tests.sum2U(2, 3) 7	today	shown	1184454	552107 631975 568339 5	11267044718778707043	certified
+after	0	Bridge.M5Tests.sum2U(3, 2) any	today	shown	274323	109179 164888 140523 4	11705157136817908782	certified
+after	0	Bridge.M5Tests.dbl(2) 3	today	shown	317180	117084 199866 163505 5	8286171941095849201	certified
+after	0	Bridge.M5Tests.sumSS(2) 1	today	shown	230219	65629 164362 130353 5	500752542252564000	certified
+after	0	Bridge.M5Tests.sumSS(2) 5	today	shown	361076	121500 239313 181208 5	3752514532687610394	certified
+after	0	Bridge.M5Tests.two2(1, 3, 5) any	today	shown	126577	58947 67397 57460 2	3496471475650028800	has a result
+after	0	Bridge.M5Tests.two2(3, 1, 5) any	today	shown	128151	58182 69740 59664 2	3496471475650028800	has a result
+after	0	Bridge.M5Tests.two2(2, 2, 5) any	today	shown	126529	59334 66966 57151 2	605615094307323771	has a result
+after	0	Bridge.M5Tests.rel2(2) 5	today	shown	215862	83520 132121 105465 4	15681652520130036967	has a result
+after	0	Bridge.M6Client.capped(2, 5) 5	today	shown	251853	104017 147599 121677 4	15681652520130036967	has a result
+after	0	Bridge.M6Client.capped(2, 4) 5	today	shown	366385	128218 237938 194007 5	11779675507016764729	certified
+after	0	Bridge.M6Client.capped(2, 4) 4	today	shown	253606	104816 148558 122998 4	9680415632641261946	has a result
+after	0	Bridge.M6Client.upTo(2) 5	today	shown	219150	86873 132019 106401 4	15681652520130036967	has a result
+after	0	Bridge.M6Client.upTo(2) 3	today	shown	355593	119817 235512 185232 5	12424618949302445983	certified
+after	0	Bridge.M6Client.downTo(10) 3	today	shown	226097	89179 136674 111793 4	16588441348659657255	has a result
+after	0	Bridge.M6Client.coins(12) 5	today	shown	211295	80991 130050 104043 4	1776614948183543096	has a result
+after	0	Bridge.M6Client.coins(12) 7	today	shown	305143	101592 203323 159421 5	17855188833260104980	certified
+after	0	Bridge.M6Client.parity(10) 3	today	shown	336993	114011 222752 176272 5	15276660133638248051	certified
+after	0	Bridge.M5Tests.sum2U(2, 3) 6	today	shown	239053	103627 135209 115610 4	17146510410069044644	has a result
+after	0	Bridge.M6Tests.twiceOnce(2) 5	today	shown	321582	165655 155691 133094 5	18254808858378238240	unanswered
+after	0	Bridge.M7Max.maxF(9, 3) 5	today	shown	451867	171256 280389 254559 5	6579329378801393919	has a result
+after	0	Bridge.M7Max.maxF(3, 9) 5	today	shown	606861	238821 367814 341851 5	16502397710603442860	has a result
+after	0	Bridge.M7Max.maxF(3, 3) 5	today	shown	779328	347042 432065 393500 5	11475580836710585279	certified
+after	0	Bridge.M7Max.maxF(3, 3) any	today	shown	246934	105730 140960 121365 4	348154664844018136	has a result
+after	0	Bridge.M7Max.exchanged(3, 9) 5	today	shown	769026	341765 427040 388668 5	13470153763852215819	certified
+after	0	Bridge.M7Max.exchanged(9, 9) 5	today	shown	456421	178729 277467 252067 5	4106901682382213788	has a result
+after	0	Bridge.M7Max.oneList(3, 9) 5	today	shown	850071	384190 465663 428361 5	13470153763852215819	certified
+after	0	Bridge.M7Max.oneList(9, 9) 5	today	shown	537794	208939 328632 302667 5	4106901682382213788	has a result
+after	0	Bridge.M7Max.twiceChosen(1) 3	today	shown	330642	135861 194531 168848 5	17208872701677480406	has a result
+after	0	Bridge.M7Max.once(1) 3	today	shown	376368	150360 225737 177965 5	918116566948709223	certified
+after	0	Bridge.M7Client.twice(3, 9) 4	today	shown	260344	86653 173472 142082 5	6506344302867950899	certified
+after	0	Bridge.M7Client.twice(0, 9) 5	today	shown	222429	69483 152707 125317 5	8286171941095849201	certified
+after	0	Bridge.M7Client.odd(0) 4	today	shown	209980	61834 147885 120251 5	18389831498651468285	certified
+after	0	Bridge.M7Client.odd(0) 0	today	shown	157134	41150 115738 88442 5	4968338954122684327	certified
+after	0	Bridge.M7Client.twiceBeside(2) 4	today	shown	315147	115895 199025 171066 5	8517694776869437116	certified
+after	0	Bridge.M7Client.capped(2, 4) any	today	shown	233617	86188 147198 126545 4	497326304600606939	has a result
+after	0	Bridge.M7Client.capped(2, 3) any	today	shown	246195	90954 154946 131221 4	6136097995234292764	certified
+after	0	Bridge.M7Client.ordered(3, 1) any	today	shown	234429	86776 147410 125905 4	16928502199689791551	has a result
+after	0	Bridge.M7Client.ordered(1, 3) any	today	shown	230428	84894 145286 125021 4	14114488775007792440	has a result
+after	0	Bridge.M7Client.climb(0) any	today	shown	1131244	428647 702352 672019 5	11107376187220694863	certified
+after	0	Bridge.M7Client.parity(0) any	today	shown	1216531	453152 763158 732792 5	9767839539885830255	certified
+after	0	Bridge.M7Client.together(5) any	today	shown	236917	93296 143386 123181 4	1999452964458693186	has a result
+after	0	Bridge.M7Client.together(0) any	today	shown	182617	61686 120679 101200 4	348154664844018136	has a result
+after	0	Bridge.M7Client.twice(0, 9) 4	today	shown	190249	64055 125936 99569 4	11833414756286757090	has a result
+after	0	Bridge.M7Client.odd(0) 5	today	shown	179127	56805 122093 95279 4	5847138050825252722	has a result
+after	0	Bridge.M7Client.twiceBeside(1) 4	today	shown	224235	87425 136586 110316 4	1128755824578214094	has a result
+after	0	Bridge.M7Client.twiceBeside(2) 7	today	shown	313227	113318 199651 161355 5	8286171941095849201	certified
+after	0	Bridge.M8Client.sides(3, 2) any	today	shown	1483335	647693 835372 797563 5	2375759982947964010	certified
+after	0	Bridge.M8Client.sides(2, 3) any	today	shown	232736	99796 132716 112553 4	3596735491129338915	has a result
+after	0	Bridge.M8Client.unreadSide(3, 2) any	today	shown	408557	166446 241881 207312 5	10561508973751058669	certified
+after	0	Bridge.M8Client.sidesBare(3, 2) any	today	shown	1278123	664943 612942 587576 5	15112968575774340963	unanswered
+after	0	Bridge.M8Client.level(2) any	today	shown	220817	80201 140380 119554 4	497326304600606939	has a result
+after	0	Bridge.M8Client.chain(3, 5) any	today	shown	296325	117788 178287 156568 4	17816392920170703078	has a result
+after	0	Bridge.M8Client.chain(5, 3) any	today	shown	324347	128234 195860 170854 4	14450820501990823279	certified
+after	0	Bridge.M8Client.tail() any	today	shown	1562323	589608 972456 941979 5	16986136359122717967	certified
+after	0	Bridge.M8Client.shared(2, 1) any	today	shown	302045	127045 174748 153854 4	9694959888421321126	has a result
+after	0	Bridge.M8Client.sharedTwice(3, 2) any	today	shown	379125	161263 217639 196303 4	583816509513749549	has a result
+after	0	Bridge.M8Client.shared(5, 1) any	today	shown	396618	147549 248832 208009 5	5680377965424724540	tree
+after	0	Bridge.M8Client.shared(100, 10) any	today	shown	1007054	503820 502955 475629 5	17639715042711179201	unanswered
+after	0	Bridge.M8Client.threeUp(1) any	today	shown	271944	114734 156993 137495 4	9377493998582539025	has a result
+after	0	Bridge.M8Client.sides(3, 2) 1	today	shown	1461399	721992 739185 689539 5	11502138999607340242	certified
+after	0	Bridge.M8Client.readTwice(4) any	today	shown	393668	158770 234663 199599 5	2913079769849543011	certified
+after	0	Bridge.M7Client.climb(0) 3	today	shown	1209165	432474 776453 735511 5	8089446191287138606	certified
+after	0	Bridge.M8Client.shared(100, 90) any	today	shown	421383	162723 258421 213673 4	7203845876394543899	has a result
+after	0	Bridge.M9Client.part(5, 1, 1) any	today	shown	400885	145687 254959 217284 5	5680377965424724540	tree
+after	0	Bridge.M9Client.part(5, 1, 4) any	today	shown	334261	143627 190390 169998 4	16868637270119438803	has a result
+after	0	Bridge.M9Client.nested(2, 1) any	today	shown	681846	268882 412708 373099 5	661163492361724610	tree
+after	0	Bridge.M9Client.nested(2, 2) any	today	shown	399279	173505 225531 205362 4	10143252889779576335	has a result
+after	0	Bridge.M9Client.evens(1) any	today	shown	386927	152851 233835 200838 5	15722094417603014629	tree
+after	0	Bridge.M9Client.nested(13, 12) any	today	shown	2999158	1861457 1137432 1111638 5	7920975291210639343	unanswered
+after	0	Bridge.M9Client.part(64, 1, 1) any	today	shown	1017027	520304 496481 468564 5	15197773743493071212	unanswered
+after	0	Bridge.M9Client.upTo() any	today	shown	73867	32524 41066 32001 2	5890294574971664286	has a result
+after	0	Bridge.M9Client.under(5, 9) any	today	shown	341790	144930 196636 176268 4	4893846075701127316	has a result
+after	0	Bridge.M9Client.underOr(5, 7) 2	today	shown	970706	449166 521280 481710 5	11114822862152577964	certified
+after	0	Bridge.M9Client.underOr(5, 2) 2	today	shown	688606	275358 412995 387621 5	1110676532336965059	has a result
+after	0	Bridge.M9Client.underOr(5, 7) 3	today	shown	568985	220496 348231 322817 5	10467704506787256488	has a result
+after	0	Bridge.M11Client.odd() any	today	shown	3759962	1480168 2279511 2250690 6	11468548575860815471	unanswered
+after	0	Bridge.M9Client.partBare(5, 1, 1) any	today	shown	371611	138434 232880 206644 5	17957455918690874377	unanswered
+after	0	Bridge.M9Client.evens(6) any	today	shown	433464	165064 268125 227974 5	13205717155935383263	tree
+after	0	Bridge.M9Client.chase() any	today	shown	2328798	876673 1451831 1411781 5	8847273194105042991	tree
+after	0	Bridge.M9Client.under(5, 9) 2	today	shown	556156	201611 354231 305087 5	9517156807311190326	tree
+after	0	Bridge.M9Client.under(5, 9) 3	today	shown	338073	140076 197753 170982 4	7330207923938192969	has a result
+after	0	Bridge.M9Client.upTo() 2	today	shown	135372	51954 83187 57671 3	4033602773828663983	certified
+after	0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	shown	80700	34088 46385 33480 2	13959931325349625293	certified
+after	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	shown	90278	44130 45905 33940 3	10421629699751585380	unanswered
+after	0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	shown	26398	4844 21303 13537 2	14587128301561154759	unattainable
+after	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	shown	103382	41787 61351 47583 3	9623275934998582421	unanswered
+after	0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	shown	84627	30221 54133 44628 2	12427670313711274883	excluded
+after	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	shown	87552	41746 45548 33518 3	10421629699751585380	unanswered
+after	0	Bridge.M1Client.bounded(⊥) any	today	shown	27383	4420 22681 15368 2	14587128301561154759	unattainable
+after	0	Bridge.M1Client.bounded(⊥) 0	today	shown	26593	4150 22203 15155 2	14587128301561154759	unattainable
+after	0	Bridge.M1Client.bounded(4) 4	today	shown	115062	51559 63283 50691 2	7230240588657249567	certified
+after	0	Bridge.R4Tests.twoPub(3, 1) any	today	shown	81255	35172 45851 33118 2	9229817533172485301	certified
+after	0	Bridge.R4Tests.twoPub(1, 3) 2	today	shown	116632	68243 48125 36073 2	3779090546014259070	unanswered
+after	0	Bridge.R4Tests.mutLo(1, 3) 2	today	shown	134131	54414 79477 62403 3	6878573563020850491	certified
+after	0	Bridge.R4Tests.mutLo(3, 1) 3	today	shown	131085	61716 69113 56737 2	7230240588657249567	certified
+after	0	Bridge.R4Tests.mutLo(3, 1) 2	today	shown	113947	51328 62394 50376 2	7230240588657249567	certified
+after	0	Bridge.R4Tests.mutLo(1, 3) 1	today	shown	118354	57313 60757 52364 2	19106278735504438	has a result
+after	0	Bridge.M19Client.equation() any	today	shown	1414493	565708 848532 823820 3	9999502851408130936	certified
+after	0	Bridge.M19Client.raised() any	today	shown	109447	48468 60750 45779 2	2256262942595901350	certified
+after	0	Bridge.M19Client.summed() any	today	shown	121682	55965 65465 49634 2	5604839079708342498	certified
+after	0	Bridge.M19Client.raised() 0	today	shown	186321	87707 98396 74168 2	6694539184354292273	certified
+after	1	Bridge.M2Client.between(3, 1) any	today	shown	105253	48556 56268 42394 2	2256262942595901350	certified
+after	1	Bridge.M2Client.between(3, 1) 2	today	shown	98083	44713 53165 41106 2	7230240588657249567	certified
+after	1	Bridge.M2Client.between(1, 3) 4	today	shown	148630	64058 84324 64941 3	9289557462464513233	certified
+after	1	Bridge.M2Client.between(1, 3) any	today	shown	84809	39474 45099 37134 2	2304129233033872832	has a result
+after	1	Bridge.A4Tests.par2(3) any	today	shown	589459	320743 268468 255013 2	4369377453460248499	certified
+after	1	Bridge.A4Tests.par2(3) 3	today	shown	495569	267380 227928 215388 2	11737461040639869237	certified
+after	1	Bridge.A4Tests.cs(0) any	today	shown	169367	60539 108614 87161 4	1242450860552042182	certified
+after	1	Bridge.A4Tests.cs(1) any	today	shown	178306	62718 115358 93831 5	10693068462289001891	unanswered
+after	1	Bridge.A4Tests.three(0) any	today	shown	489514	245726 243551 228820 3	1399463790340037005	unanswered
+after	1	Bridge.A4Tests.threeH(0) any	today	shown	163890	81104 82556 69141 2	1655701446833960018	certified
+after	1	Bridge.A4Tests.twoRows(0) any	today	shown	645270	343993 301048 287662 2	16066505400815814215	certified
+after	1	Bridge.A5Tests.threeRows(0) any	today	shown	505784	254245 251290 237191 3	1399463790340037005	unanswered
+after	1	Bridge.A5Tests.twoSat(0) any	today	shown	115137	56872 58043 49422 2	16239111095803935094	has a result
+after	1	Bridge.A5Tests.cutFull(0) any	today	shown	647412	343904 303277 290391 2	16066505400815814215	certified
+after	1	Bridge.A5Tests.cutLess(0) any	today	shown	889872	370962 518668 504228 4	11381160848051981948	unanswered
+after	1	Bridge.A5Tests.badHint(0) any	today	shown	551415	259326 291858 277819 3	10037495329831515726	unanswered
+after	1	Bridge.M13Client.round3() any	today	shown	6879255	2906712 3972307 3947705 5	11624919268426688367	unanswered
+after	1	Bridge.M13Client.pinned() 1	today	shown	6529429	3678079 2851079 2835924 2	5390035858151888227	unanswered
+after	1	Bridge.M9Client.part(64, 100, 100) any	today	shown	364921	148907 215764 182705 4	10066320222787454961	has a result
+after	1	Bridge.M9Client.part(100, 10, 200) any	today	shown	430003	173231 256516 216218 4	7004351172264150335	has a result
+after	1	Bridge.M9Client.part(100, 200, 10) any	today	shown	424073	171591 252256 211814 4	6657594581214268548	has a result
+after	1	Bridge.M9Client.part(100, 60, 60) any	today	shown	466395	195573 270569 230555 4	14259867969772495517	has a result
+after	1	Bridge.M9Client.part(1000, 499, 499) any	today	shown	1563095	754851 807956 779928 5	1205179997452591426	unanswered
+after	1	Bridge.M9Client.part(100, 10, 10) any	today	shown	969485	490617 478503 451867 5	17639715042711179201	unanswered
+after	1	Bridge.M10Client.grow() any	today	shown	944443	365588 578614 548992 5	13982222706312160352	certified
+after	1	Bridge.M10Client.later(1) any	today	shown	1430893	550502 880163 849897 5	15940411125655869518	certified
+after	1	Bridge.M9Client.under(100, 200) 60	today	shown	676579	306422 369926 316864 4	7466412866426249852	has a result
+after	1	Bridge.M9Client.under(100, 200) 49	today	shown	2802824	1770400 1032192 981168 4	3610713319428820790	unanswered
+after	1	Bridge.M11Client.doubled(5) any	today	shown	919741	354995 564526 534141 5	11972584804122764176	certified
+after	1	Bridge.M11Client.doubled(4) any	today	shown	196132	69526 126385 106650 4	7867619627612363154	has a result
+after	1	Bridge.M11Client.three(3, 1) any	today	shown	484027	220941 262857 242715 4	9556375792175880110	has a result
+after	1	Bridge.M11Client.three(4, 1) any	today	shown	2388849	1386793 1001804 977287 5	15188597297206203377	unanswered
+after	1	Bridge.M11Client.three(100, 40) any	today	shown	1586391	804381 781756 745893 4	16000426931880781098	has a result
+after	1	Bridge.M11Client.three(3, 1) 2	today	shown	429304	192000 237071 211590 4	9499159783029055211	has a result
+after	1	Bridge.M10Client.later(0) any	today	shown	216075	76156 139698 120592 4	7353837071051125920	has a result
+after	1	Bridge.M12Client.crowded(30) 1	today	shown	1311662	666744 644687 619992 4	4788323229436347956	has a result
+after	1	Bridge.M11Client.three(100, 40) 80	today	shown	1634921	819773 814917 752186 4	1055668627974865043	has a result
+after	1	Bridge.M12Client.crowded(30) any	today	shown	1361450	688549 672645 652713 4	9298701871254027882	has a result
+after	1	Bridge.M11Client.three(100, 33) any	today	shown	2857783	1546067 1311463 1288195 5	15188597297206203377	unanswered
+after	1	Bridge.M12Client.gap() any	today	shown	4429159	1746572 2682360 2653833 6	17554452107927684247	unanswered
+after	1	Bridge.M12Client.gapSum() any	today	shown	2873581	1565350 1308008 1285196 4	8378035440132219599	certified
+after	1	Bridge.M13Client.round3H() any	today	shown	4033567	2220970 1812340 1788482 4	15139042785436158426	certified
+after	1	Bridge.M13Client.control() any	today	shown	603735	241600 361872 329554 5	12023209834374194577	tree
+after	1	Bridge.M13Client.halves() any	today	shown	10336150	4982816 5353059 5326111 5	11409875828544194518	unanswered
+after	1	Bridge.M13Client.pinned() 0	today	shown	148306	72294 75766 63716 2	5201675068782999580	has a result
+after	1	Bridge.M15Client.pinnedCap() 5	today	shown	486456	213686 272554 245959 3	11190216025054095695	certified
+after	1	Bridge.M15Client.pinnedOff() 1	today	shown	3690972	2072342 1618357 1605083 2	3779090546014259070	unanswered
+after	1	Bridge.M15Client.chased() 1	today	shown	799664	488568 310809 298465 2	3779090546014259070	unanswered
+after	1	Bridge.M15Client.pinned2() 1	today	shown	155101	74010 80861 67618 2	8697782519277882152	has a result
+after	1	Bridge.M15Client.pinnedBy(1) 1	today	shown	6686535	3741184 2945083 2928588 2	5390035858151888227	unanswered
+after	1	Bridge.M15Client.pinnedBy(2) 1	today	shown	167429	81494 85662 71902 2	8697782519277882152	has a result
+after	1	Bridge.M15Client.pinnedSum() 1	today	shown	1110748	511992 598510 568213 5	18254808858378238240	unanswered
+after	1	Bridge.M13Client.round3H() 5	today	shown	5156630	2847133 2309225 2275522 4	10435213689558577467	certified
+after	1	Bridge.M16Client.rounded() any	today	shown	5409459	2357122 3052059 3034386 3	8947211843000068377	unanswered
+after	1	Bridge.M1Client.bounded(2) any	today	shown	27425	5125 22055 14946 2	14965105708182951185	has a result
+after	1	Bridge.M1Client.bounded(2) 4	today	shown	144846	60194 84407 67042 3	11665731363573317602	certified
+after	1	Bridge.M1Client.bounded(4) any	today	shown	100862	46895 53740 42397 2	2256262942595901350	certified
+after	1	Bridge.M1Client.bounded(3) 2	today	shown	140770	56916 83647 65936 3	14454655554176808078	certified
+after	1	Bridge.M1Client.bounded(3) 4	today	shown	146138	59209 86699 69473 3	11665731363573317602	certified
+after	1	Bridge.M1Tests.nb(4) 4	today	shown	90926	43995 46728 39040 2	9334363052970779024	has a result
+after	1	Bridge.M21Client.priced(2, 3) 3	today	shown	18994020	10632439 8361337 8345343 2	5390035858151888227	unanswered
+after	1	Bridge.M25Client.halves(7) 0	today	shown	1540482	819877 720379 708362 2	3779090546014259070	unanswered
+after	1	Bridge.M2Client.between(1, 3) 0	today	shown	148321	62138 85978 66279 3	5764397240633889875	certified
+after	1	Bridge.M2Client.between(2, 2) any	today	shown	92533	43174 49122 41556 2	605615094307323771	has a result
+after	1	Bridge.M2Client.between(2, 2) 1	today	shown	147277	61802 85198 67490 3	7277101102663008686	certified
+after	1	Bridge.M2Client.between(2, 2) 3	today	shown	159055	68530 90305 72962 3	10350323839082700365	certified
+after	1	Bridge.M2Client.between'(3, 1) any	today	shown	120229	59069 60939 48300 2	2256262942595901350	certified
+after	1	Bridge.M2Client.between'(1, 3) 4	today	shown	186477	83424 102816 77119 3	9289557462464513233	certified
+after	1	Bridge.M2Client.between'(2, 2) 1	today	shown	167464	74536 92705 68704 3	7277101102663008686	certified
+after	1	Bridge.M3Client.shifted(0, 3) any	today	shown	102958	45446 57198 48480 2	2304129233033872832	has a result
+after	1	Bridge.M3Client.shifted(0, 3) 0	today	shown	124669	55527 68835 53378 3	10490020425750422284	certified
+after	1	Bridge.M3Client.shifted(1, 3) any	today	shown	99985	47323 52400 44709 2	605615094307323771	has a result
+after	1	Bridge.M3Client.shifted(1, 3) 5	today	shown	165203	69799 95154 77554 3	9289557462464513233	certified
+after	1	Bridge.M3Client.shifted(3, 1) any	today	shown	115905	51902 63797 48722 2	2256262942595901350	certified
+after	1	Bridge.M3Client.shifted(2, 2) any	today	shown	99758	46663 52848 43882 2	3496471475650028800	has a result
+after	1	Bridge.M3Client.shifted(3, 1) 2	today	shown	110881	51404 59231 47893 2	7230240588657249567	certified
+after	1	Bridge.M3Client.shifted'(1, 3) any	today	shown	104269	52614 51438 42783 2	605615094307323771	has a result
+after	1	Bridge.M3Client.shifted'(0, 3) 0	today	shown	127117	53085 73818 53969 3	10490020425750422284	certified
+after	1	Bridge.M3Client.shifted'(1, 3) 5	today	shown	185563	82972 102377 76960 3	9289557462464513233	certified
+after	1	Bridge.M3Client.shifted'(3, 1) any	today	shown	122003	60504 61293 48580 2	2256262942595901350	certified
+after	1	Bridge.M3Client.shifted(2, 2) 2	today	shown	156320	62631 93447 69622 3	7277101102663008686	certified
+after	1	Bridge.M3Client.shifted(2, 2) 4	today	shown	171865	70757 100876 76022 3	10350323839082700365	certified
+after	1	Bridge.M3Client.shifted(0, 3) 5	today	shown	173653	71217 102226 76809 3	9289557462464513233	certified
+after	1	Bridge.M3Client.shifted(1, 3) 0	today	shown	120368	48675 71451 51684 3	10490020425750422284	certified
+after	1	Bridge.M3Client.shifted(2, 2) 0	today	shown	118639	46718 71710 51607 3	10490020425750422284	certified
+after	1	Bridge.M3Client.shifted(2, 2) 5	today	shown	185357	78146 106961 79698 3	14435414478743290797	certified
+after	1	Bridge.M3Client.shifted(3, 1) 0	today	shown	109142	47520 61388 46112 2	7230240588657249567	certified
+after	1	Bridge.M3Client.shifted(3, 1) 5	today	shown	127858	58244 69384 52530 2	7230240588657249567	certified
+after	1	Bridge.M4Client.plusLo(2, 4) any	today	shown	156924	54130 102578 87620 4	510371468632131463	has a result
+after	1	Bridge.M4Client.plusLo(2, 4) 1	today	shown	183711	51360 132131 101310 5	500752542252564000	certified
+after	1	Bridge.M4Client.plusLo(2, 4) 2	today	shown	218614	69159 149244 115759 5	17251384600306426235	certified
+after	1	Bridge.M4Client.plusLo(2, 4) 7	today	shown	238103	75193 162693 125005 5	3694416245997702429	certified
+after	1	Bridge.M4Client.plusLo(4, 2) any	today	shown	164500	54956 109326 88714 4	14494025789462777863	certified
+after	1	Bridge.M4Client.plusLo(2, 4) 4	today	shown	156186	56400 99583 84313 4	17092977539591875832	has a result
+after	1	Bridge.M4Client.plusLo(2, 4) 6	today	shown	159681	57042 102414 86850 4	7087075915438311524	has a result
+after	1	Bridge.M4Client.plusLo(3, 3) any	today	shown	160128	53393 106509 88128 4	4109318144172955342	has a result
+after	1	Bridge.M4Client.plusLo(3, 3) 2	today	shown	184836	51021 133561 100639 5	6605584192839091114	certified
+after	1	Bridge.M4Client.plusLo(3, 3) 5	today	shown	232065	75472 156335 117813 5	8869877879323681537	certified
+after	1	Bridge.M4Client.plusLo(3, 3) 7	today	shown	236104	73717 162101 123068 5	15633259442477964093	certified
+after	1	Bridge.M4Tests.plusLoR(2, 4) 2	today	shown	229395	73963 155207 119944 5	9919418595544744763	certified
+after	1	Bridge.M4Tests.retLo(2, 4) any	today	shown	98730	47670 50804 41935 2	605615094307323771	has a result
+after	1	Bridge.M4Tests.retLo(2, 4) 3	today	shown	132625	52116 80256 58381 3	6032014613242602036	certified
+after	1	Bridge.M4Tests.retLo(2, 4) 2	today	shown	110879	54115 56557 44759 2	4478308035181271788	has a result
+after	1	Bridge.M4Tests.maxLo(2, 4) 1	today	shown	348822	171524 177038 149746 5	18254808858378238240	unanswered
+after	1	Bridge.M5Client.sum2(2) any	today	shown	161781	60101 101441 84729 4	14646594997023272512	has a result
+after	1	Bridge.M5Client.sum2(2) 0	today	shown	284953	97384 187352 150670 5	7037575232589371269	certified
+after	1	Bridge.M5Client.sum2(2) 3	today	shown	333389	110088 223046 169783 5	5643496080197241015	certified
+after	1	Bridge.M5Client.sum2(2) 4	today	shown	189729	75939 113542 90613 4	9680415632641261946	has a result
+after	1	Bridge.M5Client.sum2(2) 1	today	shown	273739	95570 177968 146099 5	6266627123374841164	certified
+after	1	Bridge.M5Client.sum2(2) 2	today	shown	304712	104306 200166 157582 5	16640152522467994648	certified
+after	1	Bridge.M5Client.sum2(2) 5	today	shown	179286	75169 103903 87629 4	15681652520130036967	has a result
+after	1	Bridge.M5Client.sum2(0) any	today	shown	163577	60480 102838 85077 4	760353747103643323	has a result
+after	1	Bridge.M5Tests.sum2U(2, 3) any	today	shown	200739	77085 123434 105362 4	14646594997023272512	has a result
+after	1	Bridge.M5Tests.sum2U(2, 3) 3	today	shown	1101826	518164 583372 526931 5	16283165263203390099	certified
+after	1	Bridge.M5Tests.sum2U(2, 3) 7	today	shown	1100623	515066 585255 526740 5	11267044718778707043	certified
+after	1	Bridge.M5Tests.sum2U(3, 2) any	today	shown	249707	97888 151584 128442 4	11705157136817908782	certified
+after	1	Bridge.M5Tests.dbl(2) 3	today	shown	297784	106078 191401 152694 5	8286171941095849201	certified
+after	1	Bridge.M5Tests.sumSS(2) 1	today	shown	219839	61640 157954 124635 5	500752542252564000	certified
+after	1	Bridge.M5Tests.sumSS(2) 5	today	shown	352299	116213 235874 178770 5	3752514532687610394	certified
+after	1	Bridge.M5Tests.two2(1, 3, 5) any	today	shown	118879	55211 63395 53778 2	3496471475650028800	has a result
+after	1	Bridge.M5Tests.two2(3, 1, 5) any	today	shown	118881	55328 63313 53802 2	3496471475650028800	has a result
+after	1	Bridge.M5Tests.two2(2, 2, 5) any	today	shown	118724	54388 64075 54746 2	605615094307323771	has a result
+after	1	Bridge.M5Tests.rel2(2) 5	today	shown	199378	78099 121054 95700 4	15681652520130036967	has a result
+after	1	Bridge.M6Client.capped(2, 5) 5	today	shown	228936	92867 135861 111378 4	15681652520130036967	has a result
+after	1	Bridge.M6Client.capped(2, 4) 5	today	shown	335243	114465 220559 178654 5	11779675507016764729	certified
+after	1	Bridge.M6Client.capped(2, 4) 4	today	shown	227299	93314 133776 109909 4	9680415632641261946	has a result
+after	1	Bridge.M6Client.upTo(2) 5	today	shown	195275	77259 117802 94246 4	15681652520130036967	has a result
+after	1	Bridge.M6Client.upTo(2) 3	today	shown	324465	108188 216065 167927 5	12424618949302445983	certified
+after	1	Bridge.M6Client.downTo(10) 3	today	shown	200493	77201 123068 99847 4	16588441348659657255	has a result
+after	1	Bridge.M6Client.coins(12) 5	today	shown	192945	72586 120141 95348 4	1776614948183543096	has a result
+after	1	Bridge.M6Client.coins(12) 7	today	shown	288427	94609 193603 150974 5	17855188833260104980	certified
+after	1	Bridge.M6Client.parity(10) 3	today	shown	321243	106831 214164 167828 5	15276660133638248051	certified
+after	1	Bridge.M5Tests.sum2U(2, 3) 6	today	shown	226341	98156 127964 108857 4	17146510410069044644	has a result
+after	1	Bridge.M6Tests.twiceOnce(2) 5	today	shown	303669	157280 146129 124550 5	18254808858378238240	unanswered
+after	1	Bridge.M7Max.maxF(9, 3) 5	today	shown	423771	161674 261887 237479 5	6579329378801393919	has a result
+after	1	Bridge.M7Max.maxF(3, 9) 5	today	shown	566208	224838 341145 316120 5	16502397710603442860	has a result
+after	1	Bridge.M7Max.maxF(3, 3) 5	today	shown	720599	327163 393217 356665 5	11475580836710585279	certified
+after	1	Bridge.M7Max.maxF(3, 3) any	today	shown	233048	99692 133135 113802 4	348154664844018136	has a result
+after	1	Bridge.M7Max.exchanged(3, 9) 5	today	shown	741766	330167 411375 374559 5	13470153763852215819	certified
+after	1	Bridge.M7Max.exchanged(9, 9) 5	today	shown	433469	165992 267226 242172 5	4106901682382213788	has a result
+after	1	Bridge.M7Max.oneList(3, 9) 5	today	shown	804336	356562 447551 410568 5	13470153763852215819	certified
+after	1	Bridge.M7Max.oneList(9, 9) 5	today	shown	512122	199530 312371 287043 5	4106901682382213788	has a result
+after	1	Bridge.M7Max.twiceChosen(1) 3	today	shown	307075	122883 183958 159659 5	17208872701677480406	has a result
+after	1	Bridge.M7Max.once(1) 3	today	shown	359950	140213 219463 172973 5	918116566948709223	certified
+after	1	Bridge.M7Client.twice(3, 9) 4	today	shown	247284	85384 161668 131291 5	6506344302867950899	certified
+after	1	Bridge.M7Client.twice(0, 9) 5	today	shown	209548	66020 143302 117003 5	8286171941095849201	certified
+after	1	Bridge.M7Client.odd(0) 4	today	shown	195661	58210 137226 110934 5	18389831498651468285	certified
+after	1	Bridge.M7Client.odd(0) 0	today	shown	149320	38940 110146 83363 5	4968338954122684327	certified
+after	1	Bridge.M7Client.twiceBeside(2) 4	today	shown	295541	108623 186676 159501 5	8517694776869437116	certified
+after	1	Bridge.M7Client.capped(2, 4) any	today	shown	217611	81373 136025 116389 4	497326304600606939	has a result
+after	1	Bridge.M7Client.capped(2, 3) any	today	shown	238057	87798 150045 127222 4	6136097995234292764	certified
+after	1	Bridge.M7Client.ordered(3, 1) any	today	shown	212936	79632 133072 112951 4	16928502199689791551	has a result
+after	1	Bridge.M7Client.ordered(1, 3) any	today	shown	209806	79281 130285 110934 4	14114488775007792440	has a result
+after	1	Bridge.M7Client.climb(0) any	today	shown	1079652	406555 672845 643692 5	11107376187220694863	certified
+after	1	Bridge.M7Client.parity(0) any	today	shown	1158074	435503 722357 693219 5	9767839539885830255	certified
+after	1	Bridge.M7Client.together(5) any	today	shown	224715	88692 135801 115905 4	1999452964458693186	has a result
+after	1	Bridge.M7Client.together(0) any	today	shown	166339	56628 109439 90838 4	348154664844018136	has a result
+after	1	Bridge.M7Client.twice(0, 9) 4	today	shown	178579	59743 118588 93328 4	11833414756286757090	has a result
+after	1	Bridge.M7Client.odd(0) 5	today	shown	168688	53230 115213 89374 4	5847138050825252722	has a result
+after	1	Bridge.M7Client.twiceBeside(1) 4	today	shown	209359	82476 126672 101191 4	1128755824578214094	has a result
+after	1	Bridge.M7Client.twiceBeside(2) 7	today	shown	302401	108600 193532 155385 5	8286171941095849201	certified
+after	1	Bridge.M8Client.sides(3, 2) any	today	shown	1417480	626601 790630 753197 5	2375759982947964010	certified
+after	1	Bridge.M8Client.sides(2, 3) any	today	shown	220654	94018 126412 106848 4	3596735491129338915	has a result
+after	1	Bridge.M8Client.unreadSide(3, 2) any	today	shown	389335	156139 232972 198578 5	10561508973751058669	certified
+after	1	Bridge.M8Client.sidesBare(3, 2) any	today	shown	1204895	629017 575648 551454 5	15112968575774340963	unanswered
+after	1	Bridge.M8Client.level(2) any	today	shown	205315	72872 132220 111889 4	497326304600606939	has a result
+after	1	Bridge.M8Client.chain(3, 5) any	today	shown	275129	110191 164728 143866 4	17816392920170703078	has a result
+after	1	Bridge.M8Client.chain(5, 3) any	today	shown	297025	117806 179006 155261 4	14450820501990823279	certified
+after	1	Bridge.M8Client.tail() any	today	shown	1469970	568501 901255 872219 5	16986136359122717967	certified
+after	1	Bridge.M8Client.shared(2, 1) any	today	shown	277197	119615 157365 137865 4	9694959888421321126	has a result
+after	1	Bridge.M8Client.sharedTwice(3, 2) any	today	shown	338258	146889 191144 171312 4	583816509513749549	has a result
+after	1	Bridge.M8Client.shared(5, 1) any	today	shown	362383	132295 229874 191743 5	5680377965424724540	tree
+after	1	Bridge.M8Client.shared(100, 10) any	today	shown	939841	483368 456253 430017 5	17639715042711179201	unanswered
+after	1	Bridge.M8Client.threeUp(1) any	today	shown	254507	106592 147676 128633 4	9377493998582539025	has a result
+after	1	Bridge.M8Client.sides(3, 2) 1	today	shown	1335340	668441 666677 620324 5	11502138999607340242	certified
+after	1	Bridge.M8Client.readTwice(4) any	today	shown	353268	141141 211901 179185 5	2913079769849543011	certified
+after	1	Bridge.M7Client.climb(0) 3	today	shown	1057833	397880 659729 621482 5	8089446191287138606	certified
+after	1	Bridge.M8Client.shared(100, 90) any	today	shown	381972	148912 232808 188723 4	7203845876394543899	has a result
+after	1	Bridge.M9Client.part(5, 1, 1) any	today	shown	369920	135256 234449 198112 5	5680377965424724540	tree
+after	1	Bridge.M9Client.part(5, 1, 4) any	today	shown	304905	131503 173177 153935 4	16868637270119438803	has a result
+after	1	Bridge.M9Client.nested(2, 1) any	today	shown	636625	253370 383012 343913 5	661163492361724610	tree
+after	1	Bridge.M9Client.nested(2, 2) any	today	shown	371672	164741 206673 187243 4	10143252889779576335	has a result
+after	1	Bridge.M9Client.evens(1) any	today	shown	363605	142630 220759 188248 5	15722094417603014629	tree
+after	1	Bridge.M9Client.nested(13, 12) any	today	shown	2897708	1793056 1104417 1079196 5	7920975291210639343	unanswered
+after	1	Bridge.M9Client.part(64, 1, 1) any	today	shown	967080	492686 474030 445732 5	15197773743493071212	unanswered
+after	1	Bridge.M9Client.upTo() any	today	shown	74768	36188 38270 29119 2	5890294574971664286	has a result
+after	1	Bridge.M9Client.under(5, 9) any	today	shown	323938	136135 187582 167424 4	4893846075701127316	has a result
+after	1	Bridge.M9Client.underOr(5, 7) 2	today	shown	906936	414882 491834 451779 5	11114822862152577964	certified
+after	1	Bridge.M9Client.underOr(5, 2) 2	today	shown	658743	265246 393249 368335 5	1110676532336965059	has a result
+after	1	Bridge.M9Client.underOr(5, 7) 3	today	shown	553055	210097 342731 317849 5	10467704506787256488	has a result
+after	1	Bridge.M11Client.odd() any	today	shown	3698560	1446432 2251905 2223940 6	11468548575860815471	unanswered
+after	1	Bridge.M9Client.partBare(5, 1, 1) any	today	shown	343594	130153 213204 187594 5	17957455918690874377	unanswered
+after	1	Bridge.M9Client.evens(6) any	today	shown	405016	159599 245179 205740 5	13205717155935383263	tree
+after	1	Bridge.M9Client.chase() any	today	shown	2146139	832272 1313619 1276660 5	8847273194105042991	tree
+after	1	Bridge.M9Client.under(5, 9) 2	today	shown	511155	190129 320796 274498 5	9517156807311190326	tree
+after	1	Bridge.M9Client.under(5, 9) 3	today	shown	307922	131761 175934 150996 4	7330207923938192969	has a result
+after	1	Bridge.M9Client.upTo() 2	today	shown	128106	48701 79171 54243 3	4033602773828663983	certified
+after	1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	shown	77632	34570 42825 30825 2	13959931325349625293	certified
+after	1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	shown	84399	41139 43032 31794 3	10421629699751585380	unanswered
+after	1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	shown	25198	4702 20201 12683 2	14587128301561154759	unattainable
+after	1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	shown	94611	39865 54504 41643 3	9623275934998582421	unanswered
+after	1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	shown	79621	29669 49709 40578 2	12427670313711274883	excluded
+after	1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	shown	80569	39537 40801 29533 3	10421629699751585380	unanswered
+after	1	Bridge.M1Client.bounded(⊥) any	today	shown	24829	4092 20517 13749 2	14587128301561154759	unattainable
+after	1	Bridge.M1Client.bounded(⊥) 0	today	shown	25363	4037 21109 14228 2	14587128301561154759	unattainable
+after	1	Bridge.M1Client.bounded(4) 4	today	shown	106395	47856 58328 46442 2	7230240588657249567	certified
+after	1	Bridge.R4Tests.twoPub(3, 1) any	today	shown	75533	33840 41483 29227 2	9229817533172485301	certified
+after	1	Bridge.R4Tests.twoPub(1, 3) 2	today	shown	104280	60598 43464 32253 2	3779090546014259070	unanswered
+after	1	Bridge.R4Tests.mutLo(1, 3) 2	today	shown	120057	48223 71614 56330 3	6878573563020850491	certified
+after	1	Bridge.R4Tests.mutLo(3, 1) 3	today	shown	117689	55878 61602 50149 2	7230240588657249567	certified
+after	1	Bridge.R4Tests.mutLo(3, 1) 2	today	shown	102193	45688 56251 44871 2	7230240588657249567	certified
+after	1	Bridge.R4Tests.mutLo(1, 3) 1	today	shown	104361	53389 50677 43262 2	19106278735504438	has a result
+after	1	Bridge.M19Client.equation() any	today	shown	1316944	539365 777360 754299 3	9999502851408130936	certified
+after	1	Bridge.M19Client.raised() any	today	shown	100334	45340 54765 40797 2	2256262942595901350	certified
+after	1	Bridge.M19Client.summed() any	today	shown	112274	51723 60285 45379 2	5604839079708342498	certified
+after	1	Bridge.M19Client.raised() 0	today	shown	169474	79873 89366 66503 2	6694539184354292273	certified
+before	1	Bridge.M2Client.between(3, 1) any	today	shown	101395	46868 54113 40826 2	2256262942595901350	certified
+before	1	Bridge.M2Client.between(3, 1) 2	today	shown	95417	43354 51859 39904 2	7230240588657249567	certified
+before	1	Bridge.M2Client.between(1, 3) 4	today	shown	143356	59990 83150 64103 3	9289557462464513233	certified
+before	1	Bridge.M2Client.between(1, 3) any	today	shown	81834	38794 42772 35008 2	2304129233033872832	has a result
+before	1	Bridge.A4Tests.par2(3) any	today	shown	569924	307777 261878 249302 2	4369377453460248499	certified
+before	1	Bridge.A4Tests.par2(3) 3	today	shown	471647	259363 212037 199825 2	11737461040639869237	certified
+before	1	Bridge.A4Tests.cs(0) any	today	shown	157655	57759 99688 79503 4	1242450860552042182	certified
+before	1	Bridge.A4Tests.cs(1) any	today	shown	170619	60165 110239 89581 5	10693068462289001891	unanswered
+before	1	Bridge.A4Tests.three(0) any	today	shown	467672	237249 230138 216417 3	1399463790340037005	unanswered
+before	1	Bridge.A4Tests.threeH(0) any	today	shown	159285	81589 77478 64744 2	1655701446833960018	certified
+before	1	Bridge.A4Tests.twoRows(0) any	today	shown	620138	330880 289013 275674 2	16066505400815814215	certified
+before	1	Bridge.A5Tests.threeRows(0) any	today	shown	477857	245707 231929 218358 3	1399463790340037005	unanswered
+before	1	Bridge.A5Tests.twoSat(0) any	today	shown	110041	56007 53819 45735 2	16239111095803935094	has a result
+before	1	Bridge.A5Tests.cutFull(0) any	today	shown	614351	330370 283745 270815 2	16066505400815814215	certified
+before	1	Bridge.A5Tests.cutLess(0) any	today	shown	857830	369977 487588 473267 4	11381160848051981948	unanswered
+before	1	Bridge.A5Tests.badHint(0) any	today	shown	533434	254233 278978 265400 3	10037495329831515726	unanswered
+before	1	Bridge.M13Client.round3() any	today	shown	6600057	2796145 3803607 3779317 5	11624919268426688367	unanswered
+before	1	Bridge.M13Client.pinned() 1	today	shown	6410479	3592390 2817785 2803089 2	5390035858151888227	unanswered
+before	1	Bridge.M9Client.part(64, 100, 100) any	today	shown	348435	144373 203826 171015 4	10066320222787454961	has a result
+before	1	Bridge.M9Client.part(100, 10, 200) any	today	shown	416779	170406 246126 205731 4	7004351172264150335	has a result
+before	1	Bridge.M9Client.part(100, 200, 10) any	today	shown	418222	172190 245812 206421 4	6657594581214268548	has a result
+before	1	Bridge.M9Client.part(100, 60, 60) any	today	shown	455111	190995 263903 223285 4	14259867969772495517	has a result
+before	1	Bridge.M9Client.part(1000, 499, 499) any	today	shown	1527880	730607 797007 767081 5	1205179997452591426	unanswered
+before	1	Bridge.M9Client.part(100, 10, 10) any	today	shown	932402	479512 452645 426696 5	17639715042711179201	unanswered
+before	1	Bridge.M10Client.grow() any	today	shown	943567	356831 586394 557390 5	13982222706312160352	certified
+before	1	Bridge.M10Client.later(1) any	today	shown	1408894	549029 859548 829868 5	15940411125655869518	certified
+before	1	Bridge.M9Client.under(100, 200) 60	today	shown	677455	305744 371454 317823 4	7466412866426249852	has a result
+before	1	Bridge.M9Client.under(100, 200) 49	today	shown	2767369	1772567 994555 943781 4	3610713319428820790	unanswered
+before	1	Bridge.M11Client.doubled(5) any	today	shown	894302	346005 548056 517643 5	11972584804122764176	certified
+before	1	Bridge.M11Client.doubled(4) any	today	shown	186667	66222 120234 101071 4	7867619627612363154	has a result
+before	1	Bridge.M11Client.three(3, 1) any	today	shown	475641	218353 257040 236745 4	9556375792175880110	has a result
+before	1	Bridge.M11Client.three(4, 1) any	today	shown	2350375	1361939 988165 963724 5	15188597297206203377	unanswered
+before	1	Bridge.M11Client.three(100, 40) any	today	shown	1606280	797944 808105 771136 4	16000426931880781098	has a result
+before	1	Bridge.M11Client.three(3, 1) 2	today	shown	430361	195712 234402 209391 4	9499159783029055211	has a result
+before	1	Bridge.M10Client.later(0) any	today	shown	218373	76485 141625 121590 4	7353837071051125920	has a result
+before	1	Bridge.M12Client.crowded(30) 1	today	shown	1339473	690139 649109 623939 4	4788323229436347956	has a result
+before	1	Bridge.M11Client.three(100, 40) 80	today	shown	1674572	819053 855277 791493 4	1055668627974865043	has a result
+before	1	Bridge.M12Client.crowded(30) any	today	shown	1430691	729734 700704 680305 4	9298701871254027882	has a result
+before	1	Bridge.M11Client.three(100, 33) any	today	shown	2890345	1559024 1331093 1307815 5	15188597297206203377	unanswered
+before	1	Bridge.M12Client.gap() any	today	shown	4439422	1753343 2685851 2657301 6	17554452107927684247	unanswered
+before	1	Bridge.M12Client.gapSum() any	today	shown	3077705	1752516 1324938 1301451 4	8378035440132219599	certified
+before	1	Bridge.M13Client.round3H() any	today	shown	4071079	2241935 1828880 1804193 4	15139042785436158426	certified
+before	1	Bridge.M13Client.control() any	today	shown	625909	247211 378395 345369 5	12023209834374194577	tree
+before	1	Bridge.M13Client.halves() any	today	shown	10402625	5014010 5388345 5360931 5	11409875828544194518	unanswered
+before	1	Bridge.M13Client.pinned() 0	today	shown	151213	72292 78659 66246 2	5201675068782999580	has a result
+before	1	Bridge.M15Client.pinnedCap() 5	today	shown	500228	218546 281417 254177 3	11190216025054095695	certified
+before	1	Bridge.M15Client.pinnedOff() 1	today	shown	3833415	2196733 1636391 1622906 2	3779090546014259070	unanswered
+before	1	Bridge.M15Client.chased() 1	today	shown	804027	495256 308515 296380 2	3779090546014259070	unanswered
+before	1	Bridge.M15Client.pinned2() 1	today	shown	152929	74048 78629 65569 2	8697782519277882152	has a result
+before	1	Bridge.M15Client.pinnedBy(1) 1	today	shown	6628436	3701087 2927076 2911108 2	5390035858151888227	unanswered
+before	1	Bridge.M15Client.pinnedBy(2) 1	today	shown	163254	77811 85200 71871 2	8697782519277882152	has a result
+before	1	Bridge.M15Client.pinnedSum() 1	today	shown	1063578	499332 564017 534360 5	18254808858378238240	unanswered
+before	1	Bridge.M13Client.round3H() 5	today	shown	10204624	5435310 4768990 4725296 4	10435213689558577467	certified
+before	1	Bridge.M16Client.rounded() any	today	shown	7719279	3187758 4531116 4506581 3	8947211843000068377	unanswered
+before	1	Bridge.M1Client.bounded(2) any	today	shown	41773	7298 34046 24102 2	14965105708182951185	has a result
+before	1	Bridge.M1Client.bounded(2) 4	today	shown	217430	87831 129209 104712 3	11665731363573317602	certified
+before	1	Bridge.M1Client.bounded(4) any	today	shown	156589	67176 89067 72365 2	2256262942595901350	certified
+before	1	Bridge.M1Client.bounded(3) 2	today	shown	228860	95275 133180 104082 3	14454655554176808078	certified
+before	1	Bridge.M1Client.bounded(3) 4	today	shown	218077	86303 131354 108697 3	11665731363573317602	certified
+before	1	Bridge.M1Tests.nb(4) 4	today	shown	150472	73827 76272 65998 2	9334363052970779024	has a result
+before	1	Bridge.M21Client.priced(2, 3) 3	today	shown	19979960	11322235 8657381 8641778 2	5390035858151888227	unanswered
+before	1	Bridge.M25Client.halves(7) 0	today	shown	1540732	808558 731895 720073 2	3779090546014259070	unanswered
+before	1	Bridge.M2Client.between(1, 3) 0	today	shown	153813	64837 88765 71160 3	5764397240633889875	certified
+before	1	Bridge.M2Client.between(2, 2) any	today	shown	95318	43337 51746 43969 2	605615094307323771	has a result
+before	1	Bridge.M2Client.between(2, 2) 1	today	shown	152367	63569 88550 70838 3	7277101102663008686	certified
+before	1	Bridge.M2Client.between(2, 2) 3	today	shown	163798	69108 94442 76556 3	10350323839082700365	certified
+before	1	Bridge.M2Client.between'(3, 1) any	today	shown	123846	60132 63458 50467 2	2256262942595901350	certified
+before	1	Bridge.M2Client.between'(1, 3) 4	today	shown	192738	84683 107839 81395 3	9289557462464513233	certified
+before	1	Bridge.M2Client.between'(2, 2) 1	today	shown	176612	77761 98596 74116 3	7277101102663008686	certified
+before	1	Bridge.M3Client.shifted(0, 3) any	today	shown	119118	63511 55351 47072 2	2304129233033872832	has a result
+before	1	Bridge.M3Client.shifted(0, 3) 0	today	shown	114622	46910 67472 52580 3	10490020425750422284	certified
+before	1	Bridge.M3Client.shifted(1, 3) any	today	shown	99895	46953 52714 45154 2	605615094307323771	has a result
+before	1	Bridge.M3Client.shifted(1, 3) 5	today	shown	165036	68942 95880 77980 3	9289557462464513233	certified
+before	1	Bridge.M3Client.shifted(3, 1) any	today	shown	114680	53249 61186 49494 2	2256262942595901350	certified
+before	1	Bridge.M3Client.shifted(2, 2) any	today	shown	101471	47088 54165 44730 2	3496471475650028800	has a result
+before	1	Bridge.M3Client.shifted(3, 1) 2	today	shown	112571	51441 60888 49328 2	7230240588657249567	certified
+before	1	Bridge.M3Client.shifted'(1, 3) any	today	shown	108599	54287 54084 45069 2	605615094307323771	has a result
+before	1	Bridge.M3Client.shifted'(0, 3) 0	today	shown	132794	54596 77979 57708 3	10490020425750422284	certified
+before	1	Bridge.M3Client.shifted'(1, 3) 5	today	shown	193067	86146 106692 80901 3	9289557462464513233	certified
+before	1	Bridge.M3Client.shifted'(3, 1) any	today	shown	120916	58572 62103 48998 2	2256262942595901350	certified
+before	1	Bridge.M3Client.shifted(2, 2) 2	today	shown	164456	66354 97884 73555 3	7277101102663008686	certified
+before	1	Bridge.M3Client.shifted(2, 2) 4	today	shown	175410	71802 103368 77998 3	10350323839082700365	certified
+before	1	Bridge.M3Client.shifted(0, 3) 5	today	shown	181292	73036 108008 81540 3	9289557462464513233	certified
+before	1	Bridge.M3Client.shifted(1, 3) 0	today	shown	124912	50442 74251 53880 3	10490020425750422284	certified
+before	1	Bridge.M3Client.shifted(2, 2) 0	today	shown	133270	48550 84471 57671 3	10490020425750422284	certified
+before	1	Bridge.M3Client.shifted(2, 2) 5	today	shown	178984	73048 105700 79907 3	14435414478743290797	certified
+before	1	Bridge.M3Client.shifted(3, 1) 0	today	shown	106010	45214 60575 45384 2	7230240588657249567	certified
+before	1	Bridge.M3Client.shifted(3, 1) 5	today	shown	128785	58155 70424 53122 2	7230240588657249567	certified
+before	1	Bridge.M4Client.plusLo(2, 4) any	today	shown	156081	53748 102118 87144 4	510371468632131463	has a result
+before	1	Bridge.M4Client.plusLo(2, 4) 1	today	shown	180682	50269 130189 99508 5	500752542252564000	certified
+before	1	Bridge.M4Client.plusLo(2, 4) 2	today	shown	222129	68638 153275 119257 5	17251384600306426235	certified
+before	1	Bridge.M4Client.plusLo(2, 4) 7	today	shown	242591	75493 166876 128062 5	3694416245997702429	certified
+before	1	Bridge.M4Client.plusLo(4, 2) any	today	shown	165285	55184 109881 89726 4	14494025789462777863	certified
+before	1	Bridge.M4Client.plusLo(2, 4) 4	today	shown	158395	56321 101863 86266 4	17092977539591875832	has a result
+before	1	Bridge.M4Client.plusLo(2, 4) 6	today	shown	163339	58342 104754 89179 4	7087075915438311524	has a result
+before	1	Bridge.M4Client.plusLo(3, 3) any	today	shown	163538	54762 108524 90109 4	4109318144172955342	has a result
+before	1	Bridge.M4Client.plusLo(3, 3) 2	today	shown	200408	52175 147932 112661 5	6605584192839091114	certified
+before	1	Bridge.M4Client.plusLo(3, 3) 5	today	shown	232266	72089 159926 121532 5	8869877879323681537	certified
+before	1	Bridge.M4Client.plusLo(3, 3) 7	today	shown	249034	78016 170798 130842 5	15633259442477964093	certified
+before	1	Bridge.M4Tests.plusLoR(2, 4) 2	today	shown	236730	77900 158602 123405 5	9919418595544744763	certified
+before	1	Bridge.M4Tests.retLo(2, 4) any	today	shown	103406	49551 53628 44305 2	605615094307323771	has a result
+before	1	Bridge.M4Tests.retLo(2, 4) 3	today	shown	138007	53653 84098 61836 3	6032014613242602036	certified
+before	1	Bridge.M4Tests.retLo(2, 4) 2	today	shown	116521	57944 58352 46586 2	4478308035181271788	has a result
+before	1	Bridge.M4Tests.maxLo(2, 4) 1	today	shown	357531	175189 182103 154256 5	18254808858378238240	unanswered
+before	1	Bridge.M5Client.sum2(2) any	today	shown	166152	61242 104674 87803 4	14646594997023272512	has a result
+before	1	Bridge.M5Client.sum2(2) 0	today	shown	289625	100036 189371 152327 5	7037575232589371269	certified
+before	1	Bridge.M5Client.sum2(2) 3	today	shown	342354	122070 220000 168529 5	5643496080197241015	certified
+before	1	Bridge.M5Client.sum2(2) 4	today	shown	199902	80121 119537 96206 4	9680415632641261946	has a result
+before	1	Bridge.M5Client.sum2(2) 1	today	shown	280473	98744 181514 149677 5	6266627123374841164	certified
+before	1	Bridge.M5Client.sum2(2) 2	today	shown	311618	105500 205884 162819 5	16640152522467994648	certified
+before	1	Bridge.M5Client.sum2(2) 5	today	shown	183884	76179 107489 91056 4	15681652520130036967	has a result
+before	1	Bridge.M5Client.sum2(0) any	today	shown	162978	61584 101165 83690 4	760353747103643323	has a result
+before	1	Bridge.M5Tests.sum2U(2, 3) any	today	shown	207627	81157 126238 107793 4	14646594997023272512	has a result
+before	1	Bridge.M5Tests.sum2U(2, 3) 3	today	shown	1083431	527954 555171 501562 5	16283165263203390099	certified
+before	1	Bridge.M5Tests.sum2U(2, 3) 7	today	shown	1075169	512921 561993 506349 5	11267044718778707043	certified
+before	1	Bridge.M5Tests.sum2U(3, 2) any	today	shown	242203	94825 147165 124755 4	11705157136817908782	certified
+before	1	Bridge.M5Tests.dbl(2) 3	today	shown	293574	112218 181117 146930 5	8286171941095849201	certified
+before	1	Bridge.M5Tests.sumSS(2) 1	today	shown	211282	61182 149836 117456 5	500752542252564000	certified
+before	1	Bridge.M5Tests.sumSS(2) 5	today	shown	342363	112726 229401 173158 5	3752514532687610394	certified
+before	1	Bridge.M5Tests.two2(1, 3, 5) any	today	shown	122677	57359 65082 55316 2	3496471475650028800	has a result
+before	1	Bridge.M5Tests.two2(3, 1, 5) any	today	shown	122847	56673 65947 56053 2	3496471475650028800	has a result
+before	1	Bridge.M5Tests.two2(2, 2, 5) any	today	shown	116807	56351 60199 50964 2	605615094307323771	has a result
+before	1	Bridge.M5Tests.rel2(2) 5	today	shown	203581	77726 125643 99925 4	15681652520130036967	has a result
+before	1	Bridge.M6Client.capped(2, 5) 5	today	shown	234311	97154 136947 112333 4	15681652520130036967	has a result
+before	1	Bridge.M6Client.capped(2, 4) 5	today	shown	338600	117228 221159 179769 5	11779675507016764729	certified
+before	1	Bridge.M6Client.capped(2, 4) 4	today	shown	223703	91668 131802 108136 4	9680415632641261946	has a result
+before	1	Bridge.M6Client.upTo(2) 5	today	shown	196423	76820 119389 95391 4	15681652520130036967	has a result
+before	1	Bridge.M6Client.upTo(2) 3	today	shown	321403	107644 213512 166220 5	12424618949302445983	certified
+before	1	Bridge.M6Client.downTo(10) 3	today	shown	200329	77425 122690 99553 4	16588441348659657255	has a result
+before	1	Bridge.M6Client.coins(12) 5	today	shown	196564	72930 123423 98363 4	1776614948183543096	has a result
+before	1	Bridge.M6Client.coins(12) 7	today	shown	307979	97647 210119 166757 5	17855188833260104980	certified
+before	1	Bridge.M6Client.parity(10) 3	today	shown	319624	108973 210431 164518 5	15276660133638248051	certified
+before	1	Bridge.M5Tests.sum2U(2, 3) 6	today	shown	224861	98100 126557 107125 4	17146510410069044644	has a result
+before	1	Bridge.M6Tests.twiceOnce(2) 5	today	shown	299473	158208 141031 119595 5	18254808858378238240	unanswered
+before	1	Bridge.M7Max.maxF(9, 3) 5	today	shown	419166	159777 259185 234685 5	6579329378801393919	has a result
+before	1	Bridge.M7Max.maxF(3, 9) 5	today	shown	573184	229018 343945 318647 5	16502397710603442860	has a result
+before	1	Bridge.M7Max.maxF(3, 3) 5	today	shown	711766	320067 391459 355469 5	11475580836710585279	certified
+before	1	Bridge.M7Max.maxF(3, 3) any	today	shown	227205	99137 127861 108894 4	348154664844018136	has a result
+before	1	Bridge.M7Max.exchanged(3, 9) 5	today	shown	727588	325763 401587 364774 5	13470153763852215819	certified
+before	1	Bridge.M7Max.exchanged(9, 9) 5	today	shown	433010	166293 266506 241567 5	4106901682382213788	has a result
+before	1	Bridge.M7Max.oneList(3, 9) 5	today	shown	784139	354005 429916 394106 5	13470153763852215819	certified
+before	1	Bridge.M7Max.oneList(9, 9) 5	today	shown	486146	192674 293258 268545 5	4106901682382213788	has a result
+before	1	Bridge.M7Max.twiceChosen(1) 3	today	shown	298426	118929 179283 155772 5	17208872701677480406	has a result
+before	1	Bridge.M7Max.once(1) 3	today	shown	340435	131585 208601 163678 5	918116566948709223	certified
+before	1	Bridge.M7Client.twice(3, 9) 4	today	shown	236090	80301 155584 126176 5	6506344302867950899	certified
+before	1	Bridge.M7Client.twice(0, 9) 5	today	shown	205306	63905 141191 114611 5	8286171941095849201	certified
+before	1	Bridge.M7Client.odd(0) 4	today	shown	187445	55408 131820 105795 5	18389831498651468285	certified
+before	1	Bridge.M7Client.odd(0) 0	today	shown	144324	37861 106246 80269 5	4968338954122684327	certified
+before	1	Bridge.M7Client.twiceBeside(2) 4	today	shown	289262	106852 182178 155360 5	8517694776869437116	certified
+before	1	Bridge.M7Client.capped(2, 4) any	today	shown	215237	77230 137793 118172 4	497326304600606939	has a result
+before	1	Bridge.M7Client.capped(2, 3) any	today	shown	224639	87280 137138 114954 4	6136097995234292764	certified
+before	1	Bridge.M7Client.ordered(3, 1) any	today	shown	215695	78119 137365 117573 4	16928502199689791551	has a result
+before	1	Bridge.M7Client.ordered(1, 3) any	today	shown	204944	78127 126608 107074 4	14114488775007792440	has a result
+before	1	Bridge.M7Client.climb(0) any	today	shown	1030041	396653 633178 604753 5	11107376187220694863	certified
+before	1	Bridge.M7Client.parity(0) any	today	shown	1094538	423899 670397 642122 5	9767839539885830255	certified
+before	1	Bridge.M7Client.together(5) any	today	shown	217893	85548 132129 112997 4	1999452964458693186	has a result
+before	1	Bridge.M7Client.together(0) any	today	shown	165027	56665 108134 89865 4	348154664844018136	has a result
+before	1	Bridge.M7Client.twice(0, 9) 4	today	shown	171726	57927 113549 88936 4	11833414756286757090	has a result
+before	1	Bridge.M7Client.odd(0) 5	today	shown	166517	52997 113302 87793 4	5847138050825252722	has a result
+before	1	Bridge.M7Client.twiceBeside(1) 4	today	shown	210564	81319 129035 103434 4	1128755824578214094	has a result
+before	1	Bridge.M7Client.twiceBeside(2) 7	today	shown	301513	109758 191494 154023 5	8286171941095849201	certified
+before	1	Bridge.M8Client.sides(3, 2) any	today	shown	1418435	624540 793654 756839 5	2375759982947964010	certified
+before	1	Bridge.M8Client.sides(2, 3) any	today	shown	211965	91735 120019 100362 4	3596735491129338915	has a result
+before	1	Bridge.M8Client.unreadSide(3, 2) any	today	shown	391546	156384 234943 200959 5	10561508973751058669	certified
+before	1	Bridge.M8Client.sidesBare(3, 2) any	today	shown	1224373	642905 581238 556142 5	15112968575774340963	unanswered
+before	1	Bridge.M8Client.level(2) any	today	shown	207707	75552 131937 111620 4	497326304600606939	has a result
+before	1	Bridge.M8Client.chain(3, 5) any	today	shown	280176	112446 167486 146563 4	17816392920170703078	has a result
+before	1	Bridge.M8Client.chain(5, 3) any	today	shown	306592	124454 181894 157801 4	14450820501990823279	certified
+before	1	Bridge.M8Client.tail() any	today	shown	1468640	560388 908016 878734 5	16986136359122717967	certified
+before	1	Bridge.M8Client.shared(2, 1) any	today	shown	288973	121040 167704 147475 4	9694959888421321126	has a result
+before	1	Bridge.M8Client.sharedTwice(3, 2) any	today	shown	353283	156558 196499 176271 4	583816509513749549	has a result
+before	1	Bridge.M8Client.shared(5, 1) any	today	shown	386402	141873 244301 203545 5	5680377965424724540	tree
+before	1	Bridge.M8Client.shared(100, 10) any	today	shown	979341	494296 484821 457407 5	17639715042711179201	unanswered
+before	1	Bridge.M8Client.threeUp(1) any	today	shown	264505	107884 156400 136517 4	9377493998582539025	has a result
+before	1	Bridge.M8Client.sides(3, 2) 1	today	shown	1404205	693276 710673 661558 5	11502138999607340242	certified
+before	1	Bridge.M8Client.readTwice(4) any	today	shown	381571	149526 231807 197240 5	2913079769849543011	certified
+before	1	Bridge.M7Client.climb(0) 3	today	shown	1126971	414874 711874 672067 5	8089446191287138606	certified
+before	1	Bridge.M8Client.shared(100, 90) any	today	shown	388845	152092 236532 192937 4	7203845876394543899	has a result
+before	1	Bridge.M9Client.part(5, 1, 1) any	today	shown	375904	138421 237224 201089 5	5680377965424724540	tree
+before	1	Bridge.M9Client.part(5, 1, 4) any	today	shown	320376	136665 183491 163246 4	16868637270119438803	has a result
+before	1	Bridge.M9Client.nested(2, 1) any	today	shown	649570	254593 394744 355707 5	661163492361724610	tree
+before	1	Bridge.M9Client.nested(2, 2) any	today	shown	380057	165059 214779 195427 4	10143252889779576335	has a result
+before	1	Bridge.M9Client.evens(1) any	today	shown	370241	144434 225560 192728 5	15722094417603014629	tree
+before	1	Bridge.M9Client.nested(13, 12) any	today	shown	2887221	1826450 1060533 1035748 5	7920975291210639343	unanswered
+before	1	Bridge.M9Client.part(64, 1, 1) any	today	shown	941433	480402 460790 435294 5	15197773743493071212	unanswered
+before	1	Bridge.M9Client.upTo() any	today	shown	69696	31324 38093 29462 2	5890294574971664286	has a result
+before	1	Bridge.M9Client.under(5, 9) any	today	shown	317172	134607 182364 162450 4	4893846075701127316	has a result
+before	1	Bridge.M9Client.underOr(5, 7) 2	today	shown	896829	412233 484349 446413 5	11114822862152577964	certified
+before	1	Bridge.M9Client.underOr(5, 2) 2	today	shown	653198	259851 393127 369138 5	1110676532336965059	has a result
+before	1	Bridge.M9Client.underOr(5, 7) 3	today	shown	533238	208016 324978 300653 5	10467704506787256488	has a result
+before	1	Bridge.M11Client.odd() any	today	shown	3608187	1420452 2187527 2160461 6	11468548575860815471	unanswered
+before	1	Bridge.M9Client.partBare(5, 1, 1) any	today	shown	339867	131107 208525 183250 5	17957455918690874377	unanswered
+before	1	Bridge.M9Client.evens(6) any	today	shown	403105	156325 246553 206900 5	13205717155935383263	tree
+before	1	Bridge.M9Client.chase() any	today	shown	2172421	821750 1350374 1313587 5	8847273194105042991	tree
+before	1	Bridge.M9Client.under(5, 9) 2	today	shown	514879	191102 323523 276819 5	9517156807311190326	tree
+before	1	Bridge.M9Client.under(5, 9) 3	today	shown	321836	135746 185864 160233 4	7330207923938192969	has a result
+before	1	Bridge.M9Client.upTo() 2	today	shown	128355	50324 77807 54059 3	4033602773828663983	certified
+before	1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	shown	75109	31940 42902 30962 2	13959931325349625293	certified
+before	1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	shown	84503	41839 42414 31145 3	10421629699751585380	unanswered
+before	1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	shown	24935	4623 20083 12834 2	14587128301561154759	unattainable
+before	1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	shown	97497	40529 56722 43688 3	9623275934998582421	unanswered
+before	1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	shown	80201	28702 51254 41922 2	12427670313711274883	excluded
+before	1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	shown	85250	40974 44049 32175 3	10421629699751585380	unanswered
+before	1	Bridge.M1Client.bounded(⊥) any	today	shown	26119	4191 21696 14720 2	14587128301561154759	unattainable
+before	1	Bridge.M1Client.bounded(⊥) 0	today	shown	26034	4270 21496 14610 2	14587128301561154759	unattainable
+before	1	Bridge.M1Client.bounded(4) 4	today	shown	111874	51063 60598 48315 2	7230240588657249567	certified
+before	1	Bridge.R4Tests.twoPub(3, 1) any	today	shown	85873	37236 48380 34825 2	9229817533172485301	certified
+before	1	Bridge.R4Tests.twoPub(1, 3) 2	today	shown	143261	90902 52072 38923 2	3779090546014259070	unanswered
+before	1	Bridge.R4Tests.mutLo(1, 3) 2	today	shown	132577	52276 80032 64032 3	6878573563020850491	certified
+before	1	Bridge.R4Tests.mutLo(3, 1) 3	today	shown	132481	62794 69414 56543 2	7230240588657249567	certified
+before	1	Bridge.R4Tests.mutLo(3, 1) 2	today	shown	110752	49701 60828 49055 2	7230240588657249567	certified
+before	1	Bridge.R4Tests.mutLo(1, 3) 1	today	shown	111763	55942 55587 47666 2	19106278735504438	has a result
+before	1	Bridge.M19Client.equation() any	today	shown	1430011	566542 863261 839367 3	9999502851408130936	certified
+before	1	Bridge.M19Client.raised() any	today	shown	108734	48462 60039 45230 2	2256262942595901350	certified
+before	1	Bridge.M19Client.summed() any	today	shown	119114	54600 64298 48840 2	5604839079708342498	certified
+before	1	Bridge.M19Client.raised() 0	today	shown	181961	86796 94887 71567 2	6694539184354292273	certified
+before	2	Bridge.M2Client.between(3, 1) any	today	shown	105821	48612 56801 42765 2	2256262942595901350	certified
+before	2	Bridge.M2Client.between(3, 1) 2	today	shown	98616	45394 52995 41014 2	7230240588657249567	certified
+before	2	Bridge.M2Client.between(1, 3) 4	today	shown	148464	63942 84294 65180 3	9289557462464513233	certified
+before	2	Bridge.M2Client.between(1, 3) any	today	shown	84035	39233 44548 36585 2	2304129233033872832	has a result
+before	2	Bridge.A4Tests.par2(3) any	today	shown	593124	316566 276310 258879 2	4369377453460248499	certified
+before	2	Bridge.A4Tests.par2(3) 3	today	shown	492467	269064 223134 210999 2	11737461040639869237	certified
+before	2	Bridge.A4Tests.cs(0) any	today	shown	167870	60366 107290 85948 4	1242450860552042182	certified
+before	2	Bridge.A4Tests.cs(1) any	today	shown	185742	64728 120771 98192 5	10693068462289001891	unanswered
+before	2	Bridge.A4Tests.three(0) any	today	shown	496735	249799 246709 232317 3	1399463790340037005	unanswered
+before	2	Bridge.A4Tests.threeH(0) any	today	shown	167316	83332 83731 70170 2	1655701446833960018	certified
+before	2	Bridge.A4Tests.twoRows(0) any	today	shown	647562	342156 305137 291659 2	16066505400815814215	certified
+before	2	Bridge.A5Tests.threeRows(0) any	today	shown	500573	258675 241582 227800 3	1399463790340037005	unanswered
+before	2	Bridge.A5Tests.twoSat(0) any	today	shown	109694	54441 55029 46783 2	16239111095803935094	has a result
+before	2	Bridge.A5Tests.cutFull(0) any	today	shown	637694	344562 292907 280079 2	16066505400815814215	certified
+before	2	Bridge.A5Tests.cutLess(0) any	today	shown	887469	373000 514206 499558 4	11381160848051981948	unanswered
+before	2	Bridge.A5Tests.badHint(0) any	today	shown	530790	251450 279092 265325 3	10037495329831515726	unanswered
+before	2	Bridge.M13Client.round3() any	today	shown	6598113	2794009 3803878 3779965 5	11624919268426688367	unanswered
+before	2	Bridge.M13Client.pinned() 1	today	shown	6309791	3533088 2776405 2761647 2	5390035858151888227	unanswered
+before	2	Bridge.M9Client.part(64, 100, 100) any	today	shown	355997	145391 210312 177220 4	10066320222787454961	has a result
+before	2	Bridge.M9Client.part(100, 10, 200) any	today	shown	414738	170768 243721 204071 4	7004351172264150335	has a result
+before	2	Bridge.M9Client.part(100, 200, 10) any	today	shown	419801	171462 248125 208904 4	6657594581214268548	has a result
+before	2	Bridge.M9Client.part(100, 60, 60) any	today	shown	461008	195926 264841 225108 4	14259867969772495517	has a result
+before	2	Bridge.M9Client.part(1000, 499, 499) any	today	shown	1532956	743792 788905 761034 5	1205179997452591426	unanswered
+before	2	Bridge.M9Client.part(100, 10, 10) any	today	shown	956302	488614 467458 440573 5	17639715042711179201	unanswered
+before	2	Bridge.M10Client.grow() any	today	shown	944148	363142 580760 550215 5	13982222706312160352	certified
+before	2	Bridge.M10Client.later(1) any	today	shown	1390344	541861 848205 819146 5	15940411125655869518	certified
+before	2	Bridge.M9Client.under(100, 200) 60	today	shown	667380	301330 365809 312590 4	7466412866426249852	has a result
+before	2	Bridge.M9Client.under(100, 200) 49	today	shown	2878846	1756966 1121638 1072011 4	3610713319428820790	unanswered
+before	2	Bridge.M11Client.doubled(5) any	today	shown	869636	332993 536423 506546 5	11972584804122764176	certified
+before	2	Bridge.M11Client.doubled(4) any	today	shown	186072	66409 119453 100503 4	7867619627612363154	has a result
+before	2	Bridge.M11Client.three(3, 1) any	today	shown	464484	211922 252350 232715 4	9556375792175880110	has a result
+before	2	Bridge.M11Client.three(4, 1) any	today	shown	2317080	1338135 978703 954605 5	15188597297206203377	unanswered
+before	2	Bridge.M11Client.three(100, 40) any	today	shown	1551523	785610 765684 729852 4	16000426931880781098	has a result
+before	2	Bridge.M11Client.three(3, 1) 2	today	shown	418830	187640 230982 205995 4	9499159783029055211	has a result
+before	2	Bridge.M10Client.later(0) any	today	shown	209462	74419 134826 116045 4	7353837071051125920	has a result
+before	2	Bridge.M12Client.crowded(30) 1	today	shown	1267453	651094 616147 591614 4	4788323229436347956	has a result
+before	2	Bridge.M11Client.three(100, 40) 80	today	shown	1604176	791308 812652 750221 4	1055668627974865043	has a result
+before	2	Bridge.M12Client.crowded(30) any	today	shown	1362616	698917 663467 643327 4	9298701871254027882	has a result
+before	2	Bridge.M11Client.three(100, 33) any	today	shown	2832670	1541471 1290942 1267578 5	15188597297206203377	unanswered
+before	2	Bridge.M12Client.gap() any	today	shown	4326971	1709754 2616972 2588662 6	17554452107927684247	unanswered
+before	2	Bridge.M12Client.gapSum() any	today	shown	2952771	1592527 1359979 1336200 4	8378035440132219599	certified
+before	2	Bridge.M13Client.round3H() any	today	shown	4159262	2280454 1878529 1854162 4	15139042785436158426	certified
+before	2	Bridge.M13Client.control() any	today	shown	630605	246283 384064 351268 5	12023209834374194577	tree
+before	2	Bridge.M13Client.halves() any	today	shown	10410290	5027712 5382315 5355574 5	11409875828544194518	unanswered
+before	2	Bridge.M13Client.pinned() 0	today	shown	150252	71700 78296 65964 2	5201675068782999580	has a result
+before	2	Bridge.M15Client.pinnedCap() 5	today	shown	493073	217784 275065 248522 3	11190216025054095695	certified
+before	2	Bridge.M15Client.pinnedOff() 1	today	shown	3784975	2127296 1657388 1643387 2	3779090546014259070	unanswered
+before	2	Bridge.M15Client.chased() 1	today	shown	825905	505727 319891 307464 2	3779090546014259070	unanswered
+before	2	Bridge.M15Client.pinned2() 1	today	shown	157165	74876 82073 68680 2	8697782519277882152	has a result
+before	2	Bridge.M15Client.pinnedBy(1) 1	today	shown	6785325	3771773 3013296 2997376 2	5390035858151888227	unanswered
+before	2	Bridge.M15Client.pinnedBy(2) 1	today	shown	166676	79896 86521 72894 2	8697782519277882152	has a result
+before	2	Bridge.M15Client.pinnedSum() 1	today	shown	1126132	527490 598402 567085 5	18254808858378238240	unanswered
+before	2	Bridge.M13Client.round3H() 5	today	shown	7801643	4390774 3410576 3376229 4	10435213689558577467	certified
+before	2	Bridge.M16Client.rounded() any	today	shown	5705523	2361693 3343436 3320396 3	8947211843000068377	unanswered
+before	2	Bridge.M1Client.bounded(2) any	today	shown	30453	5995 24168 16423 2	14965105708182951185	has a result
+before	2	Bridge.M1Client.bounded(2) 4	today	shown	154887	62923 91735 73339 3	11665731363573317602	certified
+before	2	Bridge.M1Client.bounded(4) any	today	shown	109229	49028 59958 47737 2	2256262942595901350	certified
+before	2	Bridge.M1Client.bounded(3) 2	today	shown	153816	60655 92915 73878 3	14454655554176808078	certified
+before	2	Bridge.M1Client.bounded(3) 4	today	shown	157411	62384 94751 76434 3	11665731363573317602	certified
+before	2	Bridge.M1Tests.nb(4) 4	today	shown	100695	45766 54647 43203 2	9334363052970779024	has a result
+before	2	Bridge.M21Client.priced(2, 3) 3	today	shown	20111435	11266208 8844932 8828946 2	5390035858151888227	unanswered
+before	2	Bridge.M25Client.halves(7) 0	today	shown	1615736	846976 768516 756549 2	3779090546014259070	unanswered
+before	2	Bridge.M2Client.between(1, 3) 0	today	shown	155038	64414 90407 72232 3	5764397240633889875	certified
+before	2	Bridge.M2Client.between(2, 2) any	today	shown	98507	45375 52887 44965 2	605615094307323771	has a result
+before	2	Bridge.M2Client.between(2, 2) 1	today	shown	157844	65060 92555 74326 3	7277101102663008686	certified
+before	2	Bridge.M2Client.between(2, 2) 3	today	shown	165902	70884 94754 76714 3	10350323839082700365	certified
+before	2	Bridge.M2Client.between'(3, 1) any	today	shown	125582	60954 64366 51192 2	2256262942595901350	certified
+before	2	Bridge.M2Client.between'(1, 3) 4	today	shown	193954	85188 108511 81855 3	9289557462464513233	certified
+before	2	Bridge.M2Client.between'(2, 2) 1	today	shown	202711	99059 103367 77336 3	7277101102663008686	certified
+before	2	Bridge.M3Client.shifted(0, 3) any	today	shown	109302	51239 57720 49515 2	2304129233033872832	has a result
+before	2	Bridge.M3Client.shifted(0, 3) 0	today	shown	122160	48819 73101 57631 3	10490020425750422284	certified
+before	2	Bridge.M3Client.shifted(1, 3) any	today	shown	106017	48623 57152 48999 2	605615094307323771	has a result
+before	2	Bridge.M3Client.shifted(1, 3) 5	today	shown	182695	75768 106688 87895 3	9289557462464513233	certified
+before	2	Bridge.M3Client.shifted(3, 1) any	today	shown	124860	56068 68552 55589 2	2256262942595901350	certified
+before	2	Bridge.M3Client.shifted(2, 2) any	today	shown	111985	51316 60371 50436 2	3496471475650028800	has a result
+before	2	Bridge.M3Client.shifted(3, 1) 2	today	shown	123989	57025 66729 54466 2	7230240588657249567	certified
+before	2	Bridge.M3Client.shifted'(1, 3) any	today	shown	117717	58314 59164 49562 2	605615094307323771	has a result
+before	2	Bridge.M3Client.shifted'(0, 3) 0	today	shown	144272	60130 83900 62366 3	10490020425750422284	certified
+before	2	Bridge.M3Client.shifted'(1, 3) 5	today	shown	209938	92797 116866 89115 3	9289557462464513233	certified
+before	2	Bridge.M3Client.shifted'(3, 1) any	today	shown	134286	65102 68938 55449 2	2256262942595901350	certified
+before	2	Bridge.M3Client.shifted(2, 2) 2	today	shown	177877	72912 104704 78051 3	7277101102663008686	certified
+before	2	Bridge.M3Client.shifted(2, 2) 4	today	shown	193640	81691 111713 84981 3	10350323839082700365	certified
+before	2	Bridge.M3Client.shifted(0, 3) 5	today	shown	207203	89601 117325 87878 3	9289557462464513233	certified
+before	2	Bridge.M3Client.shifted(1, 3) 0	today	shown	132202	52362 79576 57888 3	10490020425750422284	certified
+before	2	Bridge.M3Client.shifted(2, 2) 0	today	shown	131142	51394 79501 58090 3	10490020425750422284	certified
+before	2	Bridge.M3Client.shifted(2, 2) 5	today	shown	188047	76859 110938 84289 3	14435414478743290797	certified
+before	2	Bridge.M3Client.shifted(3, 1) 0	today	shown	114349	48375 65746 49074 2	7230240588657249567	certified
+before	2	Bridge.M3Client.shifted(3, 1) 5	today	shown	133233	59962 73044 55779 2	7230240588657249567	certified
+before	2	Bridge.M4Client.plusLo(2, 4) any	today	shown	168276	55973 112069 96605 4	510371468632131463	has a result
+before	2	Bridge.M4Client.plusLo(2, 4) 1	today	shown	202491	55049 147216 112872 5	500752542252564000	certified
+before	2	Bridge.M4Client.plusLo(2, 4) 2	today	shown	238258	74969 163045 127757 5	17251384600306426235	certified
+before	2	Bridge.M4Client.plusLo(2, 4) 7	today	shown	259606	80700 178646 139856 5	3694416245997702429	certified
+before	2	Bridge.M4Client.plusLo(4, 2) any	today	shown	182456	60317 121909 100253 4	14494025789462777863	certified
+before	2	Bridge.M4Client.plusLo(2, 4) 4	today	shown	184271	63255 120721 102610 4	17092977539591875832	has a result
+before	2	Bridge.M4Client.plusLo(2, 4) 6	today	shown	181551	67633 113651 97161 4	7087075915438311524	has a result
+before	2	Bridge.M4Client.plusLo(3, 3) any	today	shown	177818	61341 116247 96598 4	4109318144172955342	has a result
+before	2	Bridge.M4Client.plusLo(3, 3) 2	today	shown	205297	57150 147906 112964 5	6605584192839091114	certified
+before	2	Bridge.M4Client.plusLo(3, 3) 5	today	shown	248248	75834 172180 132250 5	8869877879323681537	certified
+before	2	Bridge.M4Client.plusLo(3, 3) 7	today	shown	266106	82950 182908 141486 5	15633259442477964093	certified
+before	2	Bridge.M4Tests.plusLoR(2, 4) 2	today	shown	257658	82281 175142 137140 5	9919418595544744763	certified
+before	2	Bridge.M4Tests.retLo(2, 4) any	today	shown	109528	51749 57534 47940 2	605615094307323771	has a result
+before	2	Bridge.M4Tests.retLo(2, 4) 3	today	shown	152431	60251 91954 67598 3	6032014613242602036	certified
+before	2	Bridge.M4Tests.retLo(2, 4) 2	today	shown	124413	61708 62467 50015 2	4478308035181271788	has a result
+before	2	Bridge.M4Tests.maxLo(2, 4) 1	today	shown	392185	187501 204375 173913 5	18254808858378238240	unanswered
+before	2	Bridge.M5Client.sum2(2) any	today	shown	181026	68985 111784 94399 4	14646594997023272512	has a result
+before	2	Bridge.M5Client.sum2(2) 0	today	shown	310628	106953 203437 164848 5	7037575232589371269	certified
+before	2	Bridge.M5Client.sum2(2) 3	today	shown	346834	116800 229779 179371 5	5643496080197241015	certified
+before	2	Bridge.M5Client.sum2(2) 4	today	shown	208713	83442 125002 100848 4	9680415632641261946	has a result
+before	2	Bridge.M5Client.sum2(2) 1	today	shown	296900	103827 192854 159528 5	6266627123374841164	certified
+before	2	Bridge.M5Client.sum2(2) 2	today	shown	330239	114299 215710 170676 5	16640152522467994648	certified
+before	2	Bridge.M5Client.sum2(2) 5	today	shown	196156	81699 114238 97043 4	15681652520130036967	has a result
+before	2	Bridge.M5Client.sum2(0) any	today	shown	188302	73775 114259 94570 4	760353747103643323	has a result
+before	2	Bridge.M5Tests.sum2U(2, 3) any	today	shown	222159	86326 135577 116439 4	14646594997023272512	has a result
+before	2	Bridge.M5Tests.sum2U(2, 3) 3	today	shown	1139278	541933 597086 541117 5	16283165263203390099	certified
+before	2	Bridge.M5Tests.sum2U(2, 3) 7	today	shown	1145802	538878 606594 542520 5	11267044718778707043	certified
+before	2	Bridge.M5Tests.sum2U(3, 2) any	today	shown	264153	102345 161542 137742 4	11705157136817908782	certified
+before	2	Bridge.M5Tests.dbl(2) 3	today	shown	309516	115018 194259 158904 5	8286171941095849201	certified
+before	2	Bridge.M5Tests.sumSS(2) 1	today	shown	229048	65499 163318 129605 5	500752542252564000	certified
+before	2	Bridge.M5Tests.sumSS(2) 5	today	shown	377389	126662 250445 190889 5	3752514532687610394	certified
+before	2	Bridge.M5Tests.two2(1, 3, 5) any	today	shown	133375	62252 70872 60593 2	3496471475650028800	has a result
+before	2	Bridge.M5Tests.two2(3, 1, 5) any	today	shown	132241	60427 71560 61226 2	3496471475650028800	has a result
+before	2	Bridge.M5Tests.two2(2, 2, 5) any	today	shown	128922	59346 69322 59213 2	605615094307323771	has a result
+before	2	Bridge.M5Tests.rel2(2) 5	today	shown	219459	87190 132008 105293 4	15681652520130036967	has a result
+before	2	Bridge.M6Client.capped(2, 5) 5	today	shown	249515	101654 147606 121843 4	15681652520130036967	has a result
+before	2	Bridge.M6Client.capped(2, 4) 5	today	shown	370714	132897 237566 193728 5	11779675507016764729	certified
+before	2	Bridge.M6Client.capped(2, 4) 4	today	shown	248302	99004 149073 123437 4	9680415632641261946	has a result
+before	2	Bridge.M6Client.upTo(2) 5	today	shown	216542	84831 131477 105466 4	15681652520130036967	has a result
+before	2	Bridge.M6Client.upTo(2) 3	today	shown	352487	118704 233545 183019 5	12424618949302445983	certified
+before	2	Bridge.M6Client.downTo(10) 3	today	shown	223706	87261 136225 111072 4	16588441348659657255	has a result
+before	2	Bridge.M6Client.coins(12) 5	today	shown	212335	80876 131217 104843 4	1776614948183543096	has a result
+before	2	Bridge.M6Client.coins(12) 7	today	shown	310912	101749 208907 163914 5	17855188833260104980	certified
+before	2	Bridge.M6Client.parity(10) 3	today	shown	345699	113730 231740 182234 5	15276660133638248051	certified
+before	2	Bridge.M5Tests.sum2U(2, 3) 6	today	shown	243319	107174 135914 115397 4	17146510410069044644	has a result
+before	2	Bridge.M6Tests.twiceOnce(2) 5	today	shown	322583	166809 155531 132675 5	18254808858378238240	unanswered
+before	2	Bridge.M7Max.maxF(9, 3) 5	today	shown	459080	172140 286713 261094 5	6579329378801393919	has a result
+before	2	Bridge.M7Max.maxF(3, 9) 5	today	shown	595942	239637 356044 330114 5	16502397710603442860	has a result
+before	2	Bridge.M7Max.maxF(3, 3) 5	today	shown	758551	340333 417981 380762 5	11475580836710585279	certified
+before	2	Bridge.M7Max.maxF(3, 3) any	today	shown	242102	103282 138590 119225 4	348154664844018136	has a result
+before	2	Bridge.M7Max.exchanged(3, 9) 5	today	shown	764049	339390 424430 386856 5	13470153763852215819	certified
+before	2	Bridge.M7Max.exchanged(9, 9) 5	today	shown	459099	176538 282334 256468 5	4106901682382213788	has a result
+before	2	Bridge.M7Max.oneList(3, 9) 5	today	shown	853350	387025 466066 428814 5	13470153763852215819	certified
+before	2	Bridge.M7Max.oneList(9, 9) 5	today	shown	539742	210902 328575 302308 5	4106901682382213788	has a result
+before	2	Bridge.M7Max.twiceChosen(1) 3	today	shown	326739	134346 192127 166807 5	17208872701677480406	has a result
+before	2	Bridge.M7Max.once(1) 3	today	shown	371370	147079 224062 176220 5	918116566948709223	certified
+before	2	Bridge.M7Client.twice(3, 9) 4	today	shown	256918	86288 170377 139306 5	6506344302867950899	certified
+before	2	Bridge.M7Client.twice(0, 9) 5	today	shown	223095	70630 152232 124526 5	8286171941095849201	certified
+before	2	Bridge.M7Client.odd(0) 4	today	shown	205615	61032 144331 116962 5	18389831498651468285	certified
+before	2	Bridge.M7Client.odd(0) 0	today	shown	156678	40928 115515 88790 5	4968338954122684327	certified
+before	2	Bridge.M7Client.twiceBeside(2) 4	today	shown	309137	111883 197032 169539 5	8517694776869437116	certified
+before	2	Bridge.M7Client.capped(2, 4) any	today	shown	232859	85859 146780 126470 4	497326304600606939	has a result
+before	2	Bridge.M7Client.capped(2, 3) any	today	shown	239447	91160 148037 124831 4	6136097995234292764	certified
+before	2	Bridge.M7Client.ordered(3, 1) any	today	shown	226747	84888 141624 121316 4	16928502199689791551	has a result
+before	2	Bridge.M7Client.ordered(1, 3) any	today	shown	222189	82235 139733 119545 4	14114488775007792440	has a result
+before	2	Bridge.M7Client.climb(0) any	today	shown	1090228	410560 679437 650671 5	11107376187220694863	certified
+before	2	Bridge.M7Client.parity(0) any	today	shown	1179734	440308 739199 709483 5	9767839539885830255	certified
+before	2	Bridge.M7Client.together(5) any	today	shown	231306	92210 138837 118610 4	1999452964458693186	has a result
+before	2	Bridge.M7Client.together(0) any	today	shown	175937	59233 116488 97532 4	348154664844018136	has a result
+before	2	Bridge.M7Client.twice(0, 9) 4	today	shown	184204	61378 122590 96598 4	11833414756286757090	has a result
+before	2	Bridge.M7Client.odd(0) 5	today	shown	176295	55685 120388 93682 4	5847138050825252722	has a result
+before	2	Bridge.M7Client.twiceBeside(1) 4	today	shown	217534	84905 132407 106186 4	1128755824578214094	has a result
+before	2	Bridge.M7Client.twiceBeside(2) 7	today	shown	304717	111012 193443 155735 5	8286171941095849201	certified
+before	2	Bridge.M8Client.sides(3, 2) any	today	shown	1456160	638372 817533 779342 5	2375759982947964010	certified
+before	2	Bridge.M8Client.sides(2, 3) any	today	shown	221647	94004 127426 107188 4	3596735491129338915	has a result
+before	2	Bridge.M8Client.unreadSide(3, 2) any	today	shown	403499	159886 243361 208463 5	10561508973751058669	certified
+before	2	Bridge.M8Client.sidesBare(3, 2) any	today	shown	1258104	654231 603635 578244 5	15112968575774340963	unanswered
+before	2	Bridge.M8Client.level(2) any	today	shown	220194	81642 138319 117414 4	497326304600606939	has a result
+before	2	Bridge.M8Client.chain(3, 5) any	today	shown	285210	114010 170952 149881 4	17816392920170703078	has a result
+before	2	Bridge.M8Client.chain(5, 3) any	today	shown	314983	125790 188977 164334 4	14450820501990823279	certified
+before	2	Bridge.M8Client.tail() any	today	shown	1543324	586700 956404 926233 5	16986136359122717967	certified
+before	2	Bridge.M8Client.shared(2, 1) any	today	shown	298331	127547 170560 150137 4	9694959888421321126	has a result
+before	2	Bridge.M8Client.sharedTwice(3, 2) any	today	shown	364933	157139 207565 186537 4	583816509513749549	has a result
+before	2	Bridge.M8Client.shared(5, 1) any	today	shown	377195	140776 236181 196983 5	5680377965424724540	tree
+before	2	Bridge.M8Client.shared(100, 10) any	today	shown	987188	495285 491669 463640 5	17639715042711179201	unanswered
+before	2	Bridge.M8Client.threeUp(1) any	today	shown	270126	113393 156501 136798 4	9377493998582539025	has a result
+before	2	Bridge.M8Client.sides(3, 2) 1	today	shown	1419200	703691 715264 667076 5	11502138999607340242	certified
+before	2	Bridge.M8Client.readTwice(4) any	today	shown	397108	160033 236838 201847 5	2913079769849543011	certified
+before	2	Bridge.M7Client.climb(0) 3	today	shown	1132540	420297 712009 672167 5	8089446191287138606	certified
+before	2	Bridge.M8Client.shared(100, 90) any	today	shown	417565	161674 255635 209532 4	7203845876394543899	has a result
+before	2	Bridge.M9Client.part(5, 1, 1) any	today	shown	400536	149215 251069 213702 5	5680377965424724540	tree
+before	2	Bridge.M9Client.part(5, 1, 4) any	today	shown	381467	139373 241833 214360 4	16868637270119438803	has a result
+before	2	Bridge.M9Client.nested(2, 1) any	today	shown	708721	300074 408328 368834 5	661163492361724610	tree
+before	2	Bridge.M9Client.nested(2, 2) any	today	shown	512320	170919 341081 314655 4	10143252889779576335	has a result
+before	2	Bridge.M9Client.evens(1) any	today	shown	558167	241861 315865 273833 5	15722094417603014629	tree
+before	2	Bridge.M9Client.nested(13, 12) any	today	shown	3326896	2246422 1080157 1054747 5	7920975291210639343	unanswered
+before	2	Bridge.M9Client.part(64, 1, 1) any	today	shown	962813	491654 470908 444880 5	15197773743493071212	unanswered
+before	2	Bridge.M9Client.upTo() any	today	shown	70591	31602 38754 29945 2	5890294574971664286	has a result
+before	2	Bridge.M9Client.under(5, 9) any	today	shown	330337	138918 191195 170488 4	4893846075701127316	has a result
+before	2	Bridge.M9Client.underOr(5, 7) 2	today	shown	935078	427173 507677 468552 5	11114822862152577964	certified
+before	2	Bridge.M9Client.underOr(5, 2) 2	today	shown	671285	270094 400951 375944 5	1110676532336965059	has a result
+before	2	Bridge.M9Client.underOr(5, 7) 3	today	shown	558830	215806 342790 317624 5	10467704506787256488	has a result
+before	2	Bridge.M11Client.odd() any	today	shown	3652231	1447972 2204011 2176007 6	11468548575860815471	unanswered
+before	2	Bridge.M9Client.partBare(5, 1, 1) any	today	shown	356270	133914 222102 196151 5	17957455918690874377	unanswered
+before	2	Bridge.M9Client.evens(6) any	today	shown	410718	161037 249407 210992 5	13205717155935383263	tree
+before	2	Bridge.M9Client.chase() any	today	shown	2195001	843961 1350745 1313169 5	8847273194105042991	tree
+before	2	Bridge.M9Client.under(5, 9) 2	today	shown	528920	195599 333063 286815 5	9517156807311190326	tree
+before	2	Bridge.M9Client.under(5, 9) 3	today	shown	319112	132047 186840 161401 4	7330207923938192969	has a result
+before	2	Bridge.M9Client.upTo() 2	today	shown	131567	50490 80818 56174 3	4033602773828663983	certified
+before	2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	shown	78335	33528 44582 31913 2	13959931325349625293	certified
+before	2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	shown	86986	42277 44484 32712 3	10421629699751585380	unanswered
+before	2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	shown	25429	4639 20515 13317 2	14587128301561154759	unattainable
+before	2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	shown	99961	41690 58052 45062 3	9623275934998582421	unanswered
+before	2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	shown	81780	29349 52177 43035 2	12427670313711274883	excluded
+before	2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	shown	82971	39421 43324 31839 3	10421629699751585380	unanswered
+before	2	Bridge.M1Client.bounded(⊥) any	today	shown	26021	4342 21442 14442 2	14587128301561154759	unattainable
+before	2	Bridge.M1Client.bounded(⊥) 0	today	shown	25333	4053 21026 14429 2	14587128301561154759	unattainable
+before	2	Bridge.M1Client.bounded(4) 4	today	shown	117798	52066 65519 51908 2	7230240588657249567	certified
+before	2	Bridge.R4Tests.twoPub(3, 1) any	today	shown	82884	35803 46853 33668 2	9229817533172485301	certified
+before	2	Bridge.R4Tests.twoPub(1, 3) 2	today	shown	112848	66214 46395 34772 2	3779090546014259070	unanswered
+before	2	Bridge.R4Tests.mutLo(1, 3) 2	today	shown	126768	50839 75709 60452 3	6878573563020850491	certified
+before	2	Bridge.R4Tests.mutLo(3, 1) 3	today	shown	127727	60032 67470 55113 2	7230240588657249567	certified
+before	2	Bridge.R4Tests.mutLo(3, 1) 2	today	shown	110816	49345 61222 49111 2	7230240588657249567	certified
+before	2	Bridge.R4Tests.mutLo(1, 3) 1	today	shown	117018	59250 57536 49221 2	19106278735504438	has a result
+before	2	Bridge.M19Client.equation() any	today	shown	1404863	555707 848903 824638 3	9999502851408130936	certified
+before	2	Bridge.M19Client.raised() any	today	shown	109483	48867 60354 45025 2	2256262942595901350	certified
+before	2	Bridge.M19Client.summed() any	today	shown	120853	55524 65115 49822 2	5604839079708342498	certified
+before	2	Bridge.M19Client.raised() 0	today	shown	194143	89972 103922 78698 2	6694539184354292273	certified
+after	2	Bridge.M2Client.between(3, 1) any	today	shown	103851	47900 55485 41934 2	2256262942595901350	certified
+after	2	Bridge.M2Client.between(3, 1) 2	today	shown	95782	44105 51459 39835 2	7230240588657249567	certified
+after	2	Bridge.M2Client.between(1, 3) 4	today	shown	146305	62385 83694 64466 3	9289557462464513233	certified
+after	2	Bridge.M2Client.between(1, 3) any	today	shown	83407	39331 43849 35955 2	2304129233033872832	has a result
+after	2	Bridge.A4Tests.par2(3) any	today	shown	587930	323767 263885 250674 2	4369377453460248499	certified
+after	2	Bridge.A4Tests.par2(3) 3	today	shown	486602	265684 220642 208443 2	11737461040639869237	certified
+after	2	Bridge.A4Tests.cs(0) any	today	shown	168395	60533 107650 86410 4	1242450860552042182	certified
+after	2	Bridge.A4Tests.cs(1) any	today	shown	175513	62785 112510 91361 5	10693068462289001891	unanswered
+after	2	Bridge.A4Tests.three(0) any	today	shown	482634	244141 238276 224282 3	1399463790340037005	unanswered
+after	2	Bridge.A4Tests.threeH(0) any	today	shown	163811	81320 82266 68877 2	1655701446833960018	certified
+after	2	Bridge.A4Tests.twoRows(0) any	today	shown	635908	341906 293722 280511 2	16066505400815814215	certified
+after	2	Bridge.A5Tests.threeRows(0) any	today	shown	495242	246396 248621 234984 3	1399463790340037005	unanswered
+after	2	Bridge.A5Tests.twoSat(0) any	today	shown	112879	56205 56427 47966 2	16239111095803935094	has a result
+after	2	Bridge.A5Tests.cutFull(0) any	today	shown	642475	345291 296957 283918 2	16066505400815814215	certified
+after	2	Bridge.A5Tests.cutLess(0) any	today	shown	905855	376379 529229 514227 4	11381160848051981948	unanswered
+after	2	Bridge.A5Tests.badHint(0) any	today	shown	552383	262124 289996 275715 3	10037495329831515726	unanswered
+after	2	Bridge.M13Client.round3() any	today	shown	6882199	2887749 3994223 3969937 5	11624919268426688367	unanswered
+after	2	Bridge.M13Client.pinned() 1	today	shown	6620678	3712871 2907537 2892115 2	5390035858151888227	unanswered
+after	2	Bridge.M9Client.part(64, 100, 100) any	today	shown	376121	152060 223811 190286 4	10066320222787454961	has a result
+after	2	Bridge.M9Client.part(100, 10, 200) any	today	shown	429981	176047 253691 213487 4	7004351172264150335	has a result
+after	2	Bridge.M9Client.part(100, 200, 10) any	today	shown	430305	172375 257695 216208 4	6657594581214268548	has a result
+after	2	Bridge.M9Client.part(100, 60, 60) any	today	shown	495925	194220 301447 258072 4	14259867969772495517	has a result
+after	2	Bridge.M9Client.part(1000, 499, 499) any	today	shown	1602296	784234 817753 788945 5	1205179997452591426	unanswered
+after	2	Bridge.M9Client.part(100, 10, 10) any	today	shown	994146	499219 494644 464967 5	17639715042711179201	unanswered
+after	2	Bridge.M10Client.grow() any	today	shown	966395	370893 595252 565539 5	13982222706312160352	certified
+after	2	Bridge.M10Client.later(1) any	today	shown	1444164	562182 881678 851233 5	15940411125655869518	certified
+after	2	Bridge.M9Client.under(100, 200) 60	today	shown	693963	311064 382633 328466 4	7466412866426249852	has a result
+after	2	Bridge.M9Client.under(100, 200) 49	today	shown	2773307	1769942 1003097 952734 4	3610713319428820790	unanswered
+after	2	Bridge.M11Client.doubled(5) any	today	shown	915897	345081 570591 539344 5	11972584804122764176	certified
+after	2	Bridge.M11Client.doubled(4) any	today	shown	196935	70926 125774 105785 4	7867619627612363154	has a result
+after	2	Bridge.M11Client.three(3, 1) any	today	shown	479716	217742 261742 241756 4	9556375792175880110	has a result
+after	2	Bridge.M11Client.three(4, 1) any	today	shown	2399679	1396141 1003271 978976 5	15188597297206203377	unanswered
+after	2	Bridge.M11Client.three(100, 40) any	today	shown	1585652	798509 786893 749805 4	16000426931880781098	has a result
+after	2	Bridge.M11Client.three(3, 1) 2	today	shown	429504	191657 237581 212240 4	9499159783029055211	has a result
+after	2	Bridge.M10Client.later(0) any	today	shown	211783	76375 135188 115822 4	7353837071051125920	has a result
+after	2	Bridge.M12Client.crowded(30) 1	today	shown	1315954	672716 642976 617663 4	4788323229436347956	has a result
+after	2	Bridge.M11Client.three(100, 40) 80	today	shown	1664147	835613 828308 764606 4	1055668627974865043	has a result
+after	2	Bridge.M12Client.crowded(30) any	today	shown	1362655	694939 667489 647365 4	9298701871254027882	has a result
+after	2	Bridge.M11Client.three(100, 33) any	today	shown	2861412	1568477 1292706 1269552 5	15188597297206203377	unanswered
+after	2	Bridge.M12Client.gap() any	today	shown	4411912	1727155 2684486 2655236 6	17554452107927684247	unanswered
+after	2	Bridge.M12Client.gapSum() any	today	shown	2955659	1608477 1346920 1322254 4	8378035440132219599	certified
+after	2	Bridge.M13Client.round3H() any	today	shown	4154233	2269560 1884361 1859825 4	15139042785436158426	certified
+after	2	Bridge.M13Client.control() any	today	shown	614207	245832 368104 335714 5	12023209834374194577	tree
+after	2	Bridge.M13Client.halves() any	today	shown	10323561	5011349 5311951 5285453 5	11409875828544194518	unanswered
+after	2	Bridge.M13Client.pinned() 0	today	shown	147601	72019 75333 63320 2	5201675068782999580	has a result
+after	2	Bridge.M15Client.pinnedCap() 5	today	shown	477066	208497 268325 241858 3	11190216025054095695	certified
+after	2	Bridge.M15Client.pinnedOff() 1	today	shown	3689882	2050341 1639275 1625891 2	3779090546014259070	unanswered
+after	2	Bridge.M15Client.chased() 1	today	shown	799853	489694 309908 297540 2	3779090546014259070	unanswered
+after	2	Bridge.M15Client.pinned2() 1	today	shown	153177	73419 79549 66578 2	8697782519277882152	has a result
+after	2	Bridge.M15Client.pinnedBy(1) 1	today	shown	6695243	3744225 2950762 2934468 2	5390035858151888227	unanswered
+after	2	Bridge.M15Client.pinnedBy(2) 1	today	shown	163827	81359 82215 68520 2	8697782519277882152	has a result
+after	2	Bridge.M15Client.pinnedSum() 1	today	shown	1081535	506659 574643 543964 5	18254808858378238240	unanswered
+after	2	Bridge.M13Client.round3H() 5	today	shown	5247558	2936064 2311233 2277442 4	10435213689558577467	certified
+after	2	Bridge.M16Client.rounded() any	today	shown	5433607	2307168 3126158 3107710 3	8947211843000068377	unanswered
+after	2	Bridge.M1Client.bounded(2) any	today	shown	27607	5329 22010 14905 2	14965105708182951185	has a result
+after	2	Bridge.M1Client.bounded(2) 4	today	shown	143072	59508 83293 66067 3	11665731363573317602	certified
+after	2	Bridge.M1Client.bounded(4) any	today	shown	106396	46209 59943 47783 2	2256262942595901350	certified
+after	2	Bridge.M1Client.bounded(3) 2	today	shown	143581	59001 84338 66353 3	14454655554176808078	certified
+after	2	Bridge.M1Client.bounded(3) 4	today	shown	146400	59620 86535 68981 3	11665731363573317602	certified
+after	2	Bridge.M1Tests.nb(4) 4	today	shown	91034	44110 46711 39058 2	9334363052970779024	has a result
+after	2	Bridge.M21Client.priced(2, 3) 3	today	shown	19472510	10840438 8631800 8615799 2	5390035858151888227	unanswered
+after	2	Bridge.M25Client.halves(7) 0	today	shown	1616292	844108 771841 759337 2	3779090546014259070	unanswered
+after	2	Bridge.M2Client.between(1, 3) 0	today	shown	152427	64808 87340 69244 3	5764397240633889875	certified
+after	2	Bridge.M2Client.between(2, 2) any	today	shown	96164	44140 51762 43772 2	605615094307323771	has a result
+after	2	Bridge.M2Client.between(2, 2) 1	today	shown	152830	64047 88565 70032 3	7277101102663008686	certified
+after	2	Bridge.M2Client.between(2, 2) 3	today	shown	166995	70291 96449 78546 3	10350323839082700365	certified
+after	2	Bridge.M2Client.between'(3, 1) any	today	shown	124084	60623 63234 50500 2	2256262942595901350	certified
+after	2	Bridge.M2Client.between'(1, 3) 4	today	shown	192994	87151 105620 79156 3	9289557462464513233	certified
+after	2	Bridge.M2Client.between'(2, 2) 1	today	shown	199733	79387 120033 89057 3	7277101102663008686	certified
+after	2	Bridge.M3Client.shifted(0, 3) any	today	shown	106204	50239 55702 47707 2	2304129233033872832	has a result
+after	2	Bridge.M3Client.shifted(0, 3) 0	today	shown	121807	49760 71819 56250 3	10490020425750422284	certified
+after	2	Bridge.M3Client.shifted(1, 3) any	today	shown	105698	49337 56126 48186 2	605615094307323771	has a result
+after	2	Bridge.M3Client.shifted(1, 3) 5	today	shown	175752	72576 102960 84160 3	9289557462464513233	certified
+after	2	Bridge.M3Client.shifted(3, 1) any	today	shown	117222	53776 63204 51174 2	2256262942595901350	certified
+after	2	Bridge.M3Client.shifted(2, 2) any	today	shown	105205	47950 57033 47400 2	3496471475650028800	has a result
+after	2	Bridge.M3Client.shifted(3, 1) 2	today	shown	120249	55272 64764 52324 2	7230240588657249567	certified
+after	2	Bridge.M3Client.shifted'(1, 3) any	today	shown	112968	55017 57701 48346 2	605615094307323771	has a result
+after	2	Bridge.M3Client.shifted'(0, 3) 0	today	shown	139496	58002 81276 60384 3	10490020425750422284	certified
+after	2	Bridge.M3Client.shifted'(1, 3) 5	today	shown	202158	89290 112620 85579 3	9289557462464513233	certified
+after	2	Bridge.M3Client.shifted'(3, 1) any	today	shown	130168	64420 65463 52230 2	2256262942595901350	certified
+after	2	Bridge.M3Client.shifted(2, 2) 2	today	shown	168168	68459 99493 74895 3	7277101102663008686	certified
+after	2	Bridge.M3Client.shifted(2, 2) 4	today	shown	186076	77128 108732 82396 3	10350323839082700365	certified
+after	2	Bridge.M3Client.shifted(0, 3) 5	today	shown	190291	75904 114160 86135 3	9289557462464513233	certified
+after	2	Bridge.M3Client.shifted(1, 3) 0	today	shown	138742	57927 80559 58368 3	10490020425750422284	certified
+after	2	Bridge.M3Client.shifted(2, 2) 0	today	shown	132777	50861 81667 59094 3	10490020425750422284	certified
+after	2	Bridge.M3Client.shifted(2, 2) 5	today	shown	189664	78123 111315 84583 3	14435414478743290797	certified
+after	2	Bridge.M3Client.shifted(3, 1) 0	today	shown	112363	47620 64519 48019 2	7230240588657249567	certified
+after	2	Bridge.M3Client.shifted(3, 1) 5	today	shown	134891	60110 74549 56525 2	7230240588657249567	certified
+after	2	Bridge.M4Client.plusLo(2, 4) any	today	shown	165340	56546 108572 93150 4	510371468632131463	has a result
+after	2	Bridge.M4Client.plusLo(2, 4) 1	today	shown	189023	53027 135764 104477 5	500752542252564000	certified
+after	2	Bridge.M4Client.plusLo(2, 4) 2	today	shown	230977	72802 157950 123147 5	17251384600306426235	certified
+after	2	Bridge.M4Client.plusLo(2, 4) 7	today	shown	250562	79937 170392 132033 5	3694416245997702429	certified
+after	2	Bridge.M4Client.plusLo(4, 2) any	today	shown	176308	58113 117974 96404 4	14494025789462777863	certified
+after	2	Bridge.M4Client.plusLo(2, 4) 4	today	shown	171102	61298 109581 93651 4	17092977539591875832	has a result
+after	2	Bridge.M4Client.plusLo(2, 4) 6	today	shown	179627	62983 116310 97524 4	7087075915438311524	has a result
+after	2	Bridge.M4Client.plusLo(3, 3) any	today	shown	173956	59071 114540 95192 4	4109318144172955342	has a result
+after	2	Bridge.M4Client.plusLo(3, 3) 2	today	shown	194999	54217 140543 106863 5	6605584192839091114	certified
+after	2	Bridge.M4Client.plusLo(3, 3) 5	today	shown	234667	72600 161848 123515 5	8869877879323681537	certified
+after	2	Bridge.M4Client.plusLo(3, 3) 7	today	shown	246443	78346 167869 128459 5	15633259442477964093	certified
+after	2	Bridge.M4Tests.plusLoR(2, 4) 2	today	shown	242578	77573 164784 128984 5	9919418595544744763	certified
+after	2	Bridge.M4Tests.retLo(2, 4) any	today	shown	104905	49485 55150 45919 2	605615094307323771	has a result
+after	2	Bridge.M4Tests.retLo(2, 4) 3	today	shown	143719	55171 88330 65087 3	6032014613242602036	certified
+after	2	Bridge.M4Tests.retLo(2, 4) 2	today	shown	117513	57836 59451 47645 2	4478308035181271788	has a result
+after	2	Bridge.M4Tests.maxLo(2, 4) 1	today	shown	356592	175898 180445 153020 5	18254808858378238240	unanswered
+after	2	Bridge.M5Client.sum2(2) any	today	shown	172160	64066 107873 90762 4	14646594997023272512	has a result
+after	2	Bridge.M5Client.sum2(2) 0	today	shown	311152	111857 199039 160309 5	7037575232589371269	certified
+after	2	Bridge.M5Client.sum2(2) 3	today	shown	331564	113397 217901 168245 5	5643496080197241015	certified
+after	2	Bridge.M5Client.sum2(2) 4	today	shown	200847	79693 120929 97009 4	9680415632641261946	has a result
+after	2	Bridge.M5Client.sum2(2) 1	today	shown	291716	100807 190693 157668 5	6266627123374841164	certified
+after	2	Bridge.M5Client.sum2(2) 2	today	shown	318777	112740 205816 161913 5	16640152522467994648	certified
+after	2	Bridge.M5Client.sum2(2) 5	today	shown	180001	76081 103711 87453 4	15681652520130036967	has a result
+after	2	Bridge.M5Client.sum2(0) any	today	shown	162774	59595 102947 85454 4	760353747103643323	has a result
+after	2	Bridge.M5Tests.sum2U(2, 3) any	today	shown	202286	79532 122493 104296 4	14646594997023272512	has a result
+after	2	Bridge.M5Tests.sum2U(2, 3) 3	today	shown	1100368	523252 576809 521108 5	16283165263203390099	certified
+after	2	Bridge.M5Tests.sum2U(2, 3) 7	today	shown	1090207	517979 571938 511773 5	11267044718778707043	certified
+after	2	Bridge.M5Tests.sum2U(3, 2) any	today	shown	258591	101710 156638 132448 4	11705157136817908782	certified
+after	2	Bridge.M5Tests.dbl(2) 3	today	shown	291938	106232 185445 150778 5	8286171941095849201	certified
+after	2	Bridge.M5Tests.sumSS(2) 1	today	shown	222556	63058 159250 126027 5	500752542252564000	certified
+after	2	Bridge.M5Tests.sumSS(2) 5	today	shown	361981	120994 240763 182697 5	3752514532687610394	certified
+after	2	Bridge.M5Tests.two2(1, 3, 5) any	today	shown	125772	57118 68397 58465 2	3496471475650028800	has a result
+after	2	Bridge.M5Tests.two2(3, 1, 5) any	today	shown	123005	56398 66324 56499 2	3496471475650028800	has a result
+after	2	Bridge.M5Tests.two2(2, 2, 5) any	today	shown	126837	58730 67876 58281 2	605615094307323771	has a result
+after	2	Bridge.M5Tests.rel2(2) 5	today	shown	214688	82795 131649 104376 4	15681652520130036967	has a result
+after	2	Bridge.M6Client.capped(2, 5) 5	today	shown	270884	99303 171314 138147 4	15681652520130036967	has a result
+after	2	Bridge.M6Client.capped(2, 4) 5	today	shown	456195	157113 298650 247975 5	11779675507016764729	certified
+after	2	Bridge.M6Client.capped(2, 4) 4	today	shown	314185	125694 188154 157345 4	9680415632641261946	has a result
+after	2	Bridge.M6Client.upTo(2) 5	today	shown	281924	107816 173751 143531 4	15681652520130036967	has a result
+after	2	Bridge.M6Client.upTo(2) 3	today	shown	470584	144758 325467 265573 5	12424618949302445983	certified
+after	2	Bridge.M6Client.downTo(10) 3	today	shown	389349	167116 221879 180690 4	16588441348659657255	has a result
+after	2	Bridge.M6Client.coins(12) 5	today	shown	203288	78187 124868 99106 4	1776614948183543096	has a result
+after	2	Bridge.M6Client.coins(12) 7	today	shown	296892	99137 197532 154058 5	17855188833260104980	certified
+after	2	Bridge.M6Client.parity(10) 3	today	shown	330994	110732 220039 173318 5	15276660133638248051	certified
+after	2	Bridge.M5Tests.sum2U(2, 3) 6	today	shown	239969	103587 136169 116369 4	17146510410069044644	has a result
+after	2	Bridge.M6Tests.twiceOnce(2) 5	today	shown	311479	162496 148757 126972 5	18254808858378238240	unanswered
+after	2	Bridge.M7Max.maxF(9, 3) 5	today	shown	442645	173066 269353 243891 5	6579329378801393919	has a result
+after	2	Bridge.M7Max.maxF(3, 9) 5	today	shown	593504	236694 356586 330864 5	16502397710603442860	has a result
+after	2	Bridge.M7Max.maxF(3, 3) 5	today	shown	743979	330471 413243 375452 5	11475580836710585279	certified
+after	2	Bridge.M7Max.maxF(3, 3) any	today	shown	244749	105134 139352 119590 4	348154664844018136	has a result
+after	2	Bridge.M7Max.exchanged(3, 9) 5	today	shown	766325	345696 420399 382821 5	13470153763852215819	certified
+after	2	Bridge.M7Max.exchanged(9, 9) 5	today	shown	453613	178284 275068 249608 5	4106901682382213788	has a result
+after	2	Bridge.M7Max.oneList(3, 9) 5	today	shown	843709	377297 466182 428877 5	13470153763852215819	certified
+after	2	Bridge.M7Max.oneList(9, 9) 5	today	shown	534346	209410 324685 298751 5	4106901682382213788	has a result
+after	2	Bridge.M7Max.twiceChosen(1) 3	today	shown	315388	126797 188255 162894 5	17208872701677480406	has a result
+after	2	Bridge.M7Max.once(1) 3	today	shown	359205	141066 217878 171776 5	918116566948709223	certified
+after	2	Bridge.M7Client.twice(3, 9) 4	today	shown	249401	84278 164907 133752 5	6506344302867950899	certified
+after	2	Bridge.M7Client.twice(0, 9) 5	today	shown	219273	67420 151610 124684 5	8286171941095849201	certified
+after	2	Bridge.M7Client.odd(0) 4	today	shown	206582	59435 146892 119312 5	18389831498651468285	certified
+after	2	Bridge.M7Client.odd(0) 0	today	shown	157176	41328 115549 88329 5	4968338954122684327	certified
+after	2	Bridge.M7Client.twiceBeside(2) 4	today	shown	303820	110891 192710 165114 5	8517694776869437116	certified
+after	2	Bridge.M7Client.capped(2, 4) any	today	shown	231473	85188 146053 125986 4	497326304600606939	has a result
+after	2	Bridge.M7Client.capped(2, 3) any	today	shown	244837	91254 153358 129749 4	6136097995234292764	certified
+after	2	Bridge.M7Client.ordered(3, 1) any	today	shown	230853	85876 144718 124224 4	16928502199689791551	has a result
+after	2	Bridge.M7Client.ordered(1, 3) any	today	shown	227777	84751 142798 122767 4	14114488775007792440	has a result
+after	2	Bridge.M7Client.climb(0) any	today	shown	1121749	422830 698657 668518 5	11107376187220694863	certified
+after	2	Bridge.M7Client.parity(0) any	today	shown	1184048	454744 729090 699887 5	9767839539885830255	certified
+after	2	Bridge.M7Client.together(5) any	today	shown	229187	90963 138004 118178 4	1999452964458693186	has a result
+after	2	Bridge.M7Client.together(0) any	today	shown	172419	58884 113309 94593 4	348154664844018136	has a result
+after	2	Bridge.M7Client.twice(0, 9) 4	today	shown	188345	60365 127728 102292 4	11833414756286757090	has a result
+after	2	Bridge.M7Client.odd(0) 5	today	shown	219191	77755 141175 109569 4	5847138050825252722	has a result
+after	2	Bridge.M7Client.twiceBeside(1) 4	today	shown	216576	83210 133144 107456 4	1128755824578214094	has a result
+after	2	Bridge.M7Client.twiceBeside(2) 7	today	shown	307187	110309 196641 158644 5	8286171941095849201	certified
+after	2	Bridge.M8Client.sides(3, 2) any	today	shown	1432678	639653 792741 755681 5	2375759982947964010	certified
+after	2	Bridge.M8Client.sides(2, 3) any	today	shown	223000	93333 129452 109419 4	3596735491129338915	has a result
+after	2	Bridge.M8Client.unreadSide(3, 2) any	today	shown	394596	159131 235237 201729 5	10561508973751058669	certified
+after	2	Bridge.M8Client.sidesBare(3, 2) any	today	shown	1214117	634727 579166 554269 5	15112968575774340963	unanswered
+after	2	Bridge.M8Client.level(2) any	today	shown	211587	77300 134067 113817 4	497326304600606939	has a result
+after	2	Bridge.M8Client.chain(3, 5) any	today	shown	292612	116351 175981 154354 4	17816392920170703078	has a result
+after	2	Bridge.M8Client.chain(5, 3) any	today	shown	320363	126271 193829 169076 4	14450820501990823279	certified
+after	2	Bridge.M8Client.tail() any	today	shown	1522931	582990 939668 910160 5	16986136359122717967	certified
+after	2	Bridge.M8Client.shared(2, 1) any	today	shown	296078	125630 170227 149869 4	9694959888421321126	has a result
+after	2	Bridge.M8Client.sharedTwice(3, 2) any	today	shown	358797	156380 202193 181809 4	583816509513749549	has a result
+after	2	Bridge.M8Client.shared(5, 1) any	today	shown	383693	140330 243103 202074 5	5680377965424724540	tree
+after	2	Bridge.M8Client.shared(100, 10) any	today	shown	977863	496505 481134 454309 5	17639715042711179201	unanswered
+after	2	Bridge.M8Client.threeUp(1) any	today	shown	265689	111459 154006 134437 4	9377493998582539025	has a result
+after	2	Bridge.M8Client.sides(3, 2) 1	today	shown	1389518	685278 703986 656411 5	11502138999607340242	certified
+after	2	Bridge.M8Client.readTwice(4) any	today	shown	398427	156521 241631 205501 5	2913079769849543011	certified
+after	2	Bridge.M7Client.climb(0) 3	today	shown	1124034	419438 704361 665029 5	8089446191287138606	certified
+after	2	Bridge.M8Client.shared(100, 90) any	today	shown	409035	159429 249378 205069 4	7203845876394543899	has a result
+after	2	Bridge.M9Client.part(5, 1, 1) any	today	shown	395440	144992 250197 213019 5	5680377965424724540	tree
+after	2	Bridge.M9Client.part(5, 1, 4) any	today	shown	329210	141349 187643 167625 4	16868637270119438803	has a result
+after	2	Bridge.M9Client.nested(2, 1) any	today	shown	674249	262505 411490 372081 5	661163492361724610	tree
+after	2	Bridge.M9Client.nested(2, 2) any	today	shown	390175	170379 219577 200007 4	10143252889779576335	has a result
+after	2	Bridge.M9Client.evens(1) any	today	shown	366398	145823 220350 188114 5	15722094417603014629	tree
+after	2	Bridge.M9Client.nested(13, 12) any	today	shown	2908606	1828530 1079855 1055230 5	7920975291210639343	unanswered
+after	2	Bridge.M9Client.part(64, 1, 1) any	today	shown	958190	482654 475287 449587 5	15197773743493071212	unanswered
+after	2	Bridge.M9Client.upTo() any	today	shown	70564	31636 38697 29895 2	5890294574971664286	has a result
+after	2	Bridge.M9Client.under(5, 9) any	today	shown	330303	140428 189654 169426 4	4893846075701127316	has a result
+after	2	Bridge.M9Client.underOr(5, 7) 2	today	shown	937486	429118 508146 469202 5	11114822862152577964	certified
+after	2	Bridge.M9Client.underOr(5, 2) 2	today	shown	687105	274226 412657 387410 5	1110676532336965059	has a result
+after	2	Bridge.M9Client.underOr(5, 7) 3	today	shown	575949	218469 357163 331278 5	10467704506787256488	has a result
+after	2	Bridge.M11Client.odd() any	today	shown	3880767	1516952 2363580 2334179 6	11468548575860815471	unanswered
+after	2	Bridge.M9Client.partBare(5, 1, 1) any	today	shown	356953	133453 223255 197562 5	17957455918690874377	unanswered
+after	2	Bridge.M9Client.evens(6) any	today	shown	412724	159230 253258 213996 5	13205717155935383263	tree
+after	2	Bridge.M9Client.chase() any	today	shown	2270427	860371 1409749 1370119 5	8847273194105042991	tree
+after	2	Bridge.M9Client.under(5, 9) 2	today	shown	528780	198617 329857 283140 5	9517156807311190326	tree
+after	2	Bridge.M9Client.under(5, 9) 3	today	shown	328078	136871 190973 164769 4	7330207923938192969	has a result
+after	2	Bridge.M9Client.upTo() 2	today	shown	129501	49757 79498 54848 3	4033602773828663983	certified
+after	2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	shown	77193	32551 44400 32316 2	13959931325349625293	certified
+after	2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	shown	89284	43338 45720 34095 3	10421629699751585380	unanswered
+after	2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	shown	25921	4782 20905 13337 2	14587128301561154759	unattainable
+after	2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	shown	97874	40539 57090 44065 3	9623275934998582421	unanswered
+after	2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	shown	82305	29562 52518 43323 2	12427670313711274883	excluded
+after	2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	shown	86301	41278 44763 32713 3	10421629699751585380	unanswered
+after	2	Bridge.M1Client.bounded(⊥) any	today	shown	26471	4339 21902 14705 2	14587128301561154759	unattainable
+after	2	Bridge.M1Client.bounded(⊥) 0	today	shown	26904	4282 22360 15400 2	14587128301561154759	unattainable
+after	2	Bridge.M1Client.bounded(4) 4	today	shown	114430	51195 63014 50574 2	7230240588657249567	certified
+after	2	Bridge.R4Tests.twoPub(3, 1) any	today	shown	80875	34818 45831 33031 2	9229817533172485301	certified
+after	2	Bridge.R4Tests.twoPub(1, 3) 2	today	shown	114317	65862 48229 36399 2	3779090546014259070	unanswered
+after	2	Bridge.R4Tests.mutLo(1, 3) 2	today	shown	135248	54467 80551 64237 3	6878573563020850491	certified
+after	2	Bridge.R4Tests.mutLo(3, 1) 3	today	shown	135278	63795 71255 58589 2	7230240588657249567	certified
+after	2	Bridge.R4Tests.mutLo(3, 1) 2	today	shown	118398	52608 65556 51186 2	7230240588657249567	certified
+after	2	Bridge.R4Tests.mutLo(1, 3) 1	today	shown	112570	56128 56175 48437 2	19106278735504438	has a result
+after	2	Bridge.M19Client.equation() any	today	shown	1389732	553909 835535 811274 3	9999502851408130936	certified
+after	2	Bridge.M19Client.raised() any	today	shown	108184	47483 60480 45369 2	2256262942595901350	certified
+after	2	Bridge.M19Client.summed() any	today	shown	120023	55845 63952 48829 2	5604839079708342498	certified
+after	2	Bridge.M19Client.raised() 0	today	shown	182116	84832 97048 73383 2	6694539184354292273	certified

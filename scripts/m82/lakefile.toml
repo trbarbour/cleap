@@ -1,0 +1,16 @@
+# Step M82 (doc/TASK-LEAN-AFTER-754.md): the command before and after a change of the library, outside the build. `run.sh` says how to use it.
+name = "M82Measure"
+defaultTargets = ["M82"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M47Measure"
+path = "../m47"
+
+[[lean_lib]]
+name = "M82"
+roots = ["Clock"]
