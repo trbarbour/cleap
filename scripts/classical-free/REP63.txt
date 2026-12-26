@@ -1,0 +1,4 @@
+# Step REP63 (doc/TASK-LEAN-AFTER-811.md): tests for seven shared fields.
+Cleap/Tests/REP63Best.lean
+Cleap/Tests/REP63Note.lean
+Cleap/Tests/REP63Seven.lean
