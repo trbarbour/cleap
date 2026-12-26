@@ -15,7 +15,8 @@ The program takes a fraction of a second and writes only what differs. -/
 target write : FilePath := do
   let some inventory := (← getWorkspace).findLeanExe? `inventory
     | error "lists: the program `inventory` is missing"
-  let root := (← getRootPackage).dir
+  -- The project's directory. It isn't the workspace's root when a study's package under scripts/ builds the project.
+  let root := inventory.pkg.dir
   let out := root / ".lake" / "build" / "lists"
   (← inventory.exe.fetch).mapM fun exe => do
     proc (quiet := true) { cmd := exe.toString, args := #["--lists", out.toString, root.toString] }

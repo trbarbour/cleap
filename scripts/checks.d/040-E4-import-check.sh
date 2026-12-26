@@ -66,3 +66,10 @@ fresh_scratch
 sed -i 's/^import Cleap\.Tests\.P17Fault$/-- &/' "$scratch/CleapTests.lean"
 expect_inventory I33 "I33: the fixture Cleap.Tests.P17Fault is compiled by no build"
 rm -rf "$scratch"
+# Step I43: a study's package that requires this one can't be loaded unless its manifest names the package `lists` too.
+# No other check builds such a package. `lake update` in its directory adds the entry.
+missing=$(git ls-files 'scripts/*/lake-manifest.json' | xargs grep -l '"name": "KicsLean"' | xargs grep -L '"name": "lists"' || true)
+[ -z "$missing" ] || fail "I43: no entry for the package lists; run \`lake update\` beside ${missing//$'\n'/, }"
+# The queue's refresh of a change asks this program to write its files in git (I10 K6): there are none, and the tree conforms.
+[ -z "$(lake -q exe inventory --list-generated)" ] || fail "I43: a generated list is in git"
+lake -q exe inventory --write > /dev/null || fail "I43: inventory --write doesn't check a conforming tree"

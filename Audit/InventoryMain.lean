@@ -4,7 +4,8 @@ import Audit.Inventory
 /-!
 # `lake exe inventory`: the import check of step E4.2 (doc/TASK-E4.md H2, H3, H5, H13)
 
-Usage: `lake exe inventory [TREE]` (default: the repository), or `inventory --lists OUT [TREE]`, which the build runs: it
+Usage: `lake exe inventory [TREE]` (default: the repository), the same with `--write` before TREE (see `main`), or
+`inventory --lists OUT [TREE]`, which the build runs: it
 writes the generated modules (`Audit.Inventory.generatedFiles`, step I43) under the directory OUT, each only if its text
 differs, and does nothing else. The examples are read from their entry files (`Audit/examples/`, step I10.3). Reads every `.lean` file under TREE
 except the excluded directories (`.lake`, `.git`, `scripts`: the other checks' fixture trees), parses
@@ -76,13 +77,16 @@ end Audit.InventoryMain
 
 open Audit.InventoryMain in
 def main (args : List String) : IO UInt32 := do
-  -- K6 of doc/TASK-I10.md: `scripts/integrate.py` asks which files in git this program writes. Since step I43: none.
+  -- K6 of doc/TASK-I10.md: `scripts/integrate.py` asks which files in git this program writes, and has it write them and
+  -- check the tree, also when it refreshes a change without a conflict in them. Since step I43 there are none, so that
+  -- `--write` is the check alone. A study's script that visits commits from before the step uses the same two options.
   if args == ["--list-generated"] then return 0
   let (lists, args) : Option System.FilePath × List String := match args with
     | "--lists" :: out :: rest => (some out, rest)
+    | "--write" :: rest => (none, rest)
     | _ => (none, args)
   if args.length > 1 || args.any (·.startsWith "--") then
-    IO.eprintln "usage: inventory [TREE] | inventory --lists OUT [TREE]"
+    IO.eprintln "usage: inventory [--write] [TREE] | inventory --lists OUT [TREE]"
     return 2
   let tree : System.FilePath := args.headD "."
   unless (← tree.isDir) do

@@ -109,6 +109,12 @@ def read_tree(repo: str, rev: str, known: dict[str, str] | None = None) -> Tree:
     return Tree(sha, blobs, texts | written_lists(texts))
 
 
+def configurations(tree: Tree) -> frozenset[str]:
+    """The Lean lakefiles of the packages in this repository that the project requires: Lake loads them for each build."""
+    required = tomllib.loads(tree.texts[LAKEFILE]).get("require", [])
+    return frozenset(folder(r["path"]) + "lakefile.lean" for r in required if "path" in r)
+
+
 def written_lists(texts: Mapping[str, str]) -> dict[str, str]:
     """The three modules that the build writes and no commit holds (step I43), at the paths where it writes them, as their import
     lines. {} for a commit from before that step."""
@@ -387,7 +393,7 @@ def census(tree: Tree) -> Census:
         return n if n is None or p in outside or (role == "fixture" and n.where.startswith(CI)) else None
 
     rows = []
-    for p in sorted(q for q in tree.texts if q.endswith(".lean")):
+    for p in sorted(q for q in tree.texts if q.endswith(".lean") and q not in configurations(tree)):
         role: Role = "test root" if p in TEST_ROOTS else "generated" if p in GENERATED else listed.get(p) or ("script" if p.startswith(OUTSIDE) else "unlisted")
         mine = [t for t in ts if p in reach[t]]
         defaults = [t for t in mine if t.default and not t.package]
