@@ -1,0 +1,16 @@
+# Step M64 (doc/TASK-LEAN-AFTER-692.md): orders for several unknowns with and without cleaned rows, outside the build. `run.sh` says how to use it.
+name = "M64Measure"
+defaultTargets = ["m64"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m64"
+root = "Measure"

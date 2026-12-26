@@ -1,0 +1,16 @@
+# Step M69 (doc/TASK-LEAN-AFTER-726.md): the choice of the unknown that goes first, outside the build. `run.sh` says how to use it.
+name = "M69Measure"
+defaultTargets = ["m69"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m69"
+root = "Measure"

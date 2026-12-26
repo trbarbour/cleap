@@ -1,0 +1,16 @@
+# Step M58 (doc/TASK-LEAN-AFTER-692.md): the finder with sums of three unknowns, outside the build. `run.sh` says how to use it.
+name = "M58Measure"
+defaultTargets = ["m58"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m58"
+root = "Measure"
