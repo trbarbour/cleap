@@ -1,0 +1,4 @@
+the third search gets the limit of the whole: 1240 requests differ, first 'slc0l 1 1 1' prints '1,0 1,1 cut\n'; expected 'cut\n'
+the third search forgets what the pair has decided: 1312 requests differ, first 'sld0l 1 1 1' prints 'cut\n'; expected '1,0 cut\n'
+a cut before a pair is forgotten: 446 requests differ, first 'sld0l 1 1 1' prints '1,0 exhausted\n'; expected '1,0 cut\n'
+the record is used whatever the source and the checks say: 550 requests differ, first 'sccnl 1 2 1' prints 'cut\n'; expected '0,0 0,1 cut\n'
