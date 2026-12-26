@@ -74,7 +74,7 @@ By itself Agda refuses this: "No binding for builtin ZERO". After an unrelated m
 
 - **Interfaces:** 623 together. Apart 384 and 470, with 231 made twice. All copies of a module are the same, byte for byte, whichever run made them.
 - **Borrowed builtins:** none.
-- **Work:** 762 seconds together, 511 and 499 for the parts. The three ran at the same time on one machine, so these are no measurements of speed.
+- **Work:** 729 seconds together, 483 and 473 for the parts. The three ran at the same time on one machine, so these are no measurements of speed.
 - **The last import** loaded all 623 interfaces, 106 MB, checked only the module on top, and took 14 seconds. In CI the files would also have to travel between machines.
 
 **What the last import trusts.** Agda loads an interface if its format, the hash of its source and the hashes of its imports fit. In the trial a changed source, a missing interface and a cut one were each checked again, which the log shows, so a verdict can insist that nothing but the top module was checked. Agda doesn't check that an interface's contents follow from its source. Whoever writes the file is trusted, as the collector is now.

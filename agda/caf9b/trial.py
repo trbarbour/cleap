@@ -6,12 +6,14 @@
     trial.py whole DIRECTORY ROOTS1 ROOTS2
                                        the whole study: all roots together, each part by itself, what the interfaces say, and
                                        a last import of all roots over the parts' interfaces. ROOTS1 and ROOTS2 are files
-                                       with a root on each line. A part that is in DIRECTORY already isn't built again
+                                       with a root on each line. A run that is in DIRECTORY already is used if it had the same
+                                       sources and roots, and passed
 Exit codes: 0 as expected, 1 not. It needs Nix, and works on copies.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -21,7 +23,7 @@ import tempfile
 import time
 from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Final
 
@@ -289,18 +291,44 @@ def borrowed(t: Tools, at: Path) -> dict[str, set[str]]:
 
 # The whole study.
 
-def build(t: Tools, at: Path, roots: Sequence[str]) -> str:
-    """Agda's own check of these roots through one module, as the collector does it, on a copy that keeps its interfaces."""
-    done = at / "done"
-    if not done.exists():
-        shutil.rmtree(at, ignore_errors=True)
-        (at / "home").mkdir(parents=True)
-        packed = subprocess.run(["git", "archive", "HEAD", "agda"], cwd=AGDA.parent, capture_output=True, check=True).stdout
-        subprocess.run(["tar", "x", "-C", str(at)], input=packed, check=True)
-        start = time.monotonic()
-        code = over(t, at / "agda", at / "home", roots, at / "log")
-        done.write_text(f"exit {code} {time.monotonic() - start:.0f} s\n")
-    return done.read_text().strip()
+@dataclass(frozen=True)
+class Built:
+    """One check of some roots. What it was made from is written beside it, so that it isn't taken for another one's."""
+    source: str                 # git's names for the study's sources
+    roots: tuple[str, ...]      # in the order of their import
+    code: int
+    seconds: int
+
+    def text(self) -> str:
+        return json.dumps(asdict(self)) + "\n"
+
+
+def build(t: Tools, at: Path, roots: Sequence[str]) -> Built:
+    """Agda's own check of these roots through one module, as the collector does it, on a copy that keeps its interfaces. One that
+    is there already is used if it has the same sources and roots and passed."""
+    done, source = at / "built.json", " ".join(git("rev-parse", *(f"HEAD:agda/{p}" for p in ("src", "clients", "test", "cleap-agda.agda-lib"))).split())
+    if done.exists():
+        old = json.loads(done.read_text(encoding="utf-8"))
+        found = Built(old["source"], tuple(old["roots"]), old["code"], old["seconds"])
+        if (found.source, found.roots, found.code) == (source, tuple(roots), 0):
+            return found
+    shutil.rmtree(at, ignore_errors=True)
+    (at / "home").mkdir(parents=True)
+    unpack(at)
+    start = time.monotonic()
+    code = over(t, at / "agda", at / "home", roots, at / "log")
+    built = Built(source, tuple(roots), code, round(time.monotonic() - start))
+    done.write_text(built.text(), encoding="utf-8")
+    return built
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=AGDA.parent, capture_output=True, text=True, check=True).stdout
+
+
+def unpack(at: Path) -> None:
+    packed = subprocess.run(["git", "archive", "HEAD", "agda"], cwd=AGDA.parent, capture_output=True, check=True).stdout
+    subprocess.run(["tar", "x", "-C", str(at)], input=packed, check=True)
 
 
 def over(t: Tools, agda: Path, home: Path, roots: Sequence[str], log: Path) -> int:
@@ -314,8 +342,14 @@ def over(t: Tools, agda: Path, home: Path, roots: Sequence[str], log: Path) -> i
 def whole(at: Path, shares: Sequence[Sequence[str]]) -> int:
     t = tools()
     roots = sorted(r for s in shares for r in s)
-    for name, mine in (("joint", roots), *((f"share{n}", s) for n, s in enumerate(shares, 1))):
-        print(f"{name}: {len(mine)} roots, {build(t, at / name, mine)}", flush=True)
+    runs = [("joint", roots), *((f"share{n}", s) for n, s in enumerate(shares, 1))]
+    with ThreadPoolExecutor(len(runs)) as pool:
+        builds = list(pool.map(lambda r: build(t, at / r[0], r[1]), runs))
+    for (name, _), b in zip(runs, builds):
+        print(f"{name}: {len(b.roots)} roots, exit {b.code} after {b.seconds} s", flush=True)
+    if any(b.code for b in builds):
+        print("no comparison: a run failed")       # what it left may still fit, and would say nothing
+        return 1
     joint, one, two = (interfaces(at / n / "agda") for n in ("joint", "share1", "share2"))
     for files in (joint, one, two):
         for p in [p for p in files if p.endswith(f"/{TOP}.agdai")]:
@@ -337,8 +371,7 @@ def final(t: Tools, at: Path, roots: Sequence[str], parts: Mapping[str, Path]) -
     d = at / "final"
     shutil.rmtree(d, ignore_errors=True)
     (d / "home").mkdir(parents=True)
-    packed = subprocess.run(["git", "archive", "HEAD", "agda"], cwd=AGDA.parent, capture_output=True, check=True).stdout
-    subprocess.run(["tar", "x", "-C", str(d)], input=packed, check=True)
+    unpack(d)
     start = time.monotonic()
     for p, file in parts.items():
         (d / "agda" / p).parent.mkdir(parents=True, exist_ok=True)
