@@ -1,0 +1,19 @@
+# Step M98 (doc/TASK-LEAN-AFTER-867.md): the kernel's effort on evidence after an elimination, outside the build. `run.sh` says how to use it.
+name = "M98Measure"
+defaultTargets = ["m98"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Asked"
+
+[[lean_exe]]
+name = "m98"
+root = "Measure"
