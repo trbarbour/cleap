@@ -20,6 +20,11 @@ spec.loader.exec_module(m65)
 SIDES = ("before", "after")
 
 
+def use(tree: Path) -> None:
+    """The list of client requests comes from this checkout, since only BEFORE and AFTER are built. It is the same in both."""
+    vars(m65)["M33"] = tree / "scripts/m33"
+
+
 def run(out: Path, tree: Path, text: str, limit: float) -> list[str]:
     path = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=tree / "scripts/m102", capture_output=True, text=True, check=True).stdout.strip()
     os.environ["LEAN_PATH"] = path
@@ -34,7 +39,7 @@ def client(out: Path, trees: dict[str, Path], rounds: int, only: list[str] | Non
             made = m65.sections(f"m102_client {i}", only)
             for side in SIDES if i % 2 == 0 else SIDES[::-1]:
                 rows = run(out, trees[side], "import Clock102\nimport Client\n" + "\n".join(made) + "\n", 3600)
-                assert len(rows) == 2 * (len(only) if only else 216), len(rows)
+                assert len(rows) == 2 * (216 if only is None else len(only)), len(rows)
                 print(*(f"{side}\t{x}" for x in rows), sep="\n", file=f, flush=True)
 
 
@@ -51,8 +56,10 @@ def generated(out: Path, trees: dict[str, Path]) -> None:
 if __name__ == "__main__":
     out, *both = (Path(x).resolve() for x in sys.argv[1:4])
     trees = dict(zip(SIDES, both, strict=True))
+    use(trees["before"])
     match sys.argv[4]:
         case "client": client(out, trees, 3, None, "client.tsv")
         case "generated": generated(out, trees)
+        case "again" if len(sys.argv) == 5: (out / "again.tsv").write_text("")  # no request lost enough
         case "again": client(out, trees, 8, sys.argv[5:], "again.tsv")
         case other: raise SystemExit(f"no part {other}")
