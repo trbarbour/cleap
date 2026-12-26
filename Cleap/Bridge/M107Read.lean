@@ -229,11 +229,13 @@ def readDerivation (v? : Option Expr) (w : Expr) : MetaM (Option (Expr × Expr))
   return some (mkApp (mkConst ``About.value) (toExpr m), w.appArg!)
 
 /-- **The refusal of a derivation as a term without public numerals to count**: `refusalAt` at the request. It is equal to the command's own (`refusal?_at`, `refusal?_valueAt`, `refusalAny?_at`).
-Nothing for other evidence, nor for a request about every value with evidence about one. -/
-def flatten (tbl ρ body : Expr) (v? : Option Expr) (w : Expr) : MetaM (Option Expr) := do
-  let some (b, D) ← readDerivation v? w | return none
-  let some ns ← readNums readDepth ρ | return none
-  return some (← mkAppM ``refusalAt #[tbl, toExpr ns, body, D, b])
+Nothing for other evidence, nor for a request about every value with evidence about one. Nothing either where a number can't be read within the limits, as when it is itself a long computation: the command's own
+term may still give a reason that needs no number, such as a rule that the table doesn't have. -/
+def flatten (tbl ρ body : Expr) (v? : Option Expr) (w : Expr) : MetaM (Option Expr) :=
+  tryCatchRuntimeEx (do
+    let some (b, D) ← readDerivation v? w | return none
+    let some ns ← readNums readDepth ρ | return none
+    return some (← mkAppM ``refusalAt #[tbl, toExpr ns, body, D, b])) fun _ => return none
 
 /-- **The place of the first error, by the kernel**, from the refusal as a term: the command's own or `flatten`'s. Nothing for evidence that isn't a derivation, nor for another refusal.
 `Kernel.whnf` has no limit on its depth, so on the command's own term a large public number costs memory. On `flatten`'s nothing is counted. -/

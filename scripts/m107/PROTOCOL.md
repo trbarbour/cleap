@@ -33,3 +33,8 @@ The command's own tests (`M48ConfirmTests`, `M98Tests`) also run with each copy 
 record. The one difference that is allowed is the pinned refusal that ends in "maximum recursion depth".
 
 A repair is recommended if it passes measure 2, names the right place at every size where the command refuses at all, and takes no longer than `reading`. Tim decides about the command.
+
+## Added after the counted run
+
+The review found that `numbers` lost a refusal that needs no number, where a public number is itself a long computation. `flatten` now gives up in that case and the command's own term is read. None of the 57 requests
+has such a number, so they weren't run again. The command's own tests were, with the `Numbers` copy: the same outputs as before.

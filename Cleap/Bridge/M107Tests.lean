@@ -135,6 +135,24 @@ place: nothing to read
 #guard_msgs in
 #m107_read (boxes.replyAny (Request.any (boxes.input 5 2001)) runBoxes) by (.rule (.inl (.freeN 3 [0, 1])))
 
+/-- 2,001, as a computation that is too deep to read. -/
+abbrev slow : Nat := Nat.rec (motive := fun _ => Nat) 0 (fun _ n => n + 1) 2001
+/- **Then the equal term can't be made, and the command's own is read.** A missing rule is still named, and so is the place. -/
+/--
+info: command: the table doesn't have the rule guardsClash
+numbers: the table doesn't have the rule guardsClash
+place: nothing to read
+-/
+#guard_msgs in
+#m107_read (boxesBare.replyAny (Request.any (boxesBare.input 5 slow)) runBare) by (.guards (by_ 1))
+/--
+info: command: the depth limit
+numbers: the depth limit
+place: line 0 is the first that doesn't follow. The reason can't be shown within the limits
+-/
+#guard_msgs in
+#m107_read (boxes.replyAny (Request.any (boxes.input 5 slow)) runBoxes) by (.guards (by_ 1))
+
 /-- info: 'Cleap.Bridge.M107Read.refusalAny?_at' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms refusalAny?_at

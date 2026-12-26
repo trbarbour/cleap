@@ -33,6 +33,8 @@ A long derivation has the same effect without a large number: 400 lines are too 
 | `place` | where the reading fails, the kernel works out one number, the place of the first error | `place.patch` |
 | `numbers` | reads an equal term in which the public numbers are written as numbers. If that fails, the place | `numbers.patch` |
 
+Where a number can't be read, because it is itself a long computation, `numbers` falls back to the command's own term. So a missing table entry is still named. The review of this change found that the first version lost that reason. `M107Tests` has the case.
+
 **Proved, in general:**
 
 - The equal term is the command's own refusal (`refusal?_at`, `refusal?_valueAt`, `refusalAny?_at`). So it has the same line and the same reason, and the table's answer still comes first.
