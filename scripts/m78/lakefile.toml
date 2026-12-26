@@ -1,0 +1,16 @@
+# Step M78 (doc/TASK-LEAN-AFTER-754.md): five ways to clean rows, on many requests, in every order, outside the build. `run.sh` says how to use it.
+name = "M78Measure"
+defaultTargets = ["m78"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m78"
+root = "Measure"

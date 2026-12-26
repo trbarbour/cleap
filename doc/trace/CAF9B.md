@@ -22,3 +22,19 @@ Source: CAF9B in `doc/TASK-AGDA-CA22.md`, with its section "Acceptance"; started
 No Agda module, no assumption and no audited root is added, so there is no inventory entry. The gate, the collector and CI are unchanged.
 
 Checked here: the cases, the whole study both ways, and the inventory against the base. The other parts of `agda/scripts/check.sh` are left to CI, since this step changes nothing that they read.
+
+## The rule on borrowed builtins (26 December, a change of its own)
+
+Tim approved it on 26 December, from section 6 of the report: an audited module uses no builtin that it doesn't import.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Agda's account decides | `agda/caf2/src/Reader.hs` prints the modules whose names a module's definitions mention: lines `mention` | It compiles with `-Wall -Werror` against the pinned Agda |
+| A finding in either class, wherever the module lies below a root | `borrowed` in `agda/caf2/src/Interfaces.hs`, used by the collector of CAF3 and by CAF2's tool | Five new cases of `agda/caf3/mutants.py`, one a twin; one of `agda/caf2/src/SelfTest.hs` |
+| An import through another module counts | The set of all that a module reaches | The twin |
+| The same in CI's two jobs | Each job applies the rule. A module whose help is in the other job is no verdict instead of a finding; both are red | Two new cases of `agda/caf8/trial.py` |
+| Nothing in the study is refused | | The audit of the whole study |
+
+**Agda's two primitive modules are exempt.** Agda loads them before every other module, so nobody has to import them.
+
+**What it can't see:** a borrowed builtin that no definition in the interface mentions, for instance in a private definition that Agda drops because nothing uses it.

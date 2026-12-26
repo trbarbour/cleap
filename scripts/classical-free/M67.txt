@@ -1,0 +1,2 @@
+# Step M67 (doc/TASK-LEAN-AFTER-726.md): evidence that the rules of a table failed, a study.
+Cleap/Bridge/M67Miss.lean
