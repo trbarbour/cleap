@@ -345,6 +345,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.REP32Cost, "how many choices a reading makes on average, over all lists of alternatives, the same for two orders of its demands (step REP32)"),
     (`Cleap.Bridge.REP32Fields, "a shared result in a fixed environment with any fields: fewer ordered tests decide it, 23 for three fields (step REP32)"),
     (`Cleap.Bridge.REP32Inside, "a piece that waits for a choice of its environment is inside the demand of one field (step REP32)"),
+    (`Cleap.Bridge.REP34Assemble, "a bundle of five from five programs and one fact about each, with the term's own table of places (step REP34)"),
     (`Cleap.Bridge.REP3Demand, "what a consumer of a pair needs to know about the pair: its constructor in step, and the fields it reads (step REP3)"),
     (`Cleap.Bridge.REP5Basis, "the finite list of tests that decides every client of a value, and the four tests for a pair of bits (step REP5)"),
     (`Cleap.Bridge.REP5Client, "a client keeps what its names have in common: the induction over the language of step C6 (step REP5)"),
