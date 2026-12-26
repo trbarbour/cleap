@@ -125,4 +125,4 @@ For `p = 60` the record has 1,891 rows. The search holds more, probably because 
 
 - `nix-shell agda/toolchain.nix --run 'python3 agda/ca20l/run.py check'`, and `measure 7 raw.csv`, `memory`, `count`, `fault`. Each takes one to three minutes.
 - The audit: `agda/caf2/run.sh roots $(cat agda/ca20l/roots.txt)`. Inventory: `agda/caf3/inventory/CA20L.tsv`.
-- The study's whole check: `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh`.
+- The study's whole check: `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh`. All eight parts and the audit of the four roots passed on this baseline.
