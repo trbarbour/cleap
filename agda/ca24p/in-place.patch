@@ -1,0 +1,74 @@
+--- a/agda/clients/CA19F/Package.agda
++++ b/agda/clients/CA19F/Package.agda
+@@ -16,11 +16,17 @@
+ open import Agda.Builtin.String using (String)
+ open import CA15E.Prune
+ open import CA15E.Sound using (begin)
+-open import CA18B.Hints using (size; key; hinted)
++open import CA18B.Hints using (size; key; hinted; items)
++open import CA19G.Tools using (tools; module Hints)
++open import CA21L.Distinct using (keys-indexed)
++open import CA22L.Judge using (settle-each)
++open import CA22O.Search using (Made; made; module Walk)
+ open import CA19F.Program
+ 
+ private variable
+   Δ : Ctx
++  n : Nat
++  A : Set
+ 
+ record Package {Δ : Ctx} (e : Exp Δ (nat ⊗ nat)) (f : Supply → Curried Δ Pairᴸ) : Set where
+   constructor package
+@@ -60,15 +66,46 @@
+   report-at n P = begin (size ks) (key ks) k m (hinted (Point.sum P) n (Point.numbers P) (Point.after P) ks)
+     where ks = keys-of P
+ 
+-  -- The answers, and what is known of the status without a second search
++  private
++    once : {A B : Set} → (A → B) → A → B
++    once f x = f x
++
++    covered : List ID → Bool
++    covered ks = at-most (size ks) m
++
++    told-of : Status → List (Skip n A) → Bool → Told
++    told-of cut       us      b = it-is cut
++    told-of exhausted []      b = it-is exhausted
++    told-of exhausted (_ ∷ _) true  = it-is exhausted
++    told-of exhausted (_ ∷ _) false = not-known
++
++    made-by : (ks : List ID) → Nat → Point → Made (size ks) (Nat × Nat)
++    made-by ks n P = Walk.walk T k m [] (nothing-known (size ks)) (Hints.itemsᵀ T (Point.numbers P) (observePair (Point.after P)) (just n) (items (Point.sum P)))
++      where T = tools true false (Point.numbers P) ks
++
++    quick-of : List ID → Made n A → List A × Told
++    quick-of ks (made xs w us) = xs , told-of w us (covered ks)
++
++    settle-of : List (Skip n A) → Bool → Status
++    settle-of []       b     = exhausted
++    settle-of (_ ∷ _)  true  = exhausted
++    settle-of us       false = settle-each us
++
++    whole-of : List ID → Made n A → Outcome A
++    whole-of ks (made xs w us) = outcome xs (both w (settle-of us (covered ks)))
++
++    from-outcome : Outcome A → List A × Told
++    from-outcome (outcome xs s) = xs , it-is s
++
++  -- The answers, and what is known of the status, from one search
+   quick : Route → Tree (Nat × Nat) → List (Nat × Nat) × Told
+-  quick (hints-for n P) T = found (report-at n P) , status-known (size (keys-of P)) (key (keys-of P)) k (report-at n P)
+-  quick plain        T = let o = search m [] T in answers o , it-is (status o)
++  quick (hints-for n P) T = once (λ ks → once (quick-of ks) (made-by ks n P)) (keys-indexed P)
++  quick plain           T = once from-outcome (search m [] T)
+ 
+-  -- The whole outcome, with a second search where the status needs it
++  -- The whole outcome. Skipped subtrees are searched where the fuel doesn't cover every key.
+   whole : Route → Tree (Nat × Nat) → Outcome (Nat × Nat)
+-  whole (hints-for n P) T = finish (size (keys-of P)) (key (keys-of P)) k (report-at n P)
+-  whole plain        T = search m [] T
++  whole (hints-for n P) T = once (λ ks → once (whole-of ks) (made-by ks n P)) (keys-indexed P)
++  whole plain           T = search m [] T
+ 
+   module _ {e : Exp Δ (nat ⊗ nat)} {f : Supply → Curried Δ Pairᴸ} (o : Offer e f) (s : Supply) (γ : Envᴸ Δ) where
+ 
