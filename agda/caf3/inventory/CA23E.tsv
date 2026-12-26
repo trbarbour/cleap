@@ -1,0 +1,12 @@
+# Step CA23E. ../gate.py explains the kinds.
+core-root	clients/CA23E/Block.agda	--safe --cubical-compatible
+core-root	clients/CA23E/Carry.agda	--safe --cubical-compatible
+core-root	clients/CA23E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23E/Looks.agda	--safe --cubical-compatible
+core-root	clients/CA23E/Moved.agda	--safe --cubical-compatible
+core-root	clients/CA23E/Numbers.agda	--safe --cubical-compatible
+core-root	clients/CA23E/Wins.agda	--safe --cubical-compatible
+refused	test/refused/CA23E/ForwardTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23E/PastTheEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23E/PositionKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23E/WinnerNumberKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,2371 @@
+SPOIL	Bridge.M2Client.between(3, 1) any	source	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	status	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(3, 1) 2	source	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	status	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	true: reason	evidence	refused
+SPOIL	Bridge.M2Client.between(3, 1) 2	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(1, 3) 4	source	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	status	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	noDetail	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 4	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(1, 3) any	value	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	source	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	status	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) any	no	evidence	accepted
+SPOIL	Bridge.A4Tests.par2(3) any	source	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	status	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	cut	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	detail	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.par2(3) any	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	true: cycle	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	true: why	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) any	no	evidence	accepted
+SPOIL	Bridge.A4Tests.par2(3) 3	source	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	status	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	cut	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	detail	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	true: cycle	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	true: unread	evidence	refused
+SPOIL	Bridge.A4Tests.par2(3) 3	no	evidence	accepted
+SPOIL	Bridge.A4Tests.cs(0) any	source	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	status	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	cut	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	detail	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.cs(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	true: why	evidence	refused
+SPOIL	Bridge.A4Tests.cs(0) any	no	evidence	accepted
+SPOIL	Bridge.A4Tests.cs(1) any	status	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	cut	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	detail	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.cs(1) any	noDetail	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	true: nothing	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.cs(1) any	no	evidence	accepted
+SPOIL	Bridge.A4Tests.three(0) any	status	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	cut	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	detail	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.three(0) any	noDetail	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	true: nothing	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.three(0) any	no	evidence	accepted
+SPOIL	Bridge.A4Tests.threeH(0) any	source	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	status	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	cut	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	detail	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	true: why	evidence	refused
+SPOIL	Bridge.A4Tests.threeH(0) any	no	evidence	accepted
+SPOIL	Bridge.A4Tests.twoRows(0) any	source	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	status	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	cut	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	detail	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	leftOut	whole	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	true: why	evidence	refused
+SPOIL	Bridge.A4Tests.twoRows(0) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.doubled(5) any	source	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	status	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	cut	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	detail	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.doubled(5) any	noDetail	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	true: nothing	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	true: why	evidence	refused
+SPOIL	Bridge.M11Client.doubled(5) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.doubled(4) any	value	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	source	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	status	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	cut	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	detail	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.doubled(4) any	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.doubled(4) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.three(3, 1) any	value	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	source	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	status	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.three(4, 1) any	status	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	cut	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	detail	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	noDetail	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.three(4, 1) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.three(100, 40) any	value	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	source	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	status	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	cut	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	detail	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.three(3, 1) 2	value	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	source	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	status	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	cut	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	detail	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	leftOut	whole	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	true: unread	evidence	refused
+SPOIL	Bridge.M11Client.three(3, 1) 2	no	evidence	accepted
+SPOIL	Bridge.M10Client.later(0) any	value	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	source	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	status	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	cut	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	detail	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	leftOut	whole	refused
+SPOIL	Bridge.M10Client.later(0) any	true: lines	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.M10Client.later(0) any	no	evidence	accepted
+SPOIL	Bridge.M16Client.rounded() any	status	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	cut	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	detail	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	leftOut	whole	refused
+SPOIL	Bridge.M16Client.rounded() any	noDetail	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	true: nothing	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	true: lines	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	true: no tree	evidence	refused
+SPOIL	Bridge.M16Client.rounded() any	no	evidence	accepted
+SPOIL	Bridge.M25Client.halves(7) 0	status	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	cut	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	detail	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	leftOut	whole	refused
+SPOIL	Bridge.M25Client.halves(7) 0	true: lines	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M25Client.halves(7) 0	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(2, 2) any	value	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) any	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	true: reason	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 2	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	value	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) any	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(0, 3) 0	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(1, 3) 5	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M3Client.shifted'(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 2	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 4	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 5	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 0	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 0	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(2, 2) 5	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	true: reason	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 0	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	true: reason	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) 5	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) 1	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	noDetail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 1	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) 2	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	noDetail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 2	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) 5	value	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 5	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(0) any	value	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(0) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(0) any	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	value	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	source	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	status	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) any	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	source	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	status	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	noDetail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 3	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	source	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	status	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	noDetail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	true: nothing	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 7	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	source	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	status	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	true: why	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(3, 2) any	no	evidence	accepted
+SPOIL	Bridge.M5Tests.dbl(2) 3	source	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	status	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	cut	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	detail	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	noDetail	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.dbl(2) 3	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sumSS(2) 1	source	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	status	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	noDetail	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 1	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sumSS(2) 5	source	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	status	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	noDetail	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.sumSS(2) 5	no	evidence	accepted
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	value	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	source	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	status	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	cut	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	detail	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.two2(1, 3, 5) any	no	evidence	accepted
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	value	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	source	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	status	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	cut	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	detail	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.two2(3, 1, 5) any	no	evidence	accepted
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	value	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	source	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	status	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	cut	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	detail	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.two2(2, 2, 5) any	no	evidence	accepted
+SPOIL	Bridge.M5Tests.rel2(2) 5	value	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	source	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	status	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	cut	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	detail	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.rel2(2) 5	no	evidence	accepted
+SPOIL	Bridge.M7Client.twice(3, 9) 4	source	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	status	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	cut	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	detail	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	leftOut	whole	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.twice(3, 9) 4	no	evidence	accepted
+SPOIL	Bridge.M7Client.twice(0, 9) 5	source	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	status	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	cut	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	detail	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 5	no	evidence	accepted
+SPOIL	Bridge.M7Client.odd(0) 4	source	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	status	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	cut	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	detail	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	leftOut	whole	refused
+SPOIL	Bridge.M7Client.odd(0) 4	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 4	no	evidence	accepted
+SPOIL	Bridge.M7Client.odd(0) 0	source	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	status	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	cut	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	detail	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	leftOut	whole	refused
+SPOIL	Bridge.M7Client.odd(0) 0	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 0	no	evidence	accepted
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	source	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	status	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	cut	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	detail	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	leftOut	whole	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 4	no	evidence	accepted
+SPOIL	Bridge.M7Client.capped(2, 4) any	value	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	source	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	status	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 4) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.capped(2, 3) any	value	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	source	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	status	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	true: why	evidence	refused
+SPOIL	Bridge.M7Client.capped(2, 3) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.ordered(3, 1) any	value	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	source	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	status	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.ordered(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.ordered(1, 3) any	value	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	source	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	status	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.ordered(1, 3) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.climb(0) any	source	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	status	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.climb(0) any	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	true: why	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.parity(0) any	source	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	status	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.parity(0) any	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	true: why	evidence	refused
+SPOIL	Bridge.M7Client.parity(0) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.together(5) any	value	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	source	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	status	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.together(5) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.together(5) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.together(0) any	value	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	source	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	status	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	cut	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	detail	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	leftOut	whole	refused
+SPOIL	Bridge.M7Client.together(0) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.together(0) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.twice(0, 9) 4	value	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	source	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	status	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	cut	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	detail	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	leftOut	whole	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.twice(0, 9) 4	no	evidence	accepted
+SPOIL	Bridge.M7Client.odd(0) 5	value	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	source	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	status	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	cut	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	detail	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Client.odd(0) 5	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.odd(0) 5	no	evidence	accepted
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	value	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	source	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	status	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	cut	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	detail	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	leftOut	whole	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(1) 4	no	evidence	accepted
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	source	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	status	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	cut	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	detail	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	leftOut	whole	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.twiceBeside(2) 7	no	evidence	accepted
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	status	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	cut	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	detail	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	leftOut	whole	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	true: lines	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	true: no cycle	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	true: no tree	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	true: no value tree	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	true: reason	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	true: unread	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	no	evidence	accepted
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	status	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	cut	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	detail	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	leftOut	whole	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	noDetail	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	true: nothing	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	true: lines	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	true: no cycle	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	true: no tree	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	true: no value tree	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((0, 7)) (0, 7)	no	evidence	accepted
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	status	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	cut	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	detail	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	leftOut	whole	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	true: lines	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	true: no cycle	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	true: no tree	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	true: no value tree	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	true: reason	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	true: unread	evidence	refused
+SPOIL	Bridge.R1Tests.qt6((2, 7)) (2, 8)	no	evidence	accepted
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	status	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	cut	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	detail	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	leftOut	whole	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	noDetail	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	true: nothing	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	true: lines	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	true: no cycle	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	true: no tree	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	true: no value tree	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	true: reason	evidence	refused
+SPOIL	Bridge.R1Tests.qt7((2, 7)) (2, 8)	no	evidence	accepted
+SPOIL	Bridge.M19Client.equation() any	source	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	status	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	cut	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	detail	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	leftOut	whole	refused
+SPOIL	Bridge.M19Client.equation() any	noDetail	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	true: nothing	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	true: lines	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	true: no tree	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	true: why	evidence	refused
+SPOIL	Bridge.M19Client.equation() any	no	evidence	accepted
+SPOIL	Bridge.M19Client.raised() any	source	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	status	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	cut	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	detail	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	leftOut	whole	refused
+SPOIL	Bridge.M19Client.raised() any	true: lines	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	true: no tree	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	true: why	evidence	refused
+SPOIL	Bridge.M19Client.raised() any	no	evidence	accepted
+SPOIL	Bridge.M19Client.summed() any	source	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	status	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	cut	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	detail	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	leftOut	whole	refused
+SPOIL	Bridge.M19Client.summed() any	true: lines	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	true: no tree	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	true: why	evidence	refused
+SPOIL	Bridge.M19Client.summed() any	no	evidence	accepted
+SPOIL	Bridge.M19Client.raised() 0	source	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	status	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	cut	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	detail	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	leftOut	whole	refused
+SPOIL	Bridge.M19Client.raised() 0	true: lines	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	true: no tree	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	true: reason	evidence	refused
+SPOIL	Bridge.M19Client.raised() 0	no	evidence	accepted
+SPOIL	Bridge.A5Tests.threeRows(0) any	status	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	cut	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	detail	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	leftOut	whole	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	noDetail	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	true: nothing	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A5Tests.threeRows(0) any	no	evidence	accepted
+SPOIL	Bridge.A5Tests.twoSat(0) any	value	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	source	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	status	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	cut	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	detail	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	leftOut	whole	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A5Tests.twoSat(0) any	no	evidence	accepted
+SPOIL	Bridge.A5Tests.cutFull(0) any	source	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	status	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	cut	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	detail	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	leftOut	whole	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	true: why	evidence	refused
+SPOIL	Bridge.A5Tests.cutFull(0) any	no	evidence	accepted
+SPOIL	Bridge.A5Tests.cutLess(0) any	status	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	cut	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	detail	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	leftOut	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	noDetail	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	noLeftOut	evidence	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	true: nothing	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	true: lines	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	true: no cycle	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	true: no tree	whole	refused
+SPOIL	Bridge.A5Tests.cutLess(0) any	no	whole	accepted
+SPOIL	Bridge.A5Tests.badHint(0) any	status	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	cut	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	detail	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	leftOut	whole	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	noDetail	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	true: nothing	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	true: lines	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	true: no cycle	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	true: no tree	evidence	refused
+SPOIL	Bridge.A5Tests.badHint(0) any	no	evidence	accepted
+SPOIL	Bridge.M12Client.crowded(30) 1	value	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	source	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	status	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	cut	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	detail	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	leftOut	whole	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	true: lines	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	true: unread	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) 1	no	evidence	accepted
+SPOIL	Bridge.M11Client.three(100, 40) 80	value	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	source	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	status	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	cut	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	detail	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	leftOut	whole	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	true: no value tree	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	true: unread	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 40) 80	no	evidence	accepted
+SPOIL	Bridge.M12Client.crowded(30) any	value	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	source	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	status	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	cut	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	detail	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	leftOut	whole	refused
+SPOIL	Bridge.M12Client.crowded(30) any	true: lines	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	true: no tree	evidence	refused
+SPOIL	Bridge.M12Client.crowded(30) any	no	evidence	accepted
+SPOIL	Bridge.M11Client.three(100, 33) any	status	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	cut	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	detail	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	noDetail	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	true: nothing	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	true: lines	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	true: no tree	evidence	refused
+SPOIL	Bridge.M11Client.three(100, 33) any	no	evidence	accepted
+SPOIL	Bridge.M12Client.gap() any	status	whole	refused
+SPOIL	Bridge.M12Client.gap() any	cut	whole	refused
+SPOIL	Bridge.M12Client.gap() any	detail	whole	refused
+SPOIL	Bridge.M12Client.gap() any	leftOut	whole	refused
+SPOIL	Bridge.M12Client.gap() any	noDetail	whole	refused
+SPOIL	Bridge.M12Client.gap() any	noLeftOut	evidence	refused
+SPOIL	Bridge.M12Client.gap() any	true: nothing	whole	refused
+SPOIL	Bridge.M12Client.gap() any	true: lines	whole	refused
+SPOIL	Bridge.M12Client.gap() any	true: no cycle	whole	refused
+SPOIL	Bridge.M12Client.gap() any	true: no tree	whole	refused
+SPOIL	Bridge.M12Client.gap() any	no	whole	accepted
+SPOIL	Bridge.M12Client.gapSum() any	source	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	status	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	cut	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	detail	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	leftOut	whole	refused
+SPOIL	Bridge.M12Client.gapSum() any	true: lines	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	true: no tree	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	true: why	evidence	refused
+SPOIL	Bridge.M12Client.gapSum() any	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(2) any	value	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	source	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(2) any	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) any	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(2) 4	source	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	noDetail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(2) 4	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(4) any	source	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(4) any	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	true: why	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) any	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(3) 2	source	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	noDetail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 2	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(3) 4	source	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	noDetail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(3) 4	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(1, 3) 0	source	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	status	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	noDetail	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between(1, 3) 0	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(2, 2) any	value	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	source	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	status	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) any	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(2, 2) 1	source	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	status	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	noDetail	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 1	no	evidence	accepted
+SPOIL	Bridge.M2Client.between(2, 2) 3	source	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	status	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	cut	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	detail	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	noDetail	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between(2, 2) 3	no	evidence	accepted
+SPOIL	Bridge.M2Client.between'(3, 1) any	source	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	status	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M2Client.between'(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	value	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) any	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	noDetail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 1	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	noDetail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 2	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	noDetail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	true: nothing	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 7	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	true: why	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(4, 2) any	no	evidence	accepted
+SPOIL	Bridge.M6Client.capped(2, 5) 5	value	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	source	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	status	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	cut	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	detail	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	leftOut	whole	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 5) 5	no	evidence	accepted
+SPOIL	Bridge.M6Client.capped(2, 4) 5	source	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	status	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	cut	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	detail	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	leftOut	whole	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	noDetail	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 5	no	evidence	accepted
+SPOIL	Bridge.M6Client.capped(2, 4) 4	value	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	source	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	status	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	cut	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	detail	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	leftOut	whole	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.capped(2, 4) 4	no	evidence	accepted
+SPOIL	Bridge.M6Client.upTo(2) 5	value	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	source	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	status	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	cut	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	detail	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	leftOut	whole	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 5	no	evidence	accepted
+SPOIL	Bridge.M6Client.upTo(2) 3	source	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	status	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	cut	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	detail	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	leftOut	whole	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	noDetail	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.upTo(2) 3	no	evidence	accepted
+SPOIL	Bridge.M6Client.downTo(10) 3	value	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	source	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	status	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	cut	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	detail	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	leftOut	whole	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.downTo(10) 3	no	evidence	accepted
+SPOIL	Bridge.M6Client.coins(12) 5	value	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	source	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	status	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	cut	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	detail	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	leftOut	whole	refused
+SPOIL	Bridge.M6Client.coins(12) 5	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 5	no	evidence	accepted
+SPOIL	Bridge.M6Client.coins(12) 7	source	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	status	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	cut	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	detail	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	leftOut	whole	refused
+SPOIL	Bridge.M6Client.coins(12) 7	noDetail	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	true: nothing	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.coins(12) 7	no	evidence	accepted
+SPOIL	Bridge.M6Client.parity(10) 3	source	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	status	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	cut	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	detail	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	leftOut	whole	refused
+SPOIL	Bridge.M6Client.parity(10) 3	noDetail	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	true: lines	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Client.parity(10) 3	no	evidence	accepted
+SPOIL	Bridge.M8Client.sides(3, 2) any	source	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	status	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	true: line	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.sides(2, 3) any	value	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	source	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	status	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	true: line	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.sides(2, 3) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	source	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	status	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	true: line	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.unreadSide(3, 2) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	status	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.sidesBare(3, 2) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.level(2) any	value	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	source	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	status	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.level(2) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.level(2) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.chain(3, 5) any	value	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	source	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	status	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.chain(3, 5) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.chain(5, 3) any	value	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	source	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	status	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.chain(5, 3) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.tail() any	source	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	status	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	cut	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	detail	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.tail() any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.tail() any	no	evidence	accepted
+SPOIL	Bridge.M8Client.shared(2, 1) any	value	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	source	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	status	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.shared(2, 1) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	value	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	source	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	status	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.sharedTwice(3, 2) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.shared(5, 1) any	source	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	status	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.shared(5, 1) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.shared(100, 10) any	status	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 10) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.threeUp(1) any	value	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	source	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	status	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.threeUp(1) any	no	evidence	accepted
+SPOIL	Bridge.M8Client.sides(3, 2) 1	source	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	status	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	cut	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	detail	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	leftOut	whole	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	true: unread	evidence	refused
+SPOIL	Bridge.M8Client.sides(3, 2) 1	no	evidence	accepted
+SPOIL	Bridge.M8Client.readTwice(4) any	source	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	status	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	noDetail	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	true: nothing	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	true: line	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	true: why	evidence	refused
+SPOIL	Bridge.M8Client.readTwice(4) any	no	evidence	accepted
+SPOIL	Bridge.M7Client.climb(0) 3	source	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	status	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	cut	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	detail	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	leftOut	whole	refused
+SPOIL	Bridge.M7Client.climb(0) 3	noDetail	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	true: lines	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	true: reason	evidence	refused
+SPOIL	Bridge.M7Client.climb(0) 3	no	evidence	accepted
+SPOIL	Bridge.M8Client.shared(100, 90) any	value	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	source	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	status	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	cut	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	detail	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	leftOut	whole	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	true: lines	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	true: no tree	evidence	refused
+SPOIL	Bridge.M8Client.shared(100, 90) any	no	evidence	accepted
+SPOIL	Bridge.M13Client.round3() any	status	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	cut	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	detail	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	leftOut	whole	refused
+SPOIL	Bridge.M13Client.round3() any	noDetail	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	true: nothing	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	true: no tree	evidence	refused
+SPOIL	Bridge.M13Client.round3() any	no	evidence	accepted
+SPOIL	Bridge.M13Client.pinned() 1	status	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	cut	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	detail	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	leftOut	whole	refused
+SPOIL	Bridge.M13Client.pinned() 1	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	true: no tree	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 1	no	evidence	accepted
+SPOIL	Bridge.M13Client.round3H() any	source	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	status	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	cut	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	detail	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	leftOut	whole	refused
+SPOIL	Bridge.M13Client.round3H() any	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	true: no tree	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	true: why	evidence	refused
+SPOIL	Bridge.M13Client.round3H() any	no	evidence	accepted
+SPOIL	Bridge.M13Client.control() any	source	evidence	refused
+SPOIL	Bridge.M13Client.control() any	status	evidence	refused
+SPOIL	Bridge.M13Client.control() any	cut	evidence	refused
+SPOIL	Bridge.M13Client.control() any	detail	evidence	refused
+SPOIL	Bridge.M13Client.control() any	leftOut	whole	refused
+SPOIL	Bridge.M13Client.control() any	noDetail	evidence	refused
+SPOIL	Bridge.M13Client.control() any	true: nothing	evidence	refused
+SPOIL	Bridge.M13Client.control() any	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.control() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.control() any	true: why	evidence	refused
+SPOIL	Bridge.M13Client.control() any	no	evidence	accepted
+SPOIL	Bridge.M13Client.halves() any	status	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	cut	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	detail	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	leftOut	whole	refused
+SPOIL	Bridge.M13Client.halves() any	noDetail	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	true: nothing	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	true: no tree	evidence	refused
+SPOIL	Bridge.M13Client.halves() any	no	evidence	accepted
+SPOIL	Bridge.M13Client.pinned() 0	value	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	source	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	status	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	cut	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	detail	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	leftOut	whole	refused
+SPOIL	Bridge.M13Client.pinned() 0	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	true: no tree	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M13Client.pinned() 0	no	evidence	accepted
+SPOIL	Bridge.M1Tests.nb(4) 4	value	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	source	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	status	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	cut	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	detail	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	leftOut	whole	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	true: lines	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M1Tests.nb(4) 4	no	evidence	accepted
+SPOIL	Bridge.M2Client.between'(1, 3) 4	source	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	status	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	cut	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	detail	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	noDetail	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	true: nothing	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between'(1, 3) 4	no	evidence	accepted
+SPOIL	Bridge.M2Client.between'(2, 2) 1	source	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	status	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	cut	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	detail	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	leftOut	whole	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	noDetail	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	true: lines	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M2Client.between'(2, 2) 1	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	value	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 4	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	value	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(2, 4) 6	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	value	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) any	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	noDetail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 2	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	noDetail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 5	no	evidence	accepted
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	source	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	status	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	cut	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	detail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	leftOut	whole	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	noDetail	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	true: nothing	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	true: lines	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	true: no tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Client.plusLo(3, 3) 7	no	evidence	accepted
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	source	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	status	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	cut	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	detail	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	leftOut	whole	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	noDetail	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	true: lines	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Tests.plusLoR(2, 4) 2	no	evidence	accepted
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	value	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	source	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	status	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	cut	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	detail	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	leftOut	whole	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	true: lines	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) any	no	evidence	accepted
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	source	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	status	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	cut	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	detail	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	leftOut	whole	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	noDetail	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	true: lines	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 3	no	evidence	accepted
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	value	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	source	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	status	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	cut	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	detail	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	leftOut	whole	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	true: lines	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Tests.retLo(2, 4) 2	no	evidence	accepted
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	status	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	cut	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	detail	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	leftOut	whole	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	noDetail	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	true: nothing	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	true: lines	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M4Tests.maxLo(2, 4) 1	no	evidence	accepted
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	value	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	source	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	status	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	cut	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	detail	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	leftOut	whole	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	true: lines	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	true: no tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Tests.sum2U(2, 3) 6	no	evidence	accepted
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	status	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	cut	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	detail	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	leftOut	whole	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	noDetail	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	true: lines	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M6Tests.twiceOnce(2) 5	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	source	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 1) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	value	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	source	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(5, 1, 4) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.nested(2, 1) any	source	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	status	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 1) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.nested(2, 2) any	value	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	source	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	status	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.nested(2, 2) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.evens(1) any	source	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	status	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.evens(1) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	true: why	evidence	refused
+SPOIL	Bridge.M9Client.evens(1) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.nested(13, 12) any	status	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.nested(13, 12) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 1, 1) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.upTo() any	value	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	source	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	status	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	cut	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	detail	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.upTo() any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.upTo() any	no	evidence	accepted
+SPOIL	Bridge.M9Client.under(5, 9) any	value	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	source	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	status	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	source	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	status	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	cut	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	detail	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	leftOut	whole	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	true: unread	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 2	no	evidence	accepted
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	value	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	source	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	status	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	cut	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	detail	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	leftOut	whole	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	true: unread	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 2) 2	no	evidence	accepted
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	value	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	source	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	status	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	cut	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	detail	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	leftOut	whole	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	true: unread	evidence	refused
+SPOIL	Bridge.M9Client.underOr(5, 7) 3	no	evidence	accepted
+SPOIL	Bridge.M11Client.odd() any	status	whole	refused
+SPOIL	Bridge.M11Client.odd() any	cut	whole	refused
+SPOIL	Bridge.M11Client.odd() any	detail	whole	refused
+SPOIL	Bridge.M11Client.odd() any	leftOut	whole	refused
+SPOIL	Bridge.M11Client.odd() any	noDetail	whole	refused
+SPOIL	Bridge.M11Client.odd() any	noLeftOut	evidence	refused
+SPOIL	Bridge.M11Client.odd() any	true: nothing	whole	refused
+SPOIL	Bridge.M11Client.odd() any	true: lines	whole	refused
+SPOIL	Bridge.M11Client.odd() any	true: no cycle	whole	refused
+SPOIL	Bridge.M11Client.odd() any	true: no tree	whole	refused
+SPOIL	Bridge.M11Client.odd() any	no	whole	accepted
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	status	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	true: tree	evidence	refused
+SPOIL	Bridge.M9Client.partBare(5, 1, 1) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.evens(6) any	source	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	status	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.evens(6) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	true: why	evidence	refused
+SPOIL	Bridge.M9Client.evens(6) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.chase() any	source	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	status	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	cut	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	detail	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.chase() any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	true: why	evidence	refused
+SPOIL	Bridge.M9Client.chase() any	no	evidence	accepted
+SPOIL	Bridge.M9Client.under(5, 9) 2	source	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	status	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	cut	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	detail	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	leftOut	whole	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 2	no	evidence	accepted
+SPOIL	Bridge.M9Client.under(5, 9) 3	value	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	source	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	status	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	cut	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	detail	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	leftOut	whole	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.under(5, 9) 3	no	evidence	accepted
+SPOIL	Bridge.M9Client.upTo() 2	source	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	status	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	cut	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	detail	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	leftOut	whole	refused
+SPOIL	Bridge.M9Client.upTo() 2	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.upTo() 2	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(⊥) any	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	true: why	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) any	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(⊥) 0	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	true: reason	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	true: unread	evidence	refused
+SPOIL	Bridge.M1Client.bounded(⊥) 0	no	evidence	accepted
+SPOIL	Bridge.M1Client.bounded(4) 4	source	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	status	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	cut	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	detail	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	leftOut	whole	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	true: lines	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	true: reason	evidence	refused
+SPOIL	Bridge.M1Client.bounded(4) 4	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	value	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	source	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(64, 100, 100) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	value	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	source	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 200) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	value	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	source	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 200, 10) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	value	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	source	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 60, 60) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(1000, 499, 499) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	status	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	cut	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	detail	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	leftOut	whole	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	noDetail	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	true: nothing	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.part(100, 10, 10) any	no	evidence	accepted
+SPOIL	Bridge.M10Client.grow() any	source	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	status	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	cut	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	detail	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	leftOut	whole	refused
+SPOIL	Bridge.M10Client.grow() any	noDetail	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	true: nothing	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	true: lines	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	true: no tree	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	true: why	evidence	refused
+SPOIL	Bridge.M10Client.grow() any	no	evidence	accepted
+SPOIL	Bridge.M10Client.later(1) any	source	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	status	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	cut	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	detail	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	leftOut	whole	refused
+SPOIL	Bridge.M10Client.later(1) any	noDetail	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	true: nothing	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	true: lines	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	true: why	evidence	refused
+SPOIL	Bridge.M10Client.later(1) any	no	evidence	accepted
+SPOIL	Bridge.M9Client.under(100, 200) 60	value	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	source	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	status	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	cut	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	detail	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	leftOut	whole	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 60	no	evidence	accepted
+SPOIL	Bridge.M9Client.under(100, 200) 49	status	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	cut	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	detail	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	leftOut	whole	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	true: lines	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	true: no cycle	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	true: no tree	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	true: no value tree	evidence	refused
+SPOIL	Bridge.M9Client.under(100, 200) 49	no	evidence	accepted
+SPOIL	Bridge.M15Client.pinnedCap() 5	source	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	status	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	cut	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	detail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	leftOut	whole	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	noDetail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	true: nothing	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedCap() 5	no	evidence	accepted
+SPOIL	Bridge.M15Client.pinnedOff() 1	status	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	cut	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	detail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	leftOut	whole	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedOff() 1	no	evidence	accepted
+SPOIL	Bridge.M15Client.chased() 1	status	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	cut	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	detail	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	leftOut	whole	refused
+SPOIL	Bridge.M15Client.chased() 1	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.chased() 1	no	evidence	accepted
+SPOIL	Bridge.M15Client.pinned2() 1	value	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	source	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	status	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	cut	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	detail	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	leftOut	whole	refused
+SPOIL	Bridge.M15Client.pinned2() 1	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.pinned2() 1	no	evidence	accepted
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	status	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	cut	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	detail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	leftOut	whole	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(1) 1	no	evidence	accepted
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	value	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	source	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	status	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	cut	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	detail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	leftOut	whole	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedBy(2) 1	no	evidence	accepted
+SPOIL	Bridge.M15Client.pinnedSum() 1	status	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	cut	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	detail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	leftOut	whole	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	noDetail	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	true: nothing	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	true: lines	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	true: no cycle	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	true: no tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	true: no value tree	evidence	refused
+SPOIL	Bridge.M15Client.pinnedSum() 1	no	evidence	accepted
+SPOIL	Bridge.M13Client.round3H() 5	source	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	status	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	cut	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	detail	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	leftOut	whole	refused
+SPOIL	Bridge.M13Client.round3H() 5	true: lines	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	true: no tree	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	true: unread	evidence	refused
+SPOIL	Bridge.M13Client.round3H() 5	no	evidence	accepted
+SPOIL	Bridge.M21Client.priced(2, 3) 3	status	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	cut	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	detail	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	leftOut	whole	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	true: lines	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M21Client.priced(2, 3) 3	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(0, 3) any	value	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) any	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(0, 3) 0	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(1, 3) any	value	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) any	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	noDetail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(1, 3) 5	no	evidence	accepted
+SPOIL	Bridge.M3Client.shifted(3, 1) any	source	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	status	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	true: why	evidence	refused
+SPOIL	Bridge.M3Client.shifted(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) any	value	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) any	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) any	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) 0	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	noDetail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	true: nothing	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 0	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) 3	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	noDetail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 3	no	evidence	accepted
+SPOIL	Bridge.M5Client.sum2(2) 4	value	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	source	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	status	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	cut	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	detail	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	leftOut	whole	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	true: lines	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	true: no cycle	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	true: no tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	true: no value tree	evidence	refused
+SPOIL	Bridge.M5Client.sum2(2) 4	no	evidence	accepted
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	value	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	true: lines	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.maxF(9, 3) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	value	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	true: lines	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 9) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.maxF(3, 3) any	value	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	source	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	status	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	cut	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	detail	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	leftOut	whole	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	true: lines	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	true: why	evidence	refused
+SPOIL	Bridge.M7Max.maxF(3, 3) any	no	evidence	accepted
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(3, 9) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	value	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	true: lines	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.exchanged(9, 9) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.oneList(3, 9) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	value	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	source	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	status	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	cut	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	detail	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	leftOut	whole	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	true: lines	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.oneList(9, 9) 5	no	evidence	accepted
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	value	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	source	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	status	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	cut	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	detail	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	leftOut	whole	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	true: lines	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.twiceChosen(1) 3	no	evidence	accepted
+SPOIL	Bridge.M7Max.once(1) 3	source	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	status	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	cut	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	detail	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	leftOut	whole	refused
+SPOIL	Bridge.M7Max.once(1) 3	noDetail	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	true: nothing	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	true: no tree	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	true: unread	evidence	refused
+SPOIL	Bridge.M7Max.once(1) 3	no	evidence	accepted
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	source	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	status	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	cut	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	detail	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	leftOut	whole	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	true: lines	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	true: no cycle	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	true: no tree	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	true: no value tree	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	true: unread	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	no	evidence	accepted
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	status	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	cut	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	detail	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	leftOut	whole	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	noDetail	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	true: nothing	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	true: lines	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	true: no cycle	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	true: no tree	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	true: no value tree	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	true: reason	evidence	refused
+SPOIL	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	no	evidence	accepted
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	source	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	status	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	cut	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	detail	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	leftOut	whole	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	true: lines	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	true: no cycle	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	true: no tree	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	true: why	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(3, 1) any	no	evidence	accepted
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	status	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	cut	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	detail	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	leftOut	whole	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	true: lines	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	true: no tree	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	true: reason	evidence	refused
+SPOIL	Bridge.R4Tests.twoPub(1, 3) 2	no	evidence	accepted
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	source	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	status	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	cut	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	detail	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	leftOut	whole	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	noDetail	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	true: nothing	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	true: lines	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	true: no tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 2	no	evidence	accepted
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	source	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	status	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	cut	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	detail	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	leftOut	whole	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	true: lines	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	true: no cycle	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	true: no tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	true: no value tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 3	no	evidence	accepted
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	source	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	status	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	cut	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	detail	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	leftOut	whole	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	true: lines	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	true: no cycle	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	true: no tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	true: no value tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	true: reason	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(3, 1) 2	no	evidence	accepted
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	value	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	source	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	status	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	cut	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	detail	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	leftOut	whole	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	true: lines	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	true: no cycle	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	true: no tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	true: no value tree	evidence	refused
+SPOIL	Bridge.R4Tests.mutLo(1, 3) 1	no	evidence	accepted
