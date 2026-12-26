@@ -6,6 +6,10 @@
 
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
 
+**Current Lean dispatch** · [Review after #867](REVIEW-LEAN-AFTER-867.md) · [Twenty-one briefs](TASK-LEAN-AFTER-867.md) · [Current checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-867)
+
+M95–101 and REP71–77 start independently from #926. Prioritise M95, M96, M98, REP71, REP72 and REP75. Release M102–105 and REP78–80 only after their named landings. This supersedes older Lean start lists below. Preserve existing owners including M82.
+
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Update the [Lean handover](HANDOVER-LEAN.md) in every Lean review PR. Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-754) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
