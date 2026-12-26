@@ -217,7 +217,7 @@ For the Agda study, classify each audited project module by its role. The verifi
 
 Apply the policy at each importing module, even when auditing an executable root. No core definition, source semantics, search theorem or certificate may depend directly or indirectly on support. Keep proofs of core behaviour in the core. A support program calling that function has its own obligations for what it asks the function to evaluate and what it reports.
 
-Both classes retain safe, Cubical-compatible checking, fatal warnings and the controls on imports, postulates and replacement code. Keep foreign I/O entry points, provisional Cubical experiments and adverse fixtures separately inventoried outside both classes. Neither class may import them. Changes to either builtin list require explicit review.
+Both classes retain safe, Cubical-compatible checking, fatal warnings and the controls on imports, postulates and replacement code. Keep foreign I/O entry points, provisional Cubical experiments and adverse fixtures separately inventoried outside both classes. Neither class may import them. Changes to either builtin list require explicit review. An audited module of either class declares no primitive and binds no builtin itself: otherwise it could take, say, `primForce` without importing `Agda.Builtin.Strict` ([CAF8](reports/REPORT-CAF8.md), section 8).
 
 [CA10F.Program](../agda/clients/CA10F/Program.agda) uses `primForce` to evaluate the count and sum while consuming answers. [CA10J.Program](../agda/clients/CA10J/Program.agda) uses that consumer. Accept both as executable support. Prefer narrow imports such as `using (primForce)`. The builtin forces weak head normal form. Forcing a pair alone does not force both fields.
 

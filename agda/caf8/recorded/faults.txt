@@ -1,0 +1,44 @@
+ok      exit 0  as it is: gate: passed
+ok      exit 0  the results in the other order: gate: passed
+ok      exit 2  a root missing from the plan: the plan isn't the one that this checkout has
+ok      exit 2  a root in both shares: the plan isn't the one that this checkout has
+ok      exit 2  a root moved to the other job: the plan isn't the one that this checkout has
+ok      exit 2  a root with another class: the plan isn't the one that this checkout has
+ok      exit 2  no plan: there is no plan nowhere.json
+ok      exit 2  another base: the plan isn't the one that this checkout has
+ok      exit 2  one result is missing: there is no evidence nowhere.json
+ok      exit 2  one result alone: the results are those of the jobs [1]
+ok      exit 2  the same result twice: the results are those of the jobs [1, 1]
+ok      exit 2  a third result: the results are those of the jobs [1, 2, 2]
+ok      exit 2  a result under the other job's number: the evidence is about other roots than those asked for
+ok      exit 2  a root missing from a result: the evidence is about other roots than those asked for
+ok      exit 2  the other job's root in a result too: the evidence is about other roots than those asked for
+ok      exit 2  a module missing from a result: the evidence isn't closed
+ok      exit 2  a shared module with fewer imports in one result: the jobs disagree about Kics.Base
+ok      exit 2  a shared module that breaks a rule in one result only: the jobs disagree about Kics.Base
+ok      exit 2  the collector failed in one job: job 2: the collector of evidence ended with exit code 137
+ok      exit 2  the collector's output is cut: job 2: the evidence isn't whole
+ok      exit 2  a file cut after 0%, without its end: isn't whole
+ok      exit 2  a file cut after 50%, without its end: isn't whole
+ok      exit 2  a file cut after 100%, without its end: isn't a file of the form
+ok      exit 2  another toolchain: the jobs had different toolchains
+ok      exit 2  made for another plan: job 2 worked on another plan
+ok      exit 2  made from another tree: job 2 read another commit
+ok      exit -9  a job is killed: it leaves no result
+ok      exit 2  the verdict after that: there is no evidence late.json
+ok      exit 0  interfaces lie in the checkout: the same result, byte for byte
+ok      exit 2  a job on changed files: aren't those of the commit
+ok      exit 2  the verdict on changed files: aren't those of the commit
+ok      exit 2  a job on another commit than the plan's: the plan is for commit
+ok      exit 2  the plan and the results of the commit before: the plan isn't the one that this checkout has
+ok      exit 2  the results of the commit before, with the new plan: job 1 worked on another plan
+ok      exit 2  the same, and they claim the new plan: job 1 read another commit
+ok      exit 2  the inventory changed after the plan: the plan isn't the one that this checkout has
+ok      exit 2  and the gate's own finding about that change is still there: to 'support-root | --safe --cubical-compatible', and no line that this change adds
+ok      exit 0  all green: jobs and verdict succeeded: all green
+ok      exit 1  all green: the verdict ended as failure: agda-verdict: failure, must be success
+ok      exit 1  all green: the verdict ended as cancelled: agda-verdict: cancelled, must be success
+ok      exit 1  all green: the verdict ended as skipped: agda-verdict: skipped, must be success
+ok      exit 1  all green: there is no verdict: unexpected jobs
+ok      exit 1  all green: a job was lost, whatever the verdict says: agda: cancelled, must be success
+43 of 43 as expected

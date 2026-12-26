@@ -1,0 +1,6 @@
+# Step REP45 (doc/TASK-LEAN-AFTER-692.md): which orders five shared fields need.
+Cleap/Bridge/REP45Link.lean
+Cleap/Bridge/REP45Mixed.lean
+Cleap/Bridge/REP45Model.lean
+Cleap/Bridge/REP45Need.lean
+Cleap/Tests/REP45Five.lean

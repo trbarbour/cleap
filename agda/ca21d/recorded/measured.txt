@@ -1,0 +1,26 @@
+load | client | median ms (least to most) | allocated MB | most live MB
+N + 1, with N = 32781 transitions, up to 1 calls | goes on | 12.2 (11.3 to 13.1) | 14.2 | 3.62
+N + 1, with N = 32781 transitions, up to 1 calls | a copy of CA20J's `resume` | 13.0 (12.4 to 16.4) | 13.2 | 3.60
+N + 1, with N = 32781 transitions, up to 1 calls | goes on, answers put in order at each pause | 12.4 (12.3 to 13.1) | 14.2 | 3.62
+N + 1, with N = 32781 transitions, up to 1 calls | begins again | 13.9 (13.7 to 14.4) | 14.2 | 4.16
+N + 1, with N = 32781 transitions, up to 10 calls | goes on | 13.0 (12.1 to 35.4) | 14.2 | 3.62
+N + 1, with N = 32781 transitions, up to 10 calls | a copy of CA20J's `resume` | 13.3 (11.7 to 16.9) | 13.2 | 3.60
+N + 1, with N = 32781 transitions, up to 10 calls | goes on, answers put in order at each pause | 13.1 (12.6 to 17.6) | 14.2 | 3.62
+N + 1, with N = 32781 transitions, up to 10 calls | begins again | 51.4 (50.6 to 68.4) | 70.7 | 4.09
+N + 1, with N = 32781 transitions, up to 100 calls | goes on | 11.4 (11.1 to 13.0) | 14.3 | 3.61
+N + 1, with N = 32781 transitions, up to 100 calls | goes on, answers put in order at each pause | 12.8 (11.2 to 13.1) | 14.3 | 3.61
+N + 1, with N = 32781 transitions, up to 1000 calls | goes on | 13.1 (12.2 to 13.8) | 14.6 | 3.67
+N + 1, with N = 32781 transitions, up to 1000 calls | goes on, answers put in order at each pause | 12.9 (12.3 to 15.5) | 14.7 | 3.70
+the same with N, answers printed, up to 1 calls | goes on | 39.7 (38.0 to 48.1) | 558.1 | 3.62
+the same with N, answers printed, up to 1 calls | goes on, answers put in order at each pause | 39.7 (38.1 to 42.4) | 558.1 | 3.62
+the same with N, answers printed, up to 1000 calls | goes on | 39.8 (39.3 to 42.7) | 558.4 | 3.67
+the same with N, answers printed, up to 1000 calls | goes on, answers put in order at each pause | 75.3 (73.8 to 98.7) | 753.9 | 3.70
+an overrun of 10 digits | goes on | 12.3 (11.9 to 13.7) | 14.2 | 3.62
+an overrun of 10 digits | takes one from the number each time | 13.2 (11.7 to 14.2) | 15.6 | 3.65
+an overrun of 10 digits | only reads the number | 3.2 (3.2 to 3.4) | 0.1 | 0.05
+an overrun of 1000 digits | goes on | 12.9 (12.6 to 13.3) | 14.8 | 3.68
+an overrun of 1000 digits | takes one from the number each time | 17.3 (16.6 to 17.5) | 30.3 | 3.70
+an overrun of 1000 digits | only reads the number | 3.8 (3.8 to 4.2) | 0.6 | 0.13
+an overrun of 10000 digits | goes on | 20.9 (20.7 to 21.3) | 38.3 | 3.68
+an overrun of 10000 digits | takes one from the number each time | 38.1 (37.3 to 38.4) | 176.2 | 3.72
+an overrun of 10000 digits | only reads the number | 12.9 (12.6 to 13.1) | 24.1 | 0.88

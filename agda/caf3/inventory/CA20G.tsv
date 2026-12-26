@@ -1,0 +1,4 @@
+# Step CA20G. ../gate.py explains the kinds.
+core-root	clients/CA20G/Lists.agda	--safe --cubical-compatible
+core-root	clients/CA20G/Tries.agda	--safe --cubical-compatible
+refused	test/refused/CA20G/Opaque.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

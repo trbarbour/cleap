@@ -1,0 +1,4 @@
+clients/CA21D/Checking.agda
+clients/CA21D/Reading.agda
+clients/CA21D/Right.agda
+clients/CA21D/Controls.agda

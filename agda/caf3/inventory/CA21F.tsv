@@ -1,0 +1,6 @@
+# Step CA21F. ../gate.py explains the kinds.
+core-root	clients/CA21F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21F/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA21F/Paid.agda	--safe --cubical-compatible
+refused	test/refused/CA21F/HiddenByFailure.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21F/LaterFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
