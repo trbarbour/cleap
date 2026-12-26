@@ -1501,13 +1501,16 @@ TOOLCHAIN_FILES: Final = frozenset({"lean-toolchain", "lakefile.toml", "lakefile
 AUDIT_ELSEWHERE: Final = frozenset({   # audit policy outside Audit/ and Cleap/Meta/Audit*
     "Cleap/Bridge/AuditAll.lean", "Cleap/Bridge/AuditEqual.lean", "Cleap/Bridge/AuditGates.lean",
 })
+AUDIT_DATA: Final = frozenset({        # data under the audit's paths (I10 K1), in commits from before step I43
+    "Audit/InventoryExamples.lean",
+})
 AUDIT_CODE_PREFIX: Final = "Cleap/Meta/Audit"   # Cleap/Meta/Audit.lean and the parts split from it (I9)
 
 
 def is_audit_policy(path: str) -> bool:
-    """I10 K1: every `.lean` file under `Audit/` and every `Cleap/Meta/Audit*.lean` is audit policy. The one list there
-    that was data is written by the build since step I43."""
-    if not path.endswith(".lean"):
+    """I10 K1: every `.lean` file under `Audit/` and every `Cleap/Meta/Audit*.lean` is audit policy. The one exception
+    was a generated list; the build writes it since step I43, and a study may still ask about a commit that has it."""
+    if path in AUDIT_DATA or not path.endswith(".lean"):
         return False
     return path.startswith("Audit/") or path.startswith(AUDIT_CODE_PREFIX) or path in AUDIT_ELSEWHERE
 
