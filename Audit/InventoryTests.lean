@@ -1,4 +1,4 @@
-import Audit.Inventory
+import Audit.InventoryAll
 
 /-!
 # Audit.InventoryTests: the import check and the coverage comparison on small trees (step E4)

@@ -116,7 +116,8 @@ def main() -> None:
     for own in ("I25Walk", "I25Binding"):
         (copy / f"Cleap/Tests/{own}.lean").unlink()
         (copy / f"Audit/examples/Cleap.Tests.{own}.entry").unlink()
-    lists = ("CleapTests", "Audit/InventoryExamples", *(f"Cleap/Bridge/{m}" for m in ("AuditAllImports", "E3CompanyV5", "E3CompanyV7")))
+    # The build writes the other lists from the entry files that the copy has (step I43).
+    lists = ("CleapTests", "Cleap/Bridge/E3CompanyV5", "Cleap/Bridge/E3CompanyV7")
     for name in lists:
         listing = copy / f"{name}.lean"
         lines = (ROOT / f"{name}.lean").read_text().splitlines(keepends=True)
