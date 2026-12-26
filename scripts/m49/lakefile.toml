@@ -1,0 +1,16 @@
+# Step M49 (doc/TASK-LEAN-AFTER-654.md): small boxes and then splits with one budget, on step M40's requests, outside the build. `run.sh` says how to use it.
+name = "M49Measure"
+defaultTargets = ["m49"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m49"
+root = "Measure"
