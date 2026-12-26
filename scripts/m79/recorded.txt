@@ -1,0 +1,221 @@
+
+== M49's sets
+  boxes with 20: 3906 requests, 49412 units, 3609 of them to numbers met before (7.3%); complete points tested 2215, refused 0
+  boxes with 200: 3906 requests, 250323 units, 21882 of them to numbers met before (8.7%); complete points tested 2981, refused 0
+  boxes with 2000: 3906 requests, 1423187 units, 81112 of them to numbers met before (5.7%); complete points tested 3328, refused 0
+  3906 requests that step M30 leaves open; no way answers 20 ['neighbours/E:3786-loose0=any', 'neighbours/E:3786-tight0=any', 'neighbours/E:3786-tight3=any', 'neighbours/E:8912-loose5=any']
+  dive: 3850 results, 0 from the boxes, 0 units, 211479 steps, 958.0 ms, in vain 76.7
+    microseconds: median 78.8, 95% 673.7, 99% 4912.2, most 11204.0
+  old-200: 3867 results, 2981 from the boxes, 250323 units, 97524 steps, 624.2 ms, in vain 78.9
+    microseconds: median 16.1, 95% 532.2, 99% 3684.8, most 11129.8
+  new-200: 3868 results, 3040 from the boxes, 236610 units, 90856 steps, 606.7 ms, in vain 79.1; against old-200 -2.8%, gained 1 ['fresh/F:9168=any'], lost 0 [], other numbers 17
+    microseconds: median 17.0, 95% 511.0, 99% 3392.7, most 11338.6
+    difference: quicker 981 of 3906, median 0.5, 95% 29.3, 99% 63.5, most 347.0, least -7501.3
+  new-equal: 3867 results, 2994 from the boxes, 204934 units, 96392 steps, 620.7 ms, in vain 79.0; against old-200 -0.6%, gained 0 [], lost 0 [], other numbers 14
+    microseconds: median 16.6, 95% 514.4, 99% 3721.7, most 11290.1
+    difference: quicker 1470 of 3906, median 0.2, 95% 14.7, 99% 47.8, most 818.0, least -1206.1
+  old-2000: 3881 results, 3328 from the boxes, 1423187 units, 56935 steps, 798.2 ms, in vain 86.4
+    microseconds: median 15.6, 95% 1030.0, 99% 2039.1, most 12188.7
+  new-2000: 3883 results, 3340 from the boxes, 1356928 units, 53880 steps, 827.3 ms, in vain 87.7; against old-2000 +3.6%, gained 2 ['coupled/J:829=any', 'coupled/J:934=any'], lost 0 [], other numbers 4
+    microseconds: median 16.8, 95% 1132.2, 99% 2157.1, most 11806.6
+    difference: quicker 851 of 3906, median 0.7, 95% 67.7, 99% 353.6, most 927.9, least -7206.8
+  old-last: 3886 results, 36 from the boxes, 295506 units, 211471 steps, 1044.3 ms, in vain 154.9
+    microseconds: median 77.5, 95% 677.7, 99% 5897.0, most 15411.3
+  new-last: 3886 results, 36 from the boxes, 280133 units, 211471 steps, 1047.4 ms, in vain 164.0; against old-last +0.3%, gained 0 [], lost 0 [], other numbers 0
+    microseconds: median 77.2, 95% 658.8, 99% 6318.7, most 15736.3
+    difference: quicker 2205 of 3906, median -0.2, 95% 12.4, 99% 37.2, most 3742.5, least -902.4
+  old-alone: 2981 results, 2981 from the boxes, 250323 units, 0 steps, 117.2 ms, in vain 1.5
+    microseconds: median 16.0, 95% 92.1, 99% 123.8, most 170.6
+  new-alone: 3040 results, 3040 from the boxes, 236610 units, 0 steps, 129.6 ms, in vain 1.5; against old-alone +10.5%, gained 59 ['known/E:9395=any', 'permuted/E:5787-unk=any', 'permuted/E:6828-rot=any'], lost 0 [], other numbers 0
+    microseconds: median 16.6, 95% 108.3, 99% 150.7, most 236.5
+    difference: quicker 882 of 3906, median 0.6, 95% 20.5, 99% 48.1, most 102.2, least -58.6
+  equal-alone: 2994 results, 2994 from the boxes, 204934 units, 0 steps, 116.9 ms, in vain 1.3; against old-alone -0.3%, gained 22 ['known/E:9395=any', 'permuted/E:9395-rev=any', 'permuted/E:9395-rot=any'], lost 9 ['neighbours/E:9460-tight0=any', 'neighbours/E:9460-loose1=any', 'neighbours/E:9460-tight4=any'], other numbers 0
+    microseconds: median 16.2, 95% 92.4, 99% 128.6, most 205.2
+    difference: quicker 1641 of 3906, median 0.2, 95% 8.2, 99% 27.9, most 66.3, least -57.0
+
+== M62's sets
+  boxes with 20: 4828 requests, 71322 units, 1923 of them to numbers met before (2.7%); complete points tested 1924, refused 0
+  boxes with 200: 4828 requests, 483950 units, 15561 of them to numbers met before (3.2%); complete points tested 2780, refused 0
+  boxes with 2000: 4828 requests, 3399398 units, 103019 of them to numbers met before (3.0%); complete points tested 3400, refused 0
+  4828 requests that step M30 leaves open; no way answers 39 ['train30/T30-:234=any', 'train30/T30-:1558=any', 'train30/T30-:1672=any', 'train30/T30-:2171=any']
+  dive: 4763 results, 0 from the boxes, 0 units, 313981 steps, 1533.0 ms, in vain 184.9
+    microseconds: median 113.1, 95% 979.7, 99% 5254.9, most 21326.7
+  old-200: 4778 results, 2780 from the boxes, 483950 units, 190791 steps, 1200.7 ms, in vain 186.9
+    microseconds: median 36.5, 95% 835.7, 99% 4874.6, most 22402.1
+  new-200: 4778 results, 2846 from the boxes, 470669 units, 187521 steps, 1218.9 ms, in vain 187.2; against old-200 +1.5%, gained 0 [], lost 0 [], other numbers 38
+    microseconds: median 36.9, 95% 835.4, 99% 4938.2, most 22675.0
+    difference: quicker 911 of 4828, median 1.5, 95% 41.2, 99% 83.7, most 633.5, least -4654.3
+  new-equal: 4777 results, 2785 from the boxes, 398303 units, 191555 steps, 1210.2 ms, in vain 186.1; against old-200 +0.8%, gained 0 [], lost 1 ['equation/Q:806=any'], other numbers 60
+    microseconds: median 36.2, 95% 839.6, 99% 4846.4, most 22222.4
+    difference: quicker 1688 of 4828, median 0.7, 95% 27.9, 99% 98.2, most 4392.9, least -4673.4
+  old-2000: 4782 results, 3400 from the boxes, 3399398 units, 146847 steps, 1861.1 ms, in vain 206.0
+    microseconds: median 35.3, 95% 1338.1, 99% 5295.6, most 23523.7
+  new-2000: 4783 results, 3455 from the boxes, 3267806 units, 142025 steps, 1940.1 ms, in vain 207.8; against old-2000 +4.2%, gained 1 ['equation/Q:1651=any'], lost 0 [], other numbers 32
+    microseconds: median 36.6, 95% 1456.7, 99% 5167.6, most 23616.4
+    difference: quicker 984 of 4828, median 1.6, 95% 190.4, 99% 423.0, most 1750.7, least -6408.6
+  old-last: 4789 results, 27 from the boxes, 746715 units, 313750 steps, 1740.2 ms, in vain 386.2
+    microseconds: median 110.6, 95% 1007.0, 99% 6539.8, most 32279.8
+  new-last: 4789 results, 27 from the boxes, 669384 units, 313750 steps, 1735.2 ms, in vain 384.7; against old-last -0.3%, gained 0 [], lost 0 [], other numbers 0
+    microseconds: median 110.1, 95% 1000.9, 99% 6626.4, most 35428.1
+    difference: quicker 2632 of 4828, median -0.2, 95% 16.9, 99% 69.6, most 3196.8, least -8801.8
+  old-alone: 2780 results, 2780 from the boxes, 483950 units, 0 steps, 197.1 ms, in vain 2.9
+    microseconds: median 35.5, 95% 98.5, 99% 133.8, most 221.4
+  new-alone: 2846 results, 2846 from the boxes, 470669 units, 0 steps, 227.2 ms, in vain 3.2; against old-alone +15.3%, gained 66 ['train30/T30-:389=any', 'train30/T30-:390=any', 'train30/T30-:1088=any'], lost 0 [], other numbers 0
+    microseconds: median 36.0, 95% 119.8, 99% 169.5, most 369.5
+    difference: quicker 584 of 4828, median 1.6, 95% 35.6, 99% 60.4, most 162.5, least -83.6
+  equal-alone: 2785 results, 2785 from the boxes, 398303 units, 0 steps, 200.7 ms, in vain 2.8; against old-alone +1.9%, gained 45 ['train30/T30-:389=any', 'train30/T30-:1178=any', 'train30/T30-:1492=any'], lost 40 ['train100/T100-:82=any', 'train100/T100-:679=any', 'train100/T100-:790=any'], other numbers 0
+    microseconds: median 34.5, 95% 102.3, 99% 143.0, most 281.0
+    difference: quicker 1852 of 4828, median 0.5, 95% 20.3, 99% 37.8, most 73.5, least -82.2
+
+== close
+  boxes with 20: 846 requests, 11004 units, 615 of them to numbers met before (5.6%); complete points tested 473, refused 0
+  boxes with 200: 846 requests, 49078 units, 3941 of them to numbers met before (8.0%); complete points tested 681, refused 0
+  boxes with 2000: 846 requests, 220781 units, 19590 of them to numbers met before (8.9%); complete points tested 776, refused 0
+  846 requests that step M30 leaves open; no way answers 1 ['close/Cb:2695=any']
+  dive: 840 results, 0 from the boxes, 0 units, 43528 steps, 224.3 ms, in vain 8.6
+  old-200: 841 results, 681 from the boxes, 49078 units, 19030 steps, 144.5 ms, in vain 8.4
+  new-200: 841 results, 691 from the boxes, 46687 units, 18514 steps, 147.4 ms, in vain 8.1; against old-200 +2.0%, gained 0 [], lost 0 [], other numbers 5
+  new-equal: 841 results, 683 from the boxes, 40953 units, 18969 steps, 145.0 ms, in vain 8.7; against old-200 +0.4%, gained 0 [], lost 0 [], other numbers 2
+  old-2000: 843 results, 776 from the boxes, 220781 units, 11037 steps, 160.5 ms, in vain 9.1
+  new-2000: 843 results, 784 from the boxes, 202728 units, 10628 steps, 162.4 ms, in vain 9.1; against old-2000 +1.2%, gained 0 [], lost 0 [], other numbers 6
+  old-last: 845 results, 5 from the boxes, 26869 units, 43528 steps, 234.2 ms, in vain 15.7
+  new-last: 845 results, 5 from the boxes, 26267 units, 43528 steps, 236.4 ms, in vain 15.6; against old-last +0.9%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 681 results, 681 from the boxes, 49078 units, 0 steps, 27.1 ms, in vain 0.1
+  new-alone: 691 results, 691 from the boxes, 46687 units, 0 steps, 29.6 ms, in vain 0.2; against old-alone +9.3%, gained 10 ['close/Ca:359=any', 'close/Ca:720=any', 'close/Ca:778=any'], lost 0 [], other numbers 0
+  equal-alone: 683 results, 683 from the boxes, 40953 units, 0 steps, 26.9 ms, in vain 0.1; against old-alone -0.9%, gained 4 ['close/Ca:2233=any', 'close/Ca:2729=any', 'close/Cb:1030=any'], lost 2 ['close/Ca:1462=any', 'close/Cb:775=any'], other numbers 0
+
+== between
+  boxes with 20: 943 requests, 14758 units, 150 of them to numbers met before (1.0%); complete points tested 288, refused 0
+  boxes with 200: 943 requests, 112433 units, 1721 of them to numbers met before (1.5%); complete points tested 448, refused 0
+  boxes with 2000: 943 requests, 810673 units, 18895 of them to numbers met before (2.3%); complete points tested 604, refused 0
+  943 requests that step M30 leaves open; no way answers 3 ['between/Ma:92=any', 'between/Ma:2628=any', 'between/Mb:325=any']
+  dive: 940 results, 0 from the boxes, 0 units, 43742 steps, 164.2 ms, in vain 16.7
+  old-200: 940 results, 448 from the boxes, 112433 units, 31712 steps, 158.0 ms, in vain 16.1
+  new-200: 940 results, 459 from the boxes, 110393 units, 31367 steps, 163.4 ms, in vain 16.5; against old-200 +3.5%, gained 0 [], lost 0 [], other numbers 7
+  new-equal: 940 results, 450 from the boxes, 92806 units, 31645 steps, 159.4 ms, in vain 16.4; against old-200 +0.9%, gained 0 [], lost 0 [], other numbers 13
+  old-2000: 940 results, 604 from the boxes, 810673 units, 26212 steps, 310.1 ms, in vain 17.7
+  new-2000: 940 results, 617 from the boxes, 786179 units, 25787 steps, 328.3 ms, in vain 17.6; against old-2000 +5.9%, gained 0 [], lost 0 [], other numbers 7
+  old-last: 940 results, 0 from the boxes, 45840 units, 43742 steps, 172.1 ms, in vain 26.5
+  new-last: 940 results, 0 from the boxes, 45840 units, 43742 steps, 169.5 ms, in vain 24.6; against old-last -1.5%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 448 results, 448 from the boxes, 112433 units, 0 steps, 36.3 ms, in vain 0.2
+  new-alone: 459 results, 459 from the boxes, 110393 units, 0 steps, 42.2 ms, in vain 0.2; against old-alone +16.2%, gained 11 ['between/Ma:394=any', 'between/Ma:1005=any', 'between/Ma:1353=any'], lost 0 [], other numbers 0
+  equal-alone: 450 results, 450 from the boxes, 92806 units, 0 steps, 37.0 ms, in vain 0.2; against old-alone +1.8%, gained 9 ['between/Ma:394=any', 'between/Ma:1005=any', 'between/Ma:1353=any'], lost 7 ['between/Ma:296=any', 'between/Ma:703=any', 'between/Ma:801=any'], other numbers 0
+
+== remote
+  boxes with 20: 657 requests, 10306 units, 29 of them to numbers met before (0.3%); complete points tested 181, refused 0
+  boxes with 200: 657 requests, 91556 units, 343 of them to numbers met before (0.4%); complete points tested 223, refused 0
+  boxes with 2000: 657 requests, 818528 units, 3325 of them to numbers met before (0.4%); complete points tested 266, refused 0
+  657 requests that step M30 leaves open; no way answers 3 ['remote/Ra:237=any', 'remote/Ra:284=any', 'remote/Rb:467=any']
+  dive: 654 results, 0 from the boxes, 0 units, 33997 steps, 232.5 ms, in vain 19.5
+  old-200: 654 results, 223 from the boxes, 91556 units, 28836 steps, 233.5 ms, in vain 19.8
+  new-200: 654 results, 224 from the boxes, 91429 units, 28801 steps, 240.2 ms, in vain 20.6; against old-200 +2.9%, gained 0 [], lost 0 [], other numbers 0
+  new-equal: 654 results, 217 from the boxes, 75684 units, 28961 steps, 238.5 ms, in vain 19.9; against old-200 +2.1%, gained 0 [], lost 0 [], other numbers 7
+  old-2000: 654 results, 266 from the boxes, 818528 units, 27769 steps, 422.4 ms, in vain 22.2
+  new-2000: 654 results, 267 from the boxes, 815516 units, 27764 steps, 456.7 ms, in vain 22.0; against old-2000 +8.1%, gained 0 [], lost 0 [], other numbers 1
+  old-last: 654 results, 0 from the boxes, 43650 units, 33997 steps, 244.3 ms, in vain 34.0
+  new-last: 654 results, 0 from the boxes, 43650 units, 33997 steps, 243.6 ms, in vain 35.3; against old-last -0.3%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 223 results, 223 from the boxes, 91556 units, 0 steps, 39.0 ms, in vain 0.3
+  new-alone: 224 results, 224 from the boxes, 91429 units, 0 steps, 46.5 ms, in vain 0.4; against old-alone +19.1%, gained 1 ['remote/Ra:1744=any'], lost 0 [], other numbers 0
+  equal-alone: 217 results, 217 from the boxes, 75684 units, 0 steps, 40.5 ms, in vain 0.3; against old-alone +3.8%, gained 1 ['remote/Ra:1744=any'], lost 7 ['remote/Ra:67=any', 'remote/Ra:238=any', 'remote/Ra:753=any'], other numbers 0
+
+== more
+  boxes with 20: 958 requests, 17032 units, 276 of them to numbers met before (1.6%); complete points tested 207, refused 0
+  boxes with 200: 958 requests, 125493 units, 2136 of them to numbers met before (1.7%); complete points tested 425, refused 0
+  boxes with 2000: 958 requests, 833257 units, 18384 of them to numbers met before (2.2%); complete points tested 634, refused 0
+  958 requests that step M30 leaves open; no way answers 20 ['more/O:83=any', 'more/O:485=any', 'more/O:556=any', 'more/O:627=any']
+  dive: 934 results, 0 from the boxes, 0 units, 132715 steps, 1021.5 ms, in vain 241.5
+  old-200: 935 results, 425 from the boxes, 125493 units, 99138 steps, 858.5 ms, in vain 238.9
+  new-200: 935 results, 431 from the boxes, 124573 units, 98796 steps, 864.1 ms, in vain 235.3; against old-200 +0.7%, gained 0 [], lost 0 [], other numbers 6
+  new-equal: 935 results, 415 from the boxes, 105316 units, 100127 steps, 857.4 ms, in vain 233.6; against old-200 -0.1%, gained 0 [], lost 0 [], other numbers 13
+  old-2000: 938 results, 634 from the boxes, 833257 units, 74130 steps, 976.2 ms, in vain 251.6
+  new-2000: 938 results, 639 from the boxes, 817774 units, 72882 steps, 1019.9 ms, in vain 255.8; against old-2000 +4.5%, gained 0 [], lost 0 [], other numbers 3
+  old-last: 937 results, 4 from the boxes, 272713 units, 132129 steps, 1118.6 ms, in vain 342.4
+  new-last: 937 results, 4 from the boxes, 248237 units, 132129 steps, 1113.6 ms, in vain 338.4; against old-last -0.4%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 425 results, 425 from the boxes, 125493 units, 0 steps, 78.9 ms, in vain 2.7
+  new-alone: 431 results, 431 from the boxes, 124573 units, 0 steps, 89.8 ms, in vain 3.0; against old-alone +13.8%, gained 6 ['more/O:620=any', 'more/O:1077=any', 'more/O:1230=any'], lost 0 [], other numbers 0
+  equal-alone: 415 results, 415 from the boxes, 105316 units, 0 steps, 78.5 ms, in vain 2.5; against old-alone -0.6%, gained 2 ['more/O:620=any', 'more/O:1529=any'], lost 12 ['more/O:130=any', 'more/O:164=any', 'more/O:384=any'], other numbers 0
+
+== large
+  boxes with 20: 784 requests, 9639 units, 569 of them to numbers met before (5.9%); complete points tested 465, refused 0
+  boxes with 200: 784 requests, 43251 units, 4495 of them to numbers met before (10.4%); complete points tested 643, refused 0
+  boxes with 2000: 784 requests, 197931 units, 28385 of them to numbers met before (14.3%); complete points tested 716, refused 0
+  784 requests that step M30 leaves open; no way answers 16 ['large/L:13=any', 'large/L:164=any', 'large/L:209=any', 'large/L:379=any']
+  dive: 759 results, 0 from the boxes, 0 units, 76360 steps, 393.4 ms, in vain 66.5
+  old-200: 762 results, 643 from the boxes, 43251 units, 37340 steps, 237.0 ms, in vain 67.3
+  new-200: 763 results, 657 from the boxes, 39798 units, 33950 steps, 222.1 ms, in vain 69.1; against old-200 -6.3%, gained 1 ['large/L:506=any'], lost 0 [], other numbers 8
+  new-equal: 762 results, 647 from the boxes, 35050 units, 36874 steps, 234.4 ms, in vain 68.8; against old-200 -1.1%, gained 0 [], lost 0 [], other numbers 5
+  old-2000: 765 results, 716 from the boxes, 197931 units, 22013 steps, 199.2 ms, in vain 78.3
+  new-2000: 765 results, 720 from the boxes, 180042 units, 21702 steps, 200.1 ms, in vain 78.9; against old-2000 +0.4%, gained 0 [], lost 0 [], other numbers 3
+  old-last: 768 results, 9 from the boxes, 337010 units, 76304 steps, 498.2 ms, in vain 168.9
+  new-last: 768 results, 9 from the boxes, 276520 units, 76304 steps, 492.2 ms, in vain 160.5; against old-last -1.2%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 643 results, 643 from the boxes, 43251 units, 0 steps, 21.7 ms, in vain 1.4
+  new-alone: 657 results, 657 from the boxes, 39798 units, 0 steps, 22.7 ms, in vain 1.4; against old-alone +4.8%, gained 14 ['large/L:323=any', 'large/L:506=any', 'large/L:585=any'], lost 0 [], other numbers 0
+  equal-alone: 647 results, 647 from the boxes, 35050 units, 0 steps, 20.7 ms, in vain 1.2; against old-alone -4.6%, gained 5 ['large/L:323=any', 'large/L:761=any', 'large/L:1753=any'], lost 1 ['large/L:1779=any'], other numbers 0
+
+== equal
+  boxes with 20: 525 requests, 7673 units, 991 of them to numbers met before (12.9%); complete points tested 271, refused 0
+  boxes with 200: 525 requests, 27716 units, 5693 of them to numbers met before (20.5%); complete points tested 457, refused 0
+  boxes with 2000: 525 requests, 71591 units, 17045 of them to numbers met before (23.8%); complete points tested 508, refused 0
+  525 requests that step M30 leaves open; no way answers 9 ['equal/E:1296=any', 'equal/E:1442=any', 'equal/E:1963=any', 'equal/E:2464=any']
+  dive: 491 results, 0 from the boxes, 0 units, 64802 steps, 250.1 ms, in vain 22.1
+  old-200: 505 results, 457 from the boxes, 27716 units, 24144 steps, 112.9 ms, in vain 20.9
+  new-200: 505 results, 471 from the boxes, 23195 units, 23226 steps, 110.3 ms, in vain 21.1; against old-200 -2.4%, gained 0 [], lost 0 [], other numbers 4
+  new-equal: 505 results, 467 from the boxes, 21282 units, 23493 steps, 109.6 ms, in vain 20.3; against old-200 -3.0%, gained 0 [], lost 0 [], other numbers 3
+  old-2000: 515 results, 508 from the boxes, 71591 units, 7900 steps, 56.0 ms, in vain 23.0
+  new-2000: 516 results, 512 from the boxes, 56173 units, 5292 steps, 43.9 ms, in vain 23.7; against old-2000 -21.5%, gained 1 ['equal/E:4706=any'], lost 0 [], other numbers 1
+  old-last: 516 results, 25 from the boxes, 100246 units, 64634 steps, 275.0 ms, in vain 46.3
+  new-last: 516 results, 25 from the boxes, 96323 units, 64634 steps, 280.6 ms, in vain 51.4; against old-last +2.1%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 457 results, 457 from the boxes, 27716 units, 0 steps, 10.6 ms, in vain 0.6
+  new-alone: 471 results, 471 from the boxes, 23195 units, 0 steps, 10.6 ms, in vain 0.5; against old-alone +0.6%, gained 14 ['equal/E:79=any', 'equal/E:770=any', 'equal/E:1403=any'], lost 0 [], other numbers 0
+  equal-alone: 467 results, 467 from the boxes, 21282 units, 0 steps, 10.1 ms, in vain 0.5; against old-alone -5.1%, gained 11 ['equal/E:79=any', 'equal/E:1403=any', 'equal/E:1609=any'], lost 1 ['equal/E:3651=any'], other numbers 0
+
+== edge
+  boxes with 20: 25 requests, 345 units, 11 of them to numbers met before (3.2%); complete points tested 12, refused 0
+  boxes with 200: 25 requests, 1521 units, 15 of them to numbers met before (1.0%); complete points tested 20, refused 0
+  boxes with 2000: 25 requests, 6543 units, 27 of them to numbers met before (0.4%); complete points tested 23, refused 0
+  25 requests that step M30 leaves open; no way answers 0 []
+  dive: 25 results, 0 from the boxes, 0 units, 1062 steps, 6.0 ms, in vain 0.0
+  old-200: 25 results, 20 from the boxes, 1521 units, 217 steps, 2.2 ms, in vain 0.0
+  new-200: 25 results, 20 from the boxes, 1493 units, 217 steps, 2.3 ms, in vain 0.0; against old-200 +5.1%, gained 0 [], lost 0 [], other numbers 0
+  new-equal: 25 results, 20 from the boxes, 1313 units, 217 steps, 2.2 ms, in vain 0.0; against old-200 -0.2%, gained 0 [], lost 0 [], other numbers 0
+  old-2000: 25 results, 23 from the boxes, 6543 units, 84 steps, 3.7 ms, in vain 0.0
+  new-2000: 25 results, 23 from the boxes, 6288 units, 84 steps, 3.7 ms, in vain 0.0; against old-2000 +0.0%, gained 0 [], lost 0 [], other numbers 0
+  old-last: 25 results, 0 from the boxes, 0 units, 1062 steps, 5.9 ms, in vain 0.0
+  new-last: 25 results, 0 from the boxes, 0 units, 1062 steps, 5.9 ms, in vain 0.0; against old-last -0.1%, gained 0 [], lost 0 [], other numbers 0
+  old-alone: 20 results, 20 from the boxes, 1521 units, 0 steps, 1.0 ms, in vain 0.0
+  new-alone: 20 results, 20 from the boxes, 1493 units, 0 steps, 1.1 ms, in vain 0.0; against old-alone +8.8%, gained 0 [], lost 0 [], other numbers 0
+  equal-alone: 20 results, 20 from the boxes, 1313 units, 0 steps, 1.0 ms, in vain 0.0; against old-alone -0.7%, gained 0 [], lost 0 [], other numbers 0
+
+== all unseen
+  boxes with 20: 4738 requests, 70757 units, 2641 of them to numbers met before (3.7%); complete points tested 1897, refused 0
+  boxes with 200: 4738 requests, 451048 units, 18344 of them to numbers met before (4.1%); complete points tested 2897, refused 0
+  boxes with 2000: 4738 requests, 2959304 units, 105651 of them to numbers met before (3.6%); complete points tested 3527, refused 0
+  4738 requests that step M30 leaves open; no way answers 52 ['close/Cb:2695=any', 'between/Ma:92=any', 'between/Ma:2628=any', 'between/Mb:325=any']
+  dive: 4643 results, 0 from the boxes, 0 units, 396206 steps, 2292.1 ms, in vain 374.8
+    microseconds: median 142.9, 95% 1680.7, 99% 7050.2, most 26734.1
+  old-200: 4662 results, 2897 from the boxes, 451048 units, 240417 steps, 1746.6 ms, in vain 371.4
+    microseconds: median 36.0, 95% 1403.3, 99% 6713.2, most 26687.8
+  new-200: 4663 results, 2953 from the boxes, 437568 units, 234871 steps, 1749.7 ms, in vain 370.8; against old-200 +0.2%, gained 1 ['large/L:506=any'], lost 0 [], other numbers 30
+    microseconds: median 37.1, 95% 1378.9, 99% 6479.6, most 26776.0
+    difference: quicker 1038 of 4738, median 1.4, 95% 44.0, 99% 102.6, most 1141.1, least -4648.8
+  new-equal: 4662 results, 2899 from the boxes, 372404 units, 240286 steps, 1746.4 ms, in vain 367.8; against old-200 -0.0%, gained 0 [], lost 0 [], other numbers 43
+    microseconds: median 36.3, 95% 1379.9, 99% 6435.6, most 26553.9
+    difference: quicker 1771 of 4738, median 0.6, 95% 29.2, 99% 127.8, most 1432.1, least -2731.9
+  old-2000: 4680 results, 3527 from the boxes, 2959304 units, 169145 steps, 2128.1 ms, in vain 401.9
+    microseconds: median 34.5, 95% 1723.5, 99% 6128.0, most 28066.4
+  new-2000: 4681 results, 3562 from the boxes, 2864700 units, 164139 steps, 2215.0 ms, in vain 407.2; against old-2000 +4.1%, gained 1 ['equal/E:4706=any'], lost 0 [], other numbers 21
+    microseconds: median 36.7, 95% 1854.3, 99% 6358.9, most 28170.3
+    difference: quicker 896 of 4738, median 1.8, 95% 173.1, 99% 400.7, most 2970.5, least -5708.2
+  old-last: 4685 results, 43 from the boxes, 826328 units, 395396 steps, 2548.3 ms, in vain 633.8
+    microseconds: median 139.9, 95% 1754.3, 99% 9646.9, most 28069.1
+  new-last: 4685 results, 43 from the boxes, 736837 units, 395396 steps, 2541.8 ms, in vain 625.8; against old-last -0.3%, gained 0 [], lost 0 [], other numbers 0
+    microseconds: median 139.9, 95% 1751.0, 99% 9559.8, most 28666.9
+    difference: quicker 2583 of 4738, median -0.2, 95% 23.4, 99% 151.9, most 4006.0, least -9629.0
+  old-alone: 2897 results, 2897 from the boxes, 451048 units, 0 steps, 214.7 ms, in vain 5.2
+    microseconds: median 35.3, 95% 120.2, 99% 170.1, most 451.6
+  new-alone: 2953 results, 2953 from the boxes, 437568 units, 0 steps, 242.6 ms, in vain 5.6; against old-alone +13.0%, gained 56 ['close/Ca:359=any', 'close/Ca:720=any', 'close/Ca:778=any'], lost 0 [], other numbers 0
+    microseconds: median 35.9, 95% 142.0, 99% 194.2, most 461.6
+    difference: quicker 771 of 4738, median 1.5, 95% 33.5, 99% 54.7, most 113.4, least -52.5
+  equal-alone: 2899 results, 2899 from the boxes, 372404 units, 0 steps, 214.5 ms, in vain 4.8; against old-alone -0.1%, gained 32 ['close/Ca:2233=any', 'close/Ca:2729=any', 'close/Cb:1030=any'], lost 30 ['close/Ca:1462=any', 'close/Cb:775=any', 'between/Ma:296=any'], other numbers 0
+    microseconds: median 34.3, 95% 120.1, 99% 168.3, most 443.3
+    difference: quicker 2054 of 4738, median 0.3, 95% 18.0, 99% 30.3, most 60.9, least -105.4
