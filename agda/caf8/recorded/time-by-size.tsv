@@ -1,0 +1,5 @@
+round	what	exit	seconds	processor seconds	peak MB of all processes
+1	gate	0	746.9	748.7	6218
+1	job 1	0	579.2	580.1	5929
+1	job 2	0	381.2	381.8	3539
+1	verdict	0	4.7	4.8	63

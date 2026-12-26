@@ -1,0 +1,7 @@
+# Step CA21C. ../gate.py explains the kinds.
+core-root	clients/CA21C/Compatible.agda	--safe --cubical-compatible
+core-root	clients/CA21C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21C/Either.agda	--safe --cubical-compatible
+refused	test/refused/CA21C/FreeRounds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21C/OldNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21C/OtherPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

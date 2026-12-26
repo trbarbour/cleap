@@ -1,0 +1,16 @@
+# Step M60 (doc/TASK-LEAN-AFTER-692.md): conditions on remainders dropped, outside the build. `run.sh` says how to use it.
+name = "M60Measure"
+defaultTargets = ["m60"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m60"
+root = "Measure"
