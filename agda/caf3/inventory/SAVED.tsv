@@ -1,0 +1,17 @@
+# Saved searches. ../gate.py explains the kinds.
+driver	saved/Main.agda	--cubical-compatible	Saved.Program as a program; what saved/run.py compares and times
+library	saved/saved.agda-lib	name: cleap-agda-saved; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/Saved/Check.agda	--safe --cubical-compatible
+core-root	clients/Saved/Coins.agda	--safe --cubical-compatible
+core-root	clients/Saved/Controls.agda	--safe --cubical-compatible
+core-root	clients/Saved/Header.agda	--safe --cubical-compatible
+core-root	clients/Saved/HeaderRight.agda	--safe --cubical-compatible
+core-root	clients/Saved/Opening.agda	--safe --cubical-compatible
+core-root	clients/Saved/OpeningRight.agda	--safe --cubical-compatible
+core-root	clients/Saved/Print.agda	--safe --cubical-compatible
+support-root	clients/Saved/Program.agda	--safe --cubical-compatible	saves and opens the coin queries as a compiled client; what saved/run.py compares and times
+refused	test/refused/Saved/BareNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/Saved/ForAnotherQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/Saved/HiddenCode.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/Saved/OtherPrint.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/Saved/SameNumbers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

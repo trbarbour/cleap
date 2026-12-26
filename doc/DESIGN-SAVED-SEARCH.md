@@ -1,6 +1,6 @@
 # Design: a stored format for saved searches (Agda)
 
-26 December 2026 · Claude for Timothy Barbour · Status: design, nothing built yet · Follows [CA22B](TASK-AGDA-CA22.md#ca22b) and [CA22M](TASK-AGDA-CA22.md#ca22m)
+26 December 2026 · Claude for Timothy Barbour · Status: built, see [the report](reports/REPORT-SAVED.md). Section 9 says where the build differs from this design · Follows [CA22B](TASK-AGDA-CA22.md#ca22b) and [CA22M](TASK-AGDA-CA22.md#ca22m)
 
 ## 1. In short
 
@@ -161,3 +161,17 @@ Agreed on 26 December with the thread that adds the counted session:
 ## 8. Left out
 
 Lean's side: its command has no saved searches yet, and this text would suit it, but the print would need its own macro. Signed texts. Finding out which of two programs a refused text belonged to.
+
+## 9. What the build changed
+
+| Here | Built | Why |
+| --- | --- | --- |
+| The print of the program (D1) | Of the program **and** of the function that turns a query into numbers | If two inputs change places there, an old text would open another query with the same numbers |
+| `print : Nat` | A type `Print numbers tree`, made by a macro from its goal | A number taken from another program is then a type error (R10) |
+| A function's name counts | It counts by its clauses and its place in the order of discovery. Names of constructors, types and primitives still count | So renaming a function no longer refuses old texts |
+| The trial followed generated programs only | All functions, down to Agda's primitives. Where code is hidden, compiling stops with an error | The open point of D1: lines written by hand |
+| The check number is the text so far, modulo 97 (D4) | It is chosen so that the **whole** text gives 1 | One rule covers the check number too, and the proof needs no cases for where the text ends |
+| `Answer : Query → Set` | One type of answers for each family of queries | Simpler for clients. Another type of answers is another family |
+| `Saved.Queries` | Part of `Saved.Opening` | `Saved.Header` now takes a print and a list of numbers, and has no tree. So R5 holds by its type |
+| The first limit comes from the text | The caller says: from the text, or exactly this one | CA23O |
+| A section in `ARCHITECTURE.md` | None | That document holds principles, and this adds none |
