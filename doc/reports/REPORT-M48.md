@@ -8,7 +8,7 @@
 - **A separate command works too** (`separate.patch`). It breaks nothing, and costs 105 changed lines and a second command to keep.
 - **I recommend the first.** Adoption is Tim's decision, together with one question of policy (section 6).
 
-Nothing is adopted here. No rule, table, command or default is changed.
+This study changed no rule, table, command or default. **Tim has since adopted the first way**, under the present entries (section 9).
 
 ## 1. What breaks
 
@@ -80,7 +80,7 @@ The clauses for the old evidence are untouched in root, scope, check and proof.
 
 **For the extension:** the break is small and Lean reports it, users have one command, and a table's rules keep their meaning. **For the separate command:** finished studies stay as they are, and a derivation needs no rule. The second point is also its weakness: a table that left the rule out would no longer say what may be used about it.
 
-One trap of the separate command: `Audit/Registration` finds a forgotten generator module only by a name like `*Gen*`. `M48Confirm` would be missed if nobody added it to the list by hand.
+One trap of the separate command: `Audit/Registration` finds a forgotten generator module only by a name like `*Gen*`. `M48ConfirmTests` would be missed if nobody added it to the list by hand.
 
 ## 6. Recommendation, and what is left to decide
 
@@ -100,3 +100,19 @@ Option B, a finder in the command, isn't touched, as the brief asks.
 **Trusted:** Lean's kernel. The supplied derivation, its text and the message aren't.
 
 **Open:** a derivation for a term with choices, as in REPORT-M38; and whether users have such requests at all (REPORT-M33, P4).
+
+## 9. Adopted (26 December 2026)
+
+**`#logic_neg_confirm` now accepts `.guards D` and `.value D`.** Tim chose option A with the present entries: `guardsClash` permits a derivation about the guards, and `valueClash` one with the equation of the requested value. An entry permits a claim, not a way to prove it. So the 71 entries of section 6 now permit more evidence than before.
+
+What changed is `extend.patch` as it is, with documentation, tests and the audit pins of one test query. It applied to main b2cd9800 without a change.
+
+| Condition from the reviews (PRs 726 and 754) | Where it holds |
+| --- | --- |
+| A value exclusion keeps the proof that the value is total | `ExcludedBy.of` still has that premise. `M48ConfirmTests`: the request for the undefined value, and `never_undefined` |
+| Totality isn't needed for "no result", and evidence about one value never gives it | the refusal for `oddRest` |
+| A table without the entry is refused | `M48ConfirmTests`: `bare`, `pinnedOff`, and `entries`, where the evidence itself is right |
+| The programs of step M33, which no build compiles | they compile, and their 216 lines of replies to the client requests are the same byte for byte. The programs of steps M19 and M39 compile too |
+| No automatic search, reader or default changes | the diff. Without `by`, the command still proposes only certificates and sums |
+
+The trial's requests are now tests with pinned messages, in `Cleap/Bridge/M48ConfirmTests.lean`. `scripts/m48/run.sh` and `scripts/m38/run.sh` need a tree from before the adoption.

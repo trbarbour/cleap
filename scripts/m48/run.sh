@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Step M48 (doc/TASK-LEAN-AFTER-654.md): the trial behind doc/reports/REPORT-M48.md. Outside the build and CI.
+# **`extend.patch` is adopted** (REPORT-M48, section 9; tests in Cleap/Bridge/M48ConfirmTests.lean). So this runs only on a tree from before that, such as commit b2cd9800.
 #   scripts/m48/run.sh DIR    after `lake build`. DIR must not exist. It takes about ten minutes, most of it for two builds. This tree isn't changed.
 # For each of the two ways to accept a supplied derivation it copies this tree with its build to DIR/extend or DIR/separate, applies the patch, and there
 #   builds everything, with warnings as errors, and step M33's measuring programs;

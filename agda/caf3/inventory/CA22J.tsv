@@ -1,0 +1,16 @@
+# Step CA22J. ../gate.py explains the kinds.
+driver	ca22j/Main.agda	--cubical-compatible	CA22J.Program as a program
+library	ca22j/ca22j.agda-lib	name: cleap-agda-ca22j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22J/Continue.agda	--safe --cubical-compatible
+core-root	clients/CA22J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22J/Flow.agda	--safe --cubical-compatible
+support-root	clients/CA22J/Program.agda	--safe --cubical-compatible	forces the answers while it adds them up; what ca22j/run.py measures
+core-root	clients/CA22J/Sums.agda	--safe --cubical-compatible
+core-root	clients/CA22J/Threaded.agda	--safe --cubical-compatible
+refused	test/refused/CA22J/DroppedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22J/FailedWay.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22J/FirstForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22J/OriginalBudget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22J/SecondForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22J/SharedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22J/ZeroSum.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

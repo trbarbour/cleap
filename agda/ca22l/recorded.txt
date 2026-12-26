@@ -1,0 +1,36 @@
+compared: 8640 queries, 345600 requests; 8 malformed requests refused
+query | asked | with skipped subtrees | verdicts by all draws: exhausted, cut, unknown | by the sum's keys | false: the sum alone
+w | 3546 | 1887 | 1404, 1467, 675 | 1782, 1467, 297 | 0
+c | 3546 | 1887 | 1276, 1877, 393 | 1434, 1877, 235 | 348
+d | 900 | 431 | 390, 427, 83 | 390, 427, 83 | 0
+f | 648 | 0 | 261, 387, 0 | 261, 387, 0 | 0
+for the verdict: skipped subtrees, keys counted; steps along lists of keys to price them, CA20F and one test; decisions looked at; bits of keys compared; reports by CA20F, one test, early
+query | evidence | skipped | keys | priced | decisions | bits | reports
+wider | all draws | 250 | 80 | 81, 0 | 19275, 19038 | 1102704, 1102378 | 1, 1, 1
+wider | the sum's keys | 250 | 60 | 15250, 0 | 289825, 19038 | 4990565, 1079778 | 1, 1, 1
+wider, fuel for all | all draws | 250 | 80 | 20250, 0 | 404405, 19038 | 6386489, 1102378 | 1, 1, 0
+wider, fuel for all | the sum's keys | 250 | 60 | 15250, 0 | 289825, 19038 | 4990565, 1079778 | 1, 1, 1
+wider, too little fuel | all draws | 250 | 80 | 81, 0 | 19275, 19038 | 1102704, 1102378 | 1, 1, 1
+wider, too little fuel | the sum's keys | 250 | 60 | 61, 0 | 19215, 19038 | 1080021, 1079778 | 1, 1, 1
+wider, refuted at once | all draws | 1 | 80 | 81, 0 | 80, 0 | 98880, 98880 | 1, 1, 1
+wider, refuted at once | the sum's keys | 1 | 60 | 61, 0 | 60, 0 | 76280, 76280 | 1, 1, 1
+wider, many unused | all draws | 250 | 260 | 261, 0 | 19815, 19038 | 4135524, 4134478 | 1, 1, 1
+wider, many unused | the sum's keys | 250 | 60 | 15250, 0 | 289825, 19038 | 4990565, 1079778 | 1, 1, 1
+carried | all draws | 250 | 80 | 20250, 0 | 420465, 35098 | 7447379, 2163268 | 1, 1, 0
+carried | the sum's keys | 250 | 60 | 15250, 0 | 305885, 35098 | 6051455, 2140668 | 1, 1, 1
+carried, cut | all draws | 250 | 80 | 0, 0 | 35098, 35098 | 2095956, 2095956 | 1, 1, 1
+carried, cut | the sum's keys | 250 | 60 | 0, 0 | 35098, 35098 | 2095956, 2095956 | 1, 1, 1
+repeated keys | all draws | 40 | 40 | 1640, 0 | 37135, 14044 | 2873162, 2391003 | 1, 1, 0
+repeated keys | the sum's keys | 40 | 40 | 1640, 0 | 37135, 14044 | 2873162, 2391003 | 1, 1, 1
+no package | all draws | 0 | 0 | 0, 0 | 362628, 362628 | 3547499, 3547499 | 0, 0, 0
+no package | the sum's keys | 0 | 0 | 0, 0 | 362628, 362628 | 3547499, 3547499 | 0, 0, 0
+calls of the pruned search for the answers, the verdict, both, both the other way round, by the sum's keys: CA20F, one test
+wider | 1254 1254 1254 1254 | 1254 1254 1254 1254
+wider, fuel for all | 1254 1254 1254 1254 | 1254 1254 1254 1254
+wider, too little fuel | 1254 1254 1254 1254 | 1254 1254 1254 1254
+wider, refuted at once | 1 1 1 1 | 1 1 1 1
+wider, many unused | 1254 1254 1254 1254 | 1254 1254 1254 1254
+carried | 1864 1864 1864 1864 | 1864 1864 1864 1864
+carried, cut | 1860 1860 1860 1860 | 1860 1860 1860 1860
+repeated keys | 1027 1027 1027 1027 | 1027 1027 1027 1027
+no package | 0 0 0 0 | 0 0 0 0
