@@ -14,6 +14,16 @@ name: Shadow
 on:
   push:
     branches: ['shadow/**']
+  workflow_dispatch:
+    inputs:
+      live-set:
+        # CB4, stage 2 (Tim, 25 December): `traces` builds without -o and takes the store's live set from Lake's trace
+        # files (scripts/prune-store.sh). A manual run needs a commit that scripts/integrate.py --shadow made. No run
+        # restores its store (`early_refusal` wants a push run).
+        description: "Where the store's live set comes from"
+        type: choice
+        options: [recording, traces]
+        default: recording
 
 permissions:
   contents: read
@@ -28,6 +38,9 @@ jobs:
     name: shadow build
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      # CB4: the one switch of this workflow. Every run but a manual one takes the default, today's way.
+      LIVE_SET: ${{ inputs.live-set || 'recording' }}
     steps:
       # Depth 3: the two merged heads are HEAD^1^2 (the front change) and HEAD^2 (the next one).
       - uses: actions/checkout@v7
@@ -84,21 +97,28 @@ jobs:
 
       # CB4: evidence that the build directory began empty, for the comparison after the build.
       - name: Note that the build starts afresh
-        continue-on-error: true
+        continue-on-error: ${{ env.LIVE_SET == 'recording' }}
         run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
 
       - name: Build
         uses: leanprover/lean-action@v1
         with:
-          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl"
+          build-args: ${{ env.LIVE_SET == 'recording' && format('--wfail -o {0}/lake-live.jsonl', runner.temp) || '--wfail' }}
           test: false
           lint: false
           use-github-cache: false
 
       - name: Prune and pack the store
         run: |
-          python3 scripts/prune-lake-cache.py "$HOME/lake-store" "$RUNNER_TEMP/lake-live.jsonl"
+          evidence="$RUNNER_TEMP/lake-live.jsonl"
+          [ "$LIVE_SET" = recording ] || evidence="$RUNNER_TEMP/live-token"
+          ./scripts/prune-store.sh "$LIVE_SET" "$HOME/lake-store" "$evidence"
           tar --zstd -cf "$RUNNER_TEMP/${{ steps.keys.outputs.store }}" -C ~/lake-store .
+
+      # CB4: what the store holds, by content, to compare a manual run of either way with its twin on the same commit.
+      - name: State the store's content
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 scripts/lake_live.py digest "$HOME/lake-store"
 
       - name: Publish it under the early builds' name
         uses: actions/upload-artifact@v7
@@ -112,6 +132,7 @@ jobs:
       #      given the same live set as -o? It only says so, in the log and the summary: the store is published,
       #      today's list has decided, and no failure of the comparison fails the job.
       - name: Compare with the live set of Lake's trace files
+        if: env.LIVE_SET == 'recording'
         continue-on-error: true
         timeout-minutes: 2
         run: python3 scripts/lake_live.py compare "$RUNNER_TEMP/live-token" "$HOME/lake-store"
