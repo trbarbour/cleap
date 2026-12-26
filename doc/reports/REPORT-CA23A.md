@@ -8,7 +8,7 @@
 
 - **Discarding after every page costs the square of the pages.** 2,000 pages of one transition took 2.0 million transitions and 441 ms, against 2,000 and 9 ms with the session kept.
 - **The cost stays small if the discards are far apart.** If the number of transitions at least doubles from one to the next, all replays together make at most twice the last number. A client can enforce that with one comparison.
-- **Such rare discards hardly save memory for a steady reader.** The session is back at the next request and stays. Between two pages, the mean of the live data fell by at most 10%. So the doubling rule limits the cost of discards that a pause calls for. It is no reason to discard.
+- **Such rare discards hardly save memory for a steady reader.** The session is back at the next request and stays. Between two pages, the mean of the live data fell by about 10% at most. So the doubling rule limits the cost of discards that a pause calls for. It is no reason to discard.
 - **The peak never falls.** The search has to be rebuilt in full before the next page.
 
 **A request for nothing isn't free.** With the session discarded, asking for no answers, or allowing no transitions, still makes the whole prefix again.
