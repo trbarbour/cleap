@@ -144,8 +144,8 @@ def add_written_modules(rev, rev_edges):
     text = read(rev, 'Audit/Inventory.lean')
     # What imports the audit isn't audited: `aboveAudit`, `auditJobs` and the list itself.
     skip = closure(rev_edges, [AUDIT_IMPORTS]) | hand_list(text, 'fixtureModules') | hand_list(text, 'separateModules')
-    for m in example_modules(rev) - skip:
-        rev_edges.setdefault(m, set()).add(AUDIT_IMPORTS)
+    for m in (example_modules(rev) - skip) & set(rev_edges):
+        rev_edges[m].add(AUDIT_IMPORTS)
 
 
 def graph(rev):
@@ -285,7 +285,7 @@ def main():
     print('rebuild-sets: an estimate from the import graph (at most these modules); nothing was built', file=sys.stderr)
     after_g = graph(args.after)
     if args.touch is not None:
-        if any(os.path.basename(p) in CONFIG_FILES for p in args.touch):
+        if any(p in CONFIG_FILES for p in args.touch):
             print(f'{len(after_g)} of {len(after_g)} modules (build configuration)')
             return
         s = closure(after_g, [module_of(p) for p in args.touch if p.endswith('.lean')])
@@ -301,7 +301,7 @@ def main():
         if parent is None:
             continue
         files = touched(parent, h)
-        if any(os.path.basename(p) in CONFIG_FILES for p in files):
+        if any(p in CONFIG_FILES for p in files):
             g = graph(h)
             rows.append((h, len(g), len(g), 'build configuration'))
             details.append((g, None))
