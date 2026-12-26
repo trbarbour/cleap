@@ -23,7 +23,8 @@ type is read, which names the table, the query and the request.
 them, so the evidence brings no dimension, order or sign that isn't compared. Without `by`, the evidence comes from the finder of step M14, which
 runs as an ordinary program on the rows, outside the kernel; it is checked like any other. Nothing found says nothing.
 
-**Derivations with rounding** (step M48). `D` is a `M23Round.Derivation`: rows added up, and rows divided with their constant rounded. `.guards D` is about the
+**Derivations with exact integer bound tightening** (step M48, doc/DECISION-M48.md). `D` is a `M23Round.Derivation`: rows added up, and rows divided by a number that
+divides each coefficient, with the bound moved to the nearest integer inside. For integers that is exact: `2x ≤ 1` says `x ≤ 0`, and `2x ≥ 1` says `x ≥ 1`. `.guards D` is about the
 guards. It needs the entry `guardsClash` in the table and can exclude every value. `.value D` also uses the equation of the requested value. It needs `valueClash` and is
 about that value only. A refusal names the first line that doesn't follow. No finder of this command makes a derivation: they are always supplied.
 
