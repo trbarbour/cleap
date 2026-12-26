@@ -1,0 +1,9 @@
+# Step CA23I. ../gate.py explains the kinds.
+core-root	clients/CA23I/Cases.agda	--safe --cubical-compatible
+core-root	clients/CA23I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23I/Exact.agda	--safe --cubical-compatible
+refused	test/refused/CA23I/ClausesApart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23I/CutAsFinal.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23I/LaterClauseForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23I/NumbersMultiplied.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23I/TwoCasesEach.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
