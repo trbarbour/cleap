@@ -32,7 +32,7 @@ Row = tuple[list[int], int]
 
 def drawn(letter: str, seed: int, systems: int, unknowns: tuple[int, int], guards: tuple[int, int], c: int, k: int, equations: int = 0) -> Iterator[tuple[int, list[Row]]]:
     for r in m34.draw(m34.Shape(letter, seed, systems, unknowns, guards, c, k, equations)):
-        yield r.n, r.rows
+        yield r.unknowns, r.guards
 
 
 def plain() -> Iterator[tuple[int, list[Row]]]:
