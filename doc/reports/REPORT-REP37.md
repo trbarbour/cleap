@@ -91,7 +91,7 @@ Keep this as a study, and use its `Linked` instead of REP28's if a later step co
 
 ## 9. Checks and reproduction
 
-CHECKS_HERE
+On the base above and again after merging `main` at `33310d40` (PR 695), all with success: `lake build --wfail` (2,323 jobs), `lake build --no-build --wfail`, `lake test` (43,257 declarations audited), `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check` and `value_readers.py`. The self-tests are left to CI.
 
 ```text
 lake build Cleap.Tests.REP37Worlds
