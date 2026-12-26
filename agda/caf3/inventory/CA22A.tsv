@@ -1,0 +1,8 @@
+# Step CA22A. ../gate.py explains the kinds.
+driver	ca22a/Main.agda	--cubical-compatible	prints the page of CA22A.Program; what ca22a/run.py compares, counts and times
+library	ca22a/ca22a.agda-lib	name: cleap-agda-ca22a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22A/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA22A/Replay.agda	--safe --cubical-compatible
+support-root	clients/CA22A/Program.agda	--safe --cubical-compatible	reads a line and gives one page after a way back to a saved place, by four ways, two of them wrong on purpose; what ca22a/run.py compares, counts and times when compiled
+refused	test/refused/CA22A/FreeRound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

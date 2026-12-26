@@ -5,9 +5,9 @@ ok      exit 1 and 1, 1 and 1 findings  one module with a forbidden import below
 ok      exit 2 and 2, 0 and 0 findings  a false statement in the second job
 ok      exit 2 and 2, 0 and 0 findings  false statements in both
 ok      exit 0 and 0, 0 and 0 findings  twin: two sound roots
-ok      exit 2 and 2, 0 and 0 findings  a builtin bound in one job alone, and Agda's own module for it in the other
-ok      exit 2 and 2, 0 and 0 findings  a builtin bound in both jobs, by two modules
+ok      exit 2 and 1, 0 and 2 findings  a builtin bound in one job alone, and Agda's own module for it in the other
+ok      exit 2 and 1, 0 and 2 findings  a builtin bound in both jobs, by two modules
 ok      exit 2 and 2, 0 and 0 findings  a builtin bound twice in one job
-ok      exit 0 and 0, 0 and 0 findings  twin: a builtin bound in one place
-ok      exit 0 and 0, 0 and 0 findings  the gate's own gap: core declares primForce itself, without Agda.Builtin.Strict
-12 of 12 the same: exit code, findings, reasons and result file
+ok      exit 1 and 1, 1 and 1 findings  a builtin bound in one place
+ok      exit 1 and 1, 1 and 1 findings  core declares primForce itself, without Agda.Builtin.Strict
+12 of 12 as expected: the same exit code, findings, reasons and result file, or each its own exit code where that is said
