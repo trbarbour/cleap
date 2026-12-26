@@ -59,10 +59,9 @@ def stream(rows: list[Row], classes: tuple[str, ...], other: Callable[[], Row], 
             edits.append(f"d {k}")
         else:
             by = random.choice((-2, -1, 1, 2))
-            j = random.randrange(len(now))
             edits.append(change(k, by))
-            if j != k:
-                edits.append(change(j, -by))
+            if len(now) > 1:
+                edits.append(change((k + 1 + random.randrange(len(now) - 1)) % len(now), -by))
         out.append(f"{kind} " + "+".join(edits))
     return out
 

@@ -6,10 +6,10 @@
 **An accepted exclusion stays usable as long as each row that it names is still there, or a tighter one with the same coefficients is.** Where the rows went is an explicit map. This is proved for step M23's
 derivations, and needs no new rule.
 
-- **While guards only get stronger nothing is ever lost**: rows put in, doubled, reordered or tightened, in 21,700 steps out of 21,700. Using the last exclusion takes 14% of the time of searching and checking again.
-  Comparing the map alone takes 3%.
-- **Keep only the rows that the derivation names**, about 2 of 5. When a guard was deleted that was enough in 3,760 of 4,609 cases, and in 1,354 with all rows kept.
-- **When guards get weaker as well**, the last exclusion still did in 33,204 of the 34,494 steps that the finder excludes (96%).
+- **While guards only get stronger nothing is ever lost**: rows put in, doubled, reordered or tightened, in 21,700 steps out of 21,700. Using the last exclusion takes 17% of the time of searching and checking again.
+  Comparing the map alone takes 4%.
+- **Keep only the rows that the derivation names**, about 2 of 5. When a guard was deleted that was enough in 3,704 of 4,556 cases, and in 1,352 with all rows kept.
+- **When guards get weaker as well**, the last exclusion still did in 32,921 of the 34,266 steps that the finder excludes (96%).
 - **A failed search for an order can't be kept this way.** The type `Kept` asks for an accepted derivation, and such a search has none.
 
 No rule, table, command or default is changed, and neither is step M94's cleaner.
@@ -58,20 +58,20 @@ way round, `a + 2t + 1 ≤ 0` has a contradiction although the search for an ord
 
 ## 3. The measurement
 
-`scripts/m99/PROTOCOL.md` was fixed before the first run, and says what was corrected afterwards. The streams start with the 5,425 requests of step M70's five sets that the finder excludes directly. **The classes of
+`scripts/m99/PROTOCOL.md` was fixed before the first run, and says what was corrected afterwards. The numbers are those of the corrected streams. The streams start with the 5,425 requests of step M70's five sets that the finder excludes directly. **The classes of
 changes are drawn equally often because I chose them so.** Real streams will differ.
 
 **How often the last exclusion does**, in the streams with every kind of change:
 
 | Change | Steps | Finder excludes | `whole` | `small` | Map carried | Rows looked up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A new row | 5,425 | 5,034 | 4,866 | 4,866 | 3,871 | 3,875 |
-| A row doubled | 5,425 | 4,944 | 4,944 | 4,944 | 3,895 | 3,895 |
-| Another order | 5,425 | 4,971 | 4,971 | 4,971 | 3,982 | 3,982 |
-| Tighter | 5,425 | 5,018 | 4,986 | 4,989 | 4,036 | 4,045 |
-| Looser | 5,425 | 4,944 | 4,831 | 4,831 | 3,048 | 3,153 |
-| Two public numbers | 5,425 | 4,974 | 4,846 | 4,843 | 3,203 | 3,323 |
-| Deleted | 5,425 | 4,609 | 1,354 | 3,760 | 2,861 | 2,981 |
+| A new row | 5,425 | 5,017 | 4,839 | 4,839 | 3,776 | 3,779 |
+| A row doubled | 5,425 | 4,884 | 4,884 | 4,884 | 3,783 | 3,783 |
+| Another order | 5,425 | 4,959 | 4,959 | 4,959 | 3,885 | 3,885 |
+| Tighter | 5,425 | 5,006 | 4,974 | 4,974 | 3,973 | 3,986 |
+| Looser | 5,425 | 4,916 | 4,777 | 4,781 | 3,045 | 3,124 |
+| Two public numbers | 5,425 | 4,928 | 4,781 | 4,780 | 3,010 | 3,132 |
+| Deleted | 5,425 | 4,556 | 1,352 | 3,704 | 2,814 | 2,894 |
 
 In the streams that only get stronger each number is 5,425 of 5,425.
 
@@ -79,23 +79,23 @@ In the streams that only get stronger each number is 5,425 of 5,425.
 
 | | Search and check | `whole` | `small` | Map carried | Rows looked up |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Only stronger, 21,700 steps | 353 | 73 | 50 | 11 | 16 |
-| All changes, 37,975 steps | 2,577 | 2,265 | 2,201 | 2,300 | 2,305 |
-| the same without the set `thousands` | 367 | 237 | 197 | 200 | 206 |
+| Only stronger, 21,700 steps | 262 | 64 | 43 | 9 | 14 |
+| All changes, 37,975 steps | 2,289 | 1,957 | 1,901 | 2,010 | 2,016 |
+| the same without the set `thousands` | 375 | 261 | 225 | 232 | 238 |
 
-- **The rule of the protocol, read strictly, isn't met for `small` against `whole`**: with two public numbers changed it succeeds 3 times less often. By then the two came from different steps, as `whole` had been
-  replaced after a deletion. From the same exclusion `small` can't do worse, and in all it succeeds 2,406 times more and is quicker in both kinds. So I recommend it all the same.
-- **Reuse pays in both kinds.** With all changes the time that is left is nearly all in the searches after failures. 3,481 of the steps have no exclusion to find, and in `thousands` a single search is long.
+- **The rule of the protocol, read strictly, isn't met for `small` against `whole`**: with two public numbers changed it succeeds once less often. By then the two came from different steps, as `whole` had been
+  replaced after a deletion. From the same exclusion `small` can't do worse, and in all it succeeds 2,355 times more and is quicker in both kinds. So I recommend it all the same.
+- **Reuse pays in both kinds.** With all changes the time that is left is nearly all in the searches after failures. 3,709 of the steps have no exclusion to find, and in `thousands` a single search is long.
 - **The bare comparison loses more** once a constant got smaller, since the kept rows stay as they were. `reuse` works the lines out again and doesn't. One could keep the new rows after each success. I didn't try it.
-- **Carrying the map against looking it up:** 0.5 and 0.7 µs where they succeed. With about 5 rows there is little to look up. So the choice hardly matters for systems of this size.
+- **Carrying the map against looking it up:** 0.4 and 0.6 µs where they succeed. With about 5 rows there is little to look up. So the choice hardly matters for systems of this size.
 
-**The kernel**, on theorems with the rows as literals, 3,750 steps:
+**The kernel**, on theorems with the rows as literals, 3,711 steps:
 
 | | Only stronger | All changes |
 | --- | ---: | ---: |
-| The finder's new derivation, checked | 4.4 ms | 4.5 ms |
-| The carried derivation, checked | 4.6 ms | 4.6 ms |
-| The map compared | 1.8 ms | 1.7 ms |
+| The finder's new derivation, checked | 3.7 ms | 3.6 ms |
+| The carried derivation, checked | 3.8 ms | 3.6 ms |
+| The map compared | 1.5 ms | 1.4 ms |
 
 So for the kernel a carried derivation is as good as a new one, and only the map saves something, about 60%. This is without the rows' way from the term, which costs the same for all three.
 

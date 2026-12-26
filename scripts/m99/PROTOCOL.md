@@ -55,3 +55,6 @@ time in total than searching and checking at each step, in both kinds.
 
 The first run ended at the check that `small` succeeds where `whole` does. That was my mistake in the protocol: after a deletion `whole` keeps a new exclusion while `small` still has the old one, and then either can
 succeed alone. The check is now made only where both come from the same exclusion. The counts in measure 2 show the rest. Nothing else was changed.
+
+The review of the pull request found that `input` changed a single constant where the two draws gave the same row, in about a fifth of the streams. The second row is now always another one, unless the system has only one.
+The streams were drawn and measured again. The report has the new numbers.
