@@ -1,0 +1,2 @@
+$ separate places sweep 3 3 3 2 33 5000
+5000 environments, pieces of depth 3: 6328373400 pieces compared, 0 environments with a pair
