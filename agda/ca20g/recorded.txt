@@ -1,0 +1,13 @@
+compared: 141 trees with their first limits, 33101 sessions; the last replies are cut 762, exhausted 6482, preparing 1280, running 5509
+translated quotas against their bound, 28695 requests, all run in both ways:
+  nothing more is wanted, or the end: the same: 10829
+  something is wanted, and still the same: 3958
+  something is wanted, and the phase alone is changed: 5728
+  something is wanted, and there are more answers: 8180
+calls for one microstep, `tick`, and for one transition of a round, `advance`
+session | requests | tick: l, c and s | t | advance: o and s | c and l | t
+a 4 0 0 0, all within 5 | 14 | 66 | 197 | 47 | 47 | 140
+a 26 20 0 25, all within any | 1 | 264 | 528 | 231 | 231 | 462
+a 26 20 0 25, 3 within 7 | 41 | 264 | 788 | 231 | 231 | 689
+b 26 20 0 25, all within 10 | 27 | 264 | 788 | 231 | 231 | 689
+d 8 0 30 3, 1 within any | 256 | 1020 | 3058 | 767 | 767 | 2299

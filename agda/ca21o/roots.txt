@@ -1,0 +1,6 @@
+# Step CA21O: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA21O/Source.agda
+clients/CA21O/Closed.agda
+clients/CA21O/Exact.agda
+clients/CA21O/Controls.agda

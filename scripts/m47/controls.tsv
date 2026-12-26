@@ -1,0 +1,3024 @@
+Bridge.M2Client.between(3, 1) any	equation	value	same	shown
+Bridge.M2Client.between(3, 1) any	equation	source	wrong	refused: status
+Bridge.M2Client.between(3, 1) any	equation	status	wrong	refused: status
+Bridge.M2Client.between(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(3, 1) any	equation	no	same	shown
+Bridge.M2Client.between(3, 1) any	parts	value	same	shown
+Bridge.M2Client.between(3, 1) any	parts	source	wrong	refused: status
+Bridge.M2Client.between(3, 1) any	parts	status	wrong	refused: status
+Bridge.M2Client.between(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(3, 1) any	parts	no	same	shown
+Bridge.M2Client.between(3, 1) 2	equation	value	same	shown
+Bridge.M2Client.between(3, 1) 2	equation	source	wrong	refused: status
+Bridge.M2Client.between(3, 1) 2	equation	status	wrong	refused: status
+Bridge.M2Client.between(3, 1) 2	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(3, 1) 2	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(3, 1) 2	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(3, 1) 2	equation	no	same	shown
+Bridge.M2Client.between(3, 1) 2	parts	value	same	shown
+Bridge.M2Client.between(3, 1) 2	parts	source	wrong	refused: status
+Bridge.M2Client.between(3, 1) 2	parts	status	wrong	refused: status
+Bridge.M2Client.between(3, 1) 2	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(3, 1) 2	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(3, 1) 2	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(3, 1) 2	parts	no	same	shown
+Bridge.M2Client.between(1, 3) 4	equation	value	same	shown
+Bridge.M2Client.between(1, 3) 4	equation	source	wrong	refused: status
+Bridge.M2Client.between(1, 3) 4	equation	status	wrong	refused: status
+Bridge.M2Client.between(1, 3) 4	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(1, 3) 4	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(1, 3) 4	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(1, 3) 4	equation	no	same	shown
+Bridge.M2Client.between(1, 3) 4	parts	value	same	shown
+Bridge.M2Client.between(1, 3) 4	parts	source	wrong	refused: status
+Bridge.M2Client.between(1, 3) 4	parts	status	wrong	refused: status
+Bridge.M2Client.between(1, 3) 4	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(1, 3) 4	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(1, 3) 4	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(1, 3) 4	parts	no	same	shown
+Bridge.M2Client.between(1, 3) any	equation	value	wrong	refused: status
+Bridge.M2Client.between(1, 3) any	equation	source	wrong	refused: status
+Bridge.M2Client.between(1, 3) any	equation	status	wrong	refused: status
+Bridge.M2Client.between(1, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(1, 3) any	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(1, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(1, 3) any	equation	no	same	shown
+Bridge.M2Client.between(1, 3) any	parts	value	wrong	refused: status
+Bridge.M2Client.between(1, 3) any	parts	source	wrong	refused: status
+Bridge.M2Client.between(1, 3) any	parts	status	wrong	refused: status
+Bridge.M2Client.between(1, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(1, 3) any	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(1, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(1, 3) any	parts	no	same	shown
+Bridge.A4Tests.par2(3) any	equation	value	same	shown
+Bridge.A4Tests.par2(3) any	equation	source	wrong	refused: status
+Bridge.A4Tests.par2(3) any	equation	status	wrong	refused: status
+Bridge.A4Tests.par2(3) any	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.par2(3) any	equation	detail	wrong	refused: detail
+Bridge.A4Tests.par2(3) any	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.par2(3) any	equation	no	same	shown
+Bridge.A4Tests.par2(3) any	parts	value	same	shown
+Bridge.A4Tests.par2(3) any	parts	source	wrong	refused: status
+Bridge.A4Tests.par2(3) any	parts	status	wrong	refused: status
+Bridge.A4Tests.par2(3) any	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.par2(3) any	parts	detail	wrong	refused: detail
+Bridge.A4Tests.par2(3) any	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.par2(3) any	parts	no	same	shown
+Bridge.A4Tests.par2(3) 3	equation	value	same	shown
+Bridge.A4Tests.par2(3) 3	equation	source	wrong	refused: status
+Bridge.A4Tests.par2(3) 3	equation	status	wrong	refused: status
+Bridge.A4Tests.par2(3) 3	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.par2(3) 3	equation	detail	wrong	refused: detail
+Bridge.A4Tests.par2(3) 3	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.par2(3) 3	equation	no	same	shown
+Bridge.A4Tests.par2(3) 3	parts	value	same	shown
+Bridge.A4Tests.par2(3) 3	parts	source	wrong	refused: status
+Bridge.A4Tests.par2(3) 3	parts	status	wrong	refused: status
+Bridge.A4Tests.par2(3) 3	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.par2(3) 3	parts	detail	wrong	refused: detail
+Bridge.A4Tests.par2(3) 3	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.par2(3) 3	parts	no	same	shown
+Bridge.A4Tests.cs(0) any	equation	value	same	shown
+Bridge.A4Tests.cs(0) any	equation	source	wrong	refused: status
+Bridge.A4Tests.cs(0) any	equation	status	wrong	refused: status
+Bridge.A4Tests.cs(0) any	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.cs(0) any	equation	detail	wrong	refused: detail
+Bridge.A4Tests.cs(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.cs(0) any	equation	no	same	shown
+Bridge.A4Tests.cs(0) any	parts	value	same	shown
+Bridge.A4Tests.cs(0) any	parts	source	wrong	refused: status
+Bridge.A4Tests.cs(0) any	parts	status	wrong	refused: status
+Bridge.A4Tests.cs(0) any	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.cs(0) any	parts	detail	wrong	refused: detail
+Bridge.A4Tests.cs(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.cs(0) any	parts	no	same	shown
+Bridge.A4Tests.cs(1) any	equation	value	same	shown
+Bridge.A4Tests.cs(1) any	equation	source	same	shown
+Bridge.A4Tests.cs(1) any	equation	status	wrong	refused: status
+Bridge.A4Tests.cs(1) any	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.cs(1) any	equation	detail	wrong	refused: detail
+Bridge.A4Tests.cs(1) any	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.cs(1) any	equation	no	same	shown
+Bridge.A4Tests.cs(1) any	parts	value	same	shown
+Bridge.A4Tests.cs(1) any	parts	source	same	shown
+Bridge.A4Tests.cs(1) any	parts	status	wrong	refused: status
+Bridge.A4Tests.cs(1) any	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.cs(1) any	parts	detail	wrong	refused: detail
+Bridge.A4Tests.cs(1) any	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.cs(1) any	parts	no	same	shown
+Bridge.A4Tests.three(0) any	equation	value	same	shown
+Bridge.A4Tests.three(0) any	equation	source	same	shown
+Bridge.A4Tests.three(0) any	equation	status	wrong	refused: status
+Bridge.A4Tests.three(0) any	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.three(0) any	equation	detail	wrong	refused: detail
+Bridge.A4Tests.three(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.three(0) any	equation	no	same	shown
+Bridge.A4Tests.three(0) any	parts	value	same	shown
+Bridge.A4Tests.three(0) any	parts	source	same	shown
+Bridge.A4Tests.three(0) any	parts	status	wrong	refused: status
+Bridge.A4Tests.three(0) any	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.three(0) any	parts	detail	wrong	refused: detail
+Bridge.A4Tests.three(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.three(0) any	parts	no	same	shown
+Bridge.A4Tests.threeH(0) any	equation	value	same	shown
+Bridge.A4Tests.threeH(0) any	equation	source	wrong	refused: status
+Bridge.A4Tests.threeH(0) any	equation	status	wrong	refused: status
+Bridge.A4Tests.threeH(0) any	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.threeH(0) any	equation	detail	wrong	refused: detail
+Bridge.A4Tests.threeH(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.threeH(0) any	equation	no	same	shown
+Bridge.A4Tests.threeH(0) any	parts	value	same	shown
+Bridge.A4Tests.threeH(0) any	parts	source	wrong	refused: status
+Bridge.A4Tests.threeH(0) any	parts	status	wrong	refused: status
+Bridge.A4Tests.threeH(0) any	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.threeH(0) any	parts	detail	wrong	refused: detail
+Bridge.A4Tests.threeH(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.threeH(0) any	parts	no	same	shown
+Bridge.A4Tests.twoRows(0) any	equation	value	same	shown
+Bridge.A4Tests.twoRows(0) any	equation	source	wrong	refused: status
+Bridge.A4Tests.twoRows(0) any	equation	status	wrong	refused: status
+Bridge.A4Tests.twoRows(0) any	equation	cut	wrong	refused: cuts
+Bridge.A4Tests.twoRows(0) any	equation	detail	wrong	refused: something shown is missing
+Bridge.A4Tests.twoRows(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A4Tests.twoRows(0) any	equation	no	same	shown
+Bridge.A4Tests.twoRows(0) any	parts	value	same	shown
+Bridge.A4Tests.twoRows(0) any	parts	source	wrong	refused: status
+Bridge.A4Tests.twoRows(0) any	parts	status	wrong	refused: status
+Bridge.A4Tests.twoRows(0) any	parts	cut	wrong	refused: cuts
+Bridge.A4Tests.twoRows(0) any	parts	detail	wrong	shown
+Bridge.A4Tests.twoRows(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A4Tests.twoRows(0) any	parts	no	same	shown
+Bridge.M11Client.doubled(5) any	equation	value	same	shown
+Bridge.M11Client.doubled(5) any	equation	source	wrong	refused: status
+Bridge.M11Client.doubled(5) any	equation	status	wrong	refused: status
+Bridge.M11Client.doubled(5) any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.doubled(5) any	equation	detail	wrong	refused: detail
+Bridge.M11Client.doubled(5) any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.doubled(5) any	equation	no	same	shown
+Bridge.M11Client.doubled(5) any	parts	value	same	shown
+Bridge.M11Client.doubled(5) any	parts	source	wrong	refused: status
+Bridge.M11Client.doubled(5) any	parts	status	wrong	refused: status
+Bridge.M11Client.doubled(5) any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.doubled(5) any	parts	detail	wrong	refused: detail
+Bridge.M11Client.doubled(5) any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.doubled(5) any	parts	no	same	shown
+Bridge.M11Client.doubled(4) any	equation	value	wrong	refused: status
+Bridge.M11Client.doubled(4) any	equation	source	wrong	refused: status
+Bridge.M11Client.doubled(4) any	equation	status	wrong	refused: status
+Bridge.M11Client.doubled(4) any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.doubled(4) any	equation	detail	wrong	refused: detail
+Bridge.M11Client.doubled(4) any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.doubled(4) any	equation	no	same	shown
+Bridge.M11Client.doubled(4) any	parts	value	wrong	refused: status
+Bridge.M11Client.doubled(4) any	parts	source	wrong	refused: status
+Bridge.M11Client.doubled(4) any	parts	status	wrong	refused: status
+Bridge.M11Client.doubled(4) any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.doubled(4) any	parts	detail	wrong	refused: detail
+Bridge.M11Client.doubled(4) any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.doubled(4) any	parts	no	same	shown
+Bridge.M11Client.three(3, 1) any	equation	value	wrong	refused: status
+Bridge.M11Client.three(3, 1) any	equation	source	wrong	refused: status
+Bridge.M11Client.three(3, 1) any	equation	status	wrong	refused: status
+Bridge.M11Client.three(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.three(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.M11Client.three(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.three(3, 1) any	equation	no	same	shown
+Bridge.M11Client.three(3, 1) any	parts	value	wrong	refused: status
+Bridge.M11Client.three(3, 1) any	parts	source	wrong	refused: status
+Bridge.M11Client.three(3, 1) any	parts	status	wrong	refused: status
+Bridge.M11Client.three(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.three(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.M11Client.three(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.three(3, 1) any	parts	no	same	shown
+Bridge.M11Client.three(4, 1) any	equation	value	same	shown
+Bridge.M11Client.three(4, 1) any	equation	source	same	shown
+Bridge.M11Client.three(4, 1) any	equation	status	wrong	refused: status
+Bridge.M11Client.three(4, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.three(4, 1) any	equation	detail	wrong	refused: detail
+Bridge.M11Client.three(4, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.three(4, 1) any	equation	no	same	shown
+Bridge.M11Client.three(4, 1) any	parts	value	same	shown
+Bridge.M11Client.three(4, 1) any	parts	source	same	shown
+Bridge.M11Client.three(4, 1) any	parts	status	wrong	refused: status
+Bridge.M11Client.three(4, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.three(4, 1) any	parts	detail	wrong	refused: detail
+Bridge.M11Client.three(4, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.three(4, 1) any	parts	no	same	shown
+Bridge.M11Client.three(100, 40) any	equation	value	wrong	refused: status
+Bridge.M11Client.three(100, 40) any	equation	source	wrong	refused: status
+Bridge.M11Client.three(100, 40) any	equation	status	wrong	refused: status
+Bridge.M11Client.three(100, 40) any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.three(100, 40) any	equation	detail	wrong	refused: detail
+Bridge.M11Client.three(100, 40) any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.three(100, 40) any	equation	no	same	shown
+Bridge.M11Client.three(100, 40) any	parts	value	wrong	refused: status
+Bridge.M11Client.three(100, 40) any	parts	source	wrong	refused: status
+Bridge.M11Client.three(100, 40) any	parts	status	wrong	refused: status
+Bridge.M11Client.three(100, 40) any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.three(100, 40) any	parts	detail	wrong	refused: detail
+Bridge.M11Client.three(100, 40) any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.three(100, 40) any	parts	no	same	shown
+Bridge.M11Client.three(3, 1) 2	equation	value	wrong	refused: status
+Bridge.M11Client.three(3, 1) 2	equation	source	wrong	refused: status
+Bridge.M11Client.three(3, 1) 2	equation	status	wrong	refused: status
+Bridge.M11Client.three(3, 1) 2	equation	cut	wrong	refused: cuts
+Bridge.M11Client.three(3, 1) 2	equation	detail	wrong	refused: detail
+Bridge.M11Client.three(3, 1) 2	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.three(3, 1) 2	equation	no	same	shown
+Bridge.M11Client.three(3, 1) 2	parts	value	wrong	refused: status
+Bridge.M11Client.three(3, 1) 2	parts	source	wrong	refused: status
+Bridge.M11Client.three(3, 1) 2	parts	status	wrong	refused: status
+Bridge.M11Client.three(3, 1) 2	parts	cut	wrong	refused: cuts
+Bridge.M11Client.three(3, 1) 2	parts	detail	wrong	refused: detail
+Bridge.M11Client.three(3, 1) 2	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.three(3, 1) 2	parts	no	same	shown
+Bridge.M10Client.later(0) any	equation	value	wrong	refused: status
+Bridge.M10Client.later(0) any	equation	source	wrong	refused: status
+Bridge.M10Client.later(0) any	equation	status	wrong	refused: status
+Bridge.M10Client.later(0) any	equation	cut	wrong	refused: cuts
+Bridge.M10Client.later(0) any	equation	detail	wrong	refused: detail
+Bridge.M10Client.later(0) any	equation	leftOut	wrong	refused: left out
+Bridge.M10Client.later(0) any	equation	no	same	shown
+Bridge.M10Client.later(0) any	parts	value	wrong	refused: status
+Bridge.M10Client.later(0) any	parts	source	wrong	refused: status
+Bridge.M10Client.later(0) any	parts	status	wrong	refused: status
+Bridge.M10Client.later(0) any	parts	cut	wrong	refused: cuts
+Bridge.M10Client.later(0) any	parts	detail	wrong	refused: detail
+Bridge.M10Client.later(0) any	parts	leftOut	wrong	refused: left out
+Bridge.M10Client.later(0) any	parts	no	same	shown
+Bridge.M16Client.rounded() any	equation	value	same	shown
+Bridge.M16Client.rounded() any	equation	source	same	shown
+Bridge.M16Client.rounded() any	equation	status	wrong	refused: status
+Bridge.M16Client.rounded() any	equation	cut	wrong	refused: cuts
+Bridge.M16Client.rounded() any	equation	detail	wrong	refused: detail
+Bridge.M16Client.rounded() any	equation	leftOut	wrong	refused: left out
+Bridge.M16Client.rounded() any	equation	no	same	shown
+Bridge.M16Client.rounded() any	parts	value	same	shown
+Bridge.M16Client.rounded() any	parts	source	same	shown
+Bridge.M16Client.rounded() any	parts	status	wrong	refused: status
+Bridge.M16Client.rounded() any	parts	cut	wrong	refused: cuts
+Bridge.M16Client.rounded() any	parts	detail	wrong	refused: detail
+Bridge.M16Client.rounded() any	parts	leftOut	wrong	refused: left out
+Bridge.M16Client.rounded() any	parts	no	same	shown
+Bridge.M25Client.halves(7) 0	equation	value	same	shown
+Bridge.M25Client.halves(7) 0	equation	source	same	shown
+Bridge.M25Client.halves(7) 0	equation	status	wrong	refused: status
+Bridge.M25Client.halves(7) 0	equation	cut	wrong	refused: cuts
+Bridge.M25Client.halves(7) 0	equation	detail	wrong	refused: detail
+Bridge.M25Client.halves(7) 0	equation	leftOut	wrong	refused: left out
+Bridge.M25Client.halves(7) 0	equation	no	same	shown
+Bridge.M25Client.halves(7) 0	parts	value	same	shown
+Bridge.M25Client.halves(7) 0	parts	source	same	shown
+Bridge.M25Client.halves(7) 0	parts	status	wrong	refused: status
+Bridge.M25Client.halves(7) 0	parts	cut	wrong	refused: cuts
+Bridge.M25Client.halves(7) 0	parts	detail	wrong	refused: detail
+Bridge.M25Client.halves(7) 0	parts	leftOut	wrong	refused: left out
+Bridge.M25Client.halves(7) 0	parts	no	same	shown
+Bridge.M3Client.shifted(2, 2) any	equation	value	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) any	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) any	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) any	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) any	equation	no	same	shown
+Bridge.M3Client.shifted(2, 2) any	parts	value	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) any	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) any	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) any	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) any	parts	no	same	shown
+Bridge.M3Client.shifted(3, 1) 2	equation	value	same	shown
+Bridge.M3Client.shifted(3, 1) 2	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 2	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 2	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) 2	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) 2	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) 2	equation	no	same	shown
+Bridge.M3Client.shifted(3, 1) 2	parts	value	same	shown
+Bridge.M3Client.shifted(3, 1) 2	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 2	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 2	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) 2	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) 2	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) 2	parts	no	same	shown
+Bridge.M3Client.shifted'(1, 3) any	equation	value	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) any	equation	source	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) any	equation	status	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(1, 3) any	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(1, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(1, 3) any	equation	no	same	shown
+Bridge.M3Client.shifted'(1, 3) any	parts	value	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) any	parts	source	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) any	parts	status	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(1, 3) any	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(1, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(1, 3) any	parts	no	same	shown
+Bridge.M3Client.shifted'(0, 3) 0	equation	value	same	shown
+Bridge.M3Client.shifted'(0, 3) 0	equation	source	wrong	refused: status
+Bridge.M3Client.shifted'(0, 3) 0	equation	status	wrong	refused: status
+Bridge.M3Client.shifted'(0, 3) 0	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(0, 3) 0	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(0, 3) 0	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(0, 3) 0	equation	no	same	shown
+Bridge.M3Client.shifted'(0, 3) 0	parts	value	same	shown
+Bridge.M3Client.shifted'(0, 3) 0	parts	source	wrong	refused: status
+Bridge.M3Client.shifted'(0, 3) 0	parts	status	wrong	refused: status
+Bridge.M3Client.shifted'(0, 3) 0	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(0, 3) 0	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(0, 3) 0	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(0, 3) 0	parts	no	same	shown
+Bridge.M3Client.shifted'(1, 3) 5	equation	value	same	shown
+Bridge.M3Client.shifted'(1, 3) 5	equation	source	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) 5	equation	status	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) 5	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(1, 3) 5	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(1, 3) 5	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(1, 3) 5	equation	no	same	shown
+Bridge.M3Client.shifted'(1, 3) 5	parts	value	same	shown
+Bridge.M3Client.shifted'(1, 3) 5	parts	source	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) 5	parts	status	wrong	refused: status
+Bridge.M3Client.shifted'(1, 3) 5	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(1, 3) 5	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(1, 3) 5	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(1, 3) 5	parts	no	same	shown
+Bridge.M3Client.shifted'(3, 1) any	equation	value	same	shown
+Bridge.M3Client.shifted'(3, 1) any	equation	source	wrong	refused: status
+Bridge.M3Client.shifted'(3, 1) any	equation	status	wrong	refused: status
+Bridge.M3Client.shifted'(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(3, 1) any	equation	no	same	shown
+Bridge.M3Client.shifted'(3, 1) any	parts	value	same	shown
+Bridge.M3Client.shifted'(3, 1) any	parts	source	wrong	refused: status
+Bridge.M3Client.shifted'(3, 1) any	parts	status	wrong	refused: status
+Bridge.M3Client.shifted'(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted'(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted'(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted'(3, 1) any	parts	no	same	shown
+Bridge.M3Client.shifted(2, 2) 2	equation	value	same	shown
+Bridge.M3Client.shifted(2, 2) 2	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 2	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 2	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 2	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 2	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 2	equation	no	same	shown
+Bridge.M3Client.shifted(2, 2) 2	parts	value	same	shown
+Bridge.M3Client.shifted(2, 2) 2	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 2	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 2	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 2	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 2	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 2	parts	no	same	shown
+Bridge.M3Client.shifted(2, 2) 4	equation	value	same	shown
+Bridge.M3Client.shifted(2, 2) 4	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 4	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 4	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 4	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 4	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 4	equation	no	same	shown
+Bridge.M3Client.shifted(2, 2) 4	parts	value	same	shown
+Bridge.M3Client.shifted(2, 2) 4	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 4	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 4	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 4	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 4	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 4	parts	no	same	shown
+Bridge.M3Client.shifted(0, 3) 5	equation	value	same	shown
+Bridge.M3Client.shifted(0, 3) 5	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 5	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 5	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(0, 3) 5	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(0, 3) 5	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(0, 3) 5	equation	no	same	shown
+Bridge.M3Client.shifted(0, 3) 5	parts	value	same	shown
+Bridge.M3Client.shifted(0, 3) 5	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 5	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 5	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(0, 3) 5	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(0, 3) 5	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(0, 3) 5	parts	no	same	shown
+Bridge.M3Client.shifted(1, 3) 0	equation	value	same	shown
+Bridge.M3Client.shifted(1, 3) 0	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 0	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 0	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(1, 3) 0	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(1, 3) 0	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(1, 3) 0	equation	no	same	shown
+Bridge.M3Client.shifted(1, 3) 0	parts	value	same	shown
+Bridge.M3Client.shifted(1, 3) 0	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 0	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 0	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(1, 3) 0	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(1, 3) 0	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(1, 3) 0	parts	no	same	shown
+Bridge.M3Client.shifted(2, 2) 0	equation	value	same	shown
+Bridge.M3Client.shifted(2, 2) 0	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 0	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 0	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 0	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 0	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 0	equation	no	same	shown
+Bridge.M3Client.shifted(2, 2) 0	parts	value	same	shown
+Bridge.M3Client.shifted(2, 2) 0	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 0	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 0	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 0	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 0	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 0	parts	no	same	shown
+Bridge.M3Client.shifted(2, 2) 5	equation	value	same	shown
+Bridge.M3Client.shifted(2, 2) 5	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 5	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 5	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 5	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 5	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 5	equation	no	same	shown
+Bridge.M3Client.shifted(2, 2) 5	parts	value	same	shown
+Bridge.M3Client.shifted(2, 2) 5	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 5	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(2, 2) 5	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(2, 2) 5	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(2, 2) 5	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(2, 2) 5	parts	no	same	shown
+Bridge.M3Client.shifted(3, 1) 0	equation	value	same	shown
+Bridge.M3Client.shifted(3, 1) 0	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 0	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 0	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) 0	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) 0	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) 0	equation	no	same	shown
+Bridge.M3Client.shifted(3, 1) 0	parts	value	same	shown
+Bridge.M3Client.shifted(3, 1) 0	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 0	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 0	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) 0	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) 0	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) 0	parts	no	same	shown
+Bridge.M3Client.shifted(3, 1) 5	equation	value	same	shown
+Bridge.M3Client.shifted(3, 1) 5	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 5	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 5	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) 5	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) 5	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) 5	equation	no	same	shown
+Bridge.M3Client.shifted(3, 1) 5	parts	value	same	shown
+Bridge.M3Client.shifted(3, 1) 5	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 5	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) 5	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) 5	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) 5	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) 5	parts	no	same	shown
+Bridge.M5Client.sum2(2) 1	equation	value	same	shown
+Bridge.M5Client.sum2(2) 1	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 1	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 1	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 1	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 1	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 1	equation	no	same	shown
+Bridge.M5Client.sum2(2) 1	parts	value	same	shown
+Bridge.M5Client.sum2(2) 1	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 1	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 1	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 1	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 1	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 1	parts	no	same	shown
+Bridge.M5Client.sum2(2) 2	equation	value	same	shown
+Bridge.M5Client.sum2(2) 2	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 2	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 2	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 2	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 2	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 2	equation	no	same	shown
+Bridge.M5Client.sum2(2) 2	parts	value	same	shown
+Bridge.M5Client.sum2(2) 2	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 2	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 2	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 2	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 2	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 2	parts	no	same	shown
+Bridge.M5Client.sum2(2) 5	equation	value	wrong	refused: status
+Bridge.M5Client.sum2(2) 5	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 5	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 5	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 5	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 5	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 5	equation	no	same	shown
+Bridge.M5Client.sum2(2) 5	parts	value	wrong	refused: status
+Bridge.M5Client.sum2(2) 5	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 5	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 5	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 5	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 5	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 5	parts	no	same	shown
+Bridge.M5Client.sum2(0) any	equation	value	wrong	refused: status
+Bridge.M5Client.sum2(0) any	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(0) any	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(0) any	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(0) any	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(0) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(0) any	equation	no	same	shown
+Bridge.M5Client.sum2(0) any	parts	value	wrong	refused: status
+Bridge.M5Client.sum2(0) any	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(0) any	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(0) any	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(0) any	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(0) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(0) any	parts	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) any	equation	value	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) any	equation	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) any	equation	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) any	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) any	equation	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) any	parts	value	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) any	parts	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) any	parts	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) any	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) any	parts	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) 3	equation	value	same	shown
+Bridge.M5Tests.sum2U(2, 3) 3	equation	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 3	equation	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 3	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) 3	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) 3	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) 3	equation	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) 3	parts	value	same	shown
+Bridge.M5Tests.sum2U(2, 3) 3	parts	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 3	parts	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 3	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) 3	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) 3	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) 3	parts	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) 7	equation	value	same	shown
+Bridge.M5Tests.sum2U(2, 3) 7	equation	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 7	equation	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 7	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) 7	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) 7	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) 7	equation	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) 7	parts	value	same	shown
+Bridge.M5Tests.sum2U(2, 3) 7	parts	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 7	parts	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 7	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) 7	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) 7	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) 7	parts	no	same	shown
+Bridge.M5Tests.sum2U(3, 2) any	equation	value	same	shown
+Bridge.M5Tests.sum2U(3, 2) any	equation	source	wrong	refused: status
+Bridge.M5Tests.sum2U(3, 2) any	equation	status	wrong	refused: status
+Bridge.M5Tests.sum2U(3, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(3, 2) any	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(3, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(3, 2) any	equation	no	same	shown
+Bridge.M5Tests.sum2U(3, 2) any	parts	value	same	shown
+Bridge.M5Tests.sum2U(3, 2) any	parts	source	wrong	refused: status
+Bridge.M5Tests.sum2U(3, 2) any	parts	status	wrong	refused: status
+Bridge.M5Tests.sum2U(3, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(3, 2) any	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(3, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(3, 2) any	parts	no	same	shown
+Bridge.M5Tests.dbl(2) 3	equation	value	same	shown
+Bridge.M5Tests.dbl(2) 3	equation	source	wrong	refused: status
+Bridge.M5Tests.dbl(2) 3	equation	status	wrong	refused: status
+Bridge.M5Tests.dbl(2) 3	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.dbl(2) 3	equation	detail	wrong	refused: detail
+Bridge.M5Tests.dbl(2) 3	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.dbl(2) 3	equation	no	same	shown
+Bridge.M5Tests.dbl(2) 3	parts	value	same	shown
+Bridge.M5Tests.dbl(2) 3	parts	source	wrong	refused: status
+Bridge.M5Tests.dbl(2) 3	parts	status	wrong	refused: status
+Bridge.M5Tests.dbl(2) 3	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.dbl(2) 3	parts	detail	wrong	refused: detail
+Bridge.M5Tests.dbl(2) 3	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.dbl(2) 3	parts	no	same	shown
+Bridge.M5Tests.sumSS(2) 1	equation	value	same	shown
+Bridge.M5Tests.sumSS(2) 1	equation	source	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 1	equation	status	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 1	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sumSS(2) 1	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sumSS(2) 1	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sumSS(2) 1	equation	no	same	shown
+Bridge.M5Tests.sumSS(2) 1	parts	value	same	shown
+Bridge.M5Tests.sumSS(2) 1	parts	source	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 1	parts	status	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 1	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sumSS(2) 1	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sumSS(2) 1	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sumSS(2) 1	parts	no	same	shown
+Bridge.M5Tests.sumSS(2) 5	equation	value	same	shown
+Bridge.M5Tests.sumSS(2) 5	equation	source	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 5	equation	status	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 5	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sumSS(2) 5	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sumSS(2) 5	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sumSS(2) 5	equation	no	same	shown
+Bridge.M5Tests.sumSS(2) 5	parts	value	same	shown
+Bridge.M5Tests.sumSS(2) 5	parts	source	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 5	parts	status	wrong	refused: status
+Bridge.M5Tests.sumSS(2) 5	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sumSS(2) 5	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sumSS(2) 5	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sumSS(2) 5	parts	no	same	shown
+Bridge.M5Tests.two2(1, 3, 5) any	equation	value	wrong	refused: status
+Bridge.M5Tests.two2(1, 3, 5) any	equation	source	wrong	refused: status
+Bridge.M5Tests.two2(1, 3, 5) any	equation	status	wrong	refused: status
+Bridge.M5Tests.two2(1, 3, 5) any	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.two2(1, 3, 5) any	equation	detail	wrong	refused: detail
+Bridge.M5Tests.two2(1, 3, 5) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.two2(1, 3, 5) any	equation	no	same	shown
+Bridge.M5Tests.two2(1, 3, 5) any	parts	value	wrong	refused: status
+Bridge.M5Tests.two2(1, 3, 5) any	parts	source	wrong	refused: status
+Bridge.M5Tests.two2(1, 3, 5) any	parts	status	wrong	refused: status
+Bridge.M5Tests.two2(1, 3, 5) any	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.two2(1, 3, 5) any	parts	detail	wrong	refused: detail
+Bridge.M5Tests.two2(1, 3, 5) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.two2(1, 3, 5) any	parts	no	same	shown
+Bridge.M5Tests.two2(3, 1, 5) any	equation	value	wrong	refused: status
+Bridge.M5Tests.two2(3, 1, 5) any	equation	source	wrong	refused: status
+Bridge.M5Tests.two2(3, 1, 5) any	equation	status	wrong	refused: status
+Bridge.M5Tests.two2(3, 1, 5) any	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.two2(3, 1, 5) any	equation	detail	wrong	refused: detail
+Bridge.M5Tests.two2(3, 1, 5) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.two2(3, 1, 5) any	equation	no	same	shown
+Bridge.M5Tests.two2(3, 1, 5) any	parts	value	wrong	refused: status
+Bridge.M5Tests.two2(3, 1, 5) any	parts	source	wrong	refused: status
+Bridge.M5Tests.two2(3, 1, 5) any	parts	status	wrong	refused: status
+Bridge.M5Tests.two2(3, 1, 5) any	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.two2(3, 1, 5) any	parts	detail	wrong	refused: detail
+Bridge.M5Tests.two2(3, 1, 5) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.two2(3, 1, 5) any	parts	no	same	shown
+Bridge.M5Tests.two2(2, 2, 5) any	equation	value	wrong	refused: status
+Bridge.M5Tests.two2(2, 2, 5) any	equation	source	wrong	refused: status
+Bridge.M5Tests.two2(2, 2, 5) any	equation	status	wrong	refused: status
+Bridge.M5Tests.two2(2, 2, 5) any	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.two2(2, 2, 5) any	equation	detail	wrong	refused: detail
+Bridge.M5Tests.two2(2, 2, 5) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.two2(2, 2, 5) any	equation	no	same	shown
+Bridge.M5Tests.two2(2, 2, 5) any	parts	value	wrong	refused: status
+Bridge.M5Tests.two2(2, 2, 5) any	parts	source	wrong	refused: status
+Bridge.M5Tests.two2(2, 2, 5) any	parts	status	wrong	refused: status
+Bridge.M5Tests.two2(2, 2, 5) any	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.two2(2, 2, 5) any	parts	detail	wrong	refused: detail
+Bridge.M5Tests.two2(2, 2, 5) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.two2(2, 2, 5) any	parts	no	same	shown
+Bridge.M5Tests.rel2(2) 5	equation	value	wrong	refused: status
+Bridge.M5Tests.rel2(2) 5	equation	source	wrong	refused: status
+Bridge.M5Tests.rel2(2) 5	equation	status	wrong	refused: status
+Bridge.M5Tests.rel2(2) 5	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.rel2(2) 5	equation	detail	wrong	refused: detail
+Bridge.M5Tests.rel2(2) 5	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.rel2(2) 5	equation	no	same	shown
+Bridge.M5Tests.rel2(2) 5	parts	value	wrong	refused: status
+Bridge.M5Tests.rel2(2) 5	parts	source	wrong	refused: status
+Bridge.M5Tests.rel2(2) 5	parts	status	wrong	refused: status
+Bridge.M5Tests.rel2(2) 5	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.rel2(2) 5	parts	detail	wrong	refused: detail
+Bridge.M5Tests.rel2(2) 5	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.rel2(2) 5	parts	no	same	shown
+Bridge.M7Client.twice(3, 9) 4	equation	value	same	shown
+Bridge.M7Client.twice(3, 9) 4	equation	source	wrong	refused: status
+Bridge.M7Client.twice(3, 9) 4	equation	status	wrong	refused: status
+Bridge.M7Client.twice(3, 9) 4	equation	cut	wrong	refused: cuts
+Bridge.M7Client.twice(3, 9) 4	equation	detail	wrong	refused: detail
+Bridge.M7Client.twice(3, 9) 4	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.twice(3, 9) 4	equation	no	same	shown
+Bridge.M7Client.twice(3, 9) 4	parts	value	same	shown
+Bridge.M7Client.twice(3, 9) 4	parts	source	wrong	refused: status
+Bridge.M7Client.twice(3, 9) 4	parts	status	wrong	refused: status
+Bridge.M7Client.twice(3, 9) 4	parts	cut	wrong	refused: cuts
+Bridge.M7Client.twice(3, 9) 4	parts	detail	wrong	refused: detail
+Bridge.M7Client.twice(3, 9) 4	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.twice(3, 9) 4	parts	no	same	shown
+Bridge.M7Client.twice(0, 9) 5	equation	value	same	shown
+Bridge.M7Client.twice(0, 9) 5	equation	source	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 5	equation	status	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Client.twice(0, 9) 5	equation	detail	wrong	refused: detail
+Bridge.M7Client.twice(0, 9) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.twice(0, 9) 5	equation	no	same	shown
+Bridge.M7Client.twice(0, 9) 5	parts	value	same	shown
+Bridge.M7Client.twice(0, 9) 5	parts	source	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 5	parts	status	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Client.twice(0, 9) 5	parts	detail	wrong	refused: detail
+Bridge.M7Client.twice(0, 9) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.twice(0, 9) 5	parts	no	same	shown
+Bridge.M7Client.odd(0) 4	equation	value	same	shown
+Bridge.M7Client.odd(0) 4	equation	source	wrong	refused: status
+Bridge.M7Client.odd(0) 4	equation	status	wrong	refused: status
+Bridge.M7Client.odd(0) 4	equation	cut	wrong	refused: cuts
+Bridge.M7Client.odd(0) 4	equation	detail	wrong	refused: detail
+Bridge.M7Client.odd(0) 4	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.odd(0) 4	equation	no	same	shown
+Bridge.M7Client.odd(0) 4	parts	value	same	shown
+Bridge.M7Client.odd(0) 4	parts	source	wrong	refused: status
+Bridge.M7Client.odd(0) 4	parts	status	wrong	refused: status
+Bridge.M7Client.odd(0) 4	parts	cut	wrong	refused: cuts
+Bridge.M7Client.odd(0) 4	parts	detail	wrong	refused: detail
+Bridge.M7Client.odd(0) 4	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.odd(0) 4	parts	no	same	shown
+Bridge.M7Client.odd(0) 0	equation	value	same	shown
+Bridge.M7Client.odd(0) 0	equation	source	wrong	refused: status
+Bridge.M7Client.odd(0) 0	equation	status	wrong	refused: status
+Bridge.M7Client.odd(0) 0	equation	cut	wrong	refused: cuts
+Bridge.M7Client.odd(0) 0	equation	detail	wrong	refused: detail
+Bridge.M7Client.odd(0) 0	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.odd(0) 0	equation	no	same	shown
+Bridge.M7Client.odd(0) 0	parts	value	same	shown
+Bridge.M7Client.odd(0) 0	parts	source	wrong	refused: status
+Bridge.M7Client.odd(0) 0	parts	status	wrong	refused: status
+Bridge.M7Client.odd(0) 0	parts	cut	wrong	refused: cuts
+Bridge.M7Client.odd(0) 0	parts	detail	wrong	refused: detail
+Bridge.M7Client.odd(0) 0	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.odd(0) 0	parts	no	same	shown
+Bridge.M7Client.twiceBeside(2) 4	equation	value	same	shown
+Bridge.M7Client.twiceBeside(2) 4	equation	source	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 4	equation	status	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 4	equation	cut	wrong	refused: cuts
+Bridge.M7Client.twiceBeside(2) 4	equation	detail	wrong	refused: detail
+Bridge.M7Client.twiceBeside(2) 4	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.twiceBeside(2) 4	equation	no	same	shown
+Bridge.M7Client.twiceBeside(2) 4	parts	value	same	shown
+Bridge.M7Client.twiceBeside(2) 4	parts	source	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 4	parts	status	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 4	parts	cut	wrong	refused: cuts
+Bridge.M7Client.twiceBeside(2) 4	parts	detail	wrong	refused: detail
+Bridge.M7Client.twiceBeside(2) 4	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.twiceBeside(2) 4	parts	no	same	shown
+Bridge.M7Client.capped(2, 4) any	equation	value	wrong	refused: status
+Bridge.M7Client.capped(2, 4) any	equation	source	wrong	refused: status
+Bridge.M7Client.capped(2, 4) any	equation	status	wrong	refused: status
+Bridge.M7Client.capped(2, 4) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.capped(2, 4) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.capped(2, 4) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.capped(2, 4) any	equation	no	same	shown
+Bridge.M7Client.capped(2, 4) any	parts	value	wrong	refused: status
+Bridge.M7Client.capped(2, 4) any	parts	source	wrong	refused: status
+Bridge.M7Client.capped(2, 4) any	parts	status	wrong	refused: status
+Bridge.M7Client.capped(2, 4) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.capped(2, 4) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.capped(2, 4) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.capped(2, 4) any	parts	no	same	shown
+Bridge.M7Client.capped(2, 3) any	equation	value	wrong	refused: status
+Bridge.M7Client.capped(2, 3) any	equation	source	wrong	refused: status
+Bridge.M7Client.capped(2, 3) any	equation	status	wrong	refused: status
+Bridge.M7Client.capped(2, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.capped(2, 3) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.capped(2, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.capped(2, 3) any	equation	no	same	shown
+Bridge.M7Client.capped(2, 3) any	parts	value	wrong	refused: status
+Bridge.M7Client.capped(2, 3) any	parts	source	wrong	refused: status
+Bridge.M7Client.capped(2, 3) any	parts	status	wrong	refused: status
+Bridge.M7Client.capped(2, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.capped(2, 3) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.capped(2, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.capped(2, 3) any	parts	no	same	shown
+Bridge.M7Client.ordered(3, 1) any	equation	value	wrong	refused: status
+Bridge.M7Client.ordered(3, 1) any	equation	source	wrong	refused: status
+Bridge.M7Client.ordered(3, 1) any	equation	status	wrong	refused: status
+Bridge.M7Client.ordered(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.ordered(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.ordered(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.ordered(3, 1) any	equation	no	same	shown
+Bridge.M7Client.ordered(3, 1) any	parts	value	wrong	refused: status
+Bridge.M7Client.ordered(3, 1) any	parts	source	wrong	refused: status
+Bridge.M7Client.ordered(3, 1) any	parts	status	wrong	refused: status
+Bridge.M7Client.ordered(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.ordered(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.ordered(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.ordered(3, 1) any	parts	no	same	shown
+Bridge.M7Client.ordered(1, 3) any	equation	value	wrong	refused: status
+Bridge.M7Client.ordered(1, 3) any	equation	source	wrong	refused: status
+Bridge.M7Client.ordered(1, 3) any	equation	status	wrong	refused: status
+Bridge.M7Client.ordered(1, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.ordered(1, 3) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.ordered(1, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.ordered(1, 3) any	equation	no	same	shown
+Bridge.M7Client.ordered(1, 3) any	parts	value	wrong	refused: status
+Bridge.M7Client.ordered(1, 3) any	parts	source	wrong	refused: status
+Bridge.M7Client.ordered(1, 3) any	parts	status	wrong	refused: status
+Bridge.M7Client.ordered(1, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.ordered(1, 3) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.ordered(1, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.ordered(1, 3) any	parts	no	same	shown
+Bridge.M7Client.climb(0) any	equation	value	same	shown
+Bridge.M7Client.climb(0) any	equation	source	wrong	refused: status
+Bridge.M7Client.climb(0) any	equation	status	wrong	refused: status
+Bridge.M7Client.climb(0) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.climb(0) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.climb(0) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.climb(0) any	equation	no	same	shown
+Bridge.M7Client.climb(0) any	parts	value	same	shown
+Bridge.M7Client.climb(0) any	parts	source	wrong	refused: status
+Bridge.M7Client.climb(0) any	parts	status	wrong	refused: status
+Bridge.M7Client.climb(0) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.climb(0) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.climb(0) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.climb(0) any	parts	no	same	shown
+Bridge.M7Client.parity(0) any	equation	value	same	shown
+Bridge.M7Client.parity(0) any	equation	source	wrong	refused: status
+Bridge.M7Client.parity(0) any	equation	status	wrong	refused: status
+Bridge.M7Client.parity(0) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.parity(0) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.parity(0) any	equation	leftOut	wrong	refused: something shown is missing
+Bridge.M7Client.parity(0) any	equation	no	same	shown
+Bridge.M7Client.parity(0) any	parts	value	same	shown
+Bridge.M7Client.parity(0) any	parts	source	wrong	refused: status
+Bridge.M7Client.parity(0) any	parts	status	wrong	refused: status
+Bridge.M7Client.parity(0) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.parity(0) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.parity(0) any	parts	leftOut	wrong	shown
+Bridge.M7Client.parity(0) any	parts	no	same	shown
+Bridge.M7Client.together(5) any	equation	value	wrong	refused: status
+Bridge.M7Client.together(5) any	equation	source	wrong	refused: status
+Bridge.M7Client.together(5) any	equation	status	wrong	refused: status
+Bridge.M7Client.together(5) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.together(5) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.together(5) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.together(5) any	equation	no	same	shown
+Bridge.M7Client.together(5) any	parts	value	wrong	refused: status
+Bridge.M7Client.together(5) any	parts	source	wrong	refused: status
+Bridge.M7Client.together(5) any	parts	status	wrong	refused: status
+Bridge.M7Client.together(5) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.together(5) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.together(5) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.together(5) any	parts	no	same	shown
+Bridge.M7Client.together(0) any	equation	value	wrong	refused: status
+Bridge.M7Client.together(0) any	equation	source	wrong	refused: status
+Bridge.M7Client.together(0) any	equation	status	wrong	refused: status
+Bridge.M7Client.together(0) any	equation	cut	wrong	refused: cuts
+Bridge.M7Client.together(0) any	equation	detail	wrong	refused: detail
+Bridge.M7Client.together(0) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.together(0) any	equation	no	same	shown
+Bridge.M7Client.together(0) any	parts	value	wrong	refused: status
+Bridge.M7Client.together(0) any	parts	source	wrong	refused: status
+Bridge.M7Client.together(0) any	parts	status	wrong	refused: status
+Bridge.M7Client.together(0) any	parts	cut	wrong	refused: cuts
+Bridge.M7Client.together(0) any	parts	detail	wrong	refused: detail
+Bridge.M7Client.together(0) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.together(0) any	parts	no	same	shown
+Bridge.M7Client.twice(0, 9) 4	equation	value	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 4	equation	source	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 4	equation	status	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 4	equation	cut	wrong	refused: cuts
+Bridge.M7Client.twice(0, 9) 4	equation	detail	wrong	refused: detail
+Bridge.M7Client.twice(0, 9) 4	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.twice(0, 9) 4	equation	no	same	shown
+Bridge.M7Client.twice(0, 9) 4	parts	value	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 4	parts	source	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 4	parts	status	wrong	refused: status
+Bridge.M7Client.twice(0, 9) 4	parts	cut	wrong	refused: cuts
+Bridge.M7Client.twice(0, 9) 4	parts	detail	wrong	refused: detail
+Bridge.M7Client.twice(0, 9) 4	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.twice(0, 9) 4	parts	no	same	shown
+Bridge.M7Client.odd(0) 5	equation	value	wrong	refused: status
+Bridge.M7Client.odd(0) 5	equation	source	wrong	refused: status
+Bridge.M7Client.odd(0) 5	equation	status	wrong	refused: status
+Bridge.M7Client.odd(0) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Client.odd(0) 5	equation	detail	wrong	refused: detail
+Bridge.M7Client.odd(0) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.odd(0) 5	equation	no	same	shown
+Bridge.M7Client.odd(0) 5	parts	value	wrong	refused: status
+Bridge.M7Client.odd(0) 5	parts	source	wrong	refused: status
+Bridge.M7Client.odd(0) 5	parts	status	wrong	refused: status
+Bridge.M7Client.odd(0) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Client.odd(0) 5	parts	detail	wrong	refused: detail
+Bridge.M7Client.odd(0) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.odd(0) 5	parts	no	same	shown
+Bridge.M7Client.twiceBeside(1) 4	equation	value	wrong	refused: status
+Bridge.M7Client.twiceBeside(1) 4	equation	source	wrong	refused: status
+Bridge.M7Client.twiceBeside(1) 4	equation	status	wrong	refused: status
+Bridge.M7Client.twiceBeside(1) 4	equation	cut	wrong	refused: cuts
+Bridge.M7Client.twiceBeside(1) 4	equation	detail	wrong	refused: detail
+Bridge.M7Client.twiceBeside(1) 4	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.twiceBeside(1) 4	equation	no	same	shown
+Bridge.M7Client.twiceBeside(1) 4	parts	value	wrong	refused: status
+Bridge.M7Client.twiceBeside(1) 4	parts	source	wrong	refused: status
+Bridge.M7Client.twiceBeside(1) 4	parts	status	wrong	refused: status
+Bridge.M7Client.twiceBeside(1) 4	parts	cut	wrong	refused: cuts
+Bridge.M7Client.twiceBeside(1) 4	parts	detail	wrong	refused: detail
+Bridge.M7Client.twiceBeside(1) 4	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.twiceBeside(1) 4	parts	no	same	shown
+Bridge.M7Client.twiceBeside(2) 7	equation	value	same	shown
+Bridge.M7Client.twiceBeside(2) 7	equation	source	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 7	equation	status	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 7	equation	cut	wrong	refused: cuts
+Bridge.M7Client.twiceBeside(2) 7	equation	detail	wrong	refused: detail
+Bridge.M7Client.twiceBeside(2) 7	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.twiceBeside(2) 7	equation	no	same	shown
+Bridge.M7Client.twiceBeside(2) 7	parts	value	same	shown
+Bridge.M7Client.twiceBeside(2) 7	parts	source	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 7	parts	status	wrong	refused: status
+Bridge.M7Client.twiceBeside(2) 7	parts	cut	wrong	refused: cuts
+Bridge.M7Client.twiceBeside(2) 7	parts	detail	wrong	refused: detail
+Bridge.M7Client.twiceBeside(2) 7	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.twiceBeside(2) 7	parts	no	same	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	value	same	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	source	same	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	status	wrong	refused: status
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	cut	wrong	refused: cuts
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	detail	wrong	refused: something shown is missing
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	leftOut	wrong	refused: left out
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	equation	no	same	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	value	same	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	source	same	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	status	wrong	refused: status
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	cut	wrong	refused: cuts
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	detail	wrong	shown
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	leftOut	wrong	refused: left out
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	parts	no	same	shown
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	value	same	shown
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	source	same	shown
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	status	wrong	refused: status
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	cut	wrong	refused: cuts
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	detail	wrong	refused: detail
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	leftOut	wrong	refused: left out
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	equation	no	same	shown
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	value	same	shown
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	source	same	shown
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	status	wrong	refused: status
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	cut	wrong	refused: cuts
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	detail	wrong	refused: detail
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	leftOut	wrong	refused: left out
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	parts	no	same	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	value	same	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	source	same	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	status	wrong	refused: status
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	cut	wrong	refused: cuts
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	detail	wrong	refused: something shown is missing
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	leftOut	wrong	refused: left out
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	equation	no	same	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	value	same	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	source	same	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	status	wrong	refused: status
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	cut	wrong	refused: cuts
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	detail	wrong	shown
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	leftOut	wrong	refused: left out
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	parts	no	same	shown
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	value	same	shown
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	source	same	shown
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	status	wrong	refused: status
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	cut	wrong	refused: cuts
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	detail	wrong	refused: detail
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	leftOut	wrong	refused: left out
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	equation	no	same	shown
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	value	same	shown
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	source	same	shown
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	status	wrong	refused: status
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	cut	wrong	refused: cuts
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	detail	wrong	refused: detail
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	leftOut	wrong	refused: left out
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	parts	no	same	shown
+Bridge.M19Client.equation() any	equation	value	same	shown
+Bridge.M19Client.equation() any	equation	source	wrong	refused: status
+Bridge.M19Client.equation() any	equation	status	wrong	refused: status
+Bridge.M19Client.equation() any	equation	cut	wrong	refused: cuts
+Bridge.M19Client.equation() any	equation	detail	wrong	refused: detail
+Bridge.M19Client.equation() any	equation	leftOut	wrong	refused: left out
+Bridge.M19Client.equation() any	equation	no	same	shown
+Bridge.M19Client.equation() any	parts	value	same	shown
+Bridge.M19Client.equation() any	parts	source	wrong	refused: status
+Bridge.M19Client.equation() any	parts	status	wrong	refused: status
+Bridge.M19Client.equation() any	parts	cut	wrong	refused: cuts
+Bridge.M19Client.equation() any	parts	detail	wrong	refused: detail
+Bridge.M19Client.equation() any	parts	leftOut	wrong	refused: left out
+Bridge.M19Client.equation() any	parts	no	same	shown
+Bridge.M19Client.raised() any	equation	value	same	shown
+Bridge.M19Client.raised() any	equation	source	wrong	refused: status
+Bridge.M19Client.raised() any	equation	status	wrong	refused: status
+Bridge.M19Client.raised() any	equation	cut	wrong	refused: cuts
+Bridge.M19Client.raised() any	equation	detail	wrong	refused: detail
+Bridge.M19Client.raised() any	equation	leftOut	wrong	refused: left out
+Bridge.M19Client.raised() any	equation	no	same	shown
+Bridge.M19Client.raised() any	parts	value	same	shown
+Bridge.M19Client.raised() any	parts	source	wrong	refused: status
+Bridge.M19Client.raised() any	parts	status	wrong	refused: status
+Bridge.M19Client.raised() any	parts	cut	wrong	refused: cuts
+Bridge.M19Client.raised() any	parts	detail	wrong	refused: detail
+Bridge.M19Client.raised() any	parts	leftOut	wrong	refused: left out
+Bridge.M19Client.raised() any	parts	no	same	shown
+Bridge.M19Client.summed() any	equation	value	same	shown
+Bridge.M19Client.summed() any	equation	source	wrong	refused: status
+Bridge.M19Client.summed() any	equation	status	wrong	refused: status
+Bridge.M19Client.summed() any	equation	cut	wrong	refused: cuts
+Bridge.M19Client.summed() any	equation	detail	wrong	refused: detail
+Bridge.M19Client.summed() any	equation	leftOut	wrong	refused: left out
+Bridge.M19Client.summed() any	equation	no	same	shown
+Bridge.M19Client.summed() any	parts	value	same	shown
+Bridge.M19Client.summed() any	parts	source	wrong	refused: status
+Bridge.M19Client.summed() any	parts	status	wrong	refused: status
+Bridge.M19Client.summed() any	parts	cut	wrong	refused: cuts
+Bridge.M19Client.summed() any	parts	detail	wrong	refused: detail
+Bridge.M19Client.summed() any	parts	leftOut	wrong	refused: left out
+Bridge.M19Client.summed() any	parts	no	same	shown
+Bridge.M19Client.raised() 0	equation	value	same	shown
+Bridge.M19Client.raised() 0	equation	source	wrong	refused: status
+Bridge.M19Client.raised() 0	equation	status	wrong	refused: status
+Bridge.M19Client.raised() 0	equation	cut	wrong	refused: cuts
+Bridge.M19Client.raised() 0	equation	detail	wrong	refused: detail
+Bridge.M19Client.raised() 0	equation	leftOut	wrong	refused: left out
+Bridge.M19Client.raised() 0	equation	no	same	shown
+Bridge.M19Client.raised() 0	parts	value	same	shown
+Bridge.M19Client.raised() 0	parts	source	wrong	refused: status
+Bridge.M19Client.raised() 0	parts	status	wrong	refused: status
+Bridge.M19Client.raised() 0	parts	cut	wrong	refused: cuts
+Bridge.M19Client.raised() 0	parts	detail	wrong	refused: detail
+Bridge.M19Client.raised() 0	parts	leftOut	wrong	refused: left out
+Bridge.M19Client.raised() 0	parts	no	same	shown
+Bridge.A5Tests.threeRows(0) any	equation	value	same	shown
+Bridge.A5Tests.threeRows(0) any	equation	source	same	shown
+Bridge.A5Tests.threeRows(0) any	equation	status	wrong	refused: status
+Bridge.A5Tests.threeRows(0) any	equation	cut	wrong	refused: cuts
+Bridge.A5Tests.threeRows(0) any	equation	detail	wrong	refused: detail
+Bridge.A5Tests.threeRows(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A5Tests.threeRows(0) any	equation	no	same	shown
+Bridge.A5Tests.threeRows(0) any	parts	value	same	shown
+Bridge.A5Tests.threeRows(0) any	parts	source	same	shown
+Bridge.A5Tests.threeRows(0) any	parts	status	wrong	refused: status
+Bridge.A5Tests.threeRows(0) any	parts	cut	wrong	refused: cuts
+Bridge.A5Tests.threeRows(0) any	parts	detail	wrong	refused: detail
+Bridge.A5Tests.threeRows(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A5Tests.threeRows(0) any	parts	no	same	shown
+Bridge.A5Tests.twoSat(0) any	equation	value	wrong	refused: status
+Bridge.A5Tests.twoSat(0) any	equation	source	wrong	refused: status
+Bridge.A5Tests.twoSat(0) any	equation	status	wrong	refused: status
+Bridge.A5Tests.twoSat(0) any	equation	cut	wrong	refused: cuts
+Bridge.A5Tests.twoSat(0) any	equation	detail	wrong	refused: detail
+Bridge.A5Tests.twoSat(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A5Tests.twoSat(0) any	equation	no	same	shown
+Bridge.A5Tests.twoSat(0) any	parts	value	wrong	refused: status
+Bridge.A5Tests.twoSat(0) any	parts	source	wrong	refused: status
+Bridge.A5Tests.twoSat(0) any	parts	status	wrong	refused: status
+Bridge.A5Tests.twoSat(0) any	parts	cut	wrong	refused: cuts
+Bridge.A5Tests.twoSat(0) any	parts	detail	wrong	refused: detail
+Bridge.A5Tests.twoSat(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A5Tests.twoSat(0) any	parts	no	same	shown
+Bridge.A5Tests.cutFull(0) any	equation	value	same	shown
+Bridge.A5Tests.cutFull(0) any	equation	source	wrong	refused: status
+Bridge.A5Tests.cutFull(0) any	equation	status	wrong	refused: status
+Bridge.A5Tests.cutFull(0) any	equation	cut	wrong	refused: cuts
+Bridge.A5Tests.cutFull(0) any	equation	detail	wrong	refused: something shown is missing
+Bridge.A5Tests.cutFull(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A5Tests.cutFull(0) any	equation	no	same	shown
+Bridge.A5Tests.cutFull(0) any	parts	value	same	shown
+Bridge.A5Tests.cutFull(0) any	parts	source	wrong	refused: status
+Bridge.A5Tests.cutFull(0) any	parts	status	wrong	refused: status
+Bridge.A5Tests.cutFull(0) any	parts	cut	wrong	refused: cuts
+Bridge.A5Tests.cutFull(0) any	parts	detail	wrong	shown
+Bridge.A5Tests.cutFull(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A5Tests.cutFull(0) any	parts	no	same	shown
+Bridge.A5Tests.cutLess(0) any	equation	value	same	shown
+Bridge.A5Tests.cutLess(0) any	equation	source	same	shown
+Bridge.A5Tests.cutLess(0) any	equation	status	wrong	refused: status
+Bridge.A5Tests.cutLess(0) any	equation	cut	wrong	refused: cuts
+Bridge.A5Tests.cutLess(0) any	equation	detail	wrong	refused: detail
+Bridge.A5Tests.cutLess(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A5Tests.cutLess(0) any	equation	no	same	shown
+Bridge.A5Tests.cutLess(0) any	parts	value	same	shown
+Bridge.A5Tests.cutLess(0) any	parts	source	same	shown
+Bridge.A5Tests.cutLess(0) any	parts	status	wrong	refused: status
+Bridge.A5Tests.cutLess(0) any	parts	cut	wrong	refused: cuts
+Bridge.A5Tests.cutLess(0) any	parts	detail	wrong	refused: detail
+Bridge.A5Tests.cutLess(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A5Tests.cutLess(0) any	parts	no	same	shown
+Bridge.A5Tests.badHint(0) any	equation	value	same	shown
+Bridge.A5Tests.badHint(0) any	equation	source	same	shown
+Bridge.A5Tests.badHint(0) any	equation	status	wrong	refused: status
+Bridge.A5Tests.badHint(0) any	equation	cut	wrong	refused: cuts
+Bridge.A5Tests.badHint(0) any	equation	detail	wrong	refused: detail
+Bridge.A5Tests.badHint(0) any	equation	leftOut	wrong	refused: left out
+Bridge.A5Tests.badHint(0) any	equation	no	same	shown
+Bridge.A5Tests.badHint(0) any	parts	value	same	shown
+Bridge.A5Tests.badHint(0) any	parts	source	same	shown
+Bridge.A5Tests.badHint(0) any	parts	status	wrong	refused: status
+Bridge.A5Tests.badHint(0) any	parts	cut	wrong	refused: cuts
+Bridge.A5Tests.badHint(0) any	parts	detail	wrong	refused: detail
+Bridge.A5Tests.badHint(0) any	parts	leftOut	wrong	refused: left out
+Bridge.A5Tests.badHint(0) any	parts	no	same	shown
+Bridge.M12Client.crowded(30) 1	equation	value	wrong	refused: status
+Bridge.M12Client.crowded(30) 1	equation	source	wrong	refused: status
+Bridge.M12Client.crowded(30) 1	equation	status	wrong	refused: status
+Bridge.M12Client.crowded(30) 1	equation	cut	wrong	refused: cuts
+Bridge.M12Client.crowded(30) 1	equation	detail	wrong	refused: detail
+Bridge.M12Client.crowded(30) 1	equation	leftOut	wrong	refused: left out
+Bridge.M12Client.crowded(30) 1	equation	no	same	shown
+Bridge.M12Client.crowded(30) 1	parts	value	wrong	refused: status
+Bridge.M12Client.crowded(30) 1	parts	source	wrong	refused: status
+Bridge.M12Client.crowded(30) 1	parts	status	wrong	refused: status
+Bridge.M12Client.crowded(30) 1	parts	cut	wrong	refused: cuts
+Bridge.M12Client.crowded(30) 1	parts	detail	wrong	refused: detail
+Bridge.M12Client.crowded(30) 1	parts	leftOut	wrong	refused: left out
+Bridge.M12Client.crowded(30) 1	parts	no	same	shown
+Bridge.M11Client.three(100, 40) 80	equation	value	wrong	refused: status
+Bridge.M11Client.three(100, 40) 80	equation	source	wrong	refused: status
+Bridge.M11Client.three(100, 40) 80	equation	status	wrong	refused: status
+Bridge.M11Client.three(100, 40) 80	equation	cut	wrong	refused: cuts
+Bridge.M11Client.three(100, 40) 80	equation	detail	wrong	refused: detail
+Bridge.M11Client.three(100, 40) 80	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.three(100, 40) 80	equation	no	same	shown
+Bridge.M11Client.three(100, 40) 80	parts	value	wrong	refused: status
+Bridge.M11Client.three(100, 40) 80	parts	source	wrong	refused: status
+Bridge.M11Client.three(100, 40) 80	parts	status	wrong	refused: status
+Bridge.M11Client.three(100, 40) 80	parts	cut	wrong	refused: cuts
+Bridge.M11Client.three(100, 40) 80	parts	detail	wrong	refused: detail
+Bridge.M11Client.three(100, 40) 80	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.three(100, 40) 80	parts	no	same	shown
+Bridge.M12Client.crowded(30) any	equation	value	wrong	refused: status
+Bridge.M12Client.crowded(30) any	equation	source	wrong	refused: status
+Bridge.M12Client.crowded(30) any	equation	status	wrong	refused: status
+Bridge.M12Client.crowded(30) any	equation	cut	wrong	refused: cuts
+Bridge.M12Client.crowded(30) any	equation	detail	wrong	refused: detail
+Bridge.M12Client.crowded(30) any	equation	leftOut	wrong	refused: left out
+Bridge.M12Client.crowded(30) any	equation	no	same	shown
+Bridge.M12Client.crowded(30) any	parts	value	wrong	refused: status
+Bridge.M12Client.crowded(30) any	parts	source	wrong	refused: status
+Bridge.M12Client.crowded(30) any	parts	status	wrong	refused: status
+Bridge.M12Client.crowded(30) any	parts	cut	wrong	refused: cuts
+Bridge.M12Client.crowded(30) any	parts	detail	wrong	refused: detail
+Bridge.M12Client.crowded(30) any	parts	leftOut	wrong	refused: left out
+Bridge.M12Client.crowded(30) any	parts	no	same	shown
+Bridge.M11Client.three(100, 33) any	equation	value	same	shown
+Bridge.M11Client.three(100, 33) any	equation	source	same	shown
+Bridge.M11Client.three(100, 33) any	equation	status	wrong	refused: status
+Bridge.M11Client.three(100, 33) any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.three(100, 33) any	equation	detail	wrong	refused: detail
+Bridge.M11Client.three(100, 33) any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.three(100, 33) any	equation	no	same	shown
+Bridge.M11Client.three(100, 33) any	parts	value	same	shown
+Bridge.M11Client.three(100, 33) any	parts	source	same	shown
+Bridge.M11Client.three(100, 33) any	parts	status	wrong	refused: status
+Bridge.M11Client.three(100, 33) any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.three(100, 33) any	parts	detail	wrong	refused: detail
+Bridge.M11Client.three(100, 33) any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.three(100, 33) any	parts	no	same	shown
+Bridge.M12Client.gap() any	equation	value	same	shown
+Bridge.M12Client.gap() any	equation	source	same	shown
+Bridge.M12Client.gap() any	equation	status	wrong	refused: status
+Bridge.M12Client.gap() any	equation	cut	wrong	refused: cuts
+Bridge.M12Client.gap() any	equation	detail	wrong	refused: detail
+Bridge.M12Client.gap() any	equation	leftOut	wrong	refused: left out
+Bridge.M12Client.gap() any	equation	no	same	shown
+Bridge.M12Client.gap() any	parts	value	same	shown
+Bridge.M12Client.gap() any	parts	source	same	shown
+Bridge.M12Client.gap() any	parts	status	wrong	refused: status
+Bridge.M12Client.gap() any	parts	cut	wrong	refused: cuts
+Bridge.M12Client.gap() any	parts	detail	wrong	refused: detail
+Bridge.M12Client.gap() any	parts	leftOut	wrong	refused: left out
+Bridge.M12Client.gap() any	parts	no	same	shown
+Bridge.M12Client.gapSum() any	equation	value	same	shown
+Bridge.M12Client.gapSum() any	equation	source	wrong	refused: status
+Bridge.M12Client.gapSum() any	equation	status	wrong	refused: status
+Bridge.M12Client.gapSum() any	equation	cut	wrong	refused: cuts
+Bridge.M12Client.gapSum() any	equation	detail	wrong	refused: detail
+Bridge.M12Client.gapSum() any	equation	leftOut	wrong	refused: left out
+Bridge.M12Client.gapSum() any	equation	no	same	shown
+Bridge.M12Client.gapSum() any	parts	value	same	shown
+Bridge.M12Client.gapSum() any	parts	source	wrong	refused: status
+Bridge.M12Client.gapSum() any	parts	status	wrong	refused: status
+Bridge.M12Client.gapSum() any	parts	cut	wrong	refused: cuts
+Bridge.M12Client.gapSum() any	parts	detail	wrong	refused: detail
+Bridge.M12Client.gapSum() any	parts	leftOut	wrong	refused: left out
+Bridge.M12Client.gapSum() any	parts	no	same	shown
+Bridge.M1Client.bounded(2) any	equation	value	wrong	refused: status
+Bridge.M1Client.bounded(2) any	equation	source	wrong	refused: status
+Bridge.M1Client.bounded(2) any	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(2) any	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(2) any	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(2) any	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(2) any	equation	no	same	shown
+Bridge.M1Client.bounded(2) any	parts	value	wrong	refused: status
+Bridge.M1Client.bounded(2) any	parts	source	wrong	refused: status
+Bridge.M1Client.bounded(2) any	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(2) any	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(2) any	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(2) any	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(2) any	parts	no	same	shown
+Bridge.M1Client.bounded(2) 4	equation	value	same	shown
+Bridge.M1Client.bounded(2) 4	equation	source	wrong	refused: status
+Bridge.M1Client.bounded(2) 4	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(2) 4	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(2) 4	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(2) 4	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(2) 4	equation	no	same	shown
+Bridge.M1Client.bounded(2) 4	parts	value	same	shown
+Bridge.M1Client.bounded(2) 4	parts	source	wrong	refused: status
+Bridge.M1Client.bounded(2) 4	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(2) 4	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(2) 4	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(2) 4	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(2) 4	parts	no	same	shown
+Bridge.M1Client.bounded(4) any	equation	value	same	shown
+Bridge.M1Client.bounded(4) any	equation	source	wrong	refused: status
+Bridge.M1Client.bounded(4) any	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(4) any	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(4) any	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(4) any	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(4) any	equation	no	same	shown
+Bridge.M1Client.bounded(4) any	parts	value	same	shown
+Bridge.M1Client.bounded(4) any	parts	source	wrong	refused: status
+Bridge.M1Client.bounded(4) any	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(4) any	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(4) any	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(4) any	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(4) any	parts	no	same	shown
+Bridge.M1Client.bounded(3) 2	equation	value	same	shown
+Bridge.M1Client.bounded(3) 2	equation	source	wrong	refused: status
+Bridge.M1Client.bounded(3) 2	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(3) 2	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(3) 2	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(3) 2	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(3) 2	equation	no	same	shown
+Bridge.M1Client.bounded(3) 2	parts	value	same	shown
+Bridge.M1Client.bounded(3) 2	parts	source	wrong	refused: status
+Bridge.M1Client.bounded(3) 2	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(3) 2	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(3) 2	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(3) 2	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(3) 2	parts	no	same	shown
+Bridge.M1Client.bounded(3) 4	equation	value	same	shown
+Bridge.M1Client.bounded(3) 4	equation	source	wrong	refused: status
+Bridge.M1Client.bounded(3) 4	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(3) 4	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(3) 4	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(3) 4	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(3) 4	equation	no	same	shown
+Bridge.M1Client.bounded(3) 4	parts	value	same	shown
+Bridge.M1Client.bounded(3) 4	parts	source	wrong	refused: status
+Bridge.M1Client.bounded(3) 4	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(3) 4	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(3) 4	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(3) 4	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(3) 4	parts	no	same	shown
+Bridge.M2Client.between(1, 3) 0	equation	value	same	shown
+Bridge.M2Client.between(1, 3) 0	equation	source	wrong	refused: status
+Bridge.M2Client.between(1, 3) 0	equation	status	wrong	refused: status
+Bridge.M2Client.between(1, 3) 0	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(1, 3) 0	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(1, 3) 0	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(1, 3) 0	equation	no	same	shown
+Bridge.M2Client.between(1, 3) 0	parts	value	same	shown
+Bridge.M2Client.between(1, 3) 0	parts	source	wrong	refused: status
+Bridge.M2Client.between(1, 3) 0	parts	status	wrong	refused: status
+Bridge.M2Client.between(1, 3) 0	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(1, 3) 0	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(1, 3) 0	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(1, 3) 0	parts	no	same	shown
+Bridge.M2Client.between(2, 2) any	equation	value	wrong	refused: status
+Bridge.M2Client.between(2, 2) any	equation	source	wrong	refused: status
+Bridge.M2Client.between(2, 2) any	equation	status	wrong	refused: status
+Bridge.M2Client.between(2, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(2, 2) any	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(2, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(2, 2) any	equation	no	same	shown
+Bridge.M2Client.between(2, 2) any	parts	value	wrong	refused: status
+Bridge.M2Client.between(2, 2) any	parts	source	wrong	refused: status
+Bridge.M2Client.between(2, 2) any	parts	status	wrong	refused: status
+Bridge.M2Client.between(2, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(2, 2) any	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(2, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(2, 2) any	parts	no	same	shown
+Bridge.M2Client.between(2, 2) 1	equation	value	same	shown
+Bridge.M2Client.between(2, 2) 1	equation	source	wrong	refused: status
+Bridge.M2Client.between(2, 2) 1	equation	status	wrong	refused: status
+Bridge.M2Client.between(2, 2) 1	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(2, 2) 1	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(2, 2) 1	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(2, 2) 1	equation	no	same	shown
+Bridge.M2Client.between(2, 2) 1	parts	value	same	shown
+Bridge.M2Client.between(2, 2) 1	parts	source	wrong	refused: status
+Bridge.M2Client.between(2, 2) 1	parts	status	wrong	refused: status
+Bridge.M2Client.between(2, 2) 1	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(2, 2) 1	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(2, 2) 1	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(2, 2) 1	parts	no	same	shown
+Bridge.M2Client.between(2, 2) 3	equation	value	same	shown
+Bridge.M2Client.between(2, 2) 3	equation	source	wrong	refused: status
+Bridge.M2Client.between(2, 2) 3	equation	status	wrong	refused: status
+Bridge.M2Client.between(2, 2) 3	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between(2, 2) 3	equation	detail	wrong	refused: detail
+Bridge.M2Client.between(2, 2) 3	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between(2, 2) 3	equation	no	same	shown
+Bridge.M2Client.between(2, 2) 3	parts	value	same	shown
+Bridge.M2Client.between(2, 2) 3	parts	source	wrong	refused: status
+Bridge.M2Client.between(2, 2) 3	parts	status	wrong	refused: status
+Bridge.M2Client.between(2, 2) 3	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between(2, 2) 3	parts	detail	wrong	refused: detail
+Bridge.M2Client.between(2, 2) 3	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between(2, 2) 3	parts	no	same	shown
+Bridge.M2Client.between'(3, 1) any	equation	value	same	shown
+Bridge.M2Client.between'(3, 1) any	equation	source	wrong	refused: status
+Bridge.M2Client.between'(3, 1) any	equation	status	wrong	refused: status
+Bridge.M2Client.between'(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between'(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.M2Client.between'(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between'(3, 1) any	equation	no	same	shown
+Bridge.M2Client.between'(3, 1) any	parts	value	same	shown
+Bridge.M2Client.between'(3, 1) any	parts	source	wrong	refused: status
+Bridge.M2Client.between'(3, 1) any	parts	status	wrong	refused: status
+Bridge.M2Client.between'(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between'(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.M2Client.between'(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between'(3, 1) any	parts	no	same	shown
+Bridge.M4Client.plusLo(2, 4) any	equation	value	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) any	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) any	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) any	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) any	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) any	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) any	equation	no	same	shown
+Bridge.M4Client.plusLo(2, 4) any	parts	value	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) any	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) any	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) any	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) any	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) any	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) any	parts	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 1	equation	value	same	shown
+Bridge.M4Client.plusLo(2, 4) 1	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 1	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 1	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 1	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 1	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 1	equation	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 1	parts	value	same	shown
+Bridge.M4Client.plusLo(2, 4) 1	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 1	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 1	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 1	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 1	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 1	parts	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 2	equation	value	same	shown
+Bridge.M4Client.plusLo(2, 4) 2	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 2	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 2	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 2	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 2	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 2	equation	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 2	parts	value	same	shown
+Bridge.M4Client.plusLo(2, 4) 2	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 2	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 2	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 2	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 2	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 2	parts	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 7	equation	value	same	shown
+Bridge.M4Client.plusLo(2, 4) 7	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 7	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 7	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 7	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 7	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 7	equation	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 7	parts	value	same	shown
+Bridge.M4Client.plusLo(2, 4) 7	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 7	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 7	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 7	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 7	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 7	parts	no	same	shown
+Bridge.M4Client.plusLo(4, 2) any	equation	value	same	shown
+Bridge.M4Client.plusLo(4, 2) any	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(4, 2) any	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(4, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(4, 2) any	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(4, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(4, 2) any	equation	no	same	shown
+Bridge.M4Client.plusLo(4, 2) any	parts	value	same	shown
+Bridge.M4Client.plusLo(4, 2) any	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(4, 2) any	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(4, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(4, 2) any	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(4, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(4, 2) any	parts	no	same	shown
+Bridge.M6Client.capped(2, 5) 5	equation	value	wrong	refused: status
+Bridge.M6Client.capped(2, 5) 5	equation	source	wrong	refused: status
+Bridge.M6Client.capped(2, 5) 5	equation	status	wrong	refused: status
+Bridge.M6Client.capped(2, 5) 5	equation	cut	wrong	refused: cuts
+Bridge.M6Client.capped(2, 5) 5	equation	detail	wrong	refused: detail
+Bridge.M6Client.capped(2, 5) 5	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.capped(2, 5) 5	equation	no	same	shown
+Bridge.M6Client.capped(2, 5) 5	parts	value	wrong	refused: status
+Bridge.M6Client.capped(2, 5) 5	parts	source	wrong	refused: status
+Bridge.M6Client.capped(2, 5) 5	parts	status	wrong	refused: status
+Bridge.M6Client.capped(2, 5) 5	parts	cut	wrong	refused: cuts
+Bridge.M6Client.capped(2, 5) 5	parts	detail	wrong	refused: detail
+Bridge.M6Client.capped(2, 5) 5	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.capped(2, 5) 5	parts	no	same	shown
+Bridge.M6Client.capped(2, 4) 5	equation	value	same	shown
+Bridge.M6Client.capped(2, 4) 5	equation	source	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 5	equation	status	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 5	equation	cut	wrong	refused: cuts
+Bridge.M6Client.capped(2, 4) 5	equation	detail	wrong	refused: detail
+Bridge.M6Client.capped(2, 4) 5	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.capped(2, 4) 5	equation	no	same	shown
+Bridge.M6Client.capped(2, 4) 5	parts	value	same	shown
+Bridge.M6Client.capped(2, 4) 5	parts	source	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 5	parts	status	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 5	parts	cut	wrong	refused: cuts
+Bridge.M6Client.capped(2, 4) 5	parts	detail	wrong	refused: detail
+Bridge.M6Client.capped(2, 4) 5	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.capped(2, 4) 5	parts	no	same	shown
+Bridge.M6Client.capped(2, 4) 4	equation	value	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 4	equation	source	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 4	equation	status	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 4	equation	cut	wrong	refused: cuts
+Bridge.M6Client.capped(2, 4) 4	equation	detail	wrong	refused: detail
+Bridge.M6Client.capped(2, 4) 4	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.capped(2, 4) 4	equation	no	same	shown
+Bridge.M6Client.capped(2, 4) 4	parts	value	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 4	parts	source	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 4	parts	status	wrong	refused: status
+Bridge.M6Client.capped(2, 4) 4	parts	cut	wrong	refused: cuts
+Bridge.M6Client.capped(2, 4) 4	parts	detail	wrong	refused: detail
+Bridge.M6Client.capped(2, 4) 4	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.capped(2, 4) 4	parts	no	same	shown
+Bridge.M6Client.upTo(2) 5	equation	value	wrong	refused: status
+Bridge.M6Client.upTo(2) 5	equation	source	wrong	refused: status
+Bridge.M6Client.upTo(2) 5	equation	status	wrong	refused: status
+Bridge.M6Client.upTo(2) 5	equation	cut	wrong	refused: cuts
+Bridge.M6Client.upTo(2) 5	equation	detail	wrong	refused: detail
+Bridge.M6Client.upTo(2) 5	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.upTo(2) 5	equation	no	same	shown
+Bridge.M6Client.upTo(2) 5	parts	value	wrong	refused: status
+Bridge.M6Client.upTo(2) 5	parts	source	wrong	refused: status
+Bridge.M6Client.upTo(2) 5	parts	status	wrong	refused: status
+Bridge.M6Client.upTo(2) 5	parts	cut	wrong	refused: cuts
+Bridge.M6Client.upTo(2) 5	parts	detail	wrong	refused: detail
+Bridge.M6Client.upTo(2) 5	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.upTo(2) 5	parts	no	same	shown
+Bridge.M6Client.upTo(2) 3	equation	value	same	shown
+Bridge.M6Client.upTo(2) 3	equation	source	wrong	refused: status
+Bridge.M6Client.upTo(2) 3	equation	status	wrong	refused: status
+Bridge.M6Client.upTo(2) 3	equation	cut	wrong	refused: cuts
+Bridge.M6Client.upTo(2) 3	equation	detail	wrong	refused: detail
+Bridge.M6Client.upTo(2) 3	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.upTo(2) 3	equation	no	same	shown
+Bridge.M6Client.upTo(2) 3	parts	value	same	shown
+Bridge.M6Client.upTo(2) 3	parts	source	wrong	refused: status
+Bridge.M6Client.upTo(2) 3	parts	status	wrong	refused: status
+Bridge.M6Client.upTo(2) 3	parts	cut	wrong	refused: cuts
+Bridge.M6Client.upTo(2) 3	parts	detail	wrong	refused: detail
+Bridge.M6Client.upTo(2) 3	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.upTo(2) 3	parts	no	same	shown
+Bridge.M6Client.downTo(10) 3	equation	value	wrong	refused: status
+Bridge.M6Client.downTo(10) 3	equation	source	wrong	refused: status
+Bridge.M6Client.downTo(10) 3	equation	status	wrong	refused: status
+Bridge.M6Client.downTo(10) 3	equation	cut	wrong	refused: cuts
+Bridge.M6Client.downTo(10) 3	equation	detail	wrong	refused: detail
+Bridge.M6Client.downTo(10) 3	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.downTo(10) 3	equation	no	same	shown
+Bridge.M6Client.downTo(10) 3	parts	value	wrong	refused: status
+Bridge.M6Client.downTo(10) 3	parts	source	wrong	refused: status
+Bridge.M6Client.downTo(10) 3	parts	status	wrong	refused: status
+Bridge.M6Client.downTo(10) 3	parts	cut	wrong	refused: cuts
+Bridge.M6Client.downTo(10) 3	parts	detail	wrong	refused: detail
+Bridge.M6Client.downTo(10) 3	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.downTo(10) 3	parts	no	same	shown
+Bridge.M6Client.coins(12) 5	equation	value	wrong	refused: status
+Bridge.M6Client.coins(12) 5	equation	source	wrong	refused: status
+Bridge.M6Client.coins(12) 5	equation	status	wrong	refused: status
+Bridge.M6Client.coins(12) 5	equation	cut	wrong	refused: cuts
+Bridge.M6Client.coins(12) 5	equation	detail	wrong	refused: detail
+Bridge.M6Client.coins(12) 5	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.coins(12) 5	equation	no	same	shown
+Bridge.M6Client.coins(12) 5	parts	value	wrong	refused: status
+Bridge.M6Client.coins(12) 5	parts	source	wrong	refused: status
+Bridge.M6Client.coins(12) 5	parts	status	wrong	refused: status
+Bridge.M6Client.coins(12) 5	parts	cut	wrong	refused: cuts
+Bridge.M6Client.coins(12) 5	parts	detail	wrong	refused: detail
+Bridge.M6Client.coins(12) 5	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.coins(12) 5	parts	no	same	shown
+Bridge.M6Client.coins(12) 7	equation	value	same	shown
+Bridge.M6Client.coins(12) 7	equation	source	wrong	refused: status
+Bridge.M6Client.coins(12) 7	equation	status	wrong	refused: status
+Bridge.M6Client.coins(12) 7	equation	cut	wrong	refused: cuts
+Bridge.M6Client.coins(12) 7	equation	detail	wrong	refused: detail
+Bridge.M6Client.coins(12) 7	equation	leftOut	wrong	refused: left out
+Bridge.M6Client.coins(12) 7	equation	no	same	shown
+Bridge.M6Client.coins(12) 7	parts	value	same	shown
+Bridge.M6Client.coins(12) 7	parts	source	wrong	refused: status
+Bridge.M6Client.coins(12) 7	parts	status	wrong	refused: status
+Bridge.M6Client.coins(12) 7	parts	cut	wrong	refused: cuts
+Bridge.M6Client.coins(12) 7	parts	detail	wrong	refused: detail
+Bridge.M6Client.coins(12) 7	parts	leftOut	wrong	refused: left out
+Bridge.M6Client.coins(12) 7	parts	no	same	shown
+Bridge.M6Client.parity(10) 3	equation	value	same	shown
+Bridge.M6Client.parity(10) 3	equation	source	wrong	refused: status
+Bridge.M6Client.parity(10) 3	equation	status	wrong	refused: status
+Bridge.M6Client.parity(10) 3	equation	cut	wrong	refused: cuts
+Bridge.M6Client.parity(10) 3	equation	detail	wrong	refused: detail
+Bridge.M6Client.parity(10) 3	equation	leftOut	wrong	refused: something shown is missing
+Bridge.M6Client.parity(10) 3	equation	no	same	shown
+Bridge.M6Client.parity(10) 3	parts	value	same	shown
+Bridge.M6Client.parity(10) 3	parts	source	wrong	refused: status
+Bridge.M6Client.parity(10) 3	parts	status	wrong	refused: status
+Bridge.M6Client.parity(10) 3	parts	cut	wrong	refused: cuts
+Bridge.M6Client.parity(10) 3	parts	detail	wrong	refused: detail
+Bridge.M6Client.parity(10) 3	parts	leftOut	wrong	shown
+Bridge.M6Client.parity(10) 3	parts	no	same	shown
+Bridge.M8Client.sides(3, 2) any	equation	value	same	shown
+Bridge.M8Client.sides(3, 2) any	equation	source	wrong	refused: status
+Bridge.M8Client.sides(3, 2) any	equation	status	wrong	refused: status
+Bridge.M8Client.sides(3, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.sides(3, 2) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.sides(3, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.sides(3, 2) any	equation	no	same	shown
+Bridge.M8Client.sides(3, 2) any	parts	value	same	shown
+Bridge.M8Client.sides(3, 2) any	parts	source	wrong	refused: status
+Bridge.M8Client.sides(3, 2) any	parts	status	wrong	refused: status
+Bridge.M8Client.sides(3, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.sides(3, 2) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.sides(3, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.sides(3, 2) any	parts	no	same	shown
+Bridge.M8Client.sides(2, 3) any	equation	value	wrong	refused: status
+Bridge.M8Client.sides(2, 3) any	equation	source	wrong	refused: status
+Bridge.M8Client.sides(2, 3) any	equation	status	wrong	refused: status
+Bridge.M8Client.sides(2, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.sides(2, 3) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.sides(2, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.sides(2, 3) any	equation	no	same	shown
+Bridge.M8Client.sides(2, 3) any	parts	value	wrong	refused: status
+Bridge.M8Client.sides(2, 3) any	parts	source	wrong	refused: status
+Bridge.M8Client.sides(2, 3) any	parts	status	wrong	refused: status
+Bridge.M8Client.sides(2, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.sides(2, 3) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.sides(2, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.sides(2, 3) any	parts	no	same	shown
+Bridge.M8Client.unreadSide(3, 2) any	equation	value	same	shown
+Bridge.M8Client.unreadSide(3, 2) any	equation	source	wrong	refused: status
+Bridge.M8Client.unreadSide(3, 2) any	equation	status	wrong	refused: status
+Bridge.M8Client.unreadSide(3, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.unreadSide(3, 2) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.unreadSide(3, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.unreadSide(3, 2) any	equation	no	same	shown
+Bridge.M8Client.unreadSide(3, 2) any	parts	value	same	shown
+Bridge.M8Client.unreadSide(3, 2) any	parts	source	wrong	refused: status
+Bridge.M8Client.unreadSide(3, 2) any	parts	status	wrong	refused: status
+Bridge.M8Client.unreadSide(3, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.unreadSide(3, 2) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.unreadSide(3, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.unreadSide(3, 2) any	parts	no	same	shown
+Bridge.M8Client.sidesBare(3, 2) any	equation	value	same	shown
+Bridge.M8Client.sidesBare(3, 2) any	equation	source	same	shown
+Bridge.M8Client.sidesBare(3, 2) any	equation	status	wrong	refused: status
+Bridge.M8Client.sidesBare(3, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.sidesBare(3, 2) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.sidesBare(3, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.sidesBare(3, 2) any	equation	no	same	shown
+Bridge.M8Client.sidesBare(3, 2) any	parts	value	same	shown
+Bridge.M8Client.sidesBare(3, 2) any	parts	source	same	shown
+Bridge.M8Client.sidesBare(3, 2) any	parts	status	wrong	refused: status
+Bridge.M8Client.sidesBare(3, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.sidesBare(3, 2) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.sidesBare(3, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.sidesBare(3, 2) any	parts	no	same	shown
+Bridge.M8Client.level(2) any	equation	value	wrong	refused: status
+Bridge.M8Client.level(2) any	equation	source	wrong	refused: status
+Bridge.M8Client.level(2) any	equation	status	wrong	refused: status
+Bridge.M8Client.level(2) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.level(2) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.level(2) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.level(2) any	equation	no	same	shown
+Bridge.M8Client.level(2) any	parts	value	wrong	refused: status
+Bridge.M8Client.level(2) any	parts	source	wrong	refused: status
+Bridge.M8Client.level(2) any	parts	status	wrong	refused: status
+Bridge.M8Client.level(2) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.level(2) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.level(2) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.level(2) any	parts	no	same	shown
+Bridge.M8Client.chain(3, 5) any	equation	value	wrong	refused: status
+Bridge.M8Client.chain(3, 5) any	equation	source	wrong	refused: status
+Bridge.M8Client.chain(3, 5) any	equation	status	wrong	refused: status
+Bridge.M8Client.chain(3, 5) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.chain(3, 5) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.chain(3, 5) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.chain(3, 5) any	equation	no	same	shown
+Bridge.M8Client.chain(3, 5) any	parts	value	wrong	refused: status
+Bridge.M8Client.chain(3, 5) any	parts	source	wrong	refused: status
+Bridge.M8Client.chain(3, 5) any	parts	status	wrong	refused: status
+Bridge.M8Client.chain(3, 5) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.chain(3, 5) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.chain(3, 5) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.chain(3, 5) any	parts	no	same	shown
+Bridge.M8Client.chain(5, 3) any	equation	value	wrong	refused: status
+Bridge.M8Client.chain(5, 3) any	equation	source	wrong	refused: status
+Bridge.M8Client.chain(5, 3) any	equation	status	wrong	refused: status
+Bridge.M8Client.chain(5, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.chain(5, 3) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.chain(5, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.chain(5, 3) any	equation	no	same	shown
+Bridge.M8Client.chain(5, 3) any	parts	value	wrong	refused: status
+Bridge.M8Client.chain(5, 3) any	parts	source	wrong	refused: status
+Bridge.M8Client.chain(5, 3) any	parts	status	wrong	refused: status
+Bridge.M8Client.chain(5, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.chain(5, 3) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.chain(5, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.chain(5, 3) any	parts	no	same	shown
+Bridge.M8Client.tail() any	equation	value	same	shown
+Bridge.M8Client.tail() any	equation	source	wrong	refused: status
+Bridge.M8Client.tail() any	equation	status	wrong	refused: status
+Bridge.M8Client.tail() any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.tail() any	equation	detail	wrong	refused: detail
+Bridge.M8Client.tail() any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.tail() any	equation	no	same	shown
+Bridge.M8Client.tail() any	parts	value	same	shown
+Bridge.M8Client.tail() any	parts	source	wrong	refused: status
+Bridge.M8Client.tail() any	parts	status	wrong	refused: status
+Bridge.M8Client.tail() any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.tail() any	parts	detail	wrong	refused: detail
+Bridge.M8Client.tail() any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.tail() any	parts	no	same	shown
+Bridge.M8Client.shared(2, 1) any	equation	value	wrong	refused: status
+Bridge.M8Client.shared(2, 1) any	equation	source	wrong	refused: status
+Bridge.M8Client.shared(2, 1) any	equation	status	wrong	refused: status
+Bridge.M8Client.shared(2, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.shared(2, 1) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.shared(2, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(2, 1) any	equation	no	same	shown
+Bridge.M8Client.shared(2, 1) any	parts	value	wrong	refused: status
+Bridge.M8Client.shared(2, 1) any	parts	source	wrong	refused: status
+Bridge.M8Client.shared(2, 1) any	parts	status	wrong	refused: status
+Bridge.M8Client.shared(2, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.shared(2, 1) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.shared(2, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(2, 1) any	parts	no	same	shown
+Bridge.M8Client.sharedTwice(3, 2) any	equation	value	wrong	refused: status
+Bridge.M8Client.sharedTwice(3, 2) any	equation	source	wrong	refused: status
+Bridge.M8Client.sharedTwice(3, 2) any	equation	status	wrong	refused: status
+Bridge.M8Client.sharedTwice(3, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.sharedTwice(3, 2) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.sharedTwice(3, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.sharedTwice(3, 2) any	equation	no	same	shown
+Bridge.M8Client.sharedTwice(3, 2) any	parts	value	wrong	refused: status
+Bridge.M8Client.sharedTwice(3, 2) any	parts	source	wrong	refused: status
+Bridge.M8Client.sharedTwice(3, 2) any	parts	status	wrong	refused: status
+Bridge.M8Client.sharedTwice(3, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.sharedTwice(3, 2) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.sharedTwice(3, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.sharedTwice(3, 2) any	parts	no	same	shown
+Bridge.M8Client.shared(5, 1) any	equation	value	same	shown
+Bridge.M8Client.shared(5, 1) any	equation	source	wrong	refused: status
+Bridge.M8Client.shared(5, 1) any	equation	status	wrong	refused: status
+Bridge.M8Client.shared(5, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.shared(5, 1) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.shared(5, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(5, 1) any	equation	no	same	shown
+Bridge.M8Client.shared(5, 1) any	parts	value	same	shown
+Bridge.M8Client.shared(5, 1) any	parts	source	wrong	refused: status
+Bridge.M8Client.shared(5, 1) any	parts	status	wrong	refused: status
+Bridge.M8Client.shared(5, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.shared(5, 1) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.shared(5, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(5, 1) any	parts	no	same	shown
+Bridge.M8Client.shared(100, 10) any	equation	value	same	shown
+Bridge.M8Client.shared(100, 10) any	equation	source	same	shown
+Bridge.M8Client.shared(100, 10) any	equation	status	wrong	refused: status
+Bridge.M8Client.shared(100, 10) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.shared(100, 10) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.shared(100, 10) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(100, 10) any	equation	no	same	shown
+Bridge.M8Client.shared(100, 10) any	parts	value	same	shown
+Bridge.M8Client.shared(100, 10) any	parts	source	same	shown
+Bridge.M8Client.shared(100, 10) any	parts	status	wrong	refused: status
+Bridge.M8Client.shared(100, 10) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.shared(100, 10) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.shared(100, 10) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(100, 10) any	parts	no	same	shown
+Bridge.M8Client.threeUp(1) any	equation	value	wrong	refused: status
+Bridge.M8Client.threeUp(1) any	equation	source	wrong	refused: status
+Bridge.M8Client.threeUp(1) any	equation	status	wrong	refused: status
+Bridge.M8Client.threeUp(1) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.threeUp(1) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.threeUp(1) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.threeUp(1) any	equation	no	same	shown
+Bridge.M8Client.threeUp(1) any	parts	value	wrong	refused: status
+Bridge.M8Client.threeUp(1) any	parts	source	wrong	refused: status
+Bridge.M8Client.threeUp(1) any	parts	status	wrong	refused: status
+Bridge.M8Client.threeUp(1) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.threeUp(1) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.threeUp(1) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.threeUp(1) any	parts	no	same	shown
+Bridge.M8Client.sides(3, 2) 1	equation	value	same	shown
+Bridge.M8Client.sides(3, 2) 1	equation	source	wrong	refused: status
+Bridge.M8Client.sides(3, 2) 1	equation	status	wrong	refused: status
+Bridge.M8Client.sides(3, 2) 1	equation	cut	wrong	refused: cuts
+Bridge.M8Client.sides(3, 2) 1	equation	detail	wrong	refused: detail
+Bridge.M8Client.sides(3, 2) 1	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.sides(3, 2) 1	equation	no	same	shown
+Bridge.M8Client.sides(3, 2) 1	parts	value	same	shown
+Bridge.M8Client.sides(3, 2) 1	parts	source	wrong	refused: status
+Bridge.M8Client.sides(3, 2) 1	parts	status	wrong	refused: status
+Bridge.M8Client.sides(3, 2) 1	parts	cut	wrong	refused: cuts
+Bridge.M8Client.sides(3, 2) 1	parts	detail	wrong	refused: detail
+Bridge.M8Client.sides(3, 2) 1	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.sides(3, 2) 1	parts	no	same	shown
+Bridge.M8Client.readTwice(4) any	equation	value	same	shown
+Bridge.M8Client.readTwice(4) any	equation	source	wrong	refused: status
+Bridge.M8Client.readTwice(4) any	equation	status	wrong	refused: status
+Bridge.M8Client.readTwice(4) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.readTwice(4) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.readTwice(4) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.readTwice(4) any	equation	no	same	shown
+Bridge.M8Client.readTwice(4) any	parts	value	same	shown
+Bridge.M8Client.readTwice(4) any	parts	source	wrong	refused: status
+Bridge.M8Client.readTwice(4) any	parts	status	wrong	refused: status
+Bridge.M8Client.readTwice(4) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.readTwice(4) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.readTwice(4) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.readTwice(4) any	parts	no	same	shown
+Bridge.M7Client.climb(0) 3	equation	value	same	shown
+Bridge.M7Client.climb(0) 3	equation	source	wrong	refused: status
+Bridge.M7Client.climb(0) 3	equation	status	wrong	refused: status
+Bridge.M7Client.climb(0) 3	equation	cut	wrong	refused: cuts
+Bridge.M7Client.climb(0) 3	equation	detail	wrong	refused: detail
+Bridge.M7Client.climb(0) 3	equation	leftOut	wrong	refused: left out
+Bridge.M7Client.climb(0) 3	equation	no	same	shown
+Bridge.M7Client.climb(0) 3	parts	value	same	shown
+Bridge.M7Client.climb(0) 3	parts	source	wrong	refused: status
+Bridge.M7Client.climb(0) 3	parts	status	wrong	refused: status
+Bridge.M7Client.climb(0) 3	parts	cut	wrong	refused: cuts
+Bridge.M7Client.climb(0) 3	parts	detail	wrong	refused: detail
+Bridge.M7Client.climb(0) 3	parts	leftOut	wrong	refused: left out
+Bridge.M7Client.climb(0) 3	parts	no	same	shown
+Bridge.M8Client.shared(100, 90) any	equation	value	wrong	refused: status
+Bridge.M8Client.shared(100, 90) any	equation	source	wrong	refused: status
+Bridge.M8Client.shared(100, 90) any	equation	status	wrong	refused: status
+Bridge.M8Client.shared(100, 90) any	equation	cut	wrong	refused: cuts
+Bridge.M8Client.shared(100, 90) any	equation	detail	wrong	refused: detail
+Bridge.M8Client.shared(100, 90) any	equation	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(100, 90) any	equation	no	same	shown
+Bridge.M8Client.shared(100, 90) any	parts	value	wrong	refused: status
+Bridge.M8Client.shared(100, 90) any	parts	source	wrong	refused: status
+Bridge.M8Client.shared(100, 90) any	parts	status	wrong	refused: status
+Bridge.M8Client.shared(100, 90) any	parts	cut	wrong	refused: cuts
+Bridge.M8Client.shared(100, 90) any	parts	detail	wrong	refused: detail
+Bridge.M8Client.shared(100, 90) any	parts	leftOut	wrong	refused: left out
+Bridge.M8Client.shared(100, 90) any	parts	no	same	shown
+Bridge.M13Client.round3() any	equation	value	same	shown
+Bridge.M13Client.round3() any	equation	source	same	shown
+Bridge.M13Client.round3() any	equation	status	wrong	refused: status
+Bridge.M13Client.round3() any	equation	cut	wrong	refused: cuts
+Bridge.M13Client.round3() any	equation	detail	wrong	refused: detail
+Bridge.M13Client.round3() any	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.round3() any	equation	no	same	shown
+Bridge.M13Client.round3() any	parts	value	same	shown
+Bridge.M13Client.round3() any	parts	source	same	shown
+Bridge.M13Client.round3() any	parts	status	wrong	refused: status
+Bridge.M13Client.round3() any	parts	cut	wrong	refused: cuts
+Bridge.M13Client.round3() any	parts	detail	wrong	refused: detail
+Bridge.M13Client.round3() any	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.round3() any	parts	no	same	shown
+Bridge.M13Client.pinned() 1	equation	value	same	shown
+Bridge.M13Client.pinned() 1	equation	source	same	shown
+Bridge.M13Client.pinned() 1	equation	status	wrong	refused: status
+Bridge.M13Client.pinned() 1	equation	cut	wrong	refused: cuts
+Bridge.M13Client.pinned() 1	equation	detail	wrong	refused: detail
+Bridge.M13Client.pinned() 1	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.pinned() 1	equation	no	same	shown
+Bridge.M13Client.pinned() 1	parts	value	same	shown
+Bridge.M13Client.pinned() 1	parts	source	same	shown
+Bridge.M13Client.pinned() 1	parts	status	wrong	refused: status
+Bridge.M13Client.pinned() 1	parts	cut	wrong	refused: cuts
+Bridge.M13Client.pinned() 1	parts	detail	wrong	refused: detail
+Bridge.M13Client.pinned() 1	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.pinned() 1	parts	no	same	shown
+Bridge.M13Client.round3H() any	equation	value	same	shown
+Bridge.M13Client.round3H() any	equation	source	wrong	refused: status
+Bridge.M13Client.round3H() any	equation	status	wrong	refused: status
+Bridge.M13Client.round3H() any	equation	cut	wrong	refused: cuts
+Bridge.M13Client.round3H() any	equation	detail	wrong	refused: detail
+Bridge.M13Client.round3H() any	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.round3H() any	equation	no	same	shown
+Bridge.M13Client.round3H() any	parts	value	same	shown
+Bridge.M13Client.round3H() any	parts	source	wrong	refused: status
+Bridge.M13Client.round3H() any	parts	status	wrong	refused: status
+Bridge.M13Client.round3H() any	parts	cut	wrong	refused: cuts
+Bridge.M13Client.round3H() any	parts	detail	wrong	refused: detail
+Bridge.M13Client.round3H() any	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.round3H() any	parts	no	same	shown
+Bridge.M13Client.control() any	equation	value	same	shown
+Bridge.M13Client.control() any	equation	source	wrong	refused: status
+Bridge.M13Client.control() any	equation	status	wrong	refused: status
+Bridge.M13Client.control() any	equation	cut	wrong	refused: cuts
+Bridge.M13Client.control() any	equation	detail	wrong	refused: detail
+Bridge.M13Client.control() any	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.control() any	equation	no	same	shown
+Bridge.M13Client.control() any	parts	value	same	shown
+Bridge.M13Client.control() any	parts	source	wrong	refused: status
+Bridge.M13Client.control() any	parts	status	wrong	refused: status
+Bridge.M13Client.control() any	parts	cut	wrong	refused: cuts
+Bridge.M13Client.control() any	parts	detail	wrong	refused: detail
+Bridge.M13Client.control() any	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.control() any	parts	no	same	shown
+Bridge.M13Client.halves() any	equation	value	same	shown
+Bridge.M13Client.halves() any	equation	source	same	shown
+Bridge.M13Client.halves() any	equation	status	wrong	refused: status
+Bridge.M13Client.halves() any	equation	cut	wrong	refused: cuts
+Bridge.M13Client.halves() any	equation	detail	wrong	refused: detail
+Bridge.M13Client.halves() any	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.halves() any	equation	no	same	shown
+Bridge.M13Client.halves() any	parts	value	same	shown
+Bridge.M13Client.halves() any	parts	source	same	shown
+Bridge.M13Client.halves() any	parts	status	wrong	refused: status
+Bridge.M13Client.halves() any	parts	cut	wrong	refused: cuts
+Bridge.M13Client.halves() any	parts	detail	wrong	refused: detail
+Bridge.M13Client.halves() any	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.halves() any	parts	no	same	shown
+Bridge.M13Client.pinned() 0	equation	value	wrong	refused: status
+Bridge.M13Client.pinned() 0	equation	source	wrong	refused: status
+Bridge.M13Client.pinned() 0	equation	status	wrong	refused: status
+Bridge.M13Client.pinned() 0	equation	cut	wrong	refused: cuts
+Bridge.M13Client.pinned() 0	equation	detail	wrong	refused: detail
+Bridge.M13Client.pinned() 0	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.pinned() 0	equation	no	same	shown
+Bridge.M13Client.pinned() 0	parts	value	wrong	refused: status
+Bridge.M13Client.pinned() 0	parts	source	wrong	refused: status
+Bridge.M13Client.pinned() 0	parts	status	wrong	refused: status
+Bridge.M13Client.pinned() 0	parts	cut	wrong	refused: cuts
+Bridge.M13Client.pinned() 0	parts	detail	wrong	refused: detail
+Bridge.M13Client.pinned() 0	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.pinned() 0	parts	no	same	shown
+Bridge.M1Tests.nb(4) 4	equation	value	wrong	refused: status
+Bridge.M1Tests.nb(4) 4	equation	source	wrong	refused: status
+Bridge.M1Tests.nb(4) 4	equation	status	wrong	refused: status
+Bridge.M1Tests.nb(4) 4	equation	cut	wrong	refused: cuts
+Bridge.M1Tests.nb(4) 4	equation	detail	wrong	refused: detail
+Bridge.M1Tests.nb(4) 4	equation	leftOut	wrong	refused: left out
+Bridge.M1Tests.nb(4) 4	equation	no	same	shown
+Bridge.M1Tests.nb(4) 4	parts	value	wrong	refused: status
+Bridge.M1Tests.nb(4) 4	parts	source	wrong	refused: status
+Bridge.M1Tests.nb(4) 4	parts	status	wrong	refused: status
+Bridge.M1Tests.nb(4) 4	parts	cut	wrong	refused: cuts
+Bridge.M1Tests.nb(4) 4	parts	detail	wrong	refused: detail
+Bridge.M1Tests.nb(4) 4	parts	leftOut	wrong	refused: left out
+Bridge.M1Tests.nb(4) 4	parts	no	same	shown
+Bridge.M2Client.between'(1, 3) 4	equation	value	same	shown
+Bridge.M2Client.between'(1, 3) 4	equation	source	wrong	refused: status
+Bridge.M2Client.between'(1, 3) 4	equation	status	wrong	refused: status
+Bridge.M2Client.between'(1, 3) 4	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between'(1, 3) 4	equation	detail	wrong	refused: detail
+Bridge.M2Client.between'(1, 3) 4	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between'(1, 3) 4	equation	no	same	shown
+Bridge.M2Client.between'(1, 3) 4	parts	value	same	shown
+Bridge.M2Client.between'(1, 3) 4	parts	source	wrong	refused: status
+Bridge.M2Client.between'(1, 3) 4	parts	status	wrong	refused: status
+Bridge.M2Client.between'(1, 3) 4	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between'(1, 3) 4	parts	detail	wrong	refused: detail
+Bridge.M2Client.between'(1, 3) 4	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between'(1, 3) 4	parts	no	same	shown
+Bridge.M2Client.between'(2, 2) 1	equation	value	same	shown
+Bridge.M2Client.between'(2, 2) 1	equation	source	wrong	refused: status
+Bridge.M2Client.between'(2, 2) 1	equation	status	wrong	refused: status
+Bridge.M2Client.between'(2, 2) 1	equation	cut	wrong	refused: cuts
+Bridge.M2Client.between'(2, 2) 1	equation	detail	wrong	refused: detail
+Bridge.M2Client.between'(2, 2) 1	equation	leftOut	wrong	refused: left out
+Bridge.M2Client.between'(2, 2) 1	equation	no	same	shown
+Bridge.M2Client.between'(2, 2) 1	parts	value	same	shown
+Bridge.M2Client.between'(2, 2) 1	parts	source	wrong	refused: status
+Bridge.M2Client.between'(2, 2) 1	parts	status	wrong	refused: status
+Bridge.M2Client.between'(2, 2) 1	parts	cut	wrong	refused: cuts
+Bridge.M2Client.between'(2, 2) 1	parts	detail	wrong	refused: detail
+Bridge.M2Client.between'(2, 2) 1	parts	leftOut	wrong	refused: left out
+Bridge.M2Client.between'(2, 2) 1	parts	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 4	equation	value	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 4	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 4	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 4	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 4	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 4	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 4	equation	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 4	parts	value	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 4	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 4	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 4	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 4	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 4	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 4	parts	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 6	equation	value	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 6	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 6	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 6	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 6	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 6	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 6	equation	no	same	shown
+Bridge.M4Client.plusLo(2, 4) 6	parts	value	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 6	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 6	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(2, 4) 6	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(2, 4) 6	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(2, 4) 6	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(2, 4) 6	parts	no	same	shown
+Bridge.M4Client.plusLo(3, 3) any	equation	value	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) any	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) any	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) any	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) any	equation	no	same	shown
+Bridge.M4Client.plusLo(3, 3) any	parts	value	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) any	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) any	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) any	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) any	parts	no	same	shown
+Bridge.M4Client.plusLo(3, 3) 2	equation	value	same	shown
+Bridge.M4Client.plusLo(3, 3) 2	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 2	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 2	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) 2	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) 2	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) 2	equation	no	same	shown
+Bridge.M4Client.plusLo(3, 3) 2	parts	value	same	shown
+Bridge.M4Client.plusLo(3, 3) 2	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 2	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 2	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) 2	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) 2	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) 2	parts	no	same	shown
+Bridge.M4Client.plusLo(3, 3) 5	equation	value	same	shown
+Bridge.M4Client.plusLo(3, 3) 5	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 5	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 5	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) 5	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) 5	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) 5	equation	no	same	shown
+Bridge.M4Client.plusLo(3, 3) 5	parts	value	same	shown
+Bridge.M4Client.plusLo(3, 3) 5	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 5	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 5	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) 5	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) 5	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) 5	parts	no	same	shown
+Bridge.M4Client.plusLo(3, 3) 7	equation	value	same	shown
+Bridge.M4Client.plusLo(3, 3) 7	equation	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 7	equation	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 7	equation	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) 7	equation	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) 7	equation	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) 7	equation	no	same	shown
+Bridge.M4Client.plusLo(3, 3) 7	parts	value	same	shown
+Bridge.M4Client.plusLo(3, 3) 7	parts	source	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 7	parts	status	wrong	refused: status
+Bridge.M4Client.plusLo(3, 3) 7	parts	cut	wrong	refused: cuts
+Bridge.M4Client.plusLo(3, 3) 7	parts	detail	wrong	refused: detail
+Bridge.M4Client.plusLo(3, 3) 7	parts	leftOut	wrong	refused: left out
+Bridge.M4Client.plusLo(3, 3) 7	parts	no	same	shown
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	value	same	shown
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	source	wrong	refused: status
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	status	wrong	refused: status
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	cut	wrong	refused: cuts
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	detail	wrong	refused: detail
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	leftOut	wrong	refused: left out
+Bridge.M4Tests.plusLoR(2, 4) 2	equation	no	same	shown
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	value	same	shown
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	source	wrong	refused: status
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	status	wrong	refused: status
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	cut	wrong	refused: cuts
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	detail	wrong	refused: detail
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	leftOut	wrong	refused: left out
+Bridge.M4Tests.plusLoR(2, 4) 2	parts	no	same	shown
+Bridge.M4Tests.retLo(2, 4) any	equation	value	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) any	equation	source	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) any	equation	status	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) any	equation	cut	wrong	refused: cuts
+Bridge.M4Tests.retLo(2, 4) any	equation	detail	wrong	refused: detail
+Bridge.M4Tests.retLo(2, 4) any	equation	leftOut	wrong	refused: left out
+Bridge.M4Tests.retLo(2, 4) any	equation	no	same	shown
+Bridge.M4Tests.retLo(2, 4) any	parts	value	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) any	parts	source	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) any	parts	status	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) any	parts	cut	wrong	refused: cuts
+Bridge.M4Tests.retLo(2, 4) any	parts	detail	wrong	refused: detail
+Bridge.M4Tests.retLo(2, 4) any	parts	leftOut	wrong	refused: left out
+Bridge.M4Tests.retLo(2, 4) any	parts	no	same	shown
+Bridge.M4Tests.retLo(2, 4) 3	equation	value	same	shown
+Bridge.M4Tests.retLo(2, 4) 3	equation	source	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 3	equation	status	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 3	equation	cut	wrong	refused: cuts
+Bridge.M4Tests.retLo(2, 4) 3	equation	detail	wrong	refused: detail
+Bridge.M4Tests.retLo(2, 4) 3	equation	leftOut	wrong	refused: left out
+Bridge.M4Tests.retLo(2, 4) 3	equation	no	same	shown
+Bridge.M4Tests.retLo(2, 4) 3	parts	value	same	shown
+Bridge.M4Tests.retLo(2, 4) 3	parts	source	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 3	parts	status	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 3	parts	cut	wrong	refused: cuts
+Bridge.M4Tests.retLo(2, 4) 3	parts	detail	wrong	refused: detail
+Bridge.M4Tests.retLo(2, 4) 3	parts	leftOut	wrong	refused: left out
+Bridge.M4Tests.retLo(2, 4) 3	parts	no	same	shown
+Bridge.M4Tests.retLo(2, 4) 2	equation	value	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 2	equation	source	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 2	equation	status	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 2	equation	cut	wrong	refused: cuts
+Bridge.M4Tests.retLo(2, 4) 2	equation	detail	wrong	refused: detail
+Bridge.M4Tests.retLo(2, 4) 2	equation	leftOut	wrong	refused: left out
+Bridge.M4Tests.retLo(2, 4) 2	equation	no	same	shown
+Bridge.M4Tests.retLo(2, 4) 2	parts	value	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 2	parts	source	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 2	parts	status	wrong	refused: status
+Bridge.M4Tests.retLo(2, 4) 2	parts	cut	wrong	refused: cuts
+Bridge.M4Tests.retLo(2, 4) 2	parts	detail	wrong	refused: detail
+Bridge.M4Tests.retLo(2, 4) 2	parts	leftOut	wrong	refused: left out
+Bridge.M4Tests.retLo(2, 4) 2	parts	no	same	shown
+Bridge.M4Tests.maxLo(2, 4) 1	equation	value	same	shown
+Bridge.M4Tests.maxLo(2, 4) 1	equation	source	same	shown
+Bridge.M4Tests.maxLo(2, 4) 1	equation	status	wrong	refused: status
+Bridge.M4Tests.maxLo(2, 4) 1	equation	cut	wrong	refused: cuts
+Bridge.M4Tests.maxLo(2, 4) 1	equation	detail	wrong	refused: detail
+Bridge.M4Tests.maxLo(2, 4) 1	equation	leftOut	wrong	refused: left out
+Bridge.M4Tests.maxLo(2, 4) 1	equation	no	same	shown
+Bridge.M4Tests.maxLo(2, 4) 1	parts	value	same	shown
+Bridge.M4Tests.maxLo(2, 4) 1	parts	source	same	shown
+Bridge.M4Tests.maxLo(2, 4) 1	parts	status	wrong	refused: status
+Bridge.M4Tests.maxLo(2, 4) 1	parts	cut	wrong	refused: cuts
+Bridge.M4Tests.maxLo(2, 4) 1	parts	detail	wrong	refused: detail
+Bridge.M4Tests.maxLo(2, 4) 1	parts	leftOut	wrong	refused: left out
+Bridge.M4Tests.maxLo(2, 4) 1	parts	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) 6	equation	value	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 6	equation	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 6	equation	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 6	equation	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) 6	equation	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) 6	equation	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) 6	equation	no	same	shown
+Bridge.M5Tests.sum2U(2, 3) 6	parts	value	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 6	parts	source	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 6	parts	status	wrong	refused: status
+Bridge.M5Tests.sum2U(2, 3) 6	parts	cut	wrong	refused: cuts
+Bridge.M5Tests.sum2U(2, 3) 6	parts	detail	wrong	refused: detail
+Bridge.M5Tests.sum2U(2, 3) 6	parts	leftOut	wrong	refused: left out
+Bridge.M5Tests.sum2U(2, 3) 6	parts	no	same	shown
+Bridge.M6Tests.twiceOnce(2) 5	equation	value	same	shown
+Bridge.M6Tests.twiceOnce(2) 5	equation	source	same	shown
+Bridge.M6Tests.twiceOnce(2) 5	equation	status	wrong	refused: status
+Bridge.M6Tests.twiceOnce(2) 5	equation	cut	wrong	refused: cuts
+Bridge.M6Tests.twiceOnce(2) 5	equation	detail	wrong	refused: detail
+Bridge.M6Tests.twiceOnce(2) 5	equation	leftOut	wrong	refused: left out
+Bridge.M6Tests.twiceOnce(2) 5	equation	no	same	shown
+Bridge.M6Tests.twiceOnce(2) 5	parts	value	same	shown
+Bridge.M6Tests.twiceOnce(2) 5	parts	source	same	shown
+Bridge.M6Tests.twiceOnce(2) 5	parts	status	wrong	refused: status
+Bridge.M6Tests.twiceOnce(2) 5	parts	cut	wrong	refused: cuts
+Bridge.M6Tests.twiceOnce(2) 5	parts	detail	wrong	refused: detail
+Bridge.M6Tests.twiceOnce(2) 5	parts	leftOut	wrong	refused: left out
+Bridge.M6Tests.twiceOnce(2) 5	parts	no	same	shown
+Bridge.M9Client.part(5, 1, 1) any	equation	value	same	shown
+Bridge.M9Client.part(5, 1, 1) any	equation	source	wrong	refused: status
+Bridge.M9Client.part(5, 1, 1) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(5, 1, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(5, 1, 1) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(5, 1, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(5, 1, 1) any	equation	no	same	shown
+Bridge.M9Client.part(5, 1, 1) any	parts	value	same	shown
+Bridge.M9Client.part(5, 1, 1) any	parts	source	wrong	refused: status
+Bridge.M9Client.part(5, 1, 1) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(5, 1, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(5, 1, 1) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(5, 1, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(5, 1, 1) any	parts	no	same	shown
+Bridge.M9Client.part(5, 1, 4) any	equation	value	wrong	refused: status
+Bridge.M9Client.part(5, 1, 4) any	equation	source	wrong	refused: status
+Bridge.M9Client.part(5, 1, 4) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(5, 1, 4) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(5, 1, 4) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(5, 1, 4) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(5, 1, 4) any	equation	no	same	shown
+Bridge.M9Client.part(5, 1, 4) any	parts	value	wrong	refused: status
+Bridge.M9Client.part(5, 1, 4) any	parts	source	wrong	refused: status
+Bridge.M9Client.part(5, 1, 4) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(5, 1, 4) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(5, 1, 4) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(5, 1, 4) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(5, 1, 4) any	parts	no	same	shown
+Bridge.M9Client.nested(2, 1) any	equation	value	same	shown
+Bridge.M9Client.nested(2, 1) any	equation	source	wrong	refused: status
+Bridge.M9Client.nested(2, 1) any	equation	status	wrong	refused: status
+Bridge.M9Client.nested(2, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.nested(2, 1) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.nested(2, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.nested(2, 1) any	equation	no	same	shown
+Bridge.M9Client.nested(2, 1) any	parts	value	same	shown
+Bridge.M9Client.nested(2, 1) any	parts	source	wrong	refused: status
+Bridge.M9Client.nested(2, 1) any	parts	status	wrong	refused: status
+Bridge.M9Client.nested(2, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.nested(2, 1) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.nested(2, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.nested(2, 1) any	parts	no	same	shown
+Bridge.M9Client.nested(2, 2) any	equation	value	wrong	refused: status
+Bridge.M9Client.nested(2, 2) any	equation	source	wrong	refused: status
+Bridge.M9Client.nested(2, 2) any	equation	status	wrong	refused: status
+Bridge.M9Client.nested(2, 2) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.nested(2, 2) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.nested(2, 2) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.nested(2, 2) any	equation	no	same	shown
+Bridge.M9Client.nested(2, 2) any	parts	value	wrong	refused: status
+Bridge.M9Client.nested(2, 2) any	parts	source	wrong	refused: status
+Bridge.M9Client.nested(2, 2) any	parts	status	wrong	refused: status
+Bridge.M9Client.nested(2, 2) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.nested(2, 2) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.nested(2, 2) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.nested(2, 2) any	parts	no	same	shown
+Bridge.M9Client.evens(1) any	equation	value	same	shown
+Bridge.M9Client.evens(1) any	equation	source	wrong	refused: status
+Bridge.M9Client.evens(1) any	equation	status	wrong	refused: status
+Bridge.M9Client.evens(1) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.evens(1) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.evens(1) any	equation	leftOut	wrong	refused: something shown is missing
+Bridge.M9Client.evens(1) any	equation	no	same	shown
+Bridge.M9Client.evens(1) any	parts	value	same	shown
+Bridge.M9Client.evens(1) any	parts	source	wrong	refused: status
+Bridge.M9Client.evens(1) any	parts	status	wrong	refused: status
+Bridge.M9Client.evens(1) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.evens(1) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.evens(1) any	parts	leftOut	wrong	shown
+Bridge.M9Client.evens(1) any	parts	no	same	shown
+Bridge.M9Client.nested(13, 12) any	equation	value	same	shown
+Bridge.M9Client.nested(13, 12) any	equation	source	same	shown
+Bridge.M9Client.nested(13, 12) any	equation	status	wrong	refused: status
+Bridge.M9Client.nested(13, 12) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.nested(13, 12) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.nested(13, 12) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.nested(13, 12) any	equation	no	same	shown
+Bridge.M9Client.nested(13, 12) any	parts	value	same	shown
+Bridge.M9Client.nested(13, 12) any	parts	source	same	shown
+Bridge.M9Client.nested(13, 12) any	parts	status	wrong	refused: status
+Bridge.M9Client.nested(13, 12) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.nested(13, 12) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.nested(13, 12) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.nested(13, 12) any	parts	no	same	shown
+Bridge.M9Client.part(64, 1, 1) any	equation	value	same	shown
+Bridge.M9Client.part(64, 1, 1) any	equation	source	same	shown
+Bridge.M9Client.part(64, 1, 1) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(64, 1, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(64, 1, 1) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(64, 1, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(64, 1, 1) any	equation	no	same	shown
+Bridge.M9Client.part(64, 1, 1) any	parts	value	same	shown
+Bridge.M9Client.part(64, 1, 1) any	parts	source	same	shown
+Bridge.M9Client.part(64, 1, 1) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(64, 1, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(64, 1, 1) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(64, 1, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(64, 1, 1) any	parts	no	same	shown
+Bridge.M9Client.upTo() any	equation	value	wrong	refused: status
+Bridge.M9Client.upTo() any	equation	source	wrong	refused: status
+Bridge.M9Client.upTo() any	equation	status	wrong	refused: status
+Bridge.M9Client.upTo() any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.upTo() any	equation	detail	wrong	refused: detail
+Bridge.M9Client.upTo() any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.upTo() any	equation	no	same	shown
+Bridge.M9Client.upTo() any	parts	value	wrong	refused: status
+Bridge.M9Client.upTo() any	parts	source	wrong	refused: status
+Bridge.M9Client.upTo() any	parts	status	wrong	refused: status
+Bridge.M9Client.upTo() any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.upTo() any	parts	detail	wrong	refused: detail
+Bridge.M9Client.upTo() any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.upTo() any	parts	no	same	shown
+Bridge.M9Client.under(5, 9) any	equation	value	wrong	refused: status
+Bridge.M9Client.under(5, 9) any	equation	source	wrong	refused: status
+Bridge.M9Client.under(5, 9) any	equation	status	wrong	refused: status
+Bridge.M9Client.under(5, 9) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.under(5, 9) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.under(5, 9) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.under(5, 9) any	equation	no	same	shown
+Bridge.M9Client.under(5, 9) any	parts	value	wrong	refused: status
+Bridge.M9Client.under(5, 9) any	parts	source	wrong	refused: status
+Bridge.M9Client.under(5, 9) any	parts	status	wrong	refused: status
+Bridge.M9Client.under(5, 9) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.under(5, 9) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.under(5, 9) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.under(5, 9) any	parts	no	same	shown
+Bridge.M9Client.underOr(5, 7) 2	equation	value	same	shown
+Bridge.M9Client.underOr(5, 7) 2	equation	source	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 2	equation	status	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 2	equation	cut	wrong	refused: cuts
+Bridge.M9Client.underOr(5, 7) 2	equation	detail	wrong	refused: detail
+Bridge.M9Client.underOr(5, 7) 2	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.underOr(5, 7) 2	equation	no	same	shown
+Bridge.M9Client.underOr(5, 7) 2	parts	value	same	shown
+Bridge.M9Client.underOr(5, 7) 2	parts	source	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 2	parts	status	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 2	parts	cut	wrong	refused: cuts
+Bridge.M9Client.underOr(5, 7) 2	parts	detail	wrong	refused: detail
+Bridge.M9Client.underOr(5, 7) 2	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.underOr(5, 7) 2	parts	no	same	shown
+Bridge.M9Client.underOr(5, 2) 2	equation	value	wrong	refused: status
+Bridge.M9Client.underOr(5, 2) 2	equation	source	wrong	refused: status
+Bridge.M9Client.underOr(5, 2) 2	equation	status	wrong	refused: status
+Bridge.M9Client.underOr(5, 2) 2	equation	cut	wrong	refused: cuts
+Bridge.M9Client.underOr(5, 2) 2	equation	detail	wrong	refused: detail
+Bridge.M9Client.underOr(5, 2) 2	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.underOr(5, 2) 2	equation	no	same	shown
+Bridge.M9Client.underOr(5, 2) 2	parts	value	wrong	refused: status
+Bridge.M9Client.underOr(5, 2) 2	parts	source	wrong	refused: status
+Bridge.M9Client.underOr(5, 2) 2	parts	status	wrong	refused: status
+Bridge.M9Client.underOr(5, 2) 2	parts	cut	wrong	refused: cuts
+Bridge.M9Client.underOr(5, 2) 2	parts	detail	wrong	refused: detail
+Bridge.M9Client.underOr(5, 2) 2	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.underOr(5, 2) 2	parts	no	same	shown
+Bridge.M9Client.underOr(5, 7) 3	equation	value	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 3	equation	source	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 3	equation	status	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 3	equation	cut	wrong	refused: cuts
+Bridge.M9Client.underOr(5, 7) 3	equation	detail	wrong	refused: detail
+Bridge.M9Client.underOr(5, 7) 3	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.underOr(5, 7) 3	equation	no	same	shown
+Bridge.M9Client.underOr(5, 7) 3	parts	value	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 3	parts	source	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 3	parts	status	wrong	refused: status
+Bridge.M9Client.underOr(5, 7) 3	parts	cut	wrong	refused: cuts
+Bridge.M9Client.underOr(5, 7) 3	parts	detail	wrong	refused: detail
+Bridge.M9Client.underOr(5, 7) 3	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.underOr(5, 7) 3	parts	no	same	shown
+Bridge.M11Client.odd() any	equation	value	same	shown
+Bridge.M11Client.odd() any	equation	source	same	shown
+Bridge.M11Client.odd() any	equation	status	wrong	refused: status
+Bridge.M11Client.odd() any	equation	cut	wrong	refused: cuts
+Bridge.M11Client.odd() any	equation	detail	wrong	refused: detail
+Bridge.M11Client.odd() any	equation	leftOut	wrong	refused: left out
+Bridge.M11Client.odd() any	equation	no	same	shown
+Bridge.M11Client.odd() any	parts	value	same	shown
+Bridge.M11Client.odd() any	parts	source	same	shown
+Bridge.M11Client.odd() any	parts	status	wrong	refused: status
+Bridge.M11Client.odd() any	parts	cut	wrong	refused: cuts
+Bridge.M11Client.odd() any	parts	detail	wrong	refused: detail
+Bridge.M11Client.odd() any	parts	leftOut	wrong	refused: left out
+Bridge.M11Client.odd() any	parts	no	same	shown
+Bridge.M9Client.partBare(5, 1, 1) any	equation	value	same	shown
+Bridge.M9Client.partBare(5, 1, 1) any	equation	source	same	shown
+Bridge.M9Client.partBare(5, 1, 1) any	equation	status	wrong	refused: status
+Bridge.M9Client.partBare(5, 1, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.partBare(5, 1, 1) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.partBare(5, 1, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.partBare(5, 1, 1) any	equation	no	same	shown
+Bridge.M9Client.partBare(5, 1, 1) any	parts	value	same	shown
+Bridge.M9Client.partBare(5, 1, 1) any	parts	source	same	shown
+Bridge.M9Client.partBare(5, 1, 1) any	parts	status	wrong	refused: status
+Bridge.M9Client.partBare(5, 1, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.partBare(5, 1, 1) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.partBare(5, 1, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.partBare(5, 1, 1) any	parts	no	same	shown
+Bridge.M9Client.evens(6) any	equation	value	same	shown
+Bridge.M9Client.evens(6) any	equation	source	wrong	refused: status
+Bridge.M9Client.evens(6) any	equation	status	wrong	refused: status
+Bridge.M9Client.evens(6) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.evens(6) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.evens(6) any	equation	leftOut	wrong	refused: something shown is missing
+Bridge.M9Client.evens(6) any	equation	no	same	shown
+Bridge.M9Client.evens(6) any	parts	value	same	shown
+Bridge.M9Client.evens(6) any	parts	source	wrong	refused: status
+Bridge.M9Client.evens(6) any	parts	status	wrong	refused: status
+Bridge.M9Client.evens(6) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.evens(6) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.evens(6) any	parts	leftOut	wrong	shown
+Bridge.M9Client.evens(6) any	parts	no	same	shown
+Bridge.M9Client.chase() any	equation	value	same	shown
+Bridge.M9Client.chase() any	equation	source	wrong	refused: status
+Bridge.M9Client.chase() any	equation	status	wrong	refused: status
+Bridge.M9Client.chase() any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.chase() any	equation	detail	wrong	refused: detail
+Bridge.M9Client.chase() any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.chase() any	equation	no	same	shown
+Bridge.M9Client.chase() any	parts	value	same	shown
+Bridge.M9Client.chase() any	parts	source	wrong	refused: status
+Bridge.M9Client.chase() any	parts	status	wrong	refused: status
+Bridge.M9Client.chase() any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.chase() any	parts	detail	wrong	refused: detail
+Bridge.M9Client.chase() any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.chase() any	parts	no	same	shown
+Bridge.M9Client.under(5, 9) 2	equation	value	same	shown
+Bridge.M9Client.under(5, 9) 2	equation	source	wrong	refused: status
+Bridge.M9Client.under(5, 9) 2	equation	status	wrong	refused: status
+Bridge.M9Client.under(5, 9) 2	equation	cut	wrong	refused: cuts
+Bridge.M9Client.under(5, 9) 2	equation	detail	wrong	refused: detail
+Bridge.M9Client.under(5, 9) 2	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.under(5, 9) 2	equation	no	same	shown
+Bridge.M9Client.under(5, 9) 2	parts	value	same	shown
+Bridge.M9Client.under(5, 9) 2	parts	source	wrong	refused: status
+Bridge.M9Client.under(5, 9) 2	parts	status	wrong	refused: status
+Bridge.M9Client.under(5, 9) 2	parts	cut	wrong	refused: cuts
+Bridge.M9Client.under(5, 9) 2	parts	detail	wrong	refused: detail
+Bridge.M9Client.under(5, 9) 2	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.under(5, 9) 2	parts	no	same	shown
+Bridge.M9Client.under(5, 9) 3	equation	value	wrong	refused: status
+Bridge.M9Client.under(5, 9) 3	equation	source	wrong	refused: status
+Bridge.M9Client.under(5, 9) 3	equation	status	wrong	refused: status
+Bridge.M9Client.under(5, 9) 3	equation	cut	wrong	refused: cuts
+Bridge.M9Client.under(5, 9) 3	equation	detail	wrong	refused: detail
+Bridge.M9Client.under(5, 9) 3	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.under(5, 9) 3	equation	no	same	shown
+Bridge.M9Client.under(5, 9) 3	parts	value	wrong	refused: status
+Bridge.M9Client.under(5, 9) 3	parts	source	wrong	refused: status
+Bridge.M9Client.under(5, 9) 3	parts	status	wrong	refused: status
+Bridge.M9Client.under(5, 9) 3	parts	cut	wrong	refused: cuts
+Bridge.M9Client.under(5, 9) 3	parts	detail	wrong	refused: detail
+Bridge.M9Client.under(5, 9) 3	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.under(5, 9) 3	parts	no	same	shown
+Bridge.M9Client.upTo() 2	equation	value	same	shown
+Bridge.M9Client.upTo() 2	equation	source	wrong	refused: status
+Bridge.M9Client.upTo() 2	equation	status	wrong	refused: status
+Bridge.M9Client.upTo() 2	equation	cut	wrong	refused: cuts
+Bridge.M9Client.upTo() 2	equation	detail	wrong	refused: detail
+Bridge.M9Client.upTo() 2	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.upTo() 2	equation	no	same	shown
+Bridge.M9Client.upTo() 2	parts	value	same	shown
+Bridge.M9Client.upTo() 2	parts	source	wrong	refused: status
+Bridge.M9Client.upTo() 2	parts	status	wrong	refused: status
+Bridge.M9Client.upTo() 2	parts	cut	wrong	refused: cuts
+Bridge.M9Client.upTo() 2	parts	detail	wrong	refused: detail
+Bridge.M9Client.upTo() 2	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.upTo() 2	parts	no	same	shown
+Bridge.M1Client.bounded(⊥) any	equation	value	same	shown
+Bridge.M1Client.bounded(⊥) any	equation	source	same	shown
+Bridge.M1Client.bounded(⊥) any	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(⊥) any	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(⊥) any	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(⊥) any	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(⊥) any	equation	no	same	shown
+Bridge.M1Client.bounded(⊥) any	parts	value	same	shown
+Bridge.M1Client.bounded(⊥) any	parts	source	same	shown
+Bridge.M1Client.bounded(⊥) any	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(⊥) any	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(⊥) any	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(⊥) any	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(⊥) any	parts	no	same	shown
+Bridge.M1Client.bounded(⊥) 0	equation	value	same	shown
+Bridge.M1Client.bounded(⊥) 0	equation	source	same	shown
+Bridge.M1Client.bounded(⊥) 0	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(⊥) 0	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(⊥) 0	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(⊥) 0	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(⊥) 0	equation	no	same	shown
+Bridge.M1Client.bounded(⊥) 0	parts	value	same	shown
+Bridge.M1Client.bounded(⊥) 0	parts	source	same	shown
+Bridge.M1Client.bounded(⊥) 0	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(⊥) 0	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(⊥) 0	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(⊥) 0	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(⊥) 0	parts	no	same	shown
+Bridge.M1Client.bounded(4) 4	equation	value	same	shown
+Bridge.M1Client.bounded(4) 4	equation	source	wrong	refused: status
+Bridge.M1Client.bounded(4) 4	equation	status	wrong	refused: status
+Bridge.M1Client.bounded(4) 4	equation	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(4) 4	equation	detail	wrong	refused: detail
+Bridge.M1Client.bounded(4) 4	equation	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(4) 4	equation	no	same	shown
+Bridge.M1Client.bounded(4) 4	parts	value	same	shown
+Bridge.M1Client.bounded(4) 4	parts	source	wrong	refused: status
+Bridge.M1Client.bounded(4) 4	parts	status	wrong	refused: status
+Bridge.M1Client.bounded(4) 4	parts	cut	wrong	refused: cuts
+Bridge.M1Client.bounded(4) 4	parts	detail	wrong	refused: detail
+Bridge.M1Client.bounded(4) 4	parts	leftOut	wrong	refused: left out
+Bridge.M1Client.bounded(4) 4	parts	no	same	shown
+Bridge.M9Client.part(64, 100, 100) any	equation	value	wrong	refused: status
+Bridge.M9Client.part(64, 100, 100) any	equation	source	wrong	refused: status
+Bridge.M9Client.part(64, 100, 100) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(64, 100, 100) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(64, 100, 100) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(64, 100, 100) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(64, 100, 100) any	equation	no	same	shown
+Bridge.M9Client.part(64, 100, 100) any	parts	value	wrong	refused: status
+Bridge.M9Client.part(64, 100, 100) any	parts	source	wrong	refused: status
+Bridge.M9Client.part(64, 100, 100) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(64, 100, 100) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(64, 100, 100) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(64, 100, 100) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(64, 100, 100) any	parts	no	same	shown
+Bridge.M9Client.part(100, 10, 200) any	equation	value	wrong	refused: status
+Bridge.M9Client.part(100, 10, 200) any	equation	source	wrong	refused: status
+Bridge.M9Client.part(100, 10, 200) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(100, 10, 200) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 10, 200) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 10, 200) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 10, 200) any	equation	no	same	shown
+Bridge.M9Client.part(100, 10, 200) any	parts	value	wrong	refused: status
+Bridge.M9Client.part(100, 10, 200) any	parts	source	wrong	refused: status
+Bridge.M9Client.part(100, 10, 200) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(100, 10, 200) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 10, 200) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 10, 200) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 10, 200) any	parts	no	same	shown
+Bridge.M9Client.part(100, 200, 10) any	equation	value	wrong	refused: status
+Bridge.M9Client.part(100, 200, 10) any	equation	source	wrong	refused: status
+Bridge.M9Client.part(100, 200, 10) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(100, 200, 10) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 200, 10) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 200, 10) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 200, 10) any	equation	no	same	shown
+Bridge.M9Client.part(100, 200, 10) any	parts	value	wrong	refused: status
+Bridge.M9Client.part(100, 200, 10) any	parts	source	wrong	refused: status
+Bridge.M9Client.part(100, 200, 10) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(100, 200, 10) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 200, 10) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 200, 10) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 200, 10) any	parts	no	same	shown
+Bridge.M9Client.part(100, 60, 60) any	equation	value	wrong	refused: status
+Bridge.M9Client.part(100, 60, 60) any	equation	source	wrong	refused: status
+Bridge.M9Client.part(100, 60, 60) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(100, 60, 60) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 60, 60) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 60, 60) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 60, 60) any	equation	no	same	shown
+Bridge.M9Client.part(100, 60, 60) any	parts	value	wrong	refused: status
+Bridge.M9Client.part(100, 60, 60) any	parts	source	wrong	refused: status
+Bridge.M9Client.part(100, 60, 60) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(100, 60, 60) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 60, 60) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 60, 60) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 60, 60) any	parts	no	same	shown
+Bridge.M9Client.part(1000, 499, 499) any	equation	value	same	shown
+Bridge.M9Client.part(1000, 499, 499) any	equation	source	same	shown
+Bridge.M9Client.part(1000, 499, 499) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(1000, 499, 499) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(1000, 499, 499) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(1000, 499, 499) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(1000, 499, 499) any	equation	no	same	shown
+Bridge.M9Client.part(1000, 499, 499) any	parts	value	same	shown
+Bridge.M9Client.part(1000, 499, 499) any	parts	source	same	shown
+Bridge.M9Client.part(1000, 499, 499) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(1000, 499, 499) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(1000, 499, 499) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(1000, 499, 499) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(1000, 499, 499) any	parts	no	same	shown
+Bridge.M9Client.part(100, 10, 10) any	equation	value	same	shown
+Bridge.M9Client.part(100, 10, 10) any	equation	source	same	shown
+Bridge.M9Client.part(100, 10, 10) any	equation	status	wrong	refused: status
+Bridge.M9Client.part(100, 10, 10) any	equation	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 10, 10) any	equation	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 10, 10) any	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 10, 10) any	equation	no	same	shown
+Bridge.M9Client.part(100, 10, 10) any	parts	value	same	shown
+Bridge.M9Client.part(100, 10, 10) any	parts	source	same	shown
+Bridge.M9Client.part(100, 10, 10) any	parts	status	wrong	refused: status
+Bridge.M9Client.part(100, 10, 10) any	parts	cut	wrong	refused: cuts
+Bridge.M9Client.part(100, 10, 10) any	parts	detail	wrong	refused: detail
+Bridge.M9Client.part(100, 10, 10) any	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.part(100, 10, 10) any	parts	no	same	shown
+Bridge.M10Client.grow() any	equation	value	same	shown
+Bridge.M10Client.grow() any	equation	source	wrong	refused: status
+Bridge.M10Client.grow() any	equation	status	wrong	refused: status
+Bridge.M10Client.grow() any	equation	cut	wrong	refused: cuts
+Bridge.M10Client.grow() any	equation	detail	wrong	refused: detail
+Bridge.M10Client.grow() any	equation	leftOut	wrong	refused: left out
+Bridge.M10Client.grow() any	equation	no	same	shown
+Bridge.M10Client.grow() any	parts	value	same	shown
+Bridge.M10Client.grow() any	parts	source	wrong	refused: status
+Bridge.M10Client.grow() any	parts	status	wrong	refused: status
+Bridge.M10Client.grow() any	parts	cut	wrong	refused: cuts
+Bridge.M10Client.grow() any	parts	detail	wrong	refused: detail
+Bridge.M10Client.grow() any	parts	leftOut	wrong	refused: left out
+Bridge.M10Client.grow() any	parts	no	same	shown
+Bridge.M10Client.later(1) any	equation	value	same	shown
+Bridge.M10Client.later(1) any	equation	source	wrong	refused: status
+Bridge.M10Client.later(1) any	equation	status	wrong	refused: status
+Bridge.M10Client.later(1) any	equation	cut	wrong	refused: cuts
+Bridge.M10Client.later(1) any	equation	detail	wrong	refused: detail
+Bridge.M10Client.later(1) any	equation	leftOut	wrong	refused: left out
+Bridge.M10Client.later(1) any	equation	no	same	shown
+Bridge.M10Client.later(1) any	parts	value	same	shown
+Bridge.M10Client.later(1) any	parts	source	wrong	refused: status
+Bridge.M10Client.later(1) any	parts	status	wrong	refused: status
+Bridge.M10Client.later(1) any	parts	cut	wrong	refused: cuts
+Bridge.M10Client.later(1) any	parts	detail	wrong	refused: detail
+Bridge.M10Client.later(1) any	parts	leftOut	wrong	refused: left out
+Bridge.M10Client.later(1) any	parts	no	same	shown
+Bridge.M9Client.under(100, 200) 60	equation	value	wrong	refused: status
+Bridge.M9Client.under(100, 200) 60	equation	source	wrong	refused: status
+Bridge.M9Client.under(100, 200) 60	equation	status	wrong	refused: status
+Bridge.M9Client.under(100, 200) 60	equation	cut	wrong	refused: cuts
+Bridge.M9Client.under(100, 200) 60	equation	detail	wrong	refused: detail
+Bridge.M9Client.under(100, 200) 60	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.under(100, 200) 60	equation	no	same	shown
+Bridge.M9Client.under(100, 200) 60	parts	value	wrong	refused: status
+Bridge.M9Client.under(100, 200) 60	parts	source	wrong	refused: status
+Bridge.M9Client.under(100, 200) 60	parts	status	wrong	refused: status
+Bridge.M9Client.under(100, 200) 60	parts	cut	wrong	refused: cuts
+Bridge.M9Client.under(100, 200) 60	parts	detail	wrong	refused: detail
+Bridge.M9Client.under(100, 200) 60	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.under(100, 200) 60	parts	no	same	shown
+Bridge.M9Client.under(100, 200) 49	equation	value	same	shown
+Bridge.M9Client.under(100, 200) 49	equation	source	same	shown
+Bridge.M9Client.under(100, 200) 49	equation	status	wrong	refused: status
+Bridge.M9Client.under(100, 200) 49	equation	cut	wrong	refused: cuts
+Bridge.M9Client.under(100, 200) 49	equation	detail	wrong	refused: detail
+Bridge.M9Client.under(100, 200) 49	equation	leftOut	wrong	refused: left out
+Bridge.M9Client.under(100, 200) 49	equation	no	same	shown
+Bridge.M9Client.under(100, 200) 49	parts	value	same	shown
+Bridge.M9Client.under(100, 200) 49	parts	source	same	shown
+Bridge.M9Client.under(100, 200) 49	parts	status	wrong	refused: status
+Bridge.M9Client.under(100, 200) 49	parts	cut	wrong	refused: cuts
+Bridge.M9Client.under(100, 200) 49	parts	detail	wrong	refused: detail
+Bridge.M9Client.under(100, 200) 49	parts	leftOut	wrong	refused: left out
+Bridge.M9Client.under(100, 200) 49	parts	no	same	shown
+Bridge.M15Client.pinnedCap() 5	equation	value	same	shown
+Bridge.M15Client.pinnedCap() 5	equation	source	wrong	refused: status
+Bridge.M15Client.pinnedCap() 5	equation	status	wrong	refused: status
+Bridge.M15Client.pinnedCap() 5	equation	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedCap() 5	equation	detail	wrong	refused: detail
+Bridge.M15Client.pinnedCap() 5	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedCap() 5	equation	no	same	shown
+Bridge.M15Client.pinnedCap() 5	parts	value	same	shown
+Bridge.M15Client.pinnedCap() 5	parts	source	wrong	refused: status
+Bridge.M15Client.pinnedCap() 5	parts	status	wrong	refused: status
+Bridge.M15Client.pinnedCap() 5	parts	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedCap() 5	parts	detail	wrong	refused: detail
+Bridge.M15Client.pinnedCap() 5	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedCap() 5	parts	no	same	shown
+Bridge.M15Client.pinnedOff() 1	equation	value	same	shown
+Bridge.M15Client.pinnedOff() 1	equation	source	same	shown
+Bridge.M15Client.pinnedOff() 1	equation	status	wrong	refused: status
+Bridge.M15Client.pinnedOff() 1	equation	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedOff() 1	equation	detail	wrong	refused: detail
+Bridge.M15Client.pinnedOff() 1	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedOff() 1	equation	no	same	shown
+Bridge.M15Client.pinnedOff() 1	parts	value	same	shown
+Bridge.M15Client.pinnedOff() 1	parts	source	same	shown
+Bridge.M15Client.pinnedOff() 1	parts	status	wrong	refused: status
+Bridge.M15Client.pinnedOff() 1	parts	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedOff() 1	parts	detail	wrong	refused: detail
+Bridge.M15Client.pinnedOff() 1	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedOff() 1	parts	no	same	shown
+Bridge.M15Client.chased() 1	equation	value	same	shown
+Bridge.M15Client.chased() 1	equation	source	same	shown
+Bridge.M15Client.chased() 1	equation	status	wrong	refused: status
+Bridge.M15Client.chased() 1	equation	cut	wrong	refused: cuts
+Bridge.M15Client.chased() 1	equation	detail	wrong	refused: detail
+Bridge.M15Client.chased() 1	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.chased() 1	equation	no	same	shown
+Bridge.M15Client.chased() 1	parts	value	same	shown
+Bridge.M15Client.chased() 1	parts	source	same	shown
+Bridge.M15Client.chased() 1	parts	status	wrong	refused: status
+Bridge.M15Client.chased() 1	parts	cut	wrong	refused: cuts
+Bridge.M15Client.chased() 1	parts	detail	wrong	refused: detail
+Bridge.M15Client.chased() 1	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.chased() 1	parts	no	same	shown
+Bridge.M15Client.pinned2() 1	equation	value	wrong	refused: status
+Bridge.M15Client.pinned2() 1	equation	source	wrong	refused: status
+Bridge.M15Client.pinned2() 1	equation	status	wrong	refused: status
+Bridge.M15Client.pinned2() 1	equation	cut	wrong	refused: cuts
+Bridge.M15Client.pinned2() 1	equation	detail	wrong	refused: detail
+Bridge.M15Client.pinned2() 1	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.pinned2() 1	equation	no	same	shown
+Bridge.M15Client.pinned2() 1	parts	value	wrong	refused: status
+Bridge.M15Client.pinned2() 1	parts	source	wrong	refused: status
+Bridge.M15Client.pinned2() 1	parts	status	wrong	refused: status
+Bridge.M15Client.pinned2() 1	parts	cut	wrong	refused: cuts
+Bridge.M15Client.pinned2() 1	parts	detail	wrong	refused: detail
+Bridge.M15Client.pinned2() 1	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.pinned2() 1	parts	no	same	shown
+Bridge.M15Client.pinnedBy(1) 1	equation	value	same	shown
+Bridge.M15Client.pinnedBy(1) 1	equation	source	same	shown
+Bridge.M15Client.pinnedBy(1) 1	equation	status	wrong	refused: status
+Bridge.M15Client.pinnedBy(1) 1	equation	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedBy(1) 1	equation	detail	wrong	refused: detail
+Bridge.M15Client.pinnedBy(1) 1	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedBy(1) 1	equation	no	same	shown
+Bridge.M15Client.pinnedBy(1) 1	parts	value	same	shown
+Bridge.M15Client.pinnedBy(1) 1	parts	source	same	shown
+Bridge.M15Client.pinnedBy(1) 1	parts	status	wrong	refused: status
+Bridge.M15Client.pinnedBy(1) 1	parts	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedBy(1) 1	parts	detail	wrong	refused: detail
+Bridge.M15Client.pinnedBy(1) 1	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedBy(1) 1	parts	no	same	shown
+Bridge.M15Client.pinnedBy(2) 1	equation	value	wrong	refused: status
+Bridge.M15Client.pinnedBy(2) 1	equation	source	wrong	refused: status
+Bridge.M15Client.pinnedBy(2) 1	equation	status	wrong	refused: status
+Bridge.M15Client.pinnedBy(2) 1	equation	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedBy(2) 1	equation	detail	wrong	refused: detail
+Bridge.M15Client.pinnedBy(2) 1	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedBy(2) 1	equation	no	same	shown
+Bridge.M15Client.pinnedBy(2) 1	parts	value	wrong	refused: status
+Bridge.M15Client.pinnedBy(2) 1	parts	source	wrong	refused: status
+Bridge.M15Client.pinnedBy(2) 1	parts	status	wrong	refused: status
+Bridge.M15Client.pinnedBy(2) 1	parts	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedBy(2) 1	parts	detail	wrong	refused: detail
+Bridge.M15Client.pinnedBy(2) 1	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedBy(2) 1	parts	no	same	shown
+Bridge.M15Client.pinnedSum() 1	equation	value	same	shown
+Bridge.M15Client.pinnedSum() 1	equation	source	same	shown
+Bridge.M15Client.pinnedSum() 1	equation	status	wrong	refused: status
+Bridge.M15Client.pinnedSum() 1	equation	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedSum() 1	equation	detail	wrong	refused: detail
+Bridge.M15Client.pinnedSum() 1	equation	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedSum() 1	equation	no	same	shown
+Bridge.M15Client.pinnedSum() 1	parts	value	same	shown
+Bridge.M15Client.pinnedSum() 1	parts	source	same	shown
+Bridge.M15Client.pinnedSum() 1	parts	status	wrong	refused: status
+Bridge.M15Client.pinnedSum() 1	parts	cut	wrong	refused: cuts
+Bridge.M15Client.pinnedSum() 1	parts	detail	wrong	refused: detail
+Bridge.M15Client.pinnedSum() 1	parts	leftOut	wrong	refused: left out
+Bridge.M15Client.pinnedSum() 1	parts	no	same	shown
+Bridge.M13Client.round3H() 5	equation	value	same	shown
+Bridge.M13Client.round3H() 5	equation	source	wrong	refused: status
+Bridge.M13Client.round3H() 5	equation	status	wrong	refused: status
+Bridge.M13Client.round3H() 5	equation	cut	wrong	refused: cuts
+Bridge.M13Client.round3H() 5	equation	detail	wrong	refused: detail
+Bridge.M13Client.round3H() 5	equation	leftOut	wrong	refused: left out
+Bridge.M13Client.round3H() 5	equation	no	same	shown
+Bridge.M13Client.round3H() 5	parts	value	same	shown
+Bridge.M13Client.round3H() 5	parts	source	wrong	refused: status
+Bridge.M13Client.round3H() 5	parts	status	wrong	refused: status
+Bridge.M13Client.round3H() 5	parts	cut	wrong	refused: cuts
+Bridge.M13Client.round3H() 5	parts	detail	wrong	refused: detail
+Bridge.M13Client.round3H() 5	parts	leftOut	wrong	refused: left out
+Bridge.M13Client.round3H() 5	parts	no	same	shown
+Bridge.M21Client.priced(2, 3) 3	equation	value	same	shown
+Bridge.M21Client.priced(2, 3) 3	equation	source	same	shown
+Bridge.M21Client.priced(2, 3) 3	equation	status	wrong	refused: status
+Bridge.M21Client.priced(2, 3) 3	equation	cut	wrong	refused: cuts
+Bridge.M21Client.priced(2, 3) 3	equation	detail	wrong	refused: detail
+Bridge.M21Client.priced(2, 3) 3	equation	leftOut	wrong	refused: left out
+Bridge.M21Client.priced(2, 3) 3	equation	no	same	shown
+Bridge.M21Client.priced(2, 3) 3	parts	value	same	shown
+Bridge.M21Client.priced(2, 3) 3	parts	source	same	shown
+Bridge.M21Client.priced(2, 3) 3	parts	status	wrong	refused: status
+Bridge.M21Client.priced(2, 3) 3	parts	cut	wrong	refused: cuts
+Bridge.M21Client.priced(2, 3) 3	parts	detail	wrong	refused: detail
+Bridge.M21Client.priced(2, 3) 3	parts	leftOut	wrong	refused: left out
+Bridge.M21Client.priced(2, 3) 3	parts	no	same	shown
+Bridge.M3Client.shifted(0, 3) any	equation	value	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) any	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) any	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(0, 3) any	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(0, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(0, 3) any	equation	no	same	shown
+Bridge.M3Client.shifted(0, 3) any	parts	value	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) any	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) any	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(0, 3) any	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(0, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(0, 3) any	parts	no	same	shown
+Bridge.M3Client.shifted(0, 3) 0	equation	value	same	shown
+Bridge.M3Client.shifted(0, 3) 0	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 0	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 0	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(0, 3) 0	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(0, 3) 0	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(0, 3) 0	equation	no	same	shown
+Bridge.M3Client.shifted(0, 3) 0	parts	value	same	shown
+Bridge.M3Client.shifted(0, 3) 0	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 0	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(0, 3) 0	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(0, 3) 0	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(0, 3) 0	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(0, 3) 0	parts	no	same	shown
+Bridge.M3Client.shifted(1, 3) any	equation	value	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) any	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) any	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(1, 3) any	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(1, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(1, 3) any	equation	no	same	shown
+Bridge.M3Client.shifted(1, 3) any	parts	value	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) any	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) any	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(1, 3) any	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(1, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(1, 3) any	parts	no	same	shown
+Bridge.M3Client.shifted(1, 3) 5	equation	value	same	shown
+Bridge.M3Client.shifted(1, 3) 5	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 5	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 5	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(1, 3) 5	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(1, 3) 5	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(1, 3) 5	equation	no	same	shown
+Bridge.M3Client.shifted(1, 3) 5	parts	value	same	shown
+Bridge.M3Client.shifted(1, 3) 5	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 5	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(1, 3) 5	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(1, 3) 5	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(1, 3) 5	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(1, 3) 5	parts	no	same	shown
+Bridge.M3Client.shifted(3, 1) any	equation	value	same	shown
+Bridge.M3Client.shifted(3, 1) any	equation	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) any	equation	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) any	equation	no	same	shown
+Bridge.M3Client.shifted(3, 1) any	parts	value	same	shown
+Bridge.M3Client.shifted(3, 1) any	parts	source	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) any	parts	status	wrong	refused: status
+Bridge.M3Client.shifted(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.M3Client.shifted(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.M3Client.shifted(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.M3Client.shifted(3, 1) any	parts	no	same	shown
+Bridge.M5Client.sum2(2) any	equation	value	wrong	refused: status
+Bridge.M5Client.sum2(2) any	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) any	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) any	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) any	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) any	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) any	equation	no	same	shown
+Bridge.M5Client.sum2(2) any	parts	value	wrong	refused: status
+Bridge.M5Client.sum2(2) any	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) any	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) any	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) any	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) any	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) any	parts	no	same	shown
+Bridge.M5Client.sum2(2) 0	equation	value	same	shown
+Bridge.M5Client.sum2(2) 0	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 0	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 0	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 0	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 0	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 0	equation	no	same	shown
+Bridge.M5Client.sum2(2) 0	parts	value	same	shown
+Bridge.M5Client.sum2(2) 0	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 0	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 0	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 0	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 0	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 0	parts	no	same	shown
+Bridge.M5Client.sum2(2) 3	equation	value	same	shown
+Bridge.M5Client.sum2(2) 3	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 3	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 3	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 3	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 3	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 3	equation	no	same	shown
+Bridge.M5Client.sum2(2) 3	parts	value	same	shown
+Bridge.M5Client.sum2(2) 3	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 3	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 3	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 3	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 3	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 3	parts	no	same	shown
+Bridge.M5Client.sum2(2) 4	equation	value	wrong	refused: status
+Bridge.M5Client.sum2(2) 4	equation	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 4	equation	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 4	equation	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 4	equation	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 4	equation	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 4	equation	no	same	shown
+Bridge.M5Client.sum2(2) 4	parts	value	wrong	refused: status
+Bridge.M5Client.sum2(2) 4	parts	source	wrong	refused: status
+Bridge.M5Client.sum2(2) 4	parts	status	wrong	refused: status
+Bridge.M5Client.sum2(2) 4	parts	cut	wrong	refused: cuts
+Bridge.M5Client.sum2(2) 4	parts	detail	wrong	refused: detail
+Bridge.M5Client.sum2(2) 4	parts	leftOut	wrong	refused: left out
+Bridge.M5Client.sum2(2) 4	parts	no	same	shown
+Bridge.M7Max.maxF(9, 3) 5	equation	value	wrong	refused: status
+Bridge.M7Max.maxF(9, 3) 5	equation	source	wrong	refused: status
+Bridge.M7Max.maxF(9, 3) 5	equation	status	wrong	refused: status
+Bridge.M7Max.maxF(9, 3) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(9, 3) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.maxF(9, 3) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(9, 3) 5	equation	no	same	shown
+Bridge.M7Max.maxF(9, 3) 5	parts	value	wrong	refused: status
+Bridge.M7Max.maxF(9, 3) 5	parts	source	wrong	refused: status
+Bridge.M7Max.maxF(9, 3) 5	parts	status	wrong	refused: status
+Bridge.M7Max.maxF(9, 3) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(9, 3) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.maxF(9, 3) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(9, 3) 5	parts	no	same	shown
+Bridge.M7Max.maxF(3, 9) 5	equation	value	wrong	refused: status
+Bridge.M7Max.maxF(3, 9) 5	equation	source	wrong	refused: status
+Bridge.M7Max.maxF(3, 9) 5	equation	status	wrong	refused: status
+Bridge.M7Max.maxF(3, 9) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(3, 9) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.maxF(3, 9) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(3, 9) 5	equation	no	same	shown
+Bridge.M7Max.maxF(3, 9) 5	parts	value	wrong	refused: status
+Bridge.M7Max.maxF(3, 9) 5	parts	source	wrong	refused: status
+Bridge.M7Max.maxF(3, 9) 5	parts	status	wrong	refused: status
+Bridge.M7Max.maxF(3, 9) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(3, 9) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.maxF(3, 9) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(3, 9) 5	parts	no	same	shown
+Bridge.M7Max.maxF(3, 3) 5	equation	value	same	shown
+Bridge.M7Max.maxF(3, 3) 5	equation	source	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) 5	equation	status	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(3, 3) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.maxF(3, 3) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(3, 3) 5	equation	no	same	shown
+Bridge.M7Max.maxF(3, 3) 5	parts	value	same	shown
+Bridge.M7Max.maxF(3, 3) 5	parts	source	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) 5	parts	status	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(3, 3) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.maxF(3, 3) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(3, 3) 5	parts	no	same	shown
+Bridge.M7Max.maxF(3, 3) any	equation	value	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) any	equation	source	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) any	equation	status	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) any	equation	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(3, 3) any	equation	detail	wrong	refused: detail
+Bridge.M7Max.maxF(3, 3) any	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(3, 3) any	equation	no	same	shown
+Bridge.M7Max.maxF(3, 3) any	parts	value	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) any	parts	source	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) any	parts	status	wrong	refused: status
+Bridge.M7Max.maxF(3, 3) any	parts	cut	wrong	refused: cuts
+Bridge.M7Max.maxF(3, 3) any	parts	detail	wrong	refused: detail
+Bridge.M7Max.maxF(3, 3) any	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.maxF(3, 3) any	parts	no	same	shown
+Bridge.M7Max.exchanged(3, 9) 5	equation	value	same	shown
+Bridge.M7Max.exchanged(3, 9) 5	equation	source	wrong	refused: status
+Bridge.M7Max.exchanged(3, 9) 5	equation	status	wrong	refused: status
+Bridge.M7Max.exchanged(3, 9) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.exchanged(3, 9) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.exchanged(3, 9) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.exchanged(3, 9) 5	equation	no	same	shown
+Bridge.M7Max.exchanged(3, 9) 5	parts	value	same	shown
+Bridge.M7Max.exchanged(3, 9) 5	parts	source	wrong	refused: status
+Bridge.M7Max.exchanged(3, 9) 5	parts	status	wrong	refused: status
+Bridge.M7Max.exchanged(3, 9) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.exchanged(3, 9) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.exchanged(3, 9) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.exchanged(3, 9) 5	parts	no	same	shown
+Bridge.M7Max.exchanged(9, 9) 5	equation	value	wrong	refused: status
+Bridge.M7Max.exchanged(9, 9) 5	equation	source	wrong	refused: status
+Bridge.M7Max.exchanged(9, 9) 5	equation	status	wrong	refused: status
+Bridge.M7Max.exchanged(9, 9) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.exchanged(9, 9) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.exchanged(9, 9) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.exchanged(9, 9) 5	equation	no	same	shown
+Bridge.M7Max.exchanged(9, 9) 5	parts	value	wrong	refused: status
+Bridge.M7Max.exchanged(9, 9) 5	parts	source	wrong	refused: status
+Bridge.M7Max.exchanged(9, 9) 5	parts	status	wrong	refused: status
+Bridge.M7Max.exchanged(9, 9) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.exchanged(9, 9) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.exchanged(9, 9) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.exchanged(9, 9) 5	parts	no	same	shown
+Bridge.M7Max.oneList(3, 9) 5	equation	value	same	shown
+Bridge.M7Max.oneList(3, 9) 5	equation	source	wrong	refused: status
+Bridge.M7Max.oneList(3, 9) 5	equation	status	wrong	refused: status
+Bridge.M7Max.oneList(3, 9) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.oneList(3, 9) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.oneList(3, 9) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.oneList(3, 9) 5	equation	no	same	shown
+Bridge.M7Max.oneList(3, 9) 5	parts	value	same	shown
+Bridge.M7Max.oneList(3, 9) 5	parts	source	wrong	refused: status
+Bridge.M7Max.oneList(3, 9) 5	parts	status	wrong	refused: status
+Bridge.M7Max.oneList(3, 9) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.oneList(3, 9) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.oneList(3, 9) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.oneList(3, 9) 5	parts	no	same	shown
+Bridge.M7Max.oneList(9, 9) 5	equation	value	wrong	refused: status
+Bridge.M7Max.oneList(9, 9) 5	equation	source	wrong	refused: status
+Bridge.M7Max.oneList(9, 9) 5	equation	status	wrong	refused: status
+Bridge.M7Max.oneList(9, 9) 5	equation	cut	wrong	refused: cuts
+Bridge.M7Max.oneList(9, 9) 5	equation	detail	wrong	refused: detail
+Bridge.M7Max.oneList(9, 9) 5	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.oneList(9, 9) 5	equation	no	same	shown
+Bridge.M7Max.oneList(9, 9) 5	parts	value	wrong	refused: status
+Bridge.M7Max.oneList(9, 9) 5	parts	source	wrong	refused: status
+Bridge.M7Max.oneList(9, 9) 5	parts	status	wrong	refused: status
+Bridge.M7Max.oneList(9, 9) 5	parts	cut	wrong	refused: cuts
+Bridge.M7Max.oneList(9, 9) 5	parts	detail	wrong	refused: detail
+Bridge.M7Max.oneList(9, 9) 5	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.oneList(9, 9) 5	parts	no	same	shown
+Bridge.M7Max.twiceChosen(1) 3	equation	value	wrong	refused: status
+Bridge.M7Max.twiceChosen(1) 3	equation	source	wrong	refused: status
+Bridge.M7Max.twiceChosen(1) 3	equation	status	wrong	refused: status
+Bridge.M7Max.twiceChosen(1) 3	equation	cut	wrong	refused: cuts
+Bridge.M7Max.twiceChosen(1) 3	equation	detail	wrong	refused: detail
+Bridge.M7Max.twiceChosen(1) 3	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.twiceChosen(1) 3	equation	no	same	shown
+Bridge.M7Max.twiceChosen(1) 3	parts	value	wrong	refused: status
+Bridge.M7Max.twiceChosen(1) 3	parts	source	wrong	refused: status
+Bridge.M7Max.twiceChosen(1) 3	parts	status	wrong	refused: status
+Bridge.M7Max.twiceChosen(1) 3	parts	cut	wrong	refused: cuts
+Bridge.M7Max.twiceChosen(1) 3	parts	detail	wrong	refused: detail
+Bridge.M7Max.twiceChosen(1) 3	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.twiceChosen(1) 3	parts	no	same	shown
+Bridge.M7Max.once(1) 3	equation	value	same	shown
+Bridge.M7Max.once(1) 3	equation	source	wrong	refused: status
+Bridge.M7Max.once(1) 3	equation	status	wrong	refused: status
+Bridge.M7Max.once(1) 3	equation	cut	wrong	refused: cuts
+Bridge.M7Max.once(1) 3	equation	detail	wrong	refused: detail
+Bridge.M7Max.once(1) 3	equation	leftOut	wrong	refused: left out
+Bridge.M7Max.once(1) 3	equation	no	same	shown
+Bridge.M7Max.once(1) 3	parts	value	same	shown
+Bridge.M7Max.once(1) 3	parts	source	wrong	refused: status
+Bridge.M7Max.once(1) 3	parts	status	wrong	refused: status
+Bridge.M7Max.once(1) 3	parts	cut	wrong	refused: cuts
+Bridge.M7Max.once(1) 3	parts	detail	wrong	refused: detail
+Bridge.M7Max.once(1) 3	parts	leftOut	wrong	refused: left out
+Bridge.M7Max.once(1) 3	parts	no	same	shown
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	value	same	shown
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	source	wrong	refused: status
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	status	wrong	refused: status
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	cut	wrong	refused: cuts
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	detail	wrong	refused: something shown is missing
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	leftOut	wrong	refused: left out
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	equation	no	same	shown
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	value	same	shown
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	source	wrong	refused: status
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	status	wrong	refused: status
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	cut	wrong	refused: cuts
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	detail	wrong	shown
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	leftOut	wrong	refused: left out
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	parts	no	same	shown
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	value	same	shown
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	source	same	shown
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	status	wrong	refused: status
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	cut	wrong	refused: cuts
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	detail	wrong	refused: detail
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	leftOut	wrong	refused: left out
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	equation	no	same	shown
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	value	same	shown
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	source	same	shown
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	status	wrong	refused: status
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	cut	wrong	refused: cuts
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	detail	wrong	refused: detail
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	leftOut	wrong	refused: left out
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	parts	no	same	shown
+Bridge.R4Tests.twoPub(3, 1) any	equation	value	same	shown
+Bridge.R4Tests.twoPub(3, 1) any	equation	source	wrong	refused: status
+Bridge.R4Tests.twoPub(3, 1) any	equation	status	wrong	refused: status
+Bridge.R4Tests.twoPub(3, 1) any	equation	cut	wrong	refused: cuts
+Bridge.R4Tests.twoPub(3, 1) any	equation	detail	wrong	refused: detail
+Bridge.R4Tests.twoPub(3, 1) any	equation	leftOut	wrong	refused: left out
+Bridge.R4Tests.twoPub(3, 1) any	equation	no	same	shown
+Bridge.R4Tests.twoPub(3, 1) any	parts	value	same	shown
+Bridge.R4Tests.twoPub(3, 1) any	parts	source	wrong	refused: status
+Bridge.R4Tests.twoPub(3, 1) any	parts	status	wrong	refused: status
+Bridge.R4Tests.twoPub(3, 1) any	parts	cut	wrong	refused: cuts
+Bridge.R4Tests.twoPub(3, 1) any	parts	detail	wrong	refused: detail
+Bridge.R4Tests.twoPub(3, 1) any	parts	leftOut	wrong	refused: left out
+Bridge.R4Tests.twoPub(3, 1) any	parts	no	same	shown
+Bridge.R4Tests.twoPub(1, 3) 2	equation	value	same	shown
+Bridge.R4Tests.twoPub(1, 3) 2	equation	source	same	shown
+Bridge.R4Tests.twoPub(1, 3) 2	equation	status	wrong	refused: status
+Bridge.R4Tests.twoPub(1, 3) 2	equation	cut	wrong	refused: cuts
+Bridge.R4Tests.twoPub(1, 3) 2	equation	detail	wrong	refused: detail
+Bridge.R4Tests.twoPub(1, 3) 2	equation	leftOut	wrong	refused: left out
+Bridge.R4Tests.twoPub(1, 3) 2	equation	no	same	shown
+Bridge.R4Tests.twoPub(1, 3) 2	parts	value	same	shown
+Bridge.R4Tests.twoPub(1, 3) 2	parts	source	same	shown
+Bridge.R4Tests.twoPub(1, 3) 2	parts	status	wrong	refused: status
+Bridge.R4Tests.twoPub(1, 3) 2	parts	cut	wrong	refused: cuts
+Bridge.R4Tests.twoPub(1, 3) 2	parts	detail	wrong	refused: detail
+Bridge.R4Tests.twoPub(1, 3) 2	parts	leftOut	wrong	refused: left out
+Bridge.R4Tests.twoPub(1, 3) 2	parts	no	same	shown
+Bridge.R4Tests.mutLo(1, 3) 2	equation	value	same	shown
+Bridge.R4Tests.mutLo(1, 3) 2	equation	source	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 2	equation	status	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 2	equation	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(1, 3) 2	equation	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(1, 3) 2	equation	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(1, 3) 2	equation	no	same	shown
+Bridge.R4Tests.mutLo(1, 3) 2	parts	value	same	shown
+Bridge.R4Tests.mutLo(1, 3) 2	parts	source	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 2	parts	status	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 2	parts	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(1, 3) 2	parts	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(1, 3) 2	parts	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(1, 3) 2	parts	no	same	shown
+Bridge.R4Tests.mutLo(3, 1) 3	equation	value	same	shown
+Bridge.R4Tests.mutLo(3, 1) 3	equation	source	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 3	equation	status	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 3	equation	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(3, 1) 3	equation	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(3, 1) 3	equation	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(3, 1) 3	equation	no	same	shown
+Bridge.R4Tests.mutLo(3, 1) 3	parts	value	same	shown
+Bridge.R4Tests.mutLo(3, 1) 3	parts	source	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 3	parts	status	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 3	parts	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(3, 1) 3	parts	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(3, 1) 3	parts	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(3, 1) 3	parts	no	same	shown
+Bridge.R4Tests.mutLo(3, 1) 2	equation	value	same	shown
+Bridge.R4Tests.mutLo(3, 1) 2	equation	source	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 2	equation	status	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 2	equation	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(3, 1) 2	equation	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(3, 1) 2	equation	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(3, 1) 2	equation	no	same	shown
+Bridge.R4Tests.mutLo(3, 1) 2	parts	value	same	shown
+Bridge.R4Tests.mutLo(3, 1) 2	parts	source	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 2	parts	status	wrong	refused: status
+Bridge.R4Tests.mutLo(3, 1) 2	parts	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(3, 1) 2	parts	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(3, 1) 2	parts	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(3, 1) 2	parts	no	same	shown
+Bridge.R4Tests.mutLo(1, 3) 1	equation	value	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 1	equation	source	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 1	equation	status	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 1	equation	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(1, 3) 1	equation	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(1, 3) 1	equation	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(1, 3) 1	equation	no	same	shown
+Bridge.R4Tests.mutLo(1, 3) 1	parts	value	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 1	parts	source	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 1	parts	status	wrong	refused: status
+Bridge.R4Tests.mutLo(1, 3) 1	parts	cut	wrong	refused: cuts
+Bridge.R4Tests.mutLo(1, 3) 1	parts	detail	wrong	refused: detail
+Bridge.R4Tests.mutLo(1, 3) 1	parts	leftOut	wrong	refused: left out
+Bridge.R4Tests.mutLo(1, 3) 1	parts	no	same	shown

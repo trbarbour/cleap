@@ -1,0 +1,16 @@
+# Step M54 (doc/TASK-LEAN-AFTER-654.md): deletions of rows with certificates, on many requests, in every order, outside the build. `run.sh` says how to use it.
+name = "M54Replay"
+defaultTargets = ["m54"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m54"
+root = "Replay"

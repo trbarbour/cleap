@@ -1,0 +1,2 @@
+# Step M60 (doc/TASK-LEAN-AFTER-692.md): a condition on a remainder that says nothing new, the experiment and its proofs.
+Cleap/Bridge/M60Redundant.lean

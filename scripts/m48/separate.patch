@@ -1,0 +1,199 @@
+diff --git a/Audit/Registration.lean b/Audit/Registration.lean
+--- a/Audit/Registration.lean
++++ b/Audit/Registration.lean
+@@ -33,7 +33,7 @@ point, is named like a generator module (`isGeneratorNamed`), and is in neither
+ Since step G6.3 the joint readers, `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair` are
+ reusable-bridge modules of the library list, so their entry points are the generator's. What remains is
+ step R1's rule-table generator, which builds on an example, and the experimental command of step M19, which builds on that. -/
+-def exampleGeneratorModules : List Name := [`Cleap.Bridge.M19Confirm, `Cleap.Bridge.NegTableGen]
++def exampleGeneratorModules : List Name := [`Cleap.Bridge.M19Confirm, `Cleap.Bridge.M48Confirm, `Cleap.Bridge.NegTableGen]
+ 
+ /-- The modules whose entry points are the generator's: generator and bridge modules of the library
+ list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's and the foundation
+diff --git a/Audit/examples/Cleap.Bridge.E5Fixtures.Derive.entry b/Audit/examples/Cleap.Bridge.E5Fixtures.Derive.entry
+new file mode 100644
+--- /dev/null
++++ b/Audit/examples/Cleap.Bridge.E5Fixtures.Derive.entry
+@@ -0,0 +1 @@
++the registration and rollback fixture of `#logic_neg_derive` (step M48)
+diff --git a/Audit/examples/Cleap.Bridge.M48Confirm.entry b/Audit/examples/Cleap.Bridge.M48Confirm.entry
+new file mode 100644
+--- /dev/null
++++ b/Audit/examples/Cleap.Bridge.M48Confirm.entry
+@@ -0,0 +1 @@
++the command `#logic_neg_derive`: a "no result" proved from a supplied derivation (step M48)
+diff --git a/Cleap/Bridge/E5Fixtures/Derive.lean b/Cleap/Bridge/E5Fixtures/Derive.lean
+new file mode 100644
+--- /dev/null
++++ b/Cleap/Bridge/E5Fixtures/Derive.lean
+@@ -0,0 +1,55 @@
++import Cleap.Bridge.M38Client
++import Cleap.Bridge.M48Confirm
++import Audit.RegistrationCheck
++import Cleap.Bridge.E8Rollback
++
++/-!
++# Registration fixture: `#logic_neg_derive` (step M48)
++
++CR1 and CA1 of doc/CHECKS.md for the command of `Cleap.Bridge.M48Confirm`: an injected kernel failure after its work and one after its first declaration, each of
++which leaves nothing, with a retry; a refusal that leaves nothing; and what it emits against what it records.
++-/
++
++namespace Cleap.Bridge.E5Fixtures.Derive
++
++open Cleap.Bridge.NegTable Cleap.Bridge.M38Client Cleap.Bridge.M23Round
++
++def rounded (constant : Int) : Derivation := ⟨[⟨.sum [(1, .row 2), (1, .unknown 0)], ([0, -2, 2], -3)⟩, ⟨.div 2 (.line 0), ([0, -1, 1], constant)⟩,
++  ⟨.sum [(1, .unknown 0), (2, .line 1), (1, .row 3)], ([0, 0, 0], 1)⟩], .line 2⟩
++
++/-- info: rollback: command `Cleap.Bridge.M48Confirm.elabLogicNegDerive`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations -/
++#guard_msgs in
++#e8_rollback command Cleap.Bridge.M48Confirm.elabLogicNegDerive in
++#logic_neg_derive (tight.replyAny (Request.any tight.input) runT) by (rounded (-1)) as d
++
++/-- info: rollback: command `Cleap.Bridge.M48Confirm.elabLogicNegDerive`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations -/
++#guard_msgs in
++#e8_rollback command Cleap.Bridge.M48Confirm.elabLogicNegDerive at "decl" in
++#logic_neg_derive (tight.replyAny (Request.any tight.input) runT) by (rounded (-1)) as d
++
++/--
++error: #logic_neg_derive: this derivation is refused: line 1 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -1
++Another may exist
++---
++info: gained:
++  declarations: none
++  extension entries: none
++-/
++#guard_msgs in
++#e8_gains in
++#logic_neg_derive (tight.replyAny (Request.any tight.input) runT) by (rounded 0) as d
++
++/--
++info: #logic_neg_derive Cleap.Bridge.M38Client.tight: Cleap.Bridge.M38Client.tight.d: there is no result at this input
++derivation: rounded (-1)
++The kernel checked the derivation. The table's rules aren't part of the claim
++---
++info: registration: command `Cleap.Bridge.M48Confirm.elabLogicNegDerive`: recorded 1, types 0, source 0, auxiliaries 1, known 0, remainder 0
++  recorded Cleap.Bridge.M38Client.tight.d (Cleap.Meta.generatedProofExt)
++  auxiliary private _proof_<n> (tactic lemma of Cleap.Bridge.M38Client.tight.d)
++-/
++#guard_msgs in
++#registration_check command Cleap.Bridge.M48Confirm.elabLogicNegDerive in
++#logic_neg_derive (tight.replyAny (Request.any tight.input) runT) by (rounded (-1)) as d
++
++end Cleap.Bridge.E5Fixtures.Derive
+diff --git a/Cleap/Bridge/E8Rollback.lean b/Cleap/Bridge/E8Rollback.lean
+--- a/Cleap/Bridge/E8Rollback.lean
++++ b/Cleap/Bridge/E8Rollback.lean
+@@ -71,6 +71,8 @@ def singleDeclarationGenerators : List (String × Name × String) := [
+     "`f.recSupply`"),
+   ("command", `Cleap.Bridge.M19Confirm.elabLogicNegConfirm,
+     "the theorem that one certificate excludes a value, or every value (step M19)"),
++  ("command", `Cleap.Bridge.M48Confirm.elabLogicNegDerive,
++    "the theorem that one derivation excludes a value, or every value (step M48)"),
+   ("command", `Cleap.Bridge.REP2Follows.elabLogicFollows,
+     "the theorem that a query follows a supplied term (step REP2)"),
+   ("command", `Cleap.Meta.elabCountGate, "the count gate's declaration")]
+@@ -87,6 +89,7 @@ def injectionPoints : List (String × Name × List String) := [
+   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSound, ["decl"]),
+   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers, ["decl", "readers"]),
+   ("command", `Cleap.Bridge.M19Confirm.elabLogicNegConfirm, ["decl"]),
++  ("command", `Cleap.Bridge.M48Confirm.elabLogicNegDerive, ["decl"]),
+   ("command", `Cleap.Bridge.REP6Follows.elabLogicFollowsMatch, ["decl"]),
+   ("command", `Cleap.Bridge.REP8Read.elabLogicWrittenMatch, ["decl", "reads"]),
+   ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable, ["decl", "bundle"])]
+diff --git a/Cleap/Bridge/M19Confirm.lean b/Cleap/Bridge/M19Confirm.lean
+--- a/Cleap/Bridge/M19Confirm.lean
++++ b/Cleap/Bridge/M19Confirm.lean
+@@ -52,10 +52,11 @@ structure Asked where
+   /-- The value and the proof that it is total, where the request is about one. -/
+   point? : Option (Expr × Expr)
+ 
+-def refuse {α : Type} (msg : MessageData) : MetaM α := refuseG confirmCmd msg
++def refuse {α : Type} (msg : MessageData) (cmd : Name := confirmCmd) : MetaM α := refuseG cmd msg
+ 
+ /-- Reads the request. -/
+-def readAsked (ans : Term) : TermElabM Asked := do
++def readAsked (ans : Term) (cmd : Name := confirmCmd) : TermElabM Asked := do
++  let refuse {α : Type} (msg : MessageData) : MetaM α := refuse msg cmd
+   let a ← Term.withoutErrToSorry do
+     let a ← Term.elabTerm ans none
+     Term.synthesizeSyntheticMVarsNoPostponing
+diff --git a/Cleap/Bridge/M48Confirm.lean b/Cleap/Bridge/M48Confirm.lean
+new file mode 100644
+--- /dev/null
++++ b/Cleap/Bridge/M48Confirm.lean
+@@ -0,0 +1,65 @@
++import Cleap.Bridge.M19Confirm
++import Cleap.Bridge.M48Read
++
++/-!
++# Cleap.Bridge.M48Confirm: `#logic_neg_derive`, "no result" from a supplied derivation (step M48, a proposal that isn't adopted)
++
++```
++#logic_neg_derive ans by ⟨lines, last⟩ as name
++```
++
++For an answer `ans` of a generated table it proves `q.name : NoneBy …` ("there is no result") or `q.name : NotBy …` ("this value is no result"). The scope is the
++request's. The table's rules aren't read, and the statement doesn't name them.
++-/
++
++namespace Cleap.Bridge.M48Confirm
++
++open Lean Meta Elab
++open Cleap.Bridge.GraphGen (addGenThm atomically)
++open Cleap.Bridge.M19Confirm (Asked readAsked refuse)
++open Cleap.Bridge.M48Reason (NoneBy NotBy)
++open Cleap.Meta.Messages (Report)
++
++/-- The command's name in messages. -/
++def deriveCmd : Name := .mkSimple "#logic_neg_derive"
++
++/-- `f ρ e v D`, or `g ρ e D` for a request about every value. -/
++def at_ (r : Asked) (f g : Name) (D : Expr) : MetaM Expr := match r.point? with
++  | some (v, _) => mkAppM f #[r.ρ, r.body, v, D]
++  | none => mkAppM g #[r.ρ, r.body, D]
++
++/-- The computation as a lemma, by the kernel. -/
++def checked (check : Expr) : MetaM Expr := do
++  return mkConst (← mkAuxLemma [] (← mkEq (← mkAppM ``Option.isNone #[check]) (mkConst ``Bool.true)) (← mkEqRefl (mkConst ``Bool.true)))
++
++/-- **`#logic_neg_derive ans by D as name`.** -/
++def runDerive (ans D : Term) (nm : Name) : TermElabM Report := do
++  let r ← readAsked ans deriveCmd
++  let name := r.query ++ nm
++  if (← getEnv).contains name then refuse (cmd := deriveCmd) m!"`{name}` already exists; the generator does not overwrite or reuse it"
++  let D ← Term.withoutErrToSorry do
++    let D ← Term.elabTermEnsuringType D (mkConst ``M23Round.Derivation)
++    Term.synthesizeSyntheticMVarsNoPostponing
++    instantiateMVars D
++  if D.hasMVar || D.hasFVar then refuse (cmd := deriveCmd) m!"the derivation isn't fully determined: {D}"
++  let check ← at_ r ``M23Round.checkValue ``M23Round.checkGuards D
++  let ok ← try checked check catch e =>
++    let some why ← M48Read.readCheck check | throw e
++    refuse (cmd := deriveCmd) m!"this derivation is refused: {M48Reason.Refused.text why}\nAnother may exist"
++  let proof ← match r.point? with
++    | some (_, total) => mkAppM ``NotBy.of #[ok, total]
++    | none => mkAppM ``NoneBy.of #[ok]
++  addGenThm deriveCmd name (← at_ r ``NotBy ``NoneBy D) proof
++  let what ← match r.point? with
++    | some (v, _) => pure m!"the value `{v}` is no result at this input"
++    | none => pure m!"there is no result at this input"
++  let msg := m!"{deriveCmd} {r.query}: {name}: {what}\nderivation: {D}\nThe kernel checked the derivation. The table's rules aren't part of the claim"
++  return { short := msg, long := msg }
++
++/-- `#logic_neg_derive ans by D as name`: "no result", or "not this value", for the request of the answer `ans`, proved from the derivation `D`. -/
++syntax (name := logicNegDerive) "#logic_neg_derive " term:max &" by " term:max " as " ident : command
++
++@[command_elab logicNegDerive]
++def elabLogicNegDerive : Command.CommandElab := fun stx => atomically (runDerive ⟨stx[1]⟩ ⟨stx[3]⟩ stx[5].getId)
++
++end Cleap.Bridge.M48Confirm
+diff --git a/scripts/classical-free/M48.txt b/scripts/classical-free/M48.txt
+--- a/scripts/classical-free/M48.txt
++++ b/scripts/classical-free/M48.txt
+@@ -1,3 +1,4 @@
+ # Step M48 (doc/TASK-LEAN-AFTER-654.md): what a command that accepts a supplied derivation needs, a study that no rule or command uses.
++Cleap/Bridge/M48Confirm.lean
+ Cleap/Bridge/M48Read.lean
+ Cleap/Bridge/M48Reason.lean

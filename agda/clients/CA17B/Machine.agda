@@ -24,6 +24,13 @@ data State (A : Set) : Set where
   -- the transition that begins this opens a choice. `vs` are the answers held.
   opening   : Nat → List A → List (Waiting A) → Item A → List (Item A) → State A
 
+-- Only for the compiled program (step CA20G). Agda's compiler unfolds `lift`, and then the
+-- argument stands there three times and is computed three times. It leaves `once` as a
+-- call, so the argument is computed once. For proofs `once f x` is `f x`.
+private
+  once : {A B : Set} → (A → B) → A → B
+  once f x = f x
+
 lift : {A : Set} → Keep.State A → State A
 lift σ = searching (Keep.latest σ) (Keep.now σ) (Keep.later σ)
 
@@ -47,7 +54,7 @@ raise g σ                          = σ
 -- searched, and the last transition here only says that the round can go on.
 step : {A : Set} → State A → State A
 step (searching vs [] ws)               = searching vs [] ws
-step (searching vs (item n δ t ∷ k) ws) = lift (Keep.advance vs ws n δ t k)
+step (searching vs (item n δ t ∷ k) ws) = once lift (Keep.advance vs ws n δ t k)
 step (opening g vs (w ∷ ws) i k)        = open-one g vs w ws (i ∷ k)
 step (opening g vs []       i k)        = searching vs (i ∷ k) []
 

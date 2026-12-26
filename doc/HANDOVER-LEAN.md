@@ -27,21 +27,16 @@ Tim sets direction and decides production adoption, public contracts, solver def
 
 ## Review checkpoint
 
-[Lean review after #692](REVIEW-LEAN-AFTER-692.md) · [Sixteen briefs](TASK-LEAN-AFTER-692.md) · [Inspected main at #698](https://github.com/trbarbour/cleap/tree/7377f5361e2c0a1999990e0e43848f3728609883)
+[Lean review after #726](REVIEW-LEAN-AFTER-726.md) · [Sixteen briefs](TASK-LEAN-AFTER-726.md) · [Inspected main at #746](https://github.com/trbarbour/cleap/tree/cf83846ae29528ce7e2e739ab03a8aba67974fe8)
 
-**Twelve independent starts** on the inspected main. Prioritise M56, M57, M60, REP39, REP41 and REP43. Keep M47, M50 and M54 with their owners. They had no visible study PR at this cut. The [review table](REVIEW-LEAN-AFTER-692.md#evidence-and-status) records exact heads of eleven open studies. Check final diffs, CI and batch membership. Do not assume any proposed changes have landed.
+**Twelve independent starts** from this revision. Prioritise M65, M66, M69, REP46, REP48 and REP49. Preserve outstanding owners, including M50, M56, M58 and M62. The [review table](REVIEW-LEAN-AFTER-726.md#evidence-and-status) pins eleven open reports. Check their final changes and CI before relying on them.
 
-| Work | Question to carry forward |
-| --- | --- |
-| M56–58 | Can input proofs, bit limits and sparse triple objectives improve bounded search without losing earlier claims? M46's full-table shortcut is specific to append-only facts. M51 can replace a dominated row even at capacity. |
-| M59–62 | Check exhaustive-failure caching, redundant congruences, partial residue coverage and point routing. Preserve original coordinates, witness and order contracts. M55 favours trying original rows for exclusion first. |
-| REP39–41 | Make unread results explicit, distinguish fresh calls from sharing and count only active fields of nested finite values. Assignment counts and histories differ. |
-| REP42–43 | Separate repeated evaluation from repeated use. Test adaptive clients under a fixed observation. REP38's proposed unique minimum of 84 concerns a family of 108 orders only. |
-| Four conditional studies | M63 waits for M46 and M51, M64 for M52 and M53, REP44 for REP35 and REP36, REP45 for REP38. Pin a new landed base per combination. |
+- #739 landed REP37, M55, M53 and REP38. #746 landed REP36, REP35, M46 and M51. The earlier M63, REP44 and REP45 have their named inputs. M64 still needs M52. At inspection M48, M49 and M52 remained open. Keep REP45's original restricted five-field comparison.
+- **M65–71.** Test actual Meta reading with whole-reply equality. M47's interpreter can terminate Lean and its fallback rule failed. Keep normal limits. Bound sums before allocation, distinguish a bounded miss from impossibility, and test projection reuse and witness contracts. M57 covers one simplex step only.
+- **REP46–50.** REP43 changes the test universe. Its 18 tests for three fields and 57 for four use complete tails. Earlier minima of 23 and 84 were within narrower families. The [five-field candidate](REVIEW-LEAN-AFTER-726.md#a-candidate-that-can-be-checked-independently) has 226 tests by independent computation. REP46 must check it in Lean. Tightness for a sufficient criterion alone does not establish unrestricted minimality. REP47 owns four-field necessity. Also study patterns, different environments under repeated use and intervals for incomplete counts.
+- **Conditional work.** M72 waits for M47, M73 for M60 and M61, REP51 for REP41, REP52 for REP42. Record a fresh landed base for each.
 
-**Tim's next decision.** The reviewer recommends M48 option A for supplied derivations under existing guard and value roots, after landing and compatibility checks. This broadens permitted evidence. No adoption is authorised here. Keep automated table search, new solver defaults and public commands separate. Recheck M33's measurement programs as well as the library.
-
-M39 and M43 report texts matched the previous review. REP33 (#693) adds bounded corroboration of REP32. I43 (#695) landed build-time generation of three lists. Keep individual entries and never restore generated lists to Git. [Integration log §3.21](integration/merge-log.md) (#696) records the standing batch decision. Check actual post-I43 Lean throughput before attributing improvement. Leave I38 and CI repairs with their owners.
+**Tim's decision remains open.** Recommend M48 option A under existing guard and value roots if they authorise claims. It broadens accepted evidence. Recheck compatibility, including the M33 tools. No automatic search, reader or policy change is approved by this review. I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
 
 ## Parallel work and landing
 
