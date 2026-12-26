@@ -33,6 +33,21 @@ def small : List Con := [⟨0, [3, 0], -1⟩, ⟨1, [-2, -3], 3⟩, ⟨2, [-3, 1
 /-- **The first tables aren't monotone.** The second one has a 4, and the guards have no number above 3. But the first round's tables went up to 29. -/
 theorem grows : rounds 2 small = [(4, 29, 3), (3, 29, 5)] := by decide +kernel
 
+/-- One round of steps M30 and M41 on the guards: the facts of the next round, and the largest number in each table that facts come from. The search for a point is left out. -/
+def round (n : Nat) (gs : List Con) (dirs : List M41Pair.Direction) : Option (Nat × List Nat) :=
+  match (start n (initial gs).facts).settle 1000 with
+  | (.reached t, k) => match M30Bound.bounds n gs 60 (List.range n) k t (initial gs) with
+    | (.inr st₁, k') => match M41Pair.sums n gs 60 dirs k' t st₁ with
+      | (.inr st₂, _) => some (peak (start n ((cuts (initial gs).facts).foldl (fun st (parts, d) => st.add n gs 60 parts fun _ => d) st₂).facts), (made n dirs (initial gs).facts t k k').map peak)
+      | _ => none
+    | _ => none
+  | _ => none
+
+/-- **`next_peak` at work**: step M30's round, and step M41's with the sums `a + b` and `a - b`. The next first table has a 4. The tables that facts come from have more, but for the
+first one. -/
+theorem round_small :
+    round 2 small [] = some (4, [3, 29, 29]) ∧ round 2 small [[(1, 0), (1, 1)], [(1, 0), (-1, 1)]] = some (4, [3, 29, 29, 29, 29]) := by decide +kernel
+
 /-! ## A new objective -/
 
 /-- `a ≤ 5` and `b ≤ 5`. -/
@@ -118,6 +133,10 @@ theorem sizes_only :
 /-- info: 'Cleap.Bridge.M97Rounds.next_facts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms next_facts
+
+/-- info: 'Cleap.Bridge.M97Rounds.next_peak' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms next_peak
 
 /-- info: 'Cleap.Bridge.M97Rounds.find_start' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in

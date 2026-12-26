@@ -6,9 +6,9 @@ import Cleap.Bridge.M97Tables
 
 doc/TASK-LEAN-AFTER-867.md M97; doc/reports/REPORT-M97.md.
 
-* `Steps`: the tables of one round: pivots, sums added, equations left out.
-* `next_facts`: **for steps M30 and M41**: if no table that a round can reach has a number above `M`, then neither has the next round's first table. The facts of the next round
-  are named rows again, so this goes on from round to round.
+* `made`: the tables of one round that its facts are read off, with its first one. They are computed as steps M30 and M41 compute them.
+* `next_facts`, `next_peak`: **for steps M30 and M41**: one of these tables has a number at least as large as any in the next round's first table. The facts of the next
+  round are named rows again, so this goes on from round to round.
 * `find_start`: **for step M76's finder**: if its limit refuses the first table of any round, then it is that of the first round. So the check at a restart never refuses,
   which step M76 had seen and not proved.
 
@@ -21,7 +21,7 @@ namespace Cleap.Bridge.M97Rounds
 open Cleap.Bridge.LeastPoint hiding Row
 open Cleap.Bridge.M23Round
 open Cleap.Bridge.M30Bound
-open Cleap.Bridge.M57Bits (numbers Wide Gauge Tab.all Tab.size Op len len_le longest_le le_longest enters_ok leaves_pos pivot_size foldl_some)
+open Cleap.Bridge.M57Bits (numbers Wide Gauge Tab.all Tab.size Op len len_le longest_le foldl_max_le foldr_max_le foldr_max_mem le_longest enters_ok leaves_pos pivot_size foldl_some)
 open Cleap.Bridge.M87Exact (Vec Good)
 open Cleap.Bridge.M87Run (picked)
 open Cleap.Bridge.M97Facts
@@ -87,13 +87,6 @@ theorem directions_thin (lim : M41Pair.Limits) (n : Nat) : ∀ dir ∈ M41Pair.d
     · cases h
 
 /-! ## The simplex method -/
-
-/-- **The tables of one round**, from its first one. Any pivots at entries other than 0, any sums, and equations left out. -/
-inductive Steps (n : Nat) (t : Tab) : Tab → Prop
-  | refl : Steps n t t
-  | pivot {u : Tab} (h : Steps n t u) {p : Eqn} (hp : p ∈ u.eqns) {q : Nat} (ha : p.entries.getD q 0 ≠ 0) : Steps n t (u.pivot p q)
-  | objective {u : Tab} (h : Steps n t u) (dir : M41Pair.Direction) : Steps n t { u with eqns := u.eqns ++ [M41Pair.objective n u dir] }
-  | sub {u : Tab} (h : Steps n t u) (ok : Eqn → Bool) : Steps n t { u with eqns := u.eqns.filter ok }
 
 /-- What a property has to survive in `Tab.bound j`: a pivot whose entry is positive, in a column where the wanted equation's entry is negative. -/
 def Kept (j : Nat) (P : Tab → Prop) : Prop := ∀ (t : Tab) (p : Eqn) (q : Nat), P t → p ∈ t.eqns → 0 < p.entries.getD q 0 →
@@ -251,35 +244,52 @@ theorem Grown.table {M : Nat} (h : Grown n gs M st₀ st) (hr : Real n gs st₀ 
   · refine .inr fun i => Nat.le_trans ((hr.longer h.longer).made h.told hm hl hf i) (Nat.max_le.mpr ⟨hM _ (.head _), hM _ (.tail _ ?_)⟩)
     exact List.mem_flatMap.mpr ⟨r, hm, .head _⟩
 
+/-- **The tables that the unknowns' bounds are read off**, computed as `bounds` does. -/
+def read : List Nat → Nat → Tab → List Tab
+  | [], _, _ => []
+  | j :: js, fuel, t => match t.bound j fuel with
+    | (.spent, _) => []
+    | (.unbounded u, k) => u :: read js k u
+    | (.bounded u _, k) => u :: read js k u
+
+/-- The tables that the bounds of step M41's sums are read off, each with the row for its sum. -/
+def readSums (n : Nat) : List M41Pair.Direction → Nat → Tab → List Tab
+  | [], _, _ => []
+  | dir :: dirs, fuel, t => match ({ t with eqns := t.eqns ++ [M41Pair.objective n t dir] } : Tab).bound n fuel with
+    | (.spent, _) => []
+    | (.unbounded u, k) => u :: readSums n dirs k { u with eqns := u.eqns.filter (·.owner != .unknown n) }
+    | (.bounded u _, k) => u :: readSums n dirs k { u with eqns := u.eqns.filter (·.owner != .unknown n) }
+
 /-- The unknowns' bounds, one after another. -/
-theorem bounds_grow {M : Nat} {first : Tab} (hM : ∀ u, Steps n first u → ∀ z ∈ Tab.all u, z.natAbs ≤ M) (limit : Nat) : ∀ (js : List Nat) (fuel : Nat) {t : Tab} {st st' : State} {k : Nat},
-    (∀ j ∈ js, j < n) → Real n gs st₀ (meaning n gs st₀) t → Plain n t → Steps n first t → Grown n gs M st₀ st → bounds n gs limit js fuel t st = (.inr st', k) → Grown n gs M st₀ st' := by
+theorem bounds_grow {M : Nat} (limit : Nat) : ∀ (js : List Nat) (fuel : Nat) {t : Tab} {st st' : State} {k : Nat},
+    (∀ j ∈ js, j < n) → (∀ u ∈ read js fuel t, ∀ z ∈ Tab.all u, z.natAbs ≤ M) → Real n gs st₀ (meaning n gs st₀) t → Plain n t → Grown n gs M st₀ st → bounds n gs limit js fuel t st = (.inr st', k) → Grown n gs M st₀ st' := by
   intro js
   induction js with
   | nil => intro fuel t st st' k _ _ _ _ h e; cases e; exact h
   | cons j js ih =>
-    intro fuel t st st' k hj hr hp hs h e
+    intro fuel t st st' k hj hM hr hp h e
     unfold bounds at e
+    unfold read at hM
     dsimp only at e
-    have a := bound_keeps (j := j) (P := fun t => (Real n gs st₀ (meaning n gs st₀) t ∧ Plain n t) ∧ Steps n first t)
-      (fun t p q ⟨⟨a, b⟩, c⟩ hp pos _ => ⟨⟨a.pivot hp (Int.ne_of_gt pos) (b p hp), b.pivot a hp (Int.ne_of_gt pos)⟩, c.pivot hp (Int.ne_of_gt pos)⟩) fuel ⟨⟨hr, hp⟩, hs⟩
-    revert a e
+    have a := bound_keeps (j := j) (P := fun t => Real n gs st₀ (meaning n gs st₀) t ∧ Plain n t)
+      (fun t p q ⟨a, b⟩ hp pos _ => ⟨a.pivot hp (Int.ne_of_gt pos) (b p hp), b.pivot a hp (Int.ne_of_gt pos)⟩) fuel ⟨hr, hp⟩
+    revert a e hM
     generalize t.bound j fuel = b
     obtain ⟨b, left⟩ := b
     cases b with
     | spent => intro e; cases e
     | unbounded u =>
-      intro e ⟨⟨a, b⟩, c⟩
+      intro e hM ⟨a, b⟩
       dsimp only at e
       split at e
       · cases e
-      · exact ih _ (fun j h => hj j (.tail _ h)) a b c h e
+      · exact ih _ (fun j h => hj j (.tail _ h)) (fun u h => hM u (.tail _ h)) a b h e
     | bounded u r =>
-      intro e ⟨⟨⟨a, b⟩, c⟩, hm, ho⟩
+      intro e hM ⟨⟨a, b⟩, hm, ho⟩
       dsimp only at e
       split at e
       · cases e
-      · refine ih _ (fun j h => hj j (.tail _ h)) a b c (h.table a hm ?_ (hM u c) limit _) e
+      · refine ih _ (fun j h => hj j (.tail _ h)) (fun u h => hM u (.tail _ h)) a b (h.table a hm ?_ (hM u (.head _)) limit _) e
         have hj := hj j (.head _)
         rw [ho]
         unfold meaning
@@ -294,13 +304,13 @@ theorem objective_owner (n : Nat) (t : Tab) (dir : M41Pair.Direction) : (M41Pair
   exact key _ (fun z cj => by dsimp only; split <;> rfl) dir _
 
 /-- Step M41's sums, one after another. -/
-theorem sums_grow {M : Nat} {first : Tab} (hM : ∀ u, Steps n first u → ∀ z ∈ Tab.all u, z.natAbs ≤ M) (limit : Nat) : ∀ (dirs : List M41Pair.Direction) (fuel : Nat) {t : Tab} {st st' : State} {k : Nat},
-    (∀ dir ∈ dirs, Thin n dir) → Real n gs st₀ (meaning n gs st₀) t → Plain n t → Steps n first t → Grown n gs M st₀ st → M41Pair.sums n gs limit dirs fuel t st = (.inr st', k) → Grown n gs M st₀ st' := by
+theorem sums_grow {M : Nat} (limit : Nat) : ∀ (dirs : List M41Pair.Direction) (fuel : Nat) {t : Tab} {st st' : State} {k : Nat},
+    (∀ dir ∈ dirs, Thin n dir) → (∀ u ∈ readSums n dirs fuel t, ∀ z ∈ Tab.all u, z.natAbs ≤ M) → Real n gs st₀ (meaning n gs st₀) t → Plain n t → Grown n gs M st₀ st → M41Pair.sums n gs limit dirs fuel t st = (.inr st', k) → Grown n gs M st₀ st' := by
   intro dirs
   induction dirs with
   | nil => intro fuel t st st' k _ _ _ _ h e; cases e; exact h
   | cons dir dirs ih =>
-    intro fuel t st st' k hd hr hp hs h e
+    intro fuel t st st' k hd hM hr hp h e
     have thin := hd dir (.head _)
     obtain ⟨w, w0, hw, hr'⟩ := hr.objective hp dir fun cj h => (thin.small cj h).1
     have light : Light w := ⟨w0, fun i => by
@@ -309,8 +319,9 @@ theorem sums_grow {M : Nat} {first : Tab} (hM : ∀ u, Steps n first u → ∀ z
       exact (sum_light (fun cj h => (thin.small cj (a.subset h)).2) ((a.map _).nodup thin.apart) i).1⟩
     have back : ∀ s, Knows n gs st₀ (aim n (meaning n gs st₀) w) s → Knows n gs st₀ (meaning n gs st₀) s := fun s ⟨r, a, _⟩ => meaning_eq a
     unfold M41Pair.sums at e
+    unfold readSums at hM
     dsimp only at e
-    have a := bound_keeps (j := n) (P := fun t => Real n gs st₀ (aim n (meaning n gs st₀) w) t ∧ Steps n first t ∧ ∃ r ∈ t.eqns, r.owner = .unknown n) (fun t p q ⟨a, b, r, hr, ho⟩ hp pos neg => by
+    have a := bound_keeps (j := n) (P := fun t => Real n gs st₀ (aim n (meaning n gs st₀) w) t ∧ ∃ r ∈ t.eqns, r.owner = .unknown n) (fun t p q ⟨a, r, hr, ho⟩ hp pos neg => by
       have ne : p.owner ≠ .unknown n := fun e => by
         cases f : t.eqns.find? (·.owner == .unknown n) with
         | none => exact absurd (beq_iff_eq.mpr ho) (List.find?_eq_none.mp f r hr)
@@ -321,28 +332,28 @@ theorem sums_grow {M : Nat} {first : Tab} (hM : ∀ u, Steps n first u → ∀ z
           have same := congrArg (fun z : List Int => z.getD (q + 1) 0) (a.lone p hp r' hr' e ho')
           have same : p.entries.getD q 0 = r'.entries.getD q 0 := same
           omega
-      refine ⟨a.pivot hp (Int.ne_of_gt pos) ne, b.pivot hp (Int.ne_of_gt pos), ?_⟩
+      refine ⟨a.pivot hp (Int.ne_of_gt pos) ne, ?_⟩
       refine ⟨_, List.mem_map.mpr ⟨r, hr, rfl⟩, ?_⟩
-      rw [ite_eq_right fun e => ne (e.symm.trans ho)]; exact ho) fuel ⟨hr', hs.objective dir, _, List.mem_append_right _ (.head _), objective_owner n t dir⟩
-    revert a e
+      rw [ite_eq_right fun e => ne (e.symm.trans ho)]; exact ho) fuel ⟨hr', _, List.mem_append_right _ (.head _), objective_owner n t dir⟩
+    revert a e hM
     generalize Tab.bound n fuel _ = b
     obtain ⟨b, left⟩ := b
     cases b with
     | spent => intro e; cases e
     | unbounded u =>
-      intro e ⟨a, c, _⟩
+      intro e hM ⟨a, _⟩
       dsimp only at e
       obtain ⟨a', b'⟩ := a.drop back
       split at e
       · cases e
-      · exact ih _ (fun j h => hd j (.tail _ h)) a' b' (c.sub _) h e
+      · exact ih _ (fun j h => hd j (.tail _ h)) (fun u h => hM u (.tail _ h)) a' b' h e
     | bounded u r =>
-      intro e ⟨⟨a, c, _⟩, hm, ho⟩
+      intro e hM ⟨⟨a, _⟩, hm, ho⟩
       dsimp only at e
       obtain ⟨a', b'⟩ := a.drop back
       split at e
       · cases e
-      · refine ih _ (fun j h => hd j (.tail _ h)) a' b' (c.sub _) (h.table a hm ?_ (hM u c) limit _) e
+      · refine ih _ (fun j h => hd j (.tail _ h)) (fun u h => hM u (.tail _ h)) a' b' (h.table a hm ?_ (hM u (.head _)) limit _) e
         rw [ho, show aim n (meaning n gs st₀) w (.unknown n) = w from ite_eq_left rfl]; exact light
 
 theorem cuts_shape (facts : List (Src × Row)) : ∀ c ∈ cuts facts, ∃ f ∈ facts, 1 < c.2 ∧ c.1 = (1, f.1) :: remainders c.2 f.2.1 0 := by
@@ -388,20 +399,42 @@ theorem start_below {M : Nat} {facts : List (Src × Row)} (h1 : 1 ≤ M) : (∀ 
         rw [show vec f.2 (i + 1) = f.2.1.getD i 0 from rfl, List.getD_eq_getElem?_getD, hi] at this
         exact this
 
+/-- **The tables of one round that facts come from**: its first one, and those that bounds are read off. `t` is the table of the corner, `k` the steps that are left there, and `k'` those
+that are left before the sums. For step M30 there are no sums. -/
+def made (n : Nat) (dirs : List M41Pair.Direction) (facts : List (Src × Row)) (t : Tab) (k k' : Nat) : List Tab :=
+  start n facts :: (read (List.range n) k t ++ readSums n dirs k' t)
+
 /-- **The next round's first table.** `h₁` to `h₃` are what steps M30 and M41 do in one round: to a corner, the unknowns' bounds, and the sums `dirs`, of which step M30
-has none. If no table that the round can reach has a number above `M`, then neither has the first table of the next round, whose facts are named rows again. -/
-theorem next_facts {M : Nat} (h : Told n gs st) (hM : ∀ u, Steps n (start n st.facts) u → ∀ z ∈ Tab.all u, z.natAbs ≤ M) (limit : Nat) {dirs : List M41Pair.Direction}
-    (hd : ∀ dir ∈ dirs, Thin n dir) {fuel k k' k'' : Nat} {t : Tab} {st₁ st₂ : State} (h₁ : (start n st.facts).settle fuel = (.reached t, k))
+has none. If no table that facts come from has a number above `M`, then neither has the first table of the next round, whose facts are named rows again. -/
+theorem next_facts {M : Nat} (h : Told n gs st) (limit : Nat) {dirs : List M41Pair.Direction}
+    (hd : ∀ dir ∈ dirs, Thin n dir) {fuel k k' k'' : Nat} {t : Tab} {st₁ st₂ : State} (hM : ∀ u ∈ made n dirs st.facts t k k', ∀ z ∈ Tab.all u, z.natAbs ≤ M)
+    (h₁ : (start n st.facts).settle fuel = (.reached t, k))
     (h₂ : bounds n gs limit (List.range n) k t st = (.inr st₁, k')) (h₃ : M41Pair.sums n gs limit dirs k' t st₁ = (.inr st₂, k'')) :
     let st₃ := (cuts st.facts).foldl (fun st (parts, d) => st.add n gs limit parts fun _ => d) st₂
     Told n gs st₃ ∧ ∀ z ∈ Tab.all (start n st₃.facts), z.natAbs ≤ M := by
-  have h1 : 1 ≤ M := hM _ .refl 1 (.head _)
-  obtain ⟨⟨a, b⟩, c⟩ := settle_keeps (P := fun t => (Real n gs st (meaning n gs st) t ∧ Plain n t) ∧ Steps n (start n st.facts) t)
-    (fun t p q ⟨⟨a, b⟩, c⟩ hp ha => ⟨⟨a.pivot hp ha (b p hp), b.pivot a hp ha⟩, c.pivot hp ha⟩) fuel ⟨⟨.start h, start_plain h⟩, .refl⟩ h₁
-  have g1 := bounds_grow hM limit (List.range n) k (fun j hj => List.mem_range.mp hj) a b c (.refl h) h₂
-  have g2 := sums_grow hM limit dirs k' hd a b c g1 h₃
-  obtain ⟨g3, g4⟩ := g2.cuts ((start_below h1).mp (hM _ .refl)) limit
+  have h1 : 1 ≤ M := hM _ (.head _) 1 (.head _)
+  obtain ⟨a, b⟩ := settle_keeps (P := fun t => Real n gs st (meaning n gs st) t ∧ Plain n t)
+    (fun t p q ⟨a, b⟩ hp ha => ⟨a.pivot hp ha (b p hp), b.pivot a hp ha⟩) fuel ⟨.start h, start_plain h⟩ h₁
+  have g1 := bounds_grow limit (List.range n) k (fun j hj => List.mem_range.mp hj) (fun u hu => hM u (.tail _ (List.mem_append_left _ hu))) a b (.refl h) h₂
+  have g2 := sums_grow limit dirs k' hd (fun u hu => hM u (.tail _ (List.mem_append_right _ hu))) a b g1 h₃
+  obtain ⟨g3, g4⟩ := g2.cuts ((start_below h1).mp (hM _ (.head _))) limit
   exact ⟨g3, (start_below h1).mpr g4⟩
+
+/-- The largest number of a table. -/
+def peak (t : Tab) : Nat := (Tab.all t).foldl (fun m z => max m z.natAbs) 0
+
+theorem peak_le {t : Tab} {M : Nat} : peak t ≤ M ↔ ∀ z ∈ Tab.all t, z.natAbs ≤ M := foldl_max_le.trans ⟨fun h => h.2, fun h => ⟨Nat.zero_le _, h⟩⟩
+
+/-- **No new maximum at a restart**: some table of the round before, from which facts came, has a number at least as large as any of the new first table. Nothing is assumed of
+the sizes. -/
+theorem next_peak (h : Told n gs st) (limit : Nat) {dirs : List M41Pair.Direction}
+    (hd : ∀ dir ∈ dirs, Thin n dir) {fuel k k' k'' : Nat} {t : Tab} {st₁ st₂ : State} (h₁ : (start n st.facts).settle fuel = (.reached t, k))
+    (h₂ : bounds n gs limit (List.range n) k t st = (.inr st₁, k')) (h₃ : M41Pair.sums n gs limit dirs k' t st₁ = (.inr st₂, k'')) :
+    ∃ u ∈ made n dirs st.facts t k k', peak (start n ((cuts st.facts).foldl (fun st (parts, d) => st.add n gs limit parts fun _ => d) st₂).facts) ≤ peak u := by
+  have all := foldr_max_le (f := peak) (rs := made n dirs st.facts t k k') |>.mp (Nat.le_refl _)
+  have pos : 1 ≤ peak (start n st.facts) := peak_le.mp (Nat.le_refl _) 1 (.head _)
+  obtain ⟨u, hu, e⟩ := foldr_max_mem (f := peak) (rs := made n dirs st.facts t k k') (Nat.ne_of_gt (Nat.lt_of_lt_of_le pos (all _ (.head _))))
+  exact ⟨u, hu, e ▸ peak_le.mpr (next_facts h limit hd (fun v hv => peak_le.mp (all v hv)) h₁ h₂ h₃).2⟩
 
 theorem initial_told (h : ∀ g ∈ gs, g.cs.length = n) : Told n gs (M76Loop.initial gs) := by
   refine ⟨M87Run.initial_even h, fun f hf => ?_⟩

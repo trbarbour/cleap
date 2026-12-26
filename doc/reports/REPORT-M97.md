@@ -18,7 +18,7 @@
 | `made_below` | The bound from sizes alone: no number of a sum is above the total of multiplier times largest number of the row. |
 | `Real.made` | The bound from the table: a fact that is read off a table has coefficients up to the table's denominator, and a constant up to that of its equation. |
 | `cuts_facts` | A cut has no number above the largest one of the fact that was cut. |
-| `next_facts` | For steps M30 and M41: if no table that the round can reach has a number above `M`, then neither has the first table of the next round. |
+| `next_peak`, `next_facts` | For steps M30 and M41: some table of the round has a number at least as large as any in the next round's first table. The tables are the first one and those that the round reads its bounds off (`made`). Nothing is assumed of the sizes. |
 | `find_start` | For step M76's finder, with guards of the right length: if a first table is refused, then the guards' own table is over the limit. |
 
 **Why the sums stay small.** From sizes alone they need not: the bound for the sum in `sizes_only` is 39, and its largest number is 3. But the finder doesn't add any rows. It reads the multipliers from an equation of a table, and that equation is true of the rows (`Real.pivot`). So the sum is that equation, and its numbers are already in the table.
@@ -48,7 +48,7 @@ In two restarts the largest number was the same as in the round before. No resta
 
 ## 4. What this does and doesn't say
 
-- **For step M41 the theorem is about one round**, and about every table that some choice of pivots can reach, not only those that the finder visits. For step M76's finder it is about the run itself.
+- **For steps M30 and M41 the theorem is about one round** that ends with new facts, and about tables that this round makes. For step M76's finder it is about whole runs.
 - **Lines aren't covered.** A line before its division can have a larger number than any table (`cut_line`), so a limit for lines still needs its own check.
 - **Nothing is claimed for the whole finder of step M63**, nor for later rounds in terms of the guards: a bound per round doesn't limit how the numbers grow over many rounds.
 - **The guards must have one coefficient for each unknown.** The finder's own guards do.
@@ -63,3 +63,5 @@ If step M76's finder is adopted, its check of the first table can run once, for 
 `lake build Cleap.Bridge.M97Tests` runs all proofs and tests of this step. `lake env lean --run scripts/m97/Observe.lean` repeats the counts in under a minute. Axioms: at most `propext` and `Quot.sound`.
 
 **Run locally**, all with exit code 0, on Lean 4.36.0, on the base a5558f9c: `lake build --wfail` (2,687 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `value_readers.py`; `import-bounds.py`; `gen-e3-company.py --check`. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
+
+**After the review of PR 973.** The first version of `next_facts` assumed a bound for all tables that any steps could reach, with sums of any coefficients. No number is such a bound, so the theorem said nothing. It now speaks of the tables that the round computes, and `next_peak` has no assumption on sizes at all. `round_small` runs both on an example. `find_start` was never affected, because its proof doesn't use that assumption. After the change I ran the build of `M97Tests` with its axiom checks, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh` and `check-trace.sh`. The rest is left to CI.
