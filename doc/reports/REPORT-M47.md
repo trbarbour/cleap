@@ -98,6 +98,7 @@ Each entry has the median, the 95th percentile and the most, in milliseconds.
 | Elaborate the answer | in the reading | 2, 3, 13 |
 | Make code for the generated definitions | none | 1, 1, 2 |
 | Read by `Meta`, or run | 100, 1,848, 11,673 | 90, 156, 877 |
+| Of the run: the literal and the message, timed apart | none | 0.9, 1.3, 1.8 |
 | Make the statement | in the confirmation | 2, 3, 3 |
 | Kernel | 135, 1,685, 9,236 | 80, 1,560, 8,641 |
 
@@ -107,6 +108,7 @@ Each entry has the median, the 95th percentile and the most, in milliseconds.
 | 100 ms to 1 s | 93 | 505, 1,594, 2,283 | 259, 767, 865 |
 | 1 s or more | 16 | 4,531, 20,930, 20,930 | 2,048, 9,527, 9,527 |
 
+- **The conversion costs next to nothing**: about 1 ms, and 2.7 ms at most on the generated requests, where the search takes up to 4.1 s. One more run without the kernel gave these numbers (`steps.tsv`).
 - **There are two separate gains.** At the median nearly all of it comes from asking the kernel once. On slow requests most of it comes from the run.
 - **One equation isn't always cheaper than the parts.** On four requests the kernel took 0.1 to 0.9 s longer for it, 1.5 s and not 0.6 s for `nested(13, 12)`. Deciding the equation by its instance took as long, so the form of the proof isn't the cause. Probably it is that the function also computes the explanations that it then leaves out.
 - **A run costs about 75 ms before it does anything.** That is loading into the interpreter: the search itself, repeated five times in one run, added 1 to 2 ms each time. So 51 of the 216 requests got slower, by 103 ms at worst.
@@ -185,7 +187,7 @@ For Tim to decide:
 | Costs apart | section 4 |
 | No result of the run used as a proof | the theorem is about the original answer; axioms below |
 
-**Commands:** `scripts/m47/run.sh DIR`, about two hours. **Raw data:** `client.tsv`, `controls.tsv`, `generated.tsv`, `large.tsv` and `summary.txt` in `scripts/m47`.
+**Commands:** `scripts/m47/run.sh DIR`, about two hours. **Raw data:** `client.tsv`, `steps.tsv`, `controls.tsv`, `generated.tsv`, `large.tsv` and `summary.txt` in `scripts/m47`.
 
 **Changed after the protocol was fixed:** listed at its end. **Tried by hand, not in `run.sh`:** the proof of the equation by its instance on 19 requests, the count of heartbeats of a run, and the time of the run alone at 100,000.
 
@@ -197,4 +199,4 @@ For Tim to decide:
 
 **Trusted:** Lean's kernel for every theorem. The interpreter, the conversion and the text for the message, as section 2 says. The compiler and the scripts for the times.
 
-**Run locally**, all with exit code 0: `lake build --wfail` (2,317 jobs), `lake test`, `lake exe coverage`, `lake exe inventory`, `check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`, `Check.lean`, and `mypy --strict` on the scripts. All of it after main was merged; the measurement was made before that, on the base above. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
+**Run locally**, all with exit code 0: `lake build --wfail` (2,317 jobs), `lake test`, `lake exe coverage`, `lake exe inventory`, `check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`, `value_readers.py`, `Check.lean`, and `mypy --strict` on the scripts. All of it after main was merged; the measurement was made before that, on the base above. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.

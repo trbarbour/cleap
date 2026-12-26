@@ -8,13 +8,13 @@ here=$(cd "$(dirname "$0")" && pwd)
 out=$(mkdir -p "$1" && cd "$1" && pwd)
 cd "$here"
 python3 -B today.py --check
-python3 -B ../m33/client.py --check
+(cd ../m33 && grep Client.lean corpus.sha256 | sha256sum --check --quiet)
 python3 -B ../m33/cases.py "$out"
 (cd "$out" && grep -v Client.lean "$here/../m33/corpus.sha256" | sha256sum --check --quiet)
 (cd ../m33 && lake build M33 m33)
 lake build
 export LEAN_PATH=$(lake env printenv LEAN_PATH)
 lean -Dbackward.match.sparseCases=false Check.lean
-for part in client controls generated; do python3 -B compare.py "$out" "$part"; done
+for part in client steps controls generated; do python3 -B compare.py "$out" "$part"; done
 ./large.sh "$out"
 python3 -B summary.py "$out"

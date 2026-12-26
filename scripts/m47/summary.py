@@ -89,6 +89,19 @@ def client(path: Path) -> None:
               f"worst losses {', '.join(f'{-x:.0f} ms' for x, _ in saved[:4])}")
 
 
+def proposing(path: Path) -> None:
+    """The steps before the kernel, with the search and the conversion apart."""
+    kinds: dict[str, list[tuple[float, ...]]] = defaultdict(list)
+    for source, _, _, how, _, step, _ in rows(path):
+        assert how == "shown"
+        kinds["client" if source == "client" else "generated"].append(steps(step))
+    for kind, runs in kinds.items():
+        print(f"\nsteps before the kernel, {kind}, {len(runs)} requests, once; milliseconds")
+        for i, name in enumerate(("elaborate", "code", "run", "literal and message", "statement")):
+            xs = sorted(r[i] for r in runs)
+            print(f"  {name:20} {median(xs):8.1f} {xs[-(-95 * len(xs) // 100) - 1]:8.1f} {xs[-1]:8.1f}")
+
+
 def controls(path: Path) -> None:
     count: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
     for key, way, part, changed, how in rows(path):
@@ -131,6 +144,7 @@ def generated(path: Path) -> None:
 if __name__ == "__main__":
     here = Path(sys.argv[1])
     client(here / "client.tsv")
+    proposing(here / "steps.tsv")
     controls(here / "controls.tsv")
     generated(here / "generated.tsv")
     print("\nlarge inputs")

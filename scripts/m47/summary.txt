@@ -55,6 +55,20 @@ client: today reads for 1 s or more, 16 requests
 
   the same, always one equation (simulated): median ratio 0.78, slower on 30, worst losses 87 ms, 86 ms, 82 ms, 58 ms
 
+steps before the kernel, client, 216 requests, once; milliseconds
+  elaborate                 1.8      3.8     12.2
+  code                      1.1      1.4      2.3
+  run                      89.0    159.1    852.0
+  literal and message       0.9      1.3      1.8
+  statement                 2.5      2.8      4.6
+
+steps before the kernel, generated, 151 requests, once; milliseconds
+  elaborate                 3.0      4.2      5.9
+  code                      6.1      7.8     16.7
+  run                     239.1   2896.9   4130.7
+  literal and message       1.2      1.9      2.6
+  statement                 3.0      4.0      4.6
+
 controls
   equation  value    refused   77   {'same, shown': 139, 'refused: status': 77}
   equation  source   refused  179   {'refused: status': 179, 'same, shown': 37}

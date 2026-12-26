@@ -92,7 +92,7 @@ def otherRule : Option AbsCases.RootX → Option AbsCases.RootX
   | _ => some .parity
 
 /-- A wrong reply. Where a reply has no such part, it stays as it is. -/
-def Spoil.value? (s : Spoil) (r : ValueReply) : ValueReply := match s with
+def Spoil.ofValue (s : Spoil) (r : ValueReply) : ValueReply := match s with
   | .no => r
   | .value => { r with status := match r.status with
       | .hasResult v us => .hasResult (v + 1) us
@@ -110,7 +110,7 @@ def Spoil.value? (s : Spoil) (r : ValueReply) : ValueReply := match s with
       | _ => .unread .value }
   | .leftOut => { r with leftOut := otherRule r.leftOut }
 
-def Spoil.any? {a : Ty} (s : Spoil) (r : AnyReply a) : AnyReply a := match s with
+def Spoil.ofAny {a : Ty} (s : Spoil) (r : AnyReply a) : AnyReply a := match s with
   | .no => r
   | .value => { r with status := match r.status with
       | .hasResult _ p => .hasResult .bot p
@@ -129,10 +129,10 @@ def Spoil.any? {a : Ty} (s : Spoil) (r : AnyReply a) : AnyReply a := match s wit
       | _ => .why .climbing }
   | .leftOut => { r with leftOut := otherRule r.leftOut }
 
-/-- What the program returns: the record as a literal, and its message. -/
+/-- What the program returns. The record is there already; its message and its literal are made when they are asked for, so that a clock can tell them apart. -/
 structure Shown where
-  text : String
-  literal : Expr
+  text : Unit → String
+  literal : Unit → Expr
   spoiled : Bool
 
 section
@@ -143,13 +143,13 @@ variable {Γ : Cleap.Source.Ctx} {a : Ty} {ck : TableChecker ValRule.libXV} {q :
 
 def showValue (s : Spoil) (ops : List String) {req : Request q.body} {rep : RunReport q.S P} (ans : Answer ck q tbl req β rep) : Shown :=
   let r := valueReply ans
-  let r' := s.value? r
-  ⟨valueText ops r', toExpr r', decide (r' ≠ r)⟩
+  let r' := s.ofValue r
+  ⟨fun _ => valueText ops r', fun _ => toExpr r', decide (r' ≠ r)⟩
 
 def showAny (s : Spoil) (ops : List String) {req : AnyRequest q.body} {rep : RunReport q.S P} (ans : AnyAnswer ck q tbl req β rep) : Shown :=
   let r := anyReply ans
-  let r' := s.any? r
-  ⟨anyText ops r', toExpr r', decide (r' ≠ r)⟩
+  let r' := s.ofAny r
+  ⟨fun _ => anyText ops r', fun _ => toExpr r', decide (r' ≠ r)⟩
 end
 
 deriving instance ToExpr for Spoil
@@ -192,10 +192,13 @@ structure Times where
   elaborate : Nat := 0
   code : Nat := 0
   run : Nat := 0
+  /-- The literal and the message. -/
   convert : Nat := 0
+  /-- The statement, and its proof without a check. -/
+  state : Nat := 0
   kernel : Nat := 0
 
-def Times.text (t : Times) : String := " ".intercalate ([t.elaborate, t.code, t.run, t.convert, t.kernel].map toString)
+def Times.text (t : Times) : String := " ".intercalate ([t.elaborate, t.code, t.run, t.convert, t.state, t.kernel].map toString)
 
 /-- The argument is a function, so that nothing of it runs before the clock does. -/
 @[noinline] def clocked {m : Type → Type} [Monad m] [MonadLiftT BaseIO m] {α : Type} (act : Unit → m α) : m (α × Nat) := do
@@ -274,28 +277,31 @@ def wrongParts (a lit : Expr) (isValue : Bool) : MetaM (List String) := do
     unless ← accepts p (← decided p) do out := out ++ [name]
   return if out.isEmpty then ["something shown is missing"] else out
 
-/-- **One request**: run, convert, confirm. The environment is left as it was, whatever happens. -/
-unsafe def execute (e : Term) (way : Way) (spoil : Spoil) : TermElabM (Result × Times × Bool) :=
+/-- **One request**: run, convert, confirm. The environment is left as it was, whatever happens. With `proposeOnly` it stops before the kernel, for the
+clock alone: nothing may be shown then. -/
+unsafe def execute (e : Term) (way : Way) (spoil : Spoil) (proposeOnly : Bool := false) : TermElabM (Result × Times × Bool) :=
   -- the recursion depth that `#logic_neg_show` gives itself
   withOptions (fun o => maxRecDepth.set o (max (maxRecDepth.get o) NegTableGen.showDepth)) do
   let env ← getEnv
   let ((a, ty, isValue), t1) ← clocked fun _ => answer e
   let ops ← NegTableGen.operandNames ty.getAppArgs
   let program ← mkAppM (if isValue then ``showValue else ``showAny) #[toExpr spoil, toExpr ops, a]
-  let ran : Except MessageData (Shown × Nat × Nat) ← tryCatchRuntimeEx (do
+  let ran : Except MessageData ((String × Expr) × Bool × Nat × Nat × Nat) ← tryCatchRuntimeEx (do
       let (program, t2) ← clocked fun _ => compiled program
       let (x, t3) ← clocked fun _ => runShown program
-      return Except.ok (x, t2, t3))
+      let (made, t4) ← clocked fun _ => return (x.text (), x.literal ())
+      return Except.ok (made, x.spoiled, t2, t3, t4))
     fun x => return Except.error x.toMessageData
   setEnv env
   match ran with
   | .error why => return (.notRun why, { elaborate := t1 }, false)
-  | .ok (x, t2, t3) =>
-    let ((p, h), t4) ← clocked fun _ => confirmation way a x.literal isValue
-    let (ok, t5) ← clocked fun _ => accepts p h
-    let times : Times := ⟨t1, t2, t3, t4, t5⟩
-    if ok then return (.shown x.text, times, x.spoiled)
-    return (.refused (← wrongParts a x.literal isValue), times, x.spoiled)
+  | .ok ((text, literal), spoiled, t2, t3, t4) =>
+    let ((p, h), t5) ← clocked fun _ => confirmation way a literal isValue
+    if proposeOnly then return (.shown text, ⟨t1, t2, t3, t4, t5, 0⟩, spoiled)
+    let (ok, t6) ← clocked fun _ => accepts p h
+    let times : Times := ⟨t1, t2, t3, t4, t5, t6⟩
+    if ok then return (.shown text, times, spoiled)
+    return (.refused (← wrongParts a literal isValue), times, spoiled)
 
 /-- The command. -/
 unsafe def showElab (e : Term) (way : Way := .equation) (spoil : Spoil := .no) : CommandElabM Unit := do

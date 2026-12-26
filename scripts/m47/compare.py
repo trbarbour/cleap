@@ -3,6 +3,7 @@
 
     compare.py DIR client      all client requests by each arm in one process, three times; DIR/client.tsv
     compare.py DIR controls    the same requests with each part of the proposal made wrong; DIR/controls.tsv
+    compare.py DIR steps       the run without the kernel, for both kinds of requests, once; DIR/steps.tsv
     compare.py DIR generated   the generated part of step M33's sample, a new process for each request and arm; DIR/generated.tsv
 
 `run.sh` sets LEAN_PATH. `client` and `generated` use one process at a time."""
@@ -64,6 +65,25 @@ def client(out: Path) -> None:
             print(*rows, sep="\n", file=f, flush=True)
 
 
+def steps(out: Path) -> None:
+    r = lean(out, "import Compare\nimport Client\n" + "\n".join(sections("m47_steps")) + "\n", 600)
+    assert r.code == 0, r.out[-3000:]
+    rows = [x.split("\t", 1)[1] for x in r.out.splitlines() if x.startswith("STEPS\t")]
+    assert len(rows) == 216
+    for source, key in sample():
+        r = lean(out, f'import Compare\nm47_system "{out / source}.in" "{key}" "propose"\n', 120)
+        [row] = [x.split("\t", 1)[1] for x in r.out.splitlines() if x.startswith("RUN\t")]
+        rows.append(f"{source}\t{row}")
+    assert all(x.split("\t")[3] == "shown" for x in rows)
+    (out / "steps.tsv").write_text("\n".join(rows) + "\n")
+
+
+def sample() -> list[tuple[str, str]]:
+    """The generated part of step M33's sample: the file, and the key."""
+    lines = [x.split("\t") for x in (M33 / "cold-table.tsv").read_text().splitlines()]
+    return list(dict.fromkeys((x[0], x[1]) for x in lines if x[0] != "client"))
+
+
 def controls(out: Path) -> None:
     """No times here, so four processes share the sections."""
     made = sections("m47_spoil")
@@ -83,9 +103,8 @@ def controls(out: Path) -> None:
 
 
 def generated(out: Path) -> None:
-    sample = dict.fromkeys(tuple(x.split("\t")[:2]) for x in (M33 / "cold-table.tsv").open())
     with (out / "generated.tsv").open("w") as f:
-        for i, (source, key) in enumerate(s for s in sample if s[0] != "client"):
+        for i, (source, key) in enumerate(sample()):
             for arm in ARMS[i % 3:] + ARMS[:i % 3]:
                 r = lean(out, f'import Compare\nm47_system "{out / source}.in" "{key}" "{arm}"\n', 120)
                 rows = [x.split("\t") for x in r.out.splitlines() if x.startswith("RUN\t")]
@@ -100,4 +119,4 @@ def generated(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    {"client": client, "controls": controls, "generated": generated}[sys.argv[2]](Path(sys.argv[1]).resolve())
+    {"client": client, "controls": controls, "steps": steps, "generated": generated}[sys.argv[2]](Path(sys.argv[1]).resolve())

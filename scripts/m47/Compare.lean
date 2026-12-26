@@ -10,6 +10,7 @@ An **arm** is one way to show an answer: `today`, the elaborator of `#logic_neg_
 program, with either confirmation (`Execute.lean`). A line has the key, the arm, what came of it, microseconds for the whole and for each step, and the message as a hash.
 
 * `m47_client REPEAT KEY ANSWER`: a checked-in request by each arm, in an order that turns with the repeat.
+* `m47_steps KEY ANSWER`: the run without the kernel, with the time of each step. The search and the conversion are apart here.
 * `m47_spoil KEY ANSWER`: the same request with one part of the proposal made wrong, for each part and each confirmation; then once more unspoiled.
 * `m47_system FILE KEY ARM`: a generated system by one arm. It gets the definitions that `#logic_neg_table` would make, without code. The run whose cuts are shown is `sum2`'s.
 -/
@@ -22,9 +23,12 @@ namespace M47
 
 inductive Arm where
   | today | equation | parts
+  /-- The run without the kernel, for the time of its steps. It isn't a way to show an answer. -/
+  | propose
   deriving DecidableEq, Repr
 
 def Arm.all : List Arm := [.today, .equation, .parts]
+def Arm.named (s : String) : Option Arm := (all ++ [Arm.propose]).find? fun a => ((reprStr a).splitOn ".").getLast! == s
 def Arm.name (a : Arm) : String := ((reprStr a).splitOn ".").getLast!
 
 /-- The one message of a command, which is taken from the log. -/
@@ -45,7 +49,7 @@ unsafe def runArm (arm : Arm) (e : Term) : CommandElabM (String × String × Str
     let s ← NegTableGen.spent.get
     return (if ok then "shown" else "failed", text, s!"{t}\t{s.read} {s.confirm} {s.kernel} {s.checks}")
   | _ =>
-    let ((r, t, _), all) ← clocked fun _ => liftTermElabM (execute e (if arm == .parts then .parts else .equation) .no)
+    let ((r, t, _), all) ← clocked fun _ => liftTermElabM (execute e (if arm == .parts then .parts else .equation) .no (proposeOnly := arm == .propose))
     let (how, text) ← match r with
       | .shown text => pure ("shown", text)
       | .notRun why => return ("notrun", ← why.toString, s!"{all}\t{t.text}")
@@ -65,6 +69,11 @@ syntax "m47_client " num str term : command
     IO.println s!"RUN\t{i}\t{line key arm.name how text times}"
     texts := texts.push text
   unless texts.all (· == texts[0]!) do throwError "{key}: the arms show different messages:\n{"\n---\n".intercalate texts.toList}"
+
+syntax "m47_steps " str term : command
+@[command_elab commandM47_steps__] unsafe def elabSteps : CommandElab := fun stx => do
+  let (how, text, times) ← runArm .propose ⟨stx[2]⟩
+  IO.println s!"STEPS\tclient\t{line (stx[1].isStrLit?).get! "propose" how text times}"
 
 syntax "m47_spoil " str term : command
 @[command_elab commandM47_spoil__] unsafe def elabSpoil : CommandElab := fun stx => do
@@ -124,7 +133,7 @@ syntax "m47_system " str str str : command
   let some w := (← M33.readLines file).find? (fun w => w.case.key == key) | throwError "no such request"
   let e ← liftTermElabM (systemAnswer w)
   if arm == "none" then IO.println s!"RUN\t{line key arm "shown" "" "0\t"}"; return
-  let some arm := Arm.all.find? (·.name == arm) | throwError "no such arm"
+  let some arm := Arm.named arm | throwError "no such arm"
   let (how, text, times) ← runArm arm e
   IO.println s!"RUN\t{line key arm.name how text times}"
   if how != "shown" then IO.println text

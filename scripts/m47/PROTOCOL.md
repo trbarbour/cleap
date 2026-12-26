@@ -49,4 +49,5 @@ The client run came first. These changes came after it, and none of them changes
 - The controls run in four processes at once, because one process would have come close to an hour. They have no times.
 - `m47_show` now gives itself the recursion depth of `#logic_neg_show`. Before, it refused an answer with a requested value of 1,000 while it was still elaborating it. No client request had come to that.
 - `Check.lean` was added: the message, the refusals with a clean retry, and the fallback, as a test.
+- `steps.tsv` was added after the review of the pull request: in the runs for `client.tsv` and `generated.tsv` the step "run" holds the search, the literal and the message together, and the fourth step is the statement. `steps.tsv` has them apart, in one more run without the kernel. The whole times aren't touched by this.
 - Large inputs were tried (`large.sh`), each in a process with a limit of 50 s and 9 GB. They aren't part of the rule.
