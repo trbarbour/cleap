@@ -9,7 +9,7 @@ open import Kics.Base
 open import Kics.Bag using (sym ; trans ; cong ; subst)
 open import Kics.Runtime
 open import CA14C.Program
-open import CA18D.Word using (need)
+open import CA18D.Word using (need ; sameID-self)
 open import CA19B.Plan
 open import CA20D.Account
 
@@ -30,11 +30,16 @@ side : Bool → Plan A → Plan A → Plan A
 side false p q = p
 side true  p q = q
 
+-- The route names the key of each split too, and another key leads nowhere.
+if-key : Bool → Arrival A → Arrival A
+if-key true  a = a
+if-key false a = nothing
+
 walk  : Decisions → Plan A → Route → Arrival A
 walkC : Maybe Bool → Decisions → ID → Bool → Plan A → Route → Arrival A
 walk δ p                 []            = just (zero , δ , p)
 walk δ (block n ks gs g) (_ ∷ _)       = nothing
-walk δ (split i p q)     ((j , b) ∷ r) = walkC (decided i δ) δ i b (side b p q) r
+walk δ (split i p q)     ((j , b) ∷ r) = if-key (sameID j i) (walkC (decided i δ) δ i b (side b p q) r)
 walkC (just false) δ i false p r = walk δ p r
 walkC (just false) δ i true  p r = nothing
 walkC (just true)  δ i false p r = nothing
@@ -70,11 +75,18 @@ private
   after-unit nothing  x = refl
   after-unit (just _) x = refl
 
+  after-key : (s : Bool) {a a′ : Arrival A} (x : ID × Bool) → a ≡ after a′ x → if-key s a ≡ after (if-key s a′) x
+  after-key true  x e = e
+  after-key false x e = refl
+
+  own-key : (i : ID) (a : Arrival A) → if-key (sameID i i) a ≡ a
+  own-key i a = cong (λ s → if-key s a) (sameID-self i)
+
   step-on  : (δ : Decisions) (p : Plan A) (π : Route) (x : ID × Bool) → walk δ p (π ▹ x) ≡ after (walk δ p π) x
   step-onC : (m : Maybe Bool) (δ : Decisions) (i : ID) (b : Bool) (p : Plan A) (π : Route) (x : ID × Bool) → walkC m δ i b p (π ▹ x) ≡ after (walkC m δ i b p π) x
   step-on δ p                 []            x = refl
   step-on δ (block n ks gs g) (_ ∷ π)       x = refl
-  step-on δ (split i p q)     ((j , b) ∷ π) x = step-onC (decided i δ) δ i b (side b p q) π x
+  step-on δ (split i p q)     ((j , b) ∷ π) x = after-key (sameID j i) x (step-onC (decided i δ) δ i b (side b p q) π x)
   step-onC (just false) δ i false p π x = step-on δ p π x
   step-onC (just false) δ i true  p π x = refl
   step-onC (just true)  δ i false p π x = refl
@@ -83,11 +95,11 @@ private
 
   -- Along a decided bit, and along an open one
   follow : (t : Nat) (δ : Decisions) (i : ID) (b : Bool) (p q : Plan A) → decided i δ ≡ just b → after (just (t , δ , split i p q)) (i , b) ≡ just (t , δ , side b p q)
-  follow zero    δ i false p q u = cong (λ m → walkC m δ i false p []) u
-  follow zero    δ i true  p q u = cong (λ m → walkC m δ i true q []) u
+  follow zero    δ i false p q u = trans (own-key i _) (cong (λ m → walkC m δ i false p []) u)
+  follow zero    δ i true  p q u = trans (own-key i _) (cong (λ m → walkC m δ i true q []) u)
   follow (suc t) δ i b     p q u = cong one-more-unit (follow t δ i b p q u)
   pay-one : (t : Nat) (δ : Decisions) (i : ID) (b : Bool) (p q : Plan A) → decided i δ ≡ nothing → after (just (t , δ , split i p q)) (i , b) ≡ just (suc t , (i , b) ∷ δ , side b p q)
-  pay-one zero    δ i b p q u = cong (λ m → walkC m δ i b (side b p q) []) u
+  pay-one zero    δ i b p q u = trans (own-key i _) (cong (λ m → walkC m δ i b (side b p q) []) u)
   pay-one (suc t) δ i b p q u = cong one-more-unit (pay-one t δ i b p q u)
 
   +-suc : (m n : Nat) → m + suc n ≡ suc (m + n)

@@ -11,6 +11,7 @@ open import CA18D.Word using (length)
 open import CA19B.Plan
 open import CA19B.Words using (stopped ; cut-if-any)
 open import CA20D.Account
+open import CA20D.Placed using (walk)
 
 a b c : ID
 a = false ∷ []
@@ -58,6 +59,11 @@ hopeless-stops = refl
 
 hopeless-seen : (told-by (from-start 1 hopeless) ≡ outcome (7 ∷ []) cut) × (told-by (resume-all 1 (from-start 1 hopeless)) ≡ outcome (7 ∷ []) exhausted)
 hopeless-seen = refl , refl
+
+-- The stored position leads to the item. The same bits under another key lead nowhere.
+hopeless-place : (walk [] hopeless ((a , false) ∷ []) ≡ just (1 , ((a , false) ∷ []) , split b dead dead))
+               × (walk [] hopeless ((c , false) ∷ []) ≡ nothing)
+hopeless-place = refl , refl
 
 -- More fuel brings no answer, and still the item can't be dropped: it is why the search is cut.
 fruitful : Nat → Held Nat → Bool

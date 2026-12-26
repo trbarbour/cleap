@@ -49,7 +49,7 @@ For every plan, all fuels `f` and `g`, and all earlier decisions:
 | Each held item has such a branch, also an item from no run | `some-under` |
 | The search is cut exactly if an item waits, and exactly if the flat list isn't empty | `runtime-cut`, `same-cut` |
 | There are never more held items than stopped branches | `never-longer` |
-| Following a stored position from the root leads to the stored plan and decisions. The way there and the paid part of a block have cost exactly `f` | `placed` |
+| Following a stored position from the root, key by key and bit by bit, leads to the stored plan and decisions. The way there and the paid part of a block have cost exactly `f` | `placed` |
 
 For the depth family, with `d = f + suc k`:
 
@@ -72,7 +72,7 @@ The runtime's search itself stops at 2^f prefixes inside such a block. The accou
 | Case | Name |
 | --- | --- |
 | **Two leaves that draw nothing, below one open split.** One prefix stopped, two branches did | `pair-stops`, `pair-counts` |
-| **An unaffordable failing subtree before a success on the right.** One answer and a cut, then the same answer and no cut | `hopeless-stops`, `hopeless-seen` |
+| **An unaffordable failing subtree before a success on the right.** One answer and a cut, then the same answer and no cut | `hopeless-stops`, `hopeless-seen`, `hopeless-place` |
 | **One key twice.** In a block it owes one unit for two bits. Decided on the way, it costs the block nothing | `twins-owe`, `again-goes-on` |
 | **A stop inside a block** | `inside-stops`, `inside-goes-on` |
 | Two stops with successes between them | `around-seen` |
@@ -103,7 +103,7 @@ Five refused files, each with an accepted twin. The smallest case that separates
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh` | Passed, all eight parts, in about 50 minutes, with a second whole check on the same machine. The five refused files fail with the error and text they name |
+| `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh` | Passed, all eight parts, in about 50 minutes, with a second whole check on the same machine. The five refused files fail with the error and text they name. After it, `walk` was made to compare keys too, on a review comment. The six modules were checked again here, and CI repeats the whole check |
 | `agda/caf2/run.sh roots $(cat agda/ca20d/roots.txt)` | Passed. The six modules reach only the core's builtins |
 | `scripts/check-trace.sh` | Passed |
 
