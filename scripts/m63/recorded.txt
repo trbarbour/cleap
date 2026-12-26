@@ -1,0 +1,1267 @@
+open: 14666 requests
+
+== open: 14666 requests
+  append.60.any: {'excluded': 108, 'point': 14332, 'stopped: closed': 87, 'stopped: facts': 136, 'stopped: pivots': 1, 'stopped: rounds': 2}
+    microseconds: median 523, 95% 3835, 99% 11900, most 61247, all 17178819
+    divisors: not counted
+    steps: median 38, 95% 234, 99% 569, most 2000, all 1055094
+    archive: median 20, 95% 72, 99% 101, most 111, all 357870 | facts at the limit: 306 | of these a fact pushed out: 0
+  append.60.100.never: {'excluded': 128, 'point': 14179, 'stopped: closed': 6, 'stopped: exhausted closed': 269, 'stopped: exhausted facts': 71, 'stopped: exhausted pivots': 8, 'stopped: exhausted rounds': 5}
+    microseconds: median 386, 95% 2454, 99% 8024, most 54910, all 11801954
+    divisors: median 64, 95% 100, 99% 100, most 100, all 938595
+    steps: median 38, 95% 270, 99% 637, most 2000, all 1141224
+    archive: median 16, 95% 55, 99% 97, most 112, all 290240 | facts at the limit: 150 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 20 ['G:1596@1-1', 'Q:6443', 'S:4669', 'S:5561', 'S:9715', 'Q:6443@2-1']; point: lost 191 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 38 ['K:593', 'K:949', 'K:2332', 'Q:35210', 'S:65', 'S:114']
+    against 1000: excluded: lost 0 [], gained 20 ['G:1596@1-1', 'Q:6443', 'S:4669', 'S:5561', 'S:9715', 'Q:6443@2-1']; point: lost 191 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 38 ['K:593', 'K:949', 'K:2332', 'Q:35210', 'S:65', 'S:114']
+  append.60.100.sound: {'excluded': 128, 'point': 14179, 'stopped: closed': 6, 'stopped: exhausted closed': 268, 'stopped: exhausted facts': 55, 'stopped: exhausted pivots': 8, 'stopped: exhausted rounds': 5, 'stopped: skipped facts': 17}
+    microseconds: median 380, 95% 2449, 99% 8015, most 55065, all 11783252
+    divisors: median 64, 95% 100, 99% 100, most 100, all 938241
+    steps: median 38, 95% 270, 99% 637, most 2000, all 1141118
+    archive: median 16, 95% 55, 99% 97, most 112, all 290590 | facts at the limit: 152 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 20 ['G:1596@1-1', 'Q:6443', 'S:4669', 'S:5561', 'S:9715', 'Q:6443@2-1']; point: lost 191 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 38 ['K:593', 'K:949', 'K:2332', 'Q:35210', 'S:65', 'S:114']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:721'], gained 1 ['T:169']
+    against 1000: excluded: lost 0 [], gained 20 ['G:1596@1-1', 'Q:6443', 'S:4669', 'S:5561', 'S:9715', 'Q:6443@2-1']; point: lost 191 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 38 ['K:593', 'K:949', 'K:2332', 'Q:35210', 'S:65', 'S:114']
+  append.60.1000.never: {'excluded': 108, 'point': 14332, 'stopped: closed': 87, 'stopped: facts': 136, 'stopped: pivots': 1, 'stopped: rounds': 2}
+    microseconds: median 377, 95% 2856, 99% 9685, most 56602, all 12933200
+    divisors: median 64, 95% 244, 99% 380, most 828, all 1262324
+    steps: median 38, 95% 234, 99% 569, most 2000, all 1055094
+    archive: median 20, 95% 72, 99% 101, most 111, all 357870 | facts at the limit: 306 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.60.1000.sound: {'excluded': 108, 'point': 14332, 'stopped: closed': 87, 'stopped: pivots': 1, 'stopped: rounds': 2, 'stopped: skipped closed': 1, 'stopped: skipped facts': 135}
+    microseconds: median 390, 95% 3061, 99% 10139, most 57297, all 13526298
+    divisors: median 64, 95% 236, 99% 342, most 803, all 1238392
+    steps: median 38, 95% 234, 99% 569, most 2000, all 1055094
+    archive: median 20, 95% 72, 99% 101, most 111, all 357870 | facts at the limit: 306 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.any: {'excluded': 146, 'point': 14394, 'stopped: closed': 95, 'stopped: facts': 1, 'stopped: pivots': 13, 'stopped: rounds': 17}
+    microseconds: median 568, 95% 3631, 99% 11016, most 74438, all 17671715
+    divisors: not counted
+    steps: median 37, 95% 230, 99% 582, most 2000, all 1068360
+    archive: median 20, 95% 72, 99% 120, most 410, all 368236 | facts at the limit: 69 | of these a fact pushed out: 69
+    against append: excluded: lost 0 [], gained 38 ['G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3', 'J:3658@2-1', 'J:4467@3-1', 'Q:6443']; point: lost 4 ['T:52', 'T:231', 'T:603', 'T:923'], gained 66 ['K:593', 'K:1485', 'K:2332', 'Q:5702', 'Q:7187', 'Q:12611']
+  dominance.60.100.never: {'excluded': 146, 'point': 14207, 'stopped: closed': 7, 'stopped: exhausted closed': 271, 'stopped: exhausted pivots': 15, 'stopped: exhausted rounds': 20}
+    microseconds: median 374, 95% 2187, 99% 6102, most 53080, all 10633567
+    divisors: median 64, 95% 100, 99% 100, most 100, all 937413
+    steps: median 37, 95% 260, 99% 636, most 2000, all 1131895
+    archive: median 16, 95% 55, 99% 101, most 427, all 296391 | facts at the limit: 11 | of these a fact pushed out: 11
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 193 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 6 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:933']
+    against append: excluded: lost 0 [], gained 18 ['G:1596@3-1', 'G:1596@3-3', 'J:3658@2-1', 'J:4467@3-1', 'Q:23542', 'Q:23542@2-1']; point: lost 4 ['S:693', 'S:1948', 'T:603', 'T:623'], gained 32 ['K:1485', 'Q:5702', 'Q:7187', 'Q:12611', 'Q:18544', 'Q:25813']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 193 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 6 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:933']
+  dominance.60.100.sound: {'excluded': 146, 'point': 14208, 'stopped: closed': 7, 'stopped: exhausted closed': 270, 'stopped: exhausted pivots': 15, 'stopped: exhausted rounds': 20}
+    microseconds: median 384, 95% 2256, 99% 6656, most 53092, all 11181866
+    divisors: median 64, 95% 100, 99% 100, most 100, all 937339
+    steps: median 37, 95% 260, 99% 636, most 2000, all 1131393
+    archive: median 16, 95% 56, 99% 102, most 427, all 296777 | facts at the limit: 13 | of these a fact pushed out: 13
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 192 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 6 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:933']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 1 ['T:169']
+    against append: excluded: lost 0 [], gained 18 ['G:1596@3-1', 'G:1596@3-3', 'J:3658@2-1', 'J:4467@3-1', 'Q:23542', 'Q:23542@2-1']; point: lost 4 ['S:693', 'S:1948', 'T:603', 'T:623'], gained 33 ['K:1485', 'Q:5702', 'Q:7187', 'Q:12611', 'Q:18544', 'Q:25813']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 192 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 6 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:933']
+  dominance.60.1000.never: {'excluded': 146, 'point': 14394, 'stopped: closed': 95, 'stopped: facts': 1, 'stopped: pivots': 13, 'stopped: rounds': 17}
+    microseconds: median 391, 95% 2828, 99% 9470, most 88366, all 13626700
+    divisors: median 64, 95% 242, 99% 383, most 930, all 1259768
+    steps: median 37, 95% 230, 99% 582, most 2000, all 1068360
+    archive: median 20, 95% 72, 99% 120, most 410, all 368236 | facts at the limit: 69 | of these a fact pushed out: 69
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 38 ['G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3', 'J:3658@2-1', 'J:4467@3-1', 'Q:6443']; point: lost 4 ['T:52', 'T:231', 'T:603', 'T:923'], gained 66 ['K:593', 'K:1485', 'K:2332', 'Q:5702', 'Q:7187', 'Q:12611']
+  dominance.60.1000.sound: {'excluded': 146, 'point': 14394, 'stopped: closed': 95, 'stopped: facts': 1, 'stopped: pivots': 13, 'stopped: rounds': 17}
+    microseconds: median 392, 95% 2767, 99% 8829, most 77483, all 13339094
+    divisors: median 64, 95% 240, 99% 375, most 930, all 1254470
+    steps: median 37, 95% 230, 99% 582, most 2000, all 1068360
+    archive: median 20, 95% 72, 99% 120, most 410, all 368236 | facts at the limit: 69 | of these a fact pushed out: 69
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 38 ['G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3', 'J:3658@2-1', 'J:4467@3-1', 'Q:6443']; point: lost 4 ['T:52', 'T:231', 'T:603', 'T:923'], gained 66 ['K:593', 'K:1485', 'K:2332', 'Q:5702', 'Q:7187', 'Q:12611']
+  dominance.60.100.copied: {'excluded': 146, 'point': 14208, 'stopped: closed': 7, 'stopped: exhausted closed': 270, 'stopped: exhausted pivots': 13, 'stopped: exhausted rounds': 20, 'stopped: skipped pivots': 2}
+    microseconds: median 376, 95% 2245, 99% 6366, most 49812, all 10942623
+    divisors: median 64, 95% 100, 99% 100, most 100, all 937228
+    steps: median 37, 95% 260, 99% 636, most 2000, all 1131393
+    archive: median 16, 95% 56, 99% 102, most 427, all 296777 | facts at the limit: 13 | of these a fact pushed out: 13
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 192 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 6 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:933']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 1 ['T:169']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 192 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 6 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:933']
+  dominance.60.1000.copied: {'excluded': 146, 'point': 14394, 'stopped: closed': 94, 'stopped: pivots': 4, 'stopped: rounds': 17, 'stopped: skipped closed': 2, 'stopped: skipped pivots': 9}
+    microseconds: median 343, 95% 2455, 99% 8047, most 73408, all 11936917
+    divisors: median 64, 95% 240, 99% 368, most 831, all 1249730
+    steps: median 37, 95% 230, 99% 582, most 2000, all 1068360
+    archive: median 20, 95% 72, 99% 120, most 410, all 368222 | facts at the limit: 69 | of these a fact pushed out: 69
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.50+50.never: {'excluded': 146, 'point': 14390, 'stopped: closed': 8, 'stopped: exhausted closed': 91, 'stopped: exhausted pivots': 14, 'stopped: exhausted rounds': 17}
+    microseconds: median 336, 95% 2155, 99% 7404, most 77632, all 11239022
+    divisors: median 51, 95% 100, 99% 100, most 100, all 822075
+    steps: median 36, 95% 226, 99% 574, most 2000, all 1050779
+    archive: median 20, 95% 72, 99% 118, most 410, all 367137 | facts at the limit: 56 | of these a fact pushed out: 56
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 4 ['T:70', 'T:238', 'T:705', 'T:886'], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 7 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:886'], gained 190 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270']
+  dominance.60.50+50.sound: {'excluded': 146, 'point': 14390, 'stopped: closed': 8, 'stopped: exhausted closed': 91, 'stopped: exhausted pivots': 14, 'stopped: exhausted rounds': 17}
+    microseconds: median 342, 95% 2172, 99% 7489, most 77982, all 11278564
+    divisors: median 51, 95% 100, 99% 100, most 100, all 822075
+    steps: median 36, 95% 226, 99% 574, most 2000, all 1050779
+    archive: median 20, 95% 72, 99% 118, most 410, all 367137 | facts at the limit: 56 | of these a fact pushed out: 56
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 4 ['T:70', 'T:238', 'T:705', 'T:886'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 7 ['K:949', 'S:466', 'S:5697', 'S:5917', 'T:443', 'T:886'], gained 189 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270']
+  dominance.60.500+500.never: {'excluded': 146, 'point': 14394, 'stopped: closed': 95, 'stopped: exhausted pivots': 2, 'stopped: exhausted rounds': 2, 'stopped: facts': 1, 'stopped: pivots': 11, 'stopped: rounds': 15}
+    microseconds: median 389, 95% 2779, 99% 8750, most 88467, all 13238791
+    divisors: median 64, 95% 242, 99% 383, most 797, all 1257379
+    steps: median 37, 95% 230, 99% 582, most 2000, all 1068360
+    archive: median 20, 95% 72, 99% 120, most 410, all 368236 | facts at the limit: 69 | of these a fact pushed out: 69
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.500+500.sound: {'excluded': 146, 'point': 14394, 'stopped: closed': 95, 'stopped: exhausted pivots': 2, 'stopped: exhausted rounds': 2, 'stopped: facts': 1, 'stopped: pivots': 11, 'stopped: rounds': 15}
+    microseconds: median 388, 95% 2766, 99% 9408, most 88145, all 13432559
+    divisors: median 64, 95% 240, 99% 375, most 797, all 1252454
+    steps: median 37, 95% 230, 99% 582, most 2000, all 1068360
+    archive: median 20, 95% 72, 99% 120, most 410, all 368236 | facts at the limit: 69 | of these a fact pushed out: 69
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.60.1000.sound: {'excluded': 146, 'point': 14389, 'stopped: closed': 95, 'stopped: pivots': 19, 'stopped: rounds': 17}
+    microseconds: median 389, 95% 2841, 99% 9648, most 88886, all 14075987
+    divisors: median 64, 95% 240, 99% 380, most 871, all 1256554
+    steps: median 37, 95% 230, 99% 586, most 2000, all 1076939
+    archive: median 20, 95% 72, 99% 128, most 735, all 375105 | facts at the limit: 69 | of these a fact pushed out: 69
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 5 ['T:139', 'T:340', 'T:721', 'T:886', 'T:996'], gained 0 []
+  append.30.any: {'excluded': 72, 'point': 13875, 'stopped: closed': 35, 'stopped: facts': 684}
+    microseconds: median 543, 95% 2800, 99% 5829, most 29093, all 13412388
+    divisors: not counted
+    steps: median 37, 95% 217, 99% 435, most 1424, all 980579
+    archive: median 20, 95% 44, 99% 48, most 52, all 303242 | facts at the limit: 2473 | of these a fact pushed out: 0
+  append.30.100.never: {'excluded': 77, 'point': 13861, 'stopped: closed': 6, 'stopped: exhausted closed': 262, 'stopped: exhausted facts': 438, 'stopped: exhausted pivots': 1, 'stopped: facts': 21}
+    microseconds: median 377, 95% 2177, 99% 5437, most 42673, all 10236286
+    divisors: median 64, 95% 100, 99% 100, most 100, all 937704
+    steps: median 37, 95% 251, 99% 566, most 2000, all 1079744
+    archive: median 16, 95% 44, 99% 48, most 52, all 263935 | facts at the limit: 1373 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 5 ['J:235@3-1', 'J:3705@3-1', 'Q:21993', 'Q:22000', 'Q:39400']; point: lost 151 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 137 ['G:969', 'J:2610', 'K:143', 'K:167', 'K:246', 'K:274']
+    against 1000: excluded: lost 0 [], gained 5 ['J:235@3-1', 'J:3705@3-1', 'Q:21993', 'Q:22000', 'Q:39400']; point: lost 151 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 137 ['G:969', 'J:2610', 'K:143', 'K:167', 'K:246', 'K:274']
+  append.30.100.sound: {'excluded': 76, 'point': 13847, 'stopped: closed': 6, 'stopped: exhausted closed': 125, 'stopped: exhausted facts': 98, 'stopped: skipped closed': 39, 'stopped: skipped facts': 475}
+    microseconds: median 370, 95% 1987, 99% 4679, most 25936, all 9287568
+    divisors: median 57, 95% 100, 99% 100, most 100, all 858493
+    steps: median 37, 95% 235, 99% 486, most 1486, all 1018720
+    archive: median 18, 95% 44, 99% 48, most 52, all 280200 | facts at the limit: 2014 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 4 ['J:235@3-1', 'J:3705@3-1', 'Q:21993', 'Q:39400']; point: lost 83 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760'], gained 55 ['G:969', 'J:2610', 'K:454', 'K:475', 'K:946', 'K:1100']
+    against never stopping early: excluded: lost 1 ['Q:22000'], gained 0 []; point: lost 82 ['K:143', 'K:167', 'K:246', 'K:274', 'K:281', 'K:289'], gained 68 ['K:123', 'K:203', 'K:209', 'K:295', 'K:1013', 'K:1039']
+    against 1000: excluded: lost 0 [], gained 4 ['J:235@3-1', 'J:3705@3-1', 'Q:21993', 'Q:39400']; point: lost 83 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760'], gained 55 ['G:969', 'J:2610', 'K:454', 'K:475', 'K:946', 'K:1100']
+  append.30.1000.never: {'excluded': 72, 'point': 13875, 'stopped: closed': 35, 'stopped: facts': 684}
+    microseconds: median 382, 95% 2276, 99% 5181, most 27510, all 10246220
+    divisors: median 64, 95% 187, 99% 252, most 365, all 1140418
+    steps: median 37, 95% 217, 99% 435, most 1424, all 980579
+    archive: median 20, 95% 44, 99% 48, most 52, all 303242 | facts at the limit: 2473 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.1000.sound: {'excluded': 72, 'point': 13875, 'stopped: closed': 32, 'stopped: skipped closed': 47, 'stopped: skipped facts': 640}
+    microseconds: median 369, 95% 2000, 99% 4313, most 23950, all 9256689
+    divisors: median 57, 95% 140, 99% 187, most 320, all 933644
+    steps: median 37, 95% 217, 99% 435, most 1424, all 980579
+    archive: median 20, 95% 44, 99% 48, most 52, all 303242 | facts at the limit: 2473 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.any: {'excluded': 140, 'point': 14360, 'stopped: closed': 50, 'stopped: facts': 76, 'stopped: pivots': 22, 'stopped: rounds': 18}
+    microseconds: median 564, 95% 3064, 99% 8682, most 40737, all 15515814
+    divisors: not counted
+    steps: median 37, 95% 228, 99% 613, most 2000, all 1076348
+    archive: median 20, 95% 57, 99% 96, most 369, all 340102 | facts at the limit: 1313 | of these a fact pushed out: 1288
+    against append: excluded: lost 0 [], gained 68 ['G:1596', 'J:3658', 'G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3', 'G:1596@5-1']; point: lost 3 ['S:1340', 'S:5917', 'T:52'], gained 488 ['E:1410-loose3', 'E:1410-loose5', 'G:291', 'G:969', 'G:1381', 'J:97']
+  dominance.30.100.never: {'excluded': 145, 'point': 14199, 'stopped: closed': 7, 'stopped: exhausted closed': 270, 'stopped: exhausted facts': 5, 'stopped: exhausted pivots': 20, 'stopped: exhausted rounds': 20}
+    microseconds: median 353, 95% 2021, 99% 6359, most 41818, all 10284505
+    divisors: median 64, 95% 100, 99% 100, most 100, all 936459
+    steps: median 37, 95% 257, 99% 637, most 2000, all 1131747
+    archive: median 16, 95% 52, 99% 92, most 369, all 290179 | facts at the limit: 471 | of these a fact pushed out: 460
+    against no limit: excluded: lost 0 [], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 176 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 15 ['K:470', 'K:949', 'K:1100', 'K:2589', 'K:2748', 'S:930']
+    against append: excluded: lost 0 [], gained 68 ['G:1596', 'J:3658', 'J:4467', 'G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3']; point: lost 4 ['S:693', 'S:1948', 'T:603', 'T:623'], gained 342 ['E:1410-loose3', 'E:1410-loose5', 'G:291', 'G:1381', 'J:97', 'J:829']
+    against 1000: excluded: lost 0 [], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 176 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270'], gained 15 ['K:470', 'K:949', 'K:1100', 'K:2589', 'K:2748', 'S:930']
+  dominance.30.100.sound: {'excluded': 145, 'point': 14273, 'stopped: closed': 7, 'stopped: exhausted closed': 138, 'stopped: exhausted facts': 61, 'stopped: exhausted pivots': 22, 'stopped: exhausted rounds': 20}
+    microseconds: median 379, 95% 2145, 99% 6632, most 37534, all 10897074
+    divisors: median 62, 95% 100, 99% 100, most 100, all 900503
+    steps: median 37, 95% 244, 99% 605, most 2000, all 1100470
+    archive: median 18, 95% 56, 99% 94, most 369, all 313079 | facts at the limit: 1077 | of these a fact pushed out: 1058
+    against no limit: excluded: lost 0 [], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 91 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760'], gained 4 ['K:470', 'K:1100', 'S:930', 'S:1539']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 11 ['K:949', 'K:2589', 'K:2748', 'S:2985', 'S:4154', 'S:5697'], gained 85 ['K:123', 'K:203', 'K:209', 'K:295', 'K:873', 'K:1013']
+    against append: excluded: lost 0 [], gained 69 ['G:1596', 'J:3658', 'J:4467', 'G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3']; point: lost 4 ['S:693', 'S:1948', 'S:5917', 'T:52'], gained 430 ['E:1410-loose3', 'E:1410-loose5', 'G:291', 'G:1381', 'J:97', 'J:829']
+    against 1000: excluded: lost 0 [], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 91 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760'], gained 4 ['K:470', 'K:1100', 'S:930', 'S:1539']
+  dominance.30.1000.never: {'excluded': 140, 'point': 14360, 'stopped: closed': 50, 'stopped: facts': 76, 'stopped: pivots': 22, 'stopped: rounds': 18}
+    microseconds: median 374, 95% 2331, 99% 7584, most 40123, all 11514185
+    divisors: median 64, 95% 188, 99% 291, most 603, all 1156347
+    steps: median 37, 95% 228, 99% 613, most 2000, all 1076348
+    archive: median 20, 95% 57, 99% 96, most 369, all 340102 | facts at the limit: 1313 | of these a fact pushed out: 1288
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 68 ['G:1596', 'J:3658', 'G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3', 'G:1596@5-1']; point: lost 3 ['S:1340', 'S:5917', 'T:52'], gained 488 ['E:1410-loose3', 'E:1410-loose5', 'G:291', 'G:969', 'G:1381', 'J:97']
+  dominance.30.1000.sound: {'excluded': 140, 'point': 14360, 'stopped: closed': 50, 'stopped: facts': 76, 'stopped: pivots': 22, 'stopped: rounds': 18}
+    microseconds: median 388, 95% 2301, 99% 7598, most 39097, all 11595982
+    divisors: median 62, 95% 162, 99% 242, most 515, all 1032297
+    steps: median 37, 95% 228, 99% 613, most 2000, all 1076348
+    archive: median 20, 95% 57, 99% 96, most 369, all 340102 | facts at the limit: 1313 | of these a fact pushed out: 1288
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 68 ['G:1596', 'J:3658', 'G:1596@1-1', 'G:1596@3-1', 'G:1596@3-3', 'G:1596@5-1']; point: lost 3 ['S:1340', 'S:5917', 'T:52'], gained 488 ['E:1410-loose3', 'E:1410-loose5', 'G:291', 'G:969', 'G:1381', 'J:97']
+  dominance.30.100.copied: {'excluded': 145, 'point': 14268, 'stopped: closed': 7, 'stopped: exhausted closed': 136, 'stopped: exhausted rounds': 17, 'stopped: skipped closed': 42, 'stopped: skipped facts': 25, 'stopped: skipped pivots': 23, 'stopped: skipped rounds': 3}
+    microseconds: median 377, 95% 2091, 99% 6393, most 36959, all 10494640
+    divisors: median 58, 95% 100, 99% 100, most 100, all 872834
+    steps: median 37, 95% 245, 99% 606, most 2000, all 1103516
+    archive: median 18, 95% 55, 99% 94, most 369, all 312539 | facts at the limit: 1077 | of these a fact pushed out: 1050
+    against no limit: excluded: lost 0 [], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 95 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760'], gained 3 ['K:1100', 'S:930', 'S:1539']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 12 ['K:470', 'K:949', 'K:2589', 'K:2748', 'S:2985', 'S:4154'], gained 81 ['K:123', 'K:203', 'K:209', 'K:295', 'K:1013', 'K:1039']
+    against 1000: excluded: lost 0 [], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 91 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760'], gained 3 ['K:1100', 'S:930', 'S:1539']
+  dominance.30.1000.copied: {'excluded': 140, 'point': 14356, 'stopped: closed': 48, 'stopped: rounds': 13, 'stopped: skipped closed': 46, 'stopped: skipped facts': 35, 'stopped: skipped pivots': 23, 'stopped: skipped rounds': 5}
+    microseconds: median 383, 95% 2225, 99% 7066, most 34386, all 10945859
+    divisors: median 58, 95% 150, 99% 216, most 515, all 974972
+    steps: median 37, 95% 228, 99% 624, most 2000, all 1079681
+    archive: median 20, 95% 56, 99% 96, most 369, all 339341 | facts at the limit: 1313 | of these a fact pushed out: 1278
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 4 ['K:873', 'S:4914', 'T:189', 'T:587'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 4 ['K:873', 'S:4914', 'T:189', 'T:587'], gained 0 []
+  dominance.30.50+50.never: {'excluded': 140, 'point': 14363, 'stopped: closed': 8, 'stopped: exhausted closed': 42, 'stopped: exhausted facts': 73, 'stopped: exhausted pivots': 22, 'stopped: exhausted rounds': 18}
+    microseconds: median 341, 95% 2120, 99% 7008, most 36769, all 10527278
+    divisors: median 51, 95% 100, 99% 100, most 100, all 822192
+    steps: median 36, 95% 226, 99% 607, most 2000, all 1067538
+    archive: median 20, 95% 57, 99% 96, most 369, all 340032 | facts at the limit: 1312 | of these a fact pushed out: 1287
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 3 ['K:470', 'S:930', 'S:1539']
+    against one allowance: excluded: lost 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3'], gained 0 []; point: lost 12 ['K:949', 'K:1100', 'K:2589', 'K:2748', 'S:2985', 'S:4154'], gained 176 ['K:30', 'K:123', 'K:203', 'K:209', 'K:212', 'K:270']
+  dominance.30.50+50.sound: {'excluded': 140, 'point': 14363, 'stopped: closed': 8, 'stopped: exhausted closed': 42, 'stopped: exhausted facts': 73, 'stopped: exhausted pivots': 22, 'stopped: exhausted rounds': 18}
+    microseconds: median 351, 95% 2130, 99% 7112, most 37110, all 10647221
+    divisors: median 51, 95% 94, 99% 100, most 100, all 800016
+    steps: median 36, 95% 226, 99% 607, most 2000, all 1067538
+    archive: median 20, 95% 57, 99% 96, most 369, all 340032 | facts at the limit: 1312 | of these a fact pushed out: 1287
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 3 ['K:470', 'S:930', 'S:1539']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3'], gained 0 []; point: lost 1 ['K:1100'], gained 91 ['K:30', 'K:212', 'K:270', 'K:550', 'K:674', 'K:760']
+  dominance.30.500+500.never: {'excluded': 140, 'point': 14360, 'stopped: closed': 50, 'stopped: facts': 76, 'stopped: pivots': 22, 'stopped: rounds': 18}
+    microseconds: median 373, 95% 2345, 99% 7675, most 39692, all 11528432
+    divisors: median 64, 95% 188, 99% 291, most 603, all 1156347
+    steps: median 37, 95% 228, 99% 613, most 2000, all 1076348
+    archive: median 20, 95% 57, 99% 96, most 369, all 340102 | facts at the limit: 1313 | of these a fact pushed out: 1288
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.500+500.sound: {'excluded': 140, 'point': 14360, 'stopped: closed': 50, 'stopped: facts': 76, 'stopped: pivots': 22, 'stopped: rounds': 18}
+    microseconds: median 374, 95% 2225, 99% 7424, most 38469, all 11181265
+    divisors: median 62, 95% 162, 99% 242, most 515, all 1032297
+    steps: median 37, 95% 228, 99% 613, most 2000, all 1076348
+    archive: median 20, 95% 57, 99% 96, most 369, all 340102 | facts at the limit: 1313 | of these a fact pushed out: 1288
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.30.1000.sound: {'excluded': 128, 'point': 14131, 'stopped: closed': 50, 'stopped: pivots': 52, 'stopped: rounds': 268, 'stopped: skipped archive': 7, 'stopped: skipped pivots': 7, 'stopped: skipped rounds': 23}
+    microseconds: median 386, 95% 2807, 99% 27841, most 120506, all 19088771
+    divisors: median 62, 95% 182, 99% 632, most 820, all 1191901
+    steps: median 37, 95% 256, 99% 1343, most 2000, all 1324107
+    archive: median 20, 95% 86, 99% 710, most 1000, all 584033 | facts at the limit: 1313 | of these a fact pushed out: 1300
+    against no limit: excluded: lost 17 ['G:1596@3-1', 'G:1596@3-3', 'Q:20639', 'S:4698', 'S:5561', 'S:4669@3-3'], gained 5 ['J:4467', 'J:4467@2-1', 'J:4467@2-3', 'J:4467@4-1', 'J:4467@4-3']; point: lost 247 ['G:970', 'K:109', 'K:143', 'K:167', 'K:249', 'K:251'], gained 18 ['K:949', 'K:1100', 'K:2589', 'R:2094', 'R:15944', 'S:90']
+
+== m33, m45 and parts: 23956 requests
+  append.60.any: {'excluded': 13228, 'point': 10666, 'stopped: closed': 8, 'stopped: facts': 38, 'stopped: pivots': 16}
+    microseconds: median 9, 95% 402, 99% 6674, most 66667, all 7421511
+    divisors: not counted
+    steps: median 1, 95% 29, 99% 399, most 2000, all 389612
+    archive: median 0, 95% 2, 99% 68, most 104, all 39999 | facts at the limit: 168 | of these a fact pushed out: 0
+  append.60.100.never: {'excluded': 13228, 'point': 10655, 'stopped: closed': 1, 'stopped: exhausted closed': 21, 'stopped: exhausted facts': 25, 'stopped: exhausted pivots': 20, 'stopped: facts': 6}
+    microseconds: median 5, 95% 243, 99% 4588, most 59697, all 5454568
+    divisors: median 0, 95% 28, 99% 100, most 100, all 111452
+    steps: median 1, 95% 29, 99% 418, most 2000, all 408345
+    archive: median 0, 95% 2, 99% 48, most 104, all 34229 | facts at the limit: 138 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 16 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 5 ['wide:86', 'wide:439', 'wide:114-near', 'wide:114-rev', 'wide:114-rot']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 16 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 5 ['wide:86', 'wide:439', 'wide:114-near', 'wide:114-rev', 'wide:114-rot']
+  append.60.100.sound: {'excluded': 13228, 'point': 10655, 'stopped: closed': 1, 'stopped: exhausted closed': 21, 'stopped: exhausted facts': 11, 'stopped: exhausted pivots': 6, 'stopped: skipped facts': 20, 'stopped: skipped pivots': 14}
+    microseconds: median 5, 95% 246, 99% 4603, most 57863, all 5500352
+    divisors: median 0, 95% 28, 99% 100, most 100, all 110470
+    steps: median 1, 95% 29, 99% 418, most 2000, all 408345
+    archive: median 0, 95% 2, 99% 48, most 104, all 34229 | facts at the limit: 138 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 16 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 5 ['wide:86', 'wide:439', 'wide:114-near', 'wide:114-rev', 'wide:114-rot']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 16 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 5 ['wide:86', 'wide:439', 'wide:114-near', 'wide:114-rev', 'wide:114-rot']
+  append.60.1000.never: {'excluded': 13228, 'point': 10666, 'stopped: closed': 8, 'stopped: facts': 38, 'stopped: pivots': 16}
+    microseconds: median 5, 95% 252, 99% 4903, most 60604, all 5829923
+    divisors: median 0, 95% 28, 99% 150, most 464, all 142817
+    steps: median 1, 95% 29, 99% 399, most 2000, all 389612
+    archive: median 0, 95% 2, 99% 68, most 104, all 39999 | facts at the limit: 168 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.60.1000.sound: {'excluded': 13228, 'point': 10666, 'stopped: closed': 8, 'stopped: skipped facts': 38, 'stopped: skipped pivots': 16}
+    microseconds: median 5, 95% 239, 99% 4523, most 50471, all 5221746
+    divisors: median 0, 95% 28, 99% 142, most 439, all 134610
+    steps: median 1, 95% 29, 99% 399, most 2000, all 389612
+    archive: median 0, 95% 2, 99% 68, most 104, all 39999 | facts at the limit: 168 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.any: {'excluded': 13230, 'point': 10682, 'stopped: closed': 8, 'stopped: pivots': 30, 'stopped: rounds': 6}
+    microseconds: median 9, 95% 393, 99% 6320, most 69103, all 7226815
+    divisors: not counted
+    steps: median 1, 95% 28, 99% 400, most 2000, all 399760
+    archive: median 0, 95% 2, 99% 68, most 266, all 44832 | facts at the limit: 124 | of these a fact pushed out: 124
+    against append: excluded: lost 0 [], gained 2 ['wide:8', 'wide:235']; point: lost 2 ['wide:180-near', 'wide:180-near'], gained 18 ['wide:86', 'wide:114', 'wide:146', 'wide:146', 'wide:223', 'wide:439']
+  dominance.60.100.never: {'excluded': 13230, 'point': 10668, 'stopped: closed': 1, 'stopped: exhausted closed': 21, 'stopped: exhausted pivots': 30, 'stopped: exhausted rounds': 1, 'stopped: rounds': 5}
+    microseconds: median 4, 95% 234, 99% 4215, most 61170, all 5392042
+    divisors: median 0, 95% 28, 99% 100, most 100, all 111432
+    steps: median 1, 95% 28, 99% 424, most 2000, all 411486
+    archive: median 0, 95% 2, 99% 48, most 266, all 38104 | facts at the limit: 86 | of these a fact pushed out: 86
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 1 ['wide:114-near']
+    against append: excluded: lost 0 [], gained 2 ['wide:8', 'wide:235']; point: lost 2 ['wide:180-near', 'wide:180-near'], gained 15 ['wide:114', 'wide:146', 'wide:146', 'wide:223', 'wide:465', 'wide:17-near']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 1 ['wide:114-near']
+  dominance.60.100.sound: {'excluded': 13230, 'point': 10668, 'stopped: closed': 1, 'stopped: exhausted closed': 21, 'stopped: exhausted pivots': 25, 'stopped: exhausted rounds': 1, 'stopped: pivots': 5, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 259, 99% 4535, most 61957, all 5763591
+    divisors: median 0, 95% 28, 99% 100, most 100, all 111238
+    steps: median 1, 95% 28, 99% 424, most 2000, all 411486
+    archive: median 0, 95% 2, 99% 48, most 266, all 38104 | facts at the limit: 86 | of these a fact pushed out: 86
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 1 ['wide:114-near']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 2 ['wide:8', 'wide:235']; point: lost 2 ['wide:180-near', 'wide:180-near'], gained 15 ['wide:114', 'wide:146', 'wide:146', 'wide:223', 'wide:465', 'wide:17-near']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 1 ['wide:114-near']
+  dominance.60.1000.never: {'excluded': 13230, 'point': 10682, 'stopped: closed': 8, 'stopped: pivots': 30, 'stopped: rounds': 6}
+    microseconds: median 5, 95% 251, 99% 4860, most 64006, all 6114690
+    divisors: median 0, 95% 28, 99% 151, most 464, all 143180
+    steps: median 1, 95% 28, 99% 400, most 2000, all 399760
+    archive: median 0, 95% 2, 99% 68, most 266, all 44832 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 2 ['wide:8', 'wide:235']; point: lost 2 ['wide:180-near', 'wide:180-near'], gained 18 ['wide:86', 'wide:114', 'wide:146', 'wide:146', 'wide:223', 'wide:439']
+  dominance.60.1000.sound: {'excluded': 13230, 'point': 10682, 'stopped: closed': 8, 'stopped: pivots': 30, 'stopped: rounds': 6}
+    microseconds: median 5, 95% 243, 99% 4746, most 64034, all 5990719
+    divisors: median 0, 95% 28, 99% 148, most 464, all 141237
+    steps: median 1, 95% 28, 99% 400, most 2000, all 399760
+    archive: median 0, 95% 2, 99% 68, most 266, all 44832 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 2 ['wide:8', 'wide:235']; point: lost 2 ['wide:180-near', 'wide:180-near'], gained 18 ['wide:86', 'wide:114', 'wide:146', 'wide:146', 'wide:223', 'wide:439']
+  dominance.60.100.copied: {'excluded': 13230, 'point': 10668, 'stopped: closed': 1, 'stopped: exhausted closed': 21, 'stopped: exhausted pivots': 14, 'stopped: exhausted rounds': 1, 'stopped: rounds': 5, 'stopped: skipped pivots': 16}
+    microseconds: median 5, 95% 250, 99% 4462, most 61003, all 5644571
+    divisors: median 0, 95% 28, 99% 100, most 100, all 110677
+    steps: median 1, 95% 28, 99% 424, most 2000, all 411486
+    archive: median 0, 95% 2, 99% 48, most 266, all 38102 | facts at the limit: 86 | of these a fact pushed out: 86
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 1 ['wide:114-near']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343'], gained 1 ['wide:114-near']
+  dominance.60.1000.copied: {'excluded': 13230, 'point': 10682, 'stopped: closed': 8, 'stopped: pivots': 12, 'stopped: rounds': 6, 'stopped: skipped pivots': 18}
+    microseconds: median 5, 95% 246, 99% 4818, most 62424, all 6008673
+    divisors: median 0, 95% 28, 99% 146, most 449, all 137169
+    steps: median 1, 95% 28, 99% 400, most 2000, all 399770
+    archive: median 0, 95% 2, 99% 68, most 266, all 44771 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.50+50.never: {'excluded': 13230, 'point': 10682, 'stopped: closed': 1, 'stopped: exhausted closed': 7, 'stopped: exhausted pivots': 17, 'stopped: exhausted rounds': 1, 'stopped: pivots': 13, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 241, 99% 4021, most 61573, all 5390883
+    divisors: median 0, 95% 28, 99% 80, most 100, all 93544
+    steps: median 1, 95% 28, 99% 389, most 2000, all 393658
+    archive: median 0, 95% 2, 99% 68, most 266, all 44819 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 1 ['wide:114-near'], gained 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343']
+  dominance.60.50+50.sound: {'excluded': 13230, 'point': 10682, 'stopped: closed': 1, 'stopped: exhausted closed': 7, 'stopped: exhausted pivots': 17, 'stopped: exhausted rounds': 1, 'stopped: pivots': 13, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 245, 99% 4059, most 62204, all 5366728
+    divisors: median 0, 95% 28, 99% 80, most 100, all 93484
+    steps: median 1, 95% 28, 99% 389, most 2000, all 393658
+    archive: median 0, 95% 2, 99% 68, most 266, all 44819 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 1 ['wide:114-near'], gained 15 ['wide:93', 'wide:140', 'wide:307', 'wide:307', 'wide:332', 'wide:343']
+  dominance.60.500+500.never: {'excluded': 13230, 'point': 10682, 'stopped: closed': 8, 'stopped: pivots': 30, 'stopped: rounds': 6}
+    microseconds: median 5, 95% 244, 99% 4524, most 63015, all 5722144
+    divisors: median 0, 95% 28, 99% 151, most 464, all 143180
+    steps: median 1, 95% 28, 99% 400, most 2000, all 399760
+    archive: median 0, 95% 2, 99% 68, most 266, all 44832 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.500+500.sound: {'excluded': 13230, 'point': 10682, 'stopped: closed': 8, 'stopped: pivots': 30, 'stopped: rounds': 6}
+    microseconds: median 4, 95% 243, 99% 4798, most 64639, all 6041980
+    divisors: median 0, 95% 28, 99% 148, most 464, all 141237
+    steps: median 1, 95% 28, 99% 400, most 2000, all 399760
+    archive: median 0, 95% 2, 99% 68, most 266, all 44832 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.60.1000.sound: {'excluded': 13230, 'point': 10662, 'stopped: closed': 8, 'stopped: pivots': 50, 'stopped: rounds': 6}
+    microseconds: median 5, 95% 253, 99% 4869, most 102377, all 7199147
+    divisors: median 0, 95% 28, 99% 148, most 464, all 141893
+    steps: median 1, 95% 28, 99% 400, most 2000, all 423456
+    archive: median 0, 95% 2, 99% 68, most 507, all 59036 | facts at the limit: 124 | of these a fact pushed out: 124
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 28 ['wide:98', 'wide:148', 'wide:2-near', 'wide:16-near', 'wide:17-near', 'wide:35-near'], gained 8 ['wide:8', 'wide:140-near', 'wide:148-near', 'wide:152-near', 'wide:180-near', 'wide:180-near']
+  append.30.any: {'excluded': 13219, 'point': 10589, 'stopped: closed': 1, 'stopped: facts': 123, 'stopped: pivots': 24}
+    microseconds: median 9, 95% 402, 99% 5373, most 61899, all 5998753
+    divisors: not counted
+    steps: median 1, 95% 29, 99% 409, most 2000, all 414380
+    archive: median 0, 95% 2, 99% 33, most 48, all 24386 | facts at the limit: 466 | of these a fact pushed out: 0
+  append.30.100.never: {'excluded': 13219, 'point': 10591, 'stopped: closed': 1, 'stopped: exhausted closed': 8, 'stopped: exhausted facts': 90, 'stopped: exhausted pivots': 22, 'stopped: facts': 23, 'stopped: pivots': 2}
+    microseconds: median 5, 95% 247, 99% 4194, most 47525, all 4542556
+    divisors: median 0, 95% 28, 99% 100, most 100, all 109798
+    steps: median 1, 95% 29, 99% 426, most 2000, all 419440
+    archive: median 0, 95% 2, 99% 32, most 48, all 23289 | facts at the limit: 405 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['wide:61-near'], gained 3 ['wide:405', 'wide:409', 'wide:79-rev']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 1 ['wide:61-near'], gained 3 ['wide:405', 'wide:409', 'wide:79-rev']
+  append.30.100.sound: {'excluded': 13219, 'point': 10592, 'stopped: closed': 1, 'stopped: exhausted closed': 1, 'stopped: exhausted facts': 2, 'stopped: skipped closed': 12, 'stopped: skipped facts': 105, 'stopped: skipped pivots': 24}
+    microseconds: median 5, 95% 243, 99% 4012, most 57304, all 4623029
+    divisors: median 0, 95% 20, 99% 60, most 100, all 71607
+    steps: median 1, 95% 29, 99% 415, most 2000, all 416459
+    archive: median 0, 95% 2, 99% 32, most 48, all 23815 | facts at the limit: 443 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 3 ['wide:405', 'wide:409', 'wide:79-rev']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 1 ['wide:61-near']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 3 ['wide:405', 'wide:409', 'wide:79-rev']
+  append.30.1000.never: {'excluded': 13219, 'point': 10589, 'stopped: closed': 1, 'stopped: facts': 123, 'stopped: pivots': 24}
+    microseconds: median 5, 95% 249, 99% 4399, most 59216, all 4931364
+    divisors: median 0, 95% 28, 99% 118, most 243, all 122280
+    steps: median 1, 95% 29, 99% 409, most 2000, all 414380
+    archive: median 0, 95% 2, 99% 33, most 48, all 24386 | facts at the limit: 466 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.1000.sound: {'excluded': 13219, 'point': 10589, 'stopped: closed': 1, 'stopped: skipped closed': 12, 'stopped: skipped facts': 111, 'stopped: skipped pivots': 24}
+    microseconds: median 5, 95% 245, 99% 3923, most 57273, all 4491776
+    divisors: median 0, 95% 20, 99% 60, most 150, all 72645
+    steps: median 1, 95% 29, 99% 409, most 2000, all 414380
+    archive: median 0, 95% 2, 99% 33, most 48, all 24386 | facts at the limit: 466 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.any: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: facts': 28, 'stopped: pivots': 57, 'stopped: rounds': 6}
+    microseconds: median 9, 95% 397, 99% 5310, most 61945, all 6448445
+    divisors: not counted
+    steps: median 1, 95% 29, 99% 411, most 2000, all 443737
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against append: excluded: lost 0 [], gained 11 ['wide:8', 'wide:123', 'wide:235', 'equalities:75', 'equalities:291', 'wide:123-rev']; point: lost 4 ['wide:465', 'wide:62-near', 'wide:205-near', 'wide:285-near'], gained 49 ['wide:25', 'wide:33', 'wide:79', 'wide:86', 'wide:146', 'wide:146']
+  dominance.30.100.never: {'excluded': 13230, 'point': 10630, 'stopped: closed': 1, 'stopped: exhausted closed': 10, 'stopped: exhausted facts': 22, 'stopped: exhausted pivots': 56, 'stopped: exhausted rounds': 1, 'stopped: pivots': 1, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 242, 99% 4426, most 57854, all 5341026
+    divisors: median 0, 95% 28, 99% 100, most 100, all 109892
+    steps: median 1, 95% 29, 99% 433, most 2000, all 448182
+    archive: median 0, 95% 2, 99% 38, most 230, all 29417 | facts at the limit: 339 | of these a fact pushed out: 317
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 4 ['wide:307', 'wide:307', 'wide:61-near', 'wide:93-rot'], gained 0 []
+    against append: excluded: lost 0 [], gained 11 ['wide:8', 'wide:123', 'wide:235', 'equalities:75', 'equalities:291', 'wide:123-rev']; point: lost 4 ['wide:465', 'wide:62-near', 'wide:205-near', 'wide:285-near'], gained 43 ['wide:25', 'wide:33', 'wide:79', 'wide:86', 'wide:146', 'wide:146']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 4 ['wide:307', 'wide:307', 'wide:61-near', 'wide:93-rot'], gained 0 []
+  dominance.30.100.sound: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: exhausted closed': 1, 'stopped: exhausted facts': 16, 'stopped: exhausted pivots': 16, 'stopped: exhausted rounds': 1, 'stopped: facts': 11, 'stopped: pivots': 41, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 242, 99% 4003, most 55578, all 5107413
+    divisors: median 0, 95% 22, 99% 77, most 100, all 84566
+    steps: median 1, 95% 29, 99% 415, most 2000, all 443963
+    archive: median 0, 95% 2, 99% 40, most 230, all 30332 | facts at the limit: 383 | of these a fact pushed out: 359
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 4 ['wide:307', 'wide:307', 'wide:61-near', 'wide:93-rot']
+    against append: excluded: lost 0 [], gained 11 ['wide:8', 'wide:123', 'wide:235', 'equalities:75', 'equalities:291', 'wide:123-rev']; point: lost 4 ['wide:465', 'wide:62-near', 'wide:205-near', 'wide:285-near'], gained 46 ['wide:25', 'wide:33', 'wide:79', 'wide:86', 'wide:146', 'wide:146']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.1000.never: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: facts': 28, 'stopped: pivots': 57, 'stopped: rounds': 6}
+    microseconds: median 5, 95% 240, 99% 4030, most 58589, all 5181522
+    divisors: median 0, 95% 28, 99% 117, most 268, all 122944
+    steps: median 1, 95% 29, 99% 411, most 2000, all 443737
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 11 ['wide:8', 'wide:123', 'wide:235', 'equalities:75', 'equalities:291', 'wide:123-rev']; point: lost 4 ['wide:465', 'wide:62-near', 'wide:205-near', 'wide:285-near'], gained 49 ['wide:25', 'wide:33', 'wide:79', 'wide:86', 'wide:146', 'wide:146']
+  dominance.30.1000.sound: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: facts': 28, 'stopped: pivots': 57, 'stopped: rounds': 6}
+    microseconds: median 4, 95% 230, 99% 3692, most 51899, all 4790261
+    divisors: median 0, 95% 22, 99% 77, most 257, all 88051
+    steps: median 1, 95% 29, 99% 411, most 2000, all 443737
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 11 ['wide:8', 'wide:123', 'wide:235', 'equalities:75', 'equalities:291', 'wide:123-rev']; point: lost 4 ['wide:465', 'wide:62-near', 'wide:205-near', 'wide:285-near'], gained 49 ['wide:25', 'wide:33', 'wide:79', 'wide:86', 'wide:146', 'wide:146']
+  dominance.30.100.copied: {'excluded': 13230, 'point': 10632, 'stopped: closed': 1, 'stopped: exhausted closed': 1, 'stopped: rounds': 5, 'stopped: skipped closed': 13, 'stopped: skipped facts': 16, 'stopped: skipped pivots': 57, 'stopped: skipped rounds': 1}
+    microseconds: median 5, 95% 246, 99% 3828, most 57163, all 5012379
+    divisors: median 0, 95% 20, 99% 63, most 100, all 72720
+    steps: median 1, 95% 29, 99% 426, most 2000, all 446812
+    archive: median 0, 95% 2, 99% 38, most 230, all 30173 | facts at the limit: 383 | of these a fact pushed out: 356
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['wide:307', 'wide:307'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 2 ['wide:61-near', 'wide:93-rot']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.1000.copied: {'excluded': 13230, 'point': 10632, 'stopped: closed': 1, 'stopped: rounds': 5, 'stopped: skipped closed': 13, 'stopped: skipped facts': 17, 'stopped: skipped pivots': 57, 'stopped: skipped rounds': 1}
+    microseconds: median 5, 95% 245, 99% 4106, most 57601, all 5172852
+    divisors: median 0, 95% 20, 99% 63, most 160, all 74017
+    steps: median 1, 95% 29, 99% 423, most 2000, all 446589
+    archive: median 0, 95% 2, 99% 40, most 230, all 30924 | facts at the limit: 405 | of these a fact pushed out: 377
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['wide:307', 'wide:307'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 2 ['wide:307', 'wide:307'], gained 0 []
+  dominance.30.50+50.never: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: exhausted facts': 27, 'stopped: exhausted pivots': 29, 'stopped: exhausted rounds': 1, 'stopped: facts': 1, 'stopped: pivots': 28, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 286, 99% 4354, most 57423, all 5386212
+    divisors: median 0, 95% 28, 99% 81, most 100, all 95044
+    steps: median 1, 95% 28, 99% 411, most 2000, all 442764
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 4 ['wide:307', 'wide:307', 'wide:61-near', 'wide:93-rot']
+  dominance.30.50+50.sound: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: exhausted facts': 27, 'stopped: exhausted pivots': 29, 'stopped: exhausted rounds': 1, 'stopped: facts': 1, 'stopped: pivots': 28, 'stopped: rounds': 5}
+    microseconds: median 5, 95% 240, 99% 3894, most 57968, all 5016395
+    divisors: median 0, 95% 22, 99% 65, most 100, all 78451
+    steps: median 1, 95% 28, 99% 411, most 2000, all 442764
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.500+500.never: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: facts': 28, 'stopped: pivots': 57, 'stopped: rounds': 6}
+    microseconds: median 5, 95% 249, 99% 4430, most 58533, all 5442750
+    divisors: median 0, 95% 28, 99% 117, most 268, all 122944
+    steps: median 1, 95% 29, 99% 411, most 2000, all 443737
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.500+500.sound: {'excluded': 13230, 'point': 10634, 'stopped: closed': 1, 'stopped: facts': 28, 'stopped: pivots': 57, 'stopped: rounds': 6}
+    microseconds: median 4, 95% 241, 99% 4138, most 57666, all 5241449
+    divisors: median 0, 95% 22, 99% 77, most 257, all 88051
+    steps: median 1, 95% 29, 99% 411, most 2000, all 443737
+    archive: median 0, 95% 2, 99% 40, most 230, all 31097 | facts at the limit: 405 | of these a fact pushed out: 380
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.30.1000.sound: {'excluded': 13227, 'point': 10553, 'stopped: closed': 1, 'stopped: pivots': 138, 'stopped: rounds': 30, 'stopped: skipped archive': 1, 'stopped: skipped pivots': 1, 'stopped: skipped rounds': 5}
+    microseconds: median 5, 95% 243, 99% 5758, most 72768, all 8541680
+    divisors: median 0, 95% 22, 99% 98, most 574, all 112010
+    steps: median 1, 95% 29, 99% 518, most 2000, all 552248
+    archive: median 0, 95% 2, 99% 109, most 1000, all 129555 | facts at the limit: 405 | of these a fact pushed out: 391
+    against no limit: excluded: lost 3 ['wide:8', 'wide:235', 'equalities:861'], gained 0 []; point: lost 103 ['wide:9', 'wide:25', 'wide:33', 'wide:39', 'wide:42', 'wide:55'], gained 22 ['wide:93', 'wide:140', 'wide:285', 'wide:332', 'wide:431', 'wide:465']
+
+== scaled: 300 requests
+  append.60.any: {'excluded': 255, 'point': 35, 'stopped: facts': 10}
+    microseconds: median 22, 95% 159957, 99% 372208, most 478610, all 5635780
+    divisors: not counted
+    steps: median 2, 95% 66, 99% 293, most 307, all 3568
+    archive: median 0, 95% 96, 99% 106, most 108, all 2257 | facts at the limit: 23 | of these a fact pushed out: 0
+  append.60.100.never: {'excluded': 258, 'point': 39, 'stopped: exhausted facts': 2, 'stopped: exhausted rounds': 1}
+    microseconds: median 11, 95% 1967, 99% 15494, most 41162, all 183061
+    divisors: median 0, 95% 100, 99% 100, most 100, all 4000
+    steps: median 2, 95% 66, 99% 609, most 974, all 5186
+    archive: median 0, 95% 17, 99% 95, most 102, all 829 | facts at the limit: 2 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.60.100.sound: {'excluded': 257, 'point': 38, 'stopped: exhausted facts': 3, 'stopped: exhausted rounds': 1, 'stopped: skipped facts': 1}
+    microseconds: median 11, 95% 2243, 99% 24260, most 41295, all 199064
+    divisors: median 0, 95% 100, 99% 100, most 100, all 3573
+    steps: median 2, 95% 66, 99% 480, most 974, all 4993
+    archive: median 0, 95% 34, 99% 98, most 102, all 1298 | facts at the limit: 6 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 2 ['X:12', 'X:291']; point: lost 0 [], gained 3 ['X:74', 'X:115', 'X:296']
+    against never stopping early: excluded: lost 1 ['X:75'], gained 0 []; point: lost 1 ['X:16'], gained 0 []
+    against 1000: excluded: lost 0 [], gained 2 ['X:12', 'X:291']; point: lost 0 [], gained 3 ['X:74', 'X:115', 'X:296']
+  append.60.1000.never: {'excluded': 258, 'point': 39, 'stopped: exhausted facts': 2, 'stopped: exhausted rounds': 1}
+    microseconds: median 9, 95% 7028, 99% 26788, most 41684, all 353113
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 39532
+    steps: median 2, 95% 69, 99% 609, most 974, all 5471
+    archive: median 0, 95% 24, 99% 100, most 102, all 987 | facts at the limit: 3 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+  append.60.1000.sound: {'excluded': 255, 'point': 35, 'stopped: skipped facts': 10}
+    microseconds: median 11, 95% 2974, 99% 20316, most 25794, all 219603
+    divisors: median 0, 95% 186, 99% 794, most 841, all 10012
+    steps: median 2, 95% 66, 99% 293, most 307, all 3568
+    archive: median 0, 95% 96, 99% 106, most 108, all 2257 | facts at the limit: 23 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 3 ['X:12', 'X:75', 'X:291'], gained 0 []; point: lost 4 ['X:16', 'X:74', 'X:115', 'X:296'], gained 0 []
+  dominance.60.any: {'excluded': 259, 'point': 39, 'stopped: rounds': 2}
+    microseconds: median 21, 95% 165507, 99% 518451, most 803516, all 6896901
+    divisors: not counted
+    steps: median 2, 95% 69, 99% 319, most 804, all 4804
+    archive: median 0, 95% 113, 99% 152, most 270, all 3053 | facts at the limit: 23 | of these a fact pushed out: 22
+    against append: excluded: lost 0 [], gained 4 ['X:12', 'X:75', 'X:131', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+  dominance.60.100.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 10, 95% 1832, 99% 13193, most 44978, all 158591
+    divisors: median 0, 95% 100, 99% 100, most 100, all 4000
+    steps: median 2, 95% 66, 99% 657, most 979, all 5381
+    archive: median 0, 95% 16, 99% 95, most 277, all 1044 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.100.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 1890, 99% 17073, most 45423, all 191599
+    divisors: median 0, 95% 100, 99% 100, most 100, all 3580
+    steps: median 2, 95% 66, 99% 657, most 979, all 5381
+    archive: median 0, 95% 34, 99% 125, most 277, all 1569 | facts at the limit: 2 | of these a fact pushed out: 2
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 1 ['X:75']; point: lost 0 [], gained 1 ['X:16']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.1000.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 10, 95% 8408, 99% 25509, most 51431, all 390970
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 39532
+    steps: median 2, 95% 69, 99% 657, most 979, all 5648
+    archive: median 0, 95% 24, 99% 141, most 277, all 1280 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.1000.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 12, 95% 10334, 99% 50871, most 82154, all 510076
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 26023
+    steps: median 2, 95% 69, 99% 738, most 916, all 5585
+    archive: median 0, 95% 112, 99% 162, most 267, all 3106 | facts at the limit: 23 | of these a fact pushed out: 22
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+  dominance.60.100.copied: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 1870, 99% 17151, most 45641, all 192550
+    divisors: median 0, 95% 100, 99% 100, most 100, all 3578
+    steps: median 2, 95% 66, 99% 657, most 979, all 5381
+    archive: median 0, 95% 34, 99% 125, most 277, all 1569 | facts at the limit: 2 | of these a fact pushed out: 2
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.1000.copied: {'excluded': 258, 'point': 39, 'stopped: skipped rounds': 3}
+    microseconds: median 9, 95% 3094, 99% 39811, most 67186, all 322933
+    divisors: median 0, 95% 312, 99% 852, most 937, all 12229
+    steps: median 2, 95% 69, 99% 738, most 913, all 5586
+    archive: median 0, 95% 112, 99% 156, most 259, all 3073 | facts at the limit: 23 | of these a fact pushed out: 22
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.50+50.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 1955, 99% 42816, most 75589, all 295818
+    divisors: median 0, 95% 100, 99% 100, most 100, all 3050
+    steps: median 2, 95% 66, 99% 738, most 979, all 5506
+    archive: median 0, 95% 101, 99% 174, most 315, all 2581 | facts at the limit: 8 | of these a fact pushed out: 8
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.50+50.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 10, 95% 1914, 99% 41427, most 72755, all 292816
+    divisors: median 0, 95% 100, 99% 100, most 100, all 3044
+    steps: median 2, 95% 66, 99% 738, most 979, all 5506
+    archive: median 0, 95% 101, 99% 174, most 315, all 2581 | facts at the limit: 8 | of these a fact pushed out: 8
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.500+500.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 8963, 99% 48673, most 80231, all 516425
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 32000
+    steps: median 2, 95% 69, 99% 738, most 916, all 5626
+    archive: median 0, 95% 115, 99% 162, most 267, all 3221 | facts at the limit: 23 | of these a fact pushed out: 22
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.500+500.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 6858, 99% 47782, most 79987, all 453937
+    divisors: median 0, 95% 597, 99% 1000, most 1000, all 19285
+    steps: median 2, 95% 69, 99% 738, most 916, all 5626
+    archive: median 0, 95% 115, 99% 162, most 267, all 3221 | facts at the limit: 23 | of these a fact pushed out: 22
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.60.1000.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 10, 95% 12746, 99% 51526, most 77260, all 557533
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 26023
+    steps: median 2, 95% 103, 99% 748, most 1018, all 6531
+    archive: median 0, 95% 217, 99% 403, most 518, all 6004 | facts at the limit: 23 | of these a fact pushed out: 23
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.any: {'excluded': 255, 'point': 35, 'stopped: facts': 10}
+    microseconds: median 22, 95% 92948, 99% 204334, most 243387, all 3466447
+    divisors: not counted
+    steps: median 2, 95% 66, 99% 293, most 328, all 3592
+    archive: median 0, 95% 39, 99% 46, most 48, all 971 | facts at the limit: 24 | of these a fact pushed out: 0
+  append.30.100.never: {'excluded': 255, 'point': 38, 'stopped: exhausted facts': 7}
+    microseconds: median 11, 95% 1504, 99% 15984, most 22507, all 153840
+    divisors: median 0, 95% 100, 99% 100, most 100, all 4000
+    steps: median 2, 95% 69, 99% 430, most 707, all 5251
+    archive: median 0, 95% 24, 99% 43, most 44, all 661 | facts at the limit: 8 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 3 ['X:16', 'X:115', 'X:296']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.100.sound: {'excluded': 255, 'point': 35, 'stopped: exhausted facts': 1, 'stopped: skipped facts': 9}
+    microseconds: median 10, 95% 1353, 99% 10088, most 15967, all 104726
+    divisors: median 0, 95% 37, 99% 100, most 100, all 1427
+    steps: median 2, 95% 66, 99% 294, most 404, all 3811
+    archive: median 0, 95% 39, 99% 46, most 48, all 936 | facts at the limit: 23 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 3 ['X:16', 'X:115', 'X:296'], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.1000.never: {'excluded': 255, 'point': 38, 'stopped: exhausted facts': 7}
+    microseconds: median 11, 95% 5229, 99% 20399, most 24995, all 292147
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 39532
+    steps: median 2, 95% 69, 99% 430, most 707, all 5251
+    archive: median 0, 95% 24, 99% 43, most 44, all 661 | facts at the limit: 8 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 3 ['X:16', 'X:115', 'X:296']
+  append.30.1000.sound: {'excluded': 255, 'point': 35, 'stopped: skipped facts': 10}
+    microseconds: median 10, 95% 1377, 99% 8826, most 14252, all 98737
+    divisors: median 0, 95% 37, 99% 120, most 289, all 1781
+    steps: median 2, 95% 66, 99% 293, most 328, all 3592
+    archive: median 0, 95% 39, 99% 46, most 48, all 971 | facts at the limit: 24 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 3 ['X:16', 'X:115', 'X:296'], gained 0 []
+  dominance.30.any: {'excluded': 259, 'point': 39, 'stopped: rounds': 2}
+    microseconds: median 22, 95% 107732, 99% 279779, most 492772, all 4355989
+    divisors: not counted
+    steps: median 2, 95% 69, 99% 539, most 804, all 5055
+    archive: median 0, 95% 45, 99% 90, most 172, all 1440 | facts at the limit: 24 | of these a fact pushed out: 21
+    against append: excluded: lost 0 [], gained 4 ['X:12', 'X:75', 'X:131', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+  dominance.30.100.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 1531, 99% 16391, most 45477, all 171466
+    divisors: median 0, 95% 100, 99% 100, most 100, all 4000
+    steps: median 2, 95% 69, 99% 657, most 979, all 5899
+    archive: median 0, 95% 24, 99% 114, most 277, all 1222 | facts at the limit: 3 | of these a fact pushed out: 3
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 1 ['X:74']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.100.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 1754, 99% 24427, most 45846, all 202673
+    divisors: median 0, 95% 100, 99% 100, most 100, all 2874
+    steps: median 2, 95% 69, 99% 738, most 979, all 6015
+    archive: median 0, 95% 43, 99% 102, most 277, all 1545 | facts at the limit: 23 | of these a fact pushed out: 20
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.1000.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 5312, 99% 21501, most 50260, all 314690
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 39532
+    steps: median 2, 95% 69, 99% 657, most 979, all 5899
+    archive: median 0, 95% 24, 99% 114, most 277, all 1222 | facts at the limit: 3 | of these a fact pushed out: 3
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 1 ['X:74']
+  dominance.30.1000.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 6682, 99% 29854, most 43063, all 324366
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 24619
+    steps: median 2, 95% 69, 99% 738, most 916, all 5837
+    archive: median 0, 95% 45, 99% 102, most 180, all 1496 | facts at the limit: 24 | of these a fact pushed out: 21
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 3 ['X:12', 'X:75', 'X:291']; point: lost 0 [], gained 4 ['X:16', 'X:74', 'X:115', 'X:296']
+  dominance.30.100.copied: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 1, 'stopped: skipped rounds': 2}
+    microseconds: median 11, 95% 1347, 99% 24262, most 45481, all 193978
+    divisors: median 0, 95% 39, 99% 100, most 100, all 1489
+    steps: median 2, 95% 69, 99% 738, most 979, all 6012
+    archive: median 0, 95% 43, 99% 96, most 277, all 1541 | facts at the limit: 23 | of these a fact pushed out: 20
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.1000.copied: {'excluded': 258, 'point': 39, 'stopped: skipped rounds': 3}
+    microseconds: median 10, 95% 1373, 99% 23847, most 39730, all 186687
+    divisors: median 0, 95% 39, 99% 125, most 303, all 1862
+    steps: median 2, 95% 69, 99% 738, most 913, all 5837
+    archive: median 0, 95% 45, 99% 96, most 172, all 1476 | facts at the limit: 24 | of these a fact pushed out: 21
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.50+50.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 10, 95% 1698, 99% 24300, most 38354, all 193349
+    divisors: median 0, 95% 100, 99% 100, most 100, all 3200
+    steps: median 2, 95% 69, 99% 738, most 916, all 5840
+    archive: median 0, 95% 45, 99% 102, most 180, all 1488 | facts at the limit: 24 | of these a fact pushed out: 21
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.50+50.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 1640, 99% 24511, most 39010, all 192556
+    divisors: median 0, 95% 74, 99% 76, most 100, all 2235
+    steps: median 2, 95% 69, 99% 738, most 916, all 5840
+    archive: median 0, 95% 45, 99% 102, most 180, all 1488 | facts at the limit: 24 | of these a fact pushed out: 21
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.500+500.never: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 10, 95% 6324, 99% 29521, most 42923, all 330635
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 32000
+    steps: median 2, 95% 69, 99% 738, most 916, all 5836
+    archive: median 0, 95% 45, 99% 102, most 180, all 1501 | facts at the limit: 24 | of these a fact pushed out: 21
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.500+500.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 11, 95% 4485, 99% 26983, most 42124, all 258316
+    divisors: median 0, 95% 524, 99% 526, most 782, all 13519
+    steps: median 2, 95% 69, 99% 738, most 916, all 5836
+    archive: median 0, 95% 45, 99% 102, most 180, all 1501 | facts at the limit: 24 | of these a fact pushed out: 21
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.30.1000.sound: {'excluded': 258, 'point': 39, 'stopped: exhausted rounds': 3}
+    microseconds: median 12, 95% 10005, 99% 32877, most 50326, all 403540
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 24619
+    steps: median 2, 95% 103, 99% 748, most 975, all 6624
+    archive: median 0, 95% 260, 99% 411, most 529, all 7014 | facts at the limit: 24 | of these a fact pushed out: 24
+    against no limit: excluded: lost 1 ['X:131'], gained 0 []; point: lost 0 [], gained 0 []
+
+== tens: 2000 requests
+  append.60.any: {'excluded': 997, 'point': 942, 'stopped: closed': 4, 'stopped: facts': 57}
+    microseconds: median 16, 95% 11941, 99% 16251, most 26251, all 4889511
+    divisors: not counted
+    steps: median 2, 95% 112, 99% 184, most 571, all 41647
+    archive: median 0, 95% 106, 99% 110, most 112, all 44310 | facts at the limit: 239 | of these a fact pushed out: 0
+  append.60.100.never: {'excluded': 997, 'point': 907, 'stopped: exhausted closed': 94, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1216, 99% 2395, most 9516, all 614536
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82933
+    steps: median 2, 95% 142, 99% 268, most 892, all 53584
+    archive: median 0, 95% 22, 99% 48, most 104, all 7300 | facts at the limit: 1 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 73 ['B:38', 'B:122', 'B:156', 'B:178', 'B:188', 'B:231'], gained 38 ['B:7', 'B:15', 'B:91', 'B:137', 'B:242', 'B:266']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 62 ['B:38', 'B:122', 'B:156', 'B:188', 'B:231', 'B:278'], gained 22 ['B:91', 'B:137', 'B:242', 'B:350', 'B:357', 'B:387']
+  append.60.100.sound: {'excluded': 997, 'point': 907, 'stopped: exhausted closed': 94, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1254, 99% 2366, most 10082, all 625850
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82781
+    steps: median 2, 95% 142, 99% 268, most 892, all 53566
+    archive: median 0, 95% 22, 99% 51, most 104, all 7571 | facts at the limit: 1 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 73 ['B:38', 'B:122', 'B:156', 'B:178', 'B:188', 'B:231'], gained 38 ['B:7', 'B:15', 'B:91', 'B:137', 'B:242', 'B:266']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 64 ['B:38', 'B:122', 'B:156', 'B:188', 'B:231', 'B:278'], gained 35 ['B:7', 'B:15', 'B:91', 'B:137', 'B:242', 'B:266']
+  append.60.1000.never: {'excluded': 997, 'point': 947, 'stopped: exhausted closed': 17, 'stopped: exhausted facts': 39}
+    microseconds: median 9, 95% 6047, 99% 8139, most 14673, all 2582959
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 500965
+    steps: median 2, 95% 118, 99% 198, most 571, all 43954
+    archive: median 0, 95% 106, 99% 109, most 112, all 40271 | facts at the limit: 205 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 12 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850'], gained 17 ['B:7', 'B:15', 'B:266', 'B:293', 'B:441', 'B:580']
+  append.60.1000.sound: {'excluded': 997, 'point': 936, 'stopped: closed': 1, 'stopped: exhausted closed': 12, 'stopped: exhausted facts': 2, 'stopped: skipped closed': 10, 'stopped: skipped facts': 42}
+    microseconds: median 9, 95% 4293, 99% 6098, most 14856, all 1722171
+    divisors: median 0, 95% 878, 99% 1000, most 1000, all 322385
+    steps: median 2, 95% 115, 99% 185, most 571, all 42533
+    archive: median 0, 95% 106, 99% 110, most 112, all 41704 | facts at the limit: 235 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 9 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850'], gained 3 ['B:764', 'B:1515', 'B:1767']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 14 ['B:7', 'B:15', 'B:266', 'B:293', 'B:441', 'B:580'], gained 3 ['B:1215', 'B:1278', 'B:1868']
+  dominance.60.any: {'excluded': 997, 'point': 981, 'stopped: closed': 13, 'stopped: facts': 9}
+    microseconds: median 16, 95% 11969, 99% 19740, most 42652, all 5122358
+    divisors: not counted
+    steps: median 2, 95% 112, 99% 247, most 645, all 45258
+    archive: median 0, 95% 136, 99% 161, most 201, all 51031 | facts at the limit: 97 | of these a fact pushed out: 97
+    against append: excluded: lost 0 [], gained 0 []; point: lost 2 ['B:1332', 'B:1389'], gained 41 ['B:7', 'B:15', 'B:64', 'B:137', 'B:242', 'B:266']
+  dominance.60.100.never: {'excluded': 997, 'point': 906, 'stopped: exhausted closed': 95, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1195, 99% 2140, most 5432, all 590383
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82933
+    steps: median 2, 95% 140, 99% 268, most 777, all 52663
+    archive: median 0, 95% 22, 99% 48, most 116, all 7332 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 80 ['B:38', 'B:64', 'B:122', 'B:156', 'B:178', 'B:188'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+    against append: excluded: lost 0 [], gained 0 []; point: lost 1 ['B:1298'], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 66 ['B:38', 'B:64', 'B:122', 'B:156', 'B:188', 'B:231'], gained 3 ['B:91', 'B:517', 'B:722']
+  dominance.60.100.sound: {'excluded': 997, 'point': 906, 'stopped: exhausted closed': 95, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1193, 99% 2116, most 5496, all 590112
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82781
+    steps: median 2, 95% 140, 99% 268, most 777, all 52645
+    archive: median 0, 95% 22, 99% 50, most 116, all 7603 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 80 ['B:38', 'B:64', 'B:122', 'B:156', 'B:178', 'B:188'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against append: excluded: lost 0 [], gained 0 []; point: lost 1 ['B:1298'], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 71 ['B:38', 'B:64', 'B:122', 'B:156', 'B:188', 'B:231'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+  dominance.60.1000.never: {'excluded': 997, 'point': 969, 'stopped: exhausted closed': 28, 'stopped: exhausted facts': 6}
+    microseconds: median 9, 95% 6186, 99% 9334, most 17535, all 2670616
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 500708
+    steps: median 2, 95% 116, 99% 245, most 645, all 46698
+    archive: median 0, 95% 131, 99% 152, most 201, all 45549 | facts at the limit: 60 | of these a fact pushed out: 60
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 14 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850'], gained 2 ['B:350', 'B:1933']
+    against append: excluded: lost 0 [], gained 0 []; point: lost 2 ['B:1332', 'B:1389'], gained 24 ['B:64', 'B:137', 'B:242', 'B:319', 'B:350', 'B:357']
+  dominance.60.1000.sound: {'excluded': 997, 'point': 972, 'stopped: closed': 7, 'stopped: exhausted closed': 15, 'stopped: exhausted facts': 8, 'stopped: facts': 1}
+    microseconds: median 9, 95% 4773, 99% 9567, most 17104, all 1972297
+    divisors: median 0, 95% 990, 99% 1000, most 1000, all 361279
+    steps: median 2, 95% 112, 99% 247, most 645, all 45739
+    archive: median 0, 95% 136, 99% 161, most 201, all 48314 | facts at the limit: 97 | of these a fact pushed out: 97
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 9 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 2 ['B:350', 'B:1933'], gained 5 ['B:951', 'B:1215', 'B:1278', 'B:1326', 'B:1868']
+    against append: excluded: lost 0 [], gained 0 []; point: lost 2 ['B:1332', 'B:1389'], gained 38 ['B:7', 'B:15', 'B:64', 'B:137', 'B:242', 'B:266']
+  dominance.60.100.copied: {'excluded': 997, 'point': 906, 'stopped: exhausted closed': 95, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1198, 99% 2108, most 5493, all 584728
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82781
+    steps: median 2, 95% 140, 99% 268, most 777, all 52645
+    archive: median 0, 95% 22, 99% 50, most 116, all 7603 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 80 ['B:38', 'B:64', 'B:122', 'B:156', 'B:178', 'B:188'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 71 ['B:38', 'B:64', 'B:122', 'B:156', 'B:188', 'B:231'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+  dominance.60.1000.copied: {'excluded': 997, 'point': 972, 'stopped: closed': 7, 'stopped: exhausted closed': 15, 'stopped: skipped closed': 3, 'stopped: skipped facts': 6}
+    microseconds: median 9, 95% 4715, 99% 7566, most 17064, all 1908348
+    divisors: median 0, 95% 923, 99% 1000, most 1000, all 345796
+    steps: median 2, 95% 112, 99% 247, most 645, all 45838
+    archive: median 0, 95% 136, 99% 159, most 201, all 48188 | facts at the limit: 97 | of these a fact pushed out: 97
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 9 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 2 ['B:350', 'B:1933'], gained 5 ['B:951', 'B:1215', 'B:1278', 'B:1326', 'B:1868']
+  dominance.60.50+50.never: {'excluded': 997, 'point': 935, 'stopped: exhausted closed': 66, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1415, 99% 2950, most 10681, all 623605
+    divisors: median 0, 95% 100, 99% 100, most 100, all 72150
+    steps: median 2, 95% 144, 99% 257, most 903, all 54789
+    archive: median 0, 95% 64, 99% 90, most 142, all 27087 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 51 ['B:64', 'B:122', 'B:188', 'B:231', 'B:278', 'B:297'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 11 ['B:297', 'B:635', 'B:673', 'B:678', 'B:689', 'B:792'], gained 40 ['B:38', 'B:156', 'B:178', 'B:238', 'B:281', 'B:305']
+  dominance.60.50+50.sound: {'excluded': 997, 'point': 935, 'stopped: exhausted closed': 66, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1421, 99% 3005, most 10610, all 626091
+    divisors: median 0, 95% 100, 99% 100, most 100, all 72150
+    steps: median 2, 95% 144, 99% 257, most 903, all 54789
+    archive: median 0, 95% 64, 99% 90, most 142, all 27087 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 51 ['B:64', 'B:122', 'B:188', 'B:231', 'B:278', 'B:297'], gained 5 ['B:91', 'B:350', 'B:517', 'B:722', 'B:1933']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 11 ['B:297', 'B:635', 'B:673', 'B:678', 'B:689', 'B:792'], gained 40 ['B:38', 'B:156', 'B:178', 'B:238', 'B:281', 'B:305']
+  dominance.60.500+500.never: {'excluded': 997, 'point': 981, 'stopped: closed': 2, 'stopped: exhausted closed': 11, 'stopped: exhausted facts': 9}
+    microseconds: median 9, 95% 4856, 99% 9471, most 17014, all 2222434
+    divisors: median 0, 95% 752, 99% 1000, most 1000, all 421138
+    steps: median 2, 95% 112, 99% 247, most 645, all 44984
+    archive: median 0, 95% 136, 99% 161, most 201, all 51029 | facts at the limit: 97 | of these a fact pushed out: 97
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 2 ['B:350', 'B:1933'], gained 14 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850']
+  dominance.60.500+500.sound: {'excluded': 997, 'point': 981, 'stopped: closed': 2, 'stopped: exhausted closed': 11, 'stopped: exhausted facts': 9}
+    microseconds: median 9, 95% 3973, 99% 8037, most 15285, all 1806280
+    divisors: median 0, 95% 670, 99% 1000, most 1000, all 317282
+    steps: median 2, 95% 112, 99% 247, most 645, all 44984
+    archive: median 0, 95% 136, 99% 161, most 201, all 51029 | facts at the limit: 97 | of these a fact pushed out: 97
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 9 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850']
+  both.60.1000.sound: {'excluded': 997, 'point': 976, 'stopped: closed': 7, 'stopped: exhausted closed': 15, 'stopped: exhausted facts': 4, 'stopped: exhausted rounds': 1}
+    microseconds: median 9, 95% 5504, 99% 16886, most 26647, all 2447267
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 376401
+    steps: median 2, 95% 126, 99% 339, most 710, all 51227
+    archive: median 0, 95% 149, 99% 390, most 640, all 60490 | facts at the limit: 97 | of these a fact pushed out: 97
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 10 ['B:178', 'B:238', 'B:317', 'B:481', 'B:770', 'B:850'], gained 5 ['B:91', 'B:350', 'B:517', 'B:1332', 'B:1933']
+  append.30.any: {'excluded': 996, 'point': 862, 'stopped: facts': 142}
+    microseconds: median 16, 95% 6634, 99% 8834, most 11251, all 3223548
+    divisors: not counted
+    steps: median 2, 95% 119, 99% 184, most 281, all 45785
+    archive: median 0, 95% 50, 99% 52, most 54, all 28020 | facts at the limit: 561 | of these a fact pushed out: 0
+  append.30.100.never: {'excluded': 997, 'point': 889, 'stopped: exhausted closed': 107, 'stopped: exhausted facts': 7}
+    microseconds: median 8, 95% 1138, 99% 2311, most 6066, all 572058
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82951
+    steps: median 2, 95% 145, 99% 264, most 619, all 55502
+    archive: median 0, 95% 26, 99% 46, most 54, all 8047 | facts at the limit: 28 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 1 ['B:1184']; point: lost 51 ['B:38', 'B:122', 'B:178', 'B:231', 'B:238', 'B:278'], gained 78 ['B:7', 'B:15', 'B:19', 'B:91', 'B:94', 'B:137']
+    against 1000: excluded: lost 0 [], gained 1 ['B:1184']; point: lost 51 ['B:38', 'B:122', 'B:178', 'B:231', 'B:238', 'B:278'], gained 78 ['B:7', 'B:15', 'B:19', 'B:91', 'B:94', 'B:137']
+  append.30.100.sound: {'excluded': 996, 'point': 875, 'stopped: exhausted closed': 56, 'stopped: exhausted facts': 16, 'stopped: skipped closed': 19, 'stopped: skipped facts': 38}
+    microseconds: median 8, 95% 1313, 99% 2370, most 6038, all 567907
+    divisors: median 0, 95% 100, 99% 100, most 100, all 70572
+    steps: median 2, 95% 135, 99% 222, most 600, all 51474
+    archive: median 0, 95% 48, 99% 50, most 54, all 20341 | facts at the limit: 232 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 24 ['B:122', 'B:178', 'B:231', 'B:278', 'B:481', 'B:536'], gained 37 ['B:15', 'B:91', 'B:94', 'B:162', 'B:222', 'B:262']
+    against never stopping early: excluded: lost 1 ['B:1184'], gained 0 []; point: lost 42 ['B:7', 'B:19', 'B:137', 'B:147', 'B:258', 'B:357'], gained 28 ['B:38', 'B:238', 'B:281', 'B:305', 'B:317', 'B:352']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 24 ['B:122', 'B:178', 'B:231', 'B:278', 'B:481', 'B:536'], gained 37 ['B:15', 'B:91', 'B:94', 'B:162', 'B:222', 'B:262']
+  append.30.1000.never: {'excluded': 996, 'point': 862, 'stopped: exhausted facts': 96, 'stopped: facts': 46}
+    microseconds: median 8, 95% 3779, 99% 5187, most 6203, all 1784836
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 503437
+    steps: median 2, 95% 119, 99% 184, most 281, all 45785
+    archive: median 0, 95% 50, 99% 52, most 54, all 28020 | facts at the limit: 561 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.1000.sound: {'excluded': 996, 'point': 862, 'stopped: skipped closed': 44, 'stopped: skipped facts': 98}
+    microseconds: median 7, 95% 1236, 99% 1915, most 3087, all 553627
+    divisors: median 0, 95% 192, 99% 559, most 893, all 108997
+    steps: median 2, 95% 119, 99% 184, most 281, all 45785
+    archive: median 0, 95% 50, 99% 52, most 54, all 28020 | facts at the limit: 561 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.any: {'excluded': 997, 'point': 951, 'stopped: closed': 1, 'stopped: facts': 51}
+    microseconds: median 16, 95% 7263, 99% 11746, most 26046, all 3533523
+    divisors: not counted
+    steps: median 2, 95% 128, 99% 248, most 833, all 50951
+    archive: median 0, 95% 78, 99% 96, most 122, all 37940 | facts at the limit: 491 | of these a fact pushed out: 469
+    against append: excluded: lost 0 [], gained 1 ['B:1184']; point: lost 1 ['B:1298'], gained 90 ['B:7', 'B:15', 'B:19', 'B:64', 'B:94', 'B:137']
+  dominance.30.100.never: {'excluded': 997, 'point': 893, 'stopped: exhausted closed': 108, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1140, 99% 2020, most 5371, all 555563
+    divisors: median 0, 95% 100, 99% 100, most 100, all 82951
+    steps: median 2, 95% 142, 99% 268, most 777, all 55726
+    archive: median 0, 95% 26, 99% 51, most 116, all 8484 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 73 ['B:38', 'B:64', 'B:122', 'B:156', 'B:178', 'B:231'], gained 15 ['B:91', 'B:262', 'B:350', 'B:517', 'B:722', 'B:797']
+    against append: excluded: lost 0 [], gained 0 []; point: lost 1 ['B:1298'], gained 5 ['B:387', 'B:844', 'B:1515', 'B:1643', 'B:1788']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 72 ['B:38', 'B:64', 'B:122', 'B:156', 'B:178', 'B:231'], gained 15 ['B:91', 'B:262', 'B:350', 'B:517', 'B:722', 'B:797']
+  dominance.30.100.sound: {'excluded': 997, 'point': 923, 'stopped: exhausted closed': 72, 'stopped: exhausted facts': 6, 'stopped: exhausted rounds': 2}
+    microseconds: median 8, 95% 1359, 99% 2744, most 7919, all 610876
+    divisors: median 0, 95% 100, 99% 100, most 100, all 76636
+    steps: median 2, 95% 139, 99% 267, most 900, all 54667
+    archive: median 0, 95% 62, 99% 77, most 124, all 23712 | facts at the limit: 101 | of these a fact pushed out: 98
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 40 ['B:64', 'B:122', 'B:178', 'B:231', 'B:278', 'B:327'], gained 12 ['B:91', 'B:262', 'B:350', 'B:722', 'B:797', 'B:1172']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 6 ['B:327', 'B:517', 'B:792', 'B:934', 'B:1614', 'B:1999'], gained 36 ['B:38', 'B:156', 'B:238', 'B:281', 'B:305', 'B:317']
+    against append: excluded: lost 0 [], gained 1 ['B:1184']; point: lost 2 ['B:327', 'B:1298'], gained 50 ['B:7', 'B:19', 'B:137', 'B:147', 'B:156', 'B:258']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 40 ['B:64', 'B:122', 'B:178', 'B:231', 'B:278', 'B:327'], gained 12 ['B:91', 'B:262', 'B:350', 'B:722', 'B:797', 'B:1172']
+  dominance.30.1000.never: {'excluded': 997, 'point': 950, 'stopped: closed': 1, 'stopped: exhausted facts': 45, 'stopped: facts': 7}
+    microseconds: median 9, 95% 4540, 99% 6677, most 13427, all 2089162
+    divisors: median 0, 95% 980, 99% 1000, most 1000, all 498732
+    steps: median 2, 95% 128, 99% 248, most 833, all 51001
+    archive: median 0, 95% 78, 99% 96, most 122, all 37932 | facts at the limit: 491 | of these a fact pushed out: 469
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['B:1215'], gained 0 []
+    against append: excluded: lost 0 [], gained 1 ['B:1184']; point: lost 1 ['B:1298'], gained 89 ['B:7', 'B:15', 'B:19', 'B:64', 'B:94', 'B:137']
+  dominance.30.1000.sound: {'excluded': 997, 'point': 951, 'stopped: closed': 1, 'stopped: exhausted facts': 10, 'stopped: facts': 41}
+    microseconds: median 9, 95% 2977, 99% 6410, most 13359, all 1254529
+    divisors: median 0, 95% 594, 99% 1000, most 1000, all 232811
+    steps: median 2, 95% 128, 99% 248, most 833, all 50951
+    archive: median 0, 95% 78, 99% 96, most 122, all 37938 | facts at the limit: 491 | of these a fact pushed out: 469
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 1 ['B:1215']
+    against append: excluded: lost 0 [], gained 1 ['B:1184']; point: lost 1 ['B:1298'], gained 90 ['B:7', 'B:15', 'B:19', 'B:64', 'B:94', 'B:137']
+  dominance.30.100.copied: {'excluded': 997, 'point': 923, 'stopped: exhausted closed': 72, 'stopped: exhausted rounds': 2, 'stopped: skipped closed': 3, 'stopped: skipped facts': 3}
+    microseconds: median 8, 95% 1328, 99% 2710, most 8161, all 609277
+    divisors: median 0, 95% 100, 99% 100, most 100, all 74340
+    steps: median 2, 95% 140, 99% 267, most 900, all 54740
+    archive: median 0, 95% 62, 99% 76, most 124, all 23656 | facts at the limit: 101 | of these a fact pushed out: 98
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 40 ['B:64', 'B:122', 'B:178', 'B:231', 'B:278', 'B:327'], gained 12 ['B:91', 'B:262', 'B:350', 'B:722', 'B:797', 'B:1172']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 6 ['B:327', 'B:517', 'B:792', 'B:934', 'B:1614', 'B:1999'], gained 36 ['B:38', 'B:156', 'B:238', 'B:281', 'B:305', 'B:317']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 34 ['B:122', 'B:178', 'B:231', 'B:278', 'B:327', 'B:369'], gained 12 ['B:91', 'B:262', 'B:350', 'B:722', 'B:797', 'B:1172']
+  dominance.30.1000.copied: {'excluded': 997, 'point': 945, 'stopped: closed': 1, 'stopped: skipped closed': 37, 'stopped: skipped facts': 20}
+    microseconds: median 9, 95% 1812, 99% 3296, most 9771, all 797892
+    divisors: median 0, 95% 226, 99% 570, most 1000, all 126678
+    steps: median 2, 95% 131, 99% 248, most 833, all 51643
+    archive: median 0, 95% 73, 99% 90, most 114, all 36535 | facts at the limit: 491 | of these a fact pushed out: 457
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 6 ['B:64', 'B:773', 'B:1033', 'B:1215', 'B:1864', 'B:1868'], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 5 ['B:64', 'B:773', 'B:1033', 'B:1864', 'B:1868'], gained 0 []
+  dominance.30.50+50.never: {'excluded': 997, 'point': 932, 'stopped: exhausted closed': 63, 'stopped: exhausted facts': 8}
+    microseconds: median 8, 95% 1387, 99% 3002, most 6306, all 606250
+    divisors: median 0, 95% 100, 99% 100, most 100, all 73000
+    steps: median 2, 95% 141, 99% 267, most 514, all 54617
+    archive: median 0, 95% 60, 99% 76, most 114, all 26641 | facts at the limit: 111 | of these a fact pushed out: 105
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 31 ['B:64', 'B:122', 'B:231', 'B:278', 'B:297', 'B:369'], gained 12 ['B:91', 'B:262', 'B:350', 'B:722', 'B:797', 'B:1091']
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 7 ['B:297', 'B:517', 'B:678', 'B:792', 'B:934', 'B:1614'], gained 46 ['B:38', 'B:156', 'B:178', 'B:238', 'B:281', 'B:305']
+  dominance.30.50+50.sound: {'excluded': 997, 'point': 932, 'stopped: exhausted closed': 63, 'stopped: exhausted facts': 8}
+    microseconds: median 8, 95% 1384, 99% 3022, most 6358, all 606832
+    divisors: median 0, 95% 100, 99% 100, most 100, all 70622
+    steps: median 2, 95% 141, 99% 267, most 514, all 54617
+    archive: median 0, 95% 60, 99% 76, most 114, all 26641 | facts at the limit: 111 | of these a fact pushed out: 105
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 31 ['B:64', 'B:122', 'B:231', 'B:278', 'B:297', 'B:369'], gained 12 ['B:91', 'B:262', 'B:350', 'B:722', 'B:797', 'B:1091']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 6 ['B:297', 'B:545', 'B:678', 'B:1638', 'B:1808', 'B:1902'], gained 15 ['B:178', 'B:327', 'B:481', 'B:536', 'B:577', 'B:847']
+  dominance.30.500+500.never: {'excluded': 997, 'point': 951, 'stopped: closed': 1, 'stopped: exhausted facts': 43, 'stopped: facts': 8}
+    microseconds: median 9, 95% 4141, 99% 6745, most 13306, all 2000987
+    divisors: median 0, 95% 898, 99% 1000, most 1000, all 472814
+    steps: median 2, 95% 128, 99% 248, most 833, all 50951
+    archive: median 0, 95% 78, 99% 96, most 122, all 37936 | facts at the limit: 491 | of these a fact pushed out: 469
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 1 ['B:1215']
+  dominance.30.500+500.sound: {'excluded': 997, 'point': 951, 'stopped: closed': 1, 'stopped: exhausted facts': 43, 'stopped: facts': 8}
+    microseconds: median 9, 95% 2788, 99% 5196, most 11759, all 1174587
+    divisors: median 0, 95% 549, 99% 614, most 998, all 212219
+    steps: median 2, 95% 128, 99% 248, most 833, all 50951
+    archive: median 0, 95% 78, 99% 96, most 122, all 37936 | facts at the limit: 491 | of these a fact pushed out: 469
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.30.1000.sound: {'excluded': 997, 'point': 964, 'stopped: closed': 1, 'stopped: exhausted facts': 24, 'stopped: exhausted rounds': 14}
+    microseconds: median 9, 95% 11177, 99% 17553, most 25248, all 2954233
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 323300
+    steps: median 2, 95% 201, 99% 431, most 934, all 73710
+    archive: median 0, 95% 454, 99% 622, most 818, all 129700 | facts at the limit: 491 | of these a fact pushed out: 486
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 17 ['B:137', 'B:278', 'B:369', 'B:387', 'B:577', 'B:770'], gained 30 ['B:91', 'B:188', 'B:262', 'B:300', 'B:350', 'B:517']
+
+== thousands: 1000 requests
+  append.60.any: {'excluded': 572, 'point': 289, 'stopped: facts': 139}
+    microseconds: median 56, 95% 1076148, 99% 1506730, most 1870521, all 253850227
+    divisors: not counted
+    steps: median 2, 95% 155, 99% 255, most 350, all 30302
+    archive: median 0, 95% 110, 99% 112, most 114, all 37942 | facts at the limit: 353 | of these a fact pushed out: 0
+  append.60.100.never: {'excluded': 573, 'point': 362, 'stopped: exhausted closed': 62, 'stopped: exhausted facts': 2, 'stopped: exhausted rounds': 1}
+    microseconds: median 21, 95% 4505, 99% 13518, most 34856, all 999718
+    divisors: median 0, 95% 100, 99% 100, most 100, all 38700
+    steps: median 2, 95% 177, 99% 386, most 738, all 35951
+    archive: median 0, 95% 28, 99% 63, most 109, all 5320 | facts at the limit: 3 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 1 ['T:917']; point: lost 5 ['T:420', 'T:513', 'T:721', 'T:751', 'T:771'], gained 78 ['T:21', 'T:29', 'T:42', 'T:53', 'T:60', 'T:64']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.60.100.sound: {'excluded': 572, 'point': 337, 'stopped: exhausted closed': 55, 'stopped: exhausted facts': 7, 'stopped: skipped closed': 2, 'stopped: skipped facts': 27}
+    microseconds: median 20, 95% 9703, 99% 20109, most 29267, all 1572002
+    divisors: median 0, 95% 100, 99% 100, most 100, all 36832
+    steps: median 2, 95% 177, 99% 302, most 409, all 33847
+    archive: median 0, 95% 106, 99% 110, most 112, all 31509 | facts at the limit: 107 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:721'], gained 49 ['T:53', 'T:60', 'T:109', 'T:117', 'T:147', 'T:187']
+    against never stopping early: excluded: lost 1 ['T:917'], gained 0 []; point: lost 30 ['T:21', 'T:29', 'T:42', 'T:64', 'T:73', 'T:114'], gained 5 ['T:420', 'T:464', 'T:513', 'T:751', 'T:771']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:721'], gained 47 ['T:109', 'T:117', 'T:147', 'T:187', 'T:201', 'T:209']
+  append.60.1000.never: {'excluded': 573, 'point': 362, 'stopped: exhausted closed': 62, 'stopped: exhausted facts': 2, 'stopped: exhausted rounds': 1}
+    microseconds: median 21, 95% 10812, 99% 17828, most 42590, all 2936091
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 387000
+    steps: median 2, 95% 177, 99% 386, most 738, all 35947
+    archive: median 0, 95% 28, 99% 63, most 109, all 5320 | facts at the limit: 3 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 1 ['T:917']; point: lost 5 ['T:420', 'T:513', 'T:721', 'T:751', 'T:771'], gained 78 ['T:21', 'T:29', 'T:42', 'T:53', 'T:60', 'T:64']
+  append.60.1000.sound: {'excluded': 572, 'point': 291, 'stopped: exhausted closed': 3, 'stopped: skipped closed': 49, 'stopped: skipped facts': 85}
+    microseconds: median 22, 95% 9898, 99% 17287, most 24014, all 1643222
+    divisors: median 0, 95% 117, 99% 1000, most 1000, all 70677
+    steps: median 2, 95% 154, 99% 255, most 350, all 30185
+    archive: median 0, 95% 110, 99% 112, most 114, all 35372 | facts at the limit: 327 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 2 ['T:53', 'T:60']
+    against never stopping early: excluded: lost 1 ['T:917'], gained 0 []; point: lost 76 ['T:21', 'T:29', 'T:42', 'T:64', 'T:73', 'T:109'], gained 5 ['T:420', 'T:513', 'T:721', 'T:751', 'T:771']
+  dominance.60.any: {'excluded': 574, 'point': 352, 'stopped: facts': 70, 'stopped: rounds': 4}
+    microseconds: median 52, 95% 1351628, 99% 2179025, most 3730246, all 310067402
+    divisors: not counted
+    steps: median 2, 95% 199, 99% 438, most 1780, all 40310
+    archive: median 0, 95% 214, 99% 376, most 694, all 51898 | facts at the limit: 352 | of these a fact pushed out: 307
+    against append: excluded: lost 0 [], gained 2 ['T:165', 'T:917']; point: lost 4 ['T:199', 'T:270', 'T:604', 'T:772'], gained 67 ['T:21', 'T:29', 'T:42', 'T:53', 'T:60', 'T:64']
+  dominance.60.100.never: {'excluded': 574, 'point': 356, 'stopped: exhausted closed': 68, 'stopped: exhausted rounds': 2}
+    microseconds: median 22, 95% 4431, 99% 10012, most 21312, all 918532
+    divisors: median 0, 95% 100, 99% 100, most 100, all 38700
+    steps: median 2, 95% 177, 99% 362, most 690, all 35773
+    archive: median 0, 95% 28, 99% 63, most 147, all 5468 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 9 ['T:34', 'T:209', 'T:393', 'T:420', 'T:513', 'T:565'], gained 13 ['T:117', 'T:127', 'T:147', 'T:199', 'T:379', 'T:392']
+    against append: excluded: lost 0 [], gained 1 ['T:165']; point: lost 6 ['T:34', 'T:209', 'T:270', 'T:366', 'T:604', 'T:772'], gained 0 []
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.60.100.sound: {'excluded': 574, 'point': 358, 'stopped: exhausted closed': 63, 'stopped: exhausted facts': 1, 'stopped: exhausted rounds': 4}
+    microseconds: median 20, 95% 10881, 99% 30697, most 149197, all 2134039
+    divisors: median 0, 95% 100, 99% 100, most 100, all 37386
+    steps: median 2, 95% 198, 99% 384, most 1780, all 39975
+    archive: median 0, 95% 113, 99% 144, most 197, all 32806 | facts at the limit: 64 | of these a fact pushed out: 62
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 3 ['T:393', 'T:565', 'T:721'], gained 9 ['T:117', 'T:147', 'T:199', 'T:392', 'T:464', 'T:520']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 5 ['T:127', 'T:379', 'T:670', 'T:785', 'T:903'], gained 7 ['T:34', 'T:209', 'T:420', 'T:464', 'T:513', 'T:751']
+    against append: excluded: lost 0 [], gained 2 ['T:165', 'T:917']; point: lost 3 ['T:270', 'T:604', 'T:772'], gained 24 ['T:21', 'T:29', 'T:42', 'T:64', 'T:73', 'T:114']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:721'], gained 6 ['T:147', 'T:392', 'T:464', 'T:520', 'T:618', 'T:664']
+  dominance.60.1000.never: {'excluded': 574, 'point': 356, 'stopped: exhausted closed': 68, 'stopped: exhausted rounds': 2}
+    microseconds: median 21, 95% 10479, 99% 14226, most 25319, all 2715586
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 387000
+    steps: median 2, 95% 177, 99% 362, most 690, all 35769
+    archive: median 0, 95% 28, 99% 63, most 147, all 5468 | facts at the limit: 0 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 9 ['T:34', 'T:209', 'T:393', 'T:420', 'T:513', 'T:565'], gained 13 ['T:117', 'T:127', 'T:147', 'T:199', 'T:379', 'T:392']
+    against append: excluded: lost 0 [], gained 1 ['T:165']; point: lost 6 ['T:34', 'T:209', 'T:270', 'T:366', 'T:604', 'T:772'], gained 0 []
+  dominance.60.1000.sound: {'excluded': 574, 'point': 353, 'stopped: exhausted closed': 4, 'stopped: exhausted facts': 65, 'stopped: exhausted rounds': 4}
+    microseconds: median 22, 95% 21208, 99% 43889, most 161153, all 4888617
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 360486
+    steps: median 2, 95% 201, 99% 438, most 1780, all 40034
+    archive: median 0, 95% 130, 99% 297, most 450, all 41603 | facts at the limit: 315 | of these a fact pushed out: 254
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['T:393', 'T:565'], gained 3 ['T:117', 'T:199', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 7 ['T:34', 'T:209', 'T:420', 'T:513', 'T:721', 'T:751']
+    against append: excluded: lost 0 [], gained 2 ['T:165', 'T:917']; point: lost 3 ['T:270', 'T:604', 'T:772'], gained 65 ['T:21', 'T:29', 'T:42', 'T:64', 'T:73', 'T:109']
+  dominance.60.100.copied: {'excluded': 574, 'point': 358, 'stopped: exhausted closed': 63, 'stopped: exhausted rounds': 1, 'stopped: skipped facts': 1, 'stopped: skipped rounds': 3}
+    microseconds: median 23, 95% 11517, 99% 29728, most 136623, all 2217124
+    divisors: median 0, 95% 100, 99% 100, most 100, all 37102
+    steps: median 2, 95% 198, 99% 384, most 1780, all 39975
+    archive: median 0, 95% 113, 99% 144, most 197, all 32804 | facts at the limit: 64 | of these a fact pushed out: 62
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 3 ['T:393', 'T:565', 'T:721'], gained 9 ['T:117', 'T:147', 'T:199', 'T:392', 'T:464', 'T:520']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 5 ['T:127', 'T:379', 'T:670', 'T:785', 'T:903'], gained 7 ['T:34', 'T:209', 'T:420', 'T:464', 'T:513', 'T:751']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:721'], gained 6 ['T:147', 'T:392', 'T:464', 'T:520', 'T:618', 'T:664']
+  dominance.60.1000.copied: {'excluded': 574, 'point': 353, 'stopped: exhausted closed': 4, 'stopped: skipped closed': 53, 'stopped: skipped facts': 12, 'stopped: skipped rounds': 4}
+    microseconds: median 22, 95% 12982, 99% 35250, most 154839, all 2605403
+    divisors: median 0, 95% 226, 99% 1000, most 1000, all 82208
+    steps: median 2, 95% 201, 99% 438, most 1780, all 39995
+    archive: median 0, 95% 130, 99% 269, most 450, all 41278 | facts at the limit: 315 | of these a fact pushed out: 253
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['T:393', 'T:565'], gained 3 ['T:117', 'T:199', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 7 ['T:34', 'T:209', 'T:420', 'T:513', 'T:721', 'T:751']
+  dominance.60.50+50.never: {'excluded': 574, 'point': 355, 'stopped: exhausted closed': 45, 'stopped: exhausted facts': 22, 'stopped: exhausted rounds': 4}
+    microseconds: median 22, 95% 12684, 99% 35627, most 155333, all 2405168
+    divisors: median 0, 95% 100, 99% 100, most 100, all 36700
+    steps: median 2, 95% 200, 99% 434, most 1791, all 40273
+    archive: median 0, 95% 118, 99% 145, most 197, all 35754 | facts at the limit: 151 | of these a fact pushed out: 125
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['T:393', 'T:565'], gained 5 ['T:117', 'T:199', 'T:618', 'T:664', 'T:776']
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 8 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:670'], gained 7 ['T:34', 'T:209', 'T:420', 'T:513', 'T:721', 'T:751']
+  dominance.60.50+50.sound: {'excluded': 574, 'point': 355, 'stopped: exhausted closed': 45, 'stopped: exhausted facts': 22, 'stopped: exhausted rounds': 4}
+    microseconds: median 22, 95% 12681, 99% 35523, most 156732, all 2409605
+    divisors: median 0, 95% 100, 99% 100, most 100, all 36700
+    steps: median 2, 95% 200, 99% 434, most 1791, all 40273
+    archive: median 0, 95% 118, 99% 145, most 197, all 35754 | facts at the limit: 151 | of these a fact pushed out: 125
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['T:393', 'T:565'], gained 5 ['T:117', 'T:199', 'T:618', 'T:664', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 4 ['T:147', 'T:392', 'T:464', 'T:520'], gained 1 ['T:721']
+  dominance.60.500+500.never: {'excluded': 574, 'point': 353, 'stopped: exhausted closed': 3, 'stopped: exhausted facts': 66, 'stopped: exhausted rounds': 4}
+    microseconds: median 21, 95% 19127, 99% 37186, most 163396, all 4484856
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 370500
+    steps: median 2, 95% 201, 99% 438, most 1780, all 40094
+    archive: median 0, 95% 130, 99% 297, most 450, all 41807 | facts at the limit: 317 | of these a fact pushed out: 255
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['T:393', 'T:565'], gained 3 ['T:117', 'T:199', 'T:776']
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 7 ['T:34', 'T:209', 'T:420', 'T:513', 'T:721', 'T:751']
+  dominance.60.500+500.sound: {'excluded': 574, 'point': 353, 'stopped: exhausted closed': 3, 'stopped: exhausted facts': 66, 'stopped: exhausted rounds': 4}
+    microseconds: median 23, 95% 17139, 99% 39740, most 158802, all 3788488
+    divisors: median 0, 95% 558, 99% 729, most 1000, all 204786
+    steps: median 2, 95% 201, 99% 438, most 1780, all 40094
+    archive: median 0, 95% 130, 99% 297, most 450, all 41807 | facts at the limit: 317 | of these a fact pushed out: 255
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 2 ['T:393', 'T:565'], gained 3 ['T:117', 'T:199', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.60.1000.sound: {'excluded': 574, 'point': 379, 'stopped: exhausted closed': 4, 'stopped: exhausted facts': 39, 'stopped: exhausted rounds': 4}
+    microseconds: median 24, 95% 28529, 99% 47827, most 74342, all 6236267
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 360486
+    steps: median 2, 95% 265, 99% 421, most 934, all 48427
+    archive: median 0, 95% 511, 99% 588, most 657, all 118730 | facts at the limit: 315 | of these a fact pushed out: 309
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 3 ['T:393', 'T:880', 'T:964'], gained 30 ['T:72', 'T:78', 'T:101', 'T:110', 'T:117', 'T:119']
+  append.30.any: {'excluded': 572, 'point': 288, 'stopped: facts': 140}
+    microseconds: median 57, 95% 628983, 99% 826441, most 1005458, all 146963755
+    divisors: not counted
+    steps: median 2, 95% 152, 99% 229, most 336, all 29236
+    archive: median 0, 95% 50, 99% 52, most 54, all 16687 | facts at the limit: 355 | of these a fact pushed out: 0
+  append.30.100.never: {'excluded': 573, 'point': 350, 'stopped: exhausted closed': 62, 'stopped: exhausted facts': 15}
+    microseconds: median 22, 95% 3863, 99% 11325, most 20632, all 810216
+    divisors: median 0, 95% 100, 99% 100, most 100, all 38700
+    steps: median 2, 95% 177, 99% 325, most 500, all 34561
+    archive: median 0, 95% 28, 99% 45, most 49, all 4871 | facts at the limit: 17 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 1 ['T:917']; point: lost 4 ['T:420', 'T:513', 'T:751', 'T:771'], gained 66 ['T:42', 'T:53', 'T:60', 'T:109', 'T:117', 'T:143']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.100.sound: {'excluded': 572, 'point': 290, 'stopped: exhausted closed': 1, 'stopped: skipped closed': 51, 'stopped: skipped facts': 86}
+    microseconds: median 21, 95% 5463, 99% 8836, most 13618, all 859681
+    divisors: median 0, 95% 51, 99% 100, most 100, all 17784
+    steps: median 2, 95% 150, 99% 229, most 336, all 29137
+    archive: median 0, 95% 50, 99% 52, most 54, all 15700 | facts at the limit: 330 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 2 ['T:53', 'T:60']
+    against never stopping early: excluded: lost 1 ['T:917'], gained 0 []; point: lost 64 ['T:42', 'T:109', 'T:117', 'T:143', 'T:147', 'T:175'], gained 4 ['T:420', 'T:513', 'T:751', 'T:771']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  append.30.1000.never: {'excluded': 573, 'point': 350, 'stopped: exhausted closed': 62, 'stopped: exhausted facts': 15}
+    microseconds: median 22, 95% 8157, 99% 14541, most 23131, all 2048206
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 387000
+    steps: median 2, 95% 177, 99% 325, most 500, all 34561
+    archive: median 0, 95% 28, 99% 45, most 49, all 4871 | facts at the limit: 17 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 1 ['T:917']; point: lost 4 ['T:420', 'T:513', 'T:751', 'T:771'], gained 66 ['T:42', 'T:53', 'T:60', 'T:109', 'T:117', 'T:143']
+  append.30.1000.sound: {'excluded': 572, 'point': 290, 'stopped: exhausted closed': 1, 'stopped: skipped closed': 51, 'stopped: skipped facts': 86}
+    microseconds: median 23, 95% 5474, 99% 8909, most 13173, all 906823
+    divisors: median 0, 95% 51, 99% 1000, most 1000, all 42537
+    steps: median 2, 95% 150, 99% 229, most 336, all 29143
+    archive: median 0, 95% 50, 99% 52, most 54, all 15786 | facts at the limit: 332 | of these a fact pushed out: 0
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 2 ['T:53', 'T:60']
+    against never stopping early: excluded: lost 1 ['T:917'], gained 0 []; point: lost 64 ['T:42', 'T:109', 'T:117', 'T:143', 'T:147', 'T:175'], gained 4 ['T:420', 'T:513', 'T:751', 'T:771']
+  dominance.30.any: {'excluded': 574, 'point': 351, 'stopped: facts': 71, 'stopped: rounds': 4}
+    microseconds: median 54, 95% 726651, 99% 1108789, most 2014302, all 175151795
+    divisors: not counted
+    steps: median 2, 95% 183, 99% 411, most 1652, all 38610
+    archive: median 0, 95% 91, 99% 114, most 238, all 22385 | facts at the limit: 355 | of these a fact pushed out: 307
+    against append: excluded: lost 0 [], gained 2 ['T:165', 'T:917']; point: lost 3 ['T:270', 'T:604', 'T:772'], gained 66 ['T:21', 'T:29', 'T:42', 'T:53', 'T:60', 'T:64']
+  dominance.30.100.never: {'excluded': 574, 'point': 356, 'stopped: exhausted closed': 68, 'stopped: exhausted rounds': 2}
+    microseconds: median 22, 95% 3695, 99% 9728, most 20838, all 796698
+    divisors: median 0, 95% 100, 99% 100, most 100, all 38700
+    steps: median 2, 95% 175, 99% 362, most 690, all 35433
+    archive: median 0, 95% 28, 99% 63, most 147, all 5455 | facts at the limit: 3 | of these a fact pushed out: 3
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 7 ['T:34', 'T:209', 'T:420', 'T:513', 'T:565', 'T:751'], gained 12 ['T:117', 'T:127', 'T:147', 'T:379', 'T:392', 'T:520']
+    against append: excluded: lost 0 [], gained 1 ['T:165']; point: lost 6 ['T:34', 'T:209', 'T:270', 'T:366', 'T:604', 'T:772'], gained 12 ['T:21', 'T:29', 'T:64', 'T:73', 'T:114', 'T:127']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.100.sound: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 68, 'stopped: exhausted rounds': 4}
+    microseconds: median 22, 95% 7176, 99% 18403, most 76221, all 1397590
+    divisors: median 0, 95% 100, 99% 100, most 100, all 36543
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38650
+    archive: median 0, 95% 59, 99% 86, most 156, all 17982 | facts at the limit: 328 | of these a fact pushed out: 256
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 6 ['T:34', 'T:209', 'T:420', 'T:513', 'T:751', 'T:771']
+    against append: excluded: lost 0 [], gained 2 ['T:165', 'T:917']; point: lost 3 ['T:270', 'T:604', 'T:772'], gained 65 ['T:21', 'T:29', 'T:42', 'T:64', 'T:73', 'T:109']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.1000.never: {'excluded': 574, 'point': 356, 'stopped: exhausted closed': 68, 'stopped: exhausted rounds': 2}
+    microseconds: median 22, 95% 7663, 99% 12560, most 23676, all 2017589
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 387000
+    steps: median 2, 95% 175, 99% 362, most 690, all 35433
+    archive: median 0, 95% 28, 99% 63, most 147, all 5455 | facts at the limit: 3 | of these a fact pushed out: 3
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 7 ['T:34', 'T:209', 'T:420', 'T:513', 'T:565', 'T:751'], gained 12 ['T:117', 'T:127', 'T:147', 'T:379', 'T:392', 'T:520']
+    against append: excluded: lost 0 [], gained 1 ['T:165']; point: lost 6 ['T:34', 'T:209', 'T:270', 'T:366', 'T:604', 'T:772'], gained 12 ['T:21', 'T:29', 'T:64', 'T:73', 'T:114', 'T:127']
+  dominance.30.1000.sound: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 68, 'stopped: exhausted rounds': 4}
+    microseconds: median 22, 95% 12204, 99% 23795, most 81665, all 2929295
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 359643
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38637
+    archive: median 0, 95% 59, 99% 86, most 232, all 18174 | facts at the limit: 330 | of these a fact pushed out: 259
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 6 ['T:34', 'T:209', 'T:420', 'T:513', 'T:751', 'T:771']
+    against append: excluded: lost 0 [], gained 2 ['T:165', 'T:917']; point: lost 3 ['T:270', 'T:604', 'T:772'], gained 65 ['T:21', 'T:29', 'T:42', 'T:64', 'T:73', 'T:109']
+  dominance.30.100.copied: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: skipped closed': 56, 'stopped: skipped facts': 12, 'stopped: skipped rounds': 4}
+    microseconds: median 22, 95% 6911, 99% 18118, most 76593, all 1302075
+    divisors: median 0, 95% 52, 99% 100, most 100, all 18451
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38622
+    archive: median 0, 95% 58, 99% 87, most 156, all 17973 | facts at the limit: 328 | of these a fact pushed out: 256
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 6 ['T:34', 'T:209', 'T:420', 'T:513', 'T:751', 'T:771']
+    against 1000: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.1000.copied: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: skipped closed': 56, 'stopped: skipped facts': 12, 'stopped: skipped rounds': 4}
+    microseconds: median 21, 95% 6727, 99% 17986, most 73486, all 1300132
+    divisors: median 0, 95% 52, 99% 1000, most 1000, all 45006
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38629
+    archive: median 0, 95% 58, 99% 87, most 232, all 18139 | facts at the limit: 330 | of these a fact pushed out: 258
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 6 ['T:34', 'T:209', 'T:420', 'T:513', 'T:751', 'T:771']
+  dominance.30.50+50.never: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 68, 'stopped: exhausted rounds': 4}
+    microseconds: median 21, 95% 7107, 99% 18344, most 75796, all 1382786
+    divisors: median 0, 95% 100, 99% 100, most 100, all 37100
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38659
+    archive: median 0, 95% 59, 99% 86, most 137, all 17979 | facts at the limit: 328 | of these a fact pushed out: 256
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 6 ['T:34', 'T:209', 'T:420', 'T:513', 'T:751', 'T:771']
+  dominance.30.50+50.sound: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 68, 'stopped: exhausted rounds': 4}
+    microseconds: median 23, 95% 7743, 99% 18376, most 103035, all 1465286
+    divisors: median 0, 95% 77, 99% 80, most 100, all 27676
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38659
+    archive: median 0, 95% 59, 99% 86, most 137, all 17979 | facts at the limit: 328 | of these a fact pushed out: 256
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  dominance.30.500+500.never: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 68, 'stopped: exhausted rounds': 4}
+    microseconds: median 21, 95% 11323, 99% 20947, most 80177, all 2650691
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 370500
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38651
+    archive: median 0, 95% 59, 99% 86, most 232, all 18158 | facts at the limit: 330 | of these a fact pushed out: 258
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 10 ['T:127', 'T:147', 'T:379', 'T:392', 'T:520', 'T:618'], gained 6 ['T:34', 'T:209', 'T:420', 'T:513', 'T:751', 'T:771']
+  dominance.30.500+500.sound: {'excluded': 574, 'point': 352, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 68, 'stopped: exhausted rounds': 4}
+    microseconds: median 22, 95% 9586, 99% 20854, most 80333, all 2139756
+    divisors: median 0, 95% 527, 99% 529, most 1000, all 190093
+    steps: median 2, 95% 190, 99% 411, most 1652, all 38651
+    archive: median 0, 95% 59, 99% 86, most 232, all 18158 | facts at the limit: 330 | of these a fact pushed out: 258
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:565'], gained 2 ['T:117', 'T:776']
+    against never stopping early: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+    against one allowance: excluded: lost 0 [], gained 0 []; point: lost 0 [], gained 0 []
+  both.30.1000.sound: {'excluded': 574, 'point': 379, 'stopped: exhausted closed': 2, 'stopped: exhausted facts': 41, 'stopped: exhausted rounds': 4}
+    microseconds: median 24, 95% 19870, 99% 28487, most 42295, all 4610574
+    divisors: median 0, 95% 1000, 99% 1000, most 1000, all 359643
+    steps: median 2, 95% 266, 99% 444, most 835, all 47500
+    archive: median 0, 95% 520, 99% 598, most 698, all 120747 | facts at the limit: 330 | of these a fact pushed out: 323
+    against no limit: excluded: lost 0 [], gained 0 []; point: lost 1 ['T:880'], gained 29 ['T:72', 'T:78', 'T:110', 'T:117', 'T:119', 'T:127']
+
+find_whole held on 453675 runs with enough divisors, and find_early on 478634 pairs
+
+== the four reported points: the replies for each number of divisors and simplex steps (. no answer, P a point)
+  T:231 append never: 0: ....., 30: ....., 100: ....., 300: ...PP, 1000: ...PP
+    with 1000 and 2000: point | rounds 5 | steps 1189 | divisors 538 | state 51,51,76,44,0,0
+  T:231 append sound: 0: ....., 30: ....., 100: ....., 300: ...PP, 1000: ...PP
+    with 1000 and 2000: point | rounds 5 | steps 1189 | divisors 538 | state 51,51,76,44,0,0
+  T:231 dominance never: 0: ....., 30: ....., 100: ....., 300: ....., 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 5 | steps 1249 | divisors 632 | state 42,43,76,44,9,0
+  T:231 dominance sound: 0: ....., 30: ....., 100: ....., 300: ....., 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 5 | steps 1249 | divisors 632 | state 42,43,76,44,9,0
+  T:52 append never: 0: ....., 30: ....., 100: ....., 300: PPPPP, 1000: PPPPP
+    with 1000 and 2000: point | rounds 3 | steps 205 | divisors 326 | state 42,42,58,35,0,0
+  T:52 append sound: 0: ....., 30: ....., 100: ....., 300: PPPPP, 1000: PPPPP
+    with 1000 and 2000: point | rounds 3 | steps 205 | divisors 326 | state 42,42,58,35,0,0
+  T:52 dominance never: 0: ....., 30: ....., 100: ....., 300: PPPPP, 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 3 | steps 409 | divisors 406 | state 33,33,58,35,9,0
+  T:52 dominance sound: 0: ....., 30: ....., 100: ....., 300: PPPPP, 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 3 | steps 409 | divisors 406 | state 33,33,58,35,9,0
+  T:603 append never: 0: ..PPP, 30: ..PPP, 100: ..PPP, 300: ..PPP, 1000: ..PPP
+    with 1000 and 2000: point | rounds 4 | steps 645 | divisors 338 | state 51,51,80,45,0,0
+  T:603 append sound: 0: ..PPP, 30: ..PPP, 100: ..PPP, 300: ..PPP, 1000: ..PPP
+    with 1000 and 2000: point | rounds 4 | steps 645 | divisors 338 | state 51,51,80,45,0,0
+  T:603 dominance never: 0: ....., 30: ....., 100: ....., 300: ....., 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 4 | steps 1039 | divisors 402 | state 41,41,80,45,10,0
+  T:603 dominance sound: 0: ....., 30: ....., 100: ....., 300: ....., 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 4 | steps 1039 | divisors 402 | state 41,41,80,45,10,0
+  T:923 append never: 0: ....., 30: ....., 100: ....., 300: PPPPP, 1000: PPPPP
+    with 1000 and 2000: point | rounds 2 | steps 197 | divisors 176 | state 36,36,48,30,0,0
+  T:923 append sound: 0: ....., 30: ....., 100: ....., 300: PPPPP, 1000: PPPPP
+    with 1000 and 2000: point | rounds 2 | steps 197 | divisors 176 | state 36,36,48,30,0,0
+  T:923 dominance never: 0: ....., 30: ....., 100: ....., 300: ....., 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 2 | steps 335 | divisors 247 | state 28,28,48,30,8,0
+  T:923 dominance sound: 0: ....., 30: ....., 100: ....., 300: ....., 1000: .....
+    with 1000 and 2000: stopped: closed | rounds 2 | steps 335 | divisors 247 | state 28,28,48,30,8,0

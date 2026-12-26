@@ -35,6 +35,11 @@ ok      exit 1 and 1, 1 and 1 findings  core reaches a module that declares it
 ok      exit 1 and 1, 2 and 2 findings  core declares two primitives in a private module, and on the keyword's line
 ok      exit 1 and 1, 1 and 1 findings  core binds a builtin in a pragma over three lines
 ok      exit 0 and 0, 0 and 0 findings  twin: the words in comments and a string
+ok      exit 1 and 1, 1 and 1 findings  core writes a number without importing its type, after a module that does
+ok      exit 1 and 1, 1 and 1 findings  a module below two roots does
+ok      exit 1 and 1, 1 and 1 findings  support does
+ok      exit 2 and 2, 0 and 0 findings  a number whose type nobody has imported yet
+ok      exit 0 and 0, 0 and 0 findings  twin: the module reaches the type through another import
 ok      exit 1 and 1, 1 and 1 findings  support declares primForce itself
 ok      exit 1 and 1, 1 and 1 findings  core binds a builtin itself
 ok      exit 0 and 0, 0 and 0 findings  twin: the same function without the binding
@@ -42,4 +47,4 @@ ok      exit 1 and 1, 1 and 1 findings  the two programs declared core
 ok      exit 1 and 1, 1 and 1 findings  core reaches CA10F.Program
 ok      exit 1 and 1, 1 and 1 findings  core reaches CA10J.Program
 ok      exit 0 and 0, 0 and 0 findings  twin: core reaches the search that the programs measure
-44 of 44 as expected: the same exit code, findings, reasons and result file, or each its own exit code where that is said
+49 of 49 as expected: the same exit code, findings, reasons and result file, or each its own exit code where that is said

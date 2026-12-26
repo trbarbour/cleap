@@ -1,0 +1,10 @@
+# Step CA22P. ../gate.py explains the kinds.
+driver	ca22p/Main.agda	--cubical-compatible	prints what CA22P.Program says of each line, for the comparison, the counts and the times
+library	ca22p/ca22p.agda-lib	name: cleap-agda-ca22p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22P/Client.agda	--safe --cubical-compatible
+core-root	clients/CA22P/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA22P/Program.agda	--safe --cubical-compatible	answers requests for a page with the fee client, its strict control, CA20M's client, the reference and the plain search; what ca22p/run.py compares, counts and times when compiled
+core-root	clients/CA22P/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA22P/OrderOfChange.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22P/PageWithoutFee.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22P/PaidPerUse.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

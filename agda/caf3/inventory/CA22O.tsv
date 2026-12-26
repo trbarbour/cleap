@@ -1,0 +1,11 @@
+# Step CA22O. ../gate.py explains the kinds.
+driver	ca22o/Main.agda	--cubical-compatible	CA22O.Program as a program; what ca22o/run.py compares, counts and measures
+library	ca22o/ca22o.agda-lib	name: cleap-agda-ca22o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22O/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA22O/Program.agda	--safe --cubical-compatible	answers requests with CA20F as landed, with one report and any choice of the two indexes, and with a report for each part; what ca22o/run.py compares, counts and measures when compiled
+core-root	clients/CA22O/Right.agda	--safe --cubical-compatible
+core-root	clients/CA22O/Search.agda	--safe --cubical-compatible
+core-root	clients/CA22O/SearchRight.agda	--safe --cubical-compatible
+core-root	clients/CA22O/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA22O/OtherIndex.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22O/SameKnowledge.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

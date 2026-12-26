@@ -1,0 +1,761 @@
+SPOIL	client	Bridge.M2Client.between(3, 1) any	other request	refused
+SPOIL	client	Bridge.M2Client.between(3, 1) 2	other request	refused
+SPOIL	client	Bridge.M2Client.between(1, 3) 4	other request	refused
+SPOIL	client	Bridge.A4Tests.cs(0) any	other request	refused
+SPOIL	client	Bridge.M10Client.grow() any	other request	refused
+SPOIL	client	Bridge.M10Client.later(1) any	other request	refused
+SPOIL	client	Bridge.M11Client.doubled(5) any	other request	refused
+SPOIL	client	Bridge.M12Client.gapSum() any	other request	refused
+SPOIL	client	Bridge.M13Client.control() any	other request	refused
+SPOIL	client	Bridge.M15Client.pinnedCap() 5	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(2) 4	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(4) any	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(3) 2	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(3) 4	other request	refused
+SPOIL	client	Bridge.M2Client.between(1, 3) 0	other request	refused
+SPOIL	client	Bridge.M2Client.between(2, 2) 1	other request	refused
+SPOIL	client	Bridge.M2Client.between(2, 2) 3	other request	refused
+SPOIL	client	Bridge.M2Client.between'(3, 1) any	other request	refused
+SPOIL	client	Bridge.M2Client.between'(1, 3) 4	other request	refused
+SPOIL	client	Bridge.M2Client.between'(2, 2) 1	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(0, 3) 0	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(1, 3) 5	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(3, 1) any	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(3, 1) 2	other request	refused
+SPOIL	client	Bridge.M3Client.shifted'(0, 3) 0	other request	refused
+SPOIL	client	Bridge.M3Client.shifted'(1, 3) 5	other request	refused
+SPOIL	client	Bridge.M3Client.shifted'(3, 1) any	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) 2	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) 4	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(0, 3) 5	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(1, 3) 0	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) 0	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) 5	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(3, 1) 0	other request	refused
+SPOIL	client	Bridge.M3Client.shifted(3, 1) 5	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 1	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 2	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 7	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(4, 2) any	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(3, 3) 2	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(3, 3) 5	other request	refused
+SPOIL	client	Bridge.M4Client.plusLo(3, 3) 7	other request	refused
+SPOIL	client	Bridge.M4Tests.plusLoR(2, 4) 2	other request	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) 3	other request	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 0	other request	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 3	other request	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 1	other request	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 2	other request	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 3	other request	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 7	other request	refused
+SPOIL	client	Bridge.M5Tests.sum2U(3, 2) any	other request	refused
+SPOIL	client	Bridge.M5Tests.dbl(2) 3	other request	refused
+SPOIL	client	Bridge.M5Tests.sumSS(2) 1	other request	refused
+SPOIL	client	Bridge.M5Tests.sumSS(2) 5	other request	refused
+SPOIL	client	Bridge.M6Client.capped(2, 4) 5	other request	refused
+SPOIL	client	Bridge.M6Client.upTo(2) 3	other request	refused
+SPOIL	client	Bridge.M6Client.coins(12) 7	other request	refused
+SPOIL	client	Bridge.M6Client.parity(10) 3	other request	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 3) 5	other request	refused
+SPOIL	client	Bridge.M7Max.exchanged(3, 9) 5	other request	refused
+SPOIL	client	Bridge.M7Max.oneList(3, 9) 5	other request	refused
+SPOIL	client	Bridge.M7Max.once(1) 3	other request	refused
+SPOIL	client	Bridge.M7Client.twice(3, 9) 4	other request	refused
+SPOIL	client	Bridge.M7Client.twice(0, 9) 5	other request	refused
+SPOIL	client	Bridge.M7Client.odd(0) 4	other request	refused
+SPOIL	client	Bridge.M7Client.odd(0) 0	other request	refused
+SPOIL	client	Bridge.M7Client.twiceBeside(2) 4	other request	refused
+SPOIL	client	Bridge.M7Client.capped(2, 3) any	other request	refused
+SPOIL	client	Bridge.M7Client.climb(0) any	other request	refused
+SPOIL	client	Bridge.M7Client.parity(0) any	other request	refused
+SPOIL	client	Bridge.M7Client.twiceBeside(2) 7	other request	refused
+SPOIL	client	Bridge.M8Client.sides(3, 2) any	other request	refused
+SPOIL	client	Bridge.M8Client.unreadSide(3, 2) any	other request	refused
+SPOIL	client	Bridge.M8Client.chain(5, 3) any	other request	refused
+SPOIL	client	Bridge.M8Client.tail() any	other request	refused
+SPOIL	client	Bridge.M8Client.shared(5, 1) any	other request	refused
+SPOIL	client	Bridge.M8Client.sides(3, 2) 1	other request	refused
+SPOIL	client	Bridge.M8Client.readTwice(4) any	other request	refused
+SPOIL	client	Bridge.M7Client.climb(0) 3	other request	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 1) any	other request	refused
+SPOIL	client	Bridge.M9Client.nested(2, 1) any	other request	refused
+SPOIL	client	Bridge.M9Client.evens(1) any	other request	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 7) 2	other request	refused
+SPOIL	client	Bridge.M9Client.evens(6) any	other request	refused
+SPOIL	client	Bridge.M9Client.chase() any	other request	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 2	other request	refused
+SPOIL	client	Bridge.M9Client.upTo() 2	other request	refused
+SPOIL	client	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	other request	refused
+SPOIL	client	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(⊥) any	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(⊥) 0	other request	refused
+SPOIL	client	Bridge.M1Client.bounded(4) 4	other request	refused
+SPOIL	client	Bridge.R4Tests.twoPub(3, 1) any	other request	refused
+SPOIL	client	Bridge.R4Tests.mutLo(1, 3) 2	other request	refused
+SPOIL	client	Bridge.R4Tests.mutLo(3, 1) 3	other request	refused
+SPOIL	client	Bridge.R4Tests.mutLo(3, 1) 2	other request	refused
+SPOIL	client	Bridge.M19Client.equation() any	other request	refused
+SPOIL	client	Bridge.M19Client.raised() any	other request	refused
+SPOIL	client	Bridge.M19Client.raised() 0	other request	refused
+SPOIL	client	Bridge.M2Client.between(1, 3) any	skipped	refused
+SPOIL	client	Bridge.M2Client.between(1, 3) any	twice	refused
+SPOIL	client	Bridge.M2Client.between(1, 3) any	empty	refused
+SPOIL	client	Bridge.A4Tests.cs(1) any	skipped	refused
+SPOIL	client	Bridge.A4Tests.cs(1) any	twice	refused
+SPOIL	client	Bridge.A4Tests.cs(1) any	empty	refused
+SPOIL	client	Bridge.A4Tests.three(0) any	skipped	refused
+SPOIL	client	Bridge.A4Tests.three(0) any	twice	refused
+SPOIL	client	Bridge.A4Tests.three(0) any	empty	refused
+SPOIL	client	Bridge.A5Tests.threeRows(0) any	skipped	refused
+SPOIL	client	Bridge.A5Tests.threeRows(0) any	twice	refused
+SPOIL	client	Bridge.A5Tests.threeRows(0) any	empty	refused
+SPOIL	client	Bridge.A5Tests.twoSat(0) any	skipped	refused
+SPOIL	client	Bridge.A5Tests.twoSat(0) any	twice	refused
+SPOIL	client	Bridge.A5Tests.twoSat(0) any	empty	refused
+SPOIL	client	Bridge.A5Tests.twoSat(0) any	exchanged	refused
+SPOIL	client	Bridge.A5Tests.twoSat(0) any	divisor	refused
+SPOIL	client	Bridge.A5Tests.cutLess(0) any	skipped	refused
+SPOIL	client	Bridge.A5Tests.cutLess(0) any	twice	refused
+SPOIL	client	Bridge.A5Tests.cutLess(0) any	empty	refused
+SPOIL	client	Bridge.M13Client.round3() any	skipped	refused
+SPOIL	client	Bridge.M13Client.round3() any	twice	refused
+SPOIL	client	Bridge.M13Client.round3() any	empty	refused
+SPOIL	client	Bridge.M13Client.round3() any	exchanged	refused
+SPOIL	client	Bridge.M13Client.round3() any	wrong way	refused
+SPOIL	client	Bridge.M13Client.round3() any	early	refused
+SPOIL	client	Bridge.M13Client.pinned() 1	skipped	refused
+SPOIL	client	Bridge.M13Client.pinned() 1	twice	refused
+SPOIL	client	Bridge.M13Client.pinned() 1	empty	refused
+SPOIL	client	Bridge.M13Client.pinned() 1	exchanged	refused
+SPOIL	client	Bridge.M13Client.pinned() 1	divisor	refused
+SPOIL	client	Bridge.M13Client.pinned() 1	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(64, 100, 100) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(64, 100, 100) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(64, 100, 100) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(64, 100, 100) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(64, 100, 100) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 200) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 200) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 200) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 200) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 200) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(100, 200, 10) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(100, 200, 10) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(100, 200, 10) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(100, 200, 10) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(100, 200, 10) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(100, 60, 60) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(100, 60, 60) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(100, 60, 60) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(100, 60, 60) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(100, 60, 60) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(1000, 499, 499) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(1000, 499, 499) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(1000, 499, 499) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(1000, 499, 499) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(1000, 499, 499) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 10) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 10) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 10) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 10) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(100, 10, 10) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 60	skipped	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 60	twice	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 60	empty	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 60	exchanged	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 60	wrong way	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 49	skipped	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 49	twice	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 49	empty	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 49	exchanged	refused
+SPOIL	client	Bridge.M9Client.under(100, 200) 49	wrong way	refused
+SPOIL	client	Bridge.M11Client.doubled(4) any	skipped	refused
+SPOIL	client	Bridge.M11Client.doubled(4) any	twice	refused
+SPOIL	client	Bridge.M11Client.doubled(4) any	empty	refused
+SPOIL	client	Bridge.M11Client.doubled(4) any	exchanged	refused
+SPOIL	client	Bridge.M11Client.doubled(4) any	wrong way	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) any	skipped	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) any	twice	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) any	empty	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) any	exchanged	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) any	wrong way	refused
+SPOIL	client	Bridge.M11Client.three(4, 1) any	skipped	refused
+SPOIL	client	Bridge.M11Client.three(4, 1) any	twice	refused
+SPOIL	client	Bridge.M11Client.three(4, 1) any	empty	refused
+SPOIL	client	Bridge.M11Client.three(4, 1) any	exchanged	refused
+SPOIL	client	Bridge.M11Client.three(4, 1) any	wrong way	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) any	skipped	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) any	twice	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) any	empty	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) any	exchanged	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) any	wrong way	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) 2	skipped	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) 2	twice	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) 2	empty	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) 2	exchanged	refused
+SPOIL	client	Bridge.M11Client.three(3, 1) 2	wrong way	refused
+SPOIL	client	Bridge.M10Client.later(0) any	skipped	refused
+SPOIL	client	Bridge.M10Client.later(0) any	twice	refused
+SPOIL	client	Bridge.M10Client.later(0) any	empty	refused
+SPOIL	client	Bridge.M10Client.later(0) any	exchanged	refused
+SPOIL	client	Bridge.M10Client.later(0) any	wrong way	refused
+SPOIL	client	Bridge.M12Client.crowded(30) 1	skipped	refused
+SPOIL	client	Bridge.M12Client.crowded(30) 1	twice	refused
+SPOIL	client	Bridge.M12Client.crowded(30) 1	empty	refused
+SPOIL	client	Bridge.M12Client.crowded(30) 1	exchanged	refused
+SPOIL	client	Bridge.M12Client.crowded(30) 1	wrong way	refused
+SPOIL	client	Bridge.M12Client.crowded(30) 1	early	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) 80	skipped	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) 80	twice	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) 80	empty	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) 80	exchanged	refused
+SPOIL	client	Bridge.M11Client.three(100, 40) 80	wrong way	refused
+SPOIL	client	Bridge.M12Client.crowded(30) any	skipped	refused
+SPOIL	client	Bridge.M12Client.crowded(30) any	twice	refused
+SPOIL	client	Bridge.M12Client.crowded(30) any	empty	refused
+SPOIL	client	Bridge.M12Client.crowded(30) any	exchanged	refused
+SPOIL	client	Bridge.M12Client.crowded(30) any	wrong way	refused
+SPOIL	client	Bridge.M12Client.crowded(30) any	early	refused
+SPOIL	client	Bridge.M11Client.three(100, 33) any	skipped	refused
+SPOIL	client	Bridge.M11Client.three(100, 33) any	twice	refused
+SPOIL	client	Bridge.M11Client.three(100, 33) any	empty	refused
+SPOIL	client	Bridge.M11Client.three(100, 33) any	exchanged	refused
+SPOIL	client	Bridge.M11Client.three(100, 33) any	wrong way	refused
+SPOIL	client	Bridge.M12Client.gap() any	skipped	refused
+SPOIL	client	Bridge.M12Client.gap() any	twice	refused
+SPOIL	client	Bridge.M12Client.gap() any	empty	refused
+SPOIL	client	Bridge.M12Client.gap() any	exchanged	refused
+SPOIL	client	Bridge.M12Client.gap() any	wrong way	refused
+SPOIL	client	Bridge.M12Client.gap() any	early	refused
+SPOIL	client	Bridge.M13Client.halves() any	skipped	refused
+SPOIL	client	Bridge.M13Client.halves() any	twice	refused
+SPOIL	client	Bridge.M13Client.halves() any	empty	refused
+SPOIL	client	Bridge.M13Client.halves() any	exchanged	refused
+SPOIL	client	Bridge.M13Client.halves() any	divisor	refused
+SPOIL	client	Bridge.M13Client.halves() any	wrong way	refused
+SPOIL	client	Bridge.M13Client.halves() any	early	refused
+SPOIL	client	Bridge.M13Client.pinned() 0	skipped	refused
+SPOIL	client	Bridge.M13Client.pinned() 0	twice	refused
+SPOIL	client	Bridge.M13Client.pinned() 0	empty	refused
+SPOIL	client	Bridge.M13Client.pinned() 0	exchanged	refused
+SPOIL	client	Bridge.M13Client.pinned() 0	divisor	refused
+SPOIL	client	Bridge.M13Client.pinned() 0	wrong way	refused
+SPOIL	client	Bridge.M15Client.pinnedOff() 1	skipped	refused
+SPOIL	client	Bridge.M15Client.pinnedOff() 1	twice	refused
+SPOIL	client	Bridge.M15Client.pinnedOff() 1	empty	refused
+SPOIL	client	Bridge.M15Client.pinnedOff() 1	exchanged	refused
+SPOIL	client	Bridge.M15Client.pinnedOff() 1	divisor	refused
+SPOIL	client	Bridge.M15Client.pinnedOff() 1	wrong way	refused
+SPOIL	client	Bridge.M15Client.chased() 1	skipped	refused
+SPOIL	client	Bridge.M15Client.chased() 1	twice	refused
+SPOIL	client	Bridge.M15Client.chased() 1	empty	refused
+SPOIL	client	Bridge.M15Client.chased() 1	exchanged	refused
+SPOIL	client	Bridge.M15Client.chased() 1	wrong way	refused
+SPOIL	client	Bridge.M15Client.pinned2() 1	skipped	refused
+SPOIL	client	Bridge.M15Client.pinned2() 1	twice	refused
+SPOIL	client	Bridge.M15Client.pinned2() 1	empty	refused
+SPOIL	client	Bridge.M15Client.pinned2() 1	exchanged	refused
+SPOIL	client	Bridge.M15Client.pinned2() 1	divisor	refused
+SPOIL	client	Bridge.M15Client.pinned2() 1	wrong way	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(1) 1	skipped	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(1) 1	twice	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(1) 1	empty	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(1) 1	exchanged	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(1) 1	divisor	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(1) 1	wrong way	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(2) 1	skipped	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(2) 1	twice	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(2) 1	empty	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(2) 1	exchanged	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(2) 1	divisor	refused
+SPOIL	client	Bridge.M15Client.pinnedBy(2) 1	wrong way	refused
+SPOIL	client	Bridge.M15Client.pinnedSum() 1	skipped	refused
+SPOIL	client	Bridge.M15Client.pinnedSum() 1	twice	refused
+SPOIL	client	Bridge.M15Client.pinnedSum() 1	empty	refused
+SPOIL	client	Bridge.M15Client.pinnedSum() 1	exchanged	refused
+SPOIL	client	Bridge.M15Client.pinnedSum() 1	divisor	refused
+SPOIL	client	Bridge.M15Client.pinnedSum() 1	wrong way	refused
+SPOIL	client	Bridge.M16Client.rounded() any	skipped	refused
+SPOIL	client	Bridge.M16Client.rounded() any	twice	refused
+SPOIL	client	Bridge.M16Client.rounded() any	empty	refused
+SPOIL	client	Bridge.M16Client.rounded() any	exchanged	refused
+SPOIL	client	Bridge.M16Client.rounded() any	divisor	refused
+SPOIL	client	Bridge.M16Client.rounded() any	wrong way	refused
+SPOIL	client	Bridge.M16Client.rounded() any	early	refused
+SPOIL	client	Bridge.M1Client.bounded(2) any	skipped	refused
+SPOIL	client	Bridge.M1Client.bounded(2) any	twice	refused
+SPOIL	client	Bridge.M1Client.bounded(2) any	empty	refused
+SPOIL	client	Bridge.M1Tests.nb(4) 4	skipped	refused
+SPOIL	client	Bridge.M1Tests.nb(4) 4	twice	refused
+SPOIL	client	Bridge.M1Tests.nb(4) 4	empty	refused
+SPOIL	client	Bridge.M21Client.priced(2, 3) 3	skipped	refused
+SPOIL	client	Bridge.M21Client.priced(2, 3) 3	twice	refused
+SPOIL	client	Bridge.M21Client.priced(2, 3) 3	empty	refused
+SPOIL	client	Bridge.M21Client.priced(2, 3) 3	exchanged	refused
+SPOIL	client	Bridge.M21Client.priced(2, 3) 3	divisor	refused
+SPOIL	client	Bridge.M21Client.priced(2, 3) 3	wrong way	refused
+SPOIL	client	Bridge.M25Client.halves(7) 0	skipped	refused
+SPOIL	client	Bridge.M25Client.halves(7) 0	twice	refused
+SPOIL	client	Bridge.M25Client.halves(7) 0	empty	refused
+SPOIL	client	Bridge.M25Client.halves(7) 0	exchanged	refused
+SPOIL	client	Bridge.M25Client.halves(7) 0	divisor	refused
+SPOIL	client	Bridge.M25Client.halves(7) 0	wrong way	refused
+SPOIL	client	Bridge.M2Client.between(2, 2) any	skipped	refused
+SPOIL	client	Bridge.M2Client.between(2, 2) any	twice	refused
+SPOIL	client	Bridge.M2Client.between(2, 2) any	empty	refused
+SPOIL	client	Bridge.M3Client.shifted(0, 3) any	skipped	refused
+SPOIL	client	Bridge.M3Client.shifted(0, 3) any	twice	refused
+SPOIL	client	Bridge.M3Client.shifted(0, 3) any	empty	refused
+SPOIL	client	Bridge.M3Client.shifted(1, 3) any	skipped	refused
+SPOIL	client	Bridge.M3Client.shifted(1, 3) any	twice	refused
+SPOIL	client	Bridge.M3Client.shifted(1, 3) any	empty	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) any	skipped	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) any	twice	refused
+SPOIL	client	Bridge.M3Client.shifted(2, 2) any	empty	refused
+SPOIL	client	Bridge.M3Client.shifted'(1, 3) any	skipped	refused
+SPOIL	client	Bridge.M3Client.shifted'(1, 3) any	twice	refused
+SPOIL	client	Bridge.M3Client.shifted'(1, 3) any	empty	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) any	skipped	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) any	twice	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) any	empty	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 4	skipped	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 4	twice	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 4	empty	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 6	skipped	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 6	twice	refused
+SPOIL	client	Bridge.M4Client.plusLo(2, 4) 6	empty	refused
+SPOIL	client	Bridge.M4Client.plusLo(3, 3) any	skipped	refused
+SPOIL	client	Bridge.M4Client.plusLo(3, 3) any	twice	refused
+SPOIL	client	Bridge.M4Client.plusLo(3, 3) any	empty	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) any	skipped	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) any	twice	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) any	empty	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) 2	skipped	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) 2	twice	refused
+SPOIL	client	Bridge.M4Tests.retLo(2, 4) 2	empty	refused
+SPOIL	client	Bridge.M4Tests.maxLo(2, 4) 1	skipped	refused
+SPOIL	client	Bridge.M4Tests.maxLo(2, 4) 1	twice	refused
+SPOIL	client	Bridge.M4Tests.maxLo(2, 4) 1	empty	refused
+SPOIL	client	Bridge.M5Client.sum2(2) any	skipped	refused
+SPOIL	client	Bridge.M5Client.sum2(2) any	twice	refused
+SPOIL	client	Bridge.M5Client.sum2(2) any	empty	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 4	skipped	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 4	twice	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 4	empty	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 5	skipped	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 5	twice	refused
+SPOIL	client	Bridge.M5Client.sum2(2) 5	empty	refused
+SPOIL	client	Bridge.M5Client.sum2(0) any	skipped	refused
+SPOIL	client	Bridge.M5Client.sum2(0) any	twice	refused
+SPOIL	client	Bridge.M5Client.sum2(0) any	empty	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) any	skipped	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) any	twice	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) any	empty	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) any	exchanged	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) any	divisor	refused
+SPOIL	client	Bridge.M5Tests.two2(1, 3, 5) any	skipped	refused
+SPOIL	client	Bridge.M5Tests.two2(1, 3, 5) any	twice	refused
+SPOIL	client	Bridge.M5Tests.two2(1, 3, 5) any	empty	refused
+SPOIL	client	Bridge.M5Tests.two2(3, 1, 5) any	skipped	refused
+SPOIL	client	Bridge.M5Tests.two2(3, 1, 5) any	twice	refused
+SPOIL	client	Bridge.M5Tests.two2(3, 1, 5) any	empty	refused
+SPOIL	client	Bridge.M5Tests.two2(2, 2, 5) any	skipped	refused
+SPOIL	client	Bridge.M5Tests.two2(2, 2, 5) any	twice	refused
+SPOIL	client	Bridge.M5Tests.two2(2, 2, 5) any	empty	refused
+SPOIL	client	Bridge.M5Tests.rel2(2) 5	skipped	refused
+SPOIL	client	Bridge.M5Tests.rel2(2) 5	twice	refused
+SPOIL	client	Bridge.M5Tests.rel2(2) 5	empty	refused
+SPOIL	client	Bridge.M6Client.capped(2, 5) 5	skipped	refused
+SPOIL	client	Bridge.M6Client.capped(2, 5) 5	twice	refused
+SPOIL	client	Bridge.M6Client.capped(2, 5) 5	empty	refused
+SPOIL	client	Bridge.M6Client.capped(2, 4) 4	skipped	refused
+SPOIL	client	Bridge.M6Client.capped(2, 4) 4	twice	refused
+SPOIL	client	Bridge.M6Client.capped(2, 4) 4	empty	refused
+SPOIL	client	Bridge.M6Client.upTo(2) 5	skipped	refused
+SPOIL	client	Bridge.M6Client.upTo(2) 5	twice	refused
+SPOIL	client	Bridge.M6Client.upTo(2) 5	empty	refused
+SPOIL	client	Bridge.M6Client.downTo(10) 3	skipped	refused
+SPOIL	client	Bridge.M6Client.downTo(10) 3	twice	refused
+SPOIL	client	Bridge.M6Client.downTo(10) 3	empty	refused
+SPOIL	client	Bridge.M6Client.coins(12) 5	skipped	refused
+SPOIL	client	Bridge.M6Client.coins(12) 5	twice	refused
+SPOIL	client	Bridge.M6Client.coins(12) 5	empty	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 6	skipped	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 6	twice	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 6	empty	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 6	exchanged	refused
+SPOIL	client	Bridge.M5Tests.sum2U(2, 3) 6	divisor	refused
+SPOIL	client	Bridge.M6Tests.twiceOnce(2) 5	skipped	refused
+SPOIL	client	Bridge.M6Tests.twiceOnce(2) 5	twice	refused
+SPOIL	client	Bridge.M6Tests.twiceOnce(2) 5	empty	refused
+SPOIL	client	Bridge.M7Max.maxF(9, 3) 5	skipped	refused
+SPOIL	client	Bridge.M7Max.maxF(9, 3) 5	twice	refused
+SPOIL	client	Bridge.M7Max.maxF(9, 3) 5	empty	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 9) 5	skipped	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 9) 5	twice	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 9) 5	empty	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 3) any	skipped	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 3) any	twice	refused
+SPOIL	client	Bridge.M7Max.maxF(3, 3) any	empty	refused
+SPOIL	client	Bridge.M7Max.exchanged(9, 9) 5	skipped	refused
+SPOIL	client	Bridge.M7Max.exchanged(9, 9) 5	twice	refused
+SPOIL	client	Bridge.M7Max.exchanged(9, 9) 5	empty	refused
+SPOIL	client	Bridge.M7Max.oneList(9, 9) 5	skipped	refused
+SPOIL	client	Bridge.M7Max.oneList(9, 9) 5	twice	refused
+SPOIL	client	Bridge.M7Max.oneList(9, 9) 5	empty	refused
+SPOIL	client	Bridge.M7Max.twiceChosen(1) 3	skipped	refused
+SPOIL	client	Bridge.M7Max.twiceChosen(1) 3	twice	refused
+SPOIL	client	Bridge.M7Max.twiceChosen(1) 3	empty	refused
+SPOIL	client	Bridge.M7Client.capped(2, 4) any	skipped	refused
+SPOIL	client	Bridge.M7Client.capped(2, 4) any	twice	refused
+SPOIL	client	Bridge.M7Client.capped(2, 4) any	empty	refused
+SPOIL	client	Bridge.M7Client.capped(2, 4) any	exchanged	refused
+SPOIL	client	Bridge.M7Client.capped(2, 4) any	wrong way	refused
+SPOIL	client	Bridge.M7Client.ordered(3, 1) any	skipped	refused
+SPOIL	client	Bridge.M7Client.ordered(3, 1) any	twice	refused
+SPOIL	client	Bridge.M7Client.ordered(3, 1) any	empty	refused
+SPOIL	client	Bridge.M7Client.ordered(3, 1) any	exchanged	refused
+SPOIL	client	Bridge.M7Client.ordered(3, 1) any	wrong way	refused
+SPOIL	client	Bridge.M7Client.ordered(1, 3) any	skipped	refused
+SPOIL	client	Bridge.M7Client.ordered(1, 3) any	twice	refused
+SPOIL	client	Bridge.M7Client.ordered(1, 3) any	empty	refused
+SPOIL	client	Bridge.M7Client.ordered(1, 3) any	exchanged	refused
+SPOIL	client	Bridge.M7Client.ordered(1, 3) any	wrong way	refused
+SPOIL	client	Bridge.M7Client.together(5) any	skipped	refused
+SPOIL	client	Bridge.M7Client.together(5) any	twice	refused
+SPOIL	client	Bridge.M7Client.together(5) any	empty	refused
+SPOIL	client	Bridge.M7Client.together(5) any	exchanged	refused
+SPOIL	client	Bridge.M7Client.together(5) any	wrong way	refused
+SPOIL	client	Bridge.M7Client.together(5) any	early	refused
+SPOIL	client	Bridge.M7Client.together(0) any	skipped	refused
+SPOIL	client	Bridge.M7Client.together(0) any	twice	refused
+SPOIL	client	Bridge.M7Client.together(0) any	empty	refused
+SPOIL	client	Bridge.M7Client.together(0) any	exchanged	refused
+SPOIL	client	Bridge.M7Client.together(0) any	wrong way	refused
+SPOIL	client	Bridge.M7Client.twice(0, 9) 4	skipped	refused
+SPOIL	client	Bridge.M7Client.twice(0, 9) 4	twice	refused
+SPOIL	client	Bridge.M7Client.twice(0, 9) 4	empty	refused
+SPOIL	client	Bridge.M7Client.odd(0) 5	skipped	refused
+SPOIL	client	Bridge.M7Client.odd(0) 5	twice	refused
+SPOIL	client	Bridge.M7Client.odd(0) 5	empty	refused
+SPOIL	client	Bridge.M7Client.twiceBeside(1) 4	skipped	refused
+SPOIL	client	Bridge.M7Client.twiceBeside(1) 4	twice	refused
+SPOIL	client	Bridge.M7Client.twiceBeside(1) 4	empty	refused
+SPOIL	client	Bridge.M8Client.sides(2, 3) any	skipped	refused
+SPOIL	client	Bridge.M8Client.sides(2, 3) any	twice	refused
+SPOIL	client	Bridge.M8Client.sides(2, 3) any	empty	refused
+SPOIL	client	Bridge.M8Client.sides(2, 3) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.sides(2, 3) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.sidesBare(3, 2) any	skipped	refused
+SPOIL	client	Bridge.M8Client.sidesBare(3, 2) any	twice	refused
+SPOIL	client	Bridge.M8Client.sidesBare(3, 2) any	empty	refused
+SPOIL	client	Bridge.M8Client.sidesBare(3, 2) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.sidesBare(3, 2) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.level(2) any	skipped	refused
+SPOIL	client	Bridge.M8Client.level(2) any	twice	refused
+SPOIL	client	Bridge.M8Client.level(2) any	empty	refused
+SPOIL	client	Bridge.M8Client.level(2) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.level(2) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.chain(3, 5) any	skipped	refused
+SPOIL	client	Bridge.M8Client.chain(3, 5) any	twice	refused
+SPOIL	client	Bridge.M8Client.chain(3, 5) any	empty	refused
+SPOIL	client	Bridge.M8Client.chain(3, 5) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.chain(3, 5) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.shared(2, 1) any	skipped	refused
+SPOIL	client	Bridge.M8Client.shared(2, 1) any	twice	refused
+SPOIL	client	Bridge.M8Client.shared(2, 1) any	empty	refused
+SPOIL	client	Bridge.M8Client.shared(2, 1) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.shared(2, 1) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.shared(2, 1) any	early	refused
+SPOIL	client	Bridge.M8Client.sharedTwice(3, 2) any	skipped	refused
+SPOIL	client	Bridge.M8Client.sharedTwice(3, 2) any	twice	refused
+SPOIL	client	Bridge.M8Client.sharedTwice(3, 2) any	empty	refused
+SPOIL	client	Bridge.M8Client.sharedTwice(3, 2) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.sharedTwice(3, 2) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.sharedTwice(3, 2) any	early	refused
+SPOIL	client	Bridge.M8Client.shared(100, 10) any	skipped	refused
+SPOIL	client	Bridge.M8Client.shared(100, 10) any	twice	refused
+SPOIL	client	Bridge.M8Client.shared(100, 10) any	empty	refused
+SPOIL	client	Bridge.M8Client.shared(100, 10) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.shared(100, 10) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.threeUp(1) any	skipped	refused
+SPOIL	client	Bridge.M8Client.threeUp(1) any	twice	refused
+SPOIL	client	Bridge.M8Client.threeUp(1) any	empty	refused
+SPOIL	client	Bridge.M8Client.threeUp(1) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.threeUp(1) any	wrong way	refused
+SPOIL	client	Bridge.M8Client.shared(100, 90) any	skipped	refused
+SPOIL	client	Bridge.M8Client.shared(100, 90) any	twice	refused
+SPOIL	client	Bridge.M8Client.shared(100, 90) any	empty	refused
+SPOIL	client	Bridge.M8Client.shared(100, 90) any	exchanged	refused
+SPOIL	client	Bridge.M8Client.shared(100, 90) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 4) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 4) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 4) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 4) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 4) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.part(5, 1, 4) any	early	refused
+SPOIL	client	Bridge.M9Client.nested(2, 2) any	skipped	refused
+SPOIL	client	Bridge.M9Client.nested(2, 2) any	twice	refused
+SPOIL	client	Bridge.M9Client.nested(2, 2) any	empty	refused
+SPOIL	client	Bridge.M9Client.nested(2, 2) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.nested(2, 2) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.nested(2, 2) any	early	refused
+SPOIL	client	Bridge.M9Client.nested(13, 12) any	skipped	refused
+SPOIL	client	Bridge.M9Client.nested(13, 12) any	twice	refused
+SPOIL	client	Bridge.M9Client.nested(13, 12) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(64, 1, 1) any	skipped	refused
+SPOIL	client	Bridge.M9Client.part(64, 1, 1) any	twice	refused
+SPOIL	client	Bridge.M9Client.part(64, 1, 1) any	empty	refused
+SPOIL	client	Bridge.M9Client.part(64, 1, 1) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.part(64, 1, 1) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.upTo() any	skipped	refused
+SPOIL	client	Bridge.M9Client.upTo() any	twice	refused
+SPOIL	client	Bridge.M9Client.upTo() any	empty	refused
+SPOIL	client	Bridge.M9Client.upTo() any	exchanged	refused
+SPOIL	client	Bridge.M9Client.upTo() any	wrong way	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) any	skipped	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) any	twice	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) any	empty	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) any	exchanged	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) any	wrong way	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) any	early	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 2) 2	skipped	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 2) 2	twice	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 2) 2	empty	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 7) 3	skipped	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 7) 3	twice	refused
+SPOIL	client	Bridge.M9Client.underOr(5, 7) 3	empty	refused
+SPOIL	client	Bridge.M11Client.odd() any	skipped	refused
+SPOIL	client	Bridge.M11Client.odd() any	twice	refused
+SPOIL	client	Bridge.M11Client.odd() any	empty	refused
+SPOIL	client	Bridge.M11Client.odd() any	exchanged	refused
+SPOIL	client	Bridge.M11Client.odd() any	wrong way	refused
+SPOIL	client	Bridge.M11Client.odd() any	early	refused
+SPOIL	client	Bridge.M9Client.partBare(5, 1, 1) any	skipped	refused
+SPOIL	client	Bridge.M9Client.partBare(5, 1, 1) any	twice	refused
+SPOIL	client	Bridge.M9Client.partBare(5, 1, 1) any	empty	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 3	skipped	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 3	twice	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 3	empty	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 3	exchanged	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 3	wrong way	refused
+SPOIL	client	Bridge.M9Client.under(5, 9) 3	early	refused
+SPOIL	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	skipped	refused
+SPOIL	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	twice	refused
+SPOIL	client	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	empty	refused
+SPOIL	client	Bridge.R4Tests.twoPub(1, 3) 2	skipped	refused
+SPOIL	client	Bridge.R4Tests.twoPub(1, 3) 2	twice	refused
+SPOIL	client	Bridge.R4Tests.twoPub(1, 3) 2	empty	refused
+SPOIL	client	Bridge.R4Tests.mutLo(1, 3) 1	skipped	refused
+SPOIL	client	Bridge.R4Tests.mutLo(1, 3) 1	twice	refused
+SPOIL	client	Bridge.R4Tests.mutLo(1, 3) 1	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:20() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:40() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:60() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:180() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:200() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:220() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:280() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:300() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:400() any	other request	refused
+SPOIL	/tmp/m67/out/wide.in	wide:0() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:0() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:0() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:0() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:0() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:0() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:80() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:80() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:80() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:80() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:80() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:100() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:100() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:100() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:100() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:100() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:100() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:120() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:120() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:120() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:120() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:120() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:120() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:140() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:140() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:140() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:140() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:140() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:140() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:160() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:160() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:160() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:160() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:160() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:240() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:240() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:240() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:240() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:240() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:240() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:260() any	early	refused
+SPOIL	/tmp/m67/out/wide.in	wide:320() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:320() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:320() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:320() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:320() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:320() any	early	refused
+SPOIL	/tmp/m67/out/wide.in	wide:340() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:340() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:340() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:340() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:340() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:340() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:360() any	early	refused
+SPOIL	/tmp/m67/out/wide.in	wide:380() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:380() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:380() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:380() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:380() any	divisor	refused
+SPOIL	/tmp/m67/out/wide.in	wide:380() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:420() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:420() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:420() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:420() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:420() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:420() any	early	refused
+SPOIL	/tmp/m67/out/wide.in	wide:440() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:440() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:440() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:440() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:440() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:460() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:460() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:460() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:460() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:460() any	wrong way	refused
+SPOIL	/tmp/m67/out/wide.in	wide:460() any	early	refused
+SPOIL	/tmp/m67/out/wide.in	wide:480() any	skipped	refused
+SPOIL	/tmp/m67/out/wide.in	wide:480() any	twice	refused
+SPOIL	/tmp/m67/out/wide.in	wide:480() any	empty	refused
+SPOIL	/tmp/m67/out/wide.in	wide:480() any	exchanged	refused
+SPOIL	/tmp/m67/out/wide.in	wide:480() any	wrong way	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:0() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:50() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:100() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:150() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:250() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:300() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:450() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:500() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:550() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:600() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:650() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:700() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:750() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:800() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:850() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:900() any	other request	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	skipped	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	twice	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	empty	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	exchanged	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	divisor	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	wrong way	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:200() any	early	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:350() any	skipped	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:350() any	twice	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:350() any	empty	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:350() any	exchanged	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:350() any	divisor	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:350() any	wrong way	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	skipped	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	twice	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	empty	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	exchanged	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	divisor	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	wrong way	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:400() any	early	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:950() any	skipped	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:950() any	twice	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:950() any	empty	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:950() any	exchanged	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:950() any	wrong way	refused
+SPOIL	/tmp/m67/out/equalities.in	equalities:950() any	early	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:0-rev() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:66-unk() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:100-rev() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:166-unk() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:0-rev() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:33-rot() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:66-unk() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:100-rev() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:166-unk() any	other request	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:33-rot() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:33-rot() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:33-rot() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:33-rot() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:33-rot() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:33-rot() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:133-rot() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:133-rot() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:133-rot() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:133-rot() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:133-rot() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:133-rot() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	narrow:166-unk() any	early	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:0-rev() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:0-rev() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:0-rev() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:0-rev() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:0-rev() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:0-rev() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:33-rot() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:33-rot() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:33-rot() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:33-rot() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:33-rot() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:33-rot() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:66-unk() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:66-unk() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:66-unk() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:66-unk() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:66-unk() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:66-unk() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:100-rev() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:100-rev() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:100-rev() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:100-rev() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:100-rev() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:100-rev() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	divisor	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	wide:133-rot() any	early	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:133-rot() any	skipped	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:133-rot() any	twice	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:133-rot() any	empty	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:133-rot() any	exchanged	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:133-rot() any	wrong way	refused
+SPOIL	/tmp/m67/out/permuted.in	equalities:133-rot() any	early	refused

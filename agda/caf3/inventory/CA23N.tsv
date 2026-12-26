@@ -1,0 +1,11 @@
+# Step CA23N. ../gate.py explains the kinds.
+core-root	clients/CA23N/Choice.agda	--safe --cubical-compatible
+core-root	clients/CA23N/Closed.agda	--safe --cubical-compatible
+core-root	clients/CA23N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23N/Line.agda	--safe --cubical-compatible
+core-root	clients/CA23N/Order.agda	--safe --cubical-compatible
+core-root	clients/CA23N/Query.agda	--safe --cubical-compatible
+core-root	clients/CA23N/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA23N/FairPick.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23N/SameBounds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23N/SameOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
