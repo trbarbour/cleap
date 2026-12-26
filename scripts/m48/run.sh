@@ -20,8 +20,7 @@ for way in extend separate; do
   rm -rf .git scripts/m33/.lake
   if [ "$way" = extend ]; then tables > "$out/tables.tsv"; replies > "$out/replies.tsv"; fi
   patch -s -p1 < "scripts/m48/$way.patch"
-  lake exe inventory --write > "$out/$way.log"
-  lake build --wfail >> "$out/$way.log" 2>&1 || { grep -A5 "^error" "$out/$way.log" >&2; exit 1; }
+  lake build --wfail > "$out/$way.log" 2>&1 || { grep -A5 "^error" "$out/$way.log" >&2; exit 1; }
   tables | diff "$out/tables.tsv" -
   replies | diff "$out/replies.tsv" -
   { lake -q lean "scripts/m48/$way.lean" 2>&1 || true; } | sed "s#$out/$way/scripts/m48/##;s#^scripts/m48/##" > "$out/$way.txt"

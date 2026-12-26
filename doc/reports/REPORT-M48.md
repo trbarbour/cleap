@@ -93,7 +93,7 @@ Option B, a finder in the command, isn't touched, as the brief asks.
 
 **Commands:** `scripts/m48/run.sh DIR`, about ten minutes after a build. `lake build Cleap.Bridge.M48Tests` for the statements. No times are claimed.
 
-CHECKS_LINE
+**Run locally**, all with exit code 0, on Lean 4.36.0, with main 33310d4 merged: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, and `scripts/m48/run.sh`. Left to CI: `scripts/test-checks.sh`.
 
 **Axioms:** `propext` and `Quot.sound` at most, pinned in `M48Tests`. The two theorems of the trial have the same. No hole, choice or audit exception.
 
