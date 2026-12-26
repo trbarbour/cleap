@@ -316,7 +316,7 @@ def baseline(at: Path, roots: Sequence[str]) -> None:
     """A repository with a part of the study: these modules, all that they reach, and the job."""
     wanted = closure(roots)
     below = set().union(*(i for p, i in wanted.items() if p not in PROGRAMS))
-    keep = [*wanted, "cleap-agda.agda-lib", "clients/clients.agda-lib", "test/refused/Postulate.agda", "caf3/gate.py", "caf3/audit.sh", "caf3/toolchain.nix", "caf3/src/Collect.hs"]
+    keep = [*wanted, "cleap-agda.agda-lib", "clients/clients.agda-lib", "test/refused/Postulate.agda", "caf3/gate.py", "caf3/shares.py", "caf3/cost.tsv", "caf3/audit.sh", "caf3/toolchain.nix", "caf3/src/Collect.hs"]
     keep += [p.relative_to(AGDA).as_posix() for d in ("caf1", "caf2") for p in (AGDA / d).rglob("*") if p.is_file()]
     agda = at / "agda"
     for path in keep:
@@ -349,9 +349,10 @@ def commit(at: Path) -> None:
 
 
 def verdict(at: Path, job: str) -> str:
-    """What `all green` says of a change to Agda alone, when the job `agda` ended so."""
+    """What `all green` says of a change to Agda alone, when the audit's verdict ended so."""
     needs = {j: {"result": "skipped", "outputs": {}} for j in ("build", "audit", "imports", "self-test")}
-    needs |= {"scripts": {"result": "success", "outputs": {}}, "agda": {"result": job, "outputs": {}},
+    needs |= {"scripts": {"result": "success", "outputs": {}}, "agda": {"result": "success", "outputs": {}},
+              "agda-roots": {"result": "success", "outputs": {}}, "agda-verdict": {"result": job, "outputs": {}},
               "changes": {"result": "success", "outputs": {"lean": "false", "agda": "true"}}}
     r = subprocess.run([sys.executable, str(at / "scripts/change_routes.py"), "verdict"], env=os.environ | {"NEEDS": json.dumps(needs)}, capture_output=True, text=True)
     return f"{r.returncode} {r.stdout.strip()}"
@@ -371,7 +372,7 @@ def attempt(m: Mutant, start: Path, at: Path) -> tuple[bool, str]:
     said = {k: [l[len(k):].strip() for l in r.stderr.splitlines() if l.startswith(k)] for k in ("FINDING", "NO VERDICT")}
     job = verdict(at, "success" if r.returncode == 0 else "failure")
     ok = (r.returncode == m.code and matches(m.findings, said["FINDING"]) and matches(m.unknown, said["NO VERDICT"])
-          and job == ("0 all green" if m.code == 0 else "1 not green: agda: failure, must be success"))
+          and job == ("0 all green" if m.code == 0 else "1 not green: agda-verdict: failure, must be success"))
     shutil.rmtree(at)
     text = f"{'ok    ' if ok else 'FAILED'}  exit {r.returncode}  {m.name}\n" + "".join(f"            {k}  {l}\n" for k, ls in said.items() for l in ls)
     return ok, text.replace(str(at), "$COPY") if ok else text + r.stdout + r.stderr
