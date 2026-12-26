@@ -499,7 +499,7 @@ def next (d : Nat) (κ : Class) (qs : List Need) (point : Option (List Nat)) : O
 /-! ## The search -/
 
 structure Limits where
-  /-- The most classes that are looked at, partial ones and full ones. -/
+  /-- The most classes that are looked at, with some or all remainders fixed. -/
   classes : Nat := 256
   /-- Steps of the simplex method, in all classes together. -/
   work : Nat := 20000
