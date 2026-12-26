@@ -14,8 +14,9 @@ from one run of the collector. It is believed if
   - the plan is the one that the verdict derives itself from its own checkout: the same commit, tree, base, roots and classes;
   - there is one result of each job, made for this plan, from this tree and with the same toolchain;
   - each is what the gate accepts from the collector, for exactly the roots of that job;
-  - the two agree on every module that both describe;
-  - no module of one job binds a builtin that the other job never saw together with it (see `apart`).
+  - the two agree on every module that both describe.
+One run of Agda also refuses two modules that bind the same builtin. Two runs can't see that, and needn't: no audited module may
+bind one at all, and each run reports those that do.
 Exit codes are the gate's: 0 passed, 1 findings, 2 no verdict.
 """
 from __future__ import annotations
@@ -273,21 +274,6 @@ def facts(e: Evidence, m: str) -> tuple[object, ...]:
     return e.projects.get(m), m in e.builtins, m in e.libraries, e.imports[m], frozenset(b for x, b in e.breaches if x == m)
 
 
-BINDS: Final = re.compile(r"\{-#\s*BUILTIN\b")
-
-
-def apart(agda: Path, one: Evidence, two: Evidence) -> None:
-    """One run of Agda imports all roots together, and so refuses two modules that bind the same builtin. Two runs can't see
-    that if each has one of them. No module of the study binds a builtin today. If one does, and is in one job alone, then
-    the other job must have no such module alone, and none of Agda's own, where builtins are bound."""
-    for mine, other in ((one, two), (two, one)):
-        def binding(e: Evidence, f: Evidence) -> list[str]:
-            return sorted(m for m in e.projects.keys() - f.projects.keys() if BINDS.search((agda / e.projects[m]).read_text(encoding="utf-8")))
-        left, right = binding(mine, other), binding(other, mine) + sorted(other.builtins - mine.builtins)
-        if left and right:
-            raise NoVerdict(f"{left[0]} binds a builtin in one job, and the other job alone has {right[0]}: nobody has imported the two together")
-
-
 def judge(repo: Path, base: str | None, plan_file: Path, evidence: Sequence[Path], result: Path | None) -> int:
     """The gate, with the evidence of the jobs in place of its own. It asks for that as late as it does now, so whatever it
     finds in the inventory it says in the same words."""
@@ -306,9 +292,7 @@ def judge(repo: Path, base: str | None, plan_file: Path, evidence: Sequence[Path
         found = believed(plan, [read_collected(p) for p in evidence])
         if isinstance(found, Evidence):
             return found
-        both = joined(*found)
-        apart(agda, *found)
-        return both
+        return joined(*found)
     with patch.object(gate, "collect", collected):
         return gate.check(agda, base, True, result)
 

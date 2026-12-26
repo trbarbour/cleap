@@ -31,6 +31,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "caf3"), str(HERE.parents[1] / "scr
 sys.dont_write_bytecode = True
 
 import change_routes                    # noqa: E402
+import gate                             # noqa: E402
 import mutants                          # noqa: E402
 import split                            # noqa: E402
 from mutants import CORE, LABELS, SMALL, Copy, adding, module, root, support    # noqa: E402
@@ -39,15 +40,9 @@ SPLIT: Final = [sys.executable, str(HERE / "split.py")]
 
 
 def start_of(at: Path, roots: Sequence[str]) -> None:
-    """CAF3's small study as a repository. Its patch for CI has long been applied to the files that it copies."""
-    real = mutants.git
-
-    def git(where: Path, *args: str) -> None:
-        if args[0] != "apply":
-            real(where, *args)
+    """CAF3's small study as a repository."""
     at.mkdir()
-    with patch.object(mutants, "git", git):
-        mutants.baseline(at, roots)
+    mutants.baseline(at, roots)
 
 
 @dataclass(frozen=True)
@@ -89,7 +84,7 @@ def equal(now: Said, two: Said) -> bool:
     return now.code == two.code and now.findings == two.findings and now.result == two.result and reasons(now.unknown) <= reasons(two.unknown)
 
 
-def differential(name: str, start: Path, at: Path, change: Callable[[Copy], None], code: int) -> tuple[bool, str]:
+def differential(name: str, start: Path, at: Path, change: Callable[[Copy], None], code: int, apart: int | None) -> tuple[bool, str]:
     subprocess.run(["cp", "-r", str(start), str(at)], check=True)
     change(Copy(at / "agda"))
     mutants.commit(at)
@@ -97,7 +92,7 @@ def differential(name: str, start: Path, at: Path, change: Callable[[Copy], None
     scratch.mkdir()
     base = "HEAD^1" if not (at / "agda/no-base").exists() else "0" * 40
     now, two = compare(name, at, base, scratch)
-    ok = equal(now, two) and now.code == code
+    ok = now.code == code and (equal(now, two) if apart is None else two.code == apart)
     text = f"{'ok    ' if ok else 'FAILED'}  exit {now.code} and {two.code}, {len(now.findings)} and {len(two.findings)} findings  {name}\n"
     subprocess.run(["rm", "-rf", str(at), str(scratch)], check=True)
     return ok, text if ok else text + f"--- now\n{now.text}--- two jobs\n{two.text}"
@@ -109,6 +104,7 @@ class Case:
     change: Callable[[Copy], None]
     code: int
     roots: tuple[str, ...] = SMALL
+    apart: int | None = None        # the jobs' exit code, if it isn't one run's: both refuse, for another reason
 
 
 def bound(name: str, *imports: str) -> str:
@@ -116,17 +112,26 @@ def bound(name: str, *imports: str) -> str:
     return module(name, "Kics.Base", *imports) + "number : {A : Set} → A → A\nnumber x = x\n{-# BUILTIN FROMNAT number #-}\n"
 
 
+def shares_of(c: Copy) -> list[list[str]]:
+    roots = [(e.path, gate.CLASS[e.kind]) for e in gate.read_inventory(gate.tsv_files(c.agda / gate.INVENTORY))[0].values() if e.kind in gate.ROOTS]
+    return [[path for path, _ in s] for s in split.divide(c.agda, roots, split.read_cost(split.COST))]
+
+
 def rooted(directory: str, name: str) -> tuple[str, ...]:
     return ("core-root", f"clients/{directory}/{name}.agda", CORE)
 
 
 def two_places(first: Mapping[str, str], second: Mapping[str, str]) -> Callable[[Copy], None]:
-    """New roots in two studies next to each other, which go to different jobs."""
+    """New roots for both jobs. The first ones join the small study's own directory, whose roots stay together; the others are a
+    study by themselves, which goes to the other job. If they don't, the case tests nothing, and stops."""
     def change(c: Copy) -> None:
-        for directory, files in (("CA98", first), ("CA99", second)):
-            for name, text in files.items():
-                c.add(f"clients/{directory}/{name}.agda", text)
-        c.admit(*(rooted(d, n) for d, fs in (("CA98", first), ("CA99", second)) for n in fs))
+        paths = [[rooted(d, n) for n in fs] for d, fs in (("CA9A", first), ("CA99", second))]
+        for lines, files in zip(paths, (first, second)):
+            for (_, path, _), text in zip(lines, files.values()):
+                c.add(path, text)
+        c.admit(*paths[0], *paths[1])
+        one, two = shares_of(c)
+        assert {l[1] for l in paths[0]} <= set(one) and {l[1] for l in paths[1]} == set(two), (one, two)
     return change
 
 
@@ -135,39 +140,40 @@ FORCE: Final = module("CA99.Force") + "open import Agda.Primitive\nprimitive\n  
 WRONG: Final = module("{}", "Kics.Base") + "open Kics.Base\nwrong : 1 ≡ 2\nwrong = refl\n"
 
 def shared_low(c: Copy) -> None:
-    two_places({"A": module("CA98.A", "Low")}, {"B": module("CA99.B", "Low")})(c)
+    two_places({"A": module("CA9A.A", "Low")}, {"B": module("CA99.B", "Low")})(c)
     c.add("src/Low.agda", module("Low", STRICT))
     c.text("caf3/inventory/NEW.tsv", lambda t: t + f"core\tsrc/Low.agda\t{CORE}\n")
 
 
 ROOTS: Final[tuple[Case, ...]] = (
-    Case("a forbidden import in the first job", two_places({"A": module("CA98.A", STRICT)}, {"B": module("CA99.B")}), 1),
-    Case("a forbidden import in the second job", two_places({"A": module("CA98.A")}, {"B": module("CA99.B", STRICT)}), 1),
-    Case("a forbidden import in both", two_places({"A": module("CA98.A", STRICT)}, {"B": module("CA99.B", STRICT)}), 1),
+    Case("a forbidden import in the first job", two_places({"A": module("CA9A.A", STRICT)}, {"B": module("CA99.B")}), 1),
+    Case("a forbidden import in the second job", two_places({"A": module("CA9A.A")}, {"B": module("CA99.B", STRICT)}), 1),
+    Case("a forbidden import in both", two_places({"A": module("CA9A.A", STRICT)}, {"B": module("CA99.B", STRICT)}), 1),
     Case("one module with a forbidden import below roots of both jobs", shared_low, 1),
-    Case("a false statement in the second job", two_places({"A": module("CA98.A")}, {"B": WRONG.replace("{}", "CA99.B")}), 2),
-    Case("false statements in both", two_places({"A": WRONG.replace("{}", "CA98.A")}, {"B": WRONG.replace("{}", "CA99.B")}), 2),
-    Case("twin: two sound roots", two_places({"A": module("CA98.A")}, {"B": module("CA99.B")}), 0),
-    Case("a builtin bound in one job alone, and Agda's own module for it in the other", two_places({"A": bound("CA98.A")}, {"B": module("CA99.B", "Agda.Builtin.FromNat")}), 2),
-    Case("a builtin bound in both jobs, by two modules", two_places({"A": bound("CA98.A")}, {"B": bound("CA99.B")}), 2),
-    Case("a builtin bound twice in one job", two_places({"A": bound("CA98.A"), "B": bound("CA98.B")}, {"C": module("CA99.C", "Kics.Base")}), 2),
-    Case("twin: a builtin bound in one place", two_places({"A": bound("CA98.A")}, {"B": module("CA99.B", "Kics.Base")}), 0),
-    Case("the gate's own gap: core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 0),
+    Case("a false statement in the second job", two_places({"A": module("CA9A.A")}, {"B": WRONG.replace("{}", "CA99.B")}), 2),
+    Case("false statements in both", two_places({"A": WRONG.replace("{}", "CA9A.A")}, {"B": WRONG.replace("{}", "CA99.B")}), 2),
+    Case("twin: two sound roots", two_places({"A": module("CA9A.A")}, {"B": module("CA99.B")}), 0),
+    Case("a builtin bound in one job alone, and Agda's own module for it in the other", two_places({"A": bound("CA9A.A")}, {"B": module("CA99.B", "Agda.Builtin.FromNat")}), 2, apart=1),
+    Case("a builtin bound in both jobs, by two modules", two_places({"A": bound("CA9A.A")}, {"B": bound("CA99.B")}), 2, apart=1),
+    Case("a builtin bound twice in one job", two_places({"A": bound("CA9A.A"), "B": bound("CA9A.B")}, {"C": module("CA99.C", "Kics.Base")}), 2),
+    # Since 26 December no audited module may declare a primitive or bind a builtin: the report's section 8.
+    Case("a builtin bound in one place", two_places({"A": bound("CA9A.A")}, {"B": module("CA99.B", "Kics.Base")}), 1),
+    Case("core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 1),
 )
 
 
-def run_differential(chosen: Sequence[tuple[str, Callable[[Copy], None], int, tuple[str, ...]]]) -> int:
+def run_differential(chosen: Sequence[Case]) -> int:
     with tempfile.TemporaryDirectory(prefix="caf8-trial-") as d, ThreadPoolExecutor(os.cpu_count() or 1) as pool:
-        starts = {roots: Path(d) / f"start{i}" for i, roots in enumerate({c[3]: None for c in chosen})}
+        starts = {roots: Path(d) / f"start{i}" for i, roots in enumerate({c.roots: None for c in chosen})}
         for roots, at in starts.items():
             start_of(at, roots)
-        results = [pool.submit(differential, name, starts[roots], Path(d) / f"copy{i}", change, code) for i, (name, change, code, roots) in enumerate(chosen)]
+        results = [pool.submit(differential, c.name, starts[c.roots], Path(d) / f"copy{i}", c.change, c.code, c.apart) for i, c in enumerate(chosen)]
         good = 0
         for r in results:
             ok, text = r.result()
             good += ok
             print(text, end="", flush=True)
-    print(f"{good} of {len(results)} the same: exit code, findings, reasons and result file")
+    print(f"{good} of {len(results)} as expected: the same exit code, findings, reasons and result file, or each its own exit code where that is said")
     return 0 if good == len(results) else 1
 
 
@@ -404,9 +410,9 @@ def main() -> int:
     a = ap.parse_args()
     match a.command:
         case "mutants":
-            return run_differential([(m.name, m.change, m.code, m.roots) for m in mutants.MUTANTS if not a.names or m.name in a.names])
+            return run_differential([Case(m.name, m.change, m.code, m.roots) for m in mutants.MUTANTS if not a.names or m.name in a.names])
         case "roots":
-            return run_differential([(c.name, c.change, c.code, c.roots) for c in ROOTS])
+            return run_differential(ROOTS)
         case "faults":
             return faults()
         case _:
