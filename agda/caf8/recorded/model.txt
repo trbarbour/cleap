@@ -1,0 +1,31 @@
+38 runs; the jobs need 65% and 66% of the audit's time
+last job now: roots 19, studies1 4, studies2 15
+                                               mean  median  no gain in
+as it was                                       796     813    38 of 38
+the runner alone, saving 60 s                   769     768    19 of 38
+the runner alone, saving 120 s                  750     758    19 of 38
+the runner alone, saving 150 s                  745     742    19 of 38
+split, setup 30 s, same machines                739     728    19 of 38
+split, setup 30 s, same machines, runner 60 s    680     668     0 of 38
+split, setup 30 s, same machines, runner 120 s    628     612     0 of 38
+split, setup 30 s, same machines, runner 150 s    605     601     0 of 38
+split, setup 30 s, machines drawn               739     728    19 of 38
+split, setup 30 s, machines drawn, runner 60 s    681     668     0 of 38
+split, setup 30 s, machines drawn, runner 120 s    632     613     0 of 38
+split, setup 30 s, machines drawn, runner 150 s    612     602     0 of 38
+split, setup 60 s, same machines                739     728    19 of 38
+split, setup 60 s, same machines, runner 60 s    680     668     0 of 38
+split, setup 60 s, same machines, runner 120 s    630     617     0 of 38
+split, setup 60 s, same machines, runner 150 s    607     607     0 of 38
+split, setup 60 s, machines drawn               739     728    19 of 38
+split, setup 60 s, machines drawn, runner 60 s    683     668     0 of 38
+split, setup 60 s, machines drawn, runner 120 s    635     623     0 of 38
+split, setup 60 s, machines drawn, runner 150 s    615     611     0 of 38
+split, setup 120 s, same machines               739     728    19 of 38
+split, setup 120 s, same machines, runner 60 s    683     668     0 of 38
+split, setup 120 s, same machines, runner 120 s    635     631     0 of 38
+split, setup 120 s, same machines, runner 150 s    615     623     0 of 38
+split, setup 120 s, machines drawn              740     728    19 of 38
+split, setup 120 s, machines drawn, runner 60 s    686     668     0 of 38
+split, setup 120 s, machines drawn, runner 120 s    642     633     0 of 38
+split, setup 120 s, machines drawn, runner 150 s    625     624     0 of 38

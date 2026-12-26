@@ -1,0 +1,5 @@
+# Step REP41 (doc/TASK-LEAN-AFTER-692.md): completions of nested finite values.
+Cleap/Bridge/REP41Draws.lean
+Cleap/Bridge/REP41Shared.lean
+Cleap/Bridge/REP41Types.lean
+Cleap/Tests/REP41Nested.lean

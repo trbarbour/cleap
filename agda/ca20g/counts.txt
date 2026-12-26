@@ -1,0 +1,27 @@
+as it is:
+  in the generated step: CA17B 1, CA18F 1
+  compared: 141 trees with their first limits, 33101 sessions; the last replies are cut 762, exhausted 6482, preparing 1280, running 5509
+  a 4 0 0 0, 14 requests: 66 microsteps, asked again 197; 47 transitions, computed: CA17B 47, CA18F 47, CA19K 47, asked again 140
+  a 26 20 0 25, 41 requests: 264 microsteps, asked again 788; 231 transitions, computed: CA17B 231, CA18F 231, CA19K 231, asked again 689
+  d 8 0 30 3, 256 requests: 1020 microsteps, asked again 3058; 767 transitions, computed: CA17B 767, CA18F 767, CA19K 767, asked again 2299
+  usual build, a 114 100 0, 100 each, allocated MB: CA17B 31, CA18F 267, CA19K 258
+  usual build, b 114 100 0, 100 each, allocated MB: CA17B 31, CA18F 40, CA19K 32
+  usual build, d 114 100 200, 100 each, allocated MB: CA17B 33, CA18F 270, CA19K 262
+CA17B's repair taken out:
+  in the generated step: CA17B 3, CA18F 1
+  compared: 141 trees with their first limits, 33101 sessions; the last replies are cut 762, exhausted 6482, preparing 1280, running 5509
+  a 4 0 0 0, 14 requests: 66 microsteps, asked again 197; 47 transitions, computed: CA17B 141, CA18F 47, CA19K 47, asked again 140
+  a 26 20 0 25, 41 requests: 264 microsteps, asked again 788; 231 transitions, computed: CA17B 693, CA18F 231, CA19K 231, asked again 689
+  d 8 0 30 3, 256 requests: 1020 microsteps, asked again 3058; 767 transitions, computed: CA17B 2301, CA18F 767, CA19K 767, asked again 2299
+  usual build, a 114 100 0, 100 each, allocated MB: CA17B 39, CA18F 267, CA19K 258
+  usual build, b 114 100 0, 100 each, allocated MB: CA17B 39, CA18F 40, CA19K 32
+  usual build, d 114 100 200, 100 each, allocated MB: CA17B 42, CA18F 270, CA19K 262
+CA18F's repair taken out:
+  in the generated step: CA17B 1, CA18F 3
+  compared: 141 trees with their first limits, 33101 sessions; the last replies are cut 762, exhausted 6482, preparing 1280, running 5509
+  a 4 0 0 0, 14 requests: 66 microsteps, asked again 197; 47 transitions, computed: CA17B 47, CA18F 141, CA19K 47, asked again 232
+  a 26 20 0 25, 41 requests: 264 microsteps, asked again 788; 231 transitions, computed: CA17B 231, CA18F 693, CA19K 231, asked again 1130
+  d 8 0 30 3, 256 requests: 1020 microsteps, asked again 3058; 767 transitions, computed: CA17B 767, CA18F 2301, CA19K 767, asked again 4087
+  usual build, a 114 100 0, 100 each, allocated MB: CA17B 31, CA18F 363, CA19K 258
+  usual build, b 114 100 0, 100 each, allocated MB: CA17B 31, CA18F 55, CA19K 32
+  usual build, d 114 100 200, 100 each, allocated MB: CA17B 33, CA18F 367, CA19K 262

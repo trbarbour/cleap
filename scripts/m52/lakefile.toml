@@ -1,0 +1,16 @@
+# Step M52 (doc/TASK-LEAN-AFTER-654.md): five ways to clean rows, on many requests, in every order, outside the build. `run.sh` says how to use it.
+name = "M52Measure"
+defaultTargets = ["m52"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m52"
+root = "Measure"

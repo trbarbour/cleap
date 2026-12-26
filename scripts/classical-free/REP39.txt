@@ -1,0 +1,3 @@
+# Step REP39 (doc/TASK-LEAN-AFTER-692.md): a last demand that tells true from false, an experiment.
+Cleap/Bridge/REP39Demand.lean
+Cleap/Tests/REP39Bits.lean
