@@ -1,0 +1,19 @@
+
+== known, grow: 43 streams, 42 of them with ordinary replies only; {'moments': 135, 'gone fresh': 1, 'stops': 97, "fresh finds, last doesn't": 0, 'quiet': 42, 'gone all': 1, 'more all': 0, 'gone core': 1, 'more core': 0, 'gone after': 1, 'more after': 0, 'gone last': 1, 'more last': 0, 'fresh evidence with links': 1}
+  new evidence 1, rows named 2 of 4, one row only 0
+  ms: fresh 0.67, reuse 0.37, all 0.36, core 0.35, after 0.35, last 0.40
+  ms, ordinary replies only: fresh 0.66, reuse 0.37, all 0.35, core 0.35, after 0.35, last 0.40
+  streams slower than reuse, and the largest loss in ms: all 0 by 0.000, core 0 by 0.000, after 0 by 0.000
+
+== known, edit: 45 streams, 42 of them with ordinary replies only; {'moments': 360, 'gone fresh': 10, 'stops': 280, "fresh finds, last doesn't": 0, 'quiet': 42, 'gone all': 10, 'more all': 0, 'gone core': 10, 'more core': 0, 'gone after': 10, 'more after': 0, 'gone last': 18, 'more last': 8, 'fresh evidence with links': 2}
+  new: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  order: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  drop: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  factor: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  back: {'after gone': 2, 'carried': 2, 'carried by all': 2, 'new run finds it': 2, 'gone': 2, 'ordinary again': 0}
+  stronger: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  weaker: {'after gone': 1, 'carried': 0, 'carried by all': 0, 'new run finds it': 0, 'gone': 0, 'ordinary again': 1}
+  new evidence 3, rows named 8 of 11, one row only 0
+  ms: fresh 2.37, reuse 1.83, all 1.79, core 1.80, after 1.80, last 1.35
+  ms, ordinary replies only: fresh 2.18, reuse 1.67, all 1.66, core 1.66, after 1.66, last 1.28
+  streams slower than reuse, and the largest loss in ms: all 15 by 0.003, core 16 by 0.011, after 20 by 0.009
