@@ -50,7 +50,9 @@ Tim sets direction and decides production adoption, public contracts, solver def
 - **REP46–50.** REP43 changes the test universe. Its 18 tests for three fields and 57 for four use complete tails. Earlier minima of 23 and 84 were within narrower families. The [five-field candidate](REVIEW-LEAN-AFTER-726.md#a-candidate-that-can-be-checked-independently) has 226 tests by independent computation. REP46 must check it in Lean. Tightness for a sufficient criterion alone does not establish unrestricted minimality. REP47 owns four-field necessity. Also study patterns, different environments under repeated use and intervals for incomplete counts.
 - **Conditional work.** M72 waits for M47, M73 for M60 and M61, REP51 for REP41, REP52 for REP42. Record a fresh landed base for each.
 
-**Tim's decision remains open.** Recommend M48 option A under existing guard and value roots if they authorise claims. It broadens accepted evidence. Recheck compatibility, including the M33 tools. No automatic search, reader or policy change is approved by this review. I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
+**[Tim approved M48 option A](DECISION-M48.md) on 26 December 2026.** Accept supplied derivations using exact integer bound tightening under the existing `guardsClash` and `valueClash` permissions. Keep totality for value exclusions. Automatic discovery remains deferred. Track implementation and M33 compatibility in [#783](https://github.com/trbarbour/cleap/pull/783).
+
+I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
 
 </details>
 

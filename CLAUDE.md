@@ -43,7 +43,7 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
 5. Confirm the merge before taking the next PR. If a PR needs more work,
    take it out of the queue and recheck it against current `main` when ready.
 
-Exception, since 26 December 2026: the integrator may test and land up to four
+Exception, since 26 December 2026: the integrator may test and land up to eight
 reviewed PRs together, but never Lean and Agda changes in one batch. Steps 2
 to 5 hold for the batch as a whole. The rules and what ends this are in
 `doc/CHECKS.md`, rule 5.

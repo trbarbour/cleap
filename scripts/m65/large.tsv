@@ -1,0 +1,24 @@
+value	10	#logic_neg_show	0	946	has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+value	10	m65_show	0	1548	has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+value	300	#logic_neg_show	0	1547	has a result: 300, with a = 2 and b = 298 (checked: every guard holds there, and the resul
+value	300	m65_show	0	1212	has a result: 300, with a = 2 and b = 298 (checked: every guard holds there, and the resul
+value	1000	#logic_neg_show	0	2915	has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+value	1000	m65_show	0	2036	has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+value	3000	#logic_neg_show	0	7069	has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+value	3000	m65_show	0	4526	has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+value	10000	#logic_neg_show	1	2630	error: maximum recursion depth has been reached
+value	10000	m65_show	1	1841	error: could not synthesize default value for parameter 'h' using tactics
+value	30000	#logic_neg_show	1	2807	error: maximum recursion depth has been reached
+value	30000	m65_show	1	2314	error: could not synthesize default value for parameter 'h' using tactics
+any	10	#logic_neg_show	0	978	has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+any	10	m65_show	0	893	has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+any	300	#logic_neg_show	0	1313	has a result: 600 (a witness generated from the lower endpoints of the private intervals; 
+any	300	m65_show	0	1022	has a result: 600 (a witness generated from the lower endpoints of the private intervals; 
+any	1000	#logic_neg_show	0	2312	has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+any	1000	m65_show	0	1378	has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+any	3000	#logic_neg_show	0	4867	has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+any	3000	m65_show	0	2324	has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+any	10000	#logic_neg_show	1	2504	error: maximum recursion depth has been reached
+any	10000	m65_show	1	4095	the reply isn't read as one record: maximum recursion depth has been reached
+any	30000	#logic_neg_show	1	2732	error: maximum recursion depth has been reached
+any	30000	m65_show	1	4727	the reply isn't read as one record: maximum recursion depth has been reached
