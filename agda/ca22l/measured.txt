@@ -1,0 +1,35 @@
+measured on Intel(R) Xeon(R) Processor @ 2.30GHz: 80 requests, one warm-up and 7 rounds, every output compared, none stopped
+ms: median (range); allocated MB; live MB
+query | evidence | asked | CA20F | one test | one test, verdict early
+wider | all draws | verdict | 22.5 (20.9 to 31.8); 65.7; 1.71 | 27.4 (20.9 to 29.0); 65.6; 1.71 | 23.5 (21.6 to 29.4); 65.6; 1.73
+wider | all draws | both | 23.4 (21.7 to 33.2); 65.7; 1.71 | 23.2 (22.0 to 35.9); 65.7; 1.71
+wider | the sum's keys | verdict | 45.0 (43.3 to 55.3); 74.9; 1.71 | 22.4 (21.5 to 28.1); 65.6; 1.71 | 23.2 (21.7 to 28.2); 65.6; 1.71
+wider | the sum's keys | both | 45.4 (44.0 to 53.5); 75.0; 1.71 | 23.2 (22.3 to 29.2); 65.6; 1.71
+wider, fuel for all | all draws | verdict | 53.9 (52.8 to 77.6); 81.3; 1.71 | 23.8 (22.1 to 29.0); 65.6; 1.71 | 4.0 (3.9 to 5.5); 0.1; 0.07
+wider, fuel for all | all draws | both | 54.8 (53.1 to 63.0); 81.4; 1.71 | 23.3 (22.5 to 28.6); 65.7; 1.71
+wider, fuel for all | the sum's keys | verdict | 47.0 (44.4 to 56.6); 74.9; 1.71 | 27.0 (21.4 to 30.1); 65.6; 1.71 | 23.4 (22.1 to 28.2); 65.6; 1.71
+wider, fuel for all | the sum's keys | both | 46.5 (43.2 to 56.8); 75.0; 1.71 | 22.5 (21.9 to 31.6); 65.6; 1.71
+wider, refuted at once | all draws | verdict | 4.5 (3.9 to 5.0); 0.5; 0.09 | 4.5 (3.9 to 4.8); 0.5; 0.09 | 5.1 (4.4 to 5.7); 0.5; 0.09
+wider, refuted at once | all draws | both | 4.0 (3.9 to 5.9); 0.5; 0.09 | 4.0 (3.9 to 4.6); 0.5; 0.09
+wider, refuted at once | the sum's keys | verdict | 3.9 (3.8 to 5.1); 0.5; 0.09 | 3.9 (3.8 to 4.7); 0.5; 0.09 | 3.9 (3.9 to 5.3); 0.5; 0.09
+wider, refuted at once | the sum's keys | both | 3.9 (3.8 to 5.4); 0.5; 0.09 | 4.1 (3.4 to 5.6); 0.5; 0.09
+wider, many unused | all draws | verdict | 35.9 (34.3 to 47.6); 66.2; 1.71 | 45.4 (34.7 to 50.2); 65.7; 1.71 | 51.1 (48.2 to 63.8); 65.7; 1.75
+wider, many unused | all draws | both | 36.2 (34.7 to 52.3); 66.3; 1.71 | 36.4 (34.9 to 45.6); 65.7; 1.71
+wider, many unused | the sum's keys | verdict | 45.9 (44.1 to 52.2); 74.9; 1.71 | 22.0 (21.6 to 24.8); 65.6; 1.71 | 22.7 (21.6 to 27.7); 65.6; 1.71
+wider, many unused | the sum's keys | both | 44.3 (44.0 to 58.3); 75.0; 1.71 | 23.7 (22.1 to 30.0); 65.6; 1.71
+carried | all draws | verdict | 73.5 (69.2 to 99.0); 180.1; 1.90 | 39.2 (38.4 to 39.8); 164.4; 1.90 | 4.0 (3.9 to 5.4); 0.1; 0.07
+carried | all draws | both | 71.5 (69.5 to 89.5); 184.0; 1.90 | 40.0 (39.6 to 50.3); 168.3; 1.90
+carried | the sum's keys | verdict | 62.4 (60.8 to 75.5); 173.7; 1.90 | 45.5 (37.6 to 49.6); 164.4; 1.90 | 40.3 (38.1 to 45.4); 164.4; 1.90
+carried | the sum's keys | both | 61.7 (60.8 to 63.3); 177.6; 1.90 | 40.0 (39.0 to 52.0); 168.3; 1.90
+carried, cut | all draws | verdict | 38.6 (37.8 to 50.5); 163.9; 1.90 | 38.8 (37.6 to 46.1); 163.9; 1.90 | 39.1 (38.2 to 52.1); 163.9; 1.90
+carried, cut | all draws | both | 39.6 (38.3 to 53.6); 167.8; 1.90 | 39.0 (38.3 to 50.9); 167.8; 1.90
+carried, cut | the sum's keys | verdict | 40.0 (37.0 to 50.1); 163.9; 1.90 | 38.7 (38.0 to 47.5); 163.9; 1.90 | 38.5 (37.5 to 51.4); 163.9; 1.90
+carried, cut | the sum's keys | both | 38.6 (38.3 to 42.3); 167.8; 1.90 | 39.3 (37.9 to 51.4); 167.8; 1.90
+repeated keys | all draws | verdict | 26.0 (25.1 to 26.8); 37.0; 1.88 | 24.1 (22.9 to 24.7); 36.3; 1.88 | 9.4 (8.5 to 11.6); 1.5; 0.11
+repeated keys | all draws | both | 26.6 (25.8 to 34.1); 37.0; 1.88 | 23.8 (23.1 to 27.8); 36.3; 1.88
+repeated keys | the sum's keys | verdict | 28.4 (24.9 to 35.6); 37.1; 1.88 | 23.8 (22.8 to 29.9); 36.3; 1.88 | 25.4 (23.3 to 32.5); 36.3; 1.88
+repeated keys | the sum's keys | both | 27.0 (25.3 to 35.8); 37.1; 1.88 | 23.3 (22.3 to 24.6); 36.3; 1.88
+no package | all draws | verdict | 65.1 (64.1 to 88.9); 341.0; 0.10 | 66.3 (63.8 to 88.7); 341.0; 0.10 | 64.4 (63.4 to 68.7); 341.0; 0.10
+no package | all draws | both | 242.2 (234.0 to 257.3); 342.1; 97.90 | 66.0 (63.1 to 71.3); 341.0; 0.10
+no package | the sum's keys | verdict | 66.3 (63.6 to 84.3); 341.0; 0.10 | 66.6 (64.0 to 79.7); 341.0; 0.10 | 66.3 (62.1 to 69.3); 341.0; 0.10
+no package | the sum's keys | both | 245.7 (233.6 to 315.8); 342.1; 97.88 | 68.0 (65.4 to 86.4); 341.0; 0.10

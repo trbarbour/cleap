@@ -21,6 +21,7 @@ data Facts = Facts
   , postulates :: [String]
   , compiled   :: [String]            -- ^ definitions with a replacement in the target language
   , foreigns   :: [String]            -- ^ target languages of which the module holds text
+  , bindings   :: [(String, String)]  -- ^ what it declares itself of Agda's own: "primitive" or "builtin", and the name
   , warnings   :: [String]
   } deriving (Eq, Show)
 
@@ -38,12 +39,13 @@ parseFacts text = case reverse (map (splitOn '\t') (lines text)) of
     step line rest = rest >>= flip add line
     add known [m, "source", s]
       | m `Map.member` known = Left (m ++ " is described twice")
-      | otherwise = Right (Map.insert m (Facts s Set.empty Map.empty [] [] [] []) known)
+      | otherwise = Right (Map.insert m (Facts s Set.empty Map.empty [] [] [] [] []) known)
     add known [m, "import", x]         = change known m $ \ f -> f { imports = Set.insert x (imports f) }
     add known [m, "option", name, v]   = change known m $ \ f -> f { options = Map.insert name v (options f) }
     add known [m, "postulate", x]      = change known m $ \ f -> f { postulates = x : postulates f }
     add known [m, "compiled", x]       = change known m $ \ f -> f { compiled = x : compiled f }
     add known [m, "foreign", x]        = change known m $ \ f -> f { foreigns = x : foreigns f }
+    add known [m, "binding", k, x]     = change known m $ \ f -> f { bindings = (k, x) : bindings f }
     add known [m, "warning", x]        = change known m $ \ f -> f { warnings = x : warnings f }
     add _ line = Left ("a line of the reader isn't understood: " ++ show line)
     change known m f
