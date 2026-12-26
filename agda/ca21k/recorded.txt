@@ -1,0 +1,14 @@
+compared: 2532 queries, 63300 requests, in each of 3 versions; 6 malformed requests refused
+  change: 984 queries; 396 exhausted, 489 cut, 99 not-known
+  bundle: 396 queries; 155 exhausted, 191 cut, 50 not-known
+  wider: 504 queries; 168 exhausted, 246 cut, 90 not-known
+  area: 648 queries; 261 exhausted, 387 cut, 0 not-known
+reports made, or on the ordinary route the calls of the search: answers, status, answers then status, status then answers
+case | one report | two reports
+payment | 1 1 1 1 | 1 1 2 2
+payment, cut | 1 1 1 1 | 1 1 2 2
+refuted at the root | 1 1 1 1 | 1 1 2 2
+dependent draw | 1 1 1 1 | 1 1 2 2
+status not known | 1 1 1 1 | 1 1 2 2
+ordinary route | 59902 59902 59902 59902 | 59902 59902 119804 119804
+ordinary route, cut | 30262 30262 30262 30262 | 30262 30262 60524 60524

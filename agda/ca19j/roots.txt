@@ -1,0 +1,3 @@
+clients/CA19J/Runs.agda
+clients/CA19J/Marks.agda
+clients/CA19J/Controls.agda

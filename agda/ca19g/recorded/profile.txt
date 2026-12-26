@@ -1,0 +1,72 @@
+Shares of the time for the payment 120 120 60, budget 1000000, fuel 180. A build with GHC's profiler, which slows calls
+down unevenly, so these are shares and not times. One run each, in a scratch directory:
+agda --compile --ghc-flag=-rtsopts --ghc-flag=-prof --ghc-flag=-fprof-auto-top --ghc-flag=-osuf=p_o --ghc-flag=-hisuf=p_hi Main.agda
+./Main +RTS -p; the lines from 2% of the time or 5% of the allocation.
+
+pa: request 'pa 120 120 60 1000000 180'
+d_sameID_76              MAlonzo.Code.Kics.Runtime     49.3   0.0
+d_key_10                 MAlonzo.Code.CA18B.Hints      28.1   0.0
+d_meet_136               MAlonzo.Code.CA13H.Store       3.0   8.8
+du_top_92                MAlonzo.Code.CA13H.Store       2.5  23.6
+du_bindings_174          MAlonzo.Code.CA15E.Prune       2.4  13.0
+integerSub               GHC.Num.Integer                2.2  11.3
+integerAdd               GHC.Num.Integer                1.6   5.1
+du_with'45'newest_126    MAlonzo.Code.CA13H.Store       1.3  10.8
+d_needed_80              MAlonzo.Code.CA18B.Numbers     1.2   6.1
+d_size_4                 MAlonzo.Code.CA18B.Hints       0.9   5.1
+
+ia: request 'ia 120 120 60 1000000 180'
+d_sameID_76              MAlonzo.Code.Kics.Runtime     51.3   0.0
+du_top_92                MAlonzo.Code.CA13H.Store       6.3  30.3
+d_meet_136               MAlonzo.Code.CA13H.Store       6.3  11.3
+integerSub               GHC.Num.Integer                5.2  14.5
+integerAdd               GHC.Num.Integer                4.6   6.5
+d_needed_80              MAlonzo.Code.CA18B.Numbers     4.0   7.8
+addInt                   MAlonzo.RTE                    3.7   0.0
+d_meet'45'top_140        MAlonzo.Code.CA13H.Store       3.5   0.1
+subInt                   MAlonzo.RTE                    3.2   0.0
+du_with'45'newest_126    MAlonzo.Code.CA13H.Store       2.3  13.8
+d_at'45'most_330         MAlonzo.Code.CA15E.Prune       1.7   5.0
+d_size_4                 MAlonzo.Code.CA18B.Hints       1.4   6.6
+
+sa: request 'sa 120 120 60 1000000 180'
+d_sameID_76              MAlonzo.Code.Kics.Runtime     49.6   0.0
+d_key_10                 MAlonzo.Code.CA18B.Hints      32.3   0.0
+d_meet_136               MAlonzo.Code.CA13H.Store       3.2  10.4
+du_bindings_174          MAlonzo.Code.CA15E.Prune       2.6  15.3
+du_top_92                MAlonzo.Code.CA13H.Store       2.0  27.8
+integerSub               GHC.Num.Integer                1.4   7.8
+du_with'45'newest_126    MAlonzo.Code.CA13H.Store       1.0  12.7
+d_unknown'45'of_24       MAlonzo.Code.CA18B.Hints       0.9   5.6
+d_size_4                 MAlonzo.Code.CA18B.Hints       0.5   6.0
+du_among_30              MAlonzo.Code.CA18B.Hints       0.3   5.5
+
+ba: request 'ba 120 120 60 1000000 180'
+d_sameID_76              MAlonzo.Code.Kics.Runtime     50.6   0.0
+d_meet_136               MAlonzo.Code.CA13H.Store       9.3  14.0
+du_top_92                MAlonzo.Code.CA13H.Store       8.1  37.7
+d_meet'45'top_140        MAlonzo.Code.CA13H.Store       6.1   0.1
+d_decided_86             MAlonzo.Code.Kics.Runtime      3.2   0.1
+subInt                   MAlonzo.RTE                    3.2   0.0
+integerSub               GHC.Num.Integer                3.2  10.6
+integerAdd               GHC.Num.Integer                3.2   5.9
+du_find_58               MAlonzo.Code.CA19G.Index       2.3   0.0
+d_size_4                 MAlonzo.Code.CA18B.Hints       1.7   8.1
+du_with'45'newest_126    MAlonzo.Code.CA13H.Store       0.9  17.1
+
+pv: request 'pv 120 120 60 1000000 180'
+d_sameID_76              MAlonzo.Code.Kics.Runtime     83.8   0.0
+d_key_10                 MAlonzo.Code.CA18B.Hints       5.4   0.0
+d_opens_316              MAlonzo.Code.CA15E.Prune       4.6  57.5
+d_decided_86             MAlonzo.Code.Kics.Runtime      3.4   0.2
+integerSub               GHC.Num.Integer                0.3   5.7
+du_top_92                MAlonzo.Code.CA13H.Store       0.3   9.1
+du_bindings_174          MAlonzo.Code.CA15E.Prune       0.1   5.0
+
+iv: request 'iv 120 120 60 1000000 180'
+d_sameID_76              MAlonzo.Code.Kics.Runtime     85.7   0.0
+d_opens_316              MAlonzo.Code.CA15E.Prune       6.2  62.8
+d_decided_86             MAlonzo.Code.Kics.Runtime      3.3   0.2
+d_key_10                 MAlonzo.Code.CA18B.Hints       2.5   0.0
+integerSub               GHC.Num.Integer                0.3   6.3
+du_top_92                MAlonzo.Code.CA13H.Store       0.2   9.9

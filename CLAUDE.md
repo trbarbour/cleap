@@ -5,16 +5,17 @@ assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
-Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-625)
-and [briefs](doc/TASK-LEAN-AFTER-625.md). All fourteen can start independently.
-Choose parallelism to fit capacity and reserve exclusive timing slots.
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-726)
+and [briefs](doc/TASK-LEAN-AFTER-726.md). Twelve new studies can start from #746.
+Four wait for named landings. Check ownership, including earlier conditional
+work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-All CA19 studies and CAF7 can start independently at #652 under the
-[Agda plan](doc/STREAMS.md#agda-after-ca18) and [briefs](doc/TASK-AGDA-CA19.md#dispatch).
-Check local ownership. Claude chooses parallelism without a fixed study cap.
-Stagger full checks by memory capacity, reserve exclusive timing slots and
-coordinate submissions across streams. Keep the pilot's integration limits.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca21) and [CA22 briefs](doc/TASK-AGDA-CA22.md#dispatch).
+CA22A–L and CAF9A–B can start independently on #746. CA22M–P wait for
+their named landings. Preserve outstanding CA20, CA21 and CAF8 assignments.
+Claude chooses concurrency after checking ownership and capacity. Stagger
+full checks and reserve exclusive timing slots. Keep CA20G's individual landing.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
@@ -42,7 +43,7 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
 5. Confirm the merge before taking the next PR. If a PR needs more work,
    take it out of the queue and recheck it against current `main` when ready.
 
-Exception, a trial from 25 December 2026: the integrator may test and land up
-to four reviewed PRs together, at most ten times, and never Lean and Agda
-changes in one batch. Steps 2 to 5 hold for the batch as a whole. The rules
-and what ends the trial early are in `doc/CHECKS.md`, rule 5.
+Exception, since 26 December 2026: the integrator may test and land up to four
+reviewed PRs together, but never Lean and Agda changes in one batch. Steps 2
+to 5 hold for the batch as a whole. The rules and what ends this are in
+`doc/CHECKS.md`, rule 5.

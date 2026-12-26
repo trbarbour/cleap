@@ -1,0 +1,13 @@
+# Step CA19D. ../gate.py explains the kinds.
+core-root	clients/CA19D/Apart.agda	--safe --cubical-compatible
+core-root	clients/CA19D/Commute.agda	--safe --cubical-compatible
+core-root	clients/CA19D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19D/Counts.agda	--safe --cubical-compatible
+core-root	clients/CA19D/Hide.agda	--safe --cubical-compatible
+core-root	clients/CA19D/Spec.agda	--safe --cubical-compatible
+core-root	clients/CA19D/Whole.agda	--safe --cubical-compatible
+refused	test/refused/CA19D/Aliased.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19D/HiddenBit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19D/NotMoved.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19D/OtherBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19D/SameCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,69 @@
+ok      the small study as it is: exit 0, with the expected words
+ok      the small study as it is: one report over 4 schedules
+ok      the small study as it is: check.sh gives the same exit code and names the same source: exit 0
+ok      the small study as it is: all schedules leave the same interfaces
+ok      a source below another one is wrong: exit 1, with the expected words
+ok      a source below another one is wrong: one report over 4 schedules
+ok      a source below another one is wrong: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      a source below another one is wrong: no interfaces are handed over
+ok      two sources are wrong: exit 1, with the expected words
+ok      two sources are wrong: one report over 4 schedules
+ok      two sources are wrong: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      two sources are wrong: no interfaces are handed over
+ok      a warning, which is an error here: exit 1, with the expected words
+ok      a warning, which is an error here: one report over 4 schedules
+ok      a warning, which is an error here: check.sh gives the same exit code and names the same source: agda check: src/Lone.agda is not accepted
+ok      a warning, which is an error here: no interfaces are handed over
+ok      a source doesn't ask for --safe: exit 1, with the expected words
+ok      a source doesn't ask for --safe: one report over 4 schedules
+ok      a source doesn't ask for --safe: check.sh gives the same exit code and names the same source: agda check: src/Lone.agda doesn't ask for --safe on its first line
+ok      a source doesn't ask for --safe: no interfaces are handed over
+ok      a source without --safe that an earlier one imports: exit 1, with the expected words
+ok      a source without --safe that an earlier one imports: one report over 4 schedules
+ok      a source without --safe that an earlier one imports: check.sh gives the same exit code and names the same source: agda check: src/Mid1.agda doesn't ask for --safe on its first line
+ok      a source without --safe that an earlier one imports: no interfaces are handed over
+ok      a source without --safe that is wrong too, and that an earlier one imports: exit 1, with the expected words
+ok      a source without --safe that is wrong too, and that an earlier one imports: one report over 4 schedules
+ok      a source without --safe that is wrong too, and that an earlier one imports: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      a source without --safe that is wrong too, and that an earlier one imports: no interfaces are handed over
+ok      comments within comments, with imports that would make a cycle: exit 0, with the expected words
+ok      comments within comments, with imports that would make a cycle: one report over 4 schedules
+ok      comments within comments, with imports that would make a cycle: check.sh gives the same exit code and names the same source: exit 0
+ok      comments within comments, with imports that would make a cycle: all schedules leave the same interfaces
+ok      a source that another one imports is missing: exit 1, with the expected words
+ok      a source that another one imports is missing: one report over 4 schedules
+ok      a source that another one imports is missing: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      a source that another one imports is missing: no interfaces are handed over
+ok      two sources import each other: exit 1, with the expected words
+ok      two sources import each other: one report over 4 schedules
+ok      two sources import each other: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      two sources import each other: no interfaces are handed over
+ok      an old interface lies in the study, and its source is wrong now: exit 1, with the expected words
+ok      an old interface lies in the study, and its source is wrong now: one report over 4 schedules
+ok      an old interface lies in the study, and its source is wrong now: check.sh gives the same exit code and names the same source: agda check: src/Above.agda is not accepted
+ok      an old interface lies in the study, and its source is wrong now: no interfaces are handed over
+ok      a worker is killed: exit 2, with the expected words
+ok      a worker is killed: one report over 4 schedules
+ok      a worker is killed: no interfaces are handed over
+ok      the runner loses a source that nobody imports: exit 2, with the expected words
+ok      the runner loses a source that nobody imports: one report over 4 schedules
+ok      the runner loses a source that nobody imports: no interfaces are handed over
+ok      the runner loses a source that another one imports: exit 2, with the expected words
+ok      the runner loses a source that another one imports: one report over 4 schedules
+ok      the runner loses a source that another one imports: no interfaces are handed over
+ok      the runner overlooks an import: exit 2, with the expected words
+ok      the runner overlooks an import: one report over 4 schedules
+ok      the runner overlooks an import: no interfaces are handed over
+ok      the runner sees a cycle where there is none: exit 2, with the expected words
+ok      the runner sees a cycle where there is none: one report over 4 schedules
+ok      the runner sees a cycle where there is none: no interfaces are handed over
+ok      a worker gets an old interface of what it imports: exit 2, with the expected words
+ok      a worker gets an old interface of what it imports: one report over 4 schedules
+ok      a worker gets an old interface of what it imports: no interfaces are handed over
+ok      a worker has an interface of the source itself: exit 2, with the expected words
+ok      a worker has an interface of the source itself: one report over 4 schedules
+ok      a worker has an interface of the source itself: no interfaces are handed over
+ok      a worker's interface is gone when it is fetched: exit 2, with the expected words
+ok      a worker's interface is gone when it is fetched: one report over 4 schedules
+ok      a worker's interface is gone when it is fetched: no interfaces are handed over
+68 of 68 as expected

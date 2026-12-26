@@ -1,0 +1,15 @@
+# Step CA20F. ../gate.py explains the kinds.
+driver	ca20f/Main.agda	--cubical-compatible	CA20F.Program as a program; what ca20f/run.py compares and counts
+library	ca20f/ca20f.agda-lib	name: cleap-agda-ca20f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA20F/Behind.agda	--safe --cubical-compatible
+core-root	clients/CA20F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA20F/Enough.agda	--safe --cubical-compatible
+core-root	clients/CA20F/Judge.agda	--safe --cubical-compatible
+support-root	clients/CA20F/Program.agda	--safe --cubical-compatible	answers requests with each kind of evidence, CA19F as landed and two wrong rules; what ca20f/run.py compares and counts when compiled
+core-root	clients/CA20F/Queries.agda	--safe --cubical-compatible
+core-root	clients/CA20F/Right.agda	--safe --cubical-compatible
+core-root	clients/CA20F/Support.agda	--safe --cubical-compatible
+core-root	clients/CA20F/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA20F/ForgottenKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20F/UncoveredDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20F/UnusedIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

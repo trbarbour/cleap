@@ -69,7 +69,9 @@ import Cleap.Tests.REP21Calls
 import Cleap.Tests.REP27Env
 import Cleap.Tests.REP28Guards
 import Cleap.Tests.REP29Three
+import Cleap.Tests.REP33Separate
 import Cleap.Tests.REP32Three
+import Cleap.Tests.REP31Links
 import Cleap.Tests.REP5Calibration
 import Cleap.Tests.REP5Independent
 import Cleap.Tests.REP5Regressions
@@ -84,6 +86,8 @@ import Cleap.Tests.REP11Witnesses
 import Cleap.Tests.REP20Mix
 import Cleap.Tests.REP26Five
 import Cleap.Tests.REP30Origin
+import Cleap.Tests.REP34Five
+import Cleap.Tests.REP34Registration
 import Cleap.Tests.REP12Sites
 import Cleap.Tests.REP17Constructor
 import Cleap.Tests.Parallel

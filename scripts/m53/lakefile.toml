@@ -1,0 +1,16 @@
+# Step M53 (doc/TASK-LEAN-AFTER-654.md): several unknowns taken out of many requests, outside the build. `run.sh` says how to use it.
+name = "M53Measure"
+defaultTargets = ["m53"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m53"
+root = "Measure"

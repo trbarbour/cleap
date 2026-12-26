@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The live pilot of batches (Tim, 25 December: "Yes" to at most ten batches of up to four changes, never Lean with Agda).
+"""Batches: up to four ready changes tested and landed together, never Lean with Agda. A pilot of ten batches (Tim, 25 December)
+was green ten times out of ten; since 26 December the same rules hold without that limit (Tim).
 
 The rule is the one replayed in doc/reports/REPORT-I36.md 4.4, the design doc/reports/REPORT-I35.md, and what GitHub does with
 such a landing doc/reports/REPORT-I35-REHEARSAL.md. Nothing is decided here anew: the scheduler is scripts/i35/batch.py (form, test, halve,
@@ -12,7 +13,8 @@ land, journal), and who is tested alone is scripts/i27/pair.py with integrate.py
        runs on it. It lands by one merge of that pull request, and GitHub then shows each change as merged.
     3. A red batch is halved, the older half first, each half on what then is `main`. A change that fails alone goes back to
        its thread. A download that the server refused (5xx) is tried once more. Anything else that isn't green stops it.
-    4. It ends after ten batches, or at the first stop rule (`ended`). Then the changes land one at a time.
+    4. It ends at the first stop rule (`ended`), which looks at every batch in the journal. Then the changes land one at a time,
+       and Tim hears why. Going on after that is his word, and a new journal.
 
 Usage:
     scripts/batch_pilot.py --journal FILE [--log FILE] [--poll S] [--ahead PR:REASON ...] [--blocked PR:BY ...] PR [PR ...]
@@ -51,7 +53,6 @@ from batch import Candidate, Conflict, Entry, Form, Line, Member, Merged, Params
 
 PARAMS: Final = Params(size=4, wait=0.0, retries=1)
 ENOUGH: Final = 2                         # changes that fit together, before a batch is made (Tim, 25 December; it was four ready ones)
-BATCHES: Final = 10                       # Tim's bound; an eleventh is a new question
 POLICY: Final = "pilot-2"
 
 # The stop rules of REPORT-I35 5. Its first one, "a change lands later than alone", ends a sound pilot at once; so would two worse
@@ -65,7 +66,6 @@ AROUND_ONE: Final = 84.0                  # what the queue spends around the run
 PASSING: Final = "a batch that it doesn't fit: it waits for one landing, as it would for the oldest member alone"
 
 RETURNED: Final = "returned by its batch"
-LISTS: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAllImports.lean", "Cleap/Bridge/E5Fixtures.lean"})
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -101,15 +101,13 @@ class Measured:
 
 
 def ended(done: Sequence[Measured]) -> str | None:
-    """Why the pilot is over, or None."""
+    """Why no more batches are made, or None."""
     if (red := sum(m.red for m in done)) >= RED_BATCHES:
         return f"{red} red batches"
     if any(m.each is not None and m.each > MEMBER_SECONDS for m in done):
         return f"a further member cost the queue more than {MEMBER_SECONDS:.0f} seconds"
     if len(done) >= SLOWER_FROM and (more := sum(m.whole - m.serial for m in done)) > 0:
         return f"{len(done)} batches took the queue {more / 60:.0f} minutes longer than one at a time"
-    if len(done) >= BATCHES:
-        return f"all {BATCHES} batches are done"
     return None
 
 
@@ -127,6 +125,17 @@ class Job:
 
 
 DOWNLOAD: Final = re.compile(r"curl: \(\d+\) The requested URL returned error: 5\d\d\n[^\n]*##\[error\]Process completed with exit code")
+# The step that fetches the build's store has a limit in ci.yml (I42). The words are the runner's own: it says
+# the first of a step inside a composite action, as every step of this one is, and the second of a step of the job.
+RESTORE: Final = "Run ./.github/actions/restore-build"
+STALLED: Final = re.compile(r"##\[error\]The action (?:has timed out\.|'" + re.escape(RESTORE) + r"' has timed out after \d+ minutes)")
+
+
+def not_fetched(j: Job) -> str | None:
+    """Why the job never got its files, if its log shows that the change isn't the reason."""
+    if DOWNLOAD.search(j.log):
+        return "a download was refused (5xx)"
+    return "the store didn't come in time" if j.failed_step == RESTORE and STALLED.search(j.log) else None
 
 
 def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
@@ -140,8 +149,9 @@ def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
         return "cancelled", names
     if any(j.conclusion != "failure" or j.failed_step is None for j in bad):
         return "unknown", names
-    if all(DOWNLOAD.search(j.log) for j in bad):
-        return "transient", f"{names}: a download was refused (5xx)"
+    causes = {not_fetched(j) for j in bad}
+    if None not in causes:
+        return "transient", f"{names}: " + " and ".join(sorted(c for c in causes if c is not None))
     return "product", names
 
 
@@ -286,8 +296,6 @@ def why_alone(main: str, head: str) -> str | None:
         return "the memo comparison's paths"
     if (near := len(rebuilt(tip, files))) >= integrate.NEAR_ROOT:
         return f"near the root: {near} modules"
-    if files & LISTS and not integrate.is_regenerated(tip, files & LISTS):
-        return "git's merge leaves a generated list out of order"
     return None
 
 
@@ -326,7 +334,9 @@ class GitHub:
         return self.q.repo
 
     def branch(self, c: Candidate) -> str:
-        return f"{integrate.BATCH_PREFIX}{c.key}"
+        ref = f"{integrate.BATCH_PREFIX}{c.key}"
+        assert integrate.is_batch_branch(ref), ref   # or it would neither be left out of the queue nor closed when given up
+        return ref
 
     def request(self, c: Candidate) -> dict[str, Any] | None:
         """The candidate's own pull request."""
@@ -459,7 +469,7 @@ class GitHub:
     def tidy(self) -> None:
         """Closes the pull request of a batch that was given up. Its branch stays: this account can't delete one here."""
         for p in integrate.gh_pages(f"repos/{self.repo}/pulls?state=open"):
-            if str(p["head"]["ref"]).startswith(integrate.BATCH_PREFIX):
+            if integrate.is_batch_branch(str(p["head"]["ref"])):
                 integrate.gh(["-X", "PATCH", f"repos/{self.repo}/pulls/{p['number']}", "-f", "state=closed"])
 
     def run_seconds(self, run: str) -> float:
@@ -656,7 +666,7 @@ def report(done: Sequence[Measured]) -> str:
             return f"{statistics.median(xs) / 60:.0f}" if xs else "-"
         out.append(f"| {names(m.prs)}{' (red)' if m.red else ''} | {datetime.fromtimestamp(m.at, timezone.utc):%d %b %H:%M} | {med(m.seconds)} | "
                    f"{med(m.alone)} | {'-' if m.oldest is None else f'{m.oldest / 60:.0f}'} | {m.tests} | {m.whole / 60:.0f}, {m.serial / 60:.0f} | {'-' if m.each is None else f'{m.each:.0f}'} |")
-    return "\n".join([*out, "", f"{len(done)} of {BATCHES} batches. " + (f"The pilot is over: {why}." if (why := ended(done)) else "It goes on.")])
+    return "\n".join([*out, "", f"{len(done)} batches. " + (f"No more are made: {why}." if (why := ended(done)) else "It goes on.")])
 
 
 def main(argv: list[str]) -> int:

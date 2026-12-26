@@ -4,10 +4,16 @@
 # Step I14, E3 (doc/TASK-I14.md): the prohibitions of scripts/import-bounds.txt hold, and the check sees a broken one.
 python3 scripts/import-bounds.py || fail "I14: a prohibition of scripts/import-bounds.txt is broken"
 
+# Step I43: the build writes modules from the entry files, so an entry's change rebuilds what imports them.
+touched=$(python3 scripts/rebuild-sets.py --after WORKTREE --touch Audit/examples/Audit.Load.entry 2>/dev/null)
+for m in Audit.InventoryExamples Audit.Coverage Cleap.Bridge.AuditAll; do
+  grep -qxF "  $m" <<<"$touched" || fail "I43: rebuild-sets.py misses $m for an entry file"
+done
+
 scratch=$(mktemp -d)
-bounds_tree() {  # only headers are read
+bounds_tree() {  # only headers are read, and the names of the examples' entries (I43)
   rm -rf "$scratch"; mkdir -p "$scratch/scripts"
-  find . -path ./.lake -prune -o -name '*.lean' -print | tar -cf - -T - | tar -xf - -C "$scratch"
+  find . -path ./.lake -prune -o \( -name '*.lean' -o -name '*.entry' \) -print | tar -cf - -T - | tar -xf - -C "$scratch"
   cp scripts/import-bounds.txt "$scratch/scripts/"
 }
 bounds_expect() {  # $1: case, $2: exit code, $3: text the output must contain

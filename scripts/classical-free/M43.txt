@@ -1,0 +1,2 @@
+# Step M43 (doc/TASK-LEAN-AFTER-625.md): the search for an order of elimination, the experiment and its proofs.
+Cleap/Bridge/M43Order.lean

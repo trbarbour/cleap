@@ -47,7 +47,7 @@ DOC_SUFFIXES: Final = (".md", ".txt", ".svg", ".png")
 # `X.lagda.md` is a source of X, whatever its last suffix.
 AGDA_SOURCE: Final = re.compile(r"\.(agda|lagda|agda-lib)(\.|$)")
 LEAN_SOURCE: Final = re.compile(r"(\.lean$|(^|/)(lakefile\.toml|lake-manifest\.json|lean-toolchain)$)")
-LEAN_ROOTS: Final = ("Audit/", "AuditFixtures/", "Cleap/", "CleapCompat/", "Experiments/", "KicsLean/", "scripts/")
+LEAN_ROOTS: Final = ("Audit/", "AuditFixtures/", "Cleap/", "CleapCompat/", "Experiments/", "KicsLean/", "lists/", "scripts/")
 SHARED_ROOTS: Final = (".github/",)
 # What decides which checks run, or what lands, for every host.
 SHARED_FILES: Final = frozenset({"scripts/change_routes.py", "scripts/integrate.py", "scripts/integration_record.py",

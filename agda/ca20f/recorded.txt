@@ -1,0 +1,31 @@
+compared: 7992 queries, 271728 requests
+refused: 6 malformed requests
+query | asked | status known by: no evidence | all draws | the sum's keys | CA19F as landed | false: unused keys are free | false: one used key forgotten
+w | 3546 | 2115 | 2871 | 3249 | 2865 | 0 | 57
+c | 3546 | 2397 | 3153 | 3311 | 3147 | 348 | 57
+d | 900 | 599 | 817 | 817 | 817 | 0 | 16
+with the sum's keys, then as CA19F landed: keys met, keys kept, comparisons of keys to keep each once
+then the nodes, the constraints, and in the whole request for the answers the bits of keys that are compared
+query t u b c fuel | met | kept | compared | nodes | constraints | bits || met | kept | compared | nodes | constraints | bits
+w 4 3 4 2 6 | 6 | 6 | 15 | 30 | 32 | 812 || 9 | 9 | 36 | 30 | 32 | 1395
+w 40 20 40 20 60 | 60 | 60 | 1770 | 1191 | 1040 | 1041638 || 80 | 80 | 3160 | 1191 | 1040 | 1426718
+w 40 200 40 20 60 | 60 | 60 | 1770 | 1191 | 1040 | 1041638 || 260 | 260 | 33670 | 1191 | 1040 | 13628138
+w 81 20 40 20 60 | 60 | 60 | 1770 | 0 | 2 | 38140 || 80 | 80 | 3160 | 0 | 2 | 121480
+c 4 3 4 2 9 | 6 | 6 | 15 | 43 | 32 | 1310 || 9 | 9 | 36 | 43 | 50 | 2097
+c 40 20 40 20 80 | 60 | 60 | 1770 | 1801 | 1040 | 2102528 || 80 | 80 | 3160 | 1801 | 1880 | 2730368
+c 81 20 40 20 60 | 60 | 60 | 1770 | 0 | 2 | 38140 || 80 | 80 | 3160 | 0 | 2 | 121480
+d 11 0 4 0 4 | 28 | 4 | 66 | 31 | 18 | 671 || 28 | 4 | 66 | 31 | 18 | 1239
+d 83 0 40 0 40 | 1720 | 40 | 35220 | 985 | 324 | 1403683 || 1720 | 40 | 35220 | 985 | 324 | 3378323
+d 164 0 40 0 40 | 1720 | 40 | 35220 | 0 | 2 | 987320 || 1720 | 40 | 35220 | 0 | 2 | 1974640
+the status: what is known at once, and the nodes of the reference that settling walks
+query t u b c fuel | the reference | the sum's keys: known, nodes | all draws: known, nodes | CA19F as landed: known, nodes
+w 4 3 4 2 6 | exhausted | exhausted, 0 | unknown: too little fuel, 37 | unknown: too little fuel, 37
+w 40 20 40 20 60 | exhausted | exhausted, 0 | unknown: too little fuel, 10630 | unknown: too little fuel, 10630
+w 40 200 40 20 60 | exhausted | exhausted, 0 | unknown: too little fuel, 10630 | unknown: too little fuel, 10630
+w 81 20 40 20 60 | exhausted | exhausted, 0 | unknown: too little fuel, 11151 | unknown: too little fuel, 11151
+c 4 3 4 2 9 | exhausted | exhausted, 0 | exhausted, 0 | exhausted, 0
+c 40 20 40 20 80 | exhausted | exhausted, 0 | exhausted, 0 | exhausted, 0
+c 81 20 40 20 60 | exhausted | exhausted, 0 | unknown: too little fuel, 11151 | unknown: too little fuel, 11151
+d 11 0 4 0 4 | exhausted | exhausted, 0 | exhausted, 0 | exhausted, 0
+d 83 0 40 0 40 | exhausted | exhausted, 0 | exhausted, 0 | exhausted, 0
+d 164 0 40 0 40 | exhausted | exhausted, 0 | exhausted, 0 | exhausted, 0
