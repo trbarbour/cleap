@@ -94,7 +94,7 @@ ms for one request with all its updates, collections included. Median of seven r
 
 - **For 31 answers the two ways by arithmetic are close,** and their ranges overlap. The gain is in late updates of long lists.
 - **Allocation** for ten late updates: 0.03 MB against 2,462.
-- **The search was run on the small query only.** One update there takes some 40 ms, whether it brings an answer or not.
+- **The search was run on the small query only.** One update there takes 38 to 57 ms, whether it brings an answer or not.
 
 ## 7. How it was measured
 
