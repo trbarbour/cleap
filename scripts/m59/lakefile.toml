@@ -1,0 +1,16 @@
+# Step M59 (doc/TASK-LEAN-AFTER-692.md): the search for an order on many requests, outside the build. `run.sh` says how to use it.
+name = "M59Measure"
+defaultTargets = ["m59"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m59"
+root = "Measure"

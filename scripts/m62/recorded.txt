@@ -1,0 +1,283 @@
+
+== training, new systems: 2345 requests that step M30 leaves open; no way answers 14 ['train30/T30-:234', 'train30/T30-:1558', 'train30/T30-:1672', 'train30/T30-:2171', 'train100/T100-:939', 'train100/T100-:2837', 'train300/T300-:36', 'train300/T300-:93']
+  boxes-0: 2329 results, 577.6 ms (+11.8%), cost 1906425; from the boxes 0; without an answer 72.4 ms
+    microseconds: median 95.9, 95% 626.9, 99% 4412.7, most 19578.9
+    against boxes-200: gained 0 [], lost 1 ['train1000/T1000-:253'], other numbers 967 of 2329; quicker 1233; difference median -23.1, 95% 159.7, 99% 320.5, most 19537.4, least -177.7
+  boxes-20: 2330 results, 522.5 ms (+1.1%), cost 1623386; from the boxes 797; without an answer 72.3 ms
+    microseconds: median 72.5, 95% 621.8, 99% 4032.1, most 19176.6
+    against boxes-200: gained 0 [], lost 0 [], other numbers 268 of 2330; quicker 1406; difference median -24.3, 95% 83.5, 99% 229.1, most 19135.1, least -156.7
+  boxes-200: 2330 results, 516.8 ms (-0.0%), cost 1629427; from the boxes 1130; without an answer 73.2 ms
+    microseconds: median 73.9, 95% 639.1, 99% 3771.2, most 10287.2
+  boxes-2000: 2330 results, 895.8 ms (+73.3%), cost 3233857; from the boxes 1428; without an answer 79.9 ms
+    microseconds: median 80.4, 95% 1071.1, 99% 4241.1, most 10895.2
+    against boxes-200: gained 0 [], lost 0 [], other numbers 241 of 2330; quicker 683; difference median 0.4, 95% 545.6, 99% 598.8, most 656.0, least -2964.1
+  dive-1500: 2331 results, 628.1 ms (+21.5%), cost 2135057; from the boxes 3; without an answer 124.4 ms
+    microseconds: median 93.8, 95% 620.3, 99% 5451.6, most 19226.2
+    against boxes-200: gained 1 ['train100/T100-:247'], lost 0 [], other numbers 966 of 2330; quicker 1223; difference median -26.4, 95% 166.6, 99% 763.6, most 19184.7, least -153.2
+  constant-40: 2330 results, 500.1 ms (-3.2%), cost 1579038; near 459, from the boxes 973; without an answer 74.5 ms
+    microseconds: median 67.0, 95% 605.8, 99% 3873.5, most 10286.6
+    against boxes-200: gained 0 [], lost 0 [], other numbers 251 of 2330; quicker 1396; difference median -0.7, 95% 88.6, 99% 387.9, most 3003.9, least -2145.0
+  ratio-8: 2330 results, 496.0 ms (-4.0%), cost 1564442; near 374, from the boxes 943; without an answer 74.4 ms
+    microseconds: median 66.3, 95% 595.4, 99% 3870.7, most 10290.1
+    against boxes-200: gained 0 [], lost 0 [], other numbers 250 of 2330; quicker 1406; difference median -2.1, 95% 86.1, 99% 378.9, most 3015.5, least -2145.3
+  reach-8: 2330 results, 501.8 ms (-2.9%), cost 1583963; near 529, from the boxes 984; without an answer 74.3 ms
+    microseconds: median 65.3, 95% 616.1, 99% 3857.6, most 10303.2
+    against boxes-200: gained 0 [], lost 0 [], other numbers 236 of 2330; quicker 1301; difference median -0.7, 95% 87.6, 99% 403.7, most 3004.9, least -2151.1
+  reach-8-dive: 2331 results, 568.1 ms (+9.9%), cost 1894756; near 529, from the boxes 484; without an answer 108.8 ms
+    microseconds: median 81.8, 95% 606.4, 99% 4387.2, most 11778.9
+    against boxes-200: gained 1 ['train100/T100-:247'], lost 0 [], other numbers 700 of 2330; quicker 1237; difference median -0.4, 95% 187.1, 99% 478.9, most 5644.6, least -2143.2
+  the best way for each request, known afterwards: 2331 results, 436.7 ms
+
+== middle: 1001 requests that step M30 leaves open; no way answers 7 ['M60-:26', 'M60-:129', 'M60-:207', 'M60-:1761', 'M200-:1047', 'M200-:1416', 'M600-:1453']
+  boxes-0: 992 results, 187.6 ms (+7.6%), cost 745335; from the boxes 0; without an answer 21.1 ms
+    microseconds: median 81.2, 95% 477.4, 99% 2621.4, most 6117.6
+    against boxes-200: gained 0 [], lost 0 [], other numbers 442 of 992; quicker 502; difference median -2.8, 95% 160.5, 99% 295.4, most 1067.7, least -101.0
+  boxes-20: 992 results, 165.5 ms (-5.1%), cost 617692; from the boxes 366; without an answer 21.1 ms
+    microseconds: median 54.3, 95% 477.5, 99% 2601.8, most 6116.1
+    against boxes-200: gained 0 [], lost 0 [], other numbers 120 of 992; quicker 569; difference median -1.7, 95% 71.6, 99% 225.3, most 463.2, least -148.1
+  boxes-200: 992 results, 174.4 ms (+0.0%), cost 645097; from the boxes 510; without an answer 21.3 ms
+    microseconds: median 49.4, 95% 512.7, 99% 2631.7, most 6131.1
+  boxes-2000: 993 results, 307.0 ms (+76.0%), cost 1256029; from the boxes 649; without an answer 24.0 ms
+    microseconds: median 51.6, 95% 910.5, 99% 2424.3, most 6523.6
+    against boxes-200: gained 1 ['M200-:415'], lost 0 [], other numbers 114 of 992; quicker 266; difference median 0.3, 95% 499.2, 99% 568.1, most 620.4, least -5753.2
+  dive-1500: 994 results, 217.2 ms (+24.5%), cost 896527; from the boxes 2; without an answer 50.1 ms
+    microseconds: median 80.4, 95% 472.2, 99% 4842.4, most 9038.7
+    against boxes-200: gained 2 ['M200-:415', 'M600-:1844'], lost 0 [], other numbers 442 of 992; quicker 495; difference median 2.5, 95% 165.2, 99% 439.7, most 5861.8, least -136.5
+  constant-40: 992 results, 167.2 ms (-4.2%), cost 627672; near 36, from the boxes 378; without an answer 21.1 ms
+    microseconds: median 53.4, 95% 480.1, 99% 2580.1, most 6124.7
+    against boxes-200: gained 0 [], lost 0 [], other numbers 119 of 992; quicker 557; difference median -0.2, 95% 79.6, 99% 279.4, most 574.5, least -291.3
+  ratio-8: 992 results, 166.1 ms (-4.8%), cost 626272; near 23, from the boxes 374; without an answer 21.0 ms
+    microseconds: median 54.0, 95% 476.8, 99% 2627.6, most 6080.7
+    against boxes-200: gained 0 [], lost 0 [], other numbers 122 of 992; quicker 587; difference median -0.4, 95% 79.2, 99% 263.8, most 476.2, least -291.1
+  reach-8: 992 results, 169.0 ms (-3.1%), cost 636991; near 214, from the boxes 438; without an answer 22.2 ms
+    microseconds: median 47.3, 95% 587.3, 99% 2599.3, most 6125.3
+    against boxes-200: gained 0 [], lost 0 [], other numbers 113 of 992; quicker 508; difference median -0.0, 95% 112.8, 99% 439.7, most 594.0, least -3867.6
+  reach-8-dive: 994 results, 197.5 ms (+13.2%), cost 789528; near 214, from the boxes 191; without an answer 34.9 ms
+    microseconds: median 66.9, 95% 591.2, 99% 2574.7, most 9024.0
+    against boxes-200: gained 2 ['M200-:415', 'M600-:1844'], lost 0 [], other numbers 335 of 992; quicker 483; difference median 0.1, 95% 203.8, 99% 538.1, most 4046.6, least -3871.4
+  the best way for each request, known afterwards: 994 results, 135.8 ms
+
+== base: 631 requests that step M30 leaves open; no way answers 2 ['Bb:1103', 'Bb:1831']
+  boxes-0: 628 results, 135.7 ms (+25.6%), cost 492780; from the boxes 0; without an answer 12.0 ms
+    microseconds: median 99.0, 95% 578.6, 99% 2807.3, most 8736.4
+    against boxes-200: gained 0 [], lost 1 ['Ba:1255'], other numbers 304 of 628; quicker 285; difference median 13.4, 95% 233.5, 99% 553.4, most 5883.9, least -155.8
+  boxes-20: 628 results, 119.9 ms (+11.0%), cost 410749; from the boxes 233; without an answer 11.9 ms
+    microseconds: median 66.3, 95% 572.9, 99% 2808.5, most 8734.4
+    against boxes-200: gained 0 [], lost 1 ['Ba:1255'], other numbers 94 of 628; quicker 328; difference median -0.1, 95% 140.7, 99% 564.4, most 5860.5, least -151.0
+  boxes-200: 629 results, 108.1 ms (-0.0%), cost 367963; from the boxes 356; without an answer 12.1 ms
+    microseconds: median 35.0, 95% 466.0, 99% 2134.7, most 8788.3
+  boxes-2000: 629 results, 189.7 ms (+75.6%), cost 726085; from the boxes 427; without an answer 12.9 ms
+    microseconds: median 34.5, 95% 941.4, 99% 2735.4, most 9395.0
+    against boxes-200: gained 0 [], lost 0 [], other numbers 55 of 629; quicker 208; difference median 0.2, 95% 502.0, 99% 600.2, most 1190.0, least -1459.9
+  dive-1500: 629 results, 141.3 ms (+30.7%), cost 519089; from the boxes 1; without an answer 18.4 ms
+    microseconds: median 95.7, 95% 577.6, 99% 2787.8, most 11461.6
+    against boxes-200: gained 0 [], lost 0 [], other numbers 304 of 629; quicker 283; difference median 13.7, 95% 231.4, 99% 674.6, most 5905.1, least -153.4
+  constant-40: 629 results, 113.1 ms (+4.7%), cost 375844; near 303, from the boxes 363; without an answer 12.1 ms
+    microseconds: median 37.8, 95% 601.9, 99% 2733.1, most 8809.3
+    against boxes-200: gained 0 [], lost 0 [], other numbers 60 of 629; quicker 333; difference median -0.1, 95% 181.0, 99% 592.7, most 1174.7, least -1459.6
+  ratio-8: 629 results, 112.7 ms (+4.3%), cost 375319; near 246, from the boxes 343; without an answer 12.0 ms
+    microseconds: median 41.3, 95% 619.7, 99% 2730.2, most 8789.3
+    against boxes-200: gained 0 [], lost 0 [], other numbers 70 of 629; quicker 341; difference median -0.1, 95% 116.6, 99% 595.5, most 1168.0, least -1462.2
+  reach-8: 629 results, 110.7 ms (+2.5%), cost 368352; near 268, from the boxes 347; without an answer 12.1 ms
+    microseconds: median 39.1, 95% 577.5, 99% 2717.0, most 8872.8
+    against boxes-200: gained 0 [], lost 0 [], other numbers 58 of 629; quicker 322; difference median -0.0, 95% 108.9, 99% 582.2, most 1199.4, least -1458.0
+  reach-8-dive: 629 results, 121.8 ms (+12.7%), cost 424254; near 268, from the boxes 248; without an answer 18.4 ms
+    microseconds: median 55.6, 95% 580.4, 99% 2725.2, most 11491.8
+    against boxes-200: gained 0 [], lost 0 [], other numbers 151 of 629; quicker 319; difference median -0.0, 95% 248.3, 99% 599.6, most 3457.4, least -1462.8
+  the best way for each request, known afterwards: 629 results, 90.0 ms
+
+== rows: 820 requests that step M30 leaves open; no way answers 4 ['Ra:355', 'Ra:1041', 'Rb:1103', 'Rb:1831']
+  boxes-0: 814 results, 333.5 ms (+33.2%), cost 595515; from the boxes 0; without an answer 29.7 ms
+    microseconds: median 137.3, 95% 1131.1, 99% 6427.0, most 22841.9
+    against boxes-200: gained 0 [], lost 1 ['Ra:1255'], other numbers 419 of 814; quicker 324; difference median 26.0, 95% 463.8, 99% 1434.2, most 8880.0, least -1748.4
+  boxes-20: 814 results, 290.0 ms (+15.8%), cost 477357; from the boxes 345; without an answer 29.5 ms
+    microseconds: median 66.3, 95% 1077.6, 99% 6430.0, most 22822.1
+    against boxes-200: gained 0 [], lost 1 ['Ra:1255'], other numbers 123 of 814; quicker 401; difference median 0.0, 95% 288.1, 99% 1311.0, most 8742.5, least -1217.6
+  boxes-200: 815 results, 250.4 ms (+0.0%), cost 425031; from the boxes 501; without an answer 29.7 ms
+    microseconds: median 26.2, 95% 909.0, 99% 5512.5, most 22869.4
+  boxes-2000: 816 results, 322.5 ms (+28.8%), cost 813657; from the boxes 586; without an answer 31.7 ms
+    microseconds: median 26.1, 95% 1260.0, 99% 5746.9, most 23421.5
+    against boxes-200: gained 1 ['Ra:1916'], lost 0 [], other numbers 62 of 815; quicker 293; difference median 0.2, 95% 529.9, 99% 597.8, most 1108.3, least -8213.8
+  dive-1500: 816 results, 354.6 ms (+41.6%), cost 681249; from the boxes 2; without an answer 51.0 ms
+    microseconds: median 132.0, 95% 1218.7, 99% 6776.9, most 26201.6
+    against boxes-200: gained 1 ['Ra:1916'], lost 0 [], other numbers 419 of 815; quicker 322; difference median 26.9, 95% 537.2, 99% 1927.3, most 8805.8, least -154.8
+  constant-40: 814 results, 290.8 ms (+16.1%), cost 478997; near 0, from the boxes 345; without an answer 29.7 ms
+    microseconds: median 65.1, 95% 1077.3, 99% 6427.1, most 22886.1
+    against boxes-200: gained 0 [], lost 1 ['Ra:1255'], other numbers 123 of 814; quicker 395; difference median 0.1, 95% 299.6, 99% 1303.4, most 8733.4, least -389.0
+  ratio-8: 816 results, 237.4 ms (-5.2%), cost 417039; near 319, from the boxes 470; without an answer 30.2 ms
+    microseconds: median 32.1, 95% 890.2, 99% 5538.3, most 22908.1
+    against boxes-200: gained 1 ['Ra:1916'], lost 0 [], other numbers 90 of 815; quicker 392; difference median 0.0, 95% 243.9, 99% 512.8, most 3453.4, least -8221.5
+  reach-8: 816 results, 235.5 ms (-6.0%), cost 409055; near 350, from the boxes 476; without an answer 31.0 ms
+    microseconds: median 29.6, 95% 875.0, 99% 5565.0, most 23111.4
+    against boxes-200: gained 1 ['Ra:1916'], lost 0 [], other numbers 77 of 815; quicker 398; difference median 0.0, 95% 203.2, 99% 508.7, most 3466.6, least -8218.7
+  reach-8-dive: 816 results, 257.5 ms (+2.8%), cost 478108; near 350, from the boxes 327; without an answer 37.8 ms
+    microseconds: median 63.6, 95% 901.4, 99% 5302.9, most 26595.9
+    against boxes-200: gained 1 ['Ra:1916'], lost 0 [], other numbers 211 of 815; quicker 392; difference median 0.1, 95% 312.3, 99% 706.1, most 3726.5, least -8223.1
+  the best way for each request, known afterwards: 816 results, 202.2 ms
+
+== whole: 876 requests that step M30 leaves open; no way answers 4 ['Wa:355', 'Wa:1041', 'Wb:1103', 'Wb:1831']
+  boxes-0: 870 results, 524.5 ms (+41.5%), cost 614445; from the boxes 0; without an answer 50.9 ms
+    microseconds: median 217.6, 95% 1573.4, 99% 9015.8, most 36989.2
+    against boxes-200: gained 0 [], lost 1 ['Wa:1255'], other numbers 447 of 870; quicker 333; difference median 41.5, 95% 813.8, 99% 1773.2, most 12403.9, least -153.0
+  boxes-20: 870 results, 446.2 ms (+20.4%), cost 487722; from the boxes 382; without an answer 50.9 ms
+    microseconds: median 88.0, 95% 1486.5, 99% 8440.6, most 36986.7
+    against boxes-200: gained 0 [], lost 1 ['Wa:1255'], other numbers 125 of 870; quicker 385; difference median 0.1, 95% 514.2, 99% 1557.6, most 12622.1, least -151.4
+  boxes-200: 871 results, 370.7 ms (+0.0%), cost 434304; from the boxes 544; without an answer 51.0 ms
+    microseconds: median 25.7, 95% 1321.0, 99% 8139.6, most 36978.0
+  boxes-2000: 872 results, 423.0 ms (+14.1%), cost 837352; from the boxes 634; without an answer 53.1 ms
+    microseconds: median 25.5, 95% 1607.9, 99% 7148.7, most 37558.8
+    against boxes-200: gained 1 ['Wa:1916'], lost 0 [], other numbers 67 of 871; quicker 301; difference median 0.2, 95% 547.2, 99% 643.0, most 928.8, least -15764.1
+  dive-1500: 872 results, 542.9 ms (+46.4%), cost 700179; from the boxes 2; without an answer 72.8 ms
+    microseconds: median 214.7, 95% 1598.8, 99% 8908.2, most 40994.5
+    against boxes-200: gained 1 ['Wa:1916'], lost 0 [], other numbers 447 of 871; quicker 326; difference median 44.9, 95% 830.6, 99% 3244.3, most 12465.0, least -396.4
+  constant-40: 870 results, 445.1 ms (+20.1%), cost 489474; near 0, from the boxes 382; without an answer 50.5 ms
+    microseconds: median 87.8, 95% 1449.8, 99% 8393.9, most 36879.5
+    against boxes-200: gained 0 [], lost 1 ['Wa:1255'], other numbers 125 of 870; quicker 403; difference median 0.1, 95% 524.4, 99% 1561.2, most 12495.6, least -417.3
+  ratio-8: 872 results, 344.8 ms (-7.0%), cost 424185; near 344, from the boxes 514; without an answer 50.9 ms
+    microseconds: median 32.5, 95% 1226.0, 99% 7485.0, most 36943.5
+    against boxes-200: gained 1 ['Wa:1916'], lost 0 [], other numbers 93 of 871; quicker 389; difference median 0.1, 95% 308.5, 99% 629.0, most 4488.8, least -15765.0
+  reach-8: 872 results, 342.5 ms (-7.6%), cost 417713; near 378, from the boxes 517; without an answer 51.5 ms
+    microseconds: median 30.4, 95% 1212.6, 99% 7527.0, most 36980.4
+    against boxes-200: gained 1 ['Wa:1916'], lost 0 [], other numbers 80 of 871; quicker 401; difference median 0.1, 95% 263.8, 99% 605.2, most 4468.5, least -15769.9
+  reach-8-dive: 872 results, 376.3 ms (+1.5%), cost 490253; near 378, from the boxes 355; without an answer 58.0 ms
+    microseconds: median 82.8, 95% 1283.8, 99% 7483.4, most 40445.7
+    against boxes-200: gained 1 ['Wa:1916'], lost 0 [], other numbers 223 of 871; quicker 395; difference median 0.1, 95% 405.7, 99% 992.8, most 4462.3, least -15759.1
+  the best way for each request, known afterwards: 872 results, 297.6 ms
+
+== steep: 1098 requests that step M30 leaves open; no way answers 12 ['P:339', 'P:372', 'P:650', 'P:655', 'P:1192', 'P:1348', 'P:2293', 'P:2457']
+  boxes-0: 1078 results, 428.6 ms (+41.2%), cost 1451730; from the boxes 0; without an answer 57.6 ms
+    microseconds: median 120.6, 95% 1728.7, 99% 5818.3, most 7938.0
+    against boxes-200: gained 0 [], lost 2 ['P:752', 'P:1196'], other numbers 639 of 1078; quicker 304; difference median 48.5, 95% 401.3, 99% 1711.0, most 5582.5, least -144.1
+  boxes-20: 1079 results, 362.3 ms (+19.4%), cost 1152880; from the boxes 535; without an answer 57.5 ms
+    microseconds: median 38.1, 95% 1528.1, 99% 5732.9, most 7977.3
+    against boxes-200: gained 0 [], lost 1 ['P:1196'], other numbers 194 of 1079; quicker 408; difference median 0.2, 95% 268.0, 99% 1098.8, most 5591.3, least -192.1
+  boxes-200: 1080 results, 303.5 ms (+0.0%), cost 929181; from the boxes 795; without an answer 58.1 ms
+    microseconds: median 15.7, 95% 1169.3, 99% 5834.2, most 7980.2
+  boxes-2000: 1082 results, 321.6 ms (+6.0%), cost 1017411; from the boxes 951; without an answer 63.9 ms
+    microseconds: median 15.7, 95% 1325.7, 99% 6088.2, most 8566.9
+    against boxes-200: gained 2 ['P:513', 'P:1422'], lost 0 [], other numbers 104 of 1080; quicker 496; difference median 0.0, 95% 481.9, 99% 581.1, most 634.6, least -6245.6
+  dive-1500: 1086 results, 486.8 ms (+60.4%), cost 1694486; from the boxes 8; without an answer 109.2 ms
+    microseconds: median 119.1, 95% 1807.1, 99% 8148.9, most 11753.4
+    against boxes-200: gained 6 ['P:513', 'P:1422', 'P:1923', 'P:2895', 'P:3338'], lost 0 [], other numbers 639 of 1080; quicker 289; difference median 50.9, 95% 509.3, 99% 3664.0, most 9701.3, least -207.5
+  constant-40: 1079 results, 361.3 ms (+19.0%), cost 1155076; near 0, from the boxes 535; without an answer 57.3 ms
+    microseconds: median 38.2, 95% 1558.2, 99% 5759.8, most 7887.6
+    against boxes-200: gained 0 [], lost 1 ['P:1196'], other numbers 194 of 1079; quicker 417; difference median 0.2, 95% 265.6, 99% 1103.3, most 5458.5, least -206.7
+  ratio-8: 1079 results, 352.3 ms (+16.1%), cost 1120869; near 146, from the boxes 585; without an answer 58.3 ms
+    microseconds: median 20.6, 95% 1402.7, 99% 5772.7, most 7902.1
+    against boxes-200: gained 0 [], lost 1 ['P:1196'], other numbers 188 of 1079; quicker 402; difference median 0.1, 95% 273.9, 99% 890.9, most 5539.1, least -1664.1
+  reach-8: 1079 results, 313.4 ms (+3.3%), cost 992638; near 695, from the boxes 780; without an answer 61.5 ms
+    microseconds: median 16.9, 95% 1294.6, 99% 6050.9, most 8230.6
+    against boxes-200: gained 0 [], lost 1 ['P:1196'], other numbers 119 of 1079; quicker 322; difference median 0.3, 95% 391.8, 99% 561.2, most 3953.3, least -6260.9
+  reach-8-dive: 1082 results, 342.8 ms (+13.0%), cost 1130304; near 695, from the boxes 638; without an answer 76.7 ms
+    microseconds: median 32.8, 95% 1322.1, 99% 6609.5, most 11712.8
+    against boxes-200: gained 2 ['P:513', 'P:1422'], lost 0 [], other numbers 232 of 1080; quicker 374; difference median 0.2, 95% 412.4, 99% 827.6, most 4556.5, least -6250.7
+  the best way for each request, known afterwards: 1086 results, 249.7 ms
+
+== sparse: 563 requests that step M30 leaves open; no way answers 11 ['S:213', 'S:268', 'S:514', 'S:615', 'S:735', 'S:1020', 'S:1439', 'S:1801']
+  boxes-0: 551 results, 407.5 ms (+3.9%), cost 1052580; from the boxes 0; without an answer 78.2 ms
+    microseconds: median 222.6, 95% 3377.4, 99% 8830.6, most 10278.5
+    against boxes-200: gained 0 [], lost 0 [], other numbers 92 of 551; quicker 423; difference median -57.0, 95% 389.3, 99% 1406.4, most 2507.0, least -164.3
+  boxes-20: 551 results, 389.1 ms (-0.8%), cost 993757; from the boxes 88; without an answer 78.3 ms
+    microseconds: median 203.7, 95% 3394.2, 99% 8806.0, most 10226.8
+    against boxes-200: gained 0 [], lost 0 [], other numbers 37 of 551; quicker 442; difference median -51.1, 95% 192.8, 99% 1207.3, most 2518.2, least -154.7
+  boxes-200: 551 results, 392.2 ms (+0.0%), cost 1009002; from the boxes 136; without an answer 78.9 ms
+    microseconds: median 222.9, 95% 3384.8, 99% 8918.3, most 10289.1
+  boxes-2000: 552 results, 553.0 ms (+41.0%), cost 1569384; from the boxes 203; without an answer 85.1 ms
+    microseconds: median 716.8, 95% 3607.9, 99% 8904.7, most 10940.5
+    against boxes-200: gained 1 ['S:1453'], lost 0 [], other numbers 58 of 551; quicker 116; difference median 492.9, 95% 631.9, 99% 851.6, most 1025.9, least -9906.2
+  dive-1500: 552 results, 453.2 ms (+15.6%), cost 1212412; from the boxes 1; without an answer 127.5 ms
+    microseconds: median 218.9, 95% 3329.3, 99% 11463.0, most 13411.6
+    against boxes-200: gained 1 ['S:1453'], lost 0 [], other numbers 92 of 551; quicker 417; difference median -61.4, 95% 515.3, 99% 4132.3, most 6595.2, least -141.8
+  constant-40: 551 results, 387.4 ms (-1.2%), cost 994883; near 0, from the boxes 88; without an answer 78.2 ms
+    microseconds: median 199.0, 95% 3330.2, 99% 8869.0, most 10234.7
+    against boxes-200: gained 0 [], lost 0 [], other numbers 37 of 551; quicker 448; difference median -53.3, 95% 189.0, 99% 850.0, most 2520.6, least -189.9
+  ratio-8: 551 results, 387.3 ms (-1.2%), cost 994883; near 0, from the boxes 88; without an answer 78.0 ms
+    microseconds: median 198.7, 95% 3339.5, 99% 8845.1, most 10169.4
+    against boxes-200: gained 0 [], lost 0 [], other numbers 37 of 551; quicker 462; difference median -54.2, 95% 187.5, 99% 839.2, most 2499.0, least -135.2
+  reach-8: 551 results, 386.8 ms (-1.4%), cost 992446; near 10, from the boxes 93; without an answer 78.3 ms
+    microseconds: median 196.6, 95% 3324.2, 99% 8886.5, most 10191.2
+    against boxes-200: gained 0 [], lost 0 [], other numbers 35 of 551; quicker 443; difference median -52.8, 95% 188.4, 99% 832.2, most 2478.7, least -145.8
+  reach-8-dive: 552 results, 451.3 ms (+15.1%), cost 1207747; near 10, from the boxes 9; without an answer 127.9 ms
+    microseconds: median 217.4, 95% 3321.4, 99% 11533.2, most 13437.8
+    against boxes-200: gained 1 ['S:1453'], lost 0 [], other numbers 87 of 551; quicker 419; difference median -62.0, 95% 520.8, 99% 4146.9, most 6457.9, least -137.5
+  the best way for each request, known afterwards: 552 results, 322.6 ms
+
+== equation: 384 requests that step M30 leaves open; no way answers 6 ['Q:569', 'Q:833', 'Q:2957', 'Q:3380', 'Q:3389', 'Q:3866']
+  boxes-0: 364 results, 146.6 ms (+300.2%), cost 606225; from the boxes 0; without an answer 1.2 ms
+    microseconds: median 88.5, 95% 1394.3, 99% 6378.7, most 6919.1
+    against boxes-200: gained 0 [], lost 12 ['Q:115', 'Q:297', 'Q:806', 'Q:1128', 'Q:1544'], other numbers 137 of 364; quicker 42; difference median 62.5, 95% 992.4, 99% 6048.8, most 6566.1, least -95.6
+  boxes-20: 367 results, 102.5 ms (+179.8%), cost 398519; from the boxes 226; without an answer 1.2 ms
+    microseconds: median 12.0, 95% 1100.4, 99% 6146.7, most 6899.2
+    against boxes-200: gained 0 [], lost 9 ['Q:115', 'Q:297', 'Q:806', 'Q:1128', 'Q:1544'], other numbers 43 of 367; quicker 81; difference median 0.4, 95% 565.8, 99% 5859.3, most 6652.7, least -84.4
+  boxes-200: 376 results, 36.6 ms (-0.0%), cost 142110; from the boxes 345; without an answer 1.5 ms
+    microseconds: median 11.3, 95% 285.2, 99% 2825.5, most 6936.9
+  boxes-2000: 377 results, 24.0 ms (-34.5%), cost 94806; from the boxes 372; without an answer 3.3 ms
+    microseconds: median 11.4, 95% 276.7, 99% 932.3, most 4777.4
+    against boxes-200: gained 1 ['Q:434'], lost 0 [], other numbers 7 of 376; quicker 191; difference median 0.0, 95% 6.2, 99% 402.2, most 491.0, least -6799.7
+  dive-1500: 378 results, 174.6 ms (+376.4%), cost 726895; from the boxes 14; without an answer 28.5 ms
+    microseconds: median 88.7, 95% 2416.2, 99% 6584.4, most 7649.3
+    against boxes-200: gained 2 ['Q:434', 'Q:1651'], lost 0 [], other numbers 137 of 376; quicker 36; difference median 66.7, 95% 1350.3, 99% 6536.3, most 7485.5, least -91.8
+  constant-40: 377 results, 24.0 ms (-34.5%), cost 95574; near 384, from the boxes 372; without an answer 3.3 ms
+    microseconds: median 11.5, 95% 289.1, 99% 918.0, most 4771.3
+    against boxes-200: gained 1 ['Q:434'], lost 0 [], other numbers 7 of 376; quicker 117; difference median 0.2, 95% 2.3, 99% 395.4, most 495.8, least -6800.1
+  ratio-8: 377 results, 23.9 ms (-34.8%), cost 95598; near 380, from the boxes 371; without an answer 3.2 ms
+    microseconds: median 11.6, 95% 281.9, 99% 922.9, most 4738.3
+    against boxes-200: gained 1 ['Q:434'], lost 0 [], other numbers 7 of 376; quicker 96; difference median 0.3, 95% 1.4, 99% 400.9, most 494.6, least -6810.6
+  reach-8: 377 results, 23.9 ms (-34.9%), cost 95316; near 376, from the boxes 369; without an answer 3.3 ms
+    microseconds: median 11.7, 95% 287.4, 99% 924.3, most 4772.1
+    against boxes-200: gained 1 ['Q:434'], lost 0 [], other numbers 7 of 376; quicker 109; difference median 0.2, 95% 2.1, 99% 401.2, most 483.9, least -6809.4
+  reach-8-dive: 377 results, 24.1 ms (-34.1%), cost 97309; near 376, from the boxes 364; without an answer 3.3 ms
+    microseconds: median 11.7, 95% 282.9, 99% 930.0, most 4820.1
+    against boxes-200: gained 1 ['Q:434'], lost 0 [], other numbers 9 of 376; quicker 128; difference median 0.2, 95% 19.0, 99% 394.2, most 482.6, least -6811.4
+  the best way for each request, known afterwards: 378 results, 18.3 ms
+
+== all unseen: 5373 requests that step M30 leaves open; no way answers 46 ['middle/M60-:26', 'middle/M60-:129', 'middle/M60-:207', 'middle/M60-:1761', 'middle/M200-:1047', 'middle/M200-:1416', 'middle/M600-:1453', 'base/Bb:1103']
+  boxes-0: 5297 results, 2164.1 ms (+32.3%), cost 5558610; from the boxes 0; without an answer 250.6 ms
+    microseconds: median 124.2, 95% 1383.1, 99% 6070.0, most 36989.2
+    against boxes-200: gained 0 [], lost 17 ['base/Ba:1255', 'rows/Ra:1255', 'whole/Wa:1255', 'steep/P:752', 'steep/P:1196'], other numbers 2480 of 5297; quicker 2213; difference median 22.9, 95% 443.6, 99% 1481.5, most 12403.9, least -1748.4
+  boxes-20: 5301 results, 1875.5 ms (+14.6%), cost 4538676; from the boxes 2175; without an answer 250.4 ms
+    microseconds: median 68.4, 95% 1265.4, 99% 5898.9, most 36986.7
+    against boxes-200: gained 0 [], lost 13 ['base/Ba:1255', 'rows/Ra:1255', 'whole/Wa:1255', 'steep/P:1196', 'equation/Q:115'], other numbers 736 of 5301; quicker 2614; difference median 0.0, 95% 266.0, 99% 1214.5, most 12622.1, least -1217.6
+  boxes-200: 5314 results, 1635.9 ms (+0.0%), cost 3952688; from the boxes 3187; without an answer 252.8 ms
+    microseconds: median 27.8, 95% 1023.7, 99% 5523.8, most 36978.0
+  boxes-2000: 5321 results, 2140.9 ms (+30.9%), cost 6314724; from the boxes 3822; without an answer 274.0 ms
+    microseconds: median 27.6, 95% 1391.1, 99% 5397.3, most 37558.8
+    against boxes-200: gained 7 ['middle/M200-:415', 'rows/Ra:1916', 'whole/Wa:1916', 'steep/P:513', 'steep/P:1422'], lost 0 [], other numbers 467 of 5314; quicker 1871; difference median 0.2, 95% 555.8, 99% 628.7, most 1190.0, least -15764.1
+  dive-1500: 5327 results, 2370.5 ms (+44.9%), cost 6430837; from the boxes 30; without an answer 457.5 ms
+    microseconds: median 122.3, 95% 1440.7, 99% 7582.0, most 40994.5
+    against boxes-200: gained 13 ['middle/M200-:415', 'middle/M600-:1844', 'rows/Ra:1916', 'whole/Wa:1916', 'steep/P:513'], lost 0 [], other numbers 2480 of 5314; quicker 2168; difference median 24.0, 95% 512.3, 99% 3332.2, most 12465.0, least -396.4
+  constant-40: 5312 results, 1788.9 ms (+9.3%), cost 4217520; near 723, from the boxes 2463; without an answer 252.2 ms
+    microseconds: median 56.0, 95% 1203.4, 99% 5613.6, most 36879.5
+    against boxes-200: gained 1 ['equation/Q:434'], lost 3 ['rows/Ra:1255', 'whole/Wa:1255', 'steep/P:1196'], other numbers 665 of 5311; quicker 2670; difference median 0.0, 95% 249.6, 99% 910.2, most 12495.6, least -6800.1
+  ratio-8: 5316 results, 1624.4 ms (-0.7%), cost 4054165; near 1458, from the boxes 2745; without an answer 253.6 ms
+    microseconds: median 42.6, 95% 1054.0, 99% 5081.5, most 36943.5
+    against boxes-200: gained 3 ['rows/Ra:1916', 'whole/Wa:1916', 'equation/Q:434'], lost 1 ['steep/P:1196'], other numbers 607 of 5313; quicker 2669; difference median 0.0, 95% 190.8, 99% 561.9, most 5539.1, least -15765.0
+  reach-8: 5316 results, 1581.7 ms (-3.3%), cost 3912511; near 2291, from the boxes 3020; without an answer 259.9 ms
+    microseconds: median 33.7, 95% 1014.4, 99% 5128.4, most 36980.4
+    against boxes-200: gained 3 ['rows/Ra:1916', 'whole/Wa:1916', 'equation/Q:434'], lost 1 ['steep/P:1196'], other numbers 489 of 5313; quicker 2503; difference median 0.1, 95% 206.3, 99% 541.7, most 4468.5, least -15769.9
+  reach-8-dive: 5322 results, 1771.3 ms (+8.3%), cost 4617503; near 2291, from the boxes 2132; without an answer 356.8 ms
+    microseconds: median 63.4, 95% 1068.0, 99% 6609.5, most 40445.7
+    against boxes-200: gained 8 ['middle/M200-:415', 'middle/M600-:1844', 'rows/Ra:1916', 'whole/Wa:1916', 'steep/P:513'], lost 0 [], other numbers 1248 of 5314; quicker 2510; difference median 0.1, 95% 349.0, 99% 900.5, most 6457.9, least -15759.1
+  the best way for each request, known afterwards: 5327 results, 1316.1 ms
+
+== scaled systems against their originals, for the requests that are open in both
+  rows: 820 open, 616 of them in `base` too
+    boxes-0: another plan 0, other numbers 0, cost 487155 and 487155
+    boxes-20: another plan 0, other numbers 0, cost 407921 and 407921
+    boxes-200: another plan 0, other numbers 0, cost 364667 and 364667
+    boxes-2000: another plan 0, other numbers 0, cost 717617 and 717617
+    dive-1500: another plan 0, other numbers 0, cost 513464 and 513464
+    constant-40: another plan 295, other numbers 92, cost 373413 and 409153
+    ratio-8: another plan 0, other numbers 0, cost 372888 and 372888
+    reach-8: another plan 0, other numbers 0, cost 365489 and 365489
+    reach-8-dive: another plan 0, other numbers 0, cost 420318 and 420318
+  whole: 876 open, 627 of them in `base` too
+    boxes-0: another plan 0, other numbers 0, cost 490980 and 490980
+    boxes-20: another plan 0, other numbers 0, cost 409711 and 409711
+    boxes-200: another plan 0, other numbers 0, cost 366565 and 366565
+    boxes-2000: another plan 0, other numbers 0, cost 721087 and 721087
+    dive-1500: another plan 0, other numbers 0, cost 517289 and 517289
+    constant-40: another plan 302, other numbers 93, cost 374798 and 410965
+    ratio-8: another plan 0, other numbers 0, cost 374273 and 374273
+    reach-8: another plan 0, other numbers 0, cost 367306 and 367306
+    reach-8-dive: another plan 0, other numbers 0, cost 422743 and 422743
