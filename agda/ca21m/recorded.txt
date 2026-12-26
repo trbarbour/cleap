@@ -1,0 +1,37 @@
+compared: 4300 pages of small payments and 52 of large ones, 77613 requests
+  a faulty status, the status of the page alone: noticed at 740 pages
+  a faulty status, one unit too few is enough: noticed at 690 pages
+nodes entered, and for the client and the control also joined cells. With the status the counts are the same, but for the reference
+t b c fuel | page | client | strict control | CA19G's walk | unpruned, one after the other: nodes, joined cells | reference | reference, with its status
+4 4 2 6 | none | 0, 0 | 39, 13 | 0 | 0, 0 | 0 | 67
+4 4 2 6 | first | 12, 3 | 39, 13 | 39 | 14, 3 | 67 | 67
+4 4 2 6 | middle | 39, 13 | 39, 13 | 39 | 67, 18 | 67 | 67
+4 4 2 6 | all | 39, 13 | 39, 13 | 39 | 67, 18 | 67 | 67
+120 120 60 180 | none | 0, 0 | 9754, 2130 | 0 | 0, 0 | 0 | 249061
+120 120 60 180 | first | 186, 61 | 9754, 2130 | 9754 | 2073, 61 | 249061 | 249061
+120 120 60 180 | middle | 6816, 1815 | 9754, 2130 | 9754 | 160493, 4858 | not run | not run
+120 120 60 180 | all | 9754, 2130 | 9754, 2130 | 9754 | 249061, 7500 | not run | not run
+120 120 60 90 | none | 0, 0 | 5439, 1765 | 0 | 0, 0 | 0 | 102214
+120 120 60 90 | first | 186, 61 | 5439, 1765 | 5439 | 2073, 61 | 102214 | 102214
+120 120 60 90 | middle | 5439, 1765 | 5439, 1765 | 5439 | 102214, 3717 | not run | not run
+120 120 60 90 | all | 5439, 1765 | 5439, 1765 | 5439 | 102214, 3717 | not run | not run
+240 120 60 180 | none | 0, 0 | 9, 4 | 0 | 0, 0 | 0 | 243453
+240 120 60 180 | first | 9, 2 | 9, 4 | 9 | 6, 2 | 243453 | 243453
+240 120 60 180 | middle | 9, 4 | 9, 4 | 9 | 243453, 7382 | not run | not run
+240 120 60 180 | all | 9, 4 | 9, 4 | 9 | 243453, 7382 | not run | not run
+241 120 60 180 | none | 0, 0 | 1, 0 | 0 | 0, 0 | 0 | 243451
+241 120 60 180 | first | 1, 0 | 1, 0 | 1 | 243451, 7380 | 243451 | 243451
+241 120 60 180 | middle | 1, 0 | 1, 0 | 1 | 243451, 7380 | not run | not run
+241 120 60 180 | all | 1, 0 | 1, 0 | 1 | 243451, 7380 | not run | not run
+241 120 60 90 | none | 0, 0 | 1, 0 | 0 | 0, 0 | 0 | 100011
+241 120 60 90 | first | 1, 0 | 1, 0 | 1 | 100011, 3660 | 100011 | 100011
+241 120 60 90 | middle | 1, 0 | 1, 0 | 1 | 100011, 3660 | not run | not run
+241 120 60 90 | all | 1, 0 | 1, 0 | 1 | 100011, 3660 | not run | not run
+0 120 60 180 | none | 0, 0 | 424, 180 | 0 | 0, 0 | 0 | 243631
+0 120 60 180 | first | 424, 180 | 424, 180 | 424 | 243631, 7380 | 243631 | 243631
+0 120 60 180 | middle | 424, 180 | 424, 180 | 424 | 243631, 7380 | not run | not run
+0 120 60 180 | all | 424, 180 | 424, 180 | 424 | 243631, 7380 | not run | not run
+120 120 1 121 | none | 0, 0 | 256, 125 | 0 | 0, 0 | 0 | 731
+120 120 1 121 | first | 9, 2 | 256, 125 | 256 | 8, 2 | 731 | 731
+120 120 1 121 | middle | 256, 125 | 256, 125 | 256 | 731, 244 | 731 | 731
+120 120 1 121 | all | 256, 125 | 256, 125 | 256 | 731, 244 | 731 | 731
