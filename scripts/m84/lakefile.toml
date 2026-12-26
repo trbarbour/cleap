@@ -1,0 +1,25 @@
+# Step M84 (doc/TASK-LEAN-AFTER-811.md): the search by cases with each point worked out once, outside the build. `run.sh` says how to use it.
+name = "M84Measure"
+defaultTargets = ["m84", "m84count"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Run"
+
+[[lean_exe]]
+name = "m84"
+root = "Measure"
+
+# The same program, in which every call of `solve` from another module goes through `count.c`. Its own steps aren't calls.
+[[lean_exe]]
+name = "m84count"
+root = "Count"
+moreLinkArgs = [".lake/count.o", "-Wl,--wrap=lp_KicsLean_Cleap_Bridge_LeastPoint_solve"]

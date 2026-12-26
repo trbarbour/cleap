@@ -1,0 +1,3 @@
+clients/CA24P/Package.agda
+clients/CA24P/Right.agda
+clients/CA24P/Controls.agda

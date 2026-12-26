@@ -1,0 +1,39 @@
+compared: 37550 pages, 77854 rows: end by end, row by row, with a pass for each row, and the clean cuts with the numbers among the winners
+queries: 5691
+  whose order changes: 1289
+  with halted rows beside others: 735
+pages not cut: 30831
+  whose rows change places: 1352
+pages cut, and in one piece in the same place by luck: 4557
+pages cut and moved or scattered: 2162
+pages with a winner whose number among the winners changes: 570
+noticed: the same numbers read again, in 3900 pages; counting on from the first row, in 3408
+refused: 10 malformed requests
+what one request enters: draws looked at by the pass over the page (movedC), by carrying a row (carryC), by finding its place
+again (place-atC), and by going on below a halted draw (rank-ofC, fateC); all functions of the solver that lists completions
+request | engine | movedC | carryC | place-atC | rank-ofC | fateC | solver
+64 keys, 1 row of one finished end | m | 16 | 0 | 0 | 0 | 0 | 0
+64 keys, 1 row of one finished end | r | 0 | 16 | 16 | 0 | 0 | 0
+64 keys, 1 row of one halted end | m | 9 | 0 | 0 | 8 | 8 | 0
+64 keys, 1 row of one halted end | r | 0 | 9 | 16 | 8 | 0 | 0
+64 keys, 8 rows of one finished end | m | 16 | 0 | 0 | 0 | 0 | 0
+64 keys, 8 rows of one finished end | p | 128 | 0 | 0 | 0 | 0 | 0
+64 keys, 8 rows of one finished end | r | 0 | 128 | 128 | 0 | 0 | 0
+64 keys, 8 rows of one halted end | m | 9 | 0 | 0 | 19 | 19 | 0
+64 keys, 8 rows of one halted end | p | 72 | 0 | 0 | 19 | 19 | 0
+64 keys, 8 rows of one halted end | r | 0 | 72 | 83 | 19 | 0 | 0
+64 keys, 64 rows of one finished end | m | 16 | 0 | 0 | 0 | 0 | 0
+64 keys, 64 rows of one finished end | p | 1024 | 0 | 0 | 0 | 0 | 0
+64 keys, 64 rows of one finished end | r | 0 | 1024 | 1024 | 0 | 0 | 0
+64 keys, 64 rows of one halted end | m | 9 | 0 | 0 | 128 | 128 | 0
+64 keys, 64 rows of one halted end | p | 576 | 0 | 0 | 128 | 128 | 0
+64 keys, 64 rows of one halted end | r | 0 | 576 | 640 | 128 | 0 | 0
+256 keys, 64 rows of one finished end | m | 16 | 0 | 0 | 0 | 0 | 0
+256 keys, 64 rows of one finished end | p | 1024 | 0 | 0 | 0 | 0 | 0
+256 keys, 1 row of a halted end | m | 9 | 0 | 0 | 8 | 8 | 0
+8 keys, 256 rows, each a finished end | m | 255 | 0 | 0 | 0 | 0 | 0
+8 keys, 256 rows, each a finished end | p | 2048 | 0 | 0 | 0 | 0 | 0
+8 keys, 256 rows, each a finished end | r | 0 | 2048 | 2048 | 0 | 0 | 0
+8 keys, 256 rows of 16 halted ends | m | 31 | 0 | 0 | 1024 | 1024 | 0
+8 keys, 256 rows of 16 halted ends | p | 1280 | 0 | 0 | 1024 | 1024 | 0
+8 keys, 256 rows of 16 halted ends | r | 0 | 1280 | 2048 | 1024 | 0 | 0
