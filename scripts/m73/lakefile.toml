@@ -1,0 +1,16 @@
+# Step M73 (doc/TASK-LEAN-AFTER-726.md): advice from a point that fails, outside the build. `run.sh` says how to use it.
+name = "M73Measure"
+defaultTargets = ["m73"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m73"
+root = "Measure"
