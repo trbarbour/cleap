@@ -1,0 +1,11 @@
+# Step CA25J. ../gate.py explains the kinds.
+driver	ca25j/Main.agda	--cubical-compatible	CA25J.Program as a program, which can also weigh what is held at a pause; what ca25j/run.py compares, counts and times
+library	ca25j/ca25j.agda-lib	name: cleap-agda-ca25j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25J/Frugal.agda	--safe --cubical-compatible
+core-root	clients/CA25J/Right.agda	--safe --cubical-compatible
+core-root	clients/CA25J/Wrong.agda	--safe --cubical-compatible
+support-root	clients/CA25J/Program.agda	--safe --cubical-compatible	a client of a stored number with a credit and moves, beside CA24A's and two wrong ones; what ca25j/run.py compares, counts and times when compiled
+refused	test/refused/CA25J/AnswersKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25J/ChargedTheGrant.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25J/CreditBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

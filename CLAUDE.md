@@ -1,9 +1,8 @@
 # Coordinating CLeaP
-
-**Current Agda assignments** · Use [CA24 and CAF11](doc/TASK-AGDA-CA24.md#dispatch)
-in place of the older Agda start lists below. Check existing owners first.
-CA24A–N and CAF11 use #863 independently. CA24O–S have separate landing
-conditions. Keep timings exclusive and stagger full checks.
+**Agda after CA25** · [CA26 and CAF13](doc/TASK-AGDA-CA26.md#dispatch)
+supersede every CA24 and CA25 start list in these instructions and STREAMS.
+Fifteen studies start independently on #920. CA26O–T need named landings.
+Check ownership and capacity first. Keep #958 with its owner.
 
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
@@ -15,6 +14,12 @@ landings. Check local owners first.
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
+
+**Current Lean assignments** · [Review](doc/REVIEW-LEAN-AFTER-867.md) and
+[briefs](doc/TASK-LEAN-AFTER-867.md#dispatch) supersede older Lean start lists
+below. Fourteen studies start independently on #926. Seven wait for named
+landings. Check existing owners including M82 before dispatch.
+
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
 Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-811)
@@ -23,12 +28,10 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca22) and [CA23 briefs](doc/TASK-AGDA-CA23.md#dispatch).
-CA23A–N and CAF10 can start independently on #766. CA23O–S wait for
-their named landings. Preserve existing assignments including CA22P,
-the audit changes and CA11J change 11. Claude chooses concurrency after
-checking capacity and ownership. Stagger full checks and reserve exclusive
-timing slots.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca24) and [CA25 briefs](doc/TASK-AGDA-CA25.md#dispatch).
+CA25A–N and CAF12 can start independently on #926. CA25O–T wait for
+their named landings. Check existing owners first. Claude chooses concurrency.
+Stagger full checks and reserve exclusive timing slots across streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
