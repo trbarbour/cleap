@@ -1,0 +1,5 @@
+clients/CA20E/Controls.agda
+clients/CA20E/Count.agda
+clients/CA20E/Distinct.agda
+clients/CA20E/Fuel.agda
+clients/CA20E/Readout.agda
