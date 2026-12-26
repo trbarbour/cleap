@@ -1,0 +1,19 @@
+load | store | client | transitions | median ms (least to most) | bytes allocated per transition | most live MB
+the only answer after 2^19 nodes | list | no number | 524305 | 394 (386 to 408) | 472 | 78.17
+the only answer after 2^19 nodes | list | counted | 524305 | 442 (437 to 458) | 496 | 78.30
+the only answer after 2^19 nodes | list | wrong: second walk | 524305 | 768 (758 to 783) | 816 | 127.67
+the only answer after 2^19 nodes | compressed | no number | 524305 | 575 (563 to 600) | 863 | 123.47
+the only answer after 2^19 nodes | compressed | counted | 524305 | 579 (572 to 600) | 887 | 124.50
+the only answer after 2^19 nodes | compressed | wrong: second walk | 524305 | 1113 (1091 to 1137) | 1597 | 212.37
+the same, 525 requests within 1,000 | list | no number | 524305 | 456 (445 to 461) | 474 | 79.43
+the same, 525 requests within 1,000 | list | counted | 524305 | 439 (429 to 450) | 501 | 78.61
+the same, 525 requests within 1,000 | list | wrong: second walk | 524305 | 692 (685 to 711) | 821 | 84.40
+the same, 525 requests within 1,000 | compressed | no number | 524305 | 584 (576 to 593) | 865 | 124.02
+the same, 525 requests within 1,000 | compressed | counted | 524305 | 582 (565 to 598) | 891 | 123.54
+the same, 525 requests within 1,000 | compressed | wrong: second walk | 524305 | 727 (710 to 746) | 1306 | 123.63
+1,024 paths of 210 choices | list | no number | 3681 | 198 (197 to 252) | 1952 | 0.27
+1,024 paths of 210 choices | list | counted | 3681 | 199 (198 to 202) | 1974 | 0.27
+1,024 paths of 210 choices | list | wrong: second walk | 3681 | 390 (389 to 394) | 2253 | 0.41
+1,024 paths of 210 choices | compressed | no number | 3681 | 21 (20 to 22) | 10042 | 4.46
+1,024 paths of 210 choices | compressed | counted | 3681 | 19 (18 to 21) | 10064 | 4.46
+1,024 paths of 210 choices | compressed | wrong: second walk | 3681 | 30 (30 to 32) | 18433 | 4.59
