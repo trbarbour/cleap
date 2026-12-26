@@ -1,0 +1,2 @@
+# Step REP90 (doc/TASK-LEAN-AFTER-928.md): 1,994 tails for seven shared fields.
+Cleap/Tests/REP90Best.lean
