@@ -1,0 +1,17 @@
+live MB, the most that a collection found
+query | demand | **arithmetic** | search, one after the other | reference
+61 answers: 60, 60, 60; 120 | first | 0.05 | 0.08 | 0.37
+61 answers: 60, 60, 60; 120 | all | 0.05 | 0.08 | 0.37
+61 answers: 60, 60, 60; 120 | first and last | 0.05 | 0.09 | 0.37
+the two ends, partial fuel: 60, 60, 60; 61 | first | 0.05 | 0.08 | 0.19
+the two ends, partial fuel: 60, 60, 60; 61 | all | 0.05 | 0.08 | 0.19
+the two ends, partial fuel: 60, 60, 60; 61 | first and last | 0.05 | 0.09 | 0.19
+one answer: 120, 60, 60; 120 | first | 0.05 | 0.05 | 0.31
+one answer: 120, 60, 60; 120 | all | 0.05 | 0.09 | 0.31
+one answer: 120, 60, 60; 120 | first and last | 0.05 | 0.09 | 0.31
+none: 121, 60, 60; 120 | first | 0.05 | 0.09 | 0.30
+none: 121, 60, 60; 120 | all | 0.05 | 0.09 | 0.30
+none: 121, 60, 60; 120 | first and last | 0.05 | 0.09 | 0.30
+1,000,001 answers: 1000000, 2000000, 2000000; 4000000 | first | 0.05 | - | -
+1,000,001 answers: 1000000, 2000000, 2000000; 4000000 | all | 22.70 | - | -
+1,000,001 answers: 1000000, 2000000, 2000000; 4000000 | first and last | 0.05 | - | -

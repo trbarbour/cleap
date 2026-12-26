@@ -1,0 +1,3 @@
+clients/CA24O/Opening.agda
+clients/CA24O/Right.agda
+clients/CA24O/Controls.agda
