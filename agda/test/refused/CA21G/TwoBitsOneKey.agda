@@ -2,7 +2,7 @@
 
 -- The request names x twice. A row with two different bits for it is no completion, so it has no rank.
 -- expect: UnequalTerms
--- because: ranked 2 (x , x , tt) 1 [] (tree again) (false , true , tt) ≡ just 0
+-- because: nothing != just 0 of type Maybe Nat
 module CA21G.TwoBitsOneKey where
 
 open import Kics.Base
