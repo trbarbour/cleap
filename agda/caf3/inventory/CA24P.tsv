@@ -1,0 +1,9 @@
+# Step CA24P. ../gate.py explains the kinds.
+driver	ca24p/Main.agda	--cubical-compatible	CA24P.Program as a program; what ca24p/run.py compares, counts and measures
+library	ca24p/ca24p.agda-lib	name: cleap-agda-ca24p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24P/Package.agda	--safe --cubical-compatible
+support-root	clients/CA24P/Program.agda	--safe --cubical-compatible	answers requests with CA19F as landed and with the private copy of its interface in both forms; what ca24p/run.py compares, counts and measures when compiled
+core-root	clients/CA24P/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA24P/SameTold.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24P/TestAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

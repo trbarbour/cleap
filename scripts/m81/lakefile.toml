@@ -17,4 +17,4 @@ path = "../m67"
 
 [[lean_lib]]
 name = "M81"
-roots = ["Shown", "Factor", "Compare81"]
+roots = ["Shown", "Factor", "Compare81", "Adopted"]

@@ -1,0 +1,1 @@
+step REP70, for proofs only: the number of runs of a reading that end with given values, which doesn't depend on the order of the demands

@@ -2,7 +2,7 @@
 
 26 December 2026 · brief: `doc/TASK-LEAN-AFTER-726.md`, M65 (PR 726) · base: main cf83846a, Lean 4.36.0 · module: `Cleap/Bridge/M65Reply.lean` · tests: `Cleap/Tests/M65Tests.lean` · measurement: `scripts/m65`, with the protocol that was fixed first in `PROTOCOL.md` · trace: `doc/trace/M65.md`
 
-**Yes. The command can read a complete reply as one record and let the kernel confirm it by one equation. No search runs as a program, and nothing new is trusted.** Whether the command should do so is for Tim to decide. This step changes no command.
+**Yes. The command can read a complete reply as one record and let the kernel confirm it by one equation. No search runs as a program, and nothing new is trusted.** Whether the command should do so is for Tim to decide. This step changes no command. **Afterwards:** Tim chose the stronger form of step M81 instead of `core`, on 26 December 2026 (`doc/trace/M81A.md`).
 
 - **The messages stay the same, byte for byte**, on all 216 checked-in requests and on the 44 of 63 generated ones that can be shown at all. All 216 are also shown under Lean's default limits.
 - **The median falls from 285 to 212 ms**, by a quarter. All 216 together take 178 s and not 201 s.
