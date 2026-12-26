@@ -12,6 +12,8 @@
 
 **What is assumed.** That the pairs are in one order. The note argues that each tight table has such an order, up to names. This is part of REP61 and not proved here. Until then the bound 1,958 is proved for lists with ordered pairs only.
 
+**Two definitions.** `Search.Tight` is a predicate on words. REP61, which landed first, has `Tight` for lists, with the empty tail and without repetitions. They were written independently, as the brief asks, and this step uses nothing of REP61.
+
 **Axioms.** `propext` and `Quot.sound` at most, pinned for the headline theorems.
 
 ## 2. The search
@@ -60,7 +62,7 @@ Take a normalized tight table over `a` to `g`. The words without `a` are a tight
 
 ## 6. Checks and reproduction
 
-On the base above, all with success: `lake build --wfail`, `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The self-tests are left to CI.
+On the base above, and again after merging main with REP61, all with success: `lake build --wfail`, `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The self-tests are left to CI.
 
 ```text
 lake build Cleap.Tests.REP62Six

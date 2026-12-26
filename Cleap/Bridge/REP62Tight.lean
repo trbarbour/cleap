@@ -12,10 +12,12 @@ predicate.
   no more of them than the bound, are such a table.
 * **`Normal`**: the table has each pair in the order of the alphabet. This is assumed where it is needed. That each tight
   table has such an order is claimed in the note and not proved here.
+* These names are in the namespace `Search`. Step REP61 has a `Tight` of its own, for lists, with the empty tail and
+  without a tail twice.
 * **`Tight.onto`**: the words of a tight table over some of its letters, renamed, are a tight table.
 -/
 
-namespace Cleap.Trace.Obs.FieldsEnv
+namespace Cleap.Trace.Obs.FieldsEnv.Search
 
 section Tight
 
@@ -124,4 +126,4 @@ theorem tight_of_least {ws : List (List α)} {xs : List α} (hx : xs.Nodup) (h�
 
 end Tight
 
-end Cleap.Trace.Obs.FieldsEnv
+end Cleap.Trace.Obs.FieldsEnv.Search
