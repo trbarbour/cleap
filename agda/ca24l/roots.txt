@@ -1,0 +1,3 @@
+clients/CA24L/Slice.agda
+clients/CA24L/Exact.agda
+clients/CA24L/Controls.agda

@@ -1,0 +1,9 @@
+# Step CA24L. ../gate.py explains the kinds.
+driver	ca24l/Main.agda	--cubical-compatible	CA24L.Program as a program; what ca24l/run.py compares, counts and times
+library	ca24l/ca24l.agda-lib	name: cleap-agda-ca24l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24L/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA24L/Slice.agda	--safe --cubical-compatible
+support-root	clients/CA24L/Program.agda	--safe --cubical-compatible	reads requests and prints a slice in the order of the request, by CA24L.Slice, from the whole table or by sorting all paths, and two wrong slices; what ca24l/run.py compares, counts and times when compiled
+refused	test/refused/CA24L/EndByPosition.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24L/SortedPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
