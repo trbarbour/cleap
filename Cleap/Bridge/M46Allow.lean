@@ -52,7 +52,6 @@ def divisors (s : Src) (r : Row) : (allow todo d : Nat) → σ → σ × Nat × 
   | allow, 0, _, st => (st, allow, none)
   | 0, _ + 1, d, st => (st, 0, some ⟨s, d⟩)
   | allow + 1, todo + 1, d, st => divisors s r allow todo (d + 1) (f st (cut s r d))
-termination_by structural allow => allow
 
 /-- All facts. With the result, what is left of the allowance, and the first divisor that it didn't reach. -/
 def walk : List (Src × Row) → Nat → σ → σ × Nat × Option Missed
