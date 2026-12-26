@@ -1,0 +1,2 @@
+# Step M47 (doc/TASK-LEAN-AFTER-654.md): a reply as one record, proposed by a run and confirmed by the kernel, a study.
+Cleap/Bridge/M47Reply.lean
