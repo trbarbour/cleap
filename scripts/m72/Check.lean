@@ -1,5 +1,6 @@
 import Parent
 import Cleap.Bridge.M5Client
+import Cleap.Bridge.M12Client
 
 /-!
 # What the private command shows (step M72)
@@ -15,6 +16,17 @@ info: has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, a
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in m72_show sum2.reply (Request.value (sum2.input 2) (.ofNat 4)) full
+
+/-! A reply with texts in it: the rule that is left out has its name there. -/
+
+/--
+info: unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
+searches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result
+reason: undecided: the first 100 ways to raise the private unknowns gave no answer (1801 cases left open)
+beside the table: the rule freeN, which is not in the table, finds no result at this input
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in m72_show M12Client.gap.replyAny (Request.any M12Client.gap.input) ⟨0, defaultSchedule, 2⟩
 
 /-! The worker's stack overflows. This process shows the reason and today's answer. -/
 

@@ -56,4 +56,6 @@ It is worth a proposal as a **first choice** if also the median over the client 
 
 ## Changes after this was fixed
 
-None yet.
+- After the first of the three rounds over the client requests: the worker couldn't write a reply with a text in it, such as the name of a rule that is left out. 20 of the 216 requests
+  gave "the search didn't run" for that reason. The format now has texts, and `Check.lean` has such a request. That round isn't counted, and all parts started again. No limit, arm, request or
+  rule changed.

@@ -43,7 +43,8 @@ def Failure.text : Failure → String
 /-- Constants that a literal has besides constructors and types: numbers as Lean's elaborator writes them. -/
 def allowed : List Name := [``OfNat.ofNat, ``instOfNatNat, ``instOfNat, ``Neg.neg, ``Int.instNegInt, ``Int.neg]
 
-/-- Prefix form, one word for each node: `a` an application, `c` a constant with its number of levels, `n` a number. All levels are zero. -/
+/-- Prefix form, one word for each node: `a` an application, `c` a constant with its number of levels, `n` a number,
+`s` a text as the numbers of its characters. All levels are zero. -/
 def write (e : Expr) : Except String (Array String) := go e #[]
 where
   go : Expr → Array String → Except String (Array String)
@@ -51,6 +52,7 @@ where
     | .const n ls, out =>
       if ls.all (·.isEquiv .zero) then .ok (out.push s!"c{ls.length}:{n}") else .error s!"a level of {n}"
     | .lit (.natVal n), out => .ok (out.push s!"n{n}")
+    | .lit (.strVal t), out => .ok (out.push ("s" ++ ",".intercalate (t.toList.map (toString ·.toNat))))
     | .mdata _ e, out => go e out
     | e, _ => .error s!"{e.ctorName} in a literal"
 
@@ -63,6 +65,9 @@ def leaf (env : Environment) (w : String) : Except String Expr :=
   if w.startsWith "n" then match (w.drop 1).toString.toNat? with
     | some n => .ok (mkRawNatLit n)
     | none => .error "a number"
+  else if w.startsWith "s" then match (((w.drop 1).toString.splitOn ",").filter (· ≠ "")).mapM String.toNat? with
+    | some cs => if cs.all Nat.isValidChar then .ok (mkStrLit (String.ofList (cs.map Char.ofNat))) else .error "a character"
+    | none => .error "a text"
   else if w.startsWith "c" then match (w.drop 1).toString.splitOn ":" with
     | [k, name] => match k.toNat? with
       | some k =>
