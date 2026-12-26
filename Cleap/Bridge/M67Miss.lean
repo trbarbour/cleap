@@ -96,7 +96,7 @@ theorem openAt_refute {gs : List Con} {n : Nat} {way : List Nat} (h : openAt gs 
   split
   · split
     · rename_i hs
-      exact absurd (searchLast_refuted.mp hs) (openAt_search h _)
+      exact absurd hs (openAt_search h _)
     · rfl
   · rfl
 
@@ -122,22 +122,7 @@ def refuteOnly (n : Nat) (gs : List Con) : Option (List Step) :=
   else none
 
 /-- **The same tree, or none.** -/
-theorem refuteOnly_eq (n : Nat) (gs : List Con) : refuteOnly n gs = refute? n gs := by
-  unfold refuteOnly refute?
-  split
-  · cases h : search gs points [List.replicate n 0] with
-    | refuted ss =>
-      rw [show searchFrom n gs = .refuted ss from searchLast_refuted.mpr h]
-      cases ss with
-      | nil => rfl
-      | cons s _ => cases s <;> rfl
-    | found _ | undecided _ _ =>
-      dsimp only
-      split
-      · rename_i hs
-        rw [show search gs points [List.replicate n 0] = _ from searchLast_refuted.mp hs] at h; cases h
-      · rfl
-  · rfl
+theorem refuteOnly_eq (n : Nat) (gs : List Con) : refuteOnly n gs = refute? n gs := rfl
 
 /-- The rule `guardsClash`, run again without the trials. No evidence is needed. -/
 def searchOk {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Bool :=
