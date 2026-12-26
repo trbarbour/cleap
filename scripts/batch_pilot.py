@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The live pilot of batches (Tim, 25 December: "Yes" to at most ten batches of up to four changes, never Lean with Agda).
+"""Batches: up to four ready changes tested and landed together, never Lean with Agda. A pilot of ten batches (Tim, 25 December)
+was green ten times out of ten; since 26 December the same rules hold without that limit (Tim).
 
 The rule is the one replayed in doc/reports/REPORT-I36.md 4.4, the design doc/reports/REPORT-I35.md, and what GitHub does with
 such a landing doc/reports/REPORT-I35-REHEARSAL.md. Nothing is decided here anew: the scheduler is scripts/i35/batch.py (form, test, halve,
@@ -12,7 +13,8 @@ land, journal), and who is tested alone is scripts/i27/pair.py with integrate.py
        runs on it. It lands by one merge of that pull request, and GitHub then shows each change as merged.
     3. A red batch is halved, the older half first, each half on what then is `main`. A change that fails alone goes back to
        its thread. A download that the server refused (5xx) is tried once more. Anything else that isn't green stops it.
-    4. It ends after ten batches, or at the first stop rule (`ended`). Then the changes land one at a time.
+    4. It ends at the first stop rule (`ended`), which looks at every batch in the journal. Then the changes land one at a time,
+       and Tim hears why. Going on after that is his word, and a new journal.
 
 Usage:
     scripts/batch_pilot.py --journal FILE [--log FILE] [--poll S] [--ahead PR:REASON ...] [--blocked PR:BY ...] PR [PR ...]
@@ -51,7 +53,6 @@ from batch import Candidate, Conflict, Entry, Form, Line, Member, Merged, Params
 
 PARAMS: Final = Params(size=4, wait=0.0, retries=1)
 ENOUGH: Final = 2                         # changes that fit together, before a batch is made (Tim, 25 December; it was four ready ones)
-BATCHES: Final = 10                       # Tim's bound; an eleventh is a new question
 POLICY: Final = "pilot-2"
 
 # The stop rules of REPORT-I35 5. Its first one, "a change lands later than alone", ends a sound pilot at once; so would two worse
@@ -101,15 +102,13 @@ class Measured:
 
 
 def ended(done: Sequence[Measured]) -> str | None:
-    """Why the pilot is over, or None."""
+    """Why no more batches are made, or None."""
     if (red := sum(m.red for m in done)) >= RED_BATCHES:
         return f"{red} red batches"
     if any(m.each is not None and m.each > MEMBER_SECONDS for m in done):
         return f"a further member cost the queue more than {MEMBER_SECONDS:.0f} seconds"
     if len(done) >= SLOWER_FROM and (more := sum(m.whole - m.serial for m in done)) > 0:
         return f"{len(done)} batches took the queue {more / 60:.0f} minutes longer than one at a time"
-    if len(done) >= BATCHES:
-        return f"all {BATCHES} batches are done"
     return None
 
 
@@ -670,7 +669,7 @@ def report(done: Sequence[Measured]) -> str:
             return f"{statistics.median(xs) / 60:.0f}" if xs else "-"
         out.append(f"| {names(m.prs)}{' (red)' if m.red else ''} | {datetime.fromtimestamp(m.at, timezone.utc):%d %b %H:%M} | {med(m.seconds)} | "
                    f"{med(m.alone)} | {'-' if m.oldest is None else f'{m.oldest / 60:.0f}'} | {m.tests} | {m.whole / 60:.0f}, {m.serial / 60:.0f} | {'-' if m.each is None else f'{m.each:.0f}'} |")
-    return "\n".join([*out, "", f"{len(done)} of {BATCHES} batches. " + (f"The pilot is over: {why}." if (why := ended(done)) else "It goes on.")])
+    return "\n".join([*out, "", f"{len(done)} batches. " + (f"No more are made: {why}." if (why := ended(done)) else "It goes on.")])
 
 
 def main(argv: list[str]) -> int:

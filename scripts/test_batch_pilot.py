@@ -53,7 +53,7 @@ def test_pure() -> None:
     # The stop rules.
     def m(red: bool = False, around: float | None = 200.0, whole: float = 600.0) -> Measured:
         return Measured((1, 2, 3, 4), 0.0, (600.0,) * 4, (500.0, 1000.0, 1500.0, 2000.0), whole, 2000.0, red, 1, around)
-    assert ended([]) is None and ended([m()] * 9) is None and ended([m()] * 10) == "all 10 batches are done"
+    assert ended([]) is None and ended([m()] * 11) is None, "their number ends nothing (Tim, 26 December)"
     assert ended([m(red=True), m()]) is None and ended([m(red=True), m(), m(red=True)]) == "2 red batches"
     assert m(around=84.0 + 3 * 180).each == 180 and ended([m(around=84.0 + 3 * 180)]) is None and ended([m(around=84.0 + 3 * 181)]) is not None
     assert ended([m(whole=9000.0)] * 2) is None and ended([m(whole=2100.0)] * 3) == "3 batches took the queue 5 minutes longer than one at a time"
@@ -131,7 +131,7 @@ def test_pure() -> None:
         assert not exactly(main, tip, [x], d) and build(main, [(1, x, "one"), (3, z, "three")], d) == Conflict(3, "a")
 
     assert got.oldest == 1210.0 - 584.0
-    assert ended([got]) is None and "1 of 10" in report([got])
+    assert ended([got]) is None and "1 batches. It goes on." in report([got])
 
 
 START: Final = datetime(2026, 12, 25, tzinfo=timezone.utc)
@@ -594,7 +594,7 @@ def test_landings() -> None:
             assert go(q, journal, [1, 2, 3, 4])[0] == 1 and not journal.every() and not q.alone
         for _ in range(2):
             journal.write(Measured((8, 9), 0.0, (), (), 1.0, 2.0, True, 3, None))
-        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and not tested(journal) and q.alone == [1, 2, 3, 4], "the pilot is over"
+        assert go(q, journal, [1, 2, 3, 4]) == (0, "") and not tested(journal) and q.alone == [1, 2, 3, 4], "no more batches"
 
 
 if __name__ == "__main__":
