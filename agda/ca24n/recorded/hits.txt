@@ -1,0 +1,9 @@
+query, size, limit | successes of the first tree | records with the same fuel and all decisions | with the same fuel and the shared keys | with enough fuel | with room for one
+c 12 99 | 91 | 91 | 79 | 13 | 13
+c 40 200 | 861 | 861 | 821 | 41 | 41
+t 60 200 | 61 | 61 | 61 | 61 | 61
+e 5 99 | 1024 | 1024 | 32 | 32 | 32
+r 5 99 | 1024 | 1024 | 32 | 32 | 1024
+d 8 99 | 9 | 9 | 8 | 8 | 8
+l 40 200 | 41 | 41 | 40 | 1 | 1
+c 40 30 | 435 | 435 | 435 | 29 | 29

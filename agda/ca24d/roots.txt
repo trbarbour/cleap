@@ -1,0 +1,5 @@
+clients/CA24D/Projection.agda
+clients/CA24D/Pages.agda
+clients/CA24D/Notes.agda
+clients/CA24D/Compiled.agda
+clients/CA24D/Controls.agda
