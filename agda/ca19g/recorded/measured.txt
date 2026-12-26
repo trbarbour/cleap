@@ -1,0 +1,42 @@
+compared: 5299 requests, 328 small payments and 8 measured ones, each with every search; 0 differ
+measured on Intel(R) Xeon(R) Processor @ 2.30GHz: 96 requests, one warm-up and 7 rounds, every output compared; stopped: none
+the answers alone: elapsed ms, median (range)
+payment t b c fuel | reference | CA18B as landed | today's discovery | index | kept ranges | both
+many ways: 120 120 60 180 | 1160.7 (1112.7 to 1208.6) | 685.6 (674.8 to 720.6) | 478.1 (464.4 to 605.9) | 136.1 (132.6 to 136.8) | 482.0 (458.7 to 576.0) | 125.1 (122.8 to 126.2)
+one way: 240 120 60 180 | 1081.8 (1062.3 to 1159.2) | 6.5 (5.8 to 8.9) | 6.3 (5.7 to 8.3) | 5.7 (5.2 to 7.2) | 5.1 (4.5 to 5.2) | 4.6 (4.5 to 4.8)
+no way: 241 120 60 180 | 1072.4 (1052.1 to 1157.8) | 4.8 (4.4 to 5.7) | 5.4 (4.4 to 6.1) | 4.7 (4.4 to 5.9) | 4.1 (3.9 to 4.6) | 4.6 (4.4 to 5.4)
+many ways, cut: 120 120 60 90 | 422.9 (419.1 to 485.0) | 545.0 (536.0 to 576.9) | 375.0 (366.3 to 464.3) | 75.1 (73.3 to 95.7) | 372.4 (362.8 to 456.0) | 70.0 (68.6 to 72.2)
+no way, cut: 241 120 60 90 | 411.1 (405.5 to 474.2) | 5.2 (4.5 to 9.6) | 4.6 (4.4 to 5.9) | 4.8 (4.5 to 6.4) | 5.2 (4.0 to 6.1) | 4.6 (4.5 to 6.4)
+small: 4 4 2 6 | 3.5 (3.2 to 5.5) | 3.3 (3.2 to 4.6) | 3.4 (3.2 to 4.9) | 3.4 (3.1 to 4.6) | 3.3 (3.0 to 4.0) | 3.3 (3.2 to 3.6)
+weak guard: 120 120 1 121 | 7.0 (6.1 to 8.2) | 31.1 (30.4 to 39.8) | 24.5 (23.7 to 25.8) | 9.9 (9.6 to 13.1) | 25.3 (24.4 to 31.1) | 10.1 (9.5 to 12.8)
+construction and root hint: 120 120 60 0 | 3.4 (3.2 to 5.5) | 5.5 (5.1 to 6.4) | 5.3 (5.1 to 7.3) | 5.1 (4.4 to 5.3) | 5.3 (5.0 to 5.8) | 5.3 (5.0 to 5.8)
+the answers alone: allocated MB, median
+payment t b c fuel | reference | CA18B as landed | today's discovery | index | kept ranges | both
+many ways: 120 120 60 180 | 1570.3 | 3711.9 | 276.2 | 259.8 | 220.4 | 204.0
+one way: 240 120 60 180 | 1569.0 | 8.9 | 7.4 | 6.4 | 3.5 | 2.5
+no way: 241 120 60 180 | 1569.0 | 3.1 | 3.1 | 3.1 | 2.2 | 2.2
+many ways, cut: 120 120 60 90 | 931.2 | 3152.5 | 215.3 | 201.5 | 184.1 | 170.3
+no way, cut: 241 120 60 90 | 930.6 | 3.1 | 3.1 | 3.1 | 2.2 | 2.2
+small: 4 4 2 6 | 0.1 | 0.2 | 0.2 | 0.2 | 0.2 | 0.2
+weak guard: 120 120 1 121 | 2.5 | 124.3 | 10.1 | 10.8 | 9.1 | 9.8
+construction and root hint: 120 120 60 0 | 0.1 | 4.6 | 4.6 | 4.6 | 4.3 | 4.3
+the answers and the settled status: elapsed ms, median (range)
+payment t b c fuel | reference | CA18B as landed | today's discovery | index | kept ranges | both
+many ways: 120 120 60 180 | 1139.7 (1114.7 to 1386.4) | 5416.7 (5218.1 to 5577.2) | 3956.0 (3728.0 to 5374.5) | 3529.9 (3439.5 to 3710.2) | 3766.4 (3735.9 to 5178.4) | 3572.7 (3414.2 to 4114.2)
+one way: 240 120 60 180 | 1091.0 (1065.8 to 1144.1) | 7.7 (6.7 to 8.8) | 6.4 (5.9 to 8.7) | 6.3 (5.7 to 7.9) | 5.2 (5.1 to 7.3) | 5.2 (4.6 to 6.6)
+no way: 241 120 60 180 | 1101.3 (1072.3 to 1118.4) | 5.2 (4.6 to 5.4) | 4.9 (3.9 to 5.4) | 4.6 (4.4 to 5.4) | 4.5 (4.0 to 4.8) | 4.5 (4.0 to 4.6)
+many ways, cut: 120 120 60 90 | 427.6 (417.4 to 453.5) | 1023.0 (967.9 to 1292.0) | 1398.4 (1373.3 to 1596.6) | 1109.3 (1073.9 to 1181.8) | 1404.7 (1379.9 to 1715.2) | 1095.9 (1073.3 to 1267.8)
+no way, cut: 241 120 60 90 | 414.7 (408.9 to 540.7) | 282.6 (280.4 to 295.1) | 280.7 (278.3 to 291.0) | 284.5 (279.2 to 373.6) | 290.5 (278.9 to 298.7) | 288.6 (279.5 to 329.2)
+small: 4 4 2 6 | 3.3 (3.2 to 4.1) | 3.2 (3.2 to 4.7) | 3.4 (3.2 to 3.9) | 3.3 (3.3 to 4.7) | 3.4 (3.0 to 4.0) | 3.4 (3.3 to 3.8)
+weak guard: 120 120 1 121 | 7.0 (6.7 to 7.4) | 256.8 (242.7 to 335.4) | 191.8 (184.7 to 240.4) | 170.9 (169.7 to 183.7) | 186.5 (184.4 to 196.2) | 172.4 (169.2 to 207.9)
+construction and root hint: 120 120 60 0 | 3.4 (3.2 to 4.1) | 5.1 (4.3 to 6.5) | 5.1 (4.5 to 6.0) | 5.0 (4.5 to 8.0) | 5.1 (4.5 to 7.1) | 5.3 (4.9 to 6.1)
+the answers and the settled status: allocated MB, median
+payment t b c fuel | reference | CA18B as landed | today's discovery | index | kept ranges | both
+many ways: 120 120 60 180 | 1570.3 | 11518.7 | 830.9 | 814.5 | 775.1 | 758.8
+one way: 240 120 60 180 | 1569.0 | 15.0 | 8.0 | 7.0 | 4.1 | 3.1
+no way: 241 120 60 180 | 1569.0 | 3.1 | 3.1 | 3.1 | 2.2 | 2.2
+many ways, cut: 120 120 60 90 | 931.2 | 5809.0 | 480.9 | 467.1 | 449.7 | 436.0
+no way, cut: 241 120 60 90 | 930.6 | 51.5 | 53.1 | 53.1 | 52.2 | 52.2
+small: 4 4 2 6 | 0.1 | 0.4 | 0.2 | 0.2 | 0.2 | 0.2
+weak guard: 120 120 1 121 | 2.5 | 381.2 | 26.2 | 26.9 | 25.2 | 25.9
+construction and root hint: 120 120 60 0 | 0.1 | 4.6 | 4.6 | 4.6 | 4.3 | 4.3

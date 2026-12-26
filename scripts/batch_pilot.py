@@ -127,6 +127,17 @@ class Job:
 
 
 DOWNLOAD: Final = re.compile(r"curl: \(\d+\) The requested URL returned error: 5\d\d\n[^\n]*##\[error\]Process completed with exit code")
+# The step that fetches the build's store has a limit in ci.yml (I42). The words are the runner's own: it says
+# the first of a step inside a composite action, as every step of this one is, and the second of a step of the job.
+RESTORE: Final = "Run ./.github/actions/restore-build"
+STALLED: Final = re.compile(r"##\[error\]The action (?:has timed out\.|'" + re.escape(RESTORE) + r"' has timed out after \d+ minutes)")
+
+
+def not_fetched(j: Job) -> str | None:
+    """Why the job never got its files, if its log shows that the change isn't the reason."""
+    if DOWNLOAD.search(j.log):
+        return "a download was refused (5xx)"
+    return "the store didn't come in time" if j.failed_step == RESTORE and STALLED.search(j.log) else None
 
 
 def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
@@ -140,8 +151,9 @@ def why_red(jobs: Iterable[Job]) -> tuple[batch.Kind, str]:
         return "cancelled", names
     if any(j.conclusion != "failure" or j.failed_step is None for j in bad):
         return "unknown", names
-    if all(DOWNLOAD.search(j.log) for j in bad):
-        return "transient", f"{names}: a download was refused (5xx)"
+    causes = {not_fetched(j) for j in bad}
+    if None not in causes:
+        return "transient", f"{names}: " + " and ".join(sorted(c for c in causes if c is not None))
     return "product", names
 
 
@@ -326,7 +338,9 @@ class GitHub:
         return self.q.repo
 
     def branch(self, c: Candidate) -> str:
-        return f"{integrate.BATCH_PREFIX}{c.key}"
+        ref = f"{integrate.BATCH_PREFIX}{c.key}"
+        assert integrate.is_batch_branch(ref), ref   # or it would neither be left out of the queue nor closed when given up
+        return ref
 
     def request(self, c: Candidate) -> dict[str, Any] | None:
         """The candidate's own pull request."""
@@ -459,7 +473,7 @@ class GitHub:
     def tidy(self) -> None:
         """Closes the pull request of a batch that was given up. Its branch stays: this account can't delete one here."""
         for p in integrate.gh_pages(f"repos/{self.repo}/pulls?state=open"):
-            if str(p["head"]["ref"]).startswith(integrate.BATCH_PREFIX):
+            if integrate.is_batch_branch(str(p["head"]["ref"])):
                 integrate.gh(["-X", "PATCH", f"repos/{self.repo}/pulls/{p['number']}", "-f", "state=closed"])
 
     def run_seconds(self, run: str) -> float:

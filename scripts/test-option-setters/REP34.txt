@@ -1,0 +1,1 @@
+Cleap/Tests/REP34Registration.lean  # step REP34: a record that is dropped on purpose must be found
