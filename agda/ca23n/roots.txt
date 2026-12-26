@@ -1,0 +1,9 @@
+# Step CA23N: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core, all of them. For agda/caf2/run.sh roots:
+clients/CA23N/Query.agda
+clients/CA23N/Closed.agda
+clients/CA23N/Line.agda
+clients/CA23N/Order.agda
+clients/CA23N/Right.agda
+clients/CA23N/Choice.agda
+clients/CA23N/Controls.agda

@@ -1,0 +1,19 @@
+compared: 14400 requests, 42138 ends of paths, by the index and by recounting
+  with a repeated key: 4800
+  with a requested key decided before: 9000
+  with a draw of a key that isn't requested: 11520
+  with a halted path: 6924
+noticed: one index for both sides, at 2519 requests
+refused: 10 malformed requests
+what one request enters: steps along keys in the index (put, fresh), digits compared (sameID, the tree's own look-ups of
+decisions included), and steps over requested keys in the recount (open-keys)
+request | ends | index: steps | digits | recount: digits | open-keys
+4 keys, 2 drawn in a row | 3 | 14 | 1 | 29 | 15
+16 keys, none drawn | 1 | 73 | 0 | 191 | 17
+16 keys, 8 drawn in a row | 9 | 98 | 39 | 1878 | 153
+256 keys, none drawn | 1 | 2177 | 0 | 63487 | 257
+256 keys, 16 drawn in a row | 17 | 2302 | 611 | 1101770 | 4369
+256 positions of 4 keys, 4 drawn in a row | 5 | 587 | 7 | 5110 | 1285
+64 keys, 16 others drawn in a row | 17 | 545 | 208 | 81931 | 1105
+64 keys, 8 drawn in a full tree | 256 | 2180 | 6182 | 1046822 | 16640
+64 keys after 256 shared digits, 8 drawn in a row | 9 | 18895 | 7270 | 4898958 | 585

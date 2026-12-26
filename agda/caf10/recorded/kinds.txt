@@ -1,0 +1,41 @@
+ok      a number, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      a number, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Nat Agda.Primitive; seen by: none
+ok      a number, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a number, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Nat Agda.Primitive; seen by: none
+ok      a number, without a name: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a number, without a name, with the import: after passes, before passes; evidence: imports Agda.Builtin.Nat Agda.Primitive; seen by: none
+ok      a decimal number, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      a decimal number, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Float Agda.Primitive; seen by: none
+ok      a decimal number, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a decimal number, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Float Agda.Primitive; seen by: none
+ok      a decimal number, without a name: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a decimal number, without a name, with the import: after passes, before passes; evidence: imports Agda.Builtin.Float Agda.Primitive; seen by: none
+ok      a character, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      a character, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Char Agda.Primitive; seen by: none
+ok      a character, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a character, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Char Agda.Primitive; seen by: none
+ok      a character, without a name: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a character, without a name, with the import: after passes, before passes; evidence: imports Agda.Builtin.Char Agda.Primitive; seen by: none
+ok      a text, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      a text, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.String Agda.Primitive; seen by: none
+ok      a text, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a text, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.String Agda.Primitive; seen by: none
+ok      a text, without a name: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      a text, without a name, with the import: after passes, before passes; evidence: imports Agda.Builtin.String Agda.Primitive; seen by: none
+ok      quote, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      quote, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Reflection Agda.Primitive; seen by: none
+ok      quote, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      quote, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Reflection Agda.Primitive; seen by: none
+ok      quote, without a name: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      quote, without a name, with the import: after passes, before passes; evidence: imports Agda.Builtin.Reflection Agda.Primitive; seen by: none
+ok      quoteTerm, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      quoteTerm, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Reflection Agda.Primitive; seen by: none
+ok      quoteTerm, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      quoteTerm, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Reflection Agda.Primitive; seen by: none
+ok      quoteTerm, without a name: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      quoteTerm, without a name, with the import: after passes, before passes; evidence: imports Agda.Builtin.Reflection Agda.Primitive; seen by: none
+ok      with … in, public: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: names, tokens, by itself
+ok      with … in, public, with the import: after passes, before passes; evidence: imports Agda.Builtin.Equality Agda.Primitive; seen by: none
+ok      with … in, private, unused: after passes, before [NoBindingForBuiltin]; evidence: imports Agda.Primitive; seen by: tokens, by itself
+ok      with … in, private, unused, with the import: after passes, before passes; evidence: imports Agda.Builtin.Equality Agda.Primitive; seen by: none
+40 of 40 as expected

@@ -1,0 +1,4 @@
+# Step REP57 (doc/TASK-LEAN-AFTER-754.md): a normal form for constraints on bits, and its renamings.
+Cleap/Bridge/REP57Normal.lean
+Cleap/Bridge/REP57Rename.lean
+Cleap/Tests/REP57Forms.lean

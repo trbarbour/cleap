@@ -1,5 +1,6 @@
 import Cleap.Bridge.M14Find
 import Cleap.Bridge.M19Cert
+import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
 
 /-!
@@ -9,6 +10,8 @@ doc/TASK-LEAN-AFTER-476.md, M19; doc/reports/REPORT-M19.md. For an answer `ans` 
 
 ```
 #logic_neg_confirm ans by (.rule (.inl (.freeN 4 [1, 1, 1]))) as name
+#logic_neg_confirm ans by (.guards D) as name
+#logic_neg_confirm ans by (.value D) as name
 #logic_neg_confirm ans as name
 ```
 
@@ -19,6 +22,10 @@ type is read, which names the table, the query and the request.
 **What comes from where.** The enabled rules, the input, the term, the value and its totality are the request's. The kernel builds the rows from
 them, so the evidence brings no dimension, order or sign that isn't compared. Without `by`, the evidence comes from the finder of step M14, which
 runs as an ordinary program on the rows, outside the kernel; it is checked like any other. Nothing found says nothing.
+
+**Derivations with rounding** (step M48). `D` is a `M23Round.Derivation`: rows added up, and rows divided with their constant rounded. `.guards D` is about the
+guards. It needs the entry `guardsClash` in the table and can exclude every value. `.value D` also uses the equation of the requested value. It needs `valueClash` and is
+about that value only. A refusal names the first line that doesn't follow. No finder of this command makes a derivation: they are always supplied.
 
 **Registration.** The computation is a lemma of its own, which the kernel checks once (as `decide +kernel` does). The theorem goes through
 `addGenTheorem`, which is unchanged. `#logic_neg_show` and `#logic_neg_table` are unchanged too.
@@ -162,6 +169,7 @@ def readRefusal (e : Expr) : MetaM (Option M19Cert.Refusal) := do
     if y.isAppOfArity (s ++ `leftover) 2 then return ← two readNat readInt (fun a b => .sum (.leftover a b)) args
     if y.isAppOfArity (s ++ `holds) 1 then return (← readInt args[0]!).map fun k => .sum (.holds k)
     return none
+  if x.isAppOfArity (r ++ `derivation) 1 then return (← M48Read.readRefused args[0]!).map .derivation
   return some .fails
 
 /-! ## The command -/

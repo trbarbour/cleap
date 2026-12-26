@@ -1,0 +1,14 @@
+# Step CA22E. ../gate.py explains the kinds.
+driver	ca22e/Main.agda	--cubical-compatible	CA22E.Program as a program
+library	ca22e/ca22e.agda-lib	name: cleap-agda-ca22e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22E/Plans.agda	--safe --cubical-compatible
+core-root	clients/CA22E/Prefix.agda	--safe --cubical-compatible
+core-root	clients/CA22E/Program.agda	--safe --cubical-compatible
+core-root	clients/CA22E/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA22E/CompleteWhenFilled.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22E/FilledIsAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22E/FreeBlock.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22E/HiddenCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22E/OtherOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22E/QuotaAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

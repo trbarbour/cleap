@@ -1,0 +1,2 @@
+# Step M69 (doc/TASK-LEAN-AFTER-726.md): the choice of the unknown that goes first, the experiment and its proofs.
+Cleap/Bridge/M69Score.lean

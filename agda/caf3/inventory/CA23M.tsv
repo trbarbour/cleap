@@ -1,0 +1,12 @@
+# Step CA23M. ../gate.py explains the kinds.
+driver	ca23m/Main.agda	--cubical-compatible	prints what CA23M.Program says of each line, for the comparison, the counts and the times
+library	ca23m/ca23m.agda-lib	name: cleap-agda-ca23m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23M/Client.agda	--safe --cubical-compatible
+core-root	clients/CA23M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23M/Direct.agda	--safe --cubical-compatible
+core-root	clients/CA23M/Order.agda	--safe --cubical-compatible
+support-root	clients/CA23M/Program.agda	--safe --cubical-compatible	answers requests for a page with the arithmetic list, CA20M's client, the plain search and the reference; what ca23m/run.py compares, counts and times when compiled
+core-root	clients/CA23M/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA23M/FeeFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23M/FuelIgnored.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23M/OnesFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,9 @@
+# Step CA22G. ../gate.py explains the kinds.
+driver	ca22g/Main.agda	--cubical-compatible	CA22G.Program as a program; what ca22g/run.py compares, counts and times
+library	ca22g/ca22g.agda-lib	name: cleap-agda-ca22g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA22G/Success.agda	--safe --cubical-compatible
+support-root	clients/CA22G/Program.agda	--safe --cubical-compatible	reads requests and prints the k-th success, by selection, from a list and by a wrong selector; what ca22g/run.py compares, counts and times when compiled
+refused	test/refused/CA22G/EqualHalves.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22G/RankOfHalted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

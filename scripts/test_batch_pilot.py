@@ -42,7 +42,8 @@ def test_pure() -> None:
         assert isinstance(f, Form)
         return f
     five = [entry(n) for n in range(1, 6)]
-    assert [e.pr for e in form(*five).members] == [1, 2, 3, 4] and enough(form(*five)), "four, the oldest, at once"
+    ten = [entry(n) for n in range(1, 11)]
+    assert [e.pr for e in form(*ten).members] == list(range(1, 9)) and enough(form(*ten)), "eight, the oldest, at once"
     assert enough(form(*five[:2])), "two that fit are enough"
     assert not enough(form(five[0])), "one is landed alone"
     assert not enough(form(five[0], entry(2, "audit"))), "one to be tested alone doesn't count"
@@ -372,25 +373,28 @@ def tested(journal: File) -> list[tuple[int, ...]]:
     return [l.candidate.prs for l in journal.read() if isinstance(l, batch.Built)]
 
 
+EIGHT: Final = tuple(range(1, 9))
+
+
 def test_landings() -> None:
-    # Six ready: four together, and then the two that are left.
+    # Ten ready: eight together, and then the two that are left.
     site = Site()
-    with world(site, agda(1, 2, 3, 4, 5, 6)) as (q, journal):
-        assert go(q, journal, range(1, 7)) == (0, "")
-        assert tested(journal) == [(1, 2, 3, 4), (5, 6)] and not q.alone and len(site.merges) == 2
+    with world(site, agda(*range(1, 11))) as (q, journal):
+        assert go(q, journal, range(1, 11)) == (0, "")
+        assert tested(journal) == [EIGHT, (9, 10)] and not q.alone and len(site.merges) == 2
         _, landed = site.merges[0]
-        assert all(site.pulls[n].merge == landed for n in (1, 2, 3, 4)), "each shows as merged"
+        assert all(site.pulls[n].merge == landed for n in EIGHT), "each shows as merged"
         site.git("fetch", "-q", "origin", "main")
         first = site.git("log", "--first-parent", "--format=%H", landed).split()
         assert len(first) == 3, "main moved once"
         history = main_checks.history_of(landed, first[1])
-        assert history[-1].members == (1, 2, 3, 4) and history[-1].code and len(history) == 2 and history[0].members == ()
+        assert history[-1].members == EIGHT and history[-1].code and len(history) == 2 and history[0].members == ()
         said = message([Member(n, site.pulls[n].head, "") for n in (1, 2)])
         assert main_checks.members_of(landed, said) == (1, 2) and main_checks.members_of(landed, "Fix a thing") == ()
         assert main_checks.members_of(landed, said.replace("1@", "7@")) == (2,), "another number"
         assert main_checks.members_of(landed, said.replace(site.pulls[1].head, first[1])) == (2,), "another head"
         assert [type(e).__name__ for e in q.seen[2].events] == ["Selected", "Landed"]
-        assert [(m.prs, m.red, m.tests) for m in pilot.measured(journal)] == [((1, 2, 3, 4), False, 1), ((5, 6), False, 1)]
+        assert [(m.prs, m.red, m.tests) for m in pilot.measured(journal)] == [(EIGHT, False, 1), ((9, 10), False, 1)]
         assert all(m.around is not None for m in pilot.measured(journal))
 
     # One of two fails: the other lands, by itself, and the first goes back.
@@ -441,13 +445,13 @@ def test_landings() -> None:
     # The process ends between a landing and its notes. A restart writes them once, so that nobody is passed twice.
     for at in ("look", "note"):
         site = Site()
-        with world(site, agda(*range(1, 10))) as (q, journal):
+        with world(site, agda(*range(1, 14))) as (q, journal):
             with mock.patch.object(Line_, at, crash_when(lambda: bool(site.merges), getattr(Line_, at))), contextlib.suppress(Crash):
-                go(q, journal, [1, *range(3, 10)])
+                go(q, journal, [1, *range(3, 14)])
             assert len(site.merges) == 1 and not record.overtakes_of(q.seen[2].events)
-            go(q, journal, [1, *range(3, 10)])
-            assert tested(journal) == [(1, 3, 4, 5)] and len(record.overtakes_of(q.seen[2].events)) == 1
-            assert [sum(isinstance(e, record.Landed) for e in q.seen[n].events) for n in (1, 3, 4, 5)] == [1, 1, 1, 1]
+            go(q, journal, [1, *range(3, 14)])
+            assert tested(journal) == [(1, *range(3, 10))] and len(record.overtakes_of(q.seen[2].events)) == 1
+            assert [sum(isinstance(e, record.Landed) for e in q.seen[n].events) for n in (1, *range(3, 10))] == [1] * 8
 
     # GitHub doesn't take the records for a while: the landing is noted only when they stand.
     site = Site()
@@ -473,8 +477,8 @@ def test_landings() -> None:
             go(q, journal, [1, 2, 3, 4, 5])
         assert tested(journal) == [(1, 3, 4, 5)]
     site = Site(pending=frozenset({2}))
-    with world(site, agda(*range(1, 10))) as (q, journal):
-        assert go(q, journal, range(1, 10)) == (0, "") and tested(journal) == [(1, 3, 4, 5), (6, 7, 8, 9)]
+    with world(site, agda(*range(1, 18))) as (q, journal):
+        assert go(q, journal, range(1, 18)) == (0, "") and tested(journal) == [(1, *range(3, 10)), tuple(range(10, 18))]
         assert q.alone == [2] and len(record.overtakes_of(q.seen[2].events)) == 1, "one batch may go ahead of it, on record"
 
     # A change was returned twice, with a new head between. The one it has now is what counts, whatever the order.

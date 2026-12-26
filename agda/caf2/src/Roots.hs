@@ -110,7 +110,7 @@ audit tools scratch change wanted = do
                 unless (Map.keys known == names) $ Left "the interfaces are of other modules than the graph's"
                 forM_ graphs $ \ (root, _, g) -> forM_ (Map.keys g) $ \ m ->
                   unless (reach g m == reach (Map.map imports known) m) $ Left ("the graph of " ++ root ++ " and the interfaces differ in what " ++ m ++ " imports")
-                broken <- concat <$> mapM (\ (m, (kind, _, _)) -> map ((,) m) <$> breaches core m kind (known Map.! m)) places
+                broken <- concat <$> mapM (\ (m, (kind, _, _)) -> map ((,) m) <$> breaches core (reach (Map.map imports known) m) m kind (known Map.! m)) places
                 Right Report
                   { roots = [(root, Set.toList (reach g r)) | (root, r, g) <- graphs]
                   , modules = Map.fromList [(m, (kind, s)) | (m, (kind, _, s)) <- places]
@@ -135,8 +135,8 @@ audit tools scratch change wanted = do
           Loaded i -> Left ("Agda loaded an interface that it didn't make in this run: " ++ i)
 
 -- | What a module does that the core may not.
-breaches :: Map String String -> Module -> Kind -> Facts -> Either String [String]
-breaches core m kind f = case kind of
+breaches :: Map String String -> Set Module -> Module -> Kind -> Facts -> Either String [String]
+breaches core reached m kind f = case kind of
   Library -> Right ["is in a library outside the project"]
   Builtin
     | m `Set.notMember` allowedBuiltins -> Right ["is a module of Agda's own that the core may not import"]
@@ -149,6 +149,7 @@ breaches core m kind f = case kind of
     Right $ concat [changed n c v | (n, c) <- Map.toList core, let v = options f Map.! n, v /= c]
       ++ ["postulates " ++ p | p <- postulates f] ++ ["replaces " ++ c ++ " in compiled code" | c <- compiled f]
       ++ ["declares the primitive " ++ x ++ " itself" | ("primitive", x) <- bindings f] ++ ["binds the builtin " ++ x ++ " itself" | ("builtin", x) <- bindings f]
+      ++ ["uses " ++ x ++ " and doesn't import it" | x <- borrowed reached f]
       ++ ["has text for " ++ b | b <- foreigns f] ++ ["gives the warning " ++ w | w <- warnings f]
   where
     changed "_optWarningMode" c v = case (warningSet c, warningSet v) of
