@@ -72,6 +72,27 @@ module _ (Q : Queries) where
   count-within (suc limit) (_ ∷ text) e = count-within limit text e
 
   ----------------------------------------------------------------------
+  -- Places
+
+  put : Nat → Maybe A → List (Maybe A) → List (Maybe A)
+  put _       y []       = []
+  put zero    y (x ∷ xs) = y ∷ xs
+  put (suc n) y (x ∷ xs) = x ∷ put n y xs
+
+  -- What is found is what is at the place, and to put something there is to go back with it.
+  Finds : (before : List (Maybe (Held Q))) (n : Nat) (hs : List (Maybe (Held Q))) → Found Q → Set
+  Finds before n hs (nowhere)               = at Q n hs ≡ nothing
+  Finds before n hs (found before′ x behind) = (at Q n hs ≡ just x) × ((y : Maybe (Held Q)) → back-to Q before′ (y ∷ behind) ≡ back-to Q before (put n y hs))
+
+  finds : (before : List (Maybe (Held Q))) (n : Nat) (hs : List (Maybe (Held Q))) → Finds before n hs (look-up Q before n hs)
+  finds before n       []             = refl
+  finds before zero    (nothing ∷ hs) = refl
+  finds before zero    (just x ∷ hs)  = refl , λ y → refl
+  finds before (suc n) (x ∷ hs) with look-up Q (x ∷ before) n hs | finds (x ∷ before) n hs
+  ... | nowhere                | e = e
+  ... | found before′ x′ behind | e = e
+
+  ----------------------------------------------------------------------
   -- The parts of what is served
 
   replayed read : Served Q → Nat
@@ -135,12 +156,12 @@ module _ (Q : Queries) where
   Sound d = AllRight (open-in d)
 
   private
-    found : (n : Nat) (hs : List (Maybe (Held Q))) → AllRight hs → RightAt (at Q n hs)
-    found n       []       f       = tt
-    found zero    (x ∷ hs) (f , _) = f
-    found (suc n) (x ∷ hs) (_ , g) = found n hs g
+    is-right : (n : Nat) (hs : List (Maybe (Held Q))) → AllRight hs → RightAt (at Q n hs)
+    is-right n       []       f       = tt
+    is-right zero    (x ∷ hs) (f , _) = f
+    is-right (suc n) (x ∷ hs) (_ , g) = is-right n hs g
 
-    kept : (n : Nat) (y : Maybe (Held Q)) (hs : List (Maybe (Held Q))) → RightAt y → AllRight hs → AllRight (put Q n y hs)
+    kept : (n : Nat) (y : Maybe (Held Q)) (hs : List (Maybe (Held Q))) → RightAt y → AllRight hs → AllRight (put n y hs)
     kept n       y []       r f       = tt
     kept zero    y (x ∷ hs) r (_ , g) = r , g
     kept (suc n) y (x ∷ hs) r (f , g) = f , kept n y hs r g
@@ -165,28 +186,29 @@ module _ (Q : Queries) where
     judging q h C I hs n (refused why)      p f = keeps refl (and-rest n I p) f
     judging q h C I hs n (admitted first T) p f = keeps refl (and-rest n I p) (added hs (just (held q first T _)) f (W.good-begun tree first q h T C))
 
-    telling : (place : Nat) (q : Query) (first T C I : Nat) (z : Standing Answer) (hs : List (Maybe (Held Q))) (e : Event) → Fits first (tree q) T z → AllRight hs
-            → Kept (desk C I hs) (answered-by Q place q first I hs (step tree first q e (client T C z)))
-    telling place q first T C I z hs e r f = by (step tree first q e (client T C z)) (W.step-paid tree first q e (client T C z) r) (W.step-good tree first q e (client T C z) r)
+    telling : (place : Nat) (before : List (Maybe (Held Q))) (q : Query) (first T C I : Nat) (z : Standing Answer) (behind hs : List (Maybe (Held Q))) (e : Event)
+            → ((y : Maybe (Held Q)) → back-to Q before (y ∷ behind) ≡ put place y hs) → Fits first (tree q) T z → AllRight hs
+            → Kept (desk C I hs) (answered-by Q before q first I behind (step tree first q e (client T C z)))
+    telling place before q first T C I z behind hs e same r f = by (step tree first q e (client T C z)) (W.step-paid tree first q e (client T C z) r) (W.step-good tree first q e (client T C z) r)
       where
-      by : (m : Step Answer) → cost-of m + credit-of (client-of m) ≡ C → W.Good tree first q (client-of m) → Kept (desk C I hs) (answered-by Q place q first I hs m)
-      by (o costing n then client T′ C′ z′) paid good = keeps paid refl (kept place (just (held q first T′ z′)) hs good f)
+      by : (m : Step Answer) → cost-of m + credit-of (client-of m) ≡ C → W.Good tree first q (client-of m) → Kept (desk C I hs) (answered-by Q before q first I behind m)
+      by (o costing n then client T′ C′ z′) paid good = keeps paid refl (subst AllRight (sym (same (just (held q first T′ z′)))) (kept place (just (held q first T′ z′)) hs good f))
 
   step-kept : (c : Command Q) (d : Desk Q) → Sound d → Kept d (serve-one Q c d)
   step-kept (open-text limit w q h text) (desk C I hs) f with within (smaller limit I) text in e
   ... | true  = judging q h C I hs (count Q text) (admit (smaller limit I) w (owner-of Q q) text) (≤-trans (count Q text) (smaller limit I) I (count-within (smaller limit I) text e) (snd (smaller-most limit I))) f
   ... | false = keeps refl (and-rest (smaller limit I) I (snd (smaller-most limit I))) f
-  step-kept (tell place e) (desk C I hs) f with at Q place hs | found place hs f
-  ... | just (held q first T z) | r = telling place q first T C I z hs e r f
-  ... | nothing                 | r = keeps refl refl f
+  step-kept (tell place e) (desk C I hs) f with look-up Q [] place hs | finds [] place hs
+  ... | nowhere                              | _        = keeps refl refl f
+  ... | found before (held q first T z) behind | is , same = telling place before q first T C I z behind hs e same (subst RightAt is (is-right place hs f)) f
   step-kept (text-of place) (desk C I hs) f with at Q place hs
   ... | just (held q first T (replaying _ _ _)) = keeps refl refl f
   ... | just (held q first T (ready _ _))       = keeps refl refl f
   ... | just (held q first T refused)           = keeps refl refl f
   ... | nothing                                 = keeps refl refl f
-  step-kept (close place) (desk C I hs) f with at Q place hs
-  ... | just _  = keeps refl refl (kept place nothing hs tt f)
-  ... | nothing = keeps refl refl f
+  step-kept (close place) (desk C I hs) f with look-up Q [] place hs | finds [] place hs
+  ... | nowhere               | _         = keeps refl refl f
+  ... | found before _ behind | _  , same = keeps refl refl (subst AllRight (sym (same nothing)) (kept place nothing hs tt f))
 
   sound-after : (k : Caller Q) (d : Desk Q) → Sound d → Sound (after k d)
   sound-after done      d f = f
@@ -284,7 +306,7 @@ module _ (Q : Queries) where
   -- The others
 
   private
-    other-place : (n m : Nat) (y : Maybe (Held Q)) (hs : List (Maybe (Held Q))) → (n ≡ m → ⊥) → at Q m (put Q n y hs) ≡ at Q m hs
+    other-place : (n m : Nat) (y : Maybe (Held Q)) (hs : List (Maybe (Held Q))) → (n ≡ m → ⊥) → at Q m (put n y hs) ≡ at Q m hs
     other-place n       m       y []       p = refl
     other-place zero    zero    y (x ∷ hs) p = ⊥-elim (p refl)
     other-place zero    (suc m) y (x ∷ hs) p = refl
@@ -296,12 +318,12 @@ module _ (Q : Queries) where
     still-there (suc m) (_ ∷ hs) y e = still-there m hs y e
 
   others-kept : (n m : Nat) (e : Event) (d : Desk Q) → (n ≡ m → ⊥) → at Q m (open-in (next (serve-one Q (tell n e) d))) ≡ at Q m (open-in d)
-  others-kept n m e (desk C I hs) p with at Q n hs
-  ... | nothing                 = refl
-  ... | just (held q first T z) = by (step tree first q e (client T C z))
+  others-kept n m e (desk C I hs) p with look-up Q [] n hs | finds [] n hs
+  ... | nowhere                                | _        = refl
+  ... | found before (held q first T z) behind | _ , same = by (step tree first q e (client T C z))
     where
-    by : (s : Step Answer) → at Q m (open-in (next (answered-by Q n q first I hs s))) ≡ at Q m hs
-    by (_ costing _ then client T′ _ z′) = other-place n m (just (held q first T′ z′)) hs p
+    by : (s : Step Answer) → at Q m (open-in (next (answered-by Q before q first I behind s))) ≡ at Q m hs
+    by (_ costing _ then client T′ _ z′) = trans (cong (at Q m) (same (just (held q first T′ z′)))) (other-place n m (just (held q first T′ z′)) hs p)
 
   opening-keeps : (m limit : Nat) (w : First) (q : Query) (h : Keeping) (text : List Symbol) (d : Desk Q) {x : Held Q} → at Q m (open-in d) ≡ just x
                 → at Q m (open-in (next (serve-one Q (open-text limit w q h text) d))) ≡ just x

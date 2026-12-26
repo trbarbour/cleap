@@ -40,6 +40,8 @@ Source: the brief CA25I in `doc/TASK-AGDA-CA25.md` (#927). Base `a5558f9c4fc1f02
 
 **Symbols are charged for refused texts too (R4).** Otherwise a caller could have any number of bad texts read. A text that is too long is charged the symbols up to the limit, since the check stops there.
 
+**The desk takes its table apart before a search works (added after the first measurement).** To look up and put back afterwards keeps the old session alive during the replay, 165 MB in place of 0.5 (report, section 6). `Right.finds` relates the two.
+
 **No limit on the number of openings.** With no input left an opening reads at most one symbol, but it is still answered. The number of open sessions, and so the memory, isn't limited either. Report, section 7.
 
 ## Left open

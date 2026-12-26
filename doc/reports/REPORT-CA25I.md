@@ -39,6 +39,7 @@ For every client of `Saved.Opening`, both allowances, and every caller, also one
 | Each open search stands where its number says, whoever used the credit in between | `sound-after` |
 | A page is the one that the search on the list has after so many transitions, and only a number in range gets one | `page-right` |
 | A refused number is larger than the search | `refusal` |
+| Taking the table of searches apart at a place, and going back with another entry, is putting that entry there | `finds` |
 | An event at one place leaves the others as they were, and an opening leaves them all | `others-kept`, `opening-keeps` |
 
 These are statements about the Agda functions. The charges are the numbers that CA23D's client reports. That the compiled program does just this work is a test (section 6).
@@ -94,24 +95,26 @@ Agda computes these, with everything seen written by hand (`CA25I.Controls`). Th
 
 GHC's count of the calls of the length check is as expected too. For a text that isn't too long it is twice the length and two more, because Saved's `admit` checks again what the desk has checked. For a text that is too long it is the symbols charged and one more. The charge is the length and not the whole work of reading, which takes a few passes over the text.
 
+**A trap for whoever keeps sessions in a table.** My first desk looked a session up, let it work, and then put the new one in its place. The results and the counts were right, but one replay had 165 MB of live data and took 842 ms instead of 318. While the search works, the old table was still needed for the update, and in it the old session, which holds the beginning of the search and so everything made of it. Now the desk takes the table apart first (`Desk.look-up`), and only the other places wait. `Right.finds` proves that this is the same as looking up and putting back. Neither a proof of results nor a count of transitions finds such a fault. Only the live data showed it.
+
 **Time.** The number is 56,811 and its text has 48 symbols. The credit is given in multiples of the number. GHC with its usual optimisation, seven interleaved rounds after a warm-up, nothing else running, one process for each run. "Most live" is from a separate run in which every collection sees all live data.
 
 | What is done | Credit | Store | Median ms (range) | Allocated MB | Most live MB | Charged |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| Nothing: the start of the process | 0 | | 4 (4 to 5) | 0.1 | 0.1 | 0 |
-| One opening | 1 | lists | 842 (740 to 949) | 588 | 165 | 56,811 |
-| Ten openings, each closed | 10 | lists | 7,079 (6,746 to 11,422) | 5,879 | 168 | 568,110 |
-| Ten openings, all kept | 10 | lists | 7,512 (6,922 to 10,604) | 5,880 | 171 | 568,110 |
-| Ten openings, each closed | 2 | lists | 1,594 (1,339 to 1,903) | 1,177 | 168 | 113,622 |
-| The same, credit anew for each | 2 | lists | 7,781 (6,938 to 9,517) | 5,879 | 168 | 568,110 |
-| One opening | 1 | compressed | 675 (577 to 999) | 622 | 166 | 56,811 |
-| Ten openings, each closed | 10 | compressed | 6,183 (5,777 to 8,363) | 6,222 | 169 | 568,110 |
-| Ten openings, all kept | 10 | compressed | 6,834 (5,701 to 10,967) | 6,222 | 173 | 568,110 |
-| Ten openings, each closed | 2 | compressed | 1,225 (1,164 to 1,688) | 1,245 | 165 | 113,622 |
-| The same, credit anew for each | 2 | compressed | 5,947 (5,123 to 6,411) | 6,222 | 168 | 568,110 |
-| 5,000 damaged texts | 1 | | 228 (204 to 294) | 1,742 | 8 | 0 |
+| Nothing: the start of the process | 0 | | 5 (3 to 5) | 0.1 | 0.1 | 0 |
+| One opening | 1 | lists | 318 (255 to 473) | 588 | 0.5 | 56,811 |
+| Ten openings, each closed | 10 | lists | 2,946 (2,423 to 3,429) | 5,879 | 0.5 | 568,110 |
+| Ten openings, all kept | 10 | lists | 3,461 (2,859 to 3,773) | 5,880 | 4.0 | 568,110 |
+| Ten openings, each closed | 2 | lists | 623 (597 to 686) | 1,177 | 0.5 | 113,622 |
+| The same, credit anew for each | 2 | lists | 3,046 (2,725 to 4,071) | 5,879 | 0.5 | 568,110 |
+| One opening | 1 | compressed | 203 (159 to 282) | 622 | 0.7 | 56,811 |
+| Ten openings, each closed | 10 | compressed | 1,789 (1,594 to 2,029) | 6,222 | 0.7 | 568,110 |
+| Ten openings, all kept | 10 | compressed | 2,524 (2,207 to 3,099) | 6,222 | 6.3 | 568,110 |
+| Ten openings, each closed | 2 | compressed | 442 (304 to 565) | 1,245 | 0.7 | 113,622 |
+| The same, credit anew for each | 2 | compressed | 1,742 (1,637 to 1,872) | 6,222 | 0.7 | 568,110 |
+| 5,000 damaged texts | 1 | | 230 (189 to 289) | 1,742 | 8.0 | 0 |
 
-Allocation is in proportion to the transitions charged, and time roughly so. The damaged texts take 228 ms for 240,000 symbols, the reading of the commands included, and no transition. So without a limit on the input a caller can cause work that the credit never sees. In this example ten open searches need only 6 to 7 MB more than one. I didn't look for what makes up the 165 MB of a single replay. All samples are in [`agda/ca25i/recorded/`](../../agda/ca25i/recorded).
+Allocation is in proportion to the transitions charged, and time roughly so. The damaged texts take 230 ms for 240,000 symbols, the reading of the commands included, and no transition. So without a limit on the input a caller can cause work that the credit never sees. Each open search that is kept needs about half a megabyte here. All samples are in [`agda/ca25i/recorded/`](../../agda/ca25i/recorded).
 
 ## 7. Limits
 
@@ -132,7 +135,7 @@ Allocation is in proportion to the transitions charged, and time roughly so. The
 
 - `agda/caf2/run.sh roots $(cat agda/ca25i/roots.txt)`
 - `python3 agda/caf3/gate.py inventory --base a5558f9c4fc1f028983c2952829f9404ea8a0f84`
-- `nix-shell agda/toolchain.nix --run 'python3 agda/ca25i/run.py check'`, and `measure DIRECTORY` (12 minutes)
+- `nix-shell agda/toolchain.nix --run 'python3 agda/ca25i/run.py check'`, and `measure DIRECTORY` (5 minutes)
 - `CLEAP_AGDA_BASE=a5558f9c4fc1f028983c2952829f9404ea8a0f84 agda/scripts/check.sh`
 
 The last runs all eight parts, and CI runs the same parts on every head of the pull request.

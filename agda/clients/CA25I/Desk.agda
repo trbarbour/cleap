@@ -65,10 +65,23 @@ module _ (Q : Queries) where
   at zero    (x ∷ xs) = x
   at (suc n) (x ∷ xs) = at n xs
 
-  put : Nat → Maybe A → List (Maybe A) → List (Maybe A)
-  put _       y []       = []
-  put zero    y (x ∷ xs) = y ∷ xs
-  put (suc n) y (x ∷ xs) = x ∷ put n y xs
+  -- The place itself, with those before it (the nearest first) and those after it. While the search
+  -- at a place works, the desk must not hold on to its old session: that one keeps the beginning
+  -- of the search, and so all that is made of it. When it did, a replay had 165 MB of live
+  -- data, and now it has less than one (REPORT-CA25I, section 6).
+  data Found : Set where
+    nowhere : Found
+    found   : (before : List (Maybe Held)) → Held → (behind : List (Maybe Held)) → Found
+
+  look-up : (before : List (Maybe Held)) → Nat → List (Maybe Held) → Found
+  look-up before _       []             = nowhere
+  look-up before zero    (nothing ∷ hs) = nowhere
+  look-up before zero    (just x ∷ hs)  = found before x hs
+  look-up before (suc n) (x ∷ hs)       = look-up (x ∷ before) n hs
+
+  back-to : (before hs : List (Maybe Held)) → List (Maybe Held)
+  back-to []           hs = hs
+  back-to (x ∷ before) hs = back-to before (x ∷ hs)
 
   count : List A → Nat
   count []       = 0
@@ -89,8 +102,16 @@ module _ (Q : Queries) where
     by : Client Answer → Served
     by (client _ _ z) = seen opened (count hs) T replaying 0 reading n leaving desk C (I - n) (hs ++ just (held q first T z) ∷ [])
 
-  answered-by : (place : Nat) (q : Query) (first I : Nat) → List (Maybe Held) → Step Answer → Served
-  answered-by place q first I hs (o costing n then client T C z) = seen told o replaying n reading 0 leaving desk C I (put place (just (held q first T z)) hs)
+  answered-by : (before : List (Maybe Held)) (q : Query) (first I : Nat) → List (Maybe Held) → Step Answer → Served
+  answered-by before q first I behind (o costing n then client T C z) = seen told o replaying n reading 0 leaving desk C I (back-to before (just (held q first T z) ∷ behind))
+
+  told-at : Event → (C I : Nat) → List (Maybe Held) → Found → Served
+  told-at e C I hs nowhere                                  = seen nobody replaying 0 reading 0 leaving desk C I hs
+  told-at e C I hs (found before (held q first T z) behind) = answered-by before q first I behind (step tree first q e (client T C z))
+
+  closed-at : (C I : Nat) → List (Maybe Held) → Found → Served
+  closed-at C I hs nowhere                 = seen nobody replaying 0 reading 0 leaving desk C I hs
+  closed-at C I hs (found before _ behind) = seen closed replaying 0 reading 0 leaving desk C I (back-to before (nothing ∷ behind))
 
   text-at : Desk → Maybe Held → Served
   text-at d (just (held q first T (ready _ _))) = seen its-text (save (owner-of Q q) first T) replaying 0 reading 0 leaving d
@@ -104,17 +125,9 @@ module _ (Q : Queries) where
 
   serve-one : Command → Desk → Served
   serve-one (open-text limit w q h text) (desk C I hs) = opened-by (smaller limit I) (within (smaller limit I) text) limit w q h text C I hs
-  serve-one (tell place e) d@(desk C I hs) = by (at place hs)
-    where
-    by : Maybe Held → Served
-    by (just (held q first T z)) = answered-by place q first I hs (step tree first q e (client T C z))
-    by nothing                   = seen nobody replaying 0 reading 0 leaving d
-  serve-one (text-of place) d@(desk _ _ hs) = text-at d (at place hs)
-  serve-one (close place) d@(desk C I hs) = by (at place hs)
-    where
-    by : Maybe Held → Served
-    by (just _) = seen closed replaying 0 reading 0 leaving desk C I (put place nothing hs)
-    by nothing  = seen nobody replaying 0 reading 0 leaving d
+  serve-one (tell place e) (desk C I hs)      = told-at e C I hs (look-up [] place hs)
+  serve-one (text-of place) d@(desk _ _ hs)   = text-at d (at place hs)
+  serve-one (close place) (desk C I hs)       = closed-at C I hs (look-up [] place hs)
 
   ----------------------------------------------------------------------
   -- Callers
