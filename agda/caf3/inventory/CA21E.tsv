@@ -1,0 +1,9 @@
+# Step CA21E. ../gate.py explains the kinds.
+driver	ca21e/Main.agda	--cubical-compatible	CA21E.Program as a program; what ca21e/run.py compares and counts
+library	ca21e/ca21e.agda-lib	name: cleap-agda-ca21e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA21E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21E/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA21E/Fates.agda	--safe --cubical-compatible
+support-root	clients/CA21E/Program.agda	--safe --cubical-compatible	reads requests and prints the three numbers, by the weights and by a list of all rows; what ca21e/run.py compares and counts when compiled
+refused	test/refused/CA21E/EndsForRows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21E/HaltedAsLost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

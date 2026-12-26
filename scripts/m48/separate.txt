@@ -1,0 +1,57 @@
+#logic_neg_derive Cleap.Bridge.M38Client.tight: Cleap.Bridge.M38Client.tight.none: there is no result at this input
+derivation: D669
+The kernel checked the derivation. The table's rules aren't part of the claim
+#logic_neg_derive Cleap.Bridge.M23Client.oddRest: Cleap.Bridge.M23Client.oddRest.not0: the value `Cleap.Source.Val.ofNat
+  0` is no result at this input
+derivation: D0
+The kernel checked the derivation. The table's rules aren't part of the claim
+#logic_neg_derive Cleap.Bridge.M38Client.tight: Cleap.Bridge.M38Client.tight.not5: the value `Cleap.Source.Val.ofNat
+  5` is no result at this input
+derivation: D669
+The kernel checked the derivation. The table's rules aren't part of the claim
+separate.lean:28:0: error: #logic_neg_derive: this derivation is refused: line 0 is the first that doesn't follow: it uses row 3, and the request has no such row
+Another may exist
+separate.lean:30:32: error: Tactic `rfl` failed: The left-hand side
+  isTotal Cleap.Source.Val.bot
+is not definitionally equal to the right-hand side
+  true
+
+⊢ isTotal Cleap.Source.Val.bot = true
+separate.lean:32:0: error: #logic_neg_derive: this derivation is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 2, 0] with the constant -5
+Another may exist
+separate.lean:33:0: error: #logic_neg_derive: this derivation is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant -4
+Another may exist
+separate.lean:34:0: error: #logic_neg_derive: this derivation is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 2, 0] with the constant -8
+Another may exist
+separate.lean:36:0: error: #logic_neg_derive: this derivation is refused: line 1 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -1
+Another may exist
+separate.lean:37:0: error: #logic_neg_derive: this derivation is refused: line 1 is the first that doesn't follow: the divisor doesn't divide -2, the coefficient of unknown 1
+Another may exist
+separate.lean:38:0: error: #logic_neg_derive: this derivation is refused: every line follows, and the end isn't a contradiction: unknown 1 has the coefficient -1 there, so a large number satisfies the row
+Another may exist
+#logic_neg_derive bare: bare.none: there is no result at this input
+derivation: D669
+The kernel checked the derivation. The table's rules aren't part of the claim
+separate.lean:41:0: error: #logic_neg_derive: the request asks for every rule that applies. One certificate doesn't show that a list is complete
+rollback: command `Cleap.Bridge.M48Confirm.elabLogicNegDerive`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+rollback: command `Cleap.Bridge.M48Confirm.elabLogicNegDerive`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+separate.lean:48:0: error: #logic_neg_derive: this derivation is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 2, -3] with the constant 5
+Another may exist
+gained:
+  declarations: none
+  extension entries: none
+#logic_neg_derive Cleap.Bridge.M38Client.tight: Cleap.Bridge.M38Client.tight.again: the value `Cleap.Source.Val.ofNat
+  7` is no result at this input
+derivation: D669
+The kernel checked the derivation. The table's rules aren't part of the claim
+registration: command `Cleap.Bridge.M48Confirm.elabLogicNegDerive`: recorded 1, types 0, source 0, auxiliaries 1, known 0, remainder 0
+  recorded Cleap.Bridge.M38Client.tight.again (Cleap.Meta.generatedProofExt)
+  auxiliary private _proof_<n> (tactic lemma of Cleap.Bridge.M38Client.tight.again)
+separate.lean:52:0: error: #logic_neg_derive: `Cleap.Bridge.M38Client.tight.again` already exists; the generator does not overwrite or reuse it
+gained:
+  declarations: none
+  extension entries: none
+tight.none : M48Reason.NoneBy tight.input.env tight.negQuery.body D669
+oddRest.not0 : M48Reason.NotBy oddRest.input.env oddRest.negQuery.body (Cleap.Source.Val.ofNat 0) D0
+'Cleap.Bridge.M38Client.tight.none' depends on axioms: [propext, Quot.sound]
+'Cleap.Bridge.M23Client.oddRest.not0' depends on axioms: [propext, Quot.sound]
