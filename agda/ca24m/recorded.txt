@@ -1,0 +1,34 @@
+compared: 8640 queries, 247968 requests; 7 malformed requests refused
+query | asked | with skipped subtrees | then for each client: unknown, of these settled as exhausted and as cut
+w | 3546 | 1887 | 681, 384, 297 | 1431, 1134, 297 | 675, 378, 297 | 297, 0, 297
+c | 3546 | 1887 | 399, 164, 235 | 1149, 914, 235 | 393, 158, 235 | 235, 0, 235
+d | 900 | 431 | 83, 0, 83 | 301, 218, 83 | 83, 0, 83 | 83, 0, 83
+f | 648 | 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0
+for each client: the verdict / the settled status; skipped subtrees owed; nodes of the pruned search; nodes of the settling searches
+query | CA19F | CA20F, no evidence | CA20F, all draws | CA20F, the sum's keys | nodes of the search without a package
+nothing skipped, 200 unused keys | exhausted / exhausted; 0 of 0; 1; 0 | exhausted / exhausted; 0 of 0; 1; 0 | exhausted / exhausted; 0 of 0; 1; 0 | exhausted / exhausted; 0 of 0; 1; 0 | 1
+no budget, so nothing skipped | exhausted / exhausted; 0 of 0; 11821; 0 | exhausted / exhausted; 0 of 0; 11821; 0 | exhausted / exhausted; 0 of 0; 11821; 0 | exhausted / exhausted; 0 of 0; 11821; 0 | 11821
+all refuted at once | unknown: too little fuel / exhausted; 1 of 1; 0; 11151 | unknown: no evidence / exhausted; 1 of 1; 0; 11151 | unknown: too little fuel / exhausted; 1 of 1; 0; 11151 | exhausted / exhausted; 0 of 1; 0; 0 | 11151
+partly refuted | unknown: too little fuel / exhausted; 250 of 250; 1191; 10630 | unknown: no evidence / exhausted; 250 of 250; 1191; 10630 | unknown: too little fuel / exhausted; 250 of 250; 1191; 10630 | exhausted / exhausted; 0 of 250; 1191; 0 | 11821
+partly refuted, twice the size | unknown: too little fuel / exhausted; 900 of 900; 4381; 74460 | unknown: no evidence / exhausted; 900 of 900; 4381; 74460 | unknown: too little fuel / exhausted; 900 of 900; 4381; 74460 | exhausted / exhausted; 0 of 900; 4381; 0 | 78841
+one unit of fuel short | unknown: too little fuel / cut; 250 of 250; 1191; 10320 | unknown: no evidence / cut; 250 of 250; 1191; 10320 | unknown: too little fuel / cut; 250 of 250; 1191; 10320 | unknown: too little fuel / cut; 250 of 250; 1191; 10320 | 11737
+little fuel, cut at once | cut / cut; 110 of 110; 131; 0 | cut / cut; 110 of 110; 131; 0 | cut / cut; 110 of 110; 131; 0 | cut / cut; 110 of 110; 131; 0 | 1751
+a skipped subtree cuts | unknown: too little fuel / cut; 1 of 1; 0; 11067 | unknown: no evidence / cut; 1 of 1; 0; 11067 | unknown: too little fuel / cut; 1 of 1; 0; 11067 | unknown: too little fuel / cut; 1 of 1; 0; 11067 | 11067
+repeated keys | exhausted / exhausted; 0 of 40; 985; 0 | unknown: no evidence / exhausted; 40 of 40; 985; 879 | exhausted / exhausted; 0 of 40; 985; 0 | exhausted / exhausted; 0 of 40; 985; 0 | 1864
+repeated keys, one unit short | cut / cut; 38 of 38; 905; 0 | cut / cut; 38 of 38; 905; 0 | cut / cut; 38 of 38; 905; 0 | cut / cut; 38 of 38; 905; 0 | 1702
+no package | exhausted / exhausted; 0 of 0; 0; 0 | exhausted / exhausted; 0 of 0; 0; 0 | exhausted / exhausted; 0 of 0; 0; 0 | exhausted / exhausted; 0 of 0; 0; 0 | 59902
+small | unknown: too little fuel / exhausted; 7 of 7; 30; 37 | unknown: no evidence / exhausted; 7 of 7; 30; 37 | unknown: too little fuel / exhausted; 7 of 7; 30; 37 | exhausted / exhausted; 0 of 7; 30; 0 | 67
+reports / nodes and hints of the pruned search / nodes of the ordinary one, for: answers, verdict, both, settled, both, then settled, the same from one report
+query | CA19F | CA20F, no evidence | CA20F, all draws | CA20F, the sum's keys
+nothing skipped, 200 unused keys | 1/4/0, 1/4/0, 2/8/0, 1/4/0, 2/8/0, 1/4/0 | 1/4/0, 1/4/0, 1/4/0, 1/4/0, 1/4/0, 1/4/0 | 1/4/0, 1/4/0, 1/4/0, 1/4/0, 1/4/0, 1/4/0 | 1/4/0, 1/4/0, 1/4/0, 1/4/0, 1/4/0, 1/4/0
+no budget, so nothing skipped | 1/12724/0, 1/12724/0, 2/25448/0, 1/12724/0, 2/25448/0, 1/12724/0 | 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0 | 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0 | 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0, 1/12724/0
+all refuted at once | 1/1/0, 1/1/0, 2/2/0, 1/1/11151, 3/3/11151, 1/1/11151 | 1/1/0, 1/1/0, 1/1/0, 1/1/11151, 2/2/11151, 1/1/11151 | 1/1/0, 1/1/0, 1/1/0, 1/1/11151, 2/2/11151, 1/1/11151 | 1/1/0, 1/1/0, 1/1/0, 1/1/0, 1/1/0, 1/1/0
+partly refuted | 1/1254/0, 1/1254/0, 2/2508/0, 1/1254/10630, 3/3762/10630, 1/1254/10630 | 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/10630, 2/2508/10630, 1/1254/10630 | 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/10630, 2/2508/10630, 1/1254/10630 | 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/0
+partly refuted, twice the size | 1/4504/0, 1/4504/0, 2/9008/0, 1/4504/74460, 3/13512/74460, 1/4504/74460 | 1/4504/0, 1/4504/0, 1/4504/0, 1/4504/74460, 2/9008/74460, 1/4504/74460 | 1/4504/0, 1/4504/0, 1/4504/0, 1/4504/74460, 2/9008/74460, 1/4504/74460 | 1/4504/0, 1/4504/0, 1/4504/0, 1/4504/0, 1/4504/0, 1/4504/0
+one unit of fuel short | 1/1254/0, 1/1254/0, 2/2508/0, 1/1254/10320, 3/3762/10320, 1/1254/10320 | 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/10320, 2/2508/10320, 1/1254/10320 | 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/10320, 2/2508/10320, 1/1254/10320 | 1/1254/0, 1/1254/0, 1/1254/0, 1/1254/10320, 2/2508/10320, 1/1254/10320
+little fuel, cut at once | 1/152/0, 1/152/0, 2/304/0, 1/152/0, 2/304/0, 1/152/0 | 1/152/0, 1/152/0, 1/152/0, 1/152/0, 1/152/0, 1/152/0 | 1/152/0, 1/152/0, 1/152/0, 1/152/0, 1/152/0, 1/152/0 | 1/152/0, 1/152/0, 1/152/0, 1/152/0, 1/152/0, 1/152/0
+a skipped subtree cuts | 1/1/0, 1/1/0, 2/2/0, 1/1/11067, 3/3/11067, 1/1/11067 | 1/1/0, 1/1/0, 1/1/0, 1/1/11067, 2/2/11067, 1/1/11067 | 1/1/0, 1/1/0, 1/1/0, 1/1/11067, 2/2/11067, 1/1/11067 | 1/1/0, 1/1/0, 1/1/0, 1/1/11067, 2/2/11067, 1/1/11067
+repeated keys | 1/1027/0, 1/1027/0, 2/2054/0, 1/1027/0, 2/2054/0, 1/1027/0 | 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/879, 2/2054/879, 1/1027/879 | 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/0 | 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/0, 1/1027/0
+repeated keys, one unit short | 1/945/0, 1/945/0, 2/1890/0, 1/945/0, 2/1890/0, 1/945/0 | 1/945/0, 1/945/0, 1/945/0, 1/945/0, 1/945/0, 1/945/0 | 1/945/0, 1/945/0, 1/945/0, 1/945/0, 1/945/0, 1/945/0 | 1/945/0, 1/945/0, 1/945/0, 1/945/0, 1/945/0, 1/945/0
+no package | 0/0/59902, 0/0/59902, 0/0/119804, 0/0/59902, 0/0/119804, 0/0/59902 | 0/0/59902, 0/0/59902, 0/0/119804, 0/0/59902, 0/0/119804, 0/0/59902 | 0/0/59902, 0/0/59902, 0/0/119804, 0/0/59902, 0/0/119804, 0/0/59902 | 0/0/59902, 0/0/59902, 0/0/119804, 0/0/59902, 0/0/119804, 0/0/59902
+small | 1/39/0, 1/39/0, 2/78/0, 1/39/37, 3/117/37, 1/39/37 | 1/39/0, 1/39/0, 1/39/0, 1/39/37, 2/78/37, 1/39/37 | 1/39/0, 1/39/0, 1/39/0, 1/39/37, 2/78/37, 1/39/37 | 1/39/0, 1/39/0, 1/39/0, 1/39/0, 1/39/0, 1/39/0
