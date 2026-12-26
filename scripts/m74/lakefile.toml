@@ -1,0 +1,16 @@
+# Step M74 (doc/TASK-LEAN-AFTER-754.md): public inputs as numbers, outside the build. `run.sh` says how to use it.
+name = "M74Measure"
+defaultTargets = ["M74"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M74"
+roots = ["Client", "Compare"]
