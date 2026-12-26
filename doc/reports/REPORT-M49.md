@@ -124,7 +124,7 @@ Eleven of the 3,106 requests have no result, by the evidence of step M34. No way
 ## 6. What this suggests
 
 - **P1. If numbers are searched after step M30's stop, use this program with a prefix of 200 and a budget of 30,000.** It replaces P1 and P2 of `REPORT-M40`.
-- **P2. Choose the prefix by the size of the constants, if that is wanted.** The two sets differ in their constants (up to 40, and up to 1,000), and a prefix of 20 for large ones would avoid the 8%. I haven't tried such a rule.
+- **P2. Choose the prefix by the size of the constants, if that is wanted.** The two sets differ in their constants (nearly all up to 40, and up to 1,000), and a prefix of 20 for large ones would avoid the 8%. I haven't tried such a rule.
 - **P3. A client that shows numbers should not rely on which ones.** They depend on the prefix.
 
 All systems are generated. These sets say nothing about how often users' queries are of either kind.
