@@ -1,6 +1,6 @@
 import Cleap.Bridge.NegTableGen
 
-/-! `#logic_neg_show` with a clock (step M65). **Written by `today.py`, not edited by hand.** -/
+/-! `#logic_neg_show` with a clock (step M65). The command as it was until step M81A: its text stood in `NegTableGen`, and a program copied it from there. -/
 
 namespace Cleap.Bridge.NegTableGen
 open Lean Meta Elab
@@ -40,6 +40,14 @@ def timedDecides (stmt : Term) : Command.CommandElabM Bool :=
         finally let t1 ← IO.monoNanosNow; spent.modify fun s => { s with kernel := s.kernel + (t1 - t0) / 1000, checks := s.checks + 1 }
         return true
     catch _ => return false
+
+open Cleap.Bridge.NegTable (Status AnyStatus) in
+open Cleap.Bridge.AbsCases (CertX RootX) in
+open Cleap.Bridge.ValRule (ValCert ValRoot) in
+/-- What the command read: a value status, or an absence status. -/
+inductive ReadStatus where
+  | value (st : Status (CertX ⊕ ValCert) (RootX ⊕ ValRoot))
+  | any (st : AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × String))
 
 @[command_elab m65Today] def elabToday : Command.CommandElab := fun stx => do
   let e : Term := ⟨stx[1]⟩

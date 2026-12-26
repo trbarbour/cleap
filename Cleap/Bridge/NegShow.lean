@@ -134,7 +134,7 @@ def fieldsOf (e : Expr) (c : Name) (params fields : Nat) : Option (Array Expr) :
   if e.isAppOfArity c (params + fields) then some (e.getAppArgs.extract params (params + fields)) else none
 
 /-- `decoder T`: an instance `FromExpr T` for an inductive type `T`, by its constructors. A type parameter needs an instance too. -/
-syntax "decoder " ident* : command
+local syntax "decoder " ident* : command
 macro_rules
   | `(decoder) => `(section end)
 

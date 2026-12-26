@@ -31,7 +31,8 @@ elab_rules : command
       let ((how, text, _), t) ← M65.clocked fun _ => M65.runArm .today e
       unless how == "shown" do throwError "{key.getString}: {text}"
       IO.println s!"RUN\t{i.getNat}\t{key.getString}\ttoday\t{t}"; return text
-    let (a, b) ← if i.getNat % 2 == 0 then do let a ← new; return (a, ← old) else do let b ← old; return (← new, b)
-    unless a == b do throwError "{key.getString}: two messages:\n{a}\n---\n{b}"
+    let first ← if i.getNat % 2 == 0 then new else old
+    let second ← if i.getNat % 2 == 0 then old else new
+    unless first == second do throwError "{key.getString}: two messages:\n{first}\n---\n{second}"
 
 end M81
