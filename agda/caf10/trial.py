@@ -25,11 +25,11 @@ import sys
 import tempfile
 import threading
 import time
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
-from queue import SimpleQueue
+from queue import Empty, SimpleQueue
 from typing import Final
 
 HERE: Final = Path(__file__).resolve().parent
@@ -414,6 +414,15 @@ def unpack(tree: Path) -> None:
     subprocess.run(["tar", "x", "-C", str(tree)], input=packed, check=True)
 
 
+def taken[T](todo: SimpleQueue[T]) -> Iterator[T]:
+    """What this worker gets of a queue that nobody adds to any more. Another may take the last one at any moment."""
+    while True:
+        try:
+            yield todo.get_nowait()
+        except Empty:
+            return
+
+
 def whole(d: Path) -> int:
     t = tools()
     d.mkdir(parents=True)
@@ -441,8 +450,7 @@ def whole(d: Path) -> int:
     def work(n: int) -> None:
         tree = d / f"tree{n}"
         shutil.copytree(d / "joint", tree)
-        while not todo.empty():
-            m = todo.get()
+        for m in taken(todo):
             begin = time.monotonic()
             said = by_itself(t, tree, d / f"home{n}", modules[m], m)
             with lock:
