@@ -1,0 +1,10 @@
+# Step CA23J. ../gate.py explains the kinds.
+driver	ca23j/Main.agda	--cubical-compatible	CA23J.Program as a program; what ca23j/run.py compares and counts
+library	ca23j/ca23j.agda-lib	name: cleap-agda-ca23j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23J/Choose.agda	--safe --cubical-compatible
+core-root	clients/CA23J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23J/Demand.agda	--safe --cubical-compatible
+core-root	clients/CA23J/Front.agda	--safe --cubical-compatible
+support-root	clients/CA23J/Program.agda	--safe --cubical-compatible	reads requests and gives an order of the keys for which the rows of all paths are in the order of the table, or none, or by a wrong rule; what ca23j/run.py compares and counts when compiled
+refused	test/refused/CA23J/OppositeDemands.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23J/UnusedKeyBetween.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
