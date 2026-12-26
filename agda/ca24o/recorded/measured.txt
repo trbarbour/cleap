@@ -1,0 +1,8 @@
+the number is 82467
+what is done | client | median ms (least to most) | allocated MB | ends with
+one replay | Saved, no credit | 450 (391 to 572) | 805.3 | page
+one replay | credit: the number | 488 (405 to 533) | 805.3 | page
+five abandoned, and one | Saved, no credit | 2871 (2367 to 3355) | 4830.5 | page
+five abandoned, and one | credit: 6 times the number | 2734 (2359 to 3282) | 4830.5 | page
+five abandoned, and one | credit: 2 times the number | 855 (807 to 1098) | 1610.4 | out of credit
+five abandoned, and one | credit: 1 times the number | 427 (395 to 668) | 805.3 | out of credit
