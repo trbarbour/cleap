@@ -2,7 +2,7 @@
 """Step M81: the tables of doc/reports/REPORT-M81.md, from the raw data.
 
     summary.py DIR          prints what stands in summary.txt
-    summary.py DIR slow     only the keys of the client requests where `shown` or `exact` is over 30 ms slower than `today`
+    summary.py DIR slow     only the keys of the client requests that are timed again: where `shown` or `exact` is over 30 ms slower than `today`, or `shown` needs evidence
 
 Times are in milliseconds: the median, the 95th percentile, the most."""
 import sys
@@ -83,8 +83,12 @@ if __name__ == "__main__":
     here = Path(sys.argv[1])
     if sys.argv[2:] == ["slow"]:
         first = timed(here / "client.tsv")
-        print(*(k for k in keys_of(first) if any(total(first, k, a) - total(first, k, "today") > 30 for a in ("exact", "shown"))), sep="\n")
+        print(*(k for k in keys_of(first) if first[k, "shown"][0].path != "answer" or any(total(first, k, a) - total(first, k, "today") > 30 for a in ("exact", "shown"))), sep="\n")
     else:
-        table("Client, all rounds", timed(here / "client.tsv", here / "repeats.tsv"))
+        # `shown` was changed after the four rounds, for the requests that need evidence (PROTOCOL.md): only their later rounds count
+        runs, later = timed(here / "client.tsv"), timed(here / "repeats.tsv")
+        for (k, a), ts in later.items():
+            runs[k, a] = ts if later[k, "shown"][0].path != "answer" else runs[k, a] + ts
+        table("Client, all rounds that count", runs)
         table("Generated", timed(here / "generated.tsv"))
         controls(here / "controls.tsv")

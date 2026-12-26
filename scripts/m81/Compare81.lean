@@ -55,7 +55,7 @@ elab_rules : command
       let (a, ty, isValue) ← M65.answer e
       let (_, _, r, _) ← M65.readRecord a isValue
       let (_, q, req) := asked ty
-      let w ← fractions (← mkAppM ``Inp.env #[← mkAppM (if isValue then ``Request.input else ``AnyRequest.input) #[req]]) (← mkAppM ``NegQuery.body #[q])
+      let (w, _) ← fractions (← mkAppM ``Inp.env #[← mkAppM (if isValue then ``Request.input else ``AnyRequest.input) #[req]]) (← mkAppM ``NegQuery.body #[q])
       let made := (M65.Spoil.all.map fun s => let (lit, changed) := r.spoiled s; (s.name, lit, changed)) ++
         ((← M65.others a r).map fun (k, lit) => (s!"true: {k}", lit, true)) ++ [("no", (r.spoiled .no).1, false)]
       made.filterMapM fun (part, lit, changed) => do

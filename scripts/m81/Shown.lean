@@ -30,14 +30,27 @@ def coreOf (shown : Expr) : MetaM Expr := do
   let fields ← [`round, `names, `cuts, `status, `detail].mapM fun f => mkAppM (``Reply ++ f) #[shown]
   return mkAppN (mkConst ``Reply.mk) (args ++ fields ++ [mkApp (mkConst ``Option.none [0]) (mkConst ``AbsCases.RootX)])
 
+/-- Whether a sum of one or two guards refutes them, by the numbers that `leftOut?` tries for the rule `freeN`. An ordinary program. -/
+def pairSum (n : Nat) (rows : List AbsCases.Row) : Bool :=
+  (AbsCases.pairProposer n rows).any fun ls =>
+    let used := (rows.zip ls).filter (·.2 != 0)
+    let sum (f : AbsCases.Row → Int) := (used.map fun (r, l) => (l : Int) * f r : List Int).foldl (· + ·) (0 : Int)
+    used.all (fun (r, l) => AbsCases.admits r.rel l && r.const.isSome) && (List.range n).all (fun j => decide (0 ≤ sum (·.coeffs.getD j 0))) && decide (0 < sum (·.const.getD 0))
+
 /-- **The evidence**: fractions that satisfy the guards, for `absentOk`, or else a run. One entry for each number of unknowns that can be peeled off, of which only the last has guards. The rows are read by
-reduction, and the fractions are found by an ordinary program. Nothing here is trusted. -/
-def fractions (ρ body : Expr) : MetaM Evidence := do
-  let some (n, rows) ← M19Confirm.readRows (← mkAppM ``M19Cert.guardRows #[ρ, body]) | return .run
+reduction, and the fractions are found by an ordinary program. The second part says that the kernel would refuse the evidence, because
+`freeN` would have answered. Nothing here is trusted. -/
+def fractions (ρ body : Expr) : MetaM (Evidence × Bool) := do
+  let some (n, rows) ← M19Confirm.readRows (← mkAppM ``M19Cert.guardRows #[ρ, body]) | return (.run, false)
   let made := rows.filterMap fun r => r.const.map fun k => ({ coeffs := (r.coeffs.map fun c => ((c : Int) : Rat)).toArray, equation := r.rel == .eq, const := (k : Rat) } : M67.Row)
   return match M67.points n made.toArray with
-    | some p => .fractions (List.replicate n (1, []) ++ [p])
-    | none => .run
+    | some p => (.fractions (List.replicate n (1, []) ++ [p]), false)
+    | none => (.run, pairSum n rows)
+
+/-- Whether the rule for parities would have answered beside the table: the first of the two that `leftOut?` tries, and the cheap one. -/
+def parityLeft {Γ : Cleap.Source.Ctx} {c : Cleap.Source.Ty} (names : List libXV.Root) (ρ : Cleap.Source.Env Γ) (e : Cleap.Source.Tm Γ c) : Bool :=
+  decide ((LeastPoint.system (SumFibre.numIx ρ) 0 e).1 ≤ 4 ∧ (LeastPoint.system (SumFibre.numIx ρ) 0 e).2.length ≤ 8) &&
+    (!names.contains (.inl .parity) && (AbsCases.findAtXS true AbsCases.pairProposer [] .parity ρ e).isSome)
 
 /-- The parts of the answer's type: the table, the query, the request. -/
 def asked (ty : Expr) : Expr × Expr × Expr := let args := ty.getAppArgs; (args[5]!, args[4]!, args[6]!)
@@ -118,12 +131,19 @@ def execute (e : Term) : TermElabM (M65.Result × Path × Times) := M65.reading 
   match made with
   | .error why => return (.unread why, .answer, { elaborate := t1 })
   | .ok (lit, r, t2) =>
-    let (w, t3) ← M65.clocked fun _ => do
-      if !looks r then return .fractions []
-      let (_, q, req) := asked ty
+    let ((w, named), t3) ← M65.clocked fun _ => do
+      if !looks r then return (.fractions [], false)
+      let (tbl, q, req) := asked ty
+      let ρ ← mkAppM ``Inp.env #[← mkAppM (if isValue then ``Request.input else ``AnyRequest.input) #[req]]
+      let body ← mkAppM ``NegQuery.body #[q]
+      -- the kernel would refuse the evidence then
+      if (← withTransparency .all (whnf (← mkAppM ``parityLeft #[← mkAppM ``Table.names #[tbl], ρ, body]))).isConstOf ``true then return (.run, true)
       -- a system that is too large for the look needs no fractions, but some do no harm
-      fractions (← mkAppM ``Inp.env #[← mkAppM (if isValue then ``Request.input else ``AnyRequest.input) #[req]]) (← mkAppM ``NegQuery.body #[q])
+      fractions ρ body
     let mut times : Times := { elaborate := t1, read := t2, seek := t3 }
+    if named then
+      let ((res, _), t6) ← M65.clocked fun _ => M65.execute e .exact
+      return (res, .whole, { times with again := t6 })
     let ((p, h), t4) ← M65.clocked fun _ => confirmation a ty lit isValue w
     let (verdict, t5) ← M65.clocked fun _ => M65.kernelAccepts p h
     times := { times with statement := t4, kernel := t5 }

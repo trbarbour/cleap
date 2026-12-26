@@ -31,4 +31,7 @@ there, the requests are named, and Tim decides. There is no fallback to running 
 
 ## Changes after this was fixed
 
-None yet.
+- **`shown` was changed after the four client rounds.** Three requests name a rule left out. There `shown` asked the kernel about evidence that can't exist, and then read and confirmed the whole
+  record: so two of them were over 100 ms slower than today. Now an ordinary program, and one small reduction, tell beforehand that the rule would answer, and the kernel is asked once.
+- That changes the path of the 29 requests whose status isn't an answer. All of them are timed again, by all arms, with the slow ones: eight rounds. For these 29 only those rounds count.
+- The controls don't depend on this change: they use the evidence and the theorem, not the way to them.
