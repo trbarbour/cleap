@@ -69,6 +69,7 @@ only-below {e = e} t s n i o = from (origin (t s) (tt , numᴸ n) i o)
   where
   from : Origin (loud e) (below s) (∅ ▸ nat) (uses e) (tt , numᴸ n) i → Below s i
   from (inl (_ , b))       = b
+  from (inr (inl ()))
   from (inr (inr (_ , p))) = ⊥-elim (no-key-in n i p)
 
 loose-below : (s : Supply) (n : Nat) (i : ID) → Inside (nat ⊗ nat) i (looseᴸ s (numᴸ n)) → Below s i
