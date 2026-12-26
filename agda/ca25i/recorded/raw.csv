@@ -1,0 +1,97 @@
+what is done,credit,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"5,000 damaged texts",1,0,214.22,213.89,1742.173
+"compressed: ten openings, the credit of 2 anew for each",2,0,5714.77,5719.88,6221.593
+"compressed: ten openings, each closed",2,0,1202.04,1203.66,1245.207
+"compressed: ten openings, all kept",10,0,5553.92,5536.44,6222.313
+"compressed: ten openings, each closed",10,0,5930.69,5926.19,6221.592
+compressed: one opening,1,0,650.03,650.37,622.320
+"lists: ten openings, the credit of 2 anew for each",2,0,7296.70,7295.06,5879.107
+"lists: ten openings, each closed",2,0,1361.39,1361.18,1176.710
+"lists: ten openings, all kept",10,0,8109.84,8118.68,5879.828
+"lists: ten openings, each closed",10,0,7438.45,7401.51,5879.107
+lists: one opening,1,0,876.13,876.30,588.071
+nothing (the start of the process),0,0,5.28,4.74,0.074
+nothing (the start of the process),0,1,4.56,4.06,0.074
+lists: one opening,1,1,788.62,786.29,588.071
+"lists: ten openings, each closed",10,1,11421.83,11425.83,5879.107
+"lists: ten openings, all kept",10,1,10604.04,10613.61,5879.828
+"lists: ten openings, each closed",2,1,1594.49,1592.44,1176.710
+"lists: ten openings, the credit of 2 anew for each",2,1,9517.35,9527.72,5879.107
+compressed: one opening,1,1,976.58,977.59,622.320
+"compressed: ten openings, each closed",10,1,5777.17,5748.69,6221.592
+"compressed: ten openings, all kept",10,1,10966.92,10990.38,6222.313
+"compressed: ten openings, each closed",2,1,1688.43,1688.44,1245.207
+"compressed: ten openings, the credit of 2 anew for each",2,1,6410.65,6420.22,6221.593
+"5,000 damaged texts",1,1,264.94,263.26,1742.173
+"5,000 damaged texts",1,2,209.07,207.23,1742.173
+"compressed: ten openings, the credit of 2 anew for each",2,2,5123.48,5128.68,6221.593
+"compressed: ten openings, each closed",2,2,1241.19,1242.56,1245.207
+"compressed: ten openings, all kept",10,2,7954.59,7965.83,6222.313
+"compressed: ten openings, each closed",10,2,5797.20,5787.87,6221.592
+compressed: one opening,1,2,675.19,671.60,622.320
+"lists: ten openings, the credit of 2 anew for each",2,2,8541.49,8540.12,5879.107
+"lists: ten openings, each closed",2,2,1424.91,1426.87,1176.710
+"lists: ten openings, all kept",10,2,6926.42,6914.69,5879.828
+"lists: ten openings, each closed",10,2,6745.57,6741.35,5879.107
+lists: one opening,1,2,927.23,928.03,588.071
+nothing (the start of the process),0,2,5.35,5.11,0.074
+nothing (the start of the process),0,3,4.30,3.82,0.074
+lists: one opening,1,3,739.51,737.36,588.071
+"lists: ten openings, each closed",10,3,7079.29,7077.18,5879.107
+"lists: ten openings, all kept",10,3,7118.58,7129.09,5879.828
+"lists: ten openings, each closed",2,3,1490.99,1491.26,1176.710
+"lists: ten openings, the credit of 2 anew for each",2,3,6938.19,6945.14,5879.107
+compressed: one opening,1,3,918.72,920.41,622.320
+"compressed: ten openings, each closed",10,3,6168.50,6171.75,6221.592
+"compressed: ten openings, all kept",10,3,5860.85,5862.07,6222.313
+"compressed: ten openings, each closed",2,3,1224.61,1218.27,1245.207
+"compressed: ten openings, the credit of 2 anew for each",2,3,6307.13,6311.26,6221.593
+"5,000 damaged texts",1,3,228.45,226.13,1742.173
+"5,000 damaged texts",1,4,254.82,254.63,1742.173
+"compressed: ten openings, the credit of 2 anew for each",2,4,5611.77,5619.80,6221.593
+"compressed: ten openings, each closed",2,4,1164.13,1163.68,1245.207
+"compressed: ten openings, all kept",10,4,5898.77,5885.66,6222.313
+"compressed: ten openings, each closed",10,4,6390.82,6377.77,6221.592
+compressed: one opening,1,4,999.04,999.39,622.320
+"lists: ten openings, the credit of 2 anew for each",2,4,7372.56,7368.13,5879.107
+"lists: ten openings, each closed",2,4,1761.65,1760.73,1176.710
+"lists: ten openings, all kept",10,4,9504.03,9517.42,5879.828
+"lists: ten openings, each closed",10,4,6930.71,6922.07,5879.107
+lists: one opening,1,4,842.36,834.36,588.071
+nothing (the start of the process),0,4,3.99,3.74,0.074
+nothing (the start of the process),0,5,3.97,3.74,0.074
+lists: one opening,1,5,874.17,863.83,588.071
+"lists: ten openings, each closed",10,5,8826.66,8805.62,5879.107
+"lists: ten openings, all kept",10,5,7863.98,7834.45,5879.828
+"lists: ten openings, each closed",2,5,1778.97,1781.20,1176.710
+"lists: ten openings, the credit of 2 anew for each",2,5,9379.04,9389.88,5879.107
+compressed: one opening,1,5,576.92,576.13,622.320
+"compressed: ten openings, each closed",10,5,8362.64,8376.89,6221.592
+"compressed: ten openings, all kept",10,5,6833.84,6834.12,6222.313
+"compressed: ten openings, each closed",2,5,1185.75,1182.33,1245.207
+"compressed: ten openings, the credit of 2 anew for each",2,5,5972.63,5965.56,6221.593
+"5,000 damaged texts",1,5,215.74,211.45,1742.173
+"5,000 damaged texts",1,6,204.24,203.72,1742.173
+"compressed: ten openings, the credit of 2 anew for each",2,6,5571.93,5568.92,6221.593
+"compressed: ten openings, each closed",2,6,1198.75,1197.86,1245.207
+"compressed: ten openings, all kept",10,6,7055.42,7046.55,6222.313
+"compressed: ten openings, each closed",10,6,6183.39,6182.64,6221.592
+compressed: one opening,1,6,621.92,621.67,622.320
+"lists: ten openings, the credit of 2 anew for each",2,6,7211.11,7206.13,5879.107
+"lists: ten openings, each closed",2,6,1339.28,1317.52,1176.710
+"lists: ten openings, all kept",10,6,7511.73,7513.68,5879.828
+"lists: ten openings, each closed",10,6,7013.89,7014.28,5879.107
+lists: one opening,1,6,809.52,810.50,588.071
+nothing (the start of the process),0,6,4.09,3.73,0.074
+nothing (the start of the process),0,7,4.10,3.86,0.074
+lists: one opening,1,7,948.54,948.74,588.071
+"lists: ten openings, each closed",10,7,7476.40,7483.58,5879.107
+"lists: ten openings, all kept",10,7,6921.58,6927.79,5879.828
+"lists: ten openings, each closed",2,7,1903.04,1905.37,1176.710
+"lists: ten openings, the credit of 2 anew for each",2,7,7780.65,7784.24,5879.107
+compressed: one opening,1,7,660.91,661.36,622.320
+"compressed: ten openings, each closed",10,7,7605.51,7582.09,6221.592
+"compressed: ten openings, all kept",10,7,5700.74,5706.46,6222.313
+"compressed: ten openings, each closed",2,7,1271.37,1272.47,1245.207
+"compressed: ten openings, the credit of 2 anew for each",2,7,5946.99,5920.24,6221.593
+"5,000 damaged texts",1,7,293.62,294.01,1742.173

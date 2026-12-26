@@ -1,0 +1,14 @@
+the number is 56811, the text has 48 symbols, the credit is given in multiples of the number
+what is done | credit | median ms (least to most) | allocated MB | most live MB | transitions charged | symbols charged
+nothing (the start of the process) | 0 | 4 (4 to 5) | 0.1 | 0.1 | 0 | 0
+lists: one opening | 1 | 842 (740 to 949) | 588.1 | 165.4 | 56811 | 48
+lists: ten openings, each closed | 10 | 7079 (6746 to 11422) | 5879.1 | 168.4 | 568110 | 480
+lists: ten openings, all kept | 10 | 7512 (6922 to 10604) | 5879.8 | 171.1 | 568110 | 480
+lists: ten openings, each closed | 2 | 1594 (1339 to 1903) | 1176.7 | 168.4 | 113622 | 480
+lists: ten openings, the credit of 2 anew for each | 2 | 7781 (6938 to 9517) | 5879.1 | 168.4 | 568110 | 480
+compressed: one opening | 1 | 675 (577 to 999) | 622.3 | 166.0 | 56811 | 48
+compressed: ten openings, each closed | 10 | 6183 (5777 to 8363) | 6221.6 | 168.5 | 568110 | 480
+compressed: ten openings, all kept | 10 | 6834 (5701 to 10967) | 6222.3 | 172.7 | 568110 | 480
+compressed: ten openings, each closed | 2 | 1225 (1164 to 1688) | 1245.2 | 165.1 | 113622 | 480
+compressed: ten openings, the credit of 2 anew for each | 2 | 5947 (5123 to 6411) | 6221.6 | 168.3 | 568110 | 480
+5,000 damaged texts | 1 | 228 (204 to 294) | 1742.2 | 8.0 | 0 | 240000
