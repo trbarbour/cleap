@@ -1,0 +1,11 @@
+load | way back | transitions | median ms (least to most) | allocated MB | most live MB
+65,535 equal answers, depth first | the ordinary replay | 131070 | 25 (24 to 25) | 50.4 | 1.60
+65,535 equal answers, depth first | without the answers | 131070 | 19 (19 to 19) | 30.0 | 0.04
+65,535 equal answers, cheapest first | the ordinary replay | 131086 | 49 (48 to 50) | 52.5 | 14.20
+65,535 equal answers, cheapest first | without the answers | 131086 | 37 (36 to 40) | 32.1 | 14.39
+65,535 different answers, depth first | the ordinary replay | 196605 | 93 (93 to 94) | 71.9 | 6.30
+65,535 different answers, depth first | without the answers | 196605 | 78 (77 to 78) | 41.5 | 0.04
+65,535 different answers, cheapest first | the ordinary replay | 196621 | 118 (118 to 121) | 74.0 | 13.97
+65,535 different answers, cheapest first | without the answers | 196621 | 106 (105 to 107) | 43.6 | 13.70
+a gap of 2^17 failures and choices | the ordinary replay | 131086 | 75 (72 to 79) | 64.0 | 19.90
+a gap of 2^17 failures and choices | without the answers | 131086 | 66 (64 to 70) | 44.1 | 19.37
