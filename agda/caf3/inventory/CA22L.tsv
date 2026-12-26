@@ -1,0 +1,12 @@
+# Step CA22L. ../gate.py explains the kinds.
+driver	ca22l/Main.agda	--cubical-compatible	CA22L.Program as a program; what ca22l/run.py compares, counts and measures
+library	ca22l/ca22l.agda-lib	name: cleap-agda-ca22l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22L/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA22L/Judge.agda	--safe --cubical-compatible
+core-root	clients/CA22L/Level.agda	--safe --cubical-compatible
+support-root	clients/CA22L/Program.agda	--safe --cubical-compatible	answers requests with CA20F as landed, with one test, and with two controls; what ca22l/run.py compares, counts and measures when compiled
+core-root	clients/CA22L/Right.agda	--safe --cubical-compatible
+core-root	clients/CA22L/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA22L/RepeatedKeys.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22L/SumAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,25 @@
+compared: 8140 queries at each position and two past the end, 75780 in all, by selection with the rank back, and in the list
+  rows won: 17445
+  rows lost: 22555
+  rows halted: 19500
+  queries whose two orders differ: 3263
+noticed: the lexicographic selector, at 19183 positions
+refused: 10 malformed requests
+what one request enters: comparisons with a block's size, blocks (rank included), the list's own steps, and all functions
+of the solver that lists completions (CA15A.Solve, CA13H.Enumerate)
+keys, position | s: comparisons | blocks | solver | l: list steps | solver
+4, first | 4 | 5 | 0 | 1 | 13
+4, middle | 4 | 7 | 0 | 9 | 31
+4, last | 4 | 12 | 0 | 16 | 54
+8, first | 8 | 9 | 0 | 1 | 21
+8, middle | 8 | 11 | 0 | 129 | 163
+8, last | 8 | 24 | 0 | 256 | 426
+12, first | 12 | 13 | 0 | 1 | 29
+12, middle | 12 | 15 | 0 | 2049 | 2095
+12, last | 12 | 36 | 0 | 4096 | 6198
+64, first | 64 | 65 | 0 | not run
+64, middle | 64 | 67 | 0 | not run
+64, last | 64 | 192 | 0 | not run
+256, first | 256 | 257 | 0 | not run
+256, middle | 256 | 259 | 0 | not run
+256, last | 256 | 768 | 0 | not run

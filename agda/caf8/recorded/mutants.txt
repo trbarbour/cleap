@@ -1,0 +1,37 @@
+ok      exit 0 and 0, 0 and 0 findings  no change
+ok      exit 1 and 1, 1 and 1 findings  a new module without a line
+ok      exit 0 and 0, 0 and 0 findings  twin: with its line in a new file
+ok      exit 1 and 1, 3 and 3 findings  a root's line dropped
+ok      exit 1 and 1, 2 and 2 findings  a root dropped with its file
+ok      exit 0 and 0, 0 and 0 findings  twin: dropped with its file, and a reason
+ok      exit 2 and 2, 1 and 1 findings  a root's file gone
+ok      exit 1 and 1, 3 and 3 findings  a root made a module that no root reaches
+ok      exit 1 and 1, 1 and 1 findings  a root made support without a word
+ok      exit 0 and 0, 0 and 0 findings  twin: made support openly
+ok      exit 1 and 1, 2 and 2 findings  a warning switched off over several lines
+ok      exit 1 and 1, 2 and 2 findings  a warning switched off, with its line and a reason
+ok      exit 0 and 0, 0 and 0 findings  twin: the right options over several lines
+ok      exit 2 and 2, 1 and 1 findings  a header in a Cubical mode
+ok      exit 1 and 1, 4 and 4 findings  the study's library file made lenient
+ok      exit 1 and 1, 3 and 3 findings  the library file made lenient, with its line and a reason
+ok      exit 1 and 1, 2 and 2 findings  the clients' library file made lenient, with its line and a reason
+ok      exit 0 and 0, 0 and 0 findings  twin: a library file laid out otherwise
+ok      exit 2 and 2, 0 and 0 findings  a module in two places
+ok      exit 0 and 0, 0 and 0 findings  twin: a module of the same last name
+ok      exit 2 and 2, 0 and 0 findings  an interface is missing
+ok      exit 2 and 2, 0 and 0 findings  the collector is killed
+ok      exit 2 and 2, 0 and 0 findings  the collector says nothing and ends with 0
+ok      exit 2 and 2, 0 and 0 findings  the collector's toolchain fails with 1
+ok      exit 2 and 2, 0 and 0 findings  a base that isn't there
+ok      exit 1 and 1, 1 and 1 findings  core imports Strict
+ok      exit 1 and 1, 1 and 1 findings  core imports Strict through core
+ok      exit 1 and 1, 1 and 1 findings  the same core module, reached from support alone
+ok      exit 1 and 1, 1 and 1 findings  core imports harmless support
+ok      exit 0 and 0, 0 and 0 findings  twin: support imports core
+ok      exit 1 and 1, 1 and 1 findings  support imports Agda.Builtin.IO
+ok      exit 0 and 0, 0 and 0 findings  twin: support forces a sum
+ok      exit 1 and 1, 1 and 1 findings  the two programs declared core
+ok      exit 1 and 1, 1 and 1 findings  core reaches CA10F.Program
+ok      exit 1 and 1, 1 and 1 findings  core reaches CA10J.Program
+ok      exit 0 and 0, 0 and 0 findings  twin: core reaches the search that the programs measure
+36 of 36 the same: exit code, findings, reasons and result file

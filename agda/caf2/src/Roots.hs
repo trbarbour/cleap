@@ -148,6 +148,7 @@ breaches core m kind f = case kind of
     unless (Map.keysSet core == Map.keysSet (options f)) $ Left (m ++ " has other options than the empty module")
     Right $ concat [changed n c v | (n, c) <- Map.toList core, let v = options f Map.! n, v /= c]
       ++ ["postulates " ++ p | p <- postulates f] ++ ["replaces " ++ c ++ " in compiled code" | c <- compiled f]
+      ++ ["declares the primitive " ++ x ++ " itself" | ("primitive", x) <- bindings f] ++ ["binds the builtin " ++ x ++ " itself" | ("builtin", x) <- bindings f]
       ++ ["has text for " ++ b | b <- foreigns f] ++ ["gives the warning " ++ w | w <- warnings f]
   where
     changed "_optWarningMode" c v = case (warningSet c, warningSet v) of

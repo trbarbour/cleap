@@ -1,0 +1,263 @@
+outcomes {('today', 'checked'): 41, ('term', 'checked'): 21, ('rows', 'checked'): 61, ('numbers', 'checked'): 61, ('count', 'checked'): 14, ('today', 'over the memory'): 13, ('term', 'over the memory'): 12, ('count', 'over the memory'): 10}
+  found      chain                  0 today         22.2 ms kernel   0.07 ms build   237 objects   1475 nodes   1,557 unfolded     15 MB   Eq.ndrec=121
+  found      chain                  0 term          24.8 ms kernel   0.09 ms build   234 objects   1133 nodes   1,543 unfolded     15 MB   Eq.ndrec=121
+  found      chain                  0 rows          34.3 ms kernel   0.07 ms build   215 objects   1113 nodes   2,217 unfolded     14 MB   List.rec=194
+  found      chain                  0 numbers       21.7 ms kernel   0.08 ms build   230 objects   1129 nodes   1,492 unfolded     11 MB   Eq.rec=115
+  found      chain                  0 count          0.3 ms kernel   0.07 ms build    30 objects     55 nodes      22 unfolded      4 MB   Eq.ndrec=2
+  found      chain                  1 today         28.5 ms kernel   0.09 ms build   242 objects   1499 nodes   1,684 unfolded     15 MB   Eq.ndrec=125
+  found      chain                  1 term          22.8 ms kernel   0.07 ms build   239 objects   1151 nodes   1,670 unfolded     15 MB   Eq.ndrec=125
+  found      chain                  1 rows          27.6 ms kernel   0.07 ms build   220 objects   1131 nodes   2,287 unfolded     15 MB   List.rec=194
+  found      chain                  1 numbers       22.6 ms kernel   0.07 ms build   235 objects   1147 nodes   1,571 unfolded     11 MB   Eq.rec=115
+  found      chain                  1 count          0.5 ms kernel   0.10 ms build    30 objects     55 nodes      69 unfolded      4 MB   Nat.rec=6
+  found      chain                 10 today         26.1 ms kernel   0.07 ms build   242 objects   1499 nodes   2,049 unfolded     15 MB   Eq.ndrec=161
+  found      chain                 10 term          25.6 ms kernel   0.07 ms build   239 objects   1151 nodes   2,035 unfolded     15 MB   Eq.ndrec=161
+  found      chain                 10 rows          25.6 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain                 10 numbers       21.1 ms kernel   0.07 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain                 10 count          2.2 ms kernel   0.13 ms build    30 objects     55 nodes     429 unfolded      4 MB   Nat.rec=42
+  found      chain                100 today         46.2 ms kernel   0.08 ms build   242 objects   1499 nodes   5,649 unfolded     23 MB   Eq.ndrec=521
+  found      chain                100 term          44.6 ms kernel   0.07 ms build   239 objects   1151 nodes   5,635 unfolded     23 MB   Eq.ndrec=521
+  found      chain                100 rows          27.9 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain                100 numbers       21.7 ms kernel   0.07 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain                100 count         20.1 ms kernel   0.14 ms build    30 objects     55 nodes   4,029 unfolded     10 MB   Nat.rec=402
+  found      chain              1,000 today        277.9 ms kernel   0.07 ms build   242 objects   1499 nodes  41,649 unfolded     68 MB   Eq.ndrec=4121
+  found      chain              1,000 term         264.5 ms kernel   0.07 ms build   239 objects   1151 nodes  41,635 unfolded     68 MB   Eq.ndrec=4121
+  found      chain              1,000 rows          25.5 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain              1,000 numbers       21.9 ms kernel   0.10 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              1,000 count        232.4 ms kernel   0.17 ms build    30 objects     55 nodes  40,029 unfolded     58 MB   Nat.rec=4002
+  found      chain              4,095 today       1059.8 ms kernel   0.07 ms build   242 objects   1499 nodes 165,449 unfolded    221 MB   Eq.ndrec=16501
+  found      chain              4,095 term        1202.2 ms kernel   0.10 ms build   239 objects   1151 nodes 165,435 unfolded    222 MB   Eq.ndrec=16501
+  found      chain              4,095 rows          25.3 ms kernel   0.06 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain              4,095 numbers       21.4 ms kernel   0.07 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              4,095 count       1039.0 ms kernel   0.17 ms build    30 objects     55 nodes 163,829 unfolded    215 MB   Nat.rec=16382
+  found      chain              4,096 today       1082.5 ms kernel   0.18 ms build   242 objects   1499 nodes 165,489 unfolded    222 MB   Eq.ndrec=16505
+  found      chain              4,096 term        1091.5 ms kernel   0.07 ms build   239 objects   1151 nodes 165,475 unfolded    222 MB   Eq.ndrec=16505
+  found      chain              4,096 rows          27.5 ms kernel   0.10 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain              4,096 numbers       22.6 ms kernel   0.08 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              4,096 count       1046.4 ms kernel   0.15 ms build    30 objects     55 nodes 163,869 unfolded    214 MB   Nat.rec=16386
+  found      chain              4,097 today       1061.0 ms kernel   0.08 ms build   242 objects   1499 nodes 165,529 unfolded    222 MB   Eq.ndrec=16509
+  found      chain              4,097 term        1072.7 ms kernel   0.15 ms build   239 objects   1151 nodes 165,515 unfolded    221 MB   Eq.ndrec=16509
+  found      chain              4,097 rows          26.0 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain              4,097 numbers       21.1 ms kernel   0.07 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              4,097 count       1053.6 ms kernel   0.22 ms build    30 objects     55 nodes 163,909 unfolded    215 MB   Nat.rec=16390
+  found      chain              8,191 today       2139.3 ms kernel   0.42 ms build   242 objects   1499 nodes 329,289 unfolded    426 MB   Eq.ndrec=32885
+  found      chain              8,191 term        2152.2 ms kernel   0.47 ms build   239 objects   1151 nodes 329,275 unfolded    426 MB   Eq.ndrec=32885
+  found      chain              8,191 rows          27.3 ms kernel   0.42 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain              8,191 numbers       22.3 ms kernel   0.42 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              8,191 count       2107.9 ms kernel   0.44 ms build    30 objects     55 nodes 327,669 unfolded    418 MB   Nat.rec=32766
+  found      chain              8,192 today       2089.2 ms kernel   0.50 ms build   242 objects   1499 nodes 329,329 unfolded    427 MB   Eq.ndrec=32889
+  found      chain              8,192 term        2109.9 ms kernel   0.52 ms build   239 objects   1151 nodes 329,315 unfolded    426 MB   Eq.ndrec=32889
+  found      chain              8,192 rows          26.6 ms kernel   0.44 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain              8,192 numbers       22.3 ms kernel   0.43 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              8,192 count       2075.6 ms kernel   0.42 ms build    30 objects     55 nodes 327,709 unfolded    419 MB   Nat.rec=32770
+  found      chain              8,193 today       2130.9 ms kernel   0.50 ms build   242 objects   1499 nodes 329,369 unfolded    427 MB   Eq.ndrec=32893
+  found      chain              8,193 term        2117.0 ms kernel   0.41 ms build   239 objects   1151 nodes 329,355 unfolded    426 MB   Eq.ndrec=32893
+  found      chain              8,193 rows          28.0 ms kernel   0.48 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain              8,193 numbers       22.1 ms kernel   0.45 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain              8,193 count       2087.6 ms kernel   0.48 ms build    30 objects     55 nodes 327,749 unfolded    419 MB   Nat.rec=32774
+  found      chain             16,383 today       4398.4 ms kernel   0.47 ms build   242 objects   1499 nodes 656,969 unfolded    825 MB   Eq.ndrec=65653
+  found      chain             16,383 term        4263.0 ms kernel   0.45 ms build   239 objects   1151 nodes 656,955 unfolded    826 MB   Eq.ndrec=65653
+  found      chain             16,383 rows          26.5 ms kernel   0.42 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain             16,383 numbers       21.6 ms kernel   0.48 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             16,383 count       4160.1 ms kernel   0.42 ms build    30 objects     55 nodes 655,349 unfolded    834 MB   Nat.rec=65534
+  found      chain             16,384 today       4251.1 ms kernel   0.47 ms build   242 objects   1499 nodes 657,009 unfolded    826 MB   Eq.ndrec=65657
+  found      chain             16,384 term        4288.2 ms kernel   0.45 ms build   239 objects   1151 nodes 656,995 unfolded    826 MB   Eq.ndrec=65657
+  found      chain             16,384 rows          26.6 ms kernel   0.44 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain             16,384 numbers       22.8 ms kernel   0.48 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             16,384 count       4228.3 ms kernel   0.42 ms build    30 objects     55 nodes 655,389 unfolded    833 MB   Nat.rec=65538
+  found      chain             16,385 today       5174.1 ms kernel   0.44 ms build   242 objects   1499 nodes 657,049 unfolded    826 MB   Eq.ndrec=65661
+  found      chain             16,385 term        4331.0 ms kernel   0.42 ms build   239 objects   1151 nodes 657,035 unfolded    826 MB   Eq.ndrec=65661
+  found      chain             16,385 rows          44.0 ms kernel   0.71 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain             16,385 numbers       22.9 ms kernel   0.52 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             16,385 count       5345.9 ms kernel   0.50 ms build    30 objects     55 nodes 655,429 unfolded    833 MB   Nat.rec=65542
+  found      chain             29,999 today    over the memory   1392 MB   
+  found      chain             29,999 term     over the memory   1392 MB   
+  found      chain             29,999 rows          26.1 ms kernel   0.46 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain             29,999 numbers       21.6 ms kernel   0.40 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             29,999 count    over the memory   1428 MB   
+  found      chain             30,000 today    over the memory   1392 MB   
+  found      chain             30,000 term     over the memory   1392 MB   
+  found      chain             30,000 rows          26.5 ms kernel   0.44 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain             30,000 numbers       22.3 ms kernel   0.42 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             30,000 count    over the memory   1428 MB   
+  found      chain             30,001 today    over the memory   1392 MB   
+  found      chain             30,001 term     over the memory   1392 MB   
+  found      chain             30,001 rows          26.1 ms kernel   0.52 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain             30,001 numbers       21.7 ms kernel   0.43 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             30,001 count    over the memory   1429 MB   
+  found      chain             32,767 today    over the memory   1401 MB   
+  found      chain             32,767 term     over the memory   1401 MB   
+  found      chain             32,767 rows          32.9 ms kernel   0.44 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain             32,767 numbers       21.6 ms kernel   0.41 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             32,767 count    over the memory   1420 MB   
+  found      chain             32,768 today    over the memory   1401 MB   
+  found      chain             32,768 term     over the memory   1398 MB   
+  found      chain             32,768 rows          30.8 ms kernel   0.45 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain             32,768 numbers       22.1 ms kernel   0.40 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             32,768 count    over the memory   1420 MB   
+  found      chain             32,769 today    over the memory   1401 MB   
+  found      chain             32,769 term     over the memory   1401 MB   
+  found      chain             32,769 rows          25.6 ms kernel   0.39 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain             32,769 numbers       21.5 ms kernel   0.41 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             32,769 count    over the memory   1420 MB   
+  found      chain             65,535 today    over the memory   1428 MB   
+  found      chain             65,535 term     over the memory   1427 MB   
+  found      chain             65,535 rows          26.2 ms kernel   0.45 ms build   220 objects   1131 nodes   2,292 unfolded     14 MB   List.rec=194
+  found      chain             65,535 numbers       22.3 ms kernel   0.39 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             65,535 count    over the memory   1420 MB   
+  found      chain             65,536 today    over the memory   1427 MB   
+  found      chain             65,536 term     over the memory   1427 MB   
+  found      chain             65,536 rows          26.2 ms kernel   0.40 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain             65,536 numbers       21.5 ms kernel   0.45 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             65,536 count    over the memory   1420 MB   
+  found      chain             65,537 today    over the memory   1427 MB   
+  found      chain             65,537 term     over the memory   1427 MB   
+  found      chain             65,537 rows          35.5 ms kernel   6.35 ms build   220 objects   1131 nodes   2,292 unfolded     13 MB   List.rec=194
+  found      chain             65,537 numbers       22.5 ms kernel   0.48 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain             65,537 count    over the memory   1420 MB   
+  found      chain            131,072 today    over the memory   1427 MB   
+  found      chain            131,072 term     over the memory   1427 MB   
+  found      chain            131,072 rows          25.9 ms kernel   0.44 ms build   220 objects   1131 nodes   2,292 unfolded     15 MB   List.rec=194
+  found      chain            131,072 numbers       21.4 ms kernel   0.40 ms build   235 objects   1147 nodes   1,576 unfolded     11 MB   Eq.rec=115
+  found      chain            131,072 count    over the memory   1420 MB   
+  found      one                    0 today         11.8 ms kernel   0.06 ms build   125 objects    555 nodes     687 unfolded     13 MB   Eq.ndrec=45
+  found      one                    0 rows          13.4 ms kernel   0.06 ms build   103 objects    409 nodes     896 unfolded     12 MB   List.rec=69
+  found      one                    0 numbers       11.0 ms kernel   0.06 ms build   118 objects    425 nodes     650 unfolded      9 MB   Eq.rec=43
+  found      one                  100 today         22.8 ms kernel   0.07 ms build   130 objects    579 nodes   2,716 unfolded     11 MB   Eq.rec=245
+  found      one                  100 rows          13.6 ms kernel   0.06 ms build   108 objects    427 nodes     931 unfolded     15 MB   List.rec=69
+  found      one                  100 numbers       11.3 ms kernel   0.06 ms build   123 objects    443 nodes     679 unfolded     12 MB   Eq.ndrec=43
+  found      one                1,000 today        123.5 ms kernel   0.06 ms build   130 objects    579 nodes  20,716 unfolded     47 MB   Eq.rec=2045
+  found      one                1,000 rows          13.7 ms kernel   0.06 ms build   108 objects    427 nodes     931 unfolded     15 MB   List.rec=69
+  found      one                1,000 numbers       11.9 ms kernel   0.06 ms build   123 objects    443 nodes     679 unfolded     12 MB   Eq.ndrec=43
+  found      one                8,192 today       1100.2 ms kernel   0.42 ms build   130 objects    579 nodes 164,556 unfolded    227 MB   Eq.rec=16429
+  found      one                8,192 rows          14.8 ms kernel   0.43 ms build   108 objects    427 nodes     931 unfolded     15 MB   List.rec=69
+  found      one                8,192 numbers       12.1 ms kernel   0.48 ms build   123 objects    443 nodes     679 unfolded     12 MB   Eq.ndrec=43
+  found      one               30,000 today       3879.3 ms kernel   0.40 ms build   130 objects    579 nodes 600,716 unfolded    776 MB   Eq.rec=60045
+  found      one               30,000 rows          14.4 ms kernel   0.42 ms build   108 objects    427 nodes     931 unfolded     15 MB   List.rec=69
+  found      one               30,000 numbers       12.2 ms kernel   0.42 ms build   123 objects    443 nodes     679 unfolded     12 MB   Eq.ndrec=43
+  found      uses                   0 today         40.8 ms kernel   0.07 ms build   467 objects   4051 nodes   1,618 unfolded     24 MB   Eq.rec=235
+  found      uses                   0 rows          49.4 ms kernel   0.08 ms build   445 objects   3031 nodes   3,594 unfolded     23 MB   List.rec=259
+  found      uses                   0 numbers       41.9 ms kernel   0.08 ms build   460 objects   3047 nodes   1,581 unfolded     20 MB   Eq.rec=233
+  found      uses                 100 today         52.9 ms kernel   0.08 ms build   529 objects   4531 nodes   3,647 unfolded     26 MB   Eq.rec=435
+  found      uses                 100 rows          50.6 ms kernel   0.08 ms build   507 objects   3391 nodes   3,743 unfolded     23 MB   List.rec=259
+  found      uses                 100 numbers       40.0 ms kernel   0.08 ms build   522 objects   3407 nodes   1,610 unfolded     18 MB   Eq.ndrec=233
+  found      uses               1,000 today        153.9 ms kernel   0.11 ms build   529 objects   4531 nodes  21,647 unfolded     53 MB   Eq.rec=2235
+  found      uses               1,000 rows          49.1 ms kernel   0.08 ms build   507 objects   3391 nodes   3,743 unfolded     23 MB   List.rec=259
+  found      uses               1,000 numbers       41.8 ms kernel   0.08 ms build   522 objects   3407 nodes   1,610 unfolded     20 MB   Eq.ndrec=233
+  found      uses               8,192 today       1088.7 ms kernel   0.44 ms build   529 objects   4531 nodes 165,487 unfolded    236 MB   Eq.rec=16619
+  found      uses               8,192 rows          52.8 ms kernel   0.48 ms build   507 objects   3391 nodes   3,743 unfolded     23 MB   List.rec=259
+  found      uses               8,192 numbers       47.2 ms kernel   0.48 ms build   522 objects   3407 nodes   1,610 unfolded     20 MB   Eq.ndrec=233
+  found      uses              30,000 today       3969.9 ms kernel   0.45 ms build   529 objects   4531 nodes 601,647 unfolded    784 MB   Eq.rec=60235
+  found      uses              30,000 rows          52.1 ms kernel   0.43 ms build   507 objects   3391 nodes   3,743 unfolded     23 MB   List.rec=259
+  found      uses              30,000 numbers       43.9 ms kernel   0.48 ms build   522 objects   3407 nodes   1,610 unfolded     18 MB   Eq.ndrec=233
+  found      ten                    0 today         76.2 ms kernel   0.09 ms build  1070 objects   8223 nodes   5,945 unfolded     30 MB   Eq.ndrec=639
+  found      ten                    0 rows          80.3 ms kernel   0.08 ms build  1048 objects   6223 nodes   8,729 unfolded     33 MB   List.rec=915
+  found      ten                    0 numbers       69.0 ms kernel   0.09 ms build  1063 objects   6239 nodes   5,782 unfolded     24 MB   Eq.rec=619
+  found      ten                  100 today         87.3 ms kernel   0.09 ms build  1075 objects   8247 nodes   8,509 unfolded     32 MB   Eq.ndrec=839
+  found      ten                  100 rows          80.3 ms kernel   0.08 ms build  1053 objects   6241 nodes   9,084 unfolded     33 MB   List.rec=915
+  found      ten                  100 numbers       68.1 ms kernel   0.08 ms build  1068 objects   6257 nodes   6,301 unfolded     26 MB   Eq.rec=619
+  found      ten                1,000 today        196.0 ms kernel   0.12 ms build  1075 objects   8247 nodes  26,509 unfolded     72 MB   Eq.ndrec=2639
+  found      ten                1,000 rows          82.9 ms kernel   0.09 ms build  1053 objects   6241 nodes   9,084 unfolded     33 MB   List.rec=915
+  found      ten                1,000 numbers       72.1 ms kernel   0.12 ms build  1068 objects   6257 nodes   6,301 unfolded     26 MB   Eq.rec=619
+  found      ten                8,192 today       1176.7 ms kernel   0.42 ms build  1075 objects   8247 nodes 170,349 unfolded    241 MB   Eq.ndrec=17023
+  found      ten                8,192 rows          90.8 ms kernel   0.43 ms build  1053 objects   6241 nodes   9,084 unfolded     33 MB   List.rec=915
+  found      ten                8,192 numbers       74.3 ms kernel   0.47 ms build  1068 objects   6257 nodes   6,301 unfolded     26 MB   Eq.rec=619
+  found      ten               30,000 today       4016.7 ms kernel   0.45 ms build  1075 objects   8247 nodes 606,509 unfolded    788 MB   Eq.ndrec=60639
+  found      ten               30,000 rows          87.5 ms kernel   0.44 ms build  1053 objects   6241 nodes   9,084 unfolded     33 MB   List.rec=915
+  found      ten               30,000 numbers       72.7 ms kernel   0.47 ms build  1068 objects   6257 nodes   6,301 unfolded     26 MB   Eq.rec=619
+  found      coefficient            0 today         11.6 ms kernel   0.07 ms build   119 objects    531 nodes     551 unfolded     16 MB   Eq.ndrec=51
+  found      coefficient            0 rows          12.6 ms kernel   0.06 ms build    97 objects    391 nodes     652 unfolded     15 MB   Eq.rec=49
+  found      coefficient            0 numbers       10.1 ms kernel   0.06 ms build   112 objects    407 nodes     458 unfolded     14 MB   Eq.rec=43
+  found      coefficient          100 today         12.4 ms kernel   0.06 ms build   130 objects    579 nodes     776 unfolded     18 MB   Eq.ndrec=51
+  found      coefficient          100 rows          13.6 ms kernel   0.06 ms build   108 objects    427 nodes     931 unfolded     17 MB   List.rec=69
+  found      coefficient          100 numbers       11.7 ms kernel   0.06 ms build   123 objects    443 nodes     679 unfolded     14 MB   Eq.ndrec=43
+  found      coefficient        1,000 today         12.3 ms kernel   0.07 ms build   130 objects    579 nodes     776 unfolded     18 MB   Eq.ndrec=51
+  found      coefficient        1,000 rows          13.8 ms kernel   0.06 ms build   108 objects    427 nodes     931 unfolded     17 MB   List.rec=69
+  found      coefficient        1,000 numbers       11.3 ms kernel   0.07 ms build   123 objects    443 nodes     679 unfolded     14 MB   Eq.ndrec=43
+  found      coefficient        8,192 today         13.2 ms kernel   0.43 ms build   130 objects    579 nodes     776 unfolded     18 MB   Eq.ndrec=51
+  found      coefficient        8,192 rows          15.0 ms kernel   0.43 ms build   108 objects    427 nodes     931 unfolded     17 MB   List.rec=69
+  found      coefficient        8,192 numbers       12.2 ms kernel   0.46 ms build   123 objects    443 nodes     679 unfolded     14 MB   Eq.ndrec=43
+  found      coefficient       30,000 today         13.3 ms kernel   0.43 ms build   130 objects    579 nodes     776 unfolded     18 MB   Eq.ndrec=51
+  found      coefficient       30,000 rows          14.6 ms kernel   0.41 ms build   108 objects    427 nodes     931 unfolded     17 MB   List.rec=69
+  found      coefficient       30,000 numbers       11.9 ms kernel   0.40 ms build   123 objects    443 nodes     679 unfolded     14 MB   Eq.ndrec=43
+  found      chain          1,000,000 today    over the memory   1432 MB   
+  found      chain          1,000,000 rows          27.9 ms kernel   0.45 ms build   220 objects   1131 nodes   2,292 unfolded     20 MB   List.rec=194
+  found      chain          1,000,000 numbers       21.7 ms kernel   0.41 ms build   235 objects   1147 nodes   1,576 unfolded     16 MB   Eq.rec=115
+  found      chain         about 2^32 rows          25.4 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     19 MB   List.rec=194
+  found      chain         about 2^32 numbers       20.2 ms kernel   0.07 ms build   235 objects   1147 nodes   1,576 unfolded     16 MB   Eq.rec=115
+  found      chain         about 2^64 rows          24.9 ms kernel   0.06 ms build   220 objects   1131 nodes   2,292 unfolded     19 MB   List.rec=194
+  found      chain         about 2^64 numbers       20.3 ms kernel   0.06 ms build   235 objects   1147 nodes   1,576 unfolded     16 MB   Eq.rec=115
+  found      chain         about 2^99 rows          24.8 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     19 MB   List.rec=194
+  found      chain         about 2^99 numbers       20.6 ms kernel   0.10 ms build   235 objects   1147 nodes   1,576 unfolded     16 MB   Eq.rec=115
+  found      chain       about 2^1000 rows          25.1 ms kernel   0.07 ms build   220 objects   1131 nodes   2,292 unfolded     19 MB   List.rec=194
+  found      chain       about 2^1000 numbers       20.8 ms kernel   0.07 ms build   235 objects   1147 nodes   1,576 unfolded     16 MB   Eq.rec=115
+  one less   chain                100 today         24.7 ms kernel   0.07 ms build   218 objects    427 nodes   2,792 unfolded     17 MB   Eq.rec=270
+  one less   chain                100 term          16.6 ms kernel   0.24 ms build   231 objects    441 nodes   2,539 unfolded     16 MB   Eq.rec=231
+  one less   chain                100 rows           7.3 ms kernel   0.06 ms build   214 objects    409 nodes     658 unfolded     13 MB   List.rec=48
+  one less   chain                100 numbers        7.1 ms kernel   0.07 ms build   256 objects   1263 nodes     535 unfolded     10 MB   List.rec=41
+  order      chain                100 today         38.1 ms kernel   0.07 ms build   218 objects    427 nodes   5,185 unfolded     25 MB   Eq.ndrec=495
+  order      chain                100 term          30.0 ms kernel   0.29 ms build   231 objects    441 nodes   4,920 unfolded     23 MB   Eq.ndrec=456
+  order      chain                100 rows           8.8 ms kernel   0.06 ms build   214 objects    409 nodes     871 unfolded     13 MB   List.rec=66
+  order      chain                100 numbers        9.8 ms kernel   0.07 ms build   256 objects   1263 nodes     881 unfolded     10 MB   List.rec=60
+  last guard chain                100 today         45.9 ms kernel   0.10 ms build   218 objects    427 nodes   5,807 unfolded     27 MB   Eq.ndrec=531
+  last guard chain                100 term          36.3 ms kernel   0.28 ms build   231 objects    441 nodes   5,516 unfolded     23 MB   Eq.ndrec=492
+  last guard chain                100 rows          10.5 ms kernel   0.06 ms build   214 objects    409 nodes     909 unfolded     13 MB   List.rec=78
+  last guard chain                100 numbers       14.3 ms kernel   0.07 ms build   256 objects   1263 nodes   1,460 unfolded     12 MB   List.rec=102
+  one less   chain              1,000 today        129.1 ms kernel   0.07 ms build   218 objects    427 nodes  20,792 unfolded     48 MB   Eq.rec=2070
+  one less   chain              1,000 term         119.6 ms kernel   0.28 ms build   231 objects    441 nodes  20,539 unfolded     43 MB   Eq.rec=2031
+  one less   chain              1,000 rows           7.0 ms kernel   0.05 ms build   214 objects    409 nodes     658 unfolded     13 MB   List.rec=48
+  one less   chain              1,000 numbers        6.9 ms kernel   0.11 ms build   256 objects   1263 nodes     535 unfolded     10 MB   List.rec=41
+  order      chain              1,000 today        252.2 ms kernel   0.08 ms build   218 objects    427 nodes  41,185 unfolded     71 MB   Eq.ndrec=4095
+  order      chain              1,000 term         245.4 ms kernel   0.28 ms build   231 objects    441 nodes  40,920 unfolded     79 MB   Eq.ndrec=4056
+  order      chain              1,000 rows           8.8 ms kernel   0.06 ms build   214 objects    409 nodes     871 unfolded     13 MB   List.rec=66
+  order      chain              1,000 numbers        9.7 ms kernel   0.07 ms build   256 objects   1263 nodes     881 unfolded     10 MB   List.rec=60
+  last guard chain              1,000 today        253.4 ms kernel   0.08 ms build   218 objects    427 nodes  41,807 unfolded     72 MB   Eq.ndrec=4131
+  last guard chain              1,000 term         252.1 ms kernel   0.28 ms build   231 objects    441 nodes  41,516 unfolded     78 MB   Eq.ndrec=4092
+  last guard chain              1,000 rows          10.5 ms kernel   0.05 ms build   214 objects    409 nodes     909 unfolded     13 MB   List.rec=78
+  last guard chain              1,000 numbers       14.0 ms kernel   0.11 ms build   256 objects   1263 nodes   1,460 unfolded     12 MB   List.rec=102
+  one less   chain             30,000 today       3898.4 ms kernel   0.41 ms build   218 objects    427 nodes 600,792 unfolded    779 MB   Eq.rec=60070
+  one less   chain             30,000 term        3863.1 ms kernel   0.81 ms build   231 objects    441 nodes 600,539 unfolded    776 MB   Eq.rec=60031
+  one less   chain             30,000 rows          14.0 ms kernel   5.13 ms build   214 objects    409 nodes     658 unfolded     11 MB   List.rec=48
+  one less   chain             30,000 numbers        8.3 ms kernel   4.73 ms build   256 objects   1263 nodes     535 unfolded     10 MB   List.rec=41
+  order      chain             30,000 today    over the memory   1440 MB   
+  order      chain             30,000 term     over the memory   1440 MB   
+  order      chain             30,000 rows           9.5 ms kernel   0.38 ms build   214 objects    409 nodes     871 unfolded     13 MB   List.rec=66
+  order      chain             30,000 numbers        9.8 ms kernel   0.47 ms build   256 objects   1263 nodes     881 unfolded     10 MB   List.rec=60
+  last guard chain             30,000 today    over the memory   1396 MB   
+  last guard chain             30,000 term     over the memory   1397 MB   
+  last guard chain             30,000 rows          11.2 ms kernel   0.40 ms build   214 objects    409 nodes     909 unfolded     13 MB   List.rec=78
+  last guard chain             30,000 numbers       14.6 ms kernel   0.47 ms build   256 objects   1263 nodes   1,460 unfolded     12 MB   List.rec=102
+  one less   chain         about 2^99 rows           6.9 ms kernel   0.06 ms build   214 objects    409 nodes     658 unfolded      9 MB   List.rec=48
+  one less   chain         about 2^99 numbers        9.4 ms kernel   0.19 ms build   256 objects   1263 nodes     535 unfolded     10 MB   List.rec=41
+  order      chain         about 2^99 rows           8.6 ms kernel   0.05 ms build   214 objects    409 nodes     871 unfolded     13 MB   List.rec=66
+  order      chain         about 2^99 numbers        9.5 ms kernel   0.08 ms build   256 objects   1263 nodes     881 unfolded     10 MB   List.rec=60
+  last guard chain         about 2^99 rows          10.6 ms kernel   0.06 ms build   214 objects    409 nodes     909 unfolded     13 MB   List.rec=78
+  last guard chain         about 2^99 numbers       14.4 ms kernel   0.08 ms build   256 objects   1263 nodes   1,460 unfolded     12 MB   List.rec=102
+
+up to 1,000 numbers takes at most 1.1 ms longer than today (uses, 0)
+numbers on chain: 22.6 ms at 1, 20.6 ms at 10^30, 20.8 ms at 2^1000
+today on one: 129 microseconds and 20.0 unfoldings for each unit of the number
+
+where today's check ends, with 13 GB
+  found      one               29,999 today       4385.9 ms kernel   7.30 ms build   130 objects    579 nodes 600,696 unfolded    789 MB   Eq.rec=60043
+  found      one               30,000 today       5410.7 ms kernel   0.48 ms build   130 objects    579 nodes 600,716 unfolded    790 MB   Eq.rec=60045
+  found      one               30,001 today       6230.0 ms kernel   0.66 ms build   130 objects    579 nodes 600,736 unfolded    790 MB   Eq.rec=60047
+  found      one               32,767 today       4773.0 ms kernel   0.49 ms build   130 objects    579 nodes 656,056 unfolded    859 MB   Eq.rec=65579
+  found      one               32,768 today       4507.0 ms kernel   0.42 ms build   130 objects    579 nodes 656,076 unfolded    859 MB   Eq.rec=65581
+  found      one               32,769 today       4389.9 ms kernel   0.40 ms build   130 objects    579 nodes 656,096 unfolded    859 MB   Eq.rec=65583
+  found      one               36,000 today       7009.5 ms kernel   0.42 ms build   130 objects    579 nodes 720,716 unfolded    939 MB   Eq.rec=72045
+  found      one               40,000 today       5551.6 ms kernel   0.50 ms build   130 objects    579 nodes 800,716 unfolded   1039 MB   Eq.rec=80045
+  found      one               42,000 today       7155.4 ms kernel   0.47 ms build   130 objects    579 nodes 840,716 unfolded   1090 MB   Eq.rec=84045
+  found      one               45,000 today      21061.5 ms kernel   0.57 ms build   130 objects    579 nodes 900,716 unfolded   1190 MB   Eq.rec=90045
+  found      one               52,000 today       over 60 s   1315 MB   
+
+the sets of step M34: 3092 points; kernel, ms: median, 95%, 99%, most, total
+  today        34.9     64.7     92.8    412.2    116.0 s
+  numbers      32.4     57.9     73.3    108.5    104.9 s
+  numbers / today: median 0.93, 95% 1.00; slower on 146, by 15.9 ms at most
+
+far: 800 points; kernel, ms: median, 95%, 99%, most, total
+  today       100.5    628.4   1809.6   6047.4    157.0 s
+  numbers      38.3     67.1     78.3     96.0     32.6 s
+  numbers / today: median 0.41, 95% 0.73; slower on 0, by 0.0 ms at most
+
+the largest number, 37,870 in L:2675: today 6047 ms, numbers 50 ms

@@ -1,0 +1,9 @@
+# Step CA21H. ../gate.py explains the kinds.
+core-root	clients/CA21H/Block.agda	--safe --cubical-compatible
+core-root	clients/CA21H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21H/Refine.agda	--safe --cubical-compatible
+core-root	clients/CA21H/Rows.agda	--safe --cubical-compatible
+refused	test/refused/CA21H/BehindAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21H/Forgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21H/OnePerBlock.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21H/RowsMoved.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

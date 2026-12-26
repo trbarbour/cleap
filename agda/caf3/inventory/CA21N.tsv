@@ -1,0 +1,13 @@
+# Step CA21N. ../gate.py explains the kinds.
+core-root	clients/CA21N/Certified.agda	--safe --cubical-compatible
+core-root	clients/CA21N/Client.agda	--safe --cubical-compatible
+core-root	clients/CA21N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21N/Origin.agda	--safe --cubical-compatible
+core-root	clients/CA21N/Programs.agda	--safe --cubical-compatible
+core-root	clients/CA21N/Split.agda	--safe --cubical-compatible
+refused	test/refused/CA21N/CapturedArgument.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21N/DependentBound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21N/OwnDrawsOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21N/SearchedOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21N/TwoNames.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21N/UnderChoice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
