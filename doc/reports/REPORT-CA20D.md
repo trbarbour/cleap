@@ -95,7 +95,7 @@ Five refused files, each with an accepted twin. The smallest case that separates
 - Fuel is given to all waiting items alike. `resume` is there for one item, but the theorem about the sum needs the same `g` for all of them.
 - The account lists finished blocks without answers too. A client may drop them, but not a waiting item.
 - When a block is paid, its rows come from the store at once. There is no pause inside that. CA18F has one for its own machine.
-- A step like CA20B isn't used here.
+- Nothing from CA20B is used.
 
 **Recommendation:** a client that wants to go on after a cut should keep the ordered account and not CA19B's `stopped`. For a client that only asks whether the search was cut, either will do. Nothing is proposed for the shared code.
 
@@ -103,7 +103,7 @@ Five refused files, each with an accepted twin. The smallest case that separates
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh` | CHECKRESULT |
+| `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh` | Passed, all eight parts, in about 50 minutes, with a second whole check on the same machine. The five refused files fail with the error and text they name |
 | `agda/caf2/run.sh roots $(cat agda/ca20d/roots.txt)` | Passed. The six modules reach only the core's builtins |
 | `scripts/check-trace.sh` | Passed |
 
