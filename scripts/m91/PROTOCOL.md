@@ -46,3 +46,7 @@ Beside the time, how often the kernel unfolds `Val.num?` and `Val.ofNat`. `Reade
 ## Rule for the advice
 
 A change at one place is worth a proposal if it takes a third off `today` at 3,000. If only both together do, the smallest change has to serve all readers, and the report names them.
+
+## Added after the run
+
+The run showed that an input that no guard reads costs time in one place only, the test that the input is total. So I added `skipped`: the whole command on a reply without that test (`skipped_eq` proves that it is the same reply). It was run three times on all nine cases, `skipped.tsv` has the medians. `run.sh` runs it once with the rest.

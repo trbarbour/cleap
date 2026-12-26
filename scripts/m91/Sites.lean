@@ -6,7 +6,7 @@ import Cleap.Bridge.M91Read
 
 `m91_site "SITE" LO Z N` has the kernel evaluate one part of the command's work alone, on the request `sum` at `LO`, `Z`, so many times.
 `m91_found "WAY" LO Z N` has it check that `2 LO` is a result, by the command's first search and its check. PROTOCOL.md has the sites and the ways.
-`m91_wrong LO N` gives it a reading that is one too large. `m91_show "any" LO Z` and `"value"` run `#logic_neg_show`.
+`m91_wrong LO N` gives it a reading that is one too large. `m91_show "any" LO Z`, `"value"` and `"skipped"` run `#logic_neg_show`.
 A line has the name, both inputs, what came of it, microseconds (the median), and how often `Val.num?` and `Val.ofNat` were unfolded.
 -/
 
@@ -103,12 +103,21 @@ elab "m91_wrong " lo:num n:num : command => liftTermElabM do
   let type ← mkAppM ``ReadsAll #[mkApp2 (mkConst ``env) (toExpr lo.getNat) (toExpr 3), ← mkAppM ``Supplied.nums #[wrong]]
   measured "wrong reading" lo.getNat 3 n.getNat type value
 
-/-- The whole command: any result, or the value `2 LO`. -/
+/-- The generated reply without its test that the input is total (added after the first run). -/
+noncomputable def skipped (lo z : Nat) : AnyAnswer sum.negChecker sum.negQuery sum.negTable (Request.any (sum.input lo z)) Cleap.Std.N sum.run :=
+  settled (q := sum.negQuery) (input := sum.input lo z) (total_input (known lo z).reads rfl) (fun ρ _ => replyAnyAt sum.negChecker sum.negQuery sum.negTable (Request.any (sum.input lo z)) ρ sum.witness?) sum.run
+
+theorem skipped_eq (lo z : Nat) : sum.replyAny (Request.any (sum.input lo z)) sum.run = skipped lo z :=
+  settled_eq (q := sum.negQuery) (input := sum.input lo z) (E := AnyExplained sum.negChecker sum.negQuery sum.negTable (Request.any (sum.input lo z))) (total_input (known lo z).reads rfl)
+    (fun ρ _ => replyAnyAt sum.negChecker sum.negQuery sum.negTable (Request.any (sum.input lo z)) ρ sum.witness?) sum.run
+
+/-- The whole command: any result, the value `2 LO`, or any result by `skipped`. -/
 elab "m91_show " what:str lo:num z:num : command => do
   let before := (← get).messages
   modify fun s => { s with messages := {} }
   let t0 ← (IO.monoNanosNow : BaseIO Nat)
   if what.getString == "value" then elabCommand (← `(#logic_neg_show sum.reply (Request.value (sum.input $lo $z) (.ofNat (2 * $lo))) sum.run))
+  else if what.getString == "skipped" then elabCommand (← `(#logic_neg_show skipped $lo $z))
   else elabCommand (← `(#logic_neg_show sum.replyAny (Request.any (sum.input $lo $z)) sum.run))
   let t1 ← (IO.monoNanosNow : BaseIO Nat)
   let ms := (← get).messages.toList

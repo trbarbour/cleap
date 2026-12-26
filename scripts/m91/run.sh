@@ -18,7 +18,7 @@ for case in "2 3" "2 300" "2 3000" "2 30000" "2 $big" "300 3" "3000 3" "30000 3"
   read -r lo z <<< "$case"
   for s in count total rules exactness search replay member leftOut totalN searchN replayN; do one "$s" "$lo" "$z" "m91_site \"$s\" $lo $z 3"; done
   for w in today "search only" "replay only" boundary; do one "$w" "$lo" "$z" "m91_found \"$w\" $lo $z 3"; done
-  for r in any value; do one "show $r" "$lo" "$z" "m91_show \"$r\" $lo $z"; done
+  for r in any value skipped; do one "show $r" "$lo" "$z" "m91_show \"$r\" $lo $z"; done
   [ "$z" != 3 ] || one "wrong reading" "$lo" "$z" "m91_wrong $lo 3"
 done > "$out/times.tsv"
 printf 'import Readers\nopen M91\nm91_readers "any" sum.replyAny\nm91_readers "value" sum.reply\n' > "$out/One.lean"
