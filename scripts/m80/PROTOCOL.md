@@ -37,4 +37,5 @@ One container, compiled Lean, nothing else running.
 
 ## Changes after this was fixed
 
-None yet.
+The finder, the ways, the requests, the measures and the rule haven't changed. Before the whole run, `near2` ran once in each way, to find errors in the scripts. After it, `small`, `small2`, `coupled` and `wider`
+ran with 6, 8 and 10 facts, only to look for a small example of a lost answer (`P:28647`). Those runs are in no table.
