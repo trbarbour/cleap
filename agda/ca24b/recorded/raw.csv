@@ -1,0 +1,433 @@
+load,store,calls,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"65,535 different answers, depth first",list,1,keeps no answer,0,114.57,113.04,41.537
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",0,146.69,145.18,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,0,173.75,173.57,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,0,48.80,47.79,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",0,76.55,76.26,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,0,101.74,101.06,161.075
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",1,136.44,136.48,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,1,142.28,141.47,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,1,49.89,49.51,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",1,98.16,97.25,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,1,103.28,103.17,161.075
+"65,535 different answers, depth first",list,1,keeps no answer,1,118.48,116.50,41.537
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,2,130.63,131.74,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,2,60.97,60.77,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",2,68.51,68.23,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,2,87.50,87.25,161.075
+"65,535 different answers, depth first",list,1,keeps no answer,2,109.76,109.55,41.537
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",2,181.85,182.08,76.664
+"65,535 different answers, depth first",compressed,1,keeps no answer,3,50.13,49.85,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",3,72.13,71.58,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,3,107.70,107.12,161.075
+"65,535 different answers, depth first",list,1,keeps no answer,3,107.89,107.37,41.537
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",3,155.61,155.42,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,3,144.45,143.93,41.537
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",4,69.09,68.52,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,4,76.64,75.81,161.075
+"65,535 different answers, depth first",list,1,keeps no answer,4,113.42,112.27,41.537
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",4,173.13,173.31,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,4,166.97,166.38,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,4,62.63,61.88,161.075
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,5,74.27,74.25,161.075
+"65,535 different answers, depth first",list,1,keeps no answer,5,109.28,109.24,41.537
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",5,136.85,136.35,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,5,165.70,165.54,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,5,52.55,52.06,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",5,96.61,96.30,194.629
+"65,535 different answers, depth first",list,1,keeps no answer,6,119.76,119.24,41.537
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",6,131.70,131.63,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,6,134.36,133.92,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,6,51.72,51.33,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",6,95.87,95.76,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,6,119.33,119.02,161.075
+"65,535 different answers, depth first",list,1,"counted requests, answers dropped",7,137.03,136.56,76.664
+"65,535 different answers, depth first",list,1,wrong: keeps the tree,7,176.41,176.61,41.537
+"65,535 different answers, depth first",compressed,1,keeps no answer,7,48.48,48.56,161.075
+"65,535 different answers, depth first",compressed,1,"counted requests, answers dropped",7,106.03,105.59,194.629
+"65,535 different answers, depth first",compressed,1,wrong: keeps the tree,7,77.77,76.74,161.075
+"65,535 different answers, depth first",list,1,keeps no answer,7,135.64,135.56,41.537
+"65,535 different answers, depth first",list,10,keeps no answer,0,113.68,112.05,41.542
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",0,172.99,172.71,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,0,140.93,140.83,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,0,61.48,61.17,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",0,78.91,78.71,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,0,84.57,84.47,161.079
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",1,118.67,118.31,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,1,173.67,173.73,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,1,66.81,66.53,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",1,104.20,103.83,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,1,77.86,77.51,161.079
+"65,535 different answers, depth first",list,10,keeps no answer,1,107.48,107.46,41.542
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,2,140.23,139.61,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,2,62.68,62.04,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",2,63.82,63.64,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,2,102.28,102.32,161.079
+"65,535 different answers, depth first",list,10,keeps no answer,2,143.31,143.43,41.542
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",2,116.87,116.91,76.669
+"65,535 different answers, depth first",compressed,10,keeps no answer,3,61.93,61.82,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",3,61.45,61.48,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,3,98.94,98.83,161.079
+"65,535 different answers, depth first",list,10,keeps no answer,3,135.66,135.61,41.542
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",3,156.21,156.01,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,3,210.23,210.16,41.542
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",4,79.22,78.87,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,4,82.87,82.38,161.079
+"65,535 different answers, depth first",list,10,keeps no answer,4,108.74,108.93,41.542
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",4,120.11,119.84,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,4,135.32,134.87,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,4,47.07,46.72,161.079
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,5,81.18,80.65,161.079
+"65,535 different answers, depth first",list,10,keeps no answer,5,143.98,143.54,41.542
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",5,127.84,126.68,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,5,176.94,177.00,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,5,66.20,65.81,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",5,80.38,80.14,194.634
+"65,535 different answers, depth first",list,10,keeps no answer,6,114.75,112.25,41.542
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",6,123.94,123.78,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,6,136.89,136.31,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,6,49.19,48.36,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",6,66.05,64.26,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,6,79.93,77.85,161.079
+"65,535 different answers, depth first",list,10,"counted requests, answers dropped",7,121.80,121.49,76.669
+"65,535 different answers, depth first",list,10,wrong: keeps the tree,7,141.55,141.19,41.542
+"65,535 different answers, depth first",compressed,10,keeps no answer,7,64.01,63.52,161.079
+"65,535 different answers, depth first",compressed,10,"counted requests, answers dropped",7,56.66,56.29,194.634
+"65,535 different answers, depth first",compressed,10,wrong: keeps the tree,7,80.58,80.07,161.079
+"65,535 different answers, depth first",list,10,keeps no answer,7,120.35,114.81,41.542
+"65,535 different answers, depth first",list,1000,keeps no answer,0,114.59,114.76,42.102
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",0,115.87,115.72,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,0,136.95,136.52,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,0,50.03,49.51,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",0,75.84,75.88,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,0,84.56,84.67,161.600
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",1,146.66,146.34,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,1,133.68,133.25,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,1,63.70,63.75,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",1,54.10,53.90,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,1,74.32,74.30,161.600
+"65,535 different answers, depth first",list,1000,keeps no answer,1,110.86,110.41,42.102
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,2,128.59,128.45,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,2,45.98,45.62,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",2,52.93,52.57,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,2,77.34,76.94,161.600
+"65,535 different answers, depth first",list,1000,keeps no answer,2,107.93,108.04,42.102
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",2,112.99,113.11,77.300
+"65,535 different answers, depth first",compressed,1000,keeps no answer,3,63.55,63.33,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",3,56.41,56.41,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,3,71.66,71.46,161.600
+"65,535 different answers, depth first",list,1000,keeps no answer,3,107.26,107.47,42.102
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",3,113.81,113.60,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,3,131.12,130.87,42.110
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",4,79.09,78.87,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,4,74.95,74.58,161.600
+"65,535 different answers, depth first",list,1000,keeps no answer,4,107.59,107.25,42.102
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",4,116.96,117.18,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,4,176.45,176.35,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,4,49.52,49.02,161.592
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,5,106.49,106.61,161.600
+"65,535 different answers, depth first",list,1000,keeps no answer,5,109.45,108.74,42.102
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",5,117.75,117.12,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,5,131.36,131.32,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,5,46.65,46.28,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",5,52.62,52.28,195.265
+"65,535 different answers, depth first",list,1000,keeps no answer,6,104.55,104.55,42.102
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",6,152.01,151.62,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,6,179.56,179.44,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,6,68.74,68.70,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",6,74.60,73.97,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,6,75.90,75.58,161.600
+"65,535 different answers, depth first",list,1000,"counted requests, answers dropped",7,112.59,112.23,77.300
+"65,535 different answers, depth first",list,1000,wrong: keeps the tree,7,168.29,168.26,42.110
+"65,535 different answers, depth first",compressed,1000,keeps no answer,7,54.44,52.82,161.592
+"65,535 different answers, depth first",compressed,1000,"counted requests, answers dropped",7,54.09,53.64,195.265
+"65,535 different answers, depth first",compressed,1000,wrong: keeps the tree,7,85.41,84.15,161.600
+"65,535 different answers, depth first",list,1000,keeps no answer,7,144.25,144.18,42.102
+"65,535 different answers, cheapest first",list,1,keeps no answer,0,200.57,201.04,43.635
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",0,211.08,211.63,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,0,197.50,198.06,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,0,231.75,231.79,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",0,392.54,393.30,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,0,235.88,236.20,163.173
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",1,213.50,213.81,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,1,172.33,172.30,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,1,275.73,276.28,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",1,292.91,293.77,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,1,267.78,267.67,163.173
+"65,535 different answers, cheapest first",list,1,keeps no answer,1,173.40,173.51,43.635
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,2,176.75,176.59,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,2,225.62,225.77,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",2,412.85,413.30,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,2,210.45,210.43,163.173
+"65,535 different answers, cheapest first",list,1,keeps no answer,2,175.02,173.76,43.635
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",2,180.85,181.01,78.763
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,3,239.85,239.52,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",3,248.69,248.44,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,3,226.80,226.44,163.173
+"65,535 different answers, cheapest first",list,1,keeps no answer,3,216.09,215.96,43.635
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",3,234.36,234.02,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,3,175.62,175.42,43.635
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",4,265.92,266.33,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,4,310.12,310.41,163.173
+"65,535 different answers, cheapest first",list,1,keeps no answer,4,223.13,223.20,43.635
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",4,259.00,259.43,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,4,187.57,187.49,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,4,264.11,257.53,163.173
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,5,278.89,272.56,163.173
+"65,535 different answers, cheapest first",list,1,keeps no answer,5,177.15,176.79,43.635
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",5,245.40,245.43,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,5,209.67,209.93,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,5,311.69,312.10,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",5,255.59,255.14,196.728
+"65,535 different answers, cheapest first",list,1,keeps no answer,6,163.92,163.67,43.635
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",6,209.67,209.62,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,6,166.19,166.10,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,6,298.73,296.48,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",6,351.19,352.18,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,6,298.40,298.50,163.173
+"65,535 different answers, cheapest first",list,1,"counted requests, answers dropped",7,250.73,250.62,78.763
+"65,535 different answers, cheapest first",list,1,wrong: keeps the tree,7,200.39,200.24,43.635
+"65,535 different answers, cheapest first",compressed,1,keeps no answer,7,258.43,257.65,163.173
+"65,535 different answers, cheapest first",compressed,1,"counted requests, answers dropped",7,363.23,363.60,196.728
+"65,535 different answers, cheapest first",compressed,1,wrong: keeps the tree,7,282.08,281.39,163.173
+"65,535 different answers, cheapest first",list,1,keeps no answer,7,179.92,178.65,43.635
+"65,535 different answers, cheapest first",list,10,keeps no answer,0,163.19,163.09,43.639
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",0,246.54,246.40,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,0,203.00,202.84,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,0,262.90,262.50,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",0,371.25,371.26,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,0,313.18,313.88,163.177
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",1,193.58,193.37,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,1,179.05,179.24,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,1,255.33,255.25,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",1,246.49,246.58,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,1,318.39,318.28,163.177
+"65,535 different answers, cheapest first",list,10,keeps no answer,1,191.75,191.94,43.639
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,2,210.35,210.53,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,2,229.09,229.06,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",2,338.57,338.75,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,2,233.72,232.62,163.177
+"65,535 different answers, cheapest first",list,10,keeps no answer,2,200.51,200.46,43.639
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",2,219.80,220.00,78.768
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,3,349.02,349.29,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",3,242.21,242.50,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,3,234.60,234.50,163.177
+"65,535 different answers, cheapest first",list,10,keeps no answer,3,164.33,164.23,43.639
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",3,214.26,214.45,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,3,170.42,170.53,43.639
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",4,238.42,238.64,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,4,217.82,217.41,163.177
+"65,535 different answers, cheapest first",list,10,keeps no answer,4,169.99,168.42,43.639
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",4,245.34,244.99,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,4,171.07,171.42,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,4,243.68,243.75,163.177
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,5,265.33,265.29,163.177
+"65,535 different answers, cheapest first",list,10,keeps no answer,5,222.99,223.44,43.639
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",5,215.02,214.79,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,5,172.55,172.85,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,5,236.18,235.66,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",5,263.89,262.61,196.733
+"65,535 different answers, cheapest first",list,10,keeps no answer,6,207.66,207.84,43.639
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",6,180.37,180.09,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,6,180.25,180.13,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,6,241.07,236.43,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",6,261.14,258.63,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,6,232.27,232.35,163.177
+"65,535 different answers, cheapest first",list,10,"counted requests, answers dropped",7,210.67,210.53,78.768
+"65,535 different answers, cheapest first",list,10,wrong: keeps the tree,7,163.52,163.81,43.639
+"65,535 different answers, cheapest first",compressed,10,keeps no answer,7,238.75,238.43,163.177
+"65,535 different answers, cheapest first",compressed,10,"counted requests, answers dropped",7,274.75,274.43,196.733
+"65,535 different answers, cheapest first",compressed,10,wrong: keeps the tree,7,277.38,277.68,163.177
+"65,535 different answers, cheapest first",list,10,keeps no answer,7,191.09,191.14,43.639
+"65,535 different answers, cheapest first",list,1000,keeps no answer,0,170.08,168.79,44.200
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",0,227.03,226.97,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,0,157.21,157.17,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,0,209.36,209.36,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",0,248.07,246.40,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,0,290.86,291.25,163.698
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",1,187.74,187.82,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,1,211.97,212.25,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,1,295.99,295.70,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",1,250.82,250.89,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,1,221.58,221.74,163.698
+"65,535 different answers, cheapest first",list,1000,keeps no answer,1,192.84,192.92,44.200
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,2,160.51,160.57,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,2,226.87,227.06,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",2,245.45,245.46,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,2,335.41,335.89,163.698
+"65,535 different answers, cheapest first",list,1000,keeps no answer,2,197.38,197.60,44.200
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",2,203.83,190.59,79.400
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,3,229.92,230.16,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",3,261.04,260.78,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,3,295.26,295.74,163.698
+"65,535 different answers, cheapest first",list,1000,keeps no answer,3,216.47,216.24,44.200
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",3,179.73,179.75,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,3,164.57,164.60,44.208
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",4,245.17,245.18,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,4,335.88,336.38,163.698
+"65,535 different answers, cheapest first",list,1000,keeps no answer,4,166.72,166.58,44.200
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",4,187.96,188.43,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,4,163.44,163.17,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,4,305.49,305.93,163.690
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,5,247.25,247.22,163.698
+"65,535 different answers, cheapest first",list,1000,keeps no answer,5,166.22,165.95,44.200
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",5,197.01,196.76,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,5,182.34,182.53,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,5,236.38,235.94,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",5,240.69,238.18,197.365
+"65,535 different answers, cheapest first",list,1000,keeps no answer,6,186.17,184.89,44.200
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",6,197.58,196.92,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,6,171.57,171.59,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,6,311.60,312.04,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",6,294.75,295.09,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,6,331.64,331.93,163.698
+"65,535 different answers, cheapest first",list,1000,"counted requests, answers dropped",7,191.64,190.47,79.400
+"65,535 different answers, cheapest first",list,1000,wrong: keeps the tree,7,180.37,180.31,44.208
+"65,535 different answers, cheapest first",compressed,1000,keeps no answer,7,237.38,237.36,163.690
+"65,535 different answers, cheapest first",compressed,1000,"counted requests, answers dropped",7,247.38,247.57,197.365
+"65,535 different answers, cheapest first",compressed,1000,wrong: keeps the tree,7,206.65,206.38,163.698
+"65,535 different answers, cheapest first",list,1000,keeps no answer,7,163.26,162.23,44.200
+"65,535 equal answers, depth first",list,1,keeps no answer,0,30.42,30.11,29.966
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",0,41.85,41.27,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,0,45.35,45.09,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,0,24.43,24.36,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",0,43.12,41.84,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,0,32.99,32.51,55.135
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",1,56.96,56.24,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,1,36.83,36.60,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,1,24.49,24.36,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",1,30.33,29.72,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,1,27.88,27.36,55.135
+"65,535 equal answers, depth first",list,1,keeps no answer,1,28.09,27.48,29.966
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,2,47.77,47.14,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,2,27.72,27.30,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",2,37.56,36.93,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,2,29.36,28.41,55.135
+"65,535 equal answers, depth first",list,1,keeps no answer,2,37.42,36.71,29.966
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",2,42.08,41.47,53.559
+"65,535 equal answers, depth first",compressed,1,keeps no answer,3,29.85,29.30,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",3,40.49,40.27,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,3,28.17,27.85,55.135
+"65,535 equal answers, depth first",list,1,keeps no answer,3,39.30,38.91,29.966
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",3,50.65,50.05,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,3,48.51,48.63,29.966
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",4,32.62,31.93,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,4,29.22,28.54,55.135
+"65,535 equal answers, depth first",list,1,keeps no answer,4,37.01,36.49,29.966
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",4,43.78,43.49,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,4,46.79,46.34,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,4,30.46,30.22,55.135
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,5,28.40,27.70,55.135
+"65,535 equal answers, depth first",list,1,keeps no answer,5,40.12,39.79,29.966
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",5,47.33,47.25,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,5,52.17,51.63,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,5,22.85,22.43,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",5,40.64,40.54,77.155
+"65,535 equal answers, depth first",list,1,keeps no answer,6,36.84,36.76,29.966
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",6,56.75,56.77,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,6,49.70,49.07,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,6,27.59,26.97,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",6,42.64,42.17,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,6,41.21,40.94,55.135
+"65,535 equal answers, depth first",list,1,"counted requests, answers dropped",7,57.23,56.92,53.559
+"65,535 equal answers, depth first",list,1,wrong: keeps the tree,7,36.01,35.84,29.966
+"65,535 equal answers, depth first",compressed,1,keeps no answer,7,25.90,25.39,55.135
+"65,535 equal answers, depth first",compressed,1,"counted requests, answers dropped",7,41.60,41.12,77.155
+"65,535 equal answers, depth first",compressed,1,wrong: keeps the tree,7,40.38,39.68,55.135
+"65,535 equal answers, depth first",list,1,keeps no answer,7,34.44,33.77,29.966
+"65,535 equal answers, depth first",list,10,keeps no answer,0,38.21,37.38,29.971
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",0,38.71,37.93,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,0,37.16,36.68,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,0,24.28,23.30,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",0,35.13,34.65,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,0,31.82,31.46,55.139
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",1,38.12,37.82,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,1,35.60,35.52,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,1,30.38,29.77,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",1,29.44,29.06,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,1,29.51,28.31,55.139
+"65,535 equal answers, depth first",list,10,keeps no answer,1,29.47,28.94,29.971
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,2,51.45,51.26,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,2,30.00,29.43,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",2,28.13,27.79,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,2,30.22,29.85,55.139
+"65,535 equal answers, depth first",list,10,keeps no answer,2,31.01,30.57,29.971
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",2,38.56,37.97,53.564
+"65,535 equal answers, depth first",compressed,10,keeps no answer,3,28.29,27.96,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",3,26.64,26.22,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,3,27.82,27.48,55.139
+"65,535 equal answers, depth first",list,10,keeps no answer,3,29.32,28.75,29.971
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",3,38.18,37.88,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,3,33.97,33.43,29.971
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",4,27.17,26.97,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,4,27.23,27.00,55.139
+"65,535 equal answers, depth first",list,10,keeps no answer,4,29.67,29.50,29.971
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",4,36.78,36.08,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,4,53.48,53.11,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,4,27.63,27.06,55.139
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,5,31.76,31.36,55.139
+"65,535 equal answers, depth first",list,10,keeps no answer,5,32.85,32.48,29.971
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",5,36.71,36.49,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,5,36.51,36.02,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,5,23.83,23.18,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",5,28.14,27.69,77.160
+"65,535 equal answers, depth first",list,10,keeps no answer,6,29.03,28.81,29.971
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",6,36.48,36.20,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,6,35.30,35.10,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,6,28.52,27.86,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",6,27.12,26.95,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,6,28.76,28.06,55.139
+"65,535 equal answers, depth first",list,10,"counted requests, answers dropped",7,38.12,37.60,53.564
+"65,535 equal answers, depth first",list,10,wrong: keeps the tree,7,36.62,35.51,29.971
+"65,535 equal answers, depth first",compressed,10,keeps no answer,7,23.51,22.89,55.139
+"65,535 equal answers, depth first",compressed,10,"counted requests, answers dropped",7,28.05,27.64,77.160
+"65,535 equal answers, depth first",compressed,10,wrong: keeps the tree,7,38.92,38.22,55.139
+"65,535 equal answers, depth first",list,10,keeps no answer,7,37.58,30.77,29.971
+"65,535 equal answers, depth first",list,1000,keeps no answer,0,31.89,31.26,30.561
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",0,45.47,45.31,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,0,51.56,50.81,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,0,27.52,26.85,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",0,28.83,28.52,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,0,38.59,38.45,55.690
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",1,33.48,33.17,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,1,39.24,38.48,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,1,23.18,22.76,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",1,24.96,24.47,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,1,27.83,27.77,55.690
+"65,535 equal answers, depth first",list,1000,keeps no answer,1,29.70,28.94,30.561
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,2,35.61,35.33,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,2,29.29,28.67,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",2,27.15,26.60,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,2,26.97,26.61,55.690
+"65,535 equal answers, depth first",list,1000,keeps no answer,2,34.64,34.08,30.561
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",2,33.44,32.81,54.225
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,3,21.61,21.04,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",3,33.00,32.35,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,3,38.70,38.24,55.690
+"65,535 equal answers, depth first",list,1000,keeps no answer,3,36.52,36.14,30.561
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",3,35.44,34.96,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,3,52.94,52.09,30.569
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",4,27.80,27.11,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,4,42.20,42.03,55.690
+"65,535 equal answers, depth first",list,1000,keeps no answer,4,32.54,32.20,30.561
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",4,33.34,33.19,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,4,54.58,53.89,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,4,30.72,29.72,55.682
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,5,38.22,37.69,55.690
+"65,535 equal answers, depth first",list,1000,keeps no answer,5,36.75,36.49,30.561
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",5,34.73,34.52,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,5,36.31,35.91,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,5,25.15,24.17,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",5,33.81,33.52,77.821
+"65,535 equal answers, depth first",list,1000,keeps no answer,6,43.00,42.71,30.561
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",6,36.63,36.17,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,6,52.54,51.75,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,6,27.62,27.20,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",6,26.68,26.11,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,6,29.02,28.23,55.690
+"65,535 equal answers, depth first",list,1000,"counted requests, answers dropped",7,36.57,35.10,54.225
+"65,535 equal answers, depth first",list,1000,wrong: keeps the tree,7,50.75,50.43,30.569
+"65,535 equal answers, depth first",compressed,1000,keeps no answer,7,23.12,22.31,55.682
+"65,535 equal answers, depth first",compressed,1000,"counted requests, answers dropped",7,31.89,31.47,77.821
+"65,535 equal answers, depth first",compressed,1000,wrong: keeps the tree,7,32.25,30.30,55.690
+"65,535 equal answers, depth first",list,1000,keeps no answer,7,31.21,30.69,30.561
