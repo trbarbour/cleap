@@ -92,11 +92,11 @@ Require each named PR on main, including via batches. Check final declarations, 
 
 ### REP88
 
-**After REP62 and REP74 (#884, #967).** Prove the precise premise Complete six 6 used by only_empty. Transport the ordered alphabet, predicates and enumeration, including any reordering of the six tables. Exercise a table dropped from the enumeration and a wrong alphabet permutation. Produce an unconditional absent-word exclusion. Keep this a narrow interface study with a rebuild-cost comparison.
+**After REP62 (#884).** Count minimum six-field families of tidy orders as sets. Use REP61 to normalise pairs and recover the unique ordering. For k ≥ 2 remaining letters, check whether the number of labeled tight tables is k! times the normalized count. Handle zero and one separately. Prove or refute independence across prefixes before taking the product. Distinguish equal sets from lists in different orders and from families with repetitions. Test the four-field count and a nontrivial renaming.
 
 ### REP89
 
-**After REP62, REP71, REP72 and REP74 (#884, #932, #950, #967).** Join the full 6,398 lower bound independently in one private module. Use the landed six-table enumeration directly. Eliminate duplicates, the tight case, present extras, the empty surplus and absent nonempty extras. Combine the strict empty-prefix contribution with the other 4,439 orders and REP68 tidying. Include a control outside the stated client class. This is an independent cross-check of REP88 with disjoint files. Never assume its result or wait for it.
+**After REP62, REP71, REP72 and REP74 (#884, #932, #950, #967).** Join the full 6,398 lower bound independently in one private module. Discharge Complete six 6 by explicitly translating the REP62 enumeration into the REP74 predicate on the actual six tables. Eliminate duplicates, the tight case, present extras, the empty surplus and absent nonempty extras. Combine the strict empty-prefix contribution with the other 4,439 orders and REP68 tidying. Include a control outside the stated client class. Test a missing table and a wrong permutation.
 
 ### REP90
 
