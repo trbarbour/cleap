@@ -108,7 +108,7 @@ The chain ends where a need is a condition on remainders. It doesn't search for 
 
 **Commands:** `lake build Cleap.Bridge.M53Tests`; `scripts/m53/run.sh DIR` (under a minute after `lake build`).
 
-CHECKS_HERE
+**Run locally**, all with exit code 0, on Lean 4.36.0 with this step on main after PR 695: `lake build --wfail` (2,317 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
 
 **Compiler settings:** the package's own, through Lake, with `backward.match.sparseCases = false`. No times are reported.
 
