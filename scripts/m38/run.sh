@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Step M38 (doc/TASK-LEAN-AFTER-625.md): the trial behind doc/reports/REPORT-M38.md, section 5. Outside the build and CI.
+# Step M48 has adopted this change with more reasons, so the patch applies only to a tree from before that, such as commit b2cd9800.
 #   scripts/m38/run.sh DIR    copies this tree with its build to DIR, which must not exist, and changes step M19's evidence there. A minute, after `lake build`.
 # It shows what `#logic_neg_confirm` says with derivations as evidence, and runs the tests of step M19. This tree isn't changed.
 set -euo pipefail

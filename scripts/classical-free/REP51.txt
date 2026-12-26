@@ -1,0 +1,6 @@
+# Step REP51 (doc/TASK-LEAN-AFTER-726.md): the runtime paths over nested types and their patterns.
+Cleap/Bridge/REP51Bits.lean
+Cleap/Bridge/REP51Paths.lean
+Cleap/Bridge/REP51Read.lean
+Cleap/Bridge/REP51Search.lean
+Cleap/Tests/REP51Nested.lean

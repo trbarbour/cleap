@@ -1,0 +1,5 @@
+# Step REP52 (doc/TASK-LEAN-AFTER-726.md): two runs of a piece, and its result before `x`, decide one bit.
+Cleap/Bridge/REP52Early.lean
+Cleap/Bridge/REP52Reruns.lean
+Cleap/Bridge/REP52Decide.lean
+Cleap/Tests/REP52Reruns.lean

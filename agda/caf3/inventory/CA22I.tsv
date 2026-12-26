@@ -1,0 +1,9 @@
+# Step CA22I. ../gate.py explains the kinds.
+driver	ca22i/Main.agda	--cubical-compatible	CA22I.Program as a program; what ca22i/run.py compares, counts and times
+library	ca22i/ca22i.agda-lib	name: cleap-agda-ca22i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22I/Bounds.agda	--safe --cubical-compatible
+core-root	clients/CA22I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22I/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA22I/Program.agda	--safe --cubical-compatible	reads requests and prints both intervals and the status, and the number of an account that gives blocks up too early; what ca22i/run.py compares, counts and times when compiled
+refused	test/refused/CA22I/StatusFromBounds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22I/StoppedLost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
