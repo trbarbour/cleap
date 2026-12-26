@@ -197,4 +197,4 @@ For Tim to decide:
 
 **Trusted:** Lean's kernel for every theorem. The interpreter, the conversion and the text for the message, as section 2 says. The compiler and the scripts for the times.
 
-**Run locally**, all with exit code 0: LOCALX. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
+**Run locally**, all with exit code 0: `lake build --wfail` (2,317 jobs), `lake test`, `lake exe coverage`, `lake exe inventory`, `check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`, `Check.lean`, and `mypy --strict` on the scripts. All of it after main was merged; the measurement was made before that, on the base above. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
