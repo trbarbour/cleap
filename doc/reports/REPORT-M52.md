@@ -116,7 +116,7 @@ These are for the next design round. Nothing is adopted.
 
 **Checks of the runs:** Python computes each of the 986,910 replies again with its own code, and all agree: the reason, the numbers of rows, the last rows and the completed point. Two ways that end always allow the same values of the first unknown.
 
-CHECKS_LINE
+**Run locally**, all with exit code 0, on Lean 4.36.0, with main 33310d4 merged: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, and `mypy --strict` on the new script. Left to CI: `scripts/test-checks.sh`.
 
 **Axioms:** `propext` and `Quot.sound` at most, pinned in `M52Tests`. No hole, choice or audit exception.
 
