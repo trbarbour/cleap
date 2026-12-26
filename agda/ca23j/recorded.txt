@@ -1,0 +1,20 @@
+compared: 16615 requests, with every order of their keys
+  with an order: 16168
+    the request was in order as it stood: 10073
+    the request had to be changed: 6095
+  without any order: 447
+    though the results rise or stay equal: 288
+  an order is lost with one unit more: 156
+noticed: the order of the first path alone, at 545 requests that have an order
+refused: 10 malformed requests
+what one request enters: steps of the search for the order (levels), pairs of keys put side by side (joined), and keys passed
+while the request is put in order (sink)
+request | levels | joined | sink | answer
+8 keys, the last 4 drawn in a full tree, backwards | 31 | 26 | 50 | an order
+16 keys, the last 8 drawn in a full tree, backwards | 511 | 502 | 212 | an order
+64 keys, the last 8 drawn in a full tree, backwards | 511 | 502 | 980 | an order
+64 keys, the last 16 drawn in a row, backwards | 33 | 16 | 1896 | an order
+64 keys, the last 64 drawn in a row, backwards | 129 | 64 | 6048 | an order
+8 keys, 4 draws in a full tree, only the last path differs | 31 | 18 | 0 | none
+16 keys, 8 draws in a full tree, only the last path differs | 511 | 468 | 0 | none
+64 keys, 8 draws in a full tree, only the last path differs | 511 | 468 | 0 | none
