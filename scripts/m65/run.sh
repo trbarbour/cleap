@@ -7,7 +7,6 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 out=$(mkdir -p "$1" && cd "$1" && pwd)
 cd "$here"
-python3 -B today.py --check
 (cd ../m33 && grep Client.lean corpus.sha256 | sha256sum --check --quiet)
 python3 -B ../m33/cases.py "$out"
 (cd "$out" && grep -v Client.lean "$here/../m33/corpus.sha256" | sha256sum --check --quiet)

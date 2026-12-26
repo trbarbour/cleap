@@ -1,0 +1,180 @@
+m52.known: 45 requests, 262 orders
+  replies before: {'coefficient': 223, 'complete': 39}
+  now impossible: {'coefficient': 1}
+  links until the row: {1: 1}
+  links that the driver did after it: {0: 1}, of these in complete orders 0
+  requests with the reply in some order 1, in every order 0, where no order was complete 1
+  requests where the written order says it: 1, and was complete: 0
+  A:10830: found in 1 of 2 orders
+m52.fresh: 2000 requests, 20854 orders
+  replies before: {'coefficient': 19899, 'complete': 955}
+  now impossible: {'coefficient': 3527, 'complete': 496}
+  links until the row: {0: 3658, 1: 247, 2: 86, 3: 23, 4: 9}
+  links that the driver did after it: {0: 2913, 1: 620, 2: 275, 3: 156, 4: 59}, of these in complete orders 1120
+  requests with the reply in some order 662, in every order 548, where no order was complete 462
+  requests where the written order says it: 591, and was complete: 133
+m52.unit: 2000 requests, 21544 orders
+  replies before: {'complete': 12869, 'coefficient': 8675}
+  now impossible: {'complete': 6919, 'coefficient': 3886}
+  links until the row: {0: 6510, 1: 2284, 2: 1239, 3: 544, 4: 228}
+  links that the driver did after it: {0: 1747, 1: 2057, 2: 2209, 3: 2051, 4: 2741}, of these in complete orders 19680
+  requests with the reply in some order 1198, in every order 1047, where no order was complete 88
+  requests where the written order says it: 1145, and was complete: 878
+m52.sparse: 2000 requests, 103728 orders
+  replies before: {'coefficient': 23747, 'complete': 79981}
+  now impossible: {'coefficient': 12308, 'complete': 49480}
+  links until the row: {0: 42144, 1: 5612, 2: 5100, 3: 4076, 4: 2972, 5: 1884}
+  links that the driver did after it: {0: 4460, 1: 5952, 2: 6733, 3: 7292, 4: 9855, 5: 27496}, of these in complete orders 194455
+  requests with the reply in some order 1308, in every order 1120, where no order was complete 38
+  requests where the written order says it: 1260, and was complete: 989
+m52.difference: 1000 requests, 50994 orders
+  replies before: {'complete': 50994}
+  now impossible: {'complete': 19806}
+  links until the row: {1: 5598, 2: 5258, 3: 4426, 4: 3036, 5: 1488}
+  links that the driver did after it: {0: 2330, 1: 3798, 2: 4870, 3: 4896, 4: 3912}, of these in complete orders 43874
+  requests with the reply in some order 475, in every order 475, where no order was complete 0
+  requests where the written order says it: 475, and was complete: 475
+m53.known: 45 requests, 262 orders
+  replies before: {'residual': 135, 'complete': 127}
+  now impossible: {'complete': 4}
+  links until the row: {1: 2, 2: 2}
+  links that the driver did after it: {1: 4}, of these in complete orders 4
+  requests with the reply in some order 2, in every order 1, where no order was complete 0
+  requests where the written order says it: 1, and was complete: 1
+m53.fresh: 2000 requests, 6048 orders
+  replies before: {'residual': 3822, 'complete': 2225, 'rows': 1}
+  now impossible: {'residual': 1444, 'complete': 798, 'rows': 1}
+  links until the row: {0: 1638, 1: 446, 2: 127, 3: 32}
+  links that the driver did after it: {0: 391, 1: 1161, 2: 462, 3: 229}, of these in complete orders 1286
+  requests with the reply in some order 996, in every order 857, where no order was complete 483
+  requests where the written order says it: 924, and was complete: 442
+m53.wide: 2000 requests, 6067 orders
+  replies before: {'residual': 5116, 'complete': 951}
+  now impossible: {'residual': 1456, 'complete': 226}
+  links until the row: {0: 1442, 1: 206, 2: 28, 3: 6}
+  links that the driver did after it: {0: 195, 1: 1269, 2: 166, 3: 52}, of these in complete orders 307
+  requests with the reply in some order 804, in every order 717, where no order was complete 612
+  requests where the written order says it: 755, and was complete: 180
+m52.held: 2000 requests, 59080 orders
+  replies before: {'coefficient': 20375, 'complete': 38705}
+  now impossible: {'coefficient': 7767, 'complete': 24142}
+  links until the row: {0: 22956, 1: 2929, 2: 2326, 3: 1723, 4: 1229, 5: 746}
+  links that the driver did after it: {0: 3970, 1: 2909, 2: 2921, 3: 3275, 4: 4604, 5: 14230}, of these in complete orders 97612
+  requests with the reply in some order 1024, in every order 871, where no order was complete 279
+  requests where the written order says it: 954, and was complete: 553
+m53.held: 2000 requests, 5927 orders
+  replies before: {'complete': 2153, 'residual': 3772, 'rows': 2}
+  now impossible: {'residual': 1468, 'complete': 789, 'rows': 1}
+  links until the row: {0: 1564, 1: 501, 2: 168, 3: 25}
+  links that the driver did after it: {0: 473, 1: 1114, 2: 439, 3: 232}, of these in complete orders 1209
+  requests with the reply in some order 1001, in every order 850, where no order was complete 483
+  requests where the written order says it: 926, and was complete: 457
+274766 orders agree
+m52.known, all: 45 requests; ms driver 1.0, end 0.9, made 1.0, cleaned 1.0
+    end against driver: slower in 10, by more than 5% in 2, by at most 0.017 ms; faster by at most 0.010 ms
+    made against driver: slower in 26, by more than 5% in 6, by at most 0.003 ms; faster by at most 0.008 ms
+    cleaned against driver: slower in 37, by more than 5% in 21, by at most 0.005 ms; faster by at most 0.007 ms
+m52.known, with the reply: 1 requests; ms driver 0.0, end 0.0, made 0.0, cleaned 0.0
+    end against driver: slower in 0, by more than 5% in 0, by at most -0.000 ms; faster by at most 0.000 ms
+    made against driver: slower in 0, by more than 5% in 0, by at most -0.001 ms; faster by at most 0.001 ms
+    cleaned against driver: slower in 1, by more than 5% in 1, by at most 0.001 ms; faster by at most -0.001 ms
+m52.known, without it: 44 requests; ms driver 1.0, end 0.9, made 1.0, cleaned 1.0
+    end against driver: slower in 10, by more than 5% in 2, by at most 0.017 ms; faster by at most 0.010 ms
+    made against driver: slower in 26, by more than 5% in 6, by at most 0.003 ms; faster by at most 0.008 ms
+    cleaned against driver: slower in 36, by more than 5% in 20, by at most 0.005 ms; faster by at most 0.007 ms
+m52.fresh, all: 2000 requests; ms driver 93.5, end 89.8, made 77.8, cleaned 90.0
+    end against driver: slower in 213, by more than 5% in 46, by at most 0.024 ms; faster by at most 0.036 ms
+    made against driver: slower in 385, by more than 5% in 75, by at most 0.030 ms; faster by at most 0.230 ms
+    cleaned against driver: slower in 618, by more than 5% in 230, by at most 0.024 ms; faster by at most 0.103 ms
+m52.fresh, with the reply: 662 requests; ms driver 19.6, end 18.6, made 4.7, cleaned 15.9
+    end against driver: slower in 60, by more than 5% in 9, by at most 0.019 ms; faster by at most 0.030 ms
+    made against driver: slower in 8, by more than 5% in 3, by at most 0.006 ms; faster by at most 0.230 ms
+    cleaned against driver: slower in 63, by more than 5% in 17, by at most 0.013 ms; faster by at most 0.103 ms
+m52.fresh, without it: 1338 requests; ms driver 73.9, end 71.2, made 73.0, cleaned 74.1
+    end against driver: slower in 153, by more than 5% in 37, by at most 0.024 ms; faster by at most 0.036 ms
+    made against driver: slower in 377, by more than 5% in 72, by at most 0.030 ms; faster by at most 0.036 ms
+    cleaned against driver: slower in 555, by more than 5% in 213, by at most 0.024 ms; faster by at most 0.034 ms
+m52.unit, all: 2000 requests; ms driver 188.4, end 182.9, made 126.8, cleaned 155.8
+    end against driver: slower in 333, by more than 5% in 102, by at most 0.044 ms; faster by at most 0.044 ms
+    made against driver: slower in 480, by more than 5% in 215, by at most 0.039 ms; faster by at most 0.446 ms
+    cleaned against driver: slower in 616, by more than 5% in 347, by at most 0.078 ms; faster by at most 0.287 ms
+m52.unit, with the reply: 1198 requests; ms driver 103.6, end 100.9, made 39.3, cleaned 67.5
+    end against driver: slower in 220, by more than 5% in 71, by at most 0.044 ms; faster by at most 0.044 ms
+    made against driver: slower in 19, by more than 5% in 6, by at most 0.024 ms; faster by at most 0.446 ms
+    cleaned against driver: slower in 95, by more than 5% in 44, by at most 0.040 ms; faster by at most 0.287 ms
+m52.unit, without it: 802 requests; ms driver 84.7, end 82.1, made 87.5, cleaned 88.3
+    end against driver: slower in 113, by more than 5% in 31, by at most 0.032 ms; faster by at most 0.036 ms
+    made against driver: slower in 461, by more than 5% in 209, by at most 0.039 ms; faster by at most 0.025 ms
+    cleaned against driver: slower in 521, by more than 5% in 303, by at most 0.078 ms; faster by at most 0.025 ms
+m52.sparse, all: 2000 requests; ms driver 1535.5, end 1519.4, made 903.1, cleaned 1131.7
+    end against driver: slower in 506, by more than 5% in 65, by at most 0.279 ms; faster by at most 0.308 ms
+    made against driver: slower in 521, by more than 5% in 219, by at most 0.424 ms; faster by at most 3.654 ms
+    cleaned against driver: slower in 616, by more than 5% in 323, by at most 0.376 ms; faster by at most 2.656 ms
+m52.sparse, with the reply: 1308 requests; ms driver 953.6, end 943.6, made 297.2, cleaned 522.4
+    end against driver: slower in 338, by more than 5% in 47, by at most 0.279 ms; faster by at most 0.308 ms
+    made against driver: slower in 16, by more than 5% in 3, by at most 0.048 ms; faster by at most 3.654 ms
+    cleaned against driver: slower in 85, by more than 5% in 28, by at most 0.147 ms; faster by at most 2.656 ms
+m52.sparse, without it: 692 requests; ms driver 581.9, end 575.8, made 605.8, cleaned 609.4
+    end against driver: slower in 168, by more than 5% in 18, by at most 0.215 ms; faster by at most 0.230 ms
+    made against driver: slower in 505, by more than 5% in 216, by at most 0.424 ms; faster by at most 0.199 ms
+    cleaned against driver: slower in 531, by more than 5% in 295, by at most 0.376 ms; faster by at most 0.132 ms
+m52.difference, all: 1000 requests; ms driver 919.1, end 908.3, made 818.7, cleaned 876.7
+    end against driver: slower in 275, by more than 5% in 72, by at most 0.524 ms; faster by at most 1.222 ms
+    made against driver: slower in 369, by more than 5% in 159, by at most 0.718 ms; faster by at most 2.510 ms
+    cleaned against driver: slower in 409, by more than 5% in 203, by at most 0.765 ms; faster by at most 2.102 ms
+m52.difference, with the reply: 475 requests; ms driver 409.0, end 403.2, made 288.8, cleaned 347.3
+    end against driver: slower in 121, by more than 5% in 37, by at most 0.524 ms; faster by at most 1.222 ms
+    made against driver: slower in 14, by more than 5% in 6, by at most 0.289 ms; faster by at most 2.510 ms
+    cleaned against driver: slower in 49, by more than 5% in 22, by at most 0.765 ms; faster by at most 2.102 ms
+m52.difference, without it: 525 requests; ms driver 510.1, end 505.0, made 529.9, cleaned 529.4
+    end against driver: slower in 154, by more than 5% in 35, by at most 0.399 ms; faster by at most 0.638 ms
+    made against driver: slower in 355, by more than 5% in 153, by at most 0.718 ms; faster by at most 0.446 ms
+    cleaned against driver: slower in 360, by more than 5% in 181, by at most 0.535 ms; faster by at most 0.695 ms
+m53.known, all: 45 requests; ms driver 1.0, end 1.0, made 1.0
+    end against driver: slower in 32, by more than 5% in 26, by at most 0.007 ms; faster by at most 0.002 ms
+    made against driver: slower in 38, by more than 5% in 31, by at most 0.007 ms; faster by at most 0.002 ms
+m53.known, with the reply: 2 requests; ms driver 0.0, end 0.0, made 0.0
+    end against driver: slower in 1, by more than 5% in 1, by at most 0.003 ms; faster by at most 0.001 ms
+    made against driver: slower in 0, by more than 5% in 0, by at most -0.002 ms; faster by at most 0.002 ms
+m53.known, without it: 43 requests; ms driver 0.9, end 1.0, made 1.0
+    end against driver: slower in 31, by more than 5% in 25, by at most 0.007 ms; faster by at most 0.002 ms
+    made against driver: slower in 38, by more than 5% in 31, by at most 0.007 ms; faster by at most 0.002 ms
+m53.fresh, all: 2000 requests; ms driver 31.1, end 34.3, made 22.9
+    end against driver: slower in 1358, by more than 5% in 1075, by at most 0.036 ms; faster by at most 0.015 ms
+    made against driver: slower in 950, by more than 5% in 670, by at most 0.015 ms; faster by at most 0.117 ms
+m53.fresh, with the reply: 996 requests; ms driver 14.4, end 16.3, made 5.2
+    end against driver: slower in 723, by more than 5% in 589, by at most 0.029 ms; faster by at most 0.008 ms
+    made against driver: slower in 143, by more than 5% in 101, by at most 0.008 ms; faster by at most 0.117 ms
+m53.fresh, without it: 1004 requests; ms driver 16.7, end 18.1, made 17.7
+    end against driver: slower in 635, by more than 5% in 486, by at most 0.036 ms; faster by at most 0.015 ms
+    made against driver: slower in 807, by more than 5% in 569, by at most 0.015 ms; faster by at most 0.013 ms
+m53.wide, all: 2000 requests; ms driver 15.4, end 17.4, made 12.0
+    end against driver: slower in 1624, by more than 5% in 1423, by at most 0.041 ms; faster by at most 0.005 ms
+    made against driver: slower in 886, by more than 5% in 506, by at most 0.008 ms; faster by at most 0.063 ms
+m53.wide, with the reply: 804 requests; ms driver 5.2, end 6.1, made 1.5
+    end against driver: slower in 675, by more than 5% in 611, by at most 0.030 ms; faster by at most 0.004 ms
+    made against driver: slower in 77, by more than 5% in 43, by at most 0.008 ms; faster by at most 0.063 ms
+m53.wide, without it: 1196 requests; ms driver 10.2, end 11.4, made 10.5
+    end against driver: slower in 949, by more than 5% in 812, by at most 0.041 ms; faster by at most 0.005 ms
+    made against driver: slower in 809, by more than 5% in 463, by at most 0.006 ms; faster by at most 0.004 ms
+m52.held, all: 2000 requests; ms driver 799.7, end 794.6, made 455.2, cleaned 587.7
+    end against driver: slower in 554, by more than 5% in 249, by at most 0.849 ms; faster by at most 0.737 ms
+    made against driver: slower in 458, by more than 5% in 259, by at most 0.415 ms; faster by at most 4.803 ms
+    cleaned against driver: slower in 731, by more than 5% in 496, by at most 1.122 ms; faster by at most 3.694 ms
+m52.held, with the reply: 1024 requests; ms driver 490.3, end 487.5, made 135.2, cleaned 263.4
+    end against driver: slower in 306, by more than 5% in 126, by at most 0.490 ms; faster by at most 0.737 ms
+    made against driver: slower in 17, by more than 5% in 8, by at most 0.084 ms; faster by at most 4.803 ms
+    cleaned against driver: slower in 137, by more than 5% in 79, by at most 0.593 ms; faster by at most 3.694 ms
+m52.held, without it: 976 requests; ms driver 309.4, end 307.1, made 319.9, cleaned 324.2
+    end against driver: slower in 248, by more than 5% in 123, by at most 0.849 ms; faster by at most 0.433 ms
+    made against driver: slower in 441, by more than 5% in 251, by at most 0.415 ms; faster by at most 0.239 ms
+    cleaned against driver: slower in 594, by more than 5% in 417, by at most 1.122 ms; faster by at most 0.511 ms
+m53.held, all: 2000 requests; ms driver 19.9, end 21.2, made 14.0
+    end against driver: slower in 1091, by more than 5% in 876, by at most 0.087 ms; faster by at most 0.008 ms
+    made against driver: slower in 777, by more than 5% in 442, by at most 0.006 ms; faster by at most 0.151 ms
+m53.held, with the reply: 1001 requests; ms driver 9.8, end 10.8, made 3.7
+    end against driver: slower in 609, by more than 5% in 504, by at most 0.087 ms; faster by at most 0.008 ms
+    made against driver: slower in 119, by more than 5% in 70, by at most 0.004 ms; faster by at most 0.151 ms
+m53.held, without it: 999 requests; ms driver 10.1, end 10.4, made 10.4
+    end against driver: slower in 482, by more than 5% in 372, by at most 0.016 ms; faster by at most 0.005 ms
+    made against driver: slower in 658, by more than 5% in 372, by at most 0.006 ms; faster by at most 0.003 ms

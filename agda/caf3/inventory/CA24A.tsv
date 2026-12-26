@@ -1,0 +1,11 @@
+# Step CA24A. ../gate.py explains the kinds.
+driver	ca24a/Main.agda	--cubical-compatible	CA24A.Program as a program; what ca24a/run.py compares, counts and times
+library	ca24a/ca24a.agda-lib	name: cleap-agda-ca24a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24A/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA24A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24A/Declining.agda	--safe --cubical-compatible
+core-root	clients/CA24A/Right.agda	--safe --cubical-compatible
+support-root	clients/CA24A/Program.agda	--safe --cubical-compatible	reads a number, a credit and events, and prints what the guarded client shows and is charged; what ca24a/run.py compares, counts and times when compiled
+refused	test/refused/CA24A/DeclinedIsInvalid.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24A/SessionLost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24A/StaleNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

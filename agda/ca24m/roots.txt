@@ -1,0 +1,3 @@
+clients/CA24M/Settle.agda
+clients/CA24M/Right.agda
+clients/CA24M/Controls.agda

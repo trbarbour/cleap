@@ -1,0 +1,1 @@
+step M94: when a failed search for an order can be used again after step M78's cleaning: for the same cleaned rows always, for more rows only with a weaker cleaner or one hidden unknown

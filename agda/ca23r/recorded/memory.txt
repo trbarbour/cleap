@@ -1,0 +1,10 @@
+request | resident MiB, default flags | live MB, sampled | collections in that run
+flcns 40 200 1 | 28.4 | 12.59 | 94
+glcns 40 200 1 | 17.5 | 5.69 | 137
+plcns 40 200 1 | 11.8 | 0.32 | 359
+slcns 40 200 1 | 11.8 | 0.42 | 378
+olcns 40 200 1 | 11.8 | 0.42 | 378
+elcns 40 200 1 | 11.8 | 0.42 | 378
+Olcns 40 200 1 | 11.8 | 0.40 | 379
+Elcns 40 200 1 | 11.8 | 0.38 | 379
+Tlcns 40 200 1 | 11.8 | 0.70 | 385

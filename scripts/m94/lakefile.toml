@@ -1,0 +1,16 @@
+# Step M94 (doc/TASK-LEAN-AFTER-811.md): failed searches used again in a stream of rows, outside the build. `run.sh` says how to use it.
+name = "M94Measure"
+defaultTargets = ["m94"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m94"
+root = "Measure"
