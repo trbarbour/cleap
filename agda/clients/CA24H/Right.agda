@@ -201,7 +201,7 @@ direct-right t b c m = both-parts (result t b c m) (answers-right t b c m) (stat
   both-parts (outcome _ _) refl refl = refl
 
 ------------------------------------------------------------------------
--- The one fuel with a partial list, for a target above 0
+-- The only fuel that can give a proper part of the answers, for a target above 0
 
 module _ (r b c m : Nat) where
   private t = suc r

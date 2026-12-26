@@ -4,7 +4,7 @@
 
 ## 1. Answer
 
-**For `x + y = t` there is a partial list at exactly one fuel.** With `x` up to `b`, `y` up to `c` and `t > 0`:
+**For `x + y = t` a part of the answers can be there at one fuel only.** With `x` up to `b`, `y` up to `c` and `t > 0`:
 
 | Fuel `m` | Answers | Theorem in `Right` |
 | --- | --- | --- |
@@ -13,6 +13,8 @@
 | more | all of them | `above-it` |
 
 For `t = 0` the one pair needs `b + c`.
+
+**The middle row is a proper part only if there is a pair with a 0 and one without:** if `t ≥ 2`, both bounds are at least 1, and `t ≤ b` or `t ≤ c`. Otherwise no fuel gives a part. With `t = 1` or a bound of 0 every answer has a 0, so all of them are there at this fuel. With `t` above both bounds none has a 0, so none is there yet. This condition is an argument, compared with the 1,350 small queries of section 6, and not a theorem in Agda.
 
 **So "the two endpoints" are what a cut leaves at one single fuel, and only if both bounds reach the target.** At any other fuel the first and the last answer are the ends of the whole list, and they needn't have a 0.
 
@@ -105,7 +107,7 @@ All by `refl` in `Controls`.
 ## 6. How it was measured
 
 - **Correctness first.** 25,085 compiled requests agree with a model in Python that draws number by number and knows no rule: 1,350 small queries with every fuel up to one more than enough, and 43 larger ones, each for three engines and three demands. For the query with 1,000,001 answers the expected list is written down directly.
-- **The rule itself was looked for in the model's lists.** Of the small queries 34 have a part of their answers, all of them at the one fuel. 136 have all answers while the search is cut.
+- **The rule itself was looked for in the model's lists.** Of the small queries 34 have a part of their answers. These are the ones at the fuel `b + c + 1 - t` that meet the condition of section 1. 136 have all answers while the search is cut.
 - **Counts** come from a program of its own, built with `-O0 -fhpc`, one process for each request ([`recorded.txt`](../../agda/ca24h/recorded.txt)). No engine enters another one's functions.
 - **Times** come from GHC's runtime, with Agda's usual flags and `-rtsopts`: 39 requests, in the opposite order in every second round, each in a fresh process, after a warm-up round. Quick requests are repeated within one process, up to 3,000 times, and the start of the process isn't counted. Every output is compared. The limits were 60 s and 4 GB of heap, and none was reached. One check of another branch was in memory and stopped meanwhile. Nothing else ran.
 - **Live data** are the most that a full collection found, one after each 256 kB of allocation, apart from the times ([`memory.txt`](../../agda/ca24h/memory.txt)).

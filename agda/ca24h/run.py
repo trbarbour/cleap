@@ -162,6 +162,8 @@ def compared(programs: Programs) -> list[str]:
     partial = [q for q in SMALL if 0 < len(solved(q)[1]) < len(solved(Query(q.t, q.b, q.c, q.b + q.c))[1])]
     if any(q.fuel != q.b + q.c - q.t + 1 for q in partial):
         fail("a partial list at another fuel")
+    if partial != [q for q in SMALL if q.t >= 2 and min(q.b, q.c) >= 1 and q.t <= max(q.b, q.c) and q.fuel == q.b + q.c - q.t + 1]:
+        fail("the condition for a partial list is wrong")
     early = sum(solved(q)[0] == "cut" and solved(q)[1] == solved(Query(q.t, q.b, q.c, q.b + q.c))[1] != [] for q in SMALL)
     lines = [f"compared: {len(SMALL)} small queries and {len(LARGE)} larger ones, each with three engines and three demands, and one with 1,000,001 answers; {len(work)} requests",
              f"  of the small ones {len(partial)} have a part of their answers, all at the fuel b + c - t + 1; {early} have all of them before the search has ended"]
