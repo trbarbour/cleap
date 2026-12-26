@@ -10,7 +10,7 @@ import Cleap.Bridge.M48Tests
 /-!
 # Cleap.Bridge.M48ConfirmTests: `#logic_neg_confirm` with a supplied derivation (step M48, adopted)
 
-doc/REVIEW-LEAN-AFTER-726.md; doc/reports/REPORT-M48.md, section 9. A derivation may divide a row and round, which no certificate of the tables can. **The command takes it
+doc/REVIEW-LEAN-AFTER-726.md; doc/reports/REPORT-M48.md, section 9. A derivation may use exact integer bound tightening (doc/DECISION-M48.md), which no certificate of the tables can. **The command takes it
 under the table's present entries**: `guardsClash` for evidence about the guards, `valueClash` for evidence with the equation of the requested value. Lines, rows and
 unknowns are counted from 0.
 -/
@@ -164,7 +164,7 @@ Other evidence may exist
 
 /-! ## Wrong evidence, with the first wrong line -/
 
-/- A constant that is rounded down. -/
+/- A bound that isn't tightened the right way: `2c - 2b ≤ 3` says `c - b ≤ 1`, and the line says `c - b ≤ 0`. -/
 /--
 error: #logic_neg_confirm: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -1
 Other evidence may exist

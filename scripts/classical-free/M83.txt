@@ -1,0 +1,2 @@
+# Step M83 (doc/TASK-LEAN-AFTER-754.md): step M63's search with checks before both kinds of sum, an experiment.
+Cleap/Bridge/M83Sums.lean
