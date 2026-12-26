@@ -13,5 +13,6 @@ support-root	clients/Saved/Program.agda	--safe --cubical-compatible	saves and op
 refused	test/refused/Saved/BareNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/Saved/ForAnotherQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/Saved/HiddenCode.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/Saved/NotSolved.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
 refused	test/refused/Saved/OtherPrint.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/Saved/SameNumbers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

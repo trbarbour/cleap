@@ -51,7 +51,7 @@ An opened text still has to make its transitions again. `allow w` makes at most 
 
 By hand (`Controls`): each kind of refusal with a text that is right in all other parts, also with a right check number; malformed texts; a place in range that isn't the client's, which is opened; one past the end; moves between the stores, twice in a row and in the middle of a check.
 
-**Five refused files:** the print of another tree, a running search stored for another query, a bare number, a program with hidden code, and two queries with the same numbers.
+**Six refused files:** the print of another tree, a running search stored for another query, a bare number, a program with hidden code, a program with a part that isn't solved yet, and two queries with the same numbers.
 
 ## 5. Compiled
 

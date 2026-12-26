@@ -6,6 +6,11 @@
 module Saved.Controls where
 
 open import Kics.Base
+open import Agda.Builtin.Bool using (Bool; false)
+open import Agda.Builtin.Char using (Char)
+open import Agda.Builtin.Float using (Float)
+open import Agda.Builtin.Nat using () renaming (_==_ to _==ᴺ_)
+open import Agda.Builtin.Word using (Word64; primWord64FromNat)
 open import Kics.Runtime hiding (run)
 open import CA11J.Rounds using (_answers-within_)
 open import CA11J.RoundsCounted using (counting-version)
@@ -58,6 +63,29 @@ small = record { Query = Small ; Answer = Nat ; numbers = small-numbers ; query 
 mine twins : Owner
 mine  = owner-of small the-deep
 twins = owner-of small the-twin
+
+-- Each kind of literal counts by its value. Agda has no way to write a word but this one,
+-- so the case of the macro for a word literal isn't reached here.
+ratio other-ratio zero-ratio minus-zero : ⊤ → Float
+ratio _       = 1.0
+other-ratio _ = 2.0
+zero-ratio _  = 0.0
+minus-zero _  = -0.0
+word other-word : ⊤ → Word64
+word _       = primWord64FromNat 1
+other-word _ = primWord64FromNat 2
+letter other-letter : ⊤ → Char
+letter _       = 'a'
+other-letter _ = 'b'
+
+same-print : {F G F′ G′ : Set} {f : F} {g : G} {f′ : F′} {g′ : G′} → Print f g → Print f′ g′ → Bool
+same-print a b = number-of-print a ==ᴺ number-of-print b
+
+literals-count : (same-print {f = ratio} {ratio} {ratio} {other-ratio} print-it print-it ≡ false)
+               × ((same-print {f = ratio} {zero-ratio} {ratio} {minus-zero} print-it print-it ≡ false)
+               × ((same-print {f = ratio} {word} {ratio} {other-word} print-it print-it ≡ false)
+               × (same-print {f = ratio} {letter} {ratio} {other-letter} print-it print-it ≡ false)))
+literals-count = refl , (refl , (refl , refl))
 
 -- A text with these numbers and the right check number.
 text : List Nat → List Symbol
