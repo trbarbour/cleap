@@ -1,0 +1,2 @@
+# Step M71 (doc/TASK-LEAN-AFTER-726.md): a client of the hidden numbers that are put back, the experiment and its proofs.
+Cleap/Bridge/M71Client.lean
