@@ -1,5 +1,7 @@
 # CLeaP work streams
 
+**Current Agda dispatch** · [CA24 and CAF11](TASK-AGDA-CA24.md#dispatch) supersede the CA22 and CA23 start lists below. Use the [review](REVIEW-AGDA-CA23.md) and [current checkpoint](HANDOVER-AGDA.md#current-checkpoint-after-ca23). Fifteen studies start independently on #863. Release [five more](TASK-AGDA-CA24.md#after-landing) only on their named landings.
+
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
