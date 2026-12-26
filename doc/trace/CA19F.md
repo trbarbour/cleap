@@ -47,3 +47,15 @@ Source: `doc/TASK-AGDA-CA19.md`, CA19F (PR 653). Starting commit `c353322ba229bb
 ## Left open
 
 Keys of the numbers that are read, only. A certificate for the source of a new query. Other shapes of tests. Time and memory.
+
+## Later: the faster route behind the interface (26 December)
+
+Tim adopted step CA24P's migration (PR 911, `agda/ca24p/migration.patch`), with CA19F's own keys for the solver. The shorter list of keys isn't part of it.
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| CA23Q's route for the user of a package | `Client`, with the names and types of `Package` | `ClientRight.same-quick`, `same-outcome`: the values are those of `Package`, for every offer |
+| The theorems for the user stay | `ClientRight.answers-right`, `told-right`, `outcome-right` | The names and types of `Right`; `Controls` uses them, and none of its cases changed |
+| The later steps stay as they are | `Package` keeps its functions | Every module of CA20F to CA24P passes unchanged |
+
+`Client` and `ClientRight` are in the verified core, without builtins beyond the list. `Client` imports `CA24P.Package`, so that module is no longer only a study. `run.py migrate` of CA24P now says where to run it.

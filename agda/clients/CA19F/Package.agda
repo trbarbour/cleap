@@ -5,6 +5,8 @@
 -- term is `e`, and its lifted program is `f` for every supply and all lifted arguments. An
 -- `Offer` is a package, or the reason why there is none. The user runs either. Only a
 -- package gives hints, and the ordinary search is always the reference.
+--
+-- A user imports CA19F.Client, whose functions give the same values faster (step CA24P).
 module CA19F.Package where
 
 open import Kics.Base

@@ -3,4 +3,6 @@ clients/CA19F/Package.agda
 clients/CA19F/Right.agda
 clients/CA19F/HandOver.agda
 clients/CA19F/Queries.agda
+clients/CA19F/Client.agda
+clients/CA19F/ClientRight.agda
 clients/CA19F/Controls.agda
