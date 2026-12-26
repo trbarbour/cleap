@@ -37,9 +37,13 @@ ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=Tru
 EXCLUDED = ('.lake/', 'scripts/', '.git/')
 # A change to one of these rebuilds every module.
 CONFIG_FILES = ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json', 'lists/lakefile.lean')
-# Two modules that the build writes (step I43) and no tree holds: what the audit job imports, and the registration fixtures.
+# Three modules that the build writes (step I43) and no tree holds: the inventory's examples, what the audit job imports, and
+# the registration fixtures.
+EXAMPLES = 'Audit.InventoryExamples'
 AUDIT_IMPORTS = 'Cleap.Bridge.AuditAllImports'
 E5_FIXTURES = 'Cleap.Bridge.E5Fixtures'
+WRITER = 'Audit.InventoryMain'
+ENTRY = re.compile(r'Audit/examples/[^/]+\.entry')
 DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*'
                   r'(?:def|theorem|abbrev|structure|inductive|instance|elab|syntax|macro|register_option|initialize|class)\s+'
                   r'(?:\(name := ([^)]+)\)\s*)?("[^"]*"|[^\s:({\[]+)')
@@ -51,6 +55,20 @@ def git(*args):
 
 def module_of(path):
     return path[:-5].replace('/', '.')
+
+
+def modules_touched(paths):
+    """The modules whose text a change of `paths` may change: the Lean files themselves, and those that the build writes from
+    the paths. An entry's reason alone leaves the audit's imports as they were; the paths can't tell, and this is an upper bound."""
+    out = set()
+    for p in paths:
+        if p.endswith('.lean') and not p.startswith(EXCLUDED):
+            out.add(module_of(p))
+            if module_of(p).startswith(E5_FIXTURES + '.'):      # one that is gone has no edge of its own
+                out.add(E5_FIXTURES)
+        elif ENTRY.fullmatch(p):
+            out |= {EXAMPLES, AUDIT_IMPORTS}
+    return out
 
 
 class Blobs:
@@ -141,6 +159,7 @@ def add_written_modules(rev, rev_edges):
     for m in list(rev_edges):
         if m.startswith(E5_FIXTURES + '.'):
             rev_edges[m].add(E5_FIXTURES)
+    rev_edges['Audit.Library'].add(EXAMPLES)
     text = read(rev, 'Audit/Inventory.lean')
     # What imports the audit isn't audited: `aboveAudit`, `auditJobs` and the list itself.
     skip = closure(rev_edges, [AUDIT_IMPORTS]) | hand_list(text, 'fixtureModules') | hand_list(text, 'separateModules')
@@ -157,8 +176,8 @@ def graph(rev):
         BLOBS = BLOBS or Blobs()
         items = list(tree(rev).items())
     mods = {module_of(p) for p, _ in items}
-    # In a tree from before step I43 the two are files like any other.
-    written = {E5_FIXTURES, AUDIT_IMPORTS} - mods if 'Audit.InventoryAll' in mods else set()
+    # In a tree from before step I43 the three are files like any other.
+    written = {EXAMPLES, E5_FIXTURES, AUDIT_IMPORTS} - mods if 'Audit.InventoryAll' in mods else set()
     mods |= written
     rev_edges = {m: set() for m in mods}
     for p, oid in items:
@@ -187,6 +206,15 @@ def closure(rev_edges, start):
         seen.add(m)
         todo.extend(rev_edges[m] - seen)
     return seen
+
+
+def rebuilt(rev_edges, start):
+    """The rebuild set of `start`. When the program that writes the three modules is in it, their texts may change too. No
+    module depends on that program by an import, so this isn't in the graph, where import-bounds.py would report it."""
+    out = closure(rev_edges, start)
+    if WRITER in out and 'Audit.InventoryAll' in rev_edges:      # a tree from before the step has them as files
+        out |= closure(rev_edges, [EXAMPLES, AUDIT_IMPORTS, E5_FIXTURES])
+    return out
 
 
 def decl_at(lines, k):
@@ -288,7 +316,7 @@ def main():
         if any(p in CONFIG_FILES for p in args.touch):
             print(f'{len(after_g)} of {len(after_g)} modules (build configuration)')
             return
-        s = closure(after_g, [module_of(p) for p in args.touch if p.endswith('.lean')])
+        s = rebuilt(after_g, modules_touched(args.touch))
         print(f'{len(s)} of {len(after_g)} modules')
         for m in sorted(s):
             print(' ', m)
@@ -306,21 +334,20 @@ def main():
             rows.append((h, len(g), len(g), 'build configuration'))
             details.append((g, None))
             continue
-        lean = [p for p in files if p.endswith('.lean') and not p.startswith(EXCLUDED)]
+        lean = modules_touched(files)
         if not lean:
             continue
         g = graph(h)
-        before = closure(g, [module_of(p) for p in lean])
+        before = rebuilt(g, lean)
         g2 = transformed(g, checks_importers, later_mods)
         start = set()
-        for p in lean:
-            m = module_of(p)
+        for m in lean:
             if m == 'Cleap.Meta.Audit' and 'Cleap.Meta.AuditChecks' in g2:
                 start |= audit_targets(parent, h, args.after)
             else:
                 start.add(m)
-        after = closure(g2, start)
-        rows.append((h, len(before), len(after), ' '.join(sorted(module_of(p) for p in lean))[:100]))
+        after = rebuilt(g2, start)
+        rows.append((h, len(before), len(after), ' '.join(sorted(lean))[:100]))
         details.append((g2, start))
     print(f'{"landing":10} {"before":>6} {"after":>6}  touched')
     for h, b, a, t in rows:
@@ -338,11 +365,11 @@ def marginal(details, top):
     """For each touched module: how many landings of at least 250 modules (after) drop below 250 if
     that module alone stopped propagating (it rebuilds, its importers don't on its account); and the
     best pair. A change to the build configuration is never counted as dropping."""
-    big = [(g, st) for g, st in details if st is not None and len(closure(g, st)) >= 250]
+    big = [(g, st) for g, st in details if st is not None and len(rebuilt(g, st)) >= 250]
     cands = sorted({m for _, st in big for m in st})
 
     def size(g, st, cut):
-        return len(closure(g, [m for m in st if m not in cut]) | (set(st) & cut))
+        return len(rebuilt(g, [m for m in st if m not in cut]) | (set(st) & cut))
 
     single = []
     for m in cands:

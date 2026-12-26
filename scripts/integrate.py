@@ -1688,7 +1688,8 @@ def git(*args: str, env: dict[str, str] | None = None, cwd: str | None = None) -
 
 def rebuild_set(rev: str, files: frozenset[str]) -> frozenset[str]:
     """Step I9's rebuild set of touching `files`, on the import graph of `rev`."""
-    paths = sorted(p for p in files if module_of(p) is not None)
+    # The build writes modules from the entry files (step I43).
+    paths = sorted(p for p in files if module_of(p) is not None or p.startswith("Audit/examples/"))
     if not paths:
         return frozenset()
     out = subprocess.run([sys.executable, str(Path(__file__).with_name("rebuild-sets.py")), "--after", rev,
