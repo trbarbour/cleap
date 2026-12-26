@@ -1,0 +1,284 @@
+
+== client, answers: both answer: 123; only M30: 25; only today, not eligible: 56; neither, not eligible: 12
+  both say yes to any result: 41; another result: 3; the same with other numbers: 7; today's shows no numbers: 17
+    Bridge.M11Client.three(100, 40) any: today 80, shared [40, 40, 20]; M30 60, numbers [20, 40, 40]
+    Bridge.M8Client.sharedTwice(3, 2) any: today 3, shared [2, 2, 1]; M30 2, numbers [1, 2, 1]
+    Bridge.M9Client.under(5, 9) any: today 5, shared [5, 5, 0]; M30 9, numbers [9, 9, 9]
+  both say yes to a value: 10; another result: 0; the same with other numbers: 2; today's shows no numbers: 0
+  both say no, today by: rule valueGuard: 21, rule guardsClash: 16, rule letFree: 15, rule outsideImage: 8, guards: 7, rule parity: 2, rule valueClash: 2, rule guardAtom: 1
+  with choices: {('not eligible', 'open'): 2, ('not eligible', 'yes'): 9, ('not eligible', 'no'): 9}
+  own checker or hints: [('Bridge.A4Tests.threeH(0) any', 'eligible', 'no', 'no'), ('Bridge.A5Tests.badHint(0) any', 'eligible', 'open', 'no'), ('Bridge.M13Client.round3H() any', 'eligible', 'no', 'no'), ('Bridge.M13Client.round3H() 5', 'not eligible', 'no', 'open'), ('Bridge.R1Tests.qt6((0, 7)) (0, 7)', 'not eligible', 'open', 'open'), ('Bridge.R1Tests.qt6((2, 7)) (2, 8)', 'not eligible', 'open', 'open'), ('Bridge.R1Tests.qt7((2, 7)) (2, 8)', 'not eligible', 'open', 'open')]
+  not eligible, and M30 would answer: [('Bridge.M11Client.three(3, 1) 2', 'yes', 'yes'), ('Bridge.M12Client.crowded(30) 1', 'yes', 'yes'), ('Bridge.M13Client.round3H() 5', 'no', 'no'), ('Bridge.M5Client.sum2(2) 4', 'yes', 'yes'), ('Bridge.M6Client.capped(2, 4) 4', 'yes', 'yes'), ('Bridge.M6Client.parity(10) 3', 'no', 'no'), ('Bridge.M7Client.twiceBeside(1) 4', 'yes', 'yes'), ('Bridge.M7Client.climb(0) 3', 'no', 'no')]
+
+== narrow, answers: both answer: 2811; only M30: 34; only today, eligible: 151; neither, eligible: 4
+  both say yes to any result: 696; another result: 192; the same with other numbers: 66; today's shows no numbers: 20
+  both say yes to a value: 1129; another result: 0; the same with other numbers: 290; today's shows no numbers: 0
+  both say no, today by: rule guardsClash: 717, rule valueClash: 233, guards: 36
+
+== wide, answers: both answer: 446; only M30: 324; only today, eligible: 169; neither, eligible: 61
+  both say yes to any result: 47; another result: 24; the same with other numbers: 11; today's shows no numbers: 0
+  both say yes to a value: 41; another result: 0; the same with other numbers: 31; today's shows no numbers: 0
+  both say no, today by: guards: 162, rule guardsClash: 148, rule valueClash: 48
+
+== equalities, answers: both answer: 1779; only M30: 180; only today, eligible: 24; neither, eligible: 17
+  both say yes to any result: 77; another result: 19; the same with other numbers: 5; today's shows no numbers: 0
+  both say yes to a value: 41; another result: 0; the same with other numbers: 11; today's shows no numbers: 0
+  both say no, today by: rule guardsClash: 1386, guards: 167, rule valueClash: 108
+
+== neighbours, answers: both answer: 1458; only M30: 83; only today, eligible: 242; neither, eligible: 17
+  both say yes to any result: 711; another result: 188; the same with other numbers: 61; today's shows no numbers: 12
+  both say yes to a value: 747; another result: 0; the same with other numbers: 217; today's shows no numbers: 0
+  both say no, today by: 
+
+== permuted, answers: both answer: 1354; only M30: 246; only today, eligible: 146; neither, eligible: 54
+  both say yes to any result: 534; another result: 173; the same with other numbers: 64; today's shows no numbers: 18
+  both say yes to a value: 0; another result: 0; the same with other numbers: 0; today's shows no numbers: 0
+  both say no, today by: rule guardsClash: 646, guards: 174
+
+== warm, client: 216 requests, one process
+  both answer (123), milliseconds: median / 95% / most
+    today       112 / 1.05e+03 / 4.24e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    first       58.5 / 113 / 178         saved against today: median / 5% / least: 53.3 / 20.3 / 7.68
+    after       112 / 1.05e+03 / 4.24e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    late        112 / 1.05e+03 / 4.24e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  44.4 / 495 / 2.02e+03    saved against today: median / 5% / least: 69.1 / 42.3 / 28.7
+    after_fast  44.4 / 495 / 2.02e+03    saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 69.3 / 562 / 2.31e+03; kernel 43.8 / 491 / 1.93e+03; search in the interpreter 0.477 / 5.89 / 95.9
+    M30: eligible 22.4 / 35.9 / 60.6; rows 14.6 / 37.2 / 60.2; search 0.212 / 0.412 / 1.03; convert 0.037 / 0.051 / 0.058; kernel 20.9 / 41.2 / 69.3
+    M30 before the kernel: 38.3 / 72.1 / 113
+    M30 before the kernel, as a part of today: 32.6 / 49.3 / 58.5 %
+  only M30 (25), milliseconds: median / 95% / most
+    today       1.66e+03 / 9.51e+03 / 2.58e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    first       79.8 / 161 / 590         saved against today: median / 5% / least: 1.58e+03 / 152 / 13.5
+    after       1.08e+03 / 5.19e+03 / 1.45e+04 saved against today: median / 5% / least: 667 / 30.2 / -18.3
+    late        2.08e+03 / 9.6e+03 / 2.59e+04 saved against today: median / 5% / least: -79.8 / -161 / -590
+    today_fast  776 / 4.48e+03 / 1.19e+04 saved against today: median / 5% / least: 888 / 121 / 31.5
+    after_fast  106 / 602 / 650          saved against today: median / 5% / least: 667 / 30.2 / -18.3
+    today: read 910 / 5.1e+03 / 1.44e+04; kernel 754 / 4.4e+03 / 1.14e+04; search in the interpreter 10.4 / 196 / 568
+    M30: eligible 25.4 / 62.6 / 187; rows 22.2 / 53.5 / 199; search 0.333 / 0.646 / 0.663; convert 0.038 / 0.048 / 0.049; kernel 29.3 / 51.7 / 203
+    M30 before the kernel: 46.8 / 111 / 387
+    M30 before the kernel, as a part of today: 3.87 / 25.6 / 48.8 %
+  only today, not eligible (56), milliseconds: median / 95% / most
+    today       193 / 1.36e+03 / 8.1e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    first       211 / 1.47e+03 / 1.06e+04 saved against today: median / 5% / least: -23.3 / -113 / -2.46e+03
+    after       193 / 1.36e+03 / 8.1e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    late        193 / 1.36e+03 / 8.1e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  73 / 642 / 3.83e+03      saved against today: median / 5% / least: 121 / 57.8 / 24.8
+    after_fast  73 / 642 / 3.83e+03      saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 121 / 743 / 4.37e+03; kernel 72.2 / 639 / 3.73e+03; search in the interpreter 0.692 / 8.34 / 102
+    M30: eligible 33 / 44.9 / 65.8; rows -; search -; convert -; kernel -
+    M30 before the kernel: 33 / 44.9 / 65.8
+    M30 before the kernel, as a part of today: 13.8 / 34.3 / 44.2 %
+  neither, not eligible (12), milliseconds: median / 95% / most
+    today       43.4 / 1.09e+03 / 1.09e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    first       57.6 / 1.08e+03 / 1.08e+03 saved against today: median / 5% / least: -2.71 / -144 / -144
+    after       48 / 1.13e+03 / 1.13e+03 saved against today: median / 5% / least: -4.69 / -39.2 / -39.2
+    late        48 / 1.13e+03 / 1.13e+03 saved against today: median / 5% / least: -4.69 / -39.2 / -39.2
+    today_fast  18 / 510 / 510           saved against today: median / 5% / least: 25.4 / 0.914 / 0.914
+    after_fast  22.7 / 549 / 549         saved against today: median / 5% / least: -4.69 / -39.2 / -39.2
+    today: read 25.7 / 584 / 584; kernel 17.7 / 503 / 503; search in the interpreter 0.361 / 6.9 / 6.9
+    M30: eligible 4.69 / 39.2 / 39.2; rows -; search -; convert -; kernel -
+    M30 before the kernel: 4.69 / 39.2 / 39.2
+    M30 before the kernel, as a part of today: 11 / 46.3 / 46.3 %
+  with choices (20), milliseconds: median / 95% / most
+    today       411 / 933 / 1.36e+03     saved against today: median / 5% / least: 0 / 0 / 0
+    first       429 / 937 / 1.47e+03     saved against today: median / 5% / least: -6.73 / -113 / -144
+    after       411 / 933 / 1.36e+03     saved against today: median / 5% / least: 0 / -13.1 / -13.6
+    late        411 / 933 / 1.36e+03     saved against today: median / 5% / least: 0 / -13.1 / -13.6
+    today_fast  154 / 395 / 642          saved against today: median / 5% / least: 261 / 119 / 109
+    after_fast  154 / 395 / 642          saved against today: median / 5% / least: 0 / -13.1 / -13.6
+    today: read 262 / 563 / 721; kernel 153 / 393 / 639; search in the interpreter 0.92 / 3.18 / 3.58
+    M30: eligible 13.3 / 23.9 / 24.5; rows -; search -; convert -; kernel -
+    M30 before the kernel: 13.3 / 23.9 / 24.5
+    M30 before the kernel, as a part of today: 3.4 / 7.37 / 9.11 %
+  own checker or hints (7), milliseconds: median / 95% / most
+    today       143 / 8.1e+03 / 8.1e+03  saved against today: median / 5% / least: 0 / 0 / 0
+    first       55.9 / 1.06e+04 / 1.06e+04 saved against today: median / 5% / least: -0.435 / -2.46e+03 / -2.46e+03
+    after       143 / 8.1e+03 / 8.1e+03  saved against today: median / 5% / least: 0 / -4.76 / -4.76
+    late        143 / 8.1e+03 / 8.1e+03  saved against today: median / 5% / least: -4.36 / -59.9 / -59.9
+    today_fast  59.1 / 3.83e+03 / 3.83e+03 saved against today: median / 5% / least: 83.6 / 22.8 / 22.8
+    after_fast  59.1 / 3.83e+03 / 3.83e+03 saved against today: median / 5% / least: 0 / -4.76 / -4.76
+    today: read 85 / 4.37e+03 / 4.37e+03; kernel 57.7 / 3.73e+03 / 3.73e+03; search in the interpreter 1.35 / 102 / 102
+    M30: eligible 14.8 / 44.1 / 44.1; rows 16.9 / 17.9 / 17.9; search 0.289 / 0.312 / 0.312; convert 0.032 / 0.049 / 0.049; kernel 18.5 / 21.8 / 21.8
+    M30 before the kernel: 27.7 / 44.1 / 44.1
+    M30 before the kernel, as a part of today: 11.2 / 19.4 / 19.4 %
+  `after` run whole against its sum, percent of the sum, median / 95% / most: 99.4 / 110 / 130; the least 62
+  `#logic_neg_show` itself on 216 of them, milliseconds
+    both answer (123): 196 / 1.55e+03 / 7.65e+03; as a multiple of `today`: 1.53 / 2.29 / 2.92; `first`: 58.5 / 113 / 178
+    only M30 (25): 2.66e+03 / 1.57e+04 / 2.18e+04; as a multiple of `today`: 1.19 / 2.28 / 2.33; `first`: 79.8 / 161 / 590
+    only today, not eligible (56): 353 / 1.57e+03 / 8.45e+03; as a multiple of `today`: 1.68 / 2.15 / 2.35; `first`: 211 / 1.47e+03 / 1.06e+04
+    neither, not eligible (12): 103 / 1.34e+03 / 1.34e+03; as a multiple of `today`: 2.35 / 18.4 / 18.4; `first`: 57.6 / 1.08e+03 / 1.08e+03
+
+== cold, the sample: 171 requests
+  stopped after 120 s, `today`: 1, by class {'both answer': 1}: ['equalities:86() 0']
+  stopped after 120 s, `first`: 0, by class {}: []
+  the recursion depth of `#logic_neg_show` isn't enough, `today`: 18, by class {'neither, eligible': 6, 'only M30': 12}: ['wide:42-near() 5', 'wide:116-rev() any', 'wide:116-rot() any', 'wide:50-rev() any', 'wide:50-rot() any', 'wide:8-unk() any', 'wide:116() 3', 'wide:116() any', 'wide:140() 3', 'wide:163() 3', 'wide:202() 3', 'wide:21() 3', 'wide:310() 3', 'wide:4() 3', 'wide:4() any', 'wide:50() any', 'wide:8() 3', 'wide:94() 3']
+  the recursion depth of `#logic_neg_show` isn't enough, `first`: 6, by class {'neither, eligible': 6}: ['wide:42-near() 5', 'wide:8-unk() any', 'wide:140() 3', 'wide:310() 3', 'wide:8() 3', 'wide:94() 3']
+  where `today` had no end and `first` had (13), `first` took, ms: 212 / 312 / 312
+  both answer (67, and 1 without an end), milliseconds: median / 95% / most
+    today       328 / 2.32e+03 / 1.2e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    first       124 / 247 / 295          saved against today: median / 5% / least: 197 / 42.6 / 12.4
+    after       328 / 2.32e+03 / 1.2e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    late        328 / 2.32e+03 / 1.2e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  120 / 1.19e+03 / 6.17e+03 saved against today: median / 5% / least: 222 / 48.5 / 40
+    after_fast  120 / 1.19e+03 / 6.17e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 223 / 1.1e+03 / 5.9e+03; kernel 117 / 1.11e+03 / 6.14e+03; search in the interpreter 2.62 / 27.7 / 321
+    M30: eligible 36.9 / 70 / 80; rows 41.2 / 118 / 122; search 0.924 / 11.8 / 41.7; convert 0.122 / 0.173 / 0.231; kernel 35.8 / 77 / 86.7
+    M30 before the kernel: 90.7 / 194 / 215
+    M30 before the kernel, as a part of today: 29.2 / 44.8 / 81.6 %
+  only M30 (35, and 12 without an end), milliseconds: median / 95% / most
+    today       2.43e+04 / 6.43e+04 / 1.03e+05 saved against today: median / 5% / least: 0 / 0 / 0
+    first       164 / 208 / 267          saved against today: median / 5% / least: 2.41e+04 / 2.14e+03 / 1.41e+03
+    after       1.38e+04 / 3.57e+04 / 5.97e+04 saved against today: median / 5% / least: 1.11e+04 / 969 / 627
+    late        2.44e+04 / 6.44e+04 / 1.03e+05 saved against today: median / 5% / least: -164 / -208 / -267
+    today_fast  1.2e+04 / 3e+04 / 4.48e+04 saved against today: median / 5% / least: 1.33e+04 / 1.14e+03 / 774
+    after_fast  568 / 1.95e+03 / 2.25e+03 saved against today: median / 5% / least: 1.11e+04 / 969 / 627
+    today: read 1.37e+04 / 3.55e+04 / 5.96e+04; kernel 1.12e+04 / 2.87e+04 / 4.34e+04; search in the interpreter 386 / 1.74e+03 / 1.99e+03
+    M30: eligible 39.1 / 73 / 78.3; rows 50.9 / 92.9 / 97; search 1.72 / 7.4 / 11.7; convert 0.125 / 2.86 / 2.9; kernel 55.6 / 95.6 / 101
+    M30 before the kernel: 98.7 / 143 / 165
+    M30 before the kernel, as a part of today: 0.43 / 2.24 / 2.95 %
+  only today, eligible (39), milliseconds: median / 95% / most
+    today       659 / 7.5e+03 / 5.41e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    first       707 / 7.52e+03 / 5.19e+04 saved against today: median / 5% / least: -32.6 / -109 / -131
+    after       659 / 7.5e+03 / 5.41e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    late        659 / 7.5e+03 / 5.41e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  250 / 3.68e+03 / 2.52e+04 saved against today: median / 5% / least: 402 / 88.8 / 86.2
+    after_fast  250 / 3.68e+03 / 2.52e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 419 / 4.11e+03 / 2.9e+04; kernel 234 / 3.38e+03 / 2.51e+04; search in the interpreter 9.53 / 92.3 / 299
+    M30: eligible 40.8 / 85.6 / 86.8; rows 75.2 / 124 / 129; search 10.8 / 38.8 / 56.5; convert -; kernel -
+    M30 before the kernel: 133 / 233 / 240
+    M30 before the kernel, as a part of today: 20.9 / 40.4 / 40.6 %
+  only today, not eligible (5), milliseconds: median / 95% / most
+    today       336 / 1.46e+03 / 1.46e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    first       344 / 1.43e+03 / 1.43e+03 saved against today: median / 5% / least: -6.06 / -19.7 / -19.7
+    after       336 / 1.46e+03 / 1.46e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    late        336 / 1.46e+03 / 1.46e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  149 / 693 / 693          saved against today: median / 5% / least: 187 / 59.5 / 59.5
+    after_fast  149 / 693 / 693          saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 189 / 778 / 778; kernel 146 / 683 / 683; search in the interpreter 4.03 / 9.27 / 9.27
+    M30: eligible 35.2 / 55.3 / 55.3; rows -; search -; convert -; kernel -
+    M30 before the kernel: 35.2 / 55.3 / 55.3
+    M30 before the kernel, as a part of today: 8.48 / 19.7 / 19.7 %
+  neither, eligible (3, and 6 without an end), milliseconds: median / 95% / most
+    today       1.8e+04 / 2.23e+04 / 2.23e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    first       1.86e+04 / 2.24e+04 / 2.24e+04 saved against today: median / 5% / least: -317 / -579 / -579
+    after       1.81e+04 / 2.24e+04 / 2.24e+04 saved against today: median / 5% / least: -92.5 / -99.4 / -99.4
+    late        1.81e+04 / 2.24e+04 / 2.24e+04 saved against today: median / 5% / least: -92.5 / -99.4 / -99.4
+    today_fast  9.01e+03 / 1.14e+04 / 1.14e+04 saved against today: median / 5% / least: 9e+03 / 7.04e+03 / 7.04e+03
+    after_fast  9.1e+03 / 1.15e+04 / 1.15e+04 saved against today: median / 5% / least: -92.5 / -99.4 / -99.4
+    today: read 9.75e+03 / 1.18e+04 / 1.18e+04; kernel 8.26e+03 / 1.05e+04 / 1.05e+04; search in the interpreter 750 / 926 / 926
+    M30: eligible 36 / 38 / 38; rows 35.7 / 54.8 / 54.8; search 2.69 / 26.7 / 26.7; convert -; kernel -
+    M30 before the kernel: 92.5 / 99.4 / 99.4
+    M30 before the kernel, as a part of today: 0.514 / 0.519 / 0.519 %
+  neither, not eligible (3), milliseconds: median / 95% / most
+    today       80.5 / 941 / 941         saved against today: median / 5% / least: 0 / 0 / 0
+    first       90.5 / 956 / 956         saved against today: median / 5% / least: -9.95 / -14.7 / -14.7
+    after       90 / 974 / 974           saved against today: median / 5% / least: -9.46 / -32.7 / -32.7
+    late        90 / 974 / 974           saved against today: median / 5% / least: -9.46 / -32.7 / -32.7
+    today_fast  36.3 / 461 / 461         saved against today: median / 5% / least: 44.2 / 1.55 / 1.55
+    after_fast  45.8 / 494 / 494         saved against today: median / 5% / least: -9.46 / -32.7 / -32.7
+    today: read 46.4 / 487 / 487; kernel 33.9 / 454 / 454; search in the interpreter 2.22 / 6.89 / 6.89
+    M30: eligible 9.46 / 32.7 / 32.7; rows -; search -; convert -; kernel -
+    M30 before the kernel: 9.46 / 32.7 / 32.7
+    M30 before the kernel, as a part of today: 11.8 / 32.5 / 32.5 %
+  whole process, seconds: none 1.17 / 1.47 / 3.34; today 1.86 / 39.6 / 109; first 1.39 / 2.6 / 54.7
+  peak memory beyond the empty process, MB: today 35.8 / 2.97e+03 / 7.64e+03; first 12.9 / 89.5 / 3.32e+03
+
+== cold, the draw: 180 requests
+  stopped after 120 s, `today`: 3, by class {'both answer': 3}: ['wide:180() 3', 'wide:242() 3', 'wide:298() any']
+  stopped after 120 s, `first`: 0, by class {}: []
+  the recursion depth of `#logic_neg_show` isn't enough, `today`: 19, by class {'both answer': 2, 'only M30': 16, 'neither, eligible': 1}: ['wide:13() any', 'wide:157() any', 'wide:188() any', 'wide:19() 3', 'wide:19() any', 'wide:246() 3', 'wide:287() 3', 'wide:304() any', 'wide:312() any', 'wide:324() any', 'wide:329() any', 'wide:340() 3', 'wide:371() any', 'wide:429() any', 'wide:464() any', 'wide:468() any', 'wide:484() 3', 'wide:498() any', 'wide:52() any']
+  the recursion depth of `#logic_neg_show` isn't enough, `first`: 1, by class {'neither, eligible': 1}: ['wide:484() 3']
+  where `today` had no end and `first` had (21), `first` took, ms: 220 / 313 / 331
+  both answer (133, and 5 without an end), milliseconds: median / 95% / most
+    today       186 / 3.64e+03 / 2.34e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    first       74.9 / 202 / 258         saved against today: median / 5% / least: 97.8 / 35.4 / 21.5
+    after       186 / 3.64e+03 / 2.34e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    late        186 / 3.64e+03 / 2.34e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  70.7 / 1.64e+03 / 1.13e+04 saved against today: median / 5% / least: 117 / 58.4 / 42.7
+    after_fast  70.7 / 1.64e+03 / 1.13e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 118 / 2.02e+03 / 1.28e+04; kernel 68 / 1.62e+03 / 1.07e+04; search in the interpreter 1.57 / 80.4 / 598
+    M30: eligible 29.3 / 68.6 / 82.4; rows 25.3 / 85.4 / 113; search 0.877 / 1.56 / 4.69; convert 0.104 / 0.212 / 3.77; kernel 21.6 / 45.9 / 89.7
+    M30 before the kernel: 53.6 / 153 / 192
+    M30 before the kernel, as a part of today: 29.5 / 58 / 67.9 %
+  only M30 (14, and 16 without an end), milliseconds: median / 95% / most
+    today       3.23e+04 / 7.5e+04 / 7.5e+04 saved against today: median / 5% / least: 0 / 0 / 0
+    first       148 / 263 / 263          saved against today: median / 5% / least: 3.22e+04 / 4.84e+03 / 4.84e+03
+    after       1.8e+04 / 4.46e+04 / 4.46e+04 saved against today: median / 5% / least: 1.43e+04 / 2.17e+03 / 2.17e+03
+    late        3.25e+04 / 7.5e+04 / 7.5e+04 saved against today: median / 5% / least: -148 / -263 / -263
+    today_fast  1.55e+04 / 3.31e+04 / 3.31e+04 saved against today: median / 5% / least: 1.69e+04 / 2.65e+03 / 2.65e+03
+    after_fast  999 / 2.06e+03 / 2.06e+03 saved against today: median / 5% / least: 1.43e+04 / 2.17e+03 / 2.17e+03
+    today: read 1.79e+04 / 4.45e+04 / 4.45e+04; kernel 1.45e+04 / 3.18e+04 / 3.18e+04; search in the interpreter 859 / 1.9e+03 / 1.9e+03
+    M30: eligible 41.9 / 115 / 115; rows 54.6 / 97.5 / 97.5; search 1.3 / 3.37 / 3.37; convert 0.119 / 4.38 / 4.38; kernel 41.8 / 100 / 100
+    M30 before the kernel: 98.6 / 214 / 214
+    M30 before the kernel, as a part of today: 0.358 / 1.52 / 1.52 %
+  only today, eligible (11), milliseconds: median / 95% / most
+    today       514 / 3.61e+03 / 3.61e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    first       542 / 5.6e+03 / 5.6e+03  saved against today: median / 5% / least: -28 / -1.99e+03 / -1.99e+03
+    after       514 / 3.61e+03 / 3.61e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    late        514 / 3.61e+03 / 3.61e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    today_fast  187 / 1.88e+03 / 1.88e+03 saved against today: median / 5% / least: 336 / 111 / 111
+    after_fast  187 / 1.88e+03 / 1.88e+03 saved against today: median / 5% / least: 0 / 0 / 0
+    today: read 342 / 2.13e+03 / 2.13e+03; kernel 182 / 1.48e+03 / 1.48e+03; search in the interpreter 5.85 / 401 / 401
+    M30: eligible 48.2 / 62.1 / 62.1; rows 69.9 / 147 / 147; search 9.31 / 25.4 / 25.4; convert -; kernel -
+    M30 before the kernel: 136 / 216 / 216
+    M30 before the kernel, as a part of today: 21.6 / 30.2 / 30.2 %
+  whole process, seconds: none 1.03 / 1.44 / 6.79; today 1.27 / 35 / 80; first 1.11 / 2.4 / 8.29
+  peak memory beyond the empty process, MB: today 20.7 / 2.6e+03 / 5.97e+03; first 12 / 19 / 230
+
+== challenge
+  many-sum (200): M30 {'no derivation': 200}; M27 on 20: {'no guards': 15, 'open combinations': 5}
+    compiled, ms: M30 0.0975 / 0.26 / 0.373; M27 206 / 632 / 779; most simplex steps 15
+  many-near (200): M30 {'open facts': 18, 'yes point': 182}; M27 on 34: {'open combinations': 34}
+    compiled, ms: M30 0.0669 / 1.61 / 3.74; M27 408 / 1.02e+03 / 1.03e+03; most simplex steps 117
+  loop-sum (200): M30 {'no derivation': 200}; M27 on 20: {'no guards': 8, 'open combinations': 12}
+    compiled, ms: M30 1.19 / 2.43 / 2.84; M27 6.17e+03 / 1.82e+04 / 1.84e+04; most simplex steps 30
+  loop-near (200): M30 {'yes point': 200}; M27 on 20: {'open combinations': 19, 'open no sum': 1}
+    compiled, ms: M30 0.574 / 1.4 / 2.34; M27 6.51e+03 / 2.13e+04 / 2.19e+04; most simplex steps 19
+  planted-sum (200): M30 {'no derivation': 200}; M27 on 20: {'open combinations': 17, 'no guards': 3}
+    compiled, ms: M30 0.237 / 1.7 / 3.14; M27 69.7 / 138 / 165; most simplex steps 54
+  planted-near (200): M30 {'open facts': 163, 'yes point': 36, 'open no new fact': 1}; M27 on 168: {'open combinations': 168}
+    compiled, ms: M30 23.9 / 96.3 / 161; M27 81.9 / 223 / 352; most simplex steps 598
+  large-sum (200): M30 {'no derivation': 200}; M27 on 20: {'no guards': 14, 'open size': 6}
+    compiled, ms: M30 0.019 / 0.0815 / 0.149; M27 0.251 / 1.34 / 1.47; most simplex steps 8
+  large-near (200): M30 {'yes point': 95, 'open facts': 105}; M27 on 118: {'open size': 117, 'open no sum': 1}
+    compiled, ms: M30 54.7 / 145 / 213; M27 0.65 / 1.51 / 1.61; most simplex steps 66
+  requests that only M27 answers: 0
+  the slowest for M30, as commands (ms)
+    many-near many:45-near() any today: over 120 s; 7127 MB
+    many-near many:45-near() any first: over 120 s; 5173 MB
+    many-near many:61-near() any today: yes, 1809; M30's search 0, today's reading 1081, kernel 728; 1942 MB
+    many-near many:61-near() any first: yes, 1983; M30's search 33, today's reading 718, kernel 793; 1939 MB
+    many-near many:51-near() any today: yes, 17507; M30's search 0, today's reading 9421, kernel 8085; 2794 MB
+    many-near many:51-near() any first: yes, 13987; M30's search 37, today's reading 7327, kernel 6154; 2795 MB
+    planted-near planted:124-near() any today: yes, 2421; M30's search 0, today's reading 1535, kernel 886; 1968 MB
+    planted-near planted:124-near() any first: yes, 2621; M30's search 203, today's reading 1129, kernel 900; 1966 MB
+    planted-near planted:122-near() any today: recursion depth; 3101 MB
+    planted-near planted:122-near() any first: yes, 750; M30's search 153, today's reading 0, kernel 223; 1841 MB
+    planted-near planted:117-near() any today: yes, 1845; M30's search 0, today's reading 1169, kernel 676; 1926 MB
+    planted-near planted:117-near() any first: yes, 2162; M30's search 168, today's reading 958, kernel 720; 1923 MB
+    large-near large:195-near() any today: yes, 501; M30's search 0, today's reading 313, kernel 189; 1840 MB
+    large-near large:195-near() any first: yes, 3791; M30's search 2911, today's reading 452, kernel 305; 1837 MB
+    large-near large:75-near() any today: yes, 551; M30's search 0, today's reading 390, kernel 161; 1836 MB
+    large-near large:75-near() any first: yes, 1491; M30's search 1051, today's reading 192, kernel 162; 1832 MB
+    large-near large:111-near() any today: yes, 478; M30's search 0, today's reading 306, kernel 172; 1838 MB
+    large-near large:111-near() any first: yes, 1696; M30's search 1160, today's reading 253, kernel 183; 1835 MB
+    loop-near loop:8-near() any today: yes, 5353; M30's search 0, today's reading 3947, kernel 1406; 2007 MB
+    loop-near loop:8-near() any first: yes, 1180; M30's search 8, today's reading 0, kernel 386; 1941 MB
+    loop-near loop:85-near() any today: yes, 5870; M30's search 0, today's reading 4154, kernel 1715; 2132 MB
+    loop-near loop:85-near() any first: yes, 1684; M30's search 28, today's reading 0, kernel 636; 1941 MB
+    loop-near loop:134-near() any today: yes, 7373; M30's search 0, today's reading 5272, kernel 2101; 2158 MB
+    loop-near loop:134-near() any first: yes, 2128; M30's search 17, today's reading 0, kernel 524; 1937 MB
+    big big:1000() any today: no, 861; M30's search 0, today's reading 411, kernel 449; 1857 MB
+    big big:1000() any first: no, 253; M30's search 214, today's reading 0, kernel 14; 1796 MB
+    big big:10000() any today: no, 617; M30's search 0, today's reading 342, kernel 274; 1857 MB
+    big big:10000() any first: no, 3858; M30's search 3818, today's reading 0, kernel 14; 1799 MB
+    big big:100000() any today: no, 621; M30's search 0, today's reading 347, kernel 274; 1857 MB
+    big big:100000() any first: no, 106470; M30's search 105435, today's reading 470, kernel 536; 2043 MB
+    big big:1000000() any today: no, 1067; M30's search 0, today's reading 629, kernel 434; 1854 MB
+    big big:1000000() any first: over 120 s; 2695 MB
+
+== the rule
+  2. `after`, open requests that M30 answers (49): median saving 45.3 % of today
+     where M30 stops (3): loss 0.514 / 0.519 / 0.519 %; where it isn't eligible (3): 11.8 / 32.5 / 32.5 %, in ms 9.46 / 32.7 / 32.7
+  3. `first`, client requests that both answer (123): saved against `after`, ms, median 53.3; 0 are slower
