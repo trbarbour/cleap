@@ -1,0 +1,2 @@
+$ separate sweep 2 3 3 2
+93100 environments, pieces of depth 2: 92495900 pieces compared, 0 environments with a pair

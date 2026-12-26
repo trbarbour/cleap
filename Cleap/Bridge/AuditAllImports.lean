@@ -591,6 +591,7 @@ import Cleap.Tests.REP30Origin
 import Cleap.Tests.REP30Tools
 import Cleap.Tests.REP31Links
 import Cleap.Tests.REP32Three
+import Cleap.Tests.REP33Separate
 import Cleap.Tests.REP34Five
 import Cleap.Tests.REP34Made
 import Cleap.Tests.REP34Producer
