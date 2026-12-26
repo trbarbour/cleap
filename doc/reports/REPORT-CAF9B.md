@@ -81,6 +81,8 @@ By itself Agda refuses this: "No binding for builtin ZERO". After an unrelated m
 
 ## 6. What I recommend
 
+**Tim approved the third point on 26 December**, and the split was approved before. The gate now refuses a module of either class whose definitions mention a module that it doesn't reach by its imports.
+
 1. **The split can land with PR 756's rule, without a last import.** The rule reports both kinds of double binding in each part. It is also stricter than the last import, which misses primitives.
 2. **For the hash of names, nothing.** With about 1,000 modules, the chance that any two collide is below 10⁻¹³ unless somebody constructs it, and then Agda refuses any program that uses both.
 3. **For borrowed builtins, a rule for the gate, whether or not the audit is split:** a module's definitions mention only what it reaches by its imports. It would be a few lines in the reader and one in the collector. It changes what the audit guarantees, so it is Tim's decision. No hurry: no module of the study borrows today.

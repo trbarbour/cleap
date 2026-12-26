@@ -203,6 +203,8 @@ SPOKEN: Final = module("CA99.Spoken", "Agda.Builtin.String") + """open Agda.Buil
 spoken : String
 spoken = "primitive primForce {-# BUILTIN FROMNAT number #-}"
 """
+NUMBER: Final = module("CA99.First", "Agda.Builtin.Nat") + "open Agda.Builtin.Nat\nn : Nat\nn = 1\n"
+BORROWS: Final = module("CA99.Second", "Agda.Primitive") + "data Box {A : Set} (x : A) : Set where\n  box : Box x\nb = box {x = 3}\n"
 BINDS: Final = module("CA99.Literal", "Kics.Base") + """number : {A : Set} → A → A
 number x = x
 {-# BUILTIN FROMNAT number #-}
@@ -270,6 +272,14 @@ MUTANTS: Final[tuple[Mutant, ...]] = (
     Mutant("core binds a builtin in a pragma over three lines", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}", "{-#\n  BUILTIN FROMNAT\n  number #-}")}, root("Literal")), 1,
            ("CA99.Literal binds the builtin FROMNAT itself",)),
     Mutant("twin: the words in comments and a string", adding({"Spoken": SPOKEN}, root("Spoken")), 0),
+    # The roots are imported in the order of their paths: First helps Second, which is how Agda accepts it at all.
+    Mutant("core writes a number without importing its type, after a module that does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), root("Second")), 1,
+           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it " + boundary("CA99.Second"),)),
+    Mutant("a module below two roots does", adding({"First": NUMBER, "Second": BORROWS, "Third": ["CA99.First", "CA99.Second"], "Fourth": ["CA99.Second"]}, root("First"), core("Second"), root("Third"), root("Fourth")), 1,
+           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it",)),
+    Mutant("support does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), support("Second")), 1, ("CA99.Second uses Agda.Builtin.Nat and doesn't import it",)),
+    Mutant("a number whose type nobody has imported yet", adding({"Second": NUMBER.replace("CA99.First", "CA99.Second"), "First": BORROWS.replace("CA99.Second", "CA99.First")}, root("First"), root("Second")), 2, (), ("NoBindingForBuiltin",)),
+    Mutant("twin: the module reaches the type through another import", adding({"First": NUMBER, "Second": BORROWS.replace("import Agda.Primitive\n", "import Agda.Primitive\nimport CA99.First\n")}, root("First"), root("Second")), 0),
     Mutant("support declares primForce itself", adding({"Force": FORCES}, support("Force")), 1, ("CA99.Force declares the primitive primForce itself",)),
     Mutant("core binds a builtin itself", adding({"Literal": BINDS}, root("Literal")), 1, ("CA99.Literal binds the builtin FROMNAT itself",)),
     Mutant("twin: the same function without the binding", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}\n", "")}, root("Literal")), 0),

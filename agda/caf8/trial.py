@@ -32,7 +32,7 @@ sys.dont_write_bytecode = True
 import gate                             # noqa: E402
 import mutants                          # noqa: E402
 import shares                           # noqa: E402
-from mutants import CORE, LABELS, SMALL, Copy, adding, module, root, support    # noqa: E402
+from mutants import BORROWS, CORE, LABELS, NUMBER, SMALL, Copy, adding, module, root, support    # noqa: E402
 
 FIRST, SECOND = shares.SHARES
 
@@ -164,6 +164,10 @@ ROOTS: Final[tuple[Case, ...]] = (
     Case("a builtin bound twice in one job", two_places({"A": bound("CA9A.A"), "B": bound("CA9A.B")}, {"C": module("CA99.C", "Kics.Base")}), 2),
     # Since 26 December no audited module may declare a primitive or bind a builtin: the report's section 8.
     Case("a builtin bound in one place", two_places({"A": bound("CA9A.A")}, {"B": module("CA99.B", "Kics.Base")}), 1),
+    # And it may not use a builtin that it doesn't import: doc/reports/REPORT-CAF9B.md. Agda accepts it only after a
+    # module that does, and the roots are imported in the order of their paths, so CA99 comes first.
+    Case("a number whose type an earlier module of the same job imports", two_places({"A": NUMBER.replace("CA99.First", "CA9A.A"), "B": BORROWS.replace("CA99.Second", "CA9A.B")}, {"C": module("CA99.C")}), 1),
+    Case("a number whose type only a module of the other job imports", two_places({"A": BORROWS.replace("CA99.Second", "CA9A.A")}, {"B": NUMBER.replace("CA99.First", "CA99.B")}), 1, apart=2),
     Case("core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 1),
 )
 
