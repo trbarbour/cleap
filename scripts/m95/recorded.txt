@@ -1,0 +1,11 @@
+n  bits | largest number, in bits: found, L^(j+1), (j+1)! B^(j+1) | same at j = n, mean share of L^(n+1)
+2  2 | 7, 10, 8 | 543 per thousand of 844
+2  32 | 97, 101, 99 | 952 per thousand of 881
+2  128 | 384, 389, 387 | 981 per thousand of 877
+4  2 | 11, 20, 15 | 474 per thousand of 128
+4  32 | 162, 171, 167 | 942 per thousand of 161
+4  128 | 638, 651, 647 | 975 per thousand of 156
+6  2 | 16, 31, 24 | 484 per thousand of 15
+6  32 | 228, 241, 237 | 931 per thousand of 24
+6  128 | 891, 915, 909 | 971 per thousand of 13
+21060 tables, none above the bound
