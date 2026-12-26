@@ -9,6 +9,9 @@
                                 imports, and the three checks. It fills DIR, which must not exist. Half an hour
     trial.py sample DIR N       N roots of the present study, each by itself from nothing, against the interfaces in DIR
 
+With --agda v290 before the command, Agda 2.9.0 takes the place of the study's pin: a rehearsal of a change of the pin (step
+CAF11, doc/reports/REPORT-CAF11.md). The programs are then built against it.
+
 Exit codes: 0 as expected, 1 not. It needs Nix, and works on copies.
 """
 from __future__ import annotations
@@ -58,14 +61,14 @@ class Tools:
     prim: Path
 
 
-def tools() -> Tools:
-    def of(shell: Path, command: str) -> list[str]:
-        return subprocess.run(["nix-shell", "--pure", str(shell), "--run", command], capture_output=True, text=True, check=True).stdout.split()
-    agda, compilers, collect = of(AGDA / "caf3/toolchain.nix", 'echo "$PILOT" "$COMPILERS"; type -p collect')
-    [mine, kept] = of(HERE / "toolchain.nix", 'echo "$PILOT"; type -p kept')
-    assert mine == agda, "the two toolchains have different compilers"
+def tools(name: str) -> Tools:
+    def of(shell: Path, command: str, *args: str) -> list[str]:
+        return subprocess.run(["nix-shell", "--pure", str(shell), *args, "--run", command], capture_output=True, text=True, check=True).stdout.split()
+    pilot, compilers, collect = of(AGDA / "caf3/toolchain.nix", 'echo "$PILOT" "$COMPILERS"; type -p collect')
+    [agda, reader, kept] = of(HERE / "toolchain.nix", 'echo "$PILOT" "$READER"; type -p kept', "--argstr", "name", name)
+    assert name != "pin" or agda == pilot and Path(reader).resolve() == Path(f"{compilers}/pin/reader").resolve(), "the two toolchains have different compilers"
     prim = subprocess.run([agda, "--print-agda-data-dir"], capture_output=True, text=True, check=True).stdout.strip()
-    return Tools(agda, f"{compilers}/pin/reader", collect, kept, Path(prim) / "lib/prim")
+    return Tools(agda, reader, collect, kept, Path(prim) / "lib/prim")
 
 
 # What the interfaces keep, and what the two checks that only read them say.
@@ -291,8 +294,7 @@ def borrow(t: Tools, d: Path, text: str, helper: str) -> Seen:
 NOTHING: Final = "[NoBindingForBuiltin]"
 
 
-def kinds() -> int:
-    t = tools()
+def kinds(t: Tools) -> int:
     jobs = [(f"{k.name}, {place}", placed(k, place), k, place == "public", borrows) for k in KINDS for place in PLACES if not (k.named and place == "without a name") for borrows in (True, False)]
     good = 0
     with tempfile.TemporaryDirectory(prefix="caf10-") as tmp, ThreadPoolExecutor(WORKERS) as pool:
@@ -409,8 +411,8 @@ SETS: Final = (
 )
 
 
-def orders() -> int:
-    t, bad = tools(), 0
+def orders(t: Tools) -> int:
+    bad = 0
     with tempfile.TemporaryDirectory(prefix="caf10-") as tmp, ThreadPoolExecutor(WORKERS) as pool:
         for n, s in enumerate(SETS):
             tree = Path(tmp) / f"{n}"
@@ -465,8 +467,7 @@ def taken[T](todo: SimpleQueue[T]) -> Iterator[T]:
             return
 
 
-def whole(d: Path) -> int:
-    t = tools()
+def whole(t: Tools, d: Path) -> int:
     d.mkdir(parents=True)
     unpack(d / "joint")
     r = run(t, d / "joint", d / "home", [named(p) for p in roots_of(AGDA)])
@@ -509,8 +510,7 @@ def whole(d: Path) -> int:
     return 1 if found or names or tokens or len(took) != len(modules) else 0
 
 
-def sample(d: Path, count: int) -> int:
-    t = tools()
+def sample(t: Tools, d: Path, count: int) -> int:
     joint = json.loads((d / "joint.json").read_text())
     own: dict[Module, float] = joint["alone"]
     k = kept(t, d / "joint")
@@ -537,6 +537,7 @@ def sample(d: Path, count: int) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(prog="trial.py")
+    ap.add_argument("--agda", choices=("pin", "v290"), default="pin")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("kinds")
     sub.add_parser("orders")
@@ -545,11 +546,12 @@ def main() -> int:
     s.add_argument("directory", type=Path)
     s.add_argument("count", type=int)
     a = ap.parse_args()
+    t = tools(a.agda)
     match a.command:
-        case "kinds": return kinds()
-        case "orders": return orders()
-        case "whole": return whole(a.directory.resolve())
-        case _: return sample(a.directory.resolve(), a.count)
+        case "kinds": return kinds(t)
+        case "orders": return orders(t)
+        case "whole": return whole(t, a.directory.resolve())
+        case _: return sample(t, a.directory.resolve(), a.count)
 
 
 if __name__ == "__main__":
