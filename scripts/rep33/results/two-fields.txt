@@ -1,0 +1,9 @@
+$ separate power 2 2 2 2
+only (y): 218 of 355 environments; env a00,a0b10  pieces F  /  1;F  (depth 0, 1)  differ in (y)
+only (y x1): 53 of 355 environments; env a01,b0a00  pieces 1;2;T  /  2;1;T  (depth 2, 2)  differ in (y x1)
+only (y x2): 90 of 355 environments; env a00,b01  pieces 1;2;T  /  2;1;T  (depth 2, 2)  differ in (y x2)
+only (x1 y): 0 of 355 environments
+only (x1 y x2): 0 of 355 environments
+only (x2 y): 0 of 355 environments
+only (x2 y x1): 0 of 355 environments
+only (x1 x2 y): 0 of 355 environments

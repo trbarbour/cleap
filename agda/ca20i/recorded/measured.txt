@@ -1,0 +1,16 @@
+load | client | transitions | median ms (least to most) | bytes allocated per transition | most live MB
+hidden 18, one request | `more`, no number | 524305 | 469 (432 to 554) | 472 | 78.17
+hidden 18, one request | counted, number not printed | 524305 | 543 (494 to 653) | 496 | 78.24
+hidden 18, one request | counted, both printed | 524305 | 502 (482 to 765) | 496 | 78.24
+hidden 18, one request | adds to a counter, both printed | 524305 | 685 (626 to 795) | 578 | 109.68
+hidden 18, one request | wrong: second walk | 524305 | 942 (870 to 1352) | 816 | 127.66
+hidden 18, requests within 1,000 | `more`, no number | 524305 | 514 (502 to 649) | 474 | 79.50
+hidden 18, requests within 1,000 | counted, number not printed | 524305 | 537 (480 to 773) | 498 | 79.53
+hidden 18, requests within 1,000 | counted, both printed | 524305 | 505 (485 to 599) | 501 | 78.70
+hidden 18, requests within 1,000 | adds to a counter, both printed | 524305 | 538 (519 to 698) | 575 | 79.74
+hidden 18, requests within 1,000 | wrong: second walk | 524305 | 795 (770 to 860) | 821 | 82.10
+complete tree of height 17, 1,000 answers | `more`, no number | 132088 | 134 (129 to 151) | 608 | 29.36
+complete tree of height 17, 1,000 answers | counted, number not printed | 132088 | 161 (141 to 177) | 632 | 29.21
+complete tree of height 17, 1,000 answers | counted, both printed | 132088 | 148 (127 to 178) | 632 | 29.21
+complete tree of height 17, 1,000 answers | adds to a counter, both printed | 132088 | 190 (155 to 212) | 713 | 36.62
+complete tree of height 17, 1,000 answers | wrong: second walk | 132088 | 264 (224 to 306) | 1070 | 46.34
