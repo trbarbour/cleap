@@ -1,0 +1,64 @@
+compared: 8640 queries, 492480 requests; 9 malformed requests refused
+query | asked | with skipped subtrees | verdicts by all draws: exhausted, cut, unknown | by the sum's keys
+w | 3546 | 1887 | 1404, 1467, 675 | 1782, 1467, 297
+c | 3546 | 1887 | 1276, 1877, 393 | 1434, 1877, 235
+d | 900 | 431 | 390, 427, 83 | 390, 427, 83
+f | 648 | 0 | 261, 387, 0 | 261, 387, 0
+calls of the search / steps along the counted keys for a subtree's price / steps of the tests / decisions looked at / comparisons of keys / bits of keys compared
+query | evidence | skipped subtrees, counted keys | asked | a test for each subtree, no index | one test, no index | a test for each subtree, both indexes | one test, both indexes
+different keys | all draws | 250, 80 | both | 1254 / 81 / 59 / 19275 / 26830 / 1102704 | 1254 / 0 / 61 / 19038 / 26830 / 1102378 | 1254 / 81 / 59 / 19275 / 0 / 277264 | 1254 / 0 / 61 / 19038 / 0 / 276938
+different keys | all draws | | verdict alone | - | - | - | 1254 / 0 / 61 / 19038 / 0 / 276938
+different keys | the sum's keys | 250, 60 | both | 1254 / 15250 / 9771 / 289825 / 23670 / 4952425 | 1254 / 0 / 61 / 19038 / 23670 / 1041638 | 1254 / 15250 / 9771 / 289825 / 0 / 4187725 | 1254 / 0 / 61 / 19038 / 0 / 276938
+different keys | the sum's keys | | verdict alone | - | - | - | 1254 / 0 / 61 / 19038 / 0 / 276938
+fuel for all | all draws | 250, 80 | both | 1254 / 20250 / 14771 / 404405 / 26830 / 6386489 | 1254 / 0 / 81 / 19038 / 26830 / 1102378 | 1254 / 20250 / 14771 / 404405 / 0 / 5561049 | 1254 / 0 / 81 / 19038 / 0 / 276938
+fuel for all | all draws | | verdict alone | - | - | - | 0 / 0 / 81 / 0 / 0 / 0
+fuel for all | the sum's keys | 250, 60 | both | 1254 / 15250 / 9771 / 289825 / 23670 / 4952425 | 1254 / 0 / 61 / 19038 / 23670 / 1041638 | 1254 / 15250 / 9771 / 289825 / 0 / 4187725 | 1254 / 0 / 61 / 19038 / 0 / 276938
+fuel for all | the sum's keys | | verdict alone | - | - | - | 1254 / 0 / 61 / 19038 / 0 / 276938
+low fuel | all draws | 203, 80 | both | 659 / 0 / 0 / 8832 / 19290 / 749401 | 659 / 0 / 0 / 8832 / 19290 / 749401 | 659 / 0 / 0 / 8832 / 0 / 99115 | 659 / 0 / 0 / 8832 / 0 / 99115
+low fuel | all draws | | verdict alone | - | - | - | 659 / 0 / 31 / 8832 / 0 / 99115
+low fuel | the sum's keys | 203, 60 | both | 659 / 0 / 0 / 8832 / 19290 / 749401 | 659 / 0 / 0 / 8832 / 19290 / 749401 | 659 / 0 / 0 / 8832 / 0 / 99115 | 659 / 0 / 0 / 8832 / 0 / 99115
+low fuel | the sum's keys | | verdict alone | - | - | - | 659 / 0 / 0 / 8832 / 0 / 99115
+one unit short | all draws | 250, 80 | both | 1254 / 81 / 58 / 19275 / 26830 / 1102704 | 1254 / 0 / 60 / 19038 / 26830 / 1102378 | 1254 / 81 / 58 / 19275 / 0 / 277264 | 1254 / 0 / 60 / 19038 / 0 / 276938
+one unit short | all draws | | verdict alone | - | - | - | 1254 / 0 / 60 / 19038 / 0 / 276938
+one unit short | the sum's keys | 250, 60 | both | 1254 / 61 / 58 / 19215 / 23670 / 1041881 | 1254 / 0 / 60 / 19038 / 23670 / 1041638 | 1254 / 61 / 58 / 19215 / 0 / 277181 | 1254 / 0 / 60 / 19038 / 0 / 276938
+one unit short | the sum's keys | | verdict alone | - | - | - | 1254 / 0 / 60 / 19038 / 0 / 276938
+many unused | all draws | 250, 260 | both | 1254 / 261 / 59 / 19815 / 57340 / 4135524 | 1254 / 0 / 61 / 19038 / 57340 / 4134478 | 1254 / 261 / 59 / 19815 / 0 / 277984 | 1254 / 0 / 61 / 19038 / 0 / 276938
+many unused | all draws | | verdict alone | - | - | - | 1254 / 0 / 61 / 19038 / 0 / 276938
+many unused | the sum's keys | 250, 60 | both | 1254 / 15250 / 9771 / 289825 / 23670 / 4952425 | 1254 / 0 / 61 / 19038 / 23670 / 1041638 | 1254 / 15250 / 9771 / 289825 / 0 / 4187725 | 1254 / 0 / 61 / 19038 / 0 / 276938
+many unused | the sum's keys | | verdict alone | - | - | - | 1254 / 0 / 61 / 19038 / 0 / 276938
+refuted at once | all draws | 1, 80 | both | 1 / 81 / 61 / 80 / 4930 / 98880 | 1 / 0 / 61 / 0 / 4930 / 98880 | 1 / 81 / 61 / 80 / 0 / 0 | 1 / 0 / 61 / 0 / 0 / 0
+refuted at once | all draws | | verdict alone | - | - | - | 1 / 0 / 61 / 0 / 0 / 0
+refuted at once | the sum's keys | 1, 60 | both | 1 / 61 / 61 / 60 / 1770 / 38140 | 1 / 0 / 61 / 0 / 1770 / 38140 | 1 / 61 / 61 / 60 / 0 / 0 | 1 / 0 / 61 / 0 / 0 / 0
+refuted at once | the sum's keys | | verdict alone | - | - | - | 1 / 0 / 61 / 0 / 0 / 0
+nothing skipped | all draws | 0, 200 | both | 4 / 0 / 0 / 0 / 0 / 0 | 4 / 0 / 0 / 0 / 0 / 0 | 4 / 0 / 0 / 0 / 0 / 0 | 4 / 0 / 0 / 0 / 0 / 0
+nothing skipped | all draws | | verdict alone | - | - | - | 4 / 0 / 61 / 0 / 0 / 0
+nothing skipped | all draws | | both, the test always made | - | - | - | 4 / 0 / 61 / 0 / 0 / 0
+nothing skipped | the sum's keys | 0, 0 | both | 4 / 0 / 0 / 0 / 0 / 0 | 4 / 0 / 0 / 0 / 0 / 0 | 4 / 0 / 0 / 0 / 0 / 0 | 4 / 0 / 0 / 0 / 0 / 0
+nothing skipped | the sum's keys | | verdict alone | - | - | - | 4 / 0 / 0 / 0 / 0 / 0
+nothing skipped | the sum's keys | | both, the test always made | - | - | - | 4 / 0 / 1 / 0 / 0 / 0
+no budget | all draws | 0, 80 | both | 12724 / 0 / 0 / 109789 / 1770 / 1503540 | 12724 / 0 / 0 / 109789 / 1770 / 1503540 | 12724 / 0 / 0 / 109789 / 0 / 1465394 | 12724 / 0 / 0 / 109789 / 0 / 1465394
+no budget | all draws | | verdict alone | - | - | - | 12724 / 0 / 61 / 109789 / 0 / 1465394
+no budget | all draws | | both, the test always made | - | - | - | 12724 / 0 / 61 / 109789 / 0 / 1465394
+no budget | the sum's keys | 0, 60 | both | 12724 / 0 / 0 / 109789 / 1770 / 1503540 | 12724 / 0 / 0 / 109789 / 1770 / 1503540 | 12724 / 0 / 0 / 109789 / 0 / 1465394 | 12724 / 0 / 0 / 109789 / 0 / 1465394
+no budget | the sum's keys | | verdict alone | - | - | - | 12724 / 0 / 0 / 109789 / 0 / 1465394
+no budget | the sum's keys | | both, the test always made | - | - | - | 12724 / 0 / 61 / 109789 / 0 / 1465394
+carried | all draws | 250, 80 | both | 1864 / 20250 / 14771 / 420465 / 26830 / 7447379 | 1864 / 0 / 81 / 35098 / 26830 / 2163268 | 1864 / 20250 / 14771 / 420465 / 0 / 5784459 | 1864 / 0 / 81 / 35098 / 0 / 500348
+carried | all draws | | verdict alone | - | - | - | 0 / 0 / 81 / 0 / 0 / 0
+carried | the sum's keys | 250, 60 | both | 1864 / 15250 / 9771 / 305885 / 23670 / 6013315 | 1864 / 0 / 61 / 35098 / 23670 / 2102528 | 1864 / 15250 / 9771 / 305885 / 0 / 4411135 | 1864 / 0 / 61 / 35098 / 0 / 500348
+carried | the sum's keys | | verdict alone | - | - | - | 1864 / 0 / 61 / 35098 / 0 / 500348
+carried, cut | all draws | 250, 80 | both | 1860 / 0 / 0 / 35098 / 23670 / 2095956 | 1860 / 0 / 0 / 35098 / 23670 / 2095956 | 1860 / 0 / 0 / 35098 / 0 / 500348 | 1860 / 0 / 0 / 35098 / 0 / 500348
+carried, cut | all draws | | verdict alone | - | - | - | 1860 / 0 / 61 / 35098 / 0 / 500348
+carried, cut | the sum's keys | 250, 60 | both | 1860 / 0 / 0 / 35098 / 23670 / 2095956 | 1860 / 0 / 0 / 35098 / 23670 / 2095956 | 1860 / 0 / 0 / 35098 / 0 / 500348 | 1860 / 0 / 0 / 35098 / 0 / 500348
+carried, cut | the sum's keys | | verdict alone | - | - | - | 1860 / 0 / 0 / 35098 / 0 / 500348
+repeated keys | all draws | 40, 40 | both | 1027 / 1640 / 801 / 37135 / 72092 / 2873162 | 1027 / 0 / 41 / 14044 / 72092 / 2391003 | 1027 / 1640 / 801 / 37135 / 0 / 788371 | 1027 / 0 / 41 / 14044 / 0 / 306212
+repeated keys | all draws | | verdict alone | - | - | - | 0 / 0 / 41 / 0 / 0 / 0
+repeated keys | the sum's keys | 40, 40 | both | 1027 / 1640 / 801 / 37135 / 36872 / 1885842 | 1027 / 0 / 41 / 14044 / 36872 / 1403683 | 1027 / 1640 / 801 / 37135 / 0 / 788371 | 1027 / 0 / 41 / 14044 / 0 / 306212
+repeated keys | the sum's keys | | verdict alone | - | - | - | 1027 / 0 / 41 / 14044 / 0 / 306212
+small | all draws | 7, 8 | both | 39 / 9 / 5 / 93 / 97 / 936 | 39 / 0 / 7 / 72 / 97 / 898 | 39 / 9 / 5 / 93 / 0 / 262 | 39 / 0 / 7 / 72 / 0 / 224
+small | all draws | | verdict alone | - | - | - | 39 / 0 / 7 / 72 / 0 / 224
+small | the sum's keys | 7, 6 | both | 39 / 49 / 24 / 202 / 69 / 1198 | 39 / 0 / 7 / 72 / 69 / 812 | 39 / 49 / 24 / 202 / 0 / 610 | 39 / 0 / 7 / 72 / 0 / 224
+small | the sum's keys | | verdict alone | - | - | - | 39 / 0 / 7 / 72 / 0 / 224
+no package | all draws | 0, 0 | both | 0 / 0 / 0 / 362628 / 0 / 3547499 | 0 / 0 / 0 / 362628 / 0 / 3547499 | 0 / 0 / 0 / 362628 / 0 / 3547499 | 0 / 0 / 0 / 362628 / 0 / 3547499
+no package | all draws | | verdict alone | - | - | - | 0 / 0 / 0 / 362628 / 0 / 3547499
+no package | the sum's keys | 0, 0 | both | 0 / 0 / 0 / 362628 / 0 / 3547499 | 0 / 0 / 0 / 362628 / 0 / 3547499 | 0 / 0 / 0 / 362628 / 0 / 3547499 | 0 / 0 / 0 / 362628 / 0 / 3547499
+no package | the sum's keys | | verdict alone | - | - | - | 0 / 0 / 0 / 362628 / 0 / 3547499
