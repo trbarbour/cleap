@@ -1,0 +1,2 @@
+depth asked for in advance: noticed by `check`: ca20b: 'aln 0 1' prints 'cut 0 0\n'; expected 'cut 1 7\n'
+branch by branch behind the name of one walk: noticed by `counts`: ca20b: 'afn 8 9' is counted as '0 256 0\n', and `Work` says '255 256 256\n'

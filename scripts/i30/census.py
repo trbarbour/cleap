@@ -105,7 +105,32 @@ def read_tree(repo: str, rev: str, known: dict[str, str] | None = None) -> Tree:
         assert name == b
         known[b] = out[end + 1:end + 1 + int(size)].decode(errors="replace")
         at = end + 2 + int(size)
-    return Tree(sha, blobs, {p: known[b] for p, b in blobs.items() if wanted(p)})
+    texts = {p: known[b] for p, b in blobs.items() if wanted(p)}
+    return Tree(sha, blobs, texts | written_lists(texts))
+
+
+def configurations(tree: Tree) -> frozenset[str]:
+    """The Lean lakefiles of the packages in this repository that the project requires: Lake loads them for each build."""
+    required = tomllib.loads(tree.texts[LAKEFILE]).get("require", [])
+    return frozenset(folder(r["path"]) + "lakefile.lean" for r in required if "path" in r)
+
+
+def written_lists(texts: Mapping[str, str]) -> dict[str, str]:
+    """The three modules that the build writes and no commit holds (step I43), at the paths where it writes them, as their import
+    lines. {} for a commit from before that step."""
+    if "lists/lakefile.lean" not in texts:
+        return {}
+    inventory, entries, e5 = texts["Audit/Inventory.lean"], "Audit/examples/", "Cleap/Bridge/E5Fixtures/"
+    job = {"Cleap.Bridge.AuditAllImports"}
+    for name in ("auditJobs", "aboveAudit", "fixtureModules", "separateModules"):
+        found = re.search(rf"^def {name} : List \w+ := \[(.*?)\]$", inventory, re.MULTILINE | re.DOTALL)
+        if found is None:
+            raise Unknown(f"Audit/Inventory.lean has no list {name}")
+        job |= set(re.findall(r"`([\w.]+\w)", re.sub(r'"[^"\n]*"', "", found.group(1))))
+    examples = {p[len(entries):-len(".entry")] for p in texts if p.startswith(entries) and p.endswith(".entry")}
+    fixtures = {p[:-len(".lean")].replace("/", ".") for p in texts if p.startswith(e5) and p.endswith(".lean")}
+    lists = {"Cleap/Bridge/AuditAllImports": examples - job, "Cleap/Bridge/E5Fixtures": fixtures, "Audit/InventoryExamples": {"Audit.Library"}}
+    return {f".lake/build/lists/{p}.lean": "".join(f"import {m}\n" for m in sorted(ms)) for p, ms in lists.items()}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -368,7 +393,7 @@ def census(tree: Tree) -> Census:
         return n if n is None or p in outside or (role == "fixture" and n.where.startswith(CI)) else None
 
     rows = []
-    for p in sorted(q for q in tree.texts if q.endswith(".lean")):
+    for p in sorted(q for q in tree.texts if q.endswith(".lean") and q not in configurations(tree)):
         role: Role = "test root" if p in TEST_ROOTS else "generated" if p in GENERATED else listed.get(p) or ("script" if p.startswith(OUTSIDE) else "unlisted")
         mine = [t for t in ts if p in reach[t]]
         defaults = [t for t in mine if t.default and not t.package]

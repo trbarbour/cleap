@@ -280,8 +280,10 @@ def checks_on(repo: str, sha: str) -> tuple[Check, ...]:
         page += 1
 
 
-# GitHub's merge ignores .gitattributes merge drivers (`merge=union` on the files `lake exe inventory --write` writes,
-# I4a), so a merge is classified as GitHub sees it: with no attributes (the empty tree as attribute source).
+# Until step I43 `lake exe inventory --write` wrote three files that were in git. What follows about generated files is for the
+# commits of that time; the tool of a later tree lists none.
+#
+# GitHub's merge ignores .gitattributes merge drivers (`merge=union` on those files, I4a), so a merge is classified as GitHub sees it: with no attributes (the empty tree as attribute source).
 EMPTY_TREE: Final = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 GITHUB_MERGE: Final = ("--attr-source", EMPTY_TREE)
 
@@ -343,8 +345,8 @@ class Tool:
 
     def generated(self, tree: str) -> frozenset[str]:
         out = self.run(tree, "--list-generated")
-        paths = frozenset(out.stdout.splitlines())
-        if out.returncode != 0 or not paths:
+        paths = frozenset(out.stdout.splitlines())   # none since step I43, by which the build writes the lists
+        if out.returncode != 0:
             raise ApiError(f"inventory --list-generated: exit {out.returncode}: {out.stderr.strip()[-300:]}")
         return paths
 
@@ -1485,29 +1487,29 @@ def cancel_superseded(repo: str, number: int, dry: bool) -> int:
 #              adding a gate or its test is a workflow change; a plain list under scripts/ (*.txt) is data;
 #   toolchain: the build configuration (a change to it rebuilds every module);
 #   audit:     a file that decides what the audit checks or accepts (I10 K1, refuse by default): every .lean file
-#              under Audit/ and every Cleap/Meta/Audit*.lean, plus three Cleap/Bridge/Audit* modules, unless it is
-#              on the short data list below. The lists the audit reads (inventory entries, pins, the generated
-#              import blocks) are data: two changes that both edit one of them
-#              overlap and are refused by the overlap rule, so they need no class of their own;
+#              under Audit/ and every Cleap/Meta/Audit*.lean, plus three Cleap/Bridge/Audit* modules. What the
+#              audit reads (inventory entries, pins) is data: two changes that both edit one file of it
+#              overlap and are refused by the overlap rule, so it needs no class of its own;
 #   near-root: a change whose rebuild set (scripts/rebuild-sets.py, step I9: the touched modules and every
 #              module that imports one) has at least NEAR_ROOT modules, the threshold step I9 reports by.
 
 NEAR_ROOT: Final = 250
 WORKFLOW_PREFIX: Final = ".github/"
 WORKFLOW_SCRIPT: Final = re.compile(r"^scripts/.*\.(sh|py|lean)$")
-TOOLCHAIN_FILES: Final = frozenset({"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json"})
+TOOLCHAIN_FILES: Final = frozenset({"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json",
+                                      "lists/lakefile.lean"})   # step I43: it writes what the audit job imports
 AUDIT_ELSEWHERE: Final = frozenset({   # audit policy outside Audit/ and Cleap/Meta/Audit*
     "Cleap/Bridge/AuditAll.lean", "Cleap/Bridge/AuditEqual.lean", "Cleap/Bridge/AuditGates.lean",
 })
-AUDIT_DATA: Final = frozenset({        # generated or pure data under the audit's paths (I10 K1); pins are .pin files
+AUDIT_DATA: Final = frozenset({        # data under the audit's paths (I10 K1), in commits from before step I43
     "Audit/InventoryExamples.lean",
 })
 AUDIT_CODE_PREFIX: Final = "Cleap/Meta/Audit"   # Cleap/Meta/Audit.lean and the parts split from it (I9)
 
 
 def is_audit_policy(path: str) -> bool:
-    """I10 K1: every `.lean` file under `Audit/` and every `Cleap/Meta/Audit*.lean` is audit policy unless it is on
-    the short data list; a new file is policy until it is listed. The list is short so that it is read."""
+    """I10 K1: every `.lean` file under `Audit/` and every `Cleap/Meta/Audit*.lean` is audit policy. The one exception
+    was a generated list; the build writes it since step I43, and a study may still ask about a commit that has it."""
     if path in AUDIT_DATA or not path.endswith(".lean"):
         return False
     return path.startswith("Audit/") or path.startswith(AUDIT_CODE_PREFIX) or path in AUDIT_ELSEWHERE
@@ -1686,7 +1688,8 @@ def git(*args: str, env: dict[str, str] | None = None, cwd: str | None = None) -
 
 def rebuild_set(rev: str, files: frozenset[str]) -> frozenset[str]:
     """Step I9's rebuild set of touching `files`, on the import graph of `rev`."""
-    paths = sorted(p for p in files if module_of(p) is not None)
+    # The build writes modules from the entry files (step I43).
+    paths = sorted(p for p in files if module_of(p) is not None or p.startswith("Audit/examples/"))
     if not paths:
         return frozenset()
     out = subprocess.run([sys.executable, str(Path(__file__).with_name("rebuild-sets.py")), "--after", rev,
@@ -2176,7 +2179,8 @@ def self_test_queue() -> None:
     # A change of the build configuration reaches every module (the estimate needs no Lean, only this repository).
     whole = reached("HEAD", frozenset({"lean-toolchain"}))
     assert reached("HEAD", frozenset({"doc/CHECKS.md"})) == frozenset() and "KicsLean.Core" in whole, len(whole)
-    assert "KicsLean.Core" in reached("HEAD", frozenset({"KicsLean/Core.lean"})) < whole
+    core = reached("HEAD", frozenset({"KicsLean/Core.lean"}))
+    assert "KicsLean.Core" in core and len(core) < len(whole)
     # A blocked change isn't overtaken; one that isn't ready is left, and the run says so.
     q = Simulated(dict(three), blocked={8: 7})
     assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()
@@ -2630,16 +2634,15 @@ def self_test_candidate() -> int:
     for path, kind in ((".github/workflows/ci.yml", "workflow"), ("scripts/test-checks.sh", "workflow"),
                        ("scripts/check-classical.sh", "workflow"), ("scripts/store-artifact.py", "workflow"),
                        ("Audit/ExceptionData.lean", "audit"),
-                       ("lakefile.toml", "toolchain"), ("lean-toolchain", "toolchain"),
+                       ("lakefile.toml", "toolchain"), ("lists/lakefile.lean", "toolchain"), ("lean-toolchain", "toolchain"),
                        ("Cleap/Meta/Audit.lean", "audit"), ("Cleap/Meta/AuditChecks.lean", "audit"),
                        ("Audit/Coverage.lean", "audit")):
         assert excluded_kind(path) == kind, path
         assert refused(admit(a, replace(b, files=b.files | {path}), small_a, small_b), kind), path
-    for path in ("scripts/migrated.txt", "Audit/InventoryExamples.lean", "Audit/pins/types/Cleap.Y.pin", "Cleap/Bridge/AuditAllImports.lean",
-                 "doc/CHECKS.md", "Cleap/Meta/Inventory.lean"):
+    for path in ("scripts/migrated.txt", "Audit/examples/Cleap.Y.entry", "Audit/pins/types/Cleap.Y.pin", "doc/CHECKS.md", "Cleap/Meta/Inventory.lean"):
         assert excluded_kind(path) is None, path
-    # Overlap: a shared data file (a generated list, a pin) refuses, though each change alone may touch it.
-    shared = "Audit/InventoryExamples.lean"
+    # Overlap: a shared data file (a pin) refuses, though each change alone may touch it.
+    shared = "Audit/pins/types/Cleap.Y.pin"
     assert refused(admit(replace(a, files=a.files | {shared}), replace(b, files=b.files | {shared}), small_a, small_b),
                    "same files")
     # Near the root, either side.
@@ -2650,10 +2653,10 @@ def self_test_candidate() -> int:
     # Dependence: b touches a module that imports one a touches (it is in a's rebuild set), or the other way.
     assert refused(admit(a, b, small_a | {"Cleap.Y"}, small_b), "#2 depends on #1")
     assert refused(admit(a, b, small_a, small_b | {"Cleap.X"}), "#1 depends on #2")
-    # I10 T1 (K1): policy by default; the data list is short.
+    # I10 T1 (K1): policy by default.
     for path in ("Audit/Library.lean", "Audit/Inventory.lean", "Audit/New.lean", "Cleap/Meta/AuditNew.lean"):
         assert excluded_kind(path) == "audit", path
-    for path in ("Audit/InventoryExamples.lean", "Audit/pins/generated/Cleap.X.pin", "Audit/README.md"):
+    for path in ("Audit/pins/generated/Cleap.X.pin", "Audit/README.md"):
         assert excluded_kind(path) is None, path
     print_audit_classes()
     assert module_of("scripts/audit-full.lean") is None and module_of("Cleap/Y.lean") == "Cleap.Y"

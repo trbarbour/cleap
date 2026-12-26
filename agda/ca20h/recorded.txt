@@ -1,0 +1,26 @@
+compared: 2580 queries, 61920 requests, every field and every demand
+refused: 6 malformed requests
+calls of the pruned search: first each part of a report alone (answers, status of the walk, skipped, nodes, constraints), then all five
+t b c fuel | one search | repaired: a w k v l | all | before: a w k v l | all
+0 0 0 0 | 4 | 4 4 4 4 4 | 4 | 4 4 4 4 4 | 4
+9 4 2 3 | 1 | 1 1 1 1 1 | 1 | 1 1 1 1 1 | 1
+9 4 2 6 | 1 | 1 1 1 1 1 | 1 | 1 1 1 1 1 | 1
+4 4 2 5 | 39 | 39 39 39 39 39 | 39 | 39 39 39 39 39 | 187
+4 4 2 6 | 39 | 39 39 39 39 39 | 39 | 39 39 39 39 39 | 187
+120 120 60 90 | 5439 | 5439 5439 5439 5439 5439 | 5439 | 5439 5137 5439 5439 5439 | 26885
+120 120 60 180 | 9754 | 9754 9754 9754 9754 9754 | 9754 | 9754 9754 9754 9754 9754 | 48762
+241 120 60 90 | 1 | 1 1 1 1 1 | 1 | 1 1 1 1 1 | 1
+241 120 60 180 | 1 | 1 1 1 1 1 | 1 | 1 1 1 1 1 | 1
+calls of the pruned search, for the answers, the status and both; with the nodes of the reference that settling visits for the status
+t b c fuel | status | settled, repaired | before | CA19F's whole | CA19F's quick | reference nodes: all but quick
+0 0 0 0 | exhausted | 4 4 4 | 4 4 4 | 4 4 4 | 4 4 8 | 0
+9 4 2 3 | cut | 1 1 1 | 1 1 1 | 1 1 1 | 1 1 2 | 19
+9 4 2 6 | exhausted | 1 1 1 | 1 1 1 | 1 1 1 | 1 1 2 | 0
+4 4 2 5 | cut | 39 39 39 | 39 68 105 | 39 39 39 | 39 39 78 | 24
+4 4 2 6 | exhausted | 39 39 39 | 39 76 113 | 39 39 39 | 39 39 78 | 0
+120 120 60 90 | cut | 5439 5439 5439 | 5439 5137 10574 | 5439 5439 5439 | 5439 5439 10878 | 0
+120 120 60 180 | exhausted | 9754 9754 9754 | 9754 19506 29258 | 9754 9754 9754 | 9754 9754 19508 | 0
+241 120 60 90 | cut | 1 1 1 | 1 1 1 | 1 1 1 | 1 1 2 | 100011
+241 120 60 180 | exhausted | 1 1 1 | 1 1 1 | 1 1 1 | 1 1 2 | 0
+CA15E without its boundary, 120 120 60 180, all five parts: 48762 calls; one search is 9754
+CA15E without its boundary, 120 120 60 180, the settled outcome: 29258 calls; one search is 9754

@@ -1,0 +1,3 @@
+# Step REP35 (doc/TASK-LEAN-AFTER-654.md): labels that are fresh by construction, an experiment.
+Cleap/Bridge/REP35Fresh.lean
+Cleap/Tests/REP35Supply.lean

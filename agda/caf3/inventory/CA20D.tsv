@@ -1,0 +1,12 @@
+# Step CA20D. ../gate.py explains the kinds.
+core-root	clients/CA20D/Account.agda	--safe --cubical-compatible
+core-root	clients/CA20D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA20D/Depth.agda	--safe --cubical-compatible
+core-root	clients/CA20D/Flat.agda	--safe --cubical-compatible
+core-root	clients/CA20D/InPlace.agda	--safe --cubical-compatible
+core-root	clients/CA20D/Placed.agda	--safe --cubical-compatible
+refused	test/refused/CA20D/AtTheEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20D/Dropped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20D/OwesWidth.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20D/PerBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20D/Replayed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
