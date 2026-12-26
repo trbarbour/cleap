@@ -1,0 +1,5 @@
+clients/CA25N/Controls.agda
+clients/CA25N/Purse.agda
+clients/CA25N/Restored.agda
+clients/CA25N/Series.agda
+clients/CA25N/Shapes.agda
