@@ -1,0 +1,112 @@
+runs of `solve` for one node:
+  LeastPoint_look: 1
+  LeastPoint_Step_next: 0 or 1
+  LeastPoint_rows: 0 or 1 or 2 or 3
+  M84Once_node: 0 or 1
+  M84Once_rowsOnce: 0 or 1
+the edges of one node:
+  LeastPoint_Step_next: 0 or 1
+  LeastPoint_rows: 0 or 1 or 2
+  M84Once_rowsOnce: 0 or 1
+passes that only listen:
+  LeastPoint_searchWith: 0 or 1
+  LeastPoint_searchMore: 0 or 1 or 2
+  LeastPoint_trialEach: 1
+  LeastPoint_trialWithin: 1
+  M84Once_searchOnce: 0
+whole searches:
+  LeastPoint_refute_x3f: 0 or 1
+  LeastPoint_settled: 0 or 1
+  M84Once_refuteOnce: 0
+  M84Once_verdict: 0
+whole searches of step M84:
+  M84Once_refuteOnce: 0
+  M84Once_verdict: 0 or 1
+next turns of `coversFrom`:
+  LeastPoint_coversFrom: 0 or 1
+tests by `coversFrom` in one turn:
+  LeastPoint_coversFrom: 0 or 1
+
+old: 50093 requests, the answers agree; 42250 have a guard that can be shared out
+  tree, library: single runs 71,201 ms, 79,349 ms, 72,572 ms
+  tree, once: single runs 3,690 ms, 3,764 ms, 4,137 ms
+  verdict, library: single runs 144,045 ms, 148,272 ms, 142,689 ms
+  verdict, once: single runs 56,822 ms, 60,120 ms, 74,640 ms
+  search, library: single runs 79,736 ms, 84,479 ms, 81,585 ms
+  search, once: single runs 63,366 ms, 65,394 ms, 67,354 ms
+  explain, library: single runs 72,118 ms, 82,832 ms, 80,597 ms
+  explain, once: single runs 3,721 ms, 4,566 ms, 3,728 ms
+  tree, all (50093): solve 8,131,865 and 801,895; time 71,706 ms and 3,734 ms, saved 95%; slowest 221 ms and 35 ms; 99% 19 ms and 1.300 ms; slower 3489, by at most 0.594 ms
+  tree, first point (22865): solve 17,049 and 17,049; time 417 ms and 399 ms, saved 4%; slowest 0.611 ms and 0.628 ms; 99% 0.393 ms and 0.381 ms; slower 2469, by at most 0.210 ms
+  tree, numbers later (11020): solve 676,197 and 143,566; time 3,706 ms and 244 ms, saved 93%; slowest 68 ms and 14 ms; 99% 5.610 ms and 0.220 ms; slower 551, by at most 0.594 ms
+  tree, tree (1632): solve 11,737 and 11,737; time 295 ms and 289 ms, saved 2%; slowest 15 ms and 15 ms; 99% 3.382 ms and 3.357 ms; slower 194, by at most 0.283 ms
+  tree, open (14576): solve 7,426,882 and 629,543; time 67,287 ms and 2,803 ms, saved 96%; slowest 221 ms and 35 ms; 99% 34 ms and 3.600 ms; slower 275, by at most 0.000 ms
+  verdict, all (50093): solve 16,263,730 and 5,579,519; time 142,151 ms and 59,200 ms, saved 58%; slowest 436 ms and 127 ms; 99% 38 ms and 15 ms; slower 204, by at most 0.003 ms
+  verdict, first point (22865): solve 34,098 and 17,049; time 791 ms and 413 ms, saved 48%; slowest 1.207 ms and 0.650 ms; 99% 0.759 ms and 0.389 ms; slower 115, by at most 0.003 ms
+  verdict, numbers later (11020): solve 1,352,394 and 420,158; time 7,247 ms and 3,216 ms, saved 56%; slowest 134 ms and 34 ms; 99% 11 ms and 5.040 ms; slower 40, by at most 0.001 ms
+  verdict, tree (1632): solve 23,474 and 11,737; time 576 ms and 292 ms, saved 49%; slowest 29 ms and 14 ms; 99% 6.647 ms and 3.289 ms; slower 4, by at most 0.001 ms
+  verdict, open (14576): solve 14,853,764 and 5,130,575; time 133,538 ms and 55,280 ms, saved 59%; slowest 436 ms and 127 ms; 99% 69 ms and 27 ms; slower 45, by at most 0.000 ms
+  search, all (50093): solve 8,236,073 and 5,677,371; time 79,370 ms and 64,188 ms, saved 19%; slowest 229 ms and 123 ms; 99% 21 ms and 17 ms; slower 18066, by at most 4.979 ms
+  search, first point (22865): solve 22,865 and 22,865; time 534 ms and 530 ms, saved 1%; slowest 0.635 ms and 0.593 ms; 99% 0.404 ms and 0.400 ms; slower 11692, by at most 0.090 ms
+  search, numbers later (11020): solve 682,591 and 425,054; time 3,902 ms and 3,369 ms, saved 14%; slowest 64 ms and 33 ms; 99% 5.904 ms and 4.998 ms; slower 4524, by at most 0.861 ms
+  search, tree (1632): solve 11,737 and 11,737; time 292 ms and 292 ms, saved -0%; slowest 14 ms and 14 ms; 99% 3.354 ms and 3.226 ms; slower 874, by at most 0.623 ms
+  search, open (14576): solve 7,518,880 and 5,217,715; time 74,642 ms and 59,996 ms, saved 20%; slowest 229 ms and 123 ms; 99% 41 ms and 31 ms; slower 976, by at most 4.979 ms
+  explain, all (50093): solve 8,155,947 and 812,677; time 74,527 ms and 3,777 ms, saved 95%; slowest 240 ms and 35 ms; 99% 20 ms and 1.361 ms; slower 1595, by at most 0.418 ms
+  explain, first point (22865): solve 17,049 and 17,049; time 439 ms and 395 ms, saved 10%; slowest 0.774 ms and 0.570 ms; 99% 0.414 ms and 0.380 ms; slower 983, by at most 0.096 ms
+  explain, numbers later (11020): solve 676,197 and 143,566; time 3,873 ms and 242 ms, saved 94%; slowest 68 ms and 13 ms; 99% 5.828 ms and 0.209 ms; slower 296, by at most 0.418 ms
+  explain, tree (1632): solve 35,819 and 22,519; time 341 ms and 306 ms, saved 10%; slowest 16 ms and 15 ms; 99% 3.760 ms and 3.376 ms; slower 18, by at most 0.385 ms
+  explain, open (14576): solve 7,426,882 and 629,543; time 69,874 ms and 2,834 ms, saved 96%; slowest 240 ms and 35 ms; 99% 35 ms and 3.681 ms; slower 298, by at most 0.000 ms
+deep: 2000 requests, the answers agree; 2000 have a guard that can be shared out
+  tree, library: single runs 47 ms, 35 ms, 37 ms
+  tree, once: single runs 26 ms, 28 ms, 27 ms
+  verdict, library: single runs 77 ms, 73 ms, 72 ms
+  verdict, once: single runs 29 ms, 29 ms, 31 ms
+  search, library: single runs 36 ms, 36 ms, 36 ms
+  search, once: single runs 28 ms, 29 ms, 29 ms
+  explain, library: single runs 74 ms, 77 ms, 77 ms
+  explain, once: single runs 45 ms, 45 ms, 45 ms
+  tree, all (2000): solve 74,160 and 51,928; time 36 ms and 26 ms, saved 29%; slowest 0.294 ms and 0.099 ms; 99% 0.215 ms and 0.051 ms; slower 487, by at most 0.052 ms
+  tree, numbers later (239): solve 4,143 and 3,042; time 2.375 ms and 1.802 ms, saved 24%; slowest 0.173 ms and 0.055 ms; 99% 0.160 ms and 0.048 ms; slower 55, by at most 0.006 ms
+  tree, tree (1700): solve 42,786 and 42,786; time 22 ms and 21 ms, saved 3%; slowest 0.065 ms and 0.099 ms; 99% 0.046 ms and 0.044 ms; slower 432, by at most 0.052 ms
+  tree, open (61): solve 27,231 and 6,100; time 12 ms and 2.879 ms, saved 76%; slowest 0.294 ms and 0.082 ms; 99% 0.294 ms and 0.082 ms; slower 0, by at most 0.000 ms
+  verdict, all (2000): solve 148,320 and 54,860; time 72 ms and 28 ms, saved 61%; slowest 0.576 ms and 0.139 ms; 99% 0.419 ms and 0.075 ms; slower 1, by at most 0.001 ms
+  verdict, numbers later (239): solve 8,286 and 3,143; time 4.671 ms and 1.990 ms, saved 57%; slowest 0.358 ms and 0.074 ms; 99% 0.321 ms and 0.066 ms; slower 0, by at most 0.000 ms
+  verdict, tree (1700): solve 85,572 and 42,786; time 43 ms and 22 ms, saved 48%; slowest 0.143 ms and 0.053 ms; 99% 0.089 ms and 0.046 ms; slower 1, by at most 0.001 ms
+  verdict, open (61): solve 54,462 and 8,931; time 25 ms and 4.385 ms, saved 82%; slowest 0.576 ms and 0.139 ms; 99% 0.576 ms and 0.139 ms; slower 0, by at most 0.000 ms
+  search, all (2000): solve 74,160 and 54,860; time 36 ms and 28 ms, saved 21%; slowest 0.294 ms and 0.141 ms; 99% 0.211 ms and 0.074 ms; slower 1505, by at most 0.016 ms
+  search, numbers later (239): solve 4,143 and 3,143; time 2.307 ms and 1.914 ms, saved 17%; slowest 0.177 ms and 0.075 ms; 99% 0.148 ms and 0.064 ms; slower 151, by at most 0.004 ms
+  search, tree (1700): solve 42,786 and 42,786; time 21 ms and 22 ms, saved -3%; slowest 0.051 ms and 0.057 ms; 99% 0.043 ms and 0.045 ms; slower 1354, by at most 0.016 ms
+  search, open (61): solve 27,231 and 8,931; time 12 ms and 4.316 ms, saved 65%; slowest 0.294 ms and 0.141 ms; 99% 0.294 ms and 0.141 ms; slower 0, by at most 0.000 ms
+  explain, all (2000): solve 167,573 and 94,714; time 74 ms and 44 ms, saved 40%; slowest 0.291 ms and 0.098 ms; 99% 0.213 ms and 0.084 ms; slower 58, by at most 0.002 ms
+  explain, numbers later (239): solve 4,143 and 3,042; time 2.419 ms and 1.806 ms, saved 25%; slowest 0.179 ms and 0.052 ms; 99% 0.158 ms and 0.050 ms; slower 57, by at most 0.002 ms
+  explain, tree (1700): solve 136,199 and 85,572; time 60 ms and 40 ms, saved 33%; slowest 0.152 ms and 0.098 ms; 99% 0.124 ms and 0.085 ms; slower 1, by at most 0.002 ms
+  explain, open (61): solve 27,231 and 6,100; time 12 ms and 2.839 ms, saved 77%; slowest 0.291 ms and 0.064 ms; 99% 0.291 ms and 0.064 ms; slower 0, by at most 0.000 ms
+held: 3000 requests, the answers agree; 2709 have a guard that can be shared out
+  tree, library: single runs 8,700 ms, 9,163 ms, 8,974 ms
+  tree, once: single runs 397 ms, 399 ms, 406 ms
+  verdict, library: single runs 17,463 ms, 17,590 ms, 18,205 ms
+  verdict, once: single runs 7,305 ms, 7,389 ms, 7,867 ms
+  search, library: single runs 9,320 ms, 9,593 ms, 9,306 ms
+  search, once: single runs 7,602 ms, 7,657 ms, 7,870 ms
+  explain, library: single runs 8,649 ms, 8,556 ms, 12,359 ms
+  explain, once: single runs 402 ms, 404 ms, 585 ms
+  tree, all (3000): solve 514,110 and 39,783; time 8,789 ms and 400 ms, saved 95%; slowest 305 ms and 42 ms; 99% 28 ms and 1.690 ms; slower 91, by at most 0.121 ms
+  tree, first point (1045): solve 914 and 914; time 29 ms and 28 ms, saved 4%; slowest 0.623 ms and 0.552 ms; 99% 0.431 ms and 0.421 ms; slower 50, by at most 0.060 ms
+  tree, numbers later (888): solve 47,017 and 8,248; time 692 ms and 56 ms, saved 92%; slowest 119 ms and 31 ms; 99% 9.115 ms and 0.450 ms; slower 26, by at most 0.115 ms
+  tree, tree (73): solve 1,038 and 1,038; time 14 ms and 14 ms, saved -1%; slowest 4.470 ms and 4.592 ms; 99% 4.470 ms and 4.592 ms; slower 10, by at most 0.121 ms
+  tree, open (994): solve 465,141 and 29,583; time 8,054 ms and 302 ms, saved 96%; slowest 305 ms and 42 ms; 99% 79 ms and 4.971 ms; slower 5, by at most 0.000 ms
+  verdict, all (3000): solve 1,028,220 and 387,055; time 17,437 ms and 7,360 ms, saved 58%; slowest 581 ms and 121 ms; 99% 57 ms and 29 ms; slower 15, by at most 0.001 ms
+  verdict, first point (1045): solve 1,828 and 914; time 56 ms and 30 ms, saved 47%; slowest 1.117 ms and 0.589 ms; 99% 0.855 ms and 0.451 ms; slower 12, by at most 0.001 ms
+  verdict, numbers later (888): solve 94,034 and 33,032; time 1,368 ms and 593 ms, saved 57%; slowest 242 ms and 62 ms; 99% 18 ms and 8.576 ms; slower 0, by at most 0.000 ms
+  verdict, tree (73): solve 2,076 and 1,038; time 28 ms and 14 ms, saved 49%; slowest 8.849 ms and 4.587 ms; 99% 8.849 ms and 4.587 ms; slower 0, by at most 0.000 ms
+  verdict, open (994): solve 930,282 and 352,071; time 15,986 ms and 6,723 ms, saved 58%; slowest 581 ms and 121 ms; 99% 153 ms and 67 ms; slower 3, by at most 0.000 ms
+  search, all (3000): solve 526,670 and 399,176; time 9,246 ms and 7,617 ms, saved 18%; slowest 288 ms and 122 ms; 99% 29 ms and 28 ms; slower 920, by at most 1.016 ms
+  search, first point (1045): solve 1,045 and 1,045; time 33 ms and 32 ms, saved 2%; slowest 0.528 ms and 0.592 ms; 99% 0.437 ms and 0.429 ms; slower 470, by at most 0.064 ms
+  search, numbers later (888): solve 48,588 and 34,401; time 759 ms and 645 ms, saved 15%; slowest 119 ms and 60 ms; 99% 9.728 ms and 8.701 ms; slower 313, by at most 0.826 ms
+  search, tree (73): solve 1,038 and 1,038; time 14 ms and 14 ms, saved 1%; slowest 4.619 ms and 4.507 ms; 99% 4.619 ms and 4.507 ms; slower 36, by at most 0.165 ms
+  search, open (994): solve 475,999 and 362,692; time 8,439 ms and 6,926 ms, saved 18%; slowest 288 ms and 122 ms; 99% 78 ms and 67 ms; slower 101, by at most 1.016 ms
+  explain, all (3000): solve 516,206 and 40,769; time 8,734 ms and 412 ms, saved 95%; slowest 283 ms and 42 ms; 99% 28 ms and 1.757 ms; slower 152, by at most 0.240 ms
+  explain, first point (1045): solve 914 and 914; time 29 ms and 29 ms, saved 2%; slowest 0.596 ms and 0.610 ms; 99% 0.429 ms and 0.421 ms; slower 95, by at most 0.181 ms
+  explain, numbers later (888): solve 47,017 and 8,248; time 692 ms and 57 ms, saved 92%; slowest 121 ms and 32 ms; 99% 8.636 ms and 0.375 ms; slower 51, by at most 0.240 ms
+  explain, tree (73): solve 3,134 and 2,024; time 17 ms and 15 ms, saved 11%; slowest 4.854 ms and 4.546 ms; 99% 4.854 ms and 4.546 ms; slower 0, by at most 0.000 ms
+  explain, open (994): solve 465,141 and 29,583; time 7,996 ms and 311 ms, saved 96%; slowest 283 ms and 42 ms; 99% 79 ms and 4.930 ms; slower 6, by at most 0.000 ms

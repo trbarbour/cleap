@@ -1,0 +1,16 @@
+# Step M88 (doc/TASK-LEAN-AFTER-811.md): contradictions carried back through the eliminations, outside the build. `run.sh` says how to use it.
+name = "M88Measure"
+defaultTargets = ["m88"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m88"
+root = "Measure"

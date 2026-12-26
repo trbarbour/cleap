@@ -1,0 +1,16 @@
+# step M86 (doc/TASK-LEAN-AFTER-811.md): the check of a point under a limit, outside the build. `run.sh` says how to use it.
+name = "M86Measure"
+defaultTargets = ["M86"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M86"
+roots = ["Point"]

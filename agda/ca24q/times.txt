@@ -1,0 +1,29 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.84 (0.73-0.95) | 0.07 | 0.05
+64 keys, 1 row of one finished end | m | 1 | 22.44 (18.34-27.76) | 0.87 | 0.14
+64 keys, 1 row of one finished end | r | 1 | 98.54 (76.28-107.34) | 1.84 | 0.14
+64 keys, 1 row of one halted end | m | 1 | 37.84 (36.47-47.98) | 1.15 | 0.14
+64 keys, 1 row of one halted end | r | 1 | 155.13 (137.75-195.00) | 2.80 | 0.14
+64 keys, 8 rows of one finished end | m | 1 | 21.41 (20.08-27.34) | 1.28 | 0.15
+64 keys, 8 rows of one finished end | p | 1 | 165.44 (136.80-182.10) | 4.24 | 0.16
+64 keys, 8 rows of one finished end | r | 1 | 509.90 (472.50-600.08) | 11.92 | 0.15
+64 keys, 8 rows of one halted end | m | 1 | 248.15 (195.42-260.81) | 4.14 | 0.18
+64 keys, 8 rows of one halted end | p | 1 | 233.97 (224.95-247.47) | 5.78 | 0.18
+64 keys, 8 rows of one halted end | r | 1 | 804.82 (779.29-1047.49) | 18.81 | 0.15
+64 keys, 64 rows of one finished end | m | 1 | 36.73 (34.59-46.28) | 6.38 | 0.36
+64 keys, 64 rows of one finished end | p | 1 | 839.88 (819.88-1157.90) | 33.07 | 0.39
+64 keys, 64 rows of one finished end | r | 1 | 3694.66 (3484.67-4208.99) | 94.20 | 0.24
+64 keys, 64 rows of one halted end | m | 1 | 1200.89 (1094.82-1496.46) | 29.75 | 0.48
+64 keys, 64 rows of one halted end | p | 1 | 1639.13 (1467.12-1934.55) | 44.56 | 0.52
+64 keys, 64 rows of one halted end | r | 1 | 6424.83 (5822.61-7787.88) | 148.37 | 0.21
+256 keys, 64 rows of one finished end | m | 1 | 1099.43 (1001.45-1279.35) | 22.36 | 1.55
+256 keys, 64 rows of one finished end | p | 1 | 45217.42 (40067.32-53195.80) | 156.23 | 1.65
+256 keys, 1 row of a halted end | m | 1 | 4381.68 (4118.27-5450.76) | 12.09 | 0.97
+8 keys, 256 rows, each a finished end | m | 1 | 6.81 (5.97-7.88) | 14.59 | 0.35
+8 keys, 256 rows, each a finished end | p | 1 | 16.32 (14.28-17.49) | 19.07 | 0.36
+8 keys, 256 rows, each a finished end | r | 1 | 18.87 (15.01-21.45) | 20.60 | 0.33
+8 keys, 256 rows of 16 halted ends | m | 1 | 8.02 (7.52-8.68) | 15.33 | 0.43
+8 keys, 256 rows of 16 halted ends | p | 1 | 13.95 (10.61-16.05) | 18.87 | 0.48
+8 keys, 256 rows of 16 halted ends | r | 1 | 16.48 (16.07-22.21) | 21.36 | 0.33

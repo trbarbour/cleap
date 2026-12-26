@@ -9,6 +9,9 @@
                                 imports, and the three checks. It fills DIR, which must not exist. Half an hour
     trial.py sample DIR N       N roots of the present study, each by itself from nothing, against the interfaces in DIR
 
+With --agda v290 before the command, Agda 2.9.0 takes the place of the study's pin: a rehearsal of a change of the pin (step
+CAF11, doc/reports/REPORT-CAF11.md). The programs are then built against it.
+
 Exit codes: 0 as expected, 1 not. It needs Nix, and works on copies.
 """
 from __future__ import annotations
@@ -58,14 +61,14 @@ class Tools:
     prim: Path
 
 
-def tools() -> Tools:
-    def of(shell: Path, command: str) -> list[str]:
-        return subprocess.run(["nix-shell", "--pure", str(shell), "--run", command], capture_output=True, text=True, check=True).stdout.split()
-    agda, compilers, collect = of(AGDA / "caf3/toolchain.nix", 'echo "$PILOT" "$COMPILERS"; type -p collect')
-    [mine, kept] = of(HERE / "toolchain.nix", 'echo "$PILOT"; type -p kept')
-    assert mine == agda, "the two toolchains have different compilers"
+def tools(name: str) -> Tools:
+    def of(shell: Path, command: str, *args: str) -> list[str]:
+        return subprocess.run(["nix-shell", "--pure", str(shell), *args, "--run", command], capture_output=True, text=True, check=True).stdout.split()
+    pilot, compilers, collect = of(AGDA / "caf3/toolchain.nix", 'echo "$PILOT" "$COMPILERS"; type -p collect')
+    [agda, reader, kept] = of(HERE / "toolchain.nix", 'echo "$PILOT" "$READER"; type -p kept', "--argstr", "name", name)
+    assert name != "pin" or agda == pilot and Path(reader).resolve() == Path(f"{compilers}/pin/reader").resolve(), "the two toolchains have different compilers"
     prim = subprocess.run([agda, "--print-agda-data-dir"], capture_output=True, text=True, check=True).stdout.strip()
-    return Tools(agda, f"{compilers}/pin/reader", collect, kept, Path(prim) / "lib/prim")
+    return Tools(agda, reader, collect, kept, Path(prim) / "lib/prim")
 
 
 # What the interfaces keep, and what the two checks that only read them say.
@@ -214,18 +217,20 @@ class Kind:
     name: str
     definition: str             # of X, which borrows
     helper: str                 # Agda's module that binds the builtin
+    phrase: str                 # what the audit calls it
+    builtin: str                # the builtin, by Agda's name
     named: bool = False         # it can't do without the name
 
 
 BOX: Final = "data One : Set where\n  one : One\ndata Box {A : Set} (x : A) : Set where\n  box : Box x\n"
 KINDS: Final = (
-    Kind("a number", "X = box {x = 3}", "Agda.Builtin.Nat"),
-    Kind("a decimal number", "X = box {x = 1.5}", "Agda.Builtin.Float"),
-    Kind("a character", "X = box {x = 'c'}", "Agda.Builtin.Char"),
-    Kind("a text", 'X = box {x = "t"}', "Agda.Builtin.String"),
-    Kind("quote", "X = box {x = quote Box}", "Agda.Builtin.Reflection"),
-    Kind("quoteTerm", "X = box {x = quoteTerm Set}", "Agda.Builtin.Reflection"),
-    Kind("with … in", "X : One → One\nX x with x in e\n... | one = one", "Agda.Builtin.Equality", named=True),
+    Kind("a number", "X = box {x = 3}", "Agda.Builtin.Nat", "a number", "NATURAL"),
+    Kind("a decimal number", "X = box {x = 1.5}", "Agda.Builtin.Float", "a decimal number", "FLOAT"),
+    Kind("a character", "X = box {x = 'c'}", "Agda.Builtin.Char", "a character", "CHAR"),
+    Kind("a text", 'X = box {x = "t"}', "Agda.Builtin.String", "a text", "STRING"),
+    Kind("quote", "X = box {x = quote Box}", "Agda.Builtin.Reflection", "`quote`", "QNAME"),
+    Kind("quoteTerm", "X = box {x = quoteTerm Set}", "Agda.Builtin.Reflection", "`quoteTerm`", "AGDATERM"),
+    Kind("with … in", "X : One → One\nX x with x in e\n... | one = one", "Agda.Builtin.Equality", "`with … in`", "EQUALITY", named=True),
 )
 PLACES: Final = ("public", "private, unused", "without a name")
 
@@ -235,6 +240,32 @@ def placed(k: Kind, place: str) -> str:
         case "public": return k.definition.replace("X", "b") + "\n"
         case "private, unused": return "private\n" + "".join(f"  {l}\n" for l in k.definition.replace("X", "b").splitlines())
         case _: return k.definition.replace("X", "_") + "\n"
+
+
+@dataclass(frozen=True)
+class Control:
+    """A borrower, or a correct module, that is easy to misjudge."""
+    name: str
+    helper: str                 # Agda's module that H imports
+    text: str                   # of B
+    imports: str                # what B imports, by the evidence
+    finding: str = ""           # what the audit says of B, if B borrows
+
+
+STEPS: Final = "data One : Set where\n  one : One\n_>>=_ : One → (One → One) → One\none >>= f = f one\n"
+DO: Final = "private\n  f : One → One\n  f x with (do\n    let y = x\n    z ← y\n    z) in e\n  ... | one = one\n"
+CONTROLS: Final = (
+    Control("a let without in, in a do within a with … in", "Agda.Builtin.Equality", STEPS + DO, "Agda.Primitive", "writes `with … in` in line 12, and nothing that it imports binds the builtin EQUALITY"),
+    Control("the same, with the import", "Agda.Builtin.Equality", "import Agda.Builtin.Equality\n" + STEPS + DO, "Agda.Builtin.Equality Agda.Primitive"),
+    Control("with without in, and later a do that has a let with in and one without", "Agda.Builtin.Equality",
+            STEPS + "f : One → One\nf x with x\n... | one = do\n  let y = one\n  z ← let w = y in w\n  (let v = z in v)\n", "Agda.Primitive"),
+    Control("a let with in, within a with without in", "Agda.Builtin.Equality", STEPS + "f : One → One\nf x with (let y = x in ((y)))\n... | one = one\n", "Agda.Primitive"),
+    Control("comments, names, the number of a fixity, and the text of a warning", "Agda.Builtin.Nat",
+            BOX + "-- 3 'c' \"t\" quote\n{- with x in 1.5 -}\nx3 : One → One → One\nx3 one one = one\ninfixl 6 _+1_\n_+1_ : One → One → One\n_+1_ = x3\n{-# WARNING_ON_USAGE x3 \"it has 1 value\" #-}\n", "Agda.Primitive"),
+    Control("a number of a type of its own, by FromNat", "Agda.Builtin.FromNat",
+            "open import Agda.Builtin.FromNat\nopen import Agda.Builtin.Unit\ndata One : Set where\n  one : One\ninstance\n  n : Number One\n  n = record { Constraint = λ _ → ⊤ ; fromNat = λ _ → one }\nx : One\nx = 3\n", "Agda.Builtin.FromNat Agda.Builtin.Unit Agda.Primitive"),
+    Control("a plain number, beside a module that brings FromNat", "Agda.Builtin.FromNat", f"open import Agda.Builtin.Nat\n{BOX}private\n  b = box {{x = 3}}\nx : Nat\nx = 3\n", "Agda.Builtin.Nat Agda.Primitive"),
+)
 
 
 @dataclass(frozen=True)
@@ -263,8 +294,7 @@ def borrow(t: Tools, d: Path, text: str, helper: str) -> Seen:
 NOTHING: Final = "[NoBindingForBuiltin]"
 
 
-def kinds() -> int:
-    t = tools()
+def kinds(t: Tools) -> int:
     jobs = [(f"{k.name}, {place}", placed(k, place), k, place == "public", borrows) for k in KINDS for place in PLACES if not (k.named and place == "without a name") for borrows in (True, False)]
     good = 0
     with tempfile.TemporaryDirectory(prefix="caf10-") as tmp, ThreadPoolExecutor(WORKERS) as pool:
@@ -272,13 +302,27 @@ def kinds() -> int:
             n, (name, text, k, stays, borrows) = x
             s = borrow(t, Path(tmp) / str(n), BOX + text if borrows else f"import {k.helper}\n{BOX}{text}", k.helper)
             plain = "imports Agda.Primitive" if borrows else f"imports {' '.join(sorted(['Agda.Primitive', k.helper]))}"
+            if borrows:         # what the audit finds since it has both checks (REPORT-CAF10.md, P1)
+                line = 3 + (BOX + text[:text.index("with" if k.named else "{x =")]).count("\n")
+                plain += f"; uses {k.helper} and doesn't import it" if stays else ""
+                plain += f"; writes {k.phrase} in line {line}, and nothing that it imports binds the builtin {k.builtin}"
             wanted = Seen("", NOTHING if borrows else "", plain, borrows and stays, borrows, borrows)
             return s == wanted, row(name + ("" if borrows else ", with the import"), s) + ("" if s == wanted else f"\n        expected {wanted}")
         for ok, text in pool.map(one, enumerate(jobs)):
             good += ok
             print(("ok      " if ok else "FAILED  ") + text, flush=True)
-    print(f"{good} of {len(jobs)} as expected")
-    return 0 if good == len(jobs) else 1
+        def control(x: tuple[int, Control]) -> tuple[bool, str]:
+            n, c = x
+            s = borrow(t, Path(tmp) / f"control{n}", c.text, c.helper)
+            borrows = bool(c.finding)
+            wanted = Seen("", NOTHING if borrows else "", f"imports {c.imports}" + (f"; {c.finding}" if borrows else ""), False, borrows, borrows)
+            return s == wanted, row(c.name, s) + ("" if s == wanted else f"\n        expected {wanted}")
+        for ok, text in pool.map(control, enumerate(CONTROLS)):
+            good += ok
+            print(("ok      " if ok else "FAILED  ") + text, flush=True)
+    total = len(jobs) + len(CONTROLS)
+    print(f"{good} of {total} as expected")
+    return 0 if good == total else 1
 
 
 def row(name: str, s: Seen) -> str:
@@ -367,8 +411,8 @@ SETS: Final = (
 )
 
 
-def orders() -> int:
-    t, bad = tools(), 0
+def orders(t: Tools) -> int:
+    bad = 0
     with tempfile.TemporaryDirectory(prefix="caf10-") as tmp, ThreadPoolExecutor(WORKERS) as pool:
         for n, s in enumerate(SETS):
             tree = Path(tmp) / f"{n}"
@@ -423,8 +467,7 @@ def taken[T](todo: SimpleQueue[T]) -> Iterator[T]:
             return
 
 
-def whole(d: Path) -> int:
-    t = tools()
+def whole(t: Tools, d: Path) -> int:
     d.mkdir(parents=True)
     unpack(d / "joint")
     r = run(t, d / "joint", d / "home", [named(p) for p in roots_of(AGDA)])
@@ -467,8 +510,7 @@ def whole(d: Path) -> int:
     return 1 if found or names or tokens or len(took) != len(modules) else 0
 
 
-def sample(d: Path, count: int) -> int:
-    t = tools()
+def sample(t: Tools, d: Path, count: int) -> int:
     joint = json.loads((d / "joint.json").read_text())
     own: dict[Module, float] = joint["alone"]
     k = kept(t, d / "joint")
@@ -495,6 +537,7 @@ def sample(d: Path, count: int) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(prog="trial.py")
+    ap.add_argument("--agda", choices=("pin", "v290"), default="pin")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("kinds")
     sub.add_parser("orders")
@@ -503,11 +546,12 @@ def main() -> int:
     s.add_argument("directory", type=Path)
     s.add_argument("count", type=int)
     a = ap.parse_args()
+    t = tools(a.agda)
     match a.command:
-        case "kinds": return kinds()
-        case "orders": return orders()
-        case "whole": return whole(a.directory.resolve())
-        case _: return sample(a.directory.resolve(), a.count)
+        case "kinds": return kinds(t)
+        case "orders": return orders(t)
+        case "whole": return whole(t, a.directory.resolve())
+        case _: return sample(t, a.directory.resolve(), a.count)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+Cleap.Tests.REP67Queries.bound.L: validated
+Cleap.Tests.REP67Queries.equalOpen.L: validated
+Cleap.Tests.REP67Queries.equalRead.L: validated
+Cleap.Tests.REP67Queries.misplaced.L: validated
+Cleap.Tests.REP67Queries.orElse.L: validated
+Cleap.Tests.REP67Queries.replaced.L: validated
+Cleap.Tests.REP67Queries.selfDiffers.L: validated
+Cleap.Tests.REP67Queries.twoDiffer.L: validated

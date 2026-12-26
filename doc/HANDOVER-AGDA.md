@@ -2,11 +2,21 @@
 
 Use this page to resume independent review of the Cubical Agda (CA) stream of CLeaP in `trbarbour/cleap`. Tim makes project decisions. Claude Code implements and coordinates the work. The reviewer checks the mathematics, architecture and experimental evidence, advises Tim on proposals and prepares the next briefs.
 
+## Current checkpoint after CA23
+
+Use the [CA23 review](REVIEW-AGDA-CA23.md) and [CA24 and CAF11 dispatch](TASK-AGDA-CA24.md#dispatch) ahead of earlier checkpoints and assignment lists. Fifteen independent starts use [#863](https://github.com/trbarbour/cleap/tree/01be3ec847ba15075c2f918e327ed5881e20bc81). Five [later studies](TASK-AGDA-CA24.md#after-landing) have separate prerequisites. Check assignments locally. Tim wants Claude to merge the review through the shared queue. [#813](https://github.com/trbarbour/cleap/pull/813) was still open at inspection. Keep its historical review and briefs when integrating.
+
+- **Landed since the previous review.** #785 and #807 split the audit and added the retained-name check. [#861](https://github.com/trbarbour/cleap/pull/861) includes CA11J change 11, CA23B/C/D/G/M/N and CAF10. CA20G is already landed. Keep the two-class rule and constructive core.
+- **Saved searches.** Tim adopted the format. [#862](https://github.com/trbarbour/cleap/pull/862) includes CA23O. Check its final revision against the review. A canonical text need not encode the writer's actual position. Insertions and deletions can escape detection. Distinguish header admission, replay validation and real history. CA23D establishes a cumulative replay cap across moves. Keep a ready session if a move cannot be funded.
+- **Corrections and results.** CA23G corrects my earlier reading of CA22E. A single answer can force only one compiled valuation. Price later blocks on demand. Prefer CA23M for the fee study at every fuel. The two-adjustment bound has a paper argument in the review. CA23N makes the choice of traversal observable. Treat assignment position, success rank and distinct projection separately.
+- **Decisions for Tim.** Consider CA23Q for CA19F after validating settlement through the package. Recommend CAF10 P2 on pin changes and a trial of P1 before any gate change. Track the coordinator's [third study job](https://github.com/trbarbour/cleap/pull/847) independently.
+- **Next review.** Check CA23L and R, the final CA23F and P revisions seen on study branches, and changes to other pending reports against the pinned links. Preserve previous owners. No shared solver, pin or host change is authorised by these briefs.
+
 ## Starting a fresh conversation
 
 > Resume independent Cubical Agda review in trbarbour/cleap. Read doc/HANDOVER-AGDA.md on main, check what has landed since its checkpoint and identify any review PR already in progress.
 
-1. Record the current `main` SHA. Read the top table of [STREAMS](STREAMS.md), its linked CA plan and [coordinator instructions](../CLAUDE.md). Follow the current brief if it supersedes this checkpoint.
+1. Record the current `main` SHA. Read the top table of [STREAMS](STREAMS.md), its linked CA plan and [coordinator instructions](../CLAUDE.md). Use the newest CA dispatch. Older plans below are historical.
 2. Check open PRs, recent merges and batch membership. A closed study may have landed inside a batch. Verify the exact member head and files on the landed tree. Check for an existing review branch before drafting another. GitHub cannot tell you every local assignment.
 3. Compare each new [report](reports/) and [trace](trace/) with its brief, Agda declarations, executable entry point and relevant checks. Separate what is proved, tested, measured or conjectured. State what you reran. Identify missing hypotheses, give small counterexamples and say which proposals to accept, restrict or defer.
 4. When Tim requests another round, put the review and actionable briefs in Markdown. Update the CA pointers in the coordinator documents and refresh the checkpoint below in the same PR. Preserve concurrent edits from the other streams. Give Tim a concise answer with links and any outstanding decisions.
