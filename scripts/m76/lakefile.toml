@@ -1,0 +1,16 @@
+# Step M76 (doc/TASK-LEAN-AFTER-754.md): the finder with a limit on its numbers, on many requests, outside the build. `run.sh` says how to use it.
+name = "M76Measure"
+defaultTargets = ["m76"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m76"
+root = "Measure"

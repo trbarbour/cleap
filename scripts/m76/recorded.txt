@@ -1,0 +1,99 @@
+m33: 10162 requests
+m45: 4345 requests
+thousands: 1000 requests
+scaled: 300 requests
+long: 320 requests
+constants: 1400 requests
+
+== m33: 10162 requests, 12537 starting tables (1828 requests with a restart), 130729 operations
+  old: {'excluded': 5023, 'point': 4227, 'stopped': 912}
+  first table: median 3, 99% 6, most 7 ; largest bound: median 8, 99% 40, most 53 ; longest in a table: median 5, 99% 23, most 29
+  a later starting table longer than the first: 76 ; longer than every bound: 0 ; the first longer than every bound: 1743
+  evidence of exclusions, longest number in a line: median 3, 99% 14, most 20 ; longest product in a sum: median 4, 99% 14, most 20 ; a product longer than all in the run: 0
+  64 digits: step M57 halts 0, lost {}; here 0 at a starting table (0 at a restart) and 0 at an operation, lost {}
+    answered by step M57 and not here: 0 {}
+  128 digits: step M57 halts 0, lost {}; here 0 at a starting table (0 at a restart) and 0 at an operation, lost {}
+    answered by step M57 and not here: 0 {}
+  time: old 1326.75 ms (median 8.9 µs), m57-64 1625.99 ms (median 11.4 µs), m76-64 1613.36 ms (median 11.9 µs), m57-128 1603.81 ms (median 11.2 µs), m76-128 1648.77 ms (median 12.4 µs)
+
+== m45: 4345 requests, 5060 starting tables (673 requests with a restart), 19069 operations
+  old: {'excluded': 2533, 'point': 1570, 'stopped': 242}
+  first table: median 3, 99% 3, most 7 ; largest bound: median 6, 99% 21, most 30 ; longest in a table: median 5, 99% 12, most 17
+  a later starting table longer than the first: 6 ; longer than every bound: 0 ; the first longer than every bound: 1177
+  evidence of exclusions, longest number in a line: median 3, 99% 8, most 11 ; longest product in a sum: median 3, 99% 8, most 11 ; a product longer than all in the run: 0
+  64 digits: step M57 halts 0, lost {}; here 0 at a starting table (0 at a restart) and 0 at an operation, lost {}
+    answered by step M57 and not here: 0 {}
+  128 digits: step M57 halts 0, lost {}; here 0 at a starting table (0 at a restart) and 0 at an operation, lost {}
+    answered by step M57 and not here: 0 {}
+  time: old 80.00 ms (median 5.9 µs), m57-64 90.60 ms (median 6.4 µs), m76-64 98.50 ms (median 7.3 µs), m57-128 91.41 ms (median 6.4 µs), m76-128 97.21 ms (median 7.2 µs)
+
+== thousands: 1000 requests, 1388 starting tables (388 requests with a restart), 10297 operations
+  old: {'excluded': 575, 'point': 64, 'stopped': 361}
+  first table: median 15, 99% 15, most 15 ; largest bound: median 51, 99% 109, most 115 ; longest in a table: median 37, 99% 64, most 66
+  a later starting table longer than the first: 0 ; longer than every bound: 0 ; the first longer than every bound: 182
+  evidence of exclusions, longest number in a line: median 24, 99% 49, most 50 ; longest product in a sum: median 25, 99% 49, most 50 ; a product longer than all in the run: 0
+  64 digits: step M57 halts 300, lost {'excluded': 66, 'point': 6}; here 0 at a starting table (0 at a restart) and 300 at an operation, lost {'excluded': 66, 'point': 6}
+    answered by step M57 and not here: 0 {}
+  128 digits: step M57 halts 0, lost {}; here 0 at a starting table (0 at a restart) and 0 at an operation, lost {}
+    answered by step M57 and not here: 0 {}
+
+== scaled: 300 requests, 340 starting tables (40 requests with a restart), 1554 operations
+  old: {'excluded': 251, 'point': 25, 'stopped': 24}
+  first table: median 11, 99% 12, most 12 ; largest bound: median 36, 99% 89, most 97 ; longest in a table: median 22, 99% 50, most 51
+  a later starting table longer than the first: 0 ; longer than every bound: 0 ; the first longer than every bound: 48
+  evidence of exclusions, longest number in a line: median 17, 99% 35, most 42 ; longest product in a sum: median 17, 99% 36, most 43 ; a product longer than all in the run: 0
+  64 digits: step M57 halts 32, lost {'excluded': 22, 'point': 5}; here 0 at a starting table (0 at a restart) and 32 at an operation, lost {'excluded': 22, 'point': 5}
+    answered by step M57 and not here: 0 {}
+  128 digits: step M57 halts 0, lost {}; here 0 at a starting table (0 at a restart) and 0 at an operation, lost {}
+    answered by step M57 and not here: 0 {}
+  time: old 2417.56 ms (median 15.3 µs), m57-64 1425.06 ms (median 17.1 µs), m76-64 1428.61 ms (median 17.8 µs), m57-128 2422.88 ms (median 17.5 µs), m76-128 2397.67 ms (median 18.7 µs)
+
+== constants: 1400 requests, 1913 starting tables (401 requests with a restart), 10253 operations
+  old: {'excluded': 780, 'point': 415, 'stopped': 205}
+  first table: median 66, 99% 130, most 130 ; largest bound: median 74, 99% 150, most 155 ; longest in a table: median 72, 99% 140, most 143
+  a later starting table longer than the first: 6 ; longer than every bound: 0 ; the first longer than every bound: 273
+  evidence of exclusions, longest number in a line: median 68, 99% 135, most 138 ; longest product in a sum: median 68, 99% 135, most 138 ; a product longer than all in the run: 0
+  64 digits: step M57 halts 933, lost {'excluded': 478, 'point': 279}; here 799 at a starting table (0 at a restart) and 280 at an operation, lost {'excluded': 586, 'point': 317}
+    answered by step M57 and not here: 146 {'excluded': 108, 'point': 38} C:66:2 any C:66:3 any C:66:10 any
+  128 digits: step M57 halts 422, lost {'excluded': 195, 'point': 132}; here 199 at a starting table (0 at a restart) and 257 at an operation, lost {'excluded': 223, 'point': 138}
+    answered by step M57 and not here: 34 {'excluded': 28, 'point': 6} C:130:1 any C:130:5 any C:130:7 any
+  time: old 158.44 ms (median 20.2 µs), m57-64 29.97 ms (median 3.0 µs), m76-64 29.22 ms (median 2.6 µs), m57-128 94.95 ms (median 11.6 µs), m76-128 95.44 ms (median 11.9 µs)
+
+m33 and m45 together: old 1406.76 ms, m57-64 1716.59 ms, m76-64 1711.86 ms, m57-128 1695.23 ms, m76-128 1745.98 ms
+
+== long: the first phase of one round, 20 systems of each kind
+  limit 64, 4 unknowns, 8 digits: step M57 {'clash': 5, 'reached': 15}, here {'clash': 5, 'reached': 15}
+  limit 64, 4 unknowns, 32 digits: step M57 {'clash': 4, 'long': 15, 'reached': 1}, here {'clash': 4, 'long': 15, 'reached': 1}
+  limit 64, 4 unknowns, 128 digits: step M57 {'clash': 1, 'long': 17, 'reached': 2}, here {'start': 20}
+  limit 64, 4 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 64, 8 unknowns, 8 digits: step M57 {'clash': 3, 'long': 9, 'reached': 8}, here {'clash': 3, 'long': 9, 'reached': 8}
+  limit 64, 8 unknowns, 32 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 64, 8 unknowns, 128 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 64, 8 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 64, 12 unknowns, 8 digits: step M57 {'clash': 1, 'long': 18, 'reached': 1}, here {'clash': 1, 'long': 18, 'reached': 1}
+  limit 64, 12 unknowns, 32 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 64, 12 unknowns, 128 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 64, 12 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 64, 16 unknowns, 8 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 64, 16 unknowns, 32 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 64, 16 unknowns, 128 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 64, 16 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 128, 4 unknowns, 8 digits: step M57 {'clash': 5, 'reached': 15}, here {'clash': 5, 'reached': 15}
+  limit 128, 4 unknowns, 32 digits: step M57 {'clash': 7, 'long': 10, 'reached': 3}, here {'clash': 7, 'long': 10, 'reached': 3}
+  limit 128, 4 unknowns, 128 digits: step M57 {'clash': 1, 'long': 17, 'reached': 2}, here {'clash': 1, 'long': 17, 'reached': 2}
+  limit 128, 4 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 128, 8 unknowns, 8 digits: step M57 {'clash': 6, 'reached': 14}, here {'clash': 6, 'reached': 14}
+  limit 128, 8 unknowns, 32 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 128, 8 unknowns, 128 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 128, 8 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 128, 12 unknowns, 8 digits: step M57 {'clash': 6, 'long': 10, 'reached': 4}, here {'clash': 6, 'long': 10, 'reached': 4}
+  limit 128, 12 unknowns, 32 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 128, 12 unknowns, 128 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 128, 12 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+  limit 128, 16 unknowns, 8 digits: step M57 {'clash': 1, 'long': 17, 'reached': 2}, here {'clash': 1, 'long': 17, 'reached': 2}
+  limit 128, 16 unknowns, 32 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 128, 16 unknowns, 128 digits: step M57 {'long': 20}, here {'long': 20}
+  limit 128, 16 unknowns, 512 digits: step M57 {'long': 20}, here {'start': 20}
+
+15463 derivations and points checked without Lean
+
