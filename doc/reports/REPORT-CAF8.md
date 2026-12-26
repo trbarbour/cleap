@@ -114,7 +114,9 @@ The last row uses the real rule of `all green` with the verdict as one more job 
 
 ## 8. A gap in the present gate
 
-While I looked for differences I found that **a core module can use forcing without the gate noticing.** The policy keeps `Agda.Builtin.Strict` out of verified core. But a module can declare the primitive `primForce` itself, with no import, and Agda accepts that under `--safe`. The gate passes such a module as core, and so does the split ([`roots.txt`](../../agda/caf8/recorded/roots.txt), last case).
+**Repaired on 26 December, after Tim approved the rule.** The audit now refuses an audited module of either class that declares a primitive or binds a builtin. Agda's own interface says so, not a search of the text. The rest of this section is what I found before that.
+
+While I looked for differences I found that **a core module can use forcing without the gate noticing.** The policy keeps `Agda.Builtin.Strict` out of verified core. But a module can declare the primitive `primForce` itself, with no import, and Agda accepts that under `--safe`. The gate passed such a module as core, and so did the split. [`roots.txt`](../../agda/caf8/recorded/roots.txt) has the same case with the rule, last in the list.
 
 - **Nothing in the study does this.** I searched all sources for `primitive` and `BUILTIN`.
 - **It isn't a way to prove something false.** Agda refuses the one dangerous primitive that I tried, `primEraseEquality`. The gap concerns the boundary between the classes.

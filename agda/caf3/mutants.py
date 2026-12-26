@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The proposed job on changed copies of the study (step CAF3). Nothing in the checkout changes.
+"""Part `roots` of the check on changed copies of the study (step CAF3). Nothing in the checkout changes.
 
-Each copy is a git repository of its own with candidate.patch applied: its first commit holds a part of the study, taken
+Each copy is a git repository of its own: its first commit holds a part of the study, taken
 from the real one, and its second commit one change. The job's own command runs there, `agda/scripts/check.sh roots`, with
 the first commit as the base. Expected are the exit code and *all* the findings, each by a part of its text.
 
@@ -183,6 +183,14 @@ _ = refl
 """
 
 S: Final = "Agda.Builtin.Strict"
+FORCES: Final = module("CA99.Force", "Agda.Primitive") + """open Agda.Primitive
+primitive
+  primForce : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) → (∀ x → B x) → B x
+"""
+BINDS: Final = module("CA99.Literal", "Kics.Base") + """number : {A : Set} → A → A
+number x = x
+{-# BUILTIN FROMNAT number #-}
+"""
 UNEXPLAINED: Final = "and no line that this change adds in caf3/changes/ says why"
 WARNS: Final = "treats warnings otherwise"
 BAG_OFF: Final = "Kics.Bag switches off the warning UnsupportedIndexedMatch_"
@@ -237,6 +245,13 @@ MUTANTS: Final[tuple[Mutant, ...]] = (
     Mutant("support imports Agda.Builtin.IO", adding({"Print": [S, "Agda.Builtin.IO"]}, support("Print")), 1,
            ("CA99.Print is support and imports Agda.Builtin.IO " + boundary("CA99.Print", "Agda.Builtin.IO"),)),
     Mutant("twin: support forces a sum", adding({"Sum": ACCUMULATOR}, support("Sum")), 0),
+    # What a module takes of Agda's own without an import.
+    Mutant("core declares primForce itself", adding({"Force": FORCES}, root("Force")), 1, ("CA99.Force declares the primitive primForce itself " + boundary("CA99.Force"),)),
+    Mutant("core reaches a module that declares it", adding({"Force": FORCES, "Proof": ["CA99.Force"]}, core("Force"), root("Proof")), 1,
+           ("CA99.Force declares the primitive primForce itself " + boundary("CA99.Proof", "CA99.Force"),)),
+    Mutant("support declares primForce itself", adding({"Force": FORCES}, support("Force")), 1, ("CA99.Force declares the primitive primForce itself",)),
+    Mutant("core binds a builtin itself", adding({"Literal": BINDS}, root("Literal")), 1, ("CA99.Literal binds the builtin FROMNAT itself",)),
+    Mutant("twin: the same function without the binding", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}\n", "")}, root("Literal")), 0),
     Mutant("the two programs declared core", programs_as_core, 1, (boundary("CA10F.Program", S),), roots=PROGRAMS),
     Mutant("core reaches CA10F.Program", adding({"Between": ["CA10F.Program"], "Proof": ["CA99.Between"]}, core("Between"), root("Proof")), 1,
            (boundary("CA99.Proof", "CA99.Between", "CA10F.Program"),), roots=PROGRAMS),
@@ -277,7 +292,7 @@ def closure(roots: Sequence[str]) -> dict[str, set[str]]:
 
 
 def baseline(at: Path, roots: Sequence[str]) -> None:
-    """A repository with a part of the study: these modules, all that they reach, and the job as the patch would have it."""
+    """A repository with a part of the study: these modules, all that they reach, and the job."""
     wanted = closure(roots)
     below = set().union(*(i for p, i in wanted.items() if p not in PROGRAMS))
     keep = [*wanted, "cleap-agda.agda-lib", "clients/clients.agda-lib", "test/refused/Postulate.agda", "caf3/gate.py", "caf3/audit.sh", "caf3/toolchain.nix", "caf3/src/Collect.hs"]
@@ -300,7 +315,6 @@ def baseline(at: Path, roots: Sequence[str]) -> None:
     (agda / gate.CHANGES).mkdir()
     (agda / gate.CHANGES / "OLD.tsv").write_text("# none yet\n")
     git(at, "init", "-q")
-    git(at, "apply", str(AGDA / "caf3/candidate.patch"))
     commit(at)
 
 

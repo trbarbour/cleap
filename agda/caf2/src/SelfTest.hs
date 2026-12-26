@@ -126,6 +126,8 @@ rootTests tools scratch = do
       , ("a module below that switches off a warning", pragma "-WnoUnsupportedIndexedMatch", violates "Kics.Bag" "switches off the warning UnsupportedIndexedMatch_")
       , ("a module below with another option that Agda accepts", pragma "--termination-depth=3", violates "Kics.Bag" "_optTerminationDepth")
       , ("a module below with --erasure", pragma "--erasure", stops "[InfectiveImport]")
+      , ("a module below that declares a primitive itself", edit "\nopen import Kics.Base\n" ("\nopen import Kics.Base\nopen import Agda.Primitive\nprimitive\n"
+          ++ "  primForce : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) → (∀ x → B x) → B x\n"), violates "Kics.Bag" "declares the primitive primForce")
       , ("a module that isn't there", importing "Kics.Nowhere", stops "[FileNotFound]")
       , ("a module in two places", \ copy -> createDirectory (copy </> "clients/Kics") >> writeFile (copy </> "clients/Kics/Bag.agda") "module Kics.Bag where\n", either (const True) (const False))
       , ("a library file without -W error", \ copy -> writeFile (copy </> "cleap-agda.agda-lib") "name: cleap-agda\ninclude: src clients test/refused\ndepend: cubical\nflags: --safe\n",

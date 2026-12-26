@@ -30,3 +30,19 @@ Source: `doc/TASK-AGDA-CA20.md`, CAF8 and its common acceptance; `doc/REVIEW-AGD
 No Agda module, no assumption and no audited root is added, so there is no inventory entry.
 
 **The clean check at `790d90c`:** the audit passed three times in the timed rounds. The other seven parts passed on this step's own tree, and so did the inventory's gate against the base.
+
+## The rule on primitives and builtins (26 December, a change of its own)
+
+Tim approved it on 26 December, from section 8 of the report: an audited module, verified core or executable support, declares no primitive and binds no builtin.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Agda's account decides, not a search of the text | `agda/caf2/src/Reader.hs` prints what a module's own interface binds (`iBuiltin`): lines `binding`, each a `primitive` or a `builtin` | It compiles for each compiler of CAF2 |
+| A finding, by the module's name, in either class and wherever it lies below a root | `breaches` in `agda/caf3/src/Collect.hs`, and in `agda/caf2/src/Roots.hs` for the older tool | Five new cases of `agda/caf3/mutants.py`, one a twin; one new case of `agda/caf2/src/SelfTest.hs` |
+| Agda's own modules may bind theirs | The rule is for the project's modules only | The whole study passes |
+
+**Rejected: a search of the sources for `primitive` and `BUILTIN`.** It would need Agda's rules for comments and layout, which the gate doesn't have. **Rejected: a list of permitted primitives.** No module needs one. A list can come when one does, with a review.
+
+**Only a module's own interface counts.** Agda keeps a module's bindings apart from those that it imports, so a client of `Agda.Builtin.Nat` binds nothing.
+
+`agda/caf3/mutants.py` applied CAF3's candidate patch to each copy. That has been on `main` since the activation, so the patch no longer applied and the tool couldn't start. It now takes the job from the checkout.

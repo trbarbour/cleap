@@ -39,15 +39,9 @@ SPLIT: Final = [sys.executable, str(HERE / "split.py")]
 
 
 def start_of(at: Path, roots: Sequence[str]) -> None:
-    """CAF3's small study as a repository. Its patch for CI has long been applied to the files that it copies."""
-    real = mutants.git
-
-    def git(where: Path, *args: str) -> None:
-        if args[0] != "apply":
-            real(where, *args)
+    """CAF3's small study as a repository."""
     at.mkdir()
-    with patch.object(mutants, "git", git):
-        mutants.baseline(at, roots)
+    mutants.baseline(at, roots)
 
 
 @dataclass(frozen=True)
@@ -151,8 +145,9 @@ ROOTS: Final[tuple[Case, ...]] = (
     Case("a builtin bound in one job alone, and Agda's own module for it in the other", two_places({"A": bound("CA98.A")}, {"B": module("CA99.B", "Agda.Builtin.FromNat")}), 2),
     Case("a builtin bound in both jobs, by two modules", two_places({"A": bound("CA98.A")}, {"B": bound("CA99.B")}), 2),
     Case("a builtin bound twice in one job", two_places({"A": bound("CA98.A"), "B": bound("CA98.B")}, {"C": module("CA99.C", "Kics.Base")}), 2),
-    Case("twin: a builtin bound in one place", two_places({"A": bound("CA98.A")}, {"B": module("CA99.B", "Kics.Base")}), 0),
-    Case("the gate's own gap: core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 0),
+    # Since 26 December no audited module may declare a primitive or bind a builtin: the report's section 8.
+    Case("a builtin bound in one place", two_places({"A": bound("CA98.A")}, {"B": module("CA99.B", "Kics.Base")}), 1),
+    Case("core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 1),
 )
 
 
