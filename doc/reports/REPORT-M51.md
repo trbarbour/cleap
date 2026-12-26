@@ -126,7 +126,7 @@ All systems are generated. How often users' queries come to this finder isn't kn
 
 **Timing:** one container with 4 cores (Xeon, 2.1 GHz) and nothing else running, compiled Lean. For each request the median of three runs, the second in the reverse order of ways.
 
-CHECKS_PLACEHOLDER
+**Run locally**, all with exit code 0, on Lean 4.36.0, after merging main 33310d4: `lake build --wfail` (2,317 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `value_readers.py`; `import-bounds.py`; `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
 
 **Compiler settings:** the package's own, with `backward.match.sparseCases = false`, also in `scripts/m51/lakefile.toml`.
 
