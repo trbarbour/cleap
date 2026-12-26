@@ -127,7 +127,7 @@ All [nine Claude Code assignments](TASK-LEAN-AFTER-451.md) from #452 have landed
 | [V30](TASK-LEAN-AFTER-451.md#v30) | Filter class types and coverage | Equation comparison and remaining trust |
 | [I24](TASK-LEAN-AFTER-451.md#i24) | Proof registration cost | Phase timings and isolated prototype |
 
-Leave the production interfaces fixed. On the selected combined tree the integrator runs `lake exe inventory --write` where inventories overlap, inspects the diff against intended additions and verifies inventory even on a clean merge. Follow the existing queue rules.
+Leave the production interfaces fixed. On the selected combined tree the integrator runs `lake exe inventory`, even on a clean merge (the lists that it once wrote come from the build since step I43). Follow the existing queue rules.
 
 ### Delivery for each Lean assignment
 
