@@ -1,0 +1,2 @@
+# Step M54 (doc/TASK-LEAN-AFTER-654.md): rows that follow from several others are left out with a certificate, an experiment that no rule uses.
+Cleap/Bridge/M54Combine.lean

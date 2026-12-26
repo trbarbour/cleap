@@ -1,0 +1,13 @@
+Step CA20A: python3 agda/ca20a/run.py memory. Not timed; one request in each run, every collection a full one.
+live MB, the most that a collection found
+payment | reference | no index, settled | index, settled | no index, rule | **client** | index, no status
+61 ways: 120, 120, 60; 180 | 0.71 | 1.26 | 1.28 | 0.44 | 1.28 | 1.28
+one way: 240, 120, 60; 180 | 0.58 | 0.38 | 0.22 | 0.22 | 0.22 | 0.22
+no way: 241, 120, 60; 180 | 0.58 | 0.09 | 0.09 | 0.09 | 0.09 | 0.09
+many ways, cut: 120, 120, 60; 90 | 0.42 | 1.07 | 1.04 | 0.44 | 1.04 | 1.04
+one way, cut: 240, 120, 60; 90 | 0.35 | 0.60 | 0.35 | 0.22 | 0.22 | 0.22
+no way, cut: 241, 120, 60; 90 | 0.34 | 0.34 | 0.34 | 0.09 | 0.09 | 0.09
+weak guard: 120, 120, 1; 121 | 0.10 | 0.41 | 0.41 | 0.41 | 0.41 | 0.41
+target zero: 0, 120, 60; 180 | 0.58 | 0.45 | 0.47 | 0.31 | 0.45 | 0.45
+small: 4, 4, 2; 6 | 0.05 | 0.08 | 0.08 | 0.07 | 0.08 | 0.08
+no fuel: 120, 120, 60; 0 | 0.05 | 0.35 | 0.28 | 0.29 | 0.35 | 0.28
