@@ -1,0 +1,209 @@
+load,store,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"the 32,768th of 65,536 answers",l,"halving, one session kept",0,1147.98,1147.83,576.103
+"the 32,768th of 65,536 answers",l,going on,0,104.68,103.97,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",0,93.06,92.59,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",0,528.32,527.55,1657.497
+"the 32,768th of 65,536 answers",c,going on,0,60.57,60.04,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",0,53.36,52.96,98.945
+"the 32,768th of 65,536 answers",l,going on,1,92.37,92.46,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",1,72.04,71.88,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",1,414.51,406.88,1657.497
+"the 32,768th of 65,536 answers",c,going on,1,48.14,47.60,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",1,45.77,45.32,98.945
+"the 32,768th of 65,536 answers",l,"halving, one session kept",1,1019.71,1022.12,576.103
+"the 32,768th of 65,536 answers",l,"one request, cost seen",2,91.82,91.27,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",2,408.49,406.67,1657.497
+"the 32,768th of 65,536 answers",c,going on,2,42.40,41.97,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",2,51.93,51.67,98.945
+"the 32,768th of 65,536 answers",l,"halving, one session kept",2,1028.13,1029.42,576.103
+"the 32,768th of 65,536 answers",l,going on,2,75.14,75.12,56.706
+"the 32,768th of 65,536 answers",c,"halving, one session kept",3,488.49,489.19,1657.497
+"the 32,768th of 65,536 answers",c,going on,3,56.12,55.92,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",3,38.68,38.54,98.945
+"the 32,768th of 65,536 answers",l,"halving, one session kept",3,970.36,971.34,576.103
+"the 32,768th of 65,536 answers",l,going on,3,114.29,114.38,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",3,88.05,87.78,39.963
+"the 32,768th of 65,536 answers",c,going on,4,43.11,42.73,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",4,36.32,35.79,98.945
+"the 32,768th of 65,536 answers",l,"halving, one session kept",4,1266.96,1269.10,576.103
+"the 32,768th of 65,536 answers",l,going on,4,94.60,94.56,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",4,85.80,85.56,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",4,437.06,436.32,1657.497
+"the 32,768th of 65,536 answers",c,"one request, cost seen",5,41.38,40.93,98.945
+"the 32,768th of 65,536 answers",l,"halving, one session kept",5,1023.37,1025.61,576.103
+"the 32,768th of 65,536 answers",l,going on,5,100.97,100.68,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",5,69.75,69.35,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",5,593.52,594.18,1657.497
+"the 32,768th of 65,536 answers",c,going on,5,60.40,59.87,115.688
+"the 32,768th of 65,536 answers",l,"halving, one session kept",6,1021.51,1022.64,576.103
+"the 32,768th of 65,536 answers",l,going on,6,75.10,74.67,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",6,59.39,59.28,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",6,576.61,577.42,1657.497
+"the 32,768th of 65,536 answers",c,going on,6,43.20,42.42,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",6,38.17,38.01,98.945
+"the 32,768th of 65,536 answers",l,going on,7,75.41,75.25,56.706
+"the 32,768th of 65,536 answers",l,"one request, cost seen",7,92.01,91.68,39.963
+"the 32,768th of 65,536 answers",c,"halving, one session kept",7,417.02,417.35,1657.497
+"the 32,768th of 65,536 answers",c,going on,7,59.16,58.62,115.688
+"the 32,768th of 65,536 answers",c,"one request, cost seen",7,49.17,48.96,98.945
+"the 32,768th of 65,536 answers",l,"halving, one session kept",7,1021.04,1022.33,576.103
+"the same, from the stored number 98,000",l,"halving, one session kept",0,95.90,95.23,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",0,1025.24,1027.49,566.915
+"the same, from the stored number 98,000",l,going on,0,61.46,61.27,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",0,69.07,68.86,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",0,37.18,36.87,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",0,411.81,412.37,1687.512
+"the same, from the stored number 98,000",c,going on,0,36.39,35.88,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",0,37.71,37.15,97.372
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",1,981.11,982.78,566.915
+"the same, from the stored number 98,000",l,going on,1,88.33,87.94,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",1,66.98,67.11,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",1,47.84,47.58,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",1,402.61,402.77,1687.512
+"the same, from the stored number 98,000",c,going on,1,49.33,48.83,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",1,37.26,36.72,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",1,72.77,72.80,40.048
+"the same, from the stored number 98,000",l,going on,2,85.48,84.97,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",2,63.13,63.09,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",2,37.39,37.06,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",2,404.03,404.49,1687.512
+"the same, from the stored number 98,000",c,going on,2,36.72,36.65,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",2,47.71,47.29,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",2,88.43,88.22,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",2,1067.21,1068.42,566.915
+"the same, from the stored number 98,000",l,"one request, cost seen",3,69.00,68.54,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",3,51.11,51.00,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",3,409.81,407.28,1687.512
+"the same, from the stored number 98,000",c,going on,3,34.88,34.44,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",3,39.29,39.15,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",3,96.27,95.86,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",3,1010.58,1011.54,566.915
+"the same, from the stored number 98,000",l,going on,3,69.60,69.07,38.409
+"the same, from the stored number 98,000",c,"halving, one session kept",4,54.02,53.94,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",4,431.12,428.63,1687.512
+"the same, from the stored number 98,000",c,going on,4,37.60,36.97,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",4,35.58,34.85,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",4,66.75,66.48,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",4,1022.70,1022.82,566.915
+"the same, from the stored number 98,000",l,going on,4,67.77,67.25,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",4,86.98,86.54,38.391
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",5,531.83,531.41,1687.512
+"the same, from the stored number 98,000",c,going on,5,52.11,51.85,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",5,35.89,35.56,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",5,92.28,91.64,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",5,1259.67,1259.49,566.915
+"the same, from the stored number 98,000",l,going on,5,80.79,80.83,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",5,85.29,85.15,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",5,48.50,48.40,102.082
+"the same, from the stored number 98,000",c,going on,6,49.72,49.02,97.389
+"the same, from the stored number 98,000",c,"one request, cost seen",6,34.48,34.31,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",6,74.85,74.38,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",6,1092.57,1087.50,566.915
+"the same, from the stored number 98,000",l,going on,6,63.67,62.45,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",6,88.46,88.17,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",6,40.71,40.16,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",6,552.17,553.24,1687.512
+"the same, from the stored number 98,000",c,"one request, cost seen",7,45.82,45.70,97.372
+"the same, from the stored number 98,000",l,"halving, one session kept",7,89.97,89.76,40.048
+"the same, from the stored number 98,000",l,"halving, opened again for each probe",7,1056.47,1056.55,566.915
+"the same, from the stored number 98,000",l,going on,7,62.47,62.12,38.409
+"the same, from the stored number 98,000",l,"one request, cost seen",7,68.19,68.09,38.391
+"the same, from the stored number 98,000",c,"halving, one session kept",7,38.63,38.35,102.082
+"the same, from the stored number 98,000",c,"halving, opened again for each probe",7,398.39,398.49,1687.512
+"the same, from the stored number 98,000",c,going on,7,39.24,38.96,97.389
+one answer after 2^17 nodes,l,"halving, one session kept",0,1718.20,1721.21,876.759
+one answer after 2^17 nodes,l,going on,0,209.05,209.18,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",0,167.64,167.19,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",0,2960.61,2959.64,1826.620
+one answer after 2^17 nodes,c,going on,0,233.49,233.77,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",0,224.96,225.01,115.087
+one answer after 2^17 nodes,l,going on,1,184.99,184.95,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",1,168.62,168.50,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",1,2997.06,3000.77,1826.620
+one answer after 2^17 nodes,c,going on,1,370.11,370.30,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",1,284.04,283.99,115.087
+one answer after 2^17 nodes,l,"halving, one session kept",1,1751.93,1755.93,876.759
+one answer after 2^17 nodes,l,"one request, cost seen",2,142.89,143.15,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",2,2810.33,2811.96,1826.620
+one answer after 2^17 nodes,c,going on,2,240.97,239.59,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",2,223.32,223.35,115.087
+one answer after 2^17 nodes,l,"halving, one session kept",2,1715.24,1717.95,876.759
+one answer after 2^17 nodes,l,going on,2,170.05,170.24,89.212
+one answer after 2^17 nodes,c,"halving, one session kept",3,2770.43,2771.89,1826.620
+one answer after 2^17 nodes,c,going on,3,245.12,244.10,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",3,305.48,305.83,115.087
+one answer after 2^17 nodes,l,"halving, one session kept",3,1589.93,1590.89,876.759
+one answer after 2^17 nodes,l,going on,3,136.07,135.88,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",3,152.18,152.29,65.094
+one answer after 2^17 nodes,c,going on,4,226.55,226.13,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",4,240.32,240.47,115.087
+one answer after 2^17 nodes,l,"halving, one session kept",4,1553.42,1556.56,876.759
+one answer after 2^17 nodes,l,going on,4,160.14,159.94,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",4,168.61,168.47,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",4,2787.63,2774.61,1826.620
+one answer after 2^17 nodes,c,"one request, cost seen",5,302.02,301.97,115.087
+one answer after 2^17 nodes,l,"halving, one session kept",5,1983.78,1965.85,876.759
+one answer after 2^17 nodes,l,going on,5,171.66,171.39,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",5,155.38,154.99,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",5,2518.78,2523.17,1826.620
+one answer after 2^17 nodes,c,going on,5,230.37,228.49,139.205
+one answer after 2^17 nodes,l,"halving, one session kept",6,1743.68,1746.07,876.759
+one answer after 2^17 nodes,l,going on,6,197.81,197.93,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",6,143.19,142.95,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",6,2790.73,2795.70,1826.620
+one answer after 2^17 nodes,c,going on,6,269.01,268.13,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",6,300.80,300.98,115.087
+one answer after 2^17 nodes,l,going on,7,145.34,144.74,89.212
+one answer after 2^17 nodes,l,"one request, cost seen",7,131.55,131.24,65.094
+one answer after 2^17 nodes,c,"halving, one session kept",7,2643.39,2648.23,1826.620
+one answer after 2^17 nodes,c,going on,7,319.04,319.10,139.205
+one answer after 2^17 nodes,c,"one request, cost seen",7,243.29,243.15,115.087
+one answer after 2^17 nodes,l,"halving, one session kept",7,1817.34,1820.94,876.759
+"a 70,000th answer that isn't there",l,"halving, one session kept",0,88.24,88.26,56.737
+"a 70,000th answer that isn't there",l,going on,0,53.69,53.57,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",0,54.11,54.01,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",0,42.61,42.14,80.333
+"a 70,000th answer that isn't there",c,going on,0,42.63,42.05,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",0,34.87,34.33,80.332
+"a 70,000th answer that isn't there",l,going on,1,62.42,61.78,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",1,45.35,44.96,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",1,70.03,69.50,80.333
+"a 70,000th answer that isn't there",c,going on,1,53.93,53.75,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",1,40.60,40.17,80.332
+"a 70,000th answer that isn't there",l,"halving, one session kept",1,49.85,49.56,56.737
+"a 70,000th answer that isn't there",l,"one request, cost seen",2,58.04,57.73,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",2,55.08,55.05,80.333
+"a 70,000th answer that isn't there",c,going on,2,66.94,66.87,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",2,58.53,57.99,80.332
+"a 70,000th answer that isn't there",l,"halving, one session kept",2,74.31,74.39,56.737
+"a 70,000th answer that isn't there",l,going on,2,72.05,72.01,78.230
+"a 70,000th answer that isn't there",c,"halving, one session kept",3,45.48,45.06,80.333
+"a 70,000th answer that isn't there",c,going on,3,57.18,57.03,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",3,39.10,38.74,80.332
+"a 70,000th answer that isn't there",l,"halving, one session kept",3,62.91,62.41,56.737
+"a 70,000th answer that isn't there",l,going on,3,66.14,65.42,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",3,60.89,60.35,56.736
+"a 70,000th answer that isn't there",c,going on,4,59.26,58.83,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",4,43.26,42.81,80.332
+"a 70,000th answer that isn't there",l,"halving, one session kept",4,54.97,54.53,56.737
+"a 70,000th answer that isn't there",l,going on,4,65.09,64.98,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",4,59.90,59.36,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",4,57.44,57.04,80.333
+"a 70,000th answer that isn't there",c,"one request, cost seen",5,42.21,41.74,80.332
+"a 70,000th answer that isn't there",l,"halving, one session kept",5,63.63,62.55,56.737
+"a 70,000th answer that isn't there",l,going on,5,56.47,56.62,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",5,71.45,70.97,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",5,43.50,43.08,80.333
+"a 70,000th answer that isn't there",c,going on,5,46.99,46.70,101.826
+"a 70,000th answer that isn't there",l,"halving, one session kept",6,56.19,55.48,56.737
+"a 70,000th answer that isn't there",l,going on,6,71.38,71.05,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",6,57.73,57.09,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",6,51.89,51.84,80.333
+"a 70,000th answer that isn't there",c,going on,6,70.10,69.90,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",6,41.20,40.54,80.332
+"a 70,000th answer that isn't there",l,going on,7,93.20,92.82,78.230
+"a 70,000th answer that isn't there",l,"one request, cost seen",7,71.67,71.30,56.736
+"a 70,000th answer that isn't there",c,"halving, one session kept",7,54.25,53.85,80.333
+"a 70,000th answer that isn't there",c,going on,7,66.26,65.89,101.826
+"a 70,000th answer that isn't there",c,"one request, cost seen",7,41.25,41.21,80.332
+"a 70,000th answer that isn't there",l,"halving, one session kept",7,64.39,64.12,56.737
