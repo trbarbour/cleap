@@ -122,7 +122,7 @@ These are for the next design round. Nothing is adopted.
 **Checks of the replay:** Python computes each of the 145,760 replies again with its own code, and all agree. So do 18,416 answers of the certificate check: certificates that are right, changed ones, and those with the
 multiplier 0. Each of the 139 accepted ones also holds for all points with numbers from 0 to 3 that satisfy the other rows.
 
-**Run locally**, all with exit code 0, on Lean 4.36.0, with main MAINHEAD merged: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, and `mypy --strict` on the new
+**Run locally**, all with exit code 0, on Lean 4.36.0, with main 705a152 merged: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, and `mypy --strict` on the new
 script. Left to CI: `scripts/test-checks.sh`. The replay ran before the merge.
 
 **Axioms:** `propext` and `Quot.sound` at most, pinned in `M54Tests`. No hole, choice or audit exception.
