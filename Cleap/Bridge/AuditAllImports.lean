@@ -275,6 +275,8 @@ import Cleap.Bridge.M41Pair
 import Cleap.Bridge.M41Tests
 import Cleap.Bridge.M42Tests
 import Cleap.Bridge.M42Thin
+import Cleap.Bridge.M43Order
+import Cleap.Bridge.M43Tests
 import Cleap.Bridge.M44Scale
 import Cleap.Bridge.M44Tests
 import Cleap.Bridge.M45Lazy
