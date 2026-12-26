@@ -120,7 +120,7 @@ This is a finite computation on generated systems. It says nothing of real queri
 
 **Commands:** `lake build Cleap.Bridge.M55Tests`; `scripts/m55/run.sh DIR` (under a minute after `lake build`); `scripts/m55/kernel.py DIR wide R:2 4 4`, then `lake lean` on the three files.
 
-CHECKS_HERE
+**Run locally**, all with exit code 0, on Lean 4.36.0 with this step on main after PR 695: `lake build --wfail` (2,317 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`, `import-bounds.py`, `gen-e3-company.py --check`; `mypy --strict` on the scripts. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
 
 **Compiler settings:** the package's own, through Lake, with `backward.match.sparseCases = false`.
 
