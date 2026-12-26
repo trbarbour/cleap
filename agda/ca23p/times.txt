@@ -1,0 +1,44 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 1.05 (0.77-1.25) | 0.07 | 0.05
+14 keys, 2 drawn, first | i | 10 | 1.20 (1.10-1.48) | 0.62 | 0.08
+14 keys, 2 drawn, first | o | 10 | 1.17 (1.08-1.42) | 0.47 | 0.08
+14 keys, 2 drawn, first | l | 10 | 1.19 (1.06-1.27) | 0.63 | 0.08
+14 keys, 2 drawn, last | i | 10 | 1.20 (0.98-1.47) | 0.66 | 0.08
+14 keys, 2 drawn, last | o | 10 | 1.25 (1.14-2.17) | 0.54 | 0.08
+14 keys, 2 drawn, last | l | 10 | 9.69 (8.87-14.55) | 63.75 | 0.08
+14 keys, 2 drawn, last | b | 10 | 1.40 (1.37-1.76) | 0.94 | 0.08
+14 keys, 2 drawn, last | c | 10 | 1.60 (1.51-2.10) | 0.75 | 0.08
+14 keys, 8 drawn, first | i | 10 | 1.23 (1.04-1.62) | 0.75 | 0.08
+14 keys, 8 drawn, first | o | 10 | 1.29 (1.19-2.13) | 0.60 | 0.08
+14 keys, 8 drawn, first | l | 10 | 1.26 (1.13-1.45) | 0.76 | 0.08
+14 keys, 8 drawn, last | i | 10 | 1.35 (1.21-1.84) | 0.95 | 0.08
+14 keys, 8 drawn, last | o | 10 | 1.84 (1.80-2.34) | 0.97 | 0.08
+14 keys, 8 drawn, last | l | 10 | 12.31 (11.29-14.13) | 86.95 | 0.08
+14 keys, 8 drawn, last | b | 10 | 1.74 (1.68-2.44) | 1.35 | 0.08
+14 keys, 8 drawn, last | c | 10 | 2.71 (2.62-3.57) | 1.42 | 0.08
+64 keys, 2 drawn, first | i | 10 | 3.78 (3.59-4.49) | 6.84 | 0.13
+64 keys, 2 drawn, first | o | 10 | 13.34 (13.01-14.80) | 2.58 | 0.13
+64 keys, 2 drawn, last | i | 10 | 3.84 (3.53-3.99) | 6.94 | 0.13
+64 keys, 2 drawn, last | o | 10 | 17.09 (16.78-17.86) | 2.85 | 0.13
+64 keys, 2 drawn, last | b | 10 | 8.54 (8.32-12.40) | 11.99 | 0.14
+64 keys, 2 drawn, last | c | 10 | 32.61 (32.32-44.00) | 4.94 | 0.13
+64 keys, 16 drawn, first | i | 10 | 3.97 (3.62-5.45) | 7.16 | 0.13
+64 keys, 16 drawn, first | o | 10 | 13.66 (13.01-15.95) | 2.90 | 0.13
+64 keys, 16 drawn, last | i | 10 | 4.30 (4.09-4.92) | 7.84 | 0.14
+64 keys, 16 drawn, last | o | 10 | 69.34 (68.61-96.25) | 5.95 | 0.13
+64 keys, 16 drawn, last | b | 10 | 9.99 (9.62-10.31) | 13.33 | 0.15
+64 keys, 16 drawn, last | c | 10 | 140.89 (138.47-144.30) | 10.59 | 0.14
+256 keys, 2 drawn, first | i | 1 | 7.37 (7.09-10.65) | 9.93 | 0.88
+256 keys, 2 drawn, first | o | 1 | 72.85 (72.10-85.42) | 2.72 | 0.89
+256 keys, 2 drawn, last | i | 1 | 7.95 (6.94-16.06) | 9.97 | 0.88
+256 keys, 2 drawn, last | o | 1 | 96.83 (95.86-102.72) | 2.85 | 0.88
+256 keys, 2 drawn, last | b | 1 | 20.34 (18.79-37.56) | 17.90 | 0.93
+256 keys, 2 drawn, last | c | 1 | 185.65 (182.75-193.62) | 5.48 | 0.88
+256 keys, 16 drawn, first | i | 1 | 7.55 (6.68-10.39) | 9.96 | 0.88
+256 keys, 16 drawn, first | o | 1 | 74.50 (71.56-95.73) | 2.75 | 0.88
+256 keys, 16 drawn, last | i | 1 | 8.73 (7.16-11.33) | 10.06 | 0.89
+256 keys, 16 drawn, last | o | 1 | 444.01 (434.48-456.49) | 4.05 | 0.89
+256 keys, 16 drawn, last | b | 1 | 22.08 (19.17-26.13) | 18.04 | 0.93
+256 keys, 16 drawn, last | c | 1 | 650.97 (642.71-689.85) | 7.83 | 0.89
