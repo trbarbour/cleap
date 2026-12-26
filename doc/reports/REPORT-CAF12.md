@@ -38,7 +38,7 @@ The exit code is 1 if a module is refused, whatever else happened. CAF7 ended wi
 
 ## 3. Faults
 
-**Without Agda** ([`rules.txt`](../../agda/caf12/recorded/rules.txt)): all 15,504 histories of up to five events, in two orders, against a table of the four that say anything. Two of those accept: accepted at once, and accepted after a shortage. And 21 outputs of Agda with the finding that each must give.
+**Without Agda** ([`rules.txt`](../../agda/caf12/recorded/rules.txt)): all 15,504 histories of up to five events, in two orders, against a table of the four that say anything. Two of those accept: accepted at once, and accepted after a shortage. And 22 outputs of Agda with the finding that each must give.
 
 **With Agda** ([`cases.txt`](../../agda/caf12/recorded/cases.txt)): 27 small studies, each with one, two and four workers and random delays. The report was the same for all three.
 

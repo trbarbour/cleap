@@ -90,6 +90,7 @@ OUTPUTS: Final[tuple[tuple[str, Raw, type[Finding]], ...]] = (
     ("accepted, and an import was checked too", Raw(0, said(rest="  Checking N (/t/src/N.agda).\n"), "same"), Broken),
     ("accepted, with a warning", Raw(0, said(rest="/t/src/D/M.agda:3.5-6: warning: -W[no]UserWarning\n"), "same"), Broken),
     ("a mistake", Raw(42, said(rest=MISTAKE), "none"), Refuse),
+    ("a mistake, below a directory with a space", Raw(42, said(rest=MISTAKE.replace("/t/", "/a t/")), "none"), Refuse),
     ("a mistake that the parser finds", Raw(42, said(own="", rest=MISTAKE), "none"), Refuse),
     ("a mistake in another source", Raw(42, said(rest=MISTAKE.replace("D/M", "N")), "none"), Broken),
     ("the code of a mistake, and no words", Raw(42, said(), "none"), Broken),
@@ -122,6 +123,15 @@ def rules() -> int:
     for name, raw, kind in OUTPUTS:
         f = classify("D.M", "src/D/M.agda", raw)
         t.add(f"{name}: {kind.__name__}", isinstance(f, kind), str(f))
+    with tempfile.TemporaryDirectory(prefix="caf12-") as d:
+        inside = Path(d) / "study/work"
+        inside.mkdir(parents=True)
+        try:
+            check("no Agda is needed", Path(d) / "study", ["M"], inside, 1, 1000)
+            refused = "it began"
+        except NoVerdict as e:
+            refused = str(e)
+        t.add("a directory for the work inside the study: no verdict, and nothing copied", "is inside the study" in refused and not any(inside.iterdir()), refused)
     outcomes: tuple[Verdict, ...] = (Accepted(), Refused(""), runner.Unknown(""))
     codes = [(vs, runner.code_of(dict(zip("KLM", vs)))) for n in range(4) for vs in itertools.product(outcomes, repeat=n)]
     t.add("the exit code: 1 with any refusal, 0 if all are accepted and there is one, else 2", all(c == (1 if Refused("") in vs else 0 if vs and set(vs) == {Accepted()} else 2) for vs, c in codes))
@@ -354,7 +364,7 @@ def one_case(agda: str, base: Path, c: Case) -> tuple[bool, str]:
         study(tree, c.now)
         c.ready(agda, tree, tmp)
         for workers, seed in SCHEDULES:
-            work = tmp / f"work{workers}"
+            work = tmp / f"work by {workers}"         # the spaces are meant
             work.mkdir()
             try:
                 r = check(agda, tree, c.listed(sorted(SMALL)), work, workers, c.budget, delayed(c.hooks, seed))

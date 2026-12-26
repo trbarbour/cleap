@@ -6,6 +6,7 @@ ok      accepted without being checked: Broken
 ok      accepted, and an import was checked too: Broken
 ok      accepted, with a warning: Broken
 ok      a mistake: Refuse
+ok      a mistake, below a directory with a space: Refuse
 ok      a mistake that the parser finds: Refuse
 ok      a mistake in another source: Broken
 ok      the code of a mistake, and no words: Broken
@@ -20,5 +21,6 @@ ok      killed after an import was checked too: Broken
 ok      a crash, not a kill: Broken
 ok      Agda's own bug: Broken
 ok      any other error, such as a full disk: Broken
+ok      a directory for the work inside the study: no verdict, and nothing copied
 ok      the exit code: 1 with any refusal, 0 if all are accepted and there is one, else 2
-23 of 23 as expected
+25 of 25 as expected

@@ -47,7 +47,7 @@ PRAGMA: Final = "{-# OPTIONS --safe --cubical-compatible #-}\n"
 ATTEMPTS: Final = 2
 OVERHEAD: Final = 150                   # MB of a run beside its heap: the program itself, and what the runtime keeps
 CHECKING: Final = re.compile(r"^ *Checking (\S+) \(.*\)\.\n?", re.M)
-ERROR: Final = re.compile(r"^(\S+?):\d\S*: error: \[\w+", re.M)
+ERROR: Final = re.compile(r"^(.+?):\d\S*: error: \[\w+", re.M)
 HEAP: Final = re.compile(r"^agda: (?:Heap exhausted;|Current maximum heap size is .*|Use `\+RTS -M<size>' to increase it\.)\n?", re.M)
 
 
@@ -282,7 +282,7 @@ class Result:
                 case Unknown(why): lines.append(f"NO VERDICT  {m}: {why}")
                 case Accepted(): pass
         accepted = sum(isinstance(v, Accepted) for v in self.verdicts.values())
-        return re.sub(r"/\S*/tree\d+/", "", "\n".join([*lines, f"{accepted} of {len(self.verdicts)} modules accepted"])) + "\n"
+        return "\n".join([*lines, f"{accepted} of {len(self.verdicts)} modules accepted"]) + "\n"
 
     def repeated(self) -> str:
         """Each run that needed another one, with its reason. So a repeated check never passes unseen."""
@@ -317,6 +317,8 @@ def check(agda: str, root: Path, modules: Sequence[Module], work: Path, workers:
     share, whole = budget // workers - OVERHEAD, budget - OVERHEAD
     if workers < 1 or share < 1:
         raise NoVerdict("no worker, or no memory for its heap")
+    if work.resolve().is_relative_to(root.resolve()):
+        raise NoVerdict(f"{work} is inside the study, so its copies would hold themselves")
     if any(work.iterdir()):
         raise NoVerdict(f"{work} isn't empty")
     study = read_study(root, modules)
@@ -341,7 +343,7 @@ def check(agda: str, root: Path, modules: Sequence[Module], work: Path, workers:
         begin = time.monotonic() - started
         p = subprocess.Popen([agda, f"src/{TOP}.agda", "+RTS", f"-M{limit}m", "-RTS"], cwd=tree, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         assert p.stdout is not None
-        out = p.stdout.read().decode("utf-8", "replace")
+        out = p.stdout.read().decode("utf-8", "replace").replace(f"{tree}/", "")     # no report names a worker
         _, status, usage = os.wait4(p.pid, 0)
         p.stdout.close()
         p.returncode = os.waitstatus_to_exitcode(status)
