@@ -95,7 +95,7 @@ A renaming can change the order of the fields before `y`, which the 108 orders f
 
 ## 7. Checks and reproduction
 
-On the base above, all with success: `lake build --wfail`, `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The self-tests are left to CI. The four modules under `Cleap/Bridge` build in about three seconds together, and the tests in about 40 seconds.
+On the base above, and again after merging `main` at `33310d40` (PR 695), all with success: `lake build --wfail`, `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The self-tests are left to CI. The four modules under `Cleap/Bridge` build in about three seconds together, and the tests in about 40 seconds.
 
 ```text
 lake build Cleap.Tests.REP38Four
