@@ -1,0 +1,6 @@
+clients/CA22D/Stands.agda
+clients/CA22D/Priced.agda
+clients/CA22D/Grouped.agda
+clients/CA22D/Sets.agda
+clients/CA22D/Weight.agda
+clients/CA22D/Controls.agda

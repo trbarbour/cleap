@@ -1,0 +1,16 @@
+# Step M63 (doc/TASK-LEAN-AFTER-692.md): one search with three limits, outside the build. `run.sh` says how to use it.
+name = "M63Measure"
+defaultTargets = ["m63"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m63"
+root = "Measure"

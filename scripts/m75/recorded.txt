@@ -1,0 +1,109 @@
+Runs of the first half on the paths of the emitted code
+M51Retire_first: 1
+M51Retire_after: 1
+M51Retire_find: 2
+M51Retire_seek: 2
+M51Retire_seekValue: 2
+M75Once_rest: 0
+M75Once_join: 0
+M75Once_find: 1
+M75Once_seek: 1
+M75Once_seekValue: 1
+M41Pair_find: 1
+
+old: 161261 requests; counted runs original 2, once 1, named 1, first 1, m41 1; the results agree
+  first half, excluded 96953; first half, point 49489; second half, excluded 146; second half, point 14547; second half, stopped 126
+  stopped Cleap.Bridge.M30Bound.Stop.closed 95; stopped Cleap.Bridge.M30Bound.Stop.facts 1; stopped Cleap.Bridge.M30Bound.Stop.pivots 13; stopped Cleap.Bridge.M30Bound.Stop.rounds 17
+  original: 24,408 ms; single runs 22,137 ms, 23,350 ms, 24,514 ms, 24,754 ms, 25,113 ms
+  once: 16,790 ms; single runs 16,006 ms, 16,256 ms, 16,640 ms, 16,865 ms, 17,163 ms
+  named: 16,981 ms; single runs 15,635 ms, 16,527 ms, 16,599 ms, 16,978 ms, 17,266 ms
+  first: 7,599 ms; single runs 7,423 ms, 7,474 ms, 7,775 ms, 7,856 ms, 7,964 ms
+  m41: 16,568 ms; single runs 15,893 ms, 15,981 ms, 16,815 ms, 16,841 ms, 17,214 ms
+  all (161261): original 24,408 ms, once 16,790 ms, named 16,981 ms, first 7,599 ms, m41 16,568 ms; saved 7,618 ms, 31.2%, against 7,599 ms of the first half
+    once / original for each request: 1% 0.42, median 0.54, 99% 0.83, most 1.44
+    original: median 0.015 ms, 99% 2.310 ms, slowest 93 ms
+    once: median 0.008 ms, 99% 1.624 ms, slowest 71 ms
+    m41: median 0.008 ms, 99% 1.624 ms, slowest 58 ms
+  first half, excluded (96953): original 2,328 ms, once 1,227 ms, named 1,218 ms, first 1,224 ms, m41 1,212 ms; saved 1,101 ms, 47.3%, against 1,224 ms of the first half
+    once / original for each request: 1% 0.42, median 0.54, 99% 0.67, most 1.44
+    original: median 0.014 ms, 99% 0.235 ms, slowest 10 ms
+    once: median 0.007 ms, 99% 0.121 ms, slowest 5.124 ms
+    m41: median 0.007 ms, 99% 0.118 ms, slowest 5.051 ms
+  first half, point (49489): original 3,545 ms, once 1,820 ms, named 1,804 ms, first 1,811 ms, m41 1,796 ms; saved 1,726 ms, 48.7%, against 1,811 ms of the first half
+    once / original for each request: 1% 0.42, median 0.54, 99% 0.70, most 1.10
+    original: median 0.016 ms, 99% 0.687 ms, slowest 7.396 ms
+    once: median 0.009 ms, 99% 0.347 ms, slowest 3.602 ms
+    m41: median 0.009 ms, 99% 0.341 ms, slowest 3.371 ms
+  second half, excluded (146): original 582 ms, once 491 ms, named 497 ms, first 93 ms, m41 544 ms; saved 91 ms, 15.6%, against 93 ms of the first half
+    once / original for each request: 1% 0.54, median 0.82, 99% 1.09, most 1.13
+    original: median 2.554 ms, 99% 26 ms, slowest 26 ms
+    once: median 1.854 ms, 99% 23 ms, slowest 24 ms
+    m41: median 1.692 ms, 99% 21 ms, slowest 25 ms
+  second half, point (14547): original 15,829 ms, once 11,421 ms, named 11,515 ms, first 4,314 ms, m41 11,466 ms; saved 4,408 ms, 27.8%, against 4,314 ms of the first half
+    once / original for each request: 1% 0.48, median 0.69, 99% 0.95, most 1.21
+    original: median 0.566 ms, 99% 8.938 ms, slowest 60 ms
+    once: median 0.386 ms, 99% 6.999 ms, slowest 53 ms
+    m41: median 0.367 ms, 99% 7.792 ms, slowest 53 ms
+  second half, stopped (126): original 2,123 ms, once 1,831 ms, named 1,948 ms, first 158 ms, m41 1,551 ms; saved 292 ms, 13.8%, against 158 ms of the first half
+    once / original for each request: 1% 0.68, median 0.90, 99% 1.11, most 1.17
+    original: median 7.012 ms, 99% 76 ms, slowest 93 ms
+    once: median 6.326 ms, 99% 65 ms, slowest 71 ms
+    m41: median 7.302 ms, 99% 54 ms, slowest 58 ms
+  slower with one run: 66 requests, by 2.676 ms at most
+
+held: 3000 requests; counted runs original 2, once 1, named 1, first 1, m41 1; the results agree
+  first half, excluded 1707; first half, point 438; second half, excluded 4; second half, point 773; second half, stopped 78
+  stopped Cleap.Bridge.M30Bound.Stop.closed 51; stopped Cleap.Bridge.M30Bound.Stop.facts 2; stopped Cleap.Bridge.M30Bound.Stop.pivots 24; stopped Cleap.Bridge.M30Bound.Stop.rounds 1
+  original: 8,536 ms; single runs 7,912 ms, 8,330 ms, 8,509 ms, 8,596 ms, 8,629 ms
+  once: 6,883 ms; single runs 6,799 ms, 6,811 ms, 6,876 ms, 6,899 ms, 6,902 ms
+  named: 6,887 ms; single runs 6,330 ms, 6,703 ms, 6,860 ms, 6,997 ms, 7,034 ms
+  first: 1,648 ms; single runs 1,432 ms, 1,513 ms, 1,657 ms, 1,667 ms, 1,678 ms
+  m41: 6,145 ms; single runs 5,800 ms, 5,890 ms, 6,151 ms, 6,186 ms, 6,286 ms
+  all (3000): original 8,536 ms, once 6,883 ms, named 6,887 ms, first 1,648 ms, m41 6,145 ms; saved 1,652 ms, 19.4%, against 1,648 ms of the first half
+    once / original for each request: 1% 0.47, median 0.55, 99% 0.94, most 1.15
+    original: median 0.057 ms, 99% 47 ms, slowest 84 ms
+    once: median 0.031 ms, 99% 44 ms, slowest 82 ms
+    m41: median 0.030 ms, 99% 34 ms, slowest 65 ms
+  first half, excluded (1707): original 118 ms, once 62 ms, named 62 ms, first 59 ms, m41 61 ms; saved 56 ms, 47.3%, against 59 ms of the first half
+    once / original for each request: 1% 0.46, median 0.55, 99% 0.69, most 1.15
+    original: median 0.036 ms, 99% 0.632 ms, slowest 5.633 ms
+    once: median 0.020 ms, 99% 0.322 ms, slowest 2.786 ms
+    m41: median 0.019 ms, 99% 0.313 ms, slowest 2.783 ms
+  first half, point (438): original 364 ms, once 184 ms, named 183 ms, first 180 ms, m41 182 ms; saved 180 ms, 49.5%, against 180 ms of the first half
+    once / original for each request: 1% 0.47, median 0.52, 99% 0.70, most 0.92
+    original: median 0.359 ms, 99% 12 ms, slowest 18 ms
+    once: median 0.181 ms, 99% 6.261 ms, slowest 9.195 ms
+    m41: median 0.174 ms, 99% 6.277 ms, slowest 9.120 ms
+  second half, excluded (4): original 72 ms, once 56 ms, named 57 ms, first 15 ms, m41 49 ms; saved 16 ms, 21.9%, against 15 ms of the first half
+    once / original for each request: 1% 0.65, median 0.72, 99% 0.86, most 0.86
+    original: median 12 ms, 99% 43 ms, slowest 43 ms
+    once: median 7.663 ms, 99% 37 ms, slowest 37 ms
+    m41: median 7.428 ms, 99% 30 ms, slowest 30 ms
+  second half, point (773): original 5,335 ms, once 4,129 ms, named 4,123 ms, first 1,197 ms, m41 4,012 ms; saved 1,206 ms, 22.6%, against 1,197 ms of the first half
+    once / original for each request: 1% 0.51, median 0.69, 99% 0.95, most 0.98
+    original: median 4.171 ms, 99% 42 ms, slowest 54 ms
+    once: median 2.764 ms, 99% 39 ms, slowest 51 ms
+    m41: median 2.735 ms, 99% 37 ms, slowest 51 ms
+  second half, stopped (78): original 2,647 ms, once 2,452 ms, named 2,462 ms, first 196 ms, m41 1,841 ms; saved 195 ms, 7.4%, against 196 ms of the first half
+    once / original for each request: 1% 0.76, median 0.92, 99% 1.06, most 1.06
+    original: median 27 ms, 99% 84 ms, slowest 84 ms
+    once: median 25 ms, 99% 82 ms, slowest 82 ms
+    m41: median 21 ms, 99% 65 ms, slowest 65 ms
+  slower with one run: 2 requests, by 1.596 ms at most
+
+held-1-2000-60-1000: 3000 requests; counted runs original 2, once 1, named 1; the results agree
+  first half, excluded 1686; first half, point 186; second half, point 204; second half, stopped 924
+  stopped Cleap.Bridge.M30Bound.Stop.rounds 924
+
+held-8-2000-10-1000: 3000 requests; counted runs original 2, once 1, named 1; the results agree
+  first half, excluded 1689; first half, point 247; second half, excluded 7; second half, point 377; second half, stopped 680
+  stopped Cleap.Bridge.M30Bound.Stop.facts 675; stopped Cleap.Bridge.M30Bound.Stop.pivots 4; stopped Cleap.Bridge.M30Bound.Stop.rounds 1
+
+held-8-2000-60-10: 3000 requests; counted runs original 2, once 1, named 1; the results agree
+  first half, excluded 1707; first half, point 438; second half, point 451; second half, stopped 404
+  stopped archive 404
+
+held-8-30-60-1000: 3000 requests; counted runs original 2, once 1, named 1; the results agree
+  first half, excluded 1695; first half, point 369; second half, point 42; second half, stopped 894
+  stopped Cleap.Bridge.M30Bound.Stop.pivots 894
+

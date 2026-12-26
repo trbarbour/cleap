@@ -1,0 +1,19 @@
+what is done | stores | guard | median ms (least to most) | allocated MB | most live MB | transitions charged | last seen
+two moves | ll | while able | 59 (51 to 68) | 107.1 | 1.6 | 262140 | answered
+10,000 more moves | ll | while able | 307 (287 to 361) | 5345.0 | 2.0 | 262140 | answered
+two moves | ll | when ready | 56 (52 to 68) | 107.1 | 1.6 | 262140 | answered
+10,000 more moves | ll | when ready | 319 (287 to 359) | 5345.0 | 2.0 | 262140 | answered
+two moves | ll | no guard (CA23D) | 66 (62 to 76) | 133.8 | 1.6 | 327675 | out of credit
+10,000 more moves | ll | no guard (CA23D) | 314 (286 to 354) | 5169.7 | 2.0 | 327675 | out of credit
+two moves | lc | while able | 58 (47 to 65) | 130.7 | 1.6 | 262140 | answered
+10,000 more moves | lc | while able | 315 (277 to 413) | 5368.6 | 2.0 | 262140 | answered
+two moves | lc | when ready | 47 (44 to 62) | 130.7 | 1.6 | 262140 | answered
+10,000 more moves | lc | when ready | 308 (280 to 349) | 5368.6 | 2.0 | 262140 | answered
+two moves | lc | no guard (CA23D) | 69 (57 to 75) | 157.4 | 1.6 | 327675 | out of credit
+10,000 more moves | lc | no guard (CA23D) | 293 (282 to 358) | 5193.3 | 2.0 | 327675 | out of credit
+two moves | cc | while able | 50 (40 to 51) | 154.3 | 1.6 | 262140 | answered
+10,000 more moves | cc | while able | 293 (276 to 346) | 5392.1 | 2.0 | 262140 | answered
+two moves | cc | when ready | 51 (42 to 60) | 154.3 | 1.6 | 262140 | answered
+10,000 more moves | cc | when ready | 294 (275 to 344) | 5392.1 | 2.0 | 262140 | answered
+two moves | cc | no guard (CA23D) | 56 (46 to 63) | 192.8 | 1.6 | 327675 | out of credit
+10,000 more moves | cc | no guard (CA23D) | 280 (274 to 317) | 5228.7 | 2.0 | 327675 | out of credit

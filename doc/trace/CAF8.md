@@ -48,3 +48,20 @@ Tim approved it on 26 December, from section 8 of the report: an audited module,
 **`split.apart` is gone.** It refused a verdict when a module that binds a builtin was in one job alone. With the rule each job reports such a module. When its cases were put right (the report's section 4), it did refuse both.
 
 `agda/caf3/mutants.py` applied CAF3's candidate patch to each copy. That has been on `main` since the activation, so the patch no longer applied and the tool couldn't start. It now takes the job from the checkout.
+
+## The split in CI (26 December, a change of its own)
+
+Tim approved it on 26 December, without CAF7's runner.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| The same verdict as the gate in one run | `gate.check` with another source of evidence; `agda/caf3/shares.py` | `trial.py mutants`, `trial.py roots`, `trial.py faults`; the whole study in the pull request's run |
+| No root left out, whatever CI does | The verdict derives the shares itself and compares | `trial.py faults` |
+| `all green` waits for every share and for the verdict | `AGDA_JOBS` in `scripts/change_routes.py` | Its self-test: each of the three failed, cancelled, skipped or missing |
+| The jobs can't be weakened unseen | `audit_jobs` in `scripts/change_routes.py` | Its self-test: 14 changes of the workflow or of the list of shares |
+| By hand nothing changes | Part `roots` of `agda/scripts/check.sh` still is the gate in one run | `agda/caf3/mutants.py` |
+| The verdict speaks even if a share fails | `!cancelled()` in its condition; without evidence it still judges the inventory | `trial.py faults`; a run on GitHub |
+
+**The verdict names the toolchain itself.** The first form only compared the two jobs with each other. The review of #753 noted that they could agree on a wrong one. The verdict's job has Nix for this, and doesn't run Agda.
+
+**Rejected: a job that makes the plan.** The others would wait for it, and its file would be one more thing to believe. **Rejected: shares as parts of `check.sh`.** By hand one run is cheaper than two.

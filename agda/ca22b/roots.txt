@@ -1,0 +1,5 @@
+clients/CA22B/Text.agda
+clients/CA22B/Header.agda
+clients/CA22B/Right.agda
+clients/CA22B/Reopen.agda
+clients/CA22B/Controls.agda

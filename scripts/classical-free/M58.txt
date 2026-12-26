@@ -1,0 +1,2 @@
+# Step M58 (doc/TASK-LEAN-AFTER-692.md): sums of three unknowns in the finder, an experiment.
+Cleap/Bridge/M58Triple.lean

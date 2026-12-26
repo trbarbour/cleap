@@ -1,5 +1,6 @@
 import Cleap.Bridge.ValRule
 import Cleap.Bridge.WitnessLaw
+import Cleap.Bridge.M50Core
 
 /-!
 # Cleap.Bridge.M6Member: a requested value answered with a member or an exclusion (step M6)
@@ -86,6 +87,51 @@ theorem reachOk_sound {us : List Nat} {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm 
   | case2 _ _ _ _ _ ih => exact ih
   | case3 => exact fun h => nomatch h
 
+/-! ### The same check in binary (step M50A)
+
+`reachOk` binds each number as a source value, whose successors the kernel counts at every size. `reachBin` compares numbers, and says the same. -/
+
+open Cleap.Bridge.M50Numbers
+
+theorem atomTrue_numbers {Γ : Ctx} {ρ : Env Γ} {ns : Nums Γ} (h : Reads ρ ns) : atomTrue ρ = atomHolds ns :=
+  funext fun g => by
+    unfold atomTrue atomHolds
+    rw [linVal_eq h]
+    cases linNum ns g.ts <;> rfl
+
+/-- **The check of a member, in binary** where the result is a number. -/
+def reachBin (us : List Nat) {Γ : Ctx} (ρ : Env Γ) : {c : Ty} → Tm Γ c → Val c → Bool
+  | .nat, e, v => match numberAt? us (read ρ) e with
+    | some m => decide (v.num? = some m)
+    | none => false
+  | _, e, v => reachOk us ρ e v
+
+theorem reachOk_numbers : ∀ {us : List Nat} {Γ : Ctx} {ρ : Env Γ} {ns : Nums Γ} {e : Tm Γ .nat} {v : Val .nat}, Reads ρ ns →
+    reachOk us ρ e v = match numberAt? us ns e with
+      | some m => decide (v.num? = some m)
+      | none => false := by
+  intro us Γ ρ ns e v h
+  fun_induction numberAt? us ns e with
+  | case1 _ _ hg =>
+    rw [reachOk, bodyOk, atomTrue_numbers h, hg, Bool.true_and, sumVal_eq h]
+    cases sumNum _ _ with
+    | none => rfl
+    | some m => exact decide_eq_decide.mpr ((Option.some.injEq _ _).to_iff.trans ofNat_eq_iff)
+  | case2 _ _ hg => rw [reachOk, bodyOk, atomTrue_numbers h, Bool.eq_false_iff.mpr hg, Bool.false_and]
+  | case3 u _ _ _ ih => rw [reachOk]; exact ih (h.number u)
+  | case4 _ _ _ _ hne =>
+    rw [reachOk]
+    exact hne
+
+/-- **It accepts what `reachOk` accepts**, for every term, value and list of numbers. -/
+theorem reachBin_eq {us : List Nat} {Γ : Ctx} {ρ : Env Γ} {c : Ty} {e : Tm Γ c} {v : Val c} : reachBin us ρ e v = reachOk us ρ e v := by
+  cases c with
+  | nat => exact (reachOk_numbers (reads_read ρ)).symm
+  | _ => rfl
+
+theorem reachBin_sound {us : List Nat} {Γ : Ctx} {ρ : Env Γ} {c : Ty} {e : Tm Γ c} {v : Val c} (h : reachBin us ρ e v = true) :
+    Reaches us ρ e v := reachOk_sound (reachBin_eq ▸ h)
+
 /-! ## The proposal -/
 
 /-- **The parameter proposed**: the larger of the fibre's start and the largest lower bound. -/
@@ -144,7 +190,7 @@ theorem propose_ok {Γ : Ctx} {ρ : Env Γ} {n : Nat} {F : Fibre} {gs : List (Op
 (step M7.1); where those fail, the numbers that share out what a guard lacks (step M9.3). -/
 def leastOrShared? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (v : Val c) : Option (List Nat) :=
   match (leastAt? ρ e v).or (leastOf ρ e) with
-  | some us => if reachOk us ρ e v then some us else some ((valuePoint? ρ e v).getD us)
+  | some us => if reachBin us ρ e v then some us else some ((valuePoint? ρ e v).getD us)
   | none => none
 
 /-- **The private unknowns proposed** for a value, outermost binder first. Two private numbers: the
@@ -172,7 +218,7 @@ only lose the answer. -/
 def memberFrom {Γ : Ctx} {c : Ty} (p : Option (List Nat)) (ρ : Env Γ) (e : Tm Γ c) (v : Val c) :
     Option (Member ρ e v) :=
   match p with
-  | some us => if h : reachOk us ρ e v = true then some { unknowns := us, reach := reachOk_sound h } else none
+  | some us => if h : reachBin us ρ e v = true then some { unknowns := us, reach := reachBin_sound h } else none
   | none => none
 
 /-- **A member of a value's preimages**, proposed and checked. -/
@@ -181,7 +227,7 @@ def member? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) (v : Val c) : Option
 
 theorem memberFrom_some {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c} {us : List Nat}
     (h : reachOk us ρ e v = true) : memberFrom (some us) ρ e v = some { unknowns := us, reach := reachOk_sound h } :=
-  dite_eq_left h
+  dite_eq_left (reachBin_eq.trans h)
 
 /-- **H1, soundness**: a member is a derivation of the value. -/
 theorem member?_sound {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c} {m : Member ρ e v}

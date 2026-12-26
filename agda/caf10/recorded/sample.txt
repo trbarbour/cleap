@@ -1,0 +1,15 @@
+root	modules	this run, s	its part of the run together, s	result
+CA13H.Language	2	0.2	0.1	the same interfaces
+CA18D.Word	6	1.6	1.4	the same interfaces
+CA10A.Scores	7	2.4	2.3	the same interfaces
+CA19A.Compile	12	4.5	3.6	the same interfaces
+CA19D.Commute	19	7.5	6.3	the same interfaces
+CA19D.Controls	26	11.0	9.8	the same interfaces
+CA16E.Mistaken	11	26.9	26.6	the same interfaces
+CA20I.Program	36	36.1	37.4	the same interfaces
+CA19F.Right	39	43.5	44.5	the same interfaces
+CA20H.Controls	54	133.8	141.9	the same interfaces
+CA11J.RoundsStoresCertified	93	150.4	152.8	the same interfaces
+CA14E.Cases	64	218.5	222.4	the same interfaces
+12 roots: 636 s, 369 checks of 181 modules; the same 181 once each: 283 s of the run together
+all 640 roots one by one, by the times of the run together: 30187 s and 19362 checks of 694 modules, against 777 s

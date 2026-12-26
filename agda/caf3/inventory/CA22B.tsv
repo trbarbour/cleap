@@ -1,0 +1,12 @@
+# Step CA22B. ../gate.py explains the kinds.
+driver	ca22b/Main.agda	--cubical-compatible	CA22B.Program as a program; what ca22b/run.py compares and counts
+library	ca22b/ca22b.agda-lib	name: cleap-agda-ca22b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22B/Header.agda	--safe --cubical-compatible
+core-root	clients/CA22B/Reopen.agda	--safe --cubical-compatible
+core-root	clients/CA22B/Right.agda	--safe --cubical-compatible
+core-root	clients/CA22B/Text.agda	--safe --cubical-compatible
+support-root	clients/CA22B/Program.agda	--safe --cubical-compatible	writes, judges and goes on from texts of marks; what ca22b/run.py compares and counts when compiled
+refused	test/refused/CA22B/OtherAnswers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22B/Swapped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22B/Trailing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

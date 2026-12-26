@@ -1,0 +1,9 @@
+# Step CA21M. ../gate.py explains the kinds.
+driver	ca21m/Main.agda	--cubical-compatible	prints what CA21M.Program says of each line, for the comparison, the counts and the times
+library	ca21m/ca21m.agda-lib	name: cleap-agda-ca21m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA21M/Client.agda	--safe --cubical-compatible
+core-root	clients/CA21M/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA21M/Program.agda	--safe --cubical-compatible	answers requests for a page with the client, its strict control, CA19G's walk, the reference and the plain search; what ca21m/run.py compares, counts and times when compiled
+core-root	clients/CA21M/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA21M/PageShifted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21M/StatusOfPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

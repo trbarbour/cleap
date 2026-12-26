@@ -113,7 +113,7 @@ def suites_for(event: str, paths: Iterable[str] | None) -> Suites:
 
 ALWAYS: Final = ("changes", "scripts")
 LEAN_JOBS: Final = ("build", "audit", "imports", "self-test")
-AGDA_JOBS: Final = ("agda",)
+AGDA_JOBS: Final = ("agda", "agda-roots", "agda-verdict")
 
 
 def refusal(needs: Mapping[str, object]) -> str | None:
@@ -308,11 +308,12 @@ def job_text(workflow: str, job: str) -> str:
 
 
 def agda_parts(ci: str, check: str) -> tuple[str, ...]:
-    """The parts of the Agda study's check: CI must run each of them, and each must be a function of the script."""
+    """The parts of the Agda study's check: CI must run each of them, and each must be a function of the script. Part `roots`
+    has jobs of its own in CI (`audit_jobs`)."""
     declared = re.findall(r"^PARTS=\((.*)\)$", check, re.M)
     listed = re.findall(r"^        part: \[(.*)\]$", job_text(ci, "agda"), re.M)
     assert len(declared) == 1 and len(listed) == 1, (declared, listed)
-    parts, run = tuple(declared[0].split()), tuple(listed[0].split(", "))
+    parts, run = tuple(declared[0].split()), (*listed[0].split(", "), "roots")
     assert parts and len(set(parts)) == len(parts) and run == parts, f"check.sh has the parts {parts}, CI runs {run}"
     for part in parts:
         assert re.search(rf"^{re.escape(part)}\(\) \{{$", check, re.M), f"check.sh: no function {part}"
@@ -321,12 +322,11 @@ def agda_parts(ci: str, check: str) -> tuple[str, ...]:
 
 def test_agda_parts(ci: str, check: str) -> None:
     parts = agda_parts(ci, check)
-    last = parts[-1]
-    assert "roots" in parts, "no part audits the roots"
+    last = parts[-2]
     for what, bad_ci, bad_check in (
-            ("the audit of the roots isn't run", ci.replace(", roots]", "]"), check),
+            ("the script no longer audits the roots", ci, check.replace(" roots)\n", ")\n", 1)),
             ("a part that CI doesn't run", ci.replace(f", {last}]", "]"), check),
-            ("a part that CI alone knows", ci, check.replace(f" {last})\n", ")\n", 1)),
+            ("a part that CI alone knows", ci, check.replace(f" {last} roots)\n", " roots)\n", 1)),
             ("a part without its function", ci, check.replace(f"\n{last}() {{\n", "\nother() {\n"))):
         assert (bad_ci, bad_check) != (ci, check), what
         try:
@@ -336,12 +336,72 @@ def test_agda_parts(ci: str, check: str) -> None:
         raise AssertionError(f"not noticed: {what}")
 
 
+def audit_jobs(ci: str, shares: str) -> None:
+    """Part `roots` in CI: a machine for each share, and a job that judges all their evidence, whatever became of them. The
+    verdict refuses evidence that is missing, stale or for other roots; what is held here is that it runs, and on what."""
+    declared = re.findall(r"^SHARES: Final = \((.*)\)(?: +#.*)?$", shares, re.M)
+    collect, judge = job_text(ci, "agda-roots"), job_text(ci, "agda-verdict")
+    listed = re.findall(r"^        share: \[(.*)\]$", collect, re.M)
+    assert len(declared) == 1 and listed == declared, (declared, listed)
+    for text in (collect, judge):
+        assert "exclude:" not in text and "continue-on-error" not in text and not re.search(r"^          ref:", text, re.M)
+        assert not re.search(r"^ {6,}(- )?if:", text, re.M), "a step can be skipped"
+        assert not re.search(r"lake|lean|actions/cache|(?<!agda/)scripts/", text, re.I)
+    assert '\n        run: python3 agda/caf3/shares.py collect ${{ matrix.share }} "$RUNNER_TEMP/roots-${{ matrix.share }}.json"\n' in collect
+    assert "\n          name: agda-roots-${{ matrix.share }}\n          path: ${{ runner.temp }}/roots-${{ matrix.share }}.json\n          if-no-files-found: error\n" in collect
+    assert re.search(r"^    needs: \[changes, agda-roots\]$", judge, re.M)
+    # `!cancelled()`: without it a share that failed would leave the verdict out, and what it says about the inventory.
+    assert re.search(r"^    if: \$\{\{ !cancelled\(\) && needs\.changes\.outputs\.agda == 'true' \}\}$", judge, re.M)
+    assert "\n          pattern: agda-roots-*\n          path: ${{ runner.temp }}/roots\n          merge-multiple: true\n" in judge
+    # It compares with the start of the whole change (CAF5).
+    assert re.search(r"^          fetch-depth: 2$", judge, re.M)
+    assert """          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+""" in judge and """
+          base=HEAD^1
+          if [ "$EVENT" = push ]; then
+            base=$BEFORE
+""" in judge
+    files = " ".join(f'"$RUNNER_TEMP/roots/roots-{n}.json"' for n in declared[0].split(", "))
+    assert f'\n          python3 agda/caf3/shares.py verdict --base "$base" {files}\n' in judge + "\n"
+
+
+def test_audit_jobs(ci: str, shares: str) -> None:
+    audit_jobs(ci, shares)
+    for what, old, new in (
+            ("a share that nobody collects", "share: [1, 2]", "share: [1]"),
+            ("a share left out", "        share: [1, 2]\n", "        share: [1, 2]\n        exclude: [{share: 2}]\n"),
+            ("a share may fail", "  agda-roots:\n", "  agda-roots:\n    continue-on-error: true\n"),
+            ("the verdict may fail", "  agda-verdict:\n", "  agda-verdict:\n    continue-on-error: true\n"),
+            ("the verdict doesn't wait", "needs: [changes, agda-roots]", "needs: [changes]"),
+            ("the verdict is left out if a share fails", "!cancelled() && ", ""),
+            ("a share always collects the same", 'collect ${{ matrix.share }} "', 'collect 1 "'),
+            ("evidence that isn't there is no error", "if-no-files-found: error\n          overwrite", "if-no-files-found: ignore\n          overwrite"),
+            ("the verdict reads one file twice", "roots/roots-2.json", "roots/roots-1.json"),
+            ("the inventory is compared with nothing", 'verdict --base "$base"', "verdict"),
+            ("a push is compared with its last commit alone", "base=$BEFORE", "base=HEAD^1"),
+            ("the verdict's step can be skipped", "      - name: Judge", "      - if: false\n        name: Judge"),
+            ("a job reads another commit", "          sparse-checkout: agda\n          fetch-depth: 2\n", "          sparse-checkout: agda\n          fetch-depth: 2\n          ref: main\n")):
+        assert ci.count(old) == 1, (what, ci.count(old))
+        try:
+            audit_jobs(ci.replace(old, new), shares)
+        except AssertionError:
+            continue
+        raise AssertionError(f"not noticed: {what}")
+    try:
+        audit_jobs(ci, shares.replace("(1, 2)", "(1, 2, 3)", 1))
+    except AssertionError:
+        return
+    raise AssertionError("not noticed: a third share that CI doesn't have")
+
+
 def test_workflow(ci: str) -> None:
     """ci.yml is held to the policy: which job runs for which suite, what the verdict waits for, what Agda's job reads."""
     assert job_names(ci) == frozenset(ALWAYS + LEAN_JOBS + AGDA_JOBS + ("all-green",)), sorted(job_names(ci))
     for suite, names in (("lean", LEAN_JOBS), ("agda", AGDA_JOBS)):
         for job in names:
-            assert re.search(rf"^    if: needs\.changes\.outputs\.{suite} == 'true'$", job_text(ci, job), re.M), job
+            if job != "agda-verdict":       # its condition says more: `audit_jobs`
+                assert re.search(rf"^    if: needs\.changes\.outputs\.{suite} == 'true'$", job_text(ci, job), re.M), job
     for job in ALWAYS:
         assert not re.search(r"^    if:", job_text(ci, job), re.M), f"{job} must always run"
     # A changed policy isn't trusted to route its own change.
@@ -358,16 +418,8 @@ def test_workflow(ci: str) -> None:
     agda = job_text(ci, "agda")
     assert not re.search(r"lake|lean|actions/cache|(?<!agda/)scripts/", agda, re.I) and "agda/scripts/check.sh ${{ matrix.part }}\n" in agda + "\n"
     assert "exclude:" not in agda and "continue-on-error" not in agda
-    # No step can be skipped, and part `roots` compares with the start of the whole change (CAF5).
-    assert not re.search(r"^ {6,}(- )?if:", agda, re.M)
-    assert re.search(r"^          fetch-depth: 2$", agda, re.M) and not re.search(r"^          ref:", agda, re.M)
-    assert """          EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-""" in agda and """
-          base=HEAD^1
-          if [ "$EVENT" = push ]; then
-            base=$BEFORE
-""" in agda and "\n          CLEAP_AGDA_BASE=$base ./agda/scripts/check.sh ${{ matrix.part }}\n" in agda + "\n"
+    # No step can be skipped.
+    assert not re.search(r"^ {6,}(- )?if:", agda, re.M) and not re.search(r"^          ref:", agda, re.M)
     for job in LEAN_JOBS + ("scripts",):
         assert "agda" not in job_text(ci, job).lower(), f"{job} mentions Agda"
 
@@ -386,6 +438,7 @@ def self_test() -> int:
     ci = (root / ".github/workflows/ci.yml").read_text()
     test_workflow(ci)
     test_agda_parts(ci, (root / "agda/scripts/check.sh").read_text())
+    test_audit_jobs(ci, (root / "agda/caf3/shares.py").read_text())
     tracked = [p for p in git("ls-files", "-z", cwd=str(root)).split("\0") if p]
     unknown = {p for p in tracked if kind_of(p) == "unknown"}
     assert unknown <= UNOWNED, f"no kind for {sorted(unknown - UNOWNED)[:5]}: see UNOWNED"

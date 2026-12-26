@@ -1,0 +1,8 @@
+clients/Saved/Print.agda
+clients/Saved/Check.agda
+clients/Saved/Header.agda
+clients/Saved/HeaderRight.agda
+clients/Saved/Opening.agda
+clients/Saved/OpeningRight.agda
+clients/Saved/Coins.agda
+clients/Saved/Controls.agda

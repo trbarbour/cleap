@@ -1,0 +1,5 @@
+clients/CA23K/Bounded.agda
+clients/CA23K/Controls.agda
+clients/CA23K/Inspect.agda
+clients/CA23K/Shapes.agda
+clients/CA23K/Source.agda
