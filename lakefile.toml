@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditLoad", "AuditInventory", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
+defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditLoad", "AuditInventory", "AuditLists", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
 testDriver = "audit"
 # CB1 (doc/integration/merge-log.md): when Lake's artifact cache is on (CI sets LAKE_ARTIFACT_CACHE),
 # copy each restored module's outputs into .lake/build, where the audit, inventory and coverage
@@ -15,6 +15,11 @@ autoImplicit = false
 relaxedAutoImplicit = false
 # Step I17.3 (doc/TASK-I17.md): matchers name every constructor, as up to 4.25; the generators read them so.
 backward.match.sparseCases = false
+
+# Step I43: the package whose target `write` writes the lists below.
+[[require]]
+name = "lists"
+path = "lists"
 
 [[lean_lib]]
 name = "KicsLean"
@@ -49,7 +54,7 @@ roots = ["Audit.Load"]
 # library imports it.
 [[lean_lib]]
 name = "AuditInventory"
-roots = ["Audit.Library", "Audit.Inventory", "Audit.InventoryExamples", "Audit.InventoryTests"]
+roots = ["Audit.Library", "Audit.Inventory", "Audit.InventoryAll", "Audit.InventoryTests"]
 
 # Step E5.1 (doc/TASK-E5.md J1-J3): what a generator emits against what it records.
 [[lean_lib]]
@@ -130,3 +135,13 @@ name = "export-check"
 srcDir = "scripts/second-kernel"
 root = "ExportCheck"
 moreLinkArgs = ["-lLeanExport"]
+
+# Step I43: the lists that the build writes from Audit/examples/ and Cleap/Bridge/E5Fixtures/ (`lake exe inventory --lists`);
+# they aren't in git. Lake takes a module from the last library that names it, so this one stays below `CleapBridge`,
+# whose pattern covers two of them.
+[[lean_lib]]
+name = "AuditLists"
+srcDir = ".lake/build/lists"
+roots = []
+globs = ["Audit.InventoryExamples", "Cleap.Bridge.AuditAllImports", "Cleap.Bridge.E5Fixtures"]
+needs = ["@lists/write"]

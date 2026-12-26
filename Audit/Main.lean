@@ -40,7 +40,7 @@ import Cleap.Meta.AuditChecks
 import Cleap.Meta.Body
 import Audit.ExceptionData
 import Audit.TestSubjects
-import Audit.Inventory
+import Audit.InventoryAll
 import Audit.Load
 import Audit.RegistrationCheck
 
@@ -457,7 +457,7 @@ def checkFacts (env : Environment) : IO (List Violation) := do
   for m in loaded do
     let envCats := (Cleap.Meta.Inventory.categoryOf? env m).toList
     unless envCats.isEmpty do facts := (m, envCats) :: facts
-    let path : System.FilePath := (m.components.map toString |> String.intercalate "/") ++ ".lean"
+    let path := Audit.Inventory.sourcePath m
     if ← path.pathExists then
       let (textCats, errs) := Audit.Inventory.textFacts m (← IO.FS.readFile path)
       for e in errs do vs := ⟨m, "I9 facts", e⟩ :: vs
