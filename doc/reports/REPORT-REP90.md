@@ -1,6 +1,6 @@
 # Report: step REP90 (1,994 tails for seven shared fields)
 
-27 December 2026 · Claude for Timothy Barbour · Brief [REP90](../TASK-LEAN-AFTER-928.md) · Base `@BASE@` · Lean 4.36.0 · Tests `Cleap/Tests/REP90Best.lean` · Trace [REP90](../trace/REP90.md)
+26 December 2026 · Claude for Timothy Barbour · Brief [REP90](../TASK-LEAN-AFTER-928.md) · Base `@BASE@` · Lean 4.36.0 · Tests `Cleap/Tests/REP90Best.lean` · Trace [REP90](../trace/REP90.md)
 
 ## 1. Answer
 
@@ -22,7 +22,7 @@ REP63's list came from a start with four fields in a circle. REP63 had tried 21 
 
 The start that won is close to REP63's: four fields in a circle again (2, 7, 6, 3), but each step of the circle also reverses the tails. Two steps of a plain circle exchange the two fields of a pair, so a list with that symmetry has both orders of such a pair, one more than needed. That holds for this circle too. I don't know why it does better.
 
-After the last stage little of the symmetry is left: 212 of the 1,994 tails have their turned form in the list. It isn't REP79's list with other names for a few tails either: the two have 187 tails in common.
+After the last stage little of the symmetry is left: 212 of the 1,994 tails have their turned form in the list. Compared as they stand, without a renaming, this list and REP79's have 187 tails in common.
 
 ## 3. The search, with its budget
 
@@ -34,7 +34,7 @@ After the last stage little of the symmetry is left: 212 of the 1,994 tails have
 | 2. The 12 best groups, four seeds each | 48 | 60 s each | 2,054, 2,062, 2,066, 2,068 |
 | 3. The 4 best lists, without a symmetry | 4 | 15 min each | **1,994**, 2,048, 2,054, 2,066 |
 
-That is 2.4 hours. The list of 1,994 came from the longest of the four lists that went into stage 3, after 93 million steps of 15 minutes that did nothing for two of the others. So the length at the start says little about where a run ends. A *kind* of group is what `kind` in `plan.py` computes, so two different groups can count as one.
+That is 2.4 hours. The list of 1,994 came from the longest of the four lists that went into stage 3. For two of the others the same 15 minutes did nothing. So the length at the start says little about where a run ends. A *kind* of group is what `kind` in `plan.py` computes, so two different groups can count as one.
 
 The stages stop by the clock. Another computer can therefore find another list. The list itself is in the module.
 
