@@ -28,34 +28,14 @@ Tim sets direction and decides production adoption, public contracts, solver def
 
 ## Review checkpoint
 
-[Review after #754](REVIEW-LEAN-AFTER-754.md) · [Eighteen briefs](TASK-LEAN-AFTER-754.md) · [Inspected main at #766](https://github.com/trbarbour/cleap/tree/ebae456899639f7dd39a180768dd92b1036548c9)
+[Review after #811](REVIEW-LEAN-AFTER-811.md) · [Twenty-one briefs](TASK-LEAN-AFTER-811.md) · [Inspected main at #863](https://github.com/trbarbour/cleap/tree/01be3ec847ba15075c2f918e327ed5881e20bc81)
 
-**Tim approved M48 option A on 26 December 2026.** The existing entries authorise claims. Allow supplied derivations using exact integer bound tightening. Keep totality for value exclusions. No automatic discovery. Preserve [#809](https://github.com/trbarbour/cleap/pull/809) for the record and [#783](https://github.com/trbarbour/cleap/pull/783) for implementation. Preserve [#808](https://github.com/trbarbour/cleap/pull/808) on Curie's Principle. Check symmetry of the answer relation separately from preservation of models.
+**Fourteen independent starts** from #863. Prioritise M84, M85, M87, REP61, REP62 and REP64. Preserve M81 and M82, which have their inputs. M91–94 and REP68–70 wait for specific landings. Check the [fifteen pinned heads](REVIEW-LEAN-AFTER-811.md#evidence-and-status) against final versions, batch membership and integrated CI. Claude merges this review.
 
-**Twelve independent starts.** Prioritise M74–76 and REP53–55. Keep M68, M70, M72 and M73 with existing owners. M72 and M73 now have their inputs. M81–83 and REP58–60 require landed inputs listed in the briefs. Recheck the [pending heads](REVIEW-LEAN-AFTER-754.md#evidence-and-status), including final CI and batch membership.
-
-- Hold M65 reader adoption pending regression and observable equality checks. Measure M67's smaller case search directly. M50 supports a binary checking trial. M63 and M66 cover separate resources. Treat reconstructed hidden numbers as examples unless determined by visible inputs.
-- REP46 proves 226 tests sufficient for five fields. REP45's 397 is minimal within a narrower family. Check REP47 for four-field necessity. The [six-field candidate](NOTE-REP53.md) gives 1,099 by computation only. REP60 should check the different-environment counterexample. Waiting mass, nonempty paths and witnesses require distinct evidence.
-- Keep the integration changes in #805 and #806 with their owners. Claude merges this review. Follow current queue rules.
-
-<details>
-<summary>Historical checkpoint at #746, superseded by the decisions and assignments above</summary>
-
-
-[Lean review after #726](REVIEW-LEAN-AFTER-726.md) · [Sixteen briefs](TASK-LEAN-AFTER-726.md) · [Inspected main at #746](https://github.com/trbarbour/cleap/tree/cf83846ae29528ce7e2e739ab03a8aba67974fe8)
-
-**Twelve independent starts** from this revision. Prioritise M65, M66, M69, REP46, REP48 and REP49. Preserve outstanding owners, including M50, M56, M58 and M62. The [review table](REVIEW-LEAN-AFTER-726.md#evidence-and-status) pins eleven open reports. Check their final changes and CI before relying on them.
-
-- #739 landed REP37, M55, M53 and REP38. #746 landed REP36, REP35, M46 and M51. The earlier M63, REP44 and REP45 have their named inputs. M64 still needs M52. At inspection M48, M49 and M52 remained open. Keep REP45's original restricted five-field comparison.
-- **M65–71.** Test actual Meta reading with whole-reply equality. M47's interpreter can terminate Lean and its fallback rule failed. Keep normal limits. Bound sums before allocation, distinguish a bounded miss from impossibility, and test projection reuse and witness contracts. M57 covers one simplex step only.
-- **REP46–50.** REP43 changes the test universe. Its 18 tests for three fields and 57 for four use complete tails. Earlier minima of 23 and 84 were within narrower families. The [five-field candidate](REVIEW-LEAN-AFTER-726.md#a-candidate-that-can-be-checked-independently) has 226 tests by independent computation. REP46 must check it in Lean. Tightness for a sufficient criterion alone does not establish unrestricted minimality. REP47 owns four-field necessity. Also study patterns, different environments under repeated use and intervals for incomplete counts.
-- **Conditional work.** M72 waits for M47, M73 for M60 and M61, REP51 for REP41, REP52 for REP42. Record a fresh landed base for each.
-
-**[Tim approved M48 option A](DECISION-M48.md) on 26 December 2026.** Accept supplied derivations using exact integer bound tightening under the existing `guardsClash` and `valueClash` permissions. Keep totality for value exclusions. Automatic discovery remains deferred. Track implementation and M33 compatibility in [#783](https://github.com/trbarbour/cleap/pull/783).
-
-I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
-
-</details>
+- **Decisions.** [Tim approved M48 A](DECISION-M48.md). #783 and #809 landed. Use exact integer bound tightening (#864). Keep totality for value exclusions and the existing claim permissions. No automatic discovery. #824 records Tim's approval to check found numbers in binary. Large public inputs are separate. Preserve #808 on Curie's Principle, #805 on manual CI and the landed #806 queue policy.
+- **Costs and evidence.** M75 proves equality and independently observes M51's repeated work. Use its single execution as baseline. Keep M72 experimental. Do not add M70's first probe twice. M68 failure reuse is conditional on the driver. M76, M77 and M83 cover different arithmetic stages. A cut may need an extra bit before division. Test fresh data before adopting any limits.
+- **Observers.** REP58 proves 57 minimal at four fields. REP53 confirms 1,099 sufficient at six and repairs the previous abdec argument. REP54 (#835) would settle necessity for all well-formed fixed orders, including 226 at five. Join the six-field bounds explicitly. The [seven-field obstruction and upper construction](NOTE-SEVEN-FIELDS.md) suggest 6,397–6,861 under that criterion. Both need Lean checks. REP60 checks the two-toss example for distinct environments.
+- **Representation.** REP57 shows why a chosen representative can break renaming symmetry. Combine REP55's last demand with REP56's finite calls before extending the language. REP59 separates exact counts from absence of a budget cut. Maintain the source and generator distinction.
 
 ## Parallel work and landing
 

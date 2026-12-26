@@ -1,0 +1,158 @@
+M91	count	2	3	accepted	627	1 1
+M91	total	2	3	accepted	834	0 2
+M91	rules	2	3	accepted	33971	1 1
+M91	exactness	2	3	accepted	30558	1 1
+M91	search	2	3	accepted	12568	1 1
+M91	replay	2	3	accepted	16974	1 1
+M91	member	2	3	accepted	29586	4 3
+M91	leftOut	2	3	accepted	60368	1 1
+M91	totalN	2	3	accepted	427	0 0
+M91	searchN	2	3	accepted	11997	0 0
+M91	replayN	2	3	accepted	16435	0 0
+M91	today	2	3	accepted	26755	2 1
+M91	search only	2	3	accepted	27200	1 1
+M91	replay only	2	3	accepted	43124	1 1
+M91	boundary	2	3	accepted	27576	0 0
+M91	show any	2	3	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	172635	-
+M91	show value	2	3	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)	290842	-
+M91	wrong reading	2	3	(kernel) declaration type mismatch, '_m91' has type	12459	-
+M91	count	2	300	accepted	619	1 1
+M91	total	2	300	accepted	25844	0 2
+M91	rules	2	300	accepted	35750	1 1
+M91	exactness	2	300	accepted	31579	1 1
+M91	search	2	300	accepted	13624	1 1
+M91	replay	2	300	accepted	26144	1 1
+M91	member	2	300	accepted	30008	4 3
+M91	leftOut	2	300	accepted	57511	1 1
+M91	totalN	2	300	accepted	335	0 0
+M91	searchN	2	300	accepted	11710	0 0
+M91	replayN	2	300	accepted	15593	0 0
+M91	today	2	300	accepted	27758	2 1
+M91	search only	2	300	accepted	28502	1 1
+M91	replay only	2	300	accepted	28793	1 1
+M91	boundary	2	300	accepted	25634	0 0
+M91	show any	2	300	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	250009	-
+M91	show value	2	300	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)	252443	-
+M91	count	2	3000	accepted	632	1 1
+M91	total	2	3000	accepted	274678	0 2
+M91	rules	2	3000	accepted	34596	1 1
+M91	exactness	2	3000	accepted	30337	1 1
+M91	search	2	3000	accepted	11623	1 1
+M91	replay	2	3000	accepted	16584	1 1
+M91	member	2	3000	accepted	29602	4 3
+M91	leftOut	2	3000	accepted	54331	1 1
+M91	totalN	2	3000	accepted	379	0 0
+M91	searchN	2	3000	accepted	11086	0 0
+M91	replayN	2	3000	accepted	16112	0 0
+M91	today	2	3000	accepted	25860	2 1
+M91	search only	2	3000	accepted	28281	1 1
+M91	replay only	2	3000	accepted	27304	1 1
+M91	boundary	2	3000	accepted	25074	0 0
+M91	show any	2	3000	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	827873	-
+M91	show value	2	3000	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)	814574	-
+M91	count	2	30000	accepted	591	1 1
+M91	total	2	30000	accepted	2966417	0 2
+M91	rules	2	30000	accepted	31906	1 1
+M91	exactness	2	30000	accepted	41689	1 1
+M91	search	2	30000	accepted	11946	1 1
+M91	replay	2	30000	accepted	17752	1 1
+M91	member	2	30000	accepted	28651	4 3
+M91	leftOut	2	30000	accepted	56498	1 1
+M91	totalN	2	30000	accepted	384	0 0
+M91	searchN	2	30000	accepted	10793	0 0
+M91	replayN	2	30000	accepted	15396	0 0
+M91	today	2	30000	accepted	28242	2 1
+M91	search only	2	30000	accepted	27039	1 1
+M91	replay only	2	30000	accepted	26310	1 1
+M91	boundary	2	30000	accepted	25807	0 0
+M91	show any	2	30000	maximum recursion depth has been reached	2000821	-
+M91	show value	2	30000	maximum recursion depth has been reached	1969562	-
+M91	count	2	1000000000000000000000000000000	accepted	614	1 1
+M91	total	2	1000000000000000000000000000000	exit 134	-	-
+M91	rules	2	1000000000000000000000000000000	accepted	37681	1 1
+M91	exactness	2	1000000000000000000000000000000	accepted	30313	1 1
+M91	search	2	1000000000000000000000000000000	accepted	11807	1 1
+M91	replay	2	1000000000000000000000000000000	accepted	16772	1 1
+M91	member	2	1000000000000000000000000000000	accepted	27884	4 3
+M91	leftOut	2	1000000000000000000000000000000	accepted	55102	1 1
+M91	totalN	2	1000000000000000000000000000000	accepted	330	0 0
+M91	searchN	2	1000000000000000000000000000000	accepted	11767	0 0
+M91	replayN	2	1000000000000000000000000000000	accepted	15215	0 0
+M91	today	2	1000000000000000000000000000000	accepted	25924	2 1
+M91	search only	2	1000000000000000000000000000000	accepted	25588	1 1
+M91	replay only	2	1000000000000000000000000000000	accepted	26109	1 1
+M91	boundary	2	1000000000000000000000000000000	accepted	25562	0 0
+M91	show any	2	1000000000000000000000000000000	maximum recursion depth has been reached	2027853	-
+M91	show value	2	1000000000000000000000000000000	maximum recursion depth has been reached	2021887	-
+M91	count	300	3	accepted	26980	1 1
+M91	total	300	3	accepted	22500	0 2
+M91	rules	300	3	accepted	61957	1 1
+M91	exactness	300	3	accepted	57524	1 1
+M91	search	300	3	accepted	41692	1 1
+M91	replay	300	3	accepted	44533	1 1
+M91	member	300	3	accepted	90583	4 3
+M91	leftOut	300	3	accepted	85276	1 1
+M91	totalN	300	3	accepted	321	0 0
+M91	searchN	300	3	accepted	10707	0 0
+M91	replayN	300	3	accepted	16514	0 0
+M91	today	300	3	accepted	57754	2 1
+M91	search only	300	3	accepted	56444	1 1
+M91	replay only	300	3	accepted	57603	1 1
+M91	boundary	300	3	accepted	24897	0 0
+M91	show any	300	3	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	509924	-
+M91	show value	300	3	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)	998959	-
+M91	wrong reading	300	3	(kernel) declaration type mismatch, '_m91' has type	117534	-
+M91	count	3000	3	accepted	339150	1 1
+M91	total	3000	3	accepted	269655	0 2
+M91	rules	3000	3	accepted	387672	1 1
+M91	exactness	3000	3	accepted	382633	1 1
+M91	search	3000	3	accepted	367001	1 1
+M91	replay	3000	3	accepted	368547	1 1
+M91	member	3000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	480966	-
+M91	leftOut	3000	3	accepted	395531	1 1
+M91	totalN	3000	3	accepted	316	0 0
+M91	searchN	3000	3	accepted	10713	0 0
+M91	replayN	3000	3	accepted	15152	0 0
+M91	today	3000	3	accepted	375462	2 1
+M91	search only	3000	3	accepted	372939	1 1
+M91	replay only	3000	3	accepted	367920	1 1
+M91	boundary	3000	3	accepted	24817	0 0
+M91	show any	3000	3	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	3803993	-
+M91	show value	3000	3	maximum recursion depth has been reached	1714451	-
+M91	wrong reading	3000	3	(kernel) declaration type mismatch, '_m91' has type	1138548	-
+M91	count	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	469492	-
+M91	total	30000	3	accepted	2899250	0 2
+M91	rules	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	513882	-
+M91	exactness	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	468908	-
+M91	search	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	488045	-
+M91	replay	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	496111	-
+M91	member	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	518784	-
+M91	leftOut	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	514359	-
+M91	totalN	30000	3	accepted	312	0 0
+M91	searchN	30000	3	accepted	11008	0 0
+M91	replayN	30000	3	accepted	17279	0 0
+M91	today	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	506655	-
+M91	search only	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	539044	-
+M91	replay only	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	504736	-
+M91	boundary	30000	3	accepted	27867	0 0
+M91	show any	30000	3	maximum recursion depth has been reached	2334855	-
+M91	show value	30000	3	maximum recursion depth has been reached	2169881	-
+M91	wrong reading	30000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	260785	-
+M91	count	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	505977	-
+M91	total	1000000000000000000000000000000	3	exit 134	-	-
+M91	rules	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	576538	-
+M91	exactness	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	541016	-
+M91	search	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	551669	-
+M91	replay	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	518273	-
+M91	member	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	514371	-
+M91	leftOut	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	532453	-
+M91	totalN	1000000000000000000000000000000	3	accepted	331	0 0
+M91	searchN	1000000000000000000000000000000	3	accepted	11480	0 0
+M91	replayN	1000000000000000000000000000000	3	accepted	17168	0 0
+M91	today	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	517548	-
+M91	search only	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	556717	-
+M91	replay only	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	542983	-
+M91	boundary	1000000000000000000000000000000	3	accepted	26195	0 0
+M91	show any	1000000000000000000000000000000	3	maximum recursion depth has been reached	2163314	-
+M91	show value	1000000000000000000000000000000	3	maximum recursion depth has been reached	2483318	-
+M91	wrong reading	1000000000000000000000000000000	3	(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit	284745	-
