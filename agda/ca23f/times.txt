@@ -1,0 +1,20 @@
+processors 4, load before 1.56
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+block, engine, fuel | time | allocated | live
+every row wins, i, 0 | 4.11 (3.64 to 5.02) | 366568 | 53576
+every row wins, i, 6 | 3.75 (3.71 to 4.25) | 369928 | 53576
+every row wins, i, 11 | 3.92 (3.66 to 4.15) | 373856 | 53576
+every row wins, i, 12 | 6.55 (6.13 to 6.84) | 9362744 | 53576
+every row wins, p, 12 | 111.03 (106.09 to 125.99) | 87750824 | 3003616
+no row wins, i, 0 | 4.15 (3.88 to 4.63) | 730536 | 53576
+no row wins, i, 6 | 4.07 (3.82 to 4.51) | 733896 | 53576
+no row wins, i, 11 | 3.94 (3.74 to 4.87) | 737824 | 53576
+no row wins, i, 12 | 4.14 (4.03 to 4.72) | 770664 | 53576
+no row wins, p, 12 | 44.81 (42.53 to 47.85) | 65476416 | 2569808
+two rows win, i, 0 | 4.29 (3.74 to 4.95) | 753232 | 53576
+two rows win, i, 6 | 3.94 (3.83 to 4.09) | 756592 | 53576
+two rows win, i, 11 | 4.07 (3.81 to 6.06) | 760528 | 53576
+two rows win, i, 12 | 3.99 (3.80 to 4.59) | 758800 | 53576
+two rows win, p, 12 | 43.74 (43.25 to 45.78) | 65493752 | 2570856
+nothing, -, 0 | 3.64 (3.37 to 3.77) | 73952 | 53576

@@ -1,0 +1,5 @@
+clients/CA23F/Numbers.agda
+clients/CA23F/Interval.agda
+clients/CA23F/Truth.agda
+clients/CA23F/Sound.agda
+clients/CA23F/Controls.agda

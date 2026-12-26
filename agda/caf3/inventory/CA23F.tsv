@@ -1,0 +1,13 @@
+# Step CA23F. ../gate.py explains the kinds.
+driver	ca23f/Main.agda	--cubical-compatible	CA23F.Program as a program; what ca23f/run.py compares, counts and times
+library	ca23f/ca23f.agda-lib	name: cleap-agda-ca23f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23F/Interval.agda	--safe --cubical-compatible
+core-root	clients/CA23F/Numbers.agda	--safe --cubical-compatible
+support-root	clients/CA23F/Program.agda	--safe --cubical-compatible	reads requests and prints the two bounds, the status and the questions; what ca23f/run.py compares and counts when compiled
+core-root	clients/CA23F/Sound.agda	--safe --cubical-compatible
+core-root	clients/CA23F/Truth.agda	--safe --cubical-compatible
+refused	test/refused/CA23F/AnswersAsWinners.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23F/ClosedIsDone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23F/OnePerPrefix.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23F/SomeIsAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
