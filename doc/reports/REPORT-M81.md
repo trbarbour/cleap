@@ -15,15 +15,16 @@ A study: no table and no command changes. Tim holds the adoption of step M65's e
 
 `#logic_neg_show` displays a reply. Step M65 made all of it one record: the round, the rules' names, the cuts, the status, the detail and the rule left out.
 
-- **The message is a function of the record.** `valueText` and `anyText` are ordinary functions, and `value_factors`, `any_factors` say that they read everything except the number of the round.
-- **The weakest equality** that keeps the message for all names, and each claim, is `SameShown`. Equality of all fields but the round implies it (`same_of_view`). Of the record, only the round can be left out safely: `round_unseen` has two different records that show the same.
-- **I didn't prove that no field can be simplified further.** For three fields `M81Tests` has two records that differ only there and show different messages: the rule left out, the detail, the cuts.
+- **The message is a function of the record.** `valueText` and `anyText` are ordinary functions, and `value_factors`, `any_factors` say that they show nothing of the number of the round.
+- **The weakest equality** that keeps the message for all names, and each claim, is `SameShown`. Equality of all fields but the round implies it (`same_of_view`). So equal records are more than is needed: `round_unseen` has two that differ only in the round.
+- **I didn't prove that no field can be simplified further.** For three fields `scripts/m81/Factor.lean` has two records that differ only there and show different messages: the rule left out, the detail, the cuts.
+- **Where the theorems are.** Those that name the texts are in `scripts/m81/Factor.lean`, outside the library. Lean's own functions on strings use the axiom of choice in their proofs, so a statement about the text depends on it. The library's theorems speak of any text that shows nothing of the round (`Factors`), and they don't use choice.
 
 ## 2. The message doesn't factor through `core`
 
 `core` is step M65's faster equation. It says nothing about a rule beside the table that would have answered.
 
-`core_hides` proves the gap: a record that names such a rule has the same core as one that hides it, and they claim different things. `no_factor` says it for the text: no function of the core gives the message. So `core` alone can't be enough, however it is confirmed.
+`core_hides` proves the gap: a record that names such a rule has the same core as one that hides it, and they claim different things. `no_factor` in `scripts/m81/Factor.lean` says it for the text: no function of the core gives the message. So `core` alone can't be enough, however it is confirmed.
 
 This matters for three of the 216 client requests. With `core`, a record that hides their rule is accepted.
 
@@ -122,7 +123,7 @@ I don't propose `core` any more. `shown` says more and isn't slower.
 
 **Machine:** a cloud container with 4 processors and 15 GB, Intel Xeon at 2.60 GHz, doing nothing else during the timing.
 
-**Assumptions:** none beyond the theorems' own. **Axioms:** `propext` and `Quot.sound` at most. **Trusted:** Lean's kernel, `Meta`'s reading only for what is proposed, and the clock.
+**Assumptions:** none beyond the theorems' own. **Axioms:** `propext` and `Quot.sound` at most in the library. The theorems about the texts also depend on `Classical.choice`, through Lean's functions on strings. **Trusted:** Lean's kernel, `Meta`'s reading only for what is proposed, and the clock.
 
 **First failure:** the first form of `shown`, on `gap()` and `cutLess(0)`, before the change of section 5.
 

@@ -18,20 +18,14 @@ open Cleap.Bridge.ValRule (libXV)
 def named : ValueReply := ⟨0, [], [], .noRule, .nothing, some .parity⟩
 def hidden : ValueReply := { named with leftOut := none }
 
-/-- **One core, two messages**: so the message can't be made from the core. -/
-theorem two_messages : core named = core hidden ∧ valueText [] named ≠ valueText [] hidden := ⟨rfl, by decide +kernel⟩
+/-- **One core, two claims**: so what is claimed can't be made from the core. -/
+theorem no_factor : ¬ ∃ f : View (Status libXV.Cert libXV.Root) ValueDetail → Claims _, ∀ r, claims r = f (core r) := fun ⟨f, h⟩ => by
+  have h2 : f (core named) = f (core hidden) := rfl
+  have := congrArg (·.2.2) ((h named).trans (h2.trans (h hidden).symm))
+  cases this
 
-theorem no_factor : ¬ ∃ f : View _ ValueDetail → String, ∀ r, valueText [] r = f (core r) := fun ⟨f, h⟩ =>
-  two_messages.2 ((h named).trans ((congrArg f two_messages.1).trans (h hidden).symm))
-
-/-- The number of the round isn't shown. So equal records are more than is needed. -/
-theorem round_unseen : SameShown valueText named { named with round := 1 } ∧ named ≠ { named with round := 1 } := ⟨⟨fun _ => rfl, rfl⟩, by decide⟩
-
-/-- Two reasons that can both be true give two messages, though the claims about the request are the same. -/
-theorem two_reasons : valueText [] { hidden with detail := .unread .value } ≠ valueText [] { hidden with detail := .unread .result } := by decide +kernel
-
-/-- Other cuts give another message. -/
-theorem other_cuts : valueText [] { hidden with cuts := [⟨.fuel, 0, none⟩] } ≠ valueText [] hidden := by decide +kernel
+/-- The number of the round isn't part of the view. So equal records are more than is needed. -/
+theorem round_unseen : view named = view { named with round := 1 } ∧ named ≠ { named with round := 1 } := ⟨rfl, by decide⟩
 
 /-- info: 'Cleap.Bridge.M81Shown.value_exact' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms value_exact

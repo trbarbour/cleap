@@ -1,6 +1,5 @@
 import Cleap.Bridge.M65Reply
 import Cleap.Bridge.M67Miss
-import Cleap.Bridge.NegTableGen
 
 /-!
 # Cleap.Bridge.M81Shown: when two replies show the same, and a short proof that a reply is the displayed one (step M81, a study)
@@ -8,8 +7,9 @@ import Cleap.Bridge.NegTableGen
 doc/TASK-LEAN-AFTER-754.md, M81; doc/reports/REPORT-M81.md. Step M65 confirms a whole reply by one equation. Its variant `core` leaves open whether another rule would
 have answered, so it accepts a record that hides such a rule. This module says what must be fixed, and how to fix it without running that rule's search again.
 
-* **The message** is a function of the record: `valueText`, `anyText`. `SameShown` is the weakest equality that keeps the message and each claim; it follows from an
-  equation of what is read (`same_of_view`). `core_hides`: the record without the rule left out doesn't determine the message.
+* **The message** is a function of the record. `SameShown` is the weakest equality that keeps the message and each claim; it follows from an equation of what is read
+  (`same_of_view`). `core_hides`: the record without the rule left out doesn't determine what is claimed. The texts themselves are in `scripts/m81/Factor.lean`: Lean's functions on strings
+  use the axiom of choice, so no theorem here names them.
 * **The rule left out**: `absentOk` is evidence that there is none. Fractions that satisfy all guards stand for the search for a sum (step M67); where there are none, the look is run again. Where the status is an answer, nothing is
   looked for and nothing has to be shown.
 * **The displayed record** (`value_exact`, `any_exact`): the equation of `core` and that evidence give the equation with the whole reply. Nothing is left open.
@@ -22,94 +22,13 @@ namespace Cleap.Bridge.M81Shown
 open Cleap.Source (Ctx Ty Tm Val Env)
 open Cleap.Bridge.NegTable
 open Cleap.Bridge.M65Reply
-open Cleap.Bridge.ValRule (libXV Reason)
-open Cleap.Bridge.Diff (Edge)
-open Cleap.Bridge.LeastPoint (Row system)
+open Cleap.Bridge.ValRule (libXV)
+open Cleap.Bridge.LeastPoint (system)
 open Cleap.Bridge.SumFibre (numIx)
-open Cleap.Bridge.AnyWitness (Why leftOut? outcomeLeftOut outcomeAnyLeftOut)
-open Cleap.Bridge.LineMember
+open Cleap.Bridge.AnyWitness (leftOut? outcomeLeftOut outcomeAnyLeftOut)
 open Cleap.Bridge.AbsCases (RootX pairProposer findAtXS)
 open Cleap.Bridge.M67Miss (sumOk sum_find)
 open KicsLean.Graph (CutEvent)
-
-/-! ## The message, as a function of the record -/
-
-/-- The private unknowns' names, outermost first, as many as a tree's numbers. -/
-def treeNames (ops : List String) : List Row → List String
-  | .split _ _ _ _ us :: _ => (ops.take us.length).reverse
-  | _ => []
-
-/-- As the command writes them. -/
-def cutsText (cs : List CutEvent) : String :=
-  if cs.isEmpty then "none" else ", ".intercalate (cs.map renderCut)
-
-/-- The alternatives' lines, with their certificates. -/
-def linesText (ops : List String) (cs : List ValRule.LineCert) (ls : List (List Bool × Nat × Option Reason × List Edge)) : String :=
-  "\n".intercalate ((ls.zip cs).zipIdx.map fun (((p, k, r, es), c), i) =>
-    let names := NegTableGen.lineNames ops k
-    NegTableGen.lineText (i + 1) p names c (r.map (·.render names)) es)
-
-/-- The text of a detail, after a line break; nothing where there is none. `ops` are the operands' names, innermost first. -/
-def valueDetailText (ops : List String) (st : Status libXV.Cert libXV.Root) : ValueDetail → String
-  | .nothing => ""
-  | .path i n p => s!"\nthe result is alternative {i} of {n} ({pathText p})"
-  | .reason r => s!"\nreason: {r.render ops}"
-  | .lines ls => match st with
-    | .certified (.inr (.alternatives cs)) _ => s!"\nreason: each of the {cs.length} alternatives excludes it:\n{linesText ops cs ls}"
-    | _ => ""
-  | .cycle es => s!"\nreason: the guards contradict one another: {Diff.cycleText ops es}"
-  | .tree rows => match st with
-    | .certified (.inr (.guardsTree ss)) _ => s!"\nreason: every case is refuted:\n{NegTableGen.treeRowsText (treeNames ops rows) ss.length rows}"
-    | _ => ""
-  | .valueTree rows => match st with
-    | .certified (.inr (.valueTree ss)) _ =>
-      s!"\nreason: with the value for the result, every case is refuted:\n{NegTableGen.treeRowsText (treeNames ops rows) ss.length rows}"
-    | _ => ""
-  | .undecided i (some u) => s!"\nreason: alternative {i} is {u.render}"
-  | .undecided i none => s!"\nreason: alternative {i} is undecided"
-  | .unread u => s!"\nreason: {u.render}"
-
-/-- The names for the numbers in a missing answer. -/
-def whyNames (ops : List String) : Why → List String
-  | .clash _ us => (ops.take us.length).reverse
-  | .shared w _ => (ops.take (AnyWitness.openReached w).length).reverse
-  | .cycle _ => ops.reverse
-  | _ => []
-
-def anyDetailText {a : Ty} (ops : List String) (st : AnyStatus libXV.Cert libXV.Root (Val a)) : AnyDetail → String
-  | .nothing => ""
-  | .cycles ls => match st with
-    | .absent (.inr (.alternatives cs)) =>
-      s!"\nreason: none of the {cs.length} alternatives has a result:\n{linesText ops cs (ls.map fun (p, k, es) => (p, k, none, es))}"
-    | _ => ""
-  | .cycle es => s!"\nreason: the guards contradict one another: {Diff.cycleText ops es}"
-  | .tree rows => match st with
-    | .absent (.inr (.guardsTree ss)) => s!"\nreason: every case is refuted:\n{NegTableGen.treeRowsText (treeNames ops rows) ss.length rows}"
-    | _ => ""
-  | .lineWhy i w => match w with
-    | .clash .. | .cycle .. | .tree _ =>
-      "\nreason: no result: on every alternative the guards clash; the rule alternatives, which certifies this, is not in the table"
-    | w => s!"\nreason: alternative {i} is {w.render []}"
-  | .why w => s!"\nreason: {w.render (whyNames ops w)}"
-
-def leftOutLine : Option RootX → String
-  | none => ""
-  | some r => s!"\nbeside the table: {AnyWitness.leftOutText r.label}"
-
-/-- **The message of `#logic_neg_show`**, from the record. -/
-def valueText (ops : List String) (r : ValueReply) : String :=
-  let privs := match r.status with
-    | .hasResult _ us => (ops.take us.length).reverse
-    | _ => []
-  s!"{r.status.render libXV r.names privs}{valueDetailText ops r.status r.detail}{leftOutLine r.leftOut}\ncuts of the round, beside the outcome: {cutsText r.cuts}"
-
-def anyText {a : Ty} (ops : List String) (r : AnyReply a) : String :=
-  let privs := match r.status with
-    | .hasResult _ (.generated (.leastNumbers us)) | .hasResult _ (.generated (.sharedNumbers us)) => (ops.take us.length).reverse
-    | _ => match r.detail with
-      | .why w => whyNames ops w
-      | _ => []
-  s!"{r.status.render libXV r.names valText privs}{anyDetailText ops r.status r.detail}{leftOutLine r.leftOut}\ncuts of the round, beside the outcome: {cutsText r.cuts}"
 
 /-! ## When two replies show the same -/
 
@@ -134,19 +53,13 @@ def view {S D : Type} (r : Reply S D) : View S D := ⟨r.names, r.cuts, r.status
 /-- A record with this view. Its round is a guess. -/
 def ofView {S D : Type} (v : View S D) : Reply S D := ⟨0, v.names, v.cuts, v.status, v.detail, v.leftOut⟩
 
-/-- **The message is a function of the view**, and so are the claims. -/
-theorem value_factors {ops : List String} (r : ValueReply) : valueText ops r = valueText ops (ofView (view r)) := rfl
+/-- **A text that is made from the view**: it doesn't show the number of the round. The texts of `#logic_neg_show` are such, by `rfl` (`scripts/m81/Factor.lean`). -/
+def Factors {S D : Type} (text : List String → Reply S D → String) : Prop := ∀ ops r, text ops r = text ops (ofView (view r))
 
-theorem any_factors {a : Ty} {ops : List String} (r : AnyReply a) : anyText ops r = anyText ops (ofView (view r)) := rfl
-
-theorem same_of_view {r s : ValueReply} (h : view r = view s) : SameShown valueText r s := by
+/-- **An equal view is enough**, for the message and for the claims. -/
+theorem same_of_view {S D : Type} {text : List String → Reply S D → String} (ht : Factors text) {r s : Reply S D} (h : view r = view s) : SameShown text r s := by
   refine ⟨fun ops => ?_, ?_⟩
-  · exact (value_factors r).trans ((congrArg (fun v => valueText ops (ofView v)) h).trans (value_factors s).symm)
-  · exact congrArg (fun v => (v.status, v.cuts, v.leftOut)) h
-
-theorem same_of_view_any {a : Ty} {r s : AnyReply a} (h : view r = view s) : SameShown anyText r s := by
-  refine ⟨fun ops => ?_, ?_⟩
-  · exact (any_factors r).trans ((congrArg (fun v => anyText ops (ofView v)) h).trans (any_factors s).symm)
+  · exact (ht ops r).trans ((congrArg (fun v => text ops (ofView v)) h).trans (ht ops s).symm)
   · exact congrArg (fun v => (v.status, v.cuts, v.leftOut)) h
 
 /-- The part of the view that `core` fixes. -/
