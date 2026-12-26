@@ -1,0 +1,4 @@
+looks that ran out are taken for `apart`: 170 requests differ, first 'btns 1 1 0 0 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+comparisons that ran out are taken for `apart`: 26 requests differ, first 'bl2s 2 2 20 4 2' prints 'cut 2 4 2\n'; expected 'cut 4 8 2\n'
+the product whatever the test says: 480 requests differ, first 'btns 1 1 0 0 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+the search after the test gets the looks as its fuel: 1296 requests differ, first 'bvns 0 0 5 3 2' prints 'exhausted 8 12 0\n'; expected 'cut 0 0 0\n'
