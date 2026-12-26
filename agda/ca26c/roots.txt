@@ -1,0 +1,5 @@
+clients/CA26C/Lists.agda
+clients/CA26C/Visits.agda
+clients/CA26C/Partition.agda
+clients/CA26C/Right.agda
+clients/CA26C/Controls.agda

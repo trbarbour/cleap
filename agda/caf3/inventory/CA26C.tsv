@@ -1,0 +1,11 @@
+# Step CA26C. ../gate.py explains the kinds.
+driver	ca26c/Main.agda	--cubical-compatible	CA26C.Program as a program; what ca26c/run.py compares and counts
+library	ca26c/ca26c.agda-lib	name: cleap-agda-ca26c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26C/Lists.agda	--safe --cubical-compatible
+core-root	clients/CA26C/Partition.agda	--safe --cubical-compatible
+support-root	clients/CA26C/Program.agda	--safe --cubical-compatible	prints lengths of lists and asks the landed clients; what ca26c/run.py compares when compiled
+core-root	clients/CA26C/Right.agda	--safe --cubical-compatible
+core-root	clients/CA26C/Visits.agda	--safe --cubical-compatible
+refused	test/refused/CA26C/AlwaysAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26C/ReportAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
