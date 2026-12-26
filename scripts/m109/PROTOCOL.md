@@ -41,3 +41,11 @@ worth in comparison?
 - **Naming the rows is worth it** if at most three quarters of the rows are named (sums).
 - **The trace is cheap enough to be always there** if `traced` takes at most 10% more than `run` on the cases (sums), and at most 2% more on the requests that are no case.
 - **The arithmetic with numbers is worth its own proof beside step M88's** if `traced` isn't slower than `plan` in any set.
+
+## Changed after the first run
+
+`recorded.txt` is the third run, behind the report. Two mistakes in the scripts showed in the first run. The ways, the requests and the rules stayed as they were.
+
+- `again` was the name of two columns, so the first run said that the row is never found again. Its column is now `refound`.
+- Requests with a row that can't hold at the start were counted as cases if the run had made a link before it looked. The text above excludes them, and now `parents.py` does too. With them
+  the first rule and the third had the same outcome. In the second, `wide` and `thousands` were within the 10% (1.097 and 1.004). Without them no set is.

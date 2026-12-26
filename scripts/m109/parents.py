@@ -27,6 +27,10 @@ def numbers(text: str) -> tuple[int, ...]:
     return tuple(map(int, text.split(","))) if text else ()
 
 
+def never(r: Row) -> bool:
+    return r[1] > 0 and min(r[0]) >= 0
+
+
 @cache
 def points(n: int) -> tuple[tuple[int, ...], ...]:
     return tuple(product(range({1: 40, 2: 20, 3: 10, 4: 7, 5: 5}.get(n, 3)), repeat=n))
@@ -64,7 +68,7 @@ def tail(xs: Sequence[float]) -> str:
 def show(where: Path, name: str) -> None:
     requests = {f[0]: read(f[3]) for f in (text.rstrip("\n").split("\t") for text in (where / f"{name}.in").open())}
     head, *lines = [text.rstrip("\n").split("\t") for text in (where / f"{name}.out").open()]
-    assert len(lines) == 2 * len(requests)
+    assert len(lines) == 2 * len(requests) and len(set(head)) == len(head)
     ends: Counter[str] = Counter()
     cases: list[Case] = []
     calm = dict.fromkeys(WAYS, 0.0)
@@ -81,13 +85,13 @@ def show(where: Path, name: str) -> None:
         chosen = tuple(rows[k] for k in named)
         assert not solved(chosen), at["name"]
         assert not solved(tuple(rows[k] for k in numbers(at["left"]))), at["name"]
-        if at["links"] == "0" and at["end"] != "residual":
-            assert len(named) == 1
+        if any(map(never, rows)):
             ends["at the start"] += 1
             continue
+        assert at["links"] != "0" or at["end"] == "residual"
         needed = sum(len(chosen) == 1 or solved(chosen[:i] + chosen[i + 1:]) for i in range(len(chosen)))
         assert needed + int(at["alone"]) <= len(named), at["name"]
-        cases.append(Case(len(rows), int(at["links"]), len(named), len(numbers(at["left"])), int(at["alone"]), needed, at["again"] == "true", int(at["magnitude"]), ms,
+        cases.append(Case(len(rows), int(at["links"]), len(named), len(numbers(at["left"])), int(at["alone"]), needed, at["refound"] == "true", int(at["magnitude"]), ms,
                           dict(zip(WAYS, numbers(at["objects"]), strict=True))))
     print(f"\n== {name}: {len(requests)} requests, two orders; {dict(sorted(ends.items()))}")
     print("  no case, ms:", ", ".join(f"{w} {calm[w]:.3f}" for w in WAYS[:3]), f"; traced/run {calm['traced'] / calm['run']:.3f}" if calm["run"] else "")

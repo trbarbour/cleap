@@ -95,7 +95,7 @@ def reason {m : Nat} {rows : List Row} : End m rows → String
   | .wide .. => "wide"
   | .absent .. => "absent"
 
-def heads : List String := ["name", "order", "end", "links", "magnitude", "rows", "found", "again", "alone", "named", "left", "objects"] ++ ways.toList.map (·.name)
+def heads : List String := ["name", "order", "end", "links", "magnitude", "rows", "found", "refound", "alone", "named", "left", "objects"] ++ ways.toList.map (·.name)
 
 def numbers (ks : List Nat) : String := ",".intercalate (ks.map toString)
 
