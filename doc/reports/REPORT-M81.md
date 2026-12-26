@@ -2,7 +2,12 @@
 
 26 December 2026 · brief: `doc/TASK-LEAN-AFTER-754.md`, M81 (PR 811) · base: main with steps M65 (PR 794) and M67 (PR 804), Lean 4.36.0 · module: `Cleap/Bridge/M81Shown.lean` · tests: `Cleap/Tests/M81Tests.lean` · trace: `doc/trace/M81.md` · the protocol was fixed before the comparison, in `scripts/m81/PROTOCOL.md`
 
-@HEAD@
+**A smaller equation than the whole reply is enough, and it passes step M65's gate.** The kernel confirms the reply without its last part, the rule left out, and checks cheap evidence that there is none. A theorem gives the whole displayed reply from the two. So nothing is left open.
+
+- **No client request is more than 100 ms slower than today**, and the median falls by a quarter, from 258 to 194 ms. Neither of step M65's two equations passed this.
+- **`core`, the equation on hold, can't fix the message.** That is proved: it accepts a record that hides a rule which would have answered.
+- **All 2,155 changed records are refused.**
+- **On difficult requests it neither gains nor loses:** 44 of 63 are shown, as by today's command, in 393 s against 394. The 19 that today's command can't show aren't shown by any equation. They need another reader, such as step M72's second process.
 
 A study: no table and no command changes. Tim holds the adoption of step M65's equation until this is read (section 6).
 
@@ -31,7 +36,7 @@ What is missing is one fact: no rule beside the table answers. `exact` gets it b
 | The status is an answer | nothing. No rule is looked for then | 187 |
 | No rule is left out, and fractions satisfy the guards | the fractions. They stand for the search for a sum (step M67). The rule for parities is run | 18 |
 | No rule is left out, but no fractions exist | the search, once, in the kernel only | 8 |
-| A rule is left out | the whole record, as in `exact` | 3 |
+| A rule is left out | the whole record, as in `exact`. A small program foresees this case | 3 |
 
 **`value_exact` and `any_exact`: from `core` and the evidence follows the equation with the whole reply**, the same as in `exact`. So nothing is left open. I call this way `shown`.
 
@@ -57,11 +62,50 @@ Every unchanged record is accepted. `core` alone accepts the three records that 
 
 ## 5. Times
 
-@TIMES@
+Milliseconds: the median, the 95th percentile, the most, and seconds for all. `today` is `#logic_neg_show`; `exact` and `core` are step M65's; all messages are the same.
+
+| 216 client requests | Time | All | Over 100 ms slower than today |
+| --- | ---: | ---: | --- |
+| `today` | 258, 3,832, 20,807 | 181.4 | |
+| `exact` | 192, 3,515, 20,843 | 163.1 | 6 requests, by up to 630 ms |
+| `core` | 193, 3,181, 20,866 | 159.5 | 1 request, by 136 ms |
+| **`shown`** | **194, 3,136, 20,876** | **157.4** | **none**; the worst loses 94 ms of 3,832 |
+
+By the way in which `shown` confirms, seconds for all:
+
+| Case | Requests | `today` | `exact` | `core` | `shown` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| an answer | 187 | 87.6 | 73.7 | 73.7 | 73.6 |
+| fractions | 18 | 64.3 | 62.8 | 61.9 | 61.0 |
+| the search, in the kernel only | 8 | 20.1 | 19.5 | 16.7 | 15.7 |
+| a rule is left out | 3 | 9.5 | 7.1 | 7.2 | 7.1 |
+
+- Finding the evidence takes at most 42 ms, and half a second for all 216 together.
+- **How sure the gate is.** 30 requests count with eight runs, the others with four. The three nearest to the limit lose 94, 82 and 69 ms. Single runs of the slowest request, of 21 s, differ by over 2 s.
+- **One change after the four rounds.** At first two of the three requests with a rule left out were over 100 ms slower, because the kernel was asked about evidence that can't exist. The case is now foreseen. The 29 requests that this touches were all timed again by every way, and only those runs count for them.
+
+**The 63 generated requests**, each in a new process, once:
+
+| | `today` | `exact` | `core` | `shown` |
+| --- | ---: | ---: | ---: | ---: |
+| shown | 44 | 44 | 44 | 44 |
+| of the 19 difficult ones | 0 | 0 | 0 | 0 |
+| … recursion depth in `Meta` | 18 | 18 | 18 | 18 |
+| … over 150 s | 1 | 1 | 1 | 1 |
+| the 44: median and most, in ms | 651, 42,134 | 637, 46,018 | 648, 48,608 | 639, 45,527 |
+| the 44: seconds for all | 393.6 | 386.3 | 407.9 | 393.3 |
+
+- **Nine of the 44 are more than 100 ms slower with `shown`**, the worst by 4.9 s of 32. `exact` has eight and `core` nine such. They ran once each, and these runs differ by seconds, so I read little into single ones. Step M65 found about 7% more on the slowest ones too, and its cause is still unknown.
+- **The gate is about client requests only.** I name this because the slowest generated ones may lose a little.
 
 ## 6. For Tim to decide
 
-@DECIDE@
+The rule fixed before was step M65's gate: the same messages, no request lost, the median lower by a fifth at least, and no client request more than 100 ms slower. **`shown` passes, so I propose it.**
+
+- **P1. Adopt `shown` in `#logic_neg_show`** in place of the equation on hold. The finished change on the branch `claude/m65-command-equation` has the reading and the text already. It would get the evidence, the two theorems and the case of a rule left out. The displayed reply is then confirmed as a whole, which today's command doesn't do.
+- **P2. Or keep today's command.** Nothing is wrong with it. It confirms the reply part by part, more slowly at the median.
+
+I don't propose `core` any more. `shown` says more and isn't slower.
 
 ## 7. Checks
 
@@ -80,6 +124,6 @@ Every unchanged record is accepted. `core` alone accepts the three records that 
 
 **Assumptions:** none beyond the theorems' own. **Axioms:** `propext` and `Quot.sound` at most. **Trusted:** Lean's kernel, `Meta`'s reading only for what is proposed, and the clock.
 
-**First failure:** @FIRST@
+**First failure:** the first form of `shown`, on `gap()` and `cutLess(0)`, before the change of section 5.
 
-**Open:** @OPEN@
+**Open:** the cause of the small losses on the slowest requests, and requests of real users.

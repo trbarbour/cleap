@@ -6,7 +6,7 @@
     compare.py DIR generated       the generated requests of step M65, a new process for each request and arm; DIR/generated.tsv
     compare.py DIR repeats KEY…    these client requests eight more times; DIR/repeats.tsv
 
-`run.sh` sets LEAN_PATH. Only `controls` uses more than one process at a time."""
+`run.sh` sets LEAN_PATH. Only `controls`, and `generated` where nothing is timed, use more than one process at a time."""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from importlib import util
@@ -51,11 +51,23 @@ def controls(out: Path) -> None:
 
 
 def generated(out: Path) -> None:
+    """The first 19 of the sample are those that step M33 found too hard for today's command. What counts there is how they end, so three run at once. The other 44 are timed, one at a time."""
+    todo = [(source, key, arm) for i, (source, key) in enumerate(m65.sample()) for arm in ARMS[i % 4:] + ARMS[:i % 4]]
+    hard = 19 * len(ARMS)
+
+    def one(i: int) -> list[str]:
+        source, key, arm = todo[i]
+        work = out / f"generated{i if i < hard else 'Alone'}"
+        work.mkdir(exist_ok=True)
+        r = m65.lean(work, f'import Compare81\nm81_system "{out / source}.in" "{key}" "{arm}"\n', 150)
+        return rows(r.out, "RUN", "WHY") or [f"RUN\t0\t{key}\t{arm}\t{'over' if r.code is None else f'exit {r.code}'}\t0\t\t0\t-"]
+
     with (out / "generated.tsv").open("w") as f:
-        for i, (source, key) in enumerate(m65.sample()):
-            for arm in ARMS[i % 4:] + ARMS[:i % 4]:
-                r = m65.lean(out, f'import Compare81\nm81_system "{out / source}.in" "{key}" "{arm}"\n', 150)
-                print(*(rows(r.out, "RUN", "WHY") or [f"RUN\t0\t{key}\t{arm}\t{'over' if r.code is None else f'exit {r.code}'}\t0\t\t0\t-"]), sep="\n", file=f, flush=True)
+        with ThreadPoolExecutor(3) as pool:
+            for got in pool.map(one, range(hard)):
+                print(*got, sep="\n", file=f, flush=True)
+        for i in range(hard, len(todo)):
+            print(*one(i), sep="\n", file=f, flush=True)
 
 
 if __name__ == "__main__":

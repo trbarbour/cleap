@@ -35,3 +35,6 @@ there, the requests are named, and Tim decides. There is no fallback to running 
   record: so two of them were over 100 ms slower than today. Now an ordinary program, and one small reduction, tell beforehand that the rule would answer, and the kernel is asked once.
 - That changes the path of the 29 requests whose status isn't an answer. All of them are timed again, by all arms, with the slow ones: eight rounds. For these 29 only those rounds count.
 - The controls don't depend on this change: they use the evidence and the theorem, not the way to them.
+- **The 19 hard generated requests run three at a time.** The first 12 runs took ten minutes one at a time, and each ended without a reply. Only how they end counts, so all 19 started again
+  this way. The other 44 are timed one at a time, as planned.
+- Memory ran out once in that part: `equalities:86() 0` by `exact` was ended, and run again alone.
