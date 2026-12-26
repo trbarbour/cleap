@@ -1,0 +1,4 @@
+clients/CA26N/Building.agda
+clients/CA26N/Controls.agda
+clients/CA26N/Flow.agda
+clients/CA26N/Scoped.agda
