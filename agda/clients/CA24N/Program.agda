@@ -7,14 +7,16 @@
 --   engine  f  the search of the pair
 --           o  CA20L's product. It is right only where no key is common, and here it isn't tested.
 --           b  CA22K's product after one test before the search     g  CA22K's, with a test at each first success
---           s  a record in scope, of the decisions on keys of the second tree
+--           s  a record in scope, of the decisions on keys of the second tree. Of that tree only the part is
+--              read that the limit can reach.
+--           w  the same, but the keys of the whole second tree are collected
 --           S  the same, with every decision noted down, so that each success has a record of its own
 --           x  a store: the same fuel and the same decisions on keys of the second tree
 --           X  a store: the same fuel and the same decisions altogether
 --           k  a store: no more fuel, and the same decisions on keys of the second tree
 --           1  the same as `k`, but only the newest record is kept
 --   query   l  CA10F's `loose p`      c  `captured p`     t  `triangle p`
---           e  `common-first p`       r  `common-last p`
+--           e  `common-first p`       r  `common-last p`       d  `more-each-time p`
 --   before  n  nothing is decided     0 1  the first key of the first tree is, as `false` or `true`
 --   demand  s  status, number of pairs, sum of the first numbers and of the second ones
 --           l  the pairs in order
@@ -32,6 +34,7 @@ open import CA13I.Replay using (Trace ; trace ; traced)
 open import CA19L.Query using (first-number ; second-number)
 open import CA20L.Product using (pair ; pairs)
 open import CA22K.Tests using (checked-pairs ; guarded-pairs ; checked-traces ; guarded-traces ; distinct)
+open import CA24N.Reach
 open import CA24N.Reuse
 open import CA24N.Shapes
 open import Agda.Builtin.Char using (Char)
@@ -47,39 +50,38 @@ trees 'c' p = just (captured p)
 trees 't' p = just (triangle p)
 trees 'e' p = just (common-first p)
 trees 'r' p = just (common-last p)
+trees 'd' p = just (more-each-time p)
 trees _   p = nothing
 
 -- More room than any request here can fill
 unbounded : Nat
 unbounded = 1000000000
 
--- The keys of the second tree are collected once for a search. The function is `its-keys u`.
-collected : {R : Set} → Tree Nat → ((ID → Bool) → R) → R
-collected u go = shareᴸ (distinct u) λ ks → go (λ i → known i ks)
-
 engine : Char → (t u : Tree Nat) (n : Nat) → Maybe (Decisions → Pairs-found)
 engine 'f' t u n = just (shareᴸ (pair t u) λ w δ → search n δ w)
 engine 'o' t u n = just λ δ → pairs n δ t u
 engine 'b' t u n = just λ δ → checked-pairs n δ t u
 engine 'g' t u n = just λ δ → guarded-pairs n δ t u
-engine 's' t u n = just λ δ → collected u λ relevant → Pairs.by-scope relevant n δ t u
+engine 's' t u n = just λ δ → Reached-pairs.in-scope n δ t u
+engine 'w' t u n = just λ δ → shareᴸ (distinct u) λ ks → Pairs.by-scope (λ i → known i ks) n δ t u
 engine 'S' t u n = just λ δ → Pairs.by-scope everything n δ t u
-engine 'x' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant same-fuel unbounded n δ t u λ o _ → o
+engine 'x' t u n = just λ δ → Reached-pairs.from-store same-fuel unbounded n δ t u λ o _ → o
 engine 'X' t u n = just λ δ → Pairs.by-store everything same-fuel unbounded n δ t u λ o _ → o
-engine 'k' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant less-fuel unbounded n δ t u λ o _ → o
-engine '1' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant less-fuel 1 n δ t u λ o _ → o
+engine 'k' t u n = just λ δ → Reached-pairs.from-store less-fuel unbounded n δ t u λ o _ → o
+engine '1' t u n = just λ δ → Reached-pairs.from-store less-fuel 1 n δ t u λ o _ → o
 engine _   t u n = nothing
 
 traces-of : Char → (t u : Tree Nat) (n : Nat) → Maybe (Decisions → Outcome (Trace (Nat × Nat)))
 traces-of 'f' t u n = just (shareᴸ (pair t u) λ w δ → traced n δ w)
 traces-of 'b' t u n = just λ δ → checked-traces n δ t u
 traces-of 'g' t u n = just λ δ → guarded-traces n δ t u
-traces-of 's' t u n = just λ δ → collected u λ relevant → Traces.by-scope relevant n δ t u
+traces-of 's' t u n = just λ δ → Reached-traces.in-scope n δ t u
+traces-of 'w' t u n = just λ δ → shareᴸ (distinct u) λ ks → Traces.by-scope (λ i → known i ks) n δ t u
 traces-of 'S' t u n = just λ δ → Traces.by-scope everything n δ t u
-traces-of 'x' t u n = just λ δ → collected u λ relevant → Traces.by-store relevant same-fuel unbounded n δ t u λ o _ → o
+traces-of 'x' t u n = just λ δ → Reached-traces.from-store same-fuel unbounded n δ t u λ o _ → o
 traces-of 'X' t u n = just λ δ → Traces.by-store everything same-fuel unbounded n δ t u λ o _ → o
-traces-of 'k' t u n = just λ δ → collected u λ relevant → Traces.by-store relevant less-fuel unbounded n δ t u λ o _ → o
-traces-of '1' t u n = just λ δ → collected u λ relevant → Traces.by-store relevant less-fuel 1 n δ t u λ o _ → o
+traces-of 'k' t u n = just λ δ → Reached-traces.from-store less-fuel unbounded n δ t u λ o _ → o
+traces-of '1' t u n = just λ δ → Reached-traces.from-store less-fuel 1 n δ t u λ o _ → o
 traces-of _   t u n = nothing
 
 count-of : {X : Set} → List X → Nat
@@ -87,10 +89,10 @@ count-of []       = 0
 count-of (_ ∷ xs) = suc (count-of xs)
 
 records-of : Char → (t u : Tree Nat) (n : Nat) → Maybe (Decisions → Nat)
-records-of 'x' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant same-fuel unbounded n δ t u λ _ s → count-of s
+records-of 'x' t u n = just λ δ → Reached-pairs.from-store same-fuel unbounded n δ t u λ _ s → count-of s
 records-of 'X' t u n = just λ δ → Pairs.by-store everything same-fuel unbounded n δ t u λ _ s → count-of s
-records-of 'k' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant less-fuel unbounded n δ t u λ _ s → count-of s
-records-of '1' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant less-fuel 1 n δ t u λ _ s → count-of s
+records-of 'k' t u n = just λ δ → Reached-pairs.from-store less-fuel unbounded n δ t u λ _ s → count-of s
+records-of '1' t u n = just λ δ → Reached-pairs.from-store less-fuel 1 n δ t u λ _ s → count-of s
 records-of _   t u n = nothing
 
 record Sums : Set where

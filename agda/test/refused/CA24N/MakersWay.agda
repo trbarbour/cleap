@@ -2,7 +2,7 @@
 
 -- A pair gets the way of the success that had the record made.
 -- expect: UnequalTerms
--- because: false != true of type Bool
+-- because: true != false of type Bool
 module CA24N.MakersWay where
 
 open import Kics.Base

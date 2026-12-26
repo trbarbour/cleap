@@ -1,3 +1,4 @@
 clients/CA24N/Controls.agda
+clients/CA24N/Reach.agda
 clients/CA24N/Reuse.agda
 clients/CA24N/Shapes.agda

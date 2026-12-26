@@ -3,6 +3,7 @@ driver	ca24n/Main.agda	--cubical-compatible	CA24N.Program as a program
 library	ca24n/ca24n.agda-lib	name: cleap-agda-ca24n; include: ../src ../clients .; depend: cubical; flags: -W error
 core-root	clients/CA24N/Controls.agda	--safe --cubical-compatible
 support-root	clients/CA24N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca24n/run.py measures
+core-root	clients/CA24N/Reach.agda	--safe --cubical-compatible
 core-root	clients/CA24N/Reuse.agda	--safe --cubical-compatible
 core-root	clients/CA24N/Shapes.agda	--safe --cubical-compatible
 refused	test/refused/CA24N/AnswerAndFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

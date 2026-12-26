@@ -53,8 +53,8 @@ def fail(message: str) -> NoReturn:
 
 @dataclass(frozen=True)
 class Request:
-    engine: str        # f, o, b, g, s, S, x, X, k or 1
-    query: str         # l, c, t, e or r
+    engine: str        # f, o, b, g, s, w, S, x, X, k or 1
+    query: str         # l, c, t, e, r or d
     p: int
     n: int
     before: str = "n"  # n, 0 or 1
@@ -103,6 +103,8 @@ def both(query: str, p: int) -> tuple[list[Way], list[Way]]:
             return digits(p, "common", "x"), digits(p, "common", "y")
         case "r":
             return digits(p, "x", "common"), digits(p, "common", "y")
+        case "d":      # the deepest first
+            return [(tuple(((("x", i), i == v)) for i in range(min(v + 1, p))), v) for v in range(p, -1, -1)], digits(p, "y")
     fail(f"no query {query}")
 
 
@@ -110,6 +112,20 @@ def joined(way: Way, past: dict[Step, bool]) -> dict[Step, bool] | None:
     """The decisions after the way, or None if it isn't there."""
     now = dict(past)
     return now if all(now.setdefault(key, bit) == bit for key, bit in way[0]) else None
+
+
+def reachable(ways: list[Way], past: dict[Step, bool], n: int) -> set[Step]:
+    """The keys that a search from `past` with n units meets, and those of the splits that it can't pay for"""
+    met: set[Step] = set()
+    for steps, _ in ways:
+        now = dict(past)
+        for key, bit in steps:
+            if len(now) - len(past) > n:
+                break
+            met.add(key)
+            if now.setdefault(key, bit) != bit:
+                break
+    return met
 
 
 Pair = tuple[int, int, int, str]
@@ -120,7 +136,7 @@ Success = tuple[int, Steps, Steps]     # the fuel it has left, all that it decid
 def account(query: str, p: int, n: int, before: str) -> tuple[str, list[Pair], list[Success]]:
     first, second = both(query, p)
     past = {} if before == "n" or not first[0][0] else {first[0][0][0][0]: before == "1"}
-    theirs = {key for steps, _ in second for key, _ in steps}
+    theirs = reachable(second, past, n)
     found: list[Pair] = []
     successes: list[Success] = []
     cut = False
@@ -177,7 +193,7 @@ def expected(r: Request) -> str:
 
 def hits() -> None:
     print("query, size, limit | successes of the first tree | records with the same fuel and all decisions | with the same fuel and the shared keys | with enough fuel | with room for one")
-    for q, p, n in (("c", 12, 99), ("c", 40, 200), ("t", 60, 200), ("e", 5, 99), ("r", 5, 99), ("l", 40, 200), ("c", 40, 30)):
+    for q, p, n in (("c", 12, 99), ("c", 40, 200), ("t", 60, 200), ("e", 5, 99), ("r", 5, 99), ("d", 8, 99), ("l", 40, 200), ("c", 40, 30)):
         successes = account(q, p, n, "n")[2]
         print(f"{q} {p} {n} | {len(successes)} | " + " | ".join(str(records(e, successes)[0]) for e in "Xxk1"))
 
@@ -203,21 +219,21 @@ BY_HAND: Final = {
     "flnl 1 3 1": "1,1 1,0 1,0 0,1 0,0 0,0 exhausted\n", "klnl 1 2 1": "1,0 0,0 cut\n", "kcnl 1 3 1": "1,1 1,0 0,1 0,0 0,0 exhausted\n", "scnl 1 2 1": "0,0 cut\n",
     "stnl 1 2 1": "1,1 1,0 0,0 exhausted\n", "xtnn 1 2 1": "2\n", "kcnn 1 3 1": "2\n", "Xcnn 1 3 1": "3\n", "1cnn 1 3 2": "1\n1\n",
     "kenl 1 3 1": "0,0 0,1 1,0 1,1 2,2 2,3 3,2 3,3 exhausted\n", "krnl 1 3 1": "0,0 0,1 1,2 1,3 2,0 2,1 3,2 3,3 exhausted\n", "kenn 1 3 1": "2\n", "Xenn 1 3 1": "4\n", "krnt 1 3 1": "0,0:0:000 0,1:0:100 1,2:0:010 1,3:0:110 2,0:0:001 2,1:0:101 3,2:0:011 3,3:0:111 exhausted\n",
-    "ke1l 1 2 1": "2,2 2,3 3,2 3,3 exhausted\n", "kenl 1 1 1": "cut\n", "fenn 1 3 1": "not a request\n", "olnt 1 3 1": "not a request\n", "kxns 1 9 1": "not a request\n", "zlns 1 9 1": "not a request\n",
+    "kdnl 1 2 1": "1,0 1,1 0,0 0,1 exhausted\n", "kdnl 2 3 1": "0,0 0,1 0,2 0,3 cut\n", "kdnn 2 4 1": "2\n", "ke1l 1 2 1": "2,2 2,3 3,2 3,3 exhausted\n", "kenl 1 1 1": "cut\n", "fenn 1 3 1": "not a request\n", "olnt 1 3 1": "not a request\n", "kxns 1 9 1": "not a request\n", "zlns 1 9 1": "not a request\n",
     "klxs 1 9 1": "not a request\n", "klnx 1 9 1": "not a request\n", "klns 1 9": "not a request\n"}
 
 
-ENGINES: Final = "fbgsSxXk1"
+ENGINES: Final = "fbgswSxXk1"
 
 
 def engines(query: str) -> str:
     """CA20L's product is right only if nothing is shared."""
-    return ENGINES + "o" if query == "l" else ENGINES
+    return ENGINES + "o" if query in "ld" else ENGINES
 
 
 def small() -> list[Request]:
     sizes = [(p, n) for p in range(3) for n in (0, 1, 2, 3, 4, 5, 6, 9)] + [(3, 5), (3, 7), (3, 9)]
-    return [Request(e, q, p, n, before, d, t) for p, n in sizes for q in "lcter" for before in "n01" for e in engines(q) for d, t in (("s", 2), ("l", 1), ("t", 1), ("n", 1)) if d != "n" or e in STORES]
+    return [Request(e, q, p, n, before, d, t) for p, n in sizes for q in "lcterd" for before in "n01" for e in engines(q) for d, t in (("s", 2), ("l", 1), ("t", 1), ("n", 1)) if d != "n" or e in STORES]
 
 
 def wrong(program: Path, only: str = ENGINES + "o") -> list[str]:
@@ -238,11 +254,11 @@ def check(program: Path) -> None:
 
 
 # Each is put in the place of the product that the program calls, so that no proof stands in the way.
-CALL: Final = "engine 'k' t u n = just λ δ → collected u λ relevant → Pairs.by-store relevant less-fuel unbounded n δ t u λ o _ → o"
+CALL: Final = "engine 'k' t u n = just λ δ → Reached-pairs.from-store less-fuel unbounded n δ t u λ o _ → o"
 FAULTS: Final = (
     ("the decisions are left out of the key", "Pairs.by-store (λ _ → false) less-fuel unbounded n δ t u λ o _ → o"),
     ("the key is the fuel alone", "Pairs.by-store (λ _ → false) same-fuel unbounded n δ t u λ o _ → o"),
-    ("a record serves whatever its fuel was", "Pairs.by-store relevant (λ _ _ → true) unbounded n δ t u λ o _ → o"))
+    ("a record serves whatever its fuel was", "Reached-pairs.from-store (λ _ _ → true) unbounded n δ t u λ o _ → o"))
 
 
 def fault(name: str, ways: str) -> str:
@@ -253,7 +269,7 @@ def fault(name: str, ways: str) -> str:
         text = source.read_text()
         if text.count(CALL) != 1:
             fail(f"the place to change isn't there once: {CALL}")
-        source.write_text(text.replace(CALL, f"engine 'k' t u n = just λ δ → collected u λ relevant → {ways}"))
+        source.write_text(text.replace(CALL, f"engine 'k' t u n = just λ δ → {ways}"))
         found = wrong(build(root), "k")        # the other engines aren't changed
     if not found:
         fail(f"not noticed: {name}")
@@ -268,8 +284,10 @@ PLAN: Final = [
     *(R(e, "c", 40, 200) for e in ENGINES),                    # shared, and hardly two successes with the same fuel
     *(R(e, "c", 6, 40, times=100) for e in ENGINES),
     *(R(e, "c", 40, 30, times=5) for e in ENGINES),             # a limit that cuts
+    *(R(e, "c", 100, 6) for e in ENGINES),                  # a low limit under large trees
     *(R(e, "e", 5, 99) for e in ENGINES),                      # the same fuel for all, the common keys first
     *(R(e, "r", 5, 99) for e in ENGINES),                      # and last
+    *(R(e, "d", 8, 99, times=5) for e in ENGINES + "o"),         # nothing shared, and more fuel each time
     *(R(e, "t", 60, 200, times=5) for e in ENGINES),            # no two successes alike
     *(R(e, "l", 40, 200) for e in ENGINES + "o")]              # nothing shared
 MEMORY: Final = [R(e, q, p, n) for q, p, n in (("c", 40, 200), ("r", 5, 99)) for e in ENGINES]
@@ -312,7 +330,7 @@ def memory(program: Path) -> None:
 # ---------------------------------------------------------------------------------------------------------------------
 # Counting calls in the compiled program
 
-COUNTED: Final = {"Kics.Runtime": ("sameID",), "CA20L.Priced": ("gather", "select"), "CA13I.Keys": ("known",), "CA24N.Reuse": ("same-notes",)}
+COUNTED: Final = {"Kics.Runtime": ("sameID",), "CA20L.Priced": ("gather", "select"), "CA13I.Keys": ("known",)}
 
 
 def count(root: Path) -> None:
@@ -327,7 +345,7 @@ def count(root: Path) -> None:
                 fail(f"{module}.{name} isn't in the generated code")
             places[module, name] = tops.get("du", tops.get("d", -1))
     print("request | " + " | ".join(f"{module.split('.')[0]} {name}" for module, name in places))
-    for r in [R(e, q, p, n) for q, p, n in (("c", 12, 99), ("e", 3, 99), ("r", 3, 99), ("t", 24, 99), ("l", 12, 99)) for e in engines(q)]:
+    for r in [R(e, q, p, n) for q, p, n in (("c", 12, 99), ("e", 3, 99), ("r", 3, 99), ("t", 24, 99), ("d", 6, 99), ("l", 12, 99)) for e in engines(q)]:
         with tempfile.TemporaryDirectory(dir=root) as name:
             done = subprocess.run([str(program)], input=r.text() + "\n", cwd=name, capture_output=True, text=True, check=True)
             if done.stdout != expected(r):

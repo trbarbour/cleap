@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA24N, pairs of trees to share searches in. Two come from generated programs. The other two are made
--- so that every success of the first tree has the same fuel left.
+-- Step CA24N, pairs of trees to share searches in. Two come from generated programs. The others are made
+-- so that every success of the first tree has the same fuel left, or each one more than the last.
 module CA24N.Shapes where
 
 open import Kics.Base
@@ -49,3 +49,11 @@ second-own = region (true ∷ false ∷ false ∷ false ∷ true ∷ [])
 common-first common-last : Nat → Tree Nat × Tree Nat
 common-first p = digits (common p ++ first-own p) 0 , digits (common p ++ second-own p) 0
 common-last  p = digits (first-own p ++ common p) 0 , digits (common p ++ second-own p) 0
+
+-- No common key. The first success is the deepest one, so each has more fuel left than those before.
+falling : List ID → Nat → Tree Nat
+falling []       v = ret v
+falling (i ∷ is) v = choice i (falling is (suc v)) (ret v)
+
+more-each-time : Nat → Tree Nat × Tree Nat
+more-each-time p = falling (first-own p) 0 , digits (second-own p) 0
