@@ -1,0 +1,13 @@
+credit | stores | median ms (least to most) | allocated MB | transitions charged | last verdict
+1 times the number | ll | 30 (28 to 38) | 53.7 | 131070 | out of credit 131070
+2 times the number | ll | 52 (51 to 66) | 107.2 | 262140 | out of credit 131070
+5 times the number | ll | 121 (119 to 134) | 267.6 | 655350 | out of credit 131070
+without a limit in effect (10^30) | ll | 256 (250 to 264) | 584.1 | 1431070 | there
+1 times the number | cl | 22 (22 to 24) | 77.1 | 131070 | out of credit 131070
+2 times the number | cl | 46 (45 to 46) | 131.0 | 262140 | out of credit 131070
+5 times the number | cl | 102 (101 to 103) | 337.8 | 655350 | out of credit 131070
+without a limit in effect (10^30) | cl | 218 (214 to 220) | 724.8 | 1431070 | there
+1 times the number | cc | 22 (21 to 24) | 77.3 | 131070 | out of credit 131070
+2 times the number | cc | 38 (37 to 40) | 154.4 | 262140 | out of credit 131070
+5 times the number | cc | 86 (85 to 90) | 385.6 | 655350 | out of credit 131070
+without a limit in effect (10^30) | cc | 183 (180 to 185) | 841.8 | 1431070 | there

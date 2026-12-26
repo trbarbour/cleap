@@ -1,0 +1,176 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"no row can win, 11 of 12 paid",b,5,105.450,40.708
+1,"no row can win, 11 of 12 paid",c,5,224.845,576.850
+1,"no row can win, all paid",b,5,56.276,69.561
+1,"no row can win, all paid",c,5,65.461,70.709
+1,"every row wins, 0 of 12 paid",b,5,0.913,0.250
+1,"every row wins, 0 of 12 paid",c,5,1.003,0.348
+1,"every row wins, 6 of 12 paid",b,5,2.622,1.390
+1,"every row wins, 6 of 12 paid",c,5,12.674,13.174
+1,"every row wins, 11 of 12 paid",b,5,57.211,40.687
+1,"every row wins, 11 of 12 paid",c,5,194.937,609.704
+1,"every row wins, all paid",b,5,187.022,111.510
+1,"every row wins, all paid",c,5,183.850,112.657
+1,"two rows win, 0 of 12 paid",b,5,1.150,0.402
+1,"two rows win, 0 of 12 paid",c,5,1.570,0.689
+1,"two rows win, 6 of 12 paid",b,5,2.747,1.543
+1,"two rows win, 6 of 12 paid",c,5,8.016,14.046
+1,"two rows win, 11 of 12 paid",b,5,79.330,40.839
+1,"two rows win, 11 of 12 paid",c,5,241.899,636.505
+1,"two rows win, all paid",b,5,55.921,69.736
+1,"two rows win, all paid",c,5,80.550,70.884
+1,start and stop,-,0,1.037,0.073
+1,"no row can win, 0 of 12 paid",b,5,0.912,0.271
+1,"no row can win, 0 of 12 paid",c,5,1.134,0.320
+1,"no row can win, 6 of 12 paid",b,5,2.988,1.411
+1,"no row can win, 6 of 12 paid",c,5,6.041,11.899
+2,"every row wins, 0 of 12 paid",c,5,0.914,0.348
+2,"every row wins, 6 of 12 paid",b,5,2.420,1.390
+2,"every row wins, 6 of 12 paid",c,5,6.890,13.174
+2,"every row wins, 11 of 12 paid",b,5,58.401,40.687
+2,"every row wins, 11 of 12 paid",c,5,197.096,609.704
+2,"every row wins, all paid",b,5,197.657,111.510
+2,"every row wins, all paid",c,5,193.038,112.657
+2,"two rows win, 0 of 12 paid",b,5,1.366,0.402
+2,"two rows win, 0 of 12 paid",c,5,1.770,0.689
+2,"two rows win, 6 of 12 paid",b,5,3.397,1.543
+2,"two rows win, 6 of 12 paid",c,5,6.808,14.046
+2,"two rows win, 11 of 12 paid",b,5,57.671,40.839
+2,"two rows win, 11 of 12 paid",c,5,176.716,636.505
+2,"two rows win, all paid",b,5,62.876,69.736
+2,"two rows win, all paid",c,5,47.554,70.884
+2,start and stop,-,0,1.094,0.073
+2,"no row can win, 0 of 12 paid",b,5,0.970,0.271
+2,"no row can win, 0 of 12 paid",c,5,0.873,0.320
+2,"no row can win, 6 of 12 paid",b,5,2.714,1.411
+2,"no row can win, 6 of 12 paid",c,5,6.241,11.899
+2,"no row can win, 11 of 12 paid",b,5,57.084,40.708
+2,"no row can win, 11 of 12 paid",c,5,230.204,576.850
+2,"no row can win, all paid",b,5,43.550,69.561
+2,"no row can win, all paid",c,5,44.292,70.709
+2,"every row wins, 0 of 12 paid",b,5,1.052,0.250
+3,"every row wins, all paid",b,5,182.599,111.510
+3,"every row wins, all paid",c,5,188.257,112.657
+3,"two rows win, 0 of 12 paid",b,5,2.055,0.402
+3,"two rows win, 0 of 12 paid",c,5,1.063,0.689
+3,"two rows win, 6 of 12 paid",b,5,2.498,1.543
+3,"two rows win, 6 of 12 paid",c,5,6.466,14.046
+3,"two rows win, 11 of 12 paid",b,5,55.367,40.839
+3,"two rows win, 11 of 12 paid",c,5,240.741,636.505
+3,"two rows win, all paid",b,5,43.915,69.736
+3,"two rows win, all paid",c,5,46.383,70.884
+3,start and stop,-,0,0.799,0.073
+3,"no row can win, 0 of 12 paid",b,5,0.921,0.271
+3,"no row can win, 0 of 12 paid",c,5,1.069,0.320
+3,"no row can win, 6 of 12 paid",b,5,2.662,1.411
+3,"no row can win, 6 of 12 paid",c,5,5.900,11.899
+3,"no row can win, 11 of 12 paid",b,5,67.873,40.708
+3,"no row can win, 11 of 12 paid",c,5,167.806,576.850
+3,"no row can win, all paid",b,5,43.750,69.561
+3,"no row can win, all paid",c,5,52.882,70.709
+3,"every row wins, 0 of 12 paid",b,5,1.109,0.250
+3,"every row wins, 0 of 12 paid",c,5,1.161,0.348
+3,"every row wins, 6 of 12 paid",b,5,2.992,1.390
+3,"every row wins, 6 of 12 paid",c,5,7.288,13.174
+3,"every row wins, 11 of 12 paid",b,5,57.802,40.687
+3,"every row wins, 11 of 12 paid",c,5,256.085,609.704
+4,"two rows win, 6 of 12 paid",c,5,7.215,14.046
+4,"two rows win, 11 of 12 paid",b,5,58.197,40.839
+4,"two rows win, 11 of 12 paid",c,5,228.212,636.505
+4,"two rows win, all paid",b,5,50.016,69.736
+4,"two rows win, all paid",c,5,45.631,70.884
+4,start and stop,-,0,1.663,0.073
+4,"no row can win, 0 of 12 paid",b,5,1.063,0.271
+4,"no row can win, 0 of 12 paid",c,5,1.514,0.320
+4,"no row can win, 6 of 12 paid",b,5,2.938,1.411
+4,"no row can win, 6 of 12 paid",c,5,6.950,11.899
+4,"no row can win, 11 of 12 paid",b,5,84.318,40.708
+4,"no row can win, 11 of 12 paid",c,5,261.066,576.850
+4,"no row can win, all paid",b,5,44.505,69.561
+4,"no row can win, all paid",c,5,50.501,70.709
+4,"every row wins, 0 of 12 paid",b,5,1.381,0.250
+4,"every row wins, 0 of 12 paid",c,5,0.965,0.348
+4,"every row wins, 6 of 12 paid",b,5,2.661,1.390
+4,"every row wins, 6 of 12 paid",c,5,8.776,13.174
+4,"every row wins, 11 of 12 paid",b,5,58.197,40.687
+4,"every row wins, 11 of 12 paid",c,5,197.184,609.704
+4,"every row wins, all paid",b,5,202.918,111.510
+4,"every row wins, all paid",c,5,193.406,112.657
+4,"two rows win, 0 of 12 paid",b,5,1.296,0.402
+4,"two rows win, 0 of 12 paid",c,5,1.387,0.689
+4,"two rows win, 6 of 12 paid",b,5,2.500,1.543
+5,start and stop,-,0,0.916,0.073
+5,"no row can win, 0 of 12 paid",b,5,1.187,0.271
+5,"no row can win, 0 of 12 paid",c,5,0.899,0.320
+5,"no row can win, 6 of 12 paid",b,5,2.895,1.411
+5,"no row can win, 6 of 12 paid",c,5,5.751,11.899
+5,"no row can win, 11 of 12 paid",b,5,56.524,40.708
+5,"no row can win, 11 of 12 paid",c,5,169.412,576.850
+5,"no row can win, all paid",b,5,44.946,69.561
+5,"no row can win, all paid",c,5,65.900,70.709
+5,"every row wins, 0 of 12 paid",b,5,1.319,0.250
+5,"every row wins, 0 of 12 paid",c,5,1.107,0.348
+5,"every row wins, 6 of 12 paid",b,5,2.524,1.390
+5,"every row wins, 6 of 12 paid",c,5,7.101,13.174
+5,"every row wins, 11 of 12 paid",b,5,61.031,40.687
+5,"every row wins, 11 of 12 paid",c,5,222.373,609.704
+5,"every row wins, all paid",b,5,245.449,111.510
+5,"every row wins, all paid",c,5,203.569,112.657
+5,"two rows win, 0 of 12 paid",b,5,1.041,0.402
+5,"two rows win, 0 of 12 paid",c,5,1.568,0.689
+5,"two rows win, 6 of 12 paid",b,5,3.028,1.543
+5,"two rows win, 6 of 12 paid",c,5,6.426,14.046
+5,"two rows win, 11 of 12 paid",b,5,59.221,40.839
+5,"two rows win, 11 of 12 paid",c,5,186.561,636.505
+5,"two rows win, all paid",b,5,82.525,69.736
+5,"two rows win, all paid",c,5,46.983,70.884
+6,"no row can win, 11 of 12 paid",b,5,95.036,40.708
+6,"no row can win, 11 of 12 paid",c,5,177.558,576.850
+6,"no row can win, all paid",b,5,46.447,69.561
+6,"no row can win, all paid",c,5,66.615,70.709
+6,"every row wins, 0 of 12 paid",b,5,1.049,0.250
+6,"every row wins, 0 of 12 paid",c,5,1.320,0.348
+6,"every row wins, 6 of 12 paid",b,5,3.027,1.390
+6,"every row wins, 6 of 12 paid",c,5,7.163,13.174
+6,"every row wins, 11 of 12 paid",b,5,57.606,40.687
+6,"every row wins, 11 of 12 paid",c,5,194.034,609.704
+6,"every row wins, all paid",b,5,197.610,111.510
+6,"every row wins, all paid",c,5,190.801,112.657
+6,"two rows win, 0 of 12 paid",b,5,0.987,0.402
+6,"two rows win, 0 of 12 paid",c,5,1.251,0.689
+6,"two rows win, 6 of 12 paid",b,5,2.380,1.543
+6,"two rows win, 6 of 12 paid",c,5,6.548,14.046
+6,"two rows win, 11 of 12 paid",b,5,57.063,40.839
+6,"two rows win, 11 of 12 paid",c,5,173.167,636.505
+6,"two rows win, all paid",b,5,45.507,69.736
+6,"two rows win, all paid",c,5,47.811,70.884
+6,start and stop,-,0,1.270,0.073
+6,"no row can win, 0 of 12 paid",b,5,0.934,0.271
+6,"no row can win, 0 of 12 paid",c,5,1.055,0.320
+6,"no row can win, 6 of 12 paid",b,5,2.322,1.411
+6,"no row can win, 6 of 12 paid",c,5,5.916,11.899
+7,"every row wins, 0 of 12 paid",c,5,1.036,0.348
+7,"every row wins, 6 of 12 paid",b,5,3.055,1.390
+7,"every row wins, 6 of 12 paid",c,5,7.121,13.174
+7,"every row wins, 11 of 12 paid",b,5,62.920,40.687
+7,"every row wins, 11 of 12 paid",c,5,252.618,609.704
+7,"every row wins, all paid",b,5,240.306,111.510
+7,"every row wins, all paid",c,5,190.835,112.657
+7,"two rows win, 0 of 12 paid",b,5,1.081,0.402
+7,"two rows win, 0 of 12 paid",c,5,1.279,0.689
+7,"two rows win, 6 of 12 paid",b,5,2.796,1.543
+7,"two rows win, 6 of 12 paid",c,5,8.923,14.046
+7,"two rows win, 11 of 12 paid",b,5,63.106,40.839
+7,"two rows win, 11 of 12 paid",c,5,177.678,636.505
+7,"two rows win, all paid",b,5,43.720,69.736
+7,"two rows win, all paid",c,5,44.411,70.884
+7,start and stop,-,0,1.247,0.073
+7,"no row can win, 0 of 12 paid",b,5,1.206,0.271
+7,"no row can win, 0 of 12 paid",c,5,0.951,0.320
+7,"no row can win, 6 of 12 paid",b,5,2.782,1.411
+7,"no row can win, 6 of 12 paid",c,5,6.644,11.899
+7,"no row can win, 11 of 12 paid",b,5,57.370,40.708
+7,"no row can win, 11 of 12 paid",c,5,174.910,576.850
+7,"no row can win, all paid",b,5,48.924,69.561
+7,"no row can win, all paid",c,5,68.939,70.709
+7,"every row wins, 0 of 12 paid",b,5,1.200,0.250

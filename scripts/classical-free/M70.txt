@@ -1,0 +1,3 @@
+# Step M70 (doc/TASK-LEAN-AFTER-726.md): a search for a contradiction before the eliminations, an experiment.
+Cleap/Bridge/M70Before.lean
+Cleap/Bridge/M70Probe.lean

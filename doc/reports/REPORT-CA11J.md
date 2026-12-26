@@ -1,12 +1,14 @@
 # Report: step CA11J (the shared Agda changes, and what is left to decide)
 
-24 and 25 December 2026 · Claude for Timothy Barbour · Sources: [the brief of the joint review](../TASK-AGDA-AFTER-474.md), [the review through #488](../REVIEW-AGDA-THROUGH-488.md), [the review through #553](../REVIEW-AGDA-THROUGH-553.md), [the review after #564](../REVIEW-AGDA-AFTER-564.md) · Trace [CA11J](../trace/CA11J.md) · Sources [`agda/clients/CA11J/`](../../agda/clients/CA11J)
+24 to 26 December 2026 · Claude for Timothy Barbour · Sources: [the brief of the joint review](../TASK-AGDA-AFTER-474.md), [the review through #488](../REVIEW-AGDA-THROUGH-488.md), [the review through #553](../REVIEW-AGDA-THROUGH-553.md), [the review after #564](../REVIEW-AGDA-AFTER-564.md) · Trace [CA11J](../trace/CA11J.md) · Sources [`agda/clients/CA11J/`](../../agda/clients/CA11J)
 
 ## 1. Answer
 
 **Nothing that runs by default has changed.** The list of decisions and today's strict `join` are still the reference and the default. A client can now name another store and another `join`, and Agda proves that it gets the same answers, in the same order, with the same status and the same certificate.
 
 **A client can also name a third search, by rounds** (Tim's decision of 25 December). It goes depth first up to a limit, keeps what it left, and raises the limit by one. So it finds a cheap answer beside a huge tree that only fails. It has an order of its own and the same certificate. Section 6 describes it.
+
+**The search by rounds can report its work** (Tim's decision of 26 December). Each reply says how many transitions it made. A client that adds them up can put its search away, keep one number, and resume later on either store. Section 6 has this too.
 
 **And it can take the answers as a stream** that ends with its status (Tim's decision of the same day). That is for a client that reads every answer and wants the status last. Section 7 describes it.
 
@@ -24,6 +26,7 @@
 | **Store.** The plain trie | By name, for comparison | | Twice as slow as the list for a few choices very deep in calls | Keep it for comparison only | |
 | **Search by rounds** (CA14G's `Keep`) | By name: `CA11J.Rounds`. The first limit is its setting | An answer of price 16 beside trees of 2^40 leaves in 0.16 s. Depth first had none after 20 s, already at price 3 (CA14G). `triangle 96` takes as long as depth first | Where all answers are deep, the first one comes late or never. What waits is kept, up to 2^n subtrees at limit n. An order of its own | **Decided by Tim: offered by name.** Depth first stays the default. Restarting isn't offered | Remove the module. Nothing else uses it |
 | **Store for the search by rounds.** Compressed paths (CA17D) | By name: `CA11J.RoundsStores`. The list stays the reference | `triangle 96`, one answer at a time: 18 ms and not 112. Paths of 1,010 choices: 0.12 s and not 6.8 | **20.8 MB and not 0.4** where 512 paths of 1,000 choices wait and their keys begin one another. Slower where many short paths wait: 32 ms and not 22 | **Decided by Tim on 25 December: offered by name.** Nothing switches by itself | The client names `list` |
+| **Steps of the search by rounds** (CA20I, CA21A) | By name: `CA11J.RoundsCounted`, with either store | Each reply says how many transitions it made. Their sum alone resumes the search, on either store | 22 to 26 bytes more for each transition. One very large request on the list took 442 ms and not 394 ([CA21A](REPORT-CA21A.md)). Resuming makes the saved transitions again | **Decided by Tim on 26 December: the shared session reports its steps.** `more` stays as it was | The client takes `more-in` |
 | **CI gate.** The audit in two classes | On main since 25 December (#568) | A new module without a class, or a proof that reaches executable support, fails in CI | An eighth Agda job of about 6 to 9 minutes, and one line for each new module | Done, as agreed | Revert its PR. The other seven parts are untouched |
 
 The figures are from [CA11B](REPORT-CA11B.md), [CA11C](REPORT-CA11C.md) and [CA13A](REPORT-CA13A.md) (sections 4 and 5), and the first allocation from `ca11j/engines.py`. The times are medians on shared machines and can't be compared across reports.
@@ -113,6 +116,30 @@ A fault that the generator and the source reader make alike can only be found by
 | --- | --- | --- |
 | `triangle 96` | 120 ms, 4.7 MB live | 43 ms, 5.1 MB |
 | 1,024 paths of 410 choices, each key begins the next | 1,189 ms, 0.3 MB | 59 ms, **8.5 MB** |
+
+**The work reported** (Tim's decision of 26 December, on [CA22M](https://github.com/trbarbour/cleap/pull/799)). `CA11J.RoundsCounted` has the same requests with a number in each reply:
+
+- `more-counted-in s r x` gives `answers-in`, `left-in` and `transitions-in`. The first two are the reply of `more-in`.
+- `resume-at s first t T` gives the session after `T` transitions, from the tree and the first limit.
+- `counting-version` is 1. Whoever stores a number stores this too, and refuses a number that has another.
+
+`CA11J.RoundsCountedCertified` has, for every tree, first limit and list of requests:
+
+| Statement | Name |
+| --- | --- |
+| Answers and session are those of `more-in` and `serve-in` | `same-reply-in`, `same-replies-in` |
+| Both stores report the same numbers, and the numbers add up | `same-numbers`, `same-next`, `adds-up-in` |
+| The sum of a history's numbers brings either store to where every later reply is the one after that history | `resumes` |
+| Every later number is the same too, so a client can save again | `resumes-counting` |
+| Resuming makes as many transitions as were saved | `costs` |
+
+`ca11j/counted.py` compared 725 runs of the compiled client with a model. GHC counted 511 transitions for 13 requests with the number and 511 without, on either store. A client that kept only the sum made 5,131 for the same 13 replies: each of its requests begins by making the saved ones again. So keep the session while its memory can be afforded, and the sum for a long wait or a restart.
+
+Three things are the client's to look after:
+
+- **Add the transitions, never the quotas.** A sum of quotas skips answers (`from-the-quota`, `FromTheQuota`).
+- **A number belongs to its tree, first limit and version.** Nothing in it says which.
+- **`resume-at` refuses no number.** One that is too large gives a search that is over. A number from outside needs CA22M's client, which checks it in calls of limited size.
 
 ## 7. The stream of answers
 

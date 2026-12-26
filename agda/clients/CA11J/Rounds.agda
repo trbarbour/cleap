@@ -16,7 +16,10 @@
 -- larger step would save next to nothing, and could go far too deep (REPORT-CA14G, 4).
 --
 -- The decisions are kept in the runtime's list. CA11J.RoundsStores offers compressed paths
--- too, by name, and says where they save time and where they cost memory.
+-- too, by name, and says where they save time and where they cost memory. A client that
+-- wants to know what a request cost, or to put its search away and resume it later, takes
+-- its requests from CA11J.RoundsCounted. What a transition is depends on the machine here:
+-- change it, or the order, only together with `counting-version` there.
 module CA11J.Rounds where
 
 open import Kics.Base

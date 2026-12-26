@@ -1,0 +1,134 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"16 keys, 8 drawn in a row",u,20,1.416,1.334
+1,"16 keys, 8 drawn in a row",r,20,2.419,1.738
+1,"256 keys, none drawn",u,20,5.921,14.813
+1,"256 keys, none drawn",r,20,24.097,11.177
+1,"256 keys, 16 drawn in a row",u,20,4.740,16.744
+1,"256 keys, 16 drawn in a row",r,20,356.844,28.124
+1,"256 positions of 4 keys, 4 drawn in a row",u,20,2.835,5.597
+1,"256 positions of 4 keys, 4 drawn in a row",r,20,6.041,5.812
+1,"64 keys, 16 others drawn in a row",u,20,2.889,4.711
+1,"64 keys, 16 others drawn in a row",r,20,30.743,8.258
+1,"64 keys, 8 drawn in a full tree",u,20,11.085,47.130
+1,"64 keys, 8 drawn in a full tree",r,20,289.670,105.782
+1,"64 keys after 256 shared digits, 8 drawn in a row",u,20,12.204,71.476
+1,"64 keys after 256 shared digits, 8 drawn in a row",r,20,718.150,31.551
+1,start and stop,-,0,0.709,0.073
+1,"4 keys, 2 drawn in a row",u,20,1.202,0.396
+1,"4 keys, 2 drawn in a row",r,20,1.239,0.429
+1,"16 keys, none drawn",u,20,1.342,0.688
+1,"16 keys, none drawn",r,20,1.112,0.605
+2,"256 keys, 16 drawn in a row",r,20,338.704,28.124
+2,"256 positions of 4 keys, 4 drawn in a row",u,20,3.378,5.597
+2,"256 positions of 4 keys, 4 drawn in a row",r,20,5.096,5.812
+2,"64 keys, 16 others drawn in a row",u,20,2.736,4.711
+2,"64 keys, 16 others drawn in a row",r,20,27.857,8.258
+2,"64 keys, 8 drawn in a full tree",u,20,10.671,47.130
+2,"64 keys, 8 drawn in a full tree",r,20,297.577,105.782
+2,"64 keys after 256 shared digits, 8 drawn in a row",u,20,16.544,71.476
+2,"64 keys after 256 shared digits, 8 drawn in a row",r,20,721.596,31.551
+2,start and stop,-,0,0.992,0.073
+2,"4 keys, 2 drawn in a row",u,20,1.403,0.396
+2,"4 keys, 2 drawn in a row",r,20,1.094,0.429
+2,"16 keys, none drawn",u,20,1.123,0.688
+2,"16 keys, none drawn",r,20,1.062,0.605
+2,"16 keys, 8 drawn in a row",u,20,1.533,1.334
+2,"16 keys, 8 drawn in a row",r,20,2.707,1.738
+2,"256 keys, none drawn",u,20,6.107,14.813
+2,"256 keys, none drawn",r,20,25.711,11.177
+2,"256 keys, 16 drawn in a row",u,20,5.226,16.744
+3,"64 keys, 8 drawn in a full tree",u,20,13.193,47.130
+3,"64 keys, 8 drawn in a full tree",r,20,287.500,105.782
+3,"64 keys after 256 shared digits, 8 drawn in a row",u,20,12.405,71.476
+3,"64 keys after 256 shared digits, 8 drawn in a row",r,20,730.430,31.551
+3,start and stop,-,0,0.836,0.073
+3,"4 keys, 2 drawn in a row",u,20,1.186,0.396
+3,"4 keys, 2 drawn in a row",r,20,0.985,0.429
+3,"16 keys, none drawn",u,20,0.987,0.688
+3,"16 keys, none drawn",r,20,1.383,0.605
+3,"16 keys, 8 drawn in a row",u,20,1.336,1.334
+3,"16 keys, 8 drawn in a row",r,20,2.042,1.738
+3,"256 keys, none drawn",u,20,4.597,14.813
+3,"256 keys, none drawn",r,20,25.289,11.177
+3,"256 keys, 16 drawn in a row",u,20,5.903,16.744
+3,"256 keys, 16 drawn in a row",r,20,333.798,28.124
+3,"256 positions of 4 keys, 4 drawn in a row",u,20,3.657,5.597
+3,"256 positions of 4 keys, 4 drawn in a row",r,20,4.176,5.812
+3,"64 keys, 16 others drawn in a row",u,20,2.591,4.711
+3,"64 keys, 16 others drawn in a row",r,20,28.599,8.258
+4,"4 keys, 2 drawn in a row",u,20,1.018,0.396
+4,"4 keys, 2 drawn in a row",r,20,1.008,0.429
+4,"16 keys, none drawn",u,20,0.894,0.688
+4,"16 keys, none drawn",r,20,1.119,0.605
+4,"16 keys, 8 drawn in a row",u,20,1.671,1.334
+4,"16 keys, 8 drawn in a row",r,20,2.155,1.738
+4,"256 keys, none drawn",u,20,4.768,14.813
+4,"256 keys, none drawn",r,20,24.950,11.177
+4,"256 keys, 16 drawn in a row",u,20,6.962,16.744
+4,"256 keys, 16 drawn in a row",r,20,335.237,28.124
+4,"256 positions of 4 keys, 4 drawn in a row",u,20,3.599,5.597
+4,"256 positions of 4 keys, 4 drawn in a row",r,20,5.210,5.812
+4,"64 keys, 16 others drawn in a row",u,20,2.756,4.711
+4,"64 keys, 16 others drawn in a row",r,20,28.951,8.258
+4,"64 keys, 8 drawn in a full tree",u,20,13.312,47.130
+4,"64 keys, 8 drawn in a full tree",r,20,381.491,105.782
+4,"64 keys after 256 shared digits, 8 drawn in a row",u,20,12.862,71.476
+4,"64 keys after 256 shared digits, 8 drawn in a row",r,20,728.225,31.551
+4,start and stop,-,0,0.925,0.073
+5,"16 keys, 8 drawn in a row",r,20,2.139,1.738
+5,"256 keys, none drawn",u,20,4.350,14.813
+5,"256 keys, none drawn",r,20,23.980,11.177
+5,"256 keys, 16 drawn in a row",u,20,7.418,16.744
+5,"256 keys, 16 drawn in a row",r,20,357.959,28.124
+5,"256 positions of 4 keys, 4 drawn in a row",u,20,3.473,5.597
+5,"256 positions of 4 keys, 4 drawn in a row",r,20,4.161,5.812
+5,"64 keys, 16 others drawn in a row",u,20,2.572,4.711
+5,"64 keys, 16 others drawn in a row",r,20,28.671,8.258
+5,"64 keys, 8 drawn in a full tree",u,20,14.614,47.130
+5,"64 keys, 8 drawn in a full tree",r,20,290.493,105.782
+5,"64 keys after 256 shared digits, 8 drawn in a row",u,20,12.410,71.476
+5,"64 keys after 256 shared digits, 8 drawn in a row",r,20,724.544,31.551
+5,start and stop,-,0,1.097,0.073
+5,"4 keys, 2 drawn in a row",u,20,1.009,0.396
+5,"4 keys, 2 drawn in a row",r,20,0.950,0.429
+5,"16 keys, none drawn",u,20,1.274,0.688
+5,"16 keys, none drawn",r,20,1.405,0.605
+5,"16 keys, 8 drawn in a row",u,20,1.539,1.334
+6,"256 positions of 4 keys, 4 drawn in a row",u,20,3.445,5.597
+6,"256 positions of 4 keys, 4 drawn in a row",r,20,4.236,5.812
+6,"64 keys, 16 others drawn in a row",u,20,3.339,4.711
+6,"64 keys, 16 others drawn in a row",r,20,34.280,8.258
+6,"64 keys, 8 drawn in a full tree",u,20,13.804,47.130
+6,"64 keys, 8 drawn in a full tree",r,20,292.305,105.782
+6,"64 keys after 256 shared digits, 8 drawn in a row",u,20,13.036,71.476
+6,"64 keys after 256 shared digits, 8 drawn in a row",r,20,712.126,31.551
+6,start and stop,-,0,0.942,0.073
+6,"4 keys, 2 drawn in a row",u,20,1.129,0.396
+6,"4 keys, 2 drawn in a row",r,20,0.864,0.429
+6,"16 keys, none drawn",u,20,1.001,0.688
+6,"16 keys, none drawn",r,20,0.900,0.605
+6,"16 keys, 8 drawn in a row",u,20,1.377,1.334
+6,"16 keys, 8 drawn in a row",r,20,1.952,1.738
+6,"256 keys, none drawn",u,20,4.493,14.813
+6,"256 keys, none drawn",r,20,24.707,11.177
+6,"256 keys, 16 drawn in a row",u,20,6.960,16.744
+6,"256 keys, 16 drawn in a row",r,20,353.319,28.124
+7,"64 keys, 8 drawn in a full tree",r,20,300.169,105.782
+7,"64 keys after 256 shared digits, 8 drawn in a row",u,20,19.194,71.476
+7,"64 keys after 256 shared digits, 8 drawn in a row",r,20,714.997,31.551
+7,start and stop,-,0,1.156,0.073
+7,"4 keys, 2 drawn in a row",u,20,1.319,0.396
+7,"4 keys, 2 drawn in a row",r,20,1.281,0.429
+7,"16 keys, none drawn",u,20,1.358,0.688
+7,"16 keys, none drawn",r,20,1.262,0.605
+7,"16 keys, 8 drawn in a row",u,20,1.639,1.334
+7,"16 keys, 8 drawn in a row",r,20,2.031,1.738
+7,"256 keys, none drawn",u,20,4.745,14.813
+7,"256 keys, none drawn",r,20,29.726,11.177
+7,"256 keys, 16 drawn in a row",u,20,5.997,16.744
+7,"256 keys, 16 drawn in a row",r,20,434.521,28.124
+7,"256 positions of 4 keys, 4 drawn in a row",u,20,3.726,5.597
+7,"256 positions of 4 keys, 4 drawn in a row",r,20,5.264,5.812
+7,"64 keys, 16 others drawn in a row",u,20,3.821,4.711
+7,"64 keys, 16 others drawn in a row",r,20,30.054,8.258
+7,"64 keys, 8 drawn in a full tree",u,20,13.697,47.130

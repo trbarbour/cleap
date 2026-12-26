@@ -1,0 +1,16 @@
+# Step M70 (doc/TASK-LEAN-AFTER-726.md): a search for a contradiction before the eliminations, outside the build. `run.sh` says how to use it.
+name = "M70Measure"
+defaultTargets = ["m70"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m70"
+root = "Measure"

@@ -1,0 +1,2 @@
+# Step M75 (doc/TASK-LEAN-AFTER-754.md): step M51's finder with its first half run once, an experiment.
+Cleap/Bridge/M75Once.lean
