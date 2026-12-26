@@ -32,6 +32,15 @@ def steps(text: str) -> tuple[float, ...]:
     return tuple(int(x) / 1000 for x in text.split()) or (0.0,) * 5
 
 
+def with_run(ms: tuple[float, ...]) -> tuple[float, ...]:
+    """A newer run has the literal and the message as a step of their own, six in all. In the tables they count with the run, as in the first data."""
+    match ms:
+        case (elaborate, code, run, convert, state, kernel):
+            return (elaborate, code, run + convert, state, kernel)
+    assert len(ms) in (4, 5)
+    return ms
+
+
 def spread(xs: Iterable[float]) -> str:
     ys = sorted(xs)
     assert ys
@@ -48,7 +57,7 @@ def table(name: str, plans: dict[str, Callable[[str], float]], keys: list[str]) 
 def client(path: Path) -> None:
     runs: dict[tuple[str, str], list[Timed]] = defaultdict(list)
     for _, key, arm, how, whole, parts, text in rows(path):
-        runs[key, arm].append(Timed(how, int(whole) / 1000, steps(parts), text))
+        runs[key, arm].append(Timed(how, int(whole) / 1000, with_run(steps(parts)), text))
     assert all(len(r) == 3 for r in runs.values())
     keys = list(dict.fromkeys(k for k, _ in runs))
     assert len(keys) == 216
@@ -118,7 +127,7 @@ def generated(path: Path) -> None:
     for source, key, arm, how, total, step, text, _, kilobytes in rows(path):
         k = f"{source}:{key}"
         keys += [k] if k not in keys else []
-        runs[k, arm] = Timed(how, int(total) / 1000, steps(step), text, int(kilobytes))
+        runs[k, arm] = Timed(how, int(total) / 1000, with_run(steps(step)), text, int(kilobytes))
     print(f"\ngenerated: {len(keys)} requests; outcomes", dict(Counter((arm, r.how) for (_, arm), r in runs.items())))
     both = [k for k in keys if runs[k, "today"].how == runs[k, "equation"].how == "shown"]
     print("generated: today / run:", dict(Counter((runs[k, "today"].how, runs[k, "equation"].how) for k in keys)))
