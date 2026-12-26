@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Batches: up to four ready changes tested and landed together, never Lean with Agda. A pilot of ten batches (Tim, 25 December)
-was green ten times out of ten; since 26 December the same rules hold without that limit (Tim).
+"""Batches: up to eight ready changes tested and landed together, never Lean with Agda. A pilot of ten batches (Tim, 25 December)
+was green ten times out of ten; since 26 December the same rules hold without that limit, and since then for up to eight changes instead of
+four (Tim).
 
 The rule is the one replayed in doc/reports/REPORT-I36.md 4.4, the design doc/reports/REPORT-I35.md, and what GitHub does with
 such a landing doc/reports/REPORT-I35-REHEARSAL.md. Nothing is decided here anew: the scheduler is scripts/i35/batch.py (form, test, halve,
 land, journal), and who is tested alone is scripts/i27/pair.py with integrate.py's B2. This file is their host on GitHub:
 
-    1. Whenever a younger change that fits is ready too, the oldest is tested together with up to three such ones. To fit is: the
+    1. Whenever a younger change that fits is ready too, the oldest is tested together with up to seven such ones. To fit is: the
        same kind (Lean only, or Agda only), no common file, none that rebuilds a module which another changes, no conflict.
        Otherwise the oldest is landed alone by integrate.py, as before. Nobody waits for company.
     2. A batch is a branch from `main` with each exact, reviewed head merged in order, on a pull request of its own. All of CI
@@ -51,7 +52,7 @@ import main_checks                        # noqa: E402
 import pair                               # noqa: E402  scripts/i27: which paths keep a change to itself
 from batch import Candidate, Conflict, Entry, Form, Line, Member, Merged, Params, Refused, State, Verdict, World   # noqa: E402
 
-PARAMS: Final = Params(size=4, wait=0.0, retries=1)
+PARAMS: Final = Params(size=8, wait=0.0, retries=1)
 ENOUGH: Final = 2                         # changes that fit together, before a batch is made (Tim, 25 December; it was four ready ones)
 POLICY: Final = "pilot-2"
 
