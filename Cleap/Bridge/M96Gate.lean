@@ -8,7 +8,7 @@ doc/TASK-LEAN-AFTER-867.md M96; doc/reports/REPORT-M96.md. Step M57 bounds the p
 long, so a step can be refused although all its numbers are within the limit. Here is a check that refuses no such step, and never makes a longer number itself.
 
 * `under`: whether a product is within the limit, from one division and without the product. `apart`: the same for a difference.
-* `precise`, `precise_iff`: whether **every** number that an operation makes is within the limit. `look_fits`: the check makes only such numbers.
+* `precise`, `precise_iff`: whether **every** number that an operation makes is within the limit. `making_fits`, `share_fits`, `look_fits`: the check makes only such numbers.
 * `gate`, `gate_iff`: step M57's bound first, and `precise` only if that refuses. `gate_close`: what is gained is at most two digits.
 * `quotient_fits`, `after_size`: a separate bound for the new table. The quotients are shorter than the differences by the length of the denominator,
   because step M87's divisions are exact.
@@ -28,12 +28,35 @@ open Cleap.Bridge.M87Exact (Good zip_getD)
 /-! ## One product, one difference -/
 
 /-- The largest number with so many digits. -/
-def top (lim : Nat) : Nat := 2 ^ lim - 1
+def top : Nat → Nat
+  | 0 => 0
+  | k + 1 => 2 * (2 ^ k - 1) + 1
+
+theorem top_eq : ∀ lim, top lim = 2 ^ lim - 1
+  | 0 => rfl
+  | k + 1 => by
+    have := Nat.two_pow_pos k
+    show 2 * (2 ^ k - 1) + 1 = 2 ^ (k + 1) - 1
+    rw [Nat.pow_succ]; omega
 
 theorem le_top {z : Int} {lim : Nat} : z.natAbs ≤ top lim ↔ len z ≤ lim := by
   have := Nat.two_pow_pos lim
-  rw [len_le]; unfold top
+  rw [len_le, top_eq]
   exact ⟨fun h => by omega, fun h => by omega⟩
+
+/-- What `top` makes on its way. `2 ^ lim` itself has a digit too many, so it isn't among them. -/
+def making : Nat → List Nat
+  | 0 => [0]
+  | k + 1 => [2 ^ k, 2 ^ k - 1, 2 * (2 ^ k - 1), top (k + 1)]
+
+theorem making_fits : ∀ lim, ∀ z ∈ making lim, len z ≤ lim
+  | 0, z, h => by rw [List.mem_singleton.mp h]; exact Nat.le_refl _
+  | k + 1, z, h => by
+    have pos := Nat.two_pow_pos k
+    refine le_top.mp ?_
+    rw [Int.natAbs_natCast, top_eq, Nat.pow_succ]
+    simp only [making, top, List.mem_cons, List.not_mem_nil, or_false] at h
+    rcases h with rfl | rfl | rfl | rfl <;> omega
 
 /-- **Whether `x · a` is at most `T`**, for numbers of 0 or more. The product isn't made. `share` is `T / a`, which one row needs only once. -/
 def under (share a x : Nat) : Bool := a == 0 || decide (x ≤ share)
@@ -70,9 +93,11 @@ theorem apart_iff {T : Nat} {X Y : Int} (hX : X.natAbs ≤ T) (hY : Y.natAbs ≤
 def cellOk (T A B : Nat) (a b x y : Int) : Bool :=
   under A a.natAbs x.natAbs && under B b.natAbs y.natAbs && apart T (x * a) (b * y)
 
-/-- What `cellOk` makes on its way: a product only once it is known to fit, and the difference as well. -/
+/-- What `cellOk` makes on its way: a product only once it is known to fit, what the difference has to be compared with, and the difference if it fits. -/
 def look (T A B : Nat) (a b x y : Int) : List Int :=
-  if under A a.natAbs x.natAbs then x * a :: if under B b.natAbs y.natAbs then b * y :: if apart T (x * a) (b * y) then [x * a - b * y] else [] else [] else []
+  if under A a.natAbs x.natAbs then
+    x * a :: if under B b.natAbs y.natAbs then b * y :: (T - (b * y).natAbs : Nat) :: if apart T (x * a) (b * y) then [x * a - b * y] else [] else []
+  else []
 
 theorem cell_iff {lim : Nat} {den a b x y : Int} :
     cellOk (top lim) (top lim / a.natAbs) (top lim / b.natAbs) a b x y = true ↔ ∀ z ∈ cell den a b x y, len z ≤ lim := by
@@ -97,7 +122,10 @@ theorem cell_iff {lim : Nat} {den a b x y : Int} :
     have h2 := le_top.mpr (h _ (.tail _ (.head _)))
     exact ⟨⟨h1, h2⟩, (apart_iff h1 h2).mpr (le_top.mpr (h _ (.tail _ (.tail _ (.head _)))))⟩
 
-/-- **The check makes no number above the limit**, whether it allows the place or not. -/
+/-- The threshold and its shares, `T / |a|` and `T / |b|`. They are made once for a pivot and once for a row. -/
+theorem share_fits (lim a : Nat) : len (top lim / a : Nat) ≤ lim := le_top.mp (Nat.div_le_self ..)
+
+/-- **The check makes no number above the limit**, whether it allows the place or not. The threshold is `making_fits`, and its shares are `share_fits`. -/
 theorem look_fits {lim : Nat} {a b x y : Int} : ∀ z ∈ look (top lim) (top lim / a.natAbs) (top lim / b.natAbs) a b x y, len z ≤ lim := by
   have e1 : x.natAbs * a.natAbs = (x * a).natAbs := (Int.natAbs_mul x a).symm
   have e2 : y.natAbs * b.natAbs = (b * y).natAbs := by rw [Int.natAbs_mul, Nat.mul_comm]
@@ -114,11 +142,13 @@ theorem look_fits {lim : Nat} {a b x y : Int} : ∀ z ∈ look (top lim) (top li
         rw [under_iff, e2] at h2
         cases hz with
         | head => exact le_top.mp h2
-        | tail _ hz =>
-          split at hz
-          · next h3 =>
-            rw [List.mem_singleton.mp hz]; exact le_top.mp ((apart_iff h1 h2).mp h3)
-          · cases hz
+        | tail _ hz => cases hz with
+          | head => exact le_top.mp (Nat.sub_le ..)
+          | tail _ hz =>
+            split at hz
+            · next h3 =>
+              rw [List.mem_singleton.mp hz]; exact le_top.mp ((apart_iff h1 h2).mp h3)
+            · cases hz
       · cases hz
   · cases hz
 

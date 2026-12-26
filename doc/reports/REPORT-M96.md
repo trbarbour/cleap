@@ -11,7 +11,7 @@
 | Theorem | Says |
 | --- | --- |
 | `precise_iff`, `gate_iff` | The check allows an operation exactly if every number that it makes is within the limit. This holds for every table, also for rows of different lengths. |
-| `look_fits` | The check itself makes no number above the limit, also when it refuses. |
+| `making_fits`, `share_fits`, `look_fits` | The check itself makes no number above the limit, also when it refuses. This covers the threshold `2 ^ T - 1`, its shares and what each entry needs. |
 | `pivot_agrees` | What the gate lets through is step M30's pivot. |
 | `gate_close` | If the gate allows a pivot, step M57's bound is at most two digits over the limit. The rows must have one length. |
 | `quotient_fits`, `after_size` | The new table is within `after`: the length of the old one, or step M57's bound plus 1, less the length of the denominator. This uses step M87's exact divisions. |
@@ -75,3 +75,5 @@ Don't add the exact check to a finder: two digits more in the limit do the same.
 My first set of requests, with long coefficients for the whole finder, didn't end within eight minutes, because step M30's finder tries each divisor up to the largest coefficient. It gave no numbers. In the second set the random constants of 128 digits were never above 0. I repaired that before writing this report, and the table has the third run.
 
 **Run locally**, all with exit code 0, on Lean 4.36.0, on the base a5558f9c: `lake build --wfail` (2,683 jobs); `lake test`; `lake exe coverage`; `lake exe inventory`; `scripts/check-owner-imports.sh`, `check-source-deps.sh`, `check-forbidden.sh`, `check-guard-order.sh`, `check-classical.sh`, `check-compat.sh`, `check-trace.sh`; `value_readers.py`; `import-bounds.py`; `gen-e3-company.py --check`. **Left to CI:** `scripts/test-checks.sh a`, `b` and `c`.
+
+The review of PR 963 found that the threshold was first made as `2 ^ T`, with one digit too many. It is now made within the limit. After that change I ran the build of `M96Gate` and `M96Tests`, the counts with the same result, and the two text checks `check-forbidden.sh` and `check-guard-order.sh`, on main 72e626e4. The rest is left to CI.
