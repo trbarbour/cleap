@@ -1,0 +1,16 @@
+# Step M46 (doc/TASK-LEAN-AFTER-654.md): step M30's finder with an allowance for divisors, outside the build. `run.sh` says how to use it.
+name = "M46Measure"
+defaultTargets = ["m46"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m46"
+root = "Measure"

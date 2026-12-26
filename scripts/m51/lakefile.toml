@@ -1,0 +1,16 @@
+# Step M51 (doc/TASK-LEAN-AFTER-654.md): the finder that retires facts, outside the build. `run.sh` says how to use it.
+name = "M51Measure"
+defaultTargets = ["m51"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m51"
+root = "Measure"
