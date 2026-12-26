@@ -98,7 +98,7 @@ I also put seven faults into copies of `Groups`: the demands of the other side, 
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=1a3e0bd6cbe0023c9643edd2017d1b1e7b539e9e agda/scripts/check.sh` | Passed, all eight parts, in 100 minutes beside other whole checks. The four refused files fail with the error and text they name |
+| `CLEAP_AGDA_BASE=1a3e0bd6cbe0023c9643edd2017d1b1e7b539e9e agda/scripts/check.sh` | Passed, all eight parts, in about 110 minutes beside other whole checks. The four refused files fail with the error and text they name |
 | `agda/caf2/run.sh roots $(cat agda/ca24s/roots.txt)` | Passed. The three modules reach only the core's builtins |
 | `scripts/check-trace.sh` | Passed |
 
