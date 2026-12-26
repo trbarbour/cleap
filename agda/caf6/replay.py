@@ -13,7 +13,7 @@
     replay.py needs PLAIN [--from REV]  what the groups check of each other: the model against Agda's own account in a log
 
 REV is HEAD unless given. The model has two study jobs. The check has had three since 26 December, so replay with an earlier
-commit, such as b2da52df: any later one is refused with "expected once in the script". Exit codes: 0 as expected, 1 not, 2 no verdict.
+commit, such as b2da52df. `verify` gives no verdict on a later one, and `manifest` shows two jobs even there. Exit codes: 0 as expected, 1 not, 2 no verdict.
 """
 from __future__ import annotations
 
