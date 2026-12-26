@@ -1,0 +1,16 @@
+# Step M72 (doc/TASK-LEAN-AFTER-726.md): the search in a process of its own, outside the build. `run.sh` says how to use it.
+name = "M72Worker"
+defaultTargets = ["M72"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M65Measure"
+path = "../m65"
+
+[[lean_lib]]
+name = "M72"
+roots = ["Frame", "Worker", "Parent", "Compare72"]
