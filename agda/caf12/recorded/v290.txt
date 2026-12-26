@@ -1,0 +1,27 @@
+ok      the small study as it is: exit 0
+ok      a module is wrong: exit 1
+ok      a module is wrong that others import: they can't be judged: exit 1
+ok      a module borrows a builtin, which the run together didn't notice: exit 1
+ok      a run is killed once: exit 0
+ok      a run is killed twice: exit 2
+ok      a run is killed once, and the module is wrong: exit 1
+ok      a run is killed when Agda has already refused the module: exit 2
+ok      a killed run leaves half an interface: exit 0
+ok      a module needs more than its share of the memory: exit 0
+ok      the same, and it is wrong: exit 1
+ok      a module needs more than all of the memory: exit 2
+ok      a module is never checked: exit 2
+ok      a result is lost: exit 2
+ok      a refusal is lost: exit 2
+ok      a result comes twice: exit 2
+ok      a refusal comes, and then an acceptance of the same run: exit 2
+ok      a killed run is reported twice: exit 2
+ok      a result comes for a module that isn't in the list: exit 2
+ok      a source changed, and its interface is old: exit 2
+ok      a source changed, and only its own interface is new: exit 2
+ok      a ready interface has a wrong byte at its end: exit 2
+ok      the module's own interface is there when Agda starts: exit 2
+ok      a listed module has no interface: exit 2
+ok      a module with an interface isn't in the list: exit 2
+ok      a listed module has no source: exit 2
+26 of 26 as expected

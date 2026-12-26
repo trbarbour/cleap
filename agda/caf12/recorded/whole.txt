@@ -1,0 +1,13 @@
+run 1 of CA12E.Derived, 1850 MB: its heap reached the limit
+run 2 of CA12E.Derived, 7850 MB: accepted
+run 1 of CA12F.Programs, 1850 MB: its heap reached the limit
+run 2 of CA12F.Programs, 7850 MB: accepted
+run 1 of CA13F.Mistaken, 1850 MB: its heap reached the limit
+run 2 of CA13F.Mistaken, 7850 MB: accepted
+run 1 of CA16E.Programs, 1850 MB: its heap reached the limit
+run 2 of CA16E.Programs, 7850 MB: accepted
+run 1 of CA16E.Rotated, 1850 MB: its heap reached the limit
+run 2 of CA16E.Rotated, 7850 MB: accepted
+899 of 899 modules accepted
+exit 0; 4 workers, budget 8000 MB: 902 s, runs together 3057 s, processor 3006 s, at most 5033 MB; the largest run 3753 MB, at most 106 MB over the limit of its heap
+code 0
