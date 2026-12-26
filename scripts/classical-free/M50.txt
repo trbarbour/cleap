@@ -1,0 +1,2 @@
+# Step M50 (doc/TASK-LEAN-AFTER-654.md): points with large numbers, checked in binary, a study.
+Cleap/Bridge/M50Numbers.lean

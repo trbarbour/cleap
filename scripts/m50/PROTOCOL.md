@@ -50,3 +50,6 @@ Recommend `numbers` for points if all of these hold:
 If `rows` does as well on all of these, say so, since it needs no new check, and name what it can't do.
 
 ## Changes after this was fixed
+
+- `wider.tsv` was added after `sizes.tsv`: `today` passed the 8 GB on `chain` from 29,999 on, where the largest number is 59,998. So `one` ran around 30,000 and up to 52,000 by `today`, with 13 GB of address space. A first try with `chain` in 13 GB was stopped, because it passed 60 s at 29,999.
+- The stack of Lean's threads was tried by hand at a few sizes (`--tstack`).

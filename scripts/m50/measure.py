@@ -2,6 +2,7 @@
 """Step M50: one process for each point and way. PROTOCOL.md has the terms, the sizes and the limits.
 
     measure.py DIR sizes     DIR/sizes.tsv: kind, shape, size, way, what came of it, seconds and kilobytes of the process, and what Point.lean prints
+    measure.py DIR wider     where today's check ends, with 13 GB; DIR/wider.tsv
     measure.py DIR points    DIR/points.tsv of step M40, by both ways; DIR/replay.tsv
 
 `run.sh` sets LEAN_PATH."""
@@ -18,6 +19,7 @@ from pathlib import Path
 
 OPTIONS = ["-j1", "-Dbackward.match.sparseCases=false", "-DmaxHeartbeats=0"]
 SIZES = [0, 1, 10, 100, 1000, *(2**i + d for i in (12, 13, 14) for d in (-1, 0, 1)), 29999, 30000, 30001, *(2**i + d for i in (15, 16) for d in (-1, 0, 1)), 2**17]
+WIDER = [29999, 30000, 30001, 32767, 32768, 32769, 36000, 40000, 42000, 45000, 52000]
 BEYOND = [10**6, 2**32, 2**64, 10**30, 2**1000]
 SECONDS, BYTES = 60.0, 8 * 10**9
 
@@ -85,11 +87,11 @@ def cases() -> Iterator[tuple[str, str, int, str, Point]]:
                 yield name, "chain", m, way, p
 
 
-def lean(file: Path, seconds: float) -> tuple[int | None, float, int, str]:
+def lean(file: Path, seconds: float, space: int = BYTES) -> tuple[int | None, float, int, str]:
     """Exit code (none: stopped at the limit), seconds, kilobytes, output."""
     start = time.monotonic()
     process = subprocess.Popen(["lean", *OPTIONS, str(file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                               preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_AS, (BYTES, BYTES)))
+                               preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_AS, (space, space)))
     late = threading.Event()
 
     def stop() -> None:
@@ -106,22 +108,32 @@ def lean(file: Path, seconds: float) -> tuple[int | None, float, int, str]:
     return None if late.is_set() else process.returncode, time.monotonic() - start, usage.ru_maxrss, out
 
 
-def sizes(out: Path) -> None:
+def measure(out: Path, target: Path, todo: Iterator[tuple[str, str, int, str, Point]], space: int) -> None:
     file = out / "One.lean"
     file.write_text("import Point\n")
-    _, seconds, kilobytes, _ = lean(file, SECONDS)
-    with (out / "sizes.tsv").open("w") as f:
+    _, seconds, kilobytes, _ = lean(file, SECONDS, space)
+    with target.open("w") as f:
         print("empty", "-", 0, "-", "ended", f"{seconds:.3f}", kilobytes, sep="\t", file=f, flush=True)
-        for kind, name, m, way, p in cases():
+        for kind, name, m, way, p in todo:
             assert p.holds(), (kind, name, m)
             guards = ";".join(f"{','.join(map(str, cs))}:{k}" for cs, k in p.guards)
             numbers = ",".join(map(str, p.numbers))
             file.write_text(f'import Point\nm50 "{way}" "{len(p.numbers)}" "{guards}" "{numbers}" "{p.refused or ""}" {3 if m <= 5000 or m > 10**6 else 1}\n')
-            code, seconds, kilobytes, text = lean(file, SECONDS)
+            code, seconds, kilobytes, text = lean(file, SECONDS, space)
             found = re.search(r"^M50\t(.*)$", text, re.M)
             first = (text.strip().splitlines() or [""])[0].replace("\t", " ")[:160]
             how = "over" if code is None else "checked" if code == 0 and found else f"exit {code}: {first}"
             print(kind, name, m, way, how, f"{seconds:.3f}", kilobytes, found[1] if found else "", sep="\t", file=f, flush=True)
+
+
+def sizes(out: Path) -> None:
+    measure(out, out / "sizes.tsv", cases(), BYTES)
+
+
+def wider(out: Path) -> None:
+    """Where today's check ends: the smallest shape around 30,000 and beyond, with more space."""
+    todo = (("found", "one", m, "today", shape("one", m)) for m in WIDER)
+    measure(out, out / "wider.tsv", todo, 13 * 10**9)
 
 
 def points(out: Path) -> None:
@@ -133,4 +145,4 @@ def points(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    {"sizes": sizes, "points": points}[sys.argv[2]](Path(sys.argv[1]).resolve())
+    {"sizes": sizes, "wider": wider, "points": points}[sys.argv[2]](Path(sys.argv[1]).resolve())
