@@ -73,7 +73,7 @@ The kernel does the work with numbers: each demand that is met and each chosen w
 
 ## 7. Checks and reproduction
 
-CHECKS
+On the base above, all with success: `lake build --wfail` (2,697 jobs), `lake build --no-build --wfail`, `lake test` (43,257 declarations audited), `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check` and `value_readers.py`. The self-tests are left to CI.
 
 ```text
 lake build Cleap.Tests.REP74Absent
