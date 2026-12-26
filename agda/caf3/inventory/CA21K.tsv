@@ -1,0 +1,9 @@
+# Step CA21K. ../gate.py explains the kinds.
+driver	ca21k/Main.agda	--cubical-compatible	CA21K.Program as a program; what ca21k/run.py compares, counts and measures
+library	ca21k/ca21k.agda-lib	name: cleap-agda-ca21k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA21K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21K/Once.agda	--safe --cubical-compatible
+support-root	clients/CA21K/Program.agda	--safe --cubical-compatible	answers requests with CA19F's quick report, the shared one and two controls; what ca21k/run.py compares, counts and measures when compiled
+core-root	clients/CA21K/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA21K/FallbackForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21K/SkippedForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
