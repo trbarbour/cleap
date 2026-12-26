@@ -1,0 +1,9 @@
+# Step CA24K. ../gate.py explains the kinds.
+core-root	clients/CA24K/Classes.agda	--safe --cubical-compatible
+core-root	clients/CA24K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24K/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA24K/Image.agda	--safe --cubical-compatible
+refused	test/refused/CA24K/BoundAsNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24K/CoordinatesCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24K/EmptyAsOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24K/HiddenNameCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,80 @@
+compared: 8640 queries, 293760 requests; 9 malformed requests refused
+query | asked | known by CA19F | the copy, same keys | the sum's keys, no evidence | the sum's keys, evidence of all draws | the sum's keys, their evidence | the last two know, CA19F doesn't | CA19F knows, the last two don't
+w | 3546 | 2865 | 2865 | 2115 | 2871 | 3249 | 6, 384 | 0, 0
+c | 3546 | 3147 | 3147 | 2397 | 3153 | 3311 | 6, 164 | 0, 0
+d | 900 | 817 | 817 | 599 | 817 | 817 | 0, 0 | 0, 0
+f | 648 | 648 | 648 | 648 | 648 | 648 | 0, 0 | 0, 0
+reports / nodes and hints of the pruned search / nodes of the search without hints / comparisons of keys / bits of keys compared, for answers, told, both, settled, both, then settled, verdict alone
+query | client | told | answers | told | both | settled | both, then settled | verdict alone
+nothing skipped, 200 unused keys | CA19F | exhausted | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 2 / 8 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 2 / 8 / 0 / 0 / 0 | -
+nothing skipped, 200 unused keys | the copy, same keys | exhausted | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0
+nothing skipped, 200 unused keys | the sum's keys, no evidence | exhausted | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0
+nothing skipped, 200 unused keys | the sum's keys, evidence of all draws | exhausted | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0
+nothing skipped, 200 unused keys | the sum's keys, their evidence | exhausted | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0
+nothing skipped, 200 unused keys | without a package | exhausted | nodes: 1
+no budget, so nothing skipped | CA19F | exhausted | 1 / 12724 / 0 / 6320 / 1586880 | 1 / 12724 / 0 / 6320 / 1586880 | 2 / 25448 / 0 / 12640 / 3173760 | 1 / 12724 / 0 / 6320 / 1586880 | 2 / 25448 / 0 / 12640 / 3173760 | -
+no budget, so nothing skipped | the copy, same keys | exhausted | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394
+no budget, so nothing skipped | the sum's keys, no evidence | exhausted | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394
+no budget, so nothing skipped | the sum's keys, evidence of all draws | exhausted | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394
+no budget, so nothing skipped | the sum's keys, their evidence | exhausted | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394 | 1 / 12724 / 0 / 0 / 1465394
+no budget, so nothing skipped | without a package | exhausted | nodes: 11821
+refuted at once | CA19F | unknown: too little fuel | 1 / 1 / 0 / 6320 / 121480 | 1 / 1 / 0 / 9480 / 182220 | 2 / 2 / 0 / 15800 / 303700 | 1 / 1 / 11151 / 9480 / 1458020 | 3 / 3 / 11151 / 25280 / 1761720 | -
+refuted at once | the copy, same keys | unknown: too little fuel | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 11151 / 0 / 1275800 | 2 / 2 / 11151 / 0 / 1275800 | 1 / 1 / 0 / 0 / 0
+refuted at once | the sum's keys, no evidence | unknown: no evidence | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 11151 / 0 / 1275800 | 2 / 2 / 11151 / 0 / 1275800 | 1 / 1 / 0 / 0 / 0
+refuted at once | the sum's keys, evidence of all draws | unknown: too little fuel | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 11151 / 0 / 1275800 | 2 / 2 / 11151 / 0 / 1275800 | 1 / 1 / 0 / 0 / 0
+refuted at once | the sum's keys, their evidence | exhausted | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0
+refuted at once | without a package | exhausted | nodes: 11151
+fuel for the sum's keys | CA19F | unknown: too little fuel | 1 / 1254 / 0 / 40580 / 1426718 | 1 / 1254 / 0 / 46900 / 1548524 | 2 / 2508 / 0 / 87480 / 2975242 | 1 / 1254 / 10630 / 46900 / 8020765 | 3 / 3762 / 10630 / 134380 / 10996007 | -
+fuel for the sum's keys | the copy, same keys | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+fuel for the sum's keys | the sum's keys, no evidence | unknown: no evidence | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+fuel for the sum's keys | the sum's keys, evidence of all draws | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+fuel for the sum's keys | the sum's keys, their evidence | exhausted | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938
+fuel for the sum's keys | without a package | exhausted | nodes: 11821
+the same, 200 unused keys | CA19F | unknown: too little fuel | 1 / 1254 / 0 / 214910 / 13628138 | 1 / 1254 / 0 / 282250 / 19814864 | 2 / 2508 / 0 / 497160 / 33443002 | 1 / 1254 / 10630 / 282250 / 45510918 | 3 / 3762 / 10630 / 779410 / 78953920 | -
+the same, 200 unused keys | the copy, same keys | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+the same, 200 unused keys | the sum's keys, no evidence | unknown: no evidence | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+the same, 200 unused keys | the sum's keys, evidence of all draws | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+the same, 200 unused keys | the sum's keys, their evidence | exhausted | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938
+the same, 200 unused keys | without a package | exhausted | nodes: 11821
+twice the size | CA19F | unknown: too little fuel | 1 / 4504 / 0 / 225790 / 15181328 | 1 / 4504 / 0 / 245250 / 15881254 | 2 / 9008 / 0 / 471040 / 31062582 | 1 / 4504 / 74460 / 245250 / 155936107 | 3 / 13512 / 74460 / 716290 / 186998689 | -
+twice the size | the copy, same keys | unknown: too little fuel | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 74460 / 0 / 30479434 | 2 / 9008 / 74460 / 0 / 34119602 | 1 / 4504 / 0 / 0 / 3640168
+twice the size | the sum's keys, no evidence | unknown: no evidence | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 74460 / 0 / 30479434 | 2 / 9008 / 74460 / 0 / 34119602 | 1 / 4504 / 0 / 0 / 3640168
+twice the size | the sum's keys, evidence of all draws | unknown: too little fuel | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 74460 / 0 / 30479434 | 2 / 9008 / 74460 / 0 / 34119602 | 1 / 4504 / 0 / 0 / 3640168
+twice the size | the sum's keys, their evidence | exhausted | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168 | 1 / 4504 / 0 / 0 / 3640168
+twice the size | without a package | exhausted | nodes: 78841
+fuel for all draws | CA19F | exhausted | 1 / 1254 / 0 / 40580 / 1426718 | 1 / 1254 / 0 / 46900 / 6832309 | 2 / 2508 / 0 / 87480 / 8259027 | 1 / 1254 / 0 / 46900 / 6832309 | 2 / 2508 / 0 / 87480 / 8259027 | -
+fuel for all draws | the copy, same keys | exhausted | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 0 / 0 / 0 / 0 / 0
+fuel for all draws | the sum's keys, no evidence | unknown: no evidence | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10630 / 0 / 1465394 | 2 / 2508 / 10630 / 0 / 1742332 | 1 / 1254 / 0 / 0 / 276938
+fuel for all draws | the sum's keys, evidence of all draws | exhausted | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 0 / 0 / 0 / 0 / 0
+fuel for all draws | the sum's keys, their evidence | exhausted | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938
+fuel for all draws | without a package | exhausted | nodes: 11821
+one unit of fuel short | CA19F | unknown: too little fuel | 1 / 1254 / 0 / 40580 / 1426718 | 1 / 1254 / 0 / 46900 / 1548524 | 2 / 2508 / 0 / 87480 / 2975242 | 1 / 1254 / 10320 / 46900 / 7924866 | 3 / 3762 / 10320 / 134380 / 10900108 | -
+one unit of fuel short | the copy, same keys | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10320 / 0 / 1420900 | 2 / 2508 / 10320 / 0 / 1697838 | 1 / 1254 / 0 / 0 / 276938
+one unit of fuel short | the sum's keys, no evidence | unknown: no evidence | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10320 / 0 / 1420900 | 2 / 2508 / 10320 / 0 / 1697838 | 1 / 1254 / 0 / 0 / 276938
+one unit of fuel short | the sum's keys, evidence of all draws | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10320 / 0 / 1420900 | 2 / 2508 / 10320 / 0 / 1697838 | 1 / 1254 / 0 / 0 / 276938
+one unit of fuel short | the sum's keys, their evidence | unknown: too little fuel | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 0 / 0 / 276938 | 1 / 1254 / 10320 / 0 / 1420900 | 2 / 2508 / 10320 / 0 / 1697838 | 1 / 1254 / 0 / 0 / 276938
+one unit of fuel short | without a package | cut | nodes: 11737
+little fuel, cut at once | CA19F | cut | 1 / 152 / 0 / 20784 / 589747 | 1 / 152 / 0 / 20784 / 589747 | 2 / 304 / 0 / 41568 / 1179494 | 1 / 152 / 0 / 20784 / 589747 | 2 / 304 / 0 / 41568 / 1179494 | -
+little fuel, cut at once | the copy, same keys | cut | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005
+little fuel, cut at once | the sum's keys, no evidence | cut | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005
+little fuel, cut at once | the sum's keys, evidence of all draws | cut | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005
+little fuel, cut at once | the sum's keys, their evidence | cut | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005 | 1 / 152 / 0 / 0 / 16005
+little fuel, cut at once | without a package | cut | nodes: 1751
+repeated keys | CA19F | exhausted | 1 / 1027 / 0 / 107312 / 3378323 | 1 / 1027 / 0 / 177752 / 5835122 | 2 / 2054 / 0 / 285064 / 9213445 | 1 / 1027 / 0 / 177752 / 5835122 | 2 / 2054 / 0 / 285064 / 9213445 | -
+repeated keys | the copy, same keys | exhausted | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 0 / 0 / 0 / 0 / 0
+repeated keys | the sum's keys, no evidence | unknown: no evidence | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 879 / 0 / 573289 | 2 / 2054 / 879 / 0 / 879501 | 1 / 1027 / 0 / 0 / 306212
+repeated keys | the sum's keys, evidence of all draws | exhausted | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 0 / 0 / 0 / 0 / 0
+repeated keys | the sum's keys, their evidence | exhausted | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212 | 1 / 1027 / 0 / 0 / 306212
+repeated keys | without a package | exhausted | nodes: 1864
+no package | CA19F | exhausted | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 119804 / 0 / 7094998 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 119804 / 0 / 7094998 | -
+no package | the copy, same keys | exhausted | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499
+no package | the sum's keys, no evidence | exhausted | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499
+no package | the sum's keys, evidence of all draws | exhausted | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499
+no package | the sum's keys, their evidence | exhausted | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499 | 0 / 0 / 59902 / 0 / 3547499
+no package | without a package | exhausted | nodes: 59902
+small | CA19F | unknown: too little fuel | 1 / 39 / 0 / 158 / 1208 | 1 / 39 / 0 / 214 / 1418 | 2 / 78 / 0 / 372 / 2626 | 1 / 39 / 37 / 214 / 2107 | 3 / 117 / 37 / 586 / 4733 | -
+small | the copy, same keys | unknown: too little fuel | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 37 / 0 / 413 | 2 / 78 / 37 / 0 / 637 | 1 / 39 / 0 / 0 / 224
+small | the sum's keys, no evidence | unknown: no evidence | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 37 / 0 / 413 | 2 / 78 / 37 / 0 / 637 | 1 / 39 / 0 / 0 / 224
+small | the sum's keys, evidence of all draws | unknown: too little fuel | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 37 / 0 / 413 | 2 / 78 / 37 / 0 / 637 | 1 / 39 / 0 / 0 / 224
+small | the sum's keys, their evidence | exhausted | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224 | 1 / 39 / 0 / 0 / 224
+small | without a package | exhausted | nodes: 67

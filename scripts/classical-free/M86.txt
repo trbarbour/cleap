@@ -1,0 +1,2 @@
+# Step M86 (doc/TASK-LEAN-AFTER-811.md): the check of a point under a limit on its numbers, a study.
+Cleap/Bridge/M86Point.lean

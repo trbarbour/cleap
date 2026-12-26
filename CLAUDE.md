@@ -16,9 +16,9 @@ landings. Check existing owners including M82 before dispatch.
 
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
-Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-754)
-and [briefs](doc/TASK-LEAN-AFTER-754.md). Twelve new studies can start from #766.
-Six wait for named landings. Check ownership, including earlier conditional
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-811)
+and [briefs](doc/TASK-LEAN-AFTER-811.md). Fourteen new studies can start from #863.
+Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
