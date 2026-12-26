@@ -1,6 +1,35 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #928
+
+[Review](REVIEW-LEAN-AFTER-928.md) · [Twenty-two briefs](TASK-LEAN-AFTER-928.md) · [Inspected main at #920](https://github.com/trbarbour/cleap/tree/aa683e364f5bcb4fb99c9f21cb377e7c0590e88b)
+
+**Start here.** This supersedes earlier checkpoints, including [#928](https://github.com/trbarbour/cleap/pull/928), open at inspection. Keep that historical work and the concurrent Agda review. Claude integrates. All eighteen [new report heads](REVIEW-LEAN-AFTER-928.md#evidence-and-status) were pending at this cut, some in batch #970. Verify actual membership on main before using them.
+
+**Follow-up through #974.** [Batch #970](https://github.com/trbarbour/cleap/pull/970) landed at `99c108b08b`. [M97 and M104](REVIEW-LEAN-AFTER-928.md#follow-up-through-974) now have reports. Keep restart simplification conditional on adopting M76 and keep work predictions experimental. Retain #920 as the independent starting point.
+
+**Fourteen independent starts.** Prioritise M106, M107, M109, REP81, REP82 and REP85. M113–115 and REP88–92 have named prerequisites. Preserve M97, M100, M104 and REP78, including local owners. Reserve exclusive timing slots.
+
+- **Decisions.** #808, #867 and #913 landed. Preserve Curie's Principle and [M48 option A](DECISION-M48.md). M82 records approval for simplicity. Flag M103's two timing exceptions to Tim before #960 lands. Do not infer a waiver from heartbeat counts. M98's depth change is a proposal. Hold M84 for compiled use on M102's evidence.
+- **Proofs.** Separate stored-table bounds from intermediate widths. Prefer M53 as a fresh comparison for streams. Preserve original refusal diagnostics before compaction. Generated counting still needs agreement and a correct world.
+- **Orders.** On main, seven-field fixed orders need 6,396–6,440 tests. Target 6,398–6,438 after the pending proofs are joined. REP74 needs the exact REP62 completeness premise. The [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) concerns the next size and is unproved. Keep REP75's tree feedback separate from agreement-only testing. REP80's nine probes require a condition.
+
+## Standing review instructions
+
 Use this page to resume independent review of CLeaP in `trbarbour/cleap`. **Update it in every Lean review PR**, even if no new tasks are assigned. Keep the standing guidance short and replace the checkpoint as work advances. The linked reviews preserve the history.
+
+## Current checkpoint after #867
+
+[Review](REVIEW-LEAN-AFTER-867.md) · [Twenty-one briefs](TASK-LEAN-AFTER-867.md) · [Main at #926](https://github.com/trbarbour/cleap/tree/a5558f9c4fc1f028983c2952829f9404ea8a0f84)
+
+**Start here.** This checkpoint supersedes the older dispatches below, including the one in [#867](https://github.com/trbarbour/cleap/pull/867), still open at inspection. Preserve that PR's historical work, #808 on Curie's Principle, concurrent Agda pointers and M82's owner. Claude merges the review. Recheck the [twelve pending heads](REVIEW-LEAN-AFTER-867.md#evidence-and-status) and final integrated CI. #921 and #922 did not land. REP62 was still separate.
+
+**Fourteen independent starts** from #926. Prioritise M95, M96, M98, REP71, REP72 and REP75. M102–105 and REP78–80 wait on the named inputs. Use local ownership checks and exclusive timing slots.
+
+- **Authority.** [Tim approved M48 option A](DECISION-M48.md) for supplied exact integer bound tightening. Keep totality, claim permissions and existing automatic search. Binary checking of found numbers landed in #824. #913 records Tim's choice of M81 whole-reply confirmation. M84 integration and M91 numeral evidence remain trials. The manual I38 stage and eight-member queue policy have landed.
+- **Search.** Prioritise M87's missing size argument. With table checks, M92 favours common 256 for trials. Keep the extra cut bit distinct. M93 rules out unconditional first-refusal stopping. M94 permits reuse for idle updates. A method's failure is no contradiction.
+- **Semantics.** REP65 preserves symmetry via classes. REP67 still requires agreement evidence. REP69 needs a correct world even for zero waiting mass. REP66 separates agreement from tree observations. REP70's ten is among fifteen probes only.
+- **Fixed orders.** REP68 settles 1,099 at six fields and 6,396 as a lower bound at seven. Join REP61/62 and REP63 for the expected 6,397–6,440 interval. The [one-extra-tail reduction](NOTE-ONE-EXTRA-TAIL.md) leaves the empty-surplus case open. Do not assume increasing pairs there.
 
 ## Starting a fresh conversation
 
@@ -22,39 +51,20 @@ Tim sets direction and decides production adoption, public contracts, solver def
 - **Constructivity.** Read L13 and D29 in [DESIGN](DESIGN.md). Keep Lean 4.36.0. No reliance on `Classical.choice`, opening `Classical`, proof holes or new audit exceptions. Generated computation must be axiom-free up to the specified rigid boundary. Supply consumed witnesses, decisions and bounds as executable data in `Type`. Correctness proofs may use at most `propext` and `Quot.sound`, respecting stricter local limits. Check actual transitive dependencies, including helpers, instances and rigid callees.
 - **Foundations.** Tim supports removing problematic proof-dependent kernel reduction. The 4.37 well-founded recursion change raised a distinct choice dependency. A mathematical interpretation and the dependencies of the build are separate claims. Keep the pin and empty exception list. Consult [I17D review](REVIEW-I17D.md) and [I17E](reports/REPORT-I17E.md) before revisiting a port or replay checker.
 - **Semantics and representation.** Follow [ARCHITECTURE](ARCHITECTURE.md), especially §§1–6 and 9–12. Define the source meaning, client observations and allowed maps before choosing a representation. State the universal property, including uniqueness at the intended equality, when calling a conversion canonical. Use explicit executable maps and prove which observations they preserve. The [Cubical pilot](REVIEW-CA7-CU0.md) informed this separation. See also [Yoneda and observable behaviour](NOTE-YONEDA.md).
+- **[Curie's Principle](ARCHITECTURE.md#curies-principle).** Check symmetry on the whole observable answer relation. Identify any extra convention that selects one witness. Check preservation of models separately, including both signs and directions for integer bounds.
 - **Operational claims.** Distinguish valuations, values, witnesses, derivations, multiplicities and enumeration order. Preserve demand and sharing. A resource stop is inconclusive. A search heuristic may propose evidence. Check it on the original request. Do not infer completeness from successful examples or runtime sharing from equality of results.
 - **Design discipline.** Tim prefers precise sorts, explicit preconditions, the weakest sufficient assumptions and stable interfaces that limit rebuilds and proof churn. Apply these standards retrospectively. Convenience alone does not justify an exception. Reconsider earlier advice when evidence changes.
 
 ## Review checkpoint
 
-[Review after #754](REVIEW-LEAN-AFTER-754.md) · [Eighteen briefs](TASK-LEAN-AFTER-754.md) · [Inspected main at #766](https://github.com/trbarbour/cleap/tree/ebae456899639f7dd39a180768dd92b1036548c9)
+[Review after #811](REVIEW-LEAN-AFTER-811.md) · [Twenty-one briefs](TASK-LEAN-AFTER-811.md) · [Inspected main at #863](https://github.com/trbarbour/cleap/tree/01be3ec847ba15075c2f918e327ed5881e20bc81)
 
-**Tim approved M48 option A on 26 December 2026.** The existing entries authorise claims. Allow supplied derivations using exact integer bound tightening. Keep totality for value exclusions. No automatic discovery. Preserve [#809](https://github.com/trbarbour/cleap/pull/809) for the record and [#783](https://github.com/trbarbour/cleap/pull/783) for implementation. Preserve [#808](https://github.com/trbarbour/cleap/pull/808) on Curie's Principle. Check symmetry of the answer relation separately from preservation of models.
+**Fourteen independent starts** from #863. Prioritise M84, M85, M87, REP61, REP62 and REP64. Preserve M81 and M82, which have their inputs. M91–94 and REP68–70 wait for specific landings. Check the [fifteen pinned heads](REVIEW-LEAN-AFTER-811.md#evidence-and-status) against final versions, batch membership and integrated CI. Claude merges this review.
 
-**Twelve independent starts.** Prioritise M74–76 and REP53–55. Keep M68, M70, M72 and M73 with existing owners. M72 and M73 now have their inputs. M81–83 and REP58–60 require landed inputs listed in the briefs. Recheck the [pending heads](REVIEW-LEAN-AFTER-754.md#evidence-and-status), including final CI and batch membership.
-
-- Hold M65 reader adoption pending regression and observable equality checks. Measure M67's smaller case search directly. M50 supports a binary checking trial. M63 and M66 cover separate resources. Treat reconstructed hidden numbers as examples unless determined by visible inputs.
-- REP46 proves 226 tests sufficient for five fields. REP45's 397 is minimal within a narrower family. Check REP47 for four-field necessity. The [six-field candidate](NOTE-REP53.md) gives 1,099 by computation only. REP60 should check the different-environment counterexample. Waiting mass, nonempty paths and witnesses require distinct evidence.
-- Keep the integration changes in #805 and #806 with their owners. Claude merges this review. Follow current queue rules.
-
-<details>
-<summary>Historical checkpoint at #746, superseded by the decisions and assignments above</summary>
-
-
-[Lean review after #726](REVIEW-LEAN-AFTER-726.md) · [Sixteen briefs](TASK-LEAN-AFTER-726.md) · [Inspected main at #746](https://github.com/trbarbour/cleap/tree/cf83846ae29528ce7e2e739ab03a8aba67974fe8)
-
-**Twelve independent starts** from this revision. Prioritise M65, M66, M69, REP46, REP48 and REP49. Preserve outstanding owners, including M50, M56, M58 and M62. The [review table](REVIEW-LEAN-AFTER-726.md#evidence-and-status) pins eleven open reports. Check their final changes and CI before relying on them.
-
-- #739 landed REP37, M55, M53 and REP38. #746 landed REP36, REP35, M46 and M51. The earlier M63, REP44 and REP45 have their named inputs. M64 still needs M52. At inspection M48, M49 and M52 remained open. Keep REP45's original restricted five-field comparison.
-- **M65–71.** Test actual Meta reading with whole-reply equality. M47's interpreter can terminate Lean and its fallback rule failed. Keep normal limits. Bound sums before allocation, distinguish a bounded miss from impossibility, and test projection reuse and witness contracts. M57 covers one simplex step only.
-- **REP46–50.** REP43 changes the test universe. Its 18 tests for three fields and 57 for four use complete tails. Earlier minima of 23 and 84 were within narrower families. The [five-field candidate](REVIEW-LEAN-AFTER-726.md#a-candidate-that-can-be-checked-independently) has 226 tests by independent computation. REP46 must check it in Lean. Tightness for a sufficient criterion alone does not establish unrestricted minimality. REP47 owns four-field necessity. Also study patterns, different environments under repeated use and intervals for incomplete counts.
-- **Conditional work.** M72 waits for M47, M73 for M60 and M61, REP51 for REP41, REP52 for REP42. Record a fresh landed base for each.
-
-**[Tim approved M48 option A](DECISION-M48.md) on 26 December 2026.** Accept supplied derivations using exact integer bound tightening under the existing `guardsClash` and `valueClash` permissions. Keep totality for value exclusions. Automatic discovery remains deferred. Track implementation and M33 compatibility in [#783](https://github.com/trbarbour/cleap/pull/783).
-
-I43 generates the three lists at build time. Preserve the audit inputs and live integration owners. Two four-member Lean batches show feasibility. Assess throughput over a longer interval.
-
-</details>
+- **Decisions.** [Tim approved M48 A](DECISION-M48.md). #783 and #809 landed. Use exact integer bound tightening (#864). Keep totality for value exclusions and the existing claim permissions. No automatic discovery. #824 records Tim's approval to check found numbers in binary. Large public inputs are separate. Preserve #808 on Curie's Principle, #805 on manual CI and the landed #806 queue policy.
+- **Costs and evidence.** M75 proves equality and independently observes M51's repeated work. Use its single execution as baseline. Keep M72 experimental. Do not add M70's first probe twice. M68 failure reuse is conditional on the driver. M76, M77 and M83 cover different arithmetic stages. A cut may need an extra bit before division. Test fresh data before adopting any limits.
+- **Observers.** REP58 proves 57 minimal at four fields. REP53 confirms 1,099 sufficient at six and repairs the previous abdec argument. REP54 (#835) would settle necessity for all well-formed fixed orders, including 226 at five. Join the six-field bounds explicitly. The [seven-field obstruction and upper construction](NOTE-SEVEN-FIELDS.md) suggest 6,397–6,861 under that criterion. Both need Lean checks. REP60 checks the two-toss example for distinct environments.
+- **Representation.** REP57 shows why a chosen representative can break renaming symmetry. Combine REP55's last demand with REP56's finite calls before extending the language. REP59 separates exact counts from absence of a budget cut. Maintain the source and generator distinction.
 
 ## Parallel work and landing
 

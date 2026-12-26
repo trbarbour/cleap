@@ -18,7 +18,7 @@ table, in the table's order.
 `absent_none` and `check_none` are the claims: the checker of `#logic_neg_table` returns nothing for this table and this request. **That is no
 exclusion**: it says nothing about results. `reason_first` says what the way to a case tells about the displayed reason, and what it doesn't.
 
-**No command and no table reads this module.**
+No table reads this module. `#logic_neg_show` uses `sumOk` through `M81Shown` (step M81A).
 -/
 
 namespace Cleap.Bridge.M67Miss

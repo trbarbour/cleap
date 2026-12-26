@@ -1,0 +1,3 @@
+# Step REP73 (doc/TASK-LEAN-AFTER-867.md): tables with one tail too many whose extra list is no tail.
+Cleap/Bridge/REP73Absent.lean
+Cleap/Tests/REP73Shapes.lean

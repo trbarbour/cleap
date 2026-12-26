@@ -1,0 +1,3 @@
+# Step REP77 (doc/TASK-LEAN-AFTER-867.md): the world of a count and its evidence from the source, an experiment.
+Cleap/Bridge/REP77Source.lean
+Cleap/Tests/REP77Client.lean

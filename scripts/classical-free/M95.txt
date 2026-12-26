@@ -1,0 +1,4 @@
+# Step M95 (doc/TASK-LEAN-AFTER-867.md): a bound for the numbers of simplex tables by minors, an experiment.
+Cleap/Bridge/M95Bound.lean
+Cleap/Bridge/M95Minors.lean
+Cleap/Bridge/M95Reach.lean
