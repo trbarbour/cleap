@@ -1,0 +1,20 @@
+# Step M39 (doc/TASK-LEAN-AFTER-625.md): a finder before or after today's command, outside the build. `run.sh` says how to use it.
+name = "M39Measure"
+defaultTargets = ["m39"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M33Measure"
+path = "../m33"
+
+[[lean_lib]]
+name = "M39"
+roots = ["Plans"]
+
+[[lean_exe]]
+name = "m39"
+root = "Answers"
