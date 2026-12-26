@@ -1,0 +1,4 @@
+# Step REP66 (doc/TASK-LEAN-AFTER-811.md): a client that chooses its next test from what it has seen.
+Cleap/Bridge/REP66Shared.lean
+Cleap/Bridge/REP66Tester.lean
+Cleap/Tests/REP66Adaptive.lean
