@@ -61,7 +61,7 @@ One piece tosses, asks for `1`, and then for `0`. The other one asks for `0`, to
 
 ## 6. What is open
 
-**Can one of the two orders always go?** `scripts/rep86/search.py` takes 160 environments with two fields over three coins and up to 307,217 pieces for each. In no environment were both orders needed. The last order of `a` was needed only if `a` shows both values in some state after `b`, and `b` shows one value in each state after `a`. The second condition excludes the first one with the names exchanged, so both can't hold at once.
+**Can one of the two orders always go?** `scripts/rep86/search.py` takes 160 environments with two fields over three coins and up to 307,217 pieces for each. In no environment were both orders needed. The last order of `a` was needed only if two things hold: after some reading of `b` the field `a` can still show both values, and after every reading of `a` the field `b` has one value. For the last order of `b` it is the other way round, so the two can't be needed together.
 
 That is about a single state. With several states, the first missing lemma is: if the last order of `a` is needed because of one state, then the last order of `b` isn't needed because of another one. The example of section 5 shows that a proof has to look at shared coins. I didn't find an environment that needs both.
 
@@ -74,7 +74,7 @@ That is about a single state. With several states, the first missing lemma is: i
 
 ## 8. Checks and reproduction
 
-CHECKS
+On the submitted sources, all pass: `lake build --wfail` (2,735 jobs), `lake build --no-build --wfail`, `lake test` (43,257 declarations, no violations), `lake exe coverage`, `lake exe inventory`, the seven `check-*.sh` scripts, `gen-e3-company.py --check` and `value_readers.py`. The self-tests of the checks are left to CI.
 
 ```text
 lake build Cleap.Tests.REP86Last
