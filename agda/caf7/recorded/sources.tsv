@@ -1,0 +1,10 @@
+round	way	seconds	processor seconds	peak MB of all runs of Agda together	peak MB of one	runs of Agda	modules checked	checked again	digest of the interfaces
+1	one after another	288.9	288.8	2033	2034	66	66	0	fd284fa1da9a
+1	2 workers	164.4	309.8	3470	2575	66	66	0	fd284fa1da9a
+1	4 workers	160.2	312.2	3708	2575	66	66	0	fd284fa1da9a
+2	2 workers	156.1	293.7	3134	2575	66	66	0	fd284fa1da9a
+2	4 workers	144.8	298.3	3715	2574	66	66	0	fd284fa1da9a
+2	one after another	289.3	289.2	2033	2034	66	66	0	fd284fa1da9a
+3	4 workers	147.3	293.4	3708	2574	66	66	0	fd284fa1da9a
+3	one after another	294.5	294.2	2033	2034	66	66	0	fd284fa1da9a
+3	2 workers	150.3	284.6	3133	2574	66	66	0	fd284fa1da9a

@@ -1,0 +1,14 @@
+# Step CA19K. ../gate.py explains the kinds.
+driver	ca19k/Main.agda	--cubical-compatible	prints the replies of CA19K.Program, for the comparison and the counts
+driver	ca19k/Timed.agda	--cubical-compatible	times each reply of CA19K.Program inside the process
+library	ca19k/ca19k.agda-lib	name: cleap-agda-ca19k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA19K/Client.agda	--safe --cubical-compatible
+core-root	clients/CA19K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19K/More.agda	--safe --cubical-compatible
+core-root	clients/CA19K/Once.agda	--safe --cubical-compatible
+support-root	clients/CA19K/Program.agda	--safe --cubical-compatible	reads a request and gives one text for each reply, of five searches; what ca19k/run.py compares, counts and times when compiled
+core-root	clients/CA19K/Right.agda	--safe --cubical-compatible
+core-root	clients/CA19K/Same.agda	--safe --cubical-compatible
+refused	test/refused/CA19K/BoundHarmless.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19K/SameNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19K/StillWanted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

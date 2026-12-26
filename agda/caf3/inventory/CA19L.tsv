@@ -1,0 +1,14 @@
+# Step CA19L. ../gate.py explains the kinds.
+driver	ca19l/Main.agda	--cubical-compatible	CA19L.Program as a program
+library	ca19l/ca19l.agda-lib	name: cleap-agda-ca19l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA19L/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA19L/Program.agda	--safe --cubical-compatible	forces the replies while it adds them up; what ca19l/run.py measures
+core-root	clients/CA19L/Query.agda	--safe --cubical-compatible
+core-root	clients/CA19L/Record.agda	--safe --cubical-compatible
+refused	test/refused/CA19L/ChangedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19L/FailedQuestion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19L/MovedLabel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19L/NextUnchecked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19L/OldPath.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19L/OtherLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA19L/OtherStep.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

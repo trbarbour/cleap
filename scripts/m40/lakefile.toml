@@ -1,0 +1,16 @@
+# Step M40 (doc/TASK-LEAN-AFTER-625.md): searches for results on the requests of step M34, outside the build. `run.sh` says how to use it.
+name = "M40Measure"
+defaultTargets = ["m40"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m40"
+root = "Measure"

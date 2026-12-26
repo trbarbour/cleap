@@ -1,0 +1,34 @@
+not checked src/Controls.agda, because of Meaning.Narrow
+not checked src/Coverage.agda, because of Meaning.Narrow
+not checked src/Link/Alike.agda, because of Meaning.Narrow
+not checked src/Link/Caller.agda, because of Meaning.Narrow
+not checked src/Link/Component.agda, because of Meaning.Narrow
+not checked src/Link/Correct.agda, because of Meaning.Narrow
+not checked src/Link/Covers.agda, because of Meaning.Narrow
+not checked src/Link/Decided.agda, because of Meaning.Narrow
+not checked src/Link/Derive.agda, because of Meaning.Narrow
+not checked src/Link/Double.agda, because of Meaning.Narrow
+not checked src/Link/Evidence.agda, because of Meaning.Narrow
+not checked src/Link/Finds.agda, because of Meaning.Narrow
+not checked src/Link/OneWay.agda, because of Meaning.Narrow
+not checked src/Link/Places.agda, because of Meaning.Narrow
+not checked src/Link/Spine.agda, because of Meaning.Narrow
+not checked src/Link/Translate.agda, because of Meaning.Narrow
+REFUSED     src/Meaning/Narrow.agda is not accepted:
+    src/Meaning/Narrow.agda:133.11-15: error: [UnequalTerms]
+    1 != 2 of type ℕ′
+    when checking that the expression same has type 1 ≡ 2
+not checked src/Reuse.agda, because of Meaning.Narrow
+not checked src/Search/Certificate.agda, because of Meaning.Narrow
+not checked src/Search/Consumer.agda, because of Meaning.Narrow
+not checked src/Search/UpTo.agda, because of Meaning.Narrow
+not checked src/Translated.agda, because of Meaning.Narrow
+not checked src/Univalence/Enumeration.agda, because of Meaning.Narrow
+not checked src/Univalence/Searched.agda, because of Meaning.Narrow
+42 of 66 sources accepted
+agda check: src/Controls.agda is not accepted
+
+ok      the whole study with a false statement: exit 1, the same report with two and four workers
+ok      only the changed source is refused: Meaning.Narrow
+ok      check.sh fails with the same words: agda check: src/Controls.agda is not accepted
+3 of 3 as expected
