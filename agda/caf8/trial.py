@@ -32,7 +32,7 @@ sys.dont_write_bytecode = True
 import gate                             # noqa: E402
 import mutants                          # noqa: E402
 import shares                           # noqa: E402
-from mutants import BORROWS, CORE, LABELS, NUMBER, SMALL, Copy, adding, module, root, support    # noqa: E402
+from mutants import BORROWS, CORE, DROPPED, LABELS, NUMBER, SMALL, Copy, adding, module, root, support    # noqa: E402
 
 FIRST, SECOND = shares.SHARES
 
@@ -167,6 +167,7 @@ ROOTS: Final[tuple[Case, ...]] = (
     # And it may not use a builtin that it doesn't import: doc/reports/REPORT-CAF9B.md. Agda accepts it only after a
     # module that does, and the roots are imported in the order of their paths, so CA99 comes first.
     Case("a number whose type an earlier module of the same job imports", two_places({"A": NUMBER.replace("CA99.First", "CA9A.A"), "B": BORROWS.replace("CA99.Second", "CA9A.B")}, {"C": module("CA99.C")}), 1),
+    Case("the same in a private definition that nothing uses", two_places({"A": NUMBER.replace("CA99.First", "CA9A.A"), "B": DROPPED.replace("CA99.Second", "CA9A.B")}, {"C": module("CA99.C")}), 1),
     Case("a number whose type only a module of the other job imports", two_places({"A": BORROWS.replace("CA99.Second", "CA9A.A")}, {"B": NUMBER.replace("CA99.First", "CA99.B")}), 1, apart=2),
     Case("core declares primForce itself, without Agda.Builtin.Strict", adding({"Force": FORCE}, root("Force")), 1),
 )

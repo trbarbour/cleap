@@ -103,7 +103,7 @@ Option B, a finder in the command, isn't touched, as the brief asks.
 
 ## 9. Adopted (26 December 2026)
 
-**`#logic_neg_confirm` now accepts `.guards D` and `.value D`.** Tim chose option A with the present entries: `guardsClash` permits a derivation about the guards, and `valueClash` one with the equation of the requested value. An entry permits a claim, not a way to prove it. So the 71 entries of section 6 now permit more evidence than before.
+**`#logic_neg_confirm` now accepts `.guards D` and `.value D`.** What this report calls rounding is **exact integer bound tightening** in the decision, [`doc/DECISION-M48.md`](../DECISION-M48.md), and that is the name to use. Tim chose option A with the present entries: `guardsClash` permits a derivation about the guards, and `valueClash` one with the equation of the requested value. An entry permits a claim, not a way to prove it. So the 71 entries of section 6 now permit more evidence than before.
 
 What changed is `extend.patch` as it is, with documentation, tests and the audit pins of one test query. It applied to main b2cd9800 without a change.
 

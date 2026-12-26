@@ -1,0 +1,7 @@
+# Step CA24G. ../gate.py explains the kinds.
+core-root	clients/CA24G/Change.agda	--safe --cubical-compatible
+core-root	clients/CA24G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24G/Price.agda	--safe --cubical-compatible
+core-root	clients/CA24G/Runs.agda	--safe --cubical-compatible
+refused	test/refused/CA24G/FirstDear.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24G/MiddleLost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
