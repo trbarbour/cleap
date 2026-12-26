@@ -1,0 +1,25 @@
+compared: 40992 requests, each number and two past the end, by selection, with the rank back, and in the list
+queries: 8480
+  without a success: 3284
+  with halted rows beside successes: 684
+  with one result at two answers: 1595
+noticed: the selector by equal halves, at 10153 numbers
+refused: 10 malformed requests
+what one request enters: paths compared, digits, and all functions of the solver that lists completions (CA15A.Solve,
+CA13H.Enumerate); for the list its own steps and the same solver
+request | s: paths | digits | solver | l: steps | solver
+8 keys, 2 drawn, first | 1 | 7 | 0 | 1 | 21
+8 keys, 2 drawn, last | 2 | 6 | 0 | 192 | 222
+8 keys, 2 drawn, past | 2 | 0 | 0 | 193 | 222
+12 keys, 2 drawn, first | 1 | 11 | 0 | 1 | 29
+12 keys, 2 drawn, last | 2 | 10 | 0 | 3072 | 3110
+12 keys, 2 drawn, past | 2 | 0 | 0 | 3073 | 3110
+12 keys, 6 drawn, first | 1 | 11 | 0 | 1 | 29
+12 keys, 6 drawn, last | 6 | 6 | 0 | 4032 | 4170
+12 keys, 6 drawn, past | 6 | 0 | 0 | 4033 | 4170
+64 keys, 2 drawn, first | 1 | 63 | 0 | not run
+64 keys, 2 drawn, last | 2 | 62 | 0 | not run
+64 keys, 2 drawn, past | 2 | 0 | 0 | not run
+64 keys, 16 drawn, first | 1 | 63 | 0 | not run
+64 keys, 16 drawn, last | 16 | 48 | 0 | not run
+64 keys, 16 drawn, past | 16 | 0 | 0 | not run
