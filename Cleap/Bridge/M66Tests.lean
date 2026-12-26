@@ -138,6 +138,11 @@ def apart (c d : Int) : Guards := [([c, -c], 0), ([-d, d], d)]
 theorem last_sum :
     ask 8 2 (apart 16 17) = .wide ⟨.clash, 9⟩ none none ∧ (seek { bits := 9 } .nil (query 2 (apart 16 17))).1.excludes = true := by decide +kernel
 
+/-- **A guard that can't hold by itself** still goes through a last sum, of that one fact. So its constant is under the limit too: `2¹⁰⁰ ≤ 0` has 101 bits. -/
+theorem one_fact :
+    ask 101 1 [([0], (2 ^ 100 : Nat))] = .excluded ⟨[⟨.sum [(1, .row 0)], ([0], (2 ^ 100 : Nat))⟩], .line 0⟩ ∧
+    ask 100 1 [([0], (2 ^ 100 : Nat))] = .wide ⟨.clash, 101⟩ none none := by decide +kernel
+
 /-- **The three limits are apart**, on `2a ≤ 2b + 1` and `2b + 1 ≤ 2a`: a divisor was missed, a sum was refused, both, and no step was left. -/
 theorem three_limits :
     let two : Guards := [([2, -2], -1), ([-2, 2], 1)]
@@ -177,6 +182,11 @@ info: 'Cleap.Bridge.M66Width.checkWithin_sound' depends on axioms: [propext, Quo
 -/
 #guard_msgs in
 #print axioms M66Width.checkWithin_sound
+/--
+info: 'Cleap.Bridge.M66Find.sum_width' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms M66Find.sum_width
 /--
 info: 'Cleap.Bridge.M66Find.add_width' depends on axioms: [propext, Quot.sound]
 -/

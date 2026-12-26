@@ -44,12 +44,16 @@ structure Wide where
   bits : Nat
   deriving DecidableEq, Repr
 
-/-- The estimate for what `State.add` or `push` makes. One fact taken once is no sum, and where step M23 gives no row nothing is estimated. -/
+/-- The estimate for the sum that `push` makes. Where step M23 gives no row nothing is estimated. -/
+def needSum (n : Nat) (gs : List Con) (lines : List Line) (parts : List (Int × Src)) : Nat :=
+  match loads n (M23Round.find n gs lines lines.length) parts with
+  | .ok l => l.bits
+  | .error _ => 0
+
+/-- The estimate for what `State.add` makes. It takes one fact that is taken once as it is, without a sum. -/
 def need (n : Nat) (gs : List Con) (lines : List Line) : List (Int × Src) → Nat
   | [(1, _)] => 0
-  | parts => match loads n (M23Round.find n gs lines lines.length) parts with
-    | .ok l => l.bits
-    | .error _ => 0
+  | parts => needSum n gs lines parts
 
 /-- Step M30's facts, and the first sum that was refused. -/
 structure Kept where
@@ -87,7 +91,7 @@ def before (gate : Nat → Bool) (n : Nat) (gs : List Con) (limit fuel : Nat) (k
   | (.spent, fuel) => .done (some (.stopped .pivots)) k fuel
   | (.clash t r, fuel) =>
     let parts := lowest ((t.den, r.owner) :: t.parts r)
-    let w := need n gs k.st.lines parts
+    let w := needSum n gs k.st.lines parts
     if gate w then .done (some (match push n gs k.st.lines (.sum parts) with
       | some (lines, s, _) => accept n gs (pruned ⟨lines, s⟩)
       | none => .stopped (.refused none))) k fuel
@@ -151,16 +155,23 @@ def refused (lim : Limits) (n : Nat) (gs : List Con) : Option Wide :=
 
 /-! ## What the limit keeps out -/
 
-/-- **A sum under the limit has no longer number on its way**, for every sum that is made. -/
+/-- **A sum under the limit has no longer number on its way.** This is about each sum that `push` makes, also about one of a single fact. -/
+theorem sum_width {bits : Nat} {lines : List Line} {parts : List (Int × Src)} (h : needSum n gs lines parts ≤ bits)
+    {r : Row} (hr : total n (M23Round.find n gs lines lines.length) parts = .ok r) :
+    ∀ x ∈ formed n (M23Round.find n gs lines lines.length) parts, size x.natAbs ≤ bits := by
+  unfold needSum at h
+  split at h
+  · rename_i l hl; exact fun x hx => Nat.le_trans (formed_size hl x hx) h
+  · rename_i w hl; rw [loads_error.mp hl] at hr; cases hr
+
+/-- The same for `State.add`, which makes no sum of one fact that is taken once. -/
 theorem add_width {bits : Nat} {lines : List Line} {parts : List (Int × Src)} (h : need n gs lines parts ≤ bits) (hp : ∀ s, parts ≠ [(1, s)])
     {r : Row} (hr : total n (M23Round.find n gs lines lines.length) parts = .ok r) :
     ∀ x ∈ formed n (M23Round.find n gs lines lines.length) parts, size x.natAbs ≤ bits := by
   unfold need at h
   split at h
   · rename_i s; exact absurd rfl (hp s)
-  · split at h
-    · rename_i l hl; exact fun x hx => Nat.le_trans (formed_size hl x hx) h
-    · rename_i w hl; rw [loads_error.mp hl] at hr; cases hr
+  · exact sum_width h hr
 
 /-! ## Two gates -/
 
@@ -277,7 +288,7 @@ theorem rounds_same (limit : Nat) : ∀ (left fuel allow : Nat) (missed : Option
     | spent => exact ⟨hw, rfl⟩
     | clash t r =>
       dsimp only at hw ⊢
-      by_cases hc : g (need n gs k.st.lines (lowest ((t.den, r.owner) :: t.parts r))) = true
+      by_cases hc : g (needSum n gs k.st.lines (lowest ((t.den, r.owner) :: t.parts r))) = true
       · rw [ite_eq_left hc] at hw ⊢
         rw [ite_eq_left (hg _ hc)]
         exact ⟨hw, rfl⟩

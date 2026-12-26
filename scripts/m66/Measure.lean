@@ -141,14 +141,15 @@ abbrev Look := StateT All IO
 def Seen.with (s : Seen) (estimate made left table : Nat) : Seen :=
   ⟨s.count + 1, max s.estimate estimate, max s.made made, max s.left left, max s.table table, s.over.modify (min 15 (estimate - made)) (· + 1)⟩
 
-/-- Looks at a sum that the finder is about to make. One fact taken once is none. -/
+/-- Looks at a sum that the finder is about to make. `State.add` makes none of one fact that is taken once, and `push`, which makes the last one, does. -/
 def look (n : Nat) (gs : List Con) (lines : List Line) (place : M66Find.Place) (parts : List (Int × Src)) (divisor : Row → Nat) (table : Nat) : Look Unit := do
-  match parts with
-  | [(1, _)] => return
-  | _ => pure ()
+  match place, parts with
+  | .clash, _ => pure ()
+  | _, [(1, _)] => return
+  | _, _ => pure ()
   let find := M23Round.find n gs lines lines.length
   let .ok sum := total n find parts | throw (.userError "no sum")
-  let estimate := M66Find.need n gs lines parts
+  let estimate := M66Find.needSum n gs lines parts
   let made := (M66Width.formed n find parts).foldl (fun m x => max m (size x.natAbs)) 0
   unless made ≤ estimate do throw (.userError s!"estimate {estimate}, made {made}")
   let left := rowBits (if divisor sum ≤ 1 then sum else divide (divisor sum) sum)

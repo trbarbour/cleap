@@ -2,7 +2,7 @@
 
 26 December 2026 · brief: `doc/TASK-LEAN-AFTER-726.md`, M66 (PR 754) · base: main cf83846a, Lean 4.36.0 · estimate: `Cleap/Bridge/M66Width.lean` · finder: `M66Find.lean` · tests: `M66Tests.lean` · measurement: `scripts/m66` · trace: `doc/trace/M66.md`
 
-**The length of every number in a sum of rows can be bounded before any product is made, and the bound is tight: at most 4 bits too large in 791,413 sums.** With a limit of 64 bits the finder loses none of its answers on the 25,256 requests of step M46.
+**The length of every number in a sum of rows can be bounded before any product is made, and the bound is tight: at most 4 bits too large in 791,933 sums.** With a limit of 64 bits the finder loses none of its answers on the 25,256 requests of step M46.
 
 - **The bound covers products and partial sums**, not only the result (`formed_size`).
 - **Where nothing was refused, the finder is step M46's**, with the same evidence and work (`find_same`). A refusal says nothing about the rows, and the reply names the first sum that wasn't made.
@@ -50,6 +50,7 @@ For `m₁ · r₁ + … + mₖ · rₖ`, one column for each unknown and one for
 | `2¹⁰⁰⁰ · (a - b + 1)`, divided by `2¹⁰⁰⁰` | refused at 64, though the row that is left has one bit (`numerator`) |
 | A right and a wrong derivation with a multiplier of 1,001 bits | both get "too wide" at 64. At 1,001 one is accepted and the other refused with its reason (`no_verdict`) |
 | `E:669` | 2 bits are enough, and with 1 the reply names the bound of the first unknown (`e669_found`) |
+| `2¹⁰⁰ ≤ 0`, a contradiction by itself | needs 101 bits, since the last sum is made from this one fact too (`one_fact`) |
 | `16a ≤ 16b` with `17b + 17 ≤ 17a` | needs 9 bits. With 8 the refused sum is the last one, and the reply gives no outer reason (`last_sum`) |
 
 ## 3. Estimated and real lengths
@@ -62,7 +63,7 @@ How many bits the estimate was too large, for each sum that the finder makes:
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | the bound of an unknown | 1,838 | 2,412 | 1,748 | 399 | 14 | 0 |
 | a cut | 577,189 | 193,570 | 0 | 0 | 0 | 0 |
-| the last sum of a derivation | 8,996 | 4,079 | 1,069 | 99 | 0 | 0 |
+| the last sum of a derivation | 9,516 | 4,079 | 1,069 | 99 | 0 | 0 |
 
 The most bits in a request, for the bounds of unknowns:
 
@@ -77,7 +78,7 @@ The most bits in a request, for the bounds of unknowns:
 | `stretched` | 80, 156 | 79, 154 | 2, 6 | 94, 193 |
 
 - **The sums are long and their results short.** In `stretched` a sum of 79 bits typically leaves a row with 2. So the length of the facts says little about the work behind them.
-- **The table is usually longer than the sum.** I compared the two maxima for each request and kind of sum with a simplex table behind it, 15,905 pairs. In 271 the sum was longer, by 2 bits at most on the first four sets and by up to 36 on `stretched`.
+- **The table is usually longer than the sum.** I compared the two maxima for each request and kind of sum with a simplex table behind it, 16,425 pairs. In 271 the sum was longer, by 2 bits at most on the first four sets and by up to 36 on `stretched`.
 
 ## 4. Lost answers
 
@@ -85,10 +86,10 @@ Answers lost against step M46's finder, with the answers gained in brackets:
 
 | Bits | `m33` | `m45` | `parts` | `thousands` | `scaled` | `long` | `stretched` |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4 | 2,659 | 697 | 835 | 595 | 253 | 312 | 420 |
-| 8 | 907 (3) | 62 | 68 | 595 | 243 (1) | 311 | 414 |
-| 16 | 56 (3) | 0 | 0 | 451 (2) | 165 | 306 | 395 |
-| 32 | 0 | 0 | 0 | 131 | 13 | 263 | 355 |
+| 4 | 2,659 | 697 | 835 | 595 | 258 | 313 | 428 |
+| 8 | 907 (3) | 62 | 68 | 595 | 247 (1) | 312 | 421 |
+| 16 | 56 (3) | 0 | 0 | 451 (2) | 165 | 307 | 401 |
+| 32 | 0 | 0 | 0 | 131 | 13 | 263 | 358 |
 | **64** | **0** | **0** | **0** | **0** | **0** | **109 (1)** | **205** |
 | 128 | 0 | 0 | 0 | 0 | 0 | 1 | 34 |
 | 10⁹ | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -103,15 +104,15 @@ Microseconds of the compiled search, median of three runs for each request:
 
 | Set | Step M46: median, 99%, all together | With 64 bits: median, 99%, all together | More |
 | --- | ---: | ---: | ---: |
-| `m33` | 9, 3,051, 1.38 s | 10, 3,427, 1.58 s | 15% |
-| `m45` | 5, 228, 0.076 s | 6, 295, 0.090 s | 19% |
-| `parts` | 3, 294, 0.148 s | 4, 365, 0.180 s | 21% |
-| `thousands` | 25, 9,723, 2.44 s | 28, 11,115, 2.87 s | 18% |
-| `scaled` | 12, 10,123, 0.27 s | 14, 11,821, 0.32 s | 20% |
-| `long` | 36, 14,402, 1.20 s | 30, 16,087, 1.40 s | 17% |
-| `stretched` | 46, 13,455, 0.52 s | 37, 16,434, 0.62 s | 19% |
+| `m33` | 9, 3,034, 1.37 s | 10, 3,414, 1.57 s | 14% |
+| `m45` | 5, 230, 0.074 s | 6, 285, 0.089 s | 20% |
+| `parts` | 3, 295, 0.149 s | 4, 358, 0.177 s | 19% |
+| `thousands` | 25, 9,684, 2.42 s | 28, 11,123, 2.86 s | 18% |
+| `scaled` | 12, 10,032, 0.26 s | 14, 11,444, 0.32 s | 20% |
+| `long` | 35, 14,657, 1.19 s | 31, 16,321, 1.40 s | 17% |
+| `stretched` | 46, 13,592, 0.52 s | 37, 16,350, 0.61 s | 17% |
 
-**Nearly all of it goes to the cuts**, 770,759 of the 791,413 sums, and there a much simpler look would do. A cut adds one fact to small multiples of `0 ≤ y`, and it never makes a number longer than the fact has. This is argued, not proved (P2).
+**Nearly all of it goes to the cuts**, 770,759 of the 791,933 sums, and there a much simpler look would do. A cut adds one fact to small multiples of `0 ≤ y`, and it never makes a number longer than the fact has. This is argued, not proved (P2).
 
 ## 6. What remains unbounded
 
@@ -119,7 +120,7 @@ Microseconds of the compiled search, median of three runs for each request:
 - **The common divisor of the multipliers** (`lowest`) is taken before the estimate, on numbers of the table.
 - **Finding a length in the kernel** takes a step for each bit, so `huge` has 10,000 bits and not a million. Compiled code reads it off.
 - **The number of sums** has its own limits: rounds, facts and divisors.
-- **`add_width` is about one sum.** That every sum of a run passes the gate follows from the code, where `Kept.add` and `before` are the only places that make one. The evidence is then checked again by step M23's check, which has no limit but makes the same sums.
+- **`sum_width` and `add_width` are about one sum.** That every sum of a run passes the gate follows from the code, where `Kept.add` and `before` are the only places that make one. The evidence is then checked again by step M23's check, which has no limit but makes the same sums.
 
 ## 7. What this suggests
 
