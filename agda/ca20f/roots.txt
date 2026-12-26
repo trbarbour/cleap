@@ -1,0 +1,8 @@
+clients/CA20F/Support.agda
+clients/CA20F/Enough.agda
+clients/CA20F/Behind.agda
+clients/CA20F/Judge.agda
+clients/CA20F/Use.agda
+clients/CA20F/Right.agda
+clients/CA20F/Queries.agda
+clients/CA20F/Controls.agda

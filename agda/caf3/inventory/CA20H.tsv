@@ -1,0 +1,9 @@
+# Step CA20H. ../gate.py explains the kinds.
+driver	ca20h/Main.agda	--cubical-compatible	CA20H.Program as a program; what ca20h/run.py compares and counts
+library	ca20h/ca20h.agda-lib	name: cleap-agda-ca20h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA20H/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA20H/Program.agda	--safe --cubical-compatible	answers requests with each part of a report, before and after the repair; what ca20h/run.py compares and counts when compiled
+core-root	clients/CA20H/Same.agda	--safe --cubical-compatible
+core-root	clients/CA20H/Unfolded.agda	--safe --cubical-compatible
+refused	test/refused/CA20H/FreeVisit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20H/OpaqueBoundary.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

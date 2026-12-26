@@ -1,0 +1,2 @@
+# Step M46 (doc/TASK-LEAN-AFTER-654.md): step M30's finder with an allowance for divisors, an experiment.
+Cleap/Bridge/M46Allow.lean

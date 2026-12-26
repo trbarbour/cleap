@@ -1,0 +1,6 @@
+# Step REP37 (doc/TASK-LEAN-AFTER-654.md): assignments of a finite type whose second constructor has two bits.
+Cleap/Bridge/REP37Region.lean
+Cleap/Bridge/REP37Runtime.lean
+Cleap/Bridge/REP37Source.lean
+Cleap/Bridge/REP37World.lean
+Cleap/Tests/REP37Worlds.lean

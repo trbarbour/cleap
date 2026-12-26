@@ -1,0 +1,16 @@
+# Step M55 (doc/TASK-LEAN-AFTER-654.md): one exclusion for all remainders, on many requests, outside the build. `run.sh` says how to use it.
+name = "M55Measure"
+defaultTargets = ["m55"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m55"
+root = "Measure"

@@ -1,0 +1,4 @@
+clients/CA20L/Priced.agda
+clients/CA20L/Product.agda
+clients/CA20L/Loose.agda
+clients/CA20L/Controls.agda

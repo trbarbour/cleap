@@ -4,7 +4,7 @@ with it, and what the program does is counted (doc/reports/REPORT-CA19H.md). Run
 agda/clients/CA19H and agda/test/refused/CA19H only.
 
     nix-shell agda/toolchain.nix --run 'python3 agda/ca19h/run.py check'     everything below, against the recorded text
-    nix-shell agda/toolchain.nix --run 'python3 agda/ca19h/run.py record'    the same, but write agda/ca19h/recorded.txt
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca19h/run.py record'    the same, but write agda/ca20h/ca19h.txt
 
 The counting is GHC's own (`-fhpc`): each process writes down how often each function was entered. The Agda sources and the
 code that Agda generates are not changed for it. A call of `Kics.Runtime.search` is a node of the reference, and a call of
@@ -28,7 +28,7 @@ from types import ModuleType
 from typing import Final, NoReturn
 
 HERE: Final = Path(__file__).resolve().parents[1]
-RECORDED: Final = HERE / "ca19h" / "recorded.txt"
+RECORDED: Final = HERE / "ca20h" / "ca19h.txt"        # ca19h/recorded.txt is of the search before step CA20H's repair
 ENOUGH: Final = 10 ** 6                                  # more than any query here asks of the solver
 MALFORMED: Final = ("da 1 1 1 1", "dx 1 1 1 1 1", "xa 1 1 1 1 1", "d", "da 1 1 1 1 1 1")
 
@@ -257,6 +257,9 @@ def counted(program: Program) -> list[str]:
         # A hint is entered like a node, so the walk that `found` needs is the nodes and the hints that are looked at.
         if whole["d"].pruned != short.visits + short.hints or whole["w"].pruned != whole["d"].pruned:
             fail(f"{q}: the pruned search is entered {whole['d'].pruned} times; expected {short.visits + short.hints}")
+        # Since step CA20H's repair, settling searches no more than the direct version does.
+        if whole["s"].pruned != whole["d"].pruned or alone["s"].pruned > whole["s"].pruned:
+            fail(f"{q}: settling makes the pruned search {whole['s'].pruned} times, and {alone['s'].pruned} for the status alone")
         if whole["r"].pruned or alone["d"].pruned or alone["w"].pruned:
             fail(f"{q}: the pruned search is entered where no answer is asked for")
         lines.append(" | ".join([f"{t} {b} {c} {fuel}", seen.status(), *map(str, (len(seen.found), full, full, settling, 0, whole["d"].pruned, whole["s"].pruned,

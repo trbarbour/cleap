@@ -1,0 +1,14 @@
+# Step CA20B. ../gate.py explains the kinds.
+driver	ca20b/Main.agda	--cubical-compatible	CA20B.Program as a program
+library	ca20b/ca20b.agda-lib	name: cleap-agda-ca20b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA20B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA20B/Plans.agda	--safe --cubical-compatible
+core-root	clients/CA20B/Program.agda	--safe --cubical-compatible
+core-root	clients/CA20B/Shared.agda	--safe --cubical-compatible
+core-root	clients/CA20B/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA20B/DepthCheck.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20B/ForgottenDecision.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20B/FreeSplit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20B/SameConditions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20B/StopPerBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20B/UnpaidSolve.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
