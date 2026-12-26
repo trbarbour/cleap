@@ -1,0 +1,3 @@
+# Step M77 (doc/TASK-LEAN-AFTER-754.md): how long the numbers of a divided row and of a cut get, a study.
+Cleap/Bridge/M77Cut.lean
+Cleap/Bridge/M77Width.lean
