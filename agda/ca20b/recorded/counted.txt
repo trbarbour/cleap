@@ -1,0 +1,22 @@
+compared: 2164 requests, 10 of them with results written by hand; none differs
+case | request | engine | looks at a split | prices | calls of the solver | calls that make the plan
+a full tree | afn 8 9 | one walk | 255 | 256 | 256 | 511
+a full tree | efn 8 9 | branches | 2048 | 256 | 256 | 511
+a full tree, fuel for 4 bits | afn 8 4 | one walk | 31 | 0 | 0 | 31
+a full tree, fuel for 4 bits | efn 8 4 | branches | 2048 | 256 | 0 | 511
+a full tree, no fuel | afn 8 0 | one walk | 1 | 0 | 0 | 1
+a full tree, no fuel | efn 8 0 | branches | 2048 | 256 | 0 | 511
+a stem | amn 100 101 | one walk | 100 | 101 | 101 | 101
+a stem | emn 100 101 | branches | 5150 | 101 | 101 | 101
+a stem, fuel for 10 bits | amn 100 10 | one walk | 11 | 10 | 10 | 11
+a stem, fuel for 10 bits | emn 100 10 | branches | 5150 | 101 | 10 | 101
+a stem, the first bit decided against the rest | aml 100 101 | one walk | 1 | 1 | 1 | 1
+a stem, the first bit decided against the rest | eml 100 101 | branches | 101 | 1 | 1 | 101
+a short side, the other side skipped | all 8 0 | one walk | 1 | 1 | 1 | 0
+a short side, the other side skipped | ell 8 0 | branches | 257 | 1 | 1 | 511
+a full tree of 2^60 blocks, no fuel | afn 60 0 | one walk | 1 | 0 | 0 | 1
+a full tree of 2^60 blocks, fuel for 4 bits | afn 60 4 | one walk | 31 | 0 | 0 | 31
+a short side, 2^60 blocks skipped | all 60 0 | one walk | 1 | 1 | 1 | 0
+efn 60 0 | branches: stopped after 20 s
+efn 60 4 | branches: stopped after 20 s
+ell 60 0 | branches: stopped after 20 s
