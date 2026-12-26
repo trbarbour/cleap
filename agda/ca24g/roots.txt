@@ -1,0 +1,6 @@
+# Step CA24G: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA24G/Change.agda
+clients/CA24G/Controls.agda
+clients/CA24G/Price.agda
+clients/CA24G/Runs.agda

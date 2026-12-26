@@ -1,0 +1,20 @@
+# Step M81 (doc/TASK-LEAN-AFTER-754.md): the displayed record by a smaller equation and evidence, outside the build. `run.sh` says how to use it.
+name = "M81Measure"
+defaultTargets = ["M81"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M65Measure"
+path = "../m65"
+
+[[require]]
+name = "M67Measure"
+path = "../m67"
+
+[[lean_lib]]
+name = "M81"
+roots = ["Shown", "Factor", "Compare81", "Adopted"]

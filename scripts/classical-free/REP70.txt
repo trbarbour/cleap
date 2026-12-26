@@ -1,0 +1,6 @@
+# Step REP70 (doc/TASK-LEAN-AFTER-811.md): two fields and two environments, which tests decide.
+Cleap/Bridge/REP70Count.lean
+Cleap/Bridge/REP70Few.lean
+Cleap/Bridge/REP70Order.lean
+Cleap/Tests/REP70Reruns.lean
+Cleap/Tests/REP70Two.lean

@@ -1,0 +1,64 @@
+base: 631 open requests; the boxes alone: {'numbers': 427, 'spent': 204}
+  nodes 471621, without a number 429760; rows read: library 5108252, once 2554126, early 1914238
+  boxes: objects library 5541350, once 6012971, early 6012971; ms library 136.7, once 129.2, early 131.7
+    once: slower in 67 of 631, by more than 5% in 15, by at most 0.090 ms; slower ones together 0.7 ms, faster ones 8.2 ms
+    early: slower in 173 of 631, by more than 5% in 52, by at most 0.196 ms; slower ones together 2.9 ms, faster ones 7.9 ms
+  turns: objects library 4261307, once 4330242, early 4330242; ms library 113.2, once 110.7, early 112.5
+    once: slower in 92 of 631, by more than 5% in 26, by at most 0.463 ms; slower ones together 1.5 ms, faster ones 4.0 ms
+    early: slower in 144 of 631, by more than 5% in 35, by at most 0.470 ms; slower ones together 3.0 ms, faster ones 3.7 ms
+  choose: objects library 4266161, once 4338995, early 4338995; ms library 111.6, once 110.0, early 110.6
+    once: slower in 141 of 631, by more than 5% in 31, by at most 0.201 ms; slower ones together 1.2 ms, faster ones 2.8 ms
+    early: slower in 165 of 631, by more than 5% in 42, by at most 0.327 ms; slower ones together 1.7 ms, faster ones 2.7 ms
+steep: 1098 open requests; the boxes alone: {'numbers': 951, 'spent': 147}
+  nodes 427912, without a number 354408; rows read: library 4774428, once 2387214, early 1796956
+  boxes: objects library 5158327, once 5586239, early 5586239; ms library 192.6, once 174.4, early 186.0
+    once: slower in 72 of 1098, by more than 5% in 16, by at most 0.091 ms; slower ones together 0.4 ms, faster ones 18.7 ms
+    early: slower in 280 of 1098, by more than 5% in 95, by at most 0.231 ms; slower ones together 3.4 ms, faster ones 10.0 ms
+  turns: objects library 11907782, once 11995804, early 11995804; ms library 505.8, once 500.6, early 503.6
+    once: slower in 109 of 1098, by more than 5% in 20, by at most 0.422 ms; slower ones together 4.8 ms, faster ones 10.0 ms
+    early: slower in 259 of 1098, by more than 5% in 54, by at most 1.031 ms; slower ones together 8.7 ms, faster ones 10.9 ms
+  choose: objects library 12599685, once 12792549, early 12792549; ms library 534.6, once 522.9, early 524.9
+    once: slower in 156 of 1098, by more than 5% in 37, by at most 1.213 ms; slower ones together 5.5 ms, faster ones 17.3 ms
+    early: slower in 282 of 1098, by more than 5% in 65, by at most 0.904 ms; slower ones together 6.5 ms, faster ones 16.3 ms
+sparse: 563 open requests; the boxes alone: {'numbers': 203, 'spent': 360}
+  nodes 780149, without a number 671357; rows read: library 10144718, once 5072359, early 3619557
+  boxes: objects library 10873829, once 11653978, early 11653978; ms library 422.5, once 377.2, early 391.0
+    once: slower in 8 of 563, by more than 5% in 3, by at most 0.100 ms; slower ones together 0.2 ms, faster ones 45.5 ms
+    early: slower in 106 of 563, by more than 5% in 29, by at most 0.157 ms; slower ones together 3.8 ms, faster ones 35.4 ms
+  turns: objects library 15752675, once 15846495, early 15846495; ms library 604.1, once 595.7, early 595.4
+    once: slower in 85 of 563, by more than 5% in 10, by at most 0.501 ms; slower ones together 3.9 ms, faster ones 12.4 ms
+    early: slower in 117 of 563, by more than 5% in 20, by at most 0.353 ms; slower ones together 4.6 ms, faster ones 13.2 ms
+  choose: objects library 15466280, once 15484979, early 15484979; ms library 593.2, once 592.6, early 590.6
+    once: slower in 187 of 563, by more than 5% in 28, by at most 0.618 ms; slower ones together 6.3 ms, faster ones 6.8 ms
+    early: slower in 175 of 563, by more than 5% in 28, by at most 0.448 ms; slower ones together 5.7 ms, faster ones 8.3 ms
+equation: 384 open requests; the boxes alone: {'numbers': 372, 'spent': 10, 'ended': 2}
+  nodes 51738, without a number 41323; rows read: library 573982, once 286991, early 231805
+  boxes: objects library 614922, once 666660, early 666660; ms library 27.2, once 24.7, early 27.3
+    once: slower in 8 of 384, by more than 5% in 1, by at most 0.005 ms; slower ones together 0.0 ms, faster ones 2.5 ms
+    early: slower in 186 of 384, by more than 5% in 54, by at most 0.131 ms; slower ones together 0.6 ms, faster ones 0.6 ms
+  turns: objects library 1632199, once 1650071, early 1650071; ms library 76.2, once 74.5, early 75.8
+    once: slower in 10 of 384, by more than 5% in 1, by at most 0.058 ms; slower ones together 0.2 ms, faster ones 1.9 ms
+    early: slower in 194 of 384, by more than 5% in 35, by at most 0.104 ms; slower ones together 0.5 ms, faster ones 0.9 ms
+  choose: objects library 1094845, once 1145321, early 1145321; ms library 49.8, once 47.0, early 49.6
+    once: slower in 6 of 384, by more than 5% in 0, by at most 0.014 ms; slower ones together 0.0 ms, faster ones 2.8 ms
+    early: slower in 164 of 384, by more than 5% in 21, by at most 0.124 ms; slower ones together 0.6 ms, faster ones 0.8 ms
+held: 736 open requests; the boxes alone: {'spent': 193, 'numbers': 543}
+  nodes 478229, without a number 414860; rows read: library 5138842, once 2569421, early 1952965
+  boxes: objects library 5579435, once 6057664, early 6057664; ms library 205.7, once 185.9, early 197.1
+    once: slower in 45 of 736, by more than 5% in 13, by at most 0.162 ms; slower ones together 0.6 ms, faster ones 20.4 ms
+    early: slower in 177 of 736, by more than 5% in 55, by at most 0.274 ms; slower ones together 3.4 ms, faster ones 12.0 ms
+  turns: objects library 6392700, once 6468119, early 6468119; ms library 250.5, once 243.1, early 243.6
+    once: slower in 82 of 736, by more than 5% in 16, by at most 0.151 ms; slower ones together 1.6 ms, faster ones 9.0 ms
+    early: slower in 175 of 736, by more than 5% in 40, by at most 0.217 ms; slower ones together 2.5 ms, faster ones 9.4 ms
+  choose: objects library 6709128, once 6798269, early 6798269; ms library 249.8, once 247.9, early 252.1
+    once: slower in 151 of 736, by more than 5% in 26, by at most 2.351 ms; slower ones together 4.6 ms, faster ones 6.4 ms
+    early: slower in 190 of 736, by more than 5% in 36, by at most 2.911 ms; slower ones together 8.7 ms, faster ones 6.4 ms
+all, boxes, library: 27767863 objects, 984.8 ms
+all, boxes, once: 29977512 objects, 891.4 ms
+all, boxes, early: 29977512 objects, 933.1 ms
+all, turns, library: 39946663 objects, 1549.9 ms
+all, turns, once: 40290731 objects, 1524.6 ms
+all, turns, early: 40290731 objects, 1531.0 ms
+all, choose, library: 40136099 objects, 1539.0 ms
+all, choose, once: 40560113 objects, 1520.4 ms
+all, choose, early: 40560113 objects, 1527.7 ms

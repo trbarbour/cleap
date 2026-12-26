@@ -1,0 +1,4 @@
+clients/CA24A/Declining.agda
+clients/CA24A/Compared.agda
+clients/CA24A/Right.agda
+clients/CA24A/Controls.agda

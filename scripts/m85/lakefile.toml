@@ -1,0 +1,16 @@
+# Step M85 (doc/TASK-LEAN-AFTER-811.md): the model of a finder's work against the compiled finders, outside the build. `run.sh` says how to use it.
+name = "M85Measure"
+defaultTargets = ["m85"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m85"
+root = "Measure"
