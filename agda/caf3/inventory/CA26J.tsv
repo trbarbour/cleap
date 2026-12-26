@@ -1,0 +1,9 @@
+# Step CA26J. ../gate.py explains the kinds.
+core-root	clients/CA26J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26J/Owed.agda	--safe --cubical-compatible
+core-root	clients/CA26J/Pairs.agda	--safe --cubical-compatible
+core-root	clients/CA26J/Reached.agda	--safe --cubical-compatible
+core-root	clients/CA26J/Words.agda	--safe --cubical-compatible
+refused	test/refused/CA26J/AnswerFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26J/LargerPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26J/StatusOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
