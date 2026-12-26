@@ -1,0 +1,145 @@
+load,store,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+the only answer after 2^19 nodes,list,p,0,400.01,400.15,247.579
+the only answer after 2^19 nodes,list,c,0,445.05,445.28,260.163
+the only answer after 2^19 nodes,list,s,0,798.43,798.53,427.937
+the only answer after 2^19 nodes,compressed,p,0,565.26,565.33,452.364
+the only answer after 2^19 nodes,compressed,c,0,571.55,571.55,464.948
+the only answer after 2^19 nodes,compressed,s,0,1106.98,1107.37,837.507
+the only answer after 2^19 nodes,list,c,1,437.03,436.75,260.163
+the only answer after 2^19 nodes,list,s,1,763.78,763.46,427.937
+the only answer after 2^19 nodes,compressed,p,1,598.75,598.89,452.364
+the only answer after 2^19 nodes,compressed,c,1,578.93,579.58,464.948
+the only answer after 2^19 nodes,compressed,s,1,1137.38,1137.75,837.507
+the only answer after 2^19 nodes,list,p,1,393.76,393.56,247.579
+the only answer after 2^19 nodes,list,s,2,773.13,773.49,427.937
+the only answer after 2^19 nodes,compressed,p,2,562.69,563.19,452.364
+the only answer after 2^19 nodes,compressed,c,2,571.76,571.70,464.948
+the only answer after 2^19 nodes,compressed,s,2,1113.12,1114.05,837.507
+the only answer after 2^19 nodes,list,p,2,386.02,386.23,247.579
+the only answer after 2^19 nodes,list,c,2,441.77,441.94,260.163
+the only answer after 2^19 nodes,compressed,p,3,599.69,598.29,452.364
+the only answer after 2^19 nodes,compressed,c,3,585.56,585.85,464.948
+the only answer after 2^19 nodes,compressed,s,3,1090.86,1091.34,837.507
+the only answer after 2^19 nodes,list,p,3,394.56,394.74,247.579
+the only answer after 2^19 nodes,list,c,3,446.28,446.12,260.163
+the only answer after 2^19 nodes,list,s,3,768.25,767.89,427.937
+the only answer after 2^19 nodes,compressed,c,4,577.87,578.19,464.948
+the only answer after 2^19 nodes,compressed,s,4,1098.00,1098.33,837.507
+the only answer after 2^19 nodes,list,p,4,394.28,394.35,247.579
+the only answer after 2^19 nodes,list,c,4,444.08,444.16,260.163
+the only answer after 2^19 nodes,list,s,4,761.28,761.70,427.937
+the only answer after 2^19 nodes,compressed,p,4,567.38,567.37,452.364
+the only answer after 2^19 nodes,compressed,s,5,1133.48,1134.63,837.507
+the only answer after 2^19 nodes,list,p,5,388.68,388.61,247.579
+the only answer after 2^19 nodes,list,c,5,438.83,438.67,260.163
+the only answer after 2^19 nodes,list,s,5,757.99,758.34,427.937
+the only answer after 2^19 nodes,compressed,p,5,574.71,574.63,452.364
+the only answer after 2^19 nodes,compressed,c,5,573.60,573.91,464.948
+the only answer after 2^19 nodes,list,p,6,392.03,391.79,247.579
+the only answer after 2^19 nodes,list,c,6,440.18,440.35,260.163
+the only answer after 2^19 nodes,list,s,6,780.00,780.38,427.937
+the only answer after 2^19 nodes,compressed,p,6,585.33,585.42,452.364
+the only answer after 2^19 nodes,compressed,c,6,599.72,599.77,464.948
+the only answer after 2^19 nodes,compressed,s,6,1126.84,1127.96,837.507
+the only answer after 2^19 nodes,list,c,7,458.11,458.17,260.163
+the only answer after 2^19 nodes,list,s,7,782.78,783.72,427.937
+the only answer after 2^19 nodes,compressed,p,7,574.36,574.63,452.364
+the only answer after 2^19 nodes,compressed,c,7,585.12,585.55,464.948
+the only answer after 2^19 nodes,compressed,s,7,1092.87,1093.45,837.507
+the only answer after 2^19 nodes,list,p,7,408.16,406.84,247.579
+"the same, 525 requests within 1,000",list,p,0,469.65,469.56,248.699
+"the same, 525 requests within 1,000",list,c,0,462.25,462.34,262.489
+"the same, 525 requests within 1,000",list,s,0,712.77,713.34,430.330
+"the same, 525 requests within 1,000",compressed,p,0,593.14,593.12,453.484
+"the same, 525 requests within 1,000",compressed,c,0,574.07,574.03,467.274
+"the same, 525 requests within 1,000",compressed,s,0,742.63,743.32,684.941
+"the same, 525 requests within 1,000",list,c,1,436.63,436.50,262.489
+"the same, 525 requests within 1,000",list,s,1,699.44,699.74,430.330
+"the same, 525 requests within 1,000",compressed,p,1,586.89,586.70,453.484
+"the same, 525 requests within 1,000",compressed,c,1,582.02,582.16,467.274
+"the same, 525 requests within 1,000",compressed,s,1,716.76,717.04,684.941
+"the same, 525 requests within 1,000",list,p,1,460.79,460.62,248.699
+"the same, 525 requests within 1,000",list,s,2,685.33,685.58,430.330
+"the same, 525 requests within 1,000",compressed,p,2,584.00,584.47,453.484
+"the same, 525 requests within 1,000",compressed,c,2,581.76,582.07,467.274
+"the same, 525 requests within 1,000",compressed,s,2,726.79,727.34,684.941
+"the same, 525 requests within 1,000",list,p,2,456.35,456.62,248.699
+"the same, 525 requests within 1,000",list,c,2,429.17,428.94,262.489
+"the same, 525 requests within 1,000",compressed,p,3,593.20,593.57,453.484
+"the same, 525 requests within 1,000",compressed,c,3,578.05,577.96,467.274
+"the same, 525 requests within 1,000",compressed,s,3,710.24,710.24,684.941
+"the same, 525 requests within 1,000",list,p,3,445.45,445.71,248.699
+"the same, 525 requests within 1,000",list,c,3,439.29,439.27,262.489
+"the same, 525 requests within 1,000",list,s,3,687.63,687.91,430.330
+"the same, 525 requests within 1,000",compressed,c,4,595.15,595.27,467.274
+"the same, 525 requests within 1,000",compressed,s,4,728.71,729.12,684.941
+"the same, 525 requests within 1,000",list,p,4,459.69,459.62,248.699
+"the same, 525 requests within 1,000",list,c,4,449.81,449.83,262.489
+"the same, 525 requests within 1,000",list,s,4,691.73,692.16,430.330
+"the same, 525 requests within 1,000",compressed,p,4,576.41,576.81,453.484
+"the same, 525 requests within 1,000",compressed,s,5,741.56,741.77,684.941
+"the same, 525 requests within 1,000",list,p,5,455.22,455.39,248.699
+"the same, 525 requests within 1,000",list,c,5,438.51,438.38,262.489
+"the same, 525 requests within 1,000",list,s,5,688.74,688.92,430.330
+"the same, 525 requests within 1,000",compressed,p,5,583.94,583.89,453.484
+"the same, 525 requests within 1,000",compressed,c,5,564.86,565.04,467.274
+"the same, 525 requests within 1,000",list,p,6,446.88,446.83,248.699
+"the same, 525 requests within 1,000",list,c,6,437.50,437.22,262.489
+"the same, 525 requests within 1,000",list,s,6,702.29,702.40,430.330
+"the same, 525 requests within 1,000",compressed,p,6,580.24,580.28,453.484
+"the same, 525 requests within 1,000",compressed,c,6,582.26,582.47,467.274
+"the same, 525 requests within 1,000",compressed,s,6,725.83,726.42,684.941
+"the same, 525 requests within 1,000",list,c,7,439.45,439.59,262.489
+"the same, 525 requests within 1,000",list,s,7,711.05,711.18,430.330
+"the same, 525 requests within 1,000",compressed,p,7,587.51,587.37,453.484
+"the same, 525 requests within 1,000",compressed,c,7,597.65,597.77,467.274
+"the same, 525 requests within 1,000",compressed,s,7,745.87,746.16,684.941
+"the same, 525 requests within 1,000",list,p,7,458.85,459.14,248.699
+"1,024 paths of 210 choices",list,p,0,197.06,196.95,7.186
+"1,024 paths of 210 choices",list,c,0,200.57,200.45,7.268
+"1,024 paths of 210 choices",list,s,0,393.69,393.76,8.295
+"1,024 paths of 210 choices",compressed,p,0,20.76,20.62,36.965
+"1,024 paths of 210 choices",compressed,c,0,18.89,18.29,37.047
+"1,024 paths of 210 choices",compressed,s,0,30.58,30.31,67.851
+"1,024 paths of 210 choices",list,c,1,201.90,201.73,7.268
+"1,024 paths of 210 choices",list,s,1,388.83,388.90,8.295
+"1,024 paths of 210 choices",compressed,p,1,20.64,20.14,36.965
+"1,024 paths of 210 choices",compressed,c,1,18.78,18.32,37.047
+"1,024 paths of 210 choices",compressed,s,1,30.34,29.89,67.851
+"1,024 paths of 210 choices",list,p,1,199.95,199.91,7.186
+"1,024 paths of 210 choices",list,s,2,390.50,390.49,8.295
+"1,024 paths of 210 choices",compressed,p,2,20.32,20.07,36.965
+"1,024 paths of 210 choices",compressed,c,2,18.16,17.99,37.047
+"1,024 paths of 210 choices",compressed,s,2,30.09,29.89,67.851
+"1,024 paths of 210 choices",list,p,2,199.07,198.99,7.186
+"1,024 paths of 210 choices",list,c,2,199.06,198.84,7.268
+"1,024 paths of 210 choices",compressed,p,3,21.98,21.63,36.965
+"1,024 paths of 210 choices",compressed,c,3,18.65,18.33,37.047
+"1,024 paths of 210 choices",compressed,s,3,29.95,29.87,67.851
+"1,024 paths of 210 choices",list,p,3,198.21,197.83,7.186
+"1,024 paths of 210 choices",list,c,3,199.92,199.91,7.268
+"1,024 paths of 210 choices",list,s,3,390.41,390.20,8.295
+"1,024 paths of 210 choices",compressed,c,4,20.51,20.12,37.047
+"1,024 paths of 210 choices",compressed,s,4,31.20,30.75,67.851
+"1,024 paths of 210 choices",list,p,4,196.63,196.50,7.186
+"1,024 paths of 210 choices",list,c,4,198.85,198.68,7.268
+"1,024 paths of 210 choices",list,s,4,393.93,393.54,8.295
+"1,024 paths of 210 choices",compressed,p,4,20.65,20.23,36.965
+"1,024 paths of 210 choices",compressed,s,5,30.69,30.68,67.851
+"1,024 paths of 210 choices",list,p,5,196.96,196.64,7.186
+"1,024 paths of 210 choices",list,c,5,197.86,197.92,7.268
+"1,024 paths of 210 choices",list,s,5,392.77,392.57,8.295
+"1,024 paths of 210 choices",compressed,p,5,19.97,19.34,36.965
+"1,024 paths of 210 choices",compressed,c,5,18.33,18.24,37.047
+"1,024 paths of 210 choices",list,p,6,197.64,197.17,7.186
+"1,024 paths of 210 choices",list,c,6,198.83,198.50,7.268
+"1,024 paths of 210 choices",list,s,6,390.27,390.32,8.295
+"1,024 paths of 210 choices",compressed,p,6,20.09,19.51,36.965
+"1,024 paths of 210 choices",compressed,c,6,18.83,18.41,37.047
+"1,024 paths of 210 choices",compressed,s,6,30.47,29.84,67.851
+"1,024 paths of 210 choices",list,c,7,200.55,199.98,7.268
+"1,024 paths of 210 choices",list,s,7,389.80,390.00,8.295
+"1,024 paths of 210 choices",compressed,p,7,20.81,20.19,36.965
+"1,024 paths of 210 choices",compressed,c,7,19.72,19.05,37.047
+"1,024 paths of 210 choices",compressed,s,7,31.97,31.72,67.851
+"1,024 paths of 210 choices",list,p,7,252.14,252.01,7.186
