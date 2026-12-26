@@ -5,10 +5,11 @@
     compare.py DIR controls    the same requests with each part of the proposal made wrong; DIR/controls.tsv
     compare.py DIR generated   the generated part of step M33's sample, a new process for each request and arm; DIR/generated.tsv
 
-`run.sh` sets LEAN_PATH. One process at a time."""
+`run.sh` sets LEAN_PATH. `client` and `generated` use one process at a time."""
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -64,9 +65,19 @@ def client(out: Path) -> None:
 
 
 def controls(out: Path) -> None:
-    r = lean(out, "import Compare\nimport Client\n" + "\n".join(sections("m47_spoil")) + "\n", 3600)
-    assert r.code == 0, r.out[-3000:]
-    rows = [x.split("\t", 1)[1] for x in r.out.splitlines() if x.startswith("SPOIL\t")]
+    """No times here, so four processes share the sections."""
+    made = sections("m47_spoil")
+
+    def part(i: int) -> list[str]:
+        work = out / f"controls{i}"
+        work.mkdir(exist_ok=True)
+        r = lean(work, "import Compare\nimport Client\n" + "\n".join(made[i::4]) + "\n", 3600)
+        (work / "out.txt").write_text(r.out)
+        assert r.code == 0, f"{work}/out.txt: exit {r.code}"
+        return [x.split("\t", 1)[1] for x in r.out.splitlines() if x.startswith("SPOIL\t")]
+
+    with ThreadPoolExecutor(4) as pool:
+        rows = [row for part_rows in pool.map(part, range(4)) for row in part_rows]
     assert len(rows) == 2 * 7 * 216
     (out / "controls.tsv").write_text("\n".join(rows) + "\n")
 

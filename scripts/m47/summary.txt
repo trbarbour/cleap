@@ -1,0 +1,122 @@
+client: outcomes {('today', 'shown'): 648, ('equation', 'shown'): 648, ('parts', 'shown'): 648}
+client: requests with one message in all runs: 216
+
+client: whole command, 216 requests
+  today                                             259    3,708   20,930   total   179.5 s
+  run, one equation                                 178    1,707    9,527   total    92.9 s
+  run, part by part                                 177    1,563    9,524   total    89.7 s
+  Meta, one equation (simulated)                    184    3,444   20,318   total   156.2 s
+  Meta for 75 ms, else run (simulated)              253    1,782    9,602   total   103.0 s
+  the same, always one equation (simulated)         253    1,782    9,602   total   100.9 s
+
+client: today's steps, 216 requests
+  read by Meta                                      100    1,848   11,673   total    86.1 s
+  confirm                                           164    1,698    9,257   total    93.2 s
+  of it the kernel                                  135    1,685    9,236   total    87.8 s
+
+client: steps with one equation, 216 requests
+  elaborate                                           2        3       13   total     0.4 s
+  code                                                1        1        2   total     0.2 s
+  run                                                90      156      877   total    21.8 s
+  statement                                           2        3        3   total     0.5 s
+  kernel                                             80    1,560    8,641   total    69.4 s
+
+client: today reads for under 100 ms, 107 requests
+  today                                             162      248      273   total    17.3 s
+  run, one equation                                 152      174      185   total    16.2 s
+  run, part by part                                 152      175      184   total    16.2 s
+  Meta, one equation (simulated)                    124      170      176   total    13.2 s
+  Meta for 75 ms, else run (simulated)              165      249      260   total    18.2 s
+  the same, always one equation (simulated)         124      249      260   total    16.1 s
+
+client: today reads for 100 ms to 1 s, 93 requests
+  today                                             505    1,594    2,283   total    64.6 s
+  run, one equation                                 259      767      865   total    32.3 s
+  run, part by part                                 276      747      886   total    31.8 s
+  Meta, one equation (simulated)                    382    1,401    1,635   total    51.9 s
+  Meta for 75 ms, else run (simulated)              334      842      940   total    39.3 s
+  the same, always one equation (simulated)         334      842      940   total    39.3 s
+
+client: today reads for 1 s or more, 16 requests
+  today                                           4,531   20,930   20,930   total    97.5 s
+  run, one equation                               2,048    9,527    9,527   total    44.3 s
+  run, part by part                               2,058    9,524    9,524   total    41.7 s
+  Meta, one equation (simulated)                  4,118   20,318   20,318   total    91.2 s
+  Meta for 75 ms, else run (simulated)            2,123    9,602    9,602   total    45.5 s
+  the same, always one equation (simulated)       2,123    9,602    9,602   total    45.5 s
+
+  run, one equation: median ratio 0.68, slower on 51, worst losses 103 ms, 80 ms, 74 ms, 71 ms
+
+  run, part by part: median ratio 0.67, slower on 51, worst losses 101 ms, 84 ms, 73 ms, 71 ms
+
+  Meta, one equation (simulated): median ratio 0.78, slower on 6, worst losses 519 ms, 406 ms, 95 ms, 73 ms
+
+  Meta for 75 ms, else run (simulated): median ratio 0.96, slower on 29, worst losses 87 ms, 86 ms, 82 ms, 58 ms
+
+  the same, always one equation (simulated): median ratio 0.78, slower on 30, worst losses 87 ms, 86 ms, 82 ms, 58 ms
+
+controls
+  equation  value    refused   77   {'same, shown': 139, 'refused: status': 77}
+  equation  source   refused  179   {'refused: status': 179, 'same, shown': 37}
+  equation  status   refused  216   {'refused: status': 216}
+  equation  cut      refused  216   {'refused: cuts': 216}
+  equation  detail   refused  216   {'refused: detail': 211, 'refused: something shown is missing': 5}
+  equation  leftOut  refused  216   {'refused: left out': 212, 'refused: something shown is missing': 4}
+  equation  no       refused    0   {'same, shown': 216}
+  parts     value    refused   77   {'same, shown': 139, 'refused: status': 77}
+  parts     source   refused  179   {'refused: status': 179, 'same, shown': 37}
+  parts     status   refused  216   {'refused: status': 216}
+  parts     cut      refused  216   {'refused: cuts': 216}
+  parts     detail   refused  211   {'refused: detail': 211, 'shown': 5}
+  parts     leftOut  refused  212   {'refused: left out': 212, 'shown': 4}
+  parts     no       refused    0   {'same, shown': 216}
+
+generated: 151 requests; outcomes {('none', 'shown'): 151, ('today', 'shown'): 132, ('equation', 'shown'): 151, ('today', 'depth'): 18, ('today', 'over'): 1}
+generated: today / run: {('shown', 'shown'): 132, ('depth', 'shown'): 18, ('over', 'shown'): 1}
+generated: the same message: 132 of 132
+
+generated: both show, 132 requests
+  today                                             632   40,323  103,807   total  1103.8 s
+  run, one equation                                 533   17,271   45,820   total   532.8 s
+  today: read by Meta                               304   21,547   56,719   total   567.1 s
+  today: kernel                                     306   18,703   47,060   total   532.8 s
+  run: the run                                      180    1,736    3,406   total    57.4 s
+  run: kernel                                       273   16,507   43,310   total   473.3 s
+
+generated: only the run shows, 19 requests
+  run, one equation                              32,357   78,656   78,656   total   741.3 s
+  run: the run                                    2,236    5,462    5,462   total    37.0 s
+  run: kernel                                    29,908   77,451   77,451   total   703.9 s
+  slower on 22 of 132, worst losses 579 ms, 462 ms, 377 ms, 271 ms
+  memory beyond a process without the request, today: median 61 MB, most 6,007 MB
+  memory beyond a process without the request, equation: median 74 MB, most 6,019 MB
+
+large inputs
+  value        10 #logic_neg_show  exit   0   1,009 ms  has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+  value        10 m47_show         exit   0     980 ms  has a result: 10, with a = 2 and b = 8 (checked: every guard holds there, and the result i
+  value     1,000 #logic_neg_show  exit   0   3,044 ms  has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+  value     1,000 m47_show         exit   0   1,647 ms  has a result: 1000, with a = 2 and b = 998 (checked: every guard holds there, and the resu
+  value     3,000 #logic_neg_show  exit   0   7,409 ms  has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+  value     3,000 m47_show         exit   0   3,047 ms  has a result: 3000, with a = 2 and b = 2998 (checked: every guard holds there, and the res
+  value    10,000 #logic_neg_show  exit   1   2,750 ms  error: maximum recursion depth has been reached
+  value    10,000 m47_show         exit   0   8,088 ms  has a result: 10000, with a = 2 and b = 9998 (checked: every guard holds there, and the re
+  value    30,000 #logic_neg_show  exit   1   2,878 ms  error: maximum recursion depth has been reached
+  value    30,000 m47_show         exit   1   2,883 ms  error: could not synthesize default value for parameter 'h' using tactics
+  value   100,000 #logic_neg_show  exit   1   2,876 ms  error: maximum recursion depth has been reached
+  value   100,000 m47_show         exit   1   2,873 ms  error: could not synthesize default value for parameter 'h' using tactics
+  value 1,000,000 #logic_neg_show  exit   1   2,892 ms  error: maximum recursion depth has been reached
+  value 1,000,000 m47_show         exit   1   2,893 ms  error: could not synthesize default value for parameter 'h' using tactics
+  any          10 #logic_neg_show  exit   0     983 ms  has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+  any          10 m47_show         exit   0     931 ms  has a result: 20 (a witness generated from the lower endpoints of the private intervals; c
+  any       1,000 #logic_neg_show  exit   0   2,279 ms  has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+  any       1,000 m47_show         exit   0   1,160 ms  has a result: 2000 (a witness generated from the lower endpoints of the private intervals;
+  any       3,000 #logic_neg_show  exit   0   6,190 ms  has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+  any       3,000 m47_show         exit   0   1,803 ms  has a result: 6000 (a witness generated from the lower endpoints of the private intervals;
+  any      10,000 #logic_neg_show  exit   1   2,767 ms  error: maximum recursion depth has been reached
+  any      10,000 m47_show         exit   0   4,058 ms  has a result: 20000 (a witness generated from the lower endpoints of the private intervals
+  any      30,000 #logic_neg_show  exit   1   3,335 ms  error: maximum recursion depth has been reached
+  any      30,000 m47_show         exit   0   8,250 ms  has a result: 60000 (a witness generated from the lower endpoints of the private intervals
+  any     100,000 #logic_neg_show  exit   1   2,831 ms  error: maximum recursion depth has been reached
+  any     100,000 m47_show         exit 124  50,051 ms  
+  any   1,000,000 #logic_neg_show  exit   1   2,846 ms  error: maximum recursion depth has been reached
+  any   1,000,000 m47_show         exit 134   5,887 ms  libc++abi: terminating due to uncaught exception of type lean::throwable: deep recursion w

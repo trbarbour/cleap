@@ -43,3 +43,10 @@ Recommend reading by a run if all of these hold:
 If 1 fails, the advice is no. If only 2 or 3 fails, the advice is to use it above a size that the data show. What a run can do that reduction can't, such as end the process, is reported whatever the rule says.
 
 ## Changes after this was fixed
+
+The client run came first. These changes came after it, and none of them changes a request, a limit of a comparison, or the rule.
+
+- The controls run in four processes at once, because one process would have come close to an hour. They have no times.
+- `m47_show` now gives itself the recursion depth of `#logic_neg_show`. Before, it refused an answer with a requested value of 1,000 while it was still elaborating it. No client request had come to that.
+- `Check.lean` was added: the message, the refusals with a clean retry, and the fallback, as a test.
+- Large inputs were tried (`large.sh`), each in a process with a limit of 50 s and 9 GB. They aren't part of the rule.

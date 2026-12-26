@@ -10,6 +10,7 @@ compiled program. **What the program returns is a proposal and proves nothing.**
 * `ValueReply`, `AnyReply`: everything that the command shows, as data: the round, the table's rules, the cuts, the status, its explanation, and a rule left out.
 * `Holds`: what the kernel confirms. One equation for each part, about the answer.
 * `valueReply_holds`, `anyReply_holds`: the function's own reply always holds. So a refusal means that what was run isn't what the function says.
+* `ValueHolds.says`, `AnyHolds.says`: what a confirmed status says of the request itself. A miss says only that the search found nothing.
 * `of_eq`: another proof of `Holds`, from one equation between the function's reply and the record.
 * `text`: the message, a function of the record and of the source's names.
 
@@ -253,6 +254,77 @@ theorem AnyHolds.of_eq {req : AnyRequest q.body} {rep : RunReport q.S P} {ans : 
     (h : anyReply ans = r) : AnyHolds ans r := h ▸ anyReply_holds ans
 
 end Program
+
+/-! ## What a confirmed status says of the request -/
+
+section Says
+
+open Cleap.Source (Derives Total)
+open KicsLean (Program)
+
+variable {Γ : Ctx} {a : Ty} {ck : TableChecker libXV} {q : NegQuery Γ a} {tbl : Table libXV.Root}
+  {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+  [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β] {P : Program α}
+
+/-- **What each status claims about the request itself**, without the reply. A miss says what the search did, and nothing about results. -/
+def ValueSays (ck : TableChecker libXV) (tbl : Table libXV.Root) {body : Tm Γ a} (req : Request body) : Status libXV.Cert libXV.Root → Prop
+  | .hasResult v us => v = req.v.num?.getD 0 ∧ Reaches us (Inp.env req.input) body req.v
+  | .certified c _ => libXV.root c ∈ tbl.names ∧ libXV.Adm c (Inp.env req.input) body req.v ∧ ¬ Derives (Inp.env req.input) body req.v
+  | .excluded => ¬ Derives (Inp.env req.input) body req.v ∧ ck.check tbl (Inp.env req.input) body req.v = none
+  | .excludedUnknown _ => ¬ Derives (Inp.env req.input) body req.v ∧ ck.check tbl (Inp.env req.input) body req.v = none
+  | .noRule => ∀ c, libXV.root c ∈ tbl.names → ¬ libXV.Adm c (Inp.env req.input) body req.v
+  | .noCertificate _ => ck.check tbl (Inp.env req.input) body req.v = none
+  | .unattainable | .notTotal => ¬ Inp.Total req.input
+
+def AnySays (ck : TableChecker libXV) (tbl : Table libXV.Root) {body : Tm Γ a} (req : AnyRequest body) :
+    AnyStatus libXV.Cert libXV.Root (Val a) → Prop
+  | .absent c => libXV.root c ∈ tbl.names ∧ Cleap.Bridge.AbsRules.Excl (Inp.env req.input) body
+  | .hasResult v _ => Total v ∧ Derives (Inp.env req.input) body v
+  | .noRule => ∀ c, libXV.root c ∈ tbl.names → libXV.scope c = .noResult → ¬ ∀ v, libXV.Adm c (Inp.env req.input) body v
+  | .noCertificate _ => ck.absent tbl (Inp.env req.input) body = none
+  | .unattainable | .notTotal => ¬ Inp.Total req.input
+
+/-- **A confirmed value status is true of the request**: for any answer of the command's type, however it was made. -/
+theorem ValueHolds.says {req : Request q.body} {rep : RunReport q.S P} {ans : Answer ck q tbl req β rep} {r : ValueReply}
+    (h : ValueHolds ans r) : ValueSays ck tbl req r.status := by
+  rw [← h.status]
+  cases ans.outcome with
+  | unattainable hu n => cases n <;> exact hu
+  | «at» ρ hρ hin r =>
+    show ValueSays ck tbl req r.status
+    unfold Explained.status
+    cases r.member with
+    | some m => exact ⟨rfl, m.reach⟩
+    | none =>
+      show ValueSays ck tbl req r.ruleStatus
+      obtain ⟨reply, know, _, tree, trees, _, _, _, ex, _⟩ := r
+      cases reply with
+      | certified n hv hn =>
+        obtain ⟨c, hc, _⟩ := ex
+        subst hc
+        have ⟨hr, ha⟩ := trees c rfl
+        exact ⟨hr, ha, libXV.excl ha req.obs⟩
+      | excluded hv hg =>
+        have hd : ¬ Derives (Inp.env req.input) q.body req.v := fun hd => hg ⟨req.obs, hin ▸ hd⟩
+        cases know <;> exact ⟨hd, ex.1⟩
+      | unanswered why =>
+        cases why with
+        | noRule hn => exact fun c hc ha => hn ⟨libXV.root c, hc⟩ ⟨c, rfl, hin ▸ ha⟩
+        | noCertificate => exact ex.2
+
+theorem AnyHolds.says {req : AnyRequest q.body} {rep : RunReport q.S P} {ans : AnyAnswer ck q tbl req β rep} {r : AnyReply a}
+    (h : AnyHolds ans r) : AnySays ck tbl req r.status := by
+  rw [← h.status]
+  cases ans.outcome with
+  | unattainable hu n => cases n <;> exact hu
+  | «at» ρ hρ hin r =>
+    cases r with
+    | absent A => exact ⟨A.enabled, A.excl⟩
+    | hasResult w p => exact ⟨w.total, w.mem⟩
+    | noRule hx hn => exact hn
+    | noCertificate hx hn => exact hn
+
+end Says
 
 /-! ## The message -/
 

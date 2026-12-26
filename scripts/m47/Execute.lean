@@ -275,7 +275,9 @@ def wrongParts (a lit : Expr) (isValue : Bool) : MetaM (List String) := do
   return if out.isEmpty then ["something shown is missing"] else out
 
 /-- **One request**: run, convert, confirm. The environment is left as it was, whatever happens. -/
-unsafe def execute (e : Term) (way : Way) (spoil : Spoil) : TermElabM (Result × Times × Bool) := do
+unsafe def execute (e : Term) (way : Way) (spoil : Spoil) : TermElabM (Result × Times × Bool) :=
+  -- the recursion depth that `#logic_neg_show` gives itself
+  withOptions (fun o => maxRecDepth.set o (max (maxRecDepth.get o) NegTableGen.showDepth)) do
   let env ← getEnv
   let ((a, ty, isValue), t1) ← clocked fun _ => answer e
   let ops ← NegTableGen.operandNames ty.getAppArgs
