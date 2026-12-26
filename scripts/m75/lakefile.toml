@@ -1,0 +1,25 @@
+# Step M75 (doc/TASK-LEAN-AFTER-754.md): the finder whose first half runs once, outside the build. `run.sh` says how to use it.
+name = "M75Measure"
+defaultTargets = ["m75", "m75count"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Run"
+
+[[lean_exe]]
+name = "m75"
+root = "Measure"
+
+# The same program, in which every call of step M30's finder from another module goes through `count.c`.
+[[lean_exe]]
+name = "m75count"
+root = "Count"
+moreLinkArgs = [".lake/count.o", "-Wl,--wrap=lp_KicsLean_Cleap_Bridge_M30Bound_find"]
