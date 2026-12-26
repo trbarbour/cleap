@@ -19,7 +19,7 @@ No check was changed. **Adopting this is Tim's decision**, since it changes how 
 
 ## 2. How it works
 
-1. **The plan.** [`split.py`](../../agda/caf8/split.py) takes the roots and their classes from the inventory of a commit, and deals them to two jobs. The plan names the commit, the contents of `agda/` and the base. It depends on nothing else.
+1. **The plan.** [`split.py`](../../agda/caf3/shares.py) takes the roots and their classes from the inventory of a commit, and deals them to two jobs. The plan names the commit, the contents of `agda/` and the base. It depends on nothing else.
 2. **Two jobs.** Each takes a fresh copy of the commit's files and runs the present collector, unchanged, on its own roots. Agda checks everything that they reach again. The jobs share no interface, and they never meet.
 3. **The verdict is the present gate.** `gate.py check` runs with all its rules: the inventory, the comparison with the base, both classes, the builtins, and the roots' coverage. Only its evidence comes from the two jobs instead of one run of the collector.
 
@@ -42,6 +42,8 @@ The verdict therefore looks for modules that bind a builtin. If one is known to 
 I went through the collector's own checks for others of this kind. The rest speak of one module at a time, or are made again when the two results are joined. For what Agda itself does on an import I rely on trials and on what I know of it, so this isn't a proof.
 
 ## 4. The same verdict
+
+*(The counts here are those of the experiment. Section 7 has those of the adopted form, which the linked records now show.)*
 
 **48 changed studies**, each judged by the present gate and by the split. The exit code, the findings, the reasons for no verdict and the gate's result file were the same every time.
 
@@ -83,7 +85,7 @@ The last row uses the real rule of `all green` with the verdict as one more job 
 
 - **Work done twice.** Both jobs check the modules that both need. By a clock on each module, these take 222 of 709 seconds.
 - **Memory** is the resident memory of all processes, read five times a second.
-- **The balance needs recorded times.** At first I balanced by the length of the files. One round then gave 579 and 381 seconds, because a few modules with generated proofs take far longer than their length suggests. Now the plan uses [`cost.tsv`](../../agda/caf8/cost.tsv), the time of each module in one run. A module without a time counts by its length.
+- **The balance needs recorded times.** At first I balanced by the length of the files. One round then gave 579 and 381 seconds, because a few modules with generated proofs take far longer than their length suggests. Now the plan uses [`cost.tsv`](../../agda/caf3/cost.tsv), the time of each module in one run. A module without a time counts by its length.
 - **Old times are good enough.** With the times of all studies after CA18, CA17 and so on left out, down to CA10, the longer job would need 448 to 511 seconds of module time, against 466 with all of them. So the file needs refreshing only now and then. A wrong time costs seconds and never a root.
 
 **A third job** would help less: the work that all share is a floor. I didn't try it.
@@ -105,6 +107,14 @@ The last row uses the real rule of `all green` with the verdict as one more job 
 - The check has become slower since CAF7's figures. Its 62 earlier runs had a mean of 651 seconds.
 
 ## 7. Recommendation
+
+**Tim adopted the split on 26 December, without CAF7's runner.** [`shares.py`](../../agda/caf3/shares.py) is `split.py` made simpler for that. Nobody passes a plan round: each job derives the division from its own checkout, and the verdict compares the roots that a file names with its own division. Evidence doesn't depend on the base, so only the verdict asks for one. The gate takes its evidence as a parameter. [`trial.py`](../../agda/caf8/trial.py) now tries `shares.py`, and its records are of that; the times are those of the earlier form.
+
+With the adopted form I ran everything again: all 44 mutants that `mutants.py` has now, the 12 cases of section 4, and 33 faults. There are fewer faults because there is no plan to break. All went as expected. **By hand nothing changes:** part `roots` of `agda/scripts/check.sh` is still the gate in one run, with all roots imported together.
+
+**What stays open:** one run of Agda imports all roots together. CAF9B (#765) looked in Agda's source for what that finds and two runs miss: two modules that bind the same builtin, two that declare the same primitive, and a collision of name hashes. Section 8's rule covers the first two, and the third is negligible. That is a reading of the source and no formal proof.
+
+The rest of this section is the recommendation as I made it.
 
 1. **If you want a faster Agda check, adopt the split and CAF7's runner together.** Each alone gains nothing in half of the runs.
 2. **If only one is wanted, take the split.** It gains slightly more, changes no job that checks the studies, and gives the audit room to grow. An average study adds about 9 seconds to the audit by CAF6's estimate, and a job may last 30 minutes.
