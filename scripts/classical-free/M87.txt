@@ -1,0 +1,3 @@
+# Step M87 (doc/TASK-LEAN-AFTER-811.md): the divisions of the simplex method leave no remainder, an experiment.
+Cleap/Bridge/M87Exact.lean
+Cleap/Bridge/M87Run.lean

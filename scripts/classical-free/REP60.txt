@@ -1,0 +1,4 @@
+# Step REP60 (doc/TASK-LEAN-AFTER-754.md): which tests decide with two environments.
+Cleap/Bridge/REP60Alone.lean
+Cleap/Bridge/REP60Envs.lean
+Cleap/Tests/REP60Which.lean

@@ -1,0 +1,324 @@
+RUN	0	wide:4() any	today	failed	44522505	0 0 0 0	2911298281217231305	-
+WHY	wide:4() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() any	exact	unread	44009511	1587 0 0 0 0	2911298281217231305	-
+WHY	wide:4() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() any	core	unread	40479037	1560 0 0 0 0	2911298281217231305	-
+WHY	wide:4() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() any	shown	unread	41028987	2039 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:4() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() 3	exact	unread	103297960	3493 0 0 0 0	2911298281217231305	-
+WHY	wide:4() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() 3	core	unread	80927983	3626 0 0 0 0	2911298281217231305	-
+WHY	wide:4() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() 3	shown	unread	82527134	3578 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:4() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:4() 3	today	failed	74728811	0 0 0 0	2911298281217231305	-
+WHY	wide:4() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8() 3	core	unread	21718874	3586 0 0 0 0	2911298281217231305	-
+WHY	wide:8() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8() 3	shown	unread	21382277	3290 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:8() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8() 3	today	failed	19016765	0 0 0 0	2911298281217231305	-
+WHY	wide:8() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8() 3	exact	unread	22118962	3312 0 0 0 0	2911298281217231305	-
+WHY	wide:8() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:21() 3	shown	unread	34131483	3549 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:21() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:21() 3	today	failed	29979758	0 0 0 0	2911298281217231305	-
+WHY	wide:21() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:21() 3	exact	unread	37894092	3550 0 0 0 0	2911298281217231305	-
+WHY	wide:21() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:21() 3	core	unread	33483732	3369 0 0 0 0	2911298281217231305	-
+WHY	wide:21() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50() any	today	failed	21006826	0 0 0 0	2911298281217231305	-
+WHY	wide:50() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50() any	exact	unread	26230221	1663 0 0 0 0	2911298281217231305	-
+WHY	wide:50() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50() any	core	unread	24790262	1678 0 0 0 0	2911298281217231305	-
+WHY	wide:50() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50() any	shown	unread	26717324	1695 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:50() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:94() 3	exact	unread	29836087	3865 0 0 0 0	2911298281217231305	-
+WHY	wide:94() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:94() 3	core	unread	22684177	3753 0 0 0 0	2911298281217231305	-
+WHY	wide:94() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:94() 3	shown	unread	22490276	3387 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:94() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:94() 3	today	failed	19994605	0 0 0 0	2911298281217231305	-
+WHY	wide:94() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() any	core	unread	24302974	1644 0 0 0 0	2911298281217231305	-
+WHY	wide:116() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() any	shown	unread	24129318	1848 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:116() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() any	today	failed	23095154	0 0 0 0	2911298281217231305	-
+WHY	wide:116() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() any	exact	unread	24276973	2945 0 0 0 0	2911298281217231305	-
+WHY	wide:116() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() 3	shown	unread	36529872	4362 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:116() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() 3	today	failed	33008446	0 0 0 0	2911298281217231305	-
+WHY	wide:116() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() 3	exact	unread	35689271	3392 0 0 0 0	2911298281217231305	-
+WHY	wide:116() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116() 3	core	unread	36477518	3685 0 0 0 0	2911298281217231305	-
+WHY	wide:116() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:140() 3	today	failed	37777684	0 0 0 0	2911298281217231305	-
+WHY	wide:140() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:140() 3	exact	unread	44491147	3504 0 0 0 0	2911298281217231305	-
+WHY	wide:140() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:140() 3	core	unread	43213632	3585 0 0 0 0	2911298281217231305	-
+WHY	wide:140() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:140() 3	shown	unread	42719705	3362 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:140() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:163() 3	exact	unread	23836149	4446 0 0 0 0	2911298281217231305	-
+WHY	wide:163() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:163() 3	core	unread	24434091	3309 0 0 0 0	2911298281217231305	-
+WHY	wide:163() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:163() 3	shown	unread	24030889	3381 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:163() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:163() 3	today	failed	21736750	0 0 0 0	2911298281217231305	-
+WHY	wide:163() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:202() 3	core	unread	35797508	3333 0 0 0 0	2911298281217231305	-
+WHY	wide:202() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:202() 3	shown	unread	37063958	3496 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:202() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:202() 3	today	failed	32584279	0 0 0 0	2911298281217231305	-
+WHY	wide:202() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:202() 3	exact	unread	40875935	3893 0 0 0 0	2911298281217231305	-
+WHY	wide:202() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:310() 3	shown	unread	35164557	5428 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:310() 3	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:310() 3	today	failed	31426743	0 0 0 0	2911298281217231305	-
+WHY	wide:310() 3	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:310() 3	exact	unread	32788376	3486 0 0 0 0	2911298281217231305	-
+WHY	wide:310() 3	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:310() 3	core	unread	32524169	5654 0 0 0 0	2911298281217231305	-
+WHY	wide:310() 3	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	equalities:86() 0	today	over	0		0	-
+RUN	0	equalities:86() 0	exact	over	0		0	-
+RUN	0	equalities:86() 0	core	over	0		0	-
+RUN	0	equalities:86() 0	shown	over	0		0	-
+RUN	0	wide:42-near() 5	exact	unread	44020351	4209 0 0 0 0	2911298281217231305	-
+WHY	wide:42-near() 5	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:42-near() 5	core	unread	32511003	3694 0 0 0 0	2911298281217231305	-
+WHY	wide:42-near() 5	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:42-near() 5	shown	unread	32472596	3818 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:42-near() 5	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:42-near() 5	today	failed	29101346	0 0 0 0	2911298281217231305	-
+WHY	wide:42-near() 5	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8-unk() any	core	unread	21103364	1588 0 0 0 0	2911298281217231305	-
+WHY	wide:8-unk() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8-unk() any	shown	unread	20795215	1763 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:8-unk() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8-unk() any	today	failed	18430892	0 0 0 0	2911298281217231305	-
+WHY	wide:8-unk() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:8-unk() any	exact	unread	21438837	1820 0 0 0 0	2911298281217231305	-
+WHY	wide:8-unk() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rev() any	shown	unread	24202059	2263 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:50-rev() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rev() any	today	failed	22095331	0 0 0 0	2911298281217231305	-
+WHY	wide:50-rev() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rev() any	exact	unread	24556322	1753 0 0 0 0	2911298281217231305	-
+WHY	wide:50-rev() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rev() any	core	unread	24778546	1622 0 0 0 0	2911298281217231305	-
+WHY	wide:50-rev() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rot() any	today	failed	23043678	0 0 0 0	2911298281217231305	-
+WHY	wide:50-rot() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rot() any	exact	unread	26797195	2091 0 0 0 0	2911298281217231305	-
+WHY	wide:50-rot() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rot() any	core	unread	25591024	1794 0 0 0 0	2911298281217231305	-
+WHY	wide:50-rot() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:50-rot() any	shown	unread	25212527	1625 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:50-rot() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rev() any	exact	unread	24865974	1748 0 0 0 0	2911298281217231305	-
+WHY	wide:116-rev() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rev() any	core	unread	24859028	1807 0 0 0 0	2911298281217231305	-
+WHY	wide:116-rev() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rev() any	shown	unread	24586164	1609 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:116-rev() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rev() any	today	failed	22468564	0 0 0 0	2911298281217231305	-
+WHY	wide:116-rev() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rot() any	core	unread	22620972	1760 0 0 0 0	2911298281217231305	-
+WHY	wide:116-rot() any	core	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rot() any	shown	unread	23079069	1599 0 0 0 0 0	2911298281217231305	answer
+WHY	wide:116-rot() any	shown	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rot() any	today	failed	20975406	0 0 0 0	2911298281217231305	-
+WHY	wide:116-rot() any	today	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	wide:116-rot() any	exact	unread	23096660	1867 0 0 0 0	2911298281217231305	-
+WHY	wide:116-rot() any	exact	maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information
+RUN	0	narrow:0() any	shown	shown	153574	2331 80968 29 2533 64827 0	15890663224400108462	answer
+RUN	0	narrow:0() any	today	shown	207348	61435 143645 111260 4	15890663224400108462	-
+RUN	0	narrow:0() any	exact	shown	143584	1948 72405 1049 810 65531	15890663224400108462	-
+RUN	0	narrow:0() any	core	shown	145631	1790 72590 998 1150 67218	15890663224400108462	-
+RUN	0	narrow:1() 0	today	shown	378669	151044 227057 192162 5	1255828627663611413	-
+RUN	0	narrow:1() 0	exact	shown	286760	2933 145527 1054 788 134678	1255828627663611413	-
+RUN	0	narrow:1() 0	core	shown	286124	2829 145270 1096 1223 133857	1255828627663611413	-
+RUN	0	narrow:1() 0	shown	shown	282057	2934 143441 32 2240 131177 0	1255828627663611413	answer
+RUN	0	narrow:2() 0	exact	shown	26097980	2878 13366851 877 835 12724838	2096075005017583926	-
+RUN	0	narrow:2() 0	core	shown	26621058	2734 13293569 962 1224 13320867	2096075005017583926	-
+RUN	0	narrow:2() 0	shown	shown	26525486	3343 13765975 16106 2727 12735058 0	2096075005017583926	evidence
+RUN	0	narrow:2() 0	today	shown	25944438	13319820 12624030 12597360 4	2096075005017583926	-
+RUN	0	narrow:5() any	core	shown	236355	2018 115568 1107 1220 114509	3092892619448680415	-
+RUN	0	narrow:5() any	shown	shown	230383	1753 113816 37 2315 110252 0	3092892619448680415	answer
+RUN	0	narrow:5() any	today	shown	255983	105883 149624 129477 4	3092892619448680415	-
+RUN	0	narrow:5() any	exact	shown	217971	1688 108744 993 872 104018	3092892619448680415	-
+RUN	0	narrow:6() 0	shown	shown	240089	2961 120736 27 2043 112133 0	12837451239366800286	answer
+RUN	0	narrow:6() 0	today	shown	314956	116451 197991 164711 5	12837451239366800286	-
+RUN	0	narrow:6() 0	exact	shown	255117	2993 119701 1065 781 128726	12837451239366800286	-
+RUN	0	narrow:6() 0	core	shown	247708	3060 126191 1066 1221 114336	12837451239366800286	-
+RUN	0	narrow:375() any	today	shown	747540	298975 448007 416874 5	17284699174355245701	-
+RUN	0	narrow:375() any	exact	shown	672075	1664 295883 1572 763 370431	17284699174355245701	-
+RUN	0	narrow:375() any	core	shown	662000	1644 296426 1314 1114 359876	17284699174355245701	-
+RUN	0	narrow:375() any	shown	shown	655322	1618 296266 27 2212 352959 0	17284699174355245701	answer
+RUN	0	wide:1() any	exact	shown	25842229	1670 13674054 1739 936 12162157	16201719242805548324	-
+RUN	0	wide:1() any	core	shown	28248190	2336 14114736 1494 1310 14125849	16201719242805548324	-
+RUN	0	wide:1() any	shown	shown	29116150	1588 16778962 48123 3286 12281935 0	16201719242805548324	run
+RUN	0	wide:1() any	today	shown	32755786	13334088 19420797 19378107 5	16201719242805548324	-
+RUN	0	wide:2() 3	core	shown	321276	3871 135547 1210 1333 177382	8235108729137601608	-
+RUN	0	wide:2() 3	shown	shown	290444	3979 148734 31 2332 132673 0	8235108729137601608	answer
+RUN	0	wide:2() 3	today	shown	403147	130792 271827 223988 5	8235108729137601608	-
+RUN	0	wide:2() 3	exact	shown	344380	5146 199535 1638 1367 133871	8235108729137601608	-
+RUN	0	wide:9() any	shown	shown	681595	1896 337952 30 2779 336858 0	1044050153911612526	answer
+RUN	0	wide:9() any	today	shown	697452	342339 354540 334222 4	1044050153911612526	-
+RUN	0	wide:9() any	exact	shown	670311	1886 330535 1124 832 334058	1044050153911612526	-
+RUN	0	wide:9() any	core	shown	671978	1841 322738 1001 1211 343251	1044050153911612526	-
+RUN	0	wide:22() 3	today	shown	391696	176815 214364 187530 4	7626609045715552806	-
+RUN	0	wide:22() 3	exact	shown	423974	4063 242146 1288 1303 173017	7626609045715552806	-
+RUN	0	wide:22() 3	core	shown	353586	3696 173790 963 1234 171995	7626609045715552806	-
+RUN	0	wide:22() 3	shown	shown	454183	4985 268665 40 3941 173557 0	7626609045715552806	answer
+RUN	0	wide:33() any	exact	shown	46017506	2726 22447143 1074 1175 23563115	1456124985809808896	-
+RUN	0	wide:33() any	core	shown	45381781	1842 21823498 1234 1232 23552144	1456124985809808896	-
+RUN	0	wide:33() any	shown	shown	44258164	1762 21177969 35 2395 23073609 0	1456124985809808896	answer
+RUN	0	wide:33() any	today	shown	41888681	20719956 21168224 21148111 4	1456124985809808896	-
+RUN	0	wide:58() 3	core	shown	658246	3296 333094 819 1120 318065	3019073212268835140	-
+RUN	0	wide:58() 3	shown	shown	653505	3310 326802 30 2325 318997 0	3019073212268835140	answer
+RUN	0	wide:58() 3	today	shown	670136	330065 339416 314384 4	3019073212268835140	-
+RUN	0	wide:58() 3	exact	shown	662001	3364 332093 1459 1373 321787	3019073212268835140	-
+RUN	0	wide:98() 3	shown	shown	558512	3320 279121 27 2033 271973 0	2314354779660723883	answer
+RUN	0	wide:98() 3	today	shown	597318	297115 299703 274874 4	2314354779660723883	-
+RUN	0	wide:98() 3	exact	shown	553558	3274 279199 831 787 267742	2314354779660723883	-
+RUN	0	wide:98() 3	core	shown	576029	3428 290519 1252 1519 277519	2314354779660723883	-
+RUN	0	wide:159() 3	today	shown	32141400	17573692 14567155 14539742 4	2096075005017583926	-
+RUN	0	wide:159() 3	exact	shown	37697099	3508 19812131 1086 1012 17877492	2096075005017583926	-
+RUN	0	wide:159() 3	core	shown	40266314	3936 23881411 1319 1633 16375792	2096075005017583926	-
+RUN	0	wide:159() 3	shown	shown	37028063	3341 20571342 28413 3357 16419475 0	2096075005017583926	evidence
+RUN	0	wide:237() 3	exact	shown	35866239	3254 19669015 1373 1249 16189562	2096075005017583926	-
+RUN	0	wide:237() 3	core	shown	40980948	3377 20069773 1184 1434 20903336	2096075005017583926	-
+RUN	0	wide:237() 3	shown	shown	34617287	4771 18407210 16115 2441 16183877 0	2096075005017583926	evidence
+RUN	0	wide:237() 3	today	shown	37232323	17958906 19272627 19231276 4	2096075005017583926	-
+RUN	0	wide:252() 3	core	shown	804927	3381 409552 808 1088 388408	83298683992026712	-
+RUN	0	wide:252() 3	shown	shown	810366	3274 410171 30 2605 392203 0	83298683992026712	answer
+RUN	0	wide:252() 3	today	shown	820428	416592 403296 378485 4	83298683992026712	-
+RUN	0	wide:252() 3	exact	shown	806153	3395 410308 877 759 388988	83298683992026712	-
+RUN	0	wide:276() 3	shown	shown	285134	3330 139519 62 2275 137860 0	9506331920584464078	answer
+RUN	0	wide:276() 3	today	shown	334590	144063 189983 160000 4	9506331920584464078	-
+RUN	0	wide:276() 3	exact	shown	276214	3395 139166 813 783 130370	9506331920584464078	-
+RUN	0	wide:276() 3	core	shown	276277	3424 137614 895 1047 131632	9506331920584464078	-
+RUN	0	equalities:3() any	today	shown	414923	195259 219205 200503 4	17548960269804024193	-
+RUN	0	equalities:3() any	exact	shown	378517	1677 191074 972 756 182359	17548960269804024193	-
+RUN	0	equalities:3() any	core	shown	373602	1636 188675 1037 1062 179524	17548960269804024193	-
+RUN	0	equalities:3() any	shown	shown	386371	1677 193708 27 2130 186762 0	17548960269804024193	answer
+RUN	0	equalities:4() 0	exact	shown	15494607	2962 8154147 926 886 7333884	2096075005017583926	-
+RUN	0	equalities:4() 0	core	shown	15421158	3052 8201785 1045 1197 7212200	2096075005017583926	-
+RUN	0	equalities:4() 0	shown	shown	15361596	2788 8010202 7585 2497 7336480 0	2096075005017583926	evidence
+RUN	0	equalities:4() 0	today	shown	17118022	7785465 9331911 9290473 4	2096075005017583926	-
+RUN	0	equalities:12() any	core	shown	3048698	1624 1572514 1346 1173 1470299	3847759306891951687	-
+RUN	0	equalities:12() any	shown	shown	3034940	1602 1558966 5387 2553 1464171 0	3847759306891951687	evidence
+RUN	0	equalities:12() any	today	shown	3846836	1553631 2292645 2267092 5	3847759306891951687	-
+RUN	0	equalities:12() any	exact	shown	3100653	1789 1614040 1415 822 1480772	3847759306891951687	-
+RUN	0	equalities:16() 0	shown	shown	21475280	2984 11241976 8288 2512 10217094 0	2096075005017583926	evidence
+RUN	0	equalities:16() 0	today	shown	19795929	10913742 8881623 8851628 4	2096075005017583926	-
+RUN	0	equalities:16() 0	exact	shown	21276434	2807 11325308 974 887 9944728	2096075005017583926	-
+RUN	0	equalities:16() 0	core	shown	20597451	2995 10783260 955 1203 9807243	2096075005017583926	-
+RUN	0	equalities:58() any	today	shown	23574291	11881452 11692215 11663650 5	14379171274476628154	-
+RUN	0	equalities:58() any	exact	shown	19456484	1600 10338229 1574 861 9112416	14379171274476628154	-
+RUN	0	equalities:58() any	core	shown	19410950	1815 10415664 1509 1215 8988920	14379171274476628154	-
+RUN	0	equalities:58() any	shown	shown	19502113	1733 10538075 12435 2627 8944963 0	14379171274476628154	evidence
+RUN	0	equalities:71() any	exact	shown	18818606	1588 10022758 1528 903 8790125	5076690478657061532	-
+RUN	0	equalities:71() any	core	shown	18894882	1756 10177815 1545 1304 8710773	5076690478657061532	-
+RUN	0	equalities:71() any	shown	shown	18797408	1574 9999788 11875 2624 8779182 0	5076690478657061532	evidence
+RUN	0	equalities:71() any	today	shown	21933676	9987980 11945019 11919668 5	5076690478657061532	-
+RUN	0	equalities:74() 0	core	shown	35108599	4425 20087525 1484 2005 15010212	7055466590305452511	-
+RUN	0	equalities:74() 0	shown	shown	31278839	2735 16624822 12628 2381 14634295 0	7055466590305452511	evidence
+RUN	0	equalities:74() 0	today	shown	29326565	16141043 13184999 13159654 4	7055466590305452511	-
+RUN	0	equalities:74() 0	exact	shown	33360196	2755 17935351 1680 1604 15417087	7055466590305452511	-
+RUN	0	equalities:115() 0	shown	shown	8035711	3114 4199982 41 2668 3827614 0	16136191776198393528	answer
+RUN	0	equalities:115() 0	today	shown	7616482	4112785 3503195 3477924 4	16136191776198393528	-
+RUN	0	equalities:115() 0	exact	shown	8100292	3652 4312014 1056 939 3780395	16136191776198393528	-
+RUN	0	equalities:115() 0	core	shown	7829816	2842 4134609 1066 1251 3688125	16136191776198393528	-
+RUN	0	equalities:363() 0	today	shown	13651267	7338280 6312352 6285528 4	2096075005017583926	-
+RUN	0	equalities:363() 0	exact	shown	14705628	3547 7737413 1017 911 6960631	2096075005017583926	-
+RUN	0	equalities:363() 0	core	shown	14325607	2970 7607750 1020 1305 6710665	2096075005017583926	-
+RUN	0	equalities:363() 0	shown	shown	14529583	2865 7670309 8038 2278 6844027 0	2096075005017583926	evidence
+RUN	0	narrow:0-near() any	exact	shown	141282	1606 60210 971 799 75903	16786139132756345297	-
+RUN	0	narrow:0-near() any	core	shown	123151	1655 60933 987 1091 56795	16786139132756345297	-
+RUN	0	narrow:0-near() any	shown	shown	130340	1592 66762 37 2385 57395 0	16786139132756345297	answer
+RUN	0	narrow:0-near() any	today	shown	149719	50048 99221 81343 4	16786139132756345297	-
+RUN	0	narrow:1-near() 1	core	shown	161530	3559 79344 843 1103 74663	7180406771906184847	-
+RUN	0	narrow:1-near() 1	shown	shown	163068	3076 79826 33 2138 75928 0	7180406771906184847	answer
+RUN	0	narrow:1-near() 1	today	shown	197486	79300 117675 94643 4	7180406771906184847	-
+RUN	0	narrow:1-near() 1	exact	shown	158253	2985 77392 784 766 74546	7180406771906184847	-
+RUN	0	narrow:12-near() 0	shown	shown	171662	2933 85067 28 2139 79438 0	17956833917146120218	answer
+RUN	0	narrow:12-near() 0	today	shown	198622	75339 122797 100362 4	17956833917146120218	-
+RUN	0	narrow:12-near() 0	exact	shown	172679	2972 85493 833 727 80913	17956833917146120218	-
+RUN	0	narrow:12-near() 0	core	shown	172272	2744 85172 838 1115 80588	17956833917146120218	-
+RUN	0	wide:1-near() 1	today	shown	2494538	1339961 1154038 1129417 4	3388200748157893032	-
+RUN	0	wide:1-near() 1	exact	shown	2601240	3147 1352103 1143 958 1242106	3388200748157893032	-
+RUN	0	wide:1-near() 1	core	shown	2540592	3130 1318941 816 1153 1214671	3388200748157893032	-
+RUN	0	wide:1-near() 1	shown	shown	2586113	3269 1339958 38 2397 1238073 0	3388200748157893032	answer
+RUN	0	wide:3-near() any	exact	shown	455862	1853 225903 1084 966 224281	1667489167656327025	-
+RUN	0	wide:3-near() any	core	shown	470112	1632 229387 1327 1256 234723	1667489167656327025	-
+RUN	0	wide:3-near() any	shown	shown	452158	1658 223650 28 2186 222699 0	1667489167656327025	answer
+RUN	0	wide:3-near() any	today	shown	497673	239513 257585 237926 4	1667489167656327025	-
+RUN	0	wide:12-near() any	core	shown	573506	1676 281853 980 1061 286181	11346932652840701054	-
+RUN	0	wide:12-near() any	shown	shown	580277	1761 283534 27 2176 290714 0	11346932652840701054	answer
+RUN	0	wide:12-near() any	today	shown	632300	301331 330497 309891 4	11346932652840701054	-
+RUN	0	wide:12-near() any	exact	shown	573501	1634 279850 1033 814 288481	11346932652840701054	-
+RUN	0	wide:29-near() any	shown	shown	973823	1723 481672 26 2288 486092 0	8376428851499234113	answer
+RUN	0	wide:29-near() any	today	shown	1012325	513370 498498 479144 4	8376428851499234113	-
+RUN	0	wide:29-near() any	exact	shown	970017	1761 480390 1010 856 484345	8376428851499234113	-
+RUN	0	wide:29-near() any	core	shown	963119	1732 476722 1000 1105 480772	8376428851499234113	-
+RUN	0	wide:61-near() 1	today	shown	601761	318515 282681 255022 4	11530537516569422610	-
+RUN	0	wide:61-near() 1	exact	shown	513925	3090 254415 856 823 252984	11530537516569422610	-
+RUN	0	wide:61-near() 1	core	shown	527373	3156 259963 946 1147 260357	11530537516569422610	-
+RUN	0	wide:61-near() 1	shown	shown	512588	3121 256758 35 2201 248339 0	11530537516569422610	answer
+RUN	0	wide:94-near() 5	exact	shown	554891	3674 277624 818 822 270038	16356698946094502167	-
+RUN	0	wide:94-near() 5	core	shown	565306	3837 276926 897 1192 280649	16356698946094502167	-
+RUN	0	wide:94-near() 5	shown	shown	560088	3687 275918 29 2187 276070 0	16356698946094502167	answer
+RUN	0	wide:94-near() 5	today	shown	628367	312861 314966 286952 4	16356698946094502167	-
+RUN	0	wide:116-near() 0	core	shown	637715	3163 322021 826 1184 308591	5997732791483703007	-
+RUN	0	wide:116-near() 0	shown	shown	623675	2946 316574 29 2221 299847 0	5997732791483703007	answer
+RUN	0	wide:116-near() 0	today	shown	630000	311061 318485 295708 4	5997732791483703007	-
+RUN	0	wide:116-near() 0	exact	shown	611954	2823 304153 875 831 301498	5997732791483703007	-
+RUN	0	wide:141-near() 1	shown	shown	391232	3106 195611 55 2280 188022 0	1225013341045242006	answer
+RUN	0	wide:141-near() 1	today	shown	430041	204226 225348 201403 4	1225013341045242006	-
+RUN	0	wide:141-near() 1	exact	shown	394341	3147 195704 832 739 192093	1225013341045242006	-
+RUN	0	wide:141-near() 1	core	shown	396476	3266 196511 830 1122 192884	1225013341045242006	-
+RUN	0	wide:214-near() 0	today	shown	473795	227838 245467 221521 4	661915763660759679	-
+RUN	0	wide:214-near() 0	exact	shown	427609	2992 212355 874 808 208769	661915763660759679	-
+RUN	0	wide:214-near() 0	core	shown	429665	3047 212311 857 1176 210486	661915763660759679	-
+RUN	0	wide:214-near() 0	shown	shown	439131	3054 216147 32 2169 215526 0	661915763660759679	answer
+RUN	0	wide:248-near() 2	exact	shown	578238	3498 289055 775 776 282266	493830268622767261	-
+RUN	0	wide:248-near() 2	core	shown	592305	3423 292707 965 1181 292186	493830268622767261	-
+RUN	0	wide:248-near() 2	shown	shown	580433	3221 288978 28 2055 283969 0	493830268622767261	answer
+RUN	0	wide:248-near() 2	today	shown	579956	281780 297699 273753 4	493830268622767261	-
+RUN	0	equalities:71-near() 0	core	shown	48607813	2922 21461039 993 1127 27139935	7055466590305452511	-
+RUN	0	equalities:71-near() 0	shown	shown	45527135	3087 22278037 12696 2658 23227921 0	7055466590305452511	evidence
+RUN	0	equalities:71-near() 0	today	shown	42134213	25833882 16299695 16270796 4	7055466590305452511	-
+RUN	0	equalities:71-near() 0	exact	shown	38571636	2833 20576693 1007 841 17988575	7055466590305452511	-
+RUN	0	narrow:0-rot() any	shown	shown	123492	1683 61807 21 2111 55686 0	7886726238577371482	answer
+RUN	0	narrow:0-rot() any	today	shown	148810	45023 103324 81337 4	7886726238577371482	-
+RUN	0	narrow:0-rot() any	exact	shown	119983	1716 59073 958 774 55785	7886726238577371482	-
+RUN	0	narrow:0-rot() any	core	shown	119717	1660 58381 973 1055 55886	7886726238577371482	-
+RUN	0	narrow:3-rev() any	today	shown	285945	122531 162953 144505 4	17047175814248592297	-
+RUN	0	narrow:3-rev() any	exact	shown	247989	1599 123998 997 863 118855	17047175814248592297	-
+RUN	0	narrow:3-rev() any	core	shown	270328	1631 134701 2400 1845 128006	17047175814248592297	-
+RUN	0	narrow:3-rev() any	shown	shown	254420	1545 127958 28 2244 120666 0	17047175814248592297	answer
+RUN	0	wide:1-rot() any	exact	shown	27016416	1747 14708626 1238 841 12302243	5115556886021516220	-
+RUN	0	wide:1-rot() any	core	shown	28267209	1631 14047558 1423 1218 14213639	5115556886021516220	-
+RUN	0	wide:1-rot() any	shown	shown	29267458	1538 14081150 36865 2342 15142686 0	5115556886021516220	run
+RUN	0	wide:1-rot() any	today	shown	28680244	13875626 14804062 14778327 5	5115556886021516220	-
+RUN	0	wide:42-rev() any	core	shown	761072	1654 371349 1600 1724 382932	1326359085199045413	-
+RUN	0	wide:42-rev() any	shown	shown	747112	1633 366095 30 2329 374742 0	1326359085199045413	answer
+RUN	0	wide:42-rev() any	today	shown	776867	391871 384493 365164 4	1326359085199045413	-
+RUN	0	wide:42-rev() any	exact	shown	707943	1598 347972 998 791 354950	1326359085199045413	-
