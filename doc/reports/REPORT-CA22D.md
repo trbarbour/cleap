@@ -29,7 +29,7 @@ All of it is in the verified core. Nothing was compiled or timed.
 
 Landed definitions used: CA20D's `account` and `waiting`, CA20C's `ends`, `fate`, `Covers` and `place`, CA19B's `follow`, `power` and `how-many`, CA18D's `need`.
 
-CA21H is about any tree and is not in main yet. It isn't imported here. `Priced` repeats one of its definitions, `Price`.
+CA21H is about any tree. It landed after this step was written, so it isn't imported here. `Priced` repeats one of its definitions, `Price`.
 
 ## 3. What is proved
 

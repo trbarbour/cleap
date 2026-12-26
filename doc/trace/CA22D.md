@@ -29,4 +29,4 @@ Source: `doc/TASK-AGDA-CA22.md`, CA22D (PR 753). Report `doc/reports/REPORT-CA22
 
 **The table is followed row by row with CA20C's `fate` (R4).** So the right side of `weights` knows nothing of items, prices or blocks.
 
-**`Price` is defined here again.** CA21H has the same definition, but its pull request is open. When both have landed they can be joined.
+**`Price` is defined here again.** CA21H has the same definition, but it landed after this step was written. The two can be joined later.
