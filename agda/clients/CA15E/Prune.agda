@@ -110,6 +110,14 @@ open Report public
 beside : {n : Nat} {A : Set} → Report n A → Report n A → Report n A
 beside (report xs p us a c) (report ys q ws b d) = report (xs ++ ys) (both p q) (us ++ ws) (a + b) (c + d)
 
+-- Step CA20H. A report is a record. Where `visit` is applied to the rest of the search,
+-- this Agda compiles it by writing that search once for each field, and each field that is
+-- used then searches again. `once` keeps the call whole, and is only application in a
+-- proof. No proof can see the difference, so ca20h/run.py counts it, by hand.
+private
+  once : {A B : Set} → (A → B) → A → B
+  once f x = f x
+
 visit : {n : Nat} {A : Set} → Report n A → Report n A
 visit (report xs p us a c) = report xs p us (suc a) c
 
@@ -153,7 +161,7 @@ module _ (n : Nat) (key : Var n → ID) (k : Nat) {A : Set} where
   enter  : Nat → Decisions → Known n → Problem n → Hinted n A → Report n A
   enterC : Checked n → Nat → Decisions → Hinted n A → Report n A
   prune m δ s (ret v)        = report (v ∷ []) exhausted [] 1 0
-  prune m δ s (choice i l r) = visit (pruneC (decided i δ) m δ s i l r)
+  prune m δ s (choice i l r) = once visit (pruneC (decided i δ) m δ s i l r)
   prune m δ s fail           = report [] exhausted [] 1 0
   prune m δ s (under cs h)   = enter m δ s cs h
   pruneC (just false) m       δ s i l r = prune m δ s l
