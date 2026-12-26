@@ -56,9 +56,11 @@ E3_TOOL: Final = "scripts/gen-e3-company.py"
 INVENTORY_WRITES: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAllImports.lean", "Cleap/Bridge/E5Fixtures.lean"})
 # The hand-written lists that the tools check. Only here can a trial that keeps both sides show anything.
 HAND_LISTS: Final = frozenset({"Audit/Inventory.lean", "Audit/Library.lean", "CleapTests.lean"})
-# Read from the base when the program is built: the program says that it reads its examples from the entry files and never from here.
+# In git until step I43, by which the build writes these three; a later program lists none. This one is read from the base when
+# the program is built: the program says that it reads its examples from the entry files and never from here.
 COMPILED_LIST: Final = "Audit/InventoryExamples.lean"
 BUILD_FILES: Final = ("lakefile.toml", "lake-manifest.json", "lean-toolchain")
+LISTS_PACKAGE: Final = "lists/lakefile.lean"     # since step I43
 MATERIAL: Final = ("*.lean", "Audit", "scripts/*.py", *BUILD_FILES)      # what the two tools read
 LIMIT_S: Final = 600
 
@@ -282,7 +284,7 @@ def program(repo: Repo, tree: str, base: str, cache: str) -> str:
     """The merged tree's own `inventory`, since its hand lists are compiled into it. Built apart from the tree, with the
     generated list of the base in place of the merged one, which may not even parse."""
     parts, texts = closure(repo, tree, base), repo.files(tree)
-    named = {p: b for p, b in parts.items() if p != COMPILED_LIST} | {p: texts[p] for p in BUILD_FILES if p in texts}
+    named = {p: b for p, b in parts.items() if p != COMPILED_LIST} | {p: texts[p] for p in (*BUILD_FILES, LISTS_PACKAGE) if p in texts}
     key = hashlib.sha256(json.dumps(sorted(named.items())).encode()).hexdigest()[:24]
     cache = os.path.abspath(cache)       # the program is run from another directory
     kept = os.path.join(cache, f"inventory-{key}")
@@ -295,7 +297,8 @@ def program(repo: Repo, tree: str, base: str, cache: str) -> str:
 def build(repo: Repo, tree: str, base: str, named: Mapping[str, str], kept: str, cache: str) -> None:
     with tempfile.TemporaryDirectory(prefix="i29-build-", dir=repo.scratch) as d:
         repo.extract(tree, d, *named)
-        Path(d, COMPILED_LIST).write_text(repo.text(base, COMPILED_LIST))
+        if COMPILED_LIST in repo.files(base):
+            Path(d, COMPILED_LIST).write_text(repo.text(base, COMPILED_LIST))
         r = in_time(["lake", "build", "inventory"], d, lean_env(d))
         if r.returncode != 0:
             said = [l for l in (r.stdout + r.stderr).splitlines() if "error" in l]
@@ -355,7 +358,8 @@ def ask_tools(repo: Repo, tree: str, base: str, cache: str) -> Tools:
         old = snapshot(d)
         # The company modules first: they are made from hand-written files alone, and the inventory lists them only if they exist.
         run_tool(d, sys.executable, E3_TOOL)
-        run_tool(d, exe, "--write", ".")            # its exit says again what `after` will say
+        if listed:
+            run_tool(d, exe, "--write", ".")        # its exit says again what `after` will say
         new, after = snapshot(d), complaints(d, exe)
     assert old.keys() <= new.keys(), "a tool removed a module"
     edits = []
@@ -394,8 +398,9 @@ class Report:
         merge = f"git --attr-source {integrate.EMPTY_TREE} merge-tree --write-tree --name-only {self.head} {self.base}"
         if self.verdict.kind == "CLEAN":
             return (merge,)
+        writes = not isinstance(self.facts.tools, Tools) or self.facts.tools.inventory_writes      # none since step I43
         return (merge, "# in a scratch clone, on the head:", f"git checkout -q --detach {self.head} && git merge --no-ff {self.base}",
-                "python3 scripts/gen-e3-company.py && lake exe inventory --write", "lake exe inventory && python3 scripts/gen-e3-company.py --check")
+                "python3 scripts/gen-e3-company.py" + (" && lake exe inventory --write" if writes else ""), "lake exe inventory && python3 scripts/gen-e3-company.py --check")
 
 
 def preflight(path: str, base_ref: str, head_ref: str, *, text_only: bool = False, cache: str | None = None) -> Report:

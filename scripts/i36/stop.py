@@ -28,7 +28,8 @@ import pilot  # noqa: E402
 import study  # noqa: E402
 from batch_pilot import Measured  # noqa: E402
 
-LIVE: Final = replace(pilot.STREAMS, gate=pilot.Gate.SHAREABLE, batches=live.BATCHES)
+TRIAL: Final = 10                           # batches in the pilot of 25 December
+LIVE: Final = replace(pilot.STREAMS, gate=pilot.Gate.SHAREABLE, batches=TRIAL)
 FAILING: Final = (0.0, 0.02, 0.05, 0.10)
 MINUTES: Final = (1, 3, 5)                  # of the queue's time, for each further member
 
@@ -51,7 +52,7 @@ def red_batches(done: Sequence[Measured]) -> bool:
 
 def in_force(done: Sequence[Measured]) -> bool:
     """All the pilot's rules, but for the end after ten batches."""
-    return live.ended(done) not in (None, f"all {live.BATCHES} batches are done")
+    return live.ended(done) is not None
 
 
 RULES: Final[tuple[tuple[str, Rule], ...]] = (
@@ -89,7 +90,7 @@ def replayed(d: Draw) -> Result:
     price = pilot.Price("middle", each=60.0 * d.minutes, mixed=60.0, lost=64.0, around=live.AROUND_ONE)
     outcome = pilot.replay(r, LIVE, world, price)
     done = measured(r, outcome)
-    assert len(done) <= live.BATCHES
+    assert len(done) <= TRIAL
     serial = pilot.replay(r, pilot.SERIAL, world, price)
     return Result(study.saving(0.5)(study.brief(r, serial), study.brief(r, outcome)), tuple(stopped(f, done) for _, f in RULES))
 
