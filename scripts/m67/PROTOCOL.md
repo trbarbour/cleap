@@ -30,3 +30,6 @@ a missed one. A list that is accepted stops the run.
 and no request loses more than 100 ms.
 
 **Trials before this text.** The client requests once, and every hundredth line of the three generated files once, while another measurement ran.
+
+**After the measurement.** One request, `wide:80` (any result), lost more than 100 ms. It was timed four more times, both ways, in `again.txt`. The rule was judged with the first runs.
+`shorter.patch` was tried on a copy of the project (build and tests). It wasn't timed.

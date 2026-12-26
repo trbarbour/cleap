@@ -2,7 +2,7 @@
 
 26 December 2026 · brief: `doc/TASK-LEAN-AFTER-726.md`, M67 (PR 726) · base: main cf83846a, Lean 4.36.0 · module: `Cleap/Bridge/M67Miss.lean` · tests: `Cleap/Tests/M67Tests.lean` · measurement: `scripts/m67`, with the protocol that was fixed first in `PROTOCOL.md` · trace: `doc/trace/M67.md`
 
-**In short:** two short pieces of evidence replace two searches. Whole numbers that satisfy the guards show that no sum of the guards refutes them, and one open case shows that the search by cases found no tree. The kernel then checks the whole list of failures in 160 s instead of 427 s on 29 generated requests, and in 16 s instead of 26 s on 105 client requests. All 761 wrong lists were refused. One request took 3 s longer, so my rule for a proposal isn't met in full. A simpler change saves part of it without any evidence, and I suggest that one (section 6).
+**In short:** two short pieces of evidence replace two searches. Whole numbers that satisfy the guards show that no sum of the guards refutes them, and one open case shows that the search by cases found no tree. The kernel then checks the whole list of failures in 160 s instead of 427 s on 29 generated requests, and in 16 s instead of 26 s on 105 client requests. All 761 wrong lists were refused. One request took 3 s longer, so my rule for a proposal isn't met. A simpler change saves part of it without any evidence, and I suggest that one (section 6).
 
 ## 1. The smallest evidence for two rules
 
@@ -83,17 +83,17 @@ One rule at a time, where evidence was found:
 
 - **Size:** the evidence of a whole list has 27 nodes at the median for the client requests and 443 for the generated ones. The largest has 1,843. A replay has none: its proof is one equation by computation.
 - **What is left** in the generated requests is nearly all `freeN`, run again where multipliers exist and its finder misses them. That takes up to 37 s for one request.
-- **The slower request** is `wide:80`. @AGAIN@
+- **The slower request** is `wide:80`. There `freeN` has to run again and takes 27 of the 28 s, so evidence can't help. I timed it four more times (`again.txt`). In all six pairs the evidence was slower, by 0.2 to 4.1 s, with 1.6 s as the median. The replay itself varies by 3 s. I don't know the cause: the rules timed one by one show no such difference.
 - **Not the whole reply.** A displayed reply also says how exact the search was and why it stopped. That runs the search by cases again (`settled`, `shareOf`), and no evidence here replaces it.
 
 ## 6. What I suggest
 
-My rule, fixed before the measurement: a proposal if the claim takes at most half the time on one of the two sets, **and** no request loses more than 100 ms. The generated requests pass the first part with 0.37 and the client requests don't. @SECOND@
+My rule, fixed before the measurement: a proposal if the claim takes at most half the time on one of the two sets, **and** no request loses more than 100 ms. The generated requests pass the first part with 0.37 and the client requests don't. One request, `wide:80`, fails the second part. So the rule isn't met, and I don't propose the evidence as it stands.
 
-**P1, for Tim: leave the trials out of `refute?`.** The patch is `scripts/m67/shorter.patch`. It changes one expression of the definition in `M9Cases` and three proofs that unfold it.
+**P1, for Tim: leave the trials out of `refute?`.** The patch is `scripts/m67/shorter.patch`. It changes one expression of the definition in `M9Cases` and four proofs that unfold it.
 - It returns the same tree or none for every input (`refuteOnly_eq`), so no message changes, and it needs no evidence.
 - From the times of the parts I estimate 20% less for the kernel's claim on the client requests and 14% on the generated ones. The patched project itself wasn't timed.
-- @PATCH@
+- I applied it to a copy of the whole project. The full build and all tests pass.
 - It isn't in this pull request, since the rule belongs to the public table.
 
 **P2, not yet: evidence for `freeN` in a command.** The gain is large, but only for wide systems without small multipliers. It needs a finder that runs outside the kernel (steps M47, M65), and a displayed reply would keep its other searches.
@@ -110,7 +110,7 @@ My rule, fixed before the measurement: a proposal if the claim takes at most hal
 | Proof size and kernel cost against a replay | section 5 |
 | No exclusion from a miss, no change of a table | section 2 |
 
-**Commands:** `scripts/m67/run.sh DIR`, about 45 minutes. **Raw data:** `raw.txt`, `controls.txt` and `summary.txt` in `scripts/m67`.
+**Commands:** `scripts/m67/run.sh DIR`, about 45 minutes. **Raw data:** `raw.txt`, `controls.txt`, `again.txt` and `summary.txt` in `scripts/m67`.
 
 **Not measured:** the time to find the evidence. It runs in Lean's interpreter in this harness, outside the kernel. A command would need it by reduction in `Meta` or as a program, and that is a question of its own (step M47).
 
