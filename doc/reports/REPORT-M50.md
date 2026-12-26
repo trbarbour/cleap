@@ -60,9 +60,9 @@ The value in the claim is still the source's own value, with its successors. The
 
 ## 3. Time
 
-Kernel, in milliseconds. "–" is past 8 GB of address space, which happened after about 6 s.
+Kernel, in milliseconds. The largest number of `chain` is `2m`. "–" is past 8 GB of address space, which happened after about 6 s.
 
-| `chain`: `m ≤ a ≤ b`, `2b ≤ c ≤ 2m` | `today` | `term` alone | `rows` | `numbers` |
+| `m` in `chain`: `m ≤ a ≤ b`, `2b ≤ c ≤ 2m` | `today` | `term` alone | `rows` | `numbers` |
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 29 | 23 | 28 | 23 |
 | 100 | 46 | 45 | 28 | 22 |
@@ -174,6 +174,6 @@ How large the numbers in users' requests are isn't known. The checked-in ones ar
 
 **Trusted:** Lean's kernel, with its built-in arithmetic on natural numbers, which every use of a number literal trusts already. The scripts for the times.
 
-**Run locally**, all with exit code 0: @@LOCAL@@. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
+**Run locally**, all with exit code 0: after the merge of main, `lake build --wfail` (2,361 jobs), `lake test`, `lake exe coverage`, `lake exe inventory`, the text checks `check-owner-imports`, `check-source-deps`, `check-forbidden`, `check-guard-order`, `check-classical`, `check-compat` and `check-trace`, `import-bounds.py`, `gen-e3-company.py --check`, `value_readers.py`, and `lake build --wfail` in `scripts/m50`. **Left to CI:** `scripts/test-checks.sh a`, `b`, `c` and `d`.
 
 **Open:** the cause of the steep rise after 40,000; numbers in a public input, through the whole command.
