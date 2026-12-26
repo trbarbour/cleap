@@ -42,7 +42,11 @@ I expect a converse to the sufficient order condition for the full table. At the
 | [L samples](https://github.com/trbarbour/cleap/blob/e0cb57346dc377d4a0fb8c2bd058aee4af2bd92d/agda/ca20l/recorded/samples.csv), loose 60, limit 120 | 1325.3 | 36.5 | Compute the independent right side once for full consumption |
 | Same, limit 180 | 1351.6 | 37.4 | Preserve the actual remaining budget of each caller |
 
-[CA20A][A] isolates the important combination. Index plus settlement took 4728.22 ms, direct status without the index 974.83 ms. Use the rule alone for status. Keep the reference available for weak guards and small inputs. First-answer cost is still open. There is no basis here for a universal threshold or for applying the price rule to the fee query.
+[CA20A][A] isolates the important combination. Index plus settlement took 4728.22 ms, direct status without the index 974.83 ms. Use the rule alone for status. Keep the reference available for weak guards and small inputs. First-answer cost is still open. There is no basis here for a universal threshold. The fee query needs a separate proof.
+
+[CA20M](https://github.com/trbarbour/cleap/blob/d2578faf1c04b190713e0ce10d457b10723498ce/doc/reports/REPORT-CA20M.md) appeared during review in #725 at `d2578faf`. I checked its trace, Right, Client and Status against [CA18B.Fee](../agda/clients/CA18B/Fee.agda). Accept the direct price b + c for this generated fee tree. The sum asks for both draws, their supplies are apart, bounds are known and subtraction reads through to the end. The second use of y in (y + suc y) + x is free. The Boolean test suffices inside this construction. It cannot establish separation by itself. Keep settlement when certification fails. For the partial guard 1 + x with both bounds two, target nine costs two and target one costs four because y is needed only after success. A failed certificate does not refute the formula for an individual input.
+
+M's `fee-right` ends at search of `tree-of`. The existing source and tree equations identify the generated terms but leave the all-fuel semantic certificate and the arithmetic interpretation as distinct obligations. Address both against CA18B directly. Do not extrapolate A's timing to a tree that reads y first.
 
 [CA20F][F] supplies a stronger answer than expected. Restrict the hint to the sum's support. The same support can certify a skipped subtree **because that subtree cannot reach the later draws**. The walked portion still observes its own cuts. A global shortcut using just the sum's price fails on `carried`. Retain the exact shape hypothesis, both package equations and generic settlement. Measure the price of collecting support. The reported 35,220 comparisons for 40 keys make a separate index experiment worthwhile.
 
@@ -50,9 +54,9 @@ I expect a converse to the sufficient order condition for the full table. At the
 
 [CA20L][L] supports a local product with evidence of independence. Keep the maximum price across failed paths too. With one success at cost one and failures at cost two, omitting failures gives a false exhausted status at one. A compiler should derive separation from supplies **and the keys of arguments**. Two distinct supplies can both receive the same open argument. Retain the checked fallback. At limit two the product lost even on this family. Leave the general cache closed.
 
-## Outstanding reports
+## Outstanding audit report
 
-CA20M and CAF8 were absent from the reviewed tree and no matching PR or branch was visible at inspection. Keep their [existing briefs](TASK-AGDA-CA20.md#ca20m) and owners. For M require both directions of the exhaustion test on the actual generated fee query, including rejection before the second draw. For [CAF8](TASK-AGDA-CA20.md#caf8) retain [CAF7](reports/REPORT-CAF7.md)'s recommendation to keep CI unchanged. Require exact root and role reconciliation, failure on stale or missing worker evidence, and measured end-to-end cost including duplicate work. These are review criteria only. Revisit both reports when available.
+CAF8 was absent from the reviewed tree and no matching PR or branch was visible at inspection. Keep the existing owner. For [CAF8](TASK-AGDA-CA20.md#caf8) retain [CAF7](reports/REPORT-CAF7.md)'s recommendation to keep CI unchanged. Require exact root and role reconciliation, failure on stale or missing worker evidence, and measured end-to-end cost including duplicate work. These are review criteria only. Revisit the report when available.
 
 [A]: https://github.com/trbarbour/cleap/blob/01c73d4220372634da5c9028dfe28fd154ee0732/doc/reports/REPORT-CA20A.md
 [B]: https://github.com/trbarbour/cleap/blob/9388a4a3982b2d18b3032ff7d01e279f9ca95623/doc/reports/REPORT-CA20B.md

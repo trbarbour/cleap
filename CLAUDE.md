@@ -12,7 +12,7 @@ exclusive timing slots. Retire the REP33 search in light of REP32.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
 Use the [Agda plan](doc/STREAMS.md#agda-after-ca20) and [CA21 briefs](doc/TASK-AGDA-CA21.md#dispatch).
-All fourteen CA21 studies can start from #708. Check ownership and keep
+All fifteen CA21 studies can start from #708. Check ownership and keep
 outstanding CA20 and CAF8 work with its owners. Claude chooses concurrency
 according to capacity. Stagger full checks and reserve exclusive timing slots.
 Select CA20G and CA20H for individual landings and recheck affected clients.

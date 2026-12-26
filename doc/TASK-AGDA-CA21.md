@@ -4,7 +4,7 @@
 
 ## Dispatch
 
-All fourteen studies may start independently from [#708](https://github.com/trbarbour/cleap/tree/c48309a1e6ad5744a1ea54d5d133a3edde6903cf) at `c48309a1e6ad5744a1ea54d5d133a3edde6903cf`. Read this brief separately from the worktree. Prefer A, B, C, E, F, I, K and N. Claude chooses concurrency according to capacity and local ownership. Preserve existing work, especially CA20M, CAF8 and the individual landings of CA20G and H. No study uses an open PR or another CA21 study for definitions, expected results or measurements. References below to CA20 are confined to C, E, I, J and K on that tree.
+All fifteen studies may start independently from [#708](https://github.com/trbarbour/cleap/tree/c48309a1e6ad5744a1ea54d5d133a3edde6903cf) at `c48309a1e6ad5744a1ea54d5d133a3edde6903cf`. Read this brief separately from the worktree. Prefer A, B, C, E, F, I, K, N and O. Claude chooses concurrency according to capacity and local ownership. Preserve existing work, especially CA20M, CAF8 and the individual landings of CA20G and H. No study uses an open PR or another CA21 study for definitions, expected results or measurements. References below to CA20 are confined to C, E, I, J and K on that tree.
 
 Use separate worktrees and build directories. For CA21A own only `agda/clients/CA21A/`, `agda/test/refused/CA21A/`, `agda/ca21a/`, `agda/caf3/inventory/CA21A.tsv`, `doc/reports/REPORT-CA21A.md` and `doc/trace/CA21A.md`. Substitute the assigned code throughout. No edits to shared interfaces, old studies, generator, workflows, pin or dispatch documents. Keep experimental mutations disposable. If a private study exposes a shared defect, report a reproducer and the affected clients.
 
@@ -100,3 +100,9 @@ Include target 120, 240 and 241 at bounds 120 and 60, a short fuel and a weak ca
 **Derive separation from the source.** Use CA19L.Query, CA10F.Workload and Kics.Supplies. Build a private compositional certificate for independent draws from a small source fragment with arguments and binding. Show that all runtime choice keys lie in the certified regions and derive pairwise disjointness for independent operands. Cover the existing loose family and a second generated or privately translated example with nonconstant arguments.
 
 Test a captured open argument shared across sibling supplies, a dependent bound and harmless repeated keys inside one operand. Distinguish a fixed independent right tree from a family depending on the left value. Refuse unsupported cases conservatively and demonstrate a correct ordinary-search fallback. No generator edits.
+
+## CA21O
+
+**Certify the fee query from the source.** Start with CA18B.Fee.withFeeᴱ, withFeeᴸ and tree-of. Follow CA11H.Linked to obtain the source certificate at every fuel for arbitrary target and bounds. Separately relate the source answers to the bounded pairs satisfying t = (y + suc y) + x. Give both directions, stating the equality and multiplicity actually established. Keep the generated order when comparing search lists. No dependency on CA20M.
+
+Test target zero, the minimum fee, a maximum payment and one beyond it, repeated use of y and an input with multiple answers. Reject a missing fee and an argument swap. If a general link is missing, isolate its precise statement and prove the strongest instance on the landed query.

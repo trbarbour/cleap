@@ -138,14 +138,14 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 
 ## Agda after CA20
 
-Read the [review](REVIEW-AGDA-CA20.md) and [CA21 briefs](TASK-AGDA-CA21.md#dispatch). All fourteen can start independently on #708. Check ownership first. Keep pending CA20 and CAF8 work under its own briefs, including individual landings for the two repairs. Earlier start lists are historical.
+Read the [review](REVIEW-AGDA-CA20.md) and [CA21 briefs](TASK-AGDA-CA21.md#dispatch). All fifteen can start independently on #708. Check ownership first. Keep pending CA20 and CAF8 work under its own briefs, including individual landings for the two repairs. Earlier start lists are historical.
 
 | Area | Studies |
 | --- | --- |
 | Checkpoints | A compressed metering, B compiled restart, C cross-store replay, D bounded validation |
 | Assignments | E fate counts, F order criterion, G rank and selection, H refining halts |
 | Visibility | I nonuniform private weights, J distinct projections |
-| Generated clients | K quick report sharing, L indexed keys, M partial demand, N supply separation |
+| Generated clients | K quick report sharing, L indexed keys, M partial demand, N supply separation, O fee semantics |
 
 ## Agda after CA19
 
