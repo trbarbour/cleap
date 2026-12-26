@@ -437,7 +437,7 @@ syntax (name := logicNegTable) "#logic_neg_table " ident &" rules " "[" ident,* 
 /-! ## `#logic_neg_show e`: what a user reads of an answer
 
 The generated declarations are not compiled, so an answer is not `#eval`ed. The command reads the
-whole reply by reduction, as one record, and the kernel confirms it by one equation (step M65A,
+whole reply by reduction, as one record, and the kernel confirms it by an equation and evidence (step M81A,
 `Cleap.Bridge.NegShow`). Nothing is kept.
 
 The readers and the syntax of single parts below serve `#logic_neg_confirm` (`M19Confirm`), `M48Read`,

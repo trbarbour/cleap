@@ -5,6 +5,7 @@
     compare.py DIR controls        the same requests with each part of the record changed; DIR/controls.tsv
     compare.py DIR generated       the generated requests of step M65, a new process for each request and arm; DIR/generated.tsv
     compare.py DIR repeats KEY…    these client requests eight more times; DIR/repeats.tsv
+    compare.py DIR adopted         the command as step M81A left it, and as it was, on all client requests four times; DIR/adopted.tsv
 
 `run.sh` sets LEAN_PATH. Only `controls`, and `generated` where nothing is timed, use more than one process at a time."""
 import sys
@@ -32,6 +33,17 @@ def client(out: Path, name: str = "client.tsv", rounds: int = 4, only: list[str]
             assert r.code == 0, r.out[-3000:]
             got = rows(r.out, "RUN", "WHY")
             assert sum(x.startswith("RUN") for x in got) == len(ARMS) * (len(only) if only else 216)
+            print(*got, sep="\n", file=f, flush=True)
+
+
+def adopted(out: Path) -> None:
+    with (out / "adopted.tsv").open("w") as f:
+        for repeat in range(4):
+            made = m65.sections(f"m81_adopted {repeat}", None)
+            r = m65.lean(out, "import Adopted\nimport Client\n" + "\n".join(made if repeat < 2 else made[::-1]) + "\n", 3600)
+            assert r.code == 0, r.out[-3000:]
+            got = rows(r.out, "RUN")
+            assert len(got) == 2 * 216
             print(*got, sep="\n", file=f, flush=True)
 
 
@@ -75,4 +87,4 @@ if __name__ == "__main__":
     if what == "repeats":
         client(here, "repeats.tsv", 8, sys.argv[3:])
     else:
-        {"client": client, "controls": controls, "generated": generated}[what](here)
+        {"client": client, "controls": controls, "adopted": adopted, "generated": generated}[what](here)

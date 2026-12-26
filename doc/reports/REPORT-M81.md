@@ -9,7 +9,7 @@
 - **All 2,155 changed records are refused.**
 - **On difficult requests it neither gains nor loses:** 44 of 63 are shown, as by today's command, in 393 s against 394. The 19 that today's command can't show aren't shown by any equation. They need another reader, such as step M72's second process.
 
-A study: no table and no command changes. Tim holds the adoption of step M65's equation until this is read (section 6).
+The study changed no table and no command. **Adopted:** Tim chose P1 of section 6 on 26 December 2026, and step M81A puts it into the command (`doc/trace/M81A.md`).
 
 ## 1. The weakest equality
 

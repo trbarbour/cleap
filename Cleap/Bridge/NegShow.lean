@@ -1,19 +1,19 @@
 import Cleap.Bridge.GraphGenPair
-import Cleap.Bridge.M65Reply
+import Cleap.Bridge.NegEvidence
 
 /-!
-# Cleap.Bridge.NegShow: what `#logic_neg_show` shows, read and confirmed as one record (step M65A)
+# Cleap.Bridge.NegShow: what `#logic_neg_show` shows, read and confirmed as one record (step M81A)
 
-doc/reports/REPORT-M65.md, section 6; doc/trace/M65A.md. `M65Reply.valueReply` and `anyReply` say what is displayed for an answer, as one record. The
-command has three steps, and runs nothing of the search as a program:
+doc/reports/REPORT-M81.md, section 6; doc/trace/M81A.md. `M65Reply.valueReply` and `anyReply` say what is displayed for an answer, as one record. The
+command has four steps, and runs nothing of the search as a program:
 
-1. **Reduce.** `normal` reduces that record in `Meta` until only constructors are left.
+1. **Reduce.** `normal` reduces that record in `Meta` until only constructors are left, all but its last part, the rule left out.
 2. **Decode.** A pure function reads this literal (`FromExpr`), and the message is a function of the data.
-3. **Confirm.** Lean's kernel checks one equation: the reply to the answer *is* this literal.
+3. **Seek.** Where a rule beside the table might have answered, `NegEvidence` finds evidence that none does. If one does, the whole record is read, with that rule.
+4. **Confirm.** Lean's kernel checks that the reply to the answer *is* this literal: by an equation for the first parts and by the evidence for the last
+   (`M81Shown.value_exact`), or by one equation for the whole.
 
-Nothing is shown without the third step, so no reader here is trusted for what the reply says. The step from the record to the words is, as it was before.
-
-The equation leaves open whether another rule would have answered, where the message names none (`ValueValid.of_core`): the message doesn't speak of it.
+Nothing is shown without the fourth step, so no reader and no finder here is trusted for what the reply says. The step from the record to the words is, as it was before.
 -/
 
 namespace Cleap.Bridge.NegTableGen
@@ -91,6 +91,7 @@ open Cleap.Source (Ctx Ty Tm Val Rel)
 open Cleap.Bridge.NegTable
 open Cleap.Bridge.NegTableGen
 open Cleap.Bridge.M65Reply
+open Cleap.Bridge.M81Shown (Evidence)
 open Cleap.Bridge.ValRule (libXV Reason)
 open Cleap.Bridge.Diff (Edge)
 open Cleap.Bridge.LeastPoint (Row)
@@ -288,17 +289,61 @@ def anyText {a : Ty} (ops : List String) (r : AnyReply a) : String :=
 
 /-! ## The command -/
 
-/-- **The statement for the kernel**: the reply to the answer is this literal. A record that names no rule left out doesn't say that there is none. -/
-def statement (shown lit : Expr) : MetaM Expr := do
-  let args := lit.getAppArgs
-  if args.back!.isAppOf ``Option.some then mkEq shown lit else
-    let fields ← [``Reply.round, ``Reply.names, ``Reply.cuts, ``Reply.status, ``Reply.detail].mapM fun f => mkAppM f #[shown]
-    mkEq (mkAppN lit.getAppFn (args.extract 0 2 ++ fields ++ [args.back!])) lit
+deriving instance ToExpr for Evidence
 
-/-- The kernel's verdict on an equation by computation, under the limits of the options, as for any declaration. The environment isn't changed. -/
-def confirms (stmt lit : Expr) : MetaM (Except MessageData Unit) := do
+/-- An equation or claim for the kernel, with its proof. -/
+structure Claim where
+  statement : Expr
+  proof : Expr
+
+/-- **The reply is this literal**, by computation. -/
+def wholeClaim (shown lit : Expr) : MetaM Claim :=
+  return { statement := ← mkEq shown lit, proof := ← mkEqRefl lit }
+
+/-- The reply with no rule left out, whatever it names. -/
+def coreOf (shown : Expr) : MetaM Expr := do
+  let reply ← whnfR (← inferType shown)
+  let fields ← [``Reply.round, ``Reply.names, ``Reply.cuts, ``Reply.status, ``Reply.detail].mapM fun f => mkAppM f #[shown]
+  return mkAppN (mkConst ``Reply.mk) (reply.getAppArgs ++ fields ++ [mkApp (mkConst ``Option.none [0]) (mkConst ``RootX)])
+
+/-- An answer, taken apart: its term, whether a value is requested, and what its type names. -/
+structure Asked where
+  answer : Expr
+  isValue : Bool
+  query : Expr
+  table : Expr
+  request : Expr
+
+def Asked.shown (a : Asked) : MetaM Expr := mkAppM (if a.isValue then ``valueReply else ``anyReply) #[a.answer]
+def Asked.env (a : Asked) : MetaM Expr := do mkAppM ``Inp.env #[← mkAppM (if a.isValue then ``Request.input else ``AnyRequest.input) #[a.request]]
+def Asked.body (a : Asked) : MetaM Expr := mkAppM ``NegQuery.body #[a.query]
+
+/-- **The same claim from the first parts and evidence** that no rule is left out (`M81Shown.value_exact`, `any_exact`). -/
+def evidenceClaim (a : Asked) (shown lit : Expr) (w : Evidence) : MetaM Claim := do
+  let core ← coreOf shown
+  let args := lit.getAppArgs
+  let (status, detail) := (args[args.size - 3]!, args[args.size - 2]!)
+  let rest ← if a.isValue then mkAppM ``M81Shown.valueRest #[a.table, a.query, a.request, status, toExpr w]
+    else mkAppM ``M81Shown.anyRest #[a.table, a.query, a.request, status, detail, toExpr w]
+  let yes := mkConst ``true
+  let equation ← mkExpectedTypeHint (← mkEqRefl lit) (← mkEq core lit)
+  let absent ← mkExpectedTypeHint (← mkEqRefl yes) (← mkEq rest yes)
+  let thm ← mkConstWithFreshMVarLevels (if a.isValue then ``M81Shown.value_exact else ``M81Shown.any_exact)
+  let (vars, _, concl) ← forallMetaTelescopeReducing (← inferType thm)
+  let statement ← mkEq shown lit
+  let n := vars.size
+  let other := m!"{showCmd}: the theorem isn't about this answer"
+  unless ← isDefEq concl statement do throwError other
+  let evidence := vars[n - 3]!
+  unless ← isDefEq evidence (toExpr w) do throwError other
+  vars[n - 2]!.mvarId!.assign equation
+  vars[n - 1]!.mvarId!.assign absent
+  return { statement, proof := ← instantiateMVars (mkAppN thm vars) }
+
+/-- The kernel's verdict on a claim, under the limits of the options, as for any declaration. The environment isn't changed. -/
+def confirms (c : Claim) : MetaM (Except MessageData Unit) := do
   let opts ← getOptions
-  let decl := .thmDecl { name := `_logicNegShow, levelParams := [], type := stmt, value := ← mkEqRefl lit }
+  let decl := .thmDecl { name := `_logicNegShow, levelParams := [], type := c.statement, value := c.proof }
   match (← getEnv).addDeclCore (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
   | .error x => return .error (x.toMessageData opts)
   | .ok _ => return .ok ()
@@ -307,6 +352,35 @@ def confirms (stmt lit : Expr) : MetaM (Except MessageData Unit) := do
 get through. -/
 def options (o : Options) : Options :=
   smartUnfolding.set (maxRecDepth.set o (max (maxRecDepth.get o) showDepth)) false
+
+/-- Whether the rule for parities would have answered beside the table: the first of the two that `leftOut?` tries, and the cheap one. -/
+def parityLeft {Γ : Ctx} {c : Ty} (names : List libXV.Root) (ρ : Cleap.Source.Env Γ) (e : Tm Γ c) : Bool :=
+  let s := LeastPoint.system (SumFibre.numIx ρ) 0 e
+  decide (s.1 ≤ 4 ∧ s.2.length ≤ 8) && (!names.contains (.inl .parity) && (AbsCases.findAtXS true AbsCases.pairProposer [] .parity ρ e).isSome)
+
+decoder AbsCases.Row
+
+/-- **Evidence that no rule is left out**, or `none` where one seems to be. The rows are read by reduction. -/
+def seek (a : Asked) : MetaM (Option Evidence) := do
+  let (env, body) := (← a.env, ← a.body)
+  if (← withTransparency .all (whnf (← mkAppM ``parityLeft #[← mkAppM ``Table.names #[a.table], env, body]))).isConstOf ``true then return none
+  let rows ← withTransparency .all (normal readDepth (← mkAppM ``M19Cert.guardRows #[env, body]))
+  let some (some (n, rows)) := (from? readDepth rows : Option (Option (Nat × List AbsCases.Row))) | return some .run
+  return NegEvidence.propose n rows
+
+/-- A record that was read. -/
+inductive Record where
+  | value (r : ValueReply)
+  | any {a : Ty} (r : AnyReply a)
+
+/-- Whether a rule left out is looked for beside this record's status. -/
+def Record.looks : Record → Bool
+  | .value r => openValue r.status
+  | .any r => openAny r.status r.detail
+
+def Record.text (ops : List String) : Record → String
+  | .value r => valueText ops r
+  | .any r => anyText ops r
 
 /-- **The message for an answer**, read by reduction and confirmed by the kernel. -/
 def answerText (e : Term) : TermElabM String := do
@@ -319,22 +393,28 @@ def answerText (e : Term) : TermElabM String := do
   let isValue := ty.isAppOf ``Answer
   unless isValue || ty.isAppOf ``AnyAnswer do
     throwError m!"{showCmd}: `{a}` is not an answer (`Cleap.Bridge.NegTable.Answer` or `Cleap.Bridge.NegTable.AnyAnswer`): {ty}"
+  let args := ty.getAppArgs
+  let asked : Asked := { answer := a, isValue, query := args[4]!, table := args[5]!, request := args[6]! }
   -- The one way in which this fails is an answer over another library than the command's.
-  let shown ← try mkAppM (if isValue then ``valueReply else ``anyReply) #[a]
-    catch _ => throwError m!"{showCmd}: the table's roots do not reduce"
-  let read (x : Expr) : MetaM Expr := withTransparency .all (normal readDepth x)
-  let lit ← try read shown catch x => throwError m!"{showCmd}: the reply does not reduce to data: {x.toMessageData}"
-  let unread {α : Type} : MetaM α := throwError m!"{showCmd}: the reply isn't of the form that is read: {lit}"
-  let ops ← operandNames ty.getAppArgs
-  let text ← if isValue then
+  let shown ← try asked.shown catch _ => throwError m!"{showCmd}: the table's roots do not reduce"
+  let reduced (x : Expr) : MetaM Expr := withTransparency .all (normal readDepth x)
+  let read (x : Expr) : MetaM (Expr × Record) := do
+    let lit ← try reduced x catch x => throwError m!"{showCmd}: the reply does not reduce to data: {x.toMessageData}"
+    let unread {α : Type} : MetaM α := throwError m!"{showCmd}: the reply isn't of the form that is read: {lit}"
+    if isValue then
       let some r := (from? readDepth lit : Option ValueReply) | unread
-      pure (valueText ops r)
-    else
-      let some b := (from? readDepth (← read (← whnf ty).getAppArgs[1]!) : Option Ty) | unread
-      let some r := (from? readDepth lit : Option (AnyReply b)) | unread
-      pure (anyText ops r)
-  match ← confirms (← statement shown lit) lit with
-  | .ok _ => return text
+      return (lit, .value r)
+    let some b := (from? readDepth (← reduced (← whnf ty).getAppArgs[1]!) : Option Ty) | unread
+    let some r := (from? readDepth lit : Option (AnyReply b)) | unread
+    return (lit, .any r)
+  let ops ← operandNames args
+  let (lit, r) ← read (← coreOf shown)
+  if let some w ← if r.looks then seek asked else pure (some (.fractions [])) then
+    if (← confirms (← evidenceClaim asked shown lit w)) matches .ok _ then return r.text ops
+  -- A rule is left out, or the evidence isn't accepted: the whole record says which.
+  let (lit, r) ← read shown
+  match ← confirms (← wholeClaim shown lit) with
+  | .ok _ => return r.text ops
   | .error x => throwError m!"{showCmd}: the kernel does not confirm the reply read by reduction: {x}"
 
 end Cleap.Bridge.NegShow

@@ -5,7 +5,7 @@ import Cleap.Bridge.M7Member
 # Cleap.Bridge.M65Reply: a whole reply, valid or exactly what is displayed (step M65)
 
 doc/TASK-LEAN-AFTER-726.md, M65; doc/reports/REPORT-M65.md. One function, `valueReply` or `anyReply`, says what `#logic_neg_show` displays for an answer, as
-one record. So one equation with that function confirms everything at once. `NegShow` reads the record by reduction in `Meta` (step M65A). Nothing here is
+one record. So one equation with that function confirms everything at once. `NegShow` reads the record by reduction in `Meta` (step M81A). Nothing here is
 meant to be compiled.
 
 Two things are kept apart:
