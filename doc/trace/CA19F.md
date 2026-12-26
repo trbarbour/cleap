@@ -56,6 +56,9 @@ Tim adopted step CA24P's migration (PR 911, `agda/ca24p/migration.patch`), with 
 | --- | --- | --- |
 | CA23Q's route for the user of a package | `Client`, with the names and types of `Package` | `ClientRight.same-quick`, `same-outcome`: the values are those of `Package`, for every offer |
 | The theorems for the user stay | `ClientRight.answers-right`, `told-right`, `outcome-right` | The names and types of `Right`; `Controls` uses them, and none of its cases changed |
+| Old and new imports side by side, with a proof client | `Both`: one program and its proof, written once over what a user can import, for `Package` with `Right` and for `Client` with `ClientRight` | It passes for both; `same-for-user`; four closed cases with each import |
 | The later steps stay as they are | `Package` keeps its functions | Every module of CA20F to CA24P passes unchanged |
 
-`Client` and `ClientRight` are in the verified core, without builtins beyond the list. `Client` imports `CA24P.Package`, so that module is no longer only a study. `run.py migrate` of CA24P now says where to run it.
+`Client` and `ClientRight` are in the verified core, without builtins beyond the list. `Both` is there to notice a change of type in either module, and a user needn't import it.
+
+**A dependency to maintain.** `Client` imports `CA24P.Package`, and `ClientRight` imports `CA24P.Right`. Through them the interface rests on CA22O's search and CA23Q's test. These modules are no longer only studies: a change to one of them is a change to the interface, and must keep `ClientRight`. The import goes one way. `Package` and `Right` import neither `Client` nor any later step, so the steps built on them see no cycle. Moving the route to a place of its own would be a separate change. `run.py migrate` of CA24P now says where to run it.
