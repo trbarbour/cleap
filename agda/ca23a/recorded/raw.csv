@@ -1,0 +1,193 @@
+load,store,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"4,096 equal answers, 100 on a page",l,never discards,0,8.26,8.17,6.099
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,0,7.99,7.56,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,0,50.13,49.75,126.112
+"4,096 equal answers, 100 on a page",c,never discards,0,7.74,7.21,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,0,8.23,7.70,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,0,67.40,67.02,181.525
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,1,7.73,7.10,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,1,49.88,49.15,126.112
+"4,096 equal answers, 100 on a page",c,never discards,1,9.07,8.53,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,1,7.74,7.20,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,1,48.80,48.40,181.525
+"4,096 equal answers, 100 on a page",l,never discards,1,5.94,5.78,6.099
+"4,096 equal answers, 100 on a page",l,discards after each page,2,52.83,52.73,126.112
+"4,096 equal answers, 100 on a page",c,never discards,2,7.24,6.70,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,2,6.97,6.64,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,2,49.78,49.08,181.525
+"4,096 equal answers, 100 on a page",l,never discards,2,9.73,9.03,6.099
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,2,7.83,7.38,8.649
+"4,096 equal answers, 100 on a page",c,never discards,3,7.05,7.00,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,3,8.28,7.49,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,3,63.49,63.31,181.525
+"4,096 equal answers, 100 on a page",l,never discards,3,8.47,7.78,6.099
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,3,7.56,7.16,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,3,52.84,52.33,126.112
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,4,8.29,8.05,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,4,63.67,63.11,181.525
+"4,096 equal answers, 100 on a page",l,never discards,4,6.56,6.07,6.099
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,4,8.49,8.38,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,4,74.12,74.11,126.112
+"4,096 equal answers, 100 on a page",c,never discards,4,6.71,6.15,7.450
+"4,096 equal answers, 100 on a page",c,discards after each page,5,47.21,47.06,181.525
+"4,096 equal answers, 100 on a page",l,never discards,5,6.59,5.86,6.099
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,5,8.35,7.70,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,5,75.40,75.16,126.112
+"4,096 equal answers, 100 on a page",c,never discards,5,7.64,7.06,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,5,8.22,7.64,11.352
+"4,096 equal answers, 100 on a page",l,never discards,6,6.83,6.54,6.099
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,6,9.91,9.50,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,6,51.73,51.13,126.112
+"4,096 equal answers, 100 on a page",c,never discards,6,10.21,9.74,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,6,10.92,10.66,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,6,48.49,48.38,181.525
+"4,096 equal answers, 100 on a page",l,discards when the number has doubled,7,8.36,7.65,8.649
+"4,096 equal answers, 100 on a page",l,discards after each page,7,49.91,49.17,126.112
+"4,096 equal answers, 100 on a page",c,never discards,7,8.02,7.29,7.450
+"4,096 equal answers, 100 on a page",c,discards when the number has doubled,7,8.86,8.66,11.352
+"4,096 equal answers, 100 on a page",c,discards after each page,7,54.75,54.06,181.525
+"4,096 equal answers, 100 on a page",l,never discards,7,6.42,5.84,6.099
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,0,21.63,21.50,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,0,41.36,41.23,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,0,219.66,219.02,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,0,31.41,31.22,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,0,80.78,78.93,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,0,368.38,367.06,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,1,55.49,55.29,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,1,285.52,284.22,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,1,33.60,33.57,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,1,81.68,81.74,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,1,408.69,408.07,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,1,29.34,29.25,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,2,282.03,281.69,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,2,39.53,39.09,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,2,106.98,106.58,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,2,452.98,453.19,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,2,25.44,25.42,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,2,53.57,53.02,48.911
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,3,40.42,40.23,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,3,75.77,75.55,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,3,372.63,372.41,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,3,20.50,20.29,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,3,43.31,42.55,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,3,297.59,297.73,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,4,72.73,72.22,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,4,338.88,339.10,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,4,20.25,19.55,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,4,41.70,41.29,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,4,213.67,212.98,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,4,42.44,41.85,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,5,378.54,378.45,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,5,27.63,26.89,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,5,43.96,43.26,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,5,226.21,224.24,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,5,30.62,29.73,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,5,71.01,70.69,83.849
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,6,20.40,19.66,16.514
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,6,41.90,41.61,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,6,220.64,220.56,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,6,30.81,30.11,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,6,101.94,101.32,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,6,342.22,342.90,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,discards when the number has doubled,7,53.72,53.48,48.911
+"a gap of 2^15 transitions, 1,000 on a page",l,discards after each page,7,284.09,284.24,304.568
+"a gap of 2^15 transitions, 1,000 on a page",c,never discards,7,44.25,43.71,28.634
+"a gap of 2^15 transitions, 1,000 on a page",c,discards when the number has doubled,7,73.12,72.51,83.849
+"a gap of 2^15 transitions, 1,000 on a page",c,discards after each page,7,454.12,454.24,506.533
+"a gap of 2^15 transitions, 1,000 on a page",l,never discards,7,27.63,27.21,16.514
+"2,000 pages of one transition",l,never discards,0,10.74,10.45,9.000
+"2,000 pages of one transition",l,discards when the number has doubled,0,11.34,11.14,10.150
+"2,000 pages of one transition",l,discards after each page,0,371.66,371.51,1099.214
+"2,000 pages of one transition",c,never discards,0,8.35,7.92,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,0,7.71,7.32,11.424
+"2,000 pages of one transition",c,discards after each page,0,420.43,420.88,1733.755
+"2,000 pages of one transition",l,discards when the number has doubled,1,9.77,9.51,10.150
+"2,000 pages of one transition",l,discards after each page,1,478.08,477.72,1099.214
+"2,000 pages of one transition",c,never discards,1,11.15,11.03,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,1,8.98,8.78,11.424
+"2,000 pages of one transition",c,discards after each page,1,330.26,329.94,1733.755
+"2,000 pages of one transition",l,never discards,1,8.61,8.46,9.000
+"2,000 pages of one transition",l,discards after each page,2,397.38,397.11,1099.214
+"2,000 pages of one transition",c,never discards,2,9.09,8.45,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,2,8.43,7.83,11.424
+"2,000 pages of one transition",c,discards after each page,2,323.82,323.77,1733.755
+"2,000 pages of one transition",l,never discards,2,8.98,8.20,9.000
+"2,000 pages of one transition",l,discards when the number has doubled,2,8.88,8.36,10.150
+"2,000 pages of one transition",c,never discards,3,7.65,7.52,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,3,9.05,8.52,11.424
+"2,000 pages of one transition",c,discards after each page,3,332.22,331.75,1733.755
+"2,000 pages of one transition",l,never discards,3,9.78,8.13,9.000
+"2,000 pages of one transition",l,discards when the number has doubled,3,7.53,7.12,10.150
+"2,000 pages of one transition",l,discards after each page,3,374.05,374.36,1099.214
+"2,000 pages of one transition",c,discards when the number has doubled,4,10.86,10.23,11.424
+"2,000 pages of one transition",c,discards after each page,4,372.01,370.17,1733.755
+"2,000 pages of one transition",l,never discards,4,8.82,8.67,9.000
+"2,000 pages of one transition",l,discards when the number has doubled,4,9.75,9.45,10.150
+"2,000 pages of one transition",l,discards after each page,4,440.73,440.11,1099.214
+"2,000 pages of one transition",c,never discards,4,10.81,10.56,9.666
+"2,000 pages of one transition",c,discards after each page,5,423.48,423.88,1733.755
+"2,000 pages of one transition",l,never discards,5,10.33,10.28,9.000
+"2,000 pages of one transition",l,discards when the number has doubled,5,11.48,11.22,10.150
+"2,000 pages of one transition",l,discards after each page,5,518.32,518.73,1099.214
+"2,000 pages of one transition",c,never discards,5,9.07,8.44,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,5,10.52,10.31,11.424
+"2,000 pages of one transition",l,never discards,6,10.37,10.01,9.000
+"2,000 pages of one transition",l,discards when the number has doubled,6,8.66,8.15,10.150
+"2,000 pages of one transition",l,discards after each page,6,437.29,436.92,1099.214
+"2,000 pages of one transition",c,never discards,6,8.90,8.25,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,6,11.04,10.50,11.424
+"2,000 pages of one transition",c,discards after each page,6,329.29,328.98,1733.755
+"2,000 pages of one transition",l,discards when the number has doubled,7,8.40,7.65,10.150
+"2,000 pages of one transition",l,discards after each page,7,459.41,459.75,1099.214
+"2,000 pages of one transition",c,never discards,7,11.57,11.25,9.666
+"2,000 pages of one transition",c,discards when the number has doubled,7,10.29,9.31,11.424
+"2,000 pages of one transition",c,discards after each page,7,333.06,332.29,1733.755
+"2,000 pages of one transition",l,never discards,7,7.83,7.35,9.000
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,0,33.85,33.25,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,0,41.55,41.44,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,0,1528.76,1531.47,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,0,33.77,33.62,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,0,63.71,63.70,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,0,2624.44,2619.23,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,1,36.12,35.78,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,1,1658.37,1659.42,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,1,41.32,41.07,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,1,73.98,73.97,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,1,3468.21,3473.24,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,1,26.27,25.86,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,2,1539.14,1540.09,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,2,37.35,36.81,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,2,56.85,56.36,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,2,2928.58,2932.00,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,2,29.83,29.40,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,2,49.59,48.99,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,3,33.99,33.86,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,3,68.26,66.83,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,3,2827.16,2830.64,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,3,25.12,24.75,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,3,41.00,40.57,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,3,1706.18,1709.24,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,4,77.08,76.57,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,4,2662.65,2667.76,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,4,27.96,27.81,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,4,37.66,37.39,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,4,1605.01,1606.72,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,4,33.66,33.44,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,5,2619.93,2620.24,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,5,34.18,34.15,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,5,55.72,55.47,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,5,1759.41,1759.12,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,5,39.76,39.49,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,5,58.43,57.89,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,6,29.74,29.43,16.773
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,6,46.36,46.05,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,6,1438.85,1441.23,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,6,39.24,38.64,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,6,65.07,64.97,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,6,3174.79,3177.98,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards when the number has doubled,7,49.35,49.03,33.556
+"an answer after 2^15 transitions, then 100 requests for nothing",l,discards after each page,7,1576.32,1577.85,1694.648
+"an answer after 2^15 transitions, then 100 requests for nothing",c,never discards,7,35.76,35.38,28.893
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards when the number has doubled,7,64.43,64.25,57.796
+"an answer after 2^15 transitions, then 100 requests for nothing",c,discards after each page,7,2674.02,2675.86,2918.764
+"an answer after 2^15 transitions, then 100 requests for nothing",l,never discards,7,23.31,22.81,16.773

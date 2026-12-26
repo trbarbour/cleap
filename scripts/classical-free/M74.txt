@@ -1,0 +1,2 @@
+# Step M74 (doc/TASK-LEAN-AFTER-754.md): public inputs as numbers, a trial.
+Cleap/Bridge/M74Inputs.lean

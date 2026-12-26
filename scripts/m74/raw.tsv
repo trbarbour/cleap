@@ -1,0 +1,190 @@
+3	accept	old	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	1472 766 43339 3265
+3	accept	old	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	829 295 14312 1049
+3	accept	old	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	744 310 14027 1116
+3	accept	checker	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	1481 1283 16260 1164
+3	accept	checker	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	736 356 12749 1093
+3	accept	checker	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	723 339 12697 1046
+3	accept	inputs	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	1514 1324 12498 1167
+3	accept	inputs	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	785 387 11884 1062
+3	accept	inputs	result: Cleap.Source.Derives (between.input 3 6).env between.negQuery.body (Cleap.Source.Val.ofNat 3)	697 454 12077 1134
+3	accept	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	203433
+3	accept	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	90152
+3	accept	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	91117
+3	swapped	checker	refused: guard 1 fails	1486 1304 12962 28
+3	swapped	checker	refused: guard 1 fails	781 375 12641 16
+3	swapped	checker	refused: guard 1 fails	804 352 12438 22
+3	swapped	inputs	refused: guard 1 fails	1465 1306 10695 26
+3	swapped	inputs	refused: guard 1 fails	771 377 10224 48
+3	swapped	inputs	refused: guard 1 fails	772 388 10159 15
+3	swapped	old	refused: guard 1 fails	1477 752 50053 26
+3	swapped	old	refused: guard 1 fails	833 364 12473 14
+3	swapped	old	refused: guard 1 fails	787 345 12538 15
+3	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1480 1312 12261 1230
+3	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	742 428 11171 1028
+3	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	770 379 11246 1103
+3	unused large	old	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1485 737 14225 1169
+3	unused large	old	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	790 298 13336 1066
+3	unused large	old	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	778 304 13272 1047
+3	unused large	checker	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1425 1299 12607 1178
+3	unused large	checker	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	691 425 11906 1052
+3	unused large	checker	result: Cleap.Source.Derives (unused.input 2 3).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	727 349 11814 1054
+3	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	89248
+3	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	83742
+3	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	85571
+3	last guard	old	refused: guard 3 fails	1395 732 21191 24
+3	last guard	old	refused: guard 3 fails	750 305 20083 13
+3	last guard	old	refused: guard 3 fails	728 341 20090 14
+3	last guard	checker	refused: guard 3 fails	1366 1266 20055 25
+3	last guard	checker	refused: guard 3 fails	732 376 19208 16
+3	last guard	checker	refused: guard 3 fails	856 433 19038 15
+3	last guard	inputs	refused: guard 3 fails	1354 1273 18057 25
+3	last guard	inputs	refused: guard 3 fails	655 392 17036 17
+3	last guard	inputs	refused: guard 3 fails	710 367 17140 17
+300	accept	old	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	1478 726 151892 1146
+300	accept	old	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	738 292 147777 1097
+300	accept	old	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	705 342 148212 1093
+300	accept	checker	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	1449 1273 74463 1556
+300	accept	checker	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	880 446 71899 1325
+300	accept	checker	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	801 378 70195 1085
+300	accept	inputs	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	1429 1321 12364 1171
+300	accept	inputs	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	688 426 11582 1038
+300	accept	inputs	result: Cleap.Source.Derives (between.input 300 600).env between.negQuery.body (Cleap.Source.Val.ofNat 300)	674 466 11546 1100
+300	accept	show	has a result: 300, with a = 300 (checked: every guard holds there, and the result is the requested value)	705689
+300	accept	show	has a result: 300, with a = 300 (checked: every guard holds there, and the result is the requested value)	644017
+300	accept	show	has a result: 300, with a = 300 (checked: every guard holds there, and the result is the requested value)	663172
+300	swapped	checker	refused: guard 1 fails	1508 1255 130048 29
+300	swapped	checker	refused: guard 1 fails	783 383 125941 46
+300	swapped	checker	refused: guard 1 fails	802 356 126166 18
+300	swapped	inputs	refused: guard 1 fails	1439 1292 10422 24
+300	swapped	inputs	refused: guard 1 fails	740 372 9994 14
+300	swapped	inputs	refused: guard 1 fails	745 395 9945 14
+300	swapped	old	refused: guard 1 fails	1423 769 128728 25
+300	swapped	old	refused: guard 1 fails	796 289 126582 14
+300	swapped	old	refused: guard 1 fails	788 299 125864 12
+300	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1556 1420 12702 1265
+300	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	892 429 12440 1121
+300	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	777 502 12251 1141
+300	unused large	old	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1805 790 15001 1264
+300	unused large	old	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	753 415 14203 1112
+300	unused large	old	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	774 390 14232 1190
+300	unused large	checker	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1607 1246 13878 1254
+300	unused large	checker	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	799 369 13411 1361
+300	unused large	checker	result: Cleap.Source.Derives (unused.input 2 300).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	810 385 13158 1153
+300	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	156175
+300	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	159167
+300	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	156940
+300	last guard	old	refused: guard 3 fails	1413 793 78174 28
+300	last guard	old	refused: guard 3 fails	754 377 77646 15
+300	last guard	old	refused: guard 3 fails	761 309 74953 14
+300	last guard	checker	refused: guard 3 fails	1377 1259 75578 27
+300	last guard	checker	refused: guard 3 fails	745 343 73262 17
+300	last guard	checker	refused: guard 3 fails	735 350 74394 18
+300	last guard	inputs	refused: guard 3 fails	1395 1294 18542 27
+300	last guard	inputs	refused: guard 3 fails	741 374 17574 18
+300	last guard	inputs	refused: guard 3 fails	767 419 17492 16
+3000	accept	old	refused: no guard fails, or the kernel gave up	1513 759 1983687 13
+3000	accept	old	refused: no guard fails, or the kernel gave up	877 307 1995544 6
+3000	accept	old	refused: no guard fails, or the kernel gave up	841 302 1994566 6
+3000	accept	checker	result: Cleap.Source.Derives (between.input 3000 6000).env between.negQuery.body (Cleap.Source.Val.ofNat 3000)	1559 1325 746731 1311
+3000	accept	checker	result: Cleap.Source.Derives (between.input 3000 6000).env between.negQuery.body (Cleap.Source.Val.ofNat 3000)	719 414 726277 1252
+3000	accept	checker	result: Cleap.Source.Derives (between.input 3000 6000).env between.negQuery.body (Cleap.Source.Val.ofNat 3000)	746 375 719845 1188
+3000	accept	inputs	result: Cleap.Source.Derives (between.input 3000 6000).env between.negQuery.body (Cleap.Source.Val.ofNat 3000)	1494 1301 12293 1137
+3000	accept	inputs	result: Cleap.Source.Derives (between.input 3000 6000).env between.negQuery.body (Cleap.Source.Val.ofNat 3000)	712 436 11560 997
+3000	accept	inputs	result: Cleap.Source.Derives (between.input 3000 6000).env between.negQuery.body (Cleap.Source.Val.ofNat 3000)	711 388 11594 1043
+3000	accept	show	has a result: 3000, with a = 3000 (checked: every guard holds there, and the result is the requested value)	6247637
+3000	accept	show	has a result: 3000, with a = 3000 (checked: every guard holds there, and the result is the requested value)	6317924
+3000	accept	show	has a result: 3000, with a = 3000 (checked: every guard holds there, and the result is the requested value)	6293819
+3000	swapped	checker	refused: guard 1 fails	1434 1293 1192725 56
+3000	swapped	checker	refused: guard 1 fails	1008 417 1252427 16
+3000	swapped	checker	refused: guard 1 fails	902 427 1183982 22
+3000	swapped	inputs	refused: guard 1 fails	1478 1621 10708 26
+3000	swapped	inputs	refused: guard 1 fails	797 446 10295 17
+3000	swapped	inputs	refused: guard 1 fails	778 433 10067 15
+3000	swapped	old	refused: guard 1 fails	1493 705 1220200 29
+3000	swapped	old	refused: guard 1 fails	983 368 1207967 13
+3000	swapped	old	refused: guard 1 fails	866 313 1188852 13
+3000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1461 1344 11973 1173
+3000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	712 495 11323 1102
+3000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	695 449 11324 1054
+3000	unused large	old	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1546 745 14254 1247
+3000	unused large	old	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	768 306 13525 1184
+3000	unused large	old	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	757 290 13425 1163
+3000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1504 1282 13066 1202
+3000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	750 367 12305 1061
+3000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 3000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	743 422 12091 1086
+3000	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	720061
+3000	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	691960
+3000	unused large	show	has a result: 3, with a = 3 (checked: every guard holds there, and the result is the requested value)	689341
+3000	last guard	old	refused: guard 3 fails	1396 740 729700 28
+3000	last guard	old	refused: guard 3 fails	781 334 705783 13
+3000	last guard	old	refused: guard 3 fails	812 300 709395 14
+3000	last guard	checker	refused: guard 3 fails	1381 1299 726105 29
+3000	last guard	checker	refused: guard 3 fails	795 379 709456 18
+3000	last guard	checker	refused: guard 3 fails	808 390 712816 18
+3000	last guard	inputs	refused: guard 3 fails	1402 1357 18728 29
+3000	last guard	inputs	refused: guard 3 fails	710 418 17915 18
+3000	last guard	inputs	refused: guard 3 fails	743 362 17845 16
+30000	accept	old	over	
+30000	accept	checker	over	
+30000	accept	inputs	result: Cleap.Source.Derives (between.input 30000 60000).env between.negQuery.body (Cleap.Source.Val.ofNat 30000)	1462 1358 12379 1159
+30000	accept	inputs	result: Cleap.Source.Derives (between.input 30000 60000).env between.negQuery.body (Cleap.Source.Val.ofNat 30000)	715 411 11808 1113
+30000	accept	inputs	result: Cleap.Source.Derives (between.input 30000 60000).env between.negQuery.body (Cleap.Source.Val.ofNat 30000)	733 369 11657 1062
+30000	accept	show	maximum recursion depth has been reached	2060968
+30000	accept	show	maximum recursion depth has been reached	2056983
+30000	accept	show	maximum recursion depth has been reached	2059451
+30000	swapped	checker	over	
+30000	swapped	inputs	refused: guard 1 fails	1638 1462 11852 30
+30000	swapped	inputs	refused: guard 1 fails	887 479 10431 16
+30000	swapped	inputs	refused: guard 1 fails	729 456 10222 16
+30000	swapped	old	over	
+30000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1474 1312 15904 5895
+30000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	781 420 11714 1143
+30000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	786 419 11555 1066
+30000	unused large	old	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	19855 1567 24487 5761
+30000	unused large	old	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	783 309 13459 1131
+30000	unused large	old	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	745 310 13633 1109
+30000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	1419 3367 13105 1181
+30000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	743 352 11965 1039
+30000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 30000).env unused.negQuery.body (Cleap.Source.Val.ofNat 3)	726 364 12048 1146
+30000	unused large	show	maximum recursion depth has been reached	1990370
+30000	unused large	show	maximum recursion depth has been reached	1982558
+30000	unused large	show	maximum recursion depth has been reached	1959438
+30000	last guard	old	refused: guard 3 fails	1392 751 4238567 27
+30000	last guard	old	refused: guard 3 fails	819 300 4216909 16
+30000	last guard	old	refused: guard 3 fails	999 357 4248248 16
+30000	last guard	checker	refused: guard 3 fails	1376 1341 4259881 48
+30000	last guard	checker	refused: guard 3 fails	1008 424 4259395 38
+30000	last guard	checker	refused: guard 3 fails	1103 431 4249521 31
+30000	last guard	inputs	refused: guard 3 fails	1375 1315 18842 29
+30000	last guard	inputs	refused: guard 3 fails	753 394 18258 17
+30000	last guard	inputs	refused: guard 3 fails	726 432 18039 19
+1000000000000000000000000000000	accept	old	exit -6	
+1000000000000000000000000000000	accept	checker	exit -6	
+1000000000000000000000000000000	accept	inputs	result: Cleap.Source.Derives (between.input 1000000000000000000000000000000 2000000000000000000000000000000).env   between.negQuery.body (Cleap.Source.Val.ofNat 1000000000000000000000000000000)	1567 1345 15075 5667
+1000000000000000000000000000000	accept	inputs	result: Cleap.Source.Derives (between.input 1000000000000000000000000000000 2000000000000000000000000000000).env   between.negQuery.body (Cleap.Source.Val.ofNat 1000000000000000000000000000000)	882 466 12613 1162
+1000000000000000000000000000000	accept	inputs	result: Cleap.Source.Derives (between.input 1000000000000000000000000000000 2000000000000000000000000000000).env   between.negQuery.body (Cleap.Source.Val.ofNat 1000000000000000000000000000000)	896 398 12381 1122
+1000000000000000000000000000000	accept	show	maximum recursion depth has been reached	2127208
+1000000000000000000000000000000	accept	show	maximum recursion depth has been reached	2126743
+1000000000000000000000000000000	accept	show	maximum recursion depth has been reached	2191421
+1000000000000000000000000000000	swapped	checker	exit -6	
+1000000000000000000000000000000	swapped	inputs	refused: guard 1 fails	1748 1713 11671 28
+1000000000000000000000000000000	swapped	inputs	refused: guard 1 fails	976 409 10892 17
+1000000000000000000000000000000	swapped	inputs	refused: guard 1 fails	895 392 10935 16
+1000000000000000000000000000000	swapped	old	exit -6	
+1000000000000000000000000000000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	1570 1346 12583 1343
+1000000000000000000000000000000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	839 431 12118 1179
+1000000000000000000000000000000	unused large	inputs	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	801 462 12164 1130
+1000000000000000000000000000000	unused large	old	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	1912 1049 15420 1491
+1000000000000000000000000000000	unused large	old	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	974 362 15348 1206
+1000000000000000000000000000000	unused large	old	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	890 318 14031 1445
+1000000000000000000000000000000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	1760 1704 13919 1251
+1000000000000000000000000000000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	791 446 13186 1205
+1000000000000000000000000000000	unused large	checker	result: Cleap.Source.Derives (unused.input 2 1000000000000000000000000000000).env unused.negQuery.body   (Cleap.Source.Val.ofNat 3)	859 392 12919 1118
+1000000000000000000000000000000	unused large	show	maximum recursion depth has been reached	2081281
+1000000000000000000000000000000	unused large	show	maximum recursion depth has been reached	2087619
+1000000000000000000000000000000	unused large	show	maximum recursion depth has been reached	2135936
+1000000000000000000000000000000	last guard	old	exit -6	
+1000000000000000000000000000000	last guard	checker	exit -6	
+1000000000000000000000000000000	last guard	inputs	refused: guard 3 fails	15137 3701 26830 27
+1000000000000000000000000000000	last guard	inputs	refused: guard 3 fails	864 404 18370 17
+1000000000000000000000000000000	last guard	inputs	refused: guard 3 fails	837 383 18308 17
