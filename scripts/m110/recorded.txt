@@ -1,0 +1,21 @@
+== short: 1500 requests, 1402 with a step, 6053 steps; longest table 53 digits; steps with the denominator 1: 1412; steps that make 2d + 1 digits: 0
+  limit 16: over it in 1393 runs; step M57's bound stops 1402, 9 of them needlessly
+    the first step over the limit makes: median 19, most 32, over 2L in 0, 2L + 1 in 0; stays: median 19, most 27
+  limit 32: over it in 657 runs; step M57's bound stops 1122, 465 of them needlessly
+    the first step over the limit makes: median 49, most 64, over 2L in 0, 2L + 1 in 0; stays: median 34, most 43
+  limit 64: over it in 0 runs; step M57's bound stops 192, 192 of them needlessly
+
+== long: 1500 requests, 1397 with a step, 6124 steps; longest table 197 digits; steps with the denominator 1: 1397; steps that make 2d + 1 digits: 1
+  limit 64: over it in 1387 runs; step M57's bound stops 1394, 7 of them needlessly
+    the first step over the limit makes: median 67, most 128, over 2L in 0, 2L + 1 in 0; stays: median 67, most 99
+  limit 128: over it in 705 runs; step M57's bound stops 1115, 410 of them needlessly
+    the first step over the limit makes: median 193, most 256, over 2L in 0, 2L + 1 in 0; stays: median 131, most 163
+  limit 256: over it in 0 runs; step M57's bound stops 198, 198 of them needlessly
+
+== wide: 1500 requests, 1483 with a step, 14310 steps; longest table 79 digits; steps with the denominator 1: 1487; steps that make 2d + 1 digits: 0
+  limit 16: over it in 1483 runs; step M57's bound stops 1483, 0 of them needlessly
+    the first step over the limit makes: median 19, most 31, over 2L in 0, 2L + 1 in 0; stays: median 19, most 26
+  limit 32: over it in 1322 runs; step M57's bound stops 1437, 115 of them needlessly
+    the first step over the limit makes: median 49, most 64, over 2L in 0, 2L + 1 in 0; stays: median 35, most 44
+  limit 64: over it in 105 runs; step M57's bound stops 1050, 945 of them needlessly
+    the first step over the limit makes: median 116, most 121, over 2L in 0, 2L + 1 in 0; stays: median 68, most 71
