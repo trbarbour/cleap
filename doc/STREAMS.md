@@ -6,7 +6,7 @@ Keep one repository and one coordinator. Develop and review work in parallel. Wh
 
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
-| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-625) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
+| Architecture and Lean | Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-654) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
 | Cubical Agda (CA) | [CA20 and CAF8](#agda-after-ca19) from the pinned merge of #675. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
@@ -23,21 +23,25 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 * Share behavioural contracts and examples first. Let each host choose its own representation. Create a shared directory only when two actual consumers need it. Review both implementations together before adopting any common abstraction. Record which lessons transfer and which depend on a host.
 * Keep one integration queue and the required `all green` verdict. Only the selected PR needs refreshing. Follow [the integration rules](CHECKS.md) and the existing merge authorisation. Do not change another stream's acceptance tests to get a green build.
 
+## Lean after #654
+
+Read the [Lean review](REVIEW-LEAN-AFTER-654.md) and [fourteen briefs](TASK-LEAN-AFTER-654.md). Use the fixed landed tree at #675. Prioritise M46, M47, M48, M53, REP35 and REP38. All assignments can run independently as capacity permits. Preserve pending work and CI ownership. Retire the REP33 counterexample search following REP32. Coordinate comparative timings and release across streams. This supersedes earlier Lean start instructions.
+
 ## Lean after #625
 
-Read the [review through #652](REVIEW-LEAN-AFTER-625.md) and [fourteen briefs](TASK-LEAN-AFTER-625.md). From landed #652 prioritise M38, M40, M44, REP31, REP32 and I41. Start any unclaimed assignments in parallel as capacity permits. Coordinate measurements and PR release across streams. Keep the live pilot and approved I38 rollout with their owners. This supersedes earlier Lean start instructions.
+Read the [review through #652](REVIEW-LEAN-AFTER-625.md) and [fourteen briefs](TASK-LEAN-AFTER-625.md). Keep unfinished work with its owners subject to [current dispatch](#lean-after-654).
 
 ## Lean after #588
 
-Read the [review through #624](REVIEW-LEAN-AFTER-588.md) and [eight independent briefs](TASK-LEAN-AFTER-588.md). These assignments have landed. Use [current dispatch](#lean-after-625).
+Read the [review through #624](REVIEW-LEAN-AFTER-588.md) and [eight independent briefs](TASK-LEAN-AFTER-588.md). These assignments have landed. Use [current dispatch](#lean-after-654).
 
 ## Lean after #562
 
-Read the [Lean review through #587](REVIEW-LEAN-AFTER-562.md) and [task briefs](TASK-LEAN-AFTER-562.md). These assignments have reports. Use [current dispatch](#lean-after-625) and retain the existing owners.
+Read the [Lean review through #587](REVIEW-LEAN-AFTER-562.md) and [task briefs](TASK-LEAN-AFTER-562.md). These assignments have reports. Use [current dispatch](#lean-after-654) and retain the existing owners.
 
 ## Lean after #554
 
-Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-LEAN-AFTER-554.md). Use [current dispatch](#lean-after-625) for follow-ups.
+Read the [review through #561](REVIEW-LEAN-AFTER-554.md) and [task briefs](TASK-LEAN-AFTER-554.md). Use [current dispatch](#lean-after-654) for follow-ups.
 
 ## I35 bounded batching
 
