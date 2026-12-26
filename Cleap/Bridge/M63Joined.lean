@@ -173,13 +173,17 @@ variable (n gs)
 def first (lim : Limits) : Done (Reply n gs) M30Bound.State :=
   opening n gs lim.facts (lim.early.test₁ lim.facts) lim.rounds lim.pivots lim.divisors none (M46Allow.initial gs)
 
-/-- The divisors for the second part. -/
-def given (lim : Limits) : Nat := lim.second.getD (first n gs lim).divisors
+/-- The divisors for the second part, after this first one. -/
+def Limits.given {ρ σ : Type} (lim : Limits) (d : Done ρ σ) : Nat := lim.second.getD d.divisors
 
-/-- The second part. It has the simplex steps that the first one didn't take. -/
-def after (lim : Limits) : Done (M51Retire.Found n gs) State :=
-  let used := lim.pivots - (first n gs lim).pivots
-  rounds n gs lim.toLimits (lim.early.test lim.toLimits) lim.rounds (lim.pivots - used) (given n gs lim) none (initial gs)
+/-- The second part, after this first one. It has the simplex steps that the first one didn't take. **The first part is handed over as a value**: a second call
+of `first` in here would run it again. -/
+def later (lim : Limits) (d : Done (Reply n gs) M30Bound.State) : Done (M51Retire.Found n gs) State :=
+  let used := lim.pivots - d.pivots
+  rounds n gs lim.toLimits (lim.early.test lim.toLimits) lim.rounds (lim.pivots - used) (lim.given d) none (initial gs)
+
+/-- The same, from the guards. -/
+def after (lim : Limits) : Done (M51Retire.Found n gs) State := later n gs lim (first n gs lim)
 
 structure Used extends Work where
   divisors : Nat
@@ -190,8 +194,9 @@ def find (lim : Limits) : Found n gs × Used × Option (Done (M51Retire.Found n 
   let d := first n gs lim
   match d.found with
   | .stopped _ =>
-    let e := after n gs lim
-    (conclude e, ⟨⟨(lim.rounds - d.rounds) + (lim.rounds - e.rounds), lim.pivots - e.pivots, e.last.facts.length⟩, (lim.divisors - d.divisors) + (given n gs lim - e.divisors)⟩, some e)
+    let e := later n gs lim d
+    (conclude e, ⟨⟨(lim.rounds - d.rounds) + (lim.rounds - e.rounds), lim.pivots - e.pivots, e.last.facts.length⟩, 
+      (lim.divisors - d.divisors) + (lim.given d - e.divisors)⟩, some e)
   | r => (.whole (.replied r), ⟨⟨lim.rounds - d.rounds, lim.pivots - d.pivots, d.last.facts.length⟩, lim.divisors - d.divisors⟩, none)
 
 end Finder
@@ -1160,8 +1165,8 @@ variable {lim : Limits} {n : Nat} {gs : List Con}
 /-- **The divisors never pass their limit**: the one for both parts, or the two together. -/
 theorem find_divisors : (find n gs lim).2.1.divisors ≤ lim.divisors + lim.second.getD 0 := by
   have h1 : (first n gs lim).divisors ≤ lim.divisors := opening_divisors ..
-  have h2 : given n gs lim ≤ (first n gs lim).divisors + lim.second.getD 0 := by
-    unfold given
+  have h2 : lim.given (first n gs lim) ≤ (first n gs lim).divisors + lim.second.getD 0 := by
+    unfold Limits.given
     cases lim.second with
     | none => exact Nat.le_refl _
     | some => exact Nat.le_add_left _ _
@@ -1200,6 +1205,7 @@ theorem find_whole (h₁ : (first n gs lim).left = none) (h₂ : (after n gs lim
   unfold find M51Retire.find
   rw [← e, ← g]
   dsimp only
+  rw [show later n gs lim (first n gs lim) = after n gs lim from rfl]
   generalize first n gs lim = d
   obtain ⟨r, _, _, _, _, _⟩ := d
   cases r with
@@ -1231,7 +1237,7 @@ theorem find_early (h : lim.early = .sound) (hs : lim.second.isSome = true ∨
   obtain ⟨g1, g2, g3, g4, g5⟩ := opening_early (n := n) (gs := gs) (limit := l.facts) l.rounds l.pivots dv dv none none (M46Allow.initial gs) _ rfl
     (.inr (.inl rfl))
   have ga : Alike (after n gs ⟨l, dv, sc, .never⟩) (after n gs ⟨l, dv, sc, .sound⟩) := by
-    unfold after
+    unfold after later Limits.given
     dsimp only
     have : (first n gs ⟨l, dv, sc, .never⟩).pivots = (first n gs ⟨l, dv, sc, .sound⟩).pivots := g3
     rw [this]
@@ -1253,7 +1259,8 @@ theorem find_early (h : lim.early = .sound) (hs : lim.second.isSome = true ∨
   replace g4 : (first n gs ⟨l, dv, sc, .never⟩).last.facts = (first n gs ⟨l, dv, sc, .sound⟩).last.facts := congrArg Prod.snd g4
   unfold find
   dsimp only
-  rw [g2, g3, g4, a2, a3, a4]
+  rw [show ∀ e, later n gs ⟨l, dv, sc, e⟩ (first n gs ⟨l, dv, sc, e⟩) = after n gs ⟨l, dv, sc, e⟩ from fun _ => rfl,
+    show ∀ e, later n gs ⟨l, dv, sc, e⟩ (first n gs ⟨l, dv, sc, e⟩) = after n gs ⟨l, dv, sc, e⟩ from fun _ => rfl, g2, g3, g4, a2, a3, a4]
   generalize (first n gs ⟨l, dv, sc, .never⟩).found = x at g1 ⊢
   generalize (first n gs ⟨l, dv, sc, .sound⟩).found = y at g1 ⊢
   cases x <;> cases y <;> first

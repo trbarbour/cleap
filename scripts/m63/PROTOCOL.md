@@ -46,3 +46,7 @@ All have 8 rounds, 2,000 simplex steps in both parts together, and 1,000 lines o
 A trial run of five ways showed that `sound` can lose answers after all: with 100 divisors for both parts it had 337 points on `thousands`, and `never` 362. What the first part saves goes
 to the second, whose cuts then take the places of better facts. So **the finder got a second way to share the allowance, one for each part** (`50+50` and `500+500`), where the theorem holds for
 every allowance, and these ways were added for dominance. The sets, the other ways, the limits, the measures and the rules haven't changed.
+
+**The first full run was stopped and its times thrown away.** `1000` and `500+500` did the same work on `open`, simplex step for simplex step, and took 28.7 and 16.6 s. The compiled finder ran its first part again
+for each of its numbers that the second part asked for. Now the first part is handed over as a value (`later`). No reply changed. **Step M51's finder has the same fault**: its second part calls
+the first one again for the steps that are left. So the times of `any` contain the first part twice, and they aren't compared with the others.
