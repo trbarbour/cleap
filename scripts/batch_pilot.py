@@ -66,7 +66,6 @@ AROUND_ONE: Final = 84.0                  # what the queue spends around the run
 PASSING: Final = "a batch that it doesn't fit: it waits for one landing, as it would for the oldest member alone"
 
 RETURNED: Final = "returned by its batch"
-LISTS: Final = frozenset({"Audit/InventoryExamples.lean", "Cleap/Bridge/AuditAllImports.lean", "Cleap/Bridge/E5Fixtures.lean"})
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -297,8 +296,6 @@ def why_alone(main: str, head: str) -> str | None:
         return "the memo comparison's paths"
     if (near := len(rebuilt(tip, files))) >= integrate.NEAR_ROOT:
         return f"near the root: {near} modules"
-    if files & LISTS and not integrate.is_regenerated(tip, files & LISTS):
-        return "git's merge leaves a generated list out of order"
     return None
 
 
