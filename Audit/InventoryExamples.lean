@@ -612,6 +612,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.REP30Tools, "step REP30: a producer and an inspector for the five queries of one written pair, for tests only"),
     (`Cleap.Tests.REP31Links, "step REP31: generated queries as translations of a small source language, counts with an alias and a fixed bit, and each premise broken on its own"),
     (`Cleap.Tests.REP32Three, "step REP32: 23 orders decide every client of three shared fields, the least family; two fields as a control, and the average number of choices in use"),
+    (`Cleap.Tests.REP33Separate, "step REP33: pairs of pieces from a search program, with the orders of three fields and a result that tell them apart"),
     (`Cleap.Tests.REP34Five, "step REP34: what the producer's bundles say against those written by hand, and what stops queries of another text"),
     (`Cleap.Tests.REP34Made, "step REP34: six families that the producer has made from one line each, and three whose record comes from elsewhere"),
     (`Cleap.Tests.REP34Producer, "step REP34: a producer of the five observations of one text, with their evidence, the record and the inspector, for tests only"),

@@ -1,0 +1,2 @@
+$ separate sweep 3 env=a00,b00,cd00d00/a00,bc0d00c00,d00/ab0c00d00,c00,d01/ab0c00d00,cd01b01,ad00b01
+4 environments, pieces of depth 3: 1202924 pieces compared, 0 environments with a pair
