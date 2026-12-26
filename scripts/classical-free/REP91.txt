@@ -1,0 +1,3 @@
+# Step REP91 (doc/TASK-LEAN-AFTER-928.md): one count for a generated query, from its text to its typed world, an experiment.
+Cleap/Bridge/REP91Join.lean
+Cleap/Tests/REP91Client.lean
