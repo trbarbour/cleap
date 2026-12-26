@@ -102,26 +102,43 @@ theorem len_sub (x y : Int) : len (x - y) ≤ minus (len x) (len y) := by
 
 theorem len_div (x d : Int) : len (x / d) ≤ len x := len_mono (Int.natAbs_ediv_le_natAbs x d)
 
-/-- The longest of a list. -/
-def longest (zs : List Int) : Nat := zs.foldr (fun z m => max (len z) m) 0
+/-- The longest of a list. Only the largest number is measured. -/
+def longest (zs : List Int) : Nat := len (zs.foldl (fun m z => max m z.natAbs) 0 : Nat)
+
+theorem foldl_max_le {zs : List Int} {m k : Nat} : zs.foldl (fun m z => max m z.natAbs) m ≤ k ↔ m ≤ k ∧ ∀ z ∈ zs, z.natAbs ≤ k := by
+  induction zs generalizing m with
+  | nil => simp
+  | cons z zs ih => rw [List.foldl_cons, ih, List.forall_mem_cons, Nat.max_le, and_assoc]
 
 theorem longest_le {zs : List Int} {k : Nat} : longest zs ≤ k ↔ ∀ z ∈ zs, len z ≤ k := by
-  induction zs with
-  | nil => simp [longest]
-  | cons z zs ih =>
-    rw [List.forall_mem_cons, ← ih]
-    exact Nat.max_le
+  have pos := Nat.two_pow_pos k
+  rw [longest, len_le, Int.natAbs_natCast]
+  constructor
+  · intro h z hz
+    exact len_le.mpr (Nat.lt_of_le_of_lt ((foldl_max_le.mp (Nat.le_refl _)).2 z hz) h)
+  · intro h
+    refine Nat.lt_of_le_pred pos (foldl_max_le.mpr ⟨Nat.zero_le _, fun z hz => Nat.le_pred_of_lt (len_le.mp (h z hz))⟩)
 
 theorem le_longest {zs : List Int} {z : Int} (h : z ∈ zs) : len z ≤ longest zs := longest_le.mp (Nat.le_refl _) z h
 
-theorem longest_mem : ∀ {zs : List Int}, longest zs ≠ 0 → ∃ z ∈ zs, len z = longest zs
-  | [], h => absurd rfl h
-  | z :: zs, h => by
-    have e : longest (z :: zs) = max (len z) (longest zs) := rfl
-    by_cases k : longest zs ≤ len z
-    · exact ⟨z, List.mem_cons_self .., by rw [e]; omega⟩
-    · have ⟨y, m, hy⟩ := longest_mem (zs := zs) (by omega)
-      exact ⟨y, List.mem_cons_of_mem _ m, by rw [e]; omega⟩
+theorem foldl_max_mem {zs : List Int} : ∀ {m : Nat}, zs.foldl (fun m z => max m z.natAbs) m = m ∨
+    ∃ z ∈ zs, z.natAbs = zs.foldl (fun m z => max m z.natAbs) m := by
+  induction zs with
+  | nil => exact .inl rfl
+  | cons z zs ih =>
+    intro m
+    rw [List.foldl_cons]
+    rcases ih (m := max m z.natAbs) with h | ⟨y, hy, h⟩
+    · rw [h]
+      by_cases k : z.natAbs ≤ m
+      · exact .inl (Nat.max_eq_left k)
+      · exact .inr ⟨z, List.mem_cons_self .., by omega⟩
+    · exact .inr ⟨y, List.mem_cons_of_mem _ hy, h⟩
+
+theorem longest_mem {zs : List Int} (h : longest zs ≠ 0) : ∃ z ∈ zs, len z = longest zs := by
+  rcases foldl_max_mem (zs := zs) (m := 0) with e | ⟨z, hz, e⟩
+  · exact absurd (by rw [longest, e]; rfl) h
+  · exact ⟨z, hz, by rw [longest, ← e, len, len, Int.natAbs_natCast]⟩
 
 /-! ## What one step makes -/
 
@@ -161,9 +178,15 @@ def Op.touched : Op → List Int
 def rowNeed (a : Int) (p : Eqn) (q : Nat) (r : Eqn) : Nat :=
   minus (times (longest (numbers r)) (len a)) (times (len (r.entries.getD q 0)) (longest (numbers p)))
 
+/-- The same, for a caller that has the two lengths for `p` already. -/
+def rowNeedWith (a y q : Nat) (r : Eqn) : Nat := minus (times (longest (numbers r)) a) (times (len (r.entries.getD q 0)) y)
+
 /-- **The bound**, from lengths. It makes no product of numbers in the table. -/
 def Op.need : Op → Nat
-  | .pivot t p q => (others t p).foldr (fun r m => max (rowNeed (p.entries.getD q 0) p q r) m) 0
+  | .pivot t p q =>
+    let a := len (p.entries.getD q 0)
+    let y := longest (numbers p)
+    (others t p).foldr (fun r m => max (rowNeedWith a y q r) m) 0
   | .ratio t q => times (longest ((leaving t q).map (·.const))) (longest ((leaving t q).map (·.entries.getD q 0)))
 
 theorem foldr_max_le {α : Type} {f : α → Nat} {k : Nat} : ∀ {rs : List α}, rs.foldr (fun r m => max (f r) m) 0 ≤ k ↔ ∀ r ∈ rs, f r ≤ k
@@ -353,7 +376,7 @@ theorem need_size {t : Tab} {p : Eqn} {q : Nat} (hp : p ∈ t.eqns) : (Op.pivot 
   refine foldr_max_le.mpr fun r hr => ?_
   have hr := (List.mem_filter.mp hr).1
   have := row hr; have := row hp; have := entry hr; have := entry hp
-  unfold rowNeed minus times
+  unfold rowNeedWith minus times
   repeat' split
   all_goals omega
 
@@ -393,13 +416,13 @@ abbrev Run (σ α : Type) := Except (Halt × σ) (α × σ)
 variable {σ : Type}
 
 /-- **The check.** Nothing of `op` has been worked out yet. -/
-def Gauge.admit (g : Gauge σ) (op : Op) (s : σ) : Except (Halt × σ) σ :=
+def Gauge.allow (g : Gauge σ) (op : Op) (s : σ) : Except (Halt × σ) σ :=
   if op.need ≤ g.digits then .ok (g.note op s) else .error (.long op.need, s)
 
 /-- **One step with the check.** -/
 def Gauge.pivot (g : Gauge σ) (t : Tab) (p : Eqn) (q : Nat) (s : σ) : Run σ Tab :=
   if p.entries.getD q 0 = 0 then .error (.zero, s) else
-  match g.admit (.pivot t p q) s with
+  match g.allow (.pivot t p q) s with
   | .error e => .error e
   | .ok s => .ok (t.pivot p q, s)
 
@@ -430,7 +453,7 @@ def Gauge.bound (g : Gauge σ) (j : Nat) : Nat → Tab → σ → Run σ (Best �
     match enters, owned with
     | none, some r => .ok ((.bounded t r, fuel), s)
     | none, none => .ok ((.unbounded t, fuel), s)
-    | some q, _ => match g.admit (.ratio t q) s with
+    | some q, _ => match g.allow (.ratio t q) s with
       | .error e => .error e
       | .ok s =>
         let leaves := t.eqns.foldl (init := (none : Option Eqn)) fun best r =>
@@ -534,9 +557,9 @@ def Agrees (r : Run σ α) (o : α) (r' : Run τ α) : Prop :=
   | .ok (x, _) => x = o ∧ ∃ s, r' = .ok (x, s)
   | .error (h, _) => ∃ need, h = .long need
 
-theorem admit_cases (le : g.digits ≤ g'.digits) (op : Op) (s : σ) (s' : τ) :
-    (g.admit op s = .ok (g.note op s) ∧ g'.admit op s' = .ok (g'.note op s')) ∨ g.admit op s = .error (.long op.need, s) := by
-  unfold Gauge.admit
+theorem allow_cases (le : g.digits ≤ g'.digits) (op : Op) (s : σ) (s' : τ) :
+    (g.allow op s = .ok (g.note op s) ∧ g'.allow op s' = .ok (g'.note op s')) ∨ g.allow op s = .error (.long op.need, s) := by
+  unfold Gauge.allow
   by_cases h : op.need ≤ g.digits
   · exact .inl ⟨ite_eq_left h, ite_eq_left (Nat.le_trans h le)⟩
   · exact .inr (ite_eq_right h)
@@ -546,7 +569,7 @@ theorem pivot_cases (le : g.digits ≤ g'.digits) (t : Tab) {p : Eqn} {q : Nat} 
       g.pivot t p q s = .error (.long (Op.pivot t p q).need, s) := by
   unfold Gauge.pivot
   rw [ite_eq_right nz, ite_eq_right nz]
-  rcases admit_cases le (.pivot t p q) s s' with ⟨h, h'⟩ | h
+  rcases allow_cases le (.pivot t p q) s s' with ⟨h, h'⟩ | h
   · rw [h, h']; exact .inl ⟨_, _, rfl, rfl⟩
   · rw [h]; exact .inr rfl
 
@@ -624,7 +647,7 @@ theorem bound_agrees (le : g.digits ≤ g'.digits) (j : Nat) : ∀ (fuel : Nat) 
       | none => exact ⟨rfl, _, rfl⟩
       | some q =>
         dsimp only
-        rcases admit_cases le (.ratio t q) s s' with ⟨h, h'⟩ | h
+        rcases allow_cases le (.ratio t q) s s' with ⟨h, h'⟩ | h
         · rw [h, h']
           dsimp only
           generalize t.eqns.foldl _ _ = leaves
@@ -643,7 +666,7 @@ theorem bound_agrees (le : g.digits ≤ g'.digits) (j : Nat) : ∀ (fuel : Nat) 
       | none => exact ⟨rfl, _, rfl⟩
       | some q =>
         dsimp only
-        rcases admit_cases le (.ratio t q) s s' with ⟨h, h'⟩ | h
+        rcases allow_cases le (.ratio t q) s s' with ⟨h, h'⟩ | h
         · rw [h, h']
           dsimp only
           generalize e : t.eqns.foldl _ _ = leaves
@@ -763,10 +786,10 @@ section Notes
 variable {I : σ → Prop} (keep : ∀ op s, op.need ≤ g.digits → I s → I (g.note op s))
 include keep
 
-theorem admit_notes (op : Op) {s : σ} (hs : I s) : match g.admit op s with
+theorem allow_notes (op : Op) {s : σ} (hs : I s) : match g.allow op s with
     | .ok s => I s
     | .error (_, s) => I s := by
-  unfold Gauge.admit
+  unfold Gauge.allow
   by_cases h : op.need ≤ g.digits
   · rw [ite_eq_left h]; exact keep op s h hs
   · rw [ite_eq_right h]; exact hs
@@ -776,8 +799,8 @@ theorem pivot_notes (t : Tab) (p : Eqn) (q : Nat) {s : σ} (hs : I s) : I (Run.n
   by_cases h : p.entries.getD q 0 = 0
   · rw [ite_eq_left h]; exact hs
   · rw [ite_eq_right h]
-    have a := admit_notes keep (.pivot t p q) hs
-    generalize g.admit (.pivot t p q) s = r at a ⊢
+    have a := allow_notes keep (.pivot t p q) hs
+    generalize g.allow (.pivot t p q) s = r at a ⊢
     match r, a with
     | .ok _, a => exact a
     | .error _, a => exact a
@@ -827,8 +850,8 @@ theorem bound_notes (j : Nat) : ∀ (fuel : Nat) (t : Tab) {s : σ}, I s → I (
     | none => cases owned <;> exact hs
     | some q =>
       dsimp only
-      have a := admit_notes keep (.ratio t q) hs
-      generalize g.admit (.ratio t q) s = r at a ⊢
+      have a := allow_notes keep (.ratio t q) hs
+      generalize g.allow (.ratio t q) s = r at a ⊢
       match r, a with
       | .error _, a => exact a
       | .ok _, a =>
@@ -847,8 +870,8 @@ theorem bound_notes (j : Nat) : ∀ (fuel : Nat) (t : Tab) {s : σ}, I s → I (
     | none => cases owned <;> exact hs
     | some q =>
       dsimp only
-      have a := admit_notes keep (.ratio t q) hs
-      generalize g.admit (.ratio t q) s = r at a ⊢
+      have a := allow_notes keep (.ratio t q) hs
+      generalize g.allow (.ratio t q) s = r at a ⊢
       match r, a with
       | .error _, a => exact a
       | .ok s, a =>
