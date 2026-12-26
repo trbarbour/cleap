@@ -1,0 +1,267 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"14 keys, full tree of 8, 1 at the end",p,10,4.418,6.122
+1,"14 keys, full tree of 8, 1 at the end",r,10,5.197,6.536
+1,"14 keys, full tree of 8, 1 at the end",l,10,80.756,215.355
+1,"14 keys, full tree of 8, 16 from the start",p,10,6.014,8.067
+1,"14 keys, full tree of 8, 16 from the start",r,10,16.833,12.069
+1,"14 keys, full tree of 8, 16 from the start",l,10,5.209,9.246
+1,"14 keys, full tree of 8, 16 across the middle",p,10,5.497,8.075
+1,"14 keys, full tree of 8, 16 across the middle",r,10,26.141,13.778
+1,"14 keys, full tree of 8, 16 across the middle",l,10,33.019,113.889
+1,"14 keys, full tree of 8, 16 at the end",p,10,4.545,7.974
+1,"14 keys, full tree of 8, 16 at the end",r,10,32.157,15.438
+1,"14 keys, full tree of 8, 16 at the end",l,10,80.019,217.904
+1,"14 keys, full tree of 8, 256 from the start",p,10,26.552,71.250
+1,"14 keys, full tree of 8, 256 from the start",r,10,226.875,144.141
+1,"14 keys, full tree of 8, 256 from the start",l,10,22.810,85.118
+1,"14 keys, full tree of 8, 256 across the middle",p,10,30.330,70.853
+1,"14 keys, full tree of 8, 256 across the middle",r,10,213.671,163.518
+1,"14 keys, full tree of 8, 256 across the middle",l,10,63.547,188.159
+1,"14 keys, full tree of 8, 256 at the end",p,10,22.492,70.391
+1,"14 keys, full tree of 8, 256 at the end",r,10,244.198,182.858
+1,"14 keys, full tree of 8, 256 at the end",l,10,75.806,291.098
+1,"64 keys, comb of 16, 1 across the middle",p,10,10.071,2.775
+1,"64 keys, comb of 16, 1 across the middle",r,10,414.079,11.319
+1,"64 keys, comb of 16, 16 across the middle",p,10,22.686,6.374
+1,"64 keys, comb of 16, 16 across the middle",r,10,2652.037,113.496
+1,"256 keys, comb of 16, 1 across the middle",p,1,67.893,2.716
+1,"256 keys, comb of 16, 1 across the middle",r,1,9503.690,18.394
+1,"256 keys, comb of 16, 16 across the middle",p,1,88.679,4.401
+1,"14 keys, the sizes alone",d,10,1.525,0.335
+1,"64 keys, the sizes alone",d,10,7.790,2.135
+1,"256 keys, the sizes alone",d,1,31.243,2.541
+1,start and stop,-,0,1.139,0.073
+1,"14 keys, full tree of 8, 1 from the start",p,10,4.770,6.137
+1,"14 keys, full tree of 8, 1 from the start",r,10,4.930,6.302
+1,"14 keys, full tree of 8, 1 from the start",l,10,4.383,6.631
+1,"14 keys, full tree of 8, 1 across the middle",p,10,3.904,6.122
+1,"14 keys, full tree of 8, 1 across the middle",r,10,6.119,6.505
+1,"14 keys, full tree of 8, 1 across the middle",l,10,44.318,110.758
+2,"14 keys, full tree of 8, 16 across the middle",r,10,23.722,13.778
+2,"14 keys, full tree of 8, 16 across the middle",l,10,42.474,113.889
+2,"14 keys, full tree of 8, 16 at the end",p,10,5.389,7.974
+2,"14 keys, full tree of 8, 16 at the end",r,10,30.474,15.438
+2,"14 keys, full tree of 8, 16 at the end",l,10,82.474,217.904
+2,"14 keys, full tree of 8, 256 from the start",p,10,19.892,71.250
+2,"14 keys, full tree of 8, 256 from the start",r,10,193.003,144.141
+2,"14 keys, full tree of 8, 256 from the start",l,10,25.864,85.118
+2,"14 keys, full tree of 8, 256 across the middle",p,10,21.908,70.853
+2,"14 keys, full tree of 8, 256 across the middle",r,10,267.680,163.518
+2,"14 keys, full tree of 8, 256 across the middle",l,10,64.135,188.159
+2,"14 keys, full tree of 8, 256 at the end",p,10,27.978,70.391
+2,"14 keys, full tree of 8, 256 at the end",r,10,349.508,182.858
+2,"14 keys, full tree of 8, 256 at the end",l,10,106.871,291.098
+2,"64 keys, comb of 16, 1 across the middle",p,10,11.777,2.775
+2,"64 keys, comb of 16, 1 across the middle",r,10,353.784,11.319
+2,"64 keys, comb of 16, 16 across the middle",p,10,18.702,6.374
+2,"64 keys, comb of 16, 16 across the middle",r,10,4264.409,113.496
+2,"256 keys, comb of 16, 1 across the middle",p,1,66.469,2.716
+2,"256 keys, comb of 16, 1 across the middle",r,1,4715.927,18.394
+2,"256 keys, comb of 16, 16 across the middle",p,1,90.363,4.401
+2,"14 keys, the sizes alone",d,10,1.801,0.335
+2,"64 keys, the sizes alone",d,10,5.954,2.135
+2,"256 keys, the sizes alone",d,1,28.041,2.541
+2,start and stop,-,0,1.037,0.073
+2,"14 keys, full tree of 8, 1 from the start",p,10,4.609,6.137
+2,"14 keys, full tree of 8, 1 from the start",r,10,5.464,6.302
+2,"14 keys, full tree of 8, 1 from the start",l,10,4.679,6.631
+2,"14 keys, full tree of 8, 1 across the middle",p,10,4.150,6.122
+2,"14 keys, full tree of 8, 1 across the middle",r,10,6.100,6.505
+2,"14 keys, full tree of 8, 1 across the middle",l,10,35.725,110.758
+2,"14 keys, full tree of 8, 1 at the end",p,10,3.344,6.122
+2,"14 keys, full tree of 8, 1 at the end",r,10,5.450,6.536
+2,"14 keys, full tree of 8, 1 at the end",l,10,56.137,215.355
+2,"14 keys, full tree of 8, 16 from the start",p,10,4.918,8.067
+2,"14 keys, full tree of 8, 16 from the start",r,10,14.832,12.069
+2,"14 keys, full tree of 8, 16 from the start",l,10,3.775,9.246
+2,"14 keys, full tree of 8, 16 across the middle",p,10,5.268,8.075
+3,"14 keys, full tree of 8, 256 from the start",l,10,23.705,85.118
+3,"14 keys, full tree of 8, 256 across the middle",p,10,16.498,70.853
+3,"14 keys, full tree of 8, 256 across the middle",r,10,230.232,163.518
+3,"14 keys, full tree of 8, 256 across the middle",l,10,44.248,188.159
+3,"14 keys, full tree of 8, 256 at the end",p,10,18.932,70.391
+3,"14 keys, full tree of 8, 256 at the end",r,10,296.280,182.858
+3,"14 keys, full tree of 8, 256 at the end",l,10,71.289,291.098
+3,"64 keys, comb of 16, 1 across the middle",p,10,13.863,2.775
+3,"64 keys, comb of 16, 1 across the middle",r,10,357.341,11.319
+3,"64 keys, comb of 16, 16 across the middle",p,10,15.450,6.374
+3,"64 keys, comb of 16, 16 across the middle",r,10,2509.824,113.496
+3,"256 keys, comb of 16, 1 across the middle",p,1,51.205,2.716
+3,"256 keys, comb of 16, 1 across the middle",r,1,4743.160,18.394
+3,"256 keys, comb of 16, 16 across the middle",p,1,83.751,4.401
+3,"14 keys, the sizes alone",d,10,0.989,0.335
+3,"64 keys, the sizes alone",d,10,6.474,2.135
+3,"256 keys, the sizes alone",d,1,27.782,2.541
+3,start and stop,-,0,0.812,0.073
+3,"14 keys, full tree of 8, 1 from the start",p,10,3.338,6.137
+3,"14 keys, full tree of 8, 1 from the start",r,10,5.063,6.302
+3,"14 keys, full tree of 8, 1 from the start",l,10,3.359,6.631
+3,"14 keys, full tree of 8, 1 across the middle",p,10,3.377,6.122
+3,"14 keys, full tree of 8, 1 across the middle",r,10,4.263,6.505
+3,"14 keys, full tree of 8, 1 across the middle",l,10,30.931,110.758
+3,"14 keys, full tree of 8, 1 at the end",p,10,3.434,6.122
+3,"14 keys, full tree of 8, 1 at the end",r,10,4.210,6.536
+3,"14 keys, full tree of 8, 1 at the end",l,10,66.968,215.355
+3,"14 keys, full tree of 8, 16 from the start",p,10,4.278,8.067
+3,"14 keys, full tree of 8, 16 from the start",r,10,18.100,12.069
+3,"14 keys, full tree of 8, 16 from the start",l,10,4.352,9.246
+3,"14 keys, full tree of 8, 16 across the middle",p,10,5.526,8.075
+3,"14 keys, full tree of 8, 16 across the middle",r,10,18.880,13.778
+3,"14 keys, full tree of 8, 16 across the middle",l,10,30.587,113.889
+3,"14 keys, full tree of 8, 16 at the end",p,10,5.155,7.974
+3,"14 keys, full tree of 8, 16 at the end",r,10,22.071,15.438
+3,"14 keys, full tree of 8, 16 at the end",l,10,52.162,217.904
+3,"14 keys, full tree of 8, 256 from the start",p,10,18.315,71.250
+3,"14 keys, full tree of 8, 256 from the start",r,10,168.271,144.141
+4,"64 keys, comb of 16, 1 across the middle",p,10,10.202,2.775
+4,"64 keys, comb of 16, 1 across the middle",r,10,343.058,11.319
+4,"64 keys, comb of 16, 16 across the middle",p,10,17.651,6.374
+4,"64 keys, comb of 16, 16 across the middle",r,10,2411.383,113.496
+4,"256 keys, comb of 16, 1 across the middle",p,1,52.408,2.716
+4,"256 keys, comb of 16, 1 across the middle",r,1,4787.216,18.394
+4,"256 keys, comb of 16, 16 across the middle",p,1,85.308,4.401
+4,"14 keys, the sizes alone",d,10,1.217,0.335
+4,"64 keys, the sizes alone",d,10,6.510,2.135
+4,"256 keys, the sizes alone",d,1,27.138,2.541
+4,start and stop,-,0,0.944,0.073
+4,"14 keys, full tree of 8, 1 from the start",p,10,4.195,6.137
+4,"14 keys, full tree of 8, 1 from the start",r,10,4.090,6.302
+4,"14 keys, full tree of 8, 1 from the start",l,10,3.676,6.631
+4,"14 keys, full tree of 8, 1 across the middle",p,10,4.061,6.122
+4,"14 keys, full tree of 8, 1 across the middle",r,10,5.389,6.505
+4,"14 keys, full tree of 8, 1 across the middle",l,10,36.056,110.758
+4,"14 keys, full tree of 8, 1 at the end",p,10,3.999,6.122
+4,"14 keys, full tree of 8, 1 at the end",r,10,4.818,6.536
+4,"14 keys, full tree of 8, 1 at the end",l,10,52.415,215.355
+4,"14 keys, full tree of 8, 16 from the start",p,10,3.698,8.067
+4,"14 keys, full tree of 8, 16 from the start",r,10,18.658,12.069
+4,"14 keys, full tree of 8, 16 from the start",l,10,7.532,9.246
+4,"14 keys, full tree of 8, 16 across the middle",p,10,5.363,8.075
+4,"14 keys, full tree of 8, 16 across the middle",r,10,19.159,13.778
+4,"14 keys, full tree of 8, 16 across the middle",l,10,30.471,113.889
+4,"14 keys, full tree of 8, 16 at the end",p,10,6.695,7.974
+4,"14 keys, full tree of 8, 16 at the end",r,10,30.600,15.438
+4,"14 keys, full tree of 8, 16 at the end",l,10,75.407,217.904
+4,"14 keys, full tree of 8, 256 from the start",p,10,23.336,71.250
+4,"14 keys, full tree of 8, 256 from the start",r,10,187.261,144.141
+4,"14 keys, full tree of 8, 256 from the start",l,10,17.219,85.118
+4,"14 keys, full tree of 8, 256 across the middle",p,10,24.378,70.853
+4,"14 keys, full tree of 8, 256 across the middle",r,10,209.722,163.518
+4,"14 keys, full tree of 8, 256 across the middle",l,10,56.520,188.159
+4,"14 keys, full tree of 8, 256 at the end",p,10,23.803,70.391
+4,"14 keys, full tree of 8, 256 at the end",r,10,224.072,182.858
+4,"14 keys, full tree of 8, 256 at the end",l,10,119.866,291.098
+5,"14 keys, the sizes alone",d,10,1.175,0.335
+5,"64 keys, the sizes alone",d,10,5.526,2.135
+5,"256 keys, the sizes alone",d,1,32.374,2.541
+5,start and stop,-,0,1.227,0.073
+5,"14 keys, full tree of 8, 1 from the start",p,10,3.878,6.137
+5,"14 keys, full tree of 8, 1 from the start",r,10,3.974,6.302
+5,"14 keys, full tree of 8, 1 from the start",l,10,3.450,6.631
+5,"14 keys, full tree of 8, 1 across the middle",p,10,3.195,6.122
+5,"14 keys, full tree of 8, 1 across the middle",r,10,5.833,6.505
+5,"14 keys, full tree of 8, 1 across the middle",l,10,41.236,110.758
+5,"14 keys, full tree of 8, 1 at the end",p,10,3.837,6.122
+5,"14 keys, full tree of 8, 1 at the end",r,10,4.439,6.536
+5,"14 keys, full tree of 8, 1 at the end",l,10,59.171,215.355
+5,"14 keys, full tree of 8, 16 from the start",p,10,5.262,8.067
+5,"14 keys, full tree of 8, 16 from the start",r,10,16.991,12.069
+5,"14 keys, full tree of 8, 16 from the start",l,10,5.915,9.246
+5,"14 keys, full tree of 8, 16 across the middle",p,10,4.201,8.075
+5,"14 keys, full tree of 8, 16 across the middle",r,10,23.758,13.778
+5,"14 keys, full tree of 8, 16 across the middle",l,10,32.247,113.889
+5,"14 keys, full tree of 8, 16 at the end",p,10,3.629,7.974
+5,"14 keys, full tree of 8, 16 at the end",r,10,25.857,15.438
+5,"14 keys, full tree of 8, 16 at the end",l,10,71.279,217.904
+5,"14 keys, full tree of 8, 256 from the start",p,10,17.828,71.250
+5,"14 keys, full tree of 8, 256 from the start",r,10,170.928,144.141
+5,"14 keys, full tree of 8, 256 from the start",l,10,19.470,85.118
+5,"14 keys, full tree of 8, 256 across the middle",p,10,17.784,70.853
+5,"14 keys, full tree of 8, 256 across the middle",r,10,275.093,163.518
+5,"14 keys, full tree of 8, 256 across the middle",l,10,60.097,188.159
+5,"14 keys, full tree of 8, 256 at the end",p,10,17.717,70.391
+5,"14 keys, full tree of 8, 256 at the end",r,10,232.206,182.858
+5,"14 keys, full tree of 8, 256 at the end",l,10,83.227,291.098
+5,"64 keys, comb of 16, 1 across the middle",p,10,9.776,2.775
+5,"64 keys, comb of 16, 1 across the middle",r,10,335.928,11.319
+5,"64 keys, comb of 16, 16 across the middle",p,10,20.273,6.374
+5,"64 keys, comb of 16, 16 across the middle",r,10,2787.273,113.496
+5,"256 keys, comb of 16, 1 across the middle",p,1,60.035,2.716
+5,"256 keys, comb of 16, 1 across the middle",r,1,5523.816,18.394
+5,"256 keys, comb of 16, 16 across the middle",p,1,114.567,4.401
+6,"14 keys, full tree of 8, 1 across the middle",p,10,4.403,6.122
+6,"14 keys, full tree of 8, 1 across the middle",r,10,4.856,6.505
+6,"14 keys, full tree of 8, 1 across the middle",l,10,35.413,110.758
+6,"14 keys, full tree of 8, 1 at the end",p,10,3.107,6.122
+6,"14 keys, full tree of 8, 1 at the end",r,10,4.112,6.536
+6,"14 keys, full tree of 8, 1 at the end",l,10,55.271,215.355
+6,"14 keys, full tree of 8, 16 from the start",p,10,5.063,8.067
+6,"14 keys, full tree of 8, 16 from the start",r,10,18.102,12.069
+6,"14 keys, full tree of 8, 16 from the start",l,10,5.048,9.246
+6,"14 keys, full tree of 8, 16 across the middle",p,10,5.145,8.075
+6,"14 keys, full tree of 8, 16 across the middle",r,10,23.399,13.778
+6,"14 keys, full tree of 8, 16 across the middle",l,10,36.769,113.889
+6,"14 keys, full tree of 8, 16 at the end",p,10,4.837,7.974
+6,"14 keys, full tree of 8, 16 at the end",r,10,28.542,15.438
+6,"14 keys, full tree of 8, 16 at the end",l,10,60.924,217.904
+6,"14 keys, full tree of 8, 256 from the start",p,10,18.322,71.250
+6,"14 keys, full tree of 8, 256 from the start",r,10,174.628,144.141
+6,"14 keys, full tree of 8, 256 from the start",l,10,18.540,85.118
+6,"14 keys, full tree of 8, 256 across the middle",p,10,24.580,70.853
+6,"14 keys, full tree of 8, 256 across the middle",r,10,210.595,163.518
+6,"14 keys, full tree of 8, 256 across the middle",l,10,53.205,188.159
+6,"14 keys, full tree of 8, 256 at the end",p,10,24.916,70.391
+6,"14 keys, full tree of 8, 256 at the end",r,10,246.666,182.858
+6,"14 keys, full tree of 8, 256 at the end",l,10,72.713,291.098
+6,"64 keys, comb of 16, 1 across the middle",p,10,11.029,2.775
+6,"64 keys, comb of 16, 1 across the middle",r,10,354.742,11.319
+6,"64 keys, comb of 16, 16 across the middle",p,10,18.905,6.374
+6,"64 keys, comb of 16, 16 across the middle",r,10,2591.786,113.496
+6,"256 keys, comb of 16, 1 across the middle",p,1,73.462,2.716
+6,"256 keys, comb of 16, 1 across the middle",r,1,4983.149,18.394
+6,"256 keys, comb of 16, 16 across the middle",p,1,81.678,4.401
+6,"14 keys, the sizes alone",d,10,1.219,0.335
+6,"64 keys, the sizes alone",d,10,6.661,2.135
+6,"256 keys, the sizes alone",d,1,28.008,2.541
+6,start and stop,-,0,1.243,0.073
+6,"14 keys, full tree of 8, 1 from the start",p,10,4.541,6.137
+6,"14 keys, full tree of 8, 1 from the start",r,10,4.888,6.302
+6,"14 keys, full tree of 8, 1 from the start",l,10,4.492,6.631
+7,"14 keys, full tree of 8, 16 from the start",r,10,13.866,12.069
+7,"14 keys, full tree of 8, 16 from the start",l,10,3.804,9.246
+7,"14 keys, full tree of 8, 16 across the middle",p,10,3.812,8.075
+7,"14 keys, full tree of 8, 16 across the middle",r,10,18.044,13.778
+7,"14 keys, full tree of 8, 16 across the middle",l,10,41.373,113.889
+7,"14 keys, full tree of 8, 16 at the end",p,10,5.436,7.974
+7,"14 keys, full tree of 8, 16 at the end",r,10,24.905,15.438
+7,"14 keys, full tree of 8, 16 at the end",l,10,54.700,217.904
+7,"14 keys, full tree of 8, 256 from the start",p,10,20.056,71.250
+7,"14 keys, full tree of 8, 256 from the start",r,10,174.771,144.141
+7,"14 keys, full tree of 8, 256 from the start",l,10,24.180,85.118
+7,"14 keys, full tree of 8, 256 across the middle",p,10,22.004,70.853
+7,"14 keys, full tree of 8, 256 across the middle",r,10,278.017,163.518
+7,"14 keys, full tree of 8, 256 across the middle",l,10,64.340,188.159
+7,"14 keys, full tree of 8, 256 at the end",p,10,23.335,70.391
+7,"14 keys, full tree of 8, 256 at the end",r,10,303.332,182.858
+7,"14 keys, full tree of 8, 256 at the end",l,10,93.651,291.098
+7,"64 keys, comb of 16, 1 across the middle",p,10,12.502,2.775
+7,"64 keys, comb of 16, 1 across the middle",r,10,412.663,11.319
+7,"64 keys, comb of 16, 16 across the middle",p,10,20.224,6.374
+7,"64 keys, comb of 16, 16 across the middle",r,10,3620.541,113.496
+7,"256 keys, comb of 16, 1 across the middle",p,1,59.025,2.716
+7,"256 keys, comb of 16, 1 across the middle",r,1,5012.799,18.394
+7,"256 keys, comb of 16, 16 across the middle",p,1,80.536,4.401
+7,"14 keys, the sizes alone",d,10,1.409,0.335
+7,"64 keys, the sizes alone",d,10,6.776,2.135
+7,"256 keys, the sizes alone",d,1,31.762,2.541
+7,start and stop,-,0,0.790,0.073
+7,"14 keys, full tree of 8, 1 from the start",p,10,4.493,6.137
+7,"14 keys, full tree of 8, 1 from the start",r,10,4.228,6.302
+7,"14 keys, full tree of 8, 1 from the start",l,10,4.137,6.631
+7,"14 keys, full tree of 8, 1 across the middle",p,10,4.349,6.122
+7,"14 keys, full tree of 8, 1 across the middle",r,10,4.369,6.505
+7,"14 keys, full tree of 8, 1 across the middle",l,10,29.375,110.758
+7,"14 keys, full tree of 8, 1 at the end",p,10,3.146,6.122
+7,"14 keys, full tree of 8, 1 at the end",r,10,5.317,6.536
+7,"14 keys, full tree of 8, 1 at the end",l,10,75.639,215.355
+7,"14 keys, full tree of 8, 16 from the start",p,10,4.779,8.067

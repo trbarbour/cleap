@@ -1,0 +1,9 @@
+# Step CA23H. ../gate.py explains the kinds.
+driver	ca23h/Main.agda	--cubical-compatible	CA23H.Program as a program; what ca23h/run.py compares, counts and times
+library	ca23h/ca23h.agda-lib	name: cleap-agda-ca23h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23H/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA23H/Page.agda	--safe --cubical-compatible
+support-root	clients/CA23H/Program.agda	--safe --cubical-compatible	reads requests and prints a page of the table by path, from the page, by repeated selection, from the list and by two wrong ways, or the sum of the block sizes; what ca23h/run.py compares, counts and times when compiled
+refused	test/refused/CA23H/LexicographicPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23H/StaleOffset.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

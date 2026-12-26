@@ -1,0 +1,41 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 1.04 (0.79-1.24) | 0.07 | 0.05
+14 keys, full tree of 8, 1 from the start | p | 10 | 4.49 (3.34-4.77) | 6.14 | 0.14
+14 keys, full tree of 8, 1 from the start | r | 10 | 4.89 (3.97-5.46) | 6.30 | 0.14
+14 keys, full tree of 8, 1 from the start | l | 10 | 4.14 (3.36-4.68) | 6.63 | 0.14
+14 keys, full tree of 8, 1 across the middle | p | 10 | 4.06 (3.19-4.40) | 6.12 | 0.14
+14 keys, full tree of 8, 1 across the middle | r | 10 | 5.39 (4.26-6.12) | 6.50 | 0.14
+14 keys, full tree of 8, 1 across the middle | l | 10 | 35.73 (29.38-44.32) | 110.76 | 0.14
+14 keys, full tree of 8, 1 at the end | p | 10 | 3.43 (3.11-4.42) | 6.12 | 0.14
+14 keys, full tree of 8, 1 at the end | r | 10 | 4.82 (4.11-5.45) | 6.54 | 0.14
+14 keys, full tree of 8, 1 at the end | l | 10 | 59.17 (52.42-80.76) | 215.35 | 0.14
+14 keys, full tree of 8, 16 from the start | p | 10 | 4.92 (3.70-6.01) | 8.07 | 0.15
+14 keys, full tree of 8, 16 from the start | r | 10 | 16.99 (13.87-18.66) | 12.07 | 0.14
+14 keys, full tree of 8, 16 from the start | l | 10 | 5.05 (3.78-7.53) | 9.25 | 0.15
+14 keys, full tree of 8, 16 across the middle | p | 10 | 5.27 (3.81-5.53) | 8.07 | 0.15
+14 keys, full tree of 8, 16 across the middle | r | 10 | 23.40 (18.04-26.14) | 13.78 | 0.14
+14 keys, full tree of 8, 16 across the middle | l | 10 | 33.02 (30.47-42.47) | 113.89 | 0.14
+14 keys, full tree of 8, 16 at the end | p | 10 | 5.16 (3.63-6.70) | 7.97 | 0.15
+14 keys, full tree of 8, 16 at the end | r | 10 | 28.54 (22.07-32.16) | 15.44 | 0.14
+14 keys, full tree of 8, 16 at the end | l | 10 | 71.28 (52.16-82.47) | 217.90 | 0.14
+14 keys, full tree of 8, 256 from the start | p | 10 | 19.89 (17.83-26.55) | 71.25 | 0.25
+14 keys, full tree of 8, 256 from the start | r | 10 | 174.77 (168.27-226.88) | 144.14 | 0.24
+14 keys, full tree of 8, 256 from the start | l | 10 | 22.81 (17.22-25.86) | 85.12 | 0.25
+14 keys, full tree of 8, 256 across the middle | p | 10 | 22.00 (16.50-30.33) | 70.85 | 0.24
+14 keys, full tree of 8, 256 across the middle | r | 10 | 230.23 (209.72-278.02) | 163.52 | 0.24
+14 keys, full tree of 8, 256 across the middle | l | 10 | 60.10 (44.25-64.34) | 188.16 | 0.24
+14 keys, full tree of 8, 256 at the end | p | 10 | 23.34 (17.72-27.98) | 70.39 | 0.24
+14 keys, full tree of 8, 256 at the end | r | 10 | 246.67 (224.07-349.51) | 182.86 | 0.24
+14 keys, full tree of 8, 256 at the end | l | 10 | 83.23 (71.29-119.87) | 291.10 | 0.24
+64 keys, comb of 16, 1 across the middle | p | 10 | 11.03 (9.78-13.86) | 2.77 | 0.13
+64 keys, comb of 16, 1 across the middle | r | 10 | 354.74 (335.93-414.08) | 11.32 | 0.13
+64 keys, comb of 16, 16 across the middle | p | 10 | 18.91 (15.45-22.69) | 6.37 | 0.15
+64 keys, comb of 16, 16 across the middle | r | 10 | 2652.04 (2411.38-4264.41) | 113.50 | 0.13
+256 keys, comb of 16, 1 across the middle | p | 1 | 60.03 (51.20-73.46) | 2.72 | 0.88
+256 keys, comb of 16, 1 across the middle | r | 1 | 4983.15 (4715.93-9503.69) | 18.39 | 0.86
+256 keys, comb of 16, 16 across the middle | p | 1 | 85.31 (80.54-114.57) | 4.40 | 0.93
+14 keys, the sizes alone | d | 10 | 1.22 (0.99-1.80) | 0.34 | 0.07
+64 keys, the sizes alone | d | 10 | 6.51 (5.53-7.79) | 2.13 | 0.12
+256 keys, the sizes alone | d | 1 | 28.04 (27.14-32.37) | 2.54 | 0.84
