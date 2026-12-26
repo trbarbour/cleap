@@ -1,0 +1,16 @@
+# Step M90 (doc/TASK-LEAN-AFTER-811.md): both ends of a box in one pass, on many requests, outside the build. `run.sh` says how to use it.
+name = "M90Measure"
+defaultTargets = ["m90"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m90"
+root = "Measure"

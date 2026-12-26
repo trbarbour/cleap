@@ -1,0 +1,57 @@
+small: 400 requests
+held: 3000 requests
+tens: 200 requests
+run	way	requests	equal	reported steps	counted steps	counted, other than the model
+plain	m63	400	400	3856	3856	-
+plain	m75	400	400	3856	3856	-
+plain	m51	400	400	3856	5593	-
+  229 ended in the first part: excluded, divisors left out: -
+  121 ended in the first part: point, divisors left out: -
+  1 ended in the second part: excluded, divisors left out: -
+  49 ended in the second part: point, divisors left out: -
+tens	m63	200	200	4192	4192	-
+  105 ended in the first part: excluded, divisors left out: -
+  37 ended in the first part: point, divisors left out: -
+  3 ended in the second part: point, divisors left out: -
+  49 ended in the second part: point, divisors left out: exhausted
+  6 ended in the second part: stopped closed, divisors left out: exhausted
+few	m63	400	400	5735	5735	-
+  227 ended in the first part: excluded, divisors left out: -
+  76 ended in the first part: point, divisors left out: -
+  50 ended in the second part: point, divisors left out: -
+  47 ended in the second part: stopped facts, divisors left out: -
+round	m63	400	400	3699	3699	-
+  226 ended in the first part: excluded, divisors left out: -
+  63 ended in the first part: point, divisors left out: -
+  22 ended in the second part: point, divisors left out: -
+  89 ended in the second part: stopped rounds, divisors left out: -
+steps	m63	400	400	1046	1046	-
+  224 ended in the first part: excluded, divisors left out: -
+  75 ended in the first part: point, divisors left out: -
+  101 ended in the second part: stopped pivots, divisors left out: -
+archive	m63	400	400	4603	4603	-
+  229 ended in the first part: excluded, divisors left out: -
+  121 ended in the first part: point, divisors left out: -
+  18 ended in the second part: point, divisors left out: -
+  8 ended in the second part: point, divisors left out: skipped
+  15 ended in the second part: stopped archive, divisors left out: -
+  9 ended in the second part: stopped archive, divisors left out: skipped
+m63: 5919 ms by medians, runs 5870 to 6523 ms
+m75: 6339 ms by medians, runs 5826 to 8342 ms
+m51: 7155 ms by medians, runs 7138 to 8648 ms
+m51 / m75, answered in the first part: 2228 requests, median 1.77, tenths 1.27 to 2.21
+m51 / m75, answered in the second part: 772 requests, median 1.37, tenths 1.00 to 1.84
+totals: tables 6159, pivots 268991, cells 52735920, points 1239, offers 228103, divisors 192773, replays 1695, lines 1845
+time of m63 against tables: rank correlation 0.849, correlation 0.576
+time of m63 against pivots: rank correlation 0.960, correlation 0.949
+time of m63 against cells: rank correlation 0.975, correlation 0.972
+time of m63 against points: rank correlation 0.520, correlation 0.106
+time of m63 against offers: rank correlation 0.855, correlation 0.723
+time of m63 against divisors: rank correlation 0.852, correlation 0.671
+time of m63 against replays: rank correlation -0.589, correlation -0.296
+time of m63 against lines: rank correlation -0.569, correlation -0.104
+ns for each reported step, first part: 789 requests with 5 steps or more, median 6248, tenths 3717 to 22866
+ns for each reported step, second part: 772 requests with 5 steps or more, median 18346, tenths 11895 to 32409
+ns for each entry, first part: 789 requests with 5 steps or more, median 161, tenths 115 to 301
+ns for each entry, second part: 772 requests with 5 steps or more, median 196, tenths 95 to 454
+same report, least and most time: (335.473, 'X:2069', '2,22,1824,1,53,47,0,0') and (633.523, 'X:2023', '2,22,3570,1,47,47,0,0')
