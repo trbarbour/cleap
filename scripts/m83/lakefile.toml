@@ -1,0 +1,16 @@
+# Step M83 (doc/TASK-LEAN-AFTER-754.md): checks before both kinds of sum, outside the build. `run.sh` says how to use it.
+name = "M83Measure"
+defaultTargets = ["m83"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m83"
+root = "Measure"

@@ -1,0 +1,12 @@
+# Step CA23S. ../gate.py explains the kinds.
+core-root	clients/CA23S/Bounds.agda	--safe --cubical-compatible
+core-root	clients/CA23S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23S/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA23S/Lists.agda	--safe --cubical-compatible
+core-root	clients/CA23S/Order.agda	--safe --cubical-compatible
+core-root	clients/CA23S/Universe.agda	--safe --cubical-compatible
+refused	test/refused/CA23S/AllStringsNeeded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23S/NotYetFull.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23S/PlaceKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23S/PresetForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23S/WitnessFoundAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

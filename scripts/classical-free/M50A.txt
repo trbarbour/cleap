@@ -1,0 +1,2 @@
+# Step M50A: the finders check proposed numbers in binary (REPORT-M50 section 6).
+Cleap/Bridge/M50Core.lean
