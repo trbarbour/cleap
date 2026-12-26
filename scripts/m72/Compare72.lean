@@ -25,7 +25,7 @@ def kind : Result → String × String
   | .shown text => ("shown", text)
   | .failed why => (match why with
       | .tooLarge .. => "tooLarge" | .timeout _ => "timeout" | .exit _ => "exit" | .unable _ => "unable" | .tooLong _ => "tooLong" | .malformed _ => "malformed"
-      | .stale => "stale" | .truncated => "truncated", why.text)
+      | .stale => "stale" | .truncated => "truncated" | .unread _ => "unread", why.text)
   | .refused ps => ("refused", ", ".intercalate ps)
 
 def runArm (arm : String) (e : Term) (lim : Limits := {}) : CommandElabM (String × String × String) := do

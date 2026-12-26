@@ -26,6 +26,8 @@ inductive Failure where
   | malformed (why : String)
   | stale
   | truncated
+  /-- The reply is whole, but this process can't read it or make its message within its own limits. -/
+  | unread (why : String)
   deriving Repr, DecidableEq
 
 def Failure.text : Failure → String
@@ -37,6 +39,7 @@ def Failure.text : Failure → String
   | .malformed why => s!"the reply is malformed: {why}"
   | .stale => "the reply is to another request"
   | .truncated => "the reply is truncated"
+  | .unread why => s!"the reply can't be read here: {why}"
 
 /-! ## Terms as text -/
 

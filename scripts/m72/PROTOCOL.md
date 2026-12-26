@@ -59,3 +59,7 @@ It is worth a proposal as a **first choice** if also the median over the client 
 - After the first of the three rounds over the client requests: the worker couldn't write a reply with a text in it, such as the name of a rule that is left out. 20 of the 216 requests
   gave "the search didn't run" for that reason. The format now has texts, and `Check.lean` has such a request. That round isn't counted, and all parts started again. No limit, arm, request or
   rule changed.
+- After the last measure: at inputs of 10,000 and 30,000 the parent couldn't read the whole reply, and Lean's error for the recursion depth ended the command without the reason that the
+  protocol asks for. It now gives the reason (`Failure.unread`), like each other failure. The controls and the large inputs were run again. The client and generated requests weren't, since
+  only the path after such an error changed.
+- Builds of other steps ran beside most of the generated requests and beside the large inputs. The worker for `wide:140() 3` was ended for lack of memory then. It was run again alone, and that run counts.

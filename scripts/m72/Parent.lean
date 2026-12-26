@@ -122,6 +122,12 @@ def ask (lim : Limits) (fault : String) (a ty : Expr) : MetaM (Except Failure (E
     setEnv env
     IO.FS.removeDirAll dir
 
+/-- An error of this process's own reading, also one of depth or heartbeats, ends the reading and not the command. An interrupt goes on. -/
+def reading {α : Type} (act : MetaM (Except Failure α)) : MetaM (Except Failure α) :=
+  tryCatchRuntimeEx act fun x => do
+    if x.isInterrupt then throw x
+    return .error (.unread (← x.toMessageData.toString))
+
 /-- **One request.** -/
 def execute (e : Term) (lim : Limits := {}) (fault : String := "none") : TermElabM (Result × Times) := M65.reading do
   let ((a, ty, isValue), t1) ← M65.clocked fun _ => M65.answer e
@@ -134,17 +140,19 @@ def execute (e : Term) (lim : Limits := {}) (fault : String := "none") : TermEla
   match got with
   | .error why => return (.failed why, t)
   | .ok (e, inside) =>
-    let (made, read) ← M65.clocked fun _ => do
+    let (made, read) ← M65.clocked fun _ => reading do
       let lit ← withTransparency .all (M65.normal e)
       let r ← if isValue then pure ((M65.from? lit : Option ValueReply).map M65.AnyRecord.value) else do
         let ty ← withTransparency .all (M65.normal (← whnf ty).getAppArgs[1]!)
         let some b := (M65.from? ty : Option Cleap.Source.Ty) | throwError "the result's type isn't read: {ty}"
         pure ((M65.from? lit : Option (AnyReply b)).map (M65.AnyRecord.any b))
       match r with
-      | none => return none
-      | some r => return some (r.text ops, ← M65.confirmation .core a lit isValue, lit)
+      | none => return .error (.malformed "not a reply of this type")
+      | some r => return .ok (r.text ops, ← M65.confirmation .core a lit isValue, lit)
     let t := { t with inside, read }
-    let some (text, (p, h), lit) := made | return (.failed (.malformed "not a reply of this type"), t)
+    let (text, (p, h), lit) ← match made with
+      | .error why => return (.failed why, t)
+      | .ok x => pure x
     let (verdict, kernel) ← M65.clocked fun _ => M65.kernelAccepts p h
     let t := { t with kernel }
     match verdict with

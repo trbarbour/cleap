@@ -107,7 +107,7 @@ def large(out: Path) -> None:
         print(f"  {int(size):>10,} {arm:7} {code:>4} {int(ms):>7,}  {said or 'nothing'}  {why}")
 
 
-KINDS = {"shown", "tooLarge", "timeout", "exit", "unable", "tooLong", "malformed", "stale", "truncated", "refused", "failed", "error"}
+KINDS = {"shown", "tooLarge", "timeout", "exit", "unable", "tooLong", "malformed", "stale", "truncated", "unread", "refused", "failed", "error"}
 
 
 if __name__ == "__main__":
