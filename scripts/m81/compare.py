@@ -5,6 +5,8 @@
     compare.py DIR controls        the same requests with each part of the record changed; DIR/controls.tsv
     compare.py DIR generated       the generated requests of step M65, a new process for each request and arm; DIR/generated.tsv
     compare.py DIR repeats KEY…    these client requests eight more times; DIR/repeats.tsv
+    compare.py DIR adopted         the command as step M81A left it, and as it was, on all client requests twice; DIR/adopted.tsv
+    compare.py DIR adopted KEY…    the same on these client requests, six times; DIR/adopted-repeats.tsv
 
 `run.sh` sets LEAN_PATH. Only `controls`, and `generated` where nothing is timed, use more than one process at a time."""
 import sys
@@ -32,6 +34,17 @@ def client(out: Path, name: str = "client.tsv", rounds: int = 4, only: list[str]
             assert r.code == 0, r.out[-3000:]
             got = rows(r.out, "RUN", "WHY")
             assert sum(x.startswith("RUN") for x in got) == len(ARMS) * (len(only) if only else 216)
+            print(*got, sep="\n", file=f, flush=True)
+
+
+def adopted(out: Path, only: list[str] | None = None) -> None:
+    with (out / ("adopted.tsv" if only is None else "adopted-repeats.tsv")).open("w") as f:
+        for repeat in range(2 if only is None else 6):
+            made = m65.sections(f"m81_adopted {repeat}", only)
+            r = m65.lean(out, "import Adopted\nimport Client\n" + "\n".join(made if repeat % 2 == 0 else made[::-1]) + "\n", 3600)
+            assert r.code == 0, r.out[-3000:]
+            got = rows(r.out, "RUN")
+            assert len(got) == 2 * (len(only) if only else 216)
             print(*got, sep="\n", file=f, flush=True)
 
 
@@ -74,5 +87,7 @@ if __name__ == "__main__":
     here, what = Path(sys.argv[1]).resolve(), sys.argv[2]
     if what == "repeats":
         client(here, "repeats.tsv", 8, sys.argv[3:])
+    elif what == "adopted":
+        adopted(here, sys.argv[3:] or None)
     else:
         {"client": client, "controls": controls, "generated": generated}[what](here)

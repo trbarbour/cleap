@@ -10,7 +10,7 @@ Brief: `doc/TASK-LEAN-AFTER-726.md`, M65. Tree: `cf83846a`. Written before the c
 
 | Arm | Reading | Confirmation |
 | --- | --- | --- |
-| `today` | the elaborator of `#logic_neg_show`, taken from the source by `today.py`, with a clock | as today |
+| `today` | the elaborator of `#logic_neg_show`, as it was until step M81A, with a clock | as today |
 | `exact` | the record of `valueReply` or `anyReply`, reduced to data by `Meta`, without smart unfolding | one equation: the function's reply is this record |
 | `core` | the same | the same equation, but a record that names no rule left out doesn't say that there is none. Today's command doesn't confirm that either |
 

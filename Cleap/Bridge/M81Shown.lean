@@ -2,7 +2,7 @@ import Cleap.Bridge.M65Reply
 import Cleap.Bridge.M67Miss
 
 /-!
-# Cleap.Bridge.M81Shown: when two replies show the same, and a short proof that a reply is the displayed one (step M81, a study)
+# Cleap.Bridge.M81Shown: when two replies show the same, and a short proof that a reply is the displayed one (step M81)
 
 doc/TASK-LEAN-AFTER-754.md, M81; doc/reports/REPORT-M81.md. Step M65 confirms a whole reply by one equation. Its variant `core` leaves open whether another rule would
 have answered, so it accepts a record that hides such a rule. This module says what must be fixed, and how to fix it without running that rule's search again.
@@ -14,7 +14,7 @@ have answered, so it accepts a record that hides such a rule. This module says w
   looked for and nothing has to be shown.
 * **The displayed record** (`value_exact`, `any_exact`): the equation of `core` and that evidence give the equation with the whole reply. Nothing is left open.
 
-**No table and no command reads this module.**
+`#logic_neg_show` confirms a reply by these two theorems (step M81A, `NegShow`). No table reads this module.
 -/
 
 namespace Cleap.Bridge.M81Shown
