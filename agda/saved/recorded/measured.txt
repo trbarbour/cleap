@@ -1,0 +1,7 @@
+load | requests in one process | median ms of the process (least to most) | ms for one request, without the start
+nothing | 1 | 6 (4 to 6) | 0.000
+judge a text of this search | 2000 | 59 (48 to 72) | 0.026
+judge a number of 1,000 digits | 2000 | 1076 (1025 to 1457) | 0.535
+judge the same, of another query | 2000 | 887 (765 to 1107) | 0.441
+only refuse 1,000 digits as too long | 2000 | 97 (90 to 121) | 0.046
+judge it, and make its 2639 transitions again | 20 | 57 (43 to 60) | 2.573
