@@ -90,4 +90,4 @@ No time was measured, so there is no claim about speed.
 
 - `nix-shell agda/toolchain.nix --run 'python3 agda/ca20b/run.py'` compares and counts in a minute and a half. With `fault` it runs the two wrong programs. The results are in `agda/ca20b/recorded/`.
 - The audit: `agda/caf2/run.sh roots $(cat agda/ca20b/roots.txt)`. Inventory: `agda/caf3/inventory/CA20B.tsv`.
-- The study's whole check: `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh`.
+- The study's whole check: `CLEAP_AGDA_BASE=790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54 agda/scripts/check.sh`. All eight parts and the audit of the five roots passed on this baseline.
