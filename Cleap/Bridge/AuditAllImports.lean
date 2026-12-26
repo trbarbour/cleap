@@ -267,6 +267,7 @@ import Cleap.Bridge.M37Tests
 import Cleap.Bridge.M38Client
 import Cleap.Bridge.M38Rule
 import Cleap.Bridge.M38Tests
+import Cleap.Bridge.M39When
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M40Point
@@ -275,6 +276,8 @@ import Cleap.Bridge.M41Pair
 import Cleap.Bridge.M41Tests
 import Cleap.Bridge.M42Tests
 import Cleap.Bridge.M42Thin
+import Cleap.Bridge.M43Order
+import Cleap.Bridge.M43Tests
 import Cleap.Bridge.M44Scale
 import Cleap.Bridge.M44Tests
 import Cleap.Bridge.M45Lazy
@@ -539,6 +542,7 @@ import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
 import Cleap.Tests.LocalDiscovery
 import Cleap.Tests.M19Tests
+import Cleap.Tests.M39Tests
 import Cleap.Tests.Milestone
 import Cleap.Tests.Names
 import Cleap.Tests.NamesDefs
