@@ -63,3 +63,6 @@ It is worth a proposal as a **first choice** if also the median over the client 
   protocol asks for. It now gives the reason (`Failure.unread`), like each other failure. The controls and the large inputs were run again. The client and generated requests weren't, since
   only the path after such an error changed.
 - Builds of other steps ran beside most of the generated requests and beside the large inputs. The worker for `wide:140() 3` was ended for lack of memory then. It was run again alone, and that run counts.
+- After the review of PR 850: the client and the generated requests ran without a heartbeat limit, as in step M65, although the brief asks for normal kernel limits. The part `limits` runs each
+  once more under Lean's default of 200,000. It is for what is shown, not for times: three processes ran at once. Memory ran out once, beside a build. Three requests of the second process
+  that ended at that moment were run again alone, and those runs count.

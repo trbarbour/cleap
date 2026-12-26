@@ -4,7 +4,7 @@
 
 **It works, and it fails safely.** The search runs in a second Lean process, and nothing that it says is shown before the kernel has confirmed it. After each of 30 faults, a stack overflow among them, the first process went on and answered.
 
-**It shows every request.** Of 63 difficult generated requests today's command shows 44. The second process shows all 63.
+**It shows every request.** Of 63 difficult generated requests today's command shows 44, and 42 under Lean's default heartbeat limit. The second process shows all 63, with or without that limit.
 
 **It costs about 0.9 s for each request**, almost all of it the start of a Lean process. So it is a fallback for requests where today's command gives up, and no first choice.
 
@@ -68,7 +68,8 @@ Seconds. A client request counts with the median of three runs.
 | today's command | 44 | 0.6 | 40.5 | 363 |
 | a second process | **63** | 1.3 | 21.0 | 213 |
 
-- Today's command stops at the recursion depth on 18 of the other 19, and one takes more than 150 s.
+- **These runs had no heartbeat limit, as in step M65. Under Lean's default limit of 200,000 the second process still shows all 63, today's command 42.** Every client request is shown by each way then, and all messages stay the same. The kernel counts its own work for each theorem, and none of these checks reaches the limit.
+- Without the limit, today's command stops at the recursion depth on 18 of the other 19, and one takes more than 150 s.
 - The second process took from 18 to 78 s on those. Nearly all of that is the kernel's check, up to 75 s. The search took under 4 s on each of the 63.
 
 **Large inputs** of the query `sum2`:
@@ -105,7 +106,7 @@ A process that is kept running would save the 0.9 s. I haven't tried it. It woul
 | No-code fallback, checked decoding | `Check.lean`; `Frame.lean` |
 | Malformed, stale and truncated replies, a failure of the worker | section 3; `controls.tsv` |
 | No stack overflow in the editor | the faults run in the worker only |
-| Confirmation against the original declarations, with normal kernel limits | section 1, step 4 |
+| Confirmation against the original declarations, with normal kernel limits | section 1, step 4; section 4 for the default heartbeat limit (`limits.tsv`) |
 | Startup and total latency | section 4 |
 | Failure leaves the parent usable | section 3; `large.tsv` |
 

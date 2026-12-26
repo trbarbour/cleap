@@ -84,6 +84,20 @@ def generated(out: Path) -> None:
             print("  ", r[1], r[2], r[3][:150])
 
 
+def limits(out: Path) -> None:
+    runs = timed(out / "limits.tsv")
+    print("\nUnder Lean's default limit of 200,000 heartbeats (three processes at a time, so without times)")
+    client = {k for k, a in runs if a == "core"}
+    for name, keys in (("client", client), ("generated", {k for k, _ in runs} - client)):
+        for a in ("today", "core", "worker"):
+            if all((k, a) in runs for k in keys):
+                print(f"  {name:9} {len(keys):3} requests, {a:6} {dict(Counter(runs[k, a][0].how for k in keys))}")
+        texts = [{t.text for a in ("today", "core", "worker") for t in runs.get((k, a), []) if t.how == "shown"} for k in keys]
+        print(f"  {name:9} two different messages: {sum(len(x) > 1 for x in texts)}")
+    first = timed(out / "generated.tsv")
+    print(f"  generated, the worker's message differs from the one without the limit: {sum(runs[k, 'worker'][0].text != first[k, 'worker'][0].text for k in {k for k, _ in first})}")
+
+
 def controls(out: Path) -> None:
     data = rows(out / "controls.tsv")
     print("\nControls: the fault, what came of it on a request with a result and on one without")
@@ -114,6 +128,7 @@ if __name__ == "__main__":
     here = Path(sys.argv[1])
     client(here)
     generated(here)
+    limits(here)
     controls(here)
     large(here)
     print(f"\nA process that imports the same files and does nothing: {spread(int(r[0]) / 1000 for r in rows(here / 'empty.tsv'))}")

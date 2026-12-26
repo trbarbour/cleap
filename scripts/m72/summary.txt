@@ -52,6 +52,16 @@ Generated requests, 63, each in a new process
    wide:116-rev() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
    wide:116-rot() any today maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic info
 
+Under Lean's default limit of 200,000 heartbeats (three processes at a time, so without times)
+  client    216 requests, today  {'shown': 216}
+  client    216 requests, core   {'shown': 216}
+  client    216 requests, worker {'shown': 216}
+  client    two different messages: 0
+  generated  63 requests, today  {'shown': 42, 'failed': 21}
+  generated  63 requests, worker {'shown': 63}
+  generated two different messages: 0
+  generated, the worker's message differs from the one without the limit: 0
+
 Controls: the fault, what came of it on a request with a result and on one without
   garbage    malformed (the reply is malformed: the first line) | malformed (the reply is malformed: the first line)
   empty      malformed (the reply is malformed: the first line) | malformed (the reply is malformed: the first line)
