@@ -26,3 +26,7 @@ The kernel's time for one equation by reflexivity, with the numbers in binary in
 ## Rule for the advice
 
 The limit is cheap enough to be always on if `within` takes at most 10 ms more than `plain` up to 1,000 digits, and at most three times as long above.
+
+## Changes after this was fixed
+
+- In the first run `scale` at 10,000,000 digits passed the 60 s, because the kernel works out no power of 2 with an exponent above 2^24 in one step, and `bits` asked for one. `bits` now takes longer numbers in pieces, and everything was timed again.

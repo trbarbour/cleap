@@ -4,7 +4,7 @@ import Cleap.Bridge.M66Width
 /-!
 # Cleap.Bridge.M86Point: a limit on the numbers that the check of a point makes (step M86, an experiment)
 
-doc/TASK-LEAN-AFTER-811.md M86; doc/reports/REPORT-M86.md. Step M50 checks proposed numbers on the original term in binary. A short term can ask it for very long products there. Here the length
+doc/TASK-LEAN-AFTER-811.md M86; doc/reports/REPORT-M86.md. Step M50 checks proposed numbers on the original term in binary. Its products can be as long as a coefficient and a number together. Here the length
 of each sum is estimated first, from the lengths of its factors (step M66's `Column`), and a sum that may pass a limit isn't formed. **No rule, table or command reads this module.**
 
 * `verdict`: what step M50's check says: the result, the first guard that refuses, or that there is no result to read.
@@ -12,7 +12,7 @@ of each sum is estimated first, from the lengths of its factors (step M66's `Col
 * `check`: the guards in order. A guard is estimated only when all before it hold, so an earlier refusal is never hidden by a later number.
 * `check_done`: a verdict is that of step M50. `check_first`: before a guard that is too wide none refuses. `check_need`, `check_more`: a limit that is high enough always gives a verdict, and a higher one keeps it.
 * `made`, `made_fits`: every product and running sum that the check makes, and none is longer than the limit, however it ends. `load_tight`: how far an estimate can be too long. `load_given`: how long it can be at all.
-* `bits`: the length of a number, which the kernel works out much faster than `Nat.log2` (`bits_eq`: the same).
+* `bits`: the length of a number. The kernel works it out much faster than `Nat.log2` (`bits_eq`: it is the same).
 * `check_derives`: what a client gets.
 
 Outside the limit: the numbers as they are given (reading them, and `Nums` from source values), their lengths, and the search that proposes them.
@@ -73,10 +73,17 @@ def range (x : Nat) : (fuel k : Nat) → Option Nat
   | 0, _ => none
   | fuel + 1, k => if x < 2 ^ 2 ^ k then some k else range x fuel (k + 1)
 
-/-- The number of binary digits. -/
-def bits (x : Nat) : Nat := match range x 40 0 with
-  | some k => below k x
-  | none => size x
+/-- With at most `2 ^ t` digits this ends at once. Longer numbers lose that many digits in each turn. -/
+def bitsBy (t : Nat) : (fuel x : Nat) → Nat
+  | 0, x => size x
+  | fuel + 1, x => match range x (t + 1) 0 with
+    | some k => below k x
+    | none => match x / 2 ^ 2 ^ t with
+      | 0 => size x
+      | h + 1 => 2 ^ t + bitsBy t fuel (h + 1)
+
+/-- The number of binary digits. The kernel works out no power of 2 with an exponent above `2 ^ 24` in one step. -/
+def bits (x : Nat) : Nat := bitsBy 24 1000 x
 
 theorem size_div {x m : Nat} (h : x / 2 ^ m ≠ 0) : size x = m + size (x / 2 ^ m) := by
   have hp := Nat.two_pow_pos m
@@ -120,12 +127,20 @@ theorem range_some {x : Nat} : ∀ {fuel k r : Nat}, range x fuel k = some r →
     · cases h; assumption
     · exact range_some h
 
+theorem bitsBy_eq (t : Nat) : ∀ fuel x : Nat, bitsBy t fuel x = size x
+  | 0, _ => rfl
+  | fuel + 1, x => by
+    unfold bitsBy
+    split
+    · rename_i h; exact below_eq (range_some h)
+    · split
+      · rfl
+      · rename_i d hd
+        rw [size_div (by rw [hd]; exact Nat.succ_ne_zero d), hd]
+        exact congrArg _ (bitsBy_eq t fuel (d + 1))
+
 /-- **The same length.** -/
-theorem bits_eq (x : Nat) : bits x = size x := by
-  unfold bits
-  split
-  · rename_i h; exact below_eq (range_some h)
-  · rfl
+theorem bits_eq (x : Nat) : bits x = size x := bitsBy_eq 24 1000 x
 
 /-- Step M66's estimate for a product, and its column with one more product, by the fast lengths. -/
 def prodBits (a b : Nat) : Nat := if a = 0 ∨ b = 0 then 0 else min (bits (a - 1) + bits b) (bits a + bits (b - 1))
