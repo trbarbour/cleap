@@ -105,3 +105,8 @@ Require each named PR on main, including via batches. Check final declarations, 
 ### REP91
 
 **After REP76 and REP77 (#933, #937).** Identify a shared generated fragment. Connect the source agreement proof to the typed world and its count at one explicit round. Prove the correspondence of worlds or expose the first incompatible name, fuel or reader assumption. Test a partial path, a wrong world and a changed final demand. No new command or extension of either production language.
+
+
+### REP92
+
+**After REP75 (#942).** Try to force an eighteenth probe with a third environment whose second revealing field stays indistinguishable on the first shared transcript. Start with the actual 41-component construction. Check whether an order exposing both fields together defeats this strategy. Supply either a kernel-checked stronger bound or a checked limitation on these witnesses with a concrete adaptive strategy. Distinguish a limit of this family from a universal upper bound. Leave the two-valued upper-bound study REP86 independent.
