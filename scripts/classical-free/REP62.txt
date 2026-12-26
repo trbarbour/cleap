@@ -1,0 +1,5 @@
+# Step REP62 (doc/TASK-LEAN-AFTER-811.md): normalized tight tables for up to seven letters.
+Cleap/Bridge/REP62Search.lean
+Cleap/Bridge/REP62Tight.lean
+Cleap/Tests/REP62Six.lean
+Cleap/Tests/REP62Small.lean

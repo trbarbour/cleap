@@ -1,0 +1,12 @@
+diff --git a/Cleap/Bridge/M19Confirm.lean b/Cleap/Bridge/M19Confirm.lean
+index 3de69bdc..cc200a42 100644
+--- a/Cleap/Bridge/M19Confirm.lean
++++ b/Cleap/Bridge/M19Confirm.lean
+@@ -217,6 +217,7 @@ syntax (name := logicNegConfirm) "#logic_neg_confirm " term:max (&" by " term:ma
+ 
+ @[command_elab logicNegConfirm]
+ def elabLogicNegConfirm : Command.CommandElab := fun stx =>
++  Command.withScope (fun s => { s with opts := maxRecDepth.set s.opts (max (maxRecDepth.get s.opts) Cleap.Bridge.NegTableGen.showDepth) }) <|
+   atomically (runConfirm ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
+ 
+ end Cleap.Bridge.M19Confirm
