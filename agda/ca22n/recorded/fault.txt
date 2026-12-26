@@ -1,0 +1,3 @@
+the verdict isn't asked: 262 requests differ, first 'scns 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+every second number gets the whole limit: 98 requests differ, first 'slns 1 1 2' prints 'cut 4 2 0\n'; expected 'cut 0 0 0\n'
+the caller's evidence isn't asked for: all arguments are called plain: 60 requests differ, first 'suns 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'

@@ -1,0 +1,13 @@
+# Step CA22N. ../gate.py explains the kinds.
+driver	ca22n/Main.agda	--cubical-compatible	CA22N.Program as a program
+library	ca22n/ca22n.agda-lib	name: cleap-agda-ca22n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22N/Bridge.agda	--safe --cubical-compatible
+core-root	clients/CA22N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22N/Limits.agda	--safe --cubical-compatible
+support-root	clients/CA22N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca22n/run.py measures
+core-root	clients/CA22N/Queries.agda	--safe --cubical-compatible
+refused	test/refused/CA22N/DependentDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22N/FixedLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22N/FreshLimitTrace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22N/SameOpenArgument.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22N/SharedArgument.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
