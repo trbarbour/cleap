@@ -26,4 +26,4 @@ Failure certificates (REPORT-M67, P2) stay off.
 
 ## Changes after this was fixed
 
-None yet.
+- The one request with a large gain, `M13Client.round3H() 5`, was timed again too. For the four requests that were timed again all eleven runs count in the tables.

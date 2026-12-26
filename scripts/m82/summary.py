@@ -28,9 +28,10 @@ Runs = dict[tuple[str, str], list[Timed]]
 PARTS: tuple[tuple[str, Callable[[Timed], float]], ...] = (("whole", lambda t: t.whole), ("reading", lambda t: t.read), ("kernel", lambda t: t.kernel))
 
 
-def timed(path: Path) -> Runs:
+def timed(*paths: Path) -> Runs:
     out: Runs = defaultdict(list)
-    for side, _, key, _, how, whole, steps, text, *kind in (x.split("\t") for x in path.read_text().splitlines()):
+    lines = [x for p in paths if p.exists() for x in p.read_text().splitlines()]
+    for side, _, key, _, how, whole, steps, text, *kind in (x.split("\t") for x in lines):
         parts = [int(x) / 1000 for x in steps.split()] or [0.0] * 4
         out[key, side].append(Timed(how, int(whole) / 1000, parts[0], parts[2], text, kind[0] if kind else ""))
     return out
@@ -60,8 +61,8 @@ def table(name: str, runs: Runs) -> None:
 
 if __name__ == "__main__":
     here = Path(sys.argv[1])
-    client, made = timed(here / "client.tsv"), timed(here / "generated.tsv")
-    table("Client, three rounds", client)
+    client, made = timed(here / "client.tsv", here / "again.tsv"), timed(here / "generated.tsv")
+    table("Client, three rounds, and eight more of the requests timed again", client)
     table("Generated", made)
     print("\nwide:80, each pair of runs (whole, kernel)")
     for key in sorted({k for k, _ in made if k.startswith("wide:80(")}):
