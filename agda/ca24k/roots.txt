@@ -1,0 +1,4 @@
+clients/CA24K/Classes.agda
+clients/CA24K/Image.agda
+clients/CA24K/Exact.agda
+clients/CA24K/Controls.agda

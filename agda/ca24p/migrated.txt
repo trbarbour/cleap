@@ -1,0 +1,5 @@
+migration.patch, a module beside the package: 47 modules checked, 0 fail
+  files that Agda must refuse: 21, refused at a line of their own: 21
+in-place.patch, the package itself changed: 45 modules checked, 17 fail
+  17 of them at clients/CA19F/Right.agda:130.23-52: error: [UnequalTerms]
+  files that Agda must refuse: 21, refused at a line of their own: 8

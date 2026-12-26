@@ -1,0 +1,27 @@
+compared: 160 queries, 79 of them cut, with 158 schedules in 5 ways, 126400 requests; 9 malformed requests refused
+blocks priced / steps of the solver / unknowns gone through to make valuations, and for the next ones
+query | schedule | CA19B's solver, kept | CA23G's reader, twice | the session | every row made
+60 productive | the first answer | 61 / 55 / 10, 0 | 1 / 55 / 10, 0 | 1 / 55 / 10, 0 | 61 / 3300 / 1623, 0
+60 productive | the status | 61 / 0 / 0, 0 | 61 / 0 / 0, 0 | 61 / 0 / 0, 0 | 61 / 0 / 0, 0
+60 productive | the status, then the first answer | 61 / 55 / 10, 0 | 62 / 55 / 10, 0 | 61 / 55 / 10, 0 | 122 / 3300 / 1623, 0
+60 productive | a page of 20, then the status twice | 61 / 1100 / 200, 0 | 142 / 1100 / 200, 209 | 61 / 1100 / 200, 209 | 122 / 3300 / 1623, 0
+60 productive | ten pages of 2, the status after each | 61 / 1100 / 200, 0 | 639 / 1595 / 290, 308 | 61 / 1100 / 200, 209 | 122 / 3300 / 1623, 0
+60 productive | all answers and the status | 61 / 3300 / 1623, 0 | 122 / 3300 / 610, 2707 | 61 / 3300 / 610, 2707 | 122 / 3300 / 1623, 0
+60 refuted | the first answer | 61 / 1260 / 10, 0 | 61 / 1260 / 10, 0 | 61 / 1260 / 10, 0 | 61 / 1260 / 1023, 0
+60 refuted | the status | 61 / 0 / 0, 0 | 61 / 0 / 0, 0 | 61 / 0 / 0, 0 | 61 / 0 / 0, 0
+60 refuted | the status, then the first answer | 61 / 1260 / 10, 0 | 122 / 1260 / 10, 0 | 61 / 1260 / 10, 0 | 122 / 1260 / 1023, 0
+60 refuted | a page of 20, then the status twice | 61 / 1260 / 26, 0 | 183 / 1260 / 10, 35 | 61 / 1260 / 10, 35 | 122 / 1260 / 1023, 0
+60 refuted | ten pages of 2, the status after each | 61 / 1260 / 26, 0 | 671 / 1260 / 10, 44 | 61 / 1260 / 10, 35 | 122 / 1260 / 1023, 0
+60 refuted | all answers and the status | 61 / 1260 / 1023, 0 | 122 / 1260 / 10, 2047 | 61 / 1260 / 10, 2047 | 122 / 1260 / 1023, 0
+60 productive, fuel for 30 | the first answer | 61 / 55 / 10, 0 | 1 / 55 / 10, 0 | 1 / 55 / 10, 0 | 61 / 1650 / 300, 0
+60 productive, fuel for 30 | the status | 61 / 0 / 0, 0 | 31 / 0 / 0, 0 | 31 / 0 / 0, 0 | 61 / 0 / 0, 0
+60 productive, fuel for 30 | the status, then the first answer | 61 / 55 / 10, 0 | 32 / 55 / 10, 0 | 31 / 55 / 10, 0 | 122 / 1650 / 300, 0
+60 productive, fuel for 30 | a page of 20, then the status twice | 61 / 1100 / 200, 0 | 82 / 1100 / 200, 209 | 31 / 1100 / 200, 209 | 122 / 1650 / 300, 0
+60 productive, fuel for 30 | ten pages of 2, the status after each | 61 / 1100 / 200, 0 | 339 / 1595 / 290, 308 | 31 / 1100 / 200, 209 | 122 / 1650 / 300, 0
+60 productive, fuel for 30 | all answers and the status | 61 / 1650 / 300, 0 | 92 / 1650 / 300, 330 | 61 / 1650 / 300, 330 | 122 / 1650 / 300, 0
+one wide block | the first answer | 1 / 0 / 10, 0 | 1 / 0 / 10, 0 | 1 / 0 / 10, 0 | 1 / 0 / 1023, 0
+one wide block | the status | 1 / 0 / 0, 0 | 1 / 0 / 0, 0 | 1 / 0 / 0, 0 | 1 / 0 / 0, 0
+one wide block | the status, then the first answer | 1 / 0 / 10, 0 | 2 / 0 / 10, 0 | 1 / 0 / 10, 0 | 2 / 0 / 1023, 0
+one wide block | a page of 20, then the status twice | 1 / 0 / 26, 0 | 3 / 0 / 10, 35 | 1 / 0 / 10, 35 | 2 / 0 / 1023, 0
+one wide block | ten pages of 2, the status after each | 1 / 0 / 26, 0 | 11 / 0 / 10, 44 | 1 / 0 / 10, 35 | 2 / 0 / 1023, 0
+one wide block | all answers and the status | 1 / 0 / 1023, 0 | 2 / 0 / 10, 2047 | 1 / 0 / 10, 2047 | 2 / 0 / 1023, 0

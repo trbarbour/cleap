@@ -10,7 +10,7 @@ Brief: `doc/TASK-LEAN-AFTER-654.md`, M47. Tree: `790d90cb`. Written and committe
 
 | Arm | Reading | Confirmation |
 | --- | --- | --- |
-| `today` | the elaborator of `#logic_neg_show`, taken from the source by `today.py`, with a clock | as today: status, cuts, and each explanation by a decision of its own |
+| `today` | the elaborator of `#logic_neg_show`, as it was until step M81A, with a clock | as today: status, cuts, and each explanation by a decision of its own |
 | `equation` | the search runs in Lean's interpreter | one theorem: the whole record equals what the function returns |
 | `parts` | the same run | one theorem: each part holds, by a decision |
 
