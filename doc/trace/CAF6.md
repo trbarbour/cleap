@@ -28,3 +28,15 @@ Source: `doc/TASK-AGDA-AFTER-559.md`, CAF6 and its common acceptance; `doc/REVIE
 | A recommendation, with a reason | Report, section 6 | |
 
 No Agda module, no assumption and no audited root is added. The runs of `modules`, `studies1`, `studies2` and the audit in `recorded/times.txt` are the clean check of those parts at `597b1c5`. The other four parts passed on this step's own tree, and so did the inventory's gate.
+
+## A third study job (26 December, a change of its own)
+
+The coordinator chose it on 26 December, after the audit was split (PR 785) and the study jobs had become the longest.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes. In 25 runs of 26 December the two jobs had medians of about 926 and 865 seconds, and the slowest took 1,247 | `STUDIES` in `agda/scripts/check.sh` has a third part, and so has the matrix in `ci.yml` | The times of the change's own run |
+| The same files are checked, each by exactly one job | `deal` gives each group one part, from the names alone | On the tree of `b2da52df`: 1,239 files, each once, before and after |
+| No group goes to a part that nobody runs | `deal` refuses a part that isn't in `PARTS`; the policy's self-test holds `PARTS` to CI's list | A fourth name in `STUDIES`: refused. CI's list without `studies3`: refused |
+
+The model in `agda/caf6/` stays as it was, with two jobs. It replays commits up to `b2da52df`.
