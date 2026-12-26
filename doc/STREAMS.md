@@ -4,6 +4,10 @@
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
+**Latest Lean dispatch after #928** · [Review](REVIEW-LEAN-AFTER-928.md) · [Twenty-two briefs](TASK-LEAN-AFTER-928.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-928)
+
+This supersedes the Lean start lists below, including #928. M106–112 and REP81–87 may start on #920. Release M113–115 and REP88–92 only on their named landings. Preserve existing owners.
+
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
 
 | Stream | Current assignment | Decisions to bring back to Tim |
