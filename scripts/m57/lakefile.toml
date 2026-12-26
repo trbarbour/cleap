@@ -1,0 +1,16 @@
+# Step M57 (doc/TASK-LEAN-AFTER-692.md): the finder with a limit on its numbers, on many requests, outside the build. `run.sh` says how to use it.
+name = "M57Measure"
+defaultTargets = ["m57"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m57"
+root = "Measure"
