@@ -1,0 +1,16 @@
+# Step M79 (doc/TASK-LEAN-AFTER-754.md): numbers tried again in the boxes, on many requests, outside the build. `run.sh` says how to use it.
+name = "M79Measure"
+defaultTargets = ["m79"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m79"
+root = "Measure"

@@ -1,0 +1,60 @@
+CONTROL	sum2 4	garbage	malformed	808761	the reply is malformed: the first line
+AFTER	sum2 4	garbage	shown	907003	true
+CONTROL	sum2 4	empty	malformed	798880	the reply is malformed: the first line
+AFTER	sum2 4	empty	shown	994970	true
+CONTROL	sum2 4	stale	stale	864812	the reply is to another request
+AFTER	sum2 4	stale	shown	905439	true
+CONTROL	sum2 4	truncated	truncated	852426	the reply is truncated
+AFTER	sum2 4	truncated	shown	922687	true
+CONTROL	sum2 4	checksum	malformed	883026	the reply is malformed: the check sum
+AFTER	sum2 4	checksum	shown	911941	true
+CONTROL	sum2 4	unlisted	malformed	803193	the reply is malformed: the constant _m72.answer isn't allowed
+AFTER	sum2 4	unlisted	shown	919230	true
+CONTROL	sum2 4	long	tooLong	1562427	the reply is too long: 4000256 bytes
+AFTER	sum2 4	long	shown	979218	true
+CONTROL	sum2 4	status	refused	1172811	status
+AFTER	sum2 4	status	shown	933754	true
+CONTROL	sum2 4	source	refused	1040378	status
+AFTER	sum2 4	source	shown	914007	true
+CONTROL	sum2 4	sleep	timeout	3063635	no reply within 3000 ms
+AFTER	sum2 4	sleep	shown	930430	true
+CONTROL	sum2 4	spin	timeout	3058384	no reply within 3000 ms
+AFTER	sum2 4	spin	shown	904130	true
+CONTROL	sum2 4	memory	exit	1937333	the process ended with code 134 and no reply
+AFTER	sum2 4	memory	shown	892662	true
+CONTROL	sum2 4	exit	exit	812089	the process ended with code 3 and no reply
+AFTER	sum2 4	exit	shown	904971	true
+CONTROL	sum2 4	abort	exit	840448	the process ended with code 134 and no reply
+AFTER	sum2 4	abort	shown	907769	true
+CONTROL	sum2 4	overflow	exit	3475143	the process ended with code 134 and no reply
+AFTER	sum2 4	overflow	shown	899695	true
+CONTROL	sum2 5	garbage	malformed	817830	the reply is malformed: the first line
+AFTER	sum2 5	garbage	shown	918122	true
+CONTROL	sum2 5	empty	malformed	814349	the reply is malformed: the first line
+AFTER	sum2 5	empty	shown	909424	true
+CONTROL	sum2 5	stale	stale	851006	the reply is to another request
+AFTER	sum2 5	stale	shown	913501	true
+CONTROL	sum2 5	truncated	truncated	845774	the reply is truncated
+AFTER	sum2 5	truncated	shown	944291	true
+CONTROL	sum2 5	checksum	malformed	856214	the reply is malformed: the check sum
+AFTER	sum2 5	checksum	shown	897553	true
+CONTROL	sum2 5	unlisted	malformed	793259	the reply is malformed: the constant _m72.answer isn't allowed
+AFTER	sum2 5	unlisted	shown	896372	true
+CONTROL	sum2 5	long	tooLong	1538535	the reply is too long: 4000256 bytes
+AFTER	sum2 5	long	shown	923811	true
+CONTROL	sum2 5	status	refused	1028322	status
+AFTER	sum2 5	status	shown	912144	true
+CONTROL	sum2 5	source	refused	1094954	status
+AFTER	sum2 5	source	shown	899687	true
+CONTROL	sum2 5	sleep	timeout	3071615	no reply within 3000 ms
+AFTER	sum2 5	sleep	shown	894162	true
+CONTROL	sum2 5	spin	timeout	3059119	no reply within 3000 ms
+AFTER	sum2 5	spin	shown	930767	true
+CONTROL	sum2 5	memory	exit	2006016	the process ended with code 134 and no reply
+AFTER	sum2 5	memory	shown	917695	true
+CONTROL	sum2 5	exit	exit	799066	the process ended with code 3 and no reply
+AFTER	sum2 5	exit	shown	942955	true
+CONTROL	sum2 5	abort	exit	851454	the process ended with code 134 and no reply
+AFTER	sum2 5	abort	shown	932971	true
+CONTROL	sum2 5	overflow	exit	3508790	the process ended with code 134 and no reply
+AFTER	sum2 5	overflow	shown	913741	true

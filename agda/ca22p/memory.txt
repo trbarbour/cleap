@@ -1,0 +1,16 @@
+live MB, the most that a collection found
+payment | page | **client**, status | strict control, status | CA20M's client, status | reference, status | unpruned, one after the other, rule
+61 ways: fee 121, 120, 60; 180 | none | 0.05 | 1.05 | 0.05 | 0.64 | 0.05
+61 ways: fee 121, 120, 60; 180 | first | 0.43 | 1.14 | 1.97 | 0.65 | 0.09
+61 ways: fee 121, 120, 60; 180 | middle | 0.92 | 1.12 | 2.22 | 0.64 | 0.09
+61 ways: fee 121, 120, 60; 180 | all | 0.93 | 1.11 | 1.96 | 0.63 | 0.09
+61 ways, cut: fee 121, 120, 60; 179 | first | 0.43 | 1.14 | 1.97 | 0.65 | 0.09
+61 ways, cut: fee 121, 120, 60; 179 | all | 0.93 | 1.11 | 2.22 | 0.63 | 0.09
+highest: fee 241, 120, 60; 180 | first | 0.49 | 0.49 | 0.49 | 0.52 | 0.05
+highest: fee 241, 120, 60; 180 | all | 0.43 | 0.50 | 0.43 | 0.55 | 0.10
+too high: fee 242, 120, 60; 180 | first | 0.34 | 0.34 | 0.34 | 0.54 | 0.10
+below the fee: fee 0, 120, 60; 180 | first | 0.35 | 0.34 | 0.34 | 0.52 | 0.09
+the fee alone: fee 1, 120, 60; 180 | first | 0.75 | 0.75 | 0.76 | 0.51 | 0.09
+partial: partial 61, 120, 60; 180 | none | 0.43 | - | 0.43 | 0.05 | -
+partial: partial 61, 120, 60; 180 | first | 0.43 | - | 0.43 | 0.05 | -
+partial: partial 61, 120, 60; 180 | all | 0.43 | - | 0.43 | 0.11 | -
