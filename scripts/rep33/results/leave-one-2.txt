@@ -1,0 +1,24 @@
+$ separate lean 2 3 3 2
+without (y): 54 environments; env a00,ab00b00,c0a00  pieces t;3;F  /  3;t;F  (depth 2, 2)  differ in (y) (y x3)
+without (y x1 x2): 0 environments
+without (y x1 x3): 0 environments
+without (y x2 x1): 0 environments
+without (y x2 x3): 0 environments
+without (y x3 x1): 0 environments
+without (y x3 x2): 0 environments
+without (x1 y): 0 environments
+without (x1 y x2): 0 environments
+without (x1 y x3): 0 environments
+without (x2 y): 0 environments
+without (x2 y x1): 0 environments
+without (x2 y x3): 0 environments
+without (x1 x2 y): 0 environments
+without (x1 x2 y x3): 0 environments
+without (x3 y): 0 environments
+without (x3 y x1): 0 environments
+without (x3 y x2): 0 environments
+without (x1 x3 y): 0 environments
+without (x1 x3 y x2): 0 environments
+without (x2 x3 y): 0 environments
+without (x2 x3 y x1): 0 environments
+without (x1 x2 x3 y): 0 environments

@@ -1,0 +1,7 @@
+# Step CA20J. ../gate.py explains the kinds.
+core-root	clients/CA20J/Checkpoint.agda	--safe --cubical-compatible
+core-root	clients/CA20J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA20J/Remaining.agda	--safe --cubical-compatible
+refused	test/refused/CA20J/CountOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20J/OtherLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20J/Quotas.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,27 @@
+$ separate places power 2 3 2 2
+only (y): 928 of 4569 environments; env a00,a00,ab001  pieces F  /  1;F  (depth 0, 1)  differ in (y)
+only (y x1): 0 of 4569 environments
+only (y x1 x2): 0 of 4569 environments
+only (y x1 x3): 0 of 4569 environments
+only (y x2): 0 of 4569 environments
+only (y x2 x1): 0 of 4569 environments
+only (y x2 x3): 0 of 4569 environments
+only (y x3): 0 of 4569 environments
+only (y x3 x1): 0 of 4569 environments
+only (y x3 x2): 0 of 4569 environments
+only (x1 y): 0 of 4569 environments
+only (x1 y x2): 0 of 4569 environments
+only (x1 y x3): 0 of 4569 environments
+only (x2 y): 0 of 4569 environments
+only (x2 y x1): 0 of 4569 environments
+only (x2 y x3): 0 of 4569 environments
+only (x1 x2 y): 0 of 4569 environments
+only (x1 x2 y x3): 0 of 4569 environments
+only (x3 y): 0 of 4569 environments
+only (x3 y x1): 0 of 4569 environments
+only (x3 y x2): 0 of 4569 environments
+only (x1 x3 y): 0 of 4569 environments
+only (x1 x3 y x2): 0 of 4569 environments
+only (x2 x3 y): 0 of 4569 environments
+only (x2 x3 y x1): 0 of 4569 environments
+only (x1 x2 x3 y): 0 of 4569 environments
