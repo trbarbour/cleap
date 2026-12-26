@@ -30,6 +30,7 @@ class Request:
     divisors: int
     glance: Tally
     scan: Tally
+    unreported: int
 
 
 @dataclass(frozen=True)
@@ -60,9 +61,10 @@ def requests(out: Path, run: str) -> list[Request]:
     for g, s, *ts in zip(glance, scan, *timed, strict=True):
         for t in (s, *ts):
             assert (t[0], t[2:6]) == (g[0], g[2:6]), f"{run}: another reply, {g[0]}"
-        assert int(g[6]) == int(g[4]) == int(s[6]) and g[7] == s[7], f"{run}: other steps, {g[0]}"
+        # Where a table is refused, step M92's report leaves out the steps since the last bound. The notes have all of them.
+        assert int(g[4]) <= int(g[6]) == int(s[6]) and g[7] == s[7], f"{run}: other steps, {g[0]}"
         result.append(Request(g[0], run, st.median(int(t[1]) for t in ts) / 1000, g[2], int(g[3]), int(g[5]),
-                              Tally(*map(int, g[6:10])), Tally(*map(int, s[6:10]))))
+                              Tally(*map(int, g[6:10])), Tally(*map(int, s[6:10])), int(g[6]) - int(g[4])))
     return result
 
 
@@ -122,6 +124,27 @@ STEP: dict[str, Callable[[Step], Vector]] = {
 }
 
 
+def afterwards(training: Sequence[Request], fresh: Sequence[Request], old: Sequence[Step], groups: dict[str, Callable[[Request], bool]]) -> None:
+    """Not in the protocol, and added after the first look at the results: the number of divisors, and the share of the time that the steps take."""
+    more: dict[str, Callable[[Request], Vector]] = {
+        "divisors": lambda r: [1, r.divisors],
+        "E and divisors": lambda r: [1, r.glance.entries, r.divisors],
+        "G and divisors": lambda r: [*REQUEST["G"](r), r.divisors],
+    }
+    print("added afterwards")
+    for name, features in more.items():
+        rates = fit([features(r) for r in training], [r.time for r in training])
+        print(f"{name}: " + "; ".join(f"{group} {show(factors(rates, [features(r) for r in fresh if inside(r)], [r.time for r in fresh if inside(r)]))}"
+                                      for group, inside in list(groups.items())[:5]))
+    rates = fit([REQUEST["G"](r) for r in training], [r.time for r in training])
+    alone = fit([STEP["W"](s) for s in old], [s.time for s in old])
+    for group, inside in list(groups.items())[:5]:
+        chosen = [r for r in fresh if inside(r)]
+        ratio = [sum(a * b for a, b in zip(rates, REQUEST["G"](r), strict=True)) / r.time for r in chosen]
+        inner = [sum(a * b for a, b in zip(alone, REQUEST["W"](r)[1:], strict=True)) for r in chosen]
+        print(f"{group}: G predicts less than half of the time for {100 * sum(x < 0.5 for x in ratio) / len(ratio):.0f}% of the runs; steps alone, by W: {100 * sum(inner) / sum(r.time for r in chosen):.0f}% of the time")
+
+
 def main() -> None:
     out = Path(sys.argv[1])
     training = [r for run in TRAINING for r in requests(out, run)]
@@ -135,6 +158,8 @@ def main() -> None:
         **{run: (lambda r, run=run: r.run == run) for run in SMALL + LONG},  # type: ignore[misc]
     }
     print(f"{len(training)} training runs, {len(fresh)} fresh ones. Error factors: median, 90%, 99%")
+    short = [r for r in training + fresh if r.unreported]
+    print(f"{len(short)} runs report fewer steps than they made, by {sum(r.unreported for r in short)} in all and {max(r.unreported for r in short)} at most, in {sorted({r.run for r in short})}")
     result: dict[tuple[str, str], float] = {}
     for name, features in REQUEST.items():
         rates = fit([features(r) for r in training], [r.time for r in training])
@@ -162,6 +187,7 @@ def main() -> None:
         a = all(result[name, "long"] <= 0.8 * result[o, "long"] and result[name, "small"] <= 1.05 * result[o, "small"] for o in ("S", "E"))
         print(f"rule 1, lengths are worth it, {name}: {a}")
     print(f"rule 2, the short look is enough: {result['G', 'long'] <= 1.1 * result['W', 'long']}")
+    afterwards(training, fresh, old, groups)
     print("rule 3, cheap: " + ", ".join(f"{way} {max(x) <= 1}" for way, x in charge.items()))
 
 

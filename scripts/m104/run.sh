@@ -14,7 +14,8 @@ for r in "${runs[@]}"; do
   for way in glance scan; do "$m104" "$out/${r%:*}.in" "${r#*:}" $way > "$out/${r/:/.}.$way"; done
   "$m104" "$out/${r%:*}.in" "${r#*:}" each > "$out/${r/:/.}.each"
 done
-for set in plain longer; do for way in none steps entries glance scan; do
-  valgrind --tool=cachegrind --cache-sim=no --cachegrind-out-file=/dev/null "$m104" "$out/$set.in" 256 $way 2>&1 > /dev/null | awk -v set=$set -v way=$way '/I *refs/ { gsub(",", "", $NF); print set, way, $NF }'
-done; done > "$out/instructions"
+export m104 out
+one() { valgrind --tool=cachegrind --cache-sim=no --cachegrind-out-file=/dev/null "$m104" "$out/$1.in" 256 "$2" 2>&1 > /dev/null | awk -v set="$1" -v way="$2" '/I *refs/ { gsub(",", "", $NF); print set, way, $NF }'; }
+export -f one
+for set in plain longer; do for way in none steps entries glance scan; do echo "$set $way"; done; done | xargs -P4 -L1 bash -c 'one $0 $1' | sort > "$out/instructions"
 python3 -B "$here/evaluate.py" "$out"
