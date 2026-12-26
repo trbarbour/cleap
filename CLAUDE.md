@@ -11,11 +11,11 @@ from #675. Check ownership, choose parallelism to fit capacity and reserve
 exclusive timing slots. Retire the REP33 search in light of REP32.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-All CA19 studies and CAF7 can start independently at #652 under the
-[Agda plan](doc/STREAMS.md#agda-after-ca18) and [briefs](doc/TASK-AGDA-CA19.md#dispatch).
-Check local ownership. Claude chooses parallelism without a fixed study cap.
-Stagger full checks by memory capacity, reserve exclusive timing slots and
-coordinate submissions across streams. Keep the pilot's integration limits.
+All CA20 studies and CAF8 can start locally on the pinned tree in the
+[Agda plan](doc/STREAMS.md#agda-after-ca19) and [briefs](doc/TASK-AGDA-CA20.md#dispatch).
+Check ownership. Claude chooses parallelism according to capacity. Stagger
+full checks, reserve exclusive timing slots and coordinate across streams.
+Select CA20G and CA20H for individual landings and recheck affected clients.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
@@ -43,7 +43,7 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
 5. Confirm the merge before taking the next PR. If a PR needs more work,
    take it out of the queue and recheck it against current `main` when ready.
 
-Exception, a trial from 25 December 2026: the integrator may test and land up
-to four reviewed PRs together, at most ten times, and never Lean and Agda
-changes in one batch. Steps 2 to 5 hold for the batch as a whole. The rules
-and what ends the trial early are in `doc/CHECKS.md`, rule 5.
+Exception, since 26 December 2026: the integrator may test and land up to four
+reviewed PRs together, but never Lean and Agda changes in one batch. Steps 2
+to 5 hold for the batch as a whole. The rules and what ends this are in
+`doc/CHECKS.md`, rule 5.
