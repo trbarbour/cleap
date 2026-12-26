@@ -31,3 +31,7 @@ The 3,106 requests of step M34's nine sets and the 800 of step M40's set `far` t
 
 **The rule, for each set and for the budget of 30,000:** a prefix is worth keeping if it finds at least as many results as `dive` alone, and the time for all requests together is less. Among those that are, the one with
 the least time is recommended.
+
+## Changes after this was fixed
+
+Nothing was changed in the program, the ways, the budgets, the requests, the measures or the rule. After the first run the times were taken once more in the same way, to see how far they repeat.

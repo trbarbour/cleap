@@ -92,8 +92,8 @@ def show(title: str, all_: dict[Key, dict[str, Run]], times: dict[Key, dict[str,
         print("    microseconds to a checked result:", spread(late(k, way) for k in found))
         print("    results within 10, 100, 1000, 10000 microseconds:", *(sum(late(k, way) <= t for k in found) for t in (10, 100, 1000, 10000)))
         if way.startswith("turns") and not way.startswith("turns-0"):
-            _, p, total = way.split("-")
-            dive = f"turns-0-{total}"
+            _, p, budget = way.split("-")
+            dive = f"turns-0-{budget}"
             failed = [k for k, r in all_.items() if r[way].origin != "boxes"]
             both = [k for k, r in all_.items() if r[way].found and r[dive].found]
             print(f"    the prefix finds {len(all_) - len(failed)}, and dive follows for {len(failed)}, of which it finds {sum(all_[k][way].found for k in failed)}")
