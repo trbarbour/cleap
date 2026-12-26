@@ -1,0 +1,15 @@
+ok      one that binds, one that borrows, a private one that borrows, one with the import, one without a number: 60 of 120 orders pass, 120 as the model says
+          other evidence in 0 of those that pass, other interfaces in 0
+          by themselves: N passes, B [NoBindingForBuiltin], P [NoBindingForBuiltin], E passes, T passes
+ok      the borrower is shared, and only one of its users helps it: 8 of 24 orders pass, 24 as the model says
+          other evidence in 0 of those that pass, other interfaces in 0
+          by themselves: N passes, L [NoBindingForBuiltin], A passes, B [NoBindingForBuiltin], T passes
+ok      the helpful user names its imports the other way round: 8 of 24 orders pass, 24 as the model says
+          other evidence in 0 of those that pass, other interfaces in 0
+          by themselves: N passes, L [NoBindingForBuiltin], A [NoBindingForBuiltin], B [NoBindingForBuiltin], T passes
+ok      nobody borrows: 24 of 24 orders pass, 24 as the model says
+          other evidence in 0 of those that pass, other interfaces in 0
+          by themselves: N passes, E passes, T passes, U passes
+ok      one brings all builtins, the others borrow nothing: 24 of 24 orders pass, 24 as the model says
+          other evidence in 0 of those that pass, other interfaces in 0
+          by themselves: A passes, D passes, M passes, U passes
