@@ -1,0 +1,10 @@
+# Step CA24Q. ../gate.py explains the kinds.
+driver	ca24q/Main.agda	--cubical-compatible	CA24Q.Program as a program; what ca24q/run.py compares, counts and times
+library	ca24q/ca24q.agda-lib	name: cleap-agda-ca24q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24Q/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24Q/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA24Q/Interval.agda	--safe --cubical-compatible
+core-root	clients/CA24Q/Refine.agda	--safe --cubical-compatible
+support-root	clients/CA24Q/Program.agda	--safe --cubical-compatible	Reads requests and prints pages for ca24q/run.py; no theorem is about it
+refused	test/refused/CA24Q/CutEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24Q/SameNumbers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
