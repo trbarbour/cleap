@@ -1,0 +1,2 @@
+# Step M65A: the command confirms a whole reply by one equation (REPORT-M65 section 6).
+Cleap/Bridge/NegShow.lean

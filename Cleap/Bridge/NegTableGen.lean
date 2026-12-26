@@ -3,6 +3,7 @@ import Cleap.Bridge.ValRule
 import Cleap.Bridge.WitnessLaw
 import Cleap.Bridge.M6Member
 import Cleap.Bridge.M7Member
+import Cleap.Bridge.NegShow
 import Cleap.Meta.NegClaim
 
 /-!
@@ -436,13 +437,11 @@ syntax (name := logicNegTable) "#logic_neg_table " ident &" rules " "[" ident,* 
 /-! ## `#logic_neg_show e`: what a user reads of an answer
 
 The generated declarations are not compiled, so an answer is not `#eval`ed. The command reads the
-answer's status by reduction (Fable's ruling 1 on R2, item 3: a status holds a checked tree, so the
-candidates can't be listed in advance), confirms the value read by the kernel (`decide +kernel`, in
-a dry run: nothing is kept), reads the cuts among the finitely many candidates, and prints
-`Cleap.Bridge.NegTable.Status.render` with the table's roots. -/
+whole reply by reduction, as one record, and the kernel confirms it by one equation (step M65A,
+`Cleap.Bridge.NegShow`). Nothing is kept.
 
-/-- The command's name in its messages. -/
-def showCmd : Name := .mkSimple "#logic_neg_show"
+The readers and the syntax of single parts below serve `#logic_neg_confirm` (`M19Confirm`), `M48Read`,
+and the scripts that time this command as it was before. -/
 
 /-- Whether the kernel decides `stmt` true (in a dry run: the auxiliary lemma is not kept). -/
 def kernelDecides (stmt : Term) : Command.CommandElabM Bool :=
@@ -488,20 +487,6 @@ def readRoot (e : Expr) : MetaM (Option (RootX ⊕ ValRoot)) := do
     if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.guardsClash then return some (.inr .guardsClash)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.alternatives then return some (.inr .alternatives)
   return none
-
-/-- The depth bound of the readers below: far above any table (eleven roots) or certificate a
-search returns in practice; exceeding it is reported as such, never as "does not reduce". -/
-def readDepth : Nat := 100000
-
-/-- The error of a reader that reached its depth bound. -/
-def depthExceeded {α : Type} : MetaM α :=
-  throwError m!"{showCmd}: the status is deeper than the reader's depth bound ({readDepth}); it was not read"
-
-/-- A natural number read off a term, by reduction. -/
-def readNat (e : Expr) : MetaM (Option Nat) := do
-  let e ← withTransparency .all (whnf e)
-  if let some k := e.rawNatLit? then return some k
-  (evalNat e).run
 
 /-- An integer read off a term, by reduction. -/
 def readInt (e : Expr) : MetaM (Option Int) := do
@@ -993,21 +978,6 @@ def readPieceAt (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValRule.PieceAt
   return some (← `(Cleap.Bridge.ValRule.PieceAt.mk $(intStx lo) $(intStx hi) [$(usT.toArray),*]
     $(endStx loE) $(endStx hiE) $(natStx g) $aT), ⟨lo, hi, us, loE, hiE, g, a⟩)
 
-/-- **The names of a body's operands, by position** (step M5.5, X8), innermost first: the private
-unknowns, then the public inputs, as the source binds them; from the query's records, `[]` where the
-answer's type names no generated query. -/
-def operandNames (args : Array Expr) : MetaM (List String) := do
-  for x in args do
-    let some n := x.getAppFn.constName? | continue
-    let .str q "negQuery" := n | continue
-    unless (← getEnv).contains (q ++ `pubs) do return []
-    let rs := (← Cleap.Bridge.GraphGen.readPubs q).map (·.pos)
-    let names := (← Cleap.Bridge.GraphGen.leadingUnknowns q).toList.map (·.eraseMacroScopes)
-    let pubs := names.zipIdx.filter fun (_, j) => j ∈ rs
-    let privs := names.zipIdx.filter fun (_, j) => j ∉ rs
-    return (privs.reverse ++ pubs.reverse).map fun (n, _) => toString n
-  return []
-
 /-- The reason of a value exclusion read off a term, by reduction: its syntax and its text, from the
 templates `Cleap.Bridge.ValRule.Reason.render` uses (step M4.1, X2, X3), with the operands' names
 (step M5.5, X8). -/
@@ -1134,11 +1104,6 @@ def readRows (e : Expr) : MetaM (Option (Term × List Row)) := do
   let some rs ← readList one readDepth e | return none
   return some (← `(([$((rs.map (·.1)).toArray),*] : List Cleap.Bridge.LeastPoint.Row)), rs.map (·.2))
 
-/-- The text of a tree (step M9): its first nodes, and how many more there are. -/
-def treeRowsText (names : List String) (total : Nat) (rs : List Cleap.Bridge.LeastPoint.Row) : String :=
-  let more := if rs.length < total then [s!"  … and {total - rs.length} more nodes"] else []
-  "\n".intercalate (rs.map (Cleap.Bridge.AnyWitness.rowText names) ++ more)
-
 /-- Why an absence request has no answer, read off a term by reduction (step M7.2, X5). -/
 def readWhy (e : Expr) : MetaM (Option (Term × Cleap.Bridge.AnyWitness.Why)) := do
   let e ← withTransparency .all (whnf e)
@@ -1170,23 +1135,6 @@ def readPair (e : Expr) : MetaM (Option (Expr × Expr)) := do
 /-- A path as syntax. -/
 def pathStx (p : List Bool) : Term :=
   Unhygienic.run `([$((p.map fun b => if b then mkCIdent ``Bool.true else mkCIdent ``Bool.false).toArray),*])
-
-/-- A line's private numbers by name, innermost first: those it binds itself have no name in the source. -/
-def lineNames (names : List String) (inner : Nat) : List String :=
-  (List.range inner).reverse.map (fun i => s!"inner unknown {i + 1}") ++ names
-
-open Cleap.Bridge.ValRule (LineCert) in
-/-- One alternative's line of text: its certificate, or the reason read from the evidence. -/
-def lineText (i : Nat) (p : List Bool) (names : List String) (c : LineCert) (reason : Option String)
-    (es : List Cleap.Bridge.Diff.Edge) : String :=
-  let why := match c, reason with
-    | .guardsClash g us, _ => s!"no result, since guard {g} fails at private numbers {", ".intercalate (us.map toString)} and above, where the other guards allow nothing smaller"
-    | .guardsCycle _ _, _ => s!"no result, since the guards contradict one another: {Cleap.Bridge.Diff.cycleText names es}"
-    | .guardsTree ss, _ => s!"no result, since each way to share out what a guard lacks is refuted ({Cleap.Bridge.ValRule.treeText ss})"
-    | .valueTree ss, _ => s!"with the value's equation, each way to share out what a guard lacks is refuted ({Cleap.Bridge.ValRule.treeText ss})"
-    | _, some txt => txt.replace "\n" "\n  "
-    | c, none => c.cert.leafText
-  s!"  alternative {i} ({Cleap.Bridge.LineMember.pathText p}): {why}"
 
 open Cleap.Bridge.ValRule (LineCert) in
 /-- **The reasons of "no result" by alternatives** (step M8.1), read off `LineMember.outcomeCycles`. -/
@@ -1224,222 +1172,15 @@ def readLines (names : List String) (cs : List LineCert) (e : Expr) : MetaM (Opt
   let txts := (ls.zip cs).zipIdx.map fun (((_, p, names, txt, es), c), i) => lineText (i + 1) p names c txt es
   return some (← `([$((ls.map (·.1)).toArray),*]), txts)
 
-/-- **The recursion depth of the command's own evaluation** (step M6.4, X6). Reading a status by
-reduction goes one level deeper for each step of a rule's search, so a search over four guards passes
-Lean's default (512) though it takes no longer. It goes deeper for each case left open too: 1,801 cases need between
-7,000 and 8,000 (step M12, `gap` of `M12Client`). A larger depth set by the client is kept. -/
-def showDepth : Nat := 16384
-
 /-- `#logic_neg_show e`, for an answer `e`. It evaluates the answer by reduction with a recursion depth of
 at least `showDepth`, for itself only: no limit is changed for the client's other commands. -/
 syntax (name := logicNegShow) "#logic_neg_show " term : command
 
-open Cleap.Bridge.NegTable (Status AnyStatus) in
-open Cleap.Bridge.AbsCases (CertX RootX) in
-open Cleap.Bridge.ValRule (ValCert ValRoot) in
-/-- What the show command read: a value status, or an absence status. -/
-inductive ReadStatus where
-  | value (st : Status (CertX ⊕ ValCert) (RootX ⊕ ValRoot))
-  | any (st : AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × String))
-
 @[command_elab logicNegShow] def elabLogicNegShow : Command.CommandElab := fun stx => do
   let e : Term := ⟨stx[1]⟩
-  let depth (o : Options) : Options := maxRecDepth.set o (max (maxRecDepth.get o) showDepth)
-  Command.withScope (fun s => { s with opts := depth s.opts }) do
+  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
   Cleap.Meta.Atomic.atomically do
-    -- The reported round's index, the table's roots and the status, read off the answer.
-    let (j?, names?, st?, reason?, unread?, why?, privs, extra, leftOut?) ← Command.liftTermElabM do
-      let a ← Term.withoutErrToSorry do
-        let a ← Term.elabTerm e none
-        Term.synthesizeSyntheticMVarsNoPostponing
-        instantiateMVars a
-      -- The request's kind is the head of the answer's type (two types, step R3).
-      let ty := (← instantiateMVars (← inferType a)).headBeta
-      let isValue := ty.isAppOf ``Cleap.Bridge.NegTable.Answer
-      unless isValue || ty.isAppOf ``Cleap.Bridge.NegTable.AnyAnswer do
-        throwError m!"{showCmd}: `{a}` is not an answer (`Cleap.Bridge.NegTable.Answer` or \
-          `Cleap.Bridge.NegTable.AnyAnswer`): {ty}"
-      let rep := ty.appArg!
-      let j? ← (evalNat (← withTransparency .all
-        (whnf (← mkAppM ``Cleap.Bridge.NegTable.RunReport.j #[rep])))).run
-      let mut tbl? : Option Expr := none
-      for x in ty.getAppArgs do
-        if (← whnf (← inferType x)).isAppOf ``Cleap.Bridge.NegTable.Table then tbl? := some x
-      let some tbl := tbl? | throwError m!"{showCmd}: no table in the answer's type"
-      let names? ← readList readRoot readDepth (← mkAppM ``Cleap.Bridge.NegTable.Table.names #[tbl])
-      let stE ← mkAppM ``Cleap.Bridge.NegTable.OutcomeG.status
-        #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
-      let st? : Option ReadStatus ← if isValue then pure ((← readStatus stE).map ReadStatus.value)
-        else pure ((← readAnyStatus stE).map ReadStatus.any)
-      -- Step M4.1 (X2, X3): a value excluded by a value rule shows its reason, read from the
-      -- evidence by the rules' own reader.
-      let reason? : Option (Term × String) ← match st? with
-        | some (ReadStatus.value (.certified (.inr (.alternatives _)) _))
-        | some (ReadStatus.value (.certified (.inr (.guardsCycle ..)) _))
-        | some (ReadStatus.value (.certified (.inr (.guardsTree _)) _))
-        | some (ReadStatus.value (.certified (.inr (.valueTree _)) _)) => pure none
-        | some (ReadStatus.value (.certified (.inr _) _)) => do
-          let rE ← mkAppM ``Cleap.Bridge.ValRule.outcomeReason
-            #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
-          let rE ← withTransparency .all (whnf rE)
-          if rE.isAppOfArity ``Option.some 2 then
-            readReason (← operandNames ty.getAppArgs) rE.appArg! else pure none
-        | _ => pure none
-      -- Step M7.3: what a reply about a term with choices says beside its status. Each entry is a term
-      -- that the kernel confirms, and its text; the text of a member's alternative stands in its line.
-      let outE ← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]
-      let someOf (f : Name) : MetaM (Option Expr) := do
-        let x ← withTransparency .all (whnf (← mkAppM f #[outE]))
-        return if x.isAppOfArity ``Option.some 2 then some x.appArg! else none
-      -- The private unknowns' names, outermost first, as many as a tree's numbers.
-      let privNames (rs : List Cleap.Bridge.LeastPoint.Row) : MetaM (List String) := do
-        let n := match rs with
-          | .split _ _ _ _ us :: _ => us.length
-          | _ => 0
-        return ((← operandNames ty.getAppArgs).take n).reverse
-      let extra : Option (Name × Term × String) ← match st? with
-        | some (ReadStatus.value (.hasResult ..)) => do
-          let some x ← someOf ``Cleap.Bridge.LineMember.outcomePath | pure none
-          let some (i, x) ← readPair x | pure none
-          let some (n, p) ← readPair x | pure none
-          let (some i, some n, some p) := (← readNat i, ← readNat n, ← readList readBool readDepth p) | pure none
-          pure (some (``Cleap.Bridge.LineMember.outcomePath, ← `(some ($(natStx i), $(natStx n), $(pathStx p))),
-            s!"the result is alternative {i} of {n} ({Cleap.Bridge.LineMember.pathText p})"))
-        | some (ReadStatus.value (.certified (.inr (.alternatives cs)) _)) => do
-          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeLines #[outE]
-          let some (t, txts) ← readLines (← operandNames ty.getAppArgs) cs e | pure none
-          pure (some (``Cleap.Bridge.LineMember.outcomeLines, t,
-            s!"reason: each of the {cs.length} alternatives excludes it:\n{"\n".intercalate txts}"))
-        | some (ReadStatus.any (.absent (.inr (.alternatives cs)))) => do
-          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeCycles #[outE]
-          let some (t, txts) ← readCycles (← operandNames ty.getAppArgs) cs e | pure none
-          pure (some (``Cleap.Bridge.LineMember.outcomeCycles, t,
-            s!"reason: none of the {cs.length} alternatives has a result:\n{"\n".intercalate txts}"))
-        | some (ReadStatus.any (.absent (.inr (.guardsCycle ..))))
-        | some (ReadStatus.value (.certified (.inr (.guardsCycle ..)) _)) => do
-          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeCycle #[outE]
-          let some (t, es) ← readEdges e | pure none
-          pure (some (``Cleap.Bridge.LineMember.outcomeCycle, t,
-            s!"reason: the guards contradict one another: {Cleap.Bridge.Diff.cycleText (← operandNames ty.getAppArgs) es}"))
-        | some (ReadStatus.any (.absent (.inr (.guardsTree ss))))
-        | some (ReadStatus.value (.certified (.inr (.guardsTree ss)) _)) => do
-          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeTree #[outE]
-          let some (t, rs) ← readRows e | pure none
-          pure (some (``Cleap.Bridge.LineMember.outcomeTree, t,
-            s!"reason: every case is refuted:\n{treeRowsText (← privNames rs) ss.length rs}"))
-        | some (ReadStatus.value (.certified (.inr (.valueTree ss)) _)) => do
-          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeValueTree #[outE]
-          let some (t, rs) ← readRows e | pure none
-          pure (some (``Cleap.Bridge.LineMember.outcomeValueTree, t,
-            s!"reason: with the value for the result, every case is refuted:\n{treeRowsText (← privNames rs) ss.length rs}"))
-        | some (ReadStatus.value .noRule) | some (ReadStatus.value (.noCertificate _)) => do
-          let some x ← someOf ``Cleap.Bridge.LineMember.outcomeUndecided | pure none
-          let some (i, u) ← readPair x | pure none
-          let some i ← readNat i | pure none
-          let u ← withTransparency .all (whnf u)
-          if u.isAppOfArity ``Option.some 2 then
-            let some (uT, u) ← readUnread u.appArg! | pure none
-            pure (some (``Cleap.Bridge.LineMember.outcomeUndecided, ← `(some ($(natStx i), some $uT)),
-              s!"reason: alternative {i} is {u.render}"))
-          else pure (some (``Cleap.Bridge.LineMember.outcomeUndecided, ← `(some ($(natStx i), none)),
-              s!"reason: alternative {i} is undecided"))
-        | some (ReadStatus.any .noRule) | some (ReadStatus.any (.noCertificate _)) => do
-          let some x ← someOf ``Cleap.Bridge.LineMember.outcomeAnyWhy | pure none
-          let some (i, w) ← readPair x | pure none
-          let (some i, some (wT, w)) := (← readNat i, ← readWhy w) | pure none
-          let txt := match w with
-            | .clash .. | .cycle .. | .tree _ => "no result: on every alternative the guards clash; the rule alternatives, which certifies this, is not in the table"
-            | w => s!"alternative {i} is {w.render []}"
-          pure (some (``Cleap.Bridge.LineMember.outcomeAnyWhy, ← `(some ($(natStx i), $wT)), s!"reason: {txt}"))
-        | _ => pure none
-      -- Step M6 (X3): an unanswered value shows which hypothesis of the decision fails, if one does.
-      let unread? : Option (Term × Cleap.Bridge.ValueAnswer.Unread) ←
-        if extra.isSome then pure none else match st? with
-        | some (ReadStatus.value .noRule) | some (ReadStatus.value (.noCertificate _)) => do
-          let uE ← mkAppM ``Cleap.Bridge.ValueAnswer.outcomeUnread
-            #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
-          let uE ← withTransparency .all (whnf uE)
-          if uE.isAppOfArity ``Option.some 2 then readUnread uE.appArg! else pure none
-        | _ => pure none
-      -- Step M7.2 (X5): an unanswered request for any result shows why.
-      let why? : Option (Term × Cleap.Bridge.AnyWitness.Why) ←
-        if extra.isSome then pure none else match st? with
-        | some (ReadStatus.any .noRule) | some (ReadStatus.any (.noCertificate _)) => do
-          let wE ← mkAppM ``Cleap.Bridge.AnyWitness.outcomeWhy
-            #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
-          let wE ← withTransparency .all (whnf wE)
-          if wE.isAppOfArity ``Option.some 2 then readWhy wE.appArg! else pure none
-        | _ => pure none
-      -- Step M6.4 (X5): a member's unknowns by the source's names, outermost binder first.
-      let privs : List String ← match st? with
-        | some (ReadStatus.value (.hasResult _ us))
-        | some (ReadStatus.any (.hasResult _ (.generated (.leastNumbers us))))
-        | some (ReadStatus.any (.hasResult _ (.generated (.sharedNumbers us)))) =>
-          pure ((← operandNames ty.getAppArgs).take us.length).reverse
-        | _ => match why? with
-          | some (_, .clash _ us) => pure ((← operandNames ty.getAppArgs).take us.length).reverse
-          | some (_, .shared w _) =>
-            pure ((← operandNames ty.getAppArgs).take (Cleap.Bridge.AnyWitness.openReached w).length).reverse
-          -- A cycle's vertices are the names by position, so all of them, in the same order.
-          | some (_, .cycle _) => pure (← operandNames ty.getAppArgs).reverse
-          | _ => pure []
-      -- Step M9.4: where no reason is a refutation, a rule that the table leaves out and that answers.
-      let undecided := match st?, why? with
-        | some (ReadStatus.any .noRule), some (_, w) | some (ReadStatus.any (.noCertificate _)), some (_, w) => !w.refuted
-        | some (ReadStatus.any .noRule), none | some (ReadStatus.any (.noCertificate _)), none
-        | some (ReadStatus.value .noRule), _ | some (ReadStatus.value (.noCertificate _)), _ => true
-        | _, _ => false
-      let leftF := if isValue then ``Cleap.Bridge.AnyWitness.outcomeLeftOut else ``Cleap.Bridge.AnyWitness.outcomeAnyLeftOut
-      let leftOut? : Option Cleap.Bridge.AbsCases.RootX ← if !undecided then pure none else do
-        let some x ← someOf leftF | pure none
-        readRootX x
-      return (j?, names?, st?, reason?, unread?, why?, privs, extra, leftOut?.map (leftF, ·))
-    let some j := j? | throwError m!"{showCmd}: the report's round index does not reduce to a numeral"
-    let some names := names? | throwError m!"{showCmd}: the table's roots do not reduce"
-    let some st := st? | throwError m!"{showCmd}: the status does not reduce"
-    let stT := match (st : ReadStatus) with
-      | .value s => statusStx s
-      | .any s => anyStatusStx s
-    unless ← kernelDecides (← `(($e).outcome.status = $stT)) do
-      throwError m!"{showCmd}: the kernel does not confirm the status read by reduction"
-    let jT := Syntax.mkNumLit (toString j)
-    let cutCands : List (String × Term) :=
-      [("none", ← `(([] : List KicsLean.Graph.CutEvent))),
-       (s!"fuel cut at stage {j}", ← `([⟨.fuel, $jT, none⟩])),
-       (s!"budget cut at stage {j}", ← `([⟨.budget, $jT, none⟩])),
-       (s!"fuel cut at stage {j}, budget cut at stage {j}", ← `([⟨.fuel, $jT, none⟩, ⟨.budget, $jT, none⟩]))]
-    let mut cuts? : Option String := none
-    for (txt, cT) in cutCands do
-      if ← kernelDecides (← `((($e).cuts : List KicsLean.Graph.CutEvent) = $cT)) then
-        cuts? := some txt
-        break
-    let some cuts := cuts? | throwError m!"{showCmd}: the cuts do not reduce"
-    let mut reasonTxt := ""
-    if let some (rT, rTxt) := reason? then
-      unless ← kernelDecides (← `(Cleap.Bridge.ValRule.outcomeReason ($e).outcome = some $rT)) do
-        throwError m!"{showCmd}: the kernel does not confirm the reason read by reduction"
-      reasonTxt := s!"\nreason: {rTxt}"
-    if let some (uT, u) := unread? then
-      unless ← kernelDecides (← `(Cleap.Bridge.ValueAnswer.outcomeUnread ($e).outcome = some $uT)) do
-        throwError m!"{showCmd}: the kernel does not confirm the missing hypothesis read by reduction"
-      reasonTxt := s!"{reasonTxt}\nreason: {u.render}"
-    if let some (wT, w) := why? then
-      unless ← kernelDecides (← `(Cleap.Bridge.AnyWitness.outcomeWhy ($e).outcome = some $wT)) do
-        throwError m!"{showCmd}: the kernel does not confirm the missing answer read by reduction"
-      reasonTxt := s!"{reasonTxt}\nreason: {w.render privs}"
-    if let some (f, t, x) := extra then
-      unless ← kernelDecides (← `($(mkCIdent f) ($e).outcome = $t)) do
-        throwError m!"{showCmd}: the kernel does not confirm what `{f}` says, read by reduction"
-      reasonTxt := s!"{reasonTxt}\n{x}"
-    if let some (leftF, r) := leftOut? then
-      let rT := mkCIdent (``Cleap.Bridge.AbsCases.RootX ++ .mkSimple r.label)
-      unless ← kernelDecides (← `($(mkCIdent leftF) ($e).outcome = some $rT)) do
-        throwError m!"{showCmd}: the kernel does not confirm the rule left out, read by reduction"
-      reasonTxt := s!"{reasonTxt}\nbeside the table: {Cleap.Bridge.AnyWitness.leftOutText r.label}"
-    let txt := match (st : ReadStatus) with
-      | .value s => s.render Cleap.Bridge.ValRule.libXV names (privs := privs)
-      | .any s => s.render Cleap.Bridge.ValRule.libXV names Prod.snd privs
-    logInfo m!"{txt}{reasonTxt}\ncuts of the round, beside the outcome: {cuts}"
+    logInfo (← Command.liftTermElabM (NegShow.answerText e))
 
 /-! ## A5.1: the published rule inventory (Z1)
 

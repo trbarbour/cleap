@@ -2,11 +2,11 @@ import Cleap.Bridge.M7Any
 import Cleap.Bridge.M7Member
 
 /-!
-# Cleap.Bridge.M65Reply: a whole reply, valid or exactly what is displayed (step M65, a study)
+# Cleap.Bridge.M65Reply: a whole reply, valid or exactly what is displayed (step M65)
 
-doc/TASK-LEAN-AFTER-726.md, M65; doc/reports/REPORT-M65.md. `#logic_neg_show` confirms a reply part by part: the status, then each explanation,
-then the cuts. Here one function, `valueReply` or `anyReply`, says what is displayed for an answer, as one record. So one equation with that function
-confirms everything at once. Nothing here is meant to be compiled: `scripts/m65` reads the record by reduction in `Meta`.
+doc/TASK-LEAN-AFTER-726.md, M65; doc/reports/REPORT-M65.md. One function, `valueReply` or `anyReply`, says what `#logic_neg_show` displays for an answer, as
+one record. So one equation with that function confirms everything at once. `NegShow` reads the record by reduction in `Meta` (step M65A). Nothing here is
+meant to be compiled.
 
 Two things are kept apart:
 
@@ -17,7 +17,7 @@ Two things are kept apart:
 `ValueValid.fixed` says how far they can differ: only in the explanation and in the rule left out. `ValueValid.says` says what a valid status claims
 of the request itself; a miss says only that the search found nothing.
 
-**No command and no table reads this module.**
+**No table reads this module.**
 -/
 
 namespace Cleap.Bridge.M65Reply
