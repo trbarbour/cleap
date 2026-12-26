@@ -1,0 +1,9 @@
+# Step CA22M. ../gate.py explains the kinds.
+driver	ca22m/Main.agda	--cubical-compatible	prints what CA22M.Program shows for each event; what ca22m/run.py compares, counts and times
+library	ca22m/ca22m.agda-lib	name: cleap-agda-ca22m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA22M/Client.agda	--safe --cubical-compatible
+core-root	clients/CA22M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA22M/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA22M/Program.agda	--safe --cubical-compatible	reads a stored number and events and prints what the client shows for each, by three ways, one of them wrong on purpose; what ca22m/run.py compares, counts and times when compiled
+refused	test/refused/CA22M/EndRefused.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA22M/OverrunTaken.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

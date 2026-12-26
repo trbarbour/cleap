@@ -82,7 +82,7 @@ def text {c : Case} : c.Answered → String × String × String
   | .no (.cert (.rule (.inl (.freeN _ ls)))) _ => ("no", "guards", toString ls)
   | .no (.cert (.rule r)) _ => ("no", s!"rule {Cleap.Bridge.ValRule.libXV.label (Cleap.Bridge.ValRule.libXV.root r)}", "-")
   | .no (.cert (.sum ls)) _ => ("no", "equation", toString ls)
-  | .no (.derivation D) _ => ("no", if D.lines.any (·.how matches .div ..) then "rounded" else "derivation", showDerivation D)
+  | .no (.cert (.guards D)) _ | .no (.cert (.value D)) _ | .no (.derivation D) _ => ("no", if D.lines.any (·.how matches .div ..) then "rounded" else "derivation", showDerivation D)
   | .yes us _ => ("yes", "point", toString us)
   | .result _ => ("yes", "result", "-")
   | .miss ws => ("open", ", ".intercalate (ws.map Miss.name), "-")

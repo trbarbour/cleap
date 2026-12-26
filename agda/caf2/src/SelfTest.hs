@@ -128,6 +128,9 @@ rootTests tools scratch = do
       , ("a module below with --erasure", pragma "--erasure", stops "[InfectiveImport]")
       , ("a module below that declares a primitive itself", edit "\nopen import Kics.Base\n" ("\nopen import Kics.Base\nopen import Agda.Primitive\nprimitive\n"
           ++ "  primForce : ∀ {a b} {A : Set a} {B : A → Set b} (x : A) → (∀ x → B x) → B x\n"), violates "Kics.Bag" "declares the primitive primForce")
+      , ("a new module that writes a number without importing its type, after one that does", \ copy -> writeFile (copy </> "src/Low.agda")
+          "{-# OPTIONS --safe --cubical-compatible #-}\nmodule Low where\ndata Box {A : Set} (x : A) : Set where\n  box : Box x\nb = box {x = 3}\n" >> importing "Low" copy,
+          violates "Low" "uses Agda.Builtin.Nat and doesn't import it")
       , ("a module that isn't there", importing "Kics.Nowhere", stops "[FileNotFound]")
       , ("a module in two places", \ copy -> createDirectory (copy </> "clients/Kics") >> writeFile (copy </> "clients/Kics/Bag.agda") "module Kics.Bag where\n", either (const True) (const False))
       , ("a library file without -W error", \ copy -> writeFile (copy </> "cleap-agda.agda-lib") "name: cleap-agda\ninclude: src clients test/refused\ndepend: cubical\nflags: --safe\n",

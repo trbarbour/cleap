@@ -203,6 +203,8 @@ SPOKEN: Final = module("CA99.Spoken", "Agda.Builtin.String") + """open Agda.Buil
 spoken : String
 spoken = "primitive primForce {-# BUILTIN FROMNAT number #-}"
 """
+NUMBER: Final = module("CA99.First", "Agda.Builtin.Nat") + "open Agda.Builtin.Nat\nn : Nat\nn = 1\n"
+BORROWS: Final = module("CA99.Second", "Agda.Primitive") + "data Box {A : Set} (x : A) : Set where\n  box : Box x\nb = box {x = 3}\n"
 BINDS: Final = module("CA99.Literal", "Kics.Base") + """number : {A : Set} → A → A
 number x = x
 {-# BUILTIN FROMNAT number #-}
@@ -270,6 +272,14 @@ MUTANTS: Final[tuple[Mutant, ...]] = (
     Mutant("core binds a builtin in a pragma over three lines", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}", "{-#\n  BUILTIN FROMNAT\n  number #-}")}, root("Literal")), 1,
            ("CA99.Literal binds the builtin FROMNAT itself",)),
     Mutant("twin: the words in comments and a string", adding({"Spoken": SPOKEN}, root("Spoken")), 0),
+    # The roots are imported in the order of their paths: First helps Second, which is how Agda accepts it at all.
+    Mutant("core writes a number without importing its type, after a module that does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), root("Second")), 1,
+           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it " + boundary("CA99.Second"),)),
+    Mutant("a module below two roots does", adding({"First": NUMBER, "Second": BORROWS, "Third": ["CA99.First", "CA99.Second"], "Fourth": ["CA99.Second"]}, root("First"), core("Second"), root("Third"), root("Fourth")), 1,
+           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it",)),
+    Mutant("support does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), support("Second")), 1, ("CA99.Second uses Agda.Builtin.Nat and doesn't import it",)),
+    Mutant("a number whose type nobody has imported yet", adding({"Second": NUMBER.replace("CA99.First", "CA99.Second"), "First": BORROWS.replace("CA99.Second", "CA99.First")}, root("First"), root("Second")), 2, (), ("NoBindingForBuiltin",)),
+    Mutant("twin: the module reaches the type through another import", adding({"First": NUMBER, "Second": BORROWS.replace("import Agda.Primitive\n", "import Agda.Primitive\nimport CA99.First\n")}, root("First"), root("Second")), 0),
     Mutant("support declares primForce itself", adding({"Force": FORCES}, support("Force")), 1, ("CA99.Force declares the primitive primForce itself",)),
     Mutant("core binds a builtin itself", adding({"Literal": BINDS}, root("Literal")), 1, ("CA99.Literal binds the builtin FROMNAT itself",)),
     Mutant("twin: the same function without the binding", adding({"Literal": BINDS.replace("{-# BUILTIN FROMNAT number #-}\n", "")}, root("Literal")), 0),
@@ -316,7 +326,7 @@ def baseline(at: Path, roots: Sequence[str]) -> None:
     """A repository with a part of the study: these modules, all that they reach, and the job."""
     wanted = closure(roots)
     below = set().union(*(i for p, i in wanted.items() if p not in PROGRAMS))
-    keep = [*wanted, "cleap-agda.agda-lib", "clients/clients.agda-lib", "test/refused/Postulate.agda", "caf3/gate.py", "caf3/audit.sh", "caf3/toolchain.nix", "caf3/src/Collect.hs"]
+    keep = [*wanted, "cleap-agda.agda-lib", "clients/clients.agda-lib", "test/refused/Postulate.agda", "caf3/gate.py", "caf3/shares.py", "caf3/cost.tsv", "caf3/audit.sh", "caf3/toolchain.nix", "caf3/src/Collect.hs"]
     keep += [p.relative_to(AGDA).as_posix() for d in ("caf1", "caf2") for p in (AGDA / d).rglob("*") if p.is_file()]
     agda = at / "agda"
     for path in keep:
@@ -349,9 +359,10 @@ def commit(at: Path) -> None:
 
 
 def verdict(at: Path, job: str) -> str:
-    """What `all green` says of a change to Agda alone, when the job `agda` ended so."""
+    """What `all green` says of a change to Agda alone, when the audit's verdict ended so."""
     needs = {j: {"result": "skipped", "outputs": {}} for j in ("build", "audit", "imports", "self-test")}
-    needs |= {"scripts": {"result": "success", "outputs": {}}, "agda": {"result": job, "outputs": {}},
+    needs |= {"scripts": {"result": "success", "outputs": {}}, "agda": {"result": "success", "outputs": {}},
+              "agda-roots": {"result": "success", "outputs": {}}, "agda-verdict": {"result": job, "outputs": {}},
               "changes": {"result": "success", "outputs": {"lean": "false", "agda": "true"}}}
     r = subprocess.run([sys.executable, str(at / "scripts/change_routes.py"), "verdict"], env=os.environ | {"NEEDS": json.dumps(needs)}, capture_output=True, text=True)
     return f"{r.returncode} {r.stdout.strip()}"
@@ -371,7 +382,7 @@ def attempt(m: Mutant, start: Path, at: Path) -> tuple[bool, str]:
     said = {k: [l[len(k):].strip() for l in r.stderr.splitlines() if l.startswith(k)] for k in ("FINDING", "NO VERDICT")}
     job = verdict(at, "success" if r.returncode == 0 else "failure")
     ok = (r.returncode == m.code and matches(m.findings, said["FINDING"]) and matches(m.unknown, said["NO VERDICT"])
-          and job == ("0 all green" if m.code == 0 else "1 not green: agda: failure, must be success"))
+          and job == ("0 all green" if m.code == 0 else "1 not green: agda-verdict: failure, must be success"))
     shutil.rmtree(at)
     text = f"{'ok    ' if ok else 'FAILED'}  exit {r.returncode}  {m.name}\n" + "".join(f"            {k}  {l}\n" for k, ls in said.items() for l in ls)
     return ok, text.replace(str(at), "$COPY") if ok else text + r.stdout + r.stderr

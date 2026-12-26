@@ -5,9 +5,9 @@ assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 Keep Lean moving independently. The original Agda pilot is complete.
 Keep existing Lean PRs, local assignments and CI repairs with their owners.
-Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-726)
-and [briefs](doc/TASK-LEAN-AFTER-726.md). Twelve new studies can start from #746.
-Four wait for named landings. Check ownership, including earlier conditional
+Use the [current Lean dispatch plan](doc/STREAMS.md#lean-after-754)
+and [briefs](doc/TASK-LEAN-AFTER-754.md). Twelve new studies can start from #766.
+Six wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
@@ -44,7 +44,7 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
 5. Confirm the merge before taking the next PR. If a PR needs more work,
    take it out of the queue and recheck it against current `main` when ready.
 
-Exception, since 26 December 2026: the integrator may test and land up to four
+Exception, since 26 December 2026: the integrator may test and land up to eight
 reviewed PRs together, but never Lean and Agda changes in one batch. Steps 2
 to 5 hold for the batch as a whole. The rules and what ends this are in
 `doc/CHECKS.md`, rule 5.
