@@ -1,0 +1,4 @@
+# Step REP71 (doc/TASK-LEAN-AFTER-867.md): the extra list of a table with one tail too many.
+Cleap/Bridge/REP71Glue.lean
+Cleap/Bridge/REP71One.lean
+Cleap/Tests/REP71Extra.lean
