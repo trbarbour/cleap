@@ -1,0 +1,11 @@
+# Step CA21D. ../gate.py explains the kinds.
+driver	ca21d/Main.agda	--cubical-compatible	CA21D.Program as a program; what ca21d/run.py compares, counts and times
+library	ca21d/ca21d.agda-lib	name: cleap-agda-ca21d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA21D/Checking.agda	--safe --cubical-compatible
+core-root	clients/CA21D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21D/Reading.agda	--safe --cubical-compatible
+core-root	clients/CA21D/Right.agda	--safe --cubical-compatible
+support-root	clients/CA21D/Program.agda	--safe --cubical-compatible	reads a stored number and checks it by five clients; what ca21d/run.py compares, counts and times when compiled
+refused	test/refused/CA21D/HurriedRight.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21D/OtherPause.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21D/PendingInvalid.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
