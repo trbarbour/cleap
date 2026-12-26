@@ -1,0 +1,1 @@
+step M68: a failed search for an order of elimination stays one when rows are added, for the same unknowns and no larger limit
