@@ -1,0 +1,4 @@
+the product without a test: 176 requests differ, first 'gsns 0 1 2' prints 'cut 0 0 0\n'; expected 'exhausted 4 200 400\n'
+the record is made without the caller's decisions: 712 requests differ, first 'gs0s 0 0 2' prints 'cut 0 0 0\n'; expected 'exhausted 2 0 0\n'
+every first answer selects by the limit of the whole search: 472 requests differ, first 'gsns 0 1 2' prints 'exhausted 8 400 800\n'; expected 'exhausted 4 200 400\n'
+any decision of the caller is taken for one on the shared key: 88 requests differ, first 'gsus 0 1 2' prints 'cut 0 0 0\n'; expected 'exhausted 4 200 400\n'
