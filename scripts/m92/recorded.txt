@@ -1,0 +1,212 @@
+
+== plain: 3000 requests, {'point': 1297, 'excluded': 1696, 'stopped': 7}
+  any/128+256: lost 0 {}, gained 0
+  256/128+256: lost 0 {}, ended by {}, gained 0
+  128/128+128: lost 0 {}, ended by {}, gained 0
+  256/256+256: lost 0 {}, ended by {}, gained 0
+  64/64+64: lost 0 {}, ended by {}, gained 0
+  128/128+256: lost 0 {}, ended by {}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 0
+  256/128+256: starting tables made 5672, refused in the first round 0, refused after a restart 0, most bits 11; refused sums 0
+  256/128+256: most bits table step 42 (gap 214), objective 24 (gap 233), terms 18 (gap 238), sum 20 (gap 108), single 6 (gap 250), point 16 (gap 499), last sum 19 (gap 237), replay 19 (gap 237); cuts 129407, with the extra bit used 5220
+  128/128+128: starting tables made 5672, refused in the first round 0, refused after a restart 0, most bits 11; refused sums 0
+  128/128+128: most bits table step 42 (gap 86), objective 24 (gap 105), terms 18 (gap 110), sum 20 (gap 108), single 6 (gap 122), point 16 (gap 243), last sum 19 (gap 109), replay 19 (gap 109); cuts 129407, with the extra bit used 5220
+  256/256+256: starting tables made 5672, refused in the first round 0, refused after a restart 0, most bits 11; refused sums 0
+  256/256+256: most bits table step 42 (gap 214), objective 24 (gap 233), terms 18 (gap 238), sum 20 (gap 236), single 6 (gap 250), point 16 (gap 499), last sum 19 (gap 237), replay 19 (gap 237); cuts 129407, with the extra bit used 5220
+  64/64+64: starting tables made 5672, refused in the first round 0, refused after a restart 0, most bits 11; refused sums 0
+  64/64+64: most bits table step 42 (gap 22), objective 24 (gap 41), terms 18 (gap 46), sum 20 (gap 44), single 6 (gap 58), point 16 (gap 115), last sum 19 (gap 45), replay 19 (gap 45); cuts 129407, with the extra bit used 5220
+  128/128+256: starting tables made 5672, refused in the first round 0, refused after a restart 0, most bits 11; refused sums 0
+  128/128+256: most bits table step 42 (gap 86), objective 24 (gap 105), terms 18 (gap 110), sum 20 (gap 108), single 6 (gap 122), point 16 (gap 243), last sum 19 (gap 237), replay 19 (gap 237); cuts 129407, with the extra bit used 5220
+
+== equal: 1000 requests, {'excluded': 716, 'point': 284}
+  any/128+256: lost 0 {}, gained 0
+  256/128+256: lost 0 {}, ended by {}, gained 0
+  128/128+128: lost 0 {}, ended by {}, gained 0
+  256/256+256: lost 0 {}, ended by {}, gained 0
+  64/64+64: lost 0 {}, ended by {}, gained 0
+  128/128+256: lost 0 {}, ended by {}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 0
+  256/128+256: starting tables made 1484, refused in the first round 0, refused after a restart 0, most bits 8; refused sums 0
+  256/128+256: most bits table step 26 (gap 230), objective 15 (gap 242), terms 11 (gap 245), sum 13 (gap 115), single 4 (gap 252), point 10 (gap 504), last sum 13 (gap 243), replay 13 (gap 243); cuts 10252, with the extra bit used 727
+  128/128+128: starting tables made 1484, refused in the first round 0, refused after a restart 0, most bits 8; refused sums 0
+  128/128+128: most bits table step 26 (gap 102), objective 15 (gap 114), terms 11 (gap 117), sum 13 (gap 115), single 4 (gap 124), point 10 (gap 248), last sum 13 (gap 115), replay 13 (gap 115); cuts 10252, with the extra bit used 727
+  256/256+256: starting tables made 1484, refused in the first round 0, refused after a restart 0, most bits 8; refused sums 0
+  256/256+256: most bits table step 26 (gap 230), objective 15 (gap 242), terms 11 (gap 245), sum 13 (gap 243), single 4 (gap 252), point 10 (gap 504), last sum 13 (gap 243), replay 13 (gap 243); cuts 10252, with the extra bit used 727
+  64/64+64: starting tables made 1484, refused in the first round 0, refused after a restart 0, most bits 8; refused sums 0
+  64/64+64: most bits table step 26 (gap 38), objective 15 (gap 50), terms 11 (gap 53), sum 13 (gap 51), single 4 (gap 60), point 10 (gap 120), last sum 13 (gap 51), replay 13 (gap 51); cuts 10252, with the extra bit used 727
+  128/128+256: starting tables made 1484, refused in the first round 0, refused after a restart 0, most bits 8; refused sums 0
+  128/128+256: most bits table step 26 (gap 102), objective 15 (gap 114), terms 11 (gap 117), sum 13 (gap 115), single 4 (gap 124), point 10 (gap 248), last sum 13 (gap 243), replay 13 (gap 243); cuts 10252, with the extra bit used 727
+
+== long3: 1000 requests, {'excluded': 574, 'point': 383, 'stopped': 43}
+  any/128+256: lost 0 {}, gained 0
+  256/128+256: lost 21 {'excluded': 4, 'point': 17}, ended by {'step': 21}, gained 0
+  128/128+128: lost 351 {'point': 244, 'excluded': 107}, ended by {'step': 351}, gained 0
+  256/256+256: lost 21 {'excluded': 4, 'point': 17}, ended by {'step': 21}, gained 0
+  64/64+64: lost 640 {'point': 303, 'excluded': 337}, ended by {'step': 640}, gained 0
+  128/128+256: lost 351 {'point': 244, 'excluded': 107}, ended by {'step': 351}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 0
+  256/128+256: starting tables made 2048, refused in the first round 0, refused after a restart 0, most bits 45; refused sums 1
+  256/128+256: most bits table step 256 (gap 0), objective 157 (gap 100), terms 151 (gap 105), sum 125 (gap 3), single 44 (gap 212), point 84 (gap 431), last sum 151 (gap 105), replay 151 (gap 105); cuts 179322, with the extra bit used 12
+  128/128+128: starting tables made 1605, refused in the first round 0, refused after a restart 0, most bits 45; refused sums 0
+  128/128+128: most bits table step 128 (gap 0), objective 109 (gap 20), terms 99 (gap 29), sum 80 (gap 48), single 42 (gap 86), point 61 (gap 197), last sum 108 (gap 20), replay 108 (gap 20); cuts 43491, with the extra bit used 0
+  256/256+256: starting tables made 2051, refused in the first round 0, refused after a restart 0, most bits 45; refused sums 0
+  256/256+256: most bits table step 256 (gap 0), objective 157 (gap 100), terms 151 (gap 105), sum 131 (gap 125), single 44 (gap 212), point 84 (gap 431), last sum 151 (gap 105), replay 151 (gap 105); cuts 179322, with the extra bit used 12
+  64/64+64: starting tables made 1702, refused in the first round 0, refused after a restart 0, most bits 45; refused sums 0
+  64/64+64: most bits table step 63 (gap 1), objective 62 (gap 3), terms 63 (gap 1), sum 42 (gap 22), single 42 (gap 22), point 52 (gap 79), last sum 63 (gap 1), replay 63 (gap 1); cuts 6047, with the extra bit used 0
+  128/128+256: starting tables made 1605, refused in the first round 0, refused after a restart 0, most bits 45; refused sums 0
+  128/128+256: most bits table step 128 (gap 0), objective 109 (gap 20), terms 99 (gap 29), sum 80 (gap 48), single 42 (gap 86), point 61 (gap 197), last sum 108 (gap 148), replay 108 (gap 148); cuts 43491, with the extra bit used 0
+  microseconds, any/any+any: median 37, 95% 19870, 99% 43950, most 157714, all 4023269
+  microseconds, any/128+256: median 39, 95% 17473, 99% 43510, most 157744, all 3705658
+  microseconds, 256/128+256: median 53, 95% 20107, 99% 46706, most 195780, all 4131704
+  microseconds, 128/128+128: median 35, 95% 1854, 99% 7983, most 25396, all 388965
+  microseconds, 256/256+256: median 47, 95% 17814, 99% 46564, most 193171, all 3946977
+
+== longer: 1000 requests, {'excluded': 528, 'point': 335, 'stopped': 137}
+  any/128+256: lost 39 {'point': 39}, gained 0
+  256/128+256: lost 255 {'point': 182, 'excluded': 73}, ended by {'step': 254, 'search': 1}, gained 0
+  128/128+128: lost 499 {'excluded': 240, 'point': 259}, ended by {'step': 499}, gained 0
+  256/256+256: lost 254 {'point': 181, 'excluded': 73}, ended by {'step': 254}, gained 0
+  64/64+64: lost 720 {'excluded': 435, 'point': 285}, ended by {'start': 253, 'step': 467}, gained 0
+  128/128+256: lost 499 {'excluded': 240, 'point': 259}, ended by {'step': 499}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 1
+  256/128+256: starting tables made 1759, refused in the first round 0, refused after a restart 0, most bits 83; refused sums 42
+  256/128+256: most bits table step 256 (gap 0), objective 186 (gap 71), terms 180 (gap 76), sum 126 (gap 2), single 70 (gap 186), point 121 (gap 393), last sum 188 (gap 68), replay 188 (gap 68); cuts 78978, with the extra bit used 318
+  128/128+128: starting tables made 1676, refused in the first round 0, refused after a restart 0, most bits 70; refused sums 0
+  128/128+128: most bits table step 128 (gap 0), objective 127 (gap 2), terms 120 (gap 8), sum 92 (gap 36), single 65 (gap 63), point 89 (gap 169), last sum 123 (gap 5), replay 123 (gap 5); cuts 12796, with the extra bit used 318
+  256/256+256: starting tables made 1765, refused in the first round 0, refused after a restart 0, most bits 83; refused sums 0
+  256/256+256: most bits table step 256 (gap 0), objective 186 (gap 71), terms 180 (gap 76), sum 165 (gap 91), single 70 (gap 186), point 121 (gap 393), last sum 188 (gap 68), replay 188 (gap 68); cuts 78976, with the extra bit used 318
+  64/64+64: starting tables made 1275, refused in the first round 582, refused after a restart 0, most bits 64; refused sums 0
+  64/64+64: most bits table step 63 (gap 1), objective 0 (gap 65), terms 64 (gap 0), sum 0 (gap 64), single 0 (gap 64), point 64 (gap 66), last sum 64 (gap 0), replay 64 (gap 0); cuts 0, with the extra bit used 0
+  128/128+256: starting tables made 1676, refused in the first round 0, refused after a restart 0, most bits 70; refused sums 0
+  128/128+256: most bits table step 128 (gap 0), objective 127 (gap 2), terms 120 (gap 8), sum 92 (gap 36), single 65 (gap 63), point 89 (gap 169), last sum 123 (gap 133), replay 123 (gap 133); cuts 12796, with the extra bit used 318
+  microseconds, any/any+any: median 57, 95% 67983, 99% 188208, most 373497, all 12955720
+  microseconds, any/128+256: median 72, 95% 55953, 99% 106241, most 398564, all 10715604
+  microseconds, 256/128+256: median 64, 95% 7365, 99% 22344, most 178447, all 1324759
+  microseconds, 128/128+128: median 35, 95% 71, 99% 2653, most 9228, all 108581
+  microseconds, 256/256+256: median 62, 95% 7100, 99% 22621, most 186816, all 1406037
+
+== stretched3: 500 requests, {'excluded': 360, 'point': 136, 'stopped': 4}
+  any/128+256: lost 2 {'point': 2}, gained 0
+  256/128+256: lost 71 {'point': 46, 'excluded': 25}, ended by {'step': 71}, gained 0
+  128/128+128: lost 263 {'excluded': 151, 'point': 112}, ended by {'step': 263}, gained 0
+  256/256+256: lost 71 {'point': 46, 'excluded': 25}, ended by {'step': 71}, gained 0
+  64/64+64: lost 410 {'excluded': 280, 'point': 130}, ended by {'step': 410}, gained 0
+  128/128+256: lost 263 {'excluded': 151, 'point': 112}, ended by {'step': 263}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 0
+  256/128+256: starting tables made 757, refused in the first round 0, refused after a restart 0, most bits 64; refused sums 4
+  256/128+256: most bits table step 256 (gap 0), objective 178 (gap 79), terms 170 (gap 86), sum 127 (gap 1), single 64 (gap 192), point 65 (gap 450), last sum 164 (gap 92), replay 164 (gap 92); cuts 28157, with the extra bit used 51
+  128/128+128: starting tables made 783, refused in the first round 0, refused after a restart 0, most bits 64; refused sums 0
+  128/128+128: most bits table step 126 (gap 2), objective 99 (gap 30), terms 117 (gap 11), sum 68 (gap 60), single 46 (gap 82), point 63 (gap 195), last sum 118 (gap 10), replay 118 (gap 10); cuts 3923, with the extra bit used 0
+  256/256+256: starting tables made 757, refused in the first round 0, refused after a restart 0, most bits 64; refused sums 0
+  256/256+256: most bits table step 256 (gap 0), objective 178 (gap 79), terms 170 (gap 86), sum 131 (gap 125), single 64 (gap 192), point 65 (gap 450), last sum 164 (gap 92), replay 164 (gap 92); cuts 28155, with the extra bit used 51
+  64/64+64: starting tables made 914, refused in the first round 0, refused after a restart 0, most bits 64; refused sums 0
+  64/64+64: most bits table step 63 (gap 1), objective 0 (gap 65), terms 61 (gap 3), sum 0 (gap 64), single 0 (gap 64), point 55 (gap 76), last sum 62 (gap 2), replay 62 (gap 2); cuts 0, with the extra bit used 0
+  128/128+256: starting tables made 783, refused in the first round 0, refused after a restart 0, most bits 64; refused sums 0
+  128/128+256: most bits table step 126 (gap 2), objective 99 (gap 30), terms 117 (gap 11), sum 68 (gap 60), single 46 (gap 82), point 63 (gap 195), last sum 118 (gap 138), replay 118 (gap 138); cuts 3923, with the extra bit used 0
+  microseconds, any/any+any: median 47, 95% 10962, 99% 28000, most 64957, all 1003769
+  microseconds, any/128+256: median 54, 95% 11359, 99% 32335, most 69564, all 1017138
+  microseconds, 256/128+256: median 59, 95% 7911, 99% 22643, most 79131, all 626929
+  microseconds, 128/128+128: median 51, 95% 102, 99% 3002, most 9029, all 68356
+  microseconds, 256/256+256: median 65, 95% 8583, 99% 30963, most 78109, all 689395
+
+== joined3: 500 requests, {'excluded': 500}
+  any/128+256: lost 0 {}, gained 0
+  256/128+256: lost 24 {'excluded': 24}, ended by {'step': 24}, gained 0
+  128/128+128: lost 244 {'excluded': 244}, ended by {'step': 244}, gained 0
+  256/256+256: lost 24 {'excluded': 24}, ended by {'step': 24}, gained 0
+  64/64+64: lost 446 {'excluded': 446}, ended by {'start': 230, 'step': 216}, gained 0
+  128/128+256: lost 244 {'excluded': 244}, ended by {'step': 244}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 0
+  256/128+256: starting tables made 524, refused in the first round 0, refused after a restart 0, most bits 79; refused sums 0
+  256/128+256: most bits table step 254 (gap 2), objective 0 (gap 257), terms 159 (gap 97), sum 0 (gap 128), single 0 (gap 256), point 0 (gap 514), last sum 183 (gap 73), replay 183 (gap 73); cuts 0, with the extra bit used 0
+  128/128+128: starting tables made 744, refused in the first round 0, refused after a restart 0, most bits 79; refused sums 0
+  128/128+128: most bits table step 127 (gap 1), objective 0 (gap 129), terms 121 (gap 7), sum 0 (gap 128), single 0 (gap 128), point 0 (gap 258), last sum 122 (gap 6), replay 122 (gap 6); cuts 0, with the extra bit used 0
+  256/256+256: starting tables made 524, refused in the first round 0, refused after a restart 0, most bits 79; refused sums 0
+  256/256+256: most bits table step 254 (gap 2), objective 0 (gap 257), terms 159 (gap 97), sum 0 (gap 256), single 0 (gap 256), point 0 (gap 514), last sum 183 (gap 73), replay 183 (gap 73); cuts 0, with the extra bit used 0
+  64/64+64: starting tables made 486, refused in the first round 460, refused after a restart 0, most bits 64; refused sums 0
+  64/64+64: most bits table step 63 (gap 1), objective 0 (gap 65), terms 64 (gap 0), sum 0 (gap 64), single 0 (gap 64), point 0 (gap 130), last sum 64 (gap 0), replay 64 (gap 0); cuts 0, with the extra bit used 0
+  128/128+256: starting tables made 744, refused in the first round 0, refused after a restart 0, most bits 79; refused sums 0
+  128/128+256: most bits table step 127 (gap 1), objective 0 (gap 129), terms 121 (gap 7), sum 0 (gap 128), single 0 (gap 128), point 0 (gap 258), last sum 122 (gap 134), replay 122 (gap 134); cuts 0, with the extra bit used 0
+  microseconds, any/any+any: median 23, 95% 75, 99% 96, most 142, all 14581
+  microseconds, any/128+256: median 28, 95% 90, 99% 125, most 177, all 17805
+  microseconds, 256/128+256: median 32, 95% 97, 99% 137, most 156, all 19882
+  microseconds, 128/128+128: median 31, 95% 53, 99% 72, most 87, all 15869
+  microseconds, 256/256+256: median 39, 95% 118, 99% 145, most 200, all 23483
+
+== joined4: 500 requests, {'excluded': 500}
+  any/128+256: lost 2 {'excluded': 2}, gained 0
+  256/128+256: lost 101 {'excluded': 101}, ended by {'step': 101}, gained 0
+  128/128+128: lost 369 {'excluded': 369}, ended by {'step': 369}, gained 0
+  256/256+256: lost 101 {'excluded': 101}, ended by {'step': 101}, gained 0
+  64/64+64: lost 496 {'excluded': 496}, ended by {'step': 21, 'start': 475}, gained 0
+  128/128+256: lost 369 {'excluded': 369}, ended by {'step': 369}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 0
+  256/128+256: starting tables made 601, refused in the first round 0, refused after a restart 0, most bits 111; refused sums 0
+  256/128+256: most bits table step 254 (gap 2), objective 0 (gap 257), terms 190 (gap 66), sum 0 (gap 128), single 0 (gap 256), point 0 (gap 514), last sum 203 (gap 53), replay 203 (gap 53); cuts 0, with the extra bit used 0
+  128/128+128: starting tables made 869, refused in the first round 0, refused after a restart 0, most bits 111; refused sums 0
+  128/128+128: most bits table step 127 (gap 1), objective 0 (gap 129), terms 126 (gap 2), sum 0 (gap 128), single 0 (gap 128), point 0 (gap 258), last sum 125 (gap 3), replay 125 (gap 3); cuts 0, with the extra bit used 0
+  256/256+256: starting tables made 601, refused in the first round 0, refused after a restart 0, most bits 111; refused sums 0
+  256/256+256: most bits table step 254 (gap 2), objective 0 (gap 257), terms 190 (gap 66), sum 0 (gap 256), single 0 (gap 256), point 0 (gap 514), last sum 203 (gap 53), replay 203 (gap 53); cuts 0, with the extra bit used 0
+  64/64+64: starting tables made 46, refused in the first round 950, refused after a restart 0, most bits 64; refused sums 0
+  64/64+64: most bits table step 0 (gap 64), objective 0 (gap 65), terms 61 (gap 3), sum 0 (gap 64), single 0 (gap 64), point 0 (gap 130), last sum 61 (gap 3), replay 61 (gap 3); cuts 0, with the extra bit used 0
+  128/128+256: starting tables made 869, refused in the first round 0, refused after a restart 0, most bits 111; refused sums 0
+  128/128+256: most bits table step 127 (gap 1), objective 0 (gap 129), terms 126 (gap 2), sum 0 (gap 128), single 0 (gap 128), point 0 (gap 258), last sum 125 (gap 131), replay 125 (gap 131); cuts 0, with the extra bit used 0
+  microseconds, any/any+any: median 27, 95% 76, 99% 107, most 154, all 16101
+  microseconds, any/128+256: median 32, 95% 87, 99% 117, most 216, all 18952
+  microseconds, 256/128+256: median 31, 95% 69, 99% 84, most 144, all 16856
+  microseconds, 128/128+128: median 14, 95% 43, 99% 54, most 64, all 9198
+  microseconds, 256/256+256: median 35, 95% 76, 99% 88, most 140, all 18619
+
+== huge: 300 requests, {'point': 127, 'excluded': 170, 'stopped': 3}
+  any/128+256: lost 74 {'excluded': 40, 'point': 34}, gained 0
+  256/128+256: lost 163 {'point': 84, 'excluded': 79}, ended by {'start': 139, 'step': 11, 'search': 13}, gained 0
+  128/128+128: lost 272 {'point': 119, 'excluded': 153}, ended by {'start': 256, 'step': 16}, gained 0
+  256/256+256: lost 150 {'point': 71, 'excluded': 79}, ended by {'start': 139, 'step': 11}, gained 0
+  64/64+64: lost 297 {'point': 127, 'excluded': 170}, ended by {'start': 297}, gained 0
+  128/128+256: lost 272 {'point': 119, 'excluded': 153}, ended by {'start': 256, 'step': 16}, gained 0
+  answered by 128/128+128 and not by 256/128+256: 0; by 256/256+256 and not by 256/128+256: 13
+  256/128+256: starting tables made 311, refused in the first round 278, refused after a restart 0, most bits 256; refused sums 1091
+  256/128+256: most bits table step 254 (gap 2), objective 241 (gap 16), terms 16 (gap 240), sum 128 (gap 0), single 127 (gap 129), point 246 (gap 269), last sum 249 (gap 7), replay 249 (gap 7); cuts 6585, with the extra bit used 196
+  128/128+128: starting tables made 72, refused in the first round 516, refused after a restart 0, most bits 128; refused sums 0
+  128/128+128: most bits table step 127 (gap 1), objective 113 (gap 16), terms 14 (gap 114), sum 119 (gap 9), single 106 (gap 22), point 118 (gap 141), last sum 127 (gap 1), replay 127 (gap 1); cuts 681, with the extra bit used 22
+  256/256+256: starting tables made 308, refused in the first round 278, refused after a restart 0, most bits 256; refused sums 0
+  256/256+256: most bits table step 254 (gap 2), objective 241 (gap 16), terms 16 (gap 240), sum 237 (gap 19), single 211 (gap 45), point 246 (gap 269), last sum 249 (gap 7), replay 249 (gap 7); cuts 6787, with the extra bit used 187
+  64/64+64: starting tables made 0, refused in the first round 600, refused after a restart 0, most bits 0; refused sums 0
+  64/64+64: most bits table step 0 (gap 64), objective 0 (gap 65), terms 0 (gap 64), sum 0 (gap 64), single 0 (gap 64), point 0 (gap 130), last sum 0 (gap 64), replay 0 (gap 64); cuts 0, with the extra bit used 0
+  128/128+256: starting tables made 72, refused in the first round 516, refused after a restart 0, most bits 128; refused sums 0
+  128/128+256: most bits table step 127 (gap 1), objective 113 (gap 16), terms 14 (gap 114), sum 119 (gap 9), single 106 (gap 22), point 118 (gap 141), last sum 127 (gap 129), replay 127 (gap 129); cuts 681, with the extra bit used 22
+  microseconds, any/any+any: median 26, 95% 4901, 99% 14797, most 19849, all 267218
+  microseconds, any/128+256: median 28, 95% 2948, 99% 7199, most 10513, all 173381
+  microseconds, 256/128+256: median 10, 95% 2124, 99% 4909, most 14116, all 104151
+  microseconds, 128/128+128: median 7, 95% 46, 99% 1678, most 2644, all 10791
+  microseconds, 256/256+256: median 11, 95% 2093, 99% 8559, most 14847, all 114506
+
+first refusals, ordinary
+  256/128+256, half 1: {'none': 4000}
+  256/128+256, half 2: {'none': 749}
+  128/128+128, half 1: {'none': 4000}
+  128/128+128, half 2: {'none': 749}
+  256/256+256, half 1: {'none': 4000}
+  256/256+256, half 2: {'none': 749}
+  64/64+64, half 1: {'none': 4000}
+  64/64+64, half 2: {'none': 749}
+  128/128+256, half 1: {'none': 4000}
+  128/128+256, half 2: {'none': 749}
+
+first refusals, long
+  256/128+256, half 1: {'none': 3076, 'step': 547, 'start, round 1': 139, 'cut': 32, 'bound': 6}
+  256/128+256, half 2: {'step': 600, 'none': 423, 'start, round 1': 139, 'sum': 23, 'bound': 4, 'cut': 4}
+  128/128+128, half 1: {'step': 1879, 'none': 1663, 'start, round 1': 258}
+  128/128+128, half 2: {'step': 1923, 'start, round 1': 258, 'none': 59}
+  256/256+256, half 1: {'none': 3114, 'step': 547, 'start, round 1': 139}
+  256/256+256, half 2: {'step': 604, 'none': 448, 'start, round 1': 139}
+  64/64+64, half 1: {'step': 1894, 'start, round 1': 1296, 'none': 610}
+  64/64+64, half 2: {'step': 1900, 'start, round 1': 1296, 'none': 1}
+  128/128+256, half 1: {'step': 1879, 'none': 1663, 'start, round 1': 258}
+  128/128+256, half 2: {'step': 1923, 'start, round 1': 258, 'none': 59}
+
+lost, ordinary, of 3993 answers: {'any/128+256': 0, '256/128+256': 0, '128/128+128': 0, '256/256+256': 0, '64/64+64': 0, '128/128+256': 0}
+lost, long, of 3613 answers: {'any/128+256': 117, '256/128+256': 635, '128/128+128': 1998, '256/256+256': 621, '64/64+64': 3009, '128/128+256': 1998}
+long sets, microseconds: {'any/any+any': '18280658 (+0.0%)', 'any/128+256': '15648538 (-14.4%)', '256/128+256': '6224281 (-66.0%)', '128/128+128': '601760 (-96.7%)', '256/256+256': '6199017 (-66.1%)'}
+long sets, microseconds where both answer: {'any/any+any': {'requests': 2978, 'any/any+any': 3187053, '256/128+256': 3624294}, 'any/128+256': {'requests': 2978, 'any/128+256': 3027426, '256/128+256': 3624294}, '128/128+128': {'requests': 1615, '128/128+128': 289911, '256/128+256': 286722}, '256/256+256': {'requests': 2978, '256/256+256': 3498145, '256/128+256': 3624294}}
+ordinary sets, instructions: {'128/128+128': '16705937795 (+20.0%)', '256/128+256': '16705945120 (+20.0%)', '256/256+256': '16705938257 (+20.0%)', 'any/128+256': '14342819365 (+3.0%)', 'any/any+any': '13924775836 (+0.0%)'}
