@@ -1,0 +1,36 @@
+compared: 1350 small queries and 43 larger ones, each with three engines and three demands, and one with 1,000,001 answers; 25085 requests
+  of the small ones 34 have a part of their answers, all at the fuel b + c - t + 1; 136 have all of them before the search has ended
+  a faulty list, always the pairs with a 0: wrong for 244 of 1350
+  a faulty list, nothing at the partial fuel: wrong for 70 of 1350
+  a faulty list, all at the partial fuel: wrong for 34 of 1350
+  a faulty list, target 0 as any other: wrong for 25 of 1350
+  a faulty list, the exchanged request: wrong for 290 of 1350
+entered: for the arithmetic, pairs of the line; for the others, nodes; with the status after the stroke, where it differs
+t b c fuel | answers | demand | **arithmetic** | search, one after the other | reference
+60 60 60 120 | 61 | first | 1 | 183 | 11221
+60 60 60 120 | 61 | all | 61 | 11221 | 11221
+60 60 60 120 | 61 | first and last | 0 | 11221 | 11221
+60 60 60 61 | 2 | first | 0 | 183 | 3905
+60 60 60 61 | 2 | all | 0 | 3905 | 3905
+60 60 60 61 | 2 | first and last | 0 | 3905 | 3905
+61 60 60 120 | 60 | first | 1 | 182 | 11101
+61 60 60 120 | 60 | all | 60 | 11101 | 11101
+61 60 60 120 | 60 | first and last | 0 | 11101 | 11101
+0 60 60 120 | 1 | first | 1 | 7561 | 7561
+0 60 60 120 | 1 | all | 1 | 7561 | 7561
+0 60 60 120 | 1 | first and last | 0 | 7561 | 7561
+120 60 60 120 | 1 | first | 1 | 5 | 7443
+120 60 60 120 | 1 | all | 1 | 7443 | 7443
+120 60 60 120 | 1 | first and last | 0 | 7443 | 7443
+121 60 60 120 | 0 | first | 0 | 7441 | 7441
+121 60 60 120 | 0 | all | 0 | 7441 | 7441
+121 60 60 120 | 0 | first and last | 0 | 7441 | 7441
+50 60 30 90 | 31 | first | 1 | 723 | 5082
+50 60 30 90 | 31 | all | 31 | 5082 | 5082
+50 60 30 90 | 31 | first and last | 0 | 5082 | 5082
+50 30 60 90 | 31 | first | 1 | 125 | 5082
+50 30 60 90 | 31 | all | 31 | 5082 | 5082
+50 30 60 90 | 31 | first and last | 0 | 5082 | 5082
+1000000 2000000 2000000 4000000 | 1000001 | first | 1 | - | -
+1000000 2000000 2000000 4000000 | 1000001 | all | 1000001 | - | -
+1000000 2000000 2000000 4000000 | 1000001 | first and last | 0 | - | -

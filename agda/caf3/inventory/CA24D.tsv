@@ -1,0 +1,9 @@
+# Step CA24D. ../gate.py explains the kinds.
+core-root	clients/CA24D/Compiled.agda	--safe --cubical-compatible
+core-root	clients/CA24D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24D/Notes.agda	--safe --cubical-compatible
+core-root	clients/CA24D/Pages.agda	--safe --cubical-compatible
+core-root	clients/CA24D/Projection.agda	--safe --cubical-compatible
+refused	test/refused/CA24D/Exchanged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24D/OnePath.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24D/OtherForm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

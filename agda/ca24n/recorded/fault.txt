@@ -1,0 +1,3 @@
+the decisions are left out of the key: 188 requests differ, first 'kcns 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+the key is the fuel alone: 188 requests differ, first 'kcns 1 1 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+a record serves whatever its fuel was: 4 requests differ, first 'kdns 2 3 2' prints 'cut 0 0 0\n'; expected 'cut 8 0 12\n'
