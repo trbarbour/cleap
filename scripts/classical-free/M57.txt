@@ -1,0 +1,2 @@
+# Step M57 (doc/TASK-LEAN-AFTER-692.md): a limit on the numbers in step M30's simplex method, an experiment.
+Cleap/Bridge/M57Bits.lean

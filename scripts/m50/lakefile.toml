@@ -1,0 +1,16 @@
+# Step M50 (doc/TASK-LEAN-AFTER-654.md): the check of a point with large numbers, outside the build. `run.sh` says how to use it.
+name = "M50Measure"
+defaultTargets = ["M50"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M50"
+roots = ["Point"]

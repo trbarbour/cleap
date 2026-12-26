@@ -1,0 +1,3 @@
+# Step REP44 (doc/TASK-LEAN-AFTER-692.md): the count from the source alone, an experiment.
+Cleap/Bridge/REP44Source.lean
+Cleap/Tests/REP44Count.lean

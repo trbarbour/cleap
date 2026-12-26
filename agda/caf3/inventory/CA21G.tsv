@@ -1,0 +1,9 @@
+# Step CA21G. ../gate.py explains the kinds.
+driver	ca21g/Main.agda	--cubical-compatible	CA21G.Program as a program; what ca21g/run.py compares and counts
+library	ca21g/ca21g.agda-lib	name: cleap-agda-ca21g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA21G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA21G/Position.agda	--safe --cubical-compatible
+support-root	clients/CA21G/Program.agda	--safe --cubical-compatible	reads requests and prints the completion at a position, by selection, from a list and by a wrong selector; what ca21g/run.py compares and counts when compiled
+refused	test/refused/CA21G/LexicographicSelector.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21G/TwoBitsOneKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
