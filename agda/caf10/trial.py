@@ -214,18 +214,20 @@ class Kind:
     name: str
     definition: str             # of X, which borrows
     helper: str                 # Agda's module that binds the builtin
+    phrase: str                 # what the audit calls it
+    builtin: str                # the builtin, by Agda's name
     named: bool = False         # it can't do without the name
 
 
 BOX: Final = "data One : Set where\n  one : One\ndata Box {A : Set} (x : A) : Set where\n  box : Box x\n"
 KINDS: Final = (
-    Kind("a number", "X = box {x = 3}", "Agda.Builtin.Nat"),
-    Kind("a decimal number", "X = box {x = 1.5}", "Agda.Builtin.Float"),
-    Kind("a character", "X = box {x = 'c'}", "Agda.Builtin.Char"),
-    Kind("a text", 'X = box {x = "t"}', "Agda.Builtin.String"),
-    Kind("quote", "X = box {x = quote Box}", "Agda.Builtin.Reflection"),
-    Kind("quoteTerm", "X = box {x = quoteTerm Set}", "Agda.Builtin.Reflection"),
-    Kind("with … in", "X : One → One\nX x with x in e\n... | one = one", "Agda.Builtin.Equality", named=True),
+    Kind("a number", "X = box {x = 3}", "Agda.Builtin.Nat", "a number", "NATURAL"),
+    Kind("a decimal number", "X = box {x = 1.5}", "Agda.Builtin.Float", "a decimal number", "FLOAT"),
+    Kind("a character", "X = box {x = 'c'}", "Agda.Builtin.Char", "a character", "CHAR"),
+    Kind("a text", 'X = box {x = "t"}', "Agda.Builtin.String", "a text", "STRING"),
+    Kind("quote", "X = box {x = quote Box}", "Agda.Builtin.Reflection", "`quote`", "QNAME"),
+    Kind("quoteTerm", "X = box {x = quoteTerm Set}", "Agda.Builtin.Reflection", "`quoteTerm`", "AGDATERM"),
+    Kind("with … in", "X : One → One\nX x with x in e\n... | one = one", "Agda.Builtin.Equality", "`with … in`", "EQUALITY", named=True),
 )
 PLACES: Final = ("public", "private, unused", "without a name")
 
@@ -272,6 +274,10 @@ def kinds() -> int:
             n, (name, text, k, stays, borrows) = x
             s = borrow(t, Path(tmp) / str(n), BOX + text if borrows else f"import {k.helper}\n{BOX}{text}", k.helper)
             plain = "imports Agda.Primitive" if borrows else f"imports {' '.join(sorted(['Agda.Primitive', k.helper]))}"
+            if borrows:         # what the audit finds since it has both checks (REPORT-CAF10.md, P1)
+                line = 3 + (BOX + text[:text.index("with" if k.named else "{x =")]).count("\n")
+                plain += f"; uses {k.helper} and doesn't import it" if stays else ""
+                plain += f"; writes {k.phrase} in line {line}, and nothing that it imports binds the builtin {k.builtin}"
             wanted = Seen("", NOTHING if borrows else "", plain, borrows and stays, borrows, borrows)
             return s == wanted, row(name + ("" if borrows else ", with the import"), s) + ("" if s == wanted else f"\n        expected {wanted}")
         for ok, text in pool.map(one, enumerate(jobs)):

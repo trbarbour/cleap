@@ -2,6 +2,8 @@
 
 26 December 2026 · Base `ebae456` · Brief: CAF10 in `doc/TASK-AGDA-CA23.md` ([PR 813](https://github.com/trbarbour/cleap/pull/813)) · [Trace](../trace/CAF10.md)
 
+> **Afterwards, 26 December:** Tim approved P1, and the audit has the check of tokens ([trace](../trace/CAF10.md#the-check-of-tokens-in-the-audit-26-december-a-change-of-its-own)). Building it showed a mistake in this study's list: the number in `infixl 6 _and_` and the text in a `WARNING_ON_USAGE` pragma need no builtin, but the study's check counted them. It would have refused a correct module that has a fixity and doesn't import the type of numbers. The study has no such module, so the results below stand. Only the count of 427 modules in section 4 includes such literals. `trial.py` now uses the audit's rules, and the evidence in `kinds.txt` shows its findings.
+
 ## 1. Results
 
 The audit checks all roots in one run of Agda, through a module that imports them. While Agda checks a module, it has the builtins of everything imported *before* it, even by unrelated modules ([CAF9B](REPORT-CAF9B.md), section 4). So a module can use a builtin that it doesn't import, and whether it passes depends on the order. I call that borrowing.

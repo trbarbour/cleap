@@ -32,3 +32,22 @@ No code of an open PR is used. `trial.by_names` is a separate implementation of 
 No Agda module, no assumption and no audited root is added, so there is no inventory entry. The gate, the collector and CI are unchanged.
 
 Checked here: everything above, the inventory's gate against the base, mypy strict and the trace. `trial.py whole` checks all audited roots as the audit does. The other parts of `agda/scripts/check.sh` are left to CI, since this step changes nothing that they read.
+
+## The check of tokens in the audit (26 December, a change of its own)
+
+Tim approved it on 26 December, from the report's proposal P1: if an audited module writes a number, a text, a character, `quote`, `quoteTerm` or `with … in`, its imports reach a module that binds the builtin.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Agda's own account of the tokens decides, also for definitions that it drops | `tokensOf` in `agda/caf2/src/Reader.hs`, `uses` in `agda/caf2/src/Tokens.hs` | All 40 cases of `agda/caf10/trial.py kinds`, through the real collector: 20 borrowers refused with the right line, 20 twins accepted |
+| A literal that needs no builtin is no finding | The number of a fixity and the text of a warning are left out | A twin in `agda/caf3/mutants.py`, which Agda accepts with nothing imported; two unit tests |
+| A finding in either class, wherever the module lies below a root | `borrowed` in `agda/caf2/src/Interfaces.hs`, now for both signs, used by the collector of CAF3 and by CAF2's tool | Four new cases of `mutants.py`, two of them twins; the older ones expect both findings |
+| No silent pass if the tokens are missing or aren't those of the source | The reader stops if a source with text has no token, or if a number or a text can't be one. Then there is no evidence, and so no verdict | Four unit tests of `uses` in `agda/caf2/src/SelfTest.hs`. The first condition has no test: Agda always keeps the tokens |
+| The same in CI's two jobs | Each job applies the rule | One new case of `agda/caf8/trial.py` |
+| Nothing in the study is refused | | The audit of the whole study |
+
+**Both findings for one number.** A borrower in a kept definition breaks both rules, and the audit says both: one names the module, the other the line.
+
+**What neither sees:** a way to borrow that isn't on the list, in a definition that Agda drops. After a change of the pin, `trial.py whole` would show it if the study does it.
+
+**Rejected: the audit's own copy of the study's rules.** `src/Kept.hs` takes them from `Tokens.hs`, so there is one list.

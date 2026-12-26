@@ -11,11 +11,15 @@ import Control.Monad.IO.Class (liftIO)
 import qualified Data.HashMap.Strict as HashMap
 import qualified Data.Map as Map
 import qualified Data.Set as Set
+import qualified Data.Text.Lazy as Text
+import Data.Char (isSpace)
 import Data.List (intercalate)
 import GHC.Generics
 import System.Environment (getArgs)
 import System.Exit (die)
 
+import Agda.Interaction.Highlighting.Precise (Aspect (..), Aspects (..), toList)
+import qualified Agda.Interaction.Highlighting.Range as Range
 import Agda.Interaction.Options (PragmaOptions, defaultOptions, optIncludePaths)
 import Agda.Syntax.Abstract.Name (QName, nameId, qnameName)
 import Agda.Syntax.Builtin (getBuiltinId)
@@ -31,6 +35,8 @@ import Agda.Utils.Hash (hashString, hashTextFile)
 import Agda.Utils.TypeLits (KnownBool)
 import Agda.Utils.WithDefault (WithDefault' (..), collapseDefault)
 import Agda.Utils.Boolean (Boolean)
+
+import qualified Tokens
 
 main :: IO ()
 main = do
@@ -66,12 +72,35 @@ describe source i = do
       Axiom {} -> say "postulate" [prettyShow name]
       _        -> pure ()
     unless (Map.null (defCompiledRep d)) $ say "compiled" [prettyShow name]
+  tokens <- maybe (die (source ++ ": the interface has no tokens")) pure (tokensOf i)
+  used <- either (die . ((source ++ ": ") ++)) pure (Tokens.uses tokens)
+  forM_ (Map.toList (Map.fromListWith min [(u, at) | (at, u) <- used])) $ \ (u, at) -> say "use" [show u, show at]
   let mentioned = Set.map home (namesIn (HashMap.elems (sigDefinitions' (iSignature i))) :: Set.Set QName)
       own = moduleNameId (iTopLevelModuleName i)
   -- Forced here, so that no interface is kept.
   own `seq` Set.size mentioned `seq` pure (prettyShow (iTopLevelModuleName i), own, mentioned)
   where sigDefinitions' = _sigDefinitions
         home q = let NameId _ m = nameId (qnameName q) in m
+
+-- | The tokens that matter to Tokens.hs, each with its line and its text. Nothing if Agda kept no token of a source that has text.
+tokensOf :: Interface -> Maybe [(Int, Tokens.Kind, String)]
+tokensOf i
+  | null marked && Text.any (not . isSpace) (iSource i) = Nothing
+  | otherwise = Just (go 1 1 (iSource i) [(r, k) | (r, a) <- marked, Just k <- [kind =<< aspect a]])
+  where
+    marked = toList (iHighlighting i)
+    kind a = case a of
+      Number  -> Just Tokens.Number
+      String  -> Just Tokens.String
+      Keyword -> Just Tokens.Keyword
+      _       -> Nothing
+    -- The place and the line of the text that is left. Places count characters, from 1.
+    go _ _ _ [] = []
+    go at line rest ((r, k) : more) = line' `seq` (line', k, Text.unpack token) : go (Range.to r) (line' + newlines token) after more
+      where (before, here) = Text.splitAt (fromIntegral (Range.from r - at)) rest
+            (token, after) = Text.splitAt (fromIntegral (Range.to r - Range.from r)) here
+            line' = line + newlines before
+    newlines = fromIntegral . Text.count (Text.pack "\n")
 
 -- Every field of the options with its value. A default counts as the value that it stands for.
 optionFields :: PragmaOptions -> [(String, String)]
