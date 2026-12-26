@@ -1,0 +1,4 @@
+clients/CA23A/Paging.agda
+clients/CA23A/Compared.agda
+clients/CA23A/Exact.agda
+clients/CA23A/Controls.agda
