@@ -61,7 +61,7 @@ One piece tosses, asks for `1`, and then for `0`. The other one asks for `0`, to
 
 ## 6. What is open
 
-**Can one of the two orders always go?** `scripts/rep86/search.py` takes 160 environments with two fields over three coins and up to 307,217 pieces for each. In no environment were both orders needed. The last order of `a` was needed only if two things hold: after some reading of `b` the field `a` can still show both values, and after every reading of `a` the field `b` has one value. For the last order of `b` it is the other way round, so the two can't be needed together.
+**Can one of the two orders always go?** `scripts/rep86/search.py` takes 160 environments with two fields over three coins. It builds all pieces up to depth 3 with both results (up to 14,070 for each environment), and up to depth 4 with the result `false` only (up to 307,217). In no environment were both orders needed. The last order of `a` was needed only if two things hold: after some reading of `b` the field `a` can still show both values, and after every reading of `a` the field `b` has one value. For the last order of `b` it is the other way round, so the two can't be needed together.
 
 That is about a single state. With several states, the first missing lemma is: if the last order of `a` is needed because of one state, then the last order of `b` isn't needed because of another one. The example of section 5 shows that a proof has to look at shared coins. I didn't find an environment that needs both.
 
@@ -70,7 +70,7 @@ That is about a single state. With several states, the first missing lemma is: i
 * **Fields that are bits,** and a result that is a bit. `both_last` holds for any number of fields, `saves` for four.
 * **A piece doesn't act on the value of a field.** This is the model of REP38. The client may act on the values, since they are in the trees.
 * **A known environment.** Nothing here changes the bounds 17 to 57 for a tester that doesn't know it.
-* The search is over pieces of depth 4 and compares trees by hashes.
+* The search doesn't cover pieces of depth 4 with both results, since there are too many. It compares trees by hashes.
 
 ## 8. Checks and reproduction
 
