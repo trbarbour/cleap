@@ -1,0 +1,10 @@
+# Step CA21L. ../gate.py explains the kinds.
+driver	ca21l/Main.agda	--cubical-compatible	CA21L.Program as a program; what ca21l/run.py compares, counts and measures
+library	ca21l/ca21l.agda-lib	name: cleap-agda-ca21l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA21L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA21L/Distinct.agda	--safe --cubical-compatible
+support-root	clients/CA21L/Program.agda	--safe --cubical-compatible	answers requests with the landed list and the indexed one, with and without the solver's index, and for lists of keys alone; what ca21l/run.py compares, counts and measures when compiled
+core-root	clients/CA21L/Right.agda	--safe --cubical-compatible
+core-root	clients/CA21L/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA21L/FirstPlace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA21L/SiblingsMerged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

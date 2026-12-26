@@ -1,0 +1,25 @@
+compared: 2784 queries, 77952 requests; 112 kinds of lists, 2016 requests; 8 malformed requests refused
+queries where the first places would give another order: 231
+the keys alone: met, kept; along the list: comparisons of keys, bits of keys compared; with the index: steps to look, steps to put in, as far as they are needed
+1 long, all different | 1 | 1 | 0 | 0 | 1 | 0
+4 long, all different | 4 | 4 | 6 | 32 | 22 | 18
+16 long, all different | 16 | 16 | 120 | 1600 | 286 | 270
+64 long, all different | 64 | 64 | 2016 | 91392 | 4222 | 4158
+256 long, all different | 256 | 256 | 32640 | 5657600 | 66046 | 65790
+16 long, 16 times each, side by side | 256 | 16 | 360 | 10480 | 9166 | 592
+16 long, 16 times each, in turn | 256 | 16 | 2160 | 34480 | 9166 | 592
+64 long, 4 times each, side by side | 256 | 64 | 2208 | 107712 | 20542 | 5440
+64 long, 4 times each, in turn | 256 | 64 | 8256 | 381888 | 20542 | 5440
+1 long, 256 times each, side by side | 256 | 1 | 255 | 5610 | 5611 | 22
+16 short, all different | 16 | 16 | 120 | 208 | 65 | 49
+256 short, all different | 256 | 256 | 32640 | 64256 | 2049 | 1793
+16 short, 16 times each, side by side | 256 | 16 | 360 | 7648 | 7505 | 496
+16 short, 16 times each, in turn | 256 | 16 | 2160 | 10768 | 7505 | 496
+a whole request for the answers, with the index or without: comparisons of keys / bits of keys compared / steps to look / steps to put in
+query | keys met, kept | list | indexed keys | solver's index | both indexes
+different keys | 60, 60 | 23670 / 1040258 / 0 / 0 | 21900 / 1002118 / 2040 / 2000 | 1770 / 314618 / 19200 / 3840 | 0 / 276478 / 21240 / 5840
+small, different | 6, 6 | 69 / 782 / 0 / 0 | 54 / 736 / 24 / 20 | 15 / 260 / 144 / 60 | 0 / 214 / 168 / 80
+small, repeated | 28, 4 | 72 / 671 / 0 / 0 | 6 / 387 / 160 / 24 | 66 / 520 / 63 / 45 | 0 / 236 / 223 / 69
+repeated, refuted at once | 1720, 40 | 35220 / 987320 / 0 / 0 | 0 / 0 / 72160 / 1680 | 35220 / 987320 / 0 / 0 | 0 / 0 / 72160 / 1680
+repeated | 1720, 40 | 36872 / 1403683 / 0 / 0 | 1652 / 416363 / 72160 / 1680 | 35220 / 1293532 / 6853 / 2961 | 0 / 306212 / 79013 / 4641
+draw below a draw | 114, 36 | 38168 / 543742 / 0 / 0 | 36756 / 532065 / 1364 / 527 | 1412 / 123558 / 22818 / 1080 | 0 / 111881 / 24182 / 1607
