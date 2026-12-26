@@ -1,0 +1,72 @@
+       N request        way       elaborate    build     kernel    print  ends with
+       3 accept         old             0.8      0.3       14.3      1.1  result
+       3 accept         checker         0.7      0.4       12.7      1.1  result
+       3 accept         inputs          0.8      0.5       12.1      1.1  result
+       3 accept         show                                        91.1           result
+       3 swapped        checker         0.8      0.4       12.6      0.0  refused: guard 1 fails
+       3 swapped        inputs          0.8      0.4       10.2      0.0  refused: guard 1 fails
+       3 swapped        old             0.8      0.4       12.5      0.0  refused: guard 1 fails
+       3 unused large   inputs          0.8      0.4       11.2      1.1  result
+       3 unused large   old             0.8      0.3       13.3      1.1  result
+       3 unused large   checker         0.7      0.4       11.9      1.1  result
+       3 unused large   show                                        85.6           result
+       3 last guard     old             0.8      0.3       20.1      0.0  refused: guard 3 fails
+       3 last guard     checker         0.9      0.4       19.2      0.0  refused: guard 3 fails
+       3 last guard     inputs          0.7      0.4       17.1      0.0  refused: guard 3 fails
+     300 accept         old             0.7      0.3      148.2      1.1  result
+     300 accept         checker         0.9      0.4       71.9      1.3  result
+     300 accept         inputs          0.7      0.5       11.6      1.1  result
+     300 accept         show                                       663.2           result
+     300 swapped        checker         0.8      0.4      126.2      0.0  refused: guard 1 fails
+     300 swapped        inputs          0.7      0.4       10.0      0.0  refused: guard 1 fails
+     300 swapped        old             0.8      0.3      126.6      0.0  refused: guard 1 fails
+     300 unused large   inputs          0.9      0.5       12.4      1.1  result
+     300 unused large   old             0.8      0.4       14.2      1.2  result
+     300 unused large   checker         0.8      0.4       13.4      1.3  result
+     300 unused large   show                                       156.9           result
+     300 last guard     old             0.8      0.4       77.6      0.0  refused: guard 3 fails
+     300 last guard     checker         0.7      0.3       74.4      0.0  refused: guard 3 fails
+     300 last guard     inputs          0.8      0.4       17.6      0.0  refused: guard 3 fails
+   3,000 accept         old             0.9      0.3    1,994.6      0.0  refused: no guard fails, or the kernel gave up
+   3,000 accept         checker         0.7      0.4      726.3      1.3  result
+   3,000 accept         inputs          0.7      0.4       11.6      1.0  result
+   3,000 accept         show                                     6,293.8           result
+   3,000 swapped        checker         1.0      0.4    1,192.7      0.0  refused: guard 1 fails
+   3,000 swapped        inputs          0.8      0.4       10.3      0.0  refused: guard 1 fails
+   3,000 swapped        old             1.0      0.4    1,208.0      0.0  refused: guard 1 fails
+   3,000 unused large   inputs          0.7      0.5       11.3      1.1  result
+   3,000 unused large   old             0.8      0.3       13.5      1.2  result
+   3,000 unused large   checker         0.8      0.4       12.3      1.1  result
+   3,000 unused large   show                                       692.0           result
+   3,000 last guard     old             0.8      0.3      709.4      0.0  refused: guard 3 fails
+   3,000 last guard     checker         0.8      0.4      712.8      0.0  refused: guard 3 fails
+   3,000 last guard     inputs          0.7      0.4       17.9      0.0  refused: guard 3 fails
+  30,000 accept         old                                               over
+  30,000 accept         checker                                           over
+  30,000 accept         inputs          0.7      0.4       11.8      1.1  result
+  30,000 accept         show                                     2,059.5           maximum recursion depth has been reached
+  30,000 swapped        checker                                           over
+  30,000 swapped        inputs          0.9      0.5       10.4      0.0  refused: guard 1 fails
+  30,000 swapped        old                                               over
+  30,000 unused large   inputs          0.8      0.4       11.7      1.1  result
+  30,000 unused large   old             0.8      0.3       13.6      1.1  result
+  30,000 unused large   checker         0.7      0.4       12.0      1.1  result
+  30,000 unused large   show                                     1,982.6           maximum recursion depth has been reached
+  30,000 last guard     old             1.0      0.4    4,238.6      0.0  refused: guard 3 fails
+  30,000 last guard     checker         1.1      0.4    4,259.4      0.0  refused: guard 3 fails
+  30,000 last guard     inputs          0.8      0.4       18.3      0.0  refused: guard 3 fails
+   10^30 accept         old                                               exit -6
+   10^30 accept         checker                                           exit -6
+   10^30 accept         inputs          0.9      0.5       12.6      1.2  result
+   10^30 accept         show                                     2,127.2           maximum recursion depth has been reached
+   10^30 swapped        checker                                           exit -6
+   10^30 swapped        inputs          1.0      0.4       10.9      0.0  refused: guard 1 fails
+   10^30 swapped        old                                               exit -6
+   10^30 unused large   inputs          0.8      0.5       12.2      1.2  result
+   10^30 unused large   old             1.0      0.4       15.3      1.4  result
+   10^30 unused large   checker         0.9      0.4       13.2      1.2  result
+   10^30 unused large   show                                     2,087.6           maximum recursion depth has been reached
+   10^30 last guard     old                                               exit -6
+   10^30 last guard     checker                                           exit -6
+   10^30 last guard     inputs          0.9      0.4       18.4      0.0  refused: guard 3 fails
+requests on which the ways that end, end alike: 19 of 20
