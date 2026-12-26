@@ -294,6 +294,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M41Tests, "step M41: the stalled examples of step M34 excluded without a split, neighbours with a solution, a bound rounded too far refused, and limits"),
     (`Cleap.Bridge.M42Tests, "step M42: single rows one unit apart, reversed and contradictory, and whole chains compared with step M35's"),
     (`Cleap.Bridge.M42Thin, "an experiment that no rule uses: duplicate, weaker and always true rows left out between the eliminations of hidden unknowns (step M42)"),
+    (`Cleap.Bridge.M43Order, "an experiment that no rule uses: an order in which several hidden unknowns can be taken out, found by looking ahead and going back (step M43)"),
+    (`Cleap.Bridge.M43Tests, "step M43: greedy choices that fail and a search that goes back, original places, limits on rows and links, no order with any limit, two hidden solutions for one visible value"),
     (`Cleap.Bridge.M44Scale, "an experiment that no rule uses: a hidden unknown with any coefficients taken out exactly, after its rows are scaled to one magnitude (step M44)"),
     (`Cleap.Bridge.M44Tests, "step M44: a term with every number but 1 as a value, columns with 1 and 2 and with 2 and 3, a constant that must be scaled too, columns of zeros, and the only refusal"),
     (`Cleap.Bridge.M45Lazy, "an experiment that no rule uses: the cases of the remainders searched one after another, with evidence for every case where there is no solution (step M45)"),
