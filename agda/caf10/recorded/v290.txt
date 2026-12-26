@@ -1,0 +1,10 @@
+# trial.py --agda v290, 26 December, 4 cores, 15 GB
+# kinds: the same 48 lines as kinds.txt
+47 of 47 as expected
+# orders: the same lines as orders.txt
+# whole
+together: 744 roots, 798 modules checked, passes, 560 s
+read in 10 s: 465 modules write a token that asks for a builtin; borrowed by names none, by tokens none
+each by itself: 798 modules, 797 with the same interface, byte for byte; 253 s on 4 cores, 997 s of runs, median 0.6 s
+  CA10A.Controls: no result, killed when four runs together used up the memory
+# CA10A.Controls again, with nothing beside it: the same interface, byte for byte; 55 s
