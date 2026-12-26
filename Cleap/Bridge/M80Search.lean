@@ -11,6 +11,7 @@ exclusion still comes from `M30Bound.accept` alone. No rule, table or command re
   round divides each fact, and what follows from a fact may no longer follow from its division.
 * `Run`: a state of the search. **Its type holds that step M23's check accepts the archive, that every fact that was ever active is saved there, and that a trail leads from each to the
   active ones.**
+* `plain`: step M51's finder without repeated work, the baseline for times (`plain_same`).
 * `rounds_over`: after a round of step M51, each earlier fact is there or one later fact implies it. So these retirements get their certificates without a search.
 -/
 
@@ -155,11 +156,11 @@ def initial (gs : List Con) (hw : ∀ c ∈ gs, c.cs.length = n) : Run n gs :=
   have h := initial_good hw
   ⟨M51Retire.initial gs, h, .start _ (Good.wide h), Good.saved h⟩
 
-/-- After some of step M51's rounds. The facts that one new fact implies go, each with that one as its certificate. -/
-def after (r : Run n gs) (lim : Limits) (k fuel : Nat) : Run n gs :=
-  let last := (M51Retire.rounds lim.old n gs k fuel r.st).last
-  have good : Good n gs last := rounds_good r.good
-  have over : Over (names r.st) (names last) := rounds_over rfl r.good
+/-- After some of step M51's rounds, **which the caller has worked out already**: `last` is their last state. The facts that one new fact implies go, each with that one as its
+certificate. -/
+def after (r : Run n gs) (lim : Limits) (k fuel : Nat) (last : State) (e : last = (M51Retire.rounds lim.old n gs k fuel r.st).last) : Run n gs :=
+  have good : Good n gs last := e ▸ rounds_good r.good
+  have over : Over (names r.st) (names last) := e ▸ rounds_over rfl r.good
   let gone : List (Gone n (names last)) := ((names r.st).filter (· ∉ names last)).attach.map fun ⟨a, h⟩ =>
     have h := (List.mem_filter.mp h).1
     let ⟨_, hb, hi⟩ := first_over a (names last) (over a h)
@@ -169,9 +170,9 @@ def after (r : Run n gs) (lim : Limits) (k fuel : Nat) : Run n gs :=
       rw [List.map_map]
       exact List.mem_map.mpr ⟨⟨a, List.mem_filter.mpr ⟨ha, decide_eq_true h⟩⟩, List.mem_attach .., rfl⟩,
     fun a ha => (Trail.mem_step.mp ha).elim (Good.saved good a) fun ha => by
-      obtain ⟨more, e⟩ := rounds_grows (lim := lim.old) (k := k) (fuel := fuel) r.good
+      obtain ⟨more, e'⟩ := rounds_grows (lim := lim.old) (k := k) (fuel := fuel) r.good
       show M23Round.find n gs last.lines last.lines.length a.1 = _
-      rw [show last.lines = r.st.lines ++ more from e]
+      rw [show last.lines = r.st.lines ++ more from e ▸ e']
       exact find_grown (by rw [List.length_append]; exact Nat.le_add_right _ _) (r.saved a ha)⟩
 
 /-- The state without these facts of the search. -/
@@ -259,7 +260,7 @@ def loop (lim : Limits) : Nat → Nat → Nat → Run n gs → Done n gs
   | 0, fuel, probes, r => ⟨.replied (.stopped .rounds), 0, fuel, probes, r⟩
   | k + 1, fuel, probes, r =>
     let d := M51Retire.rounds lim.old n gs 1 fuel r.st
-    let next := r.after lim 1 fuel
+    let next := r.after lim 1 fuel d.last rfl
     if lim.policy = .pairs then
       if d.rounds = 0 then loop lim k d.pivots probes next else ⟨d.found, k + d.rounds, d.pivots, probes, next⟩
     else if d.rounds = 0 || crowded d.found then
@@ -321,8 +322,22 @@ theorem loop_pairs {lim : Limits} (h : lim.policy = .pairs) : ∀ (k fuel probes
     dsimp only
     rw [ite_eq_left h]
     split
-    · exact loop_pairs h k _ probes (r.after lim 1 fuel)
+    · exact loop_pairs h k _ probes (r.after lim 1 fuel _ rfl)
     · exact ⟨rfl, rfl⟩
+
+/-- Step M51's finder, with step M30's search run once. `M51Retire.find` names that search several times, and the compiled code runs it again for some of them. So this one is the baseline for times. -/
+def plain (lim : M51Retire.Limits) (n : Nat) (gs : List Con) : Found n gs × Work × Option State := match M51Retire.first lim n gs with
+  | (.stopped _, w) =>
+    let d := M51Retire.rounds lim n gs lim.rounds (lim.pivots - w.pivots) (M51Retire.initial gs)
+    (d.found, ⟨w.rounds + (lim.rounds - d.rounds), lim.pivots - d.pivots, d.last.facts.length⟩, some d.last)
+  | (r, w) => (.replied r, w, none)
+
+theorem plain_same (lim : M51Retire.Limits) : plain lim n gs = M51Retire.find lim n gs := by
+  unfold plain M51Retire.find M51Retire.after
+  generalize M51Retire.first lim n gs = f
+  obtain ⟨r, w⟩ := f
+  cases r with
+  | excluded | point | stopped => rfl
 
 /-- **Step M30's answers stay**, with every policy. -/
 theorem find_keeps {lim : Limits} (h : (M51Retire.first lim.old n gs).1.excludes = true ∨ (M51Retire.first lim.old n gs).1.solves = true) :

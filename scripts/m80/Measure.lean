@@ -5,8 +5,8 @@ import Cleap.Bridge.M80Search
 /-!
 # The measurement of step M80 (doc/TASK-LEAN-AFTER-754.md, M80)
 
-`m80 run FILE WAY FACTS` runs a finder on each request of FILE, on the rows that Lean builds from the original term. WAY is `dominance` (step M51's finder), or a policy of `M80Search`:
-`pairs`, `joint` or `later`. The files have the form of `scripts/m30/cases.py`. A line of the output: the name, the value, the reply, rounds, simplex steps, steps of the search for
+`m80 run FILE WAY FACTS` runs a finder on each request of FILE, on the rows that Lean builds from the original term. WAY is `dominance` (step M51's finder without
+repeated work, `M80Search.plain`), `m51` (step M51's finder as it is), or a policy of `M80Search`: `pairs`, `joint` or `later`. The files have the form of `scripts/m30/cases.py`. A line of the output: the name, the value, the reply, rounds, simplex steps, steps of the search for
 certificates, microseconds, then of the state at the end the active facts, the most there were and the lines of the archive (or `-`), then the lines of the derivation and the rows named in them,
 and the evidence: a derivation in the text of step M23, a point, or the reason of the stop.
 
@@ -94,6 +94,7 @@ def showStop : M30Bound.Stop → String
 
 inductive Way where
   | dominance (lim : M51Retire.Limits)
+  | m51 (lim : M51Retire.Limits)
   | here (lim : M80Search.Limits)
 
 def showFound {n : Nat} {gs : List Con} : M51Retire.Found n gs → String × String × String
@@ -108,6 +109,9 @@ def run (way : Way) (r : Request) : IO Unit := do
   let (n, gs) ← r.system
   let ((word, size, text), w, probes, state, t) ← match way with
     | .dominance lim => do
+      let ((found, w, last), t) ← timed fun _ => M80Search.plain lim n gs
+      pure (showFound found, w, 0, (last.map showState).getD "-", t)
+    | .m51 lim => do
       let ((found, w, last), t) ← timed fun _ => M51Retire.find lim n gs
       pure (showFound found, w, 0, (last.map showState).getD "-", t)
     | .here lim => do
@@ -159,16 +163,16 @@ end M80Measure
 
 open M80Measure in
 def main (args : List String) : IO Unit := do
-  let [mode, file, way, facts] := args | throw (.userError "m80 run|evidence FILE dominance|pairs|joint|later FACTS")
+  let [mode, file, way, facts] := args | throw (.userError "m80 run|evidence FILE dominance|m51|pairs|joint|later FACTS")
   let facts ← IO.ofExcept (number facts)
   let policy : Option M80Search.Policy ← match way with
-    | "dominance" => pure none
+    | "dominance" | "m51" => pure none
     | "pairs" => pure (some .pairs)
     | "joint" => pure (some .joint)
     | "later" => pure (some .later)
     | _ => throw (.userError s!"not a way: {way}")
   for r in ← requests file do match mode, policy with
-    | "run", none => run (.dominance { facts, evict := false }) r
+    | "run", none => run (if way == "m51" then .m51 { facts, evict := false } else .dominance { facts, evict := false }) r
     | "run", some policy => run (.here { facts, policy }) r
     | "evidence", some policy => evidence { facts, policy } r
     | _, _ => throw (.userError "not a mode")

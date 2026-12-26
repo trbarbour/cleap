@@ -317,6 +317,11 @@ info: 'Cleap.Bridge.M80Search.loop_pairs' depends on axioms: [propext, Quot.soun
 #guard_msgs in
 #print axioms M80Search.loop_pairs
 /--
+info: 'Cleap.Bridge.M80Search.plain_same' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms M80Search.plain_same
+/--
 info: 'Cleap.Bridge.M80Search.find_keeps' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in

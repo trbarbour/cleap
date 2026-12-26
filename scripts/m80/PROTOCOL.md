@@ -37,5 +37,9 @@ One container, compiled Lean, nothing else running.
 
 ## Changes after this was fixed
 
-The finder, the ways, the requests, the measures and the rule haven't changed. Before the whole run, `near2` ran once in each way, to find errors in the scripts. After it, `small`, `small2`, `coupled` and `wider`
+**The whole run was repeated, and the times of the first run are void.** The review of PR 848 found that the new finder worked out each of step M51's rounds twice. Looking for the same fault elsewhere, I found
+that the compiled `M51Retire.find` runs step M30's search again where the rounds follow. So both sides were charged for repeated work. The new finder now uses each round once, and the baseline `dominance` is step
+M51's finder with step M30's search run once (`plain`, proved equal in `plain_same`). A way `m51`, with 60 facts, shows step M51's finder as it is.
+
+The requests, the policies, the replies, the other measures and the rule haven't changed. Before the whole run, `near2` ran once in each way, to find errors in the scripts. After it, `small`, `small2`, `coupled` and `wider`
 ran with 6, 8 and 10 facts, only to look for a small example of a lost answer (`P:28647`). Those runs are in no table.

@@ -41,6 +41,7 @@ Two things can get lost when a fact retires. Each has its own evidence.
 | `proved_sound` | what such a derivation proves holds at every solution of the original rows |
 | `ofDrop` | step M54's exact certificates are certificates here |
 | `rounds_over` | after a round of step M51 each earlier fact is there or one fact implies it. So those retirements are recorded without a search |
+| `plain_same` | the baseline for times is step M51's finder |
 | `loop_pairs` | without the new retirements the rounds are step M51's: the same reply, work and state |
 | `find_keeps`, `seek_excl`, `seekValue_excl`, `seek_result` | step M30's answers stay, and the replies hold for the original term |
 
@@ -69,31 +70,32 @@ The first table is over the 17,597 requests of step M51's files that step M30 le
 
 | Facts | Way | Exclusions | Lost, gained | Solutions | Lost, gained | Time, all | Slowest |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 15 | dominance | 755 | | 16,084 | | 12.3 s | 26 ms |
-| | `joint` | 783 | 0, 28 | 16,316 | 8, 240 | 19.4 s | 46 ms |
-| | `later` | 783 | 0, 28 | 16,299 | 6, 221 | 20.2 s | 46 ms |
-| 30 | dominance | 801 | | 16,626 | | 14.0 s | 33 ms |
-| | `joint` | 806 | 0, 5 | 16,648 | 3, 25 | 21.0 s | 61 ms |
-| | `later` | 807 | 0, 6 | 16,642 | 2, 18 | 20.2 s | 86 ms |
-| 60 | **dominance** | **807** | | 16,664 | | **15.8 s** | 75 ms |
-| | `joint` | 807 | 0, 0 | 16,662 | 3, 1 | 23.5 s | 146 ms |
-| | `later` | 807 | 0, 0 | 16,663 | 2, 1 | 21.8 s | 170 ms |
+| 15 | dominance | 755 | | 16,084 | | 10.1 s | 25 ms |
+| | `joint` | 783 | 0, 28 | 16,316 | 8, 240 | 13.3 s | 28 ms |
+| | `later` | 783 | 0, 28 | 16,299 | 6, 221 | 13.1 s | 27 ms |
+| 30 | dominance | 801 | | 16,626 | | 10.8 s | 33 ms |
+| | `joint` | 806 | 0, 5 | 16,648 | 3, 25 | 15.9 s | 40 ms |
+| | `later` | 807 | 0, 6 | 16,642 | 2, 18 | 13.9 s | 47 ms |
+| 60 | **dominance** | **807** | | 16,664 | | **12.0 s** | 73 ms |
+| | `joint` | 807 | 0, 0 | 16,662 | 3, 1 | 18.4 s | 120 ms |
+| | `later` | 807 | 0, 0 | 16,663 | 2, 1 | 15.5 s | 103 ms |
 
 - **By the rule fixed before the run, neither policy is recommended for 60 facts.** For 15 and 30 both qualify. But more room is the cheaper way to the same answers: dominance with 60 facts is faster than either policy with 30.
 - **Why so little is gained at 60:** a fact that the others imply, in fractions, doesn't change what the simplex method can find. It matters only for the room and for the divisions in the next round.
 - **Why solutions are lost:** those divisions. `P:28647` with 6 facts is a small example. `joint` loses it and `later`, which waits one round, has it (`point_lost`).
 - **A full round stays a full round.** The facts are looked at after the round, so new ones that found no room are gone by then. Of the 418 requests that `joint` still leaves for want of 15 facts, 415 end with free places.
-- **Part of the time is the trail itself.** At 60 facts step M51's finder with only the trail added takes 19.5 s.
+- **The trail itself costs little.** At 60 facts step M51's finder with only the trail added takes 12.3 s, 3% more. The rest is the search for certificates.
+- **Step M51's finder can be made faster.** As it is, it takes 16.3 s, because its compiled code runs step M30's search again before its own rounds. `plain` runs it once, with the same replies (`plain_same`), and is the baseline here.
 
 **Held out** (381 of 1,000 requests reach the rounds):
 
 | Facts | Solutions: dominance, `joint`, `later` | Exclusions, all three | Time |
 | ---: | --- | ---: | --- |
-| 15 | 223, 256, 254 | 7 | 1.5 s, 2.6 s, 3.0 s |
-| 30 | 330, 335, 333 | 8 | 2.0 s, 3.4 s, 3.5 s |
-| 60 | 346, 346, 346 | 8 | 2.8 s, 4.6 s, 4.3 s |
+| 15 | 223, 256, 254 | 7 | 1.3 s, 1.6 s, 1.8 s |
+| 30 | 330, 335, 333 | 8 | 1.8 s, 2.3 s, 2.2 s |
+| 60 | 346, 346, 346 | 8 | 2.3 s, 3.5 s, 2.9 s |
 
-The picture is the same, with more cost for each request, since these systems are larger.
+The picture is the same.
 
 ## 4. Sizes, with all evidence counted
 
@@ -107,7 +109,7 @@ With 60 facts, over the 14,666 requests that step M30 leaves open there:
 | Simplex steps in the rounds | 1,127,970 | 1,099,265 | 1,111,069 |
 | Simplex steps for certificates | 0 | 924,368 | 459,384 |
 | Exclusions of all three: lines of the derivations | 1,863 | 1,881 | 1,873 |
-| One check of such a derivation, on average | 6.5 µs | 6.5 µs | 6.5 µs |
+| One check of such a derivation, on average | 6.6 µs | 6.6 µs | 6.6 µs |
 
 The last two rows are over the 146 exclusions that the rounds find in all three ways.
 
@@ -123,15 +125,16 @@ The last two rows are over the 146 exclusions that the rounds find in all three 
 ## 5. What this suggests
 
 - **P1. Keep step M51's dominance with 60 facts.**
-- **P2. If the room for facts must be small, use `joint`**, for example where a client limits the memory. A next version should then ask when a new fact finds no room, and not after the round.
+- **P2. If the room for facts must be small, use `later`**, for example where a client limits the memory. With 30 facts the rule picks it. With 15 the two are alike: 2% apart in time, and `joint` has 17 solutions more. A next version should then ask when a new fact finds no room, and not after the round.
 - **P3. If the archive has to be small, compact it.** That works with dominance too (23% fewer lines), and the refusal of old names makes it safe.
 - **P4. Use the trail where a client wants to know why a fact went.** The search doesn't need it for its answers.
+- **P5. If step M51's finder is adopted, take `plain`.** It is the same function and needs a quarter less time on these requests.
 
 All systems are generated. How often users' queries come to this finder isn't known.
 
 ## 6. Checks, trusted inputs, and what is open
 
-**Commands:** `lake build Cleap.Bridge.M80Tests` and `scripts/m80/run.sh DIR` (about 25 minutes, after `lake build`).
+**Commands:** `lake build Cleap.Bridge.M80Tests` and `scripts/m80/run.sh DIR` (about 20 minutes, after `lake build`).
 
 | What | By |
 | --- | --- |
@@ -140,6 +143,8 @@ All systems are generated. How often users' queries come to this finder isn't kn
 | Each of the certificates of the retired facts, added up from the text | the type `Cert`, and `summary.py` |
 | For each retired fact, its proof by its own line and by its certificate from the compacted archive | step M23's check, in `m80 evidence` |
 | The refusals, the diamond and the small runs of the finder | Lean's kernel (`M80Tests`) |
+
+**The measurement was run twice.** The first version of the new finder worked out each round twice, which the review of PR 848 found, and the baseline had repeated work too. Only the times of the second run are given here. All replies and sizes were the same in both.
 
 **Timing:** one container with 4 cores, compiled Lean, no other work of this step beside it. For each request the median of three runs, the second in the reverse order of ways.
 

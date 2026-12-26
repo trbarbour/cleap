@@ -4,7 +4,7 @@
     summary.py DIR
 
 DIR is what `run.sh` made. Each derivation is worked out by `scripts/m26/join.py`, each point is put into the rows, and each certificate of a retired fact is added up here. Three runs of one way may
-differ only in their time, `pairs-60` must agree with `dominance-60`, and no two runs may contradict each other. The time of a request is the median of its three runs."""
+differ only in their time, `m51-60` and `pairs-60` must agree with `dominance-60`, and no two runs may contradict each other. The time of a request is the median of its three runs."""
 import importlib.util
 import sys
 from collections import Counter
@@ -21,7 +21,7 @@ spec.loader.exec_module(m34)
 
 GROUPS = {"step M51's files": ("known", "permuted", "neighbours", "fresh", "wide", "new", "small", "coupled", "wider", "near", "small2", "coupled2", "wide2", "wider2", "near2", "crowded"),
           "held out": ("crowded2",)}
-WAYS = [f"{way}-{facts}" for facts in (15, 30, 60) for way in ("dominance", "joint", "later")] + ["pairs-60"]
+WAYS = [f"{way}-{facts}" for facts in (15, 30, 60) for way in ("dominance", "joint", "later")] + ["m51-60", "pairs-60"]
 Row = tuple[tuple[int, ...], int]
 
 
@@ -135,7 +135,7 @@ def main() -> None:
             for i, r in enumerate(asked):
                 mine = {way: xs[i] for way, xs in here.items()}
                 assert not {"excluded", "point"} <= {x.reply for x in mine.values()}, f"{r.name}: a contradiction"
-                assert mine["pairs-60"]._replace(micros=0) == mine["dominance-60"]._replace(micros=0), f"{r.name}: not step M51's"
+                assert all(mine[way]._replace(micros=0) == mine["dominance-60"]._replace(micros=0) for way in ("m51-60", "pairs-60")), f"{r.name}: not step M51's"
                 if any(x.peak for x in mine.values()):
                     names.append((f"{file} {r.name}", r.value))
                     for way, x in mine.items():
