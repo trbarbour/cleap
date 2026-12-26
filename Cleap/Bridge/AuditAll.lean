@@ -18,8 +18,8 @@ the first time; three library lemmas they reach were proved by recursion on `Val
 compiles through well-founded recursion, and are now proved by induction on a number (REPORT-E3).
 
 Step E4 (doc/TASK-E4.md H6, H8). The import list was written by hand until integration step I4a
-generated it from the inventory, in its own module `Cleap.Bridge.AuditAllImports` (written whole by
-`lake exe inventory --write`); an omission was already detected: `lake exe coverage` loads every module of the inventory that is not a fixture, collects the
+generated it from the inventory, in its own module `Cleap.Bridge.AuditAllImports` (since step I43
+written by the build, and not in git); an omission was already detected: `lake exe coverage` loads every module of the inventory that is not a fixture, collects the
 generated names each contributes, and fails, naming each, on any this job doesn't visit. When E4
 started it found 681 generated declarations and 2830 generated proofs, in 55 modules, that no audit had
 ever visited; all pass. This module contributes no generated name of its own, and the audit is its

@@ -1,0 +1,11 @@
+# Step CA20E. ../gate.py explains the kinds.
+core-root	clients/CA20E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA20E/Count.agda	--safe --cubical-compatible
+core-root	clients/CA20E/Distinct.agda	--safe --cubical-compatible
+core-root	clients/CA20E/Fuel.agda	--safe --cubical-compatible
+core-root	clients/CA20E/Readout.agda	--safe --cubical-compatible
+refused	test/refused/CA20E/CutAsFinal.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20E/FixedAsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20E/LocalsForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20E/OneFactor.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA20E/TagsMerged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

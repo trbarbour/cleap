@@ -1,0 +1,2 @@
+# Step M39 (doc/TASK-LEAN-AFTER-625.md): a finder before or after the command, an experiment.
+Cleap/Bridge/M39When.lean
