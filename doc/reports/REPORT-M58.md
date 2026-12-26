@@ -58,7 +58,7 @@ And by example, in the kernel:
 
 `PROTOCOL.md` was fixed before the unseen requests were drawn, and the selection came from other seeds. The 5,944 requests of the four ordinary sets that step M30 leaves open, with 300 sums:
 
-| Way | Exclusions | Solutions | Solutions gained, lost | Stops | Sums | Steps | Time | Lines |
+| Way | Exclusions | Solutions | Solutions gained, lost | Stops | Sums paid for | Steps | Time | Lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | step M51, no limit on sums | 39 | 5,825 | 6, 0 | 80 | | 685,148 | 12.5 s | 429 |
 | pairs | 39 | 5,819 | | 86 | 345,877 | 678,519 | 12.7 s | 429 |
@@ -69,6 +69,8 @@ And by example, in the kernel:
 
 "Gained" and "lost" are against pairs with the same budget, and so are the lines, where both exclude.
 
+**A round pays for its whole list of sums before it asks the first one.** Where a solution turns up on the way, the rest was paid for and not asked. So the column is more than the work done, and the more so the longer the lists are. The steps and the time are what was really used.
+
 - **The five lost solutions** of the 16 chosen triples: `uN:5429`, `uK:1215`, `uK:1604`, `uK:4923`, `uT:126`. Against step M51 without a limit on sums it is 49 gained and 9 lost, with the same exclusions.
 - **By set**, gained and lost: `coupled` 5 and 0, `coupled5` 10 and 1, `wider` 26 and 3, `crowded` 10 and 1.
 - **The tail** gets longer: the slowest request takes 105 ms instead of 70. The 99% point stays, 18.8 ms against 19.2.
@@ -76,7 +78,7 @@ And by example, in the kernel:
 
 `threeway`, made for triples, 283 open requests, with 300 sums:
 
-| Way | Exclusions | Solutions | Sums | Time |
+| Way | Exclusions | Solutions | Sums paid for | Time |
 | --- | ---: | ---: | ---: | ---: |
 | pairs | 65 | 99 | 46,464 | 1.23 s |
 | all, up to 4 unknowns | 90 | 99 | 42,900 | 1.12 s |

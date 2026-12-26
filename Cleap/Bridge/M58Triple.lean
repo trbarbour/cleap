@@ -90,7 +90,8 @@ def Choice.wanted (c : Choice) (n : Nat) (gs : List Con) (facts : List Fact) : L
 structure Limits extends M51Retire.Limits where
   evict := false
   choice : Choice := .picked 16
-  /-- Sums that are asked for, in all rounds together. The bounds of single unknowns from above don't count. -/
+  /-- Sums that are paid for, in all rounds together. **A round pays for all that it wants before it asks the first**, so if an answer comes on the way, some
+  were paid for and never asked. The bounds of single unknowns from above don't count. -/
   objectives : Nat := 300
 
 section Finder
@@ -106,7 +107,7 @@ inductive Found where
 structure Done where
   found : Found n gs
   rounds : Nat
-  /-- Sums that are left. -/
+  /-- Sums that aren't paid for. -/
   sums : Nat
   pivots : Nat
   last : State

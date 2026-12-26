@@ -72,7 +72,7 @@ def spread(xs: list[int]) -> str:
 def show(title: str, names: list[str], runs: dict[str, list[Run]]) -> None:
     print(f"\n== {title}: {len(names)} requests that step M30 leaves open")
     measures: list[tuple[str, Callable[[Run], int]]] = [
-        ("microseconds", lambda x: x.micros), ("steps", lambda x: x.steps), ("sums", lambda x: x.sums), ("most active facts", lambda x: x.peak), ("archive", lambda x: x.archive)]
+        ("microseconds", lambda x: x.micros), ("steps", lambda x: x.steps), ("sums paid for", lambda x: x.sums), ("most active facts", lambda x: x.peak), ("archive", lambda x: x.archive)]
     for way, xs in runs.items():
         print(f"  {way}:", dict(sorted(Counter(x.short() for x in xs).items())))
         for word, get in measures:

@@ -10,7 +10,7 @@ active facts, 8 rounds and 2,000 simplex steps, or as many as are given. CHOICE 
 `m58 FILE m51 0` runs step M51's finder. The files have the form of `scripts/m30/cases.py`.
 
 A line of the output: the name, the value, the reply, rounds, simplex steps, microseconds, then of the state at the end the active facts, the most there were,
-the lines of the archive and the sums that were asked for (or `-`), then the lines of the derivation and the rows named in them, and the evidence: a derivation in
+the lines of the archive and the sums that were paid for (or `-`), which is at least what was asked: a round pays for its whole list first. Then the lines of the derivation and the rows named in them, and the evidence: a derivation in
 the text of step M23, a point, or the reason of the stop. The state at the end is checked as the theorem `rounds_good` says, outside the time.
 -/
 
