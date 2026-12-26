@@ -1,0 +1,9 @@
+# Step CA23P. ../gate.py explains the kinds.
+driver	ca23p/Main.agda	--cubical-compatible	CA23P.Program as a program; what ca23p/run.py compares, counts and times
+library	ca23p/ca23p.agda-lib	name: cleap-agda-ca23p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA23P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA23P/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA23P/Select.agda	--safe --cubical-compatible
+support-root	clients/CA23P/Program.agda	--safe --cubical-compatible	reads requests and prints the k-th successful completion with its rank, with the index, by CA22G's selection and from the list, or a row in a wrong order; what ca23p/run.py compares, counts and times when compiled
+refused	test/refused/CA23P/IndexOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA23P/KeyLeftOpen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
