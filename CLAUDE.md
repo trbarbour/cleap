@@ -1,5 +1,10 @@
 # Coordinating CLeaP
 
+**Current Agda assignments** · Use [CA24 and CAF11](doc/TASK-AGDA-CA24.md#dispatch)
+in place of the older Agda start lists below. Check existing owners first.
+CA24A–N and CAF11 use #863 independently. CA24O–S have separate landing
+conditions. Keep timings exclusive and stagger full checks.
+
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work. One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.

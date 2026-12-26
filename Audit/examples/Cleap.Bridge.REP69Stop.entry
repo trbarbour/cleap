@@ -1,0 +1,1 @@
+step REP69: a count that stops when no waiting path has an assignment, with the runtime's reply and the cost of the weights

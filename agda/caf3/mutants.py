@@ -205,10 +205,28 @@ spoken = "primitive primForce {-# BUILTIN FROMNAT number #-}"
 """
 NUMBER: Final = module("CA99.First", "Agda.Builtin.Nat") + "open Agda.Builtin.Nat\nn : Nat\nn = 1\n"
 BORROWS: Final = module("CA99.Second", "Agda.Primitive") + "data Box {A : Set} (x : A) : Set where\n  box : Box x\nb = box {x = 3}\n"
+# Agda drops a private definition that nothing uses. What it borrows is seen by the tokens alone.
+DROPPED: Final = BORROWS.replace("b = box {x = 3}\n", "private\n  b = box {x = 3}\n")
+WITH: Final = module("CA99.Second", "Agda.Primitive") + """data One : Set where
+  one : One
+private
+  f : One → One
+  f x with x in e
+  ... | one = one
+"""
+# Two kinds of literal that need no builtin.
+LITERALS: Final = module("CA99.Second", "Agda.Primitive") + """data One : Set where
+  one : One
+infixl 6 _and_
+_and_ : One → One → One
+one and one = one
+{-# WARNING_ON_USAGE _and_ "it has 1 value" #-}
+"""
 BINDS: Final = module("CA99.Literal", "Kics.Base") + """number : {A : Set} → A → A
 number x = x
 {-# BUILTIN FROMNAT number #-}
 """
+WRITES: Final = "CA99.Second writes a number in line 6, and nothing that it imports binds the builtin NATURAL"
 UNEXPLAINED: Final = "and no line that this change adds in caf3/changes/ says why"
 WARNS: Final = "treats warnings otherwise"
 BAG_OFF: Final = "Kics.Bag switches off the warning UnsupportedIndexedMatch_"
@@ -274,10 +292,15 @@ MUTANTS: Final[tuple[Mutant, ...]] = (
     Mutant("twin: the words in comments and a string", adding({"Spoken": SPOKEN}, root("Spoken")), 0),
     # The roots are imported in the order of their paths: First helps Second, which is how Agda accepts it at all.
     Mutant("core writes a number without importing its type, after a module that does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), root("Second")), 1,
-           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it " + boundary("CA99.Second"),)),
+           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it " + boundary("CA99.Second"), WRITES + " " + boundary("CA99.Second"))),
+    Mutant("the same in a private definition that nothing uses", adding({"First": NUMBER, "Second": DROPPED}, root("First"), root("Second")), 1, (WRITES.replace("line 6", "line 7"),)),
+    Mutant("twin: there with the import", adding({"First": NUMBER, "Second": DROPPED.replace("Agda.Primitive", "Agda.Builtin.Nat")}, root("First"), root("Second")), 0),
+    Mutant("core takes the equality for `with … in` from an earlier module, in a private definition", adding({"First": ["Agda.Builtin.Equality"], "Second": WITH}, root("First"), root("Second")), 1,
+           ("CA99.Second writes `with … in` in line 8, and nothing that it imports binds the builtin EQUALITY",)),
+    Mutant("twin: the number of a fixity and the text of a warning", adding({"Second": LITERALS}, root("Second")), 0),
     Mutant("a module below two roots does", adding({"First": NUMBER, "Second": BORROWS, "Third": ["CA99.First", "CA99.Second"], "Fourth": ["CA99.Second"]}, root("First"), core("Second"), root("Third"), root("Fourth")), 1,
-           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it",)),
-    Mutant("support does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), support("Second")), 1, ("CA99.Second uses Agda.Builtin.Nat and doesn't import it",)),
+           ("CA99.Second uses Agda.Builtin.Nat and doesn't import it", WRITES)),
+    Mutant("support does", adding({"First": NUMBER, "Second": BORROWS}, root("First"), support("Second")), 1, ("CA99.Second uses Agda.Builtin.Nat and doesn't import it", WRITES)),
     Mutant("a number whose type nobody has imported yet", adding({"Second": NUMBER.replace("CA99.First", "CA99.Second"), "First": BORROWS.replace("CA99.Second", "CA99.First")}, root("First"), root("Second")), 2, (), ("NoBindingForBuiltin",)),
     Mutant("twin: the module reaches the type through another import", adding({"First": NUMBER, "Second": BORROWS.replace("import Agda.Primitive\n", "import Agda.Primitive\nimport CA99.First\n")}, root("First"), root("Second")), 0),
     Mutant("support declares primForce itself", adding({"Force": FORCES}, support("Force")), 1, ("CA99.Force declares the primitive primForce itself",)),
