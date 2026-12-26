@@ -4,6 +4,7 @@
     cases.py DIR
 
 DIR/m63 must have step M63's requests with `open.in`, as `scripts/m63/run.sh` makes them. The other sets are step M66's, and three new ones."""
+import importlib.util
 import random
 import sys
 from collections.abc import Iterator
@@ -11,10 +12,20 @@ from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "m66"))
-from cases import load, long, signed, stretched  # type: ignore[import-not-found,unused-ignore]  # noqa: E402
 
-m46: Any = load("m46", "cases")
+
+def load(step: str, file: str) -> Any:
+    spec = importlib.util.spec_from_file_location(f"{step}_{file}", HERE.parent / step / f"{file}.py")
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+m46 = load("m46", "cases")
+m66 = load("m66", "cases")
+signed = m66.signed
 OLD = ("open", "m33", "m45", "parts", "scaled", "tens", "thousands")
 
 
@@ -48,7 +59,7 @@ def main() -> None:
     out = Path(sys.argv[1])
     for name in OLD:
         (out / f"{name}.in").write_text((out / "m63" / f"{name}.in").read_text())
-    for name, make in (("long", long), ("stretched", stretched), ("long2", long2), ("stretched2", stretched2), ("joined", joined)):
+    for name, make in (("long", m66.long), ("stretched", m66.stretched), ("long2", long2), ("stretched2", stretched2), ("joined", joined)):
         (out / f"{name}.in").write_text("".join(make()))
     for path in sorted(out.glob("*.in")):
         print(f"{path.stem}: {len(path.read_text().splitlines())} requests")

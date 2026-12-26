@@ -9,9 +9,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, NamedTuple
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "m66"))
-from cases import load  # type: ignore[import-not-found,unused-ignore]  # noqa: E402
+from cases import load
 
 m46: Any = load("m46", "summary")
 
@@ -25,7 +23,8 @@ COUNTED = (OPEN, "64+64", "64+128", "128+128")
 
 def why(x: Any) -> str:
     """The reason of a stop after a refused sum: `final`, `replay`, or the search's own."""
-    return next(w for w in x.evidence.split()[1:] if "/" not in w)
+    evidence: str = x.evidence
+    return next(w for w in evidence.split()[1:] if "/" not in w)
 
 
 class Half(NamedTuple):

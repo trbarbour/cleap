@@ -44,3 +44,16 @@ the rounds, and the one for the last sum. The check of the finished derivation h
 - **A separate limit pays** if `64+128` brings back at least half of the answers that `64+64` loses on the three held-out sets together, for at most 5% more time over all sets.
 - **It is better than a larger common limit** if `64+128` loses at most 1% more of the answers of `any+any` on the held-out sets than `128+128` does. Otherwise `128+128` is better, unless it takes more than 5% more time.
 - **The shortcut for cuts pays** if `64+64` takes at most 5% more time than `any+any` over all sets. Step M66's estimate for every sum took 14 to 20% more.
+
+## After the first run
+
+The first run left the second rule at its edge: `64+128` loses 2.6% more answers than `128+128`, and `128+128` took 5.1% more time, which is just over the limit of the rule. **Half of that difference came from `open`, where
+the two do exactly the same work**, so it is noise. So there is a second look (`again.sh`), and its results stand apart in the report:
+
+- the same four ways, seven runs each with the order turned by one place each time, on all sets but `open`, and the median for each request;
+- one more way, `128+256`, once on the same sets. **This way was chosen after the results were known.**
+
+The second look didn't settle it: seven runs of the same way took between 20 and 28 seconds. So a third one counts machine instructions of whole processes (`count.sh`), which don't depend on what else the machine does:
+every 10th request of the seven sets with small numbers, and every 3rd of the five with long ones.
+
+The rules haven't changed.
