@@ -1,0 +1,8 @@
+clients/CA15E/Prune.agda
+clients/CA15E/Sound.agda
+clients/CA15E/Settled.agda
+clients/CA15E/Source.agda
+clients/CA15E/Controls.agda
+clients/CA20H/Unfolded.agda
+clients/CA20H/Same.agda
+clients/CA20H/Controls.agda

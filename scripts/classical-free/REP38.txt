@@ -1,0 +1,6 @@
+# Step REP38 (doc/TASK-LEAN-AFTER-654.md): which orders four shared fields need.
+Cleap/Bridge/REP38Link.lean
+Cleap/Bridge/REP38Model.lean
+Cleap/Bridge/REP38Need.lean
+Cleap/Bridge/REP38Parity.lean
+Cleap/Tests/REP38Four.lean
