@@ -10,11 +10,11 @@ and [briefs](doc/TASK-LEAN-AFTER-625.md). All fourteen can start independently.
 Choose parallelism to fit capacity and reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-All CA19 studies and CAF7 can start independently at #652 under the
-[Agda plan](doc/STREAMS.md#agda-after-ca18) and [briefs](doc/TASK-AGDA-CA19.md#dispatch).
-Check local ownership. Claude chooses parallelism without a fixed study cap.
-Stagger full checks by memory capacity, reserve exclusive timing slots and
-coordinate submissions across streams. Keep the pilot's integration limits.
+All CA20 studies and CAF8 can start locally on the pinned tree in the
+[Agda plan](doc/STREAMS.md#agda-after-ca19) and [briefs](doc/TASK-AGDA-CA20.md#dispatch).
+Check ownership. Claude chooses parallelism according to capacity. Stagger
+full checks, reserve exclusive timing slots and coordinate across streams.
+Select CA20G and CA20H for individual landings and recheck affected clients.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
