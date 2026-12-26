@@ -1,0 +1,26 @@
+diff --git a/Cleap/Bridge/M51Retire.lean b/Cleap/Bridge/M51Retire.lean
+index 198d81e1..d113919f 100644
+--- a/Cleap/Bridge/M51Retire.lean
++++ b/Cleap/Bridge/M51Retire.lean
+@@ -203,15 +203,16 @@ def initial : State := { lines := [], facts := gs.zipIdx.map fun (c, i) => ⟨.r
+ def first : Reply n gs × Work := M30Bound.find { rounds := lim.rounds, pivots := lim.pivots, facts := lim.facts } n gs
+ 
+ /-- The rounds after step M30's stop. -/
+-def after : Done n gs := rounds lim n gs lim.rounds (lim.pivots - (first lim n gs).2.pivots) (initial gs)
++def after (w : Work) : Done n gs := rounds lim n gs lim.rounds (lim.pivots - w.pivots) (initial gs)
+ 
+ /-- **The finder**: step M30's, and the rounds with retiring where that stops. The state is there if the rounds ran. -/
+ def find : Found n gs × Work × Option State :=
+-  match (first lim n gs).1 with
++  let half := first lim n gs
++  match half.1 with
+   | .stopped _ =>
+-    let d := after lim n gs
+-    (d.found, ⟨(first lim n gs).2.rounds + (lim.rounds - d.rounds), lim.pivots - d.pivots, d.last.facts.length⟩, some d.last)
+-  | r => (.replied r, (first lim n gs).2, none)
++    let d := after lim n gs half.2
++    (d.found, ⟨half.2.rounds + (lim.rounds - d.rounds), lim.pivots - d.pivots, d.last.facts.length⟩, some d.last)
++  | r => (.replied r, half.2, none)
+ 
+ end Finder
+ 
