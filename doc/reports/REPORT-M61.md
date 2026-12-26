@@ -6,7 +6,7 @@
 
 - **Exclusions get very small.** Where both methods exclude, 2,293 columns take 2,347 leaves in place of 174,356 cases. All but 19 of the 2,868 exclusions need no remainder at all.
 - **Exclusions are still no reason for this step.** Step M30's finder excludes every one of them on the original rows, before anything is eliminated.
-- **Points are the gain.** The finder gives up on 198 of the 4,345 systems. For each of them the search here finds a point, through at least one choice of the hidden unknown. Step M45 finds most of them too, with more classes, and misses 27 columns with too many cases.
+- **Points are the gain.** Among the systems that leave a condition on a remainder, the finder gives up on 198. For each of them the search here finds a point, through at least one choice of the hidden unknown. Step M45 finds most of them too, with more classes, and misses 27 columns with too many cases.
 - **A common derivation doesn't always exist.** For "even and odd" it is proved that none does (`no_common`).
 
 **Recommendation:** ask the finder about the original rows first. Where it gives up, search here for a point. No rule, table, finder or default is changed by this step.
