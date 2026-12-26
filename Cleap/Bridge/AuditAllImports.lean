@@ -272,8 +272,12 @@ import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
 import Cleap.Bridge.M40Point
 import Cleap.Bridge.M40Tests
+import Cleap.Bridge.M41Pair
+import Cleap.Bridge.M41Tests
 import Cleap.Bridge.M42Tests
 import Cleap.Bridge.M42Thin
+import Cleap.Bridge.M43Order
+import Cleap.Bridge.M43Tests
 import Cleap.Bridge.M44Scale
 import Cleap.Bridge.M44Tests
 import Cleap.Bridge.M45Lazy
@@ -587,6 +591,10 @@ import Cleap.Tests.REP30Origin
 import Cleap.Tests.REP30Tools
 import Cleap.Tests.REP31Links
 import Cleap.Tests.REP32Three
+import Cleap.Tests.REP34Five
+import Cleap.Tests.REP34Made
+import Cleap.Tests.REP34Producer
+import Cleap.Tests.REP34Registration
 import Cleap.Tests.REP3Boundary
 import Cleap.Tests.REP3Projection
 import Cleap.Tests.REP4Map
