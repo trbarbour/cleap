@@ -101,7 +101,7 @@ The median, the 95th percentile and the most, in milliseconds.
 
 - **`exact` loses more than 100 ms on six requests, and the kernel accounts for it.** On four of them `core` is 0.1 to 0.6 s quicker than `exact`. There the search for a rule beside the table is the cause: only `exact` makes the kernel repeat it, because only `exact` says that there is none.
 - **`core` loses more than 100 ms on two**, 4% and 2% of requests that take over six seconds. This part is also in `exact`. I don't know its cause. It looks like the loss on the slowest generated requests below.
-- **Three requests that seemed to lose 0.1 to 0.3 s in three runs didn't** in eleven.
+- **Five requests that seemed to lose more than 100 ms in three runs** lose less than that in eleven.
 
 **The generated requests**, 63 of the 151 from step M33's sample, each in a new process, once:
 
