@@ -36,7 +36,12 @@ import lean_header
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
 EXCLUDED = ('.lake/', 'scripts/', '.git/')
 # A change to one of these rebuilds every module.
-CONFIG_FILES = ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json')
+CONFIG_FILES = ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json', 'lists/lakefile.lean')
+# The lists that the build writes (step I43) are in no tree. This script gives them edges from the names in the tree: every
+# module may be on the audit job's list. What imports that list isn't on it, so such an edge closes a cycle, which adds nothing
+# to what follows from a change of any other module.
+AUDIT_IMPORTS = 'Cleap.Bridge.AuditAllImports'
+E5_FIXTURES = 'Cleap.Bridge.E5Fixtures'
 DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*'
                   r'(?:def|theorem|abbrev|structure|inductive|instance|elab|syntax|macro|register_option|initialize|class)\s+'
                   r'(?:\(name := ([^)]+)\)\s*)?("[^"]*"|[^\s:({\[]+)')
@@ -126,7 +131,14 @@ def graph(rev):
         BLOBS = BLOBS or Blobs()
         items = list(tree(rev).items())
     mods = {module_of(p) for p, _ in items}
-    rev_edges = {m: set() for m in mods}
+    written = {E5_FIXTURES, AUDIT_IMPORTS} - mods   # none in a tree from before step I43
+    rev_edges = {m: written & {AUDIT_IMPORTS} for m in mods}
+    rev_edges.update({m: written & {AUDIT_IMPORTS} for m in written})
+    if E5_FIXTURES in written:
+        for m in mods:
+            if m.startswith(E5_FIXTURES + '.'):
+                rev_edges[m].add(E5_FIXTURES)
+    mods |= written
     for p, oid in items:
         m = module_of(p)
         if oid is None:

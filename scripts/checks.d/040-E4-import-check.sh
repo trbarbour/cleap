@@ -57,6 +57,10 @@ grep -qF "E6: Cleap.Bridge.E6Forged names" <<<"$out" \
 fresh_scratch
 sed -i '1i import Cleap.Bridge.V18Tests' "$scratch/Cleap/Bridge/V22Tests.lean"
 expect_inventory I19 "I19: Cleap.Bridge.V22Tests is not audited: it imports the audit: Cleap.Bridge.V22Tests → Cleap.Bridge.V18Tests → Cleap.Bridge.AuditAllImports"
+# Step I43: a list that the build writes, back in the tree, where the build's own would hide it.
+fresh_scratch
+printf 'import Cleap.Bridge.AuditGates\n' > "$scratch/Cleap/Bridge/AuditAllImports.lean"
+expect_inventory I43 "Cleap/Bridge/AuditAllImports.lean is written by the build"
 # Step I33: a fixture that no build compiles any more, so that its checks would never run: its import is only a comment.
 fresh_scratch
 sed -i 's/^import Cleap\.Tests\.P17Fault$/-- &/' "$scratch/CleapTests.lean"
