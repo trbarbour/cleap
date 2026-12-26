@@ -1,0 +1,1944 @@
+0	Bridge.M2Client.between(3, 1) any	today	no	replayedNo	0	0	0	693	45173	125	30077
+0	Bridge.M2Client.between(3, 1) any	after	no	replayedNo	0	0	0	0	43477	34	31202
+0	Bridge.M2Client.between(3, 1) any	first	no	byDerivation	12574	11924	923	0	0	31	11622
+0	Bridge.M2Client.between(3, 1) 2	after	no	replayedNo	0	0	0	0	45065	31	30888
+0	Bridge.M2Client.between(3, 1) 2	first	no	byDerivation	19983	11179	206	0	0	26	11694
+0	Bridge.M2Client.between(3, 1) 2	today	no	replayedNo	0	0	0	483	43657	32	30052
+0	Bridge.M2Client.between(1, 3) 4	first	no	byDerivation	21086	11705	183	0	0	26	18676
+0	Bridge.M2Client.between(1, 3) 4	today	no	replayedNo	0	0	0	406	58709	31	35589
+0	Bridge.M2Client.between(1, 3) 4	after	no	replayedNo	0	0	0	0	55443	31	35756
+0	Bridge.M2Client.between(1, 3) any	today	yes	replayedYes	0	0	0	160	38572	33	24448
+0	Bridge.M2Client.between(1, 3) any	after	yes	replayedYes	0	0	0	0	38396	30	25377
+0	Bridge.M2Client.between(1, 3) any	first	yes	byPoint	12078	11691	252	0	0	29	14296
+0	Bridge.A4Tests.par2(3) any	after	no	replayedNo	0	0	0	0	327888	38	279390
+0	Bridge.A4Tests.par2(3) any	first	no	byDerivation	11475	8179	488	0	0	28	11413
+0	Bridge.A4Tests.par2(3) any	today	no	replayedNo	0	0	0	3327	316759	34	278008
+0	Bridge.A4Tests.par2(3) 3	first	no	byDerivation	22987	11453	340	0	0	35	13289
+0	Bridge.A4Tests.par2(3) 3	today	no	replayedNo	0	0	0	1370	279988	32	224429
+0	Bridge.A4Tests.par2(3) 3	after	no	replayedNo	0	0	0	0	272460	36	216212
+0	Bridge.A4Tests.cs(0) any	today	no	replayedNo	0	0	0	520	61451	36	45608
+0	Bridge.A4Tests.cs(0) any	after	no	replayedNo	0	0	0	0	60330	40	43851
+0	Bridge.A4Tests.cs(0) any	first	no	replayedNo	10403	0	0	0	62532	41	45128
+0	Bridge.A4Tests.cs(1) any	after	open	replayedOpen	5387	0	0	0	54243	39	32614
+0	Bridge.A4Tests.cs(1) any	first	open	replayedOpen	9603	0	0	0	48962	42	34620
+0	Bridge.A4Tests.cs(1) any	today	open	replayedOpen	0	0	0	413	52980	51	34056
+0	Bridge.A4Tests.three(0) any	first	no	byDerivation	14608	13034	190	0	0	26	12711
+0	Bridge.A4Tests.three(0) any	today	open	replayedOpen	0	0	0	1545	393400	52	259574
+0	Bridge.A4Tests.three(0) any	after	no	byDerivation	12557	1478	213	0	254896	29	12394
+0	Bridge.A4Tests.threeH(0) any	today	no	replayedNo	0	0	0	1347	84979	34	57675
+0	Bridge.A4Tests.threeH(0) any	after	no	replayedNo	0	0	0	0	88181	39	57794
+0	Bridge.A4Tests.threeH(0) any	first	no	byDerivation	15035	13371	321	0	0	34	14520
+0	Bridge.A4Tests.twoRows(0) any	after	no	replayedNo	0	0	0	0	343527	33	302167
+0	Bridge.A4Tests.twoRows(0) any	first	no	byDerivation	13812	10459	324	0	0	35	13681
+0	Bridge.A4Tests.twoRows(0) any	today	no	replayedNo	0	0	0	5166	349025	38	374099
+0	Bridge.A5Tests.threeRows(0) any	first	no	byDerivation	14833	13759	215	0	0	28	13273
+0	Bridge.A5Tests.threeRows(0) any	today	open	replayedOpen	0	0	0	1269	290346	39	209239
+0	Bridge.A5Tests.threeRows(0) any	after	no	byDerivation	12815	1691	246	0	287986	35	12701
+0	Bridge.A5Tests.twoSat(0) any	today	yes	replayedYes	0	0	0	215	59549	33	36813
+0	Bridge.A5Tests.twoSat(0) any	after	yes	replayedYes	0	0	0	0	58722	34	37366
+0	Bridge.A5Tests.twoSat(0) any	first	yes	byPoint	12703	11747	109	0	0	31	15629
+0	Bridge.A5Tests.cutFull(0) any	after	no	replayedNo	0	0	0	0	332477	34	304689
+0	Bridge.A5Tests.cutFull(0) any	first	no	byDerivation	14027	10648	205	0	0	31	12077
+0	Bridge.A5Tests.cutFull(0) any	today	no	replayedNo	0	0	0	10330	349932	37	302477
+0	Bridge.A5Tests.cutLess(0) any	first	no	byDerivation	24371	19940	311	0	0	48	27869
+0	Bridge.A5Tests.cutLess(0) any	today	open	replayedOpen	0	0	0	9003	602744	59	455839
+0	Bridge.A5Tests.cutLess(0) any	after	no	byDerivation	20413	2288	292	0	632886	48	20347
+0	Bridge.A5Tests.badHint(0) any	today	open	replayedOpen	0	0	0	1523	466712	55	249581
+0	Bridge.A5Tests.badHint(0) any	after	no	byDerivation	22369	2725	491	0	427523	60	22712
+0	Bridge.A5Tests.badHint(0) any	first	no	byDerivation	27715	21836	317	0	0	91	24233
+0	Bridge.M13Client.round3() any	after	no	byDerivation	22123	1678	255	0	3776527	34	20542
+0	Bridge.M13Client.round3() any	first	no	byDerivation	31588	29734	355	0	0	46	32685
+0	Bridge.M13Client.round3() any	today	open	replayedOpen	0	0	0	380570	4158039	54	3544212
+0	Bridge.M13Client.pinned() 1	first	no	byDerivation	49779	32255	493	0	0	54	56389
+0	Bridge.M13Client.pinned() 1	today	open	replayedOpen	0	0	0	102647	6638863	97	5804504
+0	Bridge.M13Client.pinned() 1	after	no	byDerivation	15420	977	435	0	5822101	157	39661
+0	Bridge.M9Client.part(64, 100, 100) any	today	yes	replayedYes	0	0	0	1293	225411	70	144380
+0	Bridge.M9Client.part(64, 100, 100) any	after	yes	replayedYes	0	0	0	0	202833	47	152656
+0	Bridge.M9Client.part(64, 100, 100) any	first	yes	byPoint	40005	43858	180	0	0	49	48822
+0	Bridge.M9Client.part(100, 10, 200) any	after	yes	replayedYes	0	0	0	0	231322	62	167936
+0	Bridge.M9Client.part(100, 10, 200) any	first	yes	byPoint	54436	61180	222	0	0	70	99532
+0	Bridge.M9Client.part(100, 10, 200) any	today	yes	replayedYes	0	0	0	1491	215999	53	190505
+0	Bridge.M9Client.part(100, 200, 10) any	first	yes	byPoint	49329	56375	163	0	0	43	60855
+0	Bridge.M9Client.part(100, 200, 10) any	today	yes	replayedYes	0	0	0	1345	214013	58	170324
+0	Bridge.M9Client.part(100, 200, 10) any	after	yes	replayedYes	0	0	0	0	219275	98	166682
+0	Bridge.M9Client.part(100, 60, 60) any	today	yes	replayedYes	0	0	0	2338	253437	50	217176
+0	Bridge.M9Client.part(100, 60, 60) any	after	yes	replayedYes	0	0	0	0	371176	74	262383
+0	Bridge.M9Client.part(100, 60, 60) any	first	yes	byPoint	37991	39976	202	0	0	43	46306
+0	Bridge.M9Client.part(1000, 499, 499) any	after	no	byDerivation	25350	2107	445	0	683587	67	216889
+0	Bridge.M9Client.part(1000, 499, 499) any	first	no	byDerivation	189309	201181	460	0	0	47	235087
+0	Bridge.M9Client.part(1000, 499, 499) any	today	open	replayedOpen	0	0	0	14643	768285	107	632919
+0	Bridge.M9Client.part(100, 10, 10) any	first	no	byDerivation	39395	46402	633	0	0	77	46442
+0	Bridge.M9Client.part(100, 10, 10) any	today	open	replayedOpen	0	0	0	4946	378124	69	362137
+0	Bridge.M9Client.part(100, 10, 10) any	after	no	byDerivation	27266	2824	435	0	373645	68	44732
+0	Bridge.M10Client.grow() any	today	no	replayedNo	0	0	0	4723	438018	51	418412
+0	Bridge.M10Client.grow() any	after	no	replayedNo	0	0	0	0	455139	53	535823
+0	Bridge.M10Client.grow() any	first	no	byDerivation	29061	18172	412	0	0	52	21968
+0	Bridge.M10Client.later(1) any	after	no	replayedNo	0	0	0	0	734722	43	497019
+0	Bridge.M10Client.later(1) any	first	no	byDerivation	20856	17044	258	0	0	29	18010
+0	Bridge.M10Client.later(1) any	today	no	replayedNo	0	0	0	4261	561634	37	490959
+0	Bridge.M9Client.under(100, 200) 60	first	yes	byPoint	60597	40491	199	0	0	33	65551
+0	Bridge.M9Client.under(100, 200) 60	today	yes	replayedYes	0	0	0	1401	335447	42	277979
+0	Bridge.M9Client.under(100, 200) 60	after	yes	replayedYes	0	0	0	0	317404	34	249050
+0	Bridge.M9Client.under(100, 200) 49	today	open	replayedOpen	0	0	0	10438	1128789	59	978012
+0	Bridge.M9Client.under(100, 200) 49	after	no	byDerivation	10137	778	338	0	1079912	35	43726
+0	Bridge.M9Client.under(100, 200) 49	first	no	byDerivation	61417	42067	313	0	0	29	43917
+0	Bridge.M11Client.doubled(5) any	after	no	replayedNo	0	0	0	0	342575	35	285255
+0	Bridge.M11Client.doubled(5) any	first	no	byDerivation	18968	14376	217	0	0	38	15427
+0	Bridge.M11Client.doubled(5) any	today	no	replayedNo	0	0	0	2765	350647	36	274120
+0	Bridge.M11Client.doubled(4) any	first	yes	byPoint	18108	14154	106	0	0	30	21246
+0	Bridge.M11Client.doubled(4) any	today	yes	replayedYes	0	0	0	241	69197	33	43674
+0	Bridge.M11Client.doubled(4) any	after	yes	replayedYes	0	0	0	0	76090	62	45861
+0	Bridge.M11Client.three(3, 1) any	today	yes	replayedYes	0	0	0	1897	229187	39	181409
+0	Bridge.M11Client.three(3, 1) any	after	yes	replayedYes	0	0	0	0	226892	43	173769
+0	Bridge.M11Client.three(3, 1) any	first	yes	byPoint	23599	20246	183	0	0	32	28850
+0	Bridge.M11Client.three(4, 1) any	after	no	byDerivation	30987	2597	462	0	849115	57	32790
+0	Bridge.M11Client.three(4, 1) any	first	no	byDerivation	22838	23042	254	0	0	26	21356
+0	Bridge.M11Client.three(4, 1) any	today	open	replayedOpen	0	0	0	3903	624934	40	542077
+0	Bridge.M11Client.three(100, 40) any	first	yes	byPoint	34307	35730	160	0	0	33	41196
+0	Bridge.M11Client.three(100, 40) any	today	yes	replayedYes	0	0	0	7807	834852	39	731658
+0	Bridge.M11Client.three(100, 40) any	after	yes	replayedYes	0	0	0	0	866003	36	717429
+0	Bridge.M11Client.three(3, 1) 2	today	yes	replayedYes	0	0	0	1944	207728	43	150232
+0	Bridge.M11Client.three(3, 1) 2	after	yes	replayedYes	0	0	0	0	212923	31	172336
+0	Bridge.M11Client.three(3, 1) 2	first	yes	replayedYes	41005	0	0	0	181800	28	154599
+0	Bridge.M10Client.later(0) any	after	yes	replayedYes	0	0	0	0	76549	34	53268
+0	Bridge.M10Client.later(0) any	first	yes	byPoint	21161	17255	86	0	0	31	24488
+0	Bridge.M10Client.later(0) any	today	yes	replayedYes	0	0	0	208	83813	39	56709
+0	Bridge.M12Client.crowded(30) 1	first	yes	replayedYes	47633	0	0	0	670489	37	589211
+0	Bridge.M12Client.crowded(30) 1	today	yes	replayedYes	0	0	0	7619	700060	82	605405
+0	Bridge.M12Client.crowded(30) 1	after	yes	replayedYes	0	0	0	0	734295	34	591649
+0	Bridge.M11Client.three(100, 40) 80	today	yes	replayedYes	0	0	0	8568	847123	32	730230
+0	Bridge.M11Client.three(100, 40) 80	after	yes	replayedYes	0	0	0	0	842529	33	729487
+0	Bridge.M11Client.three(100, 40) 80	first	yes	replayedYes	61555	0	0	0	860222	66	771120
+0	Bridge.M12Client.crowded(30) any	after	yes	replayedYes	0	0	0	0	795139	35	664117
+0	Bridge.M12Client.crowded(30) any	first	yes	byPoint	29548	31207	247	0	0	32	40102
+0	Bridge.M12Client.crowded(30) any	today	yes	replayedYes	0	0	0	7134	763392	33	634400
+0	Bridge.M11Client.three(100, 33) any	first	no	byDerivation	34504	34524	318	0	0	31	35056
+0	Bridge.M11Client.three(100, 33) any	today	open	replayedOpen	0	0	0	8441	877620	44	715969
+0	Bridge.M11Client.three(100, 33) any	after	no	byDerivation	18055	1691	250	0	837065	32	32936
+0	Bridge.M12Client.gap() any	today	open	replayedOpen	0	0	0	195629	2255047	89	2231021
+0	Bridge.M12Client.gap() any	after	no	byDerivation	18710	1853	338	0	2070402	46	18982
+0	Bridge.M12Client.gap() any	first	no	byDerivation	20959	18557	308	0	0	38	21424
+0	Bridge.M12Client.gapSum() any	after	no	replayedNo	0	0	0	0	1698100	57	1378700
+0	Bridge.M12Client.gapSum() any	first	no	byDerivation	18543	14997	388	0	0	35	16945
+0	Bridge.M12Client.gapSum() any	today	no	replayedNo	0	0	0	84989	1600394	34	1312903
+0	Bridge.M13Client.round3H() any	first	no	byDerivation	20429	16945	313	0	0	42	18474
+0	Bridge.M13Client.round3H() any	today	no	replayedNo	0	0	0	95938	2447480	54	1926995
+0	Bridge.M13Client.round3H() any	after	no	replayedNo	0	0	0	0	2290116	53	1843199
+0	Bridge.M13Client.control() any	today	no	replayedNo	0	0	0	1414	238135	35	237968
+0	Bridge.M13Client.control() any	after	no	replayedNo	0	0	0	0	228910	34	230877
+0	Bridge.M13Client.control() any	first	no	byDerivation	22161	18896	992	0	0	27	26817
+0	Bridge.M13Client.halves() any	after	no	byDerivation	23547	1762	694	0	4721700	44	31195
+0	Bridge.M13Client.halves() any	first	no	byDerivation	23195	22922	633	0	0	30	33024
+0	Bridge.M13Client.halves() any	today	open	replayedOpen	0	0	0	95870	4966791	84	4100105
+0	Bridge.M13Client.pinned() 0	first	yes	byPoint	25987	14935	70	0	0	25	17960
+0	Bridge.M13Client.pinned() 0	today	yes	replayedYes	0	0	0	199	69336	29	44816
+0	Bridge.M13Client.pinned() 0	after	yes	replayedYes	0	0	0	0	69907	29	43747
+0	Bridge.M15Client.pinnedCap() 5	today	no	replayedNo	0	0	0	1298	219719	30	192137
+0	Bridge.M15Client.pinnedCap() 5	after	no	replayedNo	0	0	0	0	208783	30	188657
+0	Bridge.M15Client.pinnedCap() 5	first	no	byDerivation	27964	16530	206	0	0	25	25036
+0	Bridge.M15Client.pinnedOff() 1	after	no	byDerivation	10493	772	282	0	2011152	45	27736
+0	Bridge.M15Client.pinnedOff() 1	first	no	byDerivation	25377	15413	261	0	0	28	29123
+0	Bridge.M15Client.pinnedOff() 1	today	open	replayedOpen	0	0	0	22158	2177347	43	1730606
+0	Bridge.M15Client.chased() 1	first	no	byDerivation	25358	12677	232	0	0	28	27214
+0	Bridge.M15Client.chased() 1	today	open	replayedOpen	0	0	0	3498	574192	35	482819
+0	Bridge.M15Client.chased() 1	after	no	byDerivation	7673	657	199	0	566172	85	23439
+0	Bridge.M15Client.pinned2() 1	today	yes	replayedYes	0	0	0	257	69158	28	44718
+0	Bridge.M15Client.pinned2() 1	after	yes	replayedYes	0	0	0	0	80057	50	46371
+0	Bridge.M15Client.pinned2() 1	first	yes	byPoint	24839	15007	173	0	0	29	19188
+0	Bridge.M15Client.pinnedBy(1) 1	after	no	byDerivation	9282	578	275	0	3686155	37	28574
+0	Bridge.M15Client.pinnedBy(1) 1	first	no	byDerivation	30112	21987	333	0	0	38	37970
+0	Bridge.M15Client.pinnedBy(1) 1	today	open	replayedOpen	0	0	0	71136	4633896	60	3991126
+0	Bridge.M15Client.pinnedBy(2) 1	first	yes	byPoint	31155	21064	195	0	0	43	26532
+0	Bridge.M15Client.pinnedBy(2) 1	today	yes	replayedYes	0	0	0	386	89240	49	60820
+0	Bridge.M15Client.pinnedBy(2) 1	after	yes	replayedYes	0	0	0	0	93361	54	65639
+0	Bridge.M15Client.pinnedSum() 1	today	open	replayedOpen	0	0	0	8632	637378	51	708319
+0	Bridge.M15Client.pinnedSum() 1	after	open	replayedOpen	14418	0	0	0	695466	75	629631
+0	Bridge.M15Client.pinnedSum() 1	first	open	replayedOpen	44055	0	0	0	595315	51	628400
+0	Bridge.M13Client.round3H() 5	after	no	replayedNo	0	0	0	0	4860805	44	5176717
+0	Bridge.M13Client.round3H() 5	first	no	replayedNo	67260	0	0	0	5973287	68	4893815
+0	Bridge.M13Client.round3H() 5	today	no	replayedNo	0	0	0	103044	4367640	85	4728349
+0	Bridge.M16Client.rounded() any	first	no	byDerivation	19783	22190	562	0	0	76	29192
+0	Bridge.M16Client.rounded() any	today	open	replayedOpen	0	0	0	75446	4060201	98	3075818
+0	Bridge.M16Client.rounded() any	after	no	byDerivation	15950	1880	591	0	3145901	71	29147
+0	Bridge.M1Client.bounded(2) any	today	yes	replayedYes	0	0	0	173	48365	63	32052
+0	Bridge.M1Client.bounded(2) any	after	yes	replayedYes	0	0	0	0	45259	50	32195
+0	Bridge.M1Client.bounded(2) any	first	yes	byPoint	14909	13883	158	0	0	47	18521
+0	Bridge.M1Client.bounded(2) 4	after	no	replayedNo	0	0	0	0	72268	44	49098
+0	Bridge.M1Client.bounded(2) 4	first	no	byDerivation	27213	15107	287	0	0	49	29067
+0	Bridge.M1Client.bounded(2) 4	today	no	replayedNo	0	0	0	781	75662	52	50909
+0	Bridge.M1Client.bounded(4) any	first	no	byDerivation	21027	16180	333	0	0	41	14381
+0	Bridge.M1Client.bounded(4) any	today	no	replayedNo	0	0	0	437	52973	45	38868
+0	Bridge.M1Client.bounded(4) any	after	no	replayedNo	0	0	0	0	54512	45	38455
+0	Bridge.M1Client.bounded(3) 2	today	no	replayedNo	0	0	0	592	59872	42	43799
+0	Bridge.M1Client.bounded(3) 2	after	no	replayedNo	0	0	0	0	62918	43	42558
+0	Bridge.M1Client.bounded(3) 2	first	no	byDerivation	25573	12970	270	0	0	35	23115
+0	Bridge.M1Client.bounded(3) 4	after	no	replayedNo	0	0	0	0	63762	44	42750
+0	Bridge.M1Client.bounded(3) 4	first	no	byDerivation	26778	15350	313	0	0	45	24840
+0	Bridge.M1Client.bounded(3) 4	today	no	replayedNo	0	0	0	483	64938	43	44323
+0	Bridge.M1Tests.nb(4) 4	first	yes	byPoint	27536	13310	178	0	0	42	21657
+0	Bridge.M1Tests.nb(4) 4	today	yes	replayedYes	0	0	0	249	48706	46	33328
+0	Bridge.M1Tests.nb(4) 4	after	yes	replayedYes	0	0	0	0	45312	47	30112
+0	Bridge.M21Client.priced(2, 3) 3	today	open	replayedOpen	0	0	0	516225	14431551	73	9874911
+0	Bridge.M21Client.priced(2, 3) 3	after	yes	byPoint	8974	633	242	0	10958544	48	25172
+0	Bridge.M21Client.priced(2, 3) 3	first	yes	byPoint	25275	22242	164	0	0	27	25408
+0	Bridge.M25Client.halves(7) 0	after	no	byDerivation	8760	534	674	0	784969	34	31909
+0	Bridge.M25Client.halves(7) 0	first	no	byDerivation	24026	17998	578	0	0	26	31822
+0	Bridge.M25Client.halves(7) 0	today	open	replayedOpen	0	0	0	6332	775887	36	709281
+0	Bridge.M2Client.between(1, 3) 0	first	no	byDerivation	19710	11808	203	0	0	34	17974
+0	Bridge.M2Client.between(1, 3) 0	today	no	replayedNo	0	0	0	364	50093	31	32253
+0	Bridge.M2Client.between(1, 3) 0	after	no	replayedNo	0	0	0	0	49571	47	32547
+0	Bridge.M2Client.between(2, 2) any	today	yes	replayedYes	0	0	0	138	40097	35	26366
+0	Bridge.M2Client.between(2, 2) any	after	yes	replayedYes	0	0	0	0	38522	29	24327
+0	Bridge.M2Client.between(2, 2) any	first	yes	byPoint	11675	11103	101	0	0	35	13625
+0	Bridge.M2Client.between(2, 2) 1	after	no	replayedNo	0	0	0	0	50802	27	33773
+0	Bridge.M2Client.between(2, 2) 1	first	no	byDerivation	19874	11386	217	0	0	27	18045
+0	Bridge.M2Client.between(2, 2) 1	today	no	replayedNo	0	0	0	309	49775	29	32247
+0	Bridge.M2Client.between(2, 2) 3	first	no	byDerivation	19939	11201	196	0	0	28	17927
+0	Bridge.M2Client.between(2, 2) 3	today	no	replayedNo	0	0	0	329	54895	29	34798
+0	Bridge.M2Client.between(2, 2) 3	after	no	replayedNo	0	0	0	0	55282	27	34219
+0	Bridge.M2Client.between'(3, 1) any	today	no	replayedNo	0	0	0	290	49160	29	29426
+0	Bridge.M2Client.between'(3, 1) any	after	no	replayedNo	0	0	0	0	48899	31	29779
+0	Bridge.M2Client.between'(3, 1) any	first	no	byDerivation	13221	12255	199	0	0	28	11141
+0	Bridge.M2Client.between'(1, 3) 4	after	no	replayedNo	0	0	0	0	60573	59	35295
+0	Bridge.M2Client.between'(1, 3) 4	first	no	byDerivation	22312	12275	181	0	0	25	18739
+0	Bridge.M2Client.between'(1, 3) 4	today	no	replayedNo	0	0	0	331	61187	28	35614
+0	Bridge.M2Client.between'(2, 2) 1	first	no	byDerivation	21327	12224	173	0	0	27	17912
+0	Bridge.M2Client.between'(2, 2) 1	today	no	replayedNo	0	0	0	333	53905	26	31957
+0	Bridge.M2Client.between'(2, 2) 1	after	no	replayedNo	0	0	0	0	54311	27	34075
+0	Bridge.M3Client.shifted(0, 3) any	today	yes	replayedYes	0	0	0	138	42526	30	27113
+0	Bridge.M3Client.shifted(0, 3) any	after	yes	replayedYes	0	0	0	0	42563	31	26474
+0	Bridge.M3Client.shifted(0, 3) any	first	yes	byPoint	13686	11301	92	0	0	29	15085
+0	Bridge.M3Client.shifted(0, 3) 0	after	no	replayedNo	0	0	0	0	39124	27	27694
+0	Bridge.M3Client.shifted(0, 3) 0	first	no	byDerivation	20601	12570	165	0	0	32	17375
+0	Bridge.M3Client.shifted(0, 3) 0	today	no	replayedNo	0	0	0	378	39141	26	26788
+0	Bridge.M3Client.shifted(1, 3) any	first	yes	byPoint	13584	11182	85	0	0	28	14639
+0	Bridge.M3Client.shifted(1, 3) any	today	yes	replayedYes	0	0	0	111	40192	29	25444
+0	Bridge.M3Client.shifted(1, 3) any	after	yes	replayedYes	0	0	0	0	40702	27	25104
+0	Bridge.M3Client.shifted(1, 3) 5	today	no	replayedNo	0	0	0	355	54726	25	36152
+0	Bridge.M3Client.shifted(1, 3) 5	after	no	replayedNo	0	0	0	0	56162	26	35942
+0	Bridge.M3Client.shifted(1, 3) 5	first	no	byDerivation	21273	11015	171	0	0	23	19131
+0	Bridge.M3Client.shifted(3, 1) any	after	no	replayedNo	0	0	0	0	45804	30	31145
+0	Bridge.M3Client.shifted(3, 1) any	first	no	byDerivation	13202	11364	174	0	0	24	11133
+0	Bridge.M3Client.shifted(3, 1) any	today	no	replayedNo	0	0	0	368	46737	35	33791
+0	Bridge.M3Client.shifted(2, 2) any	first	yes	byPoint	13178	11140	103	0	0	31	14229
+0	Bridge.M3Client.shifted(2, 2) any	today	yes	replayedYes	0	0	0	165	39704	28	25741
+0	Bridge.M3Client.shifted(2, 2) any	after	yes	replayedYes	0	0	0	0	40753	27	26288
+0	Bridge.M3Client.shifted(3, 1) 2	today	no	replayedNo	0	0	0	325	44593	29	30024
+0	Bridge.M3Client.shifted(3, 1) 2	after	no	replayedNo	0	0	0	0	44724	27	30773
+0	Bridge.M3Client.shifted(3, 1) 2	first	no	byDerivation	21533	11710	201	0	0	26	11501
+0	Bridge.M3Client.shifted'(1, 3) any	after	yes	replayedYes	0	0	0	0	45916	28	26299
+0	Bridge.M3Client.shifted'(1, 3) any	first	yes	byPoint	14508	11981	83	0	0	60	14948
+0	Bridge.M3Client.shifted'(1, 3) any	today	yes	replayedYes	0	0	0	125	46003	31	26377
+0	Bridge.M3Client.shifted'(0, 3) 0	first	no	byDerivation	23310	12502	154	0	0	24	16877
+0	Bridge.M3Client.shifted'(0, 3) 0	today	no	replayedNo	0	0	0	272	42674	27	27388
+0	Bridge.M3Client.shifted'(0, 3) 0	after	no	replayedNo	0	0	0	0	41386	27	27149
+0	Bridge.M3Client.shifted'(1, 3) 5	today	no	replayedNo	0	0	0	336	62007	28	36578
+0	Bridge.M3Client.shifted'(1, 3) 5	after	no	replayedNo	0	0	0	0	63301	27	37621
+0	Bridge.M3Client.shifted'(1, 3) 5	first	no	byDerivation	24528	12588	192	0	0	25	19817
+0	Bridge.M3Client.shifted'(3, 1) any	after	no	replayedNo	0	0	0	0	51039	28	30520
+0	Bridge.M3Client.shifted'(3, 1) any	first	no	byDerivation	15234	12532	173	0	0	25	11304
+0	Bridge.M3Client.shifted'(3, 1) any	today	no	replayedNo	0	0	0	329	50978	27	30691
+0	Bridge.M3Client.shifted(2, 2) 2	first	no	byDerivation	21208	11550	182	0	0	28	18697
+0	Bridge.M3Client.shifted(2, 2) 2	today	no	replayedNo	0	0	0	388	50950	26	33179
+0	Bridge.M3Client.shifted(2, 2) 2	after	no	replayedNo	0	0	0	0	51756	27	33286
+0	Bridge.M3Client.shifted(2, 2) 4	today	no	replayedNo	0	0	0	325	56627	29	36521
+0	Bridge.M3Client.shifted(2, 2) 4	after	no	replayedNo	0	0	0	0	57706	29	36649
+0	Bridge.M3Client.shifted(2, 2) 4	first	no	byDerivation	21341	11469	195	0	0	27	19807
+0	Bridge.M3Client.shifted(0, 3) 5	after	no	replayedNo	0	0	0	0	58114	27	35958
+0	Bridge.M3Client.shifted(0, 3) 5	first	no	byDerivation	21574	11710	236	0	0	26	19332
+0	Bridge.M3Client.shifted(0, 3) 5	today	no	replayedNo	0	0	0	341	56749	26	35971
+0	Bridge.M3Client.shifted(1, 3) 0	first	no	byDerivation	21964	11946	171	0	0	25	18778
+0	Bridge.M3Client.shifted(1, 3) 0	today	no	replayedNo	0	0	0	272	38630	28	26841
+0	Bridge.M3Client.shifted(1, 3) 0	after	no	replayedNo	0	0	0	0	38282	61	26915
+0	Bridge.M3Client.shifted(2, 2) 0	today	no	replayedNo	0	0	0	338	37915	26	26924
+0	Bridge.M3Client.shifted(2, 2) 0	after	no	replayedNo	0	0	0	0	39092	34	27196
+0	Bridge.M3Client.shifted(2, 2) 0	first	no	byDerivation	21136	11929	180	0	0	25	18872
+0	Bridge.M3Client.shifted(2, 2) 5	after	no	replayedNo	0	0	0	0	57674	27	36340
+0	Bridge.M3Client.shifted(2, 2) 5	first	no	byDerivation	21369	11150	190	0	0	27	19298
+0	Bridge.M3Client.shifted(2, 2) 5	today	no	replayedNo	0	0	0	329	58510	28	36195
+0	Bridge.M3Client.shifted(3, 1) 0	first	no	byDerivation	20970	11496	178	0	0	24	11118
+0	Bridge.M3Client.shifted(3, 1) 0	today	no	replayedNo	0	0	0	297	36867	29	25751
+0	Bridge.M3Client.shifted(3, 1) 0	after	no	replayedNo	0	0	0	0	37208	31	25354
+0	Bridge.M3Client.shifted(3, 1) 5	today	no	replayedNo	0	0	0	305	49178	27	32991
+0	Bridge.M3Client.shifted(3, 1) 5	after	no	replayedNo	0	0	0	0	52259	28	35633
+0	Bridge.M3Client.shifted(3, 1) 5	first	no	byDerivation	24789	12764	204	0	0	28	12325
+0	Bridge.M4Client.plusLo(2, 4) any	after	yes	replayedYes	0	0	0	0	51252	30	31943
+0	Bridge.M4Client.plusLo(2, 4) any	first	yes	byPoint	16131	12412	157	0	0	33	18907
+0	Bridge.M4Client.plusLo(2, 4) any	today	yes	replayedYes	0	0	0	152	49203	28	29230
+0	Bridge.M4Client.plusLo(2, 4) 1	first	no	byDerivation	25915	12063	165	0	0	23	21346
+0	Bridge.M4Client.plusLo(2, 4) 1	today	no	replayedNo	0	0	0	294	41507	28	29308
+0	Bridge.M4Client.plusLo(2, 4) 1	after	no	replayedNo	0	0	0	0	42859	29	29701
+0	Bridge.M4Client.plusLo(2, 4) 2	today	no	replayedNo	0	0	0	347	57587	28	37012
+0	Bridge.M4Client.plusLo(2, 4) 2	after	no	replayedNo	0	0	0	0	55978	28	37585
+0	Bridge.M4Client.plusLo(2, 4) 2	first	no	byDerivation	27613	12982	174	0	0	24	23267
+0	Bridge.M4Client.plusLo(2, 4) 7	after	no	replayedNo	0	0	0	0	62641	30	41211
+0	Bridge.M4Client.plusLo(2, 4) 7	first	no	byDerivation	26825	12193	192	0	0	25	23568
+0	Bridge.M4Client.plusLo(2, 4) 7	today	no	replayedNo	0	0	0	375	61889	64	39415
+0	Bridge.M4Client.plusLo(4, 2) any	first	no	byDerivation	17273	11696	206	0	0	27	11486
+0	Bridge.M4Client.plusLo(4, 2) any	today	no	replayedNo	0	0	0	281	48731	28	33753
+0	Bridge.M4Client.plusLo(4, 2) any	after	no	replayedNo	0	0	0	0	47833	29	32147
+0	Bridge.M4Client.plusLo(2, 4) 4	today	yes	replayedYes	0	0	0	112	47398	64	31176
+0	Bridge.M4Client.plusLo(2, 4) 4	after	yes	replayedYes	0	0	0	0	47229	27	31379
+0	Bridge.M4Client.plusLo(2, 4) 4	first	yes	byPoint	26297	11853	99	0	0	27	19731
+0	Bridge.M4Client.plusLo(2, 4) 6	after	yes	replayedYes	0	0	0	0	48344	29	32102
+0	Bridge.M4Client.plusLo(2, 4) 6	first	yes	byPoint	26623	11498	160	0	0	36	19340
+0	Bridge.M4Client.plusLo(2, 4) 6	today	yes	replayedYes	0	0	0	109	46954	27	30096
+0	Bridge.M4Client.plusLo(3, 3) any	first	yes	byPoint	15268	10841	95	0	0	27	17097
+0	Bridge.M4Client.plusLo(3, 3) any	today	yes	replayedYes	0	0	0	119	46150	31	29274
+0	Bridge.M4Client.plusLo(3, 3) any	after	yes	replayedYes	0	0	0	0	45200	26	29803
+0	Bridge.M4Client.plusLo(3, 3) 2	today	no	replayedNo	0	0	0	276	40136	27	28858
+0	Bridge.M4Client.plusLo(3, 3) 2	after	no	replayedNo	0	0	0	0	40872	25	28705
+0	Bridge.M4Client.plusLo(3, 3) 2	first	no	byDerivation	25068	12002	172	0	0	26	22051
+0	Bridge.M4Client.plusLo(3, 3) 5	after	no	replayedNo	0	0	0	0	53213	27	35600
+0	Bridge.M4Client.plusLo(3, 3) 5	first	no	byDerivation	25374	11082	199	0	0	28	21140
+0	Bridge.M4Client.plusLo(3, 3) 5	today	no	replayedNo	0	0	0	332	53266	27	34868
+0	Bridge.M4Client.plusLo(3, 3) 7	first	no	byDerivation	25630	11241	180	0	0	24	22519
+0	Bridge.M4Client.plusLo(3, 3) 7	today	no	replayedNo	0	0	0	376	60058	26	38779
+0	Bridge.M4Client.plusLo(3, 3) 7	after	no	replayedNo	0	0	0	0	61115	31	40456
+0	Bridge.M4Tests.plusLoR(2, 4) 2	today	no	replayedNo	0	0	0	379	61205	27	38484
+0	Bridge.M4Tests.plusLoR(2, 4) 2	after	no	replayedNo	0	0	0	0	62732	29	40363
+0	Bridge.M4Tests.plusLoR(2, 4) 2	first	no	byDerivation	26317	12261	175	0	0	25	21769
+0	Bridge.M4Tests.retLo(2, 4) any	after	yes	replayedYes	0	0	0	0	41194	30	25366
+0	Bridge.M4Tests.retLo(2, 4) any	first	yes	byPoint	12308	12211	131	0	0	31	14311
+0	Bridge.M4Tests.retLo(2, 4) any	today	yes	replayedYes	0	0	0	121	45404	32	26477
+0	Bridge.M4Tests.retLo(2, 4) 3	first	no	byDerivation	22380	12818	184	0	0	32	17963
+0	Bridge.M4Tests.retLo(2, 4) 3	today	no	replayedNo	0	0	0	305	44108	28	30736
+0	Bridge.M4Tests.retLo(2, 4) 3	after	no	replayedNo	0	0	0	0	44654	31	29517
+0	Bridge.M4Tests.retLo(2, 4) 2	today	yes	replayedYes	0	0	0	197	46748	28	28403
+0	Bridge.M4Tests.retLo(2, 4) 2	after	yes	replayedYes	0	0	0	0	46189	29	28497
+0	Bridge.M4Tests.retLo(2, 4) 2	first	yes	byPoint	20844	12347	95	0	0	29	15788
+0	Bridge.M4Tests.maxLo(2, 4) 1	after	open	replayedOpen	6021	0	0	0	152283	44	85010
+0	Bridge.M4Tests.maxLo(2, 4) 1	first	open	replayedOpen	10663	0	0	0	135646	36	83455
+0	Bridge.M4Tests.maxLo(2, 4) 1	today	open	replayedOpen	0	0	0	699	144725	35	86802
+0	Bridge.M5Client.sum2(2) any	first	yes	byPoint	16674	11480	107	0	0	29	18055
+0	Bridge.M5Client.sum2(2) any	today	yes	replayedYes	0	0	0	211	52557	30	29786
+0	Bridge.M5Client.sum2(2) any	after	yes	replayedYes	0	0	0	0	52669	30	29983
+0	Bridge.M5Client.sum2(2) 0	today	no	replayedNo	0	0	0	610	82006	27	49542
+0	Bridge.M5Client.sum2(2) 0	after	no	replayedNo	0	0	0	0	82816	31	49436
+0	Bridge.M5Client.sum2(2) 0	first	no	replayedNo	27330	0	0	0	78393	30	48299
+0	Bridge.M5Client.sum2(2) 3	after	no	replayedNo	0	0	0	0	83805	28	50994
+0	Bridge.M5Client.sum2(2) 3	first	no	replayedNo	27552	0	0	0	79955	26	52106
+0	Bridge.M5Client.sum2(2) 3	today	no	replayedNo	0	0	0	447	85190	28	52529
+0	Bridge.M5Client.sum2(2) 4	first	yes	replayedYes	28078	0	0	0	54679	28	32899
+0	Bridge.M5Client.sum2(2) 4	today	yes	replayedYes	0	0	0	201	62571	29	32188
+0	Bridge.M5Client.sum2(2) 4	after	yes	replayedYes	0	0	0	0	64087	29	36671
+0	Bridge.M5Client.sum2(2) 1	today	no	replayedNo	0	0	0	455	84517	31	50292
+0	Bridge.M5Client.sum2(2) 1	after	no	replayedNo	0	0	0	0	81964	28	51057
+0	Bridge.M5Client.sum2(2) 1	first	no	replayedNo	29329	0	0	0	80111	31	49087
+0	Bridge.M5Client.sum2(2) 2	after	no	replayedNo	0	0	0	0	86874	29	56125
+0	Bridge.M5Client.sum2(2) 2	first	no	replayedNo	29226	0	0	0	82495	31	50771
+0	Bridge.M5Client.sum2(2) 2	today	no	replayedNo	0	0	0	432	86699	33	51512
+0	Bridge.M5Client.sum2(2) 5	first	yes	replayedYes	28858	0	0	0	55182	28	33210
+0	Bridge.M5Client.sum2(2) 5	today	yes	replayedYes	0	0	0	196	62873	28	32588
+0	Bridge.M5Client.sum2(2) 5	after	yes	replayedYes	0	0	0	0	64599	28	33943
+0	Bridge.M5Client.sum2(0) any	today	yes	replayedYes	0	0	0	151	53158	30	28559
+0	Bridge.M5Client.sum2(0) any	after	yes	replayedYes	0	0	0	0	51832	29	28876
+0	Bridge.M5Client.sum2(0) any	first	yes	byPoint	15938	10766	53	0	0	27	17358
+0	Bridge.M5Tests.sum2U(2, 3) any	after	yes	replayedYes	0	0	0	0	73956	31	41688
+0	Bridge.M5Tests.sum2U(2, 3) any	first	yes	byPoint	20070	17229	117	0	0	30	23718
+0	Bridge.M5Tests.sum2U(2, 3) any	today	yes	replayedYes	0	0	0	213	72932	30	41267
+0	Bridge.M5Tests.sum2U(2, 3) 3	first	no	replayedNo	33246	0	0	0	467388	32	390125
+0	Bridge.M5Tests.sum2U(2, 3) 3	today	no	replayedNo	0	0	0	2553	470414	31	370582
+0	Bridge.M5Tests.sum2U(2, 3) 3	after	no	replayedNo	0	0	0	0	480166	28	399907
+0	Bridge.M5Tests.sum2U(2, 3) 7	today	no	replayedNo	0	0	0	2503	478950	31	382529
+0	Bridge.M5Tests.sum2U(2, 3) 7	after	no	replayedNo	0	0	0	0	498677	83	423164
+0	Bridge.M5Tests.sum2U(2, 3) 7	first	no	replayedNo	35889	0	0	0	493991	32	408476
+0	Bridge.M5Tests.sum2U(3, 2) any	after	no	replayedNo	0	0	0	0	89311	28	62214
+0	Bridge.M5Tests.sum2U(3, 2) any	first	no	byDerivation	20387	17462	226	0	0	30	13254
+0	Bridge.M5Tests.sum2U(3, 2) any	today	no	replayedNo	0	0	0	961	90109	29	64147
+0	Bridge.M5Tests.dbl(2) 3	first	no	replayedNo	26432	0	0	0	104928	32	62965
+0	Bridge.M5Tests.dbl(2) 3	today	no	replayedNo	0	0	0	595	115199	33	63356
+0	Bridge.M5Tests.dbl(2) 3	after	no	replayedNo	0	0	0	0	116246	29	61397
+0	Bridge.M5Tests.sumSS(2) 1	today	no	replayedNo	0	0	0	241	44007	28	30545
+0	Bridge.M5Tests.sumSS(2) 1	after	no	replayedNo	0	0	0	0	43674	28	30610
+0	Bridge.M5Tests.sumSS(2) 1	first	no	replayedNo	28129	0	0	0	41250	28	31359
+0	Bridge.M5Tests.sumSS(2) 5	after	no	replayedNo	0	0	0	0	88572	62	58575
+0	Bridge.M5Tests.sumSS(2) 5	first	no	replayedNo	31031	0	0	0	86590	39	57137
+0	Bridge.M5Tests.sumSS(2) 5	today	no	replayedNo	0	0	0	610	92664	30	64620
+0	Bridge.M5Tests.two2(1, 3, 5) any	first	yes	byPoint	17119	18953	168	0	0	41	22371
+0	Bridge.M5Tests.two2(1, 3, 5) any	today	yes	replayedYes	0	0	0	177	58014	44	37719
+0	Bridge.M5Tests.two2(1, 3, 5) any	after	yes	replayedYes	0	0	0	0	58632	43	37012
+0	Bridge.M5Tests.two2(3, 1, 5) any	today	yes	replayedYes	0	0	0	176	56624	77	36866
+0	Bridge.M5Tests.two2(3, 1, 5) any	after	yes	replayedYes	0	0	0	0	59697	44	37118
+0	Bridge.M5Tests.two2(3, 1, 5) any	first	yes	byPoint	16844	18287	134	0	0	39	23057
+0	Bridge.M5Tests.two2(2, 2, 5) any	after	yes	replayedYes	0	0	0	0	58368	135	39008
+0	Bridge.M5Tests.two2(2, 2, 5) any	first	yes	byPoint	16507	18419	201	0	0	46	22293
+0	Bridge.M5Tests.two2(2, 2, 5) any	today	yes	replayedYes	0	0	0	211	58784	43	37923
+0	Bridge.M5Tests.rel2(2) 5	first	yes	replayedYes	34483	0	0	0	67972	41	43697
+0	Bridge.M5Tests.rel2(2) 5	today	yes	replayedYes	0	0	0	248	91723	43	42153
+0	Bridge.M5Tests.rel2(2) 5	after	yes	replayedYes	0	0	0	0	93661	56	43206
+0	Bridge.M6Client.capped(2, 5) 5	today	yes	replayedYes	0	0	0	255	101439	41	50182
+0	Bridge.M6Client.capped(2, 5) 5	after	yes	replayedYes	0	0	0	0	100450	44	52253
+0	Bridge.M6Client.capped(2, 5) 5	first	yes	replayedYes	38281	0	0	0	87985	47	53297
+0	Bridge.M6Client.capped(2, 4) 5	after	no	replayedNo	0	0	0	0	133623	49	78234
+0	Bridge.M6Client.capped(2, 4) 5	first	no	replayedNo	36843	0	0	0	116445	46	74000
+0	Bridge.M6Client.capped(2, 4) 5	today	no	replayedNo	0	0	0	696	128100	43	77829
+0	Bridge.M6Client.capped(2, 4) 4	first	yes	replayedYes	37724	0	0	0	82629	41	49998
+0	Bridge.M6Client.capped(2, 4) 4	today	yes	replayedYes	0	0	0	278	97615	47	51022
+0	Bridge.M6Client.capped(2, 4) 4	after	yes	replayedYes	0	0	0	0	95633	48	49824
+0	Bridge.M6Client.upTo(2) 5	today	yes	replayedYes	0	0	0	258	78290	45	40062
+0	Bridge.M6Client.upTo(2) 5	after	yes	replayedYes	0	0	0	0	76455	46	40608
+0	Bridge.M6Client.upTo(2) 5	first	yes	replayedYes	33100	0	0	0	69023	47	43302
+0	Bridge.M6Client.upTo(2) 3	after	no	replayedNo	0	0	0	0	106292	46	65531
+0	Bridge.M6Client.upTo(2) 3	first	no	replayedNo	32921	0	0	0	103159	50	65129
+0	Bridge.M6Client.upTo(2) 3	today	no	replayedNo	0	0	0	720	101577	55	68108
+0	Bridge.M6Client.downTo(10) 3	first	yes	replayedYes	34682	0	0	0	66664	42	40664
+0	Bridge.M6Client.downTo(10) 3	today	yes	replayedYes	0	0	0	309	81807	43	41672
+0	Bridge.M6Client.downTo(10) 3	after	yes	replayedYes	0	0	0	0	77027	41	43418
+0	Bridge.M6Client.coins(12) 5	today	yes	replayedYes	0	0	0	237	71229	41	40031
+0	Bridge.M6Client.coins(12) 5	after	yes	replayedYes	0	0	0	0	69204	39	40011
+0	Bridge.M6Client.coins(12) 5	first	yes	replayedYes	33718	0	0	0	60236	41	39689
+0	Bridge.M6Client.coins(12) 7	after	no	replayedNo	0	0	0	0	94660	43	62809
+0	Bridge.M6Client.coins(12) 7	first	no	replayedNo	32556	0	0	0	85850	43	61644
+0	Bridge.M6Client.coins(12) 7	today	no	replayedNo	0	0	0	710	94630	44	62117
+0	Bridge.M6Client.parity(10) 3	first	no	replayedNo	35708	0	0	0	103893	46	71888
+0	Bridge.M6Client.parity(10) 3	today	no	replayedNo	0	0	0	688	110722	51	70619
+0	Bridge.M6Client.parity(10) 3	after	no	replayedNo	0	0	0	0	110895	51	71620
+0	Bridge.M5Tests.sum2U(2, 3) 6	today	yes	replayedYes	0	0	0	278	110265	46	56417
+0	Bridge.M5Tests.sum2U(2, 3) 6	after	yes	replayedYes	0	0	0	0	113352	44	56569
+0	Bridge.M5Tests.sum2U(2, 3) 6	first	yes	replayedYes	41231	0	0	0	94119	45	55279
+0	Bridge.M6Tests.twiceOnce(2) 5	after	open	replayedOpen	8580	0	0	0	121210	54	69105
+0	Bridge.M6Tests.twiceOnce(2) 5	first	open	replayedOpen	13213	0	0	0	102476	42	58598
+0	Bridge.M6Tests.twiceOnce(2) 5	today	open	replayedOpen	0	0	0	497	106667	36	62293
+0	Bridge.M7Max.maxF(9, 3) 5	first	yes	replayedYes	15120	0	0	0	187080	34	103481
+0	Bridge.M7Max.maxF(9, 3) 5	today	yes	replayedYes	0	0	0	489	200937	33	103940
+0	Bridge.M7Max.maxF(9, 3) 5	after	yes	replayedYes	0	0	0	0	200591	31	110508
+0	Bridge.M7Max.maxF(3, 9) 5	today	yes	replayedYes	0	0	0	613	290379	37	149137
+0	Bridge.M7Max.maxF(3, 9) 5	after	yes	replayedYes	0	0	0	0	282188	31	146365
+0	Bridge.M7Max.maxF(3, 9) 5	first	yes	replayedYes	16146	0	0	0	282366	36	154553
+0	Bridge.M7Max.maxF(3, 3) 5	after	no	replayedNo	0	0	0	0	370203	32	191568
+0	Bridge.M7Max.maxF(3, 3) 5	first	no	replayedNo	21674	0	0	0	353877	34	201983
+0	Bridge.M7Max.maxF(3, 3) 5	today	no	replayedNo	0	0	0	1714	366217	32	183075
+0	Bridge.M7Max.maxF(3, 3) any	first	yes	replayedYes	14079	0	0	0	89841	37	50475
+0	Bridge.M7Max.maxF(3, 3) any	today	yes	replayedYes	0	0	0	242	97013	30	51415
+0	Bridge.M7Max.maxF(3, 3) any	after	yes	replayedYes	0	0	0	0	114318	72	57746
+0	Bridge.M7Max.exchanged(3, 9) 5	today	no	replayedNo	0	0	0	1895	562847	42	296177
+0	Bridge.M7Max.exchanged(3, 9) 5	after	no	replayedNo	0	0	0	0	612883	42	303834
+0	Bridge.M7Max.exchanged(3, 9) 5	first	no	replayedNo	23936	0	0	0	589190	54	233914
+0	Bridge.M7Max.exchanged(9, 9) 5	after	yes	replayedYes	0	0	0	0	177571	36	92978
+0	Bridge.M7Max.exchanged(9, 9) 5	first	yes	replayedYes	13434	0	0	0	171434	66	95053
+0	Bridge.M7Max.exchanged(9, 9) 5	today	yes	replayedYes	0	0	0	421	180795	30	98944
+0	Bridge.M7Max.oneList(3, 9) 5	first	no	replayedNo	17136	0	0	0	381618	34	210079
+0	Bridge.M7Max.oneList(3, 9) 5	today	no	replayedNo	0	0	0	1207	397533	91	210269
+0	Bridge.M7Max.oneList(3, 9) 5	after	no	replayedNo	0	0	0	0	387766	30	196755
+0	Bridge.M7Max.oneList(9, 9) 5	today	yes	replayedYes	0	0	0	496	216311	33	116913
+0	Bridge.M7Max.oneList(9, 9) 5	after	yes	replayedYes	0	0	0	0	216881	29	113212
+0	Bridge.M7Max.oneList(9, 9) 5	first	yes	replayedYes	17202	0	0	0	206755	64	113636
+0	Bridge.M7Max.twiceChosen(1) 3	after	yes	replayedYes	0	0	0	0	101755	30	59874
+0	Bridge.M7Max.twiceChosen(1) 3	first	yes	replayedYes	7849	0	0	0	101646	32	57348
+0	Bridge.M7Max.twiceChosen(1) 3	today	yes	replayedYes	0	0	0	228	101420	26	56116
+0	Bridge.M7Max.once(1) 3	first	no	replayedNo	8040	0	0	0	103166	27	67504
+0	Bridge.M7Max.once(1) 3	today	no	replayedNo	0	0	0	943	106527	30	66800
+0	Bridge.M7Max.once(1) 3	after	no	replayedNo	0	0	0	0	127730	44	116412
+0	Bridge.M7Client.twice(3, 9) 4	today	no	replayedNo	0	0	0	628	93988	122	69484
+0	Bridge.M7Client.twice(3, 9) 4	after	no	replayedNo	0	0	0	0	93897	41	57527
+0	Bridge.M7Client.twice(3, 9) 4	first	no	replayedNo	30989	0	0	0	95761	39	57634
+0	Bridge.M7Client.twice(0, 9) 5	after	no	replayedNo	0	0	0	0	77416	39	51398
+0	Bridge.M7Client.twice(0, 9) 5	first	no	replayedNo	30730	0	0	0	68299	39	52156
+0	Bridge.M7Client.twice(0, 9) 5	today	no	replayedNo	0	0	0	554	78561	120	52785
+0	Bridge.M7Client.odd(0) 4	first	no	replayedNo	29972	0	0	0	54300	41	44301
+0	Bridge.M7Client.odd(0) 4	today	no	replayedNo	0	0	0	530	89580	41	44092
+0	Bridge.M7Client.odd(0) 4	after	no	replayedNo	0	0	0	0	64630	41	44633
+0	Bridge.M7Client.odd(0) 0	today	no	replayedNo	0	0	0	387	39010	41	33422
+0	Bridge.M7Client.odd(0) 0	after	no	replayedNo	0	0	0	0	45166	61	28620
+0	Bridge.M7Client.odd(0) 0	first	no	replayedNo	33325	0	0	0	36093	89	26897
+0	Bridge.M7Client.twiceBeside(2) 4	after	no	replayedNo	0	0	0	0	151574	44	89882
+0	Bridge.M7Client.twiceBeside(2) 4	first	no	replayedNo	31921	0	0	0	130951	41	89487
+0	Bridge.M7Client.twiceBeside(2) 4	today	no	replayedNo	0	0	0	908	148707	39	85324
+0	Bridge.M7Client.capped(2, 4) any	first	yes	byPoint	21652	18338	188	0	0	42	26750
+0	Bridge.M7Client.capped(2, 4) any	today	yes	replayedYes	0	0	0	299	86623	43	56596
+0	Bridge.M7Client.capped(2, 4) any	after	yes	replayedYes	0	0	0	0	89006	87	58400
+0	Bridge.M7Client.capped(2, 3) any	today	no	replayedNo	0	0	0	674	94717	44	66626
+0	Bridge.M7Client.capped(2, 3) any	after	no	replayedNo	0	0	0	0	96144	49	67404
+0	Bridge.M7Client.capped(2, 3) any	first	no	byDerivation	22088	19512	297	0	0	40	19169
+0	Bridge.M7Client.ordered(3, 1) any	after	yes	replayedYes	0	0	0	0	89679	42	58141
+0	Bridge.M7Client.ordered(3, 1) any	first	yes	byPoint	21767	18332	161	0	0	37	26964
+0	Bridge.M7Client.ordered(3, 1) any	today	yes	replayedYes	0	0	0	281	88995	44	57807
+0	Bridge.M7Client.ordered(1, 3) any	first	yes	byPoint	22051	17852	146	0	0	38	27212
+0	Bridge.M7Client.ordered(1, 3) any	today	yes	replayedYes	0	0	0	319	88909	45	58081
+0	Bridge.M7Client.ordered(1, 3) any	after	yes	replayedYes	0	0	0	0	90355	47	57668
+0	Bridge.M7Client.climb(0) any	today	no	replayedNo	0	0	0	3479	465014	65	427062
+0	Bridge.M7Client.climb(0) any	after	no	replayedNo	0	0	0	0	608942	50	425747
+0	Bridge.M7Client.climb(0) any	first	no	byDerivation	24702	19590	331	0	0	40	14400
+0	Bridge.M7Client.parity(0) any	after	no	replayedNo	0	0	0	0	494589	55	485260
+0	Bridge.M7Client.parity(0) any	first	no	byDerivation	20053	14138	386	0	0	36	18001
+0	Bridge.M7Client.parity(0) any	today	no	replayedNo	0	0	0	3492	546005	49	482988
+0	Bridge.M7Client.together(5) any	first	yes	byPoint	18536	12868	141	0	0	46	20446
+0	Bridge.M7Client.together(5) any	today	yes	replayedYes	0	0	0	523	101583	48	68155
+0	Bridge.M7Client.together(5) any	after	yes	replayedYes	0	0	0	0	104264	44	71430
+0	Bridge.M7Client.together(0) any	today	yes	replayedYes	0	0	0	234	62149	43	42196
+0	Bridge.M7Client.together(0) any	after	yes	replayedYes	0	0	0	0	61400	56	41734
+0	Bridge.M7Client.together(0) any	first	yes	byPoint	18735	10912	82	0	0	42	19269
+0	Bridge.M7Client.twice(0, 9) 4	after	yes	replayedYes	0	0	0	0	65390	82	40663
+0	Bridge.M7Client.twice(0, 9) 4	first	yes	replayedYes	30508	0	0	0	55888	42	40066
+0	Bridge.M7Client.twice(0, 9) 4	today	yes	replayedYes	0	0	0	189	67828	44	41963
+0	Bridge.M7Client.odd(0) 5	first	yes	replayedYes	27073	0	0	0	47343	48	34786
+0	Bridge.M7Client.odd(0) 5	today	yes	replayedYes	0	0	0	189	57953	43	35457
+0	Bridge.M7Client.odd(0) 5	after	yes	replayedYes	0	0	0	0	54552	46	36854
+0	Bridge.M7Client.twiceBeside(1) 4	today	yes	replayedYes	0	0	0	302	88216	50	52567
+0	Bridge.M7Client.twiceBeside(1) 4	after	yes	replayedYes	0	0	0	0	92627	58	52320
+0	Bridge.M7Client.twiceBeside(1) 4	first	yes	replayedYes	31582	0	0	0	72938	48	52503
+0	Bridge.M7Client.twiceBeside(2) 7	after	no	replayedNo	0	0	0	0	146571	48	86930
+0	Bridge.M7Client.twiceBeside(2) 7	first	no	replayedNo	33496	0	0	0	130701	47	82110
+0	Bridge.M7Client.twiceBeside(2) 7	today	no	replayedNo	0	0	0	808	153269	47	86840
+0	Bridge.M8Client.sides(3, 2) any	first	no	replayedNo	12691	0	0	0	767440	58	676189
+0	Bridge.M8Client.sides(3, 2) any	today	no	replayedNo	0	0	0	3777	720901	53	638622
+0	Bridge.M8Client.sides(3, 2) any	after	no	replayedNo	0	0	0	0	732092	51	623224
+0	Bridge.M8Client.sides(2, 3) any	today	yes	replayedYes	0	0	0	312	127855	95	57991
+0	Bridge.M8Client.sides(2, 3) any	after	yes	replayedYes	0	0	0	0	104408	46	60696
+0	Bridge.M8Client.sides(2, 3) any	first	yes	replayedYes	12332	0	0	0	97424	55	57224
+0	Bridge.M8Client.unreadSide(3, 2) any	after	no	replayedNo	0	0	0	0	180336	74	114942
+0	Bridge.M8Client.unreadSide(3, 2) any	first	no	replayedNo	13746	0	0	0	176120	44	111806
+0	Bridge.M8Client.unreadSide(3, 2) any	today	no	replayedNo	0	0	0	951	173925	49	110923
+0	Bridge.M8Client.sidesBare(3, 2) any	first	open	replayedOpen	13637	0	0	0	439274	52	361431
+0	Bridge.M8Client.sidesBare(3, 2) any	today	open	replayedOpen	0	0	0	2520	430592	49	362552
+0	Bridge.M8Client.sidesBare(3, 2) any	after	open	replayedOpen	9198	0	0	0	432721	50	347179
+0	Bridge.M8Client.level(2) any	today	yes	replayedYes	0	0	0	282	82362	42	54408
+0	Bridge.M8Client.level(2) any	after	yes	replayedYes	0	0	0	0	79828	47	54266
+0	Bridge.M8Client.level(2) any	first	yes	byPoint	22202	16680	161	0	0	39	24045
+0	Bridge.M8Client.chain(3, 5) any	after	yes	replayedYes	0	0	0	0	124856	44	94133
+0	Bridge.M8Client.chain(3, 5) any	first	yes	byPoint	23786	31014	225	0	0	42	37009
+0	Bridge.M8Client.chain(3, 5) any	today	yes	replayedYes	0	0	0	346	126931	41	88262
+0	Bridge.M8Client.chain(5, 3) any	first	no	byDerivation	22683	28825	412	0	0	49	31806
+0	Bridge.M8Client.chain(5, 3) any	today	no	replayedNo	0	0	0	1024	133401	42	114385
+0	Bridge.M8Client.chain(5, 3) any	after	no	replayedNo	0	0	0	0	135764	43	110646
+0	Bridge.M8Client.tail() any	today	no	replayedNo	0	0	0	5006	608586	47	602934
+0	Bridge.M8Client.tail() any	after	no	replayedNo	0	0	0	0	647111	43	617440
+0	Bridge.M8Client.tail() any	first	no	byDerivation	19068	22428	319	0	0	43	20058
+0	Bridge.M8Client.shared(2, 1) any	after	yes	replayedYes	0	0	0	0	133842	48	95556
+0	Bridge.M8Client.shared(2, 1) any	first	yes	byPoint	21840	18652	175	0	0	42	29416
+0	Bridge.M8Client.shared(2, 1) any	today	yes	replayedYes	0	0	0	675	132503	45	93646
+0	Bridge.M8Client.sharedTwice(3, 2) any	first	yes	byPoint	27034	26652	189	0	0	37	34220
+0	Bridge.M8Client.sharedTwice(3, 2) any	today	yes	replayedYes	0	0	0	629	178925	54	131370
+0	Bridge.M8Client.sharedTwice(3, 2) any	after	yes	replayedYes	0	0	0	0	181336	64	134652
+0	Bridge.M8Client.shared(5, 1) any	today	no	replayedNo	0	0	0	1283	147353	49	113400
+0	Bridge.M8Client.shared(5, 1) any	after	no	replayedNo	0	0	0	0	145616	43	113680
+0	Bridge.M8Client.shared(5, 1) any	first	no	byDerivation	23476	21837	297	0	0	50	21082
+0	Bridge.M8Client.shared(100, 10) any	after	no	byDerivation	18970	1723	273	0	322210	40	30844
+0	Bridge.M8Client.shared(100, 10) any	first	no	byDerivation	33752	32526	363	0	0	44	32472
+0	Bridge.M8Client.shared(100, 10) any	today	open	replayedOpen	0	0	0	4368	312328	66	280045
+0	Bridge.M8Client.threeUp(1) any	first	yes	byPoint	19463	13579	151	0	0	42	23790
+0	Bridge.M8Client.threeUp(1) any	today	yes	replayedYes	0	0	0	1712	119733	117	88032
+0	Bridge.M8Client.threeUp(1) any	after	yes	replayedYes	0	0	0	0	123298	44	86930
+0	Bridge.M8Client.sides(3, 2) 1	today	no	replayedNo	0	0	0	1808	539400	45	393288
+0	Bridge.M8Client.sides(3, 2) 1	after	no	replayedNo	0	0	0	0	526133	52	394372
+0	Bridge.M8Client.sides(3, 2) 1	first	no	replayedNo	10973	0	0	0	518513	48	401344
+0	Bridge.M8Client.readTwice(4) any	after	no	replayedNo	0	0	0	0	142101	42	90801
+0	Bridge.M8Client.readTwice(4) any	first	no	replayedNo	10407	0	0	0	137898	41	88215
+0	Bridge.M8Client.readTwice(4) any	today	no	replayedNo	0	0	0	990	138432	45	94210
+0	Bridge.M7Client.climb(0) 3	first	no	replayedNo	34250	0	0	0	445082	42	398553
+0	Bridge.M7Client.climb(0) 3	today	no	replayedNo	0	0	0	1737	434200	76	399026
+0	Bridge.M7Client.climb(0) 3	after	no	replayedNo	0	0	0	0	434034	45	398011
+0	Bridge.M8Client.shared(100, 90) any	today	yes	replayedYes	0	0	0	1060	173414	45	124645
+0	Bridge.M8Client.shared(100, 90) any	after	yes	replayedYes	0	0	0	0	174885	48	124591
+0	Bridge.M8Client.shared(100, 90) any	first	yes	byPoint	35866	36011	209	0	0	42	40841
+0	Bridge.M9Client.part(5, 1, 1) any	after	no	replayedNo	0	0	0	0	150171	43	112911
+0	Bridge.M9Client.part(5, 1, 1) any	first	no	byDerivation	22553	20932	283	0	0	39	21347
+0	Bridge.M9Client.part(5, 1, 1) any	today	no	replayedNo	0	0	0	1326	150405	40	125590
+0	Bridge.M9Client.part(5, 1, 4) any	first	yes	byPoint	24342	22578	210	0	0	59	30920
+0	Bridge.M9Client.part(5, 1, 4) any	today	yes	replayedYes	0	0	0	538	158707	47	105751
+0	Bridge.M9Client.part(5, 1, 4) any	after	yes	replayedYes	0	0	0	0	152689	45	104806
+0	Bridge.M9Client.nested(2, 1) any	today	no	replayedNo	0	0	0	1988	277831	46	297251
+0	Bridge.M9Client.nested(2, 1) any	after	no	replayedNo	0	0	0	0	299158	55	299400
+0	Bridge.M9Client.nested(2, 1) any	first	no	byDerivation	27992	29278	424	0	0	111	35273
+0	Bridge.M9Client.nested(2, 2) any	after	yes	replayedYes	0	0	0	0	208772	46	158538
+0	Bridge.M9Client.nested(2, 2) any	first	yes	byPoint	28930	30890	246	0	0	58	40869
+0	Bridge.M9Client.nested(2, 2) any	today	yes	replayedYes	0	0	0	682	223730	59	146741
+0	Bridge.M9Client.evens(1) any	first	no	byDerivation	19747	13898	575	0	0	43	17715
+0	Bridge.M9Client.evens(1) any	today	no	replayedNo	0	0	0	1330	197845	42	131552
+0	Bridge.M9Client.evens(1) any	after	no	replayedNo	0	0	0	0	161874	44	142677
+0	Bridge.M9Client.nested(13, 12) any	today	open	replayedOpen	0	0	0	21443	909821	49	754384
+0	Bridge.M9Client.nested(13, 12) any	after	no	byDerivation	21578	2110	377	0	780641	47	29482
+0	Bridge.M9Client.nested(13, 12) any	first	no	byDerivation	26495	29724	351	0	0	39	31034
+0	Bridge.M9Client.part(64, 1, 1) any	after	no	byDerivation	17327	1831	276	0	291217	79	25237
+0	Bridge.M9Client.part(64, 1, 1) any	first	no	byDerivation	28050	27979	282	0	0	38	28204
+0	Bridge.M9Client.part(64, 1, 1) any	today	open	replayedOpen	0	0	0	4517	280046	44	269781
+0	Bridge.M9Client.upTo() any	first	yes	byPoint	10936	7690	95	0	0	44	11396
+0	Bridge.M9Client.upTo() any	today	yes	replayedYes	0	0	0	184	31827	41	20371
+0	Bridge.M9Client.upTo() any	after	yes	replayedYes	0	0	0	0	30641	36	21224
+0	Bridge.M9Client.under(5, 9) any	today	yes	replayedYes	0	0	0	596	154915	45	111993
+0	Bridge.M9Client.under(5, 9) any	after	yes	replayedYes	0	0	0	0	150934	47	108321
+0	Bridge.M9Client.under(5, 9) any	first	yes	byPoint	23045	23853	335	0	0	54	29449
+0	Bridge.M9Client.underOr(5, 7) 2	after	no	replayedNo	0	0	0	0	414247	45	286971
+0	Bridge.M9Client.underOr(5, 7) 2	first	no	replayedNo	12692	0	0	0	420849	44	298317
+0	Bridge.M9Client.underOr(5, 7) 2	today	no	replayedNo	0	0	0	1764	408152	42	294091
+0	Bridge.M9Client.underOr(5, 2) 2	first	yes	replayedYes	12694	0	0	0	284455	40	181276
+0	Bridge.M9Client.underOr(5, 2) 2	today	yes	replayedYes	0	0	0	764	285969	58	192748
+0	Bridge.M9Client.underOr(5, 2) 2	after	yes	replayedYes	0	0	0	0	292076	42	187044
+0	Bridge.M9Client.underOr(5, 7) 3	today	yes	replayedYes	0	0	0	709	244693	39	156170
+0	Bridge.M9Client.underOr(5, 7) 3	after	yes	replayedYes	0	0	0	0	239793	39	147547
+0	Bridge.M9Client.underOr(5, 7) 3	first	yes	replayedYes	12470	0	0	0	233625	41	142957
+0	Bridge.M11Client.odd() any	after	no	byDerivation	14546	1737	470	0	1572002	42	16411
+0	Bridge.M11Client.odd() any	first	no	byDerivation	17296	12433	414	0	0	37	16393
+0	Bridge.M11Client.odd() any	today	open	replayedOpen	0	0	0	46371	1565855	51	1440715
+0	Bridge.M9Client.partBare(5, 1, 1) any	first	no	byDerivation	22581	21033	335	0	0	42	21232
+0	Bridge.M9Client.partBare(5, 1, 1) any	today	open	replayedOpen	0	0	0	656	121634	47	95336
+0	Bridge.M9Client.partBare(5, 1, 1) any	after	no	byDerivation	17904	1642	265	0	118203	37	19088
+0	Bridge.M9Client.evens(6) any	today	no	replayedNo	0	0	0	1517	157320	111	132940
+0	Bridge.M9Client.evens(6) any	after	no	replayedNo	0	0	0	0	154888	47	129830
+0	Bridge.M9Client.evens(6) any	first	no	byDerivation	18172	13220	538	0	0	44	16495
+0	Bridge.M9Client.chase() any	after	no	replayedNo	0	0	0	0	881240	49	944027
+0	Bridge.M9Client.chase() any	first	no	byDerivation	21581	18838	365	0	0	51	21563
+0	Bridge.M9Client.chase() any	today	no	replayedNo	0	0	0	6167	861537	41	924964
+0	Bridge.M9Client.under(5, 9) 2	first	no	byDerivation	33735	25787	337	0	0	36	35438
+0	Bridge.M9Client.under(5, 9) 2	today	no	replayedNo	0	0	0	1400	206496	56	169245
+0	Bridge.M9Client.under(5, 9) 2	after	no	replayedNo	0	0	0	0	198702	44	160059
+0	Bridge.M9Client.under(5, 9) 3	today	yes	replayedYes	0	0	0	557	136763	40	94671
+0	Bridge.M9Client.under(5, 9) 3	after	yes	replayedYes	0	0	0	0	136052	39	100449
+0	Bridge.M9Client.under(5, 9) 3	first	yes	byPoint	33528	25045	253	0	0	39	30887
+0	Bridge.M9Client.upTo() 2	after	no	replayedNo	0	0	0	0	45405	40	29837
+0	Bridge.M9Client.upTo() 2	first	no	byDerivation	19356	7641	257	0	0	32	18000
+0	Bridge.M9Client.upTo() 2	today	no	replayedNo	0	0	0	490	42826	40	30700
+0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	first	no	replayedNo	5042	0	0	0	29739	34	15923
+0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	no	replayedNo	0	0	0	259	23764	30	15413
+0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	after	no	replayedNo	0	0	0	0	23633	29	15657
+0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	184	23638	34	18591
+0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	after	open	replayedOpen	2175	0	0	0	24874	37	16355
+0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	first	open	replayedOpen	4473	0	0	0	24474	101	17229
+0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	after	open	replayedOpen	64	0	0	0	1374	28	807
+0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	first	open	replayedOpen	714	0	0	0	442	24	781
+0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	open	replayedOpen	0	0	0	36	1075	23	745
+0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	first	open	replayedOpen	3971	0	0	0	61969	30	14737
+0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	open	replayedOpen	0	0	0	313	25508	52	16861
+0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	after	open	replayedOpen	2087	0	0	0	23175	36	14239
+0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	166	22211	32	14480
+0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	after	open	replayedOpen	1908	0	0	0	21347	33	14423
+0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	first	open	replayedOpen	4073	0	0	0	19833	30	14438
+0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	after	open	replayedOpen	1900	0	0	0	21718	33	14448
+0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	first	open	replayedOpen	4608	0	0	0	20164	34	14993
+0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	409	22208	32	14797
+0	Bridge.M1Client.bounded(⊥) any	first	open	replayedOpen	812	0	0	0	483	29	717
+0	Bridge.M1Client.bounded(⊥) any	today	open	replayedOpen	0	0	0	9	1025	29	700
+0	Bridge.M1Client.bounded(⊥) any	after	open	replayedOpen	60	0	0	0	940	22	652
+0	Bridge.M1Client.bounded(⊥) 0	today	open	replayedOpen	0	0	0	16	921	21	651
+0	Bridge.M1Client.bounded(⊥) 0	after	open	replayedOpen	70	0	0	0	899	20	579
+0	Bridge.M1Client.bounded(⊥) 0	first	open	replayedOpen	532	0	0	0	478	21	569
+0	Bridge.M1Client.bounded(4) 4	after	no	replayedNo	0	0	0	0	43717	31	29853
+0	Bridge.M1Client.bounded(4) 4	first	no	byDerivation	21186	11172	199	0	0	25	11301
+0	Bridge.M1Client.bounded(4) 4	today	no	replayedNo	0	0	0	408	45234	30	30200
+0	Bridge.R4Tests.twoPub(3, 1) any	first	no	byDerivation	10328	9073	149	0	0	29	7813
+0	Bridge.R4Tests.twoPub(3, 1) any	today	no	replayedNo	0	0	0	305	28547	30	18436
+0	Bridge.R4Tests.twoPub(3, 1) any	after	no	replayedNo	0	0	0	0	28257	33	18307
+0	Bridge.R4Tests.twoPub(1, 3) 2	today	open	replayedOpen	0	0	0	246	31732	34	19147
+0	Bridge.R4Tests.twoPub(1, 3) 2	after	no	byDerivation	10923	6321	140	0	30007	25	12279
+0	Bridge.R4Tests.twoPub(1, 3) 2	first	no	byDerivation	15625	8709	137	0	0	27	12529
+0	Bridge.R4Tests.mutLo(1, 3) 2	after	no	replayedNo	0	0	0	0	42955	27	28820
+0	Bridge.R4Tests.mutLo(1, 3) 2	first	no	byDerivation	20548	12155	178	0	0	28	17239
+0	Bridge.R4Tests.mutLo(1, 3) 2	today	no	replayedNo	0	0	0	301	45975	33	30687
+0	Bridge.R4Tests.mutLo(3, 1) 3	first	no	byDerivation	20706	11704	211	0	0	28	11550
+0	Bridge.R4Tests.mutLo(3, 1) 3	today	no	replayedNo	0	0	0	298	50347	28	33242
+0	Bridge.R4Tests.mutLo(3, 1) 3	after	no	replayedNo	0	0	0	0	52947	30	33697
+0	Bridge.R4Tests.mutLo(3, 1) 2	today	no	replayedNo	0	0	0	300	41528	32	26836
+0	Bridge.R4Tests.mutLo(3, 1) 2	after	no	replayedNo	0	0	0	0	41236	31	26371
+0	Bridge.R4Tests.mutLo(3, 1) 2	first	no	byDerivation	20893	11987	186	0	0	26	12026
+0	Bridge.R4Tests.mutLo(1, 3) 1	after	yes	replayedYes	0	0	0	0	45832	29	28004
+0	Bridge.R4Tests.mutLo(1, 3) 1	first	yes	byPoint	20872	12970	96	0	0	27	16060
+0	Bridge.R4Tests.mutLo(1, 3) 1	today	yes	replayedYes	0	0	0	122	48293	29	28260
+0	Bridge.M19Client.equation() any	first	no	byDerivation	14799	13970	288	0	0	37	16005
+0	Bridge.M19Client.equation() any	today	no	replayedNo	0	0	0	4089	525437	37	446988
+0	Bridge.M19Client.equation() any	after	no	replayedNo	0	0	0	0	508510	36	437254
+0	Bridge.M19Client.raised() any	today	no	replayedNo	0	0	0	327	38746	31	25498
+0	Bridge.M19Client.raised() any	after	no	replayedNo	0	0	0	0	37804	30	25562
+0	Bridge.M19Client.raised() any	first	no	byDerivation	11172	7871	176	0	0	25	8860
+0	Bridge.M19Client.summed() any	after	no	replayedNo	0	0	0	0	42472	27	27970
+0	Bridge.M19Client.summed() any	first	no	byDerivation	10805	7768	162	0	0	24	8697
+0	Bridge.M19Client.summed() any	today	no	replayedNo	0	0	0	408	42530	29	28308
+0	Bridge.M19Client.raised() 0	first	no	byDerivation	18329	8419	244	0	0	31	8830
+0	Bridge.M19Client.raised() 0	today	no	replayedNo	0	0	0	286	35857	32	25515
+0	Bridge.M19Client.raised() 0	after	no	replayedNo	0	0	0	0	37119	30	24844
+1	Bridge.M2Client.between(3, 1) any	after	no	replayedNo	0	0	0	0	44515	289	30186
+1	Bridge.M2Client.between(3, 1) any	first	no	byDerivation	11584	11237	823	0	0	25	10924
+1	Bridge.M2Client.between(3, 1) any	today	no	replayedNo	0	0	0	935	42031	28	31137
+1	Bridge.M2Client.between(3, 1) 2	first	no	byDerivation	20206	11257	250	0	0	35	12122
+1	Bridge.M2Client.between(3, 1) 2	today	no	replayedNo	0	0	0	432	43040	25	28631
+1	Bridge.M2Client.between(3, 1) 2	after	no	replayedNo	0	0	0	0	42562	27	27829
+1	Bridge.M2Client.between(1, 3) 4	today	no	replayedNo	0	0	0	350	58896	61	35731
+1	Bridge.M2Client.between(1, 3) 4	after	no	replayedNo	0	0	0	0	58235	28	36049
+1	Bridge.M2Client.between(1, 3) 4	first	no	byDerivation	20755	11548	212	0	0	27	17940
+1	Bridge.M2Client.between(1, 3) any	after	yes	replayedYes	0	0	0	0	38162	28	25248
+1	Bridge.M2Client.between(1, 3) any	first	yes	byPoint	12408	11917	271	0	0	29	14250
+1	Bridge.M2Client.between(1, 3) any	today	yes	replayedYes	0	0	0	149	39065	28	23897
+1	Bridge.A4Tests.par2(3) any	first	no	byDerivation	11324	8228	461	0	0	27	11185
+1	Bridge.A4Tests.par2(3) any	today	no	replayedNo	0	0	0	2990	302247	31	253363
+1	Bridge.A4Tests.par2(3) any	after	no	replayedNo	0	0	0	0	299624	29	251001
+1	Bridge.A4Tests.par2(3) 3	today	no	replayedNo	0	0	0	1184	254086	30	213237
+1	Bridge.A4Tests.par2(3) 3	after	no	replayedNo	0	0	0	0	262155	29	199291
+1	Bridge.A4Tests.par2(3) 3	first	no	byDerivation	19446	9049	317	0	0	27	10732
+1	Bridge.A4Tests.cs(0) any	after	no	replayedNo	0	0	0	0	57412	32	40950
+1	Bridge.A4Tests.cs(0) any	first	no	replayedNo	8229	0	0	0	54957	35	41727
+1	Bridge.A4Tests.cs(0) any	today	no	replayedNo	0	0	0	486	61282	33	41748
+1	Bridge.A4Tests.cs(1) any	first	open	replayedOpen	8688	0	0	0	43174	33	31953
+1	Bridge.A4Tests.cs(1) any	today	open	replayedOpen	0	0	0	364	45348	32	31516
+1	Bridge.A4Tests.cs(1) any	after	open	replayedOpen	5622	0	0	0	45412	37	30927
+1	Bridge.A4Tests.three(0) any	today	open	replayedOpen	0	0	0	1283	243645	39	200022
+1	Bridge.A4Tests.three(0) any	after	no	byDerivation	12783	1820	214	0	244638	120	12807
+1	Bridge.A4Tests.three(0) any	first	no	byDerivation	14643	12542	192	0	0	27	13043
+1	Bridge.A4Tests.threeH(0) any	after	no	replayedNo	0	0	0	0	87442	35	55244
+1	Bridge.A4Tests.threeH(0) any	first	no	byDerivation	14702	11985	244	0	0	32	13520
+1	Bridge.A4Tests.threeH(0) any	today	no	replayedNo	0	0	0	1220	83147	32	53596
+1	Bridge.A4Tests.twoRows(0) any	first	no	byDerivation	12255	9950	230	0	0	26	11905
+1	Bridge.A4Tests.twoRows(0) any	today	no	replayedNo	0	0	0	4876	326729	31	281105
+1	Bridge.A4Tests.twoRows(0) any	after	no	replayedNo	0	0	0	0	324760	29	261525
+1	Bridge.A5Tests.threeRows(0) any	today	open	replayedOpen	0	0	0	1433	238527	35	199077
+1	Bridge.A5Tests.threeRows(0) any	after	no	byDerivation	13078	1501	198	0	243507	29	12624
+1	Bridge.A5Tests.threeRows(0) any	first	no	byDerivation	14464	12224	208	0	0	28	13818
+1	Bridge.A5Tests.twoSat(0) any	after	yes	replayedYes	0	0	0	0	56459	34	34882
+1	Bridge.A5Tests.twoSat(0) any	first	yes	byPoint	12136	10155	116	0	0	31	14729
+1	Bridge.A5Tests.twoSat(0) any	today	yes	replayedYes	0	0	0	208	54081	30	34409
+1	Bridge.A5Tests.cutFull(0) any	first	no	byDerivation	12250	10135	190	0	0	27	11691
+1	Bridge.A5Tests.cutFull(0) any	today	no	replayedNo	0	0	0	4694	324171	30	281141
+1	Bridge.A5Tests.cutFull(0) any	after	no	replayedNo	0	0	0	0	324415	31	273302
+1	Bridge.A5Tests.cutLess(0) any	today	open	replayedOpen	0	0	0	4854	293310	33	238180
+1	Bridge.A5Tests.cutLess(0) any	after	no	byDerivation	11038	1373	174	0	289282	28	10847
+1	Bridge.A5Tests.cutLess(0) any	first	no	byDerivation	12417	10127	187	0	0	26	11589
+1	Bridge.A5Tests.badHint(0) any	after	no	byDerivation	12392	1422	195	0	246653	25	12099
+1	Bridge.A5Tests.badHint(0) any	first	no	byDerivation	13825	11039	195	0	0	24	12405
+1	Bridge.A5Tests.badHint(0) any	today	open	replayedOpen	0	0	0	1179	241109	33	188858
+1	Bridge.M13Client.round3() any	first	no	byDerivation	19030	16733	201	0	0	26	17627
+1	Bridge.M13Client.round3() any	today	open	replayedOpen	0	0	0	196276	2586566	39	2336782
+1	Bridge.M13Client.round3() any	after	no	byDerivation	22626	2366	443	0	3237938	65	22854
+1	Bridge.M13Client.pinned() 1	today	open	replayedOpen	0	0	0	75185	4643368	59	4289384
+1	Bridge.M13Client.pinned() 1	after	no	byDerivation	12080	742	342	0	4435213	39	35935
+1	Bridge.M13Client.pinned() 1	first	no	byDerivation	31058	18961	327	0	0	39	37196
+1	Bridge.M9Client.part(64, 100, 100) any	after	yes	replayedYes	0	0	0	0	182514	55	127527
+1	Bridge.M9Client.part(64, 100, 100) any	first	yes	byPoint	35523	45607	220	0	0	51	48844
+1	Bridge.M9Client.part(64, 100, 100) any	today	yes	replayedYes	0	0	0	1173	186746	49	129574
+1	Bridge.M9Client.part(100, 10, 200) any	first	yes	byPoint	49980	53336	220	0	0	51	60674
+1	Bridge.M9Client.part(100, 10, 200) any	today	yes	replayedYes	0	0	0	1152	209196	49	151034
+1	Bridge.M9Client.part(100, 10, 200) any	after	yes	replayedYes	0	0	0	0	206879	58	161907
+1	Bridge.M9Client.part(100, 200, 10) any	today	yes	replayedYes	0	0	0	1337	207309	49	152416
+1	Bridge.M9Client.part(100, 200, 10) any	after	yes	replayedYes	0	0	0	0	207221	48	161176
+1	Bridge.M9Client.part(100, 200, 10) any	first	yes	byPoint	50253	56227	249	0	0	52	62631
+1	Bridge.M9Client.part(100, 60, 60) any	after	yes	replayedYes	0	0	0	0	249117	51	185226
+1	Bridge.M9Client.part(100, 60, 60) any	first	yes	byPoint	34304	36231	179	0	0	41	43537
+1	Bridge.M9Client.part(100, 60, 60) any	today	yes	replayedYes	0	0	0	1259	241972	51	189543
+1	Bridge.M9Client.part(1000, 499, 499) any	first	no	byDerivation	146074	172796	325	0	0	44	176587
+1	Bridge.M9Client.part(1000, 499, 499) any	today	open	replayedOpen	0	0	0	10486	1032932	128	685261
+1	Bridge.M9Client.part(1000, 499, 499) any	after	no	byDerivation	20389	1886	332	0	594514	42	183362
+1	Bridge.M9Client.part(100, 10, 10) any	today	open	replayedOpen	0	0	0	4504	316626	54	285574
+1	Bridge.M9Client.part(100, 10, 10) any	after	no	byDerivation	17128	1897	292	0	322481	41	33756
+1	Bridge.M9Client.part(100, 10, 10) any	first	no	byDerivation	33773	36245	328	0	0	44	36763
+1	Bridge.M10Client.grow() any	after	no	replayedNo	0	0	0	0	412967	53	417178
+1	Bridge.M10Client.grow() any	first	no	byDerivation	20476	13628	386	0	0	40	15810
+1	Bridge.M10Client.grow() any	today	no	replayedNo	0	0	0	3406	372576	41	303351
+1	Bridge.M10Client.later(1) any	first	no	byDerivation	20430	16996	224	0	0	30	18922
+1	Bridge.M10Client.later(1) any	today	no	replayedNo	0	0	0	4394	562331	39	486426
+1	Bridge.M10Client.later(1) any	after	no	replayedNo	0	0	0	0	561142	40	490849
+1	Bridge.M9Client.under(100, 200) 60	today	yes	replayedYes	0	0	0	1358	317665	40	243984
+1	Bridge.M9Client.under(100, 200) 60	after	yes	replayedYes	0	0	0	0	320930	35	244981
+1	Bridge.M9Client.under(100, 200) 60	first	yes	byPoint	60128	42124	230	0	0	33	69340
+1	Bridge.M9Client.under(100, 200) 49	after	no	byDerivation	11145	735	335	0	1092642	40	49996
+1	Bridge.M9Client.under(100, 200) 49	first	no	byDerivation	62593	47971	354	0	0	34	49683
+1	Bridge.M9Client.under(100, 200) 49	today	open	replayedOpen	0	0	0	9991	1114881	81	964791
+1	Bridge.M11Client.doubled(5) any	first	no	byDerivation	19140	21783	295	0	0	39	17329
+1	Bridge.M11Client.doubled(5) any	today	no	replayedNo	0	0	0	2820	426686	48	276636
+1	Bridge.M11Client.doubled(5) any	after	no	replayedNo	0	0	0	0	337046	37	283037
+1	Bridge.M11Client.doubled(4) any	today	yes	replayedYes	0	0	0	198	67248	37	43891
+1	Bridge.M11Client.doubled(4) any	after	yes	replayedYes	0	0	0	0	66002	31	46174
+1	Bridge.M11Client.doubled(4) any	first	yes	byPoint	18210	16034	115	0	0	32	19575
+1	Bridge.M11Client.three(3, 1) any	after	yes	replayedYes	0	0	0	0	235736	36	187699
+1	Bridge.M11Client.three(3, 1) any	first	yes	byPoint	22250	20794	149	0	0	34	27826
+1	Bridge.M11Client.three(3, 1) any	today	yes	replayedYes	0	0	0	1746	227883	39	171664
+1	Bridge.M11Client.three(4, 1) any	first	no	byDerivation	22507	20665	284	0	0	35	22320
+1	Bridge.M11Client.three(4, 1) any	today	open	replayedOpen	0	0	0	3877	602608	51	531272
+1	Bridge.M11Client.three(4, 1) any	after	no	byDerivation	19753	1795	334	0	832200	34	21875
+1	Bridge.M11Client.three(100, 40) any	today	yes	replayedYes	0	0	0	8654	876876	37	1016476
+1	Bridge.M11Client.three(100, 40) any	after	yes	replayedYes	0	0	0	0	1059998	53	968448
+1	Bridge.M11Client.three(100, 40) any	first	yes	byPoint	37059	39182	198	0	0	45	47345
+1	Bridge.M11Client.three(3, 1) 2	after	yes	replayedYes	0	0	0	0	227441	51	176571
+1	Bridge.M11Client.three(3, 1) 2	first	yes	replayedYes	42588	0	0	0	204691	69	189336
+1	Bridge.M11Client.three(3, 1) 2	today	yes	replayedYes	0	0	0	1857	228796	53	182545
+1	Bridge.M10Client.later(0) any	first	yes	byPoint	23809	20930	108	0	0	47	28767
+1	Bridge.M10Client.later(0) any	today	yes	replayedYes	0	0	0	257	86682	45	66854
+1	Bridge.M10Client.later(0) any	after	yes	replayedYes	0	0	0	0	88006	50	63649
+1	Bridge.M12Client.crowded(30) 1	today	yes	replayedYes	0	0	0	12050	814902	42	947905
+1	Bridge.M12Client.crowded(30) 1	after	yes	replayedYes	0	0	0	0	996075	41	739490
+1	Bridge.M12Client.crowded(30) 1	first	yes	replayedYes	56034	0	0	0	818979	46	758216
+1	Bridge.M11Client.three(100, 40) 80	after	yes	replayedYes	0	0	0	0	1066791	53	977735
+1	Bridge.M11Client.three(100, 40) 80	first	yes	replayedYes	73560	0	0	0	1039012	54	965968
+1	Bridge.M11Client.three(100, 40) 80	today	yes	replayedYes	0	0	0	11087	1047486	39	860518
+1	Bridge.M12Client.crowded(30) any	first	yes	byPoint	39000	44669	251	0	0	45	62741
+1	Bridge.M12Client.crowded(30) any	today	yes	replayedYes	0	0	0	7011	935538	67	842869
+1	Bridge.M12Client.crowded(30) any	after	yes	replayedYes	0	0	0	0	865237	54	857516
+1	Bridge.M11Client.three(100, 33) any	today	open	replayedOpen	0	0	0	9336	1002634	135	933164
+1	Bridge.M11Client.three(100, 33) any	after	no	byDerivation	30250	2821	452	0	1296431	50	51382
+1	Bridge.M11Client.three(100, 33) any	first	no	byDerivation	54012	53518	335	0	0	43	55895
+1	Bridge.M12Client.gap() any	after	no	byDerivation	16093	1517	260	0	1619426	37	18222
+1	Bridge.M12Client.gap() any	first	no	byDerivation	18639	15605	255	0	0	31	17449
+1	Bridge.M12Client.gap() any	today	open	replayedOpen	0	0	0	161167	1564253	40	1290092
+1	Bridge.M12Client.gapSum() any	first	no	byDerivation	17721	14675	208	0	0	28	15774
+1	Bridge.M12Client.gapSum() any	today	no	replayedNo	0	0	0	78884	1601193	36	1254538
+1	Bridge.M12Client.gapSum() any	after	no	replayedNo	0	0	0	0	1519427	31	1247110
+1	Bridge.M13Client.round3H() any	today	no	replayedNo	0	0	0	93255	2201868	96	1792674
+1	Bridge.M13Client.round3H() any	after	no	replayedNo	0	0	0	0	2165770	32	1819763
+1	Bridge.M13Client.round3H() any	first	no	byDerivation	20181	16312	234	0	0	27	18477
+1	Bridge.M13Client.control() any	after	no	replayedNo	0	0	0	0	239282	32	240615
+1	Bridge.M13Client.control() any	first	no	byDerivation	23207	20653	1035	0	0	33	30611
+1	Bridge.M13Client.control() any	today	no	replayedNo	0	0	0	1270	238624	32	238460
+1	Bridge.M13Client.halves() any	first	no	byDerivation	23062	22687	646	0	0	47	31767
+1	Bridge.M13Client.halves() any	today	open	replayedOpen	0	0	0	94184	4882785	38	4146761
+1	Bridge.M13Client.halves() any	after	no	byDerivation	23453	1716	716	0	4786786	50	31489
+1	Bridge.M13Client.pinned() 0	today	yes	replayedYes	0	0	0	215	67056	35	42851
+1	Bridge.M13Client.pinned() 0	after	yes	replayedYes	0	0	0	0	67921	32	43791
+1	Bridge.M13Client.pinned() 0	first	yes	byPoint	25842	16192	82	0	0	26	18578
+1	Bridge.M15Client.pinnedCap() 5	after	no	replayedNo	0	0	0	0	213928	29	189775
+1	Bridge.M15Client.pinnedCap() 5	first	no	byDerivation	28029	17102	205	0	0	26	27475
+1	Bridge.M15Client.pinnedCap() 5	today	no	replayedNo	0	0	0	1256	208273	67	180863
+1	Bridge.M15Client.pinnedOff() 1	first	no	byDerivation	24465	14931	208	0	0	25	27329
+1	Bridge.M15Client.pinnedOff() 1	today	open	replayedOpen	0	0	0	22361	2043661	54	1963571
+1	Bridge.M15Client.pinnedOff() 1	after	no	byDerivation	22477	1374	476	0	3772869	69	53082
+1	Bridge.M15Client.chased() 1	today	open	replayedOpen	0	0	0	3612	556330	41	470659
+1	Bridge.M15Client.chased() 1	after	no	byDerivation	8024	788	237	0	557062	27	23106
+1	Bridge.M15Client.chased() 1	first	no	byDerivation	23174	12820	202	0	0	25	25544
+1	Bridge.M15Client.pinned2() 1	after	yes	replayedYes	0	0	0	0	72067	29	46500
+1	Bridge.M15Client.pinned2() 1	first	yes	byPoint	25258	15845	143	0	0	27	18599
+1	Bridge.M15Client.pinned2() 1	today	yes	replayedYes	0	0	0	292	72742	30	49391
+1	Bridge.M15Client.pinnedBy(1) 1	first	no	byDerivation	26467	16677	213	0	0	30	29106
+1	Bridge.M15Client.pinnedBy(1) 1	today	open	replayedOpen	0	0	0	67106	3617430	104	2905399
+1	Bridge.M15Client.pinnedBy(1) 1	after	no	byDerivation	9955	606	273	0	3585799	49	29786
+1	Bridge.M15Client.pinnedBy(2) 1	today	yes	replayedYes	0	0	0	229	75879	29	46932
+1	Bridge.M15Client.pinnedBy(2) 1	after	yes	replayedYes	0	0	0	0	74737	30	48041
+1	Bridge.M15Client.pinnedBy(2) 1	first	yes	byPoint	25986	16499	215	0	0	41	20729
+1	Bridge.M15Client.pinnedSum() 1	after	open	replayedOpen	10866	0	0	0	477015	32	432283
+1	Bridge.M15Client.pinnedSum() 1	first	open	replayedOpen	32791	0	0	0	461273	33	431474
+1	Bridge.M15Client.pinnedSum() 1	today	open	replayedOpen	0	0	0	6146	496512	54	455126
+1	Bridge.M13Client.round3H() 5	first	no	replayedNo	37988	0	0	0	4167844	45	3396227
+1	Bridge.M13Client.round3H() 5	today	no	replayedNo	0	0	0	93836	4224750	66	3453400
+1	Bridge.M13Client.round3H() 5	after	no	replayedNo	0	0	0	0	4074445	52	3300248
+1	Bridge.M16Client.rounded() any	today	open	replayedOpen	0	0	0	69877	2195070	33	1826232
+1	Bridge.M16Client.rounded() any	after	no	byDerivation	13267	1486	416	0	2289796	42	21879
+1	Bridge.M16Client.rounded() any	first	no	byDerivation	16033	18479	481	0	0	40	23363
+1	Bridge.M1Client.bounded(2) any	after	yes	replayedYes	0	0	0	0	36900	36	23655
+1	Bridge.M1Client.bounded(2) any	first	yes	byPoint	12764	10063	103	0	0	26	12404
+1	Bridge.M1Client.bounded(2) any	today	yes	replayedYes	0	0	0	133	35880	28	22954
+1	Bridge.M1Client.bounded(2) 4	first	no	byDerivation	20377	9871	228	0	0	29	17021
+1	Bridge.M1Client.bounded(2) 4	today	no	replayedNo	0	0	0	379	48928	27	33475
+1	Bridge.M1Client.bounded(2) 4	after	no	replayedNo	0	0	0	0	51560	28	34498
+1	Bridge.M1Client.bounded(4) any	today	no	replayedNo	0	0	0	295	43274	30	28964
+1	Bridge.M1Client.bounded(4) any	after	no	replayedNo	0	0	0	0	44267	32	30325
+1	Bridge.M1Client.bounded(4) any	first	no	byDerivation	12527	10928	173	0	0	25	11297
+1	Bridge.M1Client.bounded(3) 2	after	no	replayedNo	0	0	0	0	48507	28	33000
+1	Bridge.M1Client.bounded(3) 2	first	no	byDerivation	20996	10411	178	0	0	90	18290
+1	Bridge.M1Client.bounded(3) 2	today	no	replayedNo	0	0	0	321	47891	28	33048
+1	Bridge.M1Client.bounded(3) 4	first	no	byDerivation	21111	11333	207	0	0	29	18496
+1	Bridge.M1Client.bounded(3) 4	today	no	replayedNo	0	0	0	340	51185	28	33858
+1	Bridge.M1Client.bounded(3) 4	after	no	replayedNo	0	0	0	0	50178	26	34908
+1	Bridge.M1Tests.nb(4) 4	today	yes	replayedYes	0	0	0	172	34832	32	22806
+1	Bridge.M1Tests.nb(4) 4	after	yes	replayedYes	0	0	0	0	37129	31	23873
+1	Bridge.M1Tests.nb(4) 4	first	yes	byPoint	21091	9974	96	0	0	28	14722
+1	Bridge.M21Client.priced(2, 3) 3	after	yes	byPoint	9384	665	197	0	11193234	35	25738
+1	Bridge.M21Client.priced(2, 3) 3	first	yes	byPoint	29700	23068	394	0	0	39	29261
+1	Bridge.M21Client.priced(2, 3) 3	today	open	replayedOpen	0	0	0	567540	13030392	74	11369493
+1	Bridge.M25Client.halves(7) 0	first	no	byDerivation	30563	25474	663	0	0	32	38573
+1	Bridge.M25Client.halves(7) 0	today	open	replayedOpen	0	0	0	11706	982537	36	1002360
+1	Bridge.M25Client.halves(7) 0	after	no	byDerivation	12946	793	1025	0	1337592	144	50453
+1	Bridge.M2Client.between(1, 3) 0	today	no	replayedNo	0	0	0	367	66272	32	33664
+1	Bridge.M2Client.between(1, 3) 0	after	no	replayedNo	0	0	0	0	53058	31	34918
+1	Bridge.M2Client.between(1, 3) 0	first	no	byDerivation	20359	11855	204	0	0	27	18911
+1	Bridge.M2Client.between(2, 2) any	after	yes	replayedYes	0	0	0	0	39543	33	24628
+1	Bridge.M2Client.between(2, 2) any	first	yes	byPoint	12025	15518	114	0	0	33	13971
+1	Bridge.M2Client.between(2, 2) any	today	yes	replayedYes	0	0	0	141	41472	30	26026
+1	Bridge.M2Client.between(2, 2) 1	first	no	byDerivation	24311	13684	202	0	0	32	25219
+1	Bridge.M2Client.between(2, 2) 1	today	no	replayedNo	0	0	0	519	67602	30	39338
+1	Bridge.M2Client.between(2, 2) 1	after	no	replayedNo	0	0	0	0	60299	31	45233
+1	Bridge.M2Client.between(2, 2) 3	today	no	replayedNo	0	0	0	352	62771	28	39271
+1	Bridge.M2Client.between(2, 2) 3	after	no	replayedNo	0	0	0	0	63125	44	38946
+1	Bridge.M2Client.between(2, 2) 3	first	no	byDerivation	21190	12194	184	0	0	24	19585
+1	Bridge.M2Client.between'(3, 1) any	after	no	replayedNo	0	0	0	0	55826	31	31166
+1	Bridge.M2Client.between'(3, 1) any	first	no	byDerivation	13596	13381	189	0	0	31	11598
+1	Bridge.M2Client.between'(3, 1) any	today	no	replayedNo	0	0	0	322	53360	75	31318
+1	Bridge.M2Client.between'(1, 3) 4	first	no	byDerivation	23771	12644	179	0	0	24	18835
+1	Bridge.M2Client.between'(1, 3) 4	today	no	replayedNo	0	0	0	319	68597	27	41196
+1	Bridge.M2Client.between'(1, 3) 4	after	no	replayedNo	0	0	0	0	70418	30	41376
+1	Bridge.M2Client.between'(2, 2) 1	today	no	replayedNo	0	0	0	450	71782	34	35464
+1	Bridge.M2Client.between'(2, 2) 1	after	no	replayedNo	0	0	0	0	71636	27	53631
+1	Bridge.M2Client.between'(2, 2) 1	first	no	byDerivation	40410	22626	290	0	0	39	30114
+1	Bridge.M3Client.shifted(0, 3) any	after	yes	replayedYes	0	0	0	0	68661	31	38082
+1	Bridge.M3Client.shifted(0, 3) any	first	yes	byPoint	15546	14385	62	0	0	36	16802
+1	Bridge.M3Client.shifted(0, 3) any	today	yes	replayedYes	0	0	0	149	50556	46	28937
+1	Bridge.M3Client.shifted(0, 3) 0	first	no	byDerivation	23904	12905	146	0	0	24	19058
+1	Bridge.M3Client.shifted(0, 3) 0	today	no	replayedNo	0	0	0	359	45371	32	29970
+1	Bridge.M3Client.shifted(0, 3) 0	after	no	replayedNo	0	0	0	0	42610	37	30148
+1	Bridge.M3Client.shifted(1, 3) any	today	yes	replayedYes	0	0	0	128	45644	37	29406
+1	Bridge.M3Client.shifted(1, 3) any	after	yes	replayedYes	0	0	0	0	51705	40	31426
+1	Bridge.M3Client.shifted(1, 3) any	first	yes	byPoint	13970	13755	89	0	0	32	18577
+1	Bridge.M3Client.shifted(1, 3) 5	after	no	replayedNo	0	0	0	0	64108	30	40475
+1	Bridge.M3Client.shifted(1, 3) 5	first	no	byDerivation	23310	13296	177	0	0	26	21254
+1	Bridge.M3Client.shifted(1, 3) 5	today	no	replayedNo	0	0	0	419	62037	30	41900
+1	Bridge.M3Client.shifted(3, 1) any	first	no	byDerivation	14981	11591	212	0	0	28	12116
+1	Bridge.M3Client.shifted(3, 1) any	today	no	replayedNo	0	0	0	393	50019	32	32792
+1	Bridge.M3Client.shifted(3, 1) any	after	no	replayedNo	0	0	0	0	49766	33	32686
+1	Bridge.M3Client.shifted(2, 2) any	today	yes	replayedYes	0	0	0	115	44440	30	27924
+1	Bridge.M3Client.shifted(2, 2) any	after	yes	replayedYes	0	0	0	0	42557	30	27378
+1	Bridge.M3Client.shifted(2, 2) any	first	yes	byPoint	13259	12598	91	0	0	31	17027
+1	Bridge.M3Client.shifted(3, 1) 2	after	no	replayedNo	0	0	0	0	49328	30	33213
+1	Bridge.M3Client.shifted(3, 1) 2	first	no	byDerivation	22608	12553	177	0	0	25	12007
+1	Bridge.M3Client.shifted(3, 1) 2	today	no	replayedNo	0	0	0	358	48005	42	31863
+1	Bridge.M3Client.shifted'(1, 3) any	first	yes	byPoint	15886	13539	80	0	0	29	15553
+1	Bridge.M3Client.shifted'(1, 3) any	today	yes	replayedYes	0	0	0	169	49448	30	30996
+1	Bridge.M3Client.shifted'(1, 3) any	after	yes	replayedYes	0	0	0	0	49667	29	28527
+1	Bridge.M3Client.shifted'(0, 3) 0	today	no	replayedNo	0	0	0	323	46903	29	30601
+1	Bridge.M3Client.shifted'(0, 3) 0	after	no	replayedNo	0	0	0	0	51378	30	29646
+1	Bridge.M3Client.shifted'(0, 3) 0	first	no	byDerivation	24850	13472	148	0	0	22	17036
+1	Bridge.M3Client.shifted'(1, 3) 5	after	no	replayedNo	0	0	0	0	66988	28	39463
+1	Bridge.M3Client.shifted'(1, 3) 5	first	no	byDerivation	25061	13329	260	0	0	33	21609
+1	Bridge.M3Client.shifted'(1, 3) 5	today	no	replayedNo	0	0	0	381	70495	30	42912
+1	Bridge.M3Client.shifted'(3, 1) any	first	no	byDerivation	16969	14718	211	0	0	29	11464
+1	Bridge.M3Client.shifted'(3, 1) any	today	no	replayedNo	0	0	0	393	63808	29	34355
+1	Bridge.M3Client.shifted'(3, 1) any	after	no	replayedNo	0	0	0	0	57810	145	32816
+1	Bridge.M3Client.shifted(2, 2) 2	today	no	replayedNo	0	0	0	362	56283	37	35901
+1	Bridge.M3Client.shifted(2, 2) 2	after	no	replayedNo	0	0	0	0	58414	71	39912
+1	Bridge.M3Client.shifted(2, 2) 2	first	no	byDerivation	22746	12069	180	0	0	25	20337
+1	Bridge.M3Client.shifted(2, 2) 4	after	no	replayedNo	0	0	0	0	62794	28	40244
+1	Bridge.M3Client.shifted(2, 2) 4	first	no	byDerivation	22416	12194	254	0	0	38	22492
+1	Bridge.M3Client.shifted(2, 2) 4	today	no	replayedNo	0	0	0	524	71141	45	52310
+1	Bridge.M3Client.shifted(0, 3) 5	first	no	byDerivation	26297	14283	242	0	0	36	24751
+1	Bridge.M3Client.shifted(0, 3) 5	today	no	replayedNo	0	0	0	484	74297	41	50570
+1	Bridge.M3Client.shifted(0, 3) 5	after	no	replayedNo	0	0	0	0	71377	57	47202
+1	Bridge.M3Client.shifted(1, 3) 0	today	no	replayedNo	0	0	0	506	50993	43	35874
+1	Bridge.M3Client.shifted(1, 3) 0	after	no	replayedNo	0	0	0	0	49417	38	36362
+1	Bridge.M3Client.shifted(1, 3) 0	first	no	byDerivation	26589	16042	266	0	0	38	23694
+1	Bridge.M3Client.shifted(2, 2) 0	after	no	replayedNo	0	0	0	0	55431	51	36155
+1	Bridge.M3Client.shifted(2, 2) 0	first	no	byDerivation	26672	14536	261	0	0	35	23892
+1	Bridge.M3Client.shifted(2, 2) 0	today	no	replayedNo	0	0	0	477	48858	43	36192
+1	Bridge.M3Client.shifted(2, 2) 5	first	no	byDerivation	26032	14024	288	0	0	42	23647
+1	Bridge.M3Client.shifted(2, 2) 5	today	no	replayedNo	0	0	0	767	78807	44	47557
+1	Bridge.M3Client.shifted(2, 2) 5	after	no	replayedNo	0	0	0	0	84641	45	47821
+1	Bridge.M3Client.shifted(3, 1) 0	today	no	replayedNo	0	0	0	632	55414	48	33792
+1	Bridge.M3Client.shifted(3, 1) 0	after	no	replayedNo	0	0	0	0	51101	44	32725
+1	Bridge.M3Client.shifted(3, 1) 0	first	no	byDerivation	26216	15043	305	0	0	38	15595
+1	Bridge.M3Client.shifted(3, 1) 5	after	no	replayedNo	0	0	0	0	56779	45	39716
+1	Bridge.M3Client.shifted(3, 1) 5	first	no	byDerivation	26300	14857	313	0	0	37	14804
+1	Bridge.M3Client.shifted(3, 1) 5	today	no	replayedNo	0	0	0	501	58789	42	41010
+1	Bridge.M4Client.plusLo(2, 4) any	first	yes	byPoint	20019	14526	145	0	0	47	23728
+1	Bridge.M4Client.plusLo(2, 4) any	today	yes	replayedYes	0	0	0	411	67873	43	41062
+1	Bridge.M4Client.plusLo(2, 4) any	after	yes	replayedYes	0	0	0	0	60860	47	36933
+1	Bridge.M4Client.plusLo(2, 4) 1	today	no	replayedNo	0	0	0	464	51122	136	36864
+1	Bridge.M4Client.plusLo(2, 4) 1	after	no	replayedNo	0	0	0	0	50996	127	37929
+1	Bridge.M4Client.plusLo(2, 4) 1	first	no	byDerivation	32230	16623	262	0	0	38	27120
+1	Bridge.M4Client.plusLo(2, 4) 2	after	no	replayedNo	0	0	0	0	70934	41	47795
+1	Bridge.M4Client.plusLo(2, 4) 2	first	no	byDerivation	30600	14803	278	0	0	37	25985
+1	Bridge.M4Client.plusLo(2, 4) 2	today	no	replayedNo	0	0	0	604	66460	41	44511
+1	Bridge.M4Client.plusLo(2, 4) 7	first	no	byDerivation	31198	14889	280	0	0	38	29025
+1	Bridge.M4Client.plusLo(2, 4) 7	today	no	replayedNo	0	0	0	615	77502	43	51855
+1	Bridge.M4Client.plusLo(2, 4) 7	after	no	replayedNo	0	0	0	0	74938	42	51850
+1	Bridge.M4Client.plusLo(4, 2) any	today	no	replayedNo	0	0	0	448	57129	67	41319
+1	Bridge.M4Client.plusLo(4, 2) any	after	no	replayedNo	0	0	0	0	58371	41	40103
+1	Bridge.M4Client.plusLo(4, 2) any	first	no	byDerivation	19259	13665	247	0	0	43	14280
+1	Bridge.M4Client.plusLo(2, 4) 4	after	yes	replayedYes	0	0	0	0	55625	41	36656
+1	Bridge.M4Client.plusLo(2, 4) 4	first	yes	byPoint	29837	13785	137	0	0	40	22997
+1	Bridge.M4Client.plusLo(2, 4) 4	today	yes	replayedYes	0	0	0	181	56385	47	38004
+1	Bridge.M4Client.plusLo(2, 4) 6	first	yes	byPoint	32502	15074	148	0	0	38	24411
+1	Bridge.M4Client.plusLo(2, 4) 6	today	yes	replayedYes	0	0	0	184	56377	46	38132
+1	Bridge.M4Client.plusLo(2, 4) 6	after	yes	replayedYes	0	0	0	0	55523	43	39447
+1	Bridge.M4Client.plusLo(3, 3) any	today	yes	replayedYes	0	0	0	212	55985	49	36731
+1	Bridge.M4Client.plusLo(3, 3) any	after	yes	replayedYes	0	0	0	0	54765	48	38292
+1	Bridge.M4Client.plusLo(3, 3) any	first	yes	byPoint	19597	13791	139	0	0	48	21324
+1	Bridge.M4Client.plusLo(3, 3) 2	after	no	replayedNo	0	0	0	0	49829	46	37472
+1	Bridge.M4Client.plusLo(3, 3) 2	first	no	byDerivation	29922	15193	259	0	0	35	26747
+1	Bridge.M4Client.plusLo(3, 3) 2	today	no	replayedNo	0	0	0	480	50605	45	38141
+1	Bridge.M4Client.plusLo(3, 3) 5	first	no	byDerivation	32086	14949	361	0	0	43	27487
+1	Bridge.M4Client.plusLo(3, 3) 5	today	no	replayedNo	0	0	0	485	68752	46	48187
+1	Bridge.M4Client.plusLo(3, 3) 5	after	no	replayedNo	0	0	0	0	67716	50	46865
+1	Bridge.M4Client.plusLo(3, 3) 7	today	no	replayedNo	0	0	0	685	73357	43	49498
+1	Bridge.M4Client.plusLo(3, 3) 7	after	no	replayedNo	0	0	0	0	73347	42	47613
+1	Bridge.M4Client.plusLo(3, 3) 7	first	no	byDerivation	31151	14237	313	0	0	41	28514
+1	Bridge.M4Tests.plusLoR(2, 4) 2	after	no	replayedNo	0	0	0	0	71006	82	48080
+1	Bridge.M4Tests.plusLoR(2, 4) 2	first	no	byDerivation	30881	14591	307	0	0	40	26958
+1	Bridge.M4Tests.plusLoR(2, 4) 2	today	no	replayedNo	0	0	0	571	71845	43	51612
+1	Bridge.M4Tests.retLo(2, 4) any	first	yes	byPoint	15489	14118	143	0	0	46	17749
+1	Bridge.M4Tests.retLo(2, 4) any	today	yes	replayedYes	0	0	0	192	49821	47	34497
+1	Bridge.M4Tests.retLo(2, 4) any	after	yes	replayedYes	0	0	0	0	48748	47	30556
+1	Bridge.M4Tests.retLo(2, 4) 3	today	no	replayedNo	0	0	0	519	51490	42	37335
+1	Bridge.M4Tests.retLo(2, 4) 3	after	no	replayedNo	0	0	0	0	52920	44	35916
+1	Bridge.M4Tests.retLo(2, 4) 3	first	no	byDerivation	24216	14971	301	0	0	39	20754
+1	Bridge.M4Tests.retLo(2, 4) 2	after	yes	replayedYes	0	0	0	0	55058	76	34731
+1	Bridge.M4Tests.retLo(2, 4) 2	first	yes	byPoint	24839	14565	141	0	0	39	19336
+1	Bridge.M4Tests.retLo(2, 4) 2	today	yes	replayedYes	0	0	0	234	55371	41	34294
+1	Bridge.M4Tests.maxLo(2, 4) 1	first	open	replayedOpen	13095	0	0	0	168932	47	118078
+1	Bridge.M4Tests.maxLo(2, 4) 1	today	open	replayedOpen	0	0	0	1014	175387	143	106168
+1	Bridge.M4Tests.maxLo(2, 4) 1	after	open	replayedOpen	7882	0	0	0	183356	61	110809
+1	Bridge.M5Client.sum2(2) any	today	yes	replayedYes	0	0	0	288	67154	48	40501
+1	Bridge.M5Client.sum2(2) any	after	yes	replayedYes	0	0	0	0	65231	53	39668
+1	Bridge.M5Client.sum2(2) any	first	yes	byPoint	19134	13028	148	0	0	78	22137
+1	Bridge.M5Client.sum2(2) 0	after	no	replayedNo	0	0	0	0	108363	51	65459
+1	Bridge.M5Client.sum2(2) 0	first	no	replayedNo	33348	0	0	0	100552	48	67251
+1	Bridge.M5Client.sum2(2) 0	today	no	replayedNo	0	0	0	889	101692	46	63356
+1	Bridge.M5Client.sum2(2) 3	first	no	replayedNo	34509	0	0	0	97181	45	67592
+1	Bridge.M5Client.sum2(2) 3	today	no	replayedNo	0	0	0	662	97750	44	68649
+1	Bridge.M5Client.sum2(2) 3	after	no	replayedNo	0	0	0	0	111232	46	67522
+1	Bridge.M5Client.sum2(2) 4	today	yes	replayedYes	0	0	0	314	83463	44	42399
+1	Bridge.M5Client.sum2(2) 4	after	yes	replayedYes	0	0	0	0	75742	53	46346
+1	Bridge.M5Client.sum2(2) 4	first	yes	replayedYes	37602	0	0	0	69897	43	41826
+1	Bridge.M5Client.sum2(2) 1	after	no	replayedNo	0	0	0	0	108244	47	63049
+1	Bridge.M5Client.sum2(2) 1	first	no	replayedNo	35921	0	0	0	100501	47	69317
+1	Bridge.M5Client.sum2(2) 1	today	no	replayedNo	0	0	0	745	111572	42	64366
+1	Bridge.M5Client.sum2(2) 2	first	no	replayedNo	40229	0	0	0	112337	42	65375
+1	Bridge.M5Client.sum2(2) 2	today	no	replayedNo	0	0	0	603	102296	48	65565
+1	Bridge.M5Client.sum2(2) 2	after	no	replayedNo	0	0	0	0	102345	46	63653
+1	Bridge.M5Client.sum2(2) 5	today	yes	replayedYes	0	0	0	251	79423	46	42141
+1	Bridge.M5Client.sum2(2) 5	after	yes	replayedYes	0	0	0	0	77809	45	42404
+1	Bridge.M5Client.sum2(2) 5	first	yes	replayedYes	36574	0	0	0	67058	48	42501
+1	Bridge.M5Client.sum2(0) any	after	yes	replayedYes	0	0	0	0	63416	51	37271
+1	Bridge.M5Client.sum2(0) any	first	yes	byPoint	18977	13606	86	0	0	46	23041
+1	Bridge.M5Client.sum2(0) any	today	yes	replayedYes	0	0	0	228	63672	43	37932
+1	Bridge.M5Tests.sum2U(2, 3) any	first	yes	byPoint	24690	22007	167	0	0	50	30275
+1	Bridge.M5Tests.sum2U(2, 3) any	today	yes	replayedYes	0	0	0	302	92027	51	50526
+1	Bridge.M5Tests.sum2U(2, 3) any	after	yes	replayedYes	0	0	0	0	86416	57	56208
+1	Bridge.M5Tests.sum2U(2, 3) 3	today	no	replayedNo	0	0	0	2963	603119	48	511947
+1	Bridge.M5Tests.sum2U(2, 3) 3	after	no	replayedNo	0	0	0	0	568196	50	488004
+1	Bridge.M5Tests.sum2U(2, 3) 3	first	no	replayedNo	39940	0	0	0	572896	42	510394
+1	Bridge.M5Tests.sum2U(2, 3) 7	after	no	replayedNo	0	0	0	0	571175	56	536883
+1	Bridge.M5Tests.sum2U(2, 3) 7	first	no	replayedNo	41280	0	0	0	600678	67	540996
+1	Bridge.M5Tests.sum2U(2, 3) 7	today	no	replayedNo	0	0	0	2952	569831	41	536505
+1	Bridge.M5Tests.sum2U(3, 2) any	first	no	byDerivation	25225	22778	402	0	0	45	16567
+1	Bridge.M5Tests.sum2U(3, 2) any	today	no	replayedNo	0	0	0	1571	121849	107	107771
+1	Bridge.M5Tests.sum2U(3, 2) any	after	no	replayedNo	0	0	0	0	146161	64	87364
+1	Bridge.M5Tests.dbl(2) 3	today	no	replayedNo	0	0	0	1148	199296	60	121744
+1	Bridge.M5Tests.dbl(2) 3	after	no	replayedNo	0	0	0	0	156274	43	87235
+1	Bridge.M5Tests.dbl(2) 3	first	no	replayedNo	39012	0	0	0	153705	56	85895
+1	Bridge.M5Tests.sumSS(2) 1	after	no	replayedNo	0	0	0	0	68958	51	43586
+1	Bridge.M5Tests.sumSS(2) 1	first	no	replayedNo	36599	0	0	0	54030	46	42301
+1	Bridge.M5Tests.sumSS(2) 1	today	no	replayedNo	0	0	0	557	61325	40	41483
+1	Bridge.M5Tests.sumSS(2) 5	first	no	replayedNo	38259	0	0	0	117675	38	71091
+1	Bridge.M5Tests.sumSS(2) 5	today	no	replayedNo	0	0	0	740	124923	76	80415
+1	Bridge.M5Tests.sumSS(2) 5	after	no	replayedNo	0	0	0	0	132031	119	76073
+1	Bridge.M5Tests.two2(1, 3, 5) any	today	yes	replayedYes	0	0	0	225	60453	41	39171
+1	Bridge.M5Tests.two2(1, 3, 5) any	after	yes	replayedYes	0	0	0	0	66907	47	40562
+1	Bridge.M5Tests.two2(1, 3, 5) any	first	yes	byPoint	18158	19137	170	0	0	78	23884
+1	Bridge.M5Tests.two2(3, 1, 5) any	after	yes	replayedYes	0	0	0	0	61229	47	39385
+1	Bridge.M5Tests.two2(3, 1, 5) any	first	yes	byPoint	16877	20529	151	0	0	45	24082
+1	Bridge.M5Tests.two2(3, 1, 5) any	today	yes	replayedYes	0	0	0	197	62914	47	39417
+1	Bridge.M5Tests.two2(2, 2, 5) any	first	yes	byPoint	16876	18132	138	0	0	44	22550
+1	Bridge.M5Tests.two2(2, 2, 5) any	today	yes	replayedYes	0	0	0	214	58782	48	40458
+1	Bridge.M5Tests.two2(2, 2, 5) any	after	yes	replayedYes	0	0	0	0	59260	42	37973
+1	Bridge.M5Tests.rel2(2) 5	today	yes	replayedYes	0	0	0	235	76998	45	43338
+1	Bridge.M5Tests.rel2(2) 5	after	yes	replayedYes	0	0	0	0	78941	43	41158
+1	Bridge.M5Tests.rel2(2) 5	first	yes	replayedYes	33649	0	0	0	68741	42	40439
+1	Bridge.M6Client.capped(2, 5) 5	after	yes	replayedYes	0	0	0	0	94742	42	49871
+1	Bridge.M6Client.capped(2, 5) 5	first	yes	replayedYes	37708	0	0	0	83640	41	51751
+1	Bridge.M6Client.capped(2, 5) 5	today	yes	replayedYes	0	0	0	270	98706	86	56468
+1	Bridge.M6Client.capped(2, 4) 5	first	no	replayedNo	37526	0	0	0	122165	45	78835
+1	Bridge.M6Client.capped(2, 4) 5	today	no	replayedNo	0	0	0	757	125968	45	74622
+1	Bridge.M6Client.capped(2, 4) 5	after	no	replayedNo	0	0	0	0	125292	58	77831
+1	Bridge.M6Client.capped(2, 4) 4	today	yes	replayedYes	0	0	0	259	94250	41	48855
+1	Bridge.M6Client.capped(2, 4) 4	after	yes	replayedYes	0	0	0	0	94436	41	49601
+1	Bridge.M6Client.capped(2, 4) 4	first	yes	replayedYes	40393	0	0	0	83904	43	48720
+1	Bridge.M6Client.upTo(2) 5	after	yes	replayedYes	0	0	0	0	75907	44	42499
+1	Bridge.M6Client.upTo(2) 5	first	yes	replayedYes	35790	0	0	0	63165	48	39326
+1	Bridge.M6Client.upTo(2) 5	today	yes	replayedYes	0	0	0	253	72703	41	39608
+1	Bridge.M6Client.upTo(2) 3	first	no	replayedNo	31782	0	0	0	93137	44	68546
+1	Bridge.M6Client.upTo(2) 3	today	no	replayedNo	0	0	0	664	104328	52	69506
+1	Bridge.M6Client.upTo(2) 3	after	no	replayedNo	0	0	0	0	108646	44	76923
+1	Bridge.M6Client.downTo(10) 3	today	yes	replayedYes	0	0	0	323	87034	42	44021
+1	Bridge.M6Client.downTo(10) 3	after	yes	replayedYes	0	0	0	0	85613	86	45951
+1	Bridge.M6Client.downTo(10) 3	first	yes	replayedYes	44925	0	0	0	92013	45	50313
+1	Bridge.M6Client.coins(12) 5	after	yes	replayedYes	0	0	0	0	77056	87	42713
+1	Bridge.M6Client.coins(12) 5	first	yes	replayedYes	35142	0	0	0	61991	46	40738
+1	Bridge.M6Client.coins(12) 5	today	yes	replayedYes	0	0	0	265	74187	43	40998
+1	Bridge.M6Client.coins(12) 7	first	no	replayedNo	36423	0	0	0	94095	54	67295
+1	Bridge.M6Client.coins(12) 7	today	no	replayedNo	0	0	0	659	96132	46	64927
+1	Bridge.M6Client.coins(12) 7	after	no	replayedNo	0	0	0	0	95988	42	63498
+1	Bridge.M6Client.parity(10) 3	today	no	replayedNo	0	0	0	686	109653	45	71647
+1	Bridge.M6Client.parity(10) 3	after	no	replayedNo	0	0	0	0	112159	38	71492
+1	Bridge.M6Client.parity(10) 3	first	no	replayedNo	36321	0	0	0	104285	44	74764
+1	Bridge.M5Tests.sum2U(2, 3) 6	after	yes	replayedYes	0	0	0	0	115040	42	62908
+1	Bridge.M5Tests.sum2U(2, 3) 6	first	yes	replayedYes	43936	0	0	0	96816	44	56997
+1	Bridge.M5Tests.sum2U(2, 3) 6	today	yes	replayedYes	0	0	0	270	116974	45	57556
+1	Bridge.M6Tests.twiceOnce(2) 5	first	open	replayedOpen	15425	0	0	0	116636	53	71749
+1	Bridge.M6Tests.twiceOnce(2) 5	today	open	replayedOpen	0	0	0	900	123205	59	72938
+1	Bridge.M6Tests.twiceOnce(2) 5	after	open	replayedOpen	11023	0	0	0	130775	70	73717
+1	Bridge.M7Max.maxF(9, 3) 5	today	yes	replayedYes	0	0	0	653	226464	47	132408
+1	Bridge.M7Max.maxF(9, 3) 5	after	yes	replayedYes	0	0	0	0	228154	48	135156
+1	Bridge.M7Max.maxF(9, 3) 5	first	yes	replayedYes	17943	0	0	0	248297	48	137972
+1	Bridge.M7Max.maxF(3, 9) 5	after	yes	replayedYes	0	0	0	0	371812	55	186670
+1	Bridge.M7Max.maxF(3, 9) 5	first	yes	replayedYes	15917	0	0	0	337459	50	183973
+1	Bridge.M7Max.maxF(3, 9) 5	today	yes	replayedYes	0	0	0	819	354606	48	189339
+1	Bridge.M7Max.maxF(3, 3) 5	first	no	replayedNo	14935	0	0	0	427275	49	242554
+1	Bridge.M7Max.maxF(3, 3) 5	today	no	replayedNo	0	0	0	1753	428133	43	238185
+1	Bridge.M7Max.maxF(3, 3) 5	after	no	replayedNo	0	0	0	0	434870	54	262562
+1	Bridge.M7Max.maxF(3, 3) any	today	yes	replayedYes	0	0	0	351	122977	42	70078
+1	Bridge.M7Max.maxF(3, 3) any	after	yes	replayedYes	0	0	0	0	120439	44	64006
+1	Bridge.M7Max.maxF(3, 3) any	first	yes	replayedYes	17587	0	0	0	117628	45	65896
+1	Bridge.M7Max.exchanged(3, 9) 5	after	no	replayedNo	0	0	0	0	445238	49	235570
+1	Bridge.M7Max.exchanged(3, 9) 5	first	no	replayedNo	16400	0	0	0	455120	44	248296
+1	Bridge.M7Max.exchanged(3, 9) 5	today	no	replayedNo	0	0	0	1805	476023	58	227437
+1	Bridge.M7Max.exchanged(9, 9) 5	first	yes	replayedYes	16209	0	0	0	256106	91	145330
+1	Bridge.M7Max.exchanged(9, 9) 5	today	yes	replayedYes	0	0	0	567	241706	54	127265
+1	Bridge.M7Max.exchanged(9, 9) 5	after	yes	replayedYes	0	0	0	0	248781	51	128998
+1	Bridge.M7Max.oneList(3, 9) 5	today	no	replayedNo	0	0	0	1576	497485	46	268818
+1	Bridge.M7Max.oneList(3, 9) 5	after	no	replayedNo	0	0	0	0	494678	47	267013
+1	Bridge.M7Max.oneList(3, 9) 5	first	no	replayedNo	20799	0	0	0	520638	51	279646
+1	Bridge.M7Max.oneList(9, 9) 5	after	yes	replayedYes	0	0	0	0	288943	47	155489
+1	Bridge.M7Max.oneList(9, 9) 5	first	yes	replayedYes	24583	0	0	0	262090	54	152880
+1	Bridge.M7Max.oneList(9, 9) 5	today	yes	replayedYes	0	0	0	762	278513	46	141991
+1	Bridge.M7Max.twiceChosen(1) 3	first	yes	replayedYes	9637	0	0	0	126425	45	78681
+1	Bridge.M7Max.twiceChosen(1) 3	today	yes	replayedYes	0	0	0	564	137735	44	86849
+1	Bridge.M7Max.twiceChosen(1) 3	after	yes	replayedYes	0	0	0	0	195804	40	73896
+1	Bridge.M7Max.once(1) 3	today	no	replayedNo	0	0	0	847	158354	41	89356
+1	Bridge.M7Max.once(1) 3	after	no	replayedNo	0	0	0	0	143821	58	121573
+1	Bridge.M7Max.once(1) 3	first	no	replayedNo	10740	0	0	0	144793	48	91613
+1	Bridge.M7Client.twice(3, 9) 4	after	no	replayedNo	0	0	0	0	100702	50	64282
+1	Bridge.M7Client.twice(3, 9) 4	first	no	replayedNo	32134	0	0	0	97897	47	68259
+1	Bridge.M7Client.twice(3, 9) 4	today	no	replayedNo	0	0	0	703	97576	40	63234
+1	Bridge.M7Client.twice(0, 9) 5	first	no	replayedNo	34358	0	0	0	76433	90	58798
+1	Bridge.M7Client.twice(0, 9) 5	today	no	replayedNo	0	0	0	661	89598	44	54340
+1	Bridge.M7Client.twice(0, 9) 5	after	no	replayedNo	0	0	0	0	85431	45	57254
+1	Bridge.M7Client.odd(0) 4	today	no	replayedNo	0	0	0	623	83629	60	48638
+1	Bridge.M7Client.odd(0) 4	after	no	replayedNo	0	0	0	0	64702	46	43979
+1	Bridge.M7Client.odd(0) 4	first	no	replayedNo	27858	0	0	0	54094	38	44504
+1	Bridge.M7Client.odd(0) 0	after	no	replayedNo	0	0	0	0	38407	50	30376
+1	Bridge.M7Client.odd(0) 0	first	no	replayedNo	31243	0	0	0	36744	108	28778
+1	Bridge.M7Client.odd(0) 0	today	no	replayedNo	0	0	0	511	42972	47	31708
+1	Bridge.M7Client.twiceBeside(2) 4	first	no	replayedNo	36659	0	0	0	141211	44	97960
+1	Bridge.M7Client.twiceBeside(2) 4	today	no	replayedNo	0	0	0	1068	162842	43	96428
+1	Bridge.M7Client.twiceBeside(2) 4	after	no	replayedNo	0	0	0	0	170329	80	92209
+1	Bridge.M7Client.capped(2, 4) any	today	yes	replayedYes	0	0	0	367	98367	46	67423
+1	Bridge.M7Client.capped(2, 4) any	after	yes	replayedYes	0	0	0	0	104492	48	63312
+1	Bridge.M7Client.capped(2, 4) any	first	yes	byPoint	24525	21103	170	0	0	43	28838
+1	Bridge.M7Client.capped(2, 3) any	after	no	replayedNo	0	0	0	0	104495	84	73335
+1	Bridge.M7Client.capped(2, 3) any	first	no	byDerivation	27236	21282	406	0	0	48	20111
+1	Bridge.M7Client.capped(2, 3) any	today	no	replayedNo	0	0	0	802	105058	49	74248
+1	Bridge.M7Client.ordered(3, 1) any	first	yes	byPoint	23147	19500	189	0	0	46	29973
+1	Bridge.M7Client.ordered(3, 1) any	today	yes	replayedYes	0	0	0	372	95045	50	65672
+1	Bridge.M7Client.ordered(3, 1) any	after	yes	replayedYes	0	0	0	0	101688	55	65988
+1	Bridge.M7Client.ordered(1, 3) any	today	yes	replayedYes	0	0	0	471	102454	48	73702
+1	Bridge.M7Client.ordered(1, 3) any	after	yes	replayedYes	0	0	0	0	100559	46	60745
+1	Bridge.M7Client.ordered(1, 3) any	first	yes	byPoint	23924	19523	165	0	0	48	30597
+1	Bridge.M7Client.climb(0) any	after	no	replayedNo	0	0	0	0	501504	50	475396
+1	Bridge.M7Client.climb(0) any	first	no	byDerivation	22996	17410	372	0	0	46	16251
+1	Bridge.M7Client.climb(0) any	today	no	replayedNo	0	0	0	3936	506069	50	470323
+1	Bridge.M7Client.parity(0) any	first	no	byDerivation	24303	18250	461	0	0	42	16547
+1	Bridge.M7Client.parity(0) any	today	no	replayedNo	0	0	0	3498	545522	49	518602
+1	Bridge.M7Client.parity(0) any	after	no	replayedNo	0	0	0	0	572429	68	491774
+1	Bridge.M7Client.together(5) any	today	yes	replayedYes	0	0	0	546	104653	46	76739
+1	Bridge.M7Client.together(5) any	after	yes	replayedYes	0	0	0	0	113497	51	75957
+1	Bridge.M7Client.together(5) any	first	yes	byPoint	21776	15708	158	0	0	44	22901
+1	Bridge.M7Client.together(0) any	after	yes	replayedYes	0	0	0	0	65176	65	46329
+1	Bridge.M7Client.together(0) any	first	yes	byPoint	25334	17821	118	0	0	82	23335
+1	Bridge.M7Client.together(0) any	today	yes	replayedYes	0	0	0	253	133605	92	90521
+1	Bridge.M7Client.twice(0, 9) 4	first	yes	replayedYes	32752	0	0	0	94292	62	50099
+1	Bridge.M7Client.twice(0, 9) 4	today	yes	replayedYes	0	0	0	313	85202	69	69592
+1	Bridge.M7Client.twice(0, 9) 4	after	yes	replayedYes	0	0	0	0	78621	175	57210
+1	Bridge.M7Client.odd(0) 5	today	yes	replayedYes	0	0	0	187	77564	43	38480
+1	Bridge.M7Client.odd(0) 5	after	yes	replayedYes	0	0	0	0	58747	43	40882
+1	Bridge.M7Client.odd(0) 5	first	yes	replayedYes	33295	0	0	0	50106	43	43105
+1	Bridge.M7Client.twiceBeside(1) 4	after	yes	replayedYes	0	0	0	0	102849	49	56388
+1	Bridge.M7Client.twiceBeside(1) 4	first	yes	replayedYes	34063	0	0	0	75322	57	55667
+1	Bridge.M7Client.twiceBeside(1) 4	today	yes	replayedYes	0	0	0	382	96561	61	62854
+1	Bridge.M7Client.twiceBeside(2) 7	first	no	replayedNo	37373	0	0	0	134834	46	85168
+1	Bridge.M7Client.twiceBeside(2) 7	today	no	replayedNo	0	0	0	940	182958	48	95599
+1	Bridge.M7Client.twiceBeside(2) 7	after	no	replayedNo	0	0	0	0	170395	44	92426
+1	Bridge.M8Client.sides(3, 2) any	today	no	replayedNo	0	0	0	3576	842537	47	728694
+1	Bridge.M8Client.sides(3, 2) any	after	no	replayedNo	0	0	0	0	952770	52	821800
+1	Bridge.M8Client.sides(3, 2) any	first	no	replayedNo	12227	0	0	0	915555	51	719041
+1	Bridge.M8Client.sides(2, 3) any	after	yes	replayedYes	0	0	0	0	123518	51	67635
+1	Bridge.M8Client.sides(2, 3) any	first	yes	replayedYes	25170	0	0	0	115692	66	60330
+1	Bridge.M8Client.sides(2, 3) any	today	yes	replayedYes	0	0	0	338	109280	48	62953
+1	Bridge.M8Client.unreadSide(3, 2) any	first	no	replayedNo	12297	0	0	0	280881	59	199734
+1	Bridge.M8Client.unreadSide(3, 2) any	today	no	replayedNo	0	0	0	1739	324696	69	188157
+1	Bridge.M8Client.unreadSide(3, 2) any	after	no	replayedNo	0	0	0	0	349691	63	202014
+1	Bridge.M8Client.sidesBare(3, 2) any	today	open	replayedOpen	0	0	0	4651	926972	103	647503
+1	Bridge.M8Client.sidesBare(3, 2) any	after	open	replayedOpen	16096	0	0	0	929270	87	654366
+1	Bridge.M8Client.sidesBare(3, 2) any	first	open	replayedOpen	23067	0	0	0	670871	106	426050
+1	Bridge.M8Client.level(2) any	after	yes	replayedYes	0	0	0	0	90982	54	58859
+1	Bridge.M8Client.level(2) any	first	yes	byPoint	38997	30353	227	0	0	58	38008
+1	Bridge.M8Client.level(2) any	today	yes	replayedYes	0	0	0	320	93632	46	62629
+1	Bridge.M8Client.chain(3, 5) any	first	yes	byPoint	27800	33014	238	0	0	55	37675
+1	Bridge.M8Client.chain(3, 5) any	today	yes	replayedYes	0	0	0	368	129545	48	96317
+1	Bridge.M8Client.chain(3, 5) any	after	yes	replayedYes	0	0	0	0	138967	47	95688
+1	Bridge.M8Client.chain(5, 3) any	today	no	replayedNo	0	0	0	1057	158693	44	122244
+1	Bridge.M8Client.chain(5, 3) any	after	no	replayedNo	0	0	0	0	161078	42	116750
+1	Bridge.M8Client.chain(5, 3) any	first	no	byDerivation	29067	34746	549	0	0	52	34534
+1	Bridge.M8Client.tail() any	after	no	replayedNo	0	0	0	0	814485	70	784554
+1	Bridge.M8Client.tail() any	first	no	byDerivation	20806	22585	349	0	0	52	22815
+1	Bridge.M8Client.tail() any	today	no	replayedNo	0	0	0	6251	825879	148	789769
+1	Bridge.M8Client.shared(2, 1) any	first	yes	byPoint	23524	20427	257	0	0	45	31959
+1	Bridge.M8Client.shared(2, 1) any	today	yes	replayedYes	0	0	0	650	171419	43	106611
+1	Bridge.M8Client.shared(2, 1) any	after	yes	replayedYes	0	0	0	0	181910	53	107878
+1	Bridge.M8Client.sharedTwice(3, 2) any	today	yes	replayedYes	0	0	0	711	281067	134	172443
+1	Bridge.M8Client.sharedTwice(3, 2) any	after	yes	replayedYes	0	0	0	0	228380	97	185904
+1	Bridge.M8Client.sharedTwice(3, 2) any	first	yes	byPoint	49789	39147	278	0	0	57	43236
+1	Bridge.M8Client.shared(5, 1) any	after	no	replayedNo	0	0	0	0	182029	47	129100
+1	Bridge.M8Client.shared(5, 1) any	first	no	byDerivation	25625	21302	359	0	0	45	22244
+1	Bridge.M8Client.shared(5, 1) any	today	no	replayedNo	0	0	0	1315	158841	47	132449
+1	Bridge.M8Client.shared(100, 10) any	first	no	byDerivation	37041	35995	401	0	0	45	41510
+1	Bridge.M8Client.shared(100, 10) any	today	open	replayedOpen	0	0	0	5326	352174	52	316304
+1	Bridge.M8Client.shared(100, 10) any	after	no	byDerivation	22628	2176	411	0	392998	48	39156
+1	Bridge.M8Client.threeUp(1) any	today	yes	replayedYes	0	0	0	2684	146723	49	94659
+1	Bridge.M8Client.threeUp(1) any	after	yes	replayedYes	0	0	0	0	141159	49	98475
+1	Bridge.M8Client.threeUp(1) any	first	yes	byPoint	18820	14379	216	0	0	58	26441
+1	Bridge.M8Client.sides(3, 2) 1	after	no	replayedNo	0	0	0	0	724985	51	492129
+1	Bridge.M8Client.sides(3, 2) 1	first	no	replayedNo	13419	0	0	0	750128	62	450879
+1	Bridge.M8Client.sides(3, 2) 1	today	no	replayedNo	0	0	0	2163	657592	64	470388
+1	Bridge.M8Client.readTwice(4) any	first	no	replayedNo	13415	0	0	0	182185	52	127135
+1	Bridge.M8Client.readTwice(4) any	today	no	replayedNo	0	0	0	1333	220623	47	117850
+1	Bridge.M8Client.readTwice(4) any	after	no	replayedNo	0	0	0	0	212167	139	133945
+1	Bridge.M7Client.climb(0) 3	today	no	replayedNo	0	0	0	2849	669223	117	578156
+1	Bridge.M7Client.climb(0) 3	after	no	replayedNo	0	0	0	0	654074	58	478025
+1	Bridge.M7Client.climb(0) 3	first	no	replayedNo	44545	0	0	0	564411	60	605062
+1	Bridge.M8Client.shared(100, 90) any	after	yes	replayedYes	0	0	0	0	263089	43	140493
+1	Bridge.M8Client.shared(100, 90) any	first	yes	byPoint	36649	36308	274	0	0	57	46699
+1	Bridge.M8Client.shared(100, 90) any	today	yes	replayedYes	0	0	0	1194	262839	48	160841
+1	Bridge.M9Client.part(5, 1, 1) any	first	no	byDerivation	24901	23459	329	0	0	80	23792
+1	Bridge.M9Client.part(5, 1, 1) any	today	no	replayedNo	0	0	0	1542	166136	42	174512
+1	Bridge.M9Client.part(5, 1, 1) any	after	no	replayedNo	0	0	0	0	159194	42	131972
+1	Bridge.M9Client.part(5, 1, 4) any	today	yes	replayedYes	0	0	0	880	198730	64	132451
+1	Bridge.M9Client.part(5, 1, 4) any	after	yes	replayedYes	0	0	0	0	264373	49	141916
+1	Bridge.M9Client.part(5, 1, 4) any	first	yes	byPoint	29995	25233	180	0	0	45	36709
+1	Bridge.M9Client.nested(2, 1) any	after	no	replayedNo	0	0	0	0	329016	49	400778
+1	Bridge.M9Client.nested(2, 1) any	first	no	byDerivation	43639	38783	476	0	0	49	33524
+1	Bridge.M9Client.nested(2, 1) any	today	no	replayedNo	0	0	0	1789	449660	50	471289
+1	Bridge.M9Client.nested(2, 2) any	first	yes	byPoint	38797	52200	318	0	0	96	72675
+1	Bridge.M9Client.nested(2, 2) any	today	yes	replayedYes	0	0	0	726	339159	175	185281
+1	Bridge.M9Client.nested(2, 2) any	after	yes	replayedYes	0	0	0	0	350104	65	232903
+1	Bridge.M9Client.evens(1) any	today	no	replayedNo	0	0	0	1569	226440	61	156916
+1	Bridge.M9Client.evens(1) any	after	no	replayedNo	0	0	0	0	218178	57	211028
+1	Bridge.M9Client.evens(1) any	first	no	byDerivation	35197	24570	829	0	0	66	26040
+1	Bridge.M9Client.nested(13, 12) any	after	no	byDerivation	24715	2211	476	0	1262624	47	35301
+1	Bridge.M9Client.nested(13, 12) any	first	no	byDerivation	33403	36265	415	0	0	48	35897
+1	Bridge.M9Client.nested(13, 12) any	today	open	replayedOpen	0	0	0	20839	984241	51	974071
+1	Bridge.M9Client.part(64, 1, 1) any	first	no	byDerivation	34118	35850	340	0	0	64	41772
+1	Bridge.M9Client.part(64, 1, 1) any	today	open	replayedOpen	0	0	0	8951	419894	100	395619
+1	Bridge.M9Client.part(64, 1, 1) any	after	no	byDerivation	21457	2735	409	0	459353	63	32023
+1	Bridge.M9Client.upTo() any	today	yes	replayedYes	0	0	0	187	34343	43	32486
+1	Bridge.M9Client.upTo() any	after	yes	replayedYes	0	0	0	0	35833	44	22987
+1	Bridge.M9Client.upTo() any	first	yes	byPoint	13042	7918	101	0	0	48	13081
+1	Bridge.M9Client.under(5, 9) any	after	yes	replayedYes	0	0	0	0	226024	71	166095
+1	Bridge.M9Client.under(5, 9) any	first	yes	byPoint	28199	28138	311	0	0	84	39632
+1	Bridge.M9Client.under(5, 9) any	today	yes	replayedYes	0	0	0	1057	219646	51	159800
+1	Bridge.M9Client.underOr(5, 7) 2	first	no	replayedNo	16653	0	0	0	581198	59	403476
+1	Bridge.M9Client.underOr(5, 7) 2	today	no	replayedNo	0	0	0	2377	625960	53	399207
+1	Bridge.M9Client.underOr(5, 7) 2	after	no	replayedNo	0	0	0	0	614659	76	385277
+1	Bridge.M9Client.underOr(5, 2) 2	today	yes	replayedYes	0	0	0	845	364671	46	235071
+1	Bridge.M9Client.underOr(5, 2) 2	after	yes	replayedYes	0	0	0	0	392429	64	267201
+1	Bridge.M9Client.underOr(5, 2) 2	first	yes	replayedYes	15006	0	0	0	378502	47	222138
+1	Bridge.M9Client.underOr(5, 7) 3	after	yes	replayedYes	0	0	0	0	423110	49	169474
+1	Bridge.M9Client.underOr(5, 7) 3	first	yes	replayedYes	18651	0	0	0	345969	58	232275
+1	Bridge.M9Client.underOr(5, 7) 3	today	yes	replayedYes	0	0	0	1080	350187	68	271919
+1	Bridge.M11Client.odd() any	first	no	byDerivation	36014	22016	749	0	0	70	29564
+1	Bridge.M11Client.odd() any	today	open	replayedOpen	0	0	0	63479	2103932	57	1937106
+1	Bridge.M11Client.odd() any	after	no	byDerivation	17233	2348	516	0	2246281	47	18769
+1	Bridge.M9Client.partBare(5, 1, 1) any	today	open	replayedOpen	0	0	0	1077	189265	71	143182
+1	Bridge.M9Client.partBare(5, 1, 1) any	after	no	byDerivation	34950	3315	542	0	206498	82	39297
+1	Bridge.M9Client.partBare(5, 1, 1) any	first	no	byDerivation	42382	38948	371	0	0	54	27083
+1	Bridge.M9Client.evens(6) any	after	no	replayedNo	0	0	0	0	211529	54	212671
+1	Bridge.M9Client.evens(6) any	first	no	byDerivation	44991	31653	961	0	0	79	38842
+1	Bridge.M9Client.evens(6) any	today	no	replayedNo	0	0	0	1402	262578	93	181331
+1	Bridge.M9Client.chase() any	first	no	byDerivation	26409	25293	329	0	0	41	31146
+1	Bridge.M9Client.chase() any	today	no	replayedNo	0	0	0	7349	1001228	46	1175013
+1	Bridge.M9Client.chase() any	after	no	replayedNo	0	0	0	0	1222080	55	1032868
+1	Bridge.M9Client.under(5, 9) 2	today	no	replayedNo	0	0	0	1244	180576	35	136984
+1	Bridge.M9Client.under(5, 9) 2	after	no	replayedNo	0	0	0	0	188795	37	153499
+1	Bridge.M9Client.under(5, 9) 2	first	no	byDerivation	33296	24903	285	0	0	27	33803
+1	Bridge.M9Client.under(5, 9) 3	after	yes	replayedYes	0	0	0	0	135930	32	95607
+1	Bridge.M9Client.under(5, 9) 3	first	yes	byPoint	34670	23383	235	0	0	36	28923
+1	Bridge.M9Client.under(5, 9) 3	today	yes	replayedYes	0	0	0	584	142077	44	124693
+1	Bridge.M9Client.upTo() 2	first	no	byDerivation	29506	9008	275	0	0	36	27597
+1	Bridge.M9Client.upTo() 2	today	no	replayedNo	0	0	0	519	85588	51	36110
+1	Bridge.M9Client.upTo() 2	after	no	replayedNo	0	0	0	0	53711	54	37296
+1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	no	replayedNo	0	0	0	370	39622	61	33152
+1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	after	no	replayedNo	0	0	0	0	49068	59	32341
+1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	first	no	replayedNo	7744	0	0	0	44012	61	31227
+1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	after	open	replayedOpen	4279	0	0	0	49573	76	33895
+1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	first	open	replayedOpen	10040	0	0	0	44955	61	32854
+1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	474	52067	74	32905
+1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	first	open	replayedOpen	2033	0	0	0	1163	74	2114
+1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	open	replayedOpen	0	0	0	75	2477	57	1317
+1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	after	open	replayedOpen	131	0	0	0	2287	64	1513
+1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	open	replayedOpen	0	0	0	528	44353	105	31068
+1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	after	open	replayedOpen	4297	0	0	0	45648	79	31829
+1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	first	open	replayedOpen	9371	0	0	0	40492	61	28753
+1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	after	open	replayedOpen	3736	0	0	0	47652	67	28040
+1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	first	open	replayedOpen	8242	0	0	0	40581	61	31189
+1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	511	48765	80	32486
+1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	first	open	replayedOpen	9079	0	0	0	45383	83	33870
+1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	782	52438	74	34788
+1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	after	open	replayedOpen	4377	0	0	0	60422	105	35544
+1	Bridge.M1Client.bounded(⊥) any	today	open	replayedOpen	0	0	0	24	2999	120	1518
+1	Bridge.M1Client.bounded(⊥) any	after	open	replayedOpen	166	0	0	0	2329	63	1325
+1	Bridge.M1Client.bounded(⊥) any	first	open	replayedOpen	1199	0	0	0	945	58	1297
+1	Bridge.M1Client.bounded(⊥) 0	after	open	replayedOpen	134	0	0	0	1888	62	1139
+1	Bridge.M1Client.bounded(⊥) 0	first	open	replayedOpen	1179	0	0	0	887	55	1390
+1	Bridge.M1Client.bounded(⊥) 0	today	open	replayedOpen	0	0	0	28	2631	75	1901
+1	Bridge.M1Client.bounded(4) 4	first	no	byDerivation	48520	22121	453	0	0	57	24159
+1	Bridge.M1Client.bounded(4) 4	today	no	replayedNo	0	0	0	734	92550	68	59703
+1	Bridge.M1Client.bounded(4) 4	after	no	replayedNo	0	0	0	0	88139	68	60231
+1	Bridge.R4Tests.twoPub(3, 1) any	today	no	replayedNo	0	0	0	640	57365	58	36360
+1	Bridge.R4Tests.twoPub(3, 1) any	after	no	replayedNo	0	0	0	0	57914	62	37113
+1	Bridge.R4Tests.twoPub(3, 1) any	first	no	byDerivation	22059	17537	316	0	0	65	16608
+1	Bridge.R4Tests.twoPub(1, 3) 2	after	no	byDerivation	22869	14565	321	0	65483	57	26347
+1	Bridge.R4Tests.twoPub(1, 3) 2	first	no	byDerivation	35600	18890	280	0	0	58	25934
+1	Bridge.R4Tests.twoPub(1, 3) 2	today	open	replayedOpen	0	0	0	425	65343	72	39100
+1	Bridge.R4Tests.mutLo(1, 3) 2	first	no	byDerivation	45121	27077	361	0	0	68	36549
+1	Bridge.R4Tests.mutLo(1, 3) 2	today	no	replayedNo	0	0	0	691	96568	69	63206
+1	Bridge.R4Tests.mutLo(1, 3) 2	after	no	replayedNo	0	0	0	0	94069	57	61578
+1	Bridge.R4Tests.mutLo(3, 1) 3	today	no	replayedNo	0	0	0	727	107954	66	64610
+1	Bridge.R4Tests.mutLo(3, 1) 3	after	no	replayedNo	0	0	0	0	102687	60	65455
+1	Bridge.R4Tests.mutLo(3, 1) 3	first	no	byDerivation	41608	27693	377	0	0	51	24938
+1	Bridge.R4Tests.mutLo(3, 1) 2	after	no	replayedNo	0	0	0	0	89582	70	57478
+1	Bridge.R4Tests.mutLo(3, 1) 2	first	no	byDerivation	43007	26150	348	0	0	94	24702
+1	Bridge.R4Tests.mutLo(3, 1) 2	today	no	replayedNo	0	0	0	572	91545	69	55822
+1	Bridge.R4Tests.mutLo(1, 3) 1	first	yes	byPoint	45312	29360	192	0	0	54	32647
+1	Bridge.R4Tests.mutLo(1, 3) 1	today	yes	replayedYes	0	0	0	313	103455	59	59097
+1	Bridge.R4Tests.mutLo(1, 3) 1	after	yes	replayedYes	0	0	0	0	100016	69	62376
+1	Bridge.M19Client.equation() any	today	no	replayedNo	0	0	0	9689	1085154	69	925833
+1	Bridge.M19Client.equation() any	after	no	replayedNo	0	0	0	0	1047623	59	895142
+1	Bridge.M19Client.equation() any	first	no	byDerivation	28063	26924	530	0	0	61	34593
+1	Bridge.M19Client.raised() any	after	no	replayedNo	0	0	0	0	84274	83	55462
+1	Bridge.M19Client.raised() any	first	no	byDerivation	24885	17078	469	0	0	64	21322
+1	Bridge.M19Client.raised() any	today	no	replayedNo	0	0	0	838	82594	104	50903
+1	Bridge.M19Client.summed() any	first	no	byDerivation	25681	18022	328	0	0	56	21879
+1	Bridge.M19Client.summed() any	today	no	replayedNo	0	0	0	892	98258	146	61200
+1	Bridge.M19Client.summed() any	after	no	replayedNo	0	0	0	0	93717	69	62136
+1	Bridge.M19Client.raised() 0	today	no	replayedNo	0	0	0	712	83533	54	52073
+1	Bridge.M19Client.raised() 0	after	no	replayedNo	0	0	0	0	74704	49	36682
+1	Bridge.M19Client.raised() 0	first	no	byDerivation	32222	11625	255	0	0	38	12275
+2	Bridge.M2Client.between(3, 1) any	first	no	byDerivation	13649	13030	927	0	0	108	11586
+2	Bridge.M2Client.between(3, 1) any	today	no	replayedNo	0	0	0	781	45594	43	31979
+2	Bridge.M2Client.between(3, 1) any	after	no	replayedNo	0	0	0	0	47054	34	32761
+2	Bridge.M2Client.between(3, 1) 2	today	no	replayedNo	0	0	0	497	47394	33	30731
+2	Bridge.M2Client.between(3, 1) 2	after	no	replayedNo	0	0	0	0	45614	33	31951
+2	Bridge.M2Client.between(3, 1) 2	first	no	byDerivation	20760	12587	194	0	0	24	11755
+2	Bridge.M2Client.between(1, 3) 4	after	no	replayedNo	0	0	0	0	60345	31	36737
+2	Bridge.M2Client.between(1, 3) 4	first	no	byDerivation	20804	11857	233	0	0	28	17863
+2	Bridge.M2Client.between(1, 3) 4	today	no	replayedNo	0	0	0	508	56278	30	37458
+2	Bridge.M2Client.between(1, 3) any	first	yes	byPoint	12564	11474	244	0	0	29	14475
+2	Bridge.M2Client.between(1, 3) any	today	yes	replayedYes	0	0	0	171	38763	36	24567
+2	Bridge.M2Client.between(1, 3) any	after	yes	replayedYes	0	0	0	0	37698	30	24268
+2	Bridge.A4Tests.par2(3) any	today	no	replayedNo	0	0	0	3366	309219	60	275905
+2	Bridge.A4Tests.par2(3) any	after	no	replayedNo	0	0	0	0	323382	46	272619
+2	Bridge.A4Tests.par2(3) any	first	no	byDerivation	11843	7983	422	0	0	27	10914
+2	Bridge.A4Tests.par2(3) 3	after	no	replayedNo	0	0	0	0	264116	33	223185
+2	Bridge.A4Tests.par2(3) 3	first	no	byDerivation	22253	9859	300	0	0	25	11598
+2	Bridge.A4Tests.par2(3) 3	today	no	replayedNo	0	0	0	1234	272407	40	229486
+2	Bridge.A4Tests.cs(0) any	first	no	replayedNo	9189	0	0	0	60644	36	46318
+2	Bridge.A4Tests.cs(0) any	today	no	replayedNo	0	0	0	658	66678	38	46776
+2	Bridge.A4Tests.cs(0) any	after	no	replayedNo	0	0	0	0	66187	41	47869
+2	Bridge.A4Tests.cs(1) any	today	open	replayedOpen	0	0	0	464	51411	42	36725
+2	Bridge.A4Tests.cs(1) any	after	open	replayedOpen	6480	0	0	0	50992	42	34917
+2	Bridge.A4Tests.cs(1) any	first	open	replayedOpen	9264	0	0	0	45213	39	34695
+2	Bridge.A4Tests.three(0) any	after	no	byDerivation	15026	1439	188	0	271242	27	13432
+2	Bridge.A4Tests.three(0) any	first	no	byDerivation	18063	16912	200	0	0	28	15485
+2	Bridge.A4Tests.three(0) any	today	open	replayedOpen	0	0	0	1446	269254	39	214137
+2	Bridge.A4Tests.threeH(0) any	first	no	byDerivation	14778	12727	234	0	0	28	14213
+2	Bridge.A4Tests.threeH(0) any	today	no	replayedNo	0	0	0	1512	87934	36	59750
+2	Bridge.A4Tests.threeH(0) any	after	no	replayedNo	0	0	0	0	87784	31	52964
+2	Bridge.A4Tests.twoRows(0) any	today	no	replayedNo	0	0	0	4894	332836	35	293312
+2	Bridge.A4Tests.twoRows(0) any	after	no	replayedNo	0	0	0	0	334946	33	299912
+2	Bridge.A4Tests.twoRows(0) any	first	no	byDerivation	13205	12662	254	0	0	29	12931
+2	Bridge.A5Tests.threeRows(0) any	after	no	byDerivation	12792	1507	202	0	268325	29	13216
+2	Bridge.A5Tests.threeRows(0) any	first	no	byDerivation	16357	15581	288	0	0	35	15107
+2	Bridge.A5Tests.threeRows(0) any	today	open	replayedOpen	0	0	0	1219	283374	39	215490
+2	Bridge.A5Tests.twoSat(0) any	first	yes	byPoint	13663	11231	133	0	0	46	16083
+2	Bridge.A5Tests.twoSat(0) any	today	yes	replayedYes	0	0	0	307	68190	47	49164
+2	Bridge.A5Tests.twoSat(0) any	after	yes	replayedYes	0	0	0	0	105158	109	71942
+2	Bridge.A5Tests.cutFull(0) any	today	no	replayedNo	0	0	0	9552	716463	56	587287
+2	Bridge.A5Tests.cutFull(0) any	after	no	replayedNo	0	0	0	0	716418	68	511925
+2	Bridge.A5Tests.cutFull(0) any	first	no	byDerivation	17490	22158	292	0	0	41	18944
+2	Bridge.A5Tests.cutLess(0) any	after	no	byDerivation	16137	2793	358	0	589615	63	20566
+2	Bridge.A5Tests.cutLess(0) any	first	no	byDerivation	21068	25876	357	0	0	50	21853
+2	Bridge.A5Tests.cutLess(0) any	today	open	replayedOpen	0	0	0	5702	516031	54	476572
+2	Bridge.A5Tests.badHint(0) any	first	no	byDerivation	19828	17940	312	0	0	49	21788
+2	Bridge.A5Tests.badHint(0) any	today	open	replayedOpen	0	0	0	2780	359924	66	373324
+2	Bridge.A5Tests.badHint(0) any	after	no	byDerivation	25616	2767	377	0	557933	73	27104
+2	Bridge.M13Client.round3() any	today	open	replayedOpen	0	0	0	183010	3698669	70	2373908
+2	Bridge.M13Client.round3() any	after	no	byDerivation	35720	3538	570	0	4509166	68	32143
+2	Bridge.M13Client.round3() any	first	no	byDerivation	43752	38779	672	0	0	99	40213
+2	Bridge.M13Client.pinned() 1	after	no	byDerivation	11922	619	291	0	5233693	52	32913
+2	Bridge.M13Client.pinned() 1	first	no	byDerivation	27800	15980	246	0	0	27	29849
+2	Bridge.M13Client.pinned() 1	today	open	replayedOpen	0	0	0	76340	5103656	75	4404476
+2	Bridge.M9Client.part(64, 100, 100) any	first	yes	byPoint	41624	39832	248	0	0	56	50497
+2	Bridge.M9Client.part(64, 100, 100) any	today	yes	replayedYes	0	0	0	1529	225480	60	139867
+2	Bridge.M9Client.part(64, 100, 100) any	after	yes	replayedYes	0	0	0	0	229715	49	143700
+2	Bridge.M9Client.part(100, 10, 200) any	today	yes	replayedYes	0	0	0	1325	247414	46	184655
+2	Bridge.M9Client.part(100, 10, 200) any	after	yes	replayedYes	0	0	0	0	245948	51	179668
+2	Bridge.M9Client.part(100, 10, 200) any	first	yes	byPoint	52893	60237	191	0	0	47	64237
+2	Bridge.M9Client.part(100, 200, 10) any	after	yes	replayedYes	0	0	0	0	268082	97	179415
+2	Bridge.M9Client.part(100, 200, 10) any	first	yes	byPoint	78692	67315	219	0	0	92	60590
+2	Bridge.M9Client.part(100, 200, 10) any	today	yes	replayedYes	0	0	0	1284	220288	47	160951
+2	Bridge.M9Client.part(100, 60, 60) any	first	yes	byPoint	40149	41147	161	0	0	46	49782
+2	Bridge.M9Client.part(100, 60, 60) any	today	yes	replayedYes	0	0	0	1148	284001	53	230849
+2	Bridge.M9Client.part(100, 60, 60) any	after	yes	replayedYes	0	0	0	0	255312	51	273474
+2	Bridge.M9Client.part(1000, 499, 499) any	today	open	replayedOpen	0	0	0	11982	863565	73	647612
+2	Bridge.M9Client.part(1000, 499, 499) any	after	no	byDerivation	21588	1977	397	0	698209	44	193445
+2	Bridge.M9Client.part(1000, 499, 499) any	first	no	byDerivation	187395	198875	347	0	0	53	203064
+2	Bridge.M9Client.part(100, 10, 10) any	after	no	byDerivation	30608	3315	407	0	369902	79	55286
+2	Bridge.M9Client.part(100, 10, 10) any	first	no	byDerivation	39102	38396	383	0	0	44	38755
+2	Bridge.M9Client.part(100, 10, 10) any	today	open	replayedOpen	0	0	0	5499	376517	64	311387
+2	Bridge.M10Client.grow() any	first	no	byDerivation	20147	15408	294	0	0	42	17890
+2	Bridge.M10Client.grow() any	today	no	replayedNo	0	0	0	4381	423017	70	419718
+2	Bridge.M10Client.grow() any	after	no	replayedNo	0	0	0	0	466072	88	444639
+2	Bridge.M10Client.later(1) any	today	no	replayedNo	0	0	0	8657	683535	50	967953
+2	Bridge.M10Client.later(1) any	after	no	replayedNo	0	0	0	0	1081811	61	947977
+2	Bridge.M10Client.later(1) any	first	no	byDerivation	37463	32680	497	0	0	61	34708
+2	Bridge.M9Client.under(100, 200) 60	after	yes	replayedYes	0	0	0	0	599704	79	459346
+2	Bridge.M9Client.under(100, 200) 60	first	yes	byPoint	86165	56792	640	0	0	70	92954
+2	Bridge.M9Client.under(100, 200) 60	today	yes	replayedYes	0	0	0	2284	428283	53	386753
+2	Bridge.M9Client.under(100, 200) 49	first	no	byDerivation	77928	64973	619	0	0	56	59472
+2	Bridge.M9Client.under(100, 200) 49	today	open	replayedOpen	0	0	0	10939	1819100	64	1504097
+2	Bridge.M9Client.under(100, 200) 49	after	no	byDerivation	11655	765	317	0	1534666	35	48410
+2	Bridge.M11Client.doubled(5) any	today	no	replayedNo	0	0	0	3287	346866	57	289975
+2	Bridge.M11Client.doubled(5) any	after	no	replayedNo	0	0	0	0	350076	33	264790
+2	Bridge.M11Client.doubled(5) any	first	no	byDerivation	17603	13922	223	0	0	25	14530
+2	Bridge.M11Client.doubled(4) any	after	yes	replayedYes	0	0	0	0	66876	33	43627
+2	Bridge.M11Client.doubled(4) any	first	yes	byPoint	17573	13832	119	0	0	34	20909
+2	Bridge.M11Client.doubled(4) any	today	yes	replayedYes	0	0	0	246	68251	32	42232
+2	Bridge.M11Client.three(3, 1) any	first	yes	byPoint	23369	20276	161	0	0	31	27995
+2	Bridge.M11Client.three(3, 1) any	today	yes	replayedYes	0	0	0	1707	227825	38	180186
+2	Bridge.M11Client.three(3, 1) any	after	yes	replayedYes	0	0	0	0	231219	37	187372
+2	Bridge.M11Client.three(4, 1) any	today	open	replayedOpen	0	0	0	3929	640068	50	540505
+2	Bridge.M11Client.three(4, 1) any	after	no	byDerivation	19110	1811	260	0	623570	30	21947
+2	Bridge.M11Client.three(4, 1) any	first	no	byDerivation	22490	22271	314	0	0	30	24247
+2	Bridge.M11Client.three(100, 40) any	after	yes	replayedYes	0	0	0	0	895078	37	736281
+2	Bridge.M11Client.three(100, 40) any	first	yes	byPoint	33619	37170	143	0	0	30	40925
+2	Bridge.M11Client.three(100, 40) any	today	yes	replayedYes	0	0	0	7680	861111	35	732778
+2	Bridge.M11Client.three(3, 1) 2	first	yes	replayedYes	43457	0	0	0	187480	36	161216
+2	Bridge.M11Client.three(3, 1) 2	today	yes	replayedYes	0	0	0	1638	222972	39	162005
+2	Bridge.M11Client.three(3, 1) 2	after	yes	replayedYes	0	0	0	0	264513	40	170243
+2	Bridge.M10Client.later(0) any	today	yes	replayedYes	0	0	0	208	81127	37	57477
+2	Bridge.M10Client.later(0) any	after	yes	replayedYes	0	0	0	0	79762	35	55037
+2	Bridge.M10Client.later(0) any	first	yes	byPoint	22301	16623	71	0	0	31	25977
+2	Bridge.M12Client.crowded(30) 1	after	yes	replayedYes	0	0	0	0	697355	35	606464
+2	Bridge.M12Client.crowded(30) 1	first	yes	replayedYes	50316	0	0	0	694672	34	711460
+2	Bridge.M12Client.crowded(30) 1	today	yes	replayedYes	0	0	0	8343	742936	30	591805
+2	Bridge.M11Client.three(100, 40) 80	first	yes	replayedYes	65805	0	0	0	1295535	35	716875
+2	Bridge.M11Client.three(100, 40) 80	today	yes	replayedYes	0	0	0	8174	858000	219	764974
+2	Bridge.M11Client.three(100, 40) 80	after	yes	replayedYes	0	0	0	0	899990	38	937314
+2	Bridge.M12Client.crowded(30) any	today	yes	replayedYes	0	0	0	7383	1034010	33	653240
+2	Bridge.M12Client.crowded(30) any	after	yes	replayedYes	0	0	0	0	773696	38	828254
+2	Bridge.M12Client.crowded(30) any	first	yes	byPoint	46541	44132	282	0	0	48	51683
+2	Bridge.M11Client.three(100, 33) any	after	no	byDerivation	21994	2112	391	0	1450441	46	48403
+2	Bridge.M11Client.three(100, 33) any	first	no	byDerivation	56514	64039	506	0	0	56	51742
+2	Bridge.M11Client.three(100, 33) any	today	open	replayedOpen	0	0	0	9014	1452457	92	1063238
+2	Bridge.M12Client.gap() any	first	no	byDerivation	23561	21282	333	0	0	45	21272
+2	Bridge.M12Client.gap() any	today	open	replayedOpen	0	0	0	183321	2545191	113	2166776
+2	Bridge.M12Client.gap() any	after	no	byDerivation	17787	1550	284	0	1720283	35	16615
+2	Bridge.M12Client.gapSum() any	today	no	replayedNo	0	0	0	82736	1706091	56	1366490
+2	Bridge.M12Client.gapSum() any	after	no	replayedNo	0	0	0	0	1719821	37	1429296
+2	Bridge.M12Client.gapSum() any	first	no	byDerivation	18748	16074	289	0	0	34	18317
+2	Bridge.M13Client.round3H() any	after	no	replayedNo	0	0	0	0	2913796	82	1943201
+2	Bridge.M13Client.round3H() any	first	no	byDerivation	20163	18555	289	0	0	32	19567
+2	Bridge.M13Client.round3H() any	today	no	replayedNo	0	0	0	146290	2312316	41	2083818
+2	Bridge.M13Client.control() any	first	no	byDerivation	48960	45421	1660	0	0	65	55150
+2	Bridge.M13Client.control() any	today	no	replayedNo	0	0	0	3316	558305	159	606602
+2	Bridge.M13Client.control() any	after	no	replayedNo	0	0	0	0	544000	61	582895
+2	Bridge.M13Client.halves() any	today	open	replayedOpen	0	0	0	128758	8096626	56	5630505
+2	Bridge.M13Client.halves() any	after	no	byDerivation	26203	1884	821	0	6338247	57	34771
+2	Bridge.M13Client.halves() any	first	no	byDerivation	25580	26390	731	0	0	34	36664
+2	Bridge.M13Client.pinned() 0	after	yes	replayedYes	0	0	0	0	83288	35	50435
+2	Bridge.M13Client.pinned() 0	first	yes	byPoint	32236	20557	124	0	0	45	22086
+2	Bridge.M13Client.pinned() 0	today	yes	replayedYes	0	0	0	262	81296	41	51414
+2	Bridge.M15Client.pinnedCap() 5	first	no	byDerivation	32638	20718	267	0	0	41	33358
+2	Bridge.M15Client.pinnedCap() 5	today	no	replayedNo	0	0	0	1349	240991	32	218878
+2	Bridge.M15Client.pinnedCap() 5	after	no	replayedNo	0	0	0	0	256055	33	236466
+2	Bridge.M15Client.pinnedOff() 1	today	open	replayedOpen	0	0	0	20838	2538873	65	1944180
+2	Bridge.M15Client.pinnedOff() 1	after	no	byDerivation	11544	731	277	0	2678317	34	29358
+2	Bridge.M15Client.pinnedOff() 1	first	no	byDerivation	25489	16336	282	0	0	30	28812
+2	Bridge.M15Client.chased() 1	after	no	byDerivation	12052	1004	236	0	591680	30	26406
+2	Bridge.M15Client.chased() 1	first	no	byDerivation	25155	14540	237	0	0	29	26607
+2	Bridge.M15Client.chased() 1	today	open	replayedOpen	0	0	0	3628	621943	35	505641
+2	Bridge.M15Client.pinned2() 1	first	yes	byPoint	29936	16607	148	0	0	34	20938
+2	Bridge.M15Client.pinned2() 1	today	yes	replayedYes	0	0	0	208	76179	31	50159
+2	Bridge.M15Client.pinned2() 1	after	yes	replayedYes	0	0	0	0	74546	38	48972
+2	Bridge.M15Client.pinnedBy(1) 1	today	open	replayedOpen	0	0	0	69069	3980544	55	3219090
+2	Bridge.M15Client.pinnedBy(1) 1	after	no	byDerivation	11369	729	302	0	4500014	53	31181
+2	Bridge.M15Client.pinnedBy(1) 1	first	no	byDerivation	29864	27516	384	0	0	56	40461
+2	Bridge.M15Client.pinnedBy(2) 1	after	yes	replayedYes	0	0	0	0	94694	35	60221
+2	Bridge.M15Client.pinnedBy(2) 1	first	yes	byPoint	29755	19377	148	0	0	29	24575
+2	Bridge.M15Client.pinnedBy(2) 1	today	yes	replayedYes	0	0	0	299	90529	39	56839
+2	Bridge.M15Client.pinnedSum() 1	first	open	replayedOpen	39154	0	0	0	543684	38	496190
+2	Bridge.M15Client.pinnedSum() 1	today	open	replayedOpen	0	0	0	6900	584115	41	502954
+2	Bridge.M15Client.pinnedSum() 1	after	open	replayedOpen	12408	0	0	0	550392	39	543570
+2	Bridge.M13Client.round3H() 5	today	no	replayedNo	0	0	0	101579	4643014	57	3727870
+2	Bridge.M13Client.round3H() 5	after	no	replayedNo	0	0	0	0	4793245	56	3992798
+2	Bridge.M13Client.round3H() 5	first	no	replayedNo	44100	0	0	0	5614397	83	5441556
+2	Bridge.M16Client.rounded() any	after	no	byDerivation	16720	1893	645	0	3061320	63	28792
+2	Bridge.M16Client.rounded() any	first	no	byDerivation	20241	22745	533	0	0	40	33798
+2	Bridge.M16Client.rounded() any	today	open	replayedOpen	0	0	0	86967	3612967	106	2836048
+2	Bridge.M1Client.bounded(2) any	first	yes	byPoint	16116	13486	165	0	0	49	21856
+2	Bridge.M1Client.bounded(2) any	today	yes	replayedYes	0	0	0	212	53047	67	34697
+2	Bridge.M1Client.bounded(2) any	after	yes	replayedYes	0	0	0	0	47358	50	46372
+2	Bridge.M1Client.bounded(2) 4	today	no	replayedNo	0	0	0	656	79764	63	64451
+2	Bridge.M1Client.bounded(2) 4	after	no	replayedNo	0	0	0	0	68597	50	46664
+2	Bridge.M1Client.bounded(2) 4	first	no	byDerivation	27523	20269	326	0	0	44	31958
+2	Bridge.M1Client.bounded(4) any	after	no	replayedNo	0	0	0	0	68543	52	41754
+2	Bridge.M1Client.bounded(4) any	first	no	byDerivation	17653	16298	406	0	0	51	16438
+2	Bridge.M1Client.bounded(4) any	today	no	replayedNo	0	0	0	600	61351	52	40200
+2	Bridge.M1Client.bounded(3) 2	first	no	byDerivation	30692	16389	309	0	0	54	28580
+2	Bridge.M1Client.bounded(3) 2	today	no	replayedNo	0	0	0	603	70774	47	47744
+2	Bridge.M1Client.bounded(3) 2	after	no	replayedNo	0	0	0	0	79504	63	49158
+2	Bridge.M1Client.bounded(3) 4	today	no	replayedNo	0	0	0	658	84840	48	53915
+2	Bridge.M1Client.bounded(3) 4	after	no	replayedNo	0	0	0	0	88197	66	53938
+2	Bridge.M1Client.bounded(3) 4	first	no	byDerivation	31123	15078	490	0	0	52	27666
+2	Bridge.M1Tests.nb(4) 4	after	yes	replayedYes	0	0	0	0	55584	57	40443
+2	Bridge.M1Tests.nb(4) 4	first	yes	byPoint	34887	16186	167	0	0	52	28298
+2	Bridge.M1Tests.nb(4) 4	today	yes	replayedYes	0	0	0	159	64082	67	46390
+2	Bridge.M21Client.priced(2, 3) 3	first	yes	byPoint	43369	36042	327	0	0	55	50171
+2	Bridge.M21Client.priced(2, 3) 3	today	open	replayedOpen	0	0	0	891818	15449195	54	15435868
+2	Bridge.M21Client.priced(2, 3) 3	after	yes	byPoint	13844	969	307	0	19988834	71	44293
+2	Bridge.M25Client.halves(7) 0	today	open	replayedOpen	0	0	0	18777	1534732	69	1542840
+2	Bridge.M25Client.halves(7) 0	after	no	byDerivation	12402	690	829	0	1503060	46	46874
+2	Bridge.M25Client.halves(7) 0	first	no	byDerivation	49933	24054	1007	0	0	52	51801
+2	Bridge.M2Client.between(1, 3) 0	after	no	replayedNo	0	0	0	0	98729	40	41478
+2	Bridge.M2Client.between(1, 3) 0	first	no	byDerivation	24749	15022	217	0	0	30	21953
+2	Bridge.M2Client.between(1, 3) 0	today	no	replayedNo	0	0	0	449	69656	56	42960
+2	Bridge.M2Client.between(2, 2) any	first	yes	byPoint	14341	14600	111	0	0	34	17966
+2	Bridge.M2Client.between(2, 2) any	today	yes	replayedYes	0	0	0	192	53816	46	31107
+2	Bridge.M2Client.between(2, 2) any	after	yes	replayedYes	0	0	0	0	60971	58	31843
+2	Bridge.M2Client.between(2, 2) 1	today	no	replayedNo	0	0	0	426	66074	70	40922
+2	Bridge.M2Client.between(2, 2) 1	after	no	replayedNo	0	0	0	0	80133	36	48881
+2	Bridge.M2Client.between(2, 2) 1	first	no	byDerivation	33312	18905	265	0	0	33	25760
+2	Bridge.M2Client.between(2, 2) 3	after	no	replayedNo	0	0	0	0	72580	49	44593
+2	Bridge.M2Client.between(2, 2) 3	first	no	byDerivation	25258	17754	263	0	0	35	25186
+2	Bridge.M2Client.between(2, 2) 3	today	no	replayedNo	0	0	0	654	92746	41	64053
+2	Bridge.M2Client.between'(3, 1) any	first	no	byDerivation	26368	24094	284	0	0	46	22822
+2	Bridge.M2Client.between'(3, 1) any	today	no	replayedNo	0	0	0	495	98619	53	54173
+2	Bridge.M2Client.between'(3, 1) any	after	no	replayedNo	0	0	0	0	97160	53	55432
+2	Bridge.M2Client.between'(1, 3) 4	today	no	replayedNo	0	0	0	618	123611	47	68790
+2	Bridge.M2Client.between'(1, 3) 4	after	no	replayedNo	0	0	0	0	128207	49	68714
+2	Bridge.M2Client.between'(1, 3) 4	first	no	byDerivation	46430	26045	329	0	0	47	22806
+2	Bridge.M2Client.between'(2, 2) 1	after	no	replayedNo	0	0	0	0	73037	37	40178
+2	Bridge.M2Client.between'(2, 2) 1	first	no	byDerivation	26082	14969	234	0	0	32	21466
+2	Bridge.M2Client.between'(2, 2) 1	today	no	replayedNo	0	0	0	370	71270	49	43855
+2	Bridge.M3Client.shifted(0, 3) any	first	yes	byPoint	15818	13047	107	0	0	82	17895
+2	Bridge.M3Client.shifted(0, 3) any	today	yes	replayedYes	0	0	0	208	49189	35	33351
+2	Bridge.M3Client.shifted(0, 3) any	after	yes	replayedYes	0	0	0	0	52593	41	32426
+2	Bridge.M3Client.shifted(0, 3) 0	today	no	replayedNo	0	0	0	438	45317	36	31721
+2	Bridge.M3Client.shifted(0, 3) 0	after	no	replayedNo	0	0	0	0	47285	32	32843
+2	Bridge.M3Client.shifted(0, 3) 0	first	no	byDerivation	25049	15289	185	0	0	31	21005
+2	Bridge.M3Client.shifted(1, 3) any	after	yes	replayedYes	0	0	0	0	49670	33	31567
+2	Bridge.M3Client.shifted(1, 3) any	first	yes	byPoint	14909	14148	102	0	0	34	18282
+2	Bridge.M3Client.shifted(1, 3) any	today	yes	replayedYes	0	0	0	142	47707	135	31379
+2	Bridge.M3Client.shifted(1, 3) 5	first	no	byDerivation	24967	13056	348	0	0	35	22834
+2	Bridge.M3Client.shifted(1, 3) 5	today	no	replayedNo	0	0	0	409	68356	34	43783
+2	Bridge.M3Client.shifted(1, 3) 5	after	no	replayedNo	0	0	0	0	74724	43	45493
+2	Bridge.M3Client.shifted(3, 1) any	today	no	replayedNo	0	0	0	418	57439	44	39031
+2	Bridge.M3Client.shifted(3, 1) any	after	no	replayedNo	0	0	0	0	60121	37	38534
+2	Bridge.M3Client.shifted(3, 1) any	first	no	byDerivation	16265	13693	238	0	0	37	13046
+2	Bridge.M3Client.shifted(2, 2) any	after	yes	replayedYes	0	0	0	0	51443	38	32123
+2	Bridge.M3Client.shifted(2, 2) any	first	yes	byPoint	15473	14521	166	0	0	38	17564
+2	Bridge.M3Client.shifted(2, 2) any	today	yes	replayedYes	0	0	0	162	49134	38	33148
+2	Bridge.M3Client.shifted(3, 1) 2	first	no	byDerivation	26947	20479	288	0	0	47	22275
+2	Bridge.M3Client.shifted(3, 1) 2	today	no	replayedNo	0	0	0	438	64501	39	37190
+2	Bridge.M3Client.shifted(3, 1) 2	after	no	replayedNo	0	0	0	0	65394	39	37943
+2	Bridge.M3Client.shifted'(1, 3) any	today	yes	replayedYes	0	0	0	140	74638	47	32574
+2	Bridge.M3Client.shifted'(1, 3) any	after	yes	replayedYes	0	0	0	0	56386	36	33599
+2	Bridge.M3Client.shifted'(1, 3) any	first	yes	byPoint	17838	16612	105	0	0	37	21448
+2	Bridge.M3Client.shifted'(0, 3) 0	after	no	replayedNo	0	0	0	0	58600	35	39033
+2	Bridge.M3Client.shifted'(0, 3) 0	first	no	byDerivation	27618	16936	161	0	0	25	20473
+2	Bridge.M3Client.shifted'(0, 3) 0	today	no	replayedNo	0	0	0	516	61493	30	36854
+2	Bridge.M3Client.shifted'(1, 3) 5	first	no	byDerivation	31161	15925	209	0	0	27	25730
+2	Bridge.M3Client.shifted'(1, 3) 5	today	no	replayedNo	0	0	0	644	79905	32	62452
+2	Bridge.M3Client.shifted'(1, 3) 5	after	no	replayedNo	0	0	0	0	87995	40	48313
+2	Bridge.M3Client.shifted'(3, 1) any	today	no	replayedNo	0	0	0	467	62398	34	38036
+2	Bridge.M3Client.shifted'(3, 1) any	after	no	replayedNo	0	0	0	0	64894	36	36886
+2	Bridge.M3Client.shifted'(3, 1) any	first	no	byDerivation	16843	14979	202	0	0	29	13776
+2	Bridge.M3Client.shifted(2, 2) 2	after	no	replayedNo	0	0	0	0	62207	34	43713
+2	Bridge.M3Client.shifted(2, 2) 2	first	no	byDerivation	25498	15332	208	0	0	32	25000
+2	Bridge.M3Client.shifted(2, 2) 2	today	no	replayedNo	0	0	0	691	80148	54	58059
+2	Bridge.M3Client.shifted(2, 2) 4	first	no	byDerivation	44544	33785	682	0	0	92	48904
+2	Bridge.M3Client.shifted(2, 2) 4	today	no	replayedNo	0	0	0	869	134977	71	87322
+2	Bridge.M3Client.shifted(2, 2) 4	after	no	replayedNo	0	0	0	0	120683	60	77279
+2	Bridge.M3Client.shifted(0, 3) 5	today	no	replayedNo	0	0	0	680	143978	77	75764
+2	Bridge.M3Client.shifted(0, 3) 5	after	no	replayedNo	0	0	0	0	119149	46	55893
+2	Bridge.M3Client.shifted(0, 3) 5	first	no	byDerivation	32318	17519	291	0	0	40	28807
+2	Bridge.M3Client.shifted(1, 3) 0	after	no	replayedNo	0	0	0	0	57499	61	40768
+2	Bridge.M3Client.shifted(1, 3) 0	first	no	byDerivation	30155	17519	305	0	0	41	27958
+2	Bridge.M3Client.shifted(1, 3) 0	today	no	replayedNo	0	0	0	772	110183	76	71357
+2	Bridge.M3Client.shifted(2, 2) 0	first	no	byDerivation	55369	16524	294	0	0	50	27432
+2	Bridge.M3Client.shifted(2, 2) 0	today	no	replayedNo	0	0	0	512	55655	48	41828
+2	Bridge.M3Client.shifted(2, 2) 0	after	no	replayedNo	0	0	0	0	54936	56	38925
+2	Bridge.M3Client.shifted(2, 2) 5	today	no	replayedNo	0	0	0	717	95427	50	70233
+2	Bridge.M3Client.shifted(2, 2) 5	after	no	replayedNo	0	0	0	0	81843	51	58809
+2	Bridge.M3Client.shifted(2, 2) 5	first	no	byDerivation	32567	18465	296	0	0	47	37580
+2	Bridge.M3Client.shifted(3, 1) 0	after	no	replayedNo	0	0	0	0	55836	49	36449
+2	Bridge.M3Client.shifted(3, 1) 0	first	no	byDerivation	28429	18020	308	0	0	42	16654
+2	Bridge.M3Client.shifted(3, 1) 0	today	no	replayedNo	0	0	0	498	52166	54	36828
+2	Bridge.M3Client.shifted(3, 1) 5	first	no	byDerivation	29477	18772	323	0	0	81	15809
+2	Bridge.M3Client.shifted(3, 1) 5	today	no	replayedNo	0	0	0	580	69613	57	45018
+2	Bridge.M3Client.shifted(3, 1) 5	after	no	replayedNo	0	0	0	0	69844	48	43946
+2	Bridge.M4Client.plusLo(2, 4) any	today	yes	replayedYes	0	0	0	280	65284	55	43338
+2	Bridge.M4Client.plusLo(2, 4) any	after	yes	replayedYes	0	0	0	0	70498	57	44690
+2	Bridge.M4Client.plusLo(2, 4) any	first	yes	byPoint	24120	17225	156	0	0	50	27136
+2	Bridge.M4Client.plusLo(2, 4) 1	after	no	replayedNo	0	0	0	0	62067	50	45695
+2	Bridge.M4Client.plusLo(2, 4) 1	first	no	byDerivation	36217	20676	325	0	0	100	31480
+2	Bridge.M4Client.plusLo(2, 4) 1	today	no	replayedNo	0	0	0	465	48485	30	35433
+2	Bridge.M4Client.plusLo(2, 4) 2	first	no	byDerivation	37590	23302	244	0	0	41	29624
+2	Bridge.M4Client.plusLo(2, 4) 2	today	no	replayedNo	0	0	0	542	62790	33	42190
+2	Bridge.M4Client.plusLo(2, 4) 2	after	no	replayedNo	0	0	0	0	63274	40	41298
+2	Bridge.M4Client.plusLo(2, 4) 7	today	no	replayedNo	0	0	0	529	71100	30	46726
+2	Bridge.M4Client.plusLo(2, 4) 7	after	no	replayedNo	0	0	0	0	74265	37	47181
+2	Bridge.M4Client.plusLo(2, 4) 7	first	no	byDerivation	34849	14477	223	0	0	30	26477
+2	Bridge.M4Client.plusLo(4, 2) any	after	no	replayedNo	0	0	0	0	59424	42	40704
+2	Bridge.M4Client.plusLo(4, 2) any	first	no	byDerivation	19747	14732	211	0	0	31	12808
+2	Bridge.M4Client.plusLo(4, 2) any	today	no	replayedNo	0	0	0	447	61688	41	41231
+2	Bridge.M4Client.plusLo(2, 4) 4	first	yes	byPoint	36003	15917	136	0	0	46	25335
+2	Bridge.M4Client.plusLo(2, 4) 4	today	yes	replayedYes	0	0	0	179	67085	42	45044
+2	Bridge.M4Client.plusLo(2, 4) 4	after	yes	replayedYes	0	0	0	0	94635	46	55233
+2	Bridge.M4Client.plusLo(2, 4) 6	today	yes	replayedYes	0	0	0	223	84403	49	68423
+2	Bridge.M4Client.plusLo(2, 4) 6	after	yes	replayedYes	0	0	0	0	79960	40	38968
+2	Bridge.M4Client.plusLo(2, 4) 6	first	yes	byPoint	32640	14960	104	0	0	26	22639
+2	Bridge.M4Client.plusLo(3, 3) any	after	yes	replayedYes	0	0	0	0	54842	45	36619
+2	Bridge.M4Client.plusLo(3, 3) any	first	yes	byPoint	19020	14181	211	0	0	44	21072
+2	Bridge.M4Client.plusLo(3, 3) any	today	yes	replayedYes	0	0	0	158	58883	37	39361
+2	Bridge.M4Client.plusLo(3, 3) 2	first	no	byDerivation	29974	15798	200	0	0	28	25525
+2	Bridge.M4Client.plusLo(3, 3) 2	today	no	replayedNo	0	0	0	381	54218	42	38002
+2	Bridge.M4Client.plusLo(3, 3) 2	after	no	replayedNo	0	0	0	0	49298	35	37660
+2	Bridge.M4Client.plusLo(3, 3) 5	today	no	replayedNo	0	0	0	503	64805	36	43012
+2	Bridge.M4Client.plusLo(3, 3) 5	after	no	replayedNo	0	0	0	0	65521	34	42883
+2	Bridge.M4Client.plusLo(3, 3) 5	first	no	byDerivation	36618	14803	212	0	0	32	27434
+2	Bridge.M4Client.plusLo(3, 3) 7	after	no	replayedNo	0	0	0	0	91409	138	64655
+2	Bridge.M4Client.plusLo(3, 3) 7	first	no	byDerivation	44899	20901	320	0	0	53	38589
+2	Bridge.M4Client.plusLo(3, 3) 7	today	no	replayedNo	0	0	0	547	106020	51	64550
+2	Bridge.M4Tests.plusLoR(2, 4) 2	first	no	byDerivation	37133	18108	279	0	0	37	33575
+2	Bridge.M4Tests.plusLoR(2, 4) 2	today	no	replayedNo	0	0	0	592	85327	67	58376
+2	Bridge.M4Tests.plusLoR(2, 4) 2	after	no	replayedNo	0	0	0	0	91348	45	60185
+2	Bridge.M4Tests.retLo(2, 4) any	today	yes	replayedYes	0	0	0	218	56693	47	37465
+2	Bridge.M4Tests.retLo(2, 4) any	after	yes	replayedYes	0	0	0	0	61935	49	41250
+2	Bridge.M4Tests.retLo(2, 4) any	first	yes	byPoint	18942	21551	170	0	0	56	24555
+2	Bridge.M4Tests.retLo(2, 4) 3	after	no	replayedNo	0	0	0	0	70543	52	52420
+2	Bridge.M4Tests.retLo(2, 4) 3	first	no	byDerivation	46083	17959	349	0	0	46	28154
+2	Bridge.M4Tests.retLo(2, 4) 3	today	no	replayedNo	0	0	0	535	74771	63	54778
+2	Bridge.M4Tests.retLo(2, 4) 2	first	yes	byPoint	31894	19539	212	0	0	53	25533
+2	Bridge.M4Tests.retLo(2, 4) 2	today	yes	replayedYes	0	0	0	263	94931	82	51082
+2	Bridge.M4Tests.retLo(2, 4) 2	after	yes	replayedYes	0	0	0	0	72384	37	43964
+2	Bridge.M4Tests.maxLo(2, 4) 1	today	open	replayedOpen	0	0	0	1053	178160	46	104142
+2	Bridge.M4Tests.maxLo(2, 4) 1	after	open	replayedOpen	7510	0	0	0	182215	51	111995
+2	Bridge.M4Tests.maxLo(2, 4) 1	first	open	replayedOpen	14728	0	0	0	183164	39	112658
+2	Bridge.M5Client.sum2(2) any	after	yes	replayedYes	0	0	0	0	62773	48	36459
+2	Bridge.M5Client.sum2(2) any	first	yes	byPoint	19503	16323	176	0	0	53	30757
+2	Bridge.M5Client.sum2(2) any	today	yes	replayedYes	0	0	0	253	71205	36	37478
+2	Bridge.M5Client.sum2(2) 0	first	no	replayedNo	38762	0	0	0	102027	48	59282
+2	Bridge.M5Client.sum2(2) 0	today	no	replayedNo	0	0	0	767	103942	35	67856
+2	Bridge.M5Client.sum2(2) 0	after	no	replayedNo	0	0	0	0	108332	40	65908
+2	Bridge.M5Client.sum2(2) 3	today	no	replayedNo	0	0	0	803	115565	35	88579
+2	Bridge.M5Client.sum2(2) 3	after	no	replayedNo	0	0	0	0	139237	48	79618
+2	Bridge.M5Client.sum2(2) 3	first	no	replayedNo	69353	0	0	0	186492	49	85957
+2	Bridge.M5Client.sum2(2) 4	after	yes	replayedYes	0	0	0	0	117080	58	48614
+2	Bridge.M5Client.sum2(2) 4	first	yes	replayedYes	37774	0	0	0	73930	49	49511
+2	Bridge.M5Client.sum2(2) 4	today	yes	replayedYes	0	0	0	293	93050	49	51438
+2	Bridge.M5Client.sum2(2) 1	first	no	replayedNo	41891	0	0	0	151722	71	103340
+2	Bridge.M5Client.sum2(2) 1	today	no	replayedNo	0	0	0	748	137996	64	85270
+2	Bridge.M5Client.sum2(2) 1	after	no	replayedNo	0	0	0	0	140317	49	74042
+2	Bridge.M5Client.sum2(2) 2	today	no	replayedNo	0	0	0	702	148739	55	75976
+2	Bridge.M5Client.sum2(2) 2	after	no	replayedNo	0	0	0	0	123231	84	74691
+2	Bridge.M5Client.sum2(2) 2	first	no	replayedNo	44910	0	0	0	131156	62	77285
+2	Bridge.M5Client.sum2(2) 5	after	yes	replayedYes	0	0	0	0	136702	46	47984
+2	Bridge.M5Client.sum2(2) 5	first	yes	replayedYes	39451	0	0	0	75320	51	48509
+2	Bridge.M5Client.sum2(2) 5	today	yes	replayedYes	0	0	0	282	84311	51	45457
+2	Bridge.M5Client.sum2(0) any	first	yes	byPoint	20075	14405	125	0	0	85	24097
+2	Bridge.M5Client.sum2(0) any	today	yes	replayedYes	0	0	0	308	65453	50	39778
+2	Bridge.M5Client.sum2(0) any	after	yes	replayedYes	0	0	0	0	66598	48	41568
+2	Bridge.M5Tests.sum2U(2, 3) any	today	yes	replayedYes	0	0	0	484	99072	61	77350
+2	Bridge.M5Tests.sum2U(2, 3) any	after	yes	replayedYes	0	0	0	0	135717	69	82049
+2	Bridge.M5Tests.sum2U(2, 3) any	first	yes	byPoint	39361	34352	220	0	0	53	46501
+2	Bridge.M5Tests.sum2U(2, 3) 3	after	no	replayedNo	0	0	0	0	784443	63	661156
+2	Bridge.M5Tests.sum2U(2, 3) 3	first	no	replayedNo	63553	0	0	0	837156	65	740273
+2	Bridge.M5Tests.sum2U(2, 3) 3	today	no	replayedNo	0	0	0	4977	587071	37	599963
+2	Bridge.M5Tests.sum2U(2, 3) 7	first	no	replayedNo	65304	0	0	0	732250	76	608904
+2	Bridge.M5Tests.sum2U(2, 3) 7	today	no	replayedNo	0	0	0	4407	866638	44	648199
+2	Bridge.M5Tests.sum2U(2, 3) 7	after	no	replayedNo	0	0	0	0	862184	43	631768
+2	Bridge.M5Tests.sum2U(3, 2) any	today	no	replayedNo	0	0	0	1292	133630	44	96657
+2	Bridge.M5Tests.sum2U(3, 2) any	after	no	replayedNo	0	0	0	0	120236	48	86322
+2	Bridge.M5Tests.sum2U(3, 2) any	first	no	byDerivation	25854	22949	312	0	0	39	18733
+2	Bridge.M5Tests.dbl(2) 3	after	no	replayedNo	0	0	0	0	187793	51	96937
+2	Bridge.M5Tests.dbl(2) 3	first	no	replayedNo	41258	0	0	0	152496	52	86186
+2	Bridge.M5Tests.dbl(2) 3	today	no	replayedNo	0	0	0	1068	172973	52	76770
+2	Bridge.M5Tests.sumSS(2) 1	first	no	replayedNo	41338	0	0	0	53115	34	40147
+2	Bridge.M5Tests.sumSS(2) 1	today	no	replayedNo	0	0	0	421	64251	41	40608
+2	Bridge.M5Tests.sumSS(2) 1	after	no	replayedNo	0	0	0	0	70567	98	40097
+2	Bridge.M5Tests.sumSS(2) 5	today	no	replayedNo	0	0	0	509	128536	34	73049
+2	Bridge.M5Tests.sumSS(2) 5	after	no	replayedNo	0	0	0	0	115607	33	69941
+2	Bridge.M5Tests.sumSS(2) 5	first	no	replayedNo	40027	0	0	0	110825	79	70015
+2	Bridge.M5Tests.two2(1, 3, 5) any	after	yes	replayedYes	0	0	0	0	60596	38	38567
+2	Bridge.M5Tests.two2(1, 3, 5) any	first	yes	byPoint	17832	24915	254	0	0	54	35487
+2	Bridge.M5Tests.two2(1, 3, 5) any	today	yes	replayedYes	0	0	0	222	62642	41	44318
+2	Bridge.M5Tests.two2(3, 1, 5) any	first	yes	byPoint	19107	20414	192	0	0	46	30234
+2	Bridge.M5Tests.two2(3, 1, 5) any	today	yes	replayedYes	0	0	0	223	86621	62	53826
+2	Bridge.M5Tests.two2(3, 1, 5) any	after	yes	replayedYes	0	0	0	0	71817	48	40716
+2	Bridge.M5Tests.two2(2, 2, 5) any	today	yes	replayedYes	0	0	0	323	65140	45	43598
+2	Bridge.M5Tests.two2(2, 2, 5) any	after	yes	replayedYes	0	0	0	0	71970	47	41253
+2	Bridge.M5Tests.two2(2, 2, 5) any	first	yes	byPoint	18545	19419	150	0	0	37	34381
+2	Bridge.M5Tests.rel2(2) 5	after	yes	replayedYes	0	0	0	0	114896	53	63694
+2	Bridge.M5Tests.rel2(2) 5	first	yes	replayedYes	37380	0	0	0	82341	35	44260
+2	Bridge.M5Tests.rel2(2) 5	today	yes	replayedYes	0	0	0	327	85707	36	41366
+2	Bridge.M6Client.capped(2, 5) 5	first	yes	replayedYes	48348	0	0	0	112182	61	65847
+2	Bridge.M6Client.capped(2, 5) 5	today	yes	replayedYes	0	0	0	237	97563	50	47993
+2	Bridge.M6Client.capped(2, 5) 5	after	yes	replayedYes	0	0	0	0	96822	41	55275
+2	Bridge.M6Client.capped(2, 4) 5	today	no	replayedNo	0	0	0	560	141127	42	73912
+2	Bridge.M6Client.capped(2, 4) 5	after	no	replayedNo	0	0	0	0	134526	40	78218
+2	Bridge.M6Client.capped(2, 4) 5	first	no	replayedNo	39092	0	0	0	151378	34	73586
+2	Bridge.M6Client.capped(2, 4) 4	after	yes	replayedYes	0	0	0	0	113703	47	52048
+2	Bridge.M6Client.capped(2, 4) 4	first	yes	replayedYes	48598	0	0	0	111305	58	71321
+2	Bridge.M6Client.capped(2, 4) 4	today	yes	replayedYes	0	0	0	227	97350	41	46417
+2	Bridge.M6Client.upTo(2) 5	first	yes	replayedYes	32295	0	0	0	67597	32	38163
+2	Bridge.M6Client.upTo(2) 5	today	yes	replayedYes	0	0	0	224	92479	42	57695
+2	Bridge.M6Client.upTo(2) 5	after	yes	replayedYes	0	0	0	0	80115	31	44139
+2	Bridge.M6Client.upTo(2) 3	today	no	replayedNo	0	0	0	762	115606	48	92586
+2	Bridge.M6Client.upTo(2) 3	after	no	replayedNo	0	0	0	0	117322	37	60319
+2	Bridge.M6Client.upTo(2) 3	first	no	replayedNo	33191	0	0	0	112576	35	70916
+2	Bridge.M6Client.downTo(10) 3	after	yes	replayedYes	0	0	0	0	84216	38	47324
+2	Bridge.M6Client.downTo(10) 3	first	yes	replayedYes	45802	0	0	0	85210	50	50290
+2	Bridge.M6Client.downTo(10) 3	today	yes	replayedYes	0	0	0	304	86895	52	47669
+2	Bridge.M6Client.coins(12) 5	first	yes	replayedYes	44367	0	0	0	104774	63	63360
+2	Bridge.M6Client.coins(12) 5	today	yes	replayedYes	0	0	0	363	124282	60	64687
+2	Bridge.M6Client.coins(12) 5	after	yes	replayedYes	0	0	0	0	126377	58	64841
+2	Bridge.M6Client.coins(12) 7	today	no	replayedNo	0	0	0	939	159970	64	97845
+2	Bridge.M6Client.coins(12) 7	after	no	replayedNo	0	0	0	0	157896	58	91747
+2	Bridge.M6Client.coins(12) 7	first	no	replayedNo	59037	0	0	0	141987	62	91338
+2	Bridge.M6Client.parity(10) 3	after	no	replayedNo	0	0	0	0	174783	64	106502
+2	Bridge.M6Client.parity(10) 3	first	no	replayedNo	56229	0	0	0	165611	71	111126
+2	Bridge.M6Client.parity(10) 3	today	no	replayedNo	0	0	0	982	176148	64	104508
+2	Bridge.M5Tests.sum2U(2, 3) 6	first	yes	replayedYes	64151	0	0	0	146631	53	83685
+2	Bridge.M5Tests.sum2U(2, 3) 6	today	yes	replayedYes	0	0	0	444	177120	53	88776
+2	Bridge.M5Tests.sum2U(2, 3) 6	after	yes	replayedYes	0	0	0	0	170442	52	82946
+2	Bridge.M6Tests.twiceOnce(2) 5	today	open	replayedOpen	0	0	0	961	195045	66	109710
+2	Bridge.M6Tests.twiceOnce(2) 5	after	open	replayedOpen	15405	0	0	0	194000	120	112362
+2	Bridge.M6Tests.twiceOnce(2) 5	first	open	replayedOpen	25268	0	0	0	190953	72	108639
+2	Bridge.M7Max.maxF(9, 3) 5	after	yes	replayedYes	0	0	0	0	365235	60	188831
+2	Bridge.M7Max.maxF(9, 3) 5	first	yes	replayedYes	29319	0	0	0	345845	63	185250
+2	Bridge.M7Max.maxF(9, 3) 5	today	yes	replayedYes	0	0	0	964	356773	59	183509
+2	Bridge.M7Max.maxF(3, 9) 5	first	yes	replayedYes	27087	0	0	0	509515	80	277460
+2	Bridge.M7Max.maxF(3, 9) 5	today	yes	replayedYes	0	0	0	1217	532256	69	281226
+2	Bridge.M7Max.maxF(3, 9) 5	after	yes	replayedYes	0	0	0	0	531982	66	284690
+2	Bridge.M7Max.maxF(3, 3) 5	today	no	replayedNo	0	0	0	2936	688296	64	350654
+2	Bridge.M7Max.maxF(3, 3) 5	after	no	replayedNo	0	0	0	0	699794	75	370339
+2	Bridge.M7Max.maxF(3, 3) 5	first	no	replayedNo	25783	0	0	0	687327	124	363652
+2	Bridge.M7Max.maxF(3, 3) any	after	yes	replayedYes	0	0	0	0	191356	64	104881
+2	Bridge.M7Max.maxF(3, 3) any	first	yes	replayedYes	26327	0	0	0	184509	71	103149
+2	Bridge.M7Max.maxF(3, 3) any	today	yes	replayedYes	0	0	0	581	205592	69	101331
+2	Bridge.M7Max.exchanged(3, 9) 5	first	no	replayedNo	29378	0	0	0	699007	69	383827
+2	Bridge.M7Max.exchanged(3, 9) 5	today	no	replayedNo	0	0	0	2723	754136	67	369131
+2	Bridge.M7Max.exchanged(3, 9) 5	after	no	replayedNo	0	0	0	0	716563	89	371757
+2	Bridge.M7Max.exchanged(9, 9) 5	today	yes	replayedYes	0	0	0	831	379135	64	193017
+2	Bridge.M7Max.exchanged(9, 9) 5	after	yes	replayedYes	0	0	0	0	387325	65	199351
+2	Bridge.M7Max.exchanged(9, 9) 5	first	yes	replayedYes	28513	0	0	0	365678	64	186849
+2	Bridge.M7Max.oneList(3, 9) 5	after	no	replayedNo	0	0	0	0	776878	67	388610
+2	Bridge.M7Max.oneList(3, 9) 5	first	no	replayedNo	34821	0	0	0	786699	68	398938
+2	Bridge.M7Max.oneList(3, 9) 5	today	no	replayedNo	0	0	0	1833	816168	58	328881
+2	Bridge.M7Max.oneList(9, 9) 5	first	yes	replayedYes	24486	0	0	0	342132	62	165105
+2	Bridge.M7Max.oneList(9, 9) 5	today	yes	replayedYes	0	0	0	768	321549	55	176342
+2	Bridge.M7Max.oneList(9, 9) 5	after	yes	replayedYes	0	0	0	0	342795	57	150958
+2	Bridge.M7Max.twiceChosen(1) 3	today	yes	replayedYes	0	0	0	380	146869	43	86961
+2	Bridge.M7Max.twiceChosen(1) 3	after	yes	replayedYes	0	0	0	0	139689	49	85744
+2	Bridge.M7Max.twiceChosen(1) 3	first	yes	replayedYes	24088	0	0	0	181198	35	69118
+2	Bridge.M7Max.once(1) 3	after	no	replayedNo	0	0	0	0	121394	34	74520
+2	Bridge.M7Max.once(1) 3	first	no	replayedNo	8129	0	0	0	116225	32	73629
+2	Bridge.M7Max.once(1) 3	today	no	replayedNo	0	0	0	851	119760	42	72805
+2	Bridge.M7Client.twice(3, 9) 4	first	no	replayedNo	29366	0	0	0	78056	30	50626
+2	Bridge.M7Client.twice(3, 9) 4	today	no	replayedNo	0	0	0	469	88212	36	51714
+2	Bridge.M7Client.twice(3, 9) 4	after	no	replayedNo	0	0	0	0	82043	35	49657
+2	Bridge.M7Client.twice(0, 9) 5	today	no	replayedNo	0	0	0	374	68488	29	47730
+2	Bridge.M7Client.twice(0, 9) 5	after	no	replayedNo	0	0	0	0	75065	38	46255
+2	Bridge.M7Client.twice(0, 9) 5	first	no	replayedNo	28804	0	0	0	62742	30	48545
+2	Bridge.M7Client.odd(0) 4	after	no	replayedNo	0	0	0	0	74754	40	43512
+2	Bridge.M7Client.odd(0) 4	first	no	replayedNo	27987	0	0	0	59068	42	43125
+2	Bridge.M7Client.odd(0) 4	today	no	replayedNo	0	0	0	394	68254	32	42112
+2	Bridge.M7Client.odd(0) 0	first	no	replayedNo	25413	0	0	0	34140	40	26058
+2	Bridge.M7Client.odd(0) 0	today	no	replayedNo	0	0	0	475	35108	34	27329
+2	Bridge.M7Client.odd(0) 0	after	no	replayedNo	0	0	0	0	37460	39	27853
+2	Bridge.M7Client.twiceBeside(2) 4	today	no	replayedNo	0	0	0	744	149782	38	82257
+2	Bridge.M7Client.twiceBeside(2) 4	after	no	replayedNo	0	0	0	0	148962	35	88147
+2	Bridge.M7Client.twiceBeside(2) 4	first	no	replayedNo	30575	0	0	0	129413	34	82292
+2	Bridge.M7Client.capped(2, 4) any	after	yes	replayedYes	0	0	0	0	129494	38	59151
+2	Bridge.M7Client.capped(2, 4) any	first	yes	byPoint	23482	21609	258	0	0	55	38775
+2	Bridge.M7Client.capped(2, 4) any	today	yes	replayedYes	0	0	0	222	91850	36	64618
+2	Bridge.M7Client.capped(2, 3) any	first	no	byDerivation	21682	19295	296	0	0	37	19988
+2	Bridge.M7Client.capped(2, 3) any	today	no	replayedNo	0	0	0	609	98767	46	63359
+2	Bridge.M7Client.capped(2, 3) any	after	no	replayedNo	0	0	0	0	93563	36	60116
+2	Bridge.M7Client.ordered(3, 1) any	today	yes	replayedYes	0	0	0	238	87917	33	60200
+2	Bridge.M7Client.ordered(3, 1) any	after	yes	replayedYes	0	0	0	0	90843	39	60195
+2	Bridge.M7Client.ordered(3, 1) any	first	yes	byPoint	22356	17004	130	0	0	32	25114
+2	Bridge.M7Client.ordered(1, 3) any	after	yes	replayedYes	0	0	0	0	92946	80	57777
+2	Bridge.M7Client.ordered(1, 3) any	first	yes	byPoint	21082	17080	135	0	0	37	26497
+2	Bridge.M7Client.ordered(1, 3) any	today	yes	replayedYes	0	0	0	336	94118	35	70915
+2	Bridge.M7Client.climb(0) any	first	no	byDerivation	31051	22441	295	0	0	40	21214
+2	Bridge.M7Client.climb(0) any	today	no	replayedNo	0	0	0	3191	641537	48	433300
+2	Bridge.M7Client.climb(0) any	after	no	replayedNo	0	0	0	0	516874	40	397536
+2	Bridge.M7Client.parity(0) any	today	no	replayedNo	0	0	0	3402	487639	43	419770
+2	Bridge.M7Client.parity(0) any	after	no	replayedNo	0	0	0	0	483272	40	405078
+2	Bridge.M7Client.parity(0) any	first	no	byDerivation	21940	15947	345	0	0	32	15357
+2	Bridge.M7Client.together(5) any	after	yes	replayedYes	0	0	0	0	99855	36	70384
+2	Bridge.M7Client.together(5) any	first	yes	byPoint	17219	12035	123	0	0	46	19336
+2	Bridge.M7Client.together(5) any	today	yes	replayedYes	0	0	0	340	97304	40	64294
+2	Bridge.M7Client.together(0) any	first	yes	byPoint	16450	11463	95	0	0	34	19708
+2	Bridge.M7Client.together(0) any	today	yes	replayedYes	0	0	0	225	57851	32	38257
+2	Bridge.M7Client.together(0) any	after	yes	replayedYes	0	0	0	0	67347	37	40791
+2	Bridge.M7Client.twice(0, 9) 4	today	yes	replayedYes	0	0	0	167	76425	45	39649
+2	Bridge.M7Client.twice(0, 9) 4	after	yes	replayedYes	0	0	0	0	65997	36	38595
+2	Bridge.M7Client.twice(0, 9) 4	first	yes	replayedYes	28949	0	0	0	54820	33	40944
+2	Bridge.M7Client.odd(0) 5	after	yes	replayedYes	0	0	0	0	61654	38	39123
+2	Bridge.M7Client.odd(0) 5	first	yes	replayedYes	28163	0	0	0	46645	39	33947
+2	Bridge.M7Client.odd(0) 5	today	yes	replayedYes	0	0	0	150	56491	50	35723
+2	Bridge.M7Client.twiceBeside(1) 4	first	yes	replayedYes	35763	0	0	0	71642	80	52066
+2	Bridge.M7Client.twiceBeside(1) 4	today	yes	replayedYes	0	0	0	251	97241	39	48794
+2	Bridge.M7Client.twiceBeside(1) 4	after	yes	replayedYes	0	0	0	0	94854	37	50053
+2	Bridge.M7Client.twiceBeside(2) 7	today	no	replayedNo	0	0	0	592	142684	33	85298
+2	Bridge.M7Client.twiceBeside(2) 7	after	no	replayedNo	0	0	0	0	210003	40	79242
+2	Bridge.M7Client.twiceBeside(2) 7	first	no	replayedNo	33098	0	0	0	119260	67	75288
+2	Bridge.M8Client.sides(3, 2) any	after	no	replayedNo	0	0	0	0	725813	43	652914
+2	Bridge.M8Client.sides(3, 2) any	first	no	replayedNo	13773	0	0	0	783453	56	587194
+2	Bridge.M8Client.sides(3, 2) any	today	no	replayedNo	0	0	0	3097	688350	54	558382
+2	Bridge.M8Client.sides(2, 3) any	first	yes	replayedYes	11867	0	0	0	90280	51	51358
+2	Bridge.M8Client.sides(2, 3) any	today	yes	replayedYes	0	0	0	266	98984	36	53446
+2	Bridge.M8Client.sides(2, 3) any	after	yes	replayedYes	0	0	0	0	121682	69	62318
+2	Bridge.M8Client.unreadSide(3, 2) any	today	no	replayedNo	0	0	0	1051	216313	53	149423
+2	Bridge.M8Client.unreadSide(3, 2) any	after	no	replayedNo	0	0	0	0	204146	130	130754
+2	Bridge.M8Client.unreadSide(3, 2) any	first	no	replayedNo	12997	0	0	0	194228	54	148109
+2	Bridge.M8Client.sidesBare(3, 2) any	after	open	replayedOpen	11541	0	0	0	511290	66	390797
+2	Bridge.M8Client.sidesBare(3, 2) any	first	open	replayedOpen	11866	0	0	0	562340	45	344060
+2	Bridge.M8Client.sidesBare(3, 2) any	today	open	replayedOpen	0	0	0	3180	418443	39	316359
+2	Bridge.M8Client.level(2) any	first	yes	byPoint	21780	16113	158	0	0	36	22253
+2	Bridge.M8Client.level(2) any	today	yes	replayedYes	0	0	0	245	79038	39	51009
+2	Bridge.M8Client.level(2) any	after	yes	replayedYes	0	0	0	0	77081	131	50487
+2	Bridge.M8Client.chain(3, 5) any	today	yes	replayedYes	0	0	0	316	121969	35	81002
+2	Bridge.M8Client.chain(3, 5) any	after	yes	replayedYes	0	0	0	0	121213	40	80277
+2	Bridge.M8Client.chain(3, 5) any	first	yes	byPoint	22527	26485	206	0	0	32	32536
+2	Bridge.M8Client.chain(5, 3) any	after	no	replayedNo	0	0	0	0	124817	33	109868
+2	Bridge.M8Client.chain(5, 3) any	first	no	byDerivation	23522	31257	330	0	0	32	32107
+2	Bridge.M8Client.chain(5, 3) any	today	no	replayedNo	0	0	0	790	133808	69	106458
+2	Bridge.M8Client.tail() any	first	no	byDerivation	20228	24022	305	0	0	38	19740
+2	Bridge.M8Client.tail() any	today	no	replayedNo	0	0	0	5887	610614	38	570848
+2	Bridge.M8Client.tail() any	after	no	replayedNo	0	0	0	0	629013	55	568312
+2	Bridge.M8Client.shared(2, 1) any	today	yes	replayedYes	0	0	0	413	140158	35	92963
+2	Bridge.M8Client.shared(2, 1) any	after	yes	replayedYes	0	0	0	0	132177	43	87029
+2	Bridge.M8Client.shared(2, 1) any	first	yes	byPoint	21702	16956	137	0	0	31	24331
+2	Bridge.M8Client.sharedTwice(3, 2) any	after	yes	replayedYes	0	0	0	0	164684	38	123359
+2	Bridge.M8Client.sharedTwice(3, 2) any	first	yes	byPoint	28041	25403	166	0	0	33	33949
+2	Bridge.M8Client.sharedTwice(3, 2) any	today	yes	replayedYes	0	0	0	1368	173478	39	118569
+2	Bridge.M8Client.shared(5, 1) any	first	no	byDerivation	23002	17462	303	0	0	32	18572
+2	Bridge.M8Client.shared(5, 1) any	today	no	replayedNo	0	0	0	1170	135745	33	102730
+2	Bridge.M8Client.shared(5, 1) any	after	no	replayedNo	0	0	0	0	140107	38	101670
+2	Bridge.M8Client.shared(100, 10) any	today	open	replayedOpen	0	0	0	4431	302844	42	249358
+2	Bridge.M8Client.shared(100, 10) any	after	no	byDerivation	17858	1548	220	0	317255	32	31979
+2	Bridge.M8Client.shared(100, 10) any	first	no	byDerivation	33757	32119	246	0	0	35	30413
+2	Bridge.M8Client.threeUp(1) any	after	yes	replayedYes	0	0	0	0	117974	36	88257
+2	Bridge.M8Client.threeUp(1) any	first	yes	byPoint	19265	12108	115	0	0	34	23329
+2	Bridge.M8Client.threeUp(1) any	today	yes	replayedYes	0	0	0	1414	124051	36	81254
+2	Bridge.M8Client.sides(3, 2) 1	first	no	replayedNo	11091	0	0	0	504729	71	347960
+2	Bridge.M8Client.sides(3, 2) 1	today	no	replayedNo	0	0	0	1558	512423	38	348330
+2	Bridge.M8Client.sides(3, 2) 1	after	no	replayedNo	0	0	0	0	497494	37	360730
+2	Bridge.M8Client.readTwice(4) any	today	no	replayedNo	0	0	0	745	136181	33	83738
+2	Bridge.M8Client.readTwice(4) any	after	no	replayedNo	0	0	0	0	139217	38	86449
+2	Bridge.M8Client.readTwice(4) any	first	no	replayedNo	9960	0	0	0	133249	37	81270
+2	Bridge.M7Client.climb(0) 3	after	no	replayedNo	0	0	0	0	432462	51	374379
+2	Bridge.M7Client.climb(0) 3	first	no	replayedNo	34292	0	0	0	435813	76	352981
+2	Bridge.M7Client.climb(0) 3	today	no	replayedNo	0	0	0	1480	432772	36	338780
+2	Bridge.M8Client.shared(100, 90) any	first	yes	byPoint	30425	29998	112	0	0	30	37157
+2	Bridge.M8Client.shared(100, 90) any	today	yes	replayedYes	0	0	0	969	156163	37	115831
+2	Bridge.M8Client.shared(100, 90) any	after	yes	replayedYes	0	0	0	0	166985	38	142427
+2	Bridge.M9Client.part(5, 1, 1) any	today	no	replayedNo	0	0	0	1099	137863	42	98827
+2	Bridge.M9Client.part(5, 1, 1) any	after	no	replayedNo	0	0	0	0	140838	45	106341
+2	Bridge.M9Client.part(5, 1, 1) any	first	no	byDerivation	22002	19786	222	0	0	30	20944
+2	Bridge.M9Client.part(5, 1, 4) any	after	yes	replayedYes	0	0	0	0	142259	34	96267
+2	Bridge.M9Client.part(5, 1, 4) any	first	yes	byPoint	20392	19454	132	0	0	37	27399
+2	Bridge.M9Client.part(5, 1, 4) any	today	yes	replayedYes	0	0	0	650	142587	36	130376
+2	Bridge.M9Client.nested(2, 1) any	first	no	byDerivation	29978	31240	420	0	0	49	36113
+2	Bridge.M9Client.nested(2, 1) any	today	no	replayedNo	0	0	0	2149	350683	59	362404
+2	Bridge.M9Client.nested(2, 1) any	after	no	replayedNo	0	0	0	0	258958	40	260265
+2	Bridge.M9Client.nested(2, 2) any	today	yes	replayedYes	0	0	0	540	184483	44	129995
+2	Bridge.M9Client.nested(2, 2) any	after	yes	replayedYes	0	0	0	0	184872	41	125810
+2	Bridge.M9Client.nested(2, 2) any	first	yes	byPoint	23651	25752	192	0	0	35	34015
+2	Bridge.M9Client.evens(1) any	after	no	replayedNo	0	0	0	0	140850	37	114787
+2	Bridge.M9Client.evens(1) any	first	no	byDerivation	15994	12738	476	0	0	33	14479
+2	Bridge.M9Client.evens(1) any	today	no	replayedNo	0	0	0	1076	146362	39	112272
+2	Bridge.M9Client.nested(13, 12) any	first	no	byDerivation	26329	26927	281	0	0	29	27335
+2	Bridge.M9Client.nested(13, 12) any	today	open	replayedOpen	0	0	0	23180	717831	69	662370
+2	Bridge.M9Client.nested(13, 12) any	after	no	byDerivation	21051	1768	372	0	748033	40	26835
+2	Bridge.M9Client.part(64, 1, 1) any	today	open	replayedOpen	0	0	0	4128	302543	83	242249
+2	Bridge.M9Client.part(64, 1, 1) any	after	no	byDerivation	17179	1609	335	0	283254	34	25262
+2	Bridge.M9Client.part(64, 1, 1) any	first	no	byDerivation	28619	28543	270	0	0	33	29991
+2	Bridge.M9Client.upTo() any	after	yes	replayedYes	0	0	0	0	30436	35	20357
+2	Bridge.M9Client.upTo() any	first	yes	byPoint	10360	7042	65	0	0	38	10381
+2	Bridge.M9Client.upTo() any	today	yes	replayedYes	0	0	0	120	30637	41	20432
+2	Bridge.M9Client.under(5, 9) any	first	yes	byPoint	20861	23369	291	0	0	32	29367
+2	Bridge.M9Client.under(5, 9) any	today	yes	replayedYes	0	0	0	509	155909	49	109564
+2	Bridge.M9Client.under(5, 9) any	after	yes	replayedYes	0	0	0	0	146318	42	105129
+2	Bridge.M9Client.underOr(5, 7) 2	today	no	replayedNo	0	0	0	1497	421734	34	257548
+2	Bridge.M9Client.underOr(5, 7) 2	after	no	replayedNo	0	0	0	0	403844	87	250385
+2	Bridge.M9Client.underOr(5, 7) 2	first	no	replayedNo	13583	0	0	0	414106	33	258251
+2	Bridge.M9Client.underOr(5, 2) 2	after	yes	replayedYes	0	0	0	0	288557	36	177715
+2	Bridge.M9Client.underOr(5, 2) 2	first	yes	replayedYes	13034	0	0	0	280044	33	173320
+2	Bridge.M9Client.underOr(5, 2) 2	today	yes	replayedYes	0	0	0	663	281084	34	170876
+2	Bridge.M9Client.underOr(5, 7) 3	first	yes	replayedYes	12258	0	0	0	232014	40	145140
+2	Bridge.M9Client.underOr(5, 7) 3	today	yes	replayedYes	0	0	0	671	233917	32	135340
+2	Bridge.M9Client.underOr(5, 7) 3	after	yes	replayedYes	0	0	0	0	226786	34	138431
+2	Bridge.M11Client.odd() any	today	open	replayedOpen	0	0	0	44431	1516419	47	1244110
+2	Bridge.M11Client.odd() any	after	no	byDerivation	14453	1358	493	0	1455100	33	15167
+2	Bridge.M11Client.odd() any	first	no	byDerivation	15525	10840	421	0	0	35	16162
+2	Bridge.M9Client.partBare(5, 1, 1) any	after	no	byDerivation	16733	1498	300	0	115654	36	18914
+2	Bridge.M9Client.partBare(5, 1, 1) any	first	no	byDerivation	21387	18237	206	0	0	28	20797
+2	Bridge.M9Client.partBare(5, 1, 1) any	today	open	replayedOpen	0	0	0	711	114032	44	83199
+2	Bridge.M9Client.evens(6) any	first	no	byDerivation	18292	12371	487	0	0	45	15488
+2	Bridge.M9Client.evens(6) any	today	no	replayedNo	0	0	0	1304	153773	45	132417
+2	Bridge.M9Client.evens(6) any	after	no	replayedNo	0	0	0	0	156589	37	123868
+2	Bridge.M9Client.chase() any	today	no	replayedNo	0	0	0	6163	856038	34	775877
+2	Bridge.M9Client.chase() any	after	no	replayedNo	0	0	0	0	814373	56	802549
+2	Bridge.M9Client.chase() any	first	no	byDerivation	20154	17240	307	0	0	30	18864
+2	Bridge.M9Client.under(5, 9) 2	after	no	replayedNo	0	0	0	0	180378	35	140037
+2	Bridge.M9Client.under(5, 9) 2	first	no	byDerivation	31267	21726	268	0	0	28	31737
+2	Bridge.M9Client.under(5, 9) 2	today	no	replayedNo	0	0	0	1099	185563	37	142732
+2	Bridge.M9Client.under(5, 9) 3	first	yes	byPoint	31817	22210	282	0	0	32	27346
+2	Bridge.M9Client.under(5, 9) 3	today	yes	replayedYes	0	0	0	446	135395	39	98771
+2	Bridge.M9Client.under(5, 9) 3	after	yes	replayedYes	0	0	0	0	139838	31	89864
+2	Bridge.M9Client.upTo() 2	today	no	replayedNo	0	0	0	352	41851	30	27733
+2	Bridge.M9Client.upTo() 2	after	no	replayedNo	0	0	0	0	40429	77	27826
+2	Bridge.M9Client.upTo() 2	first	no	byDerivation	18499	7297	186	0	0	26	16187
+2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	after	no	replayedNo	0	0	0	0	24758	36	16472
+2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	first	no	replayedNo	4569	0	0	0	23539	31	16951
+2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	no	replayedNo	0	0	0	195	25095	30	17411
+2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	first	open	replayedOpen	4275	0	0	0	22827	34	16827
+2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	214	25814	32	16561
+2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	after	open	replayedOpen	2262	0	0	0	25882	40	17751
+2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	open	replayedOpen	0	0	0	42	1342	38	824
+2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	after	open	replayedOpen	58	0	0	0	1085	58	711
+2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	first	open	replayedOpen	677	0	0	0	501	28	700
+2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	after	open	replayedOpen	2129	0	0	0	23014	35	15145
+2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	first	open	replayedOpen	4763	0	0	0	21140	40	15751
+2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	open	replayedOpen	0	0	0	286	24265	37	15752
+2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	first	open	replayedOpen	4358	0	0	0	34173	66	15642
+2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	236	23079	33	14993
+2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	after	open	replayedOpen	2175	0	0	0	23362	43	15297
+2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	open	replayedOpen	0	0	0	353	24971	33	15322
+2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	after	open	replayedOpen	2200	0	0	0	23307	38	15193
+2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	first	open	replayedOpen	4540	0	0	0	20781	38	15334
+2	Bridge.M1Client.bounded(⊥) any	after	open	replayedOpen	75	0	0	0	1348	33	669
+2	Bridge.M1Client.bounded(⊥) any	first	open	replayedOpen	559	0	0	0	563	28	621
+2	Bridge.M1Client.bounded(⊥) any	today	open	replayedOpen	0	0	0	9	943	24	592
+2	Bridge.M1Client.bounded(⊥) 0	first	open	replayedOpen	660	0	0	0	456	89	627
+2	Bridge.M1Client.bounded(⊥) 0	today	open	replayedOpen	0	0	0	11	930	29	642
+2	Bridge.M1Client.bounded(⊥) 0	after	open	replayedOpen	63	0	0	0	919	26	672
+2	Bridge.M1Client.bounded(4) 4	today	no	replayedNo	0	0	0	360	45985	30	31315
+2	Bridge.M1Client.bounded(4) 4	after	no	replayedNo	0	0	0	0	44304	33	30305
+2	Bridge.M1Client.bounded(4) 4	first	no	byDerivation	22396	10991	268	0	0	31	11296
+2	Bridge.R4Tests.twoPub(3, 1) any	after	no	replayedNo	0	0	0	0	28564	32	18094
+2	Bridge.R4Tests.twoPub(3, 1) any	first	no	byDerivation	10015	7990	193	0	0	30	8170
+2	Bridge.R4Tests.twoPub(3, 1) any	today	no	replayedNo	0	0	0	258	28971	32	18325
+2	Bridge.R4Tests.twoPub(1, 3) 2	first	no	byDerivation	16540	8469	151	0	0	27	13194
+2	Bridge.R4Tests.twoPub(1, 3) 2	today	open	replayedOpen	0	0	0	215	31483	38	20320
+2	Bridge.R4Tests.twoPub(1, 3) 2	after	no	byDerivation	11389	6608	135	0	31484	23	12903
+2	Bridge.R4Tests.mutLo(1, 3) 2	today	no	replayedNo	0	0	0	348	46238	39	31551
+2	Bridge.R4Tests.mutLo(1, 3) 2	after	no	replayedNo	0	0	0	0	46916	33	30967
+2	Bridge.R4Tests.mutLo(1, 3) 2	first	no	byDerivation	23152	13738	229	0	0	30	18945
+2	Bridge.R4Tests.mutLo(3, 1) 3	after	no	replayedNo	0	0	0	0	56431	31	38253
+2	Bridge.R4Tests.mutLo(3, 1) 3	first	no	byDerivation	22883	12561	213	0	0	70	13608
+2	Bridge.R4Tests.mutLo(3, 1) 3	today	no	replayedNo	0	0	0	432	54718	35	36460
+2	Bridge.R4Tests.mutLo(3, 1) 2	first	no	byDerivation	22064	13054	198	0	0	26	12718
+2	Bridge.R4Tests.mutLo(3, 1) 2	today	no	replayedNo	0	0	0	323	43496	34	28165
+2	Bridge.R4Tests.mutLo(3, 1) 2	after	no	replayedNo	0	0	0	0	44365	36	30131
+2	Bridge.R4Tests.mutLo(1, 3) 1	today	yes	replayedYes	0	0	0	137	49753	44	31713
+2	Bridge.R4Tests.mutLo(1, 3) 1	after	yes	replayedYes	0	0	0	0	50431	33	30095
+2	Bridge.R4Tests.mutLo(1, 3) 1	first	yes	byPoint	21887	12725	125	0	0	34	16666
+2	Bridge.M19Client.equation() any	after	no	replayedNo	0	0	0	0	557727	40	479609
+2	Bridge.M19Client.equation() any	first	no	byDerivation	15484	14304	231	0	0	29	17597
+2	Bridge.M19Client.equation() any	today	no	replayedNo	0	0	0	4397	547615	42	466200
+2	Bridge.M19Client.raised() any	first	no	byDerivation	11639	8508	283	0	0	33	9915
+2	Bridge.M19Client.raised() any	today	no	replayedNo	0	0	0	340	41334	33	27833
+2	Bridge.M19Client.raised() any	after	no	replayedNo	0	0	0	0	41201	40	27719
+2	Bridge.M19Client.summed() any	today	no	replayedNo	0	0	0	455	47595	30	33060
+2	Bridge.M19Client.summed() any	after	no	replayedNo	0	0	0	0	48335	30	30708
+2	Bridge.M19Client.summed() any	first	no	byDerivation	11412	8235	212	0	0	28	9511
+2	Bridge.M19Client.raised() 0	after	no	replayedNo	0	0	0	0	37939	33	26102
+2	Bridge.M19Client.raised() 0	first	no	byDerivation	19745	9365	183	0	0	24	9375
+2	Bridge.M19Client.raised() 0	today	no	replayedNo	0	0	0	281	39671	32	27198
