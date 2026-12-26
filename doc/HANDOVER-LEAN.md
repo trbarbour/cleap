@@ -27,21 +27,21 @@ Tim sets direction and decides production adoption, public contracts, solver def
 
 ## Review checkpoint
 
-Latest Lean review [#692](https://github.com/trbarbour/cleap/pull/692) · [Review](REVIEW-LEAN-AFTER-654.md) · [Fourteen briefs](TASK-LEAN-AFTER-654.md) · [Main checked for this handover at #694](https://github.com/trbarbour/cleap/tree/b271ea46354289a6ed5a77db227f3c08cf0e56d2)
+[Lean review after #692](REVIEW-LEAN-AFTER-692.md) · [Sixteen briefs](TASK-LEAN-AFTER-692.md) · [Inspected main at #698](https://github.com/trbarbour/cleap/tree/7377f5361e2c0a1999990e0e43848f3728609883)
 
-The studies use the [fixed tree at #675](https://github.com/trbarbour/cleap/tree/790d90cbdaf2f1a57158c51a9e8d1c71c5ebac54). The later handover checkpoint does not move that baseline. All fourteen can start independently. Priorities are M46, M47, M48, M53, REP35 and REP38. Check actual ownership before dispatch. These are investigations. Tim has not adopted a new solver or command through #692.
+**Twelve independent starts** on the inspected main. Prioritise M56, M57, M60, REP39, REP41 and REP43. Keep M47, M50 and M54 with their owners. They had no visible study PR at this cut. The [review table](REVIEW-LEAN-AFTER-692.md#evidence-and-status) records exact heads of eleven open studies. Check final diffs, CI and batch membership. Do not assume any proposed changes have landed.
 
-| Work | Current evidence and next decision |
+| Work | Question to carry forward |
 | --- | --- |
-| M46–48 | [M39](reports/REPORT-M39.md) and [M45](reports/REPORT-M45.md) expose eager allocation up to the largest coefficient, including derived rows. Bound it before allocation. Test execution with kernel confirmation. [M38](reports/REPORT-M38.md) option A, supplied derivations, is the recommended first adoption candidate. Defer automatic table rules. Trying M30 after an eligible miss preserves previous successful replies. Trying it first can change the witness. |
-| M49–51 | [M40](reports/REPORT-M40.md) finds points and [M41](reports/REPORT-M41.md) recovers the eleven original exclusions with straight derivations. Keep split trees private. Measure boxes followed by a dive, large-numeral replay and fact eviction with intact proof references. |
-| M52–55 | [M42](reports/REPORT-M42.md), [M43](reports/REPORT-M43.md) and [M44](reports/REPORT-M44.md) motivate primitive rows, mixed-column chains, redundancy proofs and shared residue exclusions. Stop a row-only chain at an unsupported congruence. One point suffices for existence. Exclusion requires coverage. |
-| REP35–37 | [REP31](reports/REPORT-REP31.md) relates source counts to shares for a finite fragment. Prove label freshness and sufficient node budgets separately. Account for inactive fields of finite constructors. |
-| REP38 | [REP32](reports/REPORT-REP32.md) proves 23 orders suffice and are least among subsets of the three-field family of 26. Keep the 26-test executable procedure. Which of 92 remaining four-field tests are necessary? [REP34](reports/REPORT-REP34.md) supports deferring a five-observation command until a client needs it. |
+| M56–58 | Can input proofs, bit limits and sparse triple objectives improve bounded search without losing earlier claims? M46's full-table shortcut is specific to append-only facts. M51 can replace a dominated row even at capacity. |
+| M59–62 | Check exhaustive-failure caching, redundant congruences, partial residue coverage and point routing. Preserve original coordinates, witness and order contracts. M55 favours trying original rows for exclusion first. |
+| REP39–41 | Make unread results explicit, distinguish fresh calls from sharing and count only active fields of nested finite values. Assignment counts and histories differ. |
+| REP42–43 | Separate repeated evaluation from repeated use. Test adaptive clients under a fixed observation. REP38's proposed unique minimum of 84 concerns a family of 108 orders only. |
+| Four conditional studies | M63 waits for M46 and M51, M64 for M52 and M53, REP44 for REP35 and REP36, REP45 for REP38. Pin a new landed base per combination. |
 
-Since the review cut, M43 (#687) and M39 (#688) merged. Compare final versions with the previously reviewed heads before relying on changes. REP33 was retired after REP32. [#693](https://github.com/trbarbour/cleap/pull/693) reports an already performed bounded search. Preserve useful controls without reassigning it.
+**Tim's next decision.** The reviewer recommends M48 option A for supplied derivations under existing guard and value roots, after landing and compatibility checks. This broadens permitted evidence. No adoption is authorised here. Keep automated table search, new solver defaults and public commands separate. Recheck M33's measurement programs as well as the library.
 
-**Integration.** #686 added download limits and #690 made batching a standing option. Tim prefers generating derived files at build time. [I43 #695](https://github.com/trbarbour/cleap/pull/695) pursues that direction, superseding the earlier plan to reconcile committed lists. Check its status and the [integration log update #696](https://github.com/trbarbour/cleap/pull/696) before advising on throughput. Open heads at the checkpoint were #693 (`71601a269c`), #695 (`507ada3b43`) and #696 (`acb3c4f8bb`). Leave [I38](reports/REPORT-I38.md) with its owner and check rollout evidence separately from green CI.
+M39 and M43 report texts matched the previous review. REP33 (#693) adds bounded corroboration of REP32. I43 (#695) landed build-time generation of three lists. Keep individual entries and never restore generated lists to Git. [Integration log §3.21](integration/merge-log.md) (#696) records the standing batch decision. Check actual post-I43 Lean throughput before attributing improvement. Leave I38 and CI repairs with their owners.
 
 ## Parallel work and landing
 
