@@ -1,6 +1,6 @@
 # Report: step CA22O (one report, indexed keys and the shorter key list together)
 
-26 December 2026 · Claude for Timothy Barbour · Brief [CA22O](../TASK-AGDA-CA22.md#ca22o) · Builds on [CA20F](REPORT-CA20F.md), [CA21K](REPORT-CA21K.md), [CA21L](REPORT-CA21L.md), [CA19G](REPORT-CA19G.md) · Trace [`doc/trace/CA22O.md`](../trace/CA22O.md) · Base `BASE` · Sources [`agda/clients/CA22O/`](../../agda/clients/CA22O), [`agda/test/refused/CA22O/`](../../agda/test/refused/CA22O), [`agda/ca22o/`](../../agda/ca22o)
+26 December 2026 · Claude for Timothy Barbour · Brief [CA22O](../TASK-AGDA-CA22.md#ca22o) · Builds on [CA20F](REPORT-CA20F.md), [CA21K](REPORT-CA21K.md), [CA21L](REPORT-CA21L.md), [CA19G](REPORT-CA19G.md) · Trace [`doc/trace/CA22O.md`](../trace/CA22O.md) · Base `1a04decf` · Sources [`agda/clients/CA22O/`](../../agda/clients/CA22O), [`agda/test/refused/CA22O/`](../../agda/test/refused/CA22O), [`agda/ca22o/`](../../agda/ca22o)
 
 ## 1. Answer
 
@@ -103,6 +103,8 @@ These are inputs for the next design round. No decision of Tim's is needed for t
 - `nix-shell agda/toolchain.nix --run 'python3 agda/ca22o/run.py check'`, about four minutes.
 - `nix-shell agda/toolchain.nix --run 'python3 agda/ca22o/run.py measure 7 <raw.csv>'`, on an idle machine. The samples are in `agda/ca22o/raw.csv`, the summary in `measured.txt`.
 - `agda/caf2/run.sh roots $(cat agda/ca22o/roots.txt)`: exit 0.
-- `python3 agda/caf3/gate.py inventory --base BASE`: passed.
+- `python3 agda/caf3/gate.py inventory --base 1a04decf`: passed.
+- **The base has CA21K and CA21L as they were reviewed**: PR 752 at `5ee31314` and PR 751 at `dd92ba64`, with no change since. Their own `run.py check` passes there.
+- **The times were taken before the two landed**, on a copy of main with their files added. No file that the program is made from has changed since. The outputs and counts were made again on the base, and are the same.
 - `agda/scripts/check.sh`, all eight parts, runs in CI and is what this step lands on. I didn't run the whole of it here.
 - Agda 2.8.0.2 from `agda/toolchain.nix`, unchanged. Trusted: Agda, GHC, its counters, and the runner's account in Python.

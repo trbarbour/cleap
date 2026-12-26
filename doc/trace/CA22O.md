@@ -1,6 +1,6 @@
 # Step CA22O: one report, indexed keys and the shorter key list together (26 December)
 
-Source: `doc/TASK-AGDA-CA22.md`, CA22O (PR 753). Starting commit `BASE`, which has CA20F, CA20H, CA21K and CA21L. Report `doc/reports/REPORT-CA22O.md`. New files only, under `agda/clients/CA22O/`, `agda/test/refused/CA22O/` and `agda/ca22o/`, with their lines in `agda/caf3/inventory/CA22O.tsv`. CA15E, CA19F, CA19G, CA20F, CA21K, CA21L, the runtime, the generator, shared modules, `check.sh`, CI and the pin are unchanged.
+Source: `doc/TASK-AGDA-CA22.md`, CA22O (PR 753). Starting commit `1a04decf47dc6f851fd29c010f96158c1f971e44`, which has CA20F, CA20H, CA21K and CA21L. Report `doc/reports/REPORT-CA22O.md`. New files only, under `agda/clients/CA22O/`, `agda/test/refused/CA22O/` and `agda/ca22o/`, with their lines in `agda/caf3/inventory/CA22O.tsv`. CA15E, CA19F, CA19G, CA20F, CA21K, CA21L, the runtime, the generator, shared modules, `check.sh`, CI and the pin are unchanged.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |
