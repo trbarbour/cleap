@@ -1,0 +1,3 @@
+# Step REP36 (doc/TASK-LEAN-AFTER-654.md): a node budget that is enough, an experiment.
+Cleap/Bridge/REP36Budget.lean
+Cleap/Tests/REP36Nodes.lean
