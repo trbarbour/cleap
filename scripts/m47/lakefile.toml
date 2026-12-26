@@ -1,0 +1,16 @@
+# Step M47 (doc/TASK-LEAN-AFTER-654.md): a reply read by running the search, outside the build. `run.sh` says how to use it.
+name = "M47Measure"
+defaultTargets = ["M47"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M33Measure"
+path = "../m33"
+
+[[lean_lib]]
+name = "M47"
+roots = ["Execute", "Today", "Compare"]
