@@ -1,4 +1,5 @@
 # CLeaP work streams
+**Agda after CA25** · [Review](REVIEW-AGDA-CA25.md) · [Dispatch](TASK-AGDA-CA26.md#dispatch) · [Checkpoint](HANDOVER-AGDA.md#checkpoint-after-ca25). This supersedes CA24 and CA25 wherever listed. CA26A–N and CAF13 start independently on #920. [Six more](TASK-AGDA-CA26.md#after-landing) wait for named implementations. Claude chooses concurrency and preserves existing owners.
 
 **Current Agda dispatch** · [CA24 and CAF11](TASK-AGDA-CA24.md#dispatch) supersede the CA22 and CA23 start lists below. Use the [review](REVIEW-AGDA-CA23.md) and [current checkpoint](HANDOVER-AGDA.md#current-checkpoint-after-ca23). Fifteen studies start independently on #863. Release [five more](TASK-AGDA-CA24.md#after-landing) only on their named landings.
 
