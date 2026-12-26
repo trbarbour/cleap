@@ -19,7 +19,7 @@ namespace Cleap.Bridge.LineMember
 open Cleap.Source (Ctx Ty Tm Var Val Env Total Derives)
 open Cleap.Bridge.Alts
 open Cleap.Bridge.NegTable (EnvTotal Inp Reaches Member MemberSource WitnessSource)
-open Cleap.Bridge.ValueAnswer (candidate? reachOk reachOk_sound member? unread? Unread)
+open Cleap.Bridge.ValueAnswer (candidate? reachOk reachOk_sound reachBin reachBin_eq reachBin_sound member? unread? Unread)
 open Cleap.Bridge.ValRule (lineCert? lineCert?_sound linesCert? linesCert?_ok linesCert?_complete linesOk linesOk_excl LineCert)
 open Cleap.Bridge.AnyWitness (guardWitness?)
 
@@ -109,9 +109,9 @@ def lineMember? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) (p :
     (hp : p ∈ alts e) : Option (Member ρ e v) :=
   match candidate? ρ (line p.2) v with
   | none => none
-  | some us => if h : reachOk us ρ (line p.2) v = true then
-      some { unknowns := us.take (frees e), reach := (reaches_of_line hp (reachOk_sound h)).2, path := p.1,
-             along := .inr ⟨p, hp, rfl, (reaches_of_line hp (reachOk_sound h)).1⟩ }
+  | some us => if h : reachBin us ρ (line p.2) v = true then
+      some { unknowns := us.take (frees e), reach := (reaches_of_line hp (reachBin_sound h)).2, path := p.1,
+             along := .inr ⟨p, hp, rfl, (reaches_of_line hp (reachBin_sound h)).1⟩ }
     else none
 
 /-- The first member on the alternatives of a list. -/
@@ -151,7 +151,7 @@ theorem firstMember?_some {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : V
       | head =>
         obtain ⟨us, h1, h2⟩ := hp
         unfold lineMember? at hn
-        simp only [h1, h2, dite_true] at hn
+        simp only [h1, reachBin_eq.trans h2, dite_true] at hn
         cases hn
       | tail _ hm => exact firstMember?_some hp _ hm
 
@@ -219,7 +219,7 @@ def undecidedFrom {Γ : Ctx} {a : Ty} (ρ : Env Γ) (v : Val a) :
     List (List Bool × Tm Γ a) → Nat → Option (Nat × Option Unread)
   | [], _ => none
   | p :: ps, i =>
-    if ((candidate? ρ p.2 v).any fun us => reachOk us ρ p.2 v) || (lineCert? ρ p.2 v).isSome then undecidedFrom ρ v ps (i + 1)
+    if ((candidate? ρ p.2 v).any fun us => reachBin us ρ p.2 v) || (lineCert? ρ p.2 v).isSome then undecidedFrom ρ v ps (i + 1)
     else some (i, unread? ρ p.2 v)
 
 /-- **Why a value of a term with choices has no answer**: the first alternative left open, numbered from 1. -/
