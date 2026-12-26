@@ -48,4 +48,4 @@ If both arms pass, prefer `exact`, which says more. If 4 alone fails, name the r
 
 ## Changes after this was fixed
 
-None yet.
+- **More runs where an arm lost time.** Three runs of a slow request differ by more than the 100 ms of the rule. So each client request where the median of an arm was over 30 ms above today's ran eight more times (`repeats.tsv`). For these requests, measure 5 takes the median of all eleven runs.

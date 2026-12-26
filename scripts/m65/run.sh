@@ -15,6 +15,6 @@ python3 -B ../m33/cases.py "$out"
 lake build
 export LEAN_PATH=$(lake env printenv LEAN_PATH)
 lean -Dbackward.match.sparseCases=false Check.lean
-for part in client limits generated controls; do python3 -B compare.py "$out" "$part"; done
+for part in client repeats limits generated controls; do python3 -B compare.py "$out" "$part"; done
 ./large.sh "$out"
 python3 -B summary.py "$out"
