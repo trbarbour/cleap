@@ -1,0 +1,16 @@
+# Step M56 (doc/TASK-LEAN-AFTER-692.md): step M30's finder with and without a division of the input, outside the build. `run.sh` says how to use it.
+name = "M56Measure"
+defaultTargets = ["m56"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m56"
+root = "Measure"

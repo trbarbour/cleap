@@ -17,6 +17,7 @@ import System.Environment (getArgs)
 import System.Exit (die)
 
 import Agda.Interaction.Options (PragmaOptions, defaultOptions, optIncludePaths)
+import Agda.Syntax.Builtin (getBuiltinId)
 import Agda.Syntax.Common.Pretty (prettyShow)
 import Agda.TypeChecking.Monad.Base
 import Agda.TypeChecking.Monad.Options (setCommandLineOptions)
@@ -48,6 +49,7 @@ describe source i = do
   forM_ (iImportedModules i) $ \ (m, _) -> say "import" [prettyShow m]
   forM_ (optionFields (iOptionsUsed i)) $ \ (name, setting) -> say "option" [name, setting]
   forM_ (Map.keys (iForeignCode i)) $ \ backend -> say "foreign" [prettyShow backend]
+  forM_ (Map.toList (iBuiltin i)) $ \ (name, b) -> say "binding" [case b of { Prim _ -> "primitive"; _ -> "builtin" }, getBuiltinId name]
   forM_ (Set.toList (iWarnings i)) $ \ w -> say "warning" [show (warningName (tcWarning w))]
   forM_ (HashMap.toList (sigDefinitions' (iSignature i))) $ \ (name, d) -> do
     case theDef d of

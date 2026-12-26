@@ -1,0 +1,36 @@
+compared: 15131 requests, 18 of them with results written by hand; none differs
+case | quota | engine | looks | prices | solver calls | steps in the solver's list | steps that turn rows into bits | `Work`: rows made
+a full tree of 256 blocks | 0 | page | 0 | 0 | 0 | 0 | 0 | 0
+a full tree of 256 blocks | 0 | whole, then its page | 255 | 256 | 0 | 0 | 0 | 512
+a full tree of 256 blocks | 1 | page | 8 | 1 | 1 | 1 | 1 | 2
+a full tree of 256 blocks | 1 | whole, then its page | 255 | 256 | 1 | 1 | 1 | 512
+a full tree of 256 blocks | 9 | page | 11 | 5 | 5 | 5 | 9 | 10
+a full tree of 256 blocks | 9 | whole, then its page | 255 | 256 | 5 | 5 | 9 | 512
+a full tree of 256 blocks | 511 | page | 255 | 256 | 256 | 256 | 511 | 512
+a full tree of 256 blocks | 511 | whole, then its page | 255 | 256 | 256 | 256 | 511 | 512
+a full tree of 256 blocks | 512 | page | 255 | 256 | 256 | 256 | 512 | 512
+a full tree of 256 blocks | 512 | whole, then its page | 255 | 256 | 256 | 256 | 512 | 512
+a full tree of 256 blocks | 513 | page | 255 | 256 | 256 | 256 | 512 | 512
+a full tree of 256 blocks | 513 | whole, then its page | 255 | 256 | 256 | 256 | 512 | 512
+one answer, 256 failing blocks | 1 | page | 1 | 1 | 1 | 0 | 0 | 1
+one answer, 256 failing blocks | 1 | whole, then its page | 256 | 257 | 1 | 0 | 0 | 1
+one answer, 256 failing blocks | 2 | page | 256 | 257 | 257 | 0 | 0 | 1
+one answer, 256 failing blocks | 2 | whole, then its page | 256 | 257 | 257 | 0 | 0 | 1
+one answer, then too little fuel | 1 | page | 1 | 1 | 1 | 0 | 0 | 1
+one answer, then too little fuel | 1 | whole, then its page | 16 | 1 | 1 | 0 | 0 | 1
+one answer, then too little fuel | 2 | page | 16 | 1 | 1 | 0 | 0 | 1
+one answer, then too little fuel | 2 | whole, then its page | 16 | 1 | 1 | 0 | 0 | 1
+one block with 1,024 rows | 1 | page | 0 | 1 | 1 | 10 | 10 | 1024
+one block with 1,024 rows | 1 | whole, then its page | 0 | 1 | 1 | 10 | 10 | 1024
+one block with 1,024 rows | 9 | page | 0 | 1 | 1 | 17 | 90 | 1024
+one block with 1,024 rows | 9 | whole, then its page | 0 | 1 | 1 | 17 | 90 | 1024
+one block with 1,024 rows | 1025 | page | 0 | 1 | 1 | 1023 | 10240 | 1024
+one block with 1,024 rows | 1025 | whole, then its page | 0 | 1 | 1 | 1023 | 10240 | 1024
+one answer, 2^60 blocks beside it | 1 | page | 1 | 1 | 1 | 0 | 0 | 1
+a full tree of 2^60 blocks | 9 | page | 63 | 5 | 5 | 5 | 9 | 10
+one block with 2^60 rows | 3 | page | 0 | 1 | 1 | 61 | 180 | 2^60
+oln 60 99 1 | whole, then its page: stopped after 20 s
+ofn 60 99 9 | whole, then its page: stopped after 20 s
+own 60 60 3 | 0 576460752303423488 288230376151711744 filled
+compared: 15131 requests, 18 of them with results written by hand; none differs
+case | quota | engine | looks | prices | solver calls | steps in the solver's list | steps that turn rows into bits | `Work`: rows made
