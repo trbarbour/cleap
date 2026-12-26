@@ -108,15 +108,12 @@ def bits (z : Int) : Nat := if z = 0 then 0 else z.natAbs.log2 + 1
 def rowBits (r : Row) : Nat := r.1.foldl (fun m c => max m (bits c)) (bits r.2)
 def tabBits (t : Tab) : Nat := t.eqns.foldl (fun m r => max m (rowBits (r.entries, r.const))) (bits t.den)
 
-/-- Step M30's `settle` and `bound`, step by step, with the largest table entry so far. One step has a new table, so a step of fuel at a time shows them all. -/
-partial def settle (peak fuel : Nat) (t : Tab) : Corner × Nat × Nat :=
-  match t.settle 0 with
-  | (.spent, _) => if fuel = 0 then (.spent, 0, peak) else
-    -- the next table is the one after one more step
-    match stepSettle t with
-    | some t => settle (max peak (tabBits t)) (fuel - 1) t
-    | none => (.spent, 0, peak)
-  | (c, _) => (c, fuel, peak)
+/-- Step M30's `settle` and `bound`, step by step, with the largest table entry so far. Without fuel these say whether a step is wanted, and the step is made here. -/
+def settle (peak : Nat) : (fuel : Nat) → Tab → Corner × Nat × Nat
+  | 0, t => ((t.settle 0).1, 0, peak)
+  | fuel + 1, t => match t.settle 0, stepSettle t with
+    | (.spent, _), some t => settle (max peak (tabBits t)) fuel t
+    | (c, _), _ => (c, fuel + 1, peak)
 where
   stepSettle (t : Tab) : Option Tab := do
     let bad := t.eqns.foldl (init := (none : Option Eqn)) fun best r =>
@@ -127,15 +124,13 @@ where
     let q ← t.enters r (· < 0)
     return t.pivot r q
 
-partial def bound (j peak fuel : Nat) (t : Tab) : Best × Nat × Nat :=
-  match t.bound j 0 with
-  | (.spent, _) => if fuel = 0 then (.spent, 0, peak) else
-    match stepBound t with
-    | some t => bound j (max peak (tabBits t)) (fuel - 1) t
-    | none => (.spent, 0, peak)
-  | (b, _) => (b, fuel, peak)
+def bound (j peak : Nat) : (fuel : Nat) → Tab → Best × Nat × Nat
+  | 0, t => ((t.bound j 0).1, 0, peak)
+  | fuel + 1, t => match t.bound j 0, stepBound j t with
+    | (.spent, _), some t => bound j (max peak (tabBits t)) fuel t
+    | (b, _), _ => (b, fuel + 1, peak)
 where
-  stepBound (t : Tab) : Option Tab := do
+  stepBound (j : Nat) (t : Tab) : Option Tab := do
     let q ← match t.eqns.find? (·.owner == .unknown j) with
       | some r => t.enters r (· < 0)
       | none => t.columns.findIdx? (· == Src.unknown j)

@@ -72,7 +72,7 @@ structure Limits where
   /-- Guards and derived facts together. -/
   facts : Nat := 60
   /-- Divisors tried, for all facts and rounds together. -/
-  divisors : Nat := 10000
+  divisors : Nat := 1000
 
 def Limits.old (lim : Limits) : M30Bound.Limits := ⟨lim.rounds, lim.pivots, lim.facts⟩
 
@@ -169,7 +169,7 @@ theorem divisors_eq (s : Src) (r : Row) (allow todo d : Nat) (st : σ) :
     | succ todo =>
       have h := ih todo (d + 1) (f st (cut s r d))
       rw [divisors]
-      exact ⟨by rw [h.1]; simp [cutsFrom, List.range'_succ], by rw [h.2.1]; omega, by rw [h.2.2]; omega⟩
+      exact ⟨by rw [h.1]; simp [cutsFrom, List.range'_succ], by rw [h.2.1]; omega, h.2.2.trans ⟨Nat.succ_le_succ, Nat.le_of_succ_le_succ⟩⟩
 
 /-- The three claims below, together. -/
 theorem walk_spec (facts : List (Src × Row)) (allow : Nat) (st : σ) :
@@ -190,12 +190,15 @@ theorem walk_spec (facts : List (Src × Row)) (allow : Nat) (st : σ) :
       dsimp only at h2 ⊢
       rw [h2] at h
       have := h3.mp rfl
+      clear h3
+      obtain ⟨g1, g2, g3⟩ := h
       rw [h2]
-      exact ⟨h.1, by rw [h.2.1]; omega, by rw [h.2.2]; omega⟩
+      exact ⟨g1, by clear g3; omega, g3.trans ⟨fun _ => by clear g3; omega, fun _ => by clear g3; omega⟩⟩
     | some m =>
       have : ¬ largest r - 1 ≤ allow := fun h => nomatch h3.mpr h
+      clear h3
       dsimp only at h2 ⊢
-      refine ⟨?_, by omega, by simp; omega⟩
+      refine ⟨?_, by omega, nofun, fun _ => by omega⟩
       rw [show allow - (largest r - 1) = 0 by omega]; rfl
 
 /-- **The cuts are the first ones of step M30's list**, as many as the allowance has, in the same order, for each use `f` that is made of them. -/
@@ -362,6 +365,27 @@ theorem find_short {lim : Limits} (h : lim.divisors < need lim n gs) (why : Stop
 
 /-- The work never passes the allowance. -/
 theorem find_work (lim : Limits) : (find lim n gs).2.divisors ≤ lim.divisors := Nat.sub_le ..
+
+/-- **Once the facts are at their limit, a cut changes no fact and no line.** At most it notes that something was left out. So the rest of the walk is work for
+nothing (doc/reports/REPORT-M46.md, P1). -/
+theorem keep_full {limit : Nat} {st : State} (c : Cut) (h : limit ≤ st.facts.length) :
+    (keep n gs limit st c).facts = st.facts ∧ (keep n gs limit st c).lines = st.lines := by
+  unfold keep State.add
+  dsimp only
+  split
+  · exact ⟨rfl, rfl⟩
+  · split
+    · exact ⟨rfl, rfl⟩
+    · exact ⟨rfl, rfl⟩
+
+theorem keep_full_all {limit : Nat} (cs : List Cut) {st : State} (h : limit ≤ st.facts.length) :
+    (cs.foldl (keep n gs limit) st).facts = st.facts ∧ (cs.foldl (keep n gs limit) st).lines = st.lines := by
+  induction cs generalizing st with
+  | nil => exact ⟨rfl, rfl⟩
+  | cons c cs ih =>
+    have h1 := keep_full (n := n) (gs := gs) c h
+    have h2 := ih (st := keep n gs limit st c) (by rw [h1.1]; exact h)
+    exact ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩
 
 /-! ## What an answer says -/
 

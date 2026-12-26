@@ -36,3 +36,8 @@ c = 10⁴. **It isn't run on the larger ones**, which are known to use up the me
 6. For the family, one process for each request and way, with 4 GB of memory and 60 seconds: wall time and peak memory.
 
 **The rule:** an allowance is good enough as a default if it loses no answer on `m33`, `m45` and `parts`. Of the four, the smallest such one is recommended.
+
+## Changes after this was fixed
+
+The requests, the limits, the allowances, the measures and the rule haven't changed. After the first run the default became 1,000, for the reasons in `doc/reports/REPORT-M46.md`, section 4,
+and `keep_full` was added, which changes no program. The proofs were rewritten without the axiom of choice.
