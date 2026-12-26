@@ -1,0 +1,22 @@
+compared: 18591 requests, each a page at several amounts of fuel: brought up to date, made again, and CA23H's page of the paths
+queries: 3252
+pages: 55790
+rows: 120422
+  halted rows that went on: 28915
+  halted rows that finished: 21398
+requests where the page of the paths gets other rows: 1566
+noticed: a halted row started again with the new units, in 2547 requests; only the new part of the route, in 3363
+refused: 10 malformed requests
+what one request enters: draws passed by the saved page (walkedC), draws passed by the slices (fateC), rows made from the request
+(CA24L's rows-from), and all functions of the solver that lists completions
+request | engine | walkedC | fateC | rows-from | solver
+64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps | u | 1984 | 0 | 65 | 0
+64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps | r | 0 | 9664 | 1040 | 0
+64 keys, 64 rows, all finished, 1 to 16 units in 15 steps | u | 64 | 0 | 65 | 0
+64 keys, 64 rows, all finished, 1 to 16 units in 15 steps | r | 0 | 1024 | 1040 | 0
+64 keys, 64 rows, all halted, 15 units and then 1 | u | 1088 | 0 | 65 | 0
+64 keys, 64 rows, all halted, 15 units and then 1 | r | 0 | 2048 | 130 | 0
+64 keys, 64 rows, all halted, no step | u | 1024 | 0 | 65 | 0
+64 keys, 64 rows, all halted, no step | r | 0 | 1024 | 65 | 0
+256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps | u | 1016 | 0 | 257 | 0
+256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps | r | 0 | 17144 | 16448 | 0

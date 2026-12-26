@@ -1,0 +1,9 @@
+# Step CA25H. ../gate.py explains the kinds.
+driver	ca25h/Main.agda	--cubical-compatible	CA25H.Program as a program; what ca25h/run.py compares, counts and times
+library	ca25h/ca25h.agda-lib	name: cleap-agda-ca25h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25H/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA25H/Follow.agda	--safe --cubical-compatible
+support-root	clients/CA25H/Program.agda	--safe --cubical-compatible	reads requests and prints a page after each step of fuel, brought up to date by CA25H.Follow, made again by CA24L, or by CA23H; what ca25h/run.py compares, counts and times when compiled
+refused	test/refused/CA25H/PathPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25H/StartedAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
