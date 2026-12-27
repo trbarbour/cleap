@@ -10,7 +10,7 @@ the search's own error.
 **An adapter that keeps the kernel's answer is about 20 lines** (`Cleap/Bridge/M128Typed.lean`). It checks once, under the same limits, and says accepted, rejected, or stopped and at which limit. It never reads a text. In 112 checks by both routes it accepted the same evidence, left
 the same environment and carried the same exception.
 
-**A finding about Lean on the way: the kernel's heartbeat limit isn't per declaration.** The kernel counts for each thread and doesn't start again by itself. The first version of the adapter fell into this trap (section 4).
+**The kernel's heartbeat limit isn't per declaration.** The kernel counts for each thread and doesn't start again by itself. Step M116 had met this (PR 1025), and the first version of the adapter still fell into it. New here is why `Lean.addDecl` mostly doesn't, and that it does for a block of definitions (section 4).
 
 ## 2. The route, and what each step loses
 
@@ -53,6 +53,8 @@ So the command gives one and the same message for right evidence at 5,001 (the k
 **Not fed:** the memory limit. The constructor is mapped, and no test makes the kernel run out of memory.
 
 ## 4. The kernel's heartbeats
+
+M116's report has the trap itself: the count goes on between checks on one thread, `IO.setNumHeartbeats` doesn't reset it, a new thread does. The rest is new.
 
 The first counted run broke the claim in 14 of 112 checks: with a limit of 1 thousand heartbeats and the smaller table, the old route rejected and the adapter stopped. `scripts/m128/Beats.lean` isolates the cause: the same
 right proof eight times on one thread, with a limit that suffices for one check.
