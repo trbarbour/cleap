@@ -1,0 +1,11 @@
+calls of `known`, one for each key compared and one at the end of a list; credit for everything
+query | CA25P | CA28M | this step | of these for finding the keys | for this step's questions | questions | the most answers kept | CA28M and this step without credit
+c 12 | 3032 | 8599 | 3198 | 1158 | 2040 | 90 | 13 | 0, 0
+c 40 | 93360 | 267039 | 102500 | 35220 | 67280 | 860 | 41 | 0, 0
+r 3 | 407 | 2888 | 425 | 120 | 305 | 63 | 6 | 0, 0
+r 5 | 11705 | 111491 | 9161 | 2036 | 7125 | 1023 | 10 | 0, 0
+l 12 | 1238 | 2058 | 1458 | 1158 | 300 | 12 | 12 | 0, 0
+l 40 | 28580 | 44940 | 38460 | 35220 | 3240 | 40 | 40 | 0, 0
+t 12 | 1082 | 2140 | 1248 | 1158 | 90 | 12 | 12 | 0, 0
+o 3 | 315 | 1516 | 258 | 120 | 138 | 27 | 9 | 0, 0
+o 5 | 7991 | 21362 | 3206 | 2036 | 1170 | 165 | 15 | 0, 0

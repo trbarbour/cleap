@@ -1,0 +1,32 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.57 (0.54-0.68) | 0.07 | 0.05
+16 keys, 8 blocks of 4 draws, 1 row | b | 1 | 0.74 (0.69-0.82) | 0.39 | 0.09
+16 keys, 8 blocks of 4 draws, 1 row | r | 1 | 0.81 (0.68-0.83) | 0.40 | 0.10
+16 keys, 8 blocks of 4 draws, 1 row | f | 1 | 1.45 (1.41-1.52) | 0.72 | 0.13
+16 keys, 8 blocks of 4 draws, 32 rows | b | 1 | 1.62 (1.57-1.74) | 2.34 | 0.10
+16 keys, 8 blocks of 4 draws, 32 rows | r | 1 | 2.23 (2.08-2.28) | 2.76 | 0.15
+16 keys, 8 blocks of 4 draws, 32 rows | f | 1 | 4.53 (4.30-4.62) | 2.41 | 0.15
+64 keys, 8 blocks of 4 draws, 1 row | b | 1 | 1.72 (1.60-1.79) | 1.16 | 0.18
+64 keys, 8 blocks of 4 draws, 1 row | r | 1 | 1.80 (1.75-1.88) | 1.21 | 0.19
+64 keys, 8 blocks of 4 draws, 1 row | f | 1 | 24.29 (23.99-24.59) | 1.92 | 0.30
+64 keys, 8 blocks of 4 draws, 32 rows | b | 1 | 4.80 (4.67-4.86) | 12.69 | 0.22
+64 keys, 8 blocks of 4 draws, 32 rows | r | 1 | 7.23 (7.05-7.54) | 13.87 | 0.34
+64 keys, 8 blocks of 4 draws, 32 rows | f | 1 | 48.63 (47.40-52.89) | 7.66 | 0.35
+64 keys, 32 blocks of 4 draws, 1 row | b | 1 | 5.03 (4.87-6.40) | 4.05 | 0.37
+64 keys, 32 blocks of 4 draws, 1 row | r | 1 | 5.10 (4.77-6.22) | 4.11 | 0.42
+64 keys, 32 blocks of 4 draws, 1 row | f | 1 | 77.48 (76.57-79.79) | 6.80 | 0.89
+64 keys, 32 blocks of 4 draws, 32 rows | b | 1 | 9.92 (9.57-10.29) | 31.88 | 0.38
+64 keys, 32 blocks of 4 draws, 32 rows | r | 1 | 13.11 (12.08-19.93) | 33.61 | 0.56
+64 keys, 32 blocks of 4 draws, 32 rows | f | 1 | 149.25 (146.95-194.50) | 26.47 | 0.94
+12 keys, 4 blocks of 10 draws, 1 row | b | 1 | 0.73 (0.71-0.99) | 0.26 | 0.08
+12 keys, 4 blocks of 10 draws, 1 row | r | 1 | 0.76 (0.68-0.85) | 0.28 | 0.08
+12 keys, 4 blocks of 10 draws, 1 row | f | 1 | 15.08 (14.84-20.24) | 15.86 | 2.05
+16 keys, 4 blocks of 14 draws, 1 row | b | 1 | 0.76 (0.71-0.92) | 0.33 | 0.09
+16 keys, 4 blocks of 14 draws, 1 row | r | 1 | 0.83 (0.66-0.94) | 0.35 | 0.09
+16 keys, 4 blocks of 14 draws, 1 row | f | 1 | 337.36 (324.55-531.65) | 317.66 | 41.49
+64 keys, 4 blocks of 62 draws, 1 row | b | 1 | 3.20 (3.14-4.08) | 1.65 | 0.33
+64 keys, 4 blocks of 62 draws, 1 row | r | 1 | 4.26 (4.13-5.47) | 1.87 | 0.34
+64 keys, 4 blocks of 62 draws, 32 rows | b | 1 | 10.72 (10.42-17.26) | 14.56 | 0.38
+64 keys, 4 blocks of 62 draws, 32 rows | r | 1 | 28.91 (28.07-29.51) | 21.62 | 0.68

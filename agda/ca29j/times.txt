@@ -1,0 +1,31 @@
+processors 4, load before 10.18
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+plan, target, engine | time | allocated | live
+a full plan of 255 splits, 0, o | 7.76 (7.17 to 8.29) | 8199368 | 53576
+a full plan of 255 splits, 0, b | 14.93 (13.96 to 16.01) | 23626352 | 325024
+a full plan of 255 splits, 0, p | 7.66 (7.55 to 8.05) | 8201872 | 53576
+a full plan of 255 splits, 1, o | 8.08 (7.62 to 8.67) | 8396168 | 53576
+a full plan of 255 splits, 1, b | 14.28 (13.43 to 14.65) | 23626352 | 325024
+a full plan of 255 splits, 1, p | 8.27 (7.77 to 11.87) | 8401312 | 53576
+a full plan of 255 splits, 128 of 256, o | 13.23 (12.98 to 13.59) | 17488776 | 250272
+a full plan of 255 splits, 128 of 256, b | 14.64 (13.87 to 15.46) | 23628696 | 324728
+a full plan of 255 splits, 128 of 256, p | 13.59 (13.00 to 14.07) | 17539000 | 254792
+a full plan of 255 splits, 256 of 256, o | 21.96 (21.28 to 28.36) | 40330456 | 244744
+a full plan of 255 splits, 256 of 256, b | 15.15 (14.17 to 17.06) | 23628776 | 324728
+a full plan of 255 splits, 256 of 256, p | 22.83 (20.91 to 24.28) | 40380680 | 244384
+a full plan of 255 splits, 257, one more than win, o | 22.37 (21.67 to 24.58) | 40350576 | 251752
+a full plan of 255 splits, 257, one more than win, b | 15.00 (13.74 to 17.59) | 23648896 | 324728
+a full plan of 255 splits, 257, one more than win, p | 22.76 (21.67 to 23.87) | 40400800 | 243536
+a full plan of 255 splits, 512, all rows, o | 7.99 (7.75 to 9.03) | 8398952 | 53576
+a full plan of 255 splits, 512, all rows, b | 14.63 (14.03 to 15.62) | 23648896 | 324728
+a full plan of 255 splits, 512, all rows, p | 7.89 (7.50 to 9.91) | 8404736 | 53576
+a deep plan of 64 splits, a quarter of the rows, o | 9.60 (9.16 to 10.09) | 3209944 | 53576
+a deep plan of 64 splits, a quarter of the rows, b | 121.70 (120.93 to 123.81) | 7754864 | 53576
+a deep plan of 64 splits, 2^64, o | 229.32 (224.88 to 235.76) | 12232360 | 53576
+a deep plan of 64 splits, 2^64, b | 122.22 (120.90 to 126.26) | 7756160 | 53576
+a deep plan of 64 splits, 2^64 + 2, one more than win, o | 226.55 (225.48 to 230.94) | 12247424 | 53576
+a deep plan of 64 splits, 2^64 + 2, one more than win, b | 122.04 (121.19 to 123.04) | 7771224 | 53576
+a deep plan of 64 splits, all rows, o | 11.37 (10.91 to 20.10) | 3280944 | 53576
+a deep plan of 64 splits, all rows, b | 121.88 (120.45 to 124.58) | 7771464 | 53576
+nothing, -, - | 4.18 (3.94 to 4.60) | 73952 | 53576

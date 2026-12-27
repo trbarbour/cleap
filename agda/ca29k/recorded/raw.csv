@@ -1,0 +1,241 @@
+stores,what is done,desk,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+compressed,"the same, and 5,000 pages of 1",with a room,0,2007.75,2009.28,5356.204
+compressed,"the same, and 5,000 pages of 1",CA27Q,0,1300.46,1301.48,3148.277
+compressed,"five openings, all kept",with a room,0,1168.30,1170.74,3068.015
+compressed,"five openings, all kept",CA27Q,0,1196.44,1196.19,3061.222
+compressed,"5,000 pages of 1",with a room,0,415.96,415.80,1151.400
+compressed,"5,000 pages of 1",CA27Q,0,259.80,259.77,696.975
+compressed,"a page of 50,000, withheld",with a room,0,674.04,674.14,1048.195
+compressed,"a page of 50,000",with a room,0,675.27,675.63,1048.190
+compressed,"a page of 50,000",CA27Q,0,353.82,353.44,1047.831
+compressed,"a page of 1,000",with a room,0,225.65,225.78,622.777
+compressed,"a page of 1,000",CA27Q,0,283.10,283.17,622.389
+compressed,the replay at the end,with a room,0,290.94,291.05,612.399
+compressed,the replay at the end,CA27Q,0,295.70,295.44,612.332
+compressed,one opening and its replay,with a room,0,201.77,201.49,612.665
+compressed,one opening and its replay,CA27Q,0,207.64,207.25,612.336
+lists,"the same, and 5,000 pages of 1",with a room,0,2706.67,2709.72,5181.301
+lists,"the same, and 5,000 pages of 1",CA27Q,0,1950.69,1951.53,2973.375
+lists,"five openings, all kept",with a room,0,1769.89,1771.24,2896.771
+lists,"five openings, all kept",CA27Q,0,1799.60,1800.82,2889.978
+lists,"5,000 pages of 1",with a room,0,629.31,629.56,1113.646
+lists,"5,000 pages of 1",CA27Q,0,421.56,421.62,659.220
+lists,"a page of 50,000, withheld",with a room,0,993.93,995.15,979.222
+lists,"a page of 50,000",with a room,0,1024.73,1025.55,979.216
+lists,"a page of 50,000",CA27Q,0,678.73,679.50,978.857
+lists,"a page of 1,000",with a room,0,345.66,345.64,587.796
+lists,"a page of 1,000",CA27Q,0,350.80,350.65,587.408
+lists,the replay at the end,with a room,0,343.82,343.91,578.150
+lists,the replay at the end,CA27Q,0,342.12,341.82,578.084
+lists,one opening and its replay,with a room,0,356.55,353.82,578.416
+lists,one opening and its replay,CA27Q,0,354.91,355.05,578.087
+lists,one opening and its replay,CA27Q,1,353.02,353.00,578.087
+lists,one opening and its replay,with a room,1,497.26,497.57,578.416
+lists,the replay at the end,CA27Q,1,351.79,350.36,578.084
+lists,the replay at the end,with a room,1,338.96,338.53,578.150
+lists,"a page of 1,000",CA27Q,1,362.40,362.25,587.408
+lists,"a page of 1,000",with a room,1,350.08,348.82,587.796
+lists,"a page of 50,000",CA27Q,1,687.69,687.89,978.857
+lists,"a page of 50,000",with a room,1,1018.42,1019.58,979.216
+lists,"a page of 50,000, withheld",with a room,1,1010.53,1011.45,979.222
+lists,"5,000 pages of 1",CA27Q,1,417.59,417.47,659.220
+lists,"5,000 pages of 1",with a room,1,581.10,580.07,1113.646
+lists,"five openings, all kept",CA27Q,1,1823.81,1806.07,2889.978
+lists,"five openings, all kept",with a room,1,2037.14,2031.37,2896.771
+lists,"the same, and 5,000 pages of 1",CA27Q,1,1988.22,1989.06,2973.375
+lists,"the same, and 5,000 pages of 1",with a room,1,3407.22,3410.63,5181.301
+compressed,one opening and its replay,CA27Q,1,331.13,331.16,612.336
+compressed,one opening and its replay,with a room,1,205.13,204.84,612.665
+compressed,the replay at the end,CA27Q,1,199.95,199.62,612.332
+compressed,the replay at the end,with a room,1,194.29,194.30,612.399
+compressed,"a page of 1,000",CA27Q,1,290.33,290.46,622.389
+compressed,"a page of 1,000",with a room,1,239.94,240.01,622.777
+compressed,"a page of 50,000",CA27Q,1,348.28,347.79,1047.831
+compressed,"a page of 50,000",with a room,1,661.71,662.32,1048.190
+compressed,"a page of 50,000, withheld",with a room,1,664.07,664.52,1048.195
+compressed,"5,000 pages of 1",CA27Q,1,266.46,265.99,696.975
+compressed,"5,000 pages of 1",with a room,1,408.33,408.22,1151.400
+compressed,"five openings, all kept",CA27Q,1,1240.97,1239.96,3061.222
+compressed,"five openings, all kept",with a room,1,1224.49,1225.93,3068.015
+compressed,"the same, and 5,000 pages of 1",CA27Q,1,1327.96,1329.02,3148.277
+compressed,"the same, and 5,000 pages of 1",with a room,1,2023.81,2027.06,5356.204
+compressed,"the same, and 5,000 pages of 1",with a room,2,1959.76,1961.72,5356.204
+compressed,"the same, and 5,000 pages of 1",CA27Q,2,1294.63,1295.99,3148.277
+compressed,"five openings, all kept",with a room,2,1158.59,1159.70,3068.015
+compressed,"five openings, all kept",CA27Q,2,1170.46,1171.42,3061.222
+compressed,"5,000 pages of 1",with a room,2,397.85,397.76,1151.400
+compressed,"5,000 pages of 1",CA27Q,2,329.95,329.93,696.975
+compressed,"a page of 50,000, withheld",with a room,2,652.58,653.28,1048.195
+compressed,"a page of 50,000",with a room,2,640.43,640.62,1048.190
+compressed,"a page of 50,000",CA27Q,2,342.22,341.92,1047.831
+compressed,"a page of 1,000",with a room,2,201.65,201.51,622.777
+compressed,"a page of 1,000",CA27Q,2,207.25,207.28,622.389
+compressed,the replay at the end,with a room,2,200.94,200.95,612.399
+compressed,the replay at the end,CA27Q,2,197.06,196.51,612.332
+compressed,one opening and its replay,with a room,2,199.73,199.39,612.665
+compressed,one opening and its replay,CA27Q,2,199.91,199.31,612.336
+lists,"the same, and 5,000 pages of 1",with a room,2,2632.76,2634.99,5181.301
+lists,"the same, and 5,000 pages of 1",CA27Q,2,1940.22,1941.72,2973.375
+lists,"five openings, all kept",with a room,2,1783.33,1784.95,2896.771
+lists,"five openings, all kept",CA27Q,2,1796.87,1799.07,2889.978
+lists,"5,000 pages of 1",with a room,2,565.50,565.92,1113.646
+lists,"5,000 pages of 1",CA27Q,2,415.25,415.43,659.220
+lists,"a page of 50,000, withheld",with a room,2,1018.01,1019.03,979.222
+lists,"a page of 50,000",with a room,2,995.74,996.54,979.216
+lists,"a page of 50,000",CA27Q,2,686.73,686.79,978.857
+lists,"a page of 1,000",with a room,2,358.42,356.91,587.796
+lists,"a page of 1,000",CA27Q,2,421.21,420.09,587.408
+lists,the replay at the end,with a room,2,346.93,346.72,578.150
+lists,the replay at the end,CA27Q,2,340.82,340.25,578.084
+lists,one opening and its replay,with a room,2,366.86,366.31,578.416
+lists,one opening and its replay,CA27Q,2,362.69,361.81,578.087
+lists,one opening and its replay,CA27Q,3,435.67,435.79,578.087
+lists,one opening and its replay,with a room,3,346.42,346.09,578.416
+lists,the replay at the end,CA27Q,3,395.11,395.06,578.084
+lists,the replay at the end,with a room,3,341.37,340.97,578.150
+lists,"a page of 1,000",CA27Q,3,353.36,353.08,587.408
+lists,"a page of 1,000",with a room,3,384.04,384.25,587.796
+lists,"a page of 50,000",CA27Q,3,683.67,684.17,978.857
+lists,"a page of 50,000",with a room,3,1011.87,1012.31,979.216
+lists,"a page of 50,000, withheld",with a room,3,1020.33,1020.71,979.222
+lists,"5,000 pages of 1",CA27Q,3,436.04,436.13,659.220
+lists,"5,000 pages of 1",with a room,3,573.23,573.26,1113.646
+lists,"five openings, all kept",CA27Q,3,1868.23,1867.55,2889.978
+lists,"five openings, all kept",with a room,3,1844.48,1844.30,2896.771
+lists,"the same, and 5,000 pages of 1",CA27Q,3,1932.98,1934.82,2973.375
+lists,"the same, and 5,000 pages of 1",with a room,3,2632.85,2636.26,5181.301
+compressed,one opening and its replay,CA27Q,3,200.59,199.43,612.336
+compressed,one opening and its replay,with a room,3,298.62,298.25,612.665
+compressed,the replay at the end,CA27Q,3,204.20,204.14,612.332
+compressed,the replay at the end,with a room,3,193.84,193.45,612.399
+compressed,"a page of 1,000",CA27Q,3,208.22,207.71,622.389
+compressed,"a page of 1,000",with a room,3,205.24,205.10,622.777
+compressed,"a page of 50,000",CA27Q,3,347.24,347.09,1047.831
+compressed,"a page of 50,000",with a room,3,639.91,640.44,1048.190
+compressed,"a page of 50,000, withheld",with a room,3,630.93,631.18,1048.195
+compressed,"5,000 pages of 1",CA27Q,3,261.39,260.36,696.975
+compressed,"5,000 pages of 1",with a room,3,403.26,403.14,1151.400
+compressed,"five openings, all kept",CA27Q,3,1180.87,1181.79,3061.222
+compressed,"five openings, all kept",with a room,3,1168.64,1169.48,3068.015
+compressed,"the same, and 5,000 pages of 1",CA27Q,3,1296.47,1297.53,3148.277
+compressed,"the same, and 5,000 pages of 1",with a room,3,1972.14,1972.53,5356.204
+compressed,"the same, and 5,000 pages of 1",with a room,4,2016.86,2018.22,5356.204
+compressed,"the same, and 5,000 pages of 1",CA27Q,4,1352.15,1352.96,3148.277
+compressed,"five openings, all kept",with a room,4,1164.62,1165.77,3068.015
+compressed,"five openings, all kept",CA27Q,4,1224.45,1225.92,3061.222
+compressed,"5,000 pages of 1",with a room,4,398.86,398.87,1151.400
+compressed,"5,000 pages of 1",CA27Q,4,257.06,256.18,696.975
+compressed,"a page of 50,000, withheld",with a room,4,628.79,629.32,1048.195
+compressed,"a page of 50,000",with a room,4,680.34,680.71,1048.190
+compressed,"a page of 50,000",CA27Q,4,344.31,344.71,1047.831
+compressed,"a page of 1,000",with a room,4,202.75,202.57,622.777
+compressed,"a page of 1,000",CA27Q,4,196.88,196.99,622.389
+compressed,the replay at the end,with a room,4,195.91,195.51,612.399
+compressed,the replay at the end,CA27Q,4,200.09,199.68,612.332
+compressed,one opening and its replay,with a room,4,197.18,197.08,612.665
+compressed,one opening and its replay,CA27Q,4,200.27,199.95,612.336
+lists,"the same, and 5,000 pages of 1",with a room,4,2605.49,2608.82,5181.301
+lists,"the same, and 5,000 pages of 1",CA27Q,4,1929.20,1930.72,2973.375
+lists,"five openings, all kept",with a room,4,1778.72,1779.49,2896.771
+lists,"five openings, all kept",CA27Q,4,1821.82,1820.39,2889.978
+lists,"5,000 pages of 1",with a room,4,558.99,558.87,1113.646
+lists,"5,000 pages of 1",CA27Q,4,421.11,420.97,659.220
+lists,"a page of 50,000, withheld",with a room,4,1004.47,1005.43,979.222
+lists,"a page of 50,000",with a room,4,1029.37,1027.83,979.216
+lists,"a page of 50,000",CA27Q,4,992.39,993.04,978.857
+lists,"a page of 1,000",with a room,4,349.12,349.25,587.796
+lists,"a page of 1,000",CA27Q,4,385.14,384.79,587.408
+lists,the replay at the end,with a room,4,354.96,354.04,578.150
+lists,the replay at the end,CA27Q,4,363.63,363.60,578.084
+lists,one opening and its replay,with a room,4,360.15,355.06,578.416
+lists,one opening and its replay,CA27Q,4,447.24,443.72,578.087
+lists,one opening and its replay,CA27Q,5,352.39,352.03,578.087
+lists,one opening and its replay,with a room,5,436.70,436.80,578.416
+lists,the replay at the end,CA27Q,5,354.71,354.96,578.084
+lists,the replay at the end,with a room,5,356.78,356.32,578.150
+lists,"a page of 1,000",CA27Q,5,373.05,373.39,587.408
+lists,"a page of 1,000",with a room,5,398.11,398.14,587.796
+lists,"a page of 50,000",CA27Q,5,702.68,703.03,978.857
+lists,"a page of 50,000",with a room,5,1065.90,1066.63,979.216
+lists,"a page of 50,000, withheld",with a room,5,1004.79,1005.36,979.222
+lists,"5,000 pages of 1",CA27Q,5,410.86,411.07,659.220
+lists,"5,000 pages of 1",with a room,5,558.34,558.87,1113.646
+lists,"five openings, all kept",CA27Q,5,1764.65,1766.35,2889.978
+lists,"five openings, all kept",with a room,5,1775.06,1776.15,2896.771
+lists,"the same, and 5,000 pages of 1",CA27Q,5,1931.49,1934.46,2973.375
+lists,"the same, and 5,000 pages of 1",with a room,5,2592.75,2595.22,5181.301
+compressed,one opening and its replay,CA27Q,5,199.12,198.75,612.336
+compressed,one opening and its replay,with a room,5,196.94,197.17,612.665
+compressed,the replay at the end,CA27Q,5,196.83,196.65,612.332
+compressed,the replay at the end,with a room,5,196.02,195.67,612.399
+compressed,"a page of 1,000",CA27Q,5,200.06,199.81,622.389
+compressed,"a page of 1,000",with a room,5,204.30,204.05,622.777
+compressed,"a page of 50,000",CA27Q,5,342.17,342.25,1047.831
+compressed,"a page of 50,000",with a room,5,642.96,641.58,1048.190
+compressed,"a page of 50,000, withheld",with a room,5,640.15,640.44,1048.195
+compressed,"5,000 pages of 1",CA27Q,5,257.86,257.44,696.975
+compressed,"5,000 pages of 1",with a room,5,398.21,398.51,1151.400
+compressed,"five openings, all kept",CA27Q,5,1166.06,1167.48,3061.222
+compressed,"five openings, all kept",with a room,5,1162.57,1163.71,3068.015
+compressed,"the same, and 5,000 pages of 1",CA27Q,5,1323.59,1323.83,3148.277
+compressed,"the same, and 5,000 pages of 1",with a room,5,1964.16,1966.25,5356.204
+compressed,"the same, and 5,000 pages of 1",with a room,6,1997.94,1999.90,5356.204
+compressed,"the same, and 5,000 pages of 1",CA27Q,6,1310.64,1311.68,3148.277
+compressed,"five openings, all kept",with a room,6,1164.60,1165.32,3068.015
+compressed,"five openings, all kept",CA27Q,6,1176.13,1176.89,3061.222
+compressed,"5,000 pages of 1",with a room,6,405.34,405.14,1151.400
+compressed,"5,000 pages of 1",CA27Q,6,254.66,254.41,696.975
+compressed,"a page of 50,000, withheld",with a room,6,671.54,671.63,1048.195
+compressed,"a page of 50,000",with a room,6,654.19,654.44,1048.190
+compressed,"a page of 50,000",CA27Q,6,358.72,358.71,1047.831
+compressed,"a page of 1,000",with a room,6,205.58,205.58,622.777
+compressed,"a page of 1,000",CA27Q,6,216.30,216.01,622.389
+compressed,the replay at the end,with a room,6,202.75,202.60,612.399
+compressed,the replay at the end,CA27Q,6,200.93,200.47,612.332
+compressed,one opening and its replay,with a room,6,198.81,198.84,612.665
+compressed,one opening and its replay,CA27Q,6,194.60,194.56,612.336
+lists,"the same, and 5,000 pages of 1",with a room,6,2582.99,2585.88,5181.301
+lists,"the same, and 5,000 pages of 1",CA27Q,6,1949.51,1951.30,2973.375
+lists,"five openings, all kept",with a room,6,1791.67,1793.64,2896.771
+lists,"five openings, all kept",CA27Q,6,1792.15,1793.57,2889.978
+lists,"5,000 pages of 1",with a room,6,572.77,573.20,1113.646
+lists,"5,000 pages of 1",CA27Q,6,445.68,445.90,659.220
+lists,"a page of 50,000, withheld",with a room,6,1011.84,1012.27,979.222
+lists,"a page of 50,000",with a room,6,995.18,996.09,979.216
+lists,"a page of 50,000",CA27Q,6,687.67,687.52,978.857
+lists,"a page of 1,000",with a room,6,353.83,353.66,587.796
+lists,"a page of 1,000",CA27Q,6,350.70,350.91,587.408
+lists,the replay at the end,with a room,6,341.75,341.55,578.150
+lists,the replay at the end,CA27Q,6,340.94,340.99,578.084
+lists,one opening and its replay,with a room,6,339.06,339.07,578.416
+lists,one opening and its replay,CA27Q,6,340.46,340.51,578.087
+lists,one opening and its replay,CA27Q,7,350.33,350.33,578.087
+lists,one opening and its replay,with a room,7,348.74,349.04,578.416
+lists,the replay at the end,CA27Q,7,343.31,343.14,578.084
+lists,the replay at the end,with a room,7,338.12,338.07,578.150
+lists,"a page of 1,000",CA27Q,7,355.43,355.21,587.408
+lists,"a page of 1,000",with a room,7,350.78,350.64,587.796
+lists,"a page of 50,000",CA27Q,7,682.30,682.30,978.857
+lists,"a page of 50,000",with a room,7,988.04,988.85,979.216
+lists,"a page of 50,000, withheld",with a room,7,988.73,989.27,979.222
+lists,"5,000 pages of 1",CA27Q,7,416.83,416.73,659.220
+lists,"5,000 pages of 1",with a room,7,558.03,558.32,1113.646
+lists,"five openings, all kept",CA27Q,7,1772.24,1773.27,2889.978
+lists,"five openings, all kept",with a room,7,1772.47,1774.05,2896.771
+lists,"the same, and 5,000 pages of 1",CA27Q,7,1927.33,1929.43,2973.375
+lists,"the same, and 5,000 pages of 1",with a room,7,2595.57,2597.93,5181.301
+compressed,one opening and its replay,CA27Q,7,192.34,192.78,612.336
+compressed,one opening and its replay,with a room,7,196.25,196.21,612.665
+compressed,the replay at the end,CA27Q,7,200.80,200.51,612.332
+compressed,the replay at the end,with a room,7,196.04,195.72,612.399
+compressed,"a page of 1,000",CA27Q,7,204.61,204.39,622.389
+compressed,"a page of 1,000",with a room,7,206.19,206.16,622.777
+compressed,"a page of 50,000",CA27Q,7,346.39,346.18,1047.831
+compressed,"a page of 50,000",with a room,7,639.35,636.39,1048.190
+compressed,"a page of 50,000, withheld",with a room,7,638.90,639.85,1048.195
+compressed,"5,000 pages of 1",CA27Q,7,253.99,253.53,696.975
+compressed,"5,000 pages of 1",with a room,7,409.32,409.26,1151.400
+compressed,"five openings, all kept",CA27Q,7,1170.43,1171.59,3061.222
+compressed,"five openings, all kept",with a room,7,1156.82,1157.55,3068.015
+compressed,"the same, and 5,000 pages of 1",CA27Q,7,1283.90,1284.94,3148.277
+compressed,"the same, and 5,000 pages of 1",with a room,7,1961.06,1962.09,5356.204

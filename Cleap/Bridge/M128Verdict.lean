@@ -65,6 +65,20 @@ def auxLemma (type proof : Expr) : MetaM (Verdict Exception) := do
     return .accepted (mkConst name)
   | .error e => Verdict.failed e
 
+/-- **Whether the kernel accepts `proof` as a proof of `type`**, under the limits of the options, with the whole heartbeat limit. Nothing is added. `false` says that the proof is wrong or that the check stopped.
+
+A wrong `rfl` shows as another type of the whole proof, or, inside an application, as an argument that doesn't fit. Any other failure is thrown as `addDecl` does. -/
+def holds (type proof : Expr) : MetaM Bool := do
+  let decl : Declaration := .thmDecl { name := `Cleap.Bridge.M128Verdict.held, levelParams := [], type, value := proof }
+  let opts ← getOptions
+  countAnew
+  match ← M132Fresh.checkHere (← getEnv) (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
+  | .ok _ => return true
+  | .error (.appTypeMismatch ..) => return false
+  | .error e =>
+    discard <| Verdict.failed e
+    return false
+
 def Limit.text : Limit → String
   | .depth => "the recursion depth limit" | .heartbeats => "the heartbeat limit" | .memory => "the memory limit"
 

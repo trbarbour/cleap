@@ -1,0 +1,42 @@
+the number is 56811; the start of a process takes 4 ms (4 to 6); each run has a replay first; chunks are of 1,000
+what is done | store | way | median ms (least to most) | allocated MB | most live MB
+10 pages of 1,000 | l | CA28R | 417 (414 to 428) | 677.1 | 3.1
+10 pages of 1,000 | l | by chunks | 417 (413 to 434) | 677.1 | 3.2
+10 pages of 1,000 | l | not kept | 409 (405 to 437) | 677.1 | 0.5
+10 pages of 1,000 | l | not kept, by chunks | 410 (402 to 426) | 677.1 | 0.5
+10 pages of 1,000 | l | measured first | 4298 (4249 to 4327) | 7044.0 | 0.9
+10 pages of 1,000 | c | CA28R | 246 (240 to 251) | 718.2 | 3.4
+10 pages of 1,000 | c | by chunks | 245 (240 to 261) | 718.2 | 3.4
+10 pages of 1,000 | c | not kept | 237 (231 to 290) | 718.2 | 0.7
+10 pages of 1,000 | c | not kept, by chunks | 231 (226 to 243) | 718.2 | 0.7
+10 pages of 1,000 | c | measured first | 2581 (2560 to 2603) | 7465.7 | 1.4
+a page of 50,000 | l | CA28R | 1007 (999 to 1029) | 989.1 | 113.5
+a page of 50,000 | l | by chunks | 1006 (1000 to 1044) | 989.2 | 113.5
+a page of 50,000 | l | not kept | 684 (681 to 689) | 989.1 | 0.5
+a page of 50,000 | l | not kept, by chunks | 687 (677 to 697) | 989.2 | 0.5
+a page of 50,000 | l | measured first | 1383 (1374 to 1395) | 1977.7 | 0.9
+a page of 50,000 | c | CA28R | 640 (631 to 670) | 1058.1 | 114.3
+a page of 50,000 | c | by chunks | 636 (628 to 650) | 1058.1 | 114.3
+a page of 50,000 | c | not kept | 351 (349 to 385) | 1058.1 | 0.8
+a page of 50,000 | c | not kept, by chunks | 351 (347 to 381) | 1058.1 | 0.8
+a page of 50,000 | c | measured first | 730 (726 to 817) | 2115.6 | 1.4
+the same, withheld | l | CA28R | 1004 (993 to 1016) | 989.1 | 113.6
+the same, withheld | l | by chunks | 1019 (1005 to 1054) | 989.2 | 113.5
+the same, withheld | l | not kept | 682 (675 to 746) | 989.1 | 0.5
+the same, withheld | l | not kept, by chunks | 682 (676 to 696) | 989.2 | 0.5
+the same, withheld | l | measured first | 1042 (1034 to 1056) | 1576.9 | 0.9
+the same, withheld | c | CA28R | 638 (630 to 645) | 1058.1 | 114.4
+the same, withheld | c | by chunks | 641 (622 to 711) | 1058.1 | 114.4
+the same, withheld | c | not kept | 352 (347 to 363) | 1058.1 | 0.8
+the same, withheld | c | not kept, by chunks | 348 (344 to 355) | 1058.1 | 0.8
+the same, withheld | c | measured first | 585 (575 to 590) | 1680.1 | 1.4
+the same, withheld, and a page of 1 | l | CA28R | 997 (991 to 1102) | 989.3 | 113.6
+the same, withheld, and a page of 1 | l | by chunks | 1011 (996 to 1033) | 989.3 | 113.6
+the same, withheld, and a page of 1 | l | not kept | 1019 (1005 to 1075) | 1577.1 | 0.5
+the same, withheld, and a page of 1 | l | not kept, by chunks | 1019 (1014 to 1047) | 1577.2 | 0.5
+the same, withheld, and a page of 1 | l | measured first | 1400 (1378 to 1428) | 2164.9 | 0.9
+the same, withheld, and a page of 1 | c | CA28R | 646 (623 to 714) | 1058.3 | 114.4
+the same, withheld, and a page of 1 | c | by chunks | 634 (612 to 674) | 1058.3 | 114.4
+the same, withheld, and a page of 1 | c | not kept | 535 (527 to 556) | 1680.3 | 0.8
+the same, withheld, and a page of 1 | c | not kept, by chunks | 537 (534 to 559) | 1680.4 | 0.8
+the same, withheld, and a page of 1 | c | measured first | 794 (777 to 830) | 2302.4 | 1.4

@@ -1,0 +1,11 @@
+# Step CA29F. ../gate.py explains the kinds.
+driver	ca29f/Main.agda	--cubical-compatible	CA29F.Program as a program; what ca29f/run.py compares, counts and times
+library	ca29f/ca29f.agda-lib	name: cleap-agda-ca29f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29F/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA29F/Weights.agda	--safe --cubical-compatible
+support-root	clients/CA29F/Program.agda	--safe --cubical-compatible	reads requests and prints the weight of a tuple by the product, by its rows and in two factors; what ca29f/run.py compares, counts and times when compiled
+refused	test/refused/CA29F/CorrelatedAsProduct.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29F/CountedTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29F/HiddenForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29F/SignForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,3 @@
+# Step LU3 (doc/TASK-LEAN-AFTER-1033.md): a client for a desk of three people.
+Cleap/Bridge/LU3Client.lean
+Cleap/Bridge/LU3Tests.lean

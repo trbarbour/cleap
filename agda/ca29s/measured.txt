@@ -1,0 +1,10 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 34 requests, one warm-up and 7 rounds, every output compared, none stopped
+ms: median (range); allocated MB
+startup: 4.4 (4.0 to 5.8); 0.1
+case | with the witness | path tried | CA28O, same path | evidence alone | settled | ordinary
+weighed, nothing pays, cut | 14.3 (12.1 to 16.3); 24.2 | 22.9 (17.9 to 27.2); 25.6 | 14.6 (12.9 to 18.5); 24.2 | 13.9 (12.5 to 17.3); 24.2 | 17.3 (13.3 to 19.8); 24.6 | 5.8 (5.5 to 8.3); 2.8
+weighed, one answer, cut | 20.7 (16.9 to 25.4); 34.3 | 19.8 (15.9 to 29.8); 34.3 | 18.5 (16.8 to 29.5); 34.3 | 19.2 (16.4 to 25.3); 34.3 | 25.1 (17.9 to 32.5); 34.3 | 6.3 (5.6 to 7.2); 2.9
+weighed, long, cut | 182.9 (172.1 to 255.9); 593.3 | 571.0 (553.6 to 738.1); 624.5 | 177.2 (172.9 to 259.8); 593.3 | 175.6 (169.9 to 187.8); 593.3 | 193.8 (183.9 to 264.6); 596.2 | 27.4 (26.9 to 40.8); 62.8
+weighed, long, ends | 174.9 (167.4 to 254.8); 593.3 | 175.5 (170.8 to 196.9); 593.3 | 221.4 (175.5 to 260.8); 593.3 | 252.5 (164.6 to 280.9); 593.3 | 174.7 (169.9 to 267.8); 593.3 | 218.1 (214.0 to 221.5); 128.7
+kept-and-read, cut |  | 5.8 (5.5 to 7.1); 1.2 | 5.3 (4.4 to 6.2); 1.1 | 5.3 (4.8 to 5.8); 1.1 | 5.6 (5.0 to 6.4); 1.5 | 5.6 (5.0 to 6.9); 2.1
+change, cut |  | 5.1 (4.8 to 5.6); 0.8 | 5.0 (4.4 to 6.1); 0.7 | 5.0 (4.4 to 5.7); 0.7 | 5.8 (5.6 to 7.5); 1.7 | 7.5 (6.7 to 8.8); 6.2

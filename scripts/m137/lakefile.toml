@@ -1,0 +1,24 @@
+# Step M137 (doc/TASK-LEAN-AFTER-1033.md): whether the finder is asked, and its rows, as step LU2 reads them and as M137Cheap does, outside the build. PROTOCOL.md says how to use it.
+name = "M137Measure"
+defaultTargets = ["M137"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M33Measure"
+path = "../m33"
+
+[[require]]
+name = "M91Measure"
+path = "../m91"
+
+[[require]]
+name = "LU2Measure"
+path = "../lu2"
+
+[[lean_lib]]
+name = "M137"
+roots = ["Looks"]

@@ -1,0 +1,11 @@
+# Step CA29L. ../gate.py explains the kinds.
+driver	ca29l/Main.agda	--cubical-compatible	CA29L.Program as a program; what ca29l/run.py compares, counts and times
+library	ca29l/ca29l.agda-lib	name: cleap-agda-ca29l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29L/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA29L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29L/Page.agda	--safe --cubical-compatible
+core-root	clients/CA29L/Right.agda	--safe --cubical-compatible
+support-root	clients/CA29L/Program.agda	--safe --cubical-compatible	reads a way to make pages, three numbers, a text and events, and prints what is sent; what ca29l/run.py compares, counts and times when compiled
+refused	test/refused/CA29L/ChargedOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29L/GivesUp.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29L/StillReady.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,44 @@
+compared: 4184 questions with 0 to 7 units, in one part and in two, in both orders: verdict or bounds, units left, status, counted blocks, closed splits; and CA28F with all units
+  yes: 2066
+  no: 1828
+  not decided: 290
+  decided and the search is cut: 1239
+  decided with a split still closed: 690
+  decided only after the first part: 156
+  units handed back: 3669
+  no row wanted: 1060
+  the target is the upper bound and nothing is decided: 49
+  leftmost first needs fewer units: 33
+  widest first needs fewer: 17
+  more work with all units: 638
+noticed: a second part that begins again, another verdict or other bounds at 275 questions
+refused: 5 malformed requests
+what one question enters: starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at), bounds of a piece that are added (its bounds-in), steps over the
+pieces for their rows (its widths), numbers of rows (CA18D.Word.need). o: stops at the first decision. p: the same in two parts, 100 units and then 155. b: all units first, and the verdict afterwards
+plan, target, engine | answer | starts | open-at | bounds-in | widths | need
+a full plan of 255 splits, 0, o | yes 255 cut 0 1 | 0 | 0 | 1 | 2 | 0
+a full plan of 255 splits, 0, b | yes 0 cut 256 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan of 255 splits, 0, p | yes 255 cut 0 1 | 0 | 0 | 2 | 2 | 0
+a full plan of 255 splits, 1, o | yes 247 cut 2 7 | 2 | 8 | 45 | 18 | 17
+a full plan of 255 splits, 1, b | yes 0 cut 256 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan of 255 splits, 1, p | yes 247 cut 2 7 | 2 | 8 | 54 | 18 | 17
+a full plan of 255 splits, 128 of 256, o | yes 127 cut 128 1 | 128 | 7808 | 8385 | 7938 | 257
+a full plan of 255 splits, 128 of 256, b | yes 0 cut 256 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan of 255 splits, 128 of 256, p | yes 127 cut 128 1 | 128 | 7808 | 8486 | 7938 | 257
+a full plan of 255 splits, 256 of 256, o | yes 0 cut 256 0 | 256 | 31871 | 32896 | 32128 | 511
+a full plan of 255 splits, 256 of 256, b | yes 0 cut 256 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan of 255 splits, 256 of 256, p | yes 0 cut 256 0 | 256 | 31871 | 32997 | 32128 | 511
+a full plan of 255 splits, 257, one more than win, o | no 0 cut 256 0 | 256 | 31871 | 32896 | 32128 | 511
+a full plan of 255 splits, 257, one more than win, b | no 0 cut 256 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan of 255 splits, 257, one more than win, p | no 0 cut 256 0 | 256 | 31871 | 32997 | 32128 | 511
+a full plan of 255 splits, 512, all rows, o | no 247 cut 2 7 | 2 | 8 | 45 | 18 | 17
+a full plan of 255 splits, 512, all rows, b | no 0 cut 256 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan of 255 splits, 512, all rows, p | no 247 cut 2 7 | 2 | 8 | 54 | 18 | 17
+a deep plan of 64 splits, a quarter of the rows, o | yes 63 cut 1 1 | 1 | 1 | 3 | 4 | 2
+a deep plan of 64 splits, a quarter of the rows, b | yes 0 cut 65 0 | 65 | 64 | 65 | 130 | 65
+a deep plan of 64 splits, 2^64, o | yes 0 cut 65 0 | 65 | 64 | 2145 | 130 | 129
+a deep plan of 64 splits, 2^64, b | yes 0 cut 65 0 | 65 | 64 | 65 | 130 | 65
+a deep plan of 64 splits, 2^64 + 2, one more than win, o | no 0 cut 65 0 | 65 | 64 | 2145 | 130 | 129
+a deep plan of 64 splits, 2^64 + 2, one more than win, b | no 0 cut 65 0 | 65 | 64 | 65 | 130 | 65
+a deep plan of 64 splits, all rows, o | no 63 cut 1 1 | 1 | 1 | 3 | 4 | 3
+a deep plan of 64 splits, all rows, b | no 0 cut 65 0 | 65 | 64 | 65 | 130 | 65

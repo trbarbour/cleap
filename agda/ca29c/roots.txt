@@ -1,0 +1,6 @@
+clients/CA29C/Controls.agda
+clients/CA29C/Cost.agda
+clients/CA29C/Exact.agda
+clients/CA29C/Reader.agda
+clients/CA29C/Told.agda
+clients/CA29C/Whole.agda

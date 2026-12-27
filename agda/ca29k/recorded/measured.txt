@@ -1,0 +1,32 @@
+the number is 56811; the start of a process takes 4 ms (3 to 5)
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | one opening and its replay | CA27Q | 353 (340 to 447) | 578.1 | 0.49 | 67
+lists | one opening and its replay | with a room | 360 (339 to 497) | 578.4 | 0.48 | 67
+lists | the replay at the end | CA27Q | 352 (341 to 395) | 578.1 | 0.48 | 70
+lists | the replay at the end | with a room | 342 (338 to 357) | 578.2 | 0.48 | 70
+lists | a page of 1,000 | CA27Q | 362 (351 to 421) | 587.4 | 0.48 | 79
+lists | a page of 1,000 | with a room | 354 (349 to 398) | 587.8 | 3.16 | 79
+lists | a page of 50,000 | CA27Q | 688 (682 to 992) | 978.9 | 0.48 | 220
+lists | a page of 50,000 | with a room | 1012 (988 to 1066) | 979.2 | 113.00 | 220
+lists | a page of 50,000, withheld | with a room | 1011 (989 to 1020) | 979.2 | 113.00 | 74
+lists | 5,000 pages of 1 | CA27Q | 418 (411 to 446) | 659.2 | 1.29 | 60025
+lists | 5,000 pages of 1 | with a room | 566 (558 to 581) | 1113.6 | 1.28 | 60025
+lists | five openings, all kept | CA27Q | 1797 (1765 to 1868) | 2890.0 | 2.03 | 335
+lists | five openings, all kept | with a room | 1783 (1772 to 2037) | 2896.8 | 2.03 | 335
+lists | the same, and 5,000 pages of 1 | CA27Q | 1933 (1927 to 1988) | 2973.4 | 2.83 | 60065
+lists | the same, and 5,000 pages of 1 | with a room | 2605 (2583 to 3407) | 5181.3 | 2.83 | 60065
+compressed | one opening and its replay | CA27Q | 200 (192 to 331) | 612.3 | 0.70 | 67
+compressed | one opening and its replay | with a room | 199 (196 to 299) | 612.7 | 0.70 | 67
+compressed | the replay at the end | CA27Q | 200 (197 to 204) | 612.3 | 0.70 | 70
+compressed | the replay at the end | with a room | 196 (194 to 203) | 612.4 | 0.70 | 70
+compressed | a page of 1,000 | CA27Q | 207 (197 to 290) | 622.4 | 0.70 | 79
+compressed | a page of 1,000 | with a room | 205 (202 to 240) | 622.8 | 3.35 | 79
+compressed | a page of 50,000 | CA27Q | 346 (342 to 359) | 1047.8 | 0.76 | 220
+compressed | a page of 50,000 | with a room | 643 (639 to 680) | 1048.2 | 115.73 | 220
+compressed | a page of 50,000, withheld | with a room | 640 (629 to 672) | 1048.2 | 115.76 | 74
+compressed | 5,000 pages of 1 | CA27Q | 258 (254 to 330) | 697.0 | 1.50 | 60025
+compressed | 5,000 pages of 1 | with a room | 403 (398 to 409) | 1151.4 | 1.50 | 60025
+compressed | five openings, all kept | CA27Q | 1176 (1166 to 1241) | 3061.2 | 3.17 | 335
+compressed | five openings, all kept | with a room | 1165 (1157 to 1224) | 3068.0 | 3.17 | 335
+compressed | the same, and 5,000 pages of 1 | CA27Q | 1311 (1284 to 1352) | 3148.3 | 3.97 | 60065
+compressed | the same, and 5,000 pages of 1 | with a room | 1972 (1960 to 2024) | 5356.2 | 3.97 | 60065

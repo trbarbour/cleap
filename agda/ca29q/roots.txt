@@ -1,0 +1,4 @@
+clients/CA29Q/Compare.agda
+clients/CA29Q/Controls.agda
+clients/CA29Q/Proposal.agda
+clients/CA29Q/ProposalRight.agda

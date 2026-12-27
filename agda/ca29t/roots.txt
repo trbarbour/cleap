@@ -1,0 +1,4 @@
+clients/CA29T/Price.agda
+clients/CA29T/Exact.agda
+clients/CA29T/Draws.agda
+clients/CA29T/Controls.agda

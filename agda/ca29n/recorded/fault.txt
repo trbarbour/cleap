@@ -1,0 +1,9 @@
+nothing is changed: 0 requests differ
+the answer of an inner decision is read for the outer one: 505 requests differ, first 'ktrns 1 1 99 4 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+the record of the first side is used on the other one: 282 requests differ, first 'kccnl 1 2 99 9 1' prints 'cut\n'; expected '0,0 0,1 cut\n'
+the answer for the other side is `no`: 305 requests differ, first 'kccnl 1 2 99 9 1' prints 'cut\n'; expected '0,0 0,1 cut\n'
+the inner record stays after its scope: 54 requests differ, first 'koc1e 1 2 0 9 1' prints 'k7 r2 \n'; expected 'k7 r2 x0 \n'
+the outer record isn't restored: 6 requests differ, first 'koc1e 2 4 0 999 1' prints 'k31 r5 r5 r5 r31 r31 \n'; expected 'k31 r5 r5 r5 r31 \n'
+an irrelevant key ends the scope: 40 requests differ, first 'kecne 1 2 0 20 1' prints 'k7 r4 r2 r2 \n'; expected 'k7 r4 r4 \n'
+the decisions made before the keys were found are taken for irrelevant: 502 requests differ, first 'ktrns 1 1 99 9 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+each side asks again: 0 requests differ

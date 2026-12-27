@@ -1,0 +1,14 @@
+# Step CA29S. ../gate.py explains the kinds.
+driver	ca29s/Main.agda	--cubical-compatible	CA29S.Program as a program; what ca29s/run.py compares, counts and measures
+library	ca29s/ca29s.agda-lib	name: cleap-agda-ca29s; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29S/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA29S/Meet.agda	--safe --cubical-compatible
+core-root	clients/CA29S/Queries.agda	--safe --cubical-compatible
+core-root	clients/CA29S/Right.agda	--safe --cubical-compatible
+core-root	clients/CA29S/Use.agda	--safe --cubical-compatible
+core-root	clients/CA29S/Weighed.agda	--safe --cubical-compatible
+support-root	clients/CA29S/Program.agda	--safe --cubical-compatible	answers requests with the witness, CA28O's clients and the ordinary search; what ca29s/run.py compares when compiled
+refused	test/refused/CA29S/Crossed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29S/Disagrees.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29S/Hidden.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
