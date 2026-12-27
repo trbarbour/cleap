@@ -1,0 +1,22 @@
+landing	studies	changes	with a run of their own	machine s, once	if charged to each change	the changes' own runs	studies of two changes	studies astray
+52064221655	7	8	0	6490	51920	0	-	-
+52066471163	4	5	0	7031	35155	0	-	-
+52072076897	8	8	0	7416	59328	0	-	-
+52075017748	8	8	6	7318	58544	41488	-	-
+52084947838	11	8	8	7925	63400	57548	-	-
+52091526457	6	6	6	7584	45504	44690	-	-
+52098016302	8	8	8	8216	65728	61792	-	-
+52100919230	3	3	3	7906	23718	22959	-	-
+52105527300	3	3	3	7364	22092	22567	-	-
+52107951529	2	2	2	8302	16604	15491	-	-
+52111092731	2	2	2	8026	16052	16888	-	-
+52119254302	2	2	2	8595	17190	15550	-	-
+52134565188	4	4	4	8729	34916	33704	-	-
+52141941211	5	5	5	8359	41795	43492	-	-
+52146691640	5	5	5	8472	42360	43406	-	-
+52149196746	3	3	3	9092	27276	25838	-	-
+52154768591	5	5	5	8986	44930	43179	-	-
+
+17 landings of 85 changes: 135,811 s of machine time, and 666,512 if each change is charged with the whole run
+a landing's run, median: 8,026 s; a change's own run: 7,729 s (62 recorded)
+13 of them have a recorded run for each change: 107,556 s for the landings and 447,104 for the changes' own runs, which is other work and counts too

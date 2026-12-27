@@ -1,0 +1,22 @@
+Each fault was put into a disposable copy of shards.py, and `rules` ran there.
+
+a job stopped at the limit has an end: exit 1, 3 failed, first: limits for the median: two of ten without an end leave none above
+a run that was cut leaves the sample: exit 1, 2 failed, first: a job stopped at the limit: the run stays in the sample
+every cancelled job was stopped at the limit: exit 1, 3 failed, first: a job stopped at the limit: the run stays in the sample
+a failed job is a short one: exit 1, 2 failed, first: a job that failed at once isn't a short one
+the last attempt counts as the first: exit 1, 2 failed, first: a retry: the first attempt counts
+a job that ran twice: the last attempt: exit 1, 1 failed, first: a retry: each study job's files count once, from the first success
+the slowest machine decides without its speed: exit 1, 2 failed, first: even machines: the slower machine's job shrinks
+the tools shrink with the machine: exit 1, 1 failed, first: even machines: the tools' time stays
+a stopped job's time on even machines has an end: exit 1, 1 failed, first: even machines: a stopped job leaves no upper end
+a run that was cut ended when it ended: exit 1, 1 failed, first: a job stopped at the limit: the whole run and its machine time are at least so long
+a group in two jobs goes unseen: exit 1, 1 failed, first: two jobs of a run with the same group
+the quantile is one place too high: exit 1, 2 failed, first: the median and nine tenths
+limits from one side only: exit 1, 4 failed, first: limits for the median: the second and the ninth of ten
+a small sample gets its largest value as limit: exit 1, 2 failed, first: limits for the tail: ten runs give no upper one
+other draws each time: exit 1, 1 failed, first: the difference: the same each time
+a difference forgets that the old one has no end: exit 1, 1 failed, first: the difference: no end above if the new one has none, none below if the old one has none
+runs of any size are alike: exit 1, 1 failed, first: like size: only what has a neighbour
+a landing is a change's own run: exit 1, 1 failed, first: a landing: a landing isn't a change of its own
+a landing's time once for each change: exit 1, 1 failed, first: a landing: its run counts once, the changes' own runs beside it
+studies of no change go unseen: exit 1, 1 failed, first: a landing: a study of no change
