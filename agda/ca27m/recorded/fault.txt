@@ -1,0 +1,7 @@
+nothing is changed, only the proofs are gone: 0 requests differ
+a released record gives no places back: 163 requests differ, first 'eenh 1 2 2 1' prints '2 2\n'; expected '2 4\n'
+the places of a live record are lent again: 10 requests differ, first 'ennh 2 9 24 1' prints '40 40\n'; expected '24 24\n'
+after a record is given up, the search starts from the caller's decisions: 466 requests differ, first 'ecns 1 3 0 2' prints 'cut 8 2 2\n'; expected 'exhausted 10 4 4\n'
+a record that is given up gives no pair: 1846 requests differ, first 'elns 1 2 0 2' prints 'cut 2 0 0\n'; expected 'cut 4 2 0\n'
+a record is made with the caller's decisions only: 1491 requests differ, first 'ecno 1 2 1 1' prints '+1 -1 end\n'; expected '!1 end\n'
+a scope that isn't over is called so: 3084 requests differ, first 'elno 1 1 0 1' prints 'end\n'; expected '!0 end\n'
