@@ -25,6 +25,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## How to coordinate
 
+* Tim reserved one ongoing Claude thread within CA for [usability and documentation](TASK-AGDA-CAU1.md). Start with the first-use test of the coin tutorial. This assignment continues when the numbered CA dispatch changes.
 * Give each stream its own discussion, branch and worktree per active task. Keep the CA implementation and CU experiments independent of the Lean build. Keep caches, lock files and toolchain pins independent.
 * Record each assignment's owner, base revision, files in scope, dependencies and expected evidence in its brief or PR. Name one owner for overlapping changes, especially workflows, integration scripts and shared specifications. Resolve conflicts before assigning concurrent edits.
 * Use the repository for handoffs. Link the brief, PR, exact revision, report, tests, unresolved decisions and relevant counterexamples. Distinguish proposed work from merged decisions. Keep reports under `doc/reports/` and decision traces under `doc/trace/`. Each thread must be able to resume from those links.
