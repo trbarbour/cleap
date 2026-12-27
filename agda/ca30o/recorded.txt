@@ -1,0 +1,29 @@
+compared: 1339416 requests, for 446472 pairs of pages: checked one by one, checked at once, and put together
+  17172 questions: targets 0 to 6, x up to 0, 2, 4 or 6, y up to 0 to 3, five fuels up to one more than both, every start up to two past the last row, 0 to 3 rows and then 0 to 2
+  one by one: 163722 first, 162743 ok, 120007 second
+  at once: 30696 gap, 210429 ok, 68688 query, 136659 whole
+  34344 right pairs, by arithmetic and from the generated search: always the longer slice
+  passed at once only: 47686 (11448 ww, 951 og, 943 hg, 17172 eg, 17172 zg); the longer page is right in all of them
+  right first pages: 630 with more rows and cut, 1110 with more rows and ended, 8046 with none and cut, 7386 with none and ended
+  starting the second page at the length that was asked for, and not at the returned number, is wrong for 11151 questions
+  without labels, 26600 second pages for another fuel or equation can't be told from the right one
+entered: rows checked
+request | verdict | entered
+igg 2000 2000 1000 1500 300 50 50 0 | ok 100 | 102
+agg 2000 2000 1000 1500 300 50 50 0 | ok 100 | 101
+igg 2000 2000 1000 1500 300 50 0 0 | ok 50 | 52
+agg 2000 2000 1000 1500 300 50 0 0 | ok 50 | 51
+igg 2000 2000 1000 1500 300 0 0 0 | ok 0 | 2
+agg 2000 2000 1000 1500 300 0 0 0 | ok 0 | 1
+idg 2000 2000 1000 1500 300 50 50 0 | first row | 2
+adg 2000 2000 1000 1500 300 50 50 0 | whole row | 2
+igd 2000 2000 1000 1500 300 50 50 0 | second row | 53
+agd 2000 2000 1000 1500 300 50 50 0 | whole row | 52
+igf 2000 2000 1000 1500 300 50 50 0 | second question | 51
+agf 2000 2000 1000 1500 300 50 50 0 | query | 0
+igo 2000 2000 1000 1500 300 50 50 300 | second long | 51
+ago 2000 2000 1000 1500 300 50 50 300 | whole long | 0
+igu 2000 2000 1000 1500 300 50 50 0 | second question | 51
+agu 2000 2000 1000 1500 300 50 50 0 | gap | 0
+izg 2000 2000 1000 1500 300 50 50 0 | first status | 50
+azg 2000 2000 1000 1500 300 50 50 0 | ok 100 | 101
