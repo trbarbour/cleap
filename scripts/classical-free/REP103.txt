@@ -1,0 +1,4 @@
+# Step REP103 (doc/TASK-LEAN-AFTER-976.md): pieces that toss at a place of the environment, do nine tests decide.
+Cleap/Bridge/REP103Programs.lean
+Cleap/Bridge/REP103Shared.lean
+Cleap/Tests/REP103Shared.lean
