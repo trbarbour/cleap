@@ -50,7 +50,7 @@ This doesn't show that an eighteenth order can be forced. In `outside` other ord
 
 ## 6. What is open
 
-**An eighteenth order needs one of two things.** Either a known environment in which more than 16 orders are needed, or environments that the tester's early orders can't tell apart although their needs differ. Fields that share coins are the place to look for both. The order for all fields doesn't always show who shares a coin with whom: if the field `0` looks at two coins, and the field `1` at one of them, then after `0` nothing is left to see of `1`.
+**An eighteenth order needs one of two things.** Either a known environment in which more than 16 orders are needed, or environments that the order for all fields can't tell apart although their needs differ. Without both, the argument of section 2 gives 17 again. Fields that share coins are the place to look for both. The order for all fields doesn't always show who shares a coin with whom: if the field `0` looks at two coins, and the field `1` at one of them, then after `0` nothing is left to see of `1`.
 
 ## 7. Limits
 

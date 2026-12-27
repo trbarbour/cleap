@@ -44,14 +44,20 @@ def split (s : Leaf c → Bool) (X : List (Leaf c)) : Order c := (X.filter fun l
 /-- One order for each set of fields. -/
 def orders (s : Leaf c → Bool) : List (Order c) := (parts (Leaf.all c)).map (split s)
 
+theorem filter_nothing {α : Type} {p : α → Bool} : ∀ {xs : List α}, (∀ x ∈ xs, p x = false) → xs.filter p = []
+  | [], _ => rfl
+  | x :: xs, h => by
+    rw [List.filter_cons, h x List.mem_cons_self, ite_eq_right nofun]
+    exact filter_nothing fun y hy => h y (List.mem_cons_of_mem _ hy)
+
 theorem filter_one {α : Type} [DecidableEq α] {i : α} : ∀ {xs : List α}, xs.Nodup → i ∈ xs →
     (xs.filter fun x => decide (x = i)) = [i]
   | x :: xs, hn, hi => by
     obtain ⟨h, hn⟩ := List.nodup_cons.mp hn
     rw [List.filter_cons]
     by_cases e : x = i
-    · rw [decide_eq_true e, ite_eq_left rfl, e, List.filter_eq_nil_iff.mpr fun y hy h' => h (by
-        rw [e, ← of_decide_eq_true h']; exact hy)]
+    · rw [decide_eq_true e, ite_eq_left rfl, e, filter_nothing fun y hy => decide_eq_false fun h' => h (by
+        rw [e, ← h']; exact hy)]
     · rw [decide_eq_false e, ite_eq_right nofun]
       exact filter_one hn ((List.mem_cons.mp hi).resolve_left (Ne.symm e))
 
@@ -73,11 +79,12 @@ theorem sixteen (π : Names c) (s : Leaf c → Bool) {e e' : Piece (Leaf c)}
       cases hk : K l with
       | false => rfl
       | true => rw [hK l hk]; rfl
-    have e₂ : ∀ l, ¬ (K l && s l) = true := fun l h => by
-      obtain ⟨h₁, h₂⟩ := Bool.and_eq_true_iff.mp h
-      rw [hK l h₁] at h₂; cases h₂
+    have e₂ : ∀ l, (K l && s l) = false := fun l => by
+      cases hk : K l with
+      | false => rfl
+      | true => rw [hK l hk]; rfl
     have := use K
-    rw [List.filter_congr fun l _ => e₁ l, List.filter_eq_nil_iff.mpr fun l _ => e₂ l] at this
+    rw [List.filter_congr fun l _ => e₁ l, filter_nothing fun l _ => e₂ l] at this
     exact this
   · have known : K i = false := by
       cases hk : K i with
@@ -442,3 +449,134 @@ theorem outside_fails : (∀ i, two i = false → outside i = .out false) ∧
     obs outside firstPiece [0] [] ≠ obs outside secondPiece [0] [] := by decide +kernel
 
 end Cleap.Tests.REP92Third
+
+/-! ## Axioms -/
+
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.add_self' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.add_self
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.add_ne' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.add_ne
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.add_known' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.add_known
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.add_comm' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.add_comm
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_known' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_known
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_shown' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_shown
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_wait' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_wait
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.ask_cases' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.ask_cases
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.Fresh.less' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.Fresh.less
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_fresh' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_fresh
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.set_own' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.set_own
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.set_ne' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.set_ne
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.Near.set' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.Near.set
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.Near.wait' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.Near.wait
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.Knows.set' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.Knows.set
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.field_known' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.field_known
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.field_new' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.field_new
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.read_form' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.read_form
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.read_last' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.read_last
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.read_lasts' depends on axioms: [Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.read_lasts
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.reads_seen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.reads_seen
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.report_near' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.report_near
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.later_form' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.later_form
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.reads_knows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.reads_knows
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.obs_later' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.obs_later
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.obs_of_form' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.obs_of_form
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.last_known' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.last_known
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.last_shown' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.last_shown
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.full
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.comp_coin' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.comp_coin
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.last_wait' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.last_wait
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_last' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_last
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_lasts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_lasts
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_drop' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_drop
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.stays' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.stays
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.one_only' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.one_only
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.then_ne' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.then_ne
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.then_self' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.then_self
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.shows_both' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.shows_both
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.no_root' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.no_root
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_inj' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_inj
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.form_of_later' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.form_of_later
+/-- info: 'Cleap.Trace.Obs.Coins.OwnCoin.own_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.Coins.OwnCoin.own_all
+/-- info: 'Cleap.Tests.REP92Third.label_inj' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.label_inj
+/-- info: 'Cleap.Tests.REP92Third.filter_nothing' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.filter_nothing
+/-- info: 'Cleap.Tests.REP92Third.filter_one' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.filter_one
+/-- info: 'Cleap.Tests.REP92Third.sixteen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.sixteen
+/-- info: 'Cleap.Tests.REP92Third.sixteen_clients' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.sixteen_clients
+/-- info: 'Cleap.Tests.REP92Third.orders_length' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.orders_length
+/-- info: 'Cleap.Tests.REP92Third.part_eq' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.part_eq
+/-- info: 'Cleap.Tests.REP92Third.orders_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.orders_full
+/-- info: 'Cleap.Tests.REP92Third.first_shows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.first_shows
+/-- info: 'Cleap.Tests.REP92Third.all_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.all_full
+/-- info: 'Cleap.Tests.REP92Third.third_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.third_right
+/-- info: 'Cleap.Tests.REP92Third.third_path' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.third_path
+/-- info: 'Cleap.Tests.REP92Third.named_shown' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.named_shown
+/-- info: 'Cleap.Tests.REP92Third.JudgesOwn.named' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.JudgesOwn.named
+/-- info: 'Cleap.Tests.REP92Third.meets' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.meets
+/-- info: 'Cleap.Tests.REP92Third.need_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.need_first
+/-- info: 'Cleap.Tests.REP92Third.need_second' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.need_second
+/-- info: 'Cleap.Tests.REP92Third.all_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.all_empty
+/-- info: 'Cleap.Tests.REP92Third.seventeen' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.seventeen
+/-- info: 'Cleap.Tests.REP92Third.seventeen_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.seventeen_exact
+/-- info: 'Cleap.Tests.REP92Third.outside_fails' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP92Third.outside_fails
