@@ -1,0 +1,35 @@
+budgets that are tried / calls of the pruned search
+query | the solver's keys | first lost | longest announcement | limit from the heights | one by one | halving | from below | halving, longest announcement | from below, longest announcement
+early: large, lost at once | all draws | from 1 | 20 | 80 | 2 / 17378 | 8 / 14728 | 1 / 4742 | 6 / 12220 | 1 / 4742
+early: large, lost at once | the sum's | from 1 | 20 | 80 | 2 / 17378 | 8 / 14728 | 1 / 4742 | 6 / 12220 | 1 / 4742
+early: large, lost at once | the sum's, one more in front | from 1 | 20 | 80 | 2 / 17378 | 8 / 14728 | 1 / 4742 | 6 / 12220 | 1 / 4742
+early: 100 choices, more fuel | all draws | from 5 | 101 | 102 | 6 / 888 | 8 / 459 | 6 / 738 | 8 / 459 | 6 / 738
+early: 100 choices, more fuel | the sum's | from 5 | 101 | 102 | 6 / 888 | 8 / 457 | 6 / 736 | 8 / 457 | 6 / 736
+early: 100 choices, more fuel | the sum's, one more in front | from 5 | 101 | 102 | 6 / 888 | 8 / 459 | 6 / 738 | 8 / 459 | 6 / 738
+late: 100 choices | all draws | from 52 | 101 | 102 | 53 / 462 | 8 / 49 | 12 / 94 | 8 / 49 | 12 / 94
+late: 100 choices | the sum's | from 51 | 101 | 102 | 52 / 456 | 8 / 48 | 12 / 93 | 8 / 48 | 12 / 93
+late: 100 choices | the sum's, one more in front | from 52 | 101 | 102 | 53 / 462 | 8 / 49 | 12 / 94 | 8 / 49 | 12 / 94
+absent: large | all draws | never | 10 | 40 | 41 / 18086 | 1 / 379 | 7 / 3295 | 1 / 379 | 5 / 2537
+absent: large | the sum's | never | 10 | 40 | 41 / 18086 | 1 / 379 | 7 / 3295 | 1 / 379 | 5 / 2537
+absent: large | the sum's, one more in front | never | 10 | 40 | 41 / 18086 | 1 / 379 | 7 / 3295 | 1 / 379 | 5 / 2537
+absent: repeated keys | all draws | never | 20 | 60 | 61 / 20145 | 1 / 317 | 7 / 2591 | 1 / 317 | 6 / 2274
+absent: repeated keys | the sum's | never | 20 | 60 | 61 / 20145 | 1 / 317 | 7 / 2591 | 1 / 317 | 6 / 2274
+absent: repeated keys | the sum's, one more in front | never | 20 | 60 | 61 / 20145 | 1 / 317 | 7 / 2591 | 1 / 317 | 6 / 2274
+at the limit | all draws | from 1 | 1 | 2 | 2 / 13 | 2 / 12 | 1 / 6 | 1 / 6 | 1 / 6
+at the limit | the sum's | from 1 | 1 | 2 | 2 / 13 | 2 / 12 | 1 / 6 | 1 / 6 | 1 / 6
+at the limit | the sum's, one more in front | from 1 | 1 | 2 | 2 / 13 | 2 / 12 | 1 / 6 | 1 / 6 | 1 / 6
+nothing announced | all draws | never | 0 | 60 | 61 / 122 | 1 / 2 | 7 / 14 | 1 / 2 | 0 / 0
+nothing announced | the sum's | never | 0 | 60 | 61 / 122 | 1 / 2 | 7 / 14 | 1 / 2 | 0 / 0
+nothing announced | the sum's, one more in front | never | 0 | 60 | 61 / 122 | 1 / 2 | 7 / 14 | 1 / 2 | 0 / 0
+
+compared: 3534 queries, 190836 requests; 8 malformed requests refused
+the solver's keys | evidence | never lost | first lost at 1 | at 2 | at 3 or 4 | at 5 to 8 | later | lower limit is 0
+all draws | none | 1360 | 1815 | 257 | 52 | 35 | 15 | 159
+all draws | all draws | 2676 | 555 | 203 | 50 | 35 | 15 | 159
+all draws | the sum's | 2919 | 318 | 197 | 50 | 35 | 15 | 159
+the sum's | none | 1374 | 1810 | 256 | 44 | 35 | 15 | 190
+the sum's | all draws | 2682 | 552 | 208 | 42 | 35 | 15 | 190
+the sum's | the sum's | 2919 | 321 | 202 | 42 | 35 | 15 | 190
+the sum's, one more in front | none | 1360 | 1815 | 257 | 52 | 35 | 15 | 159
+the sum's, one more in front | all draws | 2676 | 555 | 203 | 50 | 35 | 15 | 159
+the sum's, one more in front | the sum's | 2919 | 318 | 197 | 50 | 35 | 15 | 159

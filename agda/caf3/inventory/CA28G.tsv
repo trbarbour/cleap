@@ -1,6 +1,7 @@
 # Step CA28G. ../gate.py explains the kinds.
 driver	ca28g/Main.agda	--cubical-compatible	CA28G.Program as a program; what ca28g/run.py compares, counts and times
 library	ca28g/ca28g.agda-lib	name: cleap-agda-ca28g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28G/Before.agda	--safe --cubical-compatible
 core-root	clients/CA28G/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA28G/Exact.agda	--safe --cubical-compatible
 core-root	clients/CA28G/Once.agda	--safe --cubical-compatible

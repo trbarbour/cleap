@@ -4,7 +4,7 @@ import Cleap.Bridge.M33First
 # Cleap.Bridge.M39When: a finder beside the command's own search, before it or after it (step M39, an experiment)
 
 doc/TASK-LEAN-AFTER-625.md M39; doc/reports/REPORT-M39.md. Step M33 put today's command and the finder of step M30 into one type. Here are the two places
-that the finder can have in a command, and what each place keeps. **No command, rule or table reads this module.**
+that the finder can have in a command, and what each place keeps. **No rule or table reads this module.** `#logic_neg_find` asks its search where `eligible` says so (step LU4).
 
 * `eligible`: whether the finder is asked at all. It reads the request and runs no search.
 * `after`: the finder only where today's command has no answer. **Every answer of today stays exactly as it is**, with its result, its private numbers or its

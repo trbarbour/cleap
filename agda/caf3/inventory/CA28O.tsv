@@ -1,0 +1,15 @@
+# Step CA28O. ../gate.py explains the kinds.
+driver	ca28o/Main.agda	--cubical-compatible	CA28O.Program as a program; what ca28o/run.py runs
+library	ca28o/ca28o.agda-lib	name: cleap-agda-ca28o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28O/Chains.agda	--safe --cubical-compatible
+core-root	clients/CA28O/ChainsRight.agda	--safe --cubical-compatible
+core-root	clients/CA28O/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28O/Preset.agda	--safe --cubical-compatible
+core-root	clients/CA28O/PresetRight.agda	--safe --cubical-compatible
+support-root	clients/CA28O/Program.agda	--safe --cubical-compatible	answers requests with each client; what ca28o/run.py compares, counts and measures
+core-root	clients/CA28O/Right.agda	--safe --cubical-compatible
+core-root	clients/CA28O/Use.agda	--safe --cubical-compatible
+core-root	clients/CA28O/Way.agda	--safe --cubical-compatible
+refused	test/refused/CA28O/Blocked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28O/Dependent.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28O/Unfounded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

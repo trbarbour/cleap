@@ -1,0 +1,11 @@
+# Step CA29B. ../gate.py explains the kinds.
+driver	ca29b/Main.agda	--cubical-compatible	CA29B.Program as a program; what ca29b/run.py compares, counts and measures
+library	ca29b/ca29b.agda-lib	name: cleap-agda-ca29b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29B/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA29B/Program.agda	--safe --cubical-compatible	answers requests with handles of both clients and the control; what ca29b/run.py compares when compiled
+core-root	clients/CA29B/Right.agda	--safe --cubical-compatible
+core-root	clients/CA29B/Session.agda	--safe --cubical-compatible
+refused	test/refused/CA29B/EarlierHandle.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29B/OtherClient.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29B/Repacked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29B/WrongFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

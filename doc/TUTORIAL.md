@@ -135,6 +135,16 @@ lake env lean "$work/Hours.lean"
 
 All three runs report a budget cut at stage 2. [The expected messages](../Cleap/Bridge/M9Tests.lean) show the distinction in full. The notation in the table abbreviates the requests above.
 
+### Ask the query in place of its table
+
+`partBare` 5 1 1 is unanswered because of its table, and the hours really can't be found. Build `Cleap.Bridge.NegFind`, add `import Cleap.Bridge.NegFind` to the first lines of the scratch file, and add this at its end:
+
+```lean
+#logic_neg_find partBare.replyAny (Request.any (partBare.input 5 1 1)) runB
+```
+
+It says that there is no result, since `5 ≤ a + b`, `a ≤ 1` and `b ≤ 1` can't hold together. Both messages are right. `#logic_neg_show` tells you what the table's author allowed a program to conclude, and `#logic_neg_find` what is true of the query. The second one gives the program no certificate.
+
 **Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
 
 ## Where to go next

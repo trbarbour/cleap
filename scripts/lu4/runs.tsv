@@ -1,0 +1,2194 @@
+weeks 1	base	show	1553264	yes	-
+weeks 1	base	find	295071	yes	direct
+weeks 1	need+1	show	3806549	no	-
+weeks 1	need+1	find	216561	no	direct
+weeks 1	adaWeek+1	show	1346141	yes	-
+weeks 1	adaWeek+1	find	297217	yes	direct
+weeks 1	benWeek+1	show	1576782	yes	-
+weeks 1	benWeek+1	find	297002	yes	direct
+weeks 1	adaMon+1	show	1553415	yes	-
+weeks 1	adaMon+1	find	299577	yes	direct
+weeks 1	adaTue+1	show	1569935	yes	-
+weeks 1	adaTue+1	find	309815	yes	direct
+weeks 1	adaThu-1	show	4516347	no	-
+weeks 1	adaThu-1	find	253262	no	direct
+weeks 1	adaFri-1	show	4823792	no	-
+weeks 1	adaFri-1	find	229072	no	direct
+weeks 1	benMon-1	show	1632836	yes	-
+weeks 1	benMon-1	find	344478	yes	direct
+weeks 1	benTue-1	show	1849360	yes	-
+weeks 1	benTue-1	find	322366	yes	direct
+weeks 1	benWed-1	show	4225717	no	-
+weeks 1	benWed-1	find	224326	no	direct
+weeks 1	benThu-1	show	4562952	no	-
+weeks 1	benThu-1	find	237760	no	direct
+weeks 1	benFri+1	show	1444630	yes	-
+weeks 1	benFri+1	find	318795	yes	direct
+weeks 4	base	show	5282686	yes	-
+weeks 4	base	find	317897	yes	direct
+weeks 4	need+1	show	4759221	no	-
+weeks 4	need+1	find	225754	no	direct
+weeks 4	adaWeek+1	show	5145667	yes	-
+weeks 4	adaWeek+1	find	308334	yes	direct
+weeks 4	benWeek+1	show	5231100	yes	-
+weeks 4	benWeek+1	find	318435	yes	direct
+weeks 4	adaMon+1	show	5251087	yes	-
+weeks 4	adaMon+1	find	308699	yes	direct
+weeks 4	adaTue+1	show	5638582	yes	-
+weeks 4	adaTue+1	find	358510	yes	direct
+weeks 4	adaThu-1	show	16133504	limit	-
+weeks 4	adaThu-1	find	224692	no	direct
+weeks 4	adaFri-1	show	16108672	limit	-
+weeks 4	adaFri-1	find	221924	no	direct
+weeks 4	benMon-1	show	4209806	yes	-
+weeks 4	benMon-1	find	323255	yes	direct
+weeks 4	benTue-1	show	16012127	limit	-
+weeks 4	benTue-1	find	308909	yes	direct
+weeks 4	benWed-1	show	16068438	limit	-
+weeks 4	benWed-1	find	255934	no	direct
+weeks 4	benThu-1	show	15899987	limit	-
+weeks 4	benThu-1	find	222872	no	direct
+weeks 4	benFri+1	show	5139433	yes	-
+weeks 4	benFri+1	find	321137	yes	direct
+weeks 60	base	show	6806286	yes	-
+weeks 60	base	find	304455	yes	direct
+weeks 60	need+1	show	16049668	limit	-
+weeks 60	need+1	find	220561	no	direct
+weeks 60	adaWeek+1	show	6778590	yes	-
+weeks 60	adaWeek+1	find	340003	yes	direct
+weeks 60	benWeek+1	show	6845190	yes	-
+weeks 60	benWeek+1	find	305499	yes	direct
+weeks 60	adaMon+1	show	6905527	yes	-
+weeks 60	adaMon+1	find	308648	yes	direct
+weeks 60	adaTue+1	show	6961886	yes	-
+weeks 60	adaTue+1	find	307079	yes	direct
+weeks 60	adaThu-1	show	15990679	limit	-
+weeks 60	adaThu-1	find	225560	no	direct
+weeks 60	adaFri-1	show	16202389	limit	-
+weeks 60	adaFri-1	find	228337	no	direct
+weeks 60	benMon-1	show	5443446	yes	-
+weeks 60	benMon-1	find	311287	yes	direct
+weeks 60	benTue-1	show	7625552	yes	-
+weeks 60	benTue-1	find	304214	yes	direct
+weeks 60	benWed-1	show	16363777	limit	-
+weeks 60	benWed-1	find	234928	no	direct
+weeks 60	benThu-1	show	16529775	limit	-
+weeks 60	benThu-1	find	223960	no	direct
+weeks 60	benFri+1	show	6937011	yes	-
+weeks 60	benFri+1	find	309160	yes	direct
+weeks 1	need-1	find	305132	yes	direct
+weeks 1	need-1	show	1156327	yes	-
+weeks 1	adaWeek-1	find	226650	no	direct
+weeks 1	adaWeek-1	show	4577950	no	-
+weeks 1	benWeek-1	find	229350	no	direct
+weeks 1	benWeek-1	show	4533386	no	-
+weeks 1	adaMon-1	find	297928	yes	direct
+weeks 1	adaMon-1	show	1387383	yes	-
+weeks 1	adaTue-1	find	317293	yes	direct
+weeks 1	adaTue-1	show	1416731	yes	-
+weeks 1	adaWed+1	find	320889	yes	direct
+weeks 1	adaWed+1	show	1847147	yes	-
+weeks 1	adaThu+1	find	308444	yes	direct
+weeks 1	adaThu+1	show	1762146	yes	-
+weeks 1	adaFri+1	find	346070	yes	direct
+weeks 1	adaFri+1	show	1637365	yes	-
+weeks 1	benMon+1	find	307952	yes	direct
+weeks 1	benMon+1	show	1603017	yes	-
+weeks 1	benTue+1	find	352654	yes	direct
+weeks 1	benTue+1	show	1632539	yes	-
+weeks 1	benWed+1	find	326019	yes	direct
+weeks 1	benWed+1	show	1610955	yes	-
+weeks 1	benThu+1	find	330881	yes	direct
+weeks 1	benThu+1	show	1578307	yes	-
+weeks 1	benTue=0	find	274303	no	direct
+weeks 1	benTue=0	show	4291162	no	-
+weeks 4	need-1	find	319033	yes	direct
+weeks 4	need-1	show	1285611	yes	-
+weeks 4	adaWeek-1	find	237801	no	direct
+weeks 4	adaWeek-1	show	16251180	limit	-
+weeks 4	benWeek-1	find	232008	no	direct
+weeks 4	benWeek-1	show	16124047	limit	-
+weeks 4	adaMon-1	find	315390	yes	direct
+weeks 4	adaMon-1	show	4245081	yes	-
+weeks 4	adaTue-1	find	325392	yes	direct
+weeks 4	adaTue-1	show	4080039	yes	-
+weeks 4	adaWed+1	find	310897	yes	direct
+weeks 4	adaWed+1	show	16129229	limit	-
+weeks 4	adaThu+1	find	310108	yes	direct
+weeks 4	adaThu+1	show	16069292	limit	-
+weeks 4	adaFri+1	find	307160	yes	direct
+weeks 4	adaFri+1	show	5280560	yes	-
+weeks 4	benMon+1	find	310456	yes	direct
+weeks 4	benMon+1	show	15986110	limit	-
+weeks 4	benTue+1	find	314989	yes	direct
+weeks 4	benTue+1	show	5190633	yes	-
+weeks 4	benWed+1	find	322331	yes	direct
+weeks 4	benWed+1	show	5207351	yes	-
+weeks 4	benThu+1	find	304461	yes	direct
+weeks 4	benThu+1	show	15891978	limit	-
+weeks 4	benTue=0	find	239129	no	direct
+weeks 4	benTue=0	show	16316676	limit	-
+weeks 60	need-1	find	306824	yes	direct
+weeks 60	need-1	show	1934645	yes	-
+weeks 60	adaWeek-1	find	243747	no	direct
+weeks 60	adaWeek-1	show	15893948	limit	-
+weeks 60	benWeek-1	find	233484	no	direct
+weeks 60	benWeek-1	show	15911664	limit	-
+weeks 60	adaMon-1	find	317593	yes	direct
+weeks 60	adaMon-1	show	3126222	yes	-
+weeks 60	adaTue-1	find	349141	yes	direct
+weeks 60	adaTue-1	show	6074272	yes	-
+weeks 60	adaWed+1	find	308217	yes	direct
+weeks 60	adaWed+1	show	7959093	yes	-
+weeks 60	adaThu+1	find	309893	yes	direct
+weeks 60	adaThu+1	show	7788891	yes	-
+weeks 60	adaFri+1	find	308298	yes	direct
+weeks 60	adaFri+1	show	7038559	yes	-
+weeks 60	benMon+1	find	361032	yes	direct
+weeks 60	benMon+1	show	7030606	yes	-
+weeks 60	benTue+1	find	406004	yes	direct
+weeks 60	benTue+1	show	7088501	yes	-
+weeks 60	benWed+1	find	312557	yes	direct
+weeks 60	benWed+1	show	6879536	yes	-
+weeks 60	benThu+1	find	316034	yes	direct
+weeks 60	benThu+1	show	7217824	yes	-
+weeks 60	benTue=0	find	239190	no	direct
+weeks 60	benTue=0	show	16564301	limit	-
+places	53 between at31	show	84267	no	-
+places	53 between at31	find	34632	no	direct
+places	53 between at31	find	33487	no	direct
+places	53 between at31	show	78115	no	-
+places	53 between at31	show	77467	no	-
+places	53 between at31	find	32072	no	direct
+places	54 between at31v2	find	34286	no	direct
+places	54 between at31v2	show	85220	no	-
+places	54 between at31v2	show	80247	no	-
+places	54 between at31v2	find	35022	no	direct
+places	54 between at31v2	find	34031	no	direct
+places	54 between at31v2	show	78817	no	-
+places	55 between at13v4	show	96456	no	-
+places	55 between at13v4	find	36307	no	direct
+places	55 between at13v4	find	35351	no	direct
+places	55 between at13v4	show	102887	no	-
+places	55 between at13v4	show	98263	no	-
+places	55 between at13v4	find	36934	no	direct
+places	56 between at13	find	33799	yes	direct
+places	56 between at13	show	70555	yes	-
+places	56 between at13	show	69374	yes	-
+places	56 between at13	find	34334	yes	direct
+places	56 between at13	find	33917	yes	direct
+places	56 between at13	show	68205	yes	-
+places	57 par2 p3	show	434740	no	-
+places	57 par2 p3	find	32441	no	direct
+places	57 par2 p3	find	32475	no	direct
+places	57 par2 p3	show	431291	no	-
+places	57 par2 p3	show	444568	no	-
+places	57 par2 p3	find	33142	no	direct
+places	58 par2 p3v3	find	38357	no	direct
+places	58 par2 p3v3	show	376778	no	-
+places	58 par2 p3v3	show	372344	no	-
+places	58 par2 p3v3	find	39177	no	direct
+places	58 par2 p3v3	find	39086	no	direct
+places	58 par2 p3v3	show	367446	no	-
+places	59 cs c0	show	107735	no	-
+places	59 cs c0	find	109048	no	the query isn't a plain list of guards with a sum as its result
+places	59 cs c0	find	108637	no	the query isn't a plain list of guards with a sum as its result
+places	59 cs c0	show	111532	no	-
+places	59 cs c0	show	106486	no	-
+places	59 cs c0	find	111122	no	the query isn't a plain list of guards with a sum as its result
+places	60 cs c1	find	113147	open	the query isn't a plain list of guards with a sum as its result
+places	60 cs c1	show	108707	open	-
+places	60 cs c1	show	106822	open	-
+places	60 cs c1	find	104126	open	the query isn't a plain list of guards with a sum as its result
+places	60 cs c1	find	107006	open	the query isn't a plain list of guards with a sum as its result
+places	60 cs c1	show	105043	open	-
+places	61 three t0	show	360030	open	-
+places	61 three t0	find	39564	no	direct
+places	61 three t0	find	46712	no	direct
+places	61 three t0	show	401829	open	-
+places	61 three t0	show	363683	open	-
+places	61 three t0	find	38645	no	direct
+places	62 threeH th0	find	38649	no	direct
+places	62 threeH th0	show	131496	no	-
+places	62 threeH th0	show	129446	no	-
+places	62 threeH th0	find	40415	no	direct
+places	62 threeH th0	find	50022	no	direct
+places	62 threeH th0	show	134780	no	-
+places	63 twoRows tr0	show	485772	no	-
+places	63 twoRows tr0	find	36271	no	direct
+places	63 twoRows tr0	find	37949	no	direct
+places	63 twoRows tr0	show	476991	no	-
+places	63 twoRows tr0	show	482620	no	-
+places	63 twoRows tr0	find	35139	no	direct
+places	89 round3 (Request.any round3.input)	show	4376939	open	-
+places	89 round3 (Request.any round3.input)	find	56744	no	direct
+places	89 round3 (Request.any round3.input)	find	56512	no	direct
+places	89 round3 (Request.any round3.input)	show	4433913	open	-
+places	89 round3 (Request.any round3.input)	show	4360250	open	-
+places	89 round3 (Request.any round3.input)	find	55263	no	direct
+places	90 pinned (Request.value pinned.input (.ofNat 1))	find	51683	no	direct
+places	90 pinned (Request.value pinned.input (.ofNat 1))	show	5384821	open	-
+places	90 pinned (Request.value pinned.input (.ofNat 1))	show	5442608	open	-
+places	90 pinned (Request.value pinned.input (.ofNat 1))	find	51742	no	direct
+places	90 pinned (Request.value pinned.input (.ofNat 1))	find	51444	no	direct
+places	90 pinned (Request.value pinned.input (.ofNat 1))	show	5461689	open	-
+places	125 three (Request.any i)	find	847	error	-
+places	125 three (Request.any i)	show	485	error	-
+places	125 three (Request.any i)	show	405	error	-
+places	125 three (Request.any i)	find	412	error	-
+places	125 three (Request.any i)	find	381	error	-
+places	125 three (Request.any i)	show	364	error	-
+places	126 doubled (Request.any (doubled.input 5))	show	486998	no	-
+places	126 doubled (Request.any (doubled.input 5))	find	42454	no	direct
+places	126 doubled (Request.any (doubled.input 5))	find	44624	no	direct
+places	126 doubled (Request.any (doubled.input 5))	show	490793	no	-
+places	126 doubled (Request.any (doubled.input 5))	show	498962	no	-
+places	126 doubled (Request.any (doubled.input 5))	find	44782	no	direct
+places	127 doubled (Request.any (doubled.input 4))	find	46139	yes	direct
+places	127 doubled (Request.any (doubled.input 4))	show	120504	yes	-
+places	127 doubled (Request.any (doubled.input 4))	show	119627	yes	-
+places	127 doubled (Request.any (doubled.input 4))	find	44578	yes	direct
+places	127 doubled (Request.any (doubled.input 4))	find	45524	yes	direct
+places	127 doubled (Request.any (doubled.input 4))	show	120414	yes	-
+places	128 three (Request.any (three.input 3 1))	show	317921	yes	-
+places	128 three (Request.any (three.input 3 1))	find	71563	yes	direct
+places	128 three (Request.any (three.input 3 1))	find	62320	yes	direct
+places	128 three (Request.any (three.input 3 1))	show	332263	yes	-
+places	128 three (Request.any (three.input 3 1))	show	323260	yes	-
+places	128 three (Request.any (three.input 3 1))	find	61448	yes	direct
+places	129 three (Request.any (three.input 4 1))	find	58812	no	direct
+places	129 three (Request.any (three.input 4 1))	show	1527247	open	-
+places	129 three (Request.any (three.input 4 1))	show	1483392	open	-
+places	129 three (Request.any (three.input 4 1))	find	59151	no	direct
+places	129 three (Request.any (three.input 4 1))	find	58293	no	direct
+places	129 three (Request.any (three.input 4 1))	show	1524526	open	-
+places	130 three (Request.any (three.input 100 40))	show	1210209	yes	-
+places	130 three (Request.any (three.input 100 40))	find	59462	yes	direct
+places	130 three (Request.any (three.input 100 40))	find	60254	yes	direct
+places	130 three (Request.any (three.input 100 40))	show	1229106	yes	-
+places	130 three (Request.any (three.input 100 40))	show	1229667	yes	-
+places	130 three (Request.any (three.input 100 40))	find	59779	yes	direct
+places	131 three (Request.value (three.input 3 1) (.ofNat 2))	find	305177	yes	the equation of the requested value isn't one that the fast search reads
+places	131 three (Request.value (three.input 3 1) (.ofNat 2))	show	288737	yes	-
+places	131 three (Request.value (three.input 3 1) (.ofNat 2))	show	289419	yes	-
+places	131 three (Request.value (three.input 3 1) (.ofNat 2))	find	302285	yes	the equation of the requested value isn't one that the fast search reads
+places	131 three (Request.value (three.input 3 1) (.ofNat 2))	find	298627	yes	the equation of the requested value isn't one that the fast search reads
+places	131 three (Request.value (three.input 3 1) (.ofNat 2))	show	289205	yes	-
+places	132 later (Request.any (later.input 1))	show	849497	no	-
+places	132 later (Request.any (later.input 1))	find	52085	no	direct
+places	132 later (Request.any (later.input 1))	find	54402	no	direct
+places	132 later (Request.any (later.input 1))	show	842008	no	-
+places	132 later (Request.any (later.input 1))	show	844455	no	-
+places	132 later (Request.any (later.input 1))	find	51274	no	direct
+places	133 later (Request.any (later.input 0))	find	51978	yes	direct
+places	133 later (Request.any (later.input 0))	show	134566	yes	-
+places	133 later (Request.any (later.input 0))	show	135039	yes	-
+places	133 later (Request.any (later.input 0))	find	57821	yes	direct
+places	133 later (Request.any (later.input 0))	find	56473	yes	direct
+places	133 later (Request.any (later.input 0))	show	139957	yes	-
+places	162 round3 (Request.any round3.input)	find	54725	no	direct
+places	162 round3 (Request.any round3.input)	show	4374045	open	-
+places	162 round3 (Request.any round3.input)	show	4396085	open	-
+places	162 round3 (Request.any round3.input)	find	53922	no	direct
+places	162 round3 (Request.any round3.input)	find	53739	no	direct
+places	162 round3 (Request.any round3.input)	show	4399857	open	-
+places	163 round3H (Request.any round3H.input)	show	3479465	no	-
+places	163 round3H (Request.any round3H.input)	find	55398	no	direct
+places	163 round3H (Request.any round3H.input)	find	56323	no	direct
+places	163 round3H (Request.any round3H.input)	show	3619978	no	-
+places	163 round3H (Request.any round3H.input)	show	3557424	no	-
+places	163 round3H (Request.any round3H.input)	find	58188	no	direct
+places	164 control (Request.any control.input)	find	83107	no	direct
+places	164 control (Request.any control.input)	show	445160	no	-
+places	164 control (Request.any control.input)	show	427823	no	-
+places	164 control (Request.any control.input)	find	73172	no	direct
+places	164 control (Request.any control.input)	find	84180	no	direct
+places	164 control (Request.any control.input)	show	450226	no	-
+places	165 halves (Request.any halves.input)	show	8090796	open	-
+places	165 halves (Request.any halves.input)	find	78296	no	direct
+places	165 halves (Request.any halves.input)	find	86203	no	direct
+places	165 halves (Request.any halves.input)	show	8249087	open	-
+places	165 halves (Request.any halves.input)	show	8142525	open	-
+places	165 halves (Request.any halves.input)	find	79346	no	direct
+places	166 pinned (Request.value pinned.input (.ofNat 1))	find	55733	no	direct
+places	166 pinned (Request.value pinned.input (.ofNat 1))	show	5910870	open	-
+places	166 pinned (Request.value pinned.input (.ofNat 1))	show	5756744	open	-
+places	166 pinned (Request.value pinned.input (.ofNat 1))	find	53965	no	direct
+places	166 pinned (Request.value pinned.input (.ofNat 1))	find	52999	no	direct
+places	166 pinned (Request.value pinned.input (.ofNat 1))	show	5626156	open	-
+places	167 pinned (Request.value pinned.input (.ofNat 0))	show	129444	yes	-
+places	167 pinned (Request.value pinned.input (.ofNat 0))	find	56186	yes	direct
+places	167 pinned (Request.value pinned.input (.ofNat 0))	find	71831	yes	direct
+places	167 pinned (Request.value pinned.input (.ofNat 0))	show	131284	yes	-
+places	167 pinned (Request.value pinned.input (.ofNat 0))	show	133679	yes	-
+places	167 pinned (Request.value pinned.input (.ofNat 0))	find	60666	yes	direct
+places	204 rounded (Request.any rounded.input)	find	56111	no	direct
+places	204 rounded (Request.any rounded.input)	show	3510639	open	-
+places	204 rounded (Request.any rounded.input)	show	3480006	open	-
+places	204 rounded (Request.any rounded.input)	find	55359	no	direct
+places	204 rounded (Request.any rounded.input)	find	53792	no	direct
+places	204 rounded (Request.any rounded.input)	show	3461697	open	-
+places	232 bounded at2	find	29450	yes	the request supplies its own answer
+places	232 bounded at2	show	28215	yes	-
+places	232 bounded at2	show	27169	yes	-
+places	232 bounded at2	find	27627	yes	the request supplies its own answer
+places	232 bounded at2	find	27469	yes	the request supplies its own answer
+places	232 bounded at2	show	26402	yes	-
+places	233 bounded at2v4	show	106151	no	-
+places	233 bounded at2v4	find	36718	no	direct
+places	233 bounded at2v4	find	35429	no	direct
+places	233 bounded at2v4	show	117257	no	-
+places	233 bounded at2v4	show	106669	no	-
+places	233 bounded at2v4	find	39720	no	direct
+places	234 bounded at4	find	34702	no	direct
+places	234 bounded at4	show	92840	no	-
+places	234 bounded at4	show	89401	no	-
+places	234 bounded at4	find	33634	no	direct
+places	234 bounded at4	find	32355	no	direct
+places	234 bounded at4	show	86995	no	-
+places	235 bounded at3v2	show	99672	no	-
+places	235 bounded at3v2	find	35277	no	direct
+places	235 bounded at3v2	find	34273	no	direct
+places	235 bounded at3v2	show	102196	no	-
+places	235 bounded at3v2	show	99450	no	-
+places	235 bounded at3v2	find	35903	no	direct
+places	236 bounded at3v4	find	34506	no	direct
+places	236 bounded at3v4	show	107189	no	-
+places	236 bounded at3v4	show	105897	no	-
+places	236 bounded at3v4	find	37853	no	direct
+places	236 bounded at3v4	find	37063	no	direct
+places	236 bounded at3v4	show	108420	no	-
+places	237 nb nb4	show	76502	yes	-
+places	237 nb nb4	find	34198	yes	direct
+places	237 nb nb4	find	33473	yes	direct
+places	237 nb nb4	show	77113	yes	-
+places	237 nb nb4	show	74467	yes	-
+places	237 nb nb4	find	33512	yes	direct
+places	264 halves (Request.value (halves.input 7) (.ofNat 0))	show	1314720	open	-
+places	264 halves (Request.value (halves.input 7) (.ofNat 0))	find	53968	no	direct
+places	264 halves (Request.value (halves.input 7) (.ofNat 0))	find	52869	no	direct
+places	264 halves (Request.value (halves.input 7) (.ofNat 0))	show	1296213	open	-
+places	264 halves (Request.value (halves.input 7) (.ofNat 0))	show	1313521	open	-
+places	264 halves (Request.value (halves.input 7) (.ofNat 0))	find	56251	no	direct
+places	295 between at13	find	36684	yes	direct
+places	295 between at13	show	80807	yes	-
+places	295 between at13	show	81142	yes	-
+places	295 between at13	find	36654	yes	direct
+places	295 between at13	find	36298	yes	direct
+places	295 between at13	show	80204	yes	-
+places	296 between at31	show	95063	no	-
+places	296 between at31	find	35888	no	direct
+places	296 between at31	find	35005	no	direct
+places	296 between at31	show	101990	no	-
+places	296 between at31	show	96545	no	-
+places	296 between at31	find	37162	no	direct
+places	297 between at13v0	find	41857	no	direct
+places	297 between at13v0	show	117665	no	-
+places	297 between at13v0	show	117612	no	-
+places	297 between at13v0	find	39273	no	direct
+places	297 between at13v0	find	50494	no	direct
+places	297 between at13v0	show	111997	no	-
+places	298 between at13v4	show	120220	no	-
+places	298 between at13v4	find	39847	no	direct
+places	298 between at13v4	find	38884	no	direct
+places	298 between at13v4	show	121329	no	-
+places	298 between at13v4	show	124748	no	-
+places	298 between at13v4	find	41765	no	direct
+places	299 between' (Request.any (between'.input 3 1))	find	44036	no	direct
+places	299 between' (Request.any (between'.input 3 1))	show	98584	no	-
+places	299 between' (Request.any (between'.input 3 1))	show	98702	no	-
+places	299 between' (Request.any (between'.input 3 1))	find	37077	no	direct
+places	299 between' (Request.any (between'.input 3 1))	find	36126	no	direct
+places	299 between' (Request.any (between'.input 3 1))	show	101027	no	-
+places	300 between' (Request.value (between'.input 1 3) (.ofNat 4))	show	125429	no	-
+places	300 between' (Request.value (between'.input 1 3) (.ofNat 4))	find	41361	no	direct
+places	300 between' (Request.value (between'.input 1 3) (.ofNat 4))	find	39621	no	direct
+places	300 between' (Request.value (between'.input 1 3) (.ofNat 4))	show	122658	no	-
+places	300 between' (Request.value (between'.input 1 3) (.ofNat 4))	show	124867	no	-
+places	300 between' (Request.value (between'.input 1 3) (.ofNat 4))	find	49299	no	direct
+places	301 between' (Request.value (between'.input 2 2) (.ofNat 1))	find	42189	no	direct
+places	301 between' (Request.value (between'.input 2 2) (.ofNat 1))	show	117569	no	-
+places	301 between' (Request.value (between'.input 2 2) (.ofNat 1))	show	118893	no	-
+places	301 between' (Request.value (between'.input 2 2) (.ofNat 1))	find	41814	no	direct
+places	301 between' (Request.value (between'.input 2 2) (.ofNat 1))	find	39741	no	direct
+places	301 between' (Request.value (between'.input 2 2) (.ofNat 1))	show	119404	no	-
+places	302 between at22v1	show	110640	no	-
+places	302 between at22v1	find	39350	no	direct
+places	302 between at22v1	find	36990	no	direct
+places	302 between at22v1	show	109749	no	-
+places	302 between at22v1	show	109930	no	-
+places	302 between at22v1	find	39338	no	direct
+places	303 between at22	find	37319	yes	direct
+places	303 between at22	show	81567	yes	-
+places	303 between at22	show	79274	yes	-
+places	303 between at22	find	36788	yes	direct
+places	303 between at22	find	36498	yes	direct
+places	303 between at22	show	80174	yes	-
+places	304 between at22v3	show	120154	no	-
+places	304 between at22v3	find	38917	no	direct
+places	304 between at22v3	find	37606	no	direct
+places	304 between at22v3	show	120696	no	-
+places	304 between at22v3	show	118982	no	-
+places	304 between at22v3	find	39129	no	direct
+places	305 between at31v2	find	39471	no	direct
+places	305 between at31v2	show	97615	no	-
+places	305 between at31v2	show	98395	no	-
+places	305 between at31v2	find	40832	no	direct
+places	305 between at31v2	find	38729	no	direct
+places	305 between at31v2	show	96918	no	-
+places	306 between (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body)	show	4211	error	-
+places	306 between (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body)	find	3027	error	-
+places	306 between (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body)	find	2924	error	-
+places	306 between (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body)	show	2971	error	-
+places	306 between (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body)	show	2898	error	-
+places	306 between (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body)	find	2879	error	-
+places	333 shifted at03	show	89621	yes	-
+places	333 shifted at03	find	38265	yes	direct
+places	333 shifted at03	find	37351	yes	direct
+places	333 shifted at03	show	86524	yes	-
+places	333 shifted at03	show	87144	yes	-
+places	333 shifted at03	find	38301	yes	direct
+places	334 shifted at13	find	38298	yes	direct
+places	334 shifted at13	show	86718	yes	-
+places	334 shifted at13	show	86633	yes	-
+places	334 shifted at13	find	38096	yes	direct
+places	334 shifted at13	find	39656	yes	direct
+places	334 shifted at13	show	87511	yes	-
+places	335 shifted (Request.any (shifted.input 2 2))	show	86190	yes	-
+places	335 shifted (Request.any (shifted.input 2 2))	find	39006	yes	direct
+places	335 shifted (Request.any (shifted.input 2 2))	find	37735	yes	direct
+places	335 shifted (Request.any (shifted.input 2 2))	show	86408	yes	-
+places	335 shifted (Request.any (shifted.input 2 2))	show	92382	yes	-
+places	335 shifted (Request.any (shifted.input 2 2))	find	39301	yes	direct
+places	336 shifted at03v0	find	40099	no	direct
+places	336 shifted at03v0	show	89224	no	-
+places	336 shifted at03v0	show	89869	no	-
+places	336 shifted at03v0	find	39878	no	direct
+places	336 shifted at03v0	find	37884	no	direct
+places	336 shifted at03v0	show	90401	no	-
+places	337 shifted at13v5	show	119137	no	-
+places	337 shifted at13v5	find	40171	no	direct
+places	337 shifted at13v5	find	40766	no	direct
+places	337 shifted at13v5	show	123529	no	-
+places	337 shifted at13v5	show	122807	no	-
+places	337 shifted at13v5	find	40994	no	direct
+places	338 shifted at31	find	38487	no	direct
+places	338 shifted at31	show	98663	no	-
+places	338 shifted at31	show	96538	no	-
+places	338 shifted at31	find	36677	no	direct
+places	338 shifted at31	find	36446	no	direct
+places	338 shifted at31	show	98773	no	-
+places	339 shifted at31v2	show	102914	no	-
+places	339 shifted at31v2	find	45681	no	direct
+places	339 shifted at31v2	find	41145	no	direct
+places	339 shifted at31v2	show	106961	no	-
+places	339 shifted at31v2	show	99080	no	-
+places	339 shifted at31v2	find	47021	no	direct
+places	340 shifted' (Request.any (shifted'.input 1 3))	find	37931	yes	direct
+places	340 shifted' (Request.any (shifted'.input 1 3))	show	86044	yes	-
+places	340 shifted' (Request.any (shifted'.input 1 3))	show	87289	yes	-
+places	340 shifted' (Request.any (shifted'.input 1 3))	find	39753	yes	direct
+places	340 shifted' (Request.any (shifted'.input 1 3))	find	38752	yes	direct
+places	340 shifted' (Request.any (shifted'.input 1 3))	show	86303	yes	-
+places	341 shifted' (Request.value (shifted'.input 0 3) (.ofNat 0))	show	90645	no	-
+places	341 shifted' (Request.value (shifted'.input 0 3) (.ofNat 0))	find	41364	no	direct
+places	341 shifted' (Request.value (shifted'.input 0 3) (.ofNat 0))	find	43650	no	direct
+places	341 shifted' (Request.value (shifted'.input 0 3) (.ofNat 0))	show	97676	no	-
+places	341 shifted' (Request.value (shifted'.input 0 3) (.ofNat 0))	show	95653	no	-
+places	341 shifted' (Request.value (shifted'.input 0 3) (.ofNat 0))	find	42330	no	direct
+places	342 shifted' (Request.value (shifted'.input 1 3) (.ofNat 5))	find	55348	no	direct
+places	342 shifted' (Request.value (shifted'.input 1 3) (.ofNat 5))	show	132594	no	-
+places	342 shifted' (Request.value (shifted'.input 1 3) (.ofNat 5))	show	117559	no	-
+places	342 shifted' (Request.value (shifted'.input 1 3) (.ofNat 5))	find	42164	no	direct
+places	342 shifted' (Request.value (shifted'.input 1 3) (.ofNat 5))	find	40304	no	direct
+places	342 shifted' (Request.value (shifted'.input 1 3) (.ofNat 5))	show	123365	no	-
+places	343 shifted' (Request.any (shifted'.input 3 1))	show	95384	no	-
+places	343 shifted' (Request.any (shifted'.input 3 1))	find	37235	no	direct
+places	343 shifted' (Request.any (shifted'.input 3 1))	find	34704	no	direct
+places	343 shifted' (Request.any (shifted'.input 3 1))	show	97396	no	-
+places	343 shifted' (Request.any (shifted'.input 3 1))	show	92509	no	-
+places	343 shifted' (Request.any (shifted'.input 3 1))	find	36432	no	direct
+places	344 shifted (Request.value (shifted.input 2 2) (.ofNat 2))	find	39379	no	direct
+places	344 shifted (Request.value (shifted.input 2 2) (.ofNat 2))	show	111896	no	-
+places	344 shifted (Request.value (shifted.input 2 2) (.ofNat 2))	show	104784	no	-
+places	344 shifted (Request.value (shifted.input 2 2) (.ofNat 2))	find	40760	no	direct
+places	344 shifted (Request.value (shifted.input 2 2) (.ofNat 2))	find	39471	no	direct
+places	344 shifted (Request.value (shifted.input 2 2) (.ofNat 2))	show	111787	no	-
+places	345 shifted (Request.value (shifted.input 2 2) (.ofNat 4))	show	112851	no	-
+places	345 shifted (Request.value (shifted.input 2 2) (.ofNat 4))	find	40413	no	direct
+places	345 shifted (Request.value (shifted.input 2 2) (.ofNat 4))	find	40143	no	direct
+places	345 shifted (Request.value (shifted.input 2 2) (.ofNat 4))	show	125007	no	-
+places	345 shifted (Request.value (shifted.input 2 2) (.ofNat 4))	show	124815	no	-
+places	345 shifted (Request.value (shifted.input 2 2) (.ofNat 4))	find	41660	no	direct
+places	346 shifted (Request.any (shifted.input 0 3))	find	37805	yes	direct
+places	346 shifted (Request.any (shifted.input 0 3))	show	88058	yes	-
+places	346 shifted (Request.any (shifted.input 0 3))	show	88015	yes	-
+places	346 shifted (Request.any (shifted.input 0 3))	find	38738	yes	direct
+places	346 shifted (Request.any (shifted.input 0 3))	find	38650	yes	direct
+places	346 shifted (Request.any (shifted.input 0 3))	show	86858	yes	-
+places	347 shifted (Request.value (shifted.input 0 3) (.ofNat 0))	show	90901	no	-
+places	347 shifted (Request.value (shifted.input 0 3) (.ofNat 0))	find	41530	no	direct
+places	347 shifted (Request.value (shifted.input 0 3) (.ofNat 0))	find	39935	no	direct
+places	347 shifted (Request.value (shifted.input 0 3) (.ofNat 0))	show	90245	no	-
+places	347 shifted (Request.value (shifted.input 0 3) (.ofNat 0))	show	84279	no	-
+places	347 shifted (Request.value (shifted.input 0 3) (.ofNat 0))	find	40161	no	direct
+places	348 shifted (Request.value (shifted.input 0 3) (.ofNat 5))	find	40704	no	direct
+places	348 shifted (Request.value (shifted.input 0 3) (.ofNat 5))	show	126358	no	-
+places	348 shifted (Request.value (shifted.input 0 3) (.ofNat 5))	show	121415	no	-
+places	348 shifted (Request.value (shifted.input 0 3) (.ofNat 5))	find	41271	no	direct
+places	348 shifted (Request.value (shifted.input 0 3) (.ofNat 5))	find	40549	no	direct
+places	348 shifted (Request.value (shifted.input 0 3) (.ofNat 5))	show	124989	no	-
+places	349 shifted (Request.any (shifted.input 1 3))	show	82084	yes	-
+places	349 shifted (Request.any (shifted.input 1 3))	find	38504	yes	direct
+places	349 shifted (Request.any (shifted.input 1 3))	find	37508	yes	direct
+places	349 shifted (Request.any (shifted.input 1 3))	show	83410	yes	-
+places	349 shifted (Request.any (shifted.input 1 3))	show	78949	yes	-
+places	349 shifted (Request.any (shifted.input 1 3))	find	37149	yes	direct
+places	350 shifted (Request.value (shifted.input 1 3) (.ofNat 0))	find	39845	no	direct
+places	350 shifted (Request.value (shifted.input 1 3) (.ofNat 0))	show	88666	no	-
+places	350 shifted (Request.value (shifted.input 1 3) (.ofNat 0))	show	88055	no	-
+places	350 shifted (Request.value (shifted.input 1 3) (.ofNat 0))	find	40252	no	direct
+places	350 shifted (Request.value (shifted.input 1 3) (.ofNat 0))	find	37644	no	direct
+places	350 shifted (Request.value (shifted.input 1 3) (.ofNat 0))	show	87535	no	-
+places	351 shifted (Request.value (shifted.input 1 3) (.ofNat 5))	show	115393	no	-
+places	351 shifted (Request.value (shifted.input 1 3) (.ofNat 5))	find	40518	no	direct
+places	351 shifted (Request.value (shifted.input 1 3) (.ofNat 5))	find	42053	no	direct
+places	351 shifted (Request.value (shifted.input 1 3) (.ofNat 5))	show	119311	no	-
+places	351 shifted (Request.value (shifted.input 1 3) (.ofNat 5))	show	112266	no	-
+places	351 shifted (Request.value (shifted.input 1 3) (.ofNat 5))	find	40785	no	direct
+places	352 shifted (Request.value (shifted.input 2 2) (.ofNat 0))	find	37902	no	direct
+places	352 shifted (Request.value (shifted.input 2 2) (.ofNat 0))	show	89235	no	-
+places	352 shifted (Request.value (shifted.input 2 2) (.ofNat 0))	show	89141	no	-
+places	352 shifted (Request.value (shifted.input 2 2) (.ofNat 0))	find	42682	no	direct
+places	352 shifted (Request.value (shifted.input 2 2) (.ofNat 0))	find	41395	no	direct
+places	352 shifted (Request.value (shifted.input 2 2) (.ofNat 0))	show	92318	no	-
+places	353 shifted (Request.value (shifted.input 2 2) (.ofNat 5))	show	121626	no	-
+places	353 shifted (Request.value (shifted.input 2 2) (.ofNat 5))	find	41540	no	direct
+places	353 shifted (Request.value (shifted.input 2 2) (.ofNat 5))	find	42527	no	direct
+places	353 shifted (Request.value (shifted.input 2 2) (.ofNat 5))	show	121653	no	-
+places	353 shifted (Request.value (shifted.input 2 2) (.ofNat 5))	show	123694	no	-
+places	353 shifted (Request.value (shifted.input 2 2) (.ofNat 5))	find	42256	no	direct
+places	354 shifted (Request.any (shifted.input 3 1))	find	34990	no	direct
+places	354 shifted (Request.any (shifted.input 3 1))	show	102450	no	-
+places	354 shifted (Request.any (shifted.input 3 1))	show	102623	no	-
+places	354 shifted (Request.any (shifted.input 3 1))	find	38592	no	direct
+places	354 shifted (Request.any (shifted.input 3 1))	find	36752	no	direct
+places	354 shifted (Request.any (shifted.input 3 1))	show	100737	no	-
+places	355 shifted (Request.value (shifted.input 3 1) (.ofNat 0))	show	89157	no	-
+places	355 shifted (Request.value (shifted.input 3 1) (.ofNat 0))	find	42344	no	direct
+places	355 shifted (Request.value (shifted.input 3 1) (.ofNat 0))	find	41358	no	direct
+places	355 shifted (Request.value (shifted.input 3 1) (.ofNat 0))	show	90297	no	-
+places	355 shifted (Request.value (shifted.input 3 1) (.ofNat 0))	show	95285	no	-
+places	355 shifted (Request.value (shifted.input 3 1) (.ofNat 0))	find	44131	no	direct
+places	356 shifted (Request.value (shifted.input 3 1) (.ofNat 5))	find	41415	no	direct
+places	356 shifted (Request.value (shifted.input 3 1) (.ofNat 5))	show	108260	no	-
+places	356 shifted (Request.value (shifted.input 3 1) (.ofNat 5))	show	108679	no	-
+places	356 shifted (Request.value (shifted.input 3 1) (.ofNat 5))	find	42719	no	direct
+places	356 shifted (Request.value (shifted.input 3 1) (.ofNat 5))	find	42743	no	direct
+places	356 shifted (Request.value (shifted.input 3 1) (.ofNat 5))	show	108758	no	-
+places	382 plusLo at24	find	40888	yes	direct
+places	382 plusLo at24	show	100534	yes	-
+places	382 plusLo at24	show	97212	yes	-
+places	382 plusLo at24	find	39822	yes	direct
+places	382 plusLo at24	find	39270	yes	direct
+places	382 plusLo at24	show	101903	yes	-
+places	383 plusLo (v24 1)	show	98565	no	-
+places	383 plusLo (v24 1)	find	44636	no	direct
+places	383 plusLo (v24 1)	find	41742	no	direct
+places	383 plusLo (v24 1)	show	102710	no	-
+places	383 plusLo (v24 1)	show	93909	no	-
+places	383 plusLo (v24 1)	find	41757	no	direct
+places	384 plusLo (v24 2)	find	41191	no	direct
+places	384 plusLo (v24 2)	show	123142	no	-
+places	384 plusLo (v24 2)	show	117355	no	-
+places	384 plusLo (v24 2)	find	44565	no	direct
+places	384 plusLo (v24 2)	find	42474	no	direct
+places	384 plusLo (v24 2)	show	125108	no	-
+places	385 plusLo (v24 4)	show	102051	yes	-
+places	385 plusLo (v24 4)	find	42037	yes	direct
+places	385 plusLo (v24 4)	find	44956	yes	direct
+places	385 plusLo (v24 4)	show	105448	yes	-
+places	385 plusLo (v24 4)	show	97795	yes	-
+places	385 plusLo (v24 4)	find	42375	yes	direct
+places	386 plusLo (v24 6)	find	42221	yes	direct
+places	386 plusLo (v24 6)	show	103784	yes	-
+places	386 plusLo (v24 6)	show	97036	yes	-
+places	386 plusLo (v24 6)	find	41591	yes	direct
+places	386 plusLo (v24 6)	find	42810	yes	direct
+places	386 plusLo (v24 6)	show	106459	yes	-
+places	387 plusLo (v24 7)	show	131320	no	-
+places	387 plusLo (v24 7)	find	43235	no	direct
+places	387 plusLo (v24 7)	find	42021	no	direct
+places	387 plusLo (v24 7)	show	133231	no	-
+places	387 plusLo (v24 7)	show	131579	no	-
+places	387 plusLo (v24 7)	find	50699	no	direct
+places	388 plusLo (Request.make (plusLo.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	872	error	-
+places	388 plusLo (Request.make (plusLo.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	627	error	-
+places	388 plusLo (Request.make (plusLo.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	552	error	-
+places	388 plusLo (Request.make (plusLo.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	535	error	-
+places	388 plusLo (Request.make (plusLo.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	550	error	-
+places	388 plusLo (Request.make (plusLo.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	489	error	-
+places	389 Cleap.Bridge.M2Client.between (Request.make (Cleap.Bridge.M2Client.between.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	505	error	-
+places	389 Cleap.Bridge.M2Client.between (Request.make (Cleap.Bridge.M2Client.between.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	476	error	-
+places	389 Cleap.Bridge.M2Client.between (Request.make (Cleap.Bridge.M2Client.between.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	524	error	-
+places	389 Cleap.Bridge.M2Client.between (Request.make (Cleap.Bridge.M2Client.between.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	516	error	-
+places	389 Cleap.Bridge.M2Client.between (Request.make (Cleap.Bridge.M2Client.between.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	551	error	-
+places	389 Cleap.Bridge.M2Client.between (Request.make (Cleap.Bridge.M2Client.between.input 0 hi) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	519	error	-
+places	390 plusLo (Request.any (plusLo.input 0 hi))	find	627	error	-
+places	390 plusLo (Request.any (plusLo.input 0 hi))	show	512	error	-
+places	390 plusLo (Request.any (plusLo.input 0 hi))	show	498	error	-
+places	390 plusLo (Request.any (plusLo.input 0 hi))	find	478	error	-
+places	390 plusLo (Request.any (plusLo.input 0 hi))	find	504	error	-
+places	390 plusLo (Request.any (plusLo.input 0 hi))	show	536	error	-
+places	391 Cleap.Bridge.M2Client.between (Request.any (Cleap.Bridge.M2Client.between.input 0 hi))	show	500	error	-
+places	391 Cleap.Bridge.M2Client.between (Request.any (Cleap.Bridge.M2Client.between.input 0 hi))	find	515	error	-
+places	391 Cleap.Bridge.M2Client.between (Request.any (Cleap.Bridge.M2Client.between.input 0 hi))	find	485	error	-
+places	391 Cleap.Bridge.M2Client.between (Request.any (Cleap.Bridge.M2Client.between.input 0 hi))	show	490	error	-
+places	391 Cleap.Bridge.M2Client.between (Request.any (Cleap.Bridge.M2Client.between.input 0 hi))	show	505	error	-
+places	391 Cleap.Bridge.M2Client.between (Request.any (Cleap.Bridge.M2Client.between.input 0 hi))	find	588	error	-
+places	392 plusLo (Request.any (plusLo.input 3 3))	find	44443	yes	direct
+places	392 plusLo (Request.any (plusLo.input 3 3))	show	106490	yes	-
+places	392 plusLo (Request.any (plusLo.input 3 3))	show	100254	yes	-
+places	392 plusLo (Request.any (plusLo.input 3 3))	find	41148	yes	direct
+places	392 plusLo (Request.any (plusLo.input 3 3))	find	40686	yes	direct
+places	392 plusLo (Request.any (plusLo.input 3 3))	show	103728	yes	-
+places	393 plusLo (Request.make (plusLo.input 3 3) (.ofNat 2))	show	103554	no	-
+places	393 plusLo (Request.make (plusLo.input 3 3) (.ofNat 2))	find	45720	no	direct
+places	393 plusLo (Request.make (plusLo.input 3 3) (.ofNat 2))	find	48110	no	direct
+places	393 plusLo (Request.make (plusLo.input 3 3) (.ofNat 2))	show	108427	no	-
+places	393 plusLo (Request.make (plusLo.input 3 3) (.ofNat 2))	show	105438	no	-
+places	393 plusLo (Request.make (plusLo.input 3 3) (.ofNat 2))	find	46403	no	direct
+places	394 plusLo (Request.make (plusLo.input 3 3) (.ofNat 5))	find	46497	no	direct
+places	394 plusLo (Request.make (plusLo.input 3 3) (.ofNat 5))	show	126783	no	-
+places	394 plusLo (Request.make (plusLo.input 3 3) (.ofNat 5))	show	127940	no	-
+places	394 plusLo (Request.make (plusLo.input 3 3) (.ofNat 5))	find	46815	no	direct
+places	394 plusLo (Request.make (plusLo.input 3 3) (.ofNat 5))	find	49079	no	direct
+places	394 plusLo (Request.make (plusLo.input 3 3) (.ofNat 5))	show	129347	no	-
+places	395 plusLo (Request.make (plusLo.input 3 3) (.ofNat 7))	show	131287	no	-
+places	395 plusLo (Request.make (plusLo.input 3 3) (.ofNat 7))	find	46951	no	direct
+places	395 plusLo (Request.make (plusLo.input 3 3) (.ofNat 7))	find	47329	no	direct
+places	395 plusLo (Request.make (plusLo.input 3 3) (.ofNat 7))	show	135530	no	-
+places	395 plusLo (Request.make (plusLo.input 3 3) (.ofNat 7))	show	134205	no	-
+places	395 plusLo (Request.make (plusLo.input 3 3) (.ofNat 7))	find	47322	no	direct
+places	396 plusLo (Request.any (plusLo.input 4 2))	find	39577	no	direct
+places	396 plusLo (Request.any (plusLo.input 4 2))	show	109408	no	-
+places	396 plusLo (Request.any (plusLo.input 4 2))	show	101614	no	-
+places	396 plusLo (Request.any (plusLo.input 4 2))	find	39988	no	direct
+places	396 plusLo (Request.any (plusLo.input 4 2))	find	39314	no	direct
+places	396 plusLo (Request.any (plusLo.input 4 2))	show	112159	no	-
+places	397 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	943	error	-
+places	397 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	710	error	-
+places	397 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	597	error	-
+places	397 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	598	error	-
+places	397 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	598	error	-
+places	397 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	592	error	-
+places	398 plusLo (v24 v)	find	200	error	-
+places	398 plusLo (v24 v)	show	212	error	-
+places	398 plusLo (v24 v)	show	165	error	-
+places	398 plusLo (v24 v)	find	168	error	-
+places	398 plusLo (v24 v)	find	172	error	-
+places	398 plusLo (v24 v)	show	172	error	-
+places	399 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat 2))	show	136206	no	-
+places	399 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat 2))	find	47368	no	direct
+places	399 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat 2))	find	47314	no	direct
+places	399 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat 2))	show	138017	no	-
+places	399 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat 2))	show	128355	no	-
+places	399 plusLoR (Request.make (plusLoR.input 2 4) (.ofNat 2))	find	45181	no	direct
+places	400 retLo (Request.any (retLo.input 2 4))	find	36801	yes	direct
+places	400 retLo (Request.any (retLo.input 2 4))	show	85581	yes	-
+places	400 retLo (Request.any (retLo.input 2 4))	show	80683	yes	-
+places	400 retLo (Request.any (retLo.input 2 4))	find	36219	yes	direct
+places	400 retLo (Request.any (retLo.input 2 4))	find	35946	yes	direct
+places	400 retLo (Request.any (retLo.input 2 4))	show	82827	yes	-
+places	401 retLo (Request.make (retLo.input 2 4) (.ofNat 3))	show	94123	no	-
+places	401 retLo (Request.make (retLo.input 2 4) (.ofNat 3))	find	39771	no	direct
+places	401 retLo (Request.make (retLo.input 2 4) (.ofNat 3))	find	39774	no	direct
+places	401 retLo (Request.make (retLo.input 2 4) (.ofNat 3))	show	100969	no	-
+places	401 retLo (Request.make (retLo.input 2 4) (.ofNat 3))	show	100139	no	-
+places	401 retLo (Request.make (retLo.input 2 4) (.ofNat 3))	find	40435	no	direct
+places	402 retLo (Request.make (retLo.input 2 4) (.ofNat 2))	find	42227	yes	direct
+places	402 retLo (Request.make (retLo.input 2 4) (.ofNat 2))	show	103400	yes	-
+places	402 retLo (Request.make (retLo.input 2 4) (.ofNat 2))	show	98902	yes	-
+places	402 retLo (Request.make (retLo.input 2 4) (.ofNat 2))	find	38528	yes	direct
+places	402 retLo (Request.make (retLo.input 2 4) (.ofNat 2))	find	39454	yes	direct
+places	402 retLo (Request.make (retLo.input 2 4) (.ofNat 2))	show	99609	yes	-
+places	403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1))	show	250373	open	-
+places	403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1))	find	244020	open	the query isn't a plain list of guards with a sum as its result
+places	403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1))	find	251037	open	the query isn't a plain list of guards with a sum as its result
+places	403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1))	show	236600	open	-
+places	403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1))	show	239340	open	-
+places	403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1))	find	249064	open	the query isn't a plain list of guards with a sum as its result
+places	431 sum2 (Request.any (sum2.input 2))	find	43015	yes	direct
+places	431 sum2 (Request.any (sum2.input 2))	show	98419	yes	-
+places	431 sum2 (Request.any (sum2.input 2))	show	94990	yes	-
+places	431 sum2 (Request.any (sum2.input 2))	find	45224	yes	direct
+places	431 sum2 (Request.any (sum2.input 2))	find	46186	yes	direct
+places	431 sum2 (Request.any (sum2.input 2))	show	103400	yes	-
+places	432 sum2 (v2 0)	show	156242	no	-
+places	432 sum2 (v2 0)	find	161237	no	the equation of the requested value isn't one that the fast search reads
+places	432 sum2 (v2 0)	find	159681	no	the equation of the requested value isn't one that the fast search reads
+places	432 sum2 (v2 0)	show	152976	no	-
+places	432 sum2 (v2 0)	show	155990	no	-
+places	432 sum2 (v2 0)	find	157705	no	the equation of the requested value isn't one that the fast search reads
+places	433 sum2 (v2 1)	find	160681	no	the equation of the requested value isn't one that the fast search reads
+places	433 sum2 (v2 1)	show	167660	no	-
+places	433 sum2 (v2 1)	show	155876	no	-
+places	433 sum2 (v2 1)	find	160004	no	the equation of the requested value isn't one that the fast search reads
+places	433 sum2 (v2 1)	find	162631	no	the equation of the requested value isn't one that the fast search reads
+places	433 sum2 (v2 1)	show	156404	no	-
+places	434 sum2 (v2 2)	show	157182	no	-
+places	434 sum2 (v2 2)	find	165589	no	the equation of the requested value isn't one that the fast search reads
+places	434 sum2 (v2 2)	find	165017	no	the equation of the requested value isn't one that the fast search reads
+places	434 sum2 (v2 2)	show	159778	no	-
+places	434 sum2 (v2 2)	show	165053	no	-
+places	434 sum2 (v2 2)	find	171014	no	the equation of the requested value isn't one that the fast search reads
+places	435 sum2 (v2 3)	find	173762	no	the equation of the requested value isn't one that the fast search reads
+places	435 sum2 (v2 3)	show	166832	no	-
+places	435 sum2 (v2 3)	show	165709	no	-
+places	435 sum2 (v2 3)	find	171016	no	the equation of the requested value isn't one that the fast search reads
+places	435 sum2 (v2 3)	find	174137	no	the equation of the requested value isn't one that the fast search reads
+places	435 sum2 (v2 3)	show	162782	no	-
+places	436 sum2 (v2 4)	show	113235	yes	-
+places	436 sum2 (v2 4)	find	116119	yes	the equation of the requested value isn't one that the fast search reads
+places	436 sum2 (v2 4)	find	121175	yes	the equation of the requested value isn't one that the fast search reads
+places	436 sum2 (v2 4)	show	111945	yes	-
+places	436 sum2 (v2 4)	show	108716	yes	-
+places	436 sum2 (v2 4)	find	115384	yes	the equation of the requested value isn't one that the fast search reads
+places	437 sum2 (v2 5)	find	113509	yes	the equation of the requested value isn't one that the fast search reads
+places	437 sum2 (v2 5)	show	109047	yes	-
+places	437 sum2 (v2 5)	show	109813	yes	-
+places	437 sum2 (v2 5)	find	109123	yes	the equation of the requested value isn't one that the fast search reads
+places	437 sum2 (v2 5)	find	106300	yes	the equation of the requested value isn't one that the fast search reads
+places	437 sum2 (v2 5)	show	99211	yes	-
+places	438 sum2 (Request.any (sum2.input 0))	show	89079	yes	-
+places	438 sum2 (Request.any (sum2.input 0))	find	42538	yes	direct
+places	438 sum2 (Request.any (sum2.input 0))	find	42651	yes	direct
+places	438 sum2 (Request.any (sum2.input 0))	show	95422	yes	-
+places	438 sum2 (Request.any (sum2.input 0))	show	87207	yes	-
+places	438 sum2 (Request.any (sum2.input 0))	find	41414	yes	direct
+places	439 sum2 (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	832	error	-
+places	439 sum2 (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	636	error	-
+places	439 sum2 (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	556	error	-
+places	439 sum2 (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	578	error	-
+places	439 sum2 (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	545	error	-
+places	439 sum2 (Request.make (sum2.input 0) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	585	error	-
+places	440 sum2U (Request.any (sum2U.input 2 3))	show	126083	yes	-
+places	440 sum2U (Request.any (sum2U.input 2 3))	find	56630	yes	direct
+places	440 sum2U (Request.any (sum2U.input 2 3))	find	59824	yes	direct
+places	440 sum2U (Request.any (sum2U.input 2 3))	show	121777	yes	-
+places	440 sum2U (Request.any (sum2U.input 2 3))	show	114940	yes	-
+places	440 sum2U (Request.any (sum2U.input 2 3))	find	52024	yes	direct
+places	441 sum2U (Request.make (sum2U.input 2 3) (.ofNat 3))	find	771946	no	the equation of the requested value isn't one that the fast search reads
+places	441 sum2U (Request.make (sum2U.input 2 3) (.ofNat 3))	show	741416	no	-
+places	441 sum2U (Request.make (sum2U.input 2 3) (.ofNat 3))	show	760498	no	-
+places	441 sum2U (Request.make (sum2U.input 2 3) (.ofNat 3))	find	766242	no	the equation of the requested value isn't one that the fast search reads
+places	441 sum2U (Request.make (sum2U.input 2 3) (.ofNat 3))	find	757959	no	the equation of the requested value isn't one that the fast search reads
+places	441 sum2U (Request.make (sum2U.input 2 3) (.ofNat 3))	show	740648	no	-
+places	442 sum2U (Request.make (sum2U.input 2 3) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	1136	error	-
+places	442 sum2U (Request.make (sum2U.input 2 3) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	663	error	-
+places	442 sum2U (Request.make (sum2U.input 2 3) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	603	error	-
+places	442 sum2U (Request.make (sum2U.input 2 3) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	756	error	-
+places	442 sum2U (Request.make (sum2U.input 2 3) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	show	593	error	-
+places	442 sum2U (Request.make (sum2U.input 2 3) (.ofNat v) ((isTotal_iff _).mpr (Total.ofNat v)))	find	581	error	-
+places	443 sum2U (Request.make (sum2U.input 2 3) (.ofNat 7))	find	761651	no	the equation of the requested value isn't one that the fast search reads
+places	443 sum2U (Request.make (sum2U.input 2 3) (.ofNat 7))	show	769216	no	-
+places	443 sum2U (Request.make (sum2U.input 2 3) (.ofNat 7))	show	753512	no	-
+places	443 sum2U (Request.make (sum2U.input 2 3) (.ofNat 7))	find	750199	no	the equation of the requested value isn't one that the fast search reads
+places	443 sum2U (Request.make (sum2U.input 2 3) (.ofNat 7))	find	788944	no	the equation of the requested value isn't one that the fast search reads
+places	443 sum2U (Request.make (sum2U.input 2 3) (.ofNat 7))	show	776289	no	-
+places	444 sum2U (Request.any (sum2U.input 3 2))	show	160687	no	-
+places	444 sum2U (Request.any (sum2U.input 3 2))	find	50112	no	direct
+places	444 sum2U (Request.any (sum2U.input 3 2))	find	50304	no	direct
+places	444 sum2U (Request.any (sum2U.input 3 2))	show	163050	no	-
+places	444 sum2U (Request.any (sum2U.input 3 2))	show	165198	no	-
+places	444 sum2U (Request.any (sum2U.input 3 2))	find	50888	no	direct
+places	445 dbl (Request.make (dbl.input 2) (.ofNat 3))	find	163843	no	the equation of the requested value isn't one that the fast search reads
+places	445 dbl (Request.make (dbl.input 2) (.ofNat 3))	show	162143	no	-
+places	445 dbl (Request.make (dbl.input 2) (.ofNat 3))	show	157685	no	-
+places	445 dbl (Request.make (dbl.input 2) (.ofNat 3))	find	160139	no	the equation of the requested value isn't one that the fast search reads
+places	445 dbl (Request.make (dbl.input 2) (.ofNat 3))	find	152234	no	the equation of the requested value isn't one that the fast search reads
+places	445 dbl (Request.make (dbl.input 2) (.ofNat 3))	show	152681	no	-
+places	446 sumSS (Request.make (sumSS.input 2) (.ofNat 1))	show	105884	no	-
+places	446 sumSS (Request.make (sumSS.input 2) (.ofNat 1))	find	115836	no	the equation of the requested value isn't one that the fast search reads
+places	446 sumSS (Request.make (sumSS.input 2) (.ofNat 1))	find	108678	no	the equation of the requested value isn't one that the fast search reads
+places	446 sumSS (Request.make (sumSS.input 2) (.ofNat 1))	show	100872	no	-
+places	446 sumSS (Request.make (sumSS.input 2) (.ofNat 1))	show	105074	no	-
+places	446 sumSS (Request.make (sumSS.input 2) (.ofNat 1))	find	117093	no	the equation of the requested value isn't one that the fast search reads
+places	447 sumSS (Request.make (sumSS.input 2) (.ofNat 5))	find	175909	no	the equation of the requested value isn't one that the fast search reads
+places	447 sumSS (Request.make (sumSS.input 2) (.ofNat 5))	show	168573	no	-
+places	447 sumSS (Request.make (sumSS.input 2) (.ofNat 5))	show	172570	no	-
+places	447 sumSS (Request.make (sumSS.input 2) (.ofNat 5))	find	179689	no	the equation of the requested value isn't one that the fast search reads
+places	447 sumSS (Request.make (sumSS.input 2) (.ofNat 5))	find	180622	no	the equation of the requested value isn't one that the fast search reads
+places	447 sumSS (Request.make (sumSS.input 2) (.ofNat 5))	show	169119	no	-
+places	448 two2 (Request.any (two2.input 1 3 5))	show	99224	yes	-
+places	448 two2 (Request.any (two2.input 1 3 5))	find	43674	yes	direct
+places	448 two2 (Request.any (two2.input 1 3 5))	find	42519	yes	direct
+places	448 two2 (Request.any (two2.input 1 3 5))	show	103596	yes	-
+places	448 two2 (Request.any (two2.input 1 3 5))	show	94322	yes	-
+places	448 two2 (Request.any (two2.input 1 3 5))	find	42825	yes	direct
+places	449 two2 (Request.any (two2.input 3 1 5))	find	42416	yes	direct
+places	449 two2 (Request.any (two2.input 3 1 5))	show	105588	yes	-
+places	449 two2 (Request.any (two2.input 3 1 5))	show	99349	yes	-
+places	449 two2 (Request.any (two2.input 3 1 5))	find	44219	yes	direct
+places	449 two2 (Request.any (two2.input 3 1 5))	find	41900	yes	direct
+places	449 two2 (Request.any (two2.input 3 1 5))	show	105635	yes	-
+places	450 two2 (Request.any (two2.input 2 2 5))	show	95652	yes	-
+places	450 two2 (Request.any (two2.input 2 2 5))	find	42121	yes	direct
+places	450 two2 (Request.any (two2.input 2 2 5))	find	41558	yes	direct
+places	450 two2 (Request.any (two2.input 2 2 5))	show	103217	yes	-
+places	450 two2 (Request.any (two2.input 2 2 5))	show	96957	yes	-
+places	450 two2 (Request.any (two2.input 2 2 5))	find	43750	yes	direct
+places	451 rel2 (Request.make (rel2.input 2) (.ofNat 5))	find	127218	yes	the equation of the requested value isn't one that the fast search reads
+places	451 rel2 (Request.make (rel2.input 2) (.ofNat 5))	show	108137	yes	-
+places	451 rel2 (Request.make (rel2.input 2) (.ofNat 5))	show	103124	yes	-
+places	451 rel2 (Request.make (rel2.input 2) (.ofNat 5))	find	119417	yes	the equation of the requested value isn't one that the fast search reads
+places	451 rel2 (Request.make (rel2.input 2) (.ofNat 5))	find	118972	yes	the equation of the requested value isn't one that the fast search reads
+places	451 rel2 (Request.make (rel2.input 2) (.ofNat 5))	show	110948	yes	-
+places	483 sum2 (ask (sum2.input 2) v)	find	980	error	-
+places	483 sum2 (ask (sum2.input 2) v)	show	633	error	-
+places	483 sum2 (ask (sum2.input 2) v)	show	544	error	-
+places	483 sum2 (ask (sum2.input 2) v)	find	623	error	-
+places	483 sum2 (ask (sum2.input 2) v)	find	523	error	-
+places	483 sum2 (ask (sum2.input 2) v)	show	510	error	-
+places	484 capped (ask (capped.input 2 5) 5)	show	132685	yes	-
+places	484 capped (ask (capped.input 2 5) 5)	find	141586	yes	the equation of the requested value isn't one that the fast search reads
+places	484 capped (ask (capped.input 2 5) 5)	find	141138	yes	the equation of the requested value isn't one that the fast search reads
+places	484 capped (ask (capped.input 2 5) 5)	show	135844	yes	-
+places	484 capped (ask (capped.input 2 5) 5)	show	138912	yes	-
+places	484 capped (ask (capped.input 2 5) 5)	find	142902	yes	the equation of the requested value isn't one that the fast search reads
+places	485 capped (ask (capped.input 2 4) 5)	find	196770	no	the equation of the requested value isn't one that the fast search reads
+places	485 capped (ask (capped.input 2 4) 5)	show	185879	no	-
+places	485 capped (ask (capped.input 2 4) 5)	show	180914	no	-
+places	485 capped (ask (capped.input 2 4) 5)	find	191822	no	the equation of the requested value isn't one that the fast search reads
+places	485 capped (ask (capped.input 2 4) 5)	find	189887	no	the equation of the requested value isn't one that the fast search reads
+places	485 capped (ask (capped.input 2 4) 5)	show	175849	no	-
+places	486 capped (ask (capped.input 2 4) 4)	show	130914	yes	-
+places	486 capped (ask (capped.input 2 4) 4)	find	141406	yes	the equation of the requested value isn't one that the fast search reads
+places	486 capped (ask (capped.input 2 4) 4)	find	141292	yes	the equation of the requested value isn't one that the fast search reads
+places	486 capped (ask (capped.input 2 4) 4)	show	132413	yes	-
+places	486 capped (ask (capped.input 2 4) 4)	show	128877	yes	-
+places	486 capped (ask (capped.input 2 4) 4)	find	138190	yes	the equation of the requested value isn't one that the fast search reads
+places	487 upTo (ask (upTo.input 2) v)	find	990	error	-
+places	487 upTo (ask (upTo.input 2) v)	show	612	error	-
+places	487 upTo (ask (upTo.input 2) v)	show	561	error	-
+places	487 upTo (ask (upTo.input 2) v)	find	567	error	-
+places	487 upTo (ask (upTo.input 2) v)	find	575	error	-
+places	487 upTo (ask (upTo.input 2) v)	show	546	error	-
+places	488 downTo (ask (downTo.input 10) v)	show	626	error	-
+places	488 downTo (ask (downTo.input 10) v)	find	582	error	-
+places	488 downTo (ask (downTo.input 10) v)	find	557	error	-
+places	488 downTo (ask (downTo.input 10) v)	show	581	error	-
+places	488 downTo (ask (downTo.input 10) v)	show	568	error	-
+places	488 downTo (ask (downTo.input 10) v)	find	589	error	-
+places	489 coins (ask (coins.input 12) v)	find	679	error	-
+places	489 coins (ask (coins.input 12) v)	show	635	error	-
+places	489 coins (ask (coins.input 12) v)	show	588	error	-
+places	489 coins (ask (coins.input 12) v)	find	566	error	-
+places	489 coins (ask (coins.input 12) v)	find	574	error	-
+places	489 coins (ask (coins.input 12) v)	show	558	error	-
+places	490 parity (ask (parity.input 10) v)	show	630	error	-
+places	490 parity (ask (parity.input 10) v)	find	595	error	-
+places	490 parity (ask (parity.input 10) v)	find	598	error	-
+places	490 parity (ask (parity.input 10) v)	show	596	error	-
+places	490 parity (ask (parity.input 10) v)	show	585	error	-
+places	490 parity (ask (parity.input 10) v)	find	562	error	-
+places	491 sum2U (ask (sum2U.input 2 3) v)	find	558	error	-
+places	491 sum2U (ask (sum2U.input 2 3) v)	show	594	error	-
+places	491 sum2U (ask (sum2U.input 2 3) v)	show	554	error	-
+places	491 sum2U (ask (sum2U.input 2 3) v)	find	615	error	-
+places	491 sum2U (ask (sum2U.input 2 3) v)	find	574	error	-
+places	491 sum2U (ask (sum2U.input 2 3) v)	show	635	error	-
+places	492 sum2U (ask (sum2U.input 2 3) 6)	show	143354	yes	-
+places	492 sum2U (ask (sum2U.input 2 3) 6)	find	147917	yes	the equation of the requested value isn't one that the fast search reads
+places	492 sum2U (ask (sum2U.input 2 3) 6)	find	149474	yes	the equation of the requested value isn't one that the fast search reads
+places	492 sum2U (ask (sum2U.input 2 3) 6)	show	141289	yes	-
+places	492 sum2U (ask (sum2U.input 2 3) 6)	show	142212	yes	-
+places	492 sum2U (ask (sum2U.input 2 3) 6)	find	155535	yes	the equation of the requested value isn't one that the fast search reads
+places	493 sum2U (ask (sum2U.input 2 3) 7)	find	815682	no	the equation of the requested value isn't one that the fast search reads
+places	493 sum2U (ask (sum2U.input 2 3) 7)	show	798619	no	-
+places	493 sum2U (ask (sum2U.input 2 3) 7)	show	768659	no	-
+places	493 sum2U (ask (sum2U.input 2 3) 7)	find	818523	no	the equation of the requested value isn't one that the fast search reads
+places	493 sum2U (ask (sum2U.input 2 3) 7)	find	785122	no	the equation of the requested value isn't one that the fast search reads
+places	493 sum2U (ask (sum2U.input 2 3) 7)	show	775352	no	-
+places	494 twiceOnce (ask (twiceOnce.input 2) 5)	show	183538	open	-
+places	494 twiceOnce (ask (twiceOnce.input 2) 5)	find	190383	open	the query isn't a plain list of guards with a sum as its result
+places	494 twiceOnce (ask (twiceOnce.input 2) 5)	find	186755	open	the query isn't a plain list of guards with a sum as its result
+places	494 twiceOnce (ask (twiceOnce.input 2) 5)	show	188937	open	-
+places	494 twiceOnce (ask (twiceOnce.input 2) 5)	show	187236	open	-
+places	494 twiceOnce (ask (twiceOnce.input 2) 5)	find	187124	open	the query isn't a plain list of guards with a sum as its result
+places	541 twice (ask (twice.input 0 9) v)	show	1141	error	-
+places	541 twice (ask (twice.input 0 9) v)	find	710	error	-
+places	541 twice (ask (twice.input 0 9) v)	find	666	error	-
+places	541 twice (ask (twice.input 0 9) v)	show	672	error	-
+places	541 twice (ask (twice.input 0 9) v)	show	648	error	-
+places	541 twice (ask (twice.input 0 9) v)	find	629	error	-
+places	542 twice (ask (twice.input 3 9) 4)	find	151062	no	the equation of the requested value isn't one that the fast search reads
+places	542 twice (ask (twice.input 3 9) 4)	show	146760	no	-
+places	542 twice (ask (twice.input 3 9) 4)	show	144870	no	-
+places	542 twice (ask (twice.input 3 9) 4)	find	151637	no	the equation of the requested value isn't one that the fast search reads
+places	542 twice (ask (twice.input 3 9) 4)	find	150597	no	the equation of the requested value isn't one that the fast search reads
+places	542 twice (ask (twice.input 3 9) 4)	show	150417	no	-
+places	543 odd (ask (odd.input 0) v)	show	1051	error	-
+places	543 odd (ask (odd.input 0) v)	find	613	error	-
+places	543 odd (ask (odd.input 0) v)	find	514	error	-
+places	543 odd (ask (odd.input 0) v)	show	556	error	-
+places	543 odd (ask (odd.input 0) v)	show	567	error	-
+places	543 odd (ask (odd.input 0) v)	find	517	error	-
+places	544 twice (ask (twice.input 0 9) 5)	find	134128	no	the equation of the requested value isn't one that the fast search reads
+places	544 twice (ask (twice.input 0 9) 5)	show	125037	no	-
+places	544 twice (ask (twice.input 0 9) 5)	show	126957	no	-
+places	544 twice (ask (twice.input 0 9) 5)	find	130651	no	the equation of the requested value isn't one that the fast search reads
+places	544 twice (ask (twice.input 0 9) 5)	find	130111	no	the equation of the requested value isn't one that the fast search reads
+places	544 twice (ask (twice.input 0 9) 5)	show	125847	no	-
+places	545 odd (ask (odd.input 0) 4)	show	116833	no	-
+places	545 odd (ask (odd.input 0) 4)	find	120513	no	the equation of the requested value isn't one that the fast search reads
+places	545 odd (ask (odd.input 0) 4)	find	119253	no	the equation of the requested value isn't one that the fast search reads
+places	545 odd (ask (odd.input 0) 4)	show	112956	no	-
+places	545 odd (ask (odd.input 0) 4)	show	115171	no	-
+places	545 odd (ask (odd.input 0) 4)	find	120737	no	the equation of the requested value isn't one that the fast search reads
+places	546 odd (ask (odd.input 0) 0)	find	100260	no	the equation of the requested value isn't one that the fast search reads
+places	546 odd (ask (odd.input 0) 0)	show	83936	no	-
+places	546 odd (ask (odd.input 0) 0)	show	85457	no	-
+places	546 odd (ask (odd.input 0) 0)	find	101105	no	the equation of the requested value isn't one that the fast search reads
+places	546 odd (ask (odd.input 0) 0)	find	103096	no	the equation of the requested value isn't one that the fast search reads
+places	546 odd (ask (odd.input 0) 0)	show	86617	no	-
+places	547 twiceBeside (ask (twiceBeside.input 2) v)	show	919	error	-
+places	547 twiceBeside (ask (twiceBeside.input 2) v)	find	622	error	-
+places	547 twiceBeside (ask (twiceBeside.input 2) v)	find	507	error	-
+places	547 twiceBeside (ask (twiceBeside.input 2) v)	show	549	error	-
+places	547 twiceBeside (ask (twiceBeside.input 2) v)	show	503	error	-
+places	547 twiceBeside (ask (twiceBeside.input 2) v)	find	530	error	-
+places	548 twiceBeside (ask (twiceBeside.input 2) 4)	find	178282	no	the equation of the requested value isn't one that the fast search reads
+places	548 twiceBeside (ask (twiceBeside.input 2) 4)	show	169104	no	-
+places	548 twiceBeside (ask (twiceBeside.input 2) 4)	show	170972	no	-
+places	548 twiceBeside (ask (twiceBeside.input 2) 4)	find	184130	no	the equation of the requested value isn't one that the fast search reads
+places	548 twiceBeside (ask (twiceBeside.input 2) 4)	find	181749	no	the equation of the requested value isn't one that the fast search reads
+places	548 twiceBeside (ask (twiceBeside.input 2) 4)	show	178503	no	-
+places	549 M5Tests.dbl (ask (M5Tests.dbl.input 2) v)	show	960	error	-
+places	549 M5Tests.dbl (ask (M5Tests.dbl.input 2) v)	find	601	error	-
+places	549 M5Tests.dbl (ask (M5Tests.dbl.input 2) v)	find	540	error	-
+places	549 M5Tests.dbl (ask (M5Tests.dbl.input 2) v)	show	482	error	-
+places	549 M5Tests.dbl (ask (M5Tests.dbl.input 2) v)	show	492	error	-
+places	549 M5Tests.dbl (ask (M5Tests.dbl.input 2) v)	find	497	error	-
+places	550 capped (Request.any (capped.input 2 4))	find	55667	yes	direct
+places	550 capped (Request.any (capped.input 2 4))	show	152048	yes	-
+places	550 capped (Request.any (capped.input 2 4))	show	149736	yes	-
+places	550 capped (Request.any (capped.input 2 4))	find	51341	yes	direct
+places	550 capped (Request.any (capped.input 2 4))	find	54962	yes	direct
+places	550 capped (Request.any (capped.input 2 4))	show	153239	yes	-
+places	551 capped (Request.any (capped.input 2 3))	show	159123	no	-
+places	551 capped (Request.any (capped.input 2 3))	find	54292	no	direct
+places	551 capped (Request.any (capped.input 2 3))	find	54324	no	direct
+places	551 capped (Request.any (capped.input 2 3))	show	161677	no	-
+places	551 capped (Request.any (capped.input 2 3))	show	161767	no	-
+places	551 capped (Request.any (capped.input 2 3))	find	50343	no	direct
+places	552 ordered (Request.any (ordered.input 3 1))	find	52203	yes	direct
+places	552 ordered (Request.any (ordered.input 3 1))	show	149612	yes	-
+places	552 ordered (Request.any (ordered.input 3 1))	show	146646	yes	-
+places	552 ordered (Request.any (ordered.input 3 1))	find	51648	yes	direct
+places	552 ordered (Request.any (ordered.input 3 1))	find	50555	yes	direct
+places	552 ordered (Request.any (ordered.input 3 1))	show	146065	yes	-
+places	553 ordered (Request.any (ordered.input 1 3))	show	142300	yes	-
+places	553 ordered (Request.any (ordered.input 1 3))	find	51063	yes	direct
+places	553 ordered (Request.any (ordered.input 1 3))	find	52032	yes	direct
+places	553 ordered (Request.any (ordered.input 1 3))	show	145029	yes	-
+places	553 ordered (Request.any (ordered.input 1 3))	show	138462	yes	-
+places	553 ordered (Request.any (ordered.input 1 3))	find	51748	yes	direct
+places	554 climb (Request.any (climb.input 0))	find	49481	no	direct
+places	554 climb (Request.any (climb.input 0))	show	626478	no	-
+places	554 climb (Request.any (climb.input 0))	show	614531	no	-
+places	554 climb (Request.any (climb.input 0))	find	47425	no	direct
+places	554 climb (Request.any (climb.input 0))	find	57687	no	direct
+places	554 climb (Request.any (climb.input 0))	show	607559	no	-
+places	555 parity (Request.any (parity.input 0))	show	672429	no	-
+places	555 parity (Request.any (parity.input 0))	find	44405	no	direct
+places	555 parity (Request.any (parity.input 0))	find	44423	no	direct
+places	555 parity (Request.any (parity.input 0))	show	691378	no	-
+places	555 parity (Request.any (parity.input 0))	show	685142	no	-
+places	555 parity (Request.any (parity.input 0))	find	51291	no	direct
+places	556 together (Request.any (together.input 5))	find	44669	yes	direct
+places	556 together (Request.any (together.input 5))	show	155451	yes	-
+places	556 together (Request.any (together.input 5))	show	154863	yes	-
+places	556 together (Request.any (together.input 5))	find	39687	yes	direct
+places	556 together (Request.any (together.input 5))	find	41110	yes	direct
+places	556 together (Request.any (together.input 5))	show	156885	yes	-
+places	557 together (Request.any (together.input 0))	show	114614	yes	-
+places	557 together (Request.any (together.input 0))	find	39847	yes	direct
+places	557 together (Request.any (together.input 0))	find	40134	yes	direct
+places	557 together (Request.any (together.input 0))	show	114253	yes	-
+places	557 together (Request.any (together.input 0))	show	113436	yes	-
+places	557 together (Request.any (together.input 0))	find	40934	yes	direct
+places	558 twice (Request.value (twice.input 0 9) (.ofNat 4))	find	117625	yes	the equation of the requested value isn't one that the fast search reads
+places	558 twice (Request.value (twice.input 0 9) (.ofNat 4))	show	109876	yes	-
+places	558 twice (Request.value (twice.input 0 9) (.ofNat 4))	show	107313	yes	-
+places	558 twice (Request.value (twice.input 0 9) (.ofNat 4))	find	117498	yes	the equation of the requested value isn't one that the fast search reads
+places	558 twice (Request.value (twice.input 0 9) (.ofNat 4))	find	117789	yes	the equation of the requested value isn't one that the fast search reads
+places	558 twice (Request.value (twice.input 0 9) (.ofNat 4))	show	110401	yes	-
+places	559 twice (Request.value (twice.input 0 9) (.ofNat 5))	show	130257	no	-
+places	559 twice (Request.value (twice.input 0 9) (.ofNat 5))	find	145821	no	the equation of the requested value isn't one that the fast search reads
+places	559 twice (Request.value (twice.input 0 9) (.ofNat 5))	find	134952	no	the equation of the requested value isn't one that the fast search reads
+places	559 twice (Request.value (twice.input 0 9) (.ofNat 5))	show	130460	no	-
+places	559 twice (Request.value (twice.input 0 9) (.ofNat 5))	show	136006	no	-
+places	559 twice (Request.value (twice.input 0 9) (.ofNat 5))	find	138885	no	the equation of the requested value isn't one that the fast search reads
+places	560 twice (Request.value (twice.input 3 9) (.ofNat 4))	find	150276	no	the equation of the requested value isn't one that the fast search reads
+places	560 twice (Request.value (twice.input 3 9) (.ofNat 4))	show	144890	no	-
+places	560 twice (Request.value (twice.input 3 9) (.ofNat 4))	show	147793	no	-
+places	560 twice (Request.value (twice.input 3 9) (.ofNat 4))	find	151089	no	the equation of the requested value isn't one that the fast search reads
+places	560 twice (Request.value (twice.input 3 9) (.ofNat 4))	find	152770	no	the equation of the requested value isn't one that the fast search reads
+places	560 twice (Request.value (twice.input 3 9) (.ofNat 4))	show	143736	no	-
+places	561 odd (Request.value (odd.input 0) (.ofNat 5))	show	102612	yes	-
+places	561 odd (Request.value (odd.input 0) (.ofNat 5))	find	111716	yes	the equation of the requested value isn't one that the fast search reads
+places	561 odd (Request.value (odd.input 0) (.ofNat 5))	find	110680	yes	the equation of the requested value isn't one that the fast search reads
+places	561 odd (Request.value (odd.input 0) (.ofNat 5))	show	103714	yes	-
+places	561 odd (Request.value (odd.input 0) (.ofNat 5))	show	101781	yes	-
+places	561 odd (Request.value (odd.input 0) (.ofNat 5))	find	114562	yes	the equation of the requested value isn't one that the fast search reads
+places	562 odd (Request.value (odd.input 0) (.ofNat 4))	find	118287	no	the equation of the requested value isn't one that the fast search reads
+places	562 odd (Request.value (odd.input 0) (.ofNat 4))	show	108656	no	-
+places	562 odd (Request.value (odd.input 0) (.ofNat 4))	show	103572	no	-
+places	562 odd (Request.value (odd.input 0) (.ofNat 4))	find	119387	no	the equation of the requested value isn't one that the fast search reads
+places	562 odd (Request.value (odd.input 0) (.ofNat 4))	find	122869	no	the equation of the requested value isn't one that the fast search reads
+places	562 odd (Request.value (odd.input 0) (.ofNat 4))	show	112525	no	-
+places	563 odd (Request.value (odd.input 0) (.ofNat 0))	show	80520	no	-
+places	563 odd (Request.value (odd.input 0) (.ofNat 0))	find	97085	no	the equation of the requested value isn't one that the fast search reads
+places	563 odd (Request.value (odd.input 0) (.ofNat 0))	find	93555	no	the equation of the requested value isn't one that the fast search reads
+places	563 odd (Request.value (odd.input 0) (.ofNat 0))	show	79380	no	-
+places	563 odd (Request.value (odd.input 0) (.ofNat 0))	show	82866	no	-
+places	563 odd (Request.value (odd.input 0) (.ofNat 0))	find	100502	no	the equation of the requested value isn't one that the fast search reads
+places	564 twiceBeside (Request.value (twiceBeside.input 1) (.ofNat 4))	find	135156	yes	the equation of the requested value isn't one that the fast search reads
+places	564 twiceBeside (Request.value (twiceBeside.input 1) (.ofNat 4))	show	123543	yes	-
+places	564 twiceBeside (Request.value (twiceBeside.input 1) (.ofNat 4))	show	120645	yes	-
+places	564 twiceBeside (Request.value (twiceBeside.input 1) (.ofNat 4))	find	131771	yes	the equation of the requested value isn't one that the fast search reads
+places	564 twiceBeside (Request.value (twiceBeside.input 1) (.ofNat 4))	find	130830	yes	the equation of the requested value isn't one that the fast search reads
+places	564 twiceBeside (Request.value (twiceBeside.input 1) (.ofNat 4))	show	123640	yes	-
+places	565 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 4))	show	160171	no	-
+places	565 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 4))	find	168681	no	the equation of the requested value isn't one that the fast search reads
+places	565 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 4))	find	168122	no	the equation of the requested value isn't one that the fast search reads
+places	565 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 4))	show	165141	no	-
+places	565 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 4))	show	159703	no	-
+places	565 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 4))	find	175113	no	the equation of the requested value isn't one that the fast search reads
+places	566 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 7))	find	160194	no	the equation of the requested value isn't one that the fast search reads
+places	566 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 7))	show	150909	no	-
+places	566 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 7))	show	159041	no	-
+places	566 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 7))	find	170324	no	the equation of the requested value isn't one that the fast search reads
+places	566 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 7))	find	166853	no	the equation of the requested value isn't one that the fast search reads
+places	566 twiceBeside (Request.value (twiceBeside.input 2) (.ofNat 7))	show	158854	no	-
+places	618 part (Request.any (part.input 5 1 1))	show	227261	no	-
+places	618 part (Request.any (part.input 5 1 1))	find	50778	no	direct
+places	618 part (Request.any (part.input 5 1 1))	find	50342	no	direct
+places	618 part (Request.any (part.input 5 1 1))	show	222633	no	-
+places	618 part (Request.any (part.input 5 1 1))	show	221287	no	-
+places	618 part (Request.any (part.input 5 1 1))	find	51341	no	direct
+places	619 part (Request.any (part.input 5 1 4))	find	56243	yes	direct
+places	619 part (Request.any (part.input 5 1 4))	show	209588	yes	-
+places	619 part (Request.any (part.input 5 1 4))	show	199530	yes	-
+places	619 part (Request.any (part.input 5 1 4))	find	54026	yes	direct
+places	619 part (Request.any (part.input 5 1 4))	find	55010	yes	direct
+places	619 part (Request.any (part.input 5 1 4))	show	207376	yes	-
+places	620 nested (Request.any (nested.input 2 1))	show	420032	no	-
+places	620 nested (Request.any (nested.input 2 1))	find	64352	no	direct
+places	620 nested (Request.any (nested.input 2 1))	find	66376	no	direct
+places	620 nested (Request.any (nested.input 2 1))	show	414023	no	-
+places	620 nested (Request.any (nested.input 2 1))	show	408695	no	-
+places	620 nested (Request.any (nested.input 2 1))	find	63386	no	direct
+places	621 nested (Request.any (nested.input 2 2))	find	69570	yes	direct
+places	621 nested (Request.any (nested.input 2 2))	show	249954	yes	-
+places	621 nested (Request.any (nested.input 2 2))	show	257227	yes	-
+places	621 nested (Request.any (nested.input 2 2))	find	73694	yes	direct
+places	621 nested (Request.any (nested.input 2 2))	find	73322	yes	direct
+places	621 nested (Request.any (nested.input 2 2))	show	258364	yes	-
+places	622 evens (Request.any (evens.input 1))	show	229327	no	-
+places	622 evens (Request.any (evens.input 1))	find	41153	no	direct
+places	622 evens (Request.any (evens.input 1))	find	41691	no	direct
+places	622 evens (Request.any (evens.input 1))	show	233504	no	-
+places	622 evens (Request.any (evens.input 1))	show	234503	no	-
+places	622 evens (Request.any (evens.input 1))	find	42860	no	direct
+places	623 part (Request.any (part.input k g h))	find	778	error	-
+places	623 part (Request.any (part.input k g h))	show	564	error	-
+places	623 part (Request.any (part.input k g h))	show	466	error	-
+places	623 part (Request.any (part.input k g h))	find	561	error	-
+places	623 part (Request.any (part.input k g h))	find	532	error	-
+places	623 part (Request.any (part.input k g h))	show	498	error	-
+places	624 nested (Request.any (nested.input 13 12))	show	1814371	open	-
+places	624 nested (Request.any (nested.input 13 12))	find	63445	no	direct
+places	624 nested (Request.any (nested.input 13 12))	find	64744	no	direct
+places	624 nested (Request.any (nested.input 13 12))	show	1839155	open	-
+places	624 nested (Request.any (nested.input 13 12))	show	1843626	open	-
+places	624 nested (Request.any (nested.input 13 12))	find	63169	no	direct
+places	625 part (Request.any (part.input 64 1 1))	find	62324	no	direct
+places	625 part (Request.any (part.input 64 1 1))	show	599093	open	-
+places	625 part (Request.any (part.input 64 1 1))	show	583679	open	-
+places	625 part (Request.any (part.input 64 1 1))	find	49655	no	direct
+places	625 part (Request.any (part.input 64 1 1))	find	51136	no	direct
+places	625 part (Request.any (part.input 64 1 1))	show	599616	open	-
+places	626 upTo (ask upTo.input v)	show	818	error	-
+places	626 upTo (ask upTo.input v)	find	547	error	-
+places	626 upTo (ask upTo.input v)	find	484	error	-
+places	626 upTo (ask upTo.input v)	show	556	error	-
+places	626 upTo (ask upTo.input v)	show	470	error	-
+places	626 upTo (ask upTo.input v)	find	410	error	-
+places	627 upTo (Request.any upTo.input)	find	26544	yes	direct
+places	627 upTo (Request.any upTo.input)	show	56580	yes	-
+places	627 upTo (Request.any upTo.input)	show	59636	yes	-
+places	627 upTo (Request.any upTo.input)	find	27640	yes	direct
+places	627 upTo (Request.any upTo.input)	find	26027	yes	direct
+places	627 upTo (Request.any upTo.input)	show	59218	yes	-
+places	628 under (ask (under.input 5 9) v)	show	840	error	-
+places	628 under (ask (under.input 5 9) v)	find	636	error	-
+places	628 under (ask (under.input 5 9) v)	find	564	error	-
+places	628 under (ask (under.input 5 9) v)	show	597	error	-
+places	628 under (ask (under.input 5 9) v)	show	544	error	-
+places	628 under (ask (under.input 5 9) v)	find	595	error	-
+places	629 under (Request.any (under.input 5 9))	find	57560	yes	direct
+places	629 under (Request.any (under.input 5 9))	show	229929	yes	-
+places	629 under (Request.any (under.input 5 9))	show	211605	yes	-
+places	629 under (Request.any (under.input 5 9))	find	54290	yes	direct
+places	629 under (Request.any (under.input 5 9))	find	55619	yes	direct
+places	629 under (Request.any (under.input 5 9))	show	212073	yes	-
+places	630 underOr (ask (underOr.input 5 7) 2)	show	587278	no	-
+places	630 underOr (ask (underOr.input 5 7) 2)	find	578936	no	the query isn't a plain list of guards with a sum as its result
+places	630 underOr (ask (underOr.input 5 7) 2)	find	596063	no	the query isn't a plain list of guards with a sum as its result
+places	630 underOr (ask (underOr.input 5 7) 2)	show	569372	no	-
+places	630 underOr (ask (underOr.input 5 7) 2)	show	579630	no	-
+places	630 underOr (ask (underOr.input 5 7) 2)	find	575516	no	the query isn't a plain list of guards with a sum as its result
+places	631 underOr (ask (underOr.input 5 2) 2)	find	345627	yes	the query isn't a plain list of guards with a sum as its result
+places	631 underOr (ask (underOr.input 5 2) 2)	show	346344	yes	-
+places	631 underOr (ask (underOr.input 5 2) 2)	show	349034	yes	-
+places	631 underOr (ask (underOr.input 5 2) 2)	find	348111	yes	the query isn't a plain list of guards with a sum as its result
+places	631 underOr (ask (underOr.input 5 2) 2)	find	347266	yes	the query isn't a plain list of guards with a sum as its result
+places	631 underOr (ask (underOr.input 5 2) 2)	show	359179	yes	-
+places	632 underOr (ask (underOr.input 5 7) 3)	show	289576	yes	-
+places	632 underOr (ask (underOr.input 5 7) 3)	find	299005	yes	the query isn't a plain list of guards with a sum as its result
+places	632 underOr (ask (underOr.input 5 7) 3)	find	299394	yes	the query isn't a plain list of guards with a sum as its result
+places	632 underOr (ask (underOr.input 5 7) 3)	show	284561	yes	-
+places	632 underOr (ask (underOr.input 5 7) 3)	show	280081	yes	-
+places	632 underOr (ask (underOr.input 5 7) 3)	find	288906	yes	the query isn't a plain list of guards with a sum as its result
+places	633 M11Client.odd (Request.any M11Client.odd.input)	find	44448	no	direct
+places	633 M11Client.odd (Request.any M11Client.odd.input)	show	2148485	open	-
+places	633 M11Client.odd (Request.any M11Client.odd.input)	show	2152680	open	-
+places	633 M11Client.odd (Request.any M11Client.odd.input)	find	44426	no	direct
+places	633 M11Client.odd (Request.any M11Client.odd.input)	find	44803	no	direct
+places	633 M11Client.odd (Request.any M11Client.odd.input)	show	2121559	open	-
+places	634 M8Client.threeUp (Request.any (M8Client.threeUp.input 1))	show	175143	yes	-
+places	634 M8Client.threeUp (Request.any (M8Client.threeUp.input 1))	find	44298	yes	direct
+places	634 M8Client.threeUp (Request.any (M8Client.threeUp.input 1))	find	45953	yes	direct
+places	634 M8Client.threeUp (Request.any (M8Client.threeUp.input 1))	show	180772	yes	-
+places	634 M8Client.threeUp (Request.any (M8Client.threeUp.input 1))	show	188070	yes	-
+places	634 M8Client.threeUp (Request.any (M8Client.threeUp.input 1))	find	46359	yes	direct
+places	635 partBare (Request.any (partBare.input 5 1 1))	find	54326	no	direct
+places	635 partBare (Request.any (partBare.input 5 1 1))	show	207556	open	-
+places	635 partBare (Request.any (partBare.input 5 1 1))	show	208080	open	-
+places	635 partBare (Request.any (partBare.input 5 1 1))	find	52314	no	direct
+places	635 partBare (Request.any (partBare.input 5 1 1))	find	52656	no	direct
+places	635 partBare (Request.any (partBare.input 5 1 1))	show	208086	open	-
+places	636 evens (Request.any (evens.input 6))	show	263586	no	-
+places	636 evens (Request.any (evens.input 6))	find	44505	no	direct
+places	636 evens (Request.any (evens.input 6))	find	43797	no	direct
+places	636 evens (Request.any (evens.input 6))	show	254321	no	-
+places	636 evens (Request.any (evens.input 6))	show	254892	no	-
+places	636 evens (Request.any (evens.input 6))	find	43269	no	direct
+places	637 chase (Request.any chase.input)	find	58161	no	direct
+places	637 chase (Request.any chase.input)	show	1308176	no	-
+places	637 chase (Request.any chase.input)	show	1297542	no	-
+places	637 chase (Request.any chase.input)	find	53882	no	direct
+places	637 chase (Request.any chase.input)	find	57472	no	direct
+places	637 chase (Request.any chase.input)	show	1322307	no	-
+places	638 under (Request.value (under.input 5 9) (.ofNat 2))	show	310697	no	-
+places	638 under (Request.value (under.input 5 9) (.ofNat 2))	find	63020	no	direct
+places	638 under (Request.value (under.input 5 9) (.ofNat 2))	find	63598	no	direct
+places	638 under (Request.value (under.input 5 9) (.ofNat 2))	show	302161	no	-
+places	638 under (Request.value (under.input 5 9) (.ofNat 2))	show	302471	no	-
+places	638 under (Request.value (under.input 5 9) (.ofNat 2))	find	61879	no	direct
+places	639 under (Request.value (under.input 5 9) (.ofNat 3))	find	62874	yes	direct
+places	639 under (Request.value (under.input 5 9) (.ofNat 3))	show	227971	yes	-
+places	639 under (Request.value (under.input 5 9) (.ofNat 3))	show	219069	yes	-
+places	639 under (Request.value (under.input 5 9) (.ofNat 3))	find	60493	yes	direct
+places	639 under (Request.value (under.input 5 9) (.ofNat 3))	find	62442	yes	direct
+places	639 under (Request.value (under.input 5 9) (.ofNat 3))	show	218742	yes	-
+places	640 upTo (Request.value upTo.input (.ofNat 2))	show	88500	no	-
+places	640 upTo (Request.value upTo.input (.ofNat 2))	find	34531	no	direct
+places	640 upTo (Request.value upTo.input (.ofNat 2))	find	34035	no	direct
+places	640 upTo (Request.value upTo.input (.ofNat 2))	show	89215	no	-
+places	640 upTo (Request.value upTo.input (.ofNat 2))	show	89629	no	-
+places	640 upTo (Request.value upTo.input (.ofNat 2))	find	42511	no	direct
+places	641 underOr (Request.value (underOr.input 5 7) (.ofNat 2))	find	602023	no	the query isn't a plain list of guards with a sum as its result
+places	641 underOr (Request.value (underOr.input 5 7) (.ofNat 2))	show	589200	no	-
+places	641 underOr (Request.value (underOr.input 5 7) (.ofNat 2))	show	565302	no	-
+places	641 underOr (Request.value (underOr.input 5 7) (.ofNat 2))	find	591043	no	the query isn't a plain list of guards with a sum as its result
+places	641 underOr (Request.value (underOr.input 5 7) (.ofNat 2))	find	578105	no	the query isn't a plain list of guards with a sum as its result
+places	641 underOr (Request.value (underOr.input 5 7) (.ofNat 2))	show	566738	no	-
+places	642 M11Client.odd (Request.any M11Client.odd.input)	show	2103809	open	-
+places	642 M11Client.odd (Request.any M11Client.odd.input)	find	45109	no	direct
+places	642 M11Client.odd (Request.any M11Client.odd.input)	find	44823	no	direct
+places	642 M11Client.odd (Request.any M11Client.odd.input)	show	2086219	open	-
+places	642 M11Client.odd (Request.any M11Client.odd.input)	show	2095100	open	-
+places	642 M11Client.odd (Request.any M11Client.odd.input)	find	49220	no	direct
+places	672 qa req07	show	149087	no	-
+places	672 qa req07	find	65046	no	the query isn't a plain list of guards with a sum as its result
+places	672 qa req07	find	64835	no	the query isn't a plain list of guards with a sum as its result
+places	672 qa req07	show	59384	no	-
+places	672 qa req07	show	59272	no	-
+places	672 qa req07	find	60701	no	the query isn't a plain list of guards with a sum as its result
+places	673 qa reqBot	find	24996	open	an input isn't defined
+places	673 qa reqBot	show	24410	open	-
+places	673 qa reqBot	show	22894	open	-
+places	673 qa reqBot	find	23322	open	an input isn't defined
+places	673 qa reqBot	find	25318	open	an input isn't defined
+places	673 qa reqBot	show	22811	open	-
+places	674 qt6 req6	show	127557	open	-
+places	674 qt6 req6	find	72601	open	the query isn't a plain list of guards with a sum as its result
+places	674 qt6 req6	find	72661	open	the query isn't a plain list of guards with a sum as its result
+places	674 qt6 req6	show	69410	open	-
+places	674 qt6 req6	show	68388	open	-
+places	674 qt6 req6	find	71508	open	the query isn't a plain list of guards with a sum as its result
+places	675 qt6 req6d	find	62082	no	the request supplies its own answer
+places	675 qt6 req6d	show	58579	no	-
+places	675 qt6 req6d	show	59403	no	-
+places	675 qt6 req6d	find	57376	no	the request supplies its own answer
+places	675 qt6 req6d	find	57287	no	the request supplies its own answer
+places	675 qt6 req6d	show	53731	no	-
+places	676 qt7 req7	show	66169	open	-
+places	676 qt7 req7	find	70859	open	the query isn't a plain list of guards with a sum as its result
+places	676 qt7 req7	find	71018	open	the query isn't a plain list of guards with a sum as its result
+places	676 qt7 req7	show	65764	open	-
+places	676 qt7 req7	show	65461	open	-
+places	676 qt7 req7	find	70710	open	the query isn't a plain list of guards with a sum as its result
+places	705 bounded at2	show	30207	yes	-
+places	705 bounded at2	find	30503	yes	the request supplies its own answer
+places	705 bounded at2	find	31286	yes	the request supplies its own answer
+places	705 bounded at2	show	30452	yes	-
+places	705 bounded at2	show	35066	yes	-
+places	705 bounded at2	find	31987	yes	the request supplies its own answer
+places	706 bounded at2v4	find	39578	no	direct
+places	706 bounded at2v4	show	116756	no	-
+places	706 bounded at2v4	show	110676	no	-
+places	706 bounded at2v4	find	37250	no	direct
+places	706 bounded at2v4	find	36983	no	direct
+places	706 bounded at2v4	show	120513	no	-
+places	707 bounded at4	show	101084	no	-
+places	707 bounded at4	find	34696	no	direct
+places	707 bounded at4	find	33105	no	direct
+places	707 bounded at4	show	98759	no	-
+places	707 bounded at4	show	93533	no	-
+places	707 bounded at4	find	34414	no	direct
+places	708 bounded at2bare	find	33433	yes	direct
+places	708 bounded at2bare	show	83691	yes	-
+places	708 bounded at2bare	show	83014	yes	-
+places	708 bounded at2bare	find	36032	yes	direct
+places	708 bounded at2bare	find	33569	yes	direct
+places	708 bounded at2bare	show	85237	yes	-
+places	709 bounded anyBot	show	30189	open	-
+places	709 bounded anyBot	find	29178	open	an input isn't defined
+places	709 bounded anyBot	find	30265	open	an input isn't defined
+places	709 bounded anyBot	show	29939	open	-
+places	709 bounded anyBot	show	28869	open	-
+places	709 bounded anyBot	find	29640	open	an input isn't defined
+places	710 bounded valBot	find	29549	open	an input isn't defined
+places	710 bounded valBot	show	28785	open	-
+places	710 bounded valBot	show	29165	open	-
+places	710 bounded valBot	find	29153	open	an input isn't defined
+places	710 bounded valBot	find	29015	open	an input isn't defined
+places	710 bounded valBot	show	28411	open	-
+places	711 bounded v44z	show	97456	no	-
+places	711 bounded v44z	find	41532	no	direct
+places	711 bounded v44z	find	37421	no	direct
+places	711 bounded v44z	show	102436	no	-
+places	711 bounded v44z	show	101403	no	-
+places	711 bounded v44z	find	37636	no	direct
+places	747 round3 (Request.any round3.input)	show	4585129	open	-
+places	747 round3 (Request.any round3.input)	find	59056	no	direct
+places	747 round3 (Request.any round3.input)	find	59590	no	direct
+places	747 round3 (Request.any round3.input)	show	4607365	open	-
+places	747 round3 (Request.any round3.input)	show	4600583	open	-
+places	747 round3 (Request.any round3.input)	find	57158	no	direct
+places	748 pinned (Request.value pinned.input (.ofNat 1))	find	53775	no	direct
+places	748 pinned (Request.value pinned.input (.ofNat 1))	show	5642942	open	-
+places	748 pinned (Request.value pinned.input (.ofNat 1))	show	5554231	open	-
+places	748 pinned (Request.value pinned.input (.ofNat 1))	find	53189	no	direct
+places	748 pinned (Request.value pinned.input (.ofNat 1))	find	52336	no	direct
+places	748 pinned (Request.value pinned.input (.ofNat 1))	show	5677910	open	-
+places	749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩))	show	5552989	no	-
+places	749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩))	find	5511637	no	the request supplies its own answer
+places	749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩))	find	5477814	no	the request supplies its own answer
+places	749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩))	show	5546008	no	-
+places	749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩))	show	5685105	no	-
+places	749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩))	find	5472424	no	the request supplies its own answer
+places	750 equation (Request.any equation.input)	find	53412	no	direct
+places	750 equation (Request.any equation.input)	show	810780	no	-
+places	750 equation (Request.any equation.input)	show	824912	no	-
+places	750 equation (Request.any equation.input)	find	47166	no	direct
+places	750 equation (Request.any equation.input)	find	48799	no	direct
+places	750 equation (Request.any equation.input)	show	821262	no	-
+places	751 raised (Request.any raised.input)	show	77579	no	-
+places	751 raised (Request.any raised.input)	find	33279	no	direct
+places	751 raised (Request.any raised.input)	find	35640	no	direct
+places	751 raised (Request.any raised.input)	show	90614	no	-
+places	751 raised (Request.any raised.input)	show	87954	no	-
+places	751 raised (Request.any raised.input)	find	31874	no	direct
+places	752 summed (Request.any summed.input)	find	30685	no	direct
+places	752 summed (Request.any summed.input)	show	96501	no	-
+places	752 summed (Request.any summed.input)	show	91567	no	-
+places	752 summed (Request.any summed.input)	find	36988	no	direct
+places	752 summed (Request.any summed.input)	find	31860	no	direct
+places	752 summed (Request.any summed.input)	show	92733	no	-
+places	753 raised (Request.value raised.input (.ofNat 0) (listAll := true))	show	141820	no	-
+places	753 raised (Request.value raised.input (.ofNat 0) (listAll := true))	find	141421	no	the request asks for every rule that applies
+places	753 raised (Request.value raised.input (.ofNat 0) (listAll := true))	find	144127	no	the request asks for every rule that applies
+places	753 raised (Request.value raised.input (.ofNat 0) (listAll := true))	show	148376	no	-
+places	753 raised (Request.value raised.input (.ofNat 0) (listAll := true))	show	151318	no	-
+places	753 raised (Request.value raised.input (.ofNat 0) (listAll := true))	find	155780	no	the request asks for every rule that applies
+places	754 control (Request.any control.input)	find	74830	no	direct
+places	754 control (Request.any control.input)	show	431166	no	-
+places	754 control (Request.any control.input)	show	422341	no	-
+places	754 control (Request.any control.input)	find	69983	no	direct
+places	754 control (Request.any control.input)	find	69757	no	direct
+places	754 control (Request.any control.input)	show	424559	no	-
+places	755 pinned (Request.value pinned.input (.ofNat 0))	show	134769	yes	-
+places	755 pinned (Request.value pinned.input (.ofNat 0))	find	51074	yes	direct
+places	755 pinned (Request.value pinned.input (.ofNat 0))	find	51458	yes	direct
+places	755 pinned (Request.value pinned.input (.ofNat 0))	show	141248	yes	-
+places	755 pinned (Request.value pinned.input (.ofNat 0))	show	140046	yes	-
+places	755 pinned (Request.value pinned.input (.ofNat 0))	find	53850	yes	direct
+places	756 pinned2 (Request.value pinned2.input (.ofNat 1))	find	50467	yes	direct
+places	756 pinned2 (Request.value pinned2.input (.ofNat 1))	show	143161	yes	-
+places	756 pinned2 (Request.value pinned2.input (.ofNat 1))	show	149433	yes	-
+places	756 pinned2 (Request.value pinned2.input (.ofNat 1))	find	52495	yes	direct
+places	756 pinned2 (Request.value pinned2.input (.ofNat 1))	find	52403	yes	direct
+places	756 pinned2 (Request.value pinned2.input (.ofNat 1))	show	143415	yes	-
+places	757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	show	2933640	open	-
+places	757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	find	51251	no	direct
+places	757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	find	50456	no	direct
+places	757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	show	3068936	open	-
+places	757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	show	3264723	open	-
+places	757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	find	75397	no	direct
+places	77 threeRows any3	find	44184	no	direct
+places	77 threeRows any3	show	353179	open	-
+places	77 threeRows any3	show	338683	open	-
+places	77 threeRows any3	find	36806	no	direct
+places	77 threeRows any3	find	35470	no	direct
+places	77 threeRows any3	show	347691	open	-
+places	78 twoSat any2	show	84362	yes	-
+places	78 twoSat any2	find	34098	yes	direct
+places	78 twoSat any2	find	32896	yes	direct
+places	78 twoSat any2	show	90874	yes	-
+places	78 twoSat any2	show	84150	yes	-
+places	78 twoSat any2	find	35852	yes	direct
+places	79 cutFull anyF	find	33646	no	direct
+places	79 cutFull anyF	show	473246	no	-
+places	79 cutFull anyF	show	469544	no	-
+places	79 cutFull anyF	find	35402	no	direct
+places	79 cutFull anyF	find	43292	no	direct
+places	79 cutFull anyF	show	479005	no	-
+places	80 cutLess anyL	show	525062	open	-
+places	80 cutLess anyL	find	35550	no	direct
+places	80 cutLess anyL	find	35706	no	direct
+places	80 cutLess anyL	show	513019	open	-
+places	80 cutLess anyL	show	532664	open	-
+places	80 cutLess anyL	find	35100	no	direct
+places	81 badHint anyB	find	38793	no	direct
+places	81 badHint anyB	show	362581	open	-
+places	81 badHint anyB	show	374649	open	-
+places	81 badHint anyB	find	39002	no	direct
+places	81 badHint anyB	find	38475	no	direct
+places	81 badHint anyB	show	363524	open	-
+places	103 part (Request.any i)	show	953	error	-
+places	103 part (Request.any i)	find	471	error	-
+places	103 part (Request.any i)	find	414	error	-
+places	103 part (Request.any i)	show	377	error	-
+places	103 part (Request.any i)	show	351	error	-
+places	103 part (Request.any i)	find	401	error	-
+places	104 part (Request.any (part.input 64 100 100))	find	53999	yes	direct
+places	104 part (Request.any (part.input 64 100 100))	show	190234	yes	-
+places	104 part (Request.any (part.input 64 100 100))	show	185750	yes	-
+places	104 part (Request.any (part.input 64 100 100))	find	57170	yes	direct
+places	104 part (Request.any (part.input 64 100 100))	find	55999	yes	direct
+places	104 part (Request.any (part.input 64 100 100))	show	198659	yes	-
+places	105 part (Request.any (part.input 100 10 200))	show	211383	yes	-
+places	105 part (Request.any (part.input 100 10 200))	find	53802	yes	direct
+places	105 part (Request.any (part.input 100 10 200))	find	53031	yes	direct
+places	105 part (Request.any (part.input 100 10 200))	show	211015	yes	-
+places	105 part (Request.any (part.input 100 10 200))	show	213464	yes	-
+places	105 part (Request.any (part.input 100 10 200))	find	52839	yes	direct
+places	106 part (Request.any (part.input 100 200 10))	find	53541	yes	direct
+places	106 part (Request.any (part.input 100 200 10))	show	211270	yes	-
+places	106 part (Request.any (part.input 100 200 10))	show	205329	yes	-
+places	106 part (Request.any (part.input 100 200 10))	find	51229	yes	direct
+places	106 part (Request.any (part.input 100 200 10))	find	52957	yes	direct
+places	106 part (Request.any (part.input 100 200 10))	show	207546	yes	-
+places	107 part (Request.any (part.input 100 60 60))	show	270406	yes	-
+places	107 part (Request.any (part.input 100 60 60))	find	52449	yes	direct
+places	107 part (Request.any (part.input 100 60 60))	find	53400	yes	direct
+places	107 part (Request.any (part.input 100 60 60))	show	258920	yes	-
+places	107 part (Request.any (part.input 100 60 60))	show	249899	yes	-
+places	107 part (Request.any (part.input 100 60 60))	find	53517	yes	direct
+places	108 part (Request.any (part.input 1000 499 499))	find	50214	no	direct
+places	108 part (Request.any (part.input 1000 499 499))	show	752164	open	-
+places	108 part (Request.any (part.input 1000 499 499))	show	731665	open	-
+places	108 part (Request.any (part.input 1000 499 499))	find	49776	no	direct
+places	108 part (Request.any (part.input 1000 499 499))	find	49974	no	direct
+places	108 part (Request.any (part.input 1000 499 499))	show	739582	open	-
+places	109 part (Request.any (part.input 100 10 10))	show	553300	open	-
+places	109 part (Request.any (part.input 100 10 10))	find	49250	no	direct
+places	109 part (Request.any (part.input 100 10 10))	find	49029	no	direct
+places	109 part (Request.any (part.input 100 10 10))	show	565038	open	-
+places	109 part (Request.any (part.input 100 10 10))	show	551894	open	-
+places	109 part (Request.any (part.input 100 10 10))	find	50029	no	direct
+places	110 grow (Request.any grow.input)	find	47313	no	direct
+places	110 grow (Request.any grow.input)	show	526502	no	-
+places	110 grow (Request.any grow.input)	show	514773	no	-
+places	110 grow (Request.any grow.input)	find	44572	no	direct
+places	110 grow (Request.any grow.input)	find	43827	no	direct
+places	110 grow (Request.any grow.input)	show	506144	no	-
+places	111 later (Request.any (later.input 1))	show	779072	no	-
+places	111 later (Request.any (later.input 1))	find	50339	no	direct
+places	111 later (Request.any (later.input 1))	find	50623	no	direct
+places	111 later (Request.any (later.input 1))	show	790735	no	-
+places	111 later (Request.any (later.input 1))	show	768855	no	-
+places	111 later (Request.any (later.input 1))	find	50511	no	direct
+places	112 under (Request.value (under.input 100 200) (.ofNat 60))	find	68449	yes	direct
+places	112 under (Request.value (under.input 100 200) (.ofNat 60))	show	379830	yes	-
+places	112 under (Request.value (under.input 100 200) (.ofNat 60))	show	379321	yes	-
+places	112 under (Request.value (under.input 100 200) (.ofNat 60))	find	66279	yes	direct
+places	112 under (Request.value (under.input 100 200) (.ofNat 60))	find	70215	yes	direct
+places	112 under (Request.value (under.input 100 200) (.ofNat 60))	show	381492	yes	-
+places	113 under (Request.value (under.input 100 200) (.ofNat 49))	show	1586045	open	-
+places	113 under (Request.value (under.input 100 200) (.ofNat 49))	find	73170	no	direct
+places	113 under (Request.value (under.input 100 200) (.ofNat 49))	find	69944	no	direct
+places	113 under (Request.value (under.input 100 200) (.ofNat 49))	show	1555019	open	-
+places	113 under (Request.value (under.input 100 200) (.ofNat 49))	show	1559490	open	-
+places	113 under (Request.value (under.input 100 200) (.ofNat 49))	find	66890	no	direct
+places	144 three (Request.any i)	show	732	error	-
+places	144 three (Request.any i)	find	440	error	-
+places	144 three (Request.any i)	find	388	error	-
+places	144 three (Request.any i)	show	443	error	-
+places	144 three (Request.any i)	show	394	error	-
+places	144 three (Request.any i)	find	386	error	-
+places	145 crowded (Request.value (crowded.input 30) (.ofNat 1))	find	969025	yes	the equation of the requested value isn't one that the fast search reads
+places	145 crowded (Request.value (crowded.input 30) (.ofNat 1))	show	950160	yes	-
+places	145 crowded (Request.value (crowded.input 30) (.ofNat 1))	show	947352	yes	-
+places	145 crowded (Request.value (crowded.input 30) (.ofNat 1))	find	969010	yes	the equation of the requested value isn't one that the fast search reads
+places	145 crowded (Request.value (crowded.input 30) (.ofNat 1))	find	978798	yes	the equation of the requested value isn't one that the fast search reads
+places	145 crowded (Request.value (crowded.input 30) (.ofNat 1))	show	1000073	yes	-
+places	146 three (Request.value (three.input 100 40) (.ofNat 80))	show	1189365	yes	-
+places	146 three (Request.value (three.input 100 40) (.ofNat 80))	find	1185846	yes	the equation of the requested value isn't one that the fast search reads
+places	146 three (Request.value (three.input 100 40) (.ofNat 80))	find	1168881	yes	the equation of the requested value isn't one that the fast search reads
+places	146 three (Request.value (three.input 100 40) (.ofNat 80))	show	1152810	yes	-
+places	146 three (Request.value (three.input 100 40) (.ofNat 80))	show	1166768	yes	-
+places	146 three (Request.value (three.input 100 40) (.ofNat 80))	find	1178478	yes	the equation of the requested value isn't one that the fast search reads
+places	147 crowded (Request.any (crowded.input 30))	find	79144	yes	direct
+places	147 crowded (Request.any (crowded.input 30))	show	1037343	yes	-
+places	147 crowded (Request.any (crowded.input 30))	show	1041622	yes	-
+places	147 crowded (Request.any (crowded.input 30))	find	79149	yes	direct
+places	147 crowded (Request.any (crowded.input 30))	find	78578	yes	direct
+places	147 crowded (Request.any (crowded.input 30))	show	1034294	yes	-
+places	148 three (Request.any (three.input 100 33))	show	1774810	open	-
+places	148 three (Request.any (three.input 100 33))	find	68292	no	direct
+places	148 three (Request.any (three.input 100 33))	find	61242	no	direct
+places	148 three (Request.any (three.input 100 33))	show	1759995	open	-
+places	148 three (Request.any (three.input 100 33))	show	1729002	open	-
+places	148 three (Request.any (three.input 100 33))	find	56717	no	direct
+places	149 gap (Request.any gap.input)	find	47565	no	direct
+places	149 gap (Request.any gap.input)	show	2650135	open	-
+places	149 gap (Request.any gap.input)	show	2700288	open	-
+places	149 gap (Request.any gap.input)	find	50391	no	direct
+places	149 gap (Request.any gap.input)	find	49805	no	direct
+places	149 gap (Request.any gap.input)	show	2728443	open	-
+places	150 gapSum (Request.any gapSum.input)	show	2204788	no	-
+places	150 gapSum (Request.any gapSum.input)	find	49958	no	direct
+places	150 gapSum (Request.any gapSum.input)	find	49428	no	direct
+places	150 gapSum (Request.any gapSum.input)	show	2280801	no	-
+places	150 gapSum (Request.any gapSum.input)	show	2461628	no	-
+places	150 gapSum (Request.any gapSum.input)	find	54607	no	direct
+places	182 pinned (Request.value pinned.input (.ofNat 1))	find	56577	no	direct
+places	182 pinned (Request.value pinned.input (.ofNat 1))	show	5784190	open	-
+places	182 pinned (Request.value pinned.input (.ofNat 1))	show	5854634	open	-
+places	182 pinned (Request.value pinned.input (.ofNat 1))	find	54488	no	direct
+places	182 pinned (Request.value pinned.input (.ofNat 1))	find	52704	no	direct
+places	182 pinned (Request.value pinned.input (.ofNat 1))	show	5913715	open	-
+places	183 pinnedCap (Request.value pinnedCap.input (.ofNat 5))	show	377769	no	-
+places	183 pinnedCap (Request.value pinnedCap.input (.ofNat 5))	find	65939	no	direct
+places	183 pinnedCap (Request.value pinnedCap.input (.ofNat 5))	find	59603	no	direct
+places	183 pinnedCap (Request.value pinnedCap.input (.ofNat 5))	show	376713	no	-
+places	183 pinnedCap (Request.value pinnedCap.input (.ofNat 5))	show	378696	no	-
+places	183 pinnedCap (Request.value pinnedCap.input (.ofNat 5))	find	60380	no	direct
+places	184 pinned (Request.value pinned.input (.ofNat 0))	find	53999	yes	direct
+places	184 pinned (Request.value pinned.input (.ofNat 0))	show	135719	yes	-
+places	184 pinned (Request.value pinned.input (.ofNat 0))	show	138227	yes	-
+places	184 pinned (Request.value pinned.input (.ofNat 0))	find	53823	yes	direct
+places	184 pinned (Request.value pinned.input (.ofNat 0))	find	55385	yes	direct
+places	184 pinned (Request.value pinned.input (.ofNat 0))	show	136189	yes	-
+places	185 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	show	3368148	open	-
+places	185 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	find	56064	no	direct
+places	185 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	find	55468	no	direct
+places	185 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	show	3368307	open	-
+places	185 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	show	3317270	open	-
+places	185 pinnedOff (Request.value pinnedOff.input (.ofNat 1))	find	55847	no	direct
+places	186 chased (Request.value chased.input (.ofNat 1))	find	50024	no	direct
+places	186 chased (Request.value chased.input (.ofNat 1))	show	612155	open	-
+places	186 chased (Request.value chased.input (.ofNat 1))	show	628795	open	-
+places	186 chased (Request.value chased.input (.ofNat 1))	find	53214	no	direct
+places	186 chased (Request.value chased.input (.ofNat 1))	find	56220	no	direct
+places	186 chased (Request.value chased.input (.ofNat 1))	show	679449	open	-
+places	187 pinned2 (Request.value pinned2.input (.ofNat 1))	show	149566	yes	-
+places	187 pinned2 (Request.value pinned2.input (.ofNat 1))	find	55465	yes	direct
+places	187 pinned2 (Request.value pinned2.input (.ofNat 1))	find	55171	yes	direct
+places	187 pinned2 (Request.value pinned2.input (.ofNat 1))	show	144983	yes	-
+places	187 pinned2 (Request.value pinned2.input (.ofNat 1))	show	138264	yes	-
+places	187 pinned2 (Request.value pinned2.input (.ofNat 1))	find	57519	yes	direct
+places	188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1))	find	59667	no	direct
+places	188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1))	show	5933086	open	-
+places	188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1))	show	5884979	open	-
+places	188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1))	find	58738	no	direct
+places	188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1))	find	57318	no	direct
+places	188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1))	show	5683526	open	-
+places	189 pinnedBy (Request.value (pinnedBy.input 2) (.ofNat 1))	show	142013	yes	-
+places	189 pinnedBy (Request.value (pinnedBy.input 2) (.ofNat 1))	find	57611	yes	direct
+places	189 pinnedBy (Request.value (pinnedBy.input 2) (.ofNat 1))	find	56637	yes	direct
+places	189 pinnedBy (Request.value (pinnedBy.input 2) (.ofNat 1))	show	141285	yes	-
+places	189 pinnedBy (Request.value (pinnedBy.input 2) (.ofNat 1))	show	140365	yes	-
+places	189 pinnedBy (Request.value (pinnedBy.input 2) (.ofNat 1))	find	56308	yes	direct
+places	190 pinnedSum (Request.value pinnedSum.input (.ofNat 1))	find	834982	open	the equation of the requested value isn't one that the fast search reads
+places	190 pinnedSum (Request.value pinnedSum.input (.ofNat 1))	show	833699	open	-
+places	190 pinnedSum (Request.value pinnedSum.input (.ofNat 1))	show	834812	open	-
+places	190 pinnedSum (Request.value pinnedSum.input (.ofNat 1))	find	813787	open	the equation of the requested value isn't one that the fast search reads
+places	190 pinnedSum (Request.value pinnedSum.input (.ofNat 1))	find	830976	open	the equation of the requested value isn't one that the fast search reads
+places	190 pinnedSum (Request.value pinnedSum.input (.ofNat 1))	show	819908	open	-
+places	191 round3H (Request.value round3H.input (.ofNat 5))	show	4312787	no	-
+places	191 round3H (Request.value round3H.input (.ofNat 5))	find	4310722	no	the equation of the requested value isn't one that the fast search reads
+places	191 round3H (Request.value round3H.input (.ofNat 5))	find	4226813	no	the equation of the requested value isn't one that the fast search reads
+places	191 round3H (Request.value round3H.input (.ofNat 5))	show	4363449	no	-
+places	191 round3H (Request.value round3H.input (.ofNat 5))	show	4376958	no	-
+places	191 round3H (Request.value round3H.input (.ofNat 5))	find	4166628	no	the equation of the requested value isn't one that the fast search reads
+places	214 bounded at2	show	25626	yes	-
+places	214 bounded at2	find	25884	yes	the request supplies its own answer
+places	214 bounded at2	find	25855	yes	the request supplies its own answer
+places	214 bounded at2	show	25414	yes	-
+places	214 bounded at2	show	25703	yes	-
+places	214 bounded at2	find	26451	yes	the request supplies its own answer
+places	215 bounded at2v4	find	34508	no	direct
+places	215 bounded at2v4	show	101225	no	-
+places	215 bounded at2v4	show	98940	no	-
+places	215 bounded at2v4	find	34967	no	direct
+places	215 bounded at2v4	find	34291	no	direct
+places	215 bounded at2v4	show	101581	no	-
+places	216 bounded at4	show	83596	no	-
+places	216 bounded at4	find	31339	no	direct
+places	216 bounded at4	find	30989	no	direct
+places	216 bounded at4	show	92670	no	-
+places	216 bounded at4	show	83952	no	-
+places	216 bounded at4	find	32218	no	direct
+places	217 bounded at3v2	find	33470	no	direct
+places	217 bounded at3v2	show	96036	no	-
+places	217 bounded at3v2	show	95075	no	-
+places	217 bounded at3v2	find	33737	no	direct
+places	217 bounded at3v2	find	33191	no	direct
+places	217 bounded at3v2	show	98962	no	-
+places	218 bounded at3v4	show	106888	no	-
+places	218 bounded at3v4	find	36613	no	direct
+places	218 bounded at3v4	find	34585	no	direct
+places	218 bounded at3v4	show	101564	no	-
+places	218 bounded at3v4	show	103647	no	-
+places	218 bounded at3v4	find	34398	no	direct
+places	250 priced (Request.value (priced.input 2 3) (.ofNat 3))	find	60826	yes	direct
+places	250 priced (Request.value (priced.input 2 3) (.ofNat 3))	show	16808938	open	-
+places	250 priced (Request.value (priced.input 2 3) (.ofNat 3))	show	16699695	open	-
+places	250 priced (Request.value (priced.input 2 3) (.ofNat 3))	find	68680	yes	direct
+places	250 priced (Request.value (priced.input 2 3) (.ofNat 3))	find	63097	yes	direct
+places	250 priced (Request.value (priced.input 2 3) (.ofNat 3))	show	16958746	open	-
+places	274 between at13	find	36483	yes	direct
+places	274 between at13	show	77934	yes	-
+places	274 between at13	show	78673	yes	-
+places	274 between at13	find	37142	yes	direct
+places	274 between at13	find	37149	yes	direct
+places	274 between at13	show	81634	yes	-
+places	275 between at13v0	show	112632	no	-
+places	275 between at13v0	find	40142	no	direct
+places	275 between at13v0	find	39537	no	direct
+places	275 between at13v0	show	117753	no	-
+places	275 between at13v0	show	109038	no	-
+places	275 between at13v0	find	46890	no	direct
+places	276 between at13v4	find	38263	no	direct
+places	276 between at13v4	show	116845	no	-
+places	276 between at13v4	show	115512	no	-
+places	276 between at13v4	find	38054	no	direct
+places	276 between at13v4	find	36789	no	direct
+places	276 between at13v4	show	117485	no	-
+places	277 between at22	show	80017	yes	-
+places	277 between at22	find	35420	yes	direct
+places	277 between at22	find	38360	yes	direct
+places	277 between at22	show	79068	yes	-
+places	277 between at22	show	78027	yes	-
+places	277 between at22	find	35273	yes	direct
+places	278 between at22v1	find	37036	no	direct
+places	278 between at22v1	show	111174	no	-
+places	278 between at22v1	show	110717	no	-
+places	278 between at22v1	find	39127	no	direct
+places	278 between at22v1	find	37992	no	direct
+places	278 between at22v1	show	107441	no	-
+places	279 between at22v3	show	115540	no	-
+places	279 between at22v3	find	38867	no	direct
+places	279 between at22v3	find	37555	no	direct
+places	279 between at22v3	show	116289	no	-
+places	279 between at22v3	show	115784	no	-
+places	279 between at22v3	find	38754	no	direct
+places	280 between at31	find	34345	no	direct
+places	280 between at31	show	102947	no	-
+places	280 between at31	show	97264	no	-
+places	280 between at31	find	34912	no	direct
+places	280 between at31	find	35755	no	direct
+places	280 between at31	show	95825	no	-
+places	281 between' (Request.any (between'.input 3 1))	show	101878	no	-
+places	281 between' (Request.any (between'.input 3 1))	find	38171	no	direct
+places	281 between' (Request.any (between'.input 3 1))	find	35986	no	direct
+places	281 between' (Request.any (between'.input 3 1))	show	98638	no	-
+places	281 between' (Request.any (between'.input 3 1))	show	96013	no	-
+places	281 between' (Request.any (between'.input 3 1))	find	34811	no	direct
+places	315 shifted at03	find	37148	yes	direct
+places	315 shifted at03	show	86932	yes	-
+places	315 shifted at03	show	86518	yes	-
+places	315 shifted at03	find	37965	yes	direct
+places	315 shifted at03	find	36558	yes	direct
+places	315 shifted at03	show	86614	yes	-
+places	316 shifted at03v0	show	88511	no	-
+places	316 shifted at03v0	find	41169	no	direct
+places	316 shifted at03v0	find	41383	no	direct
+places	316 shifted at03v0	show	94217	no	-
+places	316 shifted at03v0	show	89347	no	-
+places	316 shifted at03v0	find	40646	no	direct
+places	317 shifted at13	find	37483	yes	direct
+places	317 shifted at13	show	89332	yes	-
+places	317 shifted at13	show	89213	yes	-
+places	317 shifted at13	find	38139	yes	direct
+places	317 shifted at13	find	37556	yes	direct
+places	317 shifted at13	show	90273	yes	-
+places	318 shifted at13v5	show	124438	no	-
+places	318 shifted at13v5	find	39816	no	direct
+places	318 shifted at13v5	find	43645	no	direct
+places	318 shifted at13v5	show	118603	no	-
+places	318 shifted at13v5	show	116332	no	-
+places	318 shifted at13v5	find	40214	no	direct
+places	319 shifted at31	find	34608	no	direct
+places	319 shifted at31	show	94872	no	-
+places	319 shifted at31	show	94410	no	-
+places	319 shifted at31	find	35966	no	direct
+places	319 shifted at31	find	35145	no	direct
+places	319 shifted at31	show	97252	no	-
+places	365 plusLo at24	show	95312	yes	-
+places	365 plusLo at24	find	40945	yes	direct
+places	365 plusLo at24	find	39730	yes	direct
+places	365 plusLo at24	show	95156	yes	-
+places	365 plusLo at24	show	93283	yes	-
+places	365 plusLo at24	find	40069	yes	direct
+places	366 plusLo (Request.value (plusLo.input 2 4) (.ofNat 1))	find	44717	no	direct
+places	366 plusLo (Request.value (plusLo.input 2 4) (.ofNat 1))	show	100880	no	-
+places	366 plusLo (Request.value (plusLo.input 2 4) (.ofNat 1))	show	98217	no	-
+places	366 plusLo (Request.value (plusLo.input 2 4) (.ofNat 1))	find	46606	no	direct
+places	366 plusLo (Request.value (plusLo.input 2 4) (.ofNat 1))	find	46430	no	direct
+places	366 plusLo (Request.value (plusLo.input 2 4) (.ofNat 1))	show	97480	no	-
+places	367 plusLo (Request.value (plusLo.input 2 4) (.ofNat 2))	show	121104	no	-
+places	367 plusLo (Request.value (plusLo.input 2 4) (.ofNat 2))	find	46838	no	direct
+places	367 plusLo (Request.value (plusLo.input 2 4) (.ofNat 2))	find	44645	no	direct
+places	367 plusLo (Request.value (plusLo.input 2 4) (.ofNat 2))	show	125311	no	-
+places	367 plusLo (Request.value (plusLo.input 2 4) (.ofNat 2))	show	118785	no	-
+places	367 plusLo (Request.value (plusLo.input 2 4) (.ofNat 2))	find	45470	no	direct
+places	368 plusLo (Request.value (plusLo.input 2 4) (.ofNat 7))	find	48791	no	direct
+places	368 plusLo (Request.value (plusLo.input 2 4) (.ofNat 7))	show	130094	no	-
+places	368 plusLo (Request.value (plusLo.input 2 4) (.ofNat 7))	show	129555	no	-
+places	368 plusLo (Request.value (plusLo.input 2 4) (.ofNat 7))	find	48363	no	direct
+places	368 plusLo (Request.value (plusLo.input 2 4) (.ofNat 7))	find	46805	no	direct
+places	368 plusLo (Request.value (plusLo.input 2 4) (.ofNat 7))	show	130812	no	-
+places	369 plusLo (Request.any (plusLo.input 4 2))	show	103112	no	-
+places	369 plusLo (Request.any (plusLo.input 4 2))	find	42021	no	direct
+places	369 plusLo (Request.any (plusLo.input 4 2))	find	38960	no	direct
+places	369 plusLo (Request.any (plusLo.input 4 2))	show	107552	no	-
+places	369 plusLo (Request.any (plusLo.input 4 2))	show	103089	no	-
+places	369 plusLo (Request.any (plusLo.input 4 2))	find	39724	no	direct
+places	412 sum2 (Request.any (sum2.input 2))	find	42701	yes	direct
+places	412 sum2 (Request.any (sum2.input 2))	show	96152	yes	-
+places	412 sum2 (Request.any (sum2.input 2))	show	93932	yes	-
+places	412 sum2 (Request.any (sum2.input 2))	find	44069	yes	direct
+places	412 sum2 (Request.any (sum2.input 2))	find	42151	yes	direct
+places	412 sum2 (Request.any (sum2.input 2))	show	95546	yes	-
+places	413 sum2 (Request.value (sum2.input 2) (.ofNat 0))	show	163978	no	-
+places	413 sum2 (Request.value (sum2.input 2) (.ofNat 0))	find	171138	no	the equation of the requested value isn't one that the fast search reads
+places	413 sum2 (Request.value (sum2.input 2) (.ofNat 0))	find	165517	no	the equation of the requested value isn't one that the fast search reads
+places	413 sum2 (Request.value (sum2.input 2) (.ofNat 0))	show	156182	no	-
+places	413 sum2 (Request.value (sum2.input 2) (.ofNat 0))	show	161069	no	-
+places	413 sum2 (Request.value (sum2.input 2) (.ofNat 0))	find	165939	no	the equation of the requested value isn't one that the fast search reads
+places	414 sum2 (Request.value (sum2.input 2) (.ofNat 3))	find	170499	no	the equation of the requested value isn't one that the fast search reads
+places	414 sum2 (Request.value (sum2.input 2) (.ofNat 3))	show	164140	no	-
+places	414 sum2 (Request.value (sum2.input 2) (.ofNat 3))	show	166560	no	-
+places	414 sum2 (Request.value (sum2.input 2) (.ofNat 3))	find	175320	no	the equation of the requested value isn't one that the fast search reads
+places	414 sum2 (Request.value (sum2.input 2) (.ofNat 3))	find	177011	no	the equation of the requested value isn't one that the fast search reads
+places	414 sum2 (Request.value (sum2.input 2) (.ofNat 3))	show	164493	no	-
+places	415 sum2 (Request.value (sum2.input 2) (.ofNat 4))	show	108706	yes	-
+places	415 sum2 (Request.value (sum2.input 2) (.ofNat 4))	find	120351	yes	the equation of the requested value isn't one that the fast search reads
+places	415 sum2 (Request.value (sum2.input 2) (.ofNat 4))	find	115669	yes	the equation of the requested value isn't one that the fast search reads
+places	415 sum2 (Request.value (sum2.input 2) (.ofNat 4))	show	105105	yes	-
+places	415 sum2 (Request.value (sum2.input 2) (.ofNat 4))	show	104494	yes	-
+places	415 sum2 (Request.value (sum2.input 2) (.ofNat 4))	find	118151	yes	the equation of the requested value isn't one that the fast search reads
+places	460 capped (Request.value (capped.input 2 5) (.ofNat 5))	show	132397	yes	-
+places	460 capped (Request.value (capped.input 2 5) (.ofNat 5))	find	138132	yes	the equation of the requested value isn't one that the fast search reads
+places	460 capped (Request.value (capped.input 2 5) (.ofNat 5))	find	135651	yes	the equation of the requested value isn't one that the fast search reads
+places	460 capped (Request.value (capped.input 2 5) (.ofNat 5))	show	130581	yes	-
+places	460 capped (Request.value (capped.input 2 5) (.ofNat 5))	show	130520	yes	-
+places	460 capped (Request.value (capped.input 2 5) (.ofNat 5))	find	135835	yes	the equation of the requested value isn't one that the fast search reads
+places	461 capped (Request.value (capped.input 2 4) (.ofNat 5))	find	195421	no	the equation of the requested value isn't one that the fast search reads
+places	461 capped (Request.value (capped.input 2 4) (.ofNat 5))	show	179285	no	-
+places	461 capped (Request.value (capped.input 2 4) (.ofNat 5))	show	188103	no	-
+places	461 capped (Request.value (capped.input 2 4) (.ofNat 5))	find	206719	no	the equation of the requested value isn't one that the fast search reads
+places	461 capped (Request.value (capped.input 2 4) (.ofNat 5))	find	200432	no	the equation of the requested value isn't one that the fast search reads
+places	461 capped (Request.value (capped.input 2 4) (.ofNat 5))	show	183134	no	-
+places	462 capped (Request.value (capped.input 2 4) (.ofNat 4))	show	127377	yes	-
+places	462 capped (Request.value (capped.input 2 4) (.ofNat 4))	find	139954	yes	the equation of the requested value isn't one that the fast search reads
+places	462 capped (Request.value (capped.input 2 4) (.ofNat 4))	find	138191	yes	the equation of the requested value isn't one that the fast search reads
+places	462 capped (Request.value (capped.input 2 4) (.ofNat 4))	show	134355	yes	-
+places	462 capped (Request.value (capped.input 2 4) (.ofNat 4))	show	132893	yes	-
+places	462 capped (Request.value (capped.input 2 4) (.ofNat 4))	find	141575	yes	the equation of the requested value isn't one that the fast search reads
+places	463 upTo (Request.value (upTo.input 2) (.ofNat 5))	find	119329	yes	the equation of the requested value isn't one that the fast search reads
+places	463 upTo (Request.value (upTo.input 2) (.ofNat 5))	show	111237	yes	-
+places	463 upTo (Request.value (upTo.input 2) (.ofNat 5))	show	111881	yes	-
+places	463 upTo (Request.value (upTo.input 2) (.ofNat 5))	find	119916	yes	the equation of the requested value isn't one that the fast search reads
+places	463 upTo (Request.value (upTo.input 2) (.ofNat 5))	find	114864	yes	the equation of the requested value isn't one that the fast search reads
+places	463 upTo (Request.value (upTo.input 2) (.ofNat 5))	show	104182	yes	-
+places	464 upTo (Request.value (upTo.input 2) (.ofNat 3))	show	164589	no	-
+places	464 upTo (Request.value (upTo.input 2) (.ofNat 3))	find	175473	no	the equation of the requested value isn't one that the fast search reads
+places	464 upTo (Request.value (upTo.input 2) (.ofNat 3))	find	174209	no	the equation of the requested value isn't one that the fast search reads
+places	464 upTo (Request.value (upTo.input 2) (.ofNat 3))	show	163717	no	-
+places	464 upTo (Request.value (upTo.input 2) (.ofNat 3))	show	167968	no	-
+places	464 upTo (Request.value (upTo.input 2) (.ofNat 3))	find	177552	no	the equation of the requested value isn't one that the fast search reads
+places	465 downTo (Request.value (downTo.input 10) (.ofNat 3))	find	116128	yes	the equation of the requested value isn't one that the fast search reads
+places	465 downTo (Request.value (downTo.input 10) (.ofNat 3))	show	105624	yes	-
+places	465 downTo (Request.value (downTo.input 10) (.ofNat 3))	show	105263	yes	-
+places	465 downTo (Request.value (downTo.input 10) (.ofNat 3))	find	118648	yes	the equation of the requested value isn't one that the fast search reads
+places	465 downTo (Request.value (downTo.input 10) (.ofNat 3))	find	116666	yes	the equation of the requested value isn't one that the fast search reads
+places	465 downTo (Request.value (downTo.input 10) (.ofNat 3))	show	106527	yes	-
+places	466 coins (Request.value (coins.input 12) (.ofNat 5))	show	104520	yes	-
+places	466 coins (Request.value (coins.input 12) (.ofNat 5))	find	114074	yes	the equation of the requested value isn't one that the fast search reads
+places	466 coins (Request.value (coins.input 12) (.ofNat 5))	find	114997	yes	the equation of the requested value isn't one that the fast search reads
+places	466 coins (Request.value (coins.input 12) (.ofNat 5))	show	105468	yes	-
+places	466 coins (Request.value (coins.input 12) (.ofNat 5))	show	101256	yes	-
+places	466 coins (Request.value (coins.input 12) (.ofNat 5))	find	109538	yes	the equation of the requested value isn't one that the fast search reads
+places	467 coins (Request.value (coins.input 12) (.ofNat 7))	find	160807	no	the equation of the requested value isn't one that the fast search reads
+places	467 coins (Request.value (coins.input 12) (.ofNat 7))	show	150609	no	-
+places	467 coins (Request.value (coins.input 12) (.ofNat 7))	show	154258	no	-
+places	467 coins (Request.value (coins.input 12) (.ofNat 7))	find	164992	no	the equation of the requested value isn't one that the fast search reads
+places	467 coins (Request.value (coins.input 12) (.ofNat 7))	find	165089	no	the equation of the requested value isn't one that the fast search reads
+places	467 coins (Request.value (coins.input 12) (.ofNat 7))	show	157554	no	-
+places	468 parity (Request.value (parity.input 10) (.ofNat 3))	show	171510	no	-
+places	468 parity (Request.value (parity.input 10) (.ofNat 3))	find	174580	no	the equation of the requested value isn't one that the fast search reads
+places	468 parity (Request.value (parity.input 10) (.ofNat 3))	find	175799	no	the equation of the requested value isn't one that the fast search reads
+places	468 parity (Request.value (parity.input 10) (.ofNat 3))	show	169706	no	-
+places	468 parity (Request.value (parity.input 10) (.ofNat 3))	show	171025	no	-
+places	468 parity (Request.value (parity.input 10) (.ofNat 3))	find	177960	no	the equation of the requested value isn't one that the fast search reads
+places	509 maxF (ask (maxF.input 9 3) 5)	find	229491	yes	the query isn't a plain list of guards with a sum as its result
+places	509 maxF (ask (maxF.input 9 3) 5)	show	223799	yes	-
+places	509 maxF (ask (maxF.input 9 3) 5)	show	229037	yes	-
+places	509 maxF (ask (maxF.input 9 3) 5)	find	225954	yes	the query isn't a plain list of guards with a sum as its result
+places	509 maxF (ask (maxF.input 9 3) 5)	find	226632	yes	the query isn't a plain list of guards with a sum as its result
+places	509 maxF (ask (maxF.input 9 3) 5)	show	223183	yes	-
+places	510 maxF (ask (maxF.input 3 9) 5)	show	300354	yes	-
+places	510 maxF (ask (maxF.input 3 9) 5)	find	293917	yes	the query isn't a plain list of guards with a sum as its result
+places	510 maxF (ask (maxF.input 3 9) 5)	find	286843	yes	the query isn't a plain list of guards with a sum as its result
+places	510 maxF (ask (maxF.input 3 9) 5)	show	291657	yes	-
+places	510 maxF (ask (maxF.input 3 9) 5)	show	290515	yes	-
+places	510 maxF (ask (maxF.input 3 9) 5)	find	301868	yes	the query isn't a plain list of guards with a sum as its result
+places	511 maxF (ask (maxF.input 3 3) 5)	find	446702	no	the query isn't a plain list of guards with a sum as its result
+places	511 maxF (ask (maxF.input 3 3) 5)	show	429151	no	-
+places	511 maxF (ask (maxF.input 3 3) 5)	show	442501	no	-
+places	511 maxF (ask (maxF.input 3 3) 5)	find	440399	no	the query isn't a plain list of guards with a sum as its result
+places	511 maxF (ask (maxF.input 3 3) 5)	find	436420	no	the query isn't a plain list of guards with a sum as its result
+places	511 maxF (ask (maxF.input 3 3) 5)	show	455369	no	-
+places	512 maxF (ask (maxF.input 2 3) v)	show	1001	error	-
+places	512 maxF (ask (maxF.input 2 3) v)	find	617	error	-
+places	512 maxF (ask (maxF.input 2 3) v)	find	604	error	-
+places	512 maxF (ask (maxF.input 2 3) v)	show	593	error	-
+places	512 maxF (ask (maxF.input 2 3) v)	show	572	error	-
+places	512 maxF (ask (maxF.input 2 3) v)	find	566	error	-
+places	513 maxF (Request.any (maxF.input 3 3))	find	161179	yes	the query isn't a plain list of guards with a sum as its result
+places	513 maxF (Request.any (maxF.input 3 3))	show	153796	yes	-
+places	513 maxF (Request.any (maxF.input 3 3))	show	153301	yes	-
+places	513 maxF (Request.any (maxF.input 3 3))	find	167835	yes	the query isn't a plain list of guards with a sum as its result
+places	513 maxF (Request.any (maxF.input 3 3))	find	157705	yes	the query isn't a plain list of guards with a sum as its result
+places	513 maxF (Request.any (maxF.input 3 3))	show	154554	yes	-
+places	514 max3 (ask i 5)	show	741	error	-
+places	514 max3 (ask i 5)	find	468	error	-
+places	514 max3 (ask i 5)	find	380	error	-
+places	514 max3 (ask i 5)	show	384	error	-
+places	514 max3 (ask i 5)	show	405	error	-
+places	514 max3 (ask i 5)	find	373	error	-
+places	515 exchanged (ask (exchanged.input 3 9) 5)	find	450386	no	the query isn't a plain list of guards with a sum as its result
+places	515 exchanged (ask (exchanged.input 3 9) 5)	show	449229	no	-
+places	515 exchanged (ask (exchanged.input 3 9) 5)	show	433484	no	-
+places	515 exchanged (ask (exchanged.input 3 9) 5)	find	444327	no	the query isn't a plain list of guards with a sum as its result
+places	515 exchanged (ask (exchanged.input 3 9) 5)	find	445389	no	the query isn't a plain list of guards with a sum as its result
+places	515 exchanged (ask (exchanged.input 3 9) 5)	show	449248	no	-
+places	516 exchanged (ask (exchanged.input 9 9) 5)	show	234864	yes	-
+places	516 exchanged (ask (exchanged.input 9 9) 5)	find	239474	yes	the query isn't a plain list of guards with a sum as its result
+places	516 exchanged (ask (exchanged.input 9 9) 5)	find	235522	yes	the query isn't a plain list of guards with a sum as its result
+places	516 exchanged (ask (exchanged.input 9 9) 5)	show	226273	yes	-
+places	516 exchanged (ask (exchanged.input 9 9) 5)	show	226642	yes	-
+places	516 exchanged (ask (exchanged.input 9 9) 5)	find	227699	yes	the query isn't a plain list of guards with a sum as its result
+places	517 oneList (ask (oneList.input 3 9) 5)	find	498258	no	the query isn't a plain list of guards with a sum as its result
+places	517 oneList (ask (oneList.input 3 9) 5)	show	498424	no	-
+places	517 oneList (ask (oneList.input 3 9) 5)	show	482149	no	-
+places	517 oneList (ask (oneList.input 3 9) 5)	find	507595	no	the query isn't a plain list of guards with a sum as its result
+places	517 oneList (ask (oneList.input 3 9) 5)	find	496999	no	the query isn't a plain list of guards with a sum as its result
+places	517 oneList (ask (oneList.input 3 9) 5)	show	502741	no	-
+places	518 oneList (ask (oneList.input 9 9) 5)	show	255200	yes	-
+places	518 oneList (ask (oneList.input 9 9) 5)	find	258564	yes	the query isn't a plain list of guards with a sum as its result
+places	518 oneList (ask (oneList.input 9 9) 5)	find	265578	yes	the query isn't a plain list of guards with a sum as its result
+places	518 oneList (ask (oneList.input 9 9) 5)	show	254914	yes	-
+places	518 oneList (ask (oneList.input 9 9) 5)	show	253826	yes	-
+places	518 oneList (ask (oneList.input 9 9) 5)	find	263700	yes	the query isn't a plain list of guards with a sum as its result
+places	519 once (ask (once.input 1) v)	find	1019	error	-
+places	519 once (ask (once.input 1) v)	show	703	error	-
+places	519 once (ask (once.input 1) v)	show	588	error	-
+places	519 once (ask (once.input 1) v)	find	551	error	-
+places	519 once (ask (once.input 1) v)	find	519	error	-
+places	519 once (ask (once.input 1) v)	show	534	error	-
+places	520 twiceChosen (ask (twiceChosen.input 1) v)	show	601	error	-
+places	520 twiceChosen (ask (twiceChosen.input 1) v)	find	753	error	-
+places	520 twiceChosen (ask (twiceChosen.input 1) v)	find	595	error	-
+places	520 twiceChosen (ask (twiceChosen.input 1) v)	show	681	error	-
+places	520 twiceChosen (ask (twiceChosen.input 1) v)	show	779	error	-
+places	520 twiceChosen (ask (twiceChosen.input 1) v)	find	724	error	-
+places	521 twiceChosen (ask (twiceChosen.input 1) 3)	find	158432	yes	the query isn't a plain list of guards with a sum as its result
+places	521 twiceChosen (ask (twiceChosen.input 1) 3)	show	153397	yes	-
+places	521 twiceChosen (ask (twiceChosen.input 1) 3)	show	154703	yes	-
+places	521 twiceChosen (ask (twiceChosen.input 1) 3)	find	157738	yes	the query isn't a plain list of guards with a sum as its result
+places	521 twiceChosen (ask (twiceChosen.input 1) 3)	find	161071	yes	the query isn't a plain list of guards with a sum as its result
+places	521 twiceChosen (ask (twiceChosen.input 1) 3)	show	156675	yes	-
+places	522 maxF (Request.value (maxF.input 9 3) (.ofNat 5))	show	231307	yes	-
+places	522 maxF (Request.value (maxF.input 9 3) (.ofNat 5))	find	228805	yes	the query isn't a plain list of guards with a sum as its result
+places	522 maxF (Request.value (maxF.input 9 3) (.ofNat 5))	find	234338	yes	the query isn't a plain list of guards with a sum as its result
+places	522 maxF (Request.value (maxF.input 9 3) (.ofNat 5))	show	226558	yes	-
+places	522 maxF (Request.value (maxF.input 9 3) (.ofNat 5))	show	228932	yes	-
+places	522 maxF (Request.value (maxF.input 9 3) (.ofNat 5))	find	230403	yes	the query isn't a plain list of guards with a sum as its result
+places	523 maxF (Request.value (maxF.input 3 9) (.ofNat 5))	find	302224	yes	the query isn't a plain list of guards with a sum as its result
+places	523 maxF (Request.value (maxF.input 3 9) (.ofNat 5))	show	307596	yes	-
+places	523 maxF (Request.value (maxF.input 3 9) (.ofNat 5))	show	307796	yes	-
+places	523 maxF (Request.value (maxF.input 3 9) (.ofNat 5))	find	304146	yes	the query isn't a plain list of guards with a sum as its result
+places	523 maxF (Request.value (maxF.input 3 9) (.ofNat 5))	find	305127	yes	the query isn't a plain list of guards with a sum as its result
+places	523 maxF (Request.value (maxF.input 3 9) (.ofNat 5))	show	307075	yes	-
+places	524 maxF (Request.value (maxF.input 3 3) (.ofNat 5))	show	453631	no	-
+places	524 maxF (Request.value (maxF.input 3 3) (.ofNat 5))	find	448299	no	the query isn't a plain list of guards with a sum as its result
+places	524 maxF (Request.value (maxF.input 3 3) (.ofNat 5))	find	460123	no	the query isn't a plain list of guards with a sum as its result
+places	524 maxF (Request.value (maxF.input 3 3) (.ofNat 5))	show	448941	no	-
+places	524 maxF (Request.value (maxF.input 3 3) (.ofNat 5))	show	464821	no	-
+places	524 maxF (Request.value (maxF.input 3 3) (.ofNat 5))	find	458773	no	the query isn't a plain list of guards with a sum as its result
+places	525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5))	find	472206	no	the query isn't a plain list of guards with a sum as its result
+places	525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5))	show	451047	no	-
+places	525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5))	show	465092	no	-
+places	525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5))	find	463293	no	the query isn't a plain list of guards with a sum as its result
+places	525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5))	find	464679	no	the query isn't a plain list of guards with a sum as its result
+places	525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5))	show	457734	no	-
+places	526 once (Request.value (once.input 1) (.ofNat 3))	show	195196	no	-
+places	526 once (Request.value (once.input 1) (.ofNat 3))	find	198179	no	the query isn't a plain list of guards with a sum as its result
+places	526 once (Request.value (once.input 1) (.ofNat 3))	find	203286	no	the query isn't a plain list of guards with a sum as its result
+places	526 once (Request.value (once.input 1) (.ofNat 3))	show	193700	no	-
+places	526 once (Request.value (once.input 1) (.ofNat 3))	show	193053	no	-
+places	526 once (Request.value (once.input 1) (.ofNat 3))	find	191924	no	the query isn't a plain list of guards with a sum as its result
+places	527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3))	find	158078	yes	the query isn't a plain list of guards with a sum as its result
+places	527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3))	show	149073	yes	-
+places	527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3))	show	147864	yes	-
+places	527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3))	find	151722	yes	the query isn't a plain list of guards with a sum as its result
+places	527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3))	find	154729	yes	the query isn't a plain list of guards with a sum as its result
+places	527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3))	show	151688	yes	-
+places	582 sides (Request.any (sides.input 3 2))	show	899813	no	-
+places	582 sides (Request.any (sides.input 3 2))	find	911306	no	the query isn't a plain list of guards with a sum as its result
+places	582 sides (Request.any (sides.input 3 2))	find	894250	no	the query isn't a plain list of guards with a sum as its result
+places	582 sides (Request.any (sides.input 3 2))	show	882998	no	-
+places	582 sides (Request.any (sides.input 3 2))	show	888290	no	-
+places	582 sides (Request.any (sides.input 3 2))	find	923354	no	the query isn't a plain list of guards with a sum as its result
+places	583 sides (Request.any (sides.input 2 3))	find	152892	yes	the query isn't a plain list of guards with a sum as its result
+places	583 sides (Request.any (sides.input 2 3))	show	147883	yes	-
+places	583 sides (Request.any (sides.input 2 3))	show	138925	yes	-
+places	583 sides (Request.any (sides.input 2 3))	find	139622	yes	the query isn't a plain list of guards with a sum as its result
+places	583 sides (Request.any (sides.input 2 3))	find	138820	yes	the query isn't a plain list of guards with a sum as its result
+places	583 sides (Request.any (sides.input 2 3))	show	140281	yes	-
+places	584 readTwice (Request.any (readTwice.input lo))	show	931	error	-
+places	584 readTwice (Request.any (readTwice.input lo))	find	587	error	-
+places	584 readTwice (Request.any (readTwice.input lo))	find	476	error	-
+places	584 readTwice (Request.any (readTwice.input lo))	show	507	error	-
+places	584 readTwice (Request.any (readTwice.input lo))	show	503	error	-
+places	584 readTwice (Request.any (readTwice.input lo))	find	496	error	-
+places	585 unreadSide (Request.any (unreadSide.input 3 2))	find	240137	no	the query isn't a plain list of guards with a sum as its result
+places	585 unreadSide (Request.any (unreadSide.input 3 2))	show	229461	no	-
+places	585 unreadSide (Request.any (unreadSide.input 3 2))	show	234918	no	-
+places	585 unreadSide (Request.any (unreadSide.input 3 2))	find	237463	no	the query isn't a plain list of guards with a sum as its result
+places	585 unreadSide (Request.any (unreadSide.input 3 2))	find	239424	no	the query isn't a plain list of guards with a sum as its result
+places	585 unreadSide (Request.any (unreadSide.input 3 2))	show	223379	no	-
+places	586 sidesBare (Request.any (sidesBare.input 3 2))	show	928205	open	-
+places	586 sidesBare (Request.any (sidesBare.input 3 2))	find	897831	open	the query isn't a plain list of guards with a sum as its result
+places	586 sidesBare (Request.any (sidesBare.input 3 2))	find	902751	open	the query isn't a plain list of guards with a sum as its result
+places	586 sidesBare (Request.any (sidesBare.input 3 2))	show	930261	open	-
+places	586 sidesBare (Request.any (sidesBare.input 3 2))	show	935818	open	-
+places	586 sidesBare (Request.any (sidesBare.input 3 2))	find	963365	open	the query isn't a plain list of guards with a sum as its result
+places	587 M7Client.climb (Request.any (M7Client.climb.input lo))	find	773	error	-
+places	587 M7Client.climb (Request.any (M7Client.climb.input lo))	show	530	error	-
+places	587 M7Client.climb (Request.any (M7Client.climb.input lo))	show	444	error	-
+places	587 M7Client.climb (Request.any (M7Client.climb.input lo))	find	438	error	-
+places	587 M7Client.climb (Request.any (M7Client.climb.input lo))	find	436	error	-
+places	587 M7Client.climb (Request.any (M7Client.climb.input lo))	show	468	error	-
+places	588 M7Client.parity (Request.any (M7Client.parity.input 0))	show	699237	no	-
+places	588 M7Client.parity (Request.any (M7Client.parity.input 0))	find	45784	no	direct
+places	588 M7Client.parity (Request.any (M7Client.parity.input 0))	find	46304	no	direct
+places	588 M7Client.parity (Request.any (M7Client.parity.input 0))	show	693348	no	-
+places	588 M7Client.parity (Request.any (M7Client.parity.input 0))	show	676754	no	-
+places	588 M7Client.parity (Request.any (M7Client.parity.input 0))	find	51366	no	direct
+places	589 level (Request.any (level.input 2))	find	49589	yes	direct
+places	589 level (Request.any (level.input 2))	show	140754	yes	-
+places	589 level (Request.any (level.input 2))	show	137836	yes	-
+places	589 level (Request.any (level.input 2))	find	48553	yes	direct
+places	589 level (Request.any (level.input 2))	find	47693	yes	direct
+places	589 level (Request.any (level.input 2))	show	138859	yes	-
+places	590 chain (Request.any (chain.input 3 5))	show	194541	yes	-
+places	590 chain (Request.any (chain.input 3 5))	find	65919	yes	direct
+places	590 chain (Request.any (chain.input 3 5))	find	68767	yes	direct
+places	590 chain (Request.any (chain.input 3 5))	show	196239	yes	-
+places	590 chain (Request.any (chain.input 3 5))	show	191071	yes	-
+places	590 chain (Request.any (chain.input 3 5))	find	68049	yes	direct
+places	591 chain (Request.any (chain.input 5 3))	find	68526	no	direct
+places	591 chain (Request.any (chain.input 5 3))	show	224351	no	-
+places	591 chain (Request.any (chain.input 5 3))	show	223267	no	-
+places	591 chain (Request.any (chain.input 5 3))	find	67519	no	direct
+places	591 chain (Request.any (chain.input 5 3))	find	68737	no	direct
+places	591 chain (Request.any (chain.input 5 3))	show	226479	no	-
+places	592 tail (Request.any tail.input)	show	918639	no	-
+places	592 tail (Request.any tail.input)	find	51871	no	direct
+places	592 tail (Request.any tail.input)	find	52441	no	direct
+places	592 tail (Request.any tail.input)	show	928557	no	-
+places	592 tail (Request.any tail.input)	show	891069	no	-
+places	592 tail (Request.any tail.input)	find	54119	no	direct
+places	593 shared (Request.any (shared.input 2 1))	find	52973	yes	direct
+places	593 shared (Request.any (shared.input 2 1))	show	201525	yes	-
+places	593 shared (Request.any (shared.input 2 1))	show	195447	yes	-
+places	593 shared (Request.any (shared.input 2 1))	find	50258	yes	direct
+places	593 shared (Request.any (shared.input 2 1))	find	52053	yes	direct
+places	593 shared (Request.any (shared.input 2 1))	show	199014	yes	-
+places	594 M7Client.together (Request.any (M7Client.together.input 5))	show	161968	yes	-
+places	594 M7Client.together (Request.any (M7Client.together.input 5))	find	43422	yes	direct
+places	594 M7Client.together (Request.any (M7Client.together.input 5))	find	42334	yes	direct
+places	594 M7Client.together (Request.any (M7Client.together.input 5))	show	161828	yes	-
+places	594 M7Client.together (Request.any (M7Client.together.input 5))	show	159657	yes	-
+places	594 M7Client.together (Request.any (M7Client.together.input 5))	find	40464	yes	direct
+places	595 sharedTwice (Request.any (sharedTwice.input 3 2))	find	66614	yes	direct
+places	595 sharedTwice (Request.any (sharedTwice.input 3 2))	show	258140	yes	-
+places	595 sharedTwice (Request.any (sharedTwice.input 3 2))	show	257768	yes	-
+places	595 sharedTwice (Request.any (sharedTwice.input 3 2))	find	66899	yes	direct
+places	595 sharedTwice (Request.any (sharedTwice.input 3 2))	find	67901	yes	direct
+places	595 sharedTwice (Request.any (sharedTwice.input 3 2))	show	251732	yes	-
+places	596 shared (Request.any (shared.input 5 1))	show	238483	no	-
+places	596 shared (Request.any (shared.input 5 1))	find	53246	no	direct
+places	596 shared (Request.any (shared.input 5 1))	find	52558	no	direct
+places	596 shared (Request.any (shared.input 5 1))	show	247631	no	-
+places	596 shared (Request.any (shared.input 5 1))	show	240306	no	-
+places	596 shared (Request.any (shared.input 5 1))	find	52307	no	direct
+places	597 shared (Request.any (shared.input 100 10))	find	53699	no	direct
+places	597 shared (Request.any (shared.input 100 10))	show	654304	open	-
+places	597 shared (Request.any (shared.input 100 10))	show	623660	open	-
+places	597 shared (Request.any (shared.input 100 10))	find	51597	no	direct
+places	597 shared (Request.any (shared.input 100 10))	find	52270	no	direct
+places	597 shared (Request.any (shared.input 100 10))	show	628648	open	-
+places	598 threeUp (Request.any (threeUp.input 1))	show	183567	yes	-
+places	598 threeUp (Request.any (threeUp.input 1))	find	50257	yes	direct
+places	598 threeUp (Request.any (threeUp.input 1))	find	46500	yes	direct
+places	598 threeUp (Request.any (threeUp.input 1))	show	182929	yes	-
+places	598 threeUp (Request.any (threeUp.input 1))	show	190147	yes	-
+places	598 threeUp (Request.any (threeUp.input 1))	find	47304	yes	direct
+places	599 shared (Request.any (shared.input k h))	find	838	error	-
+places	599 shared (Request.any (shared.input k h))	show	576	error	-
+places	599 shared (Request.any (shared.input k h))	show	536	error	-
+places	599 shared (Request.any (shared.input k h))	find	476	error	-
+places	599 shared (Request.any (shared.input k h))	find	472	error	-
+places	599 shared (Request.any (shared.input k h))	show	478	error	-
+places	600 sides (Request.value (sides.input 3 2) (.ofNat 1))	show	981628	no	-
+places	600 sides (Request.value (sides.input 3 2) (.ofNat 1))	find	990577	no	the query isn't a plain list of guards with a sum as its result
+places	600 sides (Request.value (sides.input 3 2) (.ofNat 1))	find	985034	no	the query isn't a plain list of guards with a sum as its result
+places	600 sides (Request.value (sides.input 3 2) (.ofNat 1))	show	1001699	no	-
+places	600 sides (Request.value (sides.input 3 2) (.ofNat 1))	show	979988	no	-
+places	600 sides (Request.value (sides.input 3 2) (.ofNat 1))	find	992835	no	the query isn't a plain list of guards with a sum as its result
+places	601 readTwice (Request.any (readTwice.input 4))	find	229352	no	the query isn't a plain list of guards with a sum as its result
+places	601 readTwice (Request.any (readTwice.input 4))	show	216954	no	-
+places	601 readTwice (Request.any (readTwice.input 4))	show	215902	no	-
+places	601 readTwice (Request.any (readTwice.input 4))	find	224120	no	the query isn't a plain list of guards with a sum as its result
+places	601 readTwice (Request.any (readTwice.input 4))	find	220052	no	the query isn't a plain list of guards with a sum as its result
+places	601 readTwice (Request.any (readTwice.input 4))	show	216023	no	-
+places	602 M7Client.climb (Request.any (M7Client.climb.input 0))	show	633039	no	-
+places	602 M7Client.climb (Request.any (M7Client.climb.input 0))	find	48226	no	direct
+places	602 M7Client.climb (Request.any (M7Client.climb.input 0))	find	46676	no	direct
+places	602 M7Client.climb (Request.any (M7Client.climb.input 0))	show	656392	no	-
+places	602 M7Client.climb (Request.any (M7Client.climb.input 0))	show	620812	no	-
+places	602 M7Client.climb (Request.any (M7Client.climb.input 0))	find	48030	no	direct
+places	603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3))	find	599749	no	the equation of the requested value isn't one that the fast search reads
+places	603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3))	show	594757	no	-
+places	603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3))	show	584862	no	-
+places	603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3))	find	603974	no	the equation of the requested value isn't one that the fast search reads
+places	603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3))	find	613971	no	the equation of the requested value isn't one that the fast search reads
+places	603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3))	show	586014	no	-
+places	604 tail (Request.any (tail.input))	show	885577	no	-
+places	604 tail (Request.any (tail.input))	find	53951	no	direct
+places	604 tail (Request.any (tail.input))	find	54968	no	direct
+places	604 tail (Request.any (tail.input))	show	932181	no	-
+places	604 tail (Request.any (tail.input))	show	914645	no	-
+places	604 tail (Request.any (tail.input))	find	55419	no	direct
+places	605 shared (Request.any (shared.input 100 90))	find	54407	yes	direct
+places	605 shared (Request.any (shared.input 100 90))	show	231475	yes	-
+places	605 shared (Request.any (shared.input 100 90))	show	230632	yes	-
+places	605 shared (Request.any (shared.input 100 90))	find	52650	yes	direct
+places	605 shared (Request.any (shared.input 100 90))	find	52859	yes	direct
+places	605 shared (Request.any (shared.input 100 90))	show	226878	yes	-
+places	655 qa req07	find	63892	no	the query isn't a plain list of guards with a sum as its result
+places	655 qa req07	show	60902	no	-
+places	655 qa req07	show	59944	no	-
+places	655 qa req07	find	64822	no	the query isn't a plain list of guards with a sum as its result
+places	655 qa req07	find	65729	no	the query isn't a plain list of guards with a sum as its result
+places	655 qa req07	show	61734	no	-
+places	656 qa req28	show	74994	open	-
+places	656 qa req28	find	77524	open	the query isn't a plain list of guards with a sum as its result
+places	656 qa req28	find	76731	open	the query isn't a plain list of guards with a sum as its result
+places	656 qa req28	show	74563	open	-
+places	656 qa req28	show	72948	open	-
+places	656 qa req28	find	77257	open	the query isn't a plain list of guards with a sum as its result
+places	657 qa req28d	find	64769	no	the request supplies its own answer
+places	657 qa req28d	show	63130	no	-
+places	657 qa req28d	show	62240	no	-
+places	657 qa req28d	find	61933	no	the request supplies its own answer
+places	657 qa req28d	find	62591	no	the request supplies its own answer
+places	657 qa req28d	show	62126	no	-
+places	689 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6d	find	58203	no	the request supplies its own answer
+places	689 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6d	show	57209	no	-
+places	689 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6d	show	57906	no	-
+places	689 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6d	find	60004	no	the request supplies its own answer
+places	689 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6d	find	58757	no	the request supplies its own answer
+places	689 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6d	show	57261	no	-
+places	690 qa Cleap.Bridge.R1Tests.reqBot	show	24912	open	-
+places	690 qa Cleap.Bridge.R1Tests.reqBot	find	25326	open	an input isn't defined
+places	690 qa Cleap.Bridge.R1Tests.reqBot	find	25507	open	an input isn't defined
+places	690 qa Cleap.Bridge.R1Tests.reqBot	show	24578	open	-
+places	690 qa Cleap.Bridge.R1Tests.reqBot	show	22703	open	-
+places	690 qa Cleap.Bridge.R1Tests.reqBot	find	24515	open	an input isn't defined
+places	691 qa req07	find	62136	no	the query isn't a plain list of guards with a sum as its result
+places	691 qa req07	show	59849	no	-
+places	691 qa req07	show	61574	no	-
+places	691 qa req07	find	63666	no	the query isn't a plain list of guards with a sum as its result
+places	691 qa req07	find	63297	no	the query isn't a plain list of guards with a sum as its result
+places	691 qa req07	show	60566	no	-
+places	692 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6	show	69350	open	-
+places	692 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6	find	71733	open	the query isn't a plain list of guards with a sum as its result
+places	692 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6	find	71822	open	the query isn't a plain list of guards with a sum as its result
+places	692 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6	show	69669	open	-
+places	692 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6	show	69222	open	-
+places	692 Cleap.Bridge.R1Tests.qt6 Cleap.Bridge.R1Tests.req6	find	73032	open	the query isn't a plain list of guards with a sum as its result
+places	693 qa req07all	find	72514	no	the request asks for every rule that applies
+places	693 qa req07all	show	68340	no	-
+places	693 qa req07all	show	69814	no	-
+places	693 qa req07all	find	71774	no	the request asks for every rule that applies
+places	693 qa req07all	find	69763	no	the request asks for every rule that applies
+places	693 qa req07all	show	78719	no	-
+places	724 twoPub (Request.any (twoPub.input 3 1))	find	27990	no	direct
+places	724 twoPub (Request.any (twoPub.input 3 1))	show	65809	no	-
+places	724 twoPub (Request.any (twoPub.input 3 1))	show	63401	no	-
+places	724 twoPub (Request.any (twoPub.input 3 1))	find	26699	no	direct
+places	724 twoPub (Request.any (twoPub.input 3 1))	find	26187	no	direct
+places	724 twoPub (Request.any (twoPub.input 3 1))	show	63793	no	-
+places	725 twoPub (Request.value (twoPub.input 1 3) (.ofNat 2))	show	86814	open	-
+places	725 twoPub (Request.value (twoPub.input 1 3) (.ofNat 2))	find	30589	no	direct
+places	725 twoPub (Request.value (twoPub.input 1 3) (.ofNat 2))	find	30232	no	direct
+places	725 twoPub (Request.value (twoPub.input 1 3) (.ofNat 2))	show	89996	open	-
+places	725 twoPub (Request.value (twoPub.input 1 3) (.ofNat 2))	show	90933	open	-
+places	725 twoPub (Request.value (twoPub.input 1 3) (.ofNat 2))	find	31588	no	direct
+places	726 bounded req	find	350	error	-
+places	726 bounded req	show	218	error	-
+places	726 bounded req	show	175	error	-
+places	726 bounded req	find	180	error	-
+places	726 bounded req	find	136	error	-
+places	726 bounded req	show	148	error	-
+places	727 bounded areq	show	172	error	-
+places	727 bounded areq	find	141	error	-
+places	727 bounded areq	find	138	error	-
+places	727 bounded areq	show	148	error	-
+places	727 bounded areq	show	136	error	-
+places	727 bounded areq	find	164	error	-
+places	728 mutLo m13v2	find	37375	no	direct
+places	728 mutLo m13v2	show	97726	no	-
+places	728 mutLo m13v2	show	94947	no	-
+places	728 mutLo m13v2	find	38314	no	direct
+places	728 mutLo m13v2	find	37411	no	direct
+places	728 mutLo m13v2	show	96543	no	-
+places	729 mutLo m31v3	show	107734	no	-
+places	729 mutLo m31v3	find	38866	no	direct
+places	729 mutLo m31v3	find	37153	no	direct
+places	729 mutLo m31v3	show	107263	no	-
+places	729 mutLo m31v3	show	108399	no	-
+places	729 mutLo m31v3	find	39175	no	direct
+places	730 mutLo m31v2	find	39120	no	direct
+places	730 mutLo m31v2	show	97364	no	-
+places	730 mutLo m31v2	show	95326	no	-
+places	730 mutLo m31v2	find	37863	no	direct
+places	730 mutLo m31v2	find	38984	no	direct
+places	730 mutLo m31v2	show	93217	no	-
+places	731 mutLo m13v1	show	94153	yes	-
+places	731 mutLo m13v1	find	37307	yes	direct
+places	731 mutLo m13v1	find	37438	yes	direct
+places	731 mutLo m13v1	show	97638	yes	-
+places	731 mutLo m13v1	show	96257	yes	-
+places	731 mutLo m13v1	find	38493	yes	direct
+places	732 between (Request.any (between.input 1 3))	find	36454	yes	direct
+places	732 between (Request.any (between.input 1 3))	show	84620	yes	-
+places	732 between (Request.any (between.input 1 3))	show	83649	yes	-
+places	732 between (Request.any (between.input 1 3))	find	36838	yes	direct
+places	732 between (Request.any (between.input 1 3))	find	35989	yes	direct
+places	732 between (Request.any (between.input 1 3))	show	82867	yes	-
+places	733 between (Request.any (between.input 3 1))	show	99480	no	-
+places	733 between (Request.any (between.input 3 1))	find	36754	no	direct
+places	733 between (Request.any (between.input 3 1))	find	35702	no	direct
+places	733 between (Request.any (between.input 3 1))	show	99339	no	-
+places	733 between (Request.any (between.input 3 1))	show	95656	no	-
+places	733 between (Request.any (between.input 3 1))	find	35857	no	direct
+places	734 mutLo m31v2all	find	114314	no	the request asks for every rule that applies
+places	734 mutLo m31v2all	show	114545	no	-
+places	734 mutLo m31v2all	show	114391	no	-
+places	734 mutLo m31v2all	find	115079	no	the request asks for every rule that applies
+places	734 mutLo m31v2all	find	113517	no	the request asks for every rule that applies
+places	734 mutLo m31v2all	show	111121	no	-
+hard	2c·a = 2c·b + c, c = 1	show	444267	no	-
+hard	2c·a = 2c·b + c, c = 1	find	44920	no	direct
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1	show	106600	no	-
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1	find	36951	no	direct
+hard	2c·a = 2c·b + c, c = 1000	find	35619	no	direct
+hard	2c·a = 2c·b + c, c = 1000	show	443989	no	-
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1000	find	90509	no	direct
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1000	show	479197	open	-
+hard	2c·a = 2c·b + c, c = 100000	show	438806	no	-
+hard	2c·a = 2c·b + c, c = 100000	find	83016	no	direct
+hard	(2c+1)·a = 2c·b + c with a < c, c = 100000	show	471108	open	-
+hard	(2c+1)·a = 2c·b + c with a < c, c = 100000	find	93021	no	direct
+hard	2c·a = 2c·b + c, c = 1000000	find	84650	no	direct
+hard	2c·a = 2c·b + c, c = 1000000	show	450223	no	-
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1000000	find	90056	no	direct
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1000000	show	475041	open	-
+hard	2c·a = 2c·b + c, c = 1000000000000000000000000000000	show	461600	no	-
+hard	2c·a = 2c·b + c, c = 1000000000000000000000000000000	find	87501	no	direct
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1000000000000000000000000000000	show	486421	open	-
+hard	(2c+1)·a = 2c·b + c with a < c, c = 1000000000000000000000000000000	find	94688	no	direct
+hard	an input that no guard reads, 1000	show	55288	yes	-
+hard	an input that no guard reads, 1000	find	29082	yes	direct
+hard	an input that no guard reads, 1000000000000000000000000000000	find	28110	yes	direct
+hard	an input that no guard reads, 1000000000000000000000000000000	show	53931	yes	-
+hard	an input that a guard reads, 300	show	127084	yes	-
+hard	an input that a guard reads, 300	find	35459	yes	direct
+hard	a requested value, 300	show	206219	no	-
+hard	a requested value, 300	find	86049	no	direct
+hard	an input that a guard reads, 3000	find	36299	yes	direct
+hard	an input that a guard reads, 3000	show	662101	yes	-
+hard	a requested value, 3000	find	500185	no	direct
+hard	a requested value, 3000	show	1185820	no	-
+hard	an input that a guard reads, 10000	show	444449	limit	-
+hard	an input that a guard reads, 10000	find	35954	yes	direct
+hard	a requested value, 10000	show	777162	limit	-
+hard	a requested value, 10000	find	789227	limit	-
+hard	an input that a guard reads, 1000000000000000000000000000000	find	36160	yes	direct
+hard	an input that a guard reads, 1000000000000000000000000000000	show	439956	limit	-
+hard	a requested value, 1000000000000000000000000000000	find	783193	limit	-
+hard	a requested value, 1000000000000000000000000000000	show	795415	limit	-

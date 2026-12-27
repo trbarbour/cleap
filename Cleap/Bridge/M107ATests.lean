@@ -78,9 +78,10 @@ Other evidence may exist
 -/
 #guard_msgs in
 #logic_neg_confirm (boxesBare.replyAny (Request.any (boxesBare.input 5 slow)) runBare) by (.guards (by_ 1)) as r
-/- And else the command says that the depth was reached, as it always did, and names no line. It doesn't ask for the place alone: that has no limit on its memory (REPORT-M107, section 2). -/
+/- Else the command says that the evidence is refused, and names no line (these words are of step M128A). It doesn't ask for the place alone: that has no limit on its memory (REPORT-M107, section 2). -/
 /--
-error: maximum recursion depth has been reached
+error: #logic_neg_confirm: this evidence is refused, but the reason can't be read:
+maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
 -/
@@ -88,7 +89,8 @@ use `set_option diagnostics true` to get diagnostic information
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 slow)) runBoxes) by (.guards (by_ 1)) as r
 /- The same for such a number in the evidence. -/
 /--
-error: maximum recursion depth has been reached
+error: #logic_neg_confirm: this evidence is refused, but the reason can't be read:
+maximum recursion depth has been reached
 use `set_option maxRecDepth <num>` to increase limit
 use `set_option diagnostics true` to get diagnostic information
 -/
@@ -106,7 +108,10 @@ The kernel checked the evidence, and no search. That the table's reply holds thi
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 4000)) runBoxes) by (.guards (by_ 2)) as r4000
 /- **Right evidence isn't accepted above the kernel's depth**, and is not called wrong. `M107Read.confirmAny_at` says how the limit could be lifted. -/
-/-- error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit -/
+/--
+error: #logic_neg_confirm: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+-/
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 5001)) runBoxes) by (.guards (by_ 3)) as r
 /- A refusal registers nothing, and the accepted theorem has its name. -/

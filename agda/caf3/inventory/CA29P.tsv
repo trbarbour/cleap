@@ -1,0 +1,10 @@
+# Step CA29P. ../gate.py explains the kinds.
+driver	ca29p/Main.agda	--cubical-compatible	prints what CA29P.Program says of each line, for the comparison, the counts and the times
+library	ca29p/ca29p.agda-lib	name: cleap-agda-ca29p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29P/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA29P/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA29P/Recognise.agda	--safe --cubical-compatible
+core-root	clients/CA29P/Right.agda	--safe --cubical-compatible
+core-root	clients/CA29P/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA29P/LastRowForged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29P/OnlyAtMost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
