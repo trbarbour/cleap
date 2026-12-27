@@ -261,6 +261,17 @@ def cost(runs: Runs) -> None:
                 print(f"        numbers of {low + 1} to {high} bits: {len(some)} derivations, most {max(s['kernel']['micros'] for s in some) / 1000:.0f} ms, {max(s['lines'] for s in some)} lines")
 
 
+def work(runs: Runs) -> None:
+    """Added after the run: where the clock says slower, is there more work?"""
+    print("\n== the search's work on both sides (added after the run)")
+    pairs = [(k, p["sides"][0], p["sides"][1]) for k, p in runs.parts.items() if p["sides"]]
+    other = [(k, a, b) for k, a, b in pairs if a["outcome"] != b["outcome"] or a["lines"] != b["lines"] or abs(a["search"]["beats"] - b["search"]["beats"]) > 2]
+    print(f"  {len(pairs)} requests were searched; no sum of the rounds was refused now for {sum(a['clear'] for _, a, _ in pairs)}; the same outcome and work for {len(pairs) - len(other)}. The others, thousands of heartbeats and ms:")
+    for k, a, b in other:
+        x, y = (s["outcome"] if s["outcome"] in SETTLED else "miss" for s in (a, b))
+        print(f"    {k}: {x} to {y}; {a['search']['beats']} to {b['search']['beats']}; {a['search']['micros'] / 1000:.0f} to {b['search']['micros'] / 1000:.0f}{'' if a['clear'] else '; a sum of the rounds was refused now'}")
+
+
 def memory(runs: Runs) -> None:
     print("\n== memory that a request needs beyond what its process had, each in a process of its own, in MB")
     xs = [(a, b) for a, b in runs.pairs(USUAL) if a.kb]
@@ -282,7 +293,7 @@ def main() -> None:
             sys.exit(__doc__)
     runs = load(out)
     staged(out)
-    for table in (verdicts, names, paired, cost, memory):
+    for table in (verdicts, names, paired, work, cost, memory):
         table(runs)
 
 

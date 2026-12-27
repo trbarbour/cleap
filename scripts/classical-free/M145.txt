@@ -1,0 +1,2 @@
+# Step M145 (doc/TASK-LEAN-AFTER-1147.md): one limit for every sum of the fast finder, an experiment that no command uses.
+Cleap/Bridge/M145Equal.lean
