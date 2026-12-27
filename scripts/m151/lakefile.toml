@@ -1,0 +1,16 @@
+# Step M151 (doc/TASK-LEAN-AFTER-1147.md): names read off a derivation through edits, outside the build. `run.sh` says how to use it.
+name = "M151Measure"
+defaultTargets = ["m151"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m151"
+root = "Measure"

@@ -1,0 +1,400 @@
+round,history,way,histories,elapsed ms,allocated MB
+1,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,479.900,51.439
+1,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,626.732,60.581
+1,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,21.772,25.506
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,25.320,24.159
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,25.308,24.144
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,320.940,41.341
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,31.315,24.077
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,496.808,50.547
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,607.355,59.919
+1,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,23.119,23.688
+1,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,590.084,59.241
+1,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,568.696,55.550
+1,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,632.860,60.389
+1,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,309.987,42.871
+1,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,535.266,54.909
+1,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,614.165,59.998
+1,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,311.293,41.891
+1,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,310.395,42.833
+1,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,314.012,42.833
+1,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,311.622,42.833
+1,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,310.772,42.834
+1,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,309.458,41.853
+1,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,304.848,41.853
+1,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,397.224,41.854
+1,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,9.949,21.794
+1,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,10.408,21.794
+1,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,9.114,21.794
+1,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,9.848,21.794
+1,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,9.238,25.505
+1,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,11.590,27.777
+1,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,8.513,21.553
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,10.226,26.660
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,11.681,26.433
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,12.906,27.540
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,10.431,24.418
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,16.433,26.773
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,12.478,27.851
+1,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,11.229,23.792
+1,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,11.876,26.933
+1,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,12.230,26.379
+1,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,13.685,27.633
+1,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,11.805,24.455
+1,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,13.338,25.816
+1,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,13.322,27.241
+1,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,11.289,23.788
+1,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,10.657,24.416
+1,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,8.988,24.417
+1,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,10.453,24.417
+1,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,16.605,24.417
+1,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,10.769,23.750
+1,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,10.479,23.750
+1,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,8.827,23.751
+1,start and stop,-,0,0.601,0.073
+1,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,20.964,26.375
+1,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,20.342,26.375
+1,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,19.669,26.375
+1,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,20.756,26.375
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,309.238,41.341
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,28.033,24.077
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,457.758,50.547
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,585.096,59.919
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,21.658,23.688
+2,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,589.144,59.241
+2,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,525.494,55.550
+2,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,606.510,60.389
+2,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,295.389,42.871
+2,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,510.202,54.909
+2,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,597.636,59.998
+2,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,298.717,41.891
+2,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,298.663,42.833
+2,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,299.248,42.833
+2,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,301.584,42.833
+2,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,299.968,42.834
+2,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,297.297,41.853
+2,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,304.077,41.853
+2,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,304.592,41.854
+2,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,9.392,21.794
+2,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,7.891,21.794
+2,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,9.010,21.794
+2,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,8.905,21.794
+2,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,10.918,25.505
+2,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,12.509,27.777
+2,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,9.459,21.553
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,10.755,26.660
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,11.978,26.433
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,13.225,27.540
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,10.143,24.418
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,11.850,26.773
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,12.781,27.851
+2,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,8.984,23.792
+2,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,10.894,26.933
+2,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,10.744,26.379
+2,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,12.431,27.633
+2,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,11.099,24.455
+2,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,10.916,25.816
+2,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,9.759,27.241
+2,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,11.225,23.788
+2,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,8.907,24.416
+2,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,9.843,24.417
+2,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,9.375,24.417
+2,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,15.213,24.417
+2,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,10.840,23.750
+2,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,10.934,23.750
+2,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,8.256,23.751
+2,start and stop,-,0,0.524,0.073
+2,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,20.316,26.375
+2,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,20.025,26.375
+2,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,20.681,26.375
+2,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,21.070,26.375
+2,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,454.437,51.439
+2,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,595.996,60.581
+2,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,22.454,25.506
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,22.127,24.159
+2,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,24.698,24.144
+3,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,583.208,59.241
+3,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,518.901,55.550
+3,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,586.811,60.389
+3,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,310.086,42.871
+3,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,513.799,54.909
+3,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,584.503,59.998
+3,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,303.562,41.891
+3,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,305.888,42.833
+3,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,302.161,42.833
+3,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,304.107,42.833
+3,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,299.144,42.834
+3,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,311.706,41.853
+3,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,300.201,41.853
+3,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,295.326,41.854
+3,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,8.934,21.794
+3,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,7.387,21.794
+3,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,9.510,21.794
+3,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,8.561,21.794
+3,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,11.564,25.505
+3,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,11.501,27.777
+3,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,9.198,21.553
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,11.923,26.660
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,12.740,26.433
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,13.283,27.540
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,9.658,24.418
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,11.691,26.773
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,12.574,27.851
+3,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,10.945,23.792
+3,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,11.715,26.933
+3,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,12.214,26.379
+3,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,13.731,27.633
+3,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,12.009,24.455
+3,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,12.603,25.816
+3,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,12.884,27.241
+3,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,11.897,23.788
+3,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,10.910,24.416
+3,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,14.684,24.417
+3,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,10.915,24.417
+3,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,11.028,24.417
+3,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,9.281,23.750
+3,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,10.688,23.750
+3,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,9.513,23.751
+3,start and stop,-,0,0.739,0.073
+3,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,21.716,26.375
+3,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,21.054,26.375
+3,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,21.321,26.375
+3,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,20.123,26.375
+3,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,450.478,51.439
+3,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,596.359,60.581
+3,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,20.340,25.506
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,23.073,24.159
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,22.755,24.144
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,304.653,41.341
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,23.728,24.077
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,449.255,50.547
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,599.232,59.919
+3,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,22.107,23.688
+4,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,599.740,59.998
+4,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,312.243,41.891
+4,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,312.465,42.833
+4,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,307.608,42.833
+4,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,334.121,42.833
+4,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,311.970,42.834
+4,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,308.113,41.853
+4,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,296.017,41.853
+4,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,305.469,41.854
+4,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,9.415,21.794
+4,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,9.639,21.794
+4,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,9.509,21.794
+4,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,8.588,21.794
+4,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,11.756,25.505
+4,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,14.418,27.777
+4,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,9.066,21.553
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,10.210,26.660
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,11.249,26.433
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,12.910,27.540
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,13.105,24.418
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,13.934,26.773
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,12.489,27.851
+4,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,10.460,23.792
+4,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,12.230,26.933
+4,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,10.781,26.379
+4,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,11.468,27.633
+4,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,11.468,24.455
+4,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,10.256,25.816
+4,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,10.038,27.241
+4,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,10.849,23.788
+4,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,11.095,24.416
+4,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,11.087,24.417
+4,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,10.603,24.417
+4,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,12.048,24.417
+4,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,10.542,23.750
+4,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,11.339,23.750
+4,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,11.019,23.751
+4,start and stop,-,0,0.586,0.073
+4,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,19.776,26.375
+4,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,21.213,26.375
+4,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,21.142,26.375
+4,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,17.826,26.375
+4,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,446.467,51.439
+4,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,593.143,60.581
+4,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,18.933,25.506
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,21.263,24.159
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,23.771,24.144
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,299.815,41.341
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,24.069,24.077
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,457.027,50.547
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,592.788,59.919
+4,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,23.666,23.688
+4,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,562.212,59.241
+4,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,539.494,55.550
+4,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,578.087,60.389
+4,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,305.515,42.871
+4,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,526.241,54.909
+5,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,303.426,42.834
+5,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,302.995,41.853
+5,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,301.848,41.853
+5,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,300.713,41.854
+5,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,10.219,21.794
+5,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,9.778,21.794
+5,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,9.003,21.794
+5,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,9.925,21.794
+5,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,11.422,25.505
+5,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,12.356,27.777
+5,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,12.428,21.553
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,12.386,26.660
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,15.525,26.433
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,12.971,27.540
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,11.858,24.418
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,11.482,26.773
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,13.161,27.851
+5,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,9.884,23.792
+5,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,10.854,26.933
+5,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,11.836,26.379
+5,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,12.959,27.633
+5,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,11.442,24.455
+5,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,11.535,25.816
+5,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,12.301,27.241
+5,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,10.583,23.788
+5,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,10.044,24.416
+5,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,9.087,24.417
+5,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,11.207,24.417
+5,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,11.045,24.417
+5,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,10.881,23.750
+5,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,9.926,23.750
+5,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,9.569,23.751
+5,start and stop,-,0,0.672,0.073
+5,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,20.551,26.375
+5,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,20.422,26.375
+5,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,21.411,26.375
+5,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,21.521,26.375
+5,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,476.954,51.439
+5,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,621.154,60.581
+5,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,20.296,25.506
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,23.215,24.159
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,23.440,24.144
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,307.237,41.341
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,23.240,24.077
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,460.937,50.547
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,600.368,59.919
+5,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,21.818,23.688
+5,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,592.672,59.241
+5,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,527.265,55.550
+5,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,602.344,60.389
+5,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,317.760,42.871
+5,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,636.899,54.909
+5,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,692.710,59.998
+5,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,309.512,41.891
+5,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,307.752,42.833
+5,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,298.772,42.833
+5,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,316.063,42.833
+6,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,13.825,21.794
+6,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,10.770,21.794
+6,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,8.406,21.794
+6,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,11.191,25.505
+6,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,12.679,27.777
+6,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,9.873,21.553
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,12.704,26.660
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,10.819,26.433
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,12.709,27.540
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,10.721,24.418
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,12.208,26.773
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,12.855,27.851
+6,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,11.796,23.792
+6,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,11.942,26.933
+6,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,12.067,26.379
+6,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,15.849,27.633
+6,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,12.595,24.455
+6,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,12.151,25.816
+6,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,12.467,27.241
+6,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,11.507,23.788
+6,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,12.562,24.416
+6,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,10.374,24.417
+6,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,9.878,24.417
+6,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,12.577,24.417
+6,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,10.333,23.750
+6,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,10.159,23.750
+6,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,8.734,23.751
+6,start and stop,-,0,0.492,0.073
+6,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,19.376,26.375
+6,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,19.980,26.375
+6,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,21.797,26.375
+6,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,21.749,26.375
+6,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,468.580,51.439
+6,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,615.312,60.581
+6,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,21.730,25.506
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,23.712,24.159
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,24.703,24.144
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,301.030,41.341
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,28.171,24.077
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,477.972,50.547
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,609.147,59.919
+6,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,38.247,23.688
+6,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,603.224,59.241
+6,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,550.362,55.550
+6,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,635.241,60.389
+6,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,474.622,42.871
+6,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,530.572,54.909
+6,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,614.837,59.998
+6,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,316.585,41.891
+6,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,309.471,42.833
+6,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,337.429,42.833
+6,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,311.217,42.833
+6,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,313.364,42.834
+6,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,305.952,41.853
+6,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,302.760,41.853
+6,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,321.442,41.854
+6,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,9.672,21.794
+7,"first keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,9.073,21.553
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,13.512,26.660
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,11.772,26.433
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,14.236,27.540
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,12.900,24.418
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,10.185,26.773
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,13.755,27.851
+7,"first keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,12.156,23.792
+7,first keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,12.194,26.933
+7,first keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,11.698,26.379
+7,first keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,21.932,27.633
+7,first keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,13.829,24.455
+7,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,13.735,25.816
+7,first keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,11.567,27.241
+7,first keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,10.967,23.788
+7,"first keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,9.526,24.416
+7,"first keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,8.694,24.417
+7,"first keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,10.407,24.417
+7,"first keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,10.225,24.417
+7,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,9.416,23.750
+7,"first keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,10.863,23.750
+7,"first keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,10.292,23.751
+7,start and stop,-,0,0.679,0.073
+7,"last keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,20.336,26.375
+7,"last keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,22.454,26.375
+7,"last keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,23.403,26.375
+7,"last keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,21.605,26.375
+7,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,492.493,51.439
+7,"last keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,658.635,60.581
+7,"last keys drawn: one number, then forks that ask it twice","budget 16384, CA29I, nobody gives up",1,21.482,25.506
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 256, nobody gives up",1,23.458,24.159
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, nobody gives up",1,22.416,24.144
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, the oldest are given up",1,313.972,41.341
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, nobody gives up",1,21.963,24.077
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, nobody gives up",1,488.097,50.547
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 2048, CA29I, the oldest give up",1,596.969,59.919
+7,"last keys drawn: one number, then forks that ask one of their own twice","budget 16384, CA29I, nobody gives up",1,26.355,23.688
+7,last keys drawn: cold forks that ask the same twice,"budget 256, nobody gives up",1,596.155,59.241
+7,last keys drawn: cold forks that ask the same twice,"budget 2048, nobody gives up",1,536.489,55.550
+7,last keys drawn: cold forks that ask the same twice,"budget 2048, the oldest are given up",1,664.412,60.389
+7,last keys drawn: cold forks that ask the same twice,"budget 16384, nobody gives up",1,316.249,42.871
+7,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, nobody gives up",1,534.821,54.909
+7,last keys drawn: cold forks that ask the same twice,"budget 2048, CA29I, the oldest give up",1,664.129,59.998
+7,last keys drawn: cold forks that ask the same twice,"budget 16384, CA29I, nobody gives up",1,320.626,41.891
+7,"last keys drawn: a fork, two numbers, release","budget 256, nobody gives up",1,312.832,42.833
+7,"last keys drawn: a fork, two numbers, release","budget 2048, nobody gives up",1,311.925,42.833
+7,"last keys drawn: a fork, two numbers, release","budget 2048, the oldest are given up",1,395.823,42.833
+7,"last keys drawn: a fork, two numbers, release","budget 16384, nobody gives up",1,319.218,42.834
+7,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, nobody gives up",1,311.795,41.853
+7,"last keys drawn: a fork, two numbers, release","budget 2048, CA29I, the oldest give up",1,306.156,41.853
+7,"last keys drawn: a fork, two numbers, release","budget 16384, CA29I, nobody gives up",1,305.693,41.854
+7,"first keys drawn: one number, then forks that ask it twice","budget 256, nobody gives up",1,9.996,21.794
+7,"first keys drawn: one number, then forks that ask it twice","budget 2048, nobody gives up",1,8.417,21.794
+7,"first keys drawn: one number, then forks that ask it twice","budget 2048, the oldest are given up",1,9.168,21.794
+7,"first keys drawn: one number, then forks that ask it twice","budget 16384, nobody gives up",1,10.383,21.794
+7,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, nobody gives up",1,11.115,25.505
+7,"first keys drawn: one number, then forks that ask it twice","budget 2048, CA29I, the oldest give up",1,13.156,27.777
