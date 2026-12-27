@@ -20,7 +20,7 @@ The limit is named as it is: recursion depth, heartbeats or memory. Lean's own l
 | stops | yes | refused, with the reason | the same |
 | stops | no, or the reading stops | **the check stopped, undecided** | a bare limit error |
 
-**The third row isn't in the approved text.** It comes from the review's rule that a failed reading doesn't show that the check stopped. The kernel has decided there, and only the explanation is lost. Tim is asked about these words. Without them the bare error stays.
+**The third row isn't in the approved text.** It comes from the review's rule that a failed reading doesn't show that the check stopped. The kernel has decided there, and only the explanation is lost. Tim approved these words too, on 27 December 2026.
 
 **The fourth row rests on what it rested on since step M107A.** The reason is read by reduction from a term that is proved equal to the check, and only wrong evidence has a reason (`M19Cert.refusalAny?_none`). The reduction itself is Lean's `Meta`, not the kernel. The review also allows an independent kernel proof of the
 reason to settle a stopped check. That is stronger, and it isn't done here: it would bring the harness of M116 into the command. Step M132 measured it at about 5% more for the refusals concerned.
