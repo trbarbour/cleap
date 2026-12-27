@@ -1,0 +1,19 @@
+processors 4, load before 1.57
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+names, engine | time | allocated | live
+16 free names, 8 selected, k | 14.03 (13.89 to 14.49) | 40150800 | 74592
+16 free names, 8 selected, b | 66.22 (63.80 to 69.45) | 165068560 | 73200
+16 free names, all selected, k | 4.65 (4.21 to 5.76) | 695112 | 53576
+16 free names, all selected, b | 71.69 (68.60 to 75.49) | 165433856 | 75352
+16 free names, none selected, k | 191.46 (189.18 to 207.43) | 1019873872 | 72152
+16 free names, none selected, b | 16.17 (15.65 to 16.96) | 97122832 | 44816
+16 names, opposite in pairs, 4 selected, k | 5.06 (4.79 to 6.97) | 1609328 | 53576
+16 names, opposite in pairs, 4 selected, b | 5.01 (4.73 to 6.96) | 1415008 | 53576
+64 free names, 32 selected, n | 6.74 (6.49 to 6.88) | 4773048 | 53576
+64 free names, 32 selected, e | 6.77 (6.59 to 9.84) | 5243152 | 53576
+128 free names, 64 selected, n | 11.35 (10.99 to 12.72) | 18212064 | 487616
+128 free names, 64 selected, e | 10.88 (10.25 to 11.58) | 19975224 | 190784
+256 free names, 128 selected, n | 39.34 (37.59 to 46.70) | 71426400 | 1730792
+256 free names, 128 selected, e | 36.86 (35.98 to 39.67) | 78232296 | 1747760
+nothing, - | 4.13 (3.98 to 4.32) | 73952 | 53576

@@ -1,0 +1,28 @@
+compared: 5000 requests: both exponents, the extensions of the tuple in their order, whether a row shows it, how many do, and that every satisfying row comes back
+  the conditions contradict each other: 1512
+  a row shows the tuple: 2976
+  none does: 512
+  a name selected twice: 1659
+  nothing selected: 1484
+  with a condition that two names differ: 2584
+  hidden names, and a row shows the tuple: 1812
+noticed: signs forgotten, other extensions at 1071 requests
+refused: 5 malformed requests
+what one request enters: names of an extension (CA27E.Extend.extension), coordinates rewritten (CA24K.Classes.older), asked about the newest name (its mentions) and turned
+(CA24K.Image.turned); rows of a part of the names made from the store (CA13H.Enumerate.extend), and coordinates of rows read (CA21J.Tuples.picked).
+k: all extensions of the tuple. b: all rows of the store, compared with the tuple. n: the two exponents. e: one extension
+names, engine | extension | older | mentions | turned | extend | picked
+16 free names, 8 selected, k | 4096 | 30840 | 27756 | 3072 | 0 | 0
+16 free names, 8 selected, b | 0 | 0 | 0 | 0 | 65535 | 130560
+16 free names, all selected, k | 16 | 240 | 272 | 56 | 0 | 0
+16 free names, all selected, b | 0 | 0 | 0 | 0 | 65535 | 131070
+16 free names, none selected, k | 1048576 | 0 | 1048592 | 0 | 0 | 0
+16 free names, none selected, b | 0 | 0 | 0 | 0 | 65535 | 0
+16 names, opposite in pairs, 4 selected, k | 256 | 1020 | 510 | 64 | 0 | 0
+16 names, opposite in pairs, 4 selected, b | 0 | 0 | 0 | 0 | 765 | 480
+64 free names, 32 selected, n | 0 | 4032 | 3168 | 0 | 0 | 0
+64 free names, 32 selected, e | 64 | 4032 | 3168 | 240 | 0 | 0
+128 free names, 64 selected, n | 0 | 16256 | 12480 | 0 | 0 | 0
+128 free names, 64 selected, e | 128 | 16256 | 12480 | 992 | 0 | 0
+256 free names, 128 selected, n | 0 | 65280 | 49536 | 0 | 0 | 0
+256 free names, 128 selected, e | 256 | 65280 | 49536 | 4032 | 0 | 0
