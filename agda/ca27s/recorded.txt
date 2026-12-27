@@ -1,0 +1,25 @@
+compared: 133218 requests with 852372 grants, for 10300 small lines and 6 larger ones by sessions, and for 1197 lines of coins 2 and 3 by the generated searches too
+  of the small lines 4420 are empty, 4272 have one solution and 479 have a tie; 2060 have equal coins
+  of the lines of 2 and 3 252 are empty, 666 have one solution and 60 have a tie; 0 have equal coins
+  a faulty rule, the runs of the opening kept for all grants: wrong for 2070 of 20600 small requests, and for 338 of 2394 with coins 2 and 3
+  a faulty rule, new rows always behind: wrong for 1121 of 20600 small requests, and for 0 of 2394 with coins 2 and 3
+  a faulty rule, new rows always behind, the second coin first: wrong for 1130 of 20600 small requests, and for 347 of 2394 with coins 2 and 3
+  a faulty rule, new rows always at one of the two ends: wrong for 100 of 20600 small requests, and for 0 of 2394 with coins 2 and 3
+entered: tests for the step / tests for the first solution / splits / points made
+coins; target; bounds | grants | rows at the end | session | session, the second coin first | session, numbers only | line prepared again for each grant
+2, 3; 1200; 600, 400 | 1 | 20 | 2 / 1 / 2 / 24 | 2 / 1 / 2 / 24 | 2 / 1 / 2 / 4 | 4 / 2 / 2 / 4
+2, 3; 1200; 600, 400 | 3 | 60 | 2 / 1 / 4 / 68 | 2 / 1 / 4 / 68 | 2 / 1 / 4 / 8 | 8 / 4 / 4 / 8
+2, 3; 1200; 600, 400 | 10 | 201 | 2 / 1 / 11 / 223 | 2 / 1 / 11 / 223 | 2 / 1 / 11 / 22 | 22 / 11 / 11 / 22
+2, 3; 1200; 600, 400 | 100 | 201 | 2 / 1 / 101 / 403 | 2 / 1 / 101 / 403 | 2 / 1 / 101 / 202 | 202 / 101 / 101 / 202
+3, 2; 1200; 400, 600 | 1 | 20 | 1 / 1 / 2 / 24 | 1 / 1 / 2 / 24 | 1 / 1 / 2 / 4 | 2 / 2 / 2 / 4
+3, 2; 1200; 400, 600 | 3 | 60 | 1 / 1 / 4 / 68 | 1 / 1 / 4 / 68 | 1 / 1 / 4 / 8 | 4 / 4 / 4 / 8
+3, 2; 1200; 400, 600 | 10 | 201 | 1 / 1 / 11 / 223 | 1 / 1 / 11 / 223 | 1 / 1 / 11 / 22 | 11 / 11 / 11 / 22
+3, 2; 1200; 400, 600 | 100 | 201 | 1 / 1 / 101 / 403 | 1 / 1 / 101 / 403 | 1 / 1 / 101 / 202 | 101 / 101 / 101 / 202
+1, 1; 500; 500, 500 | 1 | 501 | 0 / 1 / 2 / 505 | 0 / 1 / 2 / 505 | 0 / 1 / 2 / 4 | 0 / 2 / 2 / 4
+1, 1; 500; 500, 500 | 3 | 501 | 0 / 1 / 4 / 509 | 0 / 1 / 4 / 509 | 0 / 1 / 4 / 8 | 0 / 4 / 4 / 8
+1, 1; 500; 500, 500 | 10 | 501 | 0 / 1 / 11 / 523 | 0 / 1 / 11 / 523 | 0 / 1 / 11 / 22 | 0 / 11 / 11 / 22
+1, 1; 500; 500, 500 | 100 | 501 | 0 / 1 / 101 / 703 | 0 / 1 / 101 / 703 | 0 / 1 / 101 / 202 | 0 / 101 / 101 / 202
+101, 103; 90000; 800, 900 | 1 | 8 | 102 / 69 / 2 / 12 | 102 / 69 / 2 / 12 | 102 / 69 / 2 / 4 | 204 / 138 / 2 / 4
+101, 103; 90000; 800, 900 | 3 | 8 | 102 / 69 / 4 / 16 | 102 / 69 / 4 / 16 | 102 / 69 / 4 / 8 | 408 / 276 / 4 / 8
+101, 103; 90000; 800, 900 | 10 | 8 | 102 / 69 / 11 / 30 | 102 / 69 / 11 / 30 | 102 / 69 / 11 / 22 | 1122 / 759 / 11 / 22
+101, 103; 90000; 800, 900 | 100 | 8 | 102 / 69 / 101 / 210 | 102 / 69 / 101 / 210 | 102 / 69 / 101 / 202 | 10302 / 6969 / 101 / 202
