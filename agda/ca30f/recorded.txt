@@ -1,0 +1,89 @@
+compared: 8197 triples of blocks: the seven numbers, the union, how many of the seven are solved, and the triple alone
+  7 solved by CA29E, 7 here: 28
+  7 solved by CA29E, 6 here: 711
+  7 solved by CA29E, 5 here: 2514
+  6 solved by CA29E, 6 here: 453
+  6 solved by CA29E, 5 here: 38
+  4 solved by CA29E, 4 here: 3310
+  3 solved by CA29E, 3 here: 1143
+noticed: blocks of the same size taken for the same, in 159 triples
+refused: 8 malformed requests
+what one request does. u solves all seven, v skips the empty ones (CA29E), n skips what follows from containment as well.
+Only the triple: t solves it at once, c solves the pair of the first two and the first block before. solves: blocks and joint blocks counted; names and conditions: of what is
+solved in all; tell and meet: conditions told to CA13H's store, and its steps along names; classes: steps of CA24K's count
+request | engine | solves | names | conditions | tell | meet | classes
+8 names, the first lies in the second | u | 7 | 96 | 56 | 56 | 416 | 103
+8 names, the first lies in the second | v | 7 | 96 | 56 | 56 | 416 | 103
+8 names, the first lies in the second | n | 6 | 72 | 36 | 36 | 201 | 78
+8 names, the first lies in the second | t | 1 | 24 | 20 | 20 | 215 | 25
+8 names, the first lies in the second | c | 3 | 40 | 24 | 24 | 141 | 43
+8 names, the first is the middle of a chain | u | 7 | 96 | 52 | 52 | 372 | 103
+8 names, the first is the middle of a chain | v | 7 | 96 | 52 | 52 | 372 | 103
+8 names, the first is the middle of a chain | n | 5 | 56 | 23 | 23 | 121 | 61
+8 names, the first is the middle of a chain | t | 1 | 24 | 19 | 19 | 196 | 25
+8 names, the first is the middle of a chain | c | 3 | 48 | 31 | 31 | 269 | 51
+8 names, the same image | u | 7 | 96 | 52 | 52 | 392 | 103
+8 names, the same image | v | 7 | 96 | 52 | 52 | 392 | 103
+8 names, the same image | n | 5 | 56 | 23 | 23 | 127 | 61
+8 names, the same image | t | 1 | 24 | 19 | 19 | 203 | 25
+8 names, the same image | c | 3 | 40 | 21 | 21 | 125 | 43
+8 names, same size, none in another | u | 7 | 96 | 52 | 52 | 365 | 78
+8 names, same size, none in another | v | 7 | 96 | 52 | 52 | 365 | 78
+8 names, same size, none in another | n | 7 | 96 | 52 | 52 | 365 | 78
+8 names, same size, none in another | t | 1 | 24 | 19 | 19 | 196 | 0
+8 names, same size, none in another | c | 3 | 48 | 30 | 30 | 252 | 26
+8 names, the first block is empty | u | 7 | 96 | 56 | 52 | 370 | 35
+8 names, the first block is empty | v | 4 | 40 | 14 | 14 | 68 | 35
+8 names, the first block is empty | n | 4 | 40 | 14 | 14 | 68 | 35
+8 names, the first block is empty | t | 1 | 24 | 20 | 18 | 178 | 0
+8 names, the first block is empty | c | 1 | 16 | 11 | 10 | 62 | 0
+32 names, the first lies in the second | u | 7 | 384 | 176 | 176 | 4268 | 391
+32 names, the first lies in the second | v | 7 | 384 | 176 | 176 | 4268 | 391
+32 names, the first lies in the second | n | 6 | 288 | 108 | 108 | 1893 | 294
+32 names, the first lies in the second | t | 1 | 96 | 68 | 68 | 2375 | 97
+32 names, the first lies in the second | c | 3 | 160 | 72 | 72 | 1293 | 163
+32 names, the first is the middle of a chain | u | 7 | 384 | 172 | 172 | 4128 | 391
+32 names, the first is the middle of a chain | v | 7 | 384 | 172 | 172 | 4128 | 391
+32 names, the first is the middle of a chain | n | 5 | 224 | 71 | 71 | 1225 | 229
+32 names, the first is the middle of a chain | t | 1 | 96 | 67 | 67 | 2308 | 97
+32 names, the first is the middle of a chain | c | 3 | 192 | 103 | 103 | 2969 | 195
+32 names, the same image | u | 7 | 384 | 172 | 172 | 4220 | 391
+32 names, the same image | v | 7 | 384 | 172 | 172 | 4220 | 391
+32 names, the same image | n | 5 | 224 | 71 | 71 | 1255 | 229
+32 names, the same image | t | 1 | 96 | 67 | 67 | 2339 | 97
+32 names, the same image | c | 3 | 160 | 69 | 69 | 1253 | 163
+32 names, same size, none in another | u | 7 | 384 | 172 | 172 | 4097 | 294
+32 names, same size, none in another | v | 7 | 384 | 172 | 172 | 4097 | 294
+32 names, same size, none in another | n | 7 | 384 | 172 | 172 | 4097 | 294
+32 names, same size, none in another | t | 1 | 96 | 67 | 67 | 2308 | 0
+32 names, same size, none in another | c | 3 | 192 | 102 | 102 | 2904 | 98
+32 names, the first block is empty | u | 7 | 384 | 176 | 172 | 4126 | 131
+32 names, the first block is empty | v | 4 | 160 | 38 | 38 | 632 | 131
+32 names, the first block is empty | n | 4 | 160 | 38 | 38 | 632 | 131
+32 names, the first block is empty | t | 1 | 96 | 68 | 66 | 2242 | 0
+32 names, the first block is empty | c | 1 | 64 | 35 | 34 | 626 | 0
+64 names, the first lies in the second | u | 7 | 768 | 336 | 336 | 15676 | 775
+64 names, the first lies in the second | v | 7 | 768 | 336 | 336 | 15676 | 775
+64 names, the first lies in the second | n | 6 | 576 | 204 | 204 | 6837 | 582
+64 names, the first lies in the second | t | 1 | 192 | 132 | 132 | 8839 | 193
+64 names, the first lies in the second | c | 3 | 320 | 136 | 136 | 4621 | 323
+64 names, the first is the middle of a chain | u | 7 | 768 | 332 | 332 | 15408 | 775
+64 names, the first is the middle of a chain | v | 7 | 768 | 332 | 332 | 15408 | 775
+64 names, the first is the middle of a chain | n | 5 | 448 | 135 | 135 | 4489 | 453
+64 names, the first is the middle of a chain | t | 1 | 192 | 131 | 131 | 8708 | 193
+64 names, the first is the middle of a chain | c | 3 | 384 | 199 | 199 | 11049 | 387
+64 names, the same image | u | 7 | 768 | 332 | 332 | 15596 | 775
+64 names, the same image | v | 7 | 768 | 332 | 332 | 15596 | 775
+64 names, the same image | n | 5 | 448 | 135 | 135 | 4551 | 453
+64 names, the same image | t | 1 | 192 | 131 | 131 | 8771 | 193
+64 names, the same image | c | 3 | 320 | 133 | 133 | 4549 | 323
+64 names, same size, none in another | u | 7 | 768 | 332 | 332 | 15345 | 582
+64 names, same size, none in another | v | 7 | 768 | 332 | 332 | 15345 | 582
+64 names, same size, none in another | n | 7 | 768 | 332 | 332 | 15345 | 582
+64 names, same size, none in another | t | 1 | 192 | 131 | 131 | 8708 | 0
+64 names, same size, none in another | c | 3 | 384 | 198 | 198 | 10920 | 194
+64 names, the first block is empty | u | 7 | 768 | 336 | 332 | 15406 | 259
+64 names, the first block is empty | v | 4 | 320 | 70 | 70 | 2280 | 259
+64 names, the first block is empty | n | 4 | 320 | 70 | 70 | 2280 | 259
+64 names, the first block is empty | t | 1 | 192 | 132 | 130 | 8578 | 0
+64 names, the first block is empty | c | 1 | 128 | 67 | 66 | 2274 | 0
