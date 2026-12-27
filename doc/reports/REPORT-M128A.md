@@ -40,6 +40,8 @@ of `check = true`, it means that the check gives `false`. Any other answer of th
 
 **The heartbeat count.** The kernel compares its limit with the count of the thread and never starts it again. `addDecl` starts it for a theorem by accident. `countAnew` does that on purpose. The test makes eight checks in a row under a limit that suffices for one: without it one passes, with it all eight.
 
+**M128's experiment** uses the command's types and check now, so nothing is defined twice. Its comparison with the old route has that route as `M128Typed.byLean`. With the check as it is now, `scripts/m128/run.sh` still finds no difference in 112 checks, and the check takes 0.96 of the old route's time at the median. The slower figures in REPORT-M128 are those of the version with a task for each check.
+
 ## 3. What the command does and costs, before and after
 
 `scripts/m128a/run.sh`: 53 requests to the public command, the theorem's installation included. They are the 46 of step M116, four with a computed public number, two with a small heartbeat limit, and a retry at a larger depth. "Before" is the command of the base.
@@ -77,4 +79,4 @@ The accepted requests add the same constants, with the same types, proofs and ax
 
 ## 5. Checks
 
-All exit 0: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py` and `mypy --strict scripts/m128a/compare.py`. `scripts/m128a/run.sh` exits with 1 in the counted run because of the request above, and with 0 in its three repeats. Left to CI: `scripts/test-checks.sh`.
+With main bb8bc9c9 merged, all exit 0: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py` and `mypy --strict scripts/m128a/compare.py`. The runs of section 3 were made on the base. `scripts/m128a/run.sh` exits with 1 in the counted run because of the request above, and with 0 in its three repeats. Left to CI: `scripts/test-checks.sh`.

@@ -3,12 +3,13 @@ import Cleap.Bridge.M98Client
 import Cleap.Bridge.E8Rollback
 
 /-!
-Step M128: 112 checks by `M19Confirm.checked` and by the adapter. PROTOCOL.md says what is claimed. A line for each check, separated by tabs, then the summary. It fails if the claim does.
+Step M128: 112 checks by the command's route until step M128A (`byLean`) and by the adapter. PROTOCOL.md says what is claimed. A line for each check, separated by tabs, then the summary. It fails if the claim does.
 -/
 open Lean Meta Elab Command
 open Cleap.Bridge.M98Client Cleap.Bridge.NegTable Cleap.Bridge.M19Cert
 open Cleap.Bridge.M23Round (Derivation)
-open Cleap.Bridge.M128Typed
+open Cleap.Bridge.M128Typed Cleap.Bridge.M128Verdict
+open Cleap.Bridge.M19Confirm (checked)
 
 namespace Cleap.M128Runs
 
@@ -34,7 +35,7 @@ def once (ans : TermElabM Term) (c : Int) (opts : Options → Options) (typed : 
       let start ← IO.monoNanosNow
       -- The command's route throws at every failure. The adapter must answer all of these requests.
       let thrown? ← IO.mkRef false
-      let v ← tryCatchRuntimeEx (if typed then checked r w else .accepted <$> Cleap.Bridge.M19Confirm.checked r w) fun e => do
+      let v ← tryCatchRuntimeEx (if typed then checked r w else .accepted <$> byLean r w) fun e => do
         thrown?.set true
         return .rejected e
       let us := ((← IO.monoNanosNow) - start) / 1000
