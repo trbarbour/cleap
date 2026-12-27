@@ -86,6 +86,8 @@ report a constant as refused only because the ones before it used up the limit. 
 | --- | --: | --: | --: |
 | The claim failed | **14 of 112** | 0 of 112 | 0 of 112 |
 
+The run also fails if the adapter throws where it should answer. Until Codex's review of PR 1080 it counted a thrown error as a rejection. The run after that gave the same numbers.
+
 The adapter's answers in the later runs: 15 accepted, 71 rejected, 12 stopped at the depth, 14 at the heartbeats. **For 26 of 97 failed checks the command's `catch` couldn't know that nothing was decided.**
 
 Time of the check, compiled, the adapter against `checked`, from the two later runs:

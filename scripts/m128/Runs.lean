@@ -19,7 +19,7 @@ def lines (c : Int) : Derivation :=
 /-- Runs `x` on a copy of the state, which is dropped. -/
 def scratch {α : Type} (x : CommandElabM α) : CommandElabM α := fun c s => do x c (← ST.mkRef (← s.get))
 
-/-- One check: how it ended (the constructor, for the adapter), the text of the exception if there is one, the microseconds, and what the environment has afterwards. -/
+/-- One check: how it ended (the constructor, for the adapter, or that it threw), the text of the exception if there is one, the microseconds, and what the environment has afterwards. -/
 structure Seen where
   how : String
   text : String := ""
@@ -32,7 +32,11 @@ def once (ans : TermElabM Term) (c : Int) (opts : Options → Options) (typed : 
     let w ← mkAppM ``Evidence.guards #[← mkAppM ``lines #[toExpr c]]
     withOptions (fun o => Elab.async.set (opts o) false) do
       let start ← IO.monoNanosNow
-      let v ← tryCatchRuntimeEx (if typed then checked r w else .accepted <$> Cleap.Bridge.M19Confirm.checked r w) fun e => return .rejected e
+      -- The command's route throws at every failure. The adapter must answer all of these requests.
+      let thrown? ← IO.mkRef false
+      let v ← tryCatchRuntimeEx (if typed then checked r w else .accepted <$> Cleap.Bridge.M19Confirm.checked r w) fun e => do
+        thrown?.set true
+        return .rejected e
       let us := ((← IO.monoNanosNow) - start) / 1000
       match v with
       | .accepted p =>
@@ -40,7 +44,7 @@ def once (ans : TermElabM Term) (c : Int) (opts : Options → Options) (typed : 
         let some c := env.find? p.constName! | throwError "no theorem"
         let some k := env.toKernelEnv.find? p.constName! | throwError "no theorem in the kernel"
         return { how := "accepted", us, after := s!"{c.name} {c.isTheorem} {k.isTheorem} {c.type.hash} {(Cleap.Meta.valueOrProof? c).elim 0 (·.hash)}" }
-      | .rejected e => return { how := "rejected", us, text := ← e.toMessageData.toString }
+      | .rejected e => return { how := if ← thrown?.get then "threw" else "rejected", us, text := ← e.toMessageData.toString }
       | .stopped l e => return { how := l.text, us, text := ← e.toMessageData.toString }
   let e ← Cleap.Bridge.E8Rollback.exported
   return { s with after := if s.how == "accepted" then s!"{s.after} {e.decls.size} {e.entries.toList.map (·.2)}" else "" }
@@ -68,7 +72,7 @@ def median (xs : List Nat) : Nat := (xs.mergeSort (· ≤ ·))[xs.length / 2]!
             pure (← once ans c opts false, new)
           first := !first
           -- The names of auxiliary theorems count up with what was elaborated before, so both routes have the same one.
-          let same := (old.how == "accepted") == (new.how == "accepted") && old.text == new.text && old.after == new.after
+          let same := new.how != "threw" && (old.how == "accepted") == (new.how == "accepted") && old.text == new.text && old.after == new.after
           unless same do bad := bad + 1
           ratios := new.us * 1000 / old.us :: ratios
           counts := match counts.lookup new.how with
