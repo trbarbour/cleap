@@ -10,9 +10,9 @@ ok      the files: an unknown one
 ok      moved: a directory at the end moves nothing
 ok      moved: one at the beginning moves all others
 ok      the schedule: the next starts when one ends
-ok      the log: a group that ends in silence ends when the next one starts
+ok      the log: a group ends when the next one starts, and the last ones at their last word or later
+ok      the log: of two silent groups either can have ended
 ok      the log: a later group that speaks first
-ok      the log: of two silent groups, the one silent for longer has ended
 ok      the log: a fifth group while four are at work
 ok      memory: one process, together, any order; the unknown one is counted
 ok      memory: the order matters

@@ -94,27 +94,47 @@ def schedule(order: Sequence[Group], seconds: Mapping[Group, float], workers: in
     return tuple(runs)
 
 
-def ends(order: Sequence[Group], first: Mapping[Group, float], last: Mapping[Group, float], finish: float, workers: int = WORKERS) -> tuple[Run, ...]:
-    """The groups' times from a log. It shows each group's first and last word, and a group's refusals come last and say
-    nothing. But when a group starts, one of the four before it has ended: of those that had said their last word, the one
-    silent for longest. Their sum is right in any case, for a worker never rests before the last group has started."""
-    starts = list(first[g] for g in order)
+@dataclass(frozen=True)
+class Heard:
+    """What a log says of a group: when it first and last named a module that it starts to check."""
+    group: Group
+    first: float
+    last: float
+
+
+@dataclass(frozen=True)
+class Reading:
+    """A log doesn't say when a group ends, and these are the two things that it leaves open.
+
+    When a group starts, one of the four before it has ended, and not one that names a module later. Often several are left:
+    it was the one silent for longest, or the one silent for the shortest time. And the last four groups end somewhere between
+    their last word (0) and the end of all groups (1)."""
+    longest_silent: bool
+    final: float
+
+
+MIDDLE: Final = Reading(True, 0.5)
+EXTREMES: Final = tuple(Reading(silent, final) for silent in (True, False) for final in (0.0, 1.0))
+
+
+def ends(heard: Sequence[Heard], finish: float, reading: Reading, workers: int = WORKERS) -> tuple[Run, ...]:
+    """The groups' times, by one reading of the log. `heard` is in the order in which the job took the groups."""
+    starts = [h.first for h in heard]
     for i in range(len(starts) - 2, -1, -1):        # a later group can speak first, but none starts before an earlier one
         starts[i] = min(starts[i], starts[i + 1])
-    begin, end, running = dict(zip(order, starts, strict=True)), dict[Group, float](), list[Group]()
-    for g in order:
+    last = {h.group: h.last for h in heard}
+    end, running = dict[Group, float](), list[Group]()
+    for h, start in zip(heard, starts, strict=True):
         if len(running) == workers:
-            silent = [r for r in running if last[r] <= begin[g]]
-            need(bool(silent), f"{g} starts while {workers} others are still at work")
-            over = min(silent, key=lambda r: last[r])
+            silent = [r for r in running if last[r] <= start]
+            need(bool(silent), f"{h.group} starts while {workers} others are still at work")
+            over = (min if reading.longest_silent else max)(silent, key=lambda r: last[r])
             running.remove(over)
-            end[over] = begin[g]
-        running.append(g)
+            end[over] = start
+        running.append(h.group)
     for r in running:
-        end[r] = last[r]
-    if running:
-        end[max(running, key=lambda r: last[r])] = finish
-    return tuple(Run(g, begin[g], end[g]) for g in order)
+        end[r] = last[r] + reading.final * (finish - last[r])
+    return tuple(Run(h.group, start, end[h.group]) for h, start in zip(heard, starts, strict=True))
 
 
 @dataclass(frozen=True)
@@ -223,8 +243,11 @@ class Record:
     part: str
     result: str
     seconds: float      # of the whole job
-    before: float       # until the first group: checkout, toolchain and sources
-    runs: tuple[Run, ...]
+    finish: float       # of the groups, counted from the first one's start as the times of `heard` are
+    heard: tuple[Heard, ...]
+
+    def runs(self, reading: Reading) -> tuple[Run, ...]:
+        return ends(self.heard, self.finish, reading)
 
 
 def rows(path: Path) -> list[dict[str, str]]:
@@ -233,10 +256,10 @@ def rows(path: Path) -> list[dict[str, str]]:
 
 
 def records() -> list[Record]:
-    times: dict[tuple[str, str], list[Run]] = {}
+    heard: dict[tuple[str, str], list[Heard]] = {}
     for r in rows(RECORDED / "groups.tsv"):
-        times.setdefault((r["run"], r["part"]), []).append(Run(Group(r["group"]), float(r["begin"]), float(r["end"])))
-    return [Record(r["run"], r["tested"], r["part"], r["result"], float(r["seconds"]), float(r["before"]), tuple(times.get((r["run"], r["part"]), ())))
+        heard.setdefault((r["run"], r["part"]), []).append(Heard(Group(r["group"]), float(r["first"]), float(r["last"])))
+    return [Record(r["run"], r["tested"], r["part"], r["result"], float(r["seconds"]), float(r["finish"]), tuple(heard.get((r["run"], r["part"]), ())))
             for r in rows(RECORDED / "jobs.tsv")]
 
 
@@ -259,17 +282,15 @@ def group_ids(revision: str) -> Mapping[Group, frozenset[tuple[str, str]]]:
     return {g: frozenset(s) for g, s in found.items()}
 
 
-def samples(jobs: Iterable[Record]) -> list[tuple[Group, float]]:
+def samples(jobs: Iterable[Record], reading: Reading) -> list[tuple[Group, float]]:
     """A group's times count only from jobs that succeeded, and where its files were those of BASE."""
     now = group_ids(BASE)
-    return [(r.group, r.end - r.begin) for j in jobs if j.result == "success" for r in j.runs if group_ids(j.tested).get(r.group) == now.get(r.group)]
+    return [(r.group, r.end - r.begin) for j in jobs if j.result == "success" for r in j.runs(reading) if group_ids(j.tested).get(r.group) == now.get(r.group)]
 
 
-def before(jobs: Iterable[Record]) -> float:
-    return statistics.median(j.before for j in jobs if j.result == "success")
-
-
-AFTER: Final = 3.0      # seconds from the last group to the end of the job, about
+def beside(jobs: Iterable[Record]) -> float:
+    """What a job needs beside its groups: checkout, toolchain, sources, and its own end."""
+    return statistics.median(j.seconds - j.finish for j in jobs if j.result == "success")
 
 
 def peaks() -> Mapping[Group, Peak]:
@@ -294,16 +315,16 @@ class Study:
     files: Mapping[Group, int]
     seconds: Seconds
     peaks: Mapping[Group, Peak]
-    before: float
+    beside: float
 
     def with_group(self, name: str, files: int, seconds: float, peak: Peak) -> Study:
         g = Group(name)
         need(g not in self.files, f"{g} exists")
-        return Study({**self.files, g: files}, {**self.seconds, g: seconds}, {**self.peaks, g: peak}, self.before)
+        return Study({**self.files, g: files}, {**self.seconds, g: seconds}, {**self.peaks, g: peak}, self.beside)
 
     def without(self, g: Group) -> Study:
         return Study({k: v for k, v in self.files.items() if k != g}, {k: v for k, v in self.seconds.items() if k != g},
-                     {k: v for k, v in self.peaks.items() if k != g}, self.before)
+                     {k: v for k, v in self.peaks.items() if k != g}, self.beside)
 
 
 @dataclass(frozen=True)
@@ -330,15 +351,15 @@ def outcome(study: Study, jobs: int) -> Outcome:
     dealing, order = deal(study.files, jobs), order_of(frozenset(study.files))
     need(sorted(order) == sorted(dealing), "the order lists other groups than the dealing")
     runs = [schedule([g for g in order if dealing[g] == j], study.seconds) for j in range(jobs)]
-    return Outcome(tuple(study.before + max((r.end for r in rs), default=0.0) + AFTER for rs in runs), sum(study.seconds.values()),
+    return Outcome(tuple(study.beside + max((r.end for r in rs), default=0.0) for rs in runs), sum(study.seconds.values()),
                    tuple(memory(rs, study.peaks) for rs in runs))
 
 
-def landed_study() -> Study:
+def landed_study(reading: Reading = MIDDLE) -> Study:
     jobs, files = records(), {g: len(ids) for g, ids in group_ids(BASE).items() if g != BESIDE}
-    seconds = medians(samples(jobs))
+    seconds = medians(samples(jobs, reading))
     need(set(seconds) == set(files), f"no time for {sorted(set(files) - set(seconds))}")
-    return Study(files, seconds, peaks(), before(jobs))
+    return Study(files, seconds, peaks(), beside(jobs))
 
 
 def places(study: Study) -> list[str]:
@@ -358,8 +379,8 @@ def compare() -> int:
     study = landed_study()
     known = sorted(p.mb for p in study.peaks.values() if isinstance(p, Known))
     typical, common = statistics.median(study.seconds.values()), round(statistics.median(study.files.values()))
-    print(f"The study at {BASE[:8]}: {len(study.files)} groups, {sum(study.files.values())} files; their times are medians of the recorded runs.")
-    print(f"Before the groups {study.before:.0f} s in each job; the groups' work {sum(study.seconds.values()):.0f} s; a typical group {typical:.0f} s, {common} files.")
+    print(f"The study at {BASE[:8]}: {len(study.files)} groups, {sum(study.files.values())} files; their times are medians of the recorded runs, by the middle reading of the logs.")
+    print(f"Beside the groups {study.beside:.0f} s in each job; the groups' work {sum(study.seconds.values()):.0f} s; a typical group {typical:.0f} s, {common} files.")
     print(f"Memory is known for {len(known)} groups, of the accepted files alone; it is unknown for {len(study.peaks) - len(known)}.\n")
 
     print("## As it is, seconds and MB")
@@ -367,6 +388,11 @@ def compare() -> int:
     print("jobs\teach job\tslowest\tall jobs together\tone process\ttogether in this order\tin any order")
     for k, o in now.items():
         print(f"{k}\t{' '.join(f'{s:.0f}' for s in o.seconds)}\t{o.slowest:.0f}\t{o.runner:.0f}\t{o.worst.alone:.0f}\t{o.worst.together:.0f}\t{o.worst.any_order:.0f}")
+    print("\nBy the extreme readings of the logs:\njobs\tslowest\tall jobs together\ttogether in this order, MB")
+    extremes = [landed_study(r) for r in EXTREMES]
+    for k in NUMBERS:
+        os = [outcome(s, k) for s in extremes]
+        print(f"{k}\t{spread(o.slowest for o in os)}\t{spread(o.runner for o in os)}\t{spread(o.worst.together for o in os)}")
     print(f"From 3 to 5 jobs, {moved(study.files, deal(study.files, 3), deal(study.files, 5))} of {sum(study.files.values())} files get a job of another name.\n")
 
     def over(title: str, studies: Sequence[Study]) -> None:
@@ -399,7 +425,7 @@ def compare() -> int:
 
     print("## If memory varies: the bound for any order, MB")
     tenth = Known(known[int(0.9 * len(known))])
-    filled = Study(study.files, study.seconds, {g: p if isinstance(p, Known) else tenth for g, p in study.peaks.items()}, study.before)
+    filled = Study(study.files, study.seconds, {g: p if isinstance(p, Known) else tenth for g, p in study.peaks.items()}, study.beside)
     print("jobs\tas measured\ttimes 1.24\ttimes 1.5\tfills 16 GB at\tsynthetic: each unknown group at " + f"{tenth.mb:.0f}")
     for k in NUMBERS:
         bound = now[k].worst.any_order
@@ -411,7 +437,7 @@ def compare() -> int:
 
 # --- The checks of the model -----------------------------------------------------------------------------------------------
 
-SLOW: Final = 1.25      # the slowest recorded job against the model: `replay` holds it
+SLOW: Final = 1.25      # no recorded job took more times what the model says: `replay` holds it
 
 
 def report(checks: Iterable[tuple[str, bool]]) -> int:
@@ -440,22 +466,25 @@ def landed() -> int:
             continue
         here = {g for g in group_ids(r.tested) if g != BESIDE}
         want = [g for g in order_of(frozenset(here)) if deal(here, 3)[g] == int(r.part[-1]) - 1]
-        checks.append((f"run {r.run}, {r.part}: GitHub's job took the model's {len(want)} groups, in its order", [x.group for x in r.runs] == want))
+        checks.append((f"run {r.run}, {r.part}: GitHub's job took the model's {len(want)} groups, in its order", [x.group for x in r.heard] == want))
     return report(checks)
 
 
 def replay() -> int:
-    """Each job, predicted from the times of the other runs alone."""
+    """Each job, predicted from the times of the other runs alone. If they lack one of its groups, there is no prediction."""
     jobs, ratios = [r for r in records() if r.result == "success"], list[float]()
     print("run\tpart\tseconds\tpredicted\tratio\tgroups without a time")
     for j in jobs:
         others = [o for o in jobs if o.run != j.run]
-        times = medians((r.group, r.end - r.begin) for o in others for r in o.runs)
-        order = [r.group for r in j.runs if r.group in times]
-        predicted = before(others) + max(r.end for r in schedule(order, times)) + AFTER
+        times = medians((r.group, r.end - r.begin) for o in others for r in o.runs(MIDDLE))
+        missing = [h.group for h in j.heard if h.group not in times]
+        if missing:
+            print(f"{j.run}\t{j.part}\t{j.seconds:.0f}\tunknown\tunknown\t{' '.join(missing)}")
+            continue
+        predicted = beside(others) + max(r.end for r in schedule([h.group for h in j.heard], times))
         ratios.append(j.seconds / predicted)
-        print(f"{j.run}\t{j.part}\t{j.seconds:.0f}\t{predicted:.0f}\t{ratios[-1]:.2f}\t{len(j.runs) - len(order)}")
-    print(f"ratio: {min(ratios):.2f} to {max(ratios):.2f}, median {statistics.median(ratios):.2f}")
+        print(f"{j.run}\t{j.part}\t{j.seconds:.0f}\t{predicted:.0f}\t{ratios[-1]:.2f}\tnone")
+    print(f"ratio of {len(ratios)} jobs: {min(ratios):.2f} to {max(ratios):.2f}, median {statistics.median(ratios):.2f}")
     return report([(f"no job took more than {SLOW} times what the model says", max(ratios) <= SLOW), ("the model is right within 5% at the median", abs(statistics.median(ratios) - 1) <= 0.05)])
 
 
@@ -473,11 +502,12 @@ def rules() -> int:
     files = ["clients/A/x.agda", "clients/B/x.agda", "test/refused/A/y.agda", "test/refused/z.agda"]
     whole = [["test/refused/z.agda"], ["clients/A/x.agda", "test/refused/A/y.agda"], ["clients/B/x.agda"]]
     four = {A: 4.0, B: 1.0, C: 2.0, D: 2.0}
-    log = [Run(A, 0, 5), Run(B, 0, 2), Run(C, 2, 7), Run(D, 5, 9)]
+    log = [Heard(A, 0, 4), Heard(B, 0, 1), Heard(C, 2, 7), Heard(D, 5, 8)]
+    both = [Heard(A, 0, 1), Heard(B, 0, 3), Heard(C, 4, 5)]
     peak: Mapping[Group, Peak] = {A: Known(5), B: Known(3), C: Unknown("cancelled"), D: Known(1)}
     runs = schedule([A, B, C, D], four, 2)
     none = Study({A: 1, B: 1}, {A: 1.0, B: 1.0}, {A: Unknown("-"), B: Unknown("-")}, 0.0)
-    jobs = [Record("1", BASE, "studies1", "success", 9, 1, (Run(Group("CA9A"), 0, 7),)), Record("2", BASE, "studies1", "cancelled", 2, 1, (Run(Group("CA9A"), 0, 1),))]
+    jobs = [Record("1", BASE, "studies1", "success", 9, 8, (Heard(Group("CA9A"), 0, 6),)), Record("2", BASE, "studies1", "cancelled", 2, 1, (Heard(Group("CA9A"), 0, 1),))]
     same = [(sorted(names), k) for k in range(1, 8) for names in (g, g[1:], [*g, Group("AA"), Group("a"), Group("Saved")])]
 
     def ids(n: int) -> dict[Group, int]:
@@ -499,14 +529,16 @@ def rules() -> int:
         ("moved: a directory at the end moves nothing", moved(ids(7), deal(g[:6], 3), deal(g, 3)) == 0),
         ("moved: one at the beginning moves all others", all(moved(ids(7), deal(g[1:], k), deal(g, k)) == 6 for k in (2, 3, 5))),
         ("the schedule: the next starts when one ends", runs == (Run(A, 0, 4), Run(B, 0, 1), Run(C, 1, 3), Run(D, 3, 5))),
-        ("the log: a group that ends in silence ends when the next one starts", list(ends([A, B, C, D], {A: 0, B: 0, C: 2, D: 5}, {A: 4.5, B: 1, C: 7, D: 8}, 9, 2)) == log),
-        ("the log: a later group that speaks first", [r.begin for r in ends([A, B, C], {A: 0.2, B: 0.1, C: 2}, {A: 3, B: 1, C: 3}, 4, 2)] == [0.1, 0.1, 2]),
-        ("the log: of two silent groups, the one silent for longer has ended", ends([A, B, C], {A: 0, B: 0, C: 4}, {A: 1, B: 3, C: 5}, 6, 2) == (Run(A, 0, 4), Run(B, 0, 3), Run(C, 4, 6))),
-        ("the log: a fifth group while four are at work", refuses(lambda: ends([A, B, C], {A: 0, B: 0, C: 1}, {A: 3, B: 3, C: 3}, 4, 2))),
+        ("the log: a group ends when the next one starts, and the last ones at their last word or later",
+         [ends(log, 9, Reading(True, f), 2) for f in (0, 0.5, 1)] == [(Run(A, 0, 5), Run(B, 0, 2), Run(C, 2, x), Run(D, 5, y)) for x, y in ((7, 8), (8, 8.5), (9, 9))]),
+        ("the log: of two silent groups either can have ended", [ends(both, 6, Reading(s, 0), 2) for s in (True, False)]
+         == [(Run(A, 0, 4), Run(B, 0, 3), Run(C, 4, 5)), (Run(A, 0, 1), Run(B, 0, 4), Run(C, 4, 5))]),
+        ("the log: a later group that speaks first", [r.begin for r in ends([Heard(A, 0.2, 3), Heard(B, 0.1, 1), Heard(C, 2, 3)], 4, MIDDLE, 2)] == [0.1, 0.1, 2]),
+        ("the log: a fifth group while four are at work", refuses(lambda: ends([Heard(A, 0, 3), Heard(B, 0, 3), Heard(C, 1, 3)], 4, MIDDLE, 2))),
         ("memory: one process, together, any order; the unknown one is counted", memory(runs, peak, 2) == Memory(5, 8, 8, 1)),
         ("memory: the order matters", memory(schedule([A, D, B], {A: 1, D: 3, B: 1}, 2), peak, 2) == Memory(5, 6, 8, 0)),
         ("memory: nothing known isn't nothing needed", outcome(none, 1).worst.unknown == 2),
-        ("records: a cancelled job gives no time", samples(jobs) == [(Group("CA9A"), 7)] and before(jobs) == 1),
+        ("records: a cancelled job gives no time", samples(jobs, MIDDLE) == [(Group("CA9A"), 7)] and beside(jobs) == 1),
         ("a study can't get the same directory twice", refuses(lambda: none.with_group("A", 1, 1, Unknown("-")))),
         ("the outcome: five jobs for two groups", len(outcome(none, 5).seconds) == 5 and outcome(none, 5).work == 2),
         ("the outcome: never sooner than the longest group", all(outcome(Study(ids(6), {x: float(i + 1) for i, x in enumerate((A, B, C, D, E, F))}, {x: Unknown("-") for x in g[:6]}, 0.0), k).slowest >= 6 for k in (1, 3, 5))),
@@ -531,7 +563,7 @@ def read(logs: Path, listing: Path) -> int:
         part = re.sub(r".*\((.*)\)", r"\1", name)
         seconds = clock(ended) - clock(begun)
         if result != "success":
-            jobs.append(f"{run}\t\t{part}\t{result}\t{seconds:.0f}\t0")
+            jobs.append(f"{run}\t\t{part}\t{result}\t0\t0")
             continue
         text = (logs / f"{run}-{part}.log").read_text(encoding="utf-8")
         merged = re.search(r"HEAD is now at \w+ Merge (\w{40}) into (\w{40})", text)
@@ -551,10 +583,9 @@ def read(logs: Path, listing: Path) -> int:
                 checked.setdefault(g, set()).add(module)
         start = min(first.values())
         order = [Group(g) for g in last_line[2].split()]
-        jobs.append(f"{run}\t{merge}\t{part}\t{result}\t{seconds:.0f}\t{start:.0f}")
-        for r in ends(order, first, last, clock(last_line[1]) - clock(begun)):
-            groups.append(f"{run}\t{part}\t{r.group}\t{r.begin - start:.1f}\t{r.end - start:.1f}")
-    for name, head, lines in (("jobs", "run\ttested\tpart\tresult\tseconds\tbefore", jobs), ("groups", "run\tpart\tgroup\tbegin\tend", groups),
+        jobs.append(f"{run}\t{merge}\t{part}\t{result}\t{seconds:.0f}\t{clock(last_line[1]) - clock(begun) - start:.1f}")
+        groups += [f"{run}\t{part}\t{g}\t{first[g] - start:.1f}\t{last[g] - start:.1f}" for g in order]
+    for name, head, lines in (("jobs", "run\ttested\tpart\tresult\tseconds\tfinish", jobs), ("groups", "run\tpart\tgroup\tfirst\tlast", groups),
                               ("checked", "group\tmodules", [f"{g}\t{' '.join(sorted(m))}" for g, m in sorted(checked.items())])):
         (RECORDED / f"{name}.tsv").write_text("\n".join([head, *lines]) + "\n", encoding="utf-8")
     print(f"{len(jobs)} jobs, {len(groups)} groups, {len(checked)} groups at the base")

@@ -1,37 +1,42 @@
-The study at d4b040b4: 175 groups, 1644 files; their times are medians of the recorded runs.
-Before the groups 271 s in each job; the groups' work 9255 s; a typical group 44 s, 9 files.
+The study at d4b040b4: 175 groups, 1644 files; their times are medians of the recorded runs, by the middle reading of the logs.
+Beside the groups 285 s in each job; the groups' work 9539 s; a typical group 47 s, 9 files.
 Memory is known for 146 groups, of the accepted files alone; it is unknown for 29.
 
 ## As it is, seconds and MB
 jobs	each job	slowest	all jobs together	one process	together in this order	in any order
-3	1167 1077 1010	1167	3254	3753	7780	9711
-5	763 833 762 740 741	833	3838	3753	9871	10470
+3	1176 1098 1026	1176	3299	3753	7780	9711
+5	780 838 773 783 785	838	3959	3753	9871	10470
+
+By the extreme readings of the logs:
+jobs	slowest	all jobs together	together in this order, MB
+3	1134 to 1197, median 1167	3180 to 3350, median 3267	7780 to 7780, median 7780
+5	789 to 844, median 825	3811 to 4075, median 3943	9871 to 9871, median 9871
 From 3 to 5 jobs, 1287 of 1644 files get a job of another name.
 
 ## Synthetic: one typical directory more, at each place: 176 cases
 jobs	slowest	all jobs together	any order, MB	cases over 16 GB	the same with 1.24 times the memory	files that change their job
-3	1126 to 1220, median 1164	3246 to 3274, median 3264	9676 to 11824, median 9711	0	0	0 to 1644, median 701
-5	780 to 872, median 832	3800 to 3863, median 3823	9906 to 11809, median 10470	0	0	0 to 1644, median 701
+3	1143 to 1239, median 1174	3304 to 3364, median 3321	9676 to 11824, median 9711	0	0	0 to 1644, median 701
+5	806 to 877, median 847	3931 to 3990, median 3954	9906 to 11809, median 10470	0	0	0 to 1644, median 701
 
 ## One directory less, each in turn: 175 cases
 jobs	slowest	all jobs together	any order, MB	cases over 16 GB	the same with 1.24 times the memory	files that change their job
-3	1086 to 1154, median 1130	3181 to 3260, median 3242	8959 to 9746, median 9711	0	0	0 to 1630, median 698
-5	791 to 856, median 838	3766 to 3853, median 3816	8372 to 10470, median 10470	0	0	0 to 1630, median 698
+3	1091 to 1172, median 1148	3249 to 3322, median 3295	8959 to 9746, median 9711	0	0	0 to 1630, median 698
+5	796 to 860, median 844	3875 to 3964, median 3929	8372 to 10470, median 10470	0	0	0 to 1630, median 698
 
 ## Synthetic: one heavy directory of 600 s and 6000 MB, at each place: 176 cases
 jobs	slowest	all jobs together	any order, MB	cases over 16 GB	the same with 1.24 times the memory	files that change their job
-3	1137 to 1698, median 1288	3384 to 3796, median 3408	11056 to 16119, median 13677	6	107	0 to 1644, median 701
-5	874 to 1324, median 1031	3934 to 4403, median 4102	10470 to 16119, median 11021	1	34	0 to 1644, median 701
+3	1163 to 1718, median 1302	3441 to 3868, median 3469	11056 to 16119, median 13677	6	107	0 to 1644, median 701
+5	885 to 1349, median 1042	4060 to 4519, median 4220	10470 to 16119, median 11021	1	34	0 to 1644, median 701
 
 ## Synthetic: typical directories added at the end
 more	slowest of 3	slowest of 5
-0	1167	833
-10	1201	856
-20	1231	866
-40	1307	919
-80	1457	994
-160	1754	1170
-On a machine that takes 1.25 times as long, the slowest job passes 1800 s with 78 more (3 jobs), 282 more (5 jobs).
+0	1176	838
+10	1209	862
+20	1250	872
+40	1332	926
+80	1483	1012
+160	1805	1197
+On a machine that takes 1.25 times as long, the slowest job passes 1800 s with 69 more (3 jobs), 262 more (5 jobs).
 
 ## If memory varies: the bound for any order, MB
 jobs	as measured	times 1.24	times 1.5	fills 16 GB at	synthetic: each unknown group at 1655

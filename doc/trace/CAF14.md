@@ -11,7 +11,7 @@ Source: CAF14 in `doc/TASK-AGDA-CA27.md` ([PR 1016](https://github.com/trbarbour
 | Identified historical measurements, synthetic cases labelled | `recorded/jobs.tsv`, `groups.tsv`, `checked.tsv` with run and commit; `agda/caf12/recorded/whole.tsv` | `split.samples` and `split.peaks` take a figure only where the files are those of the base |
 | Missing and cancelled samples are unknown | `split.Unknown`, and the result of each job | `recorded/rules.txt`: a cancelled job, a group without a figure |
 | Slowest job, aggregate work, reassigned files, sensitivity to memory | `split.compare` | `recorded/compare.txt` |
-| Deterministic fixtures | `split.rules` | `recorded/mutants.txt`: ten faults, all noticed |
+| Deterministic fixtures | `split.rules` | `recorded/mutants.txt`: eleven faults, all noticed |
 | No CI dispatch, retry or workflow edit | Nothing outside `agda/caf14/`, the report and this file | The change's list of files |
 
 The figures of CAF13 and the run of PR 1006 are no input, since neither had landed. The report compares the model with that run afterwards.
