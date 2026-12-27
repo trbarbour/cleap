@@ -1,0 +1,12 @@
+Each fault was put into a disposable copy of split.py, and `rules` and `landed` ran there.
+
+a cancelled job's times count: rules exit 1, 1 failed, first: records: a cancelled job gives no time; landed exit 0, 0 failed
+a fifth group is let through: rules exit 1, 1 failed, first: the log: a fifth group while four are at work; landed exit 0, 0 failed
+a file left out is passed over: rules exit 1, 2 failed, first: the files: one left out; landed exit 0, 0 failed
+a file twice is passed over: rules exit 1, 2 failed, first: the files: one in two jobs; landed exit 0, 0 failed
+a silent group is taken for the last to speak: rules exit 1, 1 failed, first: the log: of two silent groups, the one silent for longer has ended; landed exit 0, 0 failed
+groups in the order of their names: rules exit 0, 0 failed, first: ; landed exit 1, 27 failed
+moved counts all files: rules exit 1, 1 failed, first: moved: a directory at the end moves nothing; landed exit 0, 0 failed
+the dealing in the locale's order: rules exit 1, 2 failed, first: the dealing: in turn, by bytes; landed exit 0, 0 failed
+the next group starts at the latest end: rules exit 1, 3 failed, first: the schedule: the next starts when one ends; landed exit 0, 0 failed
+unknown memory counts as nothing needed: rules exit 1, 2 failed, first: memory: one process, together, any order; the unknown one is counted; landed exit 0, 0 failed
