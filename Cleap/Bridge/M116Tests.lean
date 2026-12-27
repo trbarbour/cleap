@@ -312,22 +312,22 @@ error: (kernel) constant has already been declared 'Cleap.Bridge.M116Tests.again
 #guard_msgs in
 #m116 (boxes% 1) by (.guards (by_ 1)) as again
 
-/-- `atomically`, which runs the command, around a declaration and then an interruption. -/
-elab "#late_interruption " name:ident : command => do
-  let before ← Command.liftCoreM constants
-  let o ← caught <| Cleap.Meta.Atomic.atomically (m := Command.CommandElabM) <| Command.liftCoreM do
-    addDecl (.thmDecl { name := `Cleap.Bridge.M116Tests ++ name.getId, levelParams := [], type := mkConst ``True, value := mkConst ``True.intro })
-    throwInterruptException
-  let more := (← Command.liftCoreM constants) - before
+/-- `atomically`, as it runs the command, around a check that the kernel rejects and then an interruption, as when a caller stops the reading of a reason. The environment is then put back. -/
+elab "#interrupted_reading " : command => Cleap.Meta.Atomic.restoringEnv do
+  let name := `Cleap.Bridge.M116Tests.rejected
+  let o ← caught <| Cleap.Meta.Atomic.atomically (m := Command.CommandElabM) <| Command.liftTermElabM do
+    try addDecl (.thmDecl { name, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }) catch _ => throwInterruptException
   let interrupted := match o with | .ok () => false | .error e => e.isInterrupt
-  logInfo m!"interrupted: {interrupted}, {more} constants left"
+  let left ← match (← getEnv).toKernelEnv.find? name with | none => pure "nothing" | some (.axiomInfo _) => pure "an axiom" | some _ => pure "a constant"
+  logInfo m!"interrupted: {interrupted}, left: {left}"
 
-/- **An interruption isn't rolled back**: the command's `try` doesn't catch it. So what was added before it stays in the environment that the caller holds, and Lean throws that away with the command. -/
+/- **An interruption isn't rolled back.** The command's `catch` lets it through, so the axiom by which Lean replaces a rejected theorem stays in the environment. Lean drops that environment with the interrupted command.
+A program that goes on with it must put it back itself. -/
 /--
-info: interrupted: true, 1 constants left
+info: interrupted: true, left: an axiom
 -/
 #guard_msgs in
-#late_interruption early
+#interrupted_reading
 
 /-! ## The kernel's count of heartbeats
 
