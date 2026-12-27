@@ -1,0 +1,2 @@
+# Step M130 (doc/TASK-LEAN-AFTER-1017.md): facts at the start of a bounded search, an experiment.
+Cleap/Bridge/M130Seed.lean

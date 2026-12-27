@@ -1,0 +1,3 @@
+# Step REP100 (doc/TASK-LEAN-AFTER-976.md): two tails too many are two lists.
+Cleap/Bridge/REP100Two.lean
+Cleap/Tests/REP100Cases.lean

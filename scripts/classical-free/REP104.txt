@@ -1,0 +1,3 @@
+# Step REP104 (doc/TASK-LEAN-AFTER-1017.md): upper bounds for a source before its search has ended, an experiment.
+Cleap/Bridge/REP104Upper.lean
+Cleap/Tests/REP104Client.lean
