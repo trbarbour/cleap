@@ -1,0 +1,64 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.88 (0.70-1.08) | 0.07 | 0.05
+256 keys, 16 paths, last ones drawn, 32 far apart | limit 0 | 1 | 249.34 (236.90-262.26) | 34.09 | 1.11
+256 keys, 16 paths, last ones drawn, 32 far apart | limit 256 | 1 | 20.32 (16.18-28.96) | 17.06 | 1.11
+256 keys, 16 paths, last ones drawn, 32 far apart | limit 100000 | 1 | 15.23 (13.69-25.26) | 17.01 | 1.13
+256 keys, 16 paths, last ones drawn, 32 far apart | no limit | 1 | 17.60 (14.20-25.73) | 16.85 | 1.35
+256 keys, 16 paths, last ones drawn, 32 far apart | from the start | 1 | 769.25 (729.88-1418.57) | 43.36 | 1.09
+256 keys, 16 paths, last ones drawn, cold fan of 32 | limit 0 | 1 | 253.45 (228.65-372.33) | 34.39 | 1.10
+256 keys, 16 paths, last ones drawn, cold fan of 32 | limit 256 | 1 | 216.87 (195.01-307.02) | 34.39 | 1.11
+256 keys, 16 paths, last ones drawn, cold fan of 32 | limit 100000 | 1 | 257.24 (220.49-398.50) | 34.39 | 1.10
+256 keys, 16 paths, last ones drawn, cold fan of 32 | no limit | 1 | 237.17 (177.95-385.00) | 34.12 | 1.11
+256 keys, 16 paths, last ones drawn, cold fan of 32 | from the start | 1 | 874.03 (812.32-1575.23) | 43.66 | 1.10
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | limit 0 | 1 | 258.27 (224.24-415.43) | 35.16 | 1.10
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | limit 256 | 1 | 16.73 (15.76-27.02) | 17.82 | 1.10
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | limit 100000 | 1 | 19.66 (14.34-26.08) | 17.82 | 1.10
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | no limit | 1 | 21.55 (15.35-26.39) | 17.36 | 1.10
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | from the start | 1 | 880.83 (812.19-1162.33) | 44.84 | 1.10
+256 keys, 16 paths, last ones drawn, 32 past the end | limit 0 | 1 | 5.64 (5.05-7.89) | 7.60 | 1.09
+256 keys, 16 paths, last ones drawn, 32 past the end | limit 256 | 1 | 5.00 (4.74-5.62) | 7.60 | 1.11
+256 keys, 16 paths, last ones drawn, 32 past the end | limit 100000 | 1 | 6.95 (5.18-7.33) | 7.60 | 1.10
+256 keys, 16 paths, last ones drawn, 32 past the end | no limit | 1 | 15.70 (14.27-23.94) | 13.58 | 1.33
+256 keys, 16 paths, last ones drawn, 32 past the end | from the start | 1 | 773.29 (597.90-1492.99) | 40.10 | 1.08
+256 keys, 16 paths, first ones drawn, 32 far apart | limit 0 | 1 | 9.51 (8.88-13.13) | 17.81 | 0.98
+256 keys, 16 paths, first ones drawn, 32 far apart | limit 256 | 1 | 9.93 (8.28-12.78) | 17.61 | 0.99
+256 keys, 16 paths, first ones drawn, 32 far apart | limit 100000 | 1 | 9.07 (7.43-9.25) | 16.30 | 1.04
+256 keys, 16 paths, first ones drawn, 32 far apart | no limit | 1 | 9.52 (6.85-11.79) | 16.10 | 1.25
+256 keys, 16 paths, first ones drawn, 32 far apart | from the start | 1 | 646.43 (470.59-1063.31) | 13.60 | 0.98
+256 keys, 16 paths, first ones drawn, cold fan of 32 | limit 0 | 1 | 11.34 (9.33-13.75) | 17.78 | 0.99
+256 keys, 16 paths, first ones drawn, cold fan of 32 | limit 256 | 1 | 13.01 (8.76-14.54) | 17.79 | 0.99
+256 keys, 16 paths, first ones drawn, cold fan of 32 | limit 100000 | 1 | 11.50 (8.75-14.28) | 17.79 | 0.99
+256 keys, 16 paths, first ones drawn, cold fan of 32 | no limit | 1 | 9.76 (7.18-12.09) | 17.52 | 1.00
+256 keys, 16 paths, first ones drawn, cold fan of 32 | from the start | 1 | 549.98 (495.90-791.71) | 13.58 | 0.97
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | limit 0 | 1 | 9.48 (8.95-11.02) | 18.05 | 0.99
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | limit 256 | 1 | 8.60 (6.85-12.25) | 15.68 | 0.99
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | limit 100000 | 1 | 8.86 (6.76-11.37) | 15.68 | 0.99
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | no limit | 1 | 8.40 (6.14-10.67) | 15.53 | 1.02
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | from the start | 1 | 566.93 (524.83-729.61) | 13.83 | 0.97
+256 keys, 16 paths, first ones drawn, 32 past the end | limit 0 | 1 | 5.02 (4.47-6.67) | 7.16 | 0.95
+256 keys, 16 paths, first ones drawn, 32 past the end | limit 256 | 1 | 4.52 (4.10-6.47) | 7.16 | 0.95
+256 keys, 16 paths, first ones drawn, 32 past the end | limit 100000 | 1 | 4.62 (3.98-6.50) | 7.16 | 0.95
+256 keys, 16 paths, first ones drawn, 32 past the end | no limit | 1 | 7.79 (6.56-8.39) | 12.66 | 1.24
+256 keys, 16 paths, first ones drawn, 32 past the end | from the start | 1 | 685.35 (620.88-806.44) | 10.89 | 0.96
+64 keys, 1024 paths, last ones drawn, 32 far apart | limit 0 | 1 | 1624.72 (1564.28-1763.34) | 200.45 | 2.07
+64 keys, 1024 paths, last ones drawn, 32 far apart | limit 64 | 1 | 67.22 (64.04-134.96) | 21.43 | 2.07
+64 keys, 1024 paths, last ones drawn, 32 far apart | limit 100000 | 1 | 72.56 (61.31-121.81) | 21.33 | 2.08
+64 keys, 1024 paths, last ones drawn, 32 far apart | no limit | 1 | 78.06 (64.34-109.78) | 21.26 | 2.13
+64 keys, 1024 paths, last ones drawn, 32 far apart | from the start | 1 | 3171.08 (2741.00-4419.33) | 404.06 | 2.07
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | limit 0 | 1 | 1655.30 (1299.81-3045.41) | 202.27 | 2.07
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | limit 64 | 1 | 1712.05 (1625.62-2871.71) | 202.28 | 2.07
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | limit 100000 | 1 | 1914.81 (1664.10-3390.80) | 202.28 | 2.07
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | no limit | 1 | 1776.34 (1675.69-3546.26) | 202.18 | 2.13
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | from the start | 1 | 3416.83 (3065.24-3813.15) | 405.49 | 2.08
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | limit 0 | 1 | 1918.97 (1631.51-2992.58) | 208.18 | 2.07
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | limit 64 | 1 | 65.51 (53.14-94.66) | 21.45 | 2.07
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | limit 100000 | 1 | 72.61 (62.87-128.95) | 21.45 | 2.07
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | no limit | 1 | 74.24 (66.91-136.75) | 21.35 | 2.14
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | from the start | 1 | 3533.49 (2506.04-5508.47) | 417.75 | 2.08
+64 keys, 1024 paths, last ones drawn, 32 past the end | limit 0 | 1 | 13.06 (11.61-17.07) | 13.69 | 2.07
+64 keys, 1024 paths, last ones drawn, 32 past the end | limit 64 | 1 | 14.95 (10.80-17.68) | 13.69 | 2.06
+64 keys, 1024 paths, last ones drawn, 32 past the end | limit 100000 | 1 | 16.98 (11.21-19.11) | 13.69 | 2.07
+64 keys, 1024 paths, last ones drawn, 32 past the end | no limit | 1 | 97.91 (65.61-143.80) | 20.18 | 2.14
+64 keys, 1024 paths, last ones drawn, 32 past the end | from the start | 1 | 3336.63 (3033.85-5590.78) | 404.32 | 2.08
