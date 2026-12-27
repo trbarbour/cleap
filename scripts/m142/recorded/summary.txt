@@ -1,0 +1,404 @@
+== turns, at most 200 rows
+  fresh, 0%: moments 7770, asked 0, no solution known by any 1746 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1689, runs 7770; names knows 1742, runs 6530; how knows 1746, runs 6455; both knows 1742, runs 6530
+  fresh, 10%: moments 7770, asked 777, no solution known by any 1746 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1689, runs 7770, proves 171 with 2.4 lines, has none 4; names knows 1742, runs 6530, proves 176 with 2.7 lines, has none 4; how knows 1746, runs 6455, proves 176 with 2.5 lines, has none 4; both knows 1743, runs 6508, proves 176 with 2.7 lines, has none 4
+  fresh, 100%: moments 7770, asked 7770, no solution known by any 1746 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1689, runs 7770, proves 1642 with 2.5 lines, has none 47; names knows 1742, runs 6530, proves 1691 with 2.7 lines, has none 51; how knows 1746, runs 6455, proves 1695 with 2.6 lines, has none 51; both knows 1746, runs 6451, proves 1695 with 2.6 lines, has none 51
+  unit, 0%: moments 6594, asked 0, no solution known by any 1696 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1694, runs 6594; names knows 1696, runs 5440; how knows 1696, runs 5365; both knows 1696, runs 5440
+  unit, 10%: moments 6594, asked 660, no solution known by any 1696 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1694, runs 6594, proves 152 with 2.3 lines, has none 2; names knows 1696, runs 5440, proves 152 with 2.4 lines, has none 3; how knows 1696, runs 5365, proves 153 with 2.3 lines, has none 2; both knows 1696, runs 5419, proves 152 with 2.4 lines, has none 3
+  unit, 100%: moments 6594, asked 6594, no solution known by any 1696 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1694, runs 6594, proves 1681 with 2.3 lines, has none 13; names knows 1696, runs 5440, proves 1681 with 2.4 lines, has none 15; how knows 1696, runs 5365, proves 1683 with 2.4 lines, has none 13; both knows 1696, runs 5364, proves 1683 with 2.4 lines, has none 13
+  sparse, 0%: moments 6279, asked 0, no solution known by any 2097 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 2095, runs 6279; names knows 2097, runs 4728; how knows 2097, runs 4659; both knows 2097, runs 4728
+  sparse, 10%: moments 6279, asked 628, no solution known by any 2097 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 2095, runs 6279, proves 221 with 2.2 lines, has none 0; names knows 2097, runs 4728, proves 221 with 2.2 lines, has none 0; how knows 2097, runs 4659, proves 221 with 2.2 lines, has none 0; both knows 2097, runs 4707, proves 221 with 2.2 lines, has none 0
+  sparse, 100%: moments 6279, asked 6279, no solution known by any 2097 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 2095, runs 6279, proves 2095 with 2.2 lines, has none 0; names knows 2097, runs 4728, proves 2097 with 2.2 lines, has none 0; how knows 2097, runs 4659, proves 2097 with 2.2 lines, has none 0; both knows 2097, runs 4657, proves 2097 with 2.2 lines, has none 0
+  difference, 0%: moments 10500, asked 0, no solution known by any 4275 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 4275, runs 10500; names knows 4275, runs 7261; how knows 4275, runs 7088; both knows 4275, runs 7261
+  difference, 10%: moments 10500, asked 1050, no solution known by any 4275 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 4275, runs 10500, proves 445 with 1.3 lines, has none 0; names knows 4275, runs 7261, proves 445 with 1.3 lines, has none 0; how knows 4275, runs 7088, proves 445 with 1.3 lines, has none 0; both knows 4275, runs 7198, proves 445 with 1.3 lines, has none 0
+  difference, 100%: moments 10500, asked 10500, no solution known by any 4275 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 4275, runs 10500, proves 4275 with 1.3 lines, has none 0; names knows 4275, runs 7261, proves 4275 with 1.3 lines, has none 0; how knows 4275, runs 7088, proves 4275 with 1.3 lines, has none 0; both knows 4275, runs 7088, proves 4275 with 1.3 lines, has none 0
+  mixed, 0%: moments 10500, asked 0, no solution known by any 2809 (names knows, how not 0, how knows, names not 8, names knows, both not 0); fresh knows 2657, runs 10500; names knows 2801, runs 8290; how knows 2809, runs 8199; both knows 2801, runs 8290
+  mixed, 10%: moments 10500, asked 1050, no solution known by any 2809 (names knows, how not 0, how knows, names not 8, names knows, both not 0); fresh knows 2657, runs 10500, proves 267 with 2.2 lines, has none 0; names knows 2801, runs 8290, proves 283 with 2.3 lines, has none 0; how knows 2809, runs 8199, proves 285 with 2.2 lines, has none 0; both knows 2802, runs 8257, proves 283 with 2.3 lines, has none 0
+  mixed, 100%: moments 10500, asked 10500, no solution known by any 2809 (names knows, how not 0, how knows, names not 8, names knows, both not 0); fresh knows 2657, runs 10500, proves 2657 with 2.2 lines, has none 0; names knows 2801, runs 8290, proves 2801 with 2.3 lines, has none 0; how knows 2809, runs 8199, proves 2809 with 2.2 lines, has none 0; both knows 2809, runs 8198, proves 2809 with 2.2 lines, has none 0
+  later, 0%: moments 10500, asked 0, no solution known by any 3746 (names knows, how not 0, how knows, names not 12, names knows, both not 0); fresh knows 3527, runs 10500; names knows 3734, runs 7460; how knows 3746, runs 7357; both knows 3734, runs 7460
+  later, 10%: moments 10500, asked 1050, no solution known by any 3746 (names knows, how not 0, how knows, names not 12, names knows, both not 0); fresh knows 3527, runs 10500, proves 344 with 2.3 lines, has none 0; names knows 3734, runs 7460, proves 363 with 2.4 lines, has none 2; how knows 3746, runs 7357, proves 365 with 2.4 lines, has none 1; both knows 3735, runs 7422, proves 363 with 2.4 lines, has none 2
+  later, 100%: moments 10500, asked 10500, no solution known by any 3746 (names knows, how not 0, how knows, names not 12, names knows, both not 0); fresh knows 3527, runs 10500, proves 3524 with 2.3 lines, has none 3; names knows 3734, runs 7460, proves 3723 with 2.5 lines, has none 11; how knows 3746, runs 7357, proves 3740 with 2.4 lines, has none 6; both knows 3746, runs 7353, proves 3735 with 2.4 lines, has none 11
+  held, 0%: moments 10500, asked 0, no solution known by any 4112 (names knows, how not 0, how knows, names not 7, names knows, both not 0); fresh knows 3739, runs 10500; names knows 4105, runs 6987; how knows 4112, runs 6891; both knows 4105, runs 6987
+  held, 10%: moments 10500, asked 1050, no solution known by any 4112 (names knows, how not 0, how knows, names not 7, names knows, both not 0); fresh knows 3739, runs 10500, proves 378 with 2.3 lines, has none 4; names knows 4105, runs 6987, proves 420 with 2.7 lines, has none 3; how knows 4112, runs 6891, proves 420 with 2.5 lines, has none 3; both knows 4108, runs 6941, proves 420 with 2.7 lines, has none 3
+  held, 100%: moments 10500, asked 10500, no solution known by any 4112 (names knows, how not 0, how knows, names not 7, names knows, both not 0); fresh knows 3739, runs 10500, proves 3718 with 2.3 lines, has none 21; names knows 4105, runs 6987, proves 4085 with 2.7 lines, has none 20; how knows 4112, runs 6891, proves 4092 with 2.5 lines, has none 20; both knows 4112, runs 6890, proves 4092 with 2.5 lines, has none 20
+
+== seeds, at most 200 rows
+  fresh, 0%: moments 6290, asked 0, no solution known by any 1621 (names knows, how not 0, how knows, names not 2, names knows, both not 0); fresh knows 1600, runs 6290; names knows 1619, runs 4941; how knows 1621, runs 4867; both knows 1619, runs 4941
+  fresh, 10%: moments 6290, asked 629, no solution known by any 1621 (names knows, how not 0, how knows, names not 2, names knows, both not 0); fresh knows 1600, runs 6290, proves 162 with 2.4 lines, has none 3; names knows 1619, runs 4941, proves 162 with 2.6 lines, has none 3; how knows 1621, runs 4868, proves 162 with 2.5 lines, has none 3; both knows 1621, runs 4897, proves 162 with 2.6 lines, has none 3
+  fresh, 100%: moments 6290, asked 6290, no solution known by any 1621 (names knows, how not 0, how knows, names not 2, names knows, both not 0); fresh knows 1600, runs 6290, proves 1563 with 2.4 lines, has none 37; names knows 1619, runs 4941, proves 1578 with 2.6 lines, has none 41; how knows 1621, runs 4867, proves 1580 with 2.5 lines, has none 41; both knows 1621, runs 4866, proves 1580 with 2.5 lines, has none 41
+  unit, 0%: moments 5338, asked 0, no solution known by any 1607 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1603, runs 5338; names knows 1607, runs 4005; how knows 1607, runs 3933; both knows 1607, runs 4005
+  unit, 10%: moments 5338, asked 532, no solution known by any 1607 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1603, runs 5338, proves 164 with 2.2 lines, has none 2; names knows 1607, runs 4005, proves 164 with 2.4 lines, has none 2; how knows 1607, runs 3933, proves 164 with 2.4 lines, has none 2; both knows 1607, runs 3958, proves 164 with 2.4 lines, has none 2
+  unit, 100%: moments 5338, asked 5338, no solution known by any 1607 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1603, runs 5338, proves 1593 with 2.2 lines, has none 10; names knows 1607, runs 4005, proves 1596 with 2.4 lines, has none 11; how knows 1607, runs 3934, proves 1596 with 2.4 lines, has none 11; both knows 1607, runs 3933, proves 1596 with 2.4 lines, has none 11
+  sparse, 0%: moments 5083, asked 0, no solution known by any 1968 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1968, runs 5083; names knows 1968, runs 3387; how knows 1968, runs 3312; both knows 1968, runs 3387
+  sparse, 10%: moments 5083, asked 508, no solution known by any 1968 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1968, runs 5083, proves 201 with 2.0 lines, has none 0; names knows 1968, runs 3387, proves 201 with 2.1 lines, has none 0; how knows 1968, runs 3312, proves 201 with 2.1 lines, has none 0; both knows 1968, runs 3337, proves 201 with 2.2 lines, has none 0
+  sparse, 100%: moments 5083, asked 5083, no solution known by any 1968 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1968, runs 5083, proves 1968 with 2.1 lines, has none 0; names knows 1968, runs 3387, proves 1968 with 2.2 lines, has none 0; how knows 1968, runs 3312, proves 1968 with 2.2 lines, has none 0; both knows 1968, runs 3312, proves 1968 with 2.2 lines, has none 0
+  difference, 0%: moments 8500, asked 0, no solution known by any 3913 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 3913, runs 8500; names knows 3913, runs 5088; how knows 3913, runs 4944; both knows 3913, runs 5088
+  difference, 10%: moments 8500, asked 850, no solution known by any 3913 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 3913, runs 8500, proves 395 with 1.3 lines, has none 0; names knows 3913, runs 5088, proves 395 with 1.3 lines, has none 0; how knows 3913, runs 4944, proves 395 with 1.3 lines, has none 0; both knows 3913, runs 4987, proves 395 with 1.3 lines, has none 0
+  difference, 100%: moments 8500, asked 8500, no solution known by any 3913 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 3913, runs 8500, proves 3913 with 1.3 lines, has none 0; names knows 3913, runs 5088, proves 3913 with 1.3 lines, has none 0; how knows 3913, runs 4944, proves 3913 with 1.3 lines, has none 0; both knows 3913, runs 4944, proves 3913 with 1.3 lines, has none 0
+  mixed, 0%: moments 8500, asked 0, no solution known by any 2366 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 2317, runs 8500; names knows 2362, runs 6433; how knows 2366, runs 6344; both knows 2362, runs 6433
+  mixed, 10%: moments 8500, asked 850, no solution known by any 2366 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 2317, runs 8500, proves 237 with 2.1 lines, has none 0; names knows 2362, runs 6433, proves 243 with 2.3 lines, has none 0; how knows 2366, runs 6344, proves 243 with 2.1 lines, has none 0; both knows 2366, runs 6370, proves 243 with 2.3 lines, has none 0
+  mixed, 100%: moments 8500, asked 8500, no solution known by any 2366 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 2317, runs 8500, proves 2317 with 2.1 lines, has none 0; names knows 2362, runs 6433, proves 2362 with 2.3 lines, has none 0; how knows 2366, runs 6344, proves 2366 with 2.2 lines, has none 0; both knows 2366, runs 6341, proves 2366 with 2.2 lines, has none 0
+  later, 0%: moments 8500, asked 0, no solution known by any 3044 (names knows, how not 0, how knows, names not 2, names knows, both not 0); fresh knows 2978, runs 8500; names knows 3042, runs 5758; how knows 3044, runs 5673; both knows 3042, runs 5758
+  later, 10%: moments 8500, asked 850, no solution known by any 3044 (names knows, how not 0, how knows, names not 2, names knows, both not 0); fresh knows 2978, runs 8500, proves 298 with 2.2 lines, has none 0; names knows 3042, runs 5758, proves 306 with 2.4 lines, has none 0; how knows 3044, runs 5673, proves 306 with 2.2 lines, has none 0; both knows 3042, runs 5707, proves 306 with 2.3 lines, has none 0
+  later, 100%: moments 8500, asked 8500, no solution known by any 3044 (names knows, how not 0, how knows, names not 2, names knows, both not 0); fresh knows 2978, runs 8500, proves 2978 with 2.2 lines, has none 0; names knows 3042, runs 5758, proves 3042 with 2.4 lines, has none 0; how knows 3044, runs 5673, proves 3044 with 2.2 lines, has none 0; both knows 3044, runs 5671, proves 3044 with 2.2 lines, has none 0
+  held, 0%: moments 8500, asked 0, no solution known by any 3159 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 3135, runs 8500; names knows 3155, runs 5654; how knows 3159, runs 5565; both knows 3155, runs 5654
+  held, 10%: moments 8500, asked 850, no solution known by any 3159 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 3135, runs 8500, proves 320 with 2.3 lines, has none 1; names knows 3155, runs 5654, proves 322 with 2.6 lines, has none 1; how knows 3159, runs 5565, proves 322 with 2.3 lines, has none 1; both knows 3159, runs 5589, proves 322 with 2.6 lines, has none 1
+  held, 100%: moments 8500, asked 8500, no solution known by any 3159 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 3135, runs 8500, proves 3126 with 2.3 lines, has none 9; names knows 3155, runs 5654, proves 3149 with 2.6 lines, has none 6; how knows 3159, runs 5565, proves 3153 with 2.3 lines, has none 6; both knows 3159, runs 5564, proves 3153 with 2.3 lines, has none 6
+
+== edit, at most 200 rows
+  fresh, 0%: moments 6290, asked 0, no solution known by any 1972 (names knows, how not 10, how knows, names not 2, names knows, both not 0); fresh knows 1877, runs 6290; names knows 1970, runs 4647; how knows 1962, runs 4674; both knows 1970, runs 4647
+  fresh, 10%: moments 6290, asked 629, no solution known by any 1975 (names knows, how not 10, how knows, names not 2, names knows, both not 0); fresh knows 1877, runs 6290, proves 181 with 2.4 lines, has none 6; names knows 1970, runs 4647, proves 189 with 2.7 lines, has none 7; how knows 1962, runs 4674, proves 188 with 2.5 lines, has none 7; both knows 1975, runs 4628, proves 189 with 2.7 lines, has none 7
+  fresh, 100%: moments 6290, asked 6290, no solution known by any 1972 (names knows, how not 10, how knows, names not 2, names knows, both not 0); fresh knows 1877, runs 6290, proves 1836 with 2.4 lines, has none 41; names knows 1970, runs 4647, proves 1912 with 2.7 lines, has none 58; how knows 1962, runs 4675, proves 1910 with 2.5 lines, has none 52; both knows 1972, runs 4607, proves 1917 with 2.5 lines, has none 55
+  unit, 0%: moments 5338, asked 0, no solution known by any 2068 (names knows, how not 4, how knows, names not 5, names knows, both not 0); fresh knows 2047, runs 5338; names knows 2063, runs 3638; how knows 2064, runs 3658; both knows 2063, runs 3638
+  unit, 10%: moments 5338, asked 532, no solution known by any 2068 (names knows, how not 4, how knows, names not 5, names knows, both not 0); fresh knows 2047, runs 5338, proves 205 with 2.2 lines, has none 0; names knows 2063, runs 3638, proves 205 with 2.4 lines, has none 1; how knows 2064, runs 3659, proves 206 with 2.3 lines, has none 0; both knows 2066, runs 3620, proves 205 with 2.4 lines, has none 1
+  unit, 100%: moments 5338, asked 5338, no solution known by any 2068 (names knows, how not 4, how knows, names not 5, names knows, both not 0); fresh knows 2047, runs 5338, proves 2043 with 2.2 lines, has none 4; names knows 2063, runs 3638, proves 2045 with 2.4 lines, has none 18; how knows 2064, runs 3659, proves 2059 with 2.3 lines, has none 5; both knows 2068, runs 3593, proves 2059 with 2.4 lines, has none 9
+  sparse, 0%: moments 5083, asked 0, no solution known by any 2346 (names knows, how not 5, how knows, names not 0, names knows, both not 0); fresh knows 2320, runs 5083; names knows 2346, runs 3097; how knows 2341, runs 3139; both knows 2346, runs 3097
+  sparse, 10%: moments 5083, asked 508, no solution known by any 2346 (names knows, how not 5, how knows, names not 0, names knows, both not 2); fresh knows 2320, runs 5083, proves 239 with 2.2 lines, has none 0; names knows 2346, runs 3097, proves 240 with 2.3 lines, has none 0; how knows 2341, runs 3139, proves 239 with 2.2 lines, has none 0; both knows 2344, runs 3083, proves 240 with 2.3 lines, has none 0
+  sparse, 100%: moments 5083, asked 5083, no solution known by any 2346 (names knows, how not 5, how knows, names not 0, names knows, both not 2); fresh knows 2320, runs 5083, proves 2320 with 2.2 lines, has none 0; names knows 2346, runs 3097, proves 2343 with 2.4 lines, has none 3; how knows 2341, runs 3139, proves 2341 with 2.3 lines, has none 0; both knows 2344, runs 3070, proves 2342 with 2.3 lines, has none 2
+  difference, 0%: moments 8500, asked 0, no solution known by any 4341 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 4331, runs 8500; names knows 4341, runs 4775; how knows 4341, runs 4839; both knows 4341, runs 4775
+  difference, 10%: moments 8500, asked 850, no solution known by any 4341 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 4331, runs 8500, proves 432 with 1.4 lines, has none 0; names knows 4341, runs 4775, proves 432 with 1.4 lines, has none 1; how knows 4341, runs 4839, proves 433 with 1.4 lines, has none 0; both knows 4341, runs 4743, proves 432 with 1.4 lines, has none 1
+  difference, 100%: moments 8500, asked 8500, no solution known by any 4341 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 4331, runs 8500, proves 4331 with 1.4 lines, has none 0; names knows 4341, runs 4775, proves 4331 with 1.5 lines, has none 10; how knows 4341, runs 4839, proves 4341 with 1.4 lines, has none 0; both knows 4341, runs 4718, proves 4341 with 1.4 lines, has none 0
+  mixed, 0%: moments 8500, asked 0, no solution known by any 2606 (names knows, how not 44, how knows, names not 37, names knows, both not 0); fresh knows 2429, runs 8500; names knows 2569, runs 6251; how knows 2562, runs 6289; both knows 2569, runs 6251
+  mixed, 10%: moments 8500, asked 850, no solution known by any 2606 (names knows, how not 44, how knows, names not 37, names knows, both not 0); fresh knows 2429, runs 8500, proves 253 with 2.1 lines, has none 0; names knows 2569, runs 6251, proves 261 with 2.3 lines, has none 3; how knows 2562, runs 6289, proves 264 with 2.1 lines, has none 0; both knows 2587, runs 6212, proves 263 with 2.3 lines, has none 3
+  mixed, 100%: moments 8500, asked 8500, no solution known by any 2610 (names knows, how not 44, how knows, names not 37, names knows, both not 7); fresh knows 2429, runs 8500, proves 2429 with 2.1 lines, has none 0; names knows 2569, runs 6251, proves 2551 with 2.3 lines, has none 18; how knows 2562, runs 6289, proves 2562 with 2.1 lines, has none 0; both knows 2596, runs 6184, proves 2595 with 2.2 lines, has none 1
+  later, 0%: moments 8500, asked 0, no solution known by any 3407 (names knows, how not 45, how knows, names not 2, names knows, both not 0); fresh knows 3163, runs 8500; names knows 3405, runs 5501; how knows 3362, runs 5558; both knows 3405, runs 5501
+  later, 10%: moments 8500, asked 850, no solution known by any 3407 (names knows, how not 45, how knows, names not 2, names knows, both not 0); fresh knows 3163, runs 8500, proves 320 with 2.3 lines, has none 2; names knows 3405, runs 5501, proves 337 with 2.5 lines, has none 5; how knows 3362, runs 5558, proves 337 with 2.3 lines, has none 2; both knows 3405, runs 5476, proves 339 with 2.5 lines, has none 3
+  later, 100%: moments 8500, asked 8500, no solution known by any 3407 (names knows, how not 45, how knows, names not 2, names knows, both not 0); fresh knows 3163, runs 8500, proves 3138 with 2.3 lines, has none 25; names knows 3405, runs 5501, proves 3350 with 2.5 lines, has none 55; how knows 3362, runs 5558, proves 3337 with 2.3 lines, has none 25; both knows 3407, runs 5457, proves 3370 with 2.3 lines, has none 37
+  held, 0%: moments 8500, asked 0, no solution known by any 3423 (names knows, how not 48, how knows, names not 11, names knows, both not 0); fresh knows 3157, runs 8500; names knows 3412, runs 5451; how knows 3375, runs 5501; both knows 3412, runs 5451
+  held, 10%: moments 8500, asked 850, no solution known by any 3423 (names knows, how not 48, how knows, names not 11, names knows, both not 0); fresh knows 3157, runs 8500, proves 321 with 2.4 lines, has none 1; names knows 3412, runs 5451, proves 342 with 2.7 lines, has none 7; how knows 3375, runs 5502, proves 344 with 2.4 lines, has none 1; both knows 3423, runs 5425, proves 344 with 2.6 lines, has none 6
+  held, 100%: moments 8500, asked 8500, no solution known by any 3423 (names knows, how not 48, how knows, names not 11, names knows, both not 7); fresh knows 3157, runs 8500, proves 3151 with 2.4 lines, has none 6; names knows 3412, runs 5451, proves 3356 with 2.7 lines, has none 56; how knows 3375, runs 5502, proves 3367 with 2.4 lines, has none 8; both knows 3416, runs 5415, proves 3387 with 2.4 lines, has none 29
+
+== grow, at most 200 rows
+  fresh, 0%: moments 3330, asked 0, no solution known by any 1444 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1328, runs 3330; names knows 1444, runs 2085; how knows 1444, runs 2085; both knows 1444, runs 2085
+  fresh, 10%: moments 3330, asked 333, no solution known by any 1444 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1328, runs 3330, proves 133 with 2.4 lines, has none 2; names knows 1444, runs 2085, proves 145 with 2.6 lines, has none 3; how knows 1444, runs 2085, proves 145 with 2.5 lines, has none 3; both knows 1444, runs 2085, proves 145 with 2.6 lines, has none 3
+  fresh, 100%: moments 3330, asked 3330, no solution known by any 1444 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1328, runs 3330, proves 1299 with 2.3 lines, has none 29; names knows 1444, runs 2085, proves 1405 with 2.7 lines, has none 39; how knows 1444, runs 2085, proves 1405 with 2.5 lines, has none 39; both knows 1444, runs 2085, proves 1405 with 2.5 lines, has none 39
+  unit, 0%: moments 2826, asked 0, no solution known by any 1718 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1706, runs 2826; names knows 1718, runs 1356; how knows 1718, runs 1356; both knows 1718, runs 1356
+  unit, 10%: moments 2826, asked 282, no solution known by any 1718 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1706, runs 2826, proves 173 with 2.0 lines, has none 0; names knows 1718, runs 1356, proves 173 with 2.3 lines, has none 0; how knows 1718, runs 1356, proves 173 with 2.3 lines, has none 0; both knows 1718, runs 1356, proves 173 with 2.3 lines, has none 0
+  unit, 100%: moments 2826, asked 2826, no solution known by any 1718 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1706, runs 2826, proves 1705 with 1.9 lines, has none 1; names knows 1718, runs 1356, proves 1717 with 2.3 lines, has none 1; how knows 1718, runs 1356, proves 1717 with 2.3 lines, has none 1; both knows 1718, runs 1356, proves 1717 with 2.3 lines, has none 1
+  sparse, 0%: moments 2691, asked 0, no solution known by any 1726 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1719, runs 2691; names knows 1726, runs 1199; how knows 1726, runs 1199; both knows 1726, runs 1199
+  sparse, 10%: moments 2691, asked 269, no solution known by any 1726 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1719, runs 2691, proves 171 with 1.9 lines, has none 0; names knows 1726, runs 1199, proves 172 with 2.2 lines, has none 0; how knows 1726, runs 1199, proves 172 with 2.2 lines, has none 0; both knows 1726, runs 1199, proves 172 with 2.2 lines, has none 0
+  sparse, 100%: moments 2691, asked 2691, no solution known by any 1726 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1719, runs 2691, proves 1719 with 2.0 lines, has none 0; names knows 1726, runs 1199, proves 1726 with 2.2 lines, has none 0; how knows 1726, runs 1199, proves 1726 with 2.2 lines, has none 0; both knows 1726, runs 1199, proves 1726 with 2.2 lines, has none 0
+  difference, 0%: moments 4500, asked 0, no solution known by any 3201 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 3201, runs 4500; names knows 3201, runs 1736; how knows 3201, runs 1736; both knows 3201, runs 1736
+  difference, 10%: moments 4500, asked 450, no solution known by any 3201 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 3201, runs 4500, proves 325 with 1.2 lines, has none 0; names knows 3201, runs 1736, proves 325 with 1.3 lines, has none 0; how knows 3201, runs 1736, proves 325 with 1.3 lines, has none 0; both knows 3201, runs 1736, proves 325 with 1.3 lines, has none 0
+  difference, 100%: moments 4500, asked 4500, no solution known by any 3201 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 3201, runs 4500, proves 3201 with 1.2 lines, has none 0; names knows 3201, runs 1736, proves 3201 with 1.3 lines, has none 0; how knows 3201, runs 1736, proves 3201 with 1.3 lines, has none 0; both knows 3201, runs 1736, proves 3201 with 1.3 lines, has none 0
+  mixed, 0%: moments 4500, asked 0, no solution known by any 1721 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1613, runs 4500; names knows 1721, runs 3011; how knows 1721, runs 3011; both knows 1721, runs 3011
+  mixed, 10%: moments 4500, asked 450, no solution known by any 1721 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1613, runs 4500, proves 161 with 2.0 lines, has none 2; names knows 1721, runs 3011, proves 170 with 2.2 lines, has none 2; how knows 1721, runs 3011, proves 170 with 2.1 lines, has none 2; both knows 1721, runs 3011, proves 170 with 2.2 lines, has none 2
+  mixed, 100%: moments 4500, asked 4500, no solution known by any 1721 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1613, runs 4500, proves 1601 with 2.0 lines, has none 12; names knows 1721, runs 3011, proves 1707 with 2.3 lines, has none 14; how knows 1721, runs 3011, proves 1707 with 2.1 lines, has none 14; both knows 1721, runs 3011, proves 1707 with 2.1 lines, has none 14
+  later, 0%: moments 4500, asked 0, no solution known by any 2030 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1844, runs 4500; names knows 2030, runs 2733; how knows 2030, runs 2733; both knows 2030, runs 2733
+  later, 10%: moments 4500, asked 450, no solution known by any 2030 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1844, runs 4500, proves 185 with 2.1 lines, has none 0; names knows 2030, runs 2733, proves 201 with 2.4 lines, has none 0; how knows 2030, runs 2733, proves 201 with 2.3 lines, has none 0; both knows 2030, runs 2733, proves 201 with 2.4 lines, has none 0
+  later, 100%: moments 4500, asked 4500, no solution known by any 2030 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1844, runs 4500, proves 1842 with 2.2 lines, has none 2; names knows 2030, runs 2733, proves 2028 with 2.4 lines, has none 2; how knows 2030, runs 2733, proves 2028 with 2.3 lines, has none 2; both knows 2030, runs 2733, proves 2028 with 2.3 lines, has none 2
+  held, 0%: moments 4500, asked 0, no solution known by any 2055 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1934, runs 4500; names knows 2055, runs 2704; how knows 2055, runs 2704; both knows 2055, runs 2704
+  held, 10%: moments 4500, asked 450, no solution known by any 2055 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1934, runs 4500, proves 186 with 2.2 lines, has none 1; names knows 2055, runs 2704, proves 198 with 2.6 lines, has none 2; how knows 2055, runs 2704, proves 198 with 2.3 lines, has none 2; both knows 2055, runs 2704, proves 198 with 2.6 lines, has none 2
+  held, 100%: moments 4500, asked 4500, no solution known by any 2055 (names knows, how not 0, how knows, names not 0, names knows, both not 0); fresh knows 1934, runs 4500, proves 1927 with 2.3 lines, has none 7; names knows 2055, runs 2704, proves 2042 with 2.6 lines, has none 13; how knows 2055, runs 2704, proves 2042 with 2.3 lines, has none 13; both knows 2055, runs 2704, proves 2042 with 2.3 lines, has none 13
+
+== turns, at most 20 rows
+  fresh, 0%: moments 7770, asked 0, no solution known by any 1668 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1597, runs 7770; names knows 1664, runs 6586; how knows 1668, runs 6508; both knows 1664, runs 6586
+  fresh, 10%: moments 7770, asked 777, no solution known by any 1668 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1597, runs 7770, proves 163 with 2.4 lines, has none 3; names knows 1664, runs 6586, proves 169 with 2.6 lines, has none 3; how knows 1668, runs 6508, proves 169 with 2.5 lines, has none 3; both knows 1665, runs 6564, proves 169 with 2.6 lines, has none 3
+  fresh, 100%: moments 7770, asked 7770, no solution known by any 1668 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1597, runs 7770, proves 1582 with 2.4 lines, has none 15; names knows 1664, runs 6586, proves 1640 with 2.7 lines, has none 24; how knows 1668, runs 6508, proves 1644 with 2.5 lines, has none 24; both knows 1668, runs 6507, proves 1644 with 2.5 lines, has none 24
+  unit, 0%: moments 6594, asked 0, no solution known by any 1602 (names knows, how not 0, how knows, names not 1, names knows, both not 0); fresh knows 1594, runs 6594; names knows 1601, runs 5500; how knows 1602, runs 5428; both knows 1601, runs 5500
+  unit, 10%: moments 6594, asked 660, no solution known by any 1602 (names knows, how not 0, how knows, names not 1, names knows, both not 0); fresh knows 1594, runs 6594, proves 142 with 2.1 lines, has none 0; names knows 1601, runs 5500, proves 142 with 2.2 lines, has none 1; how knows 1602, runs 5428, proves 143 with 2.1 lines, has none 0; both knows 1602, runs 5480, proves 142 with 2.2 lines, has none 1
+  unit, 100%: moments 6594, asked 6594, no solution known by any 1602 (names knows, how not 0, how knows, names not 1, names knows, both not 0); fresh knows 1594, runs 6594, proves 1594 with 2.1 lines, has none 0; names knows 1601, runs 5500, proves 1599 with 2.3 lines, has none 2; how knows 1602, runs 5428, proves 1602 with 2.2 lines, has none 0; both knows 1602, runs 5427, proves 1602 with 2.2 lines, has none 0
+  sparse, 0%: moments 6279, asked 0, no solution known by any 1969 (names knows, how not 2, how knows, names not 4, names knows, both not 0); fresh knows 1886, runs 6279; names knows 1965, runs 4819; how knows 1967, runs 4754; both knows 1965, runs 4819
+  sparse, 10%: moments 6279, asked 628, no solution known by any 1969 (names knows, how not 2, how knows, names not 4, names knows, both not 0); fresh knows 1886, runs 6279, proves 192 with 2.0 lines, has none 0; names knows 1965, runs 4819, proves 205 with 2.2 lines, has none 0; how knows 1967, runs 4754, proves 207 with 2.0 lines, has none 0; both knows 1967, runs 4799, proves 205 with 2.2 lines, has none 0
+  sparse, 100%: moments 6279, asked 6279, no solution known by any 1969 (names knows, how not 2, how knows, names not 4, names knows, both not 0); fresh knows 1886, runs 6279, proves 1886 with 2.0 lines, has none 0; names knows 1965, runs 4819, proves 1963 with 2.2 lines, has none 2; how knows 1967, runs 4754, proves 1967 with 2.0 lines, has none 0; both knows 1969, runs 4751, proves 1967 with 2.0 lines, has none 2
+  difference, 0%: moments 10500, asked 0, no solution known by any 4246 (names knows, how not 0, how knows, names not 3, names knows, both not 0); fresh knows 4220, runs 10500; names knows 4243, runs 7283; how knows 4246, runs 7110; both knows 4243, runs 7283
+  difference, 10%: moments 10500, asked 1050, no solution known by any 4246 (names knows, how not 0, how knows, names not 3, names knows, both not 0); fresh knows 4220, runs 10500, proves 441 with 1.3 lines, has none 0; names knows 4243, runs 7283, proves 442 with 1.3 lines, has none 0; how knows 4246, runs 7110, proves 442 with 1.3 lines, has none 0; both knows 4245, runs 7219, proves 442 with 1.3 lines, has none 0
+  difference, 100%: moments 10500, asked 10500, no solution known by any 4246 (names knows, how not 0, how knows, names not 3, names knows, both not 0); fresh knows 4220, runs 10500, proves 4220 with 1.3 lines, has none 0; names knows 4243, runs 7283, proves 4243 with 1.3 lines, has none 0; how knows 4246, runs 7110, proves 4246 with 1.3 lines, has none 0; both knows 4246, runs 7110, proves 4246 with 1.3 lines, has none 0
+  mixed, 0%: moments 10500, asked 0, no solution known by any 2699 (names knows, how not 0, how knows, names not 9, names knows, both not 0); fresh knows 2500, runs 10500; names knows 2690, runs 8377; how knows 2699, runs 8291; both knows 2690, runs 8377
+  mixed, 10%: moments 10500, asked 1050, no solution known by any 2699 (names knows, how not 0, how knows, names not 9, names knows, both not 0); fresh knows 2500, runs 10500, proves 251 with 2.1 lines, has none 0; names knows 2690, runs 8377, proves 270 with 2.3 lines, has none 0; how knows 2699, runs 8291, proves 272 with 2.1 lines, has none 0; both knows 2692, runs 8346, proves 270 with 2.3 lines, has none 0
+  mixed, 100%: moments 10500, asked 10500, no solution known by any 2699 (names knows, how not 0, how knows, names not 9, names knows, both not 0); fresh knows 2500, runs 10500, proves 2500 with 2.1 lines, has none 0; names knows 2690, runs 8377, proves 2690 with 2.3 lines, has none 0; how knows 2699, runs 8291, proves 2699 with 2.1 lines, has none 0; both knows 2699, runs 8290, proves 2699 with 2.1 lines, has none 0
+  later, 0%: moments 10500, asked 0, no solution known by any 3537 (names knows, how not 1, how knows, names not 14, names knows, both not 0); fresh knows 3264, runs 10500; names knows 3523, runs 7637; how knows 3536, runs 7535; both knows 3523, runs 7637
+  later, 10%: moments 10500, asked 1050, no solution known by any 3537 (names knows, how not 1, how knows, names not 14, names knows, both not 1); fresh knows 3264, runs 10500, proves 321 with 2.2 lines, has none 0; names knows 3523, runs 7637, proves 344 with 2.4 lines, has none 1; how knows 3536, runs 7535, proves 345 with 2.3 lines, has none 1; both knows 3523, runs 7602, proves 344 with 2.4 lines, has none 1
+  later, 100%: moments 10500, asked 10500, no solution known by any 3537 (names knows, how not 1, how knows, names not 14, names knows, both not 1); fresh knows 3264, runs 10500, proves 3261 with 2.2 lines, has none 3; names knows 3523, runs 7637, proves 3517 with 2.4 lines, has none 6; how knows 3536, runs 7535, proves 3530 with 2.3 lines, has none 6; both knows 3536, runs 7533, proves 3530 with 2.3 lines, has none 6
+  held, 0%: moments 10500, asked 0, no solution known by any 3193 (names knows, how not 0, how knows, names not 10, names knows, both not 0); fresh knows 2745, runs 10500; names knows 3183, runs 7774; how knows 3193, runs 7700; both knows 3183, runs 7774
+  held, 10%: moments 10500, asked 1050, no solution known by any 3193 (names knows, how not 0, how knows, names not 10, names knows, both not 0); fresh knows 2745, runs 10500, proves 279 with 2.2 lines, has none 0; names knows 3183, runs 7774, proves 328 with 2.7 lines, has none 0; how knows 3193, runs 7700, proves 329 with 2.3 lines, has none 0; both knows 3187, runs 7741, proves 328 with 2.7 lines, has none 0
+  held, 100%: moments 10500, asked 10500, no solution known by any 3193 (names knows, how not 0, how knows, names not 10, names knows, both not 0); fresh knows 2745, runs 10500, proves 2745 with 2.2 lines, has none 0; names knows 3183, runs 7774, proves 3183 with 2.7 lines, has none 0; how knows 3193, runs 7700, proves 3193 with 2.3 lines, has none 0; both knows 3193, runs 7699, proves 3193 with 2.3 lines, has none 0
+
+== seeds, at most 20 rows
+  fresh, 0%: moments 6290, asked 0, no solution known by any 1489 (names knows, how not 0, how knows, names not 11, names knows, both not 0); fresh knows 1432, runs 6290; names knows 1478, runs 5052; how knows 1489, runs 4971; both knows 1478, runs 5052
+  fresh, 10%: moments 6290, asked 629, no solution known by any 1491 (names knows, how not 0, how knows, names not 11, names knows, both not 0); fresh knows 1432, runs 6290, proves 147 with 2.3 lines, has none 0; names knows 1478, runs 5052, proves 149 with 2.5 lines, has none 0; how knows 1489, runs 4971, proves 151 with 2.3 lines, has none 0; both knows 1483, runs 5005, proves 149 with 2.5 lines, has none 0
+  fresh, 100%: moments 6290, asked 6290, no solution known by any 1489 (names knows, how not 0, how knows, names not 11, names knows, both not 0); fresh knows 1432, runs 6290, proves 1432 with 2.3 lines, has none 0; names knows 1478, runs 5052, proves 1478 with 2.5 lines, has none 0; how knows 1489, runs 4971, proves 1489 with 2.3 lines, has none 0; both knows 1489, runs 4971, proves 1489 with 2.3 lines, has none 0
+  unit, 0%: moments 5338, asked 0, no solution known by any 1469 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1418, runs 5338; names knows 1465, runs 4118; how knows 1469, runs 4046; both knows 1465, runs 4118
+  unit, 10%: moments 5338, asked 532, no solution known by any 1469 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1418, runs 5338, proves 145 with 2.0 lines, has none 0; names knows 1465, runs 4118, proves 152 with 2.3 lines, has none 0; how knows 1469, runs 4046, proves 153 with 2.1 lines, has none 0; both knows 1469, runs 4071, proves 153 with 2.2 lines, has none 0
+  unit, 100%: moments 5338, asked 5338, no solution known by any 1469 (names knows, how not 0, how knows, names not 4, names knows, both not 0); fresh knows 1418, runs 5338, proves 1418 with 1.9 lines, has none 0; names knows 1465, runs 4118, proves 1465 with 2.3 lines, has none 0; how knows 1469, runs 4046, proves 1469 with 2.1 lines, has none 0; both knows 1469, runs 4046, proves 1469 with 2.1 lines, has none 0
+  sparse, 0%: moments 5083, asked 0, no solution known by any 1729 (names knows, how not 2, how knows, names not 6, names knows, both not 0); fresh knows 1681, runs 5083; names knows 1723, runs 3598; how knows 1727, runs 3532; both knows 1723, runs 3598
+  sparse, 10%: moments 5083, asked 508, no solution known by any 1729 (names knows, how not 2, how knows, names not 6, names knows, both not 1); fresh knows 1681, runs 5083, proves 170 with 1.8 lines, has none 0; names knows 1723, runs 3598, proves 173 with 2.1 lines, has none 0; how knows 1727, runs 3532, proves 173 with 1.9 lines, has none 0; both knows 1728, runs 3549, proves 173 with 2.1 lines, has none 0
+  sparse, 100%: moments 5083, asked 5083, no solution known by any 1729 (names knows, how not 2, how knows, names not 6, names knows, both not 1); fresh knows 1681, runs 5083, proves 1681 with 1.8 lines, has none 0; names knows 1723, runs 3598, proves 1722 with 2.1 lines, has none 1; how knows 1727, runs 3532, proves 1727 with 1.9 lines, has none 0; both knows 1728, runs 3530, proves 1727 with 1.9 lines, has none 1
+  difference, 0%: moments 8500, asked 0, no solution known by any 3832 (names knows, how not 0, how knows, names not 12, names knows, both not 0); fresh knows 3722, runs 8500; names knows 3820, runs 5176; how knows 3832, runs 5021; both knows 3820, runs 5176
+  difference, 10%: moments 8500, asked 850, no solution known by any 3832 (names knows, how not 0, how knows, names not 12, names knows, both not 0); fresh knows 3722, runs 8500, proves 375 with 1.3 lines, has none 0; names knows 3820, runs 5176, proves 388 with 1.3 lines, has none 0; how knows 3832, runs 5021, proves 388 with 1.3 lines, has none 0; both knows 3826, runs 5071, proves 388 with 1.3 lines, has none 0
+  difference, 100%: moments 8500, asked 8500, no solution known by any 3832 (names knows, how not 0, how knows, names not 12, names knows, both not 0); fresh knows 3722, runs 8500, proves 3722 with 1.3 lines, has none 0; names knows 3820, runs 5176, proves 3820 with 1.3 lines, has none 0; how knows 3832, runs 5021, proves 3832 with 1.3 lines, has none 0; both knows 3832, runs 5021, proves 3832 with 1.3 lines, has none 0
+  mixed, 0%: moments 8500, asked 0, no solution known by any 2153 (names knows, how not 0, how knows, names not 13, names knows, both not 0); fresh knows 2054, runs 8500; names knows 2140, runs 6633; how knows 2153, runs 6539; both knows 2140, runs 6633
+  mixed, 10%: moments 8500, asked 850, no solution known by any 2153 (names knows, how not 0, how knows, names not 13, names knows, both not 0); fresh knows 2054, runs 8500, proves 217 with 2.0 lines, has none 0; names knows 2140, runs 6633, proves 224 with 2.3 lines, has none 0; how knows 2153, runs 6539, proves 224 with 2.1 lines, has none 0; both knows 2152, runs 6565, proves 224 with 2.2 lines, has none 0
+  mixed, 100%: moments 8500, asked 8500, no solution known by any 2153 (names knows, how not 0, how knows, names not 13, names knows, both not 0); fresh knows 2054, runs 8500, proves 2054 with 2.0 lines, has none 0; names knows 2140, runs 6633, proves 2140 with 2.2 lines, has none 0; how knows 2153, runs 6539, proves 2153 with 2.1 lines, has none 0; both knows 2153, runs 6536, proves 2153 with 2.1 lines, has none 0
+  later, 0%: moments 8500, asked 0, no solution known by any 2754 (names knows, how not 0, how knows, names not 8, names knows, both not 0); fresh knows 2551, runs 8500; names knows 2746, runs 6033; how knows 2754, runs 5947; both knows 2746, runs 6033
+  later, 10%: moments 8500, asked 850, no solution known by any 2754 (names knows, how not 0, how knows, names not 8, names knows, both not 0); fresh knows 2551, runs 8500, proves 254 with 2.1 lines, has none 0; names knows 2746, runs 6033, proves 274 with 2.3 lines, has none 0; how knows 2754, runs 5947, proves 275 with 2.1 lines, has none 0; both knows 2750, runs 5981, proves 275 with 2.3 lines, has none 0
+  later, 100%: moments 8500, asked 8500, no solution known by any 2754 (names knows, how not 0, how knows, names not 8, names knows, both not 0); fresh knows 2551, runs 8500, proves 2551 with 2.1 lines, has none 0; names knows 2746, runs 6033, proves 2746 with 2.3 lines, has none 0; how knows 2754, runs 5947, proves 2754 with 2.2 lines, has none 0; both knows 2754, runs 5945, proves 2754 with 2.2 lines, has none 0
+  held, 0%: moments 8500, asked 0, no solution known by any 2202 (names knows, how not 0, how knows, names not 18, names knows, both not 0); fresh knows 1882, runs 8500; names knows 2184, runs 6533; how knows 2202, runs 6455; both knows 2184, runs 6533
+  held, 10%: moments 8500, asked 850, no solution known by any 2202 (names knows, how not 0, how knows, names not 18, names knows, both not 0); fresh knows 1882, runs 8500, proves 193 with 2.1 lines, has none 0; names knows 2184, runs 6533, proves 225 with 2.6 lines, has none 0; how knows 2202, runs 6455, proves 228 with 2.1 lines, has none 0; both knows 2198, runs 6476, proves 227 with 2.6 lines, has none 0
+  held, 100%: moments 8500, asked 8500, no solution known by any 2202 (names knows, how not 0, how knows, names not 18, names knows, both not 0); fresh knows 1882, runs 8500, proves 1882 with 2.1 lines, has none 0; names knows 2184, runs 6533, proves 2184 with 2.6 lines, has none 0; how knows 2202, runs 6455, proves 2202 with 2.2 lines, has none 0; both knows 2202, runs 6455, proves 2202 with 2.2 lines, has none 0
+
+== kept without a run, of the moments before which there was no solution; and those after which it is known
+  0%, turns, 200, back: fresh 0 and 3373 of 3509; names 3650 and 3650 of 3650; how 3652 and 3652 of 3652; both 3650 and 3650 of 3650
+  0%, turns, 200, drop: fresh 0 and 3264 of 3849; names 3191 and 3401 of 3995; how 3147 and 3401 of 4024; both 3191 and 3401 of 3995
+  0%, turns, 200, replace: fresh 0 and 2669 of 3698; names 2462 and 2833 of 3806; how 2483 and 2835 of 3806; both 2462 and 2833 of 3806
+  0%, turns, 200, stronger: fresh 0 and 3390 of 3390; names 3500 and 3500 of 3500; how 3500 and 3500 of 3500; both 3500 and 3500 of 3500
+  0%, turns, 200, weaker: fresh 0 and 3849 of 4184; names 3144 and 3995 of 4377; how 3847 and 4024 of 4377; both 3144 and 3995 of 4377
+  0%, seeds, 200, drop: fresh 0 and 4126 of 4184; names 4090 and 4173 of 4231; how 4128 and 4179 of 4237; both 4090 and 4173 of 4231
+  0%, seeds, 200, replace: fresh 0 and 3916 of 3916; names 3963 and 3963 of 3963; how 3969 and 3969 of 3969; both 3963 and 3963 of 3963
+  0%, seeds, 200, seed: fresh 0 and 4126 of 4184; names 4184 and 4184 of 4184; how 4184 and 4184 of 4184; both 4184 and 4184 of 4184
+  0%, seeds, 200, weaker: fresh 0 and 3916 of 4184; names 3208 and 3963 of 4242; how 3792 and 3969 of 4242; both 3208 and 3963 of 4242
+  0%, edit, 200, add: fresh 0 and 2015 of 2093; names 2159 and 2159 of 2159; how 2147 and 2147 of 2147; both 2159 and 2159 of 2159
+  0%, edit, 200, back: fresh 0 and 2152 of 2191; names 2272 and 2272 of 2272; how 2262 and 2262 of 2262; both 2272 and 2272 of 2272
+  0%, edit, 200, coefficient: fresh 0 and 2120 of 2300; names 2054 and 2240 of 2380; how 2045 and 2227 of 2371; both 2054 and 2240 of 2380
+  0%, edit, 200, drop: fresh 0 and 2026 of 2373; names 1882 and 2099 of 2465; how 1873 and 2090 of 2453; both 1882 and 2099 of 2465
+  0%, edit, 200, factor: fresh 0 and 2283 of 2283; names 2383 and 2383 of 2383; how 1859 and 2359 of 2378; both 2383 and 2383 of 2383
+  0%, edit, 200, same: fresh 0 and 2281 of 2281; names 2369 and 2369 of 2369; how 2359 and 2359 of 2359; both 2369 and 2369 of 2369
+  0%, edit, 200, stronger: fresh 0 and 2217 of 2217; names 2308 and 2308 of 2308; how 2294 and 2294 of 2294; both 2308 and 2308 of 2308
+  0%, edit, 200, weaker: fresh 0 and 2227 of 2342; names 1924 and 2302 of 2434; how 2214 and 2294 of 2418; both 1924 and 2302 of 2434
+  0%, grow, 200, add: fresh 0 and 5419 of 5532; names 5711 and 5711 of 5711; how 5711 and 5711 of 5711; both 5711 and 5711 of 5711
+  0%, grow, 200, stronger: fresh 0 and 6032 of 6032; names 6312 and 6312 of 6312; how 6312 and 6312 of 6312; both 6312 and 6312 of 6312
+  0%, turns, 20, back: fresh 0 and 2958 of 3234; names 3388 and 3388 of 3388; how 3391 and 3391 of 3391; both 3388 and 3388 of 3388
+  0%, turns, 20, drop: fresh 0 and 2841 of 3389; names 2900 and 3074 of 3630; how 2863 and 3080 of 3669; both 2900 and 3074 of 3630
+  0%, turns, 20, replace: fresh 0 and 2407 of 3426; names 2267 and 2595 of 3547; how 2290 and 2598 of 3547; both 2267 and 2595 of 3547
+  0%, turns, 20, stronger: fresh 0 and 3117 of 3117; names 3242 and 3242 of 3242; how 3242 and 3242 of 3242; both 3242 and 3242 of 3242
+  0%, turns, 20, weaker: fresh 0 and 3389 of 3712; names 2870 and 3630 of 4022; how 3531 and 3669 of 4022; both 2870 and 3630 of 4022
+  0%, seeds, 20, drop: fresh 0 and 3394 of 3450; names 3573 and 3642 of 3698; how 3638 and 3677 of 3733; both 3573 and 3642 of 3698
+  0%, seeds, 20, replace: fresh 0 and 3200 of 3200; names 3450 and 3450 of 3450; how 3485 and 3485 of 3485; both 3450 and 3450 of 3450
+  0%, seeds, 20, seed: fresh 0 and 3394 of 3712; names 3712 and 3712 of 3712; how 3712 and 3712 of 3712; both 3712 and 3712 of 3712
+  0%, seeds, 20, weaker: fresh 0 and 3200 of 3450; names 2833 and 3450 of 3768; how 3365 and 3485 of 3768; both 2833 and 3450 of 3768
+  10%, turns, 200, back: fresh 0 and 3373 of 3509; names 3650 and 3650 of 3650; how 3652 and 3652 of 3652; both 3650 and 3650 of 3650
+  10%, turns, 200, drop: fresh 0 and 3264 of 3849; names 3191 and 3401 of 3995; how 3147 and 3401 of 4024; both 3173 and 3401 of 4001
+  10%, turns, 200, replace: fresh 0 and 2669 of 3698; names 2462 and 2833 of 3806; how 2483 and 2835 of 3806; both 2467 and 2833 of 3806
+  10%, turns, 200, stronger: fresh 0 and 3390 of 3390; names 3500 and 3500 of 3500; how 3500 and 3500 of 3500; both 3500 and 3500 of 3500
+  10%, turns, 200, weaker: fresh 0 and 3849 of 4184; names 3144 and 3995 of 4377; how 3847 and 4024 of 4377; both 3401 and 4001 of 4377
+  10%, seeds, 200, drop: fresh 0 and 4126 of 4184; names 4090 and 4173 of 4231; how 4127 and 4179 of 4237; both 4114 and 4178 of 4236
+  10%, seeds, 200, replace: fresh 0 and 3916 of 3916; names 3963 and 3963 of 3963; how 3969 and 3969 of 3969; both 3968 and 3968 of 3968
+  10%, seeds, 200, seed: fresh 0 and 4126 of 4184; names 4184 and 4184 of 4184; how 4184 and 4184 of 4184; both 4184 and 4184 of 4184
+  10%, seeds, 200, weaker: fresh 0 and 3916 of 4184; names 3208 and 3963 of 4242; how 3792 and 3969 of 4242; both 3600 and 3968 of 4242
+  10%, edit, 200, add: fresh 0 and 2015 of 2093; names 2159 and 2159 of 2159; how 2147 and 2147 of 2147; both 2163 and 2163 of 2163
+  10%, edit, 200, back: fresh 0 and 2152 of 2191; names 2272 and 2272 of 2272; how 2262 and 2262 of 2262; both 2275 and 2275 of 2275
+  10%, edit, 200, coefficient: fresh 0 and 2120 of 2300; names 2054 and 2240 of 2380; how 2045 and 2227 of 2371; both 2069 and 2245 of 2382
+  10%, edit, 200, drop: fresh 0 and 2026 of 2373; names 1882 and 2099 of 2465; how 1873 and 2090 of 2453; both 1884 and 2103 of 2470
+  10%, edit, 200, factor: fresh 0 and 2283 of 2283; names 2383 and 2383 of 2383; how 1857 and 2359 of 2378; both 2368 and 2385 of 2388
+  10%, edit, 200, same: fresh 0 and 2281 of 2281; names 2369 and 2369 of 2369; how 2359 and 2359 of 2359; both 2374 and 2374 of 2374
+  10%, edit, 200, stronger: fresh 0 and 2217 of 2217; names 2308 and 2308 of 2308; how 2294 and 2294 of 2294; both 2312 and 2312 of 2312
+  10%, edit, 200, weaker: fresh 0 and 2227 of 2342; names 1924 and 2302 of 2434; how 2214 and 2294 of 2418; both 2079 and 2311 of 2437
+  10%, grow, 200, add: fresh 0 and 5419 of 5532; names 5711 and 5711 of 5711; how 5711 and 5711 of 5711; both 5711 and 5711 of 5711
+  10%, grow, 200, stronger: fresh 0 and 6032 of 6032; names 6312 and 6312 of 6312; how 6312 and 6312 of 6312; both 6312 and 6312 of 6312
+  10%, turns, 20, back: fresh 0 and 2958 of 3234; names 3388 and 3388 of 3388; how 3391 and 3391 of 3391; both 3389 and 3389 of 3389
+  10%, turns, 20, drop: fresh 0 and 2841 of 3389; names 2900 and 3074 of 3630; how 2863 and 3080 of 3669; both 2885 and 3078 of 3641
+  10%, turns, 20, replace: fresh 0 and 2407 of 3426; names 2267 and 2595 of 3547; how 2290 and 2598 of 3547; both 2272 and 2596 of 3547
+  10%, turns, 20, stronger: fresh 0 and 3117 of 3117; names 3242 and 3242 of 3242; how 3242 and 3242 of 3242; both 3242 and 3242 of 3242
+  10%, turns, 20, weaker: fresh 0 and 3389 of 3712; names 2870 and 3630 of 4022; how 3531 and 3669 of 4022; both 3104 and 3641 of 4022
+  10%, seeds, 20, drop: fresh 0 and 3394 of 3450; names 3573 and 3642 of 3698; how 3638 and 3677 of 3733; both 3617 and 3667 of 3723
+  10%, seeds, 20, replace: fresh 0 and 3200 of 3200; names 3450 and 3450 of 3450; how 3485 and 3485 of 3485; both 3475 and 3475 of 3475
+  10%, seeds, 20, seed: fresh 0 and 3394 of 3712; names 3712 and 3712 of 3712; how 3712 and 3712 of 3712; both 3712 and 3712 of 3712
+  10%, seeds, 20, weaker: fresh 0 and 3200 of 3450; names 2833 and 3450 of 3768; how 3365 and 3485 of 3768; both 3189 and 3475 of 3768
+  100%, turns, 200, back: fresh 0 and 3373 of 3509; names 3650 and 3650 of 3650; how 3652 and 3652 of 3652; both 3652 and 3652 of 3652
+  100%, turns, 200, drop: fresh 0 and 3264 of 3849; names 3191 and 3401 of 3995; how 3147 and 3401 of 4024; both 3145 and 3401 of 4024
+  100%, turns, 200, replace: fresh 0 and 2669 of 3698; names 2462 and 2833 of 3806; how 2483 and 2835 of 3806; both 2487 and 2835 of 3806
+  100%, turns, 200, stronger: fresh 0 and 3390 of 3390; names 3500 and 3500 of 3500; how 3500 and 3500 of 3500; both 3500 and 3500 of 3500
+  100%, turns, 200, weaker: fresh 0 and 3849 of 4184; names 3144 and 3995 of 4377; how 3847 and 4024 of 4377; both 3858 and 4024 of 4377
+  100%, seeds, 200, drop: fresh 0 and 4126 of 4184; names 4090 and 4173 of 4231; how 4126 and 4179 of 4237; both 4128 and 4179 of 4237
+  100%, seeds, 200, replace: fresh 0 and 3916 of 3916; names 3963 and 3963 of 3963; how 3969 and 3969 of 3969; both 3969 and 3969 of 3969
+  100%, seeds, 200, seed: fresh 0 and 4126 of 4184; names 4184 and 4184 of 4184; how 4184 and 4184 of 4184; both 4184 and 4184 of 4184
+  100%, seeds, 200, weaker: fresh 0 and 3916 of 4184; names 3208 and 3963 of 4242; how 3793 and 3969 of 4242; both 3799 and 3969 of 4242
+  100%, edit, 200, add: fresh 0 and 2015 of 2093; names 2159 and 2159 of 2159; how 2147 and 2147 of 2147; both 2161 and 2161 of 2161
+  100%, edit, 200, back: fresh 0 and 2152 of 2191; names 2272 and 2272 of 2272; how 2262 and 2262 of 2262; both 2275 and 2275 of 2275
+  100%, edit, 200, coefficient: fresh 0 and 2120 of 2300; names 2054 and 2240 of 2380; how 2045 and 2227 of 2371; both 2094 and 2248 of 2384
+  100%, edit, 200, drop: fresh 0 and 2026 of 2373; names 1882 and 2099 of 2465; how 1873 and 2090 of 2453; both 1886 and 2103 of 2471
+  100%, edit, 200, factor: fresh 0 and 2283 of 2283; names 2383 and 2383 of 2383; how 1856 and 2359 of 2378; both 2332 and 2386 of 2391
+  100%, edit, 200, same: fresh 0 and 2281 of 2281; names 2369 and 2369 of 2369; how 2359 and 2359 of 2359; both 2375 and 2375 of 2375
+  100%, edit, 200, stronger: fresh 0 and 2217 of 2217; names 2308 and 2308 of 2308; how 2294 and 2294 of 2294; both 2309 and 2309 of 2309
+  100%, edit, 200, weaker: fresh 0 and 2227 of 2342; names 1924 and 2302 of 2434; how 2214 and 2294 of 2418; both 2235 and 2314 of 2437
+  100%, grow, 200, add: fresh 0 and 5419 of 5532; names 5711 and 5711 of 5711; how 5711 and 5711 of 5711; both 5711 and 5711 of 5711
+  100%, grow, 200, stronger: fresh 0 and 6032 of 6032; names 6312 and 6312 of 6312; how 6312 and 6312 of 6312; both 6312 and 6312 of 6312
+  100%, turns, 20, back: fresh 0 and 2958 of 3234; names 3388 and 3388 of 3388; how 3391 and 3391 of 3391; both 3391 and 3391 of 3391
+  100%, turns, 20, drop: fresh 0 and 2841 of 3389; names 2900 and 3074 of 3630; how 2863 and 3080 of 3669; both 2862 and 3082 of 3671
+  100%, turns, 20, replace: fresh 0 and 2407 of 3426; names 2267 and 2595 of 3547; how 2290 and 2598 of 3547; both 2292 and 2598 of 3547
+  100%, turns, 20, stronger: fresh 0 and 3117 of 3117; names 3242 and 3242 of 3242; how 3242 and 3242 of 3242; both 3242 and 3242 of 3242
+  100%, turns, 20, weaker: fresh 0 and 3389 of 3712; names 2870 and 3630 of 4022; how 3531 and 3669 of 4022; both 3539 and 3671 of 4022
+  100%, seeds, 20, drop: fresh 0 and 3394 of 3450; names 3573 and 3642 of 3698; how 3638 and 3677 of 3733; both 3638 and 3677 of 3733
+  100%, seeds, 20, replace: fresh 0 and 3200 of 3200; names 3450 and 3450 of 3450; how 3485 and 3485 of 3485; both 3486 and 3486 of 3486
+  100%, seeds, 20, seed: fresh 0 and 3394 of 3712; names 3712 and 3712 of 3712; how 3712 and 3712 of 3712; both 3712 and 3712 of 3712
+  100%, seeds, 20, weaker: fresh 0 and 3200 of 3450; names 2833 and 3450 of 3768; how 3365 and 3485 of 3768; both 3371 and 3486 of 3768
+
+== time and small objects against fresh, for fresh, unit, sparse, difference, mixed, later, held
+  turns, 200, 0%: fresh ms 32.9 36.2 51.5 73.4 53.8 63.2 82.7
+    names: time 0.84 0.78 0.73 0.71 0.75 0.68 0.61; objects 0.84 0.77 0.72 0.69 0.75 0.67 0.62
+    how: time 0.97 0.93 0.85 0.80 0.84 0.77 0.68; objects 0.98 0.94 0.86 0.80 0.84 0.77 0.69
+    both: time 0.84 0.78 0.73 0.70 0.75 0.67 0.61; objects 0.84 0.77 0.72 0.69 0.75 0.67 0.62
+    how against names: time 1.15 1.20 1.17 1.14 1.12 1.14 1.12; objects 1.16 1.23 1.18 1.16 1.13 1.14 1.10
+  turns, 200, 10%: fresh ms 34.6 38.5 54.6 78.7 56.7 67.6 86.5
+    names: time 0.86 0.78 0.74 0.72 0.77 0.70 0.65; objects 0.85 0.76 0.72 0.70 0.75 0.69 0.64
+    how: time 0.93 0.87 0.80 0.75 0.80 0.73 0.65; objects 0.93 0.88 0.80 0.75 0.80 0.73 0.65
+    both: time 0.86 0.79 0.74 0.72 0.77 0.69 0.64; objects 0.85 0.76 0.72 0.69 0.75 0.68 0.63
+    how against names: time 1.08 1.11 1.08 1.04 1.04 1.04 1.00; objects 1.10 1.15 1.11 1.07 1.06 1.06 1.02
+  turns, 200, 100%: fresh ms 53.7 63.0 90.6 131.8 91.7 117.2 140.9
+    names: time 0.90 0.80 0.75 0.76 0.82 0.77 0.78; objects 0.88 0.76 0.71 0.72 0.79 0.74 0.75
+    how: time 0.70 0.61 0.55 0.51 0.59 0.52 0.50; objects 0.69 0.59 0.54 0.50 0.58 0.51 0.50
+    both: time 0.72 0.64 0.57 0.54 0.61 0.54 0.52; objects 0.70 0.61 0.55 0.52 0.59 0.53 0.51
+    how against names: time 0.78 0.76 0.73 0.67 0.72 0.67 0.64; objects 0.79 0.77 0.76 0.69 0.73 0.70 0.66
+  seeds, 200, 0%: fresh ms 40.0 40.7 54.1 70.5 52.2 60.4 74.3
+    names: time 0.76 0.65 0.63 0.57 0.69 0.60 0.60; objects 0.76 0.65 0.62 0.57 0.69 0.61 0.61
+    how: time 0.81 0.71 0.68 0.60 0.73 0.63 0.62; objects 0.81 0.72 0.67 0.61 0.73 0.64 0.62
+    both: time 0.76 0.65 0.63 0.57 0.68 0.60 0.60; objects 0.76 0.65 0.62 0.57 0.69 0.61 0.61
+    how against names: time 1.07 1.09 1.07 1.06 1.06 1.05 1.04; objects 1.07 1.11 1.08 1.07 1.05 1.05 1.03
+  seeds, 200, 10%: fresh ms 42.6 44.0 57.6 76.1 55.7 64.8 77.3
+    names: time 0.77 0.66 0.64 0.58 0.70 0.62 0.63; objects 0.77 0.65 0.62 0.57 0.69 0.62 0.62
+    how: time 0.77 0.66 0.63 0.56 0.69 0.60 0.60; objects 0.78 0.67 0.63 0.56 0.69 0.60 0.60
+    both: time 0.76 0.63 0.62 0.55 0.68 0.60 0.61; objects 0.76 0.63 0.60 0.55 0.68 0.60 0.60
+    how against names: time 1.00 1.01 0.99 0.96 0.98 0.96 0.95; objects 1.01 1.04 1.01 0.99 1.00 0.98 0.96
+  seeds, 200, 100%: fresh ms 65.0 71.4 95.3 131.5 90.1 109.2 122.9
+    names: time 0.81 0.67 0.64 0.62 0.73 0.67 0.71; objects 0.79 0.64 0.60 0.59 0.71 0.65 0.68
+    how: time 0.59 0.48 0.44 0.38 0.50 0.43 0.46; objects 0.58 0.46 0.43 0.37 0.51 0.43 0.45
+    both: time 0.60 0.49 0.45 0.39 0.51 0.44 0.46; objects 0.59 0.47 0.43 0.38 0.51 0.44 0.46
+    how against names: time 0.73 0.71 0.70 0.61 0.69 0.64 0.64; objects 0.74 0.72 0.71 0.63 0.71 0.67 0.67
+  edit, 200, 0%: fresh ms 38.9 47.6 63.6 82.6 56.3 60.8 67.1
+    names: time 0.69 0.59 0.55 0.53 0.68 0.60 0.59; objects 0.69 0.58 0.54 0.52 0.68 0.59 0.59
+    how: time 0.81 0.73 0.68 0.65 0.77 0.69 0.67; objects 0.79 0.73 0.68 0.65 0.76 0.68 0.66
+    both: time 0.69 0.59 0.55 0.52 0.67 0.59 0.59; objects 0.69 0.58 0.54 0.52 0.68 0.59 0.59
+    how against names: time 1.16 1.25 1.24 1.23 1.13 1.16 1.13; objects 1.16 1.26 1.26 1.25 1.13 1.15 1.11
+  edit, 200, 10%: fresh ms 40.9 51.6 69.3 89.8 59.4 65.4 71.7
+    names: time 0.71 0.60 0.55 0.54 0.69 0.61 0.62; objects 0.70 0.58 0.54 0.52 0.68 0.60 0.61
+    how: time 0.76 0.68 0.62 0.60 0.72 0.64 0.64; objects 0.76 0.68 0.63 0.59 0.73 0.64 0.63
+    both: time 0.71 0.60 0.55 0.53 0.69 0.61 0.62; objects 0.70 0.59 0.53 0.52 0.68 0.60 0.61
+    how against names: time 1.07 1.13 1.13 1.10 1.04 1.04 1.02; objects 1.08 1.17 1.17 1.14 1.06 1.06 1.04
+  edit, 200, 100%: fresh ms 65.9 87.9 120.5 163.8 94.7 113.1 120.0
+    names: time 0.77 0.63 0.59 0.58 0.74 0.69 0.72; objects 0.75 0.59 0.55 0.54 0.72 0.67 0.70
+    how: time 0.57 0.47 0.42 0.39 0.54 0.46 0.47; objects 0.56 0.45 0.40 0.37 0.53 0.46 0.48
+    both: time 0.57 0.47 0.42 0.39 0.54 0.47 0.48; objects 0.57 0.44 0.40 0.37 0.53 0.46 0.49
+    how against names: time 0.73 0.73 0.72 0.67 0.72 0.66 0.65; objects 0.75 0.75 0.74 0.69 0.74 0.69 0.69
+  grow, 200, 0%: fresh ms 23.5 39.5 44.3 51.9 27.7 33.0 37.5
+    names: time 0.53 0.39 0.36 0.35 0.58 0.54 0.54; objects 0.54 0.38 0.35 0.34 0.58 0.54 0.55
+    how: time 0.61 0.48 0.45 0.44 0.66 0.63 0.62; objects 0.61 0.48 0.45 0.44 0.65 0.62 0.61
+    both: time 0.53 0.38 0.36 0.35 0.58 0.54 0.54; objects 0.54 0.38 0.35 0.34 0.58 0.54 0.55
+    how against names: time 1.14 1.25 1.24 1.25 1.13 1.15 1.13; objects 1.14 1.28 1.28 1.29 1.12 1.14 1.11
+  grow, 200, 10%: fresh ms 25.2 42.9 48.3 57.3 29.3 35.4 39.7
+    names: time 0.56 0.41 0.38 0.38 0.60 0.57 0.58; objects 0.56 0.39 0.36 0.35 0.60 0.56 0.57
+    how: time 0.58 0.44 0.42 0.40 0.62 0.59 0.59; objects 0.58 0.44 0.41 0.40 0.62 0.59 0.59
+    both: time 0.56 0.41 0.38 0.38 0.60 0.57 0.58; objects 0.56 0.39 0.37 0.36 0.60 0.56 0.57
+    how against names: time 1.03 1.07 1.10 1.06 1.03 1.03 1.02; objects 1.04 1.13 1.14 1.12 1.04 1.05 1.03
+  grow, 200, 100%: fresh ms 43.5 78.6 91.9 116.3 49.7 62.5 69.6
+    names: time 0.67 0.50 0.44 0.46 0.69 0.68 0.70; objects 0.65 0.45 0.40 0.42 0.66 0.65 0.68
+    how: time 0.44 0.31 0.27 0.25 0.46 0.43 0.44; objects 0.44 0.29 0.26 0.25 0.46 0.43 0.45
+    both: time 0.45 0.32 0.28 0.27 0.47 0.44 0.45; objects 0.45 0.30 0.27 0.26 0.47 0.44 0.46
+    how against names: time 0.65 0.62 0.62 0.55 0.66 0.63 0.62; objects 0.68 0.64 0.65 0.58 0.69 0.66 0.66
+  turns, 20, 0%: fresh ms 29.6 29.8 44.9 70.9 44.6 59.3 62.7
+    names: time 0.85 0.83 0.77 0.71 0.78 0.72 0.71; objects 0.86 0.82 0.77 0.70 0.78 0.72 0.72
+    how: time 0.97 0.96 0.88 0.81 0.87 0.82 0.78; objects 0.98 0.97 0.88 0.81 0.87 0.81 0.79
+    both: time 0.85 0.83 0.76 0.71 0.78 0.72 0.71; objects 0.86 0.82 0.77 0.70 0.78 0.72 0.72
+    how against names: time 1.14 1.16 1.14 1.14 1.12 1.13 1.10; objects 1.15 1.18 1.15 1.15 1.12 1.13 1.09
+  turns, 20, 10%: fresh ms 30.9 31.2 47.2 76.1 47.2 62.7 65.3
+    names: time 0.87 0.84 0.79 0.73 0.79 0.74 0.75; objects 0.87 0.82 0.78 0.71 0.79 0.73 0.74
+    how: time 0.92 0.91 0.83 0.76 0.83 0.77 0.75; objects 0.94 0.92 0.84 0.75 0.83 0.77 0.75
+    both: time 0.88 0.84 0.79 0.72 0.79 0.74 0.74; objects 0.87 0.82 0.78 0.70 0.79 0.73 0.73
+    how against names: time 1.06 1.09 1.05 1.04 1.04 1.04 1.00; objects 1.08 1.12 1.08 1.06 1.05 1.05 1.01
+  turns, 20, 100%: fresh ms 47.1 49.1 72.6 126.0 75.1 105.2 101.6
+    names: time 0.94 0.89 0.84 0.78 0.86 0.82 0.88; objects 0.91 0.85 0.81 0.74 0.84 0.79 0.86
+    how: time 0.71 0.66 0.61 0.52 0.61 0.56 0.58; objects 0.70 0.65 0.61 0.51 0.61 0.55 0.58
+    both: time 0.74 0.70 0.63 0.55 0.63 0.58 0.60; objects 0.72 0.67 0.62 0.53 0.63 0.57 0.59
+    how against names: time 0.76 0.75 0.73 0.67 0.72 0.68 0.66; objects 0.77 0.76 0.75 0.69 0.73 0.70 0.67
+  seeds, 20, 0%: fresh ms 29.3 36.5 42.2 73.4 40.8 51.0 51.8
+    names: time 0.78 0.75 0.71 0.60 0.75 0.67 0.73; objects 0.80 0.75 0.71 0.60 0.75 0.68 0.74
+    how: time 0.82 0.79 0.75 0.63 0.78 0.70 0.76; objects 0.84 0.80 0.75 0.64 0.78 0.71 0.76
+    both: time 0.78 0.74 0.71 0.60 0.74 0.67 0.73; objects 0.80 0.75 0.71 0.60 0.75 0.68 0.74
+    how against names: time 1.05 1.06 1.05 1.05 1.03 1.04 1.03; objects 1.05 1.07 1.05 1.06 1.04 1.04 1.03
+  seeds, 20, 10%: fresh ms 30.2 38.3 44.1 78.0 42.9 53.8 53.4
+    names: time 0.81 0.76 0.73 0.62 0.76 0.70 0.76; objects 0.80 0.75 0.71 0.61 0.75 0.69 0.75
+    how: time 0.79 0.75 0.72 0.60 0.74 0.67 0.74; objects 0.80 0.76 0.71 0.60 0.74 0.68 0.73
+    both: time 0.79 0.75 0.71 0.60 0.74 0.68 0.75; objects 0.79 0.74 0.70 0.59 0.74 0.68 0.73
+    how against names: time 0.98 0.98 0.98 0.96 0.97 0.96 0.96; objects 1.00 1.01 1.00 0.98 0.99 0.98 0.97
+  seeds, 20, 100%: fresh ms 45.7 56.7 66.0 128.6 64.8 86.5 77.7
+    names: time 0.86 0.82 0.78 0.69 0.81 0.76 0.86; objects 0.84 0.79 0.75 0.66 0.78 0.74 0.84
+    how: time 0.61 0.59 0.55 0.43 0.57 0.50 0.59; objects 0.61 0.56 0.53 0.42 0.56 0.51 0.58
+    both: time 0.62 0.60 0.55 0.44 0.58 0.51 0.60; objects 0.62 0.57 0.53 0.43 0.57 0.51 0.58
+    how against names: time 0.71 0.71 0.70 0.62 0.70 0.66 0.68; objects 0.73 0.71 0.70 0.63 0.72 0.68 0.69
+
+== the streams by themselves, all sets: those where fresh takes 0.1 ms or more
+  turns, 200, 0%, names: 1698 streams, median 0.86, 5th percentile 0.10, 95th 1.07, largest 1.31; slower 944 of 2983; most lost 69 us, most won 1429 us
+  turns, 200, 0%, how: 1698 streams, median 0.92, 5th percentile 0.18, 95th 1.18, largest 2.19; slower 1142 of 2983; most lost 254 us, most won 1400 us
+  turns, 200, 0%, both: 1698 streams, median 0.85, 5th percentile 0.10, 95th 1.05, largest 1.39; slower 840 of 2983; most lost 54 us, most won 1444 us
+  turns, 200, 10%, names: 1769 streams, median 0.81, 5th percentile 0.23, 95th 1.06, largest 1.39; slower 939 of 2983; most lost 60 us, most won 1364 us
+  turns, 200, 10%, how: 1769 streams, median 0.91, 5th percentile 0.18, 95th 1.14, largest 2.02; slower 1043 of 2983; most lost 259 us, most won 1412 us
+  turns, 200, 10%, both: 1769 streams, median 0.83, 5th percentile 0.18, 95th 1.06, largest 1.54; slower 883 of 2983; most lost 72 us, most won 1379 us
+  turns, 200, 100%, names: 1956 streams, median 0.92, 5th percentile 0.50, 95th 1.13, largest 2.95; slower 1027 of 2983; most lost 272 us, most won 1734 us
+  turns, 200, 100%, how: 1956 streams, median 0.60, 5th percentile 0.19, 95th 1.06, largest 1.35; slower 895 of 2983; most lost 59 us, most won 2114 us
+  turns, 200, 100%, both: 1956 streams, median 0.65, 5th percentile 0.20, 95th 1.07, largest 1.27; slower 931 of 2983; most lost 57 us, most won 2053 us
+  seeds, 200, 0%, names: 1692 streams, median 0.84, 5th percentile 0.08, 95th 1.05, largest 1.26; slower 864 of 2983; most lost 54 us, most won 1247 us
+  seeds, 200, 0%, how: 1692 streams, median 0.88, 5th percentile 0.14, 95th 1.06, largest 1.67; slower 915 of 2983; most lost 217 us, most won 1204 us
+  seeds, 200, 0%, both: 1692 streams, median 0.84, 5th percentile 0.08, 95th 1.05, largest 1.26; slower 820 of 2983; most lost 69 us, most won 1246 us
+  seeds, 200, 10%, names: 1775 streams, median 0.54, 5th percentile 0.16, 95th 1.06, largest 1.52; slower 860 of 2983; most lost 81 us, most won 1330 us
+  seeds, 200, 10%, how: 1775 streams, median 0.65, 5th percentile 0.13, 95th 1.06, largest 1.43; slower 876 of 2983; most lost 164 us, most won 1362 us
+  seeds, 200, 10%, both: 1775 streams, median 0.53, 5th percentile 0.13, 95th 1.06, largest 1.31; slower 837 of 2983; most lost 53 us, most won 1426 us
+  seeds, 200, 100%, names: 1910 streams, median 0.81, 5th percentile 0.37, 95th 1.05, largest 1.50; slower 881 of 2983; most lost 105 us, most won 2730 us
+  seeds, 200, 100%, how: 1910 streams, median 0.36, 5th percentile 0.13, 95th 1.05, largest 1.36; slower 882 of 2983; most lost 69 us, most won 2992 us
+  seeds, 200, 100%, both: 1910 streams, median 0.39, 5th percentile 0.14, 95th 1.05, largest 1.33; slower 892 of 2983; most lost 64 us, most won 2971 us
+  edit, 200, 0%, names: 1781 streams, median 0.55, 5th percentile 0.09, 95th 1.04, largest 1.27; slower 754 of 2983; most lost 41 us, most won 1064 us
+  edit, 200, 0%, how: 1781 streams, median 0.78, 5th percentile 0.15, 95th 1.11, largest 1.59; slower 887 of 2983; most lost 199 us, most won 1041 us
+  edit, 200, 0%, both: 1781 streams, median 0.54, 5th percentile 0.08, 95th 1.03, largest 1.27; slower 687 of 2983; most lost 44 us, most won 1064 us
+  edit, 200, 10%, names: 1891 streams, median 0.53, 5th percentile 0.16, 95th 1.04, largest 1.55; slower 669 of 2983; most lost 91 us, most won 1074 us
+  edit, 200, 10%, how: 1891 streams, median 0.65, 5th percentile 0.15, 95th 1.08, largest 1.51; slower 780 of 2983; most lost 175 us, most won 1054 us
+  edit, 200, 10%, both: 1891 streams, median 0.53, 5th percentile 0.14, 95th 1.04, largest 1.45; slower 650 of 2983; most lost 117 us, most won 1078 us
+  edit, 200, 100%, names: 2135 streams, median 0.74, 5th percentile 0.37, 95th 1.06, largest 2.22; slower 772 of 2983; most lost 168 us, most won 1456 us
+  edit, 200, 100%, how: 2135 streams, median 0.44, 5th percentile 0.15, 95th 1.03, largest 1.43; slower 684 of 2983; most lost 75 us, most won 1766 us
+  edit, 200, 100%, both: 2135 streams, median 0.45, 5th percentile 0.15, 95th 1.03, largest 1.73; slower 700 of 2983; most lost 87 us, most won 1755 us
+  grow, 200, 0%, names: 824 streams, median 0.16, 5th percentile 0.08, 95th 1.02, largest 1.27; slower 624 of 2983; most lost 34 us, most won 587 us
+  grow, 200, 0%, how: 824 streams, median 0.26, 5th percentile 0.14, 95th 1.03, largest 1.46; slower 699 of 2983; most lost 100 us, most won 507 us
+  grow, 200, 0%, both: 824 streams, median 0.16, 5th percentile 0.08, 95th 1.01, largest 1.12; slower 553 of 2983; most lost 45 us, most won 590 us
+  grow, 200, 10%, names: 956 streams, median 0.24, 5th percentile 0.11, 95th 1.00, largest 1.24; slower 520 of 2983; most lost 67 us, most won 608 us
+  grow, 200, 10%, how: 956 streams, median 0.24, 5th percentile 0.13, 95th 1.03, largest 1.48; slower 599 of 2983; most lost 103 us, most won 562 us
+  grow, 200, 10%, both: 956 streams, median 0.23, 5th percentile 0.11, 95th 1.01, largest 1.21; slower 527 of 2983; most lost 30 us, most won 610 us
+  grow, 200, 100%, names: 1802 streams, median 0.55, 5th percentile 0.26, 95th 1.00, largest 1.58; slower 612 of 2983; most lost 161 us, most won 1273 us
+  grow, 200, 100%, how: 1802 streams, median 0.24, 5th percentile 0.12, 95th 0.98, largest 1.28; slower 540 of 2983; most lost 39 us, most won 1344 us
+  grow, 200, 100%, both: 1802 streams, median 0.26, 5th percentile 0.13, 95th 0.98, largest 1.47; slower 527 of 2983; most lost 58 us, most won 1331 us
+  turns, 20, 0%, names: 1521 streams, median 0.88, 5th percentile 0.11, 95th 1.06, largest 1.42; slower 1007 of 2983; most lost 46 us, most won 296 us
+  turns, 20, 0%, how: 1521 streams, median 0.93, 5th percentile 0.19, 95th 1.19, largest 2.29; slower 1229 of 2983; most lost 136 us, most won 281 us
+  turns, 20, 0%, both: 1521 streams, median 0.87, 5th percentile 0.11, 95th 1.06, largest 1.35; slower 897 of 2983; most lost 42 us, most won 297 us
+  turns, 20, 10%, names: 1617 streams, median 0.84, 5th percentile 0.26, 95th 1.06, largest 1.32; slower 934 of 2983; most lost 55 us, most won 293 us
+  turns, 20, 10%, how: 1617 streams, median 0.92, 5th percentile 0.19, 95th 1.13, largest 1.78; slower 1057 of 2983; most lost 104 us, most won 305 us
+  turns, 20, 10%, both: 1617 streams, median 0.85, 5th percentile 0.20, 95th 1.06, largest 1.26; slower 931 of 2983; most lost 56 us, most won 298 us
+  turns, 20, 100%, names: 1819 streams, median 0.94, 5th percentile 0.56, 95th 1.15, largest 3.05; slower 1140 of 2983; most lost 282 us, most won 557 us
+  turns, 20, 100%, how: 1819 streams, median 0.62, 5th percentile 0.21, 95th 1.05, largest 1.41; slower 949 of 2983; most lost 53 us, most won 717 us
+  turns, 20, 100%, both: 1819 streams, median 0.68, 5th percentile 0.22, 95th 1.07, largest 1.39; slower 973 of 2983; most lost 98 us, most won 711 us
+  seeds, 20, 0%, names: 1430 streams, median 0.91, 5th percentile 0.09, 95th 1.05, largest 1.37; slower 936 of 2983; most lost 49 us, most won 326 us
+  seeds, 20, 0%, how: 1430 streams, median 0.91, 5th percentile 0.15, 95th 1.07, largest 1.34; slower 913 of 2983; most lost 61 us, most won 349 us
+  seeds, 20, 0%, both: 1430 streams, median 0.90, 5th percentile 0.09, 95th 1.04, largest 1.22; slower 805 of 2983; most lost 28 us, most won 328 us
+  seeds, 20, 10%, names: 1502 streams, median 0.86, 5th percentile 0.20, 95th 1.06, largest 1.27; slower 908 of 2983; most lost 35 us, most won 410 us
+  seeds, 20, 10%, how: 1502 streams, median 0.88, 5th percentile 0.15, 95th 1.05, largest 1.25; slower 892 of 2983; most lost 54 us, most won 440 us
+  seeds, 20, 10%, both: 1502 streams, median 0.84, 5th percentile 0.16, 95th 1.06, largest 1.30; slower 883 of 2983; most lost 49 us, most won 443 us
+  seeds, 20, 100%, names: 1705 streams, median 0.88, 5th percentile 0.46, 95th 1.08, largest 1.77; slower 950 of 2983; most lost 138 us, most won 557 us
+  seeds, 20, 100%, how: 1705 streams, median 0.42, 5th percentile 0.15, 95th 1.04, largest 1.21; slower 927 of 2983; most lost 33 us, most won 779 us
+  seeds, 20, 100%, both: 1705 streams, median 0.44, 5th percentile 0.16, 95th 1.05, largest 1.37; slower 925 of 2983; most lost 50 us, most won 767 us
+
+== memory for each contradiction at the start, KB, and the numbers in what is kept
+  fresh: 96 contradictions, names 0.43 KB, 13 numbers, how 1.28 KB, 25 numbers, both 1.28 KB, 37 numbers
+  unit: 98 contradictions, names 0.42 KB, 14 numbers, how 1.25 KB, 27 numbers, both 1.46 KB, 41 numbers
+  sparse: 117 contradictions, names 0.35 KB, 16 numbers, how 1.23 KB, 29 numbers, both 1.40 KB, 44 numbers
+  difference: 234 contradictions, names 0.44 KB, 16 numbers, how 0.96 KB, 24 numbers, both 1.14 KB, 40 numbers
+  mixed: 139 contradictions, names 0.44 KB, 13 numbers, how 1.18 KB, 24 numbers, both 1.33 KB, 36 numbers
+  later: 178 contradictions, names 0.46 KB, 14 numbers, how 1.38 KB, 27 numbers, both 1.50 KB, 41 numbers
+  held: 184 contradictions, names 0.56 KB, 15 numbers, how 1.45 KB, 29 numbers, both 1.56 KB, 44 numbers
+
+== rules, for turns, seeds, edit with at most 200 rows
+  R1 names/fresh at 0%, 0.90: True, largest 0.840 in 21
+  R2 names/how at 0%, 0.95: False, largest 0.965, 2 of 21 fail: {'later seeds': 0.951, 'held seeds': 0.965}
+  R3 how/names at 100%, 0.90: True, largest 0.776 in 21
+  R4 both/names at 0%, 1.02: True, largest 1.002 in 21
+  R4 both/the better one at 10%, 1.02: True, largest 1.014 in 21
+  R4 both/how at 100%, 1.05: False, largest 1.058, 1 of 21 fail: {'difference turns': 1.058}
+  R5 95th percentile against fresh, 1.10: False, largest 1.183, 4 of 27 fail: {'how 0% turns': 1.183, 'how 10% turns': 1.143, 'names 100% turns': 1.133, 'how 0% edit': 1.106}
+  R5 no stream loses 100 ms: True
+  R6 at most 10 KB: True, 1.56
+  R7 how and both leave no more requests without a derivation than names: True, {'fresh': 318, 'names': 531, 'how': 374, 'both': 439}
+
+== rules in the second run, with the same counts and objects
+  R1 names/fresh at 0%, 0.90: True, largest 0.845 in 21
+  R2 names/how at 0%, 0.95: False, largest 0.973, 2 of 21 fail: {'later seeds': 0.954, 'held seeds': 0.973}
+  R3 how/names at 100%, 0.90: True, largest 0.777 in 21
+  R4 both/names at 0%, 1.02: True, largest 0.997 in 21
+  R4 both/the better one at 10%, 1.02: True, largest 1.017 in 21
+  R4 both/how at 100%, 1.05: True, largest 1.048 in 21
+  R5 95th percentile against fresh, 1.10: False, largest 1.233, 3 of 27 fail: {'how 0% turns': 1.233, 'how 10% turns': 1.15, 'names 100% turns': 1.137}
+  R5 no stream loses 100 ms: True
+  R6 at most 10 KB: True, 1.52
+  R7 how and both leave no more requests without a derivation than names: True, {'fresh': 318, 'names': 531, 'how': 374, 'both': 439}
