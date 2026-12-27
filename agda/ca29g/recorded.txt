@@ -1,0 +1,42 @@
+compared: 5760 queries: all rows by number with their routes, and the same rows without them
+compared: the same rows and routes by CA25F where the request covers the plan
+queries: 5760
+  whose request covers the plan: 3096
+  without a successful row: 1628
+  with a row that only too little fuel keeps out: 1112
+  with an earlier decision on a key of the plan: 3960
+  with one route for several rows: 2662
+rows: 14622
+noticed: the row taken as decided before, in 3027 queries; the earlier decisions forgotten, in 2579
+refused: 11 malformed requests
+what one request does: stores solved (store), ends made by a whole search (ends), draws followed in replays (draws), and looks for a key among
+the decisions (decided). Engines: b the rows by CA27P, r the same with routes, f CA25F
+request | engine | store | ends | draws | decided
+16 keys, 8 blocks of 4 draws, 1 row | b | 8 | 0 | 0 | 171
+16 keys, 8 blocks of 4 draws, 1 row | r | 8 | 0 | 7 | 299
+16 keys, 8 blocks of 4 draws, 1 row | f | 0 | 255 | 0 | 9938
+16 keys, 8 blocks of 4 draws, 32 rows | b | 8 | 0 | 0 | 481
+16 keys, 8 blocks of 4 draws, 32 rows | r | 8 | 0 | 224 | 4577
+16 keys, 8 blocks of 4 draws, 32 rows | f | 0 | 255 | 0 | 95825
+64 keys, 8 blocks of 4 draws, 1 row | b | 8 | 0 | 0 | 219
+64 keys, 8 blocks of 4 draws, 1 row | r | 8 | 0 | 7 | 635
+64 keys, 8 blocks of 4 draws, 1 row | f | 0 | 255 | 0 | 42602
+64 keys, 8 blocks of 4 draws, 32 rows | b | 8 | 0 | 0 | 529
+64 keys, 8 blocks of 4 draws, 32 rows | r | 8 | 0 | 224 | 13841
+64 keys, 8 blocks of 4 draws, 32 rows | f | 0 | 255 | 0 | 379217
+64 keys, 32 blocks of 4 draws, 1 row | b | 32 | 0 | 0 | 971
+64 keys, 32 blocks of 4 draws, 1 row | r | 32 | 0 | 9 | 1646
+64 keys, 32 blocks of 4 draws, 1 row | f | 0 | 1023 | 0 | 201984
+64 keys, 32 blocks of 4 draws, 32 rows | b | 32 | 0 | 0 | 1281
+64 keys, 32 blocks of 4 draws, 32 rows | r | 32 | 0 | 288 | 22881
+64 keys, 32 blocks of 4 draws, 32 rows | f | 0 | 1023 | 0 | 1614641
+12 keys, 4 blocks of 10 draws, 1 row | b | 4 | 0 | 0 | 192
+12 keys, 4 blocks of 10 draws, 1 row | r | 4 | 0 | 12 | 371
+12 keys, 4 blocks of 10 draws, 1 row | f | 0 | 8191 | 0 | 249725
+16 keys, 4 blocks of 14 draws, 1 row | b | 4 | 0 | 0 | 294
+16 keys, 4 blocks of 14 draws, 1 row | r | 4 | 0 | 16 | 597
+16 keys, 4 blocks of 14 draws, 1 row | f | 0 | 131071 | 0 | 6160247
+64 keys, 4 blocks of 62 draws, 1 row | b | 4 | 0 | 0 | 2766
+64 keys, 4 blocks of 62 draws, 1 row | r | 4 | 0 | 64 | 7053
+64 keys, 4 blocks of 62 draws, 32 rows | b | 4 | 0 | 0 | 63309
+64 keys, 4 blocks of 62 draws, 32 rows | r | 4 | 0 | 2048 | 200493
