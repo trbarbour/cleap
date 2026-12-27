@@ -1,0 +1,3 @@
+# Step REP98 (doc/TASK-LEAN-AFTER-976.md): two environments that share coins differently and look the same.
+Cleap/Bridge/REP98Pair.lean
+Cleap/Tests/REP98Shared.lean
