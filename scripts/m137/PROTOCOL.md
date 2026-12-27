@@ -36,3 +36,7 @@ has reduced. The requests, the ways and the rules are the same.
 
 **So a third way,** `M137Cheap.know`: the term is read once, and an ordinary program computes the test and the rows. It is run beside the other two, first or last by the round, on all the same requests; everything is timed again, and the first figures are kept in `first/`. **Its rule, fixed before it was timed:** refused for the term in less than 10 ms at
 the median and 95 in 100, no verdict or row that differs, and no client request more than 5 ms slower than as it is, for the test and the rows together. New held-out cases for it: a choice inside a guard's result with 3,000 unread, and the request with 10^30 in both inputs.
+
+## Changed after the cases had run once with the third way
+
+It answered in 5 ms, but counted a long number written as successors twice, once for the test and once for the rows: 0.87 s with 3,000 of them, against 0.44 s as it is. Now one count serves both (`gets`). One held-out case had a mistake in its text, so the client requests hadn't begun. Everything is timed again, with the same rules.

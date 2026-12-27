@@ -244,6 +244,46 @@ def numRows (ns : List Nat) (e : Tm Γ a) (value : Option (Option Nat)) : Nat ×
   | none => s
   | some m => (s.1, s.2 ++ valueRows (pub ns) e m)
 
+/-- A number is total exactly if it can be counted, so one count is enough for both. An input of another type is only tested. -/
+def got : {a : Ty} → {v : Val a} → Part v → Option Nat
+  | .nat, _, p => num? p
+  | .bit, _, p | .pair _ _, _, p => if p.test then some 0 else none
+
+/-- The numbers of the inputs, or `none` if one isn't total. -/
+def gets : {Γ : Ctx} → {ρ : Env Γ} → Parts ρ → Option (List Nat)
+  | _, _, .nil => some []
+  | _, _, .cons p ps => match got p with
+    | none => none
+    | some n => (gets ps).map (n :: ·)
+  | _, _, .tested ρ => if envIsTotal ρ then some (envNums ρ) else none
+
+theorem got_eq {a : Ty} {v : Val a} (p : Part v) : got p = if p.test then some ((num? p).getD 0) else none := by
+  have hn (h : v.num? = none) : (num? p).getD 0 = 0 := by rw [num?_eq, h]; rfl
+  cases a with
+  | bit => unfold got; rw [hn (by cases v <;> rfl)]
+  | pair => unfold got; rw [hn (by cases v <;> rfl)]
+  | nat =>
+    show num? p = _
+    split
+    · rename_i h
+      obtain ⟨n, rfl⟩ := (p.test_iff.mp h).exists_ofNat
+      rw [num?_eq, PairSound.num?_ofNat]; rfl
+    · rename_i h
+      cases hm : num? p with
+      | none => rfl
+      | some m =>
+        rw [num?_eq] at hm
+        exact (h (p.test_iff.mpr (PairSound.eq_ofNat_of_num? hm ▸ Total.ofNat m))).elim
+
+/-- **One count says whether the inputs are total and what they are.** -/
+theorem gets_eq {ρ : Env Γ} (ps : Parts ρ) : gets ps = if ps.test then some (nums ps) else none := by
+  induction ps with
+  | nil | tested => rfl
+  | cons p ps ih =>
+    show (match got p with | none => none | some n => (gets ps).map (n :: ·)) = if (p.test && ps.test) then some ((num? p).getD 0 :: nums ps) else none
+    rw [got_eq, ih]
+    cases p.test <;> cases ps.test <;> rfl
+
 /-- What `numRows` needs of a request. -/
 def Wanted.number : {q : Ask a} → Wanted q → Option (Option Nat)
   | _, .any => none
@@ -385,8 +425,8 @@ def know (t : Target) : MetaM Known := do
   let isValue := !ask.isAppOf ``Ask.any
   unless sumBody e && (!isValue || differs e) do return .refused .term
   let found ← M115Parts.parts k (← t.env)
-  unless ← holds (← mkAppM ``Parts.test #[found.parts]) do return .refused .undefined
-  let some ns := (NegShow.from? k (← normal (← mkAppM ``nums #[found.parts])) : Option (List Nat)) | throwError "inputs that aren't read"
+  let some ns := (NegShow.from? k (← normal (← mkAppM ``gets #[found.parts])) : Option (Option (List Nat))) | throwError "inputs that aren't read"
+  let some ns := ns | return .refused .undefined
   let value ← if isValue then do
       let p ← M115Parts.part M115Parts.levels ask.getAppArgs[1]!
       let some m := (NegShow.from? k (← normal (← mkAppM ``num? #[p.parts])) : Option (Option Nat)) | throwError "a value that isn't read"

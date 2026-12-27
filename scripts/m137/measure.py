@@ -64,7 +64,7 @@ CASES: dict[str, tuple[str, str]] = {
     "held out: succ 10^1000, both": request("(.succ (.ofNat (10 ^ 1000)))", "(.succ (.ofNat (10 ^ 1000)))"),
     "held out: 25 above 10^30, unread": request("(.ofNat 2)", "(" + ".succ (" * 25 + BIG + ")" * 25 + ")"),
     "held out, third way: 10^30, both": request(BIG, BIG),
-    "held out, third way: 3000, a choice last": term(two("(.ofNat 3000)", "(.ofNat 3000)"), "(.let_ .free (.guard (.atom .le [(1, .there .here), (-1, .here)] 0) (.choice (.var .here) .nzero)))"),
+    "held out, third way: 3000, a choice last": term(two("(.ofNat 3000)", "(.ofNat 3000)"), "(.let_ .free (.guard (.atom .le [(1, .there .here), (-1, .here)] 0) (.choice (.var .here) .nzero)) : Cleap.Source.Tm [.nat, .nat] .nat)"),
 }
 
 

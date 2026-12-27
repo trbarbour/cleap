@@ -222,6 +222,8 @@ run_meta TermElabM.run' do
 #guard_msgs in #print axioms verdict_eligible
 /-- info: 'Cleap.Bridge.M137Cheap.numRows_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms numRows_eq
+/-- info: 'Cleap.Bridge.M137Cheap.gets_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms gets_eq
 /-- info: 'Cleap.Bridge.M137Cheap.rows_eq' depends on axioms: [Quot.sound] -/
 #guard_msgs in #print axioms rows_eq
 
