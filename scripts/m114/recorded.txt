@@ -15,12 +15,12 @@ long: 819 streams, 181 left out
     drop: 399 moments, parents 302, whole 41, small 292, no solution by any 328
     order: 386 moments, parents 386, whole 386, small 386, no solution by any 386
     factor: 400 moments, parents 400, whole 44, small 303, no solution by any 400
-    bound, a used row: 166 moments, parents 106, whole 131, small 130, no solution by any 141
-    bound, others only: 228 moments, parents 225, whole 226, small 226, no solution by any 226
-    weaker, a used row: 94 moments, parents 31, whole 59, small 59, no solution by any 76
-    weaker, others only: 309 moments, parents 306, whole 305, small 307, no solution by any 308
-    drop, a used row: 85 moments, parents 6, whole 1, small 3, no solution by any 27
-    drop, others only: 314 moments, parents 296, whole 40, small 289, no solution by any 301
+    bound, a used row: 203 moments, parents 140, whole 166, small 165, no solution by any 176
+    bound, others only: 191 moments, parents 191, whole 191, small 191, no solution by any 191
+    weaker, a used row: 117 moments, parents 51, whole 78, small 80, no solution by any 98
+    weaker, others only: 286 moments, parents 286, whole 286, small 286, no solution by any 286
+    drop, a used row: 112 moments, parents 15, whole 3, small 7, no solution by any 41
+    drop, others only: 287 moments, parents 287, whole 38, small 285, no solution by any 287
   the old derivation: whole {'holds': 76, 'ok': 1543, 'row': 718}, small {'holds': 78, 'ok': 2112, 'row': 210} ; the same verdict where rows are found 313
   numbers kept for new evidence: parents 4330 for 571, whole 42262 for 1111, small 11533 for 617
   no derivation shown: fresh 2713, parents 22, whole 0, small 0
@@ -56,12 +56,12 @@ long: 819 streams, 181 left out
     drop: 1103 moments, parents 808, whole 176, small 782, no solution by any 900
     order: 1005 moments, parents 1005, whole 1005, small 1005, no solution by any 1005
     factor: 998 moments, parents 998, whole 167, small 674, no solution by any 998
-    bound, a used row: 506 moments, parents 314, whole 405, small 403, no solution by any 442
-    bound, others only: 504 moments, parents 498, whole 495, small 497, no solution by any 501
-    weaker, a used row: 273 moments, parents 55, whole 158, small 150, no solution by any 194
-    weaker, others only: 783 moments, parents 771, whole 767, small 773, no solution by any 780
-    drop, a used row: 263 moments, parents 26, whole 13, small 20, no solution by any 100
-    drop, others only: 840 moments, parents 782, whole 163, small 762, no solution by any 800
+    bound, a used row: 606 moments, parents 408, whole 497, small 497, no solution by any 539
+    bound, others only: 404 moments, parents 404, whole 403, small 403, no solution by any 404
+    weaker, a used row: 356 moments, parents 126, whole 229, small 225, no solution by any 274
+    weaker, others only: 700 moments, parents 700, whole 696, small 698, no solution by any 700
+    drop, a used row: 357 moments, parents 62, whole 27, small 47, no solution by any 154
+    drop, others only: 746 moments, parents 746, whole 149, small 735, no solution by any 746
   the old derivation: whole {'holds': 257, 'ok': 4125, 'row': 1747}, small {'holds': 259, 'ok': 5255, 'row': 637} ; the same verdict where rows are found 863
   numbers kept for new evidence: parents 15064 for 1447, whole 122889 for 2718, small 42347 for 1614
   no derivation shown: fresh 110, parents 10, whole 0, small 0
@@ -97,12 +97,12 @@ long: 819 streams, 181 left out
     drop: 1170 moments, parents 878, whole 133, small 856, no solution by any 972
     order: 1075 moments, parents 1075, whole 1075, small 1075, no solution by any 1075
     factor: 1075 moments, parents 1075, whole 119, small 767, no solution by any 1075
-    bound, a used row: 533 moments, parents 293, whole 415, small 415, no solution by any 460
-    bound, others only: 532 moments, parents 528, whole 526, small 527, no solution by any 532
-    weaker, a used row: 261 moments, parents 46, whole 153, small 149, no solution by any 196
-    weaker, others only: 832 moments, parents 827, whole 823, small 825, no solution by any 832
-    drop, a used row: 279 moments, parents 27, whole 7, small 13, no solution by any 106
-    drop, others only: 891 moments, parents 851, whole 126, small 843, no solution by any 866
+    bound, a used row: 621 moments, parents 377, whole 498, small 499, no solution by any 548
+    bound, others only: 444 moments, parents 444, whole 443, small 443, no solution by any 444
+    weaker, a used row: 309 moments, parents 89, whole 194, small 192, no solution by any 244
+    weaker, others only: 784 moments, parents 784, whole 782, small 782, no solution by any 784
+    drop, a used row: 342 moments, parents 50, whole 14, small 33, no solution by any 144
+    drop, others only: 828 moments, parents 828, whole 119, small 823, no solution by any 828
   the old derivation: whole {'holds': 252, 'ok': 4248, 'row': 1990}, small {'holds': 255, 'ok': 5657, 'row': 617} ; the same verdict where rows are found 813
   numbers kept for new evidence: parents 19569 for 1457, whole 181466 for 2931, small 50468 for 1567
   no derivation shown: fresh 85, parents 16, whole 0, small 0
@@ -138,12 +138,12 @@ long: 819 streams, 181 left out
     drop: 1142 moments, parents 831, whole 346, small 836, no solution by any 945
     order: 1047 moments, parents 1047, whole 1047, small 1047, no solution by any 1047
     factor: 1037 moments, parents 1037, whole 319, small 770, no solution by any 1037
-    bound, a used row: 613 moments, parents 294, whole 524, small 525, no solution by any 551
-    bound, others only: 435 moments, parents 430, whole 426, small 429, no solution by any 433
-    weaker, a used row: 257 moments, parents 20, whole 175, small 177, no solution by any 192
-    weaker, others only: 821 moments, parents 809, whole 816, small 818, no solution by any 820
-    drop, a used row: 276 moments, parents 23, whole 31, small 36, no solution by any 116
-    drop, others only: 866 moments, parents 808, whole 315, small 800, no solution by any 829
+    bound, a used row: 680 moments, parents 356, whole 589, small 590, no solution by any 616
+    bound, others only: 368 moments, parents 368, whole 361, small 364, no solution by any 368
+    weaker, a used row: 323 moments, parents 74, whole 238, small 241, no solution by any 257
+    weaker, others only: 755 moments, parents 755, whole 753, small 754, no solution by any 755
+    drop, a used row: 343 moments, parents 32, whole 43, small 50, no solution by any 146
+    drop, others only: 799 moments, parents 799, whole 303, small 786, no solution by any 799
   the old derivation: whole {'holds': 234, 'ok': 4667, 'row': 1465}, small {'holds': 225, 'ok': 5616, 'row': 525} ; the same verdict where rows are found 812
   numbers kept for new evidence: parents 22180 for 1544, whole 147716 for 2359, small 45215 for 1410
   no derivation shown: fresh 0, parents 0, whole 0, small 0
@@ -179,12 +179,12 @@ long: 819 streams, 181 left out
     drop: 1696 moments, parents 1254, whole 435, small 1265, no solution by any 1403
     order: 1524 moments, parents 1524, whole 1524, small 1524, no solution by any 1524
     factor: 1535 moments, parents 1535, whole 386, small 1101, no solution by any 1535
-    bound, a used row: 877 moments, parents 438, whole 717, small 717, no solution by any 775
-    bound, others only: 683 moments, parents 672, whole 673, small 678, no solution by any 683
-    weaker, a used row: 385 moments, parents 60, whole 283, small 280, no solution by any 312
-    weaker, others only: 1189 moments, parents 1176, whole 1181, small 1180, no solution by any 1188
-    drop, a used row: 407 moments, parents 35, whole 53, small 66, no solution by any 155
-    drop, others only: 1289 moments, parents 1219, whole 382, small 1199, no solution by any 1248
+    bound, a used row: 997 moments, parents 547, whole 829, small 833, no solution by any 895
+    bound, others only: 563 moments, parents 563, whole 561, small 562, no solution by any 563
+    weaker, a used row: 466 moments, parents 128, whole 361, small 358, no solution by any 392
+    weaker, others only: 1108 moments, parents 1108, whole 1103, small 1102, no solution by any 1108
+    drop, a used row: 497 moments, parents 55, whole 68, small 88, no solution by any 204
+    drop, others only: 1199 moments, parents 1199, whole 367, small 1177, no solution by any 1199
   the old derivation: whole {'holds': 343, 'ok': 6688, 'row': 2348}, small {'holds': 342, 'ok': 8237, 'row': 803} ; the same verdict where rows are found 1197
   numbers kept for new evidence: parents 31617 for 2219, whole 228893 for 3680, small 69006 for 2134
   no derivation shown: fresh 42, parents 0, whole 0, small 0
@@ -220,12 +220,12 @@ long: 819 streams, 181 left out
     drop: 1012 moments, parents 799, whole 145, small 797, no solution by any 916
     order: 972 moments, parents 972, whole 972, small 972, no solution by any 972
     factor: 973 moments, parents 973, whole 141, small 785, no solution by any 973
-    bound, a used row: 557 moments, parents 261, whole 454, small 453, no solution by any 511
-    bound, others only: 429 moments, parents 423, whole 424, small 425, no solution by any 428
-    weaker, a used row: 168 moments, parents 13, whole 113, small 112, no solution by any 135
-    weaker, others only: 808 moments, parents 804, whole 803, small 806, no solution by any 808
-    drop, a used row: 190 moments, parents 12, whole 11, small 16, no solution by any 104
-    drop, others only: 822 moments, parents 787, whole 134, small 781, no solution by any 812
+    bound, a used row: 604 moments, parents 302, whole 498, small 496, no solution by any 557
+    bound, others only: 382 moments, parents 382, whole 380, small 382, no solution by any 382
+    weaker, a used row: 195 moments, parents 36, whole 138, small 138, no solution by any 162
+    weaker, others only: 781 moments, parents 781, whole 778, small 780, no solution by any 781
+    drop, a used row: 228 moments, parents 15, whole 14, small 20, no solution by any 132
+    drop, others only: 784 moments, parents 784, whole 131, small 777, no solution by any 784
   the old derivation: whole {'holds': 185, 'ok': 3995, 'row': 1688}, small {'holds': 183, 'ok': 5344, 'row': 389} ; the same verdict where rows are found 618
   numbers kept for new evidence: parents 26174 for 1248, whole 279728 for 2439, small 53998 for 1146
   no derivation shown: fresh 73, parents 0, whole 0, small 0

@@ -4,6 +4,7 @@
     kept.py DIR"""
 import sys
 from collections import Counter
+from fractions import Fraction
 from functools import cache
 from itertools import product
 from math import gcd
@@ -30,6 +31,17 @@ def read(text: str) -> Rows:
 def norm(r: Row) -> Row:
     g = gcd(*r[0])
     return (tuple(c // g for c in r[0]), -(-r[1] // g)) if g else r
+
+
+@cache
+def covers(s: Row, r: Row) -> bool:
+    """Whether step M105 accepts the row `s` for the kept name `r`: they are equal, or `s` can't hold, or `f * norm(s)` is at least `r` at each place, for some `f >= 0`."""
+    if s == r or (min(s[0]) >= 0 and s[1] > 0):
+        return True
+    pairs = [*zip(norm(s)[0], r[0], strict=True), (norm(s)[1], r[1])]
+    low = max([Fraction(0), *(Fraction(y, x) for x, y in pairs if x > 0)])
+    high = [Fraction(y, x) for x, y in pairs if x < 0]
+    return all(y <= 0 for x, y in pairs if x == 0) and all(low <= h for h in high)
 
 
 @cache
@@ -95,12 +107,15 @@ def show(where: Path, name: str) -> tuple[Times, Counter[str]]:
                         kept[w] += sum(len(cs) + 1 for cs, _ in read(note)) if w == "parents" else int(note)
                 if at and what not in ("new", "back") and all(trace[w][at - 1][0] != "-" for w in KEPT):
                     before = read(moments[at - 1][1])
-                    used = {norm(r) for r in read(trace["parents"][at - 1][1])}
+                    names = read(trace["parents"][at - 1][1])
                     after = Counter(read(rows))
                     gone = [r for r in before if r not in after] if what != "drop" else [r for r, k in Counter(before).items() if k > after[r]]
                     into = [carried[what]]
                     if what in TOUCHING:
-                        into.append(touched[f"{what}, {'a used row' if any(norm(r) in used for r in gone) else 'others only'}"])
+                        # The row for a name may have changed since it was named.
+                        used = any(covers(s, r) for s in gone for r in names)
+                        assert used or trace["parents"][at][0] == "kept", key
+                        into.append(touched[f"{what}, {'a used row' if used else 'others only'}"])
                     for c in into:
                         c["moments"] += 1
                         for w in KEPT:

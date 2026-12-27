@@ -55,17 +55,17 @@ No rule, table, command or default is changed.
 
 | Edit | Edits | Names | Whole | Short | No solution afterwards, by any way |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **named bound**, a used row changes | 3,252 | 1,706 | 2,646 | 2,643 | 2,880 |
-| only others change | 2,811 | 2,776 | 2,770 | 2,782 | 2,803 |
-| **weaker**, a used row | 1,438 | 225 | 941 | 927 | 1,105 |
-| another row | 4,742 | 4,693 | 4,695 | 4,709 | 4,736 |
-| **dropped**, a used row | 1,500 | 129 | 116 | 154 | 608 |
-| another row | 5,022 | 4,743 | 1,160 | 4,674 | 4,856 |
+| **named bound**, a used row changes | 3,711 | 2,130 | 3,077 | 3,080 | 3,331 |
+| only others change | 2,352 | 2,352 | 2,339 | 2,345 | 2,352 |
+| **weaker**, a used row | 1,766 | 504 | 1,238 | 1,234 | 1,427 |
+| another row | 4,414 | 4,414 | 4,398 | 4,402 | 4,414 |
+| **dropped**, a used row | 1,879 | 229 | 169 | 245 | 821 |
+| another row | 4,643 | 4,643 | 1,107 | 4,583 | 4,643 |
 | stronger | 5,712 | 5,712 | 5,712 | 5,712 | 5,712 |
 | another order | 6,009 | 6,009 | 6,009 | 6,009 | 6,009 |
 | a multiple of a row | 6,018 | 6,018 | 1,176 | 4,400 | 6,018 |
 
-Whether a row is used is read from the names. The derivations can be about other rows by then, and so a few differ.
+A changed row counts as used if step M105 accepts it for one of the names. The names then survive every edit of other rows, and `kept.py` insists on it. The derivations can be about other rows by then, and so a few differ.
 
 - **The short derivation and the names carry over equally often in all**, 32,010 and 32,011 of 36,504, with opposite strengths: a smaller constant against a multiple. Without multiples it is 27,610 against 25,993 of 30,486.
 - **The whole derivation fails when an unused row goes**, because it looks for all rows of the system in which it was found.
@@ -132,7 +132,7 @@ A second run had the same counts, and each of these ratios within 0.02.
 
 ## 6. Checks, trusted inputs, and what is open
 
-**Commands:** `lake build Cleap.Tests.M114Tests`; `scripts/m114/run.sh DIR` (2 minutes after `lake build`). `PROTOCOL.md` was committed before the first run. `recorded.txt` has the first run. Afterwards I added only the medians of single edits and the count of unused lines to `kept.py`.
+**Commands:** `lake build Cleap.Tests.M114Tests`; `scripts/m114/run.sh DIR` (2 minutes after `lake build`). `PROTOCOL.md` was committed before the first run. `recorded.txt` has the first run. Afterwards I added the medians of single edits and the count of unused lines to `kept.py`, and corrected how it tells used rows from others: it had compared the changed row with the name itself, which misses a used row that an earlier edit had made stronger. Nothing else changed, and no rule depends on it.
 
 | What | By |
 | --- | --- |
