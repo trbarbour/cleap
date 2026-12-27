@@ -1,8 +1,8 @@
 import Cleap.Bridge.REP43Toss
 import Cleap.Tests.REP71Extra
 import Cleap.Tests.REP72Seven
-import Cleap.Tests.REP74Absent
 import Cleap.Tests.REP78Seven
+import Cleap.Tests.REP94Four
 
 /-!
 # Cleap.Tests.REP89Join: seven shared fields need at least 6,398 orders (step REP89)
@@ -10,10 +10,9 @@ import Cleap.Tests.REP78Seven
 doc/TASK-LEAN-AFTER-928.md, doc/NOTE-ONE-EXTRA-TAIL.md; results in doc/reports/REPORT-REP89.md. Step REP78 has 1,958
 tails as the least number that is possible for seven fields. Here that number is excluded.
 
-* **`complete`**: the premise of step REP74 holds. Its six tables are all normal tight tables for six fields. Step REP62
-  found that there are six, and those of step REP74 are six different ones, so they are the same.
 * **`two_more`**: a table with 1,958 tails has one extra list, by step REP71. It isn't one of the tails, or it is the empty
-  tail. Step REP74 excludes the first and step REP72 the second.
+  tail. Step REP74 excludes the first, since its six tables are all there are (`complete`, step REP94). Step REP72 excludes
+  the second.
 * **`seven_lower`**: so 6,398 orders are needed, whatever orders they are. `nothing_gained`: those that say the same count
   once.
 * Controls. `both_kinds`: with four fields both kinds of tables with one tail too many exist, and no tail of theirs can be
@@ -27,63 +26,10 @@ namespace Cleap.Tests.REP89Join
 
 open Cleap.Trace Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.Coins.Any.Chain
 open Cleap.Trace.Obs.FieldsEnv.Extra (OneMore extra clean clean_oneMore)
-open Cleap.Tests.REP62Six (S₆ good₆ found_six)
 open Cleap.Tests.REP74 (six tails six_tight)
+open Cleap.Tests.REP94 (complete)
 
 attribute [-instance] Fin.instLinearOrderPackage
-
-/-! ## The six tables are all -/
-
-/-- Different things that each have a partner of their own in `r`: the partners, listed. -/
-theorem partners {β γ : Type} {R : β → γ → Prop} {r : List γ} : ∀ {l : List β}, (∀ b ∈ l, ∃ c ∈ r, R b c) →
-    (l.Pairwise fun b b' => ∀ c, R b c → ¬ R b' c) →
-    ∃ m : List γ, m.length = l.length ∧ m.Nodup ∧ ∀ c ∈ m, c ∈ r ∧ ∃ b ∈ l, R b c
-  | [], _, _ => ⟨[], rfl, .nil, nofun⟩
-  | b :: l, h, d => by
-    obtain ⟨d₁, d₂⟩ := List.pairwise_cons.mp d
-    obtain ⟨c, hc, hb⟩ := h b List.mem_cons_self
-    obtain ⟨m, hl, hn, hm⟩ := partners (fun b hb => h b (List.mem_cons_of_mem _ hb)) d₂
-    refine ⟨c :: m, congrArg (· + 1) hl, List.nodup_cons.mpr ⟨fun hc' => ?_, hn⟩, fun x hx => ?_⟩
-    · obtain ⟨_, b', hb', e⟩ := hm c hc'
-      exact d₁ b' hb' c hb e
-    · rcases List.mem_cons.mp hx with rfl | hx
-      · exact ⟨hc, b, List.mem_cons_self, hb⟩
-      · obtain ⟨h₁, b', hb', e⟩ := hm x hx
-        exact ⟨h₁, b', List.mem_cons_of_mem _ hb', e⟩
-
-/-- No two of the six have the same words, and each word of a tree is one of its 326. -/
-theorem six_apart : (six.Pairwise fun t t' => ¬ ∀ w ∈ tails t, w ∈ tails t') ∧
-    ∀ t ∈ six, t.all (fun w => (tails t).contains w) = true := by decide +kernel
-
-theorem nth_mem {β : Type} (d : β) : ∀ {l : List β} {x : β}, x ∈ l → ∃ b < l.length, Absent.nth d l b = x
-  | _ :: _, _, h => by
-    rcases List.mem_cons.mp h with rfl | h
-    · exact ⟨0, Nat.succ_pos _, rfl⟩
-    · obtain ⟨b, hb, e⟩ := nth_mem d h
-      exact ⟨b + 1, Nat.succ_lt_succ hb, e⟩
-
-/-- **The premise of step REP74**: each normal tight table for six fields is one of the six. -/
-theorem complete : Absent.Complete six 6 := fun ws T N => by
-  obtain ⟨sols, h, hl, _, _⟩ := REP62Small.finds_iff found_six
-  have hs : ∀ F : List Nat → Prop, Search.Tight (List.range 6) F → Search.Normal (List.range 6) F →
-      ∃ s ∈ sols, ∀ w, F w ↔ w ∈ S₆.words ∧ Search.Holds S₆ s w := fun F T N =>
-    (Search.search_exact good₆ (Search.nodup_range 6) h F).mp ⟨T, N⟩
-  obtain ⟨m, ml, mn, hm⟩ := partners (l := six) (r := sols)
-    (R := fun t s => ∀ w, w ∈ tails t ↔ w ∈ S₆.words ∧ Search.Holds S₆ s w)
-    (fun t ht => hs _ (tight_words.mp (six_tight t ht).1).1 (six_tight t ht).2)
-    (six_apart.1.imp fun no s h h' => no fun w hw => (h' w).mpr ((h w).mp hw))
-  obtain ⟨s, hs, e⟩ := hs _ (tight_words.mp T).1 N
-  -- Six different partners are all there are.
-  have hsm : s ∈ m := Decidable.byContradiction fun no => by
-    have := length_le_of_nodup (List.nodup_cons.mpr ⟨no, mn⟩) fun x hx => by
-      rcases List.mem_cons.mp hx with rfl | hx
-      · exact hs
-      · exact (hm x hx).1
-    rw [List.length_cons, ml, hl] at this
-    exact absurd this (by decide)
-  obtain ⟨_, t, ht, e'⟩ := hm s hsm
-  obtain ⟨b, hb, rfl⟩ := nth_mem (.leaf []) ht
-  exact ⟨b, hb, fun i => (e _).mpr ((e' _).mp (List.contains_iff_mem.mp (Absent.Tree.all_at (six_apart.2 _ ht) i)))⟩
 
 /-! ## One table -/
 
@@ -178,18 +124,16 @@ theorem mem_nth {β : Type} (d : β) : ∀ {l : List β} {b : Nat}, b < l.length
 
 /-- A list of tables isn't complete if no member has only words of the table `t`, which is tight and normal. -/
 theorem not_complete {ts : List (Absent.Tree Absent.Word)} {t : Absent.Tree Absent.Word} (ht : t ∈ six)
-    (h : (ts.all fun t' => !(tails t').all fun w => (tails t).contains w) = true) : ¬ Absent.Complete ts 6 := fun C => by
+    (h : (ts.all fun t' => Absent.beyond 6 (tails t') (tails t)) = true) : ¬ Absent.Complete ts 6 := fun C => by
   obtain ⟨b, hb, e⟩ := C _ (six_tight t ht).1 (six_tight t ht).2
-  have := List.all_eq_true.mp h _ (mem_nth (.leaf []) hb)
-  rw [List.all_eq_true.mpr fun w hw => ?_] at this
-  · cases this
-  · obtain ⟨i, _, rfl⟩ := List.mem_map.mp hw
-    exact List.contains_iff_mem.mpr (e i)
+  refine Absent.beyond_iff (by decide) (List.all_eq_true.mp h _ (mem_nth (.leaf []) hb)) fun w hw => ?_
+  obtain ⟨i, _, rfl⟩ := List.mem_map.mp hw
+  exact e i
 
 /-- **A missing table**: any five of the six aren't all. -/
 theorem missing : ∀ b < 6, ¬ Absent.Complete (six.eraseIdx b) 6 := fun b hb => by
   have key : ∀ b < 6, ((six.eraseIdx b).all fun t' =>
-      !(tails t').all fun w => (tails (Absent.nth (.leaf []) six b)).contains w) = true := by decide +kernel
+      Absent.beyond 6 (tails t') (tails (Absent.nth (.leaf []) six b))) = true := by decide +kernel
   exact not_complete (mem_nth _ hb) (key b hb)
 
 /-- The same tree with other words. -/
@@ -204,7 +148,7 @@ def change (x : Nat) : Nat := if x = 0 then 1 else if x = 1 then 0 else x
 def exchanged (t : Absent.Tree Absent.Word) (ts : List (Absent.Tree Absent.Word)) : Bool :=
   let v := Tree.map (List.map change) t
   (quick (tails v) (List.range 6) && decide ((tails v).length ≤ low 6)) && decide (¬ Runs (tails v) (List.range 6)) &&
-    (v :: ts).all fun t' => !(tails t').all fun w => (tails t).contains w
+    (v :: ts).all fun t' => Absent.beyond 6 (tails t') (tails t)
 
 /-- **A wrong permutation**: with two letters exchanged in the first table the six aren't all. The table is still tight. Its
 pairs don't run along the letters. -/
@@ -239,8 +183,6 @@ theorem outside {c : Ty} (o o' : Order c) (h : (order o.1 o.2).Nodup) (h' : (ord
 /-! ## Axioms -/
 
 
-/-- info: 'Cleap.Tests.REP89Join.complete' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms complete
 /-- info: 'Cleap.Tests.REP89Join.seven_lower' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms seven_lower
 /-- info: 'Cleap.Tests.REP89Join.nothing_gained' depends on axioms: [propext, Quot.sound] -/

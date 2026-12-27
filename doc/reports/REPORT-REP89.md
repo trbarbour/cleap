@@ -1,6 +1,6 @@
 # Report: step REP89 (seven shared fields need 6,398 tests)
 
-26 December 2026 · Claude for Timothy Barbour · Brief [REP89](../TASK-LEAN-AFTER-928.md) · Base `@BASE@` · Lean 4.36.0 · Tests `Cleap/Tests/REP89Join.lean` · Trace [REP89](../trace/REP89.md)
+27 December 2026 · Claude for Timothy Barbour · Brief [REP89](../TASK-LEAN-AFTER-928.md) · Base `@BASE@` · Lean 4.36.0 · Tests `Cleap/Tests/REP89Join.lean` · Trace [REP89](../trace/REP89.md)
 
 ## 1. Answer
 
@@ -12,7 +12,7 @@ A *tail* is what an order asks for after the result. The least number of tails t
 | --- | --- |
 | REP71 | One list explains the surplus. It isn't one of the tails, or it is the empty tail. |
 | REP74 | The first case doesn't occur, if there are only six normal tight tables for six fields. |
-| REP62 | There are six (`complete` joins this to REP74's own list of them). |
+| REP62 | There are six. REP94's `complete` joins this to REP74's own list of them. |
 | REP72 | The second case doesn't occur. |
 
 So 1,959 tails are needed (`two_more`), and with those for the other places 6,398 orders.
@@ -21,7 +21,7 @@ So 1,959 tails are needed (`two_more`), and with those for the other places 6,39
 
 ## 2. The premise of REP74
 
-REP74 has six tables, made by a program and checked in Lean to be normal and tight. REP62 shows that there are exactly six, but it names them by numbers of its own. `complete` doesn't compare the two lists. The six tables of REP74 differ, so each has a partner of its own among REP62's six. Six different partners are all of them.
+REP74 has six tables, made by a program and checked in Lean to be normal and tight. REP62 shows that there are exactly six, but it names them by numbers of its own. REP94 proves that these are the same six (`complete`), and this step uses that theorem.
 
 ## 3. How the brief's cases are handled
 
@@ -43,8 +43,8 @@ REP74 has six tables, made by a program and checked in Lean to be normal and tig
 
 ## 5. What is left
 
-* **The gap.** 6,398 orders are needed, and REP79 has 6,438 that are enough. For tails: 1,959 and 1,999.
-* **1,959 tails**, so a surplus of two, is open. REP81 to REP87 are about that.
+* **The gap.** 6,398 orders are needed, and REP79 has 6,438 that are enough (1,959 and 1,999 tails). REP90, which isn't used here, brings the second number to 6,433 (1,994 tails).
+* **1,959 tails**, so a surplus of two, is open. REP81 to REP87 and REP94 to REP100 are about that.
 * **Not covered:** clients that toss coins (section 4), clients that choose the next field by what they have seen, results of other types than a bit, and clients that run the piece at each use. That CLeaP's generator is C6's translation is not proved.
 
 ## 6. Checks and reproduction
