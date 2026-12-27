@@ -1,0 +1,15 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors, Linux 6.18.44-fc-v5796; limits 60 s, heap 4g; one warm-up, then 7 rounds; GHC's flags: Agda's own and -rtsopts
+measured: 20 requests, 7 times each, every output compared; none stopped or skipped
+ms, collections included, median (range)
+coins | solutions | session, 10 grants | the same, second coin first | all rows again, 10 grants | numbers only, 1,000 grants | the same, line prepared again
+2 and 3 | 200,001 | 189 (177-260) | 205 (177-254) | 1,002 (948-1,355) | 1.76 (1.30-2.18) | 3.28 (2.72-3.98)
+1 and 1 | 200,001 | 169 (155-237) | 177 (156-226) | 1,708 (1,549-1,798) | 1.44 (1.11-1.89) | 2.73 (2.12-5.64)
+1,000 and 1,001 | 1,001 | 1.93 (1.41-2.46) | 1.87 (1.51-2.91) | 8.95 (8.09-11.50) | 1.39 (1.26-1.96) | 130 (126-178)
+2 and 3, target 120, 21 solutions, 3 grants: session 0.0342 (0.0325-0.0465) | all rows again 0.0558 (0.0442-0.0740) | generated search 626 (591-649) | session, second coin first 0.0368 (0.0348-0.0507) | generated, second coin first 427 (396-530)
+allocated MB
+coins | solutions | session, 10 grants | the same, second coin first | all rows again, 10 grants | numbers only, 1,000 grants | the same, line prepared again
+2 and 3 | 200,001 | 1,105 (1,105-1,105) | 1,113 (1,113-1,113) | 6,133 (6,133-6,133) | 4.24 (4.24-4.24) | 5.23 (5.23-5.23)
+1 and 1 | 200,001 | 1,080 (1,080-1,080) | 1,088 (1,088-1,088) | 10,908 (10,908-10,908) | 3.94 (3.94-3.94) | 4.34 (4.34-4.34)
+1,000 and 1,001 | 1,001 | 6.12 (6.12-6.12) | 6.16 (6.16-6.16) | 35.7 (35.7-35.7) | 4.58 (4.58-4.58) | 429 (429-429)
+2 and 3, target 120, 21 solutions, 3 grants: session 0.14 (0.14-0.14) | all rows again 0.22 (0.22-0.22) | generated search 1,633 (1,633-1,633) | session, second coin first 0.14 (0.14-0.14) | generated, second coin first 958 (958-958)
+start of a process, ms: 0.29 (0.20-0.69)

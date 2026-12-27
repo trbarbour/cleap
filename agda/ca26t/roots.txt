@@ -1,0 +1,6 @@
+clients/CA26T/Prefixes.agda
+clients/CA26T/Fibre.agda
+clients/CA26T/Same.agda
+clients/CA26T/Paid.agda
+clients/CA26T/Exact.agda
+clients/CA26T/Controls.agda

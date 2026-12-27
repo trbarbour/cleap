@@ -18,7 +18,7 @@ for one block of 48 positions, no guard. The numbers by the program: conditions 
   8 keys in groups, key 0 decided: 126 41 56 7
   24 keys in turns, open: 24 24 576 24
   24 keys in turns, key 0 decided: 26 25 529 23
-what one request enters: the search for a representative (CA26E.Linked.representative), CA19B's comparison (CA19B.Told.told-same), renaming conditions (CA14C.Program.map),
+what one request enters: the search for a representative (CA26E.Linked.representative), CA19B's comparison (CA26E.Pairs.told-same), renaming conditions (CA14C.Program.map),
 conditions told to the store (CA13H.Store.tell) and steps along it (CA13H.Store.meet). s: links. t: CA19B's conditions
 keys, decisions, engine | representative | told-same | map | tell | meet
 one key, open, s | 48 | 0 | 0 | 47 | 1128

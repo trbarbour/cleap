@@ -4,6 +4,7 @@ library	ca26e/ca26e.agda-lib	name: cleap-agda-ca26e; include: ../src ../clients 
 core-root	clients/CA26E/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA26E/Exact.agda	--safe --cubical-compatible
 core-root	clients/CA26E/Linked.agda	--safe --cubical-compatible
+core-root	clients/CA26E/Pairs.agda	--safe --cubical-compatible
 support-root	clients/CA26E/Program.agda	--safe --cubical-compatible	reads requests and prints the rows, the numbers of conditions and the comparisons; what ca26e/run.py compares, counts and times when compiled
 refused	test/refused/CA26E/ComparisonsSaved.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA26E/LinksDropped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

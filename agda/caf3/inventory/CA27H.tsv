@@ -1,0 +1,9 @@
+# Step CA27H. ../gate.py explains the kinds.
+driver	ca27h/Main.agda	--cubical-compatible	prints what CA27H.Program says of each line, for the comparison, the counts and the times
+library	ca27h/ca27h.agda-lib	name: cleap-agda-ca27h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27H/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA27H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27H/Forks.agda	--safe --cubical-compatible
+support-root	clients/CA27H/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA27H/ColdFork.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27H/CutIsWarm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,30 @@
+compared: 3000 requests: the three counts, CA25E's count, every assignment by skipping, and one by skipping, by the list and by CA26F's numbers
+  no solution: 1066
+  two possible prefixes or more, each with two solutions or more: 193
+  possible and impossible prefixes: 427
+  the block is stopped: 920
+  a repeated key: 1718
+  a drawn key decided before: 675
+  more than one assignment for a solution: 447
+noticed: impossible prefixes skipped as if they had solutions, other answers at 334 requests
+refused: 5 malformed requests
+compared: 500 requests of weight zero, where no engine has an assignment
+what one request enters: the solver (CA15A.Solve.store), steps along its store (CA13H.Store.meet), rows of a part of the names made from a store (CA13H.Enumerate.extend),
+entries passed in selection (CA26T.Prefixes.prefix-of) and names asked for being hidden (its hidden). q: skipping. l: CA19B's list. d: CA26F's numbers. n: the three counts
+block, engine | store | meet | extend | prefix-of | hidden
+16 names, no guard, 8 paid, the last, q | 258 | 25700 | 4359 | 512 | 17
+16 names, no guard, 8 paid, the last, l | 1 | 0 | 65535 | 0 | 0
+16 names, no guard, 8 paid, the last, d | 1 | 0 | 0 | 0 | 0
+16 names, no guard, 8 paid, the first, q | 3 | 200 | 32 | 2 | 17
+16 names, no guard, 8 paid, the first, l | 1 | 0 | 16 | 0 | 0
+16 names, no guard, 8 paid, the first, d | 1 | 0 | 0 | 0 | 0
+16 names, no guard, 4 paid, the last, q | 18 | 986 | 4355 | 4112 | 17
+16 names, opposite neighbours, 8 paid, the last, q | 173 | 23860 | 309 | 32 | 17
+16 names, opposite neighbours, 8 paid, the last, l | 1 | 64 | 765 | 0 | 0
+16 names, opposite neighbours, 8 paid, the last, d | 1 | 64 | 0 | 0 | 0
+16 names, halves equal, 8 paid, the last, q | 258 | 34988 | 4112 | 257 | 17
+16 names, halves equal, 8 paid, the last, l | 1 | 36 | 2303 | 0 | 0
+16 names, halves equal, 8 paid, the last, d | 1 | 36 | 0 | 0 | 0
+40 names, no guard, 4 paid, the first of the last prefix, n | 18 | 2464 | 640 | 0 | 41
+40 names, no guard, 4 paid, the first of the last prefix, q | 18 | 2618 | 680 | 17 | 41
+40 names, no guard, 4 paid, the first of the last prefix, d | 1 | 0 | 0 | 0 | 0

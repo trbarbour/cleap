@@ -1,0 +1,23 @@
+compared: 160 queries with 157 trees of up to three requests, 50240 requests; 10 malformed requests refused
+  in 14832 of 25120 a block is priced more than once; in 16812 the bound, blocks times lines, is reached
+query | tree | lines | the bound | blocks priced | blocks solved
+60 blocks with a row and one more | the status | 1 | 61 | 61 | 0
+60 blocks with a row and one more | 10 times the status | 10 | 610 | 610 | 0
+60 blocks with a row and one more | 100 times the status | 100 | 6,100 | 6,100 | 0
+60 blocks with a row and one more | the status, then 100 times | 100 | 6,100 | 61 | 0
+60 blocks with a row and one more | 10 times all rows | 10 | 610 | 610 | 610
+60 blocks with a row and one more | the status, then 10 times all rows | 10 | 610 | 61 | 610
+60 blocks with a row and one more | all rows, then 10 times all rows | 10 | 610 | 61 | 61
+60 blocks with a row and one more | a page of 20, then 10 times a page of 20 | 10 | 610 | 220 | 220
+60 blocks with a row and one more | a page of 20 and the status, then 10 times a page of 20 | 10 | 610 | 61 | 220
+60 blocks with a row and one more | 10 pages of 2 on one line, the status beside each | 10 | 610 | 520 | 20
+the same, fuel for 30 | the status | 1 | 61 | 31 | 0
+the same, fuel for 30 | 10 times the status | 10 | 610 | 310 | 0
+the same, fuel for 30 | 100 times the status | 100 | 6,100 | 3,100 | 0
+the same, fuel for 30 | the status, then 100 times | 100 | 6,100 | 31 | 0
+the same, fuel for 30 | 10 times all rows | 10 | 610 | 610 | 300
+the same, fuel for 30 | the status, then 10 times all rows | 10 | 610 | 331 | 300
+the same, fuel for 30 | all rows, then 10 times all rows | 10 | 610 | 61 | 30
+the same, fuel for 30 | a page of 20, then 10 times a page of 20 | 10 | 610 | 430 | 120
+the same, fuel for 30 | a page of 20 and the status, then 10 times a page of 20 | 10 | 610 | 331 | 120
+the same, fuel for 30 | 10 pages of 2 on one line, the status beside each | 10 | 610 | 220 | 20

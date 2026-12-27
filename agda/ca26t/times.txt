@@ -1,0 +1,21 @@
+processors 4, load before 3.05
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+names, engine | time | allocated | live
+16 names, no guard, 8 paid, the last, q | 29.07 (28.56 to 31.29) | 77083488 | 75096
+16 names, no guard, 8 paid, the last, l | 18.08 (17.63 to 18.87) | 120955624 | 71968
+16 names, no guard, 8 paid, the last, d | 4.66 (4.38 to 5.58) | 375680 | 53576
+16 names, no guard, 8 paid, the first, q | 5.46 (4.74 to 5.59) | 1194464 | 53576
+16 names, no guard, 8 paid, the first, l | 4.74 (4.30 to 6.92) | 379280 | 53576
+16 names, no guard, 8 paid, the first, d | 4.61 (4.36 to 5.32) | 368280 | 53576
+16 names, no guard, 4 paid, the last, q | 8.67 (8.47 to 8.84) | 11247984 | 53576
+16 names, opposite neighbours, 8 paid, the last, q | 25.64 (24.10 to 25.85) | 63442832 | 78464
+16 names, opposite neighbours, 8 paid, the last, l | 5.38 (5.08 to 5.64) | 1638944 | 53576
+16 names, opposite neighbours, 8 paid, the last, d | 4.95 (4.76 to 5.43) | 790312 | 53576
+16 names, halves equal, 8 paid, the last, q | 37.26 (36.32 to 58.89) | 113816600 | 79080
+16 names, halves equal, 8 paid, the last, l | 5.79 (5.67 to 7.82) | 2903912 | 53576
+16 names, halves equal, 8 paid, the last, d | 5.00 (4.81 to 5.39) | 763360 | 53576
+40 names, no guard, 4 paid, the first of the last prefix, n | 15.83 (15.42 to 16.24) | 12464600 | 53576
+40 names, no guard, 4 paid, the first of the last prefix, q | 16.51 (15.24 to 16.89) | 13074496 | 90824
+40 names, no guard, 4 paid, the first of the last prefix, d | 5.69 (5.42 to 5.97) | 1347648 | 53576
+nothing, - | 4.35 (4.03 to 4.58) | 73952 | 53576
