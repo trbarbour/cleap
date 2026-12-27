@@ -1,0 +1,11 @@
+ok      signal 0, 0 kills by the kernel: no cause
+ok      signal 9, 1 kills by the kernel: memory
+ok      signal 9, 0 kills by the kernel: unknown
+ok      signal 15, 0 kills by the kernel: unknown
+ok      signal 11, 0 kills by the kernel: unknown
+ok      signal 11, 1 kills by the kernel: unknown
+ok      signal 15, 0 kills by the kernel, cancelled: cancelled
+ok      signal 9, 1 kills by the kernel, cancelled: cancelled
+ok      signal 0, 0 kills by the kernel, cancelled: cancelled
+ok      only a first run that the kernel killed, and that had said nothing, is repeated
+10 of 10 as expected
