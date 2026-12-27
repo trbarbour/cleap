@@ -224,7 +224,14 @@ AGDA
 - **`ask`** runs a generated program with three numbers. It is the same for every problem of this shape.
 - **The equations** are your predictions. The last two show an impossible run, with enough fuel and with too little.
 
-Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run.
+Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run. Restore `(0 , 1)` before going on, because the program below imports this file.
+
+```bash
+sed -i '/^costed :/s/(0 , 1)/(1 , 1)/' clients/Stock.agda
+(cd clients && agda Stock.agda)
+sed -i '/^costed :/s/(1 , 1)/(0 , 1)/' clients/Stock.agda
+(cd clients && agda Stock.agda)
+```
 
 As in step 4, these are single checks. They don't show that the search is right for every length. The study does that for the coins in [Linked.agda](../agda/clients/CA11H/Linked.agda) and [Exact.agda](../agda/clients/CA11H/Exact.agda), and a new problem needs its own versions.
 
