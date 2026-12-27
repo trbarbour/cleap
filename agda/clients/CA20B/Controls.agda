@@ -8,6 +8,7 @@ open import Kics.Bag using (cong)
 open import Kics.Runtime
 open import CA14C.Program
 open import CA14C.Project using (size)
+open import CA15A.Solve using (by-store)
 open import CA18D.Word using (need)
 open import CA19A.Compile using (added)
 open import CA19B.Told using (told)
@@ -141,12 +142,17 @@ not-free h with cong status (h 1 [] early)
 ... | ()
 
 ------------------------------------------------------------------------
--- 6. The two translations of keys: other conditions, and the same rows
+-- 6. The translations of keys: other conditions, and the same rows
 
 thrice : Keys 3
 thrice = a , a , a , tt
 
-conditions : (size (added 3 [] thrice) ≡ 2) × (size (told 3 [] thrice) ≡ 3)
-conditions = refl , refl
+-- CA19B said until 27 December 2026 of each pair of places that they are equal. Now it has CA19A's.
+by-pairs : Guards 3
+by-pairs = var (inl tt) ≐ var (inr (inl tt)) ∷ var (inl tt) ≐ var (inr (inr (inl tt))) ∷ var (inr (inl tt)) ≐ var (inr (inr (inl tt))) ∷ []
+
+conditions : (size (added 3 [] thrice) ≡ 2) × (size (told 3 [] thrice) ≡ 2) × (size by-pairs ≡ 3)
+conditions = refl , refl , refl
 rows-alike : (rows-A 3 [] thrice [] ≡ (false , false , false , tt) ∷ (true , true , true , tt) ∷ []) × (rows-B 3 [] thrice [] ≡ (false , false , false , tt) ∷ (true , true , true , tt) ∷ [])
-rows-alike = refl , refl
+           × (by-store 3 by-pairs ≡ rows-A 3 [] thrice [])
+rows-alike = refl , refl , refl

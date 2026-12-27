@@ -26,7 +26,7 @@ A solver here is a function `s` from a block's decisions, keys and guards to its
 
 The proof goes by the plan to the search, using CA18D's `at-every-fuel` at a block. CA19B's `exact-plan` then gives `from-store`.
 
-**The two translations.** CA19A's `added` and CA19B's `told` tell the store of repeated keys by different conditions. For one open key drawn three times the first gives 2 conditions and the second 3. Their solvers have the same rows in the same order for all decisions, keys and guards (`same-rows`), so either can stand at the blocks (`same-runs`). The conditions themselves are not equal, and `SameConditions` is refused.
+**The two translations.** (As of 26 December. Since the 27th CA19B uses CA19A's conditions, and `SameConditions` compares them with the earlier ones.) CA19A's `added` and CA19B's `told` tell the store of repeated keys by different conditions. For one open key drawn three times the first gives 2 conditions and the second 3. Their solvers have the same rows in the same order for all decisions, keys and guards (`same-rows`), so either can stand at the blocks (`same-runs`). The conditions themselves are not equal, and `SameConditions` is refused.
 
 **The work.** `Work.walked` and `Work.each-branch` count while they run, and their outcomes are proved to be the uncounted ones (`walked-is`, `each-is`). A look is one lookup of a split's key among the decisions. A price is one computation of CA18D's `need`.
 

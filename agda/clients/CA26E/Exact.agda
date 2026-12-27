@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- Step CA26E, the theorems, for all keys, decisions and guards. The links hold of the same rows
--- as CA19B's conditions, and the solver gives the same rows in the same order. There is one
+-- as CA19B's first conditions, and the solver gives the same rows in the same order. There is one
 -- condition for each position that costs nothing, so conditions and price together are the number
 -- of positions. No more keys are compared than by CA19B.
 module CA26E.Exact where
@@ -17,7 +17,8 @@ open import CA18D.Order using (select-cong)
 open import CA18D.Paths using (fits→ ; fits← ; consistent≅)
 open import CA18D.Word hiding (known)
 import CA18D.Word as W
-open import CA19B.Told using (told ; told-right ; satisfies-++ ; solved)
+open import CA19B.Told using (satisfies-++)
+open import CA26E.Pairs using (told ; told-right ; solved-by-pairs)
 open import CA26E.Linked
 
 private
@@ -141,7 +142,7 @@ same-models : (n : Nat) (δ : Decisions) (ks : Keys n) (ρ : Bits n) → satisfi
 same-models n δ ks ρ = trans (linked-right n δ ks ρ) (sym (told-right n δ ks ρ))
 
 -- The rows, in the same order
-same-rows : (n : Nat) (δ : Decisions) (ks : Keys n) (gs : Guards n) → solved-by-links n δ ks gs ≡ solved n δ ks gs
+same-rows : (n : Nat) (δ : Decisions) (ks : Keys n) (gs : Guards n) → solved-by-links n δ ks gs ≡ solved-by-pairs n δ ks gs
 same-rows n δ ks gs = trans (in-order n (linked n δ ks ++ gs)) (trans
   (select-cong (λ ρ → trans (satisfies-++ n (linked n δ ks) gs ρ) (trans (cong (_&& satisfies n gs ρ) (same-models n δ ks ρ)) (sym (satisfies-++ n (told n δ ks) gs ρ)))) (rows n))
   (sym (in-order n (told n δ ks ++ gs))))

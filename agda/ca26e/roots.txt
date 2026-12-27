@@ -1,3 +1,4 @@
 clients/CA26E/Linked.agda
 clients/CA26E/Exact.agda
 clients/CA26E/Controls.agda
+clients/CA26E/Pairs.agda

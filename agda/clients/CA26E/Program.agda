@@ -2,12 +2,12 @@
 
 -- Step CA26E, EXECUTABLE SUPPORT: what the compiled comparison prints for each line of its
 -- input. The verified core doesn't import it. A request is a letter and then numbers:
---   n    CA19B's conditions, the conditions here, the keys compared here, and the price
+--   n    CA19B's first conditions, the conditions here, the keys compared here, and the price
 --   r    the rows by the links, one word of bits each
---   o    the rows by CA19B's conditions
+--   o    the rows by CA19B's first conditions
 --   x    wrong on purpose: the rows without a condition for repeated keys
 --   s    whether any row is left, by the links, without listing
---   t    the same by CA19B's conditions
+--   t    the same by CA19B's first conditions
 -- The numbers are read as in CA23F's program: how many keys are decided, each with its key and 0
 -- or 1, how many positions, their keys, how many guards, and the guards.
 module CA26E.Program where
@@ -19,7 +19,7 @@ open import CA14C.Program using (Keys ; Bits ; Guards)
 open import CA15A.Solve using (store ; by-store)
 open import CA15C.Finite using (size)
 open import CA18D.Word using (need)
-open import CA19B.Told using (told ; told-bits ; solved)
+open import CA26E.Pairs using (told ; told-bits ; solved-by-pairs)
 open import CA23F.Program using (Reader ; one ; word ; several ; decision ; guard ; numbers ; _>>=_)
 open import CA26E.Linked
 open import Asking using (_&_)
@@ -61,7 +61,7 @@ possible nothing  = "impossible\n"
 served : Char → Request → String
 served 'n' (request δ n ks gs) = primShowNat (size (told n δ ks)) & " " & primShowNat (size (linked n δ ks)) & " " & primShowNat (compared n δ ks) & " " & primShowNat (need n δ ks) & "\n"
 served 'r' (request δ n ks gs) = rows-shown n (solved-by-links n δ ks gs)
-served 'o' (request δ n ks gs) = rows-shown n (solved n δ ks gs)
+served 'o' (request δ n ks gs) = rows-shown n (solved-by-pairs n δ ks gs)
 served 'x' (request δ n ks gs) = rows-shown n (by-store n (told-bits n δ ks ++ gs))
 served 's' (request δ n ks gs) = possible (store n (linked n δ ks ++ gs))
 served 't' (request δ n ks gs) = possible (store n (told n δ ks ++ gs))
