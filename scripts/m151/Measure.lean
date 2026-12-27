@@ -8,7 +8,7 @@ import Cleap.Bridge.M151Names
 -/
 
 open Cleap.Bridge.LeastPoint hiding Row
-open Cleap.Bridge.M23Round (check)
+open Cleap.Bridge.M23Round (check Rule)
 open Cleap.Bridge.M25Box
 open Cleap.Bridge.M29Range (consOf)
 open Cleap.Bridge.M53Mixed (run)
@@ -56,6 +56,8 @@ structure Way where
   known : {limit n : Nat} → {order : List Nat} → {rows : List Row} → State limit n order rows → String
   /-- Whether step M53 runs on all rows for the reply without a derivation. -/
   runs : {limit n : Nat} → {order : List Nat} → {rows : List Row} → State limit n order rows → Edit → Bool
+  /-- Whether the derivation that is kept is still one after the edit. Otherwise the next one is new. -/
+  carries : {limit n : Nat} → {order : List Nat} → {rows : List Row} → State limit n order rows → Edit → Bool
   /-- The names and the derivation that are kept. -/
   names : {limit n : Nat} → {order : List Nat} → {rows : List Row} → State limit n order rows → Option (Asked n rows)
   short : {limit n : Nat} → {order : List Nat} → {rows : List Row} → State limit n order rows → Option (Short n rows)
@@ -76,6 +78,9 @@ def old (name : String) (keep : Keep) : Way where
   runs st e := match st with
     | .known k => (k.turn e).isNone
     | _ => true
+  carries st e := match st with
+    | .known (.how s) | .known (.both _ s) => (s.turn e).isSome
+    | _ => false
   names
     | .known (.names a) | .known (.both a _) => some a
     | _ => none
@@ -98,6 +103,9 @@ def new (name : String) (way : M151Names.Way) : Way where
   runs st e := match st with
     | .known k => (k.turn e).isNone
     | _ => true
+  carries st e := match st with
+    | .known (.both _ s) => (s.turn e).isSome
+    | _ => false
   names
     | .known (.names a) | .known (.both a _) => some a
     | _ => none
@@ -176,10 +184,17 @@ def size (c : Int) : Nat := if c = 0 then 0 else Nat.log2 c.natAbs + 1
 /-- The bits of the largest number in rows. -/
 def bits (rs : List Row) : Nat := rs.foldl (fun m r => r.1.foldl (fun m c => max m (size c)) (max m (size r.2))) 0
 
-/-- The largest numbers, in bits, in the derivation that is kept, with its rows, and in the rows of the names. -/
-def grown (a : Option (Asked n rows)) (s : Option (Short n rows)) : String := match s with
+/-- The bits of the largest factor or divisor. -/
+def operands : Rule → Nat
+  | .sum ps => ps.foldl (fun m p => max m (size p.1)) 0
+  | .div d _ => size d
+
+/-- What is kept of a derivation: the largest number in it, in bits, with its rows, its factors and its divisors; the same in the rows of the names; and `k` for one that comes from the moment before, `n` for a new one. -/
+def grown (a : Option (Asked n rows)) (s : Option (Short n rows)) (carried : Bool) : String := match s with
   | none => ""
-  | some s => s!"/{bits (s.kept.rows.map (fun c => (c.cs, c.k)) ++ s.kept.how.lines.map (·.says))}/{bits ((a.map (·.needed.map (·.2))).getD [])}"
+  | some s =>
+    let rows := bits (s.kept.rows.map (fun c => (c.cs, c.k)) ++ s.kept.how.lines.map (·.says))
+    s!"/{s.kept.how.lines.foldl (fun m l => max m (operands l.how)) rows}/{bits ((a.map (·.needed.map (·.2))).getD [])}/{if carried then "k" else "n"}"
 
 /-- A line for each stream, rate and way. For each moment: what is known, `r` for a run on all rows or `k` for a kept one, the answer, and the bits of the evidence. Then the classes of the edits. -/
 def trace (limit j : Nat) (s : Stream) : IO Unit := do
@@ -190,10 +205,11 @@ def trace (limit j : Nat) (s : Stream) : IO Unit := do
         | [] => return out.reverse
         | (_, e) :: es =>
           let r := w.runs st e
+          let c := w.carries st e
           let (st, d) := w.turn (asks every j i) e st
-          loop es (i + 1) st (s!"{w.known st}{if r then "r" else "k"}{← answer (asks every j i) (w.gone st) d}{grown (w.names st) (w.short st)}" :: out)
+          loop es (i + 1) st (s!"{w.known st}{if r then "r" else "k"}{← answer (asks every j i) (w.gone st) d}{grown (w.names st) (w.short st) c}" :: out)
       let (st, d) := w.start (asks every j 0) limit s.unknowns (M151Measure.order s.unknowns) s.start
-      let out ← loop s.edits 1 st [s!"{w.known st}r{← answer (asks every j 0) (w.gone st) d}{grown (w.names st) (w.short st)}"]
+      let out ← loop s.edits 1 st [s!"{w.known st}r{← answer (asks every j 0) (w.gone st) d}{grown (w.names st) (w.short st) false}"]
       IO.println ("\t".intercalate [s.name, rate, w.name, " ".intercalate out, " ".intercalate (s.edits.map (·.1))])
 
 /-! ## Memory -/

@@ -30,7 +30,7 @@ Who asks, the replay by step M23's check inside the time, the median of five wit
 
 1. **Agreement**: as in step M142. Also: the new ways never have a derivation without names, and at 0% `late` and `regain` know the same after the same runs (`turn_forced`). A failure ends the run.
 2. **The lost moments**, one by one: where `names` knows and `both` doesn't, does `regain` know, and has it a derivation?
-3. **Growth of the evidence**: the bits of the largest number in a derivation of `regain` and in its names, when made, and the most until it is gone.
+3. **Growth of the evidence**: the bits of the largest number in a derivation of `regain` and in its names, when made, and the most until it is gone. *(Made precise after the review: factors and divisors count too, and a derivation is gone when the edit loses it, even if another is found at once.)*
 4. Work, time, objects, tails and memory as in step M142; the memory also if nobody has asked.
 
 ## The rules

@@ -30,6 +30,7 @@ class Moment(NamedTuple):
     ran: bool
     answer: str
     bits: tuple[int, int] | None
+    carried: bool
 
 
 class Grown(NamedTuple):
@@ -60,15 +61,15 @@ def lines(path: Path) -> Iterator[list[str]]:
 
 def moment(code: str) -> Moment:
     head, *bits = code.split("/")
-    return Moment(head[0], head[1] == "r", head[2:], (int(bits[0]), int(bits[1])) if bits else None)
+    return Moment(head[0], head[1] == "r", head[2:], (int(bits[0]), int(bits[1])) if bits else None, bits[2:] == ["k"])
 
 
 def spans(ms: list[Moment]) -> Iterator[Grown]:
-    """A run ends one derivation and may begin another."""
+    """A derivation ends where it isn't carried on, also if there is another one at once, by a run on all rows or on the named ones."""
     first = most = (0, 0)
     n = 0
-    for m in [*ms, Moment(".", True, "", None)]:
-        if n and (m.bits is None or m.ran):
+    for m in [*ms, Moment(".", True, "", None, False)]:
+        if n and not m.carried:
             yield Grown(first, most, n)
             n = 0
         if m.bits is not None:
@@ -110,6 +111,8 @@ def follow(where: Path) -> Found:
                 c[f"{w} has none"] += m.answer == "x"
                 c[f"{w} knows less than names"] += gone["names"] > gone[w]
                 c[f"{w} knows less than how"] += gone["how"] > gone[w]
+            c["shared knows less than regain"] += gone["regain"] > gone["shared"]
+            c["regain knows less than shared"] += gone["shared"] > gone["regain"]
             if gone["names"] and not gone["both"]:
                 lost.append(Lost(stream, i, gone["regain"], at["regain"].answer.startswith("p")))
         if rate == "100":
@@ -230,7 +233,8 @@ def main() -> None:
     for rate in RATES:
         rule(f"N2 regain/both at {rate}%, 1.02", 1.02, every(rate, "regain", "both"))
     rule("N3 shared/regain at 100%, 1.00", 1.00, every("100", "shared", "regain"))
-    print(f"  N3 shared knows no less than regain: {less['shared'] <= less['regain']}")
+    apart = {k: sum(t[k] for t in found.tallies.values()) for k in ("shared knows less than regain", "regain knows less than shared")}
+    print(f"  N3 shared knows no less than regain, moment by moment: {apart['shared knows less than regain'] == 0}, {apart}")
     rule("N4 late/regain, only stronger, 0%, 0.95", 0.95, every("0", "late", "regain", RISING))
     for rate in ("10", "100"):
         rule(f"N4 late/regain, only stronger, {rate}%, 1.02", 1.02, every(rate, "late", "regain", RISING))

@@ -78,13 +78,13 @@ do exactly the same.
 - **What `how` knows and `regain` doesn't:** 394 moments in all kinds. In 383 of them nobody had asked, so there was no derivation. In the other 11 both had a derivation, but not the same one: in 7 `how` had lost its own earlier and found another by a new run, while `regain` still had names. In 4 `regain` had made its own only when someone asked.
 - `shared` and `regain` know the same at every moment, though their first names needn't be the same.
 
-**Growth of the evidence**, 18,461 derivations if someone always asks, 16,452 of them through an edit:
+**Growth of the evidence**, 19,122 derivations if someone always asks, 16,915 of them through an edit:
 
-| Bits more in the largest number | 0 | 1 | 2 | 3 | 4 | 5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| derivations | 18,015 | 333 | 98 | 12 | 2 | 1 |
+| Bits more in the largest number | 0 | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: |
+| derivations | 19,018 | 95 | 8 | 1 |
 
-The largest number has 37 bits, and had them when it was made. The numbers in names have at most 7. The number of lines never changes.
+The largest number, in a row, a factor or a divisor, has 37 bits, and had them when it was made. The numbers in names have at most 7. The number of lines never changes.
 
 **Rows that only get stronger: late against at once** (`late` against `regain`, smallest and largest of the eight sets):
 
@@ -135,6 +135,8 @@ The late way saves working the names out once. But it doesn't know which rows ma
 
 **Commands:** `lake build Cleap.Tests.M151Tests`; `scripts/m151/run.sh DIR` (8 minutes after `lake build`); `scripts/m151/evidence.py scripts/m151/recorded` reads the recorded run again. That folder has the time and the objects of every stream, what happened at every
 moment, and in `summary.txt` the rules of the second run. `PROTOCOL.md` was committed before the first run. Afterwards only the types in `cases.py` were put right; it writes the same streams.
+
+**After the review** three measures were put right. A derivation found on the names at once after an edit counted as the old one, so the growth had looked larger (up to 5 bits). Factors and divisors now count among its numbers; the largest is still 37 bits. N3 now compares `shared` with `regain` moment by moment; they never differ. For this the recorded trace was made again. Apart from these sizes it is the same as before, and no rule changed its result. The times are from the second run.
 
 - The requests and edits are generated. Five of the streams were known to have lost moments when the protocol was written, and it says so.
 - That `shared` and `regain` know the same is counted, not proved. Their first names can differ.
