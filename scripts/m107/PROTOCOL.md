@@ -38,3 +38,5 @@ A repair is recommended if it passes measure 2, names the right place at every s
 
 The review found that `numbers` lost a refusal that needs no number, where a public number is itself a long computation. `flatten` now gives up in that case and the command's own term is read. None of the 57 requests
 has such a number, so they weren't run again. The command's own tests were, with the `Numbers` copy: the same outputs as before.
+
+`run.sh` now stops if a copy's tests fail for any other reason than the one allowed difference (also from the review). All ten test files passed that way.

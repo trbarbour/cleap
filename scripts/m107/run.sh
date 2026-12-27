@@ -11,11 +11,24 @@ lake build Trial Cases > /dev/null
 options=(-Dbackward.match.sparseCases=false -DautoImplicit=false)
 lake env lean "${options[@]}" Runs.lean > "$out"
 python3 -B "$here/summary.py" "$out"
-echo "The command's own tests with each copy, and how many of the pinned outputs differ (expected: 0, and 1 for a repair in M98Tests):"
+# Everything else that a copy's tests say is an error of the trial: the file must pass, or fail in the one pinned refusal of M98Tests that a repair changes.
+echo "The command's own tests with each copy:"
 for tests in M48ConfirmTests M98Tests; do
   for copy in Now Depth Reading Place Numbers; do
-    # A `#guard_msgs` that differs says so in one message.
-    said=$(lake env lean "${options[@]}" ".lake/trials/Again/$copy$tests.lean" 2>&1 || true)
-    echo "  $tests $copy: $(grep -c 'Docstring on `#guard_msgs` does not match' <<< "$said" || true)"
+    file=.lake/trials/Again/$copy$tests.lean
+    want=0
+    if [ "$tests" = M98Tests ] && [ "$copy" != Now ]; then want=1; fi
+    status=0
+    said=$(lake env lean "${options[@]}" "$file" 2>&1) || status=$?
+    # A `#guard_msgs` that differs gives two errors: what the command said, and that it differs.
+    errors=$(grep -c "^$file:[0-9]*:[0-9]*: error" <<< "$said" || true)
+    lost=$(grep -c '^- error: maximum recursion depth has been reached$' <<< "$said" || true)
+    differ=$(grep -c 'Docstring on `#guard_msgs` does not match' <<< "$said" || true)
+    if [ "$status $errors $differ $lost" != "$want $((2 * want)) $want $want" ]; then
+      echo "$tests $copy: exit $status, $errors errors, $differ differ" >&2
+      printf '%s\n' "$said" >&2
+      exit 1
+    fi
+    echo "  $tests $copy: $([ "$want" = 0 ] && echo "as pinned" || echo "as pinned, but for the refusal that was lost")"
   done
 done
