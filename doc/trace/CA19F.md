@@ -62,3 +62,26 @@ Tim adopted step CA24P's migration (PR 911, `agda/ca24p/migration.patch`), with 
 `Client` and `ClientRight` are in the verified core, without builtins beyond the list. `Both` is there to notice a change of type in either module, and a user needn't import it.
 
 **A dependency to maintain.** `Client` imports `CA24P.Package`, and `ClientRight` imports `CA24P.Right`. Through them the interface rests on modules of CA20F, CA21L, CA22L, CA22O and CA23Q, and on nothing else that is later than CA19F (from the audit of `ca19f/roots.txt`: 9 roots, 101 modules, all in the core). These modules are no longer only studies: a change to one of them is a change to the interface, and must keep `ClientRight`. The import goes one way. `Package` and `Right` import neither `Client` nor any later step, so the steps built on them see no cycle. Moving the route to a place of its own would be a separate change. `run.py migrate` of CA24P now says where to run it.
+
+## Later: the improved key list, by name (27 December)
+
+Tim chose on 27 December to offer step CA27O's improved mode by name, beside the installed client. It is `CA19F.Improved`. `Client` stays the default, and its values don't change.
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| A user changes to it by the import | `Improved`, with the names and types of `Client` | `ImprovedControls.improved` fits the interface of `Both`, and the user's program and proof there work with it |
+| The same answers and the same settled outcome | `quick`, `whole`, over CA27O's functions | `ImprovedRight.same-answers`, `same-outcome`, for every offer, budget and fuel |
+| Every status that `Client` tells | The first key of all draws, in front of the sum's keys | `ImprovedRight.nothing-lost` |
+| The theorems for the user | `ImprovedRight.answers-right`, `told-right`, `outcome-right` | The names and types of `ClientRight` |
+| It can tell more | The sum's keys as evidence | `ImprovedControls.gained`; refused `ImprovedIsClient` |
+| It costs no more | Both indexes, and the first key by the index | CA27O's `measured.txt`; `agda/ca27o/run.py` |
+
+`Improved`, `ImprovedRight` and `ImprovedControls` are in the verified core, without builtins beyond the list.
+
+**The reason isn't told.** With this evidence a status that isn't known always has the same reason, too little fuel. So the type stays that of `Client`, and nothing is hidden from the user.
+
+**The exact mode isn't offered.** Without its reason it is `Client`.
+
+**What was run once by hand.** CA27O's comparison with `Improved` in the place of its own function: all 610,200 replies agree, and the counts of searches, nodes, comparisons and index steps are those in `agda/ca27o/recorded.txt`. The driver there still calls CA27O's function, on which `Improved` is built.
+
+**A dependency to maintain.** `Improved` imports `CA27O.Use`, and `ImprovedRight` imports `CA27O.Right`. Through them they rest on CA25A and CA26O. A change to one of these is a change to this offer, and must keep `ImprovedRight`.

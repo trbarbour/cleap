@@ -1,0 +1,37 @@
+compared: 6410 requests with 0 to 6 units: both orders with bounds, status, counted blocks, closed splits and units left; CA25D without units; and the units that open everything
+  with a closed split before: 2179
+  narrower after the units: 1731
+  one number, and the search is cut: 771
+  a unit is left over: 4285
+  a unit is used and the bounds stay: 137
+  leftmost first is narrower: 107
+  widest first is narrower: 220
+noticed: the units given to the search instead, another status at 1633 requests
+refused: 5 malformed requests
+what one request enters: starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at), steps over the pieces for their rows (its
+widths), numbers of rows (CA18D.Word.need) and questions for a decided key (Kics.Runtime.decided). o: leftmost first. w: widest first. z: CA25D with that much fuel
+plan, engine, units | answer | starts | open-at | widths | need | decided
+two contradictory blocks of 13 keys, o, 0 | 0 16384 cut 0 1 0 | 0 | 0 | 2 | 1 | 18
+two contradictory blocks of 13 keys, o, 1 | 0 0 cut 2 0 0 | 2 | 3 | 7 | 2 | 267
+a deep plan of 64 splits, o, 0 | 0 36893488147419103232 cut 0 1 0 | 0 | 0 | 2 | 1 | 69
+a deep plan of 64 splits, w, 0 | 0 36893488147419103232 cut 0 1 0 | 0 | 0 | 2 | 1 | 69
+a deep plan of 64 splits, o, 8 | 18374686479671623680 18518801667747479552 cut 8 1 0 | 8 | 31 | 42 | 9 | 3981
+a deep plan of 64 splits, w, 8 | 18374686479671623680 18518801667747479552 cut 8 1 0 | 8 | 31 | 178 | 9 | 3981
+a deep plan of 64 splits, o, 32 | 18446744069414584320 18446744078004518912 cut 32 1 0 | 32 | 127 | 162 | 33 | 36325
+a deep plan of 64 splits, w, 32 | 18446744069414584320 18446744078004518912 cut 32 1 0 | 32 | 127 | 2242 | 33 | 36325
+a deep plan of 64 splits, o, 64 | 18446744073709551617 18446744073709551617 cut 65 0 0 | 65 | 255 | 322 | 65 | 108226
+a deep plan of 64 splits, w, 64 | 18446744073709551617 18446744073709551617 cut 65 0 0 | 65 | 255 | 8578 | 65 | 108226
+a deep plan of 64 splits, z, 64 | 18446744073709551617 18446744073709551617 cut 65 | 65 | 0 | 0 | 130 | 108289
+two splits with 2^64 rows each, o, 1 | 0 36893488147419103232 cut 0 2 0 | 0 | 3 | 7 | 2 | 275
+two splits with 2^64 rows each, w, 1 | 0 36893488147419103232 cut 0 2 0 | 0 | 3 | 10 | 2 | 275
+two splits with 2^64 rows each, o, 2 | 9223372036854775808 27670116110564327424 cut 2 1 0 | 2 | 7 | 12 | 3 | 532
+two splits with 2^64 rows each, w, 2 | 9223372036854775808 27670116110564327424 cut 2 1 0 | 2 | 7 | 22 | 8 | 1177
+two splits with 2^64 rows each, o, 3 | 18446744073709551616 18446744073709551616 cut 4 0 0 | 4 | 17 | 25 | 4 | 789
+two splits with 2^64 rows each, w, 3 | 18446744073709551616 18446744073709551616 cut 4 0 0 | 4 | 17 | 40 | 12 | 1821
+a full plan of 255 splits, o, 0 | 0 512 cut 0 1 0 | 0 | 0 | 2 | 1 | 13
+a full plan of 255 splits, w, 0 | 0 512 cut 0 1 0 | 0 | 0 | 2 | 1 | 13
+a full plan of 255 splits, o, 32 | 28 484 cut 28 5 0 | 28 | 1531 | 1594 | 33 | 2595
+a full plan of 255 splits, w, 32 | 0 512 cut 0 33 0 | 0 | 1337 | 2242 | 248 | 10033
+a full plan of 255 splits, o, 255 | 256 256 cut 256 0 0 | 256 | 127229 | 127741 | 256 | 20997
+a full plan of 255 splits, w, 255 | 256 256 cut 256 0 0 | 256 | 87125 | 131836 | 1272 | 62989
+a full plan of 255 splits, z, 8 | 256 256 cut 256 | 256 | 0 | 0 | 512 | 21507

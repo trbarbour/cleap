@@ -6,6 +6,8 @@
 --
 -- CA19F.Package keeps its own functions, because the steps from CA20F to CA23Q are built
 -- on them, and their theorems speak of them.
+--
+-- CA19F.Improved has the same names and types. It tells the status more often.
 module CA19F.Client where
 
 open import Kics.Base
