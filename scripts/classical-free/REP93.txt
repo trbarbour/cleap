@@ -1,0 +1,3 @@
+# Step REP93 (doc/TASK-LEAN-AFTER-976.md): the number of tails for each set of fields.
+Cleap/Bridge/REP93Support.lean
+Cleap/Tests/REP93Counts.lean
