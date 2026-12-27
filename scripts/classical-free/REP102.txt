@@ -1,0 +1,4 @@
+# Step REP102 (doc/TASK-LEAN-AFTER-976.md): one of two last orders can always go in a known environment.
+Cleap/Bridge/REP102Last.lean
+Cleap/Bridge/REP102Mean.lean
+Cleap/Tests/REP102One.lean
