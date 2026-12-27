@@ -1,0 +1,29 @@
+ok      records: the median of the runs that finished
+ok      records: only a cancelled run gives no time
+ok      records: no run gives no time
+ok      estimates: a group without a time gets the median of the others
+ok      estimates: none if no group has a time
+ok      in turn: by the names' bytes
+ok      in turn: with two jobs it is CAF6's model of the script
+ok      balanced: the longest first, to the job that is ready soonest
+ok      balanced: names decide between equal times
+ok      balanced: without a penalty two large groups can meet
+ok      balanced: a penalty separates them
+ok      balanced: a group of unknown memory gets no penalty
+ok      both: the order in which the groups are listed doesn't matter
+ok      both: no job to deal to
+ok      the order: the longest first, names between equals
+ok      the order: the script's has each group once
+ok      in turn, 3 jobs: each of 1705 files once
+ok      in turn, 5 jobs: each of 1705 files once
+ok      balanced, 3 jobs: each of 1705 files once
+ok      balanced, 5 jobs: each of 1705 files once
+ok      a job is missing: its files are named
+ok      a file in two jobs is named
+ok      a file of no study is named
+ok      the clock: the next starts when one ends
+ok      the cost: setup in each job, an empty one too
+ok      the cost: no way beats the least possible
+ok      memory: one process, at one moment, any order: each at most the next
+ok      least squares: exact on exact data
+28 of 28 as expected

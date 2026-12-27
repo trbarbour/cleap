@@ -1,0 +1,7 @@
+The study at 6e98e1c3: 183 groups, 1705 files, without the files beside the directories.
+Fitted to CAF6's 55 groups: 1.18 times the seconds of its own modules, 0.13 times those of other groups' modules, 0.73 s for each file.
+Measured by estimated, for these groups: 0.30 to 1.57, median 1.01; a tenth below 0.53, a tenth above 1.39.
+146 groups have an estimate, 4990 s of work; 37 have none and get the median, 27 s:
+  CA19F CA23R CA24D CA24F CA24H CA24J CA24K CA24M CA24N CA24O CA24P CA24Q CA24R CA24S CA25A CA25B CA25D CA25E CA25F CA25G CA25H CA25I CA25J CA25K CA25L CA25M CA25N CA25O CA25P CA25Q CA25R CA25T CA26F CA26G CA26H CA9A CA9B
+The longest: CA16E 160, CA12F 147, CA14E 125, CA11J 114, CA13F 105, CA11G 85
+The largest: CA16E 3753 MB, CA12F 3558 MB, CA13F 2808 MB, CA12E 2219 MB, CA11G 1811 MB, CA12G 1711 MB
