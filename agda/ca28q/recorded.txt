@@ -1,0 +1,74 @@
+compared, each tree of steps: the replies with the limit, of CA27G's own sessions, and of selections from the start; the places of each session;
+and the distinct places that all sessions of the tree have in memory, which are the ones that are made
+queries: 2135
+trees of steps: 17080
+  steps in them: 128100
+  drops: 15332
+  numbers past the end: 67502
+  places of all sessions, each counted by itself: 119373
+  places that are made: 42378
+noticed: a drop that gives back all paths, in 99 trees
+refused: 9 malformed requests
+what one request enters: paths looked at for a key's bit (is it drawn, a path halved, one side taken); then the sessions behind all steps:
+places, each session counted by itself; distinct places in memory; distinct objects; and their size in kB, paths and rows included
+request | way | paths looked at | places of all | places in memory | objects | kB
+256 keys, 16 paths, last ones drawn, 32 far apart | limit 0 | 211024 | 0 | 0 | 37829 | 909
+256 keys, 16 paths, last ones drawn, 32 far apart | limit 256 | 7340 | 8192 | 256 | 38837 | 932
+256 keys, 16 paths, last ones drawn, 32 far apart | limit 100000 | 6680 | 8402 | 1536 | 41462 | 985
+256 keys, 16 paths, last ones drawn, 32 far apart | no limit | 6660 | - | - | - | -
+256 keys, 16 paths, last ones drawn, 32 far apart | from the start | 195088 | - | - | - | -
+256 keys, 16 paths, last ones drawn, cold fan of 32 | limit 0 | 211008 | 0 | 0 | 37829 | 909
+256 keys, 16 paths, last ones drawn, cold fan of 32 | limit 256 | 211008 | 8192 | 8192 | 70240 | 1655
+256 keys, 16 paths, last ones drawn, cold fan of 32 | limit 100000 | 211008 | 8192 | 8192 | 70240 | 1655
+256 keys, 16 paths, last ones drawn, cold fan of 32 | no limit | 211008 | - | - | - | -
+256 keys, 16 paths, last ones drawn, cold fan of 32 | from the start | 195168 | - | - | - | -
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | limit 0 | 217602 | 0 | 0 | 37830 | 909
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | limit 256 | 6594 | 8448 | 256 | 38838 | 932
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | limit 100000 | 6594 | 8448 | 256 | 38838 | 932
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | no limit | 6594 | - | - | - | -
+256 keys, 16 paths, last ones drawn, one, then a fan of 32 | from the start | 201267 | - | - | - | -
+256 keys, 16 paths, last ones drawn, 32 past the end | limit 0 | 0 | 0 | 0 | 37829 | 909
+256 keys, 16 paths, last ones drawn, 32 past the end | limit 256 | 0 | 0 | 0 | 37829 | 909
+256 keys, 16 paths, last ones drawn, 32 past the end | limit 100000 | 0 | 0 | 0 | 37829 | 909
+256 keys, 16 paths, last ones drawn, 32 past the end | no limit | 6608 | - | - | - | -
+256 keys, 16 paths, last ones drawn, 32 past the end | from the start | 195200 | - | - | - | -
+256 keys, 16 paths, first ones drawn, 32 far apart | limit 0 | 33484 | 0 | 0 | 34072 | 819
+256 keys, 16 paths, first ones drawn, 32 far apart | limit 256 | 30926 | 8192 | 256 | 34608 | 829
+256 keys, 16 paths, first ones drawn, 32 far apart | limit 100000 | 12207 | 51716 | 3072 | 40364 | 946
+256 keys, 16 paths, first ones drawn, 32 far apart | no limit | 12207 | - | - | - | -
+256 keys, 16 paths, first ones drawn, 32 far apart | from the start | 17576 | - | - | - | -
+256 keys, 16 paths, first ones drawn, cold fan of 32 | limit 0 | 33408 | 0 | 0 | 34072 | 819
+256 keys, 16 paths, first ones drawn, cold fan of 32 | limit 256 | 33408 | 8192 | 8192 | 51251 | 1167
+256 keys, 16 paths, first ones drawn, cold fan of 32 | limit 100000 | 33408 | 8192 | 8192 | 51251 | 1167
+256 keys, 16 paths, first ones drawn, cold fan of 32 | no limit | 33408 | - | - | - | -
+256 keys, 16 paths, first ones drawn, cold fan of 32 | from the start | 17600 | - | - | - | -
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | limit 0 | 34452 | 0 | 0 | 34073 | 819
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | limit 256 | 1044 | 8448 | 256 | 34605 | 829
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | limit 100000 | 1044 | 8448 | 256 | 34605 | 829
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | no limit | 1044 | - | - | - | -
+256 keys, 16 paths, first ones drawn, one, then a fan of 32 | from the start | 18150 | - | - | - | -
+256 keys, 16 paths, first ones drawn, 32 past the end | limit 0 | 0 | 0 | 0 | 34072 | 819
+256 keys, 16 paths, first ones drawn, 32 past the end | limit 256 | 0 | 0 | 0 | 34072 | 819
+256 keys, 16 paths, first ones drawn, 32 past the end | limit 100000 | 0 | 0 | 0 | 34072 | 819
+256 keys, 16 paths, first ones drawn, 32 past the end | no limit | 1058 | - | - | - | -
+256 keys, 16 paths, first ones drawn, 32 past the end | from the start | 17600 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, 32 far apart | limit 0 | 2716256 | 0 | 0 | 76987 | 1841
+64 keys, 1024 paths, last ones drawn, 32 far apart | limit 64 | 86562 | 2048 | 64 | 80011 | 1913
+64 keys, 1024 paths, last ones drawn, 32 far apart | limit 100000 | 85136 | 2464 | 1024 | 82152 | 1958
+64 keys, 1024 paths, last ones drawn, 32 far apart | no limit | 85136 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, 32 far apart | from the start | 2752368 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | limit 0 | 2739840 | 0 | 0 | 76987 | 1841
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | limit 64 | 2739840 | 2048 | 2048 | 173910 | 4138
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | limit 100000 | 2739840 | 2048 | 2048 | 173910 | 4138
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | no limit | 2739840 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, cold fan of 32 | from the start | 2768736 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | limit 0 | 2825460 | 0 | 0 | 76988 | 1841
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | limit 64 | 85620 | 2112 | 64 | 80012 | 1913
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | limit 100000 | 85620 | 2112 | 64 | 80012 | 1913
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | no limit | 85620 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, one, then a fan of 32 | from the start | 2855259 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, 32 past the end | limit 0 | 0 | 0 | 0 | 76987 | 1841
+64 keys, 1024 paths, last ones drawn, 32 past the end | limit 64 | 0 | 0 | 0 | 76987 | 1841
+64 keys, 1024 paths, last ones drawn, 32 past the end | limit 100000 | 0 | 0 | 0 | 76987 | 1841
+64 keys, 1024 paths, last ones drawn, 32 past the end | no limit | 86642 | - | - | - | -
+64 keys, 1024 paths, last ones drawn, 32 past the end | from the start | 2768768 | - | - | - | -
