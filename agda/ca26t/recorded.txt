@@ -8,6 +8,7 @@ compared: 3000 requests: the three counts, CA25E's count, every assignment by sk
   more than one assignment for a solution: 447
 noticed: impossible prefixes skipped as if they had solutions, other answers at 334 requests
 refused: 5 malformed requests
+compared: 500 requests of weight zero, where no engine has an assignment
 what one request enters: the solver (CA15A.Solve.store), steps along its store (CA13H.Store.meet), rows of a part of the names made from a store (CA13H.Enumerate.extend),
 entries passed in selection (CA26T.Prefixes.prefix-of) and names asked for being hidden (its hidden). q: skipping. l: CA19B's list. d: CA26F's numbers. n: the three counts
 block, engine | store | meet | extend | prefix-of | hidden

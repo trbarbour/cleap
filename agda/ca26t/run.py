@@ -23,7 +23,7 @@ import sys
 import tempfile
 import time
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final, NoReturn
 
@@ -117,13 +117,27 @@ def build(root: Path, counting: bool):
 
 
 def compared(program) -> list[str]:
-    queries = list(small(random.Random(26)))
+    lines = answered(program, list(small(random.Random(26))))
+    weightless = [replace(q, weight=0) for q in small(random.Random(27))][:500]
+    if any(w.one != "none" for w in same(program, weightless)):
+        fail("an assignment of weight zero")
+    return [*lines, f"compared: {len(weightless)} requests of weight zero, where no engine has an assignment"]
+
+
+def same(program, queries: list[Query]) -> list[Answers]:
+    """The answers by the account, after every engine has given the same"""
     every = program.path.parent / "all.tix"
     want = [answers(q) for q in queries]
     for engine, expected in {"n": [w.counts for w in want], "c": [w.stopped for w in want], "a": [w.every for w in want], "q": [w.one for w in want], "l": [w.row for w in want], "d": [w.row for w in want]}.items():
         for q, w, got in zip(queries, expected, program.ask([q.text(engine) for q in queries], every), strict=True):
             if got != w:
                 fail(f"{q.text(engine)}: the program prints {got!r}; expected {w!r}")
+    return want
+
+
+def answered(program, queries: list[Query]) -> list[str]:
+    every = program.path.parent / "all.tix"
+    want = same(program, queries)
     if refused := [line for line in program.ask(["a", "a 1", "a 0 1 0 0 1", "q 0 1 0 0 0", "z 0 1 0 0 0 0"], every) if line != "not a request"]:
         fail(f"a malformed request is answered: {refused}")
     wrong = sum(got != w.every for w, got in zip(want, program.ask([q.text("x") for q in queries], every)))

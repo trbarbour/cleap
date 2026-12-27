@@ -74,9 +74,10 @@ up-to : (n : Nat) → Keys n → Guards n → (w each : Nat) → List Decisions 
 up-to n ks gs w each εs zero    k = place-shown n (from-list n ks gs w each εs k) & "\n"
 up-to n ks gs w each εs (suc l) k = place-shown n (from-list n ks gs w each εs k) & " " & up-to n ks gs w each εs l (suc k)
 
-quotient : Nat → Nat → Nat
-quotient k zero    = 0
-quotient k (suc w) = div-helper 0 w k w
+-- The solution that has the k-th assignment. Weight zero leaves no assignment.
+solution-of : (k w : Nat) → Maybe Nat
+solution-of k zero    = nothing
+solution-of k (suc w) = just (div-helper 0 w k w)
 
 counts : Nat → Nat → Nat → String
 counts zero    _ _ = "0 - 0\n"
@@ -87,8 +88,8 @@ served 'n' (request f w k δ n ks gs) = counts (size (possible n ks gs f δ)) (o
 served 'c' (request f w k δ n ks gs) = primShowNat (feasible-prefixes n ks (walk n ks f δ (block n ks gs λ ρ → ρ))) & "\n"
 served 'q' (request f w k δ n ks gs) = place-shown n (selected n ks gs w f δ k) & "\n"
 served 'a' (request f w k δ n ks gs) = up-to n ks gs w (two^ (open-after n ks gs f δ) * w) (possible n ks gs f δ) (solutions n δ ks gs * w) 0
-served 'l' (request f w k δ n ks gs) = only-row n (nth (solved n δ ks gs) (quotient k w))
-served 'd' (request f w k δ n ks gs) = only-row n (F.row-of n (F.solutions n ks δ n ks gs) (quotient k w))
+served 'l' (request f w k δ n ks gs) = only-row n (solution-of k w >>= nth (solved n δ ks gs))
+served 'd' (request f w k δ n ks gs) = only-row n (solution-of k w >>= F.row-of n (F.solutions n ks δ n ks gs))
 served 'x' (request f w k δ n ks gs) = up-to n ks gs w (two^ (open-after n ks gs f δ) * w) (paid n f δ ks) (solutions n δ ks gs * w) 0
 served _   _                         = "not a request\n"
 
