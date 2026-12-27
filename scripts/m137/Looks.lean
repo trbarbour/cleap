@@ -6,7 +6,7 @@ import Requests
 # Whether the finder is asked, and its rows: as step LU2 reads them, and as `M137Cheap` does (step M137, private to this directory)
 
 `m137_look ROUND "KEY" ANSWER` does both, in an order that turns with the round, for a request of the command. `m137_term ROUND "KEY" (alone, input, term, ask)` does it for a term that no command generated. Each stage has the command's limit of heartbeats for itself, and one that
-passes it is `stopped`. A line has: the round, the key, the verdict as it is and the new one, whether both have the same rows, and microseconds: to take the request apart (both ways need it), for the test as it is, the new test, the rows as they are, and the new rows. The rows are
+passes it is `stopped`. A line has: the round, the key, the verdict as it is and the new one, whether both have the same rows, and microseconds to take the request apart (both ways need it), for the test as it is, the new test, the rows as they are, the new rows, and for the test and the rows together, as it is and new. Every stage starts with empty caches. The rows are
 read where the new test asks the finder, also if the test as it is stopped.
 -/
 
@@ -29,8 +29,9 @@ def above : Tm [.nat, .nat] .nat := .let_ .free (.guard (.atom .le [(1, .there .
 /-- A choice: outside the grammar. -/
 def either : Tm [.nat, .nat] .nat := .choice (.var .here) (.var (.there .here))
 
-/-- A stage: what it gave, or `none` if it passed the limits, and microseconds. -/
+/-- A stage: what it gave, or `none` if it passed the limits, and microseconds. **It starts with empty caches**: what another stage has reduced isn't there. -/
 def stage {α : Type} (act : MetaM α) : MetaM (Option α × Nat) := do
+  modifyCache fun _ => {}
   let t ← (IO.monoNanosNow : BaseIO Nat)
   let r ← tryCatchRuntimeEx (some <$> LU2.within 200000 act) fun _ => return none
   return (r, ((← (IO.monoNanosNow : BaseIO Nat)) - t) / 1000)
@@ -50,6 +51,7 @@ def report (round : Nat) (key : String) (t : LU2.Target) (apart : Nat) : MetaM U
     unless e.isConstOf ``true || e.isConstOf ``false do throwError "not a truth value"
     return e.isConstOf ``true
   let new := stage (M137Cheap.look s)
+  let whole (rows : MetaM Expr) : MetaM Unit := do let _ ← LU2.read (Nat × List Con) (← rows)
   let ((a, ta), (b, tb)) ← both (round % 2 == 0) old new
   let verdict := match b with | none => "stopped" | some (.asked _) => "asked" | some (.refused w) => (repr w).pretty.splitOn "." |>.getLast!
   if let (some a, some b) := (a, b) then unless a == (b matches M137Cheap.Seen.asked _) do throwError "{key}: two verdicts"
@@ -60,7 +62,14 @@ def report (round : Nat) (key : String) (t : LU2.Target) (apart : Nat) : MetaM U
     let ((x, tx), (y, ty)) ← both (round % 2 == 0) old new
     if let (some x, some y) := (x, y) then unless x == y do throwError "{key}: other rows"
     line := line ++ s!"\t{if y.isNone then "new rows stopped" else if x.isNone then "stopped" else "same"}\t{apart}\t{ta}\t{tb}\t{tx}\t{ty}"
-  else line := line ++ s!"\t-\t{apart}\t{ta}\t{tb}\t0\t0"
+    -- As in a command: the rows after the test, with the caches that it leaves.
+    let old := stage do
+      let _ ← withTransparency .all (whnf (← s.eligible))
+      whole do mkAppM ``M137Cheap.plainRows #[← s.env, s.body, s.ask]
+    let new := stage do if let .asked ps ← M137Cheap.look s then whole (M137Cheap.rowsOf s ps)
+    let ((_, tx), (_, ty)) ← both (round % 2 == 0) old new
+    line := line ++ s!"\t{tx}\t{ty}"
+  else line := line ++ s!"\t-\t{apart}\t{ta}\t{tb}\t0\t0\t{ta}\t{tb}"
   IO.println line
 
 elab "m137_look " round:num key:str e:term : command => Command.withScope (fun s => { s with opts := NegShow.options s.opts }) <| liftTermElabM do

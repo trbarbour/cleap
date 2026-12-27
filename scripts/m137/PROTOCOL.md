@@ -24,3 +24,8 @@ Taking the request apart (`Target.of`) is the same for both and is timed alone. 
 - **Successors:** a long number that is written as successors has to be counted. No gain is expected there beyond the second count that falls away.
 - A stage that passes its limits is `stopped`, and is reported as such, never as "refused". A process that ends is a failure of the run.
 - Not timed as a gain: the finder, the kernel's check, and the message. Time for all: about 10 minutes.
+
+## Changed after a first run was begun
+
+**That run was stopped after thirteen cases, and is thrown away.** Its stages ran with one cache, so the way that came second reused what the first had reduced: 3,000 successors were "counted" in 4 ms. Now every stage starts with empty caches. **Added:** the test and the rows together with one cache, as in a command, where the rows can use what the test
+has reduced. The requests, the ways and the rules are the same.
