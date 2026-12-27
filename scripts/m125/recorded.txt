@@ -1,0 +1,101 @@
+fresh: 743 streams of each kind, 257 requests left out
+unit: 615 streams of each kind, 385 requests left out
+sparse: 604 streams of each kind, 396 requests left out
+difference: 1000 streams of each kind, 0 requests left out
+mixed: 1000 streams of each kind, 0 requests left out
+later: 1000 streams of each kind, 0 requests left out
+edit, fresh: moments 12631, no solution 3861, again finds it 3646, lazy runs 9380, eager runs 9380, lazy asks 533, eager asks 610
+edit, unit: moments 10455, no solution 4287, again finds it 4261, lazy runs 6926, eager runs 6926, lazy asks 635, eager asks 758
+edit, sparse: moments 10268, no solution 4731, again finds it 4672, lazy runs 6245, eager runs 6245, lazy asks 607, eager asks 708
+edit, difference: moments 17000, no solution 8998, again finds it 8982, lazy runs 9289, eager runs 9289, lazy asks 1099, eager asks 1287
+edit, mixed: moments 17000, no solution 5160, again finds it 4880, lazy runs 12554, eager runs 12554, lazy asks 598, eager asks 714
+edit, later: moments 17000, no solution 6633, again finds it 6086, lazy runs 11167, eager runs 11167, lazy asks 694, eager asks 800
+
+edit, all sets:
+  start: moments 4962, no solution 1743, again finds it 1743, not asked yet 1743, lazy runs 4962, eager asks 1743, eager runs 4962
+  add: moments 9924, no solution 4355, again finds it 4158, not asked yet 2260, lazy runs 6322, eager asks 753, eager runs 6322
+  drop: moments 9924, no solution 3563, again finds it 3476, not asked yet 698, lazy asks 1991, lazy runs 6848, eager asks 487, eager runs 6848, unused 3076, unused, stays without a run 3076, unused, names wanted 1393, used 1094, used, names wanted 598
+  back: moments 9924, no solution 4190, again finds it 4020, not asked yet 2006, lazy runs 6128, eager asks 394, eager runs 6128
+  coefficient: moments 9924, no solution 3919, again finds it 3748, not asked yet 1568, lazy asks 793, lazy runs 6558, eager asks 553, eager runs 6558, used 1157, used, stays without a run 533, used, names wanted 301, unused 2833, unused, stays without a run 2833, unused, names wanted 492
+  weaker: moments 9924, no solution 3824, again finds it 3703, not asked yet 1249, lazy asks 1382, lazy runs 6768, eager asks 668, eager runs 6768, unused 2936, unused, stays without a run 2936, unused, names wanted 912, used 1098, used, stays without a run 220, used, names wanted 470
+  stronger: moments 9924, no solution 4085, again finds it 3948, not asked yet 1917, lazy runs 6118, eager asks 279, eager runs 6118, unused 2731, unused, stays without a run 2731, used 1075, used, stays without a run 1075
+  factor: moments 9924, no solution 3994, again finds it 3867, not asked yet 1779, lazy runs 5930, eager runs 5930, unused 2844, unused, stays without a run 2844, used 1150, used, stays without a run 1150
+  same: moments 9924, no solution 3997, again finds it 3864, not asked yet 1788, lazy runs 5927, eager runs 5927, unused 2860, unused, stays without a run 2860, used 1137, used, stays without a run 1137
+  all: moments 84354, no solution 33670, again finds it 32527, not asked yet 15008, lazy asks 4166, lazy runs 55561, eager asks 4877, eager runs 55561, unused 17280, unused, stays without a run 17280, unused, names wanted 2797, used 6711, used, stays without a run 4115, used, names wanted 1369
+
+grow, fresh: moments 6687, no solution 2958, again finds it 2746, lazy runs 4154, eager runs 4154, lazy asks 0, eager asks 425
+grow, unit: moments 5535, no solution 3368, again finds it 3349, lazy runs 2645, eager runs 2645, lazy asks 0, eager asks 478
+grow, sparse: moments 5436, no solution 3614, again finds it 3590, lazy runs 2323, eager runs 2323, lazy asks 0, eager asks 501
+grow, difference: moments 9000, no solution 6381, again finds it 6381, lazy runs 3479, eager runs 3479, lazy asks 0, eager asks 860
+grow, mixed: moments 9000, no solution 3582, again finds it 3312, lazy runs 5901, eager runs 5901, lazy asks 0, eager asks 483
+grow, later: moments 9000, no solution 4080, again finds it 3756, lazy runs 5445, eager runs 5445, lazy asks 0, eager asks 525
+
+grow, all sets:
+  start: moments 4962, no solution 1743, again finds it 1743, not asked yet 1743, lazy runs 4962, eager asks 1743, eager runs 4962
+  add: moments 19848, no solution 10907, again finds it 10474, not asked yet 10907, lazy runs 10044, eager asks 1103, eager runs 10044
+  stronger: moments 19848, no solution 11333, again finds it 10917, not asked yet 11333, lazy runs 8941, eager asks 426, eager runs 8941, unused 8301, unused, stays without a run 8301, used 2606, used, stays without a run 2606
+  all: moments 44658, no solution 23983, again finds it 23134, not asked yet 23983, lazy runs 23947, eager asks 3272, eager runs 23947, unused 8301, unused, stays without a run 8301, used 2606, used, stays without a run 2606
+
+edit, explained never, fresh: ms again 58.7, eager 40.5, lazy 40.7; objects again 3296902, eager 2256909, lazy 2258200; largest loss of lazy against eager 24 us
+edit, explained never, unit: ms again 75.0, eager 44.3, lazy 44.2; objects again 3959035, eager 2279159, lazy 2275590; largest loss of lazy against eager 18 us
+edit, explained never, sparse: ms again 120.4, eager 64.6, lazy 64.6; objects again 5861279, eager 3084940, lazy 3080502; largest loss of lazy against eager 74 us
+edit, explained never, difference: ms again 131.1, eager 67.1, lazy 67.2; objects again 7301715, eager 3642948, lazy 3636825; largest loss of lazy against eager 17 us
+edit, explained never, mixed: ms again 74.3, eager 51.4, lazy 51.5; objects again 4316469, eager 2931628, lazy 2929365; largest loss of lazy against eager 12 us
+edit, explained never, later: ms again 97.7, eager 58.1, lazy 58.5; objects again 5882272, eager 3465149, lazy 3466765; largest loss of lazy against eager 15 us
+edit, explained fourth, fresh: ms again 59.6, eager 40.1, lazy 40.3; objects again 3390821, eager 2262892, lazy 2268344; largest loss of lazy against eager 17 us
+edit, explained fourth, unit: ms again 76.4, eager 43.8, lazy 43.9; objects again 4086476, eager 2285101, lazy 2292062; largest loss of lazy against eager 20 us
+edit, explained fourth, sparse: ms again 122.9, eager 63.6, lazy 64.0; objects again 6053673, eager 3091204, lazy 3099291; largest loss of lazy against eager 108 us
+edit, explained fourth, difference: ms again 136.3, eager 66.3, lazy 66.8; objects again 7650010, eager 3654210, lazy 3668670; largest loss of lazy against eager 18 us
+edit, explained fourth, mixed: ms again 75.9, eager 50.9, lazy 51.0; objects again 4457463, eager 2939611, lazy 2947381; largest loss of lazy against eager 5 us
+edit, explained fourth, later: ms again 100.3, eager 57.5, lazy 57.9; objects again 6088147, eager 3474104, lazy 3483996; largest loss of lazy against eager 18 us
+edit, explained every, fresh: ms again 63.7, eager 40.2, lazy 40.2; objects again 3654895, eager 2280501, lazy 2281493; largest loss of lazy against eager 21 us
+edit, explained every, unit: ms again 82.9, eager 43.8, lazy 43.8; objects again 4442754, eager 2302403, lazy 2303501; largest loss of lazy against eager 19 us
+edit, explained every, sparse: ms again 133.6, eager 63.9, lazy 64.3; objects again 6597058, eager 3109586, lazy 3111165; largest loss of lazy against eager 154 us
+edit, explained every, difference: ms again 153.4, eager 66.5, lazy 66.5; objects again 8631184, eager 3687196, lazy 3690364; largest loss of lazy against eager 18 us
+edit, explained every, mixed: ms again 82.4, eager 51.1, lazy 51.0; objects again 4851886, eager 2963047, lazy 2964612; largest loss of lazy against eager 16 us
+edit, explained every, later: ms again 110.6, eager 57.8, lazy 57.8; objects again 6693314, eager 3500560, lazy 3502755; largest loss of lazy against eager 15 us
+grow, explained never, fresh: ms again 37.2, eager 20.9, lazy 20.5; objects again 2234582, eager 1231005, lazy 1198117; largest loss of lazy against eager 9 us
+grow, explained never, unit: ms again 54.0, eager 20.6, lazy 19.8; objects again 2959291, eager 1086995, lazy 1048135; largest loss of lazy against eager 4 us
+grow, explained never, sparse: ms again 73.5, eager 26.0, lazy 24.8; objects again 4173772, eager 1425114, lazy 1362612; largest loss of lazy against eager 17 us
+grow, explained never, difference: ms again 85.0, eager 28.8, lazy 27.3; objects again 4888800, eager 1575882, lazy 1484740; largest loss of lazy against eager 17 us
+grow, explained never, mixed: ms again 43.7, eager 25.9, lazy 25.5; objects again 2630276, eager 1523632, lazy 1489841; largest loss of lazy against eager 4 us
+grow, explained never, later: ms again 56.6, eager 30.2, lazy 29.6; objects again 3444477, eager 1814740, lazy 1764552; largest loss of lazy against eager 17 us
+grow, explained fourth, fresh: ms again 38.3, eager 20.7, lazy 20.9; objects again 2330355, eager 1234938, lazy 1240831; largest loss of lazy against eager 3 us
+grow, explained fourth, unit: ms again 55.5, eager 20.3, lazy 20.5; objects again 3072176, eager 1091102, lazy 1098157; largest loss of lazy against eager 16 us
+grow, explained fourth, sparse: ms again 76.0, eager 25.5, lazy 25.8; objects again 4350141, eager 1429455, lazy 1438222; largest loss of lazy against eager 20 us
+grow, explained fourth, difference: ms again 89.9, eager 28.2, lazy 28.7; objects again 5196482, eager 1583266, lazy 1598939; largest loss of lazy against eager 19 us
+grow, explained fourth, mixed: ms again 44.8, eager 25.6, lazy 25.8; objects again 2733516, eager 1528406, lazy 1536649; largest loss of lazy against eager 5 us
+grow, explained fourth, later: ms again 58.4, eager 29.8, lazy 30.2; objects again 3582673, eager 1819769, lazy 1829489; largest loss of lazy against eager 8 us
+grow, explained every, fresh: ms again 41.8, eager 20.8, lazy 20.7; objects again 2557981, eager 1245827, lazy 1246012; largest loss of lazy against eager 5 us
+grow, explained every, unit: ms again 60.8, eager 20.3, lazy 20.3; objects again 3364062, eager 1102355, lazy 1102561; largest loss of lazy against eager 3 us
+grow, explained every, sparse: ms again 83.3, eager 25.5, lazy 25.4; objects again 4798631, eager 1441333, lazy 1441577; largest loss of lazy against eager 16 us
+grow, explained every, difference: ms again 102.6, eager 28.3, lazy 28.1; objects again 5974453, eager 1603790, lazy 1604265; largest loss of lazy against eager 2 us
+grow, explained every, mixed: ms again 49.3, eager 25.7, lazy 25.6; objects again 3005928, eager 1542018, lazy 1542291; largest loss of lazy against eager 5 us
+grow, explained every, later: ms again 64.8, eager 29.9, lazy 29.9; objects again 3963910, eager 1834253, lazy 1834613; largest loss of lazy against eager 5 us
+
+lazy against the others, for fresh, unit, sparse, difference, mixed, later:
+  edit, explained never, against eager: 1.01, 1.00, 1.00, 1.00, 1.00, 1.01
+  edit, explained never, against again: 0.69, 0.59, 0.54, 0.51, 0.69, 0.60
+  edit, explained fourth, against eager: 1.00, 1.00, 1.00, 1.01, 1.00, 1.01
+  edit, explained fourth, against again: 0.68, 0.57, 0.52, 0.49, 0.67, 0.58
+  edit, explained every, against eager: 1.00, 1.00, 1.01, 1.00, 1.00, 1.00
+  edit, explained every, against again: 0.63, 0.53, 0.48, 0.43, 0.62, 0.52
+  grow, explained never, against eager: 0.98, 0.97, 0.95, 0.95, 0.98, 0.98
+  grow, explained never, against again: 0.55, 0.37, 0.34, 0.32, 0.58, 0.52
+  grow, explained fourth, against eager: 1.01, 1.01, 1.01, 1.02, 1.01, 1.01
+  grow, explained fourth, against again: 0.54, 0.37, 0.34, 0.32, 0.58, 0.52
+  grow, explained every, against eager: 1.00, 1.00, 0.99, 0.99, 1.00, 1.00
+  grow, explained every, against again: 0.49, 0.33, 0.30, 0.27, 0.52, 0.46
+
+memory for each contradiction at the start, KB and numbers in rows:
+  fresh: 3700 states, lazy 3.3 KB, 80 numbers, eager 0.6 KB, 13 numbers
+  unit: 4120 states, lazy 5.5 KB, 138 numbers, eager 0.5 KB, 14 numbers
+  sparse: 4880 states, lazy 7.6 KB, 199 numbers, eager 0.4 KB, 16 numbers
+  difference: 9500 states, lazy 6.3 KB, 166 numbers, eager 0.4 KB, 16 numbers
+  mixed: 5460 states, lazy 3.4 KB, 97 numbers, eager 0.4 KB, 13 numbers
+  later: 7200 states, lazy 5.4 KB, 150 numbers, eager 0.3 KB, 14 numbers
+
+rules:
+  lazy instead of eager: False
+  lazy instead of again: {'never': True, 'fourth': True, 'every': True}
+  memory acceptable: True
