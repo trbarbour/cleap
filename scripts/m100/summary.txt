@@ -1,0 +1,149 @@
+
+Client, open: 29 requests, one message each; median, 95th percentile, most
+  whole     heartbeats     11,393     74,710    154,283   total     675,278   ms      1,382      9,388     21,336   total      88,091
+  evidence  heartbeats      9,648     74,798    154,338   total     629,741   ms      1,203      9,437     20,725   total      82,141
+  run       heartbeats      9,565     74,723    154,250   total     646,118   ms      1,204      9,691     20,618   total      85,638
+  skip      heartbeats      9,658     74,721    154,301   total     629,619   ms      1,201      9,685     20,984   total      82,743
+  small     heartbeats      9,576     74,715    154,262   total     629,013   ms      1,205      9,466     21,032   total      82,941
+  best      heartbeats      9,565     74,710    154,250   total     626,828
+  the best choice saves 0.46% of `evidence` in all, and at one request at most 8.6%
+  whole     against evidence: +7.23% in all; cheaper on 15, over 3% dearer on 11; from -0.7% (Bridge.M15Client.pinnedSum() 1) to +69.1% (Bridge.M9Client.nested(13, 12) any)
+  run       against evidence: +2.60% in all; cheaper on 23, over 3% dearer on 6; from -8.6% (Bridge.R1Tests.qt6((0, 7)) (0, 7)) to +30.3% (Bridge.A5Tests.cutLess(0) any)
+  skip      against evidence: -0.02% in all; cheaper on 9, over 3% dearer on 0; from -0.5% (Bridge.M15Client.pinnedSum() 1) to +1.6% (Bridge.G4Tutorial.qa((2, 7)) (2, 8))
+  small     against evidence: -0.12% in all; cheaper on 17, over 3% dearer on 0; from -5.2% (Bridge.A4Tests.cs(1) any) to +0.7% (Bridge.M6Tests.twiceOnce(2) 5)
+  parts of whole: read 473,612 (70.1%; 47,303 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 222 (0.0%; 24 ms), kernel 201,191 (29.8%; 40,754 ms), whole again 0 (0.0%; 0 ms), message 0 (0.0%; 2 ms)
+  parts of evidence: read 427,032 (67.8%; 42,160 ms), parity, or the rule 2,160 (0.3%; 269 ms), fractions 1,834 (0.3%; 214 ms), statement 479 (0.1%; 47 ms), kernel 181,423 (28.8%; 36,065 ms), whole again 16,539 (2.6%; 3,307 ms), message 0 (0.0%; 1 ms)
+  parts of run: read 427,019 (66.1%; 42,177 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 522 (0.1%; 50 ms), kernel 201,271 (31.2%; 40,110 ms), whole again 17,051 (2.6%; 3,364 ms), message 0 (0.0%; 1 ms)
+  elaborating the answer: 71 ms in all, 8.9 at most
+                                       size              how                      whole  evidence       run      skip     small    search   (heartbeats)
+    A4Tests.cs(1) any                  1 0 idle=false    fractions                  923       913       851       925       865        64
+    A5Tests.cutLess(0) any             2 2 idle=false    foreseen                 5,999     6,032     7,857     6,034     6,033       127
+    G4Tutorial.qa((2, 7)) (2, 8)       0 0 idle=false    fractions                  529       530       489       538       510        42
+    M11Client.odd() any                3 2 idle=false    foreseen                20,652    20,663    26,684    20,664    20,672       173
+    M11Client.three(100, 33) any       3 4 idle=false    run                     23,706    16,278    16,001    16,288    16,288       275
+    M11Client.three(4, 1) any          3 4 idle=false    run                     20,864    13,438    13,162    13,451    13,449       275
+    M12Client.gap() any                4 2 idle=false    foreseen                27,391    27,433    35,680    27,440    27,433       267
+    M13Client.halves() any             5 5 idle=true     fractions               74,710    74,798    74,723    74,721    74,715        69
+    M13Client.pinned() 1               4 2 idle=true     fractions               52,664    52,712    52,632    52,683    52,651        70
+    M13Client.round3() any             4 3 idle=true     run                     44,134    44,181    44,098    44,148    44,114        81
+    M15Client.chased() 1               3 2 idle=false    fractions                7,603     6,147     6,378     6,159     6,157       193
+    M15Client.pinnedBy(1) 1            4 2 idle=true     fractions               52,791    52,832    52,759    52,811    52,778        71
+    M15Client.pinnedOff() 1            4 2 idle=true     fractions               29,916    29,955    29,887    29,932    29,895        68
+    M15Client.pinnedSum() 1            5 2 idle=true     fractions                8,716     8,775     8,731     8,735     8,733        42
+    M16Client.rounded() any            4 3 idle=true     fractions               33,797    33,844    33,766    33,817    33,780        81
+    M21Client.priced(2, 3) 3           4 2 idle=true     fractions              154,283   154,338   154,250   154,301   154,262        83
+    M25Client.halves(7) 0              3 2 idle=true     fractions               13,116    13,158    13,086    13,134    13,101        72
+    M4Tests.maxLo(2, 4) 1              1 1 idle=false    fractions                1,992     1,949     1,870     1,961     1,884        91
+    M6Tests.twiceOnce(2) 5             2 2 idle=false    fractions                2,183     1,423     1,493     1,434     1,433       156
+    M8Client.shared(100, 10) any       2 3 idle=false    run                      7,349     5,505     5,323     5,515     5,513       182
+    M8Client.sidesBare(3, 2) any       2 0 idle=false    fractions                9,659     9,648     9,565     9,658     9,576        86
+    M9Client.nested(13, 12) any        4 4 idle=false    run                     27,860    16,472    16,085    16,482    16,480       384
+    M9Client.part(100, 10, 10) any     2 3 idle=false    run                      7,457     5,612     5,404     5,624     5,622       208
+    M9Client.part(1000, 499, 499) any  2 3 idle=false    run                     11,393     9,545     9,336     9,556     9,554       208
+    M9Client.part(64, 1, 1) any        2 3 idle=false    run                      7,236     5,392     5,184     5,404     5,402       208
+    M9Client.under(100, 200) 49        3 4 idle=false    fractions               26,709    16,552    19,335    16,564    16,563       276
+    R1Tests.qt6((0, 7)) (0, 7)         0 0 idle=false    fractions                  494       496       453       503       474        44
+    R1Tests.qt7((2, 7)) (2, 8)         0 0 idle=false    fractions                  500       503       465       510       483        40
+    R4Tests.twoPub(1, 3) 2             0 1 idle=false    fractions                  652       620       572       627       594        58
+
+Client, answers: 187 requests, one message each; median, 95th percentile, most
+  whole     heartbeats      1,031      9,590     60,329   total     503,427   ms        158      1,257      8,207   total      68,674
+  evidence  heartbeats      1,050      9,607     60,348   total     506,766   ms        160      1,215      8,183   total      68,928
+  run       heartbeats      1,049      9,606     60,350   total     506,642   ms        160      1,212      8,202   total      69,222
+  skip      heartbeats      1,049      9,605     60,351   total     506,643   ms        160      1,206      8,268   total      69,078
+  small     heartbeats      1,049      9,608     60,347   total     506,641   ms        159      1,243      7,976   total      68,722
+  best      heartbeats      1,031      9,590     60,329   total     503,422
+  the best choice saves 0.66% of `evidence` in all, and at one request at most 7.6%
+  whole     against evidence: -0.66% in all; cheaper on 186, over 3% dearer on 0; from -7.6% (Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)) to +1.0% (Bridge.G4Tutorial.qa((0, 7)) (0, 7))
+  run       against evidence: -0.02% in all; cheaper on 181, over 3% dearer on 0; from -0.3% (Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)) to +0.0% (Bridge.M7Client.climb(0) any)
+  skip      against evidence: -0.02% in all; cheaper on 180, over 3% dearer on 0; from -0.3% (Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)) to +0.0% (Bridge.M5Tests.sum2U(2, 3) 3)
+  small     against evidence: -0.02% in all; cheaper on 182, over 3% dearer on 0; from -0.3% (Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)) to +0.0% (Bridge.M7Client.parity(0) any)
+  parts of whole: read 339,693 (67.5%; 36,668 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 1,417 (0.3%; 149 ms), kernel 160,647 (31.9%; 31,635 ms), whole again 0 (0.0%; 0 ms), message 77 (0.0%; 51 ms)
+  parts of evidence: read 340,573 (67.2%; 36,569 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 3,386 (0.7%; 333 ms), kernel 161,178 (31.8%; 31,811 ms), whole again 0 (0.0%; 0 ms), message 4 (0.0%; 13 ms)
+  parts of run: read 340,515 (67.2%; 36,756 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 3,329 (0.7%; 309 ms), kernel 161,178 (31.8%; 31,947 ms), whole again 0 (0.0%; 0 ms), message 4 (0.0%; 15 ms)
+  elaborating the answer: 405 ms in all, 12.4 at most
+
+Held out: 13 requests, one message each; median, 95th percentile, most
+  whole     heartbeats    199,934    300,412    300,412   total   2,440,769
+  evidence  heartbeats    200,198    300,501    300,501   total   2,442,383
+  run       heartbeats    199,947    300,409    300,409   total   2,440,896
+  skip      heartbeats    199,934    300,405    300,405   total   2,440,985
+  small     heartbeats    199,947    300,395    300,395   total   2,440,791
+  best      heartbeats    199,934    300,409    300,409   total   2,440,698
+  the best choice saves 0.07% of `evidence` in all, and at one request at most 0.2%
+  whole     against evidence: -0.07% in all; cheaper on 13, over 3% dearer on 0; from -0.2% (equalities:12() any) to -0.0% (equalities:71-near() 0)
+  run       against evidence: -0.06% in all; cheaper on 13, over 3% dearer on 0; from -0.2% (equalities:12() any) to -0.0% (equalities:71-near() 0)
+  skip      against evidence: -0.06% in all; cheaper on 13, over 3% dearer on 0; from -0.2% (equalities:12() any) to -0.0% (narrow:2() 0)
+  small     against evidence: -0.07% in all; cheaper on 13, over 3% dearer on 0; from -0.2% (equalities:12() any) to -0.0% (equalities:71-near() 0)
+  parts of whole: read 1,700,137 (69.7%), parity, or the rule 0 (0.0%), fractions 0 (0.0%), statement 98 (0.0%), kernel 740,362 (30.3%), whole again 0 (0.0%), message 13 (0.0%)
+  parts of evidence: read 1,700,084 (69.6%), parity, or the rule 74 (0.0%), fractions 1,448 (0.1%), statement 247 (0.0%), kernel 740,403 (30.3%), whole again 0 (0.0%), message 0 (0.0%)
+  parts of run: read 1,700,157 (69.7%), parity, or the rule 0 (0.0%), fractions 0 (0.0%), statement 231 (0.0%), kernel 740,396 (30.3%), whole again 0 (0.0%), message 0 (0.0%)
+                                       size              how                      whole  evidence       run      skip     small    search   (heartbeats)
+    equalities:12() any                5 4 idle=true     fractions               24,908    24,963    24,918    24,923    24,921        38
+    equalities:16() 0                  5 5 idle=true     fractions              175,093   175,165   175,090   175,093   175,088        58
+    equalities:363() 0                 5 6 idle=true     fractions              109,731   109,810   109,731   109,745   109,742        60
+    equalities:4() 0                   5 6 idle=true     fractions              122,428   122,495   122,439   122,441   122,436        58
+    equalities:58() any                4 11 idle=true    fractions              151,968   152,077   151,995   152,007   151,988        97
+    equalities:71() any                5 9 idle=true     fractions              148,674   148,809   148,707   148,709   148,709        94
+    equalities:71-near() 0             5 9 idle=true     fractions              300,412   300,501   300,409   300,405   300,395        94
+    equalities:74() 0                  5 9 idle=true     fractions              244,334   244,487   244,385   244,383   244,372        99
+    narrow:2() 0                       4 5 idle=true     fractions              217,144   217,256   217,142   217,189   217,143       121
+    wide:1() any                       6 7 idle=true     run                    199,934   200,198   199,947   199,934   199,947       247
+    wide:1-rot() any                   6 7 idle=true     run                    209,397   209,661   209,449   209,417   209,385       247
+    wide:159() 3                       8 6 idle=true     fractions              268,636   268,739   268,603   268,651   268,596       178
+    wide:237() 3                       5 7 idle=true     fractions              268,111   268,222   268,081   268,088   268,067       129
+
+Against the rules: 5 requests, one message each; median, 95th percentile, most
+  whole     heartbeats      4,330    112,185    112,185   total     151,979   ms        504     14,145     14,145   total      19,209
+  evidence  heartbeats      2,473      4,342      4,342   total      12,007   ms        333        520        520   total       1,571
+  run       heartbeats      5,604     35,823     35,823   total      55,427   ms        720      6,022      6,022   total       9,038
+  skip      heartbeats      2,482      4,342      4,342   total      12,036   ms        344        503        503   total       1,565
+  small     heartbeats      2,480      4,349      4,349   total      12,383   ms        336        532        532   total       1,665
+  best      heartbeats      2,473      4,330      4,330   total      11,964
+  the best choice saves 0.36% of `evidence` in all, and at one request at most 2.8%
+  whole     against evidence: +1165.71% in all; cheaper on 2, over 3% dearer on 3; from -2.8% (below.reply(2,1)) to +4000.5% (chain8.reply(3,1))
+  run       against evidence: +361.61% in all; cheaper on 0, over 3% dearer on 5; from +5.7% (chain2.reply(3,1)) to +1209.4% (chain8.reply(3,1))
+  skip      against evidence: +0.24% in all; cheaper on 0, over 3% dearer on 0; from +0.0% (unequal.reply(1)) to +0.6% (chain2.reply(3,1))
+  small     against evidence: +3.13% in all; cheaper on 0, over 3% dearer on 1; from +0.2% (unequal.reply(1)) to +32.1% (below.reply(2,1))
+  parts of whole: read 105,382 (69.3%; 10,284 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 38 (0.0%; 4 ms), kernel 46,517 (30.6%; 8,902 ms), whole again 0 (0.0%; 0 ms), message 0 (0.0%; 0 ms)
+  parts of evidence: read 6,834 (56.9%; 697 ms), parity, or the rule 671 (5.6%; 79 ms), fractions 508 (4.2%; 51 ms), statement 55 (0.5%; 5 ms), kernel 2,221 (18.5%; 418 ms), whole again 1,674 (13.9%; 316 ms), message 0 (0.0%; 0 ms)
+  parts of run: read 6,834 (12.3%; 703 ms), parity, or the rule 0 (0.0%; 0 ms), fractions 0 (0.0%; 0 ms), statement 88 (0.2%; 8 ms), kernel 46,529 (83.9%; 7,997 ms), whole again 1,933 (3.5%; 339 ms), message 0 (0.0%; 0 ms)
+  elaborating the answer: 11 ms in all, 2.2 at most
+                                       size              how                      whole  evidence       run      skip     small    search   (heartbeats)
+    below.reply(2,1)                   2 1 idle=false    foreseen                 1,054     1,084     1,431     1,088     1,433       154
+    chain2.reply(3,1)                  2 2 idle=false    fractions                2,147     1,371     1,450     1,380     1,378       153
+    chain5.reply(3,1)                  4 5 idle=false    fractions               32,263     2,473    11,120     2,482     2,480       350
+    chain8.reply(3,1)                  4 8 idle=false    fractions              112,185     2,736    35,823     2,744     2,743       396
+    unequal.reply(1)                   2 2 idle=false    foreseen                 4,330     4,342     5,604     4,342     4,349       127
+
+The kernel alone, heartbeats (ms); one record and one evidence for each request
+                                                  core  rest, evidence       rest, run  both, evidence       both, run           whole
+    A4Tests.cs(1) any                         264 (54)         62 (10)         65 (11)        308 (56)        312 (59)        309 (60)
+    G4Tutorial.qa((2, 7)) (2, 8)              138 (32)          34 (7)          37 (7)        166 (33)        168 (35)        165 (33)
+    M11Client.three(100, 33) any           3,865 (921)     3,426 (637)     3,426 (627)   7,163 (1,433)   7,163 (1,444)   7,161 (1,441)
+    M11Client.three(4, 1) any              3,023 (676)     3,351 (626)     3,351 (592)   6,321 (1,169)   6,321 (1,170)   6,319 (1,172)
+    M13Client.halves() any              23,144 (4,707)          33 (5)          33 (6)  23,149 (4,404)  23,148 (4,409)  23,145 (4,592)
+    M13Client.pinned() 1                15,075 (3,303)        146 (24)        146 (24)  15,099 (3,219)  15,100 (2,988)  15,096 (2,953)
+    M13Client.round3() any              13,048 (2,747)        152 (25)        152 (25)  13,074 (2,387)  13,074 (2,483)  13,071 (2,504)
+    M15Client.chased() 1                   1,858 (373)        154 (30)       578 (113)     1,969 (371)     2,394 (465)     2,391 (465)
+    M15Client.pinnedBy(1) 1             15,112 (3,352)        146 (26)        146 (25)  15,136 (3,164)  15,136 (3,171)  15,133 (3,098)
+    M15Client.pinnedOff() 1              8,695 (2,044)        144 (27)        145 (27)   8,718 (1,882)   8,718 (1,896)   8,715 (1,924)
+    M15Client.pinnedSum() 1                3,241 (546)          35 (6)          34 (5)     3,245 (514)     3,244 (524)     3,241 (504)
+    M16Client.rounded() any              9,988 (2,029)        151 (26)        152 (25)  10,013 (1,914)  10,013 (1,938)  10,011 (1,956)
+    M21Client.priced(2, 3) 3            44,177 (9,479)        147 (25)        148 (25)  44,202 (8,899)  44,202 (8,839)  44,199 (8,747)
+    M25Client.halves(7) 0                  4,048 (838)        122 (21)        123 (21)     4,070 (778)     4,071 (767)     4,068 (772)
+    M4Tests.maxLo(2, 4) 1                    624 (124)         88 (17)        101 (18)       681 (133)       693 (142)       690 (133)
+    M6Tests.twiceOnce(2) 5                    400 (86)        128 (23)        356 (71)        492 (97)       719 (139)       716 (137)
+    M8Client.shared(100, 10) any           1,387 (298)     1,013 (178)     1,013 (184)     2,278 (438)     2,278 (436)     2,275 (440)
+    M8Client.sidesBare(3, 2) any           2,746 (550)         84 (15)         88 (15)     2,808 (529)     2,813 (540)     2,810 (531)
+    M9Client.nested(13, 12) any            3,857 (766)     5,094 (931)     5,094 (940)   8,895 (1,643)   8,895 (1,727)   8,893 (1,580)
+    M9Client.part(100, 10, 10) any         1,410 (301)     1,026 (180)     1,026 (179)     2,314 (449)     2,314 (445)     2,311 (445)
+    M9Client.part(1000, 499, 499) any      2,712 (538)     1,735 (304)     1,735 (310)     3,616 (672)     3,616 (663)     3,613 (630)
+    M9Client.part(64, 1, 1) any            1,341 (296)       997 (185)       997 (185)     2,245 (445)     2,245 (437)     2,242 (455)
+    M9Client.under(100, 200) 49          4,804 (1,086)        391 (67)     3,437 (638)     4,950 (986)   8,009 (1,615)   8,006 (1,563)
+    R1Tests.qt6((0, 7)) (0, 7)                129 (29)          34 (7)          37 (7)        156 (31)        159 (32)        156 (31)
+    R1Tests.qt7((2, 7)) (2, 8)                131 (30)          32 (6)          35 (6)        156 (32)        159 (33)        156 (32)
+    R4Tests.twoPub(1, 3) 2                    166 (39)         60 (11)         73 (13)        199 (41)        212 (43)        208 (44)
+    chain2.reply(3,1)                         372 (72)        128 (24)        360 (60)        462 (86)       694 (126)       691 (125)
+    chain5.reply(3,1)                        655 (122)        243 (43)   9,201 (1,649)       831 (150)   9,828 (1,765)   9,825 (1,781)
+    chain8.reply(3,1)                        727 (140)        287 (54)  33,617 (5,923)       928 (170)  34,412 (5,964)  34,408 (6,160)

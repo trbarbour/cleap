@@ -1,0 +1,5 @@
+below.reply(2,1)	Cleap.Tests.M100Tests.below.reply (Cleap.Bridge.NegTable.Request.value (Cleap.Tests.M100Tests.below.input 2) (.ofNat 1)) Cleap.Tests.M100Tests.runB
+unequal.reply(1)	Cleap.Tests.M100Tests.unequal.reply (Cleap.Bridge.NegTable.Request.value Cleap.Tests.M100Tests.unequal.input (.ofNat 1)) Cleap.Tests.M100Tests.runU
+chain2.reply(3,1)	Cleap.Tests.M100Tests.chain2.reply (Cleap.Bridge.NegTable.Request.value (Cleap.Tests.M100Tests.chain2.input 3) (.ofNat 1)) Cleap.Tests.M100Tests.run2
+chain5.reply(3,1)	Cleap.Tests.M100Tests.chain5.reply (Cleap.Bridge.NegTable.Request.value (Cleap.Tests.M100Tests.chain5.input 3) (.ofNat 1)) Cleap.Tests.M100Tests.run5
+chain8.reply(3,1)	Cleap.Tests.M100Tests.chain8.reply (Cleap.Bridge.NegTable.Request.value (Cleap.Tests.M100Tests.chain8.input 3) (.ofNat 1)) Cleap.Tests.M100Tests.run8
