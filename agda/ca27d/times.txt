@@ -1,0 +1,47 @@
+processors 4, load before 0.96
+milliseconds for 20 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+keys, decisions, engine | time | allocated | live
+one key, open, a | 5.13 (4.88 to 5.36) | 2923920 | 53576
+one key, open, b | 173.87 (170.48 to 179.36) | 845325920 | 114472
+one key, open, d | 5.17 (5.10 to 5.99) | 2841360 | 53576
+one key, open, s | 62.36 (62.09 to 63.52) | 331400592 | 97696
+one key, open, t | 8822.92 (8713.18 to 8984.48) | 42245422752 | 12290816
+one key, open, u | 62.41 (61.35 to 63.19) | 331318032 | 97760
+8 keys in turns, open, a | 5.66 (5.23 to 5.97) | 3766480 | 53576
+8 keys in turns, open, b | 16.94 (16.59 to 17.31) | 91924464 | 82048
+8 keys in turns, open, d | 6.00 (5.70 to 6.13) | 3496560 | 53576
+8 keys in turns, open, s | 65.44 (64.46 to 65.86) | 344143152 | 103400
+8 keys in turns, open, t | 977.90 (962.65 to 993.75) | 4921325600 | 1641576
+8 keys in turns, open, u | 65.61 (64.77 to 66.77) | 343873232 | 103280
+all different: 1 to 128, open, a | 6.67 (6.43 to 6.85) | 7039128 | 53576
+all different: 1 to 128, open, b | 12.97 (12.65 to 13.21) | 20659512 | 94520
+all different: 1 to 128, open, d | 11.38 (11.23 to 11.76) | 5234968 | 53576
+all different: 1 to 128, open, s | 6.73 (6.55 to 7.07) | 7045416 | 53576
+all different: 1 to 128, open, t | 13.17 (12.93 to 13.56) | 20665800 | 96200
+all different: 1 to 128, open, u | 11.40 (10.93 to 11.58) | 5241256 | 53576
+all different: multiples of 2^20, open, a | 10.36 (10.03 to 10.74) | 18553800 | 137296
+all different: multiples of 2^20, open, b | 50.28 (49.71 to 50.69) | 32149960 | 154840
+all different: multiples of 2^20, open, d | 52.46 (51.73 to 53.03) | 16727240 | 93616
+all different: multiples of 2^20, open, s | 10.31 (10.06 to 10.48) | 18560088 | 135776
+all different: multiples of 2^20, open, t | 50.44 (49.64 to 50.64) | 32156248 | 152072
+all different: multiples of 2^20, open, u | 52.60 (51.98 to 53.89) | 16733528 | 93264
+all different: 2^0 to 2^127, open, a | 22.42 (21.69 to 22.87) | 66534264 | 174808
+all different: 2^0 to 2^127, open, b | 100.83 (99.79 to 101.62) | 61088344 | 186208
+all different: 2^0 to 2^127, open, d | 98.20 (96.91 to 99.48) | 45665624 | 269808
+all different: 2^0 to 2^127, open, s | 22.59 (21.65 to 23.32) | 66540552 | 174760
+all different: 2^0 to 2^127, open, t | 101.29 (100.13 to 104.70) | 61094632 | 186120
+all different: 2^0 to 2^127, open, u | 98.53 (95.25 to 100.57) | 45671912 | 269928
+one key, all decided, a | 5.17 (5.00 to 5.71) | 2954320 | 53576
+one key, all decided, b | 168.59 (163.31 to 173.46) | 847904480 | 114304
+one key, all decided, d | 5.26 (5.00 to 5.47) | 2874320 | 53576
+one key, all decided, s | 58.76 (58.65 to 59.51) | 316240432 | 92656
+one key, all decided, t | 8790.93 (8716.13 to 8908.24) | 41781838432 | 12426912
+one key, all decided, u | 62.68 (61.50 to 63.58) | 331888112 | 98280
+all different: 1 to 128, all decided, a | 8.34 (8.18 to 8.45) | 14030128 | 115624
+all different: 1 to 128, all decided, b | 21.03 (20.76 to 21.44) | 42080208 | 103096
+all different: 1 to 128, all decided, d | 18.88 (18.30 to 19.42) | 12350384 | 53576
+all different: 1 to 128, all decided, s | 62.66 (62.06 to 63.77) | 327314416 | 114792
+all different: 1 to 128, all decided, t | 78.83 (77.67 to 81.25) | 369629184 | 229976
+all different: 1 to 128, all decided, u | 72.44 (72.07 to 73.17) | 325636496 | 114448
+nothing, -, - | 3.64 (3.57 to 3.85) | 109152 | 53576

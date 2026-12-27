@@ -1,0 +1,11 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors, Linux 6.18.44-fc-v5796; limits 60 s, heap 4g; one warm-up, then 7 rounds; GHC's flags: Agda's own and -rtsopts
+measured: 7 requests, 7 times each, every output compared; none stopped or skipped
+request | ms, collections included, median (range) | allocated MB
+one row at 500,000 of 1,000,001, checked | 0.0022 (0.0021-0.0032) | 0.0104 (0.0104-0.0104)
+the same, looked up in the arithmetic list | 63.5 (59.3-71.9) | 149 (149-149)
+one row at 15 of 31, checked | 0.0012 (0.0012-0.0013) | 0.0051 (0.0051-0.0051)
+the same, looked up in the arithmetic list of 31 | 0.0023 (0.0019-0.0028) | 0.0096 (0.0096-0.0096)
+the same, looked up in the generated search | 58.3 (49.2-59.8) | 111 (111-111)
+a reply of 100,001 rows from 900,000 on, only made | 6.93 (6.22-7.99) | 22.5 (22.5-22.5)
+the same, made and checked | 44.6 (41.3-52.9) | 68.9 (68.9-68.9)
+start of a process, ms: 0.24 (0.18-0.67)

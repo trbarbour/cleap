@@ -1,0 +1,13 @@
+# Step CA27R. ../gate.py explains the kinds.
+driver	ca27r/Main.agda	--cubical-compatible	CA27R.Program as a program
+library	ca27r/ca27r.agda-lib	name: cleap-agda-ca27r; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27R/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA27R/Certified.agda	--safe --cubical-compatible
+core-root	clients/CA27R/Choice.agda	--safe --cubical-compatible
+core-root	clients/CA27R/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA27R/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca27r/run.py measures
+core-root	clients/CA27R/Programs.agda	--safe --cubical-compatible
+refused	test/refused/CA27R/AbandonedIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27R/BarrenReuses.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27R/LateIsBounded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27R/LateIsLimited.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
