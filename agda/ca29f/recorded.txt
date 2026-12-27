@@ -1,0 +1,29 @@
+compared: 5000 requests: the weight of the tuple by the product and by its extensions, the two factors, the sum over the rows that show it, and the weight of all rows
+  the conditions contradict each other: 1526
+  a row shows the tuple: 2989
+  none does: 485
+  a row shows the tuple, and the tuple weighs 0: 539
+  a row shows the tuple, a class is hidden, and the tuple weighs more than 0: 1399
+  a name selected twice: 1714
+  with a condition that two names differ: 2546
+noticed: signs forgotten, another weight at 149 requests
+refused: 6 malformed requests
+what one request enters: names of the product (CA29F.Weights.fibre), names of a row weighed (its row-weight), names of an extension (CA27E.Extend.extension), coordinates rewritten
+(CA24K.Classes.older) and asked about the newest name (its mentions), rows of a part of the names made from the store (CA13H.Enumerate.extend), and coordinates of rows read (CA21J.Tuples.picked).
+w: the product. l: the sum over the tuple's extensions. b: the sum over all rows of the store, compared with the tuple
+names, engine | fibre | row-weight | extension | older | mentions | extend | picked
+16 free names, 8 selected, w | 17 | 0 | 0 | 120 | 108 | 0 | 0
+16 free names, 8 selected, l | 0 | 4352 | 4096 | 30840 | 27756 | 0 | 0
+16 free names, 8 selected, b | 0 | 4352 | 0 | 0 | 0 | 65535 | 130560
+16 free names, all selected, w | 17 | 0 | 0 | 120 | 136 | 0 | 0
+16 free names, all selected, l | 0 | 17 | 16 | 240 | 272 | 0 | 0
+16 free names, all selected, b | 0 | 17 | 0 | 0 | 0 | 65535 | 131070
+16 free names, none selected, w | 17 | 0 | 0 | 0 | 16 | 0 | 0
+16 free names, none selected, l | 0 | 1114112 | 1048576 | 0 | 1048592 | 0 | 0
+16 free names, none selected, b | 0 | 1114112 | 0 | 0 | 0 | 65535 | 0
+16 names, opposite in pairs, 4 selected, w | 17 | 0 | 0 | 60 | 30 | 0 | 0
+16 names, opposite in pairs, 4 selected, l | 0 | 272 | 256 | 1020 | 510 | 0 | 0
+16 names, opposite in pairs, 4 selected, b | 0 | 272 | 0 | 0 | 0 | 765 | 480
+64 free names, 32 selected, w | 65 | 0 | 0 | 2016 | 1584 | 0 | 0
+128 free names, 64 selected, w | 129 | 0 | 0 | 8128 | 6240 | 0 | 0
+256 free names, 128 selected, w | 257 | 0 | 0 | 32640 | 24768 | 0 | 0

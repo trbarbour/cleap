@@ -1,0 +1,7 @@
+clients/CA29S/Meet.agda
+clients/CA29S/Exact.agda
+clients/CA29S/Use.agda
+clients/CA29S/Right.agda
+clients/CA29S/Weighed.agda
+clients/CA29S/Queries.agda
+clients/CA29S/Controls.agda

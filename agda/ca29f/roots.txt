@@ -1,0 +1,3 @@
+clients/CA29F/Controls.agda
+clients/CA29F/Exact.agda
+clients/CA29F/Weights.agda
