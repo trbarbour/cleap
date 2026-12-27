@@ -90,7 +90,7 @@ One rule at a time, where evidence was found:
 
 My rule, fixed before the measurement: a proposal if the claim takes at most half the time on one of the two sets, **and** no request loses more than 100 ms. The generated requests pass the first part with 0.37 and the client requests don't. One request, `wide:80`, fails the second part. So the rule isn't met, and I don't propose the evidence as it stands.
 
-**P1, for Tim: leave the trials out of `refute?`.** The patch is `scripts/m67/shorter.patch`. It changes one expression of the definition in `M9Cases` and four proofs that unfold it.
+**P1, for Tim: leave the trials out of `refute?`.** *Adopted:* Tim approved it on 26 December 2026, and step M82 applied the patch and measured it (`REPORT-M82.md`). The patch is `scripts/m67/shorter.patch`. It changes one expression of the definition in `M9Cases` and four proofs that unfold it.
 - It returns the same tree or none for every input (`refuteOnly_eq`), so no message changes, and it needs no evidence.
 - From the times of the parts I estimate 20% less for the kernel's claim on the client requests and 14% on the generated ones. The patched project itself wasn't timed.
 - I applied it to a copy of the whole project. The full build and all tests pass.
