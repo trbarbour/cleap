@@ -56,9 +56,17 @@ class Shard:
 
 @dataclass(frozen=True)
 class Time:
-    """Seconds. A job that was stopped at the limit would have taken at least so long: `open`."""
-    seconds: float
-    open: bool = False
+    """Seconds, between these two. A job that was stopped at the limit would have taken longer, nobody knows how much."""
+    low: float
+    high: float
+
+
+def known(seconds: float) -> Time:
+    return Time(seconds, seconds)
+
+
+def at_least(seconds: float) -> Time:
+    return Time(seconds, math.inf)
 
 
 def stopped(job: Job) -> bool:
@@ -66,19 +74,49 @@ def stopped(job: Job) -> bool:
     return job.result in ("cancelled", "timed_out", "failure") and job.started is not None and job.ended is not None and job.seconds >= LIMIT - SLACK
 
 
-def longest(run: Run) -> Time | None:
-    """The longest study job, or None if one of them says nothing: it failed, was cancelled or has no end."""
-    mine = [j for j in run.jobs if j.study and not j.copied]
-    if any(stopped(j) for j in mine):
-        return Time(LIMIT, True)
-    if not mine or any(j.result != "success" or j.started is None or j.ended is None for j in mine):
-        return None
-    return Time(max(j.seconds for j in mine))
+def first(run: Run) -> Run:
+    """Its first attempt. A job that was stopped at the limit and then started again was slow all the same."""
+    return replace(run, jobs=tuple(j for j in run.jobs if j.attempt == 1))
 
 
-def even(jobs: Mapping[str, int], shards: Mapping[str, Shard], sources: float) -> float:
+def cut(run: Run) -> bool:
+    """That the limit stopped one of its study jobs."""
+    return run.done and any(j.study and stopped(j) for j in run.jobs)
+
+
+def longest(run: Run) -> Time:
+    mine = [j for j in run.jobs if j.study]
+    if cut(run):
+        return at_least(max(j.seconds for j in mine if stopped(j)))
+    need(bool(mine) and all(j.result == "success" for j in mine), f"run {run.run}: a study job says nothing of its time")
+    return known(max(j.seconds for j in mine))
+
+
+def even(run: Run, shards: Mapping[str, Shard], sources: float) -> Time:
     """The longest study job if each had run on a machine that needs so many seconds for the sources."""
-    return max(shards[n].tools + (s - shards[n].tools) * sources / shards[n].sources for n, s in jobs.items())
+    times = [shards[j.name].tools + (j.seconds - shards[j.name].tools) * sources / shards[j.name].sources for j in run.jobs if j.study and j.result == "success"]
+    return at_least(max(times, default=0)) if cut(run) else known(max(times))
+
+
+def waited(run: Run) -> Time:
+    """The longest wait of an Agda job for a machine."""
+    return known(max(wait(run, j) for j in run.jobs if j.kind.startswith("agda") and j.started is not None))
+
+
+def held(run: Run) -> Time:
+    """The waiting on the path that decided when the run ended. A run that was cut has no such path."""
+    return at_least(0) if cut(run) else known(sum(leg.wait for leg in ends.path(run)))
+
+
+def ended(run: Run) -> Time:
+    """From the run's start to a verdict on all of its work."""
+    return at_least(max(j.ended or 0 for j in run.jobs) - run.created) if cut(run) else known(whole(run))
+
+
+def machine(run: Run) -> Time:
+    """The machine time of the Agda jobs."""
+    seconds = sum(j.seconds for j in ends.used(run) if j.kind.startswith("agda"))
+    return at_least(seconds) if cut(run) else known(seconds)
 
 
 def parted(shards: Iterable[Shard]) -> list[str]:
@@ -89,11 +127,15 @@ def parted(shards: Iterable[Shard]) -> list[str]:
 
 # --- Samples ------------------------------------------------------------------------------------------------------------------
 
-def quantile(times: Sequence[Time], q: float) -> Time:
-    """The smallest value that at least the share q doesn't exceed. An open one stands behind all ends of its length."""
-    need(bool(times), "no sample")
-    ordered = sorted(times, key=lambda t: (t.seconds, t.open))
+def place(values: Iterable[float], q: float) -> float:
+    """The smallest value that at least the share q doesn't exceed."""
+    ordered = sorted(values)
+    need(bool(ordered), "no sample")
     return ordered[max(0, math.ceil(q * len(ordered) - 1e-9) - 1)]
+
+
+def quantile(times: Sequence[Time], q: float) -> Time:
+    return Time(place((t.low for t in times), q), place((t.high for t in times), q))
 
 
 def at_most(k: int, n: int, q: float) -> float:
@@ -101,24 +143,25 @@ def at_most(k: int, n: int, q: float) -> float:
     return sum(math.comb(n, i) * q**i * (1 - q) ** (n - i) for i in range(k + 1))
 
 
-def limits(times: Sequence[Time], q: float, sure: float = SURE) -> tuple[Time | None, Time | None]:
-    """Two of the sample's values between which the true quantile lies with this certainty, whatever the distribution, if the
-    runs are independent. None: the sample is too small to give a limit on that side."""
+def limits(times: Sequence[Time], q: float, sure: float = SURE) -> Time:
+    """Between which the true quantile lies with this certainty, whatever the distribution, if the runs are independent.
+    An endless side: the sample is too small, or too much of it was cut, to give a limit there."""
     n, miss = len(times), (1 - sure) / 2
-    ordered = sorted(times, key=lambda t: (t.seconds, t.open))
     low = max((k for k in range(1, n + 1) if at_most(k - 1, n, q) <= miss), default=0)
     high = min((k for k in range(1, n + 1) if 1 - at_most(k - 1, n, q) <= miss), default=n + 1)
-    return ordered[low - 1] if low else None, ordered[high - 1] if high <= n else None
+    return Time(sorted(t.low for t in times)[low - 1] if low else -math.inf, sorted(t.high for t in times)[high - 1] if high <= n else math.inf)
 
 
-def difference(old: Sequence[float], new: Sequence[float], q: float, sure: float = SURE) -> tuple[float, float, float]:
+def minus(a: Time, b: Time) -> Time:
+    return Time(a.low - b.high, a.high - b.low)
+
+
+def difference(old: Sequence[Time], new: Sequence[Time], q: float, sure: float = SURE) -> tuple[Time, Time]:
     """New minus old at the quantile, and the limits by drawing both samples again (4,000 times, a fixed seed)."""
-    def at(xs: Sequence[float]) -> float:
-        return quantile([Time(x) for x in xs], q).seconds
     rng = random.Random(17)
-    drawn = sorted(at(rng.choices(new, k=len(new))) - at(rng.choices(old, k=len(old))) for _ in range(DRAWS))
-    cut = int(DRAWS * (1 - sure) / 2)
-    return at(new) - at(old), drawn[cut], drawn[-1 - cut]
+    drawn = [minus(quantile(rng.choices(new, k=len(new)), q), quantile(rng.choices(old, k=len(old)), q)) for _ in range(DRAWS)]
+    at = int(DRAWS * (1 - sure) / 2)
+    return minus(quantile(new, q), quantile(old, q)), Time(sorted(d.low for d in drawn)[at], sorted(d.high for d in drawn)[-1 - at])
 
 
 # --- Landings of several changes -------------------------------------------------------------------------------------------------
@@ -127,17 +170,20 @@ def difference(old: Sequence[float], new: Sequence[float], q: float, sure: float
 class Seen:
     """A run with study jobs, and what its commits say."""
     run: Run
+    files: int | None               # of the study in the tree that was tested, by git
     shards: Mapping[str, Shard]
     changed: tuple[str, ...]        # the study directories that differ from the base
     members: tuple[str, ...]        # of a landing of several changes: their heads
 
     @property
-    def files(self) -> int:
-        return sum(s.files for s in self.shards.values())
+    def size(self) -> int:
+        need(self.files is not None, f"run {self.run.run}: no size")
+        return self.files or 0
 
-    @property
-    def agda_seconds(self) -> int:
-        return sum(j.seconds for j in ends.used(self.run) if j.kind.startswith("agda"))
+
+def usable(seen: Iterable[Seen]) -> list[Seen]:
+    """The runs whose first attempt has all its times, or was cut at the limit. Other failures say nothing of the time."""
+    return [x for x in seen if unfit(first(x.run)) is None or cut(first(x.run))]
 
 
 @dataclass(frozen=True)
@@ -185,16 +231,15 @@ def records() -> tuple[list[Run], list[Seen]]:
         run = Run(r["run"], "CI", r["source"], int(r["created"]), r["status"] == "completed", tuple(jobs[r["run"]]), r["head"])
         runs.append(run)
         if run.studies:
-            seen.append(Seen(run, shards[run.run], names(r["changed"]), names(r["members"])))
+            seen.append(Seen(run, ends.number(r["files"]), shards[run.run], names(r["changed"]), names(r["members"])))
     return runs, seen
 
 
-def usable(seen: Iterable[Seen]) -> list[Seen]:
-    return [x for x in seen if unfit(x.run) is None]
-
-
-def show_time(t: Time | None) -> str:
-    return "unknown" if t is None else f"{'more than ' if t.open else ''}{t.seconds:,.0f}"
+def show_time(t: Time, sign: str = "") -> str:
+    """One number, or two, or one and what is known of the other side."""
+    if t.low == t.high:
+        return f"{t.low:{sign},.0f}"
+    return " to ".join(f"{x:{sign},.0f}" if math.isfinite(x) else "unknown" for x in (t.low, t.high))
 
 
 def show_runs() -> int:
@@ -202,7 +247,7 @@ def show_runs() -> int:
     print(f"{len(runs)} CI runs from {clock(runs[0].created)} to {clock(runs[-1].created)} UTC, {len(seen)} with study jobs")
     for k in sorted({x.run.studies for x in seen}):
         mine = [x for x in seen if x.run.studies == k]
-        print(f"{k} study jobs: {len(mine)} runs ({', '.join(f'{n} {w}' for w, n in sorted(Counter(unfit(x.run) or 'used' for x in mine).items()))}), {clock(mine[0].run.created)} to {clock(mine[-1].run.created)}, {min(x.files for x in usable(mine))} to {max(x.files for x in usable(mine))} files")
+        print(f"{k} study jobs: {len(mine)} runs ({', '.join(f'{n} {w}' for w, n in sorted(Counter('stopped at the limit' if cut(first(x.run)) else unfit(first(x.run)) or 'used' for x in mine).items()))}), {clock(mine[0].run.created)} to {clock(mine[-1].run.created)}, {min(x.size for x in usable(mine))} to {max(x.size for x in usable(mine))} files")
     print(f"runs started again: {sum(x.run.attempts > 1 for x in seen)} of {len(seen)} with study jobs, {sum(r.attempts > 1 for r in runs if not r.studies)} of the others")
     print(f"study jobs stopped at the limit of {LIMIT} s: {sum(stopped(j) for x in seen for j in x.run.jobs if j.study)} of {sum(j.study for x in seen for j in x.run.jobs)}")
     good = usable(seen)
@@ -214,7 +259,7 @@ def show_runs() -> int:
             by[s.region].append(s.sources)
     for region, v in sorted(by.items(), key=lambda kv: statistics.median(kv[1])):
         print(f"{region}\t{len(v)}\t{ends.spread(v)}")
-    work = [(s.sources, (next(j.seconds for j in x.run.jobs if j.name == n) - s.tools - s.sources) / s.files) for x in good for n, s in x.shards.items()]
+    work = [(s.sources, (next(j.seconds for j in first(x.run).jobs if j.name == n) - s.tools - s.sources) / s.files) for x in good if not cut(first(x.run)) for n, s in x.shards.items()]
     print(f"\n{len(work)} study jobs: correlation of the seconds for the sources with the seconds for each file after them: {statistics.correlation([a for a, _ in work], [b for _, b in work]):.2f}")
     return 0
 
@@ -225,22 +270,11 @@ def typical(seen: Iterable[Seen]) -> float:
 
 def alike(old: Sequence[Seen], new: Sequence[Seen], within: int = NEAR) -> tuple[list[Seen], list[Seen]]:
     """The runs that have one of the other kind within so many files."""
-    return ([x for x in old if any(abs(x.files - y.files) <= within for y in new)], [y for y in new if any(abs(x.files - y.files) <= within for x in old)])
+    return ([x for x in old if any(abs(x.size - y.size) <= within for y in new)], [y for y in new if any(abs(x.size - y.size) <= within for x in old)])
 
 
-def longest_known(x: Seen) -> float:
-    t = longest(x.run)
-    need(t is not None and not t.open, f"run {x.run.run}: no longest job")
-    assert t is not None
-    return t.seconds
-
-
-def even_of(x: Seen, sources: float) -> float:
-    return even({j.name: j.seconds for j in x.run.jobs if j.study}, x.shards, sources)
-
-
-def few(xs: Sequence[float]) -> str:
-    return f"{statistics.median(xs):,.0f} ({len(xs)} runs)" if xs else "no run"
+def few(xs: Sequence[Time]) -> str:
+    return f"{show_time(quantile(xs, 0.5))} ({len(xs)} runs)" if xs else "no run"
 
 
 def compare() -> int:
@@ -248,22 +282,21 @@ def compare() -> int:
     good = usable(seen)
     sources = typical(good)
     five, six = [[x for x in good if x.run.studies == k] for k in (5, 6)]
-    measures: tuple[tuple[str, Callable[[Seen], float]], ...] = (
-        ("longest study job", longest_known),
-        (f"the same on even machines ({sources:.0f} s for the sources)", lambda x: even_of(x, sources)),
-        ("longest wait of an Agda job for a machine", lambda x: max(wait(x.run, j) for j in x.run.jobs if j.kind.startswith("agda"))),
-        ("waiting on the deciding path", lambda x: sum(leg.wait for leg in ends.path(x.run))),
-        ("whole run, to its verdict", lambda x: whole(x.run)),
-        ("machine time of the Agda jobs", lambda x: x.agda_seconds))
+    measures: tuple[tuple[str, Callable[[Seen], Time]], ...] = (
+        ("longest study job", lambda x: longest(first(x.run))),
+        (f"the same on even machines ({sources:.0f} s for the sources)", lambda x: even(first(x.run), x.shards, sources)),
+        ("longest wait of an Agda job for a machine", lambda x: waited(first(x.run))),
+        ("waiting on the deciding path", lambda x: held(first(x.run))),
+        ("whole run, to its verdict", lambda x: ended(first(x.run))),
+        ("machine time of the Agda jobs", lambda x: machine(first(x.run))))
     for title, (old, new) in ((f"## Like size: runs that have one of the other kind within {NEAR} files", alike(five, six)), ("## All runs, of any size", (five, six))):
-        print(f"{title}\n{len(old)} runs with five jobs, {ends.spread(x.files for x in old)} files; {len(new)} with six, {ends.spread(x.files for x in new)} files")
+        print(f"{title}\n{len(old)} runs with five jobs, {ends.spread(x.size for x in old)} files; {len(new)} with six, {ends.spread(x.size for x in new)} files")
         print("seconds\tquantile\tfive\tfive, limits\tsix\tsix, limits\tsix minus five\tits limits")
         for name, what in measures:
             for q in (0.5, 0.9):
-                a, b = [[Time(what(x)) for x in xs] for xs in (old, new)]
-                d, low, high = difference([t.seconds for t in a], [t.seconds for t in b], q)
-                cells = [c for ts in (a, b) for c in (show_time(quantile(ts, q)), " to ".join(map(show_time, limits(ts, q))))]
-                print("\t".join([name, "median" if q == 0.5 else "nine tenths", *cells, f"{d:+,.0f}", f"{low:+,.0f} to {high:+,.0f}"]))
+                a, b = [[what(x) for x in xs] for xs in (old, new)]
+                cells = [show_time(t) for ts in (a, b) for t in (quantile(ts, q), limits(ts, q))]
+                print("\t".join([name, "median" if q == 0.5 else "nine tenths", *cells, *(show_time(d, "+") for d in difference(a, b, q))]))
         print()
     old, new = alike(five, six)
     sorts: Sequence[tuple[str, str, Callable[[Seen], str]]] = (
@@ -272,25 +305,26 @@ def compare() -> int:
     for title, labels, sort in sorts:
         print(f"## Like size, {title}: median of the longest study job, five and six")
         for label in labels.split(", "):
-            print("\t".join([label, *(few([longest_known(x) for x in xs if sort(x) == label]) for xs in (old, new))]))
+            print("\t".join([label, *(few([longest(first(x.run)) for x in xs if sort(x) == label]) for xs in (old, new))]))
         print()
+    five, six = [[x for x in xs if not cut(first(x.run))] for xs in (five, six)]     # a line needs times with an end
     print("## How much of the scatter is the machines': the longest study job by the line through the runs of its number of jobs")
     for k, xs in ((5, five), (6, six)):
         for name, what in measures[:2]:
-            fit = ends.line([(x.files, what(x)) for x in xs])
-            off = sorted(what(x) / fit(x.files) for x in xs)
+            fit = ends.line([(x.size, what(x).low) for x in xs])
+            off = sorted(what(x).low / fit(x.size) for x in xs)
             print(f"{k} jobs, {name}: {off[0]:.2f} to {off[-1]:.2f}, eight tenths within {off[len(off) // 10]:.2f} to {off[-1 - len(off) // 10]:.2f}; {fit.each:+.2f} s for each file more, {fit(2400):,.0f} s at 2,400 files")
-    each = ends.line([(x.files, longest_known(x)) for x in five]).each * 5 / 6
-    fit = ends.line([(x.files, longest_known(x)) for x in six])
-    worst = max(longest_known(x) / fit(x.files) for x in six)
+    each = ends.line([(x.size, longest(first(x.run)).low) for x in five]).each * 5 / 6
+    fit = ends.line([(x.size, longest(first(x.run)).low) for x in six])
+    worst = max(longest(first(x.run)).low / fit(x.size) for x in six)
     print(f"if each file more adds 5/6 of what it added to five jobs ({each:.2f} s), a run as unlucky as the worst with six ({worst:.2f} times the line) reaches the limit at {2400 + (LIMIT / worst - fit(2400)) / each:,.0f} files")
     print("\n## On the deciding path, the last Agda job before a verdict")
     for k, xs in ((5, five), (6, six)):
-        last = Counter(PART.sub("", [leg.name for leg in ends.path(x.run) if leg.name.startswith("agda") and leg.name != "agda-verdict"][-1]) for x in xs)
+        last = Counter(PART.sub("", [leg.name for leg in ends.path(first(x.run)) if leg.name.startswith("agda") and leg.name != "agda-verdict"][-1]) for x in xs)
         print(f"{k} jobs: " + ", ".join(f"{n} {w}" for w, n in last.most_common()))
     print("\n## Runs needed")
     for n in range(5, 200):
-        if limits([Time(i) for i in range(n)], 0.9)[1] is not None:
+        if math.isfinite(limits([known(i) for i in range(n)], 0.9).high):
             print(f"an upper limit for the slowest tenth needs {n} runs")
             break
     return 0
@@ -325,40 +359,52 @@ def rules() -> int:
         return Shard(files, of, tools, sources, "here")
 
     def seen(r: Run, *changed: str, members: tuple[str, ...] = (), files: int = 9) -> Seen:
-        return Seen(r, {j.name: shard(files if j.name == "agda (studies1)" else 0, j.name) for j in r.jobs if j.study}, changed, members)
+        return Seen(r, files, {j.name: shard(files, j.name) for j in r.jobs if j.study}, changed, members)
     ok = "success"
     fine, killed = run("1", (900, ok), (1000, ok)), run("2", (900, ok), (1801, "cancelled"))
     broken, called_off = run("3", (900, ok), (40, "failure")), run("4", (900, ok), (400, "cancelled"))
-    again = replace(fine, jobs=(*(replace(j, attempt=2, created=5000) for j in fine.jobs), Job("agda (studies2)", 2, 5000, 5010, 5710, ok)))
-    many = [i * i / 7 for i in range(300)]
-    tens = [Time(10 * i) for i in range(1, 11)]
-    cut = [Time(5), Time(7), Time(LIMIT, True), Time(LIMIT, True)]
+    def once_more(r: Run, *seconds: int) -> Run:
+        """The last study job starts again, and GitHub copies the others."""
+        return replace(r, jobs=(*r.jobs, *(replace(j, attempt=2, created=5000) for j in r.jobs if j.name != "agda (studies2)"), *(Job("agda (studies2)", 2 + i, 5000, 5010, 5010 + s, ok) for i, s in enumerate(seconds))))
+    again, saved = once_more(fine, 700), once_more(killed, 700, 600)
+    many = [known(i * i / 7) for i in range(300)]
+    tens = [known(10 * i) for i in range(1, 11)]
+    some = [known(5), known(7), at_least(LIMIT), at_least(LIMIT)]
     a, b = seen(run("5", (100, ok), head="x"), "CA1A"), seen(run("6", (200, ok), head="y"), "CA1B")
     both = seen(run("7", (150, ok), source="landing"), "CA1A", "CA1B", members=("x", "y"))
-    machine = {"agda (studies1)": 630, "agda (studies2)": 1230}
+    slow = run("8", (630, ok), (1230, ok))
     here = {"agda (studies1)": shard(1, "A", sources=200), "agda (studies2)": shard(1, "B", sources=400)}
     return ends.report([
-        ("the longest job", longest(fine) == Time(1000)),
-        ("a job stopped at the limit: at least so long, not a time", longest(killed) == Time(LIMIT, True)),
+        ("the longest job", longest(fine) == known(1000)),
+        ("a job stopped at the limit: at least so long", longest(killed) == at_least(1801)),
+        ("a job stopped at the limit: the run stays in the sample", [x.run.run for x in usable(map(seen, (fine, killed, broken, called_off)))] == ["1", "2"]),
+        ("a job stopped at the limit: the whole run and its machine time are at least so long", (ended(killed), machine(killed)) == (at_least(1830), at_least(900 + 1801))),
+        ("a job stopped at the limit: no deciding path", (held(killed), held(fine)) == (at_least(0), known(20))),
+        ("a job stopped at the limit: the wait is known", waited(killed) == known(10)),
         ("a job stopped at the limit: its machine time counts", runner_seconds(killed) == runner_seconds(fine) + 801),
-        ("a job that failed at once isn't a short one", longest(broken) is None),
-        ("a job that somebody cancelled wasn't stopped at the limit", longest(called_off) is None and not any(map(stopped, called_off.jobs))),
-        ("a run without study jobs", longest(replace(fine, jobs=fine.jobs[:1])) is None),
-        ("a retry: the copied times aren't those of the new attempt", longest(again) == Time(700)),
-        ("a retry: copied jobs cost nothing", runner_seconds(again) == 700),
-        ("even machines: the slower machine's job shrinks", even(machine, here, 200) == 630),
-        ("even machines: the tools' time stays", even({"agda (studies1)": 630}, here, 100) == 30 + 300),
+        ("a job that failed at once isn't a short one", ends.refuses(lambda: longest(broken))),
+        ("a job that somebody cancelled wasn't stopped at the limit", not cut(called_off) and ends.refuses(lambda: longest(called_off))),
+        ("a run without study jobs", ends.refuses(lambda: longest(replace(fine, jobs=fine.jobs[:1])))),
+        ("a retry: the first attempt counts", longest(first(again)) == known(1000) and usable([seen(again)]) == [seen(again)]),
+        ("a retry after the limit: the run stays slow", longest(first(saved)) == at_least(1801) and usable([seen(saved)]) == [seen(saved)]),
+        ("a retry: copied jobs cost nothing", runner_seconds(again) == runner_seconds(fine) + 700),
+        ("a retry: each study job's files count once, from the first success", {n: (j.attempt, j.seconds) for n, j in kept(saved.jobs).items()} == {"agda (studies1)": (1, 900), "agda (studies2)": (2, 700)}),
+        ("even machines: the slower machine's job shrinks", even(slow, here, 200) == known(630)),
+        ("even machines: the tools' time stays", even(slow, {**here, "agda (studies2)": shard(1, "B", sources=1200)}, 100) == known(330)),
+        ("even machines: a stopped job leaves no upper end", even(killed, here, 200) == at_least(900)),
         ("two jobs of a run with the same group", parted([shard(1, "A", "B"), shard(1, "B", "C")]) == ["B"] and parted(here.values()) == []),
-        ("the median and nine tenths", (quantile(tens, 0.5), quantile(tens, 0.9), quantile(tens, 1)) == (Time(50), Time(90), Time(100))),
-        ("stopped jobs move the median, but have no end", (quantile(cut, 0.5), quantile(cut, 0.75)) == (Time(7), Time(LIMIT, True))),
+        ("the median and nine tenths", (quantile(tens, 0.5), quantile(tens, 0.9), quantile(tens, 1)) == (known(50), known(90), known(100))),
+        ("stopped jobs move the median, but have no end", (quantile(some, 0.5), quantile(some, 0.75)) == (known(7), at_least(LIMIT))),
         ("no sample", ends.refuses(lambda: quantile([], 0.5))),
-        ("limits for the median: the second and the ninth of ten", limits(tens, 0.5) == (Time(20), Time(90))),
-        ("limits for the tail: ten runs give no upper one", limits(tens, 0.9) == (Time(70), None)),
-        ("limits: five runs give none for the median", limits(tens[:5], 0.5) == (None, None)),
+        ("limits for the median: the second and the ninth of ten", limits(tens, 0.5) == Time(20, 90)),
+        ("limits for the median: two of ten without an end leave none above", limits([*tens[:8], at_least(90), at_least(100)], 0.5) == at_least(20)),
+        ("limits for the tail: ten runs give no upper one", limits(tens, 0.9) == at_least(70)),
+        ("limits: five runs give none for the median", limits(tens[:5], 0.5) == Time(-math.inf, math.inf)),
         ("limits: chances add up", abs(at_most(10, 10, 0.3) - 1) < 1e-12 and abs(at_most(0, 3, 0.5) - 0.125) < 1e-12),
-        ("the difference of two samples, and nothing drawn if all are equal", difference([5] * 4, [3] * 4, 0.5) == (-2, -2, -2)),
+        ("the difference of two samples, and nothing drawn if all are equal", difference([known(5)] * 4, [known(3)] * 4, 0.5) == (known(-2), known(-2))),
+        ("the difference: no end above if the new one has none, none below if the old one has none", (difference([known(5)], [at_least(9)], 0.5)[0], difference([at_least(9)], [known(5)], 0.5)[0]) == (at_least(4), Time(-math.inf, -4))),
         ("the difference: the same each time", difference(many, many[::2], 0.5) == difference(many, many[::2], 0.5)),
-        ("like size: only what has a neighbour", [[x.files for x in xs] for xs in alike([seen(fine, files=10), seen(fine, files=100)], [seen(fine, files=40), seen(fine, files=125)], 25)] == [[100], [125]]),
+        ("like size: only what has a neighbour", [[x.size for x in xs] for xs in alike([seen(fine, files=10), seen(fine, files=100)], [seen(fine, files=40), seen(fine, files=125)], 25)] == [[100], [125]]),
         ("a landing: its run counts once, the changes' own runs beside it", account(both, [a, b, both]) == Account("7", 2, 2, runner_seconds(both.run), 2 * runner_seconds(both.run), runner_seconds(a.run) + runner_seconds(b.run), (), ())),
         ("a landing: a change without a run of its own", (account(both, [a, both]).found, account(both, [a, both]).astray) == (1, ())),
         ("a landing: two changes of one study", account(both, [a, replace(b, changed=("CA1A", "CA1B")), both]).twice == ("CA1A",)),
@@ -388,47 +434,55 @@ def field(lines: Sequence[str], pattern: str, what: str) -> re.Match[str]:
     return m
 
 
+def kept(jobs: Iterable[Job]) -> dict[str, Job]:
+    """Of each study job the first attempt that succeeded: a job that ran twice checked the same files."""
+    return {j.name: j for j in sorted(jobs, key=lambda j: -j.attempt) if j.study and j.result == "success" and not j.copied}
+
+
 def read(place: Path) -> int:
-    runs, jobs, shards, whole_trees = list[str](), list[str](), list[str](), 0
+    runs, jobs, shards, trees = list[str](), list[str](), list[str](), 0
     listed = {x["id"]: x for x in map(json.loads, (place / "runs.jsonl").read_text(encoding="utf-8").splitlines()) if x["name"] == "CI"}
     for run, r in sorted(listed.items()):
         head, branch = text(r["head_sha"]), text(r["head_branch"])
         source = "main" if branch == "main" else "landing" if branch.startswith("claude/batch-") else "change"
-        mine = [j for j in map(json.loads, (place / "jobs" / f"{run}.jsonl").read_text(encoding="utf-8").splitlines()) if j["conclusion"] != "skipped"] if r["status"] == "completed" else []
-        changed, members = list[str](), list[str]()
-        if any(text(j["name"]).startswith("agda (studies") for j in mine) or not mine or max(j["run_attempt"] for j in mine) > 1:
-            for j in sorted(mine, key=lambda j: (j["run_attempt"], j["name"])):
-                times = [second(text(j[k])) if j[k] else "" for k in ("created_at", "started_at", "completed_at")]
-                jobs.append("\t".join(map(str, (run, j["run_attempt"], j["name"], *times, j["conclusion"] or ""))))
-        base, files = "", 0
-        for j in sorted(mine, key=lambda j: text(j["name"])):
-            if not text(j["name"]).startswith("agda (studies") or j["conclusion"] != "success":
-                continue
-            lines = (place / "logs" / f"{j['id']}.txt").read_text(encoding="utf-8").replace("\ufeff", "").splitlines()
-            begun, agda = second(text(j["started_at"])), second(field(lines, r"^(\S+) .*Checking ", "first check")[1])
-            first = second(field(lines, r"^(\S+) .*Checking .*/group-", "first group")[1])
+        raw = [j for j in map(json.loads, (place / "jobs" / f"{run}.jsonl").read_text(encoding="utf-8").splitlines()) if j["conclusion"] != "skipped"] if r["status"] == "completed" else []
+        need(len({j["id"] for j in raw}) == len(raw), f"{run}: a job twice")
+        ids = dict[Job, int]()
+        for j in raw:
+            created, started, ended_ = (second(text(j[k])) if j[k] else None for k in ("created_at", "started_at", "completed_at"))
+            need(created is not None, f"{run}: a job without a time")
+            ids[Job(text(j["name"]), int(j["run_attempt"]), created or 0, started, ended_, j["conclusion"] or "")] = j["id"]
+        mine = sorted(ids, key=lambda j: (j.attempt, j.name))
+        if any(j.study for j in mine) or any(j.attempt > 1 for j in mine):
+            jobs += ["\t".join("" if v is None else str(v) for v in (run, j.attempt, j.name, j.created, j.started, j.ended, j.result)) for j in mine]
+        logs = {j: (place / "logs" / f"{ids[j]}.txt").read_text(encoding="utf-8").replace("\ufeff", "").splitlines() for j in mine if j.study and not j.copied and (j.result == "success" or stopped(j))}
+        done, checked = kept(mine), 0
+        for name, j in sorted(done.items()):
+            lines = logs[j]
+            agda, group = second(field(lines, r"^(\S+) .*Checking ", "first check")[1]), second(field(lines, r"^(\S+) .*Checking .*/group-", "first group")[1])
             last = field(lines, r": \d+ sources; groups (.*): (\d+) files", "last word")
-            files += int(last[2])
-            shards.append(f"{run}\t{j['name']}\t{last[2]}\t{agda - begun}\t{first - agda}\t{field(lines, r' Region: (.+)$', 'region')[1]}\t{last[1]}")
-            merged = next((m for x in lines if (m := re.search(r"HEAD is now at \w+ Merge (\w{40}) into (\w{40})", x))), None)
-            need(merged is None or merged[1] == head, f"{run} tested another head")
-            base = merged[2] if merged else base
-        if files:
-            base = base or git("rev-parse", f"{head}^1").strip()
-            fork = git("merge-base", base, head).strip()
-            changed = sorted({g for p in git("diff", "--no-renames", "--name-only", fork, head, "--", "agda/clients", "agda/test/refused").splitlines() if (g := study_of(p))})
+            checked += int(last[2])
+            shards.append(f"{run}\t{name}\t{last[2]}\t{agda - (j.started or 0)}\t{group - agda}\t{field(lines, r' Region: (.+)$', 'region')[1]}\t{last[1]}")
+        size, changed, members = "", list[str](), list[str]()
+        if logs:
+            merged = {(m[1], m[2]) for lines in logs.values() for x in lines if (m := re.search(r"HEAD is now at \w+ Merge (\w{40}) into (\w{40})", x))}
+            need(source == "main" and not merged or len(merged) == 1 and {h for h, _ in merged} == {head}, f"{run}: what did it test?")
+            base = next((b for _, b in merged), "") or git("rev-parse", f"{head}^1").strip()
+            changed = sorted({g for p in git("diff", "--no-renames", "--name-only", f"{base}...{head}", "--", "agda/clients", "agda/test/refused").splitlines() if (g := study_of(p))})
             if source == "landing":
                 members = [p[1] for x in git("log", "--first-parent", "--merges", "--reverse", "--format=%P", f"{base}..{head}").splitlines() if len(p := x.split()) == 2]
-            if fork == base:    # then the tree that was tested is the head's
-                count = sum(study_of(p) is not None for p in git("ls-tree", "-r", "--name-only", head, "agda/clients", "agda/test/refused").splitlines())
-                need(count == files, f"{run}: the study jobs checked {files} files of {count}")
-                whole_trees += 1
-        runs.append(f"{run}\t{source}\t{second(text(r['created_at']))}\t{r['status']}\t{head}\t{' '.join(changed)}\t{' '.join(members)}")
+            tested = git("merge-tree", "--write-tree", base, head).strip()
+            count = sum(study_of(p) is not None for p in git("ls-tree", "-r", "--name-only", tested, "agda/clients", "agda/test/refused").splitlines())
+            size = str(count)
+            if len(done) == len({j.name for j in mine if j.study}):
+                need(count == checked, f"{run}: the study jobs checked {checked} files of {count}")
+                trees += 1
+        runs.append(f"{run}\t{source}\t{second(text(r['created_at']))}\t{r['status']}\t{head}\t{size}\t{' '.join(changed)}\t{' '.join(members)}")
     RECORDED.mkdir(exist_ok=True)
-    for name, top, body in (("runs", "run\tsource\tcreated\tstatus\thead\tchanged\tmembers", runs), ("jobs", "run\tattempt\tjob\tcreated\tstarted\tended\tresult", jobs),
+    for name, top, body in (("runs", "run\tsource\tcreated\tstatus\thead\tfiles\tchanged\tmembers", runs), ("jobs", "run\tattempt\tjob\tcreated\tstarted\tended\tresult", jobs),
                             ("shards", "run\tjob\tfiles\ttools\tsources\tregion\tgroups", shards)):
         (RECORDED / f"{name}.tsv").write_text("\n".join([top, *body]) + "\n", encoding="utf-8")
-    print(f"{len(runs)} runs, {len(jobs)} jobs, {len(shards)} logs; in {whole_trees} runs the study jobs' files add up to those of the tree, by git")
+    print(f"{len(runs)} runs, {len(jobs)} jobs, {len(shards)} logs; in {trees} runs the study jobs' files add up to those of the tested tree, by git")
     return 0
 
 

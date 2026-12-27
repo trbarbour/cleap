@@ -41,18 +41,19 @@ python3 agda/caf17/shards.py compare
 ```
 
 - **Limits** come from the ordered sample itself and assume no distribution. They do assume independent runs. That is not quite so: a landing and the run of `main` after it check the same files. The limits of the differences come from drawing both samples again 4,000 times. For the slowest tenth of 11 or 13 runs they are only a rough guide.
-- **A job stopped at the limit** would count as "at least 1,800 seconds", not as a time and not as missing. There was none. One run with five jobs is left out: it was cancelled after about 8 minutes.
+- **A job stopped at the limit** would stay in the sample as a time without an upper end, and so would its whole run and its machine time. There was none. One run with five jobs is left out: it was cancelled after about 8 minutes.
+- **A run that was started again** would count with its first attempt. Otherwise a slow run that was saved by a second attempt would vanish from the tail. There was none with study jobs.
 - **Cache.** Agda jobs keep none, so there is nothing to match.
-- **Changed studies.** Every run checks the whole study, so their number shouldn't matter, and nothing here says that it does. At like size with one changed study, 8 runs each: 1,244 seconds with five jobs, 1,140 with six. The other classes have one to three runs.
+- **Changed studies.** Every run checks the whole study, so their number shouldn't matter, and nothing here says that it does. At like size with one changed study, 8 runs each: 1,225 seconds with five jobs, 1,107 with six. The other classes have one to three runs.
 
 | Command | Result |
 | --- | --- |
-| `rules`: small made-up runs, among them a job at the limit, a retry, a group in two jobs and a shared landing | [26 of 26](../../agda/caf17/recorded/rules.txt) |
+| `rules`: small made-up runs, among them a job at the limit, a retry, a group in two jobs and a shared landing | [35 of 35](../../agda/caf17/recorded/rules.txt) |
 | `runs`: what was recorded, what is left out, the machines | [`runs.txt`](../../agda/caf17/recorded/runs.txt) |
 | `compare`: sections 1, 3 and 4 | [`compare.txt`](../../agda/caf17/recorded/compare.txt) |
 | `groups`: section 5 | [`groups.txt`](../../agda/caf17/recorded/groups.txt) |
 
-Seventeen faults put into copies of the script are all noticed ([`mutants.txt`](../../agda/caf17/recorded/mutants.txt)).
+Twenty faults put into copies of the script are all noticed ([`mutants.txt`](../../agda/caf17/recorded/mutants.txt)).
 
 ## 3. The machines
 
@@ -75,7 +76,7 @@ This is an extrapolation from 29 runs. It says when to look again, not when to c
 
 ## 5. Nothing is counted twice
 
-**The jobs of a run.** In all 109 runs no group was taken by two study jobs. In 49 of them the tested tree is that of a commit, and there the files of the study jobs add up to exactly the study's files in git. `read` refuses anything else.
+**The jobs of a run.** In all 109 runs no group was taken by two study jobs. In each of them the files of the study jobs add up to exactly the study's files in the tested tree, which `read` makes again with git from the commit and its base. It refuses anything else.
 
 **A landing of several changes.** 17 landings with 85 changes used 135,811 seconds of machine time. Charging the whole run to each change would make 666,512, almost five times as much. For 13 landings every change also has a recorded run of its own, and the studies that the landing changes are exactly those of its changes together. The changes' own runs are other work and count too: 447,104 seconds, against 107,556 for these 13 landings.
 

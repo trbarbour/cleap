@@ -7,7 +7,7 @@ Source: CAF17 in `doc/TASK-AGDA-CA30.md` ([PR 1202](https://github.com/trbarbour
 | PR 1152 on naturally completed jobs, from CAF16 and integration log 3.24 | `collect.sh`, `recorded/{runs,jobs,shards}.tsv`; `ends.py` imported unchanged | `runs`; report, section 5 for 3.24 |
 | Matched by changed studies, cache and runner where visible | `shards.alike` (size), `Seen.changed`, `shards.even` (machine); no cache exists | `rules`; `recorded/compare.txt` |
 | Queue, longest shard, whole verdict and machine time apart | `shards.compare` | `recorded/compare.txt`; `ends.path` refuses parts that don't add up |
-| Retries and censored timeouts | `Job.copied`, `shards.stopped`, `Time.open` | `rules`; `recorded/runs.txt`: none occurred |
+| Retries and censored timeouts | `Job.copied`, `shards.first`, `cut`, `Time.high`, `kept` | `rules`; `recorded/runs.txt`: none occurred |
 | Sample sizes, median and tail uncertainty | `shards.quantile`, `limits`, `difference` | `rules`: known limits for ten values, none for too few |
 | A recombined group against its individual jobs | `shards.parted`, the file count in `read`, `shards.account` | `rules`; `recorded/groups.txt` |
 | The data gap and a repeatable command | Report, sections 2 and 6 | `collect.sh` made the records |

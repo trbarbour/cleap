@@ -1,22 +1,31 @@
 ok      the longest job
-ok      a job stopped at the limit: at least so long, not a time
+ok      a job stopped at the limit: at least so long
+ok      a job stopped at the limit: the run stays in the sample
+ok      a job stopped at the limit: the whole run and its machine time are at least so long
+ok      a job stopped at the limit: no deciding path
+ok      a job stopped at the limit: the wait is known
 ok      a job stopped at the limit: its machine time counts
 ok      a job that failed at once isn't a short one
 ok      a job that somebody cancelled wasn't stopped at the limit
 ok      a run without study jobs
-ok      a retry: the copied times aren't those of the new attempt
+ok      a retry: the first attempt counts
+ok      a retry after the limit: the run stays slow
 ok      a retry: copied jobs cost nothing
+ok      a retry: each study job's files count once, from the first success
 ok      even machines: the slower machine's job shrinks
 ok      even machines: the tools' time stays
+ok      even machines: a stopped job leaves no upper end
 ok      two jobs of a run with the same group
 ok      the median and nine tenths
 ok      stopped jobs move the median, but have no end
 ok      no sample
 ok      limits for the median: the second and the ninth of ten
+ok      limits for the median: two of ten without an end leave none above
 ok      limits for the tail: ten runs give no upper one
 ok      limits: five runs give none for the median
 ok      limits: chances add up
 ok      the difference of two samples, and nothing drawn if all are equal
+ok      the difference: no end above if the new one has none, none below if the old one has none
 ok      the difference: the same each time
 ok      like size: only what has a neighbour
 ok      a landing: its run counts once, the changes' own runs beside it
@@ -24,4 +33,4 @@ ok      a landing: a change without a run of its own
 ok      a landing: two changes of one study
 ok      a landing: a study of no change
 ok      a landing: a landing isn't a change of its own
-26 of 26 as expected
+35 of 35 as expected
