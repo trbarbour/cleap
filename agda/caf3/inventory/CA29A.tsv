@@ -1,0 +1,6 @@
+# Step CA29A. ../gate.py explains the kinds.
+core-root	clients/CA29A/Call.agda	--safe --cubical-compatible
+core-root	clients/CA29A/Clients.agda	--safe --cubical-compatible
+core-root	clients/CA29A/Controls.agda	--safe --cubical-compatible
+refused	test/refused/CA29A/SwappedNumbers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29A/WrongSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

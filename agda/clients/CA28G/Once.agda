@@ -1,7 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- Step CA28G, the part that runs: CA24K's number of tuples with one recursive result for each
--- power of two. CA15B's `twice^ (suc c)` is written as twice^ c + twice^ c, and that is two calls.
+-- power of two. CA15B's `twice^ (suc c)` was written as twice^ c + twice^ c, and that is two calls
+-- (CA28G.Before). It calls itself once now, so CA24K's own count is as good as this one.
 -- CA27F's `power-of` calls itself once and adds the result to itself, so it is the replacement
 -- that this step needs, and no third definition is made. There is no proof here.
 module CA28G.Once where
@@ -19,8 +20,8 @@ most-tuples-once n k j s cs = power-or-none (free-classes (k + n) j s (of-all n 
 ------------------------------------------------------------------------
 -- An account of the additions, as each definition is written, if no result of a call is kept
 
-additions-twice^ additions-power-of : Nat → Nat
-additions-twice^ zero      = 0
-additions-twice^ (suc c)   = suc (additions-twice^ c + additions-twice^ c)
+additions-two-calls additions-power-of : Nat → Nat
+additions-two-calls zero      = 0
+additions-two-calls (suc c)   = suc (additions-two-calls c + additions-two-calls c)
 additions-power-of zero    = 0
 additions-power-of (suc c) = suc (additions-power-of c)

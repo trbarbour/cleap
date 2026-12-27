@@ -1,0 +1,32 @@
+ok      the needs are the workflow's
+ok      a run: the whole is from its making to its verdict
+ok      a run: waiting for `changes` isn't waiting for a machine
+ok      a run: the path, whose parts add up
+ok      a run: the slowest job doesn't decide if another one starts later
+ok      a run: the verdict on the roots waits for the later one
+ok      jobs out of order: the same
+ok      a retry: not in the comparison
+ok      a retry: copied jobs take no machine, both runs of the failed one do
+ok      a retry: still two study jobs
+ok      an incomplete run: not in the comparison
+ok      an incomplete run: no time is made up
+ok      an incomplete run: a job without a machine took none
+ok      a cancelled job: not in the comparison, but its machine time counts
+ok      a run without a verdict
+ok      a job that ends before it starts
+ok      the figures
+ok      the figures: a job without a size
+ok      like sizes: only what has a neighbour
+ok      a line: one outlier doesn't bend it
+ok      a line: one size
+ok      the same files twice: the landing that main merged, no other change
+ok      at once
+ok      the queue: machines for all
+ok      the queue: two machines, first come first served
+ok      the queue: a job starts when the last one that it needs ends
+ok      the queue: no machine
+ok      another number of jobs: the same work, one setup for each
+ok      another number of jobs: evenly spread around the mean
+ok      another number of jobs: equal ones stay equal
+ok      another number of jobs: the same number changes nothing
+31 of 31 as expected

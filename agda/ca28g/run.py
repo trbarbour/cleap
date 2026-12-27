@@ -55,32 +55,32 @@ def build(root: Path, counting: bool):
 # ---------------------------------------------------------------------------------------------------------------------
 
 def expected(letter: str, n: int) -> int:
-    return {"o": 2 ** n, "t": 2 ** n, "c": 2 ** n, "d": 2 ** n, "e": 2, "f": 2, "z": 0}[letter]
+    return {"o": 2 ** n, "t": 2 ** n, "n": 2 ** n, "m": 2 ** n, "c": 2 ** n, "d": 2 ** n, "e": 2, "f": 2, "z": 0}[letter]
 
 
 def compared(program) -> list[str]:
-    asked = [("o", n) for n in (*range(65), 100, 1000, 4096)] + [(e, n) for e in "td" for n in range(17)] + [(e, n) for e in "cefz" for n in (*range(33), 64)]
+    asked = [("o", n) for n in (*range(65), 100, 1000, 4096)] + [(e, n) for e in "td" for n in range(17)] + [("n", 4096)] + [(e, n) for e in "cefmnz" for n in (*range(33), 64)]
     for (letter, n), got in zip(asked, program.ask([f"{e} {n}" for e, n in asked]), strict=True):
         if got != str(expected(letter, n)):
             fail(f"{letter} {n}: {got}")
     if [line for line in program.ask(list(MALFORMED)) if line != "not a request"]:
         fail("a malformed request is answered")
-    return [f"compared with Python's powers: {len(asked)} requests, exponents to 4096 with power-of and to 16 with twice^; {len(MALFORMED)} malformed requests refused"]
+    return [f"compared with Python's powers: {len(asked)} requests, exponents to 4096 with one call and to 16 with two; {len(MALFORMED)} malformed requests refused"]
 
 
 def counted(program) -> list[str]:
-    lines = ["calls in the compiled program, by GHC's own counting", "request | calls of power-of | calls of twice^"]
-    cases = [(e, n) for e in "ot" for n in (0, 1, 8, 16)] + [("o", 64), ("o", 4096), ("c", 16), ("d", 16), ("c", 64), ("e", 64), ("f", 64), ("z", 64)]
+    lines = ["calls in the compiled program, by GHC's own counting", "request | calls of power-of | of twice^ (n, m) | of the power with two calls (t, d, f)"]
+    cases = [(e, n) for e in "ot" for n in (0, 1, 8, 16)] + [("o", 64), ("o", 4096), ("n", 16), ("n", 4096), ("m", 16), ("m", 64), ("c", 16), ("d", 16), ("c", 64), ("e", 64), ("f", 64), ("z", 64)]
     for letter, n in cases:
         answer, counts = program.work(f"{letter} {n}")
         if answer != str(expected(letter, n)):
             fail(f"{letter} {n}: {answer}")
-        now, before = program.functions(counts, "CA27F.Union")["power'45'of"], program.functions(counts, "CA15B.Count")["twice'94'"]
+        seen = tuple(program.functions(counts, module)[name] for module, name in (("CA27F.Union", "power'45'of"), ("CA15B.Count", "twice'94'"), ("CA28G.Before", "two'45'calls'94'")))
         classes = {"e": 1, "f": 1, "z": None}.get(letter, n)
-        want = (0, 0) if classes is None else (classes + 1, 0) if letter in "oce" else (0, 2 ** (classes + 1) - 1)
-        if (now, before) != want:
-            fail(f"{letter} {n}: {now} and {before} calls; expected {want}")
-        lines.append(f"{letter} {n} | {now} | {before}")
+        want = (0, 0, 0) if classes is None else (classes + 1, 0, 0) if letter in "oce" else (0, classes + 1, 0) if letter in "mn" else (0, 0, 2 ** (classes + 1) - 1)
+        if seen != want:
+            fail(f"{letter} {n}: calls {seen}; expected {want}")
+        lines.append(f"{letter} {n} | " + " | ".join(map(str, seen)))
     return lines
 
 
@@ -95,7 +95,7 @@ def body(root: Path, module: str, name: str) -> str:
 def generated(root: Path) -> list[str]:
     """How often each function names itself in the code that Agda gives to GHC, after its type and left side"""
     lines = ["the Haskell code that Agda generates, without the numbers of the names and most of the coercions"]
-    for module, name, want in (("CA27F.Union", "power'45'of", 1), ("CA15B.Count", "twice'94'", 2)):
+    for module, name, want in (("CA27F.Union", "power'45'of", 1), ("CA15B.Count", "twice'94'", 1), ("CA28G.Before", "two'45'calls'94'", 2)):
         code = body(root, module, name)
         own = code.split(" ", 1)[0]
         if (calls := code.count(own) - 2) != want:
@@ -107,7 +107,7 @@ def generated(root: Path) -> list[str]:
 # ---------------------------------------------------------------------------------------------------------------------
 
 def compiled(program) -> tuple[list[str], list[tuple[str, int, int, float]]]:
-    cases = [("o", n) for n in (0, 16, 20, 24, 1024, 4096)] + [("t", n) for n in (0, 16, 20, 24)] + [("c", 16), ("c", 20), ("c", 24), ("c", 64), ("d", 16), ("d", 20), ("d", 24), ("e", 64), ("f", 64)]
+    cases = [("o", n) for n in (0, 16, 20, 24, 1024, 4096)] + [("t", n) for n in (0, 16, 20, 24)] + [("c", 16), ("c", 20), ("c", 24), ("c", 64), ("m", 24), ("m", 64), ("n", 24), ("n", 4096), ("d", 16), ("d", 20), ("d", 24), ("e", 64), ("f", 64)]
     raw: list[tuple[str, int, int, float]] = []
     for number in range(-1, ROUNDS):
         for letter, n in random.Random(number).sample(cases, len(cases)):
@@ -127,7 +127,7 @@ def compiled(program) -> tuple[list[str], list[tuple[str, int, int, float]]]:
         lines.append(f"{letter} {n} | {shown(times)} | {numbers['bytes allocated']} | {numbers['max_bytes_used']}")
     try:
         subprocess.run([str(program.path)], input="d 64", capture_output=True, text=True, timeout=LIMIT)
-        fail("CA24K's own count ends for 64 names")
+        fail("the count with two calls ends for 64 names")
     except subprocess.TimeoutExpired:
         lines.append(f"d 64 | stopped after {LIMIT:.0f} s | |")
     return lines, raw
@@ -137,18 +137,18 @@ def shown(times: list[float]) -> str:
     return f"{statistics.median(times):.1f} ({min(times):.1f} to {max(times):.1f})"
 
 
-TERMS: Final = {"o": "power-of {}", "t": "twice^ {}", "c": "most-tuples-once 0 {0} {0} (oldest-first {0}) []", "d": "most-tuples 0 {0} {0} (oldest-first {0}) []"}
+TERMS: Final = {"o": "power-of {}", "t": "two-calls^ {}", "n": "twice^ {}", "m": "most-tuples 0 {0} {0} (oldest-first {0}) []", "c": "most-tuples-once 0 {0} {0} (oldest-first {0}) []", "d": "most-tuples-before 0 {0} {0} (oldest-first {0}) []"}
 
 
 def question(letter: str, n: int) -> str:
     return "\n".join(["{-# OPTIONS --safe --cubical-compatible #-}", "module Question where", "open import Kics.Base", "open import CA15B.Count using (twice^)",
-                      "open import CA24K.Classes using (most-tuples)", "open import CA24K.Controls using (oldest-first)", "open import CA28G.Once",
+                      "open import CA24K.Classes using (most-tuples)", "open import CA24K.Controls using (oldest-first)", "open import CA28G.Before", "open import CA28G.Once",
                       f"answer : {TERMS[letter].format(n)} ≡ {expected(letter, n)}", "answer = refl", ""])
 
 
 def checker(root: Path) -> tuple[list[str], list[tuple[str, int, int, float]]]:
     """The time to accept one equation, with everything that it imports already checked"""
-    cases = [("o", n) for n in (0, 12, 16, 18, 1024, 4096)] + [("t", n) for n in (12, 16, 18)] + [("c", 12), ("c", 16), ("c", 64), ("d", 12), ("d", 16)]
+    cases = [("o", n) for n in (0, 12, 16, 18, 1024, 4096)] + [("t", n) for n in (12, 16, 18)] + [("c", 12), ("c", 16), ("c", 64), ("m", 64), ("n", 4096), ("d", 12), ("d", 16)]
     place = root / "ca28g" / "Question.agda"
 
     def ask(letter: str, n: int) -> float | None:
