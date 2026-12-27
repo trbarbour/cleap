@@ -1,0 +1,3 @@
+# Step REP88 (doc/TASK-LEAN-AFTER-928.md): the number of families of the least size.
+Cleap/Bridge/REP88Count.lean
+Cleap/Tests/REP88Six.lean
