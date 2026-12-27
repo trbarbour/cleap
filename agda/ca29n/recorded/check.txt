@@ -1,0 +1,1 @@
+compared: 36319 requests, half of them for CA28M's client, 31 with results written by hand; none differs
