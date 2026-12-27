@@ -110,9 +110,10 @@ Other evidence may exist
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes% 2001) by (.guards (by_ 1)) as wrong
-/- **Right evidence, and the check itself is stopped.** The words are the kernel's own since step M107A. Before that they were those of a lost reason. -/
+/- **Right evidence, and the check itself is stopped.** The command says so since step M128A. -/
 /--
-error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+error: #logic_neg_confirm: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes% 5001) by (.guards (by_ 3)) as right
