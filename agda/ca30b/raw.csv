@@ -1,0 +1,113 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00414,0.00365,0.077
+1,"both-after, 0 is due",f,0.01349,0.01317,0.456
+1,"both-after, 0 is due",g,0.00408,0.00379,0.203
+1,"both-after, 0 is due",w,0.00458,0.00429,0.226
+1,"both-after, nothing pays",f,0.00417,0.00386,0.180
+1,"both-after, nothing pays",g,0.00402,0.00383,0.306
+1,"both-after, nothing pays",w,0.00479,0.00433,0.329
+1,weighed,f,0.00907,0.00882,5.996
+1,weighed,g,0.00749,0.00684,1.085
+1,weighed,w,0.01288,0.01268,2.462
+1,"weighed, long",f,0.04847,0.04821,40.232
+1,"weighed, long",g,0.04334,0.04331,3.478
+1,"weighed, long",w,0.12134,0.12129,13.141
+1,change,f,0.08576,0.08544,108.026
+1,change,g,0.07835,0.07787,16.329
+1,change,w,0.08026,0.07940,16.350
+2,startup,,0.00463,0.00431,0.077
+2,change,w,0.07992,0.07988,16.350
+2,change,g,0.07865,0.07808,16.329
+2,change,f,0.08731,0.08702,108.026
+2,"weighed, long",w,0.11355,0.11316,13.141
+2,"weighed, long",g,0.04498,0.04414,3.478
+2,"weighed, long",f,0.06075,0.06029,40.232
+2,weighed,w,0.01670,0.01628,2.462
+2,weighed,g,0.00741,0.00738,1.085
+2,weighed,f,0.00979,0.00918,5.996
+2,"both-after, nothing pays",w,0.00685,0.00618,0.329
+2,"both-after, nothing pays",g,0.00430,0.00414,0.306
+2,"both-after, nothing pays",f,0.00423,0.00403,0.180
+2,"both-after, 0 is due",w,0.00542,0.00492,0.226
+2,"both-after, 0 is due",g,0.00420,0.00397,0.203
+2,"both-after, 0 is due",f,0.01426,0.01369,0.456
+3,startup,,0.00396,0.00378,0.077
+3,"both-after, 0 is due",f,0.01469,0.01457,0.456
+3,"both-after, 0 is due",g,0.00471,0.00438,0.203
+3,"both-after, 0 is due",w,0.00455,0.00440,0.226
+3,"both-after, nothing pays",f,0.00435,0.00380,0.180
+3,"both-after, nothing pays",g,0.00577,0.00511,0.306
+3,"both-after, nothing pays",w,0.00518,0.00484,0.329
+3,weighed,f,0.00978,0.00927,5.996
+3,weighed,g,0.00815,0.00781,1.085
+3,weighed,w,0.01333,0.01282,2.462
+3,"weighed, long",f,0.04892,0.04824,40.232
+3,"weighed, long",g,0.04562,0.04501,3.478
+3,"weighed, long",w,0.12366,0.12316,13.141
+3,change,f,0.08552,0.08523,108.026
+3,change,g,0.07909,0.07856,16.329
+3,change,w,0.08179,0.08117,16.350
+4,startup,,0.00562,0.00546,0.077
+4,change,w,0.07959,0.07913,16.350
+4,change,g,0.08011,0.07986,16.329
+4,change,f,0.08507,0.08456,108.026
+4,"weighed, long",w,0.12788,0.12751,13.141
+4,"weighed, long",g,0.04576,0.04543,3.478
+4,"weighed, long",f,0.04925,0.04900,40.232
+4,weighed,w,0.01331,0.01298,2.462
+4,weighed,g,0.00901,0.00820,1.085
+4,weighed,f,0.00958,0.00929,5.996
+4,"both-after, nothing pays",w,0.00654,0.00588,0.329
+4,"both-after, nothing pays",g,0.00467,0.00415,0.306
+4,"both-after, nothing pays",f,0.00421,0.00397,0.180
+4,"both-after, 0 is due",w,0.00495,0.00467,0.226
+4,"both-after, 0 is due",g,0.00419,0.00375,0.203
+4,"both-after, 0 is due",f,0.01333,0.01306,0.456
+5,startup,,0.00415,0.00356,0.077
+5,"both-after, 0 is due",f,0.01358,0.01340,0.456
+5,"both-after, 0 is due",g,0.00481,0.00426,0.203
+5,"both-after, 0 is due",w,0.00484,0.00449,0.226
+5,"both-after, nothing pays",f,0.00432,0.00377,0.180
+5,"both-after, nothing pays",g,0.00468,0.00431,0.306
+5,"both-after, nothing pays",w,0.00494,0.00446,0.329
+5,weighed,f,0.00870,0.00849,5.996
+5,weighed,g,0.00714,0.00673,1.085
+5,weighed,w,0.01326,0.01290,2.462
+5,"weighed, long",f,0.04792,0.04724,40.232
+5,"weighed, long",g,0.04374,0.04346,3.478
+5,"weighed, long",w,0.12251,0.12236,13.141
+5,change,f,0.08752,0.08724,108.026
+5,change,g,0.07860,0.07738,16.329
+5,change,w,0.07886,0.07810,16.350
+6,startup,,0.00424,0.00383,0.077
+6,change,w,0.07798,0.07743,16.350
+6,change,g,0.07751,0.07740,16.329
+6,change,f,0.08595,0.08568,108.026
+6,"weighed, long",w,0.11718,0.11714,13.141
+6,"weighed, long",g,0.04506,0.04468,3.478
+6,"weighed, long",f,0.05971,0.05920,40.232
+6,weighed,w,0.01407,0.01342,2.462
+6,weighed,g,0.00741,0.00696,1.085
+6,weighed,f,0.01011,0.00954,5.996
+6,"both-after, nothing pays",w,0.00439,0.00421,0.329
+6,"both-after, nothing pays",g,0.00509,0.00452,0.306
+6,"both-after, nothing pays",f,0.00673,0.00642,0.180
+6,"both-after, 0 is due",w,0.00506,0.00459,0.226
+6,"both-after, 0 is due",g,0.00437,0.00421,0.203
+6,"both-after, 0 is due",f,0.01408,0.01380,0.456
+7,startup,,0.00466,0.00405,0.077
+7,"both-after, 0 is due",f,0.01353,0.01336,0.456
+7,"both-after, 0 is due",g,0.00468,0.00434,0.203
+7,"both-after, 0 is due",w,0.00519,0.00457,0.226
+7,"both-after, nothing pays",f,0.00428,0.00375,0.180
+7,"both-after, nothing pays",g,0.00411,0.00368,0.306
+7,"both-after, nothing pays",w,0.00478,0.00452,0.329
+7,weighed,f,0.00902,0.00863,5.996
+7,weighed,g,0.00807,0.00763,1.085
+7,weighed,w,0.01309,0.01275,2.462
+7,"weighed, long",f,0.04817,0.04759,40.232
+7,"weighed, long",g,0.04380,0.04341,3.478
+7,"weighed, long",w,0.11837,0.11805,13.141
+7,change,f,0.08725,0.08693,108.026
+7,change,g,0.07688,0.07647,16.329
+7,change,w,0.07930,0.07901,16.350
