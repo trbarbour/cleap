@@ -1,0 +1,11 @@
+# Step CA28M. ../gate.py explains the kinds.
+driver	ca28m/Main.agda	--cubical-compatible	CA28M.Program as a program
+library	ca28m/ca28m.agda-lib	name: cleap-agda-ca28m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28M/Client.agda	--safe --cubical-compatible
+core-root	clients/CA28M/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA28M/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca28m/run.py measures
+core-root	clients/CA28M/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA28M/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28M/EmptyIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28M/OneVisitShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28M/ThrownAwayIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,10 @@
+live MB, the most that a collection found
+2 and 3, 500,001 solutions: the search for the line only | 0.05
+the line and the least fuel for 250,000 | 0.05
+the same by halving | 0.05
+the same by the list | 53.20
+the line and 1,001 fuels, for 250,000 and up | 0.09
+1,000 and 1,001, 101 solutions: the search for the line only | 0.05
+the line and the least fuel for 50 | 0.05
+1 and 2, 31 solutions: the line and the least fuel for 16 | 0.05
+the generated search once, with that fuel | 0.16
