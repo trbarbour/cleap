@@ -1,0 +1,4 @@
+clients/CA27O/Queries.agda
+clients/CA27O/Use.agda
+clients/CA27O/Right.agda
+clients/CA27O/Controls.agda
