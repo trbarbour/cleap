@@ -45,3 +45,9 @@ Cases, with what must happen:
 - **Noise:** every `@[logic]` definition of the repository is read. I count the warnings and judge each by its text and comment: a mistake, meant, or can't tell. There is no threshold: the number goes to Tim with the recommendation.
 
 No preset, and no change to a command, a default, a generator or a live guide.
+
+## Changes after the first commit
+
+- The clone took main at 92c30a69, which had moved on by two merges (#1200 and #1203). Neither touches what the guides use.
+- The slips of section 1 were chosen after the first desk had worked at once: ten things that the guides don't settle. They aren't a sample of what users do.
+- The message's advice was changed once: the first repair alone left the alternatives' own guards unbracketed, and the warning then spoke a second time. It now shows both pairs of brackets.
