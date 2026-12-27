@@ -1,0 +1,5 @@
+clients/CA29K/Room.agda
+clients/CA29K/Frames.agda
+clients/CA29K/Compared.agda
+clients/CA29K/Right.agda
+clients/CA29K/Controls.agda
