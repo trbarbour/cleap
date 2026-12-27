@@ -20,3 +20,8 @@ rest is tested). Everything after that is the command's own code. Both make the 
 - **Loss, for the fifteen cases:** more than 100 ms or 5% at the median of three is reported.
 - **A case that ends the process** or takes more than two minutes counts as a failure of the run, and is reported.
 - Time for all: about 25 minutes.
+
+## Added after the first run of `cases`
+
+**That run is thrown away.** An environment has the last input first, and the script put `lo` there. So the huge numbers stood in the input that a guard reads, and the least result was wrong. Only the script's order is changed: the fifteen pairs, the ways and the rules are the same.
+What the run showed by accident: a huge number that a guard reads still makes the command give up, in 0.6 s instead of 2; and `z` unknown beside a huge `lo` was answered in 0.05 s where the command as it is gives up.

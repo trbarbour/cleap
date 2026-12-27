@@ -1,0 +1,216 @@
+Bridge.M2Client.between(3, 1) any	2	0	true	true
+Bridge.M2Client.between(3, 1) 2	2	0	true	true
+Bridge.M2Client.between(1, 3) 4	2	0	true	true
+Bridge.M2Client.between(1, 3) any	2	0	true	true
+Bridge.A4Tests.par2(3) any	1	0	true	true
+Bridge.A4Tests.par2(3) 3	1	0	true	true
+Bridge.A4Tests.cs(0) any	1	0	true	true
+Bridge.A4Tests.cs(1) any	1	0	true	true
+Bridge.A4Tests.three(0) any	1	0	true	true
+Bridge.A4Tests.threeH(0) any	1	0	true	true
+Bridge.A4Tests.twoRows(0) any	1	0	true	true
+Bridge.A5Tests.threeRows(0) any	1	0	true	true
+Bridge.A5Tests.twoSat(0) any	1	0	true	true
+Bridge.A5Tests.cutFull(0) any	1	0	true	true
+Bridge.A5Tests.cutLess(0) any	1	0	true	true
+Bridge.A5Tests.badHint(0) any	1	0	true	true
+Bridge.M13Client.round3() any	0	0	true	false
+Bridge.M13Client.pinned() 1	0	0	true	false
+Bridge.M9Client.part(64, 100, 100) any	3	0	true	true
+Bridge.M9Client.part(100, 10, 200) any	3	0	true	true
+Bridge.M9Client.part(100, 200, 10) any	3	0	true	true
+Bridge.M9Client.part(100, 60, 60) any	3	0	true	true
+Bridge.M9Client.part(1000, 499, 499) any	3	0	true	true
+Bridge.M9Client.part(100, 10, 10) any	3	0	true	true
+Bridge.M10Client.grow() any	0	0	true	false
+Bridge.M10Client.later(1) any	1	0	true	true
+Bridge.M9Client.under(100, 200) 60	2	0	true	true
+Bridge.M9Client.under(100, 200) 49	2	0	true	true
+Bridge.M11Client.doubled(5) any	1	0	true	true
+Bridge.M11Client.doubled(4) any	1	0	true	true
+Bridge.M11Client.three(3, 1) any	2	0	true	true
+Bridge.M11Client.three(4, 1) any	2	0	true	true
+Bridge.M11Client.three(100, 40) any	2	0	true	true
+Bridge.M11Client.three(3, 1) 2	2	0	true	true
+Bridge.M10Client.later(0) any	1	0	true	true
+Bridge.M12Client.crowded(30) 1	1	0	true	true
+Bridge.M11Client.three(100, 40) 80	2	0	true	true
+Bridge.M12Client.crowded(30) any	1	0	true	true
+Bridge.M11Client.three(100, 33) any	2	0	true	true
+Bridge.M12Client.gap() any	0	0	true	false
+Bridge.M12Client.gapSum() any	0	0	true	false
+Bridge.M13Client.round3H() any	0	0	true	false
+Bridge.M13Client.control() any	0	0	true	false
+Bridge.M13Client.halves() any	0	0	true	false
+Bridge.M13Client.pinned() 0	0	0	true	false
+Bridge.M15Client.pinnedCap() 5	0	0	true	false
+Bridge.M15Client.pinnedOff() 1	0	0	true	false
+Bridge.M15Client.chased() 1	0	0	true	false
+Bridge.M15Client.pinned2() 1	0	0	true	false
+Bridge.M15Client.pinnedBy(1) 1	1	0	true	true
+Bridge.M15Client.pinnedBy(2) 1	1	0	true	true
+Bridge.M15Client.pinnedSum() 1	0	0	true	false
+Bridge.M13Client.round3H() 5	0	0	true	false
+Bridge.M16Client.rounded() any	0	0	true	false
+Bridge.M1Client.bounded(2) any	1	0	true	true
+Bridge.M1Client.bounded(2) 4	1	0	true	true
+Bridge.M1Client.bounded(4) any	1	0	true	true
+Bridge.M1Client.bounded(3) 2	1	0	true	true
+Bridge.M1Client.bounded(3) 4	1	0	true	true
+Bridge.M1Tests.nb(4) 4	1	0	true	true
+Bridge.M21Client.priced(2, 3) 3	2	0	true	true
+Bridge.M25Client.halves(7) 0	1	0	true	true
+Bridge.M2Client.between(1, 3) 0	2	0	true	true
+Bridge.M2Client.between(2, 2) any	2	0	true	true
+Bridge.M2Client.between(2, 2) 1	2	0	true	true
+Bridge.M2Client.between(2, 2) 3	2	0	true	true
+Bridge.M2Client.between'(3, 1) any	2	0	true	true
+Bridge.M2Client.between'(1, 3) 4	2	0	true	true
+Bridge.M2Client.between'(2, 2) 1	2	0	true	true
+Bridge.M3Client.shifted(0, 3) any	2	0	true	true
+Bridge.M3Client.shifted(0, 3) 0	2	0	true	true
+Bridge.M3Client.shifted(1, 3) any	2	0	true	true
+Bridge.M3Client.shifted(1, 3) 5	2	0	true	true
+Bridge.M3Client.shifted(3, 1) any	2	0	true	true
+Bridge.M3Client.shifted(2, 2) any	2	0	true	true
+Bridge.M3Client.shifted(3, 1) 2	2	0	true	true
+Bridge.M3Client.shifted'(1, 3) any	2	0	true	true
+Bridge.M3Client.shifted'(0, 3) 0	2	0	true	true
+Bridge.M3Client.shifted'(1, 3) 5	2	0	true	true
+Bridge.M3Client.shifted'(3, 1) any	2	0	true	true
+Bridge.M3Client.shifted(2, 2) 2	2	0	true	true
+Bridge.M3Client.shifted(2, 2) 4	2	0	true	true
+Bridge.M3Client.shifted(0, 3) 5	2	0	true	true
+Bridge.M3Client.shifted(1, 3) 0	2	0	true	true
+Bridge.M3Client.shifted(2, 2) 0	2	0	true	true
+Bridge.M3Client.shifted(2, 2) 5	2	0	true	true
+Bridge.M3Client.shifted(3, 1) 0	2	0	true	true
+Bridge.M3Client.shifted(3, 1) 5	2	0	true	true
+Bridge.M4Client.plusLo(2, 4) any	2	0	true	true
+Bridge.M4Client.plusLo(2, 4) 1	2	0	true	true
+Bridge.M4Client.plusLo(2, 4) 2	2	0	true	true
+Bridge.M4Client.plusLo(2, 4) 7	2	0	true	true
+Bridge.M4Client.plusLo(4, 2) any	2	0	true	true
+Bridge.M4Client.plusLo(2, 4) 4	2	0	true	true
+Bridge.M4Client.plusLo(2, 4) 6	2	0	true	true
+Bridge.M4Client.plusLo(3, 3) any	2	0	true	true
+Bridge.M4Client.plusLo(3, 3) 2	2	0	true	true
+Bridge.M4Client.plusLo(3, 3) 5	2	0	true	true
+Bridge.M4Client.plusLo(3, 3) 7	2	0	true	true
+Bridge.M4Tests.plusLoR(2, 4) 2	2	0	true	true
+Bridge.M4Tests.retLo(2, 4) any	2	0	true	true
+Bridge.M4Tests.retLo(2, 4) 3	2	0	true	true
+Bridge.M4Tests.retLo(2, 4) 2	2	0	true	true
+Bridge.M4Tests.maxLo(2, 4) 1	2	0	true	true
+Bridge.M5Client.sum2(2) any	1	0	true	true
+Bridge.M5Client.sum2(2) 0	1	0	true	true
+Bridge.M5Client.sum2(2) 3	1	0	true	true
+Bridge.M5Client.sum2(2) 4	1	0	true	true
+Bridge.M5Client.sum2(2) 1	1	0	true	true
+Bridge.M5Client.sum2(2) 2	1	0	true	true
+Bridge.M5Client.sum2(2) 5	1	0	true	true
+Bridge.M5Client.sum2(0) any	1	0	true	true
+Bridge.M5Tests.sum2U(2, 3) any	2	0	true	true
+Bridge.M5Tests.sum2U(2, 3) 3	2	0	true	true
+Bridge.M5Tests.sum2U(2, 3) 7	2	0	true	true
+Bridge.M5Tests.sum2U(3, 2) any	2	0	true	true
+Bridge.M5Tests.dbl(2) 3	1	0	true	true
+Bridge.M5Tests.sumSS(2) 1	1	0	true	true
+Bridge.M5Tests.sumSS(2) 5	1	0	true	true
+Bridge.M5Tests.two2(1, 3, 5) any	3	0	true	true
+Bridge.M5Tests.two2(3, 1, 5) any	3	0	true	true
+Bridge.M5Tests.two2(2, 2, 5) any	3	0	true	true
+Bridge.M5Tests.rel2(2) 5	1	0	true	true
+Bridge.M6Client.capped(2, 5) 5	2	0	true	true
+Bridge.M6Client.capped(2, 4) 5	2	0	true	true
+Bridge.M6Client.capped(2, 4) 4	2	0	true	true
+Bridge.M6Client.upTo(2) 5	1	0	true	true
+Bridge.M6Client.upTo(2) 3	1	0	true	true
+Bridge.M6Client.downTo(10) 3	1	0	true	true
+Bridge.M6Client.coins(12) 5	1	0	true	true
+Bridge.M6Client.coins(12) 7	1	0	true	true
+Bridge.M6Client.parity(10) 3	1	0	true	true
+Bridge.M5Tests.sum2U(2, 3) 6	2	0	true	true
+Bridge.M6Tests.twiceOnce(2) 5	1	0	true	true
+Bridge.M7Max.maxF(9, 3) 5	2	0	true	true
+Bridge.M7Max.maxF(3, 9) 5	2	0	true	true
+Bridge.M7Max.maxF(3, 3) 5	2	0	true	true
+Bridge.M7Max.maxF(3, 3) any	2	0	true	true
+Bridge.M7Max.exchanged(3, 9) 5	2	0	true	true
+Bridge.M7Max.exchanged(9, 9) 5	2	0	true	true
+Bridge.M7Max.oneList(3, 9) 5	2	0	true	true
+Bridge.M7Max.oneList(9, 9) 5	2	0	true	true
+Bridge.M7Max.twiceChosen(1) 3	1	0	true	true
+Bridge.M7Max.once(1) 3	1	0	true	true
+Bridge.M7Client.twice(3, 9) 4	2	0	true	true
+Bridge.M7Client.twice(0, 9) 5	2	0	true	true
+Bridge.M7Client.odd(0) 4	1	0	true	true
+Bridge.M7Client.odd(0) 0	1	0	true	true
+Bridge.M7Client.twiceBeside(2) 4	1	0	true	true
+Bridge.M7Client.capped(2, 4) any	2	0	true	true
+Bridge.M7Client.capped(2, 3) any	2	0	true	true
+Bridge.M7Client.ordered(3, 1) any	2	0	true	true
+Bridge.M7Client.ordered(1, 3) any	2	0	true	true
+Bridge.M7Client.climb(0) any	1	0	true	true
+Bridge.M7Client.parity(0) any	1	0	true	true
+Bridge.M7Client.together(5) any	1	0	true	true
+Bridge.M7Client.together(0) any	1	0	true	true
+Bridge.M7Client.twice(0, 9) 4	2	0	true	true
+Bridge.M7Client.odd(0) 5	1	0	true	true
+Bridge.M7Client.twiceBeside(1) 4	1	0	true	true
+Bridge.M7Client.twiceBeside(2) 7	1	0	true	true
+Bridge.M8Client.sides(3, 2) any	2	0	true	true
+Bridge.M8Client.sides(2, 3) any	2	0	true	true
+Bridge.M8Client.unreadSide(3, 2) any	2	0	true	true
+Bridge.M8Client.sidesBare(3, 2) any	2	0	true	true
+Bridge.M8Client.level(2) any	1	0	true	true
+Bridge.M8Client.chain(3, 5) any	2	0	true	true
+Bridge.M8Client.chain(5, 3) any	2	0	true	true
+Bridge.M8Client.tail() any	0	0	true	false
+Bridge.M8Client.shared(2, 1) any	2	0	true	true
+Bridge.M8Client.sharedTwice(3, 2) any	2	0	true	true
+Bridge.M8Client.shared(5, 1) any	2	0	true	true
+Bridge.M8Client.shared(100, 10) any	2	0	true	true
+Bridge.M8Client.threeUp(1) any	1	0	true	true
+Bridge.M8Client.sides(3, 2) 1	2	0	true	true
+Bridge.M8Client.readTwice(4) any	1	0	true	true
+Bridge.M7Client.climb(0) 3	1	0	true	true
+Bridge.M8Client.shared(100, 90) any	2	0	true	true
+Bridge.M9Client.part(5, 1, 1) any	3	0	true	true
+Bridge.M9Client.part(5, 1, 4) any	3	0	true	true
+Bridge.M9Client.nested(2, 1) any	2	0	true	true
+Bridge.M9Client.nested(2, 2) any	2	0	true	true
+Bridge.M9Client.evens(1) any	1	0	true	true
+Bridge.M9Client.nested(13, 12) any	2	0	true	true
+Bridge.M9Client.part(64, 1, 1) any	3	0	true	true
+Bridge.M9Client.upTo() any	0	0	true	false
+Bridge.M9Client.under(5, 9) any	2	0	true	true
+Bridge.M9Client.underOr(5, 7) 2	2	0	true	true
+Bridge.M9Client.underOr(5, 2) 2	2	0	true	true
+Bridge.M9Client.underOr(5, 7) 3	2	0	true	true
+Bridge.M11Client.odd() any	0	0	true	false
+Bridge.M9Client.partBare(5, 1, 1) any	3	0	true	true
+Bridge.M9Client.evens(6) any	1	0	true	true
+Bridge.M9Client.chase() any	0	0	true	false
+Bridge.M9Client.under(5, 9) 2	2	0	true	true
+Bridge.M9Client.under(5, 9) 3	2	0	true	true
+Bridge.M9Client.upTo() 2	0	0	true	false
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	1	0	false	true
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	1	0	false	true
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	1	0	false	true
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	1	0	false	true
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	1	0	false	true
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	1	0	false	true
+Bridge.M1Client.bounded(⊥) any	0	1	false	false
+Bridge.M1Client.bounded(⊥) 0	0	1	false	false
+Bridge.M1Client.bounded(4) 4	1	0	true	true
+Bridge.R4Tests.twoPub(3, 1) any	2	0	true	true
+Bridge.R4Tests.twoPub(1, 3) 2	2	0	true	true
+Bridge.R4Tests.mutLo(1, 3) 2	2	0	true	true
+Bridge.R4Tests.mutLo(3, 1) 3	2	0	true	true
+Bridge.R4Tests.mutLo(3, 1) 2	2	0	true	true
+Bridge.R4Tests.mutLo(1, 3) 1	2	0	true	true
+Bridge.M19Client.equation() any	0	0	true	false
+Bridge.M19Client.raised() any	0	0	true	false
+Bridge.M19Client.summed() any	0	0	true	false
+Bridge.M19Client.raised() 0	0	0	true	false

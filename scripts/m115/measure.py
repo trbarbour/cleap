@@ -67,7 +67,7 @@ def rows(file: Path) -> list[Row]:
 def cases(out: Path) -> None:
     with (out / "cases.tsv").open("w") as f:
         for name, lo, z, least in CASES:
-            env = f"(.cons {lo} (.cons {z} .nil))"
+            env = f"(.cons {z} (.cons {lo} .nil))"  # the last input stands first
             for kind, answer in (("any", f"M91.sum.replyAny (Cleap.Bridge.NegTable.Request.any {env}) M91.sum.run"),
                                  ("value", f"M91.sum.reply (Cleap.Bridge.NegTable.Request.value {env} (.ofNat {least})) M91.sum.run")):
                 r = m65.lean(out, "import Mixed\n" + "".join(f'm115_both {i} "{name}; {kind}" {answer}\n' for i in range(3)), 120)

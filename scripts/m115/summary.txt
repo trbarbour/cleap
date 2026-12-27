@@ -1,0 +1,57 @@
+client requests: all numbers: 189, no input: 25, no number: 2
+
+cases.tsv: 30 requests, 90 pairs
+      136                140                985189       991641  two as successors, 3; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      126                130                911934       921028  two as successors, 3; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      202                144               1620206       991534  two as successors, 300; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      189                129               1545693       921071  two as successors, 300; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      788                141               7381787       991482  two as successors, 3000; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      781                132               7299123       920991  two as successors, 3000; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+     2710 gives up       227              24045436       995512  two as successors, 30000; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+     2037 gives up       138              24059829       924535  two as successors, 30000; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+     2065 gives up       145              24117413      1016997  two as successors, 10^30; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+     2062 gives up       137              24132060       945994  two as successors, 10^30; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      208                146               1617712       988532  2, one more than 299; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      195                131               1539737       915125  2, one more than 299; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+     2106 gives up       150              24117710      1014174  2, one more than 10^30; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+     2086 gives up       130              24132269       940194  2, one more than 10^30; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      325                247               1624092      1644735  2, 300 as successors; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      187                191               1547272      1569709  2, 300 as successors; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      776                773               7385519      7416892  2, 3000 as successors; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      763                762               7303456      7331165  2, 3000 as successors; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      776                766               7384829      7388490  two as successors, 3000 as successors; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      761                743               7307592      7310785  two as successors, 3000 as successors; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+     2059 gives up       298              24118276      2597948  300 as successors, 10^30; any: has a result: 600, with a = 300 and b = 300 (a witness gener
+     2188 gives up       561              25097194      4976115  300 as successors, 10^30; value: has a result: 600, with a = 300 and b = 300 (checked: every 
+     2042 gives up        48              24115375       370908  an unknown, 10^30; any: unattainable: no valuation of the domain has this input
+     2060 gives up        52              24132134       388364  an unknown, 10^30; value: unattainable: no valuation of the domain has this input
+       48                 48                352942       359967  10^30, an unknown; any: unattainable: no valuation of the domain has this input
+       50                 51                370718       377686  10^30, an unknown; value: unattainable: no valuation of the domain has this input
+      134                139                984463       985712  2, 3; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      127                128                911680       912240  2, 3; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+      138                139               1007029      1007065  2, 10^30; any: has a result: 4, with a = 2 and b = 2 (a witness generated f
+      129                125                934219       933676  2, 10^30; value: has a result: 4, with a = 2 and b = 2 (checked: every guard 
+
+client.tsv: 216 requests, 592 pairs
+as it is: all 175.0 s, median 211 ms, longest 21.7 s
+with the smaller test: all 172.8 s, median 212 ms, longest 21.2 s
+heartbeats: 1117999620 -> 1119242730; most more: (0.09995397289097219, 'Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)')
+faster: 71; at the median +1.5 ms; stopped: 0
+   +696.7 ms     8187.1 ->    8883.8  heartbeats 52868838 -> 52882384  Bridge.M15Client.pinnedBy(1) 1
+   +162.3 ms     2754.1 ->    2916.4  heartbeats 16362355 -> 16372473  Bridge.M9Client.under(100, 200) 49
+    +86.9 ms     3351.2 ->    3438.1  heartbeats 23229025 -> 23213812  Bridge.M12Client.gapSum() any
+    +64.9 ms     2830.4 ->    2895.3  heartbeats 13454270 -> 13463290  Bridge.M11Client.three(4, 1) any
+    +45.0 ms     1399.9 ->    1444.9  heartbeats 10146721 -> 10151347  Bridge.M12Client.crowded(30) 1
+    +44.9 ms      757.1 ->     802.0  heartbeats 4854774 -> 4840036  Bridge.M13Client.control() any
+    +39.0 ms     1557.7 ->    1596.8  heartbeats 7940828 -> 7957754  Bridge.M9Client.part(1000, 499, 499) any
+    +38.6 ms      960.8 ->     999.3  heartbeats 5440538 -> 5454333  Bridge.M9Client.underOr(5, 7) 2
+   -422.8 ms     3474.5 ->    3051.6  heartbeats 16471699 -> 16479675  Bridge.M9Client.nested(13, 12) any
+   -466.4 ms     9135.9 ->    8669.4  heartbeats 52740046 -> 52730116  Bridge.M13Client.pinned() 1
+   -485.3 ms     2494.2 ->    2008.9  heartbeats 12104963 -> 12116377  Bridge.M11Client.three(100, 40) any
+   -496.4 ms    11128.6 ->   10632.2  heartbeats 74740611 -> 74740559  Bridge.M13Client.halves() any
+   -528.1 ms    21698.6 ->   21170.5  heartbeats 154318945 -> 154334916  Bridge.M21Client.priced(2, 3) 3
+to repeat:
+Bridge.M15Client.pinnedBy(1) 1
+Bridge.M9Client.under(100, 200) 49
+Bridge.M13Client.control() any
+Bridge.M1Client.bounded(2) any
