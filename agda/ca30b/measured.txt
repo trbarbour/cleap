@@ -1,0 +1,9 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 15 requests, one warm-up and 7 rounds, every output compared, none stopped
+ms: median (range); allocated MB
+startup: 4.2 (4.0 to 5.6); 0.1
+case | ordinary search | search of the guard alone | is there a witness?
+both-after, 0 is due | 13.6 (13.3 to 14.7); 0.5 | 4.4 (4.1 to 4.8); 0.2 | 5.0 (4.5 to 5.4); 0.2
+both-after, nothing pays | 4.3 (4.2 to 6.7); 0.2 | 4.7 (4.0 to 5.8); 0.3 | 4.9 (4.4 to 6.9); 0.3
+weighed | 9.6 (8.7 to 10.1); 6.0 | 7.5 (7.1 to 9.0); 1.1 | 13.3 (12.9 to 16.7); 2.5
+weighed, long | 48.9 (47.9 to 60.8); 40.2 | 45.0 (43.3 to 45.8); 3.5 | 121.3 (113.5 to 127.9); 13.1
+change | 86.0 (85.1 to 87.5); 108.0 | 78.6 (76.9 to 80.1); 16.3 | 79.6 (78.0 to 81.8); 16.4

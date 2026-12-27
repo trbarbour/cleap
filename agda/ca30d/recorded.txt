@@ -1,0 +1,87 @@
+compared: 7197 families of blocks: the sums, the upper limit, the lower limit from pairs, both corrected ones, and the number from all choices
+  with the parts of one forest: 6191
+  with forests that aren't its parts: 1006
+  the corrected limit is larger than the one from pairs: 2249
+  the limit from pairs is the number: 4398
+  the corrected limit is the number: 6372
+  the corrected limit is the number, and the upper one isn't: 1409
+  the corrected limit with the parts of the forest meets the upper one: 5022
+  both limits differ from the number: 766
+refused: 10 malformed requests
+in the account alone, all 65536 families of four images of four things with a path: triples add something in 44800, and give the number in 50625
+what one request does. Asked for: u the upper limit from the forest, l the lower limit from all pairs, p the same with the triples of the
+forest's parts, e the exact number from all choices. solves: blocks and joint blocks counted; tell and meet: conditions told to CA13H's
+store, and its steps along names; classes: steps of CA24K's count
+request | engine | answer | solves | tell | meet | classes
+3 blocks in a path | u | 64 | 5 | 28 | 200 | 54
+3 blocks in a path | l | 64 | 6 | 39 | 282 | 54
+3 blocks in a path | p | 64 | 7 | 59 | 513 | 54
+3 blocks in a path | e | 64 | 7 | 57 | 595 | 54
+3 blocks with the same image | u | 256 | 5 | 72 | 708 | 117
+3 blocks with the same image | l | 0 | 6 | 96 | 1008 | 150
+3 blocks with the same image | p | 256 | 7 | 136 | 1828 | 199
+3 blocks with the same image | e | 256 | 7 | 152 | 2604 | 215
+3 blocks, two images in turn, each below the last | u | 384 | 5 | 79 | 886 | 51
+3 blocks, two images in turn, each below the last | l | 256 | 6 | 105 | 1251 | 84
+3 blocks, two images in turn, each below the last | p | 256 | 7 | 139 | 2132 | 84
+3 blocks, two images in turn, each below the last | e | 256 | 7 | 156 | 3005 | 84
+3 blocks, two images in turn, each below its like | u | 256 | 4 | 53 | 521 | 84
+3 blocks, two images in turn, each below its like | l | 256 | 6 | 105 | 1251 | 84
+3 blocks, two images in turn, each below its like | p | 256 | 6 | 105 | 1251 | 84
+3 blocks, two images in turn, each below its like | e | 256 | 7 | 156 | 3005 | 84
+6 blocks in a path | u | 112 | 11 | 130 | 1445 | 171
+6 blocks in a path | l | 112 | 21 | 310 | 3465 | 171
+6 blocks in a path | p | 112 | 31 | 640 | 9385 | 171
+6 blocks in a path | e | 112 | 63 | 1766 | 99769 | 171
+6 blocks with the same image | u | 256 | 11 | 168 | 1716 | 267
+6 blocks with the same image | l | 0 | 21 | 408 | 4716 | 597
+6 blocks with the same image | p | 256 | 31 | 808 | 12916 | 1087
+6 blocks with the same image | e | 256 | 63 | 5320 | 458052 | 5887
+6 blocks, two images in turn, each below the last | u | 768 | 11 | 184 | 2137 | 102
+6 blocks, two images in turn, each below the last | l | 0 | 21 | 444 | 5787 | 300
+6 blocks, two images in turn, each below the last | p | 0 | 31 | 784 | 14597 | 300
+6 blocks, two images in turn, each below the last | e | 256 | 63 | 2504 | 206381 | 430
+6 blocks, two images in turn, each below its like | u | 256 | 10 | 158 | 1772 | 234
+6 blocks, two images in turn, each below its like | l | 0 | 21 | 444 | 5787 | 300
+6 blocks, two images in turn, each below its like | p | 256 | 27 | 702 | 11583 | 398
+6 blocks, two images in turn, each below its like | e | 256 | 63 | 2504 | 206381 | 430
+10 blocks in a path | u | 176 | 19 | 378 | 6003 | 411
+10 blocks in a path | l | 176 | 55 | 1362 | 21723 | 411
+10 blocks in a path | p | 176 | 91 | 3174 | 68931 | 411
+10 blocks in a path | e | 176 | 1023 | 69586 | 31542111 | 411
+10 blocks with the same image | u | 256 | 19 | 296 | 3060 | 467
+10 blocks with the same image | l | 0 | 55 | 1160 | 13860 | 1655
+10 blocks with the same image | p | 256 | 91 | 2600 | 43380 | 3419
+10 blocks with the same image | e | 256 | 1023 | 464200 | 308985732 | 473407
+10 blocks, two images in turn, each below the last | u | 1280 | 19 | 324 | 3805 | 170
+10 blocks, two images in turn, each below the last | l | 0 | 55 | 1260 | 16945 | 830
+10 blocks, two images in turn, each below the last | p | 0 | 91 | 2484 | 48661 | 830
+10 blocks, two images in turn, each below the last | e | 256 | 1023 | 64808 | 30164525 | 3934
+10 blocks, two images in turn, each below its like | u | 256 | 18 | 298 | 3440 | 434
+10 blocks, two images in turn, each below its like | l | 0 | 55 | 1260 | 16945 | 830
+10 blocks, two images in turn, each below its like | p | 256 | 83 | 2464 | 43993 | 1418
+10 blocks, two images in turn, each below its like | e | 256 | 1023 | 64808 | 30164525 | 3934
+20 blocks in a path | u | 336 | 39 | 1558 | 42598 | 1431
+20 blocks in a path | l | 336 | 210 | 10222 | 281428 | 1431
+20 blocks in a path | p | 336 | 381 | 26239 | 1016671 | 1431
+20 blocks with the same image | u | 256 | 39 | 616 | 6420 | 967
+20 blocks with the same image | l | 0 | 210 | 4720 | 57720 | 6610
+20 blocks with the same image | p | 256 | 381 | 11560 | 197940 | 14989
+20 blocks, two images in turn, each below the last | u | 2560 | 39 | 674 | 7975 | 340
+20 blocks, two images in turn, each below the last | l | 0 | 210 | 5120 | 70390 | 3310
+20 blocks, two images in turn, each below the last | p | 0 | 381 | 10934 | 221041 | 3310
+20 blocks, two images in turn, each below its like | u | 256 | 38 | 648 | 7610 | 934
+20 blocks, two images in turn, each below its like | l | 0 | 210 | 5120 | 70390 | 3310
+20 blocks, two images in turn, each below its like | p | 256 | 363 | 11699 | 218188 | 6838
+40 blocks in a path | u | 656 | 79 | 6318 | 315588 | 5271
+40 blocks in a path | l | 656 | 820 | 78442 | 3958838 | 5271
+40 blocks in a path | p | 656 | 1561 | 212069 | 15352701 | 5271
+40 blocks with the same image | u | 256 | 79 | 1256 | 13140 | 1967
+40 blocks with the same image | l | 0 | 820 | 19040 | 235440 | 26420
+40 blocks with the same image | p | 256 | 1561 | 48680 | 843060 | 62729
+40 blocks, two images in turn, each below the last | u | 5120 | 79 | 1374 | 16315 | 680
+40 blocks, two images in turn, each below the last | l | 0 | 820 | 20640 | 286780 | 13220
+40 blocks, two images in turn, each below the last | p | 0 | 1561 | 45834 | 939601 | 13220
+40 blocks, two images in turn, each below its like | u | 256 | 78 | 1348 | 15950 | 1934
+40 blocks, two images in turn, each below its like | l | 0 | 820 | 20640 | 286780 | 13220
+40 blocks, two images in turn, each below its like | p | 256 | 1523 | 50869 | 965878 | 29978
