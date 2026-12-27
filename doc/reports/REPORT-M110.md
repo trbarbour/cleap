@@ -5,7 +5,7 @@
 **Yes, a good table with `d` binary digits can need `2d + 1` digits in its next step, for every `d` from 2 on. The finder's own method gets there, from the first step on. So step M57's bound can't be made smaller for good or for reachable tables. What can be made smaller is the bound for the numbers that stay: by the digits of the denominator less one.**
 
 - **The contract if nobody looks before the step:** its numbers have at most `2d + 1` digits, there are at most four for each place, and the new table has at most `2d + 1 - ⌊log₂ D⌋` for the denominator `D`. With a denominator above 1 that is `2d` or less.
-- **Looking after the step in place of before it costs one step of that size.** It avoids needless stops. In 1,500 generated requests with 6 to 8 unknowns, step M57's bound stops 1,050 with a limit of 64 digits, and in 945 of them no longer number would have stayed.
+- **Looking after the step in place of before it costs one step of that size.** It avoids needless stops. In 1,500 generated requests with 6 to 8 unknowns, step M57's bound stops 1,054 with a limit of 64 digits, and in 949 of them no longer number would have stayed.
 
 No rule, table, command or default is changed. No finder with this check is built here.
 
@@ -70,18 +70,19 @@ All with 7 as the largest number, so three digits. "Made" is the longest number 
 
 | Coefficients, unknowns | Limit | Runs over it | Stopped by step M57's bound | Of these, needlessly | First step over the limit makes: median, most |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 8 digits, 3 to 5 | 16 | 1,393 | 1,402 | 9 | 19, 32 |
-| | 32 | 657 | 1,122 | 465 | 49, 64 |
-| | 64 | 0 | 192 | 192 | |
-| 32 digits, 3 to 5 | 64 | 1,387 | 1,394 | 7 | 67, 128 |
-| | 128 | 705 | 1,115 | 410 | 193, 256 |
-| | 256 | 0 | 198 | 198 | |
+| 8 digits, 3 to 5 | 16 | 1,381 | 1,390 | 9 | 19, 32 |
+| | 32 | 651 | 1,110 | 459 | 49, 64 |
+| | 64 | 0 | 233 | 233 | |
+| 32 digits, 3 to 5 | 64 | 1,382 | 1,389 | 7 | 67, 128 |
+| | 128 | 702 | 1,111 | 409 | 193, 256 |
+| | 256 | 0 | 261 | 261 | |
 | 8 digits, 6 to 8 | 16 | 1,483 | 1,483 | 0 | 19, 31 |
 | | 32 | 1,322 | 1,437 | 115 | 49, 64 |
-| | 64 | 105 | 1,050 | **945** | 116, 121 |
+| | 64 | 105 | 1,054 | **949** | 116, 121 |
 
-- **In these runs the first step over a limit never made more than twice the limit.** Of 26,487 steps one reached `2d + 1`.
-- **Needless stops are common where the limit has room**, because the bound is about products, and the division makes most of them short again.
+- **In these runs the first step over a limit never made more than twice the limit.** Of 26,386 steps one reached `2d + 1`.
+- **Needless stops are common where the limit has room**, because the bound is about products, and the division makes most of them short again. Of the 1,548 stops at the largest limit of each kind, 108 come only from a comparison of ratios, which step M57 checks as well.
+- **Corrected after review.** The first count left out the comparisons, and it went on after a corner that is a solution, where the finder ends (17 requests). The conclusions are the same, and `PROTOCOL.md` says what changed.
 
 ## 5. What this suggests
 
@@ -94,7 +95,7 @@ This is a proposal for the next design round. It rests on counts of runs, not of
 
 **Commands:** `lake build Cleap.Bridge.M110Tests`; `scripts/m110/run.sh DIR` (10 seconds after `lake build`). `scripts/m110/recorded.txt` is its output.
 
-**Checks of the runs:** `summary.py` compares each step with `cost`.
+**Checks of the runs:** `summary.py` compares each step with `cost`, and each comparison with `ratio_cost`.
 
 **Axioms:** `propext` and `Quot.sound` at most, pinned in `M110Tests`. No hole, choice, native proof or audit exception.
 

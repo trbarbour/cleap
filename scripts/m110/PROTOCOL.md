@@ -21,3 +21,9 @@ number up to the largest coefficient. For each step: the length of the table, th
 3. Each step is checked against the theorems: at most `2d + 1` digits, and at most `2d + 1` less those of the denominator but one afterwards.
 
 These are counts, so no time is measured. No rule depends on them.
+
+**Corrected after the first run**, when a review showed two mistakes of the program. The requests, limits and measures are the same.
+
+- The program went on to the bounds when the first corner was already a solution. The finder ends there, and so does the program now.
+- Step M57's finder also checks each comparison of ratios. These are written and counted now, for measure 2. Measures 1 and 3 are about steps, as before, and a comparison is checked against its own
+  theorem, `2d` digits.

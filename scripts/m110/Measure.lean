@@ -3,8 +3,9 @@ import Cleap.Bridge.M110Over
 /-!
 # The measurement of step M110 (doc/TASK-LEAN-AFTER-928.md, M110)
 
-`m110 FILE` makes the first round of step M30's finder up to the bounds of all unknowns, for each request of FILE, by step M57's copy of its loops, which notes each operation. A line of the
-output is one step of the simplex method: the request, the digits of the table, those of the denominator, of the longest number that the step made, of the new table, and step M57's bound.
+`m110 FILE` makes the first round of step M30's finder up to the bounds of all unknowns, for each request of FILE, by step M57's copy of its loops, which notes each operation. As in the finder,
+a corner that is a solution ends the run. A line of the output is one operation, after the request: `pivot` for a step of the simplex method, with the digits of the table, those of the
+denominator, of the longest number that the step made, of the new table, and step M57's bound; `ratio` for a comparison of ratios, with the digits of the table, of its longest product, and the bound.
 -/
 
 open Cleap.Bridge.LeastPoint hiding Row
@@ -27,14 +28,16 @@ def operations (n : Nat) (rows : List Row) : List Op :=
   let facts : List (Src × Row) := rows.zipIdx.map fun (r, i) => (.row i, r)
   let g := Gauge.all 1000000
   let run := match g.settle 1000 (start n facts) [] with
-    | .ok ((.reached t, fuel), s) => match g.bounds n gs 60 (List.range n) fuel t ⟨[], facts, false⟩ s with
-      | .ok (_, s) | .error (_, s) => s
+    | .ok ((.reached t, fuel), s) => match (t.corner n).bind (tryPoint n gs) with
+      | some _ => s
+      | none => match g.bounds n gs 60 (List.range n) fuel t ⟨[], facts, false⟩ s with
+        | .ok (_, s) | .error (_, s) => s
     | .ok (_, s) | .error (_, s) => s
   run.reverse
 
 def report (name : String) : Op → IO Unit
-  | .ratio .. => return
-  | op@(.pivot t p q) => IO.println ("\t".intercalate (name :: [Tab.size t, len t.den, longest op.touched, Tab.size (t.pivot p q), op.need].map toString))
+  | op@(.ratio t _) => IO.println ("\t".intercalate (name :: "ratio" :: [Tab.size t, longest op.touched, op.need].map toString))
+  | op@(.pivot t p q) => IO.println ("\t".intercalate (name :: "pivot" :: [Tab.size t, len t.den, longest op.touched, Tab.size (t.pivot p q), op.need].map toString))
 
 end M110Measure
 
