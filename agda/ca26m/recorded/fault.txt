@@ -1,0 +1,5 @@
+nothing is changed but that the proofs are gone: 0 requests differ
+the rest of a recursion may read shared keys: 4 requests differ, first 'van 1 0 1' prints '1 0 0 0\n'; expected '0 0 1 0\n'
+a number is called flat with choices under a constructor: 4 requests differ, first 'vhn 1 0 1' prints '1 0 0 0\n'; expected '0 0 1 0\n'
+no difference is made whether the first field draws on its own: 4 requests differ, first 'vtn 1 0 1' prints '1 0 0 0\n'; expected '0 1 0 0\n'
+every variable leads itself, flat or not: 13 requests differ, first 'vcn 1 0 2' prints '2 0 0 0\n'; expected '1 0 1 0\n'

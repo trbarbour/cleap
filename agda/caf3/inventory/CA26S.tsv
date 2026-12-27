@@ -1,0 +1,12 @@
+# Step CA26S. ../gate.py explains the kinds.
+driver	ca26s/Main.agda	--cubical-compatible	prints what CA26S.Program says of each line, for the comparison, the counts and the times
+library	ca26s/ca26s.agda-lib	name: cleap-agda-ca26s; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26S/Line.agda	--safe --cubical-compatible
+core-root	clients/CA26S/Points.agda	--safe --cubical-compatible
+support-root	clients/CA26S/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA26S/Right.agda	--safe --cubical-compatible
+core-root	clients/CA26S/Updates.agda	--safe --cubical-compatible
+core-root	clients/CA26S/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA26S/AlwaysBehind.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26S/LinearEnds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

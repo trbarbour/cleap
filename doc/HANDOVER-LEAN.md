@@ -43,6 +43,10 @@ Historical snapshot. The checkpoint after #976 supersedes this section.
 - **Proofs.** Separate stored-table bounds from intermediate widths. Prefer M53 as a fresh comparison for streams. Preserve original refusal diagnostics before compaction. Generated counting still needs agreement and a correct world.
 - **Orders.** On main, seven-field fixed orders need 6,396–6,440 tests. Target 6,398–6,438 after the pending proofs are joined. REP74 needs the exact REP62 completeness premise. The [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) concerns the next size and is unproved. Keep REP75's tree feedback separate from agreement-only testing. REP80's nine probes require a condition.
 
+## First user session
+
+[Getting started](GETTING-STARTED.md) · [Tutorial](TUTORIAL.md) · [Assessment and outlook](LEAN-OUTLOOK.md). Keep the M2 and M9 exercises aligned with the commands and their expected messages. For a first external pilot, measure what a user must change outside a small scheduling problem. This suggestion leaves current assignments and adoption decisions in place.
+
 ## Standing review instructions
 
 Use this page to resume independent review of CLeaP in `trbarbour/cleap`. **Update it in every Lean review PR**, even if no new tasks are assigned. Keep the standing guidance short and replace the checkpoint as work advances. The linked reviews preserve the history.

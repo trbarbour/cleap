@@ -29,6 +29,9 @@ CA28A–N and CAF15 can start independently on #1021. CA28O–T wait for
 their named landings. Preserve earlier owners and recheck CA26R and T.
 Claude chooses concurrency. Stagger full checks and reserve exclusive timing slots across streams.
 
+Reserve one Claude thread for [Agda usability and documentation](doc/TASK-AGDA-CAU1.md).
+Keep it assigned across CA rounds. Check the current owner before dispatch.
+
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
 Keep experimental toolchains out of the production build. Tim decides changes

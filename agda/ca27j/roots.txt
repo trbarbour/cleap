@@ -1,0 +1,7 @@
+clients/CA27J/Words.agda
+clients/CA27J/Fresh.agda
+clients/CA27J/Held.agda
+clients/CA27J/Pages.agda
+clients/CA27J/Earliest.agda
+clients/CA27J/Needed.agda
+clients/CA27J/Controls.agda

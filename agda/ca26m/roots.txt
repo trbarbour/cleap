@@ -1,0 +1,6 @@
+clients/CA26M/Certified.agda
+clients/CA26M/Controls.agda
+clients/CA26M/Count.agda
+clients/CA26M/Forecast.agda
+clients/CA26M/Order.agda
+clients/CA26M/Programs.agda
