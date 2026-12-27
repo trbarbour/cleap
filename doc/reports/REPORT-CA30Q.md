@@ -84,7 +84,7 @@ Medians in ms of seven interleaved rounds after a warm-up, each request a proces
 
 - **Without a named path the indexed client is nowhere faster than CA29Q's,** beyond the spread of the samples.
 - **A named path saves most where it fits:** 15 ms for 235. The caller must know at which key the path has to say no.
-- **The second search is the cost for a dependent draw without answers.** The first reply takes 1 to 5 ms beyond the start, and the search after it up to 245.
+- **The second search is the cost for a dependent draw without answers.** The first reply takes 1 to 6 ms beyond the start, and the search after it up to 245.
 - **In three lines pruning is slower than the plain search,** also where nothing is unknown: both of `weighed`, and `bundle` with many answers. That is the pruned search itself. No certificate or witness changes it.
 
 **Memory:** the indexed client keeps 15.4 MB live for `computed, up to 120`, where the others keep 0.57 and the search 0.27. In all other lines all clients are below 2 MB. For the page: 3.0, 2.6, 15.5 and 1.1.
