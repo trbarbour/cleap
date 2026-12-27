@@ -1,0 +1,18 @@
+compared: 59528 requests: 10000 lines, each prepared, by the rule, by halving, by the list, and its end, and 9500 searches
+  the lines: both worths 1 to 5, both bounds 0 to 4, targets 0 to 15, and every k up to more than there can be
+  4098 of them have solutions, 4865 together; in 298 two of them come at the same fuel, and in 2153 the last one comes before the search ends
+  the searches: 1375 lines at every fuel up to one more than both bounds, and the first fuel with k answers agrees for every k
+  a simpler rule, the price of the k-th solution in the order of the search: too little 244 times, too much 244 times, of 4865
+  a simpler rule, the least price, and one more unit for each further solution: too little 108 times, too much 403 times, of 4865
+  a simpler rule, for equal worths, too, the prices from the cheaper end on: too little 68 times, too much 68 times, of 4865
+entered: tests for the step / tests for the first solution / steps along the list / points / prices / counts
+request | fuels asked for | entered
+the rule, 2 and 3, 1001 solutions | 1 | 2 / 1 / 0 / 1 / 1 / 0
+halving, 2 and 3, 1001 solutions | 1 | 2 / 1 / 0 / 26 / 26 / 13
+by the list, 2 and 3, 1001 solutions | 1 | 2 / 1 / 1002 / 1 / 1 / 0
+the rule, 2 and 3, 1001 solutions | 100 | 2 / 1 / 0 / 100 / 100 / 0
+halving, 2 and 3, 1001 solutions | 100 | 2 / 1 / 0 / 2478 / 2478 / 1239
+by the list, 2 and 3, 1001 solutions | 100 | 2 / 1 / 1002 / 100 / 100 / 0
+the rule, 1000 and 1001, 101 solutions | 1 | 1000 / 1 / 0 / 1 / 1 / 0
+the rule, 1000 and 1001, 101 solutions | 50 | 1000 / 1 / 0 / 50 / 50 / 0
+the rule, 1 and 1, 1000001 solutions | 1 | 0 / 1 / 0 / 1 / 1 / 0
