@@ -1,0 +1,13 @@
+# Step CA25E. ../gate.py explains the kinds.
+driver	ca25e/Main.agda	--cubical-compatible	CA25E.Program as a program; what ca25e/run.py compares, counts and times
+library	ca25e/ca25e.agda-lib	name: cleap-agda-ca25e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25E/Against.agda	--safe --cubical-compatible
+core-root	clients/CA25E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25E/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA25E/Prefixes.agda	--safe --cubical-compatible
+core-root	clients/CA25E/Trees.agda	--safe --cubical-compatible
+support-root	clients/CA25E/Program.agda	--safe --cubical-compatible	reads requests and prints the bounds, the status and the feasible prefixes; what ca25e/run.py compares, counts and times when compiled
+refused	test/refused/CA25E/OutsideForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25E/PrefixesUntested.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25E/SplitUnrequested.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25E/StoppedSplitCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

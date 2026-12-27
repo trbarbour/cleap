@@ -2,7 +2,7 @@
 
 26 December 2026 · [Inspected main at #920](https://github.com/trbarbour/cleap/tree/aa683e364f5bcb4fb99c9f21cb377e7c0590e88b) · [Assignments](TASK-LEAN-AFTER-928.md) · [Handover](HANDOVER-LEAN.md)
 
-**Bring the two M103 timing exceptions to Tim before landing.** Keep M84's optimisation for compiled experiments. The integrated M102 result gives no reason to change the command. On observer families, prioritise joining the lower-bound proofs and check the [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) independently.
+**Decision after review.** [Tim accepted both M103 timing exceptions and the M102 recommendations](DECISION-M103.md). This resolves the timing question below. Keep M84's optimisation for compiled experiments. The integrated M102 result gives no reason to change the command. On observer families, prioritise joining the lower-bound proofs and check the [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) independently.
 
 ## Follow-up through #974
 

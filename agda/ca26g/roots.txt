@@ -1,0 +1,3 @@
+clients/CA26G/Update.agda
+clients/CA26G/Exact.agda
+clients/CA26G/Controls.agda

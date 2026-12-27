@@ -2,10 +2,10 @@
 # After a green build and before its store is saved or published: prune the store to that build's live set. The one place
 # where ci.yml's build job and the early builds (shadow.yml) choose where the live set comes from (step I38, stage 2):
 #
-#   recording  from the list that `lake build -o LIST` wrote: today's way, and the default of both workflows;
-#   traces     from Lake's trace files (scripts/lake_live.py), after a build without -o. Then a fresh checkout with an empty
-#              build directory, this store alone and no network must find every default target up to date, or the script
-#              fails: a trace that is missing with its outputs can't be seen in the build directory.
+#   recording  from the list that `lake build -o LIST` wrote: the way before step I38, in manual runs;
+#   traces     from Lake's trace files (scripts/lake_live.py), after a build without -o: the default. Then a fresh
+#              checkout with an empty build directory, this store alone and no network must find every default target up
+#              to date, or the script fails: a trace that is missing with its outputs can't be seen in the build directory.
 #
 # Usage, in the checkout that was built:  scripts/prune-store.sh recording STORE LIST
 #                                         scripts/prune-store.sh traces    STORE TOKEN     (TOKEN: lake_live.py begin)

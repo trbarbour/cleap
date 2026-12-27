@@ -1,4 +1,5 @@
 import Cleap.Bridge.M74Inputs
+import Cleap.Bridge.NegSettled
 
 /-!
 # Cleap.Bridge.M91Read: where a found point reads the public inputs (step M91, a study)
@@ -10,7 +11,7 @@ input is total, and the rules still count each input's successors. **No rule, ta
 * `leastFrom`, `found?`: the first search of the command for any result, with its two readings as arguments: one for the search and one for the check. `leastOf_eq`: the command's.
 * `found_same`: any two readings of one environment find the same point and the same result. `found_command`, `found_derives`: that is the command's own witness, and a result of the term.
 * `total_of`: numbers for all inputs show that the input is total, without a look at the values.
-* `settled_eq`: with that evidence the reply can be evaluated without the test, which is the only part that reads an input that no guard reads.
+* `NegSettled.settled_eq` (step M103): with that evidence the reply can be evaluated without the test, which is the only part that reads an input that no guard reads.
 * `ofEnv`, `push`: an input that isn't written as a number is counted as before, also beside others that are. `agree`, `claim?`: a reading from elsewhere is counted too, and refused if it is wrong.
 -/
 
@@ -108,32 +109,9 @@ theorem found_derives {pub : Nat → Int} (h : Reads ρ ns) {f : Found} (hf : fo
 
 end Point
 
-/-! ## The reply at an input that is known to be total -/
-
-section Settled
-
-open Cleap.Bridge.NegTable (NegQuery Inp RunReport AnswerG replyG)
-open KicsLean (Valuation Program)
-
-variable {Γ : Ctx} {a : Ty} {q : NegQuery Γ a} {input : Inp Γ} {E : Valuation → Type} {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-  [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β] {P : Program α}
-
-/-- The reply without the test: its payload at the canonical valuation. -/
-def settled (hu : Inp.Total input) (f : ∀ ρ, q.env 0 ρ = Inp.env input → E ρ) (rep : RunReport q.S P) : AnswerG q input E β rep where
-  cuts := rep.cuts β
-  cuts_eq := rfl
-  outcome := .at (q.canon input) (q.canon_dom input) (q.canon_env hu) (f _ (q.canon_env hu))
-
-/-- **It is the reply.** So a command that knows the input to be total can evaluate this one, and confirm the same claim about the user's own answer. -/
-theorem settled_eq (hu : Inp.Total input) (f : ∀ ρ, q.env 0 ρ = Inp.env input → E ρ) (rep : RunReport q.S P) :
-    replyG (β := β) q input E f rep = settled hu f rep := by
-  unfold replyG settled
-  rw [dite_eq_left hu]
-
-/-- The evidence for an input whose numbers are known. -/
-theorem total_input {ns : Nums Γ} (h : Reads (Inp.env input) ns) (hn : numbers ns = true) : Inp.Total input := (Inp.total_iff input).mpr (total_of h hn)
-
-end Settled
+/-- **The evidence that `NegSettled.settled` needs**, for an input whose numbers are known. -/
+theorem total_input {Γ : Ctx} {input : Cleap.Bridge.NegTable.Inp Γ} {ns : Nums Γ} (h : Reads (Cleap.Bridge.NegTable.Inp.env input) ns) (hn : numbers ns = true) : Cleap.Bridge.NegTable.Inp.Total input :=
+  (Cleap.Bridge.NegTable.Inp.total_iff input).mpr (total_of h hn)
 
 /-! ## Inputs that aren't written as numbers -/
 

@@ -1,0 +1,29 @@
+Bridge.A4Tests.cs(1) any
+Bridge.A5Tests.cutLess(0) any
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)
+Bridge.M11Client.odd() any
+Bridge.M11Client.three(100, 33) any
+Bridge.M11Client.three(4, 1) any
+Bridge.M12Client.gap() any
+Bridge.M13Client.halves() any
+Bridge.M13Client.pinned() 1
+Bridge.M13Client.round3() any
+Bridge.M15Client.chased() 1
+Bridge.M15Client.pinnedBy(1) 1
+Bridge.M15Client.pinnedOff() 1
+Bridge.M15Client.pinnedSum() 1
+Bridge.M16Client.rounded() any
+Bridge.M21Client.priced(2, 3) 3
+Bridge.M25Client.halves(7) 0
+Bridge.M4Tests.maxLo(2, 4) 1
+Bridge.M6Tests.twiceOnce(2) 5
+Bridge.M8Client.shared(100, 10) any
+Bridge.M8Client.sidesBare(3, 2) any
+Bridge.M9Client.nested(13, 12) any
+Bridge.M9Client.part(100, 10, 10) any
+Bridge.M9Client.part(1000, 499, 499) any
+Bridge.M9Client.part(64, 1, 1) any
+Bridge.M9Client.under(100, 200) 49
+Bridge.R1Tests.qt6((0, 7)) (0, 7)
+Bridge.R1Tests.qt7((2, 7)) (2, 8)
+Bridge.R4Tests.twoPub(1, 3) 2

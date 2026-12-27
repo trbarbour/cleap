@@ -1,0 +1,3 @@
+# Step REP84 (doc/TASK-LEAN-AFTER-928.md): two tails too many, on some of the fields.
+Cleap/Bridge/REP84Faces.lean
+Cleap/Tests/REP84Supports.lean
