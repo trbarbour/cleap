@@ -86,7 +86,7 @@ What the author has to supply:
 | Part | Lines | What it takes |
 | --- | ---: | --- |
 | The problem, its generated programs and six checks | 46 | Eight imports; one call written by hand on lifted numbers |
-| A certificate that links the search to its source, at any lengths and fuel | 64 | `derive` for the query, and the coins' proofs for `minus` and `settled` |
+| A certificate that links the search to its source, at any lengths and fuel | 49 | `derive` for the query, the coins' proofs for `minus` and `settled`, and `Link.Spine` for the call |
 | The offer to prune the search (CA19F) | 18 | One generated declaration; the offer is accepted |
 
 The first part is step 6 of the guide, with four of the checks. Its commands were run as printed from fresh copies of the guide's source and of `main`: accepted, refused after the deliberate mistake, and accepted again. The other two parts were tried and aren't in the repository.
@@ -95,7 +95,7 @@ The first part is step 6 of the guide, with four of the checks. Its commands wer
 
 **Not done:** a general theorem about the answers, as `Exact.agda` has for the coins.
 
-**Friction.** The rule for a call with three numbers is private in `CA11H/Linked.agda`, so 20 lines of it had to be copied for the certificate. Sharing it would be a new shared interface. That is for its owner and Tim to decide, and nothing here depends on it.
+**Correction, 27 December.** This report first said that the rule for a call with three numbers is private in `CA11H/Linked.agda`, and that sharing it would need a new interface. That was wrong. `Link.Spine.call-of` has covered calls with any number of arguments since 24 December. The work on CA29A found this ([PR 1157](https://github.com/trbarbour/cleap/pull/1157)). With it Agda accepts the same certificate in 49 lines, 15 fewer, and with nothing copied from `Linked`. With the first two numbers exchanged in the proof, Agda refuses it. The guide never contained the copied lines.
 
 ## 6. Stopping a search and going on
 
