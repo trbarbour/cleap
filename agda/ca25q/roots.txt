@@ -1,0 +1,4 @@
+clients/CA25Q/Compressed.agda
+clients/CA25Q/Forms.agda
+clients/CA25Q/Doubled.agda
+clients/CA25Q/Controls.agda
