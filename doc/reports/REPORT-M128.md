@@ -90,17 +90,17 @@ The run also fails if the adapter throws where it should answer. Until Codex's r
 
 The adapter's answers in the later runs: 15 accepted, 71 rejected, 12 stopped at the depth, 14 at the heartbeats. **For 26 of 97 failed checks the command's `catch` couldn't know that nothing was decided.**
 
-Time of the check, compiled, the adapter against `checked`, from the two later runs:
+Time of the check, the adapter against `checked`. The machine was started again between the two groups of runs, and the same script gives other numbers since:
 
-| Checks that take | Number | Ratio at the median | Difference at the median | Worst difference |
-| --- | --: | --: | --: | --: |
-| all | 112 | 1.03 to 1.04 | +0.06 to +0.12 ms | +29 ms (and −42 ms) |
-| less than 2 ms | 69 or 70 | **1.10 to 1.17** | +0.08 to +0.14 ms | +1.0 ms |
-| 2 to 50 ms | 12 or 13 | 1.00 | +0.02 to +0.03 ms | +1.1 ms |
-| 50 ms or more | 30 | 0.99 | −1.2 to −1.4 ms | +29 ms |
+| Checks that take | Number | Before (3 runs): ratio, difference at the median | After (6 runs): ratio, difference at the median |
+| --- | --: | --: | --: |
+| all | 112 | 1.02 to 1.04, +0.04 to +0.12 ms | **1.19 to 1.34, +0.36 to +0.49 ms** |
+| less than 2 ms | 68 to 70 | 1.08 to 1.17, +0.06 to +0.14 ms | **1.32 to 1.51, +0.34 to +0.47 ms** |
+| 2 to 50 ms | 12 to 14 | 0.97 to 1.00 | 0.97 to 1.08 |
+| 50 ms or more | 30 | 0.99 to 1.00 | 0.99 to 1.03 |
 
-The whole sum is 1% smaller. Short checks pay about a tenth of a millisecond, probably for the change of thread. By the protocol's measure (5% at the median) that is no loss over all, but for short checks alone it is one. The first version, without the task, was at 0.87 at the median, and wrong. The time of the whole
-command isn't measured, because no command uses the adapter.
+**By the protocol's measure, 5% at the median, this is a loss**: a fixed 0.1 to 0.5 ms for each check, probably for the change of thread. The sum of all checks is between 2% smaller and 4% larger. The first version, without the task, was at 0.87 at the median, and wrong. The time of the whole command isn't
+measured here, because no command uses the adapter. The largest single difference was 190 ms, in a check of several hundred.
 
 ## 6. What this suggests
 
