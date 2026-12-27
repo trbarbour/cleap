@@ -1,0 +1,3 @@
+# Step REP79 (doc/TASK-LEAN-AFTER-867.md): one new tail for three.
+Cleap/Bridge/REP79Local.lean
+Cleap/Tests/REP79Best.lean

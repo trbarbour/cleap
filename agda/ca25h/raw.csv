@@ -1,0 +1,78 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,7.869,7.588
+1,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,11.191,9.080
+1,"64 keys, 64 rows, all halted, no step",u,1,7.289,4.591
+1,"64 keys, 64 rows, all halted, no step",r,1,6.346,4.573
+1,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,76.640,74.310
+1,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2292.091,137.570
+1,start and stop,-,0,0.810,0.073
+1,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,14.959,35.694
+1,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,64.420,49.124
+1,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,8.592,23.468
+1,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,34.094,34.386
+2,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2310.309,137.570
+2,start and stop,-,0,0.904,0.073
+2,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,19.752,35.694
+2,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,43.748,49.124
+2,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,9.641,23.468
+2,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,28.620,34.386
+2,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,9.348,7.588
+2,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,11.002,9.080
+2,"64 keys, 64 rows, all halted, no step",u,1,5.987,4.591
+2,"64 keys, 64 rows, all halted, no step",r,1,6.624,4.573
+2,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,75.412,74.310
+3,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,29.351,34.386
+3,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,9.949,7.588
+3,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,10.610,9.080
+3,"64 keys, 64 rows, all halted, no step",u,1,6.471,4.591
+3,"64 keys, 64 rows, all halted, no step",r,1,6.073,4.573
+3,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,75.737,74.310
+3,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2241.838,137.570
+3,start and stop,-,0,0.702,0.073
+3,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,15.266,35.694
+3,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,39.301,49.124
+3,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,10.534,23.468
+4,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,82.825,74.310
+4,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2271.698,137.570
+4,start and stop,-,0,0.794,0.073
+4,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,15.084,35.694
+4,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,39.591,49.124
+4,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,13.023,23.468
+4,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,30.057,34.386
+4,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,8.628,7.588
+4,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,10.730,9.080
+4,"64 keys, 64 rows, all halted, no step",u,1,6.206,4.591
+4,"64 keys, 64 rows, all halted, no step",r,1,7.615,4.573
+5,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,9.405,23.468
+5,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,30.487,34.386
+5,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,7.420,7.588
+5,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,9.931,9.080
+5,"64 keys, 64 rows, all halted, no step",u,1,6.469,4.591
+5,"64 keys, 64 rows, all halted, no step",r,1,5.781,4.573
+5,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,76.962,74.310
+5,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2389.539,137.570
+5,start and stop,-,0,0.718,0.073
+5,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,16.348,35.694
+5,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,44.743,49.124
+6,"64 keys, 64 rows, all halted, no step",r,1,6.662,4.573
+6,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,101.842,74.310
+6,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2261.406,137.570
+6,start and stop,-,0,0.674,0.073
+6,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,18.994,35.694
+6,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,40.512,49.124
+6,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,13.133,23.468
+6,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,30.153,34.386
+6,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,6.729,7.588
+6,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,12.536,9.080
+6,"64 keys, 64 rows, all halted, no step",u,1,6.564,4.591
+7,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",r,1,38.628,49.124
+7,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",u,1,8.658,23.468
+7,"64 keys, 64 rows, all finished, 1 to 16 units in 15 steps",r,1,36.103,34.386
+7,"64 keys, 64 rows, all halted, 15 units and then 1",u,1,10.214,7.588
+7,"64 keys, 64 rows, all halted, 15 units and then 1",r,1,10.929,9.080
+7,"64 keys, 64 rows, all halted, no step",u,1,6.098,4.591
+7,"64 keys, 64 rows, all halted, no step",r,1,6.265,4.573
+7,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",u,1,78.340,74.310
+7,"256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps",r,1,2484.645,137.570
+7,start and stop,-,0,0.611,0.073
+7,"64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps",u,1,15.409,35.694

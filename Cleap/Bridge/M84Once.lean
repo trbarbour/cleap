@@ -207,8 +207,15 @@ def refuteOnce (n : Nat) (gs : List Con) : Option (List Step) := if shares gs th
 
 theorem refute_tree (n : Nat) (gs : List Con) : refute? n gs = if shares gs then tree (searchFrom n gs) else none := by
   unfold refute?
-  generalize searchFrom n gs = r
-  obtain _ | (_ | ⟨_ | _ | _, _⟩) | _ := r <;> rfl
+  refine congrArg (fun t => if shares gs then t else none) ?_
+  cases hs : search gs points [List.replicate n 0] with
+  | refuted ss =>
+    rw [show searchFrom n gs = .refuted ss from searchLast_refuted.mpr hs]
+    obtain _ | ⟨_ | _ | _, _⟩ := ss <;> rfl
+  | _ =>
+    cases hl : searchFrom n gs with
+    | refuted ss => rw [searchLast_refuted.mp hl] at hs; cases hs
+    | _ => rfl
 
 theorem settled_exact (n : Nat) (gs : List Con) : settled n gs = if shares gs then exact n (searchFrom n gs) else true := by
   unfold settled

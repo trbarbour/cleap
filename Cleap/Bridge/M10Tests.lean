@@ -146,8 +146,11 @@ certificate exists. -/
 theorem t5_open {n : Nat} {gs : List Con} {w : Open} {l : Nat} (h : searchFrom n gs = .undecided w l)
     (hs : shares gs = true) : refute? n gs = none ∧ settled n gs = false := by
   unfold refute? settled
-  rw [h, hs]
-  exact ⟨rfl, rfl⟩
+  rw [h, hs, ite_eq_left rfl]
+  refine ⟨?_, rfl⟩
+  split
+  · rename_i hq; cases h.symm.trans (searchLast_refuted.mpr hq)
+  · rfl
 
 /-- What a reply about any result, and one about a value, says of the rules: whether it is a "no". -/
 def isNo {C R V : Type} : AnyStatus C R V → Bool

@@ -1,0 +1,4 @@
+clients/CA25J/Frugal.agda
+clients/CA25J/Right.agda
+clients/CA25J/Wrong.agda
+clients/CA25J/Controls.agda
