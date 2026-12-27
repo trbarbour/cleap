@@ -1,0 +1,4 @@
+clients/CA30S/Joined.agda
+clients/CA30S/Compared.agda
+clients/CA30S/Right.agda
+clients/CA30S/Controls.agda

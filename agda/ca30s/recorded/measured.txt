@@ -1,0 +1,26 @@
+the start of a process takes 4 ms (3 to 6)
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | one open, and 1,000 pages of 1 | CA30M, scans | 42 (41 to 43) | 109.5 | 0.29 | 10112
+lists | one open, and 1,000 pages of 1 | CA30L, keeps the old search | 41 (40 to 44) | 108.8 | 0.29 | 10112
+lists | one open, and 1,000 pages of 1 | both | 55 (54 to 88) | 153.1 | 0.29 | 10112
+lists | 100 open, and 1,000 pages of 1 | CA30M, scans | 3155 (3131 to 3187) | 11010.3 | 5.31 | 11114
+lists | 100 open, and 1,000 pages of 1 | CA30L, keeps the old search | 97 (96 to 114) | 240.1 | 5.31 | 11114
+lists | 100 open, and 1,000 pages of 1 | both | 113 (111 to 140) | 293.2 | 5.31 | 11114
+lists | a page of 50,000 that isn't sent, and the end | CA30M, scans | 1008 (997 to 1014) | 1557.0 | 0.48 | 74
+lists | a page of 50,000 that isn't sent, and the end | CA30L, keeps the old search | 991 (976 to 1019) | 979.2 | 112.91 | 74
+lists | a page of 50,000 that isn't sent, and the end | both | 1008 (996 to 1017) | 1557.0 | 0.48 | 74
+lists | 100 open, a page of 50,000, and 1,000 of 1 | CA30M, scans | 3526 (3513 to 3551) | 11521.5 | 5.66 | 11170
+lists | 100 open, a page of 50,000, and 1,000 of 1 | CA30L, keeps the old search | 752 (746 to 865) | 766.3 | 152.62 | 11170
+lists | 100 open, a page of 50,000, and 1,000 of 1 | both | 492 (489 to 503) | 819.4 | 5.66 | 11170
+compressed | one open, and 1,000 pages of 1 | CA30M, scans | 45 (41 to 59) | 109.8 | 0.29 | 10112
+compressed | one open, and 1,000 pages of 1 | CA30L, keeps the old search | 43 (40 to 46) | 109.1 | 0.30 | 10112
+compressed | one open, and 1,000 pages of 1 | both | 55 (53 to 57) | 153.4 | 0.29 | 10112
+compressed | 100 open, and 1,000 pages of 1 | CA30M, scans | 3149 (3138 to 3176) | 11012.6 | 5.52 | 11114
+compressed | 100 open, and 1,000 pages of 1 | CA30L, keeps the old search | 99 (96 to 106) | 242.3 | 5.52 | 11114
+compressed | 100 open, and 1,000 pages of 1 | both | 112 (110 to 117) | 295.5 | 5.52 | 11114
+compressed | a page of 50,000 that isn't sent, and the end | CA30M, scans | 538 (535 to 559) | 1660.2 | 0.74 | 74
+compressed | a page of 50,000 that isn't sent, and the end | CA30L, keeps the old search | 673 (640 to 692) | 1048.1 | 113.82 | 74
+compressed | a page of 50,000 that isn't sent, and the end | both | 539 (529 to 542) | 1660.3 | 0.75 | 74
+compressed | 100 open, a page of 50,000, and 1,000 of 1 | CA30M, scans | 3425 (3417 to 3553) | 11553.3 | 6.10 | 11170
+compressed | 100 open, a page of 50,000, and 1,000 of 1 | CA30L, keeps the old search | 633 (616 to 641) | 798.1 | 155.39 | 11170
+compressed | 100 open, a page of 50,000, and 1,000 of 1 | both | 405 (390 to 502) | 851.2 | 6.09 | 11170
