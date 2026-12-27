@@ -1,0 +1,83 @@
+cases, milliseconds at the median (longest): test as it is, new test; rows as they are, new rows; both together as it is, new, from the term read once
+  unread 3                             asked    asked             16.2 (18.2)      15.9 (17.2)   same            14.9 (15.8)      14.7 (16.0)          28.8 (37.8)      28.6 (30.9)        4.9 (5.9) 
+  unread 300                           asked    asked             61.9 (62.3)      16.5 (17.5)   same            14.1 (15.9)      14.0 (16.0)          74.7 (78.1)      30.6 (49.1)        4.7 (5.3) 
+  unread 3000                          asked    asked           391.1 (459.7)      15.5 (17.2)   same            14.4 (16.6)      13.3 (15.1)        417.6 (473.6)      24.7 (29.3)        4.8 (5.6) 
+  unread 10^30                         stopped  asked         2582.8 (2942.6)      16.9 (20.1)   same            14.8 (17.8)      15.2 (17.7)      2618.0 (2960.4)      31.6 (32.3)        6.1 (7.0) 
+  read 300                             asked    asked             66.0 (67.1)      16.9 (19.1)   same            81.0 (81.9)      16.4 (16.9)        128.0 (131.2)      33.1 (35.7)        5.4 (5.7) 
+  read 3000                            asked    asked           314.1 (507.2)      13.3 (21.0)   same          467.3 (709.2)      11.9 (16.8)       752.1 (1078.3)      24.4 (34.2)        3.6 (5.5) 
+  read 10^30                           stopped  asked         2023.7 (2469.3)      13.8 (19.4)   stopped       675.2 (773.5)      14.2 (15.7)      2362.5 (2579.8)      25.8 (29.5)        5.1 (6.8) 
+  unread, 300 successors               asked    asked             55.3 (61.1)      57.0 (58.2)   same            14.8 (17.0)      13.8 (14.9)          68.8 (71.9)      71.7 (72.3)      59.7 (71.8) 
+  unread, 3000 successors              asked    asked           346.9 (413.2)    326.2 (389.9)   same            12.9 (15.7)      11.7 (17.0)        375.4 (485.1)    343.1 (404.9)    433.0 (559.4) 
+  read, 300 successors                 asked    asked             63.7 (65.1)      67.6 (70.7)   same           77.7 (108.8)     78.4 (120.1)        128.5 (166.3)    131.7 (172.2)      69.5 (71.0) 
+  read, 3000 successors                asked    asked           457.1 (499.2)    457.8 (511.2)   same          591.0 (634.0)    589.5 (691.0)       930.1 (1026.2)    849.6 (1072.8)    584.4 (668.3) 
+  pair (3, unknown)                    refused  undefined           1.9 (2.0)        8.6 (9.0)   -                 0.0 (0.0)        0.0 (0.0)            1.9 (2.0)        8.6 (9.0)        4.0 (5.6) 
+  pair (10^30, unknown)                stopped  undefined     2205.4 (2985.5)      10.7 (15.2)   -                 0.0 (0.0)        0.0 (0.0)      2205.4 (2985.5)      10.7 (15.2)        5.6 (7.3) 
+  pair (10^30, succ unknown)           stopped  undefined     2386.9 (2405.8)      12.4 (15.5)   -                 0.0 (0.0)        0.0 (0.0)      2386.9 (2405.8)      12.4 (15.5)       6.4 (10.1) 
+  pair (10^30, 10^30)                  stopped  asked         2743.8 (2788.7)      14.2 (17.7)   same            12.3 (14.9)      11.2 (12.5)      2762.7 (2898.1)      22.2 (22.8)        7.5 (8.8) 
+  an answer supplied, 3                refused  notAlone            0.3 (0.5)        0.0 (0.1)   -                 0.0 (0.0)        0.0 (0.0)            0.3 (0.5)        0.0 (0.1)        0.1 (0.2) 
+  an answer supplied, 10^30            refused  notAlone            0.3 (0.5)        0.0 (0.1)   -                 0.0 (0.0)        0.0 (0.0)            0.3 (0.5)        0.0 (0.1)        0.1 (0.4) 
+  a choice, 3                          refused  term               9.6 (12.5)        6.4 (7.6)   -                 0.0 (0.0)        0.0 (0.0)           9.6 (12.5)        6.4 (7.6)        0.7 (1.6) 
+  a choice, 3000                       refused  term            400.0 (481.3)        5.3 (7.2)   -                 0.0 (0.0)        0.0 (0.0)        400.0 (481.3)        5.3 (7.2)        0.8 (1.2) 
+  a choice, 10^30                      stopped  term          2995.1 (3452.2)        8.2 (9.5)   -                 0.0 (0.0)        0.0 (0.0)      2995.1 (3452.2)        8.2 (9.5)        1.1 (3.3) 
+  held out: value 10^30, read 10^30    stopped  asked         2565.9 (3158.9)      16.9 (24.2)   stopped       821.1 (920.7)      23.2 (25.4)      2615.3 (3067.4)      30.4 (43.0)       6.7 (10.7) 
+  held out: value 3000, read 3         asked    asked           566.7 (567.5)      14.8 (16.0)   same          598.4 (632.4)      21.6 (22.0)        594.1 (603.5)      27.6 (28.9)        4.3 (5.3) 
+  held out: succ 10^1000, both         stopped  asked         2602.6 (2849.5)      18.2 (20.4)   stopped       747.6 (900.5)      50.1 (55.0)      2358.7 (2996.1)      59.7 (71.4)      39.4 (45.9) 
+  held out: 25 above 10^30, unread     stopped  stopped       2024.2 (3302.4)   2088.1 (3483.2)   -                 0.0 (0.0)        0.0 (0.0)      2024.2 (3302.4)   2088.1 (3483.2)    580.0 (629.4) stopped
+  held out, third way: 10^30, both     stopped  asked         2817.5 (2881.1)      19.1 (19.2)   stopped       828.2 (868.6)      16.8 (17.4)      2526.4 (2959.7)      27.2 (38.1)        6.0 (6.7) 
+  held out, third way: 3000, a choice last refused  term            338.3 (381.7)        7.4 (9.8)   -                 0.0 (0.0)        0.0 (0.0)        338.3 (381.7)        7.4 (9.8)        1.1 (2.7) 
+
+client requests: 216, 1080 runs
+verdicts, as it is and new: {('asked', 'asked'): 146, ('refused', 'term'): 65, ('refused', 'notAlone'): 3, ('refused', 'undefined'): 2} rows: {'same': 730, '-': 350}
+to take the request apart: median 0.4, 95 in 100 under 0.5, most 0.8 ms
+asked: 146
+  test as it is: median 14.7, 95 in 100 under 25.1, most 118.8 ms
+  new test: median 13.7, 95 in 100 under 17.8, most 21.1 ms
+  rows as they are: median 19.4, 95 in 100 under 33.1, most 156.8 ms
+  new rows: median 18.3, 95 in 100 under 29.0, most 42.9 ms
+  both as they are: median 25.8, 95 in 100 under 55.0, most 240.8 ms
+  both new: median 26.7, 95 in 100 under 39.8, most 49.8 ms
+  from the term read once: median 3.4, 95 in 100 under 4.9, most 8.7 ms
+notAlone: 3
+  test as it is: median 0.2, 95 in 100 under 0.2, most 0.2 ms
+  new test: median 0.1, 95 in 100 under 0.2, most 0.2 ms
+  from the term read once: median 0.1, 95 in 100 under 0.2, most 0.2 ms
+term: 65
+  test as it is: median 18.8, 95 in 100 under 25.7, most 44.1 ms
+  new test: median 15.3, 95 in 100 under 22.0, most 26.3 ms
+  from the term read once: median 1.5, 95 in 100 under 2.8, most 4.3 ms
+undefined: 2
+  test as it is: median 0.6, 95 in 100 under 0.7, most 0.7 ms
+  new test: median 13.1, 95 in 100 under 15.6, most 15.6 ms
+  from the term read once: median 2.7, 95 in 100 under 2.8, most 2.8 ms
+test: slower in 38 of 216; more than 5 ms slower: 2; more than 100 ms slower: 0
+     +15.0 ms       0.6 ->     15.6  Bridge.M1Client.bounded(⊥) 0
+     +10.0 ms       0.7 ->     10.7  Bridge.M1Client.bounded(⊥) any
+      +2.0 ms      10.8 ->     12.8  Bridge.M5Tests.two2(1, 3, 5) any
+      +1.7 ms      14.0 ->     15.7  Bridge.M13Client.round3() any
+     -27.2 ms      45.1 ->     17.9  Bridge.M9Client.under(100, 200) 49
+     -27.3 ms      45.0 ->     17.7  Bridge.M9Client.under(100, 200) 60
+    -104.7 ms     118.8 ->     14.1  Bridge.M9Client.part(1000, 499, 499) any
+rows: slower in 53 of 146; more than 5 ms slower: 1; more than 100 ms slower: 0
+      +5.5 ms      37.3 ->     42.9  Bridge.M9Client.under(5, 9) 2
+      +3.5 ms      23.6 ->     27.0  Bridge.R4Tests.mutLo(1, 3) 1
+      +2.4 ms      19.7 ->     22.1  Bridge.M1Client.bounded(3) 4
+      +2.2 ms      12.7 ->     14.9  Bridge.M11Client.odd() any
+     -27.6 ms      58.7 ->     31.1  Bridge.M9Client.under(100, 200) 60
+     -27.9 ms      45.3 ->     17.4  Bridge.M9Client.part(100, 10, 200) any
+    -140.0 ms     156.8 ->     16.9  Bridge.M9Client.part(1000, 499, 499) any
+both: slower in 101 of 216; more than 5 ms slower: 5; more than 100 ms slower: 0
+     +15.0 ms       0.6 ->     15.6  Bridge.M1Client.bounded(⊥) 0
+     +10.0 ms       0.7 ->     10.7  Bridge.M1Client.bounded(⊥) any
+      +6.9 ms      33.0 ->     39.9  Bridge.M15Client.pinnedBy(2) 1
+      +5.7 ms      21.4 ->     27.2  Bridge.M7Client.together(0) any
+     -42.4 ms      72.1 ->     29.6  Bridge.M9Client.part(100, 200, 10) any
+     -42.4 ms      74.6 ->     32.2  Bridge.M9Client.part(100, 10, 200) any
+    -210.7 ms     240.8 ->     30.1  Bridge.M9Client.part(1000, 499, 499) any
+read once: slower in 3 of 216; more than 5 ms slower: 0; more than 100 ms slower: 0
+      +2.1 ms       0.7 ->      2.8  Bridge.M1Client.bounded(⊥) any
+      +2.1 ms       0.6 ->      2.7  Bridge.M1Client.bounded(⊥) 0
+      +0.0 ms       0.2 ->      0.2  Bridge.M1Client.bounded(2) any
+      -0.0 ms       0.2 ->      0.1  Bridge.R1Tests.qt6((2, 7)) (2, 8)
+     -71.8 ms      76.6 ->      4.8  Bridge.M9Client.under(100, 200) 60
+     -74.6 ms      79.4 ->      4.8  Bridge.M9Client.under(100, 200) 49
+    -236.3 ms     240.8 ->      4.5  Bridge.M9Client.part(1000, 499, 499) any

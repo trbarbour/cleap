@@ -1,0 +1,9 @@
+live MB, sampled by many collections, not timed
+case | certified chain | path tried, always on | evidence alone | settled | CA19F, settled | evidence alone, budget zero | ordinary
+nothing pays, cut | 0.09 | 0.09 | 0.09 | 0.12 | 0.12 | 0.14 | 0.12
+some answers, cut | 0.13 | 0.13 | 0.13 | 0.13 | 0.14 | 0.15 | 0.12
+some answers, ends | 0.13 | 0.13 | 0.13 | 0.13 | 0.14 | 0.17 | 0.13
+cut on the way | 0.26 | 0.26 | 0.26 | 0.26 | 0.28 | 0.17 | 0.13
+long, nothing pays | 0.20 | 0.20 | 0.20 | 0.44 | 0.44 | 0.62 | 0.46
+first draw decided | 0.05 | 0.05 | 0.05 | 0.08 | 0.09 | 0.08 | 0.08
+a dependent draw |  | 0.08 | 0.08 | 0.10 | 0.10 | 0.11 | 0.11

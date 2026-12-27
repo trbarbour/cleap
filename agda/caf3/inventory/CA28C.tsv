@@ -1,0 +1,12 @@
+# Step CA28C. ../gate.py explains the kinds.
+driver	ca28c/Main.agda	--cubical-compatible	CA28C.Program as a program; what ca28c/run.py compares, counts and measures
+library	ca28c/ca28c.agda-lib	name: cleap-agda-ca28c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28C/Draw.agda	--safe --cubical-compatible
+core-root	clients/CA28C/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA28C/Hides.agda	--safe --cubical-compatible
+core-root	clients/CA28C/Price.agda	--safe --cubical-compatible
+support-root	clients/CA28C/Program.agda	--safe --cubical-compatible	answers requests about one draw after some decisions; what ca28c/run.py compares when compiled
+refused	test/refused/CA28C/GoingOnHides.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28C/OpenIsCharged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28C/OtherDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

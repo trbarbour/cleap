@@ -1,0 +1,41 @@
+compared: 7197 families of blocks: the sums, both limits, the exact number from all choices, and from all rows
+families: 7197
+  the upper limit is the number: the blocks of each tuple are connected: 4992
+  the lower limit is the number: no tuple in three blocks: 4391
+  neither is: 1327
+  the lower limit stops at zero, and the number isn't zero: 1520
+  with an empty block beside one that isn't: 3517
+  with a block that has no parent, after the first: 1021
+refused: 9 malformed requests
+what one request does. Asked for: u the upper limit from the forest, l the lower limit from all pairs, e the exact number from all choices, t the
+union from all rows. solves: blocks and joint blocks counted; tell and meet: conditions told to CA13H's store, and its steps along names;
+classes: steps of CA24K's count; look: names looked up in rows
+request | engine | answer | solves | tell | meet | classes | look
+3 blocks in a path | u | 64 | 5 | 28 | 200 | 54 | 0
+3 blocks in a path | l | 64 | 6 | 39 | 282 | 54 | 0
+3 blocks in a path | e | 64 | 7 | 57 | 595 | 54 | 0
+3 blocks in a path | t | 64 | 0 | 0 | 0 | 0 | 5808
+3 blocks with the same image | u | 256 | 5 | 72 | 708 | 117 | 0
+3 blocks with the same image | l | 0 | 6 | 96 | 1008 | 150 | 0
+3 blocks with the same image | e | 256 | 7 | 152 | 2604 | 215 | 0
+6 blocks in a path | u | 112 | 11 | 130 | 1445 | 171 | 0
+6 blocks in a path | l | 112 | 21 | 310 | 3465 | 171 | 0
+6 blocks in a path | e | 112 | 63 | 1766 | 99769 | 171 | 0
+6 blocks in a path | t | 112 | 0 | 0 | 0 | 0 | 83072
+6 blocks with the same image | u | 256 | 11 | 168 | 1716 | 267 | 0
+6 blocks with the same image | l | 0 | 21 | 408 | 4716 | 597 | 0
+6 blocks with the same image | e | 256 | 63 | 5320 | 458052 | 5887 | 0
+10 blocks in a path | u | 176 | 19 | 378 | 6003 | 411 | 0
+10 blocks in a path | l | 176 | 55 | 1362 | 21723 | 411 | 0
+10 blocks in a path | e | 176 | 1023 | 69586 | 31542111 | 411 | 0
+10 blocks with the same image | u | 256 | 19 | 296 | 3060 | 467 | 0
+10 blocks with the same image | l | 0 | 55 | 1160 | 13860 | 1655 | 0
+10 blocks with the same image | e | 256 | 1023 | 464200 | 308985732 | 473407 | 0
+20 blocks in a path | u | 336 | 39 | 1558 | 42598 | 1431 | 0
+20 blocks in a path | l | 336 | 210 | 10222 | 281428 | 1431 | 0
+20 blocks with the same image | u | 256 | 39 | 616 | 6420 | 967 | 0
+20 blocks with the same image | l | 0 | 210 | 4720 | 57720 | 6610 | 0
+40 blocks in a path | u | 656 | 79 | 6318 | 315588 | 5271 | 0
+40 blocks in a path | l | 656 | 820 | 78442 | 3958838 | 5271 | 0
+40 blocks with the same image | u | 256 | 79 | 1256 | 13140 | 1967 | 0
+40 blocks with the same image | l | 0 | 820 | 19040 | 235440 | 26420 | 0

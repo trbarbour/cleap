@@ -11,7 +11,8 @@ doc/reports/REPORT-M128.md. Each feed is checked by the route of `#logic_neg_con
 open Lean Meta Elab Command
 open Cleap.Bridge.M98Client Cleap.Bridge.NegTable Cleap.Bridge.M19Cert
 open Cleap.Bridge.M23Round (Derivation)
-open Cleap.Bridge.M128Typed
+open Cleap.Bridge.M128Typed Cleap.Bridge.M128Verdict
+open Cleap.Bridge.M19Confirm (checked)
 
 namespace Cleap.Bridge.M128Tests
 
@@ -47,7 +48,7 @@ def feed (ans : TermElabM Term) (c : Int) (l : Limits := {}) (stop := false) : C
       if stop then t.set
       then_ r w
     match o with | .ok s => return s | .error e => return s!"throws {← look e}"
-  let old ← ask fun r w => do discard <| l.with_ (M19Confirm.checked r w); return "accepted"
+  let old ← ask fun r w => do discard <| l.with_ (byLean r w); return "accepted"
   let new ← ask fun r w => do (← l.with_ (outcome r w)).text.toString
   logInfo m!"the command's catch: {old}\nthe adapter: {new.takeWhile (· != '\n')}"
 
@@ -106,9 +107,12 @@ the adapter: throws the interruption
 
 /-! ## What the command says to its user
 
-Until step M107A (PR 1050) both requests ended in the same "maximum recursion depth has been reached". The command now reads the reason at every public number that is written out. The adapter above still reads as the command did before. -/
+Until step M107A (PR 1050) both requests ended in the same "maximum recursion depth has been reached". The command now reads the reason at every public number that is written out. Since step M128A it also says when the check stopped. The adapter above still reads the reason as the command did before M107A. -/
 
-/-- error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit -/
+/--
+error: #logic_neg_confirm: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+(kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+-/
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 5001)) runBoxes) by (.guards (lines 3)) as right
 /--

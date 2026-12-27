@@ -1,0 +1,29 @@
+live MB, the most that a collection found
+1,001 rows, target 1,000: CA27L's comparison | 0.11
+1,001 rows, target 1,000: the builtin | 0.09
+1,001 rows, target 1,000: CA28T's two tests | 0.08
+1,001 rows, target 1,000: rows made and counted only | 0.05
+10,001 rows, target 10,000: CA27L's comparison | 0.83
+10,001 rows, target 10,000: the builtin | 0.74
+10,001 rows, target 10,000: CA28T's two tests | 0.72
+10,001 rows, target 10,000: rows made and counted only | 0.55
+100,001 rows, target 100,000: the builtin | 6.03
+100,001 rows, target 100,000: CA28T's two tests | 6.16
+100,001 rows, target 100,000: rows made and counted only | 5.37
+10,001 rows, the last one wrong: CA27L's comparison | 0.83
+10,001 rows, the last one wrong: the builtin | 0.80
+10,001 rows, the last one wrong: CA28T's two tests | 0.77
+10,001 rows, the first one wrong: CA27L's comparison | 0.04
+10,001 rows, the first one wrong: the builtin | 0.05
+10,001 rows, the first one wrong: CA28T's two tests | 0.05
+101 rows, numbers about 1,000: CA27L's comparison | 0.05
+101 rows, numbers about 1,000: the builtin | 0.05
+101 rows, numbers about 1,000: CA28T's two tests | 0.05
+101 rows, numbers about 1,000: rows made and counted only | 0.05
+101 rows, numbers about 1,000,000: CA27L's comparison | 0.04
+101 rows, numbers about 1,000,000: the builtin | 0.05
+101 rows, numbers about 1,000,000: CA28T's two tests | 0.05
+101 rows, numbers about 1,000,000: rows made and counted only | 0.05
+101 rows, numbers about 10^30: the builtin | 0.05
+101 rows, numbers about 10^30: CA28T's two tests | 0.05
+101 rows, numbers about 10^30: rows made and counted only | 0.05

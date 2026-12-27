@@ -1,0 +1,52 @@
+request | places and work | most entries at one time | visits | before the first pair | records made | given up for a place | for work | visits thrown away
+mnns 40 200 1000000000 1000000000 2 | places enough, work enough | 6880 | 15155 | 1310 | 40 | 0 | 0 | 0
+mnns 40 200 6880 15155 2 | places exactly enough, work exactly enough | 6880 | 15155 | 1310 | 40 | 0 | 0 | 0
+mnns 40 200 6879 1000000000 2 | places one too few, work enough | 6879 | 15155 | 1310 | 39 | 1 | 0 | 70
+mnns 40 200 3440 1000000000 2 | places 3440, work enough | 3440 | 10313 | 1310 | 13 | 27 | 0 | 2688
+mnns 40 200 1000000000 15154 2 | places enough, work one too few | 6879 | 15154 | 1310 | 39 | 0 | 1 | 69
+mnns 40 200 1000000000 7577 2 | places enough, work 7577 | 3414 | 7577 | 1310 | 12 | 0 | 1 | 52
+mnns 40 200 1000000000 1515 2 | places enough, work 1515 | 416 | 1515 | 1310 | 1 | 0 | 1 | 205
+mnns 40 200 0 1000000000 2 | places 0, work enough | 0 | 2415 | 699 | 0 | 40 | 0 | 1760
+mnns 40 200 1000000000 0 2 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+mlns 40 200 1000000000 1000000000 2 | places enough, work enough | 861 | 3442 | 3442 | 1 | 0 | 0 | 0
+mlns 40 200 861 3442 2 | places exactly enough, work exactly enough | 861 | 3442 | 3442 | 1 | 0 | 0 | 0
+mlns 40 200 860 1000000000 2 | places one too few, work enough | 860 | 3442 | 3442 | 0 | 1 | 0 | 1721
+mlns 40 200 430 1000000000 2 | places 430, work enough | 430 | 2584 | 2584 | 0 | 1 | 0 | 863
+mlns 40 200 1000000000 3441 2 | places enough, work one too few | 860 | 3441 | 3441 | 0 | 0 | 1 | 1720
+mlns 40 200 1000000000 1721 2 | places enough, work 1721 | 0 | 1721 | 1721 | 0 | 0 | 0 | 0
+mlns 40 200 1000000000 344 2 | places enough, work 344 | 0 | 344 | 344 | 0 | 0 | 0 | 344
+mlns 40 200 0 1000000000 2 | places 0, work enough | 0 | 1724 | 1724 | 0 | 1 | 0 | 3
+mlns 40 200 1000000000 0 2 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+mcns 40 200 1000000000 1000000000 2 | places enough, work enough | 41 | 4221 | 1803 | 40 | 0 | 0 | 0
+mcns 40 200 41 4221 2 | places exactly enough, work exactly enough | 41 | 4221 | 1803 | 40 | 0 | 0 | 0
+mcns 40 200 40 1000000000 2 | places one too few, work enough | 40 | 4221 | 1803 | 39 | 1 | 0 | 82
+mcns 40 200 20 1000000000 2 | places 20, work enough | 20 | 3821 | 1764 | 19 | 21 | 0 | 1112
+mcns 40 200 1000000000 4220 2 | places enough, work one too few | 41 | 4220 | 1803 | 39 | 0 | 1 | 42
+mcns 40 200 1000000000 2110 2 | places enough, work 2110 | 41 | 2110 | 1803 | 4 | 0 | 1 | 67
+mcns 40 200 1000000000 422 2 | places enough, work 422 | 0 | 422 | 422 | 0 | 0 | 0 | 422
+mcns 40 200 0 1000000000 2 | places 0, work enough | 0 | 2621 | 1724 | 0 | 40 | 0 | 900
+mcns 40 200 1000000000 0 2 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+mtns 60 200 1000000000 1000000000 4 | places enough, work enough | 0 | 3781 | 3781 | 0 | 0 | 0 | 0
+mtns 60 200 1000000000 3780 4 | places enough, work one too few | 0 | 3780 | 3780 | 0 | 0 | 0 | 3780
+mtns 60 200 1000000000 1890 4 | places enough, work 1890 | 0 | 1890 | 1890 | 0 | 0 | 0 | 1890
+mtns 60 200 1000000000 378 4 | places enough, work 378 | 0 | 378 | 378 | 0 | 0 | 0 | 378
+mtns 60 200 0 1000000000 4 | places 0, work enough | 0 | 3781 | 3781 | 0 | 0 | 0 | 0
+mtns 60 200 1000000000 0 4 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+mrns 5 99 1000000000 1000000000 2 | places enough, work enough | 0 | 2047 | 2047 | 0 | 0 | 0 | 0
+mrns 5 99 1000000000 2046 2 | places enough, work one too few | 0 | 2046 | 2046 | 0 | 0 | 0 | 2046
+mrns 5 99 1000000000 1023 2 | places enough, work 1023 | 0 | 1023 | 1023 | 0 | 0 | 0 | 1023
+mrns 5 99 1000000000 204 2 | places enough, work 204 | 0 | 204 | 204 | 0 | 0 | 0 | 204
+mrns 5 99 0 1000000000 2 | places 0, work enough | 0 | 2047 | 2047 | 0 | 0 | 0 | 0
+mrns 5 99 1000000000 0 2 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+myns 7 99 1000000000 1000000000 4 | places enough, work enough | 0 | 510 | 510 | 1 | 0 | 0 | 0
+myns 7 99 1000000000 509 4 | places enough, work one too few | 0 | 509 | 509 | 0 | 0 | 1 | 254
+myns 7 99 1000000000 255 4 | places enough, work 255 | 0 | 255 | 255 | 0 | 0 | 0 | 0
+myns 7 99 1000000000 51 4 | places enough, work 51 | 0 | 51 | 51 | 0 | 0 | 0 | 51
+myns 7 99 0 1000000000 4 | places 0, work enough | 0 | 510 | 510 | 1 | 0 | 0 | 0
+myns 7 99 1000000000 0 4 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+mzns 5 99 1000000000 1000000000 2 | places enough, work enough | 0 | 4223 | 4223 | 32 | 0 | 0 | 0
+mzns 5 99 1000000000 4222 2 | places enough, work one too few | 0 | 4222 | 4222 | 31 | 0 | 1 | 67
+mzns 5 99 1000000000 2111 2 | places enough, work 2111 | 0 | 2111 | 2111 | 0 | 0 | 1 | 64
+mzns 5 99 1000000000 422 2 | places enough, work 422 | 0 | 422 | 422 | 0 | 0 | 0 | 422
+mzns 5 99 0 1000000000 2 | places 0, work enough | 0 | 4223 | 4223 | 32 | 0 | 0 | 0
+mzns 5 99 1000000000 0 2 | places enough, work 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0

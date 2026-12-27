@@ -1,0 +1,41 @@
+reports made / nodes of the pruned search / nodes of the ordinary search / tests of the evidence
+query | skipped | told | way | nothing | q | o | qo | oq | ooq | oqoq
+only improved knows | 250 | exhausted | one handle | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1
+only improved knows | 250 | exhausted | asked again | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 2 / 2508 / 0 / 2 | 2 / 2508 / 0 / 2 | 3 / 3762 / 0 / 3 | 4 / 5016 / 0 / 4
+only improved knows | 250 | exhausted | a new handle each time | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 2 / 2508 / 0 / 2 | 2 / 2508 / 0 / 2 | 3 / 3762 / 0 / 3 | 4 / 5016 / 0 / 4
+only improved knows | 250 | unknown | default client's handle | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 10630 / 1 | 1 / 1254 / 10630 / 1 | 1 / 1254 / 10630 / 1 | 1 / 1254 / 10630 / 1 | 1 / 1254 / 10630 / 1
+only improved knows | 250 | exhausted | two values | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1 | 1 / 1254 / 0 / 1
+neither knows | 250 | unknown | one handle | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1
+neither knows | 250 | unknown | asked again | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 10320 / 1 | 2 / 2508 / 10320 / 2 | 2 / 2508 / 10320 / 2 | 3 / 3762 / 20640 / 3 | 4 / 5016 / 20640 / 4
+neither knows | 250 | unknown | a new handle each time | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 10320 / 1 | 2 / 2508 / 10320 / 2 | 2 / 2508 / 10320 / 2 | 3 / 3762 / 20640 / 3 | 4 / 5016 / 20640 / 4
+neither knows | 250 | unknown | default client's handle | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1
+neither knows | 250 | unknown | two values | 0 / 0 / 0 / 0 | 1 / 1254 / 0 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1 | 1 / 1254 / 10320 / 1
+neither, large frontier | 1375 | unknown | one handle | 0 / 0 / 0 / 0 | 1 / 6879 / 0 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1
+neither, large frontier | 1375 | unknown | asked again | 0 / 0 / 0 / 0 | 1 / 6879 / 0 / 1 | 1 / 6879 / 139800 / 1 | 2 / 13758 / 139800 / 2 | 2 / 13758 / 139800 / 2 | 3 / 20637 / 279600 / 3 | 4 / 27516 / 279600 / 4
+neither, large frontier | 1375 | unknown | a new handle each time | 0 / 0 / 0 / 0 | 1 / 6879 / 0 / 1 | 1 / 6879 / 139800 / 1 | 2 / 13758 / 139800 / 2 | 2 / 13758 / 139800 / 2 | 3 / 20637 / 279600 / 3 | 4 / 27516 / 279600 / 4
+neither, large frontier | 1375 | unknown | default client's handle | 0 / 0 / 0 / 0 | 1 / 6879 / 0 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1
+neither, large frontier | 1375 | unknown | two values | 0 / 0 / 0 / 0 | 1 / 6879 / 0 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1 | 1 / 6879 / 139800 / 1
+neither, refuted at once | 1 | unknown | one handle | 0 / 0 / 0 / 0 | 1 / 1 / 0 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1
+neither, refuted at once | 1 | unknown | asked again | 0 / 0 / 0 / 0 | 1 / 1 / 0 / 1 | 1 / 1 / 11067 / 1 | 2 / 2 / 11067 / 2 | 2 / 2 / 11067 / 2 | 3 / 3 / 22134 / 3 | 4 / 4 / 22134 / 4
+neither, refuted at once | 1 | unknown | a new handle each time | 0 / 0 / 0 / 0 | 1 / 1 / 0 / 1 | 1 / 1 / 11067 / 1 | 2 / 2 / 11067 / 2 | 2 / 2 / 11067 / 2 | 3 / 3 / 22134 / 3 | 4 / 4 / 22134 / 4
+neither, refuted at once | 1 | unknown | default client's handle | 0 / 0 / 0 / 0 | 1 / 1 / 0 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1
+neither, refuted at once | 1 | unknown | two values | 0 / 0 / 0 / 0 | 1 / 1 / 0 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1 | 1 / 1 / 11067 / 1
+cut is told | 250 | cut | one handle | 0 / 0 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0
+cut is told | 250 | cut | asked again | 0 / 0 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 2 / 3720 / 0 / 0 | 2 / 3720 / 0 / 0 | 3 / 5580 / 0 / 0 | 4 / 7440 / 0 / 0
+cut is told | 250 | cut | a new handle each time | 0 / 0 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 2 / 3720 / 0 / 0 | 2 / 3720 / 0 / 0 | 3 / 5580 / 0 / 0 | 4 / 7440 / 0 / 0
+cut is told | 250 | cut | default client's handle | 0 / 0 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0
+cut is told | 250 | cut | two values | 0 / 0 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0 | 1 / 1860 / 0 / 0
+small | 7 | exhausted | one handle | 0 / 0 / 0 / 0 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1
+small | 7 | exhausted | asked again | 0 / 0 / 0 / 0 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 2 / 78 / 0 / 2 | 2 / 78 / 0 / 2 | 3 / 117 / 0 / 3 | 4 / 156 / 0 / 4
+small | 7 | exhausted | a new handle each time | 0 / 0 / 0 / 0 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 2 / 78 / 0 / 2 | 2 / 78 / 0 / 2 | 3 / 117 / 0 / 3 | 4 / 156 / 0 / 4
+small | 7 | unknown | default client's handle | 0 / 0 / 0 / 0 | 1 / 39 / 0 / 1 | 1 / 39 / 37 / 1 | 1 / 39 / 37 / 1 | 1 / 39 / 37 / 1 | 1 / 39 / 37 / 1 | 1 / 39 / 37 / 1
+small | 7 | exhausted | two values | 0 / 0 / 0 / 0 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1 | 1 / 39 / 0 / 1
+no package | 0 | exhausted | one handle | 0 / 0 / 0 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0
+no package | 0 | exhausted | asked again | 0 / 0 / 0 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 119804 / 0 | 0 / 0 / 119804 / 0 | 0 / 0 / 179706 / 0 | 0 / 0 / 239608 / 0
+no package | 0 | exhausted | a new handle each time | 0 / 0 / 0 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 119804 / 0 | 0 / 0 / 119804 / 0 | 0 / 0 / 179706 / 0 | 0 / 0 / 239608 / 0
+no package | 0 | exhausted | default client's handle | 0 / 0 / 0 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0
+no package | 0 | exhausted | two values | 0 / 0 / 0 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0 | 0 / 0 / 59902 / 0
+
+compared: 17310 queries, 190410 lines, 380820 replies; 7 malformed lines refused
+of the queries, 10713 have skipped subtrees, and 360 have no package
+the status isn't told by the default client in 2847 and by the improved one in 1893

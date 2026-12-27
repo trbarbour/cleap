@@ -1,0 +1,7 @@
+clients/CA29M/Balance.agda
+clients/CA29M/Controls.agda
+clients/CA29M/Making.agda
+clients/CA29M/MakingRight.agda
+clients/CA29M/Scoped.agda
+clients/CA29M/ScopedRight.agda
+clients/CA29M/Tally.agda

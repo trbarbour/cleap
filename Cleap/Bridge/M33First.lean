@@ -8,7 +8,7 @@ import Cleap.Bridge.M30Bound
 
 doc/TASK-LEAN-AFTER-588.md M33; doc/reports/REPORT-M33.md. Which finder should a client ask first? Here the command's own checker, the elimination
 of step M27 and the finder of step M30 answer the same request in one type, so that they can be compared and put in any order. **No finder is
-changed, and no rule, table or command reads this module.**
+changed, and no rule or table reads this module.** `#logic_neg_find` uses the requests and their meaning (step LU4).
 
 * `Ask`, `Yes`: the request, for any result or for one total value, and what "yes" means.
 * `Reply`: "no" or "yes" with evidence that was checked on the term, or a miss. **A miss names what its finder may say** (`Miss`): an elimination
