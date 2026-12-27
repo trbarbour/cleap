@@ -1,0 +1,35 @@
+compared: 17379 queries; 7 malformed requests refused
+query | budget | asked | CA19F knows exhausted | lost with all draws | lost with the sum's keys | with the sum's keys gained
+n | 0 | 16 | 12 | 0 | 0 | 0
+n | 1 | 16 | 9 | 1 | 0 | 3
+n | 2 | 16 | 8 | 0 | 0 | 4
+n | 3 | 16 | 8 | 0 | 0 | 4
+n | 4 | 16 | 8 | 0 | 0 | 4
+n | 5 | 16 | 8 | 0 | 0 | 4
+s | 0 | 1152 | 576 | 0 | 0 | 0
+s | 1 | 1152 | 489 | 0 | 0 | 87
+s | 2 | 1152 | 467 | 1 | 0 | 109
+s | 3 | 1153 | 449 | 1 | 0 | 128
+s | 4 | 1152 | 448 | 0 | 0 | 128
+f | 0 | 1152 | 560 | 0 | 0 | 0
+f | 1 | 1152 | 499 | 0 | 0 | 0
+f | 2 | 1152 | 483 | 1 | 1 | 0
+f | 3 | 1153 | 465 | 1 | 1 | 0
+f | 4 | 1152 | 464 | 0 | 0 | 0
+g | 0 | 1152 | 560 | 0 | 0 | 0
+g | 1 | 1152 | 499 | 0 | 0 | 0
+g | 2 | 1152 | 482 | 0 | 0 | 0
+g | 3 | 1153 | 464 | 0 | 0 | 0
+g | 4 | 1152 | 464 | 0 | 0 | 0
+family: budget 1, 2 choices, 1 places of the parameter, fuel 3: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 4
+family: budget 2, 3 choices, 7 places of the parameter, fuel 4: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 2
+family: budget 3, 4 choices, 15 places of the parameter, fuel 5: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 2
+family: budget 4, 5 choices, 25 places of the parameter, fuel 6: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 2
+family: budget 5, 6 choices, 37 places of the parameter, fuel 7: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 2
+family: budget 6, 7 choices, 51 places of the parameter, fuel 8: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 2
+family: budget 7, 8 choices, 67 places of the parameter, fuel 9: unused draw eue, settled e, skips 0 and 2; forked number euu, settled e, skips 0 and 2
+search: 60000 guards, 511434 requests, CA19F knows 193656 to be exhausted
+  lost with all draws: 101 with a budget of 1, 0 with a budget of 2, 0 with a budget of 3
+    the smallest: budget 1, fuel 2, ((at here) ⊕ (at here)) = 4, (choiceᴺ (false ∷ false ∷ true ∷ []) (numᴸ 1) (numᴸ 1)), (choiceᴺ (false ∷ false ∷ false ∷ false ∷ true ∷ []) (choiceᴺ (false ∷ false ∷ false ∷ true ∷ []) (numᴸ 0) (numᴸ 2)) (choiceᴺ (false ∷ false ∷ false ∷ true ∷ []) (numᴸ 0) (numᴸ 2)))
+  lost with the sum's keys: 25 with a budget of 1, 0 with a budget of 2, 0 with a budget of 3
+    the smallest: budget 1, fuel 2, ((at (there here)) ⊕ ((at (there (there here))) ⊕ (at (there here)))) = 2, (choiceᴺ (true ∷ []) (choiceᴺ (false ∷ false ∷ true ∷ []) (numᴸ 0) (numᴸ 1)) (choiceᴺ (false ∷ true ∷ []) (numᴸ 1) (numᴸ 0))), (numᴸ 1), (choiceᴺ (true ∷ []) (numᴸ 1) (numᴸ 0))
