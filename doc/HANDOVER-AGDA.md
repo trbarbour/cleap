@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA28
+
+Read the [CA28 review](REVIEW-AGDA-CA28.md) and [CA29 and CAF16 briefs](TASK-AGDA-CA29.md#dispatch). Seventeen independent starts use [#1143](https://github.com/trbarbour/cleap/tree/b19ded70933e805712f383c5b68402905aaaf960). Start A, B, D, H, I, K, M and CAF16 first if capacity is limited. [Q–T](TASK-AGDA-CA29.md#after-landing) need named landings. Keep [CAU1](#standing-usability-assignment) assigned. Leave integration to Claude.
+
+- **Reconcile first.** #1037, #1042 and #1044 landed. This review covers CA26P/R/T, CA27D/E/N–T, CA28A–T, CAF15 and CAU1. CA28O/B/C were open as #1144/1145/1146. Recheck their heads and any batch membership. CA23L remains unconfirmed.
+- **Decided.** Tim approved using CA19A's existing links in CA19B (#1087) and offering CA19F.Improved by name (#1136). Both landed. Keep CA19F.Client as default. Saved.Funded is available for one opening (#1026). Replay credit alone does not cover new work or output.
+- **Awaiting Tim.** Recommend the CA28G change to CA15B.Count with full checks. Support a named certificate-requiring chain client after CA28O lands and CA29Q checks both installed clients. No general conversion from unknown to cut. Gather two examples before proposing a public three-argument proof rule.
+- **Review next.** Check the [forest bounds](REVIEW-AGDA-CA28.md#a-cheaper-bound-for-many-projected-blocks), global accounting across forks, checkpoint delivery at the command cap, and separate charges for retained entries and abandoned work. CA28S confirms the extra probe can be necessary even with the answer count known.
+- **CI.** #979 and #1006 landed. Keep the five study jobs and current distribution pending actual queue evidence. Retain Agda 2.8.0.2, #871 and the two audit classes.
+
 ## Checkpoint after CA27
 
-Use the [CA27 and CAF14 review](REVIEW-AGDA-CA27.md) and [CA28 dispatch](TASK-AGDA-CA28.md#dispatch). Claude can start A–N and CAF15 independently on [#1021](https://github.com/trbarbour/cleap/tree/6e98e1c3dd945540de99df884d82dddcf21c889b). Prioritise A, D, F, H, I, M and CAF15. [O–T](TASK-AGDA-CA28.md#after-landing) need named landings. Leave review PRs for Claude.
-
-- **Availability.** #1016 landed. #1021 includes CA25D/E/O/P/Q and CA26F/G/H. Recheck [CA26R and T](TASK-AGDA-CA26.md#after-landing) with their owners. CA26P still needs CA25C at this base. Check CA23L, CA27D/E/N, later CA27 work and the exact batch heads before scheduling. The review pins eleven CA27 reports including branch work.
-- **Tim's decision.** [#1026](https://github.com/trbarbour/cleap/pull/1026) records approval of Saved.Funded for a single opening alongside Saved.Opening. Check landing before importing it. Retain the format, partial R4 and no default credit. Credit covers replay across moves in that opening. Page work, output, repeated openings and shared reservations require separate bounds.
-- **Advice for Tim.** Keep #958 as reference. Retain the named first-key repair proposal pending CA27O. Avoid combining solver budgets. CA27B can settle unknown as cut only with the required route evidence. Investigate reuse of CA19A.Compile.added in CA19B before adopting a new sparse implementation.
-- **Review next.** Check the extra-answer proof for counted probes, including the unrestricted input domain. Look for retained-index bounds, work charged on withheld pages, insertion retries after status-only changes and construction cost despite a live-entry cap.
-- **CI.** Support the reversible five-job trial for time headroom. Check #1006 and #979 before relying on either. Keep Agda 2.8.0.2, #871 and the two audit classes. Check actual queueing and memory coverage.
+[Review](REVIEW-AGDA-CA27.md) and [assignments](TASK-AGDA-CA28.md#dispatch) from #1037 cover earlier work.
 
 ## Checkpoint after CA26
 
@@ -24,7 +28,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca27) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca28) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -48,9 +52,9 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 ## Standing usability assignment
 
-Tim reserved **one ongoing Claude thread** for CA usability and documentation. Keep [CAU1](TASK-AGDA-CAU1.md) active across rounds, with one owner at a time. The first task is a clean run of [the tutorial in #1042](https://github.com/trbarbour/cleap/pull/1042), including the Agda equality, its expected failures and the change from twos to threes. The initial review checked the model and shell syntax. A compiled walkthrough still needs evidence.
+Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) now includes a separate client and saved searches. [Claude's report](reports/REPORT-CAU1.md) records the successful cold run of guide `f9656b0f` against source `73d6ec9b` and main `4cbef565`, including expected Agda failures. The later client driver and replay steps were also tried on `97e32c45` and `00ab5f02` respectively (#1114, #1116, #1122).
 
-At each review check [CAU1's progress](https://github.com/trbarbour/cleap/pulls?q=is%3Apr+CAU1), then refresh this paragraph with the tested guide and source revisions, the first outstanding obstacle and the next user exercise. Keep the assignment even when the current exercise is complete. Preserve any feedback from Tim separately from Claude's own trials.
+Tim's own experience is still outstanding. Take his first obstacle next, otherwise save and reopen the reader's connector problem across processes. The copied three-number call proof goes to CA29A independently. At each review refresh this paragraph with tested revisions, remaining friction and the next exercise. Distinguish Claude's trials from feedback Tim supplies.
 
 ## Parallel work and landing
 
