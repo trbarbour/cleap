@@ -1,0 +1,13 @@
+compared: 46753 requests; every script of up to three messages for two queries, 10440, 10000 random ones for 250 queries, and 5000 with forged rows
+  scripts in which the client says taken: 15865, no-rows: 10553, other: 3991, stale: 14137, gap: 8070, overtaken: 350
+  asking for a limit with up to two messages in between: enough at once in 3688 cases, and with a second try in the other 80, whatever comes in between again
+  a faulty client, without the test of the query: wrong for 1542, in the rows for 1372
+  a faulty client, without the test of the base: wrong for 6058, in the rows for 4903
+  a faulty client, without the test of the limit: wrong for 2052, in the rows for 392
+  a faulty client, which passes over as many rows as it has and appends the rest: wrong for 5941, in the rows for 5451
+entered: slices looked up / rows of whole lines made / steps along a middle, with one at its end / rows compared
+client | 2,001 rows | 20,001 rows | 200,001 rows
+**patches, all arrive** | 10 / 0 / 2,000 / 0 | 10 / 0 / 20,000 / 0 | 10 / 0 / 200,000 / 0
+patches, a bad line, one more request | 13 / 0 / 2,000 / 0 | 13 / 0 / 20,000 / 0 | 13 / 0 / 200,000 / 0
+patches, each one vouched for | 20 / 0 / 4,000 / 2,011 | 20 / 0 / 40,000 / 20,011 | 20 / 0 / 400,000 / 200,011
+all rows each time, the client keeps them | 10 / 14,007 / 0 / 0 | 10 / 140,007 / 0 / 0 | 10 / 1,400,007 / 0 / 0

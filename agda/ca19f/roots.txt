@@ -7,3 +7,6 @@ clients/CA19F/Client.agda
 clients/CA19F/ClientRight.agda
 clients/CA19F/Both.agda
 clients/CA19F/Controls.agda
+clients/CA19F/Improved.agda
+clients/CA19F/ImprovedRight.agda
+clients/CA19F/ImprovedControls.agda

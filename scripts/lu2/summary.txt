@@ -1,0 +1,45 @@
+
+The 26 weeks, hours times 1
+  today    18 yes   8 no   0 open   0 at a limit;    0 by the finder; ms: median   1635  95%   4713  most   4991  sum   65.1 s
+  first    18 yes   8 no   0 open   0 at a limit;   26 by the finder; ms: median    309  95%    320  most    324  sum    6.9 s
+  capped   18 yes   8 no   0 open   0 at a limit;    0 by the finder; ms: median   1674  95%   4725  most   4909  sum   65.5 s
+
+The 26 weeks, hours times 4
+  today    13 yes   1 no   0 open  12 at a limit;    0 by the finder; ms: median   5276  95%  16124  most  16206  sum  257.0 s
+  first    18 yes   8 no   0 open   0 at a limit;   26 by the finder; ms: median    306  95%    314  most    316  sum    6.8 s
+  capped   18 yes   8 no   0 open   0 at a limit;   12 by the finder; ms: median   4036  95%   5249  most   5330  sum  112.0 s
+
+The 26 weeks, hours times 60
+  today    18 yes   0 no   0 open   8 at a limit;    0 by the finder; ms: median   7053  95%  16143  most  16330  sum  243.9 s
+  first    18 yes   8 no   0 open   0 at a limit;   26 by the finder; ms: median    382  95%    397  most    398  sum    8.7 s
+  capped   18 yes   8 no   0 open   0 at a limit;   11 by the finder; ms: median   4759  95%   6958  most   7101  sum  136.1 s
+
+A plan checked, and another plan asked for
+  check good: today yes 952 ms by today, first yes 527 ms by finder, capped yes 983 ms by today
+  check bad: today no 7038 ms by today, first no 245 ms by finder, capped no 7016 ms by today
+  another: today yes 2125 ms by today, first yes 2198 ms by today, capped yes 2149 ms by today
+
+The 299 requests of checked-in files; 34 others aren't closed terms
+  today    99 yes 155 no  45 open   0 at a limit;    0 by the finder; ms: median    131  95%   3018  most  17017  sum  165.7 s
+  first   100 yes 186 no  13 open   0 at a limit;  200 by the finder; ms: median     51  95%    461  most   5428  sum   42.4 s
+  capped  100 yes 186 no  13 open   0 at a limit;   32 by the finder; ms: median    140  95%   3070  most   5594  sum  152.1 s
+
+first: the finder's replies against today's: 102 no -> no; 37 the same value, other private numbers or none; 31 open -> no; 26 the same value and numbers; 3 another value; 1 open -> yes
+  lines of a 'no': today median 3.0, most 12; finder median 3.0, most 6
+  not by the finder: 99, of which it was asked and had no answer: 0
+  faster by more than 100 ms: 82; slower by more than 100 ms: 0
+  eligible ms: median     11  95%     18  most     84  sum    3.4 s
+  rows     ms: median      9  95%     19  most     90  sum    2.2 s
+  search   ms: median      1  95%      1  most      1  sum    0.1 s
+  kernel   ms: median     17  95%     32  most     91  sum    3.6 s
+
+capped: the finder's replies against today's: 31 open -> no; 1 open -> yes
+  not by the finder: 267, of which it was asked and had no answer: 0
+  faster by more than 100 ms: 3; slower by more than 100 ms: 3
+    +181 ms on 3018 ms, by finder: 757 pinnedOff (Request.value pinnedOff.input (.ofNat 1))
+    +112 ms on 799 ms, by finder: 108 part (Request.any (part.input 1000 499 499))
+    +111 ms on 4321 ms, by today: 191 round3H (Request.value round3H.input (.ofNat 5))
+  eligible ms: median     11  95%     17  most     86  sum    3.4 s
+  rows     ms: median      1  95%      1  most      3  sum    0.0 s
+  search   ms: median      1  95%      1  most      1  sum    0.0 s
+  kernel   ms: median     18  95%     31  most     88  sum    0.6 s

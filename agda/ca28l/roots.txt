@@ -1,0 +1,10 @@
+# Step CA28L: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA28L/Controls.agda
+clients/CA28L/Count.agda
+clients/CA28L/Generated.agda
+clients/CA28L/Least.agda
+clients/CA28L/Right.agda
+clients/CA28L/Work.agda
+# Executable support, imported by none of them and without Agda.Builtin.Strict: clients/CA28L/Program.agda
+# Outside both classes, since it does input and output: ca28l/Main.agda

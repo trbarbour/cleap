@@ -1,0 +1,16 @@
+# Step LU2: `#logic_neg_show` with step M30's finder beside its search, outside the build. `PROTOCOL.md` says how to use it.
+name = "LU2Measure"
+defaultTargets = ["LU2"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "LU2"
+roots = ["Order", "Command", "Check"]

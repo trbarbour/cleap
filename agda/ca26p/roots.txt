@@ -1,0 +1,3 @@
+clients/CA26P/Session.agda
+clients/CA26P/Right.agda
+clients/CA26P/Controls.agda
