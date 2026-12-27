@@ -1,0 +1,16 @@
+# Step M142 (doc/TASK-LEAN-AFTER-1033.md): evidence for "no solution" through edits, outside the build. `run.sh` says how to use it.
+name = "M142Measure"
+defaultTargets = ["m142"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m142"
+root = "Measure"
