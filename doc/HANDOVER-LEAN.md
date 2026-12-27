@@ -24,7 +24,7 @@ Historical snapshot. The checkpoint after #976 supersedes this section.
 
 **Fourteen independent starts.** Prioritise M106, M107, M109, REP81, REP82 and REP85. M113–115 and REP88–92 have named prerequisites. Preserve M97, M100, M104 and REP78, including local owners. Reserve exclusive timing slots.
 
-- **Decisions.** #808, #867 and #913 landed. Preserve Curie's Principle and [M48 option A](DECISION-M48.md). M82 records approval for simplicity. Flag M103's two timing exceptions to Tim before #960 lands. Do not infer a waiver from heartbeat counts. M98's depth change is a proposal. Hold M84 for compiled use on M102's evidence.
+- **Decisions.** #808, #867 and #913 landed. Preserve Curie's Principle and [M48 option A](DECISION-M48.md). M82 records approval for simplicity. [Tim accepted M103 and both timing exceptions](DECISION-M103.md). #960 may proceed through normal integration. Keep the 100 ms reporting rule. Retain M84 for compiled use and leave its remaining optimisations out of the command per M102. Measure future proposals in the actual command. M98's depth change is a proposal.
 - **Proofs.** Separate stored-table bounds from intermediate widths. Prefer M53 as a fresh comparison for streams. Preserve original refusal diagnostics before compaction. Generated counting still needs agreement and a correct world.
 - **Orders.** On main, seven-field fixed orders need 6,396–6,440 tests. Target 6,398–6,438 after the pending proofs are joined. REP74 needs the exact REP62 completeness premise. The [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) concerns the next size and is unproved. Keep REP75's tree feedback separate from agreement-only testing. REP80's nine probes require a condition.
 

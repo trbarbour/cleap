@@ -1,5 +1,4 @@
 # CLeaP work streams
-**Agda after CA25** · [Review](REVIEW-AGDA-CA25.md) · [Dispatch](TASK-AGDA-CA26.md#dispatch) · [Checkpoint](HANDOVER-AGDA.md#checkpoint-after-ca25). This supersedes CA24 and CA25 wherever listed. CA26A–N and CAF13 start independently on #920. [Six more](TASK-AGDA-CA26.md#after-landing) wait for named implementations. Claude chooses concurrency and preserves existing owners.
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
@@ -16,7 +15,7 @@ M95–101 and REP71–77 start independently from #926. Prioritise M95, M96, M98
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Update the [Lean handover](HANDOVER-LEAN.md) in every Lean review PR. Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-811) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [CA25 and CAF12](#agda-after-ca24) from #926 alongside outstanding work. Update the [Agda handover](HANDOVER-AGDA.md) with each CA review. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
+| Cubical Agda (CA) | [CA27 and CAF14](#agda-after-ca26) from #1005 alongside outstanding work. Update the [Agda handover](HANDOVER-AGDA.md) with each CA review. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -160,6 +159,14 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 - Use the paths in the brief. Each owner supplies their own per-module records, examples, classical-free list and required imports. Keep edits to common inventory, registration and test entry points additive. The integrator resolves overlaps on the selected branch, regenerates affected records and verifies the combined tree. Leave shared design documents and other threads' tests to the coordinator.
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
+
+## Agda after CA26
+
+Use the [CA26 review](REVIEW-AGDA-CA26.md), [dispatch](TASK-AGDA-CA27.md#dispatch) and [checkpoint](HANDOVER-AGDA.md#checkpoint-after-ca26). CA27A–N and CAF14 start independently on #1005. [Six follow-ups](TASK-AGDA-CA27.md#after-landing) need named landings. Claude checks capacity and ownership first. This replaces the older start lists. Keep outstanding assignments with their owners.
+
+## Agda after CA25
+
+[Review](REVIEW-AGDA-CA25.md) and [briefs](TASK-AGDA-CA26.md#dispatch) from #975. Check [CA26P, R and T](TASK-AGDA-CA26.md#after-landing) against their original gates.
 
 ## Agda after CA24
 
@@ -423,6 +430,8 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA27 | [Solver guarantees, projection, resource limits and CI placement](#agda-after-ca26). |
+| CA26 | [Verdicts, updates, records and memory measurements](#agda-after-ca25). |
 | CA25 | [Packages, counts, observers and audit trials](#agda-after-ca24). |
 | CA24 | [Search clients and token audit](#agda-after-ca23). |
 | CA23 | [Checkpoints, answers, clients and import order](#agda-after-ca22). |
