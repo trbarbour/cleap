@@ -47,9 +47,10 @@ def main() -> None:
     m142 = load(M142)
     m125 = m142.M125
     pick = random.Random(1510)
-    sets: dict[str, list[Request]] = m142.requests() | {"drawn": drawn(m142.able)}
+    sets: dict[str, list[Request]] = {**m142.requests(), "drawn": drawn(m142.able)}
     for name, rs in sets.items():
-        streams: dict[str, list[str]] = {"rise": []} | ({"turns": [], "seeds": [], "edit": [], "grow": []} if name == "drawn" else {})
+        kinds = ("rise", "turns", "seeds", "edit", "grow") if name == "drawn" else ("rise",)
+        streams: dict[str, list[str]] = {kind: [] for kind in kinds}
         for i, r in enumerate(rs):
             if any(map(m125.never, r[2])):
                 continue
