@@ -13,9 +13,9 @@
 
 | Least fuel for 250,000 of 500,001 solutions of 2 x + 3 y = 3,000,000 | ms |
 | --- | --- |
-| By the rule, with the search for the line | 0.0024 |
-| By halving, with CA26S's count at 21 or so fuels | 0.0141 |
-| By the list of the solutions | 129 |
+| By the rule, with the search for the line | 0.0033 |
+| By halving, with CA26S's count at 21 or so fuels | 0.0162 |
+| By the list of the solutions | 148 |
 
 ## 2. The rule
 
@@ -55,15 +55,15 @@ Other worths have no generated query yet. For them the theorem is about CA25L's 
 
 | Request | ms, with collections | Allocated MB |
 | --- | --- | --- |
-| 2 and 3, 500,001 solutions: search for the line only | 0.0025 (0.0022-0.0026) | 0.0105 |
-| The line and the least fuel for 250,000 | 0.0024 (0.0022-0.0026) | 0.0097 |
-| The same by halving | 0.0141 (0.0130-0.0221) | 0.0357 |
-| The same by the list | 129 (120-149) | 129 |
-| The line and 1,001 fuels | 0.71 (0.66-0.73) | 5.51 |
-| 1,000 and 1,001, 101 solutions: search for the line only | 0.0816 (0.0797-0.0863) | 0.20 |
-| The line and the least fuel for 50 | 0.0827 (0.0779-0.1017) | 0.20 |
-| 1 and 2, 31 solutions: the line and the least fuel for 16 | 0.0015 (0.0014-0.0020) | 0.0057 |
-| The generated search once, with that fuel | 24.1 (21.2-29.8) | 68.4 |
+| 2 and 3, 500,001 solutions: search for the line only | 0.0026 (0.0024-0.0036) | 0.0105 |
+| The line and the least fuel for 250,000 | 0.0033 (0.0024-0.0041) | 0.0097 |
+| The same by halving | 0.0162 (0.0118-0.0205) | 0.0357 |
+| The same by the list | 148 (130-169) | 129 |
+| The line and 1,001 fuels | 0.87 (0.67-0.99) | 5.51 |
+| 1,000 and 1,001, 101 solutions: search for the line only | 0.0847 (0.0762-0.1110) | 0.20 |
+| The line and the least fuel for 50 | 0.10 (0.08-0.11) | 0.20 |
+| 1 and 2, 31 solutions: the line and the least fuel for 16 | 0.0021 (0.0016-0.0026) | 0.0057 |
+| The generated search once, with that fuel | 25.7 (23.4-33.7) | 68.4 |
 
 **The first search is the larger part for large worths.** It makes up to d - 1 tests for the step and up to d for the first solution (CA26S). For 1,000 and 1,001 that is 1,001 tests and nearly all of the time. For small worths, reading and printing the request is most of it.
 
@@ -72,10 +72,11 @@ Live data: 0.05 MB for the rule, 53 MB for the list ([`memory.txt`](../../agda/c
 ## 6. How it was measured
 
 - **Correctness first.** 59,528 compiled requests agree with a model in Python that tries all pairs within the bounds and sorts their prices. The 10,000 small lines have worths from 1 to 5, bounds from 0 to 4 and targets from 0 to 15, with every k up to more than there can be.
+- **Large numbers.** Four more requests, by the rule and by halving, have bounds of 2^65. The expected fuels were worked out by hand. The first version stopped halving after 64 steps and gave 2 in place of 1 there, which the review of the PR found. It now has b + c steps, which is always enough.
 - **The searches alone give the same fuels.** 1,375 lines were searched at every fuel up to one more than b + c, most of them by the four generated queries and the rest, for 4 and 6, by the draws. The first fuel with k answers is the rule's, for every k.
 - **Three simpler rules fail on the small lines,** of 4,865 cases. The k-th solution in search order is wrong in 488, the least price with one more unit for each solution in 511, and going on from the cheaper end for equal worths in 136.
 - **Counts** come from a program of its own (`-O0 -fhpc`), one process for each request.
-- **Times** come from GHC's runtime, with Agda's usual flags and `-rtsopts`: nine requests, in the opposite order in every second round, after a warm-up. Quick requests are repeated within one process, up to 5,000 times. The start of the process, 0.24 ms, isn't counted. Every output was compared. The limits of 60 s and 4 GB weren't reached, and nothing else of mine ran.
+- **Times** come from GHC's runtime, with Agda's usual flags and `-rtsopts`: nine requests, in the opposite order in every second round, after a warm-up. Quick requests are repeated within one process, up to 5,000 times. The start of the process, 0.33 ms, isn't counted. Every output was compared. The limits of 60 s and 4 GB weren't reached, and nothing else of mine ran.
 - Intel Xeon at 2.1 GHz with four processors. Samples in [`raw.csv`](../../agda/ca28l/raw.csv).
 
 ## 7. Limits

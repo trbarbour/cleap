@@ -34,7 +34,7 @@ No module declares a primitive or binds a builtin (PR 756).
 
 **`Count` knows nothing of coins.** It says which one is the k-th least of some numbers that never fall, never rise, or are level between two ends that aren't more.
 
-**Halving the fuels with CA26S's count was rejected.** It is six times slower here and needs a proof that the count never falls. It stays in `Program` as a comparison.
+**Halving the fuels with CA26S's count was rejected.** It is about five times slower here and needs a proof that the count never falls. It stays in `Program` as a comparison.
 
 **The case is chosen by the worths,** and not by CA26S's slope. CA25L's theorems on the direction are about the worths.
 

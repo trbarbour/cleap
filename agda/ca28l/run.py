@@ -149,6 +149,9 @@ LONG: Final = Line(2, 3, 3_000_000, 1_500_000, 1_000_000)
 TURNED: Final = Line(3, 2, 3_000_000, 1_000_000, 1_500_000)
 EQUAL: Final = Line(1, 1, 1_000_000, 1_000_000, 1_000_000)
 WIDE: Final = Line(1000, 1001, 100_100_000, 200_000, 200_000)
+# Bounds of more than 64 bits, too long to list: what `l` and `b` print for these k and up, worked out by hand
+HUGE: Final = 2 ** 65
+LARGE: Final = {Query(Line(1, 1, HUGE, HUGE, 0), 0, 2): "0 1 -", Query(Line(1, 1, HUGE, HUGE, HUGE), 0, 3): f"0 {HUGE + 1} {HUGE + 1} {HUGE + 2}"}
 MALFORMED: Final = ("l 1 1 1 1 1 1", "z 1 1 1 1 1 1 1", "l 1 1 1 1 1 1 1 1", "l", "")
 
 # Simpler rules for the k-th solution, k from 1 on
@@ -173,6 +176,10 @@ def compared(programs: Programs) -> list[str]:
                     counts.setdefault(q.line, [-1] * (q.line.b + q.line.c + 2))[q.k] = int(line.split()[0])
     if programs.printed("usual", list(MALFORMED), programs.root / "m.tix") != ["not a request"] * len(MALFORMED):
         fail("a malformed line is taken")
+    large = [(text(q, task), wanted) for q, wanted in LARGE.items() for task in "lb"]
+    for (request, wanted), line in zip(large, programs.printed("usual", [request for request, _ in large], programs.root / "h.tix"), strict=True):
+        if line.rstrip() != wanted:
+            fail(f"'{request}' prints {line!r} and not {wanted!r}")
     # From the searches alone: the first fuel at which there are k answers
     for line, per_fuel in counts.items():
         if any(next(g for g, n in enumerate(per_fuel) if n >= k) != f for k, f in enumerate(cheapest(line))):
@@ -181,6 +188,7 @@ def compared(programs: Programs) -> list[str]:
     shared = sum(len(set(prices(line))) < len(prices(line)) for line in some)
     early = sum(cheapest(line)[-1] < line.b + line.c for line in some)
     lines = [f"compared: {len(work)} requests: {len(GRID)} lines, each prepared, by the rule, by halving, by the list, and its end, and {sum(map(len, counts.values()))} searches",
+             f"  and {len(large)} requests with bounds of more than 64 bits, by the rule and by halving",
              "  the lines: both worths 1 to 5, both bounds 0 to 4, targets 0 to 15, and every k up to more than there can be",
              f"  {len(some)} of them have solutions, {sum(len(solved(line)) for line in some)} together; in {shared} two of them come at the same fuel, and in {early} the last one comes before the search ends",
              f"  the searches: {len(counts)} lines at every fuel up to one more than both bounds, and the first fuel with k answers agrees for every k"]

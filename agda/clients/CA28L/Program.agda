@@ -42,7 +42,8 @@ numbers-of none              = "none\n"
 numbers-of (found x y k j n) = primShowNat x & " " & primShowNat y & " " & primShowNat k & " " & primShowNat j & " " & primShowNat n & "\n"
 
 ------------------------------------------------------------------------
--- By halving. The first number bounds the steps, and high is always enough.
+-- By halving. High is always enough. The first number only shows that it ends: any number
+-- from high - low on will do, since each step brings the two closer by 1 or more.
 
 module _ (enough : Nat → Bool) where
 
@@ -54,7 +55,7 @@ module _ (enough : Nat → Bool) where
     by middle = choose (enough middle) (halving n low middle) (halving n (suc middle) high)
 
 halved : (b c : Nat) → Found → Nat → Maybe Nat
-halved b c l k = choose (k ≤ᵇ number l) (just (halving (λ g → k ≤ᵇ counted b c g l) 64 0 (b + c))) nothing
+halved b c l k = choose (k ≤ᵇ number l) (just (halving (λ g → k ≤ᵇ counted b c g l) (b + c) 0 (b + c))) nothing
 
 ------------------------------------------------------------------------
 -- By the list

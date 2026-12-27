@@ -1,4 +1,5 @@
 compared: 59528 requests: 10000 lines, each prepared, by the rule, by halving, by the list, and its end, and 9500 searches
+  and 4 requests with bounds of more than 64 bits, by the rule and by halving
   the lines: both worths 1 to 5, both bounds 0 to 4, targets 0 to 15, and every k up to more than there can be
   4098 of them have solutions, 4865 together; in 298 two of them come at the same fuel, and in 2153 the last one comes before the search ends
   the searches: 1375 lines at every fuel up to one more than both bounds, and the first fuel with k answers agrees for every k
