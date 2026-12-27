@@ -1,0 +1,19 @@
+# Step M99 (doc/TASK-LEAN-AFTER-867.md): contradictions used again in streams of changes, outside the build. `run.sh` says how to use it.
+name = "M99Measure"
+defaultTargets = ["m99"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Asked"
+
+[[lean_exe]]
+name = "m99"
+root = "Measure"
