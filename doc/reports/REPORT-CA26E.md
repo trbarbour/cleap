@@ -115,6 +115,8 @@ Reading the request is part of each time. The links have the lower median in all
 
 **Recommendation:** adopt these links in place of CA19B's pairs when that code is next changed. They give the same rows, never more conditions in any request that was tried, and no case that was timed got slower. This changes a shared module's input to the solver, so it is Tim's decision, and nothing is changed here.
 
+**CA19A already has almost these conditions.** I found that on 27 December, after this study was finished. `CA19A.Compile.added` links each later place to the first place of its key too, and `number` there is `conditions` here. It differs in one case: of a decided key it tells the bit at the first place only, and links the others to it. In a run like that of section 5 its times can't be told from those here, and the bytes allocated differ by 11% at most. So the simplest way to adopt the links is to give CA19B the conditions of CA19A, with no new definition in shared code. What this study adds is the count of comparisons, the measured difference to all pairs, and the proof that both have the same rows.
+
 ## 7. Checks
 
 | Command | Result |
