@@ -1,0 +1,4 @@
+clients/CA25S/Classes.agda
+clients/CA25S/Free.agda
+clients/CA25S/Exact.agda
+clients/CA25S/Controls.agda

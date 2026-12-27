@@ -1,0 +1,5 @@
+nothing is changed but the place, so that the others count: 0 requests differ
+the search after a record that is given up starts from the caller's decisions: 608 requests differ, first 'bcns 1 1 0 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+a record that is given up gives no pair: 2913 requests differ, first 'blns 0 0 0 2' prints 'exhausted 0 0 0\n'; expected 'exhausted 2 0 0\n'
+some pairs of a record that is given up are handed out before the search: 2561 requests differ, first 'blns 0 0 0 2' prints 'exhausted 4 0 0\n'; expected 'exhausted 2 0 0\n'
+a record is made with the caller's decisions only: 670 requests differ, first 'bcns 1 1 0 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'

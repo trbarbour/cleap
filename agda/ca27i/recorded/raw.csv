@@ -1,0 +1,177 @@
+what is done,store,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"a page of 50,000",c,room for notices only,0,589.83,590.25,1058.081
+"50 pages of 1,000",c,enough room,0,404.74,404.91,1062.929
+"50 pages of 1,000",c,no bound (CA25T),0,341.79,341.89,1058.187
+"a page of 50,000",c,enough room,0,638.13,638.83,1058.084
+"a page of 50,000",c,no bound (CA25T),0,272.77,272.45,1057.868
+"the same, then a move",c,enough room,0,676.95,676.85,1755.098
+"the same, then a move",c,no bound (CA25T),0,610.88,611.10,1328.716
+"5,000 pages of 1",c,enough room,0,376.65,376.66,1122.462
+"5,000 pages of 1",c,no bound (CA25T),0,234.24,233.66,696.313
+"opened, a page of 1",c,enough room,0,174.89,174.64,622.573
+"opened, a page of 1",c,no bound (CA25T),0,265.50,265.76,622.363
+"a page of 50,000",l,room for notices only,0,825.20,826.41,989.108
+"50 pages of 1,000",l,enough room,0,660.18,660.68,993.956
+"50 pages of 1,000",l,no bound (CA25T),0,498.67,499.01,989.213
+"a page of 50,000",l,enough room,0,813.13,813.72,989.111
+"a page of 50,000",l,no bound (CA25T),0,642.71,635.31,988.895
+"the same, then a move",l,enough room,0,597.98,598.47,1755.098
+"the same, then a move",l,no bound (CA25T),0,570.46,570.62,1328.716
+"5,000 pages of 1",l,enough room,0,493.65,494.07,1084.708
+"5,000 pages of 1",l,no bound (CA25T),0,386.31,386.27,658.559
+"opened, a page of 1",l,enough room,0,309.53,309.57,588.317
+"opened, a page of 1",l,no bound (CA25T),0,306.59,306.86,588.108
+"opened, a page of 1",l,no bound (CA25T),1,310.46,310.61,588.108
+"opened, a page of 1",l,enough room,1,352.60,352.63,588.317
+"5,000 pages of 1",l,no bound (CA25T),1,364.81,365.02,658.559
+"5,000 pages of 1",l,enough room,1,392.10,392.17,1084.708
+"the same, then a move",l,no bound (CA25T),1,563.68,564.35,1328.716
+"the same, then a move",l,enough room,1,736.75,736.98,1755.098
+"a page of 50,000",l,no bound (CA25T),1,500.75,501.36,988.895
+"a page of 50,000",l,enough room,1,855.83,856.48,989.111
+"50 pages of 1,000",l,no bound (CA25T),1,605.72,606.67,989.213
+"50 pages of 1,000",l,enough room,1,663.04,660.84,993.956
+"a page of 50,000",l,room for notices only,1,950.28,951.25,989.108
+"opened, a page of 1",c,no bound (CA25T),1,197.35,197.51,622.363
+"opened, a page of 1",c,enough room,1,197.94,197.88,622.573
+"5,000 pages of 1",c,no bound (CA25T),1,238.59,238.33,696.313
+"5,000 pages of 1",c,enough room,1,286.51,286.86,1122.462
+"the same, then a move",c,no bound (CA25T),1,575.86,576.14,1328.716
+"the same, then a move",c,enough room,1,624.09,624.34,1755.098
+"a page of 50,000",c,no bound (CA25T),1,345.95,345.88,1057.868
+"a page of 50,000",c,enough room,1,619.94,620.37,1058.084
+"50 pages of 1,000",c,no bound (CA25T),1,418.09,418.22,1058.187
+"50 pages of 1,000",c,enough room,1,359.67,359.52,1062.929
+"a page of 50,000",c,room for notices only,1,577.38,577.08,1058.081
+"a page of 50,000",c,room for notices only,2,567.43,567.97,1058.081
+"50 pages of 1,000",c,enough room,2,396.17,396.14,1062.929
+"50 pages of 1,000",c,no bound (CA25T),2,344.68,345.10,1058.187
+"a page of 50,000",c,enough room,2,586.05,586.62,1058.084
+"a page of 50,000",c,no bound (CA25T),2,337.41,337.57,1057.868
+"the same, then a move",c,enough room,2,630.47,631.26,1755.098
+"the same, then a move",c,no bound (CA25T),2,543.73,544.21,1328.716
+"5,000 pages of 1",c,enough room,2,354.74,355.06,1122.462
+"5,000 pages of 1",c,no bound (CA25T),2,234.93,234.58,696.313
+"opened, a page of 1",c,enough room,2,169.53,169.62,622.573
+"opened, a page of 1",c,no bound (CA25T),2,186.99,186.69,622.363
+"a page of 50,000",l,room for notices only,2,923.22,923.88,989.108
+"50 pages of 1,000",l,enough room,2,663.83,664.24,993.956
+"50 pages of 1,000",l,no bound (CA25T),2,646.39,646.81,989.213
+"a page of 50,000",l,enough room,2,899.51,900.01,989.111
+"a page of 50,000",l,no bound (CA25T),2,539.68,540.24,988.895
+"the same, then a move",l,enough room,2,694.47,695.46,1755.098
+"the same, then a move",l,no bound (CA25T),2,513.11,513.57,1328.716
+"5,000 pages of 1",l,enough room,2,490.85,491.10,1084.708
+"5,000 pages of 1",l,no bound (CA25T),2,369.11,369.17,658.559
+"opened, a page of 1",l,enough room,2,314.35,314.02,588.317
+"opened, a page of 1",l,no bound (CA25T),2,306.94,307.08,588.108
+"opened, a page of 1",l,no bound (CA25T),3,305.64,305.38,588.108
+"opened, a page of 1",l,enough room,3,313.14,313.20,588.317
+"5,000 pages of 1",l,no bound (CA25T),3,381.87,381.95,658.559
+"5,000 pages of 1",l,enough room,3,491.81,491.94,1084.708
+"the same, then a move",l,no bound (CA25T),3,566.59,567.01,1328.716
+"the same, then a move",l,enough room,3,674.52,675.62,1755.098
+"a page of 50,000",l,no bound (CA25T),3,603.60,604.20,988.895
+"a page of 50,000",l,enough room,3,896.19,896.94,989.111
+"50 pages of 1,000",l,no bound (CA25T),3,584.93,585.45,989.213
+"50 pages of 1,000",l,enough room,3,610.48,610.99,993.956
+"a page of 50,000",l,room for notices only,3,954.52,955.51,989.108
+"opened, a page of 1",c,no bound (CA25T),3,176.82,176.59,622.363
+"opened, a page of 1",c,enough room,3,169.59,169.70,622.573
+"5,000 pages of 1",c,no bound (CA25T),3,237.49,237.66,696.313
+"5,000 pages of 1",c,enough room,3,335.90,336.34,1122.462
+"the same, then a move",c,no bound (CA25T),3,560.96,561.32,1328.716
+"the same, then a move",c,enough room,3,684.96,685.59,1755.098
+"a page of 50,000",c,no bound (CA25T),3,341.38,341.19,1057.868
+"a page of 50,000",c,enough room,3,613.22,613.60,1058.084
+"50 pages of 1,000",c,no bound (CA25T),3,314.75,314.70,1058.187
+"50 pages of 1,000",c,enough room,3,372.65,372.66,1062.929
+"a page of 50,000",c,room for notices only,3,599.55,599.82,1058.081
+"a page of 50,000",c,room for notices only,4,655.19,655.99,1058.081
+"50 pages of 1,000",c,enough room,4,348.35,348.46,1062.929
+"50 pages of 1,000",c,no bound (CA25T),4,343.66,343.95,1058.187
+"a page of 50,000",c,enough room,4,639.00,639.79,1058.084
+"a page of 50,000",c,no bound (CA25T),4,313.59,313.48,1057.868
+"the same, then a move",c,enough room,4,671.70,672.05,1755.098
+"the same, then a move",c,no bound (CA25T),4,470.57,470.87,1328.716
+"5,000 pages of 1",c,enough room,4,290.37,290.51,1122.462
+"5,000 pages of 1",c,no bound (CA25T),4,246.50,246.32,696.313
+"opened, a page of 1",c,enough room,4,158.03,157.94,622.573
+"opened, a page of 1",c,no bound (CA25T),4,155.30,155.35,622.363
+"a page of 50,000",l,room for notices only,4,870.54,871.48,989.108
+"50 pages of 1,000",l,enough room,4,708.28,708.50,993.956
+"50 pages of 1,000",l,no bound (CA25T),4,622.77,623.46,989.213
+"a page of 50,000",l,enough room,4,993.41,991.76,989.111
+"a page of 50,000",l,no bound (CA25T),4,772.99,773.44,988.895
+"the same, then a move",l,enough room,4,700.49,701.13,1755.098
+"the same, then a move",l,no bound (CA25T),4,575.86,576.25,1328.716
+"5,000 pages of 1",l,enough room,4,488.89,489.59,1084.708
+"5,000 pages of 1",l,no bound (CA25T),4,469.05,468.90,658.559
+"opened, a page of 1",l,enough room,4,283.57,283.39,588.317
+"opened, a page of 1",l,no bound (CA25T),4,320.81,319.90,588.108
+"opened, a page of 1",l,no bound (CA25T),5,456.99,457.38,588.108
+"opened, a page of 1",l,enough room,5,327.21,327.01,588.317
+"5,000 pages of 1",l,no bound (CA25T),5,369.64,369.69,658.559
+"5,000 pages of 1",l,enough room,5,450.15,450.19,1084.708
+"the same, then a move",l,no bound (CA25T),5,578.41,578.02,1328.716
+"the same, then a move",l,enough room,5,896.30,896.91,1755.098
+"a page of 50,000",l,no bound (CA25T),5,662.66,662.46,988.895
+"a page of 50,000",l,enough room,5,838.14,838.93,989.111
+"50 pages of 1,000",l,no bound (CA25T),5,619.49,619.87,989.213
+"50 pages of 1,000",l,enough room,5,674.44,674.91,993.956
+"a page of 50,000",l,room for notices only,5,958.67,959.51,989.108
+"opened, a page of 1",c,no bound (CA25T),5,165.61,165.40,622.363
+"opened, a page of 1",c,enough room,5,161.68,161.25,622.573
+"5,000 pages of 1",c,no bound (CA25T),5,213.96,214.01,696.313
+"5,000 pages of 1",c,enough room,5,338.05,338.01,1122.462
+"the same, then a move",c,no bound (CA25T),5,588.56,587.44,1328.716
+"the same, then a move",c,enough room,5,708.83,709.01,1755.098
+"a page of 50,000",c,no bound (CA25T),5,327.75,327.63,1057.868
+"a page of 50,000",c,enough room,5,643.16,643.52,1058.084
+"50 pages of 1,000",c,no bound (CA25T),5,350.37,350.51,1058.187
+"50 pages of 1,000",c,enough room,5,400.62,400.69,1062.929
+"a page of 50,000",c,room for notices only,5,708.93,709.67,1058.081
+"a page of 50,000",c,room for notices only,6,676.57,673.82,1058.081
+"50 pages of 1,000",c,enough room,6,406.61,405.75,1062.929
+"50 pages of 1,000",c,no bound (CA25T),6,365.89,365.73,1058.187
+"a page of 50,000",c,enough room,6,652.10,650.16,1058.084
+"a page of 50,000",c,no bound (CA25T),6,350.07,349.94,1057.868
+"the same, then a move",c,enough room,6,699.43,699.22,1755.098
+"the same, then a move",c,no bound (CA25T),6,568.69,569.01,1328.716
+"5,000 pages of 1",c,enough room,6,343.44,343.21,1122.462
+"5,000 pages of 1",c,no bound (CA25T),6,199.08,199.07,696.313
+"opened, a page of 1",c,enough room,6,165.85,165.61,622.573
+"opened, a page of 1",c,no bound (CA25T),6,197.89,197.87,622.363
+"a page of 50,000",l,room for notices only,6,1030.92,1032.16,989.108
+"50 pages of 1,000",l,enough room,6,613.39,613.99,993.956
+"50 pages of 1,000",l,no bound (CA25T),6,513.74,514.05,989.213
+"a page of 50,000",l,enough room,6,972.29,973.90,989.111
+"a page of 50,000",l,no bound (CA25T),6,595.31,595.39,988.895
+"the same, then a move",l,enough room,6,652.81,653.58,1755.098
+"the same, then a move",l,no bound (CA25T),6,516.68,517.29,1328.716
+"5,000 pages of 1",l,enough room,6,523.21,523.40,1084.708
+"5,000 pages of 1",l,no bound (CA25T),6,369.33,369.75,658.559
+"opened, a page of 1",l,enough room,6,313.13,312.72,588.317
+"opened, a page of 1",l,no bound (CA25T),6,333.66,333.72,588.108
+"opened, a page of 1",l,no bound (CA25T),7,256.78,256.86,588.108
+"opened, a page of 1",l,enough room,7,314.39,314.36,588.317
+"5,000 pages of 1",l,no bound (CA25T),7,322.91,322.33,658.559
+"5,000 pages of 1",l,enough room,7,490.37,490.72,1084.708
+"the same, then a move",l,no bound (CA25T),7,583.20,583.74,1328.716
+"the same, then a move",l,enough room,7,574.28,574.37,1755.098
+"a page of 50,000",l,no bound (CA25T),7,495.81,496.26,988.895
+"a page of 50,000",l,enough room,7,851.39,852.09,989.111
+"50 pages of 1,000",l,no bound (CA25T),7,622.58,623.26,989.213
+"50 pages of 1,000",l,enough room,7,687.56,688.24,993.956
+"a page of 50,000",l,room for notices only,7,800.45,800.28,989.108
+"opened, a page of 1",c,no bound (CA25T),7,256.22,256.40,622.363
+"opened, a page of 1",c,enough room,7,194.90,194.44,622.573
+"5,000 pages of 1",c,no bound (CA25T),7,242.01,242.11,696.313
+"5,000 pages of 1",c,enough room,7,360.34,360.23,1122.462
+"the same, then a move",c,no bound (CA25T),7,563.84,564.02,1328.716
+"the same, then a move",c,enough room,7,560.94,561.08,1755.098
+"a page of 50,000",c,no bound (CA25T),7,348.00,347.74,1057.868
+"a page of 50,000",c,enough room,7,719.14,719.48,1058.084
+"50 pages of 1,000",c,no bound (CA25T),7,274.53,274.25,1058.187
+"50 pages of 1,000",c,enough room,7,386.97,387.49,1062.929
+"a page of 50,000",c,room for notices only,7,582.24,582.64,1058.081

@@ -1,0 +1,14 @@
+# Step CA26M. ../gate.py explains the kinds.
+driver	ca26m/Main.agda	--cubical-compatible	CA26M.Program as a program
+library	ca26m/ca26m.agda-lib	name: cleap-agda-ca26m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26M/Certified.agda	--safe --cubical-compatible
+core-root	clients/CA26M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26M/Count.agda	--safe --cubical-compatible
+core-root	clients/CA26M/Forecast.agda	--safe --cubical-compatible
+core-root	clients/CA26M/Order.agda	--safe --cubical-compatible
+support-root	clients/CA26M/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca26m/run.py measures
+core-root	clients/CA26M/Programs.agda	--safe --cubical-compatible
+refused	test/refused/CA26M/LateIsForeseen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26M/NoWord.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26M/TriangleReuses.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26M/TwoUnitsAreEnough.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

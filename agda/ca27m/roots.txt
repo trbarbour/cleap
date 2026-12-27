@@ -1,0 +1,5 @@
+clients/CA27M/Account.agda
+clients/CA27M/Controls.agda
+clients/CA27M/Live.agda
+clients/CA27M/Room.agda
+clients/CA27M/Shapes.agda

@@ -1,0 +1,3 @@
+clients/CA27G/Index.agda
+clients/CA27G/Exact.agda
+clients/CA27G/Controls.agda

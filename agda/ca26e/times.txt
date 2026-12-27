@@ -1,0 +1,25 @@
+processors 4, load before 0.98
+milliseconds for 100 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+keys, decisions, engine | time | allocated | live
+one key, open, s | 24.98 (24.61 to 43.15) | 113456632 | 84864
+one key, open, t | 1087.49 (1058.32 to 1101.03) | 5136296680 | 804840
+one key, key 0 decided, s | 23.95 (23.63 to 40.98) | 103567832 | 87264
+one key, key 0 decided, t | 1082.24 (1066.35 to 1105.22) | 5075507080 | 825896
+all keys different, open, s | 22.83 (22.51 to 23.92) | 12456480 | 53576
+all keys different, open, t | 26.18 (24.93 to 26.86) | 23136704 | 93480
+all keys different, key 0 decided, s | 24.01 (23.07 to 31.33) | 13923576 | 88064
+all keys different, key 0 decided, t | 26.59 (25.77 to 36.62) | 24609224 | 88008
+8 keys in turns, open, s | 25.93 (24.96 to 42.36) | 110992632 | 88384
+8 keys in turns, open, t | 107.33 (104.80 to 114.91) | 535986280 | 164496
+8 keys in turns, key 0 decided, s | 25.92 (25.69 to 41.09) | 111027032 | 89352
+8 keys in turns, key 0 decided, t | 108.98 (108.11 to 131.83) | 550841480 | 168544
+8 keys in groups, open, s | 32.15 (31.91 to 32.60) | 149229432 | 90752
+8 keys in groups, open, t | 103.09 (102.04 to 110.71) | 529266280 | 176912
+8 keys in groups, key 0 decided, s | 32.05 (31.37 to 52.21) | 148211032 | 92080
+8 keys in groups, key 0 decided, t | 105.41 (102.96 to 193.55) | 538325480 | 178240
+24 keys in turns, open, s | 21.93 (21.35 to 43.59) | 66109104 | 93312
+24 keys in turns, open, t | 28.87 (28.16 to 54.32) | 83086752 | 89384
+24 keys in turns, key 0 decided, s | 22.17 (21.70 to 34.55) | 67186704 | 90928
+24 keys in turns, key 0 decided, t | 29.24 (28.86 to 32.81) | 88164352 | 109472
+nothing, -, - | 4.34 (3.86 to 5.39) | 122112 | 53576

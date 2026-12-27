@@ -1,0 +1,8 @@
+live MB, the most that a collection found
+coins | the first search | with 1 count | with 1,001 counts | with 1 walk of the points | CA25L's list, 1 walk
+2 and 3 | 0.05 | 0.05 | 0.13 | 0.88 | 0.88
+3 and 2 | 0.05 | 0.05 | 0.13 | 0.88 | 0.88
+1 and 1 | 0.05 | 0.05 | 0.12 | 1.70 | 1.70
+600 and 1,000 | 0.05 | 0.05 | 0.13 | 0.23 | 0.22
+1,000 and 1,001 | 0.04 | 0.07 | 0.13 | 0.07 | 0.07
+100,000 and 100,001 | 0.07 | 0.07 | 0.12 | 0.07 | 0.07
