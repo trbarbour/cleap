@@ -1,18 +1,18 @@
-import Cleap.Meta.Surface
+import Cleap.Category
+library_module generator
 
 /-!
-# Cleap.Bridge.LU5Scope: a choice whose guards hold for one alternative only (step LU5, a study)
+# Cleap.Meta.ChoiceScope: a choice whose guards hold for one alternative only (step LU5)
 
 doc/reports/REPORT-LU5.md. `g &> x <|> y` means `(g &> x) <|> y`, since `<|>` binds more loosely than `&>`. Step LU3 wrote it by mistake and got a plan that breaks `g`.
 
-`boundaries` finds these places in the text of a definition, where the brackets are still there. It is a function of the syntax and changes nothing. **No command, attribute or option uses it.** `scripts/lu5` makes
-a linter of it, for files that import that linter.
+`boundaries` finds these places in the text of a definition, where the brackets are still there. It is a function of the syntax and changes nothing. `Cleap.Meta.Surface` makes the linter `linter.cleap.choiceScope` of it (Tim's choice, 27 December 2026), and passes the kind of `g &> x`, which is declared there.
 
 * A **row** is `x₁ <|> x₂ <|> … <|> xₙ` without brackets around a part of it. One place is reported for each row: the first `<|>` whose left side is an unbracketed `… &> x`.
 * Brackets of either kind settle it: `g &> (x <|> y)` and `(g &> x) <|> y` aren't reported.
 -/
 
-namespace Cleap.Bridge.LU5Scope
+namespace Cleap.Meta.ChoiceScope
 
 open Lean
 
@@ -27,9 +27,9 @@ structure Boundary where
 def choice? (s : Syntax) : Option (Syntax × Syntax × Syntax) :=
   if s.isOfKind `«term_<|>_» then some (s[0], s[1], s[2]) else none
 
-/-- The guard and the rest of `g &> x`. -/
-def guarded? (s : Syntax) : Option (Syntax × Syntax) :=
-  if s.isOfKind ``Logic.Surface.ensureStx then some (s[0], s[2]) else none
+/-- The guard and the rest of `g &> x`, whose kind is `guard`. -/
+def guarded? (guard : SyntaxNodeKind) (s : Syntax) : Option (Syntax × Syntax) :=
+  if s.isOfKind guard then some (s[0], s[2]) else none
 
 /-- The nodes of a text, each before its parts. -/
 def nodes (s : Syntax) : List Syntax := Id.run do
@@ -38,18 +38,18 @@ def nodes (s : Syntax) : List Syntax := Id.run do
   return out.toList
 
 /-- The guards of `g₁ &> … &> gₙ &> x`, none if there is no guard. **What follows a guard starts where the next one would**, so one pass over the nodes is enough: brackets start before what is in them. -/
-def guards (s : Syntax) : List Syntax :=
-  ((nodes s).foldl (init := (s.getPos?, ([] : List Syntax))) fun (next, gs) x => match guarded? x with
+def guards (guard : SyntaxNodeKind) (s : Syntax) : List Syntax :=
+  ((nodes s).foldl (init := (s.getPos?, ([] : List Syntax))) fun (next, gs) x => match guarded? guard x with
     | some (g, rest) => if next.isSome && x.getPos? == next then (rest.getPos?, g :: gs) else (next, gs)
     | none => (next, gs)).2.reverse
 
 /-- **The places in a text**, one at most for each row. `settled` has the starts of the right sides whose row was reported already. -/
-def boundaries (s : Syntax) : List Boundary :=
+def boundaries (guard : SyntaxNodeKind) (s : Syntax) : List Boundary :=
   ((nodes s).foldl (init := (([] : List String.Pos.Raw), ([] : List Boundary))) fun (settled, found) x => match choice? x with
     | none => (settled, found)
     | some (left, token, right) =>
       let before := x.getPos?.any settled.contains
-      let gs := guards left
+      let gs := guards guard left
       let settled := if before || !gs.isEmpty then right.getPos?.toList ++ settled else settled
       (settled, if before || gs.isEmpty then found else ⟨token, gs⟩ :: found)).2.reverse
 
@@ -81,4 +81,4 @@ def Boundary.text (b : Boundary) : String :=
   • If not, write brackets around each guarded alternative: `(g &> x) <|> y`.\n\
   Either way this message goes away."
 
-end Cleap.Bridge.LU5Scope
+end Cleap.Meta.ChoiceScope

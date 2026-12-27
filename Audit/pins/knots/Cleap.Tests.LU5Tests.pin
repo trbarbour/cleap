@@ -1,1 +1,3 @@
 Cleap.Tests.LU5Tests.inMatch.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.LU5Tests.left.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.LU5Tests.right.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one

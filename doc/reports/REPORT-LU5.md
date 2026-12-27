@@ -1,11 +1,12 @@
 # Report: step LU5 (a first run from the guides, and a warning for a choice after guards)
 
-27 December 2026 · brief: `doc/TASK-LEAN-AFTER-1147.md`, LU5 · base: main 087b1f36 with the repair of PR 1205, Lean 4.36.0 · rule: `Cleap/Bridge/LU5Scope.lean` · tests: `Cleap/Tests/LU5Tests.lean` · protocol, linter, runs and patch: `scripts/lu5` · trace: `doc/trace/LU5.md`
+27 December 2026 · brief: `doc/TASK-LEAN-AFTER-1147.md`, LU5 · base: main 087b1f36 with the repair of PR 1205, Lean 4.36.0 · rule: `Cleap/Meta/ChoiceScope.lean` · tests: `Cleap/Tests/LU5Tests.lean` · protocol, scripts, runs and patch: `scripts/lu5` · trace: `doc/trace/LU5.md`
 
-**The guides work as written. A clean checkout gave its first answer after three and a half minutes, and a small desk schedule of my own was answered rightly at the first try. The mistake with brackets still gives a wrong plan without a word. A trial warning catches it, and speaks for only 2 of the repository's 2,016 logic definitions, which show the mistake on purpose.**
+**The guides work as written. A clean checkout gave its first answer after three and a half minutes, and a small desk schedule of my own was answered rightly at the first try. The mistake with brackets still gives a wrong plan without a word. A warning catches it, and speaks for only 2 of the repository's 2,016 logic definitions, which show the mistake on purpose.**
 
 - **This was a scripted rehearsal.** No new reader was available, and I know the code. It shows that the instructions are right, not that they are easy.
-- **For Tim to decide:** I recommend adopting the warning, and the new tutorial section after a person has tried it. Nothing live is changed here.
+- **Adopted:** Tim chose on 27 December 2026 to have the warning on for everyone (section 4).
+- **Still open:** the new tutorial section, after a person has tried it.
 
 ## 1. The first run
 
@@ -47,7 +48,9 @@ Two more things have to be known: a question about one value is about the query'
 
 `scripts/lu5/tutorial.patch` adds one section to the tutorial for all this, with the desk as its example. I ran its blocks in the printed order in the clean checkout, the deliberate mistake included, and compared the replies with the text.
 
-## 2. The warning
+## 2. The trial of the warning
+
+The trial's linter stood in `scripts/lu5/Warn.lean`, and only files that import it had the warning. It is replaced by the one in section 4. The numbers here are the trial's.
 
 `g &> x <|> y` means `(g &> x) <|> y`. For step LU3's example the warning stands at the `<|>`:
 
@@ -59,7 +62,7 @@ these guards hold only for the alternative on the left of this `<|>`: `atom!(a �
 Either way this message goes away.
 ```
 
-- **How it works.** `boundaries` reads the text of a definition, where the brackets still are. It is an ordinary function of the syntax. `scripts/lu5/Warn.lean` makes a Lean linter of it, with an option to switch it off. Only a file that imports that module has the warning.
+- **How it works.** `boundaries` reads the text of a definition, where the brackets still are. It is an ordinary function of the syntax. A Lean linter called it on each command, with an option to switch it off.
 - **It changes no meaning.** The tests' definitions were compiled without the linter, with it, and with it switched off: 395 constants, the same by the hash of each type and term. A linter runs after the definition is made.
 - **Both repairs mean what the message says.** With the brackets of the last line `loose` is the same definition (`rfl`). With the first repair the generated graph has `b ≤ 2` before both alternatives.
 - **Where it speaks and where not** is as fixed in the protocol, all cases: nested choices, rows of three (one message, at the first place), `let`, `match`, arguments, `=:=`, comments with brackets in them. It is silent for both kinds of brackets, for choices without a guard before them, and in ordinary Lean code.
@@ -74,11 +77,19 @@ Either way this message goes away.
 2. **Let one person who doesn't know CLeaP try the patched tutorial** before it goes in. That is the test that I can't do.
 3. The message for a plain `def` could say `noncomputable`. It comes from Lean's compiler, so the tutorial is the cheaper place.
 
-## 4. Reproduce
+## 4. Adopted: on for everyone
+
+- **Every file with `@[logic] def` has the warning.** The linter is in `Cleap/Meta/Surface.lean`, beside the syntax `&>`, and the rule is in `Cleap/Meta/ChoiceScope.lean`. The message is the trial's, with Lean's own line about the option at its end.
+- **`set_option linter.cleap.choiceScope false`** switches it off for a file, or with `in` for one definition. `linter.all` does so too.
+- **It reads logic definitions only.** The trial read every command. In the library's largest files that took up to 0.26 s. Now the same files take under 3 ms.
+- **It still changes no meaning:** 496 constants of the tests are the same with the option on and off. The new `mutual` block needs the option line on both sides: any `set_option`, also an unrelated one, changes the number in one lemma's name.
+- The two examples that show the mistake on purpose have the option. Nothing else in the repository needed a change.
+
+## 5. Reproduce
 
 ```sh
 lake build Cleap Cleap.Tests.LU5Tests
-cd scripts/lu5 && lake build && python3 check.py same && python3 check.py count
+python3 scripts/lu5/check.py same && python3 scripts/lu5/check.py count
 git apply scripts/lu5/tutorial.patch      # at the root of a checkout, then follow the tutorial's section 5
 ```
 

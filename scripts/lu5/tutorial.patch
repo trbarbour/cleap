@@ -54,7 +54,7 @@ index 7716af86..6e27b5da 100644
 +
 +### Brackets around a choice
 +
-+Suppose Ada must also work at least 2 hours on Monday, or else Ben 4. **`<|>` binds more loosely than `&>`**, so `g &> x <|> y` means `(g &> x) <|> y`, and `y` isn't under the guard `g`. CLeaP doesn't warn you. Open a bracket after the last guard that is meant for every alternative. Replace the last line of the query and the table's rules:
++Suppose Ada must also work at least 2 hours on Monday, or else Ben 4. **`<|>` binds more loosely than `&>`**, so `g &> x <|> y` means `(g &> x) <|> y`, and `y` isn't under the guard `g`. CLeaP warns you at the `<|>`. Open a bracket after the last guard that is meant for every alternative. Replace the last line of the query and the table's rules:
 +
 +```lean
 +  atom!(5 ≤ aMon + bMon) &> atom!(4 ≤ aTue + bTue) &> atom!(aMon + aTue ≤ 5) &>
@@ -65,7 +65,7 @@ index 7716af86..6e27b5da 100644
 +#logic_neg_table desk rules [guardAtom, letFree, guardsClash, alternatives]
 +```
 +
-+Now `#logic_neg_find` asks the table, since the query has choices, and says so. Without Ben on Monday there is still no result. Then take away the outer pair of brackets, so that the line reads `atom!(2 ≤ aMon) &> aMon <|> atom!(4 ≤ bMon) &> aMon`, and ask again. The reply is `has a result: 0`, with 4 hours for Ben on a day when he is away. That answers what is written. Put the brackets back.
++Now `#logic_neg_find` asks the table, since the query has choices, and says so. Without Ben on Monday there is still no result. Then take away the outer pair of brackets, so that the line reads `atom!(2 ≤ aMon) &> aMon <|> atom!(4 ≤ bMon) &> aMon`, and ask again. The warning names the guards that hold on the left only. The reply is `has a result: 0`, with 4 hours for Ben on a day when he is away. That answers what is written. Put the brackets back.
 +
  ## Where to go next
  

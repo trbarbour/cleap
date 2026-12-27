@@ -112,6 +112,7 @@ Thursday alone: either Ada opens with at least one hour, or Ben works at least f
 #logic_neg_table tight rules [guardAtom, letFree, guardsClash, alternatives]
 def runTight : RunReport tight.ctx tight.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
+set_option linter.cleap.choiceScope false in
 @[logic] def loose : N :=
   let need : N := free; let ma : N := free; let mb : N := free; let a : N := free; let b : N := free
   atom!(a ≤ ma) &> atom!(b ≤ mb) &> atom!(need ≤ a + b) &> atom!(1 ≤ a) &> b <|> atom!(4 ≤ b) &> b

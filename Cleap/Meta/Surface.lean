@@ -1,4 +1,5 @@
 import Cleap.Meta.Body
+import Cleap.Meta.ChoiceScope
 import Cleap.Meta.Names
 library_module generator
 
@@ -569,6 +570,23 @@ must carry `@[logic]`; a block without any falls through unchanged. -/
   let cmd := mkNode ``Parser.Command.mutual #[mkAtom "mutual", mkNullNode (members.map (·.decl)), mkAtom "end"]
   elabLogicGroup cmd members
 
+/-- `set_option linter.cleap.choiceScope false` switches the warning for `g &> x <|> y` off. -/
+register_option linter.cleap.choiceScope : Bool := {
+  defValue := true
+  descr := "warn where the guards before an unbracketed `<|>` hold for its left side only (step LU5)" }
+
+/-- The `@[logic]` declarations of a command: itself, or the members of a `mutual` block. -/
+def logicDecls (cmd : Syntax) : Array Syntax :=
+  let decls := if cmd.isOfKind ``Parser.Command.mutual then cmd[1].getArgs else #[cmd]
+  decls.filter fun d => d.isOfKind ``Parser.Command.declaration && (declAttrInstances d).any isLogicAttr
+
+/-- **The warning for `g &> x <|> y`**, which means `(g &> x) <|> y` (step LU5, on by default by Tim's choice of 27 December 2026). It reads the text of a logic definition after the definition was elaborated, so it can't change a meaning. Other commands have no `&>`, and aren't read. -/
+initialize addLinter {
+  name := `linter.cleap.choiceScope
+  run := withSetOptionIn fun cmd => do
+    for d in logicDecls cmd do
+      for b in Cleap.Meta.ChoiceScope.boundaries ``Logic.Surface.ensureStx d do
+        Linter.logLintIf linter.cleap.choiceScope b.token b.text }
 
 /-- **Naming a logic definition in `open … (…)`** (step E12.3, doc/TASK-E12.md F5, T5). A logic
 definition `P` declares no plain constant at `P` (D6: its lift `P.L`, its group `P.G`, its skeleton
