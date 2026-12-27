@@ -1,0 +1,9 @@
+# Step CA28E. ../gate.py explains the kinds.
+driver	ca28e/Main.agda	--cubical-compatible	CA28E.Program as a program; what ca28e/run.py compares, counts and times
+library	ca28e/ca28e.agda-lib	name: cleap-agda-ca28e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28E/Cursor.agda	--safe --cubical-compatible
+core-root	clients/CA28E/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA28E/Program.agda	--safe --cubical-compatible	reads requests and prints pages of a block's winners by the cursor and by number, the row behind them where none is made, the first row alone, and two wrong cursors; what ca28e/run.py compares, counts and times when compiled
+refused	test/refused/CA28E/RoundAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28E/StaleCopy.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,4 @@
+clients/CA27D/Controls.agda
+clients/CA27D/Cost.agda
+clients/CA27D/Exact.agda
+clients/CA27D/Index.agda

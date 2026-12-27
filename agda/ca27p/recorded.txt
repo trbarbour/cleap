@@ -1,0 +1,60 @@
+compared: 5760 queries: all rows by number, the numbers of these rows, how many there are, and that a plan's blocks share no row
+compared: the same rows by CA25F where the request covers the plan; and a row that two blocks have, or that there is none, without the splits
+queries: 5760
+  whose request covers the plan: 3236
+  without a successful row: 2035
+  with rows of several blocks: 981
+  where a block has rows before and after another block's: 463
+  where some row is in two blocks, if the splits are forgotten: 4260
+rows: 13248
+noticed: the blocks numbered one after the other, in 491 queries; the first key decided before the search, in 1051
+refused: 11 malformed requests
+what one request does: stores solved (store), ends of the search (ends), looks at a block for a key's bit (allows), looks at a path for a
+key's bit (kept-one), and draws followed to make a row's result (assigned). Engines: r the blocks, n rows to numbers, f CA25F, c the total,
+s all pairs of blocks
+request | engine | store | ends | allows | kept-one | assigned
+16 keys, 2 blocks of 4 draws, 1 row | r | 2 | 0 | 63 | 0 | 4
+16 keys, 2 blocks of 4 draws, 1 row | n | 2 | 0 | 81 | 0 | 0
+16 keys, 2 blocks of 4 draws, 1 row | f | 0 | 63 | 0 | 119 | 0
+16 keys, 2 blocks of 4 draws, 1 row | c | 2 | 0 | 0 | 0 | 0
+16 keys, 2 blocks of 4 draws, 1 row | s | 1 | 0 | 0 | 0 | 0
+16 keys, 2 blocks of 4 draws, 32 rows | r | 2 | 0 | 2032 | 0 | 128
+16 keys, 2 blocks of 4 draws, 32 rows | n | 2 | 0 | 3511 | 0 | 0
+16 keys, 2 blocks of 4 draws, 32 rows | f | 0 | 63 | 0 | 3824 | 0
+16 keys, 8 blocks of 4 draws, 1 row | r | 8 | 0 | 235 | 0 | 4
+16 keys, 8 blocks of 4 draws, 1 row | n | 8 | 0 | 259 | 0 | 0
+16 keys, 8 blocks of 4 draws, 1 row | f | 0 | 255 | 0 | 459 | 0
+16 keys, 8 blocks of 4 draws, 1 row | c | 8 | 0 | 0 | 0 | 0
+16 keys, 8 blocks of 4 draws, 1 row | s | 28 | 0 | 0 | 0 | 0
+16 keys, 8 blocks of 4 draws, 32 rows | r | 8 | 0 | 7536 | 0 | 128
+16 keys, 8 blocks of 4 draws, 32 rows | n | 8 | 0 | 12993 | 0 | 0
+16 keys, 8 blocks of 4 draws, 32 rows | f | 0 | 255 | 0 | 14704 | 0
+64 keys, 2 blocks of 4 draws, 1 row | r | 2 | 0 | 255 | 0 | 4
+64 keys, 2 blocks of 4 draws, 1 row | n | 2 | 0 | 321 | 0 | 0
+64 keys, 2 blocks of 4 draws, 1 row | f | 0 | 63 | 0 | 311 | 0
+64 keys, 2 blocks of 4 draws, 1 row | c | 2 | 0 | 0 | 0 | 0
+64 keys, 2 blocks of 4 draws, 1 row | s | 1 | 0 | 0 | 0 | 0
+64 keys, 2 blocks of 4 draws, 32 rows | r | 2 | 0 | 8176 | 0 | 128
+64 keys, 2 blocks of 4 draws, 32 rows | n | 2 | 0 | 14215 | 0 | 0
+64 keys, 2 blocks of 4 draws, 32 rows | f | 0 | 63 | 0 | 9968 | 0
+64 keys, 8 blocks of 4 draws, 1 row | r | 8 | 0 | 1003 | 0 | 4
+64 keys, 8 blocks of 4 draws, 1 row | n | 8 | 0 | 1075 | 0 | 0
+64 keys, 8 blocks of 4 draws, 1 row | f | 0 | 255 | 0 | 1227 | 0
+64 keys, 8 blocks of 4 draws, 1 row | c | 8 | 0 | 0 | 0 | 0
+64 keys, 8 blocks of 4 draws, 1 row | s | 28 | 0 | 0 | 0 | 0
+64 keys, 8 blocks of 4 draws, 32 rows | r | 8 | 0 | 32112 | 0 | 128
+64 keys, 8 blocks of 4 draws, 32 rows | n | 8 | 0 | 55665 | 0 | 0
+64 keys, 8 blocks of 4 draws, 32 rows | f | 0 | 255 | 0 | 39280 | 0
+64 keys, 32 blocks of 4 draws, 1 row | r | 32 | 0 | 3899 | 0 | 4
+64 keys, 32 blocks of 4 draws, 1 row | n | 32 | 0 | 3995 | 0 | 0
+64 keys, 32 blocks of 4 draws, 1 row | f | 0 | 1023 | 0 | 4795 | 0
+64 keys, 32 blocks of 4 draws, 1 row | c | 32 | 0 | 0 | 0 | 0
+64 keys, 32 blocks of 4 draws, 1 row | s | 496 | 0 | 0 | 0 | 0
+64 keys, 32 blocks of 4 draws, 32 rows | r | 32 | 0 | 124784 | 0 | 128
+64 keys, 32 blocks of 4 draws, 32 rows | n | 32 | 0 | 216377 | 0 | 0
+64 keys, 32 blocks of 4 draws, 32 rows | f | 0 | 1023 | 0 | 153456 | 0
+12 keys, 4 blocks of 10 draws, 1 row | r | 4 | 0 | 91 | 0 | 10
+12 keys, 4 blocks of 10 draws, 1 row | f | 0 | 8191 | 0 | 10235 | 0
+16 keys, 4 blocks of 14 draws, 1 row | r | 4 | 0 | 123 | 0 | 14
+16 keys, 4 blocks of 14 draws, 1 row | f | 0 | 131071 | 0 | 163835 | 0
+64 keys, 4 blocks of 62 draws, 1 row | r | 4 | 0 | 507 | 0 | 62

@@ -1,0 +1,12 @@
+# Step CA27D. ../gate.py explains the kinds.
+driver	ca27d/Main.agda	--cubical-compatible	CA27D.Program as a program; what ca27d/run.py compares, counts and times
+library	ca27d/ca27d.agda-lib	name: cleap-agda-ca27d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27D/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA27D/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA27D/Index.agda	--safe --cubical-compatible
+support-root	clients/CA27D/Program.agda	--safe --cubical-compatible	reads requests and prints the index at each prefix, the rows and the counts; what ca27d/run.py compares, counts and times when compiled
+refused	test/refused/CA27D/LastPlace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27D/PrefixAhead.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27D/PresetsForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27D/ToldOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

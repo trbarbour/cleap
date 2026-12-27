@@ -1,0 +1,46 @@
+compared: 18000 sequences of 46029 pages with 23330 rows: by the cursor and by number
+compared: the row behind each sequence, or its absence, where the cursor passes the rows and makes none
+queries: 3600
+  without a winner: 1663
+  with one winner: 388
+  with a repeated key, and winners: 652
+starts past the last row: 11182
+pages that run over the end: 2811
+pages of length 0: 6716
+noticed: a copied key that keeps its bit, in 1715 sequences; the first row after the last, in 5733
+refused: 11 malformed requests
+what one request does: equations told to the store (tell), digits of a number read (unrank), digits that the cursor turns (turn), copied
+keys that it passes (copy), copied bits that are worked out (val), and rows made (row, once for each and one more for each key)
+request | engine | tell | unrank | turn | copy | val | row
+16 keys, free keys last, 8 pages of 8 across the middle | s | 4 | 17 | 126 | 4 | 8 | 1024
+16 keys, free keys last, 8 pages of 8 across the middle | f | 4 | 1088 | 0 | 0 | 256 | 1024
+16 keys, free keys last, 8 pages of 8 across the middle | k | 4 | 17 | 132 | 4 | 4 | 16
+16 keys, free keys last, 8 pages of 8 across the middle | o | 4 | 17 | 0 | 0 | 4 | 16
+16 keys, copies last, 8 pages of 8 across the middle | s | 8 | 17 | 122 | 504 | 512 | 1024
+16 keys, copies last, 8 pages of 8 across the middle | f | 8 | 1088 | 0 | 0 | 512 | 1024
+16 keys, copies last, 8 pages of 8 across the middle | k | 8 | 17 | 128 | 512 | 8 | 16
+16 keys, copies last, 8 pages of 8 across the middle | o | 8 | 17 | 0 | 0 | 8 | 16
+64 keys, free keys last, 8 pages of 8 across the middle | s | 16 | 65 | 162 | 16 | 32 | 4096
+64 keys, free keys last, 8 pages of 8 across the middle | f | 16 | 4160 | 0 | 0 | 1024 | 4096
+64 keys, free keys last, 8 pages of 8 across the middle | k | 16 | 65 | 168 | 16 | 16 | 64
+64 keys, free keys last, 8 pages of 8 across the middle | o | 16 | 65 | 0 | 0 | 16 | 64
+64 keys, copies last, 8 pages of 8 across the middle | s | 32 | 65 | 146 | 2016 | 2048 | 4096
+64 keys, copies last, 8 pages of 8 across the middle | f | 32 | 4160 | 0 | 0 | 2048 | 4096
+64 keys, copies last, 8 pages of 8 across the middle | k | 32 | 65 | 152 | 2048 | 32 | 64
+64 keys, copies last, 8 pages of 8 across the middle | o | 32 | 65 | 0 | 0 | 32 | 64
+256 keys, free keys last, 8 pages of 8 across the middle | s | 64 | 257 | 306 | 64 | 128 | 16384
+256 keys, free keys last, 8 pages of 8 across the middle | f | 64 | 16448 | 0 | 0 | 4096 | 16384
+256 keys, free keys last, 8 pages of 8 across the middle | k | 64 | 257 | 312 | 64 | 64 | 256
+256 keys, free keys last, 8 pages of 8 across the middle | o | 64 | 257 | 0 | 0 | 64 | 256
+256 keys, free keys last, 1 page of 1 | s | 64 | 257 | 0 | 0 | 64 | 256
+256 keys, free keys last, 1 page of 1 | f | 64 | 257 | 0 | 0 | 64 | 256
+256 keys, free keys last, 1 page of 1 | k | 64 | 257 | 1 | 0 | 64 | 256
+256 keys, free keys last, 1 page of 1 | o | 64 | 257 | 0 | 0 | 64 | 256
+256 keys, copies last, 8 pages of 8 across the middle | s | 128 | 257 | 242 | 8064 | 8192 | 16384
+256 keys, copies last, 8 pages of 8 across the middle | f | 128 | 16448 | 0 | 0 | 8192 | 16384
+256 keys, copies last, 8 pages of 8 across the middle | k | 128 | 257 | 248 | 8192 | 128 | 256
+256 keys, copies last, 8 pages of 8 across the middle | o | 128 | 257 | 0 | 0 | 128 | 256
+256 keys, copies last, 1 page of 1 | s | 128 | 257 | 0 | 0 | 128 | 256
+256 keys, copies last, 1 page of 1 | f | 128 | 257 | 0 | 0 | 128 | 256
+256 keys, copies last, 1 page of 1 | k | 128 | 257 | 1 | 128 | 128 | 256
+256 keys, copies last, 1 page of 1 | o | 128 | 257 | 0 | 0 | 128 | 256
