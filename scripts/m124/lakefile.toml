@@ -1,0 +1,16 @@
+# Step M124 (doc/TASK-LEAN-AFTER-976.md): a second search on the original guards, outside the build. `run.sh` says how to use it.
+name = "M124Measure"
+defaultTargets = ["m124"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m124"
+root = "Measure"

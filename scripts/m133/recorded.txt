@@ -1,0 +1,184 @@
+== near, 60 facts: 559 cases, 473 without divisions; divisions 2486, vain 2309 (0.93); lines there at a vain one 70.1; lines made for them 166521, kept at the end 23998; evictions 0
+  all: 559 cases, line 117.1 ms; time against line: m51 1.000, look 0.954, twice 0.956; objects: m51 1.001, look 0.950, twice 0.953
+  without divisions: 473 cases, line 33.7 ms; time against line: m51 1.001, look 0.998, twice 1.000; objects: m51 1.000, look 1.000, twice 1.000
+  vain only: 14 cases, line 14.0 ms; time against line: m51 0.996, look 0.933, twice 0.936; objects: m51 1.001, look 0.931, twice 0.931
+  the divisions by themselves: line 7.8 ms, 0.066 of the search; look 0.314, twice 0.340; objects: look 0.384, twice 0.420
+  look/line in the 174 cases of 0.1 ms or more: median 0.97, 5th percentile 0.83, 95th 1.02, largest 1.08; slower 41, faster 133
+  most saved in one search: 0.3 ms of 4.9 (near.60 J:4467@1-1 tighter); more objects than line: 0 cases
+
+== near2, 60 facts: 267 cases, 166 without divisions; divisions 9483, vain 9144 (0.96); lines there at a vain one 131.7; lines made for them 1222677, kept at the end 25651; evictions 15
+  all: 267 cases, line 433.9 ms; time against line: m51 1.001, look 0.923, twice 0.923; objects: m51 1.001, look 0.914, twice 0.917
+  without divisions: 166 cases, line 29.5 ms; time against line: m51 1.000, look 0.995, twice 0.997; objects: m51 1.000, look 1.000, twice 1.000
+  vain only: 9 cases, line 22.2 ms; time against line: m51 1.002, look 0.891, twice 0.889; objects: m51 1.001, look 0.882, twice 0.882
+  the divisions by themselves: line 48.2 ms, 0.111 of the search; look 0.273, twice 0.286; objects: look 0.369, twice 0.388
+  look/line in the 183 cases of 0.1 ms or more: median 0.95, 5th percentile 0.85, 95th 1.02, largest 1.10; slower 31, faster 152
+  most saved in one search: 1.1 ms of 8.9 (near2.60 S:5561@2-3 looser); more objects than line: 0 cases
+
+== crowded, 60 facts: 877 cases, 764 without divisions; divisions 15992, vain 14132 (0.88); lines there at a vain one 148.6; lines made for them 2127793, kept at the end 30836; evictions 2038
+  all: 877 cases, line 2137.7 ms; time against line: m51 0.998, look 0.966, twice 0.971; objects: m51 1.000, look 0.958, twice 0.966
+  without divisions: 764 cases, line 357.1 ms; time against line: m51 0.999, look 1.000, twice 0.999; objects: m51 1.000, look 1.000, twice 1.000
+  vain only: 5 cases, line 47.5 ms; time against line: m51 0.999, look 0.949, twice 0.951; objects: m51 1.001, look 0.943, twice 0.943
+  the divisions by themselves: line 131.0 ms, 0.061 of the search; look 0.456, twice 0.513; objects: look 0.558, twice 0.635
+  look/line in the 334 cases of 0.1 ms or more: median 0.99, 5th percentile 0.90, 95th 1.02, largest 1.15; slower 110, faster 224
+  most saved in one search: 8.0 ms of 63.8 (crowded.60 T:107 leave); more objects than line: 0 cases
+
+== coupled, 60 facts: 1000 cases, 951 without divisions; divisions 1032, vain 833 (0.81); lines there at a vain one 33.0; lines made for them 29147, kept at the end 6111; evictions 0
+  all: 1000 cases, line 24.3 ms; time against line: m51 1.006, look 0.951, twice 0.954; objects: m51 1.001, look 0.943, twice 0.952
+  without divisions: 951 cases, line 9.9 ms; time against line: m51 1.004, look 0.998, twice 0.999; objects: m51 0.998, look 1.000, twice 1.000
+  vain only: 3 cases, line 1.1 ms; time against line: m51 1.028, look 0.911, twice 0.886; objects: m51 1.002, look 0.887, twice 0.887
+  the divisions by themselves: line 2.3 ms, 0.096 of the search; look 0.447, twice 0.497; objects: look 0.523, twice 0.596
+  look/line in the 49 cases of 0.1 ms or more: median 0.92, 5th percentile 0.83, 95th 1.00, largest 1.03; slower 4, faster 45
+  most saved in one search: 0.1 ms of 2.1 (coupled.60 J:97 tighter); more objects than line: 0 cases
+
+== small, 60 facts: 1000 cases, 939 without divisions; divisions 576, vain 462 (0.80); lines there at a vain one 11.2; lines made for them 6071, kept at the end 2082; evictions 0
+  all: 1000 cases, line 6.7 ms; time against line: m51 1.016, look 0.939, twice 0.945; objects: m51 1.000, look 0.935, twice 0.942
+  without divisions: 939 cases, line 2.9 ms; time against line: m51 1.008, look 1.001, twice 0.999; objects: m51 0.995, look 1.000, twice 1.000
+  vain only: 9 cases, line 0.4 ms; time against line: m51 1.036, look 0.853, twice 0.847; objects: m51 1.006, look 0.836, twice 0.836
+  the divisions by themselves: line 0.8 ms, 0.114 of the search; look 0.466, twice 0.503; objects: look 0.501, twice 0.554
+  look/line in the 13 cases of 0.1 ms or more: median 0.91, 5th percentile 0.78, 95th 0.96, largest 1.01; slower 1, faster 12
+  most saved in one search: 0.0 ms of 0.2 (small.60 I:552 tighter); more objects than line: 0 cases
+
+== units, 60 facts: 1000 cases, 1000 without divisions; divisions 0, vain 0 (0.00); lines there at a vain one 0.0; lines made for them 0, kept at the end 43; evictions 0
+  all: 1000 cases, line 4.0 ms; time against line: m51 1.008, look 1.001, twice 0.998; objects: m51 0.996, look 1.000, twice 1.000
+  without divisions: 1000 cases, line 4.0 ms; time against line: m51 1.008, look 1.001, twice 0.998; objects: m51 0.996, look 1.000, twice 1.000
+  the divisions by themselves: line 0.0 ms, 0.008 of the search; look 1.021, twice 0.988; objects: look 1.000, twice 1.000
+  most saved in one search: 0.0 ms of 0.0 (units.60 U:331 coefficient); more objects than line: 0 cases
+
+== twos, 60 facts: 1000 cases, 980 without divisions; divisions 89, vain 59 (0.66); lines there at a vain one 22.4; lines made for them 1432, kept at the end 1474; evictions 0
+  all: 1000 cases, line 11.5 ms; time against line: m51 1.004, look 0.993, twice 0.991; objects: m51 0.999, look 0.993, twice 0.997
+  without divisions: 980 cases, line 7.6 ms; time against line: m51 1.003, look 0.999, twice 0.998; objects: m51 0.998, look 1.000, twice 1.000
+  vain only: 6 cases, line 0.9 ms; time against line: m51 1.046, look 0.995, twice 0.970; objects: m51 1.001, look 0.969, twice 0.969
+  the divisions by themselves: line 0.2 ms, 0.021 of the search; look 0.691, twice 0.797; objects: look 0.726, twice 0.895
+  look/line in the 19 cases of 0.1 ms or more: median 0.99, 5th percentile 0.91, 95th 1.07, largest 1.11; slower 4, faster 15
+  most saved in one search: 0.0 ms of 0.3 (twos.60 V:395 drop); more objects than line: 0 cases
+
+== nines, 60 facts: 1000 cases, 933 without divisions; divisions 1881, vain 1540 (0.82); lines there at a vain one 30.0; lines made for them 49245, kept at the end 8563; evictions 0
+  all: 1000 cases, line 30.3 ms; time against line: m51 1.003, look 0.922, twice 0.926; objects: m51 1.001, look 0.920, twice 0.930
+  without divisions: 933 cases, line 14.6 ms; time against line: m51 1.003, look 1.000, twice 1.001; objects: m51 0.999, look 1.000, twice 1.000
+  vain only: 5 cases, line 1.7 ms; time against line: m51 0.982, look 0.809, twice 0.814; objects: m51 1.004, look 0.817, twice 0.817
+  the divisions by themselves: line 4.1 ms, 0.134 of the search; look 0.431, twice 0.477; objects: look 0.503, twice 0.563
+  look/line in the 73 cases of 0.1 ms or more: median 0.90, 5th percentile 0.74, 95th 1.02, largest 1.06; slower 13, faster 60
+  most saved in one search: 0.2 ms of 1.1 (nines.60 W:643 coefficient); more objects than line: 0 cases
+
+== sixties, 60 facts: 300 cases, 256 without divisions; divisions 20320, vain 19227 (0.95); lines there at a vain one 232.2; lines made for them 4502056, kept at the end 16147; evictions 497
+  all: 300 cases, line 220.9 ms; time against line: m51 0.971, look 0.431, twice 0.435; objects: m51 1.003, look 0.497, twice 0.509
+  without divisions: 256 cases, line 12.7 ms; time against line: m51 0.999, look 1.003, twice 0.997; objects: m51 1.000, look 1.000, twice 1.000
+  vain only: 3 cases, line 5.7 ms; time against line: m51 0.963, look 0.551, twice 0.539; objects: m51 1.005, look 0.595, twice 0.595
+  the divisions by themselves: line 158.5 ms, 0.717 of the search; look 0.238, twice 0.248; objects: look 0.333, twice 0.350
+  look/line in the 82 cases of 0.1 ms or more: median 0.70, 5th percentile 0.38, 95th 1.03, largest 1.08; slower 18, faster 64
+  most saved in one search: 50.8 ms of 69.8 (sixties.60 X:92 tighter); more objects than line: 0 cases
+
+== near, 15 facts: 559 cases, 273 without divisions; divisions 42684, vain 24261 (0.57); lines there at a vain one 583.8; lines made for them 14211020, kept at the end 223668; evictions 67718
+  all: 559 cases, line 2697.6 ms; time against line: m51 0.982, look 0.876, twice 0.883; objects: m51 1.001, look 0.878, twice 0.886
+  without divisions: 273 cases, line 13.7 ms; time against line: m51 1.000, look 1.000, twice 0.997; objects: m51 1.000, look 1.000, twice 1.000
+  vain only: 5 cases, line 2.6 ms; time against line: m51 0.999, look 0.862, twice 0.857; objects: m51 1.001, look 0.854, twice 0.854
+  the divisions by themselves: line 661.7 ms, 0.245 of the search; look 0.513, twice 0.537; objects: look 0.524, twice 0.558
+  look/line in the 315 cases of 0.1 ms or more: median 0.88, 5th percentile 0.73, 95th 1.01, largest 1.05; slower 23, faster 292
+  most saved in one search: 2.9 ms of 20.3 (near.15 G:392@1-1 tighter); more objects than line: 0 cases
+
+== near2, 15 facts: 267 cases, 70 without divisions; divisions 42775, vain 20170 (0.47); lines there at a vain one 733.2; lines made for them 14829630, kept at the end 182309; evictions 50123
+  all: 267 cases, line 2725.3 ms; time against line: m51 0.969, look 0.859, twice 0.869; objects: m51 1.001, look 0.865, twice 0.878
+  without divisions: 70 cases, line 4.1 ms; time against line: m51 1.000, look 1.003, twice 1.017; objects: m51 1.000, look 1.000, twice 1.000
+  vain only: 2 cases, line 1.0 ms; time against line: m51 1.006, look 0.721, twice 0.701; objects: m51 1.003, look 0.690, twice 0.690
+  the divisions by themselves: line 880.6 ms, 0.323 of the search; look 0.600, twice 0.626; objects: look 0.611, twice 0.647
+  look/line in the 211 cases of 0.1 ms or more: median 0.87, 5th percentile 0.74, 95th 0.99, largest 1.05; slower 6, faster 205
+  most saved in one search: 5.9 ms of 23.8 (near2.15 S:9715@2-1 coefficient); more objects than line: 0 cases
+
+== crowded, 15 facts: 877 cases, 603 without divisions; divisions 83312, vain 32794 (0.39); lines there at a vain one 711.3; lines made for them 23390422, kept at the end 250664; evictions 65483
+  all: 877 cases, line 5575.2 ms; time against line: m51 0.977, look 0.889, twice 0.904; objects: m51 1.001, look 0.886, twice 0.907
+  without divisions: 603 cases, line 83.7 ms; time against line: m51 0.999, look 1.000, twice 1.000; objects: m51 1.000, look 1.000, twice 1.000
+  the divisions by themselves: line 1760.2 ms, 0.316 of the search; look 0.676, twice 0.715; objects: look 0.690, twice 0.746
+  look/line in the 355 cases of 0.1 ms or more: median 0.92, 5th percentile 0.74, 95th 1.01, largest 1.10; slower 44, faster 311
+  most saved in one search: 6.8 ms of 17.3 (crowded.15 T:130 coefficient); more objects than line: 1 cases
+
+== coupled, 15 facts: 1000 cases, 928 without divisions; divisions 6452, vain 3846 (0.60); lines there at a vain one 383.6; lines made for them 1482882, kept at the end 25777; evictions 6657
+  all: 1000 cases, line 211.8 ms; time against line: m51 0.990, look 0.837, twice 0.847; objects: m51 1.001, look 0.840, twice 0.856
+  without divisions: 928 cases, line 8.1 ms; time against line: m51 1.003, look 1.002, twice 1.002; objects: m51 0.998, look 1.000, twice 1.000
+  vain only: 1 cases, line 0.2 ms; time against line: m51 1.002, look 0.710, twice 0.794; objects: m51 1.003, look 0.714, twice 0.714
+  the divisions by themselves: line 69.3 ms, 0.327 of the search; look 0.510, twice 0.544; objects: look 0.531, twice 0.577
+  look/line in the 71 cases of 0.1 ms or more: median 0.86, 5th percentile 0.72, 95th 0.99, largest 1.04; slower 4, faster 67
+  most saved in one search: 2.3 ms of 13.6 (coupled.15 J:79 leave); more objects than line: 0 cases
+
+== small, 15 facts: 1000 cases, 939 without divisions; divisions 576, vain 460 (0.80); lines there at a vain one 11.2; lines made for them 6021, kept at the end 2092; evictions 14
+  all: 1000 cases, line 6.7 ms; time against line: m51 1.010, look 0.936, twice 0.939; objects: m51 1.000, look 0.935, twice 0.942
+  without divisions: 939 cases, line 2.9 ms; time against line: m51 1.008, look 1.002, twice 0.999; objects: m51 0.995, look 1.000, twice 1.000
+  vain only: 9 cases, line 0.4 ms; time against line: m51 1.007, look 0.837, twice 0.833; objects: m51 1.006, look 0.836, twice 0.836
+  the divisions by themselves: line 0.8 ms, 0.115 of the search; look 0.469, twice 0.507; objects: look 0.505, twice 0.559
+  look/line in the 12 cases of 0.1 ms or more: median 0.90, 5th percentile 0.87, 95th 0.95, largest 0.96; slower 0, faster 12
+  most saved in one search: 0.0 ms of 0.2 (small.15 I:552 tighter); more objects than line: 0 cases
+
+== units, 15 facts: 1000 cases, 1000 without divisions; divisions 0, vain 0 (0.00); lines there at a vain one 0.0; lines made for them 0, kept at the end 43; evictions 0
+  all: 1000 cases, line 4.1 ms; time against line: m51 1.009, look 1.001, twice 0.998; objects: m51 0.996, look 1.000, twice 1.000
+  without divisions: 1000 cases, line 4.1 ms; time against line: m51 1.009, look 1.001, twice 0.998; objects: m51 0.996, look 1.000, twice 1.000
+  the divisions by themselves: line 0.0 ms, 0.008 of the search; look 1.022, twice 0.986; objects: look 1.000, twice 1.000
+  most saved in one search: 0.0 ms of 0.0 (units.15 U:792 drop); more objects than line: 0 cases
+
+== twos, 15 facts: 1000 cases, 980 without divisions; divisions 89, vain 55 (0.62); lines there at a vain one 20.8; lines made for them 1248, kept at the end 1596; evictions 104
+  all: 1000 cases, line 11.7 ms; time against line: m51 0.995, look 0.992, twice 0.989; objects: m51 0.999, look 0.994, twice 0.998
+  without divisions: 980 cases, line 7.8 ms; time against line: m51 1.001, look 0.999, twice 0.998; objects: m51 0.998, look 1.000, twice 1.000
+  vain only: 5 cases, line 0.7 ms; time against line: m51 0.963, look 0.957, twice 0.926; objects: m51 1.001, look 0.966, twice 0.966
+  the divisions by themselves: line 0.2 ms, 0.021 of the search; look 0.719, twice 0.825; objects: look 0.745, twice 0.919
+  look/line in the 20 cases of 0.1 ms or more: median 0.99, 5th percentile 0.92, 95th 1.02, largest 1.06; slower 6, faster 14
+  most saved in one search: 0.0 ms of 0.3 (twos.15 V:80 drop); more objects than line: 0 cases
+
+== nines, 15 facts: 1000 cases, 905 without divisions; divisions 11303, vain 6900 (0.61); lines there at a vain one 407.3; lines made for them 2823669, kept at the end 32465; evictions 6813
+  all: 1000 cases, line 248.8 ms; time against line: m51 0.985, look 0.732, twice 0.747; objects: m51 1.001, look 0.745, twice 0.766
+  without divisions: 905 cases, line 11.9 ms; time against line: m51 1.001, look 0.998, twice 0.998; objects: m51 0.999, look 1.000, twice 1.000
+  vain only: 1 cases, line 0.1 ms; time against line: m51 1.019, look 0.862, twice 0.844; objects: m51 1.004, look 0.846, twice 0.846
+  the divisions by themselves: line 128.1 ms, 0.515 of the search; look 0.491, twice 0.521; objects: look 0.512, twice 0.553
+  look/line in the 95 cases of 0.1 ms or more: median 0.87, 5th percentile 0.61, 95th 1.00, largest 1.04; slower 6, faster 89
+  most saved in one search: 3.4 ms of 11.3 (nines.15 W:899 leave); more objects than line: 0 cases
+
+== sixties, 15 facts: 300 cases, 217 without divisions; divisions 62115, vain 38692 (0.62); lines there at a vain one 709.4; lines made for them 27526501, kept at the end 73487; evictions 13364
+  all: 300 cases, line 1435.7 ms; time against line: m51 0.969, look 0.534, twice 0.550; objects: m51 1.002, look 0.527, twice 0.547
+  without divisions: 217 cases, line 3.7 ms; time against line: m51 0.990, look 0.996, twice 0.988; objects: m51 0.999, look 1.000, twice 1.000
+  the divisions by themselves: line 1242.0 ms, 0.865 of the search; look 0.480, twice 0.496; objects: look 0.482, twice 0.504
+  look/line in the 92 cases of 0.1 ms or more: median 0.54, 5th percentile 0.29, 95th 0.98, largest 1.16; slower 1, faster 91
+  most saved in one search: 27.8 ms of 42.3 (sixties.15 X:249 leave); more objects than line: 0 cases
+
+== by the lines of the archive at a vain division
+  below 10: 92 cases, 674 vain divisions; pass: time 0.459, objects 0.510; search: time 0.880
+  below 50: 351 cases, 7649 vain divisions; pass: time 0.487, objects 0.563; search: time 0.895
+  below 200: 355 cases, 40050 vain divisions; pass: time 0.369, objects 0.469; search: time 0.935
+  200 or more: 830 cases, 126511 vain divisions; pass: time 0.572, objects 0.585; search: time 0.832
+
+60 facts, near: R0 1.000 True; R1 time 0.954, objects 0.950 True; R2 False; R3 1.02 True; R4 +0.002 True
+60 facts, near2: R0 1.001 True; R1 time 0.923, objects 0.914 True; R2 True; R3 1.02 True; R4 +0.001 True
+60 facts, crowded: R0 0.998 True; R1 time 0.966, objects 0.958 True; R2 False; R3 1.02 True; R4 +0.005 True
+60 facts, coupled: R0 1.006 True; R1 time 0.951, objects 0.943 True; R2 False; R3 1.00 True; R4 +0.003 True
+60 facts, small: R0 1.016 True; R1 time 0.939, objects 0.935 True; R2 True; R3 0.96 True; R4 +0.007 True
+60 facts, units: R0 1.008 True; R1 time 1.001, objects 1.000 True; R2 False; R3 1.00 True; R4 -0.003 True
+60 facts, twos: R0 1.004 True; R1 time 0.993, objects 0.993 True; R2 False; R3 1.07 False; R4 -0.002 True
+60 facts, nines: R0 1.003 True; R1 time 0.922, objects 0.920 True; R2 True; R3 1.02 True; R4 +0.004 True
+60 facts, sixties: R0 0.971 True; R1 time 0.431, objects 0.497 True; R2 True; R3 1.03 True; R4 +0.004 True
+15 facts, near: R0 0.982 True; R1 time 0.876, objects 0.878 True; R2 True; R3 1.01 True; R4 +0.007 True
+15 facts, near2: R0 0.969 False; R1 time 0.859, objects 0.865 True; R2 True; R3 0.99 True; R4 +0.010 False
+15 facts, crowded: R0 0.977 True; R1 time 0.889, objects 0.886 True; R2 True; R3 1.01 True; R4 +0.015 False
+15 facts, coupled: R0 0.990 True; R1 time 0.837, objects 0.840 True; R2 True; R3 0.99 True; R4 +0.010 False
+15 facts, small: R0 1.010 True; R1 time 0.936, objects 0.935 True; R2 True; R3 0.95 True; R4 +0.003 True
+15 facts, units: R0 1.009 True; R1 time 1.001, objects 1.000 True; R2 False; R3 1.00 True; R4 -0.003 True
+15 facts, twos: R0 0.995 True; R1 time 0.992, objects 0.994 True; R2 False; R3 1.02 True; R4 -0.003 True
+15 facts, nines: R0 0.985 True; R1 time 0.732, objects 0.745 True; R2 True; R3 1.00 True; R4 +0.014 False
+15 facts, sixties: R0 0.969 False; R1 time 0.534, objects 0.527 True; R2 True; R3 0.98 True; R4 +0.015 False
+R2: 11 of 18
+
+== The second run: the same counts and objects in every case. Its rules
+60 facts, near: R0 0.999 True; R1 time 0.954, objects 0.950 True; R2 False; R3 1.04 True; R4 -0.001 True
+60 facts, near2: R0 1.000 True; R1 time 0.921, objects 0.914 True; R2 True; R3 1.05 True; R4 +0.001 True
+60 facts, crowded: R0 0.998 True; R1 time 0.967, objects 0.958 True; R2 False; R3 1.03 True; R4 +0.004 True
+60 facts, coupled: R0 1.006 True; R1 time 0.951, objects 0.943 True; R2 False; R3 1.02 True; R4 +0.005 True
+60 facts, small: R0 1.007 True; R1 time 0.938, objects 0.935 True; R2 True; R3 0.94 True; R4 +0.003 True
+60 facts, units: R0 1.010 True; R1 time 1.001, objects 1.000 True; R2 False; R3 1.00 True; R4 -0.003 True
+60 facts, twos: R0 1.004 True; R1 time 0.997, objects 0.993 True; R2 False; R3 1.04 True; R4 -0.006 True
+60 facts, nines: R0 1.003 True; R1 time 0.924, objects 0.920 True; R2 True; R3 1.01 True; R4 +0.007 True
+60 facts, sixties: R0 0.973 True; R1 time 0.431, objects 0.497 True; R2 True; R3 1.02 True; R4 +0.005 True
+15 facts, near: R0 0.980 True; R1 time 0.876, objects 0.878 True; R2 True; R3 1.00 True; R4 +0.006 True
+15 facts, near2: R0 0.969 False; R1 time 0.860, objects 0.865 True; R2 True; R3 1.00 True; R4 +0.009 True
+15 facts, crowded: R0 0.976 True; R1 time 0.890, objects 0.886 True; R2 True; R3 1.01 True; R4 +0.012 False
+15 facts, coupled: R0 0.989 True; R1 time 0.837, objects 0.840 True; R2 True; R3 0.99 True; R4 +0.009 True
+15 facts, small: R0 1.010 True; R1 time 0.941, objects 0.935 True; R2 True; R3 0.96 True; R4 -0.000 True
+15 facts, units: R0 1.008 True; R1 time 1.000, objects 1.000 True; R2 False; R3 1.00 True; R4 -0.002 True
+15 facts, twos: R0 1.009 True; R1 time 0.992, objects 0.994 True; R2 False; R3 1.01 True; R4 +0.003 True
+15 facts, nines: R0 0.984 True; R1 time 0.733, objects 0.745 True; R2 True; R3 1.00 True; R4 +0.014 False
+15 facts, sixties: R0 0.970 True; R1 time 0.535, objects 0.527 True; R2 True; R3 1.00 True; R4 +0.016 False
+R2: 11 of 18
