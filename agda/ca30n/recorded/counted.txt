@@ -1,0 +1,11 @@
+calls of `known`, one for each key compared and one at the end of a list; enough places and work unless it says otherwise
+query | CA28M, work | CA29N, work | CA29M, both limits | this step, both limits | of these for finding the keys | for questions | questions | this step without work | without places
+c 12 | 8599 | 3198 | 3198 | 3198 | 1158 | 2040 | 90 | 0 | 3198
+c 40 | 267039 | 102500 | 102500 | 102500 | 35220 | 67280 | 860 | 0 | 102500
+r 3 | 2888 | 425 | 425 | 425 | 120 | 305 | 63 | 0 | 425
+r 5 | 111491 | 9161 | 9161 | 9161 | 2036 | 7125 | 1023 | 0 | 9161
+l 12 | 2058 | 1458 | 1458 | 1458 | 1158 | 300 | 12 | 0 | 1458
+l 40 | 44940 | 38460 | 38460 | 38460 | 35220 | 3240 | 40 | 0 | 38460
+t 12 | 2140 | 1248 | 1248 | 1248 | 1158 | 90 | 12 | 0 | 1248
+o 3 | 1516 | 258 | 258 | 258 | 120 | 138 | 27 | 0 | 258
+o 5 | 21362 | 3206 | 3206 | 3206 | 2036 | 1170 | 165 | 0 | 3206

@@ -1,0 +1,13 @@
+# Step CA30N. ../gate.py explains the kinds.
+driver	ca30n/Main.agda	--cubical-compatible	CA30N.Program as a program; what ca30n/run.py runs
+library	ca30n/ca30n.agda-lib	name: cleap-agda-ca30n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30N/Balance.agda	--safe --cubical-compatible
+core-root	clients/CA30N/Both.agda	--safe --cubical-compatible
+core-root	clients/CA30N/BothRight.agda	--safe --cubical-compatible
+core-root	clients/CA30N/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA30N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up, through CA29M.Program
+core-root	clients/CA30N/Session.agda	--safe --cubical-compatible
+core-root	clients/CA30N/SessionRight.agda	--safe --cubical-compatible
+refused	test/refused/CA30N/OtherFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30N/OtherTree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30N/WorkComesBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
