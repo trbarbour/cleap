@@ -104,19 +104,16 @@ the adapter: throws the interruption
 #guard_msgs in
 #eval feed (at_ 1) 1 {} true
 
-/-! ## What the command says to its user -/
+/-! ## What the command says to its user
 
-/--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
--/
+Until step M107A (PR 1050) both requests ended in the same "maximum recursion depth has been reached". The command now reads the reason at every public number that is written out. The adapter above still reads as the command did before. -/
+
+/-- error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit -/
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 5001)) runBoxes) by (.guards (lines 3)) as right
 /--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
+error: #logic_neg_confirm: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 2
+Other evidence may exist
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 2001)) runBoxes) by (.guards (lines 1)) as wrong

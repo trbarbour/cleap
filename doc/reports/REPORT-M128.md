@@ -21,7 +21,10 @@ the same environment and carried the same exception.
 | `try … catch` in `runConfirm` | an ordinary error | the same branch for a rejection and for a limit |
 | `readRefusal`, the search for a reason | nothing of the kernel's error | if it finds nothing, the first error is shown. **If it stops, its own error replaces the first** |
 
-So the command gives one and the same message for right evidence at 5,001 (the kernel stopped) and for wrong evidence at 2,001 (the kernel rejected it, and the search stopped): "maximum recursion depth has been reached". `M128Tests` pins both.
+So the command gives one and the same message for right evidence at 5,001 (the kernel stopped) and for wrong evidence at 2,001 (the kernel rejected it, and the search stopped): "maximum recursion depth has been reached".
+
+**Since then step M107A (PR 1050) has landed.** The command now names the wrong line at 2,001, and for right evidence at 5,001 it shows the kernel's "deep recursion detected". `M128Tests` pins that. The route is the same, and so is the cause: where a number is itself a long computation, right and wrong evidence can still end alike, and no
+message says that nothing was decided. Everything else in this report is about the base.
 
 **A second place, in `#logic_neg_show`:** `NegShow.confirms` asks the kernel itself, has the constructor, and turns all of them into text, the interruption too. An interruption there counts as "not confirmed" (`shown` in the tests). It is left as it is.
 
@@ -113,4 +116,4 @@ measured here, because no command uses the adapter. The largest single differenc
 
 ## 7. Checks
 
-On 6e98e1c3, all exit 0: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py` and `scripts/m128/run.sh`. There is no Python here. Left to CI: `scripts/test-checks.sh`.
+On 6e98e1c3, and again with main 30d74324 merged, all exit 0: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py` and `scripts/m128/run.sh`. There is no Python here. Left to CI: `scripts/test-checks.sh`.
