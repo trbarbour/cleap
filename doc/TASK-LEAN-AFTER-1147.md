@@ -4,7 +4,7 @@
 
 ## Dispatch
 
-**Eighteen independent starts** from [#1199](https://github.com/trbarbour/cleap/tree/087b1f369ed54d39dcb70968ec6951830119a4de). Reserve one user thread for LU5. Start M143, M144, M145, REP117, REP118 and REP123 early. Fill available slots from the remaining briefs. Check existing owners first. Claude schedules and integrates. These studies grant no public changes.
+**Nineteen independent starts** from [#1199](https://github.com/trbarbour/cleap/tree/087b1f369ed54d39dcb70968ec6951830119a4de). Reserve one user thread for LU5. Start M143, M144, M145, REP117, REP118 and REP123 early. Fill available slots from the remaining briefs. Check existing owners first. Claude schedules and integrates. These studies grant no public changes.
 
 ## Delivery
 
