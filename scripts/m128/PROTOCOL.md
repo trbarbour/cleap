@@ -29,3 +29,9 @@ its own, that exception replaces the first.
 
 `run.sh` takes the request `boxes` of step M98 and its table without `guardsClash`, at the public numbers 1, 100, 1,000, 2,001, 4,000, 5,001 and 8,000, with right and with wrong evidence, under the usual limits, a depth of 200 and of 20,000, and a limit of 1 thousand heartbeats
 for the kernel: 2 · 7 · 2 · 4 = 112 checks by each route, each in a state of its own. The claim fails if one is accepted by one route only, if the environments then differ, if the exceptions' texts differ, or if the adapter throws where it should answer. The time of both routes is compared at the median. Half a second or 5% more is a loss.
+
+## After the first run
+
+The first counted run broke the claim in 14 of 112 checks, all with the limit of 1 thousand heartbeats and the smaller table: `checked` rejected and the adapter stopped at the heartbeats. The cause was the adapter, not chance. The kernel counts heartbeats for each thread, and `addDeclCore`
+goes on counting where the check before ended. `Lean.addDecl` starts at 0 only because registering a theorem happens to run a task on the same thread. The adapter now checks in a task of its own (`checkFresh`), and `M128Tests` pins the difference. The run was repeated whole, with the
+claim and the inputs unchanged. The requirement this belongs to is R2.

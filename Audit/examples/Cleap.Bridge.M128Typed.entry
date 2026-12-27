@@ -1,0 +1,1 @@
+an adapter that keeps the kernel's answer by its constructor: accepted, rejected, or stopped and at which limit; no command uses it (step M128)
