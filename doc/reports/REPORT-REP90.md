@@ -1,6 +1,6 @@
 # Report: step REP90 (1,994 tails for seven shared fields)
 
-26 December 2026 · Claude for Timothy Barbour · Brief [REP90](../TASK-LEAN-AFTER-928.md) · Base `@BASE@` · Lean 4.36.0 · Tests `Cleap/Tests/REP90Best.lean` · Trace [REP90](../trace/REP90.md)
+26 December 2026 · Claude for Timothy Barbour · Brief [REP90](../TASK-LEAN-AFTER-928.md) · Base `e5802be8` (`main` with #998) · Lean 4.36.0 · Tests `Cleap/Tests/REP90Best.lean` · Trace [REP90](../trace/REP90.md)
 
 ## 1. Answer
 
