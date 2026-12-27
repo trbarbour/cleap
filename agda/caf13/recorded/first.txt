@@ -1,0 +1,4 @@
+The first run of the three jobs. Its records are incomplete (doc/trace/CAF13.md), but the kernel's count of memory doesn't come from them.
+studies1: exit 0, 723 s, peak 6247 MB, resident 6403 MB, killed {}, repeated 0
+studies2: exit 0, 761 s, peak 5621 MB, resident 5777 MB, killed {}, repeated 0
+studies3: exit 0, 686 s, peak 3240 MB, resident 3279 MB, killed {}, repeated 0
