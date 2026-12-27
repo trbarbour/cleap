@@ -1,0 +1,9 @@
+# Step CA26Q. ../gate.py explains the kinds.
+driver	ca26q/Main.agda	--cubical-compatible	CA26Q.Program as a program; what ca26q/run.py compares, counts and times
+library	ca26q/ca26q.agda-lib	name: cleap-agda-ca26q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26Q/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26Q/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA26Q/Right.agda	--safe --cubical-compatible
+support-root	clients/CA26Q/Program.agda	--safe --cubical-compatible	reads four limits and commands, and prints what the desk shows and charges; what ca26q/run.py compares, counts and times when compiled
+refused	test/refused/CA26Q/NameAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26Q/SharedPromise.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
