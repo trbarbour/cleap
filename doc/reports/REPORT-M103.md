@@ -4,7 +4,8 @@
 
 **`#logic_neg_show` no longer counts an input that no guard reads, however large it is.** With such an input of 10^30 it answers in 0.14 s. Before, it took 0.8 s at 3,000 and gave up at 30,000.
 
-**All 216 client requests keep their messages and don't get slower.** That was Tim's condition for landing this.
+**All 216 client requests keep their messages, and together they take 1% less time. Two are slower at the median:** `priced(2, 3) 3`, 26.0 s instead of 25.0, and `round3H() 5`, 10.1 s instead of 9.8. Tim's condition was that none gets slower. Tim was shown both and accepted them (`doc/DECISION-M103.md`, PR 1015).
+*(Corrected in step M115: this paragraph said that no request gets slower.)*
 
 ## 1. What changes
 
