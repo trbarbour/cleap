@@ -42,6 +42,12 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 [CA22](REVIEW-AGDA-CA22.md) covers the restart counterexample. [CA23](REVIEW-AGDA-CA23.md) corrects the account of compiled single-block demand and reviews Saved. Use the current checkpoint above for subsequent landings and assignments.
 
+## Standing usability assignment
+
+Tim reserved **one ongoing Claude thread** for CA usability and documentation. Keep [CAU1](TASK-AGDA-CAU1.md) active across rounds, with one owner at a time. The first task is a clean run of [the tutorial in #1042](https://github.com/trbarbour/cleap/pull/1042), including the Agda equality, its expected failures and the change from twos to threes. The initial review checked the model and shell syntax. A compiled walkthrough still needs evidence.
+
+At each review check [CAU1's progress](https://github.com/trbarbour/cleap/pulls?q=is%3Apr+CAU1), then refresh this paragraph with the tested guide and source revisions, the first outstanding obstacle and the next user exercise. Keep the assignment even when the current exercise is complete. Preserve any feedback from Tim separately from Claude's own trials.
+
 ## Parallel work and landing
 
 Tim wants Claude to choose concurrency according to capacity. Prefer useful independent work while CI runs. Check ownership first. Give each study a fixed landed basis, disjoint files, explicit acceptance tests and a negative control. No pending or sibling result supplies a premise, expected output or benchmark baseline. Where a theorem fails, preserve the counterexample and prove the strongest useful correction. Stagger large checks and reserve exclusive timing slots across streams.
