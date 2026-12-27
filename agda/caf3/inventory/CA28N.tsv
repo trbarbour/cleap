@@ -1,0 +1,14 @@
+# Step CA28N. ../gate.py explains the kinds.
+driver	ca28n/Main.agda	--cubical-compatible	CA28N.Program as a program
+library	ca28n/ca28n.agda-lib	name: cleap-agda-ca28n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28N/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA28N/Client.agda	--safe --cubical-compatible
+core-root	clients/CA28N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28N/First.agda	--safe --cubical-compatible
+core-root	clients/CA28N/Latency.agda	--safe --cubical-compatible
+core-root	clients/CA28N/Later.agda	--safe --cubical-compatible
+support-root	clients/CA28N/Program.agda	--safe --cubical-compatible	forces the answers while it adds them up; what ca28n/run.py measures
+refused	test/refused/CA28N/NotSmall.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28N/RefusedIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28N/SearchIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28N/TooFewRefused.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
