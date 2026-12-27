@@ -40,3 +40,17 @@ The coordinator chose it on 26 December, after the audit was split (PR 785) and 
 | No group goes to a part that nobody runs | `deal` refuses a part that isn't in `PARTS`; the policy's self-test holds `PARTS` to CI's list | A fourth name in `STUDIES`: refused. CI's list without `studies3`: refused |
 
 The model in `agda/caf6/` stays as it was, with two jobs. It replays commits up to `b2da52df`.
+
+## Five study jobs (27 December, a change of its own)
+
+The integrator asked for more room, because about twenty Agda changes wait and a landing at 23:26 UTC took 1,185, 1,158 and 931 seconds.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes while the waiting studies land. A job spends about 290 seconds on the toolchain and the sources whatever its share, and the groups of all jobs together took about 2,370 | `STUDIES` in `agda/scripts/check.sh` has five parts, and so has the matrix in `ci.yml`. That gives about 760 seconds for a job, and about 920 after forty more studies of 20 seconds | The times of the change's own run |
+| Enough runners | Two jobs more for each run with Agda changes | In the runs since 18:00 UTC on 26 December GitHub ran up to 40 jobs at once, and half of them waited 7 seconds or less |
+| Enough memory for four groups at once on a machine of 16 GB | The dealing | From CAF13's measurements: the four largest groups of one job come to at most 12.4 GB, in `studies2`. With three jobs it was 11.6 GB |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | On the tree of `e5802be8`: 1,658 files, each once, before and after. A sixth name in `STUDIES`: refused. CI's list without `studies5`: refused |
+| A part that fails still fails the check | The script's end, whose loop runs each study outside any condition | With stubs for the parts: when `modules`, `studies4` or `clients` fails, the script ends with 1 and never says that it passed |
+
+The end of the script now goes through `STUDIES` instead of naming each part. A sixth job needs its name in `STUDIES`, `PARTS` and the matrix, and its function.
