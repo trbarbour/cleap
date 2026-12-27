@@ -1,0 +1,9 @@
+# Step CA26A. ../gate.py explains the kinds.
+driver	ca26a/Main.agda	--cubical-compatible	CA26A.Program as a program; what ca26a/run.py compares
+library	ca26a/ca26a.agda-lib	name: cleap-agda-ca26a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26A/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA26A/Program.agda	--safe --cubical-compatible	answers requests with CA19F, CA20F and CA23Q as landed; what ca26a/run.py compares when compiled
+core-root	clients/CA26A/Queries.agda	--safe --cubical-compatible
+core-root	clients/CA26A/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA26A/OrderForSolver.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26A/RepeatedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
