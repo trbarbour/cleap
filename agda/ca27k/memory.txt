@@ -1,0 +1,6 @@
+live MB, the most that a collection found
+client | 1,001 rows, 10 updates | 20,001 rows, 100 updates | 200,001 rows, 10 updates
+**labels, all arrive** | 0.08 | 0.10 | 2.01
+labels, a bad line, one retry | 0.12 | 1.32 | 15.34
+all answers each time, labels | 0.08 | 1.17 | 10.81
+all answers each time, the client keeps them | 0.24 | 3.60 | 34.71

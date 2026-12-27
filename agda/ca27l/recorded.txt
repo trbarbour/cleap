@@ -1,0 +1,9 @@
+compared: 12832 requests, for 640 small lines with four sequences of limits each, 6 larger ones, and those that are timed
+  of the small lines 129 have one slice (no solution, or no draw at all), 308 have two and 203 have three; none has more than 3
+  a faulty client, new rows behind the old ones: wrong for 147 lines
+  a faulty client, new rows before the old ones: wrong for 147 lines
+  a faulty client, new rows after the first old one: wrong for 56 lines
+entered: rows of the interior, with one at its end / rows of the whole line
+client | 1,001 rows, 2 limits | 1,001 rows, 20 limits | 200,001 rows, 2 limits | 200,001 rows, 20 limits
+**insertions** | 1,000 / 0 | 1,000 / 0 | 200,000 / 0 | 200,000 / 0
+the whole list each time | 0 / 1,001 | 0 / 19,019 | 0 / 200,001 | 0 / 3,800,019
