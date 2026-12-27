@@ -1,0 +1,2 @@
+# Step M138 (December 2026): evidence of `#logic_neg_find` for other weeks.
+Cleap/Tests/M138Tests.lean
