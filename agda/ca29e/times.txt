@@ -1,0 +1,40 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.50 (0.45-0.53) | 0.07 | 0.05
+8 names, the same image | u | 20 | 2.52 (2.29-2.91) | 6.62 | 0.08
+8 names, the same image | v | 20 | 2.81 (2.35-3.47) | 6.62 | 0.08
+8 names, each two share, all three don't | u | 20 | 2.60 (2.13-4.21) | 5.79 | 0.08
+8 names, each two share, all three don't | v | 20 | 2.54 (2.28-4.16) | 5.79 | 0.08
+8 names, the first pair is empty | u | 20 | 2.61 (2.08-3.11) | 5.07 | 0.08
+8 names, the first pair is empty | v | 20 | 2.06 (1.79-2.15) | 3.84 | 0.08
+8 names, no two share | u | 20 | 2.23 (2.17-3.21) | 4.40 | 0.08
+8 names, no two share | v | 20 | 1.75 (1.45-1.81) | 2.99 | 0.08
+8 names, the first block is empty | u | 20 | 2.25 (2.07-2.65) | 4.32 | 0.08
+8 names, the first block is empty | v | 20 | 1.43 (1.40-1.69) | 2.31 | 0.08
+8 names, two blocks are empty | u | 20 | 1.90 (1.77-2.18) | 3.58 | 0.08
+8 names, two blocks are empty | v | 20 | 0.94 (0.91-1.12) | 1.17 | 0.08
+32 names, the same image | u | 20 | 13.12 (12.52-14.98) | 79.81 | 0.16
+32 names, the same image | v | 20 | 13.24 (12.32-14.43) | 79.81 | 0.16
+32 names, each two share, all three don't | u | 20 | 11.39 (10.58-16.34) | 66.71 | 0.16
+32 names, each two share, all three don't | v | 20 | 11.37 (10.69-15.77) | 66.71 | 0.16
+32 names, the first pair is empty | u | 20 | 10.10 (9.50-14.11) | 57.84 | 0.15
+32 names, the first pair is empty | v | 20 | 7.95 (7.71-8.39) | 43.60 | 0.16
+32 names, no two share | u | 20 | 8.21 (7.46-8.38) | 42.64 | 0.15
+32 names, no two share | v | 20 | 5.74 (5.46-7.89) | 27.75 | 0.15
+32 names, the first block is empty | u | 20 | 8.53 (7.98-8.71) | 46.17 | 0.15
+32 names, the first block is empty | v | 20 | 5.35 (4.97-5.73) | 24.36 | 0.16
+32 names, two blocks are empty | u | 20 | 6.51 (6.19-7.31) | 34.50 | 0.15
+32 names, two blocks are empty | v | 20 | 3.07 (2.55-3.49) | 8.90 | 0.15
+64 names, the same image | u | 20 | 46.45 (45.53-48.50) | 304.18 | 0.38
+64 names, the same image | v | 20 | 48.40 (46.18-69.78) | 304.18 | 0.38
+64 names, each two share, all three don't | u | 20 | 40.42 (38.67-42.20) | 252.20 | 0.37
+64 names, each two share, all three don't | v | 20 | 39.61 (38.67-40.46) | 252.20 | 0.37
+64 names, the first pair is empty | u | 20 | 34.93 (34.09-48.20) | 218.28 | 0.38
+64 names, the first pair is empty | v | 20 | 28.04 (26.75-28.92) | 164.60 | 0.38
+64 names, no two share | u | 20 | 25.47 (24.59-29.74) | 155.30 | 0.36
+64 names, no two share | v | 20 | 18.00 (17.52-23.07) | 100.34 | 0.36
+64 names, the first block is empty | u | 20 | 28.35 (27.63-39.95) | 171.97 | 0.37
+64 names, the first block is empty | v | 20 | 16.41 (16.24-26.50) | 91.07 | 0.37
+64 names, two blocks are empty | u | 20 | 20.35 (19.87-23.09) | 125.65 | 0.36
+64 names, two blocks are empty | v | 20 | 6.88 (6.09-7.90) | 31.15 | 0.37

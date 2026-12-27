@@ -1,0 +1,8 @@
+# Step CA29E. ../gate.py explains the kinds.
+driver	ca29e/Main.agda	--cubical-compatible	CA29E.Program as a program; what ca29e/run.py compares, counts and times
+library	ca29e/ca29e.agda-lib	name: cleap-agda-ca29e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29E/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA29E/Short.agda	--safe --cubical-compatible
+support-root	clients/CA29E/Program.agda	--safe --cubical-compatible	the reader of requests and the printed answers; the verified core doesn't import it
+refused	test/refused/CA29E/SkippedPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
