@@ -1,0 +1,57 @@
+compared: 160 queries with 158 schedules in 6 ways, 151680 requests; 7 malformed requests refused
+blocks tested, and sums made for a price where that differs; the proved account comes before the bar
+query | schedule | blocks | noted | replies first | last session first | replies alone | last session alone | two lines | with marks
+60 productive | the first answer | 61 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+60 productive | the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 productive | the status, then the first answer | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 productive | a page of 20, then the status twice | 61 | 61 | 61 | 61 | 61 | 61 | 102 | 61
+60 productive | ten pages of 2, the status after each | 61 | 61 | 61 | 61 | 61 | 61 | 120 | 61
+60 productive | all answers and the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 productive | an empty page | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+60 productive | the first answer, then all | 61 | 61 | 61 | 61 | 61 | 61 | 121 | 61
+60 productive | the status three times, a page, the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | the first answer | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | the status, then the first answer | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | a page of 20, then the status twice | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | ten pages of 2, the status after each | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | all answers and the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | an empty page | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+60 refuted | the first answer, then all | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 refuted | the status three times, a page, the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 productive, fuel for 30 | the first answer | 61 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+60 productive, fuel for 30 | the status | 61 | 31 | 31 | 31 | 31 | 31 | 31 | 31
+60 productive, fuel for 30 | the status, then the first answer | 61 | 31 | 31 | 31 | 31 | 31 | 31 | 31
+60 productive, fuel for 30 | a page of 20, then the status twice | 61 | 31 | 31 | 31 | 31 | 31 | 42 | 31
+60 productive, fuel for 30 | ten pages of 2, the status after each | 61 | 31 | 31 | 31 | 31 | 31 | 60 | 31
+60 productive, fuel for 30 | all answers and the status | 61 | 61 | 61 | 61 | 61 | 61 | 61 | 61
+60 productive, fuel for 30 | an empty page | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+60 productive, fuel for 30 | the first answer, then all | 61 | 61 | 61 | 61 | 61 | 61 | 121 | 61
+60 productive, fuel for 30 | the status three times, a page, the status | 61 | 31 | 31 | 31 | 31 | 31 | 31 | 31
+one wide block | the first answer | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | the status | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | the status, then the first answer | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | a page of 20, then the status twice | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | ten pages of 2, the status after each | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | all answers and the status | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | an empty page | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+one wide block | the first answer, then all | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+one wide block | the status three times, a page, the status | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+3 productive, fuel for none | the first answer | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4
+3 productive, fuel for none | the status | 4 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+3 productive, fuel for none | the status, then the first answer | 4 | 4 | 4 | 4 | 4 | 4 | 7 | 4
+3 productive, fuel for none | a page of 20, then the status twice | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4
+3 productive, fuel for none | ten pages of 2, the status after each | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4
+3 productive, fuel for none | all answers and the status | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4
+3 productive, fuel for none | an empty page | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+3 productive, fuel for none | the first answer, then all | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4
+3 productive, fuel for none | the status three times, a page, the status | 4 | 4 | 4 | 4 | 4 | 4 | 7 | 4
+no draw at all | the first answer | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | the status | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | the status, then the first answer | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | a page of 20, then the status twice | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | ten pages of 2, the status after each | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | all answers and the status | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | an empty page | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+no draw at all | the first answer, then all | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1
+no draw at all | the status three times, a page, the status | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1

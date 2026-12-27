@@ -1,0 +1,29 @@
+216 requests, the same message each time
+with the test: all 187.1 s, median 222 ms
+with the proof: all 185.2 s, median 220 ms
+faster: 119; difference at the median: -0.4 ms
+   +978.1 ms    24990.5 ->   25968.6  Bridge.M21Client.priced(2, 3) 3
+   +303.6 ms     9827.9 ->   10131.5  Bridge.M13Client.round3H() 5
+    +54.0 ms     2360.9 ->    2415.0  Bridge.M9Client.chase() any
+    +52.1 ms     1534.3 ->    1586.4  Bridge.M8Client.sides(3, 2) 1
+    +38.5 ms     1404.3 ->    1442.8  Bridge.M10Client.later(1) any
+    +36.4 ms     1798.9 ->    1835.3  Bridge.M12Client.crowded(30) 1
+    +31.1 ms      633.0 ->     664.1  Bridge.A5Tests.badHint(0) any
+    +24.8 ms      770.6 ->     795.4  Bridge.M11Client.doubled(5) any
+   -233.3 ms     2154.1 ->    1920.8  Bridge.M25Client.halves(7) 0
+   -241.6 ms     1707.5 ->    1465.9  Bridge.M9Client.part(1000, 499, 499) any
+   -352.9 ms     2586.8 ->    2233.9  Bridge.M11Client.three(4, 1) any
+   -503.8 ms     5548.7 ->    5044.9  Bridge.M13Client.round3H() any
+   -525.5 ms    10989.8 ->   10464.2  Bridge.M13Client.halves() any
+heartbeats: 1139641719 -> 1136255607; most more, most less:
+    +3.1%  of 251744  Bridge.M1Client.bounded(2) any
+    +2.7%  of 411870  Bridge.M9Client.upTo() any
+    +1.9%  of 595255  Bridge.M9Client.upTo() 2
+    +1.8%  of 629063  Bridge.M7Client.odd(0) 0
+   -17.0%  of 9559642  Bridge.M9Client.part(1000, 499, 499) any
+   -12.9%  of 2486598  Bridge.M9Client.part(100, 200, 10) any
+most more among those of over 5 million: (0.002476009778059396, 6286728, 'Bridge.M7Client.climb(0) 3')
+to repeat:
+Bridge.M21Client.priced(2, 3) 3
+Bridge.M13Client.round3H() 5
+Bridge.M7Client.odd(0) 5

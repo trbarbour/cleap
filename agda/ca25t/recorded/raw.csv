@@ -1,0 +1,257 @@
+what is done,credit,stores,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"5,000 moves and a page",3/2,cc,no guard (CA24O),0,324.39,324.59,1215.486
+a move and a page,3/2,cc,no guard (CA24O),0,333.53,333.53,952.467
+a move and a page,2,cc,no guard (CA24O),0,317.88,318.12,1244.350
+"opened, a page",1,cc,no guard (CA24O),0,167.78,166.29,622.294
+"5,000 moves and a page",3/2,cc,guarded,0,242.82,242.80,949.889
+a move and a page,3/2,cc,guarded,0,232.79,232.79,622.299
+a move and a page,2,cc,guarded,0,314.64,313.32,1244.350
+"opened, a page",1,cc,guarded,0,210.62,209.82,622.294
+"5,000 moves and a page",3/2,cl,no guard (CA24O),0,330.01,330.01,1215.486
+a move and a page,3/2,cl,no guard (CA24O),0,338.51,338.93,937.513
+a move and a page,2,cl,no guard (CA24O),0,467.20,467.48,1210.095
+"opened, a page",1,cl,no guard (CA24O),0,237.43,237.49,622.294
+"5,000 moves and a page",3/2,cl,guarded,0,189.30,189.11,949.889
+a move and a page,3/2,cl,guarded,0,162.09,161.38,622.299
+a move and a page,2,cl,guarded,0,510.89,511.25,1210.095
+"opened, a page",1,cl,guarded,0,284.91,284.50,622.294
+"5,000 moves and a page",3/2,lc,no guard (CA24O),0,449.91,450.42,1166.284
+a move and a page,3/2,lc,no guard (CA24O),0,343.28,343.41,918.218
+a move and a page,2,lc,no guard (CA24O),0,507.60,506.73,1210.102
+"opened, a page",1,lc,no guard (CA24O),0,328.83,326.93,588.038
+"5,000 moves and a page",3/2,lc,guarded,0,387.25,387.74,915.633
+a move and a page,3/2,lc,guarded,0,320.72,321.07,588.044
+a move and a page,2,lc,guarded,0,517.52,517.73,1210.102
+"opened, a page",1,lc,guarded,0,324.18,324.05,588.038
+"5,000 moves and a page",3/2,ll,no guard (CA24O),0,450.20,449.49,1166.284
+a move and a page,3/2,ll,no guard (CA24O),0,446.09,446.19,903.265
+a move and a page,2,ll,no guard (CA24O),0,566.46,567.09,1175.846
+"opened, a page",1,ll,no guard (CA24O),0,321.57,321.61,588.038
+"5,000 moves and a page",3/2,ll,guarded,0,354.45,354.30,915.633
+a move and a page,3/2,ll,guarded,0,321.88,321.88,588.044
+a move and a page,2,ll,guarded,0,623.89,624.04,1175.846
+"opened, a page",1,ll,guarded,0,317.45,317.21,588.038
+"opened, a page",1,ll,guarded,1,323.63,323.74,588.038
+a move and a page,2,ll,guarded,1,614.18,613.18,1175.846
+a move and a page,3/2,ll,guarded,1,266.61,266.46,588.044
+"5,000 moves and a page",3/2,ll,guarded,1,356.73,356.94,915.633
+"opened, a page",1,ll,no guard (CA24O),1,320.66,320.52,588.038
+a move and a page,2,ll,no guard (CA24O),1,640.43,640.98,1175.846
+a move and a page,3/2,ll,no guard (CA24O),1,494.54,494.83,903.265
+"5,000 moves and a page",3/2,ll,no guard (CA24O),1,486.77,487.50,1166.284
+"opened, a page",1,lc,guarded,1,317.21,317.62,588.038
+a move and a page,2,lc,guarded,1,452.61,452.61,1210.102
+a move and a page,3/2,lc,guarded,1,255.72,255.65,588.044
+"5,000 moves and a page",3/2,lc,guarded,1,314.77,314.69,915.633
+"opened, a page",1,lc,no guard (CA24O),1,255.52,255.30,588.038
+a move and a page,2,lc,no guard (CA24O),1,455.46,455.55,1210.102
+a move and a page,3/2,lc,no guard (CA24O),1,413.48,413.89,918.218
+"5,000 moves and a page",3/2,lc,no guard (CA24O),1,570.69,570.88,1166.284
+"opened, a page",1,cl,guarded,1,238.54,238.63,622.294
+a move and a page,2,cl,guarded,1,545.89,546.16,1210.095
+a move and a page,3/2,cl,guarded,1,158.43,158.39,622.299
+"5,000 moves and a page",3/2,cl,guarded,1,202.82,202.82,949.889
+"opened, a page",1,cl,no guard (CA24O),1,193.12,193.06,622.294
+a move and a page,2,cl,no guard (CA24O),1,498.85,498.88,1210.095
+a move and a page,3/2,cl,no guard (CA24O),1,310.34,310.76,937.513
+"5,000 moves and a page",3/2,cl,no guard (CA24O),1,321.32,321.37,1215.486
+"opened, a page",1,cc,guarded,1,210.52,210.15,622.294
+a move and a page,2,cc,guarded,1,388.80,388.42,1244.350
+a move and a page,3/2,cc,guarded,1,199.19,199.09,622.299
+"5,000 moves and a page",3/2,cc,guarded,1,234.48,234.72,949.889
+"opened, a page",1,cc,no guard (CA24O),1,200.82,200.43,622.294
+a move and a page,2,cc,no guard (CA24O),1,492.76,492.49,1244.350
+a move and a page,3/2,cc,no guard (CA24O),1,296.84,295.89,952.467
+"5,000 moves and a page",3/2,cc,no guard (CA24O),1,323.44,323.33,1215.486
+"5,000 moves and a page",3/2,cc,no guard (CA24O),2,433.19,433.37,1215.486
+a move and a page,3/2,cc,no guard (CA24O),2,288.54,288.42,952.467
+a move and a page,2,cc,no guard (CA24O),2,450.54,450.64,1244.350
+"opened, a page",1,cc,no guard (CA24O),2,199.56,199.11,622.294
+"5,000 moves and a page",3/2,cc,guarded,2,219.79,219.38,949.889
+a move and a page,3/2,cc,guarded,2,191.37,191.03,622.299
+a move and a page,2,cc,guarded,2,326.37,326.43,1244.350
+"opened, a page",1,cc,guarded,2,158.68,158.59,622.294
+"5,000 moves and a page",3/2,cl,no guard (CA24O),2,318.12,318.03,1215.486
+a move and a page,3/2,cl,no guard (CA24O),2,282.56,282.47,937.513
+a move and a page,2,cl,no guard (CA24O),2,505.97,506.48,1210.095
+"opened, a page",1,cl,no guard (CA24O),2,200.70,200.86,622.294
+"5,000 moves and a page",3/2,cl,guarded,2,215.99,215.86,949.889
+a move and a page,3/2,cl,guarded,2,183.09,183.40,622.299
+a move and a page,2,cl,guarded,2,543.95,544.22,1210.095
+"opened, a page",1,cl,guarded,2,272.78,272.31,622.294
+"5,000 moves and a page",3/2,lc,no guard (CA24O),2,450.03,450.25,1166.284
+a move and a page,3/2,lc,no guard (CA24O),2,487.70,488.07,918.218
+a move and a page,2,lc,no guard (CA24O),2,524.95,522.79,1210.102
+"opened, a page",1,lc,no guard (CA24O),2,286.02,285.42,588.038
+"5,000 moves and a page",3/2,lc,guarded,2,304.51,303.17,915.633
+a move and a page,3/2,lc,guarded,2,265.92,265.92,588.044
+a move and a page,2,lc,guarded,2,549.29,549.76,1210.102
+"opened, a page",1,lc,guarded,2,384.90,384.98,588.038
+"5,000 moves and a page",3/2,ll,no guard (CA24O),2,400.04,400.01,1166.284
+a move and a page,3/2,ll,no guard (CA24O),2,379.01,379.17,903.265
+a move and a page,2,ll,no guard (CA24O),2,614.81,615.53,1175.846
+"opened, a page",1,ll,no guard (CA24O),2,260.58,260.47,588.038
+"5,000 moves and a page",3/2,ll,guarded,2,375.04,375.04,915.633
+a move and a page,3/2,ll,guarded,2,321.82,321.89,588.044
+a move and a page,2,ll,guarded,2,606.54,607.24,1175.846
+"opened, a page",1,ll,guarded,2,334.67,334.44,588.038
+"opened, a page",1,ll,guarded,3,425.13,424.74,588.038
+a move and a page,2,ll,guarded,3,600.66,600.96,1175.846
+a move and a page,3/2,ll,guarded,3,354.75,355.06,588.044
+"5,000 moves and a page",3/2,ll,guarded,3,391.01,391.25,915.633
+"opened, a page",1,ll,no guard (CA24O),3,322.62,322.60,588.038
+a move and a page,2,ll,no guard (CA24O),3,565.47,566.16,1175.846
+a move and a page,3/2,ll,no guard (CA24O),3,382.50,381.55,903.265
+"5,000 moves and a page",3/2,ll,no guard (CA24O),3,450.17,450.40,1166.284
+"opened, a page",1,lc,guarded,3,323.05,323.04,588.038
+a move and a page,2,lc,guarded,3,516.06,516.33,1210.102
+a move and a page,3/2,lc,guarded,3,301.49,301.36,588.044
+"5,000 moves and a page",3/2,lc,guarded,3,306.16,305.85,915.633
+"opened, a page",1,lc,no guard (CA24O),3,278.98,278.78,588.038
+a move and a page,2,lc,no guard (CA24O),3,482.72,483.14,1210.102
+a move and a page,3/2,lc,no guard (CA24O),3,413.70,413.72,918.218
+"5,000 moves and a page",3/2,lc,no guard (CA24O),3,510.17,510.67,1166.284
+"opened, a page",1,cl,guarded,3,205.41,205.08,622.294
+a move and a page,2,cl,guarded,3,483.74,484.18,1210.095
+a move and a page,3/2,cl,guarded,3,173.19,173.21,622.299
+"5,000 moves and a page",3/2,cl,guarded,3,282.89,282.98,949.889
+"opened, a page",1,cl,no guard (CA24O),3,198.75,198.66,622.294
+a move and a page,2,cl,no guard (CA24O),3,435.96,434.73,1210.095
+a move and a page,3/2,cl,no guard (CA24O),3,436.78,437.02,937.513
+"5,000 moves and a page",3/2,cl,no guard (CA24O),3,316.60,316.69,1215.486
+"opened, a page",1,cc,guarded,3,195.88,195.51,622.294
+a move and a page,2,cc,guarded,3,310.58,310.70,1244.350
+a move and a page,3/2,cc,guarded,3,291.46,291.47,622.299
+"5,000 moves and a page",3/2,cc,guarded,3,220.07,219.88,949.889
+"opened, a page",1,cc,no guard (CA24O),3,196.90,196.27,622.294
+a move and a page,2,cc,no guard (CA24O),3,509.40,509.92,1244.350
+a move and a page,3/2,cc,no guard (CA24O),3,288.55,288.51,952.467
+"5,000 moves and a page",3/2,cc,no guard (CA24O),3,268.41,268.37,1215.486
+"5,000 moves and a page",3/2,cc,no guard (CA24O),4,345.94,345.97,1215.486
+a move and a page,3/2,cc,no guard (CA24O),4,253.10,253.18,952.467
+a move and a page,2,cc,no guard (CA24O),4,386.18,386.18,1244.350
+"opened, a page",1,cc,no guard (CA24O),4,214.45,214.35,622.294
+"5,000 moves and a page",3/2,cc,guarded,4,235.11,235.15,949.889
+a move and a page,3/2,cc,guarded,4,228.72,228.55,622.299
+a move and a page,2,cc,guarded,4,311.68,311.79,1244.350
+"opened, a page",1,cc,guarded,4,207.94,207.08,622.294
+"5,000 moves and a page",3/2,cl,no guard (CA24O),4,288.25,288.38,1215.486
+a move and a page,3/2,cl,no guard (CA24O),4,324.70,324.87,937.513
+a move and a page,2,cl,no guard (CA24O),4,500.00,500.48,1210.095
+"opened, a page",1,cl,no guard (CA24O),4,192.01,191.70,622.294
+"5,000 moves and a page",3/2,cl,guarded,4,264.04,263.68,949.889
+a move and a page,3/2,cl,guarded,4,196.45,196.53,622.299
+a move and a page,2,cl,guarded,4,540.97,540.83,1210.095
+"opened, a page",1,cl,guarded,4,183.85,184.14,622.294
+"5,000 moves and a page",3/2,lc,no guard (CA24O),4,483.72,484.34,1166.284
+a move and a page,3/2,lc,no guard (CA24O),4,411.37,411.27,918.218
+a move and a page,2,lc,no guard (CA24O),4,546.40,546.51,1210.102
+"opened, a page",1,lc,no guard (CA24O),4,325.10,325.16,588.038
+"5,000 moves and a page",3/2,lc,guarded,4,351.70,351.96,915.633
+a move and a page,3/2,lc,guarded,4,314.16,313.90,588.044
+a move and a page,2,lc,guarded,4,511.55,511.61,1210.102
+"opened, a page",1,lc,guarded,4,350.27,350.12,588.038
+"5,000 moves and a page",3/2,ll,no guard (CA24O),4,427.34,426.87,1166.284
+a move and a page,3/2,ll,no guard (CA24O),4,390.25,390.68,903.265
+a move and a page,2,ll,no guard (CA24O),4,629.70,630.06,1175.846
+"opened, a page",1,ll,no guard (CA24O),4,310.71,310.53,588.038
+"5,000 moves and a page",3/2,ll,guarded,4,359.14,359.31,915.633
+a move and a page,3/2,ll,guarded,4,302.76,302.93,588.044
+a move and a page,2,ll,guarded,4,588.08,587.83,1175.846
+"opened, a page",1,ll,guarded,4,329.48,329.19,588.038
+"opened, a page",1,ll,guarded,5,322.14,322.09,588.038
+a move and a page,2,ll,guarded,5,522.27,522.23,1175.846
+a move and a page,3/2,ll,guarded,5,318.47,318.63,588.044
+"5,000 moves and a page",3/2,ll,guarded,5,355.23,353.44,915.633
+"opened, a page",1,ll,no guard (CA24O),5,257.62,257.68,588.038
+a move and a page,2,ll,no guard (CA24O),5,543.93,544.27,1175.846
+a move and a page,3/2,ll,no guard (CA24O),5,446.76,446.83,903.265
+"5,000 moves and a page",3/2,ll,no guard (CA24O),5,458.91,459.13,1166.284
+"opened, a page",1,lc,guarded,5,262.86,262.80,588.038
+a move and a page,2,lc,guarded,5,477.80,477.77,1210.102
+a move and a page,3/2,lc,guarded,5,289.84,289.77,588.044
+"5,000 moves and a page",3/2,lc,guarded,5,341.41,339.01,915.633
+"opened, a page",1,lc,no guard (CA24O),5,322.96,323.14,588.038
+a move and a page,2,lc,no guard (CA24O),5,561.00,556.42,1210.102
+a move and a page,3/2,lc,no guard (CA24O),5,418.55,418.70,918.218
+"5,000 moves and a page",3/2,lc,no guard (CA24O),5,487.37,486.74,1166.284
+"opened, a page",1,cl,guarded,5,202.60,201.87,622.294
+a move and a page,2,cl,guarded,5,534.47,534.82,1210.095
+a move and a page,3/2,cl,guarded,5,262.47,262.55,622.299
+"5,000 moves and a page",3/2,cl,guarded,5,328.31,328.53,949.889
+"opened, a page",1,cl,no guard (CA24O),5,183.48,183.50,622.294
+a move and a page,2,cl,no guard (CA24O),5,535.72,533.03,1210.095
+a move and a page,3/2,cl,no guard (CA24O),5,336.33,336.56,937.513
+"5,000 moves and a page",3/2,cl,no guard (CA24O),5,300.25,300.76,1215.486
+"opened, a page",1,cc,guarded,5,168.02,167.53,622.294
+a move and a page,2,cc,guarded,5,384.93,382.69,1244.350
+a move and a page,3/2,cc,guarded,5,200.71,200.28,622.299
+"5,000 moves and a page",3/2,cc,guarded,5,228.68,228.50,949.889
+"opened, a page",1,cc,no guard (CA24O),5,197.25,196.91,622.294
+a move and a page,2,cc,no guard (CA24O),5,420.66,421.13,1244.350
+a move and a page,3/2,cc,no guard (CA24O),5,242.09,242.26,952.467
+"5,000 moves and a page",3/2,cc,no guard (CA24O),5,303.24,303.34,1215.486
+"5,000 moves and a page",3/2,cc,no guard (CA24O),6,263.28,263.14,1215.486
+a move and a page,3/2,cc,no guard (CA24O),6,276.27,276.30,952.467
+a move and a page,2,cc,no guard (CA24O),6,445.81,446.06,1244.350
+"opened, a page",1,cc,no guard (CA24O),6,165.27,165.06,622.294
+"5,000 moves and a page",3/2,cc,guarded,6,185.23,185.11,949.889
+a move and a page,3/2,cc,guarded,6,167.72,167.39,622.299
+a move and a page,2,cc,guarded,6,341.43,341.48,1244.350
+"opened, a page",1,cc,guarded,6,286.90,286.70,622.294
+"5,000 moves and a page",3/2,cl,no guard (CA24O),6,308.65,302.85,1215.486
+a move and a page,3/2,cl,no guard (CA24O),6,288.20,287.98,937.513
+a move and a page,2,cl,no guard (CA24O),6,513.43,513.78,1210.095
+"opened, a page",1,cl,no guard (CA24O),6,197.92,197.46,622.294
+"5,000 moves and a page",3/2,cl,guarded,6,227.61,227.70,949.889
+a move and a page,3/2,cl,guarded,6,204.59,204.22,622.299
+a move and a page,2,cl,guarded,6,512.47,512.51,1210.095
+"opened, a page",1,cl,guarded,6,178.91,179.05,622.294
+"5,000 moves and a page",3/2,lc,no guard (CA24O),6,435.26,435.71,1166.284
+a move and a page,3/2,lc,no guard (CA24O),6,370.91,371.02,918.218
+a move and a page,2,lc,no guard (CA24O),6,446.02,446.27,1210.102
+"opened, a page",1,lc,no guard (CA24O),6,319.97,319.64,588.038
+"5,000 moves and a page",3/2,lc,guarded,6,351.69,351.61,915.633
+a move and a page,3/2,lc,guarded,6,320.02,319.83,588.044
+a move and a page,2,lc,guarded,6,496.34,496.22,1210.102
+"opened, a page",1,lc,guarded,6,433.55,433.37,588.038
+"5,000 moves and a page",3/2,ll,no guard (CA24O),6,408.01,408.35,1166.284
+a move and a page,3/2,ll,no guard (CA24O),6,376.03,376.22,903.265
+a move and a page,2,ll,no guard (CA24O),6,621.76,622.15,1175.846
+"opened, a page",1,ll,no guard (CA24O),6,328.05,327.55,588.038
+"5,000 moves and a page",3/2,ll,guarded,6,377.62,377.17,915.633
+a move and a page,3/2,ll,guarded,6,325.54,325.11,588.044
+a move and a page,2,ll,guarded,6,644.28,644.84,1175.846
+"opened, a page",1,ll,guarded,6,333.42,333.49,588.038
+"opened, a page",1,ll,guarded,7,331.80,331.62,588.038
+a move and a page,2,ll,guarded,7,638.41,639.20,1175.846
+a move and a page,3/2,ll,guarded,7,326.66,325.91,588.044
+"5,000 moves and a page",3/2,ll,guarded,7,375.51,375.54,915.633
+"opened, a page",1,ll,no guard (CA24O),7,293.43,293.27,588.038
+a move and a page,2,ll,no guard (CA24O),7,529.79,526.90,1175.846
+a move and a page,3/2,ll,no guard (CA24O),7,623.50,623.65,903.265
+"5,000 moves and a page",3/2,ll,no guard (CA24O),7,443.05,443.36,1166.284
+"opened, a page",1,lc,guarded,7,318.07,317.92,588.038
+a move and a page,2,lc,guarded,7,510.72,511.45,1210.102
+a move and a page,3/2,lc,guarded,7,276.70,276.88,588.044
+"5,000 moves and a page",3/2,lc,guarded,7,355.97,355.54,915.633
+"opened, a page",1,lc,no guard (CA24O),7,314.67,314.60,588.038
+a move and a page,2,lc,no guard (CA24O),7,467.48,467.42,1210.102
+a move and a page,3/2,lc,no guard (CA24O),7,410.99,411.07,918.218
+"5,000 moves and a page",3/2,lc,no guard (CA24O),7,476.85,477.24,1166.284
+"opened, a page",1,cl,guarded,7,209.16,209.07,622.294
+a move and a page,2,cl,guarded,7,495.07,495.09,1210.095
+a move and a page,3/2,cl,guarded,7,178.38,177.93,622.299
+"5,000 moves and a page",3/2,cl,guarded,7,235.86,234.98,949.889
+"opened, a page",1,cl,no guard (CA24O),7,198.67,198.33,622.294
+a move and a page,2,cl,no guard (CA24O),7,468.87,469.20,1210.095
+a move and a page,3/2,cl,no guard (CA24O),7,335.31,335.61,937.513
+"5,000 moves and a page",3/2,cl,no guard (CA24O),7,335.07,334.86,1215.486
+"opened, a page",1,cc,guarded,7,158.56,158.16,622.294
+a move and a page,2,cc,guarded,7,302.66,303.03,1244.350
+a move and a page,3/2,cc,guarded,7,153.46,153.26,622.299
+"5,000 moves and a page",3/2,cc,guarded,7,227.52,227.54,949.889
+"opened, a page",1,cc,no guard (CA24O),7,195.25,195.02,622.294
+a move and a page,2,cc,no guard (CA24O),7,351.09,351.32,1244.350
+a move and a page,3/2,cc,no guard (CA24O),7,261.19,260.16,952.467
+"5,000 moves and a page",3/2,cc,no guard (CA24O),7,331.94,332.22,1215.486

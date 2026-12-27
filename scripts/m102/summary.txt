@@ -1,0 +1,57 @@
+Client: 216 requests, 216 with one message. Before, after, change; each request's median
+  time              159,308      160,588    +0.8%   median      188      195
+  objects/1000    1,120,748    1,120,184    -0.1%   median    1,160    1,160
+  over 100 ms slower: 3; over 100 ms faster: 5
+         -259  Bridge.M12Client.gap() any
+         -246  Bridge.M25Client.halves(7) 0
+         -197  Bridge.M13Client.round3H() any
+         -144  Bridge.M9Client.chase() any
+          +96  Bridge.M11Client.three(100, 40) 80
+         +117  Bridge.M9Client.under(5, 9) 2
+         +319  Bridge.M9Client.nested(13, 12) any
+         +551  Bridge.M21Client.priced(2, 3) 3
+The same by its steps
+  whole             159,912      162,627    +1.7%   median      193      194
+  elaborating           517          529    +2.2%   median        2        2
+  reading            75,794       77,003    +1.6%   median       90       91
+  evidence              498          512    +2.7%   median        0        0
+  statement             357          368    +3.2%   median        2        2
+  kernel             78,037       79,147    +1.4%   median       94       97
+  again               3,906        3,949    +1.1%   median        0        0
+By kind of reply
+ certified: 96
+  time               43,493       44,015    +1.2%   median      168      170
+  objects/1000      302,425      301,841    -0.2%   median      998      998
+ excluded: 1
+  time                   70           76    +7.3%   median       70       76
+  objects/1000          429          429    +0.0%   median      429      429
+ has a result: 75
+  time               19,782       20,323    +2.7%   median      168      171
+  objects/1000      138,623      138,608    -0.0%   median    1,070    1,070
+ tree: 8
+  time                4,894        4,984    +1.9%   median      361      420
+  objects/1000       35,039       35,105    +0.2%   median    2,604    2,612
+ unanswered: 33
+  time               90,970       91,083    +0.1%   median    1,078    1,066
+  objects/1000      643,534      643,503    -0.0%   median    8,760    8,761
+ unattainable: 3
+  time                   99          106    +7.5%   median       33       36
+  objects/1000          698          698    +0.0%   median      243      243
+
+Generated: 44 requests, 44 with one message
+  whole             393,002      391,098    -0.5%   median      573      594
+  elaborating           116          119    +2.6%   median        3        3
+  reading           184,886      183,733    -0.6%   median      280      266
+  evidence              202          219    +8.6%   median        0        0
+  statement             117          115    -2.1%   median        2        2
+  kernel            207,550      206,792    -0.4%   median      301      311
+  again                   0            0    +0.0%   median        0        0
+  over 100 ms slower: 8; over 100 ms faster: 7
+       -3,590  wide:237() 3
+       -1,817  equalities:4() 0
+       -1,506  equalities:74() 0
+       -1,010  wide:1-rot() any
+         +908  narrow:2() 0
+         +923  equalities:16() 0
+       +1,963  equalities:363() 0
+       +2,421  equalities:71-near() 0

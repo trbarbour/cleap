@@ -1,0 +1,11 @@
+# Step CA24R. ../gate.py explains the kinds.
+driver	ca24r/Main.agda	--cubical-compatible	CA24R.Program as a program; what ca24r/run.py compares, counts and times
+library	ca24r/ca24r.agda-lib	name: cleap-agda-ca24r; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24R/Both.agda	--safe --cubical-compatible
+core-root	clients/CA24R/Compare.agda	--safe --cubical-compatible
+core-root	clients/CA24R/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA24R/Program.agda	--safe --cubical-compatible	reads requests and prints both intervals, their better ends, and starts and rows; what ca24r/run.py compares and counts when compiled
+refused	test/refused/CA24R/BlockUpperTaken.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24R/CrossedInside.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24R/OneStartForPrefixes.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24R/PrefixLowerTaken.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

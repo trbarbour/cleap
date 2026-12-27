@@ -1,0 +1,3 @@
+# Step M81A: the command confirms a whole reply by an equation and evidence (REPORT-M81 section 6).
+Cleap/Bridge/NegEvidence.lean
+Cleap/Bridge/NegShow.lean

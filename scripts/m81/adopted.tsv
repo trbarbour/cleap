@@ -1,0 +1,864 @@
+RUN	0	Bridge.M2Client.between(3, 1) any	adopted	104346
+RUN	0	Bridge.M2Client.between(3, 1) any	today	98876
+RUN	0	Bridge.M2Client.between(3, 1) 2	adopted	104182
+RUN	0	Bridge.M2Client.between(3, 1) 2	today	99852
+RUN	0	Bridge.M2Client.between(1, 3) 4	adopted	124254
+RUN	0	Bridge.M2Client.between(1, 3) 4	today	146758
+RUN	0	Bridge.M2Client.between(1, 3) any	adopted	88465
+RUN	0	Bridge.M2Client.between(1, 3) any	today	85345
+RUN	0	Bridge.A4Tests.par2(3) any	adopted	604346
+RUN	0	Bridge.A4Tests.par2(3) any	today	574133
+RUN	0	Bridge.A4Tests.par2(3) 3	adopted	495431
+RUN	0	Bridge.A4Tests.par2(3) 3	today	490054
+RUN	0	Bridge.A4Tests.cs(0) any	adopted	135546
+RUN	0	Bridge.A4Tests.cs(0) any	today	170686
+RUN	0	Bridge.A4Tests.cs(1) any	adopted	136058
+RUN	0	Bridge.A4Tests.cs(1) any	today	176875
+RUN	0	Bridge.A4Tests.three(0) any	adopted	494466
+RUN	0	Bridge.A4Tests.three(0) any	today	496788
+RUN	0	Bridge.A4Tests.threeH(0) any	adopted	163068
+RUN	0	Bridge.A4Tests.threeH(0) any	today	168843
+RUN	0	Bridge.A4Tests.twoRows(0) any	adopted	677681
+RUN	0	Bridge.A4Tests.twoRows(0) any	today	651799
+RUN	0	Bridge.A5Tests.threeRows(0) any	adopted	496656
+RUN	0	Bridge.A5Tests.threeRows(0) any	today	501798
+RUN	0	Bridge.A5Tests.twoSat(0) any	adopted	119095
+RUN	0	Bridge.A5Tests.twoSat(0) any	today	116234
+RUN	0	Bridge.A5Tests.cutFull(0) any	adopted	685772
+RUN	0	Bridge.A5Tests.cutFull(0) any	today	671094
+RUN	0	Bridge.A5Tests.cutLess(0) any	adopted	732133
+RUN	0	Bridge.A5Tests.cutLess(0) any	today	912700
+RUN	0	Bridge.A5Tests.badHint(0) any	adopted	504485
+RUN	0	Bridge.A5Tests.badHint(0) any	today	552161
+RUN	0	Bridge.M13Client.round3() any	adopted	5499622
+RUN	0	Bridge.M13Client.round3() any	today	6873593
+RUN	0	Bridge.M13Client.pinned() 1	adopted	6780224
+RUN	0	Bridge.M13Client.pinned() 1	today	6849782
+RUN	0	Bridge.M9Client.part(64, 100, 100) any	adopted	282877
+RUN	0	Bridge.M9Client.part(64, 100, 100) any	today	354145
+RUN	0	Bridge.M9Client.part(100, 10, 200) any	adopted	326205
+RUN	0	Bridge.M9Client.part(100, 10, 200) any	today	436439
+RUN	0	Bridge.M9Client.part(100, 200, 10) any	adopted	315672
+RUN	0	Bridge.M9Client.part(100, 200, 10) any	today	414337
+RUN	0	Bridge.M9Client.part(100, 60, 60) any	adopted	387974
+RUN	0	Bridge.M9Client.part(100, 60, 60) any	today	467109
+RUN	0	Bridge.M9Client.part(1000, 499, 499) any	adopted	1187725
+RUN	0	Bridge.M9Client.part(1000, 499, 499) any	today	1597704
+RUN	0	Bridge.M9Client.part(100, 10, 10) any	adopted	781069
+RUN	0	Bridge.M9Client.part(100, 10, 10) any	today	1007933
+RUN	0	Bridge.M10Client.grow() any	adopted	737002
+RUN	0	Bridge.M10Client.grow() any	today	986189
+RUN	0	Bridge.M10Client.later(1) any	adopted	1111098
+RUN	0	Bridge.M10Client.later(1) any	today	1504083
+RUN	0	Bridge.M9Client.under(100, 200) 60	adopted	543650
+RUN	0	Bridge.M9Client.under(100, 200) 60	today	649142
+RUN	0	Bridge.M9Client.under(100, 200) 49	adopted	2108119
+RUN	0	Bridge.M9Client.under(100, 200) 49	today	2831923
+RUN	0	Bridge.M11Client.doubled(5) any	adopted	662092
+RUN	0	Bridge.M11Client.doubled(5) any	today	929634
+RUN	0	Bridge.M11Client.doubled(4) any	adopted	153542
+RUN	0	Bridge.M11Client.doubled(4) any	today	188640
+RUN	0	Bridge.M11Client.three(3, 1) any	adopted	444275
+RUN	0	Bridge.M11Client.three(3, 1) any	today	467166
+RUN	0	Bridge.M11Client.three(4, 1) any	adopted	1895629
+RUN	0	Bridge.M11Client.three(4, 1) any	today	2462524
+RUN	0	Bridge.M11Client.three(100, 40) any	adopted	1606251
+RUN	0	Bridge.M11Client.three(100, 40) any	today	1633028
+RUN	0	Bridge.M11Client.three(3, 1) 2	adopted	380386
+RUN	0	Bridge.M11Client.three(3, 1) 2	today	416151
+RUN	0	Bridge.M10Client.later(0) any	adopted	169583
+RUN	0	Bridge.M10Client.later(0) any	today	201938
+RUN	0	Bridge.M12Client.crowded(30) 1	adopted	1304970
+RUN	0	Bridge.M12Client.crowded(30) 1	today	1311143
+RUN	0	Bridge.M11Client.three(100, 40) 80	adopted	1569403
+RUN	0	Bridge.M11Client.three(100, 40) 80	today	1614289
+RUN	0	Bridge.M12Client.crowded(30) any	adopted	1390930
+RUN	0	Bridge.M12Client.crowded(30) any	today	1404288
+RUN	0	Bridge.M11Client.three(100, 33) any	adopted	2284856
+RUN	0	Bridge.M11Client.three(100, 33) any	today	3032752
+RUN	0	Bridge.M12Client.gap() any	adopted	3547356
+RUN	0	Bridge.M12Client.gap() any	today	4700370
+RUN	0	Bridge.M12Client.gapSum() any	adopted	3006000
+RUN	0	Bridge.M12Client.gapSum() any	today	2926805
+RUN	0	Bridge.M13Client.round3H() any	adopted	4167571
+RUN	0	Bridge.M13Client.round3H() any	today	4225019
+RUN	0	Bridge.M13Client.control() any	adopted	553959
+RUN	0	Bridge.M13Client.control() any	today	618172
+RUN	0	Bridge.M13Client.halves() any	adopted	9537197
+RUN	0	Bridge.M13Client.halves() any	today	10527424
+RUN	0	Bridge.M13Client.pinned() 0	adopted	160757
+RUN	0	Bridge.M13Client.pinned() 0	today	144526
+RUN	0	Bridge.M15Client.pinnedCap() 5	adopted	484164
+RUN	0	Bridge.M15Client.pinnedCap() 5	today	487260
+RUN	0	Bridge.M15Client.pinnedOff() 1	adopted	4075083
+RUN	0	Bridge.M15Client.pinnedOff() 1	today	3948049
+RUN	0	Bridge.M15Client.chased() 1	adopted	796184
+RUN	0	Bridge.M15Client.chased() 1	today	857130
+RUN	0	Bridge.M15Client.pinned2() 1	adopted	163822
+RUN	0	Bridge.M15Client.pinned2() 1	today	144593
+RUN	0	Bridge.M15Client.pinnedBy(1) 1	adopted	6948815
+RUN	0	Bridge.M15Client.pinnedBy(1) 1	today	6873798
+RUN	0	Bridge.M15Client.pinnedBy(2) 1	adopted	173489
+RUN	0	Bridge.M15Client.pinnedBy(2) 1	today	152179
+RUN	0	Bridge.M15Client.pinnedSum() 1	adopted	1083235
+RUN	0	Bridge.M15Client.pinnedSum() 1	today	1081943
+RUN	0	Bridge.M13Client.round3H() 5	adopted	8007247
+RUN	0	Bridge.M13Client.round3H() 5	today	7938461
+RUN	0	Bridge.M16Client.rounded() any	adopted	4528352
+RUN	0	Bridge.M16Client.rounded() any	today	5856118
+RUN	0	Bridge.M1Client.bounded(2) any	adopted	37152
+RUN	0	Bridge.M1Client.bounded(2) any	today	27290
+RUN	0	Bridge.M1Client.bounded(2) 4	adopted	132515
+RUN	0	Bridge.M1Client.bounded(2) 4	today	145069
+RUN	0	Bridge.M1Client.bounded(4) any	adopted	113954
+RUN	0	Bridge.M1Client.bounded(4) any	today	106133
+RUN	0	Bridge.M1Client.bounded(3) 2	adopted	130878
+RUN	0	Bridge.M1Client.bounded(3) 2	today	146310
+RUN	0	Bridge.M1Client.bounded(3) 4	adopted	134216
+RUN	0	Bridge.M1Client.bounded(3) 4	today	147822
+RUN	0	Bridge.M1Tests.nb(4) 4	adopted	96539
+RUN	0	Bridge.M1Tests.nb(4) 4	today	84296
+RUN	0	Bridge.M21Client.priced(2, 3) 3	adopted	21639818
+RUN	0	Bridge.M21Client.priced(2, 3) 3	today	20830748
+RUN	0	Bridge.M25Client.halves(7) 0	adopted	1792135
+RUN	0	Bridge.M25Client.halves(7) 0	today	1683212
+RUN	0	Bridge.M2Client.between(1, 3) 0	adopted	137853
+RUN	0	Bridge.M2Client.between(1, 3) 0	today	146949
+RUN	0	Bridge.M2Client.between(2, 2) any	adopted	99269
+RUN	0	Bridge.M2Client.between(2, 2) any	today	93079
+RUN	0	Bridge.M2Client.between(2, 2) 1	adopted	134756
+RUN	0	Bridge.M2Client.between(2, 2) 1	today	148074
+RUN	0	Bridge.M2Client.between(2, 2) 3	adopted	145745
+RUN	0	Bridge.M2Client.between(2, 2) 3	today	159918
+RUN	0	Bridge.M2Client.between'(3, 1) any	adopted	133320
+RUN	0	Bridge.M2Client.between'(3, 1) any	today	120443
+RUN	0	Bridge.M2Client.between'(1, 3) 4	adopted	157226
+RUN	0	Bridge.M2Client.between'(1, 3) 4	today	187816
+RUN	0	Bridge.M2Client.between'(2, 2) 1	adopted	144219
+RUN	0	Bridge.M2Client.between'(2, 2) 1	today	168729
+RUN	0	Bridge.M3Client.shifted(0, 3) any	adopted	105546
+RUN	0	Bridge.M3Client.shifted(0, 3) any	today	97191
+RUN	0	Bridge.M3Client.shifted(0, 3) 0	adopted	111164
+RUN	0	Bridge.M3Client.shifted(0, 3) 0	today	113454
+RUN	0	Bridge.M3Client.shifted(1, 3) any	adopted	110600
+RUN	0	Bridge.M3Client.shifted(1, 3) any	today	102283
+RUN	0	Bridge.M3Client.shifted(1, 3) 5	adopted	153992
+RUN	0	Bridge.M3Client.shifted(1, 3) 5	today	168033
+RUN	0	Bridge.M3Client.shifted(3, 1) any	adopted	122091
+RUN	0	Bridge.M3Client.shifted(3, 1) any	today	113317
+RUN	0	Bridge.M3Client.shifted(2, 2) any	adopted	170503
+RUN	0	Bridge.M3Client.shifted(2, 2) any	today	110076
+RUN	0	Bridge.M3Client.shifted(3, 1) 2	adopted	126220
+RUN	0	Bridge.M3Client.shifted(3, 1) 2	today	115441
+RUN	0	Bridge.M3Client.shifted'(1, 3) any	adopted	109547
+RUN	0	Bridge.M3Client.shifted'(1, 3) any	today	108632
+RUN	0	Bridge.M3Client.shifted'(0, 3) 0	adopted	125852
+RUN	0	Bridge.M3Client.shifted'(0, 3) 0	today	132264
+RUN	0	Bridge.M3Client.shifted'(1, 3) 5	adopted	162827
+RUN	0	Bridge.M3Client.shifted'(1, 3) 5	today	198042
+RUN	0	Bridge.M3Client.shifted'(3, 1) any	adopted	130484
+RUN	0	Bridge.M3Client.shifted'(3, 1) any	today	125486
+RUN	0	Bridge.M3Client.shifted(2, 2) 2	adopted	146600
+RUN	0	Bridge.M3Client.shifted(2, 2) 2	today	168530
+RUN	0	Bridge.M3Client.shifted(2, 2) 4	adopted	157445
+RUN	0	Bridge.M3Client.shifted(2, 2) 4	today	182740
+RUN	0	Bridge.M3Client.shifted(0, 3) 5	adopted	160333
+RUN	0	Bridge.M3Client.shifted(0, 3) 5	today	188272
+RUN	0	Bridge.M3Client.shifted(1, 3) 0	adopted	120796
+RUN	0	Bridge.M3Client.shifted(1, 3) 0	today	127816
+RUN	0	Bridge.M3Client.shifted(2, 2) 0	adopted	119534
+RUN	0	Bridge.M3Client.shifted(2, 2) 0	today	126892
+RUN	0	Bridge.M3Client.shifted(2, 2) 5	adopted	157123
+RUN	0	Bridge.M3Client.shifted(2, 2) 5	today	187535
+RUN	0	Bridge.M3Client.shifted(3, 1) 0	adopted	117191
+RUN	0	Bridge.M3Client.shifted(3, 1) 0	today	111710
+RUN	0	Bridge.M3Client.shifted(3, 1) 5	adopted	141844
+RUN	0	Bridge.M3Client.shifted(3, 1) 5	today	132698
+RUN	0	Bridge.M4Client.plusLo(2, 4) any	adopted	129359
+RUN	0	Bridge.M4Client.plusLo(2, 4) any	today	161342
+RUN	0	Bridge.M4Client.plusLo(2, 4) 1	adopted	130792
+RUN	0	Bridge.M4Client.plusLo(2, 4) 1	today	185134
+RUN	0	Bridge.M4Client.plusLo(2, 4) 2	adopted	159236
+RUN	0	Bridge.M4Client.plusLo(2, 4) 2	today	232860
+RUN	0	Bridge.M4Client.plusLo(2, 4) 7	adopted	172887
+RUN	0	Bridge.M4Client.plusLo(2, 4) 7	today	267306
+RUN	0	Bridge.M4Client.plusLo(4, 2) any	adopted	147136
+RUN	0	Bridge.M4Client.plusLo(4, 2) any	today	184071
+RUN	0	Bridge.M4Client.plusLo(2, 4) 4	adopted	147551
+RUN	0	Bridge.M4Client.plusLo(2, 4) 4	today	168478
+RUN	0	Bridge.M4Client.plusLo(2, 4) 6	adopted	141408
+RUN	0	Bridge.M4Client.plusLo(2, 4) 6	today	162659
+RUN	0	Bridge.M4Client.plusLo(3, 3) any	adopted	133447
+RUN	0	Bridge.M4Client.plusLo(3, 3) any	today	169827
+RUN	0	Bridge.M4Client.plusLo(3, 3) 2	adopted	133120
+RUN	0	Bridge.M4Client.plusLo(3, 3) 2	today	189460
+RUN	0	Bridge.M4Client.plusLo(3, 3) 5	adopted	161965
+RUN	0	Bridge.M4Client.plusLo(3, 3) 5	today	245211
+RUN	0	Bridge.M4Client.plusLo(3, 3) 7	adopted	175140
+RUN	0	Bridge.M4Client.plusLo(3, 3) 7	today	264476
+RUN	0	Bridge.M4Tests.plusLoR(2, 4) 2	adopted	170870
+RUN	0	Bridge.M4Tests.plusLoR(2, 4) 2	today	253362
+RUN	0	Bridge.M4Tests.retLo(2, 4) any	adopted	109706
+RUN	0	Bridge.M4Tests.retLo(2, 4) any	today	105691
+RUN	0	Bridge.M4Tests.retLo(2, 4) 3	adopted	129596
+RUN	0	Bridge.M4Tests.retLo(2, 4) 3	today	142665
+RUN	0	Bridge.M4Tests.retLo(2, 4) 2	adopted	128350
+RUN	0	Bridge.M4Tests.retLo(2, 4) 2	today	116892
+RUN	0	Bridge.M4Tests.maxLo(2, 4) 1	adopted	345028
+RUN	0	Bridge.M4Tests.maxLo(2, 4) 1	today	388526
+RUN	0	Bridge.M5Client.sum2(2) any	adopted	126309
+RUN	0	Bridge.M5Client.sum2(2) any	today	170381
+RUN	0	Bridge.M5Client.sum2(2) 0	adopted	198072
+RUN	0	Bridge.M5Client.sum2(2) 0	today	313163
+RUN	0	Bridge.M5Client.sum2(2) 3	adopted	211627
+RUN	0	Bridge.M5Client.sum2(2) 3	today	358404
+RUN	0	Bridge.M5Client.sum2(2) 4	adopted	143873
+RUN	0	Bridge.M5Client.sum2(2) 4	today	201103
+RUN	0	Bridge.M5Client.sum2(2) 1	adopted	206359
+RUN	0	Bridge.M5Client.sum2(2) 1	today	304041
+RUN	0	Bridge.M5Client.sum2(2) 2	adopted	206881
+RUN	0	Bridge.M5Client.sum2(2) 2	today	346050
+RUN	0	Bridge.M5Client.sum2(2) 5	adopted	139885
+RUN	0	Bridge.M5Client.sum2(2) 5	today	184611
+RUN	0	Bridge.M5Client.sum2(0) any	adopted	128091
+RUN	0	Bridge.M5Client.sum2(0) any	today	178410
+RUN	0	Bridge.M5Tests.sum2U(2, 3) any	adopted	158608
+RUN	0	Bridge.M5Tests.sum2U(2, 3) any	today	229980
+RUN	0	Bridge.M5Tests.sum2U(2, 3) 3	adopted	1047814
+RUN	0	Bridge.M5Tests.sum2U(2, 3) 3	today	1125399
+RUN	0	Bridge.M5Tests.sum2U(2, 3) 7	adopted	1005632
+RUN	0	Bridge.M5Tests.sum2U(2, 3) 7	today	1118328
+RUN	0	Bridge.M5Tests.sum2U(3, 2) any	adopted	204299
+RUN	0	Bridge.M5Tests.sum2U(3, 2) any	today	254618
+RUN	0	Bridge.M5Tests.dbl(2) 3	adopted	195567
+RUN	0	Bridge.M5Tests.dbl(2) 3	today	292507
+RUN	0	Bridge.M5Tests.sumSS(2) 1	adopted	139379
+RUN	0	Bridge.M5Tests.sumSS(2) 1	today	220578
+RUN	0	Bridge.M5Tests.sumSS(2) 5	adopted	219775
+RUN	0	Bridge.M5Tests.sumSS(2) 5	today	367221
+RUN	0	Bridge.M5Tests.two2(1, 3, 5) any	adopted	125989
+RUN	0	Bridge.M5Tests.two2(1, 3, 5) any	today	123051
+RUN	0	Bridge.M5Tests.two2(3, 1, 5) any	adopted	127486
+RUN	0	Bridge.M5Tests.two2(3, 1, 5) any	today	124554
+RUN	0	Bridge.M5Tests.two2(2, 2, 5) any	adopted	126940
+RUN	0	Bridge.M5Tests.two2(2, 2, 5) any	today	123001
+RUN	0	Bridge.M5Tests.rel2(2) 5	adopted	147327
+RUN	0	Bridge.M5Tests.rel2(2) 5	today	199075
+RUN	0	Bridge.M6Client.capped(2, 5) 5	adopted	163803
+RUN	0	Bridge.M6Client.capped(2, 5) 5	today	232808
+RUN	0	Bridge.M6Client.capped(2, 4) 5	adopted	232505
+RUN	0	Bridge.M6Client.capped(2, 4) 5	today	364263
+RUN	0	Bridge.M6Client.capped(2, 4) 4	adopted	166017
+RUN	0	Bridge.M6Client.capped(2, 4) 4	today	235288
+RUN	0	Bridge.M6Client.upTo(2) 5	adopted	148160
+RUN	0	Bridge.M6Client.upTo(2) 5	today	207856
+RUN	0	Bridge.M6Client.upTo(2) 3	adopted	226570
+RUN	0	Bridge.M6Client.upTo(2) 3	today	376402
+RUN	0	Bridge.M6Client.downTo(10) 3	adopted	153928
+RUN	0	Bridge.M6Client.downTo(10) 3	today	220486
+RUN	0	Bridge.M6Client.coins(12) 5	adopted	142464
+RUN	0	Bridge.M6Client.coins(12) 5	today	207056
+RUN	0	Bridge.M6Client.coins(12) 7	adopted	201060
+RUN	0	Bridge.M6Client.coins(12) 7	today	336340
+RUN	0	Bridge.M6Client.parity(10) 3	adopted	229397
+RUN	0	Bridge.M6Client.parity(10) 3	today	372510
+RUN	0	Bridge.M5Tests.sum2U(2, 3) 6	adopted	179617
+RUN	0	Bridge.M5Tests.sum2U(2, 3) 6	today	252511
+RUN	0	Bridge.M6Tests.twiceOnce(2) 5	adopted	244047
+RUN	0	Bridge.M6Tests.twiceOnce(2) 5	today	356640
+RUN	0	Bridge.M7Max.maxF(9, 3) 5	adopted	305206
+RUN	0	Bridge.M7Max.maxF(9, 3) 5	today	494225
+RUN	0	Bridge.M7Max.maxF(3, 9) 5	adopted	417804
+RUN	0	Bridge.M7Max.maxF(3, 9) 5	today	660451
+RUN	0	Bridge.M7Max.maxF(3, 3) 5	adopted	628467
+RUN	0	Bridge.M7Max.maxF(3, 3) 5	today	853912
+RUN	0	Bridge.M7Max.maxF(3, 3) any	adopted	213339
+RUN	0	Bridge.M7Max.maxF(3, 3) any	today	256835
+RUN	0	Bridge.M7Max.exchanged(3, 9) 5	adopted	624301
+RUN	0	Bridge.M7Max.exchanged(3, 9) 5	today	848197
+RUN	0	Bridge.M7Max.exchanged(9, 9) 5	adopted	302771
+RUN	0	Bridge.M7Max.exchanged(9, 9) 5	today	480612
+RUN	0	Bridge.M7Max.oneList(3, 9) 5	adopted	683040
+RUN	0	Bridge.M7Max.oneList(3, 9) 5	today	944479
+RUN	0	Bridge.M7Max.oneList(9, 9) 5	adopted	357616
+RUN	0	Bridge.M7Max.oneList(9, 9) 5	today	557603
+RUN	0	Bridge.M7Max.twiceChosen(1) 3	adopted	202834
+RUN	0	Bridge.M7Max.twiceChosen(1) 3	today	356109
+RUN	0	Bridge.M7Max.once(1) 3	adopted	262472
+RUN	0	Bridge.M7Max.once(1) 3	today	409165
+RUN	0	Bridge.M7Client.twice(3, 9) 4	adopted	186187
+RUN	0	Bridge.M7Client.twice(3, 9) 4	today	278503
+RUN	0	Bridge.M7Client.twice(0, 9) 5	adopted	158662
+RUN	0	Bridge.M7Client.twice(0, 9) 5	today	234320
+RUN	0	Bridge.M7Client.odd(0) 4	adopted	142548
+RUN	0	Bridge.M7Client.odd(0) 4	today	212331
+RUN	0	Bridge.M7Client.odd(0) 0	adopted	110268
+RUN	0	Bridge.M7Client.odd(0) 0	today	162265
+RUN	0	Bridge.M7Client.twiceBeside(2) 4	adopted	217656
+RUN	0	Bridge.M7Client.twiceBeside(2) 4	today	329040
+RUN	0	Bridge.M7Client.capped(2, 4) any	adopted	189301
+RUN	0	Bridge.M7Client.capped(2, 4) any	today	242695
+RUN	0	Bridge.M7Client.capped(2, 3) any	adopted	195967
+RUN	0	Bridge.M7Client.capped(2, 3) any	today	248098
+RUN	0	Bridge.M7Client.ordered(3, 1) any	adopted	182859
+RUN	0	Bridge.M7Client.ordered(3, 1) any	today	237100
+RUN	0	Bridge.M7Client.ordered(1, 3) any	adopted	182077
+RUN	0	Bridge.M7Client.ordered(1, 3) any	today	237534
+RUN	0	Bridge.M7Client.climb(0) any	adopted	861574
+RUN	0	Bridge.M7Client.climb(0) any	today	1197389
+RUN	0	Bridge.M7Client.parity(0) any	adopted	939716
+RUN	0	Bridge.M7Client.parity(0) any	today	1311240
+RUN	0	Bridge.M7Client.together(5) any	adopted	195644
+RUN	0	Bridge.M7Client.together(5) any	today	242965
+RUN	0	Bridge.M7Client.together(0) any	adopted	144170
+RUN	0	Bridge.M7Client.together(0) any	today	187609
+RUN	0	Bridge.M7Client.twice(0, 9) 4	adopted	141064
+RUN	0	Bridge.M7Client.twice(0, 9) 4	today	196996
+RUN	0	Bridge.M7Client.odd(0) 5	adopted	130788
+RUN	0	Bridge.M7Client.odd(0) 5	today	177876
+RUN	0	Bridge.M7Client.twiceBeside(1) 4	adopted	166772
+RUN	0	Bridge.M7Client.twiceBeside(1) 4	today	222308
+RUN	0	Bridge.M7Client.twiceBeside(2) 7	adopted	209085
+RUN	0	Bridge.M7Client.twiceBeside(2) 7	today	328804
+RUN	0	Bridge.M8Client.sides(3, 2) any	adopted	1289332
+RUN	0	Bridge.M8Client.sides(3, 2) any	today	1569946
+RUN	0	Bridge.M8Client.sides(2, 3) any	adopted	190998
+RUN	0	Bridge.M8Client.sides(2, 3) any	today	235290
+RUN	0	Bridge.M8Client.unreadSide(3, 2) any	adopted	316147
+RUN	0	Bridge.M8Client.unreadSide(3, 2) any	today	440208
+RUN	0	Bridge.M8Client.sidesBare(3, 2) any	adopted	1293638
+RUN	0	Bridge.M8Client.sidesBare(3, 2) any	today	1349178
+RUN	0	Bridge.M8Client.level(2) any	adopted	176330
+RUN	0	Bridge.M8Client.level(2) any	today	222908
+RUN	0	Bridge.M8Client.chain(3, 5) any	adopted	242759
+RUN	0	Bridge.M8Client.chain(3, 5) any	today	292390
+RUN	0	Bridge.M8Client.chain(5, 3) any	adopted	280454
+RUN	0	Bridge.M8Client.chain(5, 3) any	today	323130
+RUN	0	Bridge.M8Client.tail() any	adopted	1163720
+RUN	0	Bridge.M8Client.tail() any	today	1591542
+RUN	0	Bridge.M8Client.shared(2, 1) any	adopted	239678
+RUN	0	Bridge.M8Client.shared(2, 1) any	today	289199
+RUN	0	Bridge.M8Client.sharedTwice(3, 2) any	adopted	310734
+RUN	0	Bridge.M8Client.sharedTwice(3, 2) any	today	359975
+RUN	0	Bridge.M8Client.shared(5, 1) any	adopted	287556
+RUN	0	Bridge.M8Client.shared(5, 1) any	today	383740
+RUN	0	Bridge.M8Client.shared(100, 10) any	adopted	823871
+RUN	0	Bridge.M8Client.shared(100, 10) any	today	1035383
+RUN	0	Bridge.M8Client.threeUp(1) any	adopted	220709
+RUN	0	Bridge.M8Client.threeUp(1) any	today	261354
+RUN	0	Bridge.M8Client.sides(3, 2) 1	adopted	1315803
+RUN	0	Bridge.M8Client.sides(3, 2) 1	today	1474801
+RUN	0	Bridge.M8Client.readTwice(4) any	adopted	276079
+RUN	0	Bridge.M8Client.readTwice(4) any	today	400377
+RUN	0	Bridge.M7Client.climb(0) 3	adopted	828755
+RUN	0	Bridge.M7Client.climb(0) 3	today	1173863
+RUN	0	Bridge.M8Client.shared(100, 90) any	adopted	294729
+RUN	0	Bridge.M8Client.shared(100, 90) any	today	406510
+RUN	0	Bridge.M9Client.part(5, 1, 1) any	adopted	296157
+RUN	0	Bridge.M9Client.part(5, 1, 1) any	today	407469
+RUN	0	Bridge.M9Client.part(5, 1, 4) any	adopted	273378
+RUN	0	Bridge.M9Client.part(5, 1, 4) any	today	320326
+RUN	0	Bridge.M9Client.nested(2, 1) any	adopted	585790
+RUN	0	Bridge.M9Client.nested(2, 1) any	today	705063
+RUN	0	Bridge.M9Client.nested(2, 2) any	adopted	346870
+RUN	0	Bridge.M9Client.nested(2, 2) any	today	387541
+RUN	0	Bridge.M9Client.evens(1) any	adopted	311675
+RUN	0	Bridge.M9Client.evens(1) any	today	390657
+RUN	0	Bridge.M9Client.nested(13, 12) any	adopted	2409954
+RUN	0	Bridge.M9Client.nested(13, 12) any	today	3241875
+RUN	0	Bridge.M9Client.part(64, 1, 1) any	adopted	853340
+RUN	0	Bridge.M9Client.part(64, 1, 1) any	today	1120261
+RUN	0	Bridge.M9Client.upTo() any	adopted	118649
+RUN	0	Bridge.M9Client.upTo() any	today	87340
+RUN	0	Bridge.M9Client.under(5, 9) any	adopted	305287
+RUN	0	Bridge.M9Client.under(5, 9) any	today	344074
+RUN	0	Bridge.M9Client.underOr(5, 7) 2	adopted	876274
+RUN	0	Bridge.M9Client.underOr(5, 7) 2	today	1068848
+RUN	0	Bridge.M9Client.underOr(5, 2) 2	adopted	488104
+RUN	0	Bridge.M9Client.underOr(5, 2) 2	today	714094
+RUN	0	Bridge.M9Client.underOr(5, 7) 3	adopted	401235
+RUN	0	Bridge.M9Client.underOr(5, 7) 3	today	574560
+RUN	0	Bridge.M11Client.odd() any	adopted	2905014
+RUN	0	Bridge.M11Client.odd() any	today	4061604
+RUN	0	Bridge.M9Client.partBare(5, 1, 1) any	adopted	285609
+RUN	0	Bridge.M9Client.partBare(5, 1, 1) any	today	387256
+RUN	0	Bridge.M9Client.evens(6) any	adopted	354845
+RUN	0	Bridge.M9Client.evens(6) any	today	456560
+RUN	0	Bridge.M9Client.chase() any	adopted	1836915
+RUN	0	Bridge.M9Client.chase() any	today	2532341
+RUN	0	Bridge.M9Client.under(5, 9) 2	adopted	416735
+RUN	0	Bridge.M9Client.under(5, 9) 2	today	582725
+RUN	0	Bridge.M9Client.under(5, 9) 3	adopted	327809
+RUN	0	Bridge.M9Client.under(5, 9) 3	today	338965
+RUN	0	Bridge.M9Client.upTo() 2	adopted	116234
+RUN	0	Bridge.M9Client.upTo() 2	today	136569
+RUN	0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	adopted	82531
+RUN	0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	80179
+RUN	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	adopted	98302
+RUN	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	91911
+RUN	0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	adopted	34132
+RUN	0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	25810
+RUN	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	adopted	93137
+RUN	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	107142
+RUN	0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	adopted	86902
+RUN	0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	89403
+RUN	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	adopted	93116
+RUN	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	86967
+RUN	0	Bridge.M1Client.bounded(⊥) any	adopted	39088
+RUN	0	Bridge.M1Client.bounded(⊥) any	today	27163
+RUN	0	Bridge.M1Client.bounded(⊥) 0	adopted	37697
+RUN	0	Bridge.M1Client.bounded(⊥) 0	today	26340
+RUN	0	Bridge.M1Client.bounded(4) 4	adopted	126021
+RUN	0	Bridge.M1Client.bounded(4) 4	today	121093
+RUN	0	Bridge.R4Tests.twoPub(3, 1) any	adopted	87247
+RUN	0	Bridge.R4Tests.twoPub(3, 1) any	today	89332
+RUN	0	Bridge.R4Tests.twoPub(1, 3) 2	adopted	120444
+RUN	0	Bridge.R4Tests.twoPub(1, 3) 2	today	127353
+RUN	0	Bridge.R4Tests.mutLo(1, 3) 2	adopted	132479
+RUN	0	Bridge.R4Tests.mutLo(1, 3) 2	today	138651
+RUN	0	Bridge.R4Tests.mutLo(3, 1) 3	adopted	142927
+RUN	0	Bridge.R4Tests.mutLo(3, 1) 3	today	137965
+RUN	0	Bridge.R4Tests.mutLo(3, 1) 2	adopted	134242
+RUN	0	Bridge.R4Tests.mutLo(3, 1) 2	today	125534
+RUN	0	Bridge.R4Tests.mutLo(1, 3) 1	adopted	137854
+RUN	0	Bridge.R4Tests.mutLo(1, 3) 1	today	118559
+RUN	0	Bridge.M19Client.equation() any	adopted	1158466
+RUN	0	Bridge.M19Client.equation() any	today	1551791
+RUN	0	Bridge.M19Client.raised() any	adopted	118310
+RUN	0	Bridge.M19Client.raised() any	today	113735
+RUN	0	Bridge.M19Client.summed() any	adopted	131433
+RUN	0	Bridge.M19Client.summed() any	today	125644
+RUN	0	Bridge.M19Client.raised() 0	adopted	189507
+RUN	0	Bridge.M19Client.raised() 0	today	207599
+RUN	1	Bridge.M19Client.equation() any	today	1336445
+RUN	1	Bridge.M19Client.equation() any	adopted	1013863
+RUN	1	Bridge.M19Client.raised() any	today	92313
+RUN	1	Bridge.M19Client.raised() any	adopted	89188
+RUN	1	Bridge.M19Client.summed() any	today	106062
+RUN	1	Bridge.M19Client.summed() any	adopted	100660
+RUN	1	Bridge.M19Client.raised() 0	today	166508
+RUN	1	Bridge.M19Client.raised() 0	adopted	151333
+RUN	1	Bridge.R4Tests.twoPub(3, 1) any	today	75183
+RUN	1	Bridge.R4Tests.twoPub(3, 1) any	adopted	71106
+RUN	1	Bridge.R4Tests.twoPub(1, 3) 2	today	102880
+RUN	1	Bridge.R4Tests.twoPub(1, 3) 2	adopted	99481
+RUN	1	Bridge.R4Tests.mutLo(1, 3) 2	today	116158
+RUN	1	Bridge.R4Tests.mutLo(1, 3) 2	adopted	106750
+RUN	1	Bridge.R4Tests.mutLo(3, 1) 3	today	115225
+RUN	1	Bridge.R4Tests.mutLo(3, 1) 3	adopted	120558
+RUN	1	Bridge.R4Tests.mutLo(3, 1) 2	today	102583
+RUN	1	Bridge.R4Tests.mutLo(3, 1) 2	adopted	103754
+RUN	1	Bridge.R4Tests.mutLo(1, 3) 1	today	101817
+RUN	1	Bridge.R4Tests.mutLo(1, 3) 1	adopted	108444
+RUN	1	Bridge.M1Client.bounded(⊥) any	today	25830
+RUN	1	Bridge.M1Client.bounded(⊥) any	adopted	35755
+RUN	1	Bridge.M1Client.bounded(⊥) 0	today	26612
+RUN	1	Bridge.M1Client.bounded(⊥) 0	adopted	35537
+RUN	1	Bridge.M1Client.bounded(4) 4	today	105199
+RUN	1	Bridge.M1Client.bounded(4) 4	adopted	107695
+RUN	1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	today	27977
+RUN	1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	adopted	40665
+RUN	1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	today	141841
+RUN	1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	adopted	93648
+RUN	1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	today	76952
+RUN	1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	adopted	66285
+RUN	1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	today	79656
+RUN	1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	adopted	78029
+RUN	1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	today	74651
+RUN	1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	adopted	69540
+RUN	1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	today	83185
+RUN	1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	adopted	81789
+RUN	1	Bridge.M9Client.part(5, 1, 1) any	today	362711
+RUN	1	Bridge.M9Client.part(5, 1, 1) any	adopted	278743
+RUN	1	Bridge.M9Client.part(5, 1, 4) any	today	299518
+RUN	1	Bridge.M9Client.part(5, 1, 4) any	adopted	250953
+RUN	1	Bridge.M9Client.nested(2, 1) any	today	647656
+RUN	1	Bridge.M9Client.nested(2, 1) any	adopted	556218
+RUN	1	Bridge.M9Client.nested(2, 2) any	today	364315
+RUN	1	Bridge.M9Client.nested(2, 2) any	adopted	319361
+RUN	1	Bridge.M9Client.evens(1) any	today	351827
+RUN	1	Bridge.M9Client.evens(1) any	adopted	285380
+RUN	1	Bridge.M9Client.nested(13, 12) any	today	2957892
+RUN	1	Bridge.M9Client.nested(13, 12) any	adopted	2388429
+RUN	1	Bridge.M9Client.part(64, 1, 1) any	today	995731
+RUN	1	Bridge.M9Client.part(64, 1, 1) any	adopted	809887
+RUN	1	Bridge.M9Client.upTo() any	today	67777
+RUN	1	Bridge.M9Client.upTo() any	adopted	71499
+RUN	1	Bridge.M9Client.under(5, 9) any	today	308899
+RUN	1	Bridge.M9Client.under(5, 9) any	adopted	264837
+RUN	1	Bridge.M9Client.underOr(5, 7) 2	today	962340
+RUN	1	Bridge.M9Client.underOr(5, 7) 2	adopted	767441
+RUN	1	Bridge.M9Client.underOr(5, 2) 2	today	665462
+RUN	1	Bridge.M9Client.underOr(5, 2) 2	adopted	458460
+RUN	1	Bridge.M9Client.underOr(5, 7) 3	today	539682
+RUN	1	Bridge.M9Client.underOr(5, 7) 3	adopted	371008
+RUN	1	Bridge.M11Client.odd() any	today	3926709
+RUN	1	Bridge.M11Client.odd() any	adopted	2856274
+RUN	1	Bridge.M9Client.partBare(5, 1, 1) any	today	393687
+RUN	1	Bridge.M9Client.partBare(5, 1, 1) any	adopted	286045
+RUN	1	Bridge.M9Client.evens(6) any	today	433488
+RUN	1	Bridge.M9Client.evens(6) any	adopted	343793
+RUN	1	Bridge.M9Client.chase() any	today	2503418
+RUN	1	Bridge.M9Client.chase() any	adopted	2131961
+RUN	1	Bridge.M9Client.under(5, 9) 2	today	576309
+RUN	1	Bridge.M9Client.under(5, 9) 2	adopted	415812
+RUN	1	Bridge.M9Client.under(5, 9) 3	today	335697
+RUN	1	Bridge.M9Client.under(5, 9) 3	adopted	279640
+RUN	1	Bridge.M9Client.upTo() 2	today	205694
+RUN	1	Bridge.M9Client.upTo() 2	adopted	189535
+RUN	1	Bridge.M8Client.sides(3, 2) any	today	1581406
+RUN	1	Bridge.M8Client.sides(3, 2) any	adopted	1269002
+RUN	1	Bridge.M8Client.sides(2, 3) any	today	226198
+RUN	1	Bridge.M8Client.sides(2, 3) any	adopted	189619
+RUN	1	Bridge.M8Client.unreadSide(3, 2) any	today	420705
+RUN	1	Bridge.M8Client.unreadSide(3, 2) any	adopted	306583
+RUN	1	Bridge.M8Client.sidesBare(3, 2) any	today	1352323
+RUN	1	Bridge.M8Client.sidesBare(3, 2) any	adopted	1333592
+RUN	1	Bridge.M8Client.level(2) any	today	213558
+RUN	1	Bridge.M8Client.level(2) any	adopted	172462
+RUN	1	Bridge.M8Client.chain(3, 5) any	today	299437
+RUN	1	Bridge.M8Client.chain(3, 5) any	adopted	240208
+RUN	1	Bridge.M8Client.chain(5, 3) any	today	317716
+RUN	1	Bridge.M8Client.chain(5, 3) any	adopted	285089
+RUN	1	Bridge.M8Client.tail() any	today	1696680
+RUN	1	Bridge.M8Client.tail() any	adopted	1200589
+RUN	1	Bridge.M8Client.shared(2, 1) any	today	290885
+RUN	1	Bridge.M8Client.shared(2, 1) any	adopted	246995
+RUN	1	Bridge.M8Client.sharedTwice(3, 2) any	today	363124
+RUN	1	Bridge.M8Client.sharedTwice(3, 2) any	adopted	309326
+RUN	1	Bridge.M8Client.shared(5, 1) any	today	376679
+RUN	1	Bridge.M8Client.shared(5, 1) any	adopted	283719
+RUN	1	Bridge.M8Client.shared(100, 10) any	today	1038493
+RUN	1	Bridge.M8Client.shared(100, 10) any	adopted	825442
+RUN	1	Bridge.M8Client.threeUp(1) any	today	253600
+RUN	1	Bridge.M8Client.threeUp(1) any	adopted	218252
+RUN	1	Bridge.M8Client.sides(3, 2) 1	today	1476492
+RUN	1	Bridge.M8Client.sides(3, 2) 1	adopted	1295815
+RUN	1	Bridge.M8Client.readTwice(4) any	today	403069
+RUN	1	Bridge.M8Client.readTwice(4) any	adopted	283545
+RUN	1	Bridge.M7Client.climb(0) 3	today	1202796
+RUN	1	Bridge.M7Client.climb(0) 3	adopted	865388
+RUN	1	Bridge.M8Client.shared(100, 90) any	today	400430
+RUN	1	Bridge.M8Client.shared(100, 90) any	adopted	310690
+RUN	1	Bridge.M7Client.twice(3, 9) 4	today	284905
+RUN	1	Bridge.M7Client.twice(3, 9) 4	adopted	190195
+RUN	1	Bridge.M7Client.twice(0, 9) 5	today	230030
+RUN	1	Bridge.M7Client.twice(0, 9) 5	adopted	166495
+RUN	1	Bridge.M7Client.odd(0) 4	today	219625
+RUN	1	Bridge.M7Client.odd(0) 4	adopted	145399
+RUN	1	Bridge.M7Client.odd(0) 0	today	164441
+RUN	1	Bridge.M7Client.odd(0) 0	adopted	115733
+RUN	1	Bridge.M7Client.twiceBeside(2) 4	today	319329
+RUN	1	Bridge.M7Client.twiceBeside(2) 4	adopted	219242
+RUN	1	Bridge.M7Client.capped(2, 4) any	today	243017
+RUN	1	Bridge.M7Client.capped(2, 4) any	adopted	186799
+RUN	1	Bridge.M7Client.capped(2, 3) any	today	258943
+RUN	1	Bridge.M7Client.capped(2, 3) any	adopted	208441
+RUN	1	Bridge.M7Client.ordered(3, 1) any	today	250407
+RUN	1	Bridge.M7Client.ordered(3, 1) any	adopted	194237
+RUN	1	Bridge.M7Client.ordered(1, 3) any	today	230976
+RUN	1	Bridge.M7Client.ordered(1, 3) any	adopted	178454
+RUN	1	Bridge.M7Client.climb(0) any	today	1186801
+RUN	1	Bridge.M7Client.climb(0) any	adopted	853256
+RUN	1	Bridge.M7Client.parity(0) any	today	1274309
+RUN	1	Bridge.M7Client.parity(0) any	adopted	983120
+RUN	1	Bridge.M7Client.together(5) any	today	244446
+RUN	1	Bridge.M7Client.together(5) any	adopted	201476
+RUN	1	Bridge.M7Client.together(0) any	today	182968
+RUN	1	Bridge.M7Client.together(0) any	adopted	143089
+RUN	1	Bridge.M7Client.twice(0, 9) 4	today	188067
+RUN	1	Bridge.M7Client.twice(0, 9) 4	adopted	144366
+RUN	1	Bridge.M7Client.odd(0) 5	today	183238
+RUN	1	Bridge.M7Client.odd(0) 5	adopted	144582
+RUN	1	Bridge.M7Client.twiceBeside(1) 4	today	228726
+RUN	1	Bridge.M7Client.twiceBeside(1) 4	adopted	175939
+RUN	1	Bridge.M7Client.twiceBeside(2) 7	today	345029
+RUN	1	Bridge.M7Client.twiceBeside(2) 7	adopted	217737
+RUN	1	Bridge.M7Max.maxF(9, 3) 5	today	476325
+RUN	1	Bridge.M7Max.maxF(9, 3) 5	adopted	321257
+RUN	1	Bridge.M7Max.maxF(3, 9) 5	today	684031
+RUN	1	Bridge.M7Max.maxF(3, 9) 5	adopted	416875
+RUN	1	Bridge.M7Max.maxF(3, 3) 5	today	823699
+RUN	1	Bridge.M7Max.maxF(3, 3) 5	adopted	620966
+RUN	1	Bridge.M7Max.maxF(3, 3) any	today	260841
+RUN	1	Bridge.M7Max.maxF(3, 3) any	adopted	296289
+RUN	1	Bridge.M7Max.exchanged(3, 9) 5	today	898987
+RUN	1	Bridge.M7Max.exchanged(3, 9) 5	adopted	655380
+RUN	1	Bridge.M7Max.exchanged(9, 9) 5	today	497286
+RUN	1	Bridge.M7Max.exchanged(9, 9) 5	adopted	315339
+RUN	1	Bridge.M7Max.oneList(3, 9) 5	today	929705
+RUN	1	Bridge.M7Max.oneList(3, 9) 5	adopted	711380
+RUN	1	Bridge.M7Max.oneList(9, 9) 5	today	581742
+RUN	1	Bridge.M7Max.oneList(9, 9) 5	adopted	363345
+RUN	1	Bridge.M7Max.twiceChosen(1) 3	today	350050
+RUN	1	Bridge.M7Max.twiceChosen(1) 3	adopted	208749
+RUN	1	Bridge.M7Max.once(1) 3	today	420788
+RUN	1	Bridge.M7Max.once(1) 3	adopted	256767
+RUN	1	Bridge.M5Tests.sum2U(2, 3) 6	today	252003
+RUN	1	Bridge.M5Tests.sum2U(2, 3) 6	adopted	189738
+RUN	1	Bridge.M6Tests.twiceOnce(2) 5	today	348383
+RUN	1	Bridge.M6Tests.twiceOnce(2) 5	adopted	252229
+RUN	1	Bridge.M6Client.capped(2, 5) 5	today	259473
+RUN	1	Bridge.M6Client.capped(2, 5) 5	adopted	183817
+RUN	1	Bridge.M6Client.capped(2, 4) 5	today	418281
+RUN	1	Bridge.M6Client.capped(2, 4) 5	adopted	248335
+RUN	1	Bridge.M6Client.capped(2, 4) 4	today	257036
+RUN	1	Bridge.M6Client.capped(2, 4) 4	adopted	180996
+RUN	1	Bridge.M6Client.upTo(2) 5	today	228235
+RUN	1	Bridge.M6Client.upTo(2) 5	adopted	151560
+RUN	1	Bridge.M6Client.upTo(2) 3	today	380665
+RUN	1	Bridge.M6Client.upTo(2) 3	adopted	229900
+RUN	1	Bridge.M6Client.downTo(10) 3	today	233491
+RUN	1	Bridge.M6Client.downTo(10) 3	adopted	158051
+RUN	1	Bridge.M6Client.coins(12) 5	today	213802
+RUN	1	Bridge.M6Client.coins(12) 5	adopted	154552
+RUN	1	Bridge.M6Client.coins(12) 7	today	356392
+RUN	1	Bridge.M6Client.coins(12) 7	adopted	217696
+RUN	1	Bridge.M6Client.parity(10) 3	today	390425
+RUN	1	Bridge.M6Client.parity(10) 3	adopted	236017
+RUN	1	Bridge.M5Client.sum2(2) 1	today	344881
+RUN	1	Bridge.M5Client.sum2(2) 1	adopted	213467
+RUN	1	Bridge.M5Client.sum2(2) 2	today	392438
+RUN	1	Bridge.M5Client.sum2(2) 2	adopted	236917
+RUN	1	Bridge.M5Client.sum2(2) 5	today	211393
+RUN	1	Bridge.M5Client.sum2(2) 5	adopted	157368
+RUN	1	Bridge.M5Client.sum2(0) any	today	203805
+RUN	1	Bridge.M5Client.sum2(0) any	adopted	135887
+RUN	1	Bridge.M5Tests.sum2U(2, 3) any	today	244140
+RUN	1	Bridge.M5Tests.sum2U(2, 3) any	adopted	169586
+RUN	1	Bridge.M5Tests.sum2U(2, 3) 3	today	1226409
+RUN	1	Bridge.M5Tests.sum2U(2, 3) 3	adopted	1087176
+RUN	1	Bridge.M5Tests.sum2U(2, 3) 7	today	1262991
+RUN	1	Bridge.M5Tests.sum2U(2, 3) 7	adopted	1065493
+RUN	1	Bridge.M5Tests.sum2U(3, 2) any	today	299594
+RUN	1	Bridge.M5Tests.sum2U(3, 2) any	adopted	232474
+RUN	1	Bridge.M5Tests.dbl(2) 3	today	339432
+RUN	1	Bridge.M5Tests.dbl(2) 3	adopted	220393
+RUN	1	Bridge.M5Tests.sumSS(2) 1	today	259792
+RUN	1	Bridge.M5Tests.sumSS(2) 1	adopted	154018
+RUN	1	Bridge.M5Tests.sumSS(2) 5	today	394008
+RUN	1	Bridge.M5Tests.sumSS(2) 5	adopted	233586
+RUN	1	Bridge.M5Tests.two2(1, 3, 5) any	today	136678
+RUN	1	Bridge.M5Tests.two2(1, 3, 5) any	adopted	135182
+RUN	1	Bridge.M5Tests.two2(3, 1, 5) any	today	132930
+RUN	1	Bridge.M5Tests.two2(3, 1, 5) any	adopted	137129
+RUN	1	Bridge.M5Tests.two2(2, 2, 5) any	today	143917
+RUN	1	Bridge.M5Tests.two2(2, 2, 5) any	adopted	137383
+RUN	1	Bridge.M5Tests.rel2(2) 5	today	227942
+RUN	1	Bridge.M5Tests.rel2(2) 5	adopted	151341
+RUN	1	Bridge.M5Client.sum2(2) any	today	189556
+RUN	1	Bridge.M5Client.sum2(2) any	adopted	127409
+RUN	1	Bridge.M5Client.sum2(2) 0	today	333375
+RUN	1	Bridge.M5Client.sum2(2) 0	adopted	203858
+RUN	1	Bridge.M5Client.sum2(2) 3	today	390618
+RUN	1	Bridge.M5Client.sum2(2) 3	adopted	223239
+RUN	1	Bridge.M5Client.sum2(2) 4	today	218024
+RUN	1	Bridge.M5Client.sum2(2) 4	adopted	148717
+RUN	1	Bridge.M4Client.plusLo(2, 4) 4	today	178890
+RUN	1	Bridge.M4Client.plusLo(2, 4) 4	adopted	136924
+RUN	1	Bridge.M4Client.plusLo(2, 4) 6	today	183357
+RUN	1	Bridge.M4Client.plusLo(2, 4) 6	adopted	137704
+RUN	1	Bridge.M4Client.plusLo(3, 3) any	today	188402
+RUN	1	Bridge.M4Client.plusLo(3, 3) any	adopted	132447
+RUN	1	Bridge.M4Client.plusLo(3, 3) 2	today	213844
+RUN	1	Bridge.M4Client.plusLo(3, 3) 2	adopted	134276
+RUN	1	Bridge.M4Client.plusLo(3, 3) 5	today	281583
+RUN	1	Bridge.M4Client.plusLo(3, 3) 5	adopted	173916
+RUN	1	Bridge.M4Client.plusLo(3, 3) 7	today	372499
+RUN	1	Bridge.M4Client.plusLo(3, 3) 7	adopted	173066
+RUN	1	Bridge.M4Tests.plusLoR(2, 4) 2	today	281626
+RUN	1	Bridge.M4Tests.plusLoR(2, 4) 2	adopted	170508
+RUN	1	Bridge.M4Tests.retLo(2, 4) any	today	115250
+RUN	1	Bridge.M4Tests.retLo(2, 4) any	adopted	114025
+RUN	1	Bridge.M4Tests.retLo(2, 4) 3	today	156352
+RUN	1	Bridge.M4Tests.retLo(2, 4) 3	adopted	125199
+RUN	1	Bridge.M4Tests.retLo(2, 4) 2	today	126325
+RUN	1	Bridge.M4Tests.retLo(2, 4) 2	adopted	127018
+RUN	1	Bridge.M4Tests.maxLo(2, 4) 1	today	406869
+RUN	1	Bridge.M4Tests.maxLo(2, 4) 1	adopted	329957
+RUN	1	Bridge.M4Client.plusLo(2, 4) any	today	178018
+RUN	1	Bridge.M4Client.plusLo(2, 4) any	adopted	128486
+RUN	1	Bridge.M4Client.plusLo(2, 4) 1	today	206205
+RUN	1	Bridge.M4Client.plusLo(2, 4) 1	adopted	129788
+RUN	1	Bridge.M4Client.plusLo(2, 4) 2	today	255487
+RUN	1	Bridge.M4Client.plusLo(2, 4) 2	adopted	157983
+RUN	1	Bridge.M4Client.plusLo(2, 4) 7	today	294885
+RUN	1	Bridge.M4Client.plusLo(2, 4) 7	adopted	167982
+RUN	1	Bridge.M4Client.plusLo(4, 2) any	today	195802
+RUN	1	Bridge.M4Client.plusLo(4, 2) any	adopted	140010
+RUN	1	Bridge.M3Client.shifted(2, 2) any	today	114830
+RUN	1	Bridge.M3Client.shifted(2, 2) any	adopted	111828
+RUN	1	Bridge.M3Client.shifted(3, 1) 2	today	128897
+RUN	1	Bridge.M3Client.shifted(3, 1) 2	adopted	124090
+RUN	1	Bridge.M3Client.shifted'(1, 3) any	today	130082
+RUN	1	Bridge.M3Client.shifted'(1, 3) any	adopted	121445
+RUN	1	Bridge.M3Client.shifted'(0, 3) 0	today	155281
+RUN	1	Bridge.M3Client.shifted'(0, 3) 0	adopted	130545
+RUN	1	Bridge.M3Client.shifted'(1, 3) 5	today	232032
+RUN	1	Bridge.M3Client.shifted'(1, 3) 5	adopted	189057
+RUN	1	Bridge.M3Client.shifted'(3, 1) any	today	145505
+RUN	1	Bridge.M3Client.shifted'(3, 1) any	adopted	127359
+RUN	1	Bridge.M3Client.shifted(2, 2) 2	today	184049
+RUN	1	Bridge.M3Client.shifted(2, 2) 2	adopted	141115
+RUN	1	Bridge.M3Client.shifted(2, 2) 4	today	197825
+RUN	1	Bridge.M3Client.shifted(2, 2) 4	adopted	152147
+RUN	1	Bridge.M3Client.shifted(0, 3) 5	today	200494
+RUN	1	Bridge.M3Client.shifted(0, 3) 5	adopted	158693
+RUN	1	Bridge.M3Client.shifted(1, 3) 0	today	149582
+RUN	1	Bridge.M3Client.shifted(1, 3) 0	adopted	123281
+RUN	1	Bridge.M3Client.shifted(2, 2) 0	today	139444
+RUN	1	Bridge.M3Client.shifted(2, 2) 0	adopted	120957
+RUN	1	Bridge.M3Client.shifted(2, 2) 5	today	206174
+RUN	1	Bridge.M3Client.shifted(2, 2) 5	adopted	152400
+RUN	1	Bridge.M3Client.shifted(3, 1) 0	today	118859
+RUN	1	Bridge.M3Client.shifted(3, 1) 0	adopted	115113
+RUN	1	Bridge.M3Client.shifted(3, 1) 5	today	139304
+RUN	1	Bridge.M3Client.shifted(3, 1) 5	adopted	131947
+RUN	1	Bridge.M3Client.shifted(0, 3) any	today	110188
+RUN	1	Bridge.M3Client.shifted(0, 3) any	adopted	107876
+RUN	1	Bridge.M3Client.shifted(0, 3) 0	today	126646
+RUN	1	Bridge.M3Client.shifted(0, 3) 0	adopted	114408
+RUN	1	Bridge.M3Client.shifted(1, 3) any	today	113150
+RUN	1	Bridge.M3Client.shifted(1, 3) any	adopted	114906
+RUN	1	Bridge.M3Client.shifted(1, 3) 5	today	195660
+RUN	1	Bridge.M3Client.shifted(1, 3) 5	adopted	148888
+RUN	1	Bridge.M3Client.shifted(3, 1) any	today	125500
+RUN	1	Bridge.M3Client.shifted(3, 1) any	adopted	124569
+RUN	1	Bridge.M2Client.between'(1, 3) 4	today	213240
+RUN	1	Bridge.M2Client.between'(1, 3) 4	adopted	161086
+RUN	1	Bridge.M2Client.between'(2, 2) 1	today	195372
+RUN	1	Bridge.M2Client.between'(2, 2) 1	adopted	148401
+RUN	1	Bridge.M2Client.between(1, 3) 0	today	169364
+RUN	1	Bridge.M2Client.between(1, 3) 0	adopted	135784
+RUN	1	Bridge.M2Client.between(2, 2) any	today	103746
+RUN	1	Bridge.M2Client.between(2, 2) any	adopted	103767
+RUN	1	Bridge.M2Client.between(2, 2) 1	today	164966
+RUN	1	Bridge.M2Client.between(2, 2) 1	adopted	139933
+RUN	1	Bridge.M2Client.between(2, 2) 3	today	179456
+RUN	1	Bridge.M2Client.between(2, 2) 3	adopted	148350
+RUN	1	Bridge.M2Client.between'(3, 1) any	today	133738
+RUN	1	Bridge.M2Client.between'(3, 1) any	adopted	134247
+RUN	1	Bridge.M25Client.halves(7) 0	today	1642249
+RUN	1	Bridge.M25Client.halves(7) 0	adopted	1808202
+RUN	1	Bridge.M21Client.priced(2, 3) 3	today	19670496
+RUN	1	Bridge.M21Client.priced(2, 3) 3	adopted	20514982
+RUN	1	Bridge.M1Tests.nb(4) 4	today	92070
+RUN	1	Bridge.M1Tests.nb(4) 4	adopted	98605
+RUN	1	Bridge.M1Client.bounded(2) any	today	30126
+RUN	1	Bridge.M1Client.bounded(2) any	adopted	38622
+RUN	1	Bridge.M1Client.bounded(2) 4	today	153185
+RUN	1	Bridge.M1Client.bounded(2) 4	adopted	131388
+RUN	1	Bridge.M1Client.bounded(4) any	today	111653
+RUN	1	Bridge.M1Client.bounded(4) any	adopted	110664
+RUN	1	Bridge.M1Client.bounded(3) 2	today	148052
+RUN	1	Bridge.M1Client.bounded(3) 2	adopted	131098
+RUN	1	Bridge.M1Client.bounded(3) 4	today	154638
+RUN	1	Bridge.M1Client.bounded(3) 4	adopted	130098
+RUN	1	Bridge.M16Client.rounded() any	today	5560976
+RUN	1	Bridge.M16Client.rounded() any	adopted	4333339
+RUN	1	Bridge.M15Client.pinnedCap() 5	today	488095
+RUN	1	Bridge.M15Client.pinnedCap() 5	adopted	477021
+RUN	1	Bridge.M15Client.pinnedOff() 1	today	3787165
+RUN	1	Bridge.M15Client.pinnedOff() 1	adopted	3905030
+RUN	1	Bridge.M15Client.chased() 1	today	812347
+RUN	1	Bridge.M15Client.chased() 1	adopted	759204
+RUN	1	Bridge.M15Client.pinned2() 1	today	152015
+RUN	1	Bridge.M15Client.pinned2() 1	adopted	163027
+RUN	1	Bridge.M15Client.pinnedBy(1) 1	today	6735895
+RUN	1	Bridge.M15Client.pinnedBy(1) 1	adopted	6884229
+RUN	1	Bridge.M15Client.pinnedBy(2) 1	today	158116
+RUN	1	Bridge.M15Client.pinnedBy(2) 1	adopted	170481
+RUN	1	Bridge.M15Client.pinnedSum() 1	today	1094612
+RUN	1	Bridge.M15Client.pinnedSum() 1	adopted	1114624
+RUN	1	Bridge.M13Client.round3H() 5	today	8101307
+RUN	1	Bridge.M13Client.round3H() 5	adopted	8064189
+RUN	1	Bridge.M13Client.round3H() any	today	4287606
+RUN	1	Bridge.M13Client.round3H() any	adopted	4330643
+RUN	1	Bridge.M13Client.control() any	today	631536
+RUN	1	Bridge.M13Client.control() any	adopted	583545
+RUN	1	Bridge.M13Client.halves() any	today	10965537
+RUN	1	Bridge.M13Client.halves() any	adopted	9633173
+RUN	1	Bridge.M13Client.pinned() 0	today	148108
+RUN	1	Bridge.M13Client.pinned() 0	adopted	161983
+RUN	1	Bridge.M12Client.crowded(30) 1	today	1389699
+RUN	1	Bridge.M12Client.crowded(30) 1	adopted	1358078
+RUN	1	Bridge.M11Client.three(100, 40) 80	today	1673752
+RUN	1	Bridge.M11Client.three(100, 40) 80	adopted	1609940
+RUN	1	Bridge.M12Client.crowded(30) any	today	1424591
+RUN	1	Bridge.M12Client.crowded(30) any	adopted	1421297
+RUN	1	Bridge.M11Client.three(100, 33) any	today	3079615
+RUN	1	Bridge.M11Client.three(100, 33) any	adopted	2346658
+RUN	1	Bridge.M12Client.gap() any	today	4703203
+RUN	1	Bridge.M12Client.gap() any	adopted	3601197
+RUN	1	Bridge.M12Client.gapSum() any	today	3052704
+RUN	1	Bridge.M12Client.gapSum() any	adopted	3098884
+RUN	1	Bridge.M11Client.doubled(5) any	today	933780
+RUN	1	Bridge.M11Client.doubled(5) any	adopted	698958
+RUN	1	Bridge.M11Client.doubled(4) any	today	197353
+RUN	1	Bridge.M11Client.doubled(4) any	adopted	160182
+RUN	1	Bridge.M11Client.three(3, 1) any	today	482945
+RUN	1	Bridge.M11Client.three(3, 1) any	adopted	446565
+RUN	1	Bridge.M11Client.three(4, 1) any	today	2492611
+RUN	1	Bridge.M11Client.three(4, 1) any	adopted	1946190
+RUN	1	Bridge.M11Client.three(100, 40) any	today	1625605
+RUN	1	Bridge.M11Client.three(100, 40) any	adopted	1619832
+RUN	1	Bridge.M11Client.three(3, 1) 2	today	415614
+RUN	1	Bridge.M11Client.three(3, 1) 2	adopted	391209
+RUN	1	Bridge.M10Client.later(0) any	today	209718
+RUN	1	Bridge.M10Client.later(0) any	adopted	171413
+RUN	1	Bridge.M9Client.part(64, 100, 100) any	today	363871
+RUN	1	Bridge.M9Client.part(64, 100, 100) any	adopted	286120
+RUN	1	Bridge.M9Client.part(100, 10, 200) any	today	436366
+RUN	1	Bridge.M9Client.part(100, 10, 200) any	adopted	328656
+RUN	1	Bridge.M9Client.part(100, 200, 10) any	today	429790
+RUN	1	Bridge.M9Client.part(100, 200, 10) any	adopted	332045
+RUN	1	Bridge.M9Client.part(100, 60, 60) any	today	476783
+RUN	1	Bridge.M9Client.part(100, 60, 60) any	adopted	385523
+RUN	1	Bridge.M9Client.part(1000, 499, 499) any	today	1650211
+RUN	1	Bridge.M9Client.part(1000, 499, 499) any	adopted	1244694
+RUN	1	Bridge.M9Client.part(100, 10, 10) any	today	1023617
+RUN	1	Bridge.M9Client.part(100, 10, 10) any	adopted	803049
+RUN	1	Bridge.M10Client.grow() any	today	1023471
+RUN	1	Bridge.M10Client.grow() any	adopted	739367
+RUN	1	Bridge.M10Client.later(1) any	today	1527641
+RUN	1	Bridge.M10Client.later(1) any	adopted	1127821
+RUN	1	Bridge.M9Client.under(100, 200) 60	today	663584
+RUN	1	Bridge.M9Client.under(100, 200) 60	adopted	573007
+RUN	1	Bridge.M9Client.under(100, 200) 49	today	2892791
+RUN	1	Bridge.M9Client.under(100, 200) 49	adopted	2154294
+RUN	1	Bridge.M13Client.round3() any	today	7297598
+RUN	1	Bridge.M13Client.round3() any	adopted	5692000
+RUN	1	Bridge.M13Client.pinned() 1	today	6973856
+RUN	1	Bridge.M13Client.pinned() 1	adopted	7014553
+RUN	1	Bridge.A5Tests.threeRows(0) any	today	519500
+RUN	1	Bridge.A5Tests.threeRows(0) any	adopted	522273
+RUN	1	Bridge.A5Tests.twoSat(0) any	today	120058
+RUN	1	Bridge.A5Tests.twoSat(0) any	adopted	129636
+RUN	1	Bridge.A5Tests.cutFull(0) any	today	702418
+RUN	1	Bridge.A5Tests.cutFull(0) any	adopted	698242
+RUN	1	Bridge.A5Tests.cutLess(0) any	today	986040
+RUN	1	Bridge.A5Tests.cutLess(0) any	adopted	790720
+RUN	1	Bridge.A5Tests.badHint(0) any	today	578539
+RUN	1	Bridge.A5Tests.badHint(0) any	adopted	543089
+RUN	1	Bridge.M2Client.between(3, 1) any	today	117432
+RUN	1	Bridge.M2Client.between(3, 1) any	adopted	122054
+RUN	1	Bridge.M2Client.between(3, 1) 2	today	116741
+RUN	1	Bridge.M2Client.between(3, 1) 2	adopted	123046
+RUN	1	Bridge.M2Client.between(1, 3) 4	today	169563
+RUN	1	Bridge.M2Client.between(1, 3) 4	adopted	149300
+RUN	1	Bridge.M2Client.between(1, 3) any	today	98207
+RUN	1	Bridge.M2Client.between(1, 3) any	adopted	103293
+RUN	1	Bridge.A4Tests.par2(3) any	today	648194
+RUN	1	Bridge.A4Tests.par2(3) any	adopted	655619
+RUN	1	Bridge.A4Tests.par2(3) 3	today	550874
+RUN	1	Bridge.A4Tests.par2(3) 3	adopted	589910
+RUN	1	Bridge.A4Tests.cs(0) any	today	194891
+RUN	1	Bridge.A4Tests.cs(0) any	adopted	160864
+RUN	1	Bridge.A4Tests.cs(1) any	today	196891
+RUN	1	Bridge.A4Tests.cs(1) any	adopted	159350
+RUN	1	Bridge.A4Tests.three(0) any	today	534506
+RUN	1	Bridge.A4Tests.three(0) any	adopted	530731
+RUN	1	Bridge.A4Tests.threeH(0) any	today	180199
+RUN	1	Bridge.A4Tests.threeH(0) any	adopted	189631
+RUN	1	Bridge.A4Tests.twoRows(0) any	today	722983
+RUN	1	Bridge.A4Tests.twoRows(0) any	adopted	719422

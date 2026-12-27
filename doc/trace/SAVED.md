@@ -7,7 +7,7 @@ Tim adopted a stored format on 26 December. Design with requirements R1 to R10 a
 | R1. Going on is as if nothing had stopped | `Opening.text-of`, `open-text` on CA22M's client | `OpeningRight.goes-on`; `run.py` part 1 |
 | R2. A text of something else is refused | `Header.admit` compares with the caller's own text | `HeaderRight.only-own`, `one-text`; `Controls.wrong-but-valid` |
 | R3. A changed program is noticed | `Print.print-it` over `numbers` and `tree` | `run.py` part 4; `OtherPrint` refused; `Controls.literals-count` |
-| R4. Damage is refused | `Check.closed` | `Check.one-changed`, `two-exchanged`; part 2 |
+| R4. Damage is refused, in part: 3 of 2,657 deletions and 46 of 29,887 insertions pass for another place | `Check.closed` | `Check.one-changed`, `two-exchanged`; part 2 |
 | R5. Refusal before any search | `Header` has no tree and no search | Its imports; `OpeningRight.refused-by` |
 | R6. Limited length, and limited calls | `Header.within`; CA22M's `allow` | `Controls.long`; CA22M |
 | R7. Any client, no central list | The record `Opening.Queries` | `Coins`, and `Controls.small` |

@@ -26,7 +26,7 @@ The new parts beside CA22B are the program's **print**, the **check number** and
 | R1 | Going on from a stored text gives the answers, statuses and certified origins of a search that never stopped | The purpose (CA20J, CA22M) |
 | R2 | A text for another query, inputs, program, counting rule or order is refused | Otherwise answers are lost or repeated, and nobody notices (CA20K, CA22B) |
 | R3 | A changed program is noticed without anyone remembering to say so | CA22B's open point: the text names a query, and its program can change |
-| R4 | Accidental damage is refused: a missing, added, changed or exchanged character | Two thirds of such texts still pass as a valid place in CA22B's format (section 4, D4) |
+| R4 | Accidental damage is refused: a missing, added, changed or exchanged character (met in part, section 9) | Two thirds of such texts still pass as a valid place in CA22B's format (section 4, D4) |
 | R5 | Refusal under R2 to R4 takes no transition and builds no tree | CA22B, `before-search` |
 | R6 | A text from outside can't cause unlimited work: its length and each call are limited | CA21D |
 | R7 | Any client can store its queries. No central list, and no change to shared modules | CA22B had a closed family of three |
@@ -174,4 +174,5 @@ Lean's side: its command has no saved searches yet, and this text would suit it,
 | `Answer : Query → Set` | One type of answers for each family of queries | Simpler for clients. Another type of answers is another family |
 | `Saved.Queries` | Part of `Saved.Opening` | `Saved.Header` now takes a print and a list of numbers, and has no tree. So R5 holds by its type |
 | The first limit comes from the text | The caller says: from the text, or exactly this one | CA23O |
+| R4 as a whole | **Met in part.** One changed character or two exchanged neighbours are always refused, by proof. One missing or added character isn't always: 3 of 2,657 deletions and 46 of 29,887 insertions were taken for another place ([report](reports/REPORT-SAVED.md), section 5) | A check number of two digits can't notice every change of the length. The format stays as it is |
 | A section in `ARCHITECTURE.md` | None | That document holds principles, and this adds none |

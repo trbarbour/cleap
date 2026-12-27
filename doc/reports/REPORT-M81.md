@@ -4,12 +4,12 @@
 
 **A smaller equation than the whole reply is enough, and it passes step M65's gate.** The kernel confirms the reply without its last part, the rule left out, and checks cheap evidence that there is none. A theorem gives the whole displayed reply from the two. So nothing is left open.
 
-- **No client request is more than 100 ms slower than today**, and the median falls by a quarter, from 258 to 194 ms. Neither of step M65's two equations passed this.
+- **No client request is more than 100 ms slower than today**, and the median falls by a quarter, from 258 to 194 ms. Neither of step M65's two equations passed this. The command as adopted misses it on two requests of 7 and 20 s (section 8).
 - **`core`, the equation on hold, can't fix the message.** That is proved: it accepts a record that hides a rule which would have answered.
 - **All 2,155 changed records are refused.**
 - **On difficult requests it neither gains nor loses:** 44 of 63 are shown, as by today's command, in 393 s against 394. The 19 that today's command can't show aren't shown by any equation. They need another reader, such as step M72's second process.
 
-A study: no table and no command changes. Tim holds the adoption of step M65's equation until this is read (section 6).
+The study changed no table and no command. **Adopted:** Tim chose P1 of section 6 on 26 December 2026, and step M81A puts it into the command (`doc/trace/M81A.md`).
 
 ## 1. The weakest equality
 
@@ -128,3 +128,18 @@ I don't propose `core` any more. `shown` says more and isn't slower.
 **First failure:** the first form of `shown`, on `gap()` and `cutLess(0)`, before the change of section 5.
 
 **Open:** the cause of the small losses on the slowest requests, and requests of real users.
+
+## 8. After the adoption (step M81A)
+
+The command itself, against step M65's copy of the command as it was, on all client requests. Each ran twice, and the two texts are compared each time. All messages are the same.
+
+| 216 client requests | Median | All |
+| --- | ---: | ---: |
+| before | 261 ms | 179.0 s |
+| after | 189 ms | 156.6 s |
+
+**One finding of section 5 doesn't hold up.** Four requests looked more than 100 ms slower, and ran six more times. By those medians `priced(2, 3) 3`, the slowest of all, takes 19.8 s instead of 19.1 s, and
+`pinnedBy(1) 1` 6.7 s instead of 6.6 s. `pinnedOff() 1` and `halves(7) 0` lose about 80 ms. So the gate's last condition, no request more than 100 ms slower, is missed by one request clearly
+and by one narrowly. In section 5 the noise between runs of `priced` hid it: there, too, its fastest run of `shown` is 0.4 s behind the fastest of `today`. The cause is still open. The largest gains are 1.1 to 1.5 s, on requests of a few seconds.
+
+**Raw data:** `adopted.tsv` and `adopted-repeats.tsv` in `scripts/m81`, made by `compare.py DIR adopted`.

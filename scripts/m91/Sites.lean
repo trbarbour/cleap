@@ -17,6 +17,7 @@ open Cleap.Bridge.SumFibre (numIx)
 open Cleap.Bridge.M50Numbers
 open Cleap.Bridge.M74Inputs (Supplied)
 open Cleap.Bridge.M91Read
+open Cleap.Bridge.NegSettled (settled settled_eq)
 
 namespace M91
 

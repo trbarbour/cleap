@@ -1,0 +1,3 @@
+clients/CA24R/Both.agda
+clients/CA24R/Compare.agda
+clients/CA24R/Controls.agda
