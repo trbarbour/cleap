@@ -1,0 +1,5 @@
+clients/CA27N/Again.agda
+clients/CA27N/Controls.agda
+clients/CA27N/Reads.agda
+clients/CA27N/Shapes.agda
+clients/CA27N/Short.agda
