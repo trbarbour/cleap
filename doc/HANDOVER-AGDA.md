@@ -1,16 +1,29 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA25
+
+Start with the [CA25 review](REVIEW-AGDA-CA25.md) and [CA26 and CAF13 briefs](TASK-AGDA-CA26.md#dispatch). This checkpoint supersedes earlier assignments below. Fifteen independent studies use [#920](https://github.com/trbarbour/cleap/tree/aa683e364f5bcb4fb99c9f21cb377e7c0590e88b). Verify each prerequisite for the [six conditional studies](TASK-AGDA-CA26.md#after-landing) on main. Claude controls parallelism and merges review PRs.
+
+- **Status.** [#927](https://github.com/trbarbour/cleap/pull/927) was still open at inspection. Preserve its briefs and historical review. #847, #919, #939, #947 and #920 landed. This review pins CA24R, CA25A–T and CAF12, including C and S on study branches. Recheck final revisions. No CA23L report was visible.
+- **Approved client.** Tim approved the additive CA19F same-key migration in [#958](https://github.com/trbarbour/cleap/pull/958). Verify its eventual landing and maintain the CA24P dependency. CA25A refutes unconditional information preservation for the shorter solver. Changing only the evidence on a fixed report is safe by CA25B. Test the repaired first key and keep CA25C's shared result separate from that decision.
+- **Saved sessions.** Recommend CA25T's optional funded opening and guarded moves. Tim decides adoption. Credit belongs to a history, and replay, page work, input and occupancy are separate resources. Keep the existing format and the partial R4 guarantee.
+- **Counts and order.** Prefer CA25D's direct count on covered Boolean blocks and CA25E's lower endpoint when prefix tests are already available. Do not equate exact counts with exhaustion. Request positions can be stable while success ranks move. Cross-program path comparisons require evidence alignment.
+- **Next review.** Check the general arithmetic count, the absolute fuel needed by incremental clients, the cost of failed continuations and reuse across scoped records. Treat finite patience separately from a first-visible guarantee. Keep the pin and existing CI. Evaluate CAF12's retry semantics before generalising them.
+
+## Resuming the stream
+
 Use this page to resume independent review of the Cubical Agda (CA) stream of CLeaP in `trbarbour/cleap`. Tim makes project decisions. Claude Code implements and coordinates the work. The reviewer checks the mathematics, architecture and experimental evidence, advises Tim on proposals and prepares the next briefs.
 
-## Current checkpoint after CA23
+## Current checkpoint after CA24
 
-Use the [CA23 review](REVIEW-AGDA-CA23.md) and [CA24 and CAF11 dispatch](TASK-AGDA-CA24.md#dispatch) ahead of earlier checkpoints and assignment lists. Fifteen independent starts use [#863](https://github.com/trbarbour/cleap/tree/01be3ec847ba15075c2f918e327ed5881e20bc81). Five [later studies](TASK-AGDA-CA24.md#after-landing) have separate prerequisites. Check assignments locally. Tim wants Claude to merge the review through the shared queue. [#813](https://github.com/trbarbour/cleap/pull/813) was still open at inspection. Keep its historical review and briefs when integrating.
+Read the [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 and CAF12 briefs](TASK-AGDA-CA25.md#dispatch). Fifteen independent starts use [#926](https://github.com/trbarbour/cleap/tree/a5558f9c4fc1f028983c2952829f9404ea8a0f84). Six [later studies](TASK-AGDA-CA25.md#after-landing) each require specific landings. Check local owners first. Leave the review PR for Claude to merge.
 
-- **Landed since the previous review.** #785 and #807 split the audit and added the retained-name check. [#861](https://github.com/trbarbour/cleap/pull/861) includes CA11J change 11, CA23B/C/D/G/M/N and CAF10. CA20G is already landed. Keep the two-class rule and constructive core.
-- **Saved searches.** Tim adopted the format. [#862](https://github.com/trbarbour/cleap/pull/862) includes CA23O. Check its final revision against the review. A canonical text need not encode the writer's actual position. Insertions and deletions can escape detection. Distinguish header admission, replay validation and real history. CA23D establishes a cumulative replay cap across moves. Keep a ready session if a move cannot be funded.
-- **Corrections and results.** CA23G corrects my earlier reading of CA22E. A single answer can force only one compiled valuation. Price later blocks on demand. Prefer CA23M for the fee study at every fuel. The two-adjustment bound has a paper argument in the review. CA23N makes the choice of traversal observable. Treat assignment position, success rank and distinct projection separately.
-- **Decisions for Tim.** Consider CA23Q for CA19F after validating settlement through the package. Recommend CAF10 P2 on pin changes and a trial of P1 before any gate change. Track the coordinator's [third study job](https://github.com/trbarbour/cleap/pull/847) independently.
-- **Next review.** Check CA23L and R, the final CA23F and P revisions seen on study branches, and changes to other pending reports against the pinned links. Preserve previous owners. No shared solver, pin or host change is authorised by these briefs.
+- **History.** #813 and #866 merged. [#892](https://github.com/trbarbour/cleap/pull/892) includes CA23Q and Saved. [#909](https://github.com/trbarbour/cleap/pull/909) and [#918](https://github.com/trbarbour/cleap/pull/918) include CA24A/B/C/E/G/I/L, CA23F/P and CAF11. The review pins all CA24 reports, including R from a study branch, and CA23R. Verify pending revisions after landing. Still seek CA23L.
+- **Decisions for Tim.** Recommend CA24P's additive same-key client after integration checks. Keep the original imports available. A shorter key list can change the quick verdict. Prove information preservation and seek a separate decision. Recommend optional funded opening with safe moves. Neither change is approved by this review.
+- **Saved searches.** Tim adopted counted requests and the stored format. Keep query, program, first limit, counting version and actual transitions together. A valid position need not be the writer's own. [#919](https://github.com/trbarbour/cleap/pull/919) records partial damage detection. CA24O limits replay within one opening. CA24A preserves a ready session on an unaffordable move. Track repeated openings separately.
+- **Search and evidence.** Test first observable output when a continuation fails after a left success. Compare source evidence across compilations. Keep request order, path order, occurrence and success rank distinct. CA24E proves the three-test bound from the [previous review](REVIEW-AGDA-CA23.md). CA24G confirms why draw order matters.
+- **Counting.** Investigate direct counts from solved Boolean components and one witness per feasible prefix. Preserve the external completion weight and keep cut separate from a settled count. The review's finite models still need Agda proofs.
+- **Audit.** Tim approved [#871](https://github.com/trbarbour/cleap/pull/871), now landed alongside the retained-name rule and split audit. CAF11 rehearsed 2.9.0. Keep 2.8.0.2 pinned. Track [#847](https://github.com/trbarbour/cleap/pull/847) separately and preserve isolated-check failure diagnostics.
 
 ## Starting a fresh conversation
 
@@ -28,14 +41,9 @@ Use the [CA23 review](REVIEW-AGDA-CA23.md) and [CA24 and CAF11 dispatch](TASK-AG
 - **Observable behaviour.** Keep strict depth-first search as the reference. Specify the observer before changing a representation. For an ordered reader check order, multiplicity, initial decisions, fuel and cut versus exhaustion. For a resumable reader also check subsequent requests. Two paths returning the same value can have different origins. One path leaving a bit open can have two satisfying completions. See [CA13H](NOTE-CA13H.md) and [changing a representation](ARCHITECTURE.md#changing-a-representation).
 - **Decisions reserved to Tim.** Bring back proposed production adoption, host or pin changes, changes to guarantees or audit policy, and external communication. Leave upstream drafts unsent. Keep Lean and foundations moving independently.
 
-## Checkpoint at the [CA22 review](REVIEW-AGDA-CA22.md)
+## Earlier reviews
 
-[CA23 and CAF10](TASK-AGDA-CA23.md#dispatch) give Claude fifteen independent starts on [#766](https://github.com/trbarbour/cleap/tree/ebae456899639f7dd39a180768dd92b1036548c9). Verify the named prerequisites separately for [O–S](TASK-AGDA-CA23.md#after-landing). CA20 repairs have landed. Batch #798 includes CA21H/I/K and CA22A. The review pins CA21H/I/J/M, CA22A–O and CAF9B, including F and N on study branches. Check provisional results against final revisions. Preserve CA22P and look for its report next.
-
-- **Counted requests.** Tim approved CA11J change 11. [#812](https://github.com/trbarbour/cleap/pull/812) was pending at inspection. Keep the session between pages where possible. Save actual transitions with counting version, query identity, order and first limit. A trusted resume can silently clamp an overrun. External marks and restart policy remain open.
-- **Validation.** CA22M bounds uninterrupted replay. Moving during validation resets progress. Nine steps suffice for uninterrupted rejection in the example, yet two moves can cost 25. Check a cumulative cap and distinguish pending from invalid.
-- **Answers and clients.** Preserve order, multiplicity and coverage hypotheses. Separate assignment weight from eventual wins, projection from occurrence, source independence from runtime evidence, and verdict alone from joint demand. Leave automatic solver selection open.
-- **Audit.** #756 supersedes CAF9A and prohibits primitive declarations and builtin bindings in both classes. CAF9B shows a joint import can miss conflicts. Tim approved the split [#785](https://github.com/trbarbour/cleap/pull/785) and borrowed-name check [#807](https://github.com/trbarbour/cleap/pull/807), both pending at inspection. Verify final revisions, clean import order and hosted costs. Retained definitions cannot establish full order independence.
+[CA22](REVIEW-AGDA-CA22.md) covers the restart counterexample. [CA23](REVIEW-AGDA-CA23.md) corrects the account of compiled single-block demand and reviews Saved. Use the current checkpoint above for subsequent landings and assignments.
 
 ## Parallel work and landing
 

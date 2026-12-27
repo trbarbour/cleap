@@ -1,0 +1,73 @@
+load | calls for each replay | stores | client | median ms (least to most) | allocated MB | most live MB | most live MB at a pause
+65,535 different answers, depth first | 1 | ll | this client | 213 (205 to 285) | 83.0 | 0.04 | 0.08
+65,535 different answers, depth first | 1 | ll | CA24A's client | 264 (239 to 346) | 153.2 | 6.29 | 0.08
+65,535 different answers, depth first | 1 | cc | this client | 100 (94 to 131) | 322.1 | 0.04 | 0.08
+65,535 different answers, depth first | 1 | cc | CA24A's client | 141 (121 to 206) | 389.2 | 6.30 | 0.08
+65,535 different answers, depth first | 1 | lc | this client | 145 (126 to 170) | 202.5 | 0.04 | 0.08
+65,535 different answers, depth first | 1 | lc | CA24A's client | 267 (190 to 278) | 271.2 | 6.31 | 0.08
+65,535 different answers, depth first | 10 | ll | this client | 203 (167 to 283) | 83.1 | 0.04 | 0.08
+65,535 different answers, depth first | 10 | ll | CA24A's client | 226 (211 to 303) | 153.3 | 0.66 | 0.08
+65,535 different answers, depth first | 10 | cc | this client | 98 (86 to 123) | 322.2 | 0.05 | 0.08
+65,535 different answers, depth first | 10 | cc | CA24A's client | 112 (102 to 151) | 389.3 | 0.66 | 0.08
+65,535 different answers, depth first | 10 | lc | this client | 147 (142 to 195) | 202.6 | 0.04 | 0.08
+65,535 different answers, depth first | 10 | lc | CA24A's client | 171 (146 to 233) | 271.3 | 0.66 | 0.08
+65,535 different answers, depth first | 1000 | ll | this client | 216 (209 to 321) | 92.5 | 0.33 | 0.35
+65,535 different answers, depth first | 1000 | ll | CA24A's client | 229 (211 to 312) | 162.8 | 0.34 | 0.35
+65,535 different answers, depth first | 1000 | cc | this client | 105 (80 to 126) | 331.6 | 0.33 | 0.35
+65,535 different answers, depth first | 1000 | cc | CA24A's client | 122 (93 to 144) | 398.8 | 0.34 | 0.35
+65,535 different answers, depth first | 1000 | lc | this client | 198 (140 to 212) | 212.0 | 0.33 | 0.35
+65,535 different answers, depth first | 1000 | lc | CA24A's client | 199 (155 to 222) | 280.8 | 0.34 | 0.35
+65,535 equal answers, depth first | 1 | ll | this client | 50 (43 to 61) | 59.9 | 0.04 | 0.05
+65,535 equal answers, depth first | 1 | ll | CA24A's client | 66 (61 to 82) | 107.1 | 1.60 | 0.05
+65,535 equal answers, depth first | 1 | cc | this client | 44 (30 to 49) | 110.2 | 0.04 | 0.05
+65,535 equal answers, depth first | 1 | cc | CA24A's client | 52 (48 to 61) | 154.2 | 1.60 | 0.05
+65,535 equal answers, depth first | 1 | lc | this client | 41 (38 to 51) | 85.0 | 0.04 | 0.06
+65,535 equal answers, depth first | 1 | lc | CA24A's client | 60 (53 to 78) | 130.7 | 1.60 | 0.05
+65,535 equal answers, depth first | 10 | ll | this client | 51 (42 to 67) | 60.0 | 0.05 | 0.06
+65,535 equal answers, depth first | 10 | ll | CA24A's client | 62 (60 to 92) | 107.2 | 0.20 | 0.06
+65,535 equal answers, depth first | 10 | cc | this client | 45 (33 to 49) | 110.3 | 0.05 | 0.06
+65,535 equal answers, depth first | 10 | cc | CA24A's client | 56 (45 to 62) | 154.3 | 0.20 | 0.06
+65,535 equal answers, depth first | 10 | lc | this client | 44 (34 to 54) | 85.1 | 0.05 | 0.06
+65,535 equal answers, depth first | 10 | lc | CA24A's client | 55 (47 to 82) | 130.7 | 0.20 | 0.05
+65,535 equal answers, depth first | 1000 | ll | this client | 51 (44 to 66) | 69.3 | 0.33 | 0.35
+65,535 equal answers, depth first | 1000 | ll | CA24A's client | 61 (54 to 80) | 116.6 | 0.33 | 0.35
+65,535 equal answers, depth first | 1000 | cc | this client | 39 (33 to 46) | 119.7 | 0.33 | 0.35
+65,535 equal answers, depth first | 1000 | cc | CA24A's client | 41 (38 to 63) | 163.8 | 0.33 | 0.35
+65,535 equal answers, depth first | 1000 | lc | this client | 45 (40 to 54) | 94.5 | 0.33 | 0.35
+65,535 equal answers, depth first | 1000 | lc | CA24A's client | 66 (50 to 83) | 140.2 | 0.33 | 0.35
+a wide frontier, no answer yet | 1 | ll | this client | 99 (85 to 132) | 51.0 | 14.27 | 14.73
+a wide frontier, no answer yet | 1 | ll | CA24A's client | 109 (93 to 122) | 74.0 | 14.44 | 14.73
+a wide frontier, no answer yet | 1 | cc | this client | 147 (133 to 161) | 99.2 | 18.33 | 19.17
+a wide frontier, no answer yet | 1 | cc | CA24A's client | 178 (153 to 185) | 122.3 | 18.88 | 19.17
+a wide frontier, no answer yet | 1 | lc | this client | 117 (103 to 189) | 74.6 | 18.30 | 19.17
+a wide frontier, no answer yet | 1 | lc | CA24A's client | 139 (118 to 166) | 97.6 | 18.99 | 19.17
+a wide frontier, no answer yet | 10 | ll | this client | 125 (100 to 135) | 51.0 | 14.33 | 14.73
+a wide frontier, no answer yet | 10 | ll | CA24A's client | 122 (103 to 151) | 74.1 | 14.60 | 14.73
+a wide frontier, no answer yet | 10 | cc | this client | 166 (140 to 225) | 99.3 | 18.95 | 19.17
+a wide frontier, no answer yet | 10 | cc | CA24A's client | 185 (170 to 285) | 122.4 | 18.85 | 19.17
+a wide frontier, no answer yet | 10 | lc | this client | 129 (117 to 167) | 74.6 | 18.60 | 19.17
+a wide frontier, no answer yet | 10 | lc | CA24A's client | 144 (131 to 179) | 97.7 | 18.25 | 19.17
+a wide frontier, no answer yet | 1000 | ll | this client | 103 (99 to 137) | 59.7 | 14.08 | 14.76
+a wide frontier, no answer yet | 1000 | ll | CA24A's client | 122 (116 to 143) | 82.9 | 13.84 | 14.76
+a wide frontier, no answer yet | 1000 | cc | this client | 167 (154 to 218) | 108.0 | 18.25 | 19.20
+a wide frontier, no answer yet | 1000 | cc | CA24A's client | 173 (158 to 226) | 131.2 | 18.54 | 19.20
+a wide frontier, no answer yet | 1000 | lc | this client | 153 (146 to 202) | 83.3 | 18.69 | 19.20
+a wide frontier, no answer yet | 1000 | lc | CA24A's client | 152 (134 to 204) | 106.5 | 19.09 | 19.20
+a wide frontier, and 32,768 answers | 1 | ll | this client | 118 (109 to 131) | 60.9 | 14.64 | 7.39
+a wide frontier, and 32,768 answers | 1 | ll | CA24A's client | 135 (118 to 149) | 96.1 | 14.53 | 7.39
+a wide frontier, and 32,768 answers | 1 | cc | this client | 186 (159 to 195) | 109.7 | 18.86 | 9.61
+a wide frontier, and 32,768 answers | 1 | cc | CA24A's client | 202 (197 to 264) | 143.2 | 19.15 | 9.61
+a wide frontier, and 32,768 answers | 1 | lc | this client | 140 (135 to 194) | 85.3 | 18.65 | 9.61
+a wide frontier, and 32,768 answers | 1 | lc | CA24A's client | 156 (151 to 161) | 119.6 | 18.42 | 9.61
+a wide frontier, and 32,768 answers | 10 | ll | this client | 118 (111 to 166) | 61.0 | 14.57 | 14.00
+a wide frontier, and 32,768 answers | 10 | ll | CA24A's client | 133 (131 to 140) | 96.1 | 14.52 | 14.00
+a wide frontier, and 32,768 answers | 10 | cc | this client | 187 (167 to 261) | 109.8 | 18.80 | 18.21
+a wide frontier, and 32,768 answers | 10 | cc | CA24A's client | 203 (197 to 222) | 143.3 | 19.13 | 18.21
+a wide frontier, and 32,768 answers | 10 | lc | this client | 145 (137 to 186) | 85.4 | 18.84 | 18.21
+a wide frontier, and 32,768 answers | 10 | lc | CA24A's client | 170 (140 to 222) | 119.7 | 18.56 | 18.21
+a wide frontier, and 32,768 answers | 1000 | ll | this client | 129 (120 to 140) | 69.7 | 14.71 | 14.87
+a wide frontier, and 32,768 answers | 1000 | ll | CA24A's client | 145 (138 to 193) | 105.0 | 14.75 | 14.87
+a wide frontier, and 32,768 answers | 1000 | cc | this client | 201 (179 to 277) | 118.5 | 19.24 | 19.30
+a wide frontier, and 32,768 answers | 1000 | cc | CA24A's client | 203 (190 to 208) | 152.2 | 19.20 | 19.30
+a wide frontier, and 32,768 answers | 1000 | lc | this client | 161 (147 to 182) | 94.1 | 18.86 | 19.20
+a wide frontier, and 32,768 answers | 1000 | lc | CA24A's client | 181 (170 to 189) | 128.6 | 18.52 | 19.20

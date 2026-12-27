@@ -1,0 +1,12 @@
+ok      a refusal is checked again: 1 fail, first: histories of up to 5 events in two orders, against the table: 31008
+ok      anything unclear is checked again: 1 fail, first: histories of up to 5 events in two orders, against the table: 31008
+ok      a kill counts without looking at what Agda had said: 1 fail, first: killed after a mistake: Broken
+ok      a result may come twice: 1 fail, first: histories of up to 5 events in two orders, against the table: 31008
+ok      a lost result counts as an acceptance: 1 fail, first: histories of up to 5 events in two orders, against the table: 31008
+ok      the new interface isn't compared: 1 fail, first: accepted, another interface: Broken
+ok      modules that Agda checks besides are passed over: 2 fail, first: a mistake, but an import was checked too: Broken
+ok      the tree isn't put right after a fault: 1 fail, first: a source changed, and its interface is old: exit 2
+ok      a second run gets no more memory: 3 fail, first: a module needs more than its share of the memory: exit 0
+ok      interfaces outside the list are passed over: 1 fail, first: a module with an interface isn't in the list: exit 2
+ok      no verdict hides a refusal: 1 fail, first: the exit code: 1 with any refusal, 0 if all are accepted and there is one, else 2
+11 of 11 as expected

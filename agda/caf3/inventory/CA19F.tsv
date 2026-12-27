@@ -1,4 +1,7 @@
 # Step CA19F. ../gate.py explains the kinds.
+core-root	clients/CA19F/Both.agda	--safe --cubical-compatible
+core-root	clients/CA19F/Client.agda	--safe --cubical-compatible
+core-root	clients/CA19F/ClientRight.agda	--safe --cubical-compatible
 core-root	clients/CA19F/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA19F/HandOver.agda	--safe --cubical-compatible
 core-root	clients/CA19F/Package.agda	--safe --cubical-compatible

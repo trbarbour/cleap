@@ -1,0 +1,30 @@
+compared: 15571 numbers, one past the end of each query: by the selector, from the table, by CA23P in the order of the paths, and the counts of all beginnings of the row
+queries: 4065
+  whose successes stand in another order than their paths: 555
+  without a success: 1537
+noticed: CA23P's answer for the request's order, at 2448 numbers; the first key taken as decided, in 371 of 3945 queries
+refused: 10 malformed requests
+what one request enters: the ends of the search (ends), the paths looked at for a key's bit (kept-one), the rows of the table that are
+followed through the tree (own-place), CA23P's step over a path (choose), and all functions of the solver that lists completions
+request | engine | ends | kept-one | rows followed | choose | solver
+10 keys, 16 paths, orders differ, first | s | 31 | 187 | 0 | 0 | 0
+10 keys, 16 paths, orders differ, first | t | 0 | 0 | 5 | 0 | 28
+10 keys, 16 paths, orders differ, last | s | 31 | 196 | 0 | 0 | 0
+10 keys, 16 paths, orders differ, last | t | 0 | 0 | 1024 | 0 | 1038
+14 keys, 16 paths, orders differ, first | s | 31 | 283 | 0 | 0 | 0
+14 keys, 16 paths, orders differ, first | t | 0 | 0 | 5 | 0 | 36
+14 keys, 16 paths, orders differ, last | s | 31 | 292 | 0 | 0 | 0
+14 keys, 16 paths, orders differ, last | t | 0 | 0 | 16384 | 0 | 16402
+16 keys, 16 paths, orders differ, first | s | 31 | 331 | 0 | 0 | 0
+16 keys, 16 paths, orders differ, first | t | 0 | 0 | 5 | 0 | 40
+16 keys, 16 paths, orders differ, last | s | 31 | 340 | 0 | 0 | 0
+16 keys, 16 paths, orders differ, last | t | 0 | 0 | 65536 | 0 | 65556
+64 keys, 16 paths, orders differ, last | s | 31 | 1492 | 0 | 0 | 0
+64 keys, 16 paths, orders agree, last | s | 31 | 166 | 0 | 0 | 0
+64 keys, 16 paths, orders agree, last | p | 0 | 0 | 0 | 12 | 0
+256 keys, 16 paths, orders differ, last | s | 31 | 6100 | 0 | 0 | 0
+256 keys, 16 paths, orders agree, last | s | 31 | 550 | 0 | 0 | 0
+256 keys, 16 paths, orders agree, last | p | 0 | 0 | 0 | 12 | 0
+64 keys, 1024 paths, orders differ, last | s | 2047 | 86524 | 0 | 0 | 0
+64 keys, 1024 paths, orders agree, last | s | 2047 | 3178 | 0 | 0 | 0
+64 keys, 1024 paths, orders agree, last | p | 0 | 0 | 0 | 768 | 0

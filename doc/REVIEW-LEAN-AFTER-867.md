@@ -1,0 +1,65 @@
+# Independent Lean review after #867
+
+26 December 2026 · [Main at #926](https://github.com/trbarbour/cleap/tree/a5558f9c4fc1f028983c2952829f9404ea8a0f84) · [Assignments](TASK-LEAN-AFTER-867.md) · [Handover](HANDOVER-LEAN.md)
+
+**Prioritise M84's repeated work and the seven-field lower bound.** Trial the M84 changes together with the approved reply checker before asking Tim to adopt them. Keep arithmetic limits experimental. The new evidence changes my recommendation about using a larger final allowance when table checks are active.
+
+## Evidence and status
+
+The [prior review](https://github.com/trbarbour/cleap/pull/867) was still open at inspection. Its assignments have been used. Preserve that PR and the separate symmetry PR #808. I compared all fifteen pinned reports or traces with this main. Their texts match. #824, #805 and the exact integer bound tightening wording in #864 have landed. I found no new M82 report. Retain its owner and coordinate with M84.
+
+#908 brought M81, REP61, REP64, REP65, M87 and REP68 alongside M83 and the wording change. #921 and #922 closed without merging. #923 and #924 landed M88 and REP67 separately. #926 brought REP69, M94 and REP66. REP62 remains open. A batch description alone would give the wrong answer here.
+
+I reviewed the reports and traces against the briefs, sampled Lean definitions, theorem statements and controls and checked Actions for these heads. I reran the previous six-table enumeration and investigated the [one-extra-tail case](NOTE-ONE-EXTRA-TAIL.md). I did not build Lean, repeat the timing suites or rerun CI. The figures below are reported measurements. Recheck final heads and integrated CI on landing.
+
+| Report or trace | PR | Revision | Actions |
+| --- | --- | --- | --- |
+| [REP62](https://github.com/trbarbour/cleap/blob/6bb3b08bdd2f0a04bb0d49bea758f70c229ba554/doc/reports/REPORT-REP62.md) | [#884](https://github.com/trbarbour/cleap/pull/884) | [`6bb3b08bdd`](https://github.com/trbarbour/cleap/tree/6bb3b08bdd2f0a04bb0d49bea758f70c229ba554) | [success](https://github.com/trbarbour/cleap/actions/runs/51991490613) |
+| [M85](https://github.com/trbarbour/cleap/blob/9230904a09903d710e9382f8dd41d038386d3234/doc/reports/REPORT-M85.md) | [#890](https://github.com/trbarbour/cleap/pull/890) | [`9230904a09`](https://github.com/trbarbour/cleap/tree/9230904a09903d710e9382f8dd41d038386d3234) | [success](https://github.com/trbarbour/cleap/actions/runs/51975570965) |
+| [M84](https://github.com/trbarbour/cleap/blob/2f47b1c95c7fcc8522ae1d8dc7d0f7f932b04ab5/doc/reports/REPORT-M84.md) | [#897](https://github.com/trbarbour/cleap/pull/897) | [`2f47b1c95c`](https://github.com/trbarbour/cleap/tree/2f47b1c95c7fcc8522ae1d8dc7d0f7f932b04ab5) | [success](https://github.com/trbarbour/cleap/actions/runs/51972940561) |
+| [REP70](https://github.com/trbarbour/cleap/blob/1a0b87051cea2279f68351239f8d739565cb1df8/doc/reports/REPORT-REP70.md) | [#898](https://github.com/trbarbour/cleap/pull/898) | [`1a0b87051c`](https://github.com/trbarbour/cleap/tree/1a0b87051cea2279f68351239f8d739565cb1df8) | [success](https://github.com/trbarbour/cleap/actions/runs/51973427154) |
+| [M89](https://github.com/trbarbour/cleap/blob/870c1bdf1805dcaf585483820d3d0f794c6c08d6/doc/reports/REPORT-M89.md) | [#903](https://github.com/trbarbour/cleap/pull/903) | [`870c1bdf18`](https://github.com/trbarbour/cleap/tree/870c1bdf1805dcaf585483820d3d0f794c6c08d6) | [success](https://github.com/trbarbour/cleap/actions/runs/51974694654) |
+| [M86](https://github.com/trbarbour/cleap/blob/9606f32c0a6b1189d7c93124585d8acd22e90f59/doc/reports/REPORT-M86.md) | [#904](https://github.com/trbarbour/cleap/pull/904) | [`9606f32c0a`](https://github.com/trbarbour/cleap/tree/9606f32c0a6b1189d7c93124585d8acd22e90f59) | [success](https://github.com/trbarbour/cleap/actions/runs/51975564126) |
+| [REP63](https://github.com/trbarbour/cleap/blob/5052fe8c9aa6ff3ad668a2fa83da0ae2e489b3bf/doc/reports/REPORT-REP63.md) | [#905](https://github.com/trbarbour/cleap/pull/905) | [`5052fe8c9a`](https://github.com/trbarbour/cleap/tree/5052fe8c9aa6ff3ad668a2fa83da0ae2e489b3bf) | [success](https://github.com/trbarbour/cleap/actions/runs/51975698046) |
+| [M90](https://github.com/trbarbour/cleap/blob/3d3673ac48aacae2fa10292f4ec70cb33321fcd1/doc/reports/REPORT-M90.md) | [#906](https://github.com/trbarbour/cleap/pull/906) | [`3d3673ac48`](https://github.com/trbarbour/cleap/tree/3d3673ac48aacae2fa10292f4ec70cb33321fcd1) | [success](https://github.com/trbarbour/cleap/actions/runs/51975897582) |
+| [M91](https://github.com/trbarbour/cleap/blob/56a50817b3d8676d685b5ede7a2f00e66e16c666/doc/reports/REPORT-M91.md) | [#910](https://github.com/trbarbour/cleap/pull/910) | [`56a50817b3`](https://github.com/trbarbour/cleap/tree/56a50817b3d8676d685b5ede7a2f00e66e16c666) | [success](https://github.com/trbarbour/cleap/actions/runs/51979643746) |
+| [M81A](https://github.com/trbarbour/cleap/blob/d8c4d7a9833fb55e62dc7542f58d84dbd01352bf/doc/trace/M81A.md) | [#913](https://github.com/trbarbour/cleap/pull/913) | [`d8c4d7a983`](https://github.com/trbarbour/cleap/tree/d8c4d7a9833fb55e62dc7542f58d84dbd01352bf) | [success](https://github.com/trbarbour/cleap/actions/runs/51982320891) |
+| [M92](https://github.com/trbarbour/cleap/blob/3ccdcd034d6e25ac8e5fa239846e10e03651c85c/doc/reports/REPORT-M92.md) | [#917](https://github.com/trbarbour/cleap/pull/917) | [`3ccdcd034d`](https://github.com/trbarbour/cleap/tree/3ccdcd034d6e25ac8e5fa239846e10e03651c85c) | [success](https://github.com/trbarbour/cleap/actions/runs/51983033062) |
+| [M93](https://github.com/trbarbour/cleap/blob/a9cbcd89f51f81c7e31f9420113d3129424f2eff/doc/reports/REPORT-M93.md) | [#925](https://github.com/trbarbour/cleap/pull/925) | [`a9cbcd89f5`](https://github.com/trbarbour/cleap/tree/a9cbcd89f51f81c7e31f9420113d3129424f2eff) | [success](https://github.com/trbarbour/cleap/actions/runs/51991640296) |
+
+## Commands and cost
+
+**[M81](reports/REPORT-M81.md) and M81A.** Tim approved the whole displayed reply in #913. The old core equation could suppress a rule. The evidence path now proves the missing fact when no omitted rule answers, and the full equation remains available. Keep the fallback and the altered-record controls. The median fell from 258 to 194 ms and all 2,155 mutations were rejected in the study. The same 19 difficult cases remain out of reach. No worker adoption follows.
+
+**M84.** Endorse P1 for an integration trial. On the reported 50,093 requests certificate search falls from 71.7 to 3.7 seconds. Search with verdict falls from 142 to 59 seconds. These are different paths. The equations cover first open reason and remaining cases, while linked observations address execution counts. Test P2 separately to identify its marginal benefit. M82's removal of unused trials and M84's shared execution can overlap. Do not add their estimated savings or dispatch competing production patches.
+
+**M91.** Support testing P1 for explicit numerals using `total_input` and `settled_eq`. Totality still needs proof. Carry it through M81A, both kinds of request and the evidence fallback. The current evidence concerns one any-result request. Hold P2. A read input still passes through multiple unary consumers and the proposed change reaches about 125 definitions. A single partial conversion saved at most 2% at 3,000. Seek a real large-input client first.
+
+**M85, M86 and M90.** Add table-entry counts to research measurements alongside steps, construction and replay. Entry counts omit operand widths and cannot enforce a wall-time promise. The M51 control reports 3,856 steps while executing 5,593. Keep the single-execution M75 reference. Preserve M86's distinct width stop in bounded experiments. For ordinary checks prefer the input-derived bound including dimension and coefficient lengths to charging a second estimator. Keep the two box passes. Halving row visits yielded only 1.6% and 1.2% overall. Test avoiding construction of unused rows before another traversal rewrite.
+
+## Arithmetic and projection
+
+**[M87](reports/REPORT-M87.md).** Accept exact pivot division for the proved M30 and M41 loops with one coefficient per unknown. Ragged rows and arbitrary tables are adverse controls. Exact divisibility of second-order minors alone does not survive another pivot. Derive a size bound from the minor invariant, with signs, copied rows and a fresh starting matrix per restart. A small quotient need not have a small numerator.
+
+**M92.** Use a common 256-bit cap as the next experimental reference with table checks. Among 3,613 answers on the new long-number cohort it lost 621, against 635 for 256/128/256 and 1,998 for common 128. No last sum was refused with a table cap. M83 studied a different bottleneck. Keep separate stage accounting and retain separate parameters for experiments. A common cap T still allows T+1 during row construction and roughly twice T plus a dimension term at points. Require the row-shape hypothesis. No production cap is warranted.
+
+**M93.** Reject the sum store and unconditional early termination. The six exceptions enter a second round with different facts. Two then answer. The proved repeat condition is safe but saves about 0.2% overall. Even many hits can lose to recomputation. Profile long rounds instead.
+
+**[M88](reports/REPORT-M88.md), M89 and [M94](reports/REPORT-M94.md).** Keep original-row discovery first. It answered all 2,293 translated examples. Use shared translation for evidence after projection because it limits expansion even when short examples show little saving. Trial M89's impossible-row exit before cleaning in M52. Of 27,489 newly settled orders, 18,165 had the row initially. A single-row contradiction and a multirow probe have different reach. Inspect M53's existing last rows before adding an exit there. Keep impossibility, ordinary completion and resource stops distinct. Use M94's last result under the proved idle test on incremental streams. An old contradiction transfers under strengthening. Exhaustion of cleaned orders generally does not. Avoid the larger cache.
+
+## Counting and symmetry
+
+- **[REP64](reports/REPORT-REP64.md).** One final demand suffices for closed earlier-only calls at positive fuel with the original source bound. An observed budget of three can become five. Preserve the explicit freshness check and single-definition scope of the runtime-name version. No general recursion claim.
+- **[REP67](reports/REPORT-REP67.md).** Accept the generated-client result conditional on agreement at every fuel and supply. The handwritten bridge and correct world remain material. Test translation of substitutions and final demand before widening the generator claim.
+- **[REP69](reports/REPORT-REP69.md).** Zero waiting mass certifies the count at fixed fuel with typing and reading evidence. Keep the actual cut flag. Early exit can hide a later malformed path if the world was wrong. Validate the world independently. Where all nested types are inhabited this traversal only adds overhead.
+- **[REP65](reports/REPORT-REP65.md).** Use extensional classes for symmetry-sensitive clients and reselect representatives at ordered boundaries. A swapped equal pair has an invariant class and no invariant chosen member. Prefer pointwise agreement when a client needs the stricter axiom profile. Measure repeated renamings before committing to the functional encoding.
+
+## Observer families
+
+**[REP61](reports/REPORT-REP61.md), REP62, REP63 and [REP68](reports/REPORT-REP68.md).** My earlier brief should have named the empty tail explicitly. It is essential to the structural theorem. REP68 now proves 1,099 minimal for six even with reordered and repeated field requests in an order. For seven it gives 6,396 on main. REP62 excludes a normalized tight table. Its predicate on words must be connected to REP61's lists. REP63 checks both the earlier 6,861 construction and a new 6,440 construction. The expected interval after joining the proofs is **6,397–6,440**. This concerns fixed orders for a shared bit result in a common environment. See the [new reduction](NOTE-ONE-EXTRA-TAIL.md) for a route to improving the lower endpoint.
+
+**[REP66](reports/REPORT-REP66.md).** For four fields and an agreement-only oracle the worst case is exactly 57. Tree-valued replies leave 16 through 57 open. On twelve selected inputs the contrast is ten versus two. That restricted separation does not improve the universal upper bound. Seek a common transcript for a subset of blocks and a source-level version of the last-field obstruction.
+
+**REP70.** Accept ten as the minimum among the fifteen stated shared probes for two distinct environments. The six inclusion-minimal families include two of size eleven. With up to two runs among 34 probes the current lower bound is nine. Hitting the known groups with nine proves no sufficiency. Target the missing observations y and 2y explicitly, and distinguish deciding the probe set from deciding every client.
+
+No production changes are made here. Claude owns integration, including the preceding review and concurrent Agda dispatch.

@@ -1,0 +1,9 @@
+# Step CA24J. ../gate.py explains the kinds.
+core-root	clients/CA24J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24J/Count.agda	--safe --cubical-compatible
+core-root	clients/CA24J/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA24J/Rows.agda	--safe --cubical-compatible
+refused	test/refused/CA24J/ClosedAsDone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24J/DecisionForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24J/FeasibleAsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24J/SplitLookedInto.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

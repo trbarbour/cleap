@@ -1,0 +1,127 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"256 keys, the last 64 rows of a halted end, moved",m,1,1766.392,27.027
+1,"8 keys, 256 rows of 16 halted ends, moved",m,1,9.774,14.839
+1,"8 keys, 256 rows of 16 halted ends, moved",r,1,11.462,15.331
+1,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,38.459,1.409
+1,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,633.068,15.267
+1,"64 keys, 64 rows, the second one leaves: both answers",d,1,4.077,0.409
+1,"64 keys, 64 rows, the second one leaves: both answers",e,1,4.723,0.418
+1,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.696,0.395
+1,"64 keys, the whole table: only whether kept",o,1,1.705,0.311
+1,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1815.100,6.927
+1,"256 keys, 64 rows, the second one leaves: both answers",d,1,132.828,2.914
+1,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,129.748,2.871
+1,"256 keys, the whole table: only whether kept",o,1,35.962,2.534
+1,start and stop,-,0,1.150,0.073
+1,"64 keys, the last 64 rows of a halted end, moved",m,1,54.896,6.754
+1,"64 keys, the last 64 rows of a halted end, moved",r,1,1251.579,29.751
+1,"256 keys, the last row of a halted end, moved",m,1,87.426,3.461
+1,"256 keys, the last row of a halted end, moved",r,1,4398.684,12.094
+2,"64 keys, 64 rows, the second one leaves: both answers",d,1,4.193,0.409
+2,"64 keys, 64 rows, the second one leaves: both answers",e,1,4.519,0.418
+2,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.871,0.395
+2,"64 keys, the whole table: only whether kept",o,1,1.499,0.311
+2,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1435.194,6.927
+2,"256 keys, 64 rows, the second one leaves: both answers",d,1,155.495,2.914
+2,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,168.016,2.871
+2,"256 keys, the whole table: only whether kept",o,1,30.989,2.534
+2,start and stop,-,0,0.963,0.073
+2,"64 keys, the last 64 rows of a halted end, moved",m,1,65.767,6.754
+2,"64 keys, the last 64 rows of a halted end, moved",r,1,1543.158,29.751
+2,"256 keys, the last row of a halted end, moved",m,1,110.410,3.461
+2,"256 keys, the last row of a halted end, moved",r,1,4334.414,12.094
+2,"256 keys, the last 64 rows of a halted end, moved",m,1,1662.261,27.027
+2,"8 keys, 256 rows of 16 halted ends, moved",m,1,9.033,14.839
+2,"8 keys, 256 rows of 16 halted ends, moved",r,1,8.886,15.331
+2,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,29.335,1.409
+2,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,474.661,15.267
+3,"256 keys, 64 rows, the second one leaves: both answers",d,1,156.307,2.914
+3,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,168.375,2.871
+3,"256 keys, the whole table: only whether kept",o,1,33.706,2.534
+3,start and stop,-,0,1.072,0.073
+3,"64 keys, the last 64 rows of a halted end, moved",m,1,62.266,6.754
+3,"64 keys, the last 64 rows of a halted end, moved",r,1,1169.450,29.751
+3,"256 keys, the last row of a halted end, moved",m,1,120.303,3.461
+3,"256 keys, the last row of a halted end, moved",r,1,5084.935,12.094
+3,"256 keys, the last 64 rows of a halted end, moved",m,1,1782.681,27.027
+3,"8 keys, 256 rows of 16 halted ends, moved",m,1,10.066,14.839
+3,"8 keys, 256 rows of 16 halted ends, moved",r,1,11.696,15.331
+3,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,33.467,1.409
+3,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,645.396,15.267
+3,"64 keys, 64 rows, the second one leaves: both answers",d,1,3.831,0.409
+3,"64 keys, 64 rows, the second one leaves: both answers",e,1,4.241,0.418
+3,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.750,0.395
+3,"64 keys, the whole table: only whether kept",o,1,1.377,0.311
+3,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1377.824,6.927
+4,"64 keys, the last 64 rows of a halted end, moved",r,1,1655.070,29.751
+4,"256 keys, the last row of a halted end, moved",m,1,100.382,3.461
+4,"256 keys, the last row of a halted end, moved",r,1,4938.744,12.094
+4,"256 keys, the last 64 rows of a halted end, moved",m,1,2014.019,27.027
+4,"8 keys, 256 rows of 16 halted ends, moved",m,1,14.009,14.839
+4,"8 keys, 256 rows of 16 halted ends, moved",r,1,11.092,15.331
+4,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,36.403,1.409
+4,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,650.871,15.267
+4,"64 keys, 64 rows, the second one leaves: both answers",d,1,4.307,0.409
+4,"64 keys, 64 rows, the second one leaves: both answers",e,1,4.437,0.418
+4,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.925,0.395
+4,"64 keys, the whole table: only whether kept",o,1,1.705,0.311
+4,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1309.356,6.927
+4,"256 keys, 64 rows, the second one leaves: both answers",d,1,134.868,2.914
+4,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,163.437,2.871
+4,"256 keys, the whole table: only whether kept",o,1,34.466,2.534
+4,start and stop,-,0,0.991,0.073
+4,"64 keys, the last 64 rows of a halted end, moved",m,1,57.240,6.754
+5,"8 keys, 256 rows of 16 halted ends, moved",r,1,12.154,15.331
+5,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,31.396,1.409
+5,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,483.333,15.267
+5,"64 keys, 64 rows, the second one leaves: both answers",d,1,3.806,0.409
+5,"64 keys, 64 rows, the second one leaves: both answers",e,1,4.694,0.418
+5,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.323,0.395
+5,"64 keys, the whole table: only whether kept",o,1,1.620,0.311
+5,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1798.006,6.927
+5,"256 keys, 64 rows, the second one leaves: both answers",d,1,162.339,2.914
+5,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,167.427,2.871
+5,"256 keys, the whole table: only whether kept",o,1,35.276,2.534
+5,start and stop,-,0,0.872,0.073
+5,"64 keys, the last 64 rows of a halted end, moved",m,1,71.051,6.754
+5,"64 keys, the last 64 rows of a halted end, moved",r,1,1303.164,29.751
+5,"256 keys, the last row of a halted end, moved",m,1,117.525,3.461
+5,"256 keys, the last row of a halted end, moved",r,1,4269.906,12.094
+5,"256 keys, the last 64 rows of a halted end, moved",m,1,1997.921,27.027
+5,"8 keys, 256 rows of 16 halted ends, moved",m,1,7.861,14.839
+6,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.823,0.395
+6,"64 keys, the whole table: only whether kept",o,1,1.440,0.311
+6,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1386.548,6.927
+6,"256 keys, 64 rows, the second one leaves: both answers",d,1,130.644,2.914
+6,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,122.492,2.871
+6,"256 keys, the whole table: only whether kept",o,1,27.910,2.534
+6,start and stop,-,0,0.755,0.073
+6,"64 keys, the last 64 rows of a halted end, moved",m,1,56.591,6.754
+6,"64 keys, the last 64 rows of a halted end, moved",r,1,1487.175,29.751
+6,"256 keys, the last row of a halted end, moved",m,1,99.584,3.461
+6,"256 keys, the last row of a halted end, moved",r,1,4273.036,12.094
+6,"256 keys, the last 64 rows of a halted end, moved",m,1,1498.137,27.027
+6,"8 keys, 256 rows of 16 halted ends, moved",m,1,10.023,14.839
+6,"8 keys, 256 rows of 16 halted ends, moved",r,1,8.859,15.331
+6,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,30.890,1.409
+6,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,474.644,15.267
+6,"64 keys, 64 rows, the second one leaves: both answers",d,1,3.868,0.409
+6,"64 keys, 64 rows, the second one leaves: both answers",e,1,3.563,0.418
+7,"256 keys, the whole table: only whether kept",o,1,25.891,2.534
+7,start and stop,-,0,1.159,0.073
+7,"64 keys, the last 64 rows of a halted end, moved",m,1,50.668,6.754
+7,"64 keys, the last 64 rows of a halted end, moved",r,1,1135.981,29.751
+7,"256 keys, the last row of a halted end, moved",m,1,114.675,3.461
+7,"256 keys, the last row of a halted end, moved",r,1,4734.584,12.094
+7,"256 keys, the last 64 rows of a halted end, moved",m,1,1538.261,27.027
+7,"8 keys, 256 rows of 16 halted ends, moved",m,1,8.374,14.839
+7,"8 keys, 256 rows of 16 halted ends, moved",r,1,11.687,15.331
+7,"64 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,29.628,1.409
+7,"64 keys, 64 rows, cut at both sides, no row moves: both answers",e,1,531.177,15.267
+7,"64 keys, 64 rows, the second one leaves: both answers",d,1,2.996,0.409
+7,"64 keys, 64 rows, the second one leaves: both answers",e,1,3.264,0.418
+7,"64 keys, 64 rows, the second one leaves: only whether kept",o,1,3.144,0.395
+7,"64 keys, the whole table: only whether kept",o,1,1.154,0.311
+7,"256 keys, 64 rows, cut at both sides, no row moves: both answers",d,1,1313.358,6.927
+7,"256 keys, 64 rows, the second one leaves: both answers",d,1,143.578,2.914
+7,"256 keys, 64 rows, the second one leaves: only whether kept",o,1,149.553,2.871

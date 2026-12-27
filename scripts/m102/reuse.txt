@@ -1,0 +1,5 @@
+REUSE	nested(13, 12)	look_only 269.937000	old 550.719000	onePass 410.917000	onePassShared 441.551000	rows 394.091000	rowsOnce 420.368000
+REUSE	nested(2, 1)	look_only 34.320000	old 33.944000	onePass 35.160000	onePassShared 34.947000	rows 59.307000	rowsOnce 59.278000
+REUSE	chase	look_only 830.457000	old 796.715000	onePass 756.720000	onePassShared 639.904000	rows 637.638000	rowsOnce 717.539000
+REUSE	gap	look_only 492.860000	old 1541.408000	onePass 1533.437000	onePassShared 1313.118000	rows 1553.634000	rowsOnce 1408.107000
+REUSE	round3H	look_only 728.858000	old 2245.830000	onePass 2332.107000	onePassShared 2536.986000	rows 2072.015000	rowsOnce 1885.654000
