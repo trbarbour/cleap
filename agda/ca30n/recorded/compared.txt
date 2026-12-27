@@ -1,0 +1,1 @@
+compared: 19900 requests for this client, 8186 with keys carried from another call, 1872 offered the keys of another tree, 4212 for CA29N's; 22 with results written by hand; none differs

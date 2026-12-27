@@ -1,0 +1,6 @@
+clients/CA30N/Both.agda
+clients/CA30N/BothRight.agda
+clients/CA30N/Balance.agda
+clients/CA30N/Session.agda
+clients/CA30N/SessionRight.agda
+clients/CA30N/Controls.agda
