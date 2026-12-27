@@ -52,3 +52,4 @@ LU2's `first` was a patch of the live command. `#logic_neg_find` is what came of
 - After the first reading of the later files' requests: `Again.lean` counted a large input of the form `Val.ofNat 10^30`. Now it takes the number as it is written, and a request that it still can't read is
   written down as such. The later files' requests were read again, and so were the held-out weeks, since the weeks times 10^12 weren't read at first. Nothing had been timed.
 - The files hold 333 different texts if their `open … in` counts, 332 otherwise. The protocol above said 332.
+- During the first repeat: it takes longer than I had expected, so the random weeks are timed once and not three times. Otherwise the budget would go at the cost of the 78 weeks.

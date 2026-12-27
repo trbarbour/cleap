@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Step M138: the tables of doc/reports/REPORT-M138.md, from the files that `measure.py` wrote.
 
-    python3 scripts/m138/summary.py typed DIR | judge DIR | time DIR
+    python3 scripts/m138/summary.py typed DIR | judge DIR | time DIR | places DIR
+
+`DIR` may be `data`, which has the records of the report. `places` lists every place with the reason if it can't be asked.
 
 It works out by itself what is right, and stops where Lean says something else."""
 
@@ -180,6 +182,24 @@ def typed(out: Path) -> None:
     print(f"\nEvidence that holds, worked out again: {len(evidence)}, {sum(r['find']['direct']['answer'] == 'no' for r in evidence)} of them derivations whose rows were read back from the message")
 
 
+def places(out: Path) -> None:
+    by = {r["key"]: r for r in m.load(out / "typed.jsonl")}
+    ps = m.places(m.M33)
+    of = {(m.written(p), p.scope): m.request(p).key for p in m.distinct(ps).values()}
+    first: dict[str, str] = {}
+    print("file\tline\tquery\tasked\trequest\twhat it is\tthe same request as")
+    for p in ps:
+        what, same = p.why or "", ""
+        if p.request is not None:
+            r = by[of[m.written(p), p.scope]]
+            what = "can't be asked: " + re.sub(r"\s+", " ", r["left out"]) if "left out" in r else "asked"
+            if "query" in r:
+                here = f"{p.file}:{p.line}"
+                same = first.setdefault(m.identity(r), here)
+                same = "" if same == here else same
+        print("\t".join([p.file, str(p.line), p.query, "any" if p.any else "value", p.request or "", what, same]))
+
+
 def judge(out: Path) -> None:
     subjects = {(s["key"], s["i"]): s for s in m.load(out / "subjects.jsonl")}
     counts: dict[str, Counter[tuple[bool, str]]] = defaultdict(Counter)
@@ -218,7 +238,7 @@ def verdict(text: str, error: bool) -> str:
 
 def time(out: Path) -> None:
     sets: dict[str, dict[str, dict[str, list[dict[str, Any]]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
-    for path in sorted(out.glob("time-*.jsonl")):
+    for path in sorted(out.glob("time-*.jsonl")) or [out / "time.jsonl"]:
         for r in m.load(path):
             sets[r["set"]][r["request"]][r["way"]].append(r)
     weight: Counter[str] = Counter()
@@ -243,15 +263,16 @@ def time(out: Path) -> None:
             if w in ways and base in ways:
                 d = {k: x[w] - x[base] for k, x in ms.items()}
                 print(f"  {w} against {base}: {sum(x < -100 for x in d.values())} faster and {sum(x > 100 for x in d.values())} slower by more than 100 ms; median {statistics.median(d.values()):+.0f}, least {min(d.values()):+.0f}, most {max(d.values()):+.0f}")
-                for k, x in sorted(d.items(), key=lambda kx: -kx[1]):
+                for k, x in sorted(d.items(), key=lambda kx: -kx[1]) if w == "find" or w == "capped" else ():
                     if x > 100:
-                        print(f"    {x:+6.0f} on {ms[k][base]:6.0f}  {k}" + (f"  (show again {ms[k]['show again'] - ms[k]['show']:+.0f})" if "show again" in ways else ""))
+                        more = statistics.median(r["beats"] for r in asked[k][w]) / statistics.median(r["beats"] for r in asked[k][base])
+                        print(f"    {x:+6.0f} on {ms[k][base]:6.0f}, heartbeats times {more:.2f}  {k}" + (f"  (show again {ms[k]['show again'] - ms[k]['show']:+.0f})" if "show again" in ways else ""))
 
 
 def main(args: list[str]) -> None:
     match args:
-        case ["typed" | "judge" | "time" as what, directory]:
-            {"typed": typed, "judge": judge, "time": time}[what](Path(directory).resolve())
+        case ["typed" | "judge" | "time" | "places" as what, directory]:
+            {"typed": typed, "judge": judge, "time": time, "places": places}[what](Path(directory).resolve())
         case _:
             sys.exit(__doc__)
 

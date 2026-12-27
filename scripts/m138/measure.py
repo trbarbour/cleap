@@ -4,6 +4,7 @@
     python3 scripts/m138/measure.py typed DIR [SET …]   # what each request is and what is answered, as data; three processes
     python3 scripts/m138/measure.py judge DIR           # evidence put to other requests, and changed evidence; three processes
     python3 scripts/m138/measure.py time DIR REPEAT     # the commands timed, one process at a time; REPEAT is 0, 1 or 2
+    python3 scripts/m138/measure.py pack DIR            # every record, compressed, into data/
 
 First `lake build` here. `typed` comes first, since the others read its file. `summary.py` makes the tables.
 """
@@ -11,6 +12,7 @@ First `lake build` here. `typed` comes first, since the others read its file. `s
 from __future__ import annotations
 
 import json
+import lzma
 import random
 import re
 import subprocess
@@ -76,7 +78,19 @@ def write(path: Path, rs: Iterable[dict[str, Any]]) -> None:
 
 
 def load(path: Path) -> list[dict[str, Any]]:
-    return [json.loads(x) for x in path.read_text().splitlines()]
+    """The records of a file, or of its compressed copy (`data/`)."""
+    text = path.read_text() if path.exists() else lzma.decompress(path.with_name(path.name + ".xz").read_bytes()).decode()
+    return [json.loads(x) for x in text.splitlines()]
+
+
+def pack(out: Path) -> None:
+    """Every record, compressed, for the repository. `summary.py` reads both forms."""
+    data = HERE / "data"
+    data.mkdir(exist_ok=True)
+    texts = {name: (out / f"{name}.jsonl").read_bytes() for name in ("typed", "subjects", "judged")}
+    texts["time"] = b"".join(p.read_bytes() for p in sorted(out.glob("time-*.jsonl")))
+    for name, text in texts.items():
+        (data / f"{name}.jsonl.xz").write_bytes(lzma.compress(text, preset=9 | lzma.PRESET_EXTREME))
 
 
 # The requests
@@ -274,10 +288,10 @@ def timed(out: Path, repeat: int) -> None:
     clocked(out, "places", [texts[r["key"]] for r in unique(out, "places")], tuple(WAYS), repeat)
     clocked(out, "held", list(requests("held").values()), tuple(WAYS), repeat)
     clocked(out, "plans", plans(), (*ORDERS, "find again"), repeat)
-    clocked(out, "weeks random", random_weeks(), ORDERS, repeat)
     for s in turned([str(s) for s in SCALES], repeat):
         clocked(out, f"weeks x{s}", weeks(int(s)), (*ORDERS, "find again"), repeat)
     if repeat == 0:
+        clocked(out, "weeks random", random_weeks(), ORDERS, repeat)
         clocked(out, "weeks x7", weeks(7), ORDERS, repeat)
         clocked(out, "weeks x10^12", weeks(10**12), ("find", "find again"), repeat)
 
@@ -289,6 +303,8 @@ def main(args: list[str]) -> None:
             typed(Path(directory).resolve(), only)
         case ["judge", directory]:
             judge(Path(directory).resolve())
+        case ["pack", directory]:
+            pack(Path(directory).resolve())
         case ["time", directory, repeat]:
             timed(Path(directory).resolve(), int(repeat))
         case _:
