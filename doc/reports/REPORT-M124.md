@@ -24,7 +24,7 @@ The budget is the number of simplex steps and of divisors, and the divisions of 
 
 - **A request without a common divisor is searched once, with the whole budget** (`retry_primitive`). There is nothing to retry, so it has no extra steps and no extra divisors.
 - **The evidence is about the original guards**, whichever search found it (`seek_excl`, `seek_result`).
-- **"Nothing new follows" is said only if both searches say so** (`closed_both`). If either search missed a divisor, the stop names it.
+- **"Nothing new follows" is said only if both searches say so** (`closed_both`). If one search ends that way and the other one at a limit, the limit is reported. If either search missed a divisor, the stop names it.
 
 ## 2. The smallest examples
 

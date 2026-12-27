@@ -63,8 +63,11 @@ variable {n : Nat} {gs : List Con}
 /-- An exclusion or a point. -/
 def answered (r : Found n gs) : Bool := r.excludes || r.solves
 
-/-- The stop after two stops. A divisor that one of the searches missed is named, the second search's before the first one's. -/
+/-- The stop after two stops. If one search came to an end where nothing new follows, the other one's stop counts, with its limit or its missed divisor. If neither did, a missed divisor
+is named, the second search's before the first one's. -/
 def together : Found n gs → Found n gs → Found n gs
+  | .replied (.stopped .closed), r => r
+  | r, .replied (.stopped .closed) => r
   | .short m why, .replied _ => .short m why
   | _, r => r
 
@@ -99,6 +102,8 @@ theorem retry_first {o : Order} {p : Plan} {lim : Limits} (h : changes n gs ≠ 
 theorem answered_together {r r' : Found n gs} (h : answered r = false) (h' : answered r' = false) : answered (together r r') = false := by
   unfold together
   split
+  · exact h'
+  · exact h
   · exact h
   · exact h'
 
@@ -146,16 +151,17 @@ theorem agree {r r' : Found n gs} (h : r.excludes = true) : r'.solves = false :=
   | false => rfl
   | true => obtain ⟨y, -, hy⟩ := Found.solvable h'; exact absurd hy (Found.unsolvable h y)
 
-/-- **"Nothing new follows" is said only if both searches say so.** A divisor that the first search missed isn't forgotten. -/
-theorem closed_both {r r' : Found n gs} {why : Stop} (h : together r r' = .replied (.stopped why)) :
-    r' = .replied (.stopped why) ∧ ∀ m w, r ≠ .short m w := by
+/-- **"Nothing new follows" is said only if both searches say so**, without a limit in the way and without a missed divisor. -/
+theorem closed_both {r r' : Found n gs} : together r r' = .replied (.stopped .closed) ↔ r = .replied (.stopped .closed) ∧ r' = .replied (.stopped .closed) := by
+  refine ⟨fun h => ?_, fun ⟨h, h'⟩ => by rw [h, h']; rfl⟩
   unfold together at h
   split at h
-  · cases h
+  · exact ⟨rfl, h⟩
   · rename_i hr
-    refine ⟨h, fun m w e => ?_⟩
-    subst h e
-    exact hr m w _ rfl rfl
+    exact absurd h hr
+  · cases h
+  · rename_i hr' _
+    exact absurd h hr'
 
 /-! ## The budget -/
 

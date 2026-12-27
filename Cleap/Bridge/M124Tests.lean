@@ -72,9 +72,12 @@ theorem primitive : let gs : List Con := [⟨1, [-1, -1], 5⟩, ⟨2, [3, -1], 0
 
 /-! ## Stops -/
 
-/-- **A stop doesn't hide what the first search missed.** `together` keeps the missed divisor where the second search ends with nothing new. -/
+/-- **A stop doesn't hide what the first search missed**, a divisor or a limit, where the second search ends with nothing new. The other way round it is the same. -/
 theorem not_hidden : (together (.short ⟨.row 0, 7⟩ .closed) (.replied (.stopped .closed)) : Found 2 lost) = .short ⟨.row 0, 7⟩ .closed ∧
-    (together (.replied (.stopped .closed)) (.replied (.stopped .closed)) : Found 2 lost) = .replied (.stopped .closed) := ⟨rfl, rfl⟩
+    [Stop.pivots, .rounds, .facts, .closed].map (fun why => said (together (.replied (.stopped why)) (.replied (.stopped .closed)) : Found 2 lost)) =
+      [.stopped false .pivots, .stopped false .rounds, .stopped false .facts, .stopped false .closed] ∧
+    [Stop.pivots, .rounds, .facts, .closed].map (fun why => said (together (.replied (.stopped .closed)) (.replied (.stopped why)) : Found 2 lost)) =
+      [.stopped false .pivots, .stopped false .rounds, .stopped false .facts, .stopped false .closed] := ⟨rfl, rfl, rfl⟩
 
 /-! ## On requests -/
 
