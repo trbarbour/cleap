@@ -1,0 +1,6 @@
+# Step REP120 (doc/TASK-LEAN-AFTER-1147.md): the kinds of three tight six-field faces, and weights that exclude 63 of 110.
+Cleap/Bridge/REP120Make.lean
+Cleap/Bridge/REP120Pack.lean
+Cleap/Tests/REP120Data.lean
+Cleap/Tests/REP120Kinds.lean
+Cleap/Tests/REP120Three.lean
