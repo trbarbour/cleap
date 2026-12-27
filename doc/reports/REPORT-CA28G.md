@@ -4,29 +4,32 @@
 
 ## 1. Answer
 
-**CA24K's number of tuples can now be had for many free names.** CA15B's `twice^ (c + 1)` is written `twice^ c + twice^ c`. That is two calls, in the compiled program as in Agda's checker, so 2^c costs about 2^c additions. With one call, whose result is added to itself, it costs c additions.
+**CA24K's number of tuples can now be had for many free names.** CA15B's `twice^ (c + 1)` was written `twice^ c + twice^ c`. That is two calls, in the compiled program as in Agda's checker, so 2^c costs about 2^c additions. With one call, whose result is added to itself, it costs c additions.
 
 | 24 names without a condition, compiled | Time | Allocated |
 | --- | ---: | ---: |
-| CA24K's count | 226 ms | 537 MB |
-| The same count with one recursive result | 3.7 ms, no more than an empty request | 0.2 MB |
+| The count with two calls, as it was | 226 ms | 537 MB |
+| With one recursive result | 3.7 ms, about what the exponent 0 takes | 0.2 MB |
+| CA24K's own, since the change of CA15B | 3.6 ms | 0.2 MB |
 
-For 64 names CA24K's own count was stopped after 10 seconds, and the new one takes 4.1 ms. **The two are proved equal for every exponent** (`same-power`), and CA24K's theorems hold for the new count (`at-most-once`, `complete-once`).
+For 64 names the count with two calls was stopped after 10 seconds, and the others take 4 ms. **The two powers are proved equal for every exponent** (`same-power`), and CA24K's theorems hold for the new count (`at-most-once`, `complete-once`).
 
 **No new definition was needed.** CA27F's `power-of`, which landed with PR 1028, is the replacement that the brief asks for. This step proves it equal by name, uses it in the count and measures it.
 
-**Recommendation, for Tim to decide:** change CA15B's `twice^` itself, by two lines. I tried it on a copy, and all 29 modules that name `twice^` were accepted without any other change (section 6).
+**The shared definition is changed too.** This step first left CA15B as it was (PR 1141). A second change then gave `twice^` itself one call, on the coordinator's decision, so every caller has the gain (section 6). The former definition is kept in `CA28G.Before`, for the comparison only.
 
 ## 2. How it works
 
 | | Definition of the step | Additions, as written |
 | --- | --- | --- |
-| CA15B's `twice^` | `twice^ (suc c) = twice^ c + twice^ c` | 2^c − 1 |
+| `two-calls^`, CA15B's former `twice^` | `two-calls^ (suc c) = two-calls^ c + two-calls^ c` | 2^c − 1 |
 | CA27F's `power-of` | `power-of (suc c) = double (power-of c)`, with `double n = n + n` | c |
+| CA15B's `twice^` now | `twice^ (suc c) = double (twice^ c)` | c |
 
 | Module | Content |
 | --- | --- |
 | `Once` | The part that runs: CA24K's `most-tuples` with `power-of`, and the account of the additions. No proof |
+| `Before` | The power and the count as they were, for the comparison |
 | `Exact` | The theorems of section 3 |
 | `Controls` | Closed cases, and wrong powers |
 | `Program` | What the compiled comparison prints. Not in the verified core |
@@ -40,6 +43,7 @@ For 64 names CA24K's own count was stopped after 10 seconds, and the new one tak
 | CA24K's number is the same for all common bits, names, selections and conditions | `same-number` |
 | No search shows more tuples than the new count says | `at-most-once` |
 | A search that shows as many shows every tuple that the conditions allow | `complete-once` |
+| The former power and count give the same numbers | `same-before`, `same-number-before` |
 | The additions as written: c, and 2^c − 1 | `once-each`, `as-many-as-the-number` |
 
 The last line is about the definitions as they are written. That the compiled program and the checker behave so is observed in section 5.
@@ -55,6 +59,7 @@ The last line is about the definitions as they are written. That the compiled pr
 | **64 names without a condition** | 2^32 · 2^32 | `unconstrained` |
 | 64 names, all equal | 2 | `unconstrained` |
 | Exponent 1,000 | 2^500 · 2^500 | `large` |
+| CA15B's exponent 1,000 and CA24K's count of 64 names, now | The same products | `shared-too` |
 
 | Wrong account | Refused file |
 | --- | --- |
@@ -66,53 +71,51 @@ Each has an accepted twin. I also put four faults into copies: 2 added at each s
 
 ## 5. Measured
 
-[`agda/ca28g/run.py`](../../agda/ca28g/run.py) compares 238 requests with Python's powers, up to the exponent 4,096. No large number is in the repository: the files for the checker are made in a temporary directory.
+[`agda/ca28g/run.py`](../../agda/ca28g/run.py) compares 307 requests with Python's powers, up to the exponent 4,096. No large number is in the repository: the files for the checker are made in a temporary directory.
 
-**The generated code has the calls as they are written.** For `power-of` Agda gives GHC one recursive call as the argument of `double`. For `twice^` it gives two calls with the same argument, joined by an addition, and GHC doesn't join them (`recorded.txt` shows both).
+**The generated code has the calls as they are written.** For `power-of` Agda gives GHC one recursive call as the argument of `double`. `twice^` has the same form now. For the former definition it gives two calls with the same argument, joined by an addition, and GHC doesn't join them (`recorded.txt` shows all three).
 
-| Request | Calls of `power-of` | Calls of `twice^` |
-| --- | ---: | ---: |
-| The exponent 16 with `power-of` | 17 | 0 |
-| The exponent 16 with `twice^` | 0 | 131,071 |
-| 16 free names, the new count | 17 | 0 |
-| 16 free names, CA24K's | 0 | 131,071 |
-| 64 free names, the new count | 65 | 0 |
-| 65 names, all equal: the new count, CA24K's | 2, 0 | 0, 3 |
-| A contradiction | 0 | 0 |
+| Request | One call: `power-of` | One call: `twice^` now | Two calls |
+| --- | ---: | ---: | ---: |
+| The exponent 16 with each | 17 | 17 | 131,071 |
+| 16 free names: the new count, CA24K's, the former one | 17 | 17 | 131,071 |
+| 64 free names: the new count, CA24K's | 65 | 65 | Not run |
+| 65 names, all equal: the new count, the former one | 2 | Not run | 3 |
+| A contradiction | 0 | Not run | Not run |
 
-These counts are taken without GHC's optimisation of the counted functions. The times below are of the optimised program, and they double with each unit of the exponent for `twice^`, so its calls aren't shared there either.
+These counts are taken without GHC's optimisation of the counted functions. The times below are of the optimised program, and they double with each unit of the exponent for the definition with two calls, so they aren't shared there either.
 
 **Compiled,** milliseconds for one request in a new process: median (least to most) of seven rounds after a warm-up, the order mixed.
 
-| Request | One recursive result | `twice^` |
-| --- | ---: | ---: |
-| Exponent 0 | 3.9 (3.6 to 4.0) | 3.8 (3.7 to 3.9) |
-| Exponent 16 | 3.7 (3.5 to 4.0) | 5.4 (5.2 to 5.6) |
-| Exponent 20 | 3.8 (3.4 to 4.2) | 20.0 (19.7 to 20.5) |
-| Exponent 24 | 3.8 (3.6 to 3.9) | 232.8 (230.8 to 238.3) |
-| Exponent 4,096 | 4.7 (4.6 to 4.9) | Not run |
-| 16 free names | 3.8 (3.5 to 4.0) | 5.4 (5.0 to 6.0) |
-| 20 free names | 3.8 (3.7 to 3.9) | 20.5 (20.2 to 21.5) |
-| 24 free names | 3.7 (3.5 to 3.9) | 226.2 (224.5 to 229.3) |
-| 64 free names | 4.1 (4.0 to 4.4) | **Stopped after 10 s** |
-| 65 names, all equal | 4.2 (4.1 to 4.4) | 4.2 (4.0 to 4.7) |
+| Request | One recursive result | CA15B and CA24K now | Two calls |
+| --- | ---: | ---: | ---: |
+| Exponent 0 | 3.4 (3.3 to 4.1) | Not run | 3.6 (3.3 to 3.9) |
+| Exponent 16 | 3.6 (3.3 to 3.9) | Not run | 5.0 (4.8 to 5.5) |
+| Exponent 20 | 3.4 (3.3 to 3.6) | Not run | 19.8 (19.6 to 20.0) |
+| Exponent 24 | 3.5 (3.3 to 3.8) | 3.5 (3.2 to 3.7) | 236.3 (234.6 to 237.8) |
+| Exponent 4,096 | 4.2 (4.1 to 4.8) | 4.2 (4.1 to 4.6) | Not run |
+| 16 free names | 3.5 (3.2 to 3.8) | Not run | 5.1 (5.0 to 5.3) |
+| 20 free names | 3.6 (3.5 to 3.7) | Not run | 19.9 (19.6 to 20.2) |
+| 24 free names | 3.7 (3.6 to 4.1) | 3.6 (3.3 to 3.7) | 226.0 (224.0 to 232.4) |
+| 64 free names | 3.9 (3.8 to 4.4) | 4.0 (3.7 to 4.4) | **Stopped after 10 s** |
+| 65 names, all equal | 4.0 (3.8 to 4.2) | Not run | 3.8 (3.7 to 4.0) |
 
-**Agda's checker,** milliseconds for `agda` to accept one equation with its number, with everything imported checked before. About 1.27 s of each is starting and loading.
+**Agda's checker,** milliseconds for `agda` to accept one equation with its number, with everything imported checked before. About 1.3 s of each is starting and loading.
 
-| Term | One recursive result | `twice^` |
-| --- | ---: | ---: |
-| Exponent 12 | 1,267 (1,235 to 1,343) | 1,319 (1,218 to 1,339) |
-| Exponent 16 | 1,277 (1,241 to 1,286) | 1,329 (1,251 to 1,363) |
-| Exponent 18 | 1,259 (1,240 to 1,323) | **1,492 (1,420 to 1,530)** |
-| Exponent 30 | Not run | **Stopped after 10 s** |
-| Exponent 4,096 | 1,299 (1,215 to 1,365) | Not run |
-| 16 free names | 1,281 (1,242 to 1,312) | 1,330 (1,280 to 1,373) |
-| 30 free names | Not run | **Stopped after 10 s** |
-| 64 free names | 1,319 (1,262 to 1,405) | Not run |
+| Term | One recursive result | CA15B and CA24K now | Two calls |
+| --- | ---: | ---: | ---: |
+| Exponent 12 | 1,331 (1,250 to 1,440) | Not run | 1,292 (1,264 to 1,389) |
+| Exponent 16 | 1,314 (1,308 to 1,392) | Not run | 1,342 (1,310 to 1,446) |
+| Exponent 18 | 1,302 (1,270 to 1,386) | Not run | **1,521 (1,470 to 1,612)** |
+| Exponent 30 | Not run | Not run | **Stopped after 10 s** |
+| Exponent 4,096 | 1,326 (1,265 to 1,352) | 1,301 (1,251 to 1,401) | Not run |
+| 16 free names | 1,337 (1,283 to 1,380) | Not run | 1,347 (1,312 to 1,443) |
+| 30 free names | Not run | Not run | **Stopped after 10 s** |
+| 64 free names | 1,380 (1,321 to 1,440) | 1,391 (1,257 to 1,411) | Not run |
 
-Up to the exponent 16 the ranges overlap. The live data of the program stays below 0.07 MB in every case. Four processors, with my other jobs paused, and a load of 1.34 and 1.81 before the start. All rounds are in `compiled.csv` and `checker.csv`.
+Up to the exponent 16 the ranges overlap. The live data of the program stays below 0.07 MB in every case. Four processors, with nothing else of mine running, and a load of 1.06 and 0.88 before the start. All rounds are in `compiled.csv` and `checker.csv`.
 
-## 6. Changing CA15B itself
+## 6. The change of CA15B
 
 ```agda
 double : Nat → Nat
@@ -121,13 +124,9 @@ double n = n + n
 twice^ (suc k) = double (twice^ k)
 ```
 
-`double (twice^ k)` unfolds to `twice^ k + twice^ k`, so proofs that use the old equation still hold by computation. On a private copy:
+`double (twice^ k)` unfolds to `twice^ k + twice^ k`, so proofs that use the old equation still hold by computation. The type is the same, and `double` is private to CA15B. **No other shared module, proof or refused file had to change.** Outside CA28G, the 26 other files with `twice^` in them were left as they are.
 
-- All 29 modules under `agda/clients/` that name `twice^` are accepted unchanged, this step's included.
-- CA23S's refused file, which uses it, is still refused with the same text.
-- The unchanged count of CA24K then gives the number for 64 free names, together with the exponent 4,096, in 10 ms.
-
-I didn't run the whole check with it, since the brief asks for a private replacement and CA15B is shared. If Tim agrees, it is a small change of its own, and `most-tuples-once` is then no longer needed by any caller.
+CA24K's `most-tuples` therefore gives the number for 64 free names itself, and a caller doesn't need `most-tuples-once`. That one stays as this step's study.
 
 ## 7. Limits
 
@@ -139,8 +138,8 @@ I didn't run the whole check with it, since the brief asks for a private replace
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=97e32c45029ef6f557a0a1bfd7aba11d6c3c99ad agda/scripts/check.sh` | Passed, all eleven parts, run a few at a time in about 90 minutes beside other work. The three refused files fail with the error and text they name |
-| `agda/caf2/run.sh roots $(cat agda/ca28g/roots.txt)` | Passed. The three modules reach only the core's builtins |
+| `CLEAP_AGDA_BASE=bb8bc9c925daff117bb503269861570213faa7c0 agda/scripts/check.sh`, with the change of CA15B | Passed, all eleven parts, run a few at a time in about 65 minutes. The three refused files fail with the error and text they name |
+| `agda/caf2/run.sh roots $(cat agda/ca28g/roots.txt)` | Passed. The four modules reach only the core's builtins |
 | `nix-shell agda/toolchain.nix --run 'python3 agda/ca28g/run.py check'`, `compiled` and `checker` | As in section 5. By hand, not in CI |
 | `scripts/check-trace.sh` | Passed |
 

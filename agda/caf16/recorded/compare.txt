@@ -1,0 +1,71 @@
+## Runs that have one of the other kind within 25 files: 40 with three jobs, 4 with five
+files	1580 to 1716, median 1647	1588 to 1705, median 1674
+slowest study job	943 to 1464, median 1234	819 to 1099, median 956
+study jobs together	2706 to 3864, median 3241	3456 to 4190, median 4010
+setup of one study job	214 to 282, median 258	250 to 279, median 260
+all Agda jobs together	5173 to 6488, median 5702	6299 to 6973, median 6630
+until `changes` lets the study jobs go	10 to 141, median 15	13 to 15, median 14
+longest wait of an Agda job for a machine	7 to 406, median 21	8 to 185, median 19
+waiting on the deciding path	19 to 415, median 28	20 to 179, median 26
+whole run	984 to 1697, median 1307	970 to 1130, median 1012
+whole run without that waiting	964 to 1475, median 1230	830 to 1110, median 966
+
+## All: 74 with three jobs, 76 with five
+files	1322 to 1716, median 1582	1588 to 2177, median 1958
+slowest study job	870 to 1464, median 1124	763 to 1419, median 1104
+study jobs together	2437 to 3864, median 3034	3456 to 5840, median 4664
+setup of one study job	214 to 298, median 261	226 to 301, median 258
+all Agda jobs together	4685 to 6488, median 5500	6299 to 8621, median 7488
+until `changes` lets the study jobs go	10 to 238, median 15	11 to 868, median 14
+longest wait of an Agda job for a machine	7 to 406, median 22	7 to 1077, median 21
+waiting on the deciding path	18 to 630, median 33	17 to 1206, median 24
+whole run	927 to 1697, median 1266	970 to 2291, median 1240
+whole run without that waiting	868 to 1475, median 1136	742 to 1467, median 1116
+
+## The longest job on the deciding path
+3 jobs: 72 a study job, 2 agda-roots
+5 jobs: 67 a study job, 9 agda-roots
+
+## Lines through all runs: seconds at so many files
+slowest study job: three 1275, five 963 at 1700 files; each file more adds 0.75 and 0.64
+study jobs together: three 3259, five 3947 at 1700 files; each file more adds 1.70 and 2.93
+a run's slowest study job against the line of five: 0.77 to 1.14
+  the middle half: 0.94 to 1.05
+  eight tenths: 0.90 to 1.09
+
+## The study grows: slowest study job, by size
+1300 to 1399	1051 to 1051, median 1051	none
+1400 to 1499	1008 to 1202, median 1102	none
+1500 to 1599	870 to 1292, median 1123	819 to 819, median 819
+1600 to 1699	952 to 1320, median 1251	927 to 927, median 927
+1700 to 1799	943 to 1464, median 1279	763 to 1116, median 984
+1800 to 1899	none	1126 to 1153, median 1140
+1900 to 1999	none	983 to 1234, median 1097
+2000 to 2099	none	1012 to 1314, median 1176
+2100 to 2199	none	1066 to 1419, median 1256
+main: 1449 files at 26 Dec 19:54, 2159 at 27 Dec 13:57: 39 an hour
+by the line, five jobs reach 1800 s at 3003 files, and a run as unlucky as the worst (1.14) at 2651
+
+## The same files again: the slowest study job in a landing and in the run of main that merged it
+3 jobs, 1462 files	landing 1202	main 1120	82
+3 jobs, 1524 files	landing 1138	main 870	268
+3 jobs, 1580 files	landing 1185	main 1250	65
+3 jobs, 1644 files	landing 1087	main 1124	37
+3 jobs, 1705 files	landing 1378	main 943	435
+5 jobs, 1753 files	landing 1030	main 966	64
+5 jobs, 1785 files	landing 961	main 1101	140
+5 jobs, 1847 files	landing 1126	main 1153	27
+5 jobs, 1904 files	landing 983	main 1024	41
+5 jobs, 1958 files	landing 1207	main 1057	150
+5 jobs, 2007 files	landing 1218	main 1247	29
+5 jobs, 2068 files	landing 1314	main 1156	158
+5 jobs, 2095 files	landing 1272	main 1207	65
+5 jobs, 2121 files	landing 1092	main 1315	223
+5 jobs, 2133 files	landing 1419	main 1169	250
+5 jobs, 2147 files	landing 1221	main 1297	76
+16 pairs: 27 to 435, median 79
+
+## Predictions
+CAF14: slowest -338 s (29%), study jobs together +660 s (20%). Here, like sizes: -278 s, +768 s
+CAF15's best gain with five jobs, 51 s with times from GitHub: 12 of 16 pairs of the same files differ by more
+CAF15's best gain with five jobs, 87 s by estimates: 7 of 16 pairs of the same files differ by more
