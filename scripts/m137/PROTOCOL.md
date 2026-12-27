@@ -29,3 +29,10 @@ Taking the request apart (`Target.of`) is the same for both and is timed alone. 
 
 **That run was stopped after thirteen cases, and is thrown away.** Its stages ran with one cache, so the way that came second reused what the first had reduced: 3,000 successors were "counted" in 4 ms. Now every stage starts with empty caches. **Added:** the test and the rows together with one cache, as in a command, where the rows can use what the test
 has reduced. The requests, the ways and the rules are the same.
+
+## Added after the second run (`first/`)
+
+**What it showed:** the large inputs are decided in about 20 ms. **One rule failed:** the 65 client requests that are refused for their term take 16.5 ms at the median, and the limit was 10. The time isn't spent on inputs or on reading the term (1 ms), but on reducing the test itself.
+
+**So a third way,** `M137Cheap.know`: the term is read once, and an ordinary program computes the test and the rows. It is run beside the other two, first or last by the round, on all the same requests; everything is timed again, and the first figures are kept in `first/`. **Its rule, fixed before it was timed:** refused for the term in less than 10 ms at
+the median and 95 in 100, no verdict or row that differs, and no client request more than 5 ms slower than as it is, for the test and the rows together. New held-out cases for it: a choice inside a guard's result with 3,000 unread, and the request with 10^30 in both inputs.

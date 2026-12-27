@@ -36,7 +36,7 @@ instance : NegShow.FromExpr Con := ⟨fun k e => do
   let fs ← NegShow.fieldsOf e ``Con.mk 0 3
   return ⟨← NegShow.from? k fs[0]!, ← NegShow.from? k fs[1]!, ← NegShow.from? k fs[2]!⟩⟩
 
-/-- What is seen of a request, and its rows if it is eligible. `small`: also step M39's test and today's rows are read, and must be the same. The kernel confirms the verdict every time. -/
+/-- What is seen of a request, and its rows if it is eligible. `small`: also step M39's test and today's rows are read, and must be the same. The kernel confirms the verdict every time, and `know` must say the same. -/
 def seen (small : Bool) (t : Target) : MetaM MessageData := do
   let s ← look t
   let b := s matches .asked _
@@ -45,14 +45,20 @@ def seen (small : Bool) (t : Target) : MetaM MessageData := do
   if let .error _ ← NegShow.confirms { statement, proof := h } then throwError "the kernel refuses the verdict"
   if small then
     unless (← withTransparency .all (whnf statement.appFn!.appArg!)).isConstOf (if b then ``true else ``false) do throwError "step M39's test says something else"
+  let k ← know t
   match s with
-  | .refused why => return m!"refused: {why.text}"
+  | .refused why =>
+    unless k matches .refused _ do throwError "the term that was read isn't refused"
+    if let .refused why' := k then unless why' = why do throwError "refused for another reason: {why'.text}"
+    return m!"refused: {why.text}"
   | .asked ps =>
     let new ← withTransparency .all (NegShow.normal NegTableGen.readDepth (← rowsOf t ps))
     if small then
       let old ← withTransparency .all (NegShow.normal NegTableGen.readDepth (← mkAppM ``plainRows #[← t.env, t.body, t.ask]))
       unless old == new do throwError "other rows:\n{old}\n{new}"
     let some (n, gs) := (NegShow.from? NegTableGen.readDepth new : Option (Nat × List Con)) | throwError "rows that aren't read: {new}"
+    let .rows n' gs' := k | throwError "the term that was read is refused"
+    unless n = n' && gs = gs' do throwError "other rows from the term that was read"
     return m!"asked: {n} unknowns, rows {gs.map fun g => (g.guard, g.cs, g.k)}"
 
 elab "see " small:(&"small ")? "(" alone:term ", " input:term ", " body:term ", " ask:term ")" : command =>
@@ -173,6 +179,26 @@ info: refused: an answer is supplied, or all rules are asked for
 #guard_msgs in
 see_reply small G4Tutorial.qa.reply req28d round1
 
+/-! ## Every kind of term is read -/
+
+/-- Reads a term, and compares its text with the text of the term itself. -/
+elab "rereads " body:term : command => do
+  let text ← liftTermElabM do
+    let e ← elabTermAndSynthesize body none
+    let .app (.app _ Γ) a ← whnf (← inferType e) | throwError "no term"
+    let normal (e : Expr) : MetaM Expr := withTransparency .all (NegShow.normal 1000 e)
+    let (some Γ, some a) := ((NegShow.from? 1000 (← normal Γ) : Option Ctx), (NegShow.from? 1000 (← normal a) : Option Ty)) | throwError "a type"
+    let some t := readTm 1000 Γ a (← normal e) | throwError "not read"
+    return toString (repr t)
+  elabCommand (← `(#guard toString (repr $body) == $(quote text)))
+
+rereads (above)
+rereads (either)
+rereads (.fst (.pair (.succ .nzero) (.choice .zero .one)) : Tm [.bit] .nat)
+rereads (.snd (.pair (.failed : Tm _ .bit) (.var (.there .here))) : Tm [.bit, .nat] .nat)
+rereads (.caseBit (.eq .free (.var .here)) (.caseNat (.var .here) .failed (.var .here)) (.recNat (.var .here) .nzero (.succ (.var .here))) : Tm [.nat] .nat)
+rereads (.guard (.atom .eq [(-2, .here), (3, .there (.there .here))] (-7)) (.checked .monus .here (.there (.there .here))) : Tm [.nat, .bit, .nat] .nat)
+
 /-! ## What isn't assumed
 
 An unknown can't pass, whatever parts are given, and a wrong verdict has no proof. -/
@@ -194,6 +220,8 @@ run_meta TermElabM.run' do
 
 /-- info: 'Cleap.Bridge.M137Cheap.verdict_eligible' depends on axioms: [propext] -/
 #guard_msgs in #print axioms verdict_eligible
+/-- info: 'Cleap.Bridge.M137Cheap.numRows_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms numRows_eq
 /-- info: 'Cleap.Bridge.M137Cheap.rows_eq' depends on axioms: [Quot.sound] -/
 #guard_msgs in #print axioms rows_eq
 

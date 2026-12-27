@@ -63,6 +63,8 @@ CASES: dict[str, tuple[str, str]] = {
     "held out: value 3000, read 3": term(two("(.ofNat 3)", "(.ofNat 3)"), "M137.above", "(.value (.ofNat 3000) (Cleap.Source.Total.ofNat _))"),
     "held out: succ 10^1000, both": request("(.succ (.ofNat (10 ^ 1000)))", "(.succ (.ofNat (10 ^ 1000)))"),
     "held out: 25 above 10^30, unread": request("(.ofNat 2)", "(" + ".succ (" * 25 + BIG + ")" * 25 + ")"),
+    "held out, third way: 10^30, both": request(BIG, BIG),
+    "held out, third way: 3000, a choice last": term(two("(.ofNat 3000)", "(.ofNat 3000)"), "(.let_ .free (.guard (.atom .le [(1, .there .here), (-1, .here)] 0) (.choice (.var .here) .nzero)))"),
 }
 
 
@@ -78,14 +80,16 @@ class Row(NamedTuple):
     new_rows: float
     old_both: float
     new_both: float
+    know: float
+    known: str
 
 
 def rows(file: Path) -> dict[str, list[Row]]:
     made: dict[str, list[Row]] = defaultdict(list)
     for x in file.read_text().splitlines():
-        _, key, old, new, same, *times = x.split("\t")
-        a, b, c, d, e, g, h = (int(t) / 1000 for t in times)
-        made[key].append(Row(key, old, new, same, a, b, c, d, e, g, h))
+        _, key, old, new, same, *times, known = x.split("\t")
+        a, b, c, d, e, g, h, w = (int(t) / 1000 for t in times)
+        made[key].append(Row(key, old, new, same, a, b, c, d, e, g, h, w, known))
     return made
 
 
@@ -117,22 +121,22 @@ def spread(name: str, ts: list[float]) -> str:
 
 
 def summary(out: Path) -> None:
-    print("cases, milliseconds at the median (longest): test as it is, new test; rows as they are, new rows; both together as it is, new")
+    print("cases, milliseconds at the median (longest): test as it is, new test; rows as they are, new rows; both together as it is, new, from the term read once")
     for key, v in rows(out / "cases.tsv").items():
-        cell = [f"{median(getattr(r, f) for r in v):8.1f} ({max(getattr(r, f) for r in v):.1f})" for f in ("old_test", "new_test", "old_rows", "new_rows", "old_both", "new_both")]
-        print(f"  {key:36} {'/'.join(sorted({r.old for r in v})):8} {'/'.join(sorted({r.new for r in v})):10} {cell[0]:>18} {cell[1]:>16}   {'/'.join(sorted({r.rows for r in v})):8} {cell[2]:>18} {cell[3]:>16}   {cell[4]:>18} {cell[5]:>16}")
+        cell = [f"{median(getattr(r, f) for r in v):8.1f} ({max(getattr(r, f) for r in v):.1f})" for f in ("old_test", "new_test", "old_rows", "new_rows", "old_both", "new_both", "know")]
+        print(f"  {key:36} {'/'.join(sorted({r.old for r in v})):8} {'/'.join(sorted({r.new for r in v})):10} {cell[0]:>18} {cell[1]:>16}   {'/'.join(sorted({r.rows for r in v})):8} {cell[2]:>18} {cell[3]:>16}   {cell[4]:>18} {cell[5]:>16} {cell[6]:>16} {v[0].known if v[0].known != 'read' else ''}")
     made = rows(out / "client.tsv")
     print(f"\nclient requests: {len(made)}, {sum(map(len, made.values()))} runs")
     print("verdicts, as it is and new:", dict(Counter((v[0].old, v[0].new) for v in made.values())), "rows:", dict(Counter(r.rows for v in made.values() for r in v)))
-    middle = {f: {k: median(getattr(r, f) for r in v) for k, v in made.items()} for f in ("apart", "old_test", "new_test", "old_rows", "new_rows", "old_both", "new_both")}
+    middle = {f: {k: median(getattr(r, f) for r in v) for k, v in made.items()} for f in ("apart", "old_test", "new_test", "old_rows", "new_rows", "old_both", "new_both", "know")}
     print(spread("to take the request apart", list(middle["apart"].values())))
     for verdict in sorted({v[0].new for v in made.values()}):
         ks = [k for k, v in made.items() if v[0].new == verdict]
         print(f"{verdict}: {len(ks)}")
-        for name, f in (("test as it is", "old_test"), ("new test", "new_test"), ("rows as they are", "old_rows"), ("new rows", "new_rows"), ("both as they are", "old_both"), ("both new", "new_both")):
-            if f.endswith("test") or verdict == "asked":
+        for name, f in (("test as it is", "old_test"), ("new test", "new_test"), ("rows as they are", "old_rows"), ("new rows", "new_rows"), ("both as they are", "old_both"), ("both new", "new_both"), ("from the term read once", "know")):
+            if f.endswith("test") or f == "know" or verdict == "asked":
                 print("  " + spread(name, [middle[f][k] for k in ks]))
-    for what, old, new in (("test", "old_test", "new_test"), ("rows", "old_rows", "new_rows"), ("both", "old_both", "new_both")):
+    for what, old, new in (("test", "old_test", "new_test"), ("rows", "old_rows", "new_rows"), ("both", "old_both", "new_both"), ("read once", "old_both", "know")):
         lost = sorted(((middle[new][k] - middle[old][k], k) for k in made if what != "rows" or made[k][0].new == "asked"), reverse=True)
         print(f"{what}: slower in {sum(d > 0 for d, _ in lost)} of {len(lost)}; more than 5 ms slower: {sum(d > 5 for d, _ in lost)}; more than 100 ms slower: {sum(d > 100 for d, _ in lost)}")
         for d, k in lost[:4] + lost[-3:]:

@@ -5,8 +5,8 @@ import Requests
 /-!
 # Whether the finder is asked, and its rows: as step LU2 reads them, and as `M137Cheap` does (step M137, private to this directory)
 
-`m137_look ROUND "KEY" ANSWER` does both, in an order that turns with the round, for a request of the command. `m137_term ROUND "KEY" (alone, input, term, ask)` does it for a term that no command generated. Each stage has the command's limit of heartbeats for itself, and one that
-passes it is `stopped`. A line has: the round, the key, the verdict as it is and the new one, whether both have the same rows, and microseconds to take the request apart (both ways need it), for the test as it is, the new test, the rows as they are, the new rows, and for the test and the rows together, as it is and new. Every stage starts with empty caches. The rows are
+`m137_look ROUND "KEY" ANSWER` does both, and `M137Cheap.know`, in an order that turns with the round, for a request of the command. `m137_term ROUND "KEY" (alone, input, term, ask)` does it for a term that no command generated. Each stage has the command's limit of heartbeats for itself, and one that
+passes it is `stopped`. A line has: the round, the key, the verdict as it is and the new one, whether both have the same rows, and microseconds to take the request apart (both ways need it), for the test as it is, the new test, the rows as they are, the new rows, and for the test and the rows together, as it is and new; then for both together by `know`, which reads the term once, and whether it was `read` or `stopped`. Every stage starts with empty caches. The rows are
 read where the new test asks the finder, also if the test as it is stopped.
 -/
 
@@ -51,15 +51,20 @@ def report (round : Nat) (key : String) (t : LU2.Target) (apart : Nat) : MetaM U
     unless e.isConstOf ``true || e.isConstOf ``false do throwError "not a truth value"
     return e.isConstOf ``true
   let new := stage (M137Cheap.look s)
+  let know := stage (M137Cheap.know s)
+  let early ← if round % 2 == 0 then some <$> know else pure none
   let whole (rows : MetaM Expr) : MetaM Unit := do let _ ← LU2.read (Nat × List Con) (← rows)
   let ((a, ta), (b, tb)) ← both (round % 2 == 0) old new
   let verdict := match b with | none => "stopped" | some (.asked _) => "asked" | some (.refused w) => (repr w).pretty.splitOn "." |>.getLast!
   if let (some a, some b) := (a, b) then unless a == (b matches M137Cheap.Seen.asked _) do throwError "{key}: two verdicts"
+  let (c, tc) ← match early with | some x => pure x | none => know
+  if let (some b, some c) := (b, c) then unless (b matches M137Cheap.Seen.asked _) == (c matches M137Cheap.Known.rows ..) do throwError "{key}: the term that was read has another verdict"
   let mut line := s!"LOOK\t{round}\t{key}\t{match a with | none => "stopped" | some true => "asked" | some false => "refused"}\t{verdict}"
   if let some (.asked ps) := b then
     let old := stage do LU2.read (Nat × List Con) (← mkAppM ``M137Cheap.plainRows #[← s.env, s.body, s.ask])
     let new := stage do LU2.read (Nat × List Con) (← M137Cheap.rowsOf s ps)
     let ((x, tx), (y, ty)) ← both (round % 2 == 0) old new
+    if let (some y, some (.rows n gs)) := (y, c) then unless y == (n, gs) do throwError "{key}: other rows from the term that was read"
     if let (some x, some y) := (x, y) then unless x == y do throwError "{key}: other rows"
     line := line ++ s!"\t{if y.isNone then "new rows stopped" else if x.isNone then "stopped" else "same"}\t{apart}\t{ta}\t{tb}\t{tx}\t{ty}"
     -- As in a command: the rows after the test, with the caches that it leaves.
@@ -70,7 +75,7 @@ def report (round : Nat) (key : String) (t : LU2.Target) (apart : Nat) : MetaM U
     let ((_, tx), (_, ty)) ← both (round % 2 == 0) old new
     line := line ++ s!"\t{tx}\t{ty}"
   else line := line ++ s!"\t-\t{apart}\t{ta}\t{tb}\t0\t0\t{ta}\t{tb}"
-  IO.println line
+  IO.println (line ++ s!"\t{tc}\t{if c.isNone then "stopped" else "read"}")
 
 elab "m137_look " round:num key:str e:term : command => Command.withScope (fun s => { s with opts := NegShow.options s.opts }) <| liftTermElabM do
   let a ← NegShow.ask e
