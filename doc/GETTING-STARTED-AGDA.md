@@ -134,9 +134,18 @@ AGDA
 (cd clients && agda MyPayment.agda)
 ```
 
-A successful check exits without a type error. `refl` asks Agda to reduce the computation and compare the two sides. Change the fuel in this file from 6 to 5 and check again. Expect rejection even though all the pairs are right. Restore 6 before continuing.
+A successful check exits without a type error. `refl` asks Agda to reduce the computation and compare the two sides. Change the fuel in this file from 6 to 5 and check again. Expect rejection even though all the pairs are right. The error says `cut != exhausted`. Restore 6 before continuing.
 
-For a general result, run the existing proofs while the example is unchanged.
+The pinned shell has no editor. Edit the file from another terminal, in the directory that `pwd` prints here, or use `sed`.
+
+```bash
+sed -i 's/tied 4 4 2 6/tied 4 4 2 5/' clients/MyPayment.agda
+(cd clients && agda MyPayment.agda)
+sed -i 's/tied 4 4 2 5/tied 4 4 2 6/' clients/MyPayment.agda
+(cd clients && agda MyPayment.agda)
+```
+
+For a general result, run the existing proofs while the example is unchanged. This takes a few minutes, with pauses in the output.
 
 ```bash
 (cd clients && agda CA11H/Exact.agda && agda CA19F/Controls.agda)
@@ -161,7 +170,65 @@ The expected line is `exhausted (4,0) (1,1)`. You have changed the test to x+3y=
 
 Run `(cd clients && agda MyPayment.agda)` again. The old prediction should fail. Replace the list in the file with `(4 , 0) ∷ (1 , 1) ∷ []` and check it again. This is a new example check. A general proof for threes would need a revised mathematical specification and a connection to the new program.
 
-To restore the original module, run `cp Workload.original clients/CA11H/Workload.agda` and restore the original prediction too. Exit the shell with `exit`. The directory printed in step 1 is disposable.
+To restore the original module, run `cp Workload.original clients/CA11H/Workload.agda` and restore the original prediction too.
+
+## 6. Write a problem of your own
+
+You need no change to the study's files. Create one file beside `MyPayment.agda`, as below. The problem is to fill a run of four with pieces of length one and three. In `joined` each long piece also needs one unit of connector. Predict both results before you read the two equations at the end.
+
+```bash
+cat > clients/Stock.agda <<'AGDA'
+{-# OPTIONS --safe --cubical-compatible #-}
+module Stock where
+
+open import Kics.Base
+open import Kics.Source
+open import Kics.Runtime
+open import Kics.Examples
+open import Kics.Types using (Natᴸ; Pairᴸ)
+open import Link.Certify
+open import Search.Programs using (numᴸ)
+open import CA11H.Workload using (minus; settled; coin-links)
+
+-- At most b pieces of length one and c of length three, for a run of t.
+fit : Nat → Nat → Nat → Pair
+fit t b c = bind x ⇐ upTo b inn (bind y ⇐ upTo c inn settled (minus t (x + (y + (y + y)))) (pair x y))
+
+-- One more unit for each long piece.
+joined : Nat → Nat → Nat → Pair
+joined t b c = bind x ⇐ upTo b inn (bind y ⇐ upTo c inn settled (minus t (x + ((y + (y + y)) + y))) (pair x y))
+
+unquoteDecl fitᴸ fitᴱ R-fit = certify coin-links (quote fit) fitᴸ fitᴱ R-fit
+unquoteDecl joinedᴸ joinedᴱ R-joined = certify R-fit (quote joined) joinedᴸ joinedᴱ R-joined
+
+ask : (Supply → Natᴸ → Natᴸ → Natᴸ → Pairᴸ) → (t b c fuel : Nat) → Outcome (Nat × Nat)
+ask f t b c fuel = search fuel [] (observePair (f (left []) (numᴸ t) (numᴸ b) (numᴸ c)))
+
+plain : ask fitᴸ 4 4 2 6 ≡ outcome ((4 , 0) ∷ (1 , 1) ∷ []) exhausted
+plain = refl
+
+costed : ask joinedᴸ 4 4 2 6 ≡ outcome ((4 , 0) ∷ (0 , 1) ∷ []) exhausted
+costed = refl
+
+impossible : ask joinedᴸ 3 2 1 3 ≡ outcome [] exhausted
+impossible = refl
+
+undecided : ask joinedᴸ 3 2 1 2 ≡ outcome [] cut
+undecided = refl
+AGDA
+(cd clients && agda Stock.agda)
+```
+
+- **`fit` and `joined`** are the problem. For another one, start with these definitions. Every function that they call needs a registry entry. `coin-links` has the entries for `minus` and `settled`, and for the study's shared functions such as `upTo` and `+`.
+- **Each `unquoteDecl`** generates the search program (`ᴸ`), the source term (`ᴱ`) and a registry that adds the function to the one it names. A second function continues from the first one's registry.
+- **`ask`** runs a generated program with three numbers. It is the same for every problem of this shape.
+- **The equations** are your predictions. The last two show an impossible run, with enough fuel and with too little.
+
+Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run.
+
+As in step 4, these are single checks. They don't show that the search is right for every length. The study does that for the coins in [Linked.agda](../agda/clients/CA11H/Linked.agda) and [Exact.agda](../agda/clients/CA11H/Exact.agda), and a new problem needs its own versions.
+
+Exit the shell with `exit`. The directory printed in step 1 is disposable.
 
 ## Where to go next
 

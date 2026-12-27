@@ -6,7 +6,7 @@
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They are proposed to the owner of [PR 1042](https://github.com/trbarbour/cleap/pull/1042).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -58,16 +58,46 @@ All of this up to the last row was repeated from a fresh copy of the same source
 
 **What still speaks of twos.** With the program changed to threes, `CA11H/Linked.agda` is still accepted, because it certifies whatever the source program is. `CA11H/Exact.agda` is refused: `Closed.agda`, below it, compares the search with loops that pay x+2y. So the link from source to search follows the edit, and the theorems about payments don't. The guide says the same.
 
-## 4. First friction, and the proposed correction
+## 4. First friction, and the correction
 
-1. **The pinned shell has no editor.** Step 4 asks the reader to change 6 to 5 and stay in the shell, but `nix-shell --pure` hides `vi`, `vim`, `nano` and `emacs`. This was the first place that needed something the guide doesn't say. The proposal is to say so, and to give the `sed` commands.
-2. **The existing proofs take minutes.** The guide doesn't say so, and in `CA19F/Controls.agda` the output pauses for up to 25 s. The proposal is one sentence.
+1. **The pinned shell has no editor.** Step 4 asks the reader to change 6 to 5 and stay in the shell, but `nix-shell --pure` hides `vi`, `vim`, `nano` and `emacs`. This was the first place that needed something the guide didn't say. The guide now says so and gives the `sed` commands.
+2. **The existing proofs take minutes.** The guide didn't say so, and in `CA19F/Controls.agda` the output pauses for up to 25 s. One sentence now says it.
 
-The proposed commands were run in another fresh copy: accepted, refused with `cut != exhausted`, and accepted again. While PR 1042 is open, this step doesn't edit the guide.
+The new commands were run in another fresh copy: accepted, refused with `cut != exhausted`, and accepted again.
 
-## 5. Next
+## 5. A second problem
 
-- **Open:** the two additions, with PR 1042's owner. Tim's own first session.
-- **Next exercise:** the first obstacle that Tim reports. Without one, a second problem in a client of its own, with no change to the study's sources: stock lengths one and three into a run of four, then a unit of connector cost for each long piece. The prediction is (4,0), (1,1), then (4,0), (0,1).
+**A reader can write a new problem without changing the study's files.** Claude filled a run of four with pieces of length one and three, and then charged one unit of connector for each long piece. The answers changed as predicted, from (4,0), (1,1) to (4,0), (0,1). This ran on `main` at `4cbef565`.
+
+| Request (target, bounds, fuel) | Outcome |
+| --- | --- |
+| Without connectors, 4 4 2 6 | `exhausted (4,0) (1,1)` |
+| With connectors, 4 4 2 6 | `exhausted (4,0) (0,1)` |
+| With connectors, 4 4 2 5 | `cut (4,0)` |
+| Without connectors, 3 2 1 3 | `exhausted (0,1)` |
+| With connectors, 3 2 1 3 | `exhausted`, no answer |
+| With connectors, 3 2 1 2 | `cut`, no answer |
+| A wrong prediction, (1,1) in place of (0,1) | Refused in the rows |
+
+Claude first expected both answers at fuel five. Agda refused that prediction. The answer (0,1) needs 4+2 decisions, as many as the empty path.
+
+What the author has to supply:
+
+| Part | Lines | What it takes |
+| --- | ---: | --- |
+| The problem, its generated programs and six checks | 46 | Eight imports; one call written by hand on lifted numbers |
+| A certificate that links the search to its source, at any lengths and fuel | 64 | `derive` for the query, and the coins' proofs for `minus` and `settled` |
+| The offer to prune the search (CA19F) | 18 | One generated declaration; the offer is accepted |
+
+The first part is step 6 of the guide, with four of the checks. Its commands were run as printed from fresh copies of the guide's source and of `main`: accepted, refused after the deliberate mistake, and accepted again. The other two parts were tried and aren't in the repository.
+
+**Not done:** a general theorem about the answers, as `Exact.agda` has for the coins, and a compiled program that reads requests.
+
+**Friction.** The rule for a call with three numbers is private in `CA11H/Linked.agda`, so 20 lines of it had to be copied for the certificate. Sharing it would be a new shared interface. That is for its owner and Tim to decide, and nothing here depends on it.
+
+## 6. Next
+
+- **Open:** Tim's own first session.
+- **Next exercise:** the first obstacle that Tim reports. Without one, a compiled program for the second problem, so that its author can ask requests from a terminal as in step 2.
 
 To repeat this, take the guide at the revision above and run its blocks in order. Between them, make the edits that it describes in words.
