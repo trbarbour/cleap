@@ -1,0 +1,13 @@
+# Step CA30K. ../gate.py explains the kinds.
+driver	ca30k/Held.agda	--cubical-compatible	CA30K.Program's last pools, copied once and counted in memory; what ca30k/run.py compares
+driver	ca30k/Main.agda	--cubical-compatible	CA30K.Program as a program; what ca30k/run.py compares, counts and times
+library	ca30k/ca30k.agda-lib	name: cleap-agda-ca30k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30K/Charge.agda	--safe --cubical-compatible
+core-root	clients/CA30K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30K/Fresh.agda	--safe --cubical-compatible
+core-root	clients/CA30K/Identity.agda	--safe --cubical-compatible
+core-root	clients/CA30K/Pool.agda	--safe --cubical-compatible
+support-root	clients/CA30K/Program.agda	--safe --cubical-compatible	Text in and out, the wrong pool, and the pools whose memory is counted; safe and compatible, as the library asks
+refused	test/refused/CA30K/ClearIsCheaper.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30K/IdentityAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30K/WrittenInto.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

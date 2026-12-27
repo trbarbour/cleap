@@ -1,0 +1,59 @@
+compared: 6197 families of up to 6 blocks, each with all forests over them: the limit, the forest, and the test, with all pairs allowed and with fewer
+families: 6197
+  the best forest is better than the star with the first block: 1407
+  no forest in the order given is as good: 200
+  the best limit is the number: 6168
+  the best forest has no edge, with two blocks or more: 851
+  with too few pairs, and the limit isn't the lowest: 1567
+  with too few pairs, the limit is the lowest, and the test doesn't say so: 73
+put into order: all 3272 forests of up to 6 blocks, as edges in any order and direction; 367 sets of edges with a cycle are refused
+refused: 9 malformed requests
+what one request does. Asked for: s the star with the first block (CA29D's limit), b the best forest, f the same with every pair solved first
+pairs: solved, without the single blocks; tell and meet: conditions told to CA13H's store, and its steps along names;
+looked at: edges looked at to find the next one
+request | engine | limit | taken off | pairs | tell | meet | looked at
+3 blocks in a path | s | 80 | 16 | 2 | 28 | 200 | 0
+3 blocks in a path | b | 64 | 32 | 3 | 38 | 268 | 10
+3 blocks in a path | f | 64 | 32 | 3 | 38 | 268 | 6
+3 blocks, the last holds the others | s | 144 | 16 | 2 | 27 | 185 | 0
+3 blocks, the last holds the others | b | 128 | 32 | 2 | 26 | 170 | 8
+3 blocks, the last holds the others | f | 128 | 32 | 3 | 37 | 252 | 6
+3 blocks with the same image | s | 256 | 512 | 2 | 72 | 708 | 0
+3 blocks with the same image | b | 256 | 512 | 2 | 72 | 708 | 8
+3 blocks with the same image | f | 256 | 512 | 3 | 96 | 1008 | 6
+6 blocks in a path | s | 176 | 16 | 5 | 118 | 1193 | 0
+6 blocks in a path | b | 112 | 80 | 15 | 300 | 3275 | 56
+6 blocks in a path | f | 112 | 80 | 15 | 300 | 3275 | 21
+6 blocks, the last holds the others | s | 1088 | 16 | 5 | 114 | 1109 | 0
+6 blocks, the last holds the others | b | 1024 | 80 | 5 | 110 | 1025 | 26
+6 blocks, the last holds the others | f | 1024 | 80 | 15 | 290 | 3045 | 21
+6 blocks with the same image | s | 256 | 1280 | 5 | 168 | 1716 | 0
+6 blocks with the same image | b | 256 | 1280 | 5 | 168 | 1716 | 26
+6 blocks with the same image | f | 256 | 1280 | 15 | 408 | 4716 | 21
+10 blocks in a path | s | 304 | 16 | 9 | 322 | 4379 | 0
+10 blocks in a path | b | 176 | 144 | 45 | 1326 | 20799 | 220
+10 blocks in a path | f | 176 | 144 | 45 | 1326 | 20799 | 55
+10 blocks, the last holds the others | s | 16512 | 16 | 9 | 314 | 4147 | 0
+10 blocks, the last holds the others | b | 16384 | 144 | 9 | 306 | 3915 | 64
+10 blocks, the last holds the others | f | 16384 | 144 | 45 | 1290 | 19635 | 55
+10 blocks with the same image | s | 256 | 2304 | 9 | 296 | 3060 | 0
+10 blocks with the same image | b | 256 | 2304 | 9 | 296 | 3060 | 64
+10 blocks with the same image | f | 256 | 2304 | 45 | 1160 | 13860 | 55
+20 blocks in a path | s | 624 | 16 | 19 | 1252 | 27604 | 0
+20 blocks in a path | b | 336 | 304 | 190 | 10051 | 274189 | 1540
+20 blocks in a path | f | 336 | 304 | 190 | 10051 | 274189 | 210
+20 blocks, the last holds the others | s | 16777504 | 16 | 19 | 1234 | 26722 | 0
+20 blocks, the last holds the others | b | 16777216 | 304 | 19 | 1216 | 25840 | 229
+20 blocks, the last holds the others | f | 16777216 | 304 | 190 | 9880 | 264670 | 210
+20 blocks with the same image | s | 256 | 4864 | 19 | 616 | 6420 | 0
+20 blocks with the same image | b | 256 | 4864 | 19 | 616 | 6420 | 229
+20 blocks with the same image | f | 256 | 4864 | 190 | 4720 | 57720 | 210
+40 blocks in a path | s | 1264 | 16 | 39 | 4912 | 190454 | 0
+40 blocks in a path | b | 656 | 624 | 780 | 77701 | 3902769 | 11480
+40 blocks in a path | f | 656 | 624 | 780 | 77701 | 3902769 | 820
+40 blocks, the last holds the others | s | 17592186045024 | 16 | 39 | 4874 | 187072 | 0
+40 blocks, the last holds the others | b | 17592186044416 | 624 | 39 | 4836 | 183690 | 859
+40 blocks, the last holds the others | f | 17592186044416 | 624 | 780 | 76960 | 3826940 | 820
+40 blocks with the same image | s | 256 | 9984 | 39 | 1256 | 13140 | 0
+40 blocks with the same image | b | 256 | 9984 | 39 | 1256 | 13140 | 859
+40 blocks with the same image | f | 256 | 9984 | 780 | 19040 | 235440 | 820
