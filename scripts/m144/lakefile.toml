@@ -1,0 +1,16 @@
+# Step M144: both reasons after two stops, measured outside the build. `run.sh` says how to use it.
+name = "M144Measure"
+defaultTargets = ["M144Runs"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+# `m135_time` and `m135_table` are step M135's.
+[[require]]
+name = "M135BMeasure"
+path = "../m135b"
+
+[[lean_lib]]
+name = "M144Runs"
