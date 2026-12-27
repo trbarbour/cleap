@@ -97,6 +97,27 @@ theorem multiple : [Keep.fresh, .names, .how, .both].map (fun k => (along k syst
 theorem not_asked : [Keep.fresh, .names, .how, .both].map (fun k => (along k system ((more.map fun e => (false, e.2)) ++ [(true, .put 0 ([1, -1, 0], 4))]) 5).drop 2) =
     [[(.quiet, none)], [(.quiet, none)], [(.how [0, 2, 3], some 2)], [(.quiet, none)]] := by decide +kernel
 
+/-! ## No solution, and no derivation -/
+
+/-- What is known, and the lines of the derivation if there is one, for all four ways, someone asking each time. -/
+def all (n : Nat) (order : List Nat) (rows : List Row) (es : List (Bool × Edit)) : List (List (Seen × Option Nat)) :=
+  [Keep.fresh, .names, .how, .both].map fun k => let (st, d) := start k true 100 n order rows; (seen st, d.map (·.1.lines.length)) :: go k es st
+
+/-- `2b + 2c ≤ 1`, `a + 2b ≥ 2` and `2a + 2b ≤ 2c + 1`. -/
+def uneven : List Row := [([0, 2, 2], -1), ([-1, -2, 0], 2), ([2, 2, -2], -1)]
+
+/-- **The contradiction stands beside a condition on remainders**, also for the named rows alone. All rows are named. So there is nothing to replay, and every way says so. -/
+theorem no_derivation : all 3 [1, 2] uneven [] = [[(.bare, none)], [(.names [2, 1, 0], none)], [(.names [2, 1, 0], none)], [(.names [2, 1, 0], none)]] := by decide +kernel
+
+/-- `a + b ≥ 4` and `a + b ≤ 0`. Then the first row becomes `2a + b ≥ 8`. -/
+def sums : List Row := [([-2, -2], 8), ([1, 1], 0)]
+
+/-- **Only `b` is taken out, and `a ≥ 8` and `a ≤ 0` are left.** No row by itself says no, so step M53 finds nothing. The names stay, but no derivation comes from them any more. The derivation from before stays, because the new
+row says more than the old one. -/
+theorem names_only : all 2 [1] sums [(true, .put 0 ([-2, -1], 8))] =
+    [[(.bare, some 1), (.quiet, none)], [(.names [0, 1], some 1), (.names [0, 1], none)], [(.how [0, 1], some 1), (.how [0, 1], some 1)],
+     [(.both [0, 1] [0, 1], some 1), (.both [0, 1] [0, 1], some 1)]] := by decide +kernel
+
 /-! ## Step M130's seeds -/
 
 /-- The derivation that step M51's search finds with room for so many facts, if none is retired. -/
