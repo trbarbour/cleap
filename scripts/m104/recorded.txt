@@ -1,0 +1,207 @@
+# Step M104: what evaluate.py printed. The first run decides, the second repeats it. PROTOCOL.md says what the names mean.
+
+First run
+3300 training runs, 4900 fresh ones. Error factors: median, 90%, 99%
+123 runs report fewer steps than they made, by 464 in all and 10 at most, in ['long.256', 'longer.256', 't_long.256']
+S: rates in ns 5874, 7378; training 2.04 8.87 40.64
+  small (2300): 1.54 3.99 7.77
+  long (2600): 2.69 24.81 52.26
+  long rounds (469): 5.54 33.92 50.03
+  early refusals (612): 2.27 3.64 33.89
+  replays (2735): 1.70 3.80 7.57
+  plain.256 (1500): 1.69 4.26 8.42
+  equal.256 (500): 1.37 2.42 3.88
+  broad.256 (300): 1.46 5.40 9.30
+  long.256 (500): 3.29 31.01 67.52
+  longer.64 (500): 2.09 3.33 4.51
+  longer.256 (500): 2.61 17.11 49.10
+  longer.4096 (500): 4.87 38.31 61.84
+  joined5.4096 (300): 2.55 3.80 4.81
+  huge.4096 (300): 1.76 5.49 8.52
+E: rates in ns 6826, 287.1; training 1.60 4.36 16.86
+  small (2300): 1.28 2.02 3.51
+  long (2600): 2.86 5.53 24.02
+  long rounds (469): 1.70 4.78 9.18
+  early refusals (612): 2.24 3.39 8.83
+  replays (2735): 1.66 4.30 6.57
+  plain.256 (1500): 1.31 2.14 3.61
+  equal.256 (500): 1.18 1.69 2.45
+  broad.256 (300): 1.41 1.93 2.90
+  long.256 (500): 3.31 8.58 50.37
+  longer.64 (500): 1.80 2.87 3.94
+  longer.256 (500): 3.03 5.18 35.88
+  longer.4096 (500): 4.19 7.72 23.32
+  joined5.4096 (300): 3.64 4.76 6.49
+  huge.4096 (300): 1.48 2.45 4.20
+SE: rates in ns 6597, 915.4, 261.5; training 1.62 4.28 16.68
+  small (2300): 1.29 2.03 3.51
+  long (2600): 2.82 5.53 23.57
+  long rounds (469): 1.70 5.10 9.23
+  early refusals (612): 2.26 3.30 9.28
+  replays (2735): 1.65 4.14 6.32
+  plain.256 (1500): 1.32 2.18 3.68
+  equal.256 (500): 1.19 1.73 2.51
+  broad.256 (300): 1.38 1.86 3.00
+  long.256 (500): 3.33 9.10 44.11
+  longer.64 (500): 1.87 2.97 4.08
+  longer.256 (500): 2.93 5.27 34.58
+  longer.4096 (500): 4.21 7.77 23.48
+  joined5.4096 (300): 3.40 4.51 6.16
+  huge.4096 (300): 1.45 2.51 4.35
+G: rates in ns 6537, 1134, 234.3, 1127, 0; training 1.42 2.85 7.12
+  small (2300): 1.29 2.13 3.69
+  long (2600): 1.62 3.42 11.05
+  long rounds (469): 1.29 1.82 2.70
+  early refusals (612): 1.60 2.76 4.05
+  replays (2735): 1.39 2.95 5.42
+  plain.256 (1500): 1.34 2.30 3.95
+  equal.256 (500): 1.18 1.76 2.58
+  broad.256 (300): 1.30 1.74 3.03
+  long.256 (500): 1.75 4.81 24.54
+  longer.64 (500): 1.88 3.00 4.12
+  longer.256 (500): 1.41 3.23 12.06
+  longer.4096 (500): 1.67 4.62 14.14
+  joined5.4096 (300): 1.57 2.95 4.27
+  huge.4096 (300): 1.52 2.75 4.39
+W: rates in ns 6355, 892.6, 235.3, 908.3, 0; training 1.35 2.32 5.79
+  small (2300): 1.30 2.16 3.80
+  long (2600): 1.59 3.10 6.35
+  long rounds (469): 1.27 1.96 3.65
+  early refusals (612): 1.59 2.84 4.17
+  replays (2735): 1.38 2.48 4.99
+  plain.256 (1500): 1.36 2.34 4.04
+  equal.256 (500): 1.20 1.76 2.66
+  broad.256 (300): 1.29 1.71 3.12
+  long.256 (500): 1.45 3.82 14.56
+  longer.64 (500): 1.93 3.08 4.17
+  longer.256 (500): 1.29 2.25 9.02
+  longer.4096 (500): 1.59 3.16 7.02
+  joined5.4096 (300): 1.58 2.17 3.51
+  huge.4096 (300): 2.29 3.65 4.52
+single steps: 2821 for training, 4419 fresh
+S: rates in ns 1337; small 2.48 12.42 28.04; long 7.11 95.35 176.32
+E: rates in ns 48.49; small 1.27 1.62 3.66; long 9.29 14.33 17.59
+G: rates in ns 297.4, 38.1, 386.8, 30.06; small 1.36 1.78 4.25; long 1.35 5.39 12.32
+W: rates in ns 281.5, 37.43, 161.8, 66.46; small 1.39 1.82 4.35; long 1.53 9.26 25.50
+guaranteed bound / counted work, small: 20.00 24.00 29.27, least 17.08
+guaranteed bound / counted work, long: 1462.86 4726.15 5820.63, least 3.45
+charge of steps: plain +0.05%, longer +0.01%
+charge of entries: plain +0.24%, longer +0.04%
+charge of glance: plain +0.43%, longer +0.11%
+charge of scan: plain +9.76%, longer +6.09%
+rule 1, lengths are worth it, G: False
+rule 1, lengths are worth it, W: False
+rule 2, the short look is enough: False
+added afterwards
+divisors: small 2.12 4.78 11.68; long 2.93 10.50 34.17; long rounds 4.06 22.38 96.68; early refusals 1.63 10.84 19.20; replays 2.86 7.83 16.33
+E and divisors: small 1.20 1.69 2.61; long 2.67 4.62 6.59; long rounds 1.50 3.90 4.60; early refusals 2.05 3.48 4.41; replays 1.59 4.51 6.56
+G and divisors: small 1.19 1.73 2.78; long 1.55 3.03 5.44; long rounds 1.19 1.64 2.05; early refusals 1.52 2.66 3.39; replays 1.36 2.87 5.34
+small: G predicts less than half of the time for 12% of the runs; steps alone, by W: 18% of the time
+long: G predicts less than half of the time for 34% of the runs; steps alone, by W: 82% of the time
+long rounds: G predicts less than half of the time for 5% of the runs; steps alone, by W: 82% of the time
+early refusals: G predicts less than half of the time for 32% of the runs; steps alone, by W: 37% of the time
+replays: G predicts less than half of the time for 22% of the runs; steps alone, by W: 33% of the time
+rule 3, cheap: steps True, entries True, glance True, scan False
+
+Second run
+3300 training runs, 4900 fresh ones. Error factors: median, 90%, 99%
+123 runs report fewer steps than they made, by 464 in all and 10 at most, in ['long.256', 'longer.256', 't_long.256']
+S: rates in ns 4889, 5891; training 2.18 10.02 48.24
+  small (2300): 1.68 4.88 9.78
+  long (2600): 3.23 27.58 56.52
+  long rounds (469): 6.36 34.98 44.48
+  early refusals (612): 2.92 4.72 44.13
+  replays (2735): 2.06 4.34 8.15
+  plain.256 (1500): 1.87 5.28 10.29
+  equal.256 (500): 1.47 3.22 5.18
+  broad.256 (300): 1.50 5.50 9.06
+  long.256 (500): 3.67 35.85 71.75
+  longer.64 (500): 2.74 4.29 6.09
+  longer.256 (500): 3.41 23.55 69.51
+  longer.4096 (500): 4.60 36.74 58.22
+  joined5.4096 (300): 3.24 4.89 7.10
+  huge.4096 (300): 2.15 6.93 10.95
+E: rates in ns 5639, 230.9; training 1.63 4.95 19.06
+  small (2300): 1.43 2.44 4.14
+  long (2600): 3.39 6.10 27.61
+  long rounds (469): 1.95 5.08 8.49
+  early refusals (612): 2.86 4.30 12.53
+  replays (2735): 1.95 4.92 7.12
+  plain.256 (1500): 1.48 2.62 4.43
+  equal.256 (500): 1.39 2.03 3.35
+  broad.256 (300): 1.38 1.95 2.92
+  long.256 (500): 3.70 10.40 54.39
+  longer.64 (500): 2.38 3.72 5.39
+  longer.256 (500): 3.86 6.99 45.55
+  longer.4096 (500): 4.03 6.99 25.13
+  joined5.4096 (300): 4.65 6.10 8.25
+  huge.4096 (300): 1.87 3.10 4.92
+SE: rates in ns 5507, 517.8, 216.3; training 1.64 4.92 19.10
+  small (2300): 1.42 2.46 4.23
+  long (2600): 3.38 6.03 26.90
+  long rounds (469): 1.95 5.25 8.48
+  early refusals (612): 2.89 4.27 12.97
+  replays (2735): 1.96 4.78 6.92
+  plain.256 (1500): 1.47 2.64 4.52
+  equal.256 (500): 1.37 2.07 3.37
+  broad.256 (300): 1.35 1.88 2.99
+  long.256 (500): 3.69 10.61 49.49
+  longer.64 (500): 2.43 3.81 5.52
+  longer.256 (500): 3.74 6.94 44.39
+  longer.4096 (500): 4.05 7.06 24.85
+  joined5.4096 (300): 4.45 5.89 8.00
+  huge.4096 (300): 1.86 3.15 4.80
+G: rates in ns 5457, 726.9, 194.3, 1088, 0; training 1.44 3.09 7.36
+  small (2300): 1.45 2.58 4.54
+  long (2600): 1.81 3.98 12.20
+  long rounds (469): 1.40 1.90 3.14
+  early refusals (612): 1.99 3.62 4.77
+  replays (2735): 1.59 3.37 5.45
+  plain.256 (1500): 1.53 2.81 4.87
+  equal.256 (500): 1.41 2.14 3.63
+  broad.256 (300): 1.27 1.75 3.02
+  long.256 (500): 1.80 4.92 22.05
+  longer.64 (500): 2.46 3.84 5.57
+  longer.256 (500): 1.42 3.95 14.54
+  longer.4096 (500): 1.59 4.05 14.25
+  joined5.4096 (300): 1.83 3.91 5.74
+  huge.4096 (300): 1.93 3.34 4.94
+W: rates in ns 5311, 535.5, 195.5, 880.6, 0; training 1.38 2.40 5.83
+  small (2300): 1.48 2.64 4.57
+  long (2600): 1.67 3.35 6.90
+  long rounds (469): 1.36 2.06 3.35
+  early refusals (612): 2.03 3.72 5.18
+  replays (2735): 1.56 2.72 4.77
+  plain.256 (1500): 1.57 2.88 4.92
+  equal.256 (500): 1.46 2.19 3.69
+  broad.256 (300): 1.25 1.75 3.10
+  long.256 (500): 1.48 3.50 13.49
+  longer.64 (500): 2.52 3.90 5.60
+  longer.256 (500): 1.32 2.86 9.92
+  longer.4096 (500): 1.44 2.85 6.05
+  joined5.4096 (300): 1.86 2.65 4.08
+  huge.4096 (300): 2.14 3.26 4.12
+single steps: 2821 for training, 4419 fresh
+S: rates in ns 1632; small 2.03 9.19 17.17; long 5.79 82.75 122.12
+E: rates in ns 60.15; small 1.21 1.58 2.42; long 7.83 10.90 13.40
+G: rates in ns 355.6, 46.02, 325.9, 18.13; small 1.21 1.57 2.81; long 1.39 4.96 10.66
+W: rates in ns 359.4, 44.23, 117.5, 56.54; small 1.21 1.63 2.91; long 1.45 6.87 16.95
+guaranteed bound / counted work, small: 20.00 24.00 29.27, least 17.08
+guaranteed bound / counted work, long: 1462.86 4726.15 5820.63, least 3.45
+charge of steps: plain +0.05%, longer +0.01%
+charge of entries: plain +0.24%, longer +0.04%
+charge of glance: plain +0.43%, longer +0.11%
+charge of scan: plain +9.76%, longer +6.09%
+rule 1, lengths are worth it, G: False
+rule 1, lengths are worth it, W: False
+rule 2, the short look is enough: False
+added afterwards
+divisors: small 2.49 5.41 12.23; long 3.29 12.03 33.86; long rounds 4.46 20.74 90.66; early refusals 1.93 13.55 22.94; replays 3.35 8.44 18.11
+E and divisors: small 1.36 1.96 2.99; long 3.12 5.28 7.46; long rounds 1.66 3.76 4.42; early refusals 2.62 4.39 5.80; replays 1.95 5.16 7.29
+G and divisors: small 1.39 2.00 3.24; long 1.72 3.59 5.46; long rounds 1.36 1.75 2.49; early refusals 1.91 3.51 4.48; replays 1.60 3.25 5.37
+small: G predicts less than half of the time for 21% of the runs; steps alone, by W: 24% of the time
+long: G predicts less than half of the time for 44% of the runs; steps alone, by W: 82% of the time
+long rounds: G predicts less than half of the time for 9% of the runs; steps alone, by W: 83% of the time
+early refusals: G predicts less than half of the time for 50% of the runs; steps alone, by W: 30% of the time
+replays: G predicts less than half of the time for 31% of the runs; steps alone, by W: 34% of the time
+rule 3, cheap: steps True, entries True, glance True, scan False
