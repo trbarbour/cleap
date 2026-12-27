@@ -1,0 +1,23 @@
+233 CI runs from 27 Dec 05:00 to 27 Dec 19:55 UTC, 110 with study jobs
+5 study jobs: 81 runs (1 cancelled, 80 used), 27 Dec 05:16 to 27 Dec 15:59, 1705 to 2191 files
+6 study jobs: 29 runs (29 used), 27 Dec 14:57 to 27 Dec 19:10, 2177 to 2340 files
+runs started again: 0 of 110 with study jobs, 1 of the others
+study jobs stopped at the limit of 1800 s: 0 of 579
+groups that two study jobs of a run took: 0 in 109 runs
+
+region	study jobs	seconds for the sources
+canadaeast	5	166 to 250, median 166
+us-west-2	52	188 to 207, median 197
+us-east-1	22	190 to 202, median 198
+centralus	124	166 to 303, median 210
+southcentralus	27	174 to 288, median 212
+westus3	44	165 to 274, median 220
+eastus2	73	169 to 274, median 223
+westus2	65	167 to 313, median 224
+eastus3	9	239 to 252, median 244
+westus	41	168 to 288, median 259
+eastus	73	176 to 327, median 262
+northcentralus	26	167 to 278, median 262
+westcentralus	13	182 to 289, median 264
+
+574 study jobs: correlation of the seconds for the sources with the seconds for each file after them: 0.77
