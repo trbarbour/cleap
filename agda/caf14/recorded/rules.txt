@@ -1,0 +1,24 @@
+ok      the dealing: in turn, by bytes
+ok      the dealing: no job
+ok      the dealing and the script's agree on 21 small studies
+ok      the files: each once
+ok      the files: one left out
+ok      the files: one in two jobs
+ok      the files: one twice in the same job
+ok      the files: a job is missing
+ok      the files: an unknown one
+ok      moved: a directory at the end moves nothing
+ok      moved: one at the beginning moves all others
+ok      the schedule: the next starts when one ends
+ok      the log: a group ends when the next one starts, and the last ones at their last word or later
+ok      the log: of two silent groups either can have ended
+ok      the log: a later group that speaks first
+ok      the log: a fifth group while four are at work
+ok      memory: one process, together, any order; the unknown one is counted
+ok      memory: the order matters
+ok      memory: nothing known isn't nothing needed
+ok      records: a cancelled job gives no time
+ok      a study can't get the same directory twice
+ok      the outcome: five jobs for two groups
+ok      the outcome: never sooner than the longest group
+23 of 23 as expected

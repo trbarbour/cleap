@@ -1,0 +1,53 @@
+compared: 781 searches with 7 sequences of increases from 3 amounts of fuel: six answers by both ways, two by the single pass alone
+compared: 25059 new ends, 48604 rows with a result, 42682 rows with a longer route
+compared: the 5 larger requests that are counted or timed
+sequences: 16401
+  with a new end: 6435
+  with an increase that finishes some paths and keeps others: 1755
+  with new units that finish nothing, though paths are kept: 636
+  with an increase of 0 while paths are kept: 3306
+  with fewer new ends than new rows: 4895
+noticed: the old list kept if nothing is new, in 615 sequences; kept paths put after the finished ones, in 1242
+refused: 12 malformed requests
+what one request does. Asked for: c the new ends, k what is kept at last, a both of each increase, s how many of both, u rows with a result, b these and rows
+with a longer route. For each: how often a stopped path goes on (runs), draws and ends of the tree looked at below stopped paths (nodes),
+decisions looked up (decided, those for the first list and for numbers included), and calls for numbers (spots)
+request | asked for | way | runs | nodes | decided | spots
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | c | one pass | 1984 | 3968 | 45057 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | c | CA26G | 2944 | 5888 | 64769 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | k | one pass | 1984 | 3968 | 45057 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | k | CA26G | 1984 | 3968 | 45057 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | s | one pass | 1984 | 3968 | 45057 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | s | CA26G | 3968 | 7936 | 89345 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | a | one pass | 1984 | 3968 | 45057 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | a | CA26G | 3968 | 7936 | 89345 | 0
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | b | one pass | 1984 | 3968 | 877629 | 77312
+longer halt: 12 keys, full tree, 6 and then 5 times 1 | b | CA26G | 4928 | 9856 | 941629 | 77312
+all settled: 12 keys, full tree, 2 and then 5 times 2 | c | one pass | 1364 | 8184 | 45057 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | c | CA26G | 1704 | 10224 | 65521 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | k | one pass | 1364 | 8184 | 45057 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | k | CA26G | 1364 | 8184 | 45057 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | s | one pass | 1364 | 8184 | 45057 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | s | CA26G | 2728 | 16368 | 90097 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | a | one pass | 1364 | 8184 | 45057 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | a | CA26G | 2728 | 16368 | 90097 | 0
+all settled: 12 keys, full tree, 2 and then 5 times 2 | u | one pass | 1364 | 8184 | 684045 | 53248
+all settled: 12 keys, full tree, 2 and then 5 times 2 | u | CA26G | 1704 | 10224 | 704509 | 53248
+all settled: 12 keys, full tree, 2 and then 5 times 2 | b | one pass | 1364 | 8184 | 1155869 | 97392
+all settled: 12 keys, full tree, 2 and then 5 times 2 | b | CA26G | 3068 | 18408 | 1221373 | 97392
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | c | one pass | 8192 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | c | CA26G | 15360 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | k | one pass | 8192 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | k | CA26G | 8192 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | s | one pass | 8192 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | s | CA26G | 16384 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | a | one pass | 8192 | 0 | 20481 | 0
+no new unit: 12 keys, full tree, 10 and then 8 times 0 | a | CA26G | 16384 | 0 | 20481 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | c | one pass | 32 | 64 | 561 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | c | CA26G | 63 | 126 | 1088 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | k | one pass | 32 | 64 | 561 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | k | CA26G | 32 | 64 | 561 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | s | one pass | 32 | 64 | 561 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | s | CA26G | 64 | 128 | 1121 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | a | one pass | 32 | 64 | 561 | 0
+wide: 256 keys, one path goes on, 0 and then 32 times 1 | a | CA26G | 64 | 128 | 1121 | 0

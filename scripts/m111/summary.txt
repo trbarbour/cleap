@@ -1,0 +1,25 @@
+Steps of a search and calls of the test, both divided by the numbers looked at. The same at both sizes.
+                                            kernel   meta, smart   meta, plain      compiled    time            kernel       meta, plain
+oneField                                     1 / 1         1 / 1         1 / 1         1 / 1    1.00       136k, 15 ms       414k, 27 ms
+bound                                        1 / 1         1 / 1         1 / 1         1 / 1    1.00       138k, 15 ms       429k, 28 ms
+matched                                      1 / 1         1 / 1         1 / 1         1 / 1    1.00       138k, 15 ms       429k, 27 ms
+twoCalls                                     1 / 1         1 / 1         1 / 1         1 / 1    1.01       138k, 16 ms       429k, 27 ms
+apart                                        1 / 1         1 / 1         1 / 1         2 / 2    2.03       138k, 15 ms       429k, 27 ms
+continued                                    0 / 1         0 / 1         0 / 1         0 / 1    1.99       154k, 13 ms       416k, 27 ms
+sameNumber                                   1 / 1         1 / 1         1 / 1         1 / 1    1.02       139k, 16 ms       429k, 27 ms
+sameTest                                     2 / 2         2 / 1         2 / 1         2 / ?    2.04       230k, 27 ms       662k, 45 ms
+wrapped                                      2 / 2         2 / 2         2 / 2         1 / 1    1.01       228k, 46 ms       664k, 45 ms
+provedTest                                   2 / 1         2 / 1         2 / 1         2 / ?    2.04       254k, 31 ms       747k, 53 ms
+underBinder                                  1 / 1         1 / 1         1 / 1         3 / 3    3.04       124k, 14 ms       377k, 26 ms
+unused                                       1 / 1         1 / 1         1 / 1         2 / 2    2.04       136k, 16 ms       414k, 28 ms
+branchArgument                               1 / 1         1 / 1         1 / 1         2 / 2    2.03       138k, 16 ms       429k, 28 ms
+branchBound                                  1 / 1         1 / 1         1 / 1         1 / 1    1.00       138k, 16 ms       429k, 37 ms
+provedTest, by its theorem                   1 / 1             -             -             -       -       138k, 29 ms                 -
+twoCalls, two theorems                       2 / 2             -             -             -       -       277k, 32 ms                 -
+twoCalls, reducible                          1 / 1             -         1 / 1             -       -       138k, 16 ms       427k, 28 ms
+twoCalls, reducible, all open                    -             -         1 / 1             -       -                 -       408k, 26 ms
+twoCalls, irreducible                        1 / 1             -         stuck             -       -       138k, 16 ms                 -
+twoCalls, irreducible, all open                  -             -         1 / 1             -       -                 -       408k, 26 ms
+
+time: compiled, 20,000 numbers, against `oneField`. The last two columns: heartbeats and time for 400 numbers.
+?: the compiler put the test into another one, and those calls can't be counted.

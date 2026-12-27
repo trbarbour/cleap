@@ -10,6 +10,8 @@ It is a conservative, definitional extension. Lean's syntax and semantics are ke
 
 **Status — a working research prototype.** The Lean implementation runs queries and generates proofs for a supported fragment. The examples below use the checked library. Language coverage and proof generation are still evolving, and interfaces can change. Treat the interfaces as experimental in downstream projects.
 
+**Try the Lean implementation** · [Getting started](doc/GETTING-STARTED.md) · [Hands-on tutorial](doc/TUTORIAL.md) · [Readiness and outlook](doc/LEAN-OUTLOOK.md)
+
 For the separate **Cubical Agda study**, [run a coin-change program and modify it](doc/GETTING-STARTED-AGDA.md) or read the [readiness assessment](doc/CA-OUTLOOK.md).
 
 ## An example

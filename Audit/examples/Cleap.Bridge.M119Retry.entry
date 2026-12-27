@@ -1,0 +1,1 @@
+step M119: which divisions of the search need not be tried again after a guard or a fact was deleted, and the proof that the search without them gives the same reply (an experiment)

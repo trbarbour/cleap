@@ -1,0 +1,380 @@
+SHAPE	0	numbers	2	M103	checked	574	1514	63	38	289	600
+SHAPE	0	numbers	2	steps	checked	664	2473	95	46	153	551
+SHAPE	0	numbers	2	tree	checked	333	1421	65	37	767	3201
+SHAPE	0	numbers	2	test	checked	0	0	0	0	1359	6454
+SHAPE	0	numbers	8	M103	checked	401	4403	1209	122	387	1663
+SHAPE	0	numbers	8	steps	checked	640	7221	1337	148	341	1958
+SHAPE	0	numbers	8	tree	checked	386	4320	383	97	1908	9579
+SHAPE	0	numbers	8	test	checked	0	0	0	0	3004	18427
+SHAPE	0	numbers	32	M103	checked	1697	19818	43233	458	1258	11659
+SHAPE	0	numbers	32	steps	checked	2335	30613	43745	556	1284	12986
+SHAPE	0	numbers	32	tree	checked	1201	16574	3815	337	5239	35811
+SHAPE	0	numbers	32	test	checked	0	0	0	0	9792	85447
+SHAPE	0	numbers	64	M103	checked	3374	46546	303553	906	2800	38427
+SHAPE	0	numbers	64	steps	checked	4709	68028	304577	1100	3268	41130
+SHAPE	0	numbers	64	tree	checked	2430	33809	13767	657	10072	72579
+SHAPE	0	numbers	64	test	checked	0	0	0	0	22136	222295
+SHAPE	0	comb	2	M103	none
+SHAPE	0	comb	2	steps	checked	371	2760	189	64	228	785
+SHAPE	0	comb	2	tree	checked	257	1725	89	51	899	4141
+SHAPE	0	comb	2	test	checked	0	0	0	0	1299	8281
+SHAPE	0	comb	8	M103	none
+SHAPE	0	comb	8	steps	checked	514	7325	1499	172	392	2051
+SHAPE	0	comb	8	tree	checked	838	4274	353	117	1596	10042
+SHAPE	0	comb	8	test	checked	0	0	0	0	2909	20452
+SHAPE	0	comb	32	M103	none
+SHAPE	0	comb	32	steps	checked	1762	25814	34819	604	1387	10715
+SHAPE	0	comb	32	tree	checked	1245	14812	2849	381	5583	34006
+SHAPE	0	comb	32	test	checked	0	0	0	0	10183	88216
+SHAPE	0	comb	64	M103	none
+SHAPE	0	comb	64	steps	checked	3521	50368	223203	1180	3443	31227
+SHAPE	0	comb	64	tree	checked	2347	29766	9761	733	9246	66854
+SHAPE	0	comb	64	test	checked	0	0	0	0	21125	226056
+SHAPE	0	twice	2	M103	none
+SHAPE	0	twice	2	steps	checked	358	2629	279	52	270	723
+SHAPE	0	twice	2	tree	checked	204	1621	119	41	863	4291
+SHAPE	0	twice	2	test	checked	0	0	0	0	1315	6648
+SHAPE	0	twice	8	M103	none
+SHAPE	0	twice	8	steps	checked	684	6819	72711	124	380	1833
+SHAPE	0	twice	8	tree	checked	372	3918	12815	77	1960	11293
+SHAPE	0	twice	8	test	checked	0	0	0	0	2174	14061
+SHAPE	0	twice	32	M103	none
+SHAPE	0	twice	32	steps	checked	1712	23663	11115375362055	412	1425	9873
+SHAPE	0	twice	32	tree	checked	1183	13850	627065225231	221	5238	40021
+SHAPE	0	twice	32	test	checked	0	0	0	0	6085	64233
+SHAPE	0	twice	64	M103	none
+SHAPE	0	twice	64	steps	checked	2855	46187	170521702217371095138311	796	3263	29553
+SHAPE	0	twice	64	tree	checked	2069	28866	5054407876196417142799	413	9220	80117
+SHAPE	0	twice	64	test	checked	0	0	0	0	13219	182201
+SHAPE	0	named	2	M103	none
+SHAPE	0	named	2	steps	checked	515	3482	279	52	471	1983
+SHAPE	0	named	2	tree	checked	377	2187	119	41	1158	5692
+SHAPE	0	named	2	test	checked	0	0	0	0	1263	6909
+SHAPE	0	named	8	M103	none
+SHAPE	0	named	8	steps	checked	918	9763	72711	124	974	5859
+SHAPE	0	named	8	tree	checked	597	5625	12815	77	2604	16420
+SHAPE	0	named	8	test	checked	0	0	0	0	2122	14895
+SHAPE	0	named	32	M103	none
+SHAPE	0	named	32	steps	checked	2532	35044	11115375362055	412	2783	21363
+SHAPE	0	named	32	tree	checked	1649	20136	627065225231	221	7929	59332
+SHAPE	0	named	32	test	checked	0	0	0	0	6005	67371
+SHAPE	0	named	64	M103	none
+SHAPE	0	named	64	steps	checked	4499	68775	170521702217371095138311	796	5140	42035
+SHAPE	0	named	64	tree	checked	3508	41232	5054407876196417142799	413	15633	116548
+SHAPE	0	named	64	test	checked	0	0	0	0	14483	188411
+SHAPE	0	huge	2	M103	none
+SHAPE	0	huge	2	steps	checked	363	2755	189	64	230	785
+SHAPE	0	huge	2	tree	checked	224	1709	89	51	977	4141
+SHAPE	0	huge	8	M103	none
+SHAPE	0	huge	8	steps	checked	680	7327	1499	172	402	2051
+SHAPE	0	huge	8	tree	checked	449	4261	353	117	1894	10042
+SHAPE	0	huge	32	M103	none
+SHAPE	0	huge	32	steps	checked	1917	25812	34819	604	1335	10715
+SHAPE	0	huge	32	tree	checked	1294	14818	2849	381	4314	34006
+SHAPE	0	huge	64	M103	none
+SHAPE	0	huge	64	steps	checked	3215	50363	223203	1180	3386	31227
+SHAPE	0	huge	64	tree	checked	2401	29768	9761	733	8628	66854
+SHAPE	1	numbers	2	steps	checked	372	2104	95	46	186	610
+SHAPE	1	numbers	2	tree	checked	178	1349	65	37	689	3201
+SHAPE	1	numbers	2	M103	checked	217	1116	63	38	176	455
+SHAPE	1	numbers	2	test	checked	0	0	0	0	1252	6442
+SHAPE	1	numbers	8	steps	checked	640	7355	1337	148	349	2017
+SHAPE	1	numbers	8	tree	checked	471	4329	383	97	1758	9579
+SHAPE	1	numbers	8	M103	checked	470	4279	1209	122	307	1604
+SHAPE	1	numbers	8	test	checked	0	0	0	0	3099	18427
+SHAPE	1	numbers	32	steps	checked	2562	30986	43745	556	1405	13045
+SHAPE	1	numbers	32	tree	checked	1253	16573	3815	337	5440	35811
+SHAPE	1	numbers	32	M103	checked	1689	19479	43233	458	1205	11600
+SHAPE	1	numbers	32	test	checked	0	0	0	0	10568	85447
+SHAPE	1	numbers	64	steps	checked	5149	68641	304577	1100	3641	41189
+SHAPE	1	numbers	64	tree	checked	2482	33793	13767	657	10191	72579
+SHAPE	1	numbers	64	M103	checked	3969	46016	303553	906	2877	38368
+SHAPE	1	numbers	64	test	checked	0	0	0	0	21688	222295
+SHAPE	1	comb	2	steps	checked	419	2781	189	64	248	785
+SHAPE	1	comb	2	tree	checked	225	1716	89	51	922	4141
+SHAPE	1	comb	2	M103	none
+SHAPE	1	comb	2	test	checked	0	0	0	0	1536	8281
+SHAPE	1	comb	8	steps	checked	589	7359	1499	172	398	2051
+SHAPE	1	comb	8	tree	checked	431	4272	353	117	1625	10042
+SHAPE	1	comb	8	M103	none
+SHAPE	1	comb	8	test	checked	0	0	0	0	3140	20452
+SHAPE	1	comb	32	steps	checked	1828	25840	34819	604	1383	10715
+SHAPE	1	comb	32	tree	checked	1266	14812	2849	381	4735	34006
+SHAPE	1	comb	32	M103	none
+SHAPE	1	comb	32	test	checked	0	0	0	0	9660	88216
+SHAPE	1	comb	64	steps	checked	3173	50396	223203	1180	3084	31227
+SHAPE	1	comb	64	tree	checked	2154	29766	9761	733	8355	66854
+SHAPE	1	comb	64	M103	none
+SHAPE	1	comb	64	test	checked	0	0	0	0	21043	226056
+SHAPE	1	twice	2	steps	checked	362	2657	279	52	250	723
+SHAPE	1	twice	2	tree	checked	185	1621	119	41	849	4291
+SHAPE	1	twice	2	M103	none
+SHAPE	1	twice	2	test	checked	0	0	0	0	1243	6648
+SHAPE	1	twice	8	steps	checked	538	6845	72711	124	345	1833
+SHAPE	1	twice	8	tree	checked	344	3920	12815	77	1721	11293
+SHAPE	1	twice	8	M103	none
+SHAPE	1	twice	8	test	checked	0	0	0	0	2061	14061
+SHAPE	1	twice	32	steps	checked	1800	23691	11115375362055	412	1214	9873
+SHAPE	1	twice	32	tree	checked	1046	13850	627065225231	221	4801	40021
+SHAPE	1	twice	32	M103	none
+SHAPE	1	twice	32	test	checked	0	0	0	0	5566	64233
+SHAPE	1	twice	64	steps	checked	2486	46199	170521702217371095138311	796	3016	29553
+SHAPE	1	twice	64	tree	checked	1774	28866	5054407876196417142799	413	8944	80117
+SHAPE	1	twice	64	M103	none
+SHAPE	1	twice	64	test	checked	0	0	0	0	13938	182201
+SHAPE	1	named	2	steps	checked	710	4013	279	52	485	1983
+SHAPE	1	named	2	tree	checked	429	2188	119	41	1120	5692
+SHAPE	1	named	2	M103	none
+SHAPE	1	named	2	test	checked	0	0	0	0	1268	6909
+SHAPE	1	named	8	steps	checked	1063	10301	72711	124	1004	5859
+SHAPE	1	named	8	tree	checked	602	5624	12815	77	2596	16420
+SHAPE	1	named	8	M103	none
+SHAPE	1	named	8	test	checked	0	0	0	0	2359	14895
+SHAPE	1	named	32	steps	checked	2605	35578	11115375362055	412	2944	21363
+SHAPE	1	named	32	tree	checked	1586	20138	627065225231	221	7852	59332
+SHAPE	1	named	32	M103	none
+SHAPE	1	named	32	test	checked	0	0	0	0	6158	67371
+SHAPE	1	named	64	steps	checked	4544	69315	170521702217371095138311	796	5400	42035
+SHAPE	1	named	64	tree	checked	3578	41230	5054407876196417142799	413	13014	116548
+SHAPE	1	named	64	M103	none
+SHAPE	1	named	64	test	checked	0	0	0	0	13184	188411
+SHAPE	1	huge	2	steps	checked	350	2781	189	64	242	785
+SHAPE	1	huge	2	tree	checked	202	1709	89	51	950	4141
+SHAPE	1	huge	2	M103	none
+SHAPE	1	huge	8	steps	checked	572	7353	1499	172	376	2051
+SHAPE	1	huge	8	tree	checked	503	4261	353	117	1698	10042
+SHAPE	1	huge	8	M103	none
+SHAPE	1	huge	32	steps	checked	2035	25846	34819	604	1439	10715
+SHAPE	1	huge	32	tree	checked	1246	14820	2849	381	5539	34006
+SHAPE	1	huge	32	M103	none
+SHAPE	1	huge	64	steps	checked	3500	50411	223203	1180	3524	31227
+SHAPE	1	huge	64	tree	checked	2407	29768	9761	733	8875	66854
+SHAPE	1	huge	64	M103	none
+SHAPE	2	numbers	2	tree	checked	232	1722	65	37	739	3260
+SHAPE	2	numbers	2	M103	checked	205	1124	63	38	119	455
+SHAPE	2	numbers	2	steps	checked	208	1721	95	46	118	551
+SHAPE	2	numbers	2	test	checked	0	0	0	0	1209	6442
+SHAPE	2	numbers	8	tree	checked	374	4750	383	97	1644	9638
+SHAPE	2	numbers	8	M103	checked	479	4279	1209	122	243	1604
+SHAPE	2	numbers	8	steps	checked	561	6932	1337	148	277	1958
+SHAPE	2	numbers	8	test	checked	0	0	0	0	2752	18427
+SHAPE	2	numbers	32	tree	checked	1158	17277	3815	337	5101	35870
+SHAPE	2	numbers	32	M103	checked	1567	19452	43233	458	1016	11600
+SHAPE	2	numbers	32	steps	checked	2043	30317	43745	556	1331	12986
+SHAPE	2	numbers	32	test	checked	0	0	0	0	9928	85447
+SHAPE	2	numbers	64	tree	checked	2326	34764	13767	657	10068	72638
+SHAPE	2	numbers	64	M103	checked	3467	45955	303553	906	2913	38368
+SHAPE	2	numbers	64	steps	checked	5020	67747	304577	1100	3773	41130
+SHAPE	2	numbers	64	test	checked	0	0	0	0	21056	222295
+SHAPE	2	comb	2	tree	checked	320	2087	89	51	943	4200
+SHAPE	2	comb	2	M103	none
+SHAPE	2	comb	2	steps	checked	323	2412	189	64	162	726
+SHAPE	2	comb	2	test	checked	0	0	0	0	1492	8281
+SHAPE	2	comb	8	tree	checked	525	4665	353	117	1694	10101
+SHAPE	2	comb	8	M103	none
+SHAPE	2	comb	8	steps	checked	558	6970	1499	172	324	1992
+SHAPE	2	comb	8	test	checked	0	0	0	0	2926	20452
+SHAPE	2	comb	32	tree	checked	1035	15175	2849	381	4176	34065
+SHAPE	2	comb	32	M103	none
+SHAPE	2	comb	32	steps	checked	1902	25521	34819	604	1164	10656
+SHAPE	2	comb	32	test	checked	0	0	0	0	9405	88216
+SHAPE	2	comb	64	tree	checked	2056	29125	9761	733	8330	66913
+SHAPE	2	comb	64	M103	none
+SHAPE	2	comb	64	steps	checked	4473	51101	223203	1180	3459	31168
+SHAPE	2	comb	64	test	checked	0	0	0	0	25153	226056
+SHAPE	2	twice	2	tree	checked	351	1983	119	41	1097	4350
+SHAPE	2	twice	2	M103	none
+SHAPE	2	twice	2	steps	checked	333	2299	279	52	189	664
+SHAPE	2	twice	2	test	checked	0	0	0	0	1376	6648
+SHAPE	2	twice	8	tree	checked	450	4244	12815	77	1867	11352
+SHAPE	2	twice	8	M103	none
+SHAPE	2	twice	8	steps	checked	666	6531	72711	124	389	1774
+SHAPE	2	twice	8	test	checked	0	0	0	0	2262	14061
+SHAPE	2	twice	32	tree	checked	1118	13357	627065225231	221	5726	40080
+SHAPE	2	twice	32	M103	none
+SHAPE	2	twice	32	steps	checked	1658	24228	11115375362055	412	1333	9814
+SHAPE	2	twice	32	test	checked	0	0	0	0	6464	64233
+SHAPE	2	twice	64	tree	checked	1768	25503	5054407876196417142799	413	10346	80176
+SHAPE	2	twice	64	M103	none
+SHAPE	2	twice	64	steps	checked	3516	49636	170521702217371095138311	796	4681	29494
+SHAPE	2	twice	64	test	checked	0	0	0	0	12896	182201
+SHAPE	2	named	2	tree	checked	516	3343	119	41	1238	5751
+SHAPE	2	named	2	M103	none
+SHAPE	2	named	2	steps	checked	365	2863	279	52	447	1924
+SHAPE	2	named	2	test	checked	0	0	0	0	1437	6909
+SHAPE	2	named	8	tree	checked	1192	7718	12815	77	3329	16479
+SHAPE	2	named	8	M103	none
+SHAPE	2	named	8	steps	checked	1069	8221	72711	124	1286	5800
+SHAPE	2	named	8	test	checked	0	0	0	0	2967	14895
+SHAPE	2	named	32	tree	checked	2370	25327	627065225231	221	10234	59391
+SHAPE	2	named	32	M103	none
+SHAPE	2	named	32	steps	checked	2473	30419	11115375362055	412	2534	21304
+SHAPE	2	named	32	test	checked	0	0	0	0	6517	67371
+SHAPE	2	named	64	tree	checked	4155	48791	5054407876196417142799	413	18988	116607
+SHAPE	2	named	64	M103	none
+SHAPE	2	named	64	steps	checked	7500	61826	170521702217371095138311	796	7592	41976
+SHAPE	2	named	64	test	checked	0	0	0	0	23045	188411
+SHAPE	2	huge	2	tree	checked	549	2089	89	51	1173	4200
+SHAPE	2	huge	2	M103	none
+SHAPE	2	huge	2	steps	checked	450	2405	189	64	205	726
+SHAPE	2	huge	8	tree	checked	703	4667	353	117	2213	10101
+SHAPE	2	huge	8	M103	none
+SHAPE	2	huge	8	steps	checked	719	6959	1499	172	394	1992
+SHAPE	2	huge	32	tree	checked	1489	15161	2849	381	5677	34065
+SHAPE	2	huge	32	M103	none
+SHAPE	2	huge	32	steps	checked	1707	25537	34819	604	1185	10656
+SHAPE	2	huge	64	tree	checked	2057	29115	9761	733	8382	66913
+SHAPE	2	huge	64	M103	none
+SHAPE	2	huge	64	steps	checked	3776	51124	223203	1180	3320	31168
+SHAPE	3	numbers	2	M103	checked	211	1195	63	38	218	514
+SHAPE	3	numbers	2	steps	checked	237	2012	95	46	115	551
+SHAPE	3	numbers	2	tree	checked	107	1349	65	37	578	3201
+SHAPE	3	numbers	2	test	checked	0	0	0	0	1037	6442
+SHAPE	3	numbers	8	M103	checked	362	4403	1209	122	237	1663
+SHAPE	3	numbers	8	steps	checked	617	7217	1337	148	303	1958
+SHAPE	3	numbers	8	tree	checked	447	4322	383	97	1756	9579
+SHAPE	3	numbers	8	test	checked	0	0	0	0	2675	18427
+SHAPE	3	numbers	32	M103	checked	1431	19818	43233	458	1289	11659
+SHAPE	3	numbers	32	steps	checked	2198	30607	43745	556	1303	12986
+SHAPE	3	numbers	32	tree	checked	1271	16572	3815	337	5904	35811
+SHAPE	3	numbers	32	test	checked	0	0	0	0	9820	85447
+SHAPE	3	numbers	64	M103	checked	4009	46548	303553	906	3061	38427
+SHAPE	3	numbers	64	steps	checked	4880	68022	304577	1100	3452	41130
+SHAPE	3	numbers	64	tree	checked	2824	33813	13767	657	10127	72579
+SHAPE	3	numbers	64	test	checked	0	0	0	0	22917	222295
+SHAPE	3	comb	2	M103	none
+SHAPE	3	comb	2	steps	checked	428	2757	189	64	340	785
+SHAPE	3	comb	2	tree	checked	243	1716	89	51	940	4141
+SHAPE	3	comb	2	test	checked	0	0	0	0	1477	8281
+SHAPE	3	comb	8	M103	none
+SHAPE	3	comb	8	steps	checked	658	7329	1499	172	386	2051
+SHAPE	3	comb	8	tree	checked	348	4272	353	117	1835	10042
+SHAPE	3	comb	8	test	checked	0	0	0	0	3191	20452
+SHAPE	3	comb	32	M103	none
+SHAPE	3	comb	32	steps	checked	1741	25810	34819	604	1266	10715
+SHAPE	3	comb	32	tree	checked	1001	14814	2849	381	4266	34006
+SHAPE	3	comb	32	test	checked	0	0	0	0	9411	88216
+SHAPE	3	comb	64	M103	none
+SHAPE	3	comb	64	steps	checked	3148	50370	223203	1180	3038	31227
+SHAPE	3	comb	64	tree	checked	2077	29766	9761	733	9044	66854
+SHAPE	3	comb	64	test	checked	0	0	0	0	20538	226056
+SHAPE	3	twice	2	M103	none
+SHAPE	3	twice	2	steps	checked	341	2631	279	52	192	723
+SHAPE	3	twice	2	tree	checked	142	1623	119	41	808	4291
+SHAPE	3	twice	2	test	checked	0	0	0	0	1294	6648
+SHAPE	3	twice	8	M103	none
+SHAPE	3	twice	8	steps	checked	654	6813	72711	124	326	1833
+SHAPE	3	twice	8	tree	checked	384	3918	12815	77	1605	11293
+SHAPE	3	twice	8	test	checked	0	0	0	0	1914	14061
+SHAPE	3	twice	32	M103	none
+SHAPE	3	twice	32	steps	checked	1421	23661	11115375362055	412	1202	9873
+SHAPE	3	twice	32	tree	checked	983	13850	627065225231	221	4891	40021
+SHAPE	3	twice	32	test	checked	0	0	0	0	5562	64233
+SHAPE	3	twice	64	M103	none
+SHAPE	3	twice	64	steps	checked	2553	46173	170521702217371095138311	796	3531	29553
+SHAPE	3	twice	64	tree	checked	1949	28866	5054407876196417142799	413	9199	80117
+SHAPE	3	twice	64	test	checked	0	0	0	0	12621	182201
+SHAPE	3	named	2	M103	none
+SHAPE	3	named	2	steps	checked	401	3478	279	52	459	1983
+SHAPE	3	named	2	tree	checked	244	2193	119	41	1011	5692
+SHAPE	3	named	2	test	checked	0	0	0	0	1131	6909
+SHAPE	3	named	8	M103	none
+SHAPE	3	named	8	steps	checked	819	9761	72711	124	937	5859
+SHAPE	3	named	8	tree	checked	634	5628	12815	77	2556	16420
+SHAPE	3	named	8	test	checked	0	0	0	0	2006	14895
+SHAPE	3	named	32	M103	none
+SHAPE	3	named	32	steps	checked	2341	35041	11115375362055	412	2792	21363
+SHAPE	3	named	32	tree	checked	1854	20134	627065225231	221	7210	59332
+SHAPE	3	named	32	test	checked	0	0	0	0	5969	67371
+SHAPE	3	named	64	M103	none
+SHAPE	3	named	64	steps	checked	4664	68776	170521702217371095138311	796	5273	42035
+SHAPE	3	named	64	tree	checked	3202	41227	5054407876196417142799	413	14116	116548
+SHAPE	3	named	64	test	checked	0	0	0	0	13478	188411
+SHAPE	3	huge	2	M103	none
+SHAPE	3	huge	2	steps	checked	308	2753	189	64	265	785
+SHAPE	3	huge	2	tree	checked	183	1709	89	51	844	4141
+SHAPE	3	huge	8	M103	none
+SHAPE	3	huge	8	steps	checked	597	7329	1499	172	366	2051
+SHAPE	3	huge	8	tree	checked	355	4261	353	117	1479	10042
+SHAPE	3	huge	32	M103	none
+SHAPE	3	huge	32	steps	checked	1579	25810	34819	604	1365	10715
+SHAPE	3	huge	32	tree	checked	1163	14818	2849	381	4359	34006
+SHAPE	3	huge	64	M103	none
+SHAPE	3	huge	64	steps	checked	3100	50373	223203	1180	3023	31227
+SHAPE	3	huge	64	tree	checked	2096	29766	9761	733	8068	66854
+SHAPE	4	numbers	2	steps	checked	288	2102	95	46	180	610
+SHAPE	4	numbers	2	tree	checked	140	1349	65	37	656	3201
+SHAPE	4	numbers	2	M103	checked	202	1116	63	38	108	455
+SHAPE	4	numbers	2	test	checked	0	0	0	0	1198	6442
+SHAPE	4	numbers	8	steps	checked	524	7353	1337	148	366	2017
+SHAPE	4	numbers	8	tree	checked	385	4329	383	97	2577	9579
+SHAPE	4	numbers	8	M103	checked	535	4279	1209	122	284	1604
+SHAPE	4	numbers	8	test	checked	0	0	0	0	2889	18427
+SHAPE	4	numbers	32	steps	checked	2241	30986	43745	556	1297	13045
+SHAPE	4	numbers	32	tree	checked	1085	16575	3815	337	5490	35811
+SHAPE	4	numbers	32	M103	checked	1525	19477	43233	458	1004	11600
+SHAPE	4	numbers	32	test	checked	0	0	0	0	9757	85447
+SHAPE	4	numbers	64	steps	checked	4666	68633	304577	1100	3215	41189
+SHAPE	4	numbers	64	tree	checked	2208	33795	13767	657	8721	72579
+SHAPE	4	numbers	64	M103	checked	3381	46014	303553	906	3009	38368
+SHAPE	4	numbers	64	test	checked	0	0	0	0	20153	222295
+SHAPE	4	comb	2	steps	checked	451	2779	189	64	225	785
+SHAPE	4	comb	2	tree	checked	322	1716	89	51	927	4141
+SHAPE	4	comb	2	M103	none
+SHAPE	4	comb	2	test	checked	0	0	0	0	1445	8281
+SHAPE	4	comb	8	steps	checked	697	7353	1499	172	421	2051
+SHAPE	4	comb	8	tree	checked	466	4272	353	117	1494	10042
+SHAPE	4	comb	8	M103	none
+SHAPE	4	comb	8	test	checked	0	0	0	0	2831	20452
+SHAPE	4	comb	32	steps	checked	2067	25848	34819	604	1205	10715
+SHAPE	4	comb	32	tree	checked	1049	14812	2849	381	4850	34006
+SHAPE	4	comb	32	M103	none
+SHAPE	4	comb	32	test	checked	0	0	0	0	9225	88216
+SHAPE	4	comb	64	steps	checked	3161	50384	223203	1180	3111	31227
+SHAPE	4	comb	64	tree	checked	2140	29768	9761	733	8243	66854
+SHAPE	4	comb	64	M103	none
+SHAPE	4	comb	64	test	checked	0	0	0	0	21580	226056
+SHAPE	4	twice	2	steps	checked	355	2661	279	52	211	723
+SHAPE	4	twice	2	tree	checked	227	1621	119	41	891	4291
+SHAPE	4	twice	2	M103	none
+SHAPE	4	twice	2	test	checked	0	0	0	0	1283	6648
+SHAPE	4	twice	8	steps	checked	574	6843	72711	124	360	1833
+SHAPE	4	twice	8	tree	checked	366	3920	12815	77	1697	11293
+SHAPE	4	twice	8	M103	none
+SHAPE	4	twice	8	test	checked	0	0	0	0	2009	14061
+SHAPE	4	twice	32	steps	checked	1586	23691	11115375362055	412	1199	9873
+SHAPE	4	twice	32	tree	checked	1024	13854	627065225231	221	5210	40021
+SHAPE	4	twice	32	M103	none
+SHAPE	4	twice	32	test	checked	0	0	0	0	4480	64233
+SHAPE	4	twice	64	steps	checked	2040	46199	170521702217371095138311	796	2553	29553
+SHAPE	4	twice	64	tree	checked	1495	28870	5054407876196417142799	413	8099	80117
+SHAPE	4	twice	64	M103	none
+SHAPE	4	twice	64	test	checked	0	0	0	0	10832	182201
+SHAPE	4	named	2	steps	checked	614	4014	279	52	396	1983
+SHAPE	4	named	2	tree	checked	361	2187	119	41	1017	5692
+SHAPE	4	named	2	M103	none
+SHAPE	4	named	2	test	checked	0	0	0	0	1066	6909
+SHAPE	4	named	8	steps	checked	821	10298	72711	124	774	5859
+SHAPE	4	named	8	tree	checked	516	5624	12815	77	1869	16420
+SHAPE	4	named	8	M103	none
+SHAPE	4	named	8	test	checked	0	0	0	0	1712	14895
+SHAPE	4	named	32	steps	checked	1976	35577	11115375362055	412	2150	21363
+SHAPE	4	named	32	tree	checked	1393	20137	627065225231	221	6247	59332
+SHAPE	4	named	32	M103	none
+SHAPE	4	named	32	test	checked	0	0	0	0	5021	67371
+SHAPE	4	named	64	steps	checked	4177	69314	170521702217371095138311	796	2921	42035
+SHAPE	4	named	64	tree	checked	1850	41232	5054407876196417142799	413	7619	116548
+SHAPE	4	named	64	M103	none
+SHAPE	4	named	64	test	checked	0	0	0	0	7609	188411
+SHAPE	4	huge	2	steps	checked	192	2781	189	64	127	785
+SHAPE	4	huge	2	tree	checked	85	1709	89	51	513	4141
+SHAPE	4	huge	2	M103	none
+SHAPE	4	huge	8	steps	checked	323	7351	1499	172	200	2051
+SHAPE	4	huge	8	tree	checked	178	4261	353	117	900	10042
+SHAPE	4	huge	8	M103	none
+SHAPE	4	huge	32	steps	checked	983	25848	34819	604	704	10715
+SHAPE	4	huge	32	tree	checked	566	14822	2849	381	2518	34006
+SHAPE	4	huge	32	M103	none
+SHAPE	4	huge	64	steps	checked	1812	50411	223203	1180	1819	31227
+SHAPE	4	huge	64	tree	checked	1205	29770	9761	733	5011	66854
+SHAPE	4	huge	64	M103	none

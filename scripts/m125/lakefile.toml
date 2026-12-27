@@ -1,0 +1,16 @@
+# Step M125 (doc/TASK-LEAN-AFTER-976.md): names that are asked for late, outside the build. `run.sh` says how to use it.
+name = "M125Measure"
+defaultTargets = ["m125"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m125"
+root = "Measure"

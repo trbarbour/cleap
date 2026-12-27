@@ -1,0 +1,180 @@
+== near, 60 facts: 114 requests, 27 without divisions, 435 cases; 1570 points tried
+  drop: 87 cases, another reply 61; lines 3188 of 5952; attempts 1834, named 1029, exact 1335 (0.73); looked: clear 175, named 104, exact 78 (0.45); left out: clear 111, exact 208; lost on the way: clear 0, exact 0
+  looser: 87 cases, another reply 51; lines 3188 of 5952; attempts 1834, named 1029, exact 1338 (0.73); looked: clear 489, named 294, exact 231 (0.47); left out: clear 102, exact 360; lost on the way: clear 0, exact 0
+  tighter: 87 cases, another reply 48; lines 3188 of 5952; attempts 1834, named 1029, exact 1356 (0.74); looked: clear 511, named 290, exact 219 (0.43); left out: clear 107, exact 399; lost on the way: clear 0, exact 0
+  coefficient: 87 cases, another reply 44; lines 3188 of 5952; attempts 1834, named 1029, exact 1346 (0.73); looked: clear 627, named 372, exact 303 (0.48); left out: clear 82, exact 406; lost on the way: clear 0, exact 0
+  leave: 87 cases, another reply 5; lines 5952 of 5952; attempts 1834, named 1420, exact 1804 (0.98); looked: clear 0, named 0, exact 0 (0.00); left out: clear 0, exact 0; lost on the way: clear 0, exact 0
+  all: 435 cases, another reply 209; lines 18704 of 29760; attempts 9170, named 5536, exact 7179 (0.78); looked: clear 1802, named 1060, exact 831 (0.46); left out: clear 402, exact 1373; lost on the way: clear 0, exact 0
+  ms: m51 131.7, clear 128.7, named 136.1, exact 141.3 ; against clear: m51 1.023, clear 1.000, named 1.058, exact 1.098
+  named/clear per case: median 1.20, 95th percentile 2.18, largest 9.82; slower 398, faster 37
+  exact/clear per case: median 1.35, 95th percentile 3.20, largest 16.96; slower 416, faster 19
+  objects against clear: m51 1.041, clear 1.000, named 0.997, exact 1.143
+  unsettled: {'same': 417, 'other facts': 18}
+  place: {'same': 373, 'other facts': 61, 'another reply': 1, 'excluded -> excluded': 1}
+
+== near2, 60 facts: 54 requests, 7 without divisions, 235 cases; 369 points tried
+  drop: 47 cases, another reply 37; lines 2306 of 6121; attempts 2090, named 963, exact 1243 (0.59); looked: clear 681, named 367, exact 303 (0.44); left out: clear 454, exact 832; lost on the way: clear 0, exact 0
+  looser: 47 cases, another reply 26; lines 2306 of 6121; attempts 2090, named 963, exact 1245 (0.60); looked: clear 1621, named 973, exact 805 (0.50); left out: clear 1168, exact 1984; lost on the way: clear 71, exact 1
+  tighter: 47 cases, another reply 30; lines 2306 of 6121; attempts 2090, named 963, exact 1245 (0.60); looked: clear 1598, named 985, exact 811 (0.51); left out: clear 1190, exact 1977; lost on the way: clear 70, exact 5
+  coefficient: 47 cases, another reply 29; lines 2306 of 6121; attempts 2090, named 963, exact 1249 (0.60); looked: clear 1633, named 985, exact 804 (0.49); left out: clear 943, exact 1772; lost on the way: clear 142, exact 2
+  leave: 47 cases, another reply 8; lines 6121 of 6121; attempts 2090, named 1531, exact 2051 (0.98); looked: clear 0, named 0, exact 0 (0.00); left out: clear 0, exact 0; lost on the way: clear 0, exact 0
+  all: 235 cases, another reply 130; lines 15345 of 30605; attempts 10450, named 5383, exact 7033 (0.67); looked: clear 5533, named 3310, exact 2723 (0.49); left out: clear 3755, exact 6565; lost on the way: clear 283, exact 8
+  ms: m51 518.8, clear 489.6, named 500.5, exact 511.0 ; against clear: m51 1.060, clear 1.000, named 1.022, exact 1.044
+  named/clear per case: median 1.11, 95th percentile 2.13, largest 7.58; slower 211, faster 24
+  exact/clear per case: median 1.16, 95th percentile 3.43, largest 12.55; slower 227, faster 8
+  objects against clear: m51 1.087, clear 1.000, named 0.991, exact 1.056
+  unsettled: {'same': 195, 'other facts': 40}
+  place: {'same': 147, 'other facts': 84, 'another reply': 4, 'excluded -> excluded': 4}
+
+== coupled, 60 facts: 1000 requests, 815 without divisions, 925 cases; 3121 points tried
+  drop: 185 cases, another reply 96; lines 3569 of 6187; attempts 3349, named 2116, exact 2477 (0.74); looked: clear 224, named 148, exact 126 (0.56); left out: clear 0, exact 98; lost on the way: clear 0, exact 0
+  looser: 185 cases, another reply 64; lines 3569 of 6187; attempts 3349, named 2116, exact 2498 (0.75); looked: clear 578, named 371, exact 322 (0.56); left out: clear 122, exact 378; lost on the way: clear 0, exact 0
+  tighter: 185 cases, another reply 91; lines 3569 of 6187; attempts 3349, named 2116, exact 2521 (0.75); looked: clear 405, named 251, exact 225 (0.56); left out: clear 133, exact 313; lost on the way: clear 0, exact 0
+  coefficient: 185 cases, another reply 86; lines 3569 of 6187; attempts 3349, named 2116, exact 2526 (0.75); looked: clear 736, named 455, exact 386 (0.52); left out: clear 309, exact 659; lost on the way: clear 0, exact 0
+  leave: 185 cases, another reply 11; lines 6187 of 6187; attempts 3349, named 2842, exact 3214 (0.96); looked: clear 94, named 34, exact 27 (0.29); left out: clear 0, exact 67; lost on the way: clear 0, exact 0
+  all: 925 cases, another reply 348; lines 20463 of 30935; attempts 16745, named 11306, exact 13236 (0.79); looked: clear 2037, named 1259, exact 1086 (0.53); left out: clear 564, exact 1515; lost on the way: clear 0, exact 0
+  ms: m51 101.8, clear 97.4, named 107.2, exact 116.8 ; against clear: m51 1.045, clear 1.000, named 1.102, exact 1.200
+  named/clear per case: median 1.36, 95th percentile 2.03, largest 6.80; slower 888, faster 37
+  exact/clear per case: median 1.68, 95th percentile 2.81, largest 10.46; slower 902, faster 23
+  objects against clear: m51 1.057, clear 1.000, named 0.997, exact 1.286
+  unsettled: {'same': 909, 'other facts': 16}
+  place: {'same': 854, 'other facts': 70, 'another reply': 1, 'excluded -> excluded': 1}
+
+== small, 60 facts: 1000 requests, 848 without divisions, 760 cases; 42238 points tried
+  drop: 152 cases, another reply 82; lines 1094 of 1932; attempts 1588, named 1004, exact 1127 (0.71); looked: clear 88, named 68, exact 63 (0.72); left out: clear 0, exact 25; lost on the way: clear 0, exact 0
+  looser: 152 cases, another reply 64; lines 1094 of 1932; attempts 1588, named 1004, exact 1145 (0.72); looked: clear 233, named 171, exact 154 (0.66); left out: clear 10, exact 89; lost on the way: clear 0, exact 0
+  tighter: 152 cases, another reply 45; lines 1094 of 1932; attempts 1588, named 1004, exact 1156 (0.73); looked: clear 279, named 191, exact 174 (0.62); left out: clear 12, exact 117; lost on the way: clear 0, exact 0
+  coefficient: 152 cases, another reply 58; lines 1094 of 1932; attempts 1588, named 1005, exact 1165 (0.73); looked: clear 343, named 235, exact 217 (0.63); left out: clear 1, exact 127; lost on the way: clear 0, exact 0
+  leave: 152 cases, another reply 7; lines 1932 of 1932; attempts 1588, named 1235, exact 1370 (0.86); looked: clear 115, named 68, exact 63 (0.55); left out: clear 0, exact 52; lost on the way: clear 0, exact 0
+  all: 760 cases, another reply 256; lines 6308 of 9660; attempts 7940, named 5252, exact 5963 (0.75); looked: clear 1058, named 733, exact 671 (0.63); left out: clear 23, exact 410; lost on the way: clear 0, exact 0
+  ms: m51 20.6, clear 19.8, named 23.2, exact 25.2 ; against clear: m51 1.040, clear 1.000, named 1.168, exact 1.271
+  named/clear per case: median 1.45, 95th percentile 2.34, largest 5.80; slower 732, faster 28
+  exact/clear per case: median 1.69, 95th percentile 3.08, largest 8.49; slower 738, faster 22
+  objects against clear: m51 1.059, clear 1.000, named 1.012, exact 1.352
+  unsettled: {'same': 747, 'other facts': 12, 'another reply': 1, 'point -> point': 1}
+  place: {'same': 683, 'other facts': 71, 'another reply': 6, 'point -> point': 6}
+
+== crowded, 60 facts: 200 requests, 139 without divisions, 305 cases; 263 points tried
+  drop: 61 cases, another reply 42; lines 3740 of 6136; attempts 3657, named 2353, exact 2877 (0.79); looked: clear 1046, named 560, exact 440 (0.42); left out: clear 556, exact 1162; lost on the way: clear 170, exact 121
+  looser: 61 cases, another reply 29; lines 3740 of 6136; attempts 3657, named 2353, exact 2884 (0.79); looked: clear 2269, named 1342, exact 1063 (0.47); left out: clear 1307, exact 2513; lost on the way: clear 710, exact 307
+  tighter: 61 cases, another reply 28; lines 3740 of 6136; attempts 3657, named 2353, exact 2885 (0.79); looked: clear 2515, named 1591, exact 1227 (0.49); left out: clear 759, exact 2047; lost on the way: clear 1097, exact 496
+  coefficient: 61 cases, another reply 27; lines 3740 of 6136; attempts 3657, named 2353, exact 2897 (0.79); looked: clear 2180, named 1297, exact 1027 (0.47); left out: clear 955, exact 2108; lost on the way: clear 475, exact 195
+  leave: 61 cases, another reply 9; lines 6136 of 6136; attempts 3657, named 3173, exact 3599 (0.98); looked: clear 1131, named 378, exact 258 (0.23); left out: clear 963, exact 1836; lost on the way: clear 211, exact 146
+  all: 305 cases, another reply 135; lines 21096 of 30680; attempts 18285, named 12585, exact 15142 (0.83); looked: clear 9141, named 5168, exact 4015 (0.44); left out: clear 4540, exact 9666; lost on the way: clear 2663, exact 1265
+  ms: m51 2440.5, clear 2381.1, named 2446.1, exact 2676.1 ; against clear: m51 1.025, clear 1.000, named 1.027, exact 1.124
+  named/clear per case: median 1.07, 95th percentile 2.01, largest 4.31; slower 247, faster 58
+  exact/clear per case: median 1.21, 95th percentile 3.82, largest 11.66; slower 279, faster 26
+  objects against clear: m51 1.039, clear 1.000, named 0.991, exact 1.248
+  unsettled: {'same': 287, 'other facts': 18}
+  place: {'same': 236, 'other facts': 65, 'another reply': 4, 'point -> point': 3, 'point -> closed': 1}
+
+== later, 60 facts: 1000 requests, 728 without divisions, 1360 cases; 34910 points tried
+  drop: 272 cases, another reply 153; lines 5364 of 8649; attempts 6956, named 4225, exact 4981 (0.72); looked: clear 365, named 255, exact 209 (0.57); left out: clear 0, exact 156; lost on the way: clear 0, exact 0
+  looser: 272 cases, another reply 111; lines 5364 of 8649; attempts 6956, named 4225, exact 5015 (0.72); looked: clear 1972, named 1382, exact 1232 (0.62); left out: clear 157, exact 897; lost on the way: clear 0, exact 0
+  tighter: 272 cases, another reply 104; lines 5364 of 8649; attempts 6956, named 4225, exact 5022 (0.72); looked: clear 1794, named 1211, exact 1066 (0.59); left out: clear 247, exact 975; lost on the way: clear 0, exact 0
+  coefficient: 272 cases, another reply 113; lines 5364 of 8649; attempts 6956, named 4225, exact 5051 (0.73); looked: clear 2009, named 1382, exact 1203 (0.60); left out: clear 167, exact 973; lost on the way: clear 0, exact 0
+  leave: 272 cases, another reply 23; lines 8649 of 8649; attempts 6956, named 5935, exact 6636 (0.95); looked: clear 282, named 138, exact 109 (0.39); left out: clear 46, exact 219; lost on the way: clear 0, exact 0
+  all: 1360 cases, another reply 504; lines 30105 of 43245; attempts 34780, named 22835, exact 26705 (0.77); looked: clear 6422, named 4368, exact 3819 (0.59); left out: clear 617, exact 3220; lost on the way: clear 0, exact 0
+  ms: m51 142.2, clear 134.2, named 150.8, exact 166.5 ; against clear: m51 1.059, clear 1.000, named 1.124, exact 1.241
+  named/clear per case: median 1.37, 95th percentile 2.73, largest 11.97; slower 1296, faster 64
+  exact/clear per case: median 1.68, 95th percentile 4.03, largest 20.31; slower 1340, faster 20
+  objects against clear: m51 1.070, clear 1.000, named 0.989, exact 1.352
+  unsettled: {'same': 1308, 'other facts': 50, 'another reply': 2, 'point -> closed': 1, 'point -> point': 1}
+  place: {'same': 1173, 'other facts': 162, 'another reply': 25, 'point -> point': 24, 'point -> closed': 1}
+
+== near, 15 facts: 114 requests, 27 without divisions, 435 cases; 1570 points tried
+  drop: 87 cases, another reply 60; lines 20205 of 34458; attempts 1711, named 1110, exact 1327 (0.78); looked: clear 3990, named 3119, exact 2670 (0.67); left out: clear 27, exact 1347; lost on the way: clear 3533, exact 2573
+  looser: 87 cases, another reply 43; lines 20205 of 34458; attempts 1711, named 1110, exact 1331 (0.78); looked: clear 8176, named 6738, exact 6211 (0.76); left out: clear 50, exact 2015; lost on the way: clear 7524, exact 5958
+  tighter: 87 cases, another reply 34; lines 20205 of 34458; attempts 1711, named 1110, exact 1344 (0.79); looked: clear 9959, named 8248, exact 7541 (0.76); left out: clear 47, exact 2465; lost on the way: clear 9188, exact 7114
+  coefficient: 87 cases, another reply 38; lines 20205 of 34458; attempts 1711, named 1110, exact 1335 (0.78); looked: clear 9554, named 8064, exact 7271 (0.76); left out: clear 58, exact 2341; lost on the way: clear 8809, exact 6807
+  leave: 87 cases, another reply 36; lines 34458 of 34458; attempts 1711, named 1286, exact 1583 (0.93); looked: clear 10055, named 8285, exact 7607 (0.76); left out: clear 145, exact 2593; lost on the way: clear 8724, exact 7057
+  all: 435 cases, another reply 211; lines 115278 of 172290; attempts 8555, named 5726, exact 6920 (0.81); looked: clear 41734, named 34454, exact 31300 (0.75); left out: clear 327, exact 10761; lost on the way: clear 37778, exact 29509
+  ms: m51 3568.4, clear 3240.7, named 3415.7, exact 3574.0 ; against clear: m51 1.101, clear 1.000, named 1.054, exact 1.103
+  named/clear per case: median 1.10, 95th percentile 1.87, largest 8.09; slower 404, faster 31
+  exact/clear per case: median 1.18, 95th percentile 2.22, largest 12.95; slower 419, faster 16
+  objects against clear: m51 1.114, clear 1.000, named 1.006, exact 1.151
+  unsettled: {'same': 434, 'other facts': 1}
+  place: {'same': 433, 'other facts': 2}
+
+== near2, 15 facts: 54 requests, 7 without divisions, 235 cases; 369 points tried
+  drop: 47 cases, another reply 42; lines 17402 of 33909; attempts 1113, named 774, exact 894 (0.80); looked: clear 5117, named 4774, exact 4578 (0.89); left out: clear 234, exact 773; lost on the way: clear 3827, exact 3636
+  looser: 47 cases, another reply 31; lines 17402 of 33909; attempts 1113, named 774, exact 896 (0.81); looked: clear 10233, named 9694, exact 9438 (0.92); left out: clear 350, exact 1145; lost on the way: clear 7762, exact 7480
+  tighter: 47 cases, another reply 31; lines 17402 of 33909; attempts 1113, named 774, exact 896 (0.81); looked: clear 9920, named 9304, exact 9068 (0.91); left out: clear 339, exact 1191; lost on the way: clear 7403, exact 7106
+  coefficient: 47 cases, another reply 29; lines 17402 of 33909; attempts 1113, named 774, exact 900 (0.81); looked: clear 10263, named 9630, exact 9337 (0.91); left out: clear 335, exact 1261; lost on the way: clear 7775, exact 7416
+  leave: 47 cases, another reply 37; lines 33909 of 33909; attempts 1113, named 876, exact 1015 (0.91); looked: clear 5262, named 4434, exact 4071 (0.77); left out: clear 320, exact 1511; lost on the way: clear 3217, exact 2611
+  all: 235 cases, another reply 170; lines 103517 of 169545; attempts 5565, named 3972, exact 4601 (0.83); looked: clear 40795, named 37836, exact 36492 (0.89); left out: clear 1578, exact 5881; lost on the way: clear 29984, exact 28249
+  ms: m51 3858.7, clear 3469.7, named 3640.2, exact 3863.2 ; against clear: m51 1.112, clear 1.000, named 1.049, exact 1.113
+  named/clear per case: median 1.06, 95th percentile 1.74, largest 9.19; slower 203, faster 32
+  exact/clear per case: median 1.13, 95th percentile 2.17, largest 15.05; slower 223, faster 12
+  objects against clear: m51 1.122, clear 1.000, named 1.006, exact 1.189
+  unsettled: {'same': 235}
+  place: {'same': 235}
+
+== coupled, 15 facts: 1000 requests, 815 without divisions, 925 cases; 3121 points tried
+  drop: 185 cases, another reply 97; lines 11269 of 20045; attempts 3241, named 2029, exact 2533 (0.78); looked: clear 2216, named 1995, exact 1687 (0.76); left out: clear 13, exact 542; lost on the way: clear 2018, exact 1576
+  looser: 185 cases, another reply 59; lines 11269 of 20045; attempts 3241, named 2029, exact 2554 (0.79); looked: clear 6473, named 5894, exact 5226 (0.81); left out: clear 26, exact 1273; lost on the way: clear 6123, exact 4970
+  tighter: 185 cases, another reply 94; lines 11269 of 20045; attempts 3241, named 2029, exact 2577 (0.80); looked: clear 5200, named 4768, exact 4249 (0.82); left out: clear 26, exact 977; lost on the way: clear 4876, exact 4040
+  coefficient: 185 cases, another reply 88; lines 11269 of 20045; attempts 3241, named 2029, exact 2579 (0.80); looked: clear 5499, named 4960, exact 4384 (0.80); left out: clear 53, exact 1168; lost on the way: clear 5035, exact 4044
+  leave: 185 cases, another reply 23; lines 20045 of 20045; attempts 3241, named 2427, exact 3022 (0.93); looked: clear 6467, named 5856, exact 5222 (0.81); left out: clear 70, exact 1315; lost on the way: clear 5911, exact 5003
+  all: 925 cases, another reply 361; lines 65121 of 100225; attempts 16205, named 10543, exact 13265 (0.82); looked: clear 25855, named 23473, exact 20768 (0.80); left out: clear 188, exact 5275; lost on the way: clear 23963, exact 19633
+  ms: m51 1202.6, clear 1050.7, named 1155.2, exact 1292.7 ; against clear: m51 1.144, clear 1.000, named 1.099, exact 1.230
+  named/clear per case: median 1.33, 95th percentile 2.08, largest 6.56; slower 902, faster 23
+  exact/clear per case: median 1.58, 95th percentile 2.82, largest 10.17; slower 917, faster 8
+  objects against clear: m51 1.154, clear 1.000, named 1.014, exact 1.337
+  unsettled: {'same': 918, 'other facts': 7}
+  place: {'same': 901, 'other facts': 23, 'another reply': 1, 'point -> point': 1}
+
+== small, 15 facts: 1000 requests, 848 without divisions, 760 cases; 42238 points tried
+  drop: 152 cases, another reply 83; lines 1096 of 1940; attempts 1583, named 1003, exact 1127 (0.71); looked: clear 88, named 68, exact 63 (0.72); left out: clear 0, exact 25; lost on the way: clear 0, exact 0
+  looser: 152 cases, another reply 65; lines 1096 of 1940; attempts 1583, named 1003, exact 1145 (0.72); looked: clear 233, named 173, exact 156 (0.67); left out: clear 10, exact 87; lost on the way: clear 6, exact 2
+  tighter: 152 cases, another reply 46; lines 1096 of 1940; attempts 1583, named 1003, exact 1156 (0.73); looked: clear 279, named 191, exact 174 (0.62); left out: clear 12, exact 117; lost on the way: clear 0, exact 0
+  coefficient: 152 cases, another reply 59; lines 1096 of 1940; attempts 1583, named 1004, exact 1165 (0.74); looked: clear 343, named 237, exact 219 (0.64); left out: clear 1, exact 125; lost on the way: clear 22, exact 5
+  leave: 152 cases, another reply 7; lines 1940 of 1940; attempts 1583, named 1222, exact 1366 (0.86); looked: clear 115, named 68, exact 63 (0.55); left out: clear 0, exact 52; lost on the way: clear 0, exact 0
+  all: 760 cases, another reply 260; lines 6324 of 9700; attempts 7915, named 5235, exact 5959 (0.75); looked: clear 1058, named 737, exact 675 (0.64); left out: clear 23, exact 406; lost on the way: clear 28, exact 7
+  ms: m51 21.4, clear 20.5, named 23.9, exact 25.6 ; against clear: m51 1.044, clear 1.000, named 1.168, exact 1.253
+  named/clear per case: median 1.44, 95th percentile 2.52, largest 5.68; slower 696, faster 64
+  exact/clear per case: median 1.68, 95th percentile 3.23, largest 10.07; slower 706, faster 54
+  objects against clear: m51 1.058, clear 1.000, named 1.013, exact 1.355
+  unsettled: {'same': 747, 'other facts': 12, 'another reply': 1, 'point -> point': 1}
+  place: {'same': 685, 'other facts': 69, 'another reply': 6, 'point -> point': 6}
+
+== crowded, 15 facts: 200 requests, 141 without divisions, 295 cases; 263 points tried
+  drop: 59 cases, another reply 44; lines 25788 of 37552; attempts 1187, named 706, exact 945 (0.80); looked: clear 10770, named 10610, exact 10402 (0.97); left out: clear 195, exact 563; lost on the way: clear 8486, exact 8443
+  looser: 59 cases, another reply 39; lines 25788 of 37552; attempts 1187, named 706, exact 955 (0.80); looked: clear 15872, named 15591, exact 15422 (0.97); left out: clear 222, exact 672; lost on the way: clear 12091, exact 12129
+  tighter: 59 cases, another reply 36; lines 25788 of 37552; attempts 1187, named 706, exact 955 (0.80); looked: clear 15641, named 15348, exact 15192 (0.97); left out: clear 276, exact 725; lost on the way: clear 11803, exact 11865
+  coefficient: 59 cases, another reply 38; lines 25788 of 37552; attempts 1187, named 706, exact 970 (0.82); looked: clear 15980, named 15590, exact 15443 (0.97); left out: clear 239, exact 776; lost on the way: clear 12477, exact 12417
+  leave: 59 cases, another reply 38; lines 37552 of 37552; attempts 1187, named 776, exact 1079 (0.91); looked: clear 11869, named 11481, exact 11289 (0.95); left out: clear 305, exact 885; lost on the way: clear 7896, exact 8040
+  all: 295 cases, another reply 195; lines 140704 of 187760; attempts 5935, named 3600, exact 4904 (0.83); looked: clear 70132, named 68620, exact 67748 (0.97); left out: clear 1237, exact 3621; lost on the way: clear 52753, exact 52894
+  ms: m51 6353.4, clear 5712.3, named 5998.2, exact 6560.2 ; against clear: m51 1.112, clear 1.000, named 1.050, exact 1.148
+  named/clear per case: median 1.06, 95th percentile 1.25, largest 2.56; slower 250, faster 45
+  exact/clear per case: median 1.16, 95th percentile 1.56, largest 5.59; slower 274, faster 21
+  objects against clear: m51 1.090, clear 1.000, named 1.007, exact 1.245
+  unsettled: {'same': 295}
+  place: {'same': 295}
+
+== later, 15 facts: 1000 requests, 728 without divisions, 1360 cases; 34910 points tried
+  drop: 272 cases, another reply 165; lines 14851 of 23576; attempts 6374, named 3817, exact 4682 (0.73); looked: clear 3083, named 2706, exact 2267 (0.74); left out: clear 37, exact 853; lost on the way: clear 2481, exact 1985
+  looser: 272 cases, another reply 108; lines 14851 of 23576; attempts 6374, named 3817, exact 4715 (0.74); looked: clear 12494, named 11913, exact 10731 (0.86); left out: clear 83, exact 1846; lost on the way: clear 11152, exact 9541
+  tighter: 272 cases, another reply 111; lines 14851 of 23576; attempts 6374, named 3817, exact 4722 (0.74); looked: clear 11623, named 11155, exact 10150 (0.87); left out: clear 37, exact 1510; lost on the way: clear 10538, exact 9253
+  coefficient: 272 cases, another reply 109; lines 14851 of 23576; attempts 6374, named 3817, exact 4751 (0.75); looked: clear 12545, named 11899, exact 10792 (0.86); left out: clear 40, exact 1793; lost on the way: clear 11313, exact 9692
+  leave: 272 cases, another reply 37; lines 23576 of 23576; attempts 6374, named 4873, exact 5942 (0.93); looked: clear 12746, named 12299, exact 11117 (0.87); left out: clear 0, exact 1629; lost on the way: clear 11879, exact 10859
+  all: 1360 cases, another reply 530; lines 82980 of 117880; attempts 31870, named 20141, exact 24812 (0.78); looked: clear 52491, named 49972, exact 45057 (0.86); left out: clear 197, exact 7631; lost on the way: clear 47363, exact 41330
+  ms: m51 1412.0, clear 1070.9, named 1253.6, exact 1551.8 ; against clear: m51 1.319, clear 1.000, named 1.171, exact 1.449
+  named/clear per case: median 1.32, 95th percentile 2.63, largest 10.84; slower 1311, faster 49
+  exact/clear per case: median 1.62, 95th percentile 4.03, largest 15.22; slower 1336, faster 24
+  objects against clear: m51 1.293, clear 1.000, named 1.021, exact 1.646
+  unsettled: {'same': 1327, 'other facts': 31, 'another reply': 2, 'point -> closed': 1, 'point -> point': 1}
+  place: {'same': 1246, 'another reply': 22, 'point -> point': 21, 'other facts': 92, 'point -> closed': 1}
+
+60 facts, near: 0.539 fewer divisions; named keeps 0.771 of exact; best time 1.058 of clear
+60 facts, near2: 0.508 fewer divisions; named keeps 0.765 of exact; best time 1.022 of clear
+60 facts, coupled: 0.467 fewer divisions; named keeps 0.854 of exact; best time 1.102 of clear
+60 facts, small: 0.366 fewer divisions; named keeps 0.881 of exact; best time 1.168 of clear
+60 facts, crowded: 0.561 fewer divisions; named keeps 0.831 of exact; best time 1.027 of clear
+60 facts, later: 0.405 fewer divisions; named keeps 0.855 of exact; best time 1.124 of clear
+15 facts, near: 0.250 fewer divisions; named keeps 0.827 of exact; best time 1.054 of clear
+15 facts, near2: 0.105 fewer divisions; named keeps 0.863 of exact; best time 1.049 of clear
+15 facts, coupled: 0.197 fewer divisions; named keeps 0.795 of exact; best time 1.099 of clear
+15 facts, small: 0.362 fewer divisions; named keeps 0.879 of exact; best time 1.168 of clear
+15 facts, crowded: 0.034 fewer divisions; named keeps 0.734 of exact; best time 1.050 of clear
+15 facts, later: 0.142 fewer divisions; named keeps 0.812 of exact; best time 1.171 of clear

@@ -1,0 +1,11 @@
+# Step CA27J. ../gate.py explains the kinds.
+core-root	clients/CA27J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27J/Earliest.agda	--safe --cubical-compatible
+core-root	clients/CA27J/Fresh.agda	--safe --cubical-compatible
+core-root	clients/CA27J/Held.agda	--safe --cubical-compatible
+core-root	clients/CA27J/Needed.agda	--safe --cubical-compatible
+core-root	clients/CA27J/Pages.agda	--safe --cubical-compatible
+core-root	clients/CA27J/Words.agda	--safe --cubical-compatible
+refused	test/refused/CA27J/SkipsTwo.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27J/StatusInside.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27J/TwoLetters.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

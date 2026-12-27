@@ -1,0 +1,38 @@
+job	exit	seconds	calls	peak, MB	sum of resident, MB	largest call, MB	bound, MB	killed for memory	repeated	waited, s	lost to kills, s
+sources	0	287	67	2259	2299	2299	0	0	0	0	0
+studies1	0	688	564	5525	5680	4713	11926	0	0	0	0
+studies2	0	726	581	6733	6889	4090	10779	0	0	0	0
+studies3	0	670	588	3239	3279	3280	7828	0	0	0	0
+serial	0	536	124	4491	4530	4530	14080	0	0	0	0
+together	0	241	124	8448	8602	4530	14072	0	0	0	0
+short	1	237	101	5986	6116	4530	12993	2	0	0	45
+waits	0	351	124	5800	5917	4713	14257	0	0	166	0
+
+file	job	live heap, MB	heap taken, MB	resident, MB	resident / live	cpu, s
+clients/CA16E/Programs.agda	studies1	2153	4671	4713	2.19	62
+clients/CA16E/Programs.agda	waits	2153	4671	4713	2.19	62
+clients/CA16E/Programs.agda	serial	1992	4488	4530	2.27	62
+clients/CA16E/Programs.agda	together	1992	4488	4530	2.27	62
+clients/CA16E/Programs.agda	short	1992	4488	4530	2.27	62
+clients/CA12F/Cases.agda	studies2	1885	4047	4090	2.17	80
+clients/CA12E/Compare.agda	studies1	1601	3299	3342	2.09	46
+clients/CA12E/Compare.agda	serial	1601	3299	3342	2.09	46
+clients/CA12E/Compare.agda	short	1601	3299	3342	2.09	46
+clients/CA12E/Compare.agda	waits	1600	3296	3339	2.09	46
+clients/CA12E/Compare.agda	together	1599	3294	3337	2.09	47
+clients/CA12F/Cases.agda	serial	1574	3269	3312	2.10	81
+clients/CA12F/Cases.agda	together	1572	3267	3309	2.10	80
+clients/CA12F/Cases.agda	waits	1572	3266	3309	2.10	78
+clients/CA12F/Cases.agda	short	0	0	3302	nan	29
+clients/CA11G/Cases.agda	studies3	1592	3236	3280	2.06	40
+clients/CA13F/Mistaken.agda	studies2	1302	2853	2896	2.22	32
+clients/CA13F/Mistaken.agda	serial	1302	2853	2896	2.22	34
+clients/CA13F/Mistaken.agda	together	1302	2853	2896	2.22	34
+clients/CA13F/Mistaken.agda	waits	1302	2853	2896	2.22	33
+src/Coverage.agda	sources	1114	2256	2299	2.06	27
+clients/CA10J/Places.agda	studies2	935	2097	2140	2.29	12
+clients/CA14E/Cases.agda	studies1	697	1952	2011	2.89	84
+clients/CA10A/Controls.agda	studies1	686	1817	1860	2.71	13
+src/Controls.agda	sources	823	1794	1853	2.25	111
+
+2271 calls with GHC's figures: resident less heap taken, from 4 to 60 MB

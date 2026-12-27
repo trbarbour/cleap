@@ -1,0 +1,3 @@
+# Step REP83 (doc/TASK-LEAN-AFTER-928.md): a table for six fields whose surplus comes from no two tails.
+Cleap/Bridge/REP83Table.lean
+Cleap/Tests/REP83Six.lean

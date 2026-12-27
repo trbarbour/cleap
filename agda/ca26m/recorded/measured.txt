@@ -1,0 +1,38 @@
+captured: the criterion says first; the shared draws come first in every way, for p up to 6
+early: the criterion says first; the shared draws come first in every way, for p up to 6
+late: the criterion says unknown; the shared draws do not come first in every way, for p up to 6
+triangle: the criterion says only; the shared draws come first in every way, for p up to 6
+loose: the criterion says first; the shared draws come first in every way, for p up to 6
+under-suc: the criterion says unknown; the shared draws come first in every way, for p up to 6
+not-at-front: the criterion says unknown; the shared draws do not come first in every way, for p up to 6
+compared: 3066 requests, 26 of them with results written by hand; none differs
+measured: 28 requests, one warm-up and 7 rounds, every output compared; none stopped or skipped
+request | elapsed ms, median (range) | allocated MB
+vcn 1 0 1 | 5.3 (4.0-6.0) | 0.1
+vcn 1 0 200000 | 188.4 (178.7-257.8) | 1659.3
+ven 1 0 1 | 4.7 (4.1-5.5) | 0.1
+ven 1 0 200000 | 414.0 (312.2-469.2) | 2799.3
+van 1 0 1 | 5.3 (4.5-6.5) | 0.1
+van 1 0 200000 | 278.6 (263.6-471.8) | 2488.1
+vtn 1 0 1 | 5.6 (4.1-6.6) | 0.1
+vtn 1 0 200000 | 151.9 (117.1-178.2) | 1016.1
+vln 1 0 1 | 4.8 (4.1-7.1) | 0.1
+vln 1 0 200000 | 167.5 (151.0-241.1) | 1482.5
+vun 1 0 1 | 5.5 (4.3-7.5) | 0.1
+vun 1 0 200000 | 152.5 (140.3-208.6) | 1201.7
+vhn 1 0 1 | 4.9 (4.1-5.8) | 0.1
+vhn 1 0 200000 | 221.1 (202.7-298.7) | 1988.9
+fcn 40 200 4 | 508.6 (498.0-654.5) | 52.9
+scn 40 200 4 | 91.2 (86.6-121.4) | 37.2
+fen 25 200 4 | 153.0 (145.7-208.8) | 22.4
+sen 25 200 4 | 36.6 (33.4-56.9) | 16.4
+fan 25 200 4 | 131.2 (118.0-160.4) | 22.4
+san 25 200 4 | 124.1 (100.2-142.1) | 35.1
+ftn 60 200 10 | 176.6 (170.2-210.0) | 11.5
+stn 60 200 10 | 401.0 (377.7-526.5) | 24.9
+fln 40 200 4 | 697.9 (657.3-847.6) | 73.8
+sln 40 200 4 | 46.2 (44.7-50.4) | 42.1
+fun 40 200 4 | 519.9 (493.5-622.3) | 53.1
+sun 40 200 4 | 106.2 (88.2-116.9) | 37.4
+fhn 25 200 4 | 93.0 (90.6-123.6) | 16.0
+shn 25 200 4 | 35.7 (28.6-38.9) | 12.4

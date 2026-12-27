@@ -1,0 +1,13 @@
+# Step CA26I. ../gate.py explains the kinds.
+driver	ca26i/Main.agda	--cubical-compatible	CA26I.Program as a program; what ca26i/run.py compares, counts and times
+library	ca26i/ca26i.agda-lib	name: cleap-agda-ca26i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26I/Halving.agda	--safe --cubical-compatible
+core-root	clients/CA26I/Probing.agda	--safe --cubical-compatible
+core-root	clients/CA26I/Reading.agda	--safe --cubical-compatible
+core-root	clients/CA26I/Right.agda	--safe --cubical-compatible
+core-root	clients/CA26I/Wrong.agda	--safe --cubical-compatible
+support-root	clients/CA26I/Program.agda	--safe --cubical-compatible	a client that looks for the place of an answer in five ways, one of them wrong; what ca26i/run.py compares, counts and times when compiled
+refused	test/refused/CA26I/OneEarlier.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26I/PagesAgree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26I/ReadsTheCost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

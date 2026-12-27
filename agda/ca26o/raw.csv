@@ -1,0 +1,449 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,different keys,o,0.0157,0.0156,12.668
+1,different keys,b,0.0104,0.0100,12.334
+1,different keys,r,0.0160,0.0158,12.687
+1,different keys,g,0.0141,0.0140,13.013
+1,different keys,i,0.0083,0.0079,12.208
+1,different keys,x,0.0088,0.0083,12.534
+1,different keys,y,0.0082,0.0077,12.355
+1,different keys,z,0.0083,0.0080,12.353
+1,many unused,o,0.0141,0.0136,12.668
+1,many unused,b,0.0079,0.0076,12.334
+1,many unused,r,0.0147,0.0142,12.742
+1,many unused,g,0.0141,0.0137,15.918
+1,many unused,i,0.0084,0.0080,12.263
+1,many unused,x,0.0096,0.0090,15.440
+1,many unused,y,0.0210,0.0207,12.414
+1,many unused,z,0.0090,0.0084,12.408
+1,refuted at once,o,0.0038,0.0033,0.483
+1,refuted at once,b,0.0032,0.0029,0.629
+1,refuted at once,r,0.0031,0.0030,0.503
+1,refuted at once,g,0.0031,0.0030,0.828
+1,refuted at once,i,0.0031,0.0029,0.503
+1,refuted at once,x,0.0032,0.0030,0.829
+1,refuted at once,y,0.0032,0.0031,0.650
+1,refuted at once,z,0.0031,0.0027,0.648
+1,carried,o,0.0233,0.0233,16.861
+1,carried,b,0.0101,0.0095,16.528
+1,carried,r,0.0226,0.0221,16.876
+1,carried,g,0.0244,0.0239,17.202
+1,carried,i,0.0106,0.0102,16.399
+1,carried,x,0.0102,0.0101,16.725
+1,carried,y,0.0100,0.0096,16.546
+1,carried,z,0.0102,0.0096,16.544
+1,repeated keys,o,0.0171,0.0167,30.839
+1,repeated keys,b,0.0124,0.0123,30.046
+1,repeated keys,r,0.0245,0.0243,31.071
+1,repeated keys,g,0.0137,0.0135,30.266
+1,repeated keys,i,0.0253,0.0248,31.205
+1,repeated keys,x,0.0135,0.0131,30.399
+1,repeated keys,y,0.0181,0.0176,31.327
+1,repeated keys,z,0.0214,0.0208,30.277
+1,no keys in the sum,o,0.0032,0.0032,0.083
+1,no keys in the sum,b,0.0031,0.0029,0.083
+1,no keys in the sum,r,0.0031,0.0029,0.145
+1,no keys in the sum,g,0.0043,0.0041,3.051
+1,no keys in the sum,i,0.0031,0.0027,0.145
+1,no keys in the sum,x,0.0043,0.0041,3.051
+1,no keys in the sum,y,0.0140,0.0134,0.182
+1,no keys in the sum,z,0.0031,0.0027,0.145
+1,first key not in the sum,o,0.0262,0.0260,2.426
+1,first key not in the sum,b,0.0215,0.0214,3.220
+1,first key not in the sum,r,0.0268,0.0263,2.471
+1,first key not in the sum,g,0.0271,0.0266,3.387
+1,first key not in the sum,i,0.0227,0.0221,2.804
+1,first key not in the sum,x,0.0221,0.0218,3.720
+1,first key not in the sum,y,0.0222,0.0219,3.263
+1,first key not in the sum,z,0.0211,0.0209,3.261
+1,small,o,0.0031,0.0029,0.184
+1,small,b,0.0031,0.0029,0.188
+1,small,r,0.0031,0.0027,0.186
+1,small,g,0.0031,0.0026,0.190
+1,small,i,0.0031,0.0026,0.188
+1,small,x,0.0031,0.0026,0.192
+1,small,y,0.0031,0.0026,0.190
+1,small,z,0.0031,0.0025,0.190
+2,small,z,0.0031,0.0026,0.190
+2,small,y,0.0031,0.0025,0.190
+2,small,x,0.0031,0.0025,0.192
+2,small,i,0.0031,0.0026,0.188
+2,small,g,0.0030,0.0026,0.190
+2,small,r,0.0031,0.0025,0.186
+2,small,b,0.0031,0.0026,0.188
+2,small,o,0.0031,0.0025,0.184
+2,first key not in the sum,z,0.0215,0.0212,3.261
+2,first key not in the sum,y,0.0223,0.0220,3.263
+2,first key not in the sum,x,0.0218,0.0216,3.720
+2,first key not in the sum,i,0.0222,0.0220,2.804
+2,first key not in the sum,g,0.0258,0.0253,3.387
+2,first key not in the sum,r,0.0259,0.0255,2.471
+2,first key not in the sum,b,0.0217,0.0213,3.220
+2,first key not in the sum,o,0.0265,0.0259,2.426
+2,no keys in the sum,z,0.0032,0.0031,0.145
+2,no keys in the sum,y,0.0141,0.0135,0.182
+2,no keys in the sum,x,0.0044,0.0043,3.051
+2,no keys in the sum,i,0.0031,0.0028,0.145
+2,no keys in the sum,g,0.0042,0.0040,3.051
+2,no keys in the sum,r,0.0031,0.0027,0.145
+2,no keys in the sum,b,0.0031,0.0026,0.083
+2,no keys in the sum,o,0.0031,0.0026,0.083
+2,repeated keys,z,0.0215,0.0212,30.277
+2,repeated keys,y,0.0175,0.0174,31.327
+2,repeated keys,x,0.0135,0.0134,30.399
+2,repeated keys,i,0.0257,0.0251,31.205
+2,repeated keys,g,0.0134,0.0133,30.266
+2,repeated keys,r,0.0267,0.0265,31.071
+2,repeated keys,b,0.0123,0.0122,30.046
+2,repeated keys,o,0.0170,0.0166,30.839
+2,carried,z,0.0100,0.0095,16.544
+2,carried,y,0.0100,0.0094,16.546
+2,carried,x,0.0100,0.0100,16.725
+2,carried,i,0.0100,0.0097,16.399
+2,carried,g,0.0231,0.0229,17.202
+2,carried,r,0.0244,0.0239,16.876
+2,carried,b,0.0100,0.0097,16.528
+2,carried,o,0.0227,0.0225,16.861
+2,refuted at once,z,0.0031,0.0029,0.648
+2,refuted at once,y,0.0037,0.0031,0.650
+2,refuted at once,x,0.0032,0.0030,0.829
+2,refuted at once,i,0.0031,0.0028,0.503
+2,refuted at once,g,0.0031,0.0028,0.828
+2,refuted at once,r,0.0031,0.0028,0.503
+2,refuted at once,b,0.0031,0.0027,0.629
+2,refuted at once,o,0.0031,0.0028,0.483
+2,many unused,z,0.0078,0.0077,12.408
+2,many unused,y,0.0198,0.0195,12.414
+2,many unused,x,0.0091,0.0085,15.440
+2,many unused,i,0.0083,0.0081,12.263
+2,many unused,g,0.0133,0.0129,15.918
+2,many unused,r,0.0139,0.0138,12.742
+2,many unused,b,0.0078,0.0074,12.334
+2,many unused,o,0.0135,0.0130,12.668
+2,different keys,z,0.0077,0.0073,12.353
+2,different keys,y,0.0083,0.0082,12.355
+2,different keys,x,0.0077,0.0072,12.534
+2,different keys,i,0.0071,0.0070,12.208
+2,different keys,g,0.0130,0.0128,13.013
+2,different keys,r,0.0135,0.0132,12.687
+2,different keys,b,0.0078,0.0075,12.334
+2,different keys,o,0.0139,0.0136,12.668
+3,different keys,o,0.0141,0.0137,12.668
+3,different keys,b,0.0081,0.0079,12.334
+3,different keys,r,0.0142,0.0140,12.687
+3,different keys,g,0.0135,0.0134,13.013
+3,different keys,i,0.0077,0.0076,12.208
+3,different keys,x,0.0077,0.0076,12.534
+3,different keys,y,0.0083,0.0077,12.355
+3,different keys,z,0.0089,0.0084,12.353
+3,many unused,o,0.0147,0.0140,12.668
+3,many unused,b,0.0083,0.0080,12.334
+3,many unused,r,0.0142,0.0138,12.742
+3,many unused,g,0.0140,0.0140,15.918
+3,many unused,i,0.0090,0.0085,12.263
+3,many unused,x,0.0083,0.0081,15.440
+3,many unused,y,0.0205,0.0202,12.414
+3,many unused,z,0.0083,0.0080,12.408
+3,refuted at once,o,0.0037,0.0031,0.483
+3,refuted at once,b,0.0031,0.0028,0.629
+3,refuted at once,r,0.0031,0.0030,0.503
+3,refuted at once,g,0.0031,0.0029,0.828
+3,refuted at once,i,0.0031,0.0029,0.503
+3,refuted at once,x,0.0037,0.0032,0.829
+3,refuted at once,y,0.0031,0.0031,0.650
+3,refuted at once,z,0.0031,0.0029,0.648
+3,carried,o,0.0239,0.0235,16.861
+3,carried,b,0.0105,0.0100,16.528
+3,carried,r,0.0237,0.0232,16.876
+3,carried,g,0.0232,0.0231,17.202
+3,carried,i,0.0105,0.0100,16.399
+3,carried,x,0.0100,0.0095,16.725
+3,carried,y,0.0100,0.0094,16.546
+3,carried,z,0.0100,0.0099,16.544
+3,repeated keys,o,0.0169,0.0167,30.839
+3,repeated keys,b,0.0129,0.0123,30.046
+3,repeated keys,r,0.0256,0.0254,31.071
+3,repeated keys,g,0.0141,0.0138,30.266
+3,repeated keys,i,0.0251,0.0248,31.205
+3,repeated keys,x,0.0129,0.0128,30.399
+3,repeated keys,y,0.0166,0.0163,31.327
+3,repeated keys,z,0.0215,0.0210,30.277
+3,no keys in the sum,o,0.0032,0.0027,0.083
+3,no keys in the sum,b,0.0031,0.0027,0.083
+3,no keys in the sum,r,0.0031,0.0026,0.145
+3,no keys in the sum,g,0.0042,0.0037,3.051
+3,no keys in the sum,i,0.0031,0.0027,0.145
+3,no keys in the sum,x,0.0037,0.0036,3.051
+3,no keys in the sum,y,0.0134,0.0130,0.182
+3,no keys in the sum,z,0.0031,0.0027,0.145
+3,first key not in the sum,o,0.0281,0.0280,2.426
+3,first key not in the sum,b,0.0254,0.0253,3.220
+3,first key not in the sum,r,0.0284,0.0283,2.471
+3,first key not in the sum,g,0.0269,0.0263,3.387
+3,first key not in the sum,i,0.0227,0.0221,2.804
+3,first key not in the sum,x,0.0221,0.0219,3.720
+3,first key not in the sum,y,0.0227,0.0221,3.263
+3,first key not in the sum,z,0.0220,0.0215,3.261
+3,small,o,0.0032,0.0029,0.184
+3,small,b,0.0032,0.0027,0.188
+3,small,r,0.0031,0.0030,0.186
+3,small,g,0.0031,0.0027,0.190
+3,small,i,0.0031,0.0026,0.188
+3,small,x,0.0031,0.0026,0.192
+3,small,y,0.0031,0.0026,0.190
+3,small,z,0.0031,0.0026,0.190
+4,small,z,0.0026,0.0025,0.190
+4,small,y,0.0026,0.0025,0.190
+4,small,x,0.0031,0.0029,0.192
+4,small,i,0.0025,0.0024,0.188
+4,small,g,0.0031,0.0026,0.190
+4,small,r,0.0031,0.0025,0.186
+4,small,b,0.0031,0.0025,0.188
+4,small,o,0.0031,0.0025,0.184
+4,first key not in the sum,z,0.0213,0.0210,3.261
+4,first key not in the sum,y,0.0221,0.0219,3.263
+4,first key not in the sum,x,0.0215,0.0212,3.720
+4,first key not in the sum,i,0.0221,0.0218,2.804
+4,first key not in the sum,g,0.0255,0.0251,3.387
+4,first key not in the sum,r,0.0263,0.0259,2.471
+4,first key not in the sum,b,0.0222,0.0217,3.220
+4,first key not in the sum,o,0.0261,0.0255,2.426
+4,no keys in the sum,z,0.0039,0.0033,0.145
+4,no keys in the sum,y,0.0135,0.0131,0.182
+4,no keys in the sum,x,0.0042,0.0039,3.051
+4,no keys in the sum,i,0.0031,0.0027,0.145
+4,no keys in the sum,g,0.0044,0.0038,3.051
+4,no keys in the sum,r,0.0031,0.0027,0.145
+4,no keys in the sum,b,0.0025,0.0025,0.083
+4,no keys in the sum,o,0.0026,0.0025,0.083
+4,repeated keys,z,0.0211,0.0206,30.277
+4,repeated keys,y,0.0177,0.0173,31.327
+4,repeated keys,x,0.0128,0.0123,30.399
+4,repeated keys,i,0.0255,0.0250,31.205
+4,repeated keys,g,0.0139,0.0134,30.266
+4,repeated keys,r,0.0252,0.0249,31.071
+4,repeated keys,b,0.0135,0.0130,30.046
+4,repeated keys,o,0.0169,0.0164,30.839
+4,carried,z,0.0101,0.0095,16.544
+4,carried,y,0.0094,0.0090,16.546
+4,carried,x,0.0100,0.0096,16.725
+4,carried,i,0.0094,0.0090,16.399
+4,carried,g,0.0220,0.0218,17.202
+4,carried,r,0.0221,0.0220,16.876
+4,carried,b,0.0089,0.0085,16.528
+4,carried,o,0.0226,0.0224,16.861
+4,refuted at once,z,0.0031,0.0030,0.648
+4,refuted at once,y,0.0037,0.0031,0.650
+4,refuted at once,x,0.0031,0.0029,0.829
+4,refuted at once,i,0.0031,0.0030,0.503
+4,refuted at once,g,0.0031,0.0028,0.828
+4,refuted at once,r,0.0031,0.0029,0.503
+4,refuted at once,b,0.0031,0.0028,0.629
+4,refuted at once,o,0.0031,0.0029,0.483
+4,many unused,z,0.0083,0.0078,12.408
+4,many unused,y,0.0198,0.0197,12.414
+4,many unused,x,0.0090,0.0084,15.440
+4,many unused,i,0.0083,0.0077,12.263
+4,many unused,g,0.0140,0.0139,15.918
+4,many unused,r,0.0141,0.0140,12.742
+4,many unused,b,0.0082,0.0081,12.334
+4,many unused,o,0.0135,0.0132,12.668
+4,different keys,z,0.0083,0.0079,12.353
+4,different keys,y,0.0084,0.0080,12.355
+4,different keys,x,0.0084,0.0080,12.534
+4,different keys,i,0.0083,0.0079,12.208
+4,different keys,g,0.0146,0.0143,13.013
+4,different keys,r,0.0141,0.0141,12.687
+4,different keys,b,0.0083,0.0080,12.334
+4,different keys,o,0.0139,0.0137,12.668
+5,different keys,o,0.0140,0.0139,12.668
+5,different keys,b,0.0088,0.0083,12.334
+5,different keys,r,0.0141,0.0137,12.687
+5,different keys,g,0.0141,0.0136,13.013
+5,different keys,i,0.0090,0.0084,12.208
+5,different keys,x,0.0082,0.0076,12.534
+5,different keys,y,0.0083,0.0081,12.355
+5,different keys,z,0.0083,0.0080,12.353
+5,many unused,o,0.0147,0.0142,12.668
+5,many unused,b,0.0088,0.0083,12.334
+5,many unused,r,0.0146,0.0140,12.742
+5,many unused,g,0.0140,0.0138,15.918
+5,many unused,i,0.0083,0.0082,12.263
+5,many unused,x,0.0089,0.0086,15.440
+5,many unused,y,0.0197,0.0194,12.414
+5,many unused,z,0.0077,0.0073,12.408
+5,refuted at once,o,0.0031,0.0028,0.483
+5,refuted at once,b,0.0031,0.0030,0.629
+5,refuted at once,r,0.0037,0.0030,0.503
+5,refuted at once,g,0.0031,0.0030,0.828
+5,refuted at once,i,0.0031,0.0029,0.503
+5,refuted at once,x,0.0031,0.0029,0.829
+5,refuted at once,y,0.0031,0.0030,0.650
+5,refuted at once,z,0.0031,0.0027,0.648
+5,carried,o,0.0231,0.0226,16.861
+5,carried,b,0.0099,0.0094,16.528
+5,carried,r,0.0225,0.0224,16.876
+5,carried,g,0.0221,0.0220,17.202
+5,carried,i,0.0100,0.0095,16.399
+5,carried,x,0.0094,0.0092,16.725
+5,carried,y,0.0095,0.0089,16.546
+5,carried,z,0.0095,0.0091,16.544
+5,repeated keys,o,0.0165,0.0164,30.839
+5,repeated keys,b,0.0118,0.0117,30.046
+5,repeated keys,r,0.0244,0.0243,31.071
+5,repeated keys,g,0.0141,0.0139,30.266
+5,repeated keys,i,0.0239,0.0237,31.205
+5,repeated keys,x,0.0129,0.0129,30.399
+5,repeated keys,y,0.0157,0.0156,31.327
+5,repeated keys,z,0.0204,0.0200,30.277
+5,no keys in the sum,o,0.0031,0.0027,0.083
+5,no keys in the sum,b,0.0031,0.0026,0.083
+5,no keys in the sum,r,0.0030,0.0026,0.145
+5,no keys in the sum,g,0.0042,0.0036,3.051
+5,no keys in the sum,i,0.0031,0.0026,0.145
+5,no keys in the sum,x,0.0036,0.0034,3.051
+5,no keys in the sum,y,0.0134,0.0129,0.182
+5,no keys in the sum,z,0.0031,0.0026,0.145
+5,first key not in the sum,o,0.0248,0.0247,2.426
+5,first key not in the sum,b,0.0205,0.0202,3.220
+5,first key not in the sum,r,0.0261,0.0258,2.471
+5,first key not in the sum,g,0.0269,0.0265,3.387
+5,first key not in the sum,i,0.0215,0.0214,2.804
+5,first key not in the sum,x,0.0220,0.0218,3.720
+5,first key not in the sum,y,0.0223,0.0221,3.263
+5,first key not in the sum,z,0.0220,0.0215,3.261
+5,small,o,0.0031,0.0029,0.184
+5,small,b,0.0031,0.0027,0.188
+5,small,r,0.0031,0.0027,0.186
+5,small,g,0.0031,0.0026,0.190
+5,small,i,0.0031,0.0027,0.188
+5,small,x,0.0031,0.0027,0.192
+5,small,y,0.0030,0.0026,0.190
+5,small,z,0.0030,0.0025,0.190
+6,small,z,0.0031,0.0026,0.190
+6,small,y,0.0031,0.0026,0.190
+6,small,x,0.0031,0.0028,0.192
+6,small,i,0.0031,0.0027,0.188
+6,small,g,0.0031,0.0026,0.190
+6,small,r,0.0031,0.0026,0.186
+6,small,b,0.0031,0.0026,0.188
+6,small,o,0.0031,0.0028,0.184
+6,first key not in the sum,z,0.0219,0.0213,3.261
+6,first key not in the sum,y,0.0226,0.0225,3.263
+6,first key not in the sum,x,0.0218,0.0217,3.720
+6,first key not in the sum,i,0.0226,0.0225,2.804
+6,first key not in the sum,g,0.0269,0.0268,3.387
+6,first key not in the sum,r,0.0269,0.0268,2.471
+6,first key not in the sum,b,0.0221,0.0218,3.220
+6,first key not in the sum,o,0.0267,0.0263,2.426
+6,no keys in the sum,z,0.0032,0.0030,0.145
+6,no keys in the sum,y,0.0137,0.0134,0.182
+6,no keys in the sum,x,0.0043,0.0041,3.051
+6,no keys in the sum,i,0.0031,0.0026,0.145
+6,no keys in the sum,g,0.0043,0.0041,3.051
+6,no keys in the sum,r,0.0032,0.0028,0.145
+6,no keys in the sum,b,0.0031,0.0025,0.083
+6,no keys in the sum,o,0.0031,0.0026,0.083
+6,repeated keys,z,0.0210,0.0208,30.277
+6,repeated keys,y,0.0164,0.0162,31.327
+6,repeated keys,x,0.0123,0.0121,30.399
+6,repeated keys,i,0.0244,0.0240,31.205
+6,repeated keys,g,0.0135,0.0131,30.266
+6,repeated keys,r,0.0262,0.0261,31.071
+6,repeated keys,b,0.0129,0.0125,30.046
+6,repeated keys,o,0.0215,0.0213,30.839
+6,carried,z,0.0110,0.0108,16.544
+6,carried,y,0.0101,0.0097,16.546
+6,carried,x,0.0101,0.0100,16.725
+6,carried,i,0.0100,0.0096,16.399
+6,carried,g,0.0235,0.0231,17.202
+6,carried,r,0.0250,0.0245,16.876
+6,carried,b,0.0101,0.0100,16.528
+6,carried,o,0.0234,0.0230,16.861
+6,refuted at once,z,0.0033,0.0031,0.648
+6,refuted at once,y,0.0038,0.0033,0.650
+6,refuted at once,x,0.0031,0.0030,0.829
+6,refuted at once,i,0.0031,0.0030,0.503
+6,refuted at once,g,0.0031,0.0029,0.828
+6,refuted at once,r,0.0031,0.0029,0.503
+6,refuted at once,b,0.0031,0.0028,0.629
+6,refuted at once,o,0.0031,0.0029,0.483
+6,many unused,z,0.0077,0.0075,12.408
+6,many unused,y,0.0191,0.0191,12.414
+6,many unused,x,0.0091,0.0085,15.440
+6,many unused,i,0.0085,0.0081,12.263
+6,many unused,g,0.0135,0.0132,15.918
+6,many unused,r,0.0136,0.0130,12.742
+6,many unused,b,0.0077,0.0076,12.334
+6,many unused,o,0.0140,0.0138,12.668
+6,different keys,z,0.0077,0.0075,12.353
+6,different keys,y,0.0084,0.0083,12.355
+6,different keys,x,0.0085,0.0083,12.534
+6,different keys,i,0.0083,0.0081,12.208
+6,different keys,g,0.0140,0.0136,13.013
+6,different keys,r,0.0148,0.0144,12.687
+6,different keys,b,0.0089,0.0086,12.334
+6,different keys,o,0.0145,0.0141,12.668
+7,different keys,o,0.0141,0.0137,12.668
+7,different keys,b,0.0084,0.0080,12.334
+7,different keys,r,0.0143,0.0138,12.687
+7,different keys,g,0.0146,0.0140,13.013
+7,different keys,i,0.0082,0.0079,12.208
+7,different keys,x,0.0077,0.0076,12.534
+7,different keys,y,0.0079,0.0077,12.355
+7,different keys,z,0.0078,0.0075,12.353
+7,many unused,o,0.0135,0.0133,12.668
+7,many unused,b,0.0078,0.0075,12.334
+7,many unused,r,0.0140,0.0137,12.742
+7,many unused,g,0.0140,0.0137,15.918
+7,many unused,i,0.0083,0.0077,12.263
+7,many unused,x,0.0082,0.0077,15.440
+7,many unused,y,0.0209,0.0204,12.414
+7,many unused,z,0.0077,0.0074,12.408
+7,refuted at once,o,0.0032,0.0029,0.483
+7,refuted at once,b,0.0031,0.0028,0.629
+7,refuted at once,r,0.0031,0.0028,0.503
+7,refuted at once,g,0.0031,0.0028,0.828
+7,refuted at once,i,0.0031,0.0027,0.503
+7,refuted at once,x,0.0031,0.0027,0.829
+7,refuted at once,y,0.0031,0.0030,0.650
+7,refuted at once,z,0.0030,0.0027,0.648
+7,carried,o,0.0227,0.0222,16.861
+7,carried,b,0.0095,0.0093,16.528
+7,carried,r,0.0223,0.0222,16.876
+7,carried,g,0.0234,0.0228,17.202
+7,carried,i,0.0100,0.0099,16.399
+7,carried,x,0.0100,0.0098,16.725
+7,carried,y,0.0101,0.0098,16.546
+7,carried,z,0.0096,0.0094,16.544
+7,repeated keys,o,0.0170,0.0169,30.839
+7,repeated keys,b,0.0117,0.0115,30.046
+7,repeated keys,r,0.0251,0.0243,31.071
+7,repeated keys,g,0.0135,0.0134,30.266
+7,repeated keys,i,0.0250,0.0248,31.205
+7,repeated keys,x,0.0124,0.0120,30.399
+7,repeated keys,y,0.0160,0.0155,31.327
+7,repeated keys,z,0.0198,0.0192,30.277
+7,no keys in the sum,o,0.0029,0.0025,0.083
+7,no keys in the sum,b,0.0031,0.0026,0.083
+7,no keys in the sum,r,0.0031,0.0027,0.145
+7,no keys in the sum,g,0.0044,0.0039,3.051
+7,no keys in the sum,i,0.0031,0.0028,0.145
+7,no keys in the sum,x,0.0042,0.0037,3.051
+7,no keys in the sum,y,0.0142,0.0135,0.182
+7,no keys in the sum,z,0.0031,0.0027,0.145
+7,first key not in the sum,o,0.0263,0.0262,2.426
+7,first key not in the sum,b,0.0227,0.0223,3.220
+7,first key not in the sum,r,0.0277,0.0274,2.471
+7,first key not in the sum,g,0.0271,0.0265,3.387
+7,first key not in the sum,i,0.0219,0.0218,2.804
+7,first key not in the sum,x,0.0214,0.0214,3.720
+7,first key not in the sum,y,0.0220,0.0217,3.263
+7,first key not in the sum,z,0.0210,0.0208,3.261
+7,small,o,0.0031,0.0027,0.184
+7,small,b,0.0032,0.0028,0.188
+7,small,r,0.0031,0.0026,0.186
+7,small,g,0.0031,0.0026,0.190
+7,small,i,0.0031,0.0026,0.188
+7,small,x,0.0031,0.0026,0.192
+7,small,y,0.0031,0.0027,0.190
+7,small,z,0.0025,0.0025,0.190

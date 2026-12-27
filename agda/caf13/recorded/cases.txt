@@ -1,0 +1,12 @@
+ok      the small study as it is: exit 0; no kill; 0 repeated
+ok      a client is wrong: exit 1; no kill; 0 repeated
+ok      a client is killed, nobody knows by whom: exit 1; 1 by unknown; 0 repeated
+ok      a file that must be refused is killed: exit 1; 1 by unknown; 0 repeated
+ok      the kernel kills a client for want of memory: exit 1; 1 by memory; 0 repeated
+ok      a killed client isn't repeated if nobody knows why, although calls wait for memory: exit 1; 1 by unknown; 0 repeated
+ok      two large clients at once: the kernel kills one: exit 1; 1 by memory; 0 repeated
+ok      the same, and the killed one is repeated alone: exit 0; 1 by memory; 1 repeated
+ok      the same, and one of them is wrong: exit 1; 1 by memory; 1 repeated
+ok      the job is cancelled: exit -15; 1 by cancelled; 0 repeated
+ok      the job is cancelled while a call waits for memory: it never starts: exit -15; 2 by cancelled; 0 repeated
+11 of 11 as expected
