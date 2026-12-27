@@ -1,0 +1,3 @@
+# Step REP105 (doc/TASK-LEAN-AFTER-1017.md): what no client can tell from a search without fuel, an experiment.
+Cleap/Bridge/REP105Same.lean
+Cleap/Tests/REP105Client.lean

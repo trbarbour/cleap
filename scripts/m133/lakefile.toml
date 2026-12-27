@@ -1,0 +1,16 @@
+# Step M133 (doc/TASK-LEAN-AFTER-1017.md): is a divided row new, asked before its line is made, outside the build. `run.sh` says how to use it.
+name = "M133Measure"
+defaultTargets = ["m133"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m133"
+root = "Measure"

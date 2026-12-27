@@ -20,6 +20,7 @@ Told CA15A.Translate
 Told CA18D.Order
 Told CA18D.Paths
 Told CA18D.Word
+Told CA19A.Compile
 Told CA19B.Told
 Told Kics.Bag
 Told Kics.Base
@@ -47,6 +48,7 @@ Plan CA15A.Translate
 Plan CA18D.Order
 Plan CA18D.Paths
 Plan CA18D.Word
+Plan CA19A.Compile
 Plan CA19B.Plan
 Plan CA19B.Told
 Plan Kics.Bag
@@ -75,6 +77,7 @@ Exact CA15A.Translate
 Exact CA18D.Order
 Exact CA18D.Paths
 Exact CA18D.Word
+Exact CA19A.Compile
 Exact CA19B.Exact
 Exact CA19B.Plan
 Exact CA19B.Told
@@ -104,6 +107,7 @@ Words CA15A.Translate
 Words CA18D.Order
 Words CA18D.Paths
 Words CA18D.Word
+Words CA19A.Compile
 Words CA19B.Exact
 Words CA19B.Plan
 Words CA19B.Told
@@ -135,6 +139,7 @@ Table CA18D.Keyed
 Table CA18D.Order
 Table CA18D.Paths
 Table CA18D.Word
+Table CA19A.Compile
 Table CA19B.Plan
 Table CA19B.Table
 Table CA19B.Told
@@ -165,6 +170,7 @@ Controls CA18D.Keyed
 Controls CA18D.Order
 Controls CA18D.Paths
 Controls CA18D.Word
+Controls CA19A.Compile
 Controls CA19B.Controls
 Controls CA19B.Exact
 Controls CA19B.Plan

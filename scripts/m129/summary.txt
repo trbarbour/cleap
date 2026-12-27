@@ -1,0 +1,139 @@
+Requests: the way, ms, thousand heartbeats, whether the test was replaced, the message
+  qa (0, 7), (0, 7)          today       45       464  false  certified: no result at this input, by the rule guardProjAto
+  qa (0, 7), (0, 7)          steps       49       433  true   certified: no result at this input, by the rule guardProjAto
+  qa (0, 7), (0, 7)          tree        48       441  true   certified: no result at this input, by the rule guardProjAto
+  qa (2, 7), (2, 8)          today       56       526  false  unanswered: no rule of the table applies (the checker is exa
+  qa (2, 7), (2, 8)          steps       55       520  true   unanswered: no rule of the table applies (the checker is exa
+  qa (2, 7), (2, 8)          tree        57       528  true   unanswered: no rule of the table applies (the checker is exa
+  qa (⊥, 7), (0, 7)          today       20       200  false  unattainable: no valuation of the domain has this input
+  qa (⊥, 7), (0, 7)          steps       20       199  false  unattainable: no valuation of the domain has this input
+  qa (⊥, 7), (0, 7)          tree        20       198  false  unattainable: no valuation of the domain has this input
+  qt6 (0, 7), (0, 7)         today       53       490  false  unanswered: no certificate found (the checker returned nothi
+  qt6 (0, 7), (0, 7)         steps       55       484  true   unanswered: no certificate found (the checker returned nothi
+  qt6 (0, 7), (0, 7)         tree        54       493  true   unanswered: no certificate found (the checker returned nothi
+  qt6 (2, 7), (2, 8)         today       64       535  false  unanswered: no certificate found (the checker returned nothi
+  qt6 (2, 7), (2, 8)         steps       62       534  true   unanswered: no certificate found (the checker returned nothi
+  qt6 (2, 7), (2, 8)         tree        62       543  true   unanswered: no certificate found (the checker returned nothi
+  qt7 (2, 7), (2, 8)         today       56       498  false  unanswered: no rule of the table applies (the checker is exa
+  qt7 (2, 7), (2, 8)         steps       55       493  true   unanswered: no rule of the table applies (the checker is exa
+  qt7 (2, 7), (2, 8)         tree        55       502  true   unanswered: no rule of the table applies (the checker is exa
+  qa (0, 10^30), any         today     1471     23987  false  FAILED maximum recursion depth has been reached
+  qa (0, 10^30), any         steps       62       513  true   certified: no result at this input, by the rule guardProjAto
+  qa (0, 10^30), any         tree        56       520  true   certified: no result at this input, by the rule guardProjAto
+  qa (2, 10^30), any         today     1581     23986  false  FAILED maximum recursion depth has been reached
+  qa (2, 10^30), any         steps       78       594  true   unanswered: no rule of scope "no result" in the table applie
+  qa (2, 10^30), any         tree        75       601  true   unanswered: no rule of scope "no result" in the table applie
+  qa (0, 3000), any          today      596      6876  false  certified: no result at this input, by the rule guardProjAto
+  qa (0, 3000), any          steps       66       490  true   certified: no result at this input, by the rule guardProjAto
+  qa (0, 3000), any          tree        67       498  true   certified: no result at this input, by the rule guardProjAto
+  qa (0, 10^30 below), any   today     1619     23985  false  FAILED maximum recursion depth has been reached
+  qa (0, 10^30 below), any   steps     1604     23985  false  FAILED maximum recursion depth has been reached
+  qa (0, 10^30 below), any   tree      1451     23985  false  FAILED maximum recursion depth has been reached
+The equation with the settled answer: finding it (ms), its size as a tree and with equal parts once, the kernel (ms, thousand heartbeats)
+  qa (0, 7), (0, 7)          today  none
+  qa (0, 7), (0, 7)          steps    1.5    751   215   1.0     5.5
+  qa (0, 7), (0, 7)          tree     1.7    711   205   1.2     8.0
+  qa (2, 7), (2, 8)          today  none
+  qa (2, 7), (2, 8)          steps    1.6    751   219   0.7     5.5
+  qa (2, 7), (2, 8)          tree     1.3    711   209   1.0     8.0
+  qa (⊥, 7), (0, 7)          today  none
+  qa (⊥, 7), (0, 7)          steps  none
+  qa (⊥, 7), (0, 7)          tree   none
+  qt6 (0, 7), (0, 7)         today  none
+  qt6 (0, 7), (0, 7)         steps    1.0    751   215   0.7     5.5
+  qt6 (0, 7), (0, 7)         tree     1.3    711   205   1.0     8.0
+  qt6 (2, 7), (2, 8)         today  none
+  qt6 (2, 7), (2, 8)         steps    1.1   2683   254   1.8    14.7
+  qt6 (2, 7), (2, 8)         tree     1.4   2643   252   2.1    17.2
+  qt7 (2, 7), (2, 8)         today  none
+  qt7 (2, 7), (2, 8)         steps    1.0    751   219   0.7     5.5
+  qt7 (2, 7), (2, 8)         tree     1.3    711   209   1.0     8.0
+  qa (0, 10^30), any         today  none
+  qa (0, 10^30), any         steps    1.0   2279   242   0.9     6.3
+  qa (0, 10^30), any         tree     1.3   2179   240   1.2     8.9
+  qa (2, 10^30), any         today  none
+  qa (2, 10^30), any         steps    1.1   2279   246   0.9     6.3
+  qa (2, 10^30), any         tree     1.4   2179   244   1.1     8.9
+  qa (0, 3000), any          today  none
+  qa (0, 3000), any          steps    1.0   1769   223   0.8     6.0
+  qa (0, 3000), any          tree     1.3   1729   221   1.1     8.6
+  qa (0, 10^30 below), any   today  none
+  qa (0, 10^30 below), any   steps  none
+  qa (0, 10^30 below), any   tree   none
+Shapes: finding the proof (ms), its size as a tree and with equal parts once, the kernel (ms, thousand heartbeats)
+  numbers    2 M103     0.21        63    38   0.18     0.6
+  numbers    2 steps    0.29        95    46   0.15     0.6
+  numbers    2 tree     0.18        65    37   0.69     3.2
+  numbers    2 test     0.00         0     0   1.21     6.5
+  numbers    8 M103     0.47  1.21e+03   122   0.28     1.7
+  numbers    8 steps    0.62  1.34e+03   148   0.34     2.0
+  numbers    8 tree     0.39       383    97   1.76     9.6
+  numbers    8 test     0.00         0     0   2.89    18.4
+  numbers   32 M103     1.57  4.32e+04   458   1.21    11.7
+  numbers   32 steps    2.24  4.37e+04   556   1.30    13.0
+  numbers   32 tree     1.20  3.82e+03   337   5.44    35.8
+  numbers   32 test     0.00         0     0   9.82    85.4
+  numbers   64 M103     3.47  3.04e+05   906   2.91    38.4
+  numbers   64 steps    4.88  3.05e+05  1100   3.45    41.1
+  numbers   64 tree     2.43  1.38e+04   657  10.07    72.6
+  numbers   64 test     0.00         0     0  21.69   222.3
+  comb       2 M103   none
+  comb       2 steps    0.42       189    64   0.23     0.8
+  comb       2 tree     0.26        89    51   0.93     4.1
+  comb       2 test     0.00         0     0   1.48     8.3
+  comb       8 M103   none
+  comb       8 steps    0.59   1.5e+03   172   0.39     2.1
+  comb       8 tree     0.47       353   117   1.62    10.0
+  comb       8 test     0.00         0     0   2.93    20.5
+  comb      32 M103   none
+  comb      32 steps    1.83  3.48e+04   604   1.27    10.7
+  comb      32 tree     1.05  2.85e+03   381   4.74    34.0
+  comb      32 test     0.00         0     0   9.41    88.2
+  comb      64 M103   none
+  comb      64 steps    3.17  2.23e+05  1180   3.11    31.2
+  comb      64 tree     2.14  9.76e+03   733   8.36    66.9
+  comb      64 test     0.00         0     0  21.12   226.1
+  twice      2 M103   none
+  twice      2 steps    0.35       279    52   0.21     0.7
+  twice      2 tree     0.20       119    41   0.86     4.3
+  twice      2 test     0.00         0     0   1.29     6.6
+  twice      8 M103   none
+  twice      8 steps    0.65  7.27e+04   124   0.36     1.8
+  twice      8 tree     0.37  1.28e+04    77   1.72    11.3
+  twice      8 test     0.00         0     0   2.06    14.1
+  twice     32 M103   none
+  twice     32 steps    1.66  1.11e+13   412   1.21     9.9
+  twice     32 tree     1.05  6.27e+11   221   5.21    40.0
+  twice     32 test     0.00         0     0   5.57    64.2
+  twice     64 M103   none
+  twice     64 steps    2.55  1.71e+23   796   3.26    29.6
+  twice     64 tree     1.77  5.05e+21   413   9.20    80.1
+  twice     64 test     0.00         0     0  12.90   182.2
+  named      2 M103   none
+  named      2 steps    0.52       279    52   0.46     2.0
+  named      2 tree     0.38       119    41   1.12     5.7
+  named      2 test     0.00         0     0   1.26     6.9
+  named      8 M103   none
+  named      8 steps    0.92  7.27e+04   124   0.97     5.9
+  named      8 tree     0.60  1.28e+04    77   2.60    16.4
+  named      8 test     0.00         0     0   2.12    14.9
+  named     32 M103   none
+  named     32 steps    2.47  1.11e+13   412   2.78    21.4
+  named     32 tree     1.65  6.27e+11   221   7.85    59.3
+  named     32 test     0.00         0     0   6.00    67.4
+  named     64 M103   none
+  named     64 steps    4.54  1.71e+23   796   5.27    42.0
+  named     64 tree     3.51  5.05e+21   413  14.12   116.5
+  named     64 test     0.00         0     0  13.48   188.4
+  huge       2 M103   none
+  huge       2 steps    0.35       189    64   0.23     0.8
+  huge       2 tree     0.20        89    51   0.95     4.1
+  huge       8 M103   none
+  huge       8 steps    0.60   1.5e+03   172   0.38     2.1
+  huge       8 tree     0.45       353   117   1.70    10.0
+  huge      32 M103   none
+  huge      32 steps    1.71  3.48e+04   604   1.33    10.7
+  huge      32 tree     1.25  2.85e+03   381   4.36    34.0
+  huge      64 M103   none
+  huge      64 steps    3.21  2.23e+05  1180   3.32    31.2
+  huge      64 tree     2.10  9.76e+03   733   8.38    66.9

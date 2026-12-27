@@ -1,0 +1,21 @@
+live MB, the most that a collection found
+2 and 3 | session, 10 grants | 0.04
+2 and 3 | the same, second coin first | 0.04
+2 and 3 | all rows again, 10 grants | 0.04
+2 and 3 | numbers only, 1,000 grants | 0.04
+2 and 3 | the same, line prepared again | 0.04
+1 and 1 | session, 10 grants | 0.04
+1 and 1 | the same, second coin first | 0.04
+1 and 1 | all rows again, 10 grants | 0.04
+1 and 1 | numbers only, 1,000 grants | 0.04
+1 and 1 | the same, line prepared again | 0.04
+1,000 and 1,001 | session, 10 grants | 0.04
+1,000 and 1,001 | the same, second coin first | 0.04
+1,000 and 1,001 | all rows again, 10 grants | 0.04
+1,000 and 1,001 | numbers only, 1,000 grants | 0.07
+1,000 and 1,001 | the same, line prepared again | 0.07
+short | session | 0.05
+short | all rows again | 0.05
+short | generated search | 0.24
+short | session, second coin first | 0.05
+short | generated, second coin first | 0.25

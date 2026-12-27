@@ -1,0 +1,611 @@
+=== old requests
+
+== old-small: 6000 requests, 2946 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 2p
+    scan     answers 5541; recovered 2; against divided +0e 2p -0e 14p; against scan +0e 0p -0e 0p; steps 20695, divisors 10672; µs 143143
+    divided  answers 5553; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 14p -0e 2p; steps 19626, divisors 14468; µs 198147
+    shared   answers 5554; recovered 1; against divided +0e 1p -0e 0p; against scan +0e 14p -0e 1p; steps 20159, divisors 14505; µs 167090; second searches 113 with 1 answers, their steps 533, divisors 37
+    quarter  answers 5551; recovered 1; against divided +0e 1p -0e 3p; against scan +0e 13p -0e 3p; steps 20567, divisors 14291; µs 164246; second searches 116 with 1 answers, their steps 949, divisors 243
+    half     answers 5537; recovered 2; against divided +0e 2p -0e 18p; against scan +0e 11p -0e 15p; steps 20747, divisors 13903; µs 162745; second searches 134 with 5 answers, their steps 1156, divisors 665
+    extra    answers 5555; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 14p -0e 0p; steps 20663, divisors 15577; µs 167545; second searches 113 with 2 answers, their steps 1037, divisors 1109; against divided2 +0e 4p -0e 27p, against scan2 +0e 5p -0e 27p
+    scan2    answers 5577; recovered 2; against divided +0e 29p -0e 5p; against scan +0e 38p -0e 2p; steps 21146, divisors 17949; µs 150320
+    divided2 answers 5578; recovered 0; against divided +0e 27p -0e 2p; against scan +0e 41p -0e 4p; steps 20049, divisors 20857; µs 211041
+  1000 steps, 100 divisors
+    lost by dividing: 0e 2p
+    scan     answers 5578; recovered 2; against divided +0e 2p -0e 2p; against scan +0e 0p -0e 0p; steps 21524, divisors 21036; µs 211036
+    divided  answers 5578; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 2p -0e 2p; steps 20389, divisors 23693; µs 271353
+    shared   answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 245596; second searches 106 with 2 answers, their steps 1114, divisors 2296
+    quarter  answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 244088; second searches 106 with 2 answers, their steps 1114, divisors 2296
+    half     answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 238498; second searches 106 with 2 answers, their steps 1114, divisors 2296
+    extra    answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 237721; second searches 106 with 2 answers, their steps 1114, divisors 2296; against divided2 +0e 2p -0e 0p, against scan2 +0e 2p -0e 0p
+    scan2    answers 5578; recovered 2; against divided +0e 2p -0e 2p; against scan +0e 0p -0e 0p; steps 21524, divisors 21036; µs 184729
+    divided2 answers 5578; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 2p -0e 2p; steps 20389, divisors 23693; µs 250406
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 2p
+    scan     answers 5578; recovered 2; against divided +0e 2p -0e 2p; against scan +0e 0p -0e 0p; steps 21524, divisors 21036; µs 243144
+    divided  answers 5578; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 2p -0e 2p; steps 20389, divisors 23693; µs 309000
+    shared   answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 282529; second searches 106 with 2 answers, their steps 1114, divisors 2296
+    quarter  answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 278676; second searches 106 with 2 answers, their steps 1114, divisors 2296
+    half     answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 275320; second searches 106 with 2 answers, their steps 1114, divisors 2296
+    extra    answers 5580; recovered 2; against divided +0e 2p -0e 0p; against scan +0e 2p -0e 0p; steps 21503, divisors 25989; µs 275930; second searches 106 with 2 answers, their steps 1114, divisors 2296; against divided2 +0e 2p -0e 0p, against scan2 +0e 2p -0e 0p
+    scan2    answers 5578; recovered 2; against divided +0e 2p -0e 2p; against scan +0e 0p -0e 0p; steps 21524, divisors 21036; µs 210859
+    divided2 answers 5578; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 2p -0e 2p; steps 20389, divisors 23693; µs 289495
+  12 steps, 1000 divisors
+    lost by dividing: 0e 3p
+    scan     answers 5393; recovered 3; against divided +0e 3p -8e 10p; against scan +0e 0p -0e 0p; steps 18121, divisors 19167; µs 140537
+    divided  answers 5408; recovered 0; against divided +0e 0p -0e 0p; against scan +8e 10p -0e 3p; steps 17070, divisors 21917; µs 192013
+    shared   answers 5409; recovered 1; against divided +0e 1p -0e 0p; against scan +8e 10p -0e 2p; steps 17361, divisors 22734; µs 163581; second searches 142 with 1 answers, their steps 291, divisors 817
+    quarter  answers 5385; recovered 1; against divided +0e 1p -9e 15p; against scan +8e 9p -9e 16p; steps 17389, divisors 22528; µs 158349; second searches 166 with 1 answers, their steps 600, divisors 957
+    half     answers 5335; recovered 1; against divided +0e 1p -26e 48p; against scan +8e 6p -26e 46p; steps 17595, divisors 23380; µs 158781; second searches 216 with 1 answers, their steps 1275, divisors 2547
+    extra    answers 5411; recovered 3; against divided +0e 3p -0e 0p; against scan +8e 10p -0e 0p; steps 18461, divisors 24719; µs 166752; second searches 142 with 3 answers, their steps 1391, divisors 2802; against divided2 +0e 2p -52e 76p, against scan2 +0e 3p -52e 76p
+    scan2    answers 5536; recovered 3; against divided +52e 79p -0e 3p; against scan +60e 83p -0e 0p; steps 20294, divisors 20930; µs 139116
+    divided2 answers 5537; recovered 1; against divided +52e 77p -0e 0p; against scan +60e 86p -0e 2p; steps 19167, divisors 23587; µs 197837
+
+== old-modest: 4000 requests, 4000 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 7p
+    scan     answers 3339; recovered 7; against divided +0e 7p -32e 305p; against scan +0e 0p -0e 0p; steps 18321, divisors 10840; µs 127888
+    divided  answers 3669; recovered 0; against divided +0e 0p -0e 0p; against scan +32e 305p -0e 7p; steps 12450, divisors 23545; µs 148204
+    shared   answers 3669; recovered 0; against divided +0e 0p -0e 0p; against scan +32e 305p -0e 7p; steps 14716, divisors 23550; µs 151935; second searches 331 with 0 answers, their steps 2266, divisors 5
+    quarter  answers 3652; recovered 2; against divided +0e 2p -1e 18p; against scan +31e 289p -0e 7p; steps 16247, divisors 23065; µs 149365; second searches 350 with 2 answers, their steps 3853, divisors 701
+    half     answers 3545; recovered 5; against divided +0e 5p -17e 112p; against scan +18e 204p -3e 13p; steps 19625, divisors 14053; µs 142604; second searches 462 with 7 answers, their steps 5923, divisors 2310
+    extra    answers 3676; recovered 7; against divided +0e 7p -0e 0p; against scan +32e 305p -0e 0p; steps 16353, divisors 26855; µs 162672; second searches 331 with 7 answers, their steps 3903, divisors 3310; against divided2 +0e 6p -5e 53p, against scan2 +26e 262p -0e 4p
+    scan2    answers 3392; recovered 7; against divided +0e 11p -26e 262p; against scan +6e 49p -0e 2p; steps 18331, divisors 21679; µs 148766
+    divided2 answers 3728; recovered 1; against divided +5e 54p -0e 0p; against scan +37e 358p -0e 6p; steps 12572, divisors 28578; µs 150360
+  1000 steps, 100 divisors
+    lost by dividing: 0e 21p
+    scan     answers 3677; recovered 21; against divided +0e 21p -6e 73p; against scan +0e 0p -0e 0p; steps 18871, divisors 101521; µs 494355
+    divided  answers 3735; recovered 0; against divided +0e 0p -0e 0p; against scan +6e 73p -0e 21p; steps 12982, divisors 31648; µs 186214
+    shared   answers 3753; recovered 15; against divided +0e 18p -0e 0p; against scan +6e 76p -0e 6p; steps 16719, divisors 50903; µs 275527; second searches 265 with 18 answers, their steps 3737, divisors 19255
+    quarter  answers 3753; recovered 15; against divided +0e 18p -0e 0p; against scan +6e 76p -0e 6p; steps 16719, divisors 50903; µs 274196; second searches 265 with 18 answers, their steps 3737, divisors 19255
+    half     answers 3753; recovered 15; against divided +0e 18p -0e 0p; against scan +6e 76p -0e 6p; steps 16719, divisors 50897; µs 269652; second searches 265 with 18 answers, their steps 3737, divisors 19255
+    extra    answers 3756; recovered 21; against divided +0e 21p -0e 0p; against scan +6e 73p -0e 0p; steps 16840, divisors 57843; µs 303410; second searches 265 with 21 answers, their steps 3858, divisors 26195; against divided2 +0e 21p -0e 0p, against scan2 +14e 35p -0e 2p
+    scan2    answers 3709; recovered 17; against divided +0e 19p -14e 31p; against scan +4e 51p -12e 11p; steps 18410, divisors 154986; µs 712942
+    divided2 answers 3735; recovered 0; against divided +0e 0p -0e 0p; against scan +6e 73p -0e 21p; steps 12982, divisors 31648; µs 169696
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 19p
+    scan     answers 3709; recovered 19; against divided +0e 19p -15e 30p; against scan +0e 0p -0e 0p; steps 18761, divisors 201490; µs 1006759
+    divided  answers 3735; recovered 0; against divided +0e 0p -0e 0p; against scan +15e 30p -0e 19p; steps 12982, divisors 31648; µs 192116
+    shared   answers 3754; recovered 19; against divided +0e 19p -0e 0p; against scan +15e 30p -0e 0p; steps 17482, divisors 114573; µs 610160; second searches 265 with 19 answers, their steps 4500, divisors 82925
+    quarter  answers 3754; recovered 19; against divided +0e 19p -0e 0p; against scan +15e 30p -0e 0p; steps 17482, divisors 114573; µs 603693; second searches 265 with 19 answers, their steps 4500, divisors 82925
+    half     answers 3754; recovered 19; against divided +0e 19p -0e 0p; against scan +15e 30p -0e 0p; steps 17482, divisors 114573; µs 601600; second searches 265 with 19 answers, their steps 4500, divisors 82925
+    extra    answers 3754; recovered 19; against divided +0e 19p -0e 0p; against scan +15e 30p -0e 0p; steps 17482, divisors 114573; µs 598367; second searches 265 with 19 answers, their steps 4500, divisors 82925; against divided2 +0e 19p -0e 0p, against scan2 +15e 30p -0e 0p
+    scan2    answers 3709; recovered 19; against divided +0e 19p -15e 30p; against scan +0e 0p -0e 0p; steps 18761, divisors 201490; µs 982913
+    divided2 answers 3735; recovered 0; against divided +0e 0p -0e 0p; against scan +15e 30p -0e 19p; steps 12982, divisors 31648; µs 174844
+  12 steps, 1000 divisors
+    lost by dividing: 2e 11p
+    scan     answers 3421; recovered 13; against divided +2e 11p -40e 178p; against scan +0e 0p -0e 0p; steps 14909, divisors 158865; µs 992001
+    divided  answers 3626; recovered 0; against divided +0e 0p -0e 0p; against scan +40e 178p -2e 11p; steps 10986, divisors 30521; µs 223230
+    shared   answers 3627; recovered 1; against divided +0e 1p -0e 0p; against scan +40e 178p -2e 10p; steps 11620, divisors 48693; µs 314074; second searches 374 with 1 answers, their steps 634, divisors 18172
+    quarter  answers 3551; recovered 1; against divided +0e 1p -17e 59p; against scan +30e 135p -9e 26p; steps 11695, divisors 50811; µs 324334; second searches 450 with 1 answers, their steps 1601, divisors 21316
+    half     answers 3430; recovered 1; against divided +0e 1p -57e 140p; against scan +26e 89p -45e 61p; steps 12218, divisors 81116; µs 486851; second searches 574 with 4 answers, their steps 3465, divisors 53933
+    extra    answers 3639; recovered 13; against divided +2e 11p -0e 0p; against scan +40e 178p -0e 0p; steps 15194, divisors 99838; µs 663063; second searches 374 with 13 answers, their steps 4208, divisors 69317; against divided2 +0e 11p -30e 57p, against scan2 +2e 27p -22e 44p
+    scan2    answers 3676; recovered 13; against divided +24e 55p -2e 27p; against scan +60e 195p -0e 0p; steps 17836, divisors 196178; µs 1285945
+    divided2 answers 3715; recovered 2; against divided +32e 57p -0e 0p; against scan +70e 235p -0e 11p; steps 12340, divisors 31581; µs 225893
+
+== old-factor: 3000 requests, 3000 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 2p
+    scan     answers 2334; recovered 2; against divided +0e 2p -53e 374p; against scan +0e 0p -0e 0p; steps 15681, divisors 9020; µs 240172
+    divided  answers 2759; recovered 0; against divided +0e 0p -0e 0p; against scan +53e 374p -0e 2p; steps 9759, divisors 18694; µs 122623
+    shared   answers 2759; recovered 0; against divided +0e 0p -0e 0p; against scan +53e 374p -0e 2p; steps 11383, divisors 18697; µs 133174; second searches 241 with 0 answers, their steps 1624, divisors 3
+    quarter  answers 2746; recovered 1; against divided +0e 2p -0e 15p; against scan +53e 360p -0e 1p; steps 12407, divisors 18309; µs 137075; second searches 255 with 1 answers, their steps 2705, divisors 511
+    half     answers 2611; recovered 2; against divided +0e 2p -26e 124p; against scan +27e 251p -0e 1p; steps 16207, divisors 10078; µs 216380; second searches 391 with 2 answers, their steps 5083, divisors 1955
+    extra    answers 2761; recovered 2; against divided +0e 2p -0e 0p; against scan +53e 374p -0e 0p; steps 12575, divisors 21104; µs 164098; second searches 241 with 2 answers, their steps 2816, divisors 2410; against divided2 +0e 4p -4e 37p, against scan2 +51e 370p -0e 0p
+    scan2    answers 2340; recovered 2; against divided +0e 2p -51e 370p; against scan +2e 4p -0e 0p; steps 16252, divisors 18040; µs 326792
+    divided2 answers 2798; recovered 1; against divided +4e 38p -0e 3p; against scan +57e 408p -0e 1p; steps 9910, divisors 22495; µs 123587
+  1000 steps, 100 divisors
+    lost by dividing: 0e 2p
+    scan     answers 2328; recovered 2; against divided +0e 2p -74e 403p; against scan +0e 0p -0e 0p; steps 15936, divisors 90200; µs 817032
+    divided  answers 2803; recovered 0; against divided +0e 0p -0e 0p; against scan +74e 403p -0e 2p; steps 10176, divisors 25101; µs 145446
+    shared   answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +74e 403p -0e 0p; steps 12694, divisors 39337; µs 298724; second searches 197 with 2 answers, their steps 2518, divisors 14236
+    quarter  answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +74e 403p -0e 0p; steps 12694, divisors 39337; µs 292734; second searches 197 with 2 answers, their steps 2518, divisors 14236
+    half     answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +74e 403p -0e 0p; steps 12694, divisors 39331; µs 292616; second searches 197 with 2 answers, their steps 2518, divisors 14236
+    extra    answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +74e 403p -0e 0p; steps 12731, divisors 44801; µs 326940; second searches 197 with 2 answers, their steps 2555, divisors 19700; against divided2 +0e 2p -0e 0p, against scan2 +72e 398p -0e 0p
+    scan2    answers 2335; recovered 1; against divided +0e 1p -72e 397p; against scan +2e 10p -0e 5p; steps 15489, divisors 180400; µs 1301274
+    divided2 answers 2803; recovered 0; against divided +0e 0p -0e 0p; against scan +74e 403p -0e 2p; steps 10176, divisors 25101; µs 132122
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 2p
+    scan     answers 2348; recovered 2; against divided +0e 2p -76e 381p; against scan +0e 0p -0e 0p; steps 14906, divisors 901050; µs 7462091
+    divided  answers 2803; recovered 0; against divided +0e 0p -0e 0p; against scan +76e 381p -0e 2p; steps 10176, divisors 25101; µs 195339
+    shared   answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +76e 381p -0e 0p; steps 12668, divisors 216637; µs 1932889; second searches 197 with 2 answers, their steps 2492, divisors 191536
+    quarter  answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +76e 381p -0e 0p; steps 12668, divisors 216637; µs 1930474; second searches 197 with 2 answers, their steps 2492, divisors 191536
+    half     answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +76e 381p -0e 0p; steps 12668, divisors 216637; µs 1934607; second searches 197 with 2 answers, their steps 2492, divisors 191536
+    extra    answers 2805; recovered 2; against divided +0e 2p -0e 0p; against scan +76e 381p -0e 0p; steps 12668, divisors 222101; µs 1991007; second searches 197 with 2 answers, their steps 2492, divisors 197000; against divided2 +0e 2p -0e 0p, against scan2 +76e 383p -0e 0p
+    scan2    answers 2346; recovered 1; against divided +0e 1p -76e 382p; against scan +0e 0p -0e 2p; steps 14906, divisors 1791963; µs 14486282
+    divided2 answers 2803; recovered 0; against divided +0e 0p -0e 0p; against scan +76e 381p -0e 2p; steps 10176, divisors 25101; µs 182662
+  12 steps, 1000 divisors
+    lost by dividing: 2e 2p
+    scan     answers 2272; recovered 4; against divided +2e 2p -62e 381p; against scan +0e 0p -0e 0p; steps 11884, divisors 890050; µs 6587758
+    divided  answers 2711; recovered 0; against divided +0e 0p -0e 0p; against scan +62e 381p -2e 2p; steps 8393, divisors 24333; µs 157956
+    shared   answers 2712; recovered 1; against divided +0e 1p -0e 0p; against scan +62e 381p -2e 1p; steps 8862, divisors 107198; µs 746638; second searches 289 with 1 answers, their steps 469, divisors 82865
+    quarter  answers 2663; recovered 1; against divided +0e 1p -16e 33p; against scan +54e 350p -10e 3p; steps 8914, divisors 127774; µs 910580; second searches 338 with 1 answers, their steps 1183, divisors 104388
+    half     answers 2579; recovered 1; against divided +0e 1p -51e 82p; against scan +48e 303p -39e 5p; steps 9253, divisors 281947; µs 2113621; second searches 424 with 3 answers, their steps 2527, divisors 260411
+    extra    answers 2715; recovered 4; against divided +2e 2p -0e 0p; against scan +62e 381p -0e 0p; steps 11417, divisors 306333; µs 2398183; second searches 289 with 4 answers, their steps 3024, divisors 282000; against divided2 +0e 1p -26e 46p, against scan2 +47e 344p -6e 4p
+    scan2    answers 2334; recovered 3; against divided +8e 5p -47e 343p; against scan +21e 42p -0e 1p; steps 14389, divisors 1791259; µs 13259211
+    divided2 answers 2786; recovered 3; against divided +28e 47p -0e 0p; against scan +88e 427p -0e 1p; steps 9400, divisors 25010; µs 156491
+
+== old-large: 3000 requests, 0 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2323; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17180, divisors 8600; µs 278809
+    divided  answers 2323; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17180, divisors 8600; µs 293034
+    shared   answers 2323; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17180, divisors 8600; µs 267030; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2323; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17180, divisors 8600; µs 259584; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2323; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17180, divisors 8600; µs 258428; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2323; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17180, divisors 8600; µs 259226; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -6e 4p, against scan2 +0e 0p -6e 4p
+    scan2    answers 2333; recovered 0; against divided +6e 4p -0e 0p; against scan +6e 4p -0e 0p; steps 17700, divisors 17200; µs 371232
+    divided2 answers 2333; recovered 0; against divided +6e 4p -0e 0p; against scan +6e 4p -0e 0p; steps 17700, divisors 17200; µs 402726
+  1000 steps, 100 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2346; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 16635, divisors 86000; µs 1375370
+    divided  answers 2346; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 16635, divisors 86000; µs 1396719
+    shared   answers 2346; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 16635, divisors 86000; µs 1355032; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2346; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 16635, divisors 86000; µs 1350996; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2346; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 16635, divisors 86000; µs 1350231; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2346; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 16635, divisors 86000; µs 1348984; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +3e 2p -1e 2p, against scan2 +3e 2p -1e 2p
+    scan2    answers 2344; recovered 0; against divided +1e 2p -3e 2p; against scan +1e 2p -3e 2p; steps 16253, divisors 172000; µs 2075989
+    divided2 answers 2344; recovered 0; against divided +1e 2p -3e 2p; against scan +1e 2p -3e 2p; steps 16253, divisors 172000; µs 2124630
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14859, divisors 858288; µs 7601142
+    divided  answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14859, divisors 858288; µs 7610359
+    shared   answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14859, divisors 858288; µs 7559313; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14859, divisors 858288; µs 7583346; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14859, divisors 858288; µs 7561854; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14859, divisors 858288; µs 7558643; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -0e 0p, against scan2 +0e 0p -0e 0p
+    scan2    answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14860, divisors 1645416; µs 14235098
+    divided2 answers 2332; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14860, divisors 1645416; µs 14303733
+  12 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2271; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12018, divisors 842591; µs 6574827
+    divided  answers 2271; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12018, divisors 842591; µs 6587552
+    shared   answers 2271; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12018, divisors 842591; µs 6555933; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2271; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12018, divisors 842591; µs 6554754; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2271; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12018, divisors 842591; µs 6570349; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2271; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12018, divisors 842591; µs 6558938; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -35e 14p, against scan2 +0e 0p -35e 14p
+    scan2    answers 2320; recovered 0; against divided +35e 14p -0e 0p; against scan +35e 14p -0e 0p; steps 14514, divisors 1630404; µs 12821756
+    divided2 answers 2320; recovered 0; against divided +35e 14p -0e 0p; against scan +35e 14p -0e 0p; steps 14514, divisors 1630404; µs 12878212
+
+== old-mixed: 3000 requests, 3000 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2534; recovered 0; against divided +0e 0p -33e 201p; against scan +0e 0p -0e 0p; steps 16004, divisors 7240; µs 301855
+    divided  answers 2768; recovered 0; against divided +0e 0p -0e 0p; against scan +33e 201p -0e 0p; steps 11001, divisors 18610; µs 141588
+    shared   answers 2769; recovered 0; against divided +0e 1p -0e 0p; against scan +33e 202p -0e 0p; steps 13498, divisors 18610; µs 173344; second searches 232 with 1 answers, their steps 2497, divisors 0
+    quarter  answers 2760; recovered 0; against divided +0e 0p -1e 7p; against scan +32e 194p -0e 0p; steps 14454, divisors 18190; µs 184979; second searches 240 with 0 answers, their steps 3471, divisors 480
+    half     answers 2693; recovered 0; against divided +0e 0p -15e 60p; against scan +18e 142p -0e 1p; steps 17456, divisors 9649; µs 265473; second searches 308 with 1 answers, their steps 5019, divisors 1540
+    extra    answers 2768; recovered 0; against divided +0e 0p -0e 0p; against scan +33e 201p -0e 0p; steps 14505, divisors 20930; µs 210867; second searches 232 with 0 answers, their steps 3504, divisors 2320; against divided2 +0e 1p -0e 10p, against scan2 +33e 198p -0e 0p
+    scan2    answers 2537; recovered 0; against divided +0e 0p -33e 198p; against scan +0e 4p -0e 1p; steps 16368, divisors 14480; µs 388943
+    divided2 answers 2777; recovered 0; against divided +0e 10p -0e 1p; against scan +33e 211p -0e 1p; steps 11122, divisors 23110; µs 151979
+  1000 steps, 100 divisors
+    lost by dividing: 1e 2p
+    scan     answers 2490; recovered 3; against divided +1e 2p -52e 213p; against scan +0e 0p -0e 0p; steps 14875, divisors 72400; µs 894936
+    divided  answers 2752; recovered 0; against divided +0e 0p -0e 0p; against scan +52e 213p -1e 2p; steps 10458, divisors 59087; µs 390548
+    shared   answers 2763; recovered 1; against divided +6e 5p -0e 0p; against scan +58e 217p -1e 1p; steps 13861, divisors 59087; µs 453645; second searches 248 with 11 answers, their steps 3403, divisors 0
+    quarter  answers 2765; recovered 1; against divided +6e 7p -0e 0p; against scan +58e 219p -1e 1p; steps 15043, divisors 54010; µs 511997; second searches 246 with 11 answers, their steps 4539, divisors 6150
+    half     answers 2781; recovered 3; against divided +12e 17p -0e 0p; against scan +63e 228p -0e 0p; steps 14559, divisors 47610; µs 503732; second searches 220 with 1 answers, their steps 3407, divisors 11000
+    extra    answers 2755; recovered 3; against divided +1e 2p -0e 0p; against scan +52e 213p -0e 0p; steps 14393, divisors 83887; µs 719776; second searches 248 with 3 answers, their steps 3935, divisors 24800; against divided2 +3e 2p -0e 2p, against scan2 +52e 211p -0e 0p
+    scan2    answers 2492; recovered 2; against divided +0e 2p -51e 211p; against scan +4e 5p -4e 3p; steps 14531, divisors 144800; µs 1304255
+    divided2 answers 2752; recovered 0; against divided +0e 2p -2e 0p; against scan +51e 215p -2e 2p; steps 10360, divisors 103590; µs 609418
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 1p
+    scan     answers 2482; recovered 1; against divided +0e 1p -54e 227p; against scan +0e 0p -0e 0p; steps 14058, divisors 724000; µs 4470847
+    divided  answers 2762; recovered 0; against divided +0e 0p -0e 0p; against scan +54e 227p -0e 1p; steps 10218, divisors 364637; µs 1777720
+    shared   answers 2777; recovered 0; against divided +8e 7p -0e 0p; against scan +62e 234p -0e 1p; steps 13721, divisors 376526; µs 1910170; second searches 238 with 15 answers, their steps 3503, divisors 11889
+    quarter  answers 2763; recovered 1; against divided +0e 2p -0e 1p; against scan +54e 227p -0e 0p; steps 14038, divisors 368518; µs 1997032; second searches 239 with 2 answers, their steps 3822, divisors 66358
+    half     answers 2763; recovered 1; against divided +0e 3p -0e 2p; against scan +54e 227p -0e 0p; steps 13911, divisors 346779; µs 1942643; second searches 239 with 2 answers, their steps 3688, divisors 121674
+    extra    answers 2763; recovered 1; against divided +0e 1p -0e 0p; against scan +54e 227p -0e 0p; steps 13813, divisors 602637; µs 3343422; second searches 238 with 1 answers, their steps 3595, divisors 238000; against divided2 +0e 1p -0e 0p, against scan2 +54e 228p -0e 0p
+    scan2    answers 2481; recovered 1; against divided +0e 1p -54e 228p; against scan +0e 2p -0e 3p; steps 14048, divisors 1445178; µs 8579886
+    divided2 answers 2762; recovered 0; against divided +0e 0p -0e 0p; against scan +54e 227p -0e 1p; steps 10224, divisors 547160; µs 2656980
+  12 steps, 1000 divisors
+    lost by dividing: 1e 1p
+    scan     answers 2394; recovered 2; against divided +1e 1p -58e 232p; against scan +0e 0p -0e 0p; steps 11055, divisors 700000; µs 5205706
+    divided  answers 2682; recovered 0; against divided +0e 0p -0e 0p; against scan +58e 232p -1e 1p; steps 8737, divisors 311582; µs 1843073
+    shared   answers 2682; recovered 0; against divided +0e 0p -0e 0p; against scan +58e 232p -1e 1p; steps 8991, divisors 315756; µs 1870073; second searches 318 with 0 answers, their steps 254, divisors 4174
+    quarter  answers 2618; recovered 0; against divided +0e 0p -28e 36p; against scan +42e 199p -13e 4p; steps 9169, divisors 255746; µs 1508007; second searches 382 with 0 answers, their steps 1281, divisors 23653
+    half     answers 2544; recovered 0; against divided +0e 0p -62e 76p; against scan +39e 164p -44e 9p; steps 9484, divisors 254110; µs 1615199; second searches 459 with 3 answers, their steps 2737, divisors 128910
+    extra    answers 2684; recovered 2; against divided +1e 1p -0e 0p; against scan +58e 232p -0e 0p; steps 12183, divisors 609582; µs 4196396; second searches 318 with 2 answers, their steps 3446, divisors 298000; against divided2 +0e 0p -30e 43p, against scan2 +38e 200p -13e 6p
+    scan2    answers 2465; recovered 2; against divided +14e 7p -38e 200p; against scan +33e 39p -0e 1p; steps 13617, divisors 1445178; µs 10743738
+    divided2 answers 2757; recovered 2; against divided +31e 44p -0e 0p; against scan +88e 275p -0e 0p; steps 10064, divisors 521631; µs 3189745
+
+== all sets
+  1000 steps, 10 divisors
+    lost by dividing: 0e 11p
+    scan     answers 16071; recovered 11; against divided +0e 11p -118e 894p; against scan +0e 0p -0e 0p; steps 87881, divisors 46372; µs 1091867
+    divided  answers 17072; recovered 0; against divided +0e 0p -0e 0p; against scan +118e 894p -0e 11p; steps 70016, divisors 83917; µs 903596
+    shared   answers 17074; recovered 1; against divided +0e 2p -0e 0p; against scan +118e 895p -0e 10p; steps 76936, divisors 83962; µs 892573; second searches 917 with 2 answers, their steps 6920, divisors 45
+    quarter  answers 17032; recovered 4; against divided +0e 5p -2e 43p; against scan +116e 856p -0e 11p; steps 80855, divisors 82455; µs 895249; second searches 961 with 4 answers, their steps 10978, divisors 1935
+    half     answers 16709; recovered 9; against divided +0e 9p -58e 314p; against scan +63e 608p -3e 30p; steps 91215, divisors 56283; µs 1045630; second searches 1295 with 15 answers, their steps 17181, divisors 6470
+    extra    answers 17083; recovered 11; against divided +0e 11p -0e 0p; against scan +118e 894p -0e 0p; steps 81276, divisors 93066; µs 964408; second searches 917 with 11 answers, their steps 11260, divisors 9149; against divided2 +0e 15p -15e 131p, against scan2 +110e 835p -6e 35p
+    scan2    answers 16179; recovered 11; against divided +6e 46p -110e 835p; against scan +14e 99p -0e 5p; steps 89797, divisors 89348; µs 1386053
+    divided2 answers 17214; recovered 2; against divided +15e 133p -0e 6p; against scan +133e 1022p -0e 12p; steps 71353, divisors 112240; µs 1039693
+  1000 steps, 100 divisors
+    lost by dividing: 1e 27p
+    scan     answers 16419; recovered 28; against divided +1e 27p -132e 691p; against scan +0e 0p -0e 0p; steps 87841, divisors 371157; µs 3792729
+    divided  answers 17214; recovered 0; against divided +0e 0p -0e 0p; against scan +132e 691p -1e 27p; steps 70640, divisors 225529; µs 2390280
+    shared   answers 17247; recovered 20; against divided +6e 27p -0e 0p; against scan +138e 698p -1e 7p; steps 81412, divisors 261316; µs 2628524; second searches 816 with 33 answers, their steps 10772, divisors 35787
+    quarter  answers 17249; recovered 20; against divided +6e 29p -0e 0p; against scan +138e 700p -1e 7p; steps 82594, divisors 256239; µs 2674011; second searches 814 with 33 answers, their steps 11908, divisors 41937
+    half     answers 17265; recovered 22; against divided +12e 39p -0e 0p; against scan +143e 709p -0e 6p; steps 82110, divisors 249827; µs 2654729; second searches 788 with 23 answers, their steps 10776, divisors 46787
+    extra    answers 17242; recovered 28; against divided +1e 27p -0e 0p; against scan +132e 691p -0e 0p; steps 82102, divisors 298520; µs 2936831; second searches 816 with 28 answers, their steps 11462, divisors 72991; against divided2 +6e 29p -1e 4p, against scan2 +141e 648p -1e 4p
+    scan2    answers 16458; recovered 22; against divided +1e 26p -140e 643p; against scan +11e 68p -19e 21p; steps 86207, divisors 673222; µs 5579189
+    divided2 answers 17212; recovered 0; against divided +1e 4p -5e 2p; against scan +132e 695p -5e 29p; steps 70160, divisors 356032; µs 3286272
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 24p
+    scan     answers 16449; recovered 24; against divided +0e 24p -145e 640p; against scan +0e 0p -0e 0p; steps 84108, divisors 2705864; µs 20783983
+    divided  answers 17210; recovered 0; against divided +0e 0p -0e 0p; against scan +145e 640p -0e 24p; steps 68624, divisors 1303367; µs 10084534
+    shared   answers 17248; recovered 23; against divided +8e 30p -0e 0p; against scan +153e 647p -0e 1p; steps 80233, divisors 1592013; µs 12295061; second searches 806 with 38 answers, their steps 11609, divisors 288646
+    quarter  answers 17234; recovered 24; against divided +0e 25p -0e 1p; against scan +145e 640p -0e 0p; steps 80550, divisors 1584005; µs 12393221; second searches 807 with 25 answers, their steps 11928, divisors 343115
+    half     answers 17234; recovered 24; against divided +0e 26p -0e 2p; against scan +145e 640p -0e 0p; steps 80423, divisors 1562266; µs 12316024; second searches 807 with 25 answers, their steps 11794, divisors 398431
+    extra    answers 17234; recovered 24; against divided +0e 24p -0e 0p; against scan +145e 640p -0e 0p; steps 80325, divisors 1823588; µs 13767369; second searches 806 with 24 answers, their steps 11701, divisors 520221; against divided2 +0e 24p -0e 0p, against scan2 +145e 643p -0e 0p
+    scan2    answers 16446; recovered 23; against divided +0e 23p -145e 642p; against scan +0e 2p -0e 5p; steps 84099, divisors 5105083; µs 38495038
+    divided2 answers 17210; recovered 0; against divided +0e 0p -0e 0p; against scan +145e 640p -0e 24p; steps 68631, divisors 2273018; µs 17607714
+  12 steps, 1000 divisors
+    lost by dividing: 5e 17p
+    scan     answers 15751; recovered 22; against divided +5e 17p -168e 801p; against scan +0e 0p -0e 0p; steps 67987, divisors 2610673; µs 19500829
+    divided  answers 16698; recovered 0; against divided +0e 0p -0e 0p; against scan +168e 801p -5e 17p; steps 57204, divisors 1230944; µs 9003824
+    shared   answers 16701; recovered 3; against divided +0e 3p -0e 0p; against scan +168e 801p -5e 14p; steps 58852, divisors 1336972; µs 9650299; second searches 1123 with 3 answers, their steps 1648, divisors 106028
+    quarter  answers 16488; recovered 3; against divided +0e 3p -70e 143p; against scan +134e 693p -41e 49p; steps 59185, divisors 1299450; µs 9456024; second searches 1336 with 3 answers, their steps 4665, divisors 150314
+    half     answers 16159; recovered 3; against divided +0e 3p -196e 346p; against scan +121e 562p -154e 121p; steps 60568, divisors 1483144; µs 10944801; second searches 1673 with 11 answers, their steps 10004, divisors 445801
+    extra    answers 16720; recovered 22; against divided +5e 17p -0e 0p; against scan +168e 801p -0e 0p; steps 69273, divisors 1883063; µs 13983332; second searches 1123 with 22 answers, their steps 12069, divisors 652119; against divided2 +0e 14p -173e 236p, against scan2 +87e 574p -128e 144p
+    scan2    answers 16331; recovered 21; against divided +133e 160p -87e 573p; against scan +209e 373p -0e 2p; steps 80650, divisors 5083949; µs 38249766
+    divided2 answers 17115; recovered 8; against divided +178e 239p -0e 0p; against scan +341e 1037p -0e 14p; steps 65485, divisors 2232213; µs 16648178
+=== new requests
+
+== small: 6000 requests, 3041 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 1p
+    scan     answers 5584; recovered 1; against divided +0e 1p -1e 13p; against scan +0e 0p -0e 0p; steps 20330, divisors 10365; µs 129074
+    divided  answers 5597; recovered 0; against divided +0e 0p -0e 0p; against scan +1e 13p -0e 1p; steps 19060, divisors 14300; µs 181060
+    shared   answers 5597; recovered 0; against divided +0e 0p -0e 0p; against scan +1e 13p -0e 1p; steps 19592, divisors 14309; µs 152653; second searches 101 with 0 answers, their steps 532, divisors 9
+    quarter  answers 5586; recovered 0; against divided +0e 0p -1e 10p; against scan +1e 10p -1e 8p; steps 20126, divisors 14075; µs 150403; second searches 112 with 0 answers, their steps 1005, divisors 226
+    half     answers 5573; recovered 0; against divided +0e 0p -2e 22p; against scan +1e 9p -2e 19p; steps 20392, divisors 13596; µs 148823; second searches 125 with 0 answers, their steps 1252, divisors 625
+    extra    answers 5598; recovered 1; against divided +0e 1p -0e 0p; against scan +1e 13p -0e 0p; steps 20022, divisors 15306; µs 150947; second searches 101 with 1 answers, their steps 962, divisors 1006; against divided2 +0e 1p -2e 32p, against scan2 +0e 2p -2e 32p
+    scan2    answers 5630; recovered 1; against divided +2e 33p -0e 2p; against scan +3e 44p -0e 1p; steps 20495, divisors 17405; µs 133617
+    divided2 answers 5631; recovered 1; against divided +2e 33p -0e 1p; against scan +3e 45p -0e 1p; steps 19258, divisors 20379; µs 189521
+  1000 steps, 100 divisors
+    lost by dividing: 0e 0p
+    scan     answers 5629; recovered 0; against divided +0e 0p -0e 1p; against scan +0e 0p -0e 0p; steps 20947, divisors 20238; µs 279496
+    divided  answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 19700, divisors 22970; µs 358647
+    shared   answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 324899; second searches 91 with 0 answers, their steps 944, divisors 2000
+    quarter  answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 321668; second searches 91 with 0 answers, their steps 944, divisors 2000
+    half     answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 319613; second searches 91 with 0 answers, their steps 944, divisors 2000
+    extra    answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 319642; second searches 91 with 0 answers, their steps 944, divisors 2000; against divided2 +0e 0p -0e 0p, against scan2 +0e 1p -0e 0p
+    scan2    answers 5629; recovered 0; against divided +0e 0p -0e 1p; against scan +0e 0p -0e 0p; steps 20947, divisors 20238; µs 246440
+    divided2 answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 19700, divisors 22970; µs 335943
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 5629; recovered 0; against divided +0e 0p -0e 1p; against scan +0e 0p -0e 0p; steps 20947, divisors 20238; µs 264922
+    divided  answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 19700, divisors 22970; µs 342083
+    shared   answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 310389; second searches 91 with 0 answers, their steps 944, divisors 2000
+    quarter  answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 306362; second searches 91 with 0 answers, their steps 944, divisors 2000
+    half     answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 305086; second searches 91 with 0 answers, their steps 944, divisors 2000
+    extra    answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 20644, divisors 24970; µs 303584; second searches 91 with 0 answers, their steps 944, divisors 2000; against divided2 +0e 0p -0e 0p, against scan2 +0e 1p -0e 0p
+    scan2    answers 5629; recovered 0; against divided +0e 0p -0e 1p; against scan +0e 0p -0e 0p; steps 20947, divisors 20238; µs 234924
+    divided2 answers 5630; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 1p -0e 0p; steps 19700, divisors 22970; µs 320696
+  12 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 5448; recovered 0; against divided +0e 0p -3e 8p; against scan +0e 0p -0e 0p; steps 17536, divisors 18501; µs 152458
+    divided  answers 5459; recovered 0; against divided +0e 0p -0e 0p; against scan +3e 8p -0e 0p; steps 16353, divisors 21360; µs 210180
+    shared   answers 5459; recovered 0; against divided +0e 0p -0e 0p; against scan +3e 8p -0e 0p; steps 16655, divisors 22319; µs 178814; second searches 127 with 0 answers, their steps 302, divisors 959
+    quarter  answers 5434; recovered 0; against divided +0e 0p -9e 16p; against scan +3e 6p -9e 14p; steps 16683, divisors 22079; µs 174399; second searches 152 with 0 answers, their steps 574, divisors 1021
+    half     answers 5379; recovered 0; against divided +0e 0p -33e 47p; against scan +3e 4p -33e 43p; steps 16911, divisors 22824; µs 179541; second searches 208 with 1 answers, their steps 1228, divisors 2469
+    extra    answers 5459; recovered 0; against divided +0e 0p -0e 0p; against scan +3e 8p -0e 0p; steps 17566, divisors 23793; µs 181543; second searches 127 with 0 answers, their steps 1213, divisors 2433; against divided2 +0e 0p -53e 79p, against scan2 +0e 2p -53e 79p
+    scan2    answers 5589; recovered 0; against divided +53e 79p -0e 2p; against scan +56e 85p -0e 0p; steps 19658, divisors 20122; µs 151944
+    divided2 answers 5591; recovered 0; against divided +53e 79p -0e 0p; against scan +56e 87p -0e 0p; steps 18406, divisors 22859; µs 216940
+
+== modest: 4000 requests, 4000 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 1e 5p
+    scan     answers 3356; recovered 6; against divided +1e 5p -22e 311p; against scan +0e 0p -0e 0p; steps 17780, divisors 10530; µs 131242
+    divided  answers 3683; recovered 0; against divided +0e 0p -0e 0p; against scan +22e 311p -1e 5p; steps 12241, divisors 23812; µs 152665
+    shared   answers 3683; recovered 0; against divided +0e 0p -0e 0p; against scan +22e 311p -1e 5p; steps 14271, divisors 23814; µs 158747; second searches 317 with 0 answers, their steps 2030, divisors 2
+    quarter  answers 3663; recovered 3; against divided +0e 3p -0e 23p; against scan +22e 288p -1e 2p; steps 15797, divisors 23299; µs 159580; second searches 339 with 2 answers, their steps 3589, divisors 678
+    half     answers 3557; recovered 2; against divided +0e 2p -10e 118p; against scan +14e 199p -3e 9p; steps 18467, divisors 13786; µs 142899; second searches 450 with 7 answers, their steps 5177, divisors 2250
+    extra    answers 3689; recovered 6; against divided +1e 5p -0e 0p; against scan +22e 311p -0e 0p; steps 15861, divisors 26982; µs 171784; second searches 317 with 6 answers, their steps 3620, divisors 3170; against divided2 +0e 8p -0e 39p, against scan2 +16e 262p -0e 5p
+    scan2    answers 3416; recovered 6; against divided +1e 10p -16e 262p; against scan +6e 56p -0e 2p; steps 18053, divisors 21049; µs 153759
+    divided2 answers 3720; recovered 1; against divided +1e 39p -0e 3p; against scan +22e 347p -0e 5p; steps 12506, divisors 28752; µs 163806
+  1000 steps, 100 divisors
+    lost by dividing: 0e 21p
+    scan     answers 3679; recovered 21; against divided +0e 21p -1e 65p; against scan +0e 0p -0e 0p; steps 18325, divisors 99062; µs 631968
+    divided  answers 3724; recovered 0; against divided +0e 0p -0e 0p; against scan +1e 65p -0e 21p; steps 12845, divisors 31844; µs 234770
+    shared   answers 3739; recovered 14; against divided +0e 15p -0e 0p; against scan +1e 66p -0e 7p; steps 16699, divisors 51866; µs 356879; second searches 276 with 15 answers, their steps 3854, divisors 20022
+    quarter  answers 3739; recovered 14; against divided +0e 15p -0e 0p; against scan +1e 66p -0e 7p; steps 16699, divisors 51866; µs 354204; second searches 276 with 15 answers, their steps 3854, divisors 20022
+    half     answers 3739; recovered 14; against divided +0e 15p -0e 0p; against scan +1e 66p -0e 7p; steps 16699, divisors 51866; µs 351576; second searches 276 with 15 answers, their steps 3854, divisors 20027
+    extra    answers 3745; recovered 21; against divided +0e 21p -0e 0p; against scan +1e 65p -0e 0p; steps 16878, divisors 59202; µs 399340; second searches 276 with 21 answers, their steps 4033, divisors 27358; against divided2 +0e 21p -0e 0p, against scan2 +6e 32p -0e 2p
+    scan2    answers 3709; recovered 18; against divided +0e 20p -6e 29p; against scan +1e 48p -6e 13p; steps 18346, divisors 151219; µs 929011
+    divided2 answers 3724; recovered 0; against divided +0e 0p -0e 0p; against scan +1e 65p -0e 21p; steps 12845, divisors 31844; µs 219652
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 20p
+    scan     answers 3708; recovered 20; against divided +0e 20p -6e 30p; against scan +0e 0p -0e 0p; steps 18680, divisors 196574; µs 1164183
+    divided  answers 3724; recovered 0; against divided +0e 0p -0e 0p; against scan +6e 30p -0e 20p; steps 12845, divisors 31844; µs 224773
+    shared   answers 3744; recovered 20; against divided +0e 20p -0e 0p; against scan +6e 30p -0e 0p; steps 17408, divisors 117659; µs 736009; second searches 276 with 20 answers, their steps 4563, divisors 85815
+    quarter  answers 3744; recovered 20; against divided +0e 20p -0e 0p; against scan +6e 30p -0e 0p; steps 17408, divisors 117659; µs 734926; second searches 276 with 20 answers, their steps 4563, divisors 85815
+    half     answers 3744; recovered 20; against divided +0e 20p -0e 0p; against scan +6e 30p -0e 0p; steps 17408, divisors 117659; µs 729111; second searches 276 with 20 answers, their steps 4563, divisors 85815
+    extra    answers 3744; recovered 20; against divided +0e 20p -0e 0p; against scan +6e 30p -0e 0p; steps 17408, divisors 117659; µs 729073; second searches 276 with 20 answers, their steps 4563, divisors 85815; against divided2 +0e 20p -0e 0p, against scan2 +6e 30p -0e 0p
+    scan2    answers 3708; recovered 20; against divided +0e 20p -6e 30p; against scan +0e 0p -0e 0p; steps 18680, divisors 196574; µs 1140653
+    divided2 answers 3724; recovered 0; against divided +0e 0p -0e 0p; against scan +6e 30p -0e 20p; steps 12845, divisors 31844; µs 207617
+  12 steps, 1000 divisors
+    lost by dividing: 1e 13p
+    scan     answers 3439; recovered 14; against divided +1e 13p -32e 161p; against scan +0e 0p -0e 0p; steps 14768, divisors 155205; µs 680024
+    divided  answers 3618; recovered 0; against divided +0e 0p -0e 0p; against scan +32e 161p -1e 13p; steps 10949, divisors 30934; µs 166279
+    shared   answers 3619; recovered 1; against divided +0e 1p -0e 0p; against scan +32e 161p -1e 12p; steps 11695, divisors 48801; µs 229070; second searches 382 with 1 answers, their steps 746, divisors 17867
+    quarter  answers 3557; recovered 1; against divided +0e 1p -20e 42p; against scan +27e 132p -16e 25p; steps 11764, divisors 50210; µs 228350; second searches 444 with 1 answers, their steps 1630, divisors 20328
+    half     answers 3435; recovered 2; against divided +0e 2p -71e 114p; against scan +18e 89p -58e 53p; steps 12267, divisors 80952; µs 347231; second searches 568 with 3 answers, their steps 3434, divisors 53281
+    extra    answers 3632; recovered 14; against divided +1e 13p -0e 0p; against scan +32e 161p -0e 0p; steps 15192, divisors 103668; µs 484660; second searches 382 with 14 answers, their steps 4243, divisors 72734; against divided2 +0e 10p -28e 60p, against scan2 +3e 27p -20e 45p
+    scan2    answers 3667; recovered 14; against divided +21e 58p -3e 27p; against scan +49e 179p -0e 0p; steps 17662, divisors 189465; µs 871491
+    divided2 answers 3710; recovered 4; against divided +29e 63p -0e 0p; against scan +60e 221p -0e 10p; steps 12153, divisors 31792; µs 162458
+
+== factor: 3000 requests, 3000 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2378; recovered 0; against divided +0e 0p -29e 360p; against scan +0e 0p -0e 0p; steps 14643, divisors 8370; µs 243198
+    divided  answers 2767; recovered 0; against divided +0e 0p -0e 0p; against scan +29e 360p -0e 0p; steps 9527, divisors 18585; µs 121802
+    shared   answers 2767; recovered 0; against divided +0e 0p -0e 0p; against scan +29e 360p -0e 0p; steps 11225, divisors 18588; µs 139290; second searches 233 with 0 answers, their steps 1698, divisors 3
+    quarter  answers 2751; recovered 0; against divided +0e 0p -0e 16p; against scan +29e 344p -0e 0p; steps 12295, divisors 18225; µs 146116; second searches 249 with 0 answers, their steps 2775, divisors 498
+    half     answers 2642; recovered 0; against divided +0e 0p -12e 113p; against scan +17e 249p -0e 2p; steps 16074, divisors 9847; µs 234479; second searches 360 with 2 answers, their steps 4967, divisors 1800
+    extra    answers 2767; recovered 0; against divided +0e 0p -0e 0p; against scan +29e 360p -0e 0p; steps 12359, divisors 20915; µs 171116; second searches 233 with 0 answers, their steps 2832, divisors 2330; against divided2 +0e 1p -0e 41p, against scan2 +27e 360p -0e 0p
+    scan2    answers 2380; recovered 0; against divided +0e 0p -27e 360p; against scan +2e 1p -0e 1p; steps 15151, divisors 16740; µs 329945
+    divided2 answers 2807; recovered 0; against divided +0e 41p -0e 1p; against scan +29e 400p -0e 0p; steps 9654, divisors 22203; µs 125358
+  1000 steps, 100 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2367; recovered 0; against divided +0e 0p -47e 400p; against scan +0e 0p -0e 0p; steps 14438, divisors 83700; µs 890467
+    divided  answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +47e 400p -0e 0p; steps 9901, divisors 24516; µs 173094
+    shared   answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +47e 400p -0e 0p; steps 12182, divisors 38087; µs 331648; second searches 186 with 0 answers, their steps 2281, divisors 13571
+    quarter  answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +47e 400p -0e 0p; steps 12182, divisors 38087; µs 326647; second searches 186 with 0 answers, their steps 2281, divisors 13571
+    half     answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +47e 400p -0e 0p; steps 12105, divisors 38087; µs 316866; second searches 186 with 0 answers, their steps 2204, divisors 13578
+    extra    answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +47e 400p -0e 0p; steps 12138, divisors 43116; µs 358298; second searches 186 with 0 answers, their steps 2237, divisors 18600; against divided2 +0e 0p -0e 0p, against scan2 +46e 386p -0e 1p
+    scan2    answers 2383; recovered 0; against divided +0e 1p -46e 386p; against scan +2e 19p -1e 4p; steps 14305, divisors 167400; µs 1430513
+    divided2 answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +47e 400p -0e 0p; steps 9901, divisors 24516; µs 154333
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 1p
+    scan     answers 2380; recovered 1; against divided +0e 1p -57e 378p; against scan +0e 0p -0e 0p; steps 13969, divisors 836351; µs 6127043
+    divided  answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +57e 378p -0e 1p; steps 9901, divisors 24516; µs 172873
+    shared   answers 2815; recovered 1; against divided +0e 1p -0e 0p; against scan +57e 378p -0e 0p; steps 12248, divisors 205487; µs 1562528; second searches 186 with 1 answers, their steps 2347, divisors 180971
+    quarter  answers 2815; recovered 1; against divided +0e 1p -0e 0p; against scan +57e 378p -0e 0p; steps 12248, divisors 205487; µs 1553702; second searches 186 with 1 answers, their steps 2347, divisors 180971
+    half     answers 2815; recovered 1; against divided +0e 1p -0e 0p; against scan +57e 378p -0e 0p; steps 12248, divisors 205487; µs 1550719; second searches 186 with 1 answers, their steps 2347, divisors 180971
+    extra    answers 2815; recovered 1; against divided +0e 1p -0e 0p; against scan +57e 378p -0e 0p; steps 12248, divisors 210516; µs 1596428; second searches 186 with 1 answers, their steps 2347, divisors 186000; against divided2 +0e 1p -0e 0p, against scan2 +57e 380p -0e 0p
+    scan2    answers 2378; recovered 1; against divided +0e 1p -57e 380p; against scan +0e 0p -0e 2p; steps 13889, divisors 1664508; µs 11851909
+    divided2 answers 2814; recovered 0; against divided +0e 0p -0e 0p; against scan +57e 378p -0e 1p; steps 9901, divisors 24516; µs 160609
+  12 steps, 1000 divisors
+    lost by dividing: 1e 1p
+    scan     answers 2297; recovered 2; against divided +1e 1p -55e 376p; against scan +0e 0p -0e 0p; steps 11356, divisors 817137; µs 6191515
+    divided  answers 2726; recovered 0; against divided +0e 0p -0e 0p; against scan +55e 376p -1e 1p; steps 8198, divisors 23641; µs 160036
+    shared   answers 2726; recovered 0; against divided +0e 0p -0e 0p; against scan +55e 376p -1e 1p; steps 8635, divisors 94919; µs 665454; second searches 274 with 0 answers, their steps 437, divisors 71278
+    quarter  answers 2674; recovered 0; against divided +0e 0p -15e 37p; against scan +45e 341p -6e 3p; steps 8684, divisors 114546; µs 810989; second searches 326 with 0 answers, their steps 1128, divisors 91767
+    half     answers 2588; recovered 0; against divided +0e 0p -43e 95p; against scan +37e 288p -26e 8p; steps 9034, divisors 279671; µs 2110687; second searches 414 with 2 answers, their steps 2464, divisors 258500
+    extra    answers 2728; recovered 2; against divided +1e 1p -0e 0p; against scan +55e 376p -0e 0p; steps 11072, divisors 281473; µs 2239005; second searches 274 with 2 answers, their steps 2874, divisors 257832; against divided2 +0e 0p -23e 47p, against scan2 +39e 333p -10e 4p
+    scan2    answers 2370; recovered 2; against divided +11e 5p -39e 333p; against scan +26e 48p -0e 1p; steps 13523, divisors 1663492; µs 12665394
+    divided2 answers 2798; recovered 2; against divided +24e 48p -0e 0p; against scan +78e 423p -0e 0p; steps 9157, divisors 24417; µs 160940
+
+== large: 3000 requests, 0 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2322; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17792, divisors 8690; µs 265983
+    divided  answers 2322; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17792, divisors 8690; µs 282545
+    shared   answers 2322; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17792, divisors 8690; µs 252969; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2322; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17792, divisors 8690; µs 251295; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2322; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17792, divisors 8690; µs 249009; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2322; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17792, divisors 8690; µs 248565; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 1p -1e 4p, against scan2 +0e 1p -1e 4p
+    scan2    answers 2326; recovered 0; against divided +1e 4p -0e 1p; against scan +1e 4p -0e 1p; steps 18238, divisors 17380; µs 352926
+    divided2 answers 2326; recovered 0; against divided +1e 4p -0e 1p; against scan +1e 4p -0e 1p; steps 18238, divisors 17380; µs 388750
+  1000 steps, 100 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2339; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17632, divisors 86900; µs 904350
+    divided  answers 2339; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17632, divisors 86900; µs 929171
+    shared   answers 2339; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17632, divisors 86900; µs 888433; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2339; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17632, divisors 86900; µs 887597; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2339; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17632, divisors 86900; µs 886300; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2339; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 17632, divisors 86900; µs 886066; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +3e 1p -0e 5p, against scan2 +3e 1p -0e 5p
+    scan2    answers 2340; recovered 0; against divided +0e 5p -3e 1p; against scan +0e 5p -3e 1p; steps 17326, divisors 173800; µs 1393004
+    divided2 answers 2340; recovered 0; against divided +0e 5p -3e 1p; against scan +0e 5p -3e 1p; steps 17326, divisors 173800; µs 1423908
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14842, divisors 867724; µs 5800900
+    divided  answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14842, divisors 867724; µs 5798791
+    shared   answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14842, divisors 867724; µs 5775168; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14842, divisors 867724; µs 5797442; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14842, divisors 867724; µs 5800893; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14842, divisors 867724; µs 5799036; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -0e 0p, against scan2 +0e 0p -0e 0p
+    scan2    answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14843, divisors 1672880; µs 10994242
+    divided2 answers 2318; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 14843, divisors 1672880; µs 11015398
+  12 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2265; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12026, divisors 854520; µs 5215181
+    divided  answers 2265; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12026, divisors 854520; µs 5230404
+    shared   answers 2265; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12026, divisors 854520; µs 5203951; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2265; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12026, divisors 854520; µs 5203668; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2265; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12026, divisors 854520; µs 5207487; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2265; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 12026, divisors 854520; µs 5201313; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -38e 10p, against scan2 +0e 0p -38e 10p
+    scan2    answers 2313; recovered 0; against divided +38e 10p -0e 0p; against scan +38e 10p -0e 0p; steps 14265, divisors 1655319; µs 10274326
+    divided2 answers 2313; recovered 0; against divided +38e 10p -0e 0p; against scan +38e 10p -0e 0p; steps 14265, divisors 1655319; µs 10262926
+
+== mixed: 3000 requests, 3000 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2548; recovered 0; against divided +0e 0p -37e 215p; against scan +0e 0p -0e 0p; steps 15807, divisors 7240; µs 283272
+    divided  answers 2800; recovered 0; against divided +0e 0p -0e 0p; against scan +37e 215p -0e 0p; steps 10818, divisors 18671; µs 138746
+    shared   answers 2801; recovered 0; against divided +0e 1p -0e 0p; against scan +37e 216p -0e 0p; steps 12868, divisors 18671; µs 168022; second searches 200 with 1 answers, their steps 2050, divisors 0
+    quarter  answers 2797; recovered 0; against divided +0e 0p -0e 3p; against scan +37e 212p -0e 0p; steps 13742, divisors 18221; µs 169207; second searches 203 with 0 answers, their steps 2864, divisors 406
+    half     answers 2710; recovered 0; against divided +0e 0p -16e 74p; against scan +21e 141p -0e 0p; steps 17238, divisors 9341; µs 258861; second searches 290 with 0 answers, their steps 4796, divisors 1450
+    extra    answers 2800; recovered 0; against divided +0e 0p -0e 0p; against scan +37e 215p -0e 0p; steps 13781, divisors 20671; µs 193685; second searches 200 with 0 answers, their steps 2963, divisors 2000; against divided2 +0e 0p -3e 6p, against scan2 +37e 212p -0e 0p
+    scan2    answers 2551; recovered 0; against divided +0e 0p -37e 212p; against scan +0e 3p -0e 0p; steps 16441, divisors 14480; µs 373014
+    divided2 answers 2809; recovered 0; against divided +3e 6p -0e 0p; against scan +40e 221p -0e 0p; steps 10889, divisors 22951; µs 147818
+  1000 steps, 100 divisors
+    lost by dividing: 0e 3p
+    scan     answers 2523; recovered 3; against divided +0e 3p -53e 205p; against scan +0e 0p -0e 0p; steps 15017, divisors 72400; µs 941313
+    divided  answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +53e 205p -0e 3p; steps 10223, divisors 57191; µs 411132
+    shared   answers 2791; recovered 1; against divided +8e 5p -0e 0p; against scan +61e 209p -0e 2p; steps 13287, divisors 57191; µs 462179; second searches 222 with 13 answers, their steps 3064, divisors 0
+    quarter  answers 2793; recovered 3; against divided +9e 7p -1e 0p; against scan +61e 209p -0e 0p; steps 14413, divisors 51991; µs 529827; second searches 220 with 13 answers, their steps 4147, divisors 5500
+    half     answers 2809; recovered 3; against divided +13e 19p -1e 0p; against scan +65e 221p -0e 0p; steps 13960, divisors 45391; µs 503301; second searches 192 with 1 answers, their steps 2989, divisors 9600
+    extra    answers 2781; recovered 3; against divided +0e 3p -0e 0p; against scan +53e 205p -0e 0p; steps 13675, divisors 79391; µs 714397; second searches 222 with 3 answers, their steps 3452, divisors 22200; against divided2 +1e 4p -0e 3p, against scan2 +57e 204p -0e 1p
+    scan2    answers 2521; recovered 2; against divided +0e 3p -57e 203p; against scan +2e 7p -6e 5p; steps 14776, divisors 144800; µs 1397540
+    divided2 answers 2779; recovered 0; against divided +0e 3p -1e 1p; against scan +52e 207p -0e 3p; steps 10181, divisors 99575; µs 625635
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 2p
+    scan     answers 2515; recovered 2; against divided +0e 2p -56e 210p; against scan +0e 0p -0e 0p; steps 14233, divisors 724000; µs 4375291
+    divided  answers 2779; recovered 0; against divided +0e 0p -0e 0p; against scan +56e 210p -0e 2p; steps 9946, divisors 343319; µs 1634008
+    shared   answers 2795; recovered 2; against divided +8e 8p -0e 0p; against scan +64e 216p -0e 0p; steps 13333, divisors 354334; µs 1747935; second searches 221 with 16 answers, their steps 3387, divisors 11015
+    quarter  answers 2783; recovered 2; against divided +0e 5p -0e 1p; against scan +56e 212p -0e 0p; steps 13531, divisors 347305; µs 1833325; second searches 222 with 5 answers, their steps 3584, divisors 61238
+    half     answers 2782; recovered 2; against divided +0e 4p -0e 1p; against scan +56e 211p -0e 0p; steps 13401, divisors 326690; µs 1772142; second searches 222 with 4 answers, their steps 3390, divisors 112529
+    extra    answers 2781; recovered 2; against divided +0e 2p -0e 0p; against scan +56e 210p -0e 0p; steps 13280, divisors 564319; µs 3025716; second searches 221 with 2 answers, their steps 3334, divisors 221000; against divided2 +0e 2p -0e 0p, against scan2 +59e 213p -0e 0p
+    scan2    answers 2509; recovered 1; against divided +0e 1p -59e 212p; against scan +0e 0p -3e 3p; steps 14203, divisors 1447049; µs 8387171
+    divided2 answers 2779; recovered 0; against divided +0e 0p -0e 0p; against scan +56e 210p -0e 2p; steps 9958, divisors 503034; µs 2397293
+  12 steps, 1000 divisors
+    lost by dividing: 2e 3p
+    scan     answers 2424; recovered 5; against divided +2e 3p -71e 204p; against scan +0e 0p -0e 0p; steps 11058, divisors 690000; µs 4510057
+    divided  answers 2694; recovered 0; against divided +0e 0p -0e 0p; against scan +71e 204p -2e 3p; steps 8587, divisors 289974; µs 1567196
+    shared   answers 2694; recovered 0; against divided +0e 0p -0e 0p; against scan +71e 204p -2e 3p; steps 8886, divisors 297122; µs 1555124; second searches 306 with 0 answers, their steps 299, divisors 7148
+    quarter  answers 2645; recovered 0; against divided +0e 0p -19e 30p; against scan +58e 178p -8e 7p; steps 9033, divisors 243024; µs 1276359; second searches 355 with 0 answers, their steps 1203, divisors 27113
+    half     answers 2570; recovered 0; against divided +0e 0p -55e 69p; against scan +49e 145p -35e 13p; steps 9361, divisors 257841; µs 1426300; second searches 436 with 6 answers, their steps 2607, divisors 132765
+    extra    answers 2699; recovered 5; against divided +2e 3p -0e 0p; against scan +71e 204p -0e 0p; steps 11904, divisors 569974; µs 3414404; second searches 306 with 5 answers, their steps 3317, divisors 280000; against divided2 +0e 2p -36e 39p, against scan2 +44e 183p -17e 4p
+    scan2    answers 2493; recovered 4; against divided +19e 6p -44e 182p; against scan +45e 26p -1e 1p; steps 13706, divisors 1446667; µs 9469735
+    divided2 answers 2772; recovered 3; against divided +38e 40p -0e 0p; against scan +107e 243p -0e 2p; steps 9808, divisors 481792; µs 2567796
+
+== plain: 3000 requests, 0 with a guard that has a common divisor
+  1000 steps, 10 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2755; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10250, divisors 5472; µs 63206
+    divided  answers 2755; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10250, divisors 5472; µs 87033
+    shared   answers 2755; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10250, divisors 5472; µs 59625; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2755; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10250, divisors 5472; µs 61323; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2755; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10250, divisors 5472; µs 58315; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2755; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10250, divisors 5472; µs 58063; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -2e 21p, against scan2 +0e 0p -2e 21p
+    scan2    answers 2778; recovered 0; against divided +2e 21p -0e 0p; against scan +2e 21p -0e 0p; steps 10259, divisors 9266; µs 64502
+    divided2 answers 2778; recovered 0; against divided +2e 21p -0e 0p; against scan +2e 21p -0e 0p; steps 10259, divisors 9266; µs 93437
+  1000 steps, 100 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 82402
+    divided  answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 108265
+    shared   answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 78433; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 76963; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 76235; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 75623; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -0e 0p, against scan2 +0e 0p -0e 0p
+    scan2    answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 69024
+    divided2 answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 99675
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 83217
+    divided  answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 108030
+    shared   answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 80722; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 82046; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 77174; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 76926; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -0e 0p, against scan2 +0e 0p -0e 0p
+    scan2    answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 70119
+    divided2 answers 2778; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 10501, divisors 10949; µs 101003
+  12 steps, 1000 divisors
+    lost by dividing: 0e 0p
+    scan     answers 2675; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 9149, divisors 9952; µs 68478
+    divided  answers 2675; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 9149, divisors 9952; µs 92787
+    shared   answers 2675; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 9149, divisors 9952; µs 64857; second searches 0 with 0 answers, their steps 0, divisors 0
+    quarter  answers 2675; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 9149, divisors 9952; µs 63816; second searches 0 with 0 answers, their steps 0, divisors 0
+    half     answers 2675; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 9149, divisors 9952; µs 63207; second searches 0 with 0 answers, their steps 0, divisors 0
+    extra    answers 2675; recovered 0; against divided +0e 0p -0e 0p; against scan +0e 0p -0e 0p; steps 9149, divisors 9952; µs 66990; second searches 0 with 0 answers, their steps 0, divisors 0; against divided2 +0e 0p -39e 51p, against scan2 +0e 0p -39e 51p
+    scan2    answers 2765; recovered 0; against divided +39e 51p -0e 0p; against scan +39e 51p -0e 0p; steps 10177, divisors 10926; µs 66729
+    divided2 answers 2765; recovered 0; against divided +39e 51p -0e 0p; against scan +39e 51p -0e 0p; steps 10177, divisors 10926; µs 96946
+
+== all sets
+  1000 steps, 10 divisors
+    lost by dividing: 1e 6p
+    scan     answers 18943; recovered 7; against divided +1e 6p -89e 899p; against scan +0e 0p -0e 0p; steps 96602, divisors 50667; µs 1115975
+    divided  answers 19924; recovered 0; against divided +0e 0p -0e 0p; against scan +89e 899p -1e 6p; steps 79688, divisors 89530; µs 963851
+    shared   answers 19925; recovered 0; against divided +0e 1p -0e 0p; against scan +89e 900p -1e 6p; steps 85998, divisors 89544; µs 931306; second searches 851 with 1 answers, their steps 6310, divisors 14
+    quarter  answers 19874; recovered 3; against divided +0e 3p -1e 52p; against scan +89e 854p -2e 10p; steps 90002, divisors 87982; µs 937924; second searches 903 with 2 answers, their steps 10233, divisors 1808
+    half     answers 19559; recovered 2; against divided +0e 2p -40e 327p; against scan +53e 598p -5e 30p; steps 100213, divisors 60732; µs 1092386; second searches 1225 with 9 answers, their steps 16192, divisors 6125
+    extra    answers 19931; recovered 7; against divided +1e 6p -0e 0p; against scan +89e 899p -0e 0p; steps 90065, divisors 98036; µs 994160; second searches 851 with 7 answers, their steps 10377, divisors 8506; against divided2 +0e 11p -8e 143p, against scan2 +80e 837p -5e 62p
+    scan2    answers 19081; recovered 7; against divided +6e 68p -80e 837p; against scan +14e 129p -0e 5p; steps 98637, divisors 96320; µs 1407763
+    divided2 answers 20071; recovered 2; against divided +9e 144p -0e 6p; against scan +97e 1038p -0e 7p; steps 80804, divisors 120931; µs 1108690
+  1000 steps, 100 divisors
+    lost by dividing: 0e 24p
+    scan     answers 19315; recovered 24; against divided +0e 24p -101e 671p; against scan +0e 0p -0e 0p; steps 96860, divisors 373249; µs 3729996
+    divided  answers 20063; recovered 0; against divided +0e 0p -0e 0p; against scan +101e 671p -0e 24p; steps 80802, divisors 234370; µs 2215079
+    shared   answers 20091; recovered 15; against divided +8e 20p -0e 0p; against scan +109e 676p -0e 9p; steps 90945, divisors 269963; µs 2442471; second searches 775 with 28 answers, their steps 10143, divisors 35593
+    quarter  answers 20093; recovered 17; against divided +9e 22p -1e 0p; against scan +109e 676p -0e 7p; steps 92071, divisors 264763; µs 2496906; second searches 773 with 28 answers, their steps 11226, divisors 41093
+    half     answers 20109; recovered 17; against divided +13e 34p -1e 0p; against scan +113e 688p -0e 7p; steps 91541, divisors 258163; µs 2453891; second searches 745 with 16 answers, their steps 9991, divisors 45205
+    extra    answers 20087; recovered 24; against divided +0e 24p -0e 0p; against scan +101e 671p -0e 0p; steps 91468, divisors 304528; µs 2753366; second searches 775 with 24 answers, their steps 10666, divisors 70158; against divided2 +4e 26p -0e 8p, against scan2 +112e 624p -0e 9p
+    scan2    answers 19360; recovered 20; against divided +0e 29p -112e 620p; against scan +5e 79p -16e 23p; steps 96201, divisors 668406; µs 5465532
+    divided2 answers 20065; recovered 0; against divided +0e 8p -4e 2p; against scan +100e 678p -3e 25p; steps 80454, divisors 363654; µs 2859146
+  1000 steps, 1000 divisors
+    lost by dividing: 0e 23p
+    scan     answers 19328; recovered 23; against divided +0e 23p -119e 619p; against scan +0e 0p -0e 0p; steps 93172, divisors 2655836; µs 17815556
+    divided  answers 20043; recovered 0; against divided +0e 0p -0e 0p; against scan +119e 619p -0e 23p; steps 77735, divisors 1301322; µs 8280558
+    shared   answers 20080; recovered 23; against divided +8e 29p -0e 0p; against scan +127e 625p -0e 0p; steps 88976, divisors 1581123; µs 10212751; second searches 774 with 37 answers, their steps 11241, divisors 279801
+    quarter  answers 20068; recovered 23; against divided +0e 26p -0e 1p; against scan +119e 621p -0e 0p; steps 89174, divisors 1574094; µs 10307803; second searches 775 with 26 answers, their steps 11438, divisors 330024
+    half     answers 20067; recovered 23; against divided +0e 25p -0e 1p; against scan +119e 620p -0e 0p; steps 89044, divisors 1553479; µs 10235125; second searches 775 with 25 answers, their steps 11244, divisors 381315
+    extra    answers 20066; recovered 23; against divided +0e 23p -0e 0p; against scan +119e 619p -0e 0p; steps 88923, divisors 1796137; µs 11530763; second searches 774 with 23 answers, their steps 11188, divisors 494815; against divided2 +0e 23p -0e 0p, against scan2 +122e 624p -0e 0p
+    scan2    answers 19320; recovered 22; against divided +0e 22p -122e 623p; against scan +0e 0p -3e 5p; steps 93063, divisors 5012198; µs 32679018
+    divided2 answers 20043; recovered 0; against divided +0e 0p -0e 0p; against scan +119e 619p -0e 23p; steps 77748, divisors 2266193; µs 14202616
+  12 steps, 1000 divisors
+    lost by dividing: 4e 17p
+    scan     answers 18548; recovered 21; against divided +4e 17p -161e 749p; against scan +0e 0p -0e 0p; steps 75893, divisors 2545315; µs 16817713
+    divided  answers 19437; recovered 0; against divided +0e 0p -0e 0p; against scan +161e 749p -4e 17p; steps 65262, divisors 1230381; µs 7426882
+    shared   answers 19438; recovered 1; against divided +0e 1p -0e 0p; against scan +161e 749p -4e 16p; steps 67046, divisors 1327633; µs 7897270; second searches 1089 with 1 answers, their steps 1784, divisors 97252
+    quarter  answers 19250; recovered 1; against divided +0e 1p -63e 125p; against scan +133e 657p -39e 49p; steps 67339, divisors 1294331; µs 7757581; second searches 1277 with 1 answers, their steps 4535, divisors 140229
+    half     answers 18912; recovered 2; against divided +0e 2p -202e 325p; against scan +107e 526p -152e 117p; steps 68748, divisors 1505760; µs 9334453; second searches 1626 with 12 answers, their steps 9733, divisors 447015
+    extra    answers 19458; recovered 21; against divided +4e 17p -0e 0p; against scan +161e 749p -0e 0p; steps 76909, divisors 1843380; µs 11587915; second searches 1089 with 21 answers, their steps 11647, divisors 612999; against divided2 +0e 12p -217e 286p, against scan2 +86e 545p -177e 193p
+    scan2    answers 19197; recovered 20; against divided +181e 209p -86e 544p; against scan +253e 399p -1e 2p; steps 88991, divisors 4985991; µs 33499619
+    divided2 answers 19949; recovered 9; against divided +221e 291p -0e 0p; against scan +378e 1035p -0e 12p; steps 73966, divisors 2227105; µs 13468006
+=== the lost points, 1000 steps and 1000 divisors
+  old-small:746: point with 3 steps and 0 divisors; divided used 6 and 13, closed; missing from no plan
+  old-small:2966: point with 8 steps and 13 divisors; divided used 6 and 12, closed; missing from no plan
+  old-modest:0: point with 4 steps and 121 divisors; divided used 4 and 16, closed; missing from no plan
+  old-modest:102: point with 19 steps and 171 divisors; divided used 40 and 41, closed; missing from no plan
+  old-modest:189: point with 14 steps and 132 divisors; divided used 12 and 25, closed; missing from no plan
+  old-modest:307: point with 9 steps and 60 divisors; divided used 13 and 24, closed; missing from no plan
+  old-modest:534: point with 9 steps and 116 divisors; divided used 22 and 35, closed; missing from no plan
+  old-modest:536: point with 12 steps and 200 divisors; divided used 6 and 28, closed; missing from no plan
+  old-modest:1083: point with 18 steps and 208 divisors; divided used 13 and 22, closed; missing from no plan
+  old-modest:1127: point with 11 steps and 185 divisors; divided used 9 and 32, closed; missing from no plan
+  old-modest:1359: point with 17 steps and 76 divisors; divided used 14 and 22, closed; missing from no plan
+  old-modest:1488: point with 15 steps and 187 divisors; divided used 12 and 33, closed; missing from no plan
+  old-modest:1605: point with 16 steps and 135 divisors; divided used 16 and 38, closed; missing from no plan
+  old-modest:1936: point with 21 steps and 199 divisors; divided used 25 and 29, closed; missing from no plan
+  old-modest:2168: point with 13 steps and 102 divisors; divided used 8 and 12, closed; missing from no plan
+  old-modest:2367: point with 9 steps and 142 divisors; divided used 4 and 19, closed; missing from no plan
+  old-modest:2558: point with 12 steps and 164 divisors; divided used 6 and 32, closed; missing from no plan
+  old-modest:2908: point with 7 steps and 91 divisors; divided used 11 and 18, closed; missing from no plan
+  old-modest:2967: point with 8 steps and 79 divisors; divided used 6 and 14, closed; missing from no plan
+  old-modest:3179: point with 9 steps and 117 divisors; divided used 15 and 31, closed; missing from no plan
+  old-modest:3782: point with 9 steps and 140 divisors; divided used 7 and 27, closed; missing from no plan
+  old-factor:1505: point with 6 steps and 1000 divisors; divided used 4 and 12, closed; missing from no plan
+  old-factor:2957: point with 27 steps and 1000 divisors; divided used 11 and 27, closed; missing from no plan
+  old-mixed:1618: point with 23 steps and 1000 divisors; divided used 20 and 1000, short l15/59 facts; missing from shared
+  old: 24 lost by dividing; there again with {'shared': 23, 'quarter': 24, 'half': 24, 'extra': 24}
+  modest:63: point with 9 steps and 96 divisors; divided used 7 and 27, closed; missing from no plan
+  modest:637: point with 14 steps and 162 divisors; divided used 13 and 36, closed; missing from no plan
+  modest:668: point with 14 steps and 37 divisors; divided used 14 and 9, closed; missing from no plan
+  modest:955: point with 15 steps and 117 divisors; divided used 12 and 34, closed; missing from no plan
+  modest:957: point with 6 steps and 153 divisors; divided used 6 and 28, closed; missing from no plan
+  modest:1082: point with 14 steps and 182 divisors; divided used 11 and 34, closed; missing from no plan
+  modest:1176: point with 11 steps and 166 divisors; divided used 11 and 29, closed; missing from no plan
+  modest:1541: point with 8 steps and 82 divisors; divided used 6 and 21, closed; missing from no plan
+  modest:1709: point with 14 steps and 180 divisors; divided used 12 and 29, closed; missing from no plan
+  modest:1937: point with 6 steps and 152 divisors; divided used 8 and 30, closed; missing from no plan
+  modest:2047: point with 9 steps and 155 divisors; divided used 23 and 29, closed; missing from no plan
+  modest:3009: point with 17 steps and 220 divisors; divided used 13 and 37, closed; missing from no plan
+  modest:3130: point with 11 steps and 164 divisors; divided used 7 and 22, closed; missing from no plan
+  modest:3298: point with 8 steps and 125 divisors; divided used 12 and 32, closed; missing from no plan
+  modest:3301: point with 7 steps and 105 divisors; divided used 6 and 28, closed; missing from no plan
+  modest:3437: point with 25 steps and 199 divisors; divided used 22 and 36, closed; missing from no plan
+  modest:3578: point with 13 steps and 128 divisors; divided used 10 and 27, closed; missing from no plan
+  modest:3581: point with 15 steps and 189 divisors; divided used 15 and 38, closed; missing from no plan
+  modest:3583: point with 12 steps and 191 divisors; divided used 8 and 24, closed; missing from no plan
+  modest:3747: point with 20 steps and 131 divisors; divided used 9 and 23, closed; missing from no plan
+  factor:1686: point with 15 steps and 1000 divisors; divided used 13 and 17, closed; missing from no plan
+  mixed:1348: point with 11 steps and 1000 divisors; divided used 4 and 430, closed; missing from no plan
+  mixed:2019: point with 12 steps and 1000 divisors; divided used 4 and 281, closed; missing from no plan
+  new: 23 lost by dividing; there again with {'shared': 23, 'quarter': 23, 'half': 23, 'extra': 23}
+=== time
+  small: ms scan 166, divided 217, shared 193, quarter 190, half 188, extra 187
+  modest: ms scan 1034, divided 202, shared 647, quarter 644, half 643, extra 640
+  factor: ms scan 5171, divided 147, shared 1319, quarter 1318, half 1319, extra 1345
+  large: ms scan 5142, divided 5156, shared 5119, quarter 5118, half 5111, extra 5117
+  mixed: ms scan 4331, divided 1619, shared 1726, quarter 1815, half 1757, extra 3001
+  plain: ms scan 96, divided 125, shared 92, quarter 91, half 91, extra 90
+  scan     all 15940 ms; median 11 µs, 95% 5645, 99% 9297, most 12812
+  divided  all 7465 ms; median 27 µs, 95% 3395, 99% 7008, most 10723
+  shared   all 9097 ms; median 23 µs, 95% 4343, 99% 7642, most 12748
+  quarter  all 9176 ms; median 23 µs, 95% 4335, 99% 7734, most 12607
+  half     all 9108 ms; median 22 µs, 95% 4303, 99% 7780, most 14276
+  extra    all 10380 ms; median 22 µs, 95% 4466, 99% 9425, most 17601

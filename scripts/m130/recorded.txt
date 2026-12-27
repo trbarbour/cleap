@@ -1,0 +1,493 @@
+1 unknowns, 1 guards, weight at most 12: 288 systems, 11700 pairs
+  dominance only, 1 slots, point to stopped by the slot: weight 8, [([-3], 5)] seed ([-2], 3)
+  neither, 1 slots, point to stopped by the slot: weight 4, [([-3], 1)] seed ([-2], 1)
+1 unknowns, 2 guards, weight at most 20: 48360 systems, 4282146 pairs
+  both ways to retire, 1 slots, stopped to excluded by the seed: weight 9, [([-2], 1), ([4], -2)] seed ([-1], 1)
+  both ways to retire, 1 slots, stopped to point by the seed: weight 19, [([-2], 3), ([-7], 7)] seed ([-1], 2)
+  both ways to retire, 2 slots, stopped to excluded by the seed: weight 13, [([-2], 1), ([6], -4)] seed ([-1], 1)
+  both ways to retire, 3 slots, stopped to excluded by the seed: weight 18, [([-2], 1), ([9], -6)] seed ([-1], 1)
+  dominance only, 1 slots, excluded to stopped by the slot: weight 10, [([-2], 3), ([2], -3)] seed ([0], 0)
+  dominance only, 1 slots, point to stopped by the slot: weight 13, [([2], -3), ([-5], 3)] seed ([-3], 2)
+  dominance only, 1 slots, point to stopped by the slot, seed implied: weight 13, [([-2], 3), ([-3], 5)] seed ([-2], 3)
+  neither, 1 slots, excluded to stopped by the slot: weight 6, [([-2], 1), ([2], -1)] seed ([0], 0)
+  neither, 1 slots, excluded to stopped by the slot, seed implied: weight 6, [([-2], 1), ([2], -1)] seed ([1], -1)
+  neither, 1 slots, point to stopped by the slot: weight 5, [([-1], 0), ([-3], 1)] seed ([-2], 1)
+  neither, 1 slots, point to stopped by the slot, seed implied: weight 4, [([-1], 0), ([-2], 1)] seed ([-1], 0)
+1 unknowns, 3 guards, weight at most 10: 8678 systems, 667746 pairs
+  neither, 1 slots, excluded to stopped by the slot: weight 7, [([-1], 0), ([-2], 1), ([2], -1)] seed ([0], 0)
+  neither, 1 slots, excluded to stopped by the slot, seed implied: weight 7, [([-1], 0), ([-2], 1), ([2], -1)] seed ([1], -1)
+  neither, 1 slots, point to stopped by the slot: weight 6, [([-1], 0), ([-1], 0), ([-3], 1)] seed ([-2], 1)
+  neither, 1 slots, point to stopped by the slot, seed implied: weight 5, [([-1], 0), ([-1], 0), ([-2], 1)] seed ([-1], 0)
+1 unknowns, 4 guards, weight at most 10: 10325 systems, 1128564 pairs
+  neither, 1 slots, excluded to stopped by the slot: weight 8, [([-1], 0), ([-1], 0), ([-2], 1), ([2], -1)] seed ([0], 0)
+  neither, 1 slots, excluded to stopped by the slot, seed implied: weight 8, [([-1], 0), ([-1], 0), ([-2], 1), ([2], -1)] seed ([-1], 0)
+  neither, 1 slots, point to stopped by the slot: weight 7, [([-1], 0), ([-1], 0), ([-1], 0), ([-3], 1)] seed ([-2], 1)
+  neither, 1 slots, point to stopped by the slot, seed implied: weight 6, [([-1], 0), ([-1], 0), ([-1], 0), ([-2], 1)] seed ([-1], 0)
+2 unknowns, 1 guards, weight at most 8: 816 systems, 38664 pairs
+  dominance only, 1 slots, point to stopped by the slot: weight 7, [([-3, 2], 2)] seed ([-2, 1], 1)
+  dominance only, 1 slots, point to stopped by the slot, seed implied: weight 4, [([-2, 1], 1)] seed ([-3, 1], 1)
+  dominance only, 1 slots, stopped to point by the seed: weight 4, [([1, -2], 1)] seed ([0, -1], 1)
+  dominance only, 1 slots, stopped to point by the seed, seed implied: weight 5, [([2, -2], 1)] seed ([1, -2], 1)
+  dominance only, 2 slots, point to stopped by the slot: weight 7, [([2, -3], 2)] seed ([1, -2], 1)
+  dominance only, 2 slots, point to stopped by the slot, seed implied: weight 4, [([1, -2], 1)] seed ([1, -3], 1)
+  dominance only, 2 slots, stopped to point by the seed: weight 7, [([-2, -2], 3)] seed ([-1, -1], 2)
+  dominance only, 3 slots, point to stopped by the slot, seed implied: weight 7, [([-2, -2], 3)] seed ([-3, -2], 3)
+  neither, 1 slots, point to stopped by the slot: weight 3, [([-2, 0], 1)] seed ([-1, -1], 0)
+  neither, 1 slots, point to stopped by the slot, seed implied: weight 3, [([-2, 0], 1)] seed ([-2, -1], 1)
+  neither, 1 slots, stopped to point by the seed: weight 3, [([0, -2], 1)] seed ([0, -1], 1)
+  neither, 2 slots, point to stopped by the slot: weight 3, [([0, -2], 1)] seed ([-1, -1], 0)
+  neither, 2 slots, point to stopped by the slot, seed implied: weight 3, [([0, -2], 1)] seed ([-1, -2], 1)
+  neither, 2 slots, stopped to point by the seed: weight 5, [([-2, -2], 1)] seed ([-1, -1], 1)
+  neither, 3 slots, point to stopped by the slot: weight 5, [([-2, -2], 1)] seed ([-1, -1], 0)
+  neither, 3 slots, point to stopped by the slot, seed implied: weight 5, [([-2, -2], 1)] seed ([-3, -2], 1)
+2 unknowns, 2 guards, weight at most 10: 58982 systems, 4650984 pairs
+  both ways to retire, 1 slots, point to stopped by both together: weight 9, [([0, 3], -1), ([-3, 1], 1)] seed ([-3, 4], 0)
+  both ways to retire, 1 slots, point to stopped by either: weight 10, [([0, -3], 1), ([2, -2], -2)] seed ([2, -5], -1)
+  both ways to retire, 1 slots, point to stopped by the slot: weight 6, [([0, -2], 1), ([-2, 1], 0)] seed ([0, -1], 1)
+  both ways to retire, 1 slots, stopped to excluded by the seed: weight 9, [([0, -2], 1), ([0, 4], -2)] seed ([0, -1], 1)
+  both ways to retire, 1 slots, stopped to excluded by the seed, seed implied: weight 9, [([1, -2], 1), ([0, 3], -2)] seed ([1, -3], 1)
+  both ways to retire, 1 slots, stopped to point by the seed: weight 5, [([0, -1], 1), ([-2, 1], 0)] seed ([-1, 0], 1)
+  both ways to retire, 1 slots, stopped to point by the seed, seed implied: weight 8, [([0, -2], 1), ([2, -3], 0)] seed ([-1, -2], 1)
+  both ways to retire, 2 slots, point to stopped by both together: weight 10, [([0, -2], 1), ([-1, 6], 0)] seed ([-1, 4], 1)
+  both ways to retire, 2 slots, point to stopped by the slot: weight 8, [([1, -2], 0), ([-3, 0], 2)] seed ([-1, 0], 1)
+  both ways to retire, 2 slots, stopped to excluded by either: weight 10, [([-3, 0], 1), ([3, 1], -2)] seed ([-2, 0], 1)
+  both ways to retire, 2 slots, stopped to excluded by either, seed implied: weight 10, [([-3, 0], 1), ([3, 1], -2)] seed ([-3, -1], 1)
+  both ways to retire, 2 slots, stopped to point by either: weight 9, [([0, -2], 1), ([-1, 4], -1)] seed ([0, -1], 1)
+  both ways to retire, 2 slots, stopped to point by the seed: weight 7, [([0, -1], 1), ([-3, 2], 0)] seed ([-3, 1], 1)
+  both ways to retire, 2 slots, stopped to point by the seed, seed implied: weight 9, [([1, -2], 1), ([-3, 2], 0)] seed ([1, -3], 1)
+  both ways to retire, 3 slots, point to stopped by the slot: weight 10, [([0, -2], 1), ([4, -1], -2)] seed ([4, -3], -1)
+  both ways to retire, 3 slots, point to stopped by the slot, seed implied: weight 10, [([2, -3], 0), ([-3, 0], 2)] seed ([1, -3], 0)
+  both ways to retire, 3 slots, stopped to point by the seed: weight 10, [([-2, 2], 1), ([2, -3], 0)] seed ([-1, 1], 1)
+  dominance only, 1 slots, excluded to stopped by the slot: weight 9, [([0, 2], -1), ([2, -3], 1)] seed ([2, -1], 0)
+  dominance only, 1 slots, excluded to stopped by the slot, seed implied: weight 8, [([0, 2], -1), ([1, -3], 1)] seed ([-1, 2], -1)
+  dominance only, 1 slots, point to stopped by the slot: weight 6, [([0, 1], 0), ([-2, 0], 3)] seed ([-2, 1], 3)
+  dominance only, 1 slots, point to stopped by the slot, seed implied: weight 5, [([0, -1], 0), ([-2, 1], 1)] seed ([0, -1], 0)
+  dominance only, 1 slots, stopped to excluded by the seed: weight 9, [([0, 2], -1), ([1, -4], 1)] seed ([0, 1], 0)
+  dominance only, 1 slots, stopped to excluded by the seed, seed implied: weight 9, [([0, 2], -1), ([1, -4], 1)] seed ([0, 1], -1)
+  dominance only, 1 slots, stopped to point by the seed: weight 7, [([1, 0], -1), ([0, -2], 3)] seed ([0, -1], 2)
+  dominance only, 1 slots, stopped to point by the seed, seed implied: weight 7, [([1, 0], -1), ([0, -2], 3)] seed ([1, -1], -1)
+  dominance only, 2 slots, excluded to stopped by the slot, seed implied: weight 9, [([0, 2], -1), ([1, -4], 1)] seed ([-1, 2], -1)
+  dominance only, 2 slots, point to stopped by the slot: weight 7, [([1, 0], -1), ([0, -2], 3)] seed ([1, -2], 2)
+  dominance only, 2 slots, point to stopped by the slot, seed implied: weight 7, [([1, 0], -1), ([0, -2], 3)] seed ([0, 0], -1)
+  dominance only, 2 slots, stopped to point by the seed: weight 9, [([2, 0], -2), ([0, -2], 3)] seed ([0, -1], 2)
+  dominance only, 2 slots, stopped to point by the seed, seed implied: weight 9, [([2, 0], -2), ([2, -2], 1)] seed ([1, -2], 1)
+  dominance only, 3 slots, point to stopped by the slot: weight 9, [([2, 0], -2), ([0, -3], 2)] seed ([2, -3], 0)
+  dominance only, 3 slots, point to stopped by the slot, seed implied: weight 9, [([2, 0], -2), ([0, -2], 3)] seed ([2, -1], -2)
+  neither, 1 slots, excluded to stopped by the slot: weight 6, [([0, -2], 1), ([0, 2], -1)] seed ([0, 0], 0)
+  neither, 1 slots, excluded to stopped by the slot, seed implied: weight 6, [([0, -2], 1), ([0, 2], -1)] seed ([-1, -2], 1)
+  neither, 1 slots, point to stopped by the slot: weight 4, [([0, 1], 0), ([-2, 0], 1)] seed ([-2, 1], 1)
+  neither, 1 slots, point to stopped by the slot, seed implied: weight 4, [([0, 1], 0), ([-2, 0], 1)] seed ([-1, 1], 0)
+  neither, 1 slots, stopped to excluded by the seed: weight 7, [([0, -2], 1), ([1, 2], -1)] seed ([0, -1], 1)
+  neither, 1 slots, stopped to point by the seed: weight 4, [([0, -1], 0), ([0, -2], 1)] seed ([0, -1], 1)
+  neither, 2 slots, excluded to stopped by the slot: weight 7, [([0, -2], 1), ([1, 2], -1)] seed ([-1, -1], 0)
+  neither, 2 slots, excluded to stopped by the slot, seed implied: weight 7, [([0, -2], 1), ([1, 2], -1)] seed ([-1, -2], 1)
+  neither, 2 slots, point to stopped by the slot: weight 5, [([0, -1], 0), ([0, -3], 1)] seed ([0, -2], 1)
+  neither, 2 slots, point to stopped by the slot, seed implied: weight 4, [([0, -1], 0), ([0, -2], 1)] seed ([-1, -1], 0)
+  neither, 2 slots, stopped to excluded by the seed: weight 10, [([-2, 2], 1), ([2, -2], -1)] seed ([-1, 1], 1)
+  neither, 2 slots, stopped to point by the seed: weight 7, [([0, -1], -1), ([-2, -2], 1)] seed ([-1, -1], 1)
+  neither, 3 slots, excluded to stopped by the slot: weight 10, [([-2, 2], 1), ([2, -2], -1)] seed ([-1, -1], 0)
+  neither, 3 slots, excluded to stopped by the slot, seed implied: weight 10, [([-2, 2], 1), ([2, -2], -1)] seed ([-3, 2], 1)
+  neither, 3 slots, point to stopped by the slot: weight 7, [([0, -1], -1), ([-2, -2], 1)] seed ([-1, -1], 0)
+  neither, 3 slots, point to stopped by the slot, seed implied: weight 7, [([0, -1], -1), ([-2, -2], 1)] seed ([-2, -3], 0)
+  neither, 3 slots, stopped to point by the seed: weight 10, [([0, -2], 1), ([-2, 4], 1)] seed ([0, -1], 1)
+2 unknowns, 3 guards, weight at most 9: 146712 systems, 15737220 pairs
+  both ways to retire, 1 slots, excluded to stopped by both together: weight 9, [([0, -2], 1), ([-2, 0], 1), ([2, 0], -1)] seed ([0, -1], 1)
+  both ways to retire, 1 slots, excluded to stopped by the slot: weight 9, [([1, 0], -1), ([-1, 2], 0), ([0, -3], 1)] seed ([0, -2], 1)
+  both ways to retire, 1 slots, excluded to stopped by the slot, seed implied: weight 9, [([0, 2], -1), ([-2, 0], 1), ([2, 0], -1)] seed ([-1, 2], -1)
+  both ways to retire, 1 slots, point to stopped by the slot: weight 9, [([0, -1], 0), ([0, -2], 1), ([-3, 2], 0)] seed ([0, -1], 1)
+  both ways to retire, 1 slots, point to stopped by the slot, seed implied: weight 9, [([0, -1], 1), ([-2, 1], 0), ([0, 2], -2)] seed ([-3, 1], 0)
+  both ways to retire, 1 slots, stopped to excluded by either: weight 8, [([0, -1], 1), ([-2, 0], 1), ([2, 0], -1)] seed ([-1, 0], 1)
+  both ways to retire, 1 slots, stopped to excluded by either, seed implied: weight 8, [([0, 1], -1), ([-2, 0], 1), ([2, 0], -1)] seed ([-2, -1], 1)
+  both ways to retire, 1 slots, stopped to excluded by the seed: weight 8, [([-1, 0], 1), ([0, 2], -1), ([1, -2], 0)] seed ([0, 1], 0)
+  both ways to retire, 1 slots, stopped to excluded by the seed, seed implied: weight 9, [([0, -2], 1), ([0, 2], -1), ([2, 0], -1)] seed ([-1, -2], 1)
+  both ways to retire, 1 slots, stopped to point by the seed: weight 6, [([0, -1], 0), ([0, -1], 1), ([-2, 1], 0)] seed ([-1, 0], 1)
+  both ways to retire, 2 slots, stopped to excluded by either: weight 9, [([0, -2], 1), ([0, 2], -1), ([-1, 2], 0)] seed ([0, -1], 1)
+  both ways to retire, 2 slots, stopped to point by the seed: weight 8, [([0, -1], 0), ([0, -1], 1), ([-3, 2], 0)] seed ([-3, 1], 1)
+  dominance only, 1 slots, excluded to stopped by the slot: weight 9, [([0, -1], 1), ([2, 0], -1), ([-3, 1], 0)] seed ([2, -1], 0)
+  dominance only, 1 slots, excluded to stopped by the slot, seed implied: weight 9, [([0, -1], 1), ([2, 0], -1), ([-3, 1], 0)] seed ([2, -1], -1)
+  dominance only, 1 slots, point to stopped by both together: weight 7, [([0, -1], 0), ([0, -2], 1), ([-2, 1], 0)] seed ([0, -1], 1)
+  dominance only, 1 slots, point to stopped by the slot: weight 7, [([0, 1], 0), ([0, 1], 0), ([-2, 0], 3)] seed ([-2, 1], 3)
+  dominance only, 1 slots, point to stopped by the slot, seed implied: weight 6, [([0, -1], 0), ([0, -1], 0), ([-2, 1], 1)] seed ([0, -1], 0)
+  dominance only, 1 slots, stopped to point by the seed: weight 9, [([0, -1], 0), ([0, -1], 0), ([-2, -2], 3)] seed ([-1, -1], 2)
+  dominance only, 1 slots, stopped to point by the seed, seed implied: weight 9, [([1, 0], -1), ([1, 0], -1), ([0, -2], 3)] seed ([1, -1], -1)
+  dominance only, 2 slots, point to stopped by the slot: weight 9, [([1, 0], -1), ([1, 0], -1), ([0, -2], 3)] seed ([1, -2], 2)
+  dominance only, 2 slots, point to stopped by the slot, seed implied: weight 9, [([0, -1], 0), ([0, -1], 0), ([-2, -2], 3)] seed ([0, -1], 0)
+  neither, 1 slots, excluded to stopped by the slot: weight 7, [([0, 1], 0), ([-2, 0], 1), ([2, 0], -1)] seed ([-2, 1], 1)
+  neither, 1 slots, excluded to stopped by the slot, seed implied: weight 7, [([0, 1], 0), ([-2, 0], 1), ([2, 0], -1)] seed ([-1, 1], 0)
+  neither, 1 slots, point to stopped by the slot: weight 5, [([0, 1], 0), ([0, 1], 0), ([-2, 0], 1)] seed ([-2, 1], 1)
+  neither, 1 slots, point to stopped by the slot, seed implied: weight 5, [([0, 1], 0), ([0, 1], 0), ([-2, 0], 1)] seed ([0, 1], 0)
+  neither, 1 slots, stopped to excluded by the seed: weight 8, [([0, -1], 0), ([0, -2], 1), ([1, 2], -1)] seed ([0, -1], 1)
+  neither, 1 slots, stopped to point by the seed: weight 5, [([0, -1], 0), ([0, -1], 0), ([0, -2], 1)] seed ([0, -1], 1)
+  neither, 2 slots, excluded to stopped by the slot: weight 8, [([-1, 0], 1), ([0, 2], -1), ([1, -2], 0)] seed ([0, -1], 0)
+  neither, 2 slots, excluded to stopped by the slot, seed implied: weight 8, [([0, -1], 0), ([0, -2], 1), ([1, 2], -1)] seed ([1, 1], -1)
+  neither, 2 slots, point to stopped by the slot: weight 6, [([0, -1], 0), ([0, -1], 0), ([0, -3], 1)] seed ([0, -2], 1)
+  neither, 2 slots, point to stopped by the slot, seed implied: weight 5, [([0, -1], 0), ([0, -1], 0), ([0, -2], 1)] seed ([0, -1], 0)
+  neither, 2 slots, stopped to point by the seed: weight 8, [([0, -1], 0), ([0, -2], 1), ([2, 0], -2)] seed ([0, -1], 1)
+  neither, 3 slots, point to stopped by the slot: weight 9, [([0, -1], 0), ([0, -2], 1), ([2, 0], -3)] seed ([1, -1], -1)
+  neither, 3 slots, point to stopped by the slot, seed implied: weight 8, [([0, -1], 0), ([0, -2], 1), ([2, 0], -2)] seed ([2, -1], -2)
+requests: near 114, near2 54, coupled 1000, small 1000, crowded 200, later 1000
+replayed without Lean, each evidence once for a request: {'excluded': 2760, 'point': 1787}
+
+== both, limit tight, narrower
+  near: requests 114, fresh answers 38, same 34, evidence 1, lost 3, gained 0
+  near2: requests 54, fresh answers 8, same 8, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 908, same 887, evidence 12, lost 9, gained 0
+  small: requests 1000, fresh answers 983, same 954, evidence 12, lost 17, gained 2
+  crowded: requests 200, fresh answers 145, same 141, evidence 2, lost 2, gained 0
+  later: requests 1000, fresh answers 911, same 893, evidence 2, lost 16, gained 0
+  all: requests 3368, fresh answers 2993, same 2917, evidence 29, lost 47, gained 2
+      gained point 2, gained: rounds 2, lost excluded 4, lost point 43, lost: rounds 47
+      steps 226518 to 232907, where both answer 16261 to 16320
+
+== both, limit tight, cut
+  near: requests 114, fresh answers 38, same 36, evidence 2, lost 0, gained 0
+  near2: requests 54, fresh answers 8, same 8, evidence 0, lost 0, gained 1
+  coupled: requests 868, fresh answers 776, same 765, evidence 11, lost 0, gained 2
+  small: requests 760, fresh answers 743, same 720, evidence 23, lost 0, gained 2
+  crowded: requests 199, fresh answers 144, same 142, evidence 1, lost 1, gained 2
+  later: requests 826, fresh answers 737, same 734, evidence 3, lost 0, gained 4
+  all: requests 2821, fresh answers 2446, same 2405, evidence 40, lost 1, gained 11
+      gained by either 1, gained by seed 10, gained point 11, gained, and by twice the rounds and steps 2, gained: rounds 11, lost by slot 1, lost point 1, lost: rounds 1
+      with one slot more: wider same 2388, wider evidence 58, wider lost 0, wider gained 38
+      steps 226095 to 221714, where both answer 17723 to 17412
+
+== both, limit tight, sum
+  near: requests 114, fresh answers 38, same 37, evidence 1, lost 0, gained 2
+  near2: requests 54, fresh answers 8, same 8, evidence 0, lost 0, gained 1
+  coupled: requests 1000, fresh answers 908, same 893, evidence 15, lost 0, gained 6
+  small: requests 961, fresh answers 944, same 932, evidence 10, lost 2, gained 1
+  crowded: requests 200, fresh answers 145, same 143, evidence 1, lost 1, gained 1
+  later: requests 985, fresh answers 896, same 883, evidence 13, lost 0, gained 8
+  all: requests 3314, fresh answers 2939, same 2896, evidence 40, lost 3, gained 19
+      gained by either 1, gained by seed 18, gained excluded 1, gained point 18, gained, and by twice the rounds and steps 3, gained: pivots 1, gained: rounds 18, lost by either 1, lost by slot 2, lost point 3, lost: rounds 3
+      with one slot more: wider same 2903, wider evidence 35, wider lost 1, wider gained 49
+      steps 226490 to 223711, where both answer 18090 to 22193
+
+== both, limit tight, own
+  near: requests 103, fresh answers 27, same 25, evidence 2, lost 0, gained 2
+  near2: requests 51, fresh answers 5, same 5, evidence 0, lost 0, gained 2
+  coupled: requests 250, fresh answers 158, same 135, evidence 23, lost 0, gained 6
+  small: requests 212, fresh answers 195, same 168, evidence 27, lost 0, gained 1
+  crowded: requests 77, fresh answers 22, same 21, evidence 0, lost 1, gained 4
+  later: requests 272, fresh answers 183, same 170, evidence 13, lost 0, gained 6
+  all: requests 965, fresh answers 590, same 524, evidence 65, lost 1, gained 21
+      gained by both together 4, gained by either 1, gained by seed 16, gained excluded 3, gained point 18, gained, and by twice the rounds and steps 15, gained: pivots 1, gained: rounds 20, lost by either 1, lost point 1, lost: rounds 1
+      with one slot more: wider same 506, wider evidence 83, wider lost 1, wider gained 50
+      steps 222609 to 179073, where both answer 14237 to 11986
+
+== both, limit tight, idle
+  near: requests 114, fresh answers 38, same 38, evidence 0, lost 0, gained 0
+  near2: requests 54, fresh answers 8, same 8, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 908, same 902, evidence 6, lost 0, gained 0
+  small: requests 1000, fresh answers 983, same 975, evidence 7, lost 1, gained 0
+  crowded: requests 200, fresh answers 145, same 144, evidence 0, lost 1, gained 2
+  later: requests 1000, fresh answers 911, same 907, evidence 4, lost 0, gained 5
+  all: requests 3368, fresh answers 2993, same 2974, evidence 17, lost 2, gained 7
+      gained by seed 7, gained point 7, gained: pivots 2, gained: rounds 5, lost by slot 2, lost point 2, lost: rounds 2
+      with one slot more: wider same 2962, wider evidence 30, wider lost 1, wider gained 35
+      steps 226518 to 224250, where both answer 18136 to 20516
+
+== both, limit 15, narrower
+  near: requests 114, fresh answers 47, same 42, evidence 2, lost 3, gained 1
+  near2: requests 54, fresh answers 9, same 9, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 965, same 926, evidence 23, lost 16, gained 0
+  small: requests 1000, fresh answers 1000, same 997, evidence 3, lost 0, gained 0
+  crowded: requests 200, fresh answers 150, same 147, evidence 0, lost 3, gained 0
+  later: requests 1000, fresh answers 968, same 950, evidence 10, lost 8, gained 0
+  all: requests 3368, fresh answers 3139, same 3071, evidence 38, lost 30, gained 1
+      gained point 1, gained: rounds 1, lost excluded 2, lost point 28, lost: archive 1, lost: pivots 1, lost: rounds 28
+      steps 215094 to 221574, where both answer 23720 to 24477
+
+== both, limit 15, cut
+  near: requests 114, fresh answers 47, same 45, evidence 2, lost 0, gained 0
+  near2: requests 54, fresh answers 9, same 9, evidence 0, lost 0, gained 1
+  coupled: requests 868, fresh answers 833, same 817, evidence 16, lost 0, gained 0
+  small: requests 760, fresh answers 760, same 737, evidence 23, lost 0, gained 0
+  crowded: requests 199, fresh answers 149, same 148, evidence 1, lost 0, gained 2
+  later: requests 826, fresh answers 794, same 784, evidence 10, lost 0, gained 1
+  all: requests 2821, fresh answers 2592, same 2540, evidence 52, lost 0, gained 4
+      gained by seed 4, gained point 4, gained, and by twice the rounds and steps 3, gained: rounds 4
+      with one slot more: wider same 2506, wider evidence 84, wider lost 2, wider gained 30
+      steps 214671 to 211969, where both answer 27147 to 26675
+
+== both, limit 15, sum
+  near: requests 114, fresh answers 47, same 46, evidence 1, lost 0, gained 3
+  near2: requests 54, fresh answers 9, same 9, evidence 0, lost 0, gained 1
+  coupled: requests 1000, fresh answers 965, same 940, evidence 23, lost 2, gained 3
+  small: requests 961, fresh answers 961, same 952, evidence 9, lost 0, gained 0
+  crowded: requests 200, fresh answers 150, same 147, evidence 3, lost 0, gained 1
+  later: requests 985, fresh answers 953, same 923, evidence 28, lost 2, gained 5
+  all: requests 3314, fresh answers 3085, same 3017, evidence 64, lost 4, gained 13
+      gained by seed 13, gained excluded 2, gained point 11, gained, and by twice the rounds and steps 5, gained: rounds 13, lost by both together 1, lost by slot 3, lost excluded 1, lost point 3, lost: rounds 4
+      with one slot more: wider same 3020, wider evidence 64, wider lost 1, wider gained 34
+      steps 215066 to 212638, where both answer 27417 to 31081
+
+== both, limit 15, own
+  near: requests 103, fresh answers 36, same 33, evidence 3, lost 0, gained 16
+  near2: requests 51, fresh answers 6, same 6, evidence 0, lost 0, gained 6
+  coupled: requests 250, fresh answers 215, same 191, evidence 24, lost 0, gained 6
+  small: requests 212, fresh answers 212, same 172, evidence 40, lost 0, gained 0
+  crowded: requests 77, fresh answers 27, same 24, evidence 2, lost 1, gained 8
+  later: requests 272, fresh answers 240, same 209, evidence 31, lost 0, gained 5
+  all: requests 965, fresh answers 736, same 635, evidence 100, lost 1, gained 41
+      gained by both together 3, gained by seed 38, gained excluded 11, gained point 30, gained, and by twice the rounds and steps 34, gained: pivots 1, gained: rounds 40, lost by either 1, lost point 1, lost: archive 1
+      with one slot more: wider same 609, wider evidence 125, wider lost 2, wider gained 65
+      steps 211185 to 153042, where both answer 22716 to 21229
+
+== both, limit 15, idle
+  near: requests 114, fresh answers 47, same 47, evidence 0, lost 0, gained 1
+  near2: requests 54, fresh answers 9, same 9, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 965, same 965, evidence 0, lost 0, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 150, same 149, evidence 0, lost 1, gained 2
+  later: requests 1000, fresh answers 968, same 964, evidence 4, lost 0, gained 0
+  all: requests 3368, fresh answers 3139, same 3134, evidence 4, lost 1, gained 3
+      gained by seed 3, gained point 3, gained: pivots 2, gained: rounds 1, lost by either 1, lost point 1, lost: archive 1
+      with one slot more: wider same 3097, wider evidence 40, wider lost 2, wider gained 27
+      steps 215094 to 213212, where both answer 26625 to 28299
+
+== both, limit 60, narrower
+  near: requests 114, fresh answers 114, same 114, evidence 0, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 53, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 192, same 192, evidence 0, lost 0, gained 0
+  later: requests 1000, fresh answers 998, same 998, evidence 0, lost 0, gained 0
+  all: requests 3368, fresh answers 3357, same 3357, evidence 0, lost 0, gained 0
+      steps 76922 to 77083, where both answer 66015 to 66176
+
+== both, limit 60, cut
+  near: requests 114, fresh answers 114, same 105, evidence 9, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 53, evidence 0, lost 0, gained 0
+  coupled: requests 868, fresh answers 868, same 852, evidence 16, lost 0, gained 0
+  small: requests 760, fresh answers 760, same 738, evidence 22, lost 0, gained 0
+  crowded: requests 199, fresh answers 191, same 187, evidence 4, lost 0, gained 0
+  later: requests 826, fresh answers 824, same 815, evidence 9, lost 0, gained 0
+  all: requests 2821, fresh answers 2810, same 2750, evidence 60, lost 0, gained 0
+      with one slot more: wider same 2749, wider evidence 61, wider lost 0, wider gained 0
+      steps 76499 to 75201, where both answer 65592 to 64294
+
+== both, limit 60, sum
+  near: requests 114, fresh answers 114, same 112, evidence 2, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 49, evidence 4, lost 0, gained 1
+  coupled: requests 1000, fresh answers 1000, same 993, evidence 7, lost 0, gained 0
+  small: requests 961, fresh answers 961, same 954, evidence 7, lost 0, gained 0
+  crowded: requests 200, fresh answers 192, same 188, evidence 4, lost 0, gained 1
+  later: requests 985, fresh answers 983, same 974, evidence 9, lost 0, gained 0
+  all: requests 3314, fresh answers 3303, same 3270, evidence 33, lost 0, gained 2
+      gained by seed 2, gained excluded 1, gained point 1, gained, and by twice the rounds and steps 1, gained: closed 1, gained: rounds 1
+      with one slot more: wider same 3270, wider evidence 33, wider lost 0, wider gained 2
+      steps 76894 to 76932, where both answer 65987 to 66291
+
+== both, limit 60, own
+  near: requests 103, fresh answers 103, same 62, evidence 41, lost 0, gained 0
+  near2: requests 51, fresh answers 50, same 30, evidence 20, lost 0, gained 1
+  coupled: requests 250, fresh answers 250, same 199, evidence 51, lost 0, gained 0
+  small: requests 212, fresh answers 212, same 174, evidence 38, lost 0, gained 0
+  crowded: requests 77, fresh answers 69, same 64, evidence 5, lost 0, gained 0
+  later: requests 272, fresh answers 270, same 230, evidence 40, lost 0, gained 0
+  all: requests 965, fresh answers 954, same 759, evidence 195, lost 0, gained 1
+      gained by seed 1, gained excluded 1, gained, and by twice the rounds and steps 1, gained: rounds 1
+      with one slot more: wider same 759, wider evidence 195, wider lost 0, wider gained 1
+      steps 73013 to 65507, where both answer 62106 to 56197
+
+== both, limit 60, idle
+  near: requests 114, fresh answers 114, same 114, evidence 0, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 53, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 192, same 191, evidence 1, lost 0, gained 0
+  later: requests 1000, fresh answers 998, same 998, evidence 0, lost 0, gained 0
+  all: requests 3368, fresh answers 3357, same 3356, evidence 1, lost 0, gained 0
+      with one slot more: wider same 3355, wider evidence 2, wider lost 0, wider gained 0
+      steps 76922 to 76922, where both answer 66015 to 66015
+
+== dominance, limit tight, narrower
+  near: requests 114, fresh answers 90, same 60, evidence 15, lost 15, gained 0
+  near2: requests 54, fresh answers 21, same 14, evidence 0, lost 7, gained 0
+  coupled: requests 1000, fresh answers 978, same 946, evidence 19, lost 13, gained 0
+  small: requests 1000, fresh answers 999, same 983, evidence 11, lost 5, gained 0
+  crowded: requests 200, fresh answers 154, same 152, evidence 0, lost 2, gained 0
+  later: requests 1000, fresh answers 957, same 925, evidence 10, lost 22, gained 0
+  all: requests 3368, fresh answers 3199, same 3080, evidence 55, lost 64, gained 0
+      lost excluded 19, lost point 45, lost: facts 60, lost: rounds 4
+      steps 89224 to 92580, where both answer 31473 to 32930
+
+== dominance, limit tight, cut
+  near: requests 114, fresh answers 90, same 66, evidence 17, lost 7, gained 2
+  near2: requests 54, fresh answers 21, same 17, evidence 1, lost 3, gained 1
+  coupled: requests 868, fresh answers 846, same 811, evidence 29, lost 6, gained 4
+  small: requests 760, fresh answers 759, same 728, evidence 29, lost 2, gained 0
+  crowded: requests 199, fresh answers 153, same 149, evidence 2, lost 2, gained 2
+  later: requests 826, fresh answers 783, same 753, evidence 17, lost 13, gained 8
+  all: requests 2821, fresh answers 2652, same 2524, evidence 95, lost 33, gained 17
+      gained by seed 17, gained excluded 4, gained point 13, gained: facts 16, gained: rounds 1, lost by seed 1, lost by slot 32, lost excluded 10, lost point 23, lost: facts 32, lost: rounds 1
+      with one slot more: wider same 2555, wider evidence 96, wider lost 1, wider gained 27
+      steps 88801 to 87673, where both answer 34214 to 33286
+
+== dominance, limit tight, sum
+  near: requests 114, fresh answers 90, same 63, evidence 13, lost 14, gained 0
+  near2: requests 54, fresh answers 21, same 14, evidence 0, lost 7, gained 0
+  coupled: requests 1000, fresh answers 978, same 944, evidence 22, lost 12, gained 2
+  small: requests 961, fresh answers 960, same 940, evidence 16, lost 4, gained 0
+  crowded: requests 200, fresh answers 154, same 152, evidence 0, lost 2, gained 0
+  later: requests 985, fresh answers 942, same 906, evidence 17, lost 19, gained 1
+  all: requests 3314, fresh answers 3145, same 3019, evidence 68, lost 58, gained 3
+      gained by seed 3, gained point 3, gained: facts 3, lost by slot 58, lost excluded 18, lost point 40, lost: facts 54, lost: rounds 4
+      with one slot more: wider same 3120, wider evidence 25, wider lost 0, wider gained 6
+      steps 89196 to 91933, where both answer 31769 to 33144
+
+== dominance, limit tight, own
+  near: requests 103, fresh answers 79, same 53, evidence 25, lost 1, gained 1
+  near2: requests 51, fresh answers 18, same 14, evidence 3, lost 1, gained 4
+  coupled: requests 250, fresh answers 228, same 177, evidence 51, lost 0, gained 1
+  small: requests 212, fresh answers 211, same 178, evidence 33, lost 0, gained 0
+  crowded: requests 77, fresh answers 31, same 25, evidence 5, lost 1, gained 1
+  later: requests 272, fresh answers 229, same 207, evidence 21, lost 1, gained 1
+  all: requests 965, fresh answers 796, same 654, evidence 138, lost 4, gained 8
+      gained by seed 8, gained excluded 3, gained point 5, gained, and by twice the rounds and steps 3, gained: facts 5, gained: rounds 3, lost by either 2, lost by seed 1, lost by slot 1, lost excluded 1, lost point 3, lost: facts 3, lost: rounds 1
+      with one slot more: wider same 636, wider evidence 157, wider lost 3, wider gained 37
+      steps 85315 to 78852, where both answer 34746 to 28353
+
+== dominance, limit tight, idle
+  near: requests 114, fresh answers 90, same 63, evidence 14, lost 13, gained 0
+  near2: requests 54, fresh answers 21, same 16, evidence 0, lost 5, gained 0
+  coupled: requests 1000, fresh answers 978, same 951, evidence 17, lost 10, gained 1
+  small: requests 1000, fresh answers 999, same 986, evidence 10, lost 3, gained 0
+  crowded: requests 200, fresh answers 154, same 152, evidence 0, lost 2, gained 0
+  later: requests 1000, fresh answers 957, same 927, evidence 9, lost 21, gained 1
+  all: requests 3368, fresh answers 3199, same 3095, evidence 50, lost 54, gained 2
+      gained by seed 2, gained excluded 1, gained point 1, gained: facts 1, gained: rounds 1, lost by slot 54, lost excluded 15, lost point 39, lost: facts 52, lost: rounds 2
+      with one slot more: wider same 3188, wider evidence 11, wider lost 0, wider gained 3
+      steps 89224 to 91141, where both answer 32832 to 34247
+
+== dominance, limit 15, narrower
+  near: requests 114, fresh answers 107, same 89, evidence 16, lost 2, gained 0
+  near2: requests 54, fresh answers 42, same 31, evidence 6, lost 5, gained 0
+  coupled: requests 1000, fresh answers 997, same 992, evidence 4, lost 1, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 168, same 161, evidence 2, lost 5, gained 0
+  later: requests 1000, fresh answers 995, same 987, evidence 7, lost 1, gained 0
+  all: requests 3368, fresh answers 3309, same 3260, evidence 35, lost 14, gained 0
+      lost excluded 5, lost point 9, lost: facts 13, lost: rounds 1
+      steps 88028 to 89704, where both answer 50219 to 52083
+
+== dominance, limit 15, cut
+  near: requests 114, fresh answers 107, same 90, evidence 16, lost 1, gained 0
+  near2: requests 54, fresh answers 42, same 31, evidence 7, lost 4, gained 0
+  coupled: requests 868, fresh answers 865, same 849, evidence 16, lost 0, gained 1
+  small: requests 760, fresh answers 760, same 738, evidence 22, lost 0, gained 0
+  crowded: requests 199, fresh answers 167, same 161, evidence 5, lost 1, gained 1
+  later: requests 826, fresh answers 821, same 806, evidence 15, lost 0, gained 0
+  all: requests 2821, fresh answers 2762, same 2675, evidence 81, lost 6, gained 2
+      gained by seed 2, gained excluded 1, gained point 1, gained, and by twice the rounds and steps 1, gained: facts 1, gained: rounds 1, lost by slot 6, lost excluded 3, lost point 3, lost: facts 5, lost: rounds 1
+      with one slot more: wider same 2682, wider evidence 80, wider lost 0, wider gained 6
+      steps 87605 to 86564, where both answer 52883 to 52083
+
+== dominance, limit 15, sum
+  near: requests 114, fresh answers 107, same 91, evidence 15, lost 1, gained 0
+  near2: requests 54, fresh answers 42, same 30, evidence 7, lost 5, gained 1
+  coupled: requests 1000, fresh answers 997, same 988, evidence 9, lost 0, gained 0
+  small: requests 961, fresh answers 961, same 954, evidence 7, lost 0, gained 0
+  crowded: requests 200, fresh answers 168, same 161, evidence 2, lost 5, gained 0
+  later: requests 985, fresh answers 980, same 964, evidence 15, lost 1, gained 0
+  all: requests 3314, fresh answers 3255, same 3188, evidence 55, lost 12, gained 1
+      gained by seed 1, gained excluded 1, gained, and by twice the rounds and steps 1, gained: rounds 1, lost by slot 12, lost excluded 3, lost point 9, lost: facts 12
+      with one slot more: wider same 3227, wider evidence 28, wider lost 0, wider gained 1
+      steps 88000 to 88745, where both answer 51150 to 52359
+
+== dominance, limit 15, own
+  near: requests 103, fresh answers 96, same 55, evidence 40, lost 1, gained 0
+  near2: requests 51, fresh answers 39, same 22, evidence 17, lost 0, gained 3
+  coupled: requests 250, fresh answers 247, same 201, evidence 45, lost 1, gained 1
+  small: requests 212, fresh answers 212, same 173, evidence 39, lost 0, gained 0
+  crowded: requests 77, fresh answers 45, same 41, evidence 4, lost 0, gained 0
+  later: requests 272, fresh answers 267, same 237, evidence 30, lost 0, gained 1
+  all: requests 965, fresh answers 906, same 729, evidence 175, lost 2, gained 5
+      gained by seed 5, gained excluded 4, gained point 1, gained, and by twice the rounds and steps 4, gained: facts 1, gained: rounds 4, lost by either 1, lost by slot 1, lost excluded 2, lost: facts 2
+      with one slot more: wider same 723, wider evidence 182, wider lost 1, wider gained 15
+      steps 84119 to 77418, where both answer 51679 to 44689
+
+== dominance, limit 15, idle
+  near: requests 114, fresh answers 107, same 91, evidence 14, lost 2, gained 0
+  near2: requests 54, fresh answers 42, same 31, evidence 6, lost 5, gained 0
+  coupled: requests 1000, fresh answers 997, same 993, evidence 3, lost 1, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 168, same 161, evidence 2, lost 5, gained 0
+  later: requests 1000, fresh answers 995, same 988, evidence 6, lost 1, gained 0
+  all: requests 3368, fresh answers 3309, same 3264, evidence 31, lost 14, gained 0
+      lost by slot 14, lost excluded 5, lost point 9, lost: facts 13, lost: rounds 1
+      with one slot more: wider same 3309, wider evidence 0, wider lost 0, wider gained 0
+      steps 88028 to 89489, where both answer 50219 to 51868
+
+== dominance, limit 60, narrower
+  near: requests 114, fresh answers 114, same 114, evidence 0, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 53, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 193, same 193, evidence 0, lost 0, gained 0
+  later: requests 1000, fresh answers 998, same 998, evidence 0, lost 0, gained 0
+  all: requests 3368, fresh answers 3358, same 3358, evidence 0, lost 0, gained 0
+      steps 76248 to 76245, where both answer 67341 to 67338
+
+== dominance, limit 60, cut
+  near: requests 114, fresh answers 114, same 105, evidence 9, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 53, evidence 0, lost 0, gained 0
+  coupled: requests 868, fresh answers 868, same 852, evidence 16, lost 0, gained 0
+  small: requests 760, fresh answers 760, same 738, evidence 22, lost 0, gained 0
+  crowded: requests 199, fresh answers 192, same 189, evidence 3, lost 0, gained 0
+  later: requests 826, fresh answers 824, same 815, evidence 9, lost 0, gained 0
+  all: requests 2821, fresh answers 2811, same 2752, evidence 59, lost 0, gained 0
+      with one slot more: wider same 2752, wider evidence 59, wider lost 0, wider gained 0
+      steps 75825 to 74992, where both answer 66918 to 66085
+
+== dominance, limit 60, sum
+  near: requests 114, fresh answers 114, same 112, evidence 2, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 47, evidence 6, lost 0, gained 1
+  coupled: requests 1000, fresh answers 1000, same 993, evidence 7, lost 0, gained 0
+  small: requests 961, fresh answers 961, same 954, evidence 7, lost 0, gained 0
+  crowded: requests 200, fresh answers 193, same 191, evidence 2, lost 0, gained 1
+  later: requests 985, fresh answers 983, same 974, evidence 9, lost 0, gained 0
+  all: requests 3314, fresh answers 3304, same 3271, evidence 33, lost 0, gained 2
+      gained by seed 2, gained excluded 1, gained point 1, gained, and by twice the rounds and steps 1, gained: closed 1, gained: rounds 1
+      with one slot more: wider same 3272, wider evidence 32, wider lost 0, wider gained 2
+      steps 76220 to 74950, where both answer 67313 to 67181
+
+== dominance, limit 60, own
+  near: requests 103, fresh answers 103, same 62, evidence 41, lost 0, gained 0
+  near2: requests 51, fresh answers 50, same 30, evidence 20, lost 0, gained 1
+  coupled: requests 250, fresh answers 250, same 199, evidence 51, lost 0, gained 0
+  small: requests 212, fresh answers 212, same 174, evidence 38, lost 0, gained 0
+  crowded: requests 77, fresh answers 70, same 66, evidence 4, lost 0, gained 0
+  later: requests 272, fresh answers 270, same 230, evidence 40, lost 0, gained 0
+  all: requests 965, fresh answers 955, same 761, evidence 194, lost 0, gained 1
+      gained by seed 1, gained excluded 1, gained, and by twice the rounds and steps 1, gained: rounds 1
+      with one slot more: wider same 761, wider evidence 194, wider lost 0, wider gained 1
+      steps 72339 to 66398, where both answer 63432 to 58015
+
+== dominance, limit 60, idle
+  near: requests 114, fresh answers 114, same 114, evidence 0, lost 0, gained 0
+  near2: requests 54, fresh answers 53, same 53, evidence 0, lost 0, gained 0
+  coupled: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  small: requests 1000, fresh answers 1000, same 1000, evidence 0, lost 0, gained 0
+  crowded: requests 200, fresh answers 193, same 193, evidence 0, lost 0, gained 0
+  later: requests 1000, fresh answers 998, same 998, evidence 0, lost 0, gained 0
+  all: requests 3368, fresh answers 3358, same 3358, evidence 0, lost 0, gained 0
+      with one slot more: wider same 3358, wider evidence 0, wider lost 0, wider gained 0
+      steps 76248 to 76245, where both answer 67341 to 67338
+
+afterwards, not in the protocol: answers of the fresh search with twice the rounds and steps, against both tight: {'neither': 355, 'gained': 20, 'same': 2993}, both 15: {'gained': 40, 'neither': 189, 'same': 3139}, both 60: {'same': 3357, 'gained': 1, 'neither': 10}, dominance tight: {'same': 3199, 'neither': 163, 'gained': 6}, dominance 15: {'same': 3309, 'neither': 55, 'gained': 4}, dominance 60: {'same': 3358, 'gained': 1, 'neither': 9}
+
+rules, with both ways to retire:
+  limit tight, cut: lost 1, gained 11 of 2446; harmless False, worth it False, a second try brings 1% back False
+  limit tight, sum: lost 3, gained 19 of 2939; harmless False, worth it False, a second try brings 1% back False
+  limit tight, own: lost 1, gained 21 of 590; harmless True, worth it True, a second try brings 1% back False
+  limit tight, idle: lost 2, gained 7 of 2993; harmless False, worth it False, a second try brings 1% back False
+  limit 15, cut: lost 0, gained 4 of 2592; harmless True, worth it False, a second try brings 1% back False
+  limit 15, sum: lost 4, gained 13 of 3085; harmless True, worth it False, a second try brings 1% back False
+  limit 15, own: lost 1, gained 41 of 736; harmless True, worth it True, a second try brings 1% back False
+  limit 15, idle: lost 1, gained 3 of 3139; harmless False, worth it False, a second try brings 1% back False
+  limit 60, cut: lost 0, gained 0 of 2810; harmless True, worth it False, a second try brings 1% back False
+  limit 60, sum: lost 0, gained 2 of 3303; harmless True, worth it False, a second try brings 1% back False
+  limit 60, own: lost 0, gained 1 of 954; harmless True, worth it False, a second try brings 1% back False
+  limit 60, idle: lost 0, gained 0 of 3357; harmless True, worth it False, a second try brings 1% back False

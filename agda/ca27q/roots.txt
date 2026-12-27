@@ -1,0 +1,3 @@
+clients/CA27Q/Shared.agda
+clients/CA27Q/Right.agda
+clients/CA27Q/Controls.agda

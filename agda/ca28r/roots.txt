@@ -1,0 +1,5 @@
+clients/CA28R/Session.agda
+clients/CA28R/Frames.agda
+clients/CA28R/Compared.agda
+clients/CA28R/Right.agda
+clients/CA28R/Controls.agda

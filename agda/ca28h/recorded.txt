@@ -1,0 +1,77 @@
+compared: 18766 numbers, two past the end of each query: the four selections with the account
+compared: 18586 numbers with the last requested key left out: the four selections with each other
+queries: 3905
+  whose successes stand in another order than their paths: 661
+  without a success: 1609
+  with a repeated key: 1325
+  with a requested key that was decided before: 2895
+  with a success whose path skips an open requested key: 1931
+noticed: a repeated key marked as open again, at 1972 numbers; a power dropped for each drawn key, at 3087 numbers with a key left out, and at none if all are requested
+refused: 10 malformed requests
+what one request does. scans: digits of keys compared (sameID), and how many of them before any selection (those of `e`) are taken off;
+lookups: decided, less those of `e`; marks: nodes of the index passed (member and put); halving: paths looked at for a key's bit (kept-one)
+request | engine | scans | lookups | marks | halving
+16 keys, 12 successful paths, crossed | e | 0 | 0 | 0 | 0
+16 keys, 12 successful paths, crossed | i | 0 | 0 | 121 | 0
+16 keys, 12 successful paths, crossed | o | 22992 | 2580 | 0 | 340
+16 keys, 12 successful paths, crossed | c | 10392 | 1740 | 1321 | 340
+16 keys, 12 successful paths, crossed | m | 22312 | 2444 | 377 | 340
+16 keys, 12 successful paths, crossed | b | 9712 | 1604 | 1577 | 340
+16 keys, 12 successful paths, matched | e | 0 | 0 | 0 | 0
+16 keys, 12 successful paths, matched | i | 0 | 0 | 121 | 0
+16 keys, 12 successful paths, matched | o | 9336 | 1178 | 0 | 70
+16 keys, 12 successful paths, matched | c | 1056 | 338 | 313 | 70
+16 keys, 12 successful paths, matched | m | 8656 | 1042 | 377 | 70
+16 keys, 12 successful paths, matched | b | 376 | 202 | 569 | 70
+16 keys, 12 successful paths, matched | p | 20 | 10 | 437 | 0
+64 keys, 12 successful paths, crossed | e | 0 | 0 | 0 | 0
+64 keys, 12 successful paths, crossed | i | 0 | 0 | 2017 | 0
+64 keys, 12 successful paths, crossed | o | 844456 | 13164 | 0 | 1492
+64 keys, 12 successful paths, crossed | c | 229456 | 9444 | 7249 | 1492
+64 keys, 12 successful paths, crossed | m | 800776 | 11084 | 6113 | 1492
+64 keys, 12 successful paths, crossed | b | 185776 | 7364 | 11345 | 1492
+64 keys, 12 successful paths, matched | e | 0 | 0 | 0 | 0
+64 keys, 12 successful paths, matched | i | 0 | 0 | 2017 | 0
+64 keys, 12 successful paths, matched | o | 569296 | 6482 | 0 | 166
+64 keys, 12 successful paths, matched | c | 45016 | 2762 | 2209 | 166
+64 keys, 12 successful paths, matched | m | 525616 | 4402 | 6113 | 166
+64 keys, 12 successful paths, matched | b | 1336 | 682 | 6305 | 166
+64 keys, 12 successful paths, matched | p | 20 | 10 | 6173 | 0
+256 keys, 12 successful paths, crossed | e | 0 | 0 | 0 | 0
+256 keys, 12 successful paths, crossed | i | 0 | 0 | 32641 | 0
+256 keys, 12 successful paths, crossed | o | 40994312 | 78540 | 0 | 6100
+256 keys, 12 successful paths, crossed | c | 5898032 | 63300 | 54001 | 6100
+256 keys, 12 successful paths, crossed | m | 38198152 | 45644 | 98177 | 6100
+256 keys, 12 successful paths, crossed | b | 3101872 | 30404 | 119537 | 6100
+256 keys, 12 successful paths, matched | e | 0 | 0 | 0 | 0
+256 keys, 12 successful paths, matched | i | 0 | 0 | 32641 | 0
+256 keys, 12 successful paths, matched | o | 36355376 | 50738 | 0 | 550
+256 keys, 12 successful paths, matched | c | 2801336 | 35498 | 32833 | 550
+256 keys, 12 successful paths, matched | m | 33559216 | 17842 | 98177 | 550
+256 keys, 12 successful paths, matched | b | 5176 | 2602 | 98369 | 550
+256 keys, 12 successful paths, matched | p | 20 | 10 | 98237 | 0
+64 keys, 768 successful paths, crossed | e | 0 | 0 | 0 | 0
+64 keys, 768 successful paths, crossed | i | 0 | 0 | 2017 | 0
+64 keys, 768 successful paths, crossed | o | 70036144 | 1444644 | 0 | 86524
+64 keys, 768 successful paths, crossed | c | 24628144 | 946212 | 866785 | 86524
+64 keys, 768 successful paths, crossed | m | 69992464 | 1442564 | 6113 | 86524
+64 keys, 768 successful paths, crossed | b | 24584464 | 944132 | 870881 | 86524
+64 keys, 768 successful paths, matched | e | 0 | 0 | 0 | 0
+64 keys, 768 successful paths, matched | i | 0 | 0 | 2017 | 0
+64 keys, 768 successful paths, matched | o | 33650206 | 507818 | 0 | 3178
+64 keys, 768 successful paths, matched | c | 61726 | 9386 | 78817 | 3178
+64 keys, 768 successful paths, matched | m | 33606526 | 505738 | 6113 | 3178
+64 keys, 768 successful paths, matched | b | 18046 | 7306 | 82913 | 3178
+64 keys, 768 successful paths, matched | p | 220 | 55 | 19382 | 0
+64 keys, each requested twice, 12 successful paths, crossed | e | 0 | 0 | 0 | 0
+64 keys, each requested twice, 12 successful paths, crossed | i | 0 | 0 | 4097 | 0
+64 keys, each requested twice, 12 successful paths, crossed | o | 1439336 | 15364 | 0 | 1492
+64 keys, each requested twice, 12 successful paths, crossed | c | 275216 | 11524 | 9329 | 1492
+64 keys, each requested twice, 12 successful paths, crossed | m | 1395656 | 13284 | 10337 | 1492
+64 keys, each requested twice, 12 successful paths, crossed | b | 231536 | 9444 | 15569 | 1492
+256 keys, 12 successful paths, crossed, one too many | e | 0 | 0 | 0 | 0
+256 keys, 12 successful paths, crossed, one too many | i | 0 | 0 | 32641 | 0
+256 keys, 12 successful paths, crossed, one too many | o | 40994312 | 78540 | 0 | 6100
+256 keys, 12 successful paths, crossed, one too many | c | 5898032 | 63300 | 54001 | 6100
+256 keys, 12 successful paths, crossed, one too many | m | 38198152 | 45644 | 98177 | 6100
+256 keys, 12 successful paths, crossed, one too many | b | 3101872 | 30404 | 119537 | 6100

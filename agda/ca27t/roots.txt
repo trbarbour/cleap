@@ -1,0 +1,6 @@
+clients/CA27T/Balanced.agda
+clients/CA27T/Needed.agda
+clients/CA27T/Right.agda
+clients/CA27T/Family.agda
+clients/CA27T/Exact.agda
+clients/CA27T/Controls.agda

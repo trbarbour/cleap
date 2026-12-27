@@ -1,0 +1,2 @@
+# Step M118 (doc/TASK-LEAN-AFTER-976.md, PR 1017): why dividing a guard can lose the point that the finder reaches, an experiment that no rule uses.
+Cleap/Bridge/M118Lost.lean
